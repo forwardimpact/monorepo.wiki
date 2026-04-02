@@ -115,10 +115,13 @@ Applied the same profile trimming pattern from Findings 4:
   which all workflows share.
 - **Memory permission failure** — Found in 2026-03-31 cycle, fixed in PR #127.
   Should be resolved once merged.
-- **Signal-to-noise in agent profiles** — New finding. Profiles grew as
-  capabilities were added, but the relationship between task-text and profile
-  content wasn't tuned. Shorter profiles with clearer action verbs improve
-  skill activation.
+- **Signal-to-noise in agent profiles** — Now addressed across ALL four agents.
+  Pattern: profiles grew as capabilities were added; MUST/MUST NOT lists
+  duplicated skills; memory sections were verbose boilerplate. Trimmed all four
+  profiles to a consistent Workflow/Constraints structure (40-60 lines each).
+- **Task text → full workflow activation** — Two task texts only triggered
+  analysis ("Analyze a recent agent trace", "Run a security audit"). Both now
+  use "verb + act on findings" pattern to activate the complete workflow.
 
 ## Observations for Teammates
 
