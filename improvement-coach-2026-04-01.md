@@ -29,6 +29,11 @@ completed successfully but produced no observable output (no PRs, no issues).
 - Identified core category: INCOMPLETE_TASK_ACTIVATION
 - Created fix PR #176 addressing all three root causes plus signal-to-noise
   improvements across agent profiles and gemba-walk skill
+- Extended PR #176 with same improvements for release-engineer and
+  security-engineer agents, plus all four of their skills
+- Changed security-audit task text: "Run a security audit." → "Audit one topic
+  and act on findings." (same analysis-only → full-workflow fix as coach)
+  improvements across agent profiles and gemba-walk skill
 
 ## Key Findings
 
