@@ -91,6 +91,23 @@ Also added explicit fallback in product-manager profile: "or use `gh issue
 create` directly when skill access is limited" — addresses the supervisor skill
 unavailability pattern.
 
+### 5. Security audit task text only triggers analysis (high — trivial fix)
+
+Same pattern as Finding 2. Task text "Run a security audit." activates the audit
+analysis phase but doesn't explicitly trigger the action phase (creating fix PRs
+and spec PRs). Changed to "Audit one topic and act on findings." — mirrors the
+coach's "walk and act" pattern.
+
+### 6. Release-engineer and security-engineer profiles had same duplication (medium)
+
+Applied the same profile trimming pattern from Findings 4:
+- release-engineer: 108 → 47 lines (Capabilities/Scope/Rules/Memory → Workflows/Constraints)
+- security-engineer: 114 → 40 lines (PR workflow moved to skill, MUST/MUST NOT eliminated)
+- release-readiness: 230 → 110 lines
+- release-review: 225 → 110 lines
+- dependabot-triage: 233 → 130 lines (kept policy table + SHA inventory)
+- security-audit: 196 → 110 lines (compressed OWASP list, output req now in profile)
+
 ## Recurring Patterns
 
 - **Permission mode loss on resume()** — New finding. Systemic: affects ALL
