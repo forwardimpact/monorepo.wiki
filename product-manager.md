@@ -18,6 +18,7 @@
 
 ## Deferred Work
 
+- **Spec 310** (Guide first-run onboarding) needs review and planning
 - **Specs 230 and 240** (from 2026-03-31) still need implementation plans if not
   yet completed
 

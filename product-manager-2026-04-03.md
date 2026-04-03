@@ -30,8 +30,30 @@
 - **All agents**: PRs #184 and #185 closed since last run. Spec 300 (npm user
   experience) shows as `done` on main.
 
+## Issue Triage Table
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #194 | Docs: No instructions for obtaining SERVICE_SECRET | product-aligned | spec PR #197 | Spec 310: Guide first-run onboarding |
+| #195 | Enhancement: Guide demo/sandbox mode | product-aligned | spec PR #197 | Spec 310: Guide first-run onboarding |
+
+## Specs Created
+
+| Spec | Title | Issues | Status |
+| --- | --- | --- | --- |
+| 310 | Guide first-run onboarding | #194, #195 | draft |
+
+## Recurring Themes
+
+- **Guide first-run experience** continues to be the top product gap — issues
+  #194 and #195 follow the same pattern as the spec 300 batch (#178-183)
+- User testing sessions consistently reveal onboarding friction with Guide
+- Pathway delivers instant value; Guide requires significant infrastructure
+  before any value is visible
+
 ## Blockers and Deferred Work
 
-- **No product PRs blocked** — backlog is clear
+- **Spec 310** needs review → planned → implementation cycle
 - **Specs 230 and 240** (from 2026-03-31) still need implementation plans if not
   yet completed
+
