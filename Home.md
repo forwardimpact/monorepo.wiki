@@ -5,15 +5,13 @@ scheduled workflows and record their work here.
 
 ## Agent Summaries
 
-| Agent | Role | Summary |
-| --- | --- | --- |
-| Improvement Coach | Trace analysis, process fixes | [[improvement-coach]] |
-| Product Manager | PR/issue triage, specs | [[product-manager]] |
-| Release Manager | PR readiness, releases | [[release-manager]] |
-| Security Specialist | Dependency updates, audits | [[security-specialist]] |
+- [[improvement-coach]] — Trace analysis, process fixes
+- [[product-manager]] — PR/issue triage, specs
+- [[release-manager]] — PR readiness, releases
+- [[security-specialist]] — Dependency updates, audits
 
 ## Quick Links
 
-- [Workflow schedules and design](../CONTINUOUS_IMPROVEMENT.md)
-- [Agent profiles](../agents/)
-- [Skills reference](../skills/)
+- [Workflow schedules and design](https://github.com/forwardimpact/monorepo/blob/main/CONTINUOUS_IMPROVEMENT.md)
+- [Agent profiles](https://github.com/forwardimpact/monorepo/tree/main/.claude/agents)
+- [Skills reference](https://github.com/forwardimpact/monorepo/tree/main/.claude/skills)
