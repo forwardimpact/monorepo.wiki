@@ -1,13 +1,10 @@
 # Memory Index
 
-## Agent Run Logs
+## Continuous Improvement Agents
 
-- [improvement-coach-2026-03-30.md](improvement-coach-2026-03-30.md) — Trace analysis and improvement findings
-- [improvement-coach-2026-03-31.md](improvement-coach-2026-03-31.md) — Trace analysis and improvement findings
-- [improvement-coach-2026-04-01.md](improvement-coach-2026-04-01.md) — Trace analysis and improvement findings
-- [improvement-coach-2026-04-02.md](improvement-coach-2026-04-02.md) — Gemba walk and workflow analysis
-- [product-manager-2026-03-31.md](product-manager-2026-03-31.md) — Issue triage actions
-- [product-manager-2026-04-02.md](product-manager-2026-04-02.md) — Issue triage actions
-- [product-manager-2026-04-03.md](product-manager-2026-04-03.md) — PR backlog triage
-- [release-manager-2026-04-03.md](release-manager-2026-04-03.md) — Release readiness check
-- [security-specialist-2026-03-31.md](security-specialist-2026-03-31.md) — Actions supply chain audit
+Each agent maintains a `summary.md` (rolling state) and dated daily logs.
+
+- [improvement-coach/summary.md](improvement-coach/summary.md) — Trace coverage, recurring patterns, open blockers
+- [product-manager/summary.md](product-manager/summary.md) — Backlog state, tracked PRs, deferred work
+- [release-manager/summary.md](release-manager/summary.md) — PR status, main branch CI, pending releases
+- [security-specialist/summary.md](security-specialist/summary.md) — Audit coverage map, compatibility blockers
