@@ -22,7 +22,7 @@ cycle). Release-readiness is a fresh workflow with potential for new findings.
 **Evidence**: Trace lines 55-62 — three consecutive permission denials:
 - `Bash(ls ... || mkdir -p .claude/memory/)` → "sensitive file" error
 - `Bash(mkdir -p .claude/memory/)` → "sensitive file" error
-- `Write(.claude/memory/release-engineer-2026-03-31.md)` → "sensitive file" error
+- `Write(.claude/memory/release-manager-2026-03-31.md)` → "sensitive file" error
 
 **Root cause**: `acceptEdits` permission mode treats `.claude/` as sensitive.
 The `Stop` hook `make memory-commit` expects writable memory, but agents can't

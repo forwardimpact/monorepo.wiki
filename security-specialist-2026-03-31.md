@@ -1,4 +1,4 @@
-# Security Engineer — 2026-03-31
+# Security Specialist — 2026-03-31
 
 ## Topic Audited
 

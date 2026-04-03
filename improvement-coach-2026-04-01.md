@@ -29,8 +29,8 @@ completed successfully but produced no observable output (no PRs, no issues).
 - Identified core category: INCOMPLETE_TASK_ACTIVATION
 - Created fix PR #176 addressing all three root causes plus signal-to-noise
   improvements across agent profiles and gemba-walk skill
-- Extended PR #176 with same improvements for release-engineer and
-  security-engineer agents, plus all four of their skills
+- Extended PR #176 with same improvements for release-manager and
+  security-specialist agents, plus all four of their skills
 - Changed security-audit task text: "Run a security audit." → "Audit one topic
   and act on findings." (same analysis-only → full-workflow fix as coach)
   improvements across agent profiles and gemba-walk skill
@@ -98,11 +98,11 @@ analysis phase but doesn't explicitly trigger the action phase (creating fix PRs
 and spec PRs). Changed to "Audit one topic and act on findings." — mirrors the
 coach's "walk and act" pattern.
 
-### 6. Release-engineer and security-engineer profiles had same duplication (medium)
+### 6. Release-manager and security-specialist profiles had same duplication (medium)
 
 Applied the same profile trimming pattern from Findings 4:
-- release-engineer: 108 → 47 lines (Capabilities/Scope/Rules/Memory → Workflows/Constraints)
-- security-engineer: 114 → 40 lines (PR workflow moved to skill, MUST/MUST NOT eliminated)
+- release-manager: 108 → 47 lines (Capabilities/Scope/Rules/Memory → Workflows/Constraints)
+- security-specialist: 114 → 40 lines (PR workflow moved to skill, MUST/MUST NOT eliminated)
 - release-readiness: 230 → 110 lines
 - release-review: 225 → 110 lines
 - dependabot-triage: 233 → 130 lines (kept policy table + SHA inventory)
