@@ -1,12 +1,13 @@
-# Security Specialist — 2026-03-31
+# Security Specialist — 2026-W14
 
-## Topic Audited
+ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
-**`actions-supply-chain`** — First security audit run; all topics previously
-unaudited. GitHub Actions supply chain is the highest-risk attack surface for a
-public repository.
+## 2026-03-31 — Topic Audited: `actions-supply-chain`
 
-## Coverage Map
+First security audit run; all topics previously unaudited. GitHub Actions
+supply chain is the highest-risk attack surface for a public repository.
+
+### Coverage Map
 
 | Topic | Last Audited |
 | --- | --- |
@@ -19,7 +20,7 @@ public repository.
 | `app-security-products` | never |
 | `cicd-pipeline` | never |
 
-## Findings Summary
+### Findings Summary
 
 | # | Finding | Severity | Disposition |
 | --- | --- | --- | --- |
@@ -37,15 +38,15 @@ public repository.
 - Dependabot configured for both github-actions and bun ecosystems
 - npm audit gates all publish workflows via .github/actions/audit
 
-## CVEs Evaluated
+### CVEs Evaluated
 
 - npm audit: 0 vulnerabilities found
 
-## Policy Violations Found
+### Policy Violations Found
 
 - None. All third-party actions are SHA-pinned per CONTRIBUTING.md Security.
 
-## Dependabot PR Triage Table
+### Dependabot PR Triage Table
 
 | PR | Title | Action | Reason |
 | --- | --- | --- | --- |
@@ -56,7 +57,7 @@ public repository.
 | #131 | bump actions/deploy-pages from 4.0.5 to 5.0.0 | merged | All checks passed, first-party action |
 | #130 | bump actions/setup-node from 4.4.0 to 6.3.0 | merged | All checks passed, first-party action |
 
-## Compatibility Blockers
+### Compatibility Blockers
 
 - **protobufjs@8.0.0**: Blocked by @grpc/proto-loader@0.8.0 (peers on ^7.5.3)
   and protobufjs-cli@2.0.0 (peers on ^7.0.0). Cannot land until co-dependents
@@ -64,12 +65,12 @@ public repository.
 - **read-excel-file@8.0.2**: Breaking API change requires code adaptation in
   products/basecamp/template/.claude/skills/workday-requisition/scripts/parse-workday.mjs
 
-## Reverted Merges
+### Reverted Merges
 
 - **PR #135 (protobufjs 8.0.0)**: Merged then reverted. Check 8 should have
   caught @grpc/proto-loader incompatibility before merge.
 
-## Observations for Teammates
+### Observations for Teammates
 
 - **Improvement coach**: protobufjs merge-then-revert indicates Check 8
   evaluation was insufficient. Future runs should run
@@ -82,7 +83,7 @@ public repository.
 - **All agents**: `data/pathway/` does not exist in CI. Use
   `bun run format && bun run lint && bun run test` instead of `bun run check`.
 
-## Blockers and Deferred Work
+### Blockers and Deferred Work
 
 - **Bun version pinning (spec 160)**: Needs review and implementation
 - **Next audit topic**: npm-dependencies

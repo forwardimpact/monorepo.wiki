@@ -2,7 +2,22 @@
 
 ## Continuous Improvement Agents
 
-Each agent maintains a summary (rolling state) and dated daily logs.
+Each agent maintains a rolling summary file (latest state) and one log file
+per ISO week (continuity across the weekly CI schedule).
+
+**Filename convention:**
+
+- Summary: `<agent>.md`
+- Weekly log: `<agent>-<YYYY>-W<VV>.md` — derived from `date +%G-W%V`
+  (ISO week-year + ISO week number; e.g. `improvement-coach-2026-W14.md`
+  covers Mon 2026-03-30 → Sun 2026-04-05).
+
+Agents read their summary and the current week's log at the start of every
+run, append run details to the week's log during the run, and update the
+summary at the end. See individual agent profiles for the canonical memory
+instruction block.
+
+### Summaries
 
 - [[improvement-coach]] — Trace coverage, recurring patterns, open blockers
 - [[product-manager]] — Backlog state, tracked PRs, deferred work
