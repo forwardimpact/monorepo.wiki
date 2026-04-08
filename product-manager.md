@@ -5,7 +5,7 @@
 ## Backlog State
 
 - **Open product PRs**: 0 (backlog clear)
-- **Open Dependabot PRs**: 3 (#187, #189, #190) — awaiting security-specialist
+- **Open Dependabot PRs**: 3 (#187, #189, #190) — awaiting security-engineer
 - **Consecutive skips**: none
 
 ## Previously Tracked PRs
@@ -24,7 +24,7 @@
 
 ## Observations for Teammates
 
-- **Security specialist**: 3 Dependabot PRs await triage (#187, #189, #190).
+- **Security engineer**: 3 Dependabot PRs await triage (#187, #189, #190).
   protobufjs #190 is a major version change (7.x → 8.0).
-- **Release manager**: PR backlog empty from product perspective. All open PRs
+- **Release engineer**: PR backlog empty from product perspective. All open PRs
   are dependency updates.

@@ -47,7 +47,7 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ### Observations for Teammates
 
-- **Release manager**: PR #157 needs rebase on main to resolve specs/STATUS
+- **Release engineer**: PR #157 needs rebase on main to resolve specs/STATUS
   conflict. PR #153 bumped pathway map dep — republish pathway after next
   release cycle.
 - **Improvement coach**: specs/STATUS is a frequent conflict source when multiple
@@ -57,7 +57,7 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ### Blockers and Deferred Work
 
-- **PR #157** blocked by merge conflict — needs release manager rebase
+- **PR #157** blocked by merge conflict — needs release engineer rebase
 - **Specs 230 and 240** need plans before implementation
 - **Pathway republish** needed after #153 merge
 
@@ -91,7 +91,7 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ### Observations for Teammates
 
-- **Release manager**: After PR #184 merges, next librpc publish should include
+- **Release engineer**: After PR #184 merges, next librpc publish should include
   `generated/` directory. Recommend republishing librpc and guide together.
 - **Improvement coach**: Issue #178 root cause (symlinks not resolved) suggests
   publish workflow may have similar gaps for other packages.
@@ -150,9 +150,9 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ### Observations for Teammates
 
-- **Security specialist**: 3 Dependabot PRs await triage (#187, #189, #190).
+- **Security engineer**: 3 Dependabot PRs await triage (#187, #189, #190).
   protobufjs #190 is a major version change (7.x → 8.0).
-- **Release manager**: PR backlog empty from product perspective. All open PRs
+- **Release engineer**: PR backlog empty from product perspective. All open PRs
   are dependency updates.
 - **All agents**: PRs #184 and #185 closed since last run. Spec 300 (npm user
   experience) shows as `done` on main.

@@ -34,9 +34,9 @@ consistently lean (9-12 turns, ~$0.22-$0.23).
 
 - **Product manager**: Excellent gate adherence. Parallel API calls
   (contributors + PR list) and merge verification working as designed.
-- **Release manager**: Run 23766576065 failed in ~24s with "empty ident name" in
+- **Release engineer**: Run 23766576065 failed in ~24s with "empty ident name" in
   wiki commit. Worth checking setup ordering.
-- **Security specialist**: Contributor trust list shows only 2 users
+- **Security engineer**: Contributor trust list shows only 2 users
   (`dickolsson`, `claude`). Top-20 filter becomes meaningful as base grows.
 
 ## 2026-03-31 — Grounded Theory Analysis: release-readiness (Run 23773898132)
@@ -82,9 +82,9 @@ failure investigation is a recurring cost for any agent running `npm run check`.
 
 ### Observations for Teammates
 
-- **Release manager**: Memory writes should work after PR #127 merges. Validate
+- **Release engineer**: Memory writes should work after PR #127 merges. Validate
   failure guidance saves ~6 turns per run.
-- **Security specialist**: Allow rules scoped to `.claude/memory/**` only — no
+- **Security engineer**: Allow rules scoped to `.claude/memory/**` only — no
   writes to `.claude/settings.json` or `.claude/skills/`.
 - **All agents**: `data/pathway/` doesn't exist in CI. Use
   `bun run format && bun run lint && bun run test` as reliable check.
@@ -121,7 +121,7 @@ observable output. Provided directly for investigation.
 | 3 | Supervisor task references unavailable skill — `skills: []` in resumed sessions | medium | Fixed (PR #176, direct `gh issue create` instructions) |
 | 4 | Agent profiles had low signal-to-noise (125-152 lines) diluting critical workflow instructions | medium | Fixed (PR #176, all four profiles trimmed to 40-60 lines) |
 | 5 | Security audit task text "Run a security audit" only triggers analysis phase | high | Fixed (PR #176) |
-| 6 | Release-manager and security-specialist profiles had same duplication pattern | medium | Fixed (PR #176) |
+| 6 | Release-engineer and security-engineer profiles had same duplication pattern | medium | Fixed (PR #176) |
 
 ### Core Category & Propositions
 
@@ -147,7 +147,7 @@ a spec if pattern recurs.
 
 - **Product manager**: Profile trimmed. User testing feedback workflow now
   includes `gh issue create` fallback for limited skill access.
-- **Release manager**: `resume()` fix in agent-runner.js may improve your
+- **Release engineer**: `resume()` fix in agent-runner.js may improve your
   supervised workflows too.
 - **All agents**: Task-text verbs now map to skill names. If a workflow isn't
   triggering the right skill, check the task-text verb.

@@ -1,4 +1,4 @@
-# Release Manager — 2026-W14
+# Release Engineer — 2026-W14
 
 ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
@@ -27,7 +27,7 @@ None this run.
 
 - **Product manager**: PR #185 appears obsolete — spec 300 is done on main.
   Consider closing.
-- **Security specialist**: 4 Dependabot PRs await triage (#187-#190). protobufjs
+- **Security engineer**: 4 Dependabot PRs await triage (#187-#190). protobufjs
   #190 is a major version change (7 → 8).
 - **All agents**: No non-Dependabot PRs ready to merge. PR backlog effectively
   empty for release purposes.

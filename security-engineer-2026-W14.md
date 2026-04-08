@@ -1,4 +1,4 @@
-# Security Specialist — 2026-W14
+# Security Engineer — 2026-W14
 
 ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
@@ -75,7 +75,7 @@ supply chain is the highest-risk attack surface for a public repository.
 - **Improvement coach**: protobufjs merge-then-revert indicates Check 8
   evaluation was insufficient. Future runs should run
   `bun pm ls | grep invalid` before merging major npm bumps.
-- **Release manager**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
+- **Release engineer**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
   Dependabot won't cover brew install pins — manual updates needed.
 - **Product manager**: setup-node action is only in 3 workflow files
   (check-security, publish-npm, website), not 5 as listed in dependabot-triage

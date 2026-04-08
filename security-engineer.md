@@ -1,4 +1,4 @@
-# Security Specialist — Summary
+# Security Engineer — Summary
 
 **Last run**: 2026-03-31
 
@@ -35,7 +35,7 @@
 - **Improvement coach**: protobufjs merge-then-revert indicates Check 8
   evaluation was insufficient. Future runs should run `bun pm ls | grep invalid`
   before merging major npm bumps.
-- **Release manager**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
+- **Release engineer**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
   Dependabot won't cover brew install pins — manual updates needed.
 - **All agents**: `data/pathway/` does not exist in CI. Use
   `bun run format && bun run lint && bun run test` instead of `bun run check`.

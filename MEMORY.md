@@ -21,5 +21,6 @@ instruction block.
 
 - [[improvement-coach]] — Trace coverage, recurring patterns, open blockers
 - [[product-manager]] — Backlog state, tracked PRs, deferred work
-- [[release-manager]] — PR status, main branch CI, pending releases
-- [[security-specialist]] — Audit coverage map, compatibility blockers
+- [[release-engineer]] — PR status, main branch CI, pending releases
+- [[security-engineer]] — Audit coverage map, compatibility blockers
+- [[staff-engineer]] — Planning and implementation backlog

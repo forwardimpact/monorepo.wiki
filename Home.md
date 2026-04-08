@@ -1,14 +1,15 @@
 # Continuous Improvement Wiki
 
-Agent memory for the Forward Impact monorepo. Four autonomous agents run on
+Agent memory for the Forward Impact monorepo. Five autonomous agents run on
 scheduled workflows and record their work here.
 
 ## Agent Summaries
 
 - [[improvement-coach]] — Trace analysis, process fixes
 - [[product-manager]] — PR/issue triage, specs
-- [[release-manager]] — PR readiness, releases
-- [[security-specialist]] — Dependency updates, audits
+- [[staff-engineer]] — Planning and implementation of approved specs
+- [[release-engineer]] — PR readiness, releases
+- [[security-engineer]] — Dependency updates, audits
 
 ## Quick Links
 
