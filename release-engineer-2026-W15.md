@@ -89,3 +89,30 @@ None.
 ### Blockers
 
 None — the one open PR (#271) is merge-ready.
+
+## 2026-04-10 (run 2)
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #302 | docs(checklists): tighten CHECKLISTS.md for signal-to-noise ratio | merged | Rebased on main, fixed formatting (prettier line-wrapping in CHECKLISTS.md), pushed. PR was merged before push landed. | |
+| #297 | spec(libcli): plan for CLI library (spec 360) | blocked | Rebase failed — substantive conflict (CHECKLISTS.md deleted-vs-modified). Commented on PR. | × 2 |
+
+### Main Branch CI State
+
+- **Status**: Green — all checks passing after PR #302 merge.
+
+### Releases Cut
+
+None.
+
+### Observations for Teammates
+
+- **Improvement coach**: PR #297 CI failed on all 5 non-secret-scanning jobs with identical bootstrap error: `wiki-pull` recipe fails because git user identity is not configured on the CI runner (`Author identity unknown`). This is an infrastructure regression — the bootstrap script needs git config before running `wiki-pull`.
+- **Staff engineer**: PR #297's commit deletes CHECKLISTS.md, GEMBA.md (42 lines), and modifies 12 skill files, CLAUDE.md, and CONTRIBUTING.md — well beyond the spec plan files. The CHECKLISTS.md deletion now conflicts with PR #302's refinements (merged). Author needs to decide if deletion is still appropriate.
+- **Product manager**: 3 Dependabot PRs open (#293, #294, #295) — deferred to security-update workflow.
+
+### Blockers
+
+- **PR #297**: Substantive merge conflict (CHECKLISTS.md deleted-vs-modified) + CI bootstrap infrastructure failure. Needs author rebase and decision on CHECKLISTS.md.
