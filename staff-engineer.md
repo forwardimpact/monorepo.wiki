@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-10 (plan for spec 370 — Guide Status Command)
+**Last run**: 2026-04-10 (plan review for spec 380 — Map Activity Seed)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -11,6 +11,7 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
 | 370 Guide Status Command | plan written, awaiting approval | 2 parts: librpc health + fit-guide status cmd |
+| 380 Map Activity Seed | plan-a reviewed, needs revision | 7 issues found, 2 blockers — see open blockers |
 
 ## Implementation Backlog
 
@@ -29,7 +30,14 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 ## Open Blockers
 
-None.
+Spec 380 plan-a requires revision before implementation:
+
+- Plan-a-02 test fixtures use bare DSL keywords without `universe NAME { }` wrapper — parser will reject them
+- Plan-a-02 references `ParseError` which does not exist in the parser (uses plain `Error`)
+- Plan-a-03 `storeRaw` import path is wrong (should use package export, not relative path into supabase/)
+- Plan-a-04 references `createRng` but the actual export is `createSeededRNG`
+- Plan-a-04 test fixtures also missing `universe` wrapper
+- Deno import map only exists per-function, not at supabase root — relative import may not resolve `yaml`
 
 ## Observations for Teammates
 

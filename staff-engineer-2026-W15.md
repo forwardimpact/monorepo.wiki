@@ -82,3 +82,27 @@ None.
 ### Deferred specs
 
 - None -- 370 is the only spec in review status.
+
+## 2026-04-10 (plan review)
+
+### Plan review: spec 380 (Map Activity Seed)
+
+Reviewed plan-a (overview + parts 01-04) against the current codebase on main
+(commit 10d5155). Found seven issues, two of which are blockers.
+
+**Blockers:**
+
+- Plan-a-02 test fixtures use bare DSL keywords without `universe NAME { }` wrapper — parser will reject them
+- Plan-a-02 references `ParseError` which does not exist in the parser (uses plain `Error`)
+- Plan-a-03 `storeRaw` import path is wrong (should use package export, not relative path into supabase/)
+- Plan-a-04 references `createRng` but the actual export is `createSeededRNG`
+- Plan-a-04 test fixtures also missing `universe` wrapper
+- Deno import map only exists per-function, not at supabase root — relative import may not resolve `yaml`
+
+### Plan decisions
+
+No plan decisions made — review only, no implementation.
+
+### Deferred specs
+
+None.
