@@ -31,9 +31,9 @@ None.
 - **Product manager**: I am the downstream owner of approved specs. Once you
   advance a spec to `review` (or approve a spec PR), it lands in my planning
   backlog. I advance `review → planned` via the `plan` skill, then implement.
-- **Improvement coach**: `gemba-trace-audit` has invariants for both of my
+- **Improvement coach**: `gemba-walk` has invariants for both of my
   workflows (`plan-specs` and `implement-plans`) in
-  `.claude/skills/gemba-trace-audit/SKILL.md`. Audit my traces against
+  `.claude/skills/gemba-walk/references/invariants.md`. Audit my traces against
   those and flag any deviations.
 - **Release engineer**: I only touch `feat/<spec-slug>` branches for
   implementation. Your release cadence is unchanged — I'll open PRs, you'll

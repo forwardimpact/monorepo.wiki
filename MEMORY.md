@@ -24,3 +24,12 @@ instruction block.
 - [[release-engineer]] — PR status, main branch CI, pending releases
 - [[security-engineer]] — Audit coverage map, compatibility blockers
 - [[staff-engineer]] — Planning and implementation backlog
+
+## Skill State Files
+
+Some skills maintain their own state files in the wiki. These do not follow
+the agent summary/weekly-log convention — they are standalone documents
+updated by the skill itself.
+
+- [[downstream-skill]] — Processing state for upstream incorporation of
+  downstream Basecamp skill changes

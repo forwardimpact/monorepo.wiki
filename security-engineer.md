@@ -28,7 +28,8 @@
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Dependabot skill SHA inventory**: setup-node listed in 5 files, only in 3.
+- **gemba-security-update SHA inventory**: setup-node listed in 5 files, only
+  in 3.
 
 ## Observations for Teammates
 

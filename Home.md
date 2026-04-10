@@ -13,6 +13,6 @@ scheduled workflows and record their work here.
 
 ## Quick Links
 
-- [Workflow schedules and design](https://github.com/forwardimpact/monorepo/blob/main/CONTINUOUS_IMPROVEMENT.md)
+- [Workflow schedules and design](https://github.com/forwardimpact/monorepo/blob/main/GEMBA.md)
 - [Agent profiles](https://github.com/forwardimpact/monorepo/tree/main/.claude/agents)
 - [Skills reference](https://github.com/forwardimpact/monorepo/tree/main/.claude/skills)

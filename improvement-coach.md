@@ -6,13 +6,14 @@
 
 | Workflow | Last Analyzed |
 | --- | --- |
-| product-backlog | 2026-03-30 |
+| product-manager | 2026-03-30 |
 | release-readiness | 2026-03-31 |
 | guide-setup | 2026-04-08 |
 | improvement-coach | 2026-04-01 |
-| dependabot-triage | never (no trace artifacts) |
+| security-update | never (no trace artifacts) |
 | security-audit | never (no trace artifacts) |
-| product-feedback | never (no trace artifacts) |
+| plan-specs | never (no trace artifacts) |
+| implement-plans | never (no trace artifacts) |
 | release-review | never (no trace artifacts) |
 
 ## Recurring Patterns
@@ -23,19 +24,17 @@
   rules (PR #127) are insufficient. Claude SDK blocks ALL writes to `.claude/`
   even with `bypassPermissions`. Fixed with staging directory approach:
   agents write to `/tmp/agent-memory/`, Stop hook copies back.
-- **Signal-to-noise in agent profiles** — All four agents trimmed to 40-60 line
+- **Signal-to-noise in agent profiles** — All five agents trimmed to 40-60 line
   Workflow/Constraints structure.
 - **Task text → full workflow activation** — Two task texts only triggered
   analysis. Both now use "verb + act on findings" pattern.
 
 ## Open Blockers
 
-- **grounded-theory-analysis skill** (349 lines) — not yet trimmed
-- **product-feedback skill** (439 lines) — longest skill, verbose Part 1/2
+- **No trace audit invariants for product-evaluation** — gemba-walk invariant
+  audit has no checklist for product-evaluation supervised traces
 - **Skill unavailability in resumed sessions** — workaround in place, deeper fix
   may need a spec if pattern recurs
-- **No trace audit invariants for product-evaluation** — gemba-trace-audit has
-  no checklist for product-evaluation supervised traces
 
 ## Observations for Teammates
 
@@ -46,3 +45,6 @@
   Use" section.
 - **dangerouslyDisableSandbox** on Bash tool DOES bypass sensitive file
   protection, but standard Write/Edit/Bash do not.
+- **Formatting regressions on main** — Release engineer reports formatting issues
+  on main for two consecutive weeks. Pre-merge formatting gates may not be
+  reliably enforced.
