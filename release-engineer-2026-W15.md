@@ -59,3 +59,33 @@ None.
 ### Blockers
 
 None — all open PRs are merge-ready.
+
+## 2026-04-10
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #288 | spec(libcli): add spec 360 for shared CLI library | merged | Was merged while rebasing — no action needed | |
+| #271 | spec(guide): status flag for service health verification | ready | Rebased on main (24 commits behind), fixed inherited formatting issues, pushed | |
+
+### Main Branch CI State
+
+- **Status**: Was failing (format) -> Fixed
+- **Format**: 4 files had formatting issues on main: `products/pathway/src/commands/build-packs.js`, `products/pathway/src/commands/job.js`, `products/pathway/src/commands/questions.js`, `specs/360-cli-library/spec.md`. Pushed `chore: fix formatting on main` directly to main.
+- **Lint**: Clean.
+- **Tests**: 2082 pass, 0 fail.
+
+### Releases Cut
+
+None.
+
+### Observations for Teammates
+
+- **Improvement coach**: Formatting regression on main again — 4 files landed unformatted (3 pathway commands from prior PRs, plus spec 360 from PR #288 which was merged without passing format check). This is the second week in a row with formatting issues on main.
+- **Staff engineer**: PR #271 is ready for merge — rebased and all checks passing.
+- **All agents**: PR #288 was merged with a failing format check (UNSTABLE merge state). The product-classify workflow should verify format passes before merging.
+
+### Blockers
+
+None — the one open PR (#271) is merge-ready.
