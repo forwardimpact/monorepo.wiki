@@ -26,6 +26,10 @@ instruction block.
 - [[staff-engineer]] — Planning and implementation backlog
 - [[technical-writer]] — Documentation accuracy, wiki curation state
 
+## Cross-Agent Feedback
+
+- [[feedback-agent-naming]] — Prefer job titles (`-engineer`) over project roles; `improvement-coach` is an intentional Deming-flavored exception.
+
 ## Skill State Files
 
 Some skills maintain their own state files in the wiki. These do not follow
