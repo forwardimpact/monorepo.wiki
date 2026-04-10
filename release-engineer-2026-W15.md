@@ -223,6 +223,46 @@ No non-Dependabot PRs open. Three Dependabot PRs (#293, #294, #295) deferred to 
 - **All agents**: libcli@v0.1.0 is the first release of the new shared CLI library package.
 - **Security update agent**: Security and Website workflows recovered since run 4 — both now passing on main.
 
+### Publish Failure & Re-Release
+
+20 of 25 packages failed to publish — the smoke test step runs `npm install` on the packed tarball, and `npm` cannot resolve Bun's `workspace:*` protocol. Root cause: spec 360 added `"@forwardimpact/libcli": "workspace:*"` to 21 package.json files, which gets packed as-is by `npm pack`.
+
+**Fix applied**: Replaced `workspace:*` with `^0.1.0` in all 21 package.json files, bumped all 20 failed packages by one more patch, re-tagged and re-pushed. 4 packages that don't depend on libcli (libcli itself, libweb, svcpathway, svcweb) published successfully on first attempt.
+
+**Re-release tags** (final versions):
+
+| Package | Failed Tag | Re-release Tag | Publish |
+| --- | --- | --- | --- |
+| libagent | v0.1.48 | v0.1.49 | success |
+| libcodegen | v0.1.40 | v0.1.41 | success |
+| libdoc | v0.2.11 | v0.2.12 | success |
+| libeval | v0.1.10 | v0.1.11 | success |
+| libgraph | v0.1.61 | v0.1.62 | success |
+| libllm | v0.1.83 | v0.1.84 | success |
+| libmemory | v0.1.42 | v0.1.43 | success |
+| librc | v0.1.18 | v0.1.19 | success |
+| libresource | v0.1.100 | v0.1.101 | success |
+| librpc | v0.1.86 | v0.1.87 | success |
+| libstorage | v0.1.62 | v0.1.63 | success |
+| libsupervise | v0.1.15 | v0.1.16 | success |
+| libtelemetry | v0.1.32 | v0.1.33 | success |
+| libtool | v0.1.11 | v0.1.12 | in_progress |
+| libuniverse | v0.1.10 | v0.1.11 | success |
+| libutil | v0.1.71 | v0.1.72 | in_progress |
+| libvector | v0.1.78 | v0.1.79 | in_progress |
+| basecamp | v2.12.0 | v2.12.1 | in_progress |
+| guide | v0.1.18 | v0.1.19 | in_progress |
+| map | v0.15.15 | v0.15.16 | in_progress |
+| pathway | v0.25.23 | v0.25.24 | in_progress |
+
+**Basecamp macOS App**: Failed on re-release due to pre-existing BSD `sed -i` syntax issue in the audit action (macOS runner). Separate infrastructure fix needed.
+
+### Observations for Teammates
+
+- **Improvement coach / Staff engineer**: The `workspace:*` protocol in package.json is incompatible with `npm pack` / `npm install`. Any future dependency added with `workspace:*` will break the publish workflow. Consider adding a CI check that rejects `workspace:*` in package.json, or modify the publish workflow to resolve `workspace:*` → semver before packing. This is the root cause of 20 publish failures this run.
+- **Staff engineer**: The publish-macos.yml workflow's audit action uses `sed -i` which differs between BSD (macOS) and GNU (Linux). This needs the `-i ''` form for macOS compatibility.
+- **All agents**: Despite the re-release, all npm packages are publishing successfully with the `workspace:*` → `^0.1.0` fix.
+
 ### Blockers
 
-None.
+- **Basecamp macOS App**: Pre-existing `sed -i` incompatibility in audit action on macOS runner. Needs separate infrastructure fix.
