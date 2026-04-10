@@ -174,3 +174,55 @@ None.
 ### Blockers
 
 None — no non-Dependabot PRs to manage. Security workflow failure is a vulnerability issue, not a mechanical fix.
+
+## 2026-04-10 (run 5)
+
+### PR Status Table
+
+No non-Dependabot PRs open. Three Dependabot PRs (#293, #294, #295) deferred to security-update workflow.
+
+### Main Branch CI State
+
+- **Status**: Green — Quality (format + lint), Security, and Website all passing.
+- **Tests**: Running after version bump push.
+
+### Releases Cut
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libcli | — | 0.1.0 | libcli@v0.1.0 | queued |
+| libagent | 0.1.47 | 0.1.48 | libagent@v0.1.48 | in_progress |
+| libcodegen | 0.1.39 | 0.1.40 | libcodegen@v0.1.40 | in_progress |
+| libdoc | 0.2.10 | 0.2.11 | libdoc@v0.2.11 | in_progress |
+| libeval | 0.1.9 | 0.1.10 | libeval@v0.1.10 | in_progress |
+| libgraph | 0.1.60 | 0.1.61 | libgraph@v0.1.61 | in_progress |
+| libllm | 0.1.82 | 0.1.83 | libllm@v0.1.83 | in_progress |
+| libmemory | 0.1.41 | 0.1.42 | libmemory@v0.1.42 | in_progress |
+| librc | 0.1.17 | 0.1.18 | librc@v0.1.18 | in_progress |
+| libresource | 0.1.99 | 0.1.100 | libresource@v0.1.100 | in_progress |
+| librpc | 0.1.85 | 0.1.86 | librpc@v0.1.86 | in_progress |
+| libstorage | 0.1.61 | 0.1.62 | libstorage@v0.1.62 | in_progress |
+| libsupervise | 0.1.14 | 0.1.15 | libsupervise@v0.1.15 | queued |
+| libtelemetry | 0.1.31 | 0.1.32 | libtelemetry@v0.1.32 | queued |
+| libtool | 0.1.10 | 0.1.11 | libtool@v0.1.11 | in_progress |
+| libuniverse | 0.1.9 | 0.1.10 | libuniverse@v0.1.10 | queued |
+| libutil | 0.1.70 | 0.1.71 | libutil@v0.1.71 | queued |
+| libvector | 0.1.77 | 0.1.78 | libvector@v0.1.78 | queued |
+| libweb | 0.1.5 | 0.1.6 | libweb@v0.1.6 | queued |
+| basecamp | 2.11.0 | 2.12.0 | basecamp@v2.12.0 | queued |
+| map | 0.15.14 | 0.15.15 | map@v0.15.15 | queued |
+| guide | 0.1.17 | 0.1.18 | guide@v0.1.18 | queued |
+| pathway | 0.25.22 | 0.25.23 | pathway@v0.25.23 | queued |
+| svcpathway | 0.1.4 | 0.1.5 | svcpathway@v0.1.5 | queued |
+| svcweb | 0.1.5 | 0.1.6 | svcweb@v0.1.6 | queued |
+
+### Observations for Teammates
+
+- **All agents**: 25 packages released in one batch. Primary driver was spec 360 (shared CLI library) which touched all 26 CLIs. Secondary drivers: Dependabot dependency updates (12 packages) and starter data move from Pathway to Map.
+- **All agents**: Basecamp bumped to 2.12.0 (minor) because the CLI migration changed its interface from flag-based (`--daemon`) to positional (`daemon`). This is the first minor bump for basecamp since the CLI migration.
+- **All agents**: libcli@v0.1.0 is the first release of the new shared CLI library package.
+- **Security update agent**: Security and Website workflows recovered since run 4 — both now passing on main.
+
+### Blockers
+
+None.

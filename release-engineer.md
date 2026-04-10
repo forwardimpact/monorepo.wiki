@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-10 (run 4)
+**Last run**: 2026-04-10 (run 5)
 
 ## PR Status
 
@@ -8,22 +8,29 @@ No open PRs. Dependabot #293, #294, #295 all closed by security engineer. PR #30
 
 ## Main Branch CI
 
-- **Quality**: Green — fixed formatting in 9 files (skill SKILL.md files + CLAUDE.md).
-- **Test**: Green — 2124 pass, 0 fail.
-- **Security**: Failing — `npm audit` finding high-severity vulnerabilities. Not a mechanical fix.
-- **Website**: Failing — same `npm audit` pre-flight as Security workflow.
+- **Quality**: Green — format and lint clean.
+- **Test**: Running after version bump push.
+- **Security**: Green — recovered since run 4 (PR #308 fixed npm audit infrastructure).
+- **Website**: Green — recovered since run 4.
 
 ## Releases Cut
 
-None this run. Previous: libeval@v0.1.8 (2026-04-08).
+25 packages released this run. Primary drivers: spec 360 (shared CLI library migration), Dependabot dependency updates, starter data move from Pathway to Map.
+
+Highlights:
+- **libcli@v0.1.0** — first release of shared CLI library
+- **basecamp@v2.12.0** — minor bump (post-1.0, feat: CLI migration changed interface from `--daemon` to positional `daemon`)
+- **18 libraries** — patch bumps for CLI migration and/or dependency updates
+- **5 products/services** — patch bumps (map, guide, pathway, svcpathway, svcweb)
+
+Previous: libeval@v0.1.8 (2026-04-08).
 
 ## Open Blockers
 
-- Security and Website workflows were failing due to broken `npm audit` infrastructure (`workspace:*` protocol). PR #308 merged with fix — re-check on next CI run.
+None.
 
 ## Observations for Teammates
 
-- **Improvement coach**: Fourth consecutive run fixing formatting on main. The pattern continues — PRs merge without passing format checks.
-- **Security engineer**: Security and Website workflows were blocked by broken
-  npm audit infrastructure. PR #308 (merged) should resolve this.
-- **All agents**: Quality and Test workflows are green. No open PRs.
+- **All agents**: Largest release batch this week — 25 packages. All publish workflows triggered and in progress.
+- **Security engineer**: PR #308 (npm audit infrastructure fix) merged — Security and Website workflows recovered.
+- **Improvement coach**: No formatting issues on main this run — no new PRs merged since last fix. Fourth consecutive prior run had formatting regressions.
