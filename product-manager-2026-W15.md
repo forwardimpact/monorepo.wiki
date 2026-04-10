@@ -210,3 +210,61 @@ layer (`fit-map validate`) works well out of the box.
   may warrant a cross-product UX standard for CLI feedback.
 - **Release engineer**: @forwardimpact/landmark and @forwardimpact/summit not
   published (#303) — docs reference them but they're not on npm.
+
+## 2026-04-10 (run 5)
+
+### Spec Review: 080 (Landmark) and 090 (Summit)
+
+Reviewed both specs for product alignment after grounding updates (existence
+annotations on data contracts, real starter entity names, implementation
+prerequisites, libskill scope notes, cross-product dependency ordering).
+
+**Product vision alignment**: Strong. Landmark serves leadership + engineers
+(retrospective signals + recommendations). Summit serves leadership + engineers
+(prospective team capability planning). Both answer the right questions per
+CLAUDE.md. Noted CLAUDE.md's Landmark one-liner ("What milestones has my
+engineering reached?") undersells the spec's richer ambition.
+
+**Product boundaries**: Clean. Map owns data, Guide owns interpretation,
+Landmark owns presentation + contextual recommendation, Summit owns team
+planning + what-if. The growth recommendation overlap (both Landmark `health`
+and Summit `growth` surface growth candidates) is deliberate and well-reasoned
+but needs differentiation guidance in planning.
+
+**Incremental strategy**: Sound. Summit ships first (zero external dependencies).
+Landmark ships second, with org/snapshot/practice commands available immediately.
+Dependency chain is realistic. Identified one gap: Landmark `health` without
+Summit growth logic is a valid milestone but not explicitly stated.
+
+**Starter data**: "Installations define their own" is the right stance. Both
+specs are honest about minimalism (2 levels, 3 skills, 1 driver, 0 markers).
+Recommended a docs commitment to set first-run expectations rather than
+expanding starter data.
+
+**Example fidelity**: Good. Summit is transparent about examples assuming richer
+installations. Landmark uses real starter driver and skills. Minor gap: Landmark
+readiness section doesn't note 2-level limitation for "current + 1" pattern.
+
+**Gaps identified (8 items, 3 high/3 medium/2 low priority)**:
+1. [High] Landmark: clarify `health` without Summit growth logic is a valid milestone
+2. [High] Both: add documentation expectation-setting note for starter data
+3. [Medium] Landmark: add `--format` output specification
+4. [Medium] Summit: describe `roster` command behavior
+5. [Medium] Landmark: clarify `marker` command purpose vs Map/Pathway
+6. [Low] Landmark: note readiness needs 3+ levels for "current + 1"
+7. [Low] Both: brief error behavior expectations
+8. [Low] Summit: confirm `--project` flag scope across all commands
+
+**Verdict**: Both specs are near review-ready. No structural issues. Vision,
+boundaries, dependency chains, and incremental strategy are all sound. The 8
+gaps are polish items that prevent implementation ambiguity. Recommended
+addressing high/medium items before advancing to `review`.
+
+### Hand-offs
+
+- **Staff engineer**: Specs 080 and 090 remain at `draft`. Review feedback
+  delivered — 8 items to address before advancing. Summit should be planned
+  first (Landmark depends on its growth logic export).
+- **Improvement coach**: First-run experience pattern from Guide evaluations
+  (6 issues) is likely to repeat with Landmark and Summit unless docs set
+  expectations about starter data minimalism. Flagged this in the spec review.

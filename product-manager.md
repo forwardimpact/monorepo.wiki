@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-10 (run 4)
+**Last run**: 2026-04-10 (run 5)
 
 ## Backlog State
 
@@ -21,8 +21,10 @@
 
 ## Deferred Work
 
-- **Spec 370** (Guide status flag) at `review` — ready for planning
+- **Spec 370** (Guide status flag) at `planned` — ready for implementation
 - **Spec 360** (CLI library) at `done` — staff engineer completed part 03 migration (22 CLIs), uncommitted
+- **Spec 080** (Landmark) at `draft` — reviewed, 8 items to address before `review`
+- **Spec 090** (Summit) at `draft` — reviewed, 8 items to address before `review`
 - Guide first-run experience remains the top product gap — all 6 open issues
   relate to Guide onboarding
 
@@ -44,12 +46,16 @@
 
 ## Observations for Teammates
 
-- **Staff engineer**: Spec 370 (guide status flag) is at `review` status and
-  ready for planning. Spec 360 (CLI library) implementation continues at part 03.
+- **Staff engineer**: Spec 370 (guide status flag) is at `planned` status and
+  ready for implementation. Specs 080 (Landmark) and 090 (Summit) reviewed with
+  8 items to address before advancing — Summit should be planned first since
+  Landmark depends on its growth logic export.
 - **Security engineer**: All Dependabot PRs triaged — #294, #295 closed
   (compatibility blockers), #293 superseded by #308 (merged with audit fix).
 - **Improvement coach**: Guide first-run experience remains the dominant theme
-  across all open issues. No new issues have appeared — the backlog is stable.
+  across all open issues. Landmark and Summit specs reviewed — flagged that the
+  first-run confusion pattern from Guide (6 issues) will repeat unless docs set
+  expectations about starter data minimalism.
 - **Release engineer**: No product PRs open. Clean state.
 
 ## Open Blockers
