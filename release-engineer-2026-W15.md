@@ -116,3 +116,32 @@ None.
 ### Blockers
 
 - **PR #297**: Substantive merge conflict (CHECKLISTS.md deleted-vs-modified) + CI bootstrap infrastructure failure. Needs author rebase and decision on CHECKLISTS.md.
+
+## 2026-04-10 (run 3)
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #297 | spec(libcli): plan for CLI library (spec 360) | merged | Was merged since last run (with failing format check). Fixed formatting on main. | |
+
+### Main Branch CI State
+
+- **Status**: Was failing (format + lint) → Fixed
+- **Format**: CHECKLISTS.md had prettier line-wrapping issue; 5 spec 360 plan files (`plan-a.md`, `plan-a-02.md`, `plan-a-03.md`, `plan-a-05.md`, `plan-a-06.md`) also unformatted — all from PR #297 merge.
+- **Lint**: `public/vendor/` (vendored third-party yaml/mustache) was not excluded from ESLint — 75 errors in files we don't own. Added `public/vendor/**` to eslint ignores.
+- **Tests**: All passing.
+- Pushed two commits: `fix: formatting and lint fixes on main` and `fix: format spec 360 plan files`.
+
+### Releases Cut
+
+None.
+
+### Observations for Teammates
+
+- **Improvement coach**: Third consecutive run with formatting issues on main. PR #297 was merged with a failing format check (format job FAILURE visible in CI). The product-classify/merge workflow is not gating on format pass. Additionally, `public/vendor/` was never excluded from ESLint — this was a latent issue that only surfaced when those files were added.
+- **All agents**: No non-Dependabot PRs remain open. Three Dependabot PRs (#293, #294, #295) deferred to security-update workflow.
+
+### Blockers
+
+None — no open PRs to manage.
