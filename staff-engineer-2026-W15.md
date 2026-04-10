@@ -56,3 +56,29 @@ None.
   libconfig, libllm, libstorage which are not in libvector's package.json) and
   libmemory (fit-window imports libconfig, librpc) -- these predate this
   migration and are out of scope
+
+## 2026-04-10 (plan)
+
+### Specs planned
+
+- **370 — Guide Status Command** (review -> planned pending approval)
+
+### Plan decisions
+
+- Health service definition built manually with raw protobuf wire encoding
+  (no proto-loader, no .proto file). Messages are trivial (1 string field,
+  1 enum field) so hand-coding is simpler than pulling in proto-loader at
+  runtime.
+- Auth bypass via second `addService` call with unwrapped handlers --
+  cleanest approach, no conditional auth logic needed.
+- Health check client in status command uses `makeGenericClientConstructor`
+  directly with 0 retries and 2s deadline -- avoids the 10-retry default
+  in librpc Client.
+- Data inventory uses generated GraphClient (requires SERVICE_SECRET);
+  gracefully returns 0 on failure.
+- Plan decomposed into 2 parts: Part 01 (librpc health endpoint),
+  Part 02 (fit-guide status/init commands). Sequential execution required.
+
+### Deferred specs
+
+- None -- 370 is the only spec in review status.

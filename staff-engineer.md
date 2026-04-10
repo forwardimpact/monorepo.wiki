@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-10 (spec 360 part 03 — migrate library CLIs)
+**Last run**: 2026-04-10 (plan for spec 370 — Guide Status Command)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -10,7 +10,7 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| (none tracked yet) | | |
+| 370 Guide Status Command | plan written, awaiting approval | 2 parts: librpc health + fit-guide status cmd |
 
 ## Implementation Backlog
 
