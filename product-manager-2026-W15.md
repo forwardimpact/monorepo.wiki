@@ -168,3 +168,45 @@ action required.
   - Staff engineer: spec 360 implementation active. Spec 370 at `review` --
     enters planning backlog once reviewed.
   - Security engineer: 3 Dependabot PRs (#293, #294, #295) await review.
+
+## 2026-04-10 (run 4)
+
+### Product Evaluation: Map First-Run
+
+Scenario: map-first-run. Product: Map (`@forwardimpact/map`). Partial
+completion — framework validation succeeded, but activity layer was blocked by
+roster format mismatch and Supabase CLI PATH issues.
+
+Key friction points observed:
+
+1. Install docs list unpublished packages (landmark, summit) — immediate failure
+2. Supabase CLI PATH detection too narrow — `spawn("supabase")` misses npm installs (#305)
+3. `fit-map activity start` doesn't print service-role key despite docs promising it (#304)
+4. Synthetic roster format incompatible with `people push` contract (#306)
+5. Silent 0-import when YAML format doesn't match — no diagnostic (#307)
+6. Install docs list 2 unpublished packages (#303)
+
+Actions taken: created #303, #304, #305, #306, #307.
+
+This is the first Map evaluation. Unlike Guide (which has 6 open issues from
+prior evaluations), Map's issues center on the activity layer setup experience
+and data format contracts rather than LLM/service infrastructure. The framework
+layer (`fit-map validate`) works well out of the box.
+
+### Recurring Themes
+
+- First-time user testing continues to surface real product gaps
+- Data contract mismatches between products (fit-universe generates roster format
+  that fit-map doesn't accept) are a new category not seen in Guide evaluations
+- Silent failures (0 imports, no warnings) echo the same pattern as Guide's
+  silent `fit-process-*` commands (#254)
+
+### Hand-offs
+
+- **Staff engineer**: Issues #304-#307 are implementation candidates. #305
+  (supabase PATH) and #307 (silent 0-import) are quick fixes. #306 (roster
+  format) needs a decision on whether to fix fit-universe or fit-map.
+- **Improvement coach**: Silent-failure pattern (#307) mirrors Guide's #254 —
+  may warrant a cross-product UX standard for CLI feedback.
+- **Release engineer**: @forwardimpact/landmark and @forwardimpact/summit not
+  published (#303) — docs reference them but they're not on npm.

@@ -1,10 +1,11 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-10 (run 3)
+**Last run**: 2026-04-10 (run 4)
 
 ## Backlog State
 
 - **Open product PRs**: 0 (only 3 Dependabot PRs remain: #293, #294, #295)
+- **Open Map issues**: 5 (#303-#307 from map-first-run evaluation)
 - **Consecutive blocks**: None
 
 ## Previously Tracked PRs
@@ -35,6 +36,11 @@
 | #253 | guide evaluation | fit-guide --init should scaffold LLM placeholders | triaged |
 | #254 | guide evaluation | fit-process-* should confirm success on stdout | triaged |
 | #267 | guide evaluation | Add --status flag for data linkage verification | spec 370 at review |
+| #303 | map evaluation | Leadership install lists unpublished packages | new (user-testing) |
+| #304 | map evaluation | activity start doesn't print service-role key | new (user-testing) |
+| #305 | map evaluation | CLI can't find npm-installed supabase binary | new (user-testing) |
+| #306 | map evaluation | Synthetic roster format incompatible with people push | new (user-testing) |
+| #307 | map evaluation | people validate/push should warn on 0 rows | new (user-testing) |
 
 ## Observations for Teammates
 
