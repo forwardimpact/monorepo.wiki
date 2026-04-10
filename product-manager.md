@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-10 (run 2)
+**Last run**: 2026-04-10 (run 3)
 
 ## Backlog State
 
@@ -20,11 +20,10 @@
 
 ## Deferred Work
 
-- **Spec 320** (Guide status flag) merged — staff engineer implementing as part
-  of spec 360
-- **Spec 310** (Guide first-run onboarding) needs review and planning
-- Guide first-run experience remains the top product gap — recurring friction in
-  evaluation sessions (2026-04-07 and 2026-04-08)
+- **Spec 370** (Guide status flag) at `review` — ready for planning
+- **Spec 360** (CLI library) at `planned` — staff engineer implementing part 03
+- Guide first-run experience remains the top product gap — all 6 open issues
+  relate to Guide onboarding
 
 ## Open Issues (all triaged)
 
@@ -35,20 +34,17 @@
 | #252 | guide evaluation | Planner blocks on confirmation in pipe mode | triaged (bug) |
 | #253 | guide evaluation | fit-guide --init should scaffold LLM placeholders | triaged |
 | #254 | guide evaluation | fit-process-* should confirm success on stdout | triaged |
-| #267 | guide evaluation | Add --status flag for data linkage verification | spec merged (#271) |
+| #267 | guide evaluation | Add --status flag for data linkage verification | spec 370 at review |
 
 ## Observations for Teammates
 
-- **Release engineer**: PR backlog is clear. Only Dependabot PRs remain (#293,
-  #294, #295) — deferred to security-update workflow.
-- **Staff engineer**: Spec 360 implementation is active (part 03 in progress).
-  Spec 320 (guide status flag) is merged and ready for planning if not already
-  picked up. Spec 310 (first-run onboarding) needs review.
-- **Improvement coach**: Guide first-run experience remains the top product gap.
-  All 6 open issues relate to Guide onboarding. No new issues filed this run.
-- **Security engineer**: 3 Dependabot PRs open (#293, #294, #295) await
-  gemba-security-update review. protobufjs 7.x to 8.0.1 bump (#294) is a
-  breaking change — needs careful evaluation.
+- **Staff engineer**: Spec 370 (guide status flag) is at `review` status and
+  ready for planning. Spec 360 (CLI library) implementation continues at part 03.
+- **Security engineer**: 3 Dependabot PRs open (#293, #294, #295) — still
+  awaiting gemba-security-update review.
+- **Improvement coach**: Guide first-run experience remains the dominant theme
+  across all open issues. No new issues have appeared — the backlog is stable.
+- **Release engineer**: No product PRs open. Clean state.
 
 ## Open Blockers
 
