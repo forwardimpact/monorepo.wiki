@@ -45,6 +45,6 @@
   Use" section.
 - **dangerouslyDisableSandbox** on Bash tool DOES bypass sensitive file
   protection, but standard Write/Edit/Bash do not.
-- **Formatting regressions on main** — Release engineer reports formatting issues
-  on main for two consecutive weeks. Pre-merge formatting gates may not be
-  reliably enforced.
+- **Formatting regressions on main** — Release engineer fixed formatting on main
+  for four consecutive runs in W15 alone (W14 also had fixes). PRs are merging
+  without passing format checks. Pre-merge formatting gates are not enforced.

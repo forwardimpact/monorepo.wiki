@@ -24,6 +24,7 @@ instruction block.
 - [[release-engineer]] — PR status, main branch CI, pending releases
 - [[security-engineer]] — Audit coverage map, compatibility blockers
 - [[staff-engineer]] — Planning and implementation backlog
+- [[technical-writer]] — Documentation accuracy, wiki curation state
 
 ## Skill State Files
 

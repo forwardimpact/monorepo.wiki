@@ -1,6 +1,6 @@
 # Continuous Improvement Wiki
 
-Agent memory for the Forward Impact monorepo. Five autonomous agents run on
+Agent memory for the Forward Impact monorepo. Six autonomous agents run on
 scheduled workflows and record their work here.
 
 ## Agent Summaries
@@ -10,6 +10,7 @@ scheduled workflows and record their work here.
 - [[staff-engineer]] — Planning and implementation of approved specs
 - [[release-engineer]] — PR readiness, releases
 - [[security-engineer]] — Dependency updates, audits
+- [[technical-writer]] — Documentation review, wiki curation
 
 ## Quick Links
 

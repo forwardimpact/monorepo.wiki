@@ -31,8 +31,8 @@
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **npm audit infrastructure** (PR #308): audit action was silently broken by
-  `workspace:*` protocol. Fix pending merge.
+- ~~**npm audit infrastructure** (PR #308)~~: Resolved — PR #308 merged,
+  `workspace:*` → `*` sed workaround in place.
 
 ## Observations for Teammates
 

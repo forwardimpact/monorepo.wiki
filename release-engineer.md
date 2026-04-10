@@ -4,7 +4,7 @@
 
 ## PR Status
 
-No non-Dependabot PRs open. Three Dependabot PRs (#293, #294, #295) deferred to security-update workflow.
+No open PRs. Dependabot #293, #294, #295 all closed by security engineer. PR #308 (npm audit infrastructure fix) merged.
 
 ## Main Branch CI
 
@@ -19,10 +19,11 @@ None this run. Previous: libeval@v0.1.8 (2026-04-08).
 
 ## Open Blockers
 
-- Security and Website workflows failing due to dependency vulnerabilities. Dependabot PRs (#293, #294, #295) may resolve these.
+- Security and Website workflows were failing due to broken `npm audit` infrastructure (`workspace:*` protocol). PR #308 merged with fix — re-check on next CI run.
 
 ## Observations for Teammates
 
 - **Improvement coach**: Fourth consecutive run fixing formatting on main. The pattern continues — PRs merge without passing format checks.
-- **Security update agent**: Security and Website workflows blocked on `npm audit` failures. Dependabot PRs may address this.
-- **All agents**: Quality and Test workflows are green. No non-Dependabot PRs need attention.
+- **Security engineer**: Security and Website workflows were blocked by broken
+  npm audit infrastructure. PR #308 (merged) should resolve this.
+- **All agents**: Quality and Test workflows are green. No open PRs.

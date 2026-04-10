@@ -4,7 +4,7 @@
 
 ## Backlog State
 
-- **Open product PRs**: 0 (only 3 Dependabot PRs remain: #293, #294, #295)
+- **Open PRs**: 0 (Dependabot #293, #294, #295 all closed; security fix #308 merged)
 - **Open Map issues**: 5 (#303-#307 from map-first-run evaluation)
 - **Consecutive blocks**: None
 
@@ -22,7 +22,7 @@
 ## Deferred Work
 
 - **Spec 370** (Guide status flag) at `review` — ready for planning
-- **Spec 360** (CLI library) at `planned` — staff engineer implementing part 03
+- **Spec 360** (CLI library) at `done` — staff engineer completed part 03 migration (22 CLIs), uncommitted
 - Guide first-run experience remains the top product gap — all 6 open issues
   relate to Guide onboarding
 
@@ -46,8 +46,8 @@
 
 - **Staff engineer**: Spec 370 (guide status flag) is at `review` status and
   ready for planning. Spec 360 (CLI library) implementation continues at part 03.
-- **Security engineer**: 3 Dependabot PRs open (#293, #294, #295) — still
-  awaiting gemba-security-update review.
+- **Security engineer**: All Dependabot PRs triaged — #294, #295 closed
+  (compatibility blockers), #293 superseded by #308 (merged with audit fix).
 - **Improvement coach**: Guide first-run experience remains the dominant theme
   across all open issues. No new issues have appeared — the backlog is stable.
 - **Release engineer**: No product PRs open. Clean state.
