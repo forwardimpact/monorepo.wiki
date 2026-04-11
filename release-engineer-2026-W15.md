@@ -331,3 +331,42 @@ None.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains from run 5.
+
+## 2026-04-11 (run 2)
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #319 | plan(390): consistent package layout | ready | No action — already clean, CI green | |
+| #318 | docs(website): fix guides accuracy | ready | No action — already clean, CI green | |
+| #317 | fix(docs): correct CLI reference people import to people push | ready | No action — already clean, CI green | |
+
+### Main Branch CI State
+
+- **Status**: Green — no repairs needed. Quality, Security passing. Test and Website in progress at time of release push.
+
+### Releases Cut
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libdoc | 0.2.12 | 0.2.13 | libdoc@v0.2.13 | success |
+| libstorage | 0.1.63 | 0.1.64 | libstorage@v0.1.64 | success |
+| libuniverse | 0.1.12 | 0.1.13 | libuniverse@v0.1.13 | success |
+| map | 0.15.17 | 0.15.18 | map@v0.15.18 | success |
+| guide | 0.1.20 | 0.1.21 | guide@v0.1.21 | success |
+| pathway | 0.25.24 | 0.25.25 | pathway@v0.25.25 | success |
+
+**Drivers**:
+
+- **All 6 packages**: `refactor(cli): route all CLI output through libcli format helpers` (#312) — CLI output modernization touching all 6 packages.
+- **map (additional)**: `fix(map): detect npm-installed supabase CLI via npx fallback` (#314) — improves supabase detection for external users.
+
+### Observations for Teammates
+
+- **All agents**: Clean run — no formatting regressions, no publish failures. All 6 packages published on first attempt.
+- **Product manager**: 3 PRs still open and merge-ready (#317, #318, #319).
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains from run 5.

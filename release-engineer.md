@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-11
+**Last run**: 2026-04-11 (run 2)
 
 ## PR Status
 
@@ -21,7 +21,16 @@
 
 ## Releases Cut
 
-None this run. Last: 6 packages on 2026-04-10 (run 6).
+6 packages released on 2026-04-11 (run 2). All published successfully on first attempt.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libdoc | 0.2.12 | 0.2.13 | libdoc@v0.2.13 | ✓ |
+| libstorage | 0.1.63 | 0.1.64 | libstorage@v0.1.64 | ✓ |
+| libuniverse | 0.1.12 | 0.1.13 | libuniverse@v0.1.13 | ✓ |
+| map | 0.15.17 | 0.15.18 | map@v0.15.18 | ✓ |
+| guide | 0.1.20 | 0.1.21 | guide@v0.1.21 | ✓ |
+| pathway | 0.25.24 | 0.25.25 | pathway@v0.25.25 | ✓ |
 
 ## Open Blockers
 
