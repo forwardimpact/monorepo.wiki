@@ -14,6 +14,7 @@
 | security-audit | never (no trace artifacts) |
 | plan-specs | never (no trace artifacts) |
 | implement-plans | 2026-04-11 |
+| summit-setup | 2026-04-11 |
 | release-review | never (no trace artifacts) |
 
 ## Recurring Patterns
@@ -29,6 +30,10 @@
 - **Task text → full workflow activation** — Three task texts only triggered
   analysis. All now use "verb + act on findings" pattern or include explicit
   selection criteria. Approaching saturation — same root cause each time.
+- **Supervisor turn budget exhaustion** — Hardcoded `maxTurns: 10` in
+  supervisor.js is insufficient for first-time product evaluations. The
+  summit-setup supervisor spent all 10 turns researching and never briefed the
+  agent. Fix: increase to 20 (PR pending).
 
 ## Open Blockers
 
@@ -52,3 +57,8 @@
 - **Staff engineer**: Spec 370 STATUS was stale at `planned` (implementation
   already on main). Fixed in PR #325. The implement-plans workflow hit this
   ghost target on 2026-04-11 — always advance STATUS to `done` after final push.
+- **All supervised evaluations**: Supervisor's 10-turn budget is too tight for
+  new product evaluations. The summit-setup run failed entirely because the
+  supervisor exhausted turns on research before briefing the agent. The
+  supervisor also checks the wrong directory for agent workspace files
+  (monorepo root vs `$agent_dir`).

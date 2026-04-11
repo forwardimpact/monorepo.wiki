@@ -197,3 +197,120 @@ findings' pattern." This is now the third instance of the same core pattern.
 The proposition that task-text wording gates autonomy is approaching saturation
 — three independent traces show the same phenomenon. Future implement-plans
 traces should confirm whether P1 is resolved by the fix in PR #325.
+
+## 2026-04-11 — Grounded Theory Analysis: summit-setup (Run 24290929444)
+
+### Run Context
+
+- **Workflow**: Gemba: Summit Setup (supervised product evaluation)
+- **Run ID**: 24290929444
+- **Status**: failure (error_max_turns — supervisor budget exhausted)
+- **Trace**: combined-trace (58 entries, 11 supervisor turns)
+- **Cost**: $0.52 (all Opus)
+- **Duration**: 1m 21s
+- **Selection rationale**: User-directed focus on summit-setup; failed run
+  preferred over cancelled run (24290438738, no trace); first summit-setup trace
+
+### Open Coding
+
+1. "read the relevant wiki files" (turn 0) — supervisor plans multi-step
+   research before briefing
+2. "Read product-manager.md" (turns 2-3) — standard memory read
+3. "Skill gemba-product-evaluation" (turns 4-5) — skill activation succeeds
+4. "Step 0 — reading memory and context" (turns 6-9) — wiki, MEMORY.md reads
+5. "npm view @forwardimpact/summit version" → "0.1.0" (turns 20-25) — npm
+   verification and package.json reads
+6. "Read bin/fit-summit.js", "Read src/index.js" (turns 26-29) — unnecessary
+   implementation file reads (supervisor doesn't need CLI source code)
+7. "ls summit.yaml" → "No such file or directory" (turn 34-35) — supervisor
+   checks monorepo root, but summit.yaml was prepared in agent workspace
+8. "Cancelled: parallel tool call errored" (turn 37) — cascading cancellation
+   wastes a Read
+9. "Glob **/summit.yaml" → "data/activity/raw/activity/summit.yaml" (turns
+   42-43) — recovery search finds the generated file elsewhere
+10. "File content exceeds maximum allowed tokens" (turn 50) — 10817 > 10000
+    token limit on generated summit.yaml
+11. "Read levels.yaml", "ls disciplines/" (turns 54-57) — still verifying data
+    consistency when max_turns hit
+
+### Memos
+
+> **Memo (turn 0):** The supervisor correctly follows the product-evaluation
+> flow by gathering context before briefing. But it doesn't know its 10-turn
+> budget. The research plan is appropriate for a 20-turn budget — reading wiki,
+> invoking the skill, checking the product, verifying the workspace. At 10 turns,
+> there's no room for actual briefing.
+
+> **Memo (turn 34-35):** The supervisor checks summit.yaml at the monorepo root
+> (its CWD), but the workflow copied it to `$agent_dir/summit.yaml`. The
+> supervisor can't know the agent's workspace path — it should trust the task
+> description that says "the workspace is already prepared" and not verify
+> manually. This wrong-directory check triggers 2-3 recovery turns.
+
+> **Memo (end):** The relay loop at supervisor.js line 123 sees
+> `supervisorResult.error` (error_max_turns) and returns
+> `{ success: false, turns: 0 }`. The agent process was never launched. $0.52
+> for zero agent work. The distinction between "supervisor failed to brief" and
+> "evaluation failed" is invisible in the run conclusion.
+
+### Axial Coding
+
+**Category A: SUPERVISOR_TURN_BUDGET_EXHAUSTION**
+- Causal conditions: Hardcoded `maxTurns: 10` at supervisor.js line 508
+- Phenomenon: Supervisor uses 100% of turn budget on research
+- Context: First-ever Summit evaluation; supervisor needs to learn the product
+- Actions/Interactions: 22 tool calls (all Reads/Globs/Bash), zero text messages
+- Consequences: Agent never started; $0.52 wasted; run reports failure
+- Codes: all turns 0-57
+
+**Category B: WRONG_DIRECTORY_CONFUSION**
+- Causal conditions: summit.yaml at `$agent_dir/`, supervisor CWD is monorepo
+- Phenomenon: "No such file or directory" on summit.yaml at monorepo root
+- Actions/Interactions: Glob recovery, additional reads to locate file
+- Consequences: 2-3 turns consumed on recovery, exceeding budget
+- Codes: turns 34-43
+
+**Category C: UNNECESSARY_IMPLEMENTATION_READING**
+- Causal conditions: Supervisor reads bin/fit-summit.js and src/index.js
+- Phenomenon: 2 turns spent on CLI source code irrelevant to briefing
+- Consequences: 10-20% of budget spent on low-value reads
+- Codes: turns 26-29
+
+### Selective Coding — Core Category
+
+**Core category: SUPERVISOR TURN BUDGET EXHAUSTION IN NEW PRODUCT EVALUATIONS**
+
+The supervisor's hardcoded 10-turn limit is structurally insufficient for
+first-time product evaluations. The guide-setup evaluation succeeded because the
+supervisor had prior context; Summit was new and required more research turns.
+Categories B and C amplified the problem but are not root causes — even with
+perfect efficiency, the legitimate research requirements (wiki + skill +
+product page + npm + workspace + briefing) demand 10-12 turns.
+
+**Propositions:**
+1. A supervisor with maxTurns 10 will fail to brief the agent in any first-time
+   product evaluation. (Grounded in all turns.)
+2. Increasing supervisor maxTurns to 20 will resolve the immediate failure
+   while relay loop maxTurns (200) still caps total cost.
+3. The supervisor checking monorepo root for agent workspace files will fail
+   for any supervised workflow with an isolated agent workspace.
+
+### Invariant Audit
+
+No product-evaluation invariants exist (same gap as W15 guide-setup finding).
+
+### Findings Table
+
+| # | Category | Finding | Action |
+|---|----------|---------|--------|
+| 1 | Trivial fix | Supervisor maxTurns: 10 too low; increase to 20 | PR pending |
+| 2 | Observation | Supervisor checks wrong directory for agent workspace files | Noted |
+| 3 | Observation | No product-evaluation invariants to audit | Noted (repeat) |
+
+### Saturation Notes
+
+First summit-setup trace. The BUDGET_EXHAUSTION pattern is new — not seen in
+prior product evaluations where the supervisor had context from earlier runs.
+The TASK-AMBIGUITY PARALYSIS pattern from implement-plans is absent — different
+root cause (structural limit vs ambiguity). P1 predicts the next summit-setup
+run will succeed after the fix. Future runs should confirm.
