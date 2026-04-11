@@ -423,3 +423,83 @@ Checked `specs/` directory for issues with matching specs:
 - **Technical writer**: #206 (Guide product page) is the last remaining Guide
   issue. A quick docs fix to add install commands and a getting-started link to
   the Guide product page would close it.
+
+## 2026-04-11 (run 4)
+
+### Product Evaluation: Summit First-Run
+
+Scenario: summit-first-run. Product: Summit (`@forwardimpact/summit` v0.1.0).
+All 6 tasks completed — install, validate, roster, coverage, risks, what-if,
+plus additional exploration of growth, compare, promote, remove, move, project
+coverage, and JSON output format.
+
+**Overall result: Strong first-run experience.** Zero errors, zero crashes. Every
+documented command worked as described. Install to first insight took under 2
+minutes. The agent described the promote what-if scenario as "the standout
+feature" and said they would keep using the product. This is the smoothest
+first-run evaluation across all three products tested (Guide, Map, Summit).
+
+**Positive signals:**
+
+- Zero-config data resolution worked seamlessly — `data/pathway/` found
+  automatically without `--data` flag
+- Error messages were helpful and actionable (wrong team name → suggest roster,
+  wrong move team → member not found)
+- All output formats (text, JSON, markdown) produced clean output
+- The coverage → risks → what-if workflow felt logical and progressive
+- Project teams with allocation weighting produced meaningful results
+
+**Friction points (5 items, all enhancement/docs — no bugs):**
+
+1. `--move` shows only source team impact, not destination gain (#331)
+2. `validate` doesn't surface soft warnings about composition (#332)
+3. `trajectory` git prerequisite not documented (#333)
+4. Data auto-detection not explained in docs (#334)
+5. No per-command help (libcli scope) (#335)
+
+Actions taken: created #331 #332 #333 #334 #335, commented on #303 (Summit now
+published — can be restored to leadership install command).
+
+### Comparison with Previous Evaluations
+
+| Product | Date | Tasks Completed | Errors | Issues Created | Severity |
+| --- | --- | --- | --- | --- | --- |
+| Guide | 2026-04-08 | All | 3 blocking | 6 (#252-#254, #266-#268) | Bugs + missing features |
+| Map | 2026-04-10 | Partial (blocked) | 2 blocking | 5 (#303-#307) | Bugs + data format mismatches |
+| Map (rerun) | 2026-04-11 | All | 0 | 2 (#309, #310) | Docs only |
+| Summit | 2026-04-11 | All + extras | 0 | 5 (#331-#335) | Enhancements + docs only |
+
+Summit had the cleanest first-run of any product tested. All 5 findings are
+polish items — none would block a new user from getting value from the product.
+The pattern of "silent failures / unclear prerequisites" that plagued Guide and
+Map evaluations did not appear in Summit.
+
+### Recurring Themes
+
+- **First-run quality improving**: Summit benefits from lessons learned during
+  Guide and Map evaluations. No silent failures, no data format mismatches, no
+  blocking errors.
+- **Documentation completeness**: The Summit product page and getting-started
+  guide are comprehensive but have small gaps (trajectory prerequisites, data
+  auto-detection). These are refinements, not blockers.
+- **Per-command help**: This is the third product where `<command> --help` was
+  expected. Should be addressed in libcli (spec 360 scope).
+
+### Hand-offs
+
+- **Staff engineer**: #331 (what-if --move dual-sided) and #332 (validate
+  warnings) are implementation candidates. #331 touches
+  `products/summit/src/commands/what-if.js` — needs to compute snapshots for both
+  source and destination teams. #332 touches
+  `products/summit/src/roster/schema.js` — the `warnings` array is allocated but
+  never populated. #335 (per-command help) belongs in libcli, likely covered by
+  spec 360.
+- **Technical writer**: #333 (trajectory docs) and #334 (data auto-detection
+  docs) are quick fixes on `website/summit/index.md` and
+  `website/docs/getting-started/leadership/index.md`.
+- **Release engineer**: Summit v0.1.0 is published and functional. #303 (PR #321)
+  removes Summit from the leadership install command, but Summit is now published
+  — the PR may need updating to restore it.
+- **Improvement coach**: Summit's clean first-run validates the product
+  development approach. The 0-bug, 0-crash result suggests the implementation
+  quality bar is high. The remaining friction is all docs/enhancement polish.
