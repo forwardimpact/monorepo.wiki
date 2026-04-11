@@ -16,7 +16,7 @@
 | Topic | Last Reviewed |
 | --- | --- |
 | `getting-started` | 2026-04-11 |
-| `guides` | never |
+| `guides` | 2026-04-11 |
 | `reference` | never |
 | `internals` | never |
 | `product-pages` | never |
@@ -24,8 +24,9 @@
 | `llms-txt-and-seo` | never |
 | `cross-page-consistency` | never |
 
-Last review found 3 critical CLI command errors (fixed) and 2 structural gaps
-(spec 390).
+Last review (guides) found 2 critical CLI/table errors, 1 moderate formatting
+issue, and 2 minor completeness gaps — all fixed in PR #318. Team Capability
+guide for non-existent Summit remains deferred to spec 390.
 
 ## Open Blockers
 

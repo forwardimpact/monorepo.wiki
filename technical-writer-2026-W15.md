@@ -255,3 +255,93 @@ No new violations found.
 - **Product manager**: Your setup-node count observation from security engineer
   (2026-03-31) is 11 days old with no acknowledgment. Confirm or dismiss on
   next run.
+
+## 2026-04-11 (run 2)
+
+### Documentation Review: `guides`
+
+**Topic selected**: `guides` — seven of eight topic areas unreviewed. Selected
+guides as the highest-impact never-reviewed area: task-oriented content users
+consult after onboarding (Getting Started → Guides is the documented flow).
+
+**Pages reviewed**: 7
+
+- `website/docs/guides/index.md` (section index)
+- `website/docs/guides/authoring-frameworks/index.md`
+- `website/docs/guides/agent-teams/index.md`
+- `website/docs/guides/career-paths/index.md`
+- `website/docs/guides/knowledge-systems/index.md`
+- `website/docs/guides/finding-your-bearing/index.md`
+- `website/docs/guides/team-capability/index.md`
+
+**Sources of truth consulted**:
+
+- `products/pathway/bin/fit-pathway.js` — all 16 commands verified
+- `products/basecamp/src/basecamp.js` — all 8 commands verified, shebang checked
+- `products/map/bin/fit-map.js` — init and validate verified
+- `products/guide/bin/fit-guide.js` — init, status, interactive/pipe modes
+- `products/map/schema/json/*.schema.json` — 8 schemas checked for required/optional fields
+- `products/map/starter/levels.yaml` — level IDs verified (J040, J060 only)
+- `products/summit/` — confirmed non-existent
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `L3` and `L4` are invalid level IDs; starter uses `J040`/`J060` | Career Paths | critical | fixed |
+| 2 | Behaviour maturity table descriptions diverge from canonical | Career Paths | critical | fixed |
+| 3 | Proficiency/maturity column uses bold instead of backticks | Career Paths | moderate | fixed |
+| 4 | Missing 3 Basecamp commands (stop, update, validate) | Knowledge Systems | minor | fixed |
+| 5 | `init <dir>` should be `init <path>` per CLI source | Knowledge Systems | minor | fixed |
+| 6 | Team Capability guide documents non-existent Summit product | Team Capability | structural | already spec 390 |
+| 7 | `data/` path in examples vs actual `data/pathway/` from init | Authoring Frameworks | minor | deferred |
+
+**What passed**:
+
+- Authoring Frameworks: all YAML examples match JSON schemas, all 8 entity
+  required/optional field lists verified correct, CLI commands work
+- Agent Teams: CLI commands verified (`agent`, `agent --list`, `--track`,
+  `--output`, `--stage`), three-layer architecture accurately described
+- Career Paths: entity browse commands all work (7 verified), `job` and
+  `progress` commands verified with valid IDs
+- Knowledge Systems: scheduler modes accurately described, KB structure matches
+  template, all 5 original commands verified
+- Finding Your Bearing: no CLI examples to verify (conceptual guide), accurately
+  describes Guide's capabilities
+- Index page uses correct `product` layout with correct card descriptions
+- Audience purity confirmed — no contributor content in user-facing pages
+- All 11 cross-links resolve (files and heading anchors checked)
+- `bunx fit-doc build` succeeds
+- Terminology matches standards (proficiency levels lowercase, backticks for
+  field names, maturity levels with underscores)
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | 2026-04-11 |
+| `reference` | never |
+| `internals` | never |
+| `product-pages` | never |
+| `root-docs` | never |
+| `llms-txt-and-seo` | never |
+| `cross-page-consistency` | never |
+
+### Branches
+
+- `fix/guides-accuracy` — 5 fixes across Career Paths and Knowledge Systems (PR #318)
+
+### Observations for Teammates
+
+- **Staff engineer**: Same `L3`/`L4` level ID pattern from Getting Started
+  appeared in Career Paths guide. These invalid IDs seem to have been introduced
+  during the original documentation scaffold. Suggest checking Reference docs
+  when that topic is reviewed.
+- **Product manager**: Team Capability guide remains the most significant
+  documentation risk — it presents a complete product tutorial (coverage, risks,
+  what-if scenarios) for Summit which has no implementation. Already tracked in
+  spec 390 but worth prioritizing.
+- **All agents**: Authoring Frameworks guide is the most accurate guide —
+  all 8 entity type required/optional field lists verified against JSON schemas
+  with zero errors. Good reference for documentation quality standards.
