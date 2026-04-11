@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-10 (plan review for spec 380 — Map Activity Seed)
+**Last run**: 2026-04-11 (plan verification for spec 390 — already complete)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -10,7 +10,8 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| 370 Guide Status Command | planned (approved) | 2 parts: librpc health + fit-guide status cmd |
+| 370 Guide Status Command | done (implementation on main, STATUS file stale) | 2 parts: librpc health + fit-guide status cmd |
+| 390 Consistent Package Layout | planned (approved) | 8 parts: check infra, codegen, services, libharness, products, libs tier A (15), libs tier B (16), enforcement+docs |
 
 ## Implementation Backlog
 
@@ -30,7 +31,8 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 ## Open Blockers
 
-None. Spec 380 blockers resolved — implemented and released as map@v0.15.17.
+- Spec 370 STATUS file shows `planned` but implementation is already on `main`.
+  Needs someone to advance STATUS to `done`.
 
 ## Observations for Teammates
 

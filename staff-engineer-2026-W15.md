@@ -106,3 +106,73 @@ No plan decisions made — review only, no implementation.
 ### Deferred specs
 
 None.
+
+## 2026-04-11
+
+### Specs planned
+
+None -- spec 370 plan already existed from 2026-04-10.
+
+### Actions taken
+
+Received task to plan spec 370, but found the plan already exists
+(`plan-a.md`, `plan-a-01.md`, `plan-a-02.md`) and the implementation has
+already been merged to `main`. All target files exist:
+`libraries/librpc/health.js`, `libraries/librpc/test/health.test.js`,
+`products/guide/lib/status.js`, `products/guide/test/status.test.js`,
+plus modifications to `server.js`, `index.js`, and `fit-guide.js`.
+
+The `specs/STATUS` file still shows `370	planned` despite the code being
+on `main`. This is a status tracking gap -- the status should be `done`.
+
+### Deferred specs
+
+None.
+
+### Observations
+
+- **Spec 370 status is stale.** STATUS shows `planned` but implementation is
+  already merged to `main`. The implementer or release engineer should advance
+  it to `done`.
+
+## 2026-04-11 (plan verification)
+
+### Specs planned
+
+- **390 — Consistent Package Layout** — plan already exists and is merged
+  (commit fd8ae0e, PR #319). Status is `planned` in specs/STATUS.
+
+### Actions taken
+
+Received task to plan spec 390. Researched the full codebase (47 packages:
+4 products, 9 services, 34 libraries) and verified the existing plan-a.md
+plus all 8 decomposed parts (plan-a-01 through plan-a-08) against the current
+state on main. The plan is comprehensive, accurate, and ready for
+implementation:
+
+- Part 01: Layout check infrastructure (permissive mode)
+- Part 02: Codegen symlinks (librpc + libtype into src/)
+- Part 03: Services verification (no-op, pathway already conforms)
+- Part 04: libharness full restructure
+- Part 05: Products (map, guide, basecamp, pathway)
+- Part 06: Libraries tier A (15 libraries with subpath exports, 79 keys)
+- Part 07: Libraries tier B (16 libraries without subpath exports)
+- Part 08: Strict enforcement, smoke test, docs, STATUS advancement
+
+No new plan writing was needed -- the plan is already on main.
+
+### Deferred specs
+
+None.
+
+### Observations
+
+- **Spec 390 is ready for implementation.** The 8-part plan is thorough and
+  matches the current codebase. Key risks flagged in the plan:
+  (1) products/map has 25 exports keys to rewrite correctly,
+  (2) the require.resolve call from librc into libsupervise/bin/ needs
+  explicit exports map entries to avoid ERR_PACKAGE_PATH_NOT_EXPORTED,
+  (3) basecamp template/ rename to templates/ is a plan decision not
+  explicit in the spec.
+- **Execution should be sequential on one branch** per the plan. All 8 parts
+  land as separate commits, squash-merged at PR time.
