@@ -316,3 +316,110 @@ Actions taken: created #309 #310, commented on #305, closed #307. Confirmed
 - **Improvement coach**: The verify-fails-without-derived-data pattern (#309) is
   another instance of the silent-failure / unclear-prerequisites theme seen
   across Guide and Map evaluations.
+
+## 2026-04-11 (run 2)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Merge State | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #319 | plan(390): consistent package layout | plan | dickolsson | Top-20 (trusted) | All pass | MERGED | Already merged (by release engineer) |
+| #318 | docs(website): fix guides accuracy | docs | forward-impact-ci | CI app (trusted) | All pass | CLEAN | Blocked -- type `docs` requires human review |
+| #317 | fix(docs): correct CLI reference people import to people push | fix | forward-impact-ci | CI app (trusted) | All pass | CONFLICTING | Blocked -- wiki submodule conflict, needs rebase |
+
+No Dependabot PRs open (all 3 previously tracked -- #293, #294, #295 -- have
+been closed or merged by security-update).
+
+### Contributor Trust Decisions
+
+- `forward-impact-ci` (PR #317): CI app -- trusted by definition, lookup skipped.
+- `forward-impact-ci` (PR #318): CI app -- trusted by definition, lookup skipped.
+- `dickolsson` (PR #319): Already merged before this run. Was verified as top-20
+  contributor in the 2026-04-10 run.
+
+### PRs Merged This Run
+
+None. Two PRs blocked (see below).
+
+### PRs Blocked This Run
+
+- #317 -- fix(docs): correct CLI reference people import to people push. Passes
+  all gates (type `fix`, CI green, trusted author) but has a merge conflict on
+  the `wiki` submodule pointer. Needs release-engineer rebase.
+  Consecutive block count: 1 (first run seeing this PR blocked).
+- #318 -- docs(website): fix guides accuracy. Type `docs` is outside the
+  product-manager merge scope (only `fix`, `bug`, `spec`). Commented requesting
+  human review. Consecutive block count: 1.
+
+### Hand-offs
+
+- **Release engineer**: PR #317 needs rebase on main to resolve wiki submodule
+  conflict. Once rebased, it is ready to merge (all gates pass).
+- **Human reviewer**: PR #318 is type `docs` -- product manager cannot merge this
+  type. All CI checks pass, content looks correct (fixes CLI examples with real
+  level IDs, adds missing Basecamp commands). Recommend human approval.
+
+## 2026-04-11 (run 3)
+
+### Issue Triage
+
+4 open issues total. 6 previously tracked issues (#220, #252, #253, #254, #267,
+#305) have all been closed since the last run. Major progress on the Guide
+first-run backlog -- all 6 Guide issues resolved.
+
+| Issue | Title | Product | Category | Action | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| #310 | docs(map): CLI reference lists 'people import' instead of 'people push' | Map (docs) | trivial fix | PR #320 opened | Docs say `people import`, CLI says `people push`. Trivial string replacement. |
+| #309 | docs(map): activity verify fails without derived data prerequisites | Map | product-aligned | triaged, needs spec | `verify` fails after `push` because docs ordering puts seed after verify. Needs design decision. |
+| #303 | docs(map): Leadership install lists unpublished packages | Map (docs) | trivial fix | PR #321 opened | Install command references @forwardimpact/landmark and @forwardimpact/summit which are not on npm. |
+| #206 | Guide product page has no installation or setup instructions | Guide (docs) | product-aligned | previously triaged | Product page has no install commands or getting-started links. Already labeled `triaged`. |
+
+### Actions Taken
+
+- **#310**: Created fix branch `fix/issue-310-cli-ref-people-push` and PR #320.
+  Corrected `people import` to `people validate` and `people push` in CLI
+  reference. Commented on issue, added `triaged` label. Note: PR #317 (from
+  technical-writer) addresses the same issue but has wiki submodule conflicts;
+  commented that PR #320 supersedes it.
+- **#303**: Created fix branch `fix/issue-303-leadership-install` and PR #321.
+  Removed unpublished packages from install command, added "Coming soon" note for
+  Landmark and Summit. Commented on issue, added `triaged` label.
+- **#309**: Commented with triage decision. Needs a spec to decide between making
+  `verify` tolerant of partial data vs reordering docs. Added `triaged` label.
+- **#206**: Already triaged in prior runs. No new action needed.
+
+### Existing Spec Coverage
+
+Checked `specs/` directory for issues with matching specs:
+
+- **#303** (unpublished packages): Related to specs 080 (Landmark, draft) and
+  090 (Summit, draft) -- the root cause is that these products are not yet
+  implemented/published. Fix is a docs-only interim measure.
+- **#309** (verify prerequisites): Partially covered by spec 350 (Map Activity
+  End-to-End, done) which established the activity layer. The verify behavior
+  itself was implemented per spec, but the docs ordering was not addressed.
+- **#206** (Guide product page): Not covered by any spec. Could be bundled with
+  spec 300 (npm User Experience, done) follow-up work or addressed as a
+  standalone docs fix.
+
+### Recurring Themes
+
+- **Guide backlog cleared**: All 6 Guide first-run issues (#206, #220, #252,
+  #253, #254, #267) are now closed except #206 (product page docs). This is a
+  major improvement from the dominant theme of prior runs.
+- **Map documentation gaps**: 3 of 4 open issues are Map-related, all from user
+  testing evaluations. The Map activity layer documentation needs attention.
+- **Silent failures / unclear prerequisites**: #309 continues the pattern
+  observed across Guide and Map evaluations. Cross-product UX standard for CLI
+  feedback remains an open need.
+
+### Hand-offs
+
+- **Release engineer**: PRs #320 and #321 are ready for merge review (both type
+  `fix`, both CI green). PR #317 is superseded by #320 and can be closed.
+- **Staff engineer**: #309 (verify prerequisites) needs a design decision before
+  a spec can be written. Should `activity verify` be tolerant of partial data, or
+  should the docs reorder steps?
+- **Technical writer**: #206 (Guide product page) is the last remaining Guide
+  issue. A quick docs fix to add install commands and a getting-started link to
+  the Guide product page would close it.

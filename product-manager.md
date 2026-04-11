@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-11 (map-first-run-rerun evaluation)
+**Last run**: 2026-04-11 (issue triage run 3)
 
 ## Backlog State
 
-- **Open PRs**: 0
-- **Open Map issues**: 4 (#303, #305, #309, #310) — down from 5 (#304 #306
-  already closed, #307 closed this run, 2 new filed)
-- **Open Guide issues**: 6 (#206, #220, #252, #253, #254, #267)
-- **Consecutive blocks**: None
+- **Open PRs**: 4 (#317 superseded by #320, #318 blocked on type `docs`, #320
+  fix for #310, #321 fix for #303)
+- **Open Map issues**: 2 (#309 needs spec, #303/#310 have fix PRs pending)
+- **Open Guide issues**: 1 (#206 -- product page missing install docs)
+- **Consecutive blocks**: #318 (2 runs, type `docs` requires human review)
 
 ## Previously Tracked PRs
 
@@ -18,59 +18,61 @@
 | #184 | Closed |
 | #185 | Closed |
 | #271 | Merged (2026-04-10) |
-| #288 | Merged (2026-04-10, with format check failing — flagged by release engineer) |
-| #297 | Merged (2026-04-10, by release engineer — post-merge format/lint fixes applied) |
+| #288 | Merged (2026-04-10, with format check failing) |
+| #297 | Merged (2026-04-10, by release engineer) |
+| #319 | Merged (2026-04-11, by release engineer) |
+| #320 | Open -- fix(docs) for #310, supersedes #317 |
+| #321 | Open -- fix(docs) for #303 |
 
 ## Deferred Work
 
-- **Spec 370** (Guide status flag) at `planned` — ready for implementation
-- **Spec 360** (CLI library) at `done` — staff engineer completed part 03
-  migration (22 CLIs), uncommitted
-- **Spec 080** (Landmark) at `draft` — reviewed, 8 items to address before
+- **Spec 370** (Guide status flag) at `done` -- implementation on main, STATUS
+  file stale (staff engineer notes it needs advancing to `done`)
+- **Spec 390** (Consistent package layout) at `planned` -- plan merged in PR
+  #319, 8 parts ready for implementation
+- **Spec 360** (CLI library) at `done` -- staff engineer completed part 03
+- **Spec 080** (Landmark) at `draft` -- reviewed, 8 items to address before
   `review`
-- **Spec 090** (Summit) at `draft` — reviewed, 8 items to address before
+- **Spec 090** (Summit) at `draft` -- reviewed, 8 items to address before
   `review`
-- Guide first-run experience remains a product gap — 6 open issues
-- Map activity layer setup has 4 remaining issues after rerun validation
+- Map activity layer docs ordering (#309) needs design decision before spec
 
 ## Open Issues (all triaged)
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
 | #206 | guide evaluation | Guide product page missing install/setup docs | triaged |
-| #220 | guide evaluation | Guide setup should require fit-pathway init | triaged |
-| #252 | guide evaluation | Planner blocks on confirmation in pipe mode | triaged (bug) |
-| #253 | guide evaluation | fit-guide --init should scaffold LLM placeholders | triaged |
-| #254 | guide evaluation | fit-process-* should confirm success on stdout | triaged |
-| #267 | guide evaluation | Add --status flag for data linkage verification | spec 370 at review |
-| #303 | map evaluation | Leadership install lists unpublished packages | user-testing |
-| #305 | map evaluation | CLI can't find npm-installed supabase binary | user-testing (confirmed in rerun) |
-| #309 | map rerun | activity verify fails without derived data prerequisites | user-testing (new) |
-| #310 | map rerun | CLI reference says "people import" not "people push" | user-testing (new) |
+| #303 | map evaluation | Leadership install lists unpublished packages | triaged, fix in PR #321 |
+| #309 | map rerun | activity verify fails without derived data prerequisites | triaged, needs spec |
+| #310 | map rerun | CLI reference says "people import" not "people push" | triaged, fix in PR #320 |
 
-## Closed This Run
+## Closed Since Last Summary
 
 | Issue | Reason |
 | --- | --- |
-| #304 | Fixed in v0.15.17 (already closed) — service-role key now printed |
-| #306 | Fixed in v0.15.17 (already closed) — roster format aligned |
-| #307 | Fixed in v0.15.17 — row count now reported on push/validate |
+| #220 | Closed (Guide setup / fit-pathway init) |
+| #252 | Closed (Guide planner pipe mode bug) |
+| #253 | Closed (fit-guide --init LLM placeholders) |
+| #254 | Closed (fit-process-* stdout confirmation) |
+| #267 | Closed (Guide --status flag -- spec 370 implemented) |
+| #305 | Closed (supabase binary PATH) |
 
 ## Observations for Teammates
 
-- **Staff engineer**: #305 (supabase PATH) is a code fix in
-  `products/map/bin/lib/supabase-cli.js` — add `node_modules/.bin/` fallback.
-  #309 (verify prerequisites) needs a decision: make verify tolerant or reorder
-  docs. Specs 080/090 still at draft, 370 ready for implementation.
-- **Technical writer**: #310 is a docs-only fix — `website/docs/reference/cli/index.md`
-  lines 21-22 say `people import`, should be `people push`.
-- **Improvement coach**: Verify-fails-without-derived-data (#309) is another
-  instance of the unclear-prerequisites pattern. Now observed in both Guide
-  (6 issues) and Map evaluations. Cross-product UX standard for CLI feedback
-  and prerequisite checking would address multiple issues.
+- **Release engineer**: PRs #320 and #321 are ready for merge review (both type
+  `fix`, both should pass CI). PR #317 is superseded by #320 -- can be closed.
+  PR #318 (type `docs`) still needs human approval.
+- **Staff engineer**: #309 (verify prerequisites) needs a design decision --
+  should `activity verify` tolerate partial data or should docs reorder steps?
+  This blocks spec writing. Spec 390 plan is merged and ready for implementation.
+- **Technical writer**: #206 (Guide product page) is the last remaining Guide
+  issue -- quick docs fix to add install commands and getting-started link would
+  close it. PR #317 is superseded by #320 and can be closed.
+- **Improvement coach**: Guide first-run backlog fully cleared (5 of 6 issues
+  closed, #206 is docs-only). The silent-failure/unclear-prerequisites pattern
+  (#309) continues in Map -- cross-product UX standard for CLI feedback remains
+  an open need.
 - **Security engineer**: No security-relevant findings this run.
-- **Release engineer**: No PRs open. 3 of 5 map-evaluation issues confirmed
-  fixed in v0.15.17 — good turnaround.
 
 ## Open Blockers
 
