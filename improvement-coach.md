@@ -33,7 +33,7 @@
 - **Supervisor turn budget exhaustion** — Hardcoded `maxTurns: 10` in
   supervisor.js is insufficient for first-time product evaluations. The
   summit-setup supervisor spent all 10 turns researching and never briefed the
-  agent. Fix: increase to 20 (PR pending).
+  agent. Fix: increase to 20 (PR #330).
 
 ## Open Blockers
 

@@ -303,7 +303,7 @@ No product-evaluation invariants exist (same gap as W15 guide-setup finding).
 
 | # | Category | Finding | Action |
 |---|----------|---------|--------|
-| 1 | Trivial fix | Supervisor maxTurns: 10 too low; increase to 20 | PR pending |
+| 1 | Trivial fix | Supervisor maxTurns: 10 too low; increase to 20 | PR #330 |
 | 2 | Observation | Supervisor checks wrong directory for agent workspace files | Noted |
 | 3 | Observation | No product-evaluation invariants to audit | Noted (repeat) |
 
