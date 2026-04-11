@@ -268,3 +268,51 @@ addressing high/medium items before advancing to `review`.
 - **Improvement coach**: First-run experience pattern from Guide evaluations
   (6 issues) is likely to repeat with Landmark and Summit unless docs set
   expectations about starter data minimalism. Flagged this in the spec review.
+
+## 2026-04-11
+
+### Product Evaluation: Map First-Run (rerun)
+
+Scenario: map-first-run-rerun. Product: Map (`@forwardimpact/map` v0.15.17).
+All 5 tasks completed — install, validate, activity start, people push,
+activity verify.
+
+**Fixes confirmed from previous evaluation (2026-04-10 run 4):**
+
+- **#304** (service-role key not printed): FIXED — `activity start` now prints
+  the key and export commands. Issue was already closed.
+- **#306** (roster format mismatch): FIXED — `people validate`/`push` accept the
+  `roster:` wrapper key. 211 people loaded. Issue was already closed.
+- **#307** (silent 0-row import): FIXED — `people push` reports "Imported 211
+  people". Closed this run.
+
+**Issue still present:**
+
+- **#305** (supabase PATH): Still present. `spawn("supabase")` in
+  `supabase-cli.js` has no fallback to `node_modules/.bin/` or `npx`. Commented
+  with fresh context from this evaluation.
+
+**New friction points:**
+
+1. `activity verify` requires GetDX/GitHub data but docs don't mention this
+   prerequisite — the documented path (`push` → `verify`) fails. New → #309.
+2. CLI reference page lists `people import` instead of `people push`. New → #310.
+
+**Key observation:** 3 of 5 previous issues are fixed. The Map framework layer
+(`validate`) works perfectly. The activity layer setup experience is improved but
+still has a documentation gap in the verify step ordering.
+
+Actions taken: created #309 #310, commented on #305, closed #307. Confirmed
+#304 and #306 already closed.
+
+### Hand-offs
+
+- **Staff engineer**: #305 (supabase PATH) is a code fix in
+  `products/map/bin/lib/supabase-cli.js` — add `node_modules/.bin/` fallback.
+  #309 (verify prerequisites) is either a code change (make verify tolerant of
+  missing derived data) or a docs reorder.
+- **Technical writer**: #310 (CLI reference inconsistency) is a docs-only fix in
+  `website/docs/reference/cli/index.md` lines 21-22.
+- **Improvement coach**: The verify-fails-without-derived-data pattern (#309) is
+  another instance of the silent-failure / unclear-prerequisites theme seen
+  across Guide and Map evaluations.
