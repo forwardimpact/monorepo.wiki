@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-08
+**Last run**: 2026-04-11
 
 ## Agent Coverage
 
@@ -13,7 +13,7 @@
 | security-update | never (no trace artifacts) |
 | security-audit | never (no trace artifacts) |
 | plan-specs | never (no trace artifacts) |
-| implement-plans | never (no trace artifacts) |
+| implement-plans | 2026-04-11 |
 | release-review | never (no trace artifacts) |
 
 ## Recurring Patterns
@@ -26,8 +26,9 @@
   agents write to `/tmp/agent-memory/`, Stop hook copies back.
 - **Signal-to-noise in agent profiles** — All five agents trimmed to 40-60 line
   Workflow/Constraints structure.
-- **Task text → full workflow activation** — Two task texts only triggered
-  analysis. Both now use "verb + act on findings" pattern.
+- **Task text → full workflow activation** — Three task texts only triggered
+  analysis. All now use "verb + act on findings" pattern or include explicit
+  selection criteria. Approaching saturation — same root cause each time.
 
 ## Open Blockers
 
@@ -48,3 +49,6 @@
 - **Formatting regressions on main** — Release engineer fixed formatting on main
   for four consecutive runs in W15 alone (W14 also had fixes). PRs are merging
   without passing format checks. Pre-merge formatting gates are not enforced.
+- **Staff engineer**: Spec 370 STATUS was stale at `planned` (implementation
+  already on main). Fixed in PR #325. The implement-plans workflow hit this
+  ghost target on 2026-04-11 — always advance STATUS to `done` after final push.
