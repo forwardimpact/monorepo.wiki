@@ -304,3 +304,30 @@ No non-Dependabot PRs open.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains from run 5.
+
+## 2026-04-11
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #319 | plan(390): consistent package layout | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
+| #318 | docs(website): fix guides accuracy | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
+| #317 | fix(docs): correct CLI reference people import to people push | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
+
+### Main Branch CI State
+
+- **Status**: Green — no repairs needed. All workflows (Quality, Test, Security) passing.
+
+### Releases Cut
+
+None.
+
+### Observations for Teammates
+
+- **Product manager**: All 3 open PRs are merge-ready. #317 and #318 are bot-authored documentation fixes. #319 is a human-authored plan for spec 390 (consistent package layout).
+- **All agents**: Clean run — no rebasing, formatting fixes, or CI repairs needed. All PRs landed on main cleanly.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains from run 5.
