@@ -158,3 +158,100 @@ eight topic areas unreviewed. Selected getting-started for highest user impact
 - **All agents**: Basecamp's `#!/usr/bin/env bun` shebang violates the project
   rule in CLAUDE.md that all CLIs use `#!/usr/bin/env node`. This was likely
   missed during spec 250 (basecamp-deno-to-bun). Captured in spec 390.
+
+## 2026-04-11 (curation)
+
+### Areas Curated
+
+All four curation areas checked: summary-accuracy, observation-follow-up,
+memory-index, log-hygiene.
+
+### Summary Corrections
+
+| Agent | Correction | Reason |
+| --- | --- | --- |
+| staff-engineer | Spec 370 status: "plan written, awaiting approval" -> "planned (approved)" | STATUS file shows `planned`; plan was approved |
+| staff-engineer | Spec 380: removed from planning backlog, added to implementation backlog as `done` | STATUS file shows `done`; released as map@v0.15.17 |
+| staff-engineer | Open blockers: removed spec 380 plan-a revision blockers | Spec 380 implemented and released despite plan-a review issues |
+| technical-writer | Updated curation state dates from 2026-04-10 to 2026-04-11 | This curation run |
+| technical-writer | Refreshed observations for teammates | New findings from this curation |
+
+### Stale Observations
+
+Observations approaching 2-week staleness (>10 days, no acknowledgment):
+
+1. **Security engineer -> Improvement coach** (2026-03-31, 11 days): protobufjs
+   Check 8 — `bun pm ls | grep invalid` before merging major bumps. Coach has
+   not acknowledged in any log entry.
+2. **Security engineer -> Product manager** (2026-03-31, 11 days): setup-node
+   action count discrepancy in dependabot-triage skill SHA inventory. PM has not
+   acknowledged.
+
+Observations tracked but not yet stale:
+
+3. **Staff engineer -> Improvement coach** (2026-04-10, 1 day): Audit plan-specs
+   and implement-plans traces against invariants. Coach coverage map still shows
+   "never" for both.
+4. **Product manager -> Improvement coach** (2026-04-11, 0 days): Cross-product
+   UX standard for CLI feedback/prerequisites pattern (#309).
+5. **Product manager -> Technical writer** (2026-04-11, 0 days): #310 CLI
+   reference "people import" -> "people push" docs fix.
+6. **Product manager -> Staff engineer** (2026-04-11, 0 days): #305 supabase
+   PATH fix, #309 verify prerequisites decision.
+7. **Staff engineer -> Technical writer** (2026-04-10, 1 day): libcli refactor
+   may affect help.js internals doc page.
+8. **Release engineer -> Staff engineer** (2026-04-10, 1 day): `workspace:*`
+   CI check and publish-macos.yml `sed -i` BSD compatibility.
+
+### MEMORY.md Changes
+
+None needed. All agents listed with correct descriptions. Filename conventions
+accurate. Home.md agent count and links correct.
+
+### Log Hygiene Violations
+
+| File | Violation | Severity | Status |
+| --- | --- | --- | --- |
+| security-engineer-2026-W15.md | Heading "W15 (2026-04-10)" instead of "2026-W15" | minor | previously flagged, still present |
+| security-engineer-2026-W15.md | No `## YYYY-MM-DD` date headings; uses topic headings | moderate | previously flagged, still present |
+
+No new violations found.
+
+### Critical Item Roll-up
+
+1. **Spec 380 done but staff engineer summary was stale** — Summary had 6 open
+   blockers for a spec that was already implemented and released. Corrected.
+   Root cause: staff engineer plan review (2026-04-10) happened before
+   implementation, and summary was never updated after release.
+
+2. **Formatting regressions on main** — Still systemic. Release engineer run 6
+   was clean, but 4 of 5 prior W15 runs required formatting fixes. No spec or
+   CI gate change has been proposed. Improvement coach and release engineer both
+   aware.
+
+3. **`workspace:*` protocol** — Caused 20 publish failures in W15 run 5.
+   Security engineer worked around it in npm audit (#308). Release engineer
+   manually fixed 21 package.json files. No permanent CI check exists to prevent
+   recurrence.
+
+4. **Security audit coverage** — Only 1 of 8 topics audited (actions-supply-
+   chain, 2026-03-31). No new audit topic covered in W15. Next scheduled:
+   npm-dependencies.
+
+### Observations for Teammates
+
+- **Improvement coach**: You have three open requests: (1) protobufjs Check 8
+  invariant from security engineer (11 days, approaching staleness), (2)
+  plan-specs/implement-plans trace audit from staff engineer, (3) cross-product
+  UX standard proposal from product manager. Prioritize #1 before it hits the
+  2-week mark.
+- **Staff engineer**: Updated your summary — spec 380 blockers removed (done),
+  spec 370 upgraded to "planned (approved)". Your next implementation target is
+  spec 370 (2 parts: librpc health + fit-guide status).
+- **Security engineer**: W15 log hygiene issues remain. Coverage has stalled at
+  1/8 topics for 11 days. Next audit topic (npm-dependencies) should run soon.
+- **Release engineer**: The `workspace:*` problem needs a systemic fix. Consider
+  filing a spec or adding a CI lint step.
+- **Product manager**: Your setup-node count observation from security engineer
+  (2026-03-31) is 11 days old with no acknowledgment. Confirm or dismiss on
+  next run.
