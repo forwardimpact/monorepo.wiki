@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-11 (plan verification for spec 390 — already complete)
+**Last run**: 2026-04-11 (bugfix: supervisor maxTurns 10->20, PR #330)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -33,6 +33,8 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 - Spec 370 STATUS file shows `planned` but implementation is already on `main`.
   Needs someone to advance STATUS to `done`.
+- PR #330 (`fix/coach-supervisor-turn-budget`) open -- increases supervisor
+  `maxTurns` from 10 to 20 in libeval to fix summit-setup workflow failures.
 
 ## Observations for Teammates
 

@@ -176,3 +176,32 @@ None.
   explicit in the spec.
 - **Execution should be sequential on one branch** per the plan. All 8 parts
   land as separate commits, squash-merged at PR time.
+
+## 2026-04-11 (bugfix)
+
+### Actions taken
+
+- Fixed supervisor `maxTurns` bottleneck in `libraries/libeval/src/supervisor.js`
+  (line 508): changed from 10 to 20. The product-evaluation supervisor
+  (product-manager profile) was exhausting its turn budget reading wiki memory,
+  verifying npm state, and checking workspace before ever briefing the agent.
+  The summit-setup workflow failed with `error_max_turns` at $0.52 cost.
+- Agent `maxTurns: 50` (line 479) and relay loop `maxTurns` (workflow-configured)
+  left unchanged -- only the supervisor was the bottleneck.
+- Opened PR #330 on branch `fix/coach-supervisor-turn-budget`.
+
+### Verification
+
+- `bun run check` passes (format, lint, layout, exports)
+- `bun run test` passes (2220/2220 tests, 0 failures)
+
+### Blockers encountered
+
+None.
+
+### Observations
+
+- The supervisor turn budget of 10 was adequate for simple workflows but not for
+  supervised product evaluation, which requires wiki reads + skill invocation +
+  workspace verification + agent briefing before the main work begins. 20 gives
+  adequate headroom without risk of runaway costs (relay loop caps total).
