@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-10
+**Last run**: 2026-04-11
 
 ## Curation State
 
@@ -13,8 +13,19 @@
 
 ## Documentation Review State
 
-No documentation reviews performed yet. First run focused on wiki curation
-(bootstrapping technical-writer wiki presence).
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | never |
+| `reference` | never |
+| `internals` | never |
+| `product-pages` | never |
+| `root-docs` | never |
+| `llms-txt-and-seo` | never |
+| `cross-page-consistency` | never |
+
+Last review found 3 critical CLI command errors (fixed) and 2 structural gaps
+(spec 390).
 
 ## Open Blockers
 

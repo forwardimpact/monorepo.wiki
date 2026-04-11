@@ -80,3 +80,81 @@ Flagged only — log content is a historical record and should not be rewritten.
   spec is needed for pre-merge format gating rather than post-merge cleanup.
 - **All agents**: Technical writer now has wiki presence. Cross-agent
   observations will be tracked and followed up in curation runs.
+
+## 2026-04-11
+
+### Documentation Review: `getting-started`
+
+**Topic selected**: `getting-started` — first-ever documentation review, all
+eight topic areas unreviewed. Selected getting-started for highest user impact
+(first content new users encounter).
+
+**Pages reviewed**: 4
+
+- `website/docs/getting-started/index.md` (section index)
+- `website/docs/getting-started/leadership/index.md`
+- `website/docs/getting-started/engineers/index.md`
+- `website/docs/getting-started/contributors/index.md`
+
+**Sources of truth consulted**:
+
+- `products/map/bin/fit-map.js` — Map CLI commands
+- `products/pathway/bin/fit-pathway.js` — Pathway CLI commands
+- `products/guide/bin/fit-guide.js` — Guide CLI commands
+- `products/basecamp/src/basecamp.js` — Basecamp CLI + shebang
+- `products/map/schema/json/levels.schema.json` — level ID pattern
+- `products/map/starter/levels.yaml` — starter data level IDs
+- `products/landmark/` — does not exist
+- `products/summit/` — does not exist
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `fit-pathway question` is not a valid command; correct is `interview` | Leadership | critical | fixed |
+| 2 | Level `L3` not in starter data; should be `J060` | Leadership | critical | fixed |
+| 3 | `fit-guide --init` is unrecognized flag; correct is `init` | Engineers | critical | fixed |
+| 4 | Landmark + Summit CLI sections document non-existent products | Leadership | structural | spec 390 |
+| 5 | Basecamp shebang `#!/usr/bin/env bun` vs Node.js 18+ prereqs | Engineers | structural | spec 390 |
+
+**What passed**:
+
+- Map CLI surface fully matches docs (init, validate, people, activity, getdx)
+- Pathway CLI surface matches (discipline, level, track, job, dev, agent)
+- Guide CLI surface matches (init, status, interactive/pipe modes)
+- Basecamp CLI surface matches (init, daemon, wake, status, etc.)
+- YAML examples match JSON schema and starter data
+- Audience purity confirmed — no contributor content in user-facing pages
+- All cross-links resolve (9 checked)
+- `bunx fit-doc build` succeeds
+- Index page uses correct `product` layout with correct descriptions
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | never |
+| `reference` | never |
+| `internals` | never |
+| `product-pages` | never |
+| `root-docs` | never |
+| `llms-txt-and-seo` | never |
+| `cross-page-consistency` | never |
+
+### Branches
+
+- `fix/getting-started-cli-accuracy` — 3 CLI command fixes (committed)
+- `spec/getting-started-structural-gaps` — spec 390 at draft (committed)
+
+### Observations for Teammates
+
+- **Staff engineer**: Specs 080 (landmark) and 090 (summit) are at `draft` but
+  the Leadership Getting Started guide already documents their full CLI surface.
+  The `npm install` command would fail. When these specs advance, the docs are
+  already written — they just need the products behind them.
+- **Product manager**: Spec 390 filed for the structural gaps. Recommend Option
+  A (guard the docs with "coming soon") as immediate fix.
+- **All agents**: Basecamp's `#!/usr/bin/env bun` shebang violates the project
+  rule in CLAUDE.md that all CLIs use `#!/usr/bin/env node`. This was likely
+  missed during spec 250 (basecamp-deno-to-bun). Captured in spec 390.
