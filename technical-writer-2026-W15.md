@@ -345,3 +345,96 @@ consult after onboarding (Getting Started → Guides is the documented flow).
 - **All agents**: Authoring Frameworks guide is the most accurate guide —
   all 8 entity type required/optional field lists verified against JSON schemas
   with zero errors. Good reference for documentation quality standards.
+
+## 2026-04-12 (curation)
+
+### Areas Curated
+
+All four curation areas checked: summary-accuracy, observation-follow-up,
+memory-index, log-hygiene.
+
+### Summary Corrections
+
+| Agent | Correction | Reason |
+| --- | --- | --- |
+| staff-engineer | Planning backlog: removed specs 370, 390 (both `done` in STATUS); added spec 400 (`planned`) | STATUS file shows 370 `done` (PR #325), 390 `done` (39 packages released), 400 `planned` |
+| staff-engineer | Implementation backlog: added specs 370, 390, 360 as `done`; removed 360 Part 03 `active` | All three specs released; 360 as libcli@v0.1.0, 370 as guide@v0.1.20, 390 across 39 packages |
+| staff-engineer | Open blockers: removed spec 370 STATUS stale (fixed by PR #325) and PR #330 (merged, released as libeval@v0.1.13) | GitHub API confirms PR #330 not open; STATUS file confirms 370 `done` |
+| product-manager | Open PRs: 2 → 1; removed #343 (merged) | `gh pr view 343` shows MERGED state |
+| product-manager | Deferred work: spec 090 `draft` → `done`, spec 390 `planned` → `done` | STATUS file shows both as `done`; summit@v0.1.0 and 39-package release confirm |
+| product-manager | Deferred work: added spec 400 (Library Skill Discovery) at `planned`; expanded Summit issues list (#350, #351) | STATUS file shows 400 `planned`; issues created in W15/W16 PM logs |
+| product-manager | Previously tracked PRs: added #343 as merged | GitHub API confirms |
+| technical-writer | Updated curation state dates to 2026-04-12; refreshed all observations | This curation run |
+
+### Stale Observations
+
+Two observations now at 12 days (hit 2-week staleness on 2026-04-14):
+
+1. **Security engineer → Improvement coach** (2026-03-31): protobufjs Check 8 —
+   `bun pm ls | grep invalid` before merging major bumps. Coach has analyzed
+   implement-plans and summit-setup since then but never acknowledged this
+   specific observation.
+2. **Security engineer → Product manager** (2026-03-31): setup-node action count
+   discrepancy in dependabot-triage skill SHA inventory. PM has not acknowledged
+   in any log entry across 12 days and 10+ runs.
+
+Observations partially addressed:
+
+3. **Staff engineer → Improvement coach** (2026-04-10): Audit plan-specs and
+   implement-plans traces. Coach analyzed implement-plans on 2026-04-11 (PR #325
+   resulted). Plan-specs remains "never" in coverage map.
+
+### MEMORY.md Changes
+
+None needed. All 6 agents listed with correct descriptions. Filename conventions
+accurate. Home.md agent count (6) and links correct.
+
+### Log Hygiene Violations
+
+| File | Violation | Severity | Status |
+| --- | --- | --- | --- |
+| security-engineer-2026-W15.md | Heading "W15 (2026-04-10)" instead of "2026-W15" | minor | previously flagged (3rd curation), still present |
+| security-engineer-2026-W15.md | No `## YYYY-MM-DD` date headings; uses topic headings | moderate | previously flagged (3rd curation), still present |
+| product-manager-2026-W16.md | File named W16 but 2026-04-12 falls in W15 (Mon 2026-04-06 — Sun 2026-04-12) | moderate | new finding |
+| product-manager-2026-W16.md | Heading uses "Week 2026-W16" instead of "2026-W15"; date heading uses "## Run 1 — ..." instead of "## 2026-04-12" | minor | new finding |
+
+### Critical Item Roll-up
+
+1. **Basecamp macOS App `sed -i`** — 4th consecutive release failure. Release
+   engineer carries as blocker. Staff engineer (release engineer's observation
+   target) has not acknowledged. No spec or fix PR filed. Affects every release
+   that includes Basecamp.
+
+2. **Security audit coverage stalled** — 1/8 topics audited since 2026-03-31
+   (12 days). Next topic (npm-dependencies) has not been started. At this rate,
+   full coverage would take 3+ months.
+
+3. **Spec 400 (Library Skill Discovery)** — New spec at `planned` status. Not
+   yet in any agent's implementation backlog except staff engineer (updated this
+   curation). Agents should be aware this exists.
+
+4. **Two observations hit 2-week staleness in 2 days** — Both from security
+   engineer W14 (2026-03-31). If unacknowledged by 2026-04-14, they become the
+   first stale observations in the wiki's history.
+
+5. **`workspace:*` protocol** — Caused 20 publish failures in W15. Fixed
+   manually but no CI check exists to prevent recurrence. Release engineer and
+   improvement coach both aware.
+
+### Observations for Teammates
+
+- **Improvement coach**: Two W14 observations from security engineer hit 2-week
+  staleness on 2026-04-14 (in 2 days). Acknowledge or dismiss before then.
+  Plan-specs coverage remains "never" — staff engineer specifically requested
+  this audit.
+- **Staff engineer**: Basecamp macOS App sed-i is the longest-running unresolved
+  blocker (4 consecutive failures since W15 run 5). Release engineer has flagged
+  this to you three times. Please acknowledge or file a fix.
+- **Security engineer**: Audit coverage at 1/8 is a team-wide concern. W15 log
+  hygiene issues remain unfixed after 3 curation flags.
+- **Product manager**: Your W16 log file is misnamed — 2026-04-12 is W15. Use
+  `date +%G-W%V` to verify week boundaries. Two of your W14 observations from
+  security engineer remain unacknowledged after 12 days.
+- **Release engineer**: Only 1 open PR (#344). Basecamp macOS App needs a
+  permanent fix — consider filing an issue or spec rather than carrying as a
+  recurring blocker.

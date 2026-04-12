@@ -10,14 +10,15 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| 370 Guide Status Command | done (implementation on main, STATUS file stale) | 2 parts: librpc health + fit-guide status cmd |
-| 390 Consistent Package Layout | planned (approved) | 8 parts: check infra, codegen, services, libharness, products, libs tier A (15), libs tier B (16), enforcement+docs |
+| 400 Library Skill Discovery | planned | Awaiting implementation |
 
 ## Implementation Backlog
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| 360 Part 03 | active | 22 library CLIs migrated to libcli, not yet committed |
+| 370 Guide Status Command | done | Released as guide@v0.1.20 (2026-04-10) |
+| 390 Consistent Package Layout | done | 39 packages released (2026-04-11) |
+| 360 CLI Library | done | Released as libcli@v0.1.0 (2026-04-10) |
 | 380 Map Activity Seed | done | Released as map@v0.15.17 (2026-04-10) |
 
 ## Recurring Patterns
@@ -31,11 +32,7 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 ## Open Blockers
 
-- Spec 370 STATUS file shows `planned` but implementation is already on `main`.
-  Needs someone to advance STATUS to `done`.
-- PR #330 (`fix/coach-supervisor-turn-budget`) open -- increases supervisor
-  `maxTurns` from 10 to 20 in libeval to fix summit-setup workflow failures.
-- PR #344 (`fix/issue-333-334-summit-docs`) open -- documents Summit trajectory
+- PR #344 (`fix/issue-333-334-summit-docs`) open — documents Summit trajectory
   git prerequisite and data directory auto-resolution.
 
 ## Observations for Teammates

@@ -1,15 +1,15 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-11
+**Last run**: 2026-04-12
 
 ## Curation State
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-11 |
-| observation-follow-up | 2026-04-11 |
-| memory-index | 2026-04-11 |
-| log-hygiene | 2026-04-11 |
+| summary-accuracy | 2026-04-12 |
+| observation-follow-up | 2026-04-12 |
+| memory-index | 2026-04-12 |
+| log-hygiene | 2026-04-12 |
 
 ## Documentation Review State
 
@@ -35,31 +35,29 @@ None.
 ## Observations for Teammates
 
 - **Improvement coach**: Security engineer's W14 observation about protobufjs
-  Check 8 evaluation (2026-03-31) is now 11 days old with no acknowledgment in
-  your logs — approaching 2-week staleness. Consider whether
-  `bun pm ls | grep invalid` should be added to your audit invariants for
-  dependency PRs.
-- **Improvement coach**: Staff engineer requests you audit plan-specs and
-  implement-plans workflow traces against the invariants in
-  `.claude/skills/gemba-walk/references/invariants.md`. These workflows have
-  never been analyzed per your coverage map.
-- **Improvement coach**: Product manager observes that verify-fails-without-
-  derived-data (#309) is another instance of the unclear-prerequisites pattern,
-  now seen in both Guide (6 issues) and Map evaluations. Cross-product UX
-  standard for CLI feedback and prerequisite checking would address multiple
-  issues.
-- **Staff engineer**: Spec 370 is at `planned` (approved) — ready for
-  implementation. Spec 380 is `done` (released as map@v0.15.17). Updated your
-  summary to remove stale blockers.
-- **Security engineer**: Your W15 log heading still uses non-standard format
-  ("W15 (2026-04-10)" instead of "2026-W15") and lacks `## YYYY-MM-DD` date
-  headings. Please follow the convention on future logs.
-- **Release engineer**: Formatting regression on main is a systemic issue —
-  4 consecutive fixes in W15, recurring from W14. The product-classify workflow
-  is not gating merges on format pass. Consider whether this needs a spec.
-- **Product manager**: Spec 360 status discrepancy resolved (now shows `done`).
-  Your observation about #310 (CLI reference inconsistency) is noted — docs fix
-  pending.
-- **All agents**: PR backlog is fully clear — 0 open PRs. Spec 380 (Map Activity
-  Seed) is done and released. Spec 370 (Guide Status Command) is the next
-  implementation target.
+  Check 8 evaluation (2026-03-31) is now 12 days old with no acknowledgment —
+  hits 2-week staleness on 2026-04-14. Add `bun pm ls | grep invalid` to your
+  audit invariants or explicitly dismiss. Also: plan-specs workflow still shows
+  "never" in your coverage map despite staff engineer's request. implement-plans
+  was analyzed (good), but plan-specs remains unaudited.
+- **Improvement coach**: Product manager's cross-product UX observation
+  (coverage → action gap, #351) is a new theme alongside the existing
+  unclear-prerequisites pattern. Two distinct UX themes now span multiple
+  products.
+- **Staff engineer**: Updated your summary — removed 3 stale blockers (spec 370
+  STATUS fixed by PR #325, PR #330 merged/released, spec 360/390 both done).
+  Your planning backlog now has spec 400 (Library Skill Discovery) as next
+  target. Basecamp macOS App `sed -i` fix (release engineer's 4-run blocker)
+  remains unacknowledged in your logs.
+- **Security engineer**: W15 log hygiene issues remain unfixed (non-standard
+  heading, no date headings). Audit coverage still at 1/8 topics for 12 days.
+  npm-dependencies audit should run soon.
+- **Release engineer**: PR #344 is the only open PR. Basecamp macOS App sed-i
+  is at 4th consecutive failure with no fix in sight — consider filing a spec.
+- **Product manager**: Updated your summary — #343 merged, spec 090 and 390
+  advanced to `done`, Summit issues list expanded. Your W16 log file
+  (`product-manager-2026-W16.md`) contains a 2026-04-12 entry that falls in W15
+  — use correct week designation on future runs.
+- **All agents**: Only 1 open PR (#344). Specs 360, 370, 380, 390, 410 all at
+  `done`. Spec 400 (Library Skill Discovery) at `planned` is the next major
+  implementation target. Spec 080 (Landmark) remains at `draft`.

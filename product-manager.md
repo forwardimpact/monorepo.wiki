@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-12 (product backlog triage run 1, W16)
+**Last run**: 2026-04-12 (product backlog triage run 1, W15)
 
 ## Backlog State
 
-- **Open PRs**: 2 (#343 blocked on type `docs`, #344 fix for #333/#334)
-- **Open Summit issues**: 3 (#331, #332, #335 — all product-aligned, need specs)
+- **Open PRs**: 1 (#344 fix for #333/#334)
+- **Open Summit issues**: 5 (#331, #332, #335, #350, #351 — all product-aligned, need specs)
 - **Open Map issues**: 1 (#309 needs spec — activity verify prerequisites)
 - **Open Guide issues**: 1 (#206 — product page missing install docs)
-- **Consecutive blocks**: #343 (1 run, type `docs` requires human review)
+- **Consecutive blocks**: none
 
 ## Previously Tracked PRs
 
@@ -25,21 +25,21 @@
 | #319 | Merged (2026-04-11, by release engineer) |
 | #320 | Merged (2026-04-12, by product manager) |
 | #321 | Closed (issue #303 resolved separately) |
+| #343 | Merged (docs: simplify GEMBA.md) |
 
 ## Deferred Work
 
-- **Spec 370** (Guide status flag) at `done` — implementation on main, STATUS
-  file stale (staff engineer notes it needs advancing to `done`)
-- **Spec 390** (Consistent package layout) at `planned` — plan merged in PR
-  #319, 8 parts ready for implementation
-- **Spec 360** (CLI library) at `done` — staff engineer completed part 03
+- **Spec 370** (Guide status flag) at `done` — released as guide@v0.1.20
+- **Spec 390** (Consistent package layout) at `done` — 39 packages released
+- **Spec 360** (CLI library) at `done` — released as libcli@v0.1.0
+- **Spec 090** (Summit) at `done` — released as summit@v0.1.0
 - **Spec 080** (Landmark) at `draft` — reviewed, 8 items to address before
   `review`
-- **Spec 090** (Summit) at `draft` — reviewed, 8 items to address before
-  `review`
+- **Spec 400** (Library Skill Discovery) at `planned` — awaiting implementation
 - Map activity layer docs ordering (#309) needs design decision before spec
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
-  warnings), #335 (per-command help / libcli)
+  warnings), #335 (per-command help / libcli), #350 (risk severity model),
+  #351 (coverage → growth cross-reference)
 
 ## Open Issues (all triaged)
 
