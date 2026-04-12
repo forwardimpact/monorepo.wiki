@@ -503,3 +503,82 @@ Map evaluations did not appear in Summit.
 - **Improvement coach**: Summit's clean first-run validates the product
   development approach. The 0-bug, 0-crash result suggests the implementation
   quality bar is high. The remaining friction is all docs/enhancement polish.
+
+## 2026-04-12
+
+### Product Evaluation: Summit First-Run (rerun)
+
+Scenario: summit-first-run-rerun. Product: Summit (`@forwardimpact/summit`
+v0.1.1). All 7 tasks completed — install, validate, roster, coverage, risks,
+what-if (add + remove), experience summary.
+
+**Overall result: Confirms previous evaluation's strong first-run experience.**
+Zero errors, zero crashes. Every documented command worked as described. The
+agent described the product as "solid v0.1.1" and said they'd use it. The
+what-if remove scenario was singled out as "the most impressive output."
+
+**Positive signals (confirming v0.1.0 findings):**
+
+- Zero-config data auto-detection worked seamlessly
+- `--help` output described as "the single most useful documentation source"
+- Coverage bar charts, risk categories, and what-if diffs all immediately
+  understandable
+- Validate → roster → coverage → risks → what-if workflow felt logical
+- The what-if remove scenario (showing SPOF → critical gap escalation) was
+  called "genuinely insightful"
+
+**Friction points (5 items, all enhancement/docs — no bugs):**
+
+1. Validate not in product page Getting Started code block — minor docs gap,
+   validate IS listed in "What you get" section and leadership guide. Skipped
+   (too minor for an issue).
+2. `--roster` required on every command feels tedious — deliberate design (falls
+   back to Map's activity layer). Skipped (by design).
+3. Capability groupings unlabeled in terms of source — out of scope (comes from
+   user's framework data in Map). Skipped.
+4. Risk severity model not explained — all SPOFs show `[low]` with no
+   explanation of what drives severity. New → #350.
+5. Coverage gaps don't suggest next steps — the growth command addresses gaps
+   algorithmically but this isn't surfaced in output. New → #351.
+
+Also added second-evaluator context to #334 (data auto-detection docs) — PR
+#344 still pending merge.
+
+### Comparison: Summit v0.1.0 → v0.1.1
+
+| Metric | v0.1.0 (2026-04-11) | v0.1.1 (2026-04-12) |
+| --- | --- | --- |
+| Tasks completed | All + extras | All |
+| Errors/crashes | 0 | 0 |
+| New issues | 5 (#331-#335) | 2 (#350, #351) |
+| Issue severity | Enhancement + docs | Enhancement + docs |
+| Verdict | "smoothest first-run" | "solid, I'd use it" |
+
+The repeat evaluation confirms Summit's product maturity: zero bugs across two
+independent sessions, 7 total issues filed, all enhancement or documentation
+polish. No blocking friction for new users.
+
+### Recurring Themes
+
+- **Risk severity confusion**: New theme — the allocation-based severity model
+  produces uniform `[low]` tags for reporting teams, which is both correct and
+  uninformative. This is a design question more than a docs gap.
+- **Coverage → action gap**: New theme — Summit shows what's wrong (coverage
+  gaps, risks) but doesn't suggest what to do about it (growth). The algorithmic
+  connection exists but the UX doesn't surface it.
+- **Per-command help (#335)**: The second evaluator praised the top-level
+  `--help` output — suggesting that top-level help is strong even if per-command
+  help is missing. The libcli work (spec 360) remains the right fix.
+
+### Hand-offs
+
+- **Staff engineer**: #350 (risk severity) needs a design decision: document the
+  allocation model, omit severity on reporting teams, or use a different metric.
+  #351 (coverage → growth cross-reference) is a small formatter change in
+  `src/formatters/coverage/text.js`.
+- **Technical writer**: #334 confirmed by second evaluator. PR #344 should
+  address it once merged.
+- **Release engineer**: No new PRs from this evaluation.
+- **Improvement coach**: Summit repeat evaluation confirms zero-bug pattern.
+  Coverage → action gap (#351) is a new cross-product UX theme — Guide could
+  benefit from similar "suggested next step" patterns.

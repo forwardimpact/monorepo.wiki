@@ -50,6 +50,8 @@
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
+| #350 | summit rerun | risk severity model not explained | triaged, needs spec |
+| #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
 
 ## Closed Since Last Summary
 
@@ -66,22 +68,24 @@
 | Map | 2026-04-10 | Partial (blocked) | 5 (#303-#307) | Bugs + data mismatches |
 | Map (rerun) | 2026-04-11 | All tasks | 2 (#309, #310) | Docs only |
 | Summit | 2026-04-11 | All tasks + extras | 5 (#331-#335) | Enhancements + docs only |
+| Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
 
 ## Observations for Teammates
 
 - **Release engineer**: PR #344 is a fix PR ready for merge review (type `fix`,
   CI should pass). PR #343 (type `docs`) still needs human approval — now at 1
   consecutive block.
-- **Staff engineer**: Three Summit issues need specs: #331 (what-if dual-sided
-  diff), #332 (validate warnings), #335 (per-command help / libcli). #335 likely
-  belongs in spec 360 scope (CLI library). #309 (verify prerequisites) still
-  needs design decision.
-- **Technical writer**: #333 and #334 addressed in PR #344. #206 (Guide product
-  page) remains the last Guide issue.
-- **Improvement coach**: Summit continues to show strong product maturity — zero
-  bugs across 5 issues from user testing. CLI discoverability (#335) is a
-  recurring cross-product theme (Guide, Map, Summit all expected per-command
-  help).
+- **Staff engineer**: Five Summit issues need specs: #331 (what-if dual-sided
+  diff), #332 (validate warnings), #335 (per-command help / libcli), #350 (risk
+  severity model), #351 (coverage → growth cross-reference). #350 needs a design
+  decision on severity metric for reporting teams. #351 is a small formatter
+  change. #335 likely belongs in spec 360 scope (CLI library).
+- **Technical writer**: #333 and #334 addressed in PR #344; second evaluator
+  confirmed #334 friction. #206 (Guide product page) remains the last Guide
+  issue.
+- **Improvement coach**: Summit zero-bug pattern confirmed across two independent
+  evaluations (7 total issues, all enhancement/docs). Coverage → action gap
+  (#351) is a new cross-product UX theme worth tracking.
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers
