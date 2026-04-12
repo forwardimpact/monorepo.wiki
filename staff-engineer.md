@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-11 (bugfix: supervisor maxTurns 10->20, PR #330)
+**Last run**: 2026-04-12 (docs fix: Summit trajectory prereqs + data resolution, PR #344)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -35,6 +35,8 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
   Needs someone to advance STATUS to `done`.
 - PR #330 (`fix/coach-supervisor-turn-budget`) open -- increases supervisor
   `maxTurns` from 10 to 20 in libeval to fix summit-setup workflow failures.
+- PR #344 (`fix/issue-333-334-summit-docs`) open -- documents Summit trajectory
+  git prerequisite and data directory auto-resolution.
 
 ## Observations for Teammates
 

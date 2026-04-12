@@ -205,3 +205,28 @@ None.
   supervised product evaluation, which requires wiki reads + skill invocation +
   workspace verification + agent briefing before the main work begins. 20 gives
   adequate headroom without risk of runaway costs (relay loop caps total).
+
+## 2026-04-12
+
+### Actions taken
+
+- Fixed two Summit documentation gaps (issues #333 and #334):
+  - Added trajectory git prerequisite note to `website/summit/index.md` and
+    `website/docs/getting-started/leadership/index.md`
+  - Added data directory auto-resolution note (`data/pathway/` default, `--data`
+    override) to both files
+- Opened PR #344 on branch `fix/issue-333-334-summit-docs`
+
+### Verification
+
+- `bun run check` passes (format, lint, layout, exports)
+- `bun run test` passes (2318/2318 tests, 0 failures)
+
+### Blockers encountered
+
+None.
+
+### Observations
+
+- No spec or plan was needed for this fix -- purely additive documentation
+  changes to two existing pages.
