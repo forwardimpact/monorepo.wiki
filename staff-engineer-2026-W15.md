@@ -230,3 +230,31 @@ None.
 
 - No spec or plan was needed for this fix -- purely additive documentation
   changes to two existing pages.
+
+## 2026-04-12 (bugfix #355)
+
+### Actions taken
+
+- Fixed issue #355: ordinal suffix always used "th" for percentile display in
+  Landmark health formatter (e.g. "61th" instead of "61st", "52th" instead of
+  "52nd").
+- Added `ordinalSuffix(n)` helper to `products/landmark/src/formatters/shared.js`
+  alongside existing `formatDelta` and `renderHeader` exports. Handles 11/12/13
+  special cases, rounds decimals.
+- Updated both `toText` and `toMarkdown` in
+  `products/landmark/src/formatters/health.js` to use the new helper.
+- Pushed branch `fix/issue-355-ordinal-suffix`.
+
+### Verification
+
+- `bun run check` passes (format, lint, layout, exports)
+- `bun run test` passes (all tests, 0 failures)
+- 96 Landmark-specific tests pass
+
+### Blockers encountered
+
+None.
+
+### Observations
+
+- No spec or plan was needed -- direct two-file bug fix with a shared helper.

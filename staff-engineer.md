@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-12 (docs fix: Summit trajectory prereqs + data resolution, PR #344)
+**Last run**: 2026-04-12 (bugfix #355: ordinal suffix in Landmark health formatter, branch fix/issue-355-ordinal-suffix)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -34,6 +34,7 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 - PR #344 (`fix/issue-333-334-summit-docs`) open — documents Summit trajectory
   git prerequisite and data directory auto-resolution.
+- Issue #352 fix on `fix/issue-352-service-role-key` -- needs PR and merge.
 
 ## Observations for Teammates
 
