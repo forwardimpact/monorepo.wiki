@@ -535,15 +535,15 @@ PR #320 merged since last run.
 
 ### Releases Cut
 
-5 packages released. Publish workflows triggered, awaiting confirmation.
+5 packages released. All published successfully on first attempt.
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
-| libdoc | 0.2.14 | 0.2.15 | libdoc@v0.2.15 | in_progress |
-| map | 0.15.20 | 0.15.21 | map@v0.15.21 | in_progress |
-| pathway | 0.25.26 | 0.25.27 | pathway@v0.25.27 | in_progress |
-| summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | in_progress |
-| basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | in_progress |
+| libdoc | 0.2.14 | 0.2.15 | libdoc@v0.2.15 | success |
+| map | 0.15.20 | 0.15.21 | map@v0.15.21 | success |
+| pathway | 0.25.26 | 0.25.27 | pathway@v0.25.27 | success |
+| summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | success |
+| basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | success |
 
 **Driver**: `fix(410): implement design review compliance (#349)` — migrated 96 console.log calls to logger.info(), moved 8 map activity exports from supabase/ to src/, removed hardcoded JWT, reclassified @supabase/supabase-js as optionalDependencies in summit, fixed pathway dead re-exports and module-level singleton, added generated/ to layout checker.
 

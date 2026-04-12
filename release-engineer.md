@@ -19,15 +19,15 @@
 
 ## Releases Cut
 
-5 packages released on 2026-04-12 (run 3). Publish workflows in progress.
+5 packages released on 2026-04-12 (run 3). All published successfully on first attempt.
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
-| libdoc | 0.2.14 | 0.2.15 | libdoc@v0.2.15 | in_progress |
-| map | 0.15.20 | 0.15.21 | map@v0.15.21 | in_progress |
-| pathway | 0.25.26 | 0.25.27 | pathway@v0.25.27 | in_progress |
-| summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | in_progress |
-| basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | in_progress |
+| libdoc | 0.2.14 | 0.2.15 | libdoc@v0.2.15 | ✓ |
+| map | 0.15.20 | 0.15.21 | map@v0.15.21 | ✓ |
+| pathway | 0.25.26 | 0.25.27 | pathway@v0.25.27 | ✓ |
+| summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | ✓ |
+| basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | ✓ |
 
 ## Open Blockers
 
