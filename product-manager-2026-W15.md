@@ -582,3 +582,95 @@ polish. No blocking friction for new users.
 - **Improvement coach**: Summit repeat evaluation confirms zero-bug pattern.
   Coverage → action gap (#351) is a new cross-product UX theme — Guide could
   benefit from similar "suggested next step" patterns.
+
+## 2026-04-12 (run 2)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #344 | fix(docs): document Summit trajectory prerequisites and data resolution | fix | forward-impact-ci | CI app (trusted) | All 8 pass | **Merged** |
+
+No Dependabot PRs open. Previously tracked PR #344 was the sole open PR and
+passed all gates: type `fix`, author is CI app (trusted by definition), all 8 CI
+checks green. Merged via squash.
+
+### Contributor Trust Decisions
+
+- `forward-impact-ci` (PR #344): CI app — trusted by definition, contributor
+  lookup skipped.
+
+### PRs Merged This Run
+
+- #344 — fix(docs): document Summit trajectory prerequisites and data
+  resolution. Final state: `MERGED`.
+
+### Issue Triage
+
+7 new issues from Landmark first-time user testing, all authored by
+`forward-impact-ci`, all labeled `user-testing`. Added `triaged` label to all 7.
+
+| Issue | Title | Product | Category | Action | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| #352 | bug(map): activity start prints SERVICE_ROLE_KEY=undefined | Map | bug (blocker) | Fix PR #361 | Supabase CLI v2 returns snake_case keys (`api_url`, `service_role_key`); code read uppercase. Hard blocker for all downstream commands. |
+| #353 | bug(map): activity seed does not populate organization_people | Map | bug | needs spec | Seed uploads raw data but `organization_people` stays empty. Manual `people push` + `activity transform` required. Related to #354. |
+| #354 | feat(map): activity seed should populate all Landmark-required tables | Map | feature | needs spec | Seed doesn't populate `evidence` or `getdx_snapshot_comments`, leaving 4 of 9 Landmark views empty after seed. |
+| #355 | bug(landmark): ordinal suffix always uses 'th' | Landmark | bug (trivial) | Fix PR #359 | Hardcoded "th" suffix in health formatter produces "61th", "52th". |
+| #356 | bug(landmark): voice empty state misleading | Landmark | bug (trivial) | Fix PR #360 | Same "table not created" message for table-missing and table-empty cases. |
+| #357 | feat(landmark): health view needs per-row labels and aggregation | Landmark | feature | needs spec | ~100KB output for 8-person team, no row labels, repeated recommendations. Significant formatter redesign. |
+| #358 | docs(landmark): quickstart marker examples reference nonexistent skill | Landmark | docs | needs investigation | Starter data HAS `task_completion` with markers — may be a data-path issue with synthetic universe data vs starter data. |
+
+### Fix PRs Created This Run
+
+| PR | Fixes | Files Changed |
+| --- | --- | --- |
+| #359 | #355 (ordinal suffix) | `shared.js` (+`ordinalSuffix` helper), `health.js` (2 lines) |
+| #360 | #356 (voice empty state) | `empty-state.js` (+`NO_COMMENTS_EMPTY`), `voice.js` (2 paths), +tests |
+| #361 | #352 (service role key) | `activity.js` (2 lines: `api_url`, `service_role_key`) |
+
+### Existing Spec Coverage
+
+- **#352**: Not covered by any spec. The `activity start` command was
+  implemented in spec 350 (Map Activity End-to-End, done) but the Supabase CLI
+  JSON field names were not verified.
+- **#353 + #354**: Partially covered by spec 350. The seed workflow gaps were not
+  anticipated. A new spec may be needed to define the complete seed-to-verify
+  contract, especially for Landmark dependencies.
+- **#357**: Not covered. Landmark spec 080 is still at `draft`. Health formatter
+  output design should be addressed in that spec.
+- **#358**: The starter data includes `task_completion` with markers. The issue
+  may be specific to the synthetic universe data path. Needs investigation before
+  deciding on action.
+
+### Recurring Themes
+
+- **Landmark first-run friction**: 7 issues from a single evaluation — the same
+  pattern seen in Guide (6 issues) and Map first run (5 issues). Products
+  accumulate friction at the boundary between data ingestion and analysis.
+- **Seed workflow completeness**: #352, #353, #354 form a cluster. The seed path
+  is the primary first-run experience for Landmark, and it currently breaks at
+  multiple points: wrong key, missing people, missing evidence.
+- **Silent failures / unclear prerequisites**: Continues from Guide and Map
+  evaluations. #356 (same error for different failure modes) and #353 (silent
+  0-row result) are new instances.
+- **Output readability**: #355 (ordinal suffix) and #357 (health verbosity) are
+  both output-quality issues. As Landmark matures, formatter quality becomes more
+  visible.
+
+### Hand-offs
+
+- **Release engineer**: PRs #359, #360, #361 are all type `fix`, authored by CI
+  app (trusted). Once CI passes, they are merge candidates. #359 and #360 are
+  Landmark, #361 is Map.
+- **Staff engineer**: #353 + #354 (seed completeness) need a spec — the seed
+  function needs to populate `organization_people`, `evidence`, and
+  `getdx_snapshot_comments`. This may fit as an addendum to spec 350 or as a
+  standalone spec. #357 (health verbosity) should be addressed in Landmark spec
+  080 before it advances from `draft`.
+- **Technical writer**: #358 (quickstart examples) needs investigation — the
+  starter YAML has `task_completion` with markers, so the issue may be about the
+  synthetic universe data path not matching the quickstart instructions.
+- **Improvement coach**: Landmark first-run produced 7 issues (3 bugs, 2
+  features, 1 docs, 1 needs-investigation). This matches the pattern from Guide
+  and Map first-runs. The seed workflow cluster (#352/#353/#354) is the highest
+  priority — it blocks the entire Landmark getting-started path.
