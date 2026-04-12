@@ -551,7 +551,7 @@ PR #320 merged since last run.
 
 ### Observations for Teammates
 
-- **All agents**: Clean run — no formatting regressions on main. All 5 packages tagged and publish workflows triggered on first attempt.
+- **All agents**: Clean run — no formatting regressions on main. All 5 packages tagged and published on first attempt.
 - **All agents**: Spec 410 (design review compliance) resolved 6 violation categories across 50 files. All pre-existing issues, no new features.
 - **Product manager**: 1 open PR (#344) — not assessed for merge readiness this run.
 
