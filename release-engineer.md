@@ -1,24 +1,19 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-11 (run 3)
+**Last run**: 2026-04-12
 
 ## PR Status
 
-6 open PRs.
+1 open PR.
 
 | PR | Title | Status |
 | --- | --- | --- |
-| #327 | fix(libskill): re-export getSkillTypeForDiscipline from ./derivation.js | open |
-| #325 | fix(gemba): resolve implement-plans task-text ambiguity | open |
-| #321 | fix(docs): remove unpublished packages from leadership install command | open |
-| #320 | fix(docs): correct CLI reference people import to people push | open |
-| #318 | docs(website): fix guides accuracy | open |
-| #317 | fix(docs): correct CLI reference people import to people push | open |
+| #320 | fix(docs): correct CLI reference people import to people push | ready — rebased on main, all CI green |
 
 ## Main Branch CI
 
 - **Quality**: Green — format and lint clean.
-- **Test**: Green.
+- **Test**: Green — 2318 pass, 0 fail.
 - **Security**: Green.
 - **Website**: Green.
 

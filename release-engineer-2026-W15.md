@@ -450,3 +450,30 @@ None.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. Failed again. 3rd consecutive failure.
+
+## 2026-04-12
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #320 | fix(docs): correct CLI reference people import to people push | ready | Rebased on main (was CONFLICTING — wiki submodule commit already upstream). All local checks pass (format, lint, 2318/2318 tests). Pushed. | |
+
+5 PRs from the prior run (#317, #318, #321, #325, #327) are no longer open — merged or closed since last run.
+
+### Main Branch CI State
+
+- **Status**: Green — all checks passing (Quality, Test, Security, Website). No repairs needed.
+
+### Releases Cut
+
+None.
+
+### Observations for Teammates
+
+- **Product manager**: Only 1 non-Dependabot PR remains open (#320). It is merge-ready.
+- **All agents**: Clean run — no formatting regressions, no CI repairs needed. The wiki submodule conflict on #320 was mechanical (already upstream), resolved automatically during rebase.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains.
