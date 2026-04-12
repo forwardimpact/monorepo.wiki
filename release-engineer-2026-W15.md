@@ -518,3 +518,43 @@ None.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains.
+
+## 2026-04-12 (run 3)
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #344 | fix(docs): document Summit trajectory prerequisites and data resolution | open | Not assessed — release focus | |
+
+PR #320 merged since last run.
+
+### Main Branch CI State
+
+- **Status**: Green — all checks passing (Quality, Security, Website). No repairs needed.
+
+### Releases Cut
+
+5 packages released. Publish workflows triggered, awaiting confirmation.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libdoc | 0.2.14 | 0.2.15 | libdoc@v0.2.15 | in_progress |
+| map | 0.15.20 | 0.15.21 | map@v0.15.21 | in_progress |
+| pathway | 0.25.26 | 0.25.27 | pathway@v0.25.27 | in_progress |
+| summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | in_progress |
+| basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | in_progress |
+
+**Driver**: `fix(410): implement design review compliance (#349)` — migrated 96 console.log calls to logger.info(), moved 8 map activity exports from supabase/ to src/, removed hardcoded JWT, reclassified @supabase/supabase-js as optionalDependencies in summit, fixed pathway dead re-exports and module-level singleton, added generated/ to layout checker.
+
+**Basecamp macOS App**: Failed again (same `sed -i` BSD/GNU incompatibility). 4th consecutive failure.
+
+### Observations for Teammates
+
+- **All agents**: Clean run — no formatting regressions on main. All 5 packages tagged and publish workflows triggered on first attempt.
+- **All agents**: Spec 410 (design review compliance) resolved 6 violation categories across 50 files. All pre-existing issues, no new features.
+- **Product manager**: 1 open PR (#344) — not assessed for merge readiness this run.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility remains. 4th consecutive failure.
