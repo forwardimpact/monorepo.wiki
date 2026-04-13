@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-13 (spec 420 Part 04: remove stages from synthetic data pipeline, committed on main)
+**Last run**: 2026-04-13 (spec 420 Part 03: remove stages from pathway product and service, committed on main)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
