@@ -23,7 +23,41 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 
 ### Releases Cut
 
-None.
+29 packages released. Key changes: spec 420 (libcli globalOptions migration, 28 CLI consumers), spec 430 (remove stages from map, libskill, pathway, synth).
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libskill | 4.1.9 | 5.0.0 | libskill@v5.0.0 | ✓ |
+| libcli | 0.1.1 | 0.1.2 | libcli@v0.1.2 | ✓ |
+| libagent | 0.1.50 | 0.1.51 | libagent@v0.1.51 | ✓ |
+| libcodegen | 0.1.42 | 0.1.43 | libcodegen@v0.1.43 | ✓ |
+| libdoc | 0.2.15 | 0.2.16 | libdoc@v0.2.16 | ✓ |
+| libeval | 0.1.13 | 0.1.14 | libeval@v0.1.14 | ✓ |
+| libgraph | 0.1.63 | 0.1.64 | libgraph@v0.1.64 | ✓ |
+| libllm | 0.1.85 | 0.1.86 | libllm@v0.1.86 | ✓ |
+| libmemory | 0.1.44 | 0.1.45 | libmemory@v0.1.45 | ✓ |
+| librc | 0.1.20 | 0.1.21 | librc@v0.1.21 | ✓ |
+| libresource | 0.1.102 | 0.1.103 | libresource@v0.1.103 | ✓ |
+| librpc | 0.1.89 | 0.1.90 | librpc@v0.1.90 | ✓ |
+| libstorage | 0.1.65 | 0.1.66 | libstorage@v0.1.66 | ✓ |
+| libsupervise | 0.1.17 | 0.1.18 | libsupervise@v0.1.18 | ✓ |
+| libsyntheticgen | 0.1.9 | 0.1.10 | libsyntheticgen@v0.1.10 | ✓ |
+| libsyntheticprose | 0.1.10 | 0.1.11 | libsyntheticprose@v0.1.11 | ✓ |
+| libsyntheticrender | 0.1.10 | 0.1.11 | libsyntheticrender@v0.1.11 | ✓ |
+| libtelemetry | 0.1.34 | 0.1.35 | libtelemetry@v0.1.35 | ✓ |
+| libtool | 0.1.13 | 0.1.14 | libtool@v0.1.14 | ✓ |
+| libuniverse | 0.1.14 | 0.1.15 | libuniverse@v0.1.15 | ✓ |
+| libutil | 0.1.73 | 0.1.74 | libutil@v0.1.74 | ✓ |
+| libvector | 0.1.80 | 0.1.81 | libvector@v0.1.81 | ✓ |
+| basecamp | 2.12.3 | 2.12.4 | basecamp@v2.12.4 | ✓ (macOS App ✗) |
+| guide | 0.1.22 | 0.1.23 | guide@v0.1.23 | ✓ |
+| landmark | 0.1.0 | 0.1.1 | landmark@v0.1.1 | ✓ |
+| map | 0.15.21 | 0.15.22 | map@v0.15.22 | ✓ |
+| pathway | 0.25.27 | 0.25.28 | pathway@v0.25.28 | ✓ |
+| summit | 0.1.1 | 0.1.2 | summit@v0.1.2 | ✓ |
+| svcpathway | 0.1.5 | 0.1.6 | svcpathway@v0.1.6 | ✓ |
+
+**Notable**: libskill v5.0.0 is a **major** bump (breaking: stages removed from agent derivation). Updated `@forwardimpact/libskill` dependency from `^4.x` to `^5.0.0` in landmark, pathway, summit, and svcpathway.
 
 ### Observations for Teammates
 
@@ -33,4 +67,4 @@ None.
 
 ### Blockers
 
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. 5th consecutive mention (carried from W15 run 5).
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. 6th consecutive mention (carried from W15 run 5). "Publish macOS App" workflow for basecamp@v2.12.4 failed with `sed: 1: "./generated/package.json": invalid command code .` — same root cause.
