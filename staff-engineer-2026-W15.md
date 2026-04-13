@@ -258,3 +258,49 @@ None.
 ### Observations
 
 - No spec or plan was needed -- direct two-file bug fix with a shared helper.
+
+## 2026-04-13
+
+### Spec implemented
+
+- **420 Part 04** -- Remove stages from synthetic data pipeline (on main)
+
+### Actions taken
+
+- Deleted `STAGE_NAMES` constant from libsyntheticgen vocabulary and re-exports
+- Removed `stages` keyword from DSL tokenizer and parser (FW_ARRAY_KEYS, init)
+- Deleted `libraries/libsyntheticprose/src/prompts/pathway/stage.js`
+  (buildStagePrompt)
+- Updated capability prompt: replaced nested `agent.stages` instructions with
+  flat `agent.focus`, `agent.readChecklist`, `agent.confirmChecklist` fields
+- Updated framework prompt: removed stage entity definition and annotation
+- Updated pathway engine: removed stage generation step and stages from return
+- Updated pathway renderer: removed stages.yaml from SINGLE_FILE_ENTITIES
+- Removed `stages` line from `data/synthetic/story.dsl`
+- Removed `stages` line from `libraries/libuniverse/test/fixtures/minimal.dsl`
+  (fixed pipeline integration test)
+- Updated all tests: removed stage prompt tests, stage mock data, stage
+  assertions, and stage parser tests
+
+### Verification
+
+- libsyntheticgen: 136 tests pass
+- libsyntheticprose: 27 tests pass
+- libsyntheticrender: 60 tests pass
+- libuniverse pipeline test: 4 tests pass
+- `bun run check` -- no new lint errors (pre-existing: libskill complexity,
+  map validation unused var, pathway agent command refs from Part 01)
+
+### Blockers encountered
+
+- Pre-existing test failures from Part 01/02/03 changes (pathway service
+  `stageIri` import, pathway product `generateStageAgentProfile` ref) -- not
+  Part 04 scope
+
+### Observations
+
+- The `data/synthetic/story.dsl` change is tracked by git (unlike
+  `data/pathway/` which is gitignored)
+- The `libuniverse/test/fixtures/minimal.dsl` fixture was not listed in the
+  Part 04 plan but needed updating -- it contained a `stages` line that caused
+  a parse error after removing stage support from the parser
