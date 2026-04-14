@@ -200,3 +200,58 @@ open PR.
 but spec 450 already exists on main as `specs/450-agent-centered-workflows/` at
 `review` status. The PR should use the next available number (460). Commented on
 the PR with this finding.
+
+## 2026-04-14 (Run 2 -- targeted PR merge)
+
+### Decision
+
+**Surveyed**: PR #368 (`docs(website): fix reference documentation accuracy`) on
+branch `fix/reference-cli-accuracy`. Author: `app/forward-impact-ci`. CI: 6/6
+pass (lint, format, secret-scanning, vulnerability-scanning, test, e2e). Type:
+`docs`. Previously blocked for 1 run (type `docs`). Human reviewer provided
+context that the changes fix user-facing documentation errors causing
+`ERR_PARSE_ARGS_UNKNOWN_OPTION` when users copy CLI examples from reference
+docs.
+
+**Alternatives**: (1) Block again as type `docs` per classification rules. (2)
+Merge with human review override since the user explicitly requested merge after
+evaluating the PR content.
+
+**Chosen**: Merge with human review override (squash merge as requested).
+
+**Rationale**: The PR was previously blocked solely on type (`docs` not in
+`fix`/`bug`/`spec`). The user acting as human reviewer has evaluated the content
+and confirmed it corrects real user-facing errors -- phantom CLI options, removed
+Stage entity references, incorrect level IDs, missing commands. The changes
+align with spec 420 (which removed stages). Human override of the type gate is
+the designed escalation path for blocked PRs.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #368 | docs(website): fix reference documentation accuracy | docs | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **merged** (human review override) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app -- trusted by definition
+
+**PRs merged this run:** #368 (already merged at 2026-04-14T19:31:01Z, merge
+commit `eff66e05`). The PR had been merged before the squash merge command ran
+-- likely via auto-merge from a prior interaction or another reviewer.
+
+**Merge verification:** State confirmed as `MERGED`.
+
+**Changes reviewed:**
+
+- `website/docs/reference/cli/index.md`: Removed phantom Stage entity command,
+  fixed level IDs (L3 to J060), removed 8 phantom CLI options that throw
+  `ERR_PARSE_ARGS_UNKNOWN_OPTION`, added `--role` to questions, updated
+  fit-summit from 3 to 8 commands, added fit-map activity/export/getdx commands,
+  added fit-guide and fit-landmark CLI sections
+- `website/docs/reference/index.md`: Updated CLI card listing to include all
+  tools
+- `website/docs/reference/model/index.md`: Removed Stage entity, updated levels
+  table from L1-L5 to J040/J060, fixed derivation example
+- `website/docs/reference/yaml-schema/index.md`: Removed stages.yaml entity,
+  Stage YAML example, Stage ID pattern

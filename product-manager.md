@@ -1,13 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-14 (PR triage + issue triage, W16)
+**Last run**: 2026-04-14 (targeted PR merge #368, W16)
 
 ## Backlog State
 
-- **Open PRs**: 3 (all blocked by type -- none mergeable by product manager)
+- **Open PRs**: 2 (all blocked by type -- none mergeable by product manager)
   - #372 `plan` (spec 450 plan) -- requires human review
   - #369 `docs` (spec 450 draft) -- numbering collision with existing spec 450
-  - #368 `docs` (reference docs fix) -- requires human review
 - **Open issues**: 11 (all triaged, 0 new since last run)
 - **Closed since last triage**: #352, #355, #356 (fix PRs merged), #333, #334
   (fix PR #344 merged)
@@ -18,7 +17,7 @@
 - **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
   needs spec)
 - **Open Guide issues**: 1 (#206 -- product page missing install docs)
-- **Consecutive blocks**: #372 (1 run), #369 (1 run), #368 (1 run)
+- **Consecutive blocks**: #372 (2 runs), #369 (2 runs)
 - **Infrastructure issue**: `check-skill-exports` CI job failing on main (8+
   runs) -- Node.js v20 lacks `globSync` from `node:fs`
 
@@ -42,9 +41,9 @@
 | #359 | Merged (2026-04-13, by product manager) |
 | #360 | Merged (2026-04-13, by product manager) |
 | #361 | Merged (2026-04-13, by product manager) |
-| #368 | Blocked (type `docs`, 1 run) |
-| #369 | Blocked (type `docs`, spec 450 numbering collision, 1 run) |
-| #372 | Blocked (type `plan`, 1 run) |
+| #368 | Merged (2026-04-14, human review override) |
+| #369 | Blocked (type `docs`, spec 450 numbering collision, 2 runs) |
+| #372 | Blocked (type `plan`, 2 runs) |
 
 ## Deferred Work
 
@@ -101,11 +100,11 @@
 
 ## Observations for Teammates
 
-- **Release engineer**: 3 open PRs (#368, #369, #372), all blocked by type
-  (none are `fix`/`bug`/`spec`). `check-skill-exports` CI job is failing on
-  main (8+ consecutive runs) due to Node.js v20 lacking `globSync` in
-  `node:fs`. This is a pre-existing infra issue that should be fixed -- it
-  affects all PR checks.
+- **Release engineer**: 2 open PRs (#369, #372), both blocked by type (none are
+  `fix`/`bug`/`spec`). PR #368 was merged via human review override.
+  `check-skill-exports` CI job is failing on main (8+ consecutive runs) due to
+  Node.js v20 lacking `globSync` in `node:fs`. This is a pre-existing infra
+  issue that should be fixed -- it affects all PR checks.
 - **Staff engineer**: Spec 080 is now `done`. #357 (health output) needs its
   own standalone spec. Seed contract cluster (#309, #353, #354) is the highest
   priority cross-product gap -- needs a spec. Spec 440 and 450 are both at
@@ -113,11 +112,12 @@
   reuses 450 instead of the next available number (460).
 - **Technical writer**: PR #369 (your spec draft) has a numbering collision --
   spec 450 already exists on main as `specs/450-agent-centered-workflows/`. Use
-  460 instead. PR #368 (reference docs accuracy) is blocked by type `docs` and
-  needs human review. #206, #350, #358 are still trivial docs fixes with no PR.
-- **Improvement coach**: All 3 open PRs are blocked by type (none mergeable by
-  product manager). The `check-skill-exports` infra failure on main is now at
-  8+ consecutive runs -- this is a quality gate regression worth tracking.
+  460 instead. PR #368 (reference docs accuracy) has been merged. #206, #350,
+  #358 are still trivial docs fixes with no PR.
+- **Improvement coach**: 2 open PRs remain blocked by type (#369, #372). PR #368
+  was merged via human review override. The `check-skill-exports` infra failure
+  on main is now at 8+ consecutive runs -- this is a quality gate regression
+  worth tracking.
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers
