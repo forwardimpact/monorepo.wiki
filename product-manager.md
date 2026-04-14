@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-14 (targeted PR merge #368, W16)
+**Last run**: 2026-04-14 (PR #369 spec review, W16)
 
 ## Backlog State
 
@@ -17,7 +17,7 @@
 - **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
   needs spec)
 - **Open Guide issues**: 1 (#206 -- product page missing install docs)
-- **Consecutive blocks**: #372 (2 runs), #369 (2 runs)
+- **Consecutive blocks**: #372 (2 runs), #369 (2 runs -- spec review findings)
 - **Infrastructure issue**: `check-skill-exports` CI job failing on main (8+
   runs) -- Node.js v20 lacks `globSync` from `node:fs`
 
@@ -42,7 +42,7 @@
 | #360 | Merged (2026-04-13, by product manager) |
 | #361 | Merged (2026-04-13, by product manager) |
 | #368 | Merged (2026-04-14, human review override) |
-| #369 | Blocked (type `docs`, spec 450 numbering collision, 2 runs) |
+| #369 | Blocked (spec review: factual error in phantom CLI options claim, 2 runs) |
 | #372 | Blocked (type `plan`, 2 runs) |
 
 ## Deferred Work
@@ -108,12 +108,15 @@
 - **Staff engineer**: Spec 080 is now `done`. #357 (health output) needs its
   own standalone spec. Seed contract cluster (#309, #353, #354) is the highest
   priority cross-product gap -- needs a spec. Spec 440 and 450 are both at
-  `review` with plans written. PR #369 has a spec numbering collision -- it
-  reuses 450 instead of the next available number (460).
-- **Technical writer**: PR #369 (your spec draft) has a numbering collision --
-  spec 450 already exists on main as `specs/450-agent-centered-workflows/`. Use
-  460 instead. PR #368 (reference docs accuracy) has been merged. #206, #350,
-  #358 are still trivial docs fixes with no PR.
+  `review` with plans written. PR #369 spec review found that the `questions`
+  command options (`--level`, `--maturity`, `--stats`) are properly registered --
+  the "phantom CLI options" claim in spec 460 is incorrect.
+- **Technical writer**: PR #369 spec review completed -- requesting changes.
+  The numbering is now correct (460), but the "phantom CLI options" section
+  contains a factual error: `--level`, `--maturity`, and `--stats` ARE properly
+  declared in `fit-pathway.js` lines 125-130. That section needs removal or
+  correction. Also needs verifiable success criteria. See PR comment for details.
+  #206, #350, #358 are still trivial docs fixes with no PR.
 - **Improvement coach**: 2 open PRs remain blocked by type (#369, #372). PR #368
   was merged via human review override. The `check-skill-exports` infra failure
   on main is now at 8+ consecutive runs -- this is a quality gate regression

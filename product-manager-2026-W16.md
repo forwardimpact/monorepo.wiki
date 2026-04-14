@@ -255,3 +255,68 @@ commit `eff66e05`). The PR had been merged before the squash merge command ran
   table from L1-L5 to J040/J060, fixed derivation example
 - `website/docs/reference/yaml-schema/index.md`: Removed stages.yaml entity,
   Stage YAML example, Stage ID pattern
+
+## 2026-04-14 (Run 3 -- PR #369 spec review)
+
+### Decision
+
+**Surveyed:** PR #369 (`docs(specs): draft spec 450 -- reference lifecycle
+rewrite`) on branch `spec/reference-lifecycle-rewrite`. Author is
+`app/forward-impact-ci` (trusted CI app). All 6 CI checks pass. Changes: 2 files
+(new spec at `specs/460-reference-lifecycle-rewrite/spec.md`, STATUS entry for
+460).
+
+**Alternatives:** (1) Merge the PR as-is since CI passes and author is trusted,
+(2) review the spec content and merge if quality passes, (3) review the spec
+content and request changes if findings exist.
+
+**Chosen:** Option 3 -- reviewed the spec via `kata-spec` review criteria and
+found a high-severity factual error. Commented on PR requesting changes.
+
+**Rationale:** The spec contains an incorrect claim about phantom CLI options
+(`--level`, `--maturity`, `--stats` on the `questions` command). I verified
+these options ARE properly declared in `products/pathway/bin/fit-pathway.js`
+lines 125-130. Merging a spec with a factual error would lead to incorrect
+remediation work downstream in the plan and implementation phases.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #369 | docs(specs): draft spec 450 -- reference lifecycle rewrite | spec | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (spec review findings) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci`: CI app -- trusted by definition
+
+### Spec Review Results
+
+**Spec 460 -- Rewrite Reference Lifecycle page after stages removal**
+
+Core problem is valid: the lifecycle page at
+`website/docs/reference/lifecycle/index.md` describes six named stages as
+entities with dedicated YAML, handoffs, constraints, and checklists. Spec 420
+removed stages as entities. The page is structurally stale.
+
+Findings:
+
+- **High**: Phantom CLI options claim is factually incorrect. The spec states
+  `--level`, `--maturity`, `--stats` are undeclared and throw parse errors, but
+  they are properly registered in `fit-pathway.js` lines 125-130. The entire
+  "Cleanup: fit-pathway phantom CLI options" section is based on this error.
+- **Medium**: No verifiable success criteria. The spec describes what to do but
+  not a testable "done" condition.
+- **Low**: PR title says "spec 450" but directory and STATUS are correctly 460.
+
+**Recommendation:** Return to draft, remove or correct the phantom CLI options
+section, add verifiable success criteria.
+
+### PRs Merged This Run
+
+None.
+
+### Consecutive Blocks
+
+- #369: 2 runs (spec review findings -- factual error in phantom CLI options)
+- #372: 1 run (type `plan`)
+- #368: 1 run (type `docs`)
