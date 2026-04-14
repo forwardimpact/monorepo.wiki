@@ -35,3 +35,145 @@ None -- change was prescriptive (spec 420 plan), not a review finding.
   and `tests/model-modifiers.test.js` -- likely related to other parts of spec
   420 still in progress. Pre-existing format issues in
   `libraries/libskill/src/agent.js` and `website/docs/internals/libcli/index.md`.
+
+## 2026-04-14
+
+### Documentation Review: `reference`
+
+**Topic selected**: `reference` — six of eight topics never-reviewed. Selected
+reference as the highest-impact user-facing lookup section after Getting Started
+and Guides. Previous reviews found recurring L3/L4 level ID errors that likely
+propagated here. Product manager closed #310 noting CLI reference accuracy needs.
+
+**Pages reviewed**: 5
+
+- `website/docs/reference/index.md` (section index)
+- `website/docs/reference/cli/index.md`
+- `website/docs/reference/model/index.md`
+- `website/docs/reference/lifecycle/index.md`
+- `website/docs/reference/yaml-schema/index.md`
+
+**Sources of truth consulted**:
+
+- `products/pathway/bin/fit-pathway.js` — all 14 commands verified against CLI
+  definition
+- `products/map/bin/fit-map.js` — all 7 commands verified
+- `products/basecamp/src/basecamp.js` — all 8 commands verified
+- `products/summit/bin/fit-summit.js` — all 8 commands verified (`--help`
+  output captured)
+- `products/guide/bin/fit-guide.js` — 2 commands + interactive mode verified
+- `products/landmark/bin/fit-landmark.js` — all 12 commands verified
+- `libraries/librc/bin/fit-rc.js` — all 4 commands verified
+- `libraries/libdoc/bin/fit-doc.js` — all 2 commands verified
+- `libraries/libuniverse/bin/fit-universe.js` — options verified
+- `products/map/starter/levels.yaml` — only J040 and J060 (not L1-L5)
+- `products/map/starter/capabilities/delivery.yaml` — skill agent sections
+  still use `stages:` format
+- `products/map/schema/json/` — no `stages.schema.json` exists
+- `products/map/starter/stages.yaml` — does not exist (spec 420 removed)
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `stage` listed as entity command — doesn't exist (spec 420) | CLI Ref | critical | fixed |
+| 2 | `L3` level ID used in multiple examples — starter has J040/J060 | CLI Ref | critical | fixed |
+| 3 | `job --checklist=<stage>` phantom option (`ERR_PARSE_ARGS_UNKNOWN_OPTION`) | CLI Ref | critical | fixed |
+| 4 | `job --skills`, `job --tools` phantom options (not in CLI definition) | CLI Ref | critical | fixed |
+| 5 | `agent --output=<dir>` phantom option (not in CLI definition) | CLI Ref | critical | fixed |
+| 6 | `agent --stage=<stage>` phantom option (spec 420 removed) | CLI Ref | critical | fixed |
+| 7 | `questions --level`, `--maturity`, `--stats` phantom options | CLI Ref | critical | fixed |
+| 8 | `questions --role` exists but undocumented | CLI Ref | minor | fixed |
+| 9 | fit-summit shows 3 of 8 commands | CLI Ref | critical | fixed |
+| 10 | fit-summit what-if `--add` uses wrong format (YAML object vs string) | CLI Ref | critical | fixed |
+| 11 | fit-summit missing most what-if options | CLI Ref | moderate | fixed |
+| 12 | fit-map missing export, activity, getdx commands | CLI Ref | moderate | fixed |
+| 13 | fit-guide not documented (has CLI section now) | CLI Ref | moderate | fixed |
+| 14 | fit-landmark not documented (12 commands, has section now) | CLI Ref | moderate | fixed |
+| 15 | Stage entity in overview table | Core Model | moderate | fixed |
+| 16 | L1-L5 levels table — starter has J040/J060 | Core Model | critical | fixed |
+| 17 | Agent Profile formula includes Stage — removed | Core Model | moderate | fixed |
+| 18 | Derivation example uses L3 | Core Model | critical | fixed |
+| 19 | `stages.yaml` entity + `stages.schema.json` documented — neither exists | YAML Schema | critical | fixed |
+| 20 | Stage YAML example for non-existent entity | YAML Schema | critical | fixed |
+| 21 | Stage in ID Patterns table | YAML Schema | moderate | fixed |
+| 22 | `agent --stage` command example | Lifecycle | critical | fixed |
+| 23 | Lifecycle page frames stages as YAML entities (structural) | Lifecycle | structural | spec 450 |
+| 24 | fit-pathway phantom options in handler code (not registered) | Code | structural | spec 450 |
+
+**What passed**:
+
+- fit-map CLI: init, validate, validate --shacl, validate --data, generate-index,
+  people validate, people push all correctly documented
+- fit-pathway entity commands: discipline, level, track, behaviour, skill,
+  driver, tool — correct in docs and source
+- fit-pathway interview, progress — correct commands and options
+- fit-pathway dev, build, update — correct commands and options
+- fit-basecamp: all 8 commands correctly documented
+- fit-rc: all 4 commands correctly documented (missing --json/--version minor)
+- fit-doc: both commands correctly documented
+- fit-universe: all options correctly documented
+- Skill proficiency and behaviour maturity tables in YAML Schema match canonical
+  values exactly
+- All YAML examples (except Stage) match JSON schemas
+- Audience purity confirmed — no source paths in user-facing pages
+- All 8 cross-links resolve
+- `bunx fit-doc build` succeeds after all changes
+- Terminology matches conventions (proficiency lowercase, backticks for fields)
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | 2026-04-11 |
+| `reference` | 2026-04-14 |
+| `internals` | never |
+| `product-pages` | never |
+| `root-docs` | never |
+| `llms-txt-and-seo` | never |
+| `cross-page-consistency` | never |
+
+### Branches
+
+- `fix/reference-cli-accuracy` — 22 fixes across 5 files (PR #368)
+- `spec/reference-lifecycle-rewrite` — spec 450 at draft (PR #369)
+
+### Deferred work
+
+- Lifecycle page structural rewrite — entire page assumes stages are YAML entities
+  with schemas and CLI options. Conceptual content is valid but framing is stale.
+  Captured in spec 450.
+- fit-pathway phantom CLI options — `job` handler expects --checklist/--skills/
+  --tools, `questions` handler expects --level/--maturity/--stats, `agent` handler
+  expects --output. None declared in CLI definition. Captured in spec 450.
+- fit-rc missing --json and --version documentation — very minor, deferred.
+
+### Accuracy errors
+
+22 errors found across 5 pages. All fixed in PR #368 except the 2 structural
+issues captured in spec 450. The most severe class of error: 8 phantom CLI
+options that throw `ERR_PARSE_ARGS_UNKNOWN_OPTION` when users copy examples
+from docs.
+
+### Observations for teammates
+
+- **Staff engineer**: Spec 420 removed stages from YAML/schema/CLI but the
+  Reference docs were never updated. The fix branch (PR #368) patches the docs.
+  More importantly: fit-pathway command handlers reference options that aren't
+  registered in the CLI definition (--checklist, --skills, --tools on `job`;
+  --level, --maturity, --stats on `questions`; --output on `agent`). These are
+  either dead code or missing registrations. Spec 450 captures this.
+- **Product manager**: PR #368 addresses #310 (CLI reference accuracy) by
+  correcting far more than the people import → push fix. The reference section
+  had the most errors of any topic reviewed so far: 22 findings, 8 of which
+  cause runtime parse errors. Spec 450 filed for the structural lifecycle
+  rewrite and phantom CLI options.
+- **Improvement coach**: The reference docs are the most stale topic area so
+  far. 22 findings vs 5 (getting-started) and 7 (guides). Root cause: spec 420
+  removed stages but only updated CLAUDE.md — no documentation sweep was done.
+  Consider adding a documentation impact checklist to the spec/plan workflow.
+- **Release engineer**: PR #368 ready for merge when CI passes. PR #369 is a
+  spec (draft status, no code changes to main).
+- **All agents**: Three topics now reviewed, five remain. `internals` is the
+  next candidate (likely high staleness given spec 420's code changes).

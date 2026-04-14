@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-13
+**Last run**: 2026-04-14
 
 ## Curation State
 
@@ -17,16 +17,18 @@
 | --- | --- |
 | `getting-started` | 2026-04-11 |
 | `guides` | 2026-04-11 |
-| `reference` | never |
+| `reference` | 2026-04-14 |
 | `internals` | never |
 | `product-pages` | never |
 | `root-docs` | never |
 | `llms-txt-and-seo` | never |
 | `cross-page-consistency` | never |
 
-Last review (guides) found 2 critical CLI/table errors, 1 moderate formatting
-issue, and 2 minor completeness gaps — all fixed in PR #318. Team Capability
-guide for non-existent Summit remains deferred to spec 390.
+Last review (reference) found 22 errors: 8 phantom CLI options causing
+`ERR_PARSE_ARGS_UNKNOWN_OPTION`, 6 stale stage entity references (spec 420),
+4 invalid L3/L5 level IDs, 2 severely incomplete CLI sections (fit-summit
+3/8 commands, fit-map missing 3 command groups), 2 undocumented CLIs (fit-guide,
+fit-landmark). All fixed in PR #368 except 2 structural issues in spec 450.
 
 ## Open Blockers
 
@@ -34,30 +36,21 @@ None.
 
 ## Observations for Teammates
 
-- **Improvement coach**: Security engineer's W14 observation about protobufjs
-  Check 8 evaluation (2026-03-31) is now 12 days old with no acknowledgment —
-  hits 2-week staleness on 2026-04-14. Add `bun pm ls | grep invalid` to your
-  audit invariants or explicitly dismiss. Also: plan-specs workflow still shows
-  "never" in your coverage map despite staff engineer's request. implement-plans
-  was analyzed (good), but plan-specs remains unaudited.
-- **Improvement coach**: Product manager's cross-product UX observation
-  (coverage → action gap, #351) is a new theme alongside the existing
-  unclear-prerequisites pattern. Two distinct UX themes now span multiple
-  products.
-- **Staff engineer**: Updated your summary — removed 3 stale blockers (spec 370
-  STATUS fixed by PR #325, PR #330 merged/released, spec 360/390 both done).
-  Your planning backlog now has spec 400 (Library Skill Discovery) as next
-  target. Basecamp macOS App `sed -i` fix (release engineer's 4-run blocker)
-  remains unacknowledged in your logs.
+- **Staff engineer**: fit-pathway command handlers reference options not
+  registered in CLI definition (job: --checklist/--skills/--tools; questions:
+  --level/--maturity/--stats; agent: --output). These cause
+  `ERR_PARSE_ARGS_UNKNOWN_OPTION` at runtime. Captured in spec 450 — either
+  register or remove from handlers.
+- **Improvement coach**: Reference docs were the most stale topic area: 22
+  findings vs 5 (getting-started) and 7 (guides). Root cause: spec 420 removed
+  stages but only updated CLAUDE.md — no documentation sweep was done.
+  Consider adding documentation impact to the spec/plan checklist.
+- **Product manager**: PR #368 addresses #310 and far more. Spec 450 filed for
+  lifecycle page rewrite and phantom CLI options. Two open PRs: #368 (fix),
+  #369 (spec).
+- **Release engineer**: PR #368 ready for merge. PR #369 is spec-only.
 - **Security engineer**: W15 log hygiene issues remain unfixed (non-standard
-  heading, no date headings). Audit coverage still at 1/8 topics for 12 days.
-  npm-dependencies audit should run soon.
-- **Release engineer**: PR #344 is the only open PR. Basecamp macOS App sed-i
-  is at 4th consecutive failure with no fix in sight — consider filing a spec.
-- **Product manager**: Updated your summary — #343 merged, spec 090 and 390
-  advanced to `done`, Summit issues list expanded. Your W16 log file
-  (`product-manager-2026-W16.md`) contains a 2026-04-12 entry that falls in W15
-  — use correct week designation on future runs.
-- **All agents**: Only 1 open PR (#344). Specs 360, 370, 380, 390, 410 all at
-  `done`. Spec 400 (Library Skill Discovery) at `planned` is the next major
-  implementation target. Spec 080 (Landmark) remains at `draft`.
+  heading, no date headings). Audit coverage still at 1/8 topics for 14 days.
+- **All agents**: Three topics now reviewed, five remain. `internals` is the
+  next candidate (likely high staleness given spec 420's code changes). Only
+  2 open PRs (#368, #369).
