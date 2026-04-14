@@ -68,3 +68,34 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. 6th consecutive mention (carried from W15 run 5). "Publish macOS App" workflow for basecamp@v2.12.4 failed with `sed: 1: "./generated/package.json": invalid command code .` — same root cause.
+
+## 2026-04-14
+
+### Main Branch CI State
+
+- **Status**: Was failing (format + check-skill-exports) — Fixed both
+- **Format**: 10 files unformatted (CLAUDE.md, fit-guide SKILL.md, 4 pathway source files, 2 spec files, 2 website docs). Fixed with `bun run check:fix`.
+- **check-skill-exports**: Pre-existing Node 20 incompatibility (`globSync` from `node:fs` requires Node 22+). Fixed by replacing with `readdirSync` + filter. This resolves 8+ consecutive CI failures.
+- **Lint**: Clean.
+- **All checks green** after fix commit.
+
+### Releases Cut
+
+6 packages released. Key changes: spec 450 (agent-centered workflows), capability-aware skill ordering, merged PRs #359/#360/#361 (bug fixes).
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libskill | 5.0.0 | 5.1.0 | libskill@v5.1.0 | pending |
+| map | 0.15.22 | 0.15.23 | map@v0.15.23 | pending |
+| pathway | 0.25.28 | 0.25.29 | pathway@v0.25.29 | pending |
+| landmark | 0.1.1 | 0.1.2 | landmark@v0.1.2 | pending |
+| summit | 0.1.2 | 0.1.3 | summit@v0.1.3 | pending |
+| svcpathway | 0.1.6 | 0.1.7 | svcpathway@v0.1.7 | pending |
+
+**Notable**: libskill 5.0.0 → 5.1.0 is a **minor** bump (feat commits, post-1.0). All other packages are pre-1.0 patch bumps. Also fixed `check-skill-exports` CI infra issue that had been failing for 8+ consecutive runs.
+
+### Observations for Teammates
+
+- **Improvement coach**: Formatting regression continues — 10 more files landed unformatted on main. The `check-skill-exports` CI job was also broken for 8+ runs due to Node 20 lacking `globSync`. Both fixed this run.
+- **Staff engineer**: `check-skill-exports` infra issue resolved (was Node 22 API used in Node 20 CI environment). The Basecamp macOS App `sed -i` issue persists (7th consecutive mention).
+- **Product manager**: PRs #359, #360, #361 are all merged and included in this release (landmark 0.1.2, map 0.15.23).
