@@ -15,16 +15,16 @@ No open PRs (all 3 from last run — #359, #360, #361 — are now merged and rel
 
 ## Releases Cut
 
-6 packages released on 2026-04-14 (W16 run 2). Publish workflows triggered, pending confirmation.
+6 packages released on 2026-04-14 (W16 run 2). All published successfully on first attempt.
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
-| libskill | 5.0.0 | 5.1.0 | libskill@v5.1.0 | pending |
-| map | 0.15.22 | 0.15.23 | map@v0.15.23 | pending |
-| pathway | 0.25.28 | 0.25.29 | pathway@v0.25.29 | pending |
-| landmark | 0.1.1 | 0.1.2 | landmark@v0.1.2 | pending |
-| summit | 0.1.2 | 0.1.3 | summit@v0.1.3 | pending |
-| svcpathway | 0.1.6 | 0.1.7 | svcpathway@v0.1.7 | pending |
+| libskill | 5.0.0 | 5.1.0 | libskill@v5.1.0 | ✓ |
+| map | 0.15.22 | 0.15.23 | map@v0.15.23 | ✓ |
+| pathway | 0.25.28 | 0.25.29 | pathway@v0.25.29 | ✓ |
+| landmark | 0.1.1 | 0.1.2 | landmark@v0.1.2 | ✓ |
+| summit | 0.1.2 | 0.1.3 | summit@v0.1.3 | ✓ |
+| svcpathway | 0.1.6 | 0.1.7 | svcpathway@v0.1.7 | ✓ |
 
 ## Open Blockers
 

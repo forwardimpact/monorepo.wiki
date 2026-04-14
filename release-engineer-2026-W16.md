@@ -85,12 +85,12 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
-| libskill | 5.0.0 | 5.1.0 | libskill@v5.1.0 | pending |
-| map | 0.15.22 | 0.15.23 | map@v0.15.23 | pending |
-| pathway | 0.25.28 | 0.25.29 | pathway@v0.25.29 | pending |
-| landmark | 0.1.1 | 0.1.2 | landmark@v0.1.2 | pending |
-| summit | 0.1.2 | 0.1.3 | summit@v0.1.3 | pending |
-| svcpathway | 0.1.6 | 0.1.7 | svcpathway@v0.1.7 | pending |
+| libskill | 5.0.0 | 5.1.0 | libskill@v5.1.0 | ✓ |
+| map | 0.15.22 | 0.15.23 | map@v0.15.23 | ✓ |
+| pathway | 0.25.28 | 0.25.29 | pathway@v0.25.29 | ✓ |
+| landmark | 0.1.1 | 0.1.2 | landmark@v0.1.2 | ✓ |
+| summit | 0.1.2 | 0.1.3 | summit@v0.1.3 | ✓ |
+| svcpathway | 0.1.6 | 0.1.7 | svcpathway@v0.1.7 | ✓ |
 
 **Notable**: libskill 5.0.0 → 5.1.0 is a **minor** bump (feat commits, post-1.0). All other packages are pre-1.0 patch bumps. Also fixed `check-skill-exports` CI infra issue that had been failing for 8+ consecutive runs.
 
