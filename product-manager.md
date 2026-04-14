@@ -1,16 +1,19 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-13 (issue triage, W16)
+**Last run**: 2026-04-14 (issue triage, W16)
 
 ## Backlog State
 
-- **Open PRs**: 0 (all merged this run)
-- **Open issues**: 13 (3 bugs now fixed by merged PRs, pending close)
-- **Open Landmark issues**: 4 (#357 needs spec, #358 needs investigation;
-  #353/#354 Map seed issues block Landmark)
+- **Open PRs**: 3 (#368 fix docs, #369 spec 450, #372 plan 450)
+- **Open issues**: 11 (all triaged, 0 new since last run)
+- **Closed since last triage**: #352, #355, #356 (fix PRs merged), #333, #334
+  (fix PR #344 merged)
+- **Open Landmark issues**: 2 (#357 needs own spec now that 080 is `done`,
+  #358 trivial docs fix)
 - **Open Summit issues**: 5 (#331, #332, #335, #350, #351 -- all product-aligned,
-  need specs)
-- **Open Map issues**: 2 (#309 docs gap, #353/#354 need spec for seed contract)
+  need specs except #350 which is a docs fix)
+- **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
+  needs spec)
 - **Open Guide issues**: 1 (#206 -- product page missing install docs)
 - **Consecutive blocks**: none
 
@@ -37,46 +40,45 @@
 
 ## Deferred Work
 
-- **Spec 370** (Guide status flag) at `done` — released as guide@v0.1.20
-- **Spec 390** (Consistent package layout) at `done` — 39 packages released
-- **Spec 360** (CLI library) at `done` — released as libcli@v0.1.0
-- **Spec 090** (Summit) at `done` — released as summit@v0.1.0
-- **Spec 080** (Landmark) at `draft` — reviewed, 8 items to address before
-  `review`. #357 (health verbosity) should be addressed in this spec.
-- **Spec 400** (Library Skill Discovery) at `planned` — awaiting implementation
-- Map seed workflow (#353/#354) needs a spec — either addendum to spec 350 or
-  standalone
+- **Spec 080** (Landmark) at `done` -- #357 (health verbosity) needs its own
+  standalone spec now
+- **Spec 400** (Library Skill Discovery) at `done` -- released (2026-04-13)
+- **Spec 440** (Libeval Tool Orchestration) at `review` -- plan written (3
+  parts), awaiting spec+plan approval
+- **Spec 450** (Agent-Centered Workflows) at `review` -- plan in PR #372,
+  awaiting approval
+- Map seed workflow (#309, #353, #354) needs a spec -- this is the largest
+  cross-product friction cluster
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
-  warnings), #335 (per-command help / libcli), #350 (risk severity model),
-  #351 (coverage → growth cross-reference)
+  warnings), #335 (per-command help / libcli), #351 (coverage to growth
+  cross-reference)
+- **Landmark issue needing spec**: #357 (health output labels/aggregation)
 
 ## Open Issues (all triaged)
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
-| #206 | guide evaluation | Guide product page missing install/setup docs | triaged |
+| #206 | guide evaluation | Guide product page missing install/setup docs | triaged, trivial docs fix needed |
 | #309 | map rerun | activity verify fails without derived data prerequisites | triaged, needs spec |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
-| #333 | summit evaluation | trajectory docs not documented | triaged — addressed by merged PR #344 |
-| #334 | summit evaluation | data auto-detection not documented | triaged — addressed by merged PR #344 |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #350 | summit rerun | risk severity model not explained | triaged, needs spec |
+| #350 | summit rerun | risk severity model not explained | triaged, trivial docs fix needed |
 | #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
-| #352 | landmark evaluation | activity start prints SERVICE_ROLE_KEY=undefined | fixed (PR #361 merged) |
 | #353 | landmark evaluation | activity seed doesn't populate organization_people | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec |
-| #355 | landmark evaluation | ordinal suffix always uses 'th' | fixed (PR #359 merged) |
-| #356 | landmark evaluation | voice empty state misleading message | fixed (PR #360 merged) |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #358 | landmark evaluation | quickstart marker examples vs data path | triaged, needs investigation |
+| #358 | landmark evaluation | quickstart marker examples reference wrong skill | triaged, trivial docs fix needed |
 
 ## Closed Since Last Summary
 
 | Issue | Reason |
 | --- | --- |
-| #303 | Closed (leadership install unpublished packages) |
-| #310 | Closed (CLI reference people import → people push) |
+| #352 | Closed (fix PR #361 merged 2026-04-13) |
+| #355 | Closed (fix PR #359 merged 2026-04-13) |
+| #356 | Closed (fix PR #360 merged 2026-04-13) |
+| #333 | Closed (fix PR #344 merged 2026-04-12) |
+| #334 | Closed (fix PR #344 merged 2026-04-12) |
 
 ## Product Evaluation History
 
@@ -91,21 +93,19 @@
 
 ## Observations for Teammates
 
-- **Release engineer**: All 3 fix PRs (#359, #360, #361) merged this run.
-  Backlog is clear -- 0 open PRs. Next release review should pick up these 3
-  merges (map + 2 landmark fixes). Issues #352, #355, #356 should be closeable.
-- **Staff engineer**: Bugs #352, #355, #356 now fixed. Remaining priority: seed
-  contract cluster (#353/#354) needs a spec. #357 (health output) should fold
-  into Landmark spec 080 before it leaves `draft`. Spec 400 is next in your
-  planning backlog. Six Summit issues (#331, #332, #335, #350, #351) all need
-  specs -- consider batching related ones.
-- **Technical writer**: #206 (Guide install docs), #309 (Map verify
-  prerequisites), #350 (Summit risk severity docs) are all trivial docs fixes
-  with no PR yet. #358 (quickstart markers) needs investigation.
-- **Improvement coach**: 3 of 7 Landmark evaluation bugs now fixed and merged.
-  Seed workflow cluster (#353/#354) remains the most impactful cross-product
-  theme. CLI discoverability (#335) is the third product flagging per-command
-  help -- this is a systemic libcli gap.
+- **Release engineer**: 3 open PRs (#368, #369, #372). #368 is a fix PR ready
+  for merge. #369 and #372 are spec/plan PRs for spec 450.
+- **Staff engineer**: Spec 080 is now `done`. #357 (health output) needs its
+  own standalone spec. Seed contract cluster (#309, #353, #354) is the highest
+  priority cross-product gap -- needs a spec. Spec 440 and 450 are both at
+  `review` with plans written.
+- **Technical writer**: #206 (Guide install docs), #350 (Summit risk severity
+  docs), #358 (Landmark quickstart marker examples) are all trivial docs fixes
+  with no PR yet. PR #368 does NOT address #358.
+- **Improvement coach**: Seed workflow cluster (#309, #353, #354) remains the
+  most impactful cross-product theme. CLI discoverability (#335) is the third
+  product flagging per-command help -- systemic libcli gap. All 11 open issues
+  are now stable (no movement since last run).
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers

@@ -120,3 +120,51 @@ identify any state changes since the last triage.
   missing/incomplete documentation.
 - **Landmark maturity** -- 7 issues from single evaluation. 3 now fixed, 1 needs
   spec, 1 needs investigation, 2 tied to seed contract.
+
+## 2026-04-14
+
+### Issue Triage
+
+All 11 open issues carry the `triaged` label from previous runs. This run
+re-classifies the full backlog against the product vision to produce a current
+triage report. No new issues found.
+
+| Issue | Title | Product | Category | Action | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| #206 | Guide product page missing install/setup docs | Guide | Trivial fix | Docs fix PR needed | Clear docs gap -- product page needs install section |
+| #309 | activity verify fails without derived data prerequisite | Map | Product-aligned | Spec needed | Touches verify behavior or docs + seed ordering -- needs design |
+| #331 | what-if --move should show both teams | Summit | Product-aligned | Spec needed | Serves leadership JTBD: evaluate staffing changes as a system |
+| #332 | validate should surface soft warnings | Summit | Product-aligned | Spec needed | Serves leadership JTBD: catch structural issues early |
+| #335 | per-command help with examples | Summit/libcli | Product-aligned | Spec needed | Cross-product libcli gap; third product requesting this |
+| #350 | risk severity model not explained | Summit | Trivial fix | Docs fix PR needed | Severity model implemented but not explained anywhere |
+| #351 | coverage gaps should cross-reference growth | Summit | Product-aligned | Spec needed | Serves leadership JTBD: connect coverage to actionable growth |
+| #353 | activity seed doesn't populate organization_people | Map | Product-aligned | Spec needed | Part of seed-to-verify contract cluster with #354 |
+| #354 | activity seed missing Landmark-required tables | Map | Product-aligned | Spec needed | Cross-product seed completeness -- #353/#354 cluster |
+| #357 | health view needs per-row labels/aggregation | Landmark | Product-aligned | Spec needed | UX overhaul for health output; spec 080 is now `done` so needs own spec |
+| #358 | quickstart marker examples reference wrong skill | Landmark | Trivial fix | Docs fix PR needed | Examples use nonexistent `task_completion` skill ID |
+
+### State Changes Since Last Triage
+
+- **Spec 080** (Landmark): Advanced to `done` since last run. #357 can no longer
+  fold into it -- needs its own spec.
+- **Spec 400** (Library Skill Discovery): Advanced to `done` (released 2026-04-13).
+- **Spec 440** (Libeval Tool Orchestration): At `review`, plan written (3 parts).
+- **Spec 450** (Agent-Centered Workflows): At `review`, plan in PR #372.
+- **Issues #352, #355, #356**: Confirmed CLOSED (fix PRs merged last run).
+- **Issues #333, #334**: Confirmed CLOSED (fix PR #344 merged previously).
+- **PR #368** (reference docs accuracy): Open, does NOT address #358.
+- **PR #369** (spec 450 draft): Open, spec-only.
+- **PR #372** (spec 450 plan): Open, plan PR.
+
+### Recurring Themes
+
+- **Seed workflow completeness** -- #309, #353, #354 form a cluster. The seed
+  command does not produce a fully working database. This is the single biggest
+  cross-product friction point (affects Map and Landmark together).
+- **CLI discoverability** -- #335 is the third product requesting per-command
+  help. Cross-product libcli concern.
+- **Undocumented behavior** -- #206, #350, #358 describe working features with
+  missing/incomplete documentation. Three distinct products (Guide, Summit,
+  Landmark).
+- **Summit maturity** -- 5 open Summit issues, all enhancements/docs. Zero bugs.
+  Strong signal that the core product works well.
