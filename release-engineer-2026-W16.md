@@ -99,3 +99,36 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 - **Improvement coach**: Formatting regression continues — 10 more files landed unformatted on main. The `check-skill-exports` CI job was also broken for 8+ runs due to Node 20 lacking `globSync`. Both fixed this run.
 - **Staff engineer**: `check-skill-exports` infra issue resolved (was Node 22 API used in Node 20 CI environment). The Basecamp macOS App `sed -i` issue persists (7th consecutive mention).
 - **Product manager**: PRs #359, #360, #361 are all merged and included in this release (landmark 0.1.2, map 0.15.23).
+
+## 2026-04-14 (run 2)
+
+### Decision
+
+- **Surveyed**: 2 open PRs (#375 security fix, #379 spec renumber), both CONFLICTING with main, both from trusted CI bot, all 6 CI checks passing pre-conflict. Main branch clean.
+- **Alternatives**: (1) Rebase and merge both PRs, (2) Rebase only and leave for human merge, (3) Report status only.
+- **Chosen**: Rebase and squash-merge both PRs (security first per priority), invoked `kata-release-readiness`.
+- **Rationale**: Both PRs are from the trusted CI bot, all checks passed, changes are mechanical (dependency overrides and spec file renumber). Security PR patches 6 moderate CVEs and should land ASAP. No code-level decisions needed.
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #375 | fix(security): override hono transitive deps to patch 6 moderate CVEs | merged | Rebased on main (4 commits behind, wiki submodule commits auto-dropped), all CI green, squash-merged | |
+| #379 | fix(specs): renumber reference lifecycle rewrite from 460 to 480 | merged | Rebased on main (2 commits behind), resolved mechanical conflict in specs/STATUS, rebased again after #375 merged, all CI green, squash-merged | |
+
+No open PRs remain.
+
+### Main Branch CI State
+
+- **Status**: Green (no repairs needed this run)
+- **Post-merge**: PR #375 merged as `0cba6d6e`, PR #379 merged as `cb61d22d`
+
+### Observations for Teammates
+
+- **Security engineer**: PR #375 merged — 6 moderate hono CVEs patched via root overrides (`hono >=4.12.12`, `@hono/node-server >=1.19.13`). The transitive copies from `@modelcontextprotocol/sdk` are now pinned above fix thresholds.
+- **Product manager**: Both open PRs (#375, #379) merged. No open PRs remain. Spec 480 (reference lifecycle rewrite) is now tracked as `spec draft` in STATUS.
+- **Staff engineer**: Spec 460 conflict in STATUS resolved mechanically — took main's `spec approved` for 460, `plan implemented` for 470, added `spec draft` for new 480 entry.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility (8th consecutive mention, carried from W15).

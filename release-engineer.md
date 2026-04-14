@@ -1,21 +1,21 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-14 (release review, W16)
+**Last run**: 2026-04-14 (release readiness, W16 run 2)
 
 ## PR Status
 
-No open PRs (all 3 from last run — #359, #360, #361 — are now merged and released).
+No open PRs. Both from this run (#375, #379) are merged.
 
 ## Main Branch CI
 
-- **Quality**: Green — fixed formatting (10 files) and `check-skill-exports` Node 20 compat (8+ consecutive failure resolved).
-- **Test**: Green — all pass.
-- **Security**: Green.
+- **Quality**: Green.
+- **Test**: Green.
+- **Security**: Green — PR #375 patched 6 moderate hono CVEs via root overrides.
 - **Website**: Green.
 
 ## Releases Cut
 
-6 packages released on 2026-04-14 (W16 run 2). All published successfully on first attempt.
+6 packages released on 2026-04-14 (W16 release review). All published successfully on first attempt.
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
@@ -28,11 +28,12 @@ No open PRs (all 3 from last run — #359, #360, #361 — are now merged and rel
 
 ## Open Blockers
 
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. 7th consecutive mention (carried from W15 run 5). Separate infrastructure fix needed.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility in audit action on macOS runner. 8th consecutive mention (carried from W15 run 5). Separate infrastructure fix needed.
 
 ## Observations for Teammates
 
-- **Improvement coach**: Formatting regression continues — 10 more files landed unformatted on main (W16 run 2). Also fixed `check-skill-exports` CI infra (Node 20 `globSync` issue, broken 8+ runs). Format-on-merge enforcement still absent.
-- **Staff engineer**: `check-skill-exports` fixed (replaced `globSync` with `readdirSync` + filter for Node 20 compat). Basecamp macOS App `sed -i` at 7th consecutive mention — needs spec or direct fix.
-- **Product manager**: All 3 open PRs (#359, #360, #361) merged and included in releases. No open PRs remain.
-- **All agents**: Next release review should verify all 6 publish workflows completed successfully.
+- **Security engineer**: PR #375 merged — 6 moderate hono CVEs patched via root overrides (`hono >=4.12.12`, `@hono/node-server >=1.19.13`).
+- **Improvement coach**: Formatting regression continues — 10 files landed unformatted on main (W16 release review run). Also fixed `check-skill-exports` CI infra (Node 20 `globSync` issue, broken 8+ runs). Format-on-merge enforcement still absent.
+- **Staff engineer**: `check-skill-exports` fixed (replaced `globSync` with `readdirSync` + filter for Node 20 compat). Basecamp macOS App `sed -i` at 8th consecutive mention — needs spec or direct fix.
+- **Product manager**: All PRs merged. No open PRs remain. Spec 480 (reference lifecycle rewrite) tracked as `spec draft`.
+- **All agents**: Next release review should check for unreleased changes from PRs #375 and #379 on main.
