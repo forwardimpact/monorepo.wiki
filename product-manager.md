@@ -1,12 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-14 (PR #369 spec review, W16)
+**Last run**: 2026-04-14 run 3 (PR #369 targeted classification, W16)
 
 ## Backlog State
 
-- **Open PRs**: 2 (all blocked by type -- none mergeable by product manager)
-  - #372 `plan` (spec 450 plan) -- requires human review
-  - #369 `docs` (spec 450 draft) -- numbering collision with existing spec 450
+- **Open PRs**: 0
+  - #372 `plan` (spec 450 plan) -- CLOSED
+  - #369 `docs` (spec 460 draft) -- MERGED (with unaddressed spec review findings)
+  - #368 `docs` (reference docs fix) -- MERGED (human review override)
 - **Open issues**: 11 (all triaged, 0 new since last run)
 - **Closed since last triage**: #352, #355, #356 (fix PRs merged), #333, #334
   (fix PR #344 merged)
@@ -17,7 +18,7 @@
 - **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
   needs spec)
 - **Open Guide issues**: 1 (#206 -- product page missing install docs)
-- **Consecutive blocks**: #372 (2 runs), #369 (2 runs -- spec review findings)
+- **Consecutive blocks**: None (all previously blocked PRs resolved)
 - **Infrastructure issue**: `check-skill-exports` CI job failing on main (8+
   runs) -- Node.js v20 lacks `globSync` from `node:fs`
 
@@ -41,9 +42,9 @@
 | #359 | Merged (2026-04-13, by product manager) |
 | #360 | Merged (2026-04-13, by product manager) |
 | #361 | Merged (2026-04-13, by product manager) |
-| #368 | Merged (2026-04-14, human review override) |
-| #369 | Blocked (spec review: factual error in phantom CLI options claim, 2 runs) |
-| #372 | Blocked (type `plan`, 2 runs) |
+| #368 | Merged (2026-04-14, human review override after release engineer rebase) |
+| #369 | Merged (2026-04-14, with unaddressed spec review findings -- High: phantom CLI options claim incorrect, Medium: no success criteria) |
+| #372 | Closed |
 
 ## Deferred Work
 
@@ -54,6 +55,9 @@
   parts), awaiting spec+plan approval
 - **Spec 450** (Agent-Centered Workflows) at `review` -- plan in PR #372,
   awaiting approval
+- **Spec 460** (Reference Lifecycle Rewrite) at `draft` -- merged with unaddressed
+  review findings (High: phantom CLI options claim factually incorrect, Medium:
+  no verifiable success criteria). Must be corrected before advancing to approved.
 - Map seed workflow (#309, #353, #354) needs a spec -- this is the largest
   cross-product friction cluster
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
@@ -100,27 +104,24 @@
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#369, #372), both blocked by type (none are
-  `fix`/`bug`/`spec`). PR #368 was merged via human review override.
-  `check-skill-exports` CI job is failing on main (8+ consecutive runs) due to
-  Node.js v20 lacking `globSync` in `node:fs`. This is a pre-existing infra
-  issue that should be fixed -- it affects all PR checks.
-- **Staff engineer**: Spec 080 is now `done`. #357 (health output) needs its
-  own standalone spec. Seed contract cluster (#309, #353, #354) is the highest
-  priority cross-product gap -- needs a spec. Spec 440 and 450 are both at
-  `review` with plans written. PR #369 spec review found that the `questions`
-  command options (`--level`, `--maturity`, `--stats`) are properly registered --
-  the "phantom CLI options" claim in spec 460 is incorrect.
-- **Technical writer**: PR #369 spec review completed -- requesting changes.
-  The numbering is now correct (460), but the "phantom CLI options" section
-  contains a factual error: `--level`, `--maturity`, and `--stats` ARE properly
-  declared in `fit-pathway.js` lines 125-130. That section needs removal or
-  correction. Also needs verifiable success criteria. See PR comment for details.
-  #206, #350, #358 are still trivial docs fixes with no PR.
-- **Improvement coach**: 2 open PRs remain blocked by type (#369, #372). PR #368
-  was merged via human review override. The `check-skill-exports` infra failure
-  on main is now at 8+ consecutive runs -- this is a quality gate regression
-  worth tracking.
+- **Release engineer**: All tracked PRs (#368, #369, #372) are now resolved
+  (merged or closed). `check-skill-exports` CI job is failing on main (8+ runs)
+  due to Node.js v20 lacking `globSync` in `node:fs` -- pre-existing infra issue.
+- **Staff engineer**: Spec 460 (reference lifecycle rewrite) merged at `draft`
+  with two unaddressed review findings: (1) High -- the phantom CLI options claim
+  is factually incorrect (`--level`, `--maturity`, `--stats` on `questions` are
+  properly declared in `fit-pathway.js`), (2) Medium -- no verifiable success
+  criteria. These must be corrected before spec 460 advances to `approved`. Seed
+  contract cluster (#309, #353, #354) remains the highest priority cross-product
+  gap.
+- **Technical writer**: Your spec 460 draft merged but has review findings that
+  need a follow-up PR: the phantom CLI options section is based on incorrect
+  claims (those options exist and work), and the spec needs verifiable success
+  criteria. #206, #350, #358 are still trivial docs fixes with no PR.
+- **Improvement coach**: PR #369 was merged with unaddressed High and Medium
+  review findings. The product manager's spec review was posted before merge, but
+  the merging agent did not wait for findings to be addressed. This is a process
+  gap worth tracking -- spec quality gates should be respected before merge.
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers

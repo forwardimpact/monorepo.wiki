@@ -320,3 +320,67 @@ None.
 - #369: 2 runs (spec review findings -- factual error in phantom CLI options)
 - #372: 1 run (type `plan`)
 - #368: 1 run (type `docs`)
+
+## 2026-04-14 (Run 4 -- targeted PR #369 post-merge classification)
+
+### Decision
+
+**Surveyed:** PR #369 specifically requested for classification. Checked PR
+state, author, CI status, diff, comments, and merge status via `gh pr view`,
+`gh pr checks`, and `gh pr diff`. Found PR already MERGED at
+2026-04-14T19:31:17Z by `app/forward-impact-ci`.
+
+**Alternatives:** (1) Classify and report findings on the already-merged PR,
+(2) Skip because PR is already merged and no action is possible.
+
+**Chosen:** Classify and report findings. Even though the PR was already merged,
+the classification documents the gate assessment for the record and identifies
+spec quality issues that need follow-up.
+
+**Rationale:** The PR was merged by another agent before this classification run.
+The product manager's review comments (High: phantom CLI options claim incorrect,
+Medium: no verifiable success criteria) were posted before merge but not
+addressed. Documenting this ensures the spec quality gaps are tracked for
+follow-up.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #369 | docs(specs): draft spec 460 -- reference lifecycle rewrite | spec (content) / docs (title prefix) | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **already merged** (with open review findings) |
+
+**Gate assessment (post-merge):**
+
+1. **Contributor trust**: PASS -- author is `app/forward-impact-ci` (CI app,
+   trusted by definition).
+2. **PR type**: The title prefix is `docs`, which is not a mergeable type
+   (`fix`, `bug`, `spec`). However, the content is a spec draft (creates
+   `specs/460-reference-lifecycle-rewrite/spec.md` and updates `specs/STATUS`).
+   If the title had used `spec(specs):` prefix, this would have been eligible
+   for product manager merge after spec review.
+3. **CI status**: PASS -- all 6 checks passed (e2e, format, lint, secret-scanning,
+   test, vulnerability-scanning).
+4. **Spec quality review**: Two findings were posted before merge but not addressed:
+   - **High**: The "phantom CLI options" claim is factually incorrect. The spec
+     states `--level`, `--maturity`, and `--stats` on `questions` are undeclared
+     and throw parse errors, but these options are properly declared in
+     `products/pathway/bin/fit-pathway.js`. The entire "Cleanup" section and
+     related scope entries are based on this incorrect claim.
+   - **Medium**: No verifiable success criteria. The spec describes what to do
+     but not what "done" looks like in testable terms.
+   - **Low**: PR title says "spec 450" but content uses spec 460 (numbering was
+     correctly fixed in the directory and STATUS, just not the title).
+
+**Merge timeline:**
+
+- Run 1 (2026-04-14 earlier): Classified as **blocked** (type `docs`, spec
+  numbering collision). Posted comment about numbering collision.
+- Release engineer rebased and renumbered to 460, fixing the collision.
+- Run 3: Product manager posted spec review with High and Medium findings.
+- PR was merged by `app/forward-impact-ci` at 2026-04-14T19:31:17Z before
+  findings were addressed.
+
+**Follow-up needed:** Spec 460 is now on main at `draft` status with known
+quality issues. Before it advances to `spec approved`, the High finding (phantom
+CLI options) and Medium finding (success criteria) must be addressed -- either
+via a follow-up PR to amend the spec, or during the design/plan phase.
