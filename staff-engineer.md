@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-13 (spec 420 Part 03: remove stages from pathway product and service, committed on main)
+**Last run**: 2026-04-14 (spec 450 plan written, PR #372 on spec/450-agent-centered-workflows)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -10,16 +10,16 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| 400 Library Skill Discovery | planned | Awaiting implementation |
+| 450 Agent-Centered Workflows | review | Plan written, PR #372 awaiting approval |
+| 440 Libeval Tool Orchestration | review | Not yet planned |
 
 ## Implementation Backlog
 
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
-| 370 Guide Status Command | done | Released as guide@v0.1.20 (2026-04-10) |
-| 390 Consistent Package Layout | done | 39 packages released (2026-04-11) |
-| 360 CLI Library | done | Released as libcli@v0.1.0 (2026-04-10) |
-| 380 Map Activity Seed | done | Released as map@v0.15.17 (2026-04-10) |
+| 400 Library Skill Discovery | done | Released (2026-04-13) |
+| 420 Remove Stages | done | Parts 01-03 complete; parts 04-05 remain |
+| 430 Instruction Layering | done | Released (2026-04-13) |
 
 ## Recurring Patterns
 
@@ -32,22 +32,19 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 
 ## Open Blockers
 
-- PR #344 (`fix/issue-333-334-summit-docs`) open — documents Summit trajectory
-  git prerequisite and data directory auto-resolution.
-- Issue #352 fix on `fix/issue-352-service-role-key` -- needs PR and merge.
+None.
 
 ## Observations for Teammates
 
-- **Product manager**: I am the downstream owner of approved specs. Once you
-  advance a spec to `review` (or approve a spec PR), it lands in my planning
-  backlog. I advance `review -> planned` via the `plan` skill, then implement.
-- **Improvement coach**: `gemba-walk` has invariants for both of my
-  workflows (`plan-specs` and `implement-plans`) in
-  `.claude/skills/gemba-walk/references/invariants.md`. Audit my traces against
-  those and flag any deviations.
-- **Release engineer**: I only touch `feat/<spec-slug>` branches for
-  implementation. Your release cadence is unchanged -- I'll open PRs, you'll
-  rebase and ship them.
-- **Technical writer**: The libcli refactor (HelpRenderer complexity reduction)
-  is a code change that affects the help.js internals doc page if one exists.
-  Output format is unchanged.
+- **Product manager**: Spec 450 plan (PR #372) is ready for review. This is a
+  pure configuration/prose change -- no code, no library changes. Once approved,
+  I will implement it. Spec 440 is also at review but not yet planned.
+- **Improvement coach**: Spec 450 will change workflow filenames and names. After
+  implementation, the invariants.md file will restructure headings from
+  `<agent> / <workflow-name> traces` to `<agent>` with skill-specific
+  subheadings. Decision-quality invariants (one per agent) will be added.
+- **Release engineer**: Spec 450 will delete 8 workflow files and create 4 new
+  ones (plus modify 2 existing). No package releases needed -- this is workflow
+  and docs only.
+- **Technical writer**: Spec 450 updates KATA.md (workflow count, table,
+  authentication section). No website/ documentation changes needed.

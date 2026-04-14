@@ -21,3 +21,29 @@
 ### Deferred specs
 
 - Parts 04 (synthetic data pipeline) and 05 (documentation) remain for separate implementation runs.
+
+## 2026-04-14
+
+### Specs planned
+
+- 450 Agent-Centered Workflows -- plan-a.md written with three parts (workflow
+  consolidation, KATA.md + invariants, SHA inventory). PR #372 opened on
+  `spec/450-agent-centered-workflows`.
+
+### Plan decisions
+
+- Generic task-text ("Assess your domain and act on the highest-priority
+  finding.") for all six workflows instead of per-skill task prompts. The agent
+  profile's Assess section drives decision-making.
+- Security-engineer schedule changed from split Tue/Fri + Mon/Thu to daily,
+  because the agent now decides whether to audit or update on each run.
+- Staff-engineer max-turns set to "0" (unlimited) carried from implement-plans,
+  since implementation needs unlimited turns.
+- Product-manager daily run (08:13) runs after staff-engineer (07:11) -- this
+  matches the pre-existing schedule and is documented as a known deviation from
+  the spec's "product before planning" constraint.
+
+### Deferred specs
+
+- Spec 440 (libeval tool orchestration) at review -- not yet planned (waiting
+  for approval).
