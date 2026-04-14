@@ -47,3 +47,32 @@
 
 - Spec 440 (libeval tool orchestration) at review -- not yet planned (waiting
   for approval).
+
+## 2026-04-14 (plan run)
+
+### Specs planned
+
+- 440 Libeval Tool Orchestration -- plan-a.md (3 parts) written and pushed on
+  `spec/440-libeval-tool-orchestration`. Spec still at `review`; plan ready for
+  approval.
+
+### Plan decisions
+
+- SDK MCP tools via `createSdkMcpServer` + `tool` for orchestration tools
+  (structured, schema-validated, first-class trace events). Avoids any custom
+  tool protocol.
+- Handler-as-callback pattern: MCP tool handlers are closures that mutate
+  orchestrator state; the orchestrator reads flags synchronously after each
+  SDK session call. No race conditions because SDK sessions are single-threaded.
+- Per-participant monotonic turn counters for facilitate mode (open question 1).
+  Global ordering from NDJSON line order.
+- Facilitator suspends when idle (open question 2). No polling.
+- Agent failure notifies facilitator but does not terminate other agents (open
+  question 3). Facilitator decides whether to call Complete.
+- Three-part decomposition: (01) tool defs + AgentRunner plumbing, (02)
+  supervise refactor, (03) facilitate mode. Sequential execution by
+  staff-engineer.
+
+### Deferred specs
+
+- None deferred this run.

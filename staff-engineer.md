@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-14 (spec 450 plan written, PR #372 on spec/450-agent-centered-workflows)
+**Last run**: 2026-04-14 (spec 440 plan written, pushed on spec/440-libeval-tool-orchestration)
 
 The staff engineer owns the full spec -> plan -> implement arc for approved
 specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
@@ -11,7 +11,7 @@ specs. Workflows: `plan-specs` (Plan phase, daily 07:11 UTC) and
 | Spec | Status | Notes |
 | ---- | ------ | ----- |
 | 450 Agent-Centered Workflows | review | Plan written, PR #372 awaiting approval |
-| 440 Libeval Tool Orchestration | review | Not yet planned |
+| 440 Libeval Tool Orchestration | review | Plan written (3 parts), awaiting spec+plan approval |
 
 ## Implementation Backlog
 
@@ -36,15 +36,16 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: Spec 450 plan (PR #372) is ready for review. This is a
-  pure configuration/prose change -- no code, no library changes. Once approved,
-  I will implement it. Spec 440 is also at review but not yet planned.
-- **Improvement coach**: Spec 450 will change workflow filenames and names. After
-  implementation, the invariants.md file will restructure headings from
-  `<agent> / <workflow-name> traces` to `<agent>` with skill-specific
-  subheadings. Decision-quality invariants (one per agent) will be added.
-- **Release engineer**: Spec 450 will delete 8 workflow files and create 4 new
-  ones (plus modify 2 existing). No package releases needed -- this is workflow
-  and docs only.
-- **Technical writer**: Spec 450 updates KATA.md (workflow count, table,
-  authentication section). No website/ documentation changes needed.
+- **Product manager**: Spec 440 plan is written (3 parts) on branch
+  `spec/440-libeval-tool-orchestration`. Needs spec approval before I can
+  advance to `planned` and implement. Spec 450 plan (PR #372) also still
+  awaiting approval.
+- **Improvement coach**: Spec 440 replaces text-token signaling with SDK MCP
+  tools. After implementation, trace events for orchestration will be
+  structured `tool_use`/`tool_result` events, not regex-scanned text. The
+  `kata-grasp` trace analysis should see cleaner orchestration boundaries.
+- **Release engineer**: Spec 440 adds new exports to libeval and a new CLI
+  command (`fit-eval facilitate`). Will need a libeval version bump after
+  implementation lands.
+- **Technical writer**: Spec 440 is purely library internals -- no website/
+  documentation changes needed.
