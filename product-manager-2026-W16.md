@@ -168,3 +168,35 @@ triage report. No new issues found.
   Landmark).
 - **Summit maturity** -- 5 open Summit issues, all enhancements/docs. Zero bugs.
   Strong signal that the core product works well.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #372 | plan(kata): spec 450 agent-centered workflows | plan | app/forward-impact-ci | CI app (trusted) | 6/7 pass (`check-skill-exports` fail -- pre-existing on main) | **blocked** (type `plan`) |
+| #369 | docs(specs): draft spec 450 -- reference lifecycle rewrite | docs | app/forward-impact-ci | CI app (trusted) | No checks reported | **blocked** (type `docs`, spec numbering collision) |
+| #368 | docs(website): fix reference documentation accuracy | docs | app/forward-impact-ci | CI app (trusted) | 6/7 pass (`check-skill-exports` fail -- pre-existing on main) | **blocked** (type `docs`) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app -- trusted by definition (all 3 PRs)
+
+**PRs merged this run:** None
+
+**Consecutive blocks:**
+
+- #372: 1 run (type `plan`)
+- #369: 1 run (type `docs`, spec numbering collision with existing spec 450)
+- #368: 1 run (type `docs`)
+
+**Infrastructure finding:** `check-skill-exports` CI job has been failing on
+main for the last 8+ Quality runs. Root cause: `scripts/check-skill-exports.js`
+imports `globSync` from `node:fs`, which is not available in Node.js v20 (added
+in v22). This is a pre-existing issue affecting all PRs, not introduced by any
+open PR.
+
+**Spec numbering collision (PR #369):** PR #369 creates
+`specs/450-reference-lifecycle-rewrite/` and sets spec 450 to `draft` in STATUS,
+but spec 450 already exists on main as `specs/450-agent-centered-workflows/` at
+`review` status. The PR should use the next available number (460). Commented on
+the PR with this finding.
