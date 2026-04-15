@@ -15,6 +15,7 @@
 | plan-specs | never (no trace artifacts) |
 | implement-plans | 2026-04-11 |
 | summit-setup | 2026-04-11 |
+| daily-meeting | 2026-04-15 |
 | release-review | never (no trace artifacts) |
 
 ## Recurring Patterns
@@ -34,6 +35,9 @@
   supervisor.js is insufficient for first-time product evaluations. The
   summit-setup supervisor spent all 10 turns researching and never briefed the
   agent. Fix: increase to 20 (PR #330).
+- **Participant isolation in facilitated meetings** — Agents in `facilitate`
+  mode spawn in empty temp dirs when no `cwd` specified. Wasted 90+ turns
+  searching empty dirs. Fix: add `cwd=.` to agent configs (PR #393).
 
 ## Open Blockers
 
