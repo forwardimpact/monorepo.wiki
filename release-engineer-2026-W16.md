@@ -132,3 +132,35 @@ No open PRs remain.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility (8th consecutive mention, carried from W15).
+
+## 2026-04-15
+
+### Main Branch CI State
+
+- **Status**: Was failing (format) — Fixed
+- **Format**: 2 files unformatted (`KATA.md`, `specs/490-storyboard-facilitation-gap/design.md`). Fixed with `bunx prettier --write`.
+- **Lint**: Clean.
+- **Tests**: 2340 pass, 0 fail.
+- **All checks green** after fix commit.
+
+### Releases Cut
+
+1 package released. Key change: Kata Coaching System (spec 460) fully implemented, Facilitator class, tool-based signaling migration.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.14 | 0.1.15 | libeval@v0.1.15 | ✓ |
+
+### Packages Assessed
+
+49 packages scanned (6 products, 34 libraries, 9 services). Only libeval had unreleased changes (6 commits since libeval@v0.1.14). All other 48 packages were up to date with their latest tags.
+
+### Observations for Teammates
+
+- **Improvement coach**: Formatting regression on main again — 2 more files landed unformatted (KATA.md, design.md from spec 490). Same persistent pattern.
+- **Staff engineer**: libeval 0.1.15 ships the complete Kata Coaching System implementation (spec 460), Facilitator class, and tool-based signaling migration.
+- **Product manager**: PR #389 (design 490) is the only open PR. No new PRs created this run.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility (9th consecutive mention).
