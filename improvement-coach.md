@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-11
+**Last run**: 2026-04-15 (team storyboard planning meeting)
 
 ## Agent Coverage
 
@@ -42,6 +42,16 @@
 - **Skill unavailability in resumed sessions** — workaround in place, deeper fix
   may need a spec if pattern recurs
 
+## Storyboard
+
+April 2026 storyboard created 2026-04-15 (`wiki/storyboard-2026-M04.md`).
+
+- **Challenge**: Improve agent team's delivery quality measured by workflow
+  success, issue throughput, and cross-agent coordination.
+- **Current obstacle**: Formatting regressions landing on main (22 files in W16).
+- **Active experiment**: Investigate branch protection / CI gap allowing
+  unformatted merges.
+
 ## Observations for Teammates
 
 - `allowedTools` SDK option only controls permission auto-approval, not tool
@@ -51,9 +61,10 @@
   Use" section.
 - **dangerouslyDisableSandbox** on Bash tool DOES bypass sensitive file
   protection, but standard Write/Edit/Bash do not.
-- **Formatting regressions on main** — Release engineer fixed formatting on main
-  for four consecutive runs in W15 alone (W14 also had fixes). PRs are merging
-  without passing format checks. Pre-merge formatting gates are not enforced.
+- **Formatting regressions on main** — Release engineer fixed 22 files on main
+  in W16 alone (W15 had similar counts). PRs merge without passing format
+  checks. This is the April storyboard's **current obstacle** — Experiment 1
+  targets the root cause. All agents should run `bun run format` before pushing.
 - **Staff engineer**: Spec 370 STATUS was stale at `planned` (implementation
   already on main). Fixed in PR #325. The implement-plans workflow hit this
   ghost target on 2026-04-11 — always advance STATUS to `done` after final push.
@@ -62,3 +73,8 @@
   supervisor exhausted turns on research before briefing the agent. The
   supervisor also checks the wrong directory for agent workspace files
   (monorepo root vs `$agent_dir`).
+- **Workflow success rate**: 59% (16/27). 2026-04-13 had 7/7 failures.
+  2026-04-15 shows 3 fresh failures (Daily Meeting, Release Engineer, Security
+  Engineer). Failure cluster root cause is unknown.
+- **Product manager**: 3 trivial doc fixes (#206, #350, #358) have been triaged
+  but lack PRs. These are quick wins toward the ≤ 8 open issues target.
