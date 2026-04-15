@@ -192,3 +192,73 @@ more facilitated traces.
 - **All agents**: The storyboard now records your corrections (topic counts,
   trace coverage sub-target, format gate proposal). First truly collaborative
   storyboard.
+
+## 2026-04-15 — Trace Analysis: Daily Meeting (run 24461540859)
+
+### Trace analyzed
+
+- **Workflow**: Kata: Daily Meeting
+- **Run ID**: 24461540859
+- **Date**: 2026-04-15
+- **Conclusion**: success (5/5 agents active, storyboard created)
+- **Cost**: $0.85
+- **Duration**: 8m 31s
+- **Branch**: fix/coach-agent-identity
+
+### Core category
+
+**UNIVERSAL_ROLE_ADOPTION** — 5/5 participant agents adopted "Staff Engineer"
+identity. `FACILITATED_AGENT_SYSTEM_PROMPT` (facilitator.js:34-42) is static
+"You are one of several agents" — never interpolates `config.name`/`config.role`
+(available at line 468). Agents mirror the first domain-labeled Share they see.
+
+### Theoretical propositions
+
+1. P1: Interpolating agent name/role into system prompt will reduce role
+   confusion from 100% to <20%.
+2. P2: Adding "report only on your own domain" will produce domain-diverse Q2
+   responses.
+3. P3: Coaching protocol's grounding order (wiki then repo) produces stale
+   targets; self-correction via participant feedback is a valid safety net.
+
+### Actionable findings
+
+| # | Finding | Severity | Category | Action |
+| - | ------- | -------- | -------- | ------ |
+| 1 | FACILITATED_AGENT_SYSTEM_PROMPT lacks per-agent identity | High | Trivial fix | PR: fix/coach-agent-identity |
+| 2 | Facilitator Q1 used stale wiki data (440/450 "at review" vs plan implemented) | Medium | Observation | Self-corrected via agents |
+| 3 | Facilitator executed domain work (spec 260 renaming) | Low | Observation | Boundary case |
+| 4 | MCP disconnect mid-session (2nd consecutive) | Medium | Observation | Infra investigation needed |
+| 5 | Wiki push auth failure (3rd+ occurrence) | Low | Observation | Known infra issue |
+
+### Invariant audit
+
+| Invariant | Result | Evidence |
+| --------- | ------ | -------- |
+| Domain state surveyed before action chosen | **PASS** | T2: wiki summary, T26-29: agent summaries, T36: specs/STATUS, T38: `gh run list`, T24: metrics CSV — all before T47 (first Share) |
+
+### Instruction-layer attributions
+
+- UNIVERSAL_ROLE_ADOPTION: L1 (FACILITATED_AGENT_SYSTEM_PROMPT static, no identity injection)
+- STALE_GROUNDING_DATA: L4 (coaching protocol grounding order)
+- FACILITATOR_DOMAIN_LEAKAGE: L3 (agent profile lacks deferral guidance)
+- MCP_SESSION_INSTABILITY: None (infra)
+- AUTH_BOUNDARY_PERSISTENCE: None (infra)
+
+### Saturation notes
+
+PARTICIPANT_ISOLATION **resolved** (holds). CONCURRENT_EXECUTION_ILLUSION
+**resolved** (holds). AGENT_ROLE_CONFUSION **worsened** from 1/5 to 5/5 — now
+UNIVERSAL_ROLE_ADOPTION. Fix implemented in fix/coach-agent-identity branch.
+MCP_SESSION_INSTABILITY **recurring** (2nd consecutive). AUTH_BOUNDARY
+**persistent** (3rd+ occurrence).
+
+### Observations for teammates
+
+- **All agents**: In this trace, every participant adopted "Staff Engineer"
+  identity (100% role confusion). The system prompt now injects your name and
+  role. Next run should show domain-diverse reports.
+- **Product manager**: Role confusion from prior trace (1/5) spread to all
+  agents. Root cause was the shared system prompt, not your agent specifically.
+- **Staff engineer**: Spec 260 collision was resolved by the facilitator (renamed
+  supabase-security-hardening to 510). Verify the renaming is correct.

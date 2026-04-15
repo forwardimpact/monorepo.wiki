@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24459264601, post-fix verification)
+**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24461540859)
 
 ## Agent Coverage
 
@@ -43,6 +43,10 @@
   run(), agents never start (0 events, 0 turns). Fix: launch agents before
   run(), wait for in-progress work, add yield instructions to Tell/Share
   (commit 330e702).
+- **Universal role adoption in facilitated meetings** — 5/5 agents adopted
+  "Staff Engineer" identity because `FACILITATED_AGENT_SYSTEM_PROMPT` is static
+  and never injects agent name or role. Fix: interpolate `config.name` and
+  `config.role` into the system prompt append (fix/coach-agent-identity branch).
 
 ## Open Blockers
 
