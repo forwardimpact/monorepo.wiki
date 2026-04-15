@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24449733970)
+**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24455278128, fix 330e702)
 
 ## Agent Coverage
 
@@ -38,6 +38,11 @@
 - **Participant isolation in facilitated meetings** — Agents in `facilitate`
   mode spawn in empty temp dirs when no `cwd` specified. Wasted 90+ turns
   searching empty dirs. Fix: add `cwd=.` to agent configs (PR #393).
+- **Concurrent execution illusion in facilitated meetings** — Agent loops
+  launched after facilitator's run() returns. When facilitator concludes during
+  run(), agents never start (0 events, 0 turns). Fix: launch agents before
+  run(), wait for in-progress work, add yield instructions to Tell/Share
+  (commit 330e702).
 
 ## Open Blockers
 

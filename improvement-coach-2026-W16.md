@@ -63,3 +63,62 @@ needs more facilitated traces to determine if systematic.
   repo path if told. The filesystem isn't isolated, just the starting directory.
 - **Technical writer**: Never received repo path during this meeting. Reported
   from facilitator's grounding data only.
+
+## 2026-04-15 — Trace Analysis: Daily Meeting (run 24455278128)
+
+### Trace analyzed
+
+- **Workflow**: Kata: Daily Meeting
+- **Run ID**: 24455278128
+- **Date**: 2026-04-15
+- **Conclusion**: success (but 0 agent events — facilitator monologue)
+- **Cost**: $1.02
+- **Branch**: main (direct fix)
+
+### Core category
+
+**CONCURRENT_EXECUTION_ILLUSION** — The facilitator sent 15 Tell + 4 Share
+messages to agents that were never activated. Agent loops launched after the
+facilitator's `run()` call returned, but the facilitator concluded during that
+call — hitting the early-return at `facilitator.js:120-124` before agents were
+launched. Three layers: infrastructure (launch sequencing), tool interface
+(fire-and-forget Tell/Share), behavior (no yield signal in system prompt).
+
+### Theoretical propositions
+
+1. Moving agent loop launch before the facilitator's initial run allows agents
+   to process Tell/Share messages concurrently. (P1 — structural fix)
+2. Updating Tell/Share tool descriptions to instruct yielding causes the LLM to
+   stop making tool calls after sending messages. (P2 — behavioral fix)
+3. Removing the early-return on Conclude lets agents complete in-progress work.
+   (P3 — structural fix)
+
+### Actionable findings
+
+| # | Finding | Severity | Category | Action |
+| - | ------- | -------- | -------- | ------ |
+| 1 | Agents launched after facilitator run() — never activated | High | Trivial fix | commit 330e702 on main |
+| 2 | Early return discards agent work, reports turns: 0 | High | Trivial fix | commit 330e702 on main |
+| 3 | Tell/Share return "Message sent." with no yield signal | Medium | Trivial fix | commit 330e702 on main |
+| 4 | Coaching protocol correct but unenforceable without infra | Low | Observation | — |
+| 5 | PREMATURE_SYNTHESIS pattern confirmed (same as prior trace) | Low | Observation | saturating |
+
+### Invariant audit
+
+| Invariant | Result | Evidence |
+| --------- | ------ | -------- |
+| Domain state surveyed before action chosen | **PASS** | T6: wiki summary, T13: RollCall, T23-34: agent summaries, T35: specs/STATUS, T37: gh run list — all before T51 (first Share) |
+
+### Instruction-layer attributions
+
+- AGENT_LAUNCH_SEQUENCING: None (infra) — facilitator.js:137, agent launch after run()
+- FIRE_AND_FORGET_MESSAGING: L1 (system prompt) + L4 (tool descriptions)
+- MONOLOGUE_MEETING: L4 (coaching protocol correct, infra unsupportive)
+- PREMATURE_SYNTHESIS: L4 (root cause is AGENT_LAUNCH_SEQUENCING)
+
+### Saturation notes
+
+PREMATURE_SYNTHESIS **confirmed** — same pattern as run 24449733970, different
+root cause (launch sequencing vs participant isolation). CONCURRENT_EXECUTION_
+ILLUSION is **new**. PARTICIPANT_ISOLATION from prior trace is now **fixed** by
+PR #393. Need post-fix trace to confirm P1/P2/P3 hold.
