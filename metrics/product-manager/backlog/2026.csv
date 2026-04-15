@@ -1,0 +1,7 @@
+date,metric,value,unit,run,note
+2026-04-15,open_issues,11,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,
+2026-04-15,open_prs,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,#389 superseded — recommend closure
+2026-04-15,prs_merged,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,
+2026-04-15,prs_blocked,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,#389 type design + merge conflict + superseded
+2026-04-15,issues_needing_specs,7,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,#309 #331 #332 #335 #351 #353 #354
+2026-04-15,trivial_fixes_without_pr,3,count,https://github.com/forwardimpact/monorepo/actions/runs/24444192286,#206 #350 #358

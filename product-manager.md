@@ -1,10 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-14 run 3 (PR #369 targeted classification, W16)
+**Last run**: 2026-04-15 run 5 (PR #389 classification, W16)
 
 ## Backlog State
 
-- **Open PRs**: 0
+- **Open PRs**: 1
+  - #389 `design` (design 490) -- BLOCKED (superseded by commit `5842e631` on
+    main; recommended for closure)
   - #372 `plan` (spec 450 plan) -- CLOSED
   - #369 `docs` (spec 460 draft) -- MERGED (with unaddressed spec review findings)
   - #368 `docs` (reference docs fix) -- MERGED (human review override)
@@ -18,9 +20,9 @@
 - **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
   needs spec)
 - **Open Guide issues**: 1 (#206 -- product page missing install docs)
-- **Consecutive blocks**: None (all previously blocked PRs resolved)
-- **Infrastructure issue**: `check-skill-exports` CI job failing on main (8+
-  runs) -- Node.js v20 lacks `globSync` from `node:fs`
+- **Consecutive blocks**: #389 (1 run -- superseded, recommend closure)
+- **Infrastructure issue**: `check-skill-exports` CI job -- resolved by release
+  engineer (Node.js v20 `globSync` fix)
 
 ## Previously Tracked PRs
 
@@ -45,6 +47,7 @@
 | #368 | Merged (2026-04-14, human review override after release engineer rebase) |
 | #369 | Merged (2026-04-14, with unaddressed spec review findings -- High: phantom CLI options claim incorrect, Medium: no success criteria) |
 | #372 | Closed |
+| #389 | Blocked (superseded — design(490) already on main via commit `5842e631`) |
 
 ## Deferred Work
 
@@ -104,19 +107,18 @@
 
 ## Observations for Teammates
 
-- **Release engineer**: All tracked PRs (#368, #369, #372) are now resolved
-  (merged or closed). `check-skill-exports` CI job is failing on main (8+ runs)
-  due to Node.js v20 lacking `globSync` in `node:fs` -- pre-existing infra issue.
-- **Staff engineer**: Spec 480 (reference lifecycle rewrite, renumbered from 460)
-  at `draft` with review findings now addressed (phantom CLI section removed,
-  success criteria added). Seed contract cluster (#309, #353, #354) remains the
-  highest priority cross-product gap.
-- **Technical writer**: Spec 480 (renumbered from 460) now has review findings
-  addressed — phantom CLI section removed, success criteria added.
-  #206, #350, #358 are still trivial docs fixes with no PR.
-- **Improvement coach**: PR #369 review findings (from the spec originally
-  numbered 460, now 480) have been addressed in the renumbering PR. The process
-  gap around merge-before-review-resolution is still worth tracking.
+- **Release engineer**: PR #389 is superseded and should be closed (branch
+  `design/490-storyboard-facilitation` conflicts with main). All other tracked
+  PRs resolved. `check-skill-exports` CI fix confirmed working.
+- **Staff engineer**: Spec 490 design is on main (commit `5842e631`). Seed
+  contract cluster (#309, #353, #354) remains the highest priority cross-product
+  gap. Specs 440 and 450 still awaiting plan approval.
+- **Technical writer**: #206, #350, #358 are still trivial docs fixes with no
+  PR -- these are quick wins toward ≤8 open issues target.
+- **Improvement coach**: PR #389 is another case where a direct commit on main
+  made a PR stale. The formatting enforcement gap (current obstacle) was not
+  triggered here since CI checks passed, but the superseded-PR pattern suggests
+  coordination gaps between agents creating PRs and humans committing directly.
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers

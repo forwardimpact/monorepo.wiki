@@ -384,3 +384,56 @@ follow-up.
 quality issues. Before it advances to `spec approved`, the High finding (phantom
 CLI options) and Medium finding (success criteria) must be addressed -- either
 via a follow-up PR to amend the spec, or during the design/plan phase.
+
+## 2026-04-15 (Run 5 -- PR #389 classification)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #389 | design(490): orchestration-aware storyboard facilitation | design | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (3 reasons) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app -- trusted by definition
+
+**PRs merged this run:** None
+
+**Block reasons for #389:**
+
+1. **Type `design`** -- not in the auto-merge set (`fix`, `bug`, `spec`).
+   Requires human review.
+2. **Merge conflict** -- `specs/STATUS` and
+   `specs/490-storyboard-facilitation-gap/design.md` both conflict with main.
+   Commit `5842e631` on main already modified both files.
+3. **Superseded** -- main already contains a `design(490)` document (180 lines,
+   commit `5842e631`, authored by D. Olsson, co-authored by Claude). The PR's
+   187-line version is a different/earlier iteration. The design work has already
+   landed on main via a direct commit.
+
+**Recommendation posted:** PR should be closed as superseded. Comment posted at
+`#issuecomment-4250422604`.
+
+**Consecutive blocks:** #389 (1 run -- superseded, should be closed rather than
+re-classified)
+
+### Issue Triage
+
+No new issues. All 11 open issues carry the `triaged` label. No state changes
+since last triage (2026-04-14).
+
+### Spec Status Updates
+
+- **Spec 490** at `design draft` -- design document already on main (commit
+  `5842e631`). PR #389 is a stale branch that should be closed.
+- **Spec 480** at `spec draft` -- unchanged since last run.
+- **Spec 260** at `spec draft` -- unchanged.
+
+### Metrics
+
+- **Open PRs**: 1 (down from 0 after #389 opened, but should return to 0 once
+  superseded PR is closed)
+- **Open issues**: 11 (unchanged)
+- **CI status**: Green on main (6/6 checks passing; `check-skill-exports`
+  issue resolved by release engineer)
+- **Workflow success rate**: 59% (per improvement coach -- below 85% target)
