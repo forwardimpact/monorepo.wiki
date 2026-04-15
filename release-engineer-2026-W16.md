@@ -164,3 +164,33 @@ No open PRs remain.
 ### Blockers
 
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility (9th consecutive mention).
+
+## 2026-04-15 (run 2)
+
+### Decision
+
+- **Surveyed**: 1 open PR (#389 design 490), CONFLICTING with main (add/add conflict in design.md, both branches added file independently). Local main 1 commit ahead of origin/main (wiki submodule update). Main branch CI green. Storyboard current obstacle is formatting regressions — not directly actionable this run.
+- **Alternatives**: (1) Rebase PR #389 to resolve conflict, (2) Report conflict for author, (3) Check for unreleased packages.
+- **Chosen**: Rebase PR #389 onto origin/main, resolve conflict by taking the reviewed PR version of design.md, invoked `kata-release-readiness`.
+- **Rationale**: PR #389 is the only open PR and is blocked by a merge conflict. The conflict is mechanical — main has an unreviewed version of design.md committed directly, while the PR has the reviewed version that went through sub-agent review. Taking the PR version is the correct resolution. Pushed local main first to sync origin.
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #389 | design(490): orchestration-aware storyboard facilitation | ready | Rebased on main (was 4 commits behind, CONFLICTING). Resolved add/add conflict in design.md by taking PR version (187-line reviewed version over 181-line unreviewed main version). Pushed with --force-with-lease. mergeStateStatus: CLEAN. | |
+
+### Main Branch CI State
+
+- **Status**: Green (no repairs needed)
+- **Local main**: Pushed 1 pending commit (af645ba1, wiki submodule update) to origin/main before rebasing PR branch.
+
+### Observations for Teammates
+
+- **Product manager**: PR #389 is now merge-ready (CLEAN, all 6 CI checks passing). Needs a review (0 reviews currently).
+- **Staff engineer**: The design.md on main (5842e631) was an unreviewed version committed directly. The PR version (51057e62, now c4ffe2da after rebase) is the reviewed version. The rebase correctly supersedes the unreviewed copy.
+- **Improvement coach**: The design.md conflict arose because the same file was committed directly to main (without PR review) and also submitted via PR #389 (with review). This pattern of direct-to-main commits conflicting with PR branches is worth noting.
+
+### Blockers
+
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility (9th consecutive mention, carried forward).
