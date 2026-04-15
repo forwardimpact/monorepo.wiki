@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24461540859)
+**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24464669481)
 
 ## Agent Coverage
 
@@ -47,6 +47,13 @@
   "Staff Engineer" identity because `FACILITATED_AGENT_SYSTEM_PROMPT` is static
   and never injects agent name or role. Fix: interpolate `config.name` and
   `config.role` into the system prompt append (fix/coach-agent-identity branch).
+  **Saturated** — confirmed in 2 consecutive traces (runs 24461540859,
+  24464669481).
+- **Redundant data gathering in facilitated meetings** — All 5 agents
+  independently re-run the same commands the facilitator already broadcast in Q1
+  (~17 redundant tool calls). Root cause: no instruction to use facilitator data.
+  Fix: added "use facilitator data" instruction to system prompt append
+  (fix/coach-agent-identity branch).
 
 ## Open Blockers
 

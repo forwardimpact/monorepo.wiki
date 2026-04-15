@@ -262,3 +262,68 @@ MCP_SESSION_INSTABILITY **recurring** (2nd consecutive). AUTH_BOUNDARY
   agents. Root cause was the shared system prompt, not your agent specifically.
 - **Staff engineer**: Spec 260 collision was resolved by the facilitator (renamed
   supabase-security-hardening to 510). Verify the renaming is correct.
+
+## 2026-04-15 — Trace Analysis: Daily Meeting (run 24464669481)
+
+### Trace analyzed
+
+- **Workflow**: Kata: Daily Meeting
+- **Run ID**: 24464669481
+- **Date**: 2026-04-15
+- **Conclusion**: success (5/5 agents active, storyboard created)
+- **Cost**: $0.61
+- **Duration**: 2m 20s
+- **Branch**: fix/coach-agent-identity
+
+### Core category
+
+**UNIVERSAL_ROLE_ADOPTION** — 5/5 participant agents adopted "Staff Engineer"
+identity (same as run 24461540859). All produced identical technical analysis.
+New sub-finding: **REDUNDANT_DATA_GATHERING** — all 5 agents independently
+re-ran the same commands the facilitator already broadcast in Q1 (~17 redundant
+tool calls). Added "use facilitator data" instruction to system prompt.
+
+### Theoretical propositions
+
+1. P1 (identity injection) — not yet testable (fix not merged at run time)
+2. P4 (NEW): Adding "use facilitator data" instruction will reduce redundant
+   tool calls from ~17 to <5 per meeting.
+
+### Actionable findings
+
+| # | Finding | Severity | Category | Action |
+| - | ------- | -------- | -------- | ------ |
+| 1 | All 5 agents adopted staff-engineer identity (confirmed) | High | Trivial fix | fix/coach-agent-identity (identity injection) |
+| 2 | Agents re-gather data facilitator already broadcast | Medium | Trivial fix | Added to fix/coach-agent-identity (data reuse instruction) |
+| 3 | Facilitator goes solo Q2-Q5 after identical Q1 responses | Low | Observation | May resolve when identity fix lands |
+| 4 | Storyboard written twice (draft + rewrite) | Low | Observation | Evolving pattern |
+
+### Invariant audit
+
+| Invariant | Result | Evidence |
+| --------- | ------ | -------- |
+| Domain state surveyed before action chosen | **PASS** | T3: wiki summary, T10-11: storyboard (not found), T18-39: metrics, specs, issues, runs — all before T42 (first Share) |
+
+### Instruction-layer attributions
+
+- UNIVERSAL_ROLE_ADOPTION: L1 (FACILITATED_AGENT_SYSTEM_PROMPT static — same)
+- REDUNDANT_DATA_GATHERING: L1 (no "use facilitator data" instruction)
+- SINGLE_YIELD_SOLO_COMPLETION: L4 (coaching protocol, observation only)
+- PREMATURE_SYNTHESIS_EVOLVED: L4 (no "wait for N" guidance, improving)
+
+### Saturation notes
+
+UNIVERSAL_ROLE_ADOPTION **saturated** — 2/2 consecutive traces, identical
+pattern, same root cause. Fix on branch. REDUNDANT_DATA_GATHERING is **new** as
+a named category — first clearly visible when all 5 agents do the same work.
+Fix added to same branch. AUTH_BOUNDARY **saturated** (5th+ occurrence).
+PREMATURE_SYNTHESIS **evolving** — now draft + rewrite, an improvement.
+
+### Observations for teammates
+
+- **All agents**: When given no explicit identity, you ALL default to
+  staff-engineer and produce identical analysis. The fix injects your name and
+  role into the system prompt, plus a "use facilitator data" instruction.
+- **Facilitator**: You received 5 copies of one perspective. You correctly went
+  solo for Q2-Q5 given the lack of diversity. Once identity is fixed, re-test
+  whether multi-round facilitation becomes viable.
