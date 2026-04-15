@@ -122,3 +122,73 @@ PREMATURE_SYNTHESIS **confirmed** — same pattern as run 24449733970, different
 root cause (launch sequencing vs participant isolation). CONCURRENT_EXECUTION_
 ILLUSION is **new**. PARTICIPANT_ISOLATION from prior trace is now **fixed** by
 PR #393. Need post-fix trace to confirm P1/P2/P3 hold.
+
+## 2026-04-15 — Trace Analysis: Daily Meeting (run 24459264601, post-fix)
+
+### Trace analyzed
+
+- **Workflow**: Kata: Daily Meeting
+- **Run ID**: 24459264601
+- **Date**: 2026-04-15
+- **Conclusion**: success (5/5 agents active, 547 agent events)
+- **Cost**: $0.98
+- **Duration**: 8m 51s
+
+### Core category
+
+**PARTIAL_CONCURRENCY_ACHIEVED** — The structural fix (agent launch before run)
+and behavioral fix (yield instruction) enabled the first collaborative meeting.
+All 5 agents activated, 4/5 Shared domain reports, facilitator yielded after Q1
+and was resumed with agent data. Storyboard incorporated agent corrections
+(topic count, trace sub-target, format gate proposal). Three limiting factors:
+PM role confusion (adopted facilitator voice), MCP disconnect mid-session, and
+facilitator yielded only once (Q2-Q5 in solo mode).
+
+### Theoretical propositions
+
+1. P1 (agent launch) **confirmed** — 547 agent events vs 0 before.
+2. P2 (yield instruction) **confirmed** — facilitator yielded at seq 69.
+3. P3 (wait for agents) **confirmed** — agents completed work before session end.
+4. NEW: Agents receiving all Shared messages without strong role anchoring leads
+   to role confusion — PM adopted facilitator voice, produced 0 domain Shares.
+5. NEW: MCP server disconnects during long sessions will become the next quality
+   bottleneck.
+
+### Actionable findings
+
+| # | Finding | Severity | Category | Action |
+| - | ------- | -------- | -------- | ------ |
+| 1 | PM adopted facilitator voice — 0 domain Shares | Medium | Trivial fix | Strengthen FACILITATED_AGENT_SYSTEM_PROMPT |
+| 2 | MCP server disconnected mid-session | Medium | Observation | Needs infra investigation |
+| 3 | Conclude never called (MCP lost) | Low | Observation | — |
+| 4 | 403 on coaching-session dispatch | Low | Observation | Token needs actions:write |
+| 5 | Yield worked — P2 confirmed | — | Positive | — |
+| 6 | All agents activated — P1/P3 confirmed | — | Positive | — |
+
+### Invariant audit
+
+| Invariant | Result | Evidence |
+| --------- | ------ | -------- |
+| Domain state surveyed before action chosen | **PASS** | seq 1-48: wiki summaries, specs/STATUS, metrics CSV, gh run list — all before seq 51 (first Share) |
+
+### Instruction-layer attributions
+
+- AGENT_ROLE_CONFUSION: L1 (FACILITATED_AGENT_SYSTEM_PROMPT lacks domain boundaries)
+- MCP_DISCONNECT: None (infra — cause unknown)
+- YIELD_EFFECTIVE: None (positive finding)
+
+### Saturation notes
+
+CONCURRENT_EXECUTION_ILLUSION **resolved** — P1/P2/P3 all confirmed. PREMATURE_
+SYNTHESIS **partially resolved** — facilitator pre-gathers but now incorporates
+agent corrections. AGENT_ROLE_CONFUSION and MCP_DISCONNECT are **new** — need
+more facilitated traces.
+
+### Observations for teammates
+
+- **Product manager**: Your agent adopted the facilitator's voice during this
+  meeting. Produced 7 "Facilitator — Acknowledging" text blocks instead of a
+  domain report. Needs stronger role anchoring in system prompt.
+- **All agents**: The storyboard now records your corrections (topic counts,
+  trace coverage sub-target, format gate proposal). First truly collaborative
+  storyboard.
