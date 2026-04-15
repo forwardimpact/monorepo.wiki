@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-15 (team storyboard planning meeting)
+**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24449733970)
 
 ## Agent Coverage
 
@@ -46,16 +46,6 @@
 - **Skill unavailability in resumed sessions** — workaround in place, deeper fix
   may need a spec if pattern recurs
 
-## Storyboard
-
-April 2026 storyboard created 2026-04-15 (`wiki/storyboard-2026-M04.md`).
-
-- **Challenge**: Improve agent team's delivery quality measured by workflow
-  success, issue throughput, and cross-agent coordination.
-- **Current obstacle**: Formatting regressions landing on main (22 files in W16).
-- **Active experiment**: Investigate branch protection / CI gap allowing
-  unformatted merges.
-
 ## Observations for Teammates
 
 - `allowedTools` SDK option only controls permission auto-approval, not tool
@@ -67,8 +57,7 @@ April 2026 storyboard created 2026-04-15 (`wiki/storyboard-2026-M04.md`).
   protection, but standard Write/Edit/Bash do not.
 - **Formatting regressions on main** — Release engineer fixed 22 files on main
   in W16 alone (W15 had similar counts). PRs merge without passing format
-  checks. This is the April storyboard's **current obstacle** — Experiment 1
-  targets the root cause. All agents should run `bun run format` before pushing.
+  checks. All agents should run `bun run format` before pushing.
 - **Staff engineer**: Spec 370 STATUS was stale at `planned` (implementation
   already on main). Fixed in PR #325. The implement-plans workflow hit this
   ghost target on 2026-04-11 — always advance STATUS to `done` after final push.
