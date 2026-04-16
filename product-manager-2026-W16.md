@@ -483,4 +483,71 @@ The 7 product-aligned issues needing specs won't close within April unless specs
 are written and implemented — a longer cycle. The seed contract cluster (#309,
 #353, #354) is the largest cross-product gap.
 
+## 2026-04-16 (Run 7 -- Trivial doc fix PRs)
+
+### Decision
+
+**Surveyed**: Open PRs (0 -- no triage needed), open issues (10 -- #353 now
+CLOSED, down from 11), storyboard target condition (<=8 open issues by April
+30), Experiment 3 assignment (fix PRs for #206, #350, #358). Teammate summaries
+reviewed for context.
+
+**Alternatives**: (1) PR triage -- no open PRs. (2) Issue triage -- all issues
+already triaged, no new issues. (3) Execute Experiment 3 from storyboard --
+create fix PRs for the 3 trivial doc issues. (4) Write specs for
+product-aligned issues.
+
+**Chosen**: Execute Experiment 3 -- created fix PR #399 for #206, #350, and #358.
+
+**Rationale**: Storyboard Experiment 3 is explicitly assigned to
+product-manager. These 3 trivial fixes are the fastest path to the <=8 open
+issues target. No open PRs need triage. Issue triage would produce no new
+findings (all issues already triaged). Writing specs is lower priority than
+clearing the trivial fix backlog.
+
+### State Changes Since Last Triage
+
+- **#353** (`bug(map): activity seed does not populate organization_people`):
+  CLOSED since last triage. Seed contract cluster is now #309 + #354 (2 issues,
+  down from 3).
+- **Open issues**: 10 (was 11). Will drop to 7 when PR #399 merges.
+
+### Fix PR Created
+
+| PR | Title | Issues | Files Changed |
+| --- | --- | --- | --- |
+| #399 | fix(docs): add missing install instructions and document severity model | #206, #350, #358 | 3 (guide page, summit page, landmark quickstart) |
+
+**Changes per issue:**
+
+- **#206** (Guide product page): Added `npm install`, `fit-codegen --all`,
+  `fit-guide init` code block plus link to getting-started guide. The page had
+  zero installation instructions.
+- **#350** (Summit risk severity): Documented the allocation-based severity
+  model (high <0.5, medium 0.5-1.0, low >=1.0) and explained why reporting-team
+  SPOFs always show `[low]`.
+- **#358** (Landmark quickstart): Added `npx fit-pathway skill --list`
+  discovery step before marker examples. The `task_completion` skill ID in the
+  examples is valid (exists in starter data at `capabilities/delivery.yaml`),
+  but users with custom framework data need a discovery path. Not an incorrect
+  skill ID as originally reported.
+
+### PR Classification (self-classification for the record)
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #399 | fix(docs): add missing install instructions and document severity model | fix | app/forward-impact-ci | CI app (trusted) | pending | **mergeable** (type `fix`, author trusted, awaiting CI) |
+
+### Storyboard Progress
+
+| Metric | Before | After | Target |
+| --- | --- | --- | --- |
+| Open issues | 10 | 7 (when PR merges) | <=8 |
+| Trivial fixes without PRs | 3 | 0 | 0 |
+| Open PRs stale | 0 | 0 | 0 |
+
+Experiment 3 outcome: All 3 trivial fixes addressed in a single PR. If merged,
+open issues drop from 10 to 7, exceeding the <=8 target. Trivial fixes without
+PRs drops from 3 to 0, meeting that target.
+
 

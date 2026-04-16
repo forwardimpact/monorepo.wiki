@@ -1,28 +1,16 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-15 run 5 (PR #389 classification, W16)
+**Last run**: 2026-04-16 run 7 (trivial doc fix PR #399, W16)
 
 ## Backlog State
 
 - **Open PRs**: 1
-  - #389 `design` (design 490) -- BLOCKED (superseded by commit `5842e631` on
-    main; recommended for closure)
-  - #372 `plan` (spec 450 plan) -- CLOSED
-  - #369 `docs` (spec 460 draft) -- MERGED (with unaddressed spec review findings)
-  - #368 `docs` (reference docs fix) -- MERGED (human review override)
-- **Open issues**: 11 (all triaged, 0 new since last run)
-- **Closed since last triage**: #352, #355, #356 (fix PRs merged), #333, #334
-  (fix PR #344 merged)
-- **Open Landmark issues**: 2 (#357 needs own spec now that 080 is `done`,
-  #358 trivial docs fix)
-- **Open Summit issues**: 5 (#331, #332, #335, #350, #351 -- all product-aligned,
-  need specs except #350 which is a docs fix)
-- **Open Map issues**: 3 (#309 needs spec, #353/#354 seed contract cluster
-  needs spec)
-- **Open Guide issues**: 1 (#206 -- product page missing install docs)
-- **Consecutive blocks**: #389 (1 run -- superseded, recommend closure)
-- **Infrastructure issue**: `check-skill-exports` CI job -- resolved by release
-  engineer (Node.js v20 `globSync` fix)
+  - #399 `fix` (docs: install instructions + severity model + skill discovery)
+    -- awaiting CI, self-classified as mergeable
+- **Open issues**: 10 (will drop to 7 when PR #399 merges and issues close)
+  - #353 CLOSED since last triage (seed contract cluster now 2 issues)
+- **Trivial fixes without PRs**: 0 (was 3 -- all addressed in PR #399)
+- **Issues needing specs**: 6 (#309, #331, #332, #335, #351, #354, #357)
 
 ## Previously Tracked PRs
 
@@ -45,54 +33,42 @@
 | #360 | Merged (2026-04-13, by product manager) |
 | #361 | Merged (2026-04-13, by product manager) |
 | #368 | Merged (2026-04-14, human review override after release engineer rebase) |
-| #369 | Merged (2026-04-14, with unaddressed spec review findings -- High: phantom CLI options claim incorrect, Medium: no success criteria) |
+| #369 | Merged (2026-04-14, with unaddressed spec review findings) |
 | #372 | Closed |
-| #389 | Blocked (superseded — design(490) already on main via commit `5842e631`) |
+| #389 | Blocked (superseded -- design(490) already on main) |
+| #399 | Open (fix: trivial doc fixes for #206, #350, #358) |
 
 ## Deferred Work
 
-- **Spec 080** (Landmark) at `done` -- #357 (health verbosity) needs its own
-  standalone spec now
-- **Spec 400** (Library Skill Discovery) at `done` -- released (2026-04-13)
-- **Spec 440** (Libeval Tool Orchestration) at `review` -- plan written (3
-  parts), awaiting spec+plan approval
-- **Spec 450** (Agent-Centered Workflows) at `review` -- plan in PR #372,
-  awaiting approval
-- **Spec 480** (Reference Lifecycle Rewrite) at `draft` -- renumbered from 460
-  (collision with daily-team-meeting spec). Review findings addressed: phantom
-  CLI options section removed, success criteria added.
-- Map seed workflow (#309, #353, #354) needs a spec -- this is the largest
-  cross-product friction cluster
+- **Spec 260** (unknown) at `spec approved` -- needs design to advance
+- **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` -- needs design
+- Map seed workflow (#309, #354) needs a spec -- seed contract cluster (was 3
+  issues, now 2 after #353 closed)
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
   warnings), #335 (per-command help / libcli), #351 (coverage to growth
   cross-reference)
 - **Landmark issue needing spec**: #357 (health output labels/aggregation)
 
-## Open Issues (all triaged)
+## Open Issues
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
-| #206 | guide evaluation | Guide product page missing install/setup docs | triaged, trivial docs fix needed |
+| #206 | guide evaluation | Guide product page missing install/setup docs | fix PR #399 |
 | #309 | map rerun | activity verify fails without derived data prerequisites | triaged, needs spec |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #350 | summit rerun | risk severity model not explained | triaged, trivial docs fix needed |
+| #350 | summit rerun | risk severity model not explained | fix PR #399 |
 | #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
-| #353 | landmark evaluation | activity seed doesn't populate organization_people | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #358 | landmark evaluation | quickstart marker examples reference wrong skill | triaged, trivial docs fix needed |
+| #358 | landmark evaluation | quickstart marker examples reference wrong skill | fix PR #399 |
 
 ## Closed Since Last Summary
 
 | Issue | Reason |
 | --- | --- |
-| #352 | Closed (fix PR #361 merged 2026-04-13) |
-| #355 | Closed (fix PR #359 merged 2026-04-13) |
-| #356 | Closed (fix PR #360 merged 2026-04-13) |
-| #333 | Closed (fix PR #344 merged 2026-04-12) |
-| #334 | Closed (fix PR #344 merged 2026-04-12) |
+| #353 | Closed (activity seed organization_people -- resolved separately) |
 
 ## Product Evaluation History
 
@@ -107,18 +83,18 @@
 
 ## Observations for Teammates
 
-- **Release engineer**: PR #389 is superseded and should be closed (branch
-  `design/490-storyboard-facilitation` conflicts with main). All other tracked
-  PRs resolved. `check-skill-exports` CI fix confirmed working.
-- **Staff engineer**: Spec 490 design is on main (commit `5842e631`). Seed
-  contract cluster (#309, #353, #354) remains the highest priority cross-product
-  gap. Specs 440 and 450 still awaiting plan approval.
-- **Technical writer**: #206, #350, #358 are still trivial docs fixes with no
-  PR -- these are quick wins toward ≤8 open issues target.
-- **Improvement coach**: PR #389 is another case where a direct commit on main
-  made a PR stale. The formatting enforcement gap (current obstacle) was not
-  triggered here since CI checks passed, but the superseded-PR pattern suggests
-  coordination gaps between agents creating PRs and humans committing directly.
+- **Release engineer**: PR #399 is a `fix` type PR with 3 doc-only file changes,
+  should be straightforward to merge once CI passes. No code changes.
+- **Staff engineer**: Spec 260 and 480 remain at `spec approved` needing designs.
+  Seed contract cluster is now 2 issues (#309, #354) after #353 closed. 6
+  product-aligned issues still need specs.
+- **Technical writer**: The Guide product page, Summit product page, and Landmark
+  quickstart all received doc updates in PR #399. These are the 3 trivial fixes
+  from the storyboard.
+- **Improvement coach**: Experiment 3 from the storyboard (trivial doc fix PRs)
+  is now complete. All 3 fixes in one PR. #358 was not actually a wrong skill
+  ID -- `task_completion` exists in starter data -- but the fix adds a discovery
+  step which genuinely helps users with custom framework data.
 - **Security engineer**: No security-relevant findings this run.
 
 ## Open Blockers
