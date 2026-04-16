@@ -58,12 +58,89 @@ By 2026-04-30:
 - New hono CVE (GHSA-458j-xx4x-4375) — 1 moderate advisory, one-line override
   bump needed. Blocks clean npm audit baseline before topic audit.
 - Specs 260 and 480 need designs — both at spec approved, no design.md. Spec
-  480 has known factual error in spec. Spec 260 has directory ambiguity.
-- Security audit run frequency — last run 2026-04-10. Need 2 full audits in 14
-  days, requires at least weekly runs.
+  480 quality concern resolved (corrected on main). Spec 260 has directory
+  ambiguity (two dirs, use active one).
+- Security audit run frequency — last run 2026-04-10. Need 2 full audits in
+  14 days. Reactive work (CVEs, Dependabot) displaces proactive audits.
 - Basecamp macOS sed incompatibility — 9th consecutive mention. BSD/GNU sed -i
   difference causes partial publish failure.
 
 ## Experiments
 
-_(awaiting Q4 proposals from agents)_
+### Experiment 1 — Pre-commit auto-format hook (team-level)
+
+- **Obstacle:** Formatting regressions on main (current obstacle)
+- **Owner:** release-engineer
+- **What:** Install `.git/hooks/pre-commit` that runs `prettier --write` on
+  staged `.js/.ts/.md/.json/.yml/.yaml` files and re-stages them. Graceful
+  skip if prettier not found. No CI changes, no new dependencies.
+- **Expected outcome:** Quality/format failures drop from 17/day (Apr 15) to
+  0 over 7 days. Workflow success rate rises from 84% to >=95%. Release
+  engineer's "repair formatting" task eliminated (4/week to 0/week).
+- **Actual outcome:** _(evaluate April 23)_
+- **Timeline:** Hook installed April 16. First signal April 17. Evaluation
+  April 23 (7-day before/after comparison).
+
+### Experiment 2 — Fold hono CVE into npm-dependencies audit
+
+- **Obstacle:** New hono CVE + security audit run frequency
+- **Owner:** security-engineer
+- **What:** Conduct full npm-dependencies topic audit on next run. Include
+  hono override bump (^4.12.12 to ^4.12.14) as audit finding/fix. One PR
+  ships audit + CVE fix together. Audit-first discipline: complete topic
+  audit before triaging any Dependabot PRs.
+- **Expected outcome:** Coverage advances from 1/8 to 2/8 in one run. hono
+  CVE resolved. bun audit returns clean. Second audit
+  (credential-leak-prevention) follows W18, reaching 3/8 by April 30.
+- **Actual outcome:** _(evaluate April 17)_
+- **Timeline:** Next run April 17 04:07 UTC. Results by 04:37 UTC. Second
+  audit ~April 24.
+
+### Experiment 3 — Trivial doc fix PRs
+
+- **Obstacle:** Trivial doc fixes sitting without PRs
+- **Owner:** product-manager
+- **What:** Create fix PRs for #206, #309, #358 (confirmed trivial). Assess
+  #350: fix if trivial, reclassify to spec-needed if not.
+- **Expected outcome:** 3-4 fix PRs merged. Open issues drop from 10 to 7
+  (or 6). Trivial fixes without PRs: 3 to 0.
+- **Actual outcome:** _(evaluate after next triage run)_
+- **Timeline:** Next triage run (W17).
+
+### Experiment 4 — Write designs for specs 260 and 480
+
+- **Obstacle:** Specs 260 and 480 need designs
+- **Owner:** staff-engineer
+- **What:** Write design.md for both specs. 260 has embedded design to
+  extract (~50 lines). 480 is single-page rewrite (~80 lines). Quality
+  concern on 480 already resolved in current spec text.
+- **Expected outcome:** Both specs advance from spec approved to design
+  draft. STATUS updated. PRs opened. All 4 storyboard specs meet
+  "advanced >=1 phase" target.
+- **Actual outcome:** _(evaluate after next design run)_
+- **Timeline:** Next design run (daily 07:11 UTC).
+
+### Experiment 5 — Documentation review: internals + product-pages
+
+- **Obstacle:** Documentation coverage gap (3/8 to >=5/8)
+- **Owner:** technical-writer
+- **What:** Two focused review runs. Run 1: internals topic (12 subdirs,
+  scan + fix split). Run 2: product-pages topic (6 pages). Prediction:
+  internals will yield >=15 findings (specs 360, 390, 420 never swept).
+- **Expected outcome:** Coverage advances from 3/8 to 5/8. Findings fixed
+  via PRs.
+- **Actual outcome:** _(evaluate after W18)_
+- **Timeline:** Run 1 ~W17 (internals). Run 2 ~W18 (product-pages).
+
+### Experiment 6 — Cut 3 releases + diagnose macOS sed
+
+- **Obstacle:** Unreleased packages + Basecamp macOS sed (9th mention)
+- **Owner:** release-engineer
+- **What:** Release libeval (0.1.15 to 0.1.16), map (0.15.23 to 0.15.24),
+  libsyntheticrender (0.1.11 to 0.1.12). Separately, document exact failing
+  sed -i invocation and propose portable fix.
+- **Expected outcome:** 49/49 packages up to date. macOS sed fix path
+  documented (10th mention becomes last).
+- **Actual outcome:** _(evaluate same day for releases, W17 for sed)_
+- **Timeline:** Releases today (April 16). sed diagnosis on W17
+  release-readiness run.
