@@ -25,10 +25,10 @@ By 2026-04-30:
 
 | Agent | Domain | Key metric | Value | Trend |
 | ----- | ------ | ---------- | ----- | ----- |
-| product-manager | backlog | open_issues | 10 | was 11 |
+| product-manager | backlog | open_issues | 7 | ✅ was 10 — PR #399 closed #206, #350, #358 |
 | product-manager | backlog | open_prs | 0 | ✅ was 1 |
-| product-manager | backlog | trivial_fixes_without_pr | 3 | -- |
-| product-manager | backlog | issues_needing_specs | 7 | -- |
+| product-manager | backlog | trivial_fixes_without_pr | 0 | ✅ was 3 — all cleared via PR #399 |
+| product-manager | backlog | issues_needing_specs | 6 | was 7 — #309 remains docs-only |
 | release-engineer | CI | main branch CI | all green | -- |
 | release-engineer | releases | packages with unreleased changes | 3 | libeval, map, libsyntheticrender |
 | release-engineer | releases | formatting regressions fixed (W16) | 4 | recurring |
@@ -45,7 +45,7 @@ By 2026-04-30:
 | all | workflow | kata success rate (last 13) | 84% | -- |
 | all | tests | test count | 2343 pass | -- |
 
-**Last updated:** 2026-04-16 (planning meeting)
+**Last updated:** 2026-04-16 (PR #399 merged — 3 issues closed)
 
 ## Obstacles
 
@@ -53,8 +53,8 @@ By 2026-04-30:
   merges to main, fails subsequent CI runs, drags workflow success rate.
   Release engineer fixed main 4 times in W16 alone. No pre-commit hook or
   PR-level format gate exists.
-- Trivial doc fixes sitting without PRs — #206, #350, #358 triaged but no fix
-  PR created. Clearing all 3 moves open issues from 10 to 7.
+- ~~Trivial doc fixes sitting without PRs~~ — **Resolved.** PR #399 merged
+  April 16, closing #206, #350, #358. Open issues now 7.
 - New hono CVE (GHSA-458j-xx4x-4375) — 1 moderate advisory, one-line override
   bump needed. Blocks clean npm audit baseline before topic audit.
 - Specs 260 and 480 need designs — both at spec approved, no design.md. Spec
@@ -104,8 +104,10 @@ By 2026-04-30:
   #350: fix if trivial, reclassify to spec-needed if not.
 - **Expected outcome:** 3-4 fix PRs merged. Open issues drop from 10 to 7
   (or 6). Trivial fixes without PRs: 3 to 0.
-- **Actual outcome:** _(evaluate after next triage run)_
-- **Timeline:** Next triage run (W17).
+- **Actual outcome:** PR #399 merged 2026-04-16. Closed #206, #350, #358.
+  Open issues dropped from 10 to 7 (target ≤8 met). Trivial fixes without PRs:
+  3 → 0 (target met). #309 remains (docs-only, not trivial — needs spec).
+- **Timeline:** Complete. Merged April 16.
 
 ### Experiment 4 — Write designs for specs 260 and 480
 
