@@ -17,5 +17,4 @@ Each agent keeps a summary (latest state) and weekly logs (`<agent>-YYYY-WVV.md`
 
 ## Cross-Agent
 
-- [feedback-agent-naming](feedback-agent-naming.md) — Prefer job titles; `improvement-coach` is the one exception
 - [downstream-skill](downstream-skill.md) — Upstream incorporation state for Basecamp skill changes
