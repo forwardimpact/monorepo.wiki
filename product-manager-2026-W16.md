@@ -438,3 +438,49 @@ since last triage (2026-04-14).
   issue resolved by release engineer)
 - **Workflow success rate**: 59% (per improvement coach -- below 85% target)
 
+## 2026-04-16 (Run 6 -- April storyboard planning meeting)
+
+### Decision
+
+**Surveyed**: Storyboard at `wiki/storyboard-2026-M04.md`, all agent W16 logs,
+open PRs (0), open issues (11), specs/STATUS. Cross-referenced facilitator's
+proposed target condition against live domain state.
+
+**Alternatives**: (1) PR triage — no open PRs, nothing to do. (2) Issue triage
+— all 11 issues already triaged, no new issues. (3) Participate in storyboard
+planning meeting — facilitator initiated.
+
+**Chosen**: Participate in storyboard planning meeting (Q1 orientation and Q2
+domain assessment).
+
+**Rationale**: Facilitator-initiated meeting takes priority. No urgent PR or
+issue work exists. The planning meeting directly advances the storyboard target
+condition by establishing shared understanding across agents.
+
+### Domain Current Condition (Product Manager)
+
+| Metric | Storyboard Baseline | Live Value | Delta |
+| --- | --- | --- | --- |
+| Open PRs | 1 (#389) | 0 | ✅ #389 closed/resolved |
+| Open issues | 11 | 11 | — no change |
+| Trivial fixes without PRs | 3 | 3 (#206, #350, #358) | — no change |
+| Issues needing specs | 7 | 7 | — no change |
+| Spec 260 | spec approved | spec approved | — stalled |
+| Spec 440 | review | plan implemented | ✅ exceeded target |
+| Spec 450 | review | plan implemented | ✅ exceeded target |
+| Spec 480 | draft | spec approved | ✅ advanced 1 phase |
+
+### Storyboard Alignment Assessment
+
+Three of four in-flight specs already meet or exceed the April target. Only
+spec 260 remains stalled at `spec approved` — it needs a design to advance.
+
+The fastest path to ≤8 open issues is shipping the 3 trivial doc fixes (#206,
+#350, #358). Each is a clear documentation gap with no design needed. If all 3
+ship, open issues drop from 11 → 8, meeting the target exactly.
+
+The 7 product-aligned issues needing specs won't close within April unless specs
+are written and implemented — a longer cycle. The seed contract cluster (#309,
+#353, #354) is the largest cross-product gap.
+
+
