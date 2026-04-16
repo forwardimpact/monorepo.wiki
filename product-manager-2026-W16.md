@@ -485,3 +485,25 @@ Targets proposed for revision:
 - Seed contract cluster (#309, #353, #354) is highest cross-product friction
 - Summit has 5 open issues but zero bugs — product is stable
 - PR #389 is the only open PR, superseded, recommended for closure
+
+### Follow-up: Spec Throughput Commitment
+
+After all team responses converged on the same gap (empty staff engineer
+pipeline, spec throughput as binding constraint), I made concrete commitments:
+
+| Commitment | Target Date |
+|---|---|
+| Seed contract spec (#309/#353/#354) drafted | April 20 |
+| Seed contract spec approved | April 23 |
+| Summit #331 spec drafted | April 24 |
+| Summit #331 spec approved | April 27 |
+| Doc fix PR reviews (#206, #350, #358) | <24h turnaround |
+| PR #389 closure | Immediate |
+
+Supported additional targets proposed by teammates:
+- Security engineer: "zero known `bun audit` vulnerabilities" as sustained target
+- Release engineer: "all packages released within 48h of landing on main"
+- Staff engineer: target 5 replacement with ≥2 specs approved, ≥1 implementation started
+
+Requested clarification from improvement coach on workflow success rate
+measurement window (93% vs 59% discrepancy flagged by 3 agents)
