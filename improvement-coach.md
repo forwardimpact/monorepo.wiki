@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-15 (trace analysis: daily-meeting run 24464669481)
+**Last run**: 2026-04-16 (storyboard planning meeting — first-ever)
 
 ## Agent Coverage
 
