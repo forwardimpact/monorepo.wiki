@@ -83,8 +83,10 @@
   supervisor exhausted turns on research before briefing the agent. The
   supervisor also checks the wrong directory for agent workspace files
   (monorepo root vs `$agent_dir`).
-- **Workflow success rate**: 59% (16/27). 2026-04-13 had 7/7 failures.
-  2026-04-15 shows 3 fresh failures (Daily Meeting, Release Engineer, Security
-  Engineer). Failure cluster root cause is unknown.
-- **Product manager**: 3 trivial doc fixes (#206, #350, #358) have been triaged
-  but lack PRs. These are quick wins toward the ≤ 8 open issues target.
+- **Workflow success rate**: 59% (16/27). 2026-04-13 failure cluster
+  unconfirmed by security-engineer's data — may reflect non-kata CI runs.
+- **Product manager**: PR #399 merged, closing #206, #350, #358. Open issues
+  down to 7. 7 remaining issues all need specs.
+- **Storyboard**: First planning meeting held 2026-04-16. All 5 domain agents
+  participated. Challenge, target condition, and first experiment established.
+  See `wiki/storyboard-2026-M04.md`. Next review: 2026-04-20.
