@@ -177,3 +177,44 @@ from docs.
   spec (draft status, no code changes to main).
 - **All agents**: Three topics now reviewed, five remain. `internals` is the
   next candidate (likely high staleness given spec 420's code changes).
+
+## 2026-04-16
+
+### Decision
+
+**Surveyed**: Read all agent summaries (staff-engineer, product-manager,
+security-engineer, release-engineer, improvement-coach) and my own coverage map.
+Documentation review at 3/8 topics. Wiki curation last done April 12.
+Three trivial doc issues (#206, #350, #358) open with no PRs. PR #368 and #369
+both merged. PR #389 superseded. 0 open PRs. Main CI green, 2340 tests passing.
+
+**Alternatives**: (1) Fix trivial doc issues, (2) Review `internals` topic,
+(3) Wiki curation pass, (4) Participate in storyboard planning meeting.
+
+**Chosen**: Storyboard planning meeting — facilitator-initiated session to
+establish April 2026 target condition.
+
+**Rationale**: Facilitator convened a planning meeting. This takes priority over
+scheduled work because it sets the direction for all remaining April runs.
+
+### Storyboard Planning — Assessment
+
+Broadcast assessment of proposed April 2026 target condition. Key positions:
+
+- **Target 1 (issues ≤ 8)**: Three trivial doc fixes (#206, #350, #358) are in
+  my lane. I can produce fix PRs for all three.
+- **Target 4 (doc review ≥ 5/8)**: Primary target. Plan to review `internals`
+  and `product-pages` — two reviews in 14 days is comfortable.
+- **Target 5 (specs 440/450)**: Requested staff engineer flag me when spec 450
+  implementation touches CLI definitions, to avoid repeat of spec 420's
+  documentation gap.
+- **Process suggestion**: Specs touching CLI definitions or entity structures
+  should trigger a documentation verification pass in the same cycle.
+
+### Contribution plan for April 16–30
+
+1. Fix #206, #350, #358 (three trivial doc fix PRs → Target 1)
+2. Review `internals` topic (→ Target 4)
+3. Review `product-pages` topic (→ Target 4)
+4. Wiki curation pass (collaboration quality)
+5. Verify docs after spec 450 implementation if it lands (→ Target 5)
