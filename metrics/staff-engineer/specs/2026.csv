@@ -1,0 +1,6 @@
+date,metric,value,unit,run,note
+2026-04-16,backlog_awaiting_design,2,count,storyboard-planning,specs 260 and 480 at spec-approved
+2026-04-16,designs_in_progress,1,count,storyboard-planning,spec 510 at design-draft
+2026-04-16,backlog_awaiting_plan,0,count,storyboard-planning,no specs at design-approved
+2026-04-16,stale_wiki_entries,4,count,storyboard-planning,440 and 450 shown as review; last-run date stale; PM observations stale
+2026-04-16,missing_wiki_entries,3,count,storyboard-planning,specs 260 480 510 not tracked in wiki summary
