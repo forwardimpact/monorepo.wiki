@@ -77,3 +77,35 @@
 
 - None deferred this run.
 
+## 2026-04-16
+
+### Specs designed
+
+- 260 Improvement Coach Context Efficiency — design.md written, STATUS set to
+  `design draft`. Two components: (1) new constraint in improvement-coach agent
+  profile, (2) new "Context before exploration" subsection in KATA.md authoring
+  best practices.
+
+### Design decisions
+
+- Constraint in profile (layer 5) over new "Step 0" process section — the coach
+  has no process steps, only constraints. Structural consistency with other
+  profiles.
+- KATA.md over CONTRIBUTING.md for the general pattern — CONTRIBUTING.md is at
+  247/256 lines and governs code contribution standards, not agent authoring.
+  KATA.md's Authoring Best Practices explicitly collects trace-derived lessons.
+  Flagged as spec deviation requiring owner review.
+
+### Anomaly flagged
+
+- Spec ID collision: `260-improvement-coach-context-efficiency` and
+  `260-supabase-security-hardening` share the 260 prefix. The approval commit
+  (`086c84c6`) identifies 260 as coach efficiency. The supabase security spec
+  (HIGH severity: missing webhook signature verification, wildcard CORS) needs
+  reassignment to the next available ID (520). Product manager action required.
+
+### Deferred specs
+
+- 480 (Reference Lifecycle Rewrite) — approved, design not yet started. Next
+  priority after 260 design is reviewed.
+
