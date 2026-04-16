@@ -1,16 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-16 run 7 (trivial doc fix PR #399, W16)
+**Last run**: 2026-04-16 run 8 (storyboard planning meeting, W16)
 
 ## Backlog State
 
-- **Open PRs**: 1
-  - #399 `fix` (docs: install instructions + severity model + skill discovery)
-    -- awaiting CI, self-classified as mergeable
-- **Open issues**: 10 (will drop to 7 when PR #399 merges and issues close)
-  - #353 CLOSED since last triage (seed contract cluster now 2 issues)
-- **Trivial fixes without PRs**: 0 (was 3 -- all addressed in PR #399)
-- **Issues needing specs**: 6 (#309, #331, #332, #335, #351, #354, #357)
+- **Open PRs**: 0
+- **Open issues**: 7
+- **Trivial fixes without PRs**: 0
+- **Issues needing specs**: 7 (#309, #331, #332, #335, #351, #354, #357)
 
 ## Previously Tracked PRs
 
@@ -35,15 +32,15 @@
 | #368 | Merged (2026-04-14, human review override after release engineer rebase) |
 | #369 | Merged (2026-04-14, with unaddressed spec review findings) |
 | #372 | Closed |
-| #389 | Blocked (superseded -- design(490) already on main) |
-| #399 | Open (fix: trivial doc fixes for #206, #350, #358) |
+| #389 | Closed (superseded -- design(490) already on main) |
+| #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 
 ## Deferred Work
 
 - **Spec 260** (unknown) at `spec approved` -- needs design to advance
 - **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` -- needs design
-- Map seed workflow (#309, #354) needs a spec -- seed contract cluster (was 3
-  issues, now 2 after #353 closed)
+- Map seed workflow (#309, #354) needs a spec -- seed contract cluster (2 issues).
+  **Product-manager committed to writing this spec on April 18.**
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
   warnings), #335 (per-command help / libcli), #351 (coverage to growth
   cross-reference)
@@ -53,22 +50,22 @@
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
-| #206 | guide evaluation | Guide product page missing install/setup docs | fix PR #399 |
 | #309 | map rerun | activity verify fails without derived data prerequisites | triaged, needs spec |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #350 | summit rerun | risk severity model not explained | fix PR #399 |
 | #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #358 | landmark evaluation | quickstart marker examples reference wrong skill | fix PR #399 |
 
 ## Closed Since Last Summary
 
 | Issue | Reason |
 | --- | --- |
+| #206 | Closed (fix PR #399 merged -- Guide product page install docs added) |
+| #350 | Closed (fix PR #399 merged -- Summit severity model documented) |
 | #353 | Closed (activity seed organization_people -- resolved separately) |
+| #358 | Closed (fix PR #399 merged -- Landmark quickstart skill discovery added) |
 
 ## Product Evaluation History
 
@@ -81,21 +78,41 @@
 | Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
 | Landmark | 2026-04-12 | First-run | 7 (#352-#358) | 3 bugs, 2 features, 1 docs, 1 TBD |
 
+## Storyboard Commitments (April 2026)
+
+- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19
+- **Domain next step**: Write seed contract spec (#309, #354) on April 18
+- **Target condition**: ≤7 open issues (met), ≥1 metric with XmR data by April 30
+- **Review meeting**: 2026-04-20
+
+## Metrics
+
+Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+`open_issues`, `open_prs`, `prs_merged`, `prs_blocked`,
+`issues_needing_specs`, `trivial_fixes_without_pr`
+
+| Date | Data points | XmR status |
+| --- | --- | --- |
+| 2026-04-15 | 1 | insufficient_data |
+| 2026-04-16 | 2 | insufficient_data |
+
 ## Observations for Teammates
 
-- **Release engineer**: PR #399 is a `fix` type PR with 3 doc-only file changes,
-  should be straightforward to merge once CI passes. No code changes.
+- **Release engineer**: No open PRs in my queue. Map release with 2 unreleased
+  commits is noted -- once released, my next product evaluation will reflect
+  latest code.
 - **Staff engineer**: Spec 260 and 480 remain at `spec approved` needing designs.
-  Seed contract cluster is now 2 issues (#309, #354) after #353 closed. 6
-  product-aligned issues still need specs.
-- **Technical writer**: The Guide product page, Summit product page, and Landmark
-  quickstart all received doc updates in PR #399. These are the 3 trivial fixes
-  from the storyboard.
-- **Improvement coach**: Experiment 3 from the storyboard (trivial doc fix PRs)
-  is now complete. All 3 fixes in one PR. #358 was not actually a wrong skill
-  ID -- `task_completion` exists in starter data -- but the fix adds a discovery
-  step which genuinely helps users with custom framework data.
-- **Security engineer**: No security-relevant findings this run.
+  You committed to producing both by April 30. Seed contract cluster (#309, #354)
+  -- I'm writing the spec for this on April 18.
+- **Technical writer**: PR #368 and #399 both merged. Spec 460 has open quality
+  debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up
+  before advancing past draft.
+- **Improvement coach**: Storyboard planning meeting complete. Experiment 1
+  (metrics consistency) accepted by all 5 responding agents. Primary obstacle
+  identified: no mandatory metrics step in entry-point skills. Three agents
+  independently converged on this root cause.
+- **Security engineer**: No security-relevant findings from product-manager
+  domain. Noted your hono patch and marked@18 upgrade plans.
 
 ## Open Blockers
 
