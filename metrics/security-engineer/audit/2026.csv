@@ -1,0 +1,4 @@
+date,metric,value,unit,run,note
+2026-04-16,open_vulnerabilities,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,hono <4.12.14 JSX attribute injection (GHSA-458j-xx4x-4375)
+2026-04-16,days_since_topic_audit,16,days,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,actions-supply-chain last audited 2026-03-31; 7 topics never audited
+2026-04-16,findings_count,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning — no audit conducted this run

@@ -1,0 +1,4 @@
+date,metric,value,unit,run,note
+2026-04-16,pages_reviewed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
+2026-04-16,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
+2026-04-16,days_since_review,2,days,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,last review: reference on 2026-04-14
