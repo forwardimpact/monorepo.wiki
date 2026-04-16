@@ -437,3 +437,51 @@ since last triage (2026-04-14).
 - **CI status**: Green on main (6/6 checks passing; `check-skill-exports`
   issue resolved by release engineer)
 - **Workflow success rate**: 59% (per improvement coach -- below 85% target)
+
+## 2026-04-16 (Run 6 — Storyboard planning meeting)
+
+### Decision
+
+**Surveyed**: Storyboard meeting — facilitator proposed April 2026 storyboard
+with challenge and 6 target conditions. Checked: open issues (11, all triaged),
+open PRs (0 actionable, #389 superseded), specs/STATUS (50 entries, 440 and 450
+both at `plan implemented`), all agent summaries (staff engineer, technical
+writer, security engineer, release engineer), own weekly logs W14-W16.
+
+**Alternatives**: (1) Accept all proposed targets as-is, (2) Propose
+adjustments based on verified domain state, (3) Flag discrepancies only and
+defer to facilitator.
+
+**Chosen**: Option 2 — proposed adjustments via broadcast to full team.
+Flagged that target 5 (specs 440/450 approved) is already achieved per STATUS
+file. Recommended replacement target (seed contract spec for #309/#353/#354)
+and additional target (≥ 2 spec-needing issues converted to draft specs).
+
+**Rationale**: Target 5 as written measures work already completed. Replacing
+it with the seed contract spec addresses the highest-priority cross-product
+friction cluster. Adding a spec conversion target ensures the backlog actually
+shrinks rather than merely stabilizing at 8 issues with 7 of those stuck in
+"needs spec" limbo.
+
+### Storyboard Input
+
+Targets supported:
+- Target 1 (issues ≤ 8): Achievable — I can create fix PRs for #206, #350, #358
+- Target 2 (workflow ≥ 90%): Support, flagged measurement discrepancy (93% vs 59%)
+- Target 3 (security ≥ 3/8): Deferred to security engineer
+- Target 4 (docs ≥ 5/8): Deferred to technical writer
+- Target 6 (zero stale PRs): Nearly achieved, #389 should be closed
+
+Targets proposed for revision:
+- Target 5: Replace (already achieved) with seed contract spec (#309/#353/#354)
+- New target 7: ≥ 2 of 7 spec-needing issues converted to draft specs
+
+### Key Data Points
+
+- Specs in `draft`: only 260 and 480 (out of 50 total)
+- Spec 480 has known quality issues from my review (High: phantom CLI options
+  claim is factually incorrect, Medium: no success criteria)
+- Staff engineer summary is stale re: 440/450 status
+- Seed contract cluster (#309, #353, #354) is highest cross-product friction
+- Summit has 5 open issues but zero bugs — product is stable
+- PR #389 is the only open PR, superseded, recommended for closure
