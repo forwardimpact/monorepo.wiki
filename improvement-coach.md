@@ -34,10 +34,11 @@
 - **Supervisor turn budget exhaustion** — Hardcoded `maxTurns: 10` in
   supervisor.js is insufficient for first-time product evaluations. The
   summit-setup supervisor spent all 10 turns researching and never briefed the
-  agent. Fix: increase to 20 (PR #330).
+  agent. Fix: increase to 20 (PR #330). **Resolved** — PR #330 merged.
 - **Participant isolation in facilitated meetings** — Agents in `facilitate`
   mode spawn in empty temp dirs when no `cwd` specified. Wasted 90+ turns
   searching empty dirs. Fix: add `cwd=.` to agent configs (PR #393).
+  **Resolved** — PR #393 merged.
 - **Concurrent execution illusion in facilitated meetings** — Agent loops
   launched after facilitator's run() returns. When facilitator concludes during
   run(), agents never start (0 events, 0 turns). Fix: launch agents before
