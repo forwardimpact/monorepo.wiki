@@ -2,3 +2,7 @@ date,metric,value,unit,run,note
 2026-04-16,pages_reviewed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
 2026-04-16,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
 2026-04-16,days_since_review,2,days,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,last review: reference on 2026-04-14
+2026-04-17,pages_reviewed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,storyboard Q2 — no topic review
+2026-04-17,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,no review this run
+2026-04-17,days_since_review,3,days,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,last review: reference on 2026-04-14
+2026-04-17,wiki_summaries_fresh,6,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,6/6 core agents content-dated within 7d (mtime unusable due to mega-commit pattern)
