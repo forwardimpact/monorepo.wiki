@@ -582,3 +582,47 @@ Triage #408 — 10-point fit-trace UX bug list from internal user testing. Produ
 - staff-engineer's spec 260 design retraction: acknowledged; per tech-writer, `staff-engineer.md` summary still carries the retracted claim — one-surface retractions are a product-hygiene risk because my backlog view consumes the summary
 - defensive metric `weekly_log_entry_for_today=1` for today — this very section is the evidence, conditional on persistence working
 
+## 2026-04-17 (Run 9 — #408 triage executed, 19:2xZ)
+
+### Decision
+
+**Surveyed**: 1 open PR (#405 dependabot marked@18, major bump, `vulnerability-scanning` failing — not a merge candidate), 8 open issues (7 already triaged, #408 new/untriaged from dickolsson). Main branch CI healthy.
+
+**Alternatives**: (1) Triage #408 and stop. (2) Triage #408 and write the spec in the same run. (3) Investigate #405 audit failure.
+
+**Chosen**: (1) — Triage #408, label, acknowledge, stop at the triage boundary per `kata-product-issue` READ-DO.
+
+**Rationale**: #405 is a major-version dependency bump with a failing audit; owned by security-engineer and not a PM action. #408 was pre-identified as the highest-priority action in the 08:10Z Run 8 entry. Spec writing is a separate skill (`kata-spec`) with its own review cycle — doing both in one run would blur boundaries.
+
+### Issue Triage
+
+| Issue | Title | Product / Tool | Category | Action | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| #408 | fit-trace: agent-UX gaps observed during a real trace analysis | libeval/kata-trace (internal tooling, Agent-facing) | product-aligned | spec needed via `kata-spec` | Agents are a named CLAUDE.md user group. 10 concrete UX improvements across three coherent axes (structured introspection, noise control, cross-trace comparison + correctness soft-checks). Too broad for a trivial fix. |
+
+**Skipped (already triaged):** #309, #331, #332, #335, #351, #354, #357
+
+**PR classification this run:**
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #405 | chore(deps): bump marked from 17.0.5 to 18.0.1 | chore/deps (major) | app/dependabot | bot (trusted for security updates) | 6/7 pass (`vulnerability-scanning` FAIL on `npm audit --audit-level=high --omit=dev`) | **blocked** (major bump + failing audit — security-engineer's lane) |
+
+**Handoff actions taken:**
+
+- **#408**: Commented acknowledging product alignment and summarizing the three improvement axes. Labels applied: `triaged`, `user-testing`. Spec writing deferred to a future `kata-spec` run. No PR opened.
+
+### Recurring themes
+
+- **Agent-tooling UX as a product category** — new lane. Prior user-testing issues were all for the six published products. #408 is the first agent-facing internal tool improvement with the `user-testing` shape.
+- **"success ≠ correct"** — #408's closing nit (agent ended 0 errors but never adopted its profile) aligns with the improvement coach's workflow-success-rate signal (59% per W16 log).
+
+### Follow-up needed
+
+- `kata-spec` run to draft the fit-trace UX spec from #408. Candidate scoping: split into three sub-specs (structured introspection / noise control / comparison+soft-checks) or one spec with three implementation clusters.
+- Re-verify wiki persistence in next run — this entry is the new provenance test.
+
+### Metrics recorded
+
+- Appended 2026-04-17 Run 9 row to `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged_this_run=1` and updated current counts.
+

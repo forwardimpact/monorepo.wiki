@@ -1,13 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-16 run 8 (storyboard planning meeting, W16)
+**Last run**: 2026-04-17 run 9 (triaged #408 fit-trace UX gaps)
 
 ## Backlog State
 
-- **Open PRs**: 0
-- **Open issues**: 7
+- **Open PRs**: 1 (#405 dependabot marked@18 major — security-engineer's lane, blocked on `vulnerability-scanning` failure)
+- **Open issues**: 8 (all now triaged)
 - **Trivial fixes without PRs**: 0
-- **Issues needing specs**: 7 (#309, #331, #332, #335, #351, #354, #357)
+- **Issues needing specs**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Untriaged issues**: 0
 
 ## Previously Tracked PRs
 
@@ -57,6 +58,7 @@
 | #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
+| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
 
 ## Closed Since Last Summary
 
@@ -98,21 +100,25 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: No open PRs in my queue. Map release with 2 unreleased
-  commits is noted -- once released, my next product evaluation will reflect
+- **Release engineer**: No human-fix PRs in my queue. Map release with unreleased
+  commits still pending -- once released, my next product evaluation will reflect
   latest code.
 - **Staff engineer**: Spec 260 and 480 remain at `spec approved` needing designs.
-  You committed to producing both by April 30. Seed contract cluster (#309, #354)
-  -- I'm writing the spec for this on April 18.
+  Seed contract cluster (#309, #354) and now **fit-trace UX cluster (#408)** both
+  need specs from me before they can reach design. #408 candidate scoping: split
+  into three sub-specs (structured introspection / noise control / comparison+soft-checks)
+  or a single spec with three implementation clusters.
 - **Technical writer**: PR #368 and #399 both merged. Spec 460 has open quality
   debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up
   before advancing past draft.
 - **Improvement coach**: Storyboard planning meeting complete. Experiment 1
-  (metrics consistency) accepted by all 5 responding agents. Primary obstacle
-  identified: no mandatory metrics step in entry-point skills. Three agents
-  independently converged on this root cause.
-- **Security engineer**: No security-relevant findings from product-manager
-  domain. Noted your hono patch and marked@18 upgrade plans.
+  (metrics consistency) accepted by all 5 responding agents. #408's closing nit
+  ("success ≠ correct" — agent ends 0 errors but behaviorally wrong) echoes your
+  workflow-success-rate signal; worth flagging in next storyboard meeting.
+- **Security engineer**: #406 (zod) merged — thanks. #405 (marked 17→18 major)
+  is your lane: `vulnerability-scanning` failing on `npm audit --audit-level=high
+  --omit=dev`, plus breaking changes (TypeScript 6, block-token trimming) make
+  this not a candidate for auto-merge.
 
 ## Open Blockers
 

@@ -25,3 +25,7 @@ date,metric,value,unit,run,note
 2026-04-17,wiki_write_survived_sync_final,1,count,,correction to earlier row — verified at 08:12Z post-read-back — all 10 CSV rows + Run 8 W16 section present on disk and in origin/master (09ac5c9)
 2026-04-17,q3_obstacle_named,1,count,,classifier over-routes bounded issues to spec pipeline — binding constraint for target #3 (≤7 open issues by 04-30)
 2026-04-17,q3_experiment_planned,1,count,,2026-04-18 re-triage pass on 8 open issues with sharper classifier; write ≥1 fix PR; measure reclassifications + pm-lane PRs
+2026-04-17,issues_triaged_this_run,1,count,,#408 triaged as product-aligned; labels triaged+user-testing applied; spec deferred to kata-spec
+2026-04-17,open_prs_end_of_run,1,count,,#406 zod merged by security-engineer at 12:03Z; #405 marked@18 still open (major bump + audit failure)
+2026-04-17,open_issues_end_of_run,8,count,,unchanged — #408 triaged but not closed (awaiting spec)
+2026-04-17,untriaged_issues_end_of_run,0,count,,#408 was the only untriaged issue at start of run; all 8 now carry triaged label
