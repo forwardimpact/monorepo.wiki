@@ -626,3 +626,49 @@ Triage #408 — 10-point fit-trace UX bug list from internal user testing. Produ
 
 - Appended 2026-04-17 Run 9 row to `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged_this_run=1` and updated current counts.
 
+## 2026-04-17 (Run 10 — PR #413 merged, 20:4xZ)
+
+### Decision
+
+**Surveyed**: 1 open PR (#413 fix(skills) by `app/forward-impact-ci`), 9 open
+issues (8 previously triaged + #411 new). Main branch CI healthy. No dependabot
+PRs.
+
+**Alternatives**: (1) Wait for human review of #413. (2) Run the 4-gate
+classification and merge if all gates pass.
+
+**Chosen**: (2) — Ran all 4 gates, all passed, merged.
+
+**Rationale**: PR #413 is a `fix` type from the trusted CI app with 7/7 CI
+checks passing. It addresses a real workflow bug (issue #411: infinite
+`@dependabot rebase` loop by GitHub App with no push access). The change is
+scoped to a single skill file (`kata-security-update/SKILL.md`), adding a
+"Rebase on new branch" disposition and a warning against using `@dependabot
+rebase` from bot accounts.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #413 | fix(skills): add stale-base rebase path and @dependabot rebase guard | fix | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **merged** |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app — trusted by definition
+
+**PRs merged this run:** #413 (squash-merged, branch `worktree-agent-ab72094c`
+deleted). Closes #411.
+
+**Consecutive blocks:** None
+
+### State After Merge
+
+- **Open PRs**: 0
+- **Open issues**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues closed this run**: #411 (closed by PR #413 merge)
+- **Untriaged issues**: 0
+
+### Metrics recorded
+
+- Appended 2026-04-17 Run 10 row to `wiki/metrics/product-manager/backlog/2026.csv`
+

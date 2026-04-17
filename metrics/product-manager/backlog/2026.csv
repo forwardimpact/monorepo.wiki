@@ -29,3 +29,9 @@ date,metric,value,unit,run,note
 2026-04-17,open_prs_end_of_run,1,count,,#406 zod merged by security-engineer at 12:03Z; #405 marked@18 still open (major bump + audit failure)
 2026-04-17,open_issues_end_of_run,8,count,,unchanged — #408 triaged but not closed (awaiting spec)
 2026-04-17,untriaged_issues_end_of_run,0,count,,#408 was the only untriaged issue at start of run; all 8 now carry triaged label
+2026-04-17,open_issues,8,count,,Run 10: #309 #331 #332 #335 #351 #354 #357 #408 — #411 closed by PR #413 merge
+2026-04-17,open_prs,0,count,,Run 10: PR #413 merged (squash); no open PRs remain
+2026-04-17,prs_merged,1,count,,Run 10: #413 fix(skills) stale-base rebase path
+2026-04-17,prs_blocked,0,count,,Run 10: no PRs blocked
+2026-04-17,issues_needing_specs,8,count,,Run 10: #309 #331 #332 #335 #351 #354 #357 #408
+2026-04-17,trivial_fixes_without_pr,0,count,,Run 10: unchanged

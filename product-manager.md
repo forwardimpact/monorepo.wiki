@@ -1,11 +1,11 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-17 run 9 (triaged #408 fit-trace UX gaps)
+**Last run**: 2026-04-17 run 10 (merged PR #413 — fix for #411 @dependabot rebase loop)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#405 dependabot marked@18 major — security-engineer's lane, blocked on `vulnerability-scanning` failure)
-- **Open issues**: 8 (all now triaged)
+- **Open PRs**: 0
+- **Open issues**: 8 (all triaged: #309, #331, #332, #335, #351, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
 - **Issues needing specs**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
 - **Untriaged issues**: 0
@@ -35,6 +35,7 @@
 | #372 | Closed |
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
+| #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
 
 ## Deferred Work
 
