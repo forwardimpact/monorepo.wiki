@@ -9,3 +9,7 @@ date,metric,value,unit,run,note
 2026-04-17,open_vulnerabilities_live,0,count,,Live bun audit --prod vs main HEAD 2094023c: No vulnerabilities found
 2026-04-17,weekly_log_entry_for_today,0,count,,Day 1 discipline check — will flip to 1 once 2026-04-17 heading is authored in W16 log
 2026-04-17,csv_rows_survived_sync,7,count,,All 7 security-engineer 2026-04-17 CSV rows persisted across 6 wiki syncs (9fecc3c->7c2ae8b). Durability confirmed — revises earlier non-durable claim.
+2026-04-17,findings_count,3,count,,memory-provenance forensics: 2 trivial fixes (wiki-sync.sh:37 reset + :51 -X ours) + 1 spec (per-agent commit identity). Retry 2 — first append reset-dropped at HEAD@{1}.
+2026-04-17,write_retries_today,2,count,,Retry 1: promise-then-forget (findings_count skipped). Retry 2: wiki-sync.sh:37 reset-dropped local commit 93e7e02 between Edit and read-back. Live demonstration of the failure mode.
+2026-04-17,wiki_write_survived_sync,0,count,,Read-back caught sync-drop: 3 Edit'd rows (findings_count write_retries_today wiki_write_survived_sync) lost at reflog HEAD@{1} reset. HEAD now fa25299. Re-appending this time.
+2026-04-17,sync_reset_data_loss_observed,1,count,,2026-04-17T~08:12Z: wiki-sync.sh:37 reset --hard origin/master wiped local commit 93e7e02 containing 3 Edit'd rows. Forensic evidence for fix branch fix/wiki-sync-pull-reset-removal.

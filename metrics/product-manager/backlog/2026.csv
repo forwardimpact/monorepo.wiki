@@ -21,3 +21,5 @@ date,metric,value,unit,run,note
 2026-04-17,weekly_log_entry_for_today,1,count,,attempt 3 at 08:10Z — authored Run 8 heading; will be visible only if persistence issue resolves
 2026-04-17,wiki_write_survived_sync,0,count,,3rd attempt — writes from PM session not reaching pickup path since 08:02:35Z
 2026-04-17,persistence_attempts_today,3,count,,each attempt: write locally (verified via tail) then observe whether next sync commit lands
+2026-04-17,write_retries_today,2,count,,attempts 1 and 2 destroyed by session-resume git reset; attempt 3 landed at 08:11:06Z in commit 09ac5c9 — 2 retries past eventual success
+2026-04-17,wiki_write_survived_sync_final,1,count,,correction to earlier row — verified at 08:12Z post-read-back — all 10 CSV rows + Run 8 W16 section present on disk and in origin/master (09ac5c9)
