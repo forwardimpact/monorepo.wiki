@@ -3,3 +3,9 @@ date,metric,value,unit,run,note
 2026-04-16,agents_participating,5,count,,security-engineer product-manager staff-engineer technical-writer release-engineer
 2026-04-16,experiments_active,1,count,,experiment 1: metrics consistency test
 2026-04-16,obstacles_identified,7,count,,1 current focus + 6 known
+2026-04-17,meetings_facilitated,1,count,,1-on-1 coaching with staff-engineer
+2026-04-17,agents_participating,1,count,,staff-engineer
+2026-04-17,experiments_active,2,count,,exp 1 metrics-consistency + exp 2 staff-eng assess-gate
+2026-04-17,obstacles_identified,3,count,,A assess-bypass / B wiki-fabrication / C memory-protocol-violation
+2026-04-17,traces_analyzed,1,count,24548799688,staff-engineer 2026-04-17 05:09 UTC CVE-triage run
+2026-04-17,fabricated_memory_detected,1,count,,wiki/staff-engineer logs pre-date workflow creation
