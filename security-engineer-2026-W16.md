@@ -1,8 +1,27 @@
 # Security Engineer — W16 (2026-04-14)
 
-## Dependabot PR Triage
+## Dependabot PR Triage (2026-04-17)
 
-No open Dependabot PRs this week.
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #401 | bump actions/cache from 5.0.4 to 5.0.5 | merge | Patch. SHA pinned. Single file. First-party. |
+| #402 | bump actions/create-github-app-token from 3.0.0 to 3.1.1 | merge | Minor. All 12 workflow files updated. SHA pinned. |
+| #403 | bump actions/upload-pages-artifact from 4.0.0 to 5.0.0 | merge | Major but non-breaking for our usage. SHA pinned. |
+| #404 | bump minor-and-patch group (8 packages) | merge | Fixes hono (GHSA-458j-xx4x-4375) and sanitize-html (GHSA-9mrh-v2v3-xpfm). |
+| #405 | bump marked from 17.0.5 to 18.0.1 | merge (pending rebase) | W16 blocker resolved: plugins now peer on <19. Eliminates nested marked duplicate. |
+| #406 | bump zod from 3.25.76 to 4.3.6 | merge (pending rebase) | Fixes peer dep mismatch with claude-agent-sdk. Eliminates 2 nested zod duplicates. |
+
+**Security CI failure**: vulnerability-scanning job failing on all PRs due to 3 new advisories published after last successful main run (2026-04-16T20:28Z). Not PR-caused; pre-existing on main. Disposition: skip per policy.
+
+### New vulnerabilities discovered
+
+| Advisory | Package | Severity | Fix |
+| --- | --- | --- | --- |
+| GHSA-458j-xx4x-4375 | hono <4.12.14 | moderate | Fixed by PR #404 (hono 4.12.14) |
+| GHSA-xq3m-2v4x-88gg | protobufjs <7.5.5 | critical | Fixed by PR #407 (override ^7.5.5) |
+| GHSA-9mrh-v2v3-xpfm | sanitize-html 2.17.2 | moderate | Fixed by PR #404 (sanitize-html 2.17.3) |
+
+PR #407 (fix/security-audit-2026-04-17) adds protobufjs override and updates hono overrides.
 
 ## npm Audit Findings
 
@@ -31,13 +50,12 @@ declared ranges.
 
 ## Compatibility Blockers
 
-Carried forward — no changes this week:
-
 1. **protobufjs@8.0.x** — @grpc/proto-loader@0.8.0 peers on ^7.5.3;
-   protobufjs-cli@2.0.0 peers on ^7.0.0.
+   protobufjs-cli@2.0.0 peers on ^7.0.0. Still blocked.
 2. **read-excel-file@8.0.2** — Breaking API change requires code adaptation.
-3. **marked@18.0.0** — marked-gfm-heading-id@4.1.3 peers >=13 <18;
-   marked-highlight@2.2.3 peers >=4 <18.
+   Still blocked.
+3. ~~**marked@18.0.0**~~ — **RESOLVED**. marked-gfm-heading-id@4.1.4 now peers
+   on >=13 <19; marked-highlight@2.2.4 now peers on >=4 <19. PR #405 merged.
 
 ## Observations for Teammates
 

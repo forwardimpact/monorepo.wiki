@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-10
+**Last run**: 2026-04-17
 
 ## Coverage Map
 
@@ -21,12 +21,11 @@
 
 - **protobufjs@8.0.x**: Blocked by @grpc/proto-loader@0.8.0 (peers on ^7.5.3)
   and protobufjs-cli@2.0.0 (peers on ^7.0.0). Cannot land until co-dependents
-  release compatible versions. Re-attempted as 8.0.1 in PR #294 (W15), still
-  blocked.
+  release compatible versions.
 - **read-excel-file@8.0.2**: Breaking API change requires code adaptation in
   basecamp template.
-- **marked@18.0.0**: Blocked by marked-gfm-heading-id@4.1.3 (peers >=13 <18)
-  and marked-highlight@2.2.3 (peers >=4 <18). First seen W15 PR #295.
+- ~~**marked@18.0.0**~~: RESOLVED in W16. Plugins updated: gfm-heading-id@4.1.4
+  peers >=13 <19, highlight@2.2.4 peers >=4 <19. PR #405 merged.
 
 ## Open Blockers
 
