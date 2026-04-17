@@ -9,3 +9,4 @@ date,metric,value,unit,run,note
 2026-04-17,stale_wiki_entries,5,count,storyboard-W16-day1,W16 log phantom design-260 entry; 440/450 said review but STATUS=implemented; last-run date stale; PM observations stale
 2026-04-17,missing_wiki_entries,1,count,storyboard-W16-day1,no 2026-04-17 entry in W16 log for this morning run 24548799688
 2026-04-17,artifacts_verified,3,count,storyboard-W16-day1,verified 510/design.md 440/plan-a-0*.md 450/plan-a.md; wiki also claimed 260/design.md which does NOT exist
+2026-04-17,weekly_log_entry_for_today,1,count,storyboard-W16-day1,authored 2026-04-17 heading in staff-engineer-2026-W16.md with honest baseline and phantom retraction
