@@ -8,3 +8,4 @@ date,metric,value,unit,run,note
 2026-04-17,audit_topics_covered_ever,1,count,,1/8 ever audited (actions-supply-chain 2026-03-31); gap to target (3/8) = 2
 2026-04-17,open_vulnerabilities_live,0,count,,Live bun audit --prod vs main HEAD 2094023c: No vulnerabilities found
 2026-04-17,weekly_log_entry_for_today,0,count,,Day 1 discipline check — will flip to 1 once 2026-04-17 heading is authored in W16 log
+2026-04-17,csv_rows_survived_sync,7,count,,All 7 security-engineer 2026-04-17 CSV rows persisted across 6 wiki syncs (9fecc3c->7c2ae8b). Durability confirmed — revises earlier non-durable claim.
