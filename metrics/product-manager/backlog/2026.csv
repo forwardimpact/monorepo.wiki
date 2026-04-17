@@ -11,3 +11,10 @@ date,metric,value,unit,run,note
 2026-04-16,prs_blocked,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,
 2026-04-16,issues_needing_specs,7,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,#309 #331 #332 #335 #351 #354 #357
 2026-04-16,trivial_fixes_without_pr,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,all 3 addressed by PR #399
+2026-04-17,open_issues,8,count,,#309 #331 #332 #335 #351 #354 #357 #408 — #408 new today by human dickolsson, untriaged
+2026-04-17,open_prs,2,count,,#405 #406 both dependabot bots; 0 human/fix PRs
+2026-04-17,prs_merged,0,count,,no PRs merged yet on 2026-04-17
+2026-04-17,issues_needing_specs,7,count,,#309 #331 #332 #351 #354 #357 #408 — #335 has spec 430
+2026-04-17,trivial_fixes_without_pr,0,count,,prior 3 closed by #399 on 04-16; #408 is a feature request not trivial
+2026-04-17,issues_closed_since_planning,4,count,,#206 #350 #353 #358 all closed 04-16
+2026-04-17,issues_opened_since_planning,1,count,,#408 opened 2026-04-17 06:31Z by human dickolsson — fit-trace UX feedback, needs triage+spec

@@ -4,3 +4,6 @@ date,metric,value,unit,run,note
 2026-04-17,prs_closed,0,count,,No policy violations requiring closure
 2026-04-17,open_vulnerabilities,0,count,,protobufjs fix in PR #407; hono and sanitize-html fixed by PR #404
 2026-04-17,nested_duplicates_eliminated,3,count,,zod x2 (PR #406) and marked x1 (PR #405) nested copies removed
+2026-04-17,open_prs_dependabot,2,count,,#405 marked 17->18 #406 zod 3->4 both mergeable still open
+2026-04-17,open_prs_other,0,count,,No non-bot PRs currently open
+2026-04-17,nested_duplicates_live,5,count,,Live bun pm ls vs main HEAD 2094023c: zod x2 (3.25.76+4.3.6 via @hono/node-server) marked x3 (17.0.5+14.1.4 via marked-terminal+4.3.0 via hono). Prior eliminated=3 was aspirational — #405/#406 still open.

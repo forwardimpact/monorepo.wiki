@@ -4,3 +4,8 @@ date,metric,value,unit,run,note
 2026-04-16,backlog_awaiting_plan,0,count,storyboard-planning,no specs at design-approved
 2026-04-16,stale_wiki_entries,4,count,storyboard-planning,440 and 450 shown as review; last-run date stale; PM observations stale
 2026-04-16,missing_wiki_entries,3,count,storyboard-planning,specs 260 480 510 not tracked in wiki summary
+2026-04-17,backlog_awaiting_design,2,count,storyboard-W16-day1,specs 260 and 480 still at spec-approved; no movement since 04-16
+2026-04-17,designs_in_progress,1,count,storyboard-W16-day1,only spec 510 at design-draft on disk; 260 claimed in wiki but phantom
+2026-04-17,stale_wiki_entries,5,count,storyboard-W16-day1,W16 log phantom design-260 entry; 440/450 said review but STATUS=implemented; last-run date stale; PM observations stale
+2026-04-17,missing_wiki_entries,1,count,storyboard-W16-day1,no 2026-04-17 entry in W16 log for this morning run 24548799688
+2026-04-17,artifacts_verified,3,count,storyboard-W16-day1,verified 510/design.md 440/plan-a-0*.md 450/plan-a.md; wiki also claimed 260/design.md which does NOT exist
