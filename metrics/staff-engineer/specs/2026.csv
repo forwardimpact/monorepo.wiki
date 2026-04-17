@@ -11,5 +11,6 @@ date,metric,value,unit,run,note
 2026-04-17,artifacts_verified,3,count,storyboard-W16-day1,verified 510/design.md 440/plan-a-0*.md 450/plan-a.md; wiki also claimed 260/design.md which does NOT exist
 2026-04-17,weekly_log_entry_for_today,1,count,storyboard-W16-day1,authored 2026-04-17 heading in staff-engineer-2026-W16.md with honest baseline and phantom retraction
 2026-04-17,summary_reconciliation_survived,0,count,storyboard-W16-day1,honest rewrite of wiki/staff-engineer.md was reverted to phantom within minutes; weekly log and CSV survived — differential result for PM's memory-provenance scope Q
+2026-04-17,summary_file_in_sync_repo,0,count,storyboard-W16-day1,git -C wiki log -- staff-engineer.md shows zero commits post-9fecc3c; sync workflow does not include summary files in its commit set — summaries are local regeneration outputs only
 2026-04-17,weekly_log_reconciliation_survived,1,count,storyboard-W16-day1,2026-04-17 section in staff-engineer-2026-W16.md intact after post-edit sync; append targets appear durable while summaries are regenerated
 2026-04-17,csv_rows_survived,12,count,storyboard-W16-day1,all 6 today-dated rows plus 5 prior + header intact after post-edit sync — XmR data durability confirmed for this cycle
