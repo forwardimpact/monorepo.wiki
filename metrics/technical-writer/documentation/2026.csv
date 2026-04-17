@@ -6,3 +6,4 @@ date,metric,value,unit,run,note
 2026-04-17,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,no review this run
 2026-04-17,days_since_review,3,days,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,last review: reference on 2026-04-14
 2026-04-17,wiki_summaries_fresh,6,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,6/6 core agents content-dated within 7d (mtime unusable due to mega-commit pattern)
+2026-04-17,wiki_write_survived_sync,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,verified at 08:11Z — 4/4 intended Day-1 rows present in upstream 217f33e
