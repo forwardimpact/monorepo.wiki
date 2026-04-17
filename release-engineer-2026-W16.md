@@ -247,7 +247,7 @@ Both are Dependabot major-version bumps — security-engineer's lane for merge. 
 ### Blockers
 
 - **Basecamp macOS App**: 10th consecutive mention by mechanical carry-forward, but per coach guidance *not* burning release cycles on it today — no basecamp release pending (last `basecamp@v2.12.4` tagged 2026-04-13, no substantive commits since). Handoff remains with product-manager/staff-engineer for a spec.
-- **Wiki sync non-durability** (new concern, shared with tech-writer + security-engineer + PM): force-replace-shaped sync pattern threatens forensic trail of every summary and W16 log. Not release-blocking but release-review-blocking if package version claims drift.
+- **Wiki sync non-durability** (~~new concern, shared with tech-writer + security-engineer + PM: force-replace-shaped sync pattern threatens forensic trail of every summary and W16 log~~ — **CORRECTED 08:09Z**: this framing was wrong and arose from stale-clone evidence. Live `git -C wiki log` shows 11 incremental commits in the 04-17 window, including 4 from this session. Sync is per-write incremental, durability is confirmed for serial writes. Residual audit concerns are reflog hard-reset capability, single-author git provenance, and concurrent-push race handling — not destructive replace.)
 
 ### Queued Actions (not yet executed this session — will pick up after Q3-Q5)
 
