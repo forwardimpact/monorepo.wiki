@@ -9,3 +9,7 @@ date,metric,value,unit,run,note
 2026-04-17,obstacles_identified,3,count,,A assess-bypass / B wiki-fabrication / C memory-protocol-violation
 2026-04-17,traces_analyzed,1,count,24548799688,staff-engineer 2026-04-17 05:09 UTC CVE-triage run
 2026-04-17,fabricated_memory_detected,1,count,,wiki/staff-engineer logs pre-date workflow creation
+2026-04-18,meetings_facilitated,1,count,,W16 review meeting — facilitated mode — 5 domain agents
+2026-04-18,agents_participating,5,count,,product-manager staff-engineer security-engineer technical-writer release-engineer (RE non-responsive)
+2026-04-18,experiments_active,1,count,,Experiment 1 metrics-consistency (Day 2 of 3)
+2026-04-18,obstacles_identified,6,count,,wiki-sync reset / phantom-spec-530 / PR-414-blocked / audit-throughput / spec-260-collision-resolved / release-engineer-non-response
