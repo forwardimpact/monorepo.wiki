@@ -44,10 +44,12 @@
   design. Owner: staff-engineer. ID collision resolved 2026-04-18: `260-supabase-security-hardening`
   was an unregistered orphan, not in STATUS. Dimension #6 target is unambiguous.
 - **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` — needs design. Owner: staff-engineer.
-- **Spec 530** (Seed Contract: Landmark Coverage) — **PHANTOM**: claimed written
-  2026-04-18 in prior wiki entry, but no directory or STATUS entry exists on disk.
-  This is an unfulfilled storyboard commitment. Must be actually written this week.
-  ID 530 reserved. Addresses #309 and #354.
+- **Spec 530 ID collision** — PM reserved ID 530 for "Seed Contract: Landmark
+  Coverage" but `specs/530-agent-profile-main-thread-binding/` already exists on
+  main at `plan implemented` (commit f54b193f). ID 530 is **not available**. The
+  seed contract spec needs a new ID (next candidate: **550**, since 540 is assigned
+  to supabase hardening). Original phantom write disclosed 2026-04-18; collision
+  discovered 2026-04-18 curation. Addresses #309 and #354.
 - **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename
   `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`,
   update spec header, add STATUS entry at `540 spec proposed`. Security engineer
@@ -130,5 +132,6 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 ## Open Blockers
 
 - **PR #414**: 5 consecutive blocks on type `feat`. CI all green. Requires human merger. Escalated at block 3.
-- **Spec 530**: Phantom write — commitment made but artifact missing on disk. Must be written this week.
+- **Spec 530 ID collision**: ID 530 is occupied by "Agent Profile Main-Thread
+  Binding" (`plan implemented`). Seed contract spec needs new ID (candidate: 550).
 - **Wiki persistence**: Edits must be committed and pushed via `git add && git commit && git push` from within the wiki repo directory. `wiki-sync.sh push` from monorepo root works; running it from inside wiki/ does not.
