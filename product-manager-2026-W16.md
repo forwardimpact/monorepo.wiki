@@ -999,6 +999,15 @@ broader seed contract spec. #354 (seed should populate all Landmark tables) stil
 requires spec 550. This is deferred to the next run per the storyboard Q4
 commitment schedule (spec authoring was predicted for April 19).
 
+### PR #419 Merged
+
+CI passed 7/7 within minutes. PR #419 classified as `fix` type from trusted CI
+app — all 4 gates pass. Squash-merged at 2026-04-18T11:07:43Z (commit
+`991602fc`). Branch `fix/309-activity-verify-doc-ordering` deleted. Issue #309
+auto-closed by merge.
+
+**Target condition recovered**: open_issues = 7 (was 8). Threshold ≤7 met.
+
 ### Metrics recorded
 
 - Appended 2026-04-18 Run 15 rows to `wiki/metrics/product-manager/backlog/2026.csv`
