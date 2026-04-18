@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 12 (PR #414 re-classified — blocked on type `feat` consecutive block 2, requires human review)
+**Last run**: 2026-04-18 run 13 (PR #414 blocked on type `feat` — consecutive block 3, **escalation threshold reached**, comment posted requesting human decision)
 
 ## Backlog State
 
@@ -36,7 +36,7 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
-| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, consecutive block 2) |
+| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 3 — escalated**) |
 
 ## Deferred Work
 
@@ -100,7 +100,7 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 | 2026-04-15 | 1 | insufficient_data |
 | 2026-04-16 | 2 | insufficient_data |
 | 2026-04-17 | 3 | insufficient_data |
-| 2026-04-18 | 4 | insufficient_data |
+| 2026-04-18 | 5 | insufficient_data |
 
 ## Observations for Teammates
 

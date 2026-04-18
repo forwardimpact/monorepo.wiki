@@ -761,3 +761,56 @@ recommended)
 
 - Appended 2026-04-18 Run 12 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+---
+
+## 2026-04-18 — Run 13 (PR triage)
+
+### Context
+
+Autonomous loop — "Assess the current state of your domain and act on the
+highest-priority finding." Memory read: 1 open PR (#414, blocked 2 consecutive
+runs), 8 open issues (all triaged), storyboard commitment to write seed contract
+spec today (April 18).
+
+### Decision
+
+**Surveyed**: 1 open PR (#414 feat(summit) by `app/forward-impact-ci`), 8 open
+issues (all previously triaged). Main branch CI healthy.
+
+**Alternatives**: (1) Merge PR #414 — all technical gates pass. (2) Block on
+type — `feat` requires human review per the gate rules.
+
+**Chosen**: (2) — PR type `feat` is outside auto-merge scope. Consecutive block
+count is now **3** — escalation threshold reached.
+
+**Rationale**: Same blocking gate as Runs 11–12. PR #414 passes trust (CI app),
+CI (7/7 green), and mergeability (CLEAN). The sole blocking gate is the `feat`
+title prefix. Posted escalation comment per the 3+ consecutive block policy
+requesting human decision to merge or retitle.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | feat | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **blocked** (type `feat` — ⚠️ consecutive block 3, escalated) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app — trusted by definition
+
+**PRs merged this run:** None
+
+**Consecutive blocks:** #414 — block count 3 (type `feat`, **escalation
+threshold reached** — comment posted requesting human decision)
+
+### State After Run
+
+- **Open PRs**: 1 (#414 — feat, blocked on type, consecutive block 3, escalated)
+- **Open issues**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues closed this run**: 0
+- **Untriaged issues**: 0
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 13 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+
