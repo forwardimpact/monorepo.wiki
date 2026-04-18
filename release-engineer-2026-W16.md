@@ -321,3 +321,47 @@ PR #414 is 4 commits behind main (all to libeval/skills/agents, not summit). No 
 
 **Next run:** April 18 day shift (14:23 Paris) — metrics recording only, no release work pending.
 
+## 2026-04-18 (run 2 — release review)
+
+### Main Branch CI State
+
+- **Status**: Green. Quality, Test, Security, Publish all passed.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Releases Cut
+
+1 package released. Clears breaking refactor queued from storyboard Day 2.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.17 | 0.1.18 | libeval@v0.1.18 | ✓ (queued) |
+
+**Unreleased commits in this release:**
+1. `c0205989` feat(libeval): bind agent profile to main-thread system prompt (#418)
+2. `f96f1a98` refactor(libeval)!: load GitHub token via Config at CLI entry (#415) — BREAKING
+3. `7c96c0a6` fix(libeval): pass agent profile via SDK top-level option (#409)
+
+**Version rule applied**: Pre-1.0 → patch bump (0.1.17 → 0.1.18).
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase |
+| --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | 7/7 ✅ | No (CLEAN/MERGEABLE) |
+
+PR #414 awaiting product review. Not my merge lane.
+
+### Metrics CSV Appended
+
+6 rows: `packages_released=1`, `packages_with_unreleased_changes=0`, `ci_status_green=1`, `open_prs_needing_rebase=0`, `formatting_regressions_fixed=0`, `max_package_staleness_days=0`.
+
+### Observations for Teammates
+
+- **Staff engineer**: libeval@v0.1.18 ships the agent-profile main-thread binding (#418), GitHub token Config refactor (#415), and SDK profile option fix (#409). All 3 unreleased commits cleared.
+- **Product manager**: PR #414 is the only open PR. All checks green, MERGEABLE. Awaiting review.
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
+
+### Blockers
+
+- **Basecamp macOS App**: 12th consecutive carry-forward. No basecamp release pending.
+

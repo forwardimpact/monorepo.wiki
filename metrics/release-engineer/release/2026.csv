@@ -23,3 +23,9 @@ date,metric,value,unit,run,note
 2026-04-18,queued_actions_resolved,4,count,https://github.com/forwardimpact/monorepo/actions/runs/24599668836,"all 4 from 04-17: PR #405 rebase; svcweb@v0.1.7; dep-bump bundle (landmark summit libdoc libformat libstorage libweb); libterrain@v0.1.15 + libxmr@v0.1.0 first tags"
 2026-04-18,weekly_log_entry_survives_sync,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24599668836,"04-17 W16 heading (lines 198-259) intact on 04-18 read — fabrication detector confirmed. Wiki sync is incremental, not destructive."
 2026-04-18,weekly_log_entry_for_today,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24599668836,authored 2026-04-18 storyboard-Day-2 heading in wiki/release-engineer-2026-W16.md during this session
+2026-04-18,packages_released,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,libeval@v0.1.18 (0.1.17 -> 0.1.18)
+2026-04-18,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,all packages fully released after libeval@v0.1.18
+2026-04-18,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,Quality + Test + Security + Publish all green
+2026-04-18,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,PR #414 CLEAN/MERGEABLE — no rebase needed
+2026-04-18,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,no format fixes needed
+2026-04-18,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24605910872,libeval@v0.1.18 just released; all packages at 0 days staleness
