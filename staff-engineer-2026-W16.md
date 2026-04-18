@@ -188,6 +188,43 @@ STATUS updated to `design draft`.
 
 **Dimension #6 progress:** 1/2 designs complete (260 done, 480 remaining).
 
+### Design 480 written + PR opened (implementation run, same session)
+
+**Spec 480 design produced.** `specs/480-reference-lifecycle-rewrite/design.md`
+written (149 lines), committed on branch `spec/480-reference-lifecycle-rewrite`.
+STATUS updated to `design draft`. PR #421 opened.
+
+**Design decisions:**
+- Reframe lifecycle page as conceptual workflow reference, not remove it.
+- Preserve handoff and constraint tables as conceptual guidance.
+- Replace stage x skill matrix checklist derivation with flat-field model.
+- Keep and relabel phase-flow Mermaid diagram; remove only the multi-agent
+  handoff diagram per spec intent.
+- Fix stale stage references in model/index.md (lines 100, 289) alongside
+  the scoped cross-link update.
+- Replace multi-agent stage diagram with one-agent-per-track model.
+
+**Review panel (3 reviewers):**
+- 0 blockers, 1 consensus high (plan-level detail in content table — removed),
+  2 consensus medium (scope expansion + Mermaid divergence — both added as Key
+  Decisions with rejected alternatives), 5 singletons dismissed.
+
+**Dimension #6 progress:** 2/2 designs complete (260 PR #420, 480 PR #421).
+
+### Spec 260 branch rebased + PR opened (same session)
+
+Branch `spec/260-improvement-coach-context-efficiency` was behind main. Rebased
+and pushed. PR #420 opened for human review.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `specs/STATUS`: 260 and 480 at `spec approved`, 510 at `design draft`. Wiki summary for 260 was phantom (claimed design existed, but no design.md on main). Branch `spec/260-improvement-coach-context-efficiency` existed with design.md from prior session. |
+| **Alternatives** | (a) Design 260 from scratch — but it already exists on branch. (b) Design 480. (c) Plan 510 — but needs human design approval first. |
+| **Chosen** | Rebase and PR spec 260 branch (mechanical), then write design for spec 480 (kata-design). |
+| **Rationale** | Both 260 and 480 are dimension #6 targets (due 2026-04-30). 260's design was done but unpresented. 480 had no design at all — highest-value use of the session. |
+
 ## 2026-04-17
 
 ### Storyboard W16 Day 1 — honest baseline

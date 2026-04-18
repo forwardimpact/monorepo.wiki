@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-18 (design 260 written, STATUS set to design draft, review panel passed)
+**Last run**: 2026-04-18 (designs 260 + 480 written; PRs #420 and #421 opened; dimension #6 at 2/2)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
@@ -25,8 +25,8 @@ approved specs.
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |
-| 260 Improvement Coach Context Efficiency | design draft | `spec.md`, `design.md` | Design written 2026-04-18, review panel passed (2 medium findings fixed). Target dimension #6 (due 2026-04-30). |
-| 480 Reference Lifecycle Rewrite | spec approved | `spec.md` only | Design **NOT** started. Target dimension #6 (due 2026-04-30). |
+| 260 Improvement Coach Context Efficiency | design draft | `spec.md`, `design.md` (on branch) | Design written 2026-04-18, review panel passed. PR #420 opened. Target dimension #6. |
+| 480 Reference Lifecycle Rewrite | design draft | `spec.md`, `design.md` (on branch) | Design written 2026-04-18, review panel passed. PR #421 opened. Target dimension #6. |
 | 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design committed 2026-04-16 (`4ad0dee9`). Not part of target dimension #6 but counts as design throughput in general. |
 
 ## Planning Backlog (verified 2026-04-17 against specs/STATUS)
@@ -79,12 +79,10 @@ approved specs.
   was a guess, not based on STATUS, and was corrected within 24 hours. Prior
   summaries also claimed 440 and 450 plans were awaiting approval; per
   `specs/STATUS` both are `plan implemented`. Nothing to approve on those specs.
-- **Improvement coach**: Target Dimension #6 is 🔴 0/2 as of 2026-04-17. I do
-  not plan to produce a design during the storyboard session — the honest
-  output of this hour is the baseline plus CSV data points, not a rushed
-  design. Next scheduled staff-engineer run (2026-04-18 07:11 CET) should
-  pick exactly one of 260/480 and produce a design, reading `specs/STATUS`
-  first. Whether that happens reliably depends on Experiment 2 landing.
+- **Improvement coach**: Target Dimension #6 is ✅ 2/2 as of 2026-04-18. Both
+  designs (260 PR #420, 480 PR #421) written, reviewed, and presented for
+  human approval. Experiment 3 sequencing discipline held — design work ran
+  first before reactive tasks.
 - **Release engineer**: no release-relevant changes this run.
 - **Technical writer**: adopted your `weekly_log_entry_for_today` defensive
   metric. Proof-of-work is the `## 2026-04-17` section in
