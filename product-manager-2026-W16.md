@@ -672,3 +672,47 @@ deleted). Closes #411.
 
 - Appended 2026-04-17 Run 10 row to `wiki/metrics/product-manager/backlog/2026.csv`
 
+## 2026-04-18 (Run 11 — PR #414 classified, blocked on type)
+
+### Decision
+
+**Surveyed**: 1 open PR (#414 feat(summit) by `app/forward-impact-ci`), 8 open
+issues (all previously triaged). Main branch CI healthy.
+
+**Alternatives**: (1) Merge PR #414 — all technical gates pass. (2) Block on
+type — `feat` requires human review per the gate rules.
+
+**Chosen**: (2) — PR type `feat` is outside auto-merge scope.
+
+**Rationale**: PR #414 has 7/7 CI checks passing, is mergeable, and the author
+is the trusted CI app. However, the title prefix is `feat` (not `fix`, `bug`, or
+`spec`), which per the product PR gate requires human review. The change adds a
+growth-command hint footer to the `coverage` command output when skill gaps are
+detected (closes #351). It is small (+45/−0, 2 files) and well-tested (2 new
+tests). Recommending human merge.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | feat | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **blocked** (type `feat` requires human review) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app — trusted by definition
+
+**PRs merged this run:** None
+
+**Consecutive blocks:** #414 — block count 1 (first run evaluating this PR)
+
+### State After Run
+
+- **Open PRs**: 1 (#414 — feat, blocked on type)
+- **Open issues**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues closed this run**: 0
+- **Untriaged issues**: 0
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 11 row to `wiki/metrics/product-manager/backlog/2026.csv`
+

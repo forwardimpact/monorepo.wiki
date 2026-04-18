@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-17 run 10 (merged PR #413 — fix for #411 @dependabot rebase loop)
+**Last run**: 2026-04-18 run 11 (PR #414 classified — blocked on type `feat`, requires human review)
 
 ## Backlog State
 
-- **Open PRs**: 0
+- **Open PRs**: 1 (#414 — feat(summit), CI green, blocked on type)
 - **Open issues**: 8 (all triaged: #309, #331, #332, #335, #351, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
 - **Issues needing specs**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
@@ -36,6 +36,7 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
+| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351) |
 
 ## Deferred Work
 
@@ -98,6 +99,8 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 | --- | --- | --- |
 | 2026-04-15 | 1 | insufficient_data |
 | 2026-04-16 | 2 | insufficient_data |
+| 2026-04-17 | 3 | insufficient_data |
+| 2026-04-18 | 4 | insufficient_data |
 
 ## Observations for Teammates
 
