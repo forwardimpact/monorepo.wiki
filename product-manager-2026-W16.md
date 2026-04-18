@@ -814,3 +814,75 @@ threshold reached** — comment posted requesting human decision)
 
 - Appended 2026-04-18 Run 13 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+## 2026-04-18 — Run 14 (PR triage + storyboard commitment)
+
+### Context
+
+Autonomous loop — "Assess the current state of your domain and act on the
+highest-priority finding." Memory read: 1 open PR (#414, blocked 3 consecutive
+runs, escalated), 8 open issues (all triaged), storyboard commitment to write
+seed contract spec (#309, #354) on April 18 — not yet fulfilled.
+
+### Decision
+
+**Surveyed**: 1 open PR (#414 feat(summit) by `app/forward-impact-ci`), 8 open
+issues (all previously triaged). Main branch CI healthy. No human response to
+escalation comment on #414.
+
+**Alternatives**: (1) Re-classify PR #414 and block again. (2) Skip PR
+re-classification (nothing changed) and execute the storyboard commitment.
+
+**Chosen**: (1) for completeness, then (2). The PR gate is mechanical — same
+result as Runs 11–13. The storyboard commitment is the highest-priority
+actionable work: write a spec for the seed contract cluster (#309, #354).
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | feat | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **blocked** (type `feat` — consecutive block 4, escalation already posted at block 3) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app — trusted by definition
+
+**PRs merged this run:** None
+
+**Consecutive blocks:** #414 — block count 4 (type `feat`, escalated at block 3,
+no human response)
+
+### State After PR Gate
+
+- **Open PRs**: 1 (#414 — feat, blocked on type, consecutive block 4)
+- **Open issues**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues closed this run**: 0
+- **Untriaged issues**: 0
+
+### Storyboard Commitment: Seed Contract Spec
+
+Executed the April 18 storyboard commitment to write the seed contract spec for
+issues #309 and #354. Created **spec 530 — Seed Contract: Complete Landmark
+Coverage** at `specs/530-seed-contract-landmark-coverage/spec.md`.
+
+**Spec scope**: Extend `fit-map activity seed` to populate all 9 tables Landmark
+reads (currently only 6 of 9). Three missing tables: `evidence` (8 Landmark
+commands affected), `getdx_snapshot_comments` (2 commands), `getdx_initiatives`
+(2 commands). Also extends `verify` to check all 9 tables and reorders the
+getting-started guide so seed appears before verify.
+
+**Key design decisions in the spec:**
+- Evidence is loaded from pre-generated synthetic `evidence.json`, not from
+  running Guide — maintains product independence
+- Verify gains a `--full` flag for stricter post-seed checks while preserving
+  the current two-condition check for external users
+- Synthetic data pipeline needs snapshot-comment and initiative raw files
+
+**STATUS updated**: `530	spec	draft`
+
+**Issues addressed**: #309 (verify fails without derived data — docs ordering +
+verify contract expansion) and #354 (seed should populate all Landmark tables).
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 14 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+

@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 13 (PR #414 blocked on type `feat` — consecutive block 3, **escalation threshold reached**, comment posted requesting human decision)
+**Last run**: 2026-04-18 run 14 (PR #414 blocked on type `feat` — consecutive block 4; wrote spec 530 — seed contract for #309/#354)
 
 ## Backlog State
 
@@ -42,8 +42,8 @@
 
 - **Spec 260** (unknown) at `spec approved` -- needs design to advance
 - **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` -- needs design
-- Map seed workflow (#309, #354) needs a spec -- seed contract cluster (2 issues).
-  **Product-manager committed to writing this spec on April 18.**
+- **Spec 530** (Seed Contract: Landmark Coverage) at `spec draft` -- written
+  2026-04-18 per storyboard commitment. Addresses #309 and #354. Awaiting review.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
   warnings), #335 (per-command help / libcli), #351 (coverage to growth
   cross-reference)
@@ -85,7 +85,7 @@
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19
-- **Domain next step**: Write seed contract spec (#309, #354) on April 18
+- **Domain next step**: Spec 530 written April 18 -- awaits review and approval
 - **Target condition**: ≤7 open issues (met), ≥1 metric with XmR data by April 30
 - **Review meeting**: 2026-04-20
 
