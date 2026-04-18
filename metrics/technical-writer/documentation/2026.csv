@@ -11,3 +11,7 @@ date,metric,value,unit,run,note
 2026-04-18,accuracy_errors,0,count,storyboard-W16-day2,no review session; 0 new errors found from post-2026-04-14 commits
 2026-04-18,days_since_review,4,days,storyboard-W16-day2,last review: reference on 2026-04-14
 2026-04-18,wiki_summaries_fresh,6,count,storyboard-W16-day2,6/6 agents within 7d: SE 2026-04-18, PM 2026-04-18, SEC 2026-04-17, RE 2026-04-15, IC 2026-04-17, TW 2026-04-14
+2026-04-18,summary_corrections,2,count,curation-2026-04-18,PM spec 530 ID collision + PM blocker update
+2026-04-18,stale_observations,2,count,curation-2026-04-18,security-engineer W14 observations (18 days): protobufjs Check 8 + setup-node count
+2026-04-18,log_hygiene_violations,5,count,curation-2026-04-18,SE W16 heading + date (4th flag); PM W16 heading + W15 content + date; IC missing 04-18 entry
+2026-04-18,memory_index_fixes,1,count,curation-2026-04-18,Home.md GEMBA.md→KATA.md broken link
