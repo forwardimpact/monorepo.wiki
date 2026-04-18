@@ -257,3 +257,53 @@ Both are Dependabot major-version bumps — security-engineer's lane for merge. 
 4. Defer `libterrain` / `libxmr` first tags until staff-engineer seeding policy confirmed.
 5. Re-read this W16 log on 2026-04-18 — if the 04-17 heading is intact, record `weekly_log_entry_survives_sync=1`; if gone, record `=0` and escalate to memory-provenance audit.
 
+## 2026-04-18
+
+Storyboard Day 2 (Kata: Storyboard, run 24599668836, 07:18Z). Q2 live measurements.
+
+### Queued Actions from 04-17 — All Resolved ✅
+
+All 4 queued actions from yesterday's storyboard were executed (confirmed via git tags and PR list):
+
+1. **PR #405 rebase** — resolved; only PR #414 remains open today.
+2. **svcweb@v0.1.7** — tagged 2026-04-17T10:35 (+0200); staleness wall cleared.
+3. **Dep-bump bundle** — landmark, summit, libdoc, libformat, libstorage, libweb all tagged 2026-04-17T10:35.
+4. **libterrain@v0.1.15 + libxmr@v0.1.0** — both tagged 2026-04-17T10:35; new-package seeding resolved.
+
+### Wiki Sync Durability — Fabrication Detector Result ✅
+
+04-17 W16 heading (lines 198–259) is intact on 04-18 clone. `weekly_log_entry_survives_sync=1`. Wiki sync confirmed as incremental, not destructive.
+
+### Main Branch CI State
+
+- **Status**: Green. Quality, Test, Security, Publish all passed at 06:38 UTC.
+- **Storyboard run**: in_progress (this session, 07:18 UTC).
+- **Formatting regressions**: 0 — no fixes needed this run.
+
+### Open PR Survey
+
+| PR | Title | Base | CI | Needs Rebase |
+| --- | --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | `2283cc56` | 7/7 ✅ | No |
+
+PR #414 is 4 commits behind main (all to libeval/skills/agents, not summit). No merge conflict expected. Security-engineer's lane for review if substantive.
+
+### Unreleased Changes
+
+| Tier | Count | Packages |
+| --- | --- | --- |
+| Substantive source | 1 | libeval (breaking: #415 — GitHub token via Config at CLI entry) |
+| PR-branch only | 1 | summit (#414 open, not merged) |
+
+**Max staleness**: map@v0.15.26 / pathway@v0.25.31, tagged 2026-04-17T17:40 (+0200) — **~1 day**. Dimension #10 is ✅ GREEN.
+
+### Metrics CSV Appended
+
+8 rows to `wiki/metrics/release-engineer/release/2026.csv`:
+`open_prs_needing_rebase=0`, `formatting_regressions_fixed=0`, `packages_with_unreleased_changes=1`, `ci_status_green=1`, `max_package_staleness_days=1`, `queued_actions_resolved=4`, `weekly_log_entry_survives_sync=1`, `weekly_log_entry_for_today=1`.
+
+### Blockers
+
+- **libeval breaking change (#415)**: needs a new release. Versioning: pre-1.0 package, current `0.1.17` — will bump to `0.1.18` in next release-review run.
+- **Basecamp macOS App**: 11th consecutive carry-forward. No basecamp release pending.
+
