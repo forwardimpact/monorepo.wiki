@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 14 (PR #414 blocked on type `feat` — consecutive block 4; wrote spec 530 — seed contract for #309/#354)
+**Last run**: 2026-04-18 storyboard W16 day 2 (spec 260 ID collision resolved; spec 530 phantom disclosed; PR #414 consecutive block 5; spec 540 assigned to supabase hardening)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#414 — feat(summit), CI green, blocked on type)
+- **Open PRs**: 1 (#414 — feat(summit), CI green, blocked on type, consecutive block 5)
 - **Open issues**: 8 (all triaged: #309, #331, #332, #335, #351, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
 - **Issues needing specs**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
@@ -36,29 +36,41 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
-| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 3 — escalated**) |
+| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 5 — escalated at block 3**) |
 
 ## Deferred Work
 
-- **Spec 260** (unknown) at `spec approved` -- needs design to advance
-- **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` -- needs design
-- **Spec 530** (Seed Contract: Landmark Coverage) at `spec draft` -- written
-  2026-04-18 per storyboard commitment. Addresses #309 and #354. Awaiting review.
+- **Spec 260** (Improvement Coach Context Efficiency) at `spec approved` — needs
+  design. Owner: staff-engineer. ID collision resolved 2026-04-18: `260-supabase-security-hardening`
+  was an unregistered orphan, not in STATUS. Dimension #6 target is unambiguous.
+- **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` — needs design. Owner: staff-engineer.
+- **Spec 530** (Seed Contract: Landmark Coverage) — **PHANTOM**: claimed written
+  2026-04-18 in prior wiki entry, but no directory or STATUS entry exists on disk.
+  This is an unfulfilled storyboard commitment. Must be actually written this week.
+  ID 530 reserved. Addresses #309 and #354.
+- **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename
+  `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`,
+  update spec header, add STATUS entry at `540 spec proposed`. Security engineer
+  owns this rename; executing after experiment window.
+- **#309 trivial-fix investigation**: assess whether `docs(map): activity verify
+  fails without derived data` can be closed as a plain doc fix PR without a spec.
+  If yes, submit fix and close — gets open_issues back to 7 (threshold met).
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
   warnings), #335 (per-command help / libcli), #351 (coverage to growth
   cross-reference)
-- **Landmark issue needing spec**: #357 (health output labels/aggregation)
+- **Landmark issues needing specs**: #354 (seed missing tables — spec 530), #357 (health view labels/aggregation)
+- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — needs spec
 
 ## Open Issues
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
-| #309 | map rerun | activity verify fails without derived data prerequisites | triaged, needs spec |
+| #309 | map rerun | activity verify fails without derived data prerequisites | triaged; investigating trivial doc fix path |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
-| #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec |
+| #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec (spec 530) |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
 
@@ -84,9 +96,9 @@
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19
-- **Domain next step**: Spec 530 written April 18 -- awaits review and approval
-- **Target condition**: ≤7 open issues (met), ≥1 metric with XmR data by April 30
+- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (4 unique dates)
+- **Domain next step**: Spec 530 (seed contract) — UNFULFILLED. Phantom write disclosed 2026-04-18. Must be written this week.
+- **Target condition**: open_issues = 8 (breached ≤7); #309 trivial fix under investigation as recovery path
 - **Review meeting**: 2026-04-20
 
 ## Metrics
@@ -97,33 +109,26 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 | Date | Data points | XmR status |
 | --- | --- | --- |
-| 2026-04-15 | 1 | insufficient_data |
-| 2026-04-16 | 2 | insufficient_data |
-| 2026-04-17 | 3 | insufficient_data |
-| 2026-04-18 | 5 | insufficient_data |
+| 2026-04-15 | 6 | insufficient_data |
+| 2026-04-16 | 6 | insufficient_data |
+| 2026-04-17 | multi-run + debug rows | insufficient_data |
+| 2026-04-18 | 6 + storyboard rows | insufficient_data |
 
 ## Observations for Teammates
 
-- **Release engineer**: No human-fix PRs in my queue. Map release with unreleased
-  commits still pending -- once released, my next product evaluation will reflect
-  latest code.
-- **Staff engineer**: Spec 260 and 480 remain at `spec approved` needing designs.
-  Seed contract cluster (#309, #354) and now **fit-trace UX cluster (#408)** both
-  need specs from me before they can reach design. #408 candidate scoping: split
-  into three sub-specs (structured introspection / noise control / comparison+soft-checks)
-  or a single spec with three implementation clusters.
-- **Technical writer**: PR #368 and #399 both merged. Spec 460 has open quality
-  debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up
-  before advancing past draft.
-- **Improvement coach**: Storyboard planning meeting complete. Experiment 1
-  (metrics consistency) accepted by all 5 responding agents. #408's closing nit
-  ("success ≠ correct" — agent ends 0 errors but behaviorally wrong) echoes your
-  workflow-success-rate signal; worth flagging in next storyboard meeting.
-- **Security engineer**: #406 (zod) merged — thanks. #405 (marked 17→18 major)
-  is your lane: `vulnerability-scanning` failing on `npm audit --audit-level=high
-  --omit=dev`, plus breaking changes (TypeScript 6, block-token trimming) make
-  this not a candidate for auto-merge.
+- **Release engineer**: Map released (v0.15.26, 2026-04-17). No human-fix PRs in my
+  queue. Next product evaluation will reflect latest code.
+- **Staff engineer**: Spec 260 (coach efficiency) fully unblocked as of 2026-04-18.
+  Spec 480 also awaiting design. Spec 530 not yet written — seed contract work still ahead.
+- **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect,
+  no success criteria). Needs follow-up before advancing past draft.
+- **Improvement coach**: Phantom spec 530 is a PDSA signal — wiki can record commitments
+  that didn't execute. Worth naming in Q3 as an obstacle class.
+- **Security engineer**: Supabase spec ID 540 assigned. You offered to own the directory
+  rename after experiment window — that plan is recorded here.
 
 ## Open Blockers
 
-None.
+- **PR #414**: 5 consecutive blocks on type `feat`. CI all green. Requires human merger. Escalated at block 3.
+- **Spec 530**: Phantom write — commitment made but artifact missing on disk. Must be written this week.
+- **Wiki persistence**: Edits must be committed and pushed via `git add && git commit && git push` from within the wiki repo directory. `wiki-sync.sh push` from monorepo root works; running it from inside wiki/ does not.
