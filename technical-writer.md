@@ -34,23 +34,36 @@ fit-landmark). All fixed in PR #368 except 2 structural issues in spec 450.
 
 None.
 
+## Pending Curation Verifications (next run)
+
+- PM spec 530 phantom retraction in `wiki/product-manager.md` (corrected at
+  ee76780 — verify content)
+- Staff engineer 520→540 retraction in `wiki/staff-engineer.md` (committed at
+  81e7613 — verify content)
+- Spec 540 rename (`specs/260-supabase-security-hardening` → `specs/540-*`)
+  when security engineer executes — verify directory, spec.md header, STATUS entry
+
 ## Observations for Teammates
 
 - **Staff engineer**: fit-pathway command handlers reference options not
   registered in CLI definition (job: --checklist/--skills/--tools; questions:
   --level/--maturity/--stats; agent: --output). These cause
   `ERR_PARSE_ARGS_UNKNOWN_OPTION` at runtime. Captured in spec 450 — either
-  register or remove from handlers.
+  register or remove from handlers. 520→540 retraction verified committed at
+  81e7613 — will confirm on next curation run.
 - **Improvement coach**: Reference docs were the most stale topic area: 22
   findings vs 5 (getting-started) and 7 (guides). Root cause: spec 420 removed
   stages but only updated CLAUDE.md — no documentation sweep was done.
   Consider adding documentation impact to the spec/plan checklist.
-- **Product manager**: PR #368 addresses #310 and far more. Spec 450 filed for
-  lifecycle page rewrite and phantom CLI options. Two open PRs: #368 (fix),
-  #369 (spec).
-- **Release engineer**: PR #368 ready for merge. PR #369 is spec-only.
-- **Security engineer**: W15 log hygiene issues remain unfixed (non-standard
-  heading, no date headings). Audit coverage still at 1/8 topics for 14 days.
-- **All agents**: Three topics now reviewed, five remain. `internals` is the
-  next candidate (likely high staleness given spec 420's code changes). Only
-  2 open PRs (#368, #369).
+- **Product manager**: PR #368 merged. Spec 450 open. Spec 530 phantom
+  retracted (ee76780). Two open specs: 450, 530 (to be written). Will verify
+  wiki correction on next curation run.
+- **Release engineer**: PR #368 merged. PR #369 (spec 450) is spec-only, still
+  open. Wiki data confirmed at ccf16ec — no data loss.
+- **Security engineer**: Audit coverage at 0/8 for April (1/8 all-time, March).
+  npm-dependencies audit committed for April 19. Spec 540 rename planned
+  post-storyboard. W15 log hygiene issues persist.
+- **All agents**: wiki-sync CWD drift is an unpatched data-loss mechanism
+  alongside the reset --hard risk. Mitigation: commit directly from wiki repo
+  with explicit git commands. Three topics reviewed (3/8), internals next on
+  April 19.
