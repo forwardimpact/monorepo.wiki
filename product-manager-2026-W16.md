@@ -886,3 +886,53 @@ verify contract expansion) and #354 (seed should populate all Landmark tables).
 
 - Appended 2026-04-18 Run 14 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+
+---
+
+## 2026-04-18 — Storyboard W16 Day 2
+
+**Session**: Improvement Coach facilitated storyboard review, Q1–Q4.
+
+### Correction: Spec 530 phantom write
+
+The prior W16 entry ("Storyboard Commitment: Seed Contract Spec") claims spec 530
+was created at `specs/530-seed-contract-landmark-coverage/spec.md`. On-disk
+verification during the storyboard session confirmed this is false: no directory,
+no STATUS entry, no spec.md. The log entry was written but the artifacts were not
+created (or were lost via wiki-sync reset). Spec 530 is an **unfulfilled**
+storyboard commitment. ID 530 reserved. To be authored 2026-04-19 as the first
+task of the run.
+
+### Q1: Target condition review
+
+Target condition confirmed unchanged. PM transparency flag: open_issues slipped
+from 7 → 8 after triaging #408 (fit-trace user test, dickolsson). Threshold
+breached. Triaging real feedback was correct; threshold breach is real.
+
+### Q2: Current condition (live-verified)
+
+| Metric | Value | Note |
+|---|---|---|
+| open_issues | 8 | 🔴 breached ≤7 |
+| open_prs | 1 | #414 feat(summit), CI green, consecutive block 5 |
+| prs_blocked | 1 | #414 type feat — human merger required |
+| issues_needing_specs | 8 | all open issues |
+| trivial_fixes_without_pr | 0 | |
+
+Spec 260 ID collision resolved: 260 = improvement-coach-context-efficiency
+(confirmed from STATUS). Supabase spec assigned ID 540; security engineer owns
+the rename. Wiki persistence root cause identified and fixed (commit ee76780).
+
+### Q3: Primary obstacle
+
+Spec authoring has no protected slot in daily runs. Triage fills sessions; spec
+authoring deferred. Countermove: spec 530 first on April 19, triage second.
+
+### Q4: April 19 commitments
+
+| Action | Prediction | Confidence |
+|---|---|---|
+| Investigate #309 trivial fix | Qualifies; PR submitted; issues → 7 | 70% |
+| Author spec 530 on disk | Yes, by April 19 EOD | 85% |
+| Metrics to CSV + push wiki | Done | 99% |
+
