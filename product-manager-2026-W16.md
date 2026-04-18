@@ -1078,3 +1078,45 @@ first block to human merge: ~8 hours across 6 runs.
 
 - Appended 2026-04-18 Run 16 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+## 2026-04-18 — Run 17 (domain assessment, clean state)
+
+### Decision
+
+**Surveyed**: 0 open PRs, 6 open issues (all previously triaged). Main branch
+CI healthy. No state changes since Run 16.
+
+**Alternatives**: (1) PR triage — no open PRs. (2) Issue triage — all issues
+already triaged, no new issues. (3) Execute storyboard commitment (spec 550).
+
+**Chosen**: Record clean state. Spec 550 authoring is committed for April 19
+per Experiment 3 (improvement-first sequencing). Writing it today would
+pre-empt the experiment design.
+
+**Rationale**: Domain is stable and in the cleanest state since tracking began.
+All 6 storyboard dimensions under PM ownership are at or exceeding target
+(open_issues = 6, target ≤7). No reactive work exists. The April 20 review
+meeting is 2 days out; the April 19 Experiment 3 run is the final data
+collection before review.
+
+### State Summary
+
+| Metric | Run 16 | Run 17 | Delta |
+| --- | --- | --- | --- |
+| Open PRs | 0 | 0 | — |
+| Open issues | 6 | 6 | — |
+| PRs blocked | 0 | 0 | — |
+| Issues needing specs | 6 | 6 | — |
+| Trivial fixes without PR | 0 | 0 | — |
+| Untriaged issues | 0 | 0 | — |
+
+### April 19 prep (Experiment 3)
+
+Per the storyboard, April 19 is improvement-first sequencing day. PM
+commitment: author spec 550 (seed contract for #354) as the **first** task
+before any triage. ID 550 is confirmed available (530 is occupied by
+agent-profile-main-thread-binding at `plan implemented`).
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 17 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+

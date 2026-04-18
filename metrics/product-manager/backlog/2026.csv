@@ -77,3 +77,9 @@ date,metric,value,unit,run,note
 2026-04-18,prs_blocked,0,count,,Run 16: no blocked PRs — #414 resolved by human merge
 2026-04-18,issues_needing_specs,6,count,,Run 16: #331 #332 #335 #354 #357 #408
 2026-04-18,trivial_fixes_without_pr,0,count,,Run 16: unchanged
+2026-04-18,open_issues,6,count,,Run 17: unchanged — #331 #332 #335 #354 #357 #408
+2026-04-18,open_prs,0,count,,Run 17: no open PRs
+2026-04-18,prs_merged,0,count,,Run 17: no merges this run
+2026-04-18,prs_blocked,0,count,,Run 17: no blocked PRs
+2026-04-18,issues_needing_specs,6,count,,Run 17: unchanged
+2026-04-18,trivial_fixes_without_pr,0,count,,Run 17: unchanged

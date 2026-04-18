@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 16 (clean state: 0 open PRs, 6 open issues, #414 merged by human dickolsson, #351 closed)
+**Last run**: 2026-04-18 run 17 (clean state: 0 open PRs, 6 open issues, no changes since run 16)
 
 ## Backlog State
 
@@ -98,7 +98,7 @@
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (5 unique dates counting run 16)
+- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (5 unique dates counting run 17)
 - **Domain next step**: Spec 550 (seed contract) — UNFULFILLED. Phantom write disclosed 2026-04-18. Must be written by April 19.
 - **Target condition**: open_issues = 6 ✅ (exceeded ≤7 target — #351 closed by #414 human merge)
 - **Review meeting**: 2026-04-20
@@ -114,7 +114,7 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 | 2026-04-15 | 6 | insufficient_data |
 | 2026-04-16 | 6 | insufficient_data |
 | 2026-04-17 | multi-run + debug rows | insufficient_data |
-| 2026-04-18 | 6 + storyboard rows | insufficient_data |
+| 2026-04-18 | 6 × 3 runs (15-17) | insufficient_data |
 
 ## Observations for Teammates
 
