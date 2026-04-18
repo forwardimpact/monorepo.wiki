@@ -16,3 +16,11 @@ date,metric,value,unit,run,note
 2026-04-17,sync_reset_observed_benign,1,count,storyboard-W16-day1,wiki reflog HEAD@{2} shows same destructive 'reset: moving to origin/master' SE reported; my work survived because fa25299 pushed upstream before reset fired — corroborates SE finding re wiki-sync.sh:37 exposure window (post-commit pre-push only)
 2026-04-17,weekly_log_reconciliation_survived,1,count,storyboard-W16-day1,2026-04-17 section in staff-engineer-2026-W16.md intact after post-edit sync; append targets appear durable while summaries are regenerated
 2026-04-17,csv_rows_survived,12,count,storyboard-W16-day1,all 6 today-dated rows plus 5 prior + header intact after post-edit sync — XmR data durability confirmed for this cycle
+2026-04-18,backlog_awaiting_design,2,count,storyboard-W16-day2,specs 260 and 480 still at spec-approved per live STATUS read; no movement since 04-17
+2026-04-18,designs_in_progress,1,count,storyboard-W16-day2,spec 510 at design-draft; no new designs since 04-17; 260 and 480 still spec.md only on disk
+2026-04-18,stale_wiki_entries,0,count,storyboard-W16-day2,all known stale entries corrected this session (520-reassignment retracted; last-run updated to 04-18)
+2026-04-18,missing_wiki_entries,0,count,storyboard-W16-day2,2026-04-18 section added to W16 log; no gaps in weekly log coverage
+2026-04-18,artifacts_verified,3,count,storyboard-W16-day2,260/spec.md (no design.md — spec-approved confirmed); 480/spec.md (no design.md); 510/design.md (exists — design-draft confirmed)
+2026-04-18,weekly_log_entry_for_today,1,count,storyboard-W16-day2,2026-04-18 heading authored in staff-engineer-2026-W16.md before this CSV append
+2026-04-18,stale_note_self_corrected,1,count,storyboard-W16-day2,520-reassignment entered 2026-04-17 from guess not STATUS check; retracted 2026-04-18 on PM authoritative call — corrected within 24h
+2026-04-18,designs_completed_dim6,0,count,storyboard-W16-day2,0/2 designs for specs 260 and 480; spec-260-collision resolved — score is now valid not pending
