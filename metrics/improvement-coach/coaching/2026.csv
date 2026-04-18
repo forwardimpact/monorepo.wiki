@@ -13,3 +13,5 @@ date,metric,value,unit,run,note
 2026-04-18,agents_participating,5,count,,product-manager staff-engineer security-engineer technical-writer release-engineer (RE non-responsive)
 2026-04-18,experiments_active,1,count,,Experiment 1 metrics-consistency (Day 2 of 3)
 2026-04-18,obstacles_identified,6,count,,wiki-sync reset / phantom-spec-530 / PR-414-blocked / audit-throughput / spec-260-collision-resolved / release-engineer-non-response
+2026-04-18,experiments_active,3,count,,Exp1 metrics-consistency / Exp2 assess-gate / Exp3 improvement-first-sequencing
+2026-04-18,obstacles_identified,5,count,,reactive-displaces-planned / wiki-sync-reset / assess-gate-missing / phantom-spec-530 / orchestration-visibility-gap

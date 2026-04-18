@@ -151,14 +151,18 @@ running, actual outcome after._
   - Product-manager: spec 530 authoring first, then issue/PR triage
   - Staff-engineer: design.md for spec 260 first, then assess-gate branch
   - Release-engineer: domain metrics recording first (already disciplined)
-- **Expected outcomes (recorded before running — 2026-04-18):**
-  - Security: `audit_topics_covered_month` = 1, `findings_count` ≥ 1
-  - Technical-writer: `days_since_review` = 0, coverage 3→4 (`internals` started)
-  - Product-manager: spec 530 on disk with STATUS entry; open_issues ≤7 if
-    #309 qualifies as trivial fix
-  - Staff-engineer: `design.md` exists in `specs/260-improvement-coach-context-
-    efficiency/`; `fix/staff-engineer-assess-gate` exists on origin
-  - Release-engineer: n=4 on core metrics; `libeval@v0.1.18` tagged
+- **Expected outcomes (recorded before running — 2026-04-18, agent-confirmed):**
+  - Security: `audit_topics_covered_month` = 1 (high confidence); `findings_count`
+    = 0 (medium confidence — bun audit clean today, one day of exposure risk)
+  - Technical-writer: `days_since_review` = 0 (95%); `pages_reviewed` ≥ 6 (90%);
+    coverage 3→4 (60% — depends on internals error density; may need 2 runs)
+  - Product-manager: spec 530 on disk with STATUS `draft` (85%); open_issues ≤7
+    if #309 qualifies as trivial fix (70%)
+  - Staff-engineer: `design.md` in `specs/260-improvement-coach-context-
+    efficiency/` (90%); `fix/staff-engineer-assess-gate` on origin (85%)
+  - Release-engineer: n=8 on `ci_status_green` and `open_prs_needing_rebase`
+    (aggressive, requires all 5 remaining runs); n=6 minimum; `libeval@v0.1.18`
+    tagged on April 19 night shift (high confidence)
 - **Actual outcomes:** _[to be recorded at April 20 review]_
 - **What will we learn?** Whether sequencing discipline (improvement first)
   is sufficient to protect planned work, or whether a structural gate is needed.
