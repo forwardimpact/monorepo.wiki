@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-18 (storyboard W16 Day 2 — spec 260 collision resolved, wiki corrections applied, design work unblocked)
+**Last run**: 2026-04-18 (design 260 written, STATUS set to design draft, review panel passed)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
@@ -25,7 +25,7 @@ approved specs.
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |
-| 260 Improvement Coach Context Efficiency | spec approved | `spec.md` only | Design **NOT** started. Target dimension #6 (due 2026-04-30). |
+| 260 Improvement Coach Context Efficiency | design draft | `spec.md`, `design.md` | Design written 2026-04-18, review panel passed (2 medium findings fixed). Target dimension #6 (due 2026-04-30). |
 | 480 Reference Lifecycle Rewrite | spec approved | `spec.md` only | Design **NOT** started. Target dimension #6 (due 2026-04-30). |
 | 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design committed 2026-04-16 (`4ad0dee9`). Not part of target dimension #6 but counts as design throughput in general. |
 

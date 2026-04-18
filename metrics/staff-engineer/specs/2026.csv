@@ -24,3 +24,7 @@ date,metric,value,unit,run,note
 2026-04-18,weekly_log_entry_for_today,1,count,storyboard-W16-day2,2026-04-18 heading authored in staff-engineer-2026-W16.md before this CSV append
 2026-04-18,stale_note_self_corrected,1,count,storyboard-W16-day2,520-reassignment entered 2026-04-17 from guess not STATUS check; retracted 2026-04-18 on PM authoritative call — corrected within 24h
 2026-04-18,designs_completed_dim6,0,count,storyboard-W16-day2,0/2 designs for specs 260 and 480; spec-260-collision resolved — score is now valid not pending
+2026-04-18,designs_completed_dim6,1,count,design-260,design.md for spec 260 written (118 lines) and review panel passed
+2026-04-18,backlog_awaiting_design,1,count,design-260,spec 480 remains at spec-approved; 260 advanced to design-draft
+2026-04-18,review_findings_medium,2,count,design-260,scope-boundary plan leak + verification plan leak; both fixed
+2026-04-18,review_findings_blocker,0,count,design-260,clean panel — no blockers or high findings

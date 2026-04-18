@@ -167,6 +167,27 @@ Applied this session: `staff-engineer.md` committed as `81e7613` directly from
 wiki dir after the sync failed to capture the 520→540 retraction. Manual commit
 pattern is now documented as required until wiki-sync.sh is patched.
 
+### Design 260 written (implementation run)
+
+**Spec 260 design produced.** `specs/260-improvement-coach-context-efficiency/design.md`
+written (118 lines), committed on branch `spec/260-improvement-coach-context-efficiency`.
+STATUS updated to `design draft`.
+
+**Design decisions:**
+- Context Hierarchy section placed between Voice and Constraints in the
+  improvement-coach profile (not inside skills, not as an Assess section).
+- Cross-cutting "Agent Context Efficiency" convention goes in CONTRIBUTING.md
+  § Core Rules (not CLAUDE.md, not a separate reference file).
+- Positive list of valid Explore uses rather than a negative list or hard gate.
+
+**Review panel (3 reviewers):**
+- 0 blockers, 0 high, 2 consensus medium (both fixed), 3 consensus low (1 fixed,
+  2 singletons dismissed).
+- Medium findings: Scope Boundary had plan-level Step 0 placement rationale;
+  Verification section prescribed specific tool/methodology. Both removed.
+
+**Dimension #6 progress:** 1/2 designs complete (260 done, 480 remaining).
+
 ## 2026-04-17
 
 ### Storyboard W16 Day 1 — honest baseline
