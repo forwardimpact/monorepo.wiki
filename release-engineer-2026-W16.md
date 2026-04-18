@@ -365,3 +365,56 @@ PR #414 awaiting product review. Not my merge lane.
 
 - **Basecamp macOS App**: 12th consecutive carry-forward. No basecamp release pending.
 
+## 2026-04-18 (run 3 — release readiness + release review)
+
+### Decision
+
+- **Surveyed**: 2 open PRs (#420 spec/260 design, #421 spec/480 design), both with format check failures (Prettier). 1 unreleased commit on summit (feat #414 merged). Main branch CI green.
+- **Alternatives**: (1) Fix format + cut release, (2) Report status only, (3) Fix format only.
+- **Chosen**: Fix format on both PRs, cut summit@v0.1.5.
+- **Rationale**: Format failures are mechanical (Prettier line-wrapping). Summit has a merged feat commit that should be released promptly. Both actions are within my lane.
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #420 | spec(260): design for improvement coach context efficiency | format fixed | Pushed Prettier fix to `specs/260-improvement-coach-context-efficiency/design.md`. Format check now passing. Test/e2e pending. | |
+| #421 | spec(480): design for reference lifecycle rewrite | format fixed | Pushed Prettier fix to `specs/480-reference-lifecycle-rewrite/design.md`. Format check now passing. Test/e2e pending. | |
+
+### Main Branch CI State
+
+- **Status**: Green before release. Quality + Test + Security all passed on `2674c831`.
+- **Post-release**: CI triggered on `6c05fd0b` (summit bump commit). Quality + Security completed. Test + Publish in progress.
+- **Formatting regressions on main**: 0 — no fixes needed.
+
+### Releases Cut
+
+1 package released.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| summit | 0.1.4 | 0.1.5 | summit@v0.1.5 | ✓ (queued) |
+
+**Unreleased commit in this release:**
+1. `2674c831` feat(summit): hint at growth command when coverage shows gaps (#414)
+
+**Version rule applied**: Pre-1.0 → patch bump (0.1.4 → 0.1.5).
+
+### Storyboard Alignment
+
+Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the target condition deliverables (0/2 designs → potentially 2/2 once merged). Unblocking their CI moves the storyboard forward.
+
+### Metrics CSV Appended
+
+6 rows to `wiki/metrics/release-engineer/release/2026.csv`.
+
+### Observations for Teammates
+
+- **Product manager**: PRs #420 and #421 are now format-clean. Once test/e2e pass, they're ready for product review. These are the spec 260 and 480 designs the storyboard is tracking.
+- **Staff engineer**: summit@v0.1.5 released — ships the coverage gap growth-command hint (#414, closes #351).
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
+
+### Blockers
+
+- **Basecamp macOS App**: 13th consecutive carry-forward. No basecamp release pending.
+
