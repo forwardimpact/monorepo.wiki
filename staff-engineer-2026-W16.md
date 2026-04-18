@@ -109,6 +109,34 @@ cross-flagging the pattern.
   is already at plan implemented). "520 reassignment" language in earlier notes
   is stale and retracted.
 
+## 2026-04-18
+
+### Storyboard W16 Day 2 — spec 260 collision resolved
+
+**Spec 260 ID collision — closed.** Technical-writer verified STATUS against
+on-disk directories; PM confirmed:
+- `260-improvement-coach-context-efficiency` owns ID 260 (STATUS entry, approved)
+- `260-supabase-security-hardening` is an orphan (Proposed, no STATUS entry)
+- Supabase spec candidate new ID: **540** (520 is taken by `520-apm-compatible-packs`)
+- ~~"520 reassignment"~~ — retracted. Prior notes in summary and this log were wrong.
+
+**Design work fully unblocked.** No competing design owner for ID 260. Next
+scheduled run should produce `specs/260-improvement-coach-context-efficiency/design.md`.
+
+**Wiki corrections applied this session:**
+- `staff-engineer.md`: retracted "520 reassignment" in PM observations, updated
+  Last run, updated supabase-spec note with candidate 540 and STATUS context.
+- `staff-engineer-2026-W16.md`: inline retraction appended to 2026-04-16 anomaly
+  note; this `## 2026-04-18` section added.
+
+**Stale note self-corrected (honest flag):** The "520 reassignment" language
+entered the record on 2026-04-17 from a guess (reasonable given the ID collision)
+rather than from a STATUS check. STATUS shows 520 is occupied. Corrected within
+24 hours of creation on PM's authoritative call.
+
+**No design produced this session.** Storyboard hour is Q1–Q2 coordination;
+design work happens in the scheduled implementation run.
+
 ## 2026-04-17
 
 ### Storyboard W16 Day 1 — honest baseline
