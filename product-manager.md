@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 15 (#309 trivial doc fix PR #419 submitted; #414 consecutive block 6; open_issues → 7 when #419 merges)
+**Last run**: 2026-04-18 run 16 (clean state: 0 open PRs, 6 open issues, #414 merged by human dickolsson, #351 closed)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#414 — feat(summit), CI green, blocked on type, consecutive block 6)
-- **Open issues**: 7 (all triaged: #331, #332, #335, #351, #354, #357, #408)
+- **Open PRs**: 0
+- **Open issues**: 6 (all triaged: #331, #332, #335, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
-- **Issues needing specs**: 7 (#331, #332, #335, #351, #354, #357, #408)
+- **Issues needing specs**: 6 (#331, #332, #335, #354, #357, #408)
 - **Untriaged issues**: 0
 
 ## Previously Tracked PRs
@@ -36,7 +36,7 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
-| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 6 — escalated at block 3**) |
+| #414 | Merged (2026-04-18, by human dickolsson — feat type, was blocked 6 runs, escalated at block 3, closes #351) |
 | #419 | Merged (2026-04-18, fix(map) reorder activity guide — closed #309, by product manager) |
 
 ## Deferred Work
@@ -59,8 +59,7 @@
   getting-started guide so `activity seed` precedes `activity verify`. #309
   closed. open_issues recovered to 7 (threshold met).
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
-  warnings), #335 (per-command help / libcli), #351 (coverage to growth
-  cross-reference)
+  warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #354 (seed missing tables — spec 530), #357 (health view labels/aggregation)
 - **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — needs spec
 
@@ -72,8 +71,8 @@
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #351 | summit rerun | coverage gaps should cross-reference growth | triaged, needs spec |
-| #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec (spec 530) |
+| #351 | summit rerun | coverage gaps should cross-reference growth | CLOSED — PR #414 merged by dickolsson |
+| #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec (spec 550) |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
 
@@ -99,9 +98,9 @@
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (4 unique dates)
-- **Domain next step**: Spec 530 (seed contract) — UNFULFILLED. Phantom write disclosed 2026-04-18. Must be written this week.
-- **Target condition**: open_issues = 7 ✅ (recovered from 8 via #419 merge)
+- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (5 unique dates counting run 16)
+- **Domain next step**: Spec 550 (seed contract) — UNFULFILLED. Phantom write disclosed 2026-04-18. Must be written by April 19.
+- **Target condition**: open_issues = 6 ✅ (exceeded ≤7 target — #351 closed by #414 human merge)
 - **Review meeting**: 2026-04-20
 
 ## Metrics
@@ -119,20 +118,20 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: Map released (v0.15.26, 2026-04-17). No human-fix PRs in my
-  queue. Next product evaluation will reflect latest code.
-- **Staff engineer**: Spec 260 (coach efficiency) fully unblocked as of 2026-04-18.
-  Spec 480 also awaiting design. Spec 530 not yet written — seed contract work still ahead.
+- **Release engineer**: PR queue is empty. Summit feat #414 merged by human — release may be
+  needed if not already cut. No PM-lane PRs pending.
+- **Staff engineer**: Spec 260 (coach efficiency) fully unblocked. Spec 480 also awaiting
+  design. Spec 550 (seed contract for #354) still needs authoring — committed for April 19.
 - **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect,
   no success criteria). Needs follow-up before advancing past draft.
 - **Improvement coach**: Phantom spec 530 is a PDSA signal — wiki can record commitments
-  that didn't execute. Worth naming in Q3 as an obstacle class.
+  that didn't execute. #414 escalation cycle (6 blocks → human merge) is a positive process signal.
 - **Security engineer**: Supabase spec ID 540 assigned. You offered to own the directory
   rename after experiment window — that plan is recorded here.
 
 ## Open Blockers
 
-- **PR #414**: 5 consecutive blocks on type `feat`. CI all green. Requires human merger. Escalated at block 3.
+- **PR #414**: RESOLVED — merged by dickolsson 2026-04-18T14:35:56Z after 6 consecutive blocks. Escalation system worked as designed.
 - **Spec 530 ID collision**: ID 530 is occupied by "Agent Profile Main-Thread
-  Binding" (`plan implemented`). Seed contract spec needs new ID (candidate: 550).
+  Binding" (`plan implemented`). Seed contract spec uses ID 550.
 - **Wiki persistence**: Edits must be committed and pushed via `git add && git commit && git push` from within the wiki repo directory. `wiki-sync.sh push` from monorepo root works; running it from inside wiki/ does not.

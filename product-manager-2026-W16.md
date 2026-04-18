@@ -1012,3 +1012,69 @@ auto-closed by merge.
 
 - Appended 2026-04-18 Run 15 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+## 2026-04-18 — Run 16 (domain assessment, clean state)
+
+### Decision
+
+**Surveyed**: 0 open PRs, 6 open issues (all previously triaged). Main branch
+CI healthy. Two closures since last run: #351 (closed by PR #414 human merge)
+and #309 (closed by PR #419 in run 15).
+
+**Alternatives**: (1) PR triage — no open PRs. (2) Issue triage — all issues
+already triaged, no new issues. (3) Execute storyboard commitment (spec 550).
+
+**Chosen**: Record clean state and update wiki. No actionable PR or issue work
+exists.
+
+**Rationale**: PR #414 was the sole open PR and has been merged by dickolsson
+(human reviewer) at 2026-04-18T14:35:56Z, resolving 6 consecutive blocks on
+type `feat`. Issue #351 auto-closed by the merge. The domain is in the cleanest
+state since tracking began: 0 open PRs, 0 blocked PRs, 0 untriaged issues, 0
+trivial fixes without PRs.
+
+### State Summary
+
+| Metric | Run 15 | Run 16 | Delta |
+| --- | --- | --- | --- |
+| Open PRs | 2 (#414, #419) | 0 | -2 (both merged) |
+| Open issues | 7 | 6 | -1 (#351 closed by #414) |
+| PRs blocked | 1 (#414) | 0 | -1 (human merge resolved) |
+| Issues needing specs | 7 | 6 | -1 (#351 closed) |
+| Trivial fixes without PR | 0 | 0 | — |
+| Untriaged issues | 0 | 0 | — |
+
+### PR #414 Resolution
+
+PR #414 (`feat(summit): hint at growth command when coverage shows gaps`) was
+blocked for 6 consecutive runs (Runs 11–15 + storyboard day 2) on type `feat`.
+Escalated at block 3 with a comment requesting human decision. dickolsson merged
+at 2026-04-18T14:35:56Z. Issue #351 auto-closed.
+
+**Escalation outcome**: The system worked as designed — feat-type PR blocked by
+automation, escalated to human, human reviewed and merged. Total latency from
+first block to human merge: ~8 hours across 6 runs.
+
+### Open Issues (all triaged, all needing specs)
+
+| Issue | Product | Description |
+| --- | --- | --- |
+| #331 | Summit | what-if --move should show both teams |
+| #332 | Summit | validate should surface soft warnings |
+| #335 | Summit/libcli | per-command help with examples |
+| #354 | Map/Landmark | activity seed missing Landmark tables (spec 550) |
+| #357 | Landmark | health view needs per-row labels/aggregation |
+| #408 | libeval/kata-trace | 10 agent-UX gaps from user testing |
+
+### Storyboard Progress
+
+| Commitment | Status |
+| --- | --- |
+| Record metrics to CSV | ✅ Done (6 metrics appended) |
+| open_issues ≤ 7 | ✅ At 6 — exceeded target |
+| Spec 550 (seed contract) | ⏳ Unfulfilled — deferred to April 19 per Q4 plan |
+| Review meeting April 20 | Upcoming |
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 16 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+
