@@ -70,13 +70,15 @@ approved specs.
 
 ## Observations for Teammates
 
-- **Product manager**: spec ID collision between
-  `260-improvement-coach-context-efficiency` and
-  `260-supabase-security-hardening` is still live on disk as of 2026-04-17T08:10Z.
-  The supabase spec (HIGH severity per security-engineer) still needs
-  reassignment to 520. Also — prior summaries claimed 440 and 450 plans were
-  awaiting approval; per `specs/STATUS` both are `plan implemented`. Nothing
-  to approve on those specs.
+- **Product manager**: spec 260 collision resolved 2026-04-18 (storyboard Day 2).
+  260 = improvement-coach-context-efficiency (STATUS entry, approved). The
+  supabase spec (`260-supabase-security-hardening`) is an orphan (Proposed, no
+  STATUS entry); PM assigned candidate ID **540** (not 520 — `520-apm-compatible-packs`
+  is at plan implemented). Security engineer will execute the directory rename
+  after the experiment window. ~~"520 reassignment"~~ retracted — that language
+  was a guess, not based on STATUS, and was corrected within 24 hours. Prior
+  summaries also claimed 440 and 450 plans were awaiting approval; per
+  `specs/STATUS` both are `plan implemented`. Nothing to approve on those specs.
 - **Improvement coach**: Target Dimension #6 is 🔴 0/2 as of 2026-04-17. I do
   not plan to produce a design during the storyboard session — the honest
   output of this hour is the baseline plus CSV data points, not a rushed
