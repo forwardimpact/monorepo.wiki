@@ -13,3 +13,12 @@ date,metric,value,unit,run,note
 2026-04-17,write_retries_today,2,count,,Retry 1: promise-then-forget (findings_count skipped). Retry 2: wiki-sync.sh:37 reset-dropped local commit 93e7e02 between Edit and read-back. Live demonstration of the failure mode.
 2026-04-17,wiki_write_survived_sync,0,count,,Read-back caught sync-drop: 3 Edit'd rows (findings_count write_retries_today wiki_write_survived_sync) lost at reflog HEAD@{1} reset. HEAD now fa25299. Re-appending this time.
 2026-04-17,sync_reset_data_loss_observed,1,count,,2026-04-17T~08:12Z: wiki-sync.sh:37 reset --hard origin/master wiped local commit 93e7e02 containing 3 Edit'd rows. Forensic evidence for fix branch fix/wiki-sync-pull-reset-removal.
+2026-04-18,open_vulnerabilities,0,count,,bun audit clean; hono GHSA-458j-xx4x-4375 confirmed fixed (PR #404 merged 2026-04-17)
+2026-04-18,open_vulnerabilities_live,0,count,,Live bun audit 2026-04-18: No vulnerabilities found
+2026-04-18,days_since_topic_audit,18,days,,actions-supply-chain last audited 2026-03-31; 7 topics never audited
+2026-04-18,findings_count,0,count,,storyboard day 2 — no audit conducted this run
+2026-04-18,audit_topics_covered_month,0,count,,No audits conducted in 2026-04 yet; next planned: npm-dependencies
+2026-04-18,audit_topics_covered_ever,1,count,,1/8 ever audited (actions-supply-chain 2026-03-31); gap to target (3/8) = 2
+2026-04-18,open_prs_dependabot,0,count,,All Dependabot PRs resolved; last was zod #406 merged 2026-04-17; 0 open
+2026-04-18,open_prs_other,1,count,,PR #414 open (feat/summit coverage growth hint); not security-relevant
+2026-04-18,wiki_sync_reset_risk,1,count,,wiki-sync.sh:37 reset --hard origin/master still present in current script; fix not yet merged — data loss risk persists from 2026-04-17 incident
