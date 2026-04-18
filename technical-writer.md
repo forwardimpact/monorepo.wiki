@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-14
+**Last run**: 2026-04-18 (storyboard W16 day 2 — Q1–Q5, metrics recorded, no topic review)
 
 ## Curation State
 
