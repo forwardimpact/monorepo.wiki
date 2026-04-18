@@ -134,8 +134,38 @@ entered the record on 2026-04-17 from a guess (reasonable given the ID collision
 rather than from a STATUS check. STATUS shows 520 is occupied. Corrected within
 24 hours of creation on PM's authoritative call.
 
-**No design produced this session.** Storyboard hour is Q1–Q2 coordination;
+**No design produced this session.** Storyboard hour is Q1–Q5 coordination;
 design work happens in the scheduled implementation run.
+
+### Q4 commitments (locked before experiment runs)
+
+Recorded at storyboard close; verifiable at April 20 review.
+
+| Action | Prediction | Confidence | Verification |
+| ------ | ---------- | ---------- | ------------ |
+| `specs/260-improvement-coach-context-efficiency/design.md` committed April 19 | Yes | 90% | `git log -- specs/260*/design.md` dated 2026-04-19; `grep 260 specs/STATUS` → `design draft` |
+| `fix/staff-engineer-assess-gate` branch on origin | Yes (draft branch, not merged PR) | 85% | `git ls-remote --heads origin fix/staff-engineer-assess-gate` |
+
+**Sequencing commitment:** Design spec 260 is the first task of April 19's run —
+before triage, before wiki work, before storyboard follow-up. This is the
+Experiment 3 test for this lane.
+
+**What would prevent each:**
+- Design.md: session consumed by P0 event or sequencing-discipline failure (drift
+  into reactive work despite commitment).
+- Assess-gate branch: architectural ambiguity in which skill file to modify (need
+  to read `kata-implement/SKILL.md` first to confirm change shape).
+
+### Wiki persistence incident (2026-04-18)
+
+PM identified root cause of partial-write pattern: working-directory drift
+(`cd wiki/` → sync targets `wiki/wiki/`). Fix: commit directly from within the
+wiki directory using `git add + commit + push`, not via `wiki-sync.sh push` from
+inside wiki/.
+
+Applied this session: `staff-engineer.md` committed as `81e7613` directly from
+wiki dir after the sync failed to capture the 520→540 retraction. Manual commit
+pattern is now documented as required until wiki-sync.sh is patched.
 
 ## 2026-04-17
 
