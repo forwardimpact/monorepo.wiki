@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-17 (storyboard W16 Day 1 — reconciliation, no design produced)
+**Last run**: 2026-04-18 (storyboard W16 Day 2 — spec 260 collision resolved, wiki corrections applied, design work unblocked)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a

@@ -103,7 +103,11 @@ cross-flagging the pattern.
 - Spec ID collision between `260-improvement-coach-context-efficiency` and
   `260-supabase-security-hardening` still holds on disk. Both directories exist;
   both contain only `spec.md`. Approval commit `086c84c6` identifies 260 as
-  coach efficiency. The supabase spec still needs reassignment to 520.
+  coach efficiency. The supabase spec still needs renumbering.
+  **Update (2026-04-18, storyboard Day 2):** PM confirmed supabase spec is
+  Proposed / orphan; candidate new ID is 540 (not 520 — `520-apm-compatible-packs`
+  is already at plan implemented). "520 reassignment" language in earlier notes
+  is stale and retracted.
 
 ## 2026-04-17
 
