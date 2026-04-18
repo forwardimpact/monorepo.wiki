@@ -716,3 +716,48 @@ tests). Recommending human merge.
 
 - Appended 2026-04-18 Run 11 row to `wiki/metrics/product-manager/backlog/2026.csv`
 
+## 2026-04-18 (Run 12 — PR #414 re-classified, still blocked on type)
+
+### Decision
+
+**Surveyed**: 1 open PR (#414 feat(summit) by `app/forward-impact-ci`), 8 open
+issues (all previously triaged). Main branch CI healthy.
+
+**Alternatives**: (1) Merge PR #414 — all technical gates pass. (2) Block on
+type — `feat` requires human review per the gate rules.
+
+**Chosen**: (2) — PR type `feat` is outside auto-merge scope. Consecutive block
+count is now 2.
+
+**Rationale**: Same as Run 11. PR #414 passes trust (CI app), CI (7/7 green),
+and is mergeable (CLEAN). The sole blocking gate is the `feat` title prefix.
+The change is small (+45/−0), well-tested (2 new tests, 11/11 total), and
+closes #351. Posted skip comment noting consecutive block 2 and recommending
+human merge.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | feat | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **blocked** (type `feat` — consecutive block 2) |
+
+**Contributor trust decisions:**
+
+- `app/forward-impact-ci`: CI app — trusted by definition
+
+**PRs merged this run:** None
+
+**Consecutive blocks:** #414 — block count 2 (type `feat`, human review
+recommended)
+
+### State After Run
+
+- **Open PRs**: 1 (#414 — feat, blocked on type, consecutive block 2)
+- **Open issues**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues closed this run**: 0
+- **Untriaged issues**: 0
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 12 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+

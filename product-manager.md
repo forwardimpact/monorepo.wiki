@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 11 (PR #414 classified — blocked on type `feat`, requires human review)
+**Last run**: 2026-04-18 run 12 (PR #414 re-classified — blocked on type `feat` consecutive block 2, requires human review)
 
 ## Backlog State
 
@@ -36,7 +36,7 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
-| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351) |
+| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, consecutive block 2) |
 
 ## Deferred Work
 
