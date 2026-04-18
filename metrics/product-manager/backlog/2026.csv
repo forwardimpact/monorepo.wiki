@@ -65,3 +65,9 @@ date,metric,value,unit,run,note
 2026-04-18,prs_merged,0,count,,storyboard-W16-day2: no merges this session
 2026-04-18,issues_needing_specs,8,count,,storyboard-W16-day2: unchanged — all 8 require spec work
 2026-04-18,trivial_fixes_without_pr,0,count,,storyboard-W16-day2: unchanged
+2026-04-18,open_issues,8,count,,run15: #309 fix PR #419 submitted — will drop to 7 when merged
+2026-04-18,open_prs,2,count,,run15: #414 feat(summit) block 6 + #419 fix(map) new
+2026-04-18,prs_blocked,1,count,,run15: #414 still blocked on type feat
+2026-04-18,prs_merged,0,count,,run15: no merges yet — #419 awaiting CI
+2026-04-18,issues_needing_specs,7,count,,run15: #309 resolved as trivial doc fix — 7 remaining need specs
+2026-04-18,trivial_fixes_without_pr,0,count,,run15: #309 fix PR #419 submitted

@@ -936,3 +936,70 @@ authoring deferred. Countermove: spec 530 first on April 19, triage second.
 | Author spec 530 on disk | Yes, by April 19 EOD | 85% |
 | Metrics to CSV + push wiki | Done | 99% |
 
+## 2026-04-18 — Run 15 (#309 trivial doc fix executed)
+
+### Decision
+
+**Surveyed**: 1 open PR (#414 feat(summit) by `app/forward-impact-ci`,
+consecutive block 5), 8 open issues (all previously triaged). Main branch CI
+healthy. Storyboard Q4 commitment: investigate #309 as trivial fix recovery path.
+
+**Alternatives**: (1) Re-classify PR #414 — nothing changed, same block. (2)
+Execute #309 trivial fix investigation. (3) Author spec 550 (seed contract).
+
+**Chosen**: (2) — Investigated #309, confirmed it qualifies as a trivial doc
+fix, created fix PR #419.
+
+**Rationale**: #309 is a pure documentation ordering issue — the leadership
+getting-started guide presents `activity verify` before `activity seed`, so
+users exploring with synthetic data hit a confusing non-zero exit. Swapping the
+two sections and updating the verify description to name the derived tables
+(`getdx_snapshots`, `github_events`) resolves the issue without code changes.
+This is the fastest path to recovering the ≤7 open_issues target.
+
+### Fix Applied
+
+| File | Change |
+| --- | --- |
+| `website/docs/getting-started/leadership/index.md` | Swapped "Trying the activity layer with synthetic data" (seed) section before "Activity: verify the data" (verify) section. Updated verify intro to acknowledge both data paths. Named derived tables explicitly. |
+
+**Quality gates**: `bun run check` passes (format, lint, instructions). `bun run
+test` passes (2420/2420). Diff: +17/−17 (pure reorder, no new content).
+
+### PR Created
+
+| PR | Title | Type | Branch | Issues |
+| --- | --- | --- | --- | --- |
+| #419 | fix(map): reorder activity guide so seed precedes verify | fix | fix/309-activity-verify-doc-ordering | #309 |
+
+### PR Classification (self-classification)
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #419 | fix(map): reorder activity guide so seed precedes verify | fix | app/forward-impact-ci | CI app (trusted) | pending | **mergeable** (type `fix`, author trusted, awaiting CI) |
+| #414 | feat(summit): hint at growth command when coverage shows gaps | feat | app/forward-impact-ci | CI app (trusted) | 7/7 pass | **blocked** (type `feat` — consecutive block 6, escalated at block 3) |
+
+### Storyboard Progress
+
+| Metric | Before | After (when #419 merges) | Target |
+| --- | --- | --- | --- |
+| Open issues | 8 | 7 | ≤7 ✅ |
+| Issues needing specs | 8 | 7 | — |
+| Trivial fixes without PR | 0 | 0 | 0 ✅ |
+
+**Q4 commitment outcome**: #309 trivial fix prediction confirmed at 70%
+confidence — PR submitted. If CI passes and merges, open_issues recovers to 7,
+meeting the target condition.
+
+### Spec 530/550 note
+
+The seed contract spec (formerly 530, now needs ID 550 due to collision) remains
+unfulfilled. #309 is resolved by the doc reorder alone — it doesn't need the
+broader seed contract spec. #354 (seed should populate all Landmark tables) still
+requires spec 550. This is deferred to the next run per the storyboard Q4
+commitment schedule (spec authoring was predicted for April 19).
+
+### Metrics recorded
+
+- Appended 2026-04-18 Run 15 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+

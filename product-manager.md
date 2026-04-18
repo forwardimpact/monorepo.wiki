@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 storyboard W16 day 2 (spec 260 ID collision resolved; spec 530 phantom disclosed; PR #414 consecutive block 5; spec 540 assigned to supabase hardening)
+**Last run**: 2026-04-18 run 15 (#309 trivial doc fix PR #419 submitted; #414 consecutive block 6; open_issues → 7 when #419 merges)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#414 — feat(summit), CI green, blocked on type, consecutive block 5)
-- **Open issues**: 8 (all triaged: #309, #331, #332, #335, #351, #354, #357, #408)
+- **Open PRs**: 2 (#414 — feat(summit), CI green, blocked on type, consecutive block 6; #419 — fix(map) #309, awaiting CI)
+- **Open issues**: 8 → 7 when #419 merges (all triaged: #309, #331, #332, #335, #351, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
-- **Issues needing specs**: 8 (#309, #331, #332, #335, #351, #354, #357, #408)
+- **Issues needing specs**: 7 (#331, #332, #335, #351, #354, #357, #408)
 - **Untriaged issues**: 0
 
 ## Previously Tracked PRs
@@ -36,7 +36,8 @@
 | #389 | Closed (superseded -- design(490) already on main) |
 | #399 | Merged (2026-04-16, fix: trivial doc fixes for #206, #350, #358) |
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
-| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 5 — escalated at block 3**) |
+| #414 | Blocked (2026-04-18, feat type requires human review — CI green, closes #351, **consecutive block 6 — escalated at block 3**) |
+| #419 | Open (2026-04-18, fix(map) reorder activity guide — closes #309, awaiting CI) |
 
 ## Deferred Work
 
@@ -54,9 +55,9 @@
   `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`,
   update spec header, add STATUS entry at `540 spec proposed`. Security engineer
   owns this rename; executing after experiment window.
-- **#309 trivial-fix investigation**: assess whether `docs(map): activity verify
-  fails without derived data` can be closed as a plain doc fix PR without a spec.
-  If yes, submit fix and close — gets open_issues back to 7 (threshold met).
+- **#309 trivial-fix**: DONE. Fix PR #419 submitted — reorders getting-started
+  guide so `activity seed` precedes `activity verify`. When merged, closes #309
+  and recovers open_issues to 7 (threshold met).
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate
   warnings), #335 (per-command help / libcli), #351 (coverage to growth
   cross-reference)
@@ -67,7 +68,7 @@
 
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
-| #309 | map rerun | activity verify fails without derived data prerequisites | triaged; investigating trivial doc fix path |
+| #309 | map rerun | activity verify fails without derived data prerequisites | fix PR #419 submitted — trivial doc reorder |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
@@ -100,7 +101,7 @@
 
 - **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ on track (4 unique dates)
 - **Domain next step**: Spec 530 (seed contract) — UNFULFILLED. Phantom write disclosed 2026-04-18. Must be written this week.
-- **Target condition**: open_issues = 8 (breached ≤7); #309 trivial fix under investigation as recovery path
+- **Target condition**: open_issues = 8 (breached ≤7); #309 fix PR #419 submitted — recovers to 7 when merged
 - **Review meeting**: 2026-04-20
 
 ## Metrics
