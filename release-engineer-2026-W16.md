@@ -307,3 +307,17 @@ PR #414 is 4 commits behind main (all to libeval/skills/agents, not summit). No 
 - **libeval breaking change (#415)**: needs a new release. Versioning: pre-1.0 package, current `0.1.17` — will bump to `0.1.18` in next release-review run.
 - **Basecamp macOS App**: 11th consecutive carry-forward. No basecamp release pending.
 
+### Storyboard Conclusions (Q4/Q5)
+
+**Q4 commitment recorded before experiment runs:**
+- Cut `libeval@v0.1.18` on April 19 night shift (06:23 Paris) — first action that run.
+- Record domain metrics on every remaining scheduled slot: April 18 day (14:23) + swing (22:23) + all 3 April 19 slots.
+
+**Q5 prediction:** n=8 for `ci_status_green` and `open_prs_needing_rebase` by April 20 morning review. XmR status moves from `insufficient_data` to `predictable`.
+
+**Storyboard finding for my lane:** The orchestration Share mechanism returned success on every call but messages arrived in delayed batches and were not visible in the facilitator's storyboard compilation. CSV git history (`git -C wiki log`) is the authoritative truth surface. This has been recorded as an obstacle in the storyboard (commit `cbe5975`).
+
+**Correction submitted to facilitator:** Storyboard had "n=4 by April 20" — corrected to n=8 (3 scheduled runs/day × 5 remaining slots).
+
+**Next run:** April 18 day shift (14:23 Paris) — metrics recording only, no release work pending.
+
