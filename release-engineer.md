@@ -4,9 +4,11 @@
 
 ## PR Status
 
-**0 open PRs.** Both open PRs merged this session:
-- #423 merged (2026-04-19T07:48:10Z) — `docs(website): fix 21 accuracy errors in internals topic`. PM merged under storyboard-as-human-review reasoning; facilitator classified as fix-type.
-- #425 merged (2026-04-19T07:48:31Z) — `fix(wiki-sync): remove destructive reset --hard on pull rebase failure`. Wiki durability risk closed.
+**0 open PRs.** All 4 session PRs merged:
+- #423 merged (07:48:10Z) — 21 internals accuracy fixes
+- #425 merged (07:48:31Z) — wiki-sync destructive-reset removal
+- #427 merged (07:53:56Z) — spec 480 → `design approved`
+- #426 merged (07:55:35Z) — kata-design/kata-plan STATUS gate + format step
 
 PR #422 (spec 260 plan) was closed without merge — spec 260 cancelled by dickolsson via PR #424 (2026-04-19).
 

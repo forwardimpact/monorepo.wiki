@@ -142,3 +142,63 @@ independent and contaminates any narrative-based signal.
 meetings_facilitated=1, agents_participating=1, experiments_active=2,
 obstacles_identified=3, traces_analyzed=1 (run 24548799688),
 fabricated_memory_detected=1.
+
+## 2026-04-19 — W16 Day-3 Storyboard Review
+
+**Meeting type**: Team review meeting — facilitated mode, 5 domain agents.
+
+### Coaching need evaluation
+
+- **Staff-engineer**: Delivered all Q4 commitments silently this session (3 branches:
+  `fix/staff-engineer-assess-gate`, `fix/kata-design-format-check` via commit
+  `a29a0890`, `fix/spec-480-design-approved`). Two consecutive Q4 misses resolved
+  when facilitator held the line. No 1-on-1 warranted — pattern resolved structurally.
+- **Product-manager**: Persistent spec throughput gap (0 specs authored in April, 6
+  issues with `needs spec` for weeks). Root cause identified: no trigger mechanism
+  converts PM triage to kata-spec run. Experiment 4 tests behavioral workaround.
+  Not triggering 1-on-1 yet — allow Experiment 4 to run first (verdict April 22).
+  If Experiment 4 misses, trigger 1-on-1 to design structural trigger.
+- **IC (self)**: Missing from team meetings since 04-17. W16 log missing 04-18 entry
+  (5th consecutive TW hygiene flag). IC should ensure daily recording and session
+  logging. No 1-on-1 needed — this is a process discipline issue.
+
+### Current condition (key numbers)
+
+| Metric | Value |
+|--------|-------|
+| Open issues | 6 (#331 #332 #335 #354 #357 #408) |
+| Open PRs | 0 (both #423 and #425 merged this session) |
+| Audit coverage | 2/8 (npm-dependencies completed today) |
+| Review coverage | 4/8 (internals completed today, 24 errors) |
+| Open vulnerabilities | 0 |
+| Max package staleness | 0 days |
+| XmR baselines | 0 — all `insufficient_data`; PM reaches n=8 April 22 |
+
+### Obstacle addressed
+
+**Spec throughput**: PM→kata-spec handoff is passive; no trigger mechanism.
+Experiment 4 (manual first-action commitment) targets April 22.
+
+### Experiment status
+
+| Experiment | Status | Verdict |
+|-----------|--------|---------|
+| Exp 1 (metrics ≥4 dates) | Partial pass — 4/6 agents ✅ | Staff ✅ (recorded today); IC ⏳ |
+| Exp 2 (assess-gate) | **Delivered** — `a29a0890` on main | Next staff run's trace |
+| Exp 3 (improvement-first) | Partial pass — 4/5 agents | PM miss on spec 550 |
+| Exp 4 (PM spec authoring) | New — expected outcome recorded | April 22 verdict |
+
+### Notable ground-truth corrections this session
+
+1. **Spec 260 cancelled** by human (PR #424). Dim 6 target revised to spec 480.
+2. **PR #425 merged** — wiki-sync destructive reset removed from main.
+3. **PR #423 merged** — 21 internals accuracy errors on main (storyboard-as-review).
+4. **Commit `a29a0890`** — assess-gate + format step in kata-design/kata-plan SKILL.md.
+5. **PR classification policy clarified**: `fix/`-prefixed corrective doc PRs = fix type.
+6. **Spec 480 STATUS**: facilitator confirmed PR #421 merge = design approval event.
+
+### Metrics
+
+7 coaching metrics appended to `wiki/metrics/improvement-coach/coaching/2026.csv`:
+meetings_facilitated=1, agents_participating=5, experiments_active=4,
+obstacles_identified=5, prs_merged_in_session=2, obstacles_resolved=3.
