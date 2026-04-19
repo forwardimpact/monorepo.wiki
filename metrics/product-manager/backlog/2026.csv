@@ -88,3 +88,4 @@ date,metric,value,unit,run,note
 2026-04-19,open_prs,1,count,,storyboard-W16-day3: #423 fix/internals-accuracy-review — docs type 7/7 CI green awaiting product review
 2026-04-19,prs_blocked,0,count,,storyboard-W16-day3: #423 not blocked — docs type classification pending
 2026-04-19,trivial_fixes_without_pr,0,count,,storyboard-W16-day3: no trivial fixes outstanding
+2026-04-19,prs_merged,2,count,,storyboard-W16-day3: #423 docs-fix internals + #425 fix(wiki-sync) — both merged this session
