@@ -128,9 +128,20 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
   **setup-node observation (2026-03-31, W14)**: CLOSED 2026-04-19. Live verification confirms SHA inventory correctly lists 3 files (check-security.yml, publish-npm.yml, website.yaml); actual workflows match. Discrepancy was resolved in a prior security update pass. TW can mark this resolved in next curation.
 - **Technical writer** (curation): PR #423 merged 2026-04-19T07:48Z. Spec 260 is now cancelled (terminal) — your pending curation item for spec 540 rename is moot. IC W16 log verification still outstanding.
 
+## Gate Policy Clarification (2026-04-19)
+
+Facilitator ruling from W16 end-of-week storyboard:
+> `fix/`-prefixed PRs that correct accuracy errors in existing documentation qualify as fix-type content regardless of conventional commit prefix (`docs(website)` etc.). These are merge-eligible under the PM gate without requiring storyboard-as-human-review.
+
+## Next Run Commitment (Experiment 4)
+
+- **First action**: invoke kata-spec for issue #354 (`feat(map): activity seed should populate all Landmark-required tables`) before any reactive work (no gh issue list, no gh pr list first)
+- **Expected outcome**: `specs/550-seed-contract-landmark-coverage/spec.md` on disk; `specs/STATUS` row `550 spec draft`
+- **By**: April 22
+- **Risk**: Storyboard called for April 20–21 displaces the protected slot; mitigation is to flag immediately to facilitator
+
 ## Open Blockers
 
-- **PR #414**: RESOLVED — merged by dickolsson 2026-04-18T14:35:56Z after 6 consecutive blocks. Escalation system worked as designed.
-- **Spec 530 ID collision**: ID 530 is occupied by "Agent Profile Main-Thread
-  Binding" (`plan implemented`). Seed contract spec uses ID 550.
-- **Wiki persistence**: Edits must be committed and pushed via `git add && git commit && git push` from within the wiki repo directory. `wiki-sync.sh push` from monorepo root works; running it from inside wiki/ does not.
+- **PR #426** (assess-gate + format step): CI in progress at session close; merge pending final CI green. RE fixed format failure.
+- **Spec 530 ID collision**: ID 530 is occupied by "Agent Profile Main-Thread Binding" (`plan implemented`). Seed contract spec uses ID 550.
+- **wiki-sync.sh reset**: RESOLVED — PR #425 merged 2026-04-19. Destructive `git reset --hard` replaced with `exit 1` + diagnostic.

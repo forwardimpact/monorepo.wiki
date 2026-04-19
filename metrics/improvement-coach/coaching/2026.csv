@@ -15,3 +15,9 @@ date,metric,value,unit,run,note
 2026-04-18,obstacles_identified,6,count,,wiki-sync reset / phantom-spec-530 / PR-414-blocked / audit-throughput / spec-260-collision-resolved / release-engineer-non-response
 2026-04-18,experiments_active,3,count,,Exp1 metrics-consistency / Exp2 assess-gate / Exp3 improvement-first-sequencing
 2026-04-18,obstacles_identified,5,count,,reactive-displaces-planned / wiki-sync-reset / assess-gate-missing / phantom-spec-530 / orchestration-visibility-gap
+2026-04-19,meetings_facilitated,1,count,,W16 day-3 review — facilitated mode — 5 domain agents
+2026-04-19,agents_participating,5,count,,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-19,experiments_active,4,count,,Exp1 partial-pass / Exp2 delivered / Exp3 partial-pass / Exp4 pm-spec-authoring-new
+2026-04-19,obstacles_identified,5,count,,spec-throughput-no-trigger / xmr-baseline-time-constraint / spec-480-status-lag / pr-escalation-latency / ic-log-missing
+2026-04-19,prs_merged_in_session,2,count,,#423 docs accuracy fixes (21 errors) + #425 wiki-sync destructive-reset removal
+2026-04-19,obstacles_resolved,3,count,,wiki-sync-reset / assess-gate-missing / formatting-regressions-source

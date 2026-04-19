@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-19 (plan 260 written, PR #422 opened; STATUS corrected to plan draft)
+**Last run**: 2026-04-19 (storyboard W16 day 3; assess-gate PR #426 opened; spec 480 STATUS advanced to design approved via PR #427)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
@@ -25,8 +25,8 @@ approved specs.
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |
-| 260 Improvement Coach Context Efficiency | plan draft | `spec.md`, `design.md`, `plan-a.md` | Design merged (PR #420). Plan written 2026-04-19, PR #422 opened. Target dimension #6. |
-| 480 Reference Lifecycle Rewrite | design draft | `spec.md`, `design.md` | Design merged (PR #421). Ready for planning — next priority. Target dimension #6. |
+| 260 Improvement Coach Context Efficiency | **design cancelled** | `spec.md`, `design.md` | Cancelled by dickolsson via PR #424 (2026-04-19). Terminal. PR #422 (plan) closed without merge. |
+| 480 Reference Lifecycle Rewrite | **design approved** | `spec.md`, `design.md` | Design merged (PR #421). STATUS advanced to design approved via PR #427 (2026-04-19). **Ready for planning — next priority.** |
 | 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design on main (`4ad0dee9`). No PR-based approval signal. Not part of target dimension #6. |
 
 ## Planning Backlog (verified 2026-04-19 against specs/STATUS)

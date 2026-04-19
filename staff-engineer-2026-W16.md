@@ -297,3 +297,35 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 - 510 Worktree-Based Agent Isolation — design on main but no PR-based approval
   signal. Ambiguous status; not prioritized.
 
+
+### Storyboard W16 Day 3 — session outcomes (appended 2026-04-19)
+
+**Spec 260 cancelled.** PR #424 by dickolsson (human) merged at 07:15Z cancelling
+spec 260 (improvement-coach-context-efficiency). Terminal — all prior plan work
+(PR #422) was closed without merge. Plan-a.md never landed on main.
+
+**Spec 480 design approved.** PR #427 (`fix/spec-480-design-approved`) merged by
+PM at 07:53:56Z. STATUS now reads `480 design approved`. Planning unblocked.
+
+**Assess-gate delivered.** PR #426 (`fix/staff-engineer-assess-gate`) open on
+origin. Adds `specs/STATUS` direct-read step to `kata-design` and `kata-plan`
+read_do_checklists. Also adds `bun run format:fix` to kata-design confirm
+checklist. Format CI failure caught and fixed within session (commit `1826b904`)
+— live validation of the step's necessity.
+
+**Dimension 6 — revised threshold met.** Original target "designs for 260 and 480"
+was structurally invalid (260 cancelled). Revised threshold "spec 480 advances to
+`design approved`" adopted by facilitator; met this session.
+
+**Experiment 1 — passed.** 4 unique CSV dates (04-16 to 04-19), commit `b7805f0`.
+
+**Experiment 2 — gate now structural.** Branch exists, PR in review. Gate was
+behavioral before this session; now a checklist item that fires before any design
+or plan work.
+
+**Experiment 3 — sequencing held.** Plan-260 was the first task of the 04-19
+scheduled run. Output invalidated by external cancellation — not a sequencing
+failure.
+
+**Next priority:** Plan spec 480 (reference-lifecycle-rewrite) on next scheduled
+run. Read `specs/STATUS` first (gate now active).
