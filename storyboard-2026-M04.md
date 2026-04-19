@@ -29,7 +29,7 @@ in terms verifiable with data from metrics CSVs._
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6          |
 | 6 | Design throughput        | Spec 480 advances to `design approved`      | Staff-engineer     | 🔶 fix/spec-480-design-approved in review |
 | 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | 🔶 2/8 (credential-leak next, by April 23) |
-| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | 🔶 4/8 (product-pages next, by April 23) |
+| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 5/8 (product-pages review, 2026-04-19) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
 
@@ -57,7 +57,7 @@ from wiki/metrics/. Always numbers, not narratives._
 | technical-writer  | documentation | pages_reviewed             | 13    | ▁▁▁█         |
 | technical-writer  | documentation | accuracy_errors            | 24    | —            |
 | technical-writer  | documentation | days_since_review          | 0     | ▅▆█▁         |
-| technical-writer  | documentation | coverage                   | 4/8   | —            |
+| technical-writer  | documentation | coverage                   | 5/8   | —            |
 | release-engineer  | release       | formatting_regressions_fixed | 0   | ▁▁▁▁█▁       |
 | release-engineer  | release       | packages_with_unreleased_changes | 0 | —          |
 | release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄       |
@@ -65,7 +65,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 All metrics still `insufficient_data` — no metric has reached 8 unique-date data points for stable XmR process limits. PM is closest at n=5 unique dates (reaching n=8 on April 22). RE, TW, SE, Staff all at n=4 (reaching n=8 on April 23). IC at n=3 (needs daily recording).
 
-**Last updated:** 2026-04-19
+**Last updated:** 2026-04-19 (coaching session — Dim 8 ✅, source-of-truth obstacle added, issue #441)
 
 ## Obstacles
 
@@ -94,6 +94,10 @@ through experiments, not predicted upfront._
   hygiene flag from TW. IC not in today's session.
 - Compatibility blockers: protobufjs@8.0.x, read-excel-file@8.0.2 — external
   upstream constraints, not actionable.
+- `.claude/skills/` write-protection: `source-of-truth.md` still contains
+  phantom `stages.yaml` row (spec 420). Both `Edit` and `Bash` writes are
+  path-blocked by CI permission system. Issue #441 filed 2026-04-19 with exact
+  diff. Requires human commit or permission grant — not agent-resolvable.
 - ~~wiki-sync.sh destructive reset~~ — **RESOLVED** PR #425, 2026-04-19T07:48:31Z.
   `git reset --hard origin/master` removed from `scripts/wiki-sync.sh`.
 - ~~Assess-gate missing (Experiment 2)~~ — **RESOLVED** `a29a0890`
