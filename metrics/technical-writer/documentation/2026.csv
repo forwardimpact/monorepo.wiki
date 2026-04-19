@@ -20,3 +20,6 @@ date,metric,value,unit,run,note
 2026-04-19,days_since_review,0,days,internals-review,this run reviewed internals topic
 2026-04-19,coverage,4,count,internals-review,4/8 topics now reviewed (getting-started guides reference internals)
 2026-04-19,wiki_summaries_fresh,6,count,storyboard-W16-day3,6/6 agents within 7d: RE 04-19 SEC 04-19 Staff 04-19 TW 04-19 PM 04-18 IC 04-17
+2026-04-19,pages_reviewed,6,count,product-pages-review,all 6 product overview pages (map pathway guide basecamp landmark summit)
+2026-04-19,accuracy_errors,7,count,product-pages-review,7 errors across 4 pages — 5 critical (stages + level IDs + wake target) 2 moderate
+2026-04-19,coverage,5,count,product-pages-review,5/8 topics now reviewed (getting-started guides reference internals product-pages)

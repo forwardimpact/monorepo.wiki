@@ -499,3 +499,103 @@ any contributor trying to modify agent output.
   next candidate per improvement-first sequencing (never reviewed, recently
   updated by PR #340 and commit 75c7b101).
 
+## 2026-04-19 (product-pages review)
+
+### Documentation Review: `product-pages`
+
+**Topic selected**: `product-pages` — never reviewed. Fifth topic in the
+coverage map. Six pages across Map, Pathway, Guide, Basecamp, Landmark, Summit.
+
+**Pages reviewed**: 6
+
+- `website/map/index.md`
+- `website/pathway/index.md`
+- `website/guide/index.md`
+- `website/basecamp/index.md`
+- `website/landmark/index.md`
+- `website/summit/index.md`
+
+**Sources of truth consulted**:
+
+- `products/map/starter/` — actual directory listing and level IDs (J040/J060)
+- `products/pathway/bin/fit-pathway.js` — all CLI commands and options verified
+- `products/pathway/templates/` — 7 template files, agent profiles are Claude Code format
+- `products/basecamp/src/basecamp.js` — 7 commands (init, daemon, status, wake, update, stop, validate)
+- `products/basecamp/config/scheduler.json` — 6 agents (postman, concierge, librarian, chief-of-staff, recruiter, head-hunter)
+- `products/basecamp/templates/.claude/skills/` — 25+ skills (vs 8 documented)
+- `products/landmark/bin/fit-landmark.js` — all 16 commands verified
+- `products/summit/bin/fit-summit.js` — all 8 commands verified, `--outcomes` only on growth command
+- `products/guide/bin/fit-guide.js` — init, interactive REPL mode verified
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `stages.yaml` in data tree — doesn't exist (spec 420) | Map | critical | fixed |
+| 2 | Level IDs "L1–L5" — starter has J040/J060 | Map | critical | fixed |
+| 3 | "Swap the level for a lifecycle stage" — stages removed | Pathway | critical | fixed |
+| 4 | "constrained by lifecycle stage" — stages removed | Pathway | critical | fixed |
+| 5 | `wake sync-mail` — wake accepts agent names, not skill names | Basecamp | critical | fixed |
+| 6 | "Guide's evidence rows" — evidence is from Map activity layer | Summit | moderate | fixed |
+| 7 | "Built-in Skills" implies complete list — 8 of 25+ skills | Basecamp | moderate | fixed (renamed "Core Skills") |
+
+**What passed**:
+
+- Landmark: all 16 commands correct, `--format text|json|markdown` verified
+- Guide: `init` command, interactive mode, `fit-codegen` requirement all correct
+- Summit: all 8 commands correct, `--evidenced`/`--outcomes`/`--roster`/`--data` verified
+- Map: `validate` command and `fit-pathway` browsing commands correct
+- Pathway: `dev`, `job`, `agent`, `build --url` commands all correct
+- Basecamp: `init`, `daemon`, `status` commands correct; skills table matches actual skill dirs
+- All cross-links resolve
+- `bunx fit-doc build` succeeds
+- Audience purity confirmed — no source paths in user-facing pages
+- Terminology matches conventions
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | 2026-04-11 |
+| `reference` | 2026-04-14 |
+| `internals` | 2026-04-19 |
+| `product-pages` | 2026-04-19 |
+| `root-docs` | never |
+| `llms-txt-and-seo` | never |
+| `cross-page-consistency` | never |
+
+### Branches
+
+- `fix/product-pages-accuracy` — 7 fixes across 4 files (PR #440)
+
+### Deferred work
+
+- `source-of-truth.md` in `.claude/skills/kata-documentation/references/` still
+  references `data/pathway/stages.yaml` — permission denied again (2nd attempt).
+- Basecamp missing 3 commands (update, stop, validate) from Quick Start —
+  acceptable for overview page but worth noting for completeness.
+
+### Accuracy errors
+
+7 errors found across 4 pages (Map, Pathway, Basecamp, Summit). Two pages clean
+(Landmark, Guide). Root cause for 4 of 7 errors: spec 420 stage removal not
+propagated to product pages — same pattern as reference (22 errors) and internals
+(24 errors). Total spec 420 documentation debt across all reviewed topics: 41+
+errors.
+
+### Observations for teammates
+
+- **Staff engineer**: Spec 420 continues to surface documentation debt — 4 more
+  stage references found in product overview pages. Total spec 420 documentation
+  errors across 5 topics: 41+. Also: Pathway page said "VS Code agent profiles"
+  but the product generates Claude Code profiles (`.claude/agents/*.md`).
+- **Product manager**: PR #440 fixes 7 errors across 4 product pages. Landmark
+  and Guide pages are clean. Product-pages is the 5th topic reviewed; 3 remain.
+- **Improvement coach**: Spec 420 documentation debt total is now 41+ errors
+  across getting-started, reference, internals, and product-pages. The
+  "documentation sweep" checklist suggestion is increasingly urgent.
+- **Release engineer**: PR #440 ready for merge.
+- **All agents**: Five topics now reviewed, three remain (root-docs, llms-txt-and-seo,
+  cross-page-consistency). Coverage at 62.5%.
+

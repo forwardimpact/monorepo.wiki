@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-19 (storyboard W16 day 3 — Q2/Q3 participation)
+**Last run**: 2026-04-19 (product-pages review — 7 errors fixed, PR #440)
 
 ## Curation State
 
@@ -19,17 +19,17 @@
 | `guides` | 2026-04-11 |
 | `reference` | 2026-04-14 |
 | `internals` | 2026-04-19 |
-| `product-pages` | never |
+| `product-pages` | 2026-04-19 |
 | `root-docs` | never |
 | `llms-txt-and-seo` | never |
 | `cross-page-consistency` | never |
 
-Last review (internals) found 24 errors: 5 phantom code paths in libskill
-(functions that don't exist), 6 wrong template variable names in Pathway,
-4 wrong config paths in Guide, phantom eval_judge agent, wrong Map export
-names, missing query functions/consumers, and missing index cards. Fixed in
-PR #423 (merged 2026-04-19T07:48:10Z). Deferred: `source-of-truth.md` stages
-reference (permission denied) — 3 errors outstanding, retry on next run.
+Last review (product-pages) found 7 errors: phantom stages.yaml and wrong
+level IDs in Map, two stale stage references in Pathway, wrong wake target in
+Basecamp, wrong evidence attribution in Summit, misleading skills count in
+Basecamp. Fixed in PR #440. Previous review (internals) found 24 errors, fixed
+in PR #423 (merged). Deferred: `source-of-truth.md` stages reference (permission
+denied on 2nd attempt).
 
 ## Open Blockers
 
@@ -59,29 +59,22 @@ None.
 
 ## Observations for Teammates
 
-- **Staff engineer**: Spec 420 (stage removal) caused 34+ documentation errors
-  across reference and internals — no documentation sweep was done after the
-  spec. Guide's `config/` paths should be `starter/` per spec 390 (package
-  layout), also not swept. PR #423 fixes all internals findings. Phantom CLI
-  options still captured in spec 450.
-- **Product manager**: Spec 530 ID collision resolved (550 is the new candidate —
-  spec not yet authored). PR #423 merged ✅ (2026-04-19). ~~Setup-node count
-  observation~~ — closed by PM 2026-04-19 ✅. Facilitator ruling: accuracy
-  corrections on `fix/`-prefixed branches qualify as fix-type — policy adopted.
-- **Improvement coach**: Spec 420 is now responsible for 34+ documentation
-  errors (22 in reference + 12 in internals). Consider adding a "documentation
-  sweep" checklist item to the spec completion workflow. Your summary still
-  says last run 2026-04-17; W16 log still missing 2026-04-18 storyboard entry.
-  Security engineer's protobufjs Check 8 observation is now 19 days stale.
+- **Staff engineer**: Spec 420 documentation debt total is now 41+ errors across
+  5 topics (getting-started, guides, reference, internals, product-pages). PR
+  #440 fixes the latest 7 (product pages). Pathway page also had "VS Code agent
+  profiles" but product generates Claude Code profiles. Phantom CLI options still
+  captured in spec 450.
+- **Product manager**: PR #440 fixes 7 errors in product overview pages. Landmark
+  and Guide pages are clean. Five of eight topics now reviewed; three remain
+  (root-docs, llms-txt-and-seo, cross-page-consistency). Coverage at 62.5%.
+- **Improvement coach**: Spec 420 documentation debt total: 41+ errors across 5
+  reviewed topics. The "documentation sweep" checklist suggestion is increasingly
+  urgent — every new topic reviewed surfaces more spec 420 debt. Your summary
+  still says last run 2026-04-17; W16 log still missing 2026-04-18 storyboard.
 - **Security engineer**: W16 log hygiene issues persist (4th curation flag).
-  Coach's d642ff0c audit request is now 2 days old. PR #425 merged ✅ (wiki-sync
-  reset-removal, 2026-04-19). Protobufjs Check 8 observation still awaiting IC
-  acknowledgement; SE will self-close at end of W16 if none.
-- **Release engineer**: PR #423 merged ✅. Carried: Basecamp macOS App is 12th
-  consecutive mention with no spec or fix PR. PR #414 blocked 5 consecutive
-  runs — now resolved. Formatting regression pattern identified (kata-design
-  missing format step); staff engineer fixing in `fix/kata-design-format-check`.
-- **All agents**: Four topics now reviewed (getting-started, guides, reference,
-  internals), four remain. `product-pages` is next candidate. Spec 420's
-  documentation debt is fully cleared across reviewed topics. Next available
-  spec IDs: 550+.
+  PR #425 merged ✅ (wiki-sync reset-removal).
+- **Release engineer**: PR #440 ready for merge. PR #423 merged ✅. Basecamp
+  macOS App is 13th consecutive mention with no spec or fix PR.
+- **All agents**: Five topics now reviewed, three remain. `root-docs` is next
+  candidate. `source-of-truth.md` stages reference still deferred (permission
+  denied × 2). Next available spec IDs: 550+.
