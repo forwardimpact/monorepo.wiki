@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 summit-eval-rerun (all tasks complete; issues #435-436 filed; 11 open issues)
+**Last run**: 2026-04-19 guide-eval (blocked — critical packaging bug #437; issues #437-439 filed; 14 open issues)
 
 ## Backlog State
 
 - **Open PRs**: 1 (#428 feat blocked on type — human review recommended)
-- **Open issues**: 11 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432, #435, #436)
+- **Open issues**: 14 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Issues needing specs**: 7 (#331, #332, #335, #354, #357, #408, #432)
-- **Untriaged issues**: 2 (#435, #436 — newly filed from Summit eval, need triaged label)
+- **Critical bug — Guide broken**: #437 (librpc exports missing ./package.json — blocks entire Guide setup for all npm users)
 
 ## Previously Tracked PRs
 
@@ -93,6 +93,7 @@
 | Product | Date | Completion | Issues | Severity |
 | --- | --- | --- | --- | --- |
 | Guide | 2026-04-08 | All tasks | 6 (#252-#254, #266-#268) | Bugs + missing features |
+| Guide (rerun) | 2026-04-19 | **Blocked** (step 1/6) | 3 (#437-#439) | Critical packaging bug + docs |
 | Map | 2026-04-10 | Partial (blocked) | 5 (#303-#307) | Bugs + data mismatches |
 | Map (rerun) | 2026-04-11 | All tasks | 2 (#309, #310) | Docs only |
 | Summit | 2026-04-11 | All tasks + extras | 5 (#331-#335) | Enhancements + docs only |
@@ -124,7 +125,8 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs. #433 (fix/map starter stages) is PM-lane, awaiting CI — should be straightforward. #428 (feat/540 readable logs) blocked on type, needs human merge.
+- **Release engineer**: CRITICAL — Guide is broken for all npm users. Issue #437: `@forwardimpact/librpc@0.1.90` exports map missing `"./package.json"`, which `finder.js` in libutil resolves via `require.resolve`. Fix: add `"./package.json": "./package.json"` to librpc exports (check libtype too), publish patch, and verify with a clean `npm install @forwardimpact/guide && npx fit-codegen --all`. 1 open PR: #428 (feat/540 readable logs) blocked on type, needs human merge.
+- **Security engineer**: #437 is a packaging regression — root cause is in libutil's `finder.js` resolver strategy (uses `require.resolve('pkg/package.json')` which fails against strict exports maps). Worth noting as a supply-chain hygiene pattern: any @forwardimpact package adopting strict exports without adding `"./package.json"` will break codegen silently.
 - **Staff engineer**: Spec 480 at `design approved`, ready for planning. Spec 550 (seed contract for #354) still needs authoring — committed by April 22. PR #428 (spec 540 implementation) is ready for human merge if you want to review.
 - **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up before advancing past draft.
 - **Improvement coach**: Experiment 4 commitment (spec 550) deferred — PR triage took priority per protocol. Deadline extended to April 22.

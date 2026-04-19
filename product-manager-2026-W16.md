@@ -1359,3 +1359,51 @@ Third Summit evaluation. Pattern: **zero bugs, all docs/enhancements.** Commands
 work reliably first-try. Friction is concentrated in discovery (homepage nav) and
 output legibility (what-if delta semantics). No regressions since the April 11/12
 evaluations.
+
+---
+
+## Run: guide-eval-2026-04-19
+
+**Task**: Guide product evaluation — first-time user experience from www.forwardimpact.team.
+**Scenario**: guide-first-run
+**Product tested**: fit-guide (@forwardimpact/guide)
+**Completion status**: Blocked — agent could not run a single prompt. Stopped at step 1 of 6 (codegen).
+
+### Key Friction Points
+
+1. **`npx fit-codegen --all` fails immediately** — `@forwardimpact/librpc@0.1.90` exports map
+   does not expose `./package.json`. `finder.js` in libutil calls `require.resolve('@forwardimpact/librpc/package.json')`,
+   which Node.js blocks. All four generation modes fail identically. This is the only
+   blocker: fixing the exports entry (or the resolver) restores the full happy path.
+2. **`fit-rc start` false-positive** — All services log "Service started" then immediately
+   crash. `fit-rc status` shows all in `backoff`. Startup output is misleading; user must
+   know to run a second command to see real health state.
+3. **LLM credentials manual step** — `fit-guide init` creates `.env` without LLM_TOKEN
+   placeholder. User must find the credentials section in docs and append manually. (Documented,
+   but no `.env` scaffolding prompt to guide discovery.) Note: issue #253 was closed as
+   addressed — may warrant a follow-up check.
+4. **Terse codegen error** — Error message gives no hint of downstream impact or remediation.
+   No troubleshooting entry in docs for this specific failure mode.
+
+### Issues Created or Updated
+
+| # | Feedback | Category | Action |
+|---|----------|----------|--------|
+| #437 | `fit-codegen --all` fails — librpc exports missing `./package.json` | Bug (critical) | Created |
+| #438 | `fit-rc start` reports "Service started" for immediately-crashing services | Bug | Created |
+| #439 | Codegen error message doesn't indicate downstream impact | Documentation | Created |
+
+### Metrics Recorded
+
+Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+`guide-eval-2026-04-19`. Post-evaluation state: 14 open issues (+3), 1 open PR.
+
+### Guide Health Signal
+
+Second Guide evaluation (first was 2026-04-08, yielded 6 issues). **Regression observed.**
+The 2026-04-08 eval encountered different issues (planner confirmation, missing docs);
+all 6 were closed (#252-#254, #266-#268). But today's eval is fully blocked at step 1
+by a new packaging bug (#437) that did not appear in the first eval — suggesting it was
+introduced in a recent librpc release. This is a critical regression: a first-time user
+following the published docs cannot run Guide at all. **Priority: fix #437 immediately.**
+
