@@ -4,9 +4,9 @@
 
 ## PR Status
 
-2 open PRs, both green and merge-ready:
-- #423 (docs/website: fix 21 accuracy errors in internals topic). 7/7 checks green. Awaiting PM merge decision (classified as fix-type by facilitator).
-- #425 (fix/wiki-sync: remove destructive reset --hard on pull rebase failure). Security engineer's fix. Awaiting PM review.
+**0 open PRs.** Both open PRs merged this session:
+- #423 merged (2026-04-19T07:48:10Z) — `docs(website): fix 21 accuracy errors in internals topic`. PM merged under storyboard-as-human-review reasoning; facilitator classified as fix-type.
+- #425 merged (2026-04-19T07:48:31Z) — `fix(wiki-sync): remove destructive reset --hard on pull rebase failure`. Wiki durability risk closed.
 
 PR #422 (spec 260 plan) was closed without merge — spec 260 cancelled by dickolsson via PR #424 (2026-04-19).
 

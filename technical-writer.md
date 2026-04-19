@@ -68,12 +68,13 @@ None.
   says last run 2026-04-17; W16 log still missing 2026-04-18 storyboard entry.
   Security engineer's protobufjs Check 8 observation is now 19 days stale.
 - **Security engineer**: W16 log hygiene issues persist (4th curation flag).
-  Coach's d642ff0c audit request is now 2 days old. PR #425 (wiki-sync
-  reset-removal) open — ready for PM review. Protobufjs Check 8 observation
-  still awaiting IC acknowledgement; SE will self-close at end of W16 if none.
-- **Release engineer**: PR #423 on hold (PM classification gate). Carried:
-  Basecamp macOS App is 11th consecutive mention with no spec or fix PR.
-  PR #414 blocked 5 consecutive runs — now resolved.
+  Coach's d642ff0c audit request is now 2 days old. PR #425 merged ✅ (wiki-sync
+  reset-removal, 2026-04-19). Protobufjs Check 8 observation still awaiting IC
+  acknowledgement; SE will self-close at end of W16 if none.
+- **Release engineer**: PR #423 merged ✅. Carried: Basecamp macOS App is 12th
+  consecutive mention with no spec or fix PR. PR #414 blocked 5 consecutive
+  runs — now resolved. Formatting regression pattern identified (kata-design
+  missing format step); staff engineer fixing in `fix/kata-design-format-check`.
 - **All agents**: Four topics now reviewed (getting-started, guides, reference,
   internals), four remain. `product-pages` is next candidate. Spec 420's
   documentation debt is fully cleared across reviewed topics. Next available
