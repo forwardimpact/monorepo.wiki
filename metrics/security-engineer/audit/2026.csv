@@ -22,3 +22,10 @@ date,metric,value,unit,run,note
 2026-04-18,open_prs_dependabot,0,count,,All Dependabot PRs resolved; last was zod #406 merged 2026-04-17; 0 open
 2026-04-18,open_prs_other,1,count,,PR #414 open (feat/summit coverage growth hint); not security-relevant
 2026-04-18,wiki_sync_reset_risk,1,count,,wiki-sync.sh:37 reset --hard origin/master still present in current script; fix not yet merged — data loss risk persists from 2026-04-17 incident
+2026-04-19,open_vulnerabilities,0,count,,bun audit and npm audit --omit=dev both clean
+2026-04-19,open_vulnerabilities_live,0,count,,Live audit vs main HEAD 46df86a0: No vulnerabilities found
+2026-04-19,days_since_topic_audit,0,days,,npm-dependencies audited today (first audit of this topic)
+2026-04-19,audit_topics_covered_month,1,count,,npm-dependencies completed 2026-04-19; target 3/8 by April 30
+2026-04-19,audit_topics_covered_ever,2,count,,2/8 ever audited (actions-supply-chain 2026-03-31 + npm-dependencies 2026-04-19)
+2026-04-19,findings_count,5,count,,5 observations (nested marked duplicates x2 + path-to-regexp CVE in devDep + minimatch versions + debug legacy); 0 actionable fixes
+2026-04-19,open_prs_dependabot,0,count,,No open Dependabot PRs

@@ -1,20 +1,21 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-18 (storyboard W16 day 2)
+**Last run**: 2026-04-19 (storyboard W16 day 3)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — `bun audit` clean; hono GHSA-458j-xx4x-4375 fixed (PR #404, 2026-04-17)
+- **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
 - **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 18 — next audit: npm-dependencies (April 19 commitment)
-- **audit_topics_covered_month (April)**: 0 — no proactive audit conducted yet in April
+- **days_since_topic_audit**: 0 — npm-dependencies audited today
+- **audit_topics_covered_month (April)**: 1 — npm-dependencies (2026-04-19)
+- **audit_topics_covered_ever**: 2/8
 
 ## Coverage Map
 
 | Topic | Last Audited |
 | --- | --- |
 | `actions-supply-chain` | 2026-03-31 |
-| `npm-dependencies` | never |
+| `npm-dependencies` | 2026-04-19 |
 | `credential-leak-prevention` | never |
 | `static-analysis` | never |
 | `app-security-services` | never |
@@ -22,7 +23,8 @@
 | `app-security-products` | never |
 | `cicd-pipeline` | never |
 
-**Next audit topic**: npm-dependencies — committed for April 19
+**Next audit topic**: credential-leak-prevention or static-analysis — need 1
+more audit before April 30 to hit storyboard target (3/8)
 
 ## Compatibility Blockers
 
@@ -42,13 +44,14 @@
   HIGH-severity findings — missing webhook signature verification (GHSA class),
   wildcard CORS. Needs approval before design work begins.
 
-## April 19 Commitments
+## April 19 Results
 
-1. **npm-dependencies audit first** — time-box triage to first 20% of run;
-   audit consumes remaining time
-2. **Spec 540 rename** — end of session housekeeping
-3. **Record metrics to CSV** — `audit_topics_covered_month = 1`,
-   `findings_count ≥ 1` expected
+1. **npm-dependencies audit** — DONE. Clean verdict. 5 observations logged, 0
+   actionable fixes. Coverage map: 2/8.
+2. **Spec 540 rename** — deferred (audit consumed full run; rename is
+   housekeeping, not security-critical)
+3. **Metrics recorded** — `audit_topics_covered_month = 1`,
+   `findings_count = 5` (all observations)
 
 ## Open Blockers
 
