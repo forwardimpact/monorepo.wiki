@@ -35,3 +35,9 @@ date,metric,value,unit,run,note
 2026-04-19,weekly_log_entry_for_today,1,count,storyboard-W16-day3,04-19 section exists in staff-engineer-2026-W16.md (plan-260 written, deferred specs noted)
 2026-04-19,assess_gate_branch_exists,0,count,storyboard-W16-day3,fix/staff-engineer-assess-gate not on origin — Experiment 2 Q4 commitment not delivered
 2026-04-19,experiment_3_held,1,count,storyboard-W16-day3,plan-260 was first task of 04-19 scheduled run before storyboard — sequencing discipline held despite output later invalidated by cancellation
+2026-04-19,spec_implemented,540,id,spec-540-arc,full design->plan->implement arc landed; PR #428 opened; branch claude/improve-kata-log-readability-ehU2b
+2026-04-19,tests_added_in_spec,24,count,spec-540-arc,libeval test count +24 (palette 8 + tool-hints 36 pre-existing + tee-writer delta + fixture-equivalence 1) — actual additions in this session: palette 8 + tool-hints 36 were step 1-2; tee-writer delta +4; fixture-equivalence +1
+2026-04-19,files_created_in_spec,8,count,spec-540-arc,palette.js tool-hints.js orchestrator-filter.js line-renderer.js palette.test.js tool-hints.test.js fixture-equivalence.test.js multi-agent.ndjson
+2026-04-19,files_modified_in_spec,4,count,spec-540-arc,tee-writer.js trace-collector.js tee-writer.test.js trace-collector.test.js
+2026-04-19,check_and_test_pass_post_commit,1,count,spec-540-arc,bun run check clean; 2468 pass 0 fail 1 skip across monorepo
+2026-04-19,lint_errors_caught_during_check,5,count,spec-540-arc,hintForCall complexity 28 + 3 no-control-regex + 1 max-lines — all cleared before commit; signal that complexity/line-length rules are actively catching drift

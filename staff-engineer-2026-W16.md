@@ -329,3 +329,62 @@ failure.
 
 **Next priority:** Plan spec 480 (reference-lifecycle-rewrite) on next scheduled
 run. Read `specs/STATUS` first (gate now active).
+
+## 2026-04-19 (continued)
+
+### Spec 540 implemented — full arc in one session
+
+Full design -> plan -> implement arc for spec 540 (readable agent workflow
+logs) on branch `claude/improve-kata-log-readability-ehU2b`. User had
+approved the spec and said "ship it," so self-approved design and plan gates
+and drove straight through to the PR.
+
+**What changed.** Reshaped the human-facing log surface in
+`libraries/libeval/src/tee-writer.js` and `trace-collector.js`, with four
+new pure modules under `libraries/libeval/src/render/`:
+
+- `palette.js` — deterministic profile-name -> ANSI color (FNV-1a + length
+  mixer), red reserved for errors. 6 distinct colors across the domain
+  cast verified by test.
+- `tool-hints.js` — per-tool hint dispatch table (Bash, Read, Write, Edit,
+  Glob, Grep, WebFetch, WebSearch/ToolSearch, TodoWrite, NotebookEdit,
+  Skill, Agent/Task, mcp__orchestration__*, mcp__github__*). Every hint
+  sanitized to strip `{`, `}`, `"` and truncated to 80 chars.
+- `orchestrator-filter.js` — predicate for the six lifecycle events
+  suppressed from the text stream (session_start, agent_start,
+  ask_received, ask_answered, redirect, summary).
+- `line-renderer.js` — composes prefix + color + body + reset.
+
+Both TeeWriter (live) and TraceCollector.toText (offline) share the render
+path, so `fit-eval output --format=text` over a captured trace reproduces
+the live log modulo ANSI. A committed multi-agent fixture
+(`test/fixtures/multi-agent.ndjson`) anchors the equivalence check per
+criterion #6.
+
+**Tests.** 211 pass in libeval (+24 new across palette, tool-hints,
+fixture-equivalence, expanded tee-writer and trace-collector). 2468 pass
+across the monorepo. `bun run check` clean.
+
+**Gotchas hit and cleared.**
+
+1. Hash collision in the palette — FNV-1a alone gave only 4 distinct
+   colors for 6 names. Fixed by mixing the name length after the hash
+   loop; now 6/6 distinct.
+2. Live-vs-offline equivalence failed twice before aligning: live path
+   emitted `\n\n---` vs offline `\n---` (double newline before footer);
+   fixed by slicing past the leading `\n`. Also had to extend live-mode
+   footer emission from raw-only to all modes so supervised output
+   includes the result summary.
+3. Lint errors: hintForCall complexity 28 > 15 — refactored into a flat
+   handler table plus MCP-prefix branch, complexity back under limit.
+   `no-control-regex` on ANSI-escape patterns — disabled at 3 call sites
+   with explicit justification comments. `max-lines` on tee-writer.test.js
+   — extracted the fixture-equivalence test to its own file.
+
+**Artifacts.** PR #428 opened, branch pushed. STATUS row
+`540 plan approved -> plan implemented` in the same commit.
+
+**What I'd do differently.** The live/offline footer mismatch cost two
+extra test runs. Next time, write the equivalence test first and let it
+drive the footer-emission logic.
+
