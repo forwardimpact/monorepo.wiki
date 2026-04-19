@@ -1300,3 +1300,62 @@ to `agent.{focus,readChecklist,confirmChecklist}` in 3 skills across 2 files:
 ### Metrics recorded
 
 - Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for run-18-triage
+
+## 2026-04-19 — Summit Product Evaluation (Third Run)
+
+**Scenario**: `fit-summit first-run` — supervised evaluation of Summit as a
+first-time external user. Agent installed from npm, exercised the full command
+set against pre-generated synthetic framework data and roster.
+
+### Completion Status
+
+**Complete** — all 6 tasks finished in 21 turns ($0.52). Agent: installed from
+npm, ran validate, roster, coverage, risks, what-if. No blockers. Summit
+commands worked first-try with zero errors.
+
+### Key Friction Points
+
+1. **Homepage → Summit docs discovery (4 URL attempts)** — Agent tried
+   `/docs/`, `/docs/summit` (404), `/docs/internals` before landing on `/summit`.
+   The `/docs/summit` 404 is the specific dead-end: a natural URL guess returned
+   no guidance. Once on `/summit`, install instructions were clear and accurate.
+   Filed as #435.
+
+2. **what-if `+` risk lines are ambiguous** — Agent added a J060 engineer and
+   saw two new concentration risks appear with `+` prefixes. Initial reaction:
+   "looked like the tool was penalizing a good addition." They reasoned through
+   it but noted the product page example only shows `-` (risk removal), leaving
+   users unprepared for the `+` case. Filed as #436.
+
+3. **Team name in docs example vs synthetic roster** — Docs use `platform` as
+   the example team name; the terrain-generated synthetic roster used
+   `platform_engineering`. The agent guessed correctly, but noted a newcomer
+   copy-pasting the doc example would get a "team not found" error. **Synthetic
+   data generation artifact** — out of scope for a new issue (docs and product
+   are internally consistent; terrain generator uses different naming).
+
+4. **arg format for --add** — `"{ discipline: ..., level: ... }"` YAML-ish
+   inline-object syntax noted as stylistically odd for CLI. No blocker. Covered
+   by existing #335 (per-command help with examples).
+
+5. **SPoF name context** — "only Athena holds working level" was briefly
+   ambiguous (person vs persona). Very minor; by design and documented.
+
+### Issues Created or Updated
+
+| # | Feedback | Category | Action |
+|---|----------|----------|--------|
+| #435 | `/docs/summit` 404 — no redirect to product page | Documentation | Created |
+| #436 | what-if product page example doesn't show risk-introduction case | Documentation | Created |
+
+### Metrics Recorded
+
+Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+`summit-eval-rerun-2026-04-19`. Post-evaluation state: 11 open issues, 1 open PR.
+
+### Summit Health Signal
+
+Third Summit evaluation. Pattern: **zero bugs, all docs/enhancements.** Commands
+work reliably first-try. Friction is concentrated in discovery (homepage nav) and
+output legibility (what-if delta semantics). No regressions since the April 11/12
+evaluations.

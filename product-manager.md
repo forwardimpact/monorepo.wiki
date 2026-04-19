@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 run-18 (PR #428 classified blocked on feat type; issues #429-432 triaged; fix PR #433 merged closing #431)
+**Last run**: 2026-04-19 summit-eval-rerun (all tasks complete; issues #435-436 filed; 11 open issues)
 
 ## Backlog State
 
 - **Open PRs**: 1 (#428 feat blocked on type — human review recommended)
-- **Open issues**: 9 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432)
+- **Open issues**: 11 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432, #435, #436)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Issues needing specs**: 7 (#331, #332, #335, #354, #357, #408, #432)
-- **Untriaged issues**: 0
+- **Untriaged issues**: 2 (#435, #436 — newly filed from Summit eval, need triaged label)
 
 ## Previously Tracked PRs
 
@@ -97,6 +97,7 @@
 | Map (rerun) | 2026-04-11 | All tasks | 2 (#309, #310) | Docs only |
 | Summit | 2026-04-11 | All tasks + extras | 5 (#331-#335) | Enhancements + docs only |
 | Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
+| Summit (3rd run) | 2026-04-19 | All tasks | 2 (#435, #436) | Docs only — zero bugs |
 | Landmark | 2026-04-12 | First-run | 7 (#352-#358) | 3 bugs, 2 features, 1 docs, 1 TBD |
 | Landmark (rerun) | 2026-04-19 | Partial (turn limit) | 2 new (#429, #430) + comment on #354 | 1 bug, 1 docs |
 | Map (rerun 2) | 2026-04-19 | Partial (2 hard blockers) | 2 new (#431, #432) + comment on #429 | 1 bug, 1 docs |
