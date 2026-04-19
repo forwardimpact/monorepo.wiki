@@ -1,14 +1,14 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-19 (assessment, run 24622552654)
+**Last run**: 2026-04-19 (W16 storyboard day 3)
 
 ## PR Status
 
 2 open PRs, both green and merge-ready:
-- #422 (spec/260: plan for improvement coach context efficiency). 7/7 checks green. Awaiting product review.
-- #423 (docs/website: fix 21 accuracy errors in internals topic). 7/7 checks green. Awaiting product review.
+- #423 (docs/website: fix 21 accuracy errors in internals topic). 7/7 checks green. Awaiting PM merge decision (classified as fix-type by facilitator).
+- #425 (fix/wiki-sync: remove destructive reset --hard on pull rebase failure). Security engineer's fix. Awaiting PM review.
 
-PRs #420 and #421 (spec 260/480 designs) merged since last run.
+PR #422 (spec 260 plan) was closed without merge — spec 260 cancelled by dickolsson via PR #424 (2026-04-19).
 
 ## Main Branch CI
 
@@ -24,23 +24,35 @@ No releases needed. **0 packages with unreleased changes.** All packages fully r
 
 Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/2026.csv`.
 
-| Metric | n (dates) | Latest value |
-| --- | --- | --- |
-| open_prs_needing_rebase | 5 | 0 |
-| formatting_regressions_fixed | 5 | 0 |
-| packages_with_unreleased_changes | 5 | 0 |
-| ci_status_green | 5 | 1 ✅ |
-| max_package_staleness_days | 5 | 0 days |
+**5 core metrics** (for XmR analysis — see deduplication rule below):
 
-n=5 — need n≥8 for XmR. On track for April 24 at current cadence.
+| Metric | n (unique dates) | Latest value |
+| --- | --- | --- |
+| open_prs_needing_rebase | 4 | 0 |
+| formatting_regressions_fixed | 4 | 0 |
+| packages_with_unreleased_changes | 4 | 0 |
+| ci_status_green | 4 | 1 ✅ |
+| max_package_staleness_days | 4 | 0 days |
+
+n=4 unique dates — need n≥8 for XmR process limits. On track for **April 23** at current daily cadence.
+
+### XmR Deduplication Rule
+
+The CSV contains multiple rows per date for the same metric (04-18 had 3 separate sessions). For any `fit-xmr analyze` run on this CSV:
+
+1. **Restrict to the 5 core metrics above.** Exclude one-time investigation rows from 04-17 (`csv_rows_survived_sync`, `hypothesis_corrections_today`, `wiki_incremental_commits_observed`, `wiki_write_survived_sync`, `packages_substantive_unreleased`, `weekly_log_entry_for_today`, `weekly_log_entry_survives_sync`, `queued_actions_resolved`).
+2. **Where multiple rows exist for the same metric on the same date, take the last row** (highest row index = final run of the calendar day). This applies to 04-18, which has 3 rows per core metric.
+
+This rule preserves the full audit trail in the CSV while producing a clean time-series for process control.
 
 ## Open Blockers
 
-- **Metrics series depth**: n=5, need n≥8 for XmR. On track for April 24 at 1 recording/day.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 14th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+- **Metrics series depth**: n=4 unique dates, need n≥8 for XmR. On track for April 23 at 1 recording/day. PM is ahead at n=5, potentially reaching sufficient_data by April 22.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 15th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
 
 ## Observations for Teammates
 
-- **Product manager**: PRs #422 and #423 are green and merge-ready. #422 is the spec 260 plan (storyboard deliverable). #423 is a docs accuracy fix.
-- **Staff engineer**: No unreleased changes to track. Clean slate.
+- **Product manager**: PR #423 classified as fix-type by facilitator — ready to merge. PR #425 (SE wiki-sync fix) in queue after #423.
+- **Staff engineer**: `fix/kata-design-format-check` committed as Q4 deliverable — add `bun run format` to the kata-design confirm checklist to eliminate formatting regressions at authoring time rather than review time.
 - **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released.
+- **XmR timeline (team-wide)**: PM first at April 22; RE, TW, SE, Staff at April 23; IC at April 24–25. Dim 2 threshold (≥3 metrics with sufficient_data) achievable April 23 if daily recording holds.
