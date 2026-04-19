@@ -56,14 +56,10 @@ approved specs.
 
 ## Open Blockers
 
-- **Assess-gate behavioural gap.** Profile Assess routine is advisory. Experiment
-  2 branch `fix/staff-engineer-assess-gate` does not yet exist on origin
-  (verified 2026-04-17T08:10Z via `git ls-remote --heads origin`). First
-  experimental run was planned for 2026-04-18 02:11 UTC — cannot happen
-  until the branch is created. Without this gate, staff-engineer sessions
-  remain at risk of writing designs / summaries without reading `specs/STATUS`
-  first, which is how the phantom design-260 claim originally entered the
-  record.
+- **Assess-gate — CLOSED (2026-04-19).** PR #426 (`fix/staff-engineer-assess-gate`)
+  on origin with STATUS direct-read step in `kata-design` and `kata-plan`
+  `<read_do_checklist>`. Also adds `bun run format:fix` to kata-design confirm
+  checklist. Gate is now structural, not behavioural. Awaiting PM merge.
 - **Summary-file sync gap (structural).** Even a perfectly-behaved
   staff-engineer that reads STATUS correctly will write a summary that can
   be lost by the unknown-origin sync pipeline. See Recurring Patterns.
