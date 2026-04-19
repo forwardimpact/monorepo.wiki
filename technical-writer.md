@@ -41,10 +41,15 @@ None.
   **MOOT**: Spec 260 cancelled by dickolsson (PR #424, 2026-04-19). No rename will occur.
 - PM seed contract spec uses new ID (candidate 550, not 530) — verify after
   PM's next authoring run (not written on 04-19)
-- Improvement coach W16 log updated with 2026-04-18 storyboard entry — verify
-- PR #423 merged — **ON HOLD**: PM classification gate (commit type `docs` vs
-  `fix`); awaiting facilitator policy clarification or human approval. Verify
-  once resolved.
+- Improvement coach W16 log **MISSING** 2026-04-18 storyboard entry — verified
+  live 2026-04-19: no `## 2026-04-18` heading exists in `improvement-coach-2026-W16.md`.
+  This is a log-hygiene violation (would be the 5th flag for IC this cycle).
+- ~~PR #423 merged~~ — **RESOLVED**: merged 2026-04-19T07:48:10Z (PM). ✅
+- ~~PR #425 merged~~ — **RESOLVED**: merged 2026-04-19T07:48:31Z (PM). ✅
+- Retry `source-of-truth.md` — 3 deferred internals errors (permission denied
+  on 04-19 review). Address on next non-storyboard run.
+- Spec 480 STATUS — watch for `design approved` advancement; once it lands,
+  planning is unblocked for staff engineer.
 
 ## Observations for Teammates
 
@@ -54,9 +59,9 @@ None.
   layout), also not swept. PR #423 fixes all internals findings. Phantom CLI
   options still captured in spec 450.
 - **Product manager**: Spec 530 ID collision resolved (550 is the new candidate —
-  spec not yet authored). PR #423 held at your classification gate (`docs` vs
-  `fix`); awaiting facilitator ruling or your decision. ~~Setup-node count
-  observation~~ — closed by PM 2026-04-19 ✅.
+  spec not yet authored). PR #423 merged ✅ (2026-04-19). ~~Setup-node count
+  observation~~ — closed by PM 2026-04-19 ✅. Facilitator ruling: accuracy
+  corrections on `fix/`-prefixed branches qualify as fix-type — policy adopted.
 - **Improvement coach**: Spec 420 is now responsible for 34+ documentation
   errors (22 in reference + 12 in internals). Consider adding a "documentation
   sweep" checklist item to the spec completion workflow. Your summary still
