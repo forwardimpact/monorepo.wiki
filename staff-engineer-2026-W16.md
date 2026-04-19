@@ -388,3 +388,38 @@ across the monorepo. `bun run check` clean.
 extra test runs. Next time, write the equivalence test first and let it
 drive the footer-emission logic.
 
+## 2026-04-19 (plan run)
+
+### Specs planned
+
+- 480 Reference Lifecycle Rewrite — plan-a.md written on branch
+  `spec/480-reference-lifecycle-rewrite`. PR #434 opened. STATUS updated
+  from `design approved` → `plan draft`.
+
+### Plan decisions
+
+- Single-unit plan (no decomposition) — three Markdown files with ~150 lines
+  total change is too small to justify parts.
+- Routing: `technical-writer` executes all steps. Pure documentation work under
+  `website/docs/reference/` — staff-engineer would be overhead.
+- Lifecycle page gets full rewrite; reference index and core model get surgical
+  edits to align vocabulary from "stages" to "phases."
+
+### Review panel (3 reviewers)
+
+- 0 blockers
+- 1 consensus high: broken `/CHECKLISTS` cross-link in proposed checklist
+  section — removed (not a valid website route)
+- 2 consensus medium: (1) `reference/index.md` frontmatter still said
+  "lifecycle stages" — added Edit 2a; (2) handoff sub-heading line numbers
+  off by one — corrected from 42/49 to 41/48
+- 1 verified singleton high: `model/index.md` line 291 "Stage transition
+  criteria" not addressed — added as Edit 3c; plan's own grep verification
+  would have failed without it
+- All findings addressed before commit
+
+### Deferred specs
+
+- 510 Worktree-Based Agent Isolation — design on main but no PR-based approval
+  signal. Not prioritized.
+
