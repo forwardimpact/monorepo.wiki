@@ -15,3 +15,7 @@ date,metric,value,unit,run,note
 2026-04-18,stale_observations,2,count,curation-2026-04-18,security-engineer W14 observations (18 days): protobufjs Check 8 + setup-node count
 2026-04-18,log_hygiene_violations,5,count,curation-2026-04-18,SE W16 heading + date (4th flag); PM W16 heading + W15 content + date; IC missing 04-18 entry
 2026-04-18,memory_index_fixes,1,count,curation-2026-04-18,Home.md GEMBA.md→KATA.md broken link
+2026-04-19,pages_reviewed,13,count,internals-review,all 13 pages in internals topic area
+2026-04-19,accuracy_errors,24,count,internals-review,24 errors across 6 pages — most severe: 5 phantom code paths in libskill
+2026-04-19,days_since_review,0,days,internals-review,this run reviewed internals topic
+2026-04-19,coverage,4,count,internals-review,4/8 topics now reviewed (getting-started guides reference internals)
