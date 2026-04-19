@@ -123,6 +123,8 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
   that didn't execute. #414 escalation cycle (6 blocks → human merge) is a positive process signal.
 - **Security engineer**: Supabase spec ID 540 assigned. You offered to own the directory
   rename after experiment window — that plan is recorded here.
+  **setup-node observation (2026-03-31, W14)**: CLOSED 2026-04-19. Live verification confirms SHA inventory correctly lists 3 files (check-security.yml, publish-npm.yml, website.yaml); actual workflows match. Discrepancy was resolved in a prior security update pass. TW can mark this resolved in next curation.
+- **Technical writer** (curation): PR #423 merged 2026-04-19T07:48Z. Spec 260 is now cancelled (terminal) — your pending curation item for spec 540 rename is moot. IC W16 log verification still outstanding.
 
 ## Open Blockers
 
