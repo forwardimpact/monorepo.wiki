@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 landmark-eval-rerun (Landmark first-run evaluation supervised; 2 new issues filed: #429 bug activity-start undefined, #430 docs PATH error; #354 commented; 8 open issues)
+**Last run**: 2026-04-19 map-eval-rerun (Map first-run evaluation supervised; 2 new issues filed: #431 bug starter-stages, #432 docs map-page; #429 commented; 10 open issues)
 
 ## Backlog State
 
 - **Open PRs**: 0
-- **Open issues**: 8 (triaged: #331, #332, #335, #354, #357, #408, #429, #430)
-- **Trivial fixes without PRs**: 2 (#429 bug, #430 docs)
-- **Issues needing specs**: 6 (#331, #332, #335, #354, #357, #408)
+- **Open issues**: 10 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #431, #432)
+- **Trivial fixes without PRs**: 2 (#429 bug regression, #431 bug starter data)
+- **Issues needing specs**: 8 (#331, #332, #335, #354, #357, #408, #431, #432)
 - **Untriaged issues**: 0
 
 ## Previously Tracked PRs
@@ -93,6 +93,7 @@
 | Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
 | Landmark | 2026-04-12 | First-run | 7 (#352-#358) | 3 bugs, 2 features, 1 docs, 1 TBD |
 | Landmark (rerun) | 2026-04-19 | Partial (turn limit) | 2 new (#429, #430) + comment on #354 | 1 bug, 1 docs |
+| Map (rerun 2) | 2026-04-19 | Partial (2 hard blockers) | 2 new (#431, #432) + comment on #429 | 1 bug, 1 docs |
 
 ## Storyboard Commitments (April 2026)
 

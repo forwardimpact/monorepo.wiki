@@ -1163,3 +1163,49 @@ start, seed, `org show`, `health`, `snapshot list`, `evidence`. Not reached:
 
 Appended 5 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
 `landmark-eval-rerun` run. Post-evaluation state: 8 open issues, 0 open PRs.
+
+## 2026-04-19 — Map Product Evaluation (Rerun)
+
+**Scenario**: `fit-map first-run` — supervised evaluation of Map as a
+first-time external user. Agent installed from npm, exercised validate,
+activity start, people push, and activity verify.
+
+### Completion Status
+
+Partial — two hard blockers prevented end-to-end completion:
+1. `npx fit-map validate` failed (93 schema errors — deprecated `stages` nesting in starter data)
+2. `npx fit-map activity start` printed `MAP_SUPABASE_URL=undefined` / `MAP_SUPABASE_SERVICE_ROLE_KEY=undefined` (regression of #352, reconfirmed by Landmark eval, now also confirmed on Map)
+3. `npx fit-map people push` and `activity verify` blocked by missing credentials
+
+### Key Friction Points
+
+1. **`validate` fails out of the box on starter/terrain data** — 93 `SCHEMA_VALIDATION`
+   errors because starter `capabilities/delivery.yaml` and `reliability.yaml` use
+   deprecated `agent.stages.code.*` nesting instead of flat `agent.focus/readChecklist/
+   confirmChecklist`. This is the first command on the Map product page Quick Start — it
+   fails before the user changes anything. Filed as #431.
+
+2. **`activity start` prints `undefined` env vars (regression)** — Confirmed again with
+   Supabase CLI v2.92.1. Same root cause as Landmark eval (#429). Added comment to #429
+   corroborating Map evaluation findings.
+
+3. **Map product page Quick Start missing activity layer** — The Map product page
+   (`/map/`) Quick Start only shows `validate` and `fit-pathway` browsing. No mention
+   of Supabase, `activity start`, `people push`, or the five-step activity workflow.
+   Also references the removed `stages.yaml` in its directory listing. Filed as #432.
+
+4. **`activity status` doesn't surface credentials** — No recovery path if `activity start`
+   env vars were wrong. Added to comment on #429.
+
+### Issues Created or Updated
+
+| # | Feedback | Category | Action |
+|---|----------|----------|--------|
+| #429 | `fit-map activity start` prints `undefined` env vars (Supabase CLI v2.92.1) | Bug | Commented (Map eval corroboration) |
+| #431 | Starter capability data uses deprecated `agent.stages` nesting, fails `fit-map validate` | Bug | Created |
+| #432 | Map product page Quick Start missing activity-layer walkthrough | Documentation | Created |
+
+### Metrics Recorded
+
+Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+`product-evaluation-map-rerun-2026-04-19` run. Post-evaluation state: 10 open issues, 0 open PRs.
