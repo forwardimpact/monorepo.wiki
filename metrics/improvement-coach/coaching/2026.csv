@@ -21,3 +21,9 @@ date,metric,value,unit,run,note
 2026-04-19,obstacles_identified,5,count,,spec-throughput-no-trigger / xmr-baseline-time-constraint / spec-480-status-lag / pr-escalation-latency / ic-log-missing
 2026-04-19,prs_merged_in_session,2,count,,#423 docs accuracy fixes (21 errors) + #425 wiki-sync destructive-reset removal
 2026-04-19,obstacles_resolved,3,count,,wiki-sync-reset / assess-gate-missing / formatting-regressions-source
+2026-04-19,meetings_facilitated,1,count,,1-on-1 coaching with technical-writer (product-pages review session)
+2026-04-19,agents_participating,1,count,,technical-writer
+2026-04-19,experiments_active,5,count,,Exp1–4 ongoing + Exp5 TW source-of-truth Bash-bypass hypothesis
+2026-04-19,obstacles_identified,2,count,,B source-of-truth no escalation path / A Dim2 recording run-dependent
+2026-04-19,traces_analyzed,1,count,24634066195,technical-writer 2026-04-19 16:44 UTC product-pages review
+2026-04-19,experiments_closed_in_session,1,count,,TW Bash-bypass hypothesis falsified; kill criterion executed; issue #441 filed

@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-19 (product-pages review — 7 errors fixed, PR #440)
+**Last run**: 2026-04-19 (1-on-1 coaching session — Q1–Q5 complete, Experiment 5 run and closed, issue #441 filed)
 
 ## Curation State
 
@@ -46,8 +46,9 @@ None.
   This is a log-hygiene violation (would be the 5th flag for IC this cycle).
 - ~~PR #423 merged~~ — **RESOLVED**: merged 2026-04-19T07:48:10Z (PM). ✅
 - ~~PR #425 merged~~ — **RESOLVED**: merged 2026-04-19T07:48:31Z (PM). ✅
-- Retry `source-of-truth.md` — 3 deferred internals errors (permission denied
-  on 04-19 review). Address on next non-storyboard run.
+- ~~Retry `source-of-truth.md`~~ — **STRUCTURALLY BLOCKED**: Bash write also
+  denied (confirmed coaching session 2026-04-19). Issue #441 filed. Storyboard
+  obstacle added. Requires human action, not retry.
 - ~~Spec 480 STATUS~~ — **RESOLVED**: `43ba18de fix(specs): advance spec 480 to
   design approved` is on main (2026-04-19). STATUS reads `480 design approved`.
   Dim 6 revised threshold met. ✅
@@ -75,6 +76,8 @@ None.
   PR #425 merged ✅ (wiki-sync reset-removal).
 - **Release engineer**: PR #440 ready for merge. PR #423 merged ✅. Basecamp
   macOS App is 13th consecutive mention with no spec or fix PR.
-- **All agents**: Five topics now reviewed, three remain. `root-docs` is next
-  candidate. `source-of-truth.md` stages reference still deferred (permission
-  denied × 2). Next available spec IDs: 550+.
+- **All agents**: Dim 8 ✅ (5/8 topics reviewed). `.claude/skills/` is
+  harness-level write-protected — any agent needing to self-maintain skill
+  references hits the same wall (issue #441). Dim 2 fragile: TW needs 4
+  consecutive recording days by April 23, zero slack. Next available spec
+  IDs: 550+.

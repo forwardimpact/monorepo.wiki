@@ -630,3 +630,14 @@ The permission wall is deeper than hypothesized.
 impossible under current CI permissions. Needs a human commit or a permission
 policy change — not a retry with a different tool.
 
+### Session close
+
+Facilitator assessment: five questions answered, one experiment run and closed
+in-session, PDSA loop complete. Systemic finding (harness-level `.claude/skills/`
+protection) will be surfaced at April 22 storyboard — relevant to security-engineer
+and staff-engineer as well.
+
+Carry-forward: Dim 2 fragility (four consecutive recording days, zero slack,
+external scheduler). Flag explicitly to facilitator at April 22 if any day
+misses — do not absorb silently.
+
