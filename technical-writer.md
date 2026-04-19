@@ -27,8 +27,9 @@
 Last review (internals) found 24 errors: 5 phantom code paths in libskill
 (functions that don't exist), 6 wrong template variable names in Pathway,
 4 wrong config paths in Guide, phantom eval_judge agent, wrong Map export
-names, missing query functions/consumers, and missing index cards. All fixed
-in PR #423. Deferred: `source-of-truth.md` stages reference (permission denied).
+names, missing query functions/consumers, and missing index cards. Fixed in
+PR #423 (merged 2026-04-19T07:48:10Z). Deferred: `source-of-truth.md` stages
+reference (permission denied) — 3 errors outstanding, retry on next run.
 
 ## Open Blockers
 
