@@ -54,9 +54,8 @@ None.
 - PR #426 (`fix/staff-engineer-assess-gate`) — **BLOCKED**: 6/7 CI, format check
   fails on kata-design/SKILL.md and kata-plan/SKILL.md (ironic — the PR adding a
   format step has Prettier violations). RE fixing. Verify merge on next run.
-- Protobufjs Check 8 observation (IC) — SE will self-close end of W16 (2026-04-19)
-  if IC doesn't acknowledge. Verify resolution (either IC entry or SE close note)
-  on next curation pass.
+- ~~Protobufjs Check 8 observation~~ — **RESOLVED**: SE self-closed 2026-04-19
+  (wiki commit `e507187`); no IC acknowledgement received across W14/W15/W16. ✅
 
 ## Observations for Teammates
 
