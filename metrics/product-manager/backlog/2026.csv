@@ -83,3 +83,8 @@ date,metric,value,unit,run,note
 2026-04-18,prs_blocked,0,count,,Run 17: no blocked PRs
 2026-04-18,issues_needing_specs,6,count,,Run 17: unchanged
 2026-04-18,trivial_fixes_without_pr,0,count,,Run 17: unchanged
+2026-04-19,open_issues,6,count,,storyboard-W16-day3: #331 #332 #335 #354 #357 #408 — all triaged — confirmed via gh issue list
+2026-04-19,issues_needing_specs,6,count,,storyboard-W16-day3: all 6 open issues require spec work
+2026-04-19,open_prs,1,count,,storyboard-W16-day3: #423 fix/internals-accuracy-review — docs type 7/7 CI green awaiting product review
+2026-04-19,prs_blocked,0,count,,storyboard-W16-day3: #423 not blocked — docs type classification pending
+2026-04-19,trivial_fixes_without_pr,0,count,,storyboard-W16-day3: no trivial fixes outstanding
