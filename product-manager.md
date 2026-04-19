@@ -40,11 +40,13 @@
 | #419 | Merged (2026-04-18, fix(map) reorder activity guide — closed #309, by product manager) |
 | #423 | Merged (2026-04-19, docs(website): fix 21 accuracy errors in internals topic — by product manager; docs-type merged with storyboard as human review) |
 | #425 | Merged (2026-04-19, fix(wiki-sync): remove destructive reset --hard on pull rebase failure — by product manager) |
+| #427 | Merged (2026-04-19T07:53:56Z, fix(specs): advance spec 480 to design approved — by product manager; records dickolsson's human approval of PR #421) |
+| #426 | Pending CI (fix(kata-design,kata-plan): add STATUS direct-read gate and format step — CI in progress at session close) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
-- **Spec 480** (Reference Lifecycle Rewrite) — design.md on main (PR #421), STATUS reads `design draft`. Needs human advancement to `design approved`. Proposed new Dim #6 target: "480 advances to design approved by April 30."
+- **Spec 480** (Reference Lifecycle Rewrite) — **UNBLOCKED**. STATUS: `design approved` on main (PR #427 merged 2026-04-19T07:53:56Z). Staff-engineer can begin planning. Dim #6 revised target MET.
 - **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename
   `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`,
   update spec header, add STATUS entry at `540 spec proposed`. Security engineer
