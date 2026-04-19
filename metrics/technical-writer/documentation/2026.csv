@@ -19,3 +19,4 @@ date,metric,value,unit,run,note
 2026-04-19,accuracy_errors,24,count,internals-review,24 errors across 6 pages — most severe: 5 phantom code paths in libskill
 2026-04-19,days_since_review,0,days,internals-review,this run reviewed internals topic
 2026-04-19,coverage,4,count,internals-review,4/8 topics now reviewed (getting-started guides reference internals)
+2026-04-19,wiki_summaries_fresh,6,count,storyboard-W16-day3,6/6 agents within 7d: RE 04-19 SEC 04-19 Staff 04-19 TW 04-19 PM 04-18 IC 04-17
