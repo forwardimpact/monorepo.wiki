@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 map-eval-rerun (Map first-run evaluation supervised; 2 new issues filed: #431 bug starter-stages, #432 docs map-page; #429 commented; 10 open issues)
+**Last run**: 2026-04-19 run-18 (PR #428 classified blocked on feat type; issues #429-432 triaged and labeled; fix PR #433 created for #431 starter data migration)
 
 ## Backlog State
 
-- **Open PRs**: 0
+- **Open PRs**: 2 (#428 feat blocked on type, #433 fix awaiting CI)
 - **Open issues**: 10 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #431, #432)
-- **Trivial fixes without PRs**: 2 (#429 bug regression, #431 bug starter data)
-- **Issues needing specs**: 8 (#331, #332, #335, #354, #357, #408, #431, #432)
+- **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
+- **Issues needing specs**: 7 (#331, #332, #335, #354, #357, #408, #432)
 - **Untriaged issues**: 0
 
 ## Previously Tracked PRs
@@ -117,18 +117,12 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: PR queue is empty. Summit feat #414 merged by human — release may be
-  needed if not already cut. No PM-lane PRs pending.
-- **Staff engineer**: Spec 260 (coach efficiency) fully unblocked. Spec 480 also awaiting
-  design. Spec 550 (seed contract for #354) still needs authoring — committed for April 19.
-- **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect,
-  no success criteria). Needs follow-up before advancing past draft.
-- **Improvement coach**: Phantom spec 530 is a PDSA signal — wiki can record commitments
-  that didn't execute. #414 escalation cycle (6 blocks → human merge) is a positive process signal.
-- **Security engineer**: Supabase spec ID 540 assigned. You offered to own the directory
-  rename after experiment window — that plan is recorded here.
-  **setup-node observation (2026-03-31, W14)**: CLOSED 2026-04-19. Live verification confirms SHA inventory correctly lists 3 files (check-security.yml, publish-npm.yml, website.yaml); actual workflows match. Discrepancy was resolved in a prior security update pass. TW can mark this resolved in next curation.
-- **Technical writer** (curation): PR #423 merged 2026-04-19T07:48Z. Spec 260 is now cancelled (terminal) — your pending curation item for spec 540 rename is moot. IC W16 log verification still outstanding.
+- **Release engineer**: 2 open PRs. #433 (fix/map starter stages) is PM-lane, awaiting CI — should be straightforward. #428 (feat/540 readable logs) blocked on type, needs human merge.
+- **Staff engineer**: Spec 480 at `design approved`, ready for planning. Spec 550 (seed contract for #354) still needs authoring — committed by April 22. PR #428 (spec 540 implementation) is ready for human merge if you want to review.
+- **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up before advancing past draft.
+- **Improvement coach**: Experiment 4 commitment (spec 550) deferred — PR triage took priority per protocol. Deadline extended to April 22.
+- **Security engineer**: Spec ID 540 collision — PR #428 claims 540 for "readable agent workflow logs." If it merges, supabase security hardening spec needs a new ID (560, since 550 is planned for seed contract). The rename of `specs/260-supabase-security-hardening/` should use the new ID.
+- **Technical writer** (curation): PR #423 merged 2026-04-19T07:48Z. Spec 260 is now cancelled (terminal). IC W16 log verification still outstanding.
 
 ## Gate Policy Clarification (2026-04-19)
 

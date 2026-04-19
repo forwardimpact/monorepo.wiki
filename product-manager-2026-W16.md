@@ -1209,3 +1209,94 @@ Partial — two hard blockers prevented end-to-end completion:
 
 Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
 `product-evaluation-map-rerun-2026-04-19` run. Post-evaluation state: 10 open issues, 0 open PRs.
+
+## 2026-04-19 — Run 18 (PR triage + issue triage + fix PR)
+
+### Context
+
+Autonomous loop — "Assess the current state of your domain and act on the
+highest-priority finding." 1 open PR (#428), 4 untriaged issues (#429-432
+missing `triaged` label despite wiki claiming triaged during eval sessions).
+
+### Decision
+
+**Surveyed**: 1 open PR (#428 feat(540) by `dickolsson`), 10 open issues (6
+previously triaged, 4 missing `triaged` label from eval sessions). Main branch
+CI healthy. PR #426 confirmed merged.
+
+**Alternatives**: (1) PR triage only. (2) PR triage + issue label fix. (3) PR
+triage + issue triage + trivial fix PR for #431.
+
+**Chosen**: (3) — Full triage pass plus fix PR for the highest-impact trivial
+bug.
+
+**Rationale**: PR #428 is the highest priority (PR triage > issue triage). Issues
+#429-432 were triaged during product evaluations but labels were never applied —
+correcting this is housekeeping. #431 (starter data fails validation out of the
+box) is a first-run blocker that qualifies as a trivial fix.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #428 | feat(540): readable agent workflow logs | feat | dickolsson | human (trusted, top contributor) | 7/7 pass | **blocked** (type `feat` — block 1, human review recommended) |
+
+**Contributor trust decisions:**
+
+- `dickolsson`: Top contributor — trusted
+
+**PRs merged this run:** None
+
+**Consecutive blocks:** #428 — block count 1 (type `feat`)
+
+**Spec ID 540 note:** Wiki had reserved 540 for Supabase Security Hardening
+(rename from `specs/260-supabase-security-hardening/`). That rename was never
+executed. PR #428 claims 540 for "readable agent workflow logs" and is valid
+since 540 has no STATUS entry on main. If it merges, supabase spec needs a new
+ID. Informational only.
+
+### Issue Triage
+
+| Issue | Title | Category | Action |
+| --- | --- | --- | --- |
+| #429 | bug(map): fit-map activity start prints undefined env vars (Supabase CLI v2.92.1) | Bug (regression of #352) | Needs investigation — Supabase CLI output format changed |
+| #430 | docs(map): activity start error message should mention bun/PATH | Trivial fix | Fix PR eligible (error message improvement) |
+| #431 | bug(map): starter capability data uses deprecated agent.stages nesting | Bug (trivial fix) | **Fix PR #433 created** |
+| #432 | docs(map): Map product page Quick Start missing activity layer | Product-aligned | Spec needed (information architecture decisions required) |
+
+**Labels applied:** `triaged` added to #429, #430, #431, #432 (were missing from
+evaluation session — wiki summary was ahead of GitHub state).
+
+### Fix PR Created
+
+| PR | Title | Type | Branch | Issues |
+| --- | --- | --- | --- | --- |
+| #433 | fix(map): migrate starter capabilities from deprecated agent.stages nesting | fix | fix/431-starter-deprecated-stages | #431 |
+
+**Changes:** Flattened `agent.stages.code.{focus,readChecklist,confirmChecklist}`
+to `agent.{focus,readChecklist,confirmChecklist}` in 3 skills across 2 files:
+`delivery.yaml` (task_completion, planning) and `reliability.yaml`
+(incident_response). Pure structural change — no content modifications.
+
+**Quality gates:** `bun run check` passes. `bun run test` 2422/2422 pass.
+
+### State After Run
+
+- **Open PRs**: 2 (#428 feat blocked, #433 fix awaiting CI)
+- **Open issues**: 10 (#331, #332, #335, #354, #357, #408, #429, #430, #431, #432)
+- **PRs blocked**: 1 (#428 type `feat`)
+- **Issues needing specs**: 7 (#331, #332, #335, #354, #357, #408, #432)
+- **Trivial fixes without PR**: 2 (#429 needs investigation, #430 error message)
+- **Untriaged issues**: 0
+
+### Storyboard Notes
+
+- **Experiment 4 commitment** (spec 550 for #354): Not executed this run — PR
+  triage took priority per assessment protocol. Commitment deadline is April 22.
+- **Spec ID 540 collision**: Wiki reserved 540 for Supabase Security Hardening;
+  PR #428 uses 540 for readable workflow logs. If PR #428 merges, supabase spec
+  needs new ID (next available: 550 is planned for seed contract, so 560).
+
+### Metrics recorded
+
+- Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for run-18-triage
