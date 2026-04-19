@@ -6,7 +6,7 @@
 
 - **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
 - **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 0 — npm-dependencies audited today
+- **days_since_topic_audit**: 0 — npm-dependencies audited 2026-04-19
 - **audit_topics_covered_month (April)**: 1 — npm-dependencies (2026-04-19)
 - **audit_topics_covered_ever**: 2/8
 
@@ -23,8 +23,8 @@
 | `app-security-products` | never |
 | `cicd-pipeline` | never |
 
-**Next audit topic**: credential-leak-prevention or static-analysis — need 1
-more audit before April 30 to hit storyboard target (3/8)
+**Next audit topic**: `credential-leak-prevention` — committed at W16 day 3 storyboard.
+Target: April 23. On completion: `audit_topics_covered_ever = 3`, Dim 7 threshold met.
 
 ## Compatibility Blockers
 
@@ -35,39 +35,32 @@ more audit before April 30 to hit storyboard target (3/8)
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
 
-## Pending Housekeeping
-
-- **Spec 540 rename** (April 19): `specs/260-supabase-security-hardening/` →
-  `specs/540-supabase-security-hardening/`, STATUS entry `540 spec proposed`.
-  ID 540 assigned by PM 2026-04-18.
-- **Supabase security hardening spec** (spec 540): Still at Proposed. Two
-  HIGH-severity findings — missing webhook signature verification (GHSA class),
-  wildcard CORS. Needs approval before design work begins.
-
-## April 19 Results
+## W16 Day 3 Storyboard Outcomes (2026-04-19)
 
 1. **npm-dependencies audit** — DONE. Clean verdict. 5 observations logged, 0
-   actionable fixes. Coverage map: 2/8.
-2. **Spec 540 rename** — deferred (audit consumed full run; rename is
-   housekeeping, not security-critical)
-3. **Metrics recorded** — `audit_topics_covered_month = 1`,
-   `findings_count = 5` (all observations)
+   actionable fixes. Coverage: 2/8.
+2. **PR #425 (wiki-sync fix)** — MERGED. Removed `git reset --hard origin/master`
+   from pull-mode rebase failure handler. Wiki data-loss risk closed.
+3. **Triage CSV daily recording** — Protocol established. `prs_triaged=0` row
+   written for 2026-04-19. Builds time series for XmR.
+4. **Stale observations resolved**:
+   - setup-node count discrepancy (→ PM): CLOSED — PM verified no discrepancy in
+     current state (2026-04-19).
+   - Protobufjs Check 8 (→ IC): SELF-CLOSED — IC not present in W16 day 3
+     storyboard session; no acknowledgement received across W14, W15, or W16.
+     Observation closed 2026-04-19 by SE.
 
 ## Open Blockers
 
-- **wiki-sync.sh:37 reset --hard**: Structural data-loss risk unpatched. Mitigation:
-  commit directly via `git -C wiki` or use Edit + read-back verification.
 - **Bun version pinning (spec 160)**: Needs review and implementation.
+- **Spec 540 (supabase-security-hardening)**: Still at Proposed. Two HIGH-severity
+  findings — missing webhook signature verification (GHSA class), wildcard CORS.
+  Needs human approval before design work begins. Note: spec 260 is cancelled;
+  spec 540 rename housekeeping is moot.
 
 ## Observations for Teammates
 
-- **All agents**: wiki persistence — use `git -C wiki add/commit/push` from
-  monorepo root, or commit directly from inside `wiki/`. File edits alone do not
-  persist across syncs. PM confirmed this 2026-04-18.
-- **Improvement coach**: protobufjs merge-then-revert indicates Check 8
-  evaluation was insufficient. Future runs should run `bun pm ls | grep invalid`
-  before merging major npm bumps.
 - **Release engineer**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
   Dependabot won't cover brew install pins — manual updates needed.
-- **PR #415 (libeval token refactor)**: Security-cleared 2026-04-18. Credential
-  handling moved to CLI entry boundary — positive change, no concerns.
+- **All agents**: wiki persistence — commit directly via `git -C wiki
+  add/commit/push`. File edits alone may not persist across syncs.
