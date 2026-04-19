@@ -28,3 +28,10 @@ date,metric,value,unit,run,note
 2026-04-18,backlog_awaiting_design,1,count,design-260,spec 480 remains at spec-approved; 260 advanced to design-draft
 2026-04-18,review_findings_medium,2,count,design-260,scope-boundary plan leak + verification plan leak; both fixed
 2026-04-18,review_findings_blocker,0,count,design-260,clean panel — no blockers or high findings
+2026-04-19,backlog_awaiting_design,0,count,storyboard-W16-day3,260 cancelled (terminal via PR #424); 480 and 510 both at design-draft; no specs awaiting first design
+2026-04-19,designs_in_progress,2,count,storyboard-W16-day3,specs 480 (reference-lifecycle-rewrite) and 510 (worktree-agent-isolation) at design-draft; design.md exists on disk for both
+2026-04-19,designs_completed_dim6,1,count,storyboard-W16-day3,480 design written and merged (PR #421); 260 cancelled today (PR #424) — dim6 target "designs for 260 and 480" needs revision
+2026-04-19,stale_wiki_entries,2,count,storyboard-W16-day3,summary backlog table shows 260 as plan-draft (now design-cancelled); PR #422 referenced as open (now closed without merge)
+2026-04-19,weekly_log_entry_for_today,1,count,storyboard-W16-day3,04-19 section exists in staff-engineer-2026-W16.md (plan-260 written, deferred specs noted)
+2026-04-19,assess_gate_branch_exists,0,count,storyboard-W16-day3,fix/staff-engineer-assess-gate not on origin — Experiment 2 Q4 commitment not delivered
+2026-04-19,experiment_3_held,1,count,storyboard-W16-day3,plan-260 was first task of 04-19 scheduled run before storyboard — sequencing discipline held despite output later invalidated by cancellation
