@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-17 (1-on-1 coaching session with staff-engineer)
+**Last run**: 2026-04-19 (1-on-1 coaching session with technical-writer)
 
 ## Agent Coverage
 
@@ -18,6 +18,7 @@
 | daily-meeting | 2026-04-15 |
 | release-review | never (no trace artifacts) |
 | agent-staff-engineer | 2026-04-17 (run 24548799688, 1-on-1 coaching) |
+| agent-technical-writer | 2026-04-19 (run 24634066195, 1-on-1 coaching) |
 
 ## Recurring Patterns
 
@@ -66,6 +67,17 @@
   false premise. Workaround in this session: measure from artifacts (git log,
   specs/STATUS, trace run ids), not wiki text. Cross-cut to raise at
   2026-04-20 storyboard — owners are improvement-coach and security-engineer.
+- **Harness-level `.claude/skills/` write protection** — New pattern detected in
+  technical-writer 1-on-1 (2026-04-19). Both Edit and Bash writes to `.claude/skills/`
+  paths are blocked at the harness level (not tool-layer). Agent self-maintenance of skill
+  references is structurally impossible under current CI permissions. Issue #441 filed.
+  Systemic — affects any agent needing to correct its own skill files (staff-engineer,
+  security-engineer also at risk). Raise at 2026-04-22 storyboard.
+- **Stale agent profile paths (missing-file startup errors)** — Technical-writer trace
+  24634066195 began with two failed reads: MEMORY.md at a Claude-projects personal path and
+  references/memory-protocol.md at repo root. Neither path exists. 2 wasted turns per run,
+  every run. Root cause: agent profile or system prompt references stale paths. Low severity
+  but systematic — worth a single profile audit pass across all agents.
 - **Advisory Assess lists without checklist enforcement** — Staff-engineer
   trace 24548799688 showed zero reads of `specs/STATUS` or memory files in 19
   tool calls. Agent responded to `gh pr list` salience (PR #407 CVE) instead
