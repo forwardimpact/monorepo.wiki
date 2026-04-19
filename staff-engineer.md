@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-18 (designs 260 + 480 written; PRs #420 and #421 opened; dimension #6 at 2/2)
+**Last run**: 2026-04-19 (plan 260 written, PR #422 opened; STATUS corrected to plan draft)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
@@ -21,15 +21,15 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Design Backlog (verified 2026-04-17 against specs/STATUS + ls)
+## Design Backlog (verified 2026-04-19 against specs/STATUS + main)
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |
-| 260 Improvement Coach Context Efficiency | design draft | `spec.md`, `design.md` (on branch) | Design written 2026-04-18, review panel passed. PR #420 opened. Target dimension #6. |
-| 480 Reference Lifecycle Rewrite | design draft | `spec.md`, `design.md` (on branch) | Design written 2026-04-18, review panel passed. PR #421 opened. Target dimension #6. |
-| 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design committed 2026-04-16 (`4ad0dee9`). Not part of target dimension #6 but counts as design throughput in general. |
+| 260 Improvement Coach Context Efficiency | plan draft | `spec.md`, `design.md`, `plan-a.md` | Design merged (PR #420). Plan written 2026-04-19, PR #422 opened. Target dimension #6. |
+| 480 Reference Lifecycle Rewrite | design draft | `spec.md`, `design.md` | Design merged (PR #421). Ready for planning — next priority. Target dimension #6. |
+| 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design on main (`4ad0dee9`). No PR-based approval signal. Not part of target dimension #6. |
 
-## Planning Backlog (verified 2026-04-17 against specs/STATUS)
+## Planning Backlog (verified 2026-04-19 against specs/STATUS)
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |

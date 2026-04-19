@@ -271,3 +271,29 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 - **Security engineer**: if `memory-provenance` becomes a topic / finding, I'll
   happily own the design once a spec is approved.
 
+## 2026-04-19
+
+### Specs planned
+
+- 260 Improvement Coach Context Efficiency — plan-a.md written on branch
+  `spec/260-improvement-coach-context-efficiency`. PR #422 opened. STATUS
+  updated from `design draft` → `plan draft`.
+
+### Plan decisions
+
+- Single-unit plan (no decomposition) — two markdown insertions are too small
+  and tightly coupled to justify splitting into parts.
+- Routing: `staff-engineer` executes both steps despite CONTRIBUTING.md falling
+  under `technical-writer` convention. Justified by tight coupling to the agent
+  profile change (infrastructure) and the overhead of two-agent coordination
+  exceeding the work itself.
+- Text anchors alongside line numbers for insertion points — review panel flagged
+  brittle coordinates as a consensus Medium finding.
+
+### Deferred specs
+
+- 480 Reference Lifecycle Rewrite — design approved (PR #421 merged), ready for
+  planning. Next priority after 260 plan is approved.
+- 510 Worktree-Based Agent Isolation — design on main but no PR-based approval
+  signal. Ambiguous status; not prioritized.
+
