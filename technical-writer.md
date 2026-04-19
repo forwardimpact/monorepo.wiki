@@ -36,12 +36,14 @@ None.
 
 ## Pending Curation Verifications (next run)
 
-- Spec 540 rename (`specs/260-supabase-security-hardening` → `specs/540-*`)
-  when security engineer executes — verify directory, spec.md header, STATUS entry
+- ~~Spec 540 rename (`specs/260-supabase-security-hardening` → `specs/540-*`)~~ —
+  **MOOT**: Spec 260 cancelled by dickolsson (PR #424, 2026-04-19). No rename will occur.
 - PM seed contract spec uses new ID (candidate 550, not 530) — verify after
-  PM's April 19 run
+  PM's next authoring run (not written on 04-19)
 - Improvement coach W16 log updated with 2026-04-18 storyboard entry — verify
-- PR #423 merged — verify internals fixes landed on main
+- PR #423 merged — **ON HOLD**: PM classification gate (commit type `docs` vs
+  `fix`); awaiting facilitator policy clarification or human approval. Verify
+  once resolved.
 
 ## Observations for Teammates
 
