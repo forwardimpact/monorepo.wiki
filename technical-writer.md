@@ -51,9 +51,9 @@ None.
 - ~~Spec 480 STATUS~~ — **RESOLVED**: `43ba18de fix(specs): advance spec 480 to
   design approved` is on main (2026-04-19). STATUS reads `480 design approved`.
   Dim 6 revised threshold met. ✅
-- PR #426 (`fix/staff-engineer-assess-gate`) opened 2026-04-19 — adds STATUS
-  direct-read gate to kata-design and kata-plan SKILL.md, plus `bun run format:fix`
-  step. Awaiting PM merge. Verify once landed.
+- PR #426 (`fix/staff-engineer-assess-gate`) — **BLOCKED**: 6/7 CI, format check
+  fails on kata-design/SKILL.md and kata-plan/SKILL.md (ironic — the PR adding a
+  format step has Prettier violations). RE fixing. Verify merge on next run.
 - Protobufjs Check 8 observation (IC) — SE will self-close end of W16 (2026-04-19)
   if IC doesn't acknowledge. Verify resolution (either IC entry or SE close note)
   on next curation pass.
