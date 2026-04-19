@@ -41,3 +41,8 @@ date,metric,value,unit,run,note
 2026-04-19,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24622552654,Quality + Test + Security all green on main (46df86a0)
 2026-04-19,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24622552654,0 unreleased changes; all packages at 0 days staleness
 2026-04-19,weekly_log_entry_for_today,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24622552654,authored 2026-04-19 entry in wiki/release-engineer-2026-W16.md
+2026-04-19,open_prs_needing_rebase,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24630365373,PR #434 had format failure; fixed and pushed
+2026-04-19,formatting_regressions_fixed,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24630365373,fixed Prettier format on plan-a.md in PR #434 (spec 480 plan)
+2026-04-19,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24630365373,map released as 0.15.27; 0 remaining
+2026-04-19,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24630365373,Quality + Test + Security all green on main before release
+2026-04-19,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24630365373,map@v0.15.27 just released; all packages at 0 days staleness

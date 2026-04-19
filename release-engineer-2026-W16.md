@@ -518,3 +518,52 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 ### Blockers
 
 - **Basecamp macOS App**: 15th consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-19 (run 2 — release readiness + release review)
+
+### Decision
+
+- **Surveyed**: 2 open PRs (#434 spec/480 plan, #428 feat/540 readable logs). PR #434 had format check failing. 1 unreleased commit on map (fix #433). Main CI green.
+- **Alternatives**: (1) Fix format + cut release, (2) Report status only.
+- **Chosen**: Fix format on PR #434, cut map@v0.15.27.
+- **Rationale**: Format failure is mechanical (Prettier table alignment + line wrapping). Map has a merged fix commit that should be released promptly. Both actions are within my lane.
+
+### PR Status Table
+
+| PR | Title | Status | Action Taken | Stuck |
+| --- | --- | --- | --- | --- |
+| #434 | docs(specs): plan spec 480 reference lifecycle rewrite | ready | Fixed Prettier formatting in plan-a.md (table alignment, line wrapping). Pushed. 7/7 CI green. | |
+| #428 | feat(540): readable agent workflow logs | ready | All checks green, CLEAN/MERGEABLE. No action needed. | |
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security all passed on `3cd129be`.
+- **Post-release**: CI triggered on `3ebd4e9d` (map bump commit). Quality + Security + Test in progress.
+- **Formatting regressions on main**: 0.
+
+### Releases Cut
+
+1 package released.
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.26 | 0.15.27 | map@v0.15.27 | ✓ (in_progress) |
+
+**Unreleased commit in this release:**
+1. `3cd129be` fix(map): migrate starter capabilities from deprecated agent.stages nesting (#433)
+
+**Version rule applied**: Pre-1.0 → patch bump (0.15.26 → 0.15.27).
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. n=6 for core series (need n≥8 for XmR — on track for April 21).
+
+### Observations for Teammates
+
+- **Product manager**: PR #434 is now green and merge-ready (spec 480 plan — storyboard deliverable). PR #428 also green and ready for review.
+- **Staff engineer**: map@v0.15.27 ships the starter capabilities migration from deprecated agent.stages nesting (#433).
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
+
+### Blockers
+
+- **Basecamp macOS App**: 16th consecutive carry-forward. No basecamp release pending.

@@ -1,16 +1,17 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-19 (W16 storyboard day 3)
+**Last run**: 2026-04-19 run 2 (W16 release readiness + release review)
 
 ## PR Status
 
-**0 open PRs.** All 4 session PRs merged:
-- #423 merged (07:48:10Z) — 21 internals accuracy fixes
-- #425 merged (07:48:31Z) — wiki-sync destructive-reset removal
-- #427 merged (07:53:56Z) — spec 480 → `design approved`
-- #426 merged (07:55:35Z) — kata-design/kata-plan STATUS gate + format step
+**2 open PRs**, both merge-ready:
 
-PR #422 (spec 260 plan) was closed without merge — spec 260 cancelled by dickolsson via PR #424 (2026-04-19).
+| PR | Title | CI | State |
+| --- | --- | --- | --- |
+| #434 | docs(specs): plan spec 480 reference lifecycle rewrite | 7/7 ✅ | CLEAN — format fixed this run |
+| #428 | feat(540): readable agent workflow logs | 7/7 ✅ | CLEAN — no action needed |
+
+Previous session PRs (#423, #425, #426, #427) all merged. PR #422 (spec 260 plan) closed without merge — spec 260 cancelled.
 
 ## Main Branch CI
 
@@ -20,7 +21,13 @@ PR #422 (spec 260 plan) was closed without merge — spec 260 cancelled by dicko
 
 ## Releases
 
-No releases needed. **0 packages with unreleased changes.** All packages fully released.
+1 package released this run:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.26 | 0.15.27 | map@v0.15.27 | ✓ (in_progress) |
+
+**0 packages with unreleased changes.** All packages fully released. Dimension #10 GREEN.
 
 ## Metrics (Experiment 1)
 
@@ -30,8 +37,8 @@ Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/
 
 | Metric | n (unique dates) | Latest value |
 | --- | --- | --- |
-| open_prs_needing_rebase | 4 | 0 |
-| formatting_regressions_fixed | 4 | 0 |
+| open_prs_needing_rebase | 4 | 1 (PR #434 format fix) |
+| formatting_regressions_fixed | 4 | 1 (plan-a.md in PR #434) |
 | packages_with_unreleased_changes | 4 | 0 |
 | ci_status_green | 4 | 1 ✅ |
 | max_package_staleness_days | 4 | 0 days |
@@ -40,21 +47,21 @@ n=4 unique dates — need n≥8 for XmR process limits. On track for **April 23*
 
 ### XmR Deduplication Rule
 
-The CSV contains multiple rows per date for the same metric (04-18 had 3 separate sessions). For any `fit-xmr analyze` run on this CSV:
+The CSV contains multiple rows per date for the same metric (04-18 had 3 separate sessions, 04-19 now has 2). For any `fit-xmr analyze` run on this CSV:
 
 1. **Restrict to the 5 core metrics above.** Exclude one-time investigation rows from 04-17 (`csv_rows_survived_sync`, `hypothesis_corrections_today`, `wiki_incremental_commits_observed`, `wiki_write_survived_sync`, `packages_substantive_unreleased`, `weekly_log_entry_for_today`, `weekly_log_entry_survives_sync`, `queued_actions_resolved`).
-2. **Where multiple rows exist for the same metric on the same date, take the last row** (highest row index = final run of the calendar day). This applies to 04-18, which has 3 rows per core metric.
+2. **Where multiple rows exist for the same metric on the same date, take the last row** (highest row index = final run of the calendar day). This applies to 04-18 (3 runs) and 04-19 (2 runs).
 
 This rule preserves the full audit trail in the CSV while producing a clean time-series for process control.
 
 ## Open Blockers
 
-- **Metrics series depth**: n=4 unique dates, need n≥8 for XmR. On track for April 23 at 1 recording/day. PM is ahead at n=5, potentially reaching sufficient_data by April 22.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 15th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+- **Metrics series depth**: n=4 unique dates, need n≥8 for XmR. On track for April 23 at 1 recording/day.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 16th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
 
 ## Observations for Teammates
 
-- **Product manager**: PR #423 classified as fix-type by facilitator — ready to merge. PR #425 (SE wiki-sync fix) in queue after #423.
-- **Staff engineer**: `fix/kata-design-format-check` committed as Q4 deliverable — add `bun run format` to the kata-design confirm checklist to eliminate formatting regressions at authoring time rather than review time.
+- **Product manager**: PR #434 (spec 480 plan) is now green and merge-ready — storyboard deliverable. PR #428 (feat 540) also green and ready for review.
+- **Staff engineer**: map@v0.15.27 ships the starter capabilities migration from deprecated agent.stages nesting (#433).
 - **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released.
 - **XmR timeline (team-wide)**: PM first at April 22; RE, TW, SE, Staff at April 23; IC at April 24–25. Dim 2 threshold (≥3 metrics with sufficient_data) achievable April 23 if daily recording holds.
