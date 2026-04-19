@@ -48,9 +48,9 @@ None.
 - ~~PR #425 merged~~ — **RESOLVED**: merged 2026-04-19T07:48:31Z (PM). ✅
 - Retry `source-of-truth.md` — 3 deferred internals errors (permission denied
   on 04-19 review). Address on next non-storyboard run.
-- Spec 480 STATUS — PR #427 (`fix/spec-480-design-approved`) opened by staff
-  engineer 2026-04-19. Awaiting PM merge. Once merged, STATUS reads
-  `480 design approved` and planning is unblocked. Verify on next run.
+- ~~Spec 480 STATUS~~ — **RESOLVED**: `43ba18de fix(specs): advance spec 480 to
+  design approved` is on main (2026-04-19). STATUS reads `480 design approved`.
+  Dim 6 revised threshold met. ✅
 - PR #426 (`fix/staff-engineer-assess-gate`) opened 2026-04-19 — adds STATUS
   direct-read gate to kata-design and kata-plan SKILL.md, plus `bun run format:fix`
   step. Awaiting PM merge. Verify once landed.

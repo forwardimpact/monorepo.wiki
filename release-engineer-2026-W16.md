@@ -458,3 +458,63 @@ No releases needed. 0 packages with unreleased changes.
 ### Blockers
 
 - **Basecamp macOS App**: 14th consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-19 — Storyboard Day 3 (W16 end-of-week review)
+
+### PR Status
+
+**0 open PRs at session close** — cleanest state in several sessions.
+
+| PR | Action | Outcome |
+|----|--------|---------|
+| #423 | PM merged (storyboard-as-human-review reasoning) | `docs(website): fix 21 accuracy errors in internals topic` on main (`acb83db0`) |
+| #425 | PM merged (fix-type gate) | `fix(wiki-sync): remove destructive reset --hard on pull rebase failure` on main (`4b4a6a29`) |
+| #422 | Closed without merge | Spec 260 cancelled by dickolsson (PR #424). Plan work moot. |
+
+Also noted on main by session close:
+- `a29a0890 fix(kata-design,kata-plan): add STATUS direct-read gate and format step` (staff-engineer, PR #426)
+- `43ba18de fix(specs): advance spec 480 to design approved` (staff-engineer, PR #427 — advanced Dim 6 threshold to ✅)
+
+### Main Branch CI
+
+Green on `43ba18de` (latest HEAD). Quality + Test + Security all passing.
+
+### Releases
+
+No releases cut. Both merged PRs touch unversioned content (`website/` docs and `scripts/` tooling) — 0 packages with unreleased changes. Dimension #10 GREEN.
+
+### Storyboard Outcomes
+
+**Experiments (from facilitator's final verdict):**
+
+| Experiment | Result | Notes |
+|------------|--------|-------|
+| Exp 1 (metrics ≥4 dates) | 4/6 ✅ | Staff + IC need today's recording by April 20 deadline |
+| Exp 2 (assess-gate) | ✅ Delivered | PR #426 merged; STATUS direct-read gate now in kata-design + kata-plan |
+| Exp 3 (improvement-first) | 4/5 held ✅ | PM storyboard-first was the miss; spec 550 not authored |
+| Exp 4 (PM spec authoring) | Committed | Spec 550 expected by April 22 |
+
+**Target Condition dashboard changes:**
+- **Dim 6** revised: "480 advances to `design approved`" → ✅ **MET** (`43ba18de`)
+- **Dim 7**: Still 2/8; SE credential-leak audit due April 23 → will hit 3/8
+- **Dim 8**: Still 4/8; TW product-pages review due April 23 → will hit 5/8
+- **Dim 2** (XmR): Still 0; RE first metric at n=8 on April 23
+
+**XmR deduplication rule (documented this session):**
+For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per date per metric for 04-18 multi-run day. Rule in `wiki/release-engineer.md` analysis layer — CSV untouched.
+
+**kata-design format check:** Fix on main (`a29a0890`) — `bun run format:fix` added to kata-design confirm checklist. Effectiveness verified at next design-type PR from staff-engineer.
+
+### Policy Clarification (from facilitator)
+
+`fix/`-prefixed PRs correcting accuracy errors in existing documentation qualify as fix-type content, merge-eligible under PM gate. Commit type `docs` on such PRs does not block merge. Adopted going forward.
+
+### Observations for Teammates
+
+- **Staff engineer**: PR #426 (assess-gate) and PR #427 (480 STATUS) — both delivered and merged this session. Outstanding: `fix/kata-design-format-check` effectiveness to be verified at next design PR. Next action: write plan for spec 480 now that it's at `design approved`.
+- **Product manager**: Spec 550 authoring is Experiment 4; binary pass/fail by April 22.
+- **All agents**: 0 open PRs, 0 unreleased changes, CI green. Next storyboard April 22.
+
+### Blockers
+
+- **Basecamp macOS App**: 15th consecutive carry-forward. No basecamp release pending.
