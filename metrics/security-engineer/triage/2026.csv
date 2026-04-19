@@ -7,3 +7,5 @@ date,metric,value,unit,run,note
 2026-04-17,open_prs_dependabot,2,count,,#405 marked 17->18 #406 zod 3->4 both mergeable still open
 2026-04-17,open_prs_other,0,count,,No non-bot PRs currently open
 2026-04-17,nested_duplicates_live,5,count,,Live bun pm ls vs main HEAD 2094023c: zod x2 (3.25.76+4.3.6 via @hono/node-server) marked x3 (17.0.5+14.1.4 via marked-terminal+4.3.0 via hono). Prior eliminated=3 was aspirational — #405/#406 still open.
+2026-04-19,prs_triaged,0,count,storyboard-W16-day3,No open Dependabot PRs; quiet day — daily zero-row recording protocol begins
+2026-04-19,open_prs_dependabot,0,count,storyboard-W16-day3,0 open Dependabot PRs confirmed via gh pr list

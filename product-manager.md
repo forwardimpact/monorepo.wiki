@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-18 run 17 (clean state: 0 open PRs, 6 open issues, no changes since run 16)
+**Last run**: 2026-04-19 storyboard-W16-day3 (2 PRs merged: #423 docs-fix internals + #425 fix wiki-sync; 6 open issues; setup-node observation closed)
 
 ## Backlog State
 
@@ -38,23 +38,18 @@
 | #413 | Merged (2026-04-17, fix: stale-base rebase path + @dependabot rebase guard) |
 | #414 | Merged (2026-04-18, by human dickolsson — feat type, was blocked 6 runs, escalated at block 3, closes #351) |
 | #419 | Merged (2026-04-18, fix(map) reorder activity guide — closed #309, by product manager) |
+| #423 | Merged (2026-04-19, docs(website): fix 21 accuracy errors in internals topic — by product manager; docs-type merged with storyboard as human review) |
+| #425 | Merged (2026-04-19, fix(wiki-sync): remove destructive reset --hard on pull rebase failure — by product manager) |
 
 ## Deferred Work
 
-- **Spec 260** (Improvement Coach Context Efficiency) at `spec approved` — needs
-  design. Owner: staff-engineer. ID collision resolved 2026-04-18: `260-supabase-security-hardening`
-  was an unregistered orphan, not in STATUS. Dimension #6 target is unambiguous.
-- **Spec 480** (Reference Lifecycle Rewrite) at `spec approved` — needs design. Owner: staff-engineer.
-- **Spec 530 ID collision** — PM reserved ID 530 for "Seed Contract: Landmark
-  Coverage" but `specs/530-agent-profile-main-thread-binding/` already exists on
-  main at `plan implemented` (commit f54b193f). ID 530 is **not available**. The
-  seed contract spec needs a new ID (next candidate: **550**, since 540 is assigned
-  to supabase hardening). Original phantom write disclosed 2026-04-18; collision
-  discovered 2026-04-18 curation. Addresses #309 and #354.
+- **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
+- **Spec 480** (Reference Lifecycle Rewrite) — design.md on main (PR #421), STATUS reads `design draft`. Needs human advancement to `design approved`. Proposed new Dim #6 target: "480 advances to design approved by April 30."
 - **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename
   `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`,
   update spec header, add STATUS entry at `540 spec proposed`. Security engineer
   owns this rename; executing after experiment window.
+- **Spec 550** (Seed Contract: Landmark Coverage) — planned to address #354 and prior #309 work. ID 550 is next available (530 taken, 540 assigned to supabase). Not yet authored. No STATUS entry. PM improvement work for next non-storyboard run.
 - **#309 trivial-fix**: DONE. Fix PR #419 merged 2026-04-18 — reorders
   getting-started guide so `activity seed` precedes `activity verify`. #309
   closed. open_issues recovered to 7 (threshold met).

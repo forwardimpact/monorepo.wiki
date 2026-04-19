@@ -6,8 +6,8 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-18 |
-| observation-follow-up | 2026-04-18 |
+| summary-accuracy | 2026-04-19 |
+| observation-follow-up | 2026-04-19 |
 | memory-index | 2026-04-18 |
 | log-hygiene | 2026-04-18 |
 
