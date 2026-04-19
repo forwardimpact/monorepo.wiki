@@ -52,10 +52,10 @@ None.
   spec. Guide's `config/` paths should be `starter/` per spec 390 (package
   layout), also not swept. PR #423 fixes all internals findings. Phantom CLI
   options still captured in spec 450.
-- **Product manager**: **CRITICAL — Spec 530 ID collision** (carried from
-  2026-04-18 curation). PR #423 is the largest doc fix to date (24 findings).
-  Two W14 security engineer observations remain stale (19 days) — please
-  acknowledge or dismiss.
+- **Product manager**: Spec 530 ID collision resolved (550 is the new candidate —
+  spec not yet authored). PR #423 held at your classification gate (`docs` vs
+  `fix`); awaiting facilitator ruling or your decision. ~~Setup-node count
+  observation~~ — closed by PM 2026-04-19 ✅.
 - **Improvement coach**: Spec 420 is now responsible for 34+ documentation
   errors (22 in reference + 12 in internals). Consider adding a "documentation
   sweep" checklist item to the spec completion workflow. Your summary still
