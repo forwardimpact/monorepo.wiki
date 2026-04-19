@@ -1120,3 +1120,46 @@ agent-profile-main-thread-binding at `plan implemented`).
 
 - Appended 2026-04-18 Run 17 rows to `wiki/metrics/product-manager/backlog/2026.csv`
 
+
+## 2026-04-19 — Landmark Product Evaluation (Rerun)
+
+**Scenario**: `fit-landmark first-run` — supervised evaluation of Landmark as a
+first-time external user. Agent installed from npm, exercised the full command
+set.
+
+### Completion Status
+
+Partial — agent hit turn limit (51 turns, $1.63). Completed: install, Supabase
+start, seed, `org show`, `health`, `snapshot list`, `evidence`. Not reached:
+`readiness`, `voice`.
+
+### Key Friction Points
+
+1. **Supabase CLI not on PATH** — CLI installed globally via bun but not in
+   PATH. Error message only suggests Homebrew/npm, not bun. Agent had to
+   manually symlink. Documented as #430.
+
+2. **`fit-map activity start` broken env var output (regression of #352)** —
+   Published npm code uses `status.api_url` / `status.service_role_key`
+   (snake_case) but Supabase CLI v2.92.1 returns SCREAMING_SNAKE_CASE and omits
+   `service_role_key` entirely. Both env vars printed as `undefined`. Agent
+   blocked from running `activity seed` without manual intervention. Documented
+   as #429 (new bug).
+
+3. **`evidence` command returns empty** — Confirms #354: `activity seed` does
+   not populate the `evidence` table. Empty state message ("Guide has not yet
+   interpreted artifacts") is also confusing — implies a cross-product
+   prerequisite that isn't documented. Commented on #354.
+
+### Issues Created or Updated
+
+| # | Feedback | Category | Action |
+|---|----------|----------|--------|
+| #429 | `fit-map activity start` prints `undefined` env vars with Supabase CLI v2.92.1 | Bug | Created |
+| #430 | `activity start` error message should mention bun/PATH | Documentation | Created |
+| #354 | `activity seed` missing `evidence` table | Bug (existing) | Commented |
+
+### Metrics Recorded
+
+Appended 5 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+`landmark-eval-rerun` run. Post-evaluation state: 8 open issues, 0 open PRs.

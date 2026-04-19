@@ -1,12 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 storyboard-W16-day3 (4 PRs merged: #423 docs-fix internals + #425 fix wiki-sync + #427 spec 480 design-approved + #426 assess-gate pending CI; 6 open issues; setup-node obs closed; spec 480 unblocked)
+**Last run**: 2026-04-19 landmark-eval-rerun (Landmark first-run evaluation supervised; 2 new issues filed: #429 bug activity-start undefined, #430 docs PATH error; #354 commented; 8 open issues)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#426 assess-gate — CI in progress, pending merge)
-- **Open issues**: 6 (all triaged: #331, #332, #335, #354, #357, #408)
-- **Trivial fixes without PRs**: 0
+- **Open PRs**: 0
+- **Open issues**: 8 (triaged: #331, #332, #335, #354, #357, #408, #429, #430)
+- **Trivial fixes without PRs**: 2 (#429 bug, #430 docs)
 - **Issues needing specs**: 6 (#331, #332, #335, #354, #357, #408)
 - **Untriaged issues**: 0
 
@@ -92,6 +92,7 @@
 | Summit | 2026-04-11 | All tasks + extras | 5 (#331-#335) | Enhancements + docs only |
 | Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
 | Landmark | 2026-04-12 | First-run | 7 (#352-#358) | 3 bugs, 2 features, 1 docs, 1 TBD |
+| Landmark (rerun) | 2026-04-19 | Partial (turn limit) | 2 new (#429, #430) + comment on #354 | 1 bug, 1 docs |
 
 ## Storyboard Commitments (April 2026)
 
