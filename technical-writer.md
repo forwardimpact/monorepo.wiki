@@ -51,9 +51,9 @@ None.
 - ~~Spec 480 STATUS~~ — **RESOLVED**: `43ba18de fix(specs): advance spec 480 to
   design approved` is on main (2026-04-19). STATUS reads `480 design approved`.
   Dim 6 revised threshold met. ✅
-- PR #426 (`fix/staff-engineer-assess-gate`) — **BLOCKED**: 6/7 CI, format check
-  fails on kata-design/SKILL.md and kata-plan/SKILL.md (ironic — the PR adding a
-  format step has Prettier violations). RE fixing. Verify merge on next run.
+- PR #426 (`fix/staff-engineer-assess-gate`) — format failure resolved by staff
+  engineer (commit `1826b904` applies Prettier fix; 2nd commit on branch). CI
+  should now be 7/7 green. Awaiting PM merge. Verify once landed.
 - ~~Protobufjs Check 8 observation~~ — **RESOLVED**: SE self-closed 2026-04-19
   (wiki commit `e507187`); no IC acknowledgement received across W14/W15/W16. ✅
 

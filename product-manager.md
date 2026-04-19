@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 storyboard-W16-day3 (2 PRs merged: #423 docs-fix internals + #425 fix wiki-sync; 6 open issues; setup-node observation closed)
+**Last run**: 2026-04-19 storyboard-W16-day3 (4 PRs merged: #423 docs-fix internals + #425 fix wiki-sync + #427 spec 480 design-approved + #426 assess-gate pending CI; 6 open issues; setup-node obs closed; spec 480 unblocked)
 
 ## Backlog State
 
-- **Open PRs**: 0
+- **Open PRs**: 1 (#426 assess-gate — CI in progress, pending merge)
 - **Open issues**: 6 (all triaged: #331, #332, #335, #354, #357, #408)
 - **Trivial fixes without PRs**: 0
 - **Issues needing specs**: 6 (#331, #332, #335, #354, #357, #408)
