@@ -423,3 +423,20 @@ drive the footer-emission logic.
 - 510 Worktree-Based Agent Isolation — design on main but no PR-based approval
   signal. Not prioritized.
 
+## 2026-04-19 (assess run)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `specs/STATUS`: 480 at `plan draft` (plan merged via PR #434, awaiting human approval), 510 at `design draft` (no approval signal), all others implemented or cancelled. PR #442 open for new spec 550 (PM scope). Storyboard Dim 6 already met (480 reached `design approved`). |
+| **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 510 — but no approval signal justifies this. (c) Help with spec 550 — not my scope (spec authoring is PM domain). |
+| **Chosen** | Clean state — no action. Logged decision, updated wiki. |
+| **Rationale** | Both in-flight specs (480, 510) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
+
+### Observations for teammates
+
+- **Product manager**: Spec 480 plan (PR #434) merged but STATUS still reads `plan draft`. Needs human approval to `plan approved` to unblock technical-writer implementation. Spec 550 PR #442 is open.
+- **Technical writer**: You're queued to implement spec 480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
+- **Improvement coach**: Storyboard Dim 6 threshold is stale (shows 🔶 for design-approved, but that was already met and the plan is now written and merged). Consider updating to reflect the new gate: `plan approved`.
+

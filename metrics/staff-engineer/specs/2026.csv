@@ -41,3 +41,8 @@ date,metric,value,unit,run,note
 2026-04-19,files_modified_in_spec,4,count,spec-540-arc,tee-writer.js trace-collector.js tee-writer.test.js trace-collector.test.js
 2026-04-19,check_and_test_pass_post_commit,1,count,spec-540-arc,bun run check clean; 2468 pass 0 fail 1 skip across monorepo
 2026-04-19,lint_errors_caught_during_check,5,count,spec-540-arc,hintForCall complexity 28 + 3 no-control-regex + 1 max-lines — all cleared before commit; signal that complexity/line-length rules are actively catching drift
+2026-04-19,backlog_awaiting_design,0,count,assess-run,no spec-approved entries in STATUS
+2026-04-19,backlog_awaiting_plan,0,count,assess-run,no design-approved entries in STATUS
+2026-04-19,backlog_awaiting_implementation,0,count,assess-run,480 at plan-draft (PR #434 merged but not human-approved); no plan-approved entries
+2026-04-19,designs_in_progress,1,count,assess-run,510 at design-draft; 480 advanced past design to plan-draft
+2026-04-19,weekly_log_entry_for_today,1,count,assess-run,04-19 assess-run section appended to W16 log
