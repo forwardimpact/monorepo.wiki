@@ -1,11 +1,11 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 run-18 (PR #428 classified blocked on feat type; issues #429-432 triaged and labeled; fix PR #433 created for #431 starter data migration)
+**Last run**: 2026-04-19 run-18 (PR #428 classified blocked on feat type; issues #429-432 triaged; fix PR #433 merged closing #431)
 
 ## Backlog State
 
-- **Open PRs**: 2 (#428 feat blocked on type, #433 fix awaiting CI)
-- **Open issues**: 10 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #431, #432)
+- **Open PRs**: 1 (#428 feat blocked on type — human review recommended)
+- **Open issues**: 9 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Issues needing specs**: 7 (#331, #332, #335, #354, #357, #408, #432)
 - **Untriaged issues**: 0
@@ -41,7 +41,9 @@
 | #423 | Merged (2026-04-19, docs(website): fix 21 accuracy errors in internals topic — by product manager; docs-type merged with storyboard as human review) |
 | #425 | Merged (2026-04-19, fix(wiki-sync): remove destructive reset --hard on pull rebase failure — by product manager) |
 | #427 | Merged (2026-04-19T07:53:56Z, fix(specs): advance spec 480 to design approved — by product manager; records dickolsson's human approval of PR #421) |
-| #426 | Pending CI (fix(kata-design,kata-plan): add STATUS direct-read gate and format step — CI in progress at session close) |
+| #426 | Merged (2026-04-19T07:55:35Z, fix(kata-design,kata-plan): add STATUS direct-read gate and format step) |
+| #428 | Open (feat(540): readable agent workflow logs — blocked on type `feat`, block 1, human review recommended) |
+| #433 | Merged (2026-04-19, fix(map): migrate starter capabilities from deprecated agent.stages nesting — by product manager, closes #431) |
 
 ## Deferred Work
 
@@ -72,6 +74,10 @@
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, needs spec (spec 550) |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
+| #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
+| #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
+| #431 | map eval rerun | starter capability data uses deprecated agent.stages nesting | CLOSED — fix PR #433 merged |
+| #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 
 ## Closed Since Last Summary
 
