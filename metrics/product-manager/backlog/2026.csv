@@ -133,3 +133,9 @@ date,metric,value,unit,run,note
 2026-04-20,prs_blocked,0,count,run-20-triage,no blocked PRs
 2026-04-20,issues_needing_specs,6,count,run-20-triage,#331 #332 #335 #357 #408 #432
 2026-04-20,trivial_fixes_without_pr,3,count,run-20-triage,#429 #430 #441
+2026-04-20,open_issues,14,count,storyboard-W17-day1,unchanged — #331 #332 #335 #357 #408 #429 #430 #432 #435 #436 #437 #438 #439 #441
+2026-04-20,open_prs,0,count,storyboard-W17-day1,#447 merged (JTBD fix) + #448 merged (spec STATUS) — queue clean
+2026-04-20,prs_merged,2,count,storyboard-W17-day1,#447 fix(docs) JTBD stage→phase vocabulary + #448 chore(specs) 550 approved + 560 registered
+2026-04-20,prs_blocked,0,count,storyboard-W17-day1,no blocked PRs
+2026-04-20,issues_needing_specs,6,count,storyboard-W17-day1,#331 #332 #335 #357 #408 #432 — unchanged
+2026-04-20,trivial_fixes_without_pr,3,count,storyboard-W17-day1,#429 #430 #441 — #441 flagged as structurally blocked by TW; counting pending reclassification
