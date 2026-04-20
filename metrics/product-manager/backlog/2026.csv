@@ -127,6 +127,7 @@ date,metric,value,unit,run,note
 2026-04-19,prs_blocked,1,count,run-19-triage-spec,#440 format check failed — release engineer needed
 2026-04-19,issues_needing_specs,6,count,run-19-triage-spec,#331 #332 #335 #357 #408 #432 — #354 now has spec 550
 2026-04-19,trivial_fixes_without_pr,3,count,run-19-triage-spec,#429 #430 #441 — #441 blocked on .claude/skills write permission
+2026-04-19,specs_authored,1,count,run-19-triage-spec,spec 550 (seed-contract-landmark-coverage) written for issue #354 — added retroactively at storyboard W17
 2026-04-20,open_issues,14,count,run-20-triage,#331 #332 #335 #357 #408 #429 #430 #432 #435 #436 #437 #438 #439 #441 — #354 closed by spec 550 merge
 2026-04-20,open_prs,0,count,run-20-triage,#440 and #442 both merged this run
 2026-04-20,prs_merged,2,count,run-20-triage,#440 fix(docs) accuracy + #442 spec 550 seed contract
