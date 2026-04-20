@@ -61,8 +61,7 @@ April storyboard target (3/8) met.
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: Registered 2026-04-20 (`spec draft`).
-  Directory renamed from `specs/260-supabase-security-hardening` → `specs/560-supabase-security-hardening`.
+- **Spec 560 (supabase-security-hardening)**: `spec draft` on main (PR #448 merged 2026-04-20).
   Two HIGH findings: missing webhook signature verification (GHSA class), wildcard CORS.
   Awaiting human approval to advance to `spec approved` before design work begins.
 
