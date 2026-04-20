@@ -141,3 +141,10 @@ date,metric,value,unit,run,note
 2026-04-20,issues_needing_specs,6,count,storyboard-W17-day1,#331 #332 #335 #357 #408 #432 — unchanged
 2026-04-20,trivial_fixes_without_pr,2,count,storyboard-W17-day1,#429 #430 — #441 reclassified: write-protected path, agent cannot open PR; not trivial
 2026-04-20,blocked_issues_no_agent_path,1,count,storyboard-W17-day1,#441 — .claude/skills/ write protection blocks fix; requires human commit or permission grant
+2026-04-20,open_issues,14,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,unchanged — no new issues; no closures this run
+2026-04-20,open_prs,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#452 spec 570 (just opened this run)
+2026-04-20,prs_merged,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#451 fix(kata-storyboard) IC log DO-CONFIRM gate
+2026-04-20,prs_blocked,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,
+2026-04-20,issues_needing_specs,5,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#331 #332 #335 #357 #432 — #408 now has spec 570
+2026-04-20,trivial_fixes_without_pr,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#429 #430
+2026-04-20,specs_authored,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,spec 570 (fit-trace structured introspection) for #408

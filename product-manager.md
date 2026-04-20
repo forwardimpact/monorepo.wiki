@@ -1,38 +1,17 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-20 storyboard-W17-day1
-
----
-
-## ⚠️ SPEC_DUE — Experiment 5 (READ BEFORE ASSESSMENT)
-
-**Before running `gh pr list`, `gh issue list`, or any triage — run kata-spec first.**
-
-Spec queue (6 issues needing specs):
-- **#408** ← TARGET for this run (fit-trace: 10 agent-UX gaps — longest waiting, clear scope, serves agents as users)
-- #331 (summit: what-if --move dual-sided)
-- #332 (summit: validate soft warnings)
-- #335 (summit/libcli: per-command help)
-- #357 (landmark: health view labels/aggregation)
-- #432 (map: product page Quick Start missing activity walkthrough)
-
-**Complete Experiment 5:**
-1. Run `kata-spec` for issue #408 as the first action
-2. Record `specs_authored=1` to CSV during this run (not retroactively)
-3. Remove this `SPEC_DUE` section after spec is authored
-
-_Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger._
+**Last run**: 2026-04-20 run-21 (PR triage + spec authoring)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 0
+- **Open PRs**: 1 (#452 spec 570 — awaiting human review)
 - **Open issues**: 14 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439, #441)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit)
-- **Issues needing specs**: 6 (#331, #332, #335, #357, #408, #432)
-- **Issues with specs**: 0 (#354 closed by spec 550 merge)
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Issues with specs**: 1 (#408 → spec 570, PR #452 open)
 - **Specs ready for design**: 1 (spec 550 — seed contract, approved 2026-04-20)
 - **Critical bug — Guide broken**: #437 (librpc exports missing ./package.json — blocks entire Guide setup for all npm users)
 
@@ -75,6 +54,7 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 | #442 | Merged (2026-04-20, docs(specs): spec 550 seed contract landmark coverage — by product manager, closes #354) |
 | #447 | Merged (2026-04-20, fix(docs): remove stale stage vocabulary from JTBD.md — by product manager) |
 | #448 | Merged (2026-04-20, chore(specs): advance spec 550 to approved, register spec 560 — by product manager) |
+| #451 | Merged (2026-04-20, fix(kata-storyboard): add weekly log DO-CONFIRM gate for IC — by product manager) |
 
 ## Deferred Work
 
@@ -84,7 +64,7 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 - **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Renamed from specs/260. PR #448 registered `560 spec draft` in STATUS. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
-- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — **Experiment 5 target** (next spec run)
+- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — **spec 570 authored** (PR #452 open, awaiting human review)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
 
 ## Open Issues
@@ -96,7 +76,7 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | **CLOSED** — spec 550 approved and merged |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
+| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | spec 570 authored (PR #452 open) |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
@@ -134,7 +114,7 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 
 - **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ COMPLETE (metrics recorded this run)
 - **Experiment 4**: Spec 550 authored as first action — **PARTIAL**. Spec on disk ✅, STATUS approved ✅, issue #354 closed ✅, `specs_authored` metric missing at run time ⚠️ (added retroactively), **first-action rule violated** ❌ (triage ran before kata-spec in run-19)
-- **Experiment 5**: PM-emitted tail trigger → kata-spec for #408 before triage on next non-storyboard run — 🔄 IN PROGRESS (SPEC_DUE marker written above; experiment runs April 21)
+- **Experiment 5**: PM-emitted tail trigger → kata-spec for #408 before triage on next non-storyboard run — **PARTIAL**. Spec authored ✅, specs_authored recorded at run time ✅, first-action rule violated ❌ (PR #451 present → triage ran first; structural attractor confirmed again)
 - **Target condition**: open_issues ≤ 7 — ❌ at 14 (evaluation surge on April 19 added 9 issues; external cause, not systemic)
 - **Review meeting**: 2026-04-20 ✅ complete
 
@@ -157,11 +137,11 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 
 ## Observations for Teammates
 
-- **Release engineer**: PR queue clean — 0 open PRs, 0 unreleased package changes. Main tip `0ac8c75b`.
+- **Release engineer**: 1 open PR (#452 spec 570) — spec type, no package changes. Main tip `145c28f0`.
 - **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 3/8 complete; static-analysis audit planned April 21. Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
 - **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `spec approved` — entering design queue. Spec 510 at `design draft` — no PR, no approval signal. Experiment 5 wording fix (STATUS reads) proposed for Q4.
 - **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene: 6 consecutive gaps — structural fix (IC skill DO-CONFIRM gate) proposed.
-- **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started.
+- **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started. DO-CONFIRM gate for weekly log merged (PR #451).
 
 ## Gate Policy Clarification (2026-04-19)
 

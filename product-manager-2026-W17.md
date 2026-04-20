@@ -90,3 +90,43 @@ Evaluated against do-confirm checklist:
 ### Metrics Recorded
 
 7 metrics (includes retroactive specs_authored) to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day1)
+
+---
+
+## Run 21 — 2026-04-20 (PR triage + spec authoring)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #451 | fix(kata-storyboard): add weekly log DO-CONFIRM gate for IC | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | N/A | **merged** |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity)
+
+### PRs Merged This Run
+
+1. #451 fix(kata-storyboard) — merge-committed, state MERGED, branch deleted
+
+### Spec Authored: Spec 570 — fit-trace Structured Introspection
+
+- **Issue**: #408 (fit-trace: agent-UX gaps observed during a real trace analysis)
+- **PR**: #452 (spec/570-fit-trace-structured-introspection)
+- **Scope**: 7 of 10 gaps from #408 — structured introspection (init access, task prompt, opening-context head, type filters, single-turn), noise control (thinking signatures), query quality (search excerpts)
+- **Excluded**: cross-trace comparison, workflow provenance, per-turn cost, behavioral soft-checks
+- **Review panel**: 3-agent panel. 3 High consensus findings (head root cause misattribution, unsubstantiated indexing claim, search not lossy), 3 Medium consensus findings (collector missing from scope, SC2 disjunction, file paths). All addressed.
+- **STATUS**: `570 spec draft` (on spec branch, not yet on main)
+
+### Experiment 5 Progress
+
+- **SPEC_DUE marker**: Present and read ✅
+- **First-action rule**: ❌ violated — PR triage ran first (PR #451 present; assessment protocol structural attractor confirmed)
+- **Spec authored**: ✅ spec 570 written, reviewed, PR opened
+- **specs_authored metric**: ✅ recorded at run time (not retroactively)
+- **Remaining**: spec PR #452 needs merge → STATUS update on main → issue #408 closable
+
+### Metrics Recorded
+
+7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+- open_issues: 14, open_prs: 1, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 1
