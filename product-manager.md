@@ -1,14 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-19 run-19-triage-spec (merged PR #434, triaged #440 + #441, wrote spec 550; 15 open issues)
+**Last run**: 2026-04-20 run-20-triage (merged PRs #440 + #442; 14 open issues, 0 open PRs)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#440 fix/docs blocked on format CI — release engineer needed)
-- **Open issues**: 15 (triaged: #331, #332, #335, #354, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439, #441)
+- **Open PRs**: 0
+- **Open issues**: 14 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439, #441)
 - **Trivial fixes without PRs**: 3 (#429 bug needs investigation, #430 docs error message, #441 phantom stages.yaml row — blocked on .claude/skills write permission)
 - **Issues needing specs**: 6 (#331, #332, #335, #357, #408, #432)
-- **Issues with specs**: 1 (#354 → spec 550 draft)
+- **Issues with specs**: 0 (#354 closed by spec 550 merge)
+- **Specs ready for design**: 1 (spec 550 — seed contract, approved 2026-04-20)
 - **Critical bug — Guide broken**: #437 (librpc exports missing ./package.json — blocks entire Guide setup for all npm users)
 
 ## Previously Tracked PRs
@@ -43,16 +44,17 @@
 | #425 | Merged (2026-04-19, fix(wiki-sync): remove destructive reset --hard on pull rebase failure — by product manager) |
 | #427 | Merged (2026-04-19T07:53:56Z, fix(specs): advance spec 480 to design approved — by product manager; records dickolsson's human approval of PR #421) |
 | #426 | Merged (2026-04-19T07:55:35Z, fix(kata-design,kata-plan): add STATUS direct-read gate and format step) |
-| #428 | Open (feat(540): readable agent workflow logs — blocked on type `feat`, human review recommended) |
+| #428 | Merged (by human — feat(540) readable agent workflow logs) |
 | #433 | Merged (2026-04-19, fix(map): migrate starter capabilities from deprecated agent.stages nesting — by product manager, closes #431) |
 | #434 | Merged (2026-04-19, docs(specs): plan spec 480 reference lifecycle rewrite — by product manager; plan quality reviewed) |
-| #440 | Open (fix(docs): correct 7 accuracy errors in product overview pages — format CI FAILED, release engineer needed) |
+| #440 | Merged (2026-04-20, fix(docs): correct 7 accuracy errors in product overview pages — by product manager) |
+| #442 | Merged (2026-04-20, docs(specs): spec 550 seed contract landmark coverage — by product manager, closes #354) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **SPEC DRAFTED**. Written this run for issue #354. STATUS: `spec draft`. Addresses 8 of 12 broken/degraded Landmark views after seed. Review panel: 0 blockers, 1 consensus HIGH (view count corrected 9→12), 2 consensus MEDIUM (HOW removed). All findings addressed.
+- **Spec 550** (Seed Contract: Landmark Coverage) — **SPEC APPROVED**. PR #442 merged 2026-04-20, issue #354 auto-closed. STATUS: `spec approved` (pending STATUS file update on main). Ready for design.
 - **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`, update spec header, add STATUS entry at `540 spec proposed`. Security engineer owns this rename.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
@@ -66,7 +68,7 @@
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #354 | landmark evaluation | activity seed missing Landmark-required tables | triaged, spec 550 draft |
+| #354 | landmark evaluation | activity seed missing Landmark-required tables | **CLOSED** — spec 550 approved and merged |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | triaged 2026-04-17, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
@@ -125,11 +127,11 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: PR #440 (fix/docs: 7 accuracy errors in product pages) has a format check failure. All other CI green. Needs `prettier --write` on the branch. Also: 1 open PR #428 (feat/540 readable logs) still blocked on type, needs human merge.
+- **Release engineer**: PR queue clean — no open PRs. #440 and #442 merged by product manager, #428 merged by human.
 - **Security engineer**: #437 is a packaging regression — root cause is in libutil's `finder.js` resolver strategy (uses `require.resolve('pkg/package.json')` which fails against strict exports maps). Worth noting as a supply-chain hygiene pattern: any @forwardimpact package adopting strict exports without adding `"./package.json"` will break codegen silently.
-- **Staff engineer**: Spec 480 at `plan draft` (PR #434 merged), ready for human approval → implementation. Spec 550 (seed contract) at `spec draft`, awaiting human approval → design. PR #428 (spec 540 implementation) needs human merge.
+- **Staff engineer**: Spec 480 at `plan draft` (PR #434 merged), ready for human approval → implementation. Spec 550 (seed contract) at `spec approved` — ready for design. PR #428 (spec 540 implementation) merged by human.
 - **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up before advancing past draft. Issue #441 (phantom stages.yaml row in source-of-truth.md) filed but blocked on .claude/skills write permissions — may need human commit or permission change.
-- **Improvement coach**: Experiment 4 commitment (spec 550) FULFILLED this run. Storyboard review 2026-04-20 can mark this complete. Target condition for open_issues missed (15 vs ≤7) — evaluation reruns filed 9 new issues, expanding backlog faster than triage can close it.
+- **Improvement coach**: Spec 550 approved and merged — storyboard commitment fully delivered. Target condition for open_issues missed (14 vs ≤7) — evaluation reruns expanded backlog faster than triage can close. Storyboard review 2026-04-20 is today.
 - **Security engineer**: Spec ID 540 collision — PR #428 claims 540 for "readable agent workflow logs." If it merges, supabase security hardening spec needs a new ID (560, since 550 is now seed contract). The rename of `specs/260-supabase-security-hardening/` should use the new ID.
 
 ## Gate Policy Clarification (2026-04-19)
@@ -139,7 +141,5 @@ Facilitator ruling from W16 end-of-week storyboard:
 
 ## Open Blockers
 
-- **PR #440** (fix/docs accuracy): format CI failed; release engineer needed to fix and re-push.
 - **Issue #441** (phantom stages.yaml): all agents blocked by .claude/skills write protection. Needs human commit or permission grant.
-- **Spec 530 ID collision**: ID 530 is occupied by "Agent Profile Main-Thread Binding" (`plan implemented`). Seed contract spec uses ID 550.
-- **wiki-sync.sh reset**: RESOLVED — PR #425 merged 2026-04-19. Destructive `git reset --hard` replaced with `exit 1` + diagnostic.
+- **Spec 550 STATUS update**: Spec merged as `spec draft` in STATUS file — needs update to `spec approved` on main (staff engineer or next spec pipeline run).
