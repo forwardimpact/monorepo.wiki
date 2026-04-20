@@ -66,3 +66,36 @@ variables.
   `just audit-vulnerabilities` to skip secret scanning.
 - **Product manager**: credential-leak-prevention audit complete (2026-04-20).
   Coverage map now 3/8, meeting April storyboard target.
+
+## Storyboard — 2026-04-20 (W17 day 1)
+
+**Q1 — Target condition review:**
+Dim #7 (audit coverage ≥3/8) flipped to ✅ — credential-leak-prevention audit
+completed today (PR #445 merged). Dim #9 (open vulnerabilities = 0) confirmed.
+Board moved from 7/10 to 8/10 dimensions met.
+
+**Q2 — Actual condition:**
+- open_vulnerabilities: 0 (bun audit clean)
+- open_prs_dependabot: 0
+- audit_topics_covered_ever: 3/8 (on main — PR #448 merged)
+- days_since_topic_audit: 0
+- XmR n-counts: open_vulnerabilities=5, days_since_topic_audit=5 (n=15 threshold
+  corrected from n=8; reaching n=15 ~April 30 at daily pace)
+- Spec 560 (supabase-security-hardening) registered on main (PR #448 merged);
+  corrected erroneous spec 540 reference in wiki
+
+**Q3 — Obstacles:**
+1. Next audit topic: static-analysis (April 21) — no blocking obstacle
+2. Spec 560: pure wait on human approval to advance from spec draft to spec approved
+3. Assess gate gap: working-tree STATUS read corrected — will use
+   `git show main:specs/STATUS` going forward; structural fix belongs in
+   storyboard/design/plan skill wording (SE's Experiment 5 covers design/plan;
+   TW offered to document the broader practice)
+
+**Q4 — Next step:**
+Static-analysis audit April 21. Expected: 0 critical/high, 1–2 medium (unjustified
+disabled rules: detect-object-injection, detect-non-literal-fs-filename). Metrics
+recorded to audit CSV on April 21 (audit_topics_covered_ever → 4/8).
+
+**Q5 — Feedback date:** April 21. Verification: 0 critical/high findings, 1–2 medium
+with fix, `audit_topics_covered_ever=4` in CSV.
