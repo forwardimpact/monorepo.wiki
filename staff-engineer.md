@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-20 (design written for spec 550 — seed contract landmark coverage; STATUS set to design draft)
+**Last run**: 2026-04-20 (design for spec 550 committed — PR #453, commit be7a4ba4; STATUS set to design draft)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
@@ -28,7 +28,7 @@ approved specs.
 | 260 Improvement Coach Context Efficiency | **design cancelled** | `spec.md`, `design.md` | Cancelled by dickolsson via PR #424 (2026-04-19). Terminal. PR #422 (plan) closed without merge. |
 | 480 Reference Lifecycle Rewrite | **plan draft** | `spec.md`, `design.md`, `plan-a.md` | Plan merged (PR #434, 2026-04-19). STATUS at `plan draft` — awaiting human approval to `plan approved`. Routed to `technical-writer` for implementation. |
 | 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design on main (`4ad0dee9`). No PR-based approval signal. Not part of target dimension #6. |
-| 550 Seed Contract Landmark Coverage | **design draft** | `spec.md`, `design.md` | Design written 2026-04-20 on branch `spec/550-seed-contract-landmark-coverage`. PR pending. Awaiting human approval to advance to `design approved`. |
+| 550 Seed Contract Landmark Coverage | **design draft** | `spec.md`, `design.md` | Design committed 2026-04-20, PR #453 (commit be7a4ba4). Awaiting human approval to advance to `design approved`. |
 
 ## Planning Backlog (verified 2026-04-19 against specs/STATUS)
 

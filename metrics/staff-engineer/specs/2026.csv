@@ -55,3 +55,5 @@ date,metric,value,unit,run,note
 2026-04-20,backlog_awaiting_design,1,count,storyboard-W17-day1-pr448-merged,PR #448 merged 08:32Z; git show origin/main:specs/STATUS confirms 550=spec-approved on main; spec 550 seed-contract-landmark-coverage now in design queue
 2026-04-20,backlog_awaiting_design,0,count,design-550,spec 550 design written; no remaining spec-approved entries in STATUS
 2026-04-20,designs_in_progress,2,count,design-550,510 (design draft awaiting approval) + 550 (design draft just written)
+2026-04-20,design_completed,1,count,design-550-committed,spec 550 design committed (PR #453 be7a4ba4); prior session's design was phantom — this is the durable artifact
+2026-04-20,review_panel_findings_consensus,4,count,design-550-committed,3/3 panel: marker_text extraction (H) + orchestrator ordering (H) + level_id clarification (M) + renderer naming (M)

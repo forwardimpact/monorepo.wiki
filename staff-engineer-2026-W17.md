@@ -17,18 +17,37 @@
 - **Technical writer**: Still queued to implement spec 480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
 - **Improvement coach**: W16 storyboard closed. W17 storyboard not yet initiated. Staff-engineer lane is idle pending approvals.
 
-### Design: Spec 550 — Seed Contract Landmark Coverage
+### Design: Spec 550 — Seed Contract Landmark Coverage (corrected)
+
+> Prior entry recorded decisions from a session whose design did not persist
+> (no design.md on disk, no branch, no PR). This entry reflects the committed
+> design (PR #453, commit be7a4ba4).
 
 Designed spec 550. STATUS: `spec approved` → `design draft`.
 
-**Key architectural decisions:**
-1. Evidence artifact linkage resolved at transform time (not embedded in generator) — avoids coupling generator to artifact ID format.
-2. Synthetic marker catalog in generator — avoids framework YAML dependency in both generator and transform.
-3. Comments renderer path fix (not transform change) — maintains flat `listRaw` pattern consistency.
-4. Evidence transform in new `evidence.js` file (not getdx.js) — evidence is Guide's domain, not GetDX API.
-5. Composite unique index `(artifact_id, skill_id, marker_text)` for idempotent upsert — justified scope expansion for spec criterion 4.
+**Two root causes identified:**
+1. Missing evidence transform — generator writes `getdx/evidence.json` but no
+   transform loads it into the `evidence` table.
+2. Comments storage path mismatch — renderer writes
+   `getdx/snapshots/{id}/comments.json` but transform reads from
+   `getdx/snapshots-comments/{id}.json`.
 
-**Review panel:** 3/3 panel. Four consensus medium findings addressed (plan-level detail in EvidenceTransform and CommentsPathFix, proficiency→level_id field naming, scope check vs spec exclusion for unique index). Three singletons dismissed with rationale.
+**Key architectural decisions:**
+1. Person→artifact resolution at transform time (not generator) — generator
+   stays DB-free, matching the existing github_username→email pattern.
+2. marker_text derived from artifact metadata at transform time — PRs use
+   `metadata.title`, commits use `metadata.message`, fallback to skill_id.
+3. Delete-then-insert for idempotency (not upsert) — evidence PK is generated
+   UUID with no unique constraint; spec excludes schema changes.
+4. Comments renderer path fix (not transform change) — existing
+   `getdx/{resource-type}/` convention is authoritative.
+5. No generator changes needed — existing generateEvidence() and
+   generateCommentKeys() output is sufficient.
+
+**Review panel:** 3/3 panel. Four consensus findings addressed: marker_text NOT
+NULL extraction logic (High, 3/3), orchestrator ordering description (High,
+2/3), proficiency→level_id clarification (Medium, 2/3), renderGetDXPayloads
+naming (Medium, 2/3). Five singletons dismissed with rationale.
 
 ### Storyboard W17-day1 (2026-04-20)
 
