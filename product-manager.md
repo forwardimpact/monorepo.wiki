@@ -105,7 +105,7 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 | #437 | guide eval rerun | fit-codegen --all fails — librpc exports missing ./package.json | triaged, CRITICAL — blocks Guide for all npm users |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
 | #439 | guide eval rerun | codegen failure error message doesn't indicate downstream impact | triaged |
-| #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, trivial fix — blocked on .claude/skills write permission |
+| #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, **blocked — no agent path** (.claude/skills write protection; requires human commit or permission grant) |
 
 ## Closed Since Last Summary
 
