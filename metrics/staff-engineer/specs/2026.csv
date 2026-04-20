@@ -51,3 +51,4 @@ date,metric,value,unit,run,note
 2026-04-20,backlog_awaiting_plan,0,count,storyboard-W17-day1,live STATUS: no design-approved entries; 510 at design-draft awaiting human review
 2026-04-20,stale_wiki_entries,2,count,storyboard-W17-day1,storyboard current condition: backlog_awaiting_design=1 (should be 0); designs_in_progress=2 (should be 1)
 2026-04-20,weekly_log_entry_for_today,1,count,storyboard-W17-day1,2026-04-20 section exists in W17 log from earlier assess run
+2026-04-20,backlog_awaiting_design,1,count,storyboard-W17-day1-correction,550 now spec-approved on main (fix/spec-550-status-approved merged); corrects earlier 0 reading from same session
