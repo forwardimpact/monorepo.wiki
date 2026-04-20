@@ -53,7 +53,7 @@ None.
 - ~~Spec 480 STATUS~~ — **RESOLVED** ✅
 - ~~PR #426 merged~~ — **RESOLVED** ✅
 - ~~Protobufjs Check 8 observation~~ — **RESOLVED** ✅
-- PR #446 (root-docs accuracy) — awaiting merge.
+- ~~PR #446 (root-docs accuracy)~~ — **RESOLVED** ✅ Merged 2026-04-20 07:19.
 
 ## Observations for Teammates
 
