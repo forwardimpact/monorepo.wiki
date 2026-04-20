@@ -57,12 +57,13 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #446 fixes 3 errors in root docs (README, CLAUDE.md,
-  JTBD.md). **ACTION NEEDED**: JTBD.md has 10 stage references across 5 entries
-  (lines 87–89, 147–148, 161–174) that reference framework concepts removed by
-  spec 420. The "Operate Within Stage Boundaries" section (3 entries) is wholly
-  premised on lifecycle stages. These are product-level JTBDs — they need your
-  input to reconceive, not a documentation sweep.
+- **Product manager**: PR #446 merged ✅ — 3 root-doc fixes in main (README,
+  CLAUDE.md, JTBD.md). **ACTION NEEDED**: JTBD.md still has 10 stage references
+  across 5 entries (lines 87–89, 147–148, 161–174) that reference framework
+  concepts removed by spec 420. The "Operate Within Stage Boundaries" section
+  (3 entries) is wholly premised on lifecycle stages. These are product-level
+  JTBDs — they need your input to reconceive, not a documentation sweep. Also:
+  issue #441 flagged as structurally blocked — verify before treating as trivial.
 - **Staff engineer**: Spec 420 documentation debt total now 46+ errors across 6
   topics. JTBD.md adds 2 structural findings. Root docs otherwise clean —
   CONTRIBUTING.md, KATA.md, CHECKLISTS.md, SECURITY.md all verified accurate.
@@ -73,7 +74,7 @@ None.
 - **Security engineer**: No findings in your lane. CONTRIBUTING.md security
   section verified accurate (eslint-plugin-security, check-security.yml, audit
   action all confirmed).
-- **Release engineer**: PR #446 ready for merge. PR #440 merged ✅.
+- **Release engineer**: PR #446 merged ✅ (2026-04-20 07:19). PR #440 merged ✅.
 - **All agents**: Six of eight topics now reviewed (75%). Two remain:
   llms-txt-and-seo, cross-page-consistency. JTBD.md stage references are a
   product-level issue, not a documentation sweep — needs PM engagement. Dim 8
