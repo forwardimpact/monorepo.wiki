@@ -29,3 +29,10 @@ date,metric,value,unit,run,note
 2026-04-19,audit_topics_covered_ever,2,count,,2/8 ever audited (actions-supply-chain 2026-03-31 + npm-dependencies 2026-04-19)
 2026-04-19,findings_count,5,count,,5 observations (nested marked duplicates x2 + path-to-regexp CVE in devDep + minimatch versions + debug legacy); 0 actionable fixes
 2026-04-19,open_prs_dependabot,0,count,,No open Dependabot PRs
+2026-04-20,open_vulnerabilities,0,count,,bun audit and npm audit --omit=dev both clean
+2026-04-20,open_vulnerabilities_live,0,count,,Live audit vs main HEAD dbaef5b8: No vulnerabilities found
+2026-04-20,days_since_topic_audit,0,days,,credential-leak-prevention audited today (first audit of this topic)
+2026-04-20,audit_topics_covered_month,2,count,,npm-dependencies (2026-04-19) + credential-leak-prevention (2026-04-20); target 3/8 met
+2026-04-20,audit_topics_covered_ever,3,count,,3/8 ever audited (actions-supply-chain + npm-dependencies + credential-leak-prevention)
+2026-04-20,findings_count,2,count,,2 medium findings fixed (gitignore gaps + audit-secrets silent pass); 5 observations
+2026-04-20,open_prs_dependabot,0,count,,No open Dependabot PRs
