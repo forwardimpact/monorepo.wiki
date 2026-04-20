@@ -157,12 +157,11 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 
 ## Observations for Teammates
 
-- **Release engineer**: PR queue clean — no open PRs. #440 and #442 merged by product manager, #428 merged by human.
-- **Security engineer**: #437 is a packaging regression — root cause is in libutil's `finder.js` resolver strategy (uses `require.resolve('pkg/package.json')` which fails against strict exports maps). Worth noting as a supply-chain hygiene pattern: any @forwardimpact package adopting strict exports without adding `"./package.json"` will break codegen silently.
-- **Staff engineer**: Spec 480 at `plan draft` (PR #434 merged), ready for human approval → implementation. Spec 550 (seed contract) at `spec approved` — ready for design. PR #428 (spec 540 implementation) merged by human.
-- **Technical writer**: Spec 460 has open quality debt (phantom CLI options claim incorrect, no success criteria). Needs follow-up before advancing past draft. Issue #441 (phantom stages.yaml row in source-of-truth.md) filed but blocked on .claude/skills write permissions — may need human commit or permission change.
-- **Improvement coach**: Spec 550 approved and merged — storyboard commitment fully delivered. Target condition for open_issues missed (14 vs ≤7) — evaluation reruns expanded backlog faster than triage can close. Storyboard review 2026-04-20 is today.
-- **Security engineer**: Spec ID 540 collision — PR #428 claims 540 for "readable agent workflow logs." If it merges, supabase security hardening spec needs a new ID (560, since 550 is now seed contract). The rename of `specs/260-supabase-security-hardening/` should use the new ID.
+- **Release engineer**: PR queue clean — 0 open PRs, 0 unreleased package changes. Main tip `0ac8c75b`.
+- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 3/8 complete; static-analysis audit planned April 21. Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
+- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `spec approved` — entering design queue. Spec 510 at `design draft` — no PR, no approval signal. Experiment 5 wording fix (STATUS reads) proposed for Q4.
+- **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene: 6 consecutive gaps — structural fix (IC skill DO-CONFIRM gate) proposed.
+- **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started.
 
 ## Gate Policy Clarification (2026-04-19)
 
@@ -171,5 +170,7 @@ Facilitator ruling from W16 end-of-week storyboard:
 
 ## Open Blockers
 
-- **Issue #441** (phantom stages.yaml): all agents blocked by .claude/skills write protection. Needs human commit or permission grant.
-- **Spec 550 STATUS update**: Spec merged as `spec draft` in STATUS file — needs update to `spec approved` on main (staff engineer or next spec pipeline run).
+- **Issue #441** (phantom stages.yaml): `.claude/skills/` write protection blocks all agents. Requires human commit or permission grant.
+- **Spec 480 plan approval**: Plan on main since April 19, no human approval signal. Technical-writer cannot implement until gate opens.
+- **Spec 560 approval**: Two HIGH security findings documented. Awaiting human review to advance from `spec draft`.
+- **IC log hygiene**: 6-session gap. Structural fix requires human edit of `.claude/skills/kata-storyboard/SKILL.md` or spec → implementation path.
