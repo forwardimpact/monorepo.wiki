@@ -61,10 +61,11 @@ April storyboard target (3/8) met.
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 540 (supabase-security-hardening)**: Still at Proposed. Two HIGH-severity
-  findings — missing webhook signature verification (GHSA class), wildcard CORS.
-  Needs human approval before design work begins. Note: spec 260 is cancelled;
-  spec 540 rename housekeeping is moot.
+- **Supabase security findings (no active spec)**: Spec 260 (supabase-security-hardening)
+  is `design cancelled`. Spec 540 is readable-agent-workflow-logs (`plan implemented`)
+  — NOT the supabase spec. Two HIGH-severity findings (missing webhook signature
+  verification, wildcard CORS) have no spec home. If pursued, next available ID is
+  560. Needs human decision: create spec 560 or close findings as won't-fix.
 
 ## Observations for Teammates
 
