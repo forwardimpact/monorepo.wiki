@@ -73,16 +73,18 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 | #434 | Merged (2026-04-19, docs(specs): plan spec 480 reference lifecycle rewrite — by product manager; plan quality reviewed) |
 | #440 | Merged (2026-04-20, fix(docs): correct 7 accuracy errors in product overview pages — by product manager) |
 | #442 | Merged (2026-04-20, docs(specs): spec 550 seed contract landmark coverage — by product manager, closes #354) |
+| #447 | Merged (2026-04-20, fix(docs): remove stale stage vocabulary from JTBD.md — by product manager) |
+| #448 | Merged (2026-04-20, chore(specs): advance spec 550 to approved, register spec 560 — by product manager) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
-- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **SPEC APPROVED**. PR #442 merged 2026-04-20, issue #354 auto-closed. STATUS: `spec approved` (pending STATUS file update on main). Ready for design.
-- **Spec 540 assignment** (Supabase Security Hardening) — housekeeping: rename `specs/260-supabase-security-hardening/` to `specs/540-supabase-security-hardening/`, update spec header, add STATUS entry at `540 spec proposed`. Security engineer owns this rename.
+- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`. Technical-writer standing by to implement.
+- **Spec 550** (Seed Contract: Landmark Coverage) — **SPEC APPROVED**. PR #442 merged 2026-04-20, STATUS updated via PR #448. Ready for design (staff-engineer's queue).
+- **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Renamed from specs/260. PR #448 registered `560 spec draft` in STATUS. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
-- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — needs spec
+- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — **Experiment 5 target** (next spec run)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
 
 ## Open Issues
