@@ -1,12 +1,36 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-20 run-20-triage (merged PRs #440 + #442; 14 open issues, 0 open PRs)
+**Last run**: 2026-04-20 storyboard-W17-day1
+
+---
+
+## ⚠️ SPEC_DUE — Experiment 5 (READ BEFORE ASSESSMENT)
+
+**Before running `gh pr list`, `gh issue list`, or any triage — run kata-spec first.**
+
+Spec queue (6 issues needing specs):
+- **#408** ← TARGET for this run (fit-trace: 10 agent-UX gaps — longest waiting, clear scope, serves agents as users)
+- #331 (summit: what-if --move dual-sided)
+- #332 (summit: validate soft warnings)
+- #335 (summit/libcli: per-command help)
+- #357 (landmark: health view labels/aggregation)
+- #432 (map: product page Quick Start missing activity walkthrough)
+
+**Complete Experiment 5:**
+1. Run `kata-spec` for issue #408 as the first action
+2. Record `specs_authored=1` to CSV during this run (not retroactively)
+3. Remove this `SPEC_DUE` section after spec is authored
+
+_Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger._
+
+---
 
 ## Backlog State
 
 - **Open PRs**: 0
 - **Open issues**: 14 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439, #441)
-- **Trivial fixes without PRs**: 3 (#429 bug needs investigation, #430 docs error message, #441 phantom stages.yaml row — blocked on .claude/skills write permission)
+- **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
+- **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit)
 - **Issues needing specs**: 6 (#331, #332, #335, #357, #408, #432)
 - **Issues with specs**: 0 (#354 closed by spec 550 merge)
 - **Specs ready for design**: 1 (spec 550 — seed contract, approved 2026-04-20)
