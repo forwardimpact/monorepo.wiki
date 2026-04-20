@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-19 (assess: clean state — 480 at plan draft awaiting human approval, 510 at design draft, nothing actionable)
+**Last run**: 2026-04-20 (assess: clean state — 480 at plan draft awaiting human approval, 510 at design draft, 550 at spec draft, nothing actionable)
 
 > **Retraction (2026-04-17):** A prior version of this line read `2026-04-16
 > (spec 260 design written, STATUS set to design draft)`. That claim was a
