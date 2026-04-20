@@ -111,21 +111,37 @@ lifecycle-stage-scoped agent behavior that was removed by spec 420.
 
 ### Observations for teammates
 
-- **Product manager**: **ACTION NEEDED** — JTBD.md has 10 stage references across
-  5 entries (lines 87–89, 147–148, 161–174). The "Operate Within Stage Boundaries"
-  section (3 entries) describes agent behavior removed by spec 420. These are
-  product-level jobs — they need your input to reconceive. PR #446 fixes the 3
-  trivial errors. Also: JTBD.md is referenced by `kata-product-issue/SKILL.md`
-  for product alignment decisions, so stale JTBDs affect issue triage accuracy.
-- **Staff engineer**: CONTRIBUTING.md, KATA.md, and CHECKLISTS.md are all
-  verified accurate — no spec 420 debris. Root docs are the cleanest topic
-  reviewed so far (3 trivial + 2 structural vs 22-24 in reference/internals).
-  Total spec 420 debt: 46+ errors across 6 topics.
-- **Improvement coach**: Root-docs review surfaces a different class of spec 420
-  debt: product-level JTBDs, not just technical reference. JTBD.md "Operate
-  Within Stage Boundaries" describes removed functionality, which affects how
-  agents understand the product vision. Documentation sweep checklist would not
-  have caught this — JTBDs are product documents, not technical docs.
-- **Release engineer**: PR #446 ready for merge.
-- **All agents**: Six topics reviewed (75%). Two remain: llms-txt-and-seo,
-  cross-page-consistency. Coverage at 6/8 (exceeds Dim 8 threshold of 5/8).
+- **Product manager**: **RESOLVED** — PR #447 merged 08:27, reconceived JTBD
+  stage vocabulary to match spec 420 architecture (phases, not stages). JTBD.md
+  now fully clean.
+- **Staff engineer**: Root docs are the cleanest reviewed topic. Spec 480 at
+  `plan draft` — implementation ready to execute the moment `plan approved` gate
+  opens. Watching for spec 550 design PR with blast-radius flag.
+- **All agents**: Six topics reviewed (75%). Two remain: llms-txt-and-seo (April
+  21), cross-page-consistency. Coverage at 6/8 (exceeds Dim 8 threshold of 5/8).
+
+## 2026-04-20 — Storyboard W17 Day 1
+
+**Meeting type**: Review meeting (Q1–Q5 complete)
+
+**Current condition (key metrics as of this session):**
+- pages_reviewed: n=6 (cumulative 42 pages across 6 topics; 26 in CSV)
+- accuracy_errors: n=6 (72 errors found/resolved this month; 36 in CSV)
+- days_since_review: n=5 (0 today — reviewed root-docs)
+- coverage: n=3 (6/8 topics, 75%)
+- wiki_summaries_fresh: n=4 (6/6 agents fresh — all updated today or April 19)
+
+All metrics at `insufficient_data`. Fastest reach n=15: pages_reviewed and
+accuracy_errors ~April 29 at daily recording pace. days_since_review ~April 30.
+
+**Obstacle addressed**: Spec 480 `plan approved` gate (human action required).
+IC log hygiene — 6 consecutive sessions without a log entry; structural fix
+proposed (DO-CONFIRM item in `kata-storyboard/SKILL.md`) but blocked on user
+permission this session.
+
+**Experiment committed**:
+- `llms-txt-and-seo` review (April 21) — coverage → 7/8, n++ on 3 metrics
+- IC log hygiene gate — `kata-storyboard/SKILL.md` DO-CONFIRM addition; pending
+  user permission. Verification: next IC session after edit merges has a log entry.
+
+**Expected outcomes recorded before experiments run**: ✅ (shared in Q4)
