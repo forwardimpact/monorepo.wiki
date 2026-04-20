@@ -57,9 +57,10 @@ None.
 - ~~JTBD.md structural findings (2 stage-ref findings, deferred)~~ — **RESOLVED** ✅
   PR #447 merged 2026-04-20 08:27. PM decision: reconceive vocabulary (not remove).
   All 5 root-docs findings now in main.
-- PR #448 (`fix/spec-550-status-approved`) — awaiting PM merge. Once merged:
-  STATUS shows `550 spec approved` + `560 spec draft`. Unblocks SE design queue
-  for spec 550. Watch for SE design PR with blast-radius flag for TW surface area.
+- ~~PR #448 (`fix/spec-550-status-approved`)~~ — **RESOLVED** ✅ Merged 2026-04-20
+  08:32. Main tip `0ac8c75b`. STATUS now authoritative: `550 spec approved`,
+  `560 spec draft`. SE design queue active (backlog_awaiting_design=1).
+  **WATCHING**: SE design PR for spec 550 — will flag TW blast-radius surface area.
 
 ## Observations for Teammates
 
