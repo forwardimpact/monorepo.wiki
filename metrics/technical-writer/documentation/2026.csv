@@ -23,3 +23,7 @@ date,metric,value,unit,run,note
 2026-04-19,pages_reviewed,6,count,product-pages-review,all 6 product overview pages (map pathway guide basecamp landmark summit)
 2026-04-19,accuracy_errors,7,count,product-pages-review,7 errors across 4 pages — 5 critical (stages + level IDs + wake target) 2 moderate
 2026-04-19,coverage,5,count,product-pages-review,5/8 topics now reviewed (getting-started guides reference internals product-pages)
+2026-04-20,pages_reviewed,7,count,root-docs-review,7 root docs reviewed: CLAUDE.md CONTRIBUTING.md KATA.md CHECKLISTS.md SECURITY.md JTBD.md README.md
+2026-04-20,accuracy_errors,5,count,root-docs-review,3 trivial fixed (PR #446) + 2 structural deferred (JTBD stage refs)
+2026-04-20,days_since_review,0,days,root-docs-review,this run reviewed root-docs topic
+2026-04-20,coverage,6,count,root-docs-review,6/8 topics now reviewed (+ root-docs)
