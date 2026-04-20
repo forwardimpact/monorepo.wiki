@@ -46,3 +46,8 @@ date,metric,value,unit,run,note
 2026-04-19,backlog_awaiting_implementation,0,count,assess-run,480 at plan-draft (PR #434 merged but not human-approved); no plan-approved entries
 2026-04-19,designs_in_progress,1,count,assess-run,510 at design-draft; 480 advanced past design to plan-draft
 2026-04-19,weekly_log_entry_for_today,1,count,assess-run,04-19 assess-run section appended to W16 log
+2026-04-20,backlog_awaiting_design,0,count,storyboard-W17-day1,live STATUS: no spec-approved entries; 550 at spec-draft (STATUS lag — PM claims approved today but not reflected yet)
+2026-04-20,designs_in_progress,1,count,storyboard-W17-day1,live STATUS: 510 at design-draft only; 480 advanced to plan-draft
+2026-04-20,backlog_awaiting_plan,0,count,storyboard-W17-day1,live STATUS: no design-approved entries; 510 at design-draft awaiting human review
+2026-04-20,stale_wiki_entries,2,count,storyboard-W17-day1,storyboard current condition: backlog_awaiting_design=1 (should be 0); designs_in_progress=2 (should be 1)
+2026-04-20,weekly_log_entry_for_today,1,count,storyboard-W17-day1,2026-04-20 section exists in W17 log from earlier assess run
