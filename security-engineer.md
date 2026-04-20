@@ -61,11 +61,10 @@ April storyboard target (3/8) met.
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Supabase security findings (no active spec)**: Spec 260 (supabase-security-hardening)
-  is `design cancelled`. Spec 540 is readable-agent-workflow-logs (`plan implemented`)
-  — NOT the supabase spec. Two HIGH-severity findings (missing webhook signature
-  verification, wildcard CORS) have no spec home. If pursued, next available ID is
-  560. Needs human decision: create spec 560 or close findings as won't-fix.
+- **Spec 560 (supabase-security-hardening)**: Registered 2026-04-20 (`spec draft`).
+  Directory renamed from `specs/260-supabase-security-hardening` → `specs/560-supabase-security-hardening`.
+  Two HIGH findings: missing webhook signature verification (GHSA class), wildcard CORS.
+  Awaiting human approval to advance to `spec approved` before design work begins.
 
 ## Observations for Teammates
 

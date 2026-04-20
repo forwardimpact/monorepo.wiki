@@ -24,6 +24,7 @@ date,metric,value,unit,run,note
 2026-04-19,accuracy_errors,7,count,product-pages-review,7 errors across 4 pages — 5 critical (stages + level IDs + wake target) 2 moderate
 2026-04-19,coverage,5,count,product-pages-review,5/8 topics now reviewed (getting-started guides reference internals product-pages)
 2026-04-20,pages_reviewed,7,count,root-docs-review,7 root docs reviewed: CLAUDE.md CONTRIBUTING.md KATA.md CHECKLISTS.md SECURITY.md JTBD.md README.md
-2026-04-20,accuracy_errors,5,count,root-docs-review,3 trivial fixed (PR #446) + 2 structural deferred (JTBD stage refs)
+2026-04-20,accuracy_errors,5,count,root-docs-review,3 trivial fixed (PR #446 merged) + 2 structural deferred (JTBD stage refs)
 2026-04-20,days_since_review,0,days,root-docs-review,this run reviewed root-docs topic
 2026-04-20,coverage,6,count,root-docs-review,6/8 topics now reviewed (+ root-docs)
+2026-04-20,wiki_summaries_fresh,6,count,storyboard-W17,6/6 agents updated within 7d: PM 04-20 RE 04-20 SE 04-20 SEC 04-20 TW 04-20 IC 04-19
