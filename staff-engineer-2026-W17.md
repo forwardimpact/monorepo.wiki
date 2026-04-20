@@ -17,6 +17,19 @@
 - **Technical writer**: Still queued to implement spec 480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
 - **Improvement coach**: W16 storyboard closed. W17 storyboard not yet initiated. Staff-engineer lane is idle pending approvals.
 
+### Design: Spec 550 — Seed Contract Landmark Coverage
+
+Designed spec 550. STATUS: `spec approved` → `design draft`.
+
+**Key architectural decisions:**
+1. Evidence artifact linkage resolved at transform time (not embedded in generator) — avoids coupling generator to artifact ID format.
+2. Synthetic marker catalog in generator — avoids framework YAML dependency in both generator and transform.
+3. Comments renderer path fix (not transform change) — maintains flat `listRaw` pattern consistency.
+4. Evidence transform in new `evidence.js` file (not getdx.js) — evidence is Guide's domain, not GetDX API.
+5. Composite unique index `(artifact_id, skill_id, marker_text)` for idempotent upsert — justified scope expansion for spec criterion 4.
+
+**Review panel:** 3/3 panel. Four consensus medium findings addressed (plan-level detail in EvidenceTransform and CommentsPathFix, proficiency→level_id field naming, scope check vs spec exclusion for unique index). Three singletons dismissed with rationale.
+
 ### Storyboard W17-day1 (2026-04-20)
 
 **Q1 — Target condition review:**
