@@ -130,3 +130,41 @@ Evaluated against do-confirm checklist:
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 - open_issues: 14, open_prs: 1, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 1
+
+---
+
+## Run 22 — 2026-04-20 (PR triage)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #452 | docs(specs): spec 570 fit-trace structured introspection | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved | **merged** |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity)
+
+### Spec Review: Spec 570
+
+Evaluated against do-confirm checklist:
+- Problem stated first, backed by evidence: **pass** — 7 gaps with real grep commands from issue #408 investigation
+- Scope names specific entities + exclusions: **pass** — collector/query/CLI in libeval; 4 explicit exclusions with reasoning
+- Success criteria verifiable: **pass** — 8 criteria with concrete commands and observable behaviors
+- No implementation details leaked: **pass** — describes capabilities and outcomes, not mechanisms
+- Prior 3-agent panel review: 3 HIGH + 3 MEDIUM findings, all addressed in current version
+- Target status recommendation: `spec draft` (awaiting human approval to advance to `spec approved`)
+
+### PRs Merged This Run
+
+1. #452 spec 570 — squash-merged, state MERGED, branch deleted
+
+### Experiment 5 Status Update
+
+- spec PR #452 now merged → STATUS `570 spec draft` on main ✅
+- Issue #408 has 3 remaining gaps not covered by spec 570 (cross-trace, provenance, cost) — not auto-closable without human decision
+
+### Metrics Recorded
+
+7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+- open_issues: 14, open_prs: 0, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0

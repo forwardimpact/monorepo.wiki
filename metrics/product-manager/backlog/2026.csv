@@ -148,3 +148,10 @@ date,metric,value,unit,run,note
 2026-04-20,issues_needing_specs,5,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#331 #332 #335 #357 #432 — #408 now has spec 570
 2026-04-20,trivial_fixes_without_pr,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,#429 #430
 2026-04-20,specs_authored,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24664546095,spec 570 (fit-trace structured introspection) for #408
+2026-04-20,open_issues,14,count,run-22-triage,unchanged — spec 570 merged but #408 has 3 remaining gaps (cross-trace, provenance, cost); not auto-closable
+2026-04-20,open_prs,0,count,run-22-triage,#452 spec 570 merged this run
+2026-04-20,prs_merged,1,count,run-22-triage,#452 docs(specs) spec 570 fit-trace structured introspection
+2026-04-20,prs_blocked,0,count,run-22-triage,no blocked PRs
+2026-04-20,issues_needing_specs,5,count,run-22-triage,#331 #332 #335 #357 #432
+2026-04-20,trivial_fixes_without_pr,2,count,run-22-triage,#429 #430
+2026-04-20,specs_authored,0,count,run-22-triage,no new specs this run — triage only
