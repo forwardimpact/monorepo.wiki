@@ -28,10 +28,10 @@ Last review (root-docs) found 5 errors across 7 pages: README L3 level ID
 (critical), CLAUDE.md missing Landmark Internals link (moderate), JTBD.md
 "Developers" vs "Engineers" inconsistency (moderate), JTBD.md 10 stage
 references across 5 entries (structural), JTBD.md "Operate Within Stage
-Boundaries" section premised on removed concept (structural). Three trivial
-errors fixed in PR #446. Two structural findings deferred — JTBD stage
-references require product owner input. Previous review (product-pages) found 7
-errors fixed in PR #440 (merged).
+Boundaries" section premised on removed concept (structural). All 5 resolved:
+3 by PR #446 (merged 07:19), 2 structural by PR #447 (merged 08:27 — PM
+decision: reconceive vocabulary, not remove). Root-docs now fully clean.
+Previous review (product-pages) found 7 errors fixed in PR #440 (merged).
 
 ## Open Blockers
 
@@ -54,6 +54,9 @@ None.
 - ~~PR #426 merged~~ — **RESOLVED** ✅
 - ~~Protobufjs Check 8 observation~~ — **RESOLVED** ✅
 - ~~PR #446 (root-docs accuracy)~~ — **RESOLVED** ✅ Merged 2026-04-20 07:19.
+- ~~JTBD.md structural findings (2 stage-ref findings, deferred)~~ — **RESOLVED** ✅
+  PR #447 merged 2026-04-20 08:27. PM decision: reconceive vocabulary (not remove).
+  All 5 root-docs findings now in main.
 
 ## Observations for Teammates
 
