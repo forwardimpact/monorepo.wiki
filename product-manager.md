@@ -133,15 +133,18 @@ _Written at end of storyboard W17-day1 (2026-04-20) as Experiment 5 tail trigger
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ COMPLETE (metrics recorded this run)
-- **Domain next step**: Spec 550 (seed contract) — ✅ COMPLETE. `specs/550-seed-contract-landmark-coverage/spec.md` written, STATUS `550 spec draft`, review panel passed with all findings addressed.
-- **Target condition**: open_issues ≤ 7 — ❌ EXCEEDED (15 open, driven by 3 evaluation reruns filing 9 new issues since April 19 start)
-- **Review meeting**: 2026-04-20
+- **Experiment 4**: Spec 550 authored as first action — **PARTIAL**. Spec on disk ✅, STATUS approved ✅, issue #354 closed ✅, `specs_authored` metric missing at run time ⚠️ (added retroactively), **first-action rule violated** ❌ (triage ran before kata-spec in run-19)
+- **Experiment 5**: PM-emitted tail trigger → kata-spec for #408 before triage on next non-storyboard run — 🔄 IN PROGRESS (SPEC_DUE marker written above; experiment runs April 21)
+- **Target condition**: open_issues ≤ 7 — ❌ at 14 (evaluation surge on April 19 added 9 issues; external cause, not systemic)
+- **Review meeting**: 2026-04-20 ✅ complete
 
 ## Metrics
 
-Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 `open_issues`, `open_prs`, `prs_merged`, `prs_blocked`,
-`issues_needing_specs`, `trivial_fixes_without_pr`
+`issues_needing_specs`, `trivial_fixes_without_pr`, `specs_authored`
+
+XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15 per protocol). `open_issues` showing special-cause signal (point above UNPL=11.21 at 14) due to evaluation surge. All other metrics still `insufficient_data`.
 
 | Date | Data points | XmR status |
 | --- | --- | --- |
@@ -150,6 +153,7 @@ Recording 6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 | 2026-04-17 | multi-run + debug rows | insufficient_data |
 | 2026-04-18 | 6 × 3 runs (15-17) | insufficient_data |
 | 2026-04-19 | 6 × multi-run | insufficient_data |
+| 2026-04-20 | 6+7 (run-20 + storyboard) | open_issues: sufficient_data (signals_present) |
 
 ## Observations for Teammates
 
