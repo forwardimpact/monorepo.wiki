@@ -34,3 +34,47 @@ No releases needed. 0 packages with unreleased changes across all 15 publishable
 ### Blockers
 
 - **Basecamp macOS App**: 18th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-20 / Storyboard W17-day1
+
+### Q1 — Target condition review
+
+Dimension 10 (release freshness ≤7 days) comfortably met — 0 unreleased changes, 0 open PRs, CI green. No revision needed. Dim 7 flipped to ✅ (security-engineer hit 3/8 audit coverage). Dim 6 storyboard label stale — proposed update to "plan draft, awaiting human approval." PR #446 confirmed already merged before my Q1 report (misread TW's earlier message).
+
+### Q2 — Actual condition
+
+**Measured (CI run 24653654283, commit 3f3343c7):**
+- open_prs_needing_rebase: 0
+- formatting_regressions_fixed: 0
+- packages_with_unreleased_changes: 0
+- ci_status_green: 1
+- max_package_staleness_days: 0
+
+All 5 metrics recorded to CSV (2 rows today — morning run 24651895608 + storyboard session). n-counts post-session: 10 / 10 / 10 / 10 / 9.
+
+**Key pipeline events:**
+- PR #447 (JTBD.md stage vocabulary fix) merged 08:27Z
+- PR #448 (spec 550 approved + spec 560 registered) merged 08:32Z — caught the branch-read false-start from staff-engineer and security-engineer; both retracted cleanly
+- `fix/spec-550-status-approved` branch: rebased 3 sessions without a PR → flagged → PR #448 opened by CI bot → all 7 checks green → merged
+
+**XmR recalibration:** Storyboard footnote said n=8 = sufficient_data; protocol says n=15. Flagged; all agents aligned. My fastest 4 metrics reach n=15 ~April 23.
+
+### Q3 — Obstacles
+
+1. **Recording cadence risk (Dim 2):** Low. n=10 after today; need 5 more. At ~2/day → April 23. Gap day needed to miss April 30 target. Acceptable risk.
+2. **PR existence check (skill gap):** `kata-release-readiness` Step 1 uses `--state open` which misses mid-session PRs. Confirmed skill gap, not one-time error. Fix ready.
+3. **Escalation latency:** Storyboard obstacle based solely on PR #414. PR #428 resolved in 1 block, 0 post-escalation runs. Pattern may have improved but 1 data point is not a pattern. Obstacle framing updated; monitoring.
+
+### Q4 — Next step
+
+Skill fix: add `gh pr list --state all --head <branch-name>` note to `kata-release-readiness` Step 1. Opened as PR #449 this session. All 7 checks green. Awaiting PM merge.
+
+### Q5 — Feedback date
+
+Today. PR #449 open, 7/7 green, MERGEABLE. Verification: PR merges cleanly; `kata-release-readiness/SKILL.md` Step 1 contains the branch-specific check note on main.
+
+### Blockers
+
+- **PR #449** open, awaiting PM merge — `fix(kata-release-readiness): add branch-specific PR existence check`
+- **Basecamp macOS App**: 19th consecutive carry-forward. No basecamp release pending.
+- **Spec 480 plan approval**: Not my gate, but TW's implementation PR will hit the pipeline when it opens. Monitoring.
