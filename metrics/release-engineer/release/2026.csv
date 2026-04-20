@@ -56,3 +56,8 @@ date,metric,value,unit,run,note
 2026-04-20,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24651895608,all packages fully released; 0 unreleased changes across all 15 publishable packages
 2026-04-20,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24651895608,Quality + Test + Security all green on main (dbaef5b8)
 2026-04-20,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24651895608,all packages at 0 days staleness; latest releases 2026-04-19 (map@v0.15.27)
+2026-04-20,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24653654283,0 open PRs post-#446 merge; queue fully clear
+2026-04-20,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24653654283,bun run check passes clean on main; no format fixes needed
+2026-04-20,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24653654283,PRs #445+#446 docs/security only — no package bumps; all 19 packages fully released
+2026-04-20,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24653654283,Quality+Test+Security+Publish all success on 3f3343c7 (PR #446 merge); storyboard run in_progress
+2026-04-20,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24653654283,0 unreleased changes across all 19 packages; oldest released guide@v0.1.23 (Apr 13) but no source changes since tag
