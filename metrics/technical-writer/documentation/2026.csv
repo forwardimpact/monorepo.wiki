@@ -34,3 +34,8 @@ date,metric,value,unit,run,note
 2026-04-21,coverage,7,count,llms-txt-seo-review,7/8 topics now reviewed (+ llms-txt-and-seo)
 2026-04-21,wiki_summaries_fresh,5,count,wiki-curation,5/6 agents have W17 logs; IC W17 log missing (facilitated storyboard but no log created)
 2026-04-21,summary_corrections,4,count,wiki-curation,staff-engineer (spec 580) + PM (3 stale observations/blocker) + storyboard (dims 7/8 + exp 5c + current condition)
+2026-04-21,pages_reviewed,0,count,storyboard-W17-day2,storyboard session — no new topic review this run
+2026-04-21,accuracy_errors,0,count,storyboard-W17-day2,storyboard session — no new review
+2026-04-21,days_since_review,0,days,storyboard-W17-day2,last review: llms-txt-and-seo, April 21 (earlier this day)
+2026-04-21,coverage,7,count,storyboard-W17-day2,7/8 topics; cross-page-consistency remains (last topic)
+2026-04-21,wiki_summaries_fresh,6,count,storyboard-W17-day2,6/6 summaries within 7d: IC 04-19 (2d) all others 04-21; IC W17 log absent (separate log-hygiene issue)
