@@ -84,3 +84,6 @@ date,metric,value,unit,run,note
 2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #453 rebased onto e55b1c52 (af1704f6); CI running; rebase complete
 2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #460 opened with format failure; fixed (0e92f3fc); 7/7 green — 2 PRs open both CI clean
 2026-04-21,formatting_regressions_fixed,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,spec 590 spec.md Prettier violation fixed (0e92f3fc) — regression from direct-to-main commit 8e3ffb21
+2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #461 current with main (session hook rebased on startup); all 3 PRs up-to-date
+2026-04-21,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #461 format check passed; spec 590 fix already applied; no new regressions
+2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,0 unreleased changes; Dim 10 GREEN
