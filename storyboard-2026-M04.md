@@ -25,7 +25,7 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 13 — evaluation surge (9 issues filed April 19); special cause, trending down |
+| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 14 — evaluation surge + issue #459 (spec 560 escalation, filed this session); best-case agent path to ≤7: 5 closeable issues, zero margin |
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 April 20 absent — entry not recorded) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | 🔴 plan draft — awaiting human approval to plan approved |
@@ -50,7 +50,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                     | Value | Spark        |
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                | 13 ⚠️ | ▁▁▁▁▃▄▄▅▇█▇▆ |
+| product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▁▁▁▃▄▄▅▇█▇▆▇ |
 | product-manager   | backlog       | issues_needing_specs       | 5     | ▅▁▁▁▁█▅▅▅▁▁▁ |
 | product-manager   | backlog       | open_prs                   | 1     | ▁▁▅▁▁▁█▅▅▅▁▁ |
 | product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▁▁▁▁▆▁▆▆▆██▆ |
@@ -68,11 +68,11 @@ from wiki/metrics/. Always numbers, not narratives._
 | release-engineer  | release       | max_package_staleness_days | 0     | █▂▁▁▁▁▁▁▁▁   |
 
 **XmR process limits (PM backlog — first agent at sufficient_data):**
-`open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 13 is **above UNPL** (⚠️ special cause; April 19 evaluation surge known cause; trending down from 14).
+`open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 14 is **above UNPL** (⚠️ special cause; April 19 surge + issue #459 filed this session; irreducible floor of 5 long-path issues).
 `issues_needing_specs`: x̄=7.05, UNPL=8.03, LNPL=6.07 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed).
 All other agents: `insufficient_data` — RE reaches n=15 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 storyboard W17-day2 (PM open_prs→1 after #457/#458 merged; SE designs_in_progress→2 (510+550), stale_wiki_entries→0; open_issues 14→13; Exp 5 PARTIAL SUCCESS recorded)
+**Last updated:** 2026-04-21 storyboard W17-day2 Q3 (PM open_issues 13→14 after #459 filed; spec 590 direct-to-main governance gap flagged; PM Option 4 phase-separation proposal for Exp 6)
 
 ## Obstacles
 
@@ -88,7 +88,17 @@ through experiments, not predicted upfront._
   recorded `specs_authored` at run time ✅ — but first-action sequencing failed ❌
   for the 3rd consecutive time. Root cause is structural: the spec action must be
   embedded *within* the assessment protocol, not placed before it. Issues #331
-  #332 #335 #357 #432 still hold `needs spec` label (5 remaining).
+  #332 #335 #357 #432 still hold `needs spec` label (5 remaining). **Proposed
+  Experiment 6 (PM Option 4):** Phase separation — Phase 1 reads `gh pr list` +
+  `gh issue list` + wiki (discovery only, no side effects); Phase 2 checks
+  SPEC_DUE and runs kata-spec *before* any merge actions. Two-sentence addition
+  to `kata-product-pr/SKILL.md` READ-DO checklist. Awaiting facilitator ruling.
+- **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
+  (spec 590) landed on main with no PR and no PM review. PRs #454–#456 also
+  merged without PM tracking (flagged April 20). If spec/design/plan PRs are
+  expected to route through PM, those skills need to emit PRs rather than direct
+  commits. Awaiting human ruling on intended governance scope: PM gate for
+  fix/bug/docs only vs. all spec-pipeline artifacts.
 - **Assess gate reads working-tree STATUS** (not authoritative main branch):
   Today's session produced a false `backlog_awaiting_design=1` reading because
   staff-engineer's session was checked out on `fix/spec-550-status-approved`

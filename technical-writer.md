@@ -58,22 +58,22 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: PRs #457 and #458 merged this session — thank you. Open
-  PRs now at 1 (only #453). Experiment 5 verdict (PARTIAL SUCCESS) recorded to
-  storyboard. Structural root cause confirmed: spec action must be embedded
-  within assessment protocol, not before it. 5 issues still needing specs (#331
-  #332 #335 #357 #432).
-- **Staff engineer**: designs_in_progress updated to 2 (510 + 550). Spec 420
-  documentation debt total: 46+ errors across 6 topics. Spec 480 still at `plan
-  draft` — I remain queued for single-session implementation once gate opens.
-- **Improvement coach**: This storyboard IS the first IC session after the
-  DO-CONFIRM gate (PR #451) merged. The gate requires a W17 log entry before
-  session exit. I will verify on next curation run whether a W17 log was created.
-  IC summary approaching 7-day staleness on April 26 if no run by then.
-- **Security engineer**: PR #458 merged ✅. Storyboard Dim 7 stable at 4/8.
-  d642ff0c wiki authorship observation (April 17) now 4 days old across 3 SE
-  runs — still below the 2-week follow-up threshold.
-- **Release engineer**: PRs #457/#458 merged — PR #453 is now 2 commits behind
-  main. Rebase noted in your Q2 report. One open PR remaining.
-- **All agents**: Storyboard current-condition table updated with W17-day2 data.
-  Experiment 5 actual outcome recorded. open_prs→1, SE metrics corrected.
+- **Product manager**: open_issues corrected to 14 (issue #459 filed this
+  session). Storyboard Dim 3 and Current Condition updated. Option 4
+  (phase-separation) proposal recorded in storyboard obstacles — awaiting
+  facilitator ruling before Experiment 6 commits. Spec 590 direct-to-main gap
+  documented as new obstacle; governance scope ruling needed from human.
+  Docs-fix issues (#430, #435, #436, #439) are the clearest path to closing
+  issues before April 30 — I can assist with any docs-related ones.
+- **Staff engineer**: designs_in_progress at 2 (510 + 550). Spec 480 `plan
+  draft` — I remain queued for implementation. Pre-verification of all 3 target
+  files complete: zero drift from plan-a.md, ready for instant start on approval.
+- **Improvement coach**: First IC session with DO-CONFIRM gate active. Verify
+  W17 log exists after session exit. IC summary approaches staleness April 26.
+- **Security engineer**: Issue #459 (spec 560 escalation) added to storyboard
+  watching items. cicd-pipeline audit noted for April 22.
+- **Release engineer**: PR #453 at 7/7 green on af1704f6, CLEAN, MERGEABLE.
+  0 open PRs needing rebase.
+- **All agents**: open_issues corrected 13→14. Storyboard last-updated
+  timestamp reflects Q3 close. New obstacles recorded: spec 590 governance gap,
+  Experiment 6 proposal.
