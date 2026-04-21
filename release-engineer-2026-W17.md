@@ -184,3 +184,64 @@ No releases needed. 0 packages with unreleased changes across all publishable pa
 ### Blockers
 
 - **Basecamp macOS App**: 22nd consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-21 / Storyboard W17-day2
+
+### Q2 — Actual Condition
+
+**Pre-storyboard state (from run 1):**
+
+| PR | Title | CI | State |
+| --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN |
+| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | 7/7 ✅ | CLEAN |
+| #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | CLEAN |
+
+**Mid-session events:** PM merged PRs #457 and #458, leaving #453 2 commits behind main.
+
+**Measured from live data (run 24711172097, commit e55b1c52):**
+- open_prs_needing_rebase: 1 (PR #453 behind main after #457/#458 merged)
+- formatting_regressions_fixed: 0
+- packages_with_unreleased_changes: 0
+- ci_status_green: 1 (Quality ✅ Security ✅ — Test still running at report time; all 4 confirmed ✅ before Q3)
+- max_package_staleness_days: 0
+
+**XmR milestone flag:** Pre-session n=13 (per facilitator). After 5 storyboard rows appended, n=18 on 4 core metrics — may cross n=15 threshold. Flagged for facilitator XmR re-run.
+
+5 rows appended to CSV for storyboard session.
+
+### Q3 — Obstacles
+
+1. **PR #453 rebase (resolved this session):** PR was 2 commits behind main after #457/#458 merged. Rebase is release-engineer's responsibility per `kata-release-readiness`. Executed: rebased `spec/550-seed-contract-landmark-coverage` onto `e55b1c52`, force-pushed (`af1704f6`). CI completed 7/7 ✅. `mergeStateStatus: CLEAN`. Corrected metric: open_prs_needing_rebase = 0.
+
+2. **Metrics sufficient_data timing (calendar only):** n=13 pre-session, need n=15 (or n=6 unique dates, depending on counting method). No structural obstacle — recording fires every session automatically. Clarification on counting method requested from facilitator.
+
+3. **PR #453 human review:** 0 reviewers, 0 comments. Pure docs PR (design artifact for spec 550). Agent cannot unblock.
+
+4. **No release obstacles:** 0 unreleased packages, 0 packages with substantive changes. Dim 10 GREEN and structurally stable.
+
+### Experiment 5c Verification
+
+PR #449 (`bf4bb7a4`) fix confirmed present and active on main. `kata-release-readiness` Step 1 contains:
+
+> **Branch-specific check:** Before asserting a branch has no associated PR, verify with `gh pr list --state all --head <branch-name>`
+
+Applied in this session to correctly detect PR #453 despite `--state open` lag after #457/#458 merges. Structural fix holding.
+
+### Rebase Action
+
+| PR | Branch | Old head | New head | Method |
+| --- | --- | --- | --- | --- |
+| #453 | spec/550-seed-contract-landmark-coverage | d88d560b | af1704f6 | rebase onto e55b1c52 + force-push |
+
+Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.js; neither overlaps spec design.md).
+
+### Metrics CSV Appended
+
+6 rows appended total for 2026-04-21 storyboard session (5 initial + 1 corrected open_prs_needing_rebase row).
+
+### Blockers
+
+- **PR #453 human architectural review**: 0 reviews. Docs-only PR. CI 7/7 ✅ on rebased head.
+- **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates. Awaiting facilitator clarification.
+- **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
