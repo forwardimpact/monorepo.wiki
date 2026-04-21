@@ -43,3 +43,7 @@ date,metric,value,unit,run,note
 2026-04-21,audit_topics_covered_ever,4,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,4/8 ever audited (+static-analysis)
 2026-04-21,findings_count,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,2 medium findings fixed (security rules at warn + no max-warnings flag); 1 observation
 2026-04-21,open_prs_dependabot,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,No open Dependabot PRs
+2026-04-21,open_vulnerabilities,0,count,storyboard-W17-day2,bun audit clean; live Q2 confirmation
+2026-04-21,open_prs_dependabot,0,count,storyboard-W17-day2,0 Dependabot PRs; live Q2 confirmation
+2026-04-21,audit_topics_covered_ever,4,count,storyboard-W17-day2,PR #458 merged 08:04 (fix from static-analysis audit); topic count unchanged at 4/8
+2026-04-21,days_since_topic_audit,0,days,storyboard-W17-day2,static-analysis audited this morning; PR #458 now merged
