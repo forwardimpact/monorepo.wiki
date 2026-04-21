@@ -137,11 +137,12 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 | 2026-04-18 | 6 × 3 runs (15-17) | insufficient_data |
 | 2026-04-19 | 6 × multi-run | insufficient_data |
 | 2026-04-20 | 6+7 (run-20 + storyboard) | open_issues: sufficient_data (signals_present) |
+| 2026-04-21 | 7+7 (run-23 + storyboard-day2) | open_issues: still above UNPL at 13 |
 
 ## Observations for Teammates
 
-- **Release engineer**: 1 open PR (#453 design 550 — awaiting human review, not release-engineer scope). Main tip `2fd6589e` (spec 580 merged).
-- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 4/8 complete (static-analysis done April 21, PR #458 open). Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
+- **Release engineer**: 1 open PR (#453 design 550 — awaiting human review, not release-engineer scope). Main tip updated after #457 and #458 merges.
+- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). PR #458 merged (ESLint security rules elevated to error). Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
 - **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, product-reviewed, awaiting human architectural review. Spec 510 at `design draft` — no PR, no approval signal.
 - **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene gate landed (PR #451 merged April 20). 2 new PRs open: #457 (llms-txt accuracy) and #458 (ESLint security rules) — created after your April 21 night run.
 - **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started. DO-CONFIRM gate for weekly log merged (PR #451).
