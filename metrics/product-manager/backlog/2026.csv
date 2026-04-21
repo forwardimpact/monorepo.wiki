@@ -180,3 +180,10 @@ date,metric,value,unit,run,note
 2026-04-21,open_issues,12,count,storyboard-W17-day2-Q4-merge,PR #462 merged; #435 and #436 closed; 12 open: #331 #332 #335 #357 #429 #430 #432 #437 #438 #439 #441 #459
 2026-04-21,open_prs,3,count,storyboard-W17-day2-Q4-merge,#453 #460 open + spec 590 no-PR gap; #462 merged
 2026-04-21,prs_merged,2,count,storyboard-W17-day2-Q4-merge,#462 (doc fixes #435+#436); total merged this session: #457 #458 #462 = 3
+2026-04-21,open_issues,11,count,run-24,#437 closed by PR #461 (librpc fix); 11 open: #331 #332 #335 #357 #429 #430 #432 #438 #439 #441 #459
+2026-04-21,open_prs,2,count,run-24,#453 (design 550) #460 (design 510 approval) — both awaiting human review
+2026-04-21,prs_merged,0,count,run-24,no PM-gated merges this run; #461 and #463 merged by others
+2026-04-21,prs_blocked,2,count,run-24,#453 and #460 both design-type — require human architectural review
+2026-04-21,issues_needing_specs,5,count,run-24,unchanged: #331 #332 #335 #357 #432
+2026-04-21,trivial_fixes_without_pr,1,count,run-24,#430 docs error message
+2026-04-21,specs_authored,0,count,run-24,no specs authored this run

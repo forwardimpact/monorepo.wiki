@@ -369,3 +369,39 @@ Action: Add a note to the wiki summary clarifying that `prs_merged` counts PM-ga
 ### Metrics Recorded (Q4)
 
 4 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2-Q4)
+
+---
+
+## Run 24 — 2026-04-21 (assessment)
+
+### Changes Since Last Run
+
+| Event | Detail |
+| --- | --- |
+| PR #461 merged | fix(librpc): add ./package.json to exports map — **closes #437** (critical Guide blocker) |
+| PR #463 merged | approve: mark spec 590 spec approved |
+| Issue #437 closed | Guide packaging regression resolved |
+| Spec 590 advanced | `spec draft` → `spec approved` (governance gap resolved — now has PR-based approval) |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
+| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
+
+### Issue Triage
+
+No untriaged issues. All 11 open issues already carry the `triaged` label.
+
+### Backlog Snapshot
+
+- **Open issues**: 11 (down from 12 — #437 closed)
+- **Open PRs**: 2 (both design-type, human review required)
+- **Critical bugs**: 0 (was 1 — #437 resolved)
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 1 (#430)
+
+### Metrics Recorded (run-24)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-24)

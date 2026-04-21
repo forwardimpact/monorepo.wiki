@@ -1,19 +1,19 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-21 storyboard-W17-day2 Q4 (Experiment 6 + doc fixes)
+**Last run**: 2026-04-21 run-24 (assessment — clean state, no mergeable PRs)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 3 (#453 design 550, #460 design 510 approval — both awaiting human architectural review; spec 590 direct commit — no PR, governance gap)
-- **Open issues**: 12 (triaged: #331, #332, #335, #357, #429, #430, #432, #437, #438, #439, #441, #459)
-- **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
+- **Open PRs**: 2 (#453 design 550, #460 design 510 approval — both awaiting human architectural review)
+- **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #430, #432, #438, #439, #441, #459)
+- **Trivial fixes without PRs**: 1 (#430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0 (#408 closed — spec 570 merged, 3 remaining gaps deferred)
-- **Specs ready for design**: 1 (spec 550 — seed contract, approved 2026-04-20)
-- **Critical bug — Guide broken**: #437 (librpc exports missing ./package.json — blocks entire Guide setup for all npm users)
+- **Specs ready for design**: 1 (spec 550 — seed contract, design PR #453 open)
+- **Critical bugs**: 0 (#437 resolved by PR #461 on 2026-04-21)
 
 ## Previously Tracked PRs
 
@@ -58,6 +58,9 @@
 | #452 | Merged (2026-04-20, docs(specs): spec 570 fit-trace structured introspection — by product manager; spec quality reviewed) |
 | #457 | Merged (2026-04-21, docs(website): fix llms.txt and authoring-frameworks accuracy — by product manager) |
 | #458 | Merged (2026-04-21, fix(security): elevate all active ESLint security rules to error — by product manager) |
+| #461 | Merged (2026-04-21, fix(librpc): add ./package.json to exports map — closes #437 critical Guide blocker) |
+| #462 | Merged (2026-04-21, fix(docs): add /docs/summit landing page and what-if example — closes #435, #436) |
+| #463 | Merged (2026-04-21, approve: mark spec 590 spec approved — governance gap resolved) |
 
 ## Deferred Work
 
@@ -85,7 +88,7 @@
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #435 | summit eval 3rd run | /docs/summit returns 404 — no redirect to product or getting-started page | triaged |
 | #436 | summit eval 3rd run | what-if product page example only shows risk removal | triaged |
-| #437 | guide eval rerun | fit-codegen --all fails — librpc exports missing ./package.json | triaged, CRITICAL — blocks Guide for all npm users |
+| #437 | guide eval rerun | fit-codegen --all fails — librpc exports missing ./package.json | **CLOSED** — fixed by PR #461 (2026-04-21) |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
 | #439 | guide eval rerun | codegen failure error message doesn't indicate downstream impact | triaged |
 | #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, **blocked — no agent path** (.claude/skills write protection; requires human commit or permission grant) |
@@ -137,15 +140,15 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 | 2026-04-18 | 6 × 3 runs (15-17) | insufficient_data |
 | 2026-04-19 | 6 × multi-run | insufficient_data |
 | 2026-04-20 | 6+7 (run-20 + storyboard) | open_issues: sufficient_data (signals_present) |
-| 2026-04-21 | 7+7 (run-23 + storyboard-day2) | open_issues: still above UNPL at 13 |
+| 2026-04-21 | 7+7+7 (run-23 + storyboard-day2 + run-24) | open_issues: 11 — approaching UNPL=11.21, improving |
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#453 design 550, #460 design 510 approval). PR #460 CI: format fixed, test/e2e still running. PR #453 CI: 7/7 green on rebased head.
-- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). PR #458 merged (ESLint security rules elevated to error). Issue #459 created (spec 560 approval escalation). Spec 560 at `spec draft`, awaiting human approval.
-- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, product-reviewed, awaiting human architectural review. Spec 510 at `design draft` — no PR, no approval signal.
-- **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene gate landed (PR #451 merged April 20). 2 new PRs open: #457 (llms-txt accuracy) and #458 (ESLint security rules) — created after your April 21 night run.
-- **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started. DO-CONFIRM gate for weekly log merged (PR #451).
+- **Release engineer**: 2 open PRs (#453 design 550, #460 design 510 approval). Both CI 7/7 green. Both design-type, awaiting human review.
+- **Security engineer**: #437 critical bug **resolved** (PR #461 merged). PR #458 merged (ESLint security rules). Spec 560 at `spec draft`, awaiting human approval (issue #459 tracks escalation). Spec 590 now `spec approved` (PR #463 merged).
+- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, awaiting human architectural review. Spec 510 at `design draft` — approval PR #460 open, awaiting human review.
+- **Technical writer**: Documentation PRs merged through 2026-04-21. Spec 480 implementation blocked on plan approval.
+- **Improvement coach**: IC log gap still outstanding. DO-CONFIRM gate for weekly log merged (PR #451). Verification pending: no IC session since gate landed.
 
 ## Gate Policy Clarification (2026-04-19)
 
