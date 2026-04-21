@@ -201,3 +201,48 @@ All 13 open issues already triaged from previous runs. No new issues.
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 - open_issues: 13, open_prs: 1, prs_merged: 0, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0
+
+---
+
+## Storyboard W17-day2 — 2026-04-21
+
+### Actions Taken
+
+| PR | Title | Action | Note |
+| --- | --- | --- | --- |
+| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | Merged | fix-type, trusted CI app, 7/7 pass |
+| #458 | fix(security): elevate all active ESLint security rules to error | Merged | fix-type, trusted CI app, 7/7 pass |
+
+### Q2: Measured Values (storyboard-W17-day2)
+
+| Metric | Value | Change from day1 |
+| --- | --- | --- |
+| open_issues | 13 | -1 (was 14; #408 now closable per spec 570) |
+| open_prs | 1 | +1 (#453 still awaiting human review) |
+| prs_merged | 2 | +2 (#457, #458) |
+| prs_blocked | 0 | — |
+| issues_needing_specs | 5 | — |
+| trivial_fixes_without_pr | 2 | — |
+| specs_authored | 0 | — |
+
+### Experiment 5 Final Verdict
+
+| Criterion | Status |
+| --- | --- |
+| SPEC_DUE marker written (storyboard day1) | ✅ |
+| Marker read on next run (run 21, April 20) | ✅ |
+| Spec 570 authored for #408 | ✅ |
+| specs_authored=1 recorded at run time | ✅ |
+| First-action rule (kata-spec before triage) | ❌ PR #451 present → assessment protocol ran first |
+
+**Verdict**: Experiment 5 **PARTIAL SUCCESS**. Tail trigger successfully caused spec authoring (spec 570 written, reviewed, merged). But the first-action rule was violated for the 3rd consecutive experiment. The structural attractor (assessment protocol: `gh pr list` / `gh issue list`) runs before any behavioral commitment because open PRs demand immediate classification.
+
+**Learning**: Behavioral markers (SPEC_DUE) cannot override structural attractors. The assessment protocol is not optional — it's how the PM discovers what to do. To enforce spec-first ordering, the spec action must be embedded *within* the assessment protocol, not before it.
+
+### Dim 3 Update (open_issues ≤ 7)
+
+At 13 — still above UNPL (11.21). Down 1 from day1 (14→13). The April 19 evaluation surge (+9 issues) is the known cause. No new issues since April 19. Closing #408 (spec 570 covers 7/10 gaps) would bring count to 12 — still above target.
+
+### Metrics Recorded
+
+7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2)
