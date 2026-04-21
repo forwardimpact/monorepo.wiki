@@ -71,3 +71,8 @@ date,metric,value,unit,run,note
 2026-04-20,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24690334495,all packages fully released; 0 unreleased changes
 2026-04-20,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24690334495,Quality+Test+Security all success on main (35028b62)
 2026-04-20,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24690334495,0 unreleased changes; all package tags current
+2026-04-21,open_prs_needing_rebase,3,count,https://github.com/forwardimpact/monorepo/actions/runs/24707251293,PRs #453 (3 behind) #457 (1 behind) #458 (1 behind) — all rebased and pushed
+2026-04-21,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24707251293,bun run check passes clean on all 3 rebased branches; no format fixes needed
+2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24707251293,all packages fully released; 0 unreleased changes across all publishable packages
+2026-04-21,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24707251293,Quality+Test+Security+Publish all success on main (978dca98)
+2026-04-21,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24707251293,0 unreleased changes; all package tags current
