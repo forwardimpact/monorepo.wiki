@@ -29,7 +29,7 @@ in terms verifiable with data from metrics CSVs._
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 April 20 absent — entry not recorded) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | 🔴 plan draft — awaiting human approval to plan approved |
-| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 4/8 (static-analysis PR #458 opened April 21) |
+| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 4/8 (static-analysis PR #458 merged 2026-04-21T08:04Z) |
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 7/8 (llms-txt-and-seo review, 2026-04-21) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
@@ -50,22 +50,22 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                     | Value | Spark        |
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▁▁▁▃▄▄▅▇█▇▆▇ |
-| product-manager   | backlog       | issues_needing_specs       | 5     | ▅▁▁▁▁█▅▅▅▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 4     | ▁▁▅▁▁▁█▅▅▅▁▆ |
-| product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▁▁▁▁▆▁▆▆▆██▆ |
-| staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅    |
-| staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁█      |
-| staff-engineer    | specs         | stale_wiki_entries         | 0     | ▇█▁▄▄▁       |
-| security-engineer | audit         | open_vulnerabilities       | 0     | █▁▁▁▁▁       |
-| security-engineer | audit         | audit_topics_covered_ever  | 4     | ▁▁▅██        |
-| security-engineer | audit         | days_since_topic_audit     | 0     | ▇██▁▁▁       |
-| technical-writer  | documentation | pages_reviewed (month)     | 45    | ▁▁▁█▄▅▅▁     |
+| product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▂▇█▇▇▇▇▅▅▅▇ |
+| product-manager   | backlog       | issues_needing_specs       | 5     | ▃█▆▆▆▃▃▃▁▁▁▁ |
+| product-manager   | backlog       | open_prs                   | 4     | ▆▃▃▃▁▁▃▁▃▃▃█ |
+| product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▆▁▆▆▆██▆▆▆▆▆ |
+| staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅▁▁▁ |
+| staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁███    |
+| staff-engineer    | specs         | stale_wiki_entries         | 0     | ▇█▁▄▄▁▁      |
+| security-engineer | audit         | open_vulnerabilities       | 0     | █▁▁▁▁▁▁      |
+| security-engineer | audit         | audit_topics_covered_ever  | 4     | ▁▁▃▆██       |
+| security-engineer | audit         | days_since_topic_audit     | 0     | ▇██▁▁▁▁      |
+| technical-writer  | documentation | pages_reviewed (month)     | 45    | ▁▁▁█▄▅▃▁     |
 | technical-writer  | documentation | days_since_review          | 0     | ▅▆█▁▁▁▁      |
-| technical-writer  | documentation | coverage                   | 7/8   | ▁▅███        |
-| release-engineer  | release       | packages_with_unreleased_changes | 0 | ▄█▂▁▁▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄▄  |
-| release-engineer  | release       | max_package_staleness_days | 0     | █▂▁▁▁▁▁▁▁▁   |
+| technical-writer  | documentation | coverage                   | 7/8   | ▁▃▆██        |
+| release-engineer  | release       | packages_with_unreleased_changes | 0 | █▁▁▁▁▁▁▁▁▁▁▁ |
+| release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
+| release-engineer  | release       | max_package_staleness_days | 0     | █▁▁▁▁▁▁▁▁▁   |
 
 **XmR process limits (PM backlog — first agent at sufficient_data):**
 `open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 14 is **above UNPL** (⚠️ special cause; April 19 surge + issue #459 filed this session; irreducible floor of 5 long-path issues).
