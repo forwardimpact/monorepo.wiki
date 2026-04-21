@@ -312,3 +312,50 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 - **PR #461 CI pending**: test + e2e in-progress. No failures observed. Monitoring.
 - **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-21 / Run 2 (Release Readiness + Release Review)
+
+### Main Branch CI State
+
+- **Status**: Was FAILING (Quality — format check). 7 files in `specs/580-guide-claude-sdk-mcp/` landed unformatted.
+- **Fix**: `bun run check:fix` on main, committed as `9c694d45`, pushed. CI green on `504f5cc7`.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was behind | Rebased + pushed (`266baf90`) | |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was behind | Rebased + pushed (`022ad00d`) | |
+| #464 | docs(specs): design spec 590 condensed memory + priority index | 7/7 ✅ | Was behind + conflict | Rebased + conflict resolved + pushed (`cd5de671`) | |
+
+PR #464 is new since last survey. Had mechanical conflict in `specs/STATUS` (adjacent-line edits for specs 580/590 — resolved by taking main's `plan approved` for 580 and branch's `design draft` for 590). Format failure on #464 resolved by rebase onto formatted main.
+
+PRs #461 and #462 no longer open (merged since last survey).
+
+### Releases
+
+2 packages released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.18 | 0.1.19 | libeval@v0.1.19 | queued ✓ |
+| librpc | 0.1.90 | 0.1.91 | librpc@v0.1.91 | queued ✓ |
+
+**libeval** (3 commits): feat: simplify mcp tool names in tee-writer logs (#444), fix: hard-code bypassPermissions for headless CI/CD (#443), feat: readable agent workflow logs (#428).
+
+**librpc** (1 commit): fix(docs): add /docs/summit landing page and bidirectional what-if example (#462).
+
+Both pre-1.0 → patch bump. No cross-dependencies. Commit `504f5cc7`, tags pushed individually.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: 3 PRs all rebased, green (7/7), merge-ready — #453 (design 550), #460 (design 510 approval), #464 (design 590). All awaiting review.
+- **All agents**: 2 packages released (libeval 0.1.19, librpc 0.1.91). Dimension #10 GREEN — 0 packages with unreleased changes. Main CI green after format fix.
+
+### Blockers
+
+- **Basecamp macOS App**: 24th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).

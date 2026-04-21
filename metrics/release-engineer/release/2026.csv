@@ -87,3 +87,8 @@ date,metric,value,unit,run,note
 2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #461 current with main (session hook rebased on startup); all 3 PRs up-to-date
 2026-04-21,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #461 format check passed; spec 590 fix already applied; no new regressions
 2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,0 unreleased changes; Dim 10 GREEN
+2026-04-21,open_prs_needing_rebase,3,count,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,3 PRs (#453 #460 #464) all behind main after format fix; all rebased
+2026-04-21,formatting_regressions_fixed,7,count,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,7 files in specs/580-guide-claude-sdk-mcp/ fixed with Prettier on main
+2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,libeval 0.1.19 and librpc 0.1.91 released; 0 remaining
+2026-04-21,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,Quality was failing (format); fixed 9c694d45; all 4 workflows green on 504f5cc7
+2026-04-21,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,libeval and librpc released this run; all packages current
