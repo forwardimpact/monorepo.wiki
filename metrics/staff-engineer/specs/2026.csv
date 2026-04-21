@@ -67,6 +67,7 @@ date,metric,value,unit,run,note
 2026-04-21,pr_opened_for_approval,1,count,storyboard-W17-day2-q4,PR #460 review/spec-510-design-approval opened; STATUS 510 design-draft -> design-approved pending merge
 2026-04-21,approval_pathway_gaps_closed,1,count,storyboard-W17-day2-q4,spec 510 design on main since 4ad0dee9 (Apr 17) with no PR; gap closed by opening PR #460
 2026-04-21,new_spec_observed,590,id,storyboard-W17-day2-q4,590 spec draft appeared in STATUS on main; origin unverified; flagged for PM
+2026-04-21,pr_460_pm_verdict,0,count,storyboard-W17-day2-close,PM reviewed PR #460 (product-aligned) but held on merge — requires human architectural review; correctly blocked
 2026-04-21,backlog_awaiting_design,0,count,storyboard-W17-day2,no spec-approved without in-flight design; 550 design PR #453 open (consistent with assess-run)
 2026-04-21,designs_in_progress,2,count,storyboard-W17-day2,510 (design draft awaiting approval) + 550 (design PR #453 open); consistent with assess-run
 2026-04-21,backlog_awaiting_plan,0,count,storyboard-W17-day2,no design-approved entries in STATUS
