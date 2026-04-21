@@ -94,11 +94,13 @@ through experiments, not predicted upfront._
   SPEC_DUE and runs kata-spec *before* any merge actions. Two-sentence addition
   to `kata-product-pr/SKILL.md` READ-DO checklist. Awaiting facilitator ruling.
 - **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
-  (spec 590) landed on main with no PR and no PM review. PRs #454–#456 also
-  merged without PM tracking (flagged April 20). If spec/design/plan PRs are
-  expected to route through PM, those skills need to emit PRs rather than direct
-  commits. Awaiting human ruling on intended governance scope: PM gate for
-  fix/bug/docs only vs. all spec-pipeline artifacts.
+  (spec 590 — `condensed-memory-and-priority-index`) landed on main with no PR,
+  no CI, and no PM triage. Prettier violations in the spec file were only caught
+  because staff-engineer's PR #460 rebased onto main and failed the `format`
+  check — concrete evidence that the direct-commit bypassed CI. PRs #454–#456
+  also merged without PM tracking (flagged April 20). Awaiting human ruling on
+  governance scope: PM gate for fix/bug/docs only vs. all spec-pipeline
+  artifacts.
 - **Assess gate reads working-tree STATUS** (not authoritative main branch):
   Today's session produced a false `backlog_awaiting_design=1` reading because
   staff-engineer's session was checked out on `fix/spec-550-status-approved`

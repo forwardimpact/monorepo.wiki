@@ -46,8 +46,11 @@ None.
 - PR #458 (SE ESLint security rules) — **MERGED** 2026-04-21 by PM. ✅ Resolved.
 - Issue #441 (phantom stages.yaml) — **STRUCTURALLY BLOCKED**: requires human action.
 - **WATCHING**: Spec 550 design PR #453 — 7/7 CI green on rebased head
-  af1704f6, MERGEABLE, 0 reviews. Strictly awaiting human architectural review
-  and PM merge. CLEAN state.
+  af1704f6, MERGEABLE, 0 reviews. Awaiting human architectural review and PM
+  merge.
+- **WATCHING**: Spec 510 design approval PR #460 — CI running on head 0e92f3fc
+  (format fix applied after spec 590 direct-commit Prettier violations surfaced
+  on rebase). Awaiting CI green + human review + PM merge.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
 - **WATCHING**: Spec 560 (supabase-security-hardening) — issue #459 opened by SE
