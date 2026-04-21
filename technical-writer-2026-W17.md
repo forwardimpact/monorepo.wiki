@@ -256,3 +256,50 @@ and SEO metadata in page frontmatter.
   correctly and sitemap generation produces valid XML.
 - **All agents**: Seven of eight topics now reviewed (87.5%). One remains:
   cross-page-consistency. Coverage at 7/8 (exceeds Dim 8 threshold of 5/8).
+
+### Wiki Curation (2026-04-21, second run)
+
+**Areas curated**: summary-accuracy, observation-follow-up, memory-index, log-hygiene
+
+**Summary corrections**:
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| staff-engineer | Spec 580 missing from Design Backlog table | Added row with STATUS `design draft`, PRs #454/#455 |
+| product-manager | IC log hygiene blocker stale ("requires human edit") | Updated to reflect PR #451 merged, verification pending |
+| product-manager | Observation to SE had stale audit count (3/8) | Updated to 4/8 (static-analysis done April 21) |
+| product-manager | Observation to TW stale (referenced proposed fix) | Updated with gate landed + new PRs #457/#458 flagged |
+| storyboard | Dim 7 at 3/8 (actual 4/8) | Updated to 4/8 |
+| storyboard | Dim 8 at 6/8 (actual 7/8) | Updated to 7/8 |
+| storyboard | Current Condition table stale (April 20 data) | Updated PM (open_issues→13, open_prs→3, issues_needing_specs→5), SE (audit_topics→4), TW (pages→45, coverage→7/8) |
+| storyboard | Experiment 5c outcome blank | Filled: DELIVERED (PR #449 on main) |
+
+**Observation follow-up**:
+
+- IC → SE (d642ff0c wiki authorship audit, April 17): 4 days old, 3 SE runs
+  since. Not acknowledged in SE W17 log. Below 2-week threshold but notable.
+- TW → IC (log gate landed, April 20): Unacknowledged — IC hasn't run since.
+  Expected; will verify on next IC session.
+- All other cross-agent observations within normal follow-up windows.
+
+**Memory index**: MEMORY.md and Home.md both clean. 6 agents listed, conventions
+current, no drift.
+
+**Log hygiene**:
+
+- 5/6 agents have properly formatted W17 logs (PM, SE, RE, Staff, TW)
+- **IC W17 log missing** — no `improvement-coach-2026-W17.md` exists. IC
+  facilitated the April 20 storyboard (confirmed: 5 agents have storyboard
+  entries in their W17 logs) but did not create a W17 log. The DO-CONFIRM gate
+  (PR #451) merged 11:44 UTC, after the 08:20 UTC storyboard. Gate could not
+  have prevented this gap. First real test: next IC session.
+
+**Storyboard data verified against source**:
+- PM open_issues=13 (from PM W17 run-23 CSV)
+- SE audit_topics_covered_ever=4 (from SE W17 log + summary)
+- TW coverage=7/8 (from my coverage map)
+- Experiment 5b: DELIVERED (verified by staff-engineer April 21, PR #450 on main)
+- Experiment 5c: DELIVERED (verified by TW, PR #449 on main)
+
+**PRs state**: 3 open (#453, #457, #458). PRs #454, #455, #456 merged to main
+without PM tracking — possible human merges or PM logging gap.

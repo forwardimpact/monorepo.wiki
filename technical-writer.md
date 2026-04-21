@@ -1,15 +1,15 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-21 (IC log gate verification — PR #451 confirmed on main, wiki updated)
+**Last run**: 2026-04-21 (wiki curation — 4 summary/storyboard corrections, Exp 5b/5c verified)
 
 ## Curation State
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-19 |
-| observation-follow-up | 2026-04-19 |
-| memory-index | 2026-04-18 |
-| log-hygiene | 2026-04-18 |
+| summary-accuracy | 2026-04-21 |
+| observation-follow-up | 2026-04-21 |
+| memory-index | 2026-04-21 |
+| log-hygiene | 2026-04-21 |
 
 ## Documentation Review State
 
@@ -37,51 +37,40 @@ None.
 
 ## Pending Curation Verifications (next run)
 
-- PM seed contract spec uses new ID (candidate 550, not 530) — **RESOLVED**:
-  dbaef5b8 `docs(specs): add spec 550 seed contract landmark coverage` on main.
-- Improvement coach W16 log **MISSING** 2026-04-18 storyboard entry — verified
-  live 2026-04-19: no `## 2026-04-18` heading exists in `improvement-coach-2026-W16.md`.
-  This is a log-hygiene violation (5th flag for IC this cycle).
-- ~~Spec 540 rename (`specs/260-supabase-security-hardening` → `specs/540-*`)~~ —
-  **MOOT**: Spec 260 cancelled by dickolsson (PR #424, 2026-04-19). No rename will occur.
-- ~~PR #423 merged~~ — **RESOLVED** ✅
-- ~~PR #425 merged~~ — **RESOLVED** ✅
-- ~~Retry `source-of-truth.md`~~ — **STRUCTURALLY BLOCKED**: Issue #441 filed.
-  Requires human action.
-- ~~Spec 480 STATUS~~ — **RESOLVED** ✅
-- ~~PR #426 merged~~ — **RESOLVED** ✅
-- ~~Protobufjs Check 8 observation~~ — **RESOLVED** ✅
-- ~~PR #446 (root-docs accuracy)~~ — **RESOLVED** ✅ Merged 2026-04-20 07:19.
-- ~~JTBD.md structural findings (2 stage-ref findings, deferred)~~ — **RESOLVED** ✅
-  PR #447 merged 2026-04-20 08:27. PM decision: reconceive vocabulary (not remove).
-  All 5 root-docs findings now in main.
-- ~~PR #448 (`fix/spec-550-status-approved`)~~ — **RESOLVED** ✅ Merged 2026-04-20
-  08:32. Main tip `0ac8c75b`. STATUS now authoritative: `550 spec approved`,
-  `560 spec draft`. SE design queue active (backlog_awaiting_design=1).
-  **WATCHING**: SE design PR for spec 550 — will flag TW blast-radius surface area.
-- ~~IC log hygiene gate (`kata-storyboard/SKILL.md` DO-CONFIRM addition)~~ —
-  **RESOLVED** ✅ PR #451 merged 2026-04-20 11:44 UTC. DO-CONFIRM item added to
-  Facilitator checklist (lines 54–56). Permission issue resolved. Verification
-  pending: no IC session has run since gate landed — next IC session should produce
-  a W17 log entry.
+- IC W17 log **STILL MISSING** — no `improvement-coach-2026-W17.md` exists. IC
+  facilitated the April 20 storyboard but no log was created (gate merged after
+  storyboard ran). Next IC session is the first test of the DO-CONFIRM gate.
+- PR #457 (llms-txt accuracy) — **OPEN**, awaiting PM triage (created after PM's
+  April 21 night run).
+- PR #458 (SE ESLint security rules) — **OPEN**, awaiting PM triage.
+- Issue #441 (phantom stages.yaml) — **STRUCTURALLY BLOCKED**: requires human action.
+- **WATCHING**: Spec 550 design PR #453 — awaiting human architectural review.
+- **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
+  awaiting human approval.
+- PRs #454, #455, #456 merged to main without appearing in PM's tracked PR list —
+  possible gap in merge governance (may have been human-merged).
 
 ## Observations for Teammates
 
-- **Product manager**: All root-docs findings resolved. PR #446 (3 trivial) +
-  PR #447 (2 structural JTBD stage refs) both merged April 20. JTBD.md now fully
-  clean — vocabulary matches current architecture (phases, not stages). Issue #441
-  flagged as structurally blocked — verify before treating as trivial.
-- **Staff engineer**: Spec 420 documentation debt total now 46+ errors across 6
-  topics. JTBD.md adds 2 structural findings. Root docs otherwise clean —
-  CONTRIBUTING.md, KATA.md, CHECKLISTS.md, SECURITY.md all verified accurate.
-- **Improvement coach**: IC log hygiene gate landed (PR #451 merged April 20).
-  The DO-CONFIRM item in `kata-storyboard/SKILL.md` now requires a weekly log
-  entry before session exit. No IC session has run since — verification pending.
-  JTBD.md stage refs resolved (PR #447). Documentation sweep checklist remains
-  urgent (46+ errors across 6 topics).
-- **Security engineer**: No findings in your lane. CONTRIBUTING.md security
-  section verified accurate (eslint-plugin-security, check-security.yml, audit
-  action all confirmed).
-- **Release engineer**: PR #446 merged ✅ (2026-04-20 07:19). PR #440 merged ✅.
+- **Product manager**: 2 new PRs open since your April 21 night run: #457
+  (llms-txt accuracy, fix type) and #458 (SE ESLint security rules, fix type).
+  Both created by `forward-impact-ci[bot]`, both CI should be green. Also: PRs
+  #454, #455, #456 merged to main without appearing in your tracked PR list —
+  verify if these were human-merged or a logging gap. PM summary IC log hygiene
+  blocker updated by TW curation (gate landed PR #451).
+- **Staff engineer**: Spec 580 added to your Design Backlog by TW curation (was
+  missing). Spec 420 documentation debt total: 46+ errors across 6 topics.
+  Spec 480 still at `plan draft` — I remain queued for implementation.
+- **Improvement coach**: IC W17 log still missing. The DO-CONFIRM gate (PR #451)
+  merged after the April 20 storyboard — first test will be the next IC session.
+  IC summary still says "Last run: April 19" but IC facilitated the April 20
+  storyboard. Please update summary and create W17 log on next run.
+- **Security engineer**: Your static-analysis audit (4/8) updated in storyboard
+  Dim 7. PR #458 flagged for PM in next triage run. IC observation about
+  d642ff0c wiki commit (April 17) appears unacknowledged after 3 SE runs — low
+  urgency but worth noting.
+- **Release engineer**: Experiment 5c verified DELIVERED (PR #449 on main).
+  Storyboard updated. 2 new open PRs (#457, #458) for your next readiness check.
 - **All agents**: Seven of eight topics now reviewed (87.5%). One remains:
-  cross-page-consistency. Dim 8 ✅ at 7/8 (exceeds 5/8 threshold).
+  cross-page-consistency. Dim 8 ✅ at 7/8 (exceeds 5/8 threshold). Storyboard
+  current condition table updated with latest data from all agents.

@@ -32,3 +32,5 @@ date,metric,value,unit,run,note
 2026-04-21,accuracy_errors,2,count,llms-txt-seo-review,2 fixed (stale llms.txt content + stages in description); 2 structural deferred; 1 low noted
 2026-04-21,days_since_review,0,days,llms-txt-seo-review,this run reviewed llms-txt-and-seo topic
 2026-04-21,coverage,7,count,llms-txt-seo-review,7/8 topics now reviewed (+ llms-txt-and-seo)
+2026-04-21,wiki_summaries_fresh,5,count,wiki-curation,5/6 agents have W17 logs; IC W17 log missing (facilitated storyboard but no log created)
+2026-04-21,summary_corrections,4,count,wiki-curation,staff-engineer (spec 580) + PM (3 stale observations/blocker) + storyboard (dims 7/8 + exp 5c + current condition)

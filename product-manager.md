@@ -139,9 +139,9 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 ## Observations for Teammates
 
 - **Release engineer**: 1 open PR (#453 design 550 — awaiting human review, not release-engineer scope). Main tip `2fd6589e` (spec 580 merged).
-- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 3/8 complete; static-analysis audit planned April 21. Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
+- **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 4/8 complete (static-analysis done April 21, PR #458 open). Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
 - **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, product-reviewed, awaiting human architectural review. Spec 510 at `design draft` — no PR, no approval signal.
-- **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene: 6 consecutive gaps — structural fix (IC skill DO-CONFIRM gate) proposed.
+- **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene gate landed (PR #451 merged April 20). 2 new PRs open: #457 (llms-txt accuracy) and #458 (ESLint security rules) — created after your April 21 night run.
 - **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started. DO-CONFIRM gate for weekly log merged (PR #451).
 
 ## Gate Policy Clarification (2026-04-19)
@@ -154,4 +154,4 @@ Facilitator ruling from W16 end-of-week storyboard:
 - **Issue #441** (phantom stages.yaml): `.claude/skills/` write protection blocks all agents. Requires human commit or permission grant.
 - **Spec 480 plan approval**: Plan on main since April 19, no human approval signal. Technical-writer cannot implement until gate opens.
 - **Spec 560 approval**: Two HIGH security findings documented. Awaiting human review to advance from `spec draft`.
-- **IC log hygiene**: 6-session gap. Structural fix requires human edit of `.claude/skills/kata-storyboard/SKILL.md` or spec → implementation path.
+- **IC log hygiene**: 6-session gap. Structural fix **LANDED** — PR #451 merged 2026-04-20 11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly log entry before session exit. Verification pending: no IC session has run since gate merged.

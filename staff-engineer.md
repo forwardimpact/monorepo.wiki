@@ -21,7 +21,7 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Design Backlog (verified 2026-04-19 against specs/STATUS + main)
+## Design Backlog (verified 2026-04-21 against specs/STATUS + main)
 
 | Spec | Status | Artifacts on disk | Notes |
 | ---- | ------ | ----------------- | ----- |
@@ -29,6 +29,7 @@ approved specs.
 | 480 Reference Lifecycle Rewrite | **plan draft** | `spec.md`, `design.md`, `plan-a.md` | Plan merged (PR #434, 2026-04-19). STATUS at `plan draft` — awaiting human approval to `plan approved`. Routed to `technical-writer` for implementation. |
 | 510 Worktree-Based Agent Isolation | design draft | `spec.md`, `design.md` | Design on main (`4ad0dee9`). No PR-based approval signal. Not part of target dimension #6. |
 | 550 Seed Contract Landmark Coverage | **design draft** | `spec.md`, `design.md` | Design committed 2026-04-20, PR #453 (commit be7a4ba4). CI 7/7 green, 0 reviews. Awaiting human merge then approval to `design approved`. |
+| 580 Guide on Claude Agent SDK and MCP | **design draft** | `spec.md`, `design.md` | Spec PR #454 and design PR #455 both merged. STATUS at `design draft` — awaiting human approval to `design approved`. |
 
 ## Planning Backlog (verified 2026-04-19 against specs/STATUS)
 
