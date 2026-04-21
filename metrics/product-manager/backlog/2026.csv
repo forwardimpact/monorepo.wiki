@@ -187,3 +187,10 @@ date,metric,value,unit,run,note
 2026-04-21,issues_needing_specs,5,count,run-24,unchanged: #331 #332 #335 #357 #432
 2026-04-21,trivial_fixes_without_pr,1,count,run-24,#430 docs error message
 2026-04-21,specs_authored,0,count,run-24,no specs authored this run
+2026-04-21,open_issues,11,count,run-25,unchanged from run-24; all triaged
+2026-04-21,open_prs,3,count,run-25,+1 from run-24: #464 (design 590) new; #453 #460 still awaiting human review
+2026-04-21,prs_merged,0,count,run-25,no PM-gated merges; all 3 PRs are design-type
+2026-04-21,prs_blocked,3,count,run-25,#453 #460 #464 — all design-type require human architectural review
+2026-04-21,issues_needing_specs,5,count,run-25,unchanged: #331 #332 #335 #357 #432
+2026-04-21,trivial_fixes_without_pr,1,count,run-25,#430 docs error message
+2026-04-21,specs_authored,0,count,run-25,no specs authored this run

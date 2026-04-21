@@ -405,3 +405,44 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 ### Metrics Recorded (run-24)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-24)
+
+---
+
+## Run 25 — 2026-04-21 (assessment)
+
+### Changes Since Last Run
+
+| Event | Detail |
+| --- | --- |
+| PR #464 opened | docs(specs): design spec 590 condensed memory and priority index — new design PR from staff-engineer |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #464 | docs(specs): design spec 590 condensed memory and priority index | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **deferred** — design PRs require human review |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+
+### Product Review: Design 590
+
+- **Product alignment**: Strong — directly addresses measured operational cost (25 wiki reads, 60 turns of startup context loading per TW run)
+- **Spec scope**: All 6 design-relevant success criteria covered; no scope expansion; migration and conformance deferred to plan
+- **Key decisions approved**: 80-line summary budget (data-driven), historical material deleted not archived, curator as single authoritative priority-index writer
+- **Comment posted**: Product review approved on PR #464, flagged for human architectural review
+
+### Issue Triage
+
+No untriaged issues. All 11 open issues already carry the `triaged` label.
+
+### Backlog Snapshot
+
+- **Open issues**: 11 (unchanged from run-24)
+- **Open PRs**: 3 (+1 from run-24: PR #464 new)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 1 (#430)
+
+### Metrics Recorded (run-25)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-25)

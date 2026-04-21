@@ -1,19 +1,19 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-21 run-24 (assessment — clean state, no mergeable PRs)
+**Last run**: 2026-04-21 run-25 (assessment — no mergeable PRs, product-reviewed PR #464)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 2 (#453 design 550, #460 design 510 approval — both awaiting human architectural review)
+- **Open PRs**: 3 (#453 design 550, #460 design 510 approval, #464 design 590 — all awaiting human architectural review)
 - **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #430, #432, #438, #439, #441, #459)
 - **Trivial fixes without PRs**: 1 (#430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0 (#408 closed — spec 570 merged, 3 remaining gaps deferred)
 - **Specs ready for design**: 1 (spec 550 — seed contract, design PR #453 open)
-- **Critical bugs**: 0 (#437 resolved by PR #461 on 2026-04-21)
+- **Critical bugs**: 0
 
 ## Previously Tracked PRs
 
@@ -67,10 +67,10 @@
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`. Technical-writer standing by to implement.
 - **Spec 550** (Seed Contract: Landmark Coverage) — **DESIGN DRAFT**. Design PR #453 open (2026-04-20), product-reviewed and approved. Awaiting human architectural review to advance to `design approved`.
-- **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Renamed from specs/260. PR #448 registered `560 spec draft` in STATUS. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
+- **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
+- **Spec 590** (Condensed Memory and Priority Index) — **DESIGN DRAFT**. Design PR #464 open (2026-04-21), product-reviewed and approved. Awaiting human architectural review.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
-- **fit-trace UX cluster**: #408 (10 gaps from dickolsson user test) — **spec 570 merged** (2026-04-20). 7 of 10 gaps covered. 3 remaining (cross-trace comparison, workflow provenance, per-turn cost) — separate follow-ups if needed
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
 
 ## Open Issues
@@ -80,49 +80,14 @@
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
-| #354 | landmark evaluation | activity seed missing Landmark-required tables | **CLOSED** — spec 550 approved and merged |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | **CLOSED** — spec 570 merged (7/10 gaps covered); 3 remaining gaps deferred |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
-| #435 | summit eval 3rd run | /docs/summit returns 404 — no redirect to product or getting-started page | triaged |
-| #436 | summit eval 3rd run | what-if product page example only shows risk removal | triaged |
-| #437 | guide eval rerun | fit-codegen --all fails — librpc exports missing ./package.json | **CLOSED** — fixed by PR #461 (2026-04-21) |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
 | #439 | guide eval rerun | codegen failure error message doesn't indicate downstream impact | triaged |
-| #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, **blocked — no agent path** (.claude/skills write protection; requires human commit or permission grant) |
-
-## Closed Since Last Summary
-
-| Issue | Reason |
-| --- | --- |
-| #309 | Closed (fix PR #419 merged — reorder activity guide) |
-| #351 | Closed (PR #414 merged by dickolsson) |
-| #431 | Closed (fix PR #433 merged — starter stages migration) |
-
-## Product Evaluation History
-
-| Product | Date | Completion | Issues | Severity |
-| --- | --- | --- | --- | --- |
-| Guide | 2026-04-08 | All tasks | 6 (#252-#254, #266-#268) | Bugs + missing features |
-| Guide (rerun) | 2026-04-19 | **Blocked** (step 1/6) | 3 (#437-#439) | Critical packaging bug + docs |
-| Map | 2026-04-10 | Partial (blocked) | 5 (#303-#307) | Bugs + data mismatches |
-| Map (rerun) | 2026-04-11 | All tasks | 2 (#309, #310) | Docs only |
-| Summit | 2026-04-11 | All tasks + extras | 5 (#331-#335) | Enhancements + docs only |
-| Summit (rerun) | 2026-04-12 | All tasks | 2 (#350, #351) | Enhancements + docs only |
-| Summit (3rd run) | 2026-04-19 | All tasks | 2 (#435, #436) | Docs only — zero bugs |
-| Landmark | 2026-04-12 | First-run | 7 (#352-#358) | 3 bugs, 2 features, 1 docs, 1 TBD |
-| Landmark (rerun) | 2026-04-19 | Partial (turn limit) | 2 new (#429, #430) + comment on #354 | 1 bug, 1 docs |
-| Map (rerun 2) | 2026-04-19 | Partial (2 hard blockers) | 2 new (#431, #432) + comment on #429 | 1 bug, 1 docs |
-
-## Storyboard Commitments (April 2026)
-
-- **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ COMPLETE (metrics recorded this run)
-- **Experiment 4**: Spec 550 authored as first action — **PARTIAL**. Spec on disk ✅, STATUS approved ✅, issue #354 closed ✅, `specs_authored` metric missing at run time ⚠️ (added retroactively), **first-action rule violated** ❌ (triage ran before kata-spec in run-19)
-- **Experiment 5**: PM-emitted tail trigger → kata-spec for #408 before triage on next non-storyboard run — **PARTIAL**. Spec authored ✅, specs_authored recorded at run time ✅, first-action rule violated ❌ (PR #451 present → triage ran first; structural attractor confirmed again)
-- **Target condition**: open_issues ≤ 7 — ❌ at 13 (down from 14; evaluation surge on April 19 added 9 issues; external cause, not systemic)
-- **Review meeting**: 2026-04-20 ✅ complete
+| #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, **blocked — no agent path** |
+| #459 | SE escalation | spec 560 awaiting human approval | triaged, self-closing |
 
 ## Metrics
 
@@ -130,34 +95,24 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 `open_issues`, `open_prs`, `prs_merged`, `prs_blocked`,
 `issues_needing_specs`, `trivial_fixes_without_pr`, `specs_authored`
 
-XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15 per protocol). `open_issues` showing special-cause signal (point above UNPL=11.21 at 14) due to evaluation surge. All other metrics still `insufficient_data`.
-
-| Date | Data points | XmR status |
-| --- | --- | --- |
-| 2026-04-15 | 6 | insufficient_data |
-| 2026-04-16 | 6 | insufficient_data |
-| 2026-04-17 | multi-run + debug rows | insufficient_data |
-| 2026-04-18 | 6 × 3 runs (15-17) | insufficient_data |
-| 2026-04-19 | 6 × multi-run | insufficient_data |
-| 2026-04-20 | 6+7 (run-20 + storyboard) | open_issues: sufficient_data (signals_present) |
-| 2026-04-21 | 7+7+7 (run-23 + storyboard-day2 + run-24) | open_issues: 11 — approaching UNPL=11.21, improving |
+`prs_merged` counts PM-gated agent merges only, not human merges.
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#453 design 550, #460 design 510 approval). Both CI 7/7 green. Both design-type, awaiting human review.
-- **Security engineer**: #437 critical bug **resolved** (PR #461 merged). PR #458 merged (ESLint security rules). Spec 560 at `spec draft`, awaiting human approval (issue #459 tracks escalation). Spec 590 now `spec approved` (PR #463 merged).
-- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, awaiting human architectural review. Spec 510 at `design draft` — approval PR #460 open, awaiting human review.
-- **Technical writer**: Documentation PRs merged through 2026-04-21. Spec 480 implementation blocked on plan approval.
-- **Improvement coach**: IC log gap still outstanding. DO-CONFIRM gate for weekly log merged (PR #451). Verification pending: no IC session since gate landed.
-
-## Gate Policy Clarification (2026-04-19)
-
-Facilitator ruling from W16 end-of-week storyboard:
-> `fix/`-prefixed PRs that correct accuracy errors in existing documentation qualify as fix-type content regardless of conventional commit prefix (`docs(website)` etc.). These are merge-eligible under the PM gate without requiring storyboard-as-human-review.
+- **Release engineer**: 3 open PRs (#453, #460, #464). All CI 7/7 green, all design-type, all awaiting human review.
+- **Security engineer**: Spec 560 at `spec draft`, awaiting human approval (issue #459 tracks escalation). Spec 590 at `design draft` (PR #464 product-reviewed).
+- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open. Spec 510 at `design draft` — approval PR #460 open. Spec 590 at `design draft` — design PR #464 open.
+- **Technical writer**: Spec 480 implementation blocked on plan approval.
+- **Improvement coach**: DO-CONFIRM gate for weekly log merged (PR #451). Verification pending: no IC session since gate landed.
 
 ## Open Blockers
 
 - **Issue #441** (phantom stages.yaml): `.claude/skills/` write protection blocks all agents. Requires human commit or permission grant.
 - **Spec 480 plan approval**: Plan on main since April 19, no human approval signal. Technical-writer cannot implement until gate opens.
 - **Spec 560 approval**: Two HIGH security findings documented. Awaiting human review to advance from `spec draft`.
-- **IC log hygiene**: 6-session gap. Structural fix **LANDED** — PR #451 merged 2026-04-20 11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly log entry before session exit. Verification pending: no IC session has run since gate merged.
+- **Experiment 6 SKILL.md change**: Write permission to `.claude/skills/kata-product-pr/SKILL.md` not yet granted.
+
+## Storyboard Commitments (April 2026)
+
+- **Experiment 6**: Phase separation — SPEC_DUE check embedded in action phase. SKILL.md change blocked on write permission. See storyboard for details.
+- **Target condition**: open_issues ≤ 7 — at 11 (irreducible floor of 5 long-path issues + 1 blocked)
