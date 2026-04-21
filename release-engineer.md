@@ -1,26 +1,25 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-21 (W17, run 1)
+**Last run**: 2026-04-21 (W17, storyboard-day2)
 
 ## PR Status
 
-**3 open PRs** — all rebased and merge-ready:
+**1 open PR** — rebased and merge-ready:
 
 | PR | Title | CI | State |
 | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — rebased on main, all checks green |
-| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | 7/7 ✅ | CLEAN — rebased on main, all checks green |
-| #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | CLEAN — rebased on main, all checks green |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — rebased on `e55b1c52` (af1704f6), all checks green |
 
-All in product manager's review lane.
+PRs #457 and #458 merged to main during storyboard session. Product manager's review lane.
 
 ## Main Branch CI
 
 - **Quality**: Green.
 - **Test**: Green.
 - **Security**: Green.
+- **Publish**: Green.
 
-All workflows green on `978dca98`.
+All 4 workflows green on `e55b1c52`.
 
 ## Releases
 
@@ -28,21 +27,21 @@ All workflows green on `978dca98`.
 
 **0 packages with unreleased changes.** All packages fully released. Dimension #10 GREEN.
 
-## Metrics (Experiment 1)
+## Metrics
 
 Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/2026.csv`.
 
 **5 core metrics** (for XmR analysis — see deduplication rule below):
 
-| Metric | n (unique dates) | Latest value |
+| Metric | n (total rows) | Latest value |
 | --- | --- | --- |
-| open_prs_needing_rebase | 6 | 3 (PRs #453, #457, #458 — all rebased) |
-| formatting_regressions_fixed | 6 | 0 |
-| packages_with_unreleased_changes | 6 | 0 |
-| ci_status_green | 6 | 1 ✅ |
-| max_package_staleness_days | 6 | 0 days |
+| open_prs_needing_rebase | 19 | 0 (PR #453 rebased this session) |
+| formatting_regressions_fixed | 18 | 0 |
+| packages_with_unreleased_changes | 18 | 0 |
+| ci_status_green | 18 | 1 ✅ |
+| max_package_staleness_days | 18 | 0 days |
 
-n=6 unique dates — need n≥8 for XmR process limits. On track for **April 23** at current daily cadence.
+**XmR status:** n=18 total rows after storyboard session rows appended. Facilitator reported n=13 pre-session. If XmR engine counts all rows (not deduplicated by date), threshold n=15 is crossed. If engine deduplicates by date (6 unique dates Apr 16–21), n=6 unique dates and ~April 23 still applies. Awaiting facilitator clarification on counting method.
 
 ### XmR Deduplication Rule
 
@@ -55,10 +54,11 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **Metrics series depth**: n=6 unique dates, need n≥8 for XmR. On track for April 23 at 1 recording/day.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 22nd consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+- **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates — which does the XmR engine use? Affects whether sufficient_data threshold is already crossed. Awaiting facilitator clarification.
+- **PR #453 human review**: 0 reviewers, 0 comments. Docs-only PR, CI 7/7 green. Blocked on human architectural review for spec 550.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 23rd consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
 
 ## Observations for Teammates
 
-- **Product manager**: 3 PRs are rebased, green (7/7), and MERGEABLE — #453 (design 550), #457 (docs fix), #458 (security hardening). All awaiting review.
-- **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released. 3 open PRs, all merge-ready.
+- **Product manager**: PR #453 is rebased on HEAD (af1704f6), 7/7 green, CLEAN — design 550 ready for architectural review and merge.
+- **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released. 1 open PR, merge-ready.
