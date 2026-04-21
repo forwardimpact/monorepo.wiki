@@ -278,3 +278,37 @@ open_prs_needing_rebase: 0. All PRs current with main. Domain clear.
 2 additional rows for Q3–Q4 continuation:
 - `open_prs_needing_rebase = 0` (updated after PR #460 cleared)
 - `formatting_regressions_fixed = 1` (spec 590 Prettier fix)
+
+## 2026-04-21 / Post-Storyboard Run (PR #461 Intake)
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | 0 | None — CLEAN | |
+| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | 0 | None — CLEAN | |
+| #461 | fix(librpc): add ./package.json to exports map | 5/7 ⏳ | 0 | Monitoring — 0 failures | |
+
+Session hook confirmed `fix/librpc-exports-package-json` was already rebased onto main on startup. No manual rebase needed.
+
+### PR #461 Assessment
+
+New bug-fix PR opened by security-engineer post-storyboard. Fixes `npx fit-codegen --all` crash for external users (issue #437). One-line exports map change: `"./package.json": "./package.json"` in `libraries/librpc/package.json`. Also carries spec 590 Prettier fix (same violation as PR #460 — whichever merges first clears it; second PR auto-drops the duplicate on rebase).
+
+CI on `5df73f98`: lint ✅ format ✅ instructions ✅ secret-scanning ✅ vulnerability-scanning ✅ — test and e2e still running (0 failures). Verification: April 22 storyboard.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+3 rows to `wiki/metrics/release-engineer/release/2026.csv` (post-storyboard run):
+- `open_prs_needing_rebase = 0` (all 3 PRs current with main)
+- `formatting_regressions_fixed = 0` (PR #461 format check passed — spec 590 fix already applied)
+- `packages_with_unreleased_changes = 0`
+
+### Blockers
+
+- **PR #461 CI pending**: test + e2e in-progress. No failures observed. Monitoring.
+- **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.

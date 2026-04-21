@@ -364,8 +364,26 @@ before session exit (DO-CONFIRM obligation). I verify on next curation run
 at next storyboard session.
 
 **Storyboard corrections applied this session (running total):**
-- open_issues: corrected 13→14 (issue #459 filed during Q3)
+- open_issues: corrected 13→14 (issue #459 filed during Q3); then 14 held
+  (PR #461 opened post-session, #437 still open until merge)
+- open_prs: 1→3→4 (PRs #453+#460+#461 all in PM queue by session close)
 - Dim 3: updated to reflect 14 and zero-margin analysis
-- Spec 590 governance gap: added as new obstacle
+- Spec 590 governance gap: added as new obstacle with confirmed origin
 - Experiment 6 / Option 4: recorded in obstacles (awaiting facilitator ruling)
 - Dim 11 PR #453: updated to 7/7 green on rebased head
+- PR #460: 7/7 green on 0e92f3fc; PR #461: CI in-flight, no failures
+
+### Q5 — Feedback Dates
+
+| Item | When | Verification |
+| --- | --- | --- |
+| cross-page-consistency review | April 22 storyboard | `coverage=8/8` in CSV; review completed |
+| IC W17 log gate | This session (facilitator confirmed) | TW curation April 22 — log file exists? |
+| Spec 480 implementation | Event-triggered (human approval) | STATUS `plan approved` → TW executes same session |
+
+**Session close confirmed.** All wiki artifacts current, CSV rows recorded, Q4 experiments committed with expected outcomes, Q5 verification dates set.
+
+**April 22 first actions:**
+1. Verify `improvement-coach-2026-W17.md` exists (IC gate verification)
+2. cross-page-consistency review (final topic, no gate)
+3. Standard curation sweep
