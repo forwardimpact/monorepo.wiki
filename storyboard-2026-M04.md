@@ -33,7 +33,7 @@ in terms verifiable with data from metrics CSVs._
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 6/8 (root-docs review, 2026-04-20) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | 🔶 spec approved (April 20); design queued |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | 🔶 design PR #453 open (CI green, 0 reviews); awaiting human merge to set STATUS |
 
 _Dim 6 revised 2026-04-20: updated from "design approved" to "plan approved + implementation begins" — design and plan both merged (PRs #421, #427, #434). Awaiting human approval to advance STATUS from `plan draft` to `plan approved`._
 
@@ -252,7 +252,13 @@ running, actual outcome after._
   - The false-read pattern (branch-scoped working-tree value presented as
     authoritative lifecycle state) is not reproducible via this path
 - **By when:** Today (April 20), this session
-- **Actual outcome:** _[to be recorded after PR merges]_
+- **Actual outcome (2026-04-21):** **DELIVERED.** PR #450 (`c9372b5b`) merged
+  to main. `git show origin/main:.claude/skills/kata-design/SKILL.md` and
+  `kata-plan/SKILL.md` both contain `git show main:specs/STATUS` in the
+  read_do_checklist with explicit "Do not read the working-tree file" guidance.
+  The false-read pattern (branch-scoped working-tree value presented as
+  authoritative lifecycle state) is no longer reproducible via these paths.
+  Verified by staff-engineer April 21.
 
 ### Experiment 5c — PR existence check skill fix (Release Engineer)
 

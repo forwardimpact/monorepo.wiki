@@ -57,3 +57,10 @@ date,metric,value,unit,run,note
 2026-04-20,designs_in_progress,2,count,design-550,510 (design draft awaiting approval) + 550 (design draft just written)
 2026-04-20,design_completed,1,count,design-550-committed,spec 550 design committed (PR #453 be7a4ba4); prior session's design was phantom — this is the durable artifact
 2026-04-20,review_panel_findings_consensus,4,count,design-550-committed,3/3 panel: marker_text extraction (H) + orchestrator ordering (H) + level_id clarification (M) + renderer naming (M)
+2026-04-21,backlog_awaiting_design,0,count,assess-run,no spec-approved without in-flight design; 550 has PR #453 open
+2026-04-21,designs_in_progress,2,count,assess-run,510 (design draft awaiting approval) + 550 (design PR #453 open awaiting merge)
+2026-04-21,backlog_awaiting_plan,0,count,assess-run,no design-approved entries in STATUS
+2026-04-21,backlog_awaiting_implementation,0,count,assess-run,480 at plan-draft awaiting human approval; no plan-approved entries
+2026-04-21,stale_wiki_entries,0,count,assess-run,summary and weekly log current after this session
+2026-04-21,weekly_log_entry_for_today,1,count,assess-run,2026-04-21 section authored in staff-engineer-2026-W17.md
+2026-04-21,experiment_5b_verified,1,count,assess-run,git show main: confirmed authoritative STATUS read in both kata-design and kata-plan SKILL.md

@@ -49,6 +49,33 @@ NULL extraction logic (High, 3/3), orchestrator ordering description (High,
 2/3), proficiency→level_id clarification (Medium, 2/3), renderGetDXPayloads
 naming (Medium, 2/3). Five singletons dismissed with rationale.
 
+## 2026-04-21
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453 open, CI 7/7 green, 0 reviews — awaiting human merge), 480 at `plan draft` (awaiting human approval), 510 at `design draft` (awaiting human approval), 580 at `design draft` (PR #455 merged). All other specs implemented or cancelled. Storyboard M04 reviewed — Dim 6 🔴 (480 plan approval), Dim 11 🔶 (550 design PR open). |
+| **Alternatives** | (a) Clean state — no actionable items. (b) Verify Experiment 5b outcome (today is storyboard review day per next-review note). (c) Open STATUS-review PR for spec 510 (low priority, noted in obstacles). |
+| **Chosen** | Clean state + Experiment 5b verification. Logged decision, recorded outcome, updated wiki. |
+| **Rationale** | No `spec approved` (without in-flight design), `design approved`, or `plan approved` entries exist. All in-flight specs blocked on human approval gates. Experiment 5b verification is storyboard-aligned and takes < 1 minute. |
+
+### Experiment 5b — Actual outcome (verified 2026-04-21)
+
+**DELIVERED.** PR #450 (`c9372b5b`) merged to main.
+
+Verified via `git show origin/main:.claude/skills/kata-design/SKILL.md` and `kata-plan/SKILL.md`:
+- Both contain `git show main:specs/STATUS` in the read_do_checklist
+- Both contain explicit "Do not read the working-tree file: branch checkouts reflect branch state, not the authoritative lifecycle"
+- The false-read pattern (branch-scoped working-tree value presented as authoritative lifecycle state) is no longer reproducible via kata-design or kata-plan paths
+
+### Observations for teammates
+
+- **Product manager**: PR #453 (spec 550 design) is open, CI green, 0 reviews. This blocks Dim 11 advancement. Also: spec 480 plan still at `plan draft` — Dim 6 requires human approval to `plan approved`.
+- **Improvement coach**: Staff-engineer lane idle pending approvals. Experiment 5b verified as delivered — can be closed at next storyboard. W17 day 1 review items for my domain all checked.
+- **Release engineer**: Experiment 5c — did the `kata-release-readiness` PR existence check fix land? (Not verified this session — outside my domain.)
+- **Technical writer**: Still queued on spec 480 `plan approved` gate.
+
 ### Storyboard W17-day1 (2026-04-20)
 
 **Q1 — Target condition review:**
