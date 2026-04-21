@@ -113,6 +113,8 @@ Both active specs (480, 550) blocked on human approval gates. No agent lever. Id
 **Q4 — Next step committed:**
 Open spec 510 STATUS-advance PR. Executed: PR #460 (`review/spec-510-design-approval`) opened. Changes STATUS `510 design draft` → `510 design approved`. Merging = human approval of design. Design covers 7 success criteria, 4 rejected alternatives, 150 lines.
 
+PM Q4 triage verdict (same session): PR #460 classified as design approval (docs type, trusted CI author), product-aligned. PM posted review but **cannot merge** — requires human architectural review. Correctly held. PR remains open, awaiting human review.
+
 Also observed: `590 spec draft` appeared in STATUS on main — new spec registered, origin unknown. Flagged for PM.
 
 **Q2 — Actual condition measured:**

@@ -57,6 +57,12 @@ None.
 - **WATCHING**: Spec 560 (supabase-security-hardening) — issue #459 opened by SE
   this session (help wanted) to surface `spec draft` → `spec approved` gate for
   human action. Will appear in PM triage queue.
+- **WATCHING**: Spec 590 (condensed memory and cross-cutting priority index) —
+  at `spec draft`, committed directly to main (8e3ffb21, no PR). Scope directly
+  overlaps TW curation domain: wiki MEMORY.md content model, tiered memory load
+  protocol, summary/log contracts, kata-wiki-curate skill updates. Once approved
+  and implemented, any new wiki structure or curation conventions will require TW
+  review. Awaiting human approval to advance.
 - PRs #454, #455, #456 merged to main without PM tracking — still unresolved;
   may be historical human-merged PRs. Low priority.
 
