@@ -52,7 +52,7 @@ from wiki/metrics/. Always numbers, not narratives._
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
 | product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▂▇█▇▇▇▇▅▅▅▇ |
 | product-manager   | backlog       | issues_needing_specs       | 5     | ▃█▆▆▆▃▃▃▁▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 4     | ▆▃▃▃▁▁▃▁▃▃▃█ |
+| product-manager   | backlog       | open_prs                   | 5     | ▆▃▃▃▁▁▃▁▃▃▃█ |
 | product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▆▁▆▆▆██▆▆▆▆▆ |
 | staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅▁▁▁ |
 | staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁███    |

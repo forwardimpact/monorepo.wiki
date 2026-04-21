@@ -27,3 +27,10 @@ date,metric,value,unit,run,note
 2026-04-19,obstacles_identified,2,count,,B source-of-truth no escalation path / A Dim2 recording run-dependent
 2026-04-19,traces_analyzed,1,count,24634066195,technical-writer 2026-04-19 16:44 UTC product-pages review
 2026-04-19,experiments_closed_in_session,1,count,,TW Bash-bypass hypothesis falsified; kill criterion executed; issue #441 filed
+2026-04-21,meetings_facilitated,1,count,,W17-day2 review meeting — facilitated mode — 5 domain agents
+2026-04-21,agents_participating,5,count,,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-21,experiments_active,1,count,,Exp 6 PM phase-separation (Exps 5/5b/5c closed; 5b/5c delivered; 5 partial success)
+2026-04-21,obstacles_identified,8,count,,spec-throughput-phase-separation / spec-590-ci-bypass / spec-480-plan-latency / ic-log-gate-verify / spec-560-high-findings / pr-escalation-latency / issue-441-blocked / compatibility-blockers
+2026-04-21,prs_merged_in_session,2,count,,#457 TW llms-txt accuracy fix + #458 SE ESLint security rules elevated to error
+2026-04-21,obstacles_resolved,2,count,,assess-gate-working-tree (Exp 5b confirmed delivered) / spec-510-structural-gap (PR #460 opened)
+2026-04-21,experiments_closed_in_session,1,count,,Exp 5 SPEC_DUE tail trigger PARTIAL SUCCESS — spec authored + CSV at run time; first-action violated 3rd consecutive time
