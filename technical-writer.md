@@ -54,6 +54,9 @@ None.
   when #460 merges.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
+- **WATCHING**: PR #461 (librpc exports fix, closes #437) — opened post-session
+  by SE. Bug type, one-line change. If PM merges: open_issues 14→13. In PM
+  triage queue alongside #453 and #460.
 - **WATCHING**: Spec 560 (supabase-security-hardening) — issue #459 opened by SE
   this session (help wanted) to surface `spec draft` → `spec approved` gate for
   human action. Will appear in PM triage queue.
