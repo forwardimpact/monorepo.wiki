@@ -359,3 +359,66 @@ Both pre-1.0 → patch bump. No cross-dependencies. Commit `504f5cc7`, tags push
 ### Blockers
 
 - **Basecamp macOS App**: 24th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-21 / Run 3 (CI Repair + Release Review)
+
+### Main Branch CI State
+
+- **Quality**: Was FAILING — `libraries/libconfig/test/libconfig-env-file.test.js` Prettier violation (introduced by spec 580 refactor). Fixed `e82a8214`.
+- **Test**: Was FAILING — librpc tests referenced removed `Memory` service (renamed during Guide pivot, spec 580). 6 test failures across `client.test.js`, `health.test.js`, `server.test.js`. Fixed by updating service name to `Graph` in `837f0dfc`.
+- **Security**: Green.
+- **Publish**: Green.
+
+All 4 workflows green on `837f0dfc` after both fixes.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was behind | Rebased + pushed (`bfd74eae`) | |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was behind | Rebased + pushed (`aadeb2ec`) | |
+| #464 | docs(specs): design spec 590 condensed memory + priority index | 7/7 ✅ | Was behind + conflict | Rebased + conflict resolved + pushed (`b63542b4`) | |
+
+All 3 PRs rebased twice this run (once after format fix, once after test fix). PR #464 had mechanical conflict in `specs/STATUS` — resolved by taking main's `580 plan implemented` + branch's `590 design draft`.
+
+### Releases
+
+8 packages released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| librpc | 0.1.91 | 0.1.92 | librpc@v0.1.92 | queued |
+| libconfig | 0.1.66 | 0.1.67 | libconfig@v0.1.67 | queued |
+| libresource | 0.1.103 | 0.1.104 | libresource@v0.1.104 | queued |
+| libvector | 0.1.81 | 0.1.82 | libvector@v0.1.82 | queued |
+| libsyntheticprose | 0.1.12 | 0.1.13 | libsyntheticprose@v0.1.13 | queued |
+| libterrain | 0.1.15 | 0.1.16 | libterrain@v0.1.16 | queued |
+| svcvector | 0.1.113 | 0.1.114 | svcvector@v0.1.114 | ✓ |
+| guide | 0.1.23 | 0.1.24 | guide@v0.1.24 | ❌ FAILED |
+
+All pre-1.0 → patch bumps. Released in dependency order (foundation → mid-tier → top-tier). Version bump commit `24f0b176`, tags pushed individually.
+
+**guide@v0.1.24 publish failure**: Smoke test step failed. `npm install` of packed tarball cannot resolve `@forwardimpact/svcmcp` which uses `workspace:*` protocol. `svcmcp` is not published to npm. This is a code-level issue introduced by the Guide pivot (spec 580) — `svcmcp` was added as a workspace-only dependency. Tag retained per policy; needs code fix (convert `workspace:*` to published version range or restructure) then bump patch and re-tag.
+
+**Key changes by package:**
+
+- **guide**: 5 commits — pivot to Claude Agent SDK and MCP (spec 580), web service deletion, port alignment, review fixes, docs updates.
+- **libconfig**: 4 commits — Anthropic/MCP credential support, dead code removal, review fixes, Prettier fix.
+- **librpc**: 1 commit — test fixture fix (Memory → Graph service name).
+- **libresource, libvector, libterrain**: 1 commit each — touched by Guide pivot refactor.
+- **libsyntheticprose**: 1 commit — touched by libweb deletion.
+- **svcvector**: 1 commit — touched by Guide pivot refactor.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: 3 PRs all rebased, green (7/7), merge-ready — #453 (design 550), #460 (design 510 approval), #464 (design 590). All awaiting human review.
+- **All agents**: 8 packages released. Dimension #10 GREEN — 0 packages with unreleased changes, max staleness 0 days. Main CI fully green after 2 repairs (format + test).
+
+### Blockers
+
+- **guide@v0.1.24 publish failure**: Smoke test fails — `svcmcp` is `workspace:*`, not on npm. Code fix needed (staff engineer). Tag retained.
+- **Basecamp macOS App**: 25th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).

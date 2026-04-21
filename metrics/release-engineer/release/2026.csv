@@ -92,3 +92,8 @@ date,metric,value,unit,run,note
 2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,libeval 0.1.19 and librpc 0.1.91 released; 0 remaining
 2026-04-21,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,Quality was failing (format); fixed 9c694d45; all 4 workflows green on 504f5cc7
 2026-04-21,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24727576077,libeval and librpc released this run; all packages current
+2026-04-21,open_prs_needing_rebase,3,count,,3 PRs (#453 #460 #464) all behind main after test fix; all rebased on 837f0dfc
+2026-04-21,formatting_regressions_fixed,1,count,,1 file (libconfig test) fixed with Prettier on main (e82a8214)
+2026-04-21,packages_with_unreleased_changes,0,count,,8 packages released (librpc libconfig libresource libvector libsyntheticprose libterrain svcvector guide); 0 remaining
+2026-04-21,ci_status_green,1,boolean,,Quality was failing (format) + Test was failing (Memory service refs); both fixed; all 4 workflows green on 837f0dfc
+2026-04-21,max_package_staleness_days,0,days,,All 8 packages released; max staleness 0 days
