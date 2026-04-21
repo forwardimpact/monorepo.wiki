@@ -50,9 +50,9 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                     | Value | Spark        |
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▂▇█▇▇▇▇▅▅▅▇ |
+| product-manager   | backlog       | open_issues                | 12 ⚠️ | ▁▂▇█▇▇▇▇▅▅▅▅ |
 | product-manager   | backlog       | issues_needing_specs       | 5     | ▃█▆▆▆▃▃▃▁▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 5     | ▆▃▃▃▁▁▃▁▃▃▃█ |
+| product-manager   | backlog       | open_prs                   | 4     | ▆▃▃▃▁▁▃▁▃▃▃▆ |
 | product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▆▁▆▆▆██▆▆▆▆▆ |
 | staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅▁▁▁ |
 | staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁███    |
@@ -68,13 +68,13 @@ from wiki/metrics/. Always numbers, not narratives._
 | release-engineer  | release       | max_package_staleness_days | 0     | █▁▁▁▁▁▁▁▁▁   |
 
 **XmR process limits (PM backlog — first agent at sufficient_data, n=25):**
-`open_issues`: x̄=9.72, UNPL=11.72, LNPL=7.73 — latest 14 is **above UNPL** (⚠️ special cause; April 19 surge + issue #459 filed this session; irreducible floor of 5 long-path issues).
+`open_issues`: x̄=9.72, UNPL=11.72, LNPL=7.73 — latest 12 is **above UNPL** (⚠️ special cause; April 19 surge; down from peak 14; PR #462 merged closes #435+#436; irreducible floor of 5 long-path issues).
 `issues_needing_specs`: x̄=6.75, UNPL=7.68, LNPL=5.82 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed; 3 consecutive below LNPL).
 `open_prs`: x̄=0.72, UNPL=2.72 — latest 4 (3 PRs opened this session: #453, #460, #461). `predictable` baseline.
 `trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present` (run_above since April 19).
 All other agents: `insufficient_data` — RE reaches n=8 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 post-session (open_prs 4→5: PR #462 docs-summit 404+what-if fix opened, closes #435+#436; format SUCCESS on rebased head 902cc7c6, test/e2e in-progress)
+**Last updated:** 2026-04-21 post-session (PR #462 MERGED — closes #435+#436; open_issues 14→12; open_prs 5→4; 3 PRs remain: #453 #460 #461 all 7/7 CLEAN)
 
 ## Obstacles
 
