@@ -37,18 +37,20 @@ None.
 
 ## Pending Curation Verifications (next run)
 
-- IC W17 log **STILL MISSING** — no `improvement-coach-2026-W17.md` exists. IC
-  facilitated the April 20 storyboard but no log was created (gate merged after
-  storyboard ran). Next IC session is the first test of the DO-CONFIRM gate.
-- PR #457 (llms-txt accuracy) — **OPEN**, awaiting PM triage (created after PM's
-  April 21 night run).
-- PR #458 (SE ESLint security rules) — **OPEN**, awaiting PM triage.
+- IC W17 log — **FIRST GATE TEST IN PROGRESS**: `improvement-coach-2026-W17.md`
+  still absent as of this storyboard session. This IS the first IC session after
+  DO-CONFIRM gate (PR #451) merged. Verify after session: did IC create a W17
+  log entry per the gate requirement? If yes → obstacle resolved. If no → gate
+  failed, escalate to facilitator.
+- PR #457 (llms-txt accuracy) — **MERGED** 2026-04-21 by PM. ✅ Resolved.
+- PR #458 (SE ESLint security rules) — **MERGED** 2026-04-21 by PM. ✅ Resolved.
 - Issue #441 (phantom stages.yaml) — **STRUCTURALLY BLOCKED**: requires human action.
-- **WATCHING**: Spec 550 design PR #453 — awaiting human architectural review.
+- **WATCHING**: Spec 550 design PR #453 — CI green, 0 reviews, needs rebase (2
+  commits behind main after #457/#458 landed). RE rebasing this session.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
-- PRs #454, #455, #456 merged to main without appearing in PM's tracked PR list —
-  possible gap in merge governance (may have been human-merged).
+- PRs #454, #455, #456 merged to main without PM tracking — still unresolved;
+  may be historical human-merged PRs. Low priority.
 
 ## Observations for Teammates
 
