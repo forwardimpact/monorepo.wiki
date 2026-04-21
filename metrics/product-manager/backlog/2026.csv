@@ -162,3 +162,10 @@ date,metric,value,unit,run,note
 2026-04-21,issues_needing_specs,5,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#331 #332 #335 #357 #432
 2026-04-21,trivial_fixes_without_pr,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#429 #430
 2026-04-21,specs_authored,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,no spec authoring this run
+2026-04-21,open_issues,13,count,storyboard-W17-day2,#331 #332 #335 #357 #429 #430 #432 #435 #436 #437 #438 #439 #441
+2026-04-21,open_prs,1,count,storyboard-W17-day2,#453 design 550 — awaiting human review
+2026-04-21,prs_merged,2,count,storyboard-W17-day2,#457 doc accuracy + #458 security rules
+2026-04-21,prs_blocked,0,count,storyboard-W17-day2,none
+2026-04-21,issues_needing_specs,5,count,storyboard-W17-day2,#331 #332 #335 #357 #432
+2026-04-21,trivial_fixes_without_pr,2,count,storyboard-W17-day2,#429 #430
+2026-04-21,specs_authored,0,count,storyboard-W17-day2,no spec authoring this session
