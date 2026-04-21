@@ -25,7 +25,7 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 14 — evaluation surge (9 issues filed April 19); special cause, not systemic |
+| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 13 — evaluation surge (9 issues filed April 19); special cause, trending down |
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 April 20 absent — entry not recorded) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | 🔴 plan draft — awaiting human approval to plan approved |
@@ -33,7 +33,7 @@ in terms verifiable with data from metrics CSVs._
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 7/8 (llms-txt-and-seo review, 2026-04-21) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | 🔶 design PR #453 open (CI green, 0 reviews); awaiting human merge to set STATUS |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | 🔶 design PR #453 open (7/7 CI green on rebased head af1704f6, 0 reviews); awaiting human merge to set STATUS |
 
 _Dim 6 revised 2026-04-20: updated from "design approved" to "plan approved + implementation begins" — design and plan both merged (PRs #421, #427, #434). Awaiting human approval to advance STATUS from `plan draft` to `plan approved`._
 

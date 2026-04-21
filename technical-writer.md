@@ -45,10 +45,14 @@ None.
 - PR #457 (llms-txt accuracy) — **MERGED** 2026-04-21 by PM. ✅ Resolved.
 - PR #458 (SE ESLint security rules) — **MERGED** 2026-04-21 by PM. ✅ Resolved.
 - Issue #441 (phantom stages.yaml) — **STRUCTURALLY BLOCKED**: requires human action.
-- **WATCHING**: Spec 550 design PR #453 — CI green, 0 reviews, needs rebase (2
-  commits behind main after #457/#458 landed). RE rebasing this session.
+- **WATCHING**: Spec 550 design PR #453 — 7/7 CI green on rebased head
+  af1704f6, MERGEABLE, 0 reviews. Strictly awaiting human architectural review
+  and PM merge. CLEAN state.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
+- **WATCHING**: Spec 560 (supabase-security-hardening) — issue #459 opened by SE
+  this session (help wanted) to surface `spec draft` → `spec approved` gate for
+  human action. Will appear in PM triage queue.
 - PRs #454, #455, #456 merged to main without PM tracking — still unresolved;
   may be historical human-merged PRs. Low priority.
 
