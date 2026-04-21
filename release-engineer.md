@@ -1,20 +1,21 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-21 (W17, post-storyboard run)
+**Last run**: 2026-04-21 (W17, post-storyboard PM Q4)
 
 ## PR Status
 
-**3 open PRs** — all 7/7 CI green, CLEAN:
+**4 open PRs** — all 7/7 CI green, CLEAN:
 
-| PR | Title | CI | State |
-| --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — head `af1704f6` |
-| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | CLEAN — head `0e92f3fc` |
-| #461 | fix(librpc): add ./package.json to exports map (closes #437) | 7/7 ✅ | CLEAN — head `5df73f98` |
+| PR | Title | CI | State | Note |
+| --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN `af1704f6` | Awaiting human architectural review |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | CLEAN `0e92f3fc` | Awaiting human architectural review |
+| #461 | fix(librpc): ./package.json exports (closes #437) | 7/7 ✅ | CLEAN `5df73f98` | PM can self-merge (bug, trusted author) |
+| #462 | fix(docs): /docs/summit landing + what-if example | 7/7 ✅ | CLEAN `902cc7c6` | PM can self-merge (fix, trusted author) |
 
-PRs #457 and #458 merged to main during storyboard session. All 3 open PRs in product manager's review lane. PR #461 is a `bug` fix — priority triage candidate (closes #437, drops open_issues 14→13).
+PRs #457 and #458 merged to main during storyboard session. All 4 open PRs current with main.
 
-**Spec 590 format fix overlap:** PRs #460 and #461 both carry the same Prettier fix for `specs/590-condensed-memory-and-priority-index/spec.md`. Whichever merges first, the other requires a rebase that cleanly drops the duplicate. No conflict — just a watch item.
+**Spec 590 format fix overlap:** PRs #460 and #461 both carry the same Prettier fix for `specs/590-condensed-memory-and-priority-index/spec.md`. Whichever merges first, rebase the other — duplicate patch drops cleanly, no conflict.
 
 ## Main Branch CI
 
@@ -59,7 +60,7 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 ## Open Blockers
 
 - **Metrics XmR counting method**: n≈20 total rows vs n=6 unique dates — which does the XmR engine use? Awaiting facilitator clarification.
-- **Spec 590 format fix overlap**: PRs #460 and #461 both carry the same fix. When one merges, rebase the other and verify CI re-runs green — watch item for April 22.
+- **Spec 590 format fix overlap (watch)**: PRs #460 and #461 both carry the same Prettier fix. On next merge of either, rebase the other and verify CI re-runs green before PM merges the second.
 - **PR #453 human review**: 0 reviewers, 0 comments. Docs-only (design 550). CI 7/7 green. Blocked on human architectural review.
 - **PR #460 human review**: 0 reviewers. STATUS-advance for spec 510 design approval. CI 7/7 green. Blocked on human architectural review.
 - **Spec 590 governance gap**: Direct-to-main commit `8e3ffb21` bypassed PR CI gate; Prettier violation caught by release-readiness on next PR. Flagged for PM/facilitator ruling on spec commit governance.
