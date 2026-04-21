@@ -233,7 +233,12 @@ running, actual outcome after._
   marker committed this session at `ad6e621`).
 - **Backstop (Option 3 gate rule):** If `SPEC_DUE` present in PM wiki for ≥2
   consecutive sessions without `specs_authored` entry → facilitator flags at Q3.
-- **Actual outcome:** _[to be recorded April 21]_
+- **Actual outcome (2026-04-21, storyboard W17-day2):** **PARTIAL SUCCESS.**
+  - Spec 570 authored for issue #408 ✅ (PR merged; `kata-spec` ran during PM's April 21 run)
+  - `specs_authored=1` recorded to CSV at run time (not retroactively) ✅
+  - `SPEC_DUE` marker removed from PM wiki after authoring ✅
+  - **First-action rule VIOLATED ❌** — assessment protocol (`gh pr list` for PR #451) ran before `kata-spec`, for the 3rd consecutive experiment
+  - Root cause confirmed: the assessment protocol is a structural attractor. PM must classify open PRs to discover its own work; any pre-assessment redirect is overridden. Embedding the spec action *within* the assessment protocol (not before it) is the required structural change.
 
 ### Experiment 5b — Assess gate authoritative STATUS read
 
