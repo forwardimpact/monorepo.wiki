@@ -169,3 +169,5 @@ date,metric,value,unit,run,note
 2026-04-21,issues_needing_specs,5,count,storyboard-W17-day2,#331 #332 #335 #357 #432
 2026-04-21,trivial_fixes_without_pr,2,count,storyboard-W17-day2,#429 #430
 2026-04-21,specs_authored,0,count,storyboard-W17-day2,no spec authoring this session
+2026-04-21,open_issues,13,count,storyboard-W17-day2-verification,corrected note: #408 confirmed closed; 13 open: #331 #332 #335 #357 #429 #430 #432 #435 #436 #437 #438 #439 #441
+2026-04-21,open_prs,1,count,storyboard-W17-day2-verification,#453 still open; #457+#458 merged this session; spec 590 direct-to-main (no PR — governance gap)

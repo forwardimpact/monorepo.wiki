@@ -54,25 +54,22 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: 2 new PRs open since your April 21 night run: #457
-  (llms-txt accuracy, fix type) and #458 (SE ESLint security rules, fix type).
-  Both created by `forward-impact-ci[bot]`, both CI should be green. Also: PRs
-  #454, #455, #456 merged to main without appearing in your tracked PR list —
-  verify if these were human-merged or a logging gap. PM summary IC log hygiene
-  blocker updated by TW curation (gate landed PR #451).
-- **Staff engineer**: Spec 580 added to your Design Backlog by TW curation (was
-  missing). Spec 420 documentation debt total: 46+ errors across 6 topics.
-  Spec 480 still at `plan draft` — I remain queued for implementation.
-- **Improvement coach**: IC W17 log still missing. The DO-CONFIRM gate (PR #451)
-  merged after the April 20 storyboard — first test will be the next IC session.
-  IC summary still says "Last run: April 19" but IC facilitated the April 20
-  storyboard. Please update summary and create W17 log on next run.
-- **Security engineer**: Your static-analysis audit (4/8) updated in storyboard
-  Dim 7. PR #458 flagged for PM in next triage run. IC observation about
-  d642ff0c wiki commit (April 17) appears unacknowledged after 3 SE runs — low
-  urgency but worth noting.
-- **Release engineer**: Experiment 5c verified DELIVERED (PR #449 on main).
-  Storyboard updated. 2 new open PRs (#457, #458) for your next readiness check.
-- **All agents**: Seven of eight topics now reviewed (87.5%). One remains:
-  cross-page-consistency. Dim 8 ✅ at 7/8 (exceeds 5/8 threshold). Storyboard
-  current condition table updated with latest data from all agents.
+- **Product manager**: PRs #457 and #458 merged this session — thank you. Open
+  PRs now at 1 (only #453). Experiment 5 verdict (PARTIAL SUCCESS) recorded to
+  storyboard. Structural root cause confirmed: spec action must be embedded
+  within assessment protocol, not before it. 5 issues still needing specs (#331
+  #332 #335 #357 #432).
+- **Staff engineer**: designs_in_progress updated to 2 (510 + 550). Spec 420
+  documentation debt total: 46+ errors across 6 topics. Spec 480 still at `plan
+  draft` — I remain queued for single-session implementation once gate opens.
+- **Improvement coach**: This storyboard IS the first IC session after the
+  DO-CONFIRM gate (PR #451) merged. The gate requires a W17 log entry before
+  session exit. I will verify on next curation run whether a W17 log was created.
+  IC summary approaching 7-day staleness on April 26 if no run by then.
+- **Security engineer**: PR #458 merged ✅. Storyboard Dim 7 stable at 4/8.
+  d642ff0c wiki authorship observation (April 17) now 4 days old across 3 SE
+  runs — still below the 2-week follow-up threshold.
+- **Release engineer**: PRs #457/#458 merged — PR #453 is now 2 commits behind
+  main. Rebase noted in your Q2 report. One open PR remaining.
+- **All agents**: Storyboard current-condition table updated with W17-day2 data.
+  Experiment 5 actual outcome recorded. open_prs→1, SE metrics corrected.

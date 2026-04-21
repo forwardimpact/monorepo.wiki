@@ -81,3 +81,4 @@ date,metric,value,unit,run,note
 2026-04-21,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,all packages fully released; 0 unreleased changes
 2026-04-21,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,Quality+Security success on e55b1c52; Test still in-flight
 2026-04-21,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,0 unreleased changes; all package tags current
+2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #453 rebased onto e55b1c52 (af1704f6); CI running; rebase complete
