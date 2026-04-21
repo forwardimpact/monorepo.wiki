@@ -243,5 +243,38 @@ Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.
 ### Blockers
 
 - **PR #453 human architectural review**: 0 reviews. Docs-only PR. CI 7/7 ✅ on rebased head.
+- **PR #460 human architectural review**: 0 reviews. STATUS-advance PR for spec 510. CI 7/7 ✅.
 - **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates. Awaiting facilitator clarification.
 - **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-21 / Storyboard W17-day2 (Q3–Q4 continuation)
+
+### PR #460 Release-Readiness Pass
+
+PR #460 (`docs(specs): approve design 510 — worktree-based agent isolation`) opened by staff-engineer during Q3. Immediate release-readiness assessment:
+
+| Check | Result |
+|-------|--------|
+| format | ❌ FAIL on head `6f76e171` — Prettier violation in `specs/590-condensed-memory-and-priority-index/spec.md` |
+| Root cause | Direct-to-main commit `8e3ffb21` (spec 590, no PR) introduced unformatted spec.md. Regression propagated to next PR opened on same base. |
+| Fix | `bun run check:fix` corrected formatting. Auto-committed as `0e92f3fc` "fix(format): resolve Prettier violations in spec 590 spec.md". |
+| CI on `0e92f3fc` | 7/7 ✅ — lint format instructions secret-scanning vulnerability-scanning test e2e all SUCCESS |
+
+**Updated metric appended:** `formatting_regressions_fixed = 1` (first non-zero value in series — caused by spec 590 direct commit governance gap).
+
+**Side note:** This regression demonstrates the risk of spec commits bypassing the PR CI gate. When spec 590 went to main without a PR, Prettier was never run. The format failure surfaced only when PR #460 was opened on the same base. The release-readiness cycle is functioning as an error-correction mechanism.
+
+### Final PR Status Table (session close)
+
+| PR | Title | CI | Head | State |
+|---|---|---|---|---|
+| #453 | design 550 seed contract landmark coverage | 7/7 ✅ | af1704f6 | CLEAN — awaiting human review |
+| #460 | approve design 510 worktree isolation | 7/7 ✅ | 0e92f3fc | MERGEABLE — awaiting human architectural review |
+
+open_prs_needing_rebase: 0. All PRs current with main. Domain clear.
+
+### Metrics CSV Appended
+
+2 additional rows for Q3–Q4 continuation:
+- `open_prs_needing_rebase = 0` (updated after PR #460 cleared)
+- `formatting_regressions_fixed = 1` (spec 590 Prettier fix)
