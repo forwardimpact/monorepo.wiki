@@ -157,3 +157,53 @@ recorded to audit CSV on April 21 (audit_topics_covered_ever → 4/8).
 
 **Q5 — Feedback date:** April 21. Verification: 0 critical/high findings, 1–2 medium
 with fix, `audit_topics_covered_ever=4` in CSV.
+
+## Storyboard — 2026-04-21 (W17 day 2)
+
+**Q1 — Target condition review:**
+Dims 7 (audit coverage ≥3/8) and 9 (open vulnerabilities = 0) both ✅. PR #458
+(static-analysis fix) merged at 08:04 before session start. Session opened with
+4/8 audit topics covered, 0 vulnerabilities.
+
+**Q2 — Actual condition (live measurements):**
+- open_vulnerabilities: 0 (bun audit clean — confirmed live)
+- open_prs_dependabot: 0 (confirmed via gh pr list)
+- audit_topics_covered_ever: 4/8 (static-analysis audited this morning)
+- days_since_topic_audit: 0
+- PR #458 MERGED at 08:04 — ESLint security rules at "error" + --max-warnings 0
+- XmR: all metrics at insufficient_data (n=6 for audit, n=4 for triage)
+- 6 rows appended to audit/2026.csv (storyboard-W17-day2 run tag)
+- 2 rows appended to triage/2026.csv (storyboard-W17-day2 run tag)
+
+**Q3 — Obstacles:**
+1. Spec 560: spec draft awaiting human approval. Two HIGH findings in live code.
+   → Issue #459 filed (help wanted) — escalation ladder documented.
+2. Issue #437 (librpc exports map): SE-scope fix identified; one-line change;
+   write fix PR post-storyboard.
+3. Remaining audit topics (4): cicd-pipeline prioritised first — pre-identified
+   finding (justfile sed gap) and spec 590 CI bypass evidence add to scope.
+4. XmR data: all metrics at insufficient_data; earliest n=8 ~April 23.
+
+**Q4 — Next step:**
+cicd-pipeline audit on April 22. Pre-identified finding: just audit-vulnerabilities
+justfile recipe missing sed 's/workspace:\*/\*/g' workaround (false confidence on
+local audit). Spec 590 direct-commit CI bypass added to audit scope (branch
+protection may not require CI on direct pushes to main).
+
+Expected outcomes recorded before running:
+- audit_topics_covered_ever = 5/8
+- days_since_topic_audit = 0
+- findings_count ≥ 1
+- fix PR opened for justfile sed gap
+
+Same-session: fix PR for issue #437 (librpc exports map) — post-storyboard today.
+
+**Q5 — Feedback date:** April 22 storyboard. Verification: CSV rows for 2026-04-22
+with audit_topics_covered_ever=5 and days_since_topic_audit=0; #437 fix PR in PM
+queue.
+
+**Spec 560 escalation ladder:**
+- Today: issue #459 filed (help wanted)
+- April 23: raise explicitly in storyboard Q3 if no human signal
+- April 24: formal risk documentation if still no signal (live HIGH findings,
+  no remediation timeline — unacceptable risk for May storyboard record)

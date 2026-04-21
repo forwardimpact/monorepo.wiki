@@ -48,9 +48,10 @@ None.
 - **WATCHING**: Spec 550 design PR #453 — 7/7 CI green on rebased head
   af1704f6, MERGEABLE, 0 reviews. Awaiting human architectural review and PM
   merge.
-- **WATCHING**: Spec 510 design approval PR #460 — CI running on head 0e92f3fc
-  (format fix applied after spec 590 direct-commit Prettier violations surfaced
-  on rebase). Awaiting CI green + human review + PM merge.
+- **WATCHING**: Spec 510 design approval PR #460 — 7/7 CI green on head
+  0e92f3fc (includes spec 590 Prettier fix), MERGEABLE, CLEAN. Awaiting human
+  architectural review and PM merge. Spec 590 format regression lands on main
+  when #460 merges.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
 - **WATCHING**: Spec 560 (supabase-security-hardening) — issue #459 opened by SE

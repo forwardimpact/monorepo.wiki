@@ -172,3 +172,4 @@ date,metric,value,unit,run,note
 2026-04-21,open_issues,13,count,storyboard-W17-day2-verification,corrected note: #408 confirmed closed; 13 open: #331 #332 #335 #357 #429 #430 #432 #435 #436 #437 #438 #439 #441
 2026-04-21,open_prs,1,count,storyboard-W17-day2-verification,#453 still open; #457+#458 merged this session; spec 590 direct-to-main (no PR — governance gap)
 2026-04-21,open_issues,14,count,storyboard-W17-day2-Q3,#459 created by SE (spec 560 approval escalation) — now 14 open; triage count reflects mid-session update
+2026-04-21,open_prs,3,count,storyboard-W17-day2-Q4,#453 (design 550) + #460 (510 approval) + check on spec 590 governance

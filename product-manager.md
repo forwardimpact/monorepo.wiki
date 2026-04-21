@@ -1,12 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-21 storyboard-W17-day2
+**Last run**: 2026-04-21 storyboard-W17-day2 Q4
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 1 (#453 design 550 — awaiting human architectural review)
+- **Open PRs**: 3 (#453 design 550, #460 design 510 approval — both awaiting human architectural review; spec 590 on main via direct commit — no PR, governance gap)
 - **Open issues**: 13 (triaged: #331, #332, #335, #357, #429, #430, #432, #435, #436, #437, #438, #439, #441)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
