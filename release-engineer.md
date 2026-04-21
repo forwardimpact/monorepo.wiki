@@ -1,17 +1,18 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-21 (W17, storyboard-day2 Q4)
+**Last run**: 2026-04-21 (W17, post-storyboard run)
 
 ## PR Status
 
-**2 open PRs** — both merge-ready:
+**3 open PRs** — #453 and #460 merge-ready; #461 CI in-flight (no failures):
 
 | PR | Title | CI | State |
 | --- | --- | --- | --- |
 | #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — rebased on `e55b1c52` (af1704f6) |
-| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | MERGEABLE — head `0e92f3fc` (includes spec 590 format fix) |
+| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | CLEAN — head `0e92f3fc` |
+| #461 | fix(librpc): add ./package.json to exports map (closes #437) | 5/7 ⏳ | MERGEABLE — test + e2e in-progress, 0 failures |
 
-PRs #457 and #458 merged to main during storyboard session. Both open PRs in product manager's review lane.
+PRs #457 and #458 merged to main during storyboard session. All 3 open PRs in product manager's review lane. PR #461 is a bug fix (`bug` label, closes #437) — priority triage candidate.
 
 ## Main Branch CI
 
@@ -56,6 +57,7 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 ## Open Blockers
 
 - **Metrics XmR counting method**: n≈20 total rows vs n=6 unique dates — which does the XmR engine use? Awaiting facilitator clarification.
+- **PR #461 CI pending**: test + e2e in-progress on `5df73f98`. 5/7 passing, 0 failures. Expected green — verify at April 22 storyboard.
 - **PR #453 human review**: 0 reviewers, 0 comments. Docs-only (design 550). CI 7/7 green. Blocked on human architectural review.
 - **PR #460 human review**: 0 reviewers. STATUS-advance for spec 510 design approval. CI 7/7 green. Blocked on human architectural review.
 - **Spec 590 governance gap**: Direct-to-main commit `8e3ffb21` bypassed PR CI gate; Prettier violation caught by release-readiness on next PR. Flagged for PM/facilitator ruling on spec commit governance.
