@@ -118,7 +118,7 @@
 - **Experiment 1**: Record 6 backlog metrics to CSV on every run April 17-19 — ✅ COMPLETE (metrics recorded this run)
 - **Experiment 4**: Spec 550 authored as first action — **PARTIAL**. Spec on disk ✅, STATUS approved ✅, issue #354 closed ✅, `specs_authored` metric missing at run time ⚠️ (added retroactively), **first-action rule violated** ❌ (triage ran before kata-spec in run-19)
 - **Experiment 5**: PM-emitted tail trigger → kata-spec for #408 before triage on next non-storyboard run — **PARTIAL**. Spec authored ✅, specs_authored recorded at run time ✅, first-action rule violated ❌ (PR #451 present → triage ran first; structural attractor confirmed again)
-- **Target condition**: open_issues ≤ 7 — ❌ at 14 (evaluation surge on April 19 added 9 issues; external cause, not systemic)
+- **Target condition**: open_issues ≤ 7 — ❌ at 13 (down from 14; evaluation surge on April 19 added 9 issues; external cause, not systemic)
 - **Review meeting**: 2026-04-20 ✅ complete
 
 ## Metrics
