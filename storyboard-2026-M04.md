@@ -25,7 +25,7 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 14 — evaluation surge + issue #459 (spec 560 escalation, filed this session); best-case agent path to ≤7: 5 closeable issues, zero margin |
+| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 12 — PR #462 merged (closes #435+#436); 3 more agent-closeable (#430 #437 #439); floor of 5 long-path issues; zero margin to ≤7 |
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 April 20 absent — entry not recorded) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | 🔴 plan draft — awaiting human approval to plan approved |

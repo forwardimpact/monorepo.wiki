@@ -54,11 +54,10 @@ None.
   when #460 merges.
 - **WATCHING**: Spec 580 (Guide on Claude Agent SDK and MCP) — at `design draft`,
   awaiting human approval.
-- **WATCHING**: PR #462 (docs-summit 404+what-if example, closes #435+#436) —
-  opened post-session by `forward-impact-ci`. Fix type, pure docs. Format
-  SUCCESS on rebased head 902cc7c6; test/e2e in-progress. Closes 2 issues from
-  PM's best-case path: if merged, open_issues 14→12 (combined with #461). In PM
-  triage queue. This is a docs PR — TW should review content before PM merges.
+- **RESOLVED**: PR #462 (docs-summit 404+what-if example) — **MERGED**
+  2026-04-21 post-session. Closes #435 (Summit landing page) and #436
+  (what-if `+`/`-` semantics). open_issues 14→12. TW cross-page-consistency
+  review on April 22 will verify the new Summit landing page content is accurate.
 - **WATCHING**: PR #461 (librpc exports fix, closes #437) — opened post-session
   by SE. Bug type, one-line change. If PM merges: open_issues 14→13. In PM
   triage queue alongside #453 and #460.
