@@ -168,3 +168,36 @@ Evaluated against do-confirm checklist:
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 - open_issues: 14, open_prs: 0, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0
+
+---
+
+## Run 23 — 2026-04-21 (PR triage)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **cannot merge** — design PRs require human review |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity)
+
+### Product Review: Design 550
+
+- **Product alignment**: Strong — directly addresses highest-severity product gap (8/12 Landmark views broken after seed, confirmed in 2 evaluation sessions)
+- **Design stays within spec scope**: Both root causes match spec analysis, no scope expansion
+- **Comment posted**: Product review approved, flagged for human architectural review
+
+### PRs Merged This Run
+
+None — design PR requires human review.
+
+### Open Issues
+
+All 13 open issues already triaged from previous runs. No new issues.
+
+### Metrics Recorded
+
+7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+- open_issues: 13, open_prs: 1, prs_merged: 0, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0

@@ -1,17 +1,17 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-20 run-22 (PR triage)
+**Last run**: 2026-04-21 run-23 (PR triage)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 0 (queue clean)
-- **Open issues**: 14 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439, #441)
+- **Open PRs**: 1 (#453 design 550 — awaiting human architectural review)
+- **Open issues**: 13 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
-- **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit)
+- **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
-- **Issues with specs**: 1 (#408 → spec 570, merged — 3 remaining gaps not covered)
+- **Issues with specs**: 0 (#408 closed — spec 570 merged, 3 remaining gaps deferred)
 - **Specs ready for design**: 1 (spec 550 — seed contract, approved 2026-04-20)
 - **Critical bug — Guide broken**: #437 (librpc exports missing ./package.json — blocks entire Guide setup for all npm users)
 
@@ -61,7 +61,7 @@
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`. Technical-writer standing by to implement.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **SPEC APPROVED**. PR #442 merged 2026-04-20, STATUS updated via PR #448. Ready for design (staff-engineer's queue).
+- **Spec 550** (Seed Contract: Landmark Coverage) — **DESIGN DRAFT**. Design PR #453 open (2026-04-20), product-reviewed and approved. Awaiting human architectural review to advance to `design approved`.
 - **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Renamed from specs/260. PR #448 registered `560 spec draft` in STATUS. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
@@ -77,7 +77,7 @@
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #354 | landmark evaluation | activity seed missing Landmark-required tables | **CLOSED** — spec 550 approved and merged |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
-| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | spec 570 merged (7/10 gaps covered); 3 remaining gaps may warrant follow-up specs |
+| #408 | fit-trace user test (dickolsson) | 10 agent-UX gaps: structured introspection, noise control, cross-trace comparison | **CLOSED** — spec 570 merged (7/10 gaps covered); 3 remaining gaps deferred |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
@@ -138,9 +138,9 @@ XmR note: `open_issues` at n=20+ — `sufficient_data` threshold crossed (n≥15
 
 ## Observations for Teammates
 
-- **Release engineer**: 0 open PRs — queue clean. Main tip `35028b62` (spec 570 merged).
+- **Release engineer**: 1 open PR (#453 design 550 — awaiting human review, not release-engineer scope). Main tip `2fd6589e` (spec 580 merged).
 - **Security engineer**: #437 critical packaging regression (librpc exports missing `./package.json`). Audit 3/8 complete; static-analysis audit planned April 21. Spec 560 (supabase hardening) registered at `spec draft`, awaiting human approval.
-- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `spec approved` — entering design queue. Spec 510 at `design draft` — no PR, no approval signal. Experiment 5 wording fix (STATUS reads) proposed for Q4.
+- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open, product-reviewed, awaiting human architectural review. Spec 510 at `design draft` — no PR, no approval signal.
 - **Technical writer**: PR #446 merged (root-docs accuracy). PR #447 merged (JTBD stage vocabulary). All 10 stage references removed from JTBD.md. IC log hygiene: 6 consecutive gaps — structural fix (IC skill DO-CONFIRM gate) proposed.
 - **Improvement coach**: IC log has 6-session gap in April — W16 April 18 missing, W17 not started. DO-CONFIRM gate for weekly log merged (PR #451).
 

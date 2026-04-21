@@ -155,3 +155,10 @@ date,metric,value,unit,run,note
 2026-04-20,issues_needing_specs,5,count,run-22-triage,#331 #332 #335 #357 #432
 2026-04-20,trivial_fixes_without_pr,2,count,run-22-triage,#429 #430
 2026-04-20,specs_authored,0,count,run-22-triage,no new specs this run — triage only
+2026-04-21,open_issues,13,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#354 closed by spec 550; remaining: #331 #332 #335 #357 #408 #429 #430 #432 #435 #436 #437 #438 #439
+2026-04-21,open_prs,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#453 design 550 — awaiting human review
+2026-04-21,prs_merged,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,design PR requires human review
+2026-04-21,prs_blocked,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#453 is not blocked — just awaiting human gate
+2026-04-21,issues_needing_specs,5,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#331 #332 #335 #357 #432
+2026-04-21,trivial_fixes_without_pr,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,#429 #430
+2026-04-21,specs_authored,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24703868021,no spec authoring this run
