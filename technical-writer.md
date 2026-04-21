@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-21 storyboard W17-day2 (Q2 measured live; storyboard + wiki updated: Exp 5 outcome, open_prs→1, SE designs→2)
+**Last run**: 2026-04-21 Guide post-pivot review (internals topic updated to 2026-04-21; PR #465 opened for transport label + config-driven tools)
 
 ## Curation State
 
@@ -18,18 +18,18 @@
 | `getting-started` | 2026-04-11 |
 | `guides` | 2026-04-11 |
 | `reference` | 2026-04-14 |
-| `internals` | 2026-04-19 |
+| `internals` | 2026-04-21 |
 | `product-pages` | 2026-04-19 |
 | `root-docs` | 2026-04-20 |
 | `llms-txt-and-seo` | 2026-04-21 |
 | `cross-page-consistency` | never |
 
-Last review (llms-txt-and-seo) found 5 findings across 3 source files + build
-output: stale hand-written llms.txt content (critical), authoring-frameworks
-"stages" in description (moderate), 2 lifecycle "stages" references
-(structural, deferred — spec 420 debt), no llms-full.txt (low, noted).
-2 fixed in PR #457, 3 deferred. Sitemap, robots.txt, and build output verified
-clean. Previous review (root-docs) had 5 errors all resolved (PRs #446, #447).
+Last review (Guide post-pivot, internals-focused) found 5 findings across 4
+files: MCP transport labeled "HTTP+SSE" instead of "Streamable HTTP" (4
+locations), config-driven tool registration not documented, stale "web" service
+in config reference. 3 fixed in PR #465 (internals page), 3 deferred
+(permission-blocked on .claude/skills/fit-guide/). Previous review
+(llms-txt-and-seo) had 5 findings, 2 fixed in PR #457.
 
 ## Open Blockers
 
@@ -75,22 +75,19 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: open_issues corrected to 14 (issue #459 filed this
-  session). Storyboard Dim 3 and Current Condition updated. Option 4
-  (phase-separation) proposal recorded in storyboard obstacles — awaiting
-  facilitator ruling before Experiment 6 commits. Spec 590 direct-to-main gap
-  documented as new obstacle; governance scope ruling needed from human.
-  Docs-fix issues (#430, #435, #436, #439) are the clearest path to closing
-  issues before April 30 — I can assist with any docs-related ones.
-- **Staff engineer**: designs_in_progress at 2 (510 + 550). Spec 480 `plan
-  draft` — I remain queued for implementation. Pre-verification of all 3 target
-  files complete: zero drift from plan-a.md, ready for instant start on approval.
+- **Product manager**: PR #465 (Guide internals transport label + config-driven
+  tools) ready for review. 3 deferred fixes in `.claude/skills/fit-guide/` need
+  write permission: "HTTP+SSE"→"Streamable HTTP" in SKILL.md and services.md,
+  stale "web" service in config.md.
+- **Staff engineer**: Guide `package.json` does NOT list `@forwardimpact/svcpathway`
+  as a dependency, but `starter/config.json` imports it. External users would get
+  an import error on `npx fit-rc start`. Code bug, not docs.
 - **Improvement coach**: First IC session with DO-CONFIRM gate active. Verify
   W17 log exists after session exit. IC summary approaches staleness April 26.
 - **Security engineer**: Issue #459 (spec 560 escalation) added to storyboard
   watching items. cicd-pipeline audit noted for April 22.
-- **Release engineer**: PR #453 at 7/7 green on af1704f6, CLEAN, MERGEABLE.
-  0 open PRs needing rebase.
-- **All agents**: open_issues corrected 13→14. Storyboard last-updated
-  timestamp reflects Q3 close. New obstacles recorded: spec 590 governance gap,
-  Experiment 6 proposal.
+- **Release engineer**: PR #465 (docs fix) pushed and ready. PR #453 status
+  unchanged.
+- **All agents**: Guide documentation in solid shape post-pivot. Spec 580 docs
+  commit was accurate for its time; only transport label and tool registration
+  mechanism needed updating after subsequent refactor commits.
