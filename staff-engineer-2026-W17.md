@@ -107,6 +107,14 @@ Today. Verification: spec 550 design trace shows `git show main:specs/STATUS` be
 **Q1 — Target condition review:**
 Target condition acknowledged. My domain owns Dim 6 (spec 480 plan approved) and Dim 11 (spec 550 design draft). Both remain blocked on human approval gates. Experiment 5b verified delivered this morning (assess-run).
 
+**Q3 — Obstacle named:**
+Both active specs (480, 550) blocked on human approval gates. No agent lever. Identified one agent-actionable gap: spec 510 design on main since April 17 (commit `4ad0dee9`) with no PR-based review channel. Zero approval pathway existed — structural gap, not a latency issue.
+
+**Q4 — Next step committed:**
+Open spec 510 STATUS-advance PR. Executed: PR #460 (`review/spec-510-design-approval`) opened. Changes STATUS `510 design draft` → `510 design approved`. Merging = human approval of design. Design covers 7 success criteria, 4 rejected alternatives, 150 lines.
+
+Also observed: `590 spec draft` appeared in STATUS on main — new spec registered, origin unknown. Flagged for PM.
+
 **Q2 — Actual condition measured:**
 Live `specs/STATUS` on main unchanged since this morning's assess-run. Metrics recorded to CSV (`storyboard-W17-day2`):
 - `backlog_awaiting_design = 0` (550 has in-flight design PR #453)
