@@ -6,8 +6,8 @@
 
 ## Backlog State
 
-- **Open PRs**: 4 (#453 design 550, #460 design 510 approval — both awaiting human architectural review; #462 fix docs #435+#436 — CI running; spec 590 direct commit — no PR, governance gap)
-- **Open issues**: 13 (triaged: #331, #332, #335, #357, #429, #430, #432, #435, #436, #437, #438, #439, #441)
+- **Open PRs**: 3 (#453 design 550, #460 design 510 approval — both awaiting human architectural review; spec 590 direct commit — no PR, governance gap)
+- **Open issues**: 12 (triaged: #331, #332, #335, #357, #429, #430, #432, #437, #438, #439, #441, #459)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)

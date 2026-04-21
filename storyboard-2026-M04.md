@@ -74,7 +74,7 @@ from wiki/metrics/. Always numbers, not narratives._
 `trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present` (run_above since April 19).
 All other agents: `insufficient_data` — RE reaches n=8 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 (storyboard W17-day2; PR #461 librpc exports fix opened by SE; if merged open_issues 14→13)
+**Last updated:** 2026-04-21 post-session (open_prs 4→5: PR #462 docs-summit 404+what-if fix opened, closes #435+#436; format SUCCESS on rebased head 902cc7c6, test/e2e in-progress)
 
 ## Obstacles
 

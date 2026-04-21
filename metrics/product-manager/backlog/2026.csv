@@ -177,3 +177,6 @@ date,metric,value,unit,run,note
 2026-04-21,prs_merged,0,count,storyboard-W17-day2-Q4,#462 CI running — pending merge
 2026-04-21,issues_needing_specs,5,count,storyboard-W17-day2-Q4,unchanged: #331 #332 #335 #357 #432
 2026-04-21,trivial_fixes_without_pr,0,count,storyboard-W17-day2-Q4,#430 still open; #435 and #436 now covered by PR #462
+2026-04-21,open_issues,12,count,storyboard-W17-day2-Q4-merge,PR #462 merged; #435 and #436 closed; 12 open: #331 #332 #335 #357 #429 #430 #432 #437 #438 #439 #441 #459
+2026-04-21,open_prs,3,count,storyboard-W17-day2-Q4-merge,#453 #460 open + spec 590 no-PR gap; #462 merged
+2026-04-21,prs_merged,2,count,storyboard-W17-day2-Q4-merge,#462 (doc fixes #435+#436); total merged this session: #457 #458 #462 = 3
