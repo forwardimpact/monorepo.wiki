@@ -67,12 +67,14 @@ from wiki/metrics/. Always numbers, not narratives._
 | release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
 | release-engineer  | release       | max_package_staleness_days | 0     | █▁▁▁▁▁▁▁▁▁   |
 
-**XmR process limits (PM backlog — first agent at sufficient_data):**
-`open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 14 is **above UNPL** (⚠️ special cause; April 19 surge + issue #459 filed this session; irreducible floor of 5 long-path issues).
-`issues_needing_specs`: x̄=7.05, UNPL=8.03, LNPL=6.07 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed).
-All other agents: `insufficient_data` — RE reaches n=15 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
+**XmR process limits (PM backlog — first agent at sufficient_data, n=25):**
+`open_issues`: x̄=9.72, UNPL=11.72, LNPL=7.73 — latest 14 is **above UNPL** (⚠️ special cause; April 19 surge + issue #459 filed this session; irreducible floor of 5 long-path issues).
+`issues_needing_specs`: x̄=6.75, UNPL=7.68, LNPL=5.82 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed; 3 consecutive below LNPL).
+`open_prs`: x̄=0.72, UNPL=2.72 — latest 4 (3 PRs opened this session: #453, #460, #461). `predictable` baseline.
+`trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present` (run_above since April 19).
+All other agents: `insufficient_data` — RE reaches n=8 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 post-session (open_prs 3→4: PR #461 librpc exports fix for issue #437 opened by SE; if merged open_issues 14→13)
+**Last updated:** 2026-04-21 (storyboard W17-day2; PR #461 librpc exports fix opened by SE; if merged open_issues 14→13)
 
 ## Obstacles
 
@@ -104,13 +106,7 @@ through experiments, not predicted upfront._
   memory load protocol, summary/log contracts, kata-wiki-curate skill updates.
   PRs #454–#456 same governance class (flagged April 20). Awaiting human ruling:
   PM gate for fix/bug/docs only vs. all spec-pipeline artifacts.
-- **Assess gate reads working-tree STATUS** (not authoritative main branch):
-  Today's session produced a false `backlog_awaiting_design=1` reading because
-  staff-engineer's session was checked out on `fix/spec-550-status-approved`
-  rather than main. The Experiment 2 gate ("read specs/STATUS from disk") is
-  ambiguous — "from disk" is the working-tree file, which reflects branch state
-  when a non-main branch is checked out. Experiment 5b fixes `kata-design` and
-  `kata-plan` SKILL.md to require `git show main:specs/STATUS`.
+- ~~Assess gate reads working-tree STATUS~~ — **RESOLVED** by Experiment 5b (PR #450 merged April 21). `kata-design` and `kata-plan` SKILL.md now require `git show main:specs/STATUS` with explicit "Do not read the working-tree file" guidance. Staff-engineer verified April 21: false-read pattern no longer reproducible.
 - Spec 480 plan approval latency: plan on disk since April 19 (plan-a.md,
   three files, ~150 lines). STATUS reads `plan draft`. Technical-writer is
   queued for single-session implementation once gate opens. No agent lever —
@@ -118,8 +114,9 @@ through experiments, not predicted upfront._
 - IC log hygiene persistent violation: 6 consecutive storyboard sessions without
   an IC weekly log entry. Structural fix **LANDED** — PR #451 merged 2026-04-20
   11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly
-  log entry before session exit. No IC session has run since merge — verification
-  pending. If next IC session produces a W17 log entry, obstacle is resolved.
+  log entry before session exit. **First session since merge: 2026-04-21 (this
+  session).** IC W17 log entry will be created at session exit per DO-CONFIRM
+  gate. TW verifies on April 22 curation run. If present → obstacle resolved.
 - Spec 560 (supabase-security-hardening) HIGH findings: two HIGH security
   findings (missing webhook signature verification, wildcard CORS) documented in
   `specs/560-supabase-security-hardening/spec.md` (173 lines, full solution
