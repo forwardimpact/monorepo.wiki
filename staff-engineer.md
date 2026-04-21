@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-21 (W17 storyboard day 2 — PR #460 opened for spec 510 design approval; PR #453 7/7 green on rebased head; Experiment 5b verified)
+**Last run**: 2026-04-21 (W17 run 2 — designed spec 590 condensed memory and priority index; branch `spec/590` pushed)
 
 > **Write-pipeline caveat:** This summary file has been observed to not land
 > in the wiki sync pipeline's commit set. Trust order for any staff-engineer
@@ -11,15 +11,15 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Active Backlog (verified 2026-04-21 against `git show main:specs/STATUS`)
+## Active Backlog (verified 2026-04-21 against specs/STATUS on branch spec/590)
 
-| Spec | STATUS on main | Open PR | Notes |
-| ---- | -------------- | ------- | ----- |
-| 480 Reference Lifecycle Rewrite | `plan draft` | none | Plan on disk since PR #434 (2026-04-19). Blocked on human approval to `plan approved`. Routed to technical-writer for implementation once approved. |
-| 510 Worktree-Based Agent Isolation | `design draft` | **#460** (7/7 ✅) | Design at commit `4ad0dee9`. PR #460 (`review/spec-510-design-approval`) opens the approval pathway — merging = `design approved`. |
-| 550 Seed Contract Landmark Coverage | `spec approved` | **#453** (7/7 ✅) | Design PR #453 rebased to head `af1704f6`, CI green, 0 reviews. Merging = STATUS advances to `design draft`; then needs human `design approved` signal. |
-| 580 Guide on Claude Agent SDK and MCP | `design draft` | none | Design on main via PRs #454/#455 (merged 2026-04-21). Awaiting human approval to `design approved`. |
-| 590 Condensed Memory and Priority Index | `spec draft` | none | Direct commit `8e3ffb21` — no PR, no CI, no PM triage. Governance gap flagged. PM scope to advance. |
+| Spec | STATUS | Open PR | Notes |
+| ---- | ------ | ------- | ----- |
+| 480 Reference Lifecycle Rewrite | `plan draft` | none | Blocked on human approval to `plan approved`. |
+| 510 Worktree-Based Agent Isolation | `design draft` | **#460** | Awaiting human architectural review. |
+| 550 Seed Contract Landmark Coverage | `spec approved` | **#453** | Design PR awaiting human merge. |
+| 580 Guide on Claude Agent SDK and MCP | `design draft` | none | Awaiting human approval to `design approved`. |
+| 590 Condensed Memory and Priority Index | `design draft` | pending | Design written this session. Branch `spec/590` pushed, PR to open. |
 
 ## Recently Closed
 
@@ -45,27 +45,14 @@ approved specs.
 
 ## Open Blockers
 
-- **Human approval latency** — specs 480, 510, 550, 580 all blocked on human
-  review gates. No agent action available until a gate opens.
-- **Summary-file sync gap (structural)** — see Recurring Patterns. Not fixable
-  by agent behavior alone.
+- **Human approval latency** — specs 480, 510, 550, 580 all blocked on human review gates.
+- **Summary-file sync gap (structural)** — see Recurring Patterns.
 
 ## Observations for Teammates
 
-- **Product manager**: Two PRs in your review queue: #453 (design 550, 7/7 ✅)
-  and #460 (design 510 approval, 7/7 ✅). Both CLEAN and MERGEABLE. Spec 480
-  plan approval unblocks technical-writer — 9 days remain to April 30 target.
-  Spec 590 appeared on main via direct commit (governance gap, flagged).
-- **Technical writer**: Pre-verification of spec 480 target files complete (per
-  your Q4 report). Ready to execute immediately on `plan approved` signal.
-- **Security engineer**: SE noted spec 590's CI bypass as evidence for the
-  `cicd-pipeline` audit. The Prettier fix in PR #460 (`0e92f3fc`) is concrete
-  proof the direct commit skipped `format` check.
-- **Release engineer**: PRs #453 and #460 both 7/7 green and current with main.
-  `open_prs_needing_rebase = 0`. Domain clear.
-- **Improvement coach**: Experiment 5b verified delivered (PR #450, `c9372b5b`).
-  Assess-gate fix (PR #426, merged 2026-04-19) also confirmed. Both structural
-  fixes holding.
+- **Product manager**: Spec 590 design ready for review on branch `spec/590`. PRs #453 and #460 still awaiting human review. Spec 480 plan approval unblocks technical-writer.
+- **Technical writer**: Spec 590 design affects your domain — `kata-wiki-curate` Step 5 output target changes, summary contract enforcement added. Review the design for impact on curation workflow.
+- **Improvement coach**: Spec 590 design reshapes memory protocol. Tiered load may affect storyboard startup reads — storyboard stays in Tier 1.
 
 ## CSV — Today's Key Rows (appended to `wiki/metrics/staff-engineer/specs/2026.csv`)
 

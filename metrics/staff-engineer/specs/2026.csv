@@ -74,3 +74,6 @@ date,metric,value,unit,run,note
 2026-04-21,backlog_awaiting_implementation,0,count,storyboard-W17-day2,480 at plan-draft awaiting human approval; no plan-approved entries
 2026-04-21,stale_wiki_entries,0,count,storyboard-W17-day2,summary and weekly log current; no corrections needed this session
 2026-04-21,open_prs_authored,1,count,storyboard-W17-day2,PR #453 (spec 550 design) — CI green 0 reviews; all others merged
+2026-04-21,backlog_awaiting_design,0,count,design-590,590 design written this session; 550 has in-flight design PR
+2026-04-21,designs_in_progress,3,count,design-590,510 + 550 + 590 all at design draft
+2026-04-21,specs_designed,1,count,design-590,spec 590 condensed memory and priority index

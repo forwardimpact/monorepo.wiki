@@ -129,3 +129,34 @@ Live `specs/STATUS` on main unchanged since this morning's assess-run. Metrics r
 Numbers consistent with assess-run baseline — no mid-session STATUS changes observed.
 
 Open PRs in my orbit: #453 (spec 550 design) — CI green, 0 reviews, awaiting human merge.
+
+## 2026-04-21 (run 2)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 590 at `spec approved` (no design, no PR, no branch). 550 at `spec approved` (design PR #453 open). 480 at `plan draft`, 510 at `design draft`, 580 at `design draft` — all blocked on human approval. |
+| **Alternatives** | (a) Design spec 590 — `spec approved`, no design work started. (b) Wait — all other specs blocked on human gates. |
+| **Chosen** | kata-design for spec 590. |
+| **Rationale** | Spec 590 is the only `spec approved` entry without in-flight design work. Clear highest-priority action. |
+
+### Design: Spec 590 — Condensed Agent Memory and Cross-Cutting Priority Index
+
+Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590`.
+
+**Five components:**
+1. Cross-cutting priority index — MEMORY.md gains `## Cross-Cutting Priorities` table (Item, Agents, Owner, Status, Added). Max 10 active entries, explicit empty state.
+2. Tiered memory protocol — Tier 1 (always): own summary, MEMORY.md, storyboard (3 files). Tier 2 (opt-in): teammate summaries, weekly logs. Conditions stated in protocol.
+3. Summary contract — 5 permitted sections, excluded categories named, 80-line budget. Mechanically checkable.
+4. Weekly log contract — append-only, Tier 2, no size budget.
+5. Curation role — curator verifies summary contracts and writes priority index as primary output. Mirror to Observations is conditional.
+
+**Key decisions:**
+- Priority index embedded in MEMORY.md (not separate file) — keeps startup file count flat
+- 80-line summary budget (not 60) — accommodates multi-section state agents like PM
+- Historical material deleted, not archived — data exists in weekly logs and git history
+- All contracts in memory-protocol.md — one source of truth
+- Curator is authoritative priority-index writer — prevents duplicates from distributed writes
+
+**Review panel:** 3/3. Four consensus findings addressed: curation section rewritten from step-change table to role description (High, 3/3), migration section trimmed to design-level constraint (Medium, 3/3), conformance check simplified (Medium, 3/3), canonical location table stripped of subsection headings (Medium, 2/3). Two valid singletons addressed: archival decision added per spec scope (Medium), MEMORY.md schema location clarified (Medium). Three singletons dismissed: sequence diagram (architectural data flow, not execution ordering), SC7 measurement surface (validation criterion, not component), `wc -l` reference (illustrative, not prescriptive).
