@@ -1,15 +1,15 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-20 (W17 day 1)
+**Last run**: 2026-04-21 (W17 day 2)
 
 ## Current State
 
 - **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
 - **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 0 — credential-leak-prevention audited 2026-04-20
-- **audit_topics_covered_month (April)**: 2 — npm-dependencies (2026-04-19),
-  credential-leak-prevention (2026-04-20)
-- **audit_topics_covered_ever**: 3/8
+- **days_since_topic_audit**: 0 — static-analysis audited 2026-04-21
+- **audit_topics_covered_month (April)**: 3 — npm-dependencies (2026-04-19),
+  credential-leak-prevention (2026-04-20), static-analysis (2026-04-21)
+- **audit_topics_covered_ever**: 4/8
 
 ## Coverage Map
 
@@ -18,14 +18,15 @@
 | `actions-supply-chain` | 2026-03-31 |
 | `npm-dependencies` | 2026-04-19 |
 | `credential-leak-prevention` | 2026-04-20 |
-| `static-analysis` | never |
+| `static-analysis` | 2026-04-21 |
 | `app-security-services` | never |
 | `app-security-libraries` | never |
 | `app-security-products` | never |
 | `cicd-pipeline` | never |
 
-**Next audit topic**: `static-analysis` or `cicd-pipeline` — both never audited.
-April storyboard target (3/8) met.
+**Next audit topic**: `app-security-services`, `app-security-libraries`,
+`app-security-products`, or `cicd-pipeline` — all never audited.
+April storyboard target (3/8) exceeded (4/8).
 
 ## Compatibility Blockers
 
@@ -35,6 +36,13 @@ April storyboard target (3/8) met.
 - **read-excel-file@8.0.2**: Breaking API change requires code adaptation in
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
+
+## W17 Day 2 Outcomes (2026-04-21)
+
+1. **static-analysis audit** — DONE. 2 medium findings fixed (PR #458),
+   1 observation deferred to cicd-pipeline. Coverage: 4/8.
+2. **PR #458** — All 12 active ESLint security rules elevated to `"error"` +
+   `--max-warnings 0` added to lint script.
 
 ## W17 Day 1 Outcomes (2026-04-20)
 

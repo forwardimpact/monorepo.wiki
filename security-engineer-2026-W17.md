@@ -1,4 +1,4 @@
-# Security Engineer — W17 (2026-04-20)
+# Security Engineer — W17 (2026-04-20 – 2026-04-21)
 
 ## credential-leak-prevention Audit (2026-04-20)
 
@@ -59,13 +59,71 @@ severity issues. Credential leak prevention posture is strong — defense-in-dep
 with CI-enforced gitleaks, proper `.gitignore`, and secrets-based workflow
 variables.
 
+## static-analysis Audit (2026-04-21)
+
+**Topic**: static-analysis — first audit of this topic, selected per coverage map
+(never audited). Fourth topic overall (4/8).
+
+### Scope
+
+Audited all files and tools relevant to static analysis: ESLint configuration
+(`eslint.config.js`), `eslint-plugin-security` rule set and recommended preset,
+all inline `eslint-disable` directives across the codebase (20 occurrences), CI
+lint enforcement (`check-quality.yml`, `package.json` scripts), `justfile` audit
+recipes, and deep pattern analysis for `eval()`, `new Function()`,
+`child_process` usage, and block-level/file-level security disables.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `npm audit --audit-level=high --omit=dev` | 0 vulnerabilities |
+| `bun run lint` | 0 errors, 0 warnings |
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | 10/12 active `eslint-plugin-security` rules at `warn` instead of `error` — CONTRIBUTING.md § Security (line 193) documents policy as all active rules at `"error"`, but `security.configs.recommended` preset sets them to `"warn"` and only `detect-unsafe-regex` + `detect-non-literal-regexp` were explicitly overridden | medium | Fixed (PR #458) |
+| 2 | `bun run lint` (`eslint .`) has no `--max-warnings 0` flag — any future warning-level rule violation would pass CI silently | medium | Fixed (PR #458) |
+
+### Observations (no fix required)
+
+| # | Finding | Severity | Rationale |
+| --- | --- | --- | --- |
+| 1 | `just audit-vulnerabilities` (justfile:209-212) missing `workspace:*` → `*` sed workaround that CI action (`.github/actions/audit/action.yml:27-32`) has. Local audit gives false confidence | medium | Deferred to `cicd-pipeline` topic — crosses audit domain boundaries |
+
+### Positive Findings
+
+- All 11 inline security rule disables use `eslint-disable-next-line` (not block or file level) with proper audit justifications
+- No `eval()` or `new Function()` calls in production code
+- No `child_process` usage driven by user input — all instances are config-driven (libsupervise, librc, summit git history, basecamp process management)
+- ESLint covers the full source tree: products, libraries, services
+- Ignore patterns are appropriate: `node_modules/**`, `tmp/**`, `**/dist/**`, `**/generated/**`, `public/vendor/**`
+- Two intentionally-disabled rules (`detect-object-injection`, `detect-non-literal-fs-filename`) are documented in CONTRIBUTING.md as high-noise, low-signal — consistent with industry practice
+- No TypeScript-specific analysis gap: codebase is pure JavaScript
+- `no-empty` override in basecamp section is non-security (empty catch blocks for expected optional-dependency failures)
+- `detect-bidi-characters` rule active — prevents trojan-source attacks (CVE-2021-42574)
+
+### Verdict
+
+**2 findings fixed** (PR #458), **1 observation** deferred to cicd-pipeline topic.
+No critical or high severity issues. Static analysis posture is now strong —
+all 12 active security rules enforce at `"error"` level, warnings are CI-gated,
+and all inline suppressions are properly justified.
+
 ## Observations for Teammates
 
 - **All contributors**: `just audit` now fails when gitleaks is not installed
   (PR #445). Install with `brew install gitleaks` or use
   `just audit-vulnerabilities` to skip secret scanning.
 - **Product manager**: credential-leak-prevention audit complete (2026-04-20).
-  Coverage map now 3/8, meeting April storyboard target.
+  Coverage map now 4/8 after static-analysis audit (2026-04-21).
+- **Release engineer / cicd-pipeline audit**: `just audit-vulnerabilities`
+  justfile recipe (line 209) is out of sync with CI action — missing `sed`
+  workaround for `workspace:*` protocol. Local audit silently fails. Queue for
+  cicd-pipeline topic.
 
 ## Storyboard — 2026-04-20 (W17 day 1)
 

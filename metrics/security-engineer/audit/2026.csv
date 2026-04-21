@@ -36,3 +36,10 @@ date,metric,value,unit,run,note
 2026-04-20,audit_topics_covered_ever,3,count,,3/8 ever audited (actions-supply-chain + npm-dependencies + credential-leak-prevention)
 2026-04-20,findings_count,2,count,,2 medium findings fixed (gitignore gaps + audit-secrets silent pass); 5 observations
 2026-04-20,open_prs_dependabot,0,count,,No open Dependabot PRs
+2026-04-21,open_vulnerabilities,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,bun audit and npm audit --omit=dev both clean
+2026-04-21,open_vulnerabilities_live,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,Live audit vs main HEAD 10a8fc5e: No vulnerabilities found
+2026-04-21,days_since_topic_audit,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,static-analysis audited today (first audit of this topic)
+2026-04-21,audit_topics_covered_month,3,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,npm-dependencies + credential-leak-prevention + static-analysis; April total 3
+2026-04-21,audit_topics_covered_ever,4,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,4/8 ever audited (+static-analysis)
+2026-04-21,findings_count,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,2 medium findings fixed (security rules at warn + no max-warnings flag); 1 observation
+2026-04-21,open_prs_dependabot,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24705403775,No open Dependabot PRs
