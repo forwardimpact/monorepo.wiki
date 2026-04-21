@@ -303,3 +303,69 @@ Root cause confirmed: the assessment protocol *must* discover open PRs before an
 1. **Issue #459** — SE's spec 560 escalation; open_issues now 14.
 2. **Spec 590 direct commit to main** — no PR, no PM review. `8e3ffb21` pushed directly by Claude agent. Governance gap: spec PRs are bypassing the PM merge gate. Cannot retroactively gate-check; flagging for human awareness.
 3. **PRs #454, #455, #456 merged without PM tracking** — same governance class. TW flagged this yesterday. Three spec/kata PRs merged before this storyboard session without PM review.
+
+---
+
+## Storyboard W17-day2 — Q4 Actions (2026-04-21)
+
+### Experiment 6 — Phase Separation Design
+
+**Exact SKILL.md change** (cannot write to `.claude/skills/` without permission — documented here for implementation once permission is granted):
+
+In `kata-product-pr/SKILL.md`:
+
+1. **DO-CONFIRM checklist** — add bullet before "Author is trusted":
+   ```
+   - [ ] If wiki `SPEC_DUE` marker was set at run start: kata-spec was invoked before any PR merge action.
+   ```
+
+2. **Process section** — add new Step 2 between "Step 1: List Open PRs" and current "Step 2: Verify Contributor Trust" (renumber Steps 2–7 → Steps 3–8):
+   ```
+   ### Step 2: Check SPEC_DUE Obligation
+   
+   Check the wiki summary (already read in Step 0) for a `SPEC_DUE` marker. If
+   set, invoke `kata-spec` for the named issue now — before proceeding to
+   contributor trust verification or any merge actions. Clear the marker from
+   the wiki after authoring.
+   
+   This is the phase boundary: Steps 0–1 are discovery (read-only). Step 2 is
+   the spec obligation check. Steps 3–8 are action.
+   ```
+
+**Expected outcome** (recorded before running):
+- `kata-product-pr/SKILL.md` contains the two-phase sequence on main
+- Next PM non-storyboard run: spec authoring before any PR merge
+- `specs_authored=1` recorded at run time
+- `SPEC_DUE` marker cleared after authoring
+
+**Feedback date**: First non-storyboard PM run after the SKILL.md change lands.
+
+**Blocker**: Write permission to `.claude/skills/kata-product-pr/SKILL.md` not yet granted.
+
+### Doc Fixes Executed
+
+| Action | PR | Issues Closed | Status |
+| --- | --- | --- | --- |
+| Add /docs/summit landing page | #462 | #435 | CI running |
+| Extend what-if example with + risk direction | #462 | #436 | CI running |
+
+PR #462 branch: `fix/docs-summit-404-and-what-if-example`. Two files changed: new `website/docs/summit/index.md`, edited `website/summit/index.md`.
+
+### Spec 590 — Added to PM Tracking
+
+| Spec | Status | Origin | PM action |
+| --- | --- | --- | --- |
+| 590 — condensed memory and priority index | spec draft | Direct commit `8e3ffb21`, no PR, no PM review | Track as unreviewed spec; add to governance gap note |
+
+### PRs #454–#456 Governance Gap — Protocol Decision
+
+Treating as a **protocol note** rather than retroactive CSV recording. Rationale:
+- Human merges are expected and intentional — humans don't need PM gate
+- The `prs_merged` metric tracks PM-gated agent merges only
+- Retroactively adding human merges would misrepresent the PM workflow coverage
+
+Action: Add a note to the wiki summary clarifying that `prs_merged` counts PM-gated merges, not all merges to main.
+
+### Metrics Recorded (Q4)
+
+4 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2-Q4)
