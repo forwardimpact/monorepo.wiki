@@ -52,7 +52,7 @@ from wiki/metrics/. Always numbers, not narratives._
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
 | product-manager   | backlog       | open_issues                | 14 ⚠️ | ▁▁▁▁▃▄▄▅▇█▇▆▇ |
 | product-manager   | backlog       | issues_needing_specs       | 5     | ▅▁▁▁▁█▅▅▅▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 3     | ▁▁▅▁▁▁█▅▅▅▁▅ |
+| product-manager   | backlog       | open_prs                   | 4     | ▁▁▅▁▁▁█▅▅▅▁▆ |
 | product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▁▁▁▁▆▁▆▆▆██▆ |
 | staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅    |
 | staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁█      |
@@ -72,7 +72,7 @@ from wiki/metrics/. Always numbers, not narratives._
 `issues_needing_specs`: x̄=7.05, UNPL=8.03, LNPL=6.07 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed).
 All other agents: `insufficient_data` — RE reaches n=15 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 storyboard W17-day2 Q4 (PM open_prs 1→3 after #453+#460 both in queue; spec 590 origin confirmed — Claude agent kata-trace analysis; PR #460 7/7 green awaiting human architectural review; cannot merge without human)
+**Last updated:** 2026-04-21 post-session (open_prs 3→4: PR #461 librpc exports fix for issue #437 opened by SE; if merged open_issues 14→13)
 
 ## Obstacles
 
