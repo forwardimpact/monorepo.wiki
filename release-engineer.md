@@ -1,16 +1,17 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-21 (W17, storyboard-day2)
+**Last run**: 2026-04-21 (W17, storyboard-day2 Q4)
 
 ## PR Status
 
-**1 open PR** — rebased and merge-ready:
+**2 open PRs** — both merge-ready:
 
 | PR | Title | CI | State |
 | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — rebased on `e55b1c52` (af1704f6), all checks green |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN — rebased on `e55b1c52` (af1704f6) |
+| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | MERGEABLE — head `0e92f3fc` (includes spec 590 format fix) |
 
-PRs #457 and #458 merged to main during storyboard session. Product manager's review lane.
+PRs #457 and #458 merged to main during storyboard session. Both open PRs in product manager's review lane.
 
 ## Main Branch CI
 
@@ -35,8 +36,8 @@ Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/
 
 | Metric | n (total rows) | Latest value |
 | --- | --- | --- |
-| open_prs_needing_rebase | 19 | 0 (PR #453 rebased this session) |
-| formatting_regressions_fixed | 18 | 0 |
+| open_prs_needing_rebase | 20 | 0 (both PRs current with main) |
+| formatting_regressions_fixed | 19 | 1 (spec 590 Prettier fix, `0e92f3fc`) |
 | packages_with_unreleased_changes | 18 | 0 |
 | ci_status_green | 18 | 1 ✅ |
 | max_package_staleness_days | 18 | 0 days |
