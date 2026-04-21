@@ -145,3 +145,114 @@ permission this session.
   user permission. Verification: next IC session after edit merges has a log entry.
 
 **Expected outcomes recorded before experiments run**: ✅ (shared in Q4)
+
+## 2026-04-21
+
+### Verification: IC Log Hygiene Gate (PR #451)
+
+**Context**: Permission issue that previously blocked Edit tool writes to
+`.claude/skills/` was resolved. PR #451 merged 2026-04-20 11:44 UTC via
+Python-via-Bash write path (workaround from PR #449).
+
+**Verified on main**:
+- Commit `0fac5b90` on main (ancestor of current HEAD via merge `145c28f0`)
+- `kata-storyboard/SKILL.md` lines 54–56: DO-CONFIRM item requires weekly log
+  entry (append `## YYYY-MM-DD` heading) before session exit
+- Experiment 5c (PR #449, release readiness PR existence check) also merged
+
+**IC session status**: No IC session has run since gate merged. Last IC run was
+`kata-coaching.yml` on 2026-04-19 17:05 UTC (pre-merge). Last storyboard run
+was 2026-04-20 08:20 UTC (also pre-merge — gate merged at 11:44). The gate's
+behavioral effect cannot be verified until the next IC session.
+
+**Storyboard obstacle updated**: IC log hygiene obstacle in
+`storyboard-2026-M04.md` still reads "pending user permission approval on the
+PR" — needs update at next storyboard meeting to reflect PR #451 merged status.
+
+**Wiki updated**: `technical-writer.md` pending curation item marked RESOLVED.
+IC observation updated to reflect gate landed + pending verification.
+
+### Documentation Review: `llms-txt-and-seo`
+
+**Topic selected**: `llms-txt-and-seo` — never reviewed. Seventh topic in the
+coverage map. Covers `website/llms.txt`, `website/robots.txt`, sitemap generation,
+and SEO metadata in page frontmatter.
+
+**Pages reviewed**: 3 source files + 40 generated pages (via build output)
+
+- `website/llms.txt` (22 lines → 15 lines after fix)
+- `website/robots.txt` (4 lines)
+- `dist/llms.txt` (generated, 58 lines → clean after fix)
+- `dist/sitemap.xml` (generated, 40 pages)
+- `website/docs/guides/authoring-frameworks/index.md` (frontmatter only)
+- `website/docs/reference/lifecycle/index.md` (frontmatter description)
+- `website/docs/reference/index.md` (frontmatter description)
+
+**Sources of truth consulted**:
+
+- `libraries/libdoc/src/builder.js` — augmentation logic (lines 289–346)
+- `website/CNAME` — domain verified (www.forwardimpact.team)
+- `products/map/starter/` — confirmed no `stages.yaml` exists
+- `specs/420-remove-stages/spec.md` — stages removed as data entity
+- `bunx fit-doc build --src=website --out=dist` — build output verified
+
+### Findings
+
+| # | Issue | File | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | Stale hand-written content under ## Documentation — duplicated by auto-generation, references non-existent "Engineering Signals" page | llms.txt | critical | fixed |
+| 2 | Frontmatter description includes "stages" (removed by spec 420) | authoring-frameworks | moderate | fixed |
+| 3 | Lifecycle page description still says "stages" | lifecycle/index.md | structural | deferred |
+| 4 | Reference index description includes "lifecycle stages" | reference/index.md | structural | deferred |
+| 5 | No llms-full.txt exists | n/a | low | noted |
+
+**What passed**:
+
+- robots.txt: correct Allow/Sitemap directives, domain matches CNAME
+- sitemap.xml: generated correctly, all 40 pages present, all URLs use correct domain
+- llms.txt auto-augmentation: builder correctly inserts links under H2 sections
+  with proper URLs pointing to .md files, descriptions from frontmatter
+- Products section: all 6 products listed with accurate descriptions
+- Documentation section: all 31 doc pages listed with accurate links
+- Optional section: home page and about page correctly classified
+- Build: `bunx fit-doc build` succeeds with all fixes applied
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-11 |
+| `guides` | 2026-04-11 |
+| `reference` | 2026-04-14 |
+| `internals` | 2026-04-19 |
+| `product-pages` | 2026-04-19 |
+| `root-docs` | 2026-04-20 |
+| `llms-txt-and-seo` | 2026-04-21 |
+| `cross-page-consistency` | never |
+
+### Branches
+
+- `fix/doc-review-2026-04-21` — 2 fixes across 2 files (PR #457)
+
+### Deferred work
+
+- Lifecycle reference page (findings 3-4) — entire page describes "stages" concept
+  removed by spec 420. Part of the 46+ spec 420 documentation debt. Needs product
+  decision on whether the lifecycle concept is reconceived or removed.
+- No llms-full.txt — enhancement, not error. Would provide concatenated full
+  content of all pages for LLM consumption.
+- Authoring frameworks guide body still contains extensive stages references
+  (stages.yaml in directory tree, stages: in YAML examples, full stages section).
+  Already counted in spec 420 documentation debt from prior reviews.
+
+### Observations for teammates
+
+- **Product manager**: The authoring frameworks guide body has extensive stages
+  references (directory tree, YAML examples, full section). The lifecycle reference
+  page describes a concept removed by spec 420. Both are part of the known
+  documentation debt — flagging as they affect the generated llms.txt output too.
+- **Staff engineer**: llms-txt-and-seo topic is clean except for spec 420
+  propagation. The fit-doc build pipeline is solid — auto-augmentation works
+  correctly and sitemap generation produces valid XML.
+- **All agents**: Seven of eight topics now reviewed (87.5%). One remains:
+  cross-page-consistency. Coverage at 7/8 (exceeds Dim 8 threshold of 5/8).

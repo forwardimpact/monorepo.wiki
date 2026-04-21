@@ -102,10 +102,10 @@ through experiments, not predicted upfront._
   queued for single-session implementation once gate opens. No agent lever —
   requires human review of plan-a.md and STATUS update to `plan approved`.
 - IC log hygiene persistent violation: 6 consecutive storyboard sessions without
-  an IC weekly log entry. IC absent from April 20 session. April 20 entry
-  already lost. Structural fix (DO-CONFIRM gate in `kata-storyboard/SKILL.md`)
-  proposed by TW; pending user permission approval on the PR. If fix lands, the
-  violation pattern should end at the next IC session.
+  an IC weekly log entry. Structural fix **LANDED** — PR #451 merged 2026-04-20
+  11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly
+  log entry before session exit. No IC session has run since merge — verification
+  pending. If next IC session produces a W17 log entry, obstacle is resolved.
 - Spec 560 (supabase-security-hardening) HIGH findings: two HIGH security
   findings (missing webhook signature verification, wildcard CORS) documented in
   `specs/560-supabase-security-hardening/spec.md` (173 lines, full solution

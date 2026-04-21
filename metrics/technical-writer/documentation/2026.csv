@@ -28,3 +28,7 @@ date,metric,value,unit,run,note
 2026-04-20,days_since_review,0,days,root-docs-review,this run reviewed root-docs topic
 2026-04-20,coverage,6,count,root-docs-review,6/8 topics now reviewed (+ root-docs)
 2026-04-20,wiki_summaries_fresh,6,count,storyboard-W17,6/6 agents updated within 7d: PM 04-20 RE 04-20 SE 04-20 SEC 04-20 TW 04-20 IC 04-19
+2026-04-21,pages_reviewed,3,count,llms-txt-seo-review,3 source files + build output verified (llms.txt robots.txt sitemap.xml + 40 generated pages)
+2026-04-21,accuracy_errors,2,count,llms-txt-seo-review,2 fixed (stale llms.txt content + stages in description); 2 structural deferred; 1 low noted
+2026-04-21,days_since_review,0,days,llms-txt-seo-review,this run reviewed llms-txt-and-seo topic
+2026-04-21,coverage,7,count,llms-txt-seo-review,7/8 topics now reviewed (+ llms-txt-and-seo)
