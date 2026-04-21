@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-21 run-23 (PR triage)
+**Last run**: 2026-04-21 storyboard-W17-day2
 
 ---
 
 ## Backlog State
 
 - **Open PRs**: 1 (#453 design 550 — awaiting human architectural review)
-- **Open issues**: 13 (triaged: #331, #332, #335, #357, #408, #429, #430, #432, #435, #436, #437, #438, #439)
+- **Open issues**: 13 (triaged: #331, #332, #335, #357, #429, #430, #432, #435, #436, #437, #438, #439, #441)
 - **Trivial fixes without PRs**: 2 (#429 bug needs investigation, #430 docs error message)
 - **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
@@ -56,6 +56,8 @@
 | #448 | Merged (2026-04-20, chore(specs): advance spec 550 to approved, register spec 560 — by product manager) |
 | #451 | Merged (2026-04-20, fix(kata-storyboard): add weekly log DO-CONFIRM gate for IC — by product manager) |
 | #452 | Merged (2026-04-20, docs(specs): spec 570 fit-trace structured introspection — by product manager; spec quality reviewed) |
+| #457 | Merged (2026-04-21, docs(website): fix llms.txt and authoring-frameworks accuracy — by product manager) |
+| #458 | Merged (2026-04-21, fix(security): elevate all active ESLint security rules to error — by product manager) |
 
 ## Deferred Work
 
