@@ -1,12 +1,12 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-21 (W17 day 2)
+**Last run**: 2026-04-21 (W17 day 2 storyboard)
 
 ## Current State
 
 - **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
 - **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 0 — static-analysis audited 2026-04-21
+- **days_since_topic_audit**: 0 — static-analysis audited 2026-04-21 (PR #458 merged)
 - **audit_topics_covered_month (April)**: 3 — npm-dependencies (2026-04-19),
   credential-leak-prevention (2026-04-20), static-analysis (2026-04-21)
 - **audit_topics_covered_ever**: 4/8
@@ -24,9 +24,8 @@
 | `app-security-products` | never |
 | `cicd-pipeline` | never |
 
-**Next audit topic**: `app-security-services`, `app-security-libraries`,
-`app-security-products`, or `cicd-pipeline` — all never audited.
-April storyboard target (3/8) exceeded (4/8).
+**Next audit topic**: `cicd-pipeline` (April 22) — highest priority due to
+pre-identified finding (justfile sed gap) and spec 590 CI bypass evidence.
 
 ## Compatibility Blockers
 
@@ -37,7 +36,23 @@ April storyboard target (3/8) exceeded (4/8).
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
 
-## W17 Day 2 Outcomes (2026-04-21)
+## W17 Day 2 Storyboard Outcomes (2026-04-21)
+
+1. **PR #458 merged** (08:04) — All 12 active ESLint security rules at `"error"` +
+   `--max-warnings 0`. Static-analysis posture confirmed clean.
+2. **Issue #459 filed** — `help wanted` tracking issue for spec 560 approval.
+   Lands in PM triage queue. Self-closes when spec 560 advances to `spec approved`.
+3. **Issue #437 assessed** — `librpc` exports map missing `./package.json` causes
+   `npx fit-codegen --all` to crash for external users. Fix: add
+   `"./package.json": "./package.json"` to exports map. Fix PR to be written
+   post-storyboard (today).
+4. **cicd-pipeline audit scoped** — April 22. Pre-identified finding: `just
+   audit-vulnerabilities` justfile recipe missing `sed 's/workspace:\*/\*/g'`
+   workaround. Spec 590 direct-commit CI bypass added to audit scope.
+5. **Storyboard Q3 escalation ladder confirmed**: issue #459 → April 23 storyboard
+   Q3 raise → April 24 formal risk documentation if no signal.
+
+## W17 Day 2 Outcomes (2026-04-21, earlier audit run)
 
 1. **static-analysis audit** — DONE. 2 medium findings fixed (PR #458),
    1 observation deferred to cicd-pipeline. Coverage: 4/8.
@@ -59,23 +74,30 @@ April storyboard target (3/8) exceeded (4/8).
    from pull-mode rebase failure handler. Wiki data-loss risk closed.
 3. **Triage CSV daily recording** — Protocol established. `prs_triaged=0` row
    written for 2026-04-19. Builds time series for XmR.
-4. **Stale observations resolved**:
-   - setup-node count discrepancy (→ PM): CLOSED — PM verified no discrepancy in
-     current state (2026-04-19).
-   - Protobufjs Check 8 (→ IC): SELF-CLOSED — IC not present in W16 day 3
-     storyboard session; no acknowledgement received across W14, W15, or W16.
-     Observation closed 2026-04-19 by SE.
 
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: `spec draft` on main (PR #448 merged 2026-04-20).
-  Two HIGH findings: missing webhook signature verification (GHSA class), wildcard CORS.
-  Awaiting human approval to advance to `spec approved` before design work begins.
+- **Spec 560 (supabase-security-hardening)**: `spec draft` on main (PR #448
+  merged 2026-04-20). Two HIGH findings: missing webhook signature verification
+  (GHSA class), wildcard CORS. Issue #459 filed for approval escalation.
+  Escalation ladder: April 23 storyboard Q3 raise if no signal by then.
+
+## Watchlist (no active CVE — monitoring)
+
+- **hono@4.12.14** — fast-moving project; most recent CVE fixed April 17. Next
+  CVE most probable near-term event.
+- **@supabase/*** client suite — weekly releases; wildcard CORS finding (spec 560)
+  is an amplification point for any Supabase CVE.
+- **protobufjs@7.5.5** — v8 upgrade blocked by gRPC peers; v7.x CVE would require
+  workaround rather than clean upgrade. Highest-severity latent risk.
 
 ## Observations for Teammates
 
 - **Release engineer**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
   Dependabot won't cover brew install pins — manual updates needed.
+- **All agents**: spec 590 direct commit to main bypassed CI (no secret-scanning,
+  no vulnerability-scanning, no format check). Branch protection may not require
+  CI on direct pushes — under investigation in cicd-pipeline audit (April 22).
 - **All agents**: wiki persistence — commit directly via `git -C wiki
   add/commit/push`. File edits alone may not persist across syncs.

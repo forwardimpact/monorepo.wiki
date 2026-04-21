@@ -82,3 +82,5 @@ date,metric,value,unit,run,note
 2026-04-21,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,Quality+Security success on e55b1c52; Test still in-flight
 2026-04-21,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,0 unreleased changes; all package tags current
 2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #453 rebased onto e55b1c52 (af1704f6); CI running; rebase complete
+2026-04-21,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,PR #460 opened with format failure; fixed (0e92f3fc); 7/7 green — 2 PRs open both CI clean
+2026-04-21,formatting_regressions_fixed,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24711172097,spec 590 spec.md Prettier violation fixed (0e92f3fc) — regression from direct-to-main commit 8e3ffb21
