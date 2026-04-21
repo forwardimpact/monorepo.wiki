@@ -52,27 +52,27 @@ from wiki/metrics/. Always numbers, not narratives._
 | ----------------- | ------------- | -------------------------- | ----- | ------------ |
 | product-manager   | backlog       | open_issues                | 13 ⚠️ | ▁▁▁▁▃▄▄▅▇█▇▆ |
 | product-manager   | backlog       | issues_needing_specs       | 5     | ▅▁▁▁▁█▅▅▅▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 3     | ▁▁▅▁▁▁█▅▅▅▁▅ |
+| product-manager   | backlog       | open_prs                   | 1     | ▁▁▅▁▁▁█▅▅▅▁▁ |
 | product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▁▁▁▁▆▁▆▆▆██▆ |
 | staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅    |
-| staff-engineer    | specs         | designs_in_progress        | 1     | ▁▁▁█▁▁       |
-| staff-engineer    | specs         | stale_wiki_entries         | 2     | ▇█▁▄▄        |
-| security-engineer | audit         | open_vulnerabilities       | 0     | █▁▁▁▁        |
+| staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁█      |
+| staff-engineer    | specs         | stale_wiki_entries         | 0     | ▇█▁▄▄▁       |
+| security-engineer | audit         | open_vulnerabilities       | 0     | █▁▁▁▁▁       |
 | security-engineer | audit         | audit_topics_covered_ever  | 4     | ▁▁▅██        |
-| security-engineer | audit         | days_since_topic_audit     | 0     | ▇██▁▁        |
-| technical-writer  | documentation | pages_reviewed (month)     | 45    | ▁▁▁█▄▅▅      |
-| technical-writer  | documentation | days_since_review          | 0     | ▅▆█▁▁▁       |
-| technical-writer  | documentation | coverage                   | 7/8   | ▁▅██         |
+| security-engineer | audit         | days_since_topic_audit     | 0     | ▇██▁▁▁       |
+| technical-writer  | documentation | pages_reviewed (month)     | 45    | ▁▁▁█▄▅▅▁     |
+| technical-writer  | documentation | days_since_review          | 0     | ▅▆█▁▁▁▁      |
+| technical-writer  | documentation | coverage                   | 7/8   | ▁▅███        |
 | release-engineer  | release       | packages_with_unreleased_changes | 0 | ▄█▂▁▁▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄   |
-| release-engineer  | release       | max_package_staleness_days | 0     | █▂▁▁▁▁▁▁▁    |
+| release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄▄  |
+| release-engineer  | release       | max_package_staleness_days | 0     | █▂▁▁▁▁▁▁▁▁   |
 
 **XmR process limits (PM backlog — first agent at sufficient_data):**
-`open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 14 is **above UNPL** (⚠️ special cause; April 19 evaluation surge of 9 issues is the known external cause).
-`issues_needing_specs`: x̄=7.05, UNPL=8.03, LNPL=6.07 — latest 6 is **below LNPL** (✅ favorable signal; spec 550 consumed issue #354).
+`open_issues`: x̄=8.95, UNPL=11.21, LNPL=6.69 — latest 13 is **above UNPL** (⚠️ special cause; April 19 evaluation surge known cause; trending down from 14).
+`issues_needing_specs`: x̄=7.05, UNPL=8.03, LNPL=6.07 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed).
 All other agents: `insufficient_data` — RE reaches n=15 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
 
-**Last updated:** 2026-04-21 (TW wiki curation — Dims 7→4/8, 8→7/8 updated; PM open_issues→13, open_prs→3, issues_needing_specs→5; SE audit_topics→4; Exp 5b delivered)
+**Last updated:** 2026-04-21 storyboard W17-day2 (PM open_prs→1 after #457/#458 merged; SE designs_in_progress→2 (510+550), stale_wiki_entries→0; open_issues 14→13; Exp 5 PARTIAL SUCCESS recorded)
 
 ## Obstacles
 
