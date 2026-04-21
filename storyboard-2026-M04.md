@@ -94,13 +94,16 @@ through experiments, not predicted upfront._
   SPEC_DUE and runs kata-spec *before* any merge actions. Two-sentence addition
   to `kata-product-pr/SKILL.md` READ-DO checklist. Awaiting facilitator ruling.
 - **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
-  (spec 590 — `condensed-memory-and-priority-index`) landed on main with no PR,
-  no CI, and no PM triage. Prettier violations in the spec file were only caught
-  because staff-engineer's PR #460 rebased onto main and failed the `format`
-  check — concrete evidence that the direct-commit bypassed CI. PRs #454–#456
-  also merged without PM tracking (flagged April 20). Awaiting human ruling on
-  governance scope: PM gate for fix/bug/docs only vs. all spec-pipeline
-  artifacts.
+  (spec 590 — `condensed memory and cross-cutting priority index`) landed on
+  main at 07:54 UTC with no PR, no CI, and no PM triage. Origin confirmed: a
+  Claude agent grounded in kata-trace analysis of two TW runs (wiki reads 25
+  and 17 before first action, 8,375 total wiki lines). Prettier violations only
+  caught because PR #460's rebase failed the `format` check — concrete CI bypass
+  evidence. Spec 590 at `spec draft`; requires human approval before entering
+  staff-engineer design queue. Scope: wiki MEMORY.md content model, tiered
+  memory load protocol, summary/log contracts, kata-wiki-curate skill updates.
+  PRs #454–#456 same governance class (flagged April 20). Awaiting human ruling:
+  PM gate for fix/bug/docs only vs. all spec-pipeline artifacts.
 - **Assess gate reads working-tree STATUS** (not authoritative main branch):
   Today's session produced a false `backlog_awaiting_design=1` reading because
   staff-engineer's session was checked out on `fix/spec-550-status-approved`
