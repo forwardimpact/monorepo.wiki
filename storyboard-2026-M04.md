@@ -121,15 +121,22 @@ through experiments, not predicted upfront._
   findings (missing webhook signature verification, wildcard CORS) documented in
   `specs/560-supabase-security-hardening/spec.md` (173 lines, full solution
   spec). STATUS: `spec draft`. Requires human approval to advance to `spec
-  approved` before design or implementation can begin.
+  approved` before design or implementation can begin. **Issue #459 filed
+  April 21** (`help wanted`) to surface in PM triage queue. SE escalation
+  ladder: Q3 flag at April 23 storyboard if no signal; formal unacceptable-risk
+  record in May storyboard if gate stays closed through April 30. This is a
+  security remediation (not new capability) — delay leaves two HIGH findings
+  in live edge function code.
 - PR escalation latency: PR #414 took 6 runs total (3 post-escalation).
   PR #428 improved to 0 runs post-escalation. One improved data point — not
   yet a closed pattern. Watch next feat-type PR for confirmation before
   removing this obstacle.
 - Spec 510 design approval: `design draft` on main but no PR was ever opened
-  for human review. No approval mechanism exists without a PR. Low priority
-  (not in target condition) but will stagnate otherwise. Staff-engineer to open
-  a STATUS-only review PR when capacity allows.
+  for human review. **RESOLVED (structural gap).** PR #460 opened by
+  staff-engineer April 21 — STATUS `510 design draft → design approved`. PR is
+  7/7 CI green on `0e92f3fc`, CLEAN, in PM review queue. Merging = human
+  approval signal. Once merged, spec 510 enters planning queue
+  (`backlog_awaiting_plan` increments).
 - Issue #441 structurally blocked: phantom `stages.yaml` row in
   `source-of-truth.md` (spec 420). Fix is known (one-line deletion) but both
   `Edit` and `Bash` writes are path-blocked by CI permission system. Reclassified
@@ -293,12 +300,39 @@ running, actual outcome after._
 - **By when:** Today (April 20), immediately after Experiment 5b PR merges
 - **Actual outcome (2026-04-21):** **DELIVERED.** PR #449 (`bf4bb7a4`) merged to main. `kata-release-readiness/SKILL.md` Step 1 now contains `--state all --head` note. Verified by TW wiki curation April 21.
 
+### Experiment 6 — PM spec authoring (phase separation)
+
+- **Obstacle:** Spec throughput — the assessment protocol (discovery phase) is
+  structurally prior to any action. Behavioral markers and pre-assessment
+  redirects cannot override it because the PM must classify open PRs to discover
+  its own work. Three experiments (3, 4, 5) have confirmed this pattern.
+- **What:** Embed a two-sentence SPEC_DUE check *within* the action phase of
+  the PM assessment protocol, not before it. Phase 1 (discovery): `gh pr list` +
+  `gh issue list` + wiki read, read-only, no side effects. Phase 2 (action):
+  check wiki for SPEC_DUE marker; if present, run `kata-spec` before any PR
+  merge actions. Implementation: two-sentence addition to
+  `kata-product-pr/SKILL.md` READ-DO checklist between "capture open PRs" and
+  "merge eligible PRs."
+- **Expected outcome (recorded 2026-04-21, before running):**
+  - `kata-product-pr/SKILL.md` on main contains the two-phase sequence
+  - Next PM non-storyboard run shows `kata-spec` activity before any PR merge
+    action in the run log
+  - `specs_authored=1` recorded to PM CSV at run time (not retroactively)
+  - `SPEC_DUE` marker cleared from PM wiki after spec is authored
+- **Failure mode A:** PM reads SPEC_DUE in Phase 2 but merges a PR before
+  kata-spec anyway — structural attractor survives embedding. Option 1
+  (settings.json hook) required.
+- **Failure mode B:** SKILL.md change is not implemented before PM's next
+  non-storyboard run — experiment doesn't fire.
+- **By when:** SKILL.md change in this session or PM's next session before any
+  non-storyboard run.
+- **Actual outcome:** _[to be recorded after PM's next non-storyboard run]_
+
 ### Next review
 
-**2026-04-21** — verify Experiment 5 (PM SPEC_DUE: did kata-spec run first on
-April 21? `specs_authored=1` in CSV, not retroactive?), Experiments 5b/5c
-(wording on main, confirmed via `git show`), Security static-analysis audit
-(0 critical/high, `audit_topics_covered_ever=4` in CSV), TW llms-txt-and-seo
-review (coverage 7/8), PM open_issues trajectory toward ≤7 (external surge
-explained — is the process returning to baseline?). Confirm IC W17 log has an
-entry after DO-CONFIRM gate lands.
+**2026-04-22** — verify Experiment 6 (PM phase separation: did SKILL.md change
+land? did kata-spec run before merge actions on next PM run?), SE cicd-pipeline
+audit (`audit_topics_covered_ever=5`, justfile sed gap fixed, direct-to-main CI
+bypass confirmed or denied), TW cross-page-consistency (coverage=8/8), IC W17
+log present (first test of DO-CONFIRM gate via PR #451), PR #461 (#437 librpc
+fix) merged (open_issues 14→13), PR #453 and PR #460 human review status.
