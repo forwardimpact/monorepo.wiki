@@ -246,3 +246,60 @@ At 13 — still above UNPL (11.21). Down 1 from day1 (14→13). The April 19 eva
 ### Metrics Recorded
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2)
+
+---
+
+## Storyboard W17-day2 — Q3 Obstacles (2026-04-21)
+
+### open_issues update: 14 (up from 13)
+
+Issue #459 created by security engineer during Q3 as a spec 560 approval escalation. Triaged immediately. Open issues now 14 — additional CSV row recorded.
+
+### Issue Closeability Analysis
+
+| Issue | Category | Closeable by agent? | Path |
+| --- | --- | --- | --- |
+| #331 | Summit feat (needs spec) | No | Spec → design → plan → implement; multiple human gates; cannot close by April 30 |
+| #332 | Summit feat (needs spec) | No | Same long path |
+| #335 | Summit feat (needs spec) | No | Same long path |
+| #357 | Landmark feat (needs spec) | No | Same long path |
+| #432 | Map docs (needs spec) | No | Same long path |
+| #429 | Bug: Supabase CLI regression | Partial | Needs investigation; regression tied to external CLI version |
+| #430 | Docs: trivial fix | ✅ | PM or TW writes fix PR; PM merges |
+| #435 | Docs: 404 redirect | ✅ | TW writes redirect; PM merges |
+| #436 | Docs: product page example | ✅ | TW edits docs; PM merges |
+| #437 | Critical bug: librpc exports | ✅ (technical) | package.json exports config; SE or technical agent could fix; PM merges |
+| #438 | Bug: fit-rc false success | Partial | Needs service startup investigation; more complex |
+| #439 | Docs: error message | ✅ | TW writes fix; PM merges |
+| #441 | Blocked: write protection | No | Requires human permission change or commit |
+| #459 | Process: spec 560 approval | Self-closing | Closes when spec 560 approved; not a product issue |
+
+**Agent-closeable by April 30**: #430, #435, #436, #437, #439 = up to 5 closes → 9 remaining
+**Maximum realistic**: +#429 (if investigation succeeds), +#459 (if spec 560 approved) = up to 7 closes → 7 remaining. Exactly at target — no margin.
+**Issues that cannot close by April 30**: #331, #332, #335, #357, #432 (spec path too long), #441 (human gate)
+
+**Primary obstacle**: 5 issues (#331, #332, #335, #357, #432) have no April 30 close path regardless of agent effort. These 5 alone put a floor of 5+ on open_issues. To reach ≤7, we need every other closeable issue to close AND nothing new to arrive. This is the irreducible constraint.
+
+### Option 4 Design: Embed kata-spec Within Assessment
+
+Root cause confirmed: the assessment protocol *must* discover open PRs before any action. The structural attractor is not reading — it's the order of *actions* (merge follows discovery immediately). The fix: split assessment into two phases.
+
+**Phase 1 — Discovery (read-only):**
+1. `gh pr list` — capture all open PRs
+2. `gh issue list` — capture all open issues
+3. Read wiki summary + check for SPEC_DUE
+
+**Phase 2 — Prioritized action:**
+1. If SPEC_DUE: kata-spec runs *here* — before any PR merges
+2. Merge eligible PRs (fix-type, trusted, CI green)
+3. Issue triage updates
+
+**SKILL.md change**: Add an explicit step between discovery and action in `kata-product-pr/SKILL.md` READ-DO checklist: "After reading the full queue, if SPEC_DUE is set, complete spec authoring before proceeding to merges." This is a SKILL.md sequence constraint, not a hook.
+
+**Why this works**: The first-action violation happened because PR #451 was present and demanded classification. Under Option 4, classification still happens in Phase 1 (read-only). But kata-spec runs as the first *action* in Phase 2, before any merge. The structural attractor (discovery must precede action) is respected; spec-first within the action phase is enforced.
+
+### New Obstacles Since Yesterday
+
+1. **Issue #459** — SE's spec 560 escalation; open_issues now 14.
+2. **Spec 590 direct commit to main** — no PR, no PM review. `8e3ffb21` pushed directly by Claude agent. Governance gap: spec PRs are bypassing the PM merge gate. Cannot retroactively gate-check; flagging for human awareness.
+3. **PRs #454, #455, #456 merged without PM tracking** — same governance class. TW flagged this yesterday. Three spec/kata PRs merged before this storyboard session without PM review.
