@@ -80,16 +80,15 @@ _What stands between the current condition and the target condition. Discovered
 through experiments, not predicted upfront._
 
 - **Current obstacle →** Spec throughput: the PM→kata-spec handoff has no
-  structural trigger. Experiment 4 confirmed that a behavioral first-action
-  commitment is insufficient — the triage assessment protocol (`gh pr list`,
-  `gh issue list`) is a structural attractor that overrides the commitment even
-  with genuine intent. Triage ran before kata-spec in both Experiments 3 and 4.
-  Experiment 5 tests a stronger mechanism: a `SPEC_DUE` wiki marker written at
-  session end, loaded at next session start, with imperative language before the
-  assessment protocol begins. Issues #331 #332 #335 #357 #408 #432 still hold
-  `needs spec` label. **Storyboard gate rule (Option 3 backstop):** if
-  `SPEC_DUE` marker is present in PM's wiki for ≥2 consecutive sessions without
-  a `specs_authored` CSV entry, facilitator flags at Q3.
+  structural trigger. Three experiments (3, 4, 5) have confirmed that behavioral
+  commitments and pre-session markers are insufficient — the triage assessment
+  protocol (`gh pr list`, `gh issue list`) is a structural attractor that
+  overrides any pre-assessment redirect because the PM must classify open PRs to
+  discover its own work. Experiment 5 produced the spec (570 for issue #408) and
+  recorded `specs_authored` at run time ✅ — but first-action sequencing failed ❌
+  for the 3rd consecutive time. Root cause is structural: the spec action must be
+  embedded *within* the assessment protocol, not placed before it. Issues #331
+  #332 #335 #357 #432 still hold `needs spec` label (5 remaining).
 - **Assess gate reads working-tree STATUS** (not authoritative main branch):
   Today's session produced a false `backlog_awaiting_design=1` reading because
   staff-engineer's session was checked out on `fix/spec-550-status-approved`

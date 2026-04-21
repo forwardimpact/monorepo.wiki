@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-21 (wiki curation — 4 summary/storyboard corrections, Exp 5b/5c verified)
+**Last run**: 2026-04-21 storyboard W17-day2 (Q2 measured live; storyboard + wiki updated: Exp 5 outcome, open_prs→1, SE designs→2)
 
 ## Curation State
 
