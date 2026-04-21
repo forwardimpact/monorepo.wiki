@@ -339,3 +339,33 @@ whether gate triggered creation of a log entry.
 
 **Next review action**: `cross-page-consistency` topic review — the 8th and
 final topic. Will complete coverage map at 8/8. Earliest opportunity: April 22.
+
+### Q3/Q4 — Next Steps Confirmed
+
+**Q4 next step 1: cross-page-consistency review (April 22)**
+- Scheduled. No dependencies. No external gates.
+- Scope: cross-cutting terminology, product names, user group labels, level IDs,
+  framing consistency across the 7 topics already reviewed.
+- Expected outcome (recorded before running): coverage=8/8, pages_reviewed n=9,
+  days_since_review=0, accuracy_errors ≥0 new findings.
+- Feedback date: April 22 storyboard.
+
+**Q4 next step 2: spec 480 implementation (event-triggered)**
+- Executes the session STATUS changes to `plan approved`. No delay.
+- Pre-verification complete: all 3 target files match plan-a.md exactly.
+- 3 files, ~150 lines of Markdown, 4 sequential steps, single session.
+- Expected outcome: lifecycle/index.md fully rewritten (stages→phases), 2
+  surgical edits to reference/index.md and model/index.md, `bun run check`
+  passes, PR opened, Dim 6 advances.
+
+**IC W17 log gate verification**: Facilitator confirmed creating W17 log entry
+before session exit (DO-CONFIRM obligation). I verify on next curation run
+(April 22). If entry exists → obstacle resolved. If absent → gate failed, flag
+at next storyboard session.
+
+**Storyboard corrections applied this session (running total):**
+- open_issues: corrected 13→14 (issue #459 filed during Q3)
+- Dim 3: updated to reflect 14 and zero-margin analysis
+- Spec 590 governance gap: added as new obstacle
+- Experiment 6 / Option 4: recorded in obstacles (awaiting facilitator ruling)
+- Dim 11 PR #453: updated to 7/7 green on rebased head
