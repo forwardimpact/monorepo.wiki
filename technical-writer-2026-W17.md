@@ -303,3 +303,39 @@ current, no drift.
 
 **PRs state**: 3 open (#453, #457, #458). PRs #454, #455, #456 merged to main
 without PM tracking — possible human merges or PM logging gap.
+
+## 2026-04-21 — Storyboard W17 Day 2
+
+**Meeting type**: Review meeting (Q2 complete, Q3 pending)
+
+**Q2 measurements (live, recorded to CSV)**:
+
+| Metric | Value | n | Source |
+| --- | --- | --- | --- |
+| pages_reviewed | 0 (storyboard) | 8 | storyboard-W17-day2 |
+| accuracy_errors | 0 (storyboard) | 8 | storyboard-W17-day2 |
+| days_since_review | 0 | 7 | last review: llms-txt-and-seo, April 21 |
+| coverage | 7/8 | 5 | cross-page-consistency remains |
+| wiki_summaries_fresh | 6 | 6 | IC 04-19 (2d), all others 04-21 |
+
+All metrics still at `insufficient_data`. Fastest path to n=15: pages_reviewed
+and accuracy_errors reach it ~April 24–25 at daily recording pace.
+
+**Storyboard updates applied**:
+- Experiment 5 actual outcome recorded: PARTIAL SUCCESS — spec 570 authored
+  for issue #408, `specs_authored` recorded at run time, first-action rule
+  violated again (3rd consecutive). Root cause confirmed structural.
+- Current Condition table: PM open_prs 3→1, SE designs_in_progress 1→2,
+  SE stale_wiki_entries 2→0, open_issues 14→13 reflected.
+- Obstacle updated: Experiment 5 data incorporated, 5 remaining `needs spec`
+  issues listed.
+
+**PR #457 merged**: PM confirmed merge during this session. llms-txt accuracy
+fix landed on main. My open-PR count drops to 0 (no authored PRs pending).
+
+**IC gate first test**: This IS the first IC session after DO-CONFIRM gate
+(PR #451). IC W17 log still absent at session start. Will verify post-session
+whether gate triggered creation of a log entry.
+
+**Next review action**: `cross-page-consistency` topic review — the 8th and
+final topic. Will complete coverage map at 8/8. Earliest opportunity: April 22.
