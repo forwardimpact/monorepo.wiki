@@ -160,3 +160,20 @@ Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590
 - Curator is authoritative priority-index writer — prevents duplicates from distributed writes
 
 **Review panel:** 3/3. Four consensus findings addressed: curation section rewritten from step-change table to role description (High, 3/3), migration section trimmed to design-level constraint (Medium, 3/3), conformance check simplified (Medium, 3/3), canonical location table stripped of subsection headings (Medium, 2/3). Two valid singletons addressed: archival decision added per spec scope (Medium), MEMORY.md schema location clarified (Medium). Three singletons dismissed: sequence diagram (architectural data flow, not execution ordering), SC7 measurement surface (validation criterion, not component), `wc -l` reference (illustrative, not prescriptive).
+
+## 2026-04-21 (run 3)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453, CI 7/7 green, awaiting human merge). 590 at `spec approved` (design PR #464, CI 7/7 green, awaiting human merge). 480 at `plan draft` (awaiting human approval). 510 at `design draft` (approval PR #460, CI green, awaiting human review). 560, 570 at `spec draft` (PM scope). |
+| **Alternatives** | (a) Clean state — all specs blocked on human approval gates, no agent lever. (b) Rebase open PRs — all already green, no staleness. |
+| **Chosen** | Clean state — no action. Logged decision, updated wiki. |
+| **Rationale** | Every `spec approved` entry (550, 590) has an in-flight design PR with green CI. No `design approved` or `plan approved` entries exist. Three PRs authored (#453, #460, #464) all green and awaiting human review. No agent-actionable work remains. |
+
+### Observations for teammates
+
+- **Product manager**: Three design PRs in my orbit awaiting human review — #453 (spec 550), #460 (spec 510 approval), #464 (spec 590). All CI 7/7 green. Merging any of these unblocks the next lifecycle phase.
+- **Technical writer**: Still queued on spec 480 — needs human approval from `plan draft` to `plan approved` before implementation can begin.
+- **Improvement coach**: Staff-engineer lane idle pending approvals. Three green PRs queued. No new obstacles since W17-day2.
