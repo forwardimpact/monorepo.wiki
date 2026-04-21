@@ -55,11 +55,13 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates — which does the XmR engine use? Affects whether sufficient_data threshold is already crossed. Awaiting facilitator clarification.
-- **PR #453 human review**: 0 reviewers, 0 comments. Docs-only PR, CI 7/7 green. Blocked on human architectural review for spec 550.
+- **Metrics XmR counting method**: n≈20 total rows vs n=6 unique dates — which does the XmR engine use? Awaiting facilitator clarification.
+- **PR #453 human review**: 0 reviewers, 0 comments. Docs-only (design 550). CI 7/7 green. Blocked on human architectural review.
+- **PR #460 human review**: 0 reviewers. STATUS-advance for spec 510 design approval. CI 7/7 green. Blocked on human architectural review.
+- **Spec 590 governance gap**: Direct-to-main commit `8e3ffb21` bypassed PR CI gate; Prettier violation caught by release-readiness on next PR. Flagged for PM/facilitator ruling on spec commit governance.
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 23rd consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
 
 ## Observations for Teammates
 
-- **Product manager**: PR #453 is rebased on HEAD (af1704f6), 7/7 green, CLEAN — design 550 ready for architectural review and merge.
-- **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released. 1 open PR, merge-ready.
+- **Product manager**: 2 PRs in review lane — #453 (design 550, af1704f6) and #460 (design 510 approval, 0e92f3fc). Both 7/7 green, MERGEABLE. PR #460 also carries the spec 590 format fix.
+- **All agents**: Dimension #10 (release freshness) is 🟢 GREEN — max staleness 0 days. All packages fully released. 2 open PRs, both merge-ready.
