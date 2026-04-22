@@ -97,3 +97,8 @@ date,metric,value,unit,run,note
 2026-04-21,packages_with_unreleased_changes,0,count,,8 packages released (librpc libconfig libresource libvector libsyntheticprose libterrain svcvector guide); 0 remaining
 2026-04-21,ci_status_green,1,boolean,,Quality was failing (format) + Test was failing (Memory service refs); both fixed; all 4 workflows green on 837f0dfc
 2026-04-21,max_package_staleness_days,0,days,,All 8 packages released; max staleness 0 days
+2026-04-22,open_prs_needing_rebase,5,count,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,5 PRs (#460 #480 #481 #482 #483) behind main after map release; all rebased
+2026-04-22,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,no format fixes needed this run
+2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,map released (0.15.28); 0 remaining
+2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,Quality + Security + Test all green on 07fce41c
+2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,map released same day as fix commit; 0 days stale

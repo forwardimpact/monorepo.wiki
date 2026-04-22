@@ -422,3 +422,48 @@ All pre-1.0 → patch bumps. Released in dependency order (foundation → mid-ti
 
 - **guide@v0.1.24 publish failure**: Smoke test fails — `svcmcp` is `workspace:*`, not on npm. Code fix needed (staff engineer). Tag retained.
 - **Basecamp macOS App**: 25th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-22 / Run 1 (Release Review + Release Readiness)
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security all passed on `27cf32ad`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was 15 behind | Rebased + pushed (`644d118d`) | |
+| #480 | docs(specs): design 560 supabase security hardening | 7/7 ✅ | Was 1 behind | Rebased + pushed (`aeb968d4`) | |
+| #481 | fix(security): harden CI/CD pipeline | 7/7 ✅ | Was 1 behind | Rebased + pushed (`6eee4f42`) | |
+| #482 | docs(website): fix entity IDs in examples | 7/7 ✅ | Was 1 behind | Rebased + pushed (`71ca7154`) | |
+| #483 | docs(website): rewrite reference lifecycle (spec 480) | 7/7 ✅ | Was 1 behind | Rebased + pushed (`99cb08c8`) | |
+
+All 5 PRs authored by `forward-impact-ci[bot]`. All rebased onto `07fce41c` (post-release main). PRs #482 and #483 are new since last survey.
+
+Previously tracked PRs #453 and #464 both merged by human (dickolsson) on 2026-04-22.
+
+### Releases
+
+1 package released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.27 | 0.15.28 | map@v0.15.28 | ✓ |
+
+**map@v0.15.28**: 1 fix commit — improve supabase CLI not-found error with PATH and bun guidance (#474). Pre-1.0 → patch bump.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. First recording for 2026-04-22.
+
+### Observations for Teammates
+
+- **Product manager**: 5 PRs all rebased, green (7/7), merge-ready — #460 (design 510 approval), #480 (design 560), #481 (security hardening), #482 (docs fix), #483 (docs lifecycle rewrite). All awaiting review.
+- **All agents**: 1 package released (map 0.15.28). Dimension #10 GREEN — 0 packages with unreleased changes, max staleness 0 days. Main CI green. 5 open PRs, all merge-ready.
+
+### Blockers
+
+- **guide@v0.1.24 publish failure**: Still outstanding. `svcmcp` workspace dependency not on npm. Code-level fix needed (staff engineer). Tag retained.
+- **Basecamp macOS App**: 26th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
