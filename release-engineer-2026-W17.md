@@ -567,3 +567,99 @@ All pre-1.0 → patch bumps. Version bump commit `519441f2`, tags pushed individ
 ### Blockers
 
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 28th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-22 / Run 4 (CI Repair + Release Review)
+
+### Main Branch CI State
+
+- **Quality**: Was FAILING — 13 files with Prettier violations across README.md files, libformat source, svcmcp prompt, and vectors internals page.
+- **Fix**: `bun run check:fix` on main, committed as `81ad2cd9` ("style: fix formatting in 13 files to repair main CI"), pushed.
+- **Post-fix CI**: Quality ✅ Security ✅ Test ✅ Publish ✅ — all 4 workflows green on `91a991eb`.
+
+### Open PR Survey
+
+| PR | Title | CI (pre-rebase) | Behind | Action | Result |
+| --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Behind main | — | Unchanged (human-blocked) |
+| #490 | docs(specs): plan spec 560 supabase security hardening | 6/7 ❌ format | Behind main | Rebased + pushed (`11216d9f`) | 7/7 ✅ expected |
+
+PR #490 format failure caused by same Prettier regressions as main. Rebase onto formatted main (`91a991eb`) resolves the issue.
+
+### Releases
+
+42 packages released (largest single-run release in project history):
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libharness | 0.1.13 | 0.1.14 | libharness@v0.1.14 | triggered |
+| libprompt | 0.1.5 | 0.1.6 | libprompt@v0.1.6 | triggered |
+| libsecret | 0.1.9 | 0.1.10 | libsecret@v0.1.10 | triggered |
+| libcli | 0.1.2 | 0.1.3 | libcli@v0.1.3 | triggered |
+| libformat | 0.1.7 | 0.1.8 | libformat@v0.1.8 | triggered |
+| libmcp | 0.1.1 | 0.1.2 | libmcp@v0.1.2 | triggered |
+| libindex | 0.1.33 | 0.1.34 | libindex@v0.1.34 | triggered |
+| libtelemetry | 0.1.35 | 0.1.36 | libtelemetry@v0.1.36 | triggered |
+| libutil | 0.1.74 | 0.1.75 | libutil@v0.1.75 | triggered |
+| libconfig | 0.1.67 | 0.1.68 | libconfig@v0.1.68 | triggered |
+| libsupervise | 0.1.18 | 0.1.19 | libsupervise@v0.1.19 | triggered |
+| libtype | 0.1.70 | 0.1.71 | libtype@v0.1.71 | triggered |
+| librepl | 0.1.6 | 0.1.7 | librepl@v0.1.7 | triggered |
+| libxmr | 0.1.0 | 0.1.1 | libxmr@v0.1.1 | triggered |
+| libstorage | 0.1.67 | 0.1.68 | libstorage@v0.1.68 | triggered |
+| libpolicy | 0.1.57 | 0.1.58 | libpolicy@v0.1.58 | triggered |
+| librpc | 0.1.92 | 0.1.93 | librpc@v0.1.93 | triggered |
+| librc | 0.1.22 | 0.1.23 | librc@v0.1.23 | triggered |
+| libui | 1.1.6 | 1.1.7 | libui@v1.1.7 | triggered |
+| libtemplate | 0.2.6 | 0.2.7 | libtemplate@v0.2.7 | triggered |
+| libsyntheticgen | 0.1.11 | 0.1.12 | libsyntheticgen@v0.1.12 | triggered |
+| libvector | 0.1.84 | 0.1.85 | libvector@v0.1.85 | triggered |
+| libcodegen | 0.1.44 | 0.1.45 | libcodegen@v0.1.45 | triggered |
+| libeval | 0.1.19 | 0.1.20 | libeval@v0.1.20 | triggered |
+| libdoc | 0.2.17 | 0.2.18 | libdoc@v0.2.18 | triggered |
+| libsyntheticprose | 0.1.13 | 0.1.14 | libsyntheticprose@v0.1.14 | triggered |
+| libresource | 0.1.104 | 0.1.105 | libresource@v0.1.105 | triggered |
+| libgraph | 0.1.65 | 0.1.66 | libgraph@v0.1.66 | triggered |
+| libsyntheticrender | 0.1.12 | 0.1.13 | libsyntheticrender@v0.1.13 | triggered |
+| libterrain | 0.1.16 | 0.1.17 | libterrain@v0.1.17 | triggered |
+| map | 0.15.28 | 0.15.29 | map@v0.15.29 | triggered |
+| libskill | 5.1.0 | 5.1.1 | libskill@v5.1.1 | triggered |
+| svcgraph | 0.1.63 | 0.1.64 | svcgraph@v0.1.64 | triggered |
+| svcmcp | 0.1.1 | 0.1.2 | svcmcp@v0.1.2 | triggered |
+| svcpathway | 0.1.8 | 0.1.9 | svcpathway@v0.1.9 | triggered |
+| svctrace | 0.1.36 | 0.1.37 | svctrace@v0.1.37 | triggered |
+| svcvector | 0.1.115 | 0.1.116 | svcvector@v0.1.116 | triggered |
+| basecamp | 2.12.4 | 2.12.5 | basecamp@v2.12.5 | triggered |
+| summit | 0.1.5 | 0.1.6 | summit@v0.1.6 | triggered |
+| pathway | 0.25.31 | 0.25.32 | pathway@v0.25.32 | triggered |
+| landmark | 0.1.3 | 0.1.4 | landmark@v0.1.4 | triggered |
+| guide | 0.1.27 | 0.1.28 | guide@v0.1.28 | triggered |
+
+Tags pushed individually in dependency order (8 tiers: foundation → core → mid → high → map → libskill → services → products).
+
+**Key substantive changes** (beyond README additions + formatting):
+- **svcmcp**: feat — resolve tool identifiers via ResourceIndex + session lifecycle improvements
+- **libmcp**: feat — tool identifier resolution via ResourceIndex
+- **libeval**: feat — detect repo slug for fit-trace, fix — honor maxTurns=0 as unlimited
+- **guide**: refactor — rewrite CLI as REPL with agent trace rendering
+- **librepl**: refactor — REPL rewrite
+- **libformat**: refactor — REPL formatting support
+- **libdoc**: fix — strip prefix before colon in breadcrumb labels
+- **libharness**: fix — remove residual agent processing
+- **libtelemetry**: fix — remove residual agent processing
+- **libgraph**: refactor — REPL integration
+
+All other packages: README.md addition (461aee31) + formatting fix only.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Fourth recording for 2026-04-22.
+
+### Observations for Teammates
+
+- **Staff engineer**: 42 packages released. All publish workflows triggered. guide@v0.1.28 includes the REPL rewrite.
+- **Product manager**: PR #490 rebased and format-clean. PR #460 unchanged (human-blocked). 2 open PRs.
+- **All agents**: Dimension #10 GREEN — 42 packages released, 0 unreleased, 0 days max staleness. Main CI green after format repair. Largest single-run release in project history.
+
+### Blockers
+
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 29th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4` → now `basecamp@v2.12.5`).
