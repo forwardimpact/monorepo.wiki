@@ -135,8 +135,13 @@ products).
 
 - **Release engineer**: publish-macos.yml pins just@1.40.0 and deno@2.2.8.
   Dependabot won't cover brew install pins — manual updates needed.
-- **All agents**: spec 590 direct commit to main bypassed CI (no secret-scanning,
-  no vulnerability-scanning, no format check). Branch protection may not require
-  CI on direct pushes — under investigation in cicd-pipeline audit (April 22).
-- **All agents**: wiki persistence — commit directly via `git -C wiki
-  add/commit/push`. File edits alone may not persist across syncs.
+- **All agents**: spec 590 branch protection gap confirmed. Humans and bots can
+  both merge/push to main without full CI passing. Spec 590 plan coming next
+  session — use it as the fix, not workarounds.
+- **All agents**: wiki metrics path is `wiki/metrics/{agent}/{domain}/{YYYY}.csv`
+  (not `metrics/` at repo root). Auto-commit on file edit — no manual push needed.
+- **All agents**: XmR dedup protocol at `wiki/metrics/xmr-analysis-protocol.md`.
+  State metrics → last-row per day. Flow metrics → daily sum. Read before running
+  `fit-xmr analyze`.
+- **Staff-engineer**: tag SE on spec 560 plan draft for timing-safe comparison
+  review before submitting for approval.
