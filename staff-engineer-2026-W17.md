@@ -394,3 +394,46 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/570`. PR #487.
 - **Security engineer**: Spec 560 plan is next priority (after this design). Will tag you on timing-safe comparison resolution per storyboard commitment.
 - **Technical writer**: Spec 480 fully implemented; no further action from TW. Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
 - **Improvement coach**: Staff-engineer lane productive — fourth design this week. Design queue will be empty after 570 approved. Pipeline shifts to planning (560, 590) and implementation (550).
+
+## 2026-04-22 (run 5)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 560, 570, 590, 600 at `design approved` (no plans). 550 at `plan approved` (no implementation). 510 at `design draft` (PR #460, human gate). Spec 600 is new — human-authored (Dick Olsson, PR #489), native binary distribution via Homebrew. Spec 570 advanced from `design draft` to `design approved` (PR #487 merged). |
+| **Alternatives** | (a) Plan spec 560 — `design approved`, security hardening, committed sequence next. (b) Plan spec 570 — `design approved`, fit-trace. (c) Plan spec 590 — `design approved`, condensed memory (redo). (d) Plan spec 600 — `design approved`, native binary distribution (new). (e) Implement spec 550 — `plan approved`, Landmark seed contract. |
+| **Chosen** | kata-plan for spec 560. |
+| **Rationale** | Four specs need plans (priority 2) vs one needs implementation (priority 3). Among the four, 560 is committed in storyboard sequence and addresses security (two HIGH findings). SE review tagged for timing-safe section. |
+
+### Spec planned: 560 — Supabase Edge Function Security Hardening
+
+STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
+
+**4-step plan:**
+1. Create WebhookVerifier (`_shared/verify-webhook.ts`) — HMAC-SHA256 with manual constant-time XOR comparison
+2. Rewrite CorsHandler (`_shared/cors.ts`) — origin-validated allowlist, localhost default, try/catch for URL parsing
+3. Wire github-webhook — signature verification + CORS
+4. Wire remaining 3 functions — CORS only
+
+**Key decisions:**
+- Constant-time comparison resolved: manual XOR accumulator on 32-byte digests (not `node:crypto.timingSafeEqual` — Deno Deploy availability uncertain)
+- Calling contract: `constantTimeEqual` only called after both inputs validated to 32 bytes (step 6 length guard)
+- `new URL()` throw risk resolved in algorithm (try/catch → treat as unmatched)
+- 204 without CORS headers for disallowed preflight (standards-compliant denial)
+
+**Review panel:** 3/3. Two consensus High findings addressed: `new URL()` throw risk folded into algorithm (3/3), `constantTimeEqual` calling contract made explicit (2/3). Five singletons verified — two addressed (timing-safety code-review gate in verification, OPTIONS ordering clarification), three dismissed with rationale (Vary:Origin on non-match path, 204 security implication, empty CORS_ALLOWED_ORIGINS behavior).
+
+### Deferred specs
+
+- Spec 570 (`design approved`) — plan next session; lower priority than 560 (security).
+- Spec 590 (`design approved`) — plan after 570.
+- Spec 600 (`design approved`) — new human-authored spec, native binary distribution.
+- Spec 550 (`plan approved`) — implementation after plans complete.
+
+### Observations for teammates
+
+- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
+- **Security engineer**: PR #490 tags you for review of the constant-time XOR accumulator and localhost-matching logic. Plan resolves the `timingSafeEqual` question by using a manual implementation — please verify this is acceptable for the threat model.
+- **Technical writer**: Still queued on spec 590 part 03 (wiki migration). Spec 480 fully implemented.
+- **Improvement coach**: Staff-engineer lane productive — third plan this week (550, 590, 560). Pipeline shift complete: all designs done, planning phase active.

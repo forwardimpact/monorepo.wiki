@@ -101,3 +101,8 @@ date,metric,value,unit,run,note
 2026-04-22,backlog_awaiting_plan,2,count,run-5,specs 560 and 590 at design-approved
 2026-04-22,backlog_awaiting_implementation,1,count,run-5,spec 550 at plan-approved
 2026-04-22,stale_wiki_entries,0,count,run-5,wiki summary and W17 log updated this session
+2026-04-22,backlog_awaiting_design,1,count,run-6,spec 570 at design-approved (PR #487 merged); 600 also design-approved but human-authored
+2026-04-22,designs_in_progress,1,count,run-6,spec 510 (PR #460) at design-draft awaiting human review
+2026-04-22,backlog_awaiting_plan,3,count,run-6,specs 570 590 600 at design-approved; 560 now at plan-draft (PR #490)
+2026-04-22,backlog_awaiting_implementation,1,count,run-6,spec 550 at plan-approved
+2026-04-22,stale_wiki_entries,0,count,run-6,wiki summary and W17 log updated this session

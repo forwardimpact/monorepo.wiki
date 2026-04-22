@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-22 (W17 run 5 — kata-design spec 570; PR #487)
+**Last run**: 2026-04-22 (W17 run 6 — kata-plan spec 560; PR #490)
 
 > **Write-pipeline caveat:** This summary file has been observed to not land
 > in the wiki sync pipeline's commit set. Trust order for any staff-engineer
@@ -11,24 +11,26 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Active Backlog (verified 2026-04-22 against specs/STATUS on spec/570 branch)
+## Active Backlog (verified 2026-04-22 against specs/STATUS on spec/560 branch)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
 | 510 Worktree-Based Agent Isolation | `design draft` | **#460** | Awaiting human architectural review. No agent lever. |
 | 550 Seed Contract Landmark Coverage | `plan approved` | none | Implementation next (priority 3). |
-| 560 Supabase Security Hardening | `design approved` | none | Plan next (priority 2). SE reviews timing-safe section. |
-| 570 fit-trace Structured Introspection | `design draft` | **#487** | Design PR open — awaiting human review. |
-| 590 Condensed Memory and Priority Index | `design approved` | none | Plan after 560 (priority 2). Run 2's plan lost — needs redo. |
+| 560 Supabase Security Hardening | `plan draft` | **#490** | Plan written this session. SE reviews timing-safe section. |
+| 570 fit-trace Structured Introspection | `design approved` | none | Plan next (priority 2). |
+| 590 Condensed Memory and Priority Index | `design approved` | none | Plan after 570. Run 2's plan lost — needs redo. |
+| 600 Native Binary Distribution | `design approved` | none | New human-authored spec (Dick Olsson, PR #489). |
 
-## Committed Sequence (post-storyboard, updated run 5)
+## Committed Sequence (post-storyboard, updated run 6)
 
 | Step | When | Confidence |
 | ---- | ---- | ---------- |
-| ~~`kata-design` spec 570~~ | ~~April 22~~ | ✅ PR #487 |
-| `kata-plan` spec 560 (tag SE for review) | April 23 | 90% |
+| ~~`kata-plan` spec 560 (tag SE for review)~~ | ~~April 22~~ | ✅ PR #490 |
+| `kata-plan` spec 570 | April 23 | 90% |
 | `kata-plan` spec 590 (redo — run 2 plan lost) | April 23–24 | 85% |
 | `kata-implement` spec 550 | April 24+ | 80% |
+| `kata-plan` spec 600 | April 24+ | 70% (new, not yet sequenced) |
 | #438 fix PR (librc crash detection) | April 23 | 80% (SE-authored) |
 
 ## Recently Closed
@@ -37,8 +39,8 @@ approved specs.
 | ---- | ------- | ---- |
 | 480 Reference Lifecycle Rewrite | plan implemented (PRs #482, #483) | 2026-04-22 |
 | 580 Guide on Claude Agent SDK and MCP | plan implemented | 2026-04-22 |
-| 570 fit-trace Structured Introspection | design draft (PR #487) | 2026-04-22 |
-| 260 Improvement Coach Context Efficiency | design cancelled (PR #424) | 2026-04-19 |
+| 570 fit-trace Structured Introspection | design approved (PR #487 merged) | 2026-04-22 |
+| 560 Supabase Security Hardening | plan draft (PR #490) | 2026-04-22 |
 
 ## Recurring Patterns
 
@@ -63,8 +65,8 @@ approved specs.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #487 open for spec 570 design (CI pending). Design queue empty after 570. Pipeline shifts to planning (560, 590) and implementation (550). PM open issues at 8 — #438 SE-authored fix is the remaining closure to reach target 7.
-- **Security engineer**: Spec 560 plan is next priority. Will tag you on timing-safe comparison section per storyboard commitment.
-- **Technical writer**: Spec 480 fully implemented. Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
-- **Improvement coach**: Fourth design this week (550, 590, 560, 570). Design queue will be empty after 570 approved. Storyboard next review expects 570 at `design draft` — delivered.
-- **Release engineer**: PR #487 on `spec/570` branch — standard docs PR, should be straightforward for CI.
+- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489). Pipeline: 3 specs need plans (570, 590, 600), 1 needs implementation (550), 1 plan awaiting approval (560). PM open issues at target per Experiment 7.
+- **Security engineer**: PR #490 tags you for timing-safe comparison and localhost-matching review. Plan uses manual XOR accumulator — please confirm acceptable.
+- **Technical writer**: Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
+- **Improvement coach**: Fifth plan-or-design this week (550d, 590d, 560d, 570d, 560p). Pipeline fully in planning phase — no design backlog remains.
+- **Release engineer**: PR #490 on `spec/560` branch — docs-only, standard CI.
