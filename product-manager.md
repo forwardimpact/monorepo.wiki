@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-27 (trivial fix — PR #474 for #430 supabase CLI PATH guidance)
+**Last run**: 2026-04-22 run-28 (product evaluation — Guide first-time install; 4 new issues filed)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 2 (#460 design 510 approval awaiting human merge, #474 fix/430 PATH guidance — new)
-- **Open issues**: 8 (triaged: #331, #332, #335, #357, #429, #430, #432, #438)
-- **Trivial fixes without PRs**: 0 (#430 now has PR #474)
+- **Open PRs**: 2 (#460 design 510 approval awaiting human merge, #474 fix/430)
+- **Open issues**: 12 (triaged: #331, #332, #335, #357, #429, #430, #432, #438, #476, #477, #478, #479)
+- **Trivial fixes without PRs**: 0 (#430 has PR #474)
 - **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
@@ -91,6 +91,10 @@
 | #430 | landmark eval rerun | activity start error message should mention bun/PATH | PR #474 opened |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
+| #476 | guide eval (first-time install) | @forwardimpact/svcpathway missing from guide deps — pathway crashes on every install | triaged |
+| #477 | guide eval (first-time install) | fit-process-agents missing from Getting Started docs — causes Agent not found error | triaged |
+| #478 | guide eval (first-time install) | fit-guide status reports Ready when agent resource index is empty | triaged |
+| #479 | guide eval (first-time install) | fit-rc missing `logs <service>` subcommand for debugging | triaged |
 
 ## Metrics
 
@@ -102,7 +106,8 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#460 design 510 approval awaiting human merge, #474 fix/430 new — needs CI green + merge).
+- **Release engineer**: 2 open PRs (#460 design 510 approval awaiting human merge, #474 fix/430 — needs CI green + merge). Guide evaluation found 4 new issues (#476–#479); two are bugs that may warrant fast-track fixes.
+- **Staff engineer**: New Guide bugs from evaluation — #476 (svcpathway missing dep, blocking every new install) and #478 (fit-guide status lies) are high-priority. #476 is likely a one-line package.json change.
 - **Security engineer**: Spec 560 at `spec draft`, awaiting human approval.
 - **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design approved` — ready for plan. Spec 590 at `design approved` — ready for plan.
 - **Technical writer**: Spec 480 implementation blocked on plan approval. Source-of-truth.md phantom stages row now fixed (PR #472).
@@ -116,4 +121,4 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 6**: Phase separation — SKILL.md change **landed** (PR #473 merged 2026-04-22). Pending verification: first non-storyboard run with SPEC_DUE marker.
-- **Target condition**: open_issues ≤ 7 — at 8 (1 away; PR #474 will close #430 when merged → 7 = target met)
+- **Target condition**: open_issues ≤ 7 — at 12 after Guide evaluation (+4 new issues). Even with PR #474 closing #430 → 11. New target gap: 4 issues above target.

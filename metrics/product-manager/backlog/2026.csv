@@ -208,3 +208,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,run-27,unchanged: #331 #332 #335 #357 #432
 2026-04-22,trivial_fixes_without_pr,0,count,run-27,#430 now has PR #474
 2026-04-22,specs_authored,0,count,run-27,no specs authored this run
+2026-04-22,open_issues,12,count,run-28-eval-guide,4 new issues from guide eval (#476 #477 #478 #479) + 8 existing = 12
+2026-04-22,open_prs,2,count,run-28-eval-guide,#460 design-type + #474 fix/430 — unchanged
+2026-04-22,prs_merged,0,count,run-28-eval-guide,evaluation run — no merges
+2026-04-22,prs_blocked,0,count,run-28-eval-guide,no eligible PRs
+2026-04-22,issues_needing_specs,5,count,run-28-eval-guide,unchanged: #331 #332 #335 #357 #432
+2026-04-22,trivial_fixes_without_pr,0,count,run-28-eval-guide,unchanged
+2026-04-22,specs_authored,0,count,run-28-eval-guide,evaluation run

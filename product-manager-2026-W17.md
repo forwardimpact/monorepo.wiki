@@ -550,3 +550,46 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 ### Metrics Recorded (run-27)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-27)
+
+---
+
+## Run 28 — 2026-04-22 (product evaluation: Guide first-time install)
+
+### Evaluation Scenario
+
+**Product**: Guide (`@forwardimpact/guide`)
+**Scenario**: First-time external user — start at website, install from npm, run 3 prompts
+**Agent turns**: 51 | Cost: $1.46 | Duration: 4m 27s
+
+### Completion Status
+
+**Completed** — agent reached working Guide prompts after resolving setup obstacles independently. All three prompts ran successfully.
+
+### Key Friction Points
+
+1. **Guide install docs spread across pages** — the product landing page shows a single install snippet but no full walkthrough. The agent had to navigate to `/docs/getting-started/engineers/` to find the complete recipe.
+2. **`@forwardimpact/svcpathway` missing from guide deps** — pathway service entered backoff immediately on every install. Config.json references the package; it's not declared as a dependency.
+3. **`fit-process-agents` undocumented** — the documented processing steps (`fit-process-resources`, `fit-process-graphs`) are incomplete. Without `fit-process-agents`, the first prompt fails with "Agent not found: common.Agent.planner". The agent discovered this by exploring CLI help.
+4. **`fit-guide status` lies** — reported "Status: ready, agents — 3" even though agent resource index was empty. No diagnostic signal for missing setup step.
+5. **All fit-process-* commands silent** — exited 0 with no output, making it impossible to distinguish success from no-op.
+6. **Planner blocks in pipe mode** — confirmed #252: planner asks "Would you like me to proceed?" with no path to reply in one-shot stdin mode. Three prompts affected.
+
+### Issues Created
+
+| # | Feedback | Category | Action |
+| --- | --- | --- | --- |
+| #476 | `@forwardimpact/svcpathway` missing from guide deps | bug | new issue |
+| #477 | `fit-process-agents` missing from Getting Started | documentation | new issue |
+| #478 | `fit-guide status` reports ready when agent index empty | bug | new issue |
+| #479 | `fit-rc logs <service>` subcommand absent | product-aligned | new issue |
+| #254 | Silent fit-process-* commands (also applies to fit-process-agents) | out of scope | comment added |
+| #252 | Planner blocks on confirmation in pipe mode | bug | comment added |
+
+### Open Issues After This Run
+
+- **Open issues**: 12 (was 8; +4 from evaluation: #476, #477, #478, #479)
+- **Open PRs**: 2 (unchanged: #460 design-type, #474 fix/430)
+
+### Metrics Recorded (run-28)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-28-eval-guide)
