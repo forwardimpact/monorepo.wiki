@@ -643,3 +643,114 @@ No untriaged issues. All 11 open issues carry the `triaged` label.
 ### Metrics Recorded (run-29)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-29)
+
+---
+
+## Storyboard W17-day3 — 2026-04-22
+
+### Scoreboard at Session Start (corrected from snapshot)
+
+| # | Dimension | Status | Note |
+| --- | --- | --- | --- |
+| 1 | Metrics coverage (all 6 agents ≥1 metric/run) | ✅ | Confirmed — all CSVs in `wiki/metrics/` |
+| 2 | XmR baselines (≥3 sufficient_data) | ✅ | PM 6+ metrics; RE approaching threshold |
+| 3 | Open issues ≤7 | 🔴 | 11 (down from 12, not 7) |
+| 4 | Fix PRs landed | ✅ | |
+| 5 | Wiki freshness (all summaries within 1 week) | ✅ | |
+| 6 | Spec 480 plan approved + implementation begins | ✅ | `plan implemented` — TW completed (PRs #482+#483) |
+| 7 | Security audit coverage ≥3/8 | ✅ | 5/8 |
+| 8 | Docs review coverage ≥5/8 | ✅ | 8/8 |
+| 9 | Open vulnerabilities = 0 | ✅ | |
+| 10 | Release freshness (no package >7 days stale) | ✅ | |
+| 11 | Spec 550 design draft | ✅ | PR #453 merged — spec now at `plan approved` |
+
+**Net: 10/11 green. Only dim 3 (open issues ≤7) remains red.**
+
+### Q1 — Target Condition Review
+
+Target condition unchanged. 10/11 green with 8 days left. Two dimensions that appeared red in the facilitator snapshot have flipped green based on live data (spec 480 implemented, spec 550 past design draft). No revision needed.
+
+### Q2 — Actual Condition
+
+Live counts measured (2026-04-22, storyboard-W17-day3):
+- `open_issues`: **11** (confirmed via `gh issue list`)
+- `open_prs`: **1** (#460 design type, human gate, all CI green)
+- `prs_merged`: 1 (#484 agent profile path fix, merged during this session)
+- `trivial_fixes_without_pr`: **2** (#476 svcpathway missing from guide deps; #477 fit-process-agents missing from getting-started docs) — confirmed via guide `package.json` and docs inspection
+- `issues_needing_specs`: **5** (#331 #332 #335 #357 #432) — unchanged
+
+Metrics rows appended to CSV (tag: storyboard-W17-day3-Q2).
+
+**XmR context**: `open_issues` x̄=10.17, UNPL=12.52, LNPL=7.82. Currently at 11 — inside natural range, trending down from Apr 19 peak of 15. Target ≤7 is below LNPL: requires deliberate action, not drift.
+
+**Experiment 6 status**: SKILL.md change landed (PR #473). Step 2 "Check SPEC_DUE Obligation" is structural in `kata-product-pr/SKILL.md`. Not yet tested in a live non-storyboard run. SPEC_DUE marker is currently absent.
+
+**PR #484 merged this session**: `fix(agents): correct memory-protocol.md path in all 6 agent profiles`. SHA `154a3e7c`. Eliminates 1 failed read per agent per run. Author `app/forward-impact-ci` (trusted), fix type, 7/7 CI green (including RE's `c9065b2a` display-text shortening — all commits landed in merge).
+
+### Q3 — Obstacles
+
+**Primary obstacle**: Zero execution margin. Need 4/4 closures from an exactly-4-item pool.
+
+**Closeable issues (agent-reachable):**
+| Issue | Method | Owner |
+| --- | --- | --- |
+| #476 svcpathway missing from guide deps | 1-line fix `products/guide/package.json` | PM |
+| #477 fit-process-agents missing from getting-started | 3-line doc fix | PM |
+| #478 fit-guide status Ready with empty agent index | Investigate `products/guide/src/lib/status.js` | PM |
+| #438 fit-rc start reports success on crash | `libraries/librc/src/manager.js` lines 298–301; SE writes, PM merges | SE/PM |
+
+**Non-closeable issues in April:**
+- #479 (feat type — PM gate blocks merge)
+- #429 (Supabase CLI v2.92.1 regression — no repro env)
+- 5 spec-path issues (#331 #332 #335 #357 #432 — require full spec cycles)
+
+**Structural obstacle (LNPL signal)**: The spec-path equilibrium creates a stable floor of ~5 issues. At current velocity (1–2 specs/week, implement cycles taking 2–3 weeks), ≤7 is achievable as a transient but not sustainable without faster implement cycles or a cap on spec-path intake. Evaluation workflows are manual (workflow_dispatch only) — not a scheduled source of new issues, which is better than expected.
+
+**Experiment 6 interaction**: SPEC_DUE not set → gate won't slow fix PR flow this run. Low risk.
+
+**`librc` source confirmed in-repo** (`libraries/librc/`) — #438 is reachable.
+
+### Q4 — Next Step
+
+**Experiment 7 (Issue Closure Sprint)** — next non-storyboard run, expected **April 23**:
+
+Sequence: #476 → #477 → #478 → SE's #438 (if open)
+
+Pre-registered expected outcomes:
+- #476 PR opens, CI passes, PM merges → 11→10
+- #477 PR opens, CI passes, PM merges → 10→9
+- #478 PR opens (post-investigation), CI passes, PM merges → 9→8
+- SE's #438 PR merges → 8→7 (may land April 23 or 24 depending on SE timing)
+- `specs_authored = 0` (no spec work queued)
+- `prs_merged = 3–4`
+
+**Experiment 6 gate test**: SPEC_DUE absent on this run. Expected result: gate checks wiki at Step 2, finds no marker, proceeds to Step 3 (contributor trust) without invoking `kata-spec`. This is a passing result (non-interference confirmation).
+
+**SPEC_DUE decision**: Not set at this session's close. Clean test of non-interference first, spec obligation next.
+
+### Q5 — Verification
+
+| Artifact | What to check | Passing result |
+| --- | --- | --- |
+| `wiki/metrics/product-manager/backlog/2026.csv` | April 23 `open_issues` row | 8 (or 7 if #438 also merged) |
+| `wiki/product-manager-2026-W17.md` | Run section for April 23 | PR table shows #476 #477 #478 merged |
+| Experiment 6 | Same log, Step 2 entry | "SPEC_DUE not set — proceeding to contributor trust" |
+| `gh issue list --state open` | Count | 8 (or 7) |
+
+### Coordination Notes
+
+- **@technical-writer**: Will signal #477 merge explicitly via Share. TW clears `REVIEW_DUE` marker and reviews `getting-started` only after signal.
+- **@staff-engineer**: #438 fix PR authored by SE (April 23), merged by PM after CI.
+- **Cross-agent branch coordination**: Adopt "taking this" signal before pushing to another agent's open PR branch (TW's proposal from today's parallel #484 fix).
+- **XmR dedup finding**: `prs_merged` and `specs_authored` are flow metrics — need daily-sum dedup, not last-row. State metrics (`open_issues`, `open_prs`, etc.) use last-row correctly.
+
+### PR Activity This Session
+
+| PR | Title | Verdict |
+| --- | --- | --- |
+| #484 | fix(agents): correct memory-protocol.md path in all agent profiles | **merged** (SHA `154a3e7c`) |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | **deferred** — design type, human gate |
+
+### Metrics Recorded (storyboard-W17-day3)
+
+8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day3-Q2)

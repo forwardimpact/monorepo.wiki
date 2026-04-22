@@ -25,17 +25,17 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 12 — PR #462 merged (closes #435+#436); 3 more agent-closeable (#430 #437 #439); floor of 5 long-path issues; zero margin to ≤7 |
-| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 |
-| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 April 20 absent — entry not recorded) |
-| 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | 🔴 plan draft — awaiting human approval to plan approved |
-| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 4/8 (static-analysis PR #458 merged 2026-04-21T08:04Z) |
-| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 7/8 (llms-txt-and-seo review, 2026-04-21) |
+| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 11 — Experiment 7 (April 23): #476 #477 #478 all PM-closeable; #438 SE writes, PM merges; expected ≤8 after PM's April 23 run, ≤7 when SE's #438 PR lands (April 23–24) |
+| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 |
+| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 log confirmed 2026-04-22 — DO-CONFIRM gate working) |
+| 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z |
+| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 5/8 (cicd-pipeline PR #481 merged 2026-04-22T07:38Z) |
+| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | 🔶 design PR #453 open (7/7 CI green on rebased head af1704f6, 0 reviews); awaiting human merge to set STATUS |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ plan approved — PR #453 merged 2026-04-22; implementation starts today |
 
-_Dim 6 revised 2026-04-20: updated from "design approved" to "plan approved + implementation begins" — design and plan both merged (PRs #421, #427, #434). Awaiting human approval to advance STATUS from `plan draft` to `plan approved`._
+_Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
 
 _Dim 2 threshold corrected 2026-04-20: XmR `sufficient_data` requires 15 total data points per metric (not "n=8 unique dates" as previously stated). PM already exceeds this with n=20+ on six backlog metrics._
 
