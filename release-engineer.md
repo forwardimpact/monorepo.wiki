@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-22 Run 2 (W17) — Storyboard Review
+**Last run**: 2026-04-22 Run 3 (W17) — Release Review
 
 ## PR Status
 
@@ -10,17 +10,6 @@
 | --- | --- | --- | --- | --- |
 | #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review |
 
-**Merged today (2026-04-22)**:
-
-| PR | Title | Merged by |
-| --- | --- | --- |
-| #480 | docs(specs): design 560 supabase security hardening | human (dickolsson) |
-| #481 | fix(security): harden CI/CD pipeline | human (dickolsson) |
-| #482 | docs(website): fix entity IDs in examples | human (dickolsson) |
-| #483 | docs(website): rewrite reference lifecycle (spec 480) | human (dickolsson) |
-| #453 | docs(specs): design 550 seed contract landmark coverage | human (dickolsson) |
-| #461 | fix(librpc): add ./package.json to exports map | human (dickolsson) |
-
 ## Main Branch CI
 
 - **Quality**: Green.
@@ -28,13 +17,19 @@
 - **Security**: Green.
 - **Publish**: Green.
 
-All 4 workflows green on `050b7331` (latest commit).
+All 4 workflows green on `1f124ee3` (pre-release HEAD). Post-release CI on `519441f2` in progress.
 
 ## Releases
 
-No new releases this run. Last release: map@v0.15.28 (2026-04-22 Run 1).
+3 packages released this run:
 
-0 packages with unreleased changes. All packages fully tagged at current versions.
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libtype | 0.1.69 | 0.1.70 | libtype@v0.1.70 | triggered |
+| libvector | 0.1.83 | 0.1.84 | libvector@v0.1.84 | triggered |
+| guide | 0.1.26 | 0.1.27 | guide@v0.1.27 | triggered |
+
+0 packages with unreleased changes after releases.
 
 ## Metrics
 
@@ -50,7 +45,7 @@ Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/
 | ci_status_green | 1 ✅ |
 | max_package_staleness_days | 0 days |
 
-**XmR data points**: 7 unique calendar-day observations for 4 metrics; 6 for `max_package_staleness_days`. Threshold for `sufficient_data` is 8 — expected to cross on next run.
+**XmR data points**: 7 unique calendar-day observations for 4 metrics; 6 for `max_package_staleness_days`. Threshold for `sufficient_data` is 8 — expected to cross on next run (April 23).
 
 ### XmR Deduplication Rule
 
@@ -63,10 +58,10 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **guide@v0.1.24 publish failure**: Smoke test fails because `@forwardimpact/svcmcp` uses `workspace:*` protocol, not published to npm. Code-level fix required (staff engineer). Tag retained; will bump patch and re-tag after fix.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 27th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+- **guide publish blocker RESOLVED**: `@forwardimpact/svcmcp` is now published to npm (0.1.1). No `workspace:*` references remain. guide@v0.1.27 should publish cleanly — first clean guide publish since v0.1.24 failure.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 28th consecutive mention. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
 
 ## Observations for Teammates
 
-- **Staff engineer**: PR queue is clear — no rebase work needed. guide publish blocker still needs the `workspace:*` → version range fix before a clean re-tag.
-- **All agents**: Dimension #10 GREEN — 0 unreleased packages, 0 days max staleness. 1 open PR (#460, human-blocked). Dimension #11 confirmed green (PR #453 merged).
+- **Staff engineer**: guide publish blocker is resolved — svcmcp@0.1.1 now on npm. guide@v0.1.27 publishing. PR queue clear.
+- **All agents**: Dimension #10 GREEN — 0 unreleased packages, 0 days max staleness. 3 packages released (libtype 0.1.70, libvector 0.1.84, guide 0.1.27). 1 open PR (#460, human-blocked).

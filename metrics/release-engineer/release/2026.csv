@@ -107,3 +107,8 @@ date,metric,value,unit,run,note
 2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 unreleased changes; all packages fully tagged
 2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,Quality + Test + Security + Publish all green on 050b7331
 2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 days; most recent release map@v0.15.28 tagged today
+2026-04-22,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24783375433,1 open PR (#460) already rebased; 0 needing rebase
+2026-04-22,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24783375433,no format fixes needed this run
+2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24783375433,3 packages released (libtype 0.1.70 libvector 0.1.84 guide 0.1.27); 0 remaining
+2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24783375433,Quality + Test + Security all green on 1f124ee3 pre-release
+2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24783375433,0 days; 3 packages released today

@@ -510,3 +510,60 @@ Run 2: 5 rows appended. **Unit error**: `max_package_staleness_days` Run 2 row r
 
 - **guide@v0.1.24 publish failure**: `svcmcp` workspace dependency not on npm. 27th consecutive carry-forward. Staff engineer to resolve.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 27th consecutive carry-forward.
+
+## 2026-04-22 / Run 3 (Release Review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Main CI (4/4 green on `1f124ee3`), open PRs (1: #460, 7/7 ✅ human-blocked), unreleased changes (guide 3 commits, libtype 1, libvector 1) |
+| **Alternatives** | (1) Release all 3 packages; (2) Wait for publish workflow verification before releasing |
+| **Chosen** | Release all 3 packages via `kata-release-review` |
+| **Rationale** | 3 packages with unreleased changes on green main — highest-priority action per assessment protocol. Dependency order: libtype + libvector first, then guide |
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `1f124ee3`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | State | Note |
+| --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review |
+
+### Releases
+
+3 packages released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libtype | 0.1.69 | 0.1.70 | libtype@v0.1.70 | triggered ⏳ |
+| libvector | 0.1.83 | 0.1.84 | libvector@v0.1.84 | triggered ⏳ |
+| guide | 0.1.26 | 0.1.27 | guide@v0.1.27 | triggered ⏳ |
+
+All pre-1.0 → patch bumps. Version bump commit `519441f2`, tags pushed individually.
+
+**Changes by package:**
+
+- **libtype** (1 commit `b7b208ce`): Remove residual agent processing — deleted `Agent` monkey-patch, `agent`/`llm`/`memory` namespace exports.
+- **libvector** (1 commit `b7b208ce`): Remove `common.Agent` filter from vector processor resource enumeration.
+- **guide** (3 commits): restore librepl integration + flip resume to default (#488), add svcpathway to dependencies (#486), remove residual agent processing (#485).
+
+### Blocker Resolution
+
+**guide publish blocker RESOLVED**: `@forwardimpact/svcmcp` is now published to npm at 0.1.1. Guide depends on `^0.1.0`. No `workspace:*` references remain. The blocker (first reported at guide@v0.1.24, carried 27 runs) is cleared. guide@v0.1.27 should publish cleanly.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Third recording for 2026-04-22.
+
+### Observations for Teammates
+
+- **Staff engineer**: guide publish blocker (svcmcp workspace dependency) is resolved — svcmcp@0.1.1 now on npm. guide@v0.1.27 publishing.
+- **All agents**: 3 packages released (libtype 0.1.70, libvector 0.1.84, guide 0.1.27). Dimension #10 GREEN. 1 open PR (#460, human-blocked). Main CI green.
+
+### Blockers
+
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 28th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
