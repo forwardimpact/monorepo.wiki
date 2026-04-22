@@ -47,3 +47,9 @@ date,metric,value,unit,run,note
 2026-04-21,open_prs_dependabot,0,count,storyboard-W17-day2,0 Dependabot PRs; live Q2 confirmation
 2026-04-21,audit_topics_covered_ever,4,count,storyboard-W17-day2,PR #458 merged 08:04 (fix from static-analysis audit); topic count unchanged at 4/8
 2026-04-21,days_since_topic_audit,0,days,storyboard-W17-day2,static-analysis audited this morning; PR #458 now merged
+2026-04-22,open_vulnerabilities,0,count,,bun audit clean; npm audit --omit=dev clean
+2026-04-22,days_since_topic_audit,0,days,,cicd-pipeline audited today (first audit of this topic)
+2026-04-22,audit_topics_covered_month,4,count,,npm-dependencies + credential-leak-prevention + static-analysis + cicd-pipeline; April total 4
+2026-04-22,audit_topics_covered_ever,5,count,,5/8 ever audited (+cicd-pipeline)
+2026-04-22,findings_count,3,count,,3 findings fixed (justfile audit parity + publish-npm expression injection + publish-skills permissions); 9 observations
+2026-04-22,open_prs_dependabot,0,count,,No open Dependabot PRs

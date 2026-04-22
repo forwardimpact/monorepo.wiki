@@ -1,15 +1,16 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-21 (W17 day 2 storyboard)
+**Last run**: 2026-04-22 (W17 day 3 audit)
 
 ## Current State
 
 - **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
 - **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 0 — static-analysis audited 2026-04-21 (PR #458 merged)
-- **audit_topics_covered_month (April)**: 3 — npm-dependencies (2026-04-19),
-  credential-leak-prevention (2026-04-20), static-analysis (2026-04-21)
-- **audit_topics_covered_ever**: 4/8
+- **days_since_topic_audit**: 0 — cicd-pipeline audited 2026-04-22 (PR #481)
+- **audit_topics_covered_month (April)**: 4 — npm-dependencies (2026-04-19),
+  credential-leak-prevention (2026-04-20), static-analysis (2026-04-21),
+  cicd-pipeline (2026-04-22)
+- **audit_topics_covered_ever**: 5/8
 
 ## Coverage Map
 
@@ -19,13 +20,14 @@
 | `npm-dependencies` | 2026-04-19 |
 | `credential-leak-prevention` | 2026-04-20 |
 | `static-analysis` | 2026-04-21 |
+| `cicd-pipeline` | 2026-04-22 |
 | `app-security-services` | never |
 | `app-security-libraries` | never |
 | `app-security-products` | never |
-| `cicd-pipeline` | never |
 
-**Next audit topic**: `cicd-pipeline` (April 22) — highest priority due to
-pre-identified finding (justfile sed gap) and spec 590 CI bypass evidence.
+**Next audit topic**: `app-security-services` — first application security
+audit. Three never-audited app-security topics remain (services, libraries,
+products).
 
 ## Compatibility Blockers
 
@@ -35,6 +37,16 @@ pre-identified finding (justfile sed gap) and spec 590 CI bypass evidence.
 - **read-excel-file@8.0.2**: Breaking API change requires code adaptation in
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
+
+## W17 Day 3 Outcomes (2026-04-22)
+
+1. **cicd-pipeline audit** — DONE. 3 findings fixed (PR #481), 9 observations
+   logged. Coverage: 5/8.
+2. **PR #481** — Justfile audit parity (sed workaround), publish-npm expression
+   injection fix (step outputs → env vars), publish-skills least-privilege
+   permissions.
+3. **Branch protection gap** — API returned 403; cannot verify whether required
+   status checks apply to direct pushes. Spec 590 concern remains open.
 
 ## W17 Day 2 Storyboard Outcomes (2026-04-21)
 

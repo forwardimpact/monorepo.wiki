@@ -113,6 +113,69 @@ No critical or high severity issues. Static analysis posture is now strong —
 all 12 active security rules enforce at `"error"` level, warnings are CI-gated,
 and all inline suppressions are properly justified.
 
+## cicd-pipeline Audit (2026-04-22)
+
+**Topic**: cicd-pipeline — first audit of this topic, selected per coverage map
+(never audited). Fifth topic overall (5/8). Pre-identified findings from
+static-analysis audit (justfile sed gap) and spec 590 CI bypass evidence.
+
+### Scope
+
+Audited all 17 GitHub Actions workflow files, 4 composite actions
+(audit, bootstrap, kata-action, post-run), justfile audit recipes, bootstrap
+script, Dependabot configuration, and branch protection settings. Compared
+local and CI audit commands for parity. Checked all `run:` blocks for
+expression injection (`${{ }}` in shell context). Verified permissions
+declarations, SHA pins, concurrency groups, and timeout settings.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `just audit-vulnerabilities` | 0 vulnerabilities (passed, but diverged from CI) |
+| `bun run check` | 0 errors, 0 warnings |
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `just audit-vulnerabilities` (justfile:200-203) missing `workspace:*` → `*` sed workaround that CI audit action has (`.github/actions/audit/action.yml:27-32`). Local audit silently skips workspace protocol entries. Also missing post-audit `git checkout` restore. | medium | Fixed (PR #481) |
+| 2 | `publish-npm.yml` uses `${{ steps.package.outputs.* }}` directly in shell `run:` blocks (lines 59, 64, 66, 69, 71, 76, 80) — canonical expression injection anti-pattern. Values from own package.json limit blast radius but pattern is unsafe. | medium | Fixed (PR #481) |
+| 3 | `publish-skills.yml` missing explicit `permissions:` block — inherits repo-default permissions instead of least-privilege `contents: read`. Cross-repo push uses generated app token; GITHUB_TOKEN only needs read. | low | Fixed (PR #481) |
+
+### Observations (no fix required)
+
+| # | Finding | Severity | Rationale |
+| --- | --- | --- | --- |
+| 1 | Branch protection rules not verifiable via API (403 on `gh api repos/.../branches/main/protection`). Spec 590 CI bypass concern remains open. | medium | Infrastructure audit gap — requires admin API access to verify whether required status checks apply to direct pushes |
+| 2 | All 3 check workflows (quality, test, security) trigger on both `push` and `pull_request` to main | info | Positive — no CI gap between push and PR paths |
+| 3 | Both publish workflows (npm, macOS) gate on composite audit action before publishing | info | Positive — defense-in-depth on the publish path |
+| 4 | All 20 third-party action references use full SHA pins with version comments | info | Positive — compliant with supply chain policy |
+| 5 | All agent workflows use short-lived GitHub App installation tokens (1hr) | info | Positive — no PATs to rotate |
+| 6 | Concurrency groups on all agent/kata workflows with `cancel-in-progress: true` | info | Positive — prevents parallel runs |
+| 7 | 30-minute timeout on all agent workflows, 45-minute on interviews | info | Positive — bounded resource consumption |
+| 8 | Dependabot configured for `github-actions` (weekly) and `bun` (weekly, grouped minor+patch) | info | Positive — automated dependency updates |
+| 9 | `post-run/post.mjs` executes `STATE_command` from env — safe within workflow context | info | Positive — no external input reaches this path |
+
+### Positive Findings
+
+- All workflows declare explicit `permissions` (except publish-skills, now fixed)
+- `check-security.yml` splits vulnerability-scanning and secret-scanning into separate jobs
+- CI audit action restores modified package.json files after sed workaround
+- Agent trace sanitization uses `grep -E '^[a-z][a-z0-9-]*$'` to filter agent names
+- `kata-action` validates mutual exclusivity of task-file/task-text inputs
+- No `${{ github.event.* }}` or `${{ github.head_ref }}` used in any `run:` block
+- Bootstrap script uses `--ff-only` for main and `--abort` on rebase conflict
+
+### Verdict
+
+**3 findings fixed** (PR #481), **9 observations** logged. No critical or high
+severity issues. CI/CD pipeline posture is strong — SHA-pinned actions,
+short-lived tokens, explicit permissions, and audit gates on publish workflows.
+The branch protection gap (observation 1) cannot be verified from code alone and
+should be checked via repository admin settings.
+
 ## Observations for Teammates
 
 - **All contributors**: `just audit` now fails when gitleaks is not installed
