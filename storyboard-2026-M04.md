@@ -88,19 +88,15 @@ _What stands between the current condition and the target condition. Discovered
 through experiments, not predicted upfront._
 
 - **Current obstacle →** Spec throughput: the PM→kata-spec handoff has no
-  structural trigger. Three experiments (3, 4, 5) have confirmed that behavioral
-  commitments and pre-session markers are insufficient — the triage assessment
-  protocol (`gh pr list`, `gh issue list`) is a structural attractor that
-  overrides any pre-assessment redirect because the PM must classify open PRs to
-  discover its own work. Experiment 5 produced the spec (570 for issue #408) and
-  recorded `specs_authored` at run time ✅ — but first-action sequencing failed ❌
-  for the 3rd consecutive time. Root cause is structural: the spec action must be
-  embedded *within* the assessment protocol, not placed before it. Issues #331
-  #332 #335 #357 #432 still hold `needs spec` label (5 remaining). **Proposed
-  Experiment 6 (PM Option 4):** Phase separation — Phase 1 reads `gh pr list` +
-  `gh issue list` + wiki (discovery only, no side effects); Phase 2 checks
-  SPEC_DUE and runs kata-spec *before* any merge actions. Two-sentence addition
-  to `kata-product-pr/SKILL.md` READ-DO checklist. Awaiting facilitator ruling.
+  structural trigger. Three experiments (3, 4, 5) confirmed that behavioral
+  commitments and pre-session markers are insufficient. Root cause confirmed:
+  assessment protocol is a structural attractor; spec action must be embedded
+  *within* Phase 2 (not before Phase 1 discovery). **Experiment 6 STRUCTURAL
+  GATE LANDED** — PR #473 merged 2026-04-22; `kata-product-pr/SKILL.md` now has
+  a two-phase sequence with SPEC_DUE check *between* discovery and merge actions.
+  Live test pending: April 23 PM non-storyboard run (SPEC_DUE absent — testing
+  non-interference mode). Issues #331 #332 #335 #357 #432 still hold `needs spec`
+  label (5 remaining).
 - **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
   (spec 590 — `condensed memory and cross-cutting priority index`) landed on
   main at 07:54 UTC with no PR, no CI, and no PM triage. Origin confirmed: a
