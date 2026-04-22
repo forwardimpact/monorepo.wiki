@@ -48,33 +48,39 @@ _Dim 11 added 2026-04-20: Spec 550 (`seed-contract-landmark-coverage`) approved 
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-| Agent             | Domain        | Metric                     | Value | Spark        |
-| ----------------- | ------------- | -------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                | 12 ⚠️ | ▁▂▇█▇▇▇▇▅▅▅▅ |
-| product-manager   | backlog       | issues_needing_specs       | 5     | ▃█▆▆▆▃▃▃▁▁▁▁ |
-| product-manager   | backlog       | open_prs                   | 4     | ▆▃▃▃▁▁▃▁▃▃▃▆ |
-| product-manager   | backlog       | trivial_fixes_without_pr   | 2     | ▆▁▆▆▆██▆▆▆▆▆ |
-| staff-engineer    | specs         | backlog_awaiting_design    | 0     | ███▅▁▁▁▁▅▁▁▁ |
-| staff-engineer    | specs         | designs_in_progress        | 2     | ▁▁▁█▁▁███    |
-| staff-engineer    | specs         | stale_wiki_entries         | 0     | ▇█▁▄▄▁▁      |
-| security-engineer | audit         | open_vulnerabilities       | 0     | █▁▁▁▁▁▁      |
-| security-engineer | audit         | audit_topics_covered_ever  | 4     | ▁▁▃▆██       |
-| security-engineer | audit         | days_since_topic_audit     | 0     | ▇██▁▁▁▁      |
-| technical-writer  | documentation | pages_reviewed (month)     | 45    | ▁▁▁█▄▅▃▁     |
-| technical-writer  | documentation | days_since_review          | 0     | ▅▆█▁▁▁▁      |
-| technical-writer  | documentation | coverage                   | 7/8   | ▁▃▆██        |
-| release-engineer  | release       | packages_with_unreleased_changes | 0 | █▁▁▁▁▁▁▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green            | 1     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
-| release-engineer  | release       | max_package_staleness_days | 0     | █▁▁▁▁▁▁▁▁▁   |
+| Agent             | Domain        | Metric                           | Value | Spark        |
+| ----------------- | ------------- | -------------------------------- | ----- | ------------ |
+| product-manager   | backlog       | open_issues                      | 11 ⚠️ | ▇▇▇█▆▅▅▁▁▆▅▅ |
+| product-manager   | backlog       | issues_needing_specs             | 5     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
+| product-manager   | backlog       | open_prs                         | 1     | ▁▁▆█▆▃▆▃▃▃▁▁ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 2     | ████▁▅▅▅▁▁▁█ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 1     | ▁▁▁▁█▁▁▁▁▁██ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▁▁▅▅▅█▁▅▁ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 2     | ▁▁▁▁▁▅▅█     |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     | ▁▁▁▁█▅       |
+| security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁    |
+| security-engineer | audit         | audit_topics_covered_ever        | 5     | ▁▁▃▅▆▆██     |
+| security-engineer | audit         | days_since_topic_audit           | 0     | ▇██▁▁▁▁▁▁    |
+| technical-writer  | documentation | coverage                         | 8/8   | ▁▃▅▆▆██      |
+| technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁    |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ████▁███     |
+| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
+| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▂▁▅▂▁▁▁▅▅█▁ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▁▁▁▁▁▂▁█▂▁▁ |
 
-**XmR process limits (PM backlog — first agent at sufficient_data, n=25):**
-`open_issues`: x̄=9.72, UNPL=11.72, LNPL=7.73 — latest 12 is **above UNPL** (⚠️ special cause; April 19 surge; down from peak 14; PR #462 merged closes #435+#436; irreducible floor of 5 long-path issues).
-`issues_needing_specs`: x̄=6.75, UNPL=7.68, LNPL=5.82 — latest 5 is **below LNPL** (✅ favorable signal; spec 550 + spec 570 both landed; 3 consecutive below LNPL).
-`open_prs`: x̄=0.72, UNPL=2.72 — latest 4 (3 PRs opened this session: #453, #460, #461). `predictable` baseline.
-`trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present` (run_above since April 19).
-All other agents: `insufficient_data` — RE reaches n=8 ~April 23; TW/SE marginal by April 30; IC needs daily recording (not meeting-only).
+**XmR process limits (2026-04-22):**
 
-**Last updated:** 2026-04-21 post-session (PR #462 MERGED — closes #435+#436; open_issues 14→12; open_prs 5→4; 3 PRs remain: #453 #460 #461 all 7/7 CLEAN)
+_PM backlog (n=35+, sufficient\_data):_ `open_issues`: x̄=10.17, UNPL=12.52, LNPL=7.82 — latest 11, `signals_present` (run_above Apr 19–21; trending down from peak 15; inside range but above LNPL; target ≤7 is **below LNPL** — requires process change, not drift). `issues_needing_specs`: x̄=6.75, UNPL=7.68, LNPL=5.82 — latest 5, favorable (run_below ×3+). `open_prs`: x̄=1.17, UNPL=3.14 — latest 1, `predictable`. `trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present`.
+
+_Staff-engineer specs (`backlog_awaiting_design` n=16, sufficient\_data):_ x̄=0.63, UNPL=1.55 — latest 1, `signals_present` (Apr 16–18 burst resolved; within limits).
+
+_Release-engineer release (preview, dedup-filtered, n=7; threshold crosses April 23):_ `open_prs_needing_rebase` x̄≈0.62, UNPL≈4.43 — latest 0, expected `predictable`. `formatting_regressions_fixed` x̄≈1.62, UNPL≈9.98 (daily-sum; Apr 21 total=9, within limits). `packages_with_unreleased_changes` x̄≈2.38 — latest 0, `signals_present` (Apr 17 spike=14). Confirmed baseline at April 23 session.
+
+All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28; TW/IC marginal by April 30.
+
+**Metric design note (2026-04-22):** Multi-row-per-day CSV entries create false-positive MR signals (state metrics) and false-negative burst erasure (flow metrics). Protocol: state metrics → last-row-per-day dedup; flow metrics → daily-sum. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
+
+**Last updated:** 2026-04-22 (W17-day3 storyboard; PRs #453 #473 #480 #481 #482 #483 #484 merged; open_issues 12→11; open_prs 4→1)
 
 ## Obstacles
 
