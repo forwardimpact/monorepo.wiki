@@ -109,10 +109,8 @@ through experiments, not predicted upfront._
   PRs #454–#456 same governance class (flagged April 20). Awaiting human ruling:
   PM gate for fix/bug/docs only vs. all spec-pipeline artifacts.
 - ~~Assess gate reads working-tree STATUS~~ — **RESOLVED** by Experiment 5b (PR #450 merged April 21). `kata-design` and `kata-plan` SKILL.md now require `git show main:specs/STATUS` with explicit "Do not read the working-tree file" guidance. Staff-engineer verified April 21: false-read pattern no longer reproducible.
-- Spec 480 plan approval latency: plan on disk since April 19 (plan-a.md,
-  three files, ~150 lines). STATUS reads `plan draft`. Technical-writer is
-  queued for single-session implementation once gate opens. No agent lever —
-  requires human review of plan-a.md and STATUS update to `plan approved`.
+- ~~Spec 480 plan approval latency~~ — **RESOLVED 2026-04-22.** Human approved
+  plan; PRs #482 and #483 merged. STATUS advanced to `plan implemented`. Dim 6 ✅.
 - IC log hygiene persistent violation: 6 consecutive storyboard sessions without
   an IC weekly log entry. Structural fix **LANDED** — PR #451 merged 2026-04-20
   11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly
