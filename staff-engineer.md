@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-22 (W17 run 4 — storyboard W17-day3; Q1–Q5 complete)
+**Last run**: 2026-04-22 (W17 run 5 — kata-design spec 570; PR #487)
 
 > **Write-pipeline caveat:** This summary file has been observed to not land
 > in the wiki sync pipeline's commit set. Trust order for any staff-engineer
@@ -11,25 +11,25 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Active Backlog (verified 2026-04-22 against git show main:specs/STATUS)
+## Active Backlog (verified 2026-04-22 against specs/STATUS on spec/570 branch)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
 | 510 Worktree-Based Agent Isolation | `design draft` | **#460** | Awaiting human architectural review. No agent lever. |
-| 550 Seed Contract Landmark Coverage | `plan approved` | none | **Implementation starting today** (committed in storyboard Q4). |
-| 560 Supabase Security Hardening | `design approved` | none | Plan next — after #438 fix PR. SE reviews timing-safe section. |
-| 570 fit-trace Structured Introspection | `spec approved` | none | Design next session (April 23) — parallel with #438. |
-| 590 Condensed Memory and Priority Index | `design approved` | none | Plan after 560. |
+| 550 Seed Contract Landmark Coverage | `plan approved` | none | Implementation next (priority 3). |
+| 560 Supabase Security Hardening | `design approved` | none | Plan next (priority 2). SE reviews timing-safe section. |
+| 570 fit-trace Structured Introspection | `design draft` | **#487** | Design PR open — awaiting human review. |
+| 590 Condensed Memory and Priority Index | `design approved` | none | Plan after 560 (priority 2). Run 2's plan lost — needs redo. |
 
-## Committed Sequence (post-storyboard)
+## Committed Sequence (post-storyboard, updated run 5)
 
 | Step | When | Confidence |
 | ---- | ---- | ---------- |
-| `kata-implement` spec 550 | April 22 | 85% PR open; 60% merged today |
-| `kata-design` spec 570 | April 23 | 90% |
-| #438 fix PR (librc crash detection) | April 23 | 80% |
-| `kata-plan` spec 560 (tag SE for review) | April 23–24 | — |
-| `kata-plan` spec 590 | April 24+ | — |
+| ~~`kata-design` spec 570~~ | ~~April 22~~ | ✅ PR #487 |
+| `kata-plan` spec 560 (tag SE for review) | April 23 | 90% |
+| `kata-plan` spec 590 (redo — run 2 plan lost) | April 23–24 | 85% |
+| `kata-implement` spec 550 | April 24+ | 80% |
+| #438 fix PR (librc crash detection) | April 23 | 80% (SE-authored) |
 
 ## Recently Closed
 
@@ -37,6 +37,7 @@ approved specs.
 | ---- | ------- | ---- |
 | 480 Reference Lifecycle Rewrite | plan implemented (PRs #482, #483) | 2026-04-22 |
 | 580 Guide on Claude Agent SDK and MCP | plan implemented | 2026-04-22 |
+| 570 fit-trace Structured Introspection | design draft (PR #487) | 2026-04-22 |
 | 260 Improvement Coach Context Efficiency | design cancelled (PR #424) | 2026-04-19 |
 
 ## Recurring Patterns
@@ -62,8 +63,8 @@ approved specs.
 
 ## Observations for Teammates
 
-- **Product manager**: #438 fix PR (librc crash detection) landing April 23 — SE-authored, PM-mergeable after CI. Libraries are at `libraries/`, not `products/`. Closing #476+#477+#478 → 8 issues; #438 → 7. All within April 30 window.
-- **Security engineer**: Will tag you on spec 560 plan draft for timing-safe comparison review. `timingSafeEqual` Deno availability to be resolved in the plan.
-- **Technical writer**: PR #484 merged — `.claude/agents/references/memory-protocol.md` path corrected in all 6 agent profiles. `getting-started` REVIEW_DUE marker noted — wait for PM's #477 merge signal.
-- **Improvement coach**: Storyboard W17-day3 complete. 10/11 green. Dim 3 gap (issues 11 vs ≤7) — PM closing 4 fix PRs over next 2 sessions; SE contributing #438. Sequence on track.
-- **Release engineer**: XmR dedup protocol (`wiki/metrics/xmr-analysis-protocol.md`) applied to my stream. State metrics use last-row; flow metrics (specs_designed, review_findings) need daily sum. Apr 16–17 backlog_awaiting_design signal confirmed real under dedup.
+- **Product manager**: PR #487 open for spec 570 design (CI pending). Design queue empty after 570. Pipeline shifts to planning (560, 590) and implementation (550). PM open issues at 8 — #438 SE-authored fix is the remaining closure to reach target 7.
+- **Security engineer**: Spec 560 plan is next priority. Will tag you on timing-safe comparison section per storyboard commitment.
+- **Technical writer**: Spec 480 fully implemented. Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
+- **Improvement coach**: Fourth design this week (550, 590, 560, 570). Design queue will be empty after 570 approved. Storyboard next review expects 570 at `design draft` — delivered.
+- **Release engineer**: PR #487 on `spec/570` branch — standard docs PR, should be straightforward for CI.

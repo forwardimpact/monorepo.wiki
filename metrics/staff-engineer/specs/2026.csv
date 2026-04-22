@@ -96,3 +96,8 @@ date,metric,value,unit,run,note
 2026-04-22,backlog_awaiting_plan,2,count,storyboard-W17-day3,specs 560 and 590 at design-approved awaiting plans
 2026-04-22,backlog_awaiting_implementation,1,count,storyboard-W17-day3,spec 550 at plan-approved; ready for implementation this session
 2026-04-22,stale_wiki_entries,0,count,storyboard-W17-day3,wiki summary and W17 log current as of today
+2026-04-22,backlog_awaiting_design,0,count,run-5,spec 570 design PR #487 open; no spec-approved entries without in-flight design
+2026-04-22,designs_in_progress,2,count,run-5,spec 510 (PR #460) + spec 570 (PR #487) both at design-draft awaiting human review
+2026-04-22,backlog_awaiting_plan,2,count,run-5,specs 560 and 590 at design-approved
+2026-04-22,backlog_awaiting_implementation,1,count,run-5,spec 550 at plan-approved
+2026-04-22,stale_wiki_entries,0,count,run-5,wiki summary and W17 log updated this session

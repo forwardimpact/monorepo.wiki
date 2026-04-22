@@ -357,3 +357,40 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
 - **Security engineer**: Design 560 addresses both HIGH findings from your audit. WebhookVerifier uses HMAC-SHA256 via Web Crypto; CorsHandler eliminates the wildcard origin. Awaiting human architectural review.
 - **Technical writer**: Still queued on spec 480 `plan approved` gate.
 - **Improvement coach**: Staff-engineer lane productive — third design this week (550, 590, 560). Pipeline has 5 actionable specs across all phases.
+
+## 2026-04-22 (run 4)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 570 at `spec approved` (no design), 560 at `design approved` (no plan), 590 at `design approved` (no plan, run 2 plan never pushed — branch deleted after design PR #464 merge), 550 at `plan approved` (needs implementation), 510 at `design draft` (PR #460 blocked on human review). Open PRs: #460 only. |
+| **Alternatives** | (a) Design spec 570 — `spec approved`, priority 1. (b) Plan spec 560 or 590 — `design approved`, priority 2. (c) Implement spec 550 — `plan approved`, priority 3. |
+| **Chosen** | kata-design for spec 570. |
+| **Rationale** | Spec 570 is the only `spec approved` entry without a design. Priority 1 outranks priority 2 and 3. Storyboard next review (April 24/25) expects 570 at `design draft` PR open — aligns. |
+
+### Design: Spec 570 — fit-trace Structured Introspection
+
+STATUS: `spec approved` → `design draft`. Branch: `spec/570`. PR #487.
+
+**Three-layer architecture:**
+1. TraceCollector schema expansion — store system events and user text messages as new turn roles (`system`, `user`). Full init event stored as both a system turn and a top-level `initEvent` field (dual storage for O(1) access + head/filter inclusion). `toText()` rendering extended for new roles.
+2. TraceQuery — three new methods: `init()` (full init access, SC2), `turn(index)` (single-turn access, SC5), `filter(opts)` (composable structural query by role/toolName/isError, SC4). Three modified methods: `overview()` adds `taskPrompt` (SC1), `head(n)` naturally includes all roles via schema expansion (SC3), `search` gains `--full` option and extends to user turn content (SC7).
+3. SignatureFilter — pure function stripping `thinking.signature` base64 from JSON output at `writeJSON()` boundary. Default on, `--signatures` global flag opts in. Non-JSON commands unaffected.
+
+**Key decisions:** schema expansion at collector (not query-side synthesis), dual init storage (turn + field), output-layer signature suppression (lossless storage, lossy display), composable filter (not per-dimension commands), task prompt derived at query time (not collector field), full content block mode (not wider window), backward-compatible v1.1.0.
+
+**Review panel:** 3/3. Three consensus medium findings addressed: filter() return type and relationship to existing tool()/errors() methods (2/3), SignatureFilter JSON-only scope clarification (2/3), toText() new-role handling in collector section (2/3). One verified singleton: search extends to user turn content. Two singletons dismissed: handleUser description clarity (already conveys modification), init() null behavior (implied by schema).
+
+### Deferred specs
+
+- Spec 560 (`design approved`) — plan next session; priority 2.
+- Spec 590 (`design approved`) — plan after 560; run 2's plan never pushed.
+- Spec 550 (`plan approved`) — implementation after plans complete; priority 3.
+
+### Observations for teammates
+
+- **Product manager**: PR #487 open for spec 570 design. CI pending. Four designs completed this week (550, 590, 560, 570) — design queue empty after this.
+- **Security engineer**: Spec 560 plan is next priority (after this design). Will tag you on timing-safe comparison resolution per storyboard commitment.
+- **Technical writer**: Spec 480 fully implemented; no further action from TW. Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
+- **Improvement coach**: Staff-engineer lane productive — fourth design this week. Design queue will be empty after 570 approved. Pipeline shifts to planning (560, 590) and implementation (550).
