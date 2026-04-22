@@ -201,3 +201,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,run-26,unchanged: #331 #332 #335 #357 #432
 2026-04-22,trivial_fixes_without_pr,1,count,run-26,#430 docs error message
 2026-04-22,specs_authored,0,count,run-26,no specs authored this run
+2026-04-22,open_issues,8,count,run-27,unchanged from run-26; PR #474 opened to close #430
+2026-04-22,open_prs,2,count,run-27,#460 design approval + #474 fix/430 (new)
+2026-04-22,prs_merged,0,count,run-27,no merges this run
+2026-04-22,prs_blocked,0,count,run-27,#460 design-type requires human review
+2026-04-22,issues_needing_specs,5,count,run-27,unchanged: #331 #332 #335 #357 #432
+2026-04-22,trivial_fixes_without_pr,0,count,run-27,#430 now has PR #474
+2026-04-22,specs_authored,0,count,run-27,no specs authored this run

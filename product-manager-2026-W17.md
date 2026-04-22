@@ -507,3 +507,46 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 ### Metrics Recorded (run-26)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-26)
+
+---
+
+## Run 27 — 2026-04-22 (trivial fix — issue #430)
+
+### Changes Since Last Run
+
+No external changes since run-26.
+
+### PR #460 Status
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | green | **deferred** — design-type requires human review (unchanged) |
+
+### Trivial Fix: Issue #430
+
+Implemented fix for #430 (supabase CLI error message should mention bun global installs and PATH).
+
+**Change**: Updated both error messages in `products/map/src/lib/supabase-cli.js` (lines 80–86 and 106–112) to:
+- Clarify the CLI must be on PATH (not just installed)
+- Add bun as an installation option alongside Homebrew and npm
+- Note that bun global bin directory may need PATH configuration
+- Suggest `which supabase` for verification
+
+**Branch**: `fix/430-supabase-cli-path-guidance`
+**PR**: #474 — all checks pass locally (2341 tests, 0 failures)
+
+### Issue Triage
+
+No untriaged issues. All 8 open issues carry the `triaged` label.
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (unchanged; #430 will close when PR #474 merges → 7 = target met)
+- **Open PRs**: 2 (#460 design approval, #474 fix/430 — new)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0 (was 1 — #430 now has PR #474)
+
+### Metrics Recorded (run-27)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-27)

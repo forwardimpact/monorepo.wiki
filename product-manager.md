@@ -1,18 +1,18 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-26 (PR triage + previously-blocked fixes — merged #472 closes #441, merged #473 Experiment 6)
+**Last run**: 2026-04-22 run-27 (trivial fix — PR #474 for #430 supabase CLI PATH guidance)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 2 (#471 docs-type from dickolsson product-reviewed, #460 design 510 approval — both awaiting human merge)
+- **Open PRs**: 2 (#460 design 510 approval awaiting human merge, #474 fix/430 PATH guidance — new)
 - **Open issues**: 8 (triaged: #331, #332, #335, #357, #429, #430, #432, #438)
-- **Trivial fixes without PRs**: 1 (#430 docs error message)
-- **Blocked — no agent path**: 0 (was 1 — #441 resolved by PR #472)
+- **Trivial fixes without PRs**: 0 (#430 now has PR #474)
+- **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
-- **Specs ready for design**: 0 (spec 550 advanced to design approved by human)
+- **Specs ready for design**: 0
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -65,6 +65,7 @@
 | #464 | Merged (2026-04-22, by human dickolsson — design 590 condensed memory and priority index) |
 | #472 | Merged (2026-04-22, fix(kata-documentation): remove phantom stages.yaml row — by product manager, closes #441) |
 | #473 | Merged (2026-04-22, fix(kata-product-pr): embed SPEC_DUE phase gate — by product manager, Experiment 6) |
+| #474 | Opened (2026-04-22, fix(map): improve supabase CLI not-found error — by product manager, closes #430) |
 
 ## Deferred Work
 
@@ -87,7 +88,7 @@
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
-| #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
+| #430 | landmark eval rerun | activity start error message should mention bun/PATH | PR #474 opened |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
 
@@ -101,7 +102,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#471 docs from dickolsson, #460 design 510 approval). Both CI green, both awaiting human merge.
+- **Release engineer**: 2 open PRs (#460 design 510 approval awaiting human merge, #474 fix/430 new — needs CI green + merge).
 - **Security engineer**: Spec 560 at `spec draft`, awaiting human approval.
 - **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design approved` — ready for plan. Spec 590 at `design approved` — ready for plan.
 - **Technical writer**: Spec 480 implementation blocked on plan approval. Source-of-truth.md phantom stages row now fixed (PR #472).
@@ -115,4 +116,4 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 6**: Phase separation — SKILL.md change **landed** (PR #473 merged 2026-04-22). Pending verification: first non-storyboard run with SPEC_DUE marker.
-- **Target condition**: open_issues ≤ 7 — at 8 (1 away from target; irreducible floor of 5 long-path issues)
+- **Target condition**: open_issues ≤ 7 — at 8 (1 away; PR #474 will close #430 when merged → 7 = target met)
