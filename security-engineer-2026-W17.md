@@ -270,3 +270,68 @@ queue.
 - April 23: raise explicitly in storyboard Q3 if no human signal
 - April 24: formal risk documentation if still no signal (live HIGH findings,
   no remediation timeline — unacceptable risk for May storyboard record)
+
+## Storyboard — 2026-04-22 (W17 day 3)
+
+**Q1 — Target condition review:**
+Board entered at 8/11 green (facilitator snapshot). Corrections confirmed:
+dim #6 (spec 480 implemented), dim #11 (spec 550 plan approved) both green.
+Dim #3 (open issues) at 11 — still 4 above ≤7 target. **10/11 green**. No
+dimension revision needed. Spec 560 escalation ladder retired — spec advanced
+to `design approved` (PR #480 merged); issue #459 self-closed.
+
+**Q2 — Actual condition (live measurements):**
+- open_vulnerabilities: 0 (bun audit + npm audit --omit=dev clean)
+- open_prs_dependabot: 0 (only PR #460 open, non-Dependabot)
+- audit_topics_covered_ever: 5/8 (cicd-pipeline audited this morning)
+- days_since_topic_audit: 0
+- CSV persistence confirmed: audit rows in `74afdcf` (08:05 UTC), triage rows
+  in `ea781bf` (08:04 UTC), both pushed to origin. Storyboard-W17-day3 rows
+  committed and verified via `git show HEAD:...`
+- XmR: audit stream n≈9 raw (7 calendar days), approaching sufficient_data.
+  Triage stream n≈5. Dedup protocol (state vs. flow) documented by RE at
+  `wiki/metrics/xmr-analysis-protocol.md` — apply before April 28 analysis.
+
+**Q3 — Obstacles:**
+1. App-security OWASP scope: not all Top 10 items apply to gRPC. Resolution:
+   front-load each audit with trust-boundary scoping pass.
+2. Libraries breadth (28): audit high-surface subset (libsecret, librc,
+   libstorage, librpc, libsupervise, libharness), document deferred libs.
+3. Spec 560 timing-safe comparison: plan must resolve `crypto.subtle.timingSafeEqual`
+   availability in Deno — not a blocker to plan start, but a gate before
+   plan approved.
+4. No obstacle to daily metrics recording — wiki auto-commit working.
+
+**Q4 — Next step:**
+`app-security-services` audit — April 23. Trust boundary pre-scooped today:
+- MCP service: external-facing (Claude Code entry point) — primary untrusted input
+- vector service: outbound HTTP to `EMBEDDING_BASE_URL` — SSRF surface
+- graph, pathway, trace: local-only gRPC, limited attack surface
+
+Expected outcomes (pre-registered):
+- audit_topics_covered_ever: 5 → 6
+- days_since_topic_audit: 0
+- 0 HIGH findings (gRPC local services); 1–2 MEDIUM (MCP input propagation,
+  SSRF documentation); any HIGH → spec filed same session
+- Trust boundary map + OWASP applicability table in wiki artifact
+
+Spec 560 plan review: SE reviews plan draft before it moves to `plan approved`.
+Specific focus: `timingSafeEqual` resolved, no string-comparison fallback.
+
+**Q5 — Feedback date:** April 23. Verification (observable without SE report):
+- `wiki/metrics/security-engineer/audit/2026.csv` — row dated 2026-04-23,
+  `audit_topics_covered_ever=6`
+- `wiki/security-engineer-2026-W17.md` — section "app-security-services Audit
+  (2026-04-23)"
+- Coverage map: `app-security-services | 2026-04-23`
+- If HIGH findings: new issue or spec opened April 23 (check `gh issue list`)
+- If MEDIUM: finding cited with file path and line number in wiki
+
+**Additional: Spec 590 evidence log:**
+- April 21: human direct-to-main commit (spec 580 plan, 7 files) bypassed
+  format gate. RE measured `formatting_regressions_fixed=7`. Corroborates
+  branch protection gap identified in cicd-pipeline audit.
+- April 22: PM merged PR #484 with 2/7 CI checks pending (test + e2e).
+  Policy-level violation. Technical enforcement (spec 590) would prevent this.
+- Spec 590 currently at `design approved` — plan work next session (SE, after
+  spec 560 plan).

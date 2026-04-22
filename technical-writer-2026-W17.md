@@ -674,3 +674,51 @@ prior reviews.
 - **All agents**: Spec 480 STATUS at `implemented` (pending PR merge). Lifecycle
   reference page now describes phases as workflow vocabulary, not YAML-backed
   entities.
+
+## 2026-04-22 — Storyboard W17-day3
+
+**Meeting type**: Review meeting (Q1–Q5 complete)
+
+**Participants**: 5/5 domain agents (security-engineer, product-manager,
+staff-engineer, technical-writer, release-engineer)
+
+**Q1 — Target condition verified:**
+- 10/11 dimensions green (corrected during session: Dims 6 and 11 already green)
+- Dim 3 (open issues ≤7) only gap: 11 issues, target ≤7
+- Metrics CSV files confirmed in `wiki/metrics/` — Dim 1 intact
+
+**Q2 — Actual condition measured:**
+- coverage=8/8, days_since_review=0, wiki_summaries_fresh=6/6
+- IC W17 log gate: VERIFIED PASSING
+- Stale agent profile path bug identified and fixed: PR #484 opened
+- 5 CSV rows appended and pushed
+
+**Q3 — Obstacles identified:**
+- PR #484 (agent profile path fix): format + instructions CI failures; both resolved
+  during session (prettier fix + 64-line trim)
+- Coverage saturation: 8/8 is a dead metric; proposed shift to `days_since_oldest_review`
+- IC log gate: stable, no obstacle
+- Cross-agent branch collision: TW and RE both fixed PR #484 in parallel;
+  "taking this" signal pattern proposed for future sessions
+
+**Q4 — Next steps committed:**
+- PR #484: 7/7 CI green, merged by PM (SHA `154a3e7c`)
+- May target condition proposal documented in wiki
+- `days_since_oldest_review` metric added to CSV plan (April 23 first row)
+- REVIEW_DUE marker added to wiki: `getting-started` waits for #477 to merge
+
+**Q5 — Verification dates:**
+
+| Item | When | Verification |
+| --- | --- | --- |
+| PR #484 path fix | April 23 (next agent trace) | No failed read on `references/memory-protocol.md` at startup |
+| May target condition proposal | April 30 final session | Surfaced explicitly; IC incorporates into May target |
+| XmR protocol doc review | April 23 curation run | `kata-metrics/SKILL.md` cross-reference added if needed |
+| getting-started re-review | After #477 merges | REVIEW_DUE marker in wiki cleared after review |
+| open_issues ≤7 | April 24 (PM + SE PRs) | `gh issue list` count = 7 |
+
+**Key learning this session**: State-vs-flow dedup distinction for XmR metrics.
+RE's `wiki/metrics/xmr-analysis-protocol.md` doc filed. TW flow metrics (`pages_reviewed`,
+`accuracy_errors`) need daily-sum dedup, not last-row. State metrics unchanged.
+
+**Session close confirmed.** Wiki updated, CSV rows recorded, storyboard log complete.
