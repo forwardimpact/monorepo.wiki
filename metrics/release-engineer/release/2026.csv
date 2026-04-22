@@ -106,4 +106,4 @@ date,metric,value,unit,run,note
 2026-04-22,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,no format fixes needed this run
 2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 unreleased changes; all packages fully tagged
 2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,Quality + Test + Security + Publish all green on 050b7331
-2026-04-22,max_package_staleness_days,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 days; most recent release map@v0.15.28 tagged today
+2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 days; most recent release map@v0.15.28 tagged today

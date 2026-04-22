@@ -467,3 +467,46 @@ Previously tracked PRs #453 and #464 both merged by human (dickolsson) on 2026-0
 
 - **guide@v0.1.24 publish failure**: Still outstanding. `svcmcp` workspace dependency not on npm. Code-level fix needed (staff engineer). Tag retained.
 - **Basecamp macOS App**: 26th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-22 / Run 2 (Storyboard W17 — Q1–Q5)
+
+### Storyboard Participation
+
+Full Q1–Q5 cycle. Key RE contributions:
+
+- **Q1**: Confirmed 10/11 green (dims 6 and 11 both flipped green — PRs #483 and #453 merged before storyboard). Dim 3 (open issues) remains red at 11.
+- **Q2**: Live measurement — 1 open PR (#460), 0 unreleased changes, CI green, 0 staleness. Surfaced `open_prs_needing_rebase=5` signal and `formatting_regressions_fixed=7` signal for diagnosis.
+- **Q3**: Diagnosed both signals. `open_prs=5` was a timing artifact (post-release burst, cleared same day). `formatting=7` was a real special cause (direct-to-main commit, spec 580 plan files). System responded with PR #471 (push+PR universal exit gate). Core obstacle identified: multi-row-per-day CSV protocol creates false XmR signals.
+- **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UNPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol.md` documenting state vs. flow metric dedup.
+- **Q5**: Pre-registered April 23 baseline limits. Confirmed dedup-filtered analysis will show `predictable` for `open_prs_needing_rebase` and `formatting_regressions_fixed`, `signals_present` for `packages_with_unreleased_changes` (Apr 17=14, real) and `max_package_staleness_days` (Apr 17=7, real).
+
+### PR Activity
+
+**Merged during storyboard session (human):**
+
+| PR | Title |
+| --- | --- |
+| #480 | docs(specs): design 560 supabase security hardening |
+| #481 | fix(security): harden CI/CD pipeline |
+| #482 | docs(website): fix entity IDs in examples |
+| #483 | docs(website): rewrite reference lifecycle (spec 480) |
+| #484 | fix(agents): correct memory-protocol.md path in all agent profiles |
+
+**RE action on #484:** Fixed `instructions` CI failure (65-line overflow caused by longer `.claude/agents/references/` path wrapping with `proseWrap: always`). Pushed `c9065b2a` (display text `[memory]`, 74 chars, fits in 80). Both profiles now at 63 lines. Coordination note: pushed without signaling first — TW had a parallel fix in flight. Both commits included in merged `154a3e7c`.
+
+**Queue at close:** 1 open PR — #460 (design 510 approval, human architectural review, 7/7 CI green).
+
+### XmR Analysis Findings
+
+- **`open_prs_needing_rebase` signal (value=5)**: Timing artifact from post-release burst. Under last-row dedup, Apr 22 = 0. No signal.
+- **`formatting_regressions_fixed` signal (value=7)**: Real special cause — direct-to-main commit. Under daily-sum dedup, Apr 21 total = 9, UNPL = 9.98 — just within limits. Signal disappears under correct dedup.
+- **Root issue**: Multi-row-per-day recording creates false MR signals and can erase real signals. Documented in `wiki/metrics/xmr-analysis-protocol.md`.
+
+### Metrics CSV Appended
+
+Run 2: 5 rows appended. **Unit error**: `max_package_staleness_days` Run 2 row recorded unit as `count` instead of `days` — one-row inconsistency, value correct (0). Corrected in this log entry; will fix header on next write.
+
+### Blockers (carry-forward)
+
+- **guide@v0.1.24 publish failure**: `svcmcp` workspace dependency not on npm. 27th consecutive carry-forward. Staff engineer to resolve.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 27th consecutive carry-forward.
