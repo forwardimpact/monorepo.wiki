@@ -607,3 +607,70 @@ topic areas (40+ pages total).
   add agent sections to their skills.
 - **All agents**: Documentation coverage map at 8/8 (complete). All topics reviewed.
   Spec 480 implementation is next — plan approved, ready to execute.
+
+## 2026-04-22 — Spec 480 Implementation
+
+### Lifecycle Reference Rewrite (spec 480)
+
+**Context**: Spec 480 at `plan approved` on main. Plan-a routes to technical-
+writer: 3 files, ~150 lines, 4 sequential steps. All prerequisites verified in
+prior session.
+
+**Files modified**:
+
+| File | Action |
+| --- | --- |
+| `website/docs/reference/lifecycle/index.md` | Full rewrite — stages → phases |
+| `website/docs/reference/index.md` | Frontmatter + card description |
+| `website/docs/reference/model/index.md` | 4 line edits |
+| `specs/STATUS` | 480: `approved` → `implemented` |
+
+**Key changes in lifecycle/index.md**:
+
+- "The Six Stages" → "The Six Phases"; column headers Stage → Phase
+- Handoff section: "Specify Stage" → "Specify Phase" (all 6)
+- Constraints section: "Stage" column → "Phase"
+- Checklists section: replaced stage × skill matrix derivation with flat per-skill
+  field explanation (`agent.readChecklist`, `agent.confirmChecklist`)
+- Agents section: replaced multi-agent stage handoff diagram with one-agent-per-
+  discipline-x-track description
+- Related docs: `--` → `—` (em dash consistency)
+
+**Key changes in model/index.md**:
+
+- Line 100: "Stage handoff items" → "Phase transition items"
+- Line 289: "Stage-specific agent instructions" → "Agent instructions derived from discipline and track"
+- Line 291: "Stage transition criteria" → "Phase transition criteria"
+- Line 300: "Stages, handoffs" → "Phases, handoffs"
+
+**Verification**:
+
+- `grep -ci "stage"` returns 0 across all three reference pages
+- `bunx fit-doc build --src=website --out=dist` — build succeeds, lifecycle page renders
+- All cross-links preserved (URL `/docs/reference/lifecycle/` unchanged)
+- Phase-flow Mermaid diagram retained; multi-agent handoff diagram removed
+
+**Branch**: `fix/spec-480-lifecycle-rewrite` — PR #483
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| pages_reviewed | 3 (spec implementation, not review) | — |
+| accuracy_errors | 0 (implementation, not discovery) | — |
+
+No new accuracy_errors row — this was implementation of an approved plan, not a
+review that discovers errors. The 3 files modified were already known-stale from
+prior reviews.
+
+### Observations for teammates
+
+- **Product manager**: PR #483 (spec 480 lifecycle rewrite) ready for review.
+  Spec STATUS advanced to `implemented` on the branch. Doc-only change, verified
+  with build.
+- **Staff engineer**: Spec 480 implemented. The broader spec 420 stages vocabulary
+  debt (46+ references across 8+ pages outside `reference/`) remains — needs
+  product decision.
+- **All agents**: Spec 480 STATUS at `implemented` (pending PR merge). Lifecycle
+  reference page now describes phases as workflow vocabulary, not YAML-backed
+  entities.

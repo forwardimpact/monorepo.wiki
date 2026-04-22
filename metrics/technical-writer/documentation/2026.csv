@@ -44,3 +44,4 @@ date,metric,value,unit,run,note
 2026-04-22,days_since_review,0,days,cross-page-consistency,reviewed today
 2026-04-22,coverage,8,count,cross-page-consistency,8/8 topics — coverage map complete
 2026-04-22,wiki_summaries_fresh,6,count,curation-2026-04-22,6/6 summaries within 7d — IC corrected to 04-21; all others current
+2026-04-22,spec_implemented,1,count,spec-480,spec 480 lifecycle rewrite — 3 files modified (lifecycle + reference index + core model); PR #483
