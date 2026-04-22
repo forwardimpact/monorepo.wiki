@@ -45,3 +45,8 @@ date,metric,value,unit,run,note
 2026-04-22,coverage,8,count,cross-page-consistency,8/8 topics — coverage map complete
 2026-04-22,wiki_summaries_fresh,6,count,curation-2026-04-22,6/6 summaries within 7d — IC corrected to 04-21; all others current
 2026-04-22,spec_implemented,1,count,spec-480,spec 480 lifecycle rewrite — 3 files modified (lifecycle + reference index + core model); PR #483
+2026-04-22,pages_reviewed,0,count,storyboard-W17-day3,storyboard session — cross-page-consistency already run this day; no new review
+2026-04-22,accuracy_errors,0,count,storyboard-W17-day3,no new review this session
+2026-04-22,days_since_review,0,days,storyboard-W17-day3,last review: cross-page-consistency (2026-04-22, earlier today)
+2026-04-22,coverage,8,count,storyboard-W17-day3,8/8 — all topics reviewed; coverage map complete
+2026-04-22,wiki_summaries_fresh,6,count,storyboard-W17-day3,6/6 agents fresh within 7d; IC W17 log confirmed present
