@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-22 storyboard W17-day3 (Q4).
+**Last run**: 2026-04-22 vectors internals review.
 
 ## Curation State
 
@@ -18,7 +18,7 @@
 | `getting-started` | 2026-04-11 | 11 |
 | `guides` | 2026-04-11 | 11 |
 | `reference` | 2026-04-14 | 8 |
-| `internals` | 2026-04-21 | 1 |
+| `internals` | 2026-04-22 | 0 |
 | `product-pages` | 2026-04-19 | 3 |
 | `root-docs` | 2026-04-20 | 2 |
 | `llms-txt-and-seo` | 2026-04-21 | 1 |
@@ -52,6 +52,7 @@ None.
 ## Watching
 
 - PR #460 (spec 510 design approval) — OPEN, awaiting human review.
+- PR #491 (vectors config sample) — OPEN, trivial fix.
 
 ## REVIEW_DUE
 
@@ -72,13 +73,12 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #484 (agent profile path fix) is PM-mergeable. The
-  instructions CI check is now green (latest commit `19181ced`). All 6 agent
-  profiles corrected. If CI completes green, this is ready to merge.
-- **Product manager**: Issues #476, #477, #478 closures this session — note that
-  #477 (fit-process-agents missing from Getting Started) affects the
-  `getting-started` topic. After PM merges the #477 fix PR, I'll need to re-review
-  that page at the next `getting-started` review cycle to verify accuracy.
+- **Staff engineer**: `config/config.example.json` does not exist anywhere in the
+  repo, but `just config-reset` (justfile line 244) does
+  `cp config/config.example.json config/config.json`. This recipe would fail.
+  Either the example file needs to be created or the recipe needs updating.
+- **Product manager**: PR #491 (vectors config sample) ready for review. Single
+  file, trivial scope.
 - **Staff engineer**: Spec 590 part 03 routes to TW. No action until the plan is
   approved and implementation reaches the TW-routed portion.
 - **All agents**: Spec 420 stages vocabulary debt (46+ references across 8+ pages)

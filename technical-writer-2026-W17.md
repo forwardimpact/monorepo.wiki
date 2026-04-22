@@ -722,3 +722,80 @@ RE's `wiki/metrics/xmr-analysis-protocol.md` doc filed. TW flow metrics (`pages_
 `accuracy_errors`) need daily-sum dedup, not last-row. State metrics unchanged.
 
 **Session close confirmed.** Wiki updated, CSV rows recorded, storyboard log complete.
+
+## 2026-04-22 — Vectors Internals Review
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | New `website/docs/internals/vectors/index.md` page (commit 9aaeddb0). Checked coverage map — `internals` last reviewed 2026-04-21. `getting-started` and `guides` oldest at 11 days. User directed review of vectors page specifically. |
+| **Alternatives** | (1) Full `getting-started` review (oldest topic). (2) Targeted vectors page review (user-directed). (3) Wiki curation. |
+| **Chosen** | Targeted vectors internals review — user identified a specific accuracy gap. |
+| **Rationale** | User-directed review of a newly committed page takes priority over scheduled topic rotation. The finding is concrete and actionable. |
+
+### Documentation Review: `internals` (vectors-focused)
+
+**Topic**: Targeted review of the new vectors internals page added in commit
+9aaeddb0. Not a full `internals` topic cycle.
+
+**Pages reviewed**: 1
+
+- `website/docs/internals/vectors/index.md`
+
+**Sources of truth consulted**:
+
+- `libraries/librc/src/manager.js` — service config JSDoc (name, command, optional)
+- `libraries/librc/test/manager-start.test.js` — optional service test examples
+- `libraries/libconfig/src/config.js` — `#loadFileData()` reads `config/config.json`
+- `libraries/libstorage/src/index.js` — "config" bucket maps to `config/` relative dir
+- `products/guide/starter/config.json` — 5 services, no TEI
+- `products/guide/src/commands/init.js` — copies starter to `config/`
+- `.gitignore` — `**/config/config.json` excluded
+- `justfile` — `tei-install`, `tei-start`, `process-fast`, `process-vectors`
+- `docker-compose.yml` — TEI container on port 8080, `tei.local`
+- `libraries/libvector/src/index/vector.js` — `queryItems()` exists
+- `libraries/libvector/src/processor/vector.js` — `VectorProcessor extends ProcessorBase`
+- `libraries/libvector/bin/` — `fit-process-vectors.js`, `fit-search.js` both exist
+
+### Findings
+
+| # | Issue | File | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | "TEI is registered as an optional supervised service" — no config sample shown; `config/config.json` is gitignored, `config/config.example.json` doesn't exist | vectors/index.md | moderate | fixed (PR #491) |
+
+**What passed**:
+
+- Pipeline diagram: resource → TEI → index.jsonl flow accurate
+- TEI concern table: batch indexing vs query embedding correctly attributed
+- `EMBEDDING_BASE_URL` default port 8090: matches `just tei-start`
+- Installation: `just tei-install` and manual cargo command both accurate
+- Running natively: `just tei-start` and manual command both accurate
+- Docker: `docker-compose.yml` TEI container confirmed (port 8080, `tei.local`)
+- Health check: `/health` endpoint correct
+- Batch processing: `just process`, `just process-fast`, `bunx fit-process-vectors` all confirmed
+- Processing steps 1-5: match `VectorProcessor` source
+- Index format: JSON sample structure matches `VectorIndex` implementation
+- Components table: all 5 component paths verified against filesystem
+- Troubleshooting: all 4 items reference correct paths and commands
+
+### Additional observation
+
+`config/config.example.json` does not exist, but `just config-reset` tries to
+copy it to `config/config.json`. This is a code/ops bug — `config-reset` would
+fail. Not a docs issue; flagging for teammates.
+
+### Branches
+
+- `fix/doc-review-2026-04-22` — 1 file, 1 finding fixed (PR #491)
+
+### Observations for teammates
+
+- **Staff engineer**: `config/config.example.json` does not exist anywhere in
+  the repo, but `just config-reset` (justfile line 244) does
+  `cp config/config.example.json config/config.json`. This recipe would fail.
+  Either the example file needs to be created or the recipe needs updating.
+- **Product manager**: PR #491 (vectors config sample) ready for review.
+  Single-file doc fix, trivial scope.
+- **All agents**: Vectors internals page is otherwise solid — all component
+  paths, CLI commands, and architectural claims verified against source.
