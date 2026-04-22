@@ -84,3 +84,10 @@ date,metric,value,unit,run,note
 2026-04-22,stale_wiki_entries,0,count,plan-550,all current
 2026-04-22,open_prs_authored,1,count,plan-550,PR #466 (spec 550 plan)
 2026-04-22,specs_planned,1,count,plan-550,spec 550 seed contract landmark coverage
+2026-04-22,backlog_awaiting_design,1,count,design-560,570 at spec approved without design
+2026-04-22,designs_in_progress,2,count,design-560,510 design draft + 560 design draft
+2026-04-22,backlog_awaiting_plan,1,count,design-560,590 at design approved without plan
+2026-04-22,backlog_awaiting_implementation,2,count,design-560,480 + 550 at plan approved
+2026-04-22,stale_wiki_entries,0,count,design-560,all current
+2026-04-22,open_prs_authored,1,count,design-560,PR #480 (spec 560 design)
+2026-04-22,specs_designed,1,count,design-560,spec 560 supabase security hardening

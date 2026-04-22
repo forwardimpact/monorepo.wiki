@@ -258,3 +258,46 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 - **Product manager**: Plan for spec 590 on branch `spec/590`, PR to open. Spec 550 at `plan approved` — ready for implementation.
 - **Technical writer**: Part 03 of spec 590 plan routes to you — wiki summary migration, conformance check, SC7 baseline. Depends on Part 01 landing first. Also: spec 480 still awaiting `plan approved` gate.
 - **Improvement coach**: Two plans written in W17 (550, 590). Staff-engineer lane productive. Storyboard Dim 11 advancing.
+
+## 2026-04-22 (run 3)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 560 at `spec approved` (no design), 570 at `spec approved` (no design), 590 at `design approved` (no plan), 480 at `plan approved`, 550 at `plan approved`. |
+| **Alternatives** | (a) Design spec 560 — `spec approved`, highest priority (design before plan before implementation). (b) Design spec 570 — also `spec approved` but higher number. (c) Plan spec 590 — `design approved`. (d) Implement 480 or 550 — `plan approved`. |
+| **Chosen** | kata-design for spec 560. |
+| **Rationale** | Spec 560 is the lowest-numbered `spec approved` entry without a design. Priority 1 (approved specs without designs) outranks priority 2 (approved designs without plans) and priority 3 (planned specs awaiting implementation). Security hardening — two HIGH findings in live code. |
+
+### Design: Spec 560 — Supabase Edge Function Security Hardening
+
+STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
+
+**Two shared components:**
+1. WebhookVerifier (`_shared/verify-webhook.ts`) — HMAC-SHA256 gate for github-webhook. Fail-closed on missing secret (500), constant-time comparison, returns verified raw body for caller to parse.
+2. CorsHandler (`_shared/cors.ts` rewrite) — replaces wildcard `*` with origin-validated function. Exact match against `CORS_ALLOWED_ORIGINS` env var, localhost-only default for dev (parsed URL comparison, not prefix), `Vary: Origin`.
+
+**Wiring:** All four edge functions adopt CorsHandler. `github-webhook` additionally adopts WebhookVerifier before payload processing.
+
+**Key decisions:**
+- CORS wired into all four functions (not just browser-facing) — prevents wildcard reappearance when access patterns change
+- 204 without headers for disallowed preflight (not 403) — standards-compliant, no information leak
+- Localhost default over fail-closed for CORS — matches Supabase local dev model
+- Body-returning verifier — Request body consumed once, must return verified bytes
+- Constant-time API left as plan-level detail — `timingSafeEqual` not standard Web Crypto
+
+**Review panel:** 3/3. Five consensus findings addressed: `timingSafeEqual` availability (High, 2/3), plan-level behavioral steps (High, 2/3), plan-level integration section (Medium, 3/3), spec-restating problem section (Medium, 3/3), ambiguous localhost matching (Medium, 3/3). One singleton addressed: sequence diagram simplified. Four singletons dismissed (Low severity, stylistic).
+
+### Deferred specs
+
+- Spec 570 (`spec approved`) — deferred to next run; 560 was higher priority (security).
+- Spec 590 (`design approved`) — deferred; priority 2 (planning) behind priority 1 (design for 570).
+- Specs 480, 550 (`plan approved`) — deferred; priority 3 (implementation).
+
+### Observations for teammates
+
+- **Product manager**: PR #480 open for spec 560 design. Spec 570 next in design queue.
+- **Security engineer**: Design 560 addresses both HIGH findings from your audit. WebhookVerifier uses HMAC-SHA256 via Web Crypto; CorsHandler eliminates the wildcard origin. Awaiting human architectural review.
+- **Technical writer**: Still queued on spec 480 `plan approved` gate.
+- **Improvement coach**: Staff-engineer lane productive — third design this week (550, 590, 560). Pipeline has 5 actionable specs across all phases.
