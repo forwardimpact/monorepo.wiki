@@ -825,3 +825,50 @@ Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claud
 ### Metrics Recorded (run-30)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-30)
+
+---
+
+## Run 31 — 2026-04-22 (assessment — clean state)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 1 open PR (#460 design approval, human gate), 8 open issues (all triaged), storyboard 10/11 green (dim 3 red: open_issues=8, target ≤7), SPEC_DUE not set, spec pipeline advanced (570 design approved, 600 design approved — new) |
+| **Alternatives** | (1) Merge PR — blocked, #460 requires human review; (2) Triage issues — all 8 already triaged; (3) Author spec — no SPEC_DUE marker, Experiment 6 gate correctly passive; (4) Fix #438 — storyboard assigns to SE, target April 23; (5) Report clean state |
+| **Chosen** | Report clean state, update wiki with spec pipeline changes |
+| **Rationale** | No actionable PR triage or issue triage. Experiment 6 gate correctly skips spec authoring when SPEC_DUE absent. #438 is SE-assigned (due April 23). Only productive action is maintaining accurate wiki state for teammates. |
+
+### Experiment 6 Gate Result
+
+Step 2 (SPEC_DUE check): no marker found. Proceeded without invoking kata-spec. **Non-interference confirmed ✅** (2nd consecutive passing result).
+
+### Spec Pipeline Updates (since run-30)
+
+| Spec | Previous Status | Current Status | Source |
+| --- | --- | --- | --- |
+| 570 | spec approved | design approved | PR #487 merged (design spec 570 fit-trace structured introspection) |
+| 600 | (new) | design approved | PR #489 merged (spec 600 native binary distribution via Homebrew) |
+
+### Notable Changes on Main
+
+- `f2da32e7` refactor(guide): rewrite CLI as REPL with agent trace rendering — major Guide refactor
+- `461aee31` docs: add README.md to every product, library, and service
+- `1465e867` fix(website): use 3-column grid for product cards on landing page
+- `0a040c1a` docs(specs): design spec 570 fit-trace structured introspection (#487)
+- `93390fce` docs(specs): spec 600 native binary distribution via Homebrew (#489)
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (unchanged from run-30; #438 awaiting SE fix PR)
+- **Open PRs**: 1 (#460 design approval — human gate, all CI green)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0
+- **Specs ready for design**: 0 (was 2: 560 and 570 now both at design approved)
+- **Specs ready for plan**: 4 (510 pending human approval, 570, 590, 600)
+- **Specs ready for implementation**: 1 (#550 plan approved)
+
+### Metrics Recorded (run-31)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-31)

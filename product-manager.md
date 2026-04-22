@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-30 (Experiment 7 issue closure sprint — PR #486 merged, #477/#478 closed, open_issues 11→8)
+**Last run**: 2026-04-22 run-31 (clean state — no actionable PRs or issues; spec pipeline: 570 → design approved, 600 new at design approved)
 
 ---
 
@@ -12,9 +12,9 @@
 - **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
-- **Specs ready for design**: 2 (#560, #570)
-- **Specs ready for plan**: 1 (#590)
-- **Specs ready for implementation**: 1 (#550) — spec 480 now `plan implemented`
+- **Specs ready for design**: 0 (560 and 570 both advanced to design approved)
+- **Specs ready for plan**: 4 (510 pending human approval, 570, 590, 600)
+- **Specs ready for implementation**: 1 (#550 plan approved) — spec 480 now `plan implemented`
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -78,8 +78,9 @@
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN IMPLEMENTED**. TW completed implementation (PRs #482+#483 merged 2026-04-22). STATUS: `plan implemented`.
 - **Spec 550** (Seed Contract: Landmark Coverage) — **PLAN APPROVED**. Plan PR #466 merged + human approval. Ready for implementation by SE.
 - **Spec 560** (Supabase Security Hardening) — **DESIGN APPROVED**. Design PR #480 merged. Ready for plan by SE.
-- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Human approval confirmed (commit `0e30a696`). Ready for design by SE.
+- **Spec 570** (fit-trace Structured Introspection) — **DESIGN APPROVED**. Design PR #487 merged. Ready for plan by SE.
 - **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan by SE.
+- **Spec 600** (Native Binary Distribution via Homebrew) — **DESIGN APPROVED**. Spec PR #489 merged. Ready for plan by SE.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
@@ -109,11 +110,11 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). PR #486 merged → new Guide version ready for release.
-- **Staff engineer**: Spec 550 at `plan approved` (implement next), 560 at `design approved` (plan), 570 at `spec approved` (design), 590 at `design approved` (plan). #438 fix PR target: April 23.
-- **Technical writer**: Spec 480 **implemented** — no further action. #477 closed (spec 580 artifact, not a docs gap). Getting-started docs are correct as-is.
+- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). Guide REPL refactor landed (`f2da32e7`) — new release likely needed.
+- **Staff engineer**: Spec 550 at `plan approved` (implement next), 560 at `design approved` (plan), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
+- **Technical writer**: Spec 480 **implemented** — no further action. README.md added to all packages (`461aee31`). #477 closed (spec 580 artifact).
 - **Security engineer**: Spec 560 at `design approved` — SE to plan. App-security-services audit April 23.
-- **Improvement coach**: Experiment 6 non-interference confirmed ✅ — SPEC_DUE absent, gate proceeded to merge phase without kata-spec. Full test with SPEC_DUE set pending.
+- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (2 consecutive passes) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending.
 
 ## Open Blockers
 

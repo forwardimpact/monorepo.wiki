@@ -243,3 +243,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,run-30,#331 #332 #335 #357 #432 — unchanged
 2026-04-22,trivial_fixes_without_pr,0,count,run-30,#476 fixed via PR #486; #477 closed as invalid
 2026-04-22,specs_authored,0,count,run-30,Experiment 6 gate: SPEC_DUE not set — proceeded to merge phase
+2026-04-22,open_issues,8,count,run-31,unchanged from run-30 — awaiting SE fix PR for #438
+2026-04-22,open_prs,1,count,run-31,#460 design approval — human gate
+2026-04-22,prs_merged,0,count,run-31,clean state — no eligible PRs
+2026-04-22,prs_blocked,0,count,run-31,no eligible PRs blocked
+2026-04-22,issues_needing_specs,5,count,run-31,#331 #332 #335 #357 #432 — unchanged
+2026-04-22,trivial_fixes_without_pr,0,count,run-31,none identified
+2026-04-22,specs_authored,0,count,run-31,SPEC_DUE not set — no spec obligation
