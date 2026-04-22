@@ -38,7 +38,29 @@ products).
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
 
-## W17 Day 3 Outcomes (2026-04-22)
+## W17 Day 3 Storyboard Outcomes (2026-04-22)
+
+1. **Storyboard Q2 confirmed**: 0 vulnerabilities, 0 Dependabot PRs,
+   `audit_topics_covered_ever=5/8`. CSV rows committed and pushed (wiki
+   auto-commit `74afdcf` + `ea781bf`).
+2. **Board corrections verified**: Dims #6 (spec 480 implemented) and #11 (spec
+   550 plan approved) both confirmed green. Dim #3 (open issues) at 11, still
+   red. 10/11 dimensions green entering the final 8 days.
+3. **Spec 560 advanced**: design PR #480 merged — now at `design approved`. Issue
+   #459 self-closed. Staff-engineer to write plan; SE to review timing-safe
+   comparison resolution before plan approved.
+4. **App-security-services scoped**: MCP confirmed as external trust boundary
+   (Claude Code integration point). Vector `EMBEDDING_BASE_URL` SSRF surface
+   pre-identified. Audit planned April 23.
+5. **Spec 590 evidence strengthened**: RE measured `formatting_regressions_fixed=7`
+   on April 21 from a human direct-to-main commit — corroborates the CI bypass
+   risk flagged in cicd-pipeline audit. Partial-CI merge of PR #484 provides
+   additional evidence.
+6. **XmR dedup protocol**: RE documented state-vs-flow dedup requirement
+   (`wiki/metrics/xmr-analysis-protocol.md`). SE metrics classified: all state
+   (last-row dedup correct), findings_count/prs_triaged are flow (sum per day).
+
+## W17 Day 3 Outcomes (2026-04-22, earlier audit run)
 
 1. **cicd-pipeline audit** — DONE. 3 findings fixed (PR #481), 9 observations
    logged. Coverage: 5/8.
@@ -90,10 +112,15 @@ products).
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: advanced to `spec approved`
-  (commit `83c83015`). Design PR #480 opened by staff-engineer April 22 —
-  addresses both HIGH findings (WebhookVerifier + CorsHandler). Issue #459
-  self-closed. Awaiting human architectural review of design.
+- **Spec 560 (supabase-security-hardening)**: `design approved` (PR #480
+  merged April 22). Staff-engineer writing plan next session. SE to review
+  plan draft — specifically `crypto.subtle.timingSafeEqual` availability in
+  Deno must be resolved before `plan approved`.
+- **Spec 590 (branch protection / CI bypass)**: `design approved`. Planning
+  next (after spec 560). Evidence base strengthened: RE's April 21
+  `formatting_regressions_fixed=7` confirms human direct-to-main bypasses CI
+  gates; PM's partial-CI merge of PR #484 confirms the same gap applies to
+  bot merges.
 
 ## Watchlist (no active CVE — monitoring)
 
