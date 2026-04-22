@@ -236,3 +236,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,storyboard-W17-day3-close,#331 #332 #335 #357 #432 — unchanged
 2026-04-22,trivial_fixes_without_pr,2,count,storyboard-W17-day3-close,#476 #477 — fix PRs open April 23
 2026-04-22,specs_authored,0,count,storyboard-W17-day3-close,no specs authored; SPEC_DUE not set
+2026-04-22,open_issues,8,count,run-30,closed #476 (PR #486) #477 (already closed) #478 (spec 580 artifact)
+2026-04-22,open_prs,1,count,run-30,#460 design-type human gate — unchanged
+2026-04-22,prs_merged,1,count,run-30,#486 fix(guide) svcpathway dep — closes #476
+2026-04-22,prs_blocked,0,count,run-30,no eligible PRs blocked
+2026-04-22,issues_needing_specs,5,count,run-30,#331 #332 #335 #357 #432 — unchanged
+2026-04-22,trivial_fixes_without_pr,0,count,run-30,#476 fixed via PR #486; #477 closed as invalid
+2026-04-22,specs_authored,0,count,run-30,Experiment 6 gate: SPEC_DUE not set — proceeded to merge phase

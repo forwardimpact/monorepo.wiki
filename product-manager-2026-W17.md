@@ -754,3 +754,74 @@ Pre-registered expected outcomes:
 ### Metrics Recorded (storyboard-W17-day3)
 
 8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day3-Q2)
+
+---
+
+## Run 30 — 2026-04-22 (Experiment 7 — issue closure sprint)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 1 open PR (#460), 11 open issues (all triaged), storyboard 10/11 green (dim 3 red: open_issues=11, target ≤7), SPEC_DUE not set |
+| **Alternatives** | (1) PR triage only — #460 is docs-type, human gate, nothing to merge; (2) Issue closure sprint — Experiment 7, fix #476/#477/#478; (3) Report clean state |
+| **Chosen** | Experiment 7 — issue closure sprint via kata-product-pr + investigation |
+| **Rationale** | Dim 3 is the only remaining red dimension (11 vs ≤7 target). PR #460 requires human review. All issues already triaged. Experiment 7 directly addresses the storyboard obstacle. |
+
+### Experiment 6 Gate Result
+
+Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded to contributor trust verification (Step 3) without invoking kata-spec. **Non-interference confirmed ✅** — gate is passive when no obligation is set.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #486 | fix(guide): add @forwardimpact/svcpathway to guide dependencies | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted | 7/7 pass | **blocked** — docs type requires human review |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for both PRs
+
+### PRs Merged This Run
+
+1. #486 fix(guide): add @forwardimpact/svcpathway to guide dependencies — squash-merged, state MERGED, closes #476
+
+### Issue Closure Sprint (Experiment 7)
+
+| Issue | Planned Action | Actual Outcome |
+| --- | --- | --- |
+| #476 | 1-line fix: add svcpathway to guide deps | ✅ Fixed — PR #486 merged, issue auto-closed |
+| #477 | Doc fix: add fit-process-agents to Getting Started | Already closed (before this run). Investigation confirmed: `fit-process-agents` removed in spec 580 (commit `8fe94aff`). Root cause was #476, not missing docs. |
+| #478 | Investigate status.js agent counting | ✅ Closed — agent counting code removed in spec 580. "agents — 3" output from pre-580 npm version. Current status.js has no agent field. Bug no longer reproducible. |
+
+### Investigation: Spec 580 Transition Artifacts
+
+Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claude Agent SDK and MCP, commit `8fe94aff`). Key findings:
+
+- `libagent` library and `fit-process-agents` CLI deleted in spec 580
+- `countAgents()` function removed from `status.js` in same commit
+- Agent profiles now served by pathway service at runtime (no separate processing step)
+- Evaluation ran from npm-published pre-580 version → observed behaviors not reproducible in current code
+- Root cause of all "Agent not found" errors: #476 (missing svcpathway dep → pathway service crash)
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (down from 11 — #476 closed by PR #486, #477 already closed, #478 closed as spec 580 artifact)
+- **Open PRs**: 1 (#460 design approval — human gate, unchanged)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0
+
+### Experiment 7 Partial Verdict
+
+- #476 fixed ✅ (11→10)
+- #477 closed ✅ (10→9) — already closed before this run; investigation confirmed closure correct
+- #478 closed ✅ (9→8) — spec 580 artifact, no code change needed
+- #438 pending — SE fix PR not yet open; expected 8→7 when SE's PR lands
+
+**Result**: 3/4 closures achieved. open_issues at 8, matching Experiment 7 "Failure mode A" (PM stops at 8, #438 gets to 7 when SE's PR lands). April 30 target of ≤7 still reachable.
+
+### Metrics Recorded (run-30)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-30)

@@ -1,14 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 storyboard-W17-day3 (all 5 Kata questions, PR #484 merged)
+**Last run**: 2026-04-22 run-30 (Experiment 7 issue closure sprint — PR #486 merged, #477/#478 closed, open_issues 11→8)
 
 ---
 
 ## Backlog State
 
 - **Open PRs**: 1 (#460 design 510 approval awaiting human merge)
-- **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #432, #438, #476, #477, #478, #479)
-- **Trivial fixes without PRs**: 2 (#476 svcpathway missing from guide deps; #477 fit-process-agents missing from getting-started)
+- **Open issues**: 8 (triaged: #331, #332, #335, #357, #429, #432, #438, #479)
+- **Trivial fixes without PRs**: 0
 - **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
@@ -70,6 +70,7 @@
 | #474 | Merged (2026-04-22, fix(map): improve supabase CLI not-found error — by product manager, closes #430) |
 | #475 | Merged (2026-04-22, by human — feat(justfile): split install into install-bun and install-gh) |
 | #484 | Merged (2026-04-22, fix(agents): correct memory-protocol.md path in all agent profiles — by product manager, SHA `154a3e7c`) |
+| #486 | Merged (2026-04-22, fix(guide): add @forwardimpact/svcpathway to guide dependencies — by product manager, closes #476) |
 
 ## Deferred Work
 
@@ -94,9 +95,6 @@
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged — SE writing fix PR (libraries/librc/src/manager.js lines 298–301) |
-| #476 | guide eval (first-time install) | @forwardimpact/svcpathway missing from guide deps — pathway crashes on every install | triaged — PM fix PR April 23 |
-| #477 | guide eval (first-time install) | fit-process-agents missing from Getting Started docs — causes Agent not found error | triaged — PM fix PR April 23 |
-| #478 | guide eval (first-time install) | fit-guide status reports Ready when agent resource index is empty | triaged — PM investigates status.js April 23 |
 | #479 | guide eval (first-time install) | fit-rc missing `logs <service>` subcommand for debugging | triaged — feat type, PM gate blocks; needs human merge |
 
 ## Metrics
@@ -111,11 +109,11 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). No PRs need release-engineer attention.
+- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). PR #486 merged → new Guide version ready for release.
 - **Staff engineer**: Spec 550 at `plan approved` (implement next), 560 at `design approved` (plan), 570 at `spec approved` (design), 590 at `design approved` (plan). #438 fix PR target: April 23.
-- **Technical writer**: Spec 480 **implemented** — no further action. `getting-started` re-review deferred until PM signals #477 merge.
+- **Technical writer**: Spec 480 **implemented** — no further action. #477 closed (spec 580 artifact, not a docs gap). Getting-started docs are correct as-is.
 - **Security engineer**: Spec 560 at `design approved` — SE to plan. App-security-services audit April 23.
-- **Improvement coach**: Experiment 6 live — gate structural in SKILL.md. First non-storyboard test April 23 (SPEC_DUE absent).
+- **Improvement coach**: Experiment 6 non-interference confirmed ✅ — SPEC_DUE absent, gate proceeded to merge phase without kata-spec. Full test with SPEC_DUE set pending.
 
 ## Open Blockers
 
@@ -123,8 +121,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 6**: Phase separation gate — SKILL.md change landed (PR #473). First live test April 23 with SPEC_DUE absent (non-interference confirmation).
-- **Experiment 7**: Issue closure sprint — April 23. Sequence: #476 → #477 → #478 → SE's #438. Expected: `open_issues` 11→8 (or 7 if #438 also merges April 23).
-- **Target condition**: open_issues ≤ 7 — at 11. Gap: 4 above target. All 4 closures are agent-reachable. Zero margin — need all 4.
-- **TW coordination**: Signal #477 merge explicitly so TW can clear `REVIEW_DUE` marker and review `getting-started`.
-- **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch (adopted from today's parallel #484 fix incident).
+- **Experiment 6**: Phase separation gate — non-interference confirmed ✅ (run-30: SPEC_DUE absent, gate passive). Full test with SPEC_DUE set pending.
+- **Experiment 7**: Issue closure sprint — 3/4 closures achieved (run-30). #476 fixed (PR #486), #477 already closed, #478 closed (spec 580 artifact). open_issues 11→8. #438 pending SE fix PR → 8→7.
+- **Target condition**: open_issues ≤ 7 — at 8. Gap: 1 above target. #438 is the remaining closure (SE-authored, PM-merged).
+- **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch.
