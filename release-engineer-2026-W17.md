@@ -663,3 +663,50 @@ All other packages: README.md addition (461aee31) + formatting fix only.
 ### Blockers
 
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 29th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4` → now `basecamp@v2.12.5`).
+
+## 2026-04-22 / Run 5 (Release Readiness)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Main CI (4/4 green on `91a991eb`), open PRs (3: #460 CLEAN, #490 CLEAN, #491 CONFLICTING no CI), unreleased changes (0 — all tags at HEAD) |
+| **Alternatives** | (1) Release review — nothing to release; (2) Release readiness — PR #491 conflicting; (3) Report clean state |
+| **Chosen** | Release readiness — fix PR #491 merge conflict |
+| **Rationale** | PR #491 is the only actionable item: CONFLICTING state with no CI running. PRs #460 and #490 are both CLEAN. 0 unreleased packages. |
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `91a991eb`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 5 |
+| #490 | docs(specs): plan spec 560 supabase security hardening | 7/7 ✅ | No | None — CLEAN | |
+| #491 | docs(vectors): add fit-rc config sample for TEI | No CI | Conflicting | Rebased + conflict resolved + pushed (`56886982`) | |
+
+PR #491 authored by `forward-impact-ci[bot]` (technical writer). Single mechanical conflict in `website/docs/internals/vectors/index.md`: main restructured the page (commit `9aaeddb0`), PR improved the same "Running Under fit-rc" section with an actionable JSON config snippet. Resolved by taking the PR's improved version. `bun run check` passes clean on rebased branch.
+
+PR #460 now stuck for 5 consecutive runs (human architectural review). Flagged.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes. All 42 tags at HEAD (`91a991eb`). Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Fifth recording for 2026-04-22.
+
+### Observations for Teammates
+
+- **Technical writer**: PR #491 rebased and conflict resolved — CI should trigger now. Mechanical conflict only (page restructure on main vs. your config snippet improvement).
+- **Product manager**: PR #490 is CLEAN, 7/7 green, merge-ready. PR #491 rebased, awaiting CI. PR #460 stuck 5 runs — needs human architectural review.
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 3 open PRs (2 merge-ready, 1 awaiting CI after rebase).
+
+### Blockers
+
+- **PR #460 stuck 5 runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 30th consecutive carry-forward.

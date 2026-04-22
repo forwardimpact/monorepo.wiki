@@ -117,3 +117,8 @@ date,metric,value,unit,run,note
 2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24801096889,42 packages released (was 42 unreleased); 0 remaining
 2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24801096889,Quality was FAILING (format); repaired 81ad2cd9; all 4 green on 91a991eb
 2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24801096889,0 days; 42 packages released today
+2026-04-22,open_prs_needing_rebase,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,PR #491 had merge conflict; rebased (mechanical conflict in vectors/index.md)
+2026-04-22,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,no format fixes needed; bun run check passes clean
+2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,0 unreleased; all tags at HEAD (91a991eb)
+2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,Quality+Test+Security+Publish all green on 91a991eb
+2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,0 days; 42 packages released today
