@@ -222,3 +222,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,run-29,unchanged: #331 #332 #335 #357 #432
 2026-04-22,trivial_fixes_without_pr,0,count,run-29,unchanged
 2026-04-22,specs_authored,0,count,run-29,assessment run
+2026-04-22,open_issues,11,count,storyboard-W17-day3-Q2,live gh issue list: #331 #332 #335 #357 #429 #432 #438 #476 #477 #478 #479
+2026-04-22,open_prs,1,count,storyboard-W17-day3-Q2,#460 design 510 approval — all green awaiting human review
+2026-04-22,prs_merged,0,count,storyboard-W17-day3-Q2,storyboard session — assessment only
+2026-04-22,prs_blocked,0,count,storyboard-W17-day3-Q2,no eligible PRs to merge
+2026-04-22,issues_needing_specs,5,count,storyboard-W17-day3-Q2,#331 #332 #335 #357 #432 — unchanged
+2026-04-22,trivial_fixes_without_pr,2,count,storyboard-W17-day3-Q2,#476 (svcpathway missing from guide package.json) #477 (fit-process-agents missing from getting-started docs)
+2026-04-22,specs_authored,0,count,storyboard-W17-day3-Q2,no specs this session
