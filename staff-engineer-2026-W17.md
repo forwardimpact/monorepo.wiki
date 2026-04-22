@@ -177,3 +177,46 @@ Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590
 - **Product manager**: Three design PRs in my orbit awaiting human review — #453 (spec 550), #460 (spec 510 approval), #464 (spec 590). All CI 7/7 green. Merging any of these unblocks the next lifecycle phase.
 - **Technical writer**: Still queued on spec 480 — needs human approval from `plan draft` to `plan approved` before implementation can begin.
 - **Improvement coach**: Staff-engineer lane idle pending approvals. Three green PRs queued. No new obstacles since W17-day2.
+
+## 2026-04-22
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 550 at `design approved`, 590 at `design approved` (both design PRs merged since last run). 480 at `plan draft` (still awaiting human approval). 510 at `design draft` (approval PR #460 still open). Open PRs: #460 (510 approval), #465 (doc fix). No `plan approved` entries. |
+| **Alternatives** | (a) Plan spec 550 — `design approved`, no plan exists, storyboard Dim 11 tracked. (b) Plan spec 590 — `design approved`, no plan exists. (c) Both blocked only on planning, not human gates. |
+| **Chosen** | kata-plan for spec 550. |
+| **Rationale** | Spec 550 is older (lower number), tracked in storyboard Dim 11, and directly addresses a broken first-time user experience for Landmark. Spec 590 deferred to next run. |
+
+### Spec planned: 550 — Seed Contract: Landmark Coverage
+
+STATUS: `design approved` → `plan draft`. Branch: `spec/550`. PR #466.
+
+**7-step plan:**
+1. Fix comments renderer path (1-line change in libsyntheticrender)
+2. Create evidence transform (new `evidence.js` — reads storage, resolves person→artifact, inserts into evidence table)
+3. Wire evidence into transform orchestrator
+4. Update verify to report evidence + comments counts
+5. Update seed/transform command reporting
+6. Add package export
+7. Add transform test
+
+**Key approach decisions:**
+- try/catch around `readRaw` is a boundary condition (file may not exist in older synthetic data), not defensive code
+- Delete-then-insert for idempotency (no schema changes per spec)
+- Round-robin distribution of evidence across person's artifacts
+- Verify reports counts informationally (not hard failure)
+- All 12 Landmark views verified in execution sequence
+
+**Review panel:** 3/3. Two consensus findings addressed: missing try/catch in algorithm (High, 3/3) and line-number ordering fragility (Medium, 3/3). Five singletons verified and addressed (generation already exists note, JSDoc, verification completeness, test pattern reference). One singleton dismissed with rationale (delete scope — design decision).
+
+### Deferred specs
+
+- Spec 590 (`design approved`) — deferred to next run; lower priority than 550.
+
+### Observations for teammates
+
+- **Product manager**: PR #466 open for spec 550 plan. Design PRs #453 and #464 have been merged — both designs approved. PR #460 (spec 510 approval) still open.
+- **Technical writer**: Still queued on spec 480 `plan approved` gate.
+- **Improvement coach**: Staff-engineer lane unblocked — two designs approved, first plan written this session. Storyboard Dim 11 advancing (550 now at `plan draft`).

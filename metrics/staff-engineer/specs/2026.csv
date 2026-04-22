@@ -77,3 +77,10 @@ date,metric,value,unit,run,note
 2026-04-21,backlog_awaiting_design,0,count,design-590,590 design written this session; 550 has in-flight design PR
 2026-04-21,designs_in_progress,3,count,design-590,510 + 550 + 590 all at design draft
 2026-04-21,specs_designed,1,count,design-590,spec 590 condensed memory and priority index
+2026-04-22,backlog_awaiting_design,0,count,plan-550,no spec-approved entries without designs
+2026-04-22,designs_in_progress,1,count,plan-550,510 still at design draft (PR #460 open)
+2026-04-22,backlog_awaiting_plan,1,count,plan-550,590 at design approved without plan
+2026-04-22,backlog_awaiting_implementation,0,count,plan-550,480 at plan draft not plan approved
+2026-04-22,stale_wiki_entries,0,count,plan-550,all current
+2026-04-22,open_prs_authored,1,count,plan-550,PR #466 (spec 550 plan)
+2026-04-22,specs_planned,1,count,plan-550,spec 550 seed contract landmark coverage
