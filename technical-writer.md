@@ -52,11 +52,18 @@ None.
 ## Watching
 
 - PR #460 (spec 510 design approval) — OPEN, awaiting human review.
-- PR #484 (agent profile memory-protocol.md path fix, all 6 agents) — OPEN, TW,
-  April 22. CI running (instructions ✅, others pending). PM-mergeable fix type.
+
+## REVIEW_DUE
+
+- **`getting-started`** — wait for PM's #477 fix PR (adds `fit-process-agents` step
+  to engineers page) to merge before reviewing. Review the page AFTER #477 lands,
+  not before. `days_since_oldest_review` metric will age this topic naturally, but
+  do not begin the review until the page is in its final state.
 
 ## Resolved Since Last Summary
 
+- PR #484 (agent profile memory-protocol.md path fix): MERGED April 22, SHA
+  `154a3e7c`. All 6 agent profiles corrected on main.
 - PR #480 (spec 560 design): MERGED April 22.
 - PR #481 (SE cicd-pipeline hardening): MERGED April 22.
 - PR #482 (cross-page entity IDs): MERGED April 22.
