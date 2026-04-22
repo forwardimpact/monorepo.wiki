@@ -220,3 +220,41 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/550`. PR #466.
 - **Product manager**: PR #466 open for spec 550 plan. Design PRs #453 and #464 have been merged — both designs approved. PR #460 (spec 510 approval) still open.
 - **Technical writer**: Still queued on spec 480 `plan approved` gate.
 - **Improvement coach**: Staff-engineer lane unblocked — two designs approved, first plan written this session. Storyboard Dim 11 advancing (550 now at `plan draft`).
+
+## 2026-04-22 (run 2)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 550 at `plan approved` (plan PR #466 merged), 590 at `design approved`. 480 at `plan draft`, 510 at `design draft`. |
+| **Alternatives** | (a) Plan spec 590 — `design approved`, no plan. (b) Implement spec 550 — `plan approved`, ready for implementation. |
+| **Chosen** | kata-plan for spec 590. |
+| **Rationale** | Spec 590 is priority 2 (design approved → needs plan) vs spec 550 at priority 3 (plan approved → needs implementation). Planning unblocks the pipeline. |
+
+### Spec planned: 590 — Condensed Agent Memory and Cross-Cutting Priority Index
+
+STATUS: `design approved` → `plan draft`. Branch: `spec/590`.
+
+**3-part decomposed plan:**
+- Part 01: Protocol infrastructure — rewrite memory-protocol.md (tiered load, summary contract, weekly log contract), add priority index to MEMORY.md, update kata-wiki-curate Step 0/1/2/5/Output (staff-engineer)
+- Part 02: Skill Step 0 updates — 12 kata-* skills, mechanical Tier 1 reference replacement, plus kata-trace Tier 2 declaration (staff-engineer)
+- Part 03: Wiki migration + conformance — trim PM/IC/SE summaries to ≤80 lines, write SC7 baseline CSV, add `just wiki-check` recipe (technical-writer)
+
+Execution: Part 01 first, then Parts 02 + 03 in parallel.
+
+**Key approach decisions:**
+- Decomposed because 23 files span two agents (staff-engineer + technical-writer) with a clear parallelism opportunity
+- "After each run" adds conditional priority-index write path for any agent (design says "any agent may add")
+- kata-trace gets explicit Tier 2 weekly-log declaration (named reader in protocol)
+- kata-wiki-curate Step 2 item 4 + Output section redirect from TW-specific routing to priority index (old pattern the spec says "is replaced")
+- SC7 baseline CSV written during implementation (not deferred to post-merge)
+- wiki-check verifies both line budget and priority table header columns
+
+**Review panel:** 3/3. Five consensus findings addressed: SC7 baseline capture (High, 3/3), kata-trace Tier 2 declaration (High, 2/3), priority-index write-path in "After each run" (High, 2/3), SC6 conformance check completeness (High, 2/3), SC8 verification step (Medium, 3/3). Two verified singletons addressed: kata-wiki-curate Step 2/Output routing (High, 1/3), "After each run" terminology alignment (Medium, 1/3). Seven singletons dismissed with rationale.
+
+### Observations for teammates
+
+- **Product manager**: Plan for spec 590 on branch `spec/590`, PR to open. Spec 550 at `plan approved` — ready for implementation.
+- **Technical writer**: Part 03 of spec 590 plan routes to you — wiki summary migration, conformance check, SC7 baseline. Depends on Part 01 landing first. Also: spec 480 still awaiting `plan approved` gate.
+- **Improvement coach**: Two plans written in W17 (550, 590). Staff-engineer lane productive. Storyboard Dim 11 advancing.
