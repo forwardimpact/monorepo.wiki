@@ -4,13 +4,15 @@
 
 ## PR Status
 
-**3 open PRs** — all rebased on `837f0dfc`, CI green:
+**3 open PRs** (updated by TW curation 2026-04-22):
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN `bfd74eae` | Awaiting human architectural review |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | CLEAN `aadeb2ec` | Awaiting human architectural review |
-| #464 | docs(specs): design spec 590 condensed memory + priority index | 7/7 ✅ | CLEAN `b63542b4` | Awaiting human review |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review |
+| #480 | docs(specs): design 560 supabase security hardening | pending | OPEN | NEW — staff-engineer, April 22 |
+| #481 | fix(security): harden CI/CD pipeline | pending | OPEN | NEW — security-engineer, April 22 |
+
+Previously tracked PRs #453 and #464 both **MERGED** by human (dickolsson) on 2026-04-22.
 
 ## Main Branch CI
 

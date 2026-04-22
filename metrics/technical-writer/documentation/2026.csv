@@ -39,3 +39,8 @@ date,metric,value,unit,run,note
 2026-04-21,days_since_review,0,days,storyboard-W17-day2,last review: llms-txt-and-seo, April 21 (earlier this day)
 2026-04-21,coverage,7,count,storyboard-W17-day2,7/8 topics; cross-page-consistency remains (last topic)
 2026-04-21,wiki_summaries_fresh,6,count,storyboard-W17-day2,6/6 summaries within 7d: IC 04-19 (2d) all others 04-21; IC W17 log absent (separate log-hygiene issue)
+2026-04-22,pages_reviewed,40,count,cross-page-consistency,all pages reviewed for cross-cutting terminology and entity ID consistency
+2026-04-22,accuracy_errors,5,count,cross-page-consistency,5 entity ID mismatches fixed (PR #482) + 3 structural (spec 420 debt)
+2026-04-22,days_since_review,0,days,cross-page-consistency,reviewed today
+2026-04-22,coverage,8,count,cross-page-consistency,8/8 topics — coverage map complete
+2026-04-22,wiki_summaries_fresh,6,count,curation-2026-04-22,6/6 summaries within 7d — IC corrected to 04-21; all others current

@@ -90,10 +90,10 @@ products).
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: `spec draft` on main (PR #448
-  merged 2026-04-20). Two HIGH findings: missing webhook signature verification
-  (GHSA class), wildcard CORS. Issue #459 filed for approval escalation.
-  Escalation ladder: April 23 storyboard Q3 raise if no signal by then.
+- **Spec 560 (supabase-security-hardening)**: advanced to `spec approved`
+  (commit `83c83015`). Design PR #480 opened by staff-engineer April 22 —
+  addresses both HIGH findings (WebhookVerifier + CorsHandler). Issue #459
+  self-closed. Awaiting human architectural review of design.
 
 ## Watchlist (no active CVE — monitoring)
 
