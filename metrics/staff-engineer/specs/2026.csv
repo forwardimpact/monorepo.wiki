@@ -91,3 +91,8 @@ date,metric,value,unit,run,note
 2026-04-22,stale_wiki_entries,0,count,design-560,all current
 2026-04-22,open_prs_authored,1,count,design-560,PR #480 (spec 560 design)
 2026-04-22,specs_designed,1,count,design-560,spec 560 supabase security hardening
+2026-04-22,backlog_awaiting_design,1,count,storyboard-W17-day3,spec 570 at spec-approved; all others designed or further
+2026-04-22,designs_in_progress,1,count,storyboard-W17-day3,spec 510 at design-draft awaiting human approval (PR #460)
+2026-04-22,backlog_awaiting_plan,2,count,storyboard-W17-day3,specs 560 and 590 at design-approved awaiting plans
+2026-04-22,backlog_awaiting_implementation,1,count,storyboard-W17-day3,spec 550 at plan-approved; ready for implementation this session
+2026-04-22,stale_wiki_entries,0,count,storyboard-W17-day3,wiki summary and W17 log current as of today
