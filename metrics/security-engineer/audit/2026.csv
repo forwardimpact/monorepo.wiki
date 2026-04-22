@@ -53,3 +53,7 @@ date,metric,value,unit,run,note
 2026-04-22,audit_topics_covered_ever,5,count,,5/8 ever audited (+cicd-pipeline)
 2026-04-22,findings_count,3,count,,3 findings fixed (justfile audit parity + publish-npm expression injection + publish-skills permissions); 9 observations
 2026-04-22,open_prs_dependabot,0,count,,No open Dependabot PRs
+2026-04-22,open_vulnerabilities,0,count,storyboard-W17-day3,bun audit clean; live Q2 confirmation
+2026-04-22,open_prs_dependabot,0,count,storyboard-W17-day3,0 Dependabot PRs; only PR #460 open (non-Dependabot design approval)
+2026-04-22,audit_topics_covered_ever,5,count,storyboard-W17-day3,5/8 confirmed; PR #481 merged 07:38 UTC (cicd-pipeline audit fix)
+2026-04-22,days_since_topic_audit,0,days,storyboard-W17-day3,cicd-pipeline audited this morning; PR #481 merged
