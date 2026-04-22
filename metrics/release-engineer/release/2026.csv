@@ -102,3 +102,8 @@ date,metric,value,unit,run,note
 2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,map released (0.15.28); 0 remaining
 2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,Quality + Security + Test all green on 07fce41c
 2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24763372936,map released same day as fix commit; 0 days stale
+2026-04-22,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,queue clear post-storyboard; #460 open and already rebased; 6 PRs merged by human today
+2026-04-22,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,no format fixes needed this run
+2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 unreleased changes; all packages fully tagged
+2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,Quality + Test + Security + Publish all green on 050b7331
+2026-04-22,max_package_staleness_days,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24767157614,0 days; most recent release map@v0.15.28 tagged today
