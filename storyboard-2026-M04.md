@@ -337,13 +337,43 @@ running, actual outcome after._
   non-storyboard run — experiment doesn't fire.
 - **By when:** SKILL.md change in this session or PM's next session before any
   non-storyboard run.
-- **Actual outcome:** _[to be recorded after PM's next non-storyboard run]_
+- **Actual outcome (2026-04-22):** **STRUCTURAL GATE LANDED.** PR #473 merged
+  2026-04-22. `kata-product-pr/SKILL.md` now has two-phase sequence with
+  SPEC_DUE check in Phase 2, between discovery and merge actions. Live test
+  pending: PM's April 23 non-storyboard run (SPEC_DUE absent — testing
+  non-interference mode). Expected: gate reads wiki, finds no SPEC_DUE, proceeds
+  without invoking `kata-spec` — this is a ✅ passing result. Full verdict at
+  April 24/25 storyboard.
+
+### Experiment 7 — PM issue closure sprint
+
+- **Obstacle:** Open issues at 11, target ≤7 — zero margin, requires 4 specific
+  closures.
+- **What:** PM executes fix PRs for #476 → #477 → #478 → #438 in sequence
+  during the April 23 non-storyboard run. #438 authored by SE (librc
+  crash-detection fix, `manager.js` lines 298-301, post-`add` PID verification);
+  #476, #477, #478 authored and merged by PM.
+- **Expected outcome (recorded 2026-04-22, before running):**
+  - #476 (`fix(guide): add @forwardimpact/svcpathway to deps`) merged: 11 → 10
+  - #477 (`fix(docs): add fit-process-agents step to Getting Started`) merged: 10 → 9
+  - #478 (status.js empty-agent-index check) merged: 9 → 8
+  - #438 (librc start false-success) merged by PM after SE's PR lands: 8 → 7
+  - `open_issues=8` after PM's April 23 run; `open_issues=7` after SE's #438 PR lands (April 23–24)
+  - `prs_merged=3–4`, `specs_authored=0`, `trivial_fixes_without_pr=0` in PM CSV
+  - Experiment 6 gate: Step 2 records "SPEC_DUE not set — proceeding to merge phase"
+- **Failure mode A:** #478 more complex than expected — PM stops at 8, #438 still
+  gets to 7 when SE's PR lands. April 30 target still met.
+- **Failure mode B:** #438 SE PR not open before PM's run — PM closes 3 issues (→8),
+  #438 merges separately (→7) by April 24–25.
+- **By when:** PM's April 23 run (Experiments 6 + 7 fire together).
+- **Actual outcome:** _[to be recorded after April 23 PM run]_
 
 ### Next review
 
-**2026-04-22** — verify Experiment 6 (PM phase separation: did SKILL.md change
-land? did kata-spec run before merge actions on next PM run?), SE cicd-pipeline
-audit (`audit_topics_covered_ever=5`, justfile sed gap fixed, direct-to-main CI
-bypass confirmed or denied), TW cross-page-consistency (coverage=8/8), IC W17
-log present (first test of DO-CONFIRM gate via PR #451), PR #461 (#437 librpc
-fix) merged (open_issues 14→13), PR #453 and PR #460 human review status.
+**2026-04-24 or 2026-04-25** — verify Experiment 7 (PM April 23 issue closure
+sprint: `open_issues` row in CSV, `gh issue list` count, run log for Experiment 6
+gate result); SE app-security-services audit (`audit_topics_covered_ever=6`,
+wiki commit dated April 23, any HIGH/MEDIUM findings); RE XmR baselines confirmed
+at `sufficient_data` with dedup-filtered analysis; Staff spec 550 `plan implemented`
+on main, spec 570 `design draft` PR open; TW `days_since_oldest_review` first row
+in CSV; PR #460 (spec 510 design approval) human review status.
