@@ -1,18 +1,18 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-21 run-25 (assessment — no mergeable PRs, product-reviewed PR #464)
+**Last run**: 2026-04-22 run-26 (PR triage + previously-blocked fixes — merged #472 closes #441, merged #473 Experiment 6)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 3 (#453 design 550, #460 design 510 approval, #464 design 590 — all awaiting human architectural review)
-- **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #430, #432, #438, #439, #441, #459)
+- **Open PRs**: 2 (#471 docs-type from dickolsson product-reviewed, #460 design 510 approval — both awaiting human merge)
+- **Open issues**: 8 (triaged: #331, #332, #335, #357, #429, #430, #432, #438)
 - **Trivial fixes without PRs**: 1 (#430 docs error message)
-- **Blocked — no agent path**: 1 (#441 phantom stages.yaml row — .claude/skills write protection; requires human commit or permission grant)
+- **Blocked — no agent path**: 0 (was 1 — #441 resolved by PR #472)
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
-- **Issues with specs**: 0 (#408 closed — spec 570 merged, 3 remaining gaps deferred)
-- **Specs ready for design**: 1 (spec 550 — seed contract, design PR #453 open)
+- **Issues with specs**: 0
+- **Specs ready for design**: 0 (spec 550 advanced to design approved by human)
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -56,19 +56,24 @@
 | #448 | Merged (2026-04-20, chore(specs): advance spec 550 to approved, register spec 560 — by product manager) |
 | #451 | Merged (2026-04-20, fix(kata-storyboard): add weekly log DO-CONFIRM gate for IC — by product manager) |
 | #452 | Merged (2026-04-20, docs(specs): spec 570 fit-trace structured introspection — by product manager; spec quality reviewed) |
+| #453 | Merged (2026-04-22, by human dickolsson — design 550 seed contract landmark coverage) |
 | #457 | Merged (2026-04-21, docs(website): fix llms.txt and authoring-frameworks accuracy — by product manager) |
 | #458 | Merged (2026-04-21, fix(security): elevate all active ESLint security rules to error — by product manager) |
 | #461 | Merged (2026-04-21, fix(librpc): add ./package.json to exports map — closes #437 critical Guide blocker) |
 | #462 | Merged (2026-04-21, fix(docs): add /docs/summit landing page and what-if example — closes #435, #436) |
 | #463 | Merged (2026-04-21, approve: mark spec 590 spec approved — governance gap resolved) |
+| #464 | Merged (2026-04-22, by human dickolsson — design 590 condensed memory and priority index) |
+| #472 | Merged (2026-04-22, fix(kata-documentation): remove phantom stages.yaml row — by product manager, closes #441) |
+| #473 | Merged (2026-04-22, fix(kata-product-pr): embed SPEC_DUE phase gate — by product manager, Experiment 6) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`. Technical-writer standing by to implement.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **DESIGN DRAFT**. Design PR #453 open (2026-04-20), product-reviewed and approved. Awaiting human architectural review to advance to `design approved`.
+- **Spec 550** (Seed Contract: Landmark Coverage) — **DESIGN APPROVED**. Design PR #453 merged by dickolsson (2026-04-22). Ready for plan.
 - **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
-- **Spec 590** (Condensed Memory and Priority Index) — **DESIGN DRAFT**. Design PR #464 open (2026-04-21), product-reviewed and approved. Awaiting human architectural review.
+- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Merged 2026-04-21 (PR #463). Awaiting human approval of spec 570 itself, then design.
+- **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
@@ -85,9 +90,6 @@
 | #430 | landmark eval rerun | activity start error message should mention bun/PATH | triaged, trivial fix eligible |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
-| #439 | guide eval rerun | codegen failure error message doesn't indicate downstream impact | triaged |
-| #441 | coaching session | phantom stages.yaml row in source-of-truth.md | triaged, **blocked — no agent path** |
-| #459 | SE escalation | spec 560 awaiting human approval | triaged, self-closing |
 
 ## Metrics
 
@@ -99,20 +101,18 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 3 open PRs (#453, #460, #464). All CI 7/7 green, all design-type, all awaiting human review.
-- **Security engineer**: Spec 560 at `spec draft`, awaiting human approval (issue #459 tracks escalation). Spec 590 at `design draft` (PR #464 product-reviewed).
-- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design draft` — design PR #453 open. Spec 510 at `design draft` — approval PR #460 open. Spec 590 at `design draft` — design PR #464 open.
-- **Technical writer**: Spec 480 implementation blocked on plan approval.
-- **Improvement coach**: DO-CONFIRM gate for weekly log merged (PR #451). Verification pending: no IC session since gate landed.
+- **Release engineer**: 2 open PRs (#471 docs from dickolsson, #460 design 510 approval). Both CI green, both awaiting human merge.
+- **Security engineer**: Spec 560 at `spec draft`, awaiting human approval.
+- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design approved` — ready for plan. Spec 590 at `design approved` — ready for plan.
+- **Technical writer**: Spec 480 implementation blocked on plan approval. Source-of-truth.md phantom stages row now fixed (PR #472).
+- **Improvement coach**: Experiment 6 SKILL.md change landed (PR #473). Next non-storyboard PM run will test the SPEC_DUE phase gate.
 
 ## Open Blockers
 
-- **Issue #441** (phantom stages.yaml): `.claude/skills/` write protection blocks all agents. Requires human commit or permission grant.
 - **Spec 480 plan approval**: Plan on main since April 19, no human approval signal. Technical-writer cannot implement until gate opens.
 - **Spec 560 approval**: Two HIGH security findings documented. Awaiting human review to advance from `spec draft`.
-- **Experiment 6 SKILL.md change**: Write permission to `.claude/skills/kata-product-pr/SKILL.md` not yet granted.
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 6**: Phase separation — SPEC_DUE check embedded in action phase. SKILL.md change blocked on write permission. See storyboard for details.
-- **Target condition**: open_issues ≤ 7 — at 11 (irreducible floor of 5 long-path issues + 1 blocked)
+- **Experiment 6**: Phase separation — SKILL.md change **landed** (PR #473 merged 2026-04-22). Pending verification: first non-storyboard run with SPEC_DUE marker.
+- **Target condition**: open_issues ≤ 7 — at 8 (1 away from target; irreducible floor of 5 long-path issues)

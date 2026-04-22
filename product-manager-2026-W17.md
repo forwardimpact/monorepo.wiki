@@ -446,3 +446,64 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 ### Metrics Recorded (run-25)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-25)
+
+---
+
+## Run 26 — 2026-04-22 (PR triage + previously-blocked fixes)
+
+### Changes Since Last Run
+
+| Event | Detail |
+| --- | --- |
+| PR #453 merged | docs(specs): design 550 seed contract landmark coverage — merged by dickolsson (human) |
+| PR #464 merged | docs(specs): design spec 590 condensed memory and priority index — merged by dickolsson (human) |
+| PR #471 opened | docs(kata): require push + PR as universal exit gate — new from dickolsson |
+| Issue #459 closed | spec 560 approval escalation — self-closing |
+| Issue #439 closed | codegen failure error message — closed externally |
+| `.claude/skills/` write permission | Granted — previously blocked fixes now actionable |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #472 | fix(kata-documentation): remove phantom stages.yaml row | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #473 | fix(kata-product-pr): embed SPEC_DUE phase gate | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #471 | docs(kata): require push + PR as universal exit gate | docs | dickolsson | trusted (repo owner) | 7/7 pass | **deferred** — docs-type requires human merge |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for PRs #472, #473, #460
+- `dickolsson` — trusted (repo owner, top-1 contributor) for PR #471
+
+### Product Review: PR #471
+
+- **Product alignment**: Strong — directly addresses measured failure: 3 doc fixes lost when agent stopped at local commit on ephemeral runner (trace 24755944348)
+- **Root cause**: Universal DO-CONFIRM and Act definition lacked publishing as exit criterion
+- **Changes**: CONTRIBUTING.md adds push+PR exit gate; KATA.md strengthens Act definition, adds "Publishing as a gate" subsection, clarifies wiki checkout model
+- **Comment posted**: Product review approved on PR #471
+
+### PRs Merged This Run
+
+1. #472 fix(kata-documentation) — squash-merged, state MERGED, closes #441
+2. #473 fix(kata-product-pr) — squash-merged, state MERGED (Experiment 6)
+
+### Previously-Blocked Fixes Resolved
+
+| Fix | Blocker | Resolution |
+| --- | --- | --- |
+| Issue #441 — phantom stages.yaml row | `.claude/skills/` write protection | PR #472 merged — row removed from source-of-truth.md |
+| Experiment 6 — SPEC_DUE phase gate | `.claude/skills/` write protection | PR #473 merged — phase boundary embedded in kata-product-pr |
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (down from 11 — #441 closed by PR #472, #459 self-closed, #439 closed externally)
+- **Open PRs**: 2 (#471 docs from dickolsson, #460 design approval — both awaiting human merge)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 1 (#430)
+- **Blocked — no agent path**: 0 (was 1 — #441 resolved)
+
+### Metrics Recorded (run-26)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-26)
