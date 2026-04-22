@@ -593,3 +593,53 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 ### Metrics Recorded (run-28)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-28-eval-guide)
+
+---
+
+## Run 29 — 2026-04-22 (assessment)
+
+### Changes Since Last Run (run-28)
+
+| Event | Detail |
+| --- | --- |
+| PR #474 merged | fix(map): improve supabase CLI not-found error — **closes #430** |
+| PR #471 merged | docs(kata): require push + PR as universal exit gate — merged by human dickolsson |
+| PR #475 merged | feat(justfile): split install into install-bun and install-gh — merged by human |
+| Spec 480 advanced | `plan draft` → `plan approved` (commit `d7148662`, human approval) |
+| Spec 550 advanced | `design approved` → `plan approved` (PR #466 plan written + human approval) |
+| Spec 560 advanced | `spec draft` → `spec approved` (commit `83c83015`, human approval) |
+| Spec 570 reconfirmed | `spec approved` (commit `0e30a696`, human approval confirmation) |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review (unchanged since run-24) |
+
+### Issue Triage
+
+No untriaged issues. All 11 open issues carry the `triaged` label.
+
+### Spec Pipeline State
+
+| Spec | Status | Next Step | Blocked? |
+| --- | --- | --- | --- |
+| 480 | plan approved | Implementation (technical-writer) | No — **unblocked** (was blocked on human approval since April 19) |
+| 510 | design draft | Human approval via PR #460 | Yes — human gate |
+| 550 | plan approved | Implementation | No — **newly ready** |
+| 560 | spec approved | Design | No — **newly ready** |
+| 570 | spec approved | Design | No |
+| 590 | design approved | Plan | No |
+
+### Backlog Snapshot
+
+- **Open issues**: 11 (down from 12 — #430 closed by PR #474)
+- **Open PRs**: 1 (#460 design approval — human gate)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0
+- **Specs ready for work**: 4 (480 implement, 550 implement, 560 design, 590 plan)
+
+### Metrics Recorded (run-29)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-29)

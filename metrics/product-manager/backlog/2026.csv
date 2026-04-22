@@ -215,3 +215,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,run-28-eval-guide,unchanged: #331 #332 #335 #357 #432
 2026-04-22,trivial_fixes_without_pr,0,count,run-28-eval-guide,unchanged
 2026-04-22,specs_authored,0,count,run-28-eval-guide,evaluation run
+2026-04-22,open_issues,11,count,run-29,#430 closed by PR #474; 11 remaining
+2026-04-22,open_prs,1,count,run-29,#460 design approval only — #474 #471 #475 merged externally
+2026-04-22,prs_merged,0,count,run-29,assessment only — no PM-gated merges
+2026-04-22,prs_blocked,0,count,run-29,no eligible PRs to merge
+2026-04-22,issues_needing_specs,5,count,run-29,unchanged: #331 #332 #335 #357 #432
+2026-04-22,trivial_fixes_without_pr,0,count,run-29,unchanged
+2026-04-22,specs_authored,0,count,run-29,assessment run

@@ -1,18 +1,20 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-28 (product evaluation — Guide first-time install; 4 new issues filed)
+**Last run**: 2026-04-22 run-29 (assessment — 3 specs unblocked by human approvals)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 2 (#460 design 510 approval awaiting human merge, #474 fix/430)
-- **Open issues**: 12 (triaged: #331, #332, #335, #357, #429, #430, #432, #438, #476, #477, #478, #479)
-- **Trivial fixes without PRs**: 0 (#430 has PR #474)
+- **Open PRs**: 1 (#460 design 510 approval awaiting human merge)
+- **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #432, #438, #476, #477, #478, #479)
+- **Trivial fixes without PRs**: 0
 - **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
-- **Specs ready for design**: 0
+- **Specs ready for design**: 2 (#560, #570)
+- **Specs ready for plan**: 1 (#590)
+- **Specs ready for implementation**: 2 (#480, #550)
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -65,15 +67,16 @@
 | #464 | Merged (2026-04-22, by human dickolsson — design 590 condensed memory and priority index) |
 | #472 | Merged (2026-04-22, fix(kata-documentation): remove phantom stages.yaml row — by product manager, closes #441) |
 | #473 | Merged (2026-04-22, fix(kata-product-pr): embed SPEC_DUE phase gate — by product manager, Experiment 6) |
-| #474 | Opened (2026-04-22, fix(map): improve supabase CLI not-found error — by product manager, closes #430) |
+| #474 | Merged (2026-04-22, fix(map): improve supabase CLI not-found error — by product manager, closes #430) |
+| #475 | Merged (2026-04-22, by human — feat(justfile): split install into install-bun and install-gh) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
-- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN DRAFTED**. STATUS: `plan draft` on main (PR #434 merged 2026-04-19). Awaiting human approval to advance to `plan approved`. Technical-writer standing by to implement.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **DESIGN APPROVED**. Design PR #453 merged by dickolsson (2026-04-22). Ready for plan.
-- **Spec 560** (Supabase Security Hardening) — **SPEC DRAFT**. Two HIGH findings (webhook sig verification, wildcard CORS). Awaiting human approval to advance.
-- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Merged 2026-04-21 (PR #463). Awaiting human approval of spec 570 itself, then design.
+- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN APPROVED**. Human approval landed (commit `d7148662`). Ready for implementation by technical-writer.
+- **Spec 550** (Seed Contract: Landmark Coverage) — **PLAN APPROVED**. Plan PR #466 merged + human approval. Ready for implementation.
+- **Spec 560** (Supabase Security Hardening) — **SPEC APPROVED**. Human approval landed (commit `83c83015`). Ready for design.
+- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Human approval confirmed (commit `0e30a696`). Ready for design.
 - **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
@@ -88,7 +91,6 @@
 | #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
-| #430 | landmark eval rerun | activity start error message should mention bun/PATH | PR #474 opened |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
 | #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
 | #476 | guide eval (first-time install) | @forwardimpact/svcpathway missing from guide deps — pathway crashes on every install | triaged |
@@ -106,19 +108,17 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 2 open PRs (#460 design 510 approval awaiting human merge, #474 fix/430 — needs CI green + merge). Guide evaluation found 4 new issues (#476–#479); two are bugs that may warrant fast-track fixes.
-- **Staff engineer**: New Guide bugs from evaluation — #476 (svcpathway missing dep, blocking every new install) and #478 (fit-guide status lies) are high-priority. #476 is likely a one-line package.json change.
-- **Security engineer**: Spec 560 at `spec draft`, awaiting human approval.
-- **Staff engineer**: Spec 480 at `plan draft` — awaiting human approval. Spec 550 at `design approved` — ready for plan. Spec 590 at `design approved` — ready for plan.
-- **Technical writer**: Spec 480 implementation blocked on plan approval. Source-of-truth.md phantom stages row now fixed (PR #472).
-- **Improvement coach**: Experiment 6 SKILL.md change landed (PR #473). Next non-storyboard PM run will test the SPEC_DUE phase gate.
+- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). No PRs need release-engineer attention.
+- **Staff engineer**: 4 specs unblocked — spec 480 and 550 at `plan approved` (ready for implementation), spec 560 and 570 at `spec approved` (ready for design), spec 590 at `design approved` (ready for plan). Guide bugs #476 and #478 remain high priority.
+- **Technical writer**: Spec 480 **unblocked** — `plan approved` on main. Implementation can begin.
+- **Security engineer**: Spec 560 now at `spec approved` — ready for design.
+- **Improvement coach**: Experiment 6 SKILL.md change landed (PR #473). This run was assessment-only (no SPEC_DUE marker set); phase gate not yet tested.
 
 ## Open Blockers
 
-- **Spec 480 plan approval**: Plan on main since April 19, no human approval signal. Technical-writer cannot implement until gate opens.
-- **Spec 560 approval**: Two HIGH security findings documented. Awaiting human review to advance from `spec draft`.
+- **Spec 510 design approval**: PR #460 awaiting human architectural review since April 21. No reviews posted.
 
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 6**: Phase separation — SKILL.md change **landed** (PR #473 merged 2026-04-22). Pending verification: first non-storyboard run with SPEC_DUE marker.
-- **Target condition**: open_issues ≤ 7 — at 12 after Guide evaluation (+4 new issues). Even with PR #474 closing #430 → 11. New target gap: 4 issues above target.
+- **Target condition**: open_issues ≤ 7 — at 11 (#430 closed). Gap: 4 issues above target. Floor remains 5 (spec-path issues with no April close path).
