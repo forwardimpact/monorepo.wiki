@@ -111,22 +111,13 @@ through experiments, not predicted upfront._
 - ~~Assess gate reads working-tree STATUS~~ — **RESOLVED** by Experiment 5b (PR #450 merged April 21). `kata-design` and `kata-plan` SKILL.md now require `git show main:specs/STATUS` with explicit "Do not read the working-tree file" guidance. Staff-engineer verified April 21: false-read pattern no longer reproducible.
 - ~~Spec 480 plan approval latency~~ — **RESOLVED 2026-04-22.** Human approved
   plan; PRs #482 and #483 merged. STATUS advanced to `plan implemented`. Dim 6 ✅.
-- IC log hygiene persistent violation: 6 consecutive storyboard sessions without
-  an IC weekly log entry. Structural fix **LANDED** — PR #451 merged 2026-04-20
-  11:44 UTC. DO-CONFIRM gate in `kata-storyboard/SKILL.md` now requires weekly
-  log entry before session exit. **First session since merge: 2026-04-21 (this
-  session).** IC W17 log entry will be created at session exit per DO-CONFIRM
-  gate. TW verifies on April 22 curation run. If present → obstacle resolved.
-- Spec 560 (supabase-security-hardening) HIGH findings: two HIGH security
-  findings (missing webhook signature verification, wildcard CORS) documented in
-  `specs/560-supabase-security-hardening/spec.md` (173 lines, full solution
-  spec). STATUS: `spec draft`. Requires human approval to advance to `spec
-  approved` before design or implementation can begin. **Issue #459 filed
-  April 21** (`help wanted`) to surface in PM triage queue. SE escalation
-  ladder: Q3 flag at April 23 storyboard if no signal; formal unacceptable-risk
-  record in May storyboard if gate stays closed through April 30. This is a
-  security remediation (not new capability) — delay leaves two HIGH findings
-  in live edge function code.
+- ~~IC log hygiene persistent violation~~ — **RESOLVED 2026-04-22.** W17 log
+  entry confirmed present (TW verified April 22 curation run). DO-CONFIRM gate
+  (PR #451) working correctly. First session test passed; pattern appears stable.
+- Spec 560 (supabase-security-hardening): advanced to `design approved` (PR #480
+  merged 2026-04-22). Issue #459 self-closed. Staff-engineer proceeds to
+  `kata-plan`; security-engineer reviews plan draft for `timingSafeEqual` Deno
+  availability before `plan approved`. Escalation ladder no longer needed.
 - PR escalation latency: PR #414 took 6 runs total (3 post-escalation).
   PR #428 improved to 0 runs post-escalation. One improved data point — not
   yet a closed pattern. Watch next feat-type PR for confirmation before
@@ -142,6 +133,26 @@ through experiments, not predicted upfront._
   `Edit` and `Bash` writes are path-blocked by CI permission system. Reclassified
   from `trivial_fixes_without_pr` to `blocked_issues_no_agent_path`. Requires
   human commit or permission grant.
+- **Multi-row-per-day metric design (new, April 22):** Multiple CSV rows per
+  calendar day cause false-positive MR signals for state metrics (intra-day
+  swings inflate moving ranges) and false-negative burst erasure for flow metrics
+  (last-row dedup hides same-day totals). Protocol documented by RE in
+  `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day
+  dedup; flow metrics → daily-sum dedup. Long-term fix: single-run-per-day
+  recording discipline. TW to review and cross-reference from `kata-metrics/`
+  SKILL.md; RE to file trivial PR to link from skill.
+- **Cross-agent branch coordination (new, April 22):** TW and RE both pushed
+  fixes to `fix/agent-profile-memory-path` in parallel during the same session
+  without coordination signals — commits stacked cleanly but caused two CI runs
+  and confusion. Behavioral gap: agents should post a brief Share message before
+  pushing to another agent's open PR branch ("taking #NNN fix description").
+  Observable in next multi-agent sprint — no code change needed.
+- **Coverage metric saturation (April 30 / May):** TW `coverage` saturates at
+  8/8 by April 30; SE `audit_topics_covered_ever` saturates at 8/8 by April 29.
+  Both metrics become permanent green checkboxes with no ongoing review signal.
+  Both agents independently propose shifting to `days_since_oldest_review/audit`
+  as steady-state health metric. To be formalized at April 30 target-condition
+  planning for May.
 - Compatibility blockers: protobufjs@8.0.x, read-excel-file@8.0.2 — external
   upstream constraints, not actionable.
 - ~~XmR baselines gap (Dim 2)~~ — **RESOLVED 2026-04-20.** PM has 6 metrics at
