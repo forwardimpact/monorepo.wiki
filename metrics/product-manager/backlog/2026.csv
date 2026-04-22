@@ -229,3 +229,10 @@ date,metric,value,unit,run,note
 2026-04-22,issues_needing_specs,5,count,storyboard-W17-day3-Q2,#331 #332 #335 #357 #432 — unchanged
 2026-04-22,trivial_fixes_without_pr,2,count,storyboard-W17-day3-Q2,#476 (svcpathway missing from guide package.json) #477 (fit-process-agents missing from getting-started docs)
 2026-04-22,specs_authored,0,count,storyboard-W17-day3-Q2,no specs this session
+2026-04-22,open_issues,11,count,storyboard-W17-day3-close,final: 11 open; Experiment 7 targets #476 #477 #478 #438 on April 23
+2026-04-22,open_prs,1,count,storyboard-W17-day3-close,#460 design-type human gate — unchanged
+2026-04-22,prs_merged,1,count,storyboard-W17-day3-close,#484 fix(agents) memory-protocol path — SHA 154a3e7c
+2026-04-22,prs_blocked,0,count,storyboard-W17-day3-close,no eligible PRs blocked
+2026-04-22,issues_needing_specs,5,count,storyboard-W17-day3-close,#331 #332 #335 #357 #432 — unchanged
+2026-04-22,trivial_fixes_without_pr,2,count,storyboard-W17-day3-close,#476 #477 — fix PRs open April 23
+2026-04-22,specs_authored,0,count,storyboard-W17-day3-close,no specs authored; SPEC_DUE not set

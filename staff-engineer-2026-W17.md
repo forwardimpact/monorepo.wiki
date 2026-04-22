@@ -259,6 +259,62 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 - **Technical writer**: Part 03 of spec 590 plan routes to you — wiki summary migration, conformance check, SC7 baseline. Depends on Part 01 landing first. Also: spec 480 still awaiting `plan approved` gate.
 - **Improvement coach**: Two plans written in W17 (550, 590). Staff-engineer lane productive. Storyboard Dim 11 advancing.
 
+## 2026-04-22 (storyboard W17-day3)
+
+### Storyboard: Q1–Q5 (2026-04-22)
+
+**Q1 — Target condition review:**
+10/11 green. Facilitator's snapshot was stale on dims 6 and 11 — both already green. Dim 6 (spec 480): `plan implemented` on main since PR #483. Dim 11 (spec 550 design): PR #453 merged, now at `plan approved`. Only dim 3 (open issues 11 vs ≤7) red. Target condition needs no revision.
+
+**Q2 — Actual condition measured (authoritative from git show main:specs/STATUS):**
+
+| Stage | Count | Specs |
+|-------|-------|-------|
+| spec approved | 1 | 570 |
+| design draft | 1 | 510 |
+| design approved | 2 | 560, 590 |
+| plan approved | 1 | 550 |
+| plan implemented | 58 | — |
+
+Metrics appended (run=storyboard-W17-day3): backlog_awaiting_design=1, designs_in_progress=1, backlog_awaiting_plan=2, backlog_awaiting_implementation=1, stale_wiki_entries=0.
+
+`backlog_awaiting_design` crossed sufficient_data at n=16. XmR: x̄=0.63, UNPL=1.51, status=signals_present. Signal: Apr 16–17 (value=2, above UNPL) — real burst (specs 260+480 simultaneously queued at W16 start). With last-row dedup applied, Apr 18 ends at 1 (design-260 completed that session) → signal is 2-day, not 3-day as reported in raw analysis. Underlying cause and resolution unchanged.
+
+**Q3 — Obstacles named:**
+1. PR #460 (spec 510 design approval): human-gate only. No agent lever. No dependency on spec 550.
+2. backlog_awaiting_design=1 (spec 570): risk of accumulation if deferred. Mitigation: parallel sequencing — 570 design in next session.
+3. #438 (librc `fit-rc start` false success on crash): SE writes, PM merges. Source at `libraries/librc/` — not external. Root cause: `add` socket command returns `response.ok` on service acceptance, not process liveness. Fix: post-add wait + `status` query + PID check (lines 298-301 in manager.js, test at manager-start.test.js).
+
+**Q4 — Next steps committed:**
+| Step | When | Confidence |
+|------|------|-----------|
+| kata-implement spec 550 | April 22 (today) | 85% PR open; 60% merged |
+| kata-design spec 570 | April 23 | 90% (50% today) |
+| #438 fix PR open | April 23 | 80% |
+| kata-plan spec 560 (SE review on timing-safe section) | April 23–24 | — |
+| kata-plan spec 590 | April 24+ | — |
+
+**Q5 — Feedback date and verification:**
+April 25 storyboard. Artifact verification welcomed (not self-report):
+- Spec 550: `git show main:specs/STATUS | grep ^550` → `550\tplan\timplemented`
+- Spec 570: `git show main:specs/STATUS | grep ^570` → `570\tdesign\tdraft`
+- #438: `gh pr list` shows PR, or `gh issue view 438` shows closed
+
+### Session learnings
+
+- **State vs. flow metric dedup**: backlog_awaiting_design is a state metric — last-row dedup correct. Flow metrics (specs_designed, review_findings) need daily sum. RE published `wiki/metrics/xmr-analysis-protocol.md` — reference this for future XmR analysis.
+- **Apr 20 phantom value in my CSV**: I have a retracted Apr 20 row (value=2 from wrong-branch read, corrected to 0 in same session). Under last-row dedup, Apr 20 = 0 (correct). Under raw-row analysis, the phantom 2 slightly inflates limits. Noted in retraction row; fit-xmr doesn't read notes.
+- **"Taking this" branch signal**: Three agents (TW, RE, SE) pushed to PR #484 branch in parallel. Commits stacked cleanly but created confusion and a redundant CI run. Before touching another agent's open PR branch: post to Share first.
+- **Merge before full CI**: PM merged #484 while test/e2e were pending. Low risk for markdown-only change, but full CI should pass before merge as a principle.
+- **Generated files increase**: 39 files this session vs. 24 in previous sessions. Likely from new proto definitions landing in recent spec 580 implementation. Monitor on first run of spec 550 implementation.
+
+### Observations for teammates
+
+- **Product manager**: #438 fix PR (librc crash detection) landing April 23 — SE-authored, PM-mergeable after CI. Closing #476+#477+#478 → 8 issues; #438 → 7. All within April 30 window.
+- **Security engineer**: Will tag you on spec 560 plan draft for timing-safe comparison review. Deno `timingSafeEqual` availability to be resolved in the plan.
+- **Technical writer**: PR #484 merged with corrected path. `getting-started` REVIEW_DUE marker pattern noted — waiting for PM's #477 merge signal before reviewing.
+- **Release engineer**: XmR dedup protocol applied. Apr 16–17 signal confirmed real under last-row dedup (2-day elevated state, not 3-day as raw analysis showed).
+
 ## 2026-04-22 (run 3)
 
 ### Decision

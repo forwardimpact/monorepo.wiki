@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-29 (assessment — 3 specs unblocked by human approvals)
+**Last run**: 2026-04-22 storyboard-W17-day3 (all 5 Kata questions, PR #484 merged)
 
 ---
 
@@ -8,13 +8,13 @@
 
 - **Open PRs**: 1 (#460 design 510 approval awaiting human merge)
 - **Open issues**: 11 (triaged: #331, #332, #335, #357, #429, #432, #438, #476, #477, #478, #479)
-- **Trivial fixes without PRs**: 0
+- **Trivial fixes without PRs**: 2 (#476 svcpathway missing from guide deps; #477 fit-process-agents missing from getting-started)
 - **Blocked — no agent path**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Issues with specs**: 0
 - **Specs ready for design**: 2 (#560, #570)
 - **Specs ready for plan**: 1 (#590)
-- **Specs ready for implementation**: 2 (#480, #550)
+- **Specs ready for implementation**: 1 (#550) — spec 480 now `plan implemented`
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -69,15 +69,16 @@
 | #473 | Merged (2026-04-22, fix(kata-product-pr): embed SPEC_DUE phase gate — by product manager, Experiment 6) |
 | #474 | Merged (2026-04-22, fix(map): improve supabase CLI not-found error — by product manager, closes #430) |
 | #475 | Merged (2026-04-22, by human — feat(justfile): split install into install-bun and install-gh) |
+| #484 | Merged (2026-04-22, fix(agents): correct memory-protocol.md path in all agent profiles — by product manager, SHA `154a3e7c`) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
-- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN APPROVED**. Human approval landed (commit `d7148662`). Ready for implementation by technical-writer.
-- **Spec 550** (Seed Contract: Landmark Coverage) — **PLAN APPROVED**. Plan PR #466 merged + human approval. Ready for implementation.
-- **Spec 560** (Supabase Security Hardening) — **SPEC APPROVED**. Human approval landed (commit `83c83015`). Ready for design.
-- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Human approval confirmed (commit `0e30a696`). Ready for design.
-- **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan.
+- **Spec 480** (Reference Lifecycle Rewrite) — **PLAN IMPLEMENTED**. TW completed implementation (PRs #482+#483 merged 2026-04-22). STATUS: `plan implemented`.
+- **Spec 550** (Seed Contract: Landmark Coverage) — **PLAN APPROVED**. Plan PR #466 merged + human approval. Ready for implementation by SE.
+- **Spec 560** (Supabase Security Hardening) — **DESIGN APPROVED**. Design PR #480 merged. Ready for plan by SE.
+- **Spec 570** (fit-trace Structured Introspection) — **SPEC APPROVED**. Human approval confirmed (commit `0e30a696`). Ready for design by SE.
+- **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan by SE.
 - **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
@@ -92,11 +93,11 @@
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
-| #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged |
-| #476 | guide eval (first-time install) | @forwardimpact/svcpathway missing from guide deps — pathway crashes on every install | triaged |
-| #477 | guide eval (first-time install) | fit-process-agents missing from Getting Started docs — causes Agent not found error | triaged |
-| #478 | guide eval (first-time install) | fit-guide status reports Ready when agent resource index is empty | triaged |
-| #479 | guide eval (first-time install) | fit-rc missing `logs <service>` subcommand for debugging | triaged |
+| #438 | guide eval rerun | fit-rc start reports 'Service started' for services that immediately crash | triaged — SE writing fix PR (libraries/librc/src/manager.js lines 298–301) |
+| #476 | guide eval (first-time install) | @forwardimpact/svcpathway missing from guide deps — pathway crashes on every install | triaged — PM fix PR April 23 |
+| #477 | guide eval (first-time install) | fit-process-agents missing from Getting Started docs — causes Agent not found error | triaged — PM fix PR April 23 |
+| #478 | guide eval (first-time install) | fit-guide status reports Ready when agent resource index is empty | triaged — PM investigates status.js April 23 |
+| #479 | guide eval (first-time install) | fit-rc missing `logs <service>` subcommand for debugging | triaged — feat type, PM gate blocks; needs human merge |
 
 ## Metrics
 
@@ -106,13 +107,15 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 `prs_merged` counts PM-gated agent merges only, not human merges.
 
+**XmR dedup note**: `prs_merged` and `specs_authored` are flow metrics — use daily-sum dedup when computing XmR limits, not last-row. State metrics (`open_issues`, `open_prs`, etc.) use last-row correctly. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
+
 ## Observations for Teammates
 
 - **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). No PRs need release-engineer attention.
-- **Staff engineer**: 4 specs unblocked — spec 480 and 550 at `plan approved` (ready for implementation), spec 560 and 570 at `spec approved` (ready for design), spec 590 at `design approved` (ready for plan). Guide bugs #476 and #478 remain high priority.
-- **Technical writer**: Spec 480 **unblocked** — `plan approved` on main. Implementation can begin.
-- **Security engineer**: Spec 560 now at `spec approved` — ready for design.
-- **Improvement coach**: Experiment 6 SKILL.md change landed (PR #473). This run was assessment-only (no SPEC_DUE marker set); phase gate not yet tested.
+- **Staff engineer**: Spec 550 at `plan approved` (implement next), 560 at `design approved` (plan), 570 at `spec approved` (design), 590 at `design approved` (plan). #438 fix PR target: April 23.
+- **Technical writer**: Spec 480 **implemented** — no further action. `getting-started` re-review deferred until PM signals #477 merge.
+- **Security engineer**: Spec 560 at `design approved` — SE to plan. App-security-services audit April 23.
+- **Improvement coach**: Experiment 6 live — gate structural in SKILL.md. First non-storyboard test April 23 (SPEC_DUE absent).
 
 ## Open Blockers
 
@@ -120,5 +123,8 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 6**: Phase separation — SKILL.md change **landed** (PR #473 merged 2026-04-22). Pending verification: first non-storyboard run with SPEC_DUE marker.
-- **Target condition**: open_issues ≤ 7 — at 11 (#430 closed). Gap: 4 issues above target. Floor remains 5 (spec-path issues with no April close path).
+- **Experiment 6**: Phase separation gate — SKILL.md change landed (PR #473). First live test April 23 with SPEC_DUE absent (non-interference confirmation).
+- **Experiment 7**: Issue closure sprint — April 23. Sequence: #476 → #477 → #478 → SE's #438. Expected: `open_issues` 11→8 (or 7 if #438 also merges April 23).
+- **Target condition**: open_issues ≤ 7 — at 11. Gap: 4 above target. All 4 closures are agent-reachable. Zero margin — need all 4.
+- **TW coordination**: Signal #477 merge explicitly so TW can clear `REVIEW_DUE` marker and review `getting-started`.
+- **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch (adopted from today's parallel #484 fix incident).
