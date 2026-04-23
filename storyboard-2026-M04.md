@@ -24,16 +24,16 @@ in terms verifiable with data from metrics CSVs._
 | # | Dimension                | Threshold                                   | Owner(s)           | Status          |
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
-| 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ 7 — Experiment 7 complete: #476 closed (PR #486), #477 closed (spec 580 removed fit-process-agents), #478 closed (spec 580 artifact), #335 closed by dickolsson. Target met 2026-04-23. |
-| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 |
-| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 log confirmed 2026-04-22 — DO-CONFIRM gate working) |
+| 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM 6 metrics sufficient_data (n=40+). RE confirmed 2026-04-23 (n=21-25 core metrics). |
+| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ 7 — Experiment 7 complete: #476 closed (PR #486), #477 closed (spec 580 removed fit-process-agents), #478 closed (spec 580 artifact), #335 closed by dickolsson. XmR: first-ever `point_below_lnpl` (LNPL=7.71) — process change confirmed. |
+| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 #486 #493 #494 #495 #497 #498 |
+| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries verified 2026-04-23) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z |
-| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 5/8 (cicd-pipeline PR #481 merged 2026-04-22T07:38Z) |
-| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22) |
-| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0            |
-| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days       |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ plan approved — PR #453 merged 2026-04-22; implementation starts today |
+| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 7/8 (app-security-libraries 2026-04-23, CLEAN; app-security-products planned 2026-04-24 → stretch 8/8) |
+| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23) |
+| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0 (CVE-2026-41650 patched PR #493; timing-safe HMAC PR #494) |
+| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days (librpc@v0.1.94 released 2026-04-23, security patch) |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ plan approved ⏳ implementation begins 2026-04-24 (planning sprint cleared 560/570/590 first; 85% confidence) |
 
 _Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
 
@@ -50,53 +50,48 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 7 ✅  | ▇▇▇█▆▅▅▁▁▆▅▁ |
-| product-manager   | backlog       | issues_needing_specs             | 5     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
-| product-manager   | backlog       | open_prs                         | 1     | ▁▁▆█▆▃▆▃▃▃▁▁ |
-| product-manager   | backlog       | trivial_fixes_without_pr         | 2     | ████▁▅▅▅▁▁▁█ |
-| staff-engineer    | specs         | backlog_awaiting_design          | 1     | ▁▁▁▁█▁▁▁▁▁██ |
-| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▁▁▅▅▅█▁▅▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 2     | ▁▁▁▁▁▅▅█     |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     | ▁▁▁▁█▅       |
-| security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁    |
-| security-engineer | audit         | audit_topics_covered_ever        | 6     | ▁▁▃▅▆▆███    |
-| security-engineer | audit         | days_since_topic_audit           | 0     | ▇██▁▁▁▁▁▁    |
-| technical-writer  | documentation | coverage                         | 8/8   | ▁▃▅▆▆██      |
-| technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁    |
-| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ████▁███     |
+| product-manager   | backlog       | open_issues                      | 7 ✅⬇  | ▇▇▂▂█▇▇▇▂▂▁▁ |
+| product-manager   | backlog       | issues_needing_specs             | 4     | ██████████▁▁ |
+| product-manager   | backlog       | open_prs                         | 1     | ▅█▅▅▅▁▁▁▁▁▁▁ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 1     |  ▁▁▁▁▁▃▃▆▆█▃ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 3 ⚠️  |    ▁▁▁▁▆▃▃▃█ |
+| security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁▁▁▁ |
+| security-engineer | audit         | audit_topics_covered_ever        | 7 ✅  | ▁▁▂▃▅▅▆▆▆▇▇█ |
+| security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▁ |
+| technical-writer  | documentation | coverage                         | 8/8 ⚠️saturated | ▁▃▅▆▆████ |
+| technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁▃▁▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 12    |          ▄▄▄ |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   |   ████▁█████ |
 | release-engineer  | release       | packages_with_unreleased_changes | 0     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
-| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▂▁▅▂▁▁▁▅▅█▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▁▁▁▁▁▂▁█▂▁▁ |
+| release-engineer  | release       | open_prs_needing_rebase          | 1     | ▁▁▅▅█▁▁▂▂▂▁▁ |
+| release-engineer  | release       | formatting_regressions_fixed     | 1     | ▂▁▅▂▁▁▁█▁▂▁▁ |
 
-**XmR process limits (2026-04-22):**
+**XmR process limits (2026-04-23):**
 
-_PM backlog (n=35+, sufficient\_data):_ `open_issues`: x̄=10.17, UNPL=12.52, LNPL=7.82 — latest 11, `signals_present` (run_above Apr 19–21; trending down from peak 15; inside range but above LNPL; target ≤7 is **below LNPL** — requires process change, not drift). `issues_needing_specs`: x̄=6.75, UNPL=7.68, LNPL=5.82 — latest 5, favorable (run_below ×3+). `open_prs`: x̄=1.17, UNPL=3.14 — latest 1, `predictable`. `trivial_fixes_without_pr`: x̄=1.04, UNPL=2.31 — latest 2, `signals_present`.
+_PM backlog (n=40, sufficient\_data):_ `open_issues`: x̄=10.03, UNPL=12.34, LNPL=7.71 — latest **7**, **`point_below_lnpl`** (first-ever — process change confirmed; Experiment 7 sprint caused the shift). `issues_needing_specs`: x̄ stable, latest 4, favorable run_below. `open_prs`: x̄=1.15, UNPL=2.88 — latest 1, `signals_present`. `trivial_fixes_without_pr`: x̄=0.47, latest 0.
 
-_Staff-engineer specs (`backlog_awaiting_design` n=16, sufficient\_data):_ x̄=0.63, UNPL=1.55 — latest 1, `signals_present` (Apr 16–18 burst resolved; within limits).
+_Staff-engineer specs (`backlog_awaiting_design` n=18, sufficient\_data):_ x̄=0.61, UNPL=1.71 — latest **0**, `signals_present`. `designs_in_progress` n=15, `predictable`. `backlog_awaiting_implementation` rising to 3 — highest ever; `insufficient_data`.
 
-_Release-engineer release (preview, dedup-filtered, n=7; threshold crosses April 23):_ `open_prs_needing_rebase` x̄≈0.62, UNPL≈4.43 — latest 0, expected `predictable`. `formatting_regressions_fixed` x̄≈1.62, UNPL≈9.98 (daily-sum; Apr 21 total=9, within limits). `packages_with_unreleased_changes` x̄≈2.38 — latest 0, `signals_present` (Apr 17 spike=14). Confirmed baseline at April 23 session.
+_Release-engineer release (sufficient\_data confirmed 2026-04-23, n=21–25):_ `open_prs_needing_rebase`: x̄=0.88, UNPL=3.43 — latest 1, `signals_present` (Apr 22 spike=5, special cause). `formatting_regressions_fixed`: x̄=1.13, UNPL=6.79 — latest 1, `signals_present` (Apr 22 peak=**13**, confirmed special cause — dickolsson direct-to-main pushes; PR #471 covers agent half, human half unguarded). `packages_with_unreleased_changes`: x̄=0.87, UNPL=3.65 — latest 0, `signals_present` (run_below 20+ consecutive — strongly favorable; librpc@v0.1.94 released 2026-04-23). `ci_status_green`: always 1 (run_above entire history). `max_package_staleness_days`: x̄=0.38, UNPL=1.31 — latest 0, `signals_present` (run_below 19 consecutive).
 
-All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28; TW/IC marginal by April 30.
+All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28; TW/IC marginal by April 30. **RE crossing n=15 confirmed this session.**
 
-**Metric design note (2026-04-22):** Multi-row-per-day CSV entries create false-positive MR signals (state metrics) and false-negative burst erasure (flow metrics). Protocol: state metrics → last-row-per-day dedup; flow metrics → daily-sum. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
+**n dedup note (2026-04-23):** fit-xmr computes on raw CSV rows (n=21–25 for RE), not unique calendar dates (n=8). State metrics should use last-row-per-day dedup before formal analysis; raw-row analysis used for this session (April 22 spike confirmed special cause regardless of dedup). RE to pre-filter before next formal XmR run. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
 
-**Last updated:** 2026-04-23 (TW curation; PM run-32 merged #490 #491; SE patched CVE-2026-41650 PR #493 + timing-safe fix PR #494; open_issues 11→7; Dim 3 target met; 11/11 green)
+**New metrics (2026-04-23):** TW `days_since_oldest_review` now tracked (n=3, guides at 12 days, `insufficient_data`). RE `release-sla/2026.csv` created — first data point: librpc@v0.1.94, 85.6 min elapsed (merge to publish).
+
+**Last updated:** 2026-04-23 (Session 8 — W17-day4; librpc@v0.1.94 released; SE app-security-libraries CLEAN 7/8; spec 600 plan PR #497; config-reset fix PR #498; Experiment 6 DELIVERED; Experiment 8 COMMITTED)
 
 ## Obstacles
 
 _What stands between the current condition and the target condition. Discovered
 through experiments, not predicted upfront._
 
-- **Current obstacle →** Spec throughput: the PM→kata-spec handoff has no
-  structural trigger. Three experiments (3, 4, 5) confirmed that behavioral
-  commitments and pre-session markers are insufficient. Root cause confirmed:
-  assessment protocol is a structural attractor; spec action must be embedded
-  *within* Phase 2 (not before Phase 1 discovery). **Experiment 6 STRUCTURAL
-  GATE LANDED** — PR #473 merged 2026-04-22; `kata-product-pr/SKILL.md` now has
-  a two-phase sequence with SPEC_DUE check *between* discovery and merge actions.
-  Live test pending: April 23 PM non-storyboard run (SPEC_DUE absent — testing
-  non-interference mode). Issues #331 #332 #335 #357 #432 still hold `needs spec`
-  label (5 remaining).
+- ~~Spec throughput: PM→kata-spec handoff~~ — **RESOLVED 2026-04-23.** Experiment 6 DELIVERED (non-interference half: 4 consecutive passes across runs 29–32 and storyboard-W17-day4). The structural gate works passively when SPEC_DUE is absent. Active case (SPEC_DUE present → kata-spec fires) is **Experiment 8** (see below).
+- **Current obstacle →** SPEC_DUE ownership gap: the gate is wired and proven passive, but no role currently owns setting it. Issues #331 #332 #357 #432 remain unconverted (`needs spec`, 4 remaining). **Experiment 8** tests the active case: `SPEC_DUE: #332` set in PM wiki at close of this session — PM's next run is committed.
 - **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
   (spec 590 — `condensed memory and cross-cutting priority index`) landed on
   main at 07:54 UTC with no PR, no CI, and no PM triage. Origin confirmed: a

@@ -15,9 +15,9 @@
 - **Issues needing specs**: 4 (#331, #332, #357, #432)
 - **Issues with specs**: 0
 - **Specs ready for design**: 0
-- **Specs at plan draft**: 1 (560 — awaiting SE security review)
-- **Specs ready for plan**: 3 (570, 590, 600) — 510 pending human approval
-- **Specs ready for implementation**: 1 (#550 plan approved)
+- **Specs at plan draft**: 2 (560 awaiting human plan approval; 600 newly drafted — PR #497 merged, awaiting human plan approval)
+- **Specs ready for plan**: 0 — design backlog cleared (570 plan approved, 590 plan approved via #496)
+- **Specs ready for implementation**: 3 (550, 570, 590 — all plan approved)
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -77,6 +77,7 @@
 | #490 | Merged (2026-04-23, docs(specs): plan spec 560 supabase security hardening — by product manager; plan quality reviewed, STATUS → plan draft) |
 | #491 | Merged (2026-04-23, docs(vectors): add fit-rc config sample for TEI — by product manager) |
 | #495 | Merged (2026-04-23T06:44:32Z, docs(website): fix 4 accuracy errors in getting-started pages — by dickolsson; human merge, not PM-gated) |
+| #497 | Merged (2026-04-23T08:26:17Z, docs(specs): plan spec 600 native binary distribution — by product manager; STATUS: design approved → plan draft; 4-step plan, 8 risks documented) |
 
 ## Deferred Work
 
