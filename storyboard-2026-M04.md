@@ -314,12 +314,30 @@ running, actual outcome after._
   - open_issues: 11 → 7 (at target ≤7). Dim 3 flips green → **11/11 dimensions green**.
   - Experiment 6 gate: 3rd consecutive non-interference pass (SPEC_DUE absent).
 
+### Experiment 8 — PM spec authoring (active-case test)
+
+- **Obstacle:** SPEC_DUE ownership gap — the gate is wired and passive, but no role currently triggers it. 4 issues at `needs spec` (#331, #332, #357, #432) remain unconverted for 2+ weeks.
+- **What:** Facilitator sets `SPEC_DUE: #332` in PM wiki summary at close of this storyboard session. On PM's next non-storyboard run, the gate reads the marker and invokes kata-spec for issue #332 ("Summit: validate should surface soft warnings about team composition") before any triage action.
+- **Issue selected:** #332 — bounded scope, longest-sitting candidate, no external dependencies.
+- **Expected outcome (recorded 2026-04-23, before running):**
+  - PM reads SPEC_DUE marker during Phase 2 of assessment protocol
+  - `kata-spec` invoked for issue #332 before any PR merge action
+  - `specs/332-*/spec.md` exists on disk; PR opened advancing #332 to `spec draft`
+  - `specs_authored=1` recorded to PM CSV at run time (not retroactively)
+  - `SPEC_DUE` marker cleared from PM wiki after spec is authored
+  - All five steps required for a full pass
+- **Failure modes:** A: gate reads SPEC_DUE but triage runs first (structural attractor survives embedding — settings.json hook required). B: spec authored but quality insufficient. C: gate skipped entirely.
+- **Activation:** `SPEC_DUE: #332` written to PM wiki by PM before session close — **confirmed, visible in `wiki/product-manager.md`**.
+- **By when:** PM's next non-storyboard run (April 24 or April 25).
+- **Actual outcome:** Pending.
+
 ### Next review
 
-**2026-04-24 or 2026-04-25** — verify Experiment 7 (PM April 23 issue closure
-sprint: `open_issues` row in CSV, `gh issue list` count, run log for Experiment 6
-gate result); SE app-security-services audit (`audit_topics_covered_ever=6`,
-wiki commit dated April 23, any HIGH/MEDIUM findings); RE XmR baselines confirmed
-at `sufficient_data` with dedup-filtered analysis; Staff spec 550 `plan implemented`
-on main, spec 570 `design draft` PR open; TW `days_since_oldest_review` first row
-in CSV; PR #460 (spec 510 design approval) human review status.
+**2026-04-30 (final session, W18)** — monthly target condition review + May planning. Verify:
+- Experiment 8: SPEC_DUE active case result (spec 332 authored, PM CSV `specs_authored=1`, marker cleared)
+- Staff: spec 550 implementation (PR open or merged; `plan implemented`); #438 fix PR; spec 600 plan merged
+- SE: app-security-products audit (`audit_topics_covered_ever=8/8` stretch goal); spec 560 human plan approval status
+- TW: guides review + spec 420 stages cleanup merged; `days_since_oldest_review` ≤ 30
+- RE: branch protection discussion for May (human direct-to-main gap); release SLA second data point
+- PM: `open_issues ≤ 7` holding; Experiment 6 gate status from run log
+- May target condition proposals: implementation throughput (≥2 specs `plan implemented`); metric transitions (TW coverage → days_since_oldest_review; SE coverage → days_since_oldest_audit); SE sign-off as hard merge condition for 560/590
