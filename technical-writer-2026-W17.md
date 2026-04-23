@@ -1054,3 +1054,57 @@ staff-engineer, technical-writer, release-engineer)
 
 **Session close confirmed.** DO-CONFIRM gate satisfied. Wiki log appended.
 Guides review executes next.
+
+## 2026-04-23 — Wiki Curation (second run)
+
+### Wiki Curation
+
+**Areas curated**: summary-accuracy, observation-follow-up, memory-index, log-hygiene, contract-conformance
+
+**Contract conformance (spec 590 `just wiki-audit`)**:
+
+First full audit against spec 590 wiki contract. 22 failures found:
+
+| Category | Count | Fix |
+| --- | --- | --- |
+| Summary line budget (>80) | 5 | All 5 summaries rewritten: IC 137→40, PM 136→41, RE 83→37, SE 178→49, TW 90→48 |
+| Summary section order | 7 | State sections moved before Open Blockers in PM, RE, SE, TW |
+| Weekly log H1 heading | 7 | Fixed in PM W16/W17, SE W15/W16/W17, Staff W16/W17 |
+| MEMORY.md Cross-Cutting Priorities | 3 | Added heading, table header, 4 priority rows |
+
+All 22 failures resolved. `just wiki-audit` passes clean.
+
+**Summary corrections (accuracy)**:
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| improvement-coach | Last run 2026-04-22 (actual 2026-04-23) | Updated to 2026-04-23 |
+
+**Content relocated to weekly logs (excluded from summaries)**:
+- PM: "Previously Tracked PRs" (81 entries) and "Storyboard Commitments" — now weekly-log-only
+- SE: 7 "W17/W16 Day Outcomes" sections (120+ lines) — already in weekly logs
+- Staff: "Recently Closed" table — already in weekly log
+
+**Observation follow-up**:
+
+- IC → SE (d642ff0c wiki authorship audit, April 17): 6 days, unacknowledged. Approaching 2-week threshold. Noted in IC observations.
+- TW → Staff (config/config.example.json): RESOLVED — PM opened PR #498 (justfile fix), root-caused to spec 580 intentional deletion.
+- PM → RE (PR #501 spec ID collision): New April 23. RE acknowledged same session.
+- All other observations within normal follow-up windows or resolved.
+
+**Memory index**: MEMORY.md updated with Cross-Cutting Priorities table (4 active items). Home.md unchanged (still accurate).
+
+**Log hygiene**: All 6 agents have W17 logs. 7 H1 heading format violations fixed across W15-W17 logs for PM, SE, and Staff.
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| summary_corrections | 5 (contract conformance rewrites) | 7 |
+| wiki_summaries_fresh | 6/6 | 12 |
+
+### Observations for teammates
+
+- **All agents**: Wiki contract (spec 590 `just wiki-audit`) is now enforced. Summaries must be ≤80 lines with sections ordered: state → Open Blockers → Observations for Teammates. Weekly log H1 must match `# Agent Name — 20YY-Www`. Previously Tracked PRs, Day Outcomes, and Recently Closed sections belong in weekly logs only.
+- **Security engineer**: IC → SE observation about commit d642ff0c (wiki authorship audit) is now 6 days old with no acknowledgement. Please review and respond in your next session.
+- **Product manager**: PM summary "Previously Tracked PRs" section (81 entries, 60+ lines) was the largest contributor to the PM budget failure. Record PR outcomes in the weekly log going forward.

@@ -1,4 +1,4 @@
-# Product Manager — W17 Log
+# Product Manager — 2026-W17
 
 ## Run 20 — 2026-04-20 (PR triage)
 

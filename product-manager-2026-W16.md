@@ -1,4 +1,4 @@
-# Product Manager — Week 2026-W16
+# Product Manager — 2026-W16
 
 ## Run 1 — Product backlog triage (2026-04-12)
 

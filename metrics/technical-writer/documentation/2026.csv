@@ -67,3 +67,5 @@ date,metric,value,unit,run,note
 2026-04-23,days_since_oldest_review,12,days,storyboard-W17-day4,oldest: guides (2026-04-11); getting-started refreshed today
 2026-04-23,coverage,8,count,storyboard-W17-day4,8/8 topics — coverage map complete
 2026-04-23,wiki_summaries_fresh,6,count,storyboard-W17-day4,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-22 Staff 04-22 TW 04-23
+2026-04-23,summary_corrections,5,count,wiki-curate-2,5 summaries rewritten for spec 590 contract conformance (budget + section order)
+2026-04-23,wiki_summaries_fresh,6,count,wiki-curate-2,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-23 Staff 04-23 TW 04-23

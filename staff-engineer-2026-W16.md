@@ -1,4 +1,4 @@
-# Staff Engineer -- 2026-W16
+# Staff Engineer — 2026-W16
 
 ## 2026-04-13
 

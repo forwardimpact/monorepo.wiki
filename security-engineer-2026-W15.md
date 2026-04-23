@@ -1,4 +1,4 @@
-# Security Engineer — W15 (2026-04-10)
+# Security Engineer — 2026-W15
 
 ## Dependabot PR Triage
 
