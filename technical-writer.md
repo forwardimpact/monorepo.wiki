@@ -53,7 +53,6 @@ None.
 - PR #460 (spec 510 design approval) — OPEN, awaiting human review.
 - PR #493 (CVE-2026-41650 fast-xml-parser override) — OPEN, SE fix.
 - PR #494 (timing-safe HMAC comparison) — OPEN, SE fix.
-- PR #495 (getting-started accuracy fixes) — OPEN, TW authored.
 
 ## REVIEW_DUE
 
