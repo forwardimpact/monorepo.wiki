@@ -127,3 +127,9 @@ date,metric,value,unit,run,note
 2026-04-23,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,all packages fully released; 0 unreleased changes — only docs/specs since last release
 2026-04-23,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,Quality+Test+Security all green on 23f919ee
 2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,0 unreleased changes; all package tags current
+2026-04-23,packages_released,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,librpc@v0.1.94 (0.1.93 -> 0.1.94) — security patch: timing-safe HMAC
+2026-04-23,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,librpc released; 0 remaining; fast-xml-parser override is root-only (no package release needed)
+2026-04-23,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Quality+Test+Security all green on f567cb52
+2026-04-23,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,1 open PR (#460) — human-blocked; CI green; no rebase needed
+2026-04-23,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,no format fixes needed this run
+2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,librpc@v0.1.94 released same session as merge; 0 days stale
