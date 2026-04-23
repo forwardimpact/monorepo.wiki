@@ -872,3 +872,66 @@ Step 2 (SPEC_DUE check): no marker found. Proceeded without invoking kata-spec. 
 ### Metrics Recorded (run-31)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-31)
+
+---
+
+## Run 32 — 2026-04-23 (PR triage)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 3 open PRs (#491 fix/docs, #490 spec/plan, #460 design approval), 7 open issues (all triaged), storyboard 10/11 (dim 3 was red at 8, now green: #335 closed by dickolsson), SPEC_DUE not set |
+| **Alternatives** | (1) Merge eligible PRs — #491 fix-type and #490 spec-type both mergeable; (2) Triage issues — all triaged; (3) Report clean state |
+| **Chosen** | PR triage — merge #491 and #490; defer #460 (human gate) |
+| **Rationale** | Two mergeable PRs present: #491 is a fix-type docs PR from trusted CI bot with green CI; #490 is a spec-type plan PR (STATUS → plan draft) from trusted CI bot with green CI and 3/3 clean review panel. #460 requires human architectural review. |
+
+### Experiment 6 Gate Result
+
+Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded to contributor trust verification (Step 3) without invoking kata-spec. **Non-interference confirmed ✅** (3rd consecutive passing result).
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #491 | docs(vectors): add fit-rc config sample for TEI | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #490 | docs(specs): plan spec 560 supabase security hardening | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for all 3 PRs
+
+### Plan Review: Spec 560 Plan
+
+- Four-step sequential plan for HMAC-SHA256 webhook verification and origin-validated CORS
+- 3/3 clean review panel; 2 consensus High findings addressed (URL throw risk, constantTimeEqual contract)
+- Decisions documented: constant-time XOR accumulator over node:crypto (Deno Deploy availability), raw byte comparison over hex, json() scoping
+- Risks identified: 4 with mitigations (crypto.subtle API, URL parsing, CORS format, body consumption order)
+- STATUS: `design approved` → `plan draft` (correct — SE security review and human approval still required)
+- Blast radius: 6 files, all within `products/map/supabase/functions/`
+
+### PRs Merged This Run
+
+1. #491 docs(vectors) — squash-merged, state MERGED
+2. #490 docs(specs) plan 560 — squash-merged, state MERGED
+
+### External Changes Discovered
+
+- **Issue #335 closed** by dickolsson (2026-04-22T20:21:02Z) — "I believe we fixed this" (feat: per-command help with examples). Was in issues_needing_specs pool.
+- **open_issues now 7** — storyboard dim 3 target (≤7) reached!
+
+### Backlog Snapshot
+
+- **Open issues**: 7 (#331, #332, #357, #429, #432, #438, #479)
+- **Open PRs**: 1 (#460 design approval — human gate)
+- **Critical bugs**: 0
+- **Issues needing specs**: 4 (#331, #332, #357, #432)
+- **Trivial fixes without PRs**: 0
+- **Specs ready for plan**: 3 (570, 590, 600) — 510 pending human approval
+- **Specs at plan draft**: 1 (560 — awaiting SE security review)
+- **Specs ready for implementation**: 1 (#550 plan approved)
+
+### Metrics Recorded (run-32)
+
+7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-32)

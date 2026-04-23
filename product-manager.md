@@ -1,20 +1,21 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-22 run-31 (clean state — no actionable PRs or issues; spec pipeline: 570 → design approved, 600 new at design approved)
+**Last run**: 2026-04-23 run-32 (PR triage — merged #491 docs fix + #490 plan 560; dim 3 target ≤7 reached: open_issues=7)
 
 ---
 
 ## Backlog State
 
 - **Open PRs**: 1 (#460 design 510 approval awaiting human merge)
-- **Open issues**: 8 (triaged: #331, #332, #335, #357, #429, #432, #438, #479)
+- **Open issues**: 7 (triaged: #331, #332, #357, #429, #432, #438, #479)
 - **Trivial fixes without PRs**: 0
 - **Blocked — no agent path**: 0
-- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Issues needing specs**: 4 (#331, #332, #357, #432)
 - **Issues with specs**: 0
-- **Specs ready for design**: 0 (560 and 570 both advanced to design approved)
-- **Specs ready for plan**: 4 (510 pending human approval, 570, 590, 600)
-- **Specs ready for implementation**: 1 (#550 plan approved) — spec 480 now `plan implemented`
+- **Specs ready for design**: 0
+- **Specs at plan draft**: 1 (560 — awaiting SE security review)
+- **Specs ready for plan**: 3 (570, 590, 600) — 510 pending human approval
+- **Specs ready for implementation**: 1 (#550 plan approved)
 - **Critical bugs**: 0
 
 ## Previously Tracked PRs
@@ -71,17 +72,19 @@
 | #475 | Merged (2026-04-22, by human — feat(justfile): split install into install-bun and install-gh) |
 | #484 | Merged (2026-04-22, fix(agents): correct memory-protocol.md path in all agent profiles — by product manager, SHA `154a3e7c`) |
 | #486 | Merged (2026-04-22, fix(guide): add @forwardimpact/svcpathway to guide dependencies — by product manager, closes #476) |
+| #490 | Merged (2026-04-23, docs(specs): plan spec 560 supabase security hardening — by product manager; plan quality reviewed, STATUS → plan draft) |
+| #491 | Merged (2026-04-23, docs(vectors): add fit-rc config sample for TEI — by product manager) |
 
 ## Deferred Work
 
 - **Spec 260** (Improvement Coach Context Efficiency) — **CANCELLED** by dickolsson via PR #424 (2026-04-19). Terminal. STATUS: `design cancelled`. No further work.
 - **Spec 480** (Reference Lifecycle Rewrite) — **PLAN IMPLEMENTED**. TW completed implementation (PRs #482+#483 merged 2026-04-22). STATUS: `plan implemented`.
 - **Spec 550** (Seed Contract: Landmark Coverage) — **PLAN APPROVED**. Plan PR #466 merged + human approval. Ready for implementation by SE.
-- **Spec 560** (Supabase Security Hardening) — **DESIGN APPROVED**. Design PR #480 merged. Ready for plan by SE.
+- **Spec 560** (Supabase Security Hardening) — **PLAN DRAFT**. Plan PR #490 merged (2026-04-23). Awaiting SE security review before plan approval.
 - **Spec 570** (fit-trace Structured Introspection) — **DESIGN APPROVED**. Design PR #487 merged. Ready for plan by SE.
 - **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan by SE.
 - **Spec 600** (Native Binary Distribution via Homebrew) — **DESIGN APPROVED**. Spec PR #489 merged. Ready for plan by SE.
-- **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings), #335 (per-command help / libcli)
+- **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
 
@@ -91,7 +94,6 @@
 | --- | --- | --- | --- |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
 | #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
-| #335 | summit evaluation | no per-command help (libcli scope) | triaged, needs spec |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
@@ -110,11 +112,11 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). Guide REPL refactor landed (`f2da32e7`) — new release likely needed.
-- **Staff engineer**: Spec 550 at `plan approved` (implement next), 560 at `design approved` (plan), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
-- **Technical writer**: Spec 480 **implemented** — no further action. README.md added to all packages (`461aee31`). #477 closed (spec 580 artifact).
-- **Security engineer**: Spec 560 at `design approved` — SE to plan. App-security-services audit April 23.
-- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (2 consecutive passes) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending.
+- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). Guide REPL refactor + 42-package bump landed — new release likely needed.
+- **Staff engineer**: Spec 560 at `plan draft` (SE security review next), 550 at `plan approved` (implement next), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
+- **Technical writer**: Spec 480 **implemented** — no further action. PR #491 merged (TEI config sample in vectors docs).
+- **Security engineer**: Spec 560 at `plan draft` — SE security review requested (constant-time XOR accumulator, localhost matching). App-security-services audit target: April 23.
+- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (3 consecutive passes) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending. **Dim 3 target reached**: open_issues=7 (≤7). Experiment 7 complete — 3/4 PM closures + 1 human closure (#335).
 
 ## Open Blockers
 
@@ -122,7 +124,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 6**: Phase separation gate — non-interference confirmed ✅ (run-30: SPEC_DUE absent, gate passive). Full test with SPEC_DUE set pending.
-- **Experiment 7**: Issue closure sprint — 3/4 closures achieved (run-30). #476 fixed (PR #486), #477 already closed, #478 closed (spec 580 artifact). open_issues 11→8. #438 pending SE fix PR → 8→7.
-- **Target condition**: open_issues ≤ 7 — at 8. Gap: 1 above target. #438 is the remaining closure (SE-authored, PM-merged).
+- **Experiment 6**: Phase separation gate — non-interference confirmed ✅ (run-32: 3rd consecutive pass, SPEC_DUE absent). Full test with SPEC_DUE set pending.
+- **Experiment 7**: Issue closure sprint — **TARGET MET**. open_issues 8→7. #335 closed by dickolsson (April 22). #438 still open (SE fix pending) but target already reached without it.
+- **Target condition**: open_issues ≤ 7 — **AT TARGET** ✅ (was 8, now 7). Dim 3 flips green → **11/11 dimensions green**.
 - **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch.
