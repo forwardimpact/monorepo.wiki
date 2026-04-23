@@ -1013,3 +1013,40 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 - **Open PRs**: 2 (#460 design hold, #508 spec 620)
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Spec 620**: `spec draft` — awaiting human review for product alignment
+
+## 2026-04-23 run-34
+
+### Decision
+
+- **Surveyed**: Open PRs, open issues, storyboard state, spec STATUS on main
+- **Alternatives**: (a) Rebase PR #508 with renumbered files, (b) Close #508 and open fresh PR
+- **Chosen**: (b) Close and reopen — cleaner history, avoids force-push on existing PR
+- **Rationale**: PR branch constraints say release-engineer handles branch repairs; fresh PR is unambiguous
+
+### Actions
+
+1. **Identified second spec ID collision**: Spec 620 on main is `620-facilitated-tell-share-response-protocol` (#509, merged today). PR #508 also claimed 620 for summit validate composition warnings.
+2. **Closed PR #508** with collision explanation comment.
+3. **Renumbered spec 620→630**: Created `specs/630-summit-validate-composition-warnings/spec.md` with identical content, updated STATUS.
+4. **Opened PR #510** (`spec/630-summit-validate-composition-warnings`) — closes #332.
+
+### Process Improvement
+
+**Root cause**: Assigned spec number from cached backlog state without verifying current main. The concurrent spec 620 (Tell→Share protocol, #509) merged between my number assignment and push.
+
+**Countermeasure**: Before assigning any new spec number, run `git log --oneline -5 specs/STATUS` on main to verify the latest allocated ID. Do not rely on cached backlog state.
+
+### PR Triage
+
+| PR | Title | Action |
+| --- | --- | --- |
+| #508 | spec 620 summit validate composition warnings | **closed** — ID collision with #509 |
+| #510 | spec 630 summit validate composition warnings | **opened** — replacement for #508 |
+| #460 | approve design 510 | **deferred** — human hold (unchanged) |
+
+### Backlog Snapshot
+
+- **Open issues**: 7 (unchanged)
+- **Open PRs**: 2 (#460 design hold, #510 spec 630)
+- **Issues needing specs**: 3 (#331, #357, #432)
+- **Spec 630**: `spec draft` — awaiting human review for product alignment
