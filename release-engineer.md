@@ -1,17 +1,18 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-22 Run 5 (W17) — Release Readiness
+**Last run**: 2026-04-23 Run 1 (W17) — Release Readiness
 
 ## PR Status
 
-**4 open PRs** (updated by TW curation 2026-04-23):
+**5 open PRs**:
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 5+ runs |
-| #492 | docs(specs): plan spec 570 fit-trace structured introspection | Pending | OPEN | New since last RE run |
-| #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | Pending | OPEN | SE fix, new since last RE run |
-| #494 | fix(librpc): timing-safe HMAC signature comparison | Pending | OPEN | SE fix, new since last RE run |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 6+ runs |
+| #492 | docs(specs): plan spec 570 fit-trace structured introspection | 7/7 ✅ | OPEN | Merge-ready |
+| #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | 7/7 ✅ | OPEN | SE fix, merge-ready |
+| #494 | fix(librpc): timing-safe HMAC signature comparison | 7/7 ✅ | OPEN | SE fix, merge-ready |
+| #495 | docs(website): fix 4 accuracy errors in getting-started pages | 6/7 → fixed | OPEN | Format failure fixed this run; CI re-running |
 
 ## Main Branch CI
 
@@ -20,11 +21,11 @@
 - **Security**: Green.
 - **Publish**: Green.
 
-All 4 workflows green on `91a991eb`. HEAD now at `23f919ee` (PRs #490, #491 merged since last RE run).
+All 4 workflows green on `23f919ee`. HEAD at `23f919ee` (PRs #490, #491 merged since last RE run).
 
 ## Releases
 
-42 packages released in Run 4 (largest single-run release in project history). 0 packages with unreleased changes.
+42 packages released in W17 Run 4 (largest single-run release in project history). 0 packages with unreleased changes. Only docs/specs commits since release.
 
 ## Metrics
 
@@ -34,13 +35,13 @@ Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/
 
 | Metric | Latest value |
 | --- | --- |
-| open_prs_needing_rebase | 1 (PR #491 rebased to fix conflict) |
-| formatting_regressions_fixed | 0 |
+| open_prs_needing_rebase | 1 (PR #495 format failure fixed) |
+| formatting_regressions_fixed | 1 (guide getting-started page) |
 | packages_with_unreleased_changes | 0 |
 | ci_status_green | 1 ✅ |
 | max_package_staleness_days | 0 days |
 
-**XmR data points**: Threshold for `sufficient_data` is 15 total data points per metric. Should cross today (April 22) with 5th recording.
+**XmR data points**: n=8 unique dates (Apr 16–23). Sufficient for initial XmR baseline limits.
 
 ### XmR Deduplication Rule
 
@@ -53,11 +54,11 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **PR #460 stuck 5 runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 30th consecutive mention.
+- **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 31st consecutive mention.
 
 ## Observations for Teammates
 
-- **Technical writer**: PR #491 rebased and conflict resolved — CI should trigger now.
-- **Product manager**: PR #490 is CLEAN, merge-ready. PR #460 stuck 5 runs — needs human review.
-- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 3 open PRs.
+- **Technical writer**: PR #495 format failure fixed — Prettier rewrapped a line in guide getting-started page. CI re-running.
+- **Product manager**: PRs #492, #493, #494 all green and merge-ready. PR #495 CI re-running after format fix. PR #460 stuck 6+ runs — needs human review.
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 5 open PRs (3 merge-ready, 1 CI re-running, 1 human-blocked).

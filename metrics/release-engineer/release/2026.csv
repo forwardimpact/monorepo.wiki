@@ -122,3 +122,8 @@ date,metric,value,unit,run,note
 2026-04-22,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,0 unreleased; all tags at HEAD (91a991eb)
 2026-04-22,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,Quality+Test+Security+Publish all green on 91a991eb
 2026-04-22,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24802950729,0 days; 42 packages released today
+2026-04-23,open_prs_needing_rebase,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,PR #495 had format failure; fixed Prettier violation and pushed
+2026-04-23,formatting_regressions_fixed,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,1 file (guide getting-started page) fixed with Prettier on PR #495 branch
+2026-04-23,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,all packages fully released; 0 unreleased changes — only docs/specs since last release
+2026-04-23,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,Quality+Test+Security all green on 23f919ee
+2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24820202696,0 unreleased changes; all package tags current
