@@ -92,17 +92,7 @@ through experiments, not predicted upfront._
 
 - ~~Spec throughput: PM→kata-spec handoff~~ — **RESOLVED 2026-04-23.** Experiment 6 DELIVERED (non-interference half: 4 consecutive passes across runs 29–32 and storyboard-W17-day4). The structural gate works passively when SPEC_DUE is absent. Active case (SPEC_DUE present → kata-spec fires) is **Experiment 8** (see below).
 - **Current obstacle →** SPEC_DUE ownership gap: the gate is wired and proven passive, but no role currently owns setting it. Issues #331 #332 #357 #432 remain unconverted (`needs spec`, 4 remaining). **Experiment 8** tests the active case: `SPEC_DUE: #332` set in PM wiki at close of this session — PM's next run is committed.
-- **Spec pipeline direct-to-main bypass (new, April 21):** Commit `8e3ffb21`
-  (spec 590 — `condensed memory and cross-cutting priority index`) landed on
-  main at 07:54 UTC with no PR, no CI, and no PM triage. Origin confirmed: a
-  Claude agent grounded in kata-trace analysis of two TW runs (wiki reads 25
-  and 17 before first action, 8,375 total wiki lines). Prettier violations only
-  caught because PR #460's rebase failed the `format` check — concrete CI bypass
-  evidence. Spec 590 at `spec draft`; requires human approval before entering
-  staff-engineer design queue. Scope: wiki MEMORY.md content model, tiered
-  memory load protocol, summary/log contracts, kata-wiki-curate skill updates.
-  PRs #454–#456 same governance class (flagged April 20). Awaiting human ruling:
-  PM gate for fix/bug/docs only vs. all spec-pipeline artifacts.
+- **Spec pipeline direct-to-main bypass (April 21):** Commit `8e3ffb21` (spec 590) landed on main with no PR, no CI, no PM triage. PR #471 (push+PR exit gate, merged April 22) addresses the **agent** half only — spec 590 and subsequent plans landed via PR after this date. **Human half unguarded:** dickolsson pushed 4 commits direct-to-main on April 22 (17h after #471 merged) causing `formatting_regressions_fixed=13` (confirmed special cause, above UNPL 6.79). Branch protection (blocking direct human pushes) is the remaining gap — May discussion item requiring dickolsson consent. PRs #454–#456 governance gap: resolved (no further action).
 - ~~Assess gate reads working-tree STATUS~~ — **RESOLVED** by Experiment 5b (PR #450 merged April 21). `kata-design` and `kata-plan` SKILL.md now require `git show main:specs/STATUS` with explicit "Do not read the working-tree file" guidance. Staff-engineer verified April 21: false-read pattern no longer reproducible.
 - ~~Spec 480 plan approval latency~~ — **RESOLVED 2026-04-22.** Human approved
   plan; PRs #482 and #483 merged. STATUS advanced to `plan implemented`. Dim 6 ✅.
