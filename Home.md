@@ -1,1 +1,1 @@
-{% include MEMORY.md %}
+[[_Include:MEMORY]]
