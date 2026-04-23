@@ -106,3 +106,8 @@ date,metric,value,unit,run,note
 2026-04-22,backlog_awaiting_plan,3,count,run-6,specs 570 590 600 at design-approved; 560 now at plan-draft (PR #490)
 2026-04-22,backlog_awaiting_implementation,1,count,run-6,spec 550 at plan-approved
 2026-04-22,stale_wiki_entries,0,count,run-6,wiki summary and W17 log updated this session
+2026-04-23,backlog_awaiting_design,0,count,storyboard-W17-day4,no spec-approved entries without designs
+2026-04-23,designs_in_progress,1,count,storyboard-W17-day4,spec 510 at design-draft (PR #460 human gate)
+2026-04-23,backlog_awaiting_plan,1,count,storyboard-W17-day4,spec 600 at design-approved
+2026-04-23,backlog_awaiting_implementation,3,count,storyboard-W17-day4,specs 550 570 590 at plan-approved
+2026-04-23,stale_wiki_entries,1,count,storyboard-W17-day4,summary file reflects April 22 state

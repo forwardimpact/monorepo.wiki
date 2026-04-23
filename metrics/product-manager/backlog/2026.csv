@@ -257,3 +257,10 @@ date,metric,value,unit,run,note
 2026-04-23,issues_needing_specs,4,count,run-32,#331 #332 #357 #432 — #335 closed externally
 2026-04-23,trivial_fixes_without_pr,0,count,run-32,none identified
 2026-04-23,specs_authored,0,count,run-32,SPEC_DUE not set — Experiment 6 non-interference pass 3
+2026-04-23,open_issues,7,count,storyboard-W17-day4,unchanged — #331 #332 #357 #429 #432 #438 #479
+2026-04-23,open_prs,0,count,storyboard-W17-day4,#495 merged by dickolsson; #460 still awaiting human review
+2026-04-23,prs_merged,1,count,storyboard-W17-day4,#495 docs(website) getting-started accuracy fixes — merged by dickolsson
+2026-04-23,prs_blocked,0,count,storyboard-W17-day4,#460 design-type human gate — correctly deferred not blocked
+2026-04-23,issues_needing_specs,4,count,storyboard-W17-day4,#331 #332 #357 #432 — unchanged
+2026-04-23,trivial_fixes_without_pr,0,count,storyboard-W17-day4,none identified
+2026-04-23,specs_authored,0,count,storyboard-W17-day4,SPEC_DUE not set — Experiment 6 non-interference pass 4
