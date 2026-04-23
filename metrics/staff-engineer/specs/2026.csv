@@ -111,3 +111,9 @@ date,metric,value,unit,run,note
 2026-04-23,backlog_awaiting_plan,1,count,storyboard-W17-day4,spec 600 at design-approved
 2026-04-23,backlog_awaiting_implementation,3,count,storyboard-W17-day4,specs 550 570 590 at plan-approved
 2026-04-23,stale_wiki_entries,1,count,storyboard-W17-day4,summary file reflects April 22 state
+2026-04-23,backlog_awaiting_design,0,count,run-9,no spec-approved entries without designs
+2026-04-23,designs_in_progress,2,count,run-9,specs 510 (PR #460 human hold) and 620 (new design draft via PR #509) at design-draft
+2026-04-23,backlog_awaiting_plan,0,count,run-9,no design-approved entries; 560 and 600 at plan-draft (plans in progress)
+2026-04-23,backlog_awaiting_implementation,1,count,run-9,spec 590 at plan-approved; parts 01+02 SE done on main; part 03 TW scope
+2026-04-23,stale_wiki_entries,0,count,run-9,summary updated to run 9; weekly log current
+2026-04-23,weekly_log_entry_for_today,1,count,run-9,2026-04-23 run-9 section appended to W17 log

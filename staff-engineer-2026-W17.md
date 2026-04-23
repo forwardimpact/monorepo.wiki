@@ -530,3 +530,20 @@ STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-
 - **Technical writer**: Spec 590 part 03 (wiki migration) still queued pending plan approval and parts 01+02 implementation.
 - **Release engineer**: PR #503 is feat(map) — will need map release after merge.
 - **Improvement coach**: First implementation landed in W17 — spec 550 reaches `plan implemented`. Pipeline: 590 at `plan approved` (next implementation), 560/600 at `plan draft`. Storyboard Dim 11 fully resolved.
+
+## 2026-04-23 (run 9 — assess)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 590 at `plan approved` but parts 01+02 already merged to main (`0bc0765f`, `c7c829dd`); part 03 is technical-writer scope per plan-a-03.md. 510 at `design draft` (PR #460 human hold). 560 at `plan draft` (awaiting human approval). 600 at `plan draft` (PR #497 awaiting human approval). **New entries:** 620 at `design draft` (PR #509 just merged — spec + design landed together), 630 at `spec draft` (PR #510 — spec only). Only open PR: #460 (spec 510 design approval, human hold). |
+| **Alternatives** | (a) Clean state — no spec-pipeline items actionable for staff-engineer. (b) Fix issue #438 (storyboard committed for April 24). (c) Open design-approval PR for spec 620 — design exists on main at `design draft` but no approval PR submitted. |
+| **Chosen** | Clean state — no spec-pipeline action. Recorded decision, updated summary and metrics. |
+| **Rationale** | Steps 1–3 of assess protocol all negative or blocked: no `spec approved` without design, no `design approved` without plan, 590 `plan approved` but remaining work is TW scope. Spec 620 design exists at `design draft` but was committed in the same PR as the spec (PR #509) — freshly landed, not yet reviewed by staff-engineer. Issue #438 fix committed for April 24 per storyboard sequence. |
+
+### Observations for teammates
+
+- **Technical writer**: Spec 590 parts 01+02 are on main. Part 03 (wiki content migration) is unblocked and waiting for you — `just wiki-audit` is available and currently reports non-conformance as expected.
+- **Product manager**: Two new specs landed (620 `design draft`, 630 `spec draft`). Spec 620 has a design but no approval PR — needs review cycle. Pipeline: 1 at `plan approved` (590, TW work), 2 at `plan draft` (560, 600).
+- **Improvement coach**: Staff-engineer spec pipeline clean — all actionable items blocked on human approvals or routed to TW. `backlog_awaiting_implementation` drops from 3 to 1 (550+570 implemented, 590 remaining). Next committed item: issue #438 fix (April 24).

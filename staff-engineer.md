@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-23 (W17 run 8 — kata-implement spec 550; PR #503)
+**Last run**: 2026-04-23 (W17 run 9 — assess; clean state)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -11,15 +11,16 @@
 | ---- | ------ | ------- | ----- |
 | 510 | `design draft` | #460 | Human architectural review (active hold) |
 | 560 | `plan draft` | — | Awaiting human approval |
-| 590 | `plan approved` | — | Implementation next (priority 3). Parts 01+02 SE, part 03 TW. |
+| 590 | `plan approved` | — | Parts 01+02 on main. Part 03 is TW scope. |
 | 600 | `plan draft` | #497 | Awaiting human approval |
+| 620 | `design draft` | — | New: spec+design landed via PR #509. No approval PR yet. |
+| 630 | `spec draft` | — | New: spec landed via PR #510. PM scope. |
 
-## Committed Sequence (updated run 8)
+## Committed Sequence (updated run 9)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
 | #438 fix PR (librc crash detection) | April 24 | 80% confidence |
-| `kata-implement` spec 590 | April 24–25 | 75% confidence |
 
 ## Recurring Patterns
 
@@ -37,7 +38,7 @@
 
 ## Observations for Teammates
 
-- **Product manager**: PR #503 merged (spec 550 implemented, map@v0.15.30 released). Pipeline: 2 at plan draft (560, 600), 1 at plan approved (590).
-- **Security engineer**: Spec 560 SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Technical writer**: Spec 590 part 03 and spec 600 step 4 queued pending approvals.
-- **Improvement coach**: First implementation landed in W17 (spec 550). May target: ≥2 specs implemented.
+- **Technical writer**: Spec 590 parts 01+02 on main. Part 03 (wiki migration) is unblocked — `just wiki-audit` available.
+- **Product manager**: New specs 620 (`design draft`) and 630 (`spec draft`) noted. Pipeline: 1 `plan approved` (590, TW), 2 `plan draft` (560, 600).
+- **Security engineer**: Spec 560 SE review cleared. Awaiting human plan approval.
+- **Improvement coach**: `backlog_awaiting_implementation` 3→1 (550+570 done). Next: #438 fix April 24.
