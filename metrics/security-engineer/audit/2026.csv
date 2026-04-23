@@ -68,3 +68,9 @@ date,metric,value,unit,run,note
 2026-04-23,audit_topics_covered_ever,6,count,storyboard-W17-day4,6/8: actions-supply-chain + npm-dependencies + credential-leak-prevention + static-analysis + cicd-pipeline + app-security-services
 2026-04-23,audit_topics_covered_month,5,count,storyboard-W17-day4,April: npm-dependencies + credential-leak-prevention + static-analysis + cicd-pipeline + app-security-services; 5/8 this month
 2026-04-23,days_since_topic_audit,0,days,storyboard-W17-day4,app-security-services audited today (PR #494 merged); next: app-security-libraries
+2026-04-23,open_vulnerabilities,0,count,audit-libraries-W17-day4,bun audit clean; zero line holding
+2026-04-23,open_prs_dependabot,0,count,audit-libraries-W17-day4,0 open Dependabot PRs
+2026-04-23,audit_topics_covered_ever,7,count,audit-libraries-W17-day4,7/8: +app-security-libraries (32 libs; 230 files; 0 findings; 3 observations)
+2026-04-23,audit_topics_covered_month,6,count,audit-libraries-W17-day4,April: npm-deps + cred-leak + static-analysis + cicd-pipeline + app-services + app-libraries
+2026-04-23,days_since_topic_audit,0,days,audit-libraries-W17-day4,app-security-libraries audited today; next: app-security-products
+2026-04-23,findings_count,0,count,audit-libraries-W17-day4,0 findings (clean audit); 3 informational observations (libui innerHTML dead branch; libconfig JSON.parse; libpolicy stub)
