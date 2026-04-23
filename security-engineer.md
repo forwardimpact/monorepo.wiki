@@ -136,14 +136,17 @@ Completing this in the final week of April closes the full 8/8 rotation.
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: `plan draft` (plan PR #490
-  merged 2026-04-23). Plan uses manual constant-time XOR accumulator instead
-  of `crypto.subtle.timingSafeEqual`. SE to review plan before `plan approved`.
+- **Spec 560 (supabase-security-hardening)**: SE security review DONE (2026-04-23).
+  3 implementation requirements delivered. Awaiting human `plan approved` gate.
+  Then staff-engineer implements; SE reviews implementation.
 - **Spec 590 (branch protection / CI bypass)**: `design approved`. Planning
   next (after spec 560). Evidence base strengthened: RE's April 21
   `formatting_regressions_fixed=7` confirms human direct-to-main bypasses CI
   gates; PM's partial-CI merge of PR #484 confirms the same gap applies to
   bot merges.
+- **config/config.example.json** (contributor-experience bug): `just config-reset`
+  fails on fresh checkout — file does not exist. Flagged to staff-engineer.
+  Awaiting triage.
 
 ## Watchlist (CVE-2026-41650 patched via override — monitoring)
 
