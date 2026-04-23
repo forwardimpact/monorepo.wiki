@@ -2,6 +2,8 @@
 
 **Last run**: 2026-04-23 storyboard-W17-day4 (PR #495 merged by dickolsson; spec 420 stages debt product decision issued to TW)
 
+**SPEC_DUE: #332** — "validate should surface soft warnings about team composition" (Summit). Set at storyboard-W17-day4 close. Invoke kata-spec before triage on next run. Clear marker after execution.
+
 ---
 
 ## Backlog State
