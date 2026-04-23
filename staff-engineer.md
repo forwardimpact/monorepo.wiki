@@ -11,27 +11,28 @@
 The staff engineer owns the full spec → design → plan → implement arc for
 approved specs.
 
-## Active Backlog (verified 2026-04-22 against specs/STATUS on spec/560 branch)
+## Active Backlog (verified 2026-04-23 against specs/STATUS on main)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
 | 510 Worktree-Based Agent Isolation | `design draft` | **#460** | Awaiting human architectural review. No agent lever. |
 | 550 Seed Contract Landmark Coverage | `plan approved` | none | Implementation next (priority 3). |
-| 560 Supabase Security Hardening | `plan draft` | **#490** | Plan written this session. SE reviews timing-safe section. |
-| 570 fit-trace Structured Introspection | `design approved` | none | Plan next (priority 2). |
-| 590 Condensed Memory and Priority Index | `design approved` | none | Plan after 570. Run 2's plan lost — needs redo. |
-| 600 Native Binary Distribution | `design approved` | none | New human-authored spec (Dick Olsson, PR #489). |
+| 560 Supabase Security Hardening | `plan draft` | none | Plan merged. Awaiting human approval. |
+| 570 fit-trace Structured Introspection | `plan approved` | none | Implementation (priority 3). |
+| 590 Condensed Memory and Priority Index | `plan approved` | none | Implementation (priority 3). Parts 01+02 SE, part 03 TW. |
+| 600 Native Binary Distribution | `plan draft` | **#497** | Plan written this session. |
 
-## Committed Sequence (post-storyboard, updated run 6)
+## Committed Sequence (storyboard W17-day4, updated run 7)
 
 | Step | When | Confidence |
 | ---- | ---- | ---------- |
-| ~~`kata-plan` spec 560 (tag SE for review)~~ | ~~April 22~~ | ✅ PR #490 |
-| `kata-plan` spec 570 | April 23 | 90% |
-| `kata-plan` spec 590 (redo — run 2 plan lost) | April 23–24 | 85% |
-| `kata-implement` spec 550 | April 24+ | 80% |
-| `kata-plan` spec 600 | April 24+ | 70% (new, not yet sequenced) |
-| #438 fix PR (librc crash detection) | April 23 | 80% (SE-authored) |
+| ~~`kata-plan` spec 560~~ | ~~April 22~~ | ✅ PR #490 |
+| ~~`kata-plan` spec 570~~ | ~~April 22~~ | ✅ PR #492 |
+| ~~`kata-plan` spec 590 (redo)~~ | ~~April 22~~ | ✅ PR #496 |
+| ~~`kata-plan` spec 600~~ | ~~April 23~~ | ✅ PR #497 |
+| `kata-implement` spec 550 | April 24 | 85% |
+| #438 fix PR (librc crash detection) | April 24 | 80% |
+| `kata-implement` spec 570 | April 25–27 | 70% (stretch) |
 
 ## Recently Closed
 
