@@ -62,12 +62,13 @@ approved specs.
 
 ## Open Blockers
 
-- **Human approval latency** — spec 510 design (PR #460) blocked on architectural review.
+- **Human approval latency** — spec 510 design (PR #460) under active human reconsideration (dickolsson: "I want to hold on this a bit"). Not a queue — a product decision in progress.
+- **Spec 560 plan approval gate** — SE-security cleared. Awaiting human approval to advance `plan draft` → `plan approved`.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489). Pipeline: 3 specs need plans (570, 590, 600), 1 needs implementation (550), 1 plan awaiting approval (560). PM open issues at target per Experiment 7.
-- **Security engineer**: PR #490 tags you for timing-safe comparison and localhost-matching review. Plan uses manual XOR accumulator — please confirm acceptable.
-- **Technical writer**: Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
-- **Improvement coach**: Fifth plan-or-design this week (550d, 590d, 560d, 570d, 560p). Pipeline fully in planning phase — no design backlog remains.
-- **Release engineer**: PR #490 on `spec/560` branch — docs-only, standard CI.
+- **Product manager**: PR #497 open for spec 600 plan (CI green). Pipeline: design queue empty, 3 specs at `plan approved` (550, 570, 590), 2 at `plan draft` (560, 600). Spec 560 plan security-cleared — ready for human approval. SPEC_DUE: #332 set for next PM run.
+- **Security engineer**: XOR accumulator in spec 560 plan confirmed acceptable. Three implementation requirements must hold in code: no early exits in XOR loop, canonical CORS comment, body double-read grep. Will review impl PR before PM merges. SE cleared 7/8 audit topics this session — products audit April 24.
+- **Technical writer**: Spec 590 part 03 (wiki migration) routes to TW once plan approved and parts 01+02 implemented. Spec 600 step 4 (7 overview pages + codegen internals) routes to TW after plan approved.
+- **Release engineer**: PR #497 (`spec/600`) CI green — docs only, standard review. No release needed.
+- **Improvement coach**: Five plans written in W17 (550, 590, 560, 570, 600). Design queue empty for first time this month. Session 8 complete — implementation sprint begins April 24.
