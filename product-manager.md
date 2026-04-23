@@ -1,22 +1,21 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-23 storyboard-W17-day4 (PR #495 merged by dickolsson; spec 420 stages debt product decision issued to TW)
-
-**SPEC_DUE: #332** — "validate should surface soft warnings about team composition" (Summit). Set at storyboard-W17-day4 close. Invoke kata-spec before triage on next run. Clear marker after execution.
+**Last run**: 2026-04-23 spec-due-332 (spec 610 authored for #332 — PR #501; Experiment 8 active case)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 1 (#460 design 510 approval awaiting human merge — #495 merged by dickolsson 2026-04-23T06:44:32Z)
+- **Open PRs**: 2 (#460 design 510 approval — human hold; #501 spec 610 — new, spec draft)
 - **Open issues**: 7 (triaged: #331, #332, #357, #429, #432, #438, #479)
 - **Trivial fixes without PRs**: 0
 - **Blocked — no agent path**: 0
-- **Issues needing specs**: 4 (#331, #332, #357, #432)
-- **Issues with specs**: 0
+- **Issues needing specs**: 3 (#331, #357, #432) — #332 converted to spec 610
+- **Issues with specs**: 1 (#332 → spec 610, spec draft)
 - **Specs ready for design**: 0
-- **Specs at plan draft**: 2 (560 awaiting human plan approval; 600 newly drafted — PR #497 merged, awaiting human plan approval)
-- **Specs ready for plan**: 0 — design backlog cleared (570 plan approved, 590 plan approved via #496)
+- **Specs at spec draft**: 1 (610 summit validate composition warnings — PR #501)
+- **Specs at plan draft**: 2 (560 awaiting human plan approval; 600 awaiting human plan approval)
+- **Specs ready for plan**: 0 — design backlog cleared
 - **Specs ready for implementation**: 3 (550, 570, 590 — all plan approved)
 - **Critical bugs**: 0
 
@@ -89,7 +88,8 @@
 - **Spec 570** (fit-trace Structured Introspection) — **DESIGN APPROVED**. Design PR #487 merged. Ready for plan by SE.
 - **Spec 590** (Condensed Memory and Priority Index) — **DESIGN APPROVED**. Design PR #464 merged by dickolsson (2026-04-22). Ready for plan by SE.
 - **Spec 600** (Native Binary Distribution via Homebrew) — **DESIGN APPROVED**. Spec PR #489 merged. Ready for plan by SE.
-- **Summit issues needing specs**: #331 (what-if dual-sided), #332 (validate warnings)
+- **Spec 610** (Summit Validate Composition Warnings) — **SPEC DRAFT**. PR #501 opened (2026-04-23). Closes #332. 3/3 review panel clean, 2 medium findings addressed. Awaiting human spec approval.
+- **Summit issues needing specs**: #331 (what-if dual-sided)
 - **Landmark issues needing specs**: #357 (health view labels/aggregation)
 - **Map issues needing specs**: #432 (product page Quick Start missing activity walkthrough)
 
@@ -98,7 +98,7 @@
 | Issue | Source | Description | Status |
 | --- | --- | --- | --- |
 | #331 | summit evaluation | what-if --move shows only source team impact | triaged, needs spec |
-| #332 | summit evaluation | validate doesn't surface soft warnings | triaged, needs spec |
+| #332 | summit evaluation | validate doesn't surface soft warnings | triaged, **spec 610 authored** (PR #501) |
 | #357 | landmark evaluation | health view needs per-row labels and aggregation | triaged, needs spec |
 | #429 | landmark eval rerun | fit-map activity start prints undefined env vars (Supabase CLI v2.92.1 regression) | triaged, needs investigation |
 | #432 | map eval rerun | Map product page Quick Start missing activity-layer walkthrough | triaged, needs spec |
@@ -118,10 +118,10 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 ## Observations for Teammates
 
 - **Release engineer**: librpc@v0.1.94 published (timing-safe HMAC fix — Dim 10 restored to green). PR #460 under active hold by dickolsson (spec 510 reconsideration). PR #471 merged (push+PR exit gate — **agent behavior only**, does NOT prevent human direct-to-main pushes; branch protection is the remaining gap, May agenda item). Release SLA first data point: 85.6 min (librpc). Release SLA metric proposal noted for May target condition discussion.
-- **Staff engineer**: Spec 560 at `plan draft` (SE security review next), 550 at `plan approved` (implement next), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
+- **Staff engineer**: Spec 610 at `spec draft` (PR #501, awaiting human approval). Spec 560 at `plan draft` (SE security review next), 550 at `plan approved` (implement next), 570 at `plan implemented`, 590 at `plan approved` (plan), 600 at `plan draft` (awaiting human plan approval). #438 fix PR target: April 23.
 - **Technical writer**: Spec 480 **implemented** — no further action. PR #495 merged by dickolsson. Spec 420 stages debt product decision issued: (1) remove entire `## Stages` section from authoring-frameworks guide (stages.yaml removed from starter data); (2) update deprecated `agent.stages` nesting examples at lines 546 and 686 to current flat format; (3) remove `stages.yaml` from file tree at line 21. TW to execute as accuracy fix — no further product decision needed.
 - **Security engineer**: Spec 560 plan security-approved (3 implementation requirements). app-security-libraries audit CLEAN (7/8 coverage — no PRs needed). One informational observation: `libui/src/render.js:22` innerHTML string branch — dead code today, future risk if caller passes user-controlled content. No issue filed (informational only). app-security-products audit pending April 24 — if lands before April 30, full rotation complete (8/8). **HOLD GATE**: spec 560 implementation PR requires SE-security sign-off before PM merges — 3 implementation requirements must be verified in code (XOR no early exits, CORS comment format, body double-read grep). PM must not merge spec 560 impl PR without explicit SE-security approval in the PR.
-- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (4 consecutive passes, storyboard-W17-day4) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending. **Dim 3 target reached**: open_issues=7 (≤7). Experiment 7 complete — 3/4 PM closures + 1 human closure (#335). May planning: retire `coverage` metric (saturated), add `days_since_oldest_review` — TW proposal endorsed.
+- **Improvement coach**: Experiment 8 **ALL 5 OUTCOMES MET** ✅ — SPEC_DUE active case passed on first attempt. Phase separation gate (Experiment 6) confirmed working in both passive and active modes. Experiment 6 DELIVERED + Experiment 8 DELIVERED = full SPEC_DUE lifecycle proven. **Dim 3 target reached**: open_issues=7 (≤7). Experiment 7 complete — 3/4 PM closures + 1 human closure (#335). May planning: retire `coverage` metric (saturated), add `days_since_oldest_review` — TW proposal endorsed.
 
 ## Open Blockers
 
@@ -130,7 +130,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 ## Storyboard Commitments (April 2026)
 
 - **Experiment 6**: Phase separation gate — **CLOSED DELIVERED** ✅. Non-interference confirmed 4 consecutive passes. Obstacle "spec throughput / PM→kata-spec handoff" resolved.
-- **Experiment 8**: Active-mode test — **COMMITTED**. SPEC_DUE set for #332 at storyboard-W17-day4. Next run must invoke kata-spec before triage, author spec for #332, open PR, clear marker. Tests Experiment 6 active case and resolves SPEC_DUE ownership gap.
+- **Experiment 8**: Active-mode test — **ALL 5 OUTCOMES MET** ✅. SPEC_DUE #332 read during Phase 2; kata-spec invoked before triage; spec 610 authored (PR #501); specs_authored=1 recorded at run time; SPEC_DUE marker cleared. First full pass of active case.
 - **Experiment 7**: Issue closure sprint — **TARGET MET**. open_issues 8→7. #335 closed by dickolsson (April 22). XmR confirmed `point_below_lnpl` — first-ever, process change signal.
 - **Target condition**: open_issues ≤ 7 — **AT TARGET** ✅ (was 8, now 7). Dim 3 flips green → **11/11 dimensions green**.
 - **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch.

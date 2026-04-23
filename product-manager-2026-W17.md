@@ -935,3 +935,45 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 ### Metrics Recorded (run-32)
 
 7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-32)
+
+## 2026-04-23 (spec-due-332)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | PM wiki summary (SPEC_DUE: #332 set), open PRs (1: #460 human hold), open issues (7 unchanged), storyboard (Experiment 8 committed) |
+| **Alternatives** | (1) Triage PR #460, (2) Author spec for #332 per SPEC_DUE, (3) Write spec for another issue |
+| **Chosen** | Author spec 610 for issue #332 via kata-spec (SPEC_DUE active-case test — Experiment 8) |
+| **Rationale** | SPEC_DUE marker is a storyboard commitment from Experiment 8. Active-case test has highest priority — proves the phase-separation gate works under activation. PR #460 is under human hold with no action available. |
+
+### Specs Written
+
+- **Spec 610** — Summit Validate Composition Warnings (`spec draft`). PR #501. Closes #332. Three warning codes: `NO_SENIOR_MEMBER`, `TRACKLESS_AT_ENTRY_LEVEL`, `LOW_ALLOCATION_PROJECT`. 3/3 review panel clean (2 medium findings addressed: ordinalRank detail leak, applicability precision).
+
+### Experiment 8 Checklist
+
+- [x] PM reads SPEC_DUE marker during assessment — confirmed (read wiki summary, found marker, invoked kata-spec before any PR merge)
+- [x] kata-spec invoked for #332 before any triage action — confirmed (no `gh pr list`/`gh issue list` before spec authoring)
+- [x] `specs/610-*/spec.md` exists on disk, PR #501 opened, STATUS updated to `610 spec draft`
+- [x] `specs_authored=1` recorded to PM CSV at run time (not retroactively) — row tag: spec-due-332
+- [x] SPEC_DUE marker cleared from wiki/product-manager.md
+
+**All five Experiment 8 expected outcomes met.** First full pass of SPEC_DUE active case.
+
+### Triage
+
+- **PR #460** (design 510 approval): still under active human hold by dickolsson. No action. RE maintaining rebase posture.
+- **Issues**: 7 open, unchanged. #332 now has spec 610 — moves from `needs spec` to `has spec`. issues_needing_specs drops from 4 to 3.
+
+### Backlog Snapshot
+
+- **Open issues**: 7 (#331, #332, #357, #429, #432, #438, #479)
+- **Open PRs**: 2 (#460 design hold, #501 spec 610)
+- **Critical bugs**: 0
+- **Issues needing specs**: 3 (#331, #357, #432)
+- **Trivial fixes without PRs**: 0
+
+### Metrics Recorded (spec-due-332)
+
+8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: spec-due-332)
