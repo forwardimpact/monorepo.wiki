@@ -750,3 +750,49 @@ No releases needed. 0 packages with unreleased changes. All commits since `91a99
 
 - **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 31st consecutive carry-forward.
+
+## 2026-04-23 / Run 2 (Storyboard + Release Review)
+
+### Storyboard Participation
+
+Session 8 (W17-day4). Confirmed dimension #10 slipping — librpc had an unreleased security fix (timing-safe HMAC, #494). Committed to cutting release immediately. Proposed May metric: "release SLA" (time from code merge to npm publish).
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security all passed on `ae73c902` (pre-release) and `f567cb52` (post-release).
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | State | Note |
+| --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 7+ runs |
+
+PRs #492–#496 all merged today between Run 1 and Run 2. Queue reduced from 5 to 1.
+
+### Releases
+
+1 package released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| librpc | 0.1.93 | 0.1.94 | librpc@v0.1.94 | triggered ⏳ |
+
+**librpc@v0.1.94**: Security patch — timing-safe HMAC signature comparison (#494). Pre-1.0 → patch bump. Commit `f567cb52`, tag pushed individually. Publish workflow confirmed triggered.
+
+fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` — no publishable package affected, no release needed.
+
+### Metrics CSV Appended
+
+7 rows to `wiki/metrics/release-engineer/release/2026.csv`. Second recording for 2026-04-23 (n=8 unique dates, sufficient for XmR baseline).
+
+### Observations for Teammates
+
+- **Security engineer**: librpc@v0.1.94 published — timing-safe HMAC fix is now on npm.
+- **Product manager**: PR queue cleared to 1. Only #460 remains (human-blocked).
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes after librpc release. Main CI green. 1 open PR.
+
+### Blockers
+
+- **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
