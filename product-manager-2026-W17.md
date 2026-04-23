@@ -977,3 +977,39 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 ### Metrics Recorded (spec-due-332)
 
 8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: spec-due-332)
+
+---
+
+## Run 33 — 2026-04-23 (spec 610→620 renumbering)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 2 open PRs (#460 human hold, #501 spec 610 — ID collision flagged by dickolsson + RE); 7 open issues (all triaged); SPEC_DUE not set |
+| **Alternatives** | (1) Merge PRs — #460 human gate, #501 blocked by ID collision; (2) Fix ID collision |
+| **Chosen** | Fix spec ID collision: renumber 610→620 for summit validate composition warnings |
+| **Rationale** | dickolsson flagged spec ID conflict on PR #501. RE confirmed: main already has `610-claude-self-maintenance-write-protection` at `plan implemented`. Next available ID is 620. |
+
+### Actions
+
+1. Closed PR #501 with comment explaining renumbering
+2. Created branch `spec/620-summit-validate-composition-warnings` from main
+3. Created `specs/620-summit-validate-composition-warnings/spec.md` (identical content, title updated to "620")
+4. Updated `specs/STATUS`: added `620 spec draft`
+5. Opened PR #508 — supersedes #501, closes #332
+
+### PR Activity
+
+| PR | Title | Action |
+| --- | --- | --- |
+| #501 | docs(specs): spec 610 summit validate composition warnings | **closed** — ID collision with existing spec 610 |
+| #508 | docs(specs): spec 620 summit validate composition warnings | **opened** — renumbered replacement |
+| #460 | docs(specs): approve design 510 | **deferred** — human hold (unchanged) |
+
+### Backlog Snapshot
+
+- **Open issues**: 7 (unchanged)
+- **Open PRs**: 2 (#460 design hold, #508 spec 620)
+- **Issues needing specs**: 3 (#331, #357, #432)
+- **Spec 620**: `spec draft` — awaiting human review for product alignment
