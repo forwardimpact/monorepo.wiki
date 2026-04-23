@@ -484,3 +484,49 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/600`. PR #497.
 - **Technical writer**: Step 4 of spec 600 plan routes to you — 7 overview pages + codegen internals page. Can start once plan approved. Also: spec 590 part 03 still queued.
 - **Release engineer**: Spec 600 workflow interacts with publish-npm.yml (parallel, no conflict) and publish-macos.yml (race handled). Will need `HOMEBREW_TAP_PAT` secret and external tap repo created before first release tag.
 - **Improvement coach**: Fourth plan this week (550, 590, 560, 570 plans + 600 plan today = 5 plans in W17). Design-approved backlog fully cleared. Pipeline shifts to implementation next session.
+
+## 2026-04-23 (run 2)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 550, 590 at `plan approved` (need implementation). 570 advanced to `plan implemented` since last run. 560, 600 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). 610 at `spec draft` (PM scope). |
+| **Alternatives** | (a) Implement spec 550 — `plan approved`, priority 3, storyboard committed. (b) Implement spec 590 — `plan approved`, priority 3. (c) Wait — no priority 1 or 2 items. |
+| **Chosen** | kata-implement for spec 550. |
+| **Rationale** | No priority 1 (design) or priority 2 (planning) items exist. Spec 550 is the committed next step in storyboard sequence, lower-numbered, and directly fixes a broken first-time Landmark experience (8 of 12 views empty after seed). |
+
+### Spec implemented: 550 — Seed Contract: Landmark Coverage
+
+STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-landmark-coverage`. PR #503.
+
+**Changes (8 files, +437/-6):**
+1. Comments path fix — `renderGetDXComments` now writes to `getdx/snapshots-comments/{id}.json` (was `getdx/snapshots/{id}/comments.json`)
+2. Evidence transform — new `transformEvidence()` reads `getdx/evidence.json`, resolves person→artifact via round-robin, inserts with delete-then-insert idempotency
+3. Orchestrator — evidence appended after GitHub in transform chain
+4. Verify — reports evidence + getdx_snapshot_comments counts
+5. Transform command — gains `case "evidence"` and evidence reporting in `case "all"`
+6. Seed — reports evidence transform results
+7. Package export — `./activity/transform/evidence` added
+8. Test — 6 test cases (happy path, idempotency, missing file, marker_text fallback, insert error, empty array)
+
+**Deviations from plan:**
+- Extracted `buildRows()` helper to satisfy complexity lint (max 15) — plan had single function
+- Added `insertError` parameter to fake client and insert-error test case — not in plan but addressed review panel finding
+- Fixed seed.test.js fake to return errors for missing storage files — necessary for evidence transform's try/catch to work correctly in seed context
+
+**Review panel (5/5):**
+- Consensus High (3/5): `inserted` misreported on insert error → fixed (return 0 on error)
+- Consensus High (3/5): no insert-error test → added test case
+- Consensus Medium (4/5): idempotency test weak → strengthened with row-content assertion
+- Consensus Medium (3/5): duplicate delete branches → consolidated to single delete before conditional
+- Consensus Medium (3/5): unguarded JSON.parse → dismissed (generator bug should surface; CONTRIBUTING.md: no defensive code)
+- Minority High (2/5): delete error not checked → fixed (check + return error)
+
+### Observations for teammates
+
+- **Product manager**: PR #503 open for spec 550 implementation. `backlog_awaiting_implementation` drops from 3 to 2 (550 done, 590 remaining). Spec 570 already `plan implemented`.
+- **Security engineer**: No security surface in this change — synthetic data pipeline only.
+- **Technical writer**: Spec 590 part 03 (wiki migration) still queued pending plan approval and parts 01+02 implementation.
+- **Release engineer**: PR #503 is feat(map) — will need map release after merge.
+- **Improvement coach**: First implementation landed in W17 — spec 550 reaches `plan implemented`. Pipeline: 590 at `plan approved` (next implementation), 560/600 at `plan draft`. Storyboard Dim 11 fully resolved.
