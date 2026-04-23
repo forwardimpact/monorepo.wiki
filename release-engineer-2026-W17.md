@@ -796,3 +796,38 @@ fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` 
 
 - **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
+
+### Q3 Findings (Storyboard W17-day4)
+
+**Q3.1 — April 22 `formatting_regressions_fixed` = 13 (confirmed special cause, UNPL=6.79)**
+
+Root cause: 4 direct-to-main pushes by dickolsson without running `bun run check:fix`:
+
+| Commit | Change | Violations |
+|--------|--------|-----------|
+| `f2da32e7` | Guide REPL rewrite | libformat/src/index.js, libformat/test/libformat.test.js |
+| `181eebe1` | MCP tool identifier resolution | services/mcp/prompts/guide-default.md |
+| `9aaeddb0` | Vectors internals page | website/docs/internals/vectors/index.md |
+| `461aee31` | README.md additions | 8 README.md files |
+
+Same assignable cause as April 21 (spec 590 direct commit, 7 files). Both events are human-direct-to-main without local Prettier. PR #471 (push+PR exit gate) was opened in response to April 21 — if it holds, April 22 should be the last occurrence.
+
+**Q3.2 — n discrepancy resolved**
+
+`n=8 unique dates` ≠ `n=23–25 rows`. fit-xmr counts raw rows; my stated n was dates. Under last-row-per-date dedup (correct protocol for state metrics), effective n=8. Going forward: pre-filter CSV to one row per date before XmR analysis.
+
+**Q3.3 — PR #460 correction**
+
+Not "stuck" — **active human hold**. dickolsson commented April 22: *"I want to hold on this a bit, and think about whether or not we really need this."* Product decision in deliberation, not passive queue. Correct posture: keep PR rebased and green, stop flagging as stuck.
+
+**Q3.4 — Release SLA metric design (proposed for May)**
+
+- **Type**: Flow (time per release event, not state snapshot)
+- **Schema**: `date,package,merge_sha,publish_run_id,elapsed_minutes`
+- **New file**: `wiki/metrics/release-engineer/release-sla/2026.csv`
+- **Initial ceiling**: ≤240 minutes (4 hours)
+- **Rationale**: `max_package_staleness_days` covers "is anything aging?"; SLA covers "how fast are we shipping?" — complementary questions.
+
+### Metrics CSV Appended (Q3)
+
+6 additional rows appended for Q3 storyboard measurements.

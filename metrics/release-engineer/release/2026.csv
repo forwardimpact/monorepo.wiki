@@ -133,3 +133,8 @@ date,metric,value,unit,run,note
 2026-04-23,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,1 open PR (#460) — human-blocked; CI green; no rebase needed
 2026-04-23,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,no format fixes needed this run
 2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,librpc@v0.1.94 released same session as merge; 0 days stale
+2026-04-23,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Q3 storyboard — 0 format fixes needed this run; Apr 22 spike of 13 traced to 4 direct-to-main pushes by dickolsson (same pattern as Apr 21)
+2026-04-23,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Q3 storyboard — PR #460 active human hold (dickolsson deliberating); not a rebase issue
+2026-04-23,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Q3 storyboard — 0; librpc@v0.1.94 publish confirmed success (run 24824374172)
+2026-04-23,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Q3 storyboard — all 5 workflows success on f567cb52
+2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24824149683,Q3 storyboard — 0 days; publish confirmed success
