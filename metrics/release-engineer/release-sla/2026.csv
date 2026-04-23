@@ -1,0 +1,2 @@
+date,package,merge_sha,publish_run_id,elapsed_minutes,note
+2026-04-23,librpc,233db071,24824374172,85.6,fix(librpc): timing-safe HMAC — merge 06:45Z publish done 08:11Z
