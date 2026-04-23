@@ -99,14 +99,8 @@ through experiments, not predicted upfront._
 - ~~IC log hygiene persistent violation~~ — **RESOLVED 2026-04-22.** W17 log
   entry confirmed present (TW verified April 22 curation run). DO-CONFIRM gate
   (PR #451) working correctly. First session test passed; pattern appears stable.
-- Spec 560 (supabase-security-hardening): advanced to `design approved` (PR #480
-  merged 2026-04-22). Issue #459 self-closed. Staff-engineer proceeds to
-  `kata-plan`; security-engineer reviews plan draft for `timingSafeEqual` Deno
-  availability before `plan approved`. Escalation ladder no longer needed.
-- PR escalation latency: PR #414 took 6 runs total (3 post-escalation).
-  PR #428 improved to 0 runs post-escalation. One improved data point — not
-  yet a closed pattern. Watch next feat-type PR for confirmation before
-  removing this obstacle.
+- Spec 560 (supabase-security-hardening): plan at `plan draft` (PR #490 merged 2026-04-23). **SE security review CLEARED** — approved with 3 implementation requirements: (a) XOR byte loop no early exits; (b) CORS comment with canonical origin format; (c) post-patch grep for body double-read. Awaiting **human plan approval** to advance STATUS to `plan approved`. Implementation PR requires SE-security sign-off before PM merges (hard gate, in PM wiki).
+- PR escalation latency: PR #414 took 6 runs total (3 post-escalation). PR #428 improved to 0 runs post-escalation. One improved data point — not yet a closed pattern. PR #460 (spec 510): **active human hold** — dickolsson commented "want to hold on this a bit, and think about whether or not we really need this" (2026-04-22). Not stuck — being deliberately reconsidered. RE maintaining rebase-and-green posture; no agent action appropriate while human deliberates.
 - Spec 510 design approval: `design draft` on main but no PR was ever opened
   for human review. **RESOLVED (structural gap).** PR #460 opened by
   staff-engineer April 21 — STATUS `510 design draft → design approved`. PR is
