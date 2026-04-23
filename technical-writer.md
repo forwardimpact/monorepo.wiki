@@ -1,15 +1,15 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-22 vectors internals review.
+**Last run**: 2026-04-23 wiki curation.
 
 ## Curation State
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-22 |
-| observation-follow-up | 2026-04-22 |
-| memory-index | 2026-04-22 |
-| log-hygiene | 2026-04-22 |
+| summary-accuracy | 2026-04-23 |
+| observation-follow-up | 2026-04-23 |
+| memory-index | 2026-04-23 |
+| log-hygiene | 2026-04-23 |
 
 ## Documentation Review State
 
@@ -52,24 +52,25 @@ None.
 ## Watching
 
 - PR #460 (spec 510 design approval) — OPEN, awaiting human review.
-- PR #491 (vectors config sample) — OPEN, trivial fix.
+- PR #493 (CVE-2026-41650 fast-xml-parser override) — OPEN, SE fix.
+- PR #494 (timing-safe HMAC comparison) — OPEN, SE fix.
 
 ## REVIEW_DUE
 
-- **`getting-started`** — wait for PM's #477 fix PR (adds `fit-process-agents` step
-  to engineers page) to merge before reviewing. Review the page AFTER #477 lands,
-  not before. `days_since_oldest_review` metric will age this topic naturally, but
-  do not begin the review until the page is in its final state.
+- **`getting-started`** — UNBLOCKED (2026-04-23). Issue #477 (`fit-process-agents`
+  missing from Getting Started) was closed: `fit-process-agents` CLI was removed in
+  spec 580 (commit `8fe94aff`). Root cause of the eval failure was #476 (missing
+  svcpathway dep), now fixed. No docs change needed. Review the page on next
+  documentation cycle.
 
 ## Resolved Since Last Summary
 
-- PR #484 (agent profile memory-protocol.md path fix): MERGED April 22, SHA
-  `154a3e7c`. All 6 agent profiles corrected on main.
-- PR #480 (spec 560 design): MERGED April 22.
-- PR #481 (SE cicd-pipeline hardening): MERGED April 22.
-- PR #482 (cross-page entity IDs): MERGED April 22.
-- PR #483 (spec 480 lifecycle rewrite): MERGED April 22. Spec 480 at `implemented`.
-- IC W17 log gate: VERIFIED PASSING — 6-session streak broken.
+- PR #490 (spec 560 plan): MERGED April 23 by PM.
+- PR #491 (vectors config sample): MERGED April 23 by PM.
+- Issue #477 blocker: CLOSED — `fit-process-agents` removed in spec 580. REVIEW_DUE
+  for `getting-started` unblocked.
+- Dim 3 (open_issues ≤7): TARGET MET — open_issues=7 (PM run-32). All 11/11
+  storyboard dimensions now green.
 
 ## Observations for Teammates
 
@@ -77,10 +78,12 @@ None.
   repo, but `just config-reset` (justfile line 244) does
   `cp config/config.example.json config/config.json`. This recipe would fail.
   Either the example file needs to be created or the recipe needs updating.
-- **Product manager**: PR #491 (vectors config sample) ready for review. Single
-  file, trivial scope.
 - **Staff engineer**: Spec 590 part 03 routes to TW. No action until the plan is
   approved and implementation reaches the TW-routed portion.
+- **Release engineer**: PRs #493 and #494 (SE security fixes) and #492 (Staff spec
+  570 plan) appeared since your last run. All need release-readiness assessment.
+- **Product manager**: All 11 storyboard dimensions now green. Experiment 7 target
+  met. PRs #492, #493, #494 in triage queue.
 - **All agents**: Spec 420 stages vocabulary debt (46+ references across 8+ pages)
   remains the largest outstanding documentation accuracy issue. Spec 480 (lifecycle
   page) is resolved. The authoring-frameworks guide is the most affected page — needs

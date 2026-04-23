@@ -4,13 +4,14 @@
 
 ## PR Status
 
-**3 open PRs**:
+**4 open PRs** (updated by TW curation 2026-04-23):
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 5 runs |
-| #490 | docs(specs): plan spec 560 supabase security hardening | 7/7 ✅ | CLEAN | Merge-ready |
-| #491 | docs(vectors): add fit-rc config sample for TEI | Pending | OPEN | Rebased (conflict resolved); CI triggering |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 5+ runs |
+| #492 | docs(specs): plan spec 570 fit-trace structured introspection | Pending | OPEN | New since last RE run |
+| #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | Pending | OPEN | SE fix, new since last RE run |
+| #494 | fix(librpc): timing-safe HMAC signature comparison | Pending | OPEN | SE fix, new since last RE run |
 
 ## Main Branch CI
 
@@ -19,7 +20,7 @@
 - **Security**: Green.
 - **Publish**: Green.
 
-All 4 workflows green on `91a991eb` (HEAD).
+All 4 workflows green on `91a991eb`. HEAD now at `23f919ee` (PRs #490, #491 merged since last RE run).
 
 ## Releases
 

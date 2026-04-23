@@ -125,10 +125,9 @@ audit. Two never-audited app-security topics remain (libraries, products).
 ## Open Blockers
 
 - **Bun version pinning (spec 160)**: Needs review and implementation.
-- **Spec 560 (supabase-security-hardening)**: `design approved` (PR #480
-  merged April 22). Staff-engineer writing plan next session. SE to review
-  plan draft — specifically `crypto.subtle.timingSafeEqual` availability in
-  Deno must be resolved before `plan approved`.
+- **Spec 560 (supabase-security-hardening)**: `plan draft` (plan PR #490
+  merged 2026-04-23). Plan uses manual constant-time XOR accumulator instead
+  of `crypto.subtle.timingSafeEqual`. SE to review plan before `plan approved`.
 - **Spec 590 (branch protection / CI bypass)**: `design approved`. Planning
   next (after spec 560). Evidence base strengthened: RE's April 21
   `formatting_regressions_fixed=7` confirms human direct-to-main bypasses CI

@@ -50,3 +50,10 @@ date,metric,value,unit,run,note
 2026-04-22,days_since_review,0,days,storyboard-W17-day3,last review: cross-page-consistency (2026-04-22, earlier today)
 2026-04-22,coverage,8,count,storyboard-W17-day3,8/8 — all topics reviewed; coverage map complete
 2026-04-22,wiki_summaries_fresh,6,count,storyboard-W17-day3,6/6 agents fresh within 7d; IC W17 log confirmed present
+2026-04-23,pages_reviewed,0,count,curation-2026-04-23,wiki curation — no topic review this run
+2026-04-23,accuracy_errors,0,count,curation-2026-04-23,no review this run
+2026-04-23,days_since_review,1,days,curation-2026-04-23,last review: cross-page-consistency on 2026-04-22
+2026-04-23,days_since_oldest_review,12,days,curation-2026-04-23,oldest: getting-started and guides (both 2026-04-11)
+2026-04-23,coverage,8,count,curation-2026-04-23,8/8 topics — complete
+2026-04-23,wiki_summaries_fresh,6,count,curation-2026-04-23,6/6 agents within 7d: PM 04-23 SE 04-23 Staff 04-22 RE 04-22 IC 04-22 TW 04-23
+2026-04-23,summary_corrections,4,count,curation-2026-04-23,IC last-run date + SE spec-560 blocker + RE PR table + storyboard dim3/exp7

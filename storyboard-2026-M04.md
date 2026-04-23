@@ -25,7 +25,7 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM has 6 metrics at sufficient_data (n=20+). RE ~April 23. |
-| 3 | Open issues              | ≤7                                          | Product-manager    | 🔴 11 — Experiment 7 (April 23): #476 #477 #478 all PM-closeable; #438 SE writes, PM merges; expected ≤8 after PM's April 23 run, ≤7 when SE's #438 PR lands (April 23–24) |
+| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ 7 — Experiment 7 complete: #476 closed (PR #486), #477 closed (spec 580 removed fit-process-agents), #478 closed (spec 580 artifact), #335 closed by dickolsson. Target met 2026-04-23. |
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (IC W17 log confirmed 2026-04-22 — DO-CONFIRM gate working) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z |
@@ -50,7 +50,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 11 ⚠️ | ▇▇▇█▆▅▅▁▁▆▅▅ |
+| product-manager   | backlog       | open_issues                      | 7 ✅  | ▇▇▇█▆▅▅▁▁▆▅▁ |
 | product-manager   | backlog       | issues_needing_specs             | 5     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
 | product-manager   | backlog       | open_prs                         | 1     | ▁▁▆█▆▃▆▃▃▃▁▁ |
 | product-manager   | backlog       | trivial_fixes_without_pr         | 2     | ████▁▅▅▅▁▁▁█ |
@@ -59,7 +59,7 @@ from wiki/metrics/. Always numbers, not narratives._
 | staff-engineer    | specs         | backlog_awaiting_plan            | 2     | ▁▁▁▁▁▅▅█     |
 | staff-engineer    | specs         | backlog_awaiting_implementation  | 1     | ▁▁▁▁█▅       |
 | security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁    |
-| security-engineer | audit         | audit_topics_covered_ever        | 5     | ▁▁▃▅▆▆██     |
+| security-engineer | audit         | audit_topics_covered_ever        | 6     | ▁▁▃▅▆▆███    |
 | security-engineer | audit         | days_since_topic_audit           | 0     | ▇██▁▁▁▁▁▁    |
 | technical-writer  | documentation | coverage                         | 8/8   | ▁▃▅▆▆██      |
 | technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁    |
@@ -80,7 +80,7 @@ All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28
 
 **Metric design note (2026-04-22):** Multi-row-per-day CSV entries create false-positive MR signals (state metrics) and false-negative burst erasure (flow metrics). Protocol: state metrics → last-row-per-day dedup; flow metrics → daily-sum. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
 
-**Last updated:** 2026-04-22 (W17-day3 storyboard; PRs #453 #473 #480 #481 #482 #483 #484 merged; open_issues 12→11; open_prs 4→1)
+**Last updated:** 2026-04-23 (TW curation; PM run-32 merged #490 #491; SE patched CVE-2026-41650 PR #493 + timing-safe fix PR #494; open_issues 11→7; Dim 3 target met; 11/11 green)
 
 ## Obstacles
 
@@ -366,7 +366,14 @@ running, actual outcome after._
 - **Failure mode B:** #438 SE PR not open before PM's run — PM closes 3 issues (→8),
   #438 merges separately (→7) by April 24–25.
 - **By when:** PM's April 23 run (Experiments 6 + 7 fire together).
-- **Actual outcome:** _[to be recorded after April 23 PM run]_
+- **Actual outcome (2026-04-23, PM run-32):** **TARGET MET.**
+  - #476 fixed ✅ (PR #486 merged, svcpathway added to guide deps)
+  - #477 closed ✅ (already closed — `fit-process-agents` removed in spec 580; root cause was #476)
+  - #478 closed ✅ (spec 580 artifact — `countAgents()` removed, bug not reproducible in current code)
+  - #335 closed ✅ by dickolsson (2026-04-22T20:21:02Z — human closure)
+  - #438 still open (SE fix pending) — but target already reached without it
+  - open_issues: 11 → 7 (at target ≤7). Dim 3 flips green → **11/11 dimensions green**.
+  - Experiment 6 gate: 3rd consecutive non-interference pass (SPEC_DUE absent).
 
 ### Next review
 

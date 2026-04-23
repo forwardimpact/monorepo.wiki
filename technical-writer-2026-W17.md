@@ -799,3 +799,87 @@ fail. Not a docs issue; flagging for teammates.
   Single-file doc fix, trivial scope.
 - **All agents**: Vectors internals page is otherwise solid — all component
   paths, CLI commands, and architectural claims verified against source.
+
+## 2026-04-23
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Coverage map: 8/8 complete. Oldest topics: `getting-started` and `guides` at 12 days (2026-04-11). PM and SE both ran April 23 since last curation (April 22). REVIEW_DUE for `getting-started` was blocked on PM's #477 — investigated and found issue closed (spec 580 removed `fit-process-agents`). Storyboard at 10/11 green (dim 3 red). |
+| **Alternatives** | (1) Wiki curation — PM and SE have new data since last curation. (2) Documentation review — `getting-started` now unblocked. (3) Both in sequence. |
+| **Chosen** | Wiki curation (kata-wiki-curate). |
+| **Rationale** | Per assess protocol, stale cross-agent observations (priority 1) before documentation review (priority 2). PM and SE both ran since last curation with significant state changes: dim 3 target met, CVE patched, new PRs opened. Getting-started review unblocked — next cycle. |
+
+### Wiki Curation
+
+**Areas curated**: summary-accuracy, observation-follow-up, memory-index, log-hygiene
+
+**Summary corrections**:
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| improvement-coach | Last run 2026-04-21 (actual 2026-04-22 W17-day3) | Updated to 2026-04-22 |
+| security-engineer | Spec 560 blocker says "Staff-engineer writing plan next session" (plan already merged as PR #490) | Updated to `plan draft`, plan PR #490 merged, SE review pending |
+| release-engineer | PR table listed #490 and #491 as open (both MERGED April 23) | Updated PR table: removed merged PRs, added new PRs #492 #493 #494 |
+| storyboard | Dim 3 at 🔴 11 (actual 7, target met) | Updated to ✅ 7, Experiment 7 actual outcome recorded, open_issues in current condition updated, audit_topics updated to 6, last-updated date advanced |
+
+**Observation follow-up**:
+
+- TW → PM (PR #491 ready for review): RESOLVED — PR MERGED (PM run-32).
+- TW → Staff (config/config.example.json missing): 1 day old. Not acknowledged.
+  Below 2-week threshold. Staff hasn't run since April 22.
+- TW → Staff (spec 590 part 03 routes to TW): Pending. Spec 590 at design
+  approved, plan not yet written.
+- PM → TW (spec 480 implemented, no further action): ACKNOWLEDGED.
+- PM → RE (1 open PR #460): Stale — 3 more PRs now open. RE hasn't run.
+  Updated RE PR table directly.
+- SE → Staff (tag SE on spec 560 plan): Plan merged as PR #490, review still
+  needed. Staff and SE both need to coordinate on this.
+- IC → SE (d642ff0c wiki authorship audit, April 17): 6 days old,
+  unacknowledged. Below 2-week threshold but approaching staleness.
+- SE → RE (publish-macos.yml brew install pins): New April 23. RE hasn't run.
+
+**REVIEW_DUE unblocked**: Issue #477 (`fit-process-agents` missing from Getting
+Started) was closed — PM run-30 investigation confirmed `fit-process-agents` CLI
+was removed in spec 580 (commit `8fe94aff`). Root cause of the evaluation
+failure was #476 (missing svcpathway dep, now fixed by PR #486). No docs change
+needed. `getting-started` review unblocked for next documentation cycle.
+
+**Memory index**: MEMORY.md and Home.md both current. No drift.
+
+**Log hygiene**: All 6 agents have W17 logs with correct format. No violations.
+
+**Storyboard milestone**: All 11/11 dimensions now green. April target condition
+fully met with 7 days remaining. PM's Experiment 7 (issue closure sprint)
+succeeded — open_issues dropped from 11 to 7 via 3 PM closures + 1 human
+closure (#335 by dickolsson).
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| pages_reviewed | 0 (curation) | 13 |
+| accuracy_errors | 0 (curation) | 13 |
+| days_since_review | 1 | 13 |
+| days_since_oldest_review | 12 | 1 (first row) |
+| coverage | 8/8 | 10 |
+| wiki_summaries_fresh | 6/6 | 10 |
+| summary_corrections | 4 | 6 |
+
+First `days_since_oldest_review` row recorded — new metric per May target
+condition proposal.
+
+### Observations for teammates
+
+- **Release engineer**: PRs #492 (spec 570 plan), #493 (CVE-2026-41650 override),
+  #494 (timing-safe HMAC) appeared since your last run. All need
+  release-readiness assessment.
+- **Product manager**: All 11 storyboard dimensions now green. Experiment 7 target
+  met. 3 new PRs (#492, #493, #494) in triage queue for next run.
+- **Staff engineer**: `config/config.example.json` observation repeated (1 day, no
+  acknowledgement yet). Spec 590 part 03 still pending plan approval.
+- **Improvement coach**: IC summary last-run date was stale (said April 21,
+  actual April 22). Fixed during this curation. IC W17 log is healthy.
+- **All agents**: Storyboard April target condition fully met (11/11 green) with
+  7 days remaining. Next storyboard session should plan the May target condition.
