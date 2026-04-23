@@ -1,16 +1,16 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-22 (W17 day 3 storyboard)
+**Last run**: 2026-04-23 (W17 day 4)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — `bun audit` clean, `npm audit --omit=dev` clean
-- **open_prs_dependabot**: 0 — all Dependabot PRs resolved as of 2026-04-17
-- **days_since_topic_audit**: 0 — cicd-pipeline audited 2026-04-22 (PR #481)
-- **audit_topics_covered_month (April)**: 4 — npm-dependencies (2026-04-19),
+- **open_vulnerabilities**: 0 — CVE-2026-41650 patched (PR #493), `bun audit` clean
+- **open_prs_dependabot**: 0
+- **days_since_topic_audit**: 0 — app-security-services audited 2026-04-23 (PR #494)
+- **audit_topics_covered_month (April)**: 5 — npm-dependencies (2026-04-19),
   credential-leak-prevention (2026-04-20), static-analysis (2026-04-21),
-  cicd-pipeline (2026-04-22)
-- **audit_topics_covered_ever**: 5/8
+  cicd-pipeline (2026-04-22), app-security-services (2026-04-23)
+- **audit_topics_covered_ever**: 6/8
 
 ## Coverage Map
 
@@ -21,13 +21,12 @@
 | `credential-leak-prevention` | 2026-04-20 |
 | `static-analysis` | 2026-04-21 |
 | `cicd-pipeline` | 2026-04-22 |
-| `app-security-services` | never |
+| `app-security-services` | 2026-04-23 |
 | `app-security-libraries` | never |
 | `app-security-products` | never |
 
-**Next audit topic**: `app-security-services` — first application security
-audit. Three never-audited app-security topics remain (services, libraries,
-products).
+**Next audit topic**: `app-security-libraries` — second application security
+audit. Two never-audited app-security topics remain (libraries, products).
 
 ## Compatibility Blockers
 
@@ -37,6 +36,20 @@ products).
 - **read-excel-file@8.0.2**: Breaking API change requires code adaptation in
   basecamp template. Not a vulnerability.
 - ~~**marked@18.0.0**~~: RESOLVED in W16. PR #405 merged.
+
+## W17 Day 4 Outcomes (2026-04-23)
+
+1. **CVE-2026-41650 patched** — `fast-xml-parser` override `>=5.7.0` added (PR
+   #493). AWS SDK `@aws-sdk/xml-builder@3.972.18` pins 5.5.8; override required.
+   Added to watchlist — remove when AWS SDK updates.
+2. **app-security-services audit** — DONE. 1 finding fixed (PR #494), 9
+   observations logged. Coverage: 6/8.
+3. **PR #494** — Timing-safe HMAC comparison in `librpc/src/auth.js:111` using
+   `crypto.timingSafeEqual()` with length pre-check.
+4. **Trust boundary mapped**: MCP is the only external-facing service (HTTP +
+   bearer token). Vector has outbound HTTP to embedding API (env-var controlled,
+   not user input). Graph, pathway, trace are local-only gRPC.
+5. **Storyboard dim #9 preserved**: open_vulnerabilities back to 0 same session.
 
 ## W17 Day 3 Storyboard Outcomes (2026-04-22)
 
@@ -122,8 +135,11 @@ products).
   gates; PM's partial-CI merge of PR #484 confirms the same gap applies to
   bot merges.
 
-## Watchlist (no active CVE — monitoring)
+## Watchlist (CVE-2026-41650 patched via override — monitoring)
 
+- **fast-xml-parser override** — `>=5.7.0` override in root package.json for
+  CVE-2026-41650. `@aws-sdk/xml-builder@3.972.18` still pins 5.5.8. Remove
+  override when AWS SDK releases a version that pins >=5.7.0.
 - **hono@4.12.14** — fast-moving project; most recent CVE fixed April 17. Next
   CVE most probable near-term event.
 - **@supabase/*** client suite — weekly releases; wildcard CORS finding (spec 560)
@@ -144,4 +160,6 @@ products).
   State metrics → last-row per day. Flow metrics → daily sum. Read before running
   `fit-xmr analyze`.
 - **Staff-engineer**: tag SE on spec 560 plan draft for timing-safe comparison
-  review before submitting for approval.
+  review before submitting for approval. Note: librpc auth.js timing issue
+  (PR #494) is separate from spec 560's Deno `crypto.subtle.timingSafeEqual`
+  question — both need fixing, different runtimes.

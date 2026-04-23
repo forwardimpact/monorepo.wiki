@@ -15,3 +15,5 @@ date,metric,value,unit,run,note
 2026-04-21,open_prs_dependabot,0,count,storyboard-W17-day2,0 open Dependabot PRs confirmed via gh pr list
 2026-04-22,prs_triaged,0,count,storyboard-W17-day3,No open Dependabot PRs; daily zero-row recording
 2026-04-22,open_prs_dependabot,0,count,storyboard-W17-day3,0 open Dependabot PRs confirmed via gh pr list — only PR #460 open (non-Dependabot)
+2026-04-23,prs_triaged,0,count,vuln-fix-W17-day4,No Dependabot PRs; direct vulnerability fix via override
+2026-04-23,open_prs_dependabot,0,count,vuln-fix-W17-day4,0 open Dependabot PRs

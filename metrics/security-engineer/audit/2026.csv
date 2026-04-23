@@ -57,3 +57,9 @@ date,metric,value,unit,run,note
 2026-04-22,open_prs_dependabot,0,count,storyboard-W17-day3,0 Dependabot PRs; only PR #460 open (non-Dependabot design approval)
 2026-04-22,audit_topics_covered_ever,5,count,storyboard-W17-day3,5/8 confirmed; PR #481 merged 07:38 UTC (cicd-pipeline audit fix)
 2026-04-22,days_since_topic_audit,0,days,storyboard-W17-day3,cicd-pipeline audited this morning; PR #481 merged
+2026-04-23,open_vulnerabilities,0,count,vuln-fix-W17-day4,CVE-2026-41650 patched via override (PR #493); bun audit clean
+2026-04-23,audit_topics_covered_ever,5,count,vuln-fix-W17-day4,No new audit topic today — vulnerability fix took priority
+2026-04-23,days_since_topic_audit,1,days,vuln-fix-W17-day4,cicd-pipeline audited yesterday (2026-04-22)
+2026-04-23,audit_topics_covered_ever,6,count,audit-W17-day4,app-security-services audited; 1 finding fixed (PR #494 timing-safe HMAC)
+2026-04-23,days_since_topic_audit,0,days,audit-W17-day4,app-security-services audited today
+2026-04-23,findings_count,1,count,audit-W17-day4,1 medium finding (timing-safe HMAC comparison); 9 observations

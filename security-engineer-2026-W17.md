@@ -1,4 +1,4 @@
-# Security Engineer — W17 (2026-04-20 – 2026-04-21)
+# Security Engineer — W17 (2026-04-20 – 2026-04-23)
 
 ## credential-leak-prevention Audit (2026-04-20)
 
@@ -335,3 +335,109 @@ Specific focus: `timingSafeEqual` resolved, no string-comparison fallback.
   Policy-level violation. Technical enforcement (spec 590) would prevent this.
 - Spec 590 currently at `design approved` — plan work next session (SE, after
   spec 560 plan).
+
+## 2026-04-23
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `bun audit`: 1 moderate vulnerability (fast-xml-parser <5.7.0, CVE-2026-41650, GHSA-gh4j-gqv2-49f6, CVSS 6.1). `gh pr list --label dependencies`: 0 open Dependabot PRs. Storyboard dim #9 (open_vulnerabilities=0) flipped red. |
+| **Alternatives** | (1) Patch vulnerability via override — immediate, restores dim #9. (2) App-security-services audit — planned for today per storyboard Q4. (3) Wait for AWS SDK to update `@aws-sdk/xml-builder` — no ETA, leaves vulnerability open. |
+| **Chosen** | Patch vulnerability first (option 1), then proceed to app-security-services audit (option 2). |
+| **Rationale** | Vulnerability is priority 1 per agent profile — supersedes planned audit. Storyboard dim #9 must stay green. AWS SDK has not updated `@aws-sdk/xml-builder@3.972.18` (latest version still pins `fast-xml-parser` to exactly `5.5.8`). Override is the correct remediation. |
+
+### Vulnerability Fix — fast-xml-parser CVE-2026-41650
+
+**Advisory:** GHSA-gh4j-gqv2-49f6 — XMLBuilder XML Comment and CDATA Injection
+via Unescaped Delimiters. CVSS 6.1 (moderate). Fixed in fast-xml-parser >=5.7.0.
+
+**Root cause:** `@aws-sdk/xml-builder@3.972.18` (latest version) pins
+`fast-xml-parser` to exactly `5.5.8`. No AWS SDK release includes the fix yet.
+
+**Fix:** Added `"fast-xml-parser": ">=5.7.0"` to root package.json overrides.
+Resolves to 5.7.1. PR #493 opened.
+
+**Verification:**
+- `bun audit`: 0 vulnerabilities
+- `just audit-vulnerabilities`: 0 vulnerabilities
+- `bun pm ls --all | grep fast-xml-parser`: single 5.7.1 (no duplicates)
+- `bun run check`: passes
+- `bun run test`: 0 failures
+
+**Watchlist update:** `@aws-sdk/xml-builder` added — when AWS SDK releases a
+version that pins `fast-xml-parser>=5.7.0`, the override can be removed.
+
+### app-security-services Audit (2026-04-23)
+
+**Topic**: app-security-services — first application security audit, selected per
+coverage map (never audited). Sixth topic overall (6/8). Pre-scoped in W17-day3
+storyboard: MCP is the primary external trust boundary, vector has SSRF surface,
+graph/pathway/trace are local-only gRPC.
+
+### Trust Boundary Map
+
+| Service | Protocol | Exposure | Trust Level |
+| --- | --- | --- | --- |
+| **mcp** | HTTP + MCP SDK | External (Claude Code entry point) | Untrusted input |
+| **vector** | gRPC + outbound HTTP | Internal + outbound to embedding API | Mixed |
+| **graph** | gRPC only | Internal | Trusted (behind auth) |
+| **pathway** | gRPC only | Internal | Trusted (behind auth) |
+| **trace** | gRPC only | Internal | Trusted (behind auth) |
+
+### Scope
+
+Audited all source files across 5 services (mcp, vector, graph, pathway, trace):
+14+ files totaling ~1,600 lines. OWASP Top 10 areas checked: injection (shell,
+SQL, template), broken auth, sensitive data exposure, security misconfiguration
+(CORS, headers), vulnerable components, insufficient logging, SSRF, insecure
+deserialization. All gRPC proto definitions reviewed for unbounded fields.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities (after CVE-2026-41650 patch, PR #493) |
+| `bun run check` | 0 errors, 0 warnings |
+| `bun run test` | 2361 tests pass, 0 failures |
+
+### Findings
+
+| # | Finding | Severity | File:Line | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | HMAC signature verification uses `!==` instead of `crypto.timingSafeEqual()` — timing side-channel on token forgery | medium | `libraries/librpc/src/auth.js:111` | Fixed (PR #494) |
+
+### Observations (no fix required)
+
+| # | Finding | Severity | Rationale |
+| --- | --- | --- | --- |
+| 1 | `EMBEDDING_BASE_URL` from `process.env` used directly in `fetch()` — no URL scheme/hostname validation | low | Operator-controlled env var, not user input. SSRF requires compromised deployment config. Defense-in-depth URL validation would strengthen, but no exploitable path from external input. |
+| 2 | MCP bearer token has no expiration — relies on session idle timeout (30 min) | low | Token is operator-configured secret, not issued dynamically. Session reaping limits window. |
+| 3 | `libpolicy` access control always returns `true` (placeholder for OPA) | info | Known design — documented as TODO. Not a regression. |
+| 4 | Pathway error messages echo user-supplied IDs (`Unknown discipline: ${id}`) | low | Internal gRPC services behind HMAC auth. IDs are entity names (disciplines, levels), not sensitive. Error messages propagated via `librpc/src/server.js:174`. |
+| 5 | No rate limiting on MCP HTTP endpoint | low | Behind bearer token auth. DoS mitigation is deployment concern (reverse proxy / load balancer). |
+| 6 | All gRPC services use `createInsecure()` credentials | info | Expected for local/container networking. Production TLS is deployment config, not application code. |
+| 7 | gRPC proto definitions have unbounded `repeated` and `map` fields | low | Mitigated by gRPC default 4MB message size limit. Application-level limits would be defense-in-depth. |
+| 8 | Vector service `fetch()` has no request timeout | low | DoS vector via hanging connections to embedding API. Deployment-level timeout (reverse proxy) mitigates. |
+| 9 | No CORS headers configured on MCP service | info | Default deny — browser clients blocked. MCP protocol uses dedicated SDK clients, not browsers. |
+
+### Positive Findings
+
+- MCP service: strong session management (crypto.randomUUID, 30-min idle reaping, graceful shutdown)
+- MCP service: Zod schema validation on all tool parameters before gRPC dispatch
+- MCP service: generic JSON-RPC error responses (no internal details leaked to clients)
+- librpc: HMAC-SHA256 with 32-char minimum secret, 60-second token lifetime, base64 encoding
+- All services: no shell command execution, no eval(), no dynamic imports
+- All services: file system access uses static hardcoded paths only
+- All services: Protobuf serialization for all gRPC communication
+- Graph, pathway, trace: zero external network calls — pure data processing
+- Config layer: credential keys (API keys, tokens) stored in private `#envOverrides` map, never exposed to child processes
+
+### Verdict
+
+**1 finding fixed** (PR #494 — timing-safe HMAC comparison), **9 observations**
+logged. No critical or high severity issues. Application security posture is
+solid for services layer — strong authentication, no injection vectors, no
+dangerous function usage. The main attack surface is the MCP service (external
+HTTP), which has adequate input validation via Zod + Protobuf. The timing-safe
+fix addresses the only concrete vulnerability found.
