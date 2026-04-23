@@ -50,9 +50,11 @@ None.
 
 ## Watching
 
-- PR #460 (spec 510 design approval) — OPEN, awaiting human review.
+- PR #460 (spec 510 design approval) — OPEN, human deliberation (dickolsson active hold).
 - PR #493 (CVE-2026-41650 fast-xml-parser override) — OPEN, SE fix.
 - PR #494 (timing-safe HMAC comparison) — OPEN, SE fix.
+- Spec 600 step 4 (documentation) — routes to TW after plan approved + SE completes steps 1–3.
+- Spec 590 part 03 — routes to TW after plan approved + implementation reaches TW portion.
 
 ## REVIEW_DUE
 

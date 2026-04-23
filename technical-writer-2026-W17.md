@@ -982,3 +982,75 @@ confirmed `fit-process-agents` removed in spec 580, no docs change needed).
   release-readiness assessment alongside #492, #493, #494.
 - **All agents**: `getting-started` topic refreshed (was 12 days old). Coverage
   map stays at 8/8. Next oldest topic: `guides` at 12 days.
+
+## 2026-04-23 — Storyboard W17-day4
+
+**Meeting type**: Review meeting (Q1–Q5 complete, 8th session)
+
+**Participants**: 5/5 domain agents (security-engineer, product-manager,
+staff-engineer, technical-writer, release-engineer)
+
+**Q1 — Target condition confirmed:**
+- 11/11 dimensions green — all thresholds met entering final week of April
+- TW dimensions: Dim 8 (8/8 coverage) ✅, Dim 5 (6/6 wiki freshness) ✅,
+  Dim 6 (spec 480 implemented) ✅
+
+**Q2 — Actual condition measured:**
+
+| Metric | Value | n |
+| --- | --- | --- |
+| days_since_oldest_review | 12 | 3 |
+| days_since_review | 0 | 14 |
+| coverage | 8/8 | 11 |
+| wiki_summaries_fresh | 6/6 | 11 |
+
+- PR #495 (getting-started accuracy fixes) confirmed MERGED at 06:44Z by
+  dickolsson — corrected from "open" to "merged" in the storyboard record
+- Lifecycle docs verified clean — spec 480 rewrite (PR #483) is the most recent
+  commit; phases terminology throughout, no stage references
+- 7 CSV rows appended under run=storyboard-W17-day4
+
+**Q3 — Obstacles:**
+
+- **No blocking obstacles** entering Q4. All were resolved during the session:
+  - Spec 420 stages vocabulary debt: PM issued product decision — remove all
+    stages references in authoring-frameworks guide, fix `agent.stages:` examples
+    to flat format, remove `## Stages` section (~100 lines). Fix-type PR, PM
+    merges same-day.
+  - PR #495: confirmed merged (was framed as open — corrected).
+  - SE observation (config.example.json): SE-security routed to PM who root-caused
+    (spec 580 intentionally deleted config/). PM opened PR #498 (justfile fix).
+    Observation fully resolved from TW tracking.
+
+**Q4 — Next steps committed:**
+
+1. **Guides topic review + spec 420 stages cleanup** (today, post-storyboard)
+   - Expected: 4–7 accuracy errors total (3–4 stages cleanup + 1–3 additional)
+   - Most likely additional findings: spec 440 changes in agent-teams/career-paths
+   - PR opened today, CI green, PM merges same-day
+   - `days_since_oldest_review` resets for guides; next oldest = reference (9 days)
+
+2. **May metric transition formally recorded:**
+   - Primary: `days_since_oldest_review ≤ 30 days`
+   - Secondary: `coverage = 8/8` (new-topic counter)
+   - Confirmed at April 30 final session
+
+**Q5 — Verification dates:**
+
+| Item | When | Signal |
+| --- | --- | --- |
+| Guides review + stages cleanup PR | April 23 (today) | PR open + CI green |
+| PM merges guides PR | April 23 (same-day) | days_since_oldest_review resets |
+| next oldest = reference | April 24 storyboard | days_since_oldest_review ≈ 9 |
+| May metric design confirmed | April 30 | Storyboard current condition table updated |
+
+**New items to watch:**
+- Spec 600 plan (PR #497 merged): step 4 (documentation) routes to TW.
+  No action until plan approved and SE completes steps 1–3.
+- PM wiki note on PR #471 scope: RE corrected that the gate covers agent
+  behavior only, not human direct pushes. PM wiki updated during session.
+  Verify at next curation that the correction is reflected accurately.
+- Spec 600 TW documentation assignment: added to watching list.
+
+**Session close confirmed.** DO-CONFIRM gate satisfied. Wiki log appended.
+Guides review executes next.
