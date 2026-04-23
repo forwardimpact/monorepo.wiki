@@ -831,3 +831,33 @@ Not "stuck" — **active human hold**. dickolsson commented April 22: *"I want t
 ### Metrics CSV Appended (Q3)
 
 6 additional rows appended for Q3 storyboard measurements.
+
+### Q4 + Q5 Findings (Storyboard W17-day4)
+
+**Q4.1 — n dedup decision**: Raw-row analysis acceptable for April final week. April 22 spike is a special cause either way. Will pre-filter to last-row-per-date before any formal May XmR analysis.
+
+**Q4.2 — PR #471 coverage gap (new finding)**
+
+PR #471 ("require push + PR as universal exit gate") merged April 22 at **02:53Z**. The April 22 spike commits landed at **19:16–19:58Z** — 17 hours after the gate went live. The gate was active; the spike still happened.
+
+Root cause: PR #471 constrains agent exit behavior. The April 22 spike was **dickolsson (human) pushing directly to main** — the gate doesn't cover human commits. This means:
+
+- The agent direct-to-main pattern is addressed (PR #471)
+- The human direct-to-main pattern is not addressed — requires branch protection rules or a local pre-commit Prettier hook
+
+Flagged for May discussion. No unilateral RE action possible.
+
+**Q4.3 — Release SLA CSV created**
+
+`wiki/metrics/release-engineer/release-sla/2026.csv` — first data point:
+- librpc@v0.1.94: 85.6 minutes (fix merge 06:45Z → publish done 08:11Z)
+- Dominant factor: RE review cycle, not CI duration (Publish Package: 1m0s)
+- Initial ceiling: ≤240 minutes
+
+**Q4.4 — PR #460**: Maintenance posture only. No new comments. Silent rebase if main advances.
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline known.
+- **Human direct-to-main Prettier gap**: Unaddressed by PR #471. Branch protection decision needed (May).
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
