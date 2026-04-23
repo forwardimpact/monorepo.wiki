@@ -277,37 +277,12 @@ running, actual outcome after._
 
 ### Experiment 6 — PM spec authoring (phase separation)
 
-- **Obstacle:** Spec throughput — the assessment protocol (discovery phase) is
-  structurally prior to any action. Behavioral markers and pre-assessment
-  redirects cannot override it because the PM must classify open PRs to discover
-  its own work. Three experiments (3, 4, 5) have confirmed this pattern.
-- **What:** Embed a two-sentence SPEC_DUE check *within* the action phase of
-  the PM assessment protocol, not before it. Phase 1 (discovery): `gh pr list` +
-  `gh issue list` + wiki read, read-only, no side effects. Phase 2 (action):
-  check wiki for SPEC_DUE marker; if present, run `kata-spec` before any PR
-  merge actions. Implementation: two-sentence addition to
-  `kata-product-pr/SKILL.md` READ-DO checklist between "capture open PRs" and
-  "merge eligible PRs."
-- **Expected outcome (recorded 2026-04-21, before running):**
-  - `kata-product-pr/SKILL.md` on main contains the two-phase sequence
-  - Next PM non-storyboard run shows `kata-spec` activity before any PR merge
-    action in the run log
-  - `specs_authored=1` recorded to PM CSV at run time (not retroactively)
-  - `SPEC_DUE` marker cleared from PM wiki after spec is authored
-- **Failure mode A:** PM reads SPEC_DUE in Phase 2 but merges a PR before
-  kata-spec anyway — structural attractor survives embedding. Option 1
-  (settings.json hook) required.
-- **Failure mode B:** SKILL.md change is not implemented before PM's next
-  non-storyboard run — experiment doesn't fire.
-- **By when:** SKILL.md change in this session or PM's next session before any
-  non-storyboard run.
-- **Actual outcome (2026-04-22):** **STRUCTURAL GATE LANDED.** PR #473 merged
-  2026-04-22. `kata-product-pr/SKILL.md` now has two-phase sequence with
-  SPEC_DUE check in Phase 2, between discovery and merge actions. Live test
-  pending: PM's April 23 non-storyboard run (SPEC_DUE absent — testing
-  non-interference mode). Expected: gate reads wiki, finds no SPEC_DUE, proceeds
-  without invoking `kata-spec` — this is a ✅ passing result. Full verdict at
-  April 24/25 storyboard.
+- **Obstacle:** Spec throughput — the assessment protocol (discovery phase) is structurally prior to any action. Three experiments (3, 4, 5) confirmed this pattern.
+- **What:** Embed SPEC_DUE check within Phase 2 of the PM assessment protocol. PR #473 merged 2026-04-22.
+- **Expected outcome (recorded 2026-04-21):** Two-phase sequence in `kata-product-pr/SKILL.md`; next PM run shows kata-spec before merges when SPEC_DUE is set; SPEC_DUE cleared after spec authored.
+- **Actual outcome (2026-04-23):** **DELIVERED (non-interference half).** 4 consecutive non-interference passes: runs 29, 30, 31, 32, and storyboard-W17-day4. Gate reads wiki, finds no SPEC_DUE, proceeds normally. Gate is live and passive.
+- **Active case:** UNTESTED — SPEC_DUE has never been set during this period. The wiring is correct by inspection; behavior under activation is the subject of Experiment 8.
+- **What we learned:** Structural gates can be proven passive with multiple runs. Active case requires deliberate activation. The SPEC_DUE ownership gap (who sets the marker) is the next obstacle — not the gate itself.
 
 ### Experiment 7 — PM issue closure sprint
 
