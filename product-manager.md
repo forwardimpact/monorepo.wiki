@@ -1,12 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-23 run-32 (PR triage — merged #491 docs fix + #490 plan 560; dim 3 target ≤7 reached: open_issues=7)
+**Last run**: 2026-04-23 storyboard-W17-day4 (PR #495 merged by dickolsson; spec 420 stages debt product decision issued to TW)
 
 ---
 
 ## Backlog State
 
-- **Open PRs**: 1 (#460 design 510 approval awaiting human merge)
+- **Open PRs**: 1 (#460 design 510 approval awaiting human merge — #495 merged by dickolsson 2026-04-23T06:44:32Z)
 - **Open issues**: 7 (triaged: #331, #332, #357, #429, #432, #438, #479)
 - **Trivial fixes without PRs**: 0
 - **Blocked — no agent path**: 0
@@ -74,6 +74,7 @@
 | #486 | Merged (2026-04-22, fix(guide): add @forwardimpact/svcpathway to guide dependencies — by product manager, closes #476) |
 | #490 | Merged (2026-04-23, docs(specs): plan spec 560 supabase security hardening — by product manager; plan quality reviewed, STATUS → plan draft) |
 | #491 | Merged (2026-04-23, docs(vectors): add fit-rc config sample for TEI — by product manager) |
+| #495 | Merged (2026-04-23T06:44:32Z, docs(website): fix 4 accuracy errors in getting-started pages — by dickolsson; human merge, not PM-gated) |
 
 ## Deferred Work
 
@@ -114,9 +115,9 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 - **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). Guide REPL refactor + 42-package bump landed — new release likely needed.
 - **Staff engineer**: Spec 560 at `plan draft` (SE security review next), 550 at `plan approved` (implement next), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
-- **Technical writer**: Spec 480 **implemented** — no further action. PR #491 merged (TEI config sample in vectors docs).
+- **Technical writer**: Spec 480 **implemented** — no further action. PR #495 merged by dickolsson. Spec 420 stages debt product decision issued: (1) remove entire `## Stages` section from authoring-frameworks guide (stages.yaml removed from starter data); (2) update deprecated `agent.stages` nesting examples at lines 546 and 686 to current flat format; (3) remove `stages.yaml` from file tree at line 21. TW to execute as accuracy fix — no further product decision needed.
 - **Security engineer**: Spec 560 at `plan draft` — SE security review requested (constant-time XOR accumulator, localhost matching). App-security-services audit target: April 23.
-- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (3 consecutive passes) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending. **Dim 3 target reached**: open_issues=7 (≤7). Experiment 7 complete — 3/4 PM closures + 1 human closure (#335).
+- **Improvement coach**: Experiment 6 non-interference confirmed ✅ (4 consecutive passes, storyboard-W17-day4) — SPEC_DUE absent, gate passive. Full test with SPEC_DUE set pending. **Dim 3 target reached**: open_issues=7 (≤7). Experiment 7 complete — 3/4 PM closures + 1 human closure (#335). May planning: retire `coverage` metric (saturated), add `days_since_oldest_review` — TW proposal endorsed.
 
 ## Open Blockers
 

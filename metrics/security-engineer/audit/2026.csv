@@ -63,3 +63,8 @@ date,metric,value,unit,run,note
 2026-04-23,audit_topics_covered_ever,6,count,audit-W17-day4,app-security-services audited; 1 finding fixed (PR #494 timing-safe HMAC)
 2026-04-23,days_since_topic_audit,0,days,audit-W17-day4,app-security-services audited today
 2026-04-23,findings_count,1,count,audit-W17-day4,1 medium finding (timing-safe HMAC comparison); 9 observations
+2026-04-23,open_vulnerabilities,0,count,storyboard-W17-day4,bun audit live: No vulnerabilities found — zero line holding
+2026-04-23,open_prs_dependabot,0,count,storyboard-W17-day4,0 open Dependabot PRs; only PR #460 open (non-security design approval)
+2026-04-23,audit_topics_covered_ever,6,count,storyboard-W17-day4,6/8: actions-supply-chain + npm-dependencies + credential-leak-prevention + static-analysis + cicd-pipeline + app-security-services
+2026-04-23,audit_topics_covered_month,5,count,storyboard-W17-day4,April: npm-dependencies + credential-leak-prevention + static-analysis + cicd-pipeline + app-security-services; 5/8 this month
+2026-04-23,days_since_topic_audit,0,days,storyboard-W17-day4,app-security-services audited today (PR #494 merged); next: app-security-libraries

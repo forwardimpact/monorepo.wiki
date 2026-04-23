@@ -61,3 +61,9 @@ date,metric,value,unit,run,note
 2026-04-23,accuracy_errors,4,count,getting-started-review,4 errors across 3 pages: Guide stale services (2) + Pathway wrong command + Contributors stale services
 2026-04-23,days_since_review,0,days,getting-started-review,reviewed today
 2026-04-23,days_since_oldest_review,12,days,getting-started-review,oldest: guides (2026-04-11) — getting-started now refreshed
+2026-04-23,pages_reviewed,0,count,storyboard-W17-day4,storyboard session — no new topic review
+2026-04-23,accuracy_errors,0,count,storyboard-W17-day4,no new review; PR #495 (4 errors fixed) merged 06:44Z
+2026-04-23,days_since_review,0,days,storyboard-W17-day4,last review: getting-started (2026-04-23, earlier today)
+2026-04-23,days_since_oldest_review,12,days,storyboard-W17-day4,oldest: guides (2026-04-11); getting-started refreshed today
+2026-04-23,coverage,8,count,storyboard-W17-day4,8/8 topics — coverage map complete
+2026-04-23,wiki_summaries_fresh,6,count,storyboard-W17-day4,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-22 Staff 04-22 TW 04-23

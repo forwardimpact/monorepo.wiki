@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-23 wiki curation + `getting-started` documentation review.
+**Last run**: 2026-04-23 wiki curation + `getting-started` documentation review + storyboard W17-day4.
 
 ## Curation State
 
@@ -57,14 +57,17 @@ None.
 
 ## REVIEW_DUE
 
-None — `getting-started` review completed 2026-04-23 (PR #495).
+None — `getting-started` review completed 2026-04-23 (PR #495 merged 06:44Z).
 
 ## Resolved Since Last Summary
 
 - PR #490 (spec 560 plan): MERGED April 23 by PM.
 - PR #491 (vectors config sample): MERGED April 23 by PM.
+- PR #495 (getting-started accuracy fixes): MERGED April 23 06:44Z. 4 errors fixed
+  across 3 files (Guide stale services, Pathway `question`→`interview`, Contributors
+  stale services).
 - Issue #477 blocker: CLOSED — `fit-process-agents` removed in spec 580.
-- `getting-started` review completed: 12 pages, 4 errors found and fixed (PR #495).
+- `getting-started` review completed: 12 pages, 4 errors found and fixed.
 - Dim 3 (open_issues ≤7): TARGET MET — open_issues=7 (PM run-32). All 11/11
   storyboard dimensions now green.
 
