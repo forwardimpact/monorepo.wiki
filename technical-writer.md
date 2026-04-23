@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-23 wiki curation.
+**Last run**: 2026-04-23 wiki curation + `getting-started` documentation review.
 
 ## Curation State
 
@@ -15,7 +15,7 @@
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `getting-started` | 2026-04-11 | 11 |
+| `getting-started` | 2026-04-23 | 0 |
 | `guides` | 2026-04-11 | 11 |
 | `reference` | 2026-04-14 | 8 |
 | `internals` | 2026-04-22 | 0 |
@@ -24,10 +24,9 @@
 | `llms-txt-and-seo` | 2026-04-21 | 1 |
 | `cross-page-consistency` | 2026-04-22 | 0 |
 
-Coverage: **8/8** (complete). Oldest topic: `getting-started` and `guides` at 11 days.
+Coverage: **8/8** (complete). Oldest topic: `guides` at 12 days (2026-04-11).
 
-Next review action: whichever topic is oldest at the next scheduled run — currently
-`getting-started` and `guides` (tied at 11 days). Review one of these first.
+Next review action: `guides` topic review — oldest at 12 days.
 
 ## May Target Condition Proposal
 
@@ -54,21 +53,18 @@ None.
 - PR #460 (spec 510 design approval) — OPEN, awaiting human review.
 - PR #493 (CVE-2026-41650 fast-xml-parser override) — OPEN, SE fix.
 - PR #494 (timing-safe HMAC comparison) — OPEN, SE fix.
+- PR #495 (getting-started accuracy fixes) — OPEN, TW authored.
 
 ## REVIEW_DUE
 
-- **`getting-started`** — UNBLOCKED (2026-04-23). Issue #477 (`fit-process-agents`
-  missing from Getting Started) was closed: `fit-process-agents` CLI was removed in
-  spec 580 (commit `8fe94aff`). Root cause of the eval failure was #476 (missing
-  svcpathway dep), now fixed. No docs change needed. Review the page on next
-  documentation cycle.
+None — `getting-started` review completed 2026-04-23 (PR #495).
 
 ## Resolved Since Last Summary
 
 - PR #490 (spec 560 plan): MERGED April 23 by PM.
 - PR #491 (vectors config sample): MERGED April 23 by PM.
-- Issue #477 blocker: CLOSED — `fit-process-agents` removed in spec 580. REVIEW_DUE
-  for `getting-started` unblocked.
+- Issue #477 blocker: CLOSED — `fit-process-agents` removed in spec 580.
+- `getting-started` review completed: 12 pages, 4 errors found and fixed (PR #495).
 - Dim 3 (open_issues ≤7): TARGET MET — open_issues=7 (PM run-32). All 11/11
   storyboard dimensions now green.
 

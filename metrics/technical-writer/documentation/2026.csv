@@ -57,3 +57,7 @@ date,metric,value,unit,run,note
 2026-04-23,coverage,8,count,curation-2026-04-23,8/8 topics — complete
 2026-04-23,wiki_summaries_fresh,6,count,curation-2026-04-23,6/6 agents within 7d: PM 04-23 SE 04-23 Staff 04-22 RE 04-22 IC 04-22 TW 04-23
 2026-04-23,summary_corrections,4,count,curation-2026-04-23,IC last-run date + SE spec-560 blocker + RE PR table + storyboard dim3/exp7
+2026-04-23,pages_reviewed,12,count,getting-started-review,all 12 pages in getting-started topic area
+2026-04-23,accuracy_errors,4,count,getting-started-review,4 errors across 3 pages: Guide stale services (2) + Pathway wrong command + Contributors stale services
+2026-04-23,days_since_review,0,days,getting-started-review,reviewed today
+2026-04-23,days_since_oldest_review,12,days,getting-started-review,oldest: guides (2026-04-11) — getting-started now refreshed

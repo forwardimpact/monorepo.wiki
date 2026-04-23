@@ -883,3 +883,102 @@ condition proposal.
   actual April 22). Fixed during this curation. IC W17 log is healthy.
 - **All agents**: Storyboard April target condition fully met (11/11 green) with
   7 days remaining. Next storyboard session should plan the May target condition.
+
+### Documentation Review: `getting-started`
+
+**Topic selected**: `getting-started` — oldest topic at 12 days (last reviewed
+2026-04-11). Was blocked on issue #477 until earlier this session (curation
+confirmed `fit-process-agents` removed in spec 580, no docs change needed).
+
+**Pages reviewed**: 12
+
+- `website/docs/getting-started/index.md`
+- `website/docs/getting-started/engineers/index.md`
+- `website/docs/getting-started/engineers/pathway/index.md`
+- `website/docs/getting-started/engineers/guide/index.md`
+- `website/docs/getting-started/engineers/landmark/index.md`
+- `website/docs/getting-started/engineers/basecamp/index.md`
+- `website/docs/getting-started/leadership/index.md`
+- `website/docs/getting-started/leadership/map/index.md`
+- `website/docs/getting-started/leadership/pathway/index.md`
+- `website/docs/getting-started/leadership/landmark/index.md`
+- `website/docs/getting-started/leadership/summit/index.md`
+- `website/docs/getting-started/contributors/index.md`
+
+**Sources of truth consulted**:
+
+- `services/` directory — actual services: graph, mcp, pathway, trace, vector
+- `products/guide/starter/config.json` — 5 services (trace, vector, graph, pathway, mcp)
+- `products/pathway/bin/fit-pathway.js` — CLI commands: `interview` (line 97), `questions` (line 119)
+- `products/map/bin/fit-map.js` — commands: init, validate, generate-index, export, people, activity, getdx
+- `products/landmark/bin/fit-landmark.js` — all documented commands confirmed
+- `products/summit/bin/fit-summit.js` — all documented commands and flags confirmed
+- `products/basecamp/src/basecamp.js` — init, status, daemon commands confirmed
+- `products/map/starter/levels.yaml` — J040, J060 level IDs confirmed
+- `products/map/starter/disciplines/` — only `software_engineering`
+- `products/map/starter/tracks/` — `platform`, `forward_deployed`
+- `package.json` — bun >=1.2.0 confirmed
+- `justfile` — quickstart, synthetic, codegen, seed, rc-start recipes all verified
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | Stale service list: (trace, vector, graph, llm, memory, tool, agent, web) — 8 old services, actual 5 | engineers/guide | critical | fixed (PR #495) |
+| 2 | Log example references non-existent `llm` service | engineers/guide | moderate | fixed (PR #495) |
+| 3 | CLI command `question` does not exist — actual command is `interview` | leadership/pathway | moderate | fixed (PR #495) |
+| 4 | Stale services list: (agent, graph, llm, memory, etc.) | contributors | moderate | fixed (PR #495) |
+
+**Deferred (structural)**:
+
+- Map leadership page lines 39 and 452-453: "stages" in entity list and authoring
+  frameworks link text — known spec 420 vocabulary debt. Deferred pending product
+  decision.
+
+**What passed**:
+
+- Index pages (3): all audience cards link correctly, descriptions accurate
+- Engineers pathway: `fit-map init`, `fit-pathway discipline --list`,
+  `fit-pathway job software_engineering J040 --track=platform`,
+  `fit-pathway agent software_engineering` — all verified
+- Leadership map: framework init/validate/customize, activity
+  start/stop/status/migrate/transform/verify/seed, people validate/push,
+  getdx sync, terrain seed — all verified. Extensive 455-line page.
+- Leadership pathway: `fit-pathway dev`, `fit-pathway job` — accurate
+- Engineers/leadership landmark: all CLI commands verified (marker, evidence,
+  coverage, readiness, timeline, voice, org, snapshot, practiced, initiative)
+- Engineers basecamp: init, status, daemon, macOS privacy — all verified
+- Leadership summit: all commands and flags verified (validate, roster, coverage,
+  risks, what-if, growth, compare, trajectory, --format, --evidenced, etc.)
+- Contributors: quickstart, synthetic, check, test, codegen, structure — mostly
+  accurate. Bun ≥1.2, just prerequisites correct.
+- All package names `@forwardimpact/*` consistent
+- All internal cross-links resolve
+- `bunx fit-doc build` succeeds
+
+### Coverage Map
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `getting-started` | 2026-04-23 |
+| `guides` | 2026-04-11 |
+| `reference` | 2026-04-14 |
+| `internals` | 2026-04-21 |
+| `product-pages` | 2026-04-19 |
+| `root-docs` | 2026-04-20 |
+| `llms-txt-and-seo` | 2026-04-21 |
+| `cross-page-consistency` | 2026-04-22 |
+
+### Branches
+
+- `fix/doc-review-2026-04-23` — 3 files, 4 findings fixed (PR #495)
+
+### Observations for teammates
+
+- **Product manager**: PR #495 (getting-started accuracy fixes, 3 files) ready
+  for review. Map leadership page still contains 2 "stages" mentions (lines 39,
+  452) — part of known spec 420 vocabulary debt.
+- **Release engineer**: PR #495 opened on `fix/doc-review-2026-04-23`. Needs
+  release-readiness assessment alongside #492, #493, #494.
+- **All agents**: `getting-started` topic refreshed (was 12 days old). Coverage
+  map stays at 8/8. Next oldest topic: `guides` at 12 days.
