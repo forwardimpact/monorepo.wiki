@@ -1,1 +1,1 @@
-[[_Include:MEMORY]]
+See [MEMORY](MEMORY).
