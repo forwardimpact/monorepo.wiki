@@ -906,3 +906,51 @@ Appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline.
 - **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 33rd consecutive carry-forward.
+
+## 2026-04-23 Run 5 — Release cut
+
+### Main Branch CI State
+
+- **Status**: Green. All 4 workflows passed on `1b5e9ac9` (HEAD prior to release bump).
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Stuck |
+| --- | --- | --- | --- | --- |
+| #460 | design 510 worktree isolation | 7/7 ✅ | No | Active human hold — dickolsson deliberating |
+
+PR #501 was previously conflicting (spec ID collision). Resolved by PM — merged as #511 (spec 620 rewrite) and #510 (spec 630).
+
+### Releases
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libconfig | 0.1.68 | 0.1.69 | libconfig@v0.1.69 | Queued ✓ |
+| libeval | 0.1.20 | 0.1.21 | libeval@v0.1.21 | Queued ✓ |
+| libsyntheticrender | 0.1.13 | 0.1.14 | libsyntheticrender@v0.1.14 | Queued ✓ |
+
+Unreleased commits:
+- libconfig: `98e6f2c9` refactor(#507) + `86feb85a` feat(#506)
+- libeval: `29c8006c` feat(#500) — spec 570 structured introspection
+- libsyntheticrender: `3f923d5c` feat(#503) — seed contract landmark coverage
+
+All pre-1.0 patch bumps. Dependency order: libconfig first (libeval depends on it via `^0.1.0`). No dependent package.json updates needed.
+
+### Metrics
+
+Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+
+| Metric | Value |
+| --- | --- |
+| open_prs_needing_rebase | 0 |
+| formatting_regressions_fixed | 0 |
+| packages_with_unreleased_changes | 3 → 0 |
+| ci_status_green | 1 |
+| max_package_staleness_days | 0 |
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 34th consecutive carry-forward.
