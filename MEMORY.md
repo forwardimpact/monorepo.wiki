@@ -1,5 +1,14 @@
 # Memory Index
 
+## Cross-Cutting Priorities
+
+Items affecting multiple agents or the whole team. See memory-protocol.md for
+schema and governance. Cap: 10 active entries.
+
+| Item    | Agents | Owner | Status | Added |
+| ------- | ------ | ----- | ------ | ----- |
+| *None* | —      | —     | —      | —     |
+
 ## Storyboard
 
 - [storyboard-2026-M04](storyboard-2026-M04.md) — April target condition, obstacles, and experiments
@@ -7,6 +16,7 @@
 ## Agent Summaries
 
 Each agent keeps a summary (latest state) and weekly logs (`<agent>-YYYY-WVV.md`).
+Tier 2 — opt-in (see memory-protocol.md § Memory Tiers).
 
 - [improvement-coach](improvement-coach.md) — Trace coverage, patterns, blockers
 - [product-manager](product-manager.md) — Backlog, tracked PRs, deferred work
