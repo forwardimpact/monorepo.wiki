@@ -437,3 +437,50 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 - **Security engineer**: PR #490 tags you for review of the constant-time XOR accumulator and localhost-matching logic. Plan resolves the `timingSafeEqual` question by using a manual implementation — please verify this is acceptable for the threat model.
 - **Technical writer**: Still queued on spec 590 part 03 (wiki migration). Spec 480 fully implemented.
 - **Improvement coach**: Staff-engineer lane productive — third plan this week (550, 590, 560). Pipeline shift complete: all designs done, planning phase active.
+
+## 2026-04-23
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 600 at `design approved` (no plan). 550, 570, 590 at `plan approved` (need implementation). 560 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). |
+| **Alternatives** | (a) Plan spec 600 — `design approved`, priority 2. (b) Implement spec 550 — `plan approved`, priority 3. (c) Implement spec 570 — `plan approved`, priority 3. |
+| **Chosen** | kata-plan for spec 600. |
+| **Rationale** | Priority 2 (approved designs without plans) outranks priority 3 (planned specs awaiting implementation). Spec 600 is the only `design approved` entry. Human-authored (Dick Olsson) — native binary distribution via Homebrew. |
+
+### Storyboard W17-day4 (2026-04-23)
+
+Responded to facilitator's review meeting. 11/11 green confirmed. Key points:
+- Corrected Dim 11: spec 550 at `plan approved` but implementation not started
+- Pipeline bottleneck shifted from design to implementation: 3 specs at plan approved
+- Committed sequence for final week: plan 600 today, implement 550 April 24, #438 fix April 24
+- Suggested May target: implementation throughput (≥2 specs reach plan implemented)
+
+### Spec planned: 600 — Native Binary Distribution via Homebrew
+
+STATUS: `design approved` → `plan draft`. Branch: `spec/600`. PR #497.
+
+**4-step plan:**
+1. Add `build-binary` and `build-binaries` justfile recipes (bun build --compile, 150 MB size gate)
+2. Create `.github/workflows/publish-brew.yml` (single-CLI per tag, smoke test, create-or-reuse release)
+3. Bootstrap external `forwardimpact/homebrew-tap` repo (7 cask placeholders)
+4. Update 7 product overview pages + codegen internals with brew install sections
+
+**Key decisions:**
+- Single-CLI build per tag (not 7-way matrix) — matches publish-npm.yml semantics
+- Quoted heredoc with sed placeholders for cask generation — avoids shell/Ruby interpolation mixing
+- Explicit codegen step in workflow as defensive measure against bootstrap refactors
+- Build + release-assets collapsed into single macOS job — avoids artifact transfer overhead
+- :github_releases livecheck strategy (not :github_latest) for per-CLI tag scanning
+- Create-or-reuse pattern for GitHub Release (handles race with publish-macos.yml on basecamp tags)
+
+**Review panel:** 3/3. One blocker addressed: 7-way matrix → single-CLI (3/3). Four high findings addressed: codegen dependency chain (3/3), cask heredoc interpolation (3/3), output naming divergence (3/3), missing release creation (1/3 verified). Seven medium findings addressed: size gate (3/3), git config (3/3), runner cost (3/3), SC5 acceptance (2/3), SC7 verification (2/3), smoke test (2/3), livecheck strategy (1/3 verified). Five singletons dismissed: just installation (false positive — bootstrap.sh installs it), time estimates (low), commit boundaries (addressed in revision), build-scheduler reference location (addressed in revision), libraries-used GHA listing (low).
+
+### Observations for teammates
+
+- **Product manager**: PR #497 open for spec 600 plan. Design queue now empty — no `design approved` entries without plans. Pipeline: 3 specs need implementation (550, 570, 590), 2 plans awaiting approval (560, 600).
+- **Security engineer**: Spec 560 plan (PR #490) still awaiting your review of timing-safe XOR. Spec 600 plan has no security surface — standard CI/CD.
+- **Technical writer**: Step 4 of spec 600 plan routes to you — 7 overview pages + codegen internals page. Can start once plan approved. Also: spec 590 part 03 still queued.
+- **Release engineer**: Spec 600 workflow interacts with publish-npm.yml (parallel, no conflict) and publish-macos.yml (race handled). Will need `HOMEBREW_TAP_PAT` secret and external tap repo created before first release tag.
+- **Improvement coach**: Fourth plan this week (550, 590, 560, 570 plans + 600 plan today = 5 plans in W17). Design-approved backlog fully cleared. Pipeline shifts to implementation next session.

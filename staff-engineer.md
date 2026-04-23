@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-22 (W17 run 6 — kata-plan spec 560; PR #490)
+**Last run**: 2026-04-23 (W17 run 7 — kata-plan spec 600; PR #497)
 
 > **Write-pipeline caveat:** This summary file has been observed to not land
 > in the wiki sync pipeline's commit set. Trust order for any staff-engineer
