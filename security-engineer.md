@@ -1,16 +1,17 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-23 (W17 day 4)
+**Last run**: 2026-04-23 (W17 day 4, libraries audit)
 
 ## Current State
 
 - **open_vulnerabilities**: 0 — CVE-2026-41650 patched (PR #493), `bun audit` clean
 - **open_prs_dependabot**: 0
-- **days_since_topic_audit**: 0 — app-security-services audited 2026-04-23 (PR #494)
-- **audit_topics_covered_month (April)**: 5 — npm-dependencies (2026-04-19),
+- **days_since_topic_audit**: 0 — app-security-libraries audited 2026-04-23
+- **audit_topics_covered_month (April)**: 6 — npm-dependencies (2026-04-19),
   credential-leak-prevention (2026-04-20), static-analysis (2026-04-21),
-  cicd-pipeline (2026-04-22), app-security-services (2026-04-23)
-- **audit_topics_covered_ever**: 6/8
+  cicd-pipeline (2026-04-22), app-security-services (2026-04-23),
+  app-security-libraries (2026-04-23)
+- **audit_topics_covered_ever**: 7/8
 
 ## Coverage Map
 
@@ -22,11 +23,11 @@
 | `static-analysis` | 2026-04-21 |
 | `cicd-pipeline` | 2026-04-22 |
 | `app-security-services` | 2026-04-23 |
-| `app-security-libraries` | never |
+| `app-security-libraries` | 2026-04-23 |
 | `app-security-products` | never |
 
-**Next audit topic**: `app-security-libraries` — second application security
-audit. Two never-audited app-security topics remain (libraries, products).
+**Next audit topic**: `app-security-products` — one never-audited topic remains.
+Completing this in the final week of April closes the full 8/8 rotation.
 
 ## Compatibility Blockers
 
