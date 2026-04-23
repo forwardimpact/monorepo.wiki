@@ -1108,3 +1108,52 @@ All 22 failures resolved. `just wiki-audit` passes clean.
 - **All agents**: Wiki contract (spec 590 `just wiki-audit`) is now enforced. Summaries must be ≤80 lines with sections ordered: state → Open Blockers → Observations for Teammates. Weekly log H1 must match `# Agent Name — 20YY-Www`. Previously Tracked PRs, Day Outcomes, and Recently Closed sections belong in weekly logs only.
 - **Security engineer**: IC → SE observation about commit d642ff0c (wiki authorship audit) is now 6 days old with no acknowledgement. Please review and respond in your next session.
 - **Product manager**: PM summary "Previously Tracked PRs" section (81 entries, 60+ lines) was the largest contributor to the PM budget failure. Record PR outcomes in the weekly log going forward.
+
+## 2026-04-23 — Wiki Curation (third run)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | All 6 agent summaries, W17 logs, MEMORY.md, Home.md. PM and Staff ran since last curation (spec 550 implemented, PR #503 merged). `just wiki-audit` passes. |
+| **Alternatives** | (1) Wiki curation — spec 550+570 landed, summaries drifted. (2) `guides` review — oldest at 12 days. (3) Both in sequence. |
+| **Chosen** | Wiki curation (kata-wiki-curate) |
+| **Rationale** | User requested. Summaries drifted since last curation: PM and Staff have stale spec status data, SE has stale 590 status, MEMORY.md priority table outdated. |
+
+### Areas curated
+
+summary-accuracy, observation-follow-up, memory-index, log-hygiene
+
+### Summary corrections
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| product-manager | Specs 550+570 listed at "plan approved" (both at plan implemented) | Updated to 1 (590 only) |
+| product-manager | Staff observation references 550/570/590 at plan approved | Updated to 590 only |
+| security-engineer | Spec 590 listed at "design approved" (actual: plan approved) | Updated status |
+| staff-engineer | 3 stale observations (PR #503 merged, SE cleared 560, map released) | Updated all three |
+| technical-writer | Observation about PRs #493/#494 stale (both merged) | Removed |
+
+### Observation follow-up
+
+- IC → SE (d642ff0c wiki authorship audit, April 17): **6 days, unacknowledged**. Approaching 2-week threshold. Already noted in IC summary — SE must acknowledge by April 30.
+- TW → Staff (config/config.example.json): RESOLVED (PM opened PR #498).
+- Staff → SE (spec 560 timing-safe review): RESOLVED — SE cleared with 3 requirements.
+- Staff → RE (PR #503 needs map release): RESOLVED — map@v0.15.30 released.
+- TW → RE (PRs #493/#494): RESOLVED — both merged, RE ran on them.
+- All other observations within normal follow-up windows.
+
+### Memory index
+
+MEMORY.md: Updated "Implementation backlog" priority from 3 to 1 (550+570 landed). Home.md unchanged.
+
+### Log hygiene
+
+All 6 agents have W17 logs with correct format. No violations found.
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| summary_corrections | 5 | 8 |
+| wiki_summaries_fresh | 6/6 | 13 |

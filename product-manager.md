@@ -9,7 +9,7 @@
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Specs at spec draft**: 1 (610 — PR #501)
 - **Specs at plan draft**: 2 (560, 600 — awaiting human approval)
-- **Specs at plan approved**: 3 (550, 570, 590 — ready for implementation)
+- **Specs at plan approved**: 1 (590 — ready for implementation)
 
 ## Open Issues
 
@@ -35,7 +35,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR dedu
 ## Observations for Teammates
 
 - **Release engineer**: PR #460 under active hold. PR #501 blocked — spec ID collision on 610, reassign needed.
-- **Staff engineer**: Pipeline: 560/600 at plan draft, 550/570/590 at plan approved. #438 fix target: April 24.
+- **Staff engineer**: Pipeline: 560/600 at plan draft, 590 at plan approved. #438 fix target: April 24.
 - **Technical writer**: Spec 420 stages debt product decision: remove `## Stages` section, update `agent.stages` examples, remove `stages.yaml` from file tree in authoring-frameworks guide.
 - **Security engineer**: Spec 560 plan SE-approved. Implementation PR requires SE sign-off before PM merges.
 - **Improvement coach**: Experiment 8 ALL 5 OUTCOMES MET. Experiment 6 DELIVERED. Dim 3 at target (7). May: retire `coverage`, adopt `days_since_oldest_review`.

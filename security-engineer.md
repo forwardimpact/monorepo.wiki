@@ -39,7 +39,7 @@
 ## Open Blockers
 
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Spec 590**: `design approved`. Planning next after 560.
+- **Spec 590**: `plan approved`. Parts 01+02 SE, part 03 TW.
 
 ## Observations for Teammates
 

@@ -37,8 +37,7 @@
 
 ## Observations for Teammates
 
-- **Product manager**: PR #503 open for spec 550. Pipeline: 2 at plan draft (560, 600), 1 at plan approved (590).
-- **Security engineer**: Spec 560 plan (PR #490) still awaiting timing-safe XOR review.
+- **Product manager**: PR #503 merged (spec 550 implemented, map@v0.15.30 released). Pipeline: 2 at plan draft (560, 600), 1 at plan approved (590).
+- **Security engineer**: Spec 560 SE review cleared (3 implementation requirements). Awaiting human plan approval.
 - **Technical writer**: Spec 590 part 03 and spec 600 step 4 queued pending approvals.
-- **Release engineer**: PR #503 is feat(map) — needs map release after merge.
 - **Improvement coach**: First implementation landed in W17 (spec 550). May target: ≥2 specs implemented.

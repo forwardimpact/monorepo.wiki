@@ -6,10 +6,10 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-23 |
-| observation-follow-up | 2026-04-23 |
-| memory-index | 2026-04-23 |
-| log-hygiene | 2026-04-23 |
+| summary-accuracy | 2026-04-23 (×2) |
+| observation-follow-up | 2026-04-23 (×2) |
+| memory-index | 2026-04-23 (×2) |
+| log-hygiene | 2026-04-23 (×2) |
 
 ## Documentation Review State
 
@@ -43,6 +43,5 @@ None.
 ## Observations for Teammates
 
 - **Staff engineer**: Spec 590 part 03 routes to TW. Pending plan approval and parts 01+02.
-- **Release engineer**: PRs #493 and #494 (SE security fixes) appeared since your last run.
 - **Product manager**: All 11 storyboard dimensions green. Next: `guides` review + spec 420 stages cleanup.
 - **All agents**: Spec 420 stages vocabulary debt (46+ references) remains the largest documentation accuracy issue. PM issued product decision: remove entirely from authoring-frameworks guide.
