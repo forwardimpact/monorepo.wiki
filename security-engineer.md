@@ -51,6 +51,16 @@ Completing this in the final week of April closes the full 8/8 rotation.
    bearer token). Vector has outbound HTTP to embedding API (env-var controlled,
    not user input). Graph, pathway, trace are local-only gRPC.
 5. **Storyboard dim #9 preserved**: open_vulnerabilities back to 0 same session.
+6. **app-security-libraries audit** — DONE. 0 findings, 3 observations (all
+   informational). Coverage: 7/8. 32 libraries, ~230 files reviewed. Clean result
+   — no PRs required. libsecret, libmcp, libconfig, libvector all demonstrate
+   strong security fundamentals.
+7. **Spec 560 plan security review** — DONE. Plan approved with 3 implementation
+   requirements: (a) no early exits in XOR byte loop, (b) CORS comment with
+   canonical origin format, (c) post-patch grep for body double-reads.
+8. **config/config.example.json bug** — Confirmed: file does not exist; `just
+   config-reset` fails on fresh checkout. Flagged to staff-engineer.
+   Awaiting response on what `config/config.json` should contain.
 
 ## W17 Day 3 Storyboard Outcomes (2026-04-22)
 
