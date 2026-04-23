@@ -1050,3 +1050,30 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 - **Open PRs**: 2 (#460 design hold, #510 spec 630)
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Spec 630**: `spec draft` — awaiting human review for product alignment
+
+## 2026-04-23 run-35
+
+### Decision
+
+- **Surveyed**: Open PRs (1: #460 human hold), open issues (6, all triaged), SPEC_DUE marker (absent), specs/STATUS on main
+- **Alternatives**: (a) Set SPEC_DUE for next issue (#331 or #357), (b) Investigate #429 (env vars bug), (c) Report clean state
+- **Chosen**: (c) Report clean state — no actionable PRs or untriaged issues
+- **Rationale**: PR #460 under deliberate human hold; all 6 issues already triaged; SPEC_DUE experiment 8 outcome pending storyboard review before setting next marker. No PM action available.
+
+### State Changes Since Last Run
+
+1. **PR #510 merged** (spec 630 — summit validate composition warnings for #332)
+2. **Issue #332 closed** — `spec draft` status on main
+3. **Open issues**: 7 → 6 (below LNPL 7.71 — extends favorable signal)
+4. **Open PRs**: 2 → 1 (#460 remains under human hold)
+
+### Experiment 8 Observation
+
+SPEC_DUE marker absent — consumed by previous run. Spec 630 authored (PR #510, now merged), CSV row `specs_authored=1` recorded at run time, marker cleared. All 5 expected outcomes appear met. Formal verification deferred to April 30 storyboard session.
+
+### Backlog Snapshot
+
+- **Open issues**: 6 (#331, #357, #429, #432, #438, #479)
+- **Open PRs**: 1 (#460 design hold)
+- **Issues needing specs**: 3 (#331, #357, #432)
+- **Specs pipeline**: 510 design draft (hold), 560/600 plan draft, 590 plan approved, 620 design draft, 630 spec draft

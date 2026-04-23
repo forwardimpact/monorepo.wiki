@@ -278,3 +278,10 @@ date,metric,value,unit,run,note
 2026-04-23,prs_blocked,0,count,spec-due-332,#460 human hold — correctly deferred
 2026-04-23,issues_needing_specs,3,count,spec-due-332,#331 #357 #432 — #332 converted to spec 610
 2026-04-23,trivial_fixes_without_pr,0,count,spec-due-332,none identified
+2026-04-23,open_issues,6,count,run-35,#332 closed (spec 630 PR #510 merged) — #331 #357 #429 #432 #438 #479
+2026-04-23,open_prs,1,count,run-35,#460 design hold only — #510 merged between runs
+2026-04-23,prs_merged,0,count,run-35,no PM-gated merges this run
+2026-04-23,prs_blocked,0,count,run-35,#460 human hold — correctly deferred
+2026-04-23,issues_needing_specs,3,count,run-35,#331 #357 #432 — unchanged
+2026-04-23,trivial_fixes_without_pr,0,count,run-35,none identified
+2026-04-23,specs_authored,0,count,run-35,no SPEC_DUE active — clean assessment run
