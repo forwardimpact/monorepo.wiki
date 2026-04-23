@@ -78,6 +78,7 @@
 | #491 | Merged (2026-04-23, docs(vectors): add fit-rc config sample for TEI — by product manager) |
 | #495 | Merged (2026-04-23T06:44:32Z, docs(website): fix 4 accuracy errors in getting-started pages — by dickolsson; human merge, not PM-gated) |
 | #497 | Merged (2026-04-23T08:26:17Z, docs(specs): plan spec 600 native binary distribution — by product manager; STATUS: design approved → plan draft; 4-step plan, 8 risks documented) |
+| #498 | Merged (2026-04-23T08:27:31Z, fix(justfile): remove dead cp from config-reset target — by product manager; closes contributor-experience bug from spec 580; surfaced by TW, confirmed by SE-security) |
 
 ## Deferred Work
 

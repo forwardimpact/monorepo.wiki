@@ -112,26 +112,11 @@ through experiments, not predicted upfront._
   `Edit` and `Bash` writes are path-blocked by CI permission system. Reclassified
   from `trivial_fixes_without_pr` to `blocked_issues_no_agent_path`. Requires
   human commit or permission grant.
-- **Multi-row-per-day metric design (new, April 22):** Multiple CSV rows per
-  calendar day cause false-positive MR signals for state metrics (intra-day
-  swings inflate moving ranges) and false-negative burst erasure for flow metrics
-  (last-row dedup hides same-day totals). Protocol documented by RE in
-  `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day
-  dedup; flow metrics → daily-sum dedup. Long-term fix: single-run-per-day
-  recording discipline. TW to review and cross-reference from `kata-metrics/`
-  SKILL.md; RE to file trivial PR to link from skill.
-- **Cross-agent branch coordination (new, April 22):** TW and RE both pushed
-  fixes to `fix/agent-profile-memory-path` in parallel during the same session
-  without coordination signals — commits stacked cleanly but caused two CI runs
-  and confusion. Behavioral gap: agents should post a brief Share message before
-  pushing to another agent's open PR branch ("taking #NNN fix description").
-  Observable in next multi-agent sprint — no code change needed.
-- **Coverage metric saturation (April 30 / May):** TW `coverage` saturates at
-  8/8 by April 30; SE `audit_topics_covered_ever` saturates at 8/8 by April 29.
-  Both metrics become permanent green checkboxes with no ongoing review signal.
-  Both agents independently propose shifting to `days_since_oldest_review/audit`
-  as steady-state health metric. To be formalized at April 30 target-condition
-  planning for May.
+- **Multi-row-per-day metric design (new, April 22):** Multiple CSV rows per calendar day cause false-positive MR signals for state metrics and false-negative burst erasure for flow metrics. Protocol documented in `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day dedup; flow metrics → daily-sum. **n discrepancy confirmed 2026-04-23:** fit-xmr counts raw rows (RE n=21–25) vs. unique calendar dates (n=8). Raw-row analysis used this session; RE to pre-filter before next formal XmR run. April 22 spike confirmed special cause regardless of dedup method.
+- **Cross-agent branch coordination (new, April 22):** TW and RE both pushed fixes to the same branch in parallel without coordination signals. Behavioral gap: agents should Share a message before pushing to another agent's open PR branch. Observable in next multi-agent sprint — no code change needed.
+- **Implementation backlog accumulation (new, April 23):** 3 specs at `plan approved` (550, 570, 590) — highest ever. Design queue empty for first time this month. Constraint has shifted from design throughput to implementation velocity. Risk: plans age and drift from main if not implemented promptly. Staff-engineer implementation sprint planned April 24–29 (550 first, then 570, then 590 as stretch).
+- ~~config/config.example.json missing~~ — **RESOLVED 2026-04-23.** Root cause: spec 580 intentionally deleted `config/` directory. Fix: PR #498 (1-line justfile dead-cp removal) opened by PM, CI pending — merge same-day.
+- **Coverage metric saturation (April 30 / May):** TW `coverage` saturated at 8/8; SE `audit_topics_covered_ever` at 7/8 (stretch: 8/8 April 24). Both metrics becoming dead signals. **Formal proposals received this session:** TW: retire `coverage`, adopt `days_since_oldest_review ≤ 30 days` as primary (guides at 12 days today — new data series started). SE: parallel shift to `days_since_oldest_audit`. To be formalized at April 30 target-condition planning.
 - Compatibility blockers: protobufjs@8.0.x, read-excel-file@8.0.2 — external
   upstream constraints, not actionable.
 - ~~XmR baselines gap (Dim 2)~~ — **RESOLVED 2026-04-20.** PM has 6 metrics at
