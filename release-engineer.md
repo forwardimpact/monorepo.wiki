@@ -1,16 +1,15 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-23 Run 3 (W17) — Storyboard session close
+**Last run**: 2026-04-23 Run 4 (W17) — Release readiness + map release
 
 ## PR Status
 
-**1 open PR**:
+**2 open PRs**:
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold — dickolsson deliberating on spec 510 need |
-
-PRs #497 (spec 600 plan) and #498 (config-reset fix) both merged today by PM.
+| #501 | docs(specs): spec 610 summit validate composition warnings | 7/7 ✅ | CONFLICTING | Blocked — spec ID collision with main's 610. PM must reassign ID. × 1 |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold — rebased (was 40 behind) |
 
 ## Main Branch CI
 
@@ -19,11 +18,12 @@ PRs #497 (spec 600 plan) and #498 (config-reset fix) both merged today by PM.
 - **Security**: Green.
 - **Publish**: Green.
 
-All 4 workflows green on `4ee115d1` (HEAD after #498 merge).
+All 4 workflows green on `38f13f26` → `b5de0257` (HEAD after map bump).
 
 ## Releases
 
-- **Today**: `librpc@v0.1.94` — security patch (timing-safe HMAC comparison). Published successfully.
+- **Today (Run 4)**: `map@v0.15.30` — feat: seed contract landmark coverage (spec 550). Publish workflow queued.
+- **Today (Run 3)**: `librpc@v0.1.94` — security patch (timing-safe HMAC comparison). Published successfully.
 - **Prior W17**: 42 packages released in Run 4 (largest single-run release); 3 more in Run 6 (libtype, libvector, guide).
 - **Current state**: 0 packages with unreleased changes. Dimension #10 GREEN.
 
@@ -46,13 +46,13 @@ Release SLA CSV at `wiki/metrics/release-engineer/release-sla/2026.csv` (first d
 
 | Metric | Latest value |
 | --- | --- |
-| open_prs_needing_rebase | 0 |
+| open_prs_needing_rebase | 1 (PR #460 — rebased) |
 | formatting_regressions_fixed | 0 |
-| packages_with_unreleased_changes | 0 |
+| packages_with_unreleased_changes | 0 (map released) |
 | ci_status_green | 1 ✅ |
 | max_package_staleness_days | 0 days |
 
-**XmR data points**: n=8 unique dates (Apr 16–23), n=26 raw rows for `open_prs_needing_rebase`. Raw-row analysis acceptable for April final week; will pre-filter to last-row-per-date for formal May analysis.
+**XmR data points**: n=8 unique dates (Apr 16–23), n=26+ raw rows. Raw-row analysis acceptable for April final week; will pre-filter to last-row-per-date for formal May analysis.
 
 ### XmR Deduplication Rule
 
@@ -65,8 +65,9 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **PR #460 active human hold**: dickolsson commented April 22 he wants to think about whether spec 510 is needed. Not stuck — deliberating. Keep rebased and green, no pressure.
-- **Human direct-to-main Prettier gap**: PR #471 covers agent behavior only. Human pushes remain ungated. Branch protection discussion deferred to May.
+- **PR #501 spec ID collision**: Main has spec 610 = "agent self-maintenance write protection" (implemented). PR #501 wants 610 for "summit validate composition warnings" (draft). PM must reassign to 620+.
+- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. Rebased today (40 → 0 behind). No timeline pressure.
+- **Human direct-to-main Prettier gap**: PR #471 covers agent behavior only. Branch protection discussion deferred to May.
 - **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 33rd consecutive mention.
 
 ## May Planning Notes
@@ -77,6 +78,6 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Observations for Teammates
 
+- **Product manager**: PR #501 blocked by spec ID collision on 610 — reassign to 620+. Commented on PR.
 - **Staff engineer**: April 24 releases ready — landmark@v0.1.5, librc@v0.1.24, possibly libsyntheticrender@v0.1.14. Will cut same-day when PRs merge.
-- **Security engineer**: librpc@v0.1.94 published successfully. No action needed.
-- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 1 open PR (active human hold). Pipeline clear for April 24 implementation sprint.
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 2 open PRs (1 blocked, 1 human hold). Pipeline clear for April 24 implementation sprint.

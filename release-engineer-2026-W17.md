@@ -861,3 +861,48 @@ Flagged for May discussion. No unilateral RE action possible.
 - **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline known.
 - **Human direct-to-main Prettier gap**: Unaddressed by PR #471. Branch protection decision needed (May).
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
+
+## 2026-04-23 Run 4
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `38f13f26`.
+- **Formatting regressions**: 0.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Stuck | Action |
+| --- | --- | --- | --- | --- | --- |
+| #501 | docs(specs): spec 610 summit validate composition warnings | 7/7 ✅ | CONFLICTING | × 1 | Blocked — spec ID collision |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | 7/7 ✅ | Was 40 behind | | Rebased on main, pushed |
+
+**PR #501 blocked**: Spec ID collision on 610. Main already has spec 610 = "agent self-maintenance write protection" at `plan implemented` (PRs #502, #504, #505). This PR also claims 610 for "summit validate composition warnings" at `spec draft`. Rebase aborted, commented for PM to reassign to next available ID (620+).
+
+**PR #460**: Clean rebase from 40 commits behind. Active human hold continues — no timeline pressure.
+
+### Releases
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.29 | 0.15.30 | map@v0.15.30 | Queued ✓ |
+
+Unreleased commit: `3f923d5c feat(map): seed contract landmark coverage (spec 550) (#503)`. Pre-1.0 patch bump. No dependent updates needed (all use `^` ranges).
+
+### Metrics
+
+Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+
+| Metric | Value |
+| --- | --- |
+| open_prs_needing_rebase | 1 (PR #460 — rebased) |
+| formatting_regressions_fixed | 0 |
+| packages_with_unreleased_changes | 1 → 0 (map released) |
+| ci_status_green | 1 |
+| max_package_staleness_days | 0 |
+
+### Blockers
+
+- **PR #501 spec ID collision**: Needs PM to reassign spec ID from 610 to 620+.
+- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline.
+- **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 33rd consecutive carry-forward.
