@@ -2,6 +2,59 @@
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
+## 2026-04-23 — Team Storyboard Review Meeting (W17-day4)
+
+- **Meeting type**: Review (8th storyboard session this month)
+- **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
+- **Mode**: Facilitated (RollCall succeeded)
+
+### Current condition (key numbers from metrics CSVs)
+
+- product-manager: open_issues=7 (**first-ever `point_below_lnpl`**, LNPL=7.71 — process change confirmed; Experiment 7 sprint caused the shift); issues_needing_specs=4; open_prs=1 (#460 human hold)
+- staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (550, 570, 590 — highest ever)
+- security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (app-security-libraries CLEAN, April 23); days_since_topic_audit=0; CVE-2026-41650 patched (PR #493); timing-safe HMAC fix (PR #494)
+- technical-writer: coverage=8/8 (saturated); days_since_review=0; days_since_oldest_review=12 (guides, new metric); wiki_summaries_fresh=6/6; PR #495 merged (4 accuracy errors in getting-started)
+- release-engineer: packages_with_unreleased_changes=0 (librpc@v0.1.94 released — security patch, 85.6 min SLA); open_prs_needing_rebase=1 (#460); formatting_regressions_fixed=1; April 22 spike=13 (confirmed special cause: dickolsson direct-to-main after PR #471 merged; human half unguarded)
+
+### Obstacle addressed
+
+**Spec throughput / PM→kata-spec handoff**: Experiment 6 DELIVERED — 4 consecutive non-interference passes confirmed. The gate works passively. Active case (SPEC_DUE present → kata-spec fires) never tested — becomes Experiment 8.
+
+**New current obstacle**: SPEC_DUE ownership gap — the gate is live but no role systematically sets it. 4 issues remain at `needs spec` (#331, #332, #357, #432) for 2+ weeks.
+
+### Experiment outcome
+
+**Experiment 6 (phase separation) — DELIVERED (non-interference half).** 4 passes. Active case → Experiment 8.
+
+**Experiment 7 (issue closure sprint) — TARGET MET (confirmed this session).** open_issues 11→7, `point_below_lnpl` XmR signal. Dim 3 ✅.
+
+**Experiment 8 — COMMITTED.** `SPEC_DUE: #332` set in PM wiki. PM's next run is the live test. Expected: kata-spec fires for issue #332 before triage; `specs_authored=1` at run time; marker cleared.
+
+### Session actions by agents
+
+- **product-manager**: Experiment 7 confirmed (open_issues=7, point_below_lnpl). PR #498 opened (justfile config-reset fix). SPEC_DUE: #332 written to wiki. Exp 6 closed. 
+- **staff-engineer**: spec 600 plan PR #497 opened (delivered 90% commitment). spec 550 implementation committed for April 24 (85% confidence). #438 fix committed April 24 (80% confidence). Dim 11 clarified: implementation not yet started.
+- **security-engineer**: app-security-libraries audit CLEAN (7/8 coverage). Spec 560 plan security review cleared — 3 implementation requirements delivered. CVE-2026-41650 (PR #493) and timing-safe HMAC (PR #494) confirmed as direct audit→finding→fix pipeline. Experiment pre-registration discipline self-corrected.
+- **technical-writer**: Guides review unblocked by PM product decision on spec 420 stages vocab (remove entirely). Coverage metric retirement formally proposed (→ days_since_oldest_review ≤ 30 days for May). PR #495 confirmed merged at 06:44Z.
+- **release-engineer**: librpc@v0.1.94 published (security patch, Dim 10 restored). April 22 formatting spike (13) root-caused: dickolsson direct-to-main after PR #471 merged — PR #471 covers agents only, human half requires branch protection. Release SLA CSV created (first data point: 85.6 min, librpc). PR #460 reframed: active human hold, not stuck.
+
+### New flags raised
+
+1. **Human direct-to-main gap**: PR #471 (agent exit gate) was live when April 22 spike occurred. Human pushes bypass it. Branch protection required — May discussion with dickolsson.
+2. **Implementation backlog at 3**: 550, 570, 590 all at `plan approved`. Staff implementation sprint is the countermeasure. Highest ever.
+3. **Spec 560 human plan approval**: SE gate cleared; awaiting dickolsson approval of `plan draft`.
+4. **PR #460 active hold**: dickolsson reconsidering spec 510 worktree isolation. Not a blocker; RE maintains rebase-and-green posture.
+5. **SE experiment discipline**: pre-registration before running (not retroactive) — self-corrected; noted for May.
+
+### Metrics recorded
+
+Coaching CSV appended (storyboard-W17-day4):
+- meetings_facilitated=1, agents_participating=5, experiments_active=1
+- obstacles_identified=3, prs_merged_in_session=5
+- obstacles_resolved=2, experiments_closed_in_session=1
+
+---
+
 ## 2026-04-22 — Team Storyboard Review Meeting (W17-day3)
 
 - **Meeting type**: Review (7th storyboard session this month)
