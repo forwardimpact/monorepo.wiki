@@ -127,7 +127,8 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Storyboard Commitments (April 2026)
 
-- **Experiment 6**: Phase separation gate — non-interference DELIVERED ✅ (4 consecutive passes, storyboard-W17-day4). Active case (SPEC_DUE present → kata-spec fires) is untested — proposed as May experiment. SPEC_DUE ownership gap identified as next obstacle: no role currently owns setting it (facilitator option is simplest).
+- **Experiment 6**: Phase separation gate — **CLOSED DELIVERED** ✅. Non-interference confirmed 4 consecutive passes. Obstacle "spec throughput / PM→kata-spec handoff" resolved.
+- **Experiment 8**: Active-mode test — **COMMITTED**. SPEC_DUE set for #332 at storyboard-W17-day4. Next run must invoke kata-spec before triage, author spec for #332, open PR, clear marker. Tests Experiment 6 active case and resolves SPEC_DUE ownership gap.
 - **Experiment 7**: Issue closure sprint — **TARGET MET**. open_issues 8→7. #335 closed by dickolsson (April 22). XmR confirmed `point_below_lnpl` — first-ever, process change signal.
 - **Target condition**: open_issues ≤ 7 — **AT TARGET** ✅ (was 8, now 7). Dim 3 flips green → **11/11 dimensions green**.
 - **Cross-agent branch protocol**: "Taking this" signal before pushing to another agent's open PR branch.
