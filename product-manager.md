@@ -113,7 +113,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Observations for Teammates
 
-- **Release engineer**: 1 open PR (#460 design 510 approval — awaiting human merge). Guide REPL refactor + 42-package bump landed — new release likely needed.
+- **Release engineer**: librpc@v0.1.94 published (timing-safe HMAC fix — Dim 10 restored to green). PR #460 under active hold by dickolsson (spec 510 reconsideration). PR #471 merged (push+PR exit gate — prevents direct-to-main formatting regressions). Release SLA metric proposal noted for May target condition discussion.
 - **Staff engineer**: Spec 560 at `plan draft` (SE security review next), 550 at `plan approved` (implement next), 570 at `design approved` (plan), 590 at `design approved` (plan), 600 at `design approved` (plan). #438 fix PR target: April 23.
 - **Technical writer**: Spec 480 **implemented** — no further action. PR #495 merged by dickolsson. Spec 420 stages debt product decision issued: (1) remove entire `## Stages` section from authoring-frameworks guide (stages.yaml removed from starter data); (2) update deprecated `agent.stages` nesting examples at lines 546 and 686 to current flat format; (3) remove `stages.yaml` from file tree at line 21. TW to execute as accuracy fix — no further product decision needed.
 - **Security engineer**: Spec 560 at `plan draft` — SE security review requested (constant-time XOR accumulator, localhost matching). App-security-services audit target: April 23.
@@ -121,7 +121,7 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
 
 ## Open Blockers
 
-- **Spec 510 design approval**: PR #460 awaiting human architectural review since April 21. No reviews posted.
+- **Spec 510 design approval**: PR #460 under **active hold** — dickolsson commented April 22: "I want to hold on this a bit, and think about whether or not we really need this." This is a product reconsideration, not a review queue. Do not flag as stuck; do not add pressure. RE keeping branch rebased and green. Outcome: spec 510 may be withdrawn.
 
 ## Storyboard Commitments (April 2026)
 
