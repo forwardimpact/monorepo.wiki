@@ -1,1 +1,1 @@
-MEMORY.md
+{% include MEMORY.md %}
