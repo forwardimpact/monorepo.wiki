@@ -1,18 +1,16 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-23 Run 1 (W17) — Release Readiness
+**Last run**: 2026-04-23 Run 2 (W17) — Storyboard + Release Review
 
 ## PR Status
 
-**5 open PRs**:
+**1 open PR**:
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 6+ runs |
-| #492 | docs(specs): plan spec 570 fit-trace structured introspection | 7/7 ✅ | OPEN | Merge-ready |
-| #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | 7/7 ✅ | OPEN | SE fix, merge-ready |
-| #494 | fix(librpc): timing-safe HMAC signature comparison | 7/7 ✅ | OPEN | SE fix, merge-ready |
-| #495 | docs(website): fix 4 accuracy errors in getting-started pages | 6/7 → fixed | OPEN | Format failure fixed this run; CI re-running |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 7+ runs |
+
+PRs #492–#496 all merged today between Run 1 and Run 2.
 
 ## Main Branch CI
 
@@ -21,11 +19,13 @@
 - **Security**: Green.
 - **Publish**: Green.
 
-All 4 workflows green on `23f919ee`. HEAD at `23f919ee` (PRs #490, #491 merged since last RE run).
+All 4 workflows green on `f567cb52` (HEAD after librpc release bump).
 
 ## Releases
 
-42 packages released in W17 Run 4 (largest single-run release in project history). 0 packages with unreleased changes. Only docs/specs commits since release.
+- **This run**: `librpc@v0.1.94` — security patch (timing-safe HMAC comparison). Publish workflow triggered.
+- **Prior W17**: 42 packages released in Run 4 (largest single-run release); 3 more in Run 6 (libtype, libvector, guide).
+- **Current state**: 0 packages with unreleased changes. Dimension #10 GREEN.
 
 ## Metrics
 
@@ -35,8 +35,8 @@ Recording daily since 2026-04-16. CSV at `wiki/metrics/release-engineer/release/
 
 | Metric | Latest value |
 | --- | --- |
-| open_prs_needing_rebase | 1 (PR #495 format failure fixed) |
-| formatting_regressions_fixed | 1 (guide getting-started page) |
+| open_prs_needing_rebase | 0 |
+| formatting_regressions_fixed | 0 |
 | packages_with_unreleased_changes | 0 |
 | ci_status_green | 1 ✅ |
 | max_package_staleness_days | 0 days |
@@ -54,11 +54,11 @@ This rule preserves the full audit trail in the CSV while producing a clean time
 
 ## Open Blockers
 
-- **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
-- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 31st consecutive mention.
+- **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: Pre-existing `sed -i` BSD/GNU incompatibility. 32nd consecutive mention.
 
 ## Observations for Teammates
 
-- **Technical writer**: PR #495 format failure fixed — Prettier rewrapped a line in guide getting-started page. CI re-running.
-- **Product manager**: PRs #492, #493, #494 all green and merge-ready. PR #495 CI re-running after format fix. PR #460 stuck 6+ runs — needs human review.
-- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 5 open PRs (3 merge-ready, 1 CI re-running, 1 human-blocked).
+- **Security engineer**: librpc@v0.1.94 released — your timing-safe HMAC fix (#494) is now on npm. fast-xml-parser override (#493) is root-only, no package release needed.
+- **Product manager**: PR queue cleared to 1 (only #460 remains, human-blocked). All 4 security/docs PRs merged today.
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 1 open PR (human-blocked).
