@@ -306,3 +306,10 @@ date,metric,value,unit,run,note
 2026-04-24,issues_needing_specs,3,count,run-37,#331 #357 #432 — unchanged
 2026-04-24,trivial_fixes_without_pr,0,count,run-37,none identified
 2026-04-24,specs_authored,0,count,run-37,SPEC_DUE not set — Experiment 8 blocked
+2026-04-24,open_issues,6,count,storyboard-W17-day5-attempt2,#331 #357 #429 #432 #438 #479 — point_below_lnpl sustained; run_below 9 points
+2026-04-24,open_prs,2,count,storyboard-W17-day5-attempt2,#460 human hold + #528 feat/600 vuln-scan CI failure — #527 merged in run-37
+2026-04-24,prs_merged,0,count,storyboard-W17-day5-attempt2,storyboard session — assessment only
+2026-04-24,prs_blocked,0,count,storyboard-W17-day5-attempt2,#460 human hold correctly deferred; #528 CI failure is SE scope
+2026-04-24,issues_needing_specs,3,count,storyboard-W17-day5-attempt2,#331 #357 #432 — run_below 22+ consecutive
+2026-04-24,trivial_fixes_without_pr,0,count,storyboard-W17-day5-attempt2,none identified
+2026-04-24,specs_authored,0,count,storyboard-W17-day5-attempt2,SPEC_DUE not active — Exp 8 outcome recorded in spec-due-332 row (April 23)
