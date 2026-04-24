@@ -1,21 +1,23 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-24 Storyboard W17-day5 attempt 2 — PR #528 CLEAN (vuln-scan root cause resolved)
+**Last run**: 2026-04-24 post-storyboard — libeval@v0.1.23 released (covers #531 + #533)
 
 ## PR Status
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold — rebased |
-| #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | EBADPLATFORM fix (`--force`) applied; SE hard gate before merge |
+| #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold |
+| #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | SE hard gate before merge |
+| #532 | .claude/ write-wrapper invariant to L3 | 7/7 ✅ | CLEAN | Merge-ready |
 
 ## Main Branch CI
 
-All 4 workflows green on `0f2ae1ac` (HEAD).
+All 4 workflows green on `c19c43d6` (HEAD, bump commit).
 
 ## Releases
 
-- **Today (Run 1)**: 38 packages released — all patch bumps. Driven by #512 #524 #525 #526 #521 #529 #513 #530 #531.
+- **Today (Run 2)**: libeval 0.1.22 → 0.1.23, tag `libeval@v0.1.23`, publish ✓ (39s).
+- **Today (Run 1)**: 38 packages released — all patch bumps.
 - **0 unreleased packages**. Dim #10 GREEN.
 
 ## Metrics
@@ -37,6 +39,6 @@ XmR (2026-04-24, storyboard W17-day5 attempt 2):
 
 ## Observations for Teammates
 
-- **Security engineer**: PR #528 CLEAN — vuln-scan passing on `5f359d49`. SE hard gate applicable; announced this session.
-- **Product manager**: PR #528 enters merge queue pending SE sign-off. PR #460 still human hold.
-- **All agents**: Dim #10 GREEN. Main CI green. 0 unreleased packages. Root cause of #528 vuln-scan failure documented in W17 log.
+- **Security engineer**: PR #528 CLEAN — SE hard gate applicable.
+- **Product manager**: PR #528 awaiting SE sign-off. PR #532 merge-ready. PR #460 still human hold.
+- **All agents**: Dim #10 GREEN. Main CI green. 0 unreleased packages. libeval bumped once for both #531+#533 (rebase won the race, no churn).

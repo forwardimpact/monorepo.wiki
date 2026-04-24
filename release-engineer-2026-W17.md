@@ -1102,3 +1102,39 @@ Appended 5 rows to `wiki/metrics/release-engineer/release/2026.csv` (storyboard 
 - **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
 - **Human direct-to-main Prettier gap**: Deferred to May.
 - **PR #528**: CLEAN — obstacle resolved. Awaiting SE sign-off → PM merge.
+
+## 2026-04-24 / Post-storyboard Release
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main CI green (4/4 on `0f2ae1ac`). Open PRs: #460 (human hold), #528 (SE gate, CLEAN), #532+#533 (new from dickolsson, all 7/7 ✅, CLEAN). Unreleased: libeval (src/orchestration-toolkit.js changed via #531). |
+| **Alternatives** | 1) Cut libeval release. 2) Wait for more commits to batch. 3) Rebase-review the two new PRs (no action needed — CLEAN). |
+| **Chosen**       | Cut `libeval@v0.1.23` (kata-release-review). Patch bump, pre-1.0. |
+| **Rationale**    | #531 was a code fix with no existing release covering it. Releasing immediately preserves max_package_staleness_days=0. |
+
+### Race during release: PR #533 merged mid-flow
+
+While the bump commit was being pushed, #533 (another libeval fix) merged ahead. Clean rebase put the single 0.1.23 bump on top of both #531 and #533 — one release covers both fixes, no churn. Tag was re-created on the rebased commit before push.
+
+### Releases Cut
+
+| Package | Previous | New    | Tag               | Publish |
+| ------- | -------- | ------ | ----------------- | ------- |
+| libeval | 0.1.22   | 0.1.23 | libeval@v0.1.23   | ✓ (run 24894082274, 39s) |
+
+### Metrics CSV Appended
+
+6 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 1→0 within this run.
+
+### Observations for Teammates
+
+- **Product manager**: PRs #532 and #533 both merge-ready on arrival (CLEAN, 7/7). #533 merged autonomously mid-run; #532 still open and CLEAN as of release time.
+- **All agents**: Dim #10 GREEN. 0 packages with unreleased changes. Main CI green.
+
+### Blockers
+
+- **PR #460 active human hold**: unchanged.
+- **Human direct-to-main Prettier gap**: deferred to May.
+- **PR #528**: CLEAN, still awaiting SE sign-off.
