@@ -292,3 +292,10 @@ date,metric,value,unit,run,note
 2026-04-24,issues_needing_specs,3,count,run-36,#331 #357 #432 — unchanged
 2026-04-24,trivial_fixes_without_pr,0,count,run-36,none identified
 2026-04-24,specs_authored,0,count,run-36,SPEC_DUE not set — #332 closed before marker activation
+2026-04-24,open_issues,6,count,storyboard-W17-day5,#331 #357 #429 #432 #438 #479 — point_below_lnpl sustained
+2026-04-24,open_prs,3,count,storyboard-W17-day5,#460 human hold + #527 fix/deps 7/7 green + #528 feat/600 vuln-scan failure — Dependabot #523-526 resolved by SE
+2026-04-24,prs_merged,0,count,storyboard-W17-day5,storyboard session — assessment only
+2026-04-24,prs_blocked,0,count,storyboard-W17-day5,#460 human hold correctly deferred; #528 CI failure is SE scope
+2026-04-24,issues_needing_specs,3,count,storyboard-W17-day5,#331 #357 #432 — run_below 22 consecutive
+2026-04-24,trivial_fixes_without_pr,0,count,storyboard-W17-day5,none identified
+2026-04-24,specs_authored,0,count,storyboard-W17-day5,Experiment 8 blocked — no SPEC_DUE active; #332 closed before activation
