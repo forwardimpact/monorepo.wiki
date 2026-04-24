@@ -151,3 +151,7 @@ date,metric,value,unit,run,note
 2026-04-24,designs_in_progress,1,count,storyboard-W17,spec 510 at design-draft (PR #460; human architectural review hold)
 2026-04-24,backlog_awaiting_plan,0,count,storyboard-W17,no specs at design-approved awaiting plan
 2026-04-24,backlog_awaiting_implementation,2,count,storyboard-W17,specs 600 (steps 1b-4 remain) and 620 both at plan-approved
+2026-04-24,backlog_awaiting_design,0,count,storyboard-W17-day5-a2,design queue empty; 630 at spec-draft (no designs needed yet)
+2026-04-24,designs_in_progress,1,count,storyboard-W17-day5-a2,spec 510 at design-draft (PR #460; human architectural review hold)
+2026-04-24,backlog_awaiting_plan,0,count,storyboard-W17-day5-a2,no design-approved entries in STATUS
+2026-04-24,backlog_awaiting_implementation,2,count,storyboard-W17-day5-a2,specs 600 (steps 1b-4 remain at plan-approved) and 620 (plan-approved awaiting first impl run)
