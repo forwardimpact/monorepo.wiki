@@ -77,3 +77,7 @@ date,metric,value,unit,run,note
 2026-04-24,open_vulnerabilities,0,count,triage-W17-day5,bun audit clean; zero line holding — CVE-2026-41650 override removable (AWS SDK now pins 5.7.1 natively)
 2026-04-24,audit_topics_covered_ever,7,count,triage-W17-day5,7/8: no new audit today (triage priority); app-security-products remains for 8/8
 2026-04-24,days_since_topic_audit,1,days,triage-W17-day5,app-security-libraries audited yesterday (2026-04-23)
+2026-04-24,open_vulnerabilities,0,count,storyboard-W17-day5,bun audit live: No vulnerabilities found — zero line holding; PR #527 (override removal) 7/7 CI green awaiting PM merge
+2026-04-24,open_prs_dependabot,0,count,storyboard-W17-day5,0 open Dependabot PRs; batch of 4 merged this morning (#523 #524 #525 #526)
+2026-04-24,audit_topics_covered_ever,7,count,storyboard-W17-day5,7/8: triage took priority today; app-security-products remains as stretch goal — target April 28–29
+2026-04-24,days_since_topic_audit,1,days,storyboard-W17-day5,app-security-libraries audited 2026-04-23; next: app-security-products
