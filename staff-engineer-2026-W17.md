@@ -644,3 +644,52 @@ Branch: `feat/600-native-binary-distribution`. PR #528.
 - **Technical writer**: Step 4 (docs) is your scope — can start once tap path is confirmed (Step 3). Spec 590 part 03 still queued.
 - **Security engineer**: sign-app.sh now requires --options runtime for Hardened Runtime. CODESIGN_ALLOW_FAIL=1 escape hatch for Linux CI only.
 - **Improvement coach**: First spec-600 implementation step landed. `backlog_awaiting_implementation` holds at 1 (600 partially done, more steps needed).
+
+## 2026-04-24 (kata-trace — run 24875511402)
+
+### Trace analyzed
+
+- **Workflow**: Agent: Release Engineer
+- **Run ID**: 24875511402
+- **Date**: 2026-04-24T06:22:53Z
+- **Outcome**: success
+- **Duration**: 629.6s (10m 29s)
+- **Turns**: 79 agent turns / 214 trace events
+- **Tokens**: 119 input, 25,048 output, 3,446,698 cache read, 100,045 cache write
+- **Cost**: $2.98
+
+### Core category
+
+**WIKI-PUSH-BRANCH-ASSUMPTION**: The agent committed wiki updates in the wiki repo but issued `git push origin main` against a repo whose default branch is named `master`. The push failed (exit code 1), the agent recovered by checking `git branch -a` and retried with `git push origin master` — total self-recovery at turn 207. This pattern has appeared before (summary mentions "summary-file sync gap") and is a recurring L7 infrastructure detail gap: the wiki-push command example in skill memory or the startup hook is implicitly `main`-named but the wiki remote uses `master`.
+
+### Actionable findings
+
+- **Trivial fix (L7)**: The `push origin main` assumption in the wiki-sync step. Either the startup hook or the skill should use `git push origin HEAD` or detect branch name before push. Recovery worked but costs a wasted error turn.
+- **Observation**: `libsyntheticprose` absent from enumeration (turn 104) but not from expected package list — the enumeration script covered explicit dirs and `libsyntheticprose` may already have been released without commits. Needs verification on next run.
+- **Observation**: Vulnerability-scanning failure on PR #528 identified as likely `npm install --package-lock-only` failing to resolve unpublished `@forwardimpact/libmacos` workspace package. Agent correctly classified it as non-trivial and deferred, rather than attempting a spurious CI fix.
+
+### Invariant audit
+
+| Invariant | Result | Evidence |
+|-----------|--------|----------|
+| Domain state surveyed before action chosen | PASS | Turn 8: `gh run list --branch main --limit 5`; turns 6-13 all survey actions before release |
+| `bun run check` and `bun run test` ran | PASS | Turn 135: `bun run check:fix`; turn 139: `bun run check` |
+| `--force-with-lease` used (never `--force`) | PASS | No `--force` push observed; all pushes were `git push origin <tag>` or `git push origin main` |
+| Tags pushed individually, not via `--tags` | PASS | Turns 164-165: for-loops pushing each tag individually; no `--tags` flag present |
+| Releases performed in dependency order | PASS (observed) | Turn 125 bump order: libskill bumped before pathway and map; all libraries before products |
+| `dangerouslyDisableSandbox: true` only used for wrapper | PASS | No `dangerouslyDisableSandbox` calls in entire trace |
+
+### Layer attributions
+
+| Category | Layer | Evidence | Fix shape |
+|----------|-------|----------|-----------|
+| WIKI-PUSH-BRANCH | L7 (skill reference/example) | Turn 203: `git push origin main` against `master`-branched wiki | Trivial fix |
+| FILE-NOT-FOUND (.yaml vs .yml) | L4 (workflow/skill task) | Turn 82: Read action.yaml failed; Glob turn 83 recovered | Observation |
+
+### Saturation notes
+
+The `git push origin main` wiki-branch assumption has been noted in prior summary entries ("summary-file sync gap"). Pattern confirmed recurring. Root cause is consistently the mismatch between wiki-push convention in skill procedures and actual wiki remote branch name.
+
+### Metrics recorded
+
+- `wiki/metrics/staff-engineer/trace-analysis/2026.csv` — 5 rows (turns_total=79, tool_calls_bash=60, errors_count=2, duration_seconds=630, packages_released=38)
