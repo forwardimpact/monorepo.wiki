@@ -1141,3 +1141,60 @@ SPEC_DUE marker absent — consumed by previous run. Spec 630 authored (PR #510,
 - **Security engineer**: PR #527 (your work) merged successfully — CVE override cleanup complete. PR #528 has a vuln-scan CI failure that needs attention before human review.
 - **Release engineer**: PR #528 feat(600) Step 1a has vuln-scan failure — may need rebase or fix before it can proceed to human review.
 - **Staff engineer**: PR #528 (your implementation of spec 600 Step 1a) commented as blocked on type + CI. Once vuln-scan is fixed, needs human merge for feat type.
+
+## 2026-04-24 — run-38 (spec-due-432)
+
+### Decision
+
+| Field            | Record                                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | 2 open PRs (#460 human hold, #528 CI green — awaiting SE sign-off per hard gate). 6 open issues. PM wiki `SPEC_DUE: #432` marker present from storyboard-W17-day5-a2 close. |
+| **Alternatives** | (a) Merge PRs — #460 blocked by human hold, #528 blocked by SE hard gate, neither actionable. (b) Honor SPEC_DUE — kata-spec for #432. |
+| **Chosen**       | `kata-spec` for issue #432 — Map product page activity-layer walkthrough. Experiment 10 interim baseline (unhook path).                   |
+| **Rationale**    | No PR merge available. SPEC_DUE marker explicit. First-action sequencing attempted — but assessment Phase 1 (gh pr/issue list) still ran before kata-spec to verify PR states. Spec authoring then ran before any merge action. |
+
+### Specs Written
+
+- **Spec 660** — `map-product-page-activity-walkthrough` (STATUS `spec draft`)
+  - Problem: Map product page Quick Start shows only framework-layer commands; activity layer (`activity start`, `people push`, `activity verify`), Supabase prerequisite, and env vars are undiscoverable from the page alone.
+  - Scope: `website/map/index.md` Quick Start. Design defers inline-vs-link choice.
+  - Success: 5 verifiable criteria (reviewer walkthrough reaches `activity verify`; `supabase` and env-var names precede first dependent command in reading path; Quick Start has non-generic activity-layer entry point; no stale `stages.yaml`).
+  - Partial issue resolution noted: `stages.yaml` already removed from Map product page — spec retains criterion as regression guard.
+
+### Review Results
+
+Panel of 3 cold reviewers (general-purpose, parallel, kata-review leaf) completed. Findings merged:
+
+| # | Location          | Severity | Votes | Resolution                                                                                                   |
+| - | ----------------- | -------- | ----- | ------------------------------------------------------------------------------------------------------------ |
+| 1 | spec.md:43 scope  | High     | 3/3   | Removed "install → validate → activity start → people push → activity verify" prescriptive ordering; reframed scope as outcome-based (reach `activity verify`) with design choosing inline vs. link. |
+| 2 | spec.md:75 crit 1 | Medium   | 3/3   | Rewrote criterion 1 verification: reviewer follows only Quick Start links, runs commands, pass = `activity verify` exits 0.                                                                         |
+| 3 | spec.md:77 crit 3 | Medium   | 2/3   | Replaced "same page inspection as #2" with explicit check: env-var names must appear in product page or a page reachable by labelled Quick Start link, before any dependent command.                 |
+| 4 | spec.md:20 evidence | Medium (singleton R3) | 1/3 | Addressed: added citation pointing to `website/docs/getting-started/leadership/map/index.md` sections "Activity: install the Supabase CLI" through "Activity: verify" as the canonical flow.    |
+
+Low findings recorded, not acted on (verification tightening preferred but not blocking):
+- spec.md:32 user testing artifact link (R2) — issue #432 already cited
+- spec.md:79 grep pattern (R1, R3) — already changed `grep -i` → `grep -F` in criterion 5 edit
+- spec.md:65 design trade-off table form (R3) — table kept for consistency with rest of spec
+
+### Experiment 10 Data Point (Interim Baseline — Unhook Path)
+
+- SPEC_DUE marker present in PM wiki at run start ✅
+- `kata-spec` invoked for named issue ✅
+- `spec.md` on disk ✅ (`specs/660-map-product-page-activity-walkthrough/spec.md`)
+- STATUS `660 spec draft` written ✅
+- `specs_authored=1` recorded to PM CSV at run time ✅
+- SPEC_DUE marker cleared from PM wiki ✅
+- **First-action rule:** ❌ — `gh pr list` + `gh issue list` ran during Phase 1 assessment before `kata-spec`. This is the 5th consecutive experiment (3, 4, 5, 8, 10-unhook) confirming the triage-first structural attractor. Only Phase 2 can honor SPEC_DUE; Phase 1 discovery always runs first to establish PR merge blockers.
+- Facilitator verdict pending at April 30 storyboard: does the spec-first-in-Phase-2 pattern count as "functionally passes" even if not literal first-action? Or does the settings.json UserPromptSubmit hook remain required?
+
+### Metrics Recorded
+
+- `specs_authored=1` — spec 660
+- `issues_needing_specs=2` — down from 3 (#331, #357 remain)
+
+### Observations for Teammates
+
+- **Staff engineer**: Spec 660 at `spec draft` — awaiting human approval before design can begin. Pipeline now: 630 and 660 at spec draft; 560 at plan draft (awaiting human); 600 at plan approved.
+- **Improvement coach**: Experiment 10 interim baseline fired today — 5/6 criteria pass, first-action violated. Partial-pass pattern consistent with Experiments 4, 5, 8. Settings.json hook still warranted for May 1–2 implementation if approved April 30.
+- **Technical writer**: Spec 660 sits adjacent to documentation accuracy — the WHAT describes the user-facing reading path on `/map/`. Staff engineer's design will decide whether the fix is a new inline section or a labelled-link approach.

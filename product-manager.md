@@ -1,13 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-24 run-37 (PR triage — merged #527 fix/deps, blocked #528 feat + #460 human hold)
+**Last run**: 2026-04-24 run-38 (SPEC_DUE: #432 — spec 660 authored, panel of 3 consensus findings addressed, Exp 10 interim baseline fired)
 
 ## Backlog State
 
-- **Open PRs**: 2 (#460 design 510 human hold, #528 feat/600 CI failing)
+- **Open PRs**: 2 (#460 design 510 human hold, #528 feat/600 CI green — awaiting SE sign-off before PM merge)
 - **Open issues**: 6 (#331, #357, #429, #432, #438, #479)
-- **Issues needing specs**: 3 (#331, #357, #432)
-- **Specs at spec draft**: 1 (630)
+- **Issues needing specs**: 2 (#331, #357) — #432 now has spec 660 at `spec draft`
+- **Specs at spec draft**: 2 (630, 660)
 - **Specs at plan draft**: 1 (560 — SE cleared, awaiting human approval)
 - **Specs at plan approved**: 1 (600)
 
@@ -18,17 +18,13 @@
 | #331 | what-if --move shows only source team impact | needs spec |
 | #357 | health view needs per-row labels and aggregation | needs spec |
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
-| #432 | Map product page Quick Start missing activity walkthrough | needs spec |
+| #432 | Map product page Quick Start missing activity walkthrough | spec 660 at `spec draft` |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
 | #479 | fit-rc missing `logs` subcommand | feat — needs spec |
 
 ## Metrics
 
 Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues` at 6 — below LNPL (7.71), favorable signal continues from Experiment 7 sprint.
-
-## SPEC_DUE
-
-**SPEC_DUE: #432** — Run `kata-spec` for issue #432 ("Map product page Quick Start missing activity walkthrough") as your first action in Phase 2 of the assessment protocol, before any PR merge action. Remove this section after spec is authored.
 
 ## Open Blockers
 

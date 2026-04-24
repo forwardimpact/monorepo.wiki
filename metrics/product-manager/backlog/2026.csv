@@ -313,3 +313,5 @@ date,metric,value,unit,run,note
 2026-04-24,issues_needing_specs,3,count,storyboard-W17-day5-attempt2,#331 #357 #432 — run_below 22+ consecutive
 2026-04-24,trivial_fixes_without_pr,0,count,storyboard-W17-day5-attempt2,none identified
 2026-04-24,specs_authored,0,count,storyboard-W17-day5-attempt2,SPEC_DUE not active — Exp 8 outcome recorded in spec-due-332 row (April 23)
+2026-04-24,specs_authored,1,count,spec-due-432,spec 660 authored for issue #432 — Exp 10 interim baseline (unhook path, SPEC_DUE marker only)
+2026-04-24,issues_needing_specs,2,count,spec-due-432,#331 #357 — #432 now has spec 660
