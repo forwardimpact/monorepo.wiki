@@ -511,3 +511,42 @@ solid for services layer — strong authentication, no injection vectors, no
 dangerous function usage. The main attack surface is the MCP service (external
 HTTP), which has adequate input validation via Zod + Protobuf. The timing-safe
 fix addresses the only concrete vulnerability found.
+
+## 2026-04-24
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `bun audit`: 0 vulnerabilities. `gh pr list --label dependencies`: 4 open Dependabot PRs (#523 #524 #525 #526). Storyboard dim #9 (open_vulnerabilities=0) green. |
+| **Alternatives** | (1) Triage 4 Dependabot PRs — highest priority per protocol. (2) app-security-products audit — planned for today per coverage map. (3) Defer triage, audit first. |
+| **Chosen** | Triage all 4 Dependabot PRs (option 1), then cleanup PR for override removal. |
+| **Rationale** | Open Dependabot PRs are priority #2 per agent profile (above audits at priority #3). All 4 arrived overnight — batch triage is efficient. |
+
+### Dependabot Triage (2026-04-24)
+
+| PR | Title | Type | Action | Reason |
+| --- | --- | --- | --- | --- |
+| #523 | bump actions/setup-node 6.3.0 → 6.4.0 | minor | **merge** | SHA inventory verified (all 3 workflow files updated). First-party action. 7/7 CI green. |
+| #524 | bump minor-and-patch group (5 deps) | patch/minor | **merge** | eslint 10.2.1, claude-agent-sdk 0.2.119, AWS SDK 3.1036.0, supabase-js 2.104.1. 7/7 CI green. AWS SDK now includes fast-xml-parser 5.7.1 natively. |
+| #525 | bump marked 17.0.5 → 18.0.2 | **major** | **merge** | Breaking: trim trailing blank lines (cosmetic), TS v6 (irrelevant — pure JS). Peer compat verified: marked-gfm-heading-id `>=13 <19` ✅. Removes nested marked-terminal/marked duplicate. 7/7 CI green. |
+| #526 | bump @hono/node-server 1.19.14 → 2.0.0 | **major** | **merge** | Release notes: "public API stays the same" — performance-only major (up to 2.3x). Only used in libdoc. 7/7 CI green. |
+
+### Override Cleanup — fast-xml-parser CVE-2026-41650
+
+After merging PR #524, confirmed `@aws-sdk/xml-builder@3.972.19` now pins
+`fast-xml-parser` to `5.7.1` (exact). The `>=5.7.0` override from PR #493 is
+no longer needed. PR #527 opened to remove the override and align
+`@hono/node-server` override to `^2.0.0`.
+
+Verification:
+- `bun pm ls --all | grep fast-xml-parser` → single 5.7.1 (no override)
+- `bun audit` → 0 vulnerabilities
+- `bun run check` → passes
+- `bun run test` → 2441 pass, 0 fail
+
+### Watchlist Update
+
+- **fast-xml-parser override** — REMOVABLE (PR #527). AWS SDK v3.1036.0 pins 5.7.1 natively.
+- **hono@4.12.14** — still fast-moving; @hono/node-server now at 2.0.0.
+- **marked@18.0.2** — major bump absorbed cleanly; nested duplicate eliminated.

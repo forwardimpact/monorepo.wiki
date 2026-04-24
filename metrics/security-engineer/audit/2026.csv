@@ -74,3 +74,6 @@ date,metric,value,unit,run,note
 2026-04-23,audit_topics_covered_month,6,count,audit-libraries-W17-day4,April: npm-deps + cred-leak + static-analysis + cicd-pipeline + app-services + app-libraries
 2026-04-23,days_since_topic_audit,0,days,audit-libraries-W17-day4,app-security-libraries audited today; next: app-security-products
 2026-04-23,findings_count,0,count,audit-libraries-W17-day4,0 findings (clean audit); 3 informational observations (libui innerHTML dead branch; libconfig JSON.parse; libpolicy stub)
+2026-04-24,open_vulnerabilities,0,count,triage-W17-day5,bun audit clean; zero line holding — CVE-2026-41650 override removable (AWS SDK now pins 5.7.1 natively)
+2026-04-24,audit_topics_covered_ever,7,count,triage-W17-day5,7/8: no new audit today (triage priority); app-security-products remains for 8/8
+2026-04-24,days_since_topic_audit,1,days,triage-W17-day5,app-security-libraries audited yesterday (2026-04-23)

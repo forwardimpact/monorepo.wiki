@@ -20,3 +20,8 @@ date,metric,value,unit,run,note
 2026-04-23,prs_triaged,0,count,storyboard-W17-day4,No open Dependabot PRs; daily zero-row recording
 2026-04-23,open_prs_dependabot,0,count,storyboard-W17-day4,0 open Dependabot PRs confirmed via gh pr list
 2026-04-23,prs_authored,2,count,storyboard-W17-day4,PR #493 (CVE-2026-41650 override) + PR #494 (timing-safe HMAC fix) — both authored and merged by security-engineer today
+2026-04-24,prs_triaged,4,count,triage-W17-day5,Dependabot batch: #523 actions/setup-node 6.4.0 + #524 minor-and-patch group (5 deps) + #525 marked 18.0.2 + #526 @hono/node-server 2.0.0
+2026-04-24,prs_merged,4,count,triage-W17-day5,All 4 Dependabot PRs merged (#523 #524 #525 #526); all CI green; all policy checks pass
+2026-04-24,prs_closed,0,count,triage-W17-day5,No policy violations requiring closure
+2026-04-24,open_prs_dependabot,0,count,triage-W17-day5,0 open Dependabot PRs after batch merge
+2026-04-24,prs_authored,1,count,triage-W17-day5,PR #527 (remove fast-xml-parser CVE override — AWS SDK v3.1036.0 includes fix natively)
