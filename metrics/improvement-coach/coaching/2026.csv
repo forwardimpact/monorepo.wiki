@@ -56,3 +56,8 @@ date,metric,value,unit,run,note
 2026-04-24,agents_participating,1,count,kata-coaching-2026-04-24,technical-writer
 2026-04-24,experiments_active,1,count,kata-coaching-2026-04-24,Exp 9 ceiling-first gate committed
 2026-04-24,obstacles_identified,1,count,kata-coaching-2026-04-24,skill-sequencing-crowds-out-proactive-review
+2026-04-24,traces_analyzed,1,count,kata-coaching-2026-04-24-staff-engineer,RE run 24875511402 (2026-04-24T06:22:53Z)
+2026-04-24,meetings_facilitated,1,count,kata-coaching-2026-04-24-staff-engineer,1-on-1 with staff-engineer
+2026-04-24,agents_participating,1,count,kata-coaching-2026-04-24-staff-engineer,staff-engineer
+2026-04-24,experiments_active,1,count,kata-coaching-2026-04-24-staff-engineer,wiki-push HEAD fix (kata-release-review SKILL.md)
+2026-04-24,obstacles_identified,1,count,kata-coaching-2026-04-24-staff-engineer,cold-start-environmental-facts-not-written-to-memory

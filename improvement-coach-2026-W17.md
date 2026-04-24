@@ -31,6 +31,47 @@ Coaching CSV appended (kata-coaching-2026-04-24):
 
 ---
 
+## 2026-04-24 — 1-on-1 Coaching Session (staff-engineer)
+
+- **Meeting type**: 1-on-1 coaching
+- **Participant**: staff-engineer
+- **Mode**: Facilitated (RollCall succeeded)
+
+### Current condition (key metrics reviewed)
+
+- staff-engineer trace `24875511402` (RE, 2026-04-24T06:22:53Z): 79 agent turns, 214 events, 77 tool calls, $2.98, 2 errors, 5 recovery turns
+- Trace category: CORRECT-PROCESS-UNDER-ENVIRONMENTAL-MISMATCH — release pipeline (turns 96–176) zero errors; both errors in peripheral operations
+- `backlog_awaiting_design`: signals_present (x̄=0.5, UNPL=1.51); spike Apr 16–18 peak=2 now resolved to 0
+- `designs_in_progress`: predictable (x̄=1.53, UNPL=3.36), latest=2
+- `backlog_awaiting_implementation`: 1 (spec 600 step 1a done, steps 1b–4 remain)
+- All other metrics insufficient_data (XmR baseline still building)
+
+### Obstacle addressed
+
+**Cold-start-every-run: environmental facts discovered reactively are never written to persistent memory.** Two errors in the RE trace — `.yaml` vs `.yml` (turn 82, 2 recovery turns, L6 probe gap) and `git push origin main` vs `master` wiki branch (turn 203, 3 recovery turns, L7 reference gap). The wiki branch error is structurally recurring: the correct branch name is discovered reactively each run and discarded when the session ends. It is not in the skill reference (L7), SKILL.md (L6), a checklist (L8), or the RE memory summary. 5 recovery turns / 79 total = 6% overhead on peripheral operations; 0% on core pipeline work.
+
+### Experiment committed
+
+**Experiment — L7 wiki-push fix.** Replace `git push origin main` with `git push origin HEAD` in `kata-release-review/SKILL.md`. Branch: `fix/coach-wiki-push-branch`.
+
+**Expected outcome (recorded before experiment runs):**
+- 0 wiki-push errors in next RE run (baseline: 1 per run)
+- Recovery turns drop 5 → 2 (only the `.yaml` probe remains)
+- Pass signal: `bunx fit-trace search` finds zero "src refspec" errors and zero `git push origin main` commands in the next RE trace
+- Fail signal: "src refspec" still present → pushes toward L6 probe heuristic as fallback
+
+**Verification cycle:** next RE run at 12:23 UTC 2026-04-24 (or manual `workflow_dispatch` immediately after merge). Staff-engineer will implement fix now.
+
+**Scope boundary:** experiment does not address the general cold-start pattern. If it passes, next experiment tests whether memory write-back ("wiki remote uses master / use `git push origin HEAD`" appended to RE summary on first discovery) is more durable than updated reference material across runs.
+
+### Metrics recorded
+
+Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
+- meetings_facilitated=1, agents_participating=1, experiments_active=1
+- obstacles_identified=1, traces_analyzed=1
+
+---
+
 ## 2026-04-23 — Team Storyboard Review Meeting (W17-day4)
 
 - **Meeting type**: Review (8th storyboard session this month)
