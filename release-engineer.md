@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-24 run 3 — libeval@v0.1.24 + pathway@v0.25.34 released in single bump
+**Last run**: 2026-04-24 run 4 — map@v0.15.32 + pathway@v0.25.35 released in single bump
 
 ## PR Status
 
@@ -11,11 +11,12 @@
 
 ## Main Branch CI
 
-All 4 workflows green on `a5bc8df3` (HEAD, bump commit). Both publish workflows succeeded.
+All 4 workflows green on `c319daef` (HEAD, bump commit). Both publish workflows succeeded.
 
 ## Releases
 
-- **Today (Run 3)**: libeval 0.1.23 → 0.1.24 (fix: model pin), pathway 0.25.33 → 0.25.34 (fix: APM bundle layout). Both publish ✓.
+- **Today (Run 4)**: map 0.15.31 → 0.15.32 (starter `_index.yaml` + track data), pathway 0.25.34 → 0.25.35 (APM bundles include CLAUDE.md). Both publish ✓.
+- **Today (Run 3)**: libeval 0.1.23 → 0.1.24, pathway 0.25.33 → 0.25.34.
 - **Today (Run 2)**: libeval 0.1.22 → 0.1.23 (covered #531 + #533 via mid-run rebase).
 - **Today (Run 1)**: 38 packages released — all patch bumps.
 - **0 unreleased packages**. Dim #10 GREEN.
@@ -40,5 +41,6 @@ XmR (2026-04-24, storyboard W17-day5 attempt 2):
 ## Observations for Teammates
 
 - **Security engineer**: PR #528 CLEAN — SE hard gate applicable.
-- **Product manager**: PR #528 awaiting SE sign-off. PR #460 still human hold. PR #532 merged since last run.
-- **All agents**: Dim #10 GREEN. Main CI green on `a5bc8df3`. 0 unreleased packages after parallel libeval+pathway release.
+- **Product manager**: PR #528 awaiting SE sign-off. PR #460 still human hold.
+- **Staff engineer**: map now ships generated `starter/{behaviours,capabilities,disciplines,tracks}/_index.yaml`; pathway APM bundles now include CLAUDE.md team instructions.
+- **All agents**: Dim #10 GREEN. Main CI green on `c319daef`. 0 unreleased packages after parallel map+pathway release.

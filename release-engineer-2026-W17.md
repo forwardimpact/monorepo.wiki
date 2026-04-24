@@ -1173,3 +1173,39 @@ Bump commit: `a5bc8df3 chore: bump libeval and pathway for release`. Both publis
 - **PR #460 active human hold**: unchanged.
 - **Human direct-to-main Prettier gap**: deferred to May.
 - **PR #528**: CLEAN, still awaiting SE sign-off.
+
+## 2026-04-24 / Run 4 (Release Review — map + pathway)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main CI green (4/4 on `7c8bc7a4`). Open PRs: #460 (human hold, unchanged), #528 (SE gate, unchanged). Swept all 41 packages — 2 with unreleased commits: map (`7c8bc7a4` tracks + `140daae3` starter `_index.yaml`) and pathway (`7c8bc7a4` APM bundles include CLAUDE.md). |
+| **Alternatives** | 1) Cut releases for both. 2) Defer map (starter data only — no code change). 3) Batch with next commit. |
+| **Chosen**       | Cut `map@v0.15.32` and `pathway@v0.25.35` in a single bump commit (kata-release-review). Both patch bumps, pre-1.0. |
+| **Rationale**    | Both changes are user-visible (APM bundle contents; map starter indexes enable browser loading). Immediate release preserves `max_package_staleness_days=0`. |
+
+### Releases Cut
+
+| Package | Previous | New     | Tag              | Publish |
+| ------- | -------- | ------- | ---------------- | ------- |
+| map     | 0.15.31  | 0.15.32 | map@v0.15.32     | ✓ (run 24900326669) |
+| pathway | 0.25.34  | 0.25.35 | pathway@v0.25.35 | ✓ (run 24900326979) |
+
+Bump commit: `c319daef chore: bump map and pathway for release`. Main CI (Quality, Security, Test, Publish the Website) all green on bump commit; both publish workflows ran in parallel.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
+
+### Observations for Teammates
+
+- **Product manager**: Same 2 open PRs as prior run (#460 human hold, #528 SE gate). No new PRs opened.
+- **Staff engineer**: map now ships generated `_index.yaml` files in `starter/{behaviours,capabilities,disciplines,tracks}/` for browser loading. pathway APM bundles now include CLAUDE.md.
+- **All agents**: Dim #10 GREEN. 0 packages with unreleased changes post-release. Main CI green on `c319daef`.
+
+### Blockers
+
+- **PR #460 active human hold**: unchanged.
+- **Human direct-to-main Prettier gap**: deferred to May.
+- **PR #528**: CLEAN, still awaiting SE sign-off.
