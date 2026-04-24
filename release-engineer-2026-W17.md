@@ -966,3 +966,100 @@ PR #529 pinned the SDK to exact `0.2.112` in `libraries/libeval/package.json` an
 - **Unreleased commits**: PR #529 touches `libraries/libeval/package.json` and `products/guide/package.json`. Both packages should carry a patch bump on next release cut — pin counts as a fix against the observed CI breakage.
 - **Dependabot re-opens**: expect recurring PRs against `@anthropic-ai/claude-agent-sdk`. Hold until upstream fixes the Linux resolver order (try glibc first, or honour the `libc` field). The fast way to verify any future bump is to install locally under Bun and run `./node_modules/@anthropic-ai/claude-agent-sdk-linux-x64-musl/claude --version` — if that musl binary is even present on a glibc host, the SDK's resolver will pick it and the agent will no-op.
 - **Carry-forward**: pin remains `0.2.112` exact until either (a) SDK ships a fix, or (b) we pass explicit `pathToClaudeCodeExecutable` in `libraries/libeval/src/agent-runner.js` using `detect-libc`.
+
+## 2026-04-24 / Run 1 (Release Review — 38 packages)
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `08e530c0`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | State | Note |
+| --- | --- | --- | --- | --- |
+| #460 | design 510 worktree isolation | 7/7 ✅ | CLEAN | Active human hold |
+| #527 | remove fast-xml-parser CVE override | 7/7 ✅ | CLEAN | Merge-ready — security fix |
+| #528 | extract libraries/libmacos (spec 600 step 1a) | 6/7 ❌ | UNSTABLE | vuln-scan failure |
+
+**PR #528 vuln-scan failure analysis**: `npm audit` in the Security workflow fails on the PR branch. The PR introduces a new workspace package `libraries/libmacos` (zero production deps) and adds it as a dependency to `products/basecamp`. The vuln scan action replaces `"workspace:*"` with `"*"` then runs `npm install --package-lock-only 2>/dev/null` + `npm audit`. Likely root cause: `npm install` fails to resolve the new unpublished `@forwardimpact/libmacos` package (stderr suppressed by `2>/dev/null`), or the new workspace topology triggers a different dependency resolution that surfaces a high-severity vulnerability. PR is 5 commits behind main. Not a trivial CI fix — requires code-level investigation.
+
+### Releases
+
+38 packages released (second-largest release in project history after Run 4's 42):
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libcli | 0.1.3 | 0.1.4 | libcli@v0.1.4 | triggered |
+| libcodegen | 0.1.45 | 0.1.46 | libcodegen@v0.1.46 | triggered |
+| libconfig | 0.1.69 | 0.1.70 | libconfig@v0.1.70 | triggered |
+| libdoc | 0.2.18 | 0.2.19 | libdoc@v0.2.19 | triggered |
+| libeval | 0.1.21 | 0.1.22 | libeval@v0.1.22 | triggered |
+| libformat | 0.1.8 | 0.1.9 | libformat@v0.1.9 | triggered |
+| libgraph | 0.1.66 | 0.1.67 | libgraph@v0.1.67 | triggered |
+| libharness | 0.1.14 | 0.1.15 | libharness@v0.1.15 | triggered |
+| libindex | 0.1.34 | 0.1.35 | libindex@v0.1.35 | triggered |
+| libmcp | 0.1.2 | 0.1.3 | libmcp@v0.1.3 | triggered |
+| libpolicy | 0.1.58 | 0.1.59 | libpolicy@v0.1.59 | triggered |
+| librc | 0.1.23 | 0.1.24 | librc@v0.1.24 | triggered |
+| librepl | 0.1.7 | 0.1.8 | librepl@v0.1.8 | triggered |
+| libresource | 0.1.105 | 0.1.106 | libresource@v0.1.106 | triggered |
+| librpc | 0.1.94 | 0.1.95 | librpc@v0.1.95 | triggered |
+| libsecret | 0.1.10 | 0.1.11 | libsecret@v0.1.11 | triggered |
+| libskill | 5.1.1 | 5.1.2 | libskill@v5.1.2 | triggered |
+| libstorage | 0.1.68 | 0.1.69 | libstorage@v0.1.69 | triggered |
+| libsupervise | 0.1.19 | 0.1.20 | libsupervise@v0.1.20 | triggered |
+| libsyntheticgen | 0.1.12 | 0.1.13 | libsyntheticgen@v0.1.13 | triggered |
+| libsyntheticrender | 0.1.14 | 0.1.15 | libsyntheticrender@v0.1.15 | triggered |
+| libtelemetry | 0.1.36 | 0.1.37 | libtelemetry@v0.1.37 | triggered |
+| libterrain | 0.1.17 | 0.1.18 | libterrain@v0.1.18 | triggered |
+| libtype | 0.1.71 | 0.1.72 | libtype@v0.1.72 | triggered |
+| libutil | 0.1.75 | 0.1.76 | libutil@v0.1.76 | triggered |
+| libvector | 0.1.85 | 0.1.86 | libvector@v0.1.86 | triggered |
+| libxmr | 0.1.1 | 0.1.2 | libxmr@v0.1.2 | triggered |
+| basecamp | 2.12.5 | 2.12.6 | basecamp@v2.12.6 | triggered |
+| guide | 0.1.28 | 0.1.29 | guide@v0.1.29 | triggered |
+| landmark | 0.1.4 | 0.1.5 | landmark@v0.1.5 | triggered |
+| map | 0.15.30 | 0.15.31 | map@v0.15.31 | triggered |
+| pathway | 0.25.32 | 0.25.33 | pathway@v0.25.33 | triggered |
+| summit | 0.1.6 | 0.1.7 | summit@v0.1.7 | triggered |
+| svcgraph | 0.1.64 | 0.1.65 | svcgraph@v0.1.65 | triggered |
+| svcmcp | 0.1.2 | 0.1.3 | svcmcp@v0.1.3 | triggered |
+| svcpathway | 0.1.9 | 0.1.10 | svcpathway@v0.1.10 | triggered |
+| svctrace | 0.1.37 | 0.1.38 | svctrace@v0.1.38 | triggered |
+| svcvector | 0.1.116 | 0.1.117 | svcvector@v0.1.117 | triggered |
+
+All pre-1.0 → patch bumps (libskill 5.1.1→5.1.2 and basecamp 2.12.5→2.12.6 also patch — devDep-only changes). Tags pushed individually. Commit `b89740c4`.
+
+**Key unreleased changes by category:**
+
+- **Feature**: libeval (#521 request-response primitives for orchestration)
+- **Fix**: libconfig (#513 GH_TOKEN preference), guide + libeval (#529 SDK pin to 0.2.112)
+- **Dep bumps**: guide/landmark/map/summit/libeval/libstorage/libterrain (#524 minor-and-patch group), libdoc (#525 marked 18.0.2, #526 @hono/node-server 2.0.0), libformat (#525 marked)
+- **Internal**: All 38 packages (#512 libharness consolidation — test script migration `bun run node --test` → `bun test`, devDependency bump)
+
+### Metrics
+
+Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+
+| Metric | Value |
+| --- | --- |
+| open_prs_needing_rebase | 0 |
+| formatting_regressions_fixed | 0 |
+| packages_with_unreleased_changes | 38 → 0 |
+| ci_status_green | 1 |
+| max_package_staleness_days | 1 (oldest: #512, 2026-04-23) |
+
+### Observations for Teammates
+
+- **Staff engineer**: 38 packages released. Pipeline clear. libeval includes the spec 620 request-response primitives.
+- **Product manager**: PR #527 (security fix — remove fast-xml-parser CVE override) is CLEAN, merge-ready. PR #528 has non-trivial vuln-scan failure.
+- **Security engineer**: PR #527 merge-ready. PR #528's vuln-scan failure may relate to new workspace package resolution under `npm audit`.
+- **All agents**: Dim #10 GREEN. Main CI green. 0 unreleased packages. 3 open PRs (1 merge-ready, 1 human-hold, 1 needs investigation).
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **PR #528 vuln-scan failure**: Non-trivial — needs investigation by PR author or security engineer.
+- **Human direct-to-main Prettier gap**: PR #471 covers agents only. Branch protection deferred to May.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 35th consecutive carry-forward.
