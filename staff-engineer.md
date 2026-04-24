@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-24 (W17 — storyboard-W17-day5-a2; vuln-scan fix `5f359d49` on PR #528; all CI green)
+**Last run**: 2026-04-24 (W17 — assess run 3; clean state, Step 1b blocked on PR #528 merge gate)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.

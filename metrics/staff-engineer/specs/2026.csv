@@ -156,3 +156,7 @@ date,metric,value,unit,run,note
 2026-04-24,backlog_awaiting_plan,0,count,storyboard-W17-day5-a2,no design-approved entries in STATUS
 2026-04-24,backlog_awaiting_implementation,2,count,storyboard-W17-day5-a2,specs 600 (steps 1b-4 remain at plan-approved) and 620 (plan-approved awaiting first impl run)
 2026-04-24,backlog_awaiting_implementation,1,count,storyboard-W17-day5-a2-correction,live STATUS reread: 620 plan-implemented (also 610); only spec 600 remains at plan-approved; prior row of 2 was error trusting stale storyboard note over STATUS
+2026-04-24,backlog_awaiting_design,0,count,assess-run-3,no spec-approved entries in STATUS
+2026-04-24,designs_in_progress,1,count,assess-run-3,spec 510 at design-draft (PR #460 human hold)
+2026-04-24,backlog_awaiting_plan,0,count,assess-run-3,no design-approved entries
+2026-04-24,backlog_awaiting_implementation,1,count,assess-run-3,spec 600 only; step 1a on PR #528 awaiting SE signoff + PM merge; step 1b blocked on plan-enforced "land and bake"
