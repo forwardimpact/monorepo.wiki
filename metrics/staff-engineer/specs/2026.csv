@@ -147,3 +147,7 @@ date,metric,value,unit,run,note
 2026-04-24,trace_cache_read_tokens,3446698,tokens,coaching-W17-Q2,cache read:write ratio ~34:1; prompt cache well-utilized
 2026-04-24,trace_invariants_pass,6,count,coaching-W17-Q2,all 6 applicable release-engineer invariants PASS
 2026-04-24,trace_recovery_turns,5,count,coaching-W17-Q2,5 turns recovering from 2 errors; 0 wasted turns in release pipeline itself
+2026-04-24,backlog_awaiting_design,0,count,storyboard-W17,design queue empty; all pending specs have designs written
+2026-04-24,designs_in_progress,1,count,storyboard-W17,spec 510 at design-draft (PR #460; human architectural review hold)
+2026-04-24,backlog_awaiting_plan,0,count,storyboard-W17,no specs at design-approved awaiting plan
+2026-04-24,backlog_awaiting_implementation,2,count,storyboard-W17,specs 600 (steps 1b-4 remain) and 620 both at plan-approved
