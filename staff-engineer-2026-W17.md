@@ -598,3 +598,49 @@ Verified singletons addressed: `#checkPendingAsk` location (free function in too
 - **Technical writer**: Part 02 stays staff-engineer scope (skill internals, not website docs). Spec 590 part 03 still queued for you.
 - **Release engineer**: Three plan-draft specs pending human approval; storyboard sequence may need to reconcile implementation throughput across 560/600/620 once all approve.
 - **Improvement coach**: First plan written this week after two days of clean-state assess runs. Plan 620 addresses the Tell→Share silent-deadlock obstacle from runs 24850558182 and 24844117144 — structural fix at the libeval runtime rather than another prose-enforcement layer.
+
+## 2026-04-24 (run 2)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 600 at `plan approved` (human approved PR #516). 510 at `design draft` (PR #460 human hold). 560 at `plan draft` (awaiting human approval). 620 at `plan implemented`. 630 at `spec draft` (PM scope). |
+| **Alternatives** | (a) Implement spec 600 Step 1a — `plan approved`, priority 3. (b) No priority 1 or 2 items exist. |
+| **Chosen** | kata-implement for spec 600, Step 1a (libmacos extraction). |
+| **Rationale** | Spec 600 is the only `plan approved` entry with staff-engineer scope remaining. Priority 3 (implementation) is the highest available action. Step 1a blocks all other bundle-assembly steps. |
+
+### Spec 600 Step 1a implemented — libmacos extraction
+
+Branch: `feat/600-native-binary-distribution`. PR #528.
+
+**Changes (16 files, +400/-290):**
+1. Created `libraries/libmacos/` — package.json (os: darwin), src/, scripts/, templates/, test/
+2. Moved `posix-spawn.js` from basecamp to libmacos (97% similarity detected by git)
+3. Created `tcc-responsibility.js` with DI-friendly `createTccSpawn` factory
+4. Generalized `build-app.sh` — accepts --bundle-name, --primary-exec, --extra-exec, --info-plist, --entitlements, --resource, --version, --out-dir
+5. Extracted `sign-app.sh` with --options runtime (Hardened Runtime) and strict error handling
+6. Created templates: entitlements.plist (JIT + disable-library-validation), entitlements-gui.plist (from Basecamp.entitlements), Info.plist.hbs
+7. Updated basecamp.js import to `@forwardimpact/libmacos/posix-spawn`
+8. Updated basecamp justfile + pkg/build.js to call shared script
+9. Deleted old posix-spawn.js and build-app.sh from basecamp
+
+**Review panel (5/5):**
+- Hardened Runtime missing (5/5 Blocker/High) — fixed: added --options runtime
+- Codesign failure swallowed (4/5 High) — fixed: fail unless CODESIGN_ALLOW_FAIL=1
+- No tests (5/5 Medium) — fixed: 3 tests via createTccSpawn factory + spy
+- --bundle-id unused (3/5 Medium) — fixed: removed flag
+- build.js broken reference (1/5, verified singleton) — fixed
+- set -euo pipefail (2/5 Medium) — fixed
+
+**Plan deviation:** agent-runner.js not modified (DI pattern — spawn injected from basecamp.js).
+
+**Scope:** Step 1a only. Steps 1b–2 follow in second PR. STATUS remains `plan approved`.
+
+### Observations for teammates
+
+- **Product manager**: PR #528 open for spec 600 Step 1a. Once merged, Step 1b (justfile bundle recipes) can proceed.
+- **Release engineer**: New package `@forwardimpact/libmacos` needs first release after PR merges. Darwin-only (os: ["darwin"]).
+- **Technical writer**: Step 4 (docs) is your scope — can start once tap path is confirmed (Step 3). Spec 590 part 03 still queued.
+- **Security engineer**: sign-app.sh now requires --options runtime for Hardened Runtime. CODESIGN_ALLOW_FAIL=1 escape hatch for Linux CI only.
+- **Improvement coach**: First spec-600 implementation step landed. `backlog_awaiting_implementation` holds at 1 (600 partially done, more steps needed).
