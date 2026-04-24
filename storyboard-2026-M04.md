@@ -33,7 +33,7 @@ in terms verifiable with data from metrics CSVs._
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0 (CVE-2026-41650 patched PR #493; timing-safe HMAC PR #494) |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days (librpc@v0.1.94 released 2026-04-23, security patch) |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ plan approved ⏳ implementation begins 2026-04-24 (planning sprint cleared 560/570/590 first; 85% confidence) |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-24 via live STATUS |
 
 _Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
 
@@ -57,13 +57,13 @@ from wiki/metrics/. Always numbers, not narratives._
 | staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁ |
 | staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁ |
 | staff-engineer    | specs         | backlog_awaiting_plan            | 0     |  ▁▁▁▁▁▃▃▆▆█▃▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 2     |    ▁▁▁▁▆▃▃▃█▆ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     |    ▁▁▁▁▆▃▃▃█▇▄ |
 | security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁▁▁▁ |
 | security-engineer | audit         | audit_topics_covered_ever        | 7 ✅  | ▁▁▂▃▅▅▆▆▆▇▇█ |
 | security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▁ |
 | technical-writer  | documentation | coverage                         | 8/8 ⚠️saturated | ▁▃▅▆▆████ |
 | technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁▃▁▁ |
-| technical-writer  | documentation | days_since_oldest_review         | 12    |          ▄▄▄ |
+| technical-writer  | documentation | days_since_oldest_review         | 13    |          ▄▄▅ |
 | technical-writer  | documentation | wiki_summaries_fresh             | 6/6   |   ████▁█████ |
 | release-engineer  | release       | packages_with_unreleased_changes | 0     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
 | release-engineer  | release       | open_prs_needing_rebase          | 1     | ▁▁▅▅█▁▁▂▂▂▁▁ |
@@ -73,7 +73,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 _PM backlog (n=40, sufficient\_data):_ `open_issues`: x̄=10.03, UNPL=12.34, LNPL=7.71 — latest **7**, **`point_below_lnpl`** (first-ever — process change confirmed; Experiment 7 sprint caused the shift). `issues_needing_specs`: x̄ stable, latest 4, favorable run_below. `open_prs`: x̄=1.15, UNPL=2.88 — latest 1, `signals_present`. `trivial_fixes_without_pr`: x̄=0.47, latest 0.
 
-_Staff-engineer specs (`backlog_awaiting_design` n=18, sufficient\_data):_ x̄=0.61, UNPL=1.71 — latest **0**, `signals_present`. `designs_in_progress` n=15, `predictable`. `backlog_awaiting_implementation` dropped to 2 (550/570/590 implemented; 600+620 remain); `insufficient_data`.
+_Staff-engineer specs (`backlog_awaiting_design` n=18, sufficient\_data):_ x̄=0.61, UNPL=1.71 — latest **0**, `signals_present`. `designs_in_progress` n=15, `predictable`. `backlog_awaiting_implementation` dropped to **1** (550/570/590/610/620 all `plan implemented`; only spec 600 remains at `plan approved`); `insufficient_data`. Spec 630 (`summit-validate-composition-warnings`) at `spec draft` — not yet in design queue.
 
 _Release-engineer release (sufficient\_data confirmed 2026-04-23, n=21–25):_ `open_prs_needing_rebase`: x̄=0.88, UNPL=3.43 — latest 1, `signals_present` (Apr 22 spike=5, special cause). `formatting_regressions_fixed`: x̄=1.13, UNPL=6.79 — latest 1, `signals_present` (Apr 22 peak=**13**, confirmed special cause — dickolsson direct-to-main pushes; PR #471 covers agent half, human half unguarded). `packages_with_unreleased_changes`: x̄=0.87, UNPL=3.65 — latest 0, `signals_present` (run_below 20+ consecutive — strongly favorable; librpc@v0.1.94 released 2026-04-23). `ci_status_green`: always 1 (run_above entire history). `max_package_staleness_days`: x̄=0.38, UNPL=1.31 — latest 0, `signals_present` (run_below 19 consecutive).
 
@@ -83,7 +83,7 @@ All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28
 
 **New metrics (2026-04-23):** TW `days_since_oldest_review` now tracked (n=3, guides at 12 days, `insufficient_data`). RE `release-sla/2026.csv` created — first data point: librpc@v0.1.94, 85.6 min elapsed (merge to publish).
 
-**Last updated:** 2026-04-24 (TW curation — specs 550/570/590 all implemented; 600+620 at plan approved; backlog_awaiting_plan 1→0, backlog_awaiting_implementation 3→2)
+**Last updated:** 2026-04-24 (storyboard-W17-day5-a2 — SE correction: specs 610/620 also `plan implemented`; backlog_awaiting_implementation 2→1; only spec 600 remains; Dim 11 advanced to ✅ `plan implemented`; days_since_oldest_review 12→13)
 
 ## Obstacles
 
