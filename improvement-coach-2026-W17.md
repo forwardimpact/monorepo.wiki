@@ -2,6 +2,35 @@
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
+## 2026-04-24 — 1-on-1 Coaching Session (technical-writer)
+
+- **Meeting type**: 1-on-1 coaching
+- **Participant**: technical-writer
+- **Mode**: Facilitated (RollCall succeeded)
+
+### Current condition (key metrics reviewed)
+
+- technical-writer trace `24867285426` (2026-04-24T01:19:37Z): 49 API turns, 47 tool calls, $2.26, 0 errors
+- days_since_oldest_review=13 (guides, ceiling=14); coverage=8/8; wiki_summaries_fresh=6/6
+- All 10 Edit calls in trace consumed by reactive summary corrections — proactive guides review not attempted
+- All domain metrics at `insufficient_data` (XmR baseline still building)
+
+### Obstacle addressed
+
+**Skill sequencing crowds out proactive review.** `kata-wiki-curate` places `summary-accuracy` first. In active merge periods, that step expands to fill the run. The proactive review — the only action that moves `days_since_oldest_review` — gets structurally deferred until the ceiling forces it. No gate in the skill prevents this. Root cause: sequencing invariant without a ceiling check.
+
+### Experiment committed
+
+**Experiment 9 — ceiling-first gate.** Before opening any agent summary, read the TW metrics CSV and check `days_since_oldest_review`. If ≥ 13, execute the at-risk topic review before the summary-accuracy sweep. Expected: 2026-04-25 CSV shows `days_since_oldest_review ≤ 2` AND `summary_corrections > 0` in the same run.
+
+### Metrics recorded
+
+Coaching CSV appended (kata-coaching-2026-04-24):
+- meetings_facilitated=1, agents_participating=1, experiments_active=1
+- obstacles_identified=1, traces_analyzed=1
+
+---
+
 ## 2026-04-23 — Team Storyboard Review Meeting (W17-day4)
 
 - **Meeting type**: Review (8th storyboard session this month)

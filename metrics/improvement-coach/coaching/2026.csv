@@ -52,3 +52,7 @@ date,metric,value,unit,run,note
 2026-04-24,invariant_passes,5,count,kata-trace-1on1,domain-state / source-of-truth / coverage-map / all-summaries-read / week-logs-read
 2026-04-24,invariant_observations,1,count,kata-trace-1on1,bunx-fit-doc-build not called — wiki-only push; invariant scoping ambiguous (L7)
 2026-04-24,actionable_findings,0,count,kata-trace-1on1,no trivial fixes or improvements; 1 observation logged
+2026-04-24,meetings_facilitated,1,count,kata-coaching-2026-04-24,1-on-1 with technical-writer
+2026-04-24,agents_participating,1,count,kata-coaching-2026-04-24,technical-writer
+2026-04-24,experiments_active,1,count,kata-coaching-2026-04-24,Exp 9 ceiling-first gate committed
+2026-04-24,obstacles_identified,1,count,kata-coaching-2026-04-24,skill-sequencing-crowds-out-proactive-review
