@@ -69,3 +69,10 @@ date,metric,value,unit,run,note
 2026-04-23,wiki_summaries_fresh,6,count,storyboard-W17-day4,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-22 Staff 04-22 TW 04-23
 2026-04-23,summary_corrections,5,count,wiki-curate-2,5 summaries rewritten for spec 590 contract conformance (budget + section order)
 2026-04-23,wiki_summaries_fresh,6,count,wiki-curate-2,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-23 Staff 04-23 TW 04-23
+2026-04-24,pages_reviewed,0,count,wiki-curate,curation only
+2026-04-24,accuracy_errors,0,count,wiki-curate,curation only
+2026-04-24,days_since_review,1,days,wiki-curate,last review: getting-started 2026-04-23
+2026-04-24,days_since_oldest_review,13,days,wiki-curate,guides last reviewed 2026-04-11
+2026-04-24,coverage,8,count,wiki-curate,8/8 topics
+2026-04-24,wiki_summaries_fresh,6,count,wiki-curate,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-23 Staff 04-24 TW 04-24
+2026-04-24,summary_corrections,7,count,wiki-curate,staff×4 PM×2 SE×1 spec status drift from 10 main commits
