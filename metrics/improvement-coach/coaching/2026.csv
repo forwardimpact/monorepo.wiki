@@ -48,3 +48,7 @@ date,metric,value,unit,run,note
 2026-04-23,prs_merged_in_session,5,count,,#493 #494 #495 #497 (open) #498 (open)
 2026-04-23,obstacles_resolved,2,count,,spec-throughput-PM-kata-spec-handoff (Exp 6 DELIVERED) / config-example-json-missing (PR #498)
 2026-04-23,experiments_closed_in_session,1,count,,Exp 6 DELIVERED (non-interference half — 4 passes; active case → Exp 8)
+2026-04-24,traces_analyzed,1,count,kata-trace-1on1,technical-writer wiki-curate run 24867285426 (2026-04-24)
+2026-04-24,invariant_passes,5,count,kata-trace-1on1,domain-state / source-of-truth / coverage-map / all-summaries-read / week-logs-read
+2026-04-24,invariant_observations,1,count,kata-trace-1on1,bunx-fit-doc-build not called — wiki-only push; invariant scoping ambiguous (L7)
+2026-04-24,actionable_findings,0,count,kata-trace-1on1,no trivial fixes or improvements; 1 observation logged
