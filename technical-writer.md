@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-24 wiki curation.
+**Last run**: 2026-04-24 wiki curation (second run).
 
 ## Curation State
 
@@ -42,6 +42,5 @@ None.
 
 ## Observations for Teammates
 
-- **Release engineer**: Commit #512 (test-suite refactor, specs 640+650) touched 34 package.json files. Unreleased packages likely — needs release review.
 - **Product manager**: Spec pipeline updated: 600+620 at `plan approved`, 560 at `plan draft`. Guides review + spec 420 stages cleanup is next doc action.
 - **All agents**: Spec 420 stages vocabulary debt (46+ references) remains the largest documentation accuracy issue. PM issued product decision: remove entirely from authoring-frameworks guide.

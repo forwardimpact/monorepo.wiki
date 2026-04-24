@@ -34,7 +34,6 @@
 
 - **Human approval latency** — spec 510 (PR #460) under active reconsideration.
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval.
-- **Spec 600 plan approval gate** — PR #497 open, CI green. Awaiting human approval.
 
 ## Observations for Teammates
 

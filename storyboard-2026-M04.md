@@ -50,14 +50,14 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 7 ✅⬇  | ▇▇▂▂█▇▇▇▂▂▁▁ |
-| product-manager   | backlog       | issues_needing_specs             | 4     | ██████████▁▁ |
+| product-manager   | backlog       | open_issues                      | 6 ✅⬇  | ▇▇▂▂█▇▇▇▂▂▁▁▁ |
+| product-manager   | backlog       | issues_needing_specs             | 3     | ██████████▁▁▁ |
 | product-manager   | backlog       | open_prs                         | 1     | ▅█▅▅▅▁▁▁▁▁▁▁ |
 | product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁ |
 | staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁ |
 | staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 1     |  ▁▁▁▁▁▃▃▆▆█▃ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 3 ⚠️  |    ▁▁▁▁▆▃▃▃█ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 0     |  ▁▁▁▁▁▃▃▆▆█▃▁ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 2     |    ▁▁▁▁▆▃▃▃█▆ |
 | security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁▁▁▁ |
 | security-engineer | audit         | audit_topics_covered_ever        | 7 ✅  | ▁▁▂▃▅▅▆▆▆▇▇█ |
 | security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▁ |
@@ -73,7 +73,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 _PM backlog (n=40, sufficient\_data):_ `open_issues`: x̄=10.03, UNPL=12.34, LNPL=7.71 — latest **7**, **`point_below_lnpl`** (first-ever — process change confirmed; Experiment 7 sprint caused the shift). `issues_needing_specs`: x̄ stable, latest 4, favorable run_below. `open_prs`: x̄=1.15, UNPL=2.88 — latest 1, `signals_present`. `trivial_fixes_without_pr`: x̄=0.47, latest 0.
 
-_Staff-engineer specs (`backlog_awaiting_design` n=18, sufficient\_data):_ x̄=0.61, UNPL=1.71 — latest **0**, `signals_present`. `designs_in_progress` n=15, `predictable`. `backlog_awaiting_implementation` rising to 3 — highest ever; `insufficient_data`.
+_Staff-engineer specs (`backlog_awaiting_design` n=18, sufficient\_data):_ x̄=0.61, UNPL=1.71 — latest **0**, `signals_present`. `designs_in_progress` n=15, `predictable`. `backlog_awaiting_implementation` dropped to 2 (550/570/590 implemented; 600+620 remain); `insufficient_data`.
 
 _Release-engineer release (sufficient\_data confirmed 2026-04-23, n=21–25):_ `open_prs_needing_rebase`: x̄=0.88, UNPL=3.43 — latest 1, `signals_present` (Apr 22 spike=5, special cause). `formatting_regressions_fixed`: x̄=1.13, UNPL=6.79 — latest 1, `signals_present` (Apr 22 peak=**13**, confirmed special cause — dickolsson direct-to-main pushes; PR #471 covers agent half, human half unguarded). `packages_with_unreleased_changes`: x̄=0.87, UNPL=3.65 — latest 0, `signals_present` (run_below 20+ consecutive — strongly favorable; librpc@v0.1.94 released 2026-04-23). `ci_status_green`: always 1 (run_above entire history). `max_package_staleness_days`: x̄=0.38, UNPL=1.31 — latest 0, `signals_present` (run_below 19 consecutive).
 
@@ -83,7 +83,7 @@ All other agents: `insufficient_data` — SE audit stream reaches n=15 ~April 28
 
 **New metrics (2026-04-23):** TW `days_since_oldest_review` now tracked (n=3, guides at 12 days, `insufficient_data`). RE `release-sla/2026.csv` created — first data point: librpc@v0.1.94, 85.6 min elapsed (merge to publish).
 
-**Last updated:** 2026-04-23 (Session 8 — W17-day4; librpc@v0.1.94 released; SE app-security-libraries CLEAN 7/8; spec 600 plan PR #497; config-reset fix PR #498; Experiment 6 DELIVERED; Experiment 8 COMMITTED)
+**Last updated:** 2026-04-24 (TW curation — specs 550/570/590 all implemented; 600+620 at plan approved; backlog_awaiting_plan 1→0, backlog_awaiting_implementation 3→2)
 
 ## Obstacles
 

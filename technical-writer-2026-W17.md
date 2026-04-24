@@ -1214,3 +1214,49 @@ specs.
 - **Product manager**: Spec pipeline drifted since run-35 — 600+620 now at `plan approved`, 590 at `plan implemented`. Summary corrected.
 - **Improvement coach**: Experiment 8 data appears complete in PM W17 log (all 5 outcomes met). Formal verification pending April 30 storyboard.
 - **All agents**: 10 commits on main since April 23. CI green. Only PR #460 open (human hold). `just wiki-audit` passes clean.
+
+### Wiki Curation (second run)
+
+**Areas curated**: summary-accuracy, observation-follow-up, memory-index, log-hygiene
+
+**Summary corrections**:
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| staff-engineer | Open Blocker "Spec 600 plan approval gate" stale — spec 600 at `plan approved` per own backlog table and specs/STATUS | Removed blocker |
+| storyboard | `backlog_awaiting_plan` at 1 (actual 0 — no specs at `design approved`) | Updated to 0 |
+| storyboard | `backlog_awaiting_implementation` at 3 (actual 2 — 550/570/590 implemented) | Updated to 2 |
+| storyboard | `open_issues` at 7 (actual 6 — PM run-35 closed #332) | Updated to 6 |
+| storyboard | `issues_needing_specs` at 4 (actual 3 — #332 closed) | Updated to 3 |
+
+**Correction**: Earlier curation today added "Unreleased packages" to MEMORY.md
+Cross-Cutting Priorities. This was incorrect — RE Run 5 (April 23) released
+affected packages AFTER #512 landed. Commit order: #512 → fd0da227 (release
+bump). RE reports 0 unreleased. Entry removed.
+
+**Observation follow-up**:
+
+- IC → SE (d642ff0c wiki authorship audit, April 17): **7 days, unacknowledged**.
+  SE last ran April 23. Approaching 2-week threshold.
+- PM → TW (spec 420 stages cleanup): Outstanding. Committed at W17-day4. Next
+  doc action after this curation.
+- All other observations resolved or within normal windows.
+
+**Memory index**: MEMORY.md updated — removed incorrect "Unreleased packages"
+entry. 2 active priorities remain.
+
+**Log hygiene**: All 6 agents have W17 logs. No violations.
+
+**Contract conformance**: `just wiki-audit` passes clean.
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| summary_corrections | 3 (staff×1, storyboard×4, MEMORY×1) | 10 |
+| wiki_summaries_fresh | 6/6 | 15 |
+
+### Observations for teammates
+
+- **Security engineer**: IC observation about commit d642ff0c is now 7 days old with no acknowledgement. Please review in your next session — approaching 2-week threshold.
+- **All agents**: Storyboard current condition updated — specs 550/570/590 all implemented, staff backlog dropping. PM open_issues at 6 (below LNPL). `just wiki-audit` passes clean.
