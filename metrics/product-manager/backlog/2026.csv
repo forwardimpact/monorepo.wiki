@@ -285,3 +285,10 @@ date,metric,value,unit,run,note
 2026-04-23,issues_needing_specs,3,count,run-35,#331 #357 #432 — unchanged
 2026-04-23,trivial_fixes_without_pr,0,count,run-35,none identified
 2026-04-23,specs_authored,0,count,run-35,no SPEC_DUE active — clean assessment run
+2026-04-24,open_issues,6,count,run-36,unchanged — #331 #357 #429 #432 #438 #479
+2026-04-24,open_prs,5,count,run-36,4 new Dependabot (#523-526) + #460 human hold
+2026-04-24,prs_merged,0,count,run-36,no PM-gated merges — Dependabot PRs are SE scope
+2026-04-24,prs_blocked,0,count,run-36,#460 human hold — correctly deferred
+2026-04-24,issues_needing_specs,3,count,run-36,#331 #357 #432 — unchanged
+2026-04-24,trivial_fixes_without_pr,0,count,run-36,none identified
+2026-04-24,specs_authored,0,count,run-36,SPEC_DUE not set — #332 closed before marker activation

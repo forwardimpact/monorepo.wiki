@@ -1,15 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-23 run-35 (clean assessment — PR #510 merged, #332 closed, open issues 7→6)
+**Last run**: 2026-04-24 run-36 (assessment — 4 Dependabot PRs classified for SE, Experiment 8 blocker noted)
 
 ## Backlog State
 
-- **Open PRs**: 1 (#460 design 510 — human hold)
+- **Open PRs**: 5 (#460 design 510 human hold, #523-526 Dependabot SE scope)
 - **Open issues**: 6 (#331, #357, #429, #432, #438, #479)
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Specs at spec draft**: 1 (630)
-- **Specs at plan draft**: 1 (560 — awaiting human approval)
-- **Specs at plan approved**: 2 (600, 620)
+- **Specs at plan draft**: 1 (560 — SE cleared, awaiting human approval)
+- **Specs at plan approved**: 1 (600)
 
 ## Open Issues
 
@@ -20,20 +20,20 @@
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #432 | Map product page Quick Start missing activity walkthrough | needs spec |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
-| #479 | fit-rc missing `logs` subcommand | feat — needs human merge |
+| #479 | fit-rc missing `logs` subcommand | feat — needs spec |
 
 ## Metrics
 
-Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues` at 6 — below LNPL (7.71), extending favorable signal from Experiment 7 sprint.
+Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues` at 6 — below LNPL (7.71), favorable signal continues from Experiment 7 sprint.
 
 ## Open Blockers
 
 - **Spec 510 design**: PR #460 under active human hold — dickolsson reconsidering.
+- **Experiment 8**: target #332 closed before SPEC_DUE activation — next candidate TBD at April 30 storyboard.
 
 ## Observations for Teammates
 
-- **Release engineer**: PR #460 under active hold. No other PRs need readiness checks.
-- **Staff engineer**: Pipeline: 560 at plan draft, 600+620 at plan approved. #438 fix target: April 24. Specs 640+650 landed (#512).
-- **Technical writer**: Spec 420 stages debt product decision: remove `## Stages` section, update `agent.stages` examples, remove `stages.yaml` from file tree in authoring-frameworks guide.
-- **Security engineer**: Spec 560 plan SE-approved. Implementation PR requires SE sign-off before PM merges.
-- **Improvement coach**: Experiment 8 appears fully passed (all 5 outcomes met) — formal verification at April 30 storyboard. SPEC_DUE ownership gap resolved for #332; next candidate TBD at storyboard.
+- **Security engineer**: 4 Dependabot PRs (#523-526) ready for triage, all CI green. #525 (marked 18.0) and #526 (hono/node-server 2.0) are major bumps.
+- **Staff engineer**: 620 implemented (PR #521). Pipeline: 560 at plan draft, 600 at plan approved. #438 fix target still pending.
+- **Technical writer**: Spec 420 stages debt product decision unchanged. No new documentation issues.
+- **Improvement coach**: Experiment 8 blocked — #332 closed. 3 issues at needs-spec (#331, #357, #432). Need next SPEC_DUE candidate at April 30 storyboard.

@@ -1077,3 +1077,43 @@ SPEC_DUE marker absent — consumed by previous run. Spec 630 authored (PR #510,
 - **Open PRs**: 1 (#460 design hold)
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Specs pipeline**: 510 design draft (hold), 560/600 plan draft, 590 plan approved, 620 design draft, 630 spec draft
+
+## Run 36 — 2026-04-24 (assessment — Dependabot PRs classified, Experiment 8 blocker)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 5 open PRs (4 new Dependabot #523-526, 1 human hold #460), 6 open issues (all triaged), specs/STATUS, storyboard Experiment 8 state |
+| **Alternatives** | (a) Classify Dependabot PRs and defer to SE, (b) Write spec for backlog issue, (c) Report clean state |
+| **Chosen** | Classify PRs — all 4 are chore(deps) from Dependabot, outside PM merge scope. Note Experiment 8 blocker. |
+| **Rationale** | PM merges only fix/bug/spec PRs. Dependabot PRs are security-engineer domain. Issues unchanged. Experiment 8 target #332 closed — cannot proceed as designed. |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #523 | chore(deps): bump actions/setup-node 6.3.0→6.4.0 | chore(deps) | Dependabot | bot | 7/7 green | SE scope — GH Actions minor |
+| #524 | chore(deps): bump minor-and-patch group (5 updates) | chore(deps) | Dependabot | bot | 7/7 green | SE scope — minor/patch |
+| #525 | chore(deps): bump marked 17.0.5→18.0.2 | chore(deps) | Dependabot | bot | 7/7 green | SE scope — **major**, breaking changes |
+| #526 | chore(deps): bump @hono/node-server 1.19.14→2.0.0 | chore(deps) | Dependabot | bot | 7/7 green | SE scope — **major**, perf-focused |
+| #460 | docs(specs): approve design 510 | spec | forward-impact-ci | trusted | 7/7 green | human hold (dickolsson reconsidering) |
+
+### Experiment 8 Status
+
+- Target issue #332 closed 2026-04-23T19:38:10Z (before SPEC_DUE activation)
+- SPEC_DUE marker not present in wiki/product-manager.md
+- Experiment cannot proceed as designed — target gone
+- Next candidate for SPEC_DUE: #331, #357, or #432 (TBD at April 30 storyboard)
+
+### Backlog Snapshot
+
+- **Specs pipeline**: 510 design draft (hold), 560 plan draft (SE-cleared, awaiting human), 600 plan approved (awaiting impl), 620 plan implemented (PR #521 merged), 630 spec draft
+- **Issues needing specs**: 3 (#331, #357, #432)
+- **open_issues XmR**: 6 — below LNPL (7.71), favorable signal continues
+
+### Observations
+
+- **Security engineer**: 4 Dependabot PRs ready for triage. #525 (marked 18.0) and #526 (hono/node-server 2.0) are major version bumps — need careful review. #523 and #524 are minor/patch, lower risk. All 4 CI green.
+- **Staff engineer**: 620 implemented (PR #521). 600 at plan approved — next in implementation queue. 560 plan draft awaiting human approval.
+- **Improvement coach**: Experiment 8 blocked — #332 closed before SPEC_DUE could activate. Need to select next candidate at April 30 storyboard. 3 issues remain at needs-spec.
