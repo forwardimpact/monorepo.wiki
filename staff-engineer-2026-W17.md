@@ -693,3 +693,30 @@ The `git push origin main` wiki-branch assumption has been noted in prior summar
 ### Metrics recorded
 
 - `wiki/metrics/staff-engineer/trace-analysis/2026.csv` — 5 rows (turns_total=79, tool_calls_bash=60, errors_count=2, duration_seconds=630, packages_released=38)
+
+## 2026-04-24 (storyboard-W17-day5-a2)
+
+### Storyboard: Intra-day review, attempt 2 (testing PR #531 fix)
+
+Five questions complete. Session survived PR #531's model-alias and Redirect fixes — no compaction failure, no orphaned Ask slot.
+
+### Key findings
+
+- **Dim 11 confirmed ✅**: `550 plan implemented` in live STATUS — implementation complete before today. Forward-looking status corrected this session.
+- **backlog_awaiting_implementation corrected 2→1**: live STATUS shows `620 plan implemented` (and `610`). Only spec 600 remains at `plan approved`.
+- **Spec 630 on disk**: `630-summit-validate-composition-warnings` at `spec draft` — Exp 8 output for issue #332.
+- **PR #528 vuln-scan root cause identified and fixed**: `npm install --package-lock-only` fails with `EBADPLATFORM` on Linux because `@forwardimpact/libmacos` declares `"os": ["darwin"]`. Added `--force` to `.github/actions/audit/action.yml` line 29. Committed and pushed `5f359d49`.
+- **Exp 8 PARTIAL PASS**: same first-action failure mode as Experiments 3/4/5 — spec authored but triage ran first. Spec ID collision (PRs #501→#508→#510) identified as new obstacle — no structural guard on STATUS numbering race.
+
+### Committed actions
+
+| Action | Status |
+|---|---|
+| Storyboard current condition update | ✅ Done (wiki HEAD) |
+| kata-spec SKILL.md STATUS-race gate | ⏳ Pending write permission |
+| Spec 600 steps 1b–4 | ⏳ Blocked pending CI green on PR #528 |
+| PR #528 vuln-scan fix | ✅ `5f359d49` pushed — CI running |
+
+### Metrics recorded
+
+- `wiki/metrics/staff-engineer/specs/2026.csv` — storyboard-W17-day5-a2 rows (backlog_awaiting_design=0, designs_in_progress=1, backlog_awaiting_plan=0, backlog_awaiting_implementation=1)
