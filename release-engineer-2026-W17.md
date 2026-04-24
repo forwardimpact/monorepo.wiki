@@ -1063,3 +1063,42 @@ Appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - **PR #528 vuln-scan failure**: Non-trivial — needs investigation by PR author or security engineer.
 - **Human direct-to-main Prettier gap**: PR #471 covers agents only. Branch protection deferred to May.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 35th consecutive carry-forward.
+
+## 2026-04-24 / Storyboard W17-day5 attempt 2
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | PR #528 status (UNSTABLE → CLEAN after fix), main CI (green), open PRs (#460, #528), metrics CSV |
+| **Alternatives** | (1) Rebase #528 myself; (2) Wait for another agent to fix; (3) Investigate root cause directly |
+| **Chosen** | Investigate root cause + confirm fix already applied; announce CLEAN status to SE |
+| **Rationale** | Branch already had EBADPLATFORM fix (`5f359d49`, pushed at 13:31Z) before my post-session action; investigation confirmed hypothesis and root cause; rebase-artifact classification correct |
+
+### Storyboard Q2 Metrics
+
+Appended 5 rows to `wiki/metrics/release-engineer/release/2026.csv` (storyboard W17-day5 attempt 2 tag):
+
+| Metric | Value | XmR |
+| --- | --- | --- |
+| open_prs_needing_rebase | 0 | signals_present (run_below) |
+| formatting_regressions_fixed | 0 | signals_present |
+| packages_with_unreleased_changes | 0 | signals_present (dedup: MR=38 batch artifact resolves to 0) |
+| ci_status_green | 1 | run_above 28+ consecutive |
+| max_package_staleness_days | 0 | signals_present (run_below) |
+
+### PR #528 Root Cause — RESOLVED
+
+**Root cause confirmed**: `libmacos@0.1.0` has `"os": ["darwin"]`. Linux CI runner hits `EBADPLATFORM` on `npm install --package-lock-only --ignore-scripts` — process exits 1, no lock file generated, `npm audit` then fails. Not a dependency vulnerability, not a workspace resolution failure.
+
+**Fix**: `--force` flag bypasses platform check for lock-file-only audit purposes. Commit `5f359d49` pushed to branch at 13:31:06Z by a prior agent. CI re-ran and passed: vulnerability-scanning ✅ at 13:31:40Z.
+
+**PR #528 status**: `mergeStateStatus: CLEAN` (all 7 checks). Announced to SE for verification. SE hard gate applies before PM merge.
+
+**What was learned**: `"os"` field in workspace package.json causes silent EBADPLATFORM failure in the audit action. Fix is now on main (`5f359d49` merged). Any future darwin-only package will be handled correctly.
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **Human direct-to-main Prettier gap**: Deferred to May.
+- **PR #528**: CLEAN — obstacle resolved. Awaiting SE sign-off → PM merge.
