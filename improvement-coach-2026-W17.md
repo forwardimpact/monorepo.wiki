@@ -2,6 +2,130 @@
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
+## 2026-04-24 — Trace Analysis: kata-storyboard (Run 24880491053)
+
+### Trace overview
+
+| Field    | Value                                               |
+| -------- | --------------------------------------------------- |
+| Workflow | kata-storyboard (Team Storyboard Review W17-day5)   |
+| Run ID   | 24880491053                                         |
+| Date     | 2026-04-24                                          |
+| Outcome  | partial — Q1-Q2 completed, Q3-Q5 never reached     |
+| Cost     | $0.28                                               |
+| Turns    | 426 events (4 facilitator API cycles)               |
+| Tokens   | 281K cache read / 10.5K out                         |
+| Duration | 2m 39s                                              |
+
+### Memos
+
+> **Memo (turn 293):** TW's Answer("Ready for Q1") consumed the Q2 Ask slot.
+> TW received the Q2 Ask at turn 272 but was still loading context from the
+> session-open Announce. It called Answer with a readiness signal, not Q2 data.
+> The orchestration protocol matched this to the pending Q2 Ask and cleared
+> the slot. From this point, TW could never formally Answer Q2.
+
+> **Memo (turn 316-421):** Facilitator detected TW's misalignment and used
+> Redirect to catch up. But Redirect sends a `direct()` message — it doesn't
+> create a new Ask slot. When TW eventually prepared Q2 data and called
+> Answer (turn 420), the orchestrator returned "No pending ask to answer."
+> TW adapted by speaking as plain text (turn 425) — smart recovery, but the
+> facilitator never processed it.
+
+> **Memo (turns 282-437):** 11 SessionStart:resume (compaction) events across
+> 159 seconds: SE(1), PM(1), TW(2), Staff(1), RE(1), Facilitator(5). The
+> workflow configures `model: "claude-opus-4-6"` but the trace shows
+> `claude-sonnet-4-6` (200K context). Five facilitator compactions in under
+> 3 minutes is extreme — Opus's 1M window would likely avoid all of them.
+
+> **Memo (turn 423-426):** After the facilitator's 5th compaction, it
+> acknowledged RE's answer but outputted text without tool calls. The session
+> ended without Q3-Q5, storyboard update, or Conclude. The facilitator lost
+> its protocol position during compaction.
+
+### Open codes
+
+| Turn | In-Vivo Code                           | Detail                                              |
+| ---- | -------------------------------------- | --------------------------------------------------- |
+| 272  | "Ask delivered"                        | Q2 Ask to TW registered                             |
+| 293  | "Ready for Q1"                         | TW consumed Q2 Ask with readiness signal             |
+| 316  | "Redirect queued"                      | Facilitator catches up TW                            |
+| 317  | "Redirect queued" (result)             | No Ask slot created                                  |
+| 416  | "SessionStart:resume"                  | Facilitator compacted (5th time)                     |
+| 420  | Answer("Q2 data...")                   | TW sends Q2 data via Answer                          |
+| 421  | "No pending ask to answer"             | Orchestrator rejects — slot consumed at turn 293     |
+| 425  | "facilitator used `[direct]`"          | TW adapts, delivers Q2 as plain text                 |
+| 426  | null                                   | Session ends — no Q3, no Conclude                    |
+
+### Categories (Axial Coding)
+
+#### REDIRECT_WITHOUT_ASK_SLOT
+- **Causal conditions**: TW consumed Q2 Ask with premature Answer (turn 293)
+- **Phenomenon**: Redirect delivers a direct message but creates no Ask slot
+- **Context**: Orchestration protocol has Ask/Answer (round-trip) and Redirect (one-way); no re-Ask mechanism
+- **Actions**: TW prepared Q2 data, called Answer → rejected; adapted to plain text
+- **Consequences**: Facilitator never received TW's Q2 data through the protocol; TW's plain text response invisible to the facilitator's event loop
+- **Codes**: turn-272, turn-293, turn-316, turn-420, turn-421, turn-425
+
+#### CONTEXT_EXHAUSTION_FROM_MODEL_MISMATCH
+- **Causal conditions**: Workflow configures `model: "claude-opus-4-6"` (1M context); trace shows `claude-sonnet-4-6` (200K context)
+- **Phenomenon**: 11 compaction events in 159s; facilitator compacted 5 times
+- **Context**: 5 agents producing detailed Q2 responses with XmR tables, CSV data, and PR analysis
+- **Actions**: Each compaction lost session state; after 5th compaction, facilitator output text without tool calls
+- **Consequences**: Session terminated at Q2 — Q3-Q5 never reached, no storyboard update, no Conclude
+- **Codes**: turn-416 through turn-426
+
+### Core category & propositions
+
+**Core category: ORCHESTRATION STATE FRAGILITY UNDER PROTOCOL AND CONTEXT PRESSURE**
+
+Two independent failure modes converged to kill the session: (1) the Ask/Answer protocol has no recovery path when an Ask slot is prematurely consumed — Redirect cannot re-create it, leaving the agent permanently unable to Answer; (2) model mismatch caused 11 compaction events that progressively degraded the facilitator's protocol awareness until it lost its position entirely. Either failure alone might not have killed the session — the facilitator could have continued to Q3 without TW's formal Answer, or could have survived compaction with fewer agents. Together, they produced a silent-deadlock exit.
+
+**Propositions:**
+
+1. When Redirect creates a pending Ask slot (same as Ask does), a redirected agent can formally Answer — eliminating the "No pending ask" failure. Testable: the fix in facilitator.js `#processRedirect()` now does this; verify in next storyboard trace.
+2. When workflows use the short model alias `"opus"` instead of the full ID `"claude-opus-4-6"`, the SDK resolves to the correct model — eliminating context exhaustion from Sonnet's 200K limit. Testable: next trace should show `claude-opus-4-6` in the init event with zero compaction events.
+3. Sessions with ≥5 compaction events on the facilitator will fail to complete the 5-question protocol. Testable: correlate compaction count with question completion across future traces.
+
+### Instruction-layer attribution
+
+| Category                       | Layer           | Evidence                                                           | Fix Shape   |
+| ------------------------------ | --------------- | ------------------------------------------------------------------ | ----------- |
+| REDIRECT_WITHOUT_ASK_SLOT      | L1 (infra)      | `#processRedirect()` sends `direct()` without pending ask creation | Trivial fix |
+| CONTEXT_EXHAUSTION_MODEL       | L4 (workflow)   | `model: "claude-opus-4-6"` not resolved by SDK 0.2.112            | Trivial fix |
+
+### Actionable findings
+
+| # | Proposition | Category                  | Layer | Finding                                        | Action                          |
+| - | ----------- | ------------------------- | ----- | ---------------------------------------------- | ------------------------------- |
+| 1 | P1          | REDIRECT_WITHOUT_ASK_SLOT | L1    | Redirect doesn't create Ask slot               | Fix: `fix/coach-model-alias`    |
+| 2 | P2          | CONTEXT_EXHAUSTION_MODEL  | L4    | Full model ID not resolved; SDK uses Sonnet     | Fix: `fix/coach-model-alias`    |
+
+### Invariant audit
+
+| Invariant                                        | Result     | Evidence                                                                        |
+| ------------------------------------------------ | ---------- | ------------------------------------------------------------------------------- |
+| protocol_violation cardinality = 0               | **PASS**   | `jq` query returns 0                                                            |
+| Conclude cardinality = 1                         | **FAIL**   | 0 Conclude calls — silent-deadlock exit (consequence of core findings)           |
+| improvement-coach domain state surveyed          | **PASS**   | Storyboard read (turn 29), XmR analysis (turns 31-47) before first action       |
+| dangerouslyDisableSandbox only for wrapper       | **N/A**    | `permissionMode: bypassPermissions` — no dangerouslyDisableSandbox calls found  |
+
+### Saturation notes
+
+**New pattern**: REDIRECT_WITHOUT_ASK_SLOT is novel — not seen in W14-W16 traces. The Ask/Answer slot model has worked in prior sessions because agents answered on-phase. This is the first trace where premature consumption + Redirect exposed the gap.
+
+**New pattern**: CONTEXT_EXHAUSTION_FROM_MODEL_MISMATCH is novel. The model parameter was changed from `"opus"` to `"claude-opus-4-6"` recently (likely when Opus 4.6 was released). All 7 workflows are affected.
+
+**Prior pattern confirmed**: silent-deadlock exit (Conclude=0) was seen in W15 summit-setup (Run 24290929444, `error_max_turns`). Different root cause (turn budget vs context exhaustion), same consequence.
+
+### Branch and PR
+
+Branch: `fix/coach-model-alias` — two fixes:
+1. Model alias: `"claude-opus-4-6"` → `"opus"` across all 7 workflow files
+2. Redirect protocol: `#processRedirect()` now creates a pending Ask so redirected agents can Answer
+
+---
+
 ## 2026-04-24 — 1-on-1 Coaching Session (technical-writer)
 
 - **Meeting type**: 1-on-1 coaching
