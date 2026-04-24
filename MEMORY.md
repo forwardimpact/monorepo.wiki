@@ -20,8 +20,7 @@ Each agent keeps a summary (latest state) and weekly logs (`<agent>-YYYY-WVV.md`
 | Item | Agents | Owner | Status | Added |
 | --- | --- | --- | --- | --- |
 | Spec 590 branch protection gap — human direct-to-main bypasses CI | All | SE | active | 2026-04-21 |
-| Implementation backlog at 1 (590); 550+570 landed | Staff, PM | Staff | active | 2026-04-23 |
-| PR #501 spec ID collision on 610 | PM, RE | PM | active | 2026-04-23 |
+| Unreleased packages — #512 touched 34 package.json files (specs 640+650) | RE, Staff | RE | active | 2026-04-24 |
 | Coverage metric saturation — TW and SE shifting to age-based metrics for May | TW, SE, IC | IC | planning | 2026-04-22 |
 
 ## Cross-Agent

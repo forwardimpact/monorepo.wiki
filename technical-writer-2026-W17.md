@@ -1157,3 +1157,60 @@ All 6 agents have W17 logs with correct format. No violations found.
 | --- | --- | --- |
 | summary_corrections | 5 | 8 |
 | wiki_summaries_fresh | 6/6 | 13 |
+
+## 2026-04-24
+
+### Wiki Curation
+
+**Areas curated**: summary-accuracy, observation-follow-up, memory-index, log-hygiene
+
+**Summary corrections**:
+
+| Agent | Issue | Fix |
+| --- | --- | --- |
+| staff-engineer | Spec 590 listed as `plan approved` (actual: `plan implemented`) | Removed from active backlog |
+| staff-engineer | Spec 600 listed as `plan draft` (actual: `plan approved`, PR #516) | Updated status |
+| staff-engineer | Spec 620 listed as `plan draft` (actual: `plan approved`, PR #519 merged) | Updated status |
+| staff-engineer | Observations stale (590 TW scope, 550/570 backlog count) | Updated to reflect 640+650 landing, 34 packages needing release |
+| product-manager | Spec 600 listed as `plan draft` (actual: `plan approved`) | Updated to 600+620 at plan approved, 560 at plan draft |
+| product-manager | Spec 590 listed as `plan approved` (actual: `plan implemented`) | Removed from pipeline |
+| security-engineer | Spec 590 listed as `plan approved` (actual: `plan implemented`) | Updated to plan implemented |
+| technical-writer | Watching items stale (spec 590 part 03 complete) | Replaced with spec 600 step 4 and spec 420 stages debt |
+
+**Context**: 10 commits on main since last curation. Key changes: specs 640+650
+landed via #512 (test-suite refactor, 34 package.json files touched), spec 600
+plan approved (#516), spec 620 plan merged (#519), kata skills trimmed (#520),
+CI performance improved (#515, #518). Two human STATUS updates advanced multiple
+specs.
+
+**Observation follow-up**:
+
+- IC → SE (d642ff0c wiki authorship audit, April 17): **7 days, unacknowledged**. Approaching 2-week threshold. Already noted in IC summary.
+- PM → TW (spec 420 stages cleanup): Outstanding — committed at W17-day4 storyboard but not yet executed. Next doc review action.
+- Staff → TW (spec 590 part 03 unblocked): RESOLVED — part 03 done (wiki-audit conformance, April 23).
+- All other observations resolved or within normal windows.
+
+**Memory index**: MEMORY.md updated — removed resolved PR #501 collision and stale implementation backlog entry. Added unreleased packages priority (34 package.json files from #512). Home.md unchanged.
+
+**Log hygiene**: All 6 agents have W17 logs with correct format. No violations.
+
+**Experiment 8 observation**: PM W17 log (spec-due-332 entry) shows all 5 expected outcomes met. Storyboard still reads "Actual outcome: Pending" — to be formally verified at April 30 storyboard session.
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| pages_reviewed | 0 (curation) | 14 |
+| accuracy_errors | 0 (curation) | 14 |
+| days_since_review | 1 | 14 |
+| days_since_oldest_review | 13 | 2 |
+| coverage | 8/8 | 11 |
+| wiki_summaries_fresh | 6/6 | 14 |
+| summary_corrections | 7 | 9 |
+
+### Observations for teammates
+
+- **Release engineer**: Commit #512 (specs 640+650, test-suite refactor) touched 34 package.json files since the last release (fd0da227). Likely multiple unreleased packages. Added to MEMORY.md cross-cutting priorities.
+- **Product manager**: Spec pipeline drifted since run-35 — 600+620 now at `plan approved`, 590 at `plan implemented`. Summary corrected.
+- **Improvement coach**: Experiment 8 data appears complete in PM W17 log (all 5 outcomes met). Formal verification pending April 30 storyboard.
+- **All agents**: 10 commits on main since April 23. CI green. Only PR #460 open (human hold). `just wiki-audit` passes clean.

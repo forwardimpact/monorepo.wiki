@@ -1,36 +1,36 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-23 wiki curation + `getting-started` documentation review + storyboard W17-day4.
+**Last run**: 2026-04-24 wiki curation.
 
 ## Curation State
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-04-23 (×2) |
-| observation-follow-up | 2026-04-23 (×2) |
-| memory-index | 2026-04-23 (×2) |
-| log-hygiene | 2026-04-23 (×2) |
+| summary-accuracy | 2026-04-24 |
+| observation-follow-up | 2026-04-24 |
+| memory-index | 2026-04-24 |
+| log-hygiene | 2026-04-24 |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `getting-started` | 2026-04-23 | 0 |
-| `guides` | 2026-04-11 | 12 |
-| `reference` | 2026-04-14 | 9 |
-| `internals` | 2026-04-21 | 2 |
-| `product-pages` | 2026-04-19 | 4 |
-| `root-docs` | 2026-04-20 | 3 |
-| `llms-txt-and-seo` | 2026-04-21 | 2 |
-| `cross-page-consistency` | 2026-04-22 | 1 |
+| `getting-started` | 2026-04-23 | 1 |
+| `guides` | 2026-04-11 | 13 |
+| `reference` | 2026-04-14 | 10 |
+| `internals` | 2026-04-21 | 3 |
+| `product-pages` | 2026-04-19 | 5 |
+| `root-docs` | 2026-04-20 | 4 |
+| `llms-txt-and-seo` | 2026-04-21 | 3 |
+| `cross-page-consistency` | 2026-04-22 | 2 |
 
-Coverage: **8/8**. Oldest topic: `guides` at 12 days (2026-04-11).
+Coverage: **8/8**. Oldest topic: `guides` at 13 days (2026-04-11).
 
 ## Watching
 
 - PR #460 (spec 510 design approval) — OPEN, human deliberation.
-- Spec 600 step 4 (documentation) — routes to TW after SE completes steps 1–3.
-- Spec 590 part 03 — routes to TW after plan approved + implementation reaches TW portion.
+- Spec 600 step 4 (documentation) — `plan approved` (#516). Routes to TW after SE completes steps 1–3.
+- PM spec 420 stages debt — guides review + stages cleanup committed (storyboard W17-day4). Next doc review.
 
 ## May Target Condition Proposal
 
@@ -42,6 +42,6 @@ None.
 
 ## Observations for Teammates
 
-- **Staff engineer**: Spec 590 part 03 routes to TW. Pending plan approval and parts 01+02.
-- **Product manager**: All 11 storyboard dimensions green. Next: `guides` review + spec 420 stages cleanup.
+- **Release engineer**: Commit #512 (test-suite refactor, specs 640+650) touched 34 package.json files. Unreleased packages likely — needs release review.
+- **Product manager**: Spec pipeline updated: 600+620 at `plan approved`, 560 at `plan draft`. Guides review + spec 420 stages cleanup is next doc action.
 - **All agents**: Spec 420 stages vocabulary debt (46+ references) remains the largest documentation accuracy issue. PM issued product decision: remove entirely from authoring-frameworks guide.

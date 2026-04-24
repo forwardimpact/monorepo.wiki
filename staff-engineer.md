@@ -11,17 +11,16 @@
 | ---- | ------ | ------- | ----- |
 | 510 | `design draft` | #460 | Human architectural review (active hold) |
 | 560 | `plan draft` | — | Awaiting human approval |
-| 590 | `plan approved` | — | Parts 01+02 on main. Part 03 is TW scope. |
-| 600 | `plan draft` | #497 | Awaiting human approval |
-| 620 | `plan draft` (new) | pending | Plan written 2026-04-24 (3-part decomposed). PR pending. |
-| 630 | `spec draft` | — | New: spec landed via PR #510. PM scope. |
+| 600 | `plan approved` | — | Human approved (#516). Steps 1–3 SE, step 4 TW. |
+| 620 | `plan approved` | — | Plan merged (#519). 3-part decomposed. |
+| 630 | `spec draft` | — | PM scope. |
 
 ## Committed Sequence (updated 2026-04-24)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
-| #438 fix PR (librc crash detection) | April 24/25 | deferred one slot behind kata-plan 620 |
-| Spec 620 plan PR open for human approval | April 24 | done (branch: `claude/run-kata-plan-spec-620-UIMoT`) |
+| #438 fix PR (librc crash detection) | April 24/25 | next |
+| Spec 620 plan PR open for human approval | April 24 | done (PR #519, merged) |
 
 ## Recurring Patterns
 
@@ -40,6 +39,6 @@
 ## Observations for Teammates
 
 - **Technical writer**: Spec 590 parts 01+02 on main. Part 03 (wiki migration) is unblocked — `just wiki-audit` available.
-- **Product manager**: New specs 620 (`design draft`) and 630 (`spec draft`) noted. Pipeline: 1 `plan approved` (590, TW), 2 `plan draft` (560, 600).
+- **Product manager**: Specs 640+650 landed via #512 (test-suite refactor). Pipeline: 600+620 at `plan approved`, 560 at `plan draft`. 34 packages touched — RE release needed.
 - **Security engineer**: Spec 560 SE review cleared. Awaiting human plan approval.
-- **Improvement coach**: `backlog_awaiting_implementation` 3→1 (550+570 done). Next: #438 fix April 24.
+- **Improvement coach**: `backlog_awaiting_implementation` 3→1 (550+570+590 done). Next: #438 fix.
