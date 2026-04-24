@@ -166,3 +166,8 @@ date,metric,value,unit,run,note
 2026-04-24,formatting_regressions_fixed,0,count,,post-storyboard W17 — main CI green at release time
 2026-04-24,ci_status_green,1,boolean,,post-storyboard W17 — publish workflow libeval@v0.1.23 success
 2026-04-24,max_package_staleness_days,0,days,,post-storyboard W17 — all packages at HEAD post-release
+2026-04-24,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24895012691,2 open PRs — neither needed rebase (#460 human hold, #528 SE gate CLEAN)
+2026-04-24,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24895012691,main CI green — no format fixes needed
+2026-04-24,packages_with_unreleased_changes,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24895012691,libeval (d6373ad4) and pathway (f3854ad2) — released in same commit
+2026-04-24,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24895012691,all 4 workflows green on f3854ad2 pre-release
+2026-04-24,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24895012691,both unreleased packages ≤1 day old

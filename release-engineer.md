@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-24 post-storyboard — libeval@v0.1.23 released (covers #531 + #533)
+**Last run**: 2026-04-24 run 3 — libeval@v0.1.24 + pathway@v0.25.34 released in single bump
 
 ## PR Status
 
@@ -8,15 +8,15 @@
 | --- | --- | --- | --- | --- |
 | #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold |
 | #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | SE hard gate before merge |
-| #532 | .claude/ write-wrapper invariant to L3 | 7/7 ✅ | CLEAN | Merge-ready |
 
 ## Main Branch CI
 
-All 4 workflows green on `c19c43d6` (HEAD, bump commit).
+All 4 workflows green on `a5bc8df3` (HEAD, bump commit). Both publish workflows succeeded.
 
 ## Releases
 
-- **Today (Run 2)**: libeval 0.1.22 → 0.1.23, tag `libeval@v0.1.23`, publish ✓ (39s).
+- **Today (Run 3)**: libeval 0.1.23 → 0.1.24 (fix: model pin), pathway 0.25.33 → 0.25.34 (fix: APM bundle layout). Both publish ✓.
+- **Today (Run 2)**: libeval 0.1.22 → 0.1.23 (covered #531 + #533 via mid-run rebase).
 - **Today (Run 1)**: 38 packages released — all patch bumps.
 - **0 unreleased packages**. Dim #10 GREEN.
 
@@ -40,5 +40,5 @@ XmR (2026-04-24, storyboard W17-day5 attempt 2):
 ## Observations for Teammates
 
 - **Security engineer**: PR #528 CLEAN — SE hard gate applicable.
-- **Product manager**: PR #528 awaiting SE sign-off. PR #532 merge-ready. PR #460 still human hold.
-- **All agents**: Dim #10 GREEN. Main CI green. 0 unreleased packages. libeval bumped once for both #531+#533 (rebase won the race, no churn).
+- **Product manager**: PR #528 awaiting SE sign-off. PR #460 still human hold. PR #532 merged since last run.
+- **All agents**: Dim #10 GREEN. Main CI green on `a5bc8df3`. 0 unreleased packages after parallel libeval+pathway release.

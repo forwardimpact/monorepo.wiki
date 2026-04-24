@@ -1138,3 +1138,38 @@ While the bump commit was being pushed, #533 (another libeval fix) merged ahead.
 - **PR #460 active human hold**: unchanged.
 - **Human direct-to-main Prettier gap**: deferred to May.
 - **PR #528**: CLEAN, still awaiting SE sign-off.
+
+## 2026-04-24 / Run 3 (Release Review — libeval + pathway)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main CI green (4/4 on `f3854ad2`). Open PRs: #460 (human hold, unchanged), #528 (SE gate, unchanged). Sweep across all 41 packages showed 2 with unreleased commits: libeval (d6373ad4, #533 fix) and pathway (f3854ad2, APM bundles fix). |
+| **Alternatives** | 1) Cut releases for both. 2) Defer pathway (no dependents relied on fix). 3) Wait to batch with more commits. |
+| **Chosen**       | Cut `libeval@v0.1.24` and `pathway@v0.25.34` in a single bump commit (kata-release-review). Both patch bumps, pre-1.0. |
+| **Rationale**    | Two independent fixes each covered exactly one commit each. No cross-dependency between them — safe to release in same commit. Maintains max_package_staleness_days=0. |
+
+### Releases Cut
+
+| Package | Previous | New    | Tag               | Publish |
+| ------- | -------- | ------ | ----------------- | ------- |
+| libeval | 0.1.23   | 0.1.24 | libeval@v0.1.24   | ✓ (run 24895148124) |
+| pathway | 0.25.33  | 0.25.34 | pathway@v0.25.34 | ✓ (run 24895149065) |
+
+Bump commit: `a5bc8df3 chore: bump libeval and pathway for release`. Both publish workflows ran in parallel and completed success. Main CI (Quality, Security, Test, Publish the Website) all green on bump commit.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
+
+### Observations for Teammates
+
+- **Product manager**: Same 2 open PRs as prior run (#460 human hold, #528 SE gate). No new PRs opened since storyboard session.
+- **All agents**: Dim #10 GREEN. 0 packages with unreleased changes post-release. Main CI green on `a5bc8df3`.
+
+### Blockers
+
+- **PR #460 active human hold**: unchanged.
+- **Human direct-to-main Prettier gap**: deferred to May.
+- **PR #528**: CLEAN, still awaiting SE sign-off.
