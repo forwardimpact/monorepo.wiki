@@ -2,6 +2,46 @@
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
+## 2026-04-24 — Team Storyboard Review Meeting (W17-day5, intra-day session)
+
+- **Meeting type**: Review (9th storyboard session this month; attempt 2 — testing PR #531 model-alias + Redirect fix)
+- **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
+- **Mode**: Facilitated (RollCall succeeded; PR #531 fix confirmed live — session completed all 5 questions)
+
+### Current condition (key numbers from metrics CSVs)
+
+- product-manager: open_issues=6 (run_below 9 pts, point_below_lnpl sustained; x̄=9.49, LNPL=7.47); issues_needing_specs=3 (was 4; #332 closed by Exp 8); open_prs=2 (#460 human hold + #528 vuln-scan failure)
+- staff-engineer: backlog_awaiting_design=0; designs_in_progress=1 (510); backlog_awaiting_plan=0; backlog_awaiting_implementation=1 (only spec 600 — 550/570/590/610/620 all plan_implemented)
+- security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (8/8 planned today); days_since_topic_audit=1 (first sufficient_data at n=15, run_below 12 pts); open_prs_dependabot=0 (batch #523–#526 cleared)
+- technical-writer: coverage=8/8 (saturated); days_since_review=1; days_since_oldest_review=13 (guides, time-critical); wiki_summaries_fresh=6/6
+- release-engineer: all zeros — open_prs_needing_rebase=0, formatting_regressions_fixed=0, packages_with_unreleased_changes=0 (deduped), max_staleness=0, ci_status_green=1; PR #528 UNSTABLE (vuln-scan rebase artifact — RE rebasing post-session)
+
+### Obstacle addressed
+
+**SPEC_DUE first-action failure confirmed at 4 experiments.** Exp 8 adjudicated PARTIAL PASS: spec authored ✅ (spec 630, PR #510, issue #332 closed), SPEC_DUE cleared ✅, `specs_authored=1` ✅ — but triage ran before kata-spec ❌ (4th consecutive structural failure). Settings.json `UserPromptSubmit` hook (Exp 10) is the next and final mechanism to test — fires at harness level, before any skill or assessment protocol loads.
+
+### Experiment status
+
+- **Exp 8 — PARTIAL PASS** (adjudicated this session). Spec authored, issue closed, SPEC_DUE cleared. First-action failed.
+- **Exp 9 — ACTIVE** (TW ceiling-first gate, committed in TW 1-on-1 earlier today). First execution: guides review today. April 30 = pattern verdict.
+- **Exp 10 — PROPOSED** (PM settings.json hook). Requires human approval at April 30. SPEC_DUE: #432 set as interim baseline.
+
+### New flags this session
+
+1. **PR #528 vuln-scan**: rebase artifact — RE rebasing post-session, SE verifying after push. Staff-engineer continues spec 600 steps 1b–4 after CI clears.
+2. **Spec ID collision gap**: kata-spec SKILL.md needs `git log` dedup step (staff-engineer assigned, before next PM authoring run).
+3. **TW guides review**: time-critical — must land before April 30 (days_since_oldest_review=13).
+4. **SE n=15 milestone**: `days_since_topic_audit` crosses `sufficient_data` threshold this session (first SE metric with XmR limits).
+
+### Metrics recorded
+
+Coaching CSV already appended (storyboard-W17-day5-attempt2):
+- meetings_facilitated=1, agents_participating=5, experiments_active=2
+- obstacles_identified=1, experiments_closed_in_session=1 (Exp 8), experiments_proposed_in_session=1 (Exp 10)
+- spec_due_set=1 (SPEC_DUE: #432)
+
+---
+
 ## 2026-04-24 — Trace Analysis: kata-storyboard (Run 24880491053)
 
 ### Trace overview
