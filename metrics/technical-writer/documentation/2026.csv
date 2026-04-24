@@ -82,3 +82,7 @@ date,metric,value,unit,run,note
 2026-04-24,days_since_review,1,count,storyboard-W17-day5,last review: getting-started 2026-04-23
 2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5,oldest: guides 2026-04-11; 13 days — at Experiment 9 ceiling
 2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5,6/6 within 7d: all agents confirmed current
+2026-04-24,coverage,8,count,storyboard-W17-day5-a2,8/8 topics — saturated; primary metric transitioning to days_since_oldest_review at April 30
+2026-04-24,days_since_review,1,count,storyboard-W17-day5-a2,last review: getting-started 2026-04-23
+2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5-a2,oldest: guides 2026-04-11; 13 days — Experiment 9 ceiling; guides review target before April 30
+2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5-a2,6/6 within 7d: all agents confirmed current
