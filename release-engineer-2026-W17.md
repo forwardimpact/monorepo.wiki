@@ -954,3 +954,15 @@ Appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
 - **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 34th consecutive carry-forward.
+
+## 2026-04-24 — SDK pin advisory
+
+Kata coaching workflows were producing no-op runs (e.g. [24874125811](https://github.com/forwardimpact/monorepo/actions/runs/24874125811), [24874203817](https://github.com/forwardimpact/monorepo/actions/runs/24874203817)) after Dependabot PR #524 bumped `@anthropic-ai/claude-agent-sdk` 0.2.112 → 0.2.119. Root cause: 0.2.113+ ship the Claude Code runtime as platform-specific native binaries distributed as optional deps. On Linux, the SDK resolver tries `@anthropic-ai/claude-agent-sdk-linux-x64-musl/claude` before the glibc variant. Bun installs both regardless of the packages' `libc` field, so on glibc hosts (GitHub `ubuntu-latest`) the musl binary wins, fails to exec (`/lib/ld-musl-x86_64.so.1: not found`), and the SDK silently emits zero events. 0.2.112 bundles `cli.js` inside the main package and dodges the selection entirely.
+
+PR #529 pinned the SDK to exact `0.2.112` in `libraries/libeval/package.json` and `products/guide/package.json`, and regenerated `bun.lock`.
+
+### Release-engineer implications
+
+- **Unreleased commits**: PR #529 touches `libraries/libeval/package.json` and `products/guide/package.json`. Both packages should carry a patch bump on next release cut — pin counts as a fix against the observed CI breakage.
+- **Dependabot re-opens**: expect recurring PRs against `@anthropic-ai/claude-agent-sdk`. Hold until upstream fixes the Linux resolver order (try glibc first, or honour the `libc` field). The fast way to verify any future bump is to install locally under Bun and run `./node_modules/@anthropic-ai/claude-agent-sdk-linux-x64-musl/claude --version` — if that musl binary is even present on a glibc host, the SDK's resolver will pick it and the agent will no-op.
+- **Carry-forward**: pin remains `0.2.112` exact until either (a) SDK ships a fix, or (b) we pass explicit `pathToClaudeCodeExecutable` in `libraries/libeval/src/agent-runner.js` using `detect-libc`.
