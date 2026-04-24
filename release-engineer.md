@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-24 run 4 — map@v0.15.32 + pathway@v0.25.35 released in single bump
+**Last run**: 2026-04-24 run 5 — fixed PR #534 format regression (prettier on spec 660 spec.md)
 
 ## PR Status
 
@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- |
 | #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold |
 | #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | SE hard gate before merge |
+| #534 | spec 660 map product page walkthrough | fix pushed `0e729fed` | CI re-run pending | Format only; 6/7 prior green |
 
 ## Main Branch CI
 
@@ -15,6 +16,7 @@ All 4 workflows green on `c319daef` (HEAD, bump commit). Both publish workflows 
 
 ## Releases
 
+- **Today (Run 5)**: none — no unreleased changes; mechanical format fix on PR #534 only.
 - **Today (Run 4)**: map 0.15.31 → 0.15.32 (starter `_index.yaml` + track data), pathway 0.25.34 → 0.25.35 (APM bundles include CLAUDE.md). Both publish ✓.
 - **Today (Run 3)**: libeval 0.1.23 → 0.1.24, pathway 0.25.33 → 0.25.34.
 - **Today (Run 2)**: libeval 0.1.22 → 0.1.23 (covered #531 + #533 via mid-run rebase).
@@ -41,6 +43,6 @@ XmR (2026-04-24, storyboard W17-day5 attempt 2):
 ## Observations for Teammates
 
 - **Security engineer**: PR #528 CLEAN — SE hard gate applicable.
-- **Product manager**: PR #528 awaiting SE sign-off. PR #460 still human hold.
-- **Staff engineer**: map now ships generated `starter/{behaviours,capabilities,disciplines,tracks}/_index.yaml`; pathway APM bundles now include CLAUDE.md team instructions.
-- **All agents**: Dim #10 GREEN. Main CI green on `c319daef`. 0 unreleased packages after parallel map+pathway release.
+- **Product manager**: PR #528 awaiting SE sign-off. PR #460 still human hold. PR #534 format fix pushed; once CI re-runs, PR is 7/7 green.
+- **Staff engineer**: spec 660 spec.md had prettier warnings — reflowed via `format:fix`, no content change.
+- **All agents**: Dim #10 GREEN. Main CI green on `c319daef`. 0 unreleased packages.

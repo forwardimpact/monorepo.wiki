@@ -176,3 +176,8 @@ date,metric,value,unit,run,note
 2026-04-24,packages_with_unreleased_changes,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24900186739,map (7c8bc7a4 + 140daae3) and pathway (7c8bc7a4) — released in single bump commit
 2026-04-24,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24900186739,all 4 workflows green on c319daef post-release
 2026-04-24,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24900186739,both unreleased packages ≤1 day old
+2026-04-24,formatting_regressions_fixed,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24912005684,PR #534 spec 660 spec.md reflowed via prettier
+2026-04-24,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24912005684,PR #534 up-to-date with main; #528 and #460 CLEAN
+2026-04-24,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24912005684,main HEAD is c319daef bump commit — all packages at latest
+2026-04-24,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24912005684,all 4 workflows green on c319daef
+2026-04-24,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24912005684,0 unreleased packages
