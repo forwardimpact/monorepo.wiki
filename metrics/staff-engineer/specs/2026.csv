@@ -134,3 +134,16 @@ date,metric,value,unit,run,note
 2026-04-24,backlog_awaiting_design,0,count,impl-600-1a,no spec-approved entries without designs
 2026-04-24,backlog_awaiting_plan,0,count,impl-600-1a,no design-approved entries without plans
 2026-04-24,backlog_awaiting_implementation,1,count,impl-600-1a,spec 600 at plan-approved (partial impl — step 1a done steps 1b-4 remain)
+2026-04-24,backlog_awaiting_design,0,count,coaching-W17-Q2,design queue empty; 510 at design-draft human hold; 620 advanced to plan-draft
+2026-04-24,designs_in_progress,1,count,coaching-W17-Q2,spec 510 at design-draft (PR #460 human hold); 620 advanced past design to plan-draft
+2026-04-24,backlog_awaiting_plan,0,count,coaching-W17-Q2,560+600 at plan-draft; 620 plan-draft just written; no design-approved entries
+2026-04-24,backlog_awaiting_implementation,1,count,coaching-W17-Q2,spec 600 partial impl (step 1a done; steps 1b-4 remain at plan-approved)
+2026-04-24,trace_run_id,24875511402,id,coaching-W17-Q2,release-engineer run analyzed via kata-trace
+2026-04-24,trace_turns_total,79,count,coaching-W17-Q2,79 agent turns across 214 trace events
+2026-04-24,trace_tool_calls_bash,60,count,coaching-W17-Q2,bash dominated tool use; 77 tool calls total
+2026-04-24,trace_errors_count,2,count,coaching-W17-Q2,wrong-extension read (action.yaml) + wiki push to wrong branch (main vs master)
+2026-04-24,trace_duration_seconds,630,seconds,coaching-W17-Q2,10m 29s total elapsed
+2026-04-24,trace_packages_released,38,count,coaching-W17-Q2,38 patch bumps in single run (devDep propagation from libharness consolidation)
+2026-04-24,trace_cache_read_tokens,3446698,tokens,coaching-W17-Q2,cache read:write ratio ~34:1; prompt cache well-utilized
+2026-04-24,trace_invariants_pass,6,count,coaching-W17-Q2,all 6 applicable release-engineer invariants PASS
+2026-04-24,trace_recovery_turns,5,count,coaching-W17-Q2,5 turns recovering from 2 errors; 0 wasted turns in release pipeline itself
