@@ -81,3 +81,7 @@ date,metric,value,unit,run,note
 2026-04-24,open_prs_dependabot,0,count,storyboard-W17-day5,0 open Dependabot PRs; batch of 4 merged this morning (#523 #524 #525 #526)
 2026-04-24,audit_topics_covered_ever,7,count,storyboard-W17-day5,7/8: triage took priority today; app-security-products remains as stretch goal — target April 28–29
 2026-04-24,days_since_topic_audit,1,days,storyboard-W17-day5,app-security-libraries audited 2026-04-23; next: app-security-products
+2026-04-24,open_vulnerabilities,0,count,storyboard-W17-day5-a2,bun audit live: No vulnerabilities found; PR #527 (override removal) confirmed merged
+2026-04-24,open_prs_dependabot,0,count,storyboard-W17-day5-a2,0 open Dependabot PRs; PR #528 (spec 600) and PR #460 (design 510 human hold) open — neither security-relevant
+2026-04-24,audit_topics_covered_ever,7,count,storyboard-W17-day5-a2,7/8: app-security-products audit pending post-storyboard (stretch 8/8)
+2026-04-24,days_since_topic_audit,1,days,storyboard-W17-day5-a2,app-security-libraries audited 2026-04-23; days_since=1; within run_below signal (12 points below x̄=3.60)
