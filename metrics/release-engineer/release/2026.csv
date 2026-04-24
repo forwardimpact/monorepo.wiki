@@ -155,3 +155,8 @@ date,metric,value,unit,run,note
 2026-04-24,max_package_staleness_days,1,days,,oldest unreleased change was #512 (2026-04-23) = 1 day pre-release
 2026-04-24,packages_with_unreleased_changes,0,count,,end-of-session: 38-package release cut complete. All packages at HEAD. Point_above_unpl explained — batch accumulation, not stuck.
 2026-04-24,max_package_staleness_days,0,days,,end-of-session: all packages released; 0 staleness post-b89740c4
+2026-04-24,open_prs_needing_rebase,0,count,,storyboard W17-day5 attempt2 — #460 CLEAN (human hold); #528 UNSTABLE (vuln-scan; not rebase issue); #527 merged
+2026-04-24,formatting_regressions_fixed,0,count,,storyboard W17-day5 attempt2 — main CI green; no format fixes
+2026-04-24,packages_with_unreleased_changes,0,count,,storyboard W17-day5 attempt2 — all packages at HEAD post-b89740c4
+2026-04-24,ci_status_green,1,boolean,,storyboard W17-day5 attempt2 — Security/Quality/Test/Publish all green
+2026-04-24,max_package_staleness_days,0,days,,storyboard W17-day5 attempt2 — 0 staleness; all packages released
