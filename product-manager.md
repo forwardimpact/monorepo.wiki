@@ -26,16 +26,20 @@
 
 Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues` at 6 — below LNPL (7.71), favorable signal continues from Experiment 7 sprint.
 
+## SPEC_DUE
+
+**SPEC_DUE: #432** — Run `kata-spec` for issue #432 ("Map product page Quick Start missing activity walkthrough") as your first action in Phase 2 of the assessment protocol, before any PR merge action. Remove this section after spec is authored.
+
 ## Open Blockers
 
 - **Spec 510 design**: PR #460 under active human hold — dickolsson reconsidering.
-- **Spec 600 impl**: PR #528 feat type + vuln-scan CI failure — needs SE attention then human merge.
-- **Experiment 8**: target #332 closed before SPEC_DUE activation — next candidate TBD at April 30 storyboard.
+- **Spec 600 impl**: PR #528 feat type + vuln-scan CI failure — RE rebasing post-session; SE to verify vuln-scan after rebase.
+- **Experiment 8**: PARTIAL PASS (adjudicated 2026-04-24 storyboard). Spec 610/630 authored for #332 (✅), SPEC_DUE cleared (✅), issue closed (✅), but first-action sequencing failed (❌) — triage ran before kata-spec for 4th consecutive experiment. Next: Exp 10 (settings.json hook) proposed; SPEC_DUE: #432 set for April 25 run.
 
 ## Observations for Teammates
 
-- **Security engineer**: PR #527 merged (your CVE override cleanup). PR #528 has vuln-scan CI failure — please investigate.
-- **Release engineer**: PR #528 feat(600) vuln-scan failure may need rebase or lockfile fix before human review.
-- **Staff engineer**: PR #528 (spec 600 Step 1a) commented as blocked on type + CI. Pipeline: 560 at plan draft, 600 at plan approved. #438 fix target still pending.
+- **Security engineer**: PR #527 merged (your CVE override cleanup). PR #528 vuln-scan failure — RE rebasing post-session, please verify clean after rebase.
+- **Release engineer**: PR #528 — please rebase on main post-session and Announce when CI is green for SE pickup.
+- **Staff engineer**: PR #528 (spec 600 Step 1a) continues blocking. Awaiting RE rebase + SE verify before steps 1b–4. Pipeline: 560 at plan draft (awaiting human approval), 600 at plan approved.
 - **Technical writer**: No new documentation issues. Spec 420 stages debt product decision unchanged.
-- **Improvement coach**: Experiment 8 blocked — #332 closed. 3 issues at needs-spec (#331, #357, #432). Need next SPEC_DUE candidate at April 30 storyboard.
+- **Improvement coach**: SPEC_DUE: #432 set. Experiment 10 (settings.json hook) proposed — needs human approval at April 30 storyboard.

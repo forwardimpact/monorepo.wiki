@@ -50,24 +50,24 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 6 ✅⬇  | ▇▇▂▂█▇▇▇▂▂▁▁▁ |
+| product-manager   | backlog       | open_issues                      | 6 ✅⬇  | █▄▄▂▂▂▂▁▁▁▁▁ |
 | product-manager   | backlog       | issues_needing_specs             | 3     | ██████████▁▁▁ |
-| product-manager   | backlog       | open_prs                         | 1     | ▅█▅▅▅▁▁▁▁▁▁▁ |
+| product-manager   | backlog       | open_prs                         | 2     | ▅█▅▅▅▁▁▁▁▁▁▁ |
 | product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁ |
 | staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁ |
 | staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁ |
 | staff-engineer    | specs         | backlog_awaiting_plan            | 0     |  ▁▁▁▁▁▃▃▆▆█▃▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     |    ▁▁▁▁▆▃▃▃█▇▄ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     | ▁▆▃▃▃█▃▃▃▆▆▃ |
 | security-engineer | audit         | open_vulnerabilities             | 0     | █▁▁▁▁▁▁▁▁▁▁▁ |
 | security-engineer | audit         | audit_topics_covered_ever        | 7 ✅  | ▁▁▂▃▅▅▆▆▆▇▇█ |
-| security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▁ |
+| security-engineer | audit         | days_since_topic_audit           | 1     | ███▁▁▁▁▁▁▁▁▁ |
 | technical-writer  | documentation | coverage                         | 8/8 ⚠️saturated | ▁▃▅▆▆████ |
-| technical-writer  | documentation | days_since_review                | 0     | ▅▆█▁▁▁▁▁▁▃▁▁ |
-| technical-writer  | documentation | days_since_oldest_review         | 13    |          ▄▄▅ |
+| technical-writer  | documentation | days_since_review                | 1     | ▅▆█▁▁▁▁▁▁▃▁▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 13 ⚠️ | ▁▁▁███ |
 | technical-writer  | documentation | wiki_summaries_fresh             | 6/6   |   ████▁█████ |
-| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▄▄▄▄▄▄▄▄▄▄▄▄ |
-| release-engineer  | release       | open_prs_needing_rebase          | 1     | ▁▁▅▅█▁▁▂▂▂▁▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 1     | ▂▁▅▂▁▁▁█▁▂▁▁ |
+| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▁▁▁▁▁▁▁▁▁█▁▁ |
+| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▁▅▅█▁▁▂▂▂▁▁ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▂▁▅▂▁▁▁█▁▂▁▁ |
 
 **XmR process limits (2026-04-23):**
 
@@ -329,15 +329,55 @@ running, actual outcome after._
 - **Failure modes:** A: gate reads SPEC_DUE but triage runs first (structural attractor survives embedding — settings.json hook required). B: spec authored but quality insufficient. C: gate skipped entirely.
 - **Activation:** `SPEC_DUE: #332` written to PM wiki by PM before session close — **confirmed, visible in `wiki/product-manager.md`**.
 - **By when:** PM's next non-storyboard run (April 24 or April 25).
+- **Actual outcome (2026-04-24, storyboard-W17-day5):** **PARTIAL PASS.**
+  - Spec authored ✅ — `kata-spec` ran for issue #332; spec 630 authored (PR #510 merged 2026-04-23T19:38:08Z; ID collision on 610/620 self-corrected by PM with `git log` check)
+  - Issue #332 closed ✅ (2026-04-23T19:38:10Z by PR #510)
+  - `specs_authored=1` in PM CSV (`spec-due-332` run) ✅
+  - SPEC_DUE marker cleared ✅
+  - First-action gate ❌ — PM wiki assessment: "#332 closed before SPEC_DUE activation — triage ran first (4th consecutive structural failure, Experiments 3–8)"
+  - `issues_needing_specs` dropped from 4 → 3 ✅
+- **What did we learn?** The structural attractor (triage-first) is robust across all embedding strategies. The gate fires but only after assessment completes. A settings.json `pre-run` hook (Experiment 10) is the next mechanism to test — intercepting before any agent skill can run, not within the skill.
+- **New obstacle identified:** Spec ID collision / STATUS race — PM self-corrected but the gap exists structurally. kata-spec SKILL.md needs a `git log` dedup step. Staff-engineer assigned.
+
+### Experiment 9 — TW ceiling-first review gate
+
+- **Obstacle:** `coverage=8/8` is a dead signal. `days_since_oldest_review` was proposed as the primary metric but no behavioral gate enforces ceiling-first topic selection — TW could review topics arbitrarily and the metric would look identical.
+- **What:** At each review session, TW selects the topic with the highest `days_since_last_review` (the oldest) rather than cycling arbitrarily. Ceiling-first selection applies natural pressure: the oldest topic is always next.
+- **Expected outcome (recorded 2026-04-24, before running):**
+  - Guides review runs today (oldest topic at 13 days, 2026-04-11)
+  - `days_since_review = 0` in same CSV row (primary signal)
+  - `days_since_oldest_review` drops from 13 → ~5 (new oldest: internals/product-pages, reviewed 2026-04-19)
+  - `accuracy_errors ≥ 2` (13 days of spec drift expected)
+  - `summary_corrections ≥ 1` (Exp 8 adjudication + spec renumbering drift)
+  - Next review session targets internals/product-pages (new oldest) — verifiable at April 30
+- **Failure modes:** A: guides review runs but next session picks a non-oldest topic (ceiling-first doesn't hold). B: no accuracy errors found (metric insensitive to drift at this cadence).
+- **By when:** Today (April 24) for first execution; April 30 storyboard = pattern verdict (did ceiling-first hold across ≥2 cycles?).
+- **Actual outcome:** Pending.
+
+### Experiment 10 — PM spec authoring (settings.json UserPromptSubmit hook)
+
+- **Obstacle:** SPEC_DUE ownership gap — 4 consecutive experiments (3, 4, 5, 8) confirmed the triage-first structural attractor overrides all embedding strategies within skill logic. The Phase 2 gate fires but assessment Phase 1 always runs first.
+- **What:** Add a `UserPromptSubmit` hook to the PM agent's settings.json that reads `wiki/product-manager.md` for a `SPEC_DUE:` line. If found, prepend a mandatory instruction directing `kata-spec` for the named issue as the first action before any `gh` command. Fires at harness level — structurally prior to any skill or assessment protocol.
+- **Requires:** Human approval (dickolsson) at April 30 storyboard. Staff-engineer authors hook script; security-engineer reviews before landing.
+- **Expected outcome (recorded 2026-04-24, before running):**
+  - Next PM run after hook installation: trace shows hook fires, SPEC_DUE check completes, kata-spec invoked before first `gh pr list` or `gh issue list`
+  - `specs_authored=1` recorded in PM CSV during that run (not retroactively)
+  - `SPEC_DUE` cleared from PM wiki after spec authored
+  - All five steps pass → first full pass in Experiments 3–10 series
+- **Failure mode:** Hook fires but Claude treats injected instruction as advisory and runs assessment first — escalate to system prompt or pre-session configuration.
+- **Interim baseline:** `SPEC_DUE: #432` set today (April 24) for April 25 PM run — tests unhook path one more time while hook awaits approval.
+- **By when:** Human decision April 30; implementation May 1–2; first data point ~May 3–5.
 - **Actual outcome:** Pending.
 
 ### Next review
 
 **2026-04-30 (final session, W18)** — monthly target condition review + May planning. Verify:
-- Experiment 8: SPEC_DUE active case result (spec 332 authored, PM CSV `specs_authored=1`, marker cleared)
-- Staff: spec 550 implementation (PR open or merged; `plan implemented`); #438 fix PR; spec 600 plan merged
-- SE: app-security-products audit (`audit_topics_covered_ever=8/8` stretch goal); spec 560 human plan approval status
-- TW: guides review + spec 420 stages cleanup merged; `days_since_oldest_review` ≤ 30
-- RE: branch protection discussion for May (human direct-to-main gap); release SLA second data point
-- PM: `open_issues ≤ 7` holding; Experiment 6 gate status from run log
-- May target condition proposals: implementation throughput (≥2 specs `plan implemented`); metric transitions (TW coverage → days_since_oldest_review; SE coverage → days_since_oldest_audit); SE sign-off as hard merge condition for 560/590
+- **Exp 8:** PARTIAL PASS adjudicated 2026-04-24. April 25 PM run (SPEC_DUE: #432, unhook) = new baseline. Check `specs_authored` in PM CSV.
+- **Exp 9:** TW guides review April 24 = first execution. Pattern verdict: did ceiling-first hold across ≥2 cycles? Check `days_since_oldest_review` trend.
+- **Exp 10:** Human decision — approve settings.json hook, defer, or close the path. Proposal documented above.
+- **Staff:** spec 550 implementation (PR open or merged; `plan implemented`); #438 fix PR; spec 600 steps 1b–4 (after PR #528 unblocked); kata-spec STATUS-race gate in SKILL.md.
+- **SE:** app-security-products audit (`audit_topics_covered_ever=8/8`, April 24); spec 560 human plan approval status; PR #528 vuln-scan green.
+- **TW:** guides review landed (April 24); `days_since_oldest_review` ≤ 19; Exp 9 in storyboard confirmed.
+- **RE:** PR #528 rebased and green; branch protection discussion for May; release SLA second data point.
+- **PM:** `open_issues ≤ 7` holding; `issues_needing_specs` ≤ 3.
+- **May target condition proposals:** implementation throughput (≥2 specs `plan implemented`); metric transitions (TW coverage → days_since_oldest_review; SE coverage → days_since_oldest_audit); SE sign-off as hard merge condition for 560/590; Exp 10 hook approved and live.

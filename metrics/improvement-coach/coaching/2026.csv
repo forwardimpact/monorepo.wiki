@@ -65,3 +65,6 @@ date,metric,value,unit,run,note
 2026-04-24,agents_participating,5,count,storyboard-W17-day5-attempt2,product-manager staff-engineer security-engineer technical-writer release-engineer
 2026-04-24,experiments_active,2,count,storyboard-W17-day5-attempt2,Exp 8 SPEC_DUE active-case (outcome pending PM run) + Exp 9 TW ceiling-first gate (committed)
 2026-04-24,obstacles_identified,1,count,storyboard-W17-day5-attempt2,storyboard-orchestration-failure (model-mismatch compaction + orphaned Ask — resolved PR #531)
+2026-04-24,experiments_closed_in_session,1,count,storyboard-W17-day5-attempt2,Exp 8 PARTIAL PASS adjudicated — spec authored + SPEC_DUE cleared + issue closed; first-action sequencing failed (4th consecutive)
+2026-04-24,experiments_proposed_in_session,1,count,storyboard-W17-day5-attempt2,Exp 10 settings.json UserPromptSubmit hook for SPEC_DUE — requires human approval at April 30
+2026-04-24,spec_due_set,1,count,storyboard-W17-day5-attempt2,SPEC_DUE: #432 written to wiki/product-manager.md at session close
