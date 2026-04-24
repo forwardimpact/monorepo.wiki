@@ -83,7 +83,7 @@ Two independent failure modes converged to kill the session: (1) the Ask/Answer 
 
 **Propositions:**
 
-1. When Redirect creates a pending Ask slot (same as Ask does), a redirected agent can formally Answer — eliminating the "No pending ask" failure. Testable: the fix in facilitator.js `#processRedirect()` now does this; verify in next storyboard trace.
+1. When Redirect is removed from the facilitator's tool server, the facilitator uses re-Ask instead — which overwrites the pending slot and gives the agent a proper round-trip path. Redirect belongs in supervised mode only. Testable: verify next storyboard trace has no Redirect calls and uses re-Ask for recovery.
 2. When workflows use the short model alias `"opus"` instead of the full ID `"claude-opus-4-6"`, the SDK resolves to the correct model — eliminating context exhaustion from Sonnet's 200K limit. Testable: next trace should show `claude-opus-4-6` in the init event with zero compaction events.
 3. Sessions with ≥5 compaction events on the facilitator will fail to complete the 5-question protocol. Testable: correlate compaction count with question completion across future traces.
 
@@ -91,14 +91,14 @@ Two independent failure modes converged to kill the session: (1) the Ask/Answer 
 
 | Category                       | Layer           | Evidence                                                           | Fix Shape   |
 | ------------------------------ | --------------- | ------------------------------------------------------------------ | ----------- |
-| REDIRECT_WITHOUT_ASK_SLOT      | L1 (infra)      | `#processRedirect()` sends `direct()` without pending ask creation | Trivial fix |
+| REDIRECT_WITHOUT_ASK_SLOT      | L1 (infra)      | Redirect tool available in facilitator mode but lacks Ask slot      | Trivial fix |
 | CONTEXT_EXHAUSTION_MODEL       | L4 (workflow)   | `model: "claude-opus-4-6"` not resolved by SDK 0.2.112            | Trivial fix |
 
 ### Actionable findings
 
 | # | Proposition | Category                  | Layer | Finding                                        | Action                          |
 | - | ----------- | ------------------------- | ----- | ---------------------------------------------- | ------------------------------- |
-| 1 | P1          | REDIRECT_WITHOUT_ASK_SLOT | L1    | Redirect doesn't create Ask slot               | Fix: `fix/coach-model-alias`    |
+| 1 | P1          | REDIRECT_WITHOUT_ASK_SLOT | L1    | Redirect removed from facilitator; re-Ask used  | Fix: `fix/coach-model-alias`    |
 | 2 | P2          | CONTEXT_EXHAUSTION_MODEL  | L4    | Full model ID not resolved; SDK uses Sonnet     | Fix: `fix/coach-model-alias`    |
 
 ### Invariant audit
@@ -120,9 +120,9 @@ Two independent failure modes converged to kill the session: (1) the Ask/Answer 
 
 ### Branch and PR
 
-Branch: `fix/coach-model-alias` — two fixes:
+Branch: `fix/coach-model-alias` (PR #531) — two fixes:
 1. Model alias: `"claude-opus-4-6"` → `"opus"` across all 7 workflow files
-2. Redirect protocol: `#processRedirect()` now creates a pending Ask so redirected agents can Answer
+2. Redirect removed from facilitator tool server — re-Ask is the correct recovery path in facilitated mode
 
 ---
 
