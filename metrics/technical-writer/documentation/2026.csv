@@ -78,3 +78,7 @@ date,metric,value,unit,run,note
 2026-04-24,summary_corrections,7,count,wiki-curate,staff×4 PM×2 SE×1 spec status drift from 10 main commits
 2026-04-24,summary_corrections,3,count,wiki-curate-2,staff blocker×1 storyboard×4 MEMORY.md×1
 2026-04-24,wiki_summaries_fresh,6,count,wiki-curate-2,6/6 within 7d
+2026-04-24,coverage,8,count,storyboard-W17-day5,8/8 topics — saturated; transition to days_since_oldest_review as primary underway
+2026-04-24,days_since_review,1,count,storyboard-W17-day5,last review: getting-started 2026-04-23
+2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5,oldest: guides 2026-04-11; 13 days — at Experiment 9 ceiling
+2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5,6/6 within 7d: all agents confirmed current

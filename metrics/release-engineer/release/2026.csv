@@ -150,6 +150,8 @@ date,metric,value,unit,run,note
 2026-04-23,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24859211998,Run 5 — all 3 packages released same day
 2026-04-24,open_prs_needing_rebase,0,count,,PR #460 CLEAN (human hold); #527 CLEAN; #528 UNSTABLE (vuln-scan not trivial)
 2026-04-24,formatting_regressions_fixed,0,count,,main CI green — no format fixes needed
-2026-04-24,packages_with_unreleased_changes,38,count,,38 packages unreleased → 0 after release cut. Largest: libeval(4 commits) libdoc(3) libconfig(2)
+2026-04-24,packages_with_unreleased_changes,38,count,,pre-release peak: 6 merged PRs accumulated (#512 #524 #525 #526 #521 #529 #513) since Apr 23. Released in batch b89740c4.
 2026-04-24,ci_status_green,1,boolean,,Quality+Test+Security+Publish all green on b89740c4
-2026-04-24,max_package_staleness_days,1,days,,oldest unreleased change was #512 (2026-04-23) = 1 day
+2026-04-24,max_package_staleness_days,1,days,,oldest unreleased change was #512 (2026-04-23) = 1 day pre-release
+2026-04-24,packages_with_unreleased_changes,0,count,,end-of-session: 38-package release cut complete. All packages at HEAD. Point_above_unpl explained — batch accumulation, not stuck.
+2026-04-24,max_package_staleness_days,0,days,,end-of-session: all packages released; 0 staleness post-b89740c4
