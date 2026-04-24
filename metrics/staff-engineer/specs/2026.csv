@@ -117,3 +117,9 @@ date,metric,value,unit,run,note
 2026-04-23,backlog_awaiting_implementation,1,count,run-9,spec 590 at plan-approved; parts 01+02 SE done on main; part 03 TW scope
 2026-04-23,stale_wiki_entries,0,count,run-9,summary updated to run 9; weekly log current
 2026-04-23,weekly_log_entry_for_today,1,count,run-9,2026-04-23 run-9 section appended to W17 log
+2026-04-24,specs_planned,1,count,plan-620,kata-plan spec 620 design approved to plan draft (3-part decomposed plan)
+2026-04-24,backlog_awaiting_design,0,count,plan-620,design queue empty
+2026-04-24,backlog_awaiting_plan,1,count,plan-620,spec 620 joins plan-draft queue; 560+600 also at plan-draft
+2026-04-24,plan_parts_written,3,count,plan-620,plan-a.md overview + plan-a-01/02/03.md parts
+2026-04-24,review_panel_size,3,count,plan-620,three reviewers per kata-review caller protocol
+2026-04-24,consensus_findings_addressed,10,count,plan-620,all consensus blocker/high/medium findings fixed

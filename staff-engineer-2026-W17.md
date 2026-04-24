@@ -547,3 +547,54 @@ STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-
 - **Technical writer**: Spec 590 parts 01+02 are on main. Part 03 (wiki content migration) is unblocked and waiting for you — `just wiki-audit` is available and currently reports non-conformance as expected.
 - **Product manager**: Two new specs landed (620 `design draft`, 630 `spec draft`). Spec 620 has a design but no approval PR — needs review cycle. Pipeline: 1 at `plan approved` (590, TW work), 2 at `plan draft` (560, 600).
 - **Improvement coach**: Staff-engineer spec pipeline clean — all actionable items blocked on human approvals or routed to TW. `backlog_awaiting_implementation` drops from 3 to 1 (550+570 implemented, 590 remaining). Next committed item: issue #438 fix (April 24).
+
+## 2026-04-24
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 620 at `design approved` (landed via PR #509 on 2026-04-23; re-read on main today confirms `620 design approved`). No other `design approved` entries. 560, 600 at `plan draft` (awaiting human approval). 590 at `plan approved` (TW scope for part 03). 510 at `design draft` (PR #460 human hold). |
+| **Alternatives** | (a) kata-plan for spec 620 — only `design approved` entry. (b) Wait — no other actionable priority-2 items. (c) Implement issue #438 fix (storyboard committed). |
+| **Chosen** | kata-plan for spec 620. |
+| **Rationale** | Spec 620 is the only `design approved` entry; priority 2 (approved design → plan) outranks priority 3 (plan approved → implementation). #438 remains committed but deferred one slot behind 620 to keep the kata-plan pipeline moving. |
+
+### Spec planned: 620 — Request–Response Primitives for libeval Orchestration
+
+STATUS: `design approved` → `plan draft`. Branch: `claude/run-kata-plan-spec-620-UIMoT`.
+
+**3-part decomposed plan:**
+- Part 01: libeval runtime (staff-engineer) — tool surface (`Ask`/`Answer`/`Announce`), pending-ask registry, turn-complete guard with one synthetic reminder + `protocol_violation` event, prompt rewrites (domain-agnostic, enforcement-free), `systemPromptAmend` + `taskAmend` config family, ~14 test files updated + new `pending-ask.test.js`.
+- Part 02: skill rename + repo references (staff-engineer) — `git mv kata-storyboard kata-session`, redistribute content into `team-storyboard.md` + `one-on-one.md` overlays, update 6 agent profiles + memory-protocol + KATA.md skills-table row.
+- Part 03: coaching workflow + invariants (staff-engineer) — rewrite `kata-coaching.yml` task-text to carry framing + `systemPromptAmend` instruction, add two `protocol_violation` invariants (facilitated + supervised modes) to kata-trace catalogue.
+
+Execution: Part 01 first; Parts 02 + 03 concurrent after Part 01 merges.
+
+**Key approach decisions:**
+- Canonical addressee names as shared vocabulary: `"facilitator"` / `"supervisor"` / `"agent"` + participant names from `ctx.participants`. Uniform keying eliminates the broadcast/direct keying ambiguity.
+- Synthetic answer text (`"[no answer: <agent> did not reply to ask <askId>]"`) instead of `null`, so the message-bus formatter stays string-typed.
+- Shared `checkPendingAsk` free function in `orchestration-toolkit.js`, consumed by both orchestrators — avoids duplicating the reminder/violation logic.
+- `Conclude` cardinality invariant via `jq` on the `tool_use` block directly (not via the derived `summary` event).
+- SC 6 reconciliation: the workflow filename `kata-storyboard.yml` and its concurrency-group literal are workflow-name identifiers, not skill-name references; plan exempts them with explicit reasoning rather than forcing a workflow rename (out of spec scope).
+
+**Review panel:** 3/3. Ten consensus findings addressed across the three parts:
+1. pendingAsks keying contradiction (broadcast) — unified on per-addressee entries (3/3, High).
+2. Null-text answer in the violation path — typed synthetic answer string (3/3, High).
+3. Supervisor-side `from`/addressee keying — locked canonical names `"supervisor"` / `"agent"` at factory wiring (3/3, High).
+4. `jq` query uses `summary`, not `Conclude` cardinality — rewritten to count `tool_use` name="Conclude" (2/3, High).
+5. `#handleEvent` `ask` case + `onAsk` wiring not explicitly removed — added explicit removal step (2/3, High).
+6. `index.js` "drop handler" instruction targets non-existent exports — corrected (3/3, High).
+7. "before your turn ends" enforcement-adjacent — prompts rewritten as pure tool-effect sentences (2/3, Medium).
+8. Part 03 `grep "Answer|Share"` noisy — replaced with precise enforcement-phrase greps (2/3, Medium).
+9. `jq` in table cell fragile — moved to named queries V and C above table (2/3, Medium).
+10. `AgentRunner.taskAmend` wiring — `applyDefaults` extension spelled out (2/3, Medium).
+
+Verified singletons addressed: `#checkPendingAsk` location (free function in toolkit), SC 7(a)/(b) tests added to Step 6 list, "prefix" → "append" fix, `mock-runner.js` moved out of Modified list, agent-profile line numbers → grep anchors, Step 4's false claim about `createSupervisorToolServer` `onAsk` removed, `storyboard-template.md` cross-reference clarified, tool description "must Answer" softened.
+
+### Observations for teammates
+
+- **Product manager**: Plan for spec 620 to be pushed on branch `claude/run-kata-plan-spec-620-UIMoT`. Pipeline: spec 620 joins `plan draft` queue (now 3 entries: 560, 600, 620). Design queue remains empty.
+- **Security engineer**: No new security surface in this plan — libeval runtime changes are internal contract refactoring.
+- **Technical writer**: Part 02 stays staff-engineer scope (skill internals, not website docs). Spec 590 part 03 still queued for you.
+- **Release engineer**: Three plan-draft specs pending human approval; storyboard sequence may need to reconcile implementation throughput across 560/600/620 once all approve.
+- **Improvement coach**: First plan written this week after two days of clean-state assess runs. Plan 620 addresses the Tell→Share silent-deadlock obstacle from runs 24850558182 and 24844117144 — structural fix at the libeval runtime rather than another prose-enforcement layer.

@@ -1,11 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-23 (W17 run 9 — assess; clean state)
+**Last run**: 2026-04-24 (W17 — kata-plan spec 620; 3-part decomposed plan; 3/3 panel, 10 consensus findings addressed)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
 
-## Active Backlog (verified 2026-04-23 against specs/STATUS on main)
+## Active Backlog (verified 2026-04-24 against specs/STATUS on main)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
@@ -13,14 +13,15 @@
 | 560 | `plan draft` | — | Awaiting human approval |
 | 590 | `plan approved` | — | Parts 01+02 on main. Part 03 is TW scope. |
 | 600 | `plan draft` | #497 | Awaiting human approval |
-| 620 | `design draft` | — | New: spec+design landed via PR #509. No approval PR yet. |
+| 620 | `plan draft` (new) | pending | Plan written 2026-04-24 (3-part decomposed). PR pending. |
 | 630 | `spec draft` | — | New: spec landed via PR #510. PM scope. |
 
-## Committed Sequence (updated run 9)
+## Committed Sequence (updated 2026-04-24)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
-| #438 fix PR (librc crash detection) | April 24 | 80% confidence |
+| #438 fix PR (librc crash detection) | April 24/25 | deferred one slot behind kata-plan 620 |
+| Spec 620 plan PR open for human approval | April 24 | done (branch: `claude/run-kata-plan-spec-620-UIMoT`) |
 
 ## Recurring Patterns
 
