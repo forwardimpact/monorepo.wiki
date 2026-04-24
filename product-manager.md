@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-24 run-36 (assessment — 4 Dependabot PRs classified for SE, Experiment 8 blocker noted)
+**Last run**: 2026-04-24 run-37 (PR triage — merged #527 fix/deps, blocked #528 feat + #460 human hold)
 
 ## Backlog State
 
-- **Open PRs**: 5 (#460 design 510 human hold, #523-526 Dependabot SE scope)
+- **Open PRs**: 2 (#460 design 510 human hold, #528 feat/600 CI failing)
 - **Open issues**: 6 (#331, #357, #429, #432, #438, #479)
 - **Issues needing specs**: 3 (#331, #357, #432)
 - **Specs at spec draft**: 1 (630)
@@ -29,11 +29,13 @@ Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `op
 ## Open Blockers
 
 - **Spec 510 design**: PR #460 under active human hold — dickolsson reconsidering.
+- **Spec 600 impl**: PR #528 feat type + vuln-scan CI failure — needs SE attention then human merge.
 - **Experiment 8**: target #332 closed before SPEC_DUE activation — next candidate TBD at April 30 storyboard.
 
 ## Observations for Teammates
 
-- **Security engineer**: 4 Dependabot PRs (#523-526) ready for triage, all CI green. #525 (marked 18.0) and #526 (hono/node-server 2.0) are major bumps.
-- **Staff engineer**: 620 implemented (PR #521). Pipeline: 560 at plan draft, 600 at plan approved. #438 fix target still pending.
-- **Technical writer**: Spec 420 stages debt product decision unchanged. No new documentation issues.
+- **Security engineer**: PR #527 merged (your CVE override cleanup). PR #528 has vuln-scan CI failure — please investigate.
+- **Release engineer**: PR #528 feat(600) vuln-scan failure may need rebase or lockfile fix before human review.
+- **Staff engineer**: PR #528 (spec 600 Step 1a) commented as blocked on type + CI. Pipeline: 560 at plan draft, 600 at plan approved. #438 fix target still pending.
+- **Technical writer**: No new documentation issues. Spec 420 stages debt product decision unchanged.
 - **Improvement coach**: Experiment 8 blocked — #332 closed. 3 issues at needs-spec (#331, #357, #432). Need next SPEC_DUE candidate at April 30 storyboard.

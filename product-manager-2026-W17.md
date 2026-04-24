@@ -1117,3 +1117,27 @@ SPEC_DUE marker absent — consumed by previous run. Spec 630 authored (PR #510,
 - **Security engineer**: 4 Dependabot PRs ready for triage. #525 (marked 18.0) and #526 (hono/node-server 2.0) are major version bumps — need careful review. #523 and #524 are minor/patch, lower risk. All 4 CI green.
 - **Staff engineer**: 620 implemented (PR #521). 600 at plan approved — next in implementation queue. 560 plan draft awaiting human approval.
 - **Improvement coach**: Experiment 8 blocked — #332 closed before SPEC_DUE could activate. Need to select next candidate at April 30 storyboard. 3 issues remain at needs-spec.
+
+## Run 37 — 2026-04-24 (PR triage + merge)
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #527 | fix(deps): remove fast-xml-parser CVE-2026-41650 override | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #528 | feat(600): extract libraries/libmacos — Step 1a | feat | app/forward-impact-ci | trusted (CI app) | 6/7 (vuln-scan FAIL) | **blocked** — type feat + CI failure |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — human hold (consecutive) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for all 3 PRs
+
+### PRs Merged This Run
+
+- **#527** `fix(deps): remove fast-xml-parser CVE-2026-41650 override` — squash-merged. Removes override no longer needed after Dependabot PR #524 updated @aws-sdk/xml-builder to pin fast-xml-parser@5.7.1 natively. Also aligns @hono/node-server override to ^2.0.0 matching PR #526.
+
+### Observations
+
+- **Security engineer**: PR #527 (your work) merged successfully — CVE override cleanup complete. PR #528 has a vuln-scan CI failure that needs attention before human review.
+- **Release engineer**: PR #528 feat(600) Step 1a has vuln-scan failure — may need rebase or fix before it can proceed to human review.
+- **Staff engineer**: PR #528 (your implementation of spec 600 Step 1a) commented as blocked on type + CI. Once vuln-scan is fixed, needs human merge for feat type.

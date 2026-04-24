@@ -299,3 +299,10 @@ date,metric,value,unit,run,note
 2026-04-24,issues_needing_specs,3,count,storyboard-W17-day5,#331 #357 #432 — run_below 22 consecutive
 2026-04-24,trivial_fixes_without_pr,0,count,storyboard-W17-day5,none identified
 2026-04-24,specs_authored,0,count,storyboard-W17-day5,Experiment 8 blocked — no SPEC_DUE active; #332 closed before activation
+2026-04-24,open_issues,6,count,run-37,#331 #357 #429 #432 #438 #479 — unchanged
+2026-04-24,open_prs,2,count,run-37,#460 human hold + #528 feat/600 vuln-scan failure — #527 merged this run
+2026-04-24,prs_merged,1,count,run-37,#527 fix(deps) fast-xml-parser override removal
+2026-04-24,prs_blocked,1,count,run-37,#528 feat type + vuln-scan CI failure; #460 human hold deferred
+2026-04-24,issues_needing_specs,3,count,run-37,#331 #357 #432 — unchanged
+2026-04-24,trivial_fixes_without_pr,0,count,run-37,none identified
+2026-04-24,specs_authored,0,count,run-37,SPEC_DUE not set — Experiment 8 blocked
