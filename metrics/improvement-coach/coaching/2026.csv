@@ -61,3 +61,7 @@ date,metric,value,unit,run,note
 2026-04-24,agents_participating,1,count,kata-coaching-2026-04-24-staff-engineer,staff-engineer
 2026-04-24,experiments_active,1,count,kata-coaching-2026-04-24-staff-engineer,wiki-push HEAD fix (kata-release-review SKILL.md)
 2026-04-24,obstacles_identified,1,count,kata-coaching-2026-04-24-staff-engineer,cold-start-environmental-facts-not-written-to-memory
+2026-04-24,meetings_facilitated,1,count,storyboard-W17-day5-attempt2,W17-day5 intra-day review (attempt 2 — testing PR #531 model-alias fix) — 5 domain agents
+2026-04-24,agents_participating,5,count,storyboard-W17-day5-attempt2,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-24,experiments_active,2,count,storyboard-W17-day5-attempt2,Exp 8 SPEC_DUE active-case (outcome pending PM run) + Exp 9 TW ceiling-first gate (committed)
+2026-04-24,obstacles_identified,1,count,storyboard-W17-day5-attempt2,storyboard-orchestration-failure (model-mismatch compaction + orphaned Ask — resolved PR #531)
