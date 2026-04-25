@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-25 (W17 — assess run 1; clean state, Step 1b blocked on PR #528 merge gate — third consecutive clean assess)
+**Last run**: 2026-04-25 (W17 — storyboard day6 review; Dims 6 + 11 green and structurally safe; committed Exps 13 + 14; orchestration "No pending ask" race surfaced across 4 agents)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -21,7 +21,8 @@
 | ---- | ---- | ------ |
 | Spec 600 Step 1a (libmacos extraction) | April 24 | done — PR #528 CI ✅, awaiting SE + PM |
 | Spec 600 Steps 1b–4 (justfile, workflow, tap, docs) | after #528 merges | next |
-| kata-spec SKILL.md STATUS-race gate | before next PM authoring run | pending write permission |
+| Exp 13 — kata-spec SKILL.md STATUS-race gate PR | today (2026-04-25) | committed pre-session-close |
+| Exp 14 — orchestration "No pending ask" race trace pull | findings by 2026-04-28 | committed |
 
 ## Recurring Patterns
 

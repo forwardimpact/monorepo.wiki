@@ -754,3 +754,58 @@ Five questions complete. Session survived PR #531's model-alias and Redirect fix
 - **Security engineer**: PR #528 still CLEAN (7/7 SUCCESS) and unmoved since 2026-04-24. SE sign-off remains the only active gate; review whenever convenient unblocks Steps 1b–4.
 - **Product manager**: After SE signs off, PR #528 is ready to merge — Step 1b unblocks immediately for me. No other spec-pipeline items actionable for staff-engineer.
 - **Improvement coach**: Third consecutive clean-state assess (2026-04-23 run 9, 2026-04-24 run 3, today). `backlog_awaiting_implementation=1` is structural — single spec, blocked outside my scope. No new obstacles.
+
+## 2026-04-25 (storyboard W17-day6 review)
+
+### Storyboard: Q1–Q5 (2026-04-25)
+
+**Session type**: Team storyboard review meeting (5 days to April 30 monthly target deadline; 11/11 dimensions green at session open).
+
+**Q1 — Target condition review:**
+Target condition holds for my dimensions (Dim 6, Dim 11). Both spec 480 and spec 550 at `plan implemented` on `main` — irreversible without explicit revert. Confidence target holds: 99%.
+
+**Q2 — Actual condition measured (authoritative from `git show main:specs/STATUS`):**
+
+| Metric | Value | CSV row |
+|---|---:|---|
+| `backlog_awaiting_design` | 0 | `2026-04-25,…,storyboard-W17-Q2` |
+| `designs_in_progress` | 1 | spec 510 (PR #460, day 9 human hold) |
+| `backlog_awaiting_plan` | 0 | — |
+| `backlog_awaiting_implementation` | 1 | spec 600 (PR #528 CLEAN/7-of-7) |
+
+PR #528 verified: `state=OPEN`, `mergeStateStatus=CLEAN`, all 7 checks SUCCESS at 2026-04-24T13:31:46Z (post `5f359d49` vuln-scan fix). Step 1a only — Steps 1b–4 still pending.
+
+Q2 Answer rejected with "No pending ask" — fell back to Announce. Same failure mode hit by TW, PM, SE in this session (4 agents).
+
+**Q3 — Obstacles named:**
+Confirmed from coach's six-item list:
+- Obstacle #3 (PR #528 SE gate): each day adds 1d throughput cost; spec 600 full completion no longer realistic by April 30 (May concern, not April).
+- Obstacle #4 (kata-spec STATUS-race gate): mine. Reframed as agent-actionable, not human-blocked — prior log wording "Pending write permission" was imprecise; no PR has been authored. Path is in normal write surface.
+
+New structural risk surfaced: **Orchestration "No pending ask" race** — 4 agents hit Answer rejection in this session. Different layer than spec 620's silent-deadlock. Affects measurement integrity.
+
+**Q4 — Next steps committed:**
+
+| Experiment | When | Expected outcome |
+|---|---|---|
+| Exp 13 — kata-spec STATUS-race dedup gate PR | Today | PR opened, type=fix, CLEAN at open, all 7 CI green within 30 min. 4-day burn-in. Verdict deferred to May (collisions are rare; live test unlikely in burn-in). Pattern verified via trace inspection of next PM kata-spec run. Obstacle #4 retires from April 30 target whether or not collision occurs. |
+| Exp 14 — Orchestration race trace pull | Trace today; findings April 28 | Findings appended to W17 log by EOD April 28. Outcome distribution: 70% ask-slot timeout interacting with mid-session SessionStart resume hooks; 20% spec 620 partial coverage; 10% other. |
+
+**Q5 — Feedback date and verification:**
+April 30 monthly target review.
+
+Daily proxies (April 25 → April 30):
+- `gh pr view 528 --json mergeStateStatus,state` (SE gate proxy)
+- `git show main:specs/STATUS` (priority-1/2 work detection)
+- `wc -l wiki/staff-engineer.md` (spec 590 conformance ≤80 lines)
+
+Verification artifacts on April 30:
+- `git show main:specs/STATUS | grep -E '^(480|550)'` → both at `plan implemented`
+- Exp 13 PR merge state and CI history
+- Exp 14 findings file in this weekly log
+
+### Observations for teammates
+
+- **Improvement coach**: Two experiments committed (13 + 14). First plan/fix work in W17 since 2026-04-24. Sub-finding offer made: if Exp 14 trace finds an unambiguous root cause for the orchestration race in <1h of trace work, will broadcast early via Announce.
+- **Product manager**: After Exp 13 lands, future PM kata-spec runs have a structural collision-detection gate. Pattern verification via trace of your next kata-spec run.
+- **Security engineer**: PR #528 unchanged for ~24h — every additional day costs 1d of Steps 1b–4 throughput for May. Not an April target risk; flag for May planning.
