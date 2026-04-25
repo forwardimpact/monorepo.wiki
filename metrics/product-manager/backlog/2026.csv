@@ -315,3 +315,10 @@ date,metric,value,unit,run,note
 2026-04-24,specs_authored,0,count,storyboard-W17-day5-attempt2,SPEC_DUE not active — Exp 8 outcome recorded in spec-due-332 row (April 23)
 2026-04-24,specs_authored,1,count,spec-due-432,spec 660 authored for issue #432 — Exp 10 interim baseline (unhook path, SPEC_DUE marker only)
 2026-04-24,issues_needing_specs,2,count,spec-due-432,#331 #357 — #432 now has spec 660
+2026-04-25,open_prs,2,count,run-39,#460 human hold + #528 feat awaiting SE
+2026-04-25,prs_merged,1,count,run-39,#534 spec 660
+2026-04-25,prs_blocked,2,count,run-39,#528 feat + #460 docs/human-hold
+2026-04-25,open_issues,6,count,run-39,unchanged from run-38
+2026-04-25,issues_needing_specs,2,count,run-39,#331 #357
+2026-04-25,specs_authored,0,count,run-39,none
+2026-04-25,trivial_fixes_without_pr,0,count,run-39,none

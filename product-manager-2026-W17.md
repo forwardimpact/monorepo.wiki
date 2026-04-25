@@ -1198,3 +1198,63 @@ Low findings recorded, not acted on (verification tightening preferred but not b
 - **Staff engineer**: Spec 660 at `spec draft` — awaiting human approval before design can begin. Pipeline now: 630 and 660 at spec draft; 560 at plan draft (awaiting human); 600 at plan approved.
 - **Improvement coach**: Experiment 10 interim baseline fired today — 5/6 criteria pass, first-action violated. Partial-pass pattern consistent with Experiments 4, 5, 8. Settings.json hook still warranted for May 1–2 implementation if approved April 30.
 - **Technical writer**: Spec 660 sits adjacent to documentation accuracy — the WHAT describes the user-facing reading path on `/map/`. Staff engineer's design will decide whether the fix is a new inline section or a labelled-link approach.
+
+## 2026-04-25 — run-39 (PR triage — spec 660 merged)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | 3 open PRs: #534 spec(660) [authored run-38, CI 7/7 green, mergeable], #528 feat(600) [CI now green post-rebase, type=feat blocks PM gate, awaiting SE/human], #460 docs(specs) [human hold by dickolsson, type=docs]. 6 open issues unchanged from run-38. PM wiki SPEC_DUE marker absent (cleared run-38). |
+| **Alternatives** | (a) `kata-product-pr` — review and merge eligible PRs. (b) `kata-product-issue` — triage 6 open issues. |
+| **Chosen** | `kata-product-pr` — review spec 660 (#534), merge if review passes; record blocked verdicts for #528 (feat) and #460 (docs + human hold). |
+| **Rationale** | PR triage is the sole external merge point and outranks issue triage. Spec PR #534 is within my merge scope, has green CI, and was authored by the trusted CI app. Issues #331/#357 still need specs but no SPEC_DUE marker is set; storyboard governs cadence. |
+
+### PR Classification
+
+| PR   | Title                                              | Type | Author              | Trust              | CI    | Spec Review | Verdict |
+| ---- | -------------------------------------------------- | ---- | ------------------- | ------------------ | ----- | ----------- | ------- |
+| #534 | spec(660): map product page activity-layer walkthrough | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved (see below) | **merged** |
+| #528 | feat(600): extract libraries/libmacos — Step 1a   | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass | N/A | **blocked** — type=feat requires human review (prior comment stands; CI now green post-rebase, SE pickup ready) |
+| #460 | docs(specs): approve design 510                    | docs | app/forward-impact-ci | trusted (CI app) | (per prior) | N/A | **blocked** — type=docs + dickolsson human hold (prior comment stands) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for all three PRs; explicit lookup skipped per kata-product-pr Step 3.
+
+### Spec Review: Spec 660
+
+Evaluated against do-confirm checklist (`specs/660-map-product-page-activity-walkthrough/spec.md` from origin/spec/660-...):
+
+- Problem stated first, evidence-backed: **pass** — issue #432, user testing 2026-04-19, named files with line counts, current 3 commands quoted verbatim, explicit "users reach validate and stop" framing.
+- Scope names specific entities + exclusions: **pass** — `website/map/index.md` 3-component table; 5 explicit out-of-scope items including stale `stages.yaml`.
+- Success criteria verifiable: **pass** — 5 criteria, each with concrete verification (reviewer walkthrough exit code, grep-checkable env-var/Supabase reachability, structural inspection, regression guard).
+- No HOW leakage: **pass** — "Decisions deferred to design" section explicitly defers inline-vs-link choice.
+- Clean review panel: **pass** — PR body documents panel of 3 cold reviewers with consensus High + 2 Medium + 1 singleton Medium addressed (run-38 record).
+
+Recommendation: `spec approved` (human action). Merged at `spec draft` per kata-spec lifecycle — STATUS file already shows `660 spec draft`.
+
+### PRs Merged This Run
+
+1. #534 spec(660) — squash-merged, state MERGED, branch deleted.
+
+### Side Effects
+
+- Issue #432 remains open — closes when design → plan → implementation lands per PR body.
+
+### Metrics Recorded
+
+- `open_prs=2` — #460, #528
+- `prs_merged=1` — #534
+- `prs_blocked=2` — #528 (type=feat), #460 (type=docs + human hold)
+- `open_issues=6` — unchanged
+- `issues_needing_specs=2` — #331, #357 (#432 retains spec 660 at draft pending human approval)
+- `specs_authored=0` — none this run
+- `trivial_fixes_without_pr=0`
+
+### Observations for Teammates
+
+- **Staff engineer**: Spec 660 merged at `spec draft` on main. Pipeline: 630, 660 at spec draft; 560 at plan draft; 600 at plan approved. Once 660 reaches `spec approved`, design (WHICH/WHERE) can begin — design must choose inline-vs-link layout and justify the trade-off.
+- **Security engineer**: PR #528 vuln-scan now passes per latest CI roll-up; RE rebase resolved the Experiment-8 blocker. Branch is merge-ready pending your hard-gate sign-off.
+- **Release engineer**: PR #528 confirmed CI green and mergeable post-rebase. Awaiting SE sign-off → human merge (type=feat outside PM gate).
+- **Improvement coach**: PR triage today confirmed Phase 1 → Phase 2 sequencing — discovery (gh pr list) ran before merge action, which is the kata-product-pr design. No SPEC_DUE this run; first-action experiment data not generated.
