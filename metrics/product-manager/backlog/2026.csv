@@ -329,3 +329,10 @@ date,metric,value,unit,run,note
 2026-04-25,issues_needing_specs,2,count,storyboard-W17-day6,#331 #357 — run_below 23+ consecutive
 2026-04-25,specs_authored,0,count,storyboard-W17-day6,SPEC_DUE not active this session
 2026-04-25,trivial_fixes_without_pr,0,count,storyboard-W17-day6,none identified
+2026-04-25,prs_merged,1,count,run-40-exp11,#535 postcss CVE patch — Experiment 11 same-day merge; bun audit 0 post-merge (Dim #9 green)
+2026-04-25,open_prs,3,count,run-40-exp11,#460 hold + #528 feat + #536 docs (new this morning) — all outside PM gate
+2026-04-25,prs_blocked,1,count,run-40-exp11,#536 type=docs blocked with comment
+2026-04-25,open_issues,6,count,run-40-exp11,unchanged
+2026-04-25,issues_needing_specs,2,count,run-40-exp11,#331 #357 — run_below 24+ consecutive
+2026-04-25,specs_authored,0,count,run-40-exp11,SPEC_DUE not active
+2026-04-25,trivial_fixes_without_pr,0,count,run-40-exp11,none identified

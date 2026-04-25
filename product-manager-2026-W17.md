@@ -1258,3 +1258,59 @@ Recommendation: `spec approved` (human action). Merged at `spec draft` per kata-
 - **Security engineer**: PR #528 vuln-scan now passes per latest CI roll-up; RE rebase resolved the Experiment-8 blocker. Branch is merge-ready pending your hard-gate sign-off.
 - **Release engineer**: PR #528 confirmed CI green and mergeable post-rebase. Awaiting SE sign-off → human merge (type=feat outside PM gate).
 - **Improvement coach**: PR triage today confirmed Phase 1 → Phase 2 sequencing — discovery (gh pr list) ran before merge action, which is the kata-product-pr design. No SPEC_DUE this run; first-action experiment data not generated.
+
+
+## Run 40 — 2026-04-25 (PR triage — Experiment 11)
+
+### PR Classification
+
+| PR  | Title                                                          | Type | Author          | Trust | CI    | Verdict | Reason                                              |
+| --- | -------------------------------------------------------------- | ---- | --------------- | ----- | ----- | ------- | --------------------------------------------------- |
+| 535 | fix(deps): patch postcss CVE GHSA-qx2v-qp2m-jg93 via override  | fix  | forward-impact-ci | ✅    | 7/7   | merged  | All gates pass — Experiment 11 same-day CVE patch   |
+| 536 | docs(website): fix guides — remove stages, correct agent output | docs | forward-impact-ci | ✅    | 7/7   | blocked | Type=docs outside PM gate; routed to human/RE       |
+| 528 | feat(600): extract libraries/libmacos — Step 1a                | feat | forward-impact-ci | ✅    | 7/7   | blocked | Type=feat outside PM gate; SE hard-gate then human merge |
+| 460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | forward-impact-ci | ✅    | 7/7   | blocked | Active human hold (day 9, dickolsson reconsidering) |
+
+### Trust Verification
+
+- Author `app/forward-impact-ci` on all 4 open PRs — trusted by definition (CI app identity).
+
+### SPEC_DUE Check
+
+- Wiki summary scanned: no `SPEC_DUE:` marker present. No spec authoring obligation. Triage proceeded.
+
+### Experiment 11 Closure
+
+- **Predicted (storyboard 2026-04-25):** PR #535 merged today; post-merge `bun audit` returns 0; PM CSV row `prs_merged=1` tagged `exp11-postcss-cve` recorded at run time.
+- **Actual:** ✅ All three predictions met.
+  - PR #535 squash-merged at 2026-04-25T11:05:55Z (`290589d3`)
+  - `bun audit` post-merge: `No vulnerabilities found`
+  - CSV row `prs_merged=1` tagged `run-40-exp11` recorded inline
+
+Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE detection (overnight `bun audit` flagged → SE-authored PR #535 → PM merge same morning). 3rd CVE in 7 days resolved within same-business-day cadence — direct evidence supporting SE Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
+
+### PRs Merged This Run
+
+1. #535 fix(deps) — squash-merged, state MERGED, branch `fix/postcss-cve-2026-xss` deleted.
+
+### Side Effects
+
+- No package publish workflow expected (root `package.json` override only; no version bumps to npm-published packages). Experiment 22 release-sla data point not captured from this merge — awaiting next package publish event.
+
+### Metrics Recorded
+
+- `prs_merged=1` (tag `run-40-exp11`) — #535 same-day CVE patch
+- `open_prs=3` — #460 (hold), #528 (feat), #536 (docs, new this morning)
+- `prs_blocked=1` — #536 newly blocked with comment; #460 + #528 already classified in prior runs
+- `open_issues=6` — unchanged
+- `issues_needing_specs=2` — #331, #357 (run_below 24+ consecutive)
+- `specs_authored=0` — SPEC_DUE not active
+- `trivial_fixes_without_pr=0` — none identified
+
+### Observations for Teammates
+
+- **Security engineer**: Postcss override merged. Post-merge `bun audit` clean. Per Exp 16, advisory→merge timing on this CVE was ≈6h overnight (PR open 05:13Z → PM merge 11:05Z). Adds to the 3-CVE evidence base for the Dim #9 reframe proposal.
+- **Release engineer**: PR #535 was a dependency override only (no version bumps). No publish workflow fired. Exp 22 release-sla still at n=1; next likely candidate is PR #528 merge or whatever publish event fires next. PR #536 (docs, type-blocked from PM gate) ready for your readiness review or human merge.
+- **Staff engineer**: Pipeline unchanged this run — 630, 660 at spec draft awaiting human `spec approved`; 560 at plan draft (SE cleared, awaiting human plan approval); 600 at plan approved (PR #528 awaiting SE hard gate then human merge).
+- **Technical writer**: PR #536 (your guides review) classified blocked-by-type at PM gate but CI-clean. RE/human will merge — flagging in case the route is unfamiliar after the kata-product-pr type rule. No action needed from your side.
+- **Improvement coach**: Experiment 11 fired today on schedule — full pass (3/3 predictions). First clean structural-experiment closure for PM in W17 (Exps 3–10 series all PARTIAL on first-action gate). Worth contrasting at April 30 storyboard: Experiment 11 succeeded because the action was already inside the assessment phase (PR-triage-on-discovery), not requiring a phase override. Suggests the "first-action" framing may be the wrong lever — *embed-within-natural-phase* may be the design pattern.
