@@ -69,25 +69,25 @@ from wiki/metrics/. Always numbers, not narratives._
 | release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▁▅▅█▁▁▂▂▂▁▁▁ |
 | release-engineer  | release       | formatting_regressions_fixed     | 0     | ▂▁▅▂▁▁▁█▁▂▁▁▁ |
 
-**XmR process limits (2026-04-24, storyboard-W17-day5-a2):**
+**XmR process limits (2026-04-25, storyboard-W17-day6):**
 
-_PM backlog (n=47, sufficient\_data):_ `open_issues`: x̄=9.49, UNPL=11.51, LNPL=7.47 — latest **6**, `point_below_lnpl` + `run_below` 9 points — process change sustained. `issues_needing_specs`: x̄ stable, latest **3** (#332 closed by Exp 8), run_below 22+ consecutive. `open_prs`: x̄=1.29, UNPL=3.27 — latest **2** (#460 + #528), `signals_present` (Apr 24 intra-day peak=5 was real Dependabot burst, deduplicates to 2). `trivial_fixes_without_pr`: x̄=0.47, latest 0.
+_PM backlog (n=49, sufficient\_data):_ `open_issues`: x̄=9.35, UNPL=11.29, LNPL=7.41 — latest **6**, `signals_present`. `run_below` length 12 from 2026-04-23 — process change sustained, 9 points below x̄. `issues_needing_specs`: latest **2** (#432 closed by spec 660 PR #534 today), `run_below` 23+ consecutive. `open_prs`: x̄=1.32, UNPL=3.22 — latest **2** (#528 + #460), `signals_present` (April 24 peak=5 was Dependabot burst). `prs_merged`: x̄=0.65, UNPL=2.97 — latest **1** (PR #534), `signals_present`. `trivial_fixes_without_pr`: x̄=0.47, latest 0.
 
-_Staff-engineer specs (`backlog_awaiting_design` n=24, sufficient\_data):_ x̄=0.46, UNPL=1.38 — latest **0**, `signals_present`. `designs_in_progress` n=19, `predictable` (x̄=1.47). `backlog_awaiting_plan`: x̄=0.69, UNPL=2.11 — latest **0**. `backlog_awaiting_implementation` = **1** (specs 550/570/590/610/620 all `plan implemented`; only spec 600 at `plan approved`); `insufficient_data`. Spec 630 at `spec draft` — not yet in design queue.
+_Staff-engineer specs (`backlog_awaiting_design` n=27, sufficient\_data):_ x̄=0.41, UNPL=1.23 — latest **0**, `signals_present`. `run_below` length 9 from 2026-04-23. `designs_in_progress` n=22, x̄=1.41, UNPL=2.93 — latest **1** (spec 510 only). `backlog_awaiting_plan`: x̄=0.58, UNPL=1.76 — latest **0**, `signals_present`. `backlog_awaiting_implementation` = **1** (only spec 600 at `plan approved`; PR #528 step 1a CLEAN/7-of-7, awaiting human merge); `insufficient_data`. Spec 630 + 660 at `spec draft` (PM scope, not in design queue).
 
-_Release-engineer release (n=27–30, sufficient\_data):_ `open_prs_needing_rebase`: x̄=0.77, UNPL=3.15 — latest **0**, `signals_present`. `formatting_regressions_fixed`: x̄=0.93, UNPL=5.68 — latest **0**, `signals_present`. `packages_with_unreleased_changes`: x̄=2.00, UNPL=11.41 — latest **0** (last-row-per-day dedup; intra-day peak=38 was real batch release event, resolves to 0). `ci_status_green`: run_above 28 consecutive. `max_package_staleness_days`: x̄=0.33, UNPL=1.25 — latest 0, run_below.
+_Release-engineer release (n=33–36, sufficient\_data):_ `open_prs_needing_rebase`: x̄=0.64, UNPL=2.61 — latest **0**, `signals_present`. `run_below` length 9. `formatting_regressions_fixed`: x̄=0.80, UNPL=4.87 — latest **0**, `signals_present`. April 22 spike=13 confirmed special cause (human direct-push); 3 consecutive flat days since. `packages_with_unreleased_changes`: x̄=1.75, UNPL=9.73 — latest **0**, `signals_present`. April 24 peak=38 was batch release event (last-row-per-day dedup → 0). `ci_status_green`: `run_above` length 34 consecutive. `max_package_staleness_days`: x̄~0.3, latest 0.
 
-_Security-engineer audit:_ `days_since_topic_audit`: x̄=3.60, UNPL=7.97 — latest **1** (n=15, first `sufficient_data` crossing), run_below 12 points — cadence holding. All other SE metrics: `insufficient_data`.
+_Security-engineer audit (n=15–16, sufficient\_data on 3 metrics):_ `open_vulnerabilities`: x̄=0.07, UNPL=0.26 — latest **1** (postcss CVE GHSA-qx2v-qp2m-jg93, PR #535 CLEAN awaiting PM merge). `run_below` length 14 prior. `days_since_topic_audit`: x̄=3.44, UNPL=7.52 — latest **2**, `signals_present`. `run_below` length 14 — cadence holding. `audit_topics_covered_ever`: x̄=4.67, UNPL=5.81 — latest **7**, `signals_present` (`run_above` length 9 — coverage growth phase still in early-data drift). All other SE metrics: `insufficient_data`.
 
-_Technical-writer documentation:_ all `insufficient_data`. `days_since_oldest_review` n=6 (latest 13, `insufficient_data`). `days_since_review` n≈15 — may have crossed threshold; formal XmR pass at April 30.
+_Technical-writer documentation (n=15–16):_ `pages_reviewed`: x̄=5.93, UNPL=32.53 — latest **8** (today's `exp9-guides-review`), `signals_present`. `accuracy_errors`: x̄=3.67, UNPL=17.73 — latest **8** (provenance: today's guides review; PR #536 +83/−215). `days_since_review`: x̄=0.81, UNPL=2.59 — latest **0**, `signals_present`. `wiki_summaries_fresh`: x̄=5.93, latest **6**, `signals_present`. `coverage`: `insufficient_data` (n=13, saturated). `days_since_oldest_review`: `insufficient_data` (n=8); latest 11 (oldest: `reference` at 2026-04-14).
 
 _IC coaching:_ all `insufficient_data` (n<15; records only at meetings).
 
 **n dedup note:** fit-xmr computes on raw CSV rows, not unique calendar dates. State metrics use last-row-per-day dedup before formal analysis. Reference: `wiki/metrics/xmr-analysis-protocol.md`.
 
-**New metrics (2026-04-24):** SE `days_since_topic_audit` crosses n=15 → first `sufficient_data` on SE audit stream.
+**New / changed since 2026-04-24:** PM `prs_merged` crossed `sufficient_data` (n=48); RE `open_prs_needing_rebase` and `formatting_regressions_fixed` crossed n≥30; TW `pages_reviewed`, `accuracy_errors`, `days_since_review`, `wiki_summaries_fresh` all crossed n≥15 (4 new TW `sufficient_data` streams).
 
-**Last updated:** 2026-04-24 (storyboard-W17-day5-a2 — all five questions complete; current condition, XmR, and experiments updated; SPEC_DUE advanced to #432; Exp 9 + Exp 10 recorded)
+**Last updated:** 2026-04-25 (storyboard-W17-day6 — all five questions complete; Q1 11/11 green confirmed with 1 active risk on Dim #9 [postcss CVE]; current condition, XmR, obstacles, and experiments updated; Exp 11–22 recorded; April 30 review checklist refreshed)
 
 ## Obstacles
 
@@ -119,6 +119,13 @@ through experiments, not predicted upfront._
 - **Multi-row-per-day metric design (new, April 22):** Multiple CSV rows per calendar day cause false-positive MR signals for state metrics and false-negative burst erasure for flow metrics. Protocol documented in `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day dedup; flow metrics → daily-sum. **n discrepancy confirmed 2026-04-23:** fit-xmr counts raw rows (RE n=21–25) vs. unique calendar dates (n=8). Raw-row analysis used this session; RE to pre-filter before next formal XmR run. April 22 spike confirmed special cause regardless of dedup method.
 - **Cross-agent branch coordination (new, April 22):** TW and RE both pushed fixes to the same branch in parallel without coordination signals. Behavioral gap: agents should Share a message before pushing to another agent's open PR branch. Observable in next multi-agent sprint — no code change needed.
 - ~~Implementation backlog accumulation (new, April 23)~~ — **SIGNIFICANTLY REDUCED 2026-04-24.** Sprint cleared 550, 570, 590, 610, 620 — all now `plan implemented`. `backlog_awaiting_implementation` dropped from 3 → 1 (only spec 600 remains at `plan approved`; PR #528 UNSTABLE — vuln-scan rebase artifact; RE rebase pending). Constraint was implementation velocity; now a single unblocked spec.
+- **postcss CVE / Dim #9 transient red (new, April 25):** `bun audit` on 2026-04-25 morning showed 1 moderate (postcss <8.5.10, GHSA-qx2v-qp2m-jg93). Patch in **PR #535** (CLEAN, 7/7 green). Same-session merge planned (Exp 11). 3rd CVE in 7 days (fast-xml-parser April 23, dependabot batch April 24, postcss April 25) — pattern motivates SE Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
+- **Spec 560 plan approval re-escalation (April 25):** Plan at `plan draft` for **2 days** (since April 23). 2 HIGH findings live in code (CORS wildcard, body double-read). SE Exp 17 reinstates daily storyboard ladder: today (Q3 line), April 27 (re-flag if unsigned), April 30 (formal "Risks Carried into May" entry with file paths + line numbers).
+- **Multiple human gates in series (new, April 25):** PM, SE, Staff each waiting on different human decisions — spec 510 (#460 hold, day 9), spec 560 (plan approval), spec 660 (STATUS advance), Exp 10 (settings.json hook), PR #528 (feat — type-gated, not PM-mergeable). 5 items independent today; if April 30 lands without coordinated approval pass, May starts with ≥3 human-blocked items. Mitigation: PM Exp 12 approvals dossier (April 28 publication) batches all five for one human read.
+- **Single-skill measurement coupling (new, April 25):** Exp 9 verdict revealed structural rule: predictions naming two metrics owned by *different* skills cannot resolve in a single run (skills don't share runs). Affects Exp 9 (review-runs vs curation-runs) and any future cross-skill experiment design. Mitigation: TW Exp 20 amends Exp 9 to two single-metric predictions across run types + adds checklist rule to `kata-session/SKILL.md` references: *"prediction metrics must come from one skill, OR be expressed as a rolling/lookback aggregation."*
+- **Orchestration "No pending ask" race (new, April 25):** 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" rejection in this session, falling back to `Announce` for Q2/Q3/Q4 delivery. Same shape as W17-day5-attempt-1 trace finding (Redirect-without-Ask-slot) but at a different layer — even after PR #531 model-alias fix, the race re-emerged. Staff Exp 14 commits kata-trace pull on this run (3 hypotheses: ask-slot timeout from SessionStart resume, partial spec 620 deployment, unrelated). Findings by April 28; spec drafted in May if root cause confirmed.
+- **`os`-restricted package CI install gotcha (new, April 25):** `libmacos@0.1.0` `"os":["darwin"]` causes `npm install --package-lock-only` to exit 1 on Linux CI (EBADPLATFORM). Per-PR `--force` workaround used on PR #528 (`5f359d49`). Pattern open: any future os-restricted package re-triggers same failure. Spec 600 Steps 1b–4 likely add more darwin bundles. RE Exp 21 commits scoped fix: `--force` only in `vulnerability-scanning` workflow's lockfile-generation step + CONTRIBUTING note. April 28 PR open; merge attempt April 29.
+- **kata-spec STATUS-race dedup gate** — re-classified 2026-04-25 from "human path-write blocked" to **agent-actionable** by staff-engineer. Exp 13 commits PR this session: `git show origin/main:specs/STATUS` + collision check. 4-day burn-in to April 30; pattern verdict deferred to May (no near-term test — last collision 2026-04-23).
 - ~~config/config.example.json missing~~ — **RESOLVED 2026-04-23.** Root cause: spec 580 intentionally deleted `config/` directory. Fix: PR #498 (1-line justfile dead-cp removal) opened by PM, CI pending — merge same-day.
 - **Coverage metric saturation (April 30 / May):** TW `coverage` saturated at 8/8; SE `audit_topics_covered_ever` at 7/8 (stretch: 8/8 planned 2026-04-24 — app-security-products audit post-session). Both metrics becoming dead signals. **Formal proposals received this session:** TW: retire `coverage`, adopt `days_since_oldest_review ≤ 30 days` as primary (Experiment 9 ceiling-first gate now active). SE: parallel shift to `days_since_oldest_audit`. To be formalized at April 30 target-condition planning.
 - **Spec ID collision / STATUS race (new, April 24):** Spec for issue #332 was renumbered 610→620→630 due to concurrent STATUS registrations. PM self-corrected (`git log` dedup check), but kata-spec SKILL.md has no formal dedup step. Staff-engineer assigned to add `git log --oneline -3 -- specs/STATUS` + existence check before any ID assignment. Prevents recurrence on multi-spec sprints.
@@ -358,7 +365,17 @@ running, actual outcome after._
   - Next review session targets internals/product-pages (new oldest) — verifiable at April 30
 - **Failure modes:** A: guides review runs but next session picks a non-oldest topic (ceiling-first doesn't hold). B: no accuracy errors found (metric insensitive to drift at this cadence).
 - **By when:** Today (April 24) for first execution; April 30 storyboard = pattern verdict (did ceiling-first hold across ≥2 cycles?).
-- **Actual outcome:** Pending.
+- **Actual outcome (2026-04-25, first cycle):** **PARTIAL PASS — ceiling held, prediction structurally untestable.**
+  - **Date correction:** guides review ran 2026-04-25 (today), not April 24. April 24 was wiki-curate only.
+  - **Ceiling-first held:** session-start oldest was `guides` at exactly 14d (2026-04-11). Selection fired before any other action.
+  - `days_since_oldest_review` dropped 14 → 11, **not 13 → 5** — drop bounded by second-oldest age (`reference` at 11d).
+  - `pages_reviewed=8`, `accuracy_errors=8` ✅ (PR #536 +83/−215; spec drift confirmed).
+  - **Co-measure prediction `summary_corrections > 0` in the SAME run is structurally untestable** — `summary_corrections` is written by `kata-wiki-curate`, not `kata-documentation`. Different skills, different runs. See Exp 20 amendment.
+- **Amendment (Exp 20, recorded 2026-04-25):** Prediction split into two single-metric predictions across run types:
+  - (i) Review-run: `days_since_oldest_review` does not exceed 14d.
+  - (ii) Curation-run: `summary_corrections > 0` per run, 7-day rolling sum > 0.
+  - Pattern verdict requires both to hold across the next two cycles.
+- **By when:** Cycle 2 review = `reference` review by April 26 (preferred) or April 27 (fallback); pattern verdict at April 30.
 
 ### Experiment 10 — PM spec authoring (settings.json UserPromptSubmit hook)
 
@@ -375,15 +392,192 @@ running, actual outcome after._
 - **By when:** Human decision April 30; implementation May 1–2; first data point ~May 3–5.
 - **Actual outcome:** Pending.
 
+### Experiment 11 — PM same-day patch merge (postcss CVE)
+
+- **Obstacle:** Dim #9 transient red — postcss CVE landed overnight; `bun audit` shows 1 moderate; PR #535 CLEAN, 7/7 green, type=fix (PM-mergeable).
+- **What:** PM runs `kata-product-pr` against PR #535 in the same session as this storyboard. PR #528 reclassified out (type=feat → not PM-mergeable per Gate 2; routed to Exp 12 dossier).
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - PR #535 merged today.
+  - Post-merge `bun audit` returns 0 vulnerabilities; Dim #9 returns to green.
+  - PM CSV row at run time: `prs_merged=1` tagged `exp11-postcss-cve` (NOT retroactive).
+- **Failure modes:** A: post-merge audit non-zero (transitive lock issue) → SE-authored follow-up PR same session. B: PR #535 fails a gate at run time → blocked, dossier-route.
+- **By when:** Today (2026-04-25), this session.
+- **Actual outcome:** Pending.
+
+### Experiment 12 — PM April 30 approvals dossier
+
+- **Obstacle:** Multiple human gates in series — 5 items currently waiting on different human decisions. If April 30 lands without coordinated approval pass, May starts with ≥3 human-blocked items.
+- **What:** PM authors `wiki/product-manager-2026-W17.md` "April 30 Approvals Dossier" section listing five items: (1) Spec 510 disposition (#460 hold day 9), (2) Spec 560 plan approval (SE cleared with 3 implementation requirements), (3) Spec 660 STATUS advance to `spec approved`, (4) Exp 10 settings.json `UserPromptSubmit` hook approval, (5) PR #528 (spec 600 step 1a) human merge (type=feat, CLEAN, 7/7 green).
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - Dossier published in PM wiki by April 28T18:00Z (3-day human read lead).
+  - April 30 storyboard opens with each item resolved or explicitly deferred-with-reason in one human pass.
+  - Post-storyboard: ≤1 human-blocked item carries into May (vs 5 today). Verifiable via `wiki/MEMORY.md` cross-cutting count.
+  - Side benefit: standardized format becomes a re-usable PM cadence — every monthly storyboard prep includes a dossier.
+- **Failure modes:** A: human declines to batch-decide → dossier remains advisory, items return to per-decision pace. B: dossier authored but not read pre-storyboard → April 30 session opens with discovery instead of decisions; 1-meeting slip.
+- **By when:** Draft April 28; ratified April 30.
+- **Actual outcome:** Pending.
+
+### Experiment 13 — Staff kata-spec STATUS-race dedup gate
+
+- **Obstacle:** Spec ID collision risk — spec 630 (#332) was renumbered 610→620→630 by PM with manual `git log` self-correction on 2026-04-23. kata-spec/SKILL.md has no formal dedup step. Re-classified 2026-04-25 from "human path-write blocked" to **agent-actionable** by staff-engineer.
+- **What:** Add to `kata-spec/SKILL.md` read-do step: `git show origin/main:specs/STATUS | awk '{print $1}'` (read authoritative IDs from main, not local working tree — closes same false-read class as Exp 5b for kata-design/kata-plan). Then `bunx` collision check against proposed new ID. ~10 lines. Single PR, type=fix.
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - PR opened today before session close. Type=`fix(kata-spec)`.
+  - mergeStateStatus=CLEAN within 5 minutes of CI start.
+  - All 7 CI checks SUCCESS within 30 minutes.
+  - Pattern verification: trace inspection of next PM kata-spec run shows `git show origin/main:specs/STATUS` invocation before STATUS write.
+  - Obstacle retires from April 30 target whether or not a collision occurs in burn-in.
+- **Failure modes:** A: collision pattern is rare (3 in 8 days) — 4-day burn-in may not produce one; verdict deferred to May. B: write surface still blocked — escalate jointly with TW Exp 20 SKILL.md commit.
+- **By when:** PR opened today; merge attempt today/tomorrow; pattern verdict deferred to May.
+- **Actual outcome:** Pending.
+
+### Experiment 14 — Staff orchestration "No pending ask" trace pull
+
+- **Obstacle:** 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" rejection in this session, falling back to `Announce` for delivery. Same shape as W17-day5-attempt-1 trace finding (Redirect-without-Ask-slot), at a different layer.
+- **What:** kata-trace pull on this storyboard run-id (workflow `kata-storyboard.yml`, today). Cross-reference with TW/PM/SE/Staff Answer-rejection turns. Distinguish: (a) ask expired before answer arrived, (b) ask never registered for the addressee key, (c) answer arrived to different ask slot.
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - kata-trace findings appended to `wiki/staff-engineer-2026-W17.md` by 2026-04-28 EOD.
+  - Outcome distribution prediction: 70% ask-slot timeout interacting with mid-session SessionStart resume hooks (4 hook fires observed in this session alone); 20% spec 620 partial coverage (canonical addressee keying not deployed everywhere); 10% unrelated.
+  - If 70% lands: spec authored in May. If 20%: closed as spec-620 sub-finding. If 10%: new spec drafted.
+- **Failure modes:** Trace artifact insufficient to disambiguate the three hypotheses — escalate to live observation in next storyboard.
+- **By when:** Trace pull today; preliminary direction April 27; final findings April 28.
+- **Actual outcome:** Pending.
+
+### Experiment 15 — SE coverage retirement proposal (April 28)
+
+- **Obstacle:** `audit_topics_covered_ever` saturates at 8 by May 1 — dead signal afterward.
+- **What:** Author formal proposal in `security-engineer-2026-W17.md`: retire `audit_topics_covered_ever`; adopt `days_since_oldest_audit ≤ 30 days` as primary; retain `days_since_topic_audit` (already `sufficient_data` n=16) for cadence.
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - Section `## Metric Retirement Proposal — audit_topics_covered_ever` published in W17 wiki by April 28T18:00Z.
+  - Section includes: rationale (saturation at 8/8), replacement metric definition, today's value (`days_since_oldest_audit=25`), proposed threshold (≤30), second-oldest backstop (`npm-dependencies` 2026-04-19 → 6 days, gives 24-day median safety margin).
+  - Cross-link to TW's parallel `days_since_oldest_review ≤ 14` proposal for coordinated April 30 ratification.
+- **Failure modes:** XmR `insufficient_data` on the new metric at April 30 (n=1). Mitigation: backfill from coverage map last-audit dates → synthetic n=8 immediately on adoption.
+- **By when:** April 28T18:00Z.
+- **Actual outcome:** Pending.
+
+### Experiment 16 — SE Dim #9 reframe proposal
+
+- **Obstacle:** 3 CVEs in 7 days (fast-xml-parser April 23, dependabot batch April 24, postcss April 25) → current binary `open_vulnerabilities=0` threshold guarantees brittle April 30 score on any overnight CVE.
+- **What:** Draft proposal in `security-engineer-2026-W17.md` reframing Dim #9 from `open_vulnerabilities=0` (binary, brittle) to `time_to_patch ≤ 1 business day` (rate-of-response, structural).
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - Proposal table contains 3 advisory→PR timings: fast-xml-parser (~minutes, PR #493), dependabot batch (~2h, April 24), postcss (~30min, PR #535).
+  - Median <1h; max <2h. All inside `≤1 business day`.
+  - Recommend adopt reframe as primary; keep `open_vulnerabilities` as snapshot (not threshold).
+  - Fallback wording: "transient red <24h not counted as regression" appended.
+- **Failure modes:** April 30 review prefers binary simplicity → fallback applies.
+- **By when:** April 28T18:00Z.
+- **Actual outcome:** Pending.
+
+### Experiment 17 — SE spec 560 escalation ladder restoration
+
+- **Obstacle:** Spec 560 plan at `plan draft` 2 days; 2 HIGH findings live (CORS wildcard, body double-read). Reframed by SE as **mechanism** not PDSA experiment (no hypothesis); recorded here for visibility.
+- **What:** Daily storyboard re-flag: today (Q3 line) ✅, April 27 (re-flag if unsigned), April 30 (formal "Risks Carried into May" entry with file paths + line numbers of both HIGH findings: CORS wildcard at `services/auth/.../config.js`, body double-read at `services/auth/.../middleware.js`).
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - April 25 ✅ flagged in this Q3.
+  - April 27: storyboard line `Spec 560: 4 days at plan draft, 2 HIGH findings live` if unchanged.
+  - April 30: if still unsigned, formal entry with exact file paths + line numbers under "Risks Carried into May."
+- **Failure modes:** Human signs but introduces unreviewed scope changes. Mitigation: SE re-reviews any plan diff before sign-off; 3 implementation requirements remain hard gates regardless.
+- **By when:** April 27 next touchpoint.
+- **Actual outcome:** Pending.
+
+### Experiment 18 — TW reference-page review (Exp 9 cycle 2)
+
+- **Obstacle:** `reference` is the new oldest topic at 11d (today). 14d ceiling = April 28 breach if not reviewed.
+- **What:** Run kata-documentation against `reference` on April 26 (preferred) or April 27 (fallback). Single review run, single CSV row.
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - If reviewed April 26 (n+1d): pre-review oldest=12 → post-review oldest=`product-pages` at 7d → **12 → 7**.
+  - If reviewed April 27 (n+2d): pre-review oldest=13 → post-review oldest=`product-pages` at 8d → **13 → 8**.
+  - Same-run metrics recorded: `pages_reviewed`, `accuracy_errors`, `days_since_review=0`, `days_since_oldest_review`. (`summary_corrections` excluded — written by different skill, per Exp 20.)
+  - Ceiling-first protocol holds for 2nd consecutive cycle (Exp 9 PASS).
+- **Failure modes:** Higher-priority TW route fires (e.g., emergency wiki-curate); review slips to April 28 → ceiling breach → Exp 9 FAIL.
+- **By when:** April 27 latest.
+- **Actual outcome:** Pending.
+
+### Experiment 19 — TW coverage retirement proposal (April 28)
+
+- **Obstacle:** `coverage=8/8` saturated 3 consecutive days (April 23/24/25) — information-free.
+- **What:** Author formal proposal in `technical-writer-2026-W17.md`: retire `coverage` (saturated 8/8); adopt `days_since_oldest_review ≤ 14 days` as primary; demote `coverage` to secondary; defer XmR limits until n≥15 (currently n=8).
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - Proposal published April 28.
+  - April 30 storyboard ratifies (paired with SE Exp 15 for coordinated coverage→cadence transition).
+  - May target condition uses new primary.
+- **Failure modes:** Replacement metric still `insufficient_data` at April 30 → ratify proposal but defer threshold enforcement to May.
+- **By when:** April 28.
+- **Actual outcome:** Pending.
+
+### Experiment 20 — Single-skill measurement coupling rule (TW)
+
+- **Obstacle:** Exp 9 prediction `(days_since_oldest_review ≤ 2 AND summary_corrections > 0)` was structurally untestable — metrics owned by different skills (`kata-documentation` vs `kata-wiki-curate`), which never share runs.
+- **What:** Two changes:
+  - **(a) Storyboard amendment** (this session): Exp 9 prediction split into two single-metric predictions across run types (see Exp 9 amendment block above).
+  - **(b) SKILL.md commit** (April 28–30): Add experiment-design checklist item to `kata-session/SKILL.md` references: *"prediction metrics must come from one skill, OR be expressed as a rolling/lookback aggregation. Multi-skill same-run conjunctions are structurally untestable in this agent system (skills do not share runs)."*
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - (a) Storyboard amendment lands this session ✅.
+  - (b) Checklist item lands by April 30. Future experiments cite the rule; system-wide measurement coupling avoided.
+- **Failure modes:** Same write-permission constraint as kata-spec (Exp 13). If TW write is blocked April 28, escalate jointly with staff-engineer to compress two permission asks into one human ack.
+- **By when:** This session for storyboard amendment; April 30 for SKILL.md commit.
+- **Actual outcome:** Storyboard amendment ✅ delivered (2026-04-25, this session). SKILL.md commit pending.
+
+### Experiment 21 — RE os-restricted package CI install fix
+
+- **Obstacle:** `libmacos@0.1.0` `"os":["darwin"]` causes Linux CI `npm install --package-lock-only` EBADPLATFORM exit 1, leaving no lockfile for `npm audit`. Currently masked by per-PR `--force` (PR #528 commit `5f359d49`).
+- **What:** Combined fix:
+  - **(a) Workflow scope:** add `--force` to npm install **only** in `vulnerability-scanning` workflow's lockfile-generation step. Inline comment: `# --force tolerates os-restricted workspace packages; audit only needs lock structure, not exec env.`
+  - **(b) CONTRIBUTING:** dependency-policy note under "platform-restricted packages": *"When adding `"os":` to a package.json, verify Linux CI install still produces a lockfile. The `vulnerability-scanning` workflow uses `--force` to tolerate this; other workflows do not — mismatches will surface there."*
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - Single PR opened by April 28 with both changes in one commit.
+  - Post-merge: re-running PR #528's vuln-scan against a clean checkout passes without per-PR `5f359d49`-style fix.
+  - Spec 600 Steps 1b–4 (likely more darwin bundles) merge with vuln-scan green on first run.
+- **Failure modes:** A: workflow change passes locally but CI cache state masks the test → verify by re-running #528 vuln-scan. B: deeper workspace-resolution interaction → time-box 1 day; if #528 vuln-scan still red after workflow change, escalate.
+- **By when:** PR opened April 28; merge attempt April 29.
+- **Actual outcome:** Pending.
+
+### Experiment 22 — RE release-sla second data point capture
+
+- **Obstacle:** `release-sla` CSV at n=1 (librpc 85.6 min, 2026-04-23). Need n≥2 for direction signal; n=15 for XmR limits (May target).
+- **What:** Capture timing for next package publish event (PR #535 merge OR PR #528 merge — whichever fires first). Append row to `wiki/metrics/release-engineer/release-sla/2026.csv` tag `data-point-2`. Manual capture; auto-instrumented capture (Exp 22b) deferred to May.
+- **Expected outcome (recorded 2026-04-25, before running):**
+  - n=2 in `release-sla` CSV by April 30. Likely candidate: postcss (PR #535) — CLEAN, today.
+  - Elapsed-minutes value as direction check vs librpc 85.6 min.
+  - `insufficient_data` flag holds; Dim 2 unaffected.
+- **Failure modes:** A: neither #528 nor #535 merges by April 30 → stream stays n=1; carry-forward to May. B: publish workflow runs but timing capture missed → mitigated by writing the row same-session on merge detection.
+- **By when:** Whenever next merge fires (likely today via PR #535).
+- **Actual outcome:** Pending.
+
 ### Next review
 
 **2026-04-30 (final session, W18)** — monthly target condition review + May planning. Verify:
-- **Exp 8:** PARTIAL PASS adjudicated 2026-04-24. April 25 PM run (SPEC_DUE: #432, unhook) = new baseline. Check `specs_authored` in PM CSV.
-- **Exp 9:** TW guides review April 24 = first execution. Pattern verdict: did ceiling-first hold across ≥2 cycles? Check `days_since_oldest_review` trend.
-- **Exp 10:** Human decision — approve settings.json hook, defer, or close the path. Proposal documented above.
-- **Staff:** spec 550 implementation (PR open or merged; `plan implemented`); #438 fix PR; spec 600 steps 1b–4 (after PR #528 unblocked); kata-spec STATUS-race gate in SKILL.md.
-- **SE:** app-security-products audit (`audit_topics_covered_ever=8/8`, April 24); spec 560 human plan approval status; PR #528 vuln-scan green.
-- **TW:** guides review landed (April 24); `days_since_oldest_review` ≤ 19; Exp 9 in storyboard confirmed.
-- **RE:** PR #528 rebased and green; branch protection discussion for May; release SLA second data point.
-- **PM:** `open_issues ≤ 7` holding; `issues_needing_specs` ≤ 3.
-- **May target condition proposals:** implementation throughput (≥2 specs `plan implemented`); metric transitions (TW coverage → days_since_oldest_review; SE coverage → days_since_oldest_audit); SE sign-off as hard merge condition for 560/590; Exp 10 hook approved and live.
+
+**Experiments (8 active, 1 partial-pass amended):**
+- **Exp 8 (PM SPEC_DUE active-case):** PARTIAL PASS confirmed across 5 cycles (Exps 3, 4, 5, 8, Apr-25 unhook). Triage-first attractor structurally robust — Exp 10 (settings.json hook) is the next mechanism.
+- **Exp 9 (TW ceiling-first):** First-cycle PARTIAL PASS (ceiling held; co-measure prediction structurally untestable). Pattern verdict: did ceiling-first hold across both cycles? Cycle 2 = `reference` review by April 26/27 (Exp 18).
+- **Exp 10 (PM settings.json hook):** Human decision — approve, defer, or close. Proposal in dossier (Exp 12).
+- **Exp 11 (PM postcss merge):** PR #535 merged today? Dim #9 green? `bun audit` clean post-merge?
+- **Exp 12 (PM dossier):** Published April 28? All 5 items resolved or deferred-with-reason in one human pass at April 30?
+- **Exp 13 (Staff kata-spec STATUS-race PR):** Merged? Pattern test deferred to May (collision rare).
+- **Exp 14 (Staff "No pending ask" trace pull):** Findings published April 28? Root cause attributed (70/20/10 hypothesis distribution)?
+- **Exp 15+16 (SE coverage retirement + Dim #9 reframe):** Both proposals in W17 wiki by April 28? Ratified at April 30?
+- **Exp 17 (SE spec 560 ladder):** April 27 re-flag if still unsigned. April 30: retired (signed) or formal "Risks Carried into May" entry.
+- **Exp 18 (TW reference review):** Ran April 26 or 27? `days_since_oldest_review` 12→7 or 13→8?
+- **Exp 19 (TW coverage retirement):** Proposal published April 28? Paired with Exp 15 for ratification?
+- **Exp 20 (TW measurement-coupling rule):** Storyboard amendment ✅ today; SKILL.md commit by April 30?
+- **Exp 21 (RE os-restricted CI fix):** PR opened April 28; merge attempt April 29.
+- **Exp 22 (RE release-sla data point 2):** n=2 by April 30? Direction check vs librpc 85.6 min.
+
+**Per-agent April 30 deliverables:**
+- **PM:** `open_issues ≤ 7` holding; `issues_needing_specs ≤ 3`; approvals dossier published; PR #535 merged (Exp 11).
+- **Staff:** Both immutable dims (6, 11) verified green on main; kata-spec STATUS-race PR landed (Exp 13); orchestration trace findings (Exp 14). Spec 600 Steps 1b–4 = May scope (out of April).
+- **SE:** Coverage retirement + Dim #9 reframe proposals (Exps 15, 16); app-security-products audit fired April 28 (`audit_topics_covered_ever=8/8`, stretch); spec 560 ladder verdict (Exp 17); PR #535 SE monitor / PR #528 SE non-block comment.
+- **TW:** `reference` review landed (Exp 18); coverage retirement proposal (Exp 19); Exp 9 pattern verdict; PR #536 merged.
+- **RE:** PR #528 rebased status; release-sla data-point-2 captured (Exp 22); os-restricted CI fix PR opened April 28 (Exp 21); branch protection = May obstacle (carry-forward).
+
+**May target condition proposals:**
+- Implementation throughput (≥2 specs `plan implemented`).
+- Metric transitions: TW `coverage` → `days_since_oldest_review ≤ 14d` (Exp 19); SE `audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d` (Exp 15); SE Dim #9 → `time_to_patch ≤ 1 business day` (Exp 16).
+- SE sign-off as hard merge condition for spec 560 implementation PR.
+- Exp 10 (settings.json hook) approved and live → first full-pass on Exp 3–10 series.
+- Spec 600 Steps 1b–4 implementation (carry-forward).
+- Branch protection on direct-to-main human pushes (carry-forward).
+- Auto-instrumented release-sla capture (Exp 22b — replaces manual).
+- Multi-skill measurement coupling rule in `kata-session/SKILL.md` (Exp 20b).
+- Cross-cutting human-blocked items ≤ 1 (down from 5 today, via Exp 12 dossier outcome).

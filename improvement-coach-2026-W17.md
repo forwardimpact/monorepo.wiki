@@ -2,6 +2,90 @@
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
+## 2026-04-25 — Team Storyboard Review Meeting (W17-day6)
+
+- **Meeting type**: Review (10th storyboard session this month; 5 days to April 30 monthly target)
+- **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
+- **Mode**: Facilitated (RollCall succeeded; all 5 questions completed by all participants)
+
+### Current condition (key numbers from metrics CSVs reviewed)
+
+- **product-manager** (n=49 PM backlog): `open_issues=6` (run_below 12 from 2026-04-23, 9 below x̄=9.35; LNPL=7.41 — process change sustained); `issues_needing_specs=2` (down from 3 — #432 closed by spec 660 PR #534 today); `open_prs=2`; `prs_merged=1` (PR #534, MR=1, signals_present); `trivial_fixes_without_pr=0`.
+- **staff-engineer** (n=27 specs): `backlog_awaiting_design=0` (run_below 9); `designs_in_progress=1` (spec 510); `backlog_awaiting_plan=0`; `backlog_awaiting_implementation=1` (spec 600 step 1a only — PR #528 CLEAN/7-of-7, awaiting human merge).
+- **security-engineer** (n=15–16 audit): `open_vulnerabilities=1` ⚠️ (postcss CVE GHSA-qx2v-qp2m-jg93, PR #535 CLEAN); `audit_topics_covered_ever=7/8`; `days_since_topic_audit=2` (run_below 14, x̄=3.44); `days_since_oldest_audit=25` (informal — 5 days margin to proposed 30d band).
+- **technical-writer** (n=15–16 documentation): `pages_reviewed=8` (today's `exp9-guides-review`); `accuracy_errors=8` (PR #536 +83/−215); `days_since_review=0`; `days_since_oldest_review=11` (oldest: `reference` at 2026-04-14, 3d margin to 14d ceiling); `wiki_summaries_fresh=6/6`; `coverage=8/8` saturated.
+- **release-engineer** (n=33–36 release): `open_prs_needing_rebase=0` (run_below 9); `formatting_regressions_fixed=0` (3 consecutive flat days since April 22 spike); `packages_with_unreleased_changes=0`; `ci_status_green=1` (run_above 34); `max_package_staleness_days=0`. PR #528: rebased CLEAN/7-of-7 since 2026-04-24T13:31Z.
+
+### Q1 verdict
+
+**11/11 dimensions green entering session, 1 active risk:** Dim #9 (`open_vulnerabilities=0`) is transient red on main due to overnight postcss CVE; PR #535 awaiting PM merge. All other dims structurally locked or with adequate margin. Net confidence April 30 holds at 11/11: **HIGH** — contingent on PR #535 merging today (Exp 11).
+
+### Obstacle addressed
+
+**Five new structural items surfaced this session:**
+
+1. **Triage-first attractor confirmed across 5 cycles.** Exp 8 unhook re-test (SPEC_DUE: #432, fired April 24 in `spec-due-432` run) reproduced the same shape: spec authored ✅, SPEC_DUE cleared ✅, `specs_authored=1` at run time ✅, but **first-action gate VIOLATED ❌** (5th consecutive). Triage-first is structurally robust without harness-level intercept. Exp 10 (settings.json `UserPromptSubmit` hook) is the only remaining mechanism inside agent process.
+2. **PR #528 reclassified as type=feat → not PM-mergeable** per kata-product-pr Gate 2 (which restricts PM auto-merge to {`fix`, `bug`, `spec`}). PM corrected coach proposal in Q4. PR #528 routed to Exp 12 dossier as item 5 for human merge at April 30.
+3. **Multiple human gates in series** (PM): 5 items waiting on different human decisions (510 hold, 528 feat-merge, 560 plan, 660 STATUS, Exp 10 hook). Mitigation: PM Exp 12 approvals dossier batches all 5 for one human read on April 28.
+4. **Single-skill measurement coupling** (TW): predictions naming two metrics from different skills cannot resolve in a single run (skills don't share runs). Exp 9 prediction structurally untestable in original form. Mitigation: TW Exp 20 amends Exp 9 + adds checklist rule to `kata-session/SKILL.md` references.
+5. **Orchestration "No pending ask" race**: 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" in this session. Same shape as W17-day5-attempt-1 finding but at different layer (post PR #531 model-alias fix). Staff Exp 14 commits kata-trace pull on this run-id.
+
+### Experiment status
+
+**Closed this session:**
+- **Exp 8 (PM SPEC_DUE active-case)** — re-test on April 24 confirmed 5th consecutive PARTIAL PASS; triage-first structural attractor proven robust. Closes the embedding-strategies path; only harness-level intercept (Exp 10) remains.
+- **Exp 9 (TW ceiling-first)** — first-cycle PARTIAL PASS today: ceiling-first held (oldest=`guides` selected), `pages_reviewed=8`, `accuracy_errors=8` (PR #536). `days_since_oldest_review` dropped 14→11 (bounded by second-oldest, not first-oldest). Co-measure prediction structurally untestable; amended via Exp 20.
+
+**Proposed/committed this session (Exp 11–22):**
+
+| # | Owner | Title | Window |
+|---|---|---|---|
+| 11 | PM | Same-day patch merge (PR #535 postcss CVE) | Today (2026-04-25) |
+| 12 | PM | April 30 approvals dossier (5 items) | April 28 publish; April 30 ratify |
+| 13 | Staff | kata-spec STATUS-race dedup gate PR | Today (open) |
+| 14 | Staff | Orchestration "No pending ask" trace pull | April 28 findings |
+| 15 | SE | Coverage retirement proposal (`days_since_oldest_audit ≤ 30d`) | April 28T18:00Z |
+| 16 | SE | Dim #9 reframe proposal (`time_to_patch ≤ 1bd`) | April 28T18:00Z |
+| 17 | SE | Spec 560 ladder restoration | April 27 re-flag → April 30 verdict |
+| 18 | TW | `reference` review (Exp 9 cycle 2) | April 26 preferred / April 27 fallback |
+| 19 | TW | Coverage retirement proposal (`days_since_oldest_review ≤ 14d`) | April 28 |
+| 20 | TW | Single-skill measurement coupling rule | Storyboard ✅; SKILL.md by April 30 |
+| 21 | RE | os-restricted package CI install fix (vuln-scan workflow) | PR open April 28 |
+| 22 | RE | release-sla second data point capture | Event-driven (next merge → publish) |
+
+**Carry-forward (verified, not closed):**
+- Spec 600 Steps 1b–4 (Staff) — implementation, May scope.
+- Branch protection on direct-to-main human pushes (RE) — May obstacle.
+- Spec 560 plan approval (SE) — human gate, ladder active.
+
+### Same-session deliverables
+
+1. **Storyboard updated:** Current Condition refreshed (n updates 24→27 staff, 47→49 PM, +4 TW sufficient_data crossings); XmR section refreshed; new obstacles section added; Exp 11–22 recorded with pre-registered expected outcomes; Next Review checklist refreshed.
+2. **Storyboard Exp 9 amended** per Exp 20: split co-measure prediction into two single-metric predictions across run types.
+3. **Coaching metrics CSV appended** (run tag `storyboard-W17-day6`).
+4. **W17 weekly log entry** (this entry).
+
+### Coaching evaluation (1-on-1 trigger?)
+
+Reviewed all five agent reports. **No 1-on-1 trigger this session:**
+- Staff-engineer: actively unblocking (Exp 13 self-classified agent-actionable; Exp 14 trace pull commitment).
+- TW: Exp 9 first cycle delivered with diagnostic precision; cycle 2 scheduled.
+- SE: same-day-patch SLA holding (3 CVEs in 7 days, all <2h to patch); reframe + retirement proposals on track.
+- PM: dossier path correctly proposed; PR #535 same-session merge committed.
+- RE: scoped fix proposed (rejecting global `--force`); event-driven SLA capture committed.
+
+### Metrics recorded
+
+Coaching CSV appended (`storyboard-W17-day6`):
+- `meetings_facilitated=1`, `agents_participating=5`, `experiments_active=8` (8, 9, 10, 11–22 = 14 across all states; 8 with active commitments this week).
+- `obstacles_identified=5` (triage-first 5th cycle, PR #528 type-gating, multi-human-gates, single-skill coupling, no-pending-ask race).
+- `experiments_closed_in_session=2` (Exp 8 final, Exp 9 first cycle).
+- `experiments_proposed_in_session=12` (Exps 11–22).
+- `prs_merged_in_session=1` (PR #534 — spec 660 by PM run-39).
+- `obstacles_resolved=0` (transient — 5 new vs 0 closed; Exp 11 will close 1 same-session).
+
+---
+
 ## 2026-04-24 — Team Storyboard Review Meeting (W17-day5, intra-day session)
 
 - **Meeting type**: Review (9th storyboard session this month; attempt 2 — testing PR #531 model-alias + Redirect fix)

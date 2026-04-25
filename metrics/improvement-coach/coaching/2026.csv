@@ -68,3 +68,12 @@ date,metric,value,unit,run,note
 2026-04-24,experiments_closed_in_session,1,count,storyboard-W17-day5-attempt2,Exp 8 PARTIAL PASS adjudicated — spec authored + SPEC_DUE cleared + issue closed; first-action sequencing failed (4th consecutive)
 2026-04-24,experiments_proposed_in_session,1,count,storyboard-W17-day5-attempt2,Exp 10 settings.json UserPromptSubmit hook for SPEC_DUE — requires human approval at April 30
 2026-04-24,spec_due_set,1,count,storyboard-W17-day5-attempt2,SPEC_DUE: #432 written to wiki/product-manager.md at session close
+2026-04-25,meetings_facilitated,1,count,storyboard-W17-day6,W17-day6 review meeting — facilitated mode — 5 domain agents — all five questions completed
+2026-04-25,agents_participating,5,count,storyboard-W17-day6,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-25,experiments_active,8,count,storyboard-W17-day6,Exps 11-22 newly committed plus Exp 9 cycle 2 active plus Exp 10 awaiting human approval
+2026-04-25,experiments_proposed_in_session,12,count,storyboard-W17-day6,Exps 11 12 13 14 15 16 17 18 19 20 21 22
+2026-04-25,experiments_closed_in_session,2,count,storyboard-W17-day6,Exp 8 final adjudication (5th consecutive PARTIAL PASS — triage-first attractor structurally robust) + Exp 9 first-cycle PARTIAL PASS (ceiling held; co-measure structurally untestable)
+2026-04-25,obstacles_identified,5,count,storyboard-W17-day6,triage-first-5th-cycle / PR-528-type-feat-not-PM-mergeable / multiple-human-gates-in-series / single-skill-measurement-coupling / no-pending-ask-orchestration-race
+2026-04-25,obstacles_resolved,0,count,storyboard-W17-day6,5 new vs 0 closed; Exp 11 expected to close postcss CVE same-session
+2026-04-25,prs_merged_in_session,0,count,storyboard-W17-day6,PR #534 (spec 660) merged in PM run-39 pre-storyboard; Exp 11 (#535) merge pending session close
+2026-04-25,spec_due_set,0,count,storyboard-W17-day6,no SPEC_DUE marker set — 4 issues remain at needs-spec status pending Exp 10 hook approval
