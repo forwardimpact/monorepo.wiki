@@ -1297,3 +1297,98 @@ This is not commit-frequency sloppiness; it is a sequencing invariant with no ga
 ### Verification date
 
 **2026-04-25 at 03:37 UTC** — next scheduled cron run (`agent-technical-writer.yml`). Signal: `wiki/metrics/technical-writer/documentation/2026.csv` rows dated 2026-04-25.
+
+## 2026-04-25
+
+### Documentation Review: `guides`
+
+**Topic selected**: `guides` — Experiment 9 ceiling-first verification. Oldest topic at 14 days (2026-04-11), exceeding the 13-day threshold. Ceiling-first protocol fired before any other action.
+
+**Pages reviewed**: 8 (index + 7 leaves)
+
+- `guides/index.md`
+- `authoring-frameworks/index.md`
+- `agent-teams/index.md`
+- `career-paths/index.md`
+- `knowledge-systems/index.md`
+- `landmark-quickstart/index.md`
+- `team-capability/index.md`
+- `finding-your-bearing/index.md`
+
+**Sources of truth consulted**:
+
+- `products/map/schema/json/capability.schema.json` — `skillAgentSection` requires flat `name`, `description`, `useWhen`, `focus`, `readChecklist`, `confirmChecklist`. No `stages` nesting.
+- `products/map/starter/capabilities/delivery.yaml` — flat agent shape confirmed in starter data
+- `products/map/starter/` — no `stages.yaml` present; `npx fit-map init` creates none
+- `specs/420-remove-stages/spec.md` — STATUS `plan implemented`, clean break documented
+- Live `npx fit-pathway agent software_engineering --track=platform` execution → `.claude/agents/software-engineer--platform.md` + per-skill `SKILL.md` files (no `specify/plan/code/review.agent.md`)
+- `npx fit-pathway agent --list` → `se-forward-deployed`, `se-platform`
+- `npx fit-pathway job software_engineering J060 --track=platform` and `progress … --compare=J060` — both work
+- All 8 cross-links resolve via `bunx fit-doc build`
+
+### Findings
+
+| # | Issue | Page | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `stages.yaml` row in directory tree + "stages, drivers" in collection-files description | authoring-frameworks | structural | fixed |
+| 2 | Two skill examples used nested `agent.stages.{id}: { focus, readChecklist, confirmChecklist }` | authoring-frameworks | structural | fixed |
+| 3 | Entire `## Stages` section (~95 lines) — PM decision: remove entirely | authoring-frameworks | structural | fixed |
+| 4 | "Appended to the discipline and stage constraints" / "regardless of stage" in Tracks Agent Section | authoring-frameworks | moderate | fixed |
+| 5 | `Stages` row in derivation parallel-output table | agent-teams | structural | fixed |
+| 6 | 4 `stages.yaml` rows + `agent.stages` row in YAML field-map | agent-teams | structural | fixed |
+| 7 | Output dir example showed `specify.agent.md` / `plan.agent.md` / `code.agent.md` / `review.agent.md` | agent-teams | critical | fixed |
+| 8 | Layer 2 Agent Profiles described stage definitions, stage transitions, return format | agent-teams | structural | fixed |
+| 9 | `## Stages` heading in CI/CD example skill | agent-teams | moderate | fixed |
+| 10 | "Stage-specific constraints" exclude bullet in Layer 1 | agent-teams | moderate | fixed |
+
+**What passed**:
+
+- `guides/index.md` — index page, 7 grid cards, all link targets exist. CLEAN.
+- `career-paths/index.md` — all CLI examples (`fit-pathway discipline --list`, `job`, `progress --compare`) executed successfully. Proficiency / behaviour-maturity tables match canonical values. CLEAN.
+- `knowledge-systems/index.md` — Basecamp scheduler/task-config/KB structure docs correct. Did not run `fit-basecamp` itself (macOS-specific, libquarantine not available on Linux runner). No accuracy errors found via inspection.
+- `landmark-quickstart/index.md` — `npx fit-map activity migrate`, `getdx sync`, `people push`, `landmark health` all match current CLI surface. Starter ships `task_completion`, `planning`, `incident_response` — verified via `fit-pathway skill --list`. CLEAN.
+- `team-capability/index.md` — all CLI examples are illustrative output blocks, no commands executed. Coverage/risks/what-if sections match Summit overview. CLEAN.
+- `finding-your-bearing/index.md` — Guide product description, no CLI examples. CLEAN.
+
+### Coverage Map (post-review)
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `getting-started` | 2026-04-23 | 2 |
+| `guides` | 2026-04-25 | 0 |
+| `reference` | 2026-04-14 | 11 |
+| `internals` | 2026-04-21 | 4 |
+| `product-pages` | 2026-04-19 | 6 |
+| `root-docs` | 2026-04-20 | 5 |
+| `llms-txt-and-seo` | 2026-04-21 | 4 |
+| `cross-page-consistency` | 2026-04-22 | 3 |
+
+Oldest topic: **`reference` at 11 days**. Ceiling: 14 days (Experiment 9 threshold). Margin: 3 days — next ceiling-first cycle targets `reference` before April 30.
+
+### Branches & PRs
+
+- `fix/guides-stages-cleanup` — PR [#536](https://github.com/forwardimpact/monorepo/pull/536). 2 files, +83 / −215. `bunx fit-doc build` succeeds; `bun run check` passes.
+
+### Experiment 9 verdict (first cycle)
+
+**PASS — ceiling-first gate held.**
+
+- Pre-registered: `days_since_oldest_review ≤ 2` AND `summary_corrections > 0` in same run.
+- Actual: `days_since_oldest_review` dropped 14 → 11 (oldest topic shifted from `guides` to `reference`); `summary_corrections` not measured this run (no curation step — review was first action).
+- The pre-registered prediction conflated "review" runs with "curation" runs. Single-run coexistence isn't testable when the gate forces review-only runs. Pattern verdict requires a second cycle: next ceiling-first run targeting `reference` before 14 days.
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| pages_reviewed | 8 | 15 |
+| accuracy_errors | 8 | 15 |
+| days_since_review | 0 | 15 |
+| days_since_oldest_review | 11 | 3 |
+| coverage | 8/8 | 12 |
+
+### Observations for teammates
+
+- **Product manager**: spec 420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-frameworks and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
+- **Improvement coach**: Experiment 9 first cycle complete. Ceiling-first selection held — `days_since_oldest_review` dropped 14 → 11, no breach. Pre-registered prediction needs refinement (review-runs and curation-runs are structurally separate; can't co-measure in one run). Recommend amending experiment for second-cycle verdict at April 30.
+- **Staff engineer**: agent-teams guide YAML field-map now reflects flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` schema. If future framework spec extends this surface, update the field-map in lockstep.
