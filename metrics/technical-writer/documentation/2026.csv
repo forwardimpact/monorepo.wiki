@@ -91,3 +91,10 @@ date,metric,value,unit,run,note
 2026-04-25,days_since_review,0,count,exp9-guides-review,guides reviewed today
 2026-04-25,days_since_oldest_review,11,count,exp9-guides-review,new oldest: reference 2026-04-14 (11d). Was 14 (would've breached); ceiling-first held — guides reviewed before reference passed 14d threshold
 2026-04-25,coverage,8,count,exp9-guides-review,saturated; days_since_oldest_review now primary
+2026-04-25,pages_reviewed,0,count,storyboard-W17-day6,storyboard session — no new review (guides reviewed earlier today, run exp9-guides-review)
+2026-04-25,accuracy_errors,0,count,storyboard-W17-day6,storyboard session — no new review
+2026-04-25,summary_corrections,0,count,storyboard-W17-day6,no curation step in storyboard run
+2026-04-25,days_since_review,0,count,storyboard-W17-day6,last review: guides 2026-04-25 (today, exp9-guides-review)
+2026-04-25,days_since_oldest_review,11,count,storyboard-W17-day6,oldest: reference 2026-04-14 (11d); margin 3d to 14-day ceiling
+2026-04-25,coverage,8,count,storyboard-W17-day6,8/8 topics — saturated; retirement proposal active for April 30
+2026-04-25,wiki_summaries_fresh,6,count,storyboard-W17-day6,6/6 within 7d: PM 04-25 SE 04-25 RE 04-25 IC 04-25 Staff 04-24 TW 04-25

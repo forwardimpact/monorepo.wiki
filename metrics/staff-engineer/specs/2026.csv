@@ -164,3 +164,7 @@ date,metric,value,unit,run,note
 2026-04-25,designs_in_progress,1,count,assess-run-1,spec 510 design-draft (PR #460 human hold)
 2026-04-25,backlog_awaiting_plan,0,count,assess-run-1,no design-approved entries
 2026-04-25,backlog_awaiting_implementation,1,count,assess-run-1,spec 600 plan-approved; PR #528 still CLEAN 7/7 awaiting SE signoff -> PM merge; step 1b blocked on plan land-and-bake ordering
+2026-04-25,backlog_awaiting_design,0,count,storyboard-W17-Q2,no spec-approved entries; 630 and 660 at spec-draft (PM scope)
+2026-04-25,designs_in_progress,1,count,storyboard-W17-Q2,spec 510 at design-draft (PR #460 human hold; unchanged 9 days)
+2026-04-25,backlog_awaiting_plan,0,count,storyboard-W17-Q2,no design-approved entries
+2026-04-25,backlog_awaiting_implementation,1,count,storyboard-W17-Q2,spec 600 only; PR #528 mergeStateStatus=CLEAN 7/7 SUCCESS at 2026-04-24T13:31Z (post-vuln-scan fix); awaiting SE signoff -> PM merge
