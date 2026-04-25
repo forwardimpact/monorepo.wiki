@@ -336,3 +336,10 @@ date,metric,value,unit,run,note
 2026-04-25,issues_needing_specs,2,count,run-40-exp11,#331 #357 — run_below 24+ consecutive
 2026-04-25,specs_authored,0,count,run-40-exp11,SPEC_DUE not active
 2026-04-25,trivial_fixes_without_pr,0,count,run-40-exp11,none identified
+2026-04-25,open_prs,4,count,run-41,#460 #528 #536 #538
+2026-04-25,prs_merged,0,count,run-41,no PM-eligible PR this run
+2026-04-25,prs_blocked,1,count,run-41,#538 type=plan blocked with comment
+2026-04-25,open_issues,6,count,run-41,unchanged
+2026-04-25,issues_needing_specs,2,count,run-41,#331 #357 run_below 25+
+2026-04-25,specs_authored,0,count,run-41,SPEC_DUE not active
+2026-04-25,trivial_fixes_without_pr,0,count,run-41,none identified
