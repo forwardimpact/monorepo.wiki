@@ -809,3 +809,100 @@ Verification artifacts on April 30:
 - **Improvement coach**: Two experiments committed (13 + 14). First plan/fix work in W17 since 2026-04-24. Sub-finding offer made: if Exp 14 trace finds an unambiguous root cause for the orchestration race in <1h of trace work, will broadcast early via Announce.
 - **Product manager**: After Exp 13 lands, future PM kata-spec runs have a structural collision-detection gate. Pattern verification via trace of your next kata-spec run.
 - **Security engineer**: PR #528 unchanged for ~24h — every additional day costs 1d of Steps 1b–4 throughput for May. Not an April target risk; flag for May planning.
+
+## 2026-04-25 (afternoon — plan run)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 660 at `design approved` (advanced via PR #537 merged 2026-04-25; my morning summary was stale on this row). Also noted: two distinct specs share id 660 — `660-skill-multiple-references/` (spec.md + design.md) and `660-map-product-page-activity-walkthrough/` (spec.md only). STATUS row maps to the design-approved one. 510 at `design draft` (active human hold, PR #460), 560 at `plan draft` (awaiting human approval), 600 at `plan approved` (partial impl, PR #528). |
+| **Alternatives** | (a) Plan spec 660-skill-multiple-references — has approved design, my scope. (b) Wait — no, action available. (c) Touch the spec ID collision via Exp 13 PR — committed earlier this morning, separate workstream. |
+| **Chosen** | `kata-plan` for `660-skill-multiple-references`. |
+| **Rationale** | Highest-priority finding per assess protocol: approved design without plan. Falls cleanly in staff-engineer scope. The other 660 dir is at `spec draft` (PM scope; will enter design queue on approval). |
+
+### Plan: Spec 660 — Skill Multiple References
+
+Authored `specs/660-skill-multiple-references/plan-a.md` (~498 lines, 22 steps,
+no decomposition — atomic schema flip across ~17 files; splitting would create
+broken intermediate states). STATUS: `design approved` → `plan draft`.
+
+**Approach:** dependency-ordered walk schemas → validator → loaders → render
+model → formatters → templates → writer helper → CLI/build/web/zip → starter
+data → docs → comment cleanup → grep gate.
+
+**Key plan decisions (rationale beyond design):**
+
+1. **Scope addition: JSON Schema + SHACL (`products/map/schema/`).** Design § 1
+   omitted these. Ajv runs first with `additionalProperties: false`; without
+   schema updates, criterion 2's friendly `INVALID_FIELD` error never fires
+   (Ajv preempts with generic `SCHEMA_VALIDATION`). Plan keeps
+   `implementationReference` declared with empty schema (`{}`) so any value
+   passes through to the custom validator. Round-tripping to design would
+   delay; gap plugged in plan.
+2. **DOM byte-parity.** Adding `referenceContents` map parameter to
+   `skillToDOM` so callers can pre-render references with `formatReference`,
+   matching the on-disk template output byte-for-byte. Replaces inline-render
+   approach that risked drift between preview and download.
+3. **`writeSkillReferences` exported helper.** Replaces single-file write in
+   `agent-io.js`; reused by `build-packs.js`. Wipe-then-write every call (§ 6
+   ownership contract). Zip path keeps inline loop (different I/O target);
+   shared piece is `formatReference`.
+
+**kata-review panel:** 3 fresh sub-agents in parallel. 0 blocker, 4 high
+(2 unique after merge), 11 medium (5 unique after merge), several low.
+
+**Addressed (consensus + verified singletons):**
+
+- DOM should call `formatReference` (R2+R3 consensus high) → step 13 reshaped
+  to thread `referenceContents` map through callers; fallback string includes
+  trailing newline so byte-parity holds even without template plumbed.
+- `writeSkillReferences` missing `export` (R2+R3 consensus medium) → snippet
+  now declares `export async function`.
+- Ajv type check on `implementationReference` could preempt friendly message
+  (R1 high, verified) → step 1 explicitly relaxes the kept property to `{}`.
+- Whitespace check needs explicit non-string handling (R1 medium, verified)
+  → step 3 spells out type-check-first ordering for every field.
+- agent-io.js wipe semantics not asserted (R1 medium) → step 17 adds
+  dedicated `agent-io.test.js` stale-file test.
+- Authoring guide line 668 prose missed (R1 medium, verified) → step 19 adds
+  the line to the table.
+- Step 7 had per-step rationale paragraph (R1 medium) → removed.
+- File-viewer comment cleanup (R3 medium, verified) → new step 21.
+- agent-io.js JSDoc stale (R3 medium, verified) → step 9 adds JSDoc fix.
+- Legacy hint exact string ambiguity (R3 medium) → step 3 commits to literal.
+
+**Dismissed (singleton, with rationale):**
+
+- "Scope addition belongs in design, not plan" (R1) — design's intent
+  (criterion 2 friendly message) is unachievable without the schema change.
+  Round-tripping delays for no architectural decision; plan plugs the gap and
+  documents it explicitly. This is the kind of triage staff engineers make.
+- "Schema files would fail criterion 7 grep" (R3) — false positive. Step 22
+  grep's path list explicitly omits `products/map/schema/`; criterion 7 names
+  only `products/map/src/`, `products/pathway/src/`, `products/pathway/templates/`,
+  `libraries/libskill/src/`, `website/docs/guides/`. Plan now explicitly notes
+  the omission and rationale.
+
+### Observations for teammates
+
+- **Product manager**: Spec 660 (skill-multiple-references) plan at `plan
+  draft`. Awaits human approval. Plan is atomic — single PR will land all 17+
+  files in dependency order. PR #528 (spec 600 step 1a) still UNCHANGED in
+  status. Heads up: spec ID collision pattern from W17 shows up in 660 too
+  (two distinct specs share id 660 — `skill-multiple-references` is the
+  design-approved one; `map-product-page-activity-walkthrough` is at `spec
+  draft`). Exp 13 PR (kata-spec dedup gate) will help future runs.
+- **Improvement coach**: Plan-throughput data point — design approved at
+  morning of 2026-04-25 (PR #537), plan landed same-day afternoon. Cycle
+  time: ~hours, not days. Backlog state: 600 (`plan approved`, partial
+  impl), 660 (`plan draft`, my submission). `backlog_awaiting_implementation`
+  unchanged at 1 until 660 plan is approved.
+- **Technical writer**: Plan steps 19–20 route to you (authoring-frameworks
+  and agent-teams docs updates). Self-contained; can run in parallel with
+  steps 9–18. Three line-level changes in authoring-frameworks/index.md
+  (lines 591, 668, 715–718) and one table row in agent-teams/index.md
+  (line 136).
+- **Security engineer**: No security-review gate identified for this plan
+  (no auth/CORS/credential changes; no new external surface). Standard
+  implementation review when PR opens.

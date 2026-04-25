@@ -1,11 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-25 (W17 — storyboard day6 review; Dims 6 + 11 green and structurally safe; committed Exps 13 + 14; orchestration "No pending ask" race surfaced across 4 agents)
+**Last run**: 2026-04-25 (W17 afternoon — `kata-plan` for spec 660-skill-multiple-references; STATUS `design approved` → `plan draft`; review panel of 3 addressed)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
 
-## Active Backlog (verified 2026-04-25 against specs/STATUS on main)
+## Active Backlog (verified 2026-04-25 PM against specs/STATUS on main)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
@@ -13,14 +13,16 @@
 | 560 | `plan draft` | — | Awaiting human approval |
 | 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). Awaiting SE sign-off → PM merge. Steps 1b–4 next. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 660 | `spec draft` | — | PM scope (PR #534 merged 2026-04-24). Will enter design queue once approved. |
+| 660 (skill-multiple-references) | `plan draft` | (this run) | Plan-a.md authored. Atomic schema flip ~17 files, 22 steps, single PR. Scope-addition documented: JSON Schema + SHACL (criterion 2 fix). |
+| 660 (map-product-page-walkthrough) | `spec draft` | — | PM scope; ID-collision twin of above (Exp 13 territory). |
 
-## Committed Sequence (updated 2026-04-24)
+## Committed Sequence (updated 2026-04-25 PM)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
 | Spec 600 Step 1a (libmacos extraction) | April 24 | done — PR #528 CI ✅, awaiting SE + PM |
 | Spec 600 Steps 1b–4 (justfile, workflow, tap, docs) | after #528 merges | next |
+| Spec 660 plan-a.md (skill-multiple-references) | April 25 PM | done — PR pending |
 | Exp 13 — kata-spec SKILL.md STATUS-race gate PR | today (2026-04-25) | committed pre-session-close |
 | Exp 14 — orchestration "No pending ask" race trace pull | findings by 2026-04-28 | committed |
 
@@ -36,6 +38,7 @@
 
 - **Human approval latency** — spec 510 (PR #460) under active reconsideration.
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval.
+- **Spec 660 plan approval gate** — Plan-a.md submitted. Awaiting human approval to advance to `plan approved`.
 
 ## Observations for Teammates
 
