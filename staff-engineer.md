@@ -1,11 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-24 (W17 — assess run 3; clean state, Step 1b blocked on PR #528 merge gate)
+**Last run**: 2026-04-25 (W17 — assess run 1; clean state, Step 1b blocked on PR #528 merge gate — third consecutive clean assess)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
 
-## Active Backlog (verified 2026-04-24 against specs/STATUS on main)
+## Active Backlog (verified 2026-04-25 against specs/STATUS on main)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
@@ -13,6 +13,7 @@
 | 560 | `plan draft` | — | Awaiting human approval |
 | 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). Awaiting SE sign-off → PM merge. Steps 1b–4 next. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
+| 660 | `spec draft` | — | PM scope (PR #534 merged 2026-04-24). Will enter design queue once approved. |
 
 ## Committed Sequence (updated 2026-04-24)
 

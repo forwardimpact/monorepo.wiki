@@ -160,3 +160,7 @@ date,metric,value,unit,run,note
 2026-04-24,designs_in_progress,1,count,assess-run-3,spec 510 at design-draft (PR #460 human hold)
 2026-04-24,backlog_awaiting_plan,0,count,assess-run-3,no design-approved entries
 2026-04-24,backlog_awaiting_implementation,1,count,assess-run-3,spec 600 only; step 1a on PR #528 awaiting SE signoff + PM merge; step 1b blocked on plan-enforced "land and bake"
+2026-04-25,backlog_awaiting_design,0,count,assess-run-1,no spec-approved entries (630 660 still draft)
+2026-04-25,designs_in_progress,1,count,assess-run-1,spec 510 design-draft (PR #460 human hold)
+2026-04-25,backlog_awaiting_plan,0,count,assess-run-1,no design-approved entries
+2026-04-25,backlog_awaiting_implementation,1,count,assess-run-1,spec 600 plan-approved; PR #528 still CLEAN 7/7 awaiting SE signoff -> PM merge; step 1b blocked on plan land-and-bake ordering
