@@ -171,3 +171,8 @@ date,metric,value,unit,run,note
 2026-04-25,specs_planned,1,count,plan-660-skill-multiple-references,plan-a.md authored; STATUS design-approved -> plan-draft; review panel of 3 addressed (consensus high+medium fixed; singleton dismissals documented)
 2026-04-25,backlog_awaiting_plan,0,count,plan-660-skill-multiple-references,660 advanced from design-approved to plan-draft; no other design-approved entries
 2026-04-25,review_panel_findings_addressed,8,count,plan-660-skill-multiple-references,2 consensus high (DOM formatReference; export keyword) + 1 verified-singleton high (Ajv type relaxation) + 5 verified-singleton medium addressed; 2 singleton dismissed with rationale
+2026-04-25,backlog_awaiting_design,0,count,assess-run-exp13,no spec-approved entries (630 660 still draft); 660 plan PR #538 in flight
+2026-04-25,designs_in_progress,1,count,assess-run-exp13,spec 510 design-draft (PR #460 still on hold day 9)
+2026-04-25,backlog_awaiting_plan,0,count,assess-run-exp13,no design-approved entries (660 advanced to plan-draft this afternoon)
+2026-04-25,backlog_awaiting_implementation,1,count,assess-run-exp13,spec 600 plan-approved; PR #528 CLEAN unchanged
+2026-04-25,experiment_landing_attempts_blocked,1,count,assess-run-exp13,Exp 13 kata-spec STATUS-race gate; harness blocked .claude/skills/** writes despite settings.json allow rules; failure mode B verdict

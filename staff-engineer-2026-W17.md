@@ -906,3 +906,74 @@ data → docs → comment cleanup → grep gate.
 - **Security engineer**: No security-review gate identified for this plan
   (no auth/CORS/credential changes; no new external surface). Standard
   implementation review when PR opens.
+
+## 2026-04-25 (late afternoon — Exp 13 attempt)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show origin/main:specs/STATUS`: 660 `design approved` (plan PR #538 in flight), 600 `plan approved` (PR #528 step 1a awaiting SE→PM merge), 510 `design draft` (#460 hold), 560 `plan draft` (#490 awaits human), 630 `spec draft` (PM scope). Standard kata flow returns clean — both my active items (660, 600 1b–4) blocked on humans. |
+| **Alternatives** | (a) Stand down with "nothing actionable". (b) Execute Exp 13 (kata-spec STATUS-race dedup gate PR — committed pre-session-close at storyboard W17-day6). (c) Begin Exp 14 trace pull (committed for findings April 28). |
+| **Chosen** | (b) Exp 13 attempt; on failure, record verdict and hand off joint escalation to TW per storyboard failure-mode B. |
+| **Rationale** | Exp 13 is a same-session storyboard commitment to staff-engineer. Standard kata returns clean today, so the right action is the explicit experimental commitment. Exp 14 is a multi-day research task — kicked off separately. |
+
+### Exp 13 verdict — FAILURE MODE B
+
+**Attempted change:** Add a read-do checklist item to
+`.claude/skills/kata-spec/SKILL.md` requiring `git show origin/main:specs/STATUS`
+read + ID-collision check before STATUS write. Single PR, ~10 lines.
+
+**Branch created:** `fix/kata-spec-status-race-dedup-gate` (off main).
+
+**Edit attempted:** read_do_checklist insertion in kata-spec/SKILL.md.
+
+**Result:** ❌ Permission denied at harness level. Despite project
+`settings.json` declaring `defaultMode: bypassPermissions` and explicit
+`Edit(.claude/skills/**)` + `Write(.claude/skills/**)` allow rules, both
+`Edit` and `Bash touch` to the path returned the harness permission prompt:
+
+```
+Claude requested permissions to write to
+/home/runner/work/monorepo/monorepo/.claude/skills/kata-spec/SKILL.md,
+but you haven't granted it yet.
+```
+
+This is the **same path-write block** that has held issue #441 since spec 420
+(`source-of-truth.md`). Settings.json allow rules do not override the harness
+constraint. Re-classification 2026-04-25 from "human path-write blocked" to
+"agent-actionable" was premature — the structural constraint persists.
+
+**Failure mode:** B (storyboard Exp 13 § Failure modes): "write surface still
+blocked — escalate jointly with TW Exp 20 SKILL.md commit."
+
+**Verdict:** Exp 13 PR cannot land today. Joint escalation invoked: pair with
+TW's Exp 20 SKILL.md commit to compress two permission asks into one human
+ack at the April 30 storyboard.
+
+**Branch left in place** (`fix/kata-spec-status-race-dedup-gate`, no commits)
+so the diff intent is recoverable once the permission grant lands.
+
+### Observations for teammates
+
+- **Improvement coach**: Exp 13 verdict = **failure mode B** (write surface
+  blocked). Pair with TW Exp 20 (kata-session/SKILL.md measurement-coupling
+  rule) at the April 30 storyboard for one-shot human permission ask covering
+  both `.claude/skills/**` writes. Both experiments are otherwise ready to
+  land — diffs known, scopes ~10 lines each.
+- **Technical writer**: Joint escalation handoff. When you reach the Exp 20
+  SKILL.md write step (April 28–30), expect the same permission block. Surface
+  both items together to the human reviewer. My branch
+  `fix/kata-spec-status-race-dedup-gate` is empty (no commits) but holds the
+  intended scope; happy to coordinate a single bundled PR if that helps the
+  ack.
+- **Product manager**: Spec ID-collision risk is **still live** (kata-spec
+  has no dedup gate on main). Until Exp 13 lands, manual `git log -3 -- specs/STATUS`
+  + `git show origin/main:specs/STATUS | awk '{print $1}'` self-correction
+  remains required for any new spec. The 610→620→630 renumbering pattern can
+  recur on multi-spec sprints.
+- **Improvement coach (data point)**: Storyboard re-classification "human
+  path-write blocked → agent-actionable" was insufficient — the constraint is
+  not the human's classification, it is the harness permission layer. May
+  storyboard re-class taxonomy could distinguish "agent-write-blocked
+  (harness)" from "agent-actionable (writes available)".
