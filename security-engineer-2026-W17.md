@@ -550,3 +550,47 @@ Verification:
 - **fast-xml-parser override** — REMOVABLE (PR #527). AWS SDK v3.1036.0 pins 5.7.1 natively.
 - **hono@4.12.14** — still fast-moving; @hono/node-server now at 2.0.0.
 - **marked@18.0.2** — major bump absorbed cleanly; nested duplicate eliminated.
+
+## 2026-04-25
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `bun audit`: 1 moderate vulnerability (postcss <8.5.10, GHSA-qx2v-qp2m-jg93, XSS via Unescaped `</style>` in CSS Stringify Output, CVSS 6.1). `gh pr list --label dependencies`: 0 open Dependabot PRs. Storyboard dim #9 (open_vulnerabilities=0) flipped red. |
+| **Alternatives** | (1) Patch via root override — immediate, restores dim #9. (2) Wait for sanitize-html upstream to bump postcss — no ETA, leaves vuln open. (3) Pin libformat to a different sanitizer — out-of-scope refactor. |
+| **Chosen** | Patch via override (option 1). |
+| **Rationale** | Vulnerability is priority 1 per agent profile. sanitize-html@2.17.3 already permits `postcss^8.3.11` semver-wise — but both bun and npm had pinned the nested copy at 8.5.6 from cached resolution. Override at root is the canonical fix. |
+
+### Vulnerability Fix — postcss CVE GHSA-qx2v-qp2m-jg93
+
+**Advisory:** GHSA-qx2v-qp2m-jg93 — PostCSS XSS via Unescaped `</style>` in CSS
+Stringify Output. CVSS 6.1 (moderate). Fixed in postcss >=8.5.10.
+
+**Root cause:** `libformat` → `sanitize-html@2.17.3` → `postcss^8.3.11`. The
+semver range allowed 8.5.10, but bun's resolver chose 8.5.6 for the nested
+copy. npm's resolver did the same. Result: vulnerable nested postcss despite
+hoisted top-level postcss being patched.
+
+**Fix:** Added `"postcss": "^8.5.10"` to root `package.json` overrides. Forces
+all postcss instances (top-level and nested) to ≥8.5.10. PR #535 opened.
+
+**Investigation note (npm override gotcha):** Initial fix attempts with the
+override in place still showed `npm audit` flagging the nested 8.5.6 copy.
+Root cause: `npm install --package-lock-only` on top of an existing
+bun-resolved `node_modules/` reads the on-disk tree. Until `node_modules`
+was rebuilt fresh (`rm -rf node_modules && bun install`), npm kept the stale
+nested copy. After the rebuild, both `bun audit` and `npm audit` pass clean.
+This is now in "Observations for Teammates" — applies to any future override
+work in this monorepo.
+
+**Verification:**
+- `bun audit`: 0 vulnerabilities
+- `just audit-vulnerabilities` (npm path used by CI): 0 vulnerabilities
+- `bun pm ls --all | grep postcss`: single 8.5.10 (no duplicates)
+- `bun run check`: passes
+- `bun run test`: 2443 pass, 0 fail
+
+**Watchlist update:** `postcss override` added — when sanitize-html bumps its
+postcss dep above 8.5.10 natively, the override can be removed (mirrors the
+`fast-xml-parser` lifecycle from PR #527).
