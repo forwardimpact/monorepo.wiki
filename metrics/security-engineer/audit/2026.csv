@@ -85,3 +85,11 @@ date,metric,value,unit,run,note
 2026-04-24,open_prs_dependabot,0,count,storyboard-W17-day5-a2,0 open Dependabot PRs; PR #528 (spec 600) and PR #460 (design 510 human hold) open — neither security-relevant
 2026-04-24,audit_topics_covered_ever,7,count,storyboard-W17-day5-a2,7/8: app-security-products audit pending post-storyboard (stretch 8/8)
 2026-04-24,days_since_topic_audit,1,days,storyboard-W17-day5-a2,app-security-libraries audited 2026-04-23; days_since=1; within run_below signal (12 points below x̄=3.60)
+2026-04-25,open_vulnerabilities,1,count,storyboard-W17-day6,bun audit on main: 1 moderate (postcss <8.5.10 GHSA-qx2v-qp2m-jg93); PR #535 CLEAN/7-of-7 awaiting PM merge — dim #9 red until merge
+2026-04-25,open_vulnerabilities_after_patch,0,count,storyboard-W17-day6,Post PR #535 verification: bun audit + npm audit both clean; bun pm ls postcss → single 8.5.10
+2026-04-25,open_prs_dependabot,0,count,storyboard-W17-day6,No open Dependabot PRs (none arrived overnight)
+2026-04-25,audit_topics_covered_ever,7,count,storyboard-W17-day6,7/8 — vulnerability triage took priority today; app-security-products stretch deferred to April 28–29
+2026-04-25,audit_topics_covered_month,6,count,storyboard-W17-day6,April: npm-deps + cred-leak + static-analysis + cicd-pipeline + app-services + app-libraries
+2026-04-25,days_since_topic_audit,2,days,storyboard-W17-day6,app-security-libraries audited 2026-04-23; days=2; well within run_below band (x̄=3.44 UNPL=7.52)
+2026-04-25,vulnerabilities_patched,1,count,storyboard-W17-day6,postcss CVE — override-route fix; same-day-patch SLA holding (advisory→PR same business day)
+2026-04-25,prs_authored,1,count,storyboard-W17-day6,PR #535 (postcss override)

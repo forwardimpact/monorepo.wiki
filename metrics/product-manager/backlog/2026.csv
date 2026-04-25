@@ -322,3 +322,10 @@ date,metric,value,unit,run,note
 2026-04-25,issues_needing_specs,2,count,run-39,#331 #357
 2026-04-25,specs_authored,0,count,run-39,none
 2026-04-25,trivial_fixes_without_pr,0,count,run-39,none
+2026-04-25,open_issues,6,count,storyboard-W17-day6,#331 #357 #429 #432 #438 #479 — run_below 12 sustained
+2026-04-25,open_prs,2,count,storyboard-W17-day6,#460 human hold + #528 feat awaiting SE
+2026-04-25,prs_merged,0,count,storyboard-W17-day6,storyboard session — assessment only
+2026-04-25,prs_blocked,0,count,storyboard-W17-day6,#460 + #528 correctly deferred outside PM gate
+2026-04-25,issues_needing_specs,2,count,storyboard-W17-day6,#331 #357 — run_below 23+ consecutive
+2026-04-25,specs_authored,0,count,storyboard-W17-day6,SPEC_DUE not active this session
+2026-04-25,trivial_fixes_without_pr,0,count,storyboard-W17-day6,none identified
