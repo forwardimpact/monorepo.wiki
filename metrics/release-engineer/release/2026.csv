@@ -186,3 +186,8 @@ date,metric,value,unit,run,note
 2026-04-25,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24924205824,only spec docs changed since c319daef bump
 2026-04-25,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24924205824,all 4 workflows green on a968fcbc
 2026-04-25,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24924205824,0 unreleased packages
+2026-04-25,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24925695636,storyboard W17 review — 4 open PRs (#460 #528 #535 #536) all CLEAN 7/7
+2026-04-25,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24925695636,storyboard W17 review — main CI green on a968fcbc, no format fixes needed
+2026-04-25,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24925695636,storyboard W17 review — only spec docs changed since c319daef bump
+2026-04-25,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24925695636,storyboard W17 review — all 4 workflows green on a968fcbc
+2026-04-25,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24925695636,storyboard W17 review — 0 unreleased packages
