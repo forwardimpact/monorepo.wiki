@@ -180,3 +180,8 @@ date,metric,value,unit,run,note
 2026-04-26,backlog_awaiting_plan,0,count,kata-implement-660,no design-approved entries
 2026-04-26,backlog_awaiting_implementation,1,count,kata-implement-660,only spec 600 step 1a remaining; PR #528 still awaiting merge
 2026-04-26,specs_implemented,1,count,kata-implement-660,spec 660 implemented via PR #540
+2026-04-26,backlog_awaiting_design,0,count,storyboard-W17-day7,no spec-approved entries on main; 630 still spec-draft (PM scope; not in design queue)
+2026-04-26,designs_in_progress,1,count,storyboard-W17-day7,spec 510 design-draft (PR #460 human hold day 10 — unchanged since April 17)
+2026-04-26,backlog_awaiting_plan,0,count,storyboard-W17-day7,no design-approved entries; 560 still plan-draft (SE-cleared; awaiting human plan approval)
+2026-04-26,backlog_awaiting_implementation,2,count,storyboard-W17-day7,spec 600 (PR #528 step 1a CLEAN awaiting SE signoff -> PM merge; 1b-4 follow-on) + spec 660 (PR #540 CLEAN 7/7 awaiting human merge — feat type)
+2026-04-26,exp14_trace_pull_committed,1,count,storyboard-W17-day7,executable today after Q5; findings target April 27 preliminary / April 28 final
