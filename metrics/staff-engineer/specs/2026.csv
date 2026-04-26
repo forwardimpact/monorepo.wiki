@@ -185,3 +185,6 @@ date,metric,value,unit,run,note
 2026-04-26,backlog_awaiting_plan,0,count,storyboard-W17-day7,no design-approved entries; 560 still plan-draft (SE-cleared; awaiting human plan approval)
 2026-04-26,backlog_awaiting_implementation,2,count,storyboard-W17-day7,spec 600 (PR #528 step 1a CLEAN awaiting SE signoff -> PM merge; 1b-4 follow-on) + spec 660 (PR #540 CLEAN 7/7 awaiting human merge — feat type)
 2026-04-26,exp14_trace_pull_committed,1,count,storyboard-W17-day7,executable today after Q5; findings target April 27 preliminary / April 28 final
+2026-04-26,exp14_trace_artifacts_pulled,3,count,storyboard-W17-day7-exp14-execution,W17-day5-am (24880491053) + W17-day5-pm (24891456898) + W17-day6 (24925695636); today's run 24951520222 in-progress
+2026-04-26,exp14_rejection_turns_raw,31,count,storyboard-W17-day7-exp14-execution,W17-day5-am=2 + W17-day5-pm=12 + W17-day6=17; per-agent NDJSON counts (combined-trace dedup applied conceptually — actual tabulation tonight)
+2026-04-26,exp14_staff_rejection_concentration_pct,61,percent,storyboard-W17-day7-exp14-execution,Staff 19/31 = 61pct of total rejections; asymmetric distribution finding pre-attribution
