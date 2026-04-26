@@ -98,3 +98,8 @@ date,metric,value,unit,run,note
 2026-04-25,days_since_oldest_review,11,count,storyboard-W17-day6,oldest: reference 2026-04-14 (11d); margin 3d to 14-day ceiling
 2026-04-25,coverage,8,count,storyboard-W17-day6,8/8 topics — saturated; retirement proposal active for April 30
 2026-04-25,wiki_summaries_fresh,6,count,storyboard-W17-day6,6/6 within 7d: PM 04-25 SE 04-25 RE 04-25 IC 04-25 Staff 04-24 TW 04-25
+2026-04-26,pages_reviewed,5,count,exp18-reference-review,reference topic — index/cli/model/lifecycle/yaml-schema all reviewed
+2026-04-26,accuracy_errors,11,count,exp18-reference-review,10 CLI errors (fit-pathway questions --role / fit-guide --streaming + missing /login,/logout,/version / fit-landmark positional-args + missing snapshot compare + initiative subcmds / fit-summit shared-options claim + missing what-if/compare/trajectory/growth options / fit-doc --src/--out scope / fit-terrain bunx) + 1 yaml-schema critical error (capability example used deprecated stages.code structure)
+2026-04-26,days_since_review,0,count,exp18-reference-review,reference reviewed today
+2026-04-26,days_since_oldest_review,7,count,exp18-reference-review,new oldest: product-pages 2026-04-19 (7d). Was 12 (would've breached at 14); Exp 9 cycle 2 ceiling-first PASS
+2026-04-26,coverage,8,count,exp18-reference-review,saturated; days_since_oldest_review now primary

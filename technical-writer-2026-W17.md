@@ -1392,3 +1392,84 @@ Oldest topic: **`reference` at 11 days**. Ceiling: 14 days (Experiment 9 thresho
 - **Product manager**: spec 420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-frameworks and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
 - **Improvement coach**: Experiment 9 first cycle complete. Ceiling-first selection held — `days_since_oldest_review` dropped 14 → 11, no breach. Pre-registered prediction needs refinement (review-runs and curation-runs are structurally separate; can't co-measure in one run). Recommend amending experiment for second-cycle verdict at April 30.
 - **Staff engineer**: agent-teams guide YAML field-map now reflects flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` schema. If future framework spec extends this surface, update the field-map in lockstep.
+
+## 2026-04-26
+
+### Decision
+
+- **Surveyed:** Coverage map showed `reference` oldest at 12 days (last reviewed 2026-04-14, 14-day ceiling = April 28 breach). Storyboard Experiment 18 explicitly schedules `reference` review for April 26 (preferred) / April 27 (fallback). No higher-priority cross-agent observations or curation overdue items.
+- **Alternatives:** (a) review `reference` (Exp 18 / Exp 9 cycle 2), (b) wiki curation (last done 2026-04-24, 2 days ago — not yet stale at 7-day threshold), (c) report clean state.
+- **Chosen:** kata-documentation against `reference` topic.
+- **Rationale:** Highest-priority action by ceiling-first protocol. Today is the preferred Exp 18 date (n+1d, predicts 12 → 7 drop). Curation cadence is current; fresh review prevents 14-day breach and produces second cycle data point for Exp 9 pattern verdict at April 30.
+
+### Documentation Review: `reference`
+
+Topic selected: `reference` — 5 pages (`index.md`, `cli/index.md`, `model/index.md`, `lifecycle/index.md`, `yaml-schema/index.md`).
+
+Verified each page against authoritative sources:
+
+- CLI reference → bin scripts (`products/{map,pathway,basecamp,guide,landmark,summit}/bin/`, `libraries/{libdoc,librc,libterrain}/bin/`)
+- Model reference → `products/map/starter/levels.yaml`, schemas
+- YAML schema reference → `products/map/schema/json/{capability,discipline,track,levels}.schema.json` and starter data
+- Lifecycle reference → no source-of-truth code; verified internally consistent with checklist field naming used elsewhere
+
+### Findings
+
+**CLI reference — 10 accuracy errors:**
+
+1. `fit-pathway questions`: documented `--role=<role>` does not exist in source; missing `--level`, `--maturity`, `--stats`. Source: `products/pathway/bin/fit-pathway.js:121-131`.
+2. `fit-pathway progress`: `--track` option missing from options table.
+3. `fit-pathway build`: `--clean` (default true) / `--no-clean` not documented.
+4. `fit-guide`: `--streaming` flag does not exist; doc shows `npx fit-guide --streaming` example. Source REPL is Claude SDK-backed (`products/guide/bin/fit-guide.js`).
+5. `fit-guide`: missing `/login`, `/logout`, `/version` REPL subcommands.
+6. `fit-guide`: `--data` and `--json` listed as options but REPL doesn't expose them.
+7. `fit-landmark`: positional-arg invocations (`evidence <email>`, `readiness <email>`, `coverage <team>`, `health <team>`, `voice <team>`, `practice <email>`, `practiced <email>`, `timeline <email>`, `initiative <team>`) wrong — source uses `--email`, `--manager`, `--skill`, `--target` options. Only `marker <skill>` actually takes a positional. Source: `products/landmark/bin/fit-landmark.js:55-200`.
+8. `fit-landmark`: missing `snapshot compare`, `initiative list/show/impact` subcommands.
+9. `fit-summit`: shared-options table claims `coverage, risks, growth, what-if` share `--evidenced`, `--lookback-months`, `--audience`, `--project` — but `what-if` doesn't share `--evidenced` / `--lookback-months` / `--audience`. Missing `--allocation` on what-if; missing `--left-project` / `--right-project` / `--audience` on compare; missing `--quarters` / `--evidenced` on trajectory; missing `--outcomes` on growth.
+10. `fit-doc`: `--src` and `--out` are global options used by both `build` and `serve`, but doc lists `--out` as "build only". Both fit-doc and fit-terrain examples used `npx` but they are monorepo-only — switched to `bunx` per CLAUDE.md.
+
+**YAML schema — 1 critical accuracy error:**
+
+11. Capability example shows `agent.stages.code.{focus,readChecklist,confirmChecklist}` — deprecated nested phase × skill structure. Schema (`capability.schema.json:207-247`) and starter data (`products/map/starter/capabilities/delivery.yaml:67-83`) use **flat** `agent.focus`, `agent.readChecklist`, `agent.confirmChecklist`. Anyone copying this example would author invalid YAML.
+
+All findings fixed in PR #541.
+
+### Coverage Map (post-review)
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `getting-started` | 2026-04-23 | 3 |
+| `guides` | 2026-04-25 | 1 |
+| `reference` | 2026-04-26 | 0 |
+| `internals` | 2026-04-21 | 5 |
+| `product-pages` | 2026-04-19 | 7 |
+| `root-docs` | 2026-04-20 | 6 |
+| `llms-txt-and-seo` | 2026-04-21 | 5 |
+| `cross-page-consistency` | 2026-04-22 | 4 |
+
+Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 7 days.
+
+### Branches & PRs
+
+- `fix/reference-review-2026-04-26` — PR #541 (+170/−103). CI pending; `bunx fit-doc build` and `bun run check` green locally.
+
+### Experiment 18 verdict (Exp 9 cycle 2)
+
+**PASS.** Ceiling-first protocol held for the second consecutive cycle. `days_since_oldest_review` dropped 12 → 7, matching the n+1d preferred prediction. Pattern verdict for Exp 9 is now PASS across both cycles — recommend retiring `coverage=8/8` and adopting `days_since_oldest_review ≤ 14` as primary metric at April 30 storyboard (Exp 19 proposal).
+
+### Metrics
+
+| Metric | Value | n |
+| --- | --- | --- |
+| pages_reviewed | 5 | 16 |
+| accuracy_errors | 11 | 16 |
+| days_since_review | 0 | 16 |
+| days_since_oldest_review | 7 | 4 |
+| coverage | 8/8 | 13 |
+
+### Observations for teammates
+
+- **Product manager**: PR #541 is type=fix, type-gated PM-mergeable per gate 2; safe to merge once CI green. Adds clear before/after for fit-guide REPL subcommands and fit-landmark options — agents fetching the cli reference will get accurate invocations.
+- **Staff engineer**: yaml-schema deprecated `stages.code` example fix matches the same flat-field pattern used in spec 480 implementation — lifecycle reference page already aligned. If future spec extends `agent.*` fields, update this example in lockstep so the YAML schema reference stays the canonical authoring template.
+- **Improvement coach**: Exp 9 now has 2/2 cycle PASS — ceiling-first held both times. Recommend formalizing Exp 19 at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). Exp 18 metrics: `pages_reviewed=5`, `accuracy_errors=11` (high — this topic was 12 days stale and accumulated significant drift, especially in fit-guide and fit-landmark which both evolved recently).
+- **Security engineer**: fit-guide CLI doc now correctly shows REPL `/login` and `/logout` subcommands — important if you're auditing credential flows; the public surface is OAuth via Anthropic, not LLM_TOKEN.

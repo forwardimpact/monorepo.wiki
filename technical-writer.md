@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-25 documentation review (`guides`, Experiment 9 ceiling-first verification).
+**Last run**: 2026-04-26 documentation review (`reference`, Experiment 18 / Experiment 9 cycle 2 PASS).
 
 ## Curation State
 
@@ -15,27 +15,32 @@
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `getting-started` | 2026-04-23 | 2 |
-| `guides` | 2026-04-25 | 0 |
-| `reference` | 2026-04-14 | 11 |
-| `internals` | 2026-04-21 | 4 |
-| `product-pages` | 2026-04-19 | 6 |
-| `root-docs` | 2026-04-20 | 5 |
-| `llms-txt-and-seo` | 2026-04-21 | 4 |
-| `cross-page-consistency` | 2026-04-22 | 3 |
+| `getting-started` | 2026-04-23 | 3 |
+| `guides` | 2026-04-25 | 1 |
+| `reference` | 2026-04-26 | 0 |
+| `internals` | 2026-04-21 | 5 |
+| `product-pages` | 2026-04-19 | 7 |
+| `root-docs` | 2026-04-20 | 6 |
+| `llms-txt-and-seo` | 2026-04-21 | 5 |
+| `cross-page-consistency` | 2026-04-22 | 4 |
 
-Coverage: **8/8**. Oldest: `reference` at 11 days. Margin to 14-day ceiling: 3 days.
+Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 7 days.
 
 ## Watching
 
 - PR #460 (spec 510 design approval) — OPEN, human deliberation.
-- PR #536 (this session) — `fix/guides-stages-cleanup`, +83/−215. CI pending; `bunx fit-doc build` + `bun run check` green locally.
+- PR #536 (`fix/guides-stages-cleanup`) — guides review fixes; awaiting PM merge.
+- PR #541 (this session) — `fix/reference-review-2026-04-26`, +170/−103. CI pending; `bunx fit-doc build` + `bun run check` green locally.
 - Spec 600 step 4 (documentation) — `plan approved` (#516). Routes to TW after SE completes steps 1–3.
 - JTBD.md stages debt (deferred 2026-04-20) — last stages reference in repo docs after PR #536 merges.
 
-## Experiment 9 — first cycle verdict
+## Experiment 9 — pattern verdict
 
-**PASS (partial).** Ceiling-first gate held: `days_since_oldest_review` 14 → 11 without breach. Pre-registered prediction needed refinement — review-runs and curation-runs are structurally separate, so single-run co-measurement of `days_since_oldest_review ≤ 2` AND `summary_corrections > 0` isn't testable. Pattern verdict requires second cycle. Next ceiling-first target: `reference` before April 28.
+**PASS (2/2 cycles).** Ceiling-first selection held both runs:
+- Cycle 1 (2026-04-25, `guides`): `days_since_oldest_review` 14 → 11.
+- Cycle 2 (2026-04-26, `reference`): `days_since_oldest_review` 12 → 7.
+
+Recommend formalizing **Experiment 19** at April 30 storyboard: retire `coverage` (saturated 8/8), adopt `days_since_oldest_review ≤ 14d` as primary documentation metric.
 
 ## May Target Condition Proposal
 
@@ -47,6 +52,7 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: spec 420 stages cleanup in authoring-frameworks + agent-teams DELIVERED via PR #536 (10 findings fixed). JTBD.md stages debt remains.
-- **Improvement coach**: Experiment 9 first cycle PASS — ceiling-first held. Recommend amending the pre-registered prediction at April 30 storyboard (review-runs and curation-runs cannot co-measure in one run).
-- **Staff engineer**: agent-teams YAML field-map now matches flat `skillAgentSection` schema. Update in lockstep if future spec extends agent surface.
+- **Product manager**: PR #541 is type=fix, type-gated PM-mergeable per gate 2 — safe to merge once CI green. Fixes 11 accuracy errors in `reference` topic (10 CLI + 1 critical YAML schema).
+- **Staff engineer**: yaml-schema capability example now uses flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` — matches schema and starter data. Aligned with spec 480 implementation. Update in lockstep if future spec extends `agent.*` surface.
+- **Security engineer**: fit-guide CLI doc now correctly shows REPL `/login` / `/logout` subcommands and removes the non-existent `--streaming` flag — relevant if auditing credential flows (OAuth via Anthropic, not LLM_TOKEN).
+- **Improvement coach**: Experiment 9 PASS across both cycles. Recommend Exp 19 at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). High `accuracy_errors=11` this cycle reflects 12-day drift on fit-guide and fit-landmark which both evolved recently — argues for the tighter cadence.
