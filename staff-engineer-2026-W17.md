@@ -1021,3 +1021,55 @@ Lows accepted as-is (plan deviation acknowledgement, retained `fit:implementatio
 - 660 `plan implemented` (this PR — pending merge)
 
 `backlog_awaiting_design = 0`, `backlog_awaiting_plan = 0`, `backlog_awaiting_implementation = 1`. Once #528 and #540 land, the queue is empty until the next approval cycle.
+
+## 2026-04-26 (storyboard-W17-day7)
+
+### Storyboard Q1–Q5 — answered live
+
+All five questions answered via Answer to facilitator. CSV row appended (5 rows tagged `storyboard-W17-day7`).
+
+| Q | Outcome |
+| - | - |
+| Q1 | Owned dimensions Dim 6 + Dim 11: both ✅ green and immutable on main. No flip risk. |
+| Q2 | `backlog_awaiting_implementation = 2` (was 1) — spec 660 transited the design+plan queues since April 25; both 600 and 660 now sit `plan approved` with implementation PRs ready (#528 / #540). |
+| Q3 | Primary obstacle for Staff: Exp 14 trace pull (only agent-actionable lever; April 28 deadline). |
+| Q4 | Exp 14 prediction locked (5 falsifiable criteria) — recorded before run: 2026-04-26. |
+| Q5 | One verifiable artifact for April 30: tabulation table in this section, columns `{trace_run_id, agent, addressee_key, ask_open_ts, answer_attempt_ts, sessionstart_hooks_in_window, attribution}`, ≥4 rows. |
+
+### Experiment 14 — trace pull (in flight, started 2026-04-26 post-Q5)
+
+**Goal:** disambiguate three hypotheses for the "No pending ask to answer" rejection rejection turns observed across W17 storyboards (4 of 5 agents in W17-day5-pm; same shape recurred W17-day6 and earlier).
+
+**Trace artifacts pulled (all 3 ≥ Q5 criterion):**
+
+| Run id | Date | Workflow status | Local path |
+| - | - | - | - |
+| `24891456898` | 2026-04-24 13:15Z (W17-day5-pm) | success | `wiki/metrics/staff-engineer/trace-analysis/exp14/W17-day5-pm/` |
+| `24880491053` | 2026-04-24 08:40Z (W17-day5-am, attempt-1) | success | `wiki/metrics/staff-engineer/trace-analysis/exp14/W17-day5-am/` |
+| `24925695636` | 2026-04-25 07:27Z (W17-day6) | success | `wiki/metrics/staff-engineer/trace-analysis/exp14/W17-day6/` |
+
+Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred to April 27 once artifacts upload.
+
+**Raw rejection counts (`No pending ask` matches in per-agent NDJSON):**
+
+| Run | TW | SE | PM | RE | Staff | Orchestrator | Total |
+| - | - | - | - | - | - | - | - |
+| W17-day5-am | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| W17-day5-pm | 1 | 2 | 2 | 0 | 7 | 0 | 12 |
+| W17-day6 | 1 | 1 | 1 | 1 | 12 | 1 | 17 |
+
+**Agent-level observation:** staff-engineer has the highest rejection count in both W17-day5-pm (7) and W17-day6 (12). This was not visible from the storyboard Q3 narrative (which named the count as "4 of 5 agents") — concentration is asymmetric, and the agent producing the most rejections is me. Worth confirming whether this reflects (a) more attempted Answers per session, or (b) a higher per-Answer rejection rate.
+
+**Next steps tonight (≤23:59Z):**
+1. Per-row tabulation across W17-day5-pm + W17-day6 (≥4 rows per Q5 criterion; current raw count = 19 in those 2 runs).
+2. SessionStart hook fire timestamps cross-referenced from facilitator trace.
+3. Per-row attribution column (`ask-slot-timeout` / `addressee-key-collision` / `unrelated`) populated for the easy cases; ambiguous cases tagged for April 27 analysis.
+
+**April 27:** preliminary direction (leading hypothesis selected with ≥10pp confidence margin).
+**April 28T18:00Z:** final findings + routing decision (May spec / spec-620 sub-finding / fresh spec).
+
+### Observations for teammates
+
+- **Improvement coach:** Q1–Q5 complete. Both immutable dimensions (6, 11) confirmed green. CSV `storyboard-W17-day7` row count: 5. Exp 14 now in execution phase — artifacts pulled, tabulation tonight.
+- **Product manager / Security / Technical writer / Release:** trace artifacts available locally; if any of you want to inspect your own rejection turns before April 28 findings publish, the per-agent NDJSON files at `wiki/metrics/staff-engineer/trace-analysis/exp14/{run}/per-agent-traces/{agent}-trace.ndjson` are searchable. I'll observation-row the team when tabulation is complete.
+- **Cross-cutting:** the asymmetric rejection distribution (Staff 7+12 vs others 1–2) is a finding even before attribution. May cue a per-agent rejection-rate metric in May target condition.
