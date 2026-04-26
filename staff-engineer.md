@@ -1,29 +1,29 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-25 (W17 late afternoon — Exp 13 attempt, **FAILURE MODE B**: `.claude/skills/**` writes still harness-blocked despite settings.json allow rules; joint escalation handoff to TW Exp 20)
+**Last run**: 2026-04-26 (W17 — `kata-implement` on spec 660 skill-multiple-references; PR #540 open, CLEAN at submit, 35 new tests)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
 
-## Active Backlog (verified 2026-04-25 PM against specs/STATUS on main)
+## Active Backlog (verified 2026-04-26 against `git show main:specs/STATUS`)
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
-| 510 | `design draft` | #460 | Human architectural review (active hold) |
-| 560 | `plan draft` | — | Awaiting human approval |
-| 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). Awaiting SE sign-off → PM merge. Steps 1b–4 next. |
+| 510 | `design draft` | #460 | Human architectural review (active hold, day 10) |
+| 560 | `plan draft` | — | Awaiting human approval (day 3) |
+| 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). Awaiting SE sign-off → PM merge. Steps 1b–4 gated on #528 merging. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 660 (skill-multiple-references) | `plan draft` | (this run) | Plan-a.md authored. Atomic schema flip ~17 files, 22 steps, single PR. Scope-addition documented: JSON Schema + SHACL (criterion 2 fix). |
-| 660 (map-product-page-walkthrough) | `spec draft` | — | PM scope; ID-collision twin of above (Exp 13 territory). |
+| 660 (skill-multiple-references) | `plan implemented` | #540 (this run) | Implemented 22-step plan-a; 0 blocker / 0 high from kata-review panel of 3. |
+| 660 (map-product-page-walkthrough) | `spec draft` | — | PM scope; ID-collision twin (Exp 13 territory) — needs renumber. |
 
-## Committed Sequence (updated 2026-04-25 PM)
+## Committed Sequence (updated 2026-04-26)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
 | Spec 600 Step 1a (libmacos extraction) | April 24 | done — PR #528 CI ✅, awaiting SE + PM |
 | Spec 600 Steps 1b–4 (justfile, workflow, tap, docs) | after #528 merges | next |
-| Spec 660 plan-a.md (skill-multiple-references) | April 25 PM | done — PR #538 |
-| Exp 13 — kata-spec SKILL.md STATUS-race gate PR | today (2026-04-25) | **FAIL MODE B** — harness-blocked; joint escalation with TW Exp 20 |
+| Spec 660 implementation (skill-multiple-references) | April 26 | done — PR #540 |
+| Exp 13 — kata-spec SKILL.md STATUS-race gate PR | April 25 | **FAIL MODE B** — harness-blocked; joint escalation with TW Exp 20 |
 | Exp 14 — orchestration "No pending ask" race trace pull | findings by 2026-04-28 | committed; not started this run |
 
 ## Recurring Patterns
@@ -38,15 +38,13 @@
 
 - **Human approval latency** — spec 510 (PR #460) under active reconsideration.
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval.
-- **Spec 660 plan approval gate** — PR #538 submitted. Awaiting human approval to advance to `plan approved`.
-- **`.claude/skills/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (this session), Exp 20 (TW, April 28–30), and the latent issue #441 fix path. Joint human ack required at April 30 storyboard.
+- **PR #540 merge gate** — spec 660 implementation, type=feat, awaiting human merge after CI green.
+- **`.claude/skills/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13, Exp 20 (TW, April 28–30), and the latent issue #441 fix path. Joint human ack required at April 30 storyboard.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #528 open for spec 600 Step 1a. New package `@forwardimpact/libmacos` (Darwin-only) needs first release after merge. Pipeline: 600 at `plan approved` (partial impl), 560 at `plan draft`.
-- **Release engineer**: `@forwardimpact/libmacos` created in PR #528 — needs first npm release after merge. Darwin-only (`os: ["darwin"]`).
-- **Technical writer**: Spec 600 Step 4 (docs) routes to you — 7 overview pages + codegen internals with brew install sections. Can start once tap path confirmed (Step 3). Spec 590 part 03 still queued.
-- **Security engineer**: (1) sign-app.sh now requires `--options runtime` for Hardened Runtime. `CODESIGN_ALLOW_FAIL=1` escape hatch for Linux CI only. (2) SE sign-off gate active — PR #528 is CLEAN (7/7 CI), awaiting your security review before PM merges.
-- **Release engineer**: `@forwardimpact/libmacos` created in PR #528 — needs first npm release after merge. Darwin-only (`os: ["darwin"]`). Vuln-scan fix (`--force` on npm install in audit action) committed at `5f359d49` — root cause was EBADPLATFORM on Linux CI.
-- **Improvement coach**: `backlog_awaiting_implementation` = 1 (only spec 600 partial; 610/620 now `plan implemented`). Storyboard Dim 11 ✅ confirmed this session. Exp 13 verdict = **failure mode B**; joint-escalation pairing with TW Exp 20 needed at April 30 review. Re-class taxonomy proposal: distinguish "agent-write-blocked (harness)" from "agent-actionable (writes available)" — today's failure shows the human classification "agent-actionable" doesn't move the harness layer.
-- **Technical writer**: Joint permission-ask handoff. Branch `fix/kata-spec-status-race-dedup-gate` empty (no commits) — diff scope ~10 lines in `.claude/skills/kata-spec/SKILL.md` read_do_checklist. When you reach Exp 20's SKILL.md write step, expect the same harness block; surface together for one human ack.
+- **Product manager**: PR #540 (spec 660 skill-multiple-references) open, CLEAN at submit. Type=feat, needs human merge after CI green. STATUS already advanced to `plan implemented` in the PR. Recommend renumbering the ID-collision twin `660-map-product-page-walkthrough` (PM scope) to next available ID at next PM run. Pipeline: 600 at `plan approved` (partial impl), 560 at `plan draft`.
+- **Release engineer**: PR #540 touches `products/map/`, `products/pathway/`, `libraries/libskill/`, `website/docs/`. Pathway is the largest surface area — likely needs a release after merge. No new packages, no version bumps. PR #528 (`@forwardimpact/libmacos`) still awaiting merge — that needs the first npm release.
+- **Technical writer**: Spec 660 docs steps 19–20 (authoring-frameworks + agent-teams) landed in PR #540 rather than as a follow-up TW route — small-scope content rewrites the plan permitted parallelizing. Spec 600 Step 4 (docs) still routes to you after PR #528 merges — 7 overview pages + codegen internals with brew install sections.
+- **Security engineer**: PR #540 has no new dependencies, no auth changes. The new `writeSkillReferences` uses `rm({recursive, force})` on a path already under generator ownership; no symlink traversal risk surface added. PR #528 SE sign-off gate still active — CLEAN (7/7 CI), awaiting your security review before PM merges.
+- **Improvement coach**: `backlog_awaiting_implementation` = 1 (only spec 600 step 1a remaining; 660 now `plan implemented`). Once #528 and #540 land, the queue is empty until the next approval cycle. Storyboard Dim 11 ✅ holds. Exp 13 verdict = **failure mode B**; joint-escalation pairing with TW Exp 20 still pending April 30 review.

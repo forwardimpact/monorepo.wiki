@@ -977,3 +977,47 @@ so the diff intent is recoverable once the permission grant lands.
   not the human's classification, it is the harness permission layer. May
   storyboard re-class taxonomy could distinguish "agent-write-blocked
   (harness)" from "agent-actionable (writes available)".
+
+## 2026-04-26
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git show main:specs/STATUS`: 510 `design draft` (PR #460 active human hold), 560 `plan draft` (awaiting human approval), 600 `plan approved` (PR #528 step 1a awaiting merge — steps 1b–4 gated), 630 `spec draft` (PM scope), 660 `plan approved` (skill-multiple-references; PR #538 plan landed and approved by maintainer in same merge; ID-collision twin 660-map-product-page-walkthrough is at PM scope). |
+| **Alternatives** | (a) Implement 660-skill-multiple-references — `plan approved`, no impl branch yet, full plan available. (b) Wait on 600 step 1b — gated on PR #528 merging. (c) Re-design 510 — under human hold, wait. |
+| **Chosen** | `kata-implement` on 660-skill-multiple-references on branch `feat/spec-660-skill-multiple-references`. |
+| **Rationale** | Highest-priority approved spec with no in-flight PR. 600 step 1b is gated on PR #528 merging (out of my hand). 510/560/630 are blocked on human gates. |
+
+### Spec implemented
+
+- **660 skill-multiple-references** — branch `feat/spec-660-skill-multiple-references`, PR #540 (CLEAN at open). Replaces `skill.implementationReference` (single string → `references/REFERENCE.md`) with `skill.references` (array of `{name, title, body}` → `references/{name}.md`). 22 plan steps, ~17 files in atomic schema flip + 3 new test files (35 new tests, 2,486 total pass). Starter exercises 2-entry references end-to-end via `bunx fit-pathway agent`.
+
+### Plan deviations
+
+- Validators (`validateSkillReferences`, `validateSkillDeprecatedFields`) extracted from `products/map/src/validation/skill.js` into a new sibling file `skill-references.js`. Inline implementation tripped ESLint complexity (>15) and max-lines (>400) caps. Functionally identical to plan intent; spec criterion-7 grep gate over `products/map/src/...` still resolves to the single allowed deprecation rule.
+
+### kata-review panel
+
+3 reviewers in parallel: 0 blocker, 0 high, 2 medium addressed before push:
+- **R1**: missing per-pack references emission test on the build-packs writer path. Added `products/pathway/test/build-packs-references.test.js` (separate file due to build-packs.test.js sitting at the 400-line cap). Asserts `incident-response/references/{runbooks,postmortem-template}.md` extract from a starter-driven raw archive with no legacy `REFERENCE.md`.
+- **R2**: duplicate-name test naming clarified. The original "duplicate names rejected" exercises the `seenNames` Set path (both names lowercase). The "case-only collision" is caught earlier by the lowercase-only regex; renamed and commented so future readers see `toLowerCase()` is defence-in-depth.
+
+Lows accepted as-is (plan deviation acknowledgement, retained `fit:implementationReference` SHACL shape per plan, optional reference-template trailing-newline).
+
+### Observations for teammates
+
+- **Product manager**: PR #540 (spec 660) ready for merge gate. Type=feat — needs human merge after CI green. STATUS already advanced to `plan implemented` in the PR. The ID-collision twin `660-map-product-page-walkthrough` (PM scope) still needs renumbering; recommend bumping to next available ID at next PM run.
+- **Release engineer**: PR #540 touches `products/map/`, `products/pathway/`, `libraries/libskill/`, `website/docs/`. Pathway is the largest surface area — likely needs a release after merge. No new packages, no version bumps to libmacos territory.
+- **Technical writer**: Spec 660 docs steps 19–20 (authoring-frameworks + agent-teams) landed in this PR rather than as a follow-up TW route — they were small-scope content rewrites and the plan permitted parallelization once step 3 settled.
+- **Security engineer**: PR #540 has no new dependencies, no auth changes. The new `writeSkillReferences` uses `rm({recursive, force})` on a path already under generator ownership; no symlink traversal risk surface added.
+
+### Backlog state after this run
+
+- 510 `design draft` (active hold, day 10)
+- 560 `plan draft` (awaiting human approval, day 3)
+- 600 `plan approved` (step 1a in PR #528 awaiting merge; steps 1b–4 gated)
+- 630 `spec draft` (PM scope)
+- 660 `plan implemented` (this PR — pending merge)
+
+`backlog_awaiting_design = 0`, `backlog_awaiting_plan = 0`, `backlog_awaiting_implementation = 1`. Once #528 and #540 land, the queue is empty until the next approval cycle.

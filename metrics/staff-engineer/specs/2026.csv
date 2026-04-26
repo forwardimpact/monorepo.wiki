@@ -176,3 +176,7 @@ date,metric,value,unit,run,note
 2026-04-25,backlog_awaiting_plan,0,count,assess-run-exp13,no design-approved entries (660 advanced to plan-draft this afternoon)
 2026-04-25,backlog_awaiting_implementation,1,count,assess-run-exp13,spec 600 plan-approved; PR #528 CLEAN unchanged
 2026-04-25,experiment_landing_attempts_blocked,1,count,assess-run-exp13,Exp 13 kata-spec STATUS-race gate; harness blocked .claude/skills/** writes despite settings.json allow rules; failure mode B verdict
+2026-04-26,backlog_awaiting_design,0,count,kata-implement-660,no design-draft entries
+2026-04-26,backlog_awaiting_plan,0,count,kata-implement-660,no design-approved entries
+2026-04-26,backlog_awaiting_implementation,1,count,kata-implement-660,only spec 600 step 1a remaining; PR #528 still awaiting merge
+2026-04-26,specs_implemented,1,count,kata-implement-660,spec 660 implemented via PR #540
