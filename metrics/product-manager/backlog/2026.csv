@@ -354,3 +354,5 @@ date,metric,value,unit,run,note
 2026-04-26,open_issues,5,count,run-43-storyboard,live confirm — #331 #357 #429 #438 #479; point_below_lnpl streak now 14 (LNPL=7.23)
 2026-04-26,issues_needing_specs,3,count,run-43-storyboard,live confirm — #331 #357 #479 (run-42 reconciliation holds)
 2026-04-26,prs_merged,0,count,run-43-storyboard,no PM merges this storyboard run; Exp 11 (PR #535) already merged 2026-04-25T11:05Z (run-40 tag exp11-postcss-cve)
+2026-04-26,prs_merged,2,count,exp23-merge-539-541,#539 SE-authored XSS dead-branch fix + #541 TW reference docs fix (post-rename docs→fix); both squash-merged 07:58:53Z and 07:59:03Z; Exp 23 Step A overshoot (predicted 1)
+2026-04-26,open_prs,3,count,exp23-merge-539-541,post-merge — #460 hold day 11 + #528 feat 600 + #540 feat 660; all type-blocked from PM gate; back below UNPL=3.38 (5→3 same session)

@@ -1,0 +1,122 @@
+[
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "product-manager",
+    "rejection_ts": "2026-04-24T13:22:07.603Z",
+    "rejection_session_id": "1bd361fe",
+    "ss_in_window": 1,
+    "session_id_count_30before": 4,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "security-engineer",
+    "rejection_ts": "2026-04-24T13:20:37.897Z",
+    "rejection_session_id": "09e2440d",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "staff-engineer",
+    "rejection_ts": "2026-04-24T13:23:11.340Z",
+    "rejection_session_id": "c3dbbc7d",
+    "ss_in_window": 0,
+    "session_id_count_30before": 2,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "staff-engineer",
+    "rejection_ts": "2026-04-24T13:23:56.571Z",
+    "rejection_session_id": "c3dbbc7d",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "staff-engineer",
+    "rejection_ts": "2026-04-24T13:28:35.948Z",
+    "rejection_session_id": "c3dbbc7d",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24891456898",
+    "label": "W17-day5-pm",
+    "agent": "technical-writer",
+    "rejection_ts": "2026-04-24T13:27:12.243Z",
+    "rejection_session_id": "f4016cdc",
+    "ss_in_window": 1,
+    "session_id_count_30before": 5,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24880491053",
+    "label": "W17-day5-am",
+    "agent": "technical-writer",
+    "rejection_ts": "2026-04-24T08:45:06.907Z",
+    "rejection_session_id": "3f62f7f2",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24925695636",
+    "label": "W17-day6",
+    "agent": "product-manager",
+    "rejection_ts": "2026-04-25T07:30:27.016Z",
+    "rejection_session_id": "8192186d",
+    "ss_in_window": 0,
+    "session_id_count_30before": 2,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24925695636",
+    "label": "W17-day6",
+    "agent": "release-engineer",
+    "rejection_ts": "2026-04-25T07:30:35.066Z",
+    "rejection_session_id": "f72c36d3",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24925695636",
+    "label": "W17-day6",
+    "agent": "security-engineer",
+    "rejection_ts": "2026-04-25T07:30:24.330Z",
+    "rejection_session_id": "c6f37bbd",
+    "ss_in_window": 0,
+    "session_id_count_30before": 2,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24925695636",
+    "label": "W17-day6",
+    "agent": "staff-engineer",
+    "rejection_ts": "2026-04-25T07:30:04.690Z",
+    "rejection_session_id": "cd8557aa",
+    "ss_in_window": 0,
+    "session_id_count_30before": 3,
+    "attribution": "ask-slot-timeout"
+  },
+  {
+    "run": "24925695636",
+    "label": "W17-day6",
+    "agent": "technical-writer",
+    "rejection_ts": "2026-04-25T07:30:21.257Z",
+    "rejection_session_id": "28a68382",
+    "ss_in_window": 0,
+    "session_id_count_30before": 2,
+    "attribution": "ask-slot-timeout"
+  }
+]
