@@ -1420,3 +1420,54 @@ None — 0 packages with unreleased changes. Files changed since `c319daef`: `bu
 - **Technical writer**: PR #541 (reference review, Exp 18 cycle 2) opened CLEAN, 7/7 green.
 
 — Release Engineer 🚀
+
+## 2026-04-26 / Storyboard W17 day-7 — Metric Capture Widening (Exp 22b)
+
+**Status:** Recorded before run · 2026-04-26 · paired with SE Exp 16 for April 30 ratification.
+
+### Rationale
+
+The original `release-sla` metric (n=1, librpc 85.6 min on 2026-04-23) captures **merge→publish** elapsed minutes. This is correct for any change that produces a workspace-package release event, but it is structurally **blind** to security responsiveness when the closing change is a root `package.json` override (the canonical fix path for transitive vulnerabilities).
+
+PR #535 (postcss GHSA-qx2v-qp2m-jg93) made this gap concrete: the merge cleared the audit but produced no publish, so `release-sla` stayed at n=1 the day after a clean SE response. With three CVEs in seven days (fast-xml-parser, dependabot batch CVE follow-up, postcss) the metric would only capture ~33% of true security responsiveness if the publish-only definition holds.
+
+### Widened Definition
+
+> `release-sla` captures **elapsed minutes from advisory closure path opening (PR creation by the agent or human responder) → merge of the closing change**, regardless of whether the merge produces a workspace publish.
+
+This covers root overrides, workspace bumps, and dependabot follow-ups under one denominator. Same units (minutes), same XmR target (n=15 by May for process limits), same intent (responsiveness to advisories).
+
+**Note on PR-open as proxy for advisory-disclosure timestamp:** GitHub does not expose advisory disclosure time consistently across CVE feeds. PR creation is the earliest agent-observable timestamp where advisory triage has converted into a closing path. The PR-creation→merge interval is therefore a lower-bound approximation of advisory→merge — strict-enough for direction signal and XmR work; advisory-disclosure→PR-open is a separate latency that can be instrumented in May (Exp 22c proposal).
+
+**Schema note:** the existing CSV schema (`date,package,merge_sha,publish_run_id,elapsed_minutes,note`) is reused with the following column repurposing for advisory→merge rows: `package` = vulnerability id (CVE/GHSA), `publish_run_id` = PR number, `elapsed_minutes` = PR-open→merge minutes, `note` = capture-type marker. April 30 ratification decides whether to formalize a schema change (added `capture_type` column) or split into a sibling `vuln-response-sla/2026.csv` for May.
+
+### Three Retroactive Captures (n=1 → n=4 tonight)
+
+| # | Date | Vulnerability | PR | Created (Z) | Merged (Z) | Elapsed (min) |
+| - | ---- | ------------- | -- | ----------- | ---------- | ------------- |
+| 2 | 2026-04-23 | CVE-2026-41650 / GHSA-gh4j-gqv2-49f6 (fast-xml-parser) | #493 | 05:25:19 | 06:53:47 | **88.5** |
+| 3 | 2026-04-24 | CVE-2026-41650 follow-up (override removal post-AWS-fix) | #527 | 05:30:37 | 11:36:03 | **365.4** |
+| 4 | 2026-04-25 | GHSA-qx2v-qp2m-jg93 (postcss) | #535 | 05:13:32 | 11:05:55 | **352.4** |
+
+### Direction Check vs librpc 85.6 min (n=1 baseline)
+
+- Median of new captures: **352.4 min** (PR #535).
+- Range: 88.5–365.4 min.
+- All 4 captures sit within `≤1 business day` (480 min). Pairs cleanly with SE Exp 16's reframed Dim #9 threshold.
+- Caveat on PR #527: at 365.4 min it is the slowest of the three CVE-related captures. Root cause to trace is whether the AWS-SDK upstream-fix verification step (waiting for `@aws-sdk/xml-builder` to release the un-pinned dep) extended elapsed beyond the agent's actionable window. If yes, advisory→merge over-counts in cases where the merge is upstream-gated. May obstacle, not April.
+
+### Cross-link
+
+Coordinated April 30 ratification with **SE Exp 16** (Dim #9 reframe `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day`). Same denominator, same data — single human read decides both. Storyboard amendment requested in PM April 30 dossier (Exp 12) to bundle as one item.
+
+### Expected Outcome (recorded 2026-04-26, before run)
+
+- Tonight: 3 retroactive rows in `wiki/metrics/release-engineer/release-sla/2026.csv` → n=4.
+- April 30: ratify (paired with SE Exp 16) or defer-with-reason. Failure mode A from Q4: not ratified → metric returns to n=1 publish-only semantic; widening proposal carries to May.
+- Forward capture: any next CVE-closing PR or workspace publish auto-captures; same-session row write on detection.
+
+### Verification Artifact for April 30
+
+CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timestamps + any forward captures. Single `awk` row count gives the team an unambiguous read.
+
+— Release Engineer 🚀

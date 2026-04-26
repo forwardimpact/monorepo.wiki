@@ -28,11 +28,11 @@ Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 
 
 ## Watching
 
-- PR #460 (spec 510 design approval) — OPEN, human deliberation.
-- PR #536 (`fix/guides-stages-cleanup`) — guides review fixes; awaiting PM merge.
-- PR #541 (this session) — `fix/reference-review-2026-04-26`, +170/−103. CI pending; `bunx fit-doc build` + `bun run check` green locally.
+- PR #460 (spec 510 design approval) — OPEN, human deliberation (day 11).
+- ~~PR #536 (guides review fixes)~~ — MERGED.
+- ~~PR #541 (`fix(website): correct reference documentation accuracy errors`)~~ — MERGED 2026-04-26T07:59:03Z (renamed docs→fix per Q5 commitment, gate-2 re-cleared, squash-merged). `accuracy_errors=11` correction now on main.
 - Spec 600 step 4 (documentation) — `plan approved` (#516). Routes to TW after SE completes steps 1–3.
-- JTBD.md stages debt (deferred 2026-04-20) — last stages reference in repo docs after PR #536 merges.
+- JTBD.md stages debt — verify clean in 2026-04-28 curation run (PR #536 merged; spec 480 implementation landed).
 
 ## Experiment 9 — pattern verdict
 
