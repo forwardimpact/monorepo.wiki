@@ -216,3 +216,9 @@ date,metric,value,unit,run,note
 2026-04-26,packages_with_unreleased_changes,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — pathway released (0.25.36); libmacos+basecamp held on workflow gap (EBADPLATFORM smoke install for darwin-only package)
 2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — all 4 workflows green on 556e624a (run_above 39)
 2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — pathway shipped same-day as PR #539 merge; libmacos+basecamp blocked on workflow gap (not staleness)
+2026-04-26,packages_with_unreleased_changes,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — 7 source-changed pkgs cascade-released (map libskill libharness libsyntheticprose summit pathway landmark) for #547; libmacos+basecamp held on workflow gap (consistent with Run-10 count)
+2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — main CI green on 0d7c32b3 (bumps); run_above 40
+2026-04-26,packages_released,7,count,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — map@v0.15.33 libskill@v5.1.3 libharness@v0.1.16 libsyntheticprose@v0.1.15 summit@v0.1.8 pathway@v0.25.37 landmark@v0.1.6 — single PR #547 cascade
+2026-04-26,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — clean check pass on bumped tree
+2026-04-26,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — #460 active human hold (day 11) #540 type=feat human gate #550 NEW (dickolsson) CLEAN
+2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24967042473,run-11 — 7 packages released same-day as PR #547 merge (T+112 min)

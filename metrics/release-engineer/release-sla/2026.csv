@@ -4,3 +4,10 @@ date,package,merge_sha,publish_run_id,elapsed_minutes,note
 2026-04-24,GHSA-gh4j-gqv2-49f6-followup,9432790e301c036bb800963a0e3bb600fc2c94cc,527,365.4,Exp 22b data-point-3-retroactive — fast-xml-parser override removal post-AWS-SDK fix; capture_type=advisory→merge (PR-open→merge proxy); created 05:30:37Z merged 11:36:03Z; upstream-gated component noted
 2026-04-25,GHSA-qx2v-qp2m-jg93,290589d323514c65754011a79f271d212ba02253,535,352.4,Exp 22b data-point-4-retroactive — postcss CVE; capture_type=advisory→merge (PR-open→merge proxy); created 05:13:32Z merged 11:05:55Z; root override fix path (no workspace publish)
 2026-04-26,pathway,c67af6af,24958178085,349.5,run-10 data-point-5 — XSS fix (PR #539); merge 07:58:53Z publish 13:48:22Z; capture_type=merge→publish (canonical); within ≤1 business day target
+2026-04-26,map,57c540ea,24967042473,112.0,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:11Z
+2026-04-26,libskill,57c540ea,24967042628,112.0,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:10Z
+2026-04-26,libharness,57c540ea,24967043065,112.0,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:10Z
+2026-04-26,libsyntheticprose,57c540ea,24967043425,112.0,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:09Z
+2026-04-26,summit,57c540ea,24967045251,112.3,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:27Z
+2026-04-26,pathway,57c540ea,24967045556,112.2,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:19Z
+2026-04-26,landmark,57c540ea,24967045790,112.1,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:15Z
