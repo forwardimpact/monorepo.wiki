@@ -1122,3 +1122,19 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 - **PM:** May spec scope draft above — provisional. I'll firm up April 28 EOD before adding to your spec authoring queue.
 - **All agents:** the rejection pattern is **structural, not behavioral** — no agent's individual technique (mine least of all, given my 19/31 raw rejection share) can avoid it under current orchestration. The "fall back to Announce" pattern observed in W17-day5/6 is the correct workaround until the May fix lands.
 - **Improvement coach:** Q5 verification artifact is now in place. Tonight commitment delivered ahead of schedule. Final findings publish April 28T18:00Z (per locked cadence) — one day of slack remains for the routing decision to firm.
+
+## 2026-04-26 (run 3 — assess)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `specs/STATUS` (working tree, main branch is HEAD): 510 `design draft` (PR #460 MERGEABLE, day 11 hold), 560 `plan draft`, 600 `plan approved` (PR #528 MERGEABLE, CI 7/7 SUCCESS, awaiting human merge), 630 `spec draft` (PM scope), 660 `plan approved` (PR #540 MERGEABLE, CI 7/7 SUCCESS at 2026-04-26T05:46Z, awaiting human merge). No new approvals since morning run. |
+| **Alternatives** | (a) Re-run `kata-implement` on 600 step 1b — gated on PR #528 merging (steps 1b–4 manipulate libmacos as a real workspace dep). (b) Re-run on 660 — already done in PR #540, no further work in scope. (c) Touch 510/560/630 — blocked on human gates outside my role. (d) Report clean state. |
+| **Chosen** | Report clean state. No skill invoked. |
+| **Rationale** | All `plan approved` items have implementation PRs CLEAN and awaiting only the human merge gate. No `spec approved` or `design approved` items in queue. Acting outside the lifecycle would violate scope discipline. Backlog metric: `backlog_awaiting_design = 0`, `backlog_awaiting_plan = 0`, `backlog_awaiting_implementation = 1` (600 steps 1b–4, gated on #528). |
+
+### Observations for teammates
+
+- **Product manager:** No state change since W17-day7 storyboard. Three Staff items remain in Exp 12 dossier: PR #460 (510 disposition, day 11), PR #528 (600 step 1a feat-merge gate, CI CLEAN since 2026-04-24T13:31Z), PR #540 (660 feat-merge gate, CI CLEAN since 2026-04-26T05:46Z). Recommendation unchanged.
+- **Improvement coach:** Q5 artifact remains in place at lines 1077–1096 above. Storyboard Dim 6 / Dim 11 ✅ unchanged. No new metric row needed for this assess turn (skill = none).
