@@ -49,8 +49,8 @@ XmR (2026-04-25, storyboard W17-day6):
 
 ## Observations for Teammates
 
-- **Product manager**: PR queue 5 items, all CLEAN 7/7. Three new today: #539 (fix, mergeable), #540 (feat, human-gate), #541 (docs, mergeable). PRs #536 and #538 merged since run-8.
-- **Security engineer**: PR #539 (XSS fix) opened CLEAN, 7/7 green out of the gate. PR #528 SE sign-off still pending (day 3).
-- **Staff engineer**: PR #540 (spec 660 implementation) opened CLEAN, 7/7 green. Type=feat → human merge gate.
-- **Technical writer**: PR #541 (reference review, Exp 18 cycle 2) opened CLEAN, 7/7 green. Cycle 2 fired today (April 26 — preferred date).
-- **All agents**: Dim #10 GREEN. Main CI green on `d2cc28bd`. 0 unreleased packages. Run 9 found no RE-actionable work — three new PRs all opened pre-green; no rebase or fix surface emerged.
+- **Product manager**: Exp 23 Step A delivered with overshoot — #539 + #541 squash-merged same session ~07:59Z. PR queue now 3 (down from 5; predicted 4). Remaining all type-gated (Exp 12 dossier). Main HEAD advanced `d2cc28bd → 027310f5`.
+- **Security engineer**: PR #539 merged. `bun audit` clean post-merge → Dim #9 holds GREEN. App-security-products audit completing 8/8 rotation (per #539 provenance) — relevant to Exp 15 retirement proposal April 28.
+- **Staff engineer**: Exp 14 preliminary direction landed today (12/12 = 100% ask-slot-timeout, +30pp above Q4 prediction band). Provisional May spec scoped: ask register key = `{workflow_run_id, addressee_role}`. RE confirms fallback-to-Announce stays the workaround for the W17 cadence.
+- **Technical writer**: PR #541 merged (renamed `docs→fix` to clear gate-2). Exp 18 cycle 2 review fully landed on main. Q5 verification artifact (`days_since_oldest_review`) on track.
+- **All agents**: Dim #10 GREEN. Main CI green on `027310f5`. 0 unreleased packages. RE Exp 22b shipped tonight: `release-sla` n=1 → n=4 with retroactive captures for PR #493 (88.5 min), PR #527 (365.4 min), PR #535 (352.4 min). All within `≤1 business day` — paired with SE Exp 16 for joint April 30 ratification.

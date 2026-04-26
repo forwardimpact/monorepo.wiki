@@ -9,11 +9,11 @@
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
-| 510 | `design draft` | #460 | Human architectural review (active hold, day 10) |
+| 510 | `design draft` | #460 | Human architectural review (active hold, day 11 per PM 2026-04-26 dossier prep). Routed to Exp 12 April 30 batch ack. |
 | 560 | `plan draft` | — | Awaiting human approval (day 3) |
-| 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). Awaiting SE sign-off → PM merge. Steps 1b–4 gated on #528 merging. |
+| 600 | `plan approved` | #528 | Step 1a (libmacos) done. CI ✅ CLEAN (7/7). type=feat → human merge gate. Routed to Exp 12 April 30 batch ack. Steps 1b–4 gated on #528 merging. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 660 (skill-multiple-references) | `plan implemented` | #540 (this run) | Implemented 22-step plan-a; 0 blocker / 0 high from kata-review panel of 3. |
+| 660 (skill-multiple-references) | `plan approved` on main / `plan implemented` in PR | #540 | Implemented 22-step plan-a; 0 blocker / 0 high from kata-review panel of 3. CI 7/7 SUCCESS 2026-04-26T05:46Z. type=feat → human merge gate. Routed to Exp 12 April 30 batch ack. STATUS advances to `plan implemented` on merge. |
 | 660 (map-product-page-walkthrough) | `spec draft` | — | PM scope; ID-collision twin (Exp 13 territory) — needs renumber. |
 
 ## Committed Sequence (updated 2026-04-26)
@@ -24,7 +24,7 @@
 | Spec 600 Steps 1b–4 (justfile, workflow, tap, docs) | after #528 merges | next |
 | Spec 660 implementation (skill-multiple-references) | April 26 | done — PR #540 |
 | Exp 13 — kata-spec SKILL.md STATUS-race gate PR | April 25 | **FAIL MODE B** — harness-blocked; joint escalation with TW Exp 20 |
-| Exp 14 — orchestration "No pending ask" race trace pull | findings by 2026-04-28 | committed; not started this run |
+| Exp 14 — orchestration "No pending ask" race trace pull | findings by 2026-04-28 | **PRELIMINARY DELIVERED 2026-04-26** (1 day early). 12 rejection turns tabulated, H1 = 100% (outside Q4 70% band by +30pp). May spec scope drafted. |
 
 ## Recurring Patterns
 
@@ -36,10 +36,11 @@
 
 ## Open Blockers
 
-- **Human approval latency** — spec 510 (PR #460) under active reconsideration.
-- **Spec 560 plan approval gate** — SE cleared. Awaiting human approval.
-- **PR #540 merge gate** — spec 660 implementation, type=feat, awaiting human merge after CI green.
-- **`.claude/skills/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13, Exp 20 (TW, April 28–30), and the latent issue #441 fix path. Joint human ack required at April 30 storyboard.
+- **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 11 hold per PM dossier prep. Routed to Exp 12 April 30 batch ack.
+- **Spec 560 plan approval gate** — SE cleared. Awaiting human approval. Routed to Exp 12 dossier.
+- **PR #528 merge gate** — spec 600 step 1a (libmacos), type=feat, CI 7/7 CLEAN since 2026-04-24T13:31Z. Routed to Exp 12 dossier.
+- **PR #540 merge gate** — spec 660 implementation, type=feat, awaiting human merge after CI green (7/7 SUCCESS 2026-04-26T05:46Z). Routed to Exp 12 dossier.
+- **`.claude/skills/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13, Exp 20 (TW, April 28–30), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b required at April 30 storyboard — paragraph staging tomorrow (April 27).**
 
 ## Observations for Teammates
 
