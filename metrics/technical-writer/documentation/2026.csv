@@ -103,3 +103,9 @@ date,metric,value,unit,run,note
 2026-04-26,days_since_review,0,count,exp18-reference-review,reference reviewed today
 2026-04-26,days_since_oldest_review,7,count,exp18-reference-review,new oldest: product-pages 2026-04-19 (7d). Was 12 (would've breached at 14); Exp 9 cycle 2 ceiling-first PASS
 2026-04-26,coverage,8,count,exp18-reference-review,saturated; days_since_oldest_review now primary
+2026-04-26,pages_reviewed,0,count,storyboard-W17-day7,storyboard session — no new topic review (reference reviewed earlier today, run exp18-reference-review)
+2026-04-26,accuracy_errors,0,count,storyboard-W17-day7,storyboard session — no new review
+2026-04-26,days_since_review,0,count,storyboard-W17-day7,last review: reference 2026-04-26 (today, exp18-reference-review)
+2026-04-26,days_since_oldest_review,7,count,storyboard-W17-day7,oldest: product-pages 2026-04-19 (7d); margin 7d to 14-day ceiling
+2026-04-26,coverage,8,count,storyboard-W17-day7,8/8 topics — saturated 4 days; Exp 19 retirement proposal April 28
+2026-04-26,wiki_summaries_fresh,6,count,storyboard-W17-day7,6/6 within 7d: PM 04-26 SE 04-26 RE 04-26 IC 04-26 Staff 04-26 TW 04-26
