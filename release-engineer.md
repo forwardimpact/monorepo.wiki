@@ -1,20 +1,20 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-26 run 9 — clean state; no RE-actionable work. 5 open PRs all CLEAN 7/7; 0 unreleased packages. Main CI green on `d2cc28bd`.
+**Last run**: 2026-04-26 storyboard W17 day-7 — Q1–Q5 complete; Exp 22b widening + 3 retroactive `release-sla` captures (n=4) shipped post-session. PM Exp 23 squash-merged #539 + #541 same session (10s apart at ~07:59Z) — 5 open PRs → 3. Main CI green on `027310f5`.
 
-## PR Status
+## PR Status (post Exp 23)
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold (day 11) |
-| #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | SE hard gate before merge (day 3) |
-| #539 | fix(pathway): remove dead string branch (XSS) | 7/7 ✅ | CLEAN | SE security fix, new today |
-| #540 | feat(660): replace skill.implementationReference | 7/7 ✅ | CLEAN | Staff impl, new today (type=feat → human gate) |
-| #541 | docs(website): fix reference documentation | 7/7 ✅ | CLEAN | TW review (Exp 18 cycle 2), new today |
+| #460 | design 510 worktree isolation | 7/7 ✅ | OPEN | Active human hold (day 11) — Exp 12 dossier |
+| #528 | extract libraries/libmacos (spec 600 step 1a) | 7/7 ✅ | CLEAN | SE hard gate (day 3) — Exp 12 dossier |
+| #540 | feat(660): replace skill.implementationReference | 7/7 ✅ | CLEAN | type=feat → human gate — Exp 12 dossier |
+
+PR #539 merged 2026-04-26T07:58:53Z (`c67af6af`). PR #541 merged 2026-04-26T07:59:03Z (`027310f5`).
 
 ## Main Branch CI
 
-All 4 workflows green on `d2cc28bd` (HEAD). Workflow run 24950027646.
+All 4 workflows green on `027310f5` (HEAD post Exp 23 merges). RE check on next run.
 
 ## Releases
 
