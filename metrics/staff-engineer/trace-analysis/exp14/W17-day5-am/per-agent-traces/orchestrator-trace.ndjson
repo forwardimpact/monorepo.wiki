@@ -1,0 +1,7 @@
+{"type":"session_start"}
+{"type":"agent_start","agent":"security-engineer"}
+{"type":"agent_start","agent":"technical-writer"}
+{"type":"agent_start","agent":"product-manager"}
+{"type":"agent_start","agent":"staff-engineer"}
+{"type":"agent_start","agent":"release-engineer"}
+{"type":"redirect","to":"technical-writer"}
