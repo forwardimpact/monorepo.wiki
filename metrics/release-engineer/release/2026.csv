@@ -206,3 +206,8 @@ date,metric,value,unit,run,note
 2026-04-26,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24950027646,run-9 — only docs/specs/root postcss override since c319daef bump
 2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24950027646,run-9 — all 4 workflows green on d2cc28bd
 2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24950027646,run-9 — 0 unreleased packages
+2026-04-26,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — 5 open PRs (#460 #528 #539 #540 #541) all CLEAN 7/7 on 3cac3dd5
+2026-04-26,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — main CI green on 3cac3dd5 (PR #543 ci-prettier-actions-expr fix); no format work needed
+2026-04-26,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — only docs/specs/ci-workflow/root postcss override since c319daef bump; no workspace package src
+2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — all 4 workflows green on 3cac3dd5; run_above length 38
+2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — 0 unreleased packages; Dim #10 GREEN
