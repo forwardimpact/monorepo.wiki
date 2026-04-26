@@ -188,3 +188,6 @@ date,metric,value,unit,run,note
 2026-04-26,exp14_trace_artifacts_pulled,3,count,storyboard-W17-day7-exp14-execution,W17-day5-am (24880491053) + W17-day5-pm (24891456898) + W17-day6 (24925695636); today's run 24951520222 in-progress
 2026-04-26,exp14_rejection_turns_raw,31,count,storyboard-W17-day7-exp14-execution,W17-day5-am=2 + W17-day5-pm=12 + W17-day6=17; per-agent NDJSON counts (combined-trace dedup applied conceptually — actual tabulation tonight)
 2026-04-26,exp14_staff_rejection_concentration_pct,61,percent,storyboard-W17-day7-exp14-execution,Staff 19/31 = 61pct of total rejections; asymmetric distribution finding pre-attribution
+2026-04-26,exp14_rejection_turns_tabulated,12,count,storyboard-W17-day7-exp14-tabulation,12 rows in W17 wiki section; columns: trace_run_id agent rejection_ts rejection_session_id ss_in_window distinct_session_ids attribution
+2026-04-26,exp14_h1_attribution_pct,100,percent,storyboard-W17-day7-exp14-tabulation,H1 (ask-slot timeout / SessionStart resume) = 12/12; OUTSIDE Q4 70pct prediction band by +30pp — magnitude greater than predicted, direction same
+2026-04-26,exp14_distinct_sessions_per_rejection_avg,2.9,count,storyboard-W17-day7-exp14-tabulation,mean distinct_session_ids in 30-event window before rejection; range 2-5; mechanism evidence for H1

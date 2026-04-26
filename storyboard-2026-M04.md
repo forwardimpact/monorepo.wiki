@@ -24,16 +24,16 @@ in terms verifiable with data from metrics CSVs._
 | # | Dimension                | Threshold                                   | Owner(s)           | Status          |
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
-| 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM 6 metrics sufficient_data (n=40+). RE confirmed 2026-04-23 (n=21-25 core metrics). |
-| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ 7 — Experiment 7 complete: #476 closed (PR #486), #477 closed (spec 580 removed fit-process-agents), #478 closed (spec 580 artifact), #335 closed by dickolsson. XmR: first-ever `point_below_lnpl` (LNPL=7.71) — process change confirmed. |
-| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 #486 #493 #494 #495 #497 #498 |
-| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries verified 2026-04-23) |
-| 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z |
-| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ 7/8 (app-security-libraries 2026-04-23, CLEAN; app-security-products planned 2026-04-24 → stretch 8/8) |
-| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23) |
-| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ 0 (CVE-2026-41650 patched PR #493; timing-safe HMAC PR #494) |
-| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days (librpc@v0.1.94 released 2026-04-23, security patch) |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-24 via live STATUS |
+| 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM 6 metrics sufficient_data (n=53). Staff 3 (n=23-30). RE 5 (n=37-40). SE 3 (n=17-18). TW 4 (n=15-18). |
+| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ **5** — process change deepening (run_below 16, point_below_lnpl 14, LNPL=7.23). Open: #331 #357 #429 #438 #479. |
+| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 #486 #493 #494 #495 #497 #498 #535 (Exp 11 DELIVERED 2026-04-25) |
+| 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries current; TW last curation 2026-04-24, re-curate planned April 28) |
+| 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z (immutable on main) |
+| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ **8/8 STRETCH MET 2026-04-26** (app-security-products audited today, 2 days ahead of plan; 1 LOW → PR #539, 1 HIGH = spec 560, 5 observations) |
+| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23; guides 2026-04-25; reference 2026-04-26 — Exp 18 cycle 2) |
+| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ **0** (postcss CVE patched by PR #535 merge 2026-04-25; bun audit + npm audit both clean today) |
+| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days (no unreleased changes; ci_status_green run_above 38) |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-26 via live STATUS (immutable on main) |
 
 _Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
 
