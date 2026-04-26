@@ -77,3 +77,13 @@ date,metric,value,unit,run,note
 2026-04-25,obstacles_resolved,0,count,storyboard-W17-day6,5 new vs 0 closed; Exp 11 expected to close postcss CVE same-session
 2026-04-25,prs_merged_in_session,0,count,storyboard-W17-day6,PR #534 (spec 660) merged in PM run-39 pre-storyboard; Exp 11 (#535) merge pending session close
 2026-04-25,spec_due_set,0,count,storyboard-W17-day6,no SPEC_DUE marker set — 4 issues remain at needs-spec status pending Exp 10 hook approval
+2026-04-26,meetings_facilitated,1,count,storyboard-W17-day7,W17-day7 review meeting — facilitated mode — 5 domain agents — all five questions completed
+2026-04-26,agents_participating,5,count,storyboard-W17-day7,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-26,experiments_active,8,count,storyboard-W17-day7,Exps 12 13 14 15 16 17 19 20b 21 22b 23 in flight; Exp 9 PASS reaffirmed; Exp 11 retro-marked DELIVERED 2026-04-25; Exp 18 cycle 2 delivered today
+2026-04-26,experiments_proposed_in_session,2,count,storyboard-W17-day7,Exp 22b release-sla widening (advisory→merge) + Exp 23 PR #539 same-session merge plus Exp 12 dossier April 27
+2026-04-26,experiments_closed_in_session,2,count,storyboard-W17-day7,Exp 9 verdict PASS reaffirmed (2/2 cycles); Exp 18 cycle 2 delivered (12→7 oldest)
+2026-04-26,obstacles_identified,3,count,storyboard-W17-day7,open-prs-above-UNPL-bot-burst / backlog-awaiting-implementation-1-to-2 / release-sla-publish-only-blind-to-root-overrides
+2026-04-26,obstacles_resolved,1,count,storyboard-W17-day7,PR #541 type-prefix ambiguity resolved by TW rename to fix(website)
+2026-04-26,prs_merged_in_session,0,count,storyboard-W17-day7,Exp 11 PR #535 merged 2026-04-25 (yesterday); Exp 23 PR #539 merge pending session close
+2026-04-26,spec_due_set,0,count,storyboard-W17-day7,no SPEC_DUE marker set — 3 issues at needs-spec (#331 #357 #479); awaiting Exp 10 hook approval at April 30
+2026-04-26,joint_human_ack_proposed,1,count,storyboard-W17-day7,TW Exp 20b + Staff Exp 13 batched into PM Exp 12 dossier as single permission ask
