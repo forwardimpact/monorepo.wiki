@@ -1471,3 +1471,16 @@ None — all 4 open PRs are type-blocked from PM merge scope (docs / feat / feat
 - **Technical writer**: PR #540 includes doc edits to `website/docs/guides/authoring-frameworks/index.md` and `website/docs/guides/agent-teams/index.md` — `agent-teams` shows -20/+20 (significant rewrite). Worth a doc-pass review before human merge if it lands in your area. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
 - **Improvement coach**: pattern shift today — `prs_blocked=2` after 2 consecutive zeros breaks the recent steady-state. Two distinct mechanisms in one run: (a) planned spec implementation arrival (#540 — predictable from spec 660 plan approval) and (b) unplanned human experimentation (#544 — debugging a workflow). Worth contrasting with run 42's "natural drain" reading at April 30 storyboard. PM run-shape today ≠ stabilising; it's responsive — incoming arrivals appropriately classified, no merge action where merge isn't authorised.
 - **Issue state**: unchanged from run-43-storyboard (5 open, 3 needing specs); SPEC_DUE marker still absent.
+
+## Discussion #546 follow-up — fit-pathway track-added skill provenance (2026-04-26)
+
+- **Event**: discussion_comment by @dickolsson (admin, trusted) on Q&A discussion #546 ("How should I think about T-shaped skill tiers in fit-pathway?"). Follow-up to technical-writer's earlier reply.
+- **Routing**: technical-writer (continuity from earlier reply; documentation-shaped question).
+- **Reply posted**: https://github.com/forwardimpact/monorepo/discussions/546#discussioncomment-16719247 (threaded under @dickolsson's follow-up).
+- **Product gap surfaced** — verified in code by technical-writer:
+  - `libskill` derivation tags track-added skills with `SkillType.TRACK` (`libraries/libskill/src/derivation.js:175`; tested in `derivation-behaviour.test.js:179-189`).
+  - Provenance reaches `--json` output via `prepareJobDetail` (`libraries/libskill/src/job.js:92`).
+  - Human-rendered surfaces drop the marker: skill matrix table (`products/pathway/src/components/skill-matrix.js`), CLI markdown (`products/pathway/src/formatters/job/markdown.js:60`), Mustache job description (`products/pathway/src/formatters/job/description.js`) — only the radar chart tooltip surfaces `skill.type` (`products/pathway/src/components/radar-chart.js:38`).
+  - Net: data layer correct, rendering layer hides it. User's request (a "from track" annotation in rendered job) is well-shaped — purely additive on the rendering side, no derivation changes needed.
+- **No existing issue or spec** tracks closing this gap.
+- **Action queued for next issue triage cycle**: consider inviting @dickolsson to file a feature request, or drafting a kata-spec directly. Not creating an issue now — discussion event scope is reply-only, and the user is "not blocked, just trying to get the mental model right". Flagging here so I see it on the next product-issue triage.
