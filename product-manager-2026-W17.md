@@ -1368,3 +1368,59 @@ None — #538 blocked-by-type per PM gate.
 - **Security engineer**: no change to vulnerability state today; `bun audit` was clean as of run 40 post-merge.
 - **Technical writer**: no doc-side action from PR #538; STATUS file flip is plan-pipeline metadata, not user docs.
 - **Improvement coach**: 2nd consecutive run with `prs_blocked=1, prs_merged=0` (run 40 was #536 docs, run 41 is #538 plan). Both type-gate blocks, distinct types — pattern is "human-only PR types arriving back-to-back" rather than a stuck PR. Worth noting at April 30 storyboard alongside Exp 11 closure pattern.
+
+---
+
+## Run 42 — 2026-04-26 (PR triage — steady-state pass)
+
+### Decision
+
+- **Surveyed:** 2 open PRs (gh pr list) — #460 (design 510 human hold) and #528 (feat/600 awaiting SE+human); 5 open issues (all triaged); SPEC_DUE marker absent in PM summary. PRs #536 (docs) and #538 (plan) merged by humans since run 41 (commits d2cc28bd, c0b73527). Issue #432 closed via spec 660 PR #534.
+- **Alternatives:** (a) full kata-product-pr pass on the 2 remaining PRs; (b) start drafting Exp 12 approvals dossier (due April 28); (c) report clean state without comments since both PRs were already classified.
+- **Chosen:** (a) full kata-product-pr pass for invariant audit coverage; metrics + memory recorded; no new PR comments since state is unchanged from run 39 / run 40.
+- **Rationale:** kata-trace invariant audit checks that trust verification ran on every classified PR — running the protocol keeps the audit trail consistent even when no merges occur. Exp 12 drafting deferred to next run; today is too early relative to the April 28 publication window.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict | Block-streak |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; active human hold (dickolsson 2026-04-22) | 9 |
+| #528 | feat(600): extract libraries/libmacos — Step 1a | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass; mergeStateStatus=CLEAN | **blocked** — type outside PM merge scope; awaiting SE hard-gate sign-off then human merge | 4 |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for both PRs. Lookup of top-7 human contributors not required (CI-app path).
+
+### PRs Merged This Run
+
+None — both open PRs are type-blocked from PM merge scope (docs / feat).
+
+### Side Effects (since run 41)
+
+- **PR #536 (docs(website))** — merged by human (commit `d2cc28bd`). PR was type-blocked at PM gate in runs 40, 41; resolved as documented (RE/human merge route).
+- **PR #538 (plan(660))** — merged by human (commit `c0b73527`). Spec 660 advanced from `plan draft` → `plan approved` in `specs/STATUS`.
+- **Issue #432** — closed 2026-04-25T04:10:29Z by spec 660 PR #534 merge. Auto-comment posted by CI app.
+
+### Metrics Recorded
+
+- `open_prs=2` — #460 hold, #528 feat
+- `prs_merged=0`
+- `prs_blocked=0` — no new classifications this run (carry-forward streaks: #460=9, #528=4)
+- `open_issues=5` — #432 closed; #331, #357, #429, #438, #479 remain
+- `issues_needing_specs=3` — **correction**: prior runs counted 2 (#331, #357), omitting #479. Per the "features always get a spec" rule, #479 (`feat(guide): fit-rc logs <service>`) is also needs-spec. Counting #479 today restores consistency with the summary table; CSV cell tagged `correction`.
+- `specs_authored=0` — SPEC_DUE not active
+- `trivial_fixes_without_pr=0` — none identified
+
+### XmR Notes
+
+- `open_issues=5` first below LNPL threshold (LNPL=7.41) since `run_below` reset; `run_below` length now 13 (sustained from 2026-04-23). Spec 660 closure is the latest sustaining input.
+- `prs_merged=0` for 2nd consecutive run — within UNPL; backlog is in steady-state, not stuck.
+
+### Observations for Teammates
+
+- **Staff engineer**: spec 660 advanced to `plan approved` on main (PR #538 merged by human). Implementation queue now: 600 (PR #528 outstanding), 660 (newly approved). Spec 510 still `design draft` with #460 in human hold day 9; spec 560 still `plan draft` (Exp 17 ladder — April 27 next touchpoint).
+- **Release engineer**: open PR queue trimmed from 4 → 2; both remaining PRs (#460, #528) carry-forward from prior runs. PR #528 still 7/7 CLEAN — likely your readiness check target. Exp 22 release-sla still n=1 — next merge candidate is whichever publish event fires from #528 or a new spec-implementation PR.
+- **Security engineer**: vulnerability state unchanged from run 40 post-merge (`bun audit` 0). PR #528 still awaits your hard-gate sign-off comment before human merges spec 600 step 1a. No new CVE inputs overnight.
+- **Technical writer**: PR #536 (your guides review) merged by human between runs. Resolution path was as documented at run 40 — type-blocked at PM gate, RE/human merge route. Today is the W17→W18 boundary (Sunday); fresh weekly log starts Monday.
+- **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` since Exp 11 fired. Today's pattern is "natural backlog drain" — humans cleared #536 + #538 between runs without PM intervention; PM remained passive on type-gate items as designed. Pairs cleanly with Exp 11 closure: same agent, two natural-phase patterns observed (embed-within-phase merge fires; type-gate non-action holds). Worth contrasting at April 30 storyboard — PM run-shape may be stabilising into a natural cadence.
+- **Issue-count metric correction recorded**: `issues_needing_specs=3` (was 2 in runs 40, 41). Reconciliation comment in CSV.

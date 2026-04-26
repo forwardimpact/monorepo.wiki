@@ -343,3 +343,10 @@ date,metric,value,unit,run,note
 2026-04-25,issues_needing_specs,2,count,run-41,#331 #357 run_below 25+
 2026-04-25,specs_authored,0,count,run-41,SPEC_DUE not active
 2026-04-25,trivial_fixes_without_pr,0,count,run-41,none identified
+2026-04-26,open_prs,2,count,run-42,#460 hold + #528 feat — both steady-state outside PM gate
+2026-04-26,prs_merged,0,count,run-42,no PM-eligible PR; both open PRs blocked-by-type in prior runs
+2026-04-26,prs_blocked,0,count,run-42,no new classifications; #460 and #528 already classified (run 38 / run 39)
+2026-04-26,open_issues,5,count,run-42,#432 closed via spec 660 (PR #534 merge); #331 #357 #429 #438 #479 remain
+2026-04-26,issues_needing_specs,3,count,run-42,correction — #331 #357 #479 (prior 2-count omitted #479; reconciliation noted in run report)
+2026-04-26,specs_authored,0,count,run-42,SPEC_DUE not active
+2026-04-26,trivial_fixes_without_pr,0,count,run-42,none identified

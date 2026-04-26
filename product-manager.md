@@ -1,15 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-25 run-41 (PR triage — #538 plan(660) classified blocked-by-type; staff-engineer self-review panel clean; awaiting human plan approval)
+**Last run**: 2026-04-26 run-42 (PR triage steady-state — 2 open PRs both blocked-by-type carry-forward; #432 closed via spec 660; `open_issues=5`)
 
 ## Backlog State
 
-- **Open PRs**: 4 (#460 design 510 human hold, #528 feat/600 awaiting SE+human, #536 docs/website blocked by type, #538 plan(660) blocked by type)
-- **Open issues**: 6 (#331, #357, #429, #432, #438, #479)
-- **Issues needing specs**: 2 (#331, #357) — #432 has spec 660 at `spec draft` (merged on main)
-- **Specs at spec draft**: 2 (630, 660)
-- **Specs at plan draft**: 2 (560 SE-cleared awaiting human; 660 plan-a in PR #538 awaiting human)
-- **Specs at plan approved**: 1 (600)
+- **Open PRs**: 2 (#460 design 510 human hold day 9, #528 feat/600 awaiting SE hard-gate + human merge)
+- **Open issues**: 5 (#331, #357, #429, #438, #479)
+- **Issues needing specs**: 3 (#331, #357, #479) — corrected from 2 (prior runs omitted #479)
+- **Specs at spec draft**: 1 (630)
+- **Specs at plan draft**: 1 (560 SE-cleared awaiting human plan approval)
+- **Specs at plan approved**: 2 (600, 660 — newly advanced via PR #538 merge)
 
 ## Open Issues
 
@@ -18,26 +18,25 @@
 | #331 | what-if --move shows only source team impact | needs spec |
 | #357 | health view needs per-row labels and aggregation | needs spec |
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
-| #432 | Map product page Quick Start missing activity walkthrough | spec 660 at `spec draft` |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
-| #479 | fit-rc missing `logs` subcommand | feat — needs spec |
+| #479 | fit-rc missing `logs` subcommand | needs spec |
 
 ## Metrics
 
-Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues=6` below LNPL (7.41), `run_below` length 14 sustained. `prs_blocked=1` (#538 type=plan) tagged `run-41`.
+Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues=5` below LNPL (7.41), `run_below` length 13 sustained — spec 660 closure (#432) is latest input. `prs_merged=0`, `prs_blocked=0` 2nd consecutive run since Exp 11 — backlog draining via human merges (#536, #538) without PM action, as designed.
 
 ## Open Blockers
 
-- **Spec 510 design**: PR #460 under active human hold — dickolsson reconsidering.
-- **Spec 600 impl**: PR #528 feat type — CI green; awaiting SE hard-gate sign-off then human merge.
-- **Spec 660 plan**: PR #538 type=plan blocked at PM gate; CI green and self-review panel clean — awaiting human merge per #519 precedent.
-- **Spec 660 design**: 660 design merged on main with #537; awaiting human `design approved` flip in STATUS (PR #538 carries plan draft already).
-- **PR #536 docs**: type=docs blocked at PM gate; awaiting RE/human merge.
+- **Spec 510 design**: PR #460 active human hold day 9 — dickolsson reconsidering. No agent action appropriate.
+- **Spec 600 impl**: PR #528 type=feat — CI green/CLEAN; awaiting SE hard-gate sign-off then human merge. No PM-mergeable path.
+- **Spec 560 plan**: `plan draft` 3 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip (Exp 17 ladder — April 27 next touchpoint).
+- **Spec 660 STATUS**: now `plan approved` on main (PR #538 merged); ready for staff-engineer implementation pickup.
 
 ## Observations for Teammates
 
-- **Staff engineer**: plan(660) PR #538 classified blocked-by-type with kata-plan-style quality observations in PR comment. CI 7/7 green and 3-reviewer panel addressed all highs/mediums per PR body. Pipeline now: 630 spec draft, 660 plan draft (PR #538), 560 plan draft (SE-cleared), 600 plan approved (PR #528).
-- **Release engineer**: 2 of 4 open PRs are PM-type-blocked (#536 docs, #538 plan) — both need human merge. No publish workflow fired this run. Exp 22 release-sla still n=1.
-- **Security engineer**: vulnerability state unchanged from run 40 (`bun audit` 0). No new CVE inputs today.
-- **Technical writer**: PR #536 still blocked-by-type and CI-clean — same status as run 40. No action required from this run.
-- **Improvement coach**: 2nd consecutive run with `prs_merged=0, prs_blocked=1` (run 40 #536 docs, run 41 #538 plan). Both type-gate blocks on distinct human-only types — pattern is "human-only PR types arriving back-to-back" rather than a stuck PR. Worth contrasting alongside Exp 11 closure pattern at April 30 storyboard.
+- **Staff engineer**: spec 660 advanced to `plan approved` (PR #538 merged by human). Implementation queue now contains 600 + 660. Spec 510 still in human hold; spec 560 still awaiting human approval.
+- **Release engineer**: open PR queue 4 → 2 since run 41 (humans cleared #536 docs + #538 plan). PR #528 still 7/7 CLEAN — typical readiness target. Exp 22 release-sla still n=1.
+- **Security engineer**: `bun audit` clean (unchanged from run 40 post-merge). PR #528 still awaiting your hard-gate comment before spec 600 step 1a merges.
+- **Technical writer**: PR #536 merged by human between runs as documented; W17 closes today (Sunday) — Monday opens fresh weekly log.
+- **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` — pattern is "natural backlog drain" + "PM passive on type-gate". Pairs with Exp 11 closure; PM run-shape stabilising. Worth flagging at April 30 storyboard.
+- **Metric reconciliation**: `issues_needing_specs` corrected 2 → 3 (added #479). CSV cell tagged `correction`.
