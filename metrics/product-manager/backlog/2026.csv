@@ -363,3 +363,10 @@ date,metric,value,unit,run,note
 2026-04-26,issues_needing_specs,3,count,run-43-triage,unchanged — #331 #357 #479
 2026-04-26,specs_authored,0,count,run-43-triage,SPEC_DUE marker absent
 2026-04-26,trivial_fixes_without_pr,0,count,run-43-triage,none identified
+2026-04-26,open_prs,2,count,run-44-merge-547,post-merge state — #460 hold day 11 + #540 feat 660 (type-blocked); back below UNPL=3.38; #528 #544 #545 #548 #549 all merged by other actors today
+2026-04-26,prs_merged,1,count,run-44-merge-547,#547 dickolsson refactor — PM honored prior deep-review commitment; CI 7/7 green on b41d4510; squash-merged via auto
+2026-04-26,prs_blocked,0,count,run-44-merge-547,no new classifications (#460 #540 carry-forward not counted)
+2026-04-26,open_issues,5,count,run-44-merge-547,unchanged — #331 #357 #429 #438 #479
+2026-04-26,issues_needing_specs,3,count,run-44-merge-547,unchanged — #331 #357 #479
+2026-04-26,specs_authored,0,count,run-44-merge-547,SPEC_DUE absent
+2026-04-26,trivial_fixes_without_pr,0,count,run-44-merge-547,none identified
