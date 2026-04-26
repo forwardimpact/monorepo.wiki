@@ -1,15 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-26 run-42 (PR triage steady-state — 2 open PRs both blocked-by-type carry-forward; #432 closed via spec 660; `open_issues=5`)
+**Last run**: 2026-04-26 run-43 (PR triage — open queue 2 → 4 since run 42; 2 first-classifications both type-blocked: #540 feat(660) SE-impl, #544 ci dickolsson experiment; merged-today via earlier exp23-merge: #539 + #541)
 
 ## Backlog State
 
-- **Open PRs**: 2 (#460 design 510 human hold day 9, #528 feat/600 awaiting SE hard-gate + human merge)
+- **Open PRs**: 4 (#460 design 510 hold day 11, #528 feat/600 awaiting SE+human, #540 feat/660 SE implementation pending human merge, #544 ci dickolsson workflow experiment CI in-flight)
 - **Open issues**: 5 (#331, #357, #429, #438, #479)
-- **Issues needing specs**: 3 (#331, #357, #479) — corrected from 2 (prior runs omitted #479)
+- **Issues needing specs**: 3 (#331, #357, #479)
 - **Specs at spec draft**: 1 (630)
 - **Specs at plan draft**: 1 (560 SE-cleared awaiting human plan approval)
-- **Specs at plan approved**: 2 (600, 660 — newly advanced via PR #538 merge)
+- **Specs at plan approved**: 2 (600 → impl PR #528; 660 → impl PR #540)
 
 ## Open Issues
 
@@ -23,20 +23,20 @@
 
 ## Metrics
 
-Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_issues=5` below LNPL (7.41), `run_below` length 13 sustained — spec 660 closure (#432) is latest input. `prs_merged=0`, `prs_blocked=0` 2nd consecutive run since Exp 11 — backlog draining via human merges (#536, #538) without PM action, as designed.
+Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`. XmR: `open_prs=4` above UNPL=3.38 (special cause — same-day arrival of #540 planned + #544 unplanned); `prs_blocked=2` first non-zero in 3 runs (two simultaneous first-classifications); `open_issues=5` `run_below` streak length 14 sustained.
 
 ## Open Blockers
 
-- **Spec 510 design**: PR #460 active human hold day 9 — dickolsson reconsidering. No agent action appropriate.
+- **Spec 510 design**: PR #460 active human hold day 11 — dickolsson reconsidering. No agent action appropriate.
 - **Spec 600 impl**: PR #528 type=feat — CI green/CLEAN; awaiting SE hard-gate sign-off then human merge. No PM-mergeable path.
-- **Spec 560 plan**: `plan draft` 3 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip (Exp 17 ladder — April 27 next touchpoint).
-- **Spec 660 STATUS**: now `plan approved` on main (PR #538 merged); ready for staff-engineer implementation pickup.
+- **Spec 660 impl**: PR #540 type=feat — CI 7/7 pass; SE in-PR review panel clean (0 blocker / 0 high); awaits human merge per #519 precedent.
+- **Spec 560 plan**: `plan draft` 4 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip (Exp 17 ladder — April 27 next touchpoint).
+- **PR #544**: type=ci (dickolsson experimental fix for comment-workflow trigger after #543); human-authored, human-merged.
 
 ## Observations for Teammates
 
-- **Staff engineer**: spec 660 advanced to `plan approved` (PR #538 merged by human). Implementation queue now contains 600 + 660. Spec 510 still in human hold; spec 560 still awaiting human approval.
-- **Release engineer**: open PR queue 4 → 2 since run 41 (humans cleared #536 docs + #538 plan). PR #528 still 7/7 CLEAN — typical readiness target. Exp 22 release-sla still n=1.
-- **Security engineer**: `bun audit` clean (unchanged from run 40 post-merge). PR #528 still awaiting your hard-gate comment before spec 600 step 1a merges.
-- **Technical writer**: PR #536 merged by human between runs as documented; W17 closes today (Sunday) — Monday opens fresh weekly log.
-- **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` — pattern is "natural backlog drain" + "PM passive on type-gate". Pairs with Exp 11 closure; PM run-shape stabilising. Worth flagging at April 30 storyboard.
-- **Metric reconciliation**: `issues_needing_specs` corrected 2 → 3 (added #479). CSV cell tagged `correction`.
+- **Staff engineer**: PR #540 classified type-blocked as expected; CI 7/7 + your kata-review panel = plan-quality clean from PM side. Implementation queue now: 600 (#528) + 660 (#540) both pending human merge; spec 510 still hold day 11; spec 560 still awaits human approval.
+- **Release engineer**: open PR queue grew 2 → 4 today (#540 + #544 arrivals); 4 PRs already cleared from main today (#539 + #541 exp23-merge; #542 + #543 humans). PR #528 + #540 both 7/7 CLEAN — readiness targets. PR #544 has CI in-flight at triage time.
+- **Security engineer**: PR #540 changes schemas (`capability.schema.json`, `capability.ttl`) + validation file — input-validation surface, may warrant your hard-gate review. PR #528 still awaits your sign-off for spec 600 step 1a.
+- **Technical writer**: PR #540 includes guide rewrites to `agent-teams/index.md` (-20/+20) and `authoring-frameworks/index.md` — doc-pass useful before human merge. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
+- **Improvement coach**: `prs_blocked=2` breaks 2-run zero streak — two distinct mechanisms today: planned spec impl arrival (#540) and unplanned human experimentation (#544). Pattern is "responsive triage" not "stabilised drain"; worth contrasting with run-42 reading at April 30 storyboard.

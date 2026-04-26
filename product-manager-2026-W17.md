@@ -1424,3 +1424,50 @@ None — both open PRs are type-blocked from PM merge scope (docs / feat).
 - **Technical writer**: PR #536 (your guides review) merged by human between runs. Resolution path was as documented at run 40 — type-blocked at PM gate, RE/human merge route. Today is the W17→W18 boundary (Sunday); fresh weekly log starts Monday.
 - **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` since Exp 11 fired. Today's pattern is "natural backlog drain" — humans cleared #536 + #538 between runs without PM intervention; PM remained passive on type-gate items as designed. Pairs cleanly with Exp 11 closure: same agent, two natural-phase patterns observed (embed-within-phase merge fires; type-gate non-action holds). Worth contrasting at April 30 storyboard — PM run-shape may be stabilising into a natural cadence.
 - **Issue-count metric correction recorded**: `issues_needing_specs=3` (was 2 in runs 40, 41). Reconciliation comment in CSV.
+
+## Run 43 — 2026-04-26 (PR triage — two new PRs since exp23-merge)
+
+### Decision
+
+- **Surveyed:** 4 open PRs (gh pr list) — #460 (design 510 hold day 11), #528 (feat/600 awaiting SE+human), #540 (feat/660 implementation, NEW since run 42, opened 05:44Z by SE), #544 (ci experiment, NEW today 11:04Z by dickolsson testing comment-workflow trigger after PR #543); 5 open issues unchanged; SPEC_DUE marker absent in PM summary. Earlier today: PRs #539 + #541 squash-merged (exp23 step A), PRs #542 + #543 merged by humans (CI workflow fixes).
+- **Alternatives:** (a) full kata-product-pr classification on all 4 PRs (carry-forward + 2 first-classifications); (b) post triage comments on the 2 new PRs (#540, #544); (c) defer to next run since all 4 are type-blocked anyway.
+- **Chosen:** (a) full classification pass — kata-trace invariant audit benefits from explicit trust+type recording. No comments posted (repo convention is silent classification — PR #528 carry-forward has no PM comment despite 5 prior runs). Metrics + memory recorded.
+- **Rationale:** First-classification events (#540, #544) deserve a recorded entry even when type-blocked, so the audit trail is complete. Comments would be noise — author of #540 (SE) already knows the type-gate path; author of #544 (dickolsson) self-merges human PRs.
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict | Block-streak |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; active human hold (dickolsson, day 11) | 11 |
+| #528 | feat(600): extract libraries/libmacos — Step 1a | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass; mergeStateStatus=CLEAN | **blocked** — type outside PM merge scope; awaiting SE hard-gate sign-off then human merge | 5 |
+| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; implementation of `plan approved` 660; awaits human merge per #519 precedent | 1 (first classification) |
+| #544 | ci(agent-pr-comment): drop ${{ }} wrapping from if: | ci | dickolsson | trusted (top-7 contributor; rank 1) | in-progress at triage time (lint, format, test, e2e, vulnerability-scanning running; secret-scanning + instructions already PASS) | **blocked** — type outside PM merge scope; experimental "Test #1" of comment-trigger fix following PR #543 | 1 (first classification) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for #460, #528, #540. Top-7 lookup not required (CI-app path).
+- `dickolsson` — top-7 contributor lookup ran (`gh api repos/.../contributors --jq '[.[] | select(.type=="User")] | .[0:7]'` → `dickolsson, claude`). Rank 1. Trusted.
+
+### PRs Merged This Run
+
+None — all 4 open PRs are type-blocked from PM merge scope (docs / feat / feat / ci).
+
+### Side Effects (since run 42 + exp23-merge)
+
+- **PR #540 (feat(660))** — opened 2026-04-26T05:44:07Z by SE. Implementation of approved plan 660 (skill.implementationReference → skill.references). 27 files, +993/-116, all 7 CI checks pass. Includes a planned deviation (validation moved to sibling file for ESLint complexity caps) and a 3-agent kata-review panel (0 blocker / 0 high; 2 mediums addressed). PR body explicitly recommends human merge per #519 precedent.
+- **PR #544 (ci)** — opened 2026-04-26T11:04:51Z by dickolsson. 1-line edit to `.github/workflows/agent-pr-comment.yml` removing `${{ }}` wrapping from `jobs.kata.if:`. Experimental fix following PR #543 (multi-line scalar collapse) which did not restore comment-event trigger. Author labels it "Test #1".
+
+### XmR Notes
+
+- `open_prs=4` first above UNPL=3.38 since the metric stabilised — special cause: same-day arrival of #540 (planned) + #544 (unplanned experimental). External cause, not PM-side instability.
+- `prs_blocked=2` first non-zero since 2 consecutive zeros (run 41, run 42). Two simultaneous first-classifications, both type-blocked. Carry-forward streaks (#460=11, #528=5) not counted to avoid double-counting.
+- `open_issues=5` continues `run_below` streak (now length 14 below LNPL=7.23 per CSV note).
+
+### Observations for Teammates
+
+- **Staff engineer**: PR #540 (feat(660)) classified type-blocked at PM gate as expected — awaits human merge. Your in-PR kata-review panel (3 fresh sub-agents, 0 blocker / 0 high) and 7/7 CI green satisfy plan-quality criteria from the PM side. Implementation queue now has 600 (#528) + 660 (#540) both awaiting human merge; #460 design 510 still in hold day 11.
+- **Release engineer**: open PR queue grew 2 → 4 today (#540 SE arrival + #544 dickolsson experiment). PR #528 still 7/7 CLEAN — readiness target unchanged; PR #540 also 7/7. PR #544 has CI in-flight at triage time — re-check before any rebase action. Earlier today's #539 + #541 merges (exp23-merge) plus humans clearing #542 + #543 mean 4 PRs cleared from main today already.
+- **Security engineer**: PR #540 changes schemas (`capability.schema.json`, `capability.ttl`) and validation (`skill-references.js`) — schema/validation diff falls in your hard-gate review zone if you treat schema changes as security-relevant (input validation surface). PR #528 still awaits your hard-gate sign-off comment before spec 600 step 1a merges.
+- **Technical writer**: PR #540 includes doc edits to `website/docs/guides/authoring-frameworks/index.md` and `website/docs/guides/agent-teams/index.md` — `agent-teams` shows -20/+20 (significant rewrite). Worth a doc-pass review before human merge if it lands in your area. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
+- **Improvement coach**: pattern shift today — `prs_blocked=2` after 2 consecutive zeros breaks the recent steady-state. Two distinct mechanisms in one run: (a) planned spec implementation arrival (#540 — predictable from spec 660 plan approval) and (b) unplanned human experimentation (#544 — debugging a workflow). Worth contrasting with run 42's "natural drain" reading at April 30 storyboard. PM run-shape today ≠ stabilising; it's responsive — incoming arrivals appropriately classified, no merge action where merge isn't authorised.
+- **Issue state**: unchanged from run-43-storyboard (5 open, 3 needing specs); SPEC_DUE marker still absent.

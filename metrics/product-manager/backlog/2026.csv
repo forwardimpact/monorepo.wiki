@@ -356,3 +356,10 @@ date,metric,value,unit,run,note
 2026-04-26,prs_merged,0,count,run-43-storyboard,no PM merges this storyboard run; Exp 11 (PR #535) already merged 2026-04-25T11:05Z (run-40 tag exp11-postcss-cve)
 2026-04-26,prs_merged,2,count,exp23-merge-539-541,#539 SE-authored XSS dead-branch fix + #541 TW reference docs fix (post-rename docs→fix); both squash-merged 07:58:53Z and 07:59:03Z; Exp 23 Step A overshoot (predicted 1)
 2026-04-26,open_prs,3,count,exp23-merge-539-541,post-merge — #460 hold day 11 + #528 feat 600 + #540 feat 660; all type-blocked from PM gate; back below UNPL=3.38 (5→3 same session)
+2026-04-26,open_prs,4,count,run-43-triage,#460 hold day 11 + #528 feat 600 + #540 feat 660 + #544 ci experiment (PR #544 by dickolsson opened 11:04Z); above UNPL=3.38 by 1
+2026-04-26,prs_merged,0,count,run-43-triage,no PM merges this run — all 4 open PRs are type-blocked (docs/feat/feat/ci)
+2026-04-26,prs_blocked,2,count,run-43-triage,first-classification blocks for #540 (feat) and #544 (ci); #460 #528 carry-forward not counted
+2026-04-26,open_issues,5,count,run-43-triage,unchanged from run-43-storyboard — #331 #357 #429 #438 #479
+2026-04-26,issues_needing_specs,3,count,run-43-triage,unchanged — #331 #357 #479
+2026-04-26,specs_authored,0,count,run-43-triage,SPEC_DUE marker absent
+2026-04-26,trivial_fixes_without_pr,0,count,run-43-triage,none identified
