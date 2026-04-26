@@ -1471,3 +1471,57 @@ Coordinated April 30 ratification with **SE Exp 16** (Dim #9 reframe `open_vulne
 CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timestamps + any forward captures. Single `awk` row count gives the team an unambiguous read.
 
 — Release Engineer 🚀
+
+## 2026-04-26 — Run 10 (post Exp 22b)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main CI green on `556e624a` (4/4 workflows). Open PRs: #460 CLEAN/MERGEABLE (active human hold day-11), #540 CLEAN (type=feat human gate). 0 PRs need rebase. Unreleased changes since `c319daef`: PR #528 (libmacos new pkg + basecamp src), PR #539 (pathway XSS fix). Tag pre-flight: `libmacos@v*` has no prior tag (first release); basecamp@v2.12.6 → bump; pathway@v0.25.35 → bump. |
+| **Alternatives** | (a) Release all 3 packages in dependency order: libmacos → basecamp → pathway. (b) Release pathway only; hold libmacos+basecamp on workflow gap. (c) Skip release; report blocker. |
+| **Chosen** | (b) — invoked `kata-release-review`, released `pathway@v0.25.36`. Held libmacos + basecamp; flagged workflow gap as cross-cutting blocker. |
+| **Rationale** | Verified locally that `npm install <darwin-only.tgz>` on Linux throws `EBADPLATFORM`. publish-npm.yml `Smoke test npm package` step does plain `npm install "$TARBALL"` on `ubuntu-latest` with no platform skip, no `--force`, no conditional. Tagging `libmacos@v0.1.0` would fail the smoke step → publish step never runs → tag exists in git but pkg never reaches npm. Fixing requires CI workflow code change (skill: workflow-aware platform handling), which is a code-level decision outside RE mandate. basecamp dep-chains to libmacos (`@forwardimpact/libmacos@^0.1.0`) so cannot release until libmacos is on npm. Pathway is independent (XSS fix) — released cleanly. |
+
+### Pre-Flight
+
+- **Main CI**: Green on `556e624a` (HEAD: PR #528 merge). 4/4 workflows success (Quality, Test, Security, Publish the Website). `run_above` length 39.
+- **Lockfile**: clean before bump; `bun install` after bump produced no changes (1 package installed line is the workspace itself).
+- **`bun run check`**: passed (exit=0) on bumped tree.
+
+### Releases Cut
+
+| Package | Previous | New | Tag | Publish | Run |
+| ------- | -------- | --- | --- | ------- | --- |
+| pathway | 0.25.35 | 0.25.36 | `pathway@v0.25.36` | ✅ | [24958178085](https://github.com/forwardimpact/monorepo/actions/runs/24958178085) |
+
+### Releases Held (workflow gap)
+
+| Package | Target Version | Reason |
+| ------- | -------------- | ------ |
+| libmacos | 0.1.0 (first release) | publish-npm.yml smoke test `npm install` on `ubuntu-latest` will fail with `EBADPLATFORM` for `"os": ["darwin"]`. Verified locally: `npm error code EBADPLATFORM ... wanted {"os":"darwin"} (current: {"os":"linux"})`. |
+| basecamp | 2.13.0 (post-1.0 + feat → minor) | Depends on `@forwardimpact/libmacos@^0.1.0`; libmacos must reach npm first. PR #528 commit type `feat(600)` → minor bump per documented rule. Historical precedent: `basecamp@v2.12.0 (minor — feat)` for libcli first release (commit `0262412f`). |
+
+### Release-SLA Capture (data-point-5, forward)
+
+`pathway` — PR #539 merge `c67af6af` 2026-04-26T07:58:53Z → publish 24958178085 success 13:48:22Z = **349.5 min**. capture_type=merge→publish (canonical). Within ≤1 business day target (480 min).
+
+n: 4 → 5 (Exp 22b forward capture working as designed; today's auto-trigger via tag push, no manual intervention needed). Median across n=5: librpc 85.6 / #493 88.5 / #535 352.4 / pathway 349.5 / #527 365.4 → median **349.5 min**.
+
+### Workflow Gap (cross-cutting blocker — proposed)
+
+**Item**: `publish-npm.yml smoke test cannot publish darwin-only npm packages (EBADPLATFORM).`
+
+- **Affected**: libmacos (today); future platform-restricted packages from spec 600 follow-on steps.
+- **Fix shapes** (for staff engineer / product manager to evaluate):
+  1. Conditional smoke test — skip `npm install` step when `pkg.os` doesn't include `linux`.
+  2. Platform-aware runner — branch publish job to `macos-latest` for darwin-only packages.
+  3. Replace install with verify-only — `npm pack && tar tf` (no install) for platform-restricted packages.
+- **Recommend**: route to staff engineer for spec; PM to track on backlog. RE no further action until workflow shipped.
+
+### Metrics Recorded
+
+`wiki/metrics/release-engineer/release/2026.csv` — 5 rows (run-10).
+`wiki/metrics/release-engineer/release-sla/2026.csv` — 1 row (data-point-5).
+
+— Release Engineer 🚀

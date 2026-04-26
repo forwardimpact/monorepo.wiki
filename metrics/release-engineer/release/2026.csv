@@ -211,3 +211,8 @@ date,metric,value,unit,run,note
 2026-04-26,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — only docs/specs/ci-workflow/root postcss override since c319daef bump; no workspace package src
 2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — all 4 workflows green on 3cac3dd5; run_above length 38
 2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24951520222,storyboard W17 day-7 Q2 — 0 unreleased packages; Dim #10 GREEN
+2026-04-26,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — 2 open PRs (#460 #540) both CLEAN/MERGEABLE on main HEAD 556e624a; no rebase work
+2026-04-26,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — main CI green on 556e624a; no check:fix work
+2026-04-26,packages_with_unreleased_changes,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — pathway released (0.25.36); libmacos+basecamp held on workflow gap (EBADPLATFORM smoke install for darwin-only package)
+2026-04-26,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — all 4 workflows green on 556e624a (run_above 39)
+2026-04-26,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24958075803,run-10 — pathway shipped same-day as PR #539 merge; libmacos+basecamp blocked on workflow gap (not staleness)
