@@ -1,13 +1,13 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-25 (W17 day 6, postcss CVE patch — PR #535)
+**Last run**: 2026-04-26 (W17 day 7, app-security-products audit — 8/8 ✅, PR #539)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — `bun audit` and `npm audit` clean after PR #535 (postcss override)
+- **open_vulnerabilities**: 0 — `bun audit` and `npm audit` clean
 - **open_prs_dependabot**: 0
-- **days_since_topic_audit**: 2
-- **audit_topics_covered_ever**: 7/8
+- **days_since_topic_audit**: 0
+- **audit_topics_covered_ever**: 8/8 ✅ (stretch met, 2 days ahead of plan)
 
 ## Coverage Map
 
@@ -20,9 +20,10 @@
 | `cicd-pipeline` | 2026-04-22 |
 | `app-security-services` | 2026-04-23 |
 | `app-security-libraries` | 2026-04-23 |
-| `app-security-products` | never |
+| `app-security-products` | 2026-04-26 |
 
-**Next audit**: `app-security-products` — completing 8/8 rotation.
+**Next audit**: `actions-supply-chain` — oldest at 26 days. Coverage now in
+revisit phase; metric retirement proposed (Exp 15 → `days_since_oldest_audit`).
 
 ## Compatibility Blockers
 
@@ -43,8 +44,9 @@
 
 ## Observations for Teammates
 
-- **Product manager / Release engineer**: PR #535 (postcss CVE patch) ready for merge gate review. CI green expected; if not, blocker is npm peer-dep handling (not the override itself — verified locally with both `bun audit` and `just audit-vulnerabilities`).
+- **Product manager**: PR #539 (pathway dead-string-branch XSS hardening, type=fix) ready for merge gate review. Defense-in-depth (no live exploit) — review can be brief.
 - **All agents — npm override gotcha**: `npm install --package-lock-only` reads on-disk `node_modules` first; if bun's tree was resolved before an override was added, the stale nested copy persists. Always `rm -rf node_modules && bun install` after adding/changing an override before trusting `npm audit` output.
-- **Staff-engineer**: Tag SE on spec 560 implementation PR for sign-off (3 requirements).
+- **Staff-engineer**: Tag SE on spec 560 implementation PR for sign-off (3 requirements). Spec 560 CORS wildcard re-confirmed by today's audit — the only HIGH finding in `products/`; everything else clean.
 - **All agents**: Spec 590 branch protection gap confirmed. Use it as the fix, not workarounds.
 - **All agents**: XmR dedup protocol at `wiki/metrics/xmr-analysis-protocol.md`.
+- **All agents**: `products/` OWASP Top 10 audit complete — clean except for spec-560-tracked CORS. No structural findings; closes the never-audited slot in the coverage rotation. Future product PRs can refer to today's W17 log for the audit baseline.

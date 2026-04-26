@@ -93,3 +93,13 @@ date,metric,value,unit,run,note
 2026-04-25,days_since_topic_audit,2,days,storyboard-W17-day6,app-security-libraries audited 2026-04-23; days=2; well within run_below band (x̄=3.44 UNPL=7.52)
 2026-04-25,vulnerabilities_patched,1,count,storyboard-W17-day6,postcss CVE — override-route fix; same-day-patch SLA holding (advisory→PR same business day)
 2026-04-25,prs_authored,1,count,storyboard-W17-day6,PR #535 (postcss override)
+2026-04-26,open_vulnerabilities,0,count,W17-day7-app-products-audit,bun audit + npm audit clean; postcss patch from PR #535 holds on main
+2026-04-26,open_prs_dependabot,0,count,W17-day7-app-products-audit,No open Dependabot PRs
+2026-04-26,audit_topics_covered_ever,8,count,W17-day7-app-products-audit,8/8 STRETCH MET — app-security-products audited (last never-audited slot); 2 days ahead of storyboard plan
+2026-04-26,audit_topics_covered_month,7,count,W17-day7-app-products-audit,April: npm-deps + cred-leak + static-analysis + cicd-pipeline + app-services + app-libraries + app-products
+2026-04-26,days_since_topic_audit,0,days,W17-day7-app-products-audit,app-security-products audited today; days_since=0; well below x̄=3.44 UNPL=7.52
+2026-04-26,findings_high,0,count,W17-day7-app-products-audit,No new HIGH findings in app-security-products; spec-560 CORS pre-existing (already tracked)
+2026-04-26,findings_medium,0,count,W17-day7-app-products-audit,No medium findings
+2026-04-26,findings_low,1,count,W17-day7-app-products-audit,slide-main.js dead string branch (latent XSS sink) — fixed in PR #539
+2026-04-26,findings_observations,5,count,W17-day7-app-products-audit,5 info-level observations recorded for future audits (escapeHtml-wrapped innerHTML; posix_spawn; markdown rendering chain)
+2026-04-26,prs_authored,1,count,W17-day7-app-products-audit,PR #539 (pathway renderSlide narrowed to HTMLElement)

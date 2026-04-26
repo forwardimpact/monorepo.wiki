@@ -594,3 +594,103 @@ work in this monorepo.
 **Watchlist update:** `postcss override` added — when sanitize-html bumps its
 postcss dep above 8.5.10 natively, the override can be removed (mirrors the
 `fast-xml-parser` lifecycle from PR #527).
+
+## 2026-04-26
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `bun audit`: 0 vulnerabilities (postcss patch from PR #535 holds on main). `gh pr list --author app/dependabot`: 0 open. Coverage map: `app-security-products` never audited (only remaining topic; 8/8 stretch). |
+| **Alternatives** | (1) Re-audit oldest (`actions-supply-chain`, 26 days). (2) Audit `app-security-products` (never audited, planned per storyboard for April 28). (3) Skip — nothing actionable. |
+| **Chosen** | Audit `app-security-products` (option 2, 2 days early vs storyboard plan). Skill: `kata-security-audit`. |
+| **Rationale** | Never-audited topics take precedence over oldest-audited per skill protocol § Topic selection. Pulling forward by 2 days completes 8/8 coverage rotation in W17 and clears the only remaining never-audited slot before W18. Clean baseline (no CVEs, no Dependabot) frees the run for deep audit work. |
+
+### app-security-products Audit (2026-04-26) — 8/8 ✅
+
+**Topic**: app-security-products — first audit of this topic, completing the
+8/8 coverage rotation (last `never` slot in the map).
+
+### Scope
+
+OWASP Top 10 review across all six products: `basecamp`, `guide`, `landmark`,
+`map`, `pathway`, `summit`. Scanned `src/`, `bin/`, `macos/`, `templates/`
+under each. Skipped `test/`, `starter/`, `schema/` (data/test fixtures).
+
+Vectors checked: shell injection (`exec`/`spawn`/`execSync` with interpolated
+input), path traversal (fs paths from external input), insecure
+deserialization (`yaml.load`, `eval`, `Function()`, `vm.runInThisContext`),
+CORS misconfiguration, auth/secret handling, weak crypto (md5/sha1 for
+security purposes), SSRF, XSS (`innerHTML`/template-literal HTML), SQL
+injection, sensitive-data logging, TOCTOU.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `npm audit --omit=dev --workspaces` (via `just audit-vulnerabilities`) | 0 vulnerabilities |
+| `just audit-secrets` | gitleaks not installed locally (CI enforces) |
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `products/pathway/src/slide-main.js:91-102` — `renderSlide(content)` accepts `string\|HTMLElement`; the `string` branch writes `content` directly to `innerHTML`. All 16 callers pass DOM elements (`*ToDOM` formatters / `lib/render.js` helpers); the string branch is dead. Latent XSS sink: any future caller passing untrusted data as a string would silently introduce DOM injection. | low (defense in depth) | Fixed (PR #539) — narrowed contract to `HTMLElement` only, dropped the string branch, `appendChild` unconditional. |
+| 2 | `products/map/supabase/functions/_shared/cors.ts:1-5` — `Access-Control-Allow-Origin: "*"` with `authorization` in `Allow-Headers`. | high | Already tracked in **spec 560** (`supabase-security-hardening`); plan at `plan draft` awaiting human approval. SE Exp 17 ladder continues — no new spec. |
+
+### Observations (no fix required)
+
+| # | Finding | Severity | Rationale |
+| --- | --- | --- | --- |
+| 1 | `products/pathway/src/lib/comparison-radar-chart.js:213,239` and `lib/radar.js:221` — tooltip `innerHTML` template literals | info | All variable interpolations wrapped in `escapeHtml(...)`; static `diffText` HTML is locally constructed (no external input). |
+| 2 | `products/pathway/src/handout-main.js:439-444` — `innerHTML` for init-error rendering | info | Only `escapeHtml(String(error.message))` interpolated; static surrounding HTML. |
+| 3 | `products/pathway/src/formatters/job/dom.js:243` — `container.innerHTML = html` from `markdownToHtml(markdown)` | info | Source markdown derives from local YAML framework data (CLAUDE.md § Domain Concepts). Not user-attacker-controlled. Track as part of spec 560 / future content-source threat model if external framework authoring lands. |
+| 4 | `products/basecamp/src/posix-spawn.js:126-193` — `posix_spawn` syscall wrapper with `argv` array | info | Direct `posix_spawn(2)` (no shell). `agent-runner.js:138-143` passes a fixed `spawnArgs` array with `agentName` interpolated as a single argv element — no shell metachar evaluation possible. Safe. |
+| 5 | `products/pathway/src/slide-main.js:77-83` — `renderError` template-literal `innerHTML` | info | Title and message both `escapeHtml`'d. Static surrounding HTML. |
+
+### Positive Findings
+
+- No `eval`, `Function()` constructor, `vm.runInThisContext`, or `yaml.load`
+  unsafe variants found in `products/`.
+- All shell/process invocations use array-form `spawn` / direct `posix_spawn`;
+  no string-concat command construction anywhere in `products/`.
+- All `fs.read*` / `fs.write*` paths use hardcoded constants or
+  `path.resolve` + `homedir()` expansion; no external-input path traversal
+  surface.
+- `crypto.createHash('sha256')` used for OAuth PKCE; no md5/sha1 for security.
+- `fetch()` calls use environment-configured endpoints or hardcoded
+  allowlisted URLs; no user-supplied URL construction → no SSRF surface.
+- All sensitive-data log call sites checked: no tokens, passwords, or API
+  keys logged via `console.log`.
+- Job description rendering chain (`formatters/job/dom.js`) uses
+  `markdownToHtml`, but markdown source is local YAML — not external input.
+
+### Coverage Map (post-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | 2026-03-31 |
+| `npm-dependencies` | 2026-04-19 |
+| `credential-leak-prevention` | 2026-04-20 |
+| `static-analysis` | 2026-04-21 |
+| `cicd-pipeline` | 2026-04-22 |
+| `app-security-services` | 2026-04-23 |
+| `app-security-libraries` | 2026-04-23 |
+| `app-security-products` | **2026-04-26** ✅ |
+
+**Result: 8/8 topics covered ever.** Stretch target met 2 days ahead of
+storyboard plan (April 28). Dim #7 audit coverage now ✅ at 8/8.
+
+### Disposition Summary
+
+- **Fixed (1):** PR #539 — `slide-main.js` dead string branch removed.
+- **Already spec'd (1):** CORS wildcard → spec 560 (existing).
+- **Observations (5):** No action needed; recorded for future audits.
+
+### Verification
+
+- `bun run check`: passes (format + lint clean on the change).
+- `bun test products/pathway/test/`: 88 / 88 pass.
+- `bun audit`: 0 vulnerabilities (postcss patch from PR #535 holds).
+- All 16 `renderSlide` call sites manually verified to pass `HTMLElement`.
