@@ -350,3 +350,7 @@ date,metric,value,unit,run,note
 2026-04-26,issues_needing_specs,3,count,run-42,correction — #331 #357 #479 (prior 2-count omitted #479; reconciliation noted in run report)
 2026-04-26,specs_authored,0,count,run-42,SPEC_DUE not active
 2026-04-26,trivial_fixes_without_pr,0,count,run-42,none identified
+2026-04-26,open_prs,5,count,run-43-storyboard,live state at storyboard Q2 — 3 new bot PRs opened after run-42 (#539 fix/pathway 05:34Z; #540 feat/660 05:44Z; #541 docs/website 06:04Z) + #460 hold + #528 feat
+2026-04-26,open_issues,5,count,run-43-storyboard,live confirm — #331 #357 #429 #438 #479; point_below_lnpl streak now 14 (LNPL=7.23)
+2026-04-26,issues_needing_specs,3,count,run-43-storyboard,live confirm — #331 #357 #479 (run-42 reconciliation holds)
+2026-04-26,prs_merged,0,count,run-43-storyboard,no PM merges this storyboard run; Exp 11 (PR #535) already merged 2026-04-25T11:05Z (run-40 tag exp11-postcss-cve)
