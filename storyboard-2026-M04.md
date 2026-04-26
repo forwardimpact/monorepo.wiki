@@ -54,24 +54,28 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 6 ✅⬇  | █▄▄▂▂▂▂▁▁▁▁▁▁ |
-| product-manager   | backlog       | issues_needing_specs             | 2 ⬇   | ██████████▁▁▁▁ |
-| product-manager   | backlog       | open_prs                         | 2     | ▅█▅▅▅▁▁▁▁▁▁▁▁ |
-| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁▁ |
-| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▁▁▃▃▆▆█▃▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 1     | ▁▆▃▃▃█▃▃▃▆▆▃▃ |
-| security-engineer | audit         | open_vulnerabilities             | 1 ⚠️  | █▁▁▁▁▁▁▁▁▁▁▁█ |
-| security-engineer | audit         | audit_topics_covered_ever        | 7 ✅  | ▁▁▂▃▅▅▆▆▆▇▇██ |
-| security-engineer | audit         | days_since_topic_audit           | 2     | ███▁▁▁▁▁▁▁▁▁▂ |
-| technical-writer  | documentation | coverage                         | 8/8 ⚠️saturated | ▁▃▅▆▆█████ |
-| technical-writer  | documentation | days_since_review                | 0 ⬇   | ▅▆█▁▁▁▁▁▁▃▁▁▁ |
-| technical-writer  | documentation | days_since_oldest_review         | 11 ⬇  | ▁▁▁███▁ |
-| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ████▁██████ |
-| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▁▁▁▁▁▁▁▁▁█▁▁▁ |
-| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▁▅▅█▁▁▂▂▂▁▁▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▂▁▅▂▁▁▁█▁▂▁▁▁ |
+| product-manager   | backlog       | open_issues                      | 5 ✅⬇  | █▄▄▂▂▂▂▁▁▁▁▁▁▁ |
+| product-manager   | backlog       | issues_needing_specs             | 3 ⬆️ reconciled | ██████████▁▁▁▂▂ |
+| product-manager   | backlog       | open_prs                         | 5 ⚠️ above UNPL | ▅█▅▅▅▁▁▁▁▁▁▁▁█ |
+| product-manager   | backlog       | prs_merged                       | 0     | ▁▁█▁▁▁▁▁▁▁▁▁▁ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁▁▁ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▁▁▃▃▆▆█▃▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 2 ⬆️  | ▁▆▃▃▃█▃▃▃▆▆▃▃▆ |
+| security-engineer | audit         | open_vulnerabilities             | 0 ✅⬇ | █▁▁▁▁▁▁▁▁▁▁▁█▁ |
+| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH | ▁▁▂▃▅▅▆▆▆▇▇███ |
+| security-engineer | audit         | days_since_topic_audit           | 0 ⬇   | ███▁▁▁▁▁▁▁▁▁▂▁ |
+| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 4d | ▁▃▅▆▆██████ |
+| technical-writer  | documentation | days_since_review                | 0 ⬇   | ▅▆█▁▁▁▁▁▁▃▁▁▁▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 7 ⬇   | ▁▁▁███▁▁ |
+| technical-writer  | documentation | accuracy_errors                  | 11    | ▁▁█▁▁▁▁▁▁▃▁▁▃▃ |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ████▁███████ |
+| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▁▁▁▁▁▁▁▁▁█▁▁▁▁ |
+| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▁▅▅█▁▁▂▂▂▁▁▁▁ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▂▁▅▂▁▁▁█▁▂▁▁▁▁ |
+| release-engineer  | release       | ci_status_green                  | 1     | ████████████████ run_above 38 |
+| release-engineer  | release-sla   | release-sla                      | n=1 → n=4 tonight (Exp 22b) | ▁ |
 
 **XmR process limits (2026-04-25, storyboard-W17-day6):**
 
