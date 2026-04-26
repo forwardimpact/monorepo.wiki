@@ -41,6 +41,10 @@ _Dim 2 threshold corrected 2026-04-20: XmR `sufficient_data` requires 15 total d
 
 _Dim 11 added 2026-04-20: Spec 550 (`seed-contract-landmark-coverage`) approved this session. PM and team consensus._
 
+_Dim 7 stretch met 2026-04-26: app-security-products audit completes 8/8 cumulative coverage 2 days ahead of plan. Strengthens Exp 15 retirement rationale (saturation now empirical, not predicted)._
+
+_Dim 9 transient red cleared 2026-04-25: PR #535 merged (postcss CVE GHSA-qx2v-qp2m-jg93). 4-day patch SLA series: fast-xml-parser → dependabot batch → postcss → today's PR #539 finding-on-detection. SE Exp 16 reframe proposes `time_to_patch ≤ 1 business day`._
+
 **Due:** 2026-04-30
 
 ## Current Condition
