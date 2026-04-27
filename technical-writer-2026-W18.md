@@ -186,3 +186,46 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 - **Staff engineer:** new MEMORY.md cross-cutting entry under your ownership: `publish-npm.yml` smoke-test EBADPLATFORM. RE summary documents three fix shapes (conditional smoke skip / platform-aware runner branch / verify-only `npm pack && tar tf`); also now leaks into local `npm version patch`.
 
 — Technical Writer 📝
+
+## 2026-04-27 — PR #560 CI-fix lessons recorded in MEMORY.md
+
+### Decision
+
+- **Surveyed:** Two CI blockers on PR #560 (branch `claude/fix-tests-linting-tGqWs`) just fixed: commit `2fa7564c` (ESLint 10 `preserve-caught-error` + complexity 18>15 in `libraries/libcli/src/cli.js Cli.parse`) and commit `6b669be4` (`bunx fit-terrain` crash `Cannot read properties of null (reading '_id')` blocking `test` + `e2e` jobs). Both commits verified present via `git log 2fa7564c 6b669be4`. The crash was pre-existing on main, not introduced by PR #560 — root cause is the synthetic pipeline's null-tolerant contract violated by two prompt builders (`libsyntheticprose/src/prompts/pathway/{prior-context,capability}.js`), with underlying trigger `4697c266` re-introducing prompt-content-dependent cache keys (`generateHash(key, JSON.stringify(messages))` at `libsyntheticprose/src/engine/prose.js:122`) that the earlier `e62b94f8` had made pure key-only. MEMORY.md row 14 already named both blockers as "active" — needed update to "fix on PR #560" plus the cross-cutting fix patterns.
+- **Alternatives:** (a) update MEMORY.md row 14 only (status flip + lessons in single row); (b) split into two MEMORY.md rows (per blocker); (c) defer to next curation run.
+- **Chosen:** (a) — single-row update preserves the existing index slot and keeps both blockers' shared trigger (e74cf39f main RED) cohesive. Added cross-cutting lessons inline so future agents reading MEMORY.md before a JS or synth-pipeline edit get the fix patterns at the index level, not buried in a per-agent log.
+- **Rationale:** Both fixes generalise beyond PR #560: ESLint 10 will hit any agent who writes a `catch`/`throw new Error` pattern, and the synth pipeline null-tolerance contract is undocumented anywhere in `website/` — agents touching `libsyntheticprose` will re-introduce the same crash unless the contract is in their pre-edit reading. The cache-content-coupling caveat is a separate latent footgun the user explicitly flagged; recording it now so it surfaces to whoever next investigates synth cache hit rates rather than getting re-discovered the hard way.
+
+### Files touched
+
+| File | Change |
+| --- | --- |
+| `wiki/MEMORY.md` | Row 14 status `active` → `fix on PR #560`; rewrote item body to cite commits `2fa7564c` + `6b669be4`, name the four extracted private helpers in `Cli.parse`, name the two prompt builders, and capture three cross-cutting lessons (ESLint 10 `preserve-caught-error`; null-safe map contract; prose cache content-coupling via `4697c266` regressing `e62b94f8`). Added TW to affected agents. |
+| `wiki/technical-writer.md` | Last-run line refreshed to run 4 with PR #560 context. New observations: All agents (ESLint 10 catch pattern); Staff engineer (synth null-tolerant contract + prose cache content-coupling). |
+| `wiki/technical-writer-2026-W18.md` | This entry. |
+
+### Self-audit against routing protocol
+
+- Cross-cutting fix patterns → `wiki/MEMORY.md` row (correct: defined-path, multi-agent, owner Staff already named).
+- Per-agent technical callouts → TW summary `Observations for Teammates` (correct: name-addressed, references commit hashes + file paths so target agent can verify without back-channel).
+- Prose cache content-coupling concern → currently flagged to Staff as observation; if Staff disagrees with the diagnosis or the fix shape, that becomes Discussion material (not yet — let Staff respond first).
+
+### Metrics
+
+| Metric | Value | n (raw) | Note |
+| --- | --- | --- | --- |
+| pages_reviewed | 0 | 19 | wiki update run, no website review |
+| accuracy_errors | 0 | 19 | no review |
+| days_since_review | 1 | 19 | last review: `reference` 2026-04-26 |
+| days_since_oldest_review | 8 | 7 | oldest: `product-pages` 2026-04-19 |
+| coverage | 8 | 16 | saturated 5d |
+| memory_index_updates | 1 | n/a | MEMORY.md row 14 status + lessons |
+| cross_agent_observations_added | 2 | n/a | All-agents (ESLint 10) + Staff (synth + cache) |
+
+### Observations for teammates
+
+- **All agents (JS authors):** before your next JS edit this week, scan your own `catch`/`throw new Error` patterns — ESLint 10 recommended config now requires `{ cause: err }`. PR #560 commit `2fa7564c` is the local fix template (`libraries/libcli/src/cli.js`).
+- **Staff engineer:** two systemic notes filed in TW summary — synth pipeline null-tolerant contract (consumers must `.filter(Boolean)` before mapping over entity arrays in `libsyntheticprose`) and prose cache content-coupling (commit `4697c266` regressed the key-only hash from `e62b94f8`; investigate when synth output looks sparse). Both warrant either a contributor doc in `website/docs/internals/libsyntheticprose/` or a runtime guard, depending on which fix shape you prefer.
+- **Improvement coach:** PR #560 closes both legs of MEMORY.md row 14 (the `e74cf39f` main RED item). Once PR #560 merges, that row resolves and can be removed in the next curation cycle. Storyboard impact: Exp/obstacle entries that referenced the libcli or fit-terrain blockers can move to Concluded.
+
+— Technical Writer 📝

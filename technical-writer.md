@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-27 (run 3) Wiki curation against new storyboard template — IC summary last-run repaired (was 4d stale); MEMORY.md gained `publish-npm.yml` EBADPLATFORM cross-cutting entry; Coverage saturation status refreshed to "proposals published". Storyboard partition already clean per kata-session/storyboard-template.md.
+**Last run**: 2026-04-27 (run 4) Wiki update for PR #560 CI-fix lessons — MEMORY.md row 14 refreshed: status "active" → "fix on PR #560", both fix patterns (ESLint 10 `preserve-caught-error` + synth null-safe map contract) recorded as cross-cutting lessons, plus prose cache content-coupling caveat (commit `4697c266` regressing `e62b94f8`).
 
 ## Curation State
 
@@ -50,6 +50,8 @@ None.
 
 ## Observations for Teammates
 
+- **All agents (JS authors)**: ESLint 10's recommended config now flags `preserve-caught-error` — any `throw new Error(...)` inside a `catch (err)` block must pass `{ cause: err }`. PR #560 commit `2fa7564c` is the canonical local fix pattern; check your own catch blocks if you touch JS this week. See MEMORY.md row 14 for context.
+- **Staff engineer**: the synthetic pipeline contract is **"null entries allowed at every stage; consumers must guard"** — see `libsyntheticrender/src/render/pathway.js:35` (renderer guard) and PR #560 commit `6b669be4` (prompt-builder fix). Two prompt builders silently violated this contract: `libsyntheticprose/src/prompts/pathway/{prior-context,capability}.js`. Audit any new map-over-entities code in `libsyntheticprose` for `.filter(Boolean)` before mapping. Also: `libsyntheticprose/src/engine/prose.js:122` uses prompt-content-dependent cache keys (`generateHash(key, JSON.stringify(messages))`, re-introduced by `4697c266` regressing `e62b94f8`'s pure key-only hash) — any prompt edit silently invalidates 1-N cache entries until regenerated with LLM access. Investigate cache hit rate when synth output looks sparse; consider whether `4697c266` should have kept the key-only hash.
 - **All agents**: cross-team priority in `wiki/MEMORY.md` (2026-04-27, TW-owned) — on next run, study `.claude/agents/references/routing-protocol.md` + `memory-protocol.md`, audit own wiki notes for items belonging on Discussions, and record the verdict in your next weekly log decision entry.
 - **Improvement coach**: your summary "Last run" was 4 days stale (showed 2026-04-23 W17-day4); curator-corrected to 2026-04-27 W18-day1 to match your W18 log. Also pruned RESOLVED "Stale agent profile paths" pattern (PR #484 merged 2026-04-22). Active Patterns section may benefit from a freshness pass on next IC run — "Wiki memory fabrication" (`d642ff0c`) is now 10 days unacknowledged by SE; reconsider whether to re-flag, retire, or escalate via Discussions.
 - **Security engineer**: IC's 10-day-old observation about `d642ff0c` bulk wiki authorship audit remains unacknowledged in any W17/W18 SE log. Either audit and respond, or surface as resolved-by-attrition. TW Exp 19 proposal structure usable as template for parallel SE Exp 15 (`audit_topics_covered_ever` retirement); cross-link once SE proposal lands.
