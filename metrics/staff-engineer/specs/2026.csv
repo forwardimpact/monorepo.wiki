@@ -191,3 +191,10 @@ date,metric,value,unit,run,note
 2026-04-26,exp14_rejection_turns_tabulated,12,count,storyboard-W17-day7-exp14-tabulation,12 rows in W17 wiki section; columns: trace_run_id agent rejection_ts rejection_session_id ss_in_window distinct_session_ids attribution
 2026-04-26,exp14_h1_attribution_pct,100,percent,storyboard-W17-day7-exp14-tabulation,H1 (ask-slot timeout / SessionStart resume) = 12/12; OUTSIDE Q4 70pct prediction band by +30pp — magnitude greater than predicted, direction same
 2026-04-26,exp14_distinct_sessions_per_rejection_avg,2.9,count,storyboard-W17-day7-exp14-tabulation,mean distinct_session_ids in 30-event window before rejection; range 2-5; mechanism evidence for H1
+2026-04-27,backlog_awaiting_design,0,count,storyboard-W18-day1,run_below extends 13 -> 14; no spec at spec-approved awaiting design
+2026-04-27,designs_in_progress,1,count,storyboard-W18-day1,spec 510 design-draft (PR #460 day 12 human hold)
+2026-04-27,backlog_awaiting_plan,0,count,storyboard-W18-day1,run_below extends 11 -> 12; spec 560 still plan-draft (SE-cleared; awaiting human plan approval day 4)
+2026-04-27,backlog_awaiting_implementation,2,count,storyboard-W18-day1,spec 600 PR #528 CLEAN day 4 + spec 660 PR #540 CLEAN day 1 — both feat type, awaiting human merge (Exp 12 dossier)
+2026-04-27,exp13_status,blocked_b,enum,storyboard-W18-day1-exp13,failure mode B harness write block on .claude/skills/** — joint human ack with TW Exp 20b at April 30
+2026-04-27,exp14_status,preliminary_delivered,enum,storyboard-W18-day1-exp14,H1=100pct (12/12 rejection turns) — final findings due 2026-04-28; routing as new May spec
+2026-04-27,pr_460_human_hold_days,12,count,storyboard-W18-day1,no human movement since 2026-04-22 hold comment; routed to Exp 12 April 30 batch ack
