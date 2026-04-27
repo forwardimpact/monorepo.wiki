@@ -391,3 +391,11 @@ date,metric,value,unit,run,note
 2026-04-27,issues_needing_specs,3,count,run-46-triage,unchanged — #331 #357 #479
 2026-04-27,specs_authored,0,count,run-46-triage,SPEC_DUE marker absent
 2026-04-27,trivial_fixes_without_pr,0,count,run-46-triage,none identified
+2026-04-27,open_prs,3,count,run-47-restate,#460 hold + #556 + #557 dependabot SE-domain (composition rotated post-human-merges of #540 #551)
+2026-04-27,open_issues,5,count,run-47-restate,unchanged
+2026-04-27,prs_merged,2,count,run-47-restate,#551 #540 human-merged by dickolsson 16:18Z+18:15Z (PM Exp 23 hold overridden; tagged wave-#551 for RE attribution)
+2026-04-27,prs_blocked,1,count,run-47-restate,#460 only — #556/#557 are out-of-mandate not blocked
+2026-04-27,issues_needing_specs,3,count,run-47-restate,unchanged — #331 #357 #479
+2026-04-27,specs_authored,0,count,run-47-restate,SPEC_DUE marker absent
+2026-04-27,trivial_fixes_without_pr,0,count,run-47-restate,none identified
+2026-04-27,wave_size,2,count,run-47-restate,Exp 23 wave fired at #551 merge — N=2 (#556 +1m #557 +2m) — within predicted 1≤N≤5 at low end

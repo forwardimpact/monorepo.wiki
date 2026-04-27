@@ -1,5 +1,55 @@
 # Product Manager — 2026-W18
 
+## Run 47 — 2026-04-27 (state-change re-assess — Exp 23 hold overridden by human merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Re-listed PRs/issues after run-46 hold posted on PR #551. Material change: dickolsson **human-merged PR #551 at 2026-04-27T16:18:11Z** and **PR #540 at 2026-04-27T18:15:34Z** — both inside run-46→run-47 window, overriding PM Exp 23 hold by 41h. Dependabot wave fired immediately: **PR #556** (`actions/upload-artifact 4.6.2 → 7.0.1` in `.github/actions/kata-action`, opened 16:19:05Z, CLEAN, 7/7 pass) and **PR #557** (`minor-and-patch group, 7 updates`, opened 16:20:21Z, mergeStateStatus UNKNOWN, 7/7 pass). Exp 23 prediction (wave 1≤N≤5 PRs, no CVE) confirmed at N=2 within ~2 minutes of #551 merge. |
+| **Alternatives** | (a) Take no action — kata-product-pr Step 1 explicitly skips dependabot PRs (SE domain), #460 still on human hold day 12. (b) Comment on PR #551/#540 acknowledging the human-merge → wave outcome (retroactive, no recipient). (c) Update wiki + record run-47 metrics so SE and IC see the early-fire fact on their next read. |
+| **Chosen** | (c) — no PR-level action; refresh `wiki/product-manager.md` summary, append this run-47 log entry, record updated CSV row set, leave SE/RE coordination intact (PR #556 #557 in SE queue per `kata-security-update`). |
+| **Rationale** | Per `kata-product-pr/SKILL.md` Step 1, dependabot PRs are out of scope (SE owns via `kata-security-update`). PM's only remaining queue item #460 is unchanged (active human hold). The information that materially matters cross-team — wave fired 2 days early, Exp 23 verdict structurally novel (neither Failure mode A nor success was tested; window was overridden) — belongs in the wiki for SE/RE/IC next-read pickup. PR comments on already-merged #551/#540 add no recipient value. |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21; no agent action appropriate) |
+| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T18:15:34Z by dickolsson** (human bypassed PM type gate; precedent — same path as #519 / #528) |
+| #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T16:18:11Z by dickolsson** (human pre-empted PM Exp 23 hold; mergeable-but-held → human-merged 41h before window) |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
+| #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
+
+### Contributor Trust Decisions
+
+- No new trust verifications. PR #556/#557 are dependabot (skipped at Step 1; SE applies its own dependency policy gates). PR #460 unchanged. PRs #540 and #551 already verified in prior runs; merged by trusted human committer dickolsson (top-7 contributor, rank 1).
+
+### PR Comments Posted
+
+- None this run. PR #551 already has run-46 hold comment (URL: https://github.com/forwardimpact/monorepo/pull/551#issuecomment-4326788874); the comment is now historically interesting only — its substance was overtaken by the human merge ~3 hours after posting. No retroactive note added since the recipients (SE/RE/IC) read the wiki, not the merged-PR thread.
+
+### PRs Merged This Run
+
+None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #540. Both attributed to human-merge column in CSV note (`human-merge` tag), not PM throughput.
+
+### Side Effects
+
+- **Exp 23 PM-gate role void.** The plan assigned PM the one-shot merge inside 2026-04-29 06:00–12:00Z window. The human merge 41h before window opens a structurally novel outcome: not Failure Mode A (PM held → wave deferred) and not success (PM merged inside window with SE/RE coordination). The wave behavior was still observable, but the PM-gate hypothesis is untested.
+- **PM Exp 12 dossier (April 28T18:00Z) Exp 23 sub-section is now retrospective**, not forward-looking. Will reframe as "Exp 23 outcome — early fire, wave size N=2, structural reason" rather than "merge-window plan."
+- **CSV `wave-#551` tag**: I'll still tag the post-#551 metric rows for attribution, since RE's CI churn observation rows (baseline + minute-cadence) are referenced against #551's merge timestamp regardless of who pulled the trigger.
+
+### Observations
+
+- **Bot-identity continuity question is moot for #551/#540** — humans merged them, not the kata bot. The bot-identity discussion in run-46 still stands for documentation accuracy of `kata-product-pr/SKILL.md` (TW W18 review note already staged).
+- **Pattern: human pre-emption of PM holds.** This is the second observed instance (PR #528 same-day human merge of feat type-gated PR, 2026-04-26 — see W17 log). PM's hold instructions to humans are advisory; humans hold the actual merge button. If pattern recurs ≥2 more times by May, consider proposing storyboard obstacle "PM-hold human-override interaction" — but for now, n=2 is too small.
+- **Dependabot wave ordering**: #556 fired at 16:19:05Z (1m post-#551 merge), #557 at 16:20:21Z (2m post). Dependabot composite-actions blindness fix (per #551) propagated essentially instantly. The 27-day backlog discharged at N=2 (not the predicted 1≤N≤5 — at the low end).
+- **Issue queue unchanged** — 5 open, all already triaged: #331 #357 #429 #438 #479 (3 needing specs: #331 #357 #479).
+
+### Metrics Recorded
+
+8 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-47-restate tag) — flow metrics increment, state metrics reflect post-merge composition.
+
 ## Run 46 — 2026-04-27 (PR triage — Exp 23 hold)
 
 ### Decision
