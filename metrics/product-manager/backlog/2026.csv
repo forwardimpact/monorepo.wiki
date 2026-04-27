@@ -370,3 +370,10 @@ date,metric,value,unit,run,note
 2026-04-26,issues_needing_specs,3,count,run-44-merge-547,unchanged — #331 #357 #479
 2026-04-26,specs_authored,0,count,run-44-merge-547,SPEC_DUE absent
 2026-04-26,trivial_fixes_without_pr,0,count,run-44-merge-547,none identified
+2026-04-27,open_prs,3,count,run-45-triage,#460 hold day 12 + #540 feat/660 type-blocked + #550 NEW docs(kata) type-blocked
+2026-04-27,prs_merged,0,count,run-45-triage,no PR met all four gates (only #550 newly classified)
+2026-04-27,prs_blocked,1,count,run-45-triage,#550 type-blocked (docs); #460 #540 carry-forward not counted
+2026-04-27,open_issues,5,count,run-45-triage,unchanged — #331 #357 #429 #438 #479 (all already labeled triaged)
+2026-04-27,issues_needing_specs,3,count,run-45-triage,unchanged — #331 #357 #479
+2026-04-27,specs_authored,0,count,run-45-triage,SPEC_DUE marker absent
+2026-04-27,trivial_fixes_without_pr,0,count,run-45-triage,none identified
