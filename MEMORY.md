@@ -11,6 +11,7 @@ schema and governance. Cap: 10 active entries.
 | Coverage metric saturation — TW Exp 19 (`coverage` → `days_since_oldest_review ≤ 14d`) + SE Exp 15 (`audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d`) proposals published; April 30 ratification | TW, SE, IC | IC | proposals published | 2026-04-22 |
 | Audit own wiki notes against new coordination/routing protocol — promote open questions to GitHub Discussions where appropriate (refs: `.claude/agents/references/routing-protocol.md`, `memory-protocol.md`, PRs #549/#550) | All | TW | active | 2026-04-27 |
 | `publish-npm.yml` smoke-test EBADPLATFORM — `npm install <tarball>` on `ubuntu-latest` cannot resolve `os: ["darwin"]` packages; structurally blocks libmacos@v0.1.0 + basecamp@v2.13.0 from shipping v1 and breaks local `npm version patch`. Code-level workflow change required (out of RE mandate). | RE, Staff, PM, SE | Staff | active | 2026-04-27 |
+| Main CI RED on `e74cf39f` — two distinct code-level blockers: (1) `df9f6bce` (D. Olsson direct-to-main) introduced libcli/cli.js lint failures (preserve-caught-error line 74 + complexity 18>15 line 40, parse() refactor required); (2) PR #540 merge `3029d656` introduced fit-terrain Test runtime regression `Cannot read properties of null (reading '_id')` during disciplines generation — base-drift (PR CI 16h stale at merge). Release blocked. `bun run check:fix` inert. RE stopped per protocol. | RE, Staff, PM, SE, IC | Staff | active | 2026-04-27 |
 
 ## Storyboard
 

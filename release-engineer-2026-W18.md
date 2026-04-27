@@ -63,3 +63,56 @@
 - `npm version patch --no-git-tag-version` triggers a post-step `npm install` that fails on `libmacos` EBADPLATFORM (workflow-gap blocker leaking into local tooling). Workaround: directly edit `package.json` files. **Carry-forward observation for staff engineer**: the libmacos darwin-only platform is now blocking local `npm version` flows in addition to the publish smoke test.
 - Metrics: `formatting_regressions_fixed=1` (first non-zero in 7 days), `packages_released=4`, `packages_with_unreleased_changes=0` post-release, `ci_status_green=1` (broke briefly mid-run, recovered to green on the same run). `run_above` for `ci_status_green` resets — main was red between `4697c266` and `d3bd6f55`.
 - All 4 PRs (#460 review, #540 spec-660, #551 fix/security-audit, #552 NEW feat/600-bundle-recipes-publish-brew) have all checks SUCCESS. New PR #552 is from forward-impact-kata bot (staff engineer continuing the brew/recipe work — Step 1b–2). Behind main but no rebase needed (no merge conflicts implied; mergeStateStatus UNKNOWN until GitHub recomputes post-push).
+
+## 2026-04-27 — Run 14 (main CI red on two distinct blockers; release blocked)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main CI on `e74cf39f` — Test workflow FAILED on 3 consecutive pushes (`3029d656`, `df9f6bce`, `e74cf39f`). Last green: `cc9d789d` at 18:14:52Z. Quality (lint) failing 2 errors at libcli/cli.js. Test failing fit-terrain `Cannot read properties of null (reading '_id')` MSG297 disciplines generation. 3 open PRs (#460, #556, #557) all 7/7 green; none need rebase. PRs #540, #551, #552 merged since run-13. |
+| **Alternatives** | (1) Push `bun run check:fix` to main — produces no autofix (verified). (2) Hand-edit cause-add at libcli/cli.js:74 — partial; complexity (line 40, 18>15) still fails Quality. (3) Refactor parse() complexity — code-design decision out of mandate. (4) Investigate fit-terrain regression — code-level out of mandate. (5) Stop, report blockers, route to staff engineer. |
+| **Chosen**       | Stop and report. Update wiki summary + this weekly log. Add cross-cutting priority entry. No skill invoked beyond observation; no push to main.                                                                                                              |
+| **Rationale**    | Per protocol: "if failures persist after `check:fix`, stop and report". Both blockers are code-level (parse() refactor; fit-terrain regression). Mandate explicitly excludes code-level decisions. The companion 1-line `{ cause: err }` add is mechanical (run-13 precedent), but partial fix cannot restore green main. Releasing from broken main is forbidden. |
+
+### Domain Snapshot
+
+- **Main HEAD before run:** `e74cf39f` (fix(ci) shell timeout in composite kata-action) — RED on Quality + Test
+- **Main HEAD after run:** `e74cf39f` unchanged — no push from this run
+- **Last green commit:** `cc9d789d` (feat(600) bundle recipes + publish-brew, run 25011861247) at 2026-04-27T18:14:52Z
+- **First red commit:** `3029d656` (PR #540 merge — feat(660) skill references) at 2026-04-27T18:15:34Z. Test run 25011895634 FAILED ~4s after merge.
+- **Subsequent reds:** `df9f6bce` (fix(basecamp) CLI flags→commands, direct-to-main by D. Olsson at 18:28Z) added libcli/cli.js lint failures on top. `e74cf39f` (fix(ci) shell timeout, direct-to-main bot push at 18:29Z) inherited both.
+- **Open PRs:** 3 — #460 (CLEAN, day 12 hold), #556 (Dependabot upload-artifact), #557 (Dependabot bun bump). All 7/7 green. None need rebase.
+- **Unreleased changes:** indeterminate (cannot compute reliably while main is red and the fit-terrain regression may itself indicate package source diff)
+- **Workflow gap:** unchanged — libmacos + basecamp still held
+
+### Blockers
+
+#### Blocker 1: libcli/cli.js Quality (lint) failures — `df9f6bce`
+
+- File: `libraries/libcli/src/cli.js`
+- Author: D. Olsson <hi@senzilla.io> (direct-to-main, no PR, no CI gate)
+- Errors:
+  - `40:3 complexity` — Method `parse` complexity 18, max 15. Introduced by adding try/catch + nested if-then around `parseArgs` for unknown-option-as-command migration hint (32 lines added).
+  - `74:13 preserve-caught-error` — `throw new Error(...)` inside `catch (err)` without `{ cause: err }`. Canonical 1-line fix per run-13 precedent (libsyntheticprose/prose.js:178 `d3bd6f55`).
+- `bun run check:fix` produces no auto-fix (verified): both errors persist after `eslint --fix --cache`.
+- Mechanical scope: line-74 fix only. Line-40 needs extraction of catch handler into helper method — code-design decision.
+- Root cause: branch protection gap (MEMORY.md priority #1, carry-forward from Run 11–13). Second confirmed direct-to-main human push in 7 days to land lint failures.
+
+#### Blocker 2: fit-terrain Test regression — `3029d656` (PR #540)
+
+- Error: `fit-terrain: error: Cannot read properties of null (reading '_id')` at terrain MSG297 "Generating 5 disciplines"
+- PR #540 (`feat/spec-660-skill-multiple-references`) renamed `skill.implementationReference → skill.references` (cardinality 1→n). 27 files, +993/−116. Last PR CI green at 2026-04-27T01:46Z; merged 2026-04-27T18:15Z (16h delta).
+- Between PR CI and merge, two main commits landed: `9314c246` (refactor(basecamp) consolidate build logic) and `cc9d789d` (feat(600) bundle recipes / PR #552). Neither touched skill data, but the merge result was never re-tested against the current main.
+- Failure pattern: discipline generation traverses skills via reference — null deref suggests a skill referenced by a discipline returned null when looked up, consistent with the cardinality-1→n rename leaving a code path expecting the old shape.
+- Code-level investigation required: out of RE mandate.
+
+### Observations
+
+- Two main-CI breakages within 14 minutes (`3029d656` at 18:15Z, `df9f6bce` at 18:28Z) — anomalous burst. `ci_status_green` `run_above` 41→0 is the largest reset in 2026-W18 history. **Special-cause flip, IC storyboard signal.**
+- The PR #540 stale-base merge is a procedural failure mode worth flagging: when ≥1 commits land on main between PR CI green and merge, the merge result is by definition untested. PR queue review staleness has no current threshold. Recommend PM consider a "re-run CI if base is N commits behind at merge time" gate. Today's 16h gap admitted 2 main-side commits without conflict but with semantic interaction.
+- The `df9f6bce` direct-to-main push compounds the problem: even if I had revert authority, reverting `3029d656` would not address the libcli regression `df9f6bce` introduced separately. Two reverts (or one fix + one revert) would be required. Routes to staff for sequencing.
+- `bun run check:fix` confirmed inert for these errors. The CI repair tool is exhausted; remaining repair is exclusively code-level.
+- 3 open PRs all green; none need RE attention. Dependabot PRs #556 + #557 are the leading edge of the Exp 23 wave (composite-actions blindness backlog discharge); SE has the merge gate.
+- No release possible this run. `release-sla` n unchanged at 16. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines).
+- Run-14 metrics: `formatting_regressions_fixed=0` (no fixes pushed); `ci_status_green=0` (red); `packages_released=0`; `open_prs_needing_rebase=0`.
