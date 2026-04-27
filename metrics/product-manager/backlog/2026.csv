@@ -384,3 +384,10 @@ date,metric,value,unit,run,note
 2026-04-27,issues_needing_specs,3,count,storyboard-W18-day1,unchanged — #331 #357 #479
 2026-04-27,specs_authored,0,count,storyboard-W18-day1,SPEC_DUE marker absent
 2026-04-27,trivial_fixes_without_pr,0,count,storyboard-W18-day1,none identified
+2026-04-27,open_prs,3,count,run-46-triage,#460 hold day 12; #540 type-blocked; #551 NEW fix(security) all gates pass — held for Exp 23 window
+2026-04-27,open_issues,5,count,run-46-triage,unchanged — #331 #357 #429 #438 #479
+2026-04-27,prs_merged,0,count,run-46-triage,#551 mergeable but held per Exp 23 window 2026-04-29 06:00-12:00Z
+2026-04-27,prs_blocked,2,count,run-46-triage,#460 hold #540 feat-blocked; #551 not blocked but held
+2026-04-27,issues_needing_specs,3,count,run-46-triage,unchanged — #331 #357 #479
+2026-04-27,specs_authored,0,count,run-46-triage,SPEC_DUE marker absent
+2026-04-27,trivial_fixes_without_pr,0,count,run-46-triage,none identified
