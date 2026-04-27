@@ -103,3 +103,14 @@ date,metric,value,unit,run,note
 2026-04-26,findings_low,1,count,W17-day7-app-products-audit,slide-main.js dead string branch (latent XSS sink) — fixed in PR #539
 2026-04-26,findings_observations,5,count,W17-day7-app-products-audit,5 info-level observations recorded for future audits (escapeHtml-wrapped innerHTML; posix_spawn; markdown rendering chain)
 2026-04-26,prs_authored,1,count,W17-day7-app-products-audit,PR #539 (pathway renderSlide narrowed to HTMLElement)
+2026-04-27,open_vulnerabilities,0,count,W18-day1-actions-supply-chain-revisit,bun audit + npm audit (with --force) both clean
+2026-04-27,open_prs_dependabot,0,count,W18-day1-actions-supply-chain-revisit,No open Dependabot PRs
+2026-04-27,audit_topics_covered_ever,8,count,W18-day1-actions-supply-chain-revisit,8/8 stretch held; revisit phase active
+2026-04-27,audit_topics_revisit_pass1,1,count,W18-day1-actions-supply-chain-revisit,First revisit pass — actions-supply-chain re-audited 27 days after baseline
+2026-04-27,days_since_topic_audit,0,days,W18-day1-actions-supply-chain-revisit,actions-supply-chain audited today
+2026-04-27,days_since_oldest_audit,8,days,W18-day1-actions-supply-chain-revisit,npm-dependencies now oldest at 2026-04-19
+2026-04-27,findings_high,0,count,W18-day1-actions-supply-chain-revisit,No HIGH findings
+2026-04-27,findings_medium,2,count,W18-day1-actions-supply-chain-revisit,(1) dependabot blind to composite actions; (2) website.yaml spec-160 regression
+2026-04-27,findings_low,1,count,W18-day1-actions-supply-chain-revisit,justfile audit-vulnerabilities recipe missing --force flag
+2026-04-27,findings_observations,4,count,W18-day1-actions-supply-chain-revisit,agent-conversation token-permissions overshoot; floating Docker tags; upload-artifact 3-majors stale; remaining SHAs current
+2026-04-27,prs_authored,1,count,W18-day1-actions-supply-chain-revisit,PR #551 — three trivial fixes for supply-chain audit gaps
