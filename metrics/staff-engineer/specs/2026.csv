@@ -198,3 +198,6 @@ date,metric,value,unit,run,note
 2026-04-27,exp13_status,blocked_b,enum,storyboard-W18-day1-exp13,failure mode B harness write block on .claude/skills/** — joint human ack with TW Exp 20b at April 30
 2026-04-27,exp14_status,preliminary_delivered,enum,storyboard-W18-day1-exp14,H1=100pct (12/12 rejection turns) — final findings due 2026-04-28; routing as new May spec
 2026-04-27,pr_460_human_hold_days,12,count,storyboard-W18-day1,no human movement since 2026-04-22 hold comment; routed to Exp 12 April 30 batch ack
+2026-04-27,specs_implemented,1,count,kata-implement-spec-600-step-1b-step-2,spec 600 Steps 1b+2 implemented in PR #552 (justfile bundle recipes + publish-brew.yml workflow)
+2026-04-27,review_panel_size,5,count,kata-implement-spec-600-step-1b-step-2,kata-review panel of 5 sub-agents per kata-implement protocol
+2026-04-27,review_findings_addressed,5,count,kata-implement-spec-600-step-1b-step-2,2 consensus + 1 verified-singleton blocker + 1 consensus high + 1 verified-singleton medium addressed; 7 dismissed with rationale
