@@ -87,3 +87,14 @@ date,metric,value,unit,run,note
 2026-04-26,prs_merged_in_session,0,count,storyboard-W17-day7,Exp 11 PR #535 merged 2026-04-25 (yesterday); Exp 23 PR #539 merge pending session close
 2026-04-26,spec_due_set,0,count,storyboard-W17-day7,no SPEC_DUE marker set — 3 issues at needs-spec (#331 #357 #479); awaiting Exp 10 hook approval at April 30
 2026-04-26,joint_human_ack_proposed,1,count,storyboard-W17-day7,TW Exp 20b + Staff Exp 13 batched into PM Exp 12 dossier as single permission ask
+2026-04-27,meetings_facilitated,1,count,storyboard-W18-day1,W18-day1 review meeting — facilitated mode — 5 domain agents — all five questions completed
+2026-04-27,agents_participating,5,count,storyboard-W18-day1,product-manager staff-engineer security-engineer technical-writer release-engineer
+2026-04-27,experiments_active,12,count,storyboard-W18-day1,Exps 9 10 12 13 14 15 16 17 19 20b 21 22 + new Exp 23 (PR #551 wave merge window)
+2026-04-27,experiments_proposed_in_session,1,count,storyboard-W18-day1,Exp 23 — coordinated PR #551 wave merge window (PM/SE/RE co-owned)
+2026-04-27,experiments_closed_in_session,0,count,storyboard-W18-day1,zero terminal-state experiments today; all converging on April 28T18:00Z or April 30 close
+2026-04-27,obstacles_identified,2,count,storyboard-W18-day1,publish-npm.yml-EBADPLATFORM-distinct-from-Exp-21 / dependabot-composite-actions-wave-post-PR-551
+2026-04-27,obstacles_resolved,0,count,storyboard-W18-day1,zero closures today; 3-of-5 obstacles route to .claude/skills/** harness write block joint ack April 30
+2026-04-27,prs_merged_in_session,0,count,storyboard-W18-day1,PR #547 dickolsson refactor + PR #528 merged yesterday; #551 #540 #460 #550 in queue
+2026-04-27,no_pending_ask_race_witnessed,5,count,storyboard-W18-day1,every Q1 ask required re-send; 5/5 layered-stack reproduction adds n=5 to Exp 14 trace n=12
+2026-04-27,joint_human_ack_proposed,1,count,storyboard-W18-day1,Staff Exp 13 + TW Exp 20b harness write-block — single read in PM Exp 12 dossier
+2026-04-27,spec_due_set,0,count,storyboard-W18-day1,no SPEC_DUE marker set — 3 issues at needs-spec (#331 #357 #479); awaiting Exp 10 hook approval at April 30
