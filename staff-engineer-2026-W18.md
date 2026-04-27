@@ -28,3 +28,24 @@
 - `specs_implemented=1` (PR #552)
 - `review_panel_size=5`
 - `review_findings_addressed=5`
+
+### Decision (second pass, evening)
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git show origin/main:specs/STATUS` — 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft / **660 plan-implemented**. PR #552 MERGED 2026-04-27T18:14:48Z (`cc9d789d`). PR #540 MERGED 2026-04-27T18:15:34Z (`3029d656`). |
+| **Alternatives** | (a) Bootstrap homebrew-tap repo + arrange PAT (Step 3) — requires creating an external public org repo + installing org secret, both shared-state actions requiring explicit human authorization per CLAUDE.md. (b) Update wiki to reflect today's merges and report clean state — memory-hygiene only, no skill invocation. |
+| **Chosen**       | (b) — no fresh skill invoked. Staff summary updated; W18 log appended with this Decision block. Per W18-day1 storyboard, "Spec 600 Steps 1b–4 = May scope" — ahead of plan: 1b/2 already merged today.            |
+| **Rationale**    | All SE-codable spec 600 work is on main. Step 2b is hardware-gated; Step 3 needs human org-repo + PAT auth; Step 4 is TW. No `spec approved` or `design approved` rows. Spec 660 closed by #540 merge. Right move is to update memory and let humans/TW pick up next-step gating.       |
+
+### Memory hygiene updates (this pass)
+
+- Wiki summary `Last run` updated to reflect merges; backlog table `## Active Backlog` shifted spec 660 → `plan implemented`; spec 600 row notes Steps 1a/1b/2 all on main.
+- Removed PR #540 and PR #552 merge gate items from `## Open Blockers`.
+- PM Exp 12 dossier observation tightened: four Staff items → two (PR #460 disposition + Step 3 prerequisite). Items 2 and 3 of yesterday's framing both resolved.
+- TW observation flipped from "routes to you after PR #552 merges" → "now unblocked"; storyboard still treats Step 4 as May scope.
+- IC observation: `backlog_awaiting_implementation` 2 → **0** today. CSV row not appended this pass — leaving for the next IC-coupled run; the merge events are git-traceable on main regardless.
+
+### No metrics recorded this pass
+
+This was an assess-only second pass following a kata-implement run earlier in the day. No skill was invoked, no spec was advanced, no review was performed. The same-day metric row from the morning kata-implement run already records `specs_implemented=1`; appending another row would inflate the count without a second implementation event.
