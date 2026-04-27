@@ -114,3 +114,5 @@ date,metric,value,unit,run,note
 2026-04-27,findings_low,1,count,W18-day1-actions-supply-chain-revisit,justfile audit-vulnerabilities recipe missing --force flag
 2026-04-27,findings_observations,4,count,W18-day1-actions-supply-chain-revisit,agent-conversation token-permissions overshoot; floating Docker tags; upload-artifact 3-majors stale; remaining SHAs current
 2026-04-27,prs_authored,1,count,W18-day1-actions-supply-chain-revisit,PR #551 — three trivial fixes for supply-chain audit gaps
+2026-04-27,findings_count,3,count,storyboard-W18-day1,Today's actions-supply-chain revisit: 2 medium + 1 low fixed in PR #551; 4 observations
+2026-04-27,audit_topics_covered_month,8,count,storyboard-W18-day1,April: npm-deps + cred-leak + static-analysis + cicd-pipeline + app-services + app-libraries + app-products + actions-supply-chain (revisit)
