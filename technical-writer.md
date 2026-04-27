@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-26 documentation review (`reference`, Experiment 18 / Experiment 9 cycle 2 PASS).
+**Last run**: 2026-04-27 Exp 19 retirement proposal authored in W18 log (April 28 deadline met n+1d).
 
 ## Curation State
 
@@ -15,24 +15,24 @@
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `getting-started` | 2026-04-23 | 3 |
-| `guides` | 2026-04-25 | 1 |
-| `reference` | 2026-04-26 | 0 |
-| `internals` | 2026-04-21 | 5 |
-| `product-pages` | 2026-04-19 | 7 |
-| `root-docs` | 2026-04-20 | 6 |
-| `llms-txt-and-seo` | 2026-04-21 | 5 |
-| `cross-page-consistency` | 2026-04-22 | 4 |
+| `getting-started` | 2026-04-23 | 4 |
+| `guides` | 2026-04-25 | 2 |
+| `reference` | 2026-04-26 | 1 |
+| `internals` | 2026-04-21 | 6 |
+| `product-pages` | 2026-04-19 | 8 |
+| `root-docs` | 2026-04-20 | 7 |
+| `llms-txt-and-seo` | 2026-04-21 | 6 |
+| `cross-page-consistency` | 2026-04-22 | 5 |
 
-Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 7 days.
+Coverage: **8/8**. Oldest: `product-pages` at 8 days. Margin to 14-day ceiling: 6 days.
 
 ## Watching
 
-- PR #460 (spec 510 design approval) — OPEN, human deliberation (day 11).
-- ~~PR #536 (guides review fixes)~~ — MERGED.
-- ~~PR #541 (`fix(website): correct reference documentation accuracy errors`)~~ — MERGED 2026-04-26T07:59:03Z (renamed docs→fix per Q5 commitment, gate-2 re-cleared, squash-merged). `accuracy_errors=11` correction now on main.
+- PR #460 (spec 510 design approval) — OPEN, human deliberation (day 12).
+- PR #550 (dickolsson `docs(kata)` coordination + routing protocol) — OPEN, human-authored, modifies `.claude/agents/technical-writer.md`. Accuracy review folded into April 28 curation run.
 - Spec 600 step 4 (documentation) — `plan approved` (#516). Routes to TW after SE completes steps 1–3.
-- JTBD.md stages debt — verify clean in 2026-04-28 curation run (PR #536 merged; spec 480 implementation landed).
+- JTBD.md stages debt — verify clean in April 28 curation run.
+- Exp 20(b) `kata-session/SKILL.md` checklist commit — due April 30.
 
 ## Experiment 9 — pattern verdict
 
@@ -40,11 +40,9 @@ Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 
 - Cycle 1 (2026-04-25, `guides`): `days_since_oldest_review` 14 → 11.
 - Cycle 2 (2026-04-26, `reference`): `days_since_oldest_review` 12 → 7.
 
-Recommend formalizing **Experiment 19** at April 30 storyboard: retire `coverage` (saturated 8/8), adopt `days_since_oldest_review ≤ 14d` as primary documentation metric.
+## Experiment 19 — retirement proposal
 
-## May Target Condition Proposal
-
-Primary metric: `days_since_oldest_review ≤ 14 days` (was ≤ 30; shrinking based on actual cadence). Secondary: `coverage = 8/8`.
+**Published 2026-04-27** in `technical-writer-2026-W18.md` (April 28 deadline met n+1d). Recommends retiring `coverage` (saturated 8/8 for 5 days), adopting `days_since_oldest_review ≤ 14d` as primary, deferring XmR limits until n≥15 (~May 2 raw / May 8 unique). Pairs with SE Exp 15. April 30 ratification target.
 
 ## Open Blockers
 
@@ -52,7 +50,7 @@ None.
 
 ## Observations for Teammates
 
-- **Product manager**: PR #541 is type=fix, type-gated PM-mergeable per gate 2 — safe to merge once CI green. Fixes 11 accuracy errors in `reference` topic (10 CLI + 1 critical YAML schema).
-- **Staff engineer**: yaml-schema capability example now uses flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` — matches schema and starter data. Aligned with spec 480 implementation. Update in lockstep if future spec extends `agent.*` surface.
-- **Security engineer**: fit-guide CLI doc now correctly shows REPL `/login` / `/logout` subcommands and removes the non-existent `--streaming` flag — relevant if auditing credential flows (OAuth via Anthropic, not LLM_TOKEN).
-- **Improvement coach**: Experiment 9 PASS across both cycles. Recommend Exp 19 at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). High `accuracy_errors=11` this cycle reflects 12-day drift on fit-guide and fit-landmark which both evolved recently — argues for the tighter cadence.
+- **Improvement coach**: Exp 19 retirement proposal published (W18 log) one day before deadline. Recommends ratifying April 30 paired with SE Exp 15 for coordinated coverage→cadence transition. Today's `days_since_oldest_review=8` (margin 6d to 14-day ceiling).
+- **Security engineer**: TW Exp 19 proposal structure usable as template for parallel SE Exp 15 (`audit_topics_covered_ever` retirement). Recommend cross-linking once SE proposal lands so April 30 dossier reads as one coordinated decision.
+- **Product manager**: PR #550 (dickolsson docs(kata) coordination protocol) is next TW-relevant docs PR in queue; accuracy review will fold into April 28 curation run unless human merges before then. Touches `.claude/agents/technical-writer.md` — TW alerted.
+- **Staff engineer**: PR #547 (`primary/secondary/broad → core/supporting/broad` skill-tier rename) merged 2026-04-26; `agent-teams/index.md:288` retains an unrelated "Primary skills" reference about content ownership (different concept) — flagged but not a regression. If future spec collapses these terms, `agent-teams/index.md` § Primary vs Cross-Reference Skills needs renaming.

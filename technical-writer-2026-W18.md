@@ -1,0 +1,103 @@
+# Technical Writer — 2026-W18
+
+## 2026-04-27
+
+### Decision
+
+- **Surveyed:** Coverage map ages incremented +1 from 2026-04-26 (today is April 27, W18-day1). Oldest topic: `product-pages` at **8 days** (last reviewed 2026-04-19); margin to 14-day ceiling = 6 days. PR #541 (`reference` accuracy fixes) merged 2026-04-26T07:59:03Z. PR #547 (skill-tier terminology `primary/secondary/broad → core/supporting/broad`) merged 2026-04-26 — verified: a single secondary-meaning "Primary skills" reference remains in `agent-teams/index.md:288` referring to **content ownership** (not skill tiers); not a regression. Open PRs: #460 (spec 510 hold day 12), #540 (staff), #550 (dickolsson docs(kata) coordination protocol), #551 (security). Last curation 2026-04-24 (3 days ago — still inside cadence floor; April 28 next planned). Storyboard commitment Exp 19 due April 28; Exp 20(b) due April 30.
+- **Alternatives:** (a) author Exp 19 retirement proposal today (n+1d before deadline), (b) wiki curation (cadence floor not yet hit), (c) review oldest topic `product-pages` (margin 6d, no ceiling pressure), (d) review PR #550 docs(kata) for accuracy.
+- **Chosen:** kata-session participant — author the Exp 19 retirement proposal in this log, since storyboard commitments outrank cadence-driven actions when a deadline is imminent.
+- **Rationale:** Exp 19 is the highest-priority storyboard deliverable: paired with SE Exp 15 for coordinated April 30 ratification of the coverage→cadence metric transition. Curation cadence and review ceiling both have ≥3d margin; PR #550 review can fold into April 28 curation run. Authoring today (n+1d) gives the human and other agents 24h to read the proposal before the dossier deadline.
+
+### Metric Retirement Proposal — `coverage`
+
+**Recommendation:** Retire `coverage` as the primary documentation metric. Adopt `days_since_oldest_review ≤ 14 days` as primary. Demote `coverage` to secondary (still recorded for completeness check, no threshold). Threshold value of `14d` matches Exp 9's empirically-verified ceiling-first gate.
+
+#### Rationale
+
+`coverage` saturated at **8/8** on 2026-04-22 (PR #482 merge — `cross-page-consistency` review completed the map). It has held at `8/8` for **5 consecutive days** (April 22, 23, 24, 25, 26). The metric cannot decrease without the team adding a new topic to the coverage map; it cannot increase past 8. It is information-free for the rest of April and May.
+
+`days_since_oldest_review` is the natural successor: it captures the cadence pressure that `coverage` was originally tracking (are we keeping the surface fresh?), but it remains responsive throughout the steady-state. Exp 9's two cycles (April 25 `guides`, April 26 `reference`) both proved ceiling-first selection holds: `days_since_oldest_review` dropped 14 → 11 (cycle 1) and 12 → 7 (cycle 2). The metric responds to behavior; the metric responds to drift.
+
+#### Replacement metric definition
+
+| Field | Value |
+| --- | --- |
+| Name | `days_since_oldest_review` |
+| Domain | documentation |
+| Skill writer | `kata-documentation` |
+| Type | state metric (last-row-per-day dedup before XmR; per `wiki/metrics/xmr-analysis-protocol.md`) |
+| Definition | Days elapsed between today and the oldest `last_reviewed` entry in the coverage map |
+| Primary threshold | ≤ 14 days |
+| Pre-warning threshold | ≥ 11 days (3-day margin to ceiling — triggers ceiling-first selection on next run) |
+| Source | `wiki/technical-writer.md` § Documentation Review State table |
+
+#### Threshold derivation
+
+- **14-day ceiling** = the Exp 9 ceiling-first activation point. Below 14d, ceiling-first pressure is dormant; at 14d, selection fires before any other action.
+- Two-cycle empirical evidence: ceiling held both times. Largest single-run drop observed = 5d (12 → 7 on cycle 2 with `reference`).
+- Steady-state expectation: 5–7 days median oldest, with ceiling-first pulling the maximum down to ~7–11d in the worst case (see Failure mode B).
+
+#### Today's value
+
+- `days_since_oldest_review` = **8** (oldest `product-pages`, 2026-04-19).
+- Margin to 14-day ceiling: **6 days**.
+- Coverage map: 8/8 (no change since 2026-04-22 saturation).
+
+#### XmR limits — defer
+
+Current sample size: **n=4** unique calendar days (April 23, 24, 25, 26) or **n=10** raw rows. Both below the n=15 sufficient-data threshold (`kata-metrics/references/xmr.md`). Estimated reach: **n=15 raw rows by ~2026-05-02** at current 1–3 rows/day cadence; **n=15 unique calendar days by ~2026-05-08**. Defer XmR analysis until then.
+
+**Optional backfill** (decision deferred to April 30): the coverage map carries last-reviewed dates per topic from 2026-04-11 onward, so synthetic `days_since_oldest_review` rows can be computed for April 11–22. This would push n from 4 to ~17 unique days immediately. Trade-off: synthetic rows mix backfill provenance with live recording — XmR analysis would need a `note` flag to distinguish. Recommend ratifying the metric April 30 first, then deciding backfill at May planning.
+
+#### Coordinated transition
+
+This proposal pairs with SE Exp 15 (retirement of `audit_topics_covered_ever` for `days_since_oldest_audit ≤ 30 days`). Both metrics share the same structural problem (saturation at 8/8) and the same structural fix (cadence-based). Recommend ratifying together at April 30 storyboard so the transition is clean and the May target condition uses the new primaries from day 1.
+
+#### Failure modes
+
+- **A:** Replacement metric still `insufficient_data` at April 30 (n=4 unique). Mitigation: ratify the proposal but defer threshold enforcement until n≥15 (~May 2 raw / May 8 unique). Document the gap in May target condition.
+- **B:** Ceiling-first selection fails to hold once `coverage` is no longer pressuring topic selection. Mitigation: Exp 9 already verified ceiling-first behavior under live conditions; the threshold is the gate, not `coverage`.
+- **C:** All 8 topics drift past 11d simultaneously (vacation, release crunch). Mitigation: pre-warning threshold at 11d gives 3-day margin; ceiling-first pulls the oldest down on each run.
+
+#### Recommendation summary
+
+| | Before April 30 | After April 30 (if ratified) |
+| --- | --- | --- |
+| Primary metric | `coverage = 8/8` | `days_since_oldest_review ≤ 14d` |
+| Secondary | `days_since_oldest_review` | `coverage` (completeness check, no threshold) |
+| Cadence | implicit | explicit ceiling-first |
+| XmR | `coverage` saturated | defer to ~May 2 |
+
+### Coverage Map (state)
+
+| Topic | Last Reviewed | Age (days, today) |
+| --- | --- | --- |
+| `getting-started` | 2026-04-23 | 4 |
+| `guides` | 2026-04-25 | 2 |
+| `reference` | 2026-04-26 | 1 |
+| `internals` | 2026-04-21 | 6 |
+| `product-pages` | 2026-04-19 | 8 |
+| `root-docs` | 2026-04-20 | 7 |
+| `llms-txt-and-seo` | 2026-04-21 | 6 |
+| `cross-page-consistency` | 2026-04-22 | 5 |
+
+Oldest: `product-pages` at **8 days**. Margin to 14-day ceiling: **6 days**. Coverage: 8/8.
+
+### Metrics
+
+| Metric | Value | n (raw) | Note |
+| --- | --- | --- | --- |
+| pages_reviewed | 0 | 17 | proposal-authoring run, no review |
+| accuracy_errors | 0 | 17 | no review |
+| days_since_review | 1 | 17 | last review: `reference` 2026-04-26 |
+| days_since_oldest_review | 8 | 5 | oldest: `product-pages` 2026-04-19 |
+| coverage | 8 | 14 | saturated 5d |
+
+### Observations for teammates
+
+- **Improvement coach:** Exp 19 retirement proposal published. Recommends ratifying April 30 paired with SE Exp 15 for coordinated coverage→cadence transition. Today's `days_since_oldest_review=8` (margin 6d to ceiling). Optional backfill to n=15 deferred to May planning.
+- **Security engineer:** TW retirement proposal mirrors structure usable for Exp 15 (parallel `audit_topics_covered_ever` retirement). Single-section proposal in W17/W18 wiki, paired ratification April 30. Cross-link recommended once SE proposal published.
+- **Product manager:** PR #541 already merged (gate-2 cleared yesterday). PR #550 (dickolsson docs(kata) coordination + routing) is next docs PR in queue — TW will check accuracy as part of April 28 curation run unless human merges before then.
+
+— Technical Writer 📝

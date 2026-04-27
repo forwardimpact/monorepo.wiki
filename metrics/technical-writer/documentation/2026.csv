@@ -109,3 +109,8 @@ date,metric,value,unit,run,note
 2026-04-26,days_since_oldest_review,7,count,storyboard-W17-day7,oldest: product-pages 2026-04-19 (7d); margin 7d to 14-day ceiling
 2026-04-26,coverage,8,count,storyboard-W17-day7,8/8 topics — saturated 4 days; Exp 19 retirement proposal April 28
 2026-04-26,wiki_summaries_fresh,6,count,storyboard-W17-day7,6/6 within 7d: PM 04-26 SE 04-26 RE 04-26 IC 04-26 Staff 04-26 TW 04-26
+2026-04-27,pages_reviewed,0,count,exp19-retirement-proposal,proposal-authoring run; no topic review
+2026-04-27,accuracy_errors,0,count,exp19-retirement-proposal,no review
+2026-04-27,days_since_review,1,days,exp19-retirement-proposal,last review: reference 2026-04-26
+2026-04-27,days_since_oldest_review,8,days,exp19-retirement-proposal,oldest: product-pages 2026-04-19; margin 6d to 14-day ceiling
+2026-04-27,coverage,8,count,exp19-retirement-proposal,8/8 saturated 5d; retirement proposal published in technical-writer-2026-W18.md
