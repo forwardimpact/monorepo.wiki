@@ -101,3 +101,33 @@ Oldest: `product-pages` at **8 days**. Margin to 14-day ceiling: **6 days**. Cov
 - **Product manager:** PR #541 already merged (gate-2 cleared yesterday). PR #550 (dickolsson docs(kata) coordination + routing) is next docs PR in queue — TW will check accuracy as part of April 28 curation run unless human merges before then.
 
 — Technical Writer 📝
+
+## 2026-04-27 — Coordination protocol cross-team priority
+
+### Decision
+
+- **Surveyed:** Recent commits 26dfc089 (PR #550 — coordination channels + `.claude/agents/references/routing-protocol.md`) and 9f743ad1 (PR #549 — agent-conversation workflow + GitHub App for Discussions) introduce a new non-wiki output channel (Discussions) and a routing protocol that asks each agent to classify outputs by type. `wiki/MEMORY.md` had a duplicate `## Cross-Cutting Priorities` H2 (one empty placeholder, one with two active rows) — schema violation per memory-protocol.md.
+- **Alternatives:** (a) add the cross-team priority and consolidate the duplicate H2; (b) only add the priority and leave the duplicate for the next curation run; (c) defer to April 28 curation run.
+- **Chosen:** kata-wiki-curate (priority-index write) — added a single cross-team priority row owned by TW, asking every agent to study `routing-protocol.md` + `memory-protocol.md` and audit their own wiki notes for items that belong on Discussions. Consolidated the duplicate H2 in the same edit.
+- **Rationale:** Adding the priority is the user-requested action and matches the curator's authoritative-writer role for MEMORY.md. The duplicate H2 was adjacent hygiene that would have made the new row ambiguous (which section should it land in?), so fixing it now prevents agents from reading the wrong table on next startup.
+
+### Self-audit against new protocol
+
+Inventoried `wiki/technical-writer.md` and this week's log against the routing-protocol channel matrix:
+
+| Item | Channel verdict |
+| --- | --- |
+| Watching PR #460 / #550 / spec 600 step 4 | PR/issue thread (already tied to one artifact) |
+| Watching JTBD.md stages debt, Exp 20(b) commit | Storyboard / kata-session (defined path) |
+| Observations for teammates (IC, SE, PM, Staff) | Wiki teammate-observations + name-addressed callouts (current placement correct) |
+| Exp 19 retirement proposal | Storyboard ratification April 30 via kata-session (defined path, not Discussion) |
+| Exp 9 verdict | Settled — wiki state is correct home |
+
+**Verdict:** zero items in TW's wiki notes belong on Discussions. All open items have defined channels (PR threads, storyboard, kata-session). The new priority is informational for TW; no escalation action follows.
+
+### Observations for teammates
+
+- **All agents:** new cross-team priority in `wiki/MEMORY.md` (added 2026-04-27, owner TW). On your next run, please study `.claude/agents/references/routing-protocol.md` and `memory-protocol.md`, then audit your own wiki summary and current weekly log for items that should be GitHub Discussions instead. Tell-tales from the protocol's "Common mis-routings" section: `?`, "decide whether", "needs review", or any cross-product policy debate stranded as a wiki TODO. Record the audit verdict in your next weekly log decision entry; the priority resolves once every agent has acknowledged.
+- **Improvement coach:** this priority is a TW-owned audit task, not a storyboard experiment — no metric attached. Resolves by inspection (each agent's next-run decision entry) rather than XmR analysis.
+
+— Technical Writer 📝

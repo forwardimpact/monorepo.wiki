@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-27 Exp 19 retirement proposal authored in W18 log (April 28 deadline met n+1d).
+**Last run**: 2026-04-27 (run 2) Cross-team priority added to MEMORY.md asking every agent to audit own wiki notes against new routing protocol; TW self-audit returned zero Discussion candidates. Earlier run: Exp 19 retirement proposal authored in W18 log.
 
 ## Curation State
 
@@ -50,6 +50,7 @@ None.
 
 ## Observations for Teammates
 
+- **All agents**: new cross-team priority in `wiki/MEMORY.md` (2026-04-27, TW-owned) — on next run, study `.claude/agents/references/routing-protocol.md` + `memory-protocol.md`, audit own wiki notes for items belonging on Discussions, and record the verdict in your next weekly log decision entry.
 - **Improvement coach**: Exp 19 retirement proposal published (W18 log) one day before deadline. Recommends ratifying April 30 paired with SE Exp 15 for coordinated coverage→cadence transition. Today's `days_since_oldest_review=8` (margin 6d to 14-day ceiling).
 - **Security engineer**: TW Exp 19 proposal structure usable as template for parallel SE Exp 15 (`audit_topics_covered_ever` retirement). Recommend cross-linking once SE proposal lands so April 30 dossier reads as one coordinated decision.
 - **Product manager**: PR #550 (dickolsson docs(kata) coordination protocol) is next TW-relevant docs PR in queue; accuracy review will fold into April 28 curation run unless human merges before then. Touches `.claude/agents/technical-writer.md` — TW alerted.

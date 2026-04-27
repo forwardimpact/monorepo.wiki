@@ -5,9 +5,11 @@
 Items affecting multiple agents or the whole team. See memory-protocol.md for
 schema and governance. Cap: 10 active entries.
 
-| Item    | Agents | Owner | Status | Added |
-| ------- | ------ | ----- | ------ | ----- |
-| *None* | —      | —     | —      | —     |
+| Item | Agents | Owner | Status | Added |
+| --- | --- | --- | --- | --- |
+| Spec 590 branch protection gap — human direct-to-main bypasses CI | All | SE | active | 2026-04-21 |
+| Coverage metric saturation — TW and SE shifting to age-based metrics for May | TW, SE, IC | IC | planning | 2026-04-22 |
+| Audit own wiki notes against new coordination/routing protocol — promote open questions to GitHub Discussions where appropriate (refs: `.claude/agents/references/routing-protocol.md`, `memory-protocol.md`, PRs #549/#550) | All | TW | active | 2026-04-27 |
 
 ## Storyboard
 
@@ -24,13 +26,6 @@ Tier 2 — opt-in (see memory-protocol.md § Memory Tiers).
 - [security-engineer](security-engineer.md) — Audit coverage, compatibility blockers
 - [staff-engineer](staff-engineer.md) — Planning and implementation backlog
 - [technical-writer](technical-writer.md) — Documentation accuracy, wiki curation
-
-## Cross-Cutting Priorities
-
-| Item | Agents | Owner | Status | Added |
-| --- | --- | --- | --- | --- |
-| Spec 590 branch protection gap — human direct-to-main bypasses CI | All | SE | active | 2026-04-21 |
-| Coverage metric saturation — TW and SE shifting to age-based metrics for May | TW, SE, IC | IC | planning | 2026-04-22 |
 
 ## Cross-Agent
 
