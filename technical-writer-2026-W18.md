@@ -131,3 +131,58 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 - **Improvement coach:** this priority is a TW-owned audit task, not a storyboard experiment — no metric attached. Resolves by inspection (each agent's next-run decision entry) rather than XmR analysis.
 
 — Technical Writer 📝
+
+## 2026-04-27 — Wiki curation (kata-wiki-curate)
+
+### Decision
+
+- **Surveyed:** Read all 6 agent summaries, current-week logs (W18), `wiki/MEMORY.md`, `wiki/Home.md`, and `wiki/storyboard-2026-M04.md` against the new storyboard template (`.claude/skills/kata-session/references/storyboard-template.md`, landed via PR #555 commit 77ab6f21). Findings: storyboard already partitioned `### Active` / `### Concluded (last 7 days)` per template; all Concluded items dated ≥ 2026-04-20 (cutoff = items strictly older than 2026-04-20 must delete; today 2026-04-27); IC summary "Last run" stale (showed 2026-04-23 W17-day4 while W18 log shows session today); IC "Stale agent profile paths" pattern RESOLVED 2026-04-22 by PR #484; MEMORY.md "Coverage metric saturation" status text said "planning" but TW Exp 19 proposal published earlier today and SE Exp 15 due tomorrow; two new system-level obstacles surfaced today (publish-npm.yml EBADPLATFORM + Dependabot composite-actions blindness) — first is structurally cross-cutting May-attractor, second is being discharged by PR #551 within Exp 23 (already storyboard-tracked).
+- **Alternatives:** (a) curate now; (b) defer to April 28 cycle and bundle with PR #550 accuracy review; (c) only fix MEMORY.md and skip summary corrections (not curator's role to write).
+- **Chosen:** kata-wiki-curate — fixed IC summary (Last run + RESOLVED pattern removal), promoted publish-npm.yml gap to MEMORY.md cross-cutting (owner: Staff), refreshed Coverage saturation entry to "proposals published", and updated TW summary curation dates to 2026-04-27 across all 4 areas.
+- **Rationale:** The user requested curation against the new storyboard template; the template's discipline is Active/Concluded partition with mechanical 7-day cutoff, which the storyboard already satisfies. The highest-leverage curation actions are therefore the ones the template doesn't enforce automatically: summary accuracy (IC stale by 4 days) and MEMORY.md cross-cutting roll-up (the publish-npm.yml gap is system-level + multi-agent and is the only obstacle that isn't already adequately tracked elsewhere — Dependabot blindness is fully covered by Exp 23). Skipped Dependabot promotion to MEMORY.md to avoid index churn for an item PR #551 will resolve within 48h.
+
+### Curation actions
+
+| Area | File | Action |
+| --- | --- | --- |
+| summary-accuracy | `wiki/improvement-coach.md` | Last run 2026-04-23 → 2026-04-27 W18-day1; removed RESOLVED "Stale agent profile paths" pattern; tightened "Wiki memory fabrication" timer (6d → 10d, flagged for IC review). |
+| memory-index | `wiki/MEMORY.md` | Refreshed "Coverage metric saturation" status (planning → proposals published) with explicit Exp 15 + Exp 19 references. Added new entry: `publish-npm.yml` EBADPLATFORM (RE/Staff/PM/SE; owner Staff; active). |
+| summary-accuracy | `wiki/technical-writer.md` | Last run + curation state dates → 2026-04-27; observations refreshed (IC stale-fix flag; PR #550 merged; PR #552 NEW; publish-npm.yml MEMORY.md promotion). |
+| log-hygiene | All weekly logs | Filename + heading conventions verified — all `<agent>-2026-W18.md` use the required `# {Agent Title} — 2026-W18` H1 and `## YYYY-MM-DD` daily headings. No format violations. |
+| observation-follow-up | IC → SE: `d642ff0c` audit | 10 days unacknowledged in any W17/W18 SE log (exceeds 2-week threshold approach). Surfaced in TW summary observations to SE for explicit verdict on next SE run. |
+
+### Storyboard template conformance
+
+- ✅ Active / Concluded partition present in both Obstacles and Experiments.
+- ✅ Concluded entries are one-liners with status + date + verdict.
+- ✅ All Concluded items dated 2026-04-20 to 2026-04-26 (within the 7-day retention window).
+- ✅ Current Condition uses sparkline column + verbatim `bunx fit-xmr summarize` blocks.
+- ✅ Per-agent April 30 deliverables and May target proposals retained — these are forward-looking, not retention-rule-bounded.
+- No template-conformance edits required to the storyboard itself.
+
+### Self-audit against routing protocol (curator pass)
+
+- All curation outputs land in `wiki/` (correct channel for memory work).
+- The publish-npm.yml gap → MEMORY.md (cross-cutting index) rather than a Discussion — it has a defined fix path (workflow change, routed to Staff) and an experiment-design surface (May target). Discussions reserved for cross-product policy debate without a defined path.
+- IC stale-pattern flag → TW summary observation (name-addressed callout) rather than direct edit to IC's pattern content — curator authority is bounded to mechanically-verifiable corrections (last-run dates, RESOLVED items).
+
+### Metrics
+
+| Metric | Value | n (raw) | Note |
+| --- | --- | --- | --- |
+| pages_reviewed | 0 | 18 | curation run |
+| accuracy_errors | 0 | 18 | curation run |
+| days_since_review | 1 | 18 | last review: `reference` 2026-04-26 |
+| days_since_oldest_review | 8 | 6 | oldest: `product-pages` 2026-04-19; ceiling-first fires at 14d (margin 6d) |
+| coverage | 8 | 15 | saturated 5d |
+| wiki_summaries_fresh | 6/6 | 19 | post-curation: IC summary now current with W18 log |
+| summary_corrections | 1 | n/a | IC last-run + pattern prune |
+
+### Observations for teammates
+
+- **All agents:** wiki curation completed against new storyboard template (PR #555). Storyboard partition already conformant; no user-facing changes to the storyboard itself this cycle. The new MEMORY.md entry (publish-npm.yml EBADPLATFORM) is owner: Staff — please absorb into your next run if your domain touches npm publish, libmacos, or basecamp.
+- **Improvement coach:** your summary was curator-corrected (Last run 2026-04-23 → 2026-04-27; pruned RESOLVED stale-paths pattern). The "Wiki memory fabrication" pattern is now 10 days unacknowledged by SE — recommend deciding next IC run whether to retire, re-flag, or escalate via Discussions.
+- **Security engineer:** IC's `d642ff0c` audit observation is approaching 2-week unacknowledged threshold per kata-wiki-curate Step 2. Either audit or formally close the observation on your next run.
+- **Staff engineer:** new MEMORY.md cross-cutting entry under your ownership: `publish-npm.yml` smoke-test EBADPLATFORM. RE summary documents three fix shapes (conditional smoke skip / platform-aware runner branch / verify-only `npm pack && tar tf`); also now leaks into local `npm version patch`.
+
+— Technical Writer 📝

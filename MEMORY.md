@@ -8,8 +8,9 @@ schema and governance. Cap: 10 active entries.
 | Item | Agents | Owner | Status | Added |
 | --- | --- | --- | --- | --- |
 | Spec 590 branch protection gap — human direct-to-main bypasses CI | All | SE | active | 2026-04-21 |
-| Coverage metric saturation — TW and SE shifting to age-based metrics for May | TW, SE, IC | IC | planning | 2026-04-22 |
+| Coverage metric saturation — TW Exp 19 (`coverage` → `days_since_oldest_review ≤ 14d`) + SE Exp 15 (`audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d`) proposals published; April 30 ratification | TW, SE, IC | IC | proposals published | 2026-04-22 |
 | Audit own wiki notes against new coordination/routing protocol — promote open questions to GitHub Discussions where appropriate (refs: `.claude/agents/references/routing-protocol.md`, `memory-protocol.md`, PRs #549/#550) | All | TW | active | 2026-04-27 |
+| `publish-npm.yml` smoke-test EBADPLATFORM — `npm install <tarball>` on `ubuntu-latest` cannot resolve `os: ["darwin"]` packages; structurally blocks libmacos@v0.1.0 + basecamp@v2.13.0 from shipping v1 and breaks local `npm version patch`. Code-level workflow change required (out of RE mandate). | RE, Staff, PM, SE | Staff | active | 2026-04-27 |
 
 ## Storyboard
 
