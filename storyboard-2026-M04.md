@@ -101,270 +101,55 @@ _IC coaching:_ all `insufficient_data` (n<15; records only at meetings — desig
 - RE `ci_status_green` `run_above` extended 37→38; all flow metrics latest 0.
 - Exp 11 retro-marked **DELIVERED 2026-04-25** (was Pending in last storyboard).
 
-**Last updated:** 2026-04-26 (storyboard-W17-day7 — all five questions complete; Q1 11/11 green with 0 active risks; current condition, XmR, obstacles, and experiments updated; Exp 22b + Exp 23 added; Exp 9 verdict reaffirmed PASS; Exp 18 cycle 2 outcome recorded; Exp 11 corrected to DELIVERED 2026-04-25)
+**Last updated:** 2026-04-27 (Obstacles and Experiments restructured under the new Active / Concluded (last 7 days) partition per `kata-session/SKILL.md`. Items closed before 2026-04-20 deleted; closed items 2026-04-20→2026-04-26 collapsed to one-liners. The prior storyboard text remains in git history.)
 
 ## Obstacles
 
 _What stands between the current condition and the target condition. Discovered
-through experiments, not predicted upfront._
+through experiments, not predicted upfront. Active items keep their full text;
+concluded items collapse to a one-liner and roll off after 7 days. Date math,
+not judgment._
 
-- ~~Spec throughput: PM→kata-spec handoff~~ — **RESOLVED 2026-04-23.** Experiment 6 DELIVERED (non-interference half: 4 consecutive passes across runs 29–32 and storyboard-W17-day4). The structural gate works passively when SPEC_DUE is absent. Active case (SPEC_DUE present → kata-spec fires) is **Experiment 8** (see below).
+### Active
+
 - **Current obstacle →** SPEC_DUE first-action failure (structural attractor confirmed across 4 experiments): the gate wires correctly and specs get authored, but triage (Phase 1 assessment) always runs before kata-spec regardless of gate placement. Experiments 3, 4, 5, 8 all share this failure mode. Issues needing specs: 3 remaining (#331, #357, #432). **`SPEC_DUE: #432` set in PM wiki at this session close** — baseline for Experiment 10 (settings.json hook test). Issues #332 closed via Exp 8 (spec 630, PR #510, 2026-04-23).
 - **Spec pipeline direct-to-main bypass (April 21):** Commit `8e3ffb21` (spec 590) landed on main with no PR, no CI, no PM triage. PR #471 (push+PR exit gate, merged April 22) addresses the **agent** half only — spec 590 and subsequent plans landed via PR after this date. **Human half unguarded:** dickolsson pushed 4 commits direct-to-main on April 22 (17h after #471 merged) causing `formatting_regressions_fixed=13` (confirmed special cause, above UNPL 6.79). Branch protection (blocking direct human pushes) is the remaining gap — May discussion item requiring dickolsson consent. PRs #454–#456 governance gap: resolved (no further action).
-- ~~Assess gate reads working-tree STATUS~~ — **RESOLVED** by Experiment 5b (PR #450 merged April 21). `kata-design` and `kata-plan` SKILL.md now require `git show main:specs/STATUS` with explicit "Do not read the working-tree file" guidance. Staff-engineer verified April 21: false-read pattern no longer reproducible.
-- ~~Spec 480 plan approval latency~~ — **RESOLVED 2026-04-22.** Human approved
-  plan; PRs #482 and #483 merged. STATUS advanced to `plan implemented`. Dim 6 ✅.
-- ~~IC log hygiene persistent violation~~ — **RESOLVED 2026-04-22.** W17 log
-  entry confirmed present (TW verified April 22 curation run). DO-CONFIRM gate
-  (PR #451) working correctly. First session test passed; pattern appears stable.
 - Spec 560 (supabase-security-hardening): plan at `plan draft` (PR #490 merged 2026-04-23). **SE security review CLEARED** — approved with 3 implementation requirements: (a) XOR byte loop no early exits; (b) CORS comment with canonical origin format; (c) post-patch grep for body double-read. Awaiting **human plan approval** to advance STATUS to `plan approved`. Implementation PR requires SE-security sign-off before PM merges (hard gate, in PM wiki).
 - PR escalation latency: PR #414 took 6 runs total (3 post-escalation). PR #428 improved to 0 runs post-escalation. One improved data point — not yet a closed pattern. PR #460 (spec 510): **active human hold** — dickolsson commented "want to hold on this a bit, and think about whether or not we really need this" (2026-04-22). Not stuck — being deliberately reconsidered. RE maintaining rebase-and-green posture; no agent action appropriate while human deliberates.
-- Spec 510 design approval: `design draft` on main but no PR was ever opened
-  for human review. **RESOLVED (structural gap).** PR #460 opened by
-  staff-engineer April 21 — STATUS `510 design draft → design approved`. PR is
-  7/7 CI green on `0e92f3fc`, CLEAN, in PM review queue. Merging = human
-  approval signal. Once merged, spec 510 enters planning queue
-  (`backlog_awaiting_plan` increments).
-- Issue #441 structurally blocked: phantom `stages.yaml` row in
-  `source-of-truth.md` (spec 420). Fix is known (one-line deletion) but both
-  `Edit` and `Bash` writes are path-blocked by CI permission system. Reclassified
-  from `trivial_fixes_without_pr` to `blocked_issues_no_agent_path`. Requires
-  human commit or permission grant.
-- **Multi-row-per-day metric design (new, April 22):** Multiple CSV rows per calendar day cause false-positive MR signals for state metrics and false-negative burst erasure for flow metrics. Protocol documented in `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day dedup; flow metrics → daily-sum. **n discrepancy confirmed 2026-04-23:** fit-xmr counts raw rows (RE n=21–25) vs. unique calendar dates (n=8). Raw-row analysis used this session; RE to pre-filter before next formal XmR run. April 22 spike confirmed special cause regardless of dedup method.
-- **Cross-agent branch coordination (new, April 22):** TW and RE both pushed fixes to the same branch in parallel without coordination signals. Behavioral gap: agents should Share a message before pushing to another agent's open PR branch. Observable in next multi-agent sprint — no code change needed.
-- ~~Implementation backlog accumulation (new, April 23)~~ — **SIGNIFICANTLY REDUCED 2026-04-24.** Sprint cleared 550, 570, 590, 610, 620 — all now `plan implemented`. `backlog_awaiting_implementation` dropped from 3 → 1 (only spec 600 remains at `plan approved`; PR #528 UNSTABLE — vuln-scan rebase artifact; RE rebase pending). Constraint was implementation velocity; now a single unblocked spec.
-- **postcss CVE / Dim #9 transient red (new, April 25):** `bun audit` on 2026-04-25 morning showed 1 moderate (postcss <8.5.10, GHSA-qx2v-qp2m-jg93). Patch in **PR #535** (CLEAN, 7/7 green). Same-session merge planned (Exp 11). 3rd CVE in 7 days (fast-xml-parser April 23, dependabot batch April 24, postcss April 25) — pattern motivates SE Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
+- Spec 510 design approval: PR #460 opened by staff-engineer April 21 advances STATUS `510 design draft → design approved` on merge. PR is 7/7 CI green on `0e92f3fc`, CLEAN, in PM review queue (day 11 hold; see PR escalation latency above). Merging = human approval signal; spec 510 then enters planning queue (`backlog_awaiting_plan` increments).
+- Issue #441 structurally blocked: phantom `stages.yaml` row in `source-of-truth.md` (spec 420). Fix is known (one-line deletion) but both `Edit` and `Bash` writes are path-blocked by CI permission system. Reclassified from `trivial_fixes_without_pr` to `blocked_issues_no_agent_path`. Requires human commit or permission grant.
+- **Multi-row-per-day metric design (April 22):** Multiple CSV rows per calendar day cause false-positive MR signals for state metrics and false-negative burst erasure for flow metrics. Protocol documented in `wiki/metrics/xmr-analysis-protocol.md`. Fix: state metrics → last-row-per-day dedup; flow metrics → daily-sum. **n discrepancy confirmed 2026-04-23:** fit-xmr counts raw rows (RE n=21–25) vs. unique calendar dates (n=8). Raw-row analysis used this session; RE to pre-filter before next formal XmR run. April 22 spike confirmed special cause regardless of dedup method.
+- **Cross-agent branch coordination (April 22):** TW and RE both pushed fixes to the same branch in parallel without coordination signals. Behavioral gap: agents should Share a message before pushing to another agent's open PR branch. Observable in next multi-agent sprint — no code change needed.
 - **Spec 560 plan approval re-escalation (April 25):** Plan at `plan draft` for **2 days** (since April 23). 2 HIGH findings live in code (CORS wildcard, body double-read). SE Exp 17 reinstates daily storyboard ladder: today (Q3 line), April 27 (re-flag if unsigned), April 30 (formal "Risks Carried into May" entry with file paths + line numbers).
-- **Multiple human gates in series (new, April 25):** PM, SE, Staff each waiting on different human decisions — spec 510 (#460 hold, day 9), spec 560 (plan approval), spec 660 (STATUS advance), Exp 10 (settings.json hook), PR #528 (feat — type-gated, not PM-mergeable). 5 items independent today; if April 30 lands without coordinated approval pass, May starts with ≥3 human-blocked items. Mitigation: PM Exp 12 approvals dossier (April 28 publication) batches all five for one human read.
-- **Single-skill measurement coupling (new, April 25):** Exp 9 verdict revealed structural rule: predictions naming two metrics owned by *different* skills cannot resolve in a single run (skills don't share runs). Affects Exp 9 (review-runs vs curation-runs) and any future cross-skill experiment design. Mitigation: TW Exp 20 amends Exp 9 to two single-metric predictions across run types + adds checklist rule to `kata-session/SKILL.md` references: *"prediction metrics must come from one skill, OR be expressed as a rolling/lookback aggregation."*
-- **Orchestration "No pending ask" race (new, April 25):** 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" rejection in this session, falling back to `Announce` for Q2/Q3/Q4 delivery. Same shape as W17-day5-attempt-1 trace finding (Redirect-without-Ask-slot) but at a different layer — even after PR #531 model-alias fix, the race re-emerged. Staff Exp 14 commits kata-trace pull on this run (3 hypotheses: ask-slot timeout from SessionStart resume, partial spec 620 deployment, unrelated). Findings by April 28; spec drafted in May if root cause confirmed.
-- **`os`-restricted package CI install gotcha (new, April 25):** `libmacos@0.1.0` `"os":["darwin"]` causes `npm install --package-lock-only` to exit 1 on Linux CI (EBADPLATFORM). Per-PR `--force` workaround used on PR #528 (`5f359d49`). Pattern open: any future os-restricted package re-triggers same failure. Spec 600 Steps 1b–4 likely add more darwin bundles. RE Exp 21 commits scoped fix: `--force` only in `vulnerability-scanning` workflow's lockfile-generation step + CONTRIBUTING note. April 28 PR open; merge attempt April 29.
+- **Multiple human gates in series (April 25):** PM, SE, Staff each waiting on different human decisions — spec 510 (#460 hold, day 9), spec 560 (plan approval), spec 660 (STATUS advance), Exp 10 (settings.json hook), PR #528 (feat — type-gated, not PM-mergeable). 5 items independent today; if April 30 lands without coordinated approval pass, May starts with ≥3 human-blocked items. Mitigation: PM Exp 12 approvals dossier (April 28 publication) batches all five for one human read.
+- **Single-skill measurement coupling (April 25):** Exp 9 verdict revealed structural rule: predictions naming two metrics owned by *different* skills cannot resolve in a single run (skills don't share runs). Affects Exp 9 (review-runs vs curation-runs) and any future cross-skill experiment design. Mitigation: TW Exp 20 amends Exp 9 to two single-metric predictions across run types + adds checklist rule to `kata-session/SKILL.md` references: *"prediction metrics must come from one skill, OR be expressed as a rolling/lookback aggregation."*
+- **Orchestration "No pending ask" race (April 25):** 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" rejection in this session, falling back to `Announce` for Q2/Q3/Q4 delivery. Same shape as W17-day5-attempt-1 trace finding (Redirect-without-Ask-slot) but at a different layer — even after PR #531 model-alias fix, the race re-emerged. Staff Exp 14 commits kata-trace pull on this run (3 hypotheses: ask-slot timeout from SessionStart resume, partial spec 620 deployment, unrelated). Findings by April 28; spec drafted in May if root cause confirmed.
+- **`os`-restricted package CI install gotcha (April 25):** `libmacos@0.1.0` `"os":["darwin"]` causes `npm install --package-lock-only` to exit 1 on Linux CI (EBADPLATFORM). Per-PR `--force` workaround used on PR #528 (`5f359d49`). Pattern open: any future os-restricted package re-triggers same failure. Spec 600 Steps 1b–4 likely add more darwin bundles. RE Exp 21 commits scoped fix: `--force` only in `vulnerability-scanning` workflow's lockfile-generation step + CONTRIBUTING note. April 28 PR open; merge attempt April 29.
 - **kata-spec STATUS-race dedup gate** — re-classified 2026-04-25 from "human path-write blocked" to **agent-actionable** by staff-engineer. Exp 13 commits PR this session: `git show origin/main:specs/STATUS` + collision check. 4-day burn-in to April 30; pattern verdict deferred to May (no near-term test — last collision 2026-04-23).
-- ~~config/config.example.json missing~~ — **RESOLVED 2026-04-23.** Root cause: spec 580 intentionally deleted `config/` directory. Fix: PR #498 (1-line justfile dead-cp removal) opened by PM, CI pending — merge same-day.
-- **Coverage metric saturation (April 30 / May):** TW `coverage` saturated at 8/8; SE `audit_topics_covered_ever` at 7/8 (stretch: 8/8 planned 2026-04-24 — app-security-products audit post-session). Both metrics becoming dead signals. **Formal proposals received this session:** TW: retire `coverage`, adopt `days_since_oldest_review ≤ 30 days` as primary (Experiment 9 ceiling-first gate now active). SE: parallel shift to `days_since_oldest_audit`. To be formalized at April 30 target-condition planning.
-- **Spec ID collision / STATUS race (new, April 24):** Spec for issue #332 was renumbered 610→620→630 due to concurrent STATUS registrations. PM self-corrected (`git log` dedup check), but kata-spec SKILL.md has no formal dedup step. Staff-engineer assigned to add `git log --oneline -3 -- specs/STATUS` + existence check before any ID assignment. Prevents recurrence on multi-spec sprints.
-- ~~PR #528 vuln-scan failure (new, April 24)~~ — **RESOLVED 2026-04-24T13:31Z.** Root cause: `libmacos@0.1.0` `"os": ["darwin"]` caused `npm install --package-lock-only` to exit 1 on Linux CI (EBADPLATFORM), leaving no lock file for `npm audit`. RE fix: `--force` on npm install (commit `5f359d49`). All 7 checks now passing; `mergeStateStatus: CLEAN`. SE hard gate applicable — awaiting SE sign-off before PM merge.
-- Compatibility blockers: protobufjs@8.0.x, read-excel-file@8.0.2 — external
-  upstream constraints, not actionable.
-- ~~XmR baselines gap (Dim 2)~~ — **RESOLVED 2026-04-20.** PM has 6 metrics at
-  `sufficient_data` (n=20+). Threshold corrected from "n=8 unique dates" to
-  "n=15 total data points" per `kata-metrics/references/xmr.md`. RE reaches
-  n=15 ~April 23. Dim 2 ✅.
-- ~~Spec 480 STATUS lag~~ — **RESOLVED** design and plan both merged (PRs #421,
-  #427, #434). Obstacle updated to "plan approval latency" above.
-- ~~wiki-sync.sh destructive reset~~ — **RESOLVED** PR #425, 2026-04-19T07:48:31Z.
-- ~~Assess-gate missing (Experiment 2)~~ — **RESOLVED** `a29a0890` merged 2026-04-19.
-  Note: gate wording ambiguous for working-tree reads — Experiment 5b corrects.
-- ~~Formatting regressions from design files~~ — **RESOLVED** `a29a0890`.
-- ~~PR #423 classification gap~~ — **RESOLVED** PR #423 merged 2026-04-19T07:48:10Z.
-- ~~Triage CSV sparsity~~ — **RESOLVED** daily zero-row protocol established.
+- **Coverage metric saturation (April 30 / May):** TW `coverage` saturated at 8/8; SE `audit_topics_covered_ever` saturated at 8/8 (stretch met April 26). Both metrics becoming dead signals. **Formal proposals received this session:** TW: retire `coverage`, adopt `days_since_oldest_review ≤ 30 days` as primary (Experiment 9 ceiling-first gate now active). SE: parallel shift to `days_since_oldest_audit`. To be formalized at April 30 target-condition planning.
+- **Spec ID collision / STATUS race (April 24):** Spec for issue #332 was renumbered 610→620→630 due to concurrent STATUS registrations. PM self-corrected (`git log` dedup check), but kata-spec SKILL.md has no formal dedup step. Staff-engineer assigned to add `git log --oneline -3 -- specs/STATUS` + existence check before any ID assignment. Prevents recurrence on multi-spec sprints.
+- Compatibility blockers: protobufjs@8.0.x, read-excel-file@8.0.2 — external upstream constraints, not actionable.
+
+### Concluded (last 7 days)
+
+- ~~Spec throughput: PM→kata-spec handoff~~ — RESOLVED 2026-04-23 by Exp 6 (non-interference half: 4 consecutive passes). Active case carried by Exp 8.
+- ~~Assess gate reads working-tree STATUS~~ — RESOLVED 2026-04-21 by Exp 5b (PR #450). `kata-design`/`kata-plan` SKILL.md now require `git show main:specs/STATUS`; false-read pattern not reproducible.
+- ~~Spec 480 plan approval latency~~ — RESOLVED 2026-04-22. PRs #482 and #483 merged; STATUS advanced to `plan implemented`. Dim 6 ✅.
+- ~~IC log hygiene persistent violation~~ — RESOLVED 2026-04-22. W17 log entry confirmed; DO-CONFIRM gate (PR #451) working correctly.
+- ~~Implementation backlog accumulation~~ — RESOLVED 2026-04-24. Sprint cleared specs 550, 570, 590, 610, 620; backlog dropped 3→1 (spec 600 only).
+- ~~postcss CVE / Dim #9 transient red~~ — RESOLVED 2026-04-25 by PR #535 merge. Pattern motivates SE Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
+- ~~config/config.example.json missing~~ — RESOLVED 2026-04-23 by PR #498 (1-line justfile dead-cp removal). Root cause: spec 580 intentionally deleted `config/`.
+- ~~PR #528 vuln-scan failure~~ — RESOLVED 2026-04-24T13:31Z by RE `--force` on npm install (commit `5f359d49`). All 7 checks passing; SE hard gate applies before merge.
+- ~~XmR baselines gap (Dim 2)~~ — RESOLVED 2026-04-20. PM has 6 metrics at `sufficient_data` (n=20+); threshold corrected to "n=15 total data points." Dim 2 ✅.
 
 ## Experiments
 
 _PDSA cycles run against the current obstacle. Record expected outcome before
-running, actual outcome after._
+running, actual outcome after. Active experiments keep their full PDSA content;
+concluded experiments collapse to a one-liner and roll off after 7 days. Date
+math, not judgment._
 
-### Experiment 1 — Metrics consistency test
-
-- **Obstacle:** No mandatory metrics recording step in entry-point skills
-- **What:** Each agent records domain metrics to CSV on every daily run, April
-  17–19 (3 consecutive runs). No tooling changes — pure process discipline.
-- **Expected outcome:** By April 20, each agent has ≥4 CSV data points
-  (planning meeting + 3 daily runs). Verified via `bunx fit-xmr analyze`.
-- **Actual outcome (2026-04-19):** **PARTIAL PASS — 4/6 agents.** PM ✅ n=5,
-  SE ✅ n=4, TW ✅ n=4, RE ✅ n=4, Staff ✅ n=4 (recorded today in session),
-  IC ⏳ n=3 (needs today's recording before April 20 deadline).
-- **What did we learn?** Process discipline alone is sufficient for 5 domain
-  agents. IC requires a storyboard session to record, which creates a structural
-  gap: IC records at meetings (3 sessions) not daily. IC reaching n=15 requires
-  either daily recording between meetings or a protocol change (n=15 threshold
-  confirmed — not n=8 as originally planned).
-
-### Experiment 2 — Staff-engineer assess-gate
-
-- **Obstacle:** Phantom artifact risk / stale STATUS reads
-- **What:** Convert Profile Assess routine to `<read_do_checklist>` gate
-  requiring live STATUS read before any design or plan work proceeds. Also add
-  `bun run format` step to kata-design confirm checklist.
-- **Expected outcome (recorded 2026-04-18):** Next staff-engineer implementation
-  run starts with mandatory STATUS read; no design proceeds without it.
-- **Actual outcome (2026-04-19):** **DELIVERED.** Commit `a29a0890`
-  `fix(kata-design,kata-plan): add STATUS direct-read gate and format step`
-  merged to main. Gate is structural, not behavioral.
-- **What did we learn?** Structural gates can be delivered within a storyboard
-  session. However, "read specs/STATUS from disk" is ambiguous when the session
-  is checked out on a non-main branch — today's false backlog=1 reading proved
-  the gap. Experiment 5b corrects the wording.
-
-### Experiment 3 — Improvement-first sequencing (April 19, all agents)
-
-- **Obstacle:** Reactive work displaces planned improvement work
-- **Actual outcome:** **PARTIAL PASS — 4/5 agents held sequencing.** SE ✅, TW ✅,
-  RE ✅, Staff ✅. PM ❌ — storyboard was first activity.
-- **What did we learn?** Sequencing discipline holds for 4/5 agents when
-  explicitly committed. PM's miss reveals the deeper structural obstacle:
-  the PM→kata-spec handoff is passive. Experiment 4 tested the manual trigger.
-
-### Experiment 4 — PM spec authoring (first-action gate)
-
-- **Obstacle:** Spec throughput — no trigger converts PM "triaged, needs spec"
-  verdict into kata-spec authoring run.
-- **What:** On PM's next non-storyboard run, kata-spec for issue #354 runs as
-  the first shell command — before any `gh issue list`, `gh pr list`, or wiki
-  maintenance.
-- **Expected outcomes (recorded 2026-04-19):**
-  - `specs/550-seed-contract-landmark-coverage/spec.md` exists on disk
-  - `specs/STATUS` has row: `550 spec draft`
-  - Issue #354 has a comment linking to spec 550
-  - PM CSV has `specs_authored=1` row for the run date
-- **Actual outcome (2026-04-20):** **PARTIAL PASS.**
-  - spec.md on disk ✅ (PR #442 merged April 20)
-  - STATUS `550 spec approved` ✅ (PR #448 merged April 20 — exceeded `spec draft`)
-  - Issue #354 auto-closed ✅ (2026-04-20T04:34:37Z by PR #442 merge)
-  - `specs_authored=1` in CSV ⚠️ added retroactively (not recorded at run time)
-  - **First-action rule VIOLATED ❌** — triage ran first (PR triage #434, #440, then issue #441, then spec 550)
-- **What did we learn?** The spec exists and exceeded the expected STATUS
-  (reached `spec approved` same day). But the first-action commitment failed for
-  the same structural reason as Experiment 3: the triage assessment protocol is
-  a structural attractor that overrides behavioral commitments. Even with an
-  explicit prior commitment, `gh pr list` / `gh issue list` ran first. A
-  stronger mechanism is required. Experiment 5 tests the SPEC_DUE wiki marker.
-
-### Experiment 5 — PM spec authoring (SPEC_DUE tail trigger)
-
-- **Obstacle:** Spec throughput — behavioral first-action commitments are
-  overridden by the triage assessment attractor. A persistent, pre-loaded
-  redirect is needed.
-- **What:** PM writes a `SPEC_DUE` marker to `wiki/product-manager.md` before
-  this session ends (done: commit `ad6e621`). On PM's next non-storyboard run,
-  the marker is the first thing read at session startup — with imperative
-  language directing `kata-spec` for issue #408 before any assessment protocol
-  begins. Marker is removed after the spec is authored.
-- **Expected outcome (recorded 2026-04-20, before running):**
-  - April 21 run log shows `kata-spec` activity for issue #408 before the
-    first `gh pr list` or `gh issue list` command
-  - `specs_authored=1` recorded to PM CSV during the run (not retroactively)
-  - `SPEC_DUE` section removed from `wiki/product-manager.md` after authoring
-  - Target issue: **#408** (`fit-trace: agent-UX gaps`, 10 concrete improvements,
-    longest-waiting needs-spec issue)
-- **Failure mode A:** Marker present, PM reads it, assessment runs anyway —
-  confirms Option 2 insufficient, Option 1 (settings.json hook) required.
-- **Failure mode B:** Marker forgotten before session ends (already mitigated —
-  marker committed this session at `ad6e621`).
-- **Backstop (Option 3 gate rule):** If `SPEC_DUE` present in PM wiki for ≥2
-  consecutive sessions without `specs_authored` entry → facilitator flags at Q3.
-- **Actual outcome (2026-04-21, storyboard W17-day2):** **PARTIAL SUCCESS.**
-  - Spec 570 authored for issue #408 ✅ (PR merged; `kata-spec` ran during PM's April 21 run)
-  - `specs_authored=1` recorded to CSV at run time (not retroactively) ✅
-  - `SPEC_DUE` marker removed from PM wiki after authoring ✅
-  - **First-action rule VIOLATED ❌** — assessment protocol (`gh pr list` for PR #451) ran before `kata-spec`, for the 3rd consecutive experiment
-  - Root cause confirmed: the assessment protocol is a structural attractor. PM must classify open PRs to discover its own work; any pre-assessment redirect is overridden. Embedding the spec action *within* the assessment protocol (not before it) is the required structural change.
-
-### Experiment 5b — Assess gate authoritative STATUS read
-
-- **Obstacle:** `kata-design` and `kata-plan` SKILL.md say "read specs/STATUS
-  from disk" — ambiguous when session is checked out on a non-main branch.
-  Today's false `backlog_awaiting_design=1` was caused by this gap.
-- **What:** Replace the working-tree read instruction in both SKILL.md files
-  with `git show main:specs/STATUS` (or `git show origin/main:specs/STATUS`).
-  Branch: `fix/kata-design-plan-authoritative-status-read`. Two files, 4 lines
-  each (net zero line-count change).
-- **Expected outcome (recorded 2026-04-20, before running):**
-  - `kata-design` and `kata-plan` SKILL.md on main contain the `git show main:`
-    command in the assess gate checklist
-  - Spec 550 design session trace shows `git show main:specs/STATUS` before any
-    design artifact is created
-  - The false-read pattern (branch-scoped working-tree value presented as
-    authoritative lifecycle state) is not reproducible via this path
-- **By when:** Today (April 20), this session
-- **Actual outcome (2026-04-21):** **DELIVERED.** PR #450 (`c9372b5b`) merged
-  to main. `git show origin/main:.claude/skills/kata-design/SKILL.md` and
-  `kata-plan/SKILL.md` both contain `git show main:specs/STATUS` in the
-  read_do_checklist with explicit "Do not read the working-tree file" guidance.
-  The false-read pattern (branch-scoped working-tree value presented as
-  authoritative lifecycle state) is no longer reproducible via these paths.
-  Verified by staff-engineer April 21.
-
-### Experiment 5c — PR existence check skill fix (Release Engineer)
-
-- **Obstacle:** `kata-release-readiness` Step 1 uses `--state open` which has
-  timing lag and misses mid-session PRs. This session: RE correctly observed the
-  `fix/spec-550-status-approved` branch was unsubmitted, but incorrectly asserted
-  no PR had been opened (PR #448 already existed).
-- **What:** Add one note to `kata-release-readiness` Step 1 directing
-  `gh pr list --state all --head <branch-name>` for branch-specific existence
-  checks. Branch: `fix/kata-release-readiness-pr-existence-check`.
-- **Expected outcome (recorded 2026-04-20, before running):**
-  - `kata-release-readiness/SKILL.md` Step 1 contains the `--state all --head`
-    note on main
-  - Next assessment run involving an unsubmitted branch uses the branch-specific
-    command before asserting "no PR exists"
-- **By when:** Today (April 20), immediately after Experiment 5b PR merges
-- **Actual outcome (2026-04-21):** **DELIVERED.** PR #449 (`bf4bb7a4`) merged to main. `kata-release-readiness/SKILL.md` Step 1 now contains `--state all --head` note. Verified by TW wiki curation April 21.
-
-### Experiment 6 — PM spec authoring (phase separation)
-
-- **Obstacle:** Spec throughput — the assessment protocol (discovery phase) is structurally prior to any action. Three experiments (3, 4, 5) confirmed this pattern.
-- **What:** Embed SPEC_DUE check within Phase 2 of the PM assessment protocol. PR #473 merged 2026-04-22.
-- **Expected outcome (recorded 2026-04-21):** Two-phase sequence in `kata-product-pr/SKILL.md`; next PM run shows kata-spec before merges when SPEC_DUE is set; SPEC_DUE cleared after spec authored.
-- **Actual outcome (2026-04-23):** **DELIVERED (non-interference half).** 4 consecutive non-interference passes: runs 29, 30, 31, 32, and storyboard-W17-day4. Gate reads wiki, finds no SPEC_DUE, proceeds normally. Gate is live and passive.
-- **Active case:** UNTESTED — SPEC_DUE has never been set during this period. The wiring is correct by inspection; behavior under activation is the subject of Experiment 8.
-- **What we learned:** Structural gates can be proven passive with multiple runs. Active case requires deliberate activation. The SPEC_DUE ownership gap (who sets the marker) is the next obstacle — not the gate itself.
-
-### Experiment 7 — PM issue closure sprint
-
-- **Obstacle:** Open issues at 11, target ≤7 — zero margin, requires 4 specific
-  closures.
-- **What:** PM executes fix PRs for #476 → #477 → #478 → #438 in sequence
-  during the April 23 non-storyboard run. #438 authored by SE (librc
-  crash-detection fix, `manager.js` lines 298-301, post-`add` PID verification);
-  #476, #477, #478 authored and merged by PM.
-- **Expected outcome (recorded 2026-04-22, before running):**
-  - #476 (`fix(guide): add @forwardimpact/svcpathway to deps`) merged: 11 → 10
-  - #477 (`fix(docs): add fit-process-agents step to Getting Started`) merged: 10 → 9
-  - #478 (status.js empty-agent-index check) merged: 9 → 8
-  - #438 (librc start false-success) merged by PM after SE's PR lands: 8 → 7
-  - `open_issues=8` after PM's April 23 run; `open_issues=7` after SE's #438 PR lands (April 23–24)
-  - `prs_merged=3–4`, `specs_authored=0`, `trivial_fixes_without_pr=0` in PM CSV
-  - Experiment 6 gate: Step 2 records "SPEC_DUE not set — proceeding to merge phase"
-- **Failure mode A:** #478 more complex than expected — PM stops at 8, #438 still
-  gets to 7 when SE's PR lands. April 30 target still met.
-- **Failure mode B:** #438 SE PR not open before PM's run — PM closes 3 issues (→8),
-  #438 merges separately (→7) by April 24–25.
-- **By when:** PM's April 23 run (Experiments 6 + 7 fire together).
-- **Actual outcome (2026-04-23, PM run-32):** **TARGET MET.**
-  - #476 fixed ✅ (PR #486 merged, svcpathway added to guide deps)
-  - #477 closed ✅ (already closed — `fit-process-agents` removed in spec 580; root cause was #476)
-  - #478 closed ✅ (spec 580 artifact — `countAgents()` removed, bug not reproducible in current code)
-  - #335 closed ✅ by dickolsson (2026-04-22T20:21:02Z — human closure)
-  - #438 still open (SE fix pending) — but target already reached without it
-  - open_issues: 11 → 7 (at target ≤7). Dim 3 flips green → **11/11 dimensions green**.
-  - Experiment 6 gate: 3rd consecutive non-interference pass (SPEC_DUE absent).
-
-### Experiment 8 — PM spec authoring (active-case test)
-
-- **Obstacle:** SPEC_DUE ownership gap — the gate is wired and passive, but no role currently triggers it. 4 issues at `needs spec` (#331, #332, #357, #432) remain unconverted for 2+ weeks.
-- **What:** Facilitator sets `SPEC_DUE: #332` in PM wiki summary at close of this storyboard session. On PM's next non-storyboard run, the gate reads the marker and invokes kata-spec for issue #332 ("Summit: validate should surface soft warnings about team composition") before any triage action.
-- **Issue selected:** #332 — bounded scope, longest-sitting candidate, no external dependencies.
-- **Expected outcome (recorded 2026-04-23, before running):**
-  - PM reads SPEC_DUE marker during Phase 2 of assessment protocol
-  - `kata-spec` invoked for issue #332 before any PR merge action
-  - `specs/332-*/spec.md` exists on disk; PR opened advancing #332 to `spec draft`
-  - `specs_authored=1` recorded to PM CSV at run time (not retroactively)
-  - `SPEC_DUE` marker cleared from PM wiki after spec is authored
-  - All five steps required for a full pass
-- **Failure modes:** A: gate reads SPEC_DUE but triage runs first (structural attractor survives embedding — settings.json hook required). B: spec authored but quality insufficient. C: gate skipped entirely.
-- **Activation:** `SPEC_DUE: #332` written to PM wiki by PM before session close — **confirmed, visible in `wiki/product-manager.md`**.
-- **By when:** PM's next non-storyboard run (April 24 or April 25).
-- **Actual outcome (2026-04-24, storyboard-W17-day5):** **PARTIAL PASS.**
-  - Spec authored ✅ — `kata-spec` ran for issue #332; spec 630 authored (PR #510 merged 2026-04-23T19:38:08Z; ID collision on 610/620 self-corrected by PM with `git log` check)
-  - Issue #332 closed ✅ (2026-04-23T19:38:10Z by PR #510)
-  - `specs_authored=1` in PM CSV (`spec-due-332` run) ✅
-  - SPEC_DUE marker cleared ✅
-  - First-action gate ❌ — PM wiki assessment: "#332 closed before SPEC_DUE activation — triage ran first (4th consecutive structural failure, Experiments 3–8)"
-  - `issues_needing_specs` dropped from 4 → 3 ✅
-- **What did we learn?** The structural attractor (triage-first) is robust across all embedding strategies. The gate fires but only after assessment completes. A settings.json `pre-run` hook (Experiment 10) is the next mechanism to test — intercepting before any agent skill can run, not within the skill.
-- **New obstacle identified:** Spec ID collision / STATUS race — PM self-corrected but the gap exists structurally. kata-spec SKILL.md needs a `git log` dedup step. Staff-engineer assigned.
+### Active
 
 ### Experiment 9 — TW ceiling-first review gate
 
@@ -404,18 +189,6 @@ running, actual outcome after._
 - **Failure mode:** Hook fires but Claude treats injected instruction as advisory and runs assessment first — escalate to system prompt or pre-session configuration.
 - **Interim baseline:** `SPEC_DUE: #432` set today (April 24) for April 25 PM run — tests unhook path one more time while hook awaits approval.
 - **By when:** Human decision April 30; implementation May 1–2; first data point ~May 3–5.
-- **Actual outcome:** Pending.
-
-### Experiment 11 — PM same-day patch merge (postcss CVE)
-
-- **Obstacle:** Dim #9 transient red — postcss CVE landed overnight; `bun audit` shows 1 moderate; PR #535 CLEAN, 7/7 green, type=fix (PM-mergeable).
-- **What:** PM runs `kata-product-pr` against PR #535 in the same session as this storyboard. PR #528 reclassified out (type=feat → not PM-mergeable per Gate 2; routed to Exp 12 dossier).
-- **Expected outcome (recorded 2026-04-25, before running):**
-  - PR #535 merged today.
-  - Post-merge `bun audit` returns 0 vulnerabilities; Dim #9 returns to green.
-  - PM CSV row at run time: `prs_merged=1` tagged `exp11-postcss-cve` (NOT retroactive).
-- **Failure modes:** A: post-merge audit non-zero (transitive lock issue) → SE-authored follow-up PR same session. B: PR #535 fails a gate at run time → blocked, dossier-route.
-- **By when:** Today (2026-04-25), this session.
 - **Actual outcome:** Pending.
 
 ### Experiment 12 — PM April 30 approvals dossier
@@ -494,19 +267,6 @@ running, actual outcome after._
 - **By when:** April 27 next touchpoint.
 - **Actual outcome:** Pending.
 
-### Experiment 18 — TW reference-page review (Exp 9 cycle 2)
-
-- **Obstacle:** `reference` is the new oldest topic at 11d (today). 14d ceiling = April 28 breach if not reviewed.
-- **What:** Run kata-documentation against `reference` on April 26 (preferred) or April 27 (fallback). Single review run, single CSV row.
-- **Expected outcome (recorded 2026-04-25, before running):**
-  - If reviewed April 26 (n+1d): pre-review oldest=12 → post-review oldest=`product-pages` at 7d → **12 → 7**.
-  - If reviewed April 27 (n+2d): pre-review oldest=13 → post-review oldest=`product-pages` at 8d → **13 → 8**.
-  - Same-run metrics recorded: `pages_reviewed`, `accuracy_errors`, `days_since_review=0`, `days_since_oldest_review`. (`summary_corrections` excluded — written by different skill, per Exp 20.)
-  - Ceiling-first protocol holds for 2nd consecutive cycle (Exp 9 PASS).
-- **Failure modes:** Higher-priority TW route fires (e.g., emergency wiki-curate); review slips to April 28 → ceiling breach → Exp 9 FAIL.
-- **By when:** April 27 latest.
-- **Actual outcome:** Pending.
-
 ### Experiment 19 — TW coverage retirement proposal (April 28)
 
 - **Obstacle:** `coverage=8/8` saturated 3 consecutive days (April 23/24/25) — information-free.
@@ -558,25 +318,21 @@ running, actual outcome after._
 - **By when:** Whenever next merge fires (likely today via PR #535).
 - **Actual outcome:** Pending.
 
+### Concluded (last 7 days)
+
+- **Exp 4 — PM spec authoring (first-action gate)** — PARTIAL PASS 2026-04-20. Spec 550 authored ✅ but first-action rule violated (triage ran first); led to Exp 5 SPEC_DUE marker.
+- **Exp 5 — PM spec authoring (SPEC_DUE tail trigger)** — PARTIAL SUCCESS 2026-04-21. Spec 570 authored, marker cleared, but assessment still ran first; structural attractor confirmed.
+- **Exp 5b — Assess gate authoritative STATUS read** — DELIVERED 2026-04-21 by PR #450. `kata-design`/`kata-plan` SKILL.md now require `git show main:specs/STATUS`; false-read pattern not reproducible.
+- **Exp 5c — RE PR existence check skill fix** — DELIVERED 2026-04-21 by PR #449. `kata-release-readiness` Step 1 now uses `--state all --head` for branch-specific lookups.
+- **Exp 6 — PM spec authoring (phase separation)** — DELIVERED 2026-04-23. PR #473 embedded SPEC_DUE check in Phase 2; 4 consecutive non-interference passes; active case carried by Exp 8.
+- **Exp 7 — PM issue closure sprint** — TARGET MET 2026-04-23. PRs #486 + spec 580 cleanups closed #476/#477/#478/#335; open_issues 11→7; Dim 3 green, 11/11 dimensions.
+- **Exp 8 — PM spec authoring (active-case test)** — PARTIAL PASS 2026-04-24. Spec 630 (PR #510) authored for issue #332, marker cleared, but triage ran first (4th consecutive structural failure); motivates Exp 10 settings.json hook.
+- **Exp 11 — PM same-day patch merge (postcss CVE)** — DELIVERED 2026-04-25. PR #535 merged; post-merge `bun audit` clean; Dim #9 green.
+- **Exp 18 — TW reference-page review (Exp 9 cycle 2)** — DELIVERED 2026-04-26. `reference` reviewed; `days_since_oldest_review` 12→7; ceiling-first held for 2nd cycle (Exp 9 pattern verdict pending across remaining cycles).
+
 ### Next review
 
-**2026-04-30 (final session, W18)** — monthly target condition review + May planning. Verify:
-
-**Experiments (8 active, 1 partial-pass amended):**
-- **Exp 8 (PM SPEC_DUE active-case):** PARTIAL PASS confirmed across 5 cycles (Exps 3, 4, 5, 8, Apr-25 unhook). Triage-first attractor structurally robust — Exp 10 (settings.json hook) is the next mechanism.
-- **Exp 9 (TW ceiling-first):** First-cycle PARTIAL PASS (ceiling held; co-measure prediction structurally untestable). Pattern verdict: did ceiling-first hold across both cycles? Cycle 2 = `reference` review by April 26/27 (Exp 18).
-- **Exp 10 (PM settings.json hook):** Human decision — approve, defer, or close. Proposal in dossier (Exp 12).
-- **Exp 11 (PM postcss merge):** PR #535 merged today? Dim #9 green? `bun audit` clean post-merge?
-- **Exp 12 (PM dossier):** Published April 28? All 5 items resolved or deferred-with-reason in one human pass at April 30?
-- **Exp 13 (Staff kata-spec STATUS-race PR):** Merged? Pattern test deferred to May (collision rare).
-- **Exp 14 (Staff "No pending ask" trace pull):** Findings published April 28? Root cause attributed (70/20/10 hypothesis distribution)?
-- **Exp 15+16 (SE coverage retirement + Dim #9 reframe):** Both proposals in W17 wiki by April 28? Ratified at April 30?
-- **Exp 17 (SE spec 560 ladder):** April 27 re-flag if still unsigned. April 30: retired (signed) or formal "Risks Carried into May" entry.
-- **Exp 18 (TW reference review):** Ran April 26 or 27? `days_since_oldest_review` 12→7 or 13→8?
-- **Exp 19 (TW coverage retirement):** Proposal published April 28? Paired with Exp 15 for ratification?
-- **Exp 20 (TW measurement-coupling rule):** Storyboard amendment ✅ today; SKILL.md commit by April 30?
-- **Exp 21 (RE os-restricted CI fix):** PR opened April 28; merge attempt April 29.
-- **Exp 22 (RE release-sla data point 2):** n=2 by April 30? Direction check vs librpc 85.6 min.
+**2026-04-30 (final session, W18)** — monthly target condition review + May planning. Active experiments and obstacles are tracked above (with full PDSA detail under each Active heading). Concluded entries roll off after 7 days.
 
 **Per-agent April 30 deliverables:**
 - **PM:** `open_issues ≤ 7` holding; `issues_needing_specs ≤ 3`; approvals dossier published; PR #535 merged (Exp 11).
