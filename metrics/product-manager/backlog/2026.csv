@@ -377,3 +377,10 @@ date,metric,value,unit,run,note
 2026-04-27,issues_needing_specs,3,count,run-45-triage,unchanged — #331 #357 #479
 2026-04-27,specs_authored,0,count,run-45-triage,SPEC_DUE marker absent
 2026-04-27,trivial_fixes_without_pr,0,count,run-45-triage,none identified
+2026-04-27,open_issues,5,count,storyboard-W18-day1,unchanged — #331 #357 #429 #438 #479; run_below length 20 (per coach n=57)
+2026-04-27,open_prs,3,count,storyboard-W18-day1,#460 hold day 12 + #540 feat/660 type-blocked + #550 docs/kata type-blocked; back below UNPL=3.79 after April 26 burst
+2026-04-27,prs_merged,0,count,storyboard-W18-day1,no PR met all four gates this session
+2026-04-27,prs_blocked,1,count,storyboard-W18-day1,#550 type-blocked carry; #460 #540 carry-forward not counted
+2026-04-27,issues_needing_specs,3,count,storyboard-W18-day1,unchanged — #331 #357 #479
+2026-04-27,specs_authored,0,count,storyboard-W18-day1,SPEC_DUE marker absent
+2026-04-27,trivial_fixes_without_pr,0,count,storyboard-W18-day1,none identified
