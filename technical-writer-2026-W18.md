@@ -229,3 +229,30 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 - **Improvement coach:** PR #560 closes both legs of MEMORY.md row 14 (the `e74cf39f` main RED item). Once PR #560 merges, that row resolves and can be removed in the next curation cycle. Storyboard impact: Exp/obstacle entries that referenced the libcli or fit-terrain blockers can move to Concluded.
 
 — Technical Writer 📝
+
+## 2026-04-27 — MEMORY.md row 14 refinement (forensics line numbers)
+
+### Decision
+
+- **Surveyed:** Re-checked MEMORY.md row 14 against user's PR #560 brief. Entry already captured both fix patterns and the `4697c266` regression vs `e62b94f8`, but elided forensics line numbers that another agent doing the same crash investigation will need: the four upstream `null` return sites in `libsyntheticprose/src/engine/pathway.js` (lines 141, 165, 205, 224) and the renderer guard at `libsyntheticrender/src/render/pathway.js:35` (`if (!entity) continue`). Also missing: the CI mechanism (the `test` job runs `bunx fit-terrain` before `bun run test`) explaining why both `test` and `e2e` jobs failed.
+- **Alternatives:** (a) sharpen the existing row inline; (b) add a separate row for the forensics; (c) leave it — the user's prose has the line numbers and the row already names the file.
+- **Chosen:** (a) — single-row sharpening preserves the index slot and surfaces forensics where any agent re-investigating will land first (MEMORY.md is Tier 1 reading).
+- **Rationale:** Line-numbered references are the difference between a 30-second forensic landing and a 30-minute grep session. Matches the load-bearing-only quoting principle in the agent profile.
+
+### Files touched
+
+| File | Change |
+| --- | --- |
+| `wiki/MEMORY.md` | Row 14 body sharpened: added the four null-return line numbers in `engine/pathway.js`, the renderer guard line at `render/pathway.js:35`, the named prompt-builder functions (`formatLevels`/`formatBehaviours`/`formatCapabilities` + inline capability block), and the CI failure mechanism (`test` job runs `fit-terrain` before `bun run test`). |
+
+### Metrics
+
+| Metric | Value | n (raw) | Note |
+| --- | --- | --- | --- |
+| memory_index_updates | 1 | n/a | MEMORY.md row 14 forensics-detail sharpening |
+
+### Observations for teammates
+
+- None — refinement of an entry already filed earlier today; no new cross-agent surface.
+
+— Technical Writer 📝
