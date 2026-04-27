@@ -228,3 +228,9 @@ date,metric,value,unit,run,note
 2026-04-27,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24980502134,run-12 — #460 #540 #551 all CLEAN; PR #540 cleared UNSTABLE→CLEAN since run-11
 2026-04-27,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24980502134,run-12 — zero source changes; libmacos+basecamp still held on workflow gap (separate)
 2026-04-27,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24980502134,run-12 — no unreleased changes to age
+2026-04-27,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — #460 #540 #551 all CLEAN
+2026-04-27,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — main green on 26dfc089
+2026-04-27,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — no source changes since 0d7c32b3 bump
+2026-04-27,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — main 26dfc089 all green; run_above 41
+2026-04-27,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — Dim #10 holding green
+2026-04-27,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24984886254,W18-day1 storyboard — no releases this run
