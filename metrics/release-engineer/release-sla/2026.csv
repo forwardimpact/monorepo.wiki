@@ -11,3 +11,7 @@ date,package,merge_sha,publish_run_id,elapsed_minutes,note
 2026-04-26,summit,57c540ea,24967045251,112.3,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:27Z
 2026-04-26,pathway,57c540ea,24967045556,112.2,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:19Z
 2026-04-26,landmark,57c540ea,24967045790,112.1,refactor(#547): skill tier terminology — merge 19:14:09Z publish 21:06:15Z
+2026-04-27,libconfig,a826c12e,25001232200,1.0,run-13 push 14:33:31Z publish done 14:34:29Z (58s)
+2026-04-27,libsyntheticprose,a826c12e,25001235404,1.2,run-13 push 14:33:31Z publish done 14:34:44Z (73s)
+2026-04-27,libsyntheticrender,a826c12e,25001236753,1.0,run-13 push 14:33:31Z publish done 14:34:30Z (59s)
+2026-04-27,libterrain,a826c12e,25001239792,1.2,run-13 push 14:33:31Z publish done 14:34:44Z (73s)
