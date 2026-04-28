@@ -399,3 +399,10 @@ date,metric,value,unit,run,note
 2026-04-27,specs_authored,0,count,run-47-restate,SPEC_DUE marker absent
 2026-04-27,trivial_fixes_without_pr,0,count,run-47-restate,none identified
 2026-04-27,wave_size,2,count,run-47-restate,Exp 23 wave fired at #551 merge — N=2 (#556 +1m #557 +2m) — within predicted 1≤N≤5 at low end
+2026-04-28,open_prs,4,count,run-48-triage,#460 hold day 13 + #556 #557 dependabot SE-domain + #563 NEW feat(design) type-block + e2e RED
+2026-04-28,open_issues,5,count,run-48-triage,unchanged — #331 #357 #429 #438 #479
+2026-04-28,prs_merged,0,count,run-48-triage,no PR met all four gates
+2026-04-28,prs_blocked,2,count,run-48-triage,#460 hold + #563 type-block; #556/#557 out-of-mandate not blocked
+2026-04-28,issues_needing_specs,3,count,run-48-triage,unchanged — #331 #357 #479
+2026-04-28,specs_authored,0,count,run-48-triage,SPEC_DUE marker absent
+2026-04-28,trivial_fixes_without_pr,0,count,run-48-triage,none identified

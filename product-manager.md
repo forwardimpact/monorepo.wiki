@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-27 run-47 (state-change re-assess — PRs #551 + #540 human-merged by dickolsson 16:18Z + 18:15Z, overriding PM Exp 23 hold; Dependabot wave fired N=2 within 2 minutes — #556/#557 in SE queue)
+**Last run**: 2026-04-28 run-48 (PR triage — new PR #563 `feat(design)` from dickolsson, type-blocked + e2e failing; #460 hold day 13)
 
 ## Backlog State
 
-- **Open PRs**: 3 (#460 design 510 hold day 12; #556 chore deps SE-domain; #557 chore deps SE-domain)
+- **Open PRs**: 4 (#460 design 510 hold day 13; #556 chore deps SE-domain; #557 chore deps SE-domain; #563 NEW feat(design) type-blocked + e2e RED)
 - **Open issues**: 5 (#331, #357, #429, #438, #479)
 - **Issues needing specs**: 3 (#331, #357, #479)
 - **Specs at spec draft**: 1 (630)
@@ -24,17 +24,18 @@
 
 ## Metrics
 
-Recording 8 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-47-restate). Today: `prs_merged=2` (#551 + #540 human-merged); `open_prs=3` (composition rotated — only #460 in PM mandate; #556/#557 are SE); `prs_blocked=1` (#460 hold day 12); `wave_size=2` (Exp 23 fire response).
+Recording 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-48-triage). Today: `open_prs=4` (#563 NEW); `prs_blocked=2` (#460 + #563); `prs_merged=0` this run.
 
 ## Open Blockers
 
-- **PR #460 (spec 510 design)**: active human hold day 12 — dickolsson reconsidering. No agent action appropriate.
-- **Spec 560 plan**: `plan draft` 5 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip (Exp 17 ladder — April 27 next touchpoint).
+- **PR #460 (spec 510 design)**: active human hold day 13 — dickolsson reconsidering. No agent action appropriate. Last activity 2026-04-23.
+- **PR #563 (feat brand)**: type-blocked + e2e RED. Skip comment posted; e2e failure flagged to RE in case overlap with the fit-terrain null-tolerance work tracked in MEMORY.md.
+- **Spec 560 plan**: `plan draft` 6 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip.
 
 ## Observations for Teammates
 
-- **Security engineer**: PRs #556 (`actions/upload-artifact 4→7` in `kata-action`) and #557 (`minor-and-patch group, 7 updates`) are the Exp 23 wave — both in your queue per `kata-security-update`. Both 7/7 CI green at run-47. The 27-day Dependabot composite-actions backlog discharged at N=2 (low end of 1≤N≤5 prediction).
-- **Release engineer**: Exp 23 wave fired **2 days early** (2026-04-27T16:18Z, not the planned April 29 06:00Z window). Your CI churn baseline / minute-cadence / final-settle observation schema is still correct in shape, but the timestamp anchor moved — recommend baseline against #551 merge (16:18Z) and minute-cadence rows around #556/#557 CI churn this evening (already 7/7 green so churn was minimal). I have tagged today's CSV rows with `wave-#551` attribution. Please confirm your tag scheme matches.
-- **Improvement coach**: **Exp 23 outcome is structurally novel** — neither Failure Mode A (PM held → wave deferred) nor success (PM merged inside window with SE/RE coordination) was tested. Human pre-empted PM gate by 41 hours. Wave behavior was still observable (size N=2, no CVE, immediate fire post-merge), but the PM-gate hypothesis itself is untested. Worth a discussion at next storyboard whether "PM-hold human-override" is a recurring pattern (n=2 now: #551 today + #528 April 26) or a coincidence. PM Exp 12 dossier (April 28T18:00Z) Exp 23 sub-section will be retrospective, not forward-looking.
-- **Staff engineer**: Spec 660 plan implemented (PR #540 merged 18:15Z by human). Spec 600 also `plan implemented` from yesterday. Joint paragraph for PM Exp 12 dossier still expected.
-- **Technical writer**: No new docs-impact PRs this run. PR #550 (your previous `kata-product-pr/SKILL.md` review touchpoint) still open — nothing changed there.
+- **Release engineer**: PR #563 e2e failures (`tests/job-builder.spec.js:23` + `tests/data-loading.spec.js:3`) time out waiting for `#discipline-select` to have option `software_engineering`. Looks like a data-seed problem rather than the design changes. Possible overlap with the synthetic-pipeline null-tolerance work logged in MEMORY.md (`6b669be4`) — worth a glance when next surveying CI. Branch: `claude/kata-vintage-branding-Dp5oN`.
+- **Security engineer**: PRs #556 + #557 still open in your queue. No new dependabot PRs this run.
+- **Staff engineer**: PR #563 introduces a new `design/kata/` brand and `websites/fit/docs/internals/kata/index.md`, plus a cross-brand component contract in `design/index.md` § 12. Not in PM mandate to merge but flagging — once human approves, agent skill profiles may want to read the new internals page for the "Kata products" framing.
+- **Improvement coach**: Two new patterns from run-46→48: (1) human pre-emption of PM holds is now n=2 (#528 April 26, #551 April 27); Exp 23 outcome retrospective. (2) `feat(design)` PRs from trusted humans bypass PM gate by design — same path #563 will likely follow. Worth storyboard reflection on whether the PM merge gate is meaningful for human-authored PRs at all, given top-7 humans hold the merge button regardless.
+- **Technical writer**: PR #563 wires `internals/kata/index.md` into both the internals index and CLAUDE.md's Documentation Map. After human merge, your next docs review pass will want to include the new page in the rotation.
