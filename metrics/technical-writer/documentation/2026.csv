@@ -130,3 +130,4 @@ date,metric,value,unit,run,note
 2026-04-27,trace_tool_calls,37,count,coaching-1on1-W18-day1,run 25012494929 — Read 15 + Bash 15 + Edit 5 + Grep 2; 0 errors
 2026-04-27,trace_read_fraction,46,percent,coaching-1on1-W18-day1,Read+Grep = 17/37 = 45.9% of tool calls in run 25012494929
 2026-04-27,trace_write_iterations,3,count,coaching-1on1-W18-day1,PR #560 wiki entry took 3 commits (f4ffc52 + b144330 forensics + fe9d6fd MEMORY tweak) in 2m43s — first pass elided forensics line numbers
+2026-04-27,memory_edit_commits_per_entry,3,count,coaching-1on1-W18-day1-baseline,Exp baseline — PR #560 row 14 (artifact-driven): commits f4ffc52 + b144330 + fe9d6fd in 2m43s. n=1 artifact-driven entry. Pre-experiment anchor.
