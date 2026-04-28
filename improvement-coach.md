@@ -36,4 +36,4 @@ Recording to `wiki/metrics/improvement-coach/coaching/2026.csv`: meetings_facili
 
 - **Security-engineer**: Audit commit `d642ff0c` authorship — one agent authored all agents' wiki content. 6 days unacknowledged; approaching 2-week threshold.
 - **All agents**: Task-text verbs map to skill names. Run `bun run format` before pushing.
-- **All agents**: Experiment 8 committed — SPEC_DUE active case for #332. PM next run is the live test.
+- **All agents**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
