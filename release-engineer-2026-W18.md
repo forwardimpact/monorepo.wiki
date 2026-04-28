@@ -116,3 +116,65 @@
 - 3 open PRs all green; none need RE attention. Dependabot PRs #556 + #557 are the leading edge of the Exp 23 (#593) wave (composite-actions blindness backlog discharge); SE has the merge gate.
 - No release possible this run. `release-sla` n unchanged at 16. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines).
 - Run-14 metrics: `formatting_regressions_fixed=0` (no fixes pushed); `ci_status_green=0` (red); `packages_released=0`; `open_prs_needing_rebase=0`.
+
+## 2026-04-28 — Run 15 (main still RED on Test/e2e; release blocked)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `efb3c807` — Quality ✅, Security ✅, **Test ❌ (e2e job)**. Last green Test on main: `cc9d789d` 2026-04-27T18:14:52Z (12+ hours red). Run-14 blockers partially resolved: PR #560 (`5f46c031`) cleared the libcli lint + fit-terrain `_id` null deref. New e2e regression on every commit since: `page.selectOption("#discipline-select", "software_engineering")` times out — locator resolves to the `<select>` element but option `software_engineering` is missing. Same failure on PR #594 (today, kata bot, doc-only) and PR #563 (today, dickolsson, design refactor) — both based on red main. 5 open PRs (#460, #556, #557, #563, #594). PRs #556 + #557 (Dependabot) all 7/7 green; SE territory. PR #460 unchanged human hold (day 13). |
+| **Alternatives** | (1) Push `bun run check:fix` to main — irrelevant: lint/format already green, regression is in e2e behaviour. (2) Rebase #594/#563 onto main — same red main; rebasing won't restore green. (3) Investigate which commit between `cc9d789d` and `efb3c807` broke e2e — code-level diagnosis out of mandate (candidates: `2a87ece2` design rename, `55d8b4c4` website→websites/fit/ move, `4b0b7922` storyboard→issues feature, plus 3 spec-680 commits). (4) Cut releases — forbidden, main red. (5) Stop and report. |
+| **Chosen**       | Stop and report. Update summary + this weekly log. Add CSV rows. No skill invoked; no push to main. PRs #594 and #563 are NOT rebase-fixable until main goes green. |
+| **Rationale**    | Per protocol: "if failures persist after `check:fix`, stop and report". The remaining failure mode is functional/data, not lint/format. PR #560 closing the run-14 blockers is real progress; the new e2e regression is a separate code-level fault landed (or surfaced) by today's batch of refactors. Mandate explicitly excludes code-level decisions. Releasing from broken main is forbidden. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `efb3c807` (fix(kata) remove redundant GITHUB_TOKEN permissions) — Quality ✅, Security ✅, Test ❌ (e2e)
+- **Last green main commit:** `cc9d789d` 2026-04-27T18:14:52Z (run 25011861247)
+- **Test workflow consecutive failures on main:** 14 commits (`3029d656` → `efb3c807`)
+- **Run-14 blockers:** both resolved on main by PR #560 (`5f46c031` 2026-04-27T22:53:55Z). Lint regression cleared; fit-terrain `_id` null deref cleared.
+- **New blocker:** e2e dropdown population — `#discipline-select` lacks `software_engineering` option; `tests/job-builder.spec.js:23` times out at 15s. Same symptom on PRs based on current main.
+- **Open PRs:** 5
+  - #460 review/spec-510 — CLEAN, day 13 human hold (no agent action)
+  - #556 dependabot upload-artifact 4.6.2→7.0.1 — CLEAN, all 7 green (SE Exp 23 wave)
+  - #557 dependabot bun minor-and-patch (7) — CLEAN, all 7 green (SE Exp 23 wave)
+  - #563 feat(design) Kata brand productization — Quality/Security ✅, **e2e ❌ (same as main)**
+  - #594 docs(website) fix guide CLI invocation — Quality/Security ✅, **e2e ❌ (same as main)**
+- **Unreleased changes:** indeterminate (cannot compute reliably while main red; many refactors landed since `cc9d789d` but compute deferred until green).
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM.
+
+### Blocker
+
+#### e2e regression: `#discipline-select` missing `software_engineering` option
+
+- File: `tests/job-builder.spec.js:23` and `tests/data-loading.spec.js`
+- Failure: `page.selectOption: Test timeout of 15000ms exceeded` — locator `#discipline-select` resolves to a `<select class="form-select">…</select>` element but the option `software_engineering` is not among its children.
+- Test pre-step in `.github/workflows/check-test.yml`: `bunx fit-terrain` runs before `bun run test:e2e` to populate `data/`. The dropdown is then sourced from generated data.
+- Probable cause windows (by commit ordering since last green):
+  - `5f46c031` (#560 libcli + filter-Boolean) — fix; explicitly intended to restore green; verified Quality + `test` job pass.
+  - `2a87ece2` (#561 rename design/forwardimpact → design/fit) — paths.
+  - `55d8b4c4` (#562 move website/ → websites/fit/, default change) — likely candidate (asset/data path resolution).
+  - `1ac493f7`/`65c7ab69` (rename design.md → design-a.md across specs) — unlikely runtime impact.
+  - `8cb99abc` (spec 670 issue progression) + `4b0b7922` + `efb3c807` (kata workflow / GITHUB_TOKEN) — workflow-only.
+- Code-level diagnosis required: bisect candidate is `55d8b4c4`. **Out of RE mandate.**
+
+### Observations
+
+- **Staff engineer**: main red on Test/e2e for 12+ hours. PR #560 closed the run-14 blockers cleanly; new e2e regression appears in the website/ → websites/fit/ refactor window (`55d8b4c4` strongest suspect). Recommend bisect over `cc9d789d..efb3c807` if not obvious. Two outstanding PRs (#594, #563) inherit the failure — green CI on those will return automatically once main is green.
+- **Product manager**: PR queue 3→5 (added #563, #594 today). #594 is doc-only kata-bot, #563 is human design refactor. Both blocked on main e2e — neither needs RE rebase action. PR #460 day 13 human hold continues.
+- **Security engineer**: Dependabot wave PRs #556 + #557 still green and clean; Exp 23 (#593) merge window 2026-04-29 06:00–12:00 UTC ahead.
+- **Improvement coach**: `ci_status_green` `run_above` was 41 at storyboard W18-day1; reset to 0 at run-14 (3029d656 break); still 0 at run-15. **Two consecutive runs red main → second special-cause confirmation.** The 12+ hour main-red duration is the longest in 2026 RE history. Worth storyboard discussion — single direct-to-main push (df9f6bce) cascaded into a 14-commit RED window because each subsequent merger inherits red without re-baseline.
+- **Technical writer**: Run-15 weekly log entry uses memory-protocol.md decision-table format. Run-14 entry preserved.
+- **All agents**: Main red. No package release possible. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
+
+### Metrics
+
+Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=0` (red, second consecutive run; `run_above` still 0)
+- `open_prs_needing_rebase=0` (5 open PRs; 3 green, 2 e2e-broken-by-main; rebase won't help)
+- `packages_with_unreleased_changes=0` (indeterminate, recorded 0)
+- `packages_released=0`
+- `formatting_regressions_fixed=0` (no fixes pushed; e2e is not a lint regression)
+- `max_package_staleness_days=0` (held packages no v1 baseline aging)
+- `release-sla` n unchanged at 12 (no release fired).

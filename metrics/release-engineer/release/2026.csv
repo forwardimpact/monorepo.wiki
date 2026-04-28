@@ -246,3 +246,9 @@ date,metric,value,unit,run,note
 2026-04-27,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25020634422,run-14 — main red blocks release
 2026-04-27,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25020634422,run-14 — 3 open PRs (#460 #556 #557) all green CI
 2026-04-27,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25020634422,run-14 — held libmacos+basecamp have no v1 baselines aging
+2026-04-28,ci_status_green,0,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — main red on Test/e2e (run_above remains 0); 12+h since cc9d789d
+2026-04-28,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — 5 open PRs; #594 #563 e2e fails inherit main; rebase won't restore green
+2026-04-28,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — indeterminate while main red; recorded 0
+2026-04-28,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — main red blocks release
+2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — e2e regression not a lint/format issue; check:fix inert; staff territory
+2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-15 — held libmacos+basecamp no v1 baselines aging
