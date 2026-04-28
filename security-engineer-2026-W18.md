@@ -106,3 +106,48 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `findings_low` | 1 | justfile audit recipe missing `--force` |
 | `findings_observations` | 4 | agent-conversation perms, dockerfiles, upload-artifact stale, fresh SHAs |
 | `prs_authored` | 1 | PR #551 |
+
+## 2026-04-28
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | `bun audit` clean. 2 open Dependabot PRs (#556 upload-artifact 4.6.2→7.0.1 in kata-action; #557 minor-and-patch group, 7 npm packages). Both have all CI green. Storyboard: Exp 23 (#593) wave merge window opens 2026-04-29 06:00–12:00Z; SE deliverable today is "Announce 22:00Z." |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot wave (#556, #557). (c) Audit oldest topic (`npm-dependencies` at 9 days). (d) Report clean state. |
+| **Chosen**       | Triage Dependabot wave via `kata-security-update` skill; signal merge-ready to PM; do NOT auto-merge (wave window held by PM per Exp 23). |
+| **Rationale**    | Wave PRs are time-coordinated work with a known window; topic audit can run any day but the wave is structurally coupled to Exp 23's verification. Topic audit deferred 1 day. |
+
+### Dependabot Triage
+
+| PR | Title | Type | Action | Reason |
+| --- | --- | --- | --- | --- |
+| #556 | `actions/upload-artifact 4.6.2 → 7.0.1` (kata-action) | major (3-jump) | merge-ready signaled | All policies pass: SHA-pinned w/ `# v7.0.1` comment (5/5 refs); only used in `kata-action/action.yml`; first-party; v4→v7 breaking changes (ESM, Node 20+/24, TS SDK) don't affect simple `name`/`path` API |
+| #557 | minor-and-patch group: hono, claude-agent-sdk, jsdom, aws-sdk-{s3,creds}, ajv, supabase-js | minor/patch | merge-ready signaled | All policies pass: 11 package.json files aligned, lockfile clean, peer compat OK; verified `claude-agent-sdk@0.2.113` `options.env` breaking change is N/A — repo doesn't pass `env:` to `query()` (grep across `libraries/libeval/src` + `products/guide/bin`) |
+
+### Triage Outputs
+
+- PR #556 comment: https://github.com/forwardimpact/monorepo/pull/556#issuecomment-4332685969
+- PR #557 comment: https://github.com/forwardimpact/monorepo/pull/557#issuecomment-4332686856
+- Issue #593 Announce: https://github.com/forwardimpact/monorepo/issues/593#issuecomment-4332687752
+
+### Exp 23 Wave Observation
+
+- **Predicted:** Dependabot wave 1–5 PRs in 24h post-#551 merge.
+- **Observed:** n=2 (lower edge of band). Both PRs created 2026-04-27 within 2 minutes of #551 merge.
+- **Why low:** Of the 4 composite actions newly scanned by Dependabot (after #551 broadened scope), only `upload-artifact` was substantially stale (3 majors). Others were already at latest per W18-day1 audit (`actions/checkout`, `oven-sh/setup-bun`, `actions/create-github-app-token` resolved to latest).
+- **Verdict pending:** Final outcome at window close + 24h (RE addendum). open_prs peak so far: 4 (3 Dependabot + #563 design). open_issues unchanged.
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | bun audit clean |
+| `open_prs_dependabot` | 2 | #556 + #557 |
+| `prs_triaged` | 2 | both merge-ready signaled |
+| `prs_merge_ready` | 2 | both passed all policy gates |
+| `days_since_topic_audit` | 1 | actions-supply-chain audit yesterday |
+| `days_since_oldest_audit` | 9 | `npm-dependencies` oldest at 2026-04-19 |
+| `wave_pr_count` | 2 | Exp 23 observation; band 1–5; lower edge |

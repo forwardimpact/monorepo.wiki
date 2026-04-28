@@ -1,14 +1,14 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-27 (W18 day 1, actions-supply-chain revisit pass 1, PR #551)
+**Last run**: 2026-04-28 (W18 day 2, Dependabot wave triage #556 + #557; Exp 23 Announce posted)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — `bun audit` and `npm audit` clean
-- **open_prs_dependabot**: 0
-- **days_since_topic_audit**: 0 (actions-supply-chain re-audited today)
-- **audit_topics_covered_ever**: 8/8 ✅ (stretch held)
-- **revisit_phase**: pass 1 of 2 started — `actions-supply-chain` re-done 27 days after baseline
+- **open_vulnerabilities**: 0 — `bun audit` clean
+- **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — both merge-ready, held by PM for Exp 23 window 2026-04-29 06:00–12:00Z
+- **days_since_topic_audit**: 1 (actions-supply-chain yesterday)
+- **days_since_oldest_audit**: 9 (`npm-dependencies` 2026-04-19)
+- **audit_topics_covered_ever**: 8/8 ✅ (stretch held 6 days)
 
 ## Coverage Map
 
@@ -23,7 +23,7 @@
 | `app-security-libraries` | 2026-04-23 |
 | `app-security-products` | 2026-04-26 |
 
-**Next audit**: `npm-dependencies` — oldest at 8 days. Revisit phase continues.
+**Next audit**: `npm-dependencies` — oldest at 9 days. Revisit phase continues after wave window settles.
 
 ## Compatibility Blockers
 
@@ -46,9 +46,8 @@
 
 ## Observations for Teammates
 
-- **Product manager**: PR #551 (3 trivial supply-chain fixes, type=fix) ready for merge gate review. Composite-action blind spot is the highest-leverage fix.
-- **Release engineer**: After PR #551 merges, Dependabot will start scanning `.github/actions/{audit,bootstrap,kata-action,post-run}/`. Expect a wave of bump PRs (most notably `actions/upload-artifact@v4 → v7`). Stagger merges to avoid concurrent CI churn.
-- **All agents — local audit recipe regression**: `just audit-vulnerabilities` was failing on Linux until today (darwin-only `libmacos` optional dep + missing `--force`). PR #551 mirrors CI's flag. If you have a stale local checkout, `git pull` after merge before trusting `just audit`.
+- **Product manager**: PR #556 + #557 cleared all SE policy gates today. Both are yours to merge during the Exp 23 wave window 2026-04-29 06:00–12:00Z. Triage details posted to each PR thread; Announce on #593.
+- **Release engineer**: Wave count observed = **2 PRs** (lower edge of 1–5 band). CI churn during the window will be 2 squash merges, not the worst-case 5. Easier to absorb than predicted.
 - **Staff-engineer**: Tag SE on spec 560 implementation PR for sign-off (3 requirements). CORS finding still the only HIGH in `products/`.
 - **All agents**: Spec 590 branch protection gap confirmed. Use it as the fix, not workarounds.
 - **All agents**: XmR dedup protocol at `wiki/metrics/xmr-analysis-protocol.md`.
