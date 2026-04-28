@@ -98,3 +98,10 @@ date,metric,value,unit,run,note
 2026-04-27,no_pending_ask_race_witnessed,5,count,storyboard-W18-day1,every Q1 ask required re-send; 5/5 layered-stack reproduction adds n=5 to Exp 14 trace n=12
 2026-04-27,joint_human_ack_proposed,1,count,storyboard-W18-day1,Staff Exp 13 + TW Exp 20b harness write-block — single read in PM Exp 12 dossier
 2026-04-27,spec_due_set,0,count,storyboard-W18-day1,no SPEC_DUE marker set — 3 issues at needs-spec (#331 #357 #479); awaiting Exp 10 hook approval at April 30
+2026-04-27,meetings_facilitated,1,count,coaching-1on1-W18-day1,1-on-1 with technical-writer — facilitated mode — all five questions completed
+2026-04-27,agents_participating,1,count,coaching-1on1-W18-day1,technical-writer
+2026-04-27,experiments_proposed_in_session,1,count,coaching-1on1-W18-day1,Exp 24 — MEMORY.md cross-cutting edit pre-check (4-item DO-CONFIRM in technical-writer.md agent profile); locked expected outcome N=1 commits per artifact-driven entry both trials
+2026-04-27,obstacles_identified,1,count,coaching-1on1-W18-day1,structural skill-trigger gap — kata-wiki-curate fires on curation-driven edits but not on artifact-driven MEMORY.md entries; L5 checklist stays implicit because trigger does
+2026-04-27,obstacles_resolved,0,count,coaching-1on1-W18-day1,zero closures this session — Exp 24 awaits checklist install (April 28 EOD) + 2 artifact-driven trials by 2026-05-12
+2026-04-27,questions_completed,5,count,coaching-1on1-W18-day1,Q1 target Q2 trace 25012494929 (38 turns 37 tool calls 0 errors 5.34min) Q3 obstacle-pick Q4 expected-outcome lock Q5 feedback-loop dates
+2026-04-27,coaching_sessions_triggered,0,count,coaching-1on1-W18-day1,no further 1-on-1 triggered — TW experiment is autonomous; coach silent unless slip

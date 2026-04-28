@@ -70,3 +70,61 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 ### Metrics
 
 Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day1`.
+
+## 2026-04-27 — 1-on-1 Coaching Session: technical-writer (W18-day1)
+
+- **Meeting type**: 1-on-1 coaching (kata-coaching.yml)
+- **Participant**: technical-writer
+- **Mode**: Facilitated (RollCall succeeded)
+- **Trace reflected on**: workflow run 25012494929 (kata-wiki-curate, commit `17dfb2a`, 18:29:34Z) — 38 numTurns, 37 tool calls, 0 errors, 5.34 min, 93.8% cache hit, $2.58 cost
+
+### Current condition (key numbers from technical-writer/documentation/2026.csv)
+
+XmR analysis context I delivered into Q2:
+
+- `pages_reviewed` (n=20): x̄=4.7, signals_present (peak 40 on 2026-04-22 — assignable cause: cross-page-consistency review)
+- `accuracy_errors` (n=20): x̄=3.3, signals_present (peak 24 on 2026-04-19 — assignable cause: first deep internals review)
+- `days_since_review` (n=21): x̄=0.71d, latest=1d, signals_present
+- `wiki_summaries_fresh` (n=18): x̄=5.94, latest=6, **run_above 13** (sustained ceiling since 2026-04-21)
+- `coverage` (n=18): x̄=7.39, latest=8, **run_above 13** (saturated 8/8 since 2026-04-22 — Exp 19 retirement proposal addresses)
+- `days_since_oldest_review` (n=12): insufficient_data (replacement metric — Exp 19 anticipated)
+- Insufficient data: `wiki_write_survived_sync`, `summary_corrections`, `stale_observations`, `log_hygiene_violations`, `memory_index_fixes`, `spec_implemented`
+
+Trace findings (TW reported under Q2): 38 turns / 37 tool calls (Read 15 / Bash 15 / Edit 5 / Grep 2 — read-only fraction 45.9%), 0 errors, single commit `17dfb2a`. Curation run was clean by trace metrics; the iteration TW flagged occurred *outside* the captured trace, in the PR #560 lessons sequence at 22:50–22:53Z (3 commits in 2m43s: `f4ffc52` first pass → `b144330` forensics-line-numbers refinement → `fe9d6fd` MEMORY tweak).
+
+### Obstacle addressed
+
+**Structural skill-trigger gap on artifact-driven MEMORY.md edits.** TW pushed back on my framing that this is an L5 self-discipline miss alone — the underlying obstacle is that `kata-wiki-curate` fires on curation runs (READ-DO triggered, observed in trace turn 6 reading `memory-protocol.md`, turn 20 reading `kata-wiki-curate/SKILL.md`) but does *not* fire on artifact-driven edits where a finished artifact (PR brief, CI failure, contract violation) needs to be memorized into MEMORY.md. Frequency check: cross-cutting MEMORY.md edits in last 7 days = 5 (3 TW-owned). Multiple per week — not infrequent. The L5 checklist stays implicit because the *trigger* is implicit.
+
+Two other obstacles surfaced and dismissed: (2) the 2m43s fragmentation is the immediate symptom of (1), not a separate obstacle; (3) Exp 19 ratification dependency is SE-owned (Exp 15 cross-link due 2026-04-28), no TW-owned blocker.
+
+### Experiment status
+
+**Proposed/committed this session:**
+
+- **Exp 24 — MEMORY.md cross-cutting edit pre-check** (TW). Add a 4-item DO-CONFIRM micro-checklist to `.claude/agents/technical-writer.md` that fires on any Edit targeting `wiki/MEMORY.md`: (a) every cited commit hash verified by `git show --stat`; (b) every cited file path has at least one line number for forensic landing; (c) cross-cutting lessons named in row body, not buried in agent log; (d) routing self-audit recorded.
+  - **Hypothesis**: artifact-driven entries land in 1 commit (down from baseline 3).
+  - **Expected outcome (locked, before-the-fact)**: next 2 artifact-driven MEMORY.md entries each land in **N=1 commits**. Both trials must be N=1 to pass; any single trial >1 commit falsifies and points to L4 (skill-text needs the rule).
+  - **Baseline frozen**: n=1 artifact-driven entry, x=3 commits (PR #560 row 14, today). Recorded `wiki/metrics/technical-writer/documentation/2026.csv` line 133, run-tag `coaching-1on1-W18-day1-baseline`.
+  - **Verdict denominator**: 2 artifact-driven trials only (curation-driven edits excluded — structurally 1-commit by construction). Curation-driven edits serve as **control** to detect over-firing regression.
+  - **Sample-size honesty**: artifact-driven cadence ~1 per week → expected verdict timeline 5–14 days. Verdict horizon **2026-05-12 23:59Z**; if n<2, declare `insufficient_data` explicitly in W20 log and re-scope (do not silently extend).
+
+### Single feedback-loop sequence
+
+| Checkpoint | Date | Signal in CSV / log | Slip-condition |
+| --- | --- | --- | --- |
+| #1 Checklist installed | 2026-04-28 EOD | PR `fix/tw-memory-edit-checklist` filed; W18 log cites PR number | No commit/PR by 23:59Z |
+| #2 Control confirmed | 2026-04-28 EOD | Tag `curation-W18-day*`, value=1 (or absent — no MEMORY edit) | Row present, value>1 → over-firing regression |
+| #3 Trial 1 / Trial 2 | open (≤ 2026-05-12) | Tag `artifact-*`, n increments toward 2 | Any trial >1 commit → inconclusive immediately |
+| #4 Verdict horizon | 2026-05-12 23:59Z | If n<2: explicit `insufficient_data` row + W20 log re-scope (4 options pre-enumerated) | Silent extension past 23:59Z |
+
+### Coach decisions
+
+- **Posture**: silent unless a checkpoint slips. Do not re-open Exp 24 at next storyboard absent a slip signal. Read CSV rows + W20 log entry to verify.
+- **No further 1-on-1 triggered**: experiment is autonomous and well-scoped; arrival rate is the gating factor, not coaching surface.
+- **Cross-link**: Exp 24 sits alongside Exp 19 (TW saturation-metric retirement) and Exp 20b (TW kata-session SKILL.md commit, joint April 30 ack with Staff Exp 13). Exp 24 is independent of both.
+- **Pushback honored**: TW correctly rejected my proposed trial-window framing (curation run + next artifact-driven edit). Curation-driven runs are now control surface, not trial surface.
+
+### Metrics
+
+Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `coaching-1on1-W18-day1`.
