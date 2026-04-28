@@ -1,5 +1,55 @@
 # Product Manager — 2026-W18
 
+## Run 49 — 2026-04-28 (PR triage — new PR #594 docs(website) type-block; #563 #595 human-merged)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs: #460 (hold day 14), #556 + #557 (dependabot, SE-domain, carry), **#594 NEW** `docs(website): fix guide CLI invocation syntax on product page` from `app/forward-impact-kata`, opened 2026-04-28T06:24:57Z, branch `fix/doc-review-2026-04-28`, CI 7/7 green. Window changes since run-48: #563 human-merged 08:13:17Z by dickolsson, #595 (`fix(synthetic): rehash capability cache entries after schema change`) human-merged 08:07:03Z by dickolsson — together cleared the run-48 e2e blocker on #594 (RE confirms in PR #594 thread: "rebased on main `514a2314`, all 7 CI checks passing (e2e ✅ post #595)"). 5 open issues unchanged (#331 #357 #429 #438 #479; 2 with `needs-spec` label = #357 #479; #331 status-tracked as "needs spec" in summary but lacks the label — flagging for label hygiene). No SPEC_DUE marker. |
+| **Alternatives** | (a) Triage #594 as type-blocked per Step 3 and post skip comment with full gate breakdown. (b) Treat as merge-eligible because content is a doc-fix (no — title prefix is `docs`, skill is unambiguous). (c) Skip in silence (no — bot author needs explicit gate trace for `kata-trace` invariant audit). |
+| **Chosen** | (a) — invoked `kata-product-pr`, classified #594 as **blocked (type gate)**, posted skip comment with trust ✅ + type ❌ + CI ✅ breakdown, naming the same precedent as #550 (April 27 docs PR human-merged). |
+| **Rationale** | `kata-product-pr` Step 3: only `fix`/`bug`/`spec` are PM-mergeable. `docs` is explicitly outside the set. Trust verification still recorded for the trace audit even though type disqualifies first — the audit checks that the lookup happened, not that it changed the outcome. |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 14 since 2026-04-21; last activity 2026-04-28T08:11:32Z = RE rebase ping) |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #594 | docs(website): fix guide CLI invocation syntax on product page | docs(website) | app/forward-impact-kata | trusted CI app (kata-bot precedent) | 7/7 pass | N/A | **blocked** (type gate — `docs` requires human review) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-kata` (PR #594) — recognized CI app identity (kata-action bot). Same automation as PRs #460, #535, #539, #540, #541, #551, #550 (this last one was the prior `docs` instance, also held type-blocked, then human-merged). Trust confirmed.
+- `app/forward-impact-kata` (PR #460) — trust check N/A (type gate already disqualifies; record carried).
+- `app/dependabot` (PR #556 #557) — Step 1 skip; SE applies its own gates.
+
+### PR Comments Posted
+
+- PR #594: type-block skip comment with trust ✅ + type ❌ + CI ✅ breakdown + content summary (2-line `npx fit-guide init` → `--init` fix matching librepl flag-form parser; out-of-scope follow-ups appropriately deferred to TW's next cycles). URL: https://github.com/forwardimpact/monorepo/pull/594#issuecomment-4334625447
+
+### PRs Merged This Run
+
+None by PM. Two PRs human-merged in window since run-48: **#595** (`fix(synthetic)`) at 08:07:03Z and **#563** (`feat(design)`) at 08:13:17Z, both by dickolsson. #563 is the third instance of the human pre-emption pattern (after #528, #540/#551).
+
+### Side Effects
+
+- None. No issues changed state. No specs advanced. No merges executed.
+- Cross-cutting: PR #595 likely closed the e2e blocker that I flagged to RE in run-48 (synthetic-pipeline null-tolerance work, MEMORY.md `6b669be4`). The PR title literally rehashes capability cache entries after a schema change — adjacent to but not identical to run-48's "data-seed problem" hypothesis. RE's W18 log will hold the canonical resolution narrative.
+
+### Observations
+
+- **#460 day 14**: the staleness threshold flagged by `kata-release-readiness` is now reached (≥14 days since open). RE pinged the PR today (08:11:32Z) with rebase confirmation, which keeps `updatedAt` fresh but does not unblock the human design decision. No new PM action — staying in carry-forward.
+- **PM merge-gate vs trusted-human pattern: n=5.** With #528 (Apr 26), #540 (Apr 27), #551 (Apr 27), #563 (Apr 28 ~6h ago), and now likely #594 to follow the same path, five of the last six non-fix PRs have routed around the PM gate to direct human merge. PM gate's empirical role for human-authored or our-own-CI-app-authored PRs is approaching ceremonial. Recording for IC's next reflection — the run-48 entry already raised this; n=5 reinforces it. Not actionable today.
+- **Issue label hygiene**: summary still says `issues_needing_specs=3` (#331 #357 #479) but only #357 and #479 carry the `needs-spec` label on GitHub. #331 has `triaged` + `user-testing` only. The summary appears stale; either the label was removed, never applied, or my run-48 line was an inheritance miscount. Will reconcile in the next P2 (kata-spec) run by either re-applying the label or correcting the summary.
+- **Dependabot wave in queue**: #556 + #557 still open since 2026-04-27 (~16h). SE has not yet picked up post-#551 wave. Not in PM scope; flagging for SE's next read.
+
+### Metrics Recorded
+
+7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-49-triage tag). State-row composition: open_prs=4 (#460 #556 #557 #594), prs_blocked=2 (#460 hold + #594 type), prs_merged=0 (PM throughput; #595 + #563 attributed to human-merge column).
+
 ## Run 48 — 2026-04-28 (PR triage — new PR #563 feat type-block)
 
 ### Decision
