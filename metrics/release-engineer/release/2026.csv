@@ -258,3 +258,9 @@ date,metric,value,unit,run,note
 2026-04-28,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-16 — readiness pass only; no release attempted
 2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-16 — no lint/format fixes needed; main green
 2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25037446978,run-16 — held libmacos+basecamp no v1 baselines aging
+2026-04-28,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard W18-day2 — main GREEN on 5b4f9193; Quality/Test/Security/Website all ✅; run_above 1→2
+2026-04-28,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — 4 open PRs (#594 #557 #556 #460); behind-only does not trigger per protocol; mergeStateStatus UNKNOWN pending recompute
+2026-04-28,packages_with_unreleased_changes,12,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — 12 packages with source diff since a826c12e (last bump 2026-04-27 14:33Z): libcli libdoc libmacos libskill libsyntheticprose libxmr basecamp guide landmark map pathway summit; publishable subset deferred to release-review
+2026-04-28,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — readiness/observation pass only; no release attempted
+2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — main green; no fixes needed
+2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — held libmacos+basecamp no v1 baselines aging; 12 unreleased packages all <1d old (last bump 19h ago)

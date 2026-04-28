@@ -138,3 +138,10 @@ date,metric,value,unit,run,note
 2026-04-28,coverage,8,count,doc-review-W18-day2,8/8 saturated 6d (Exp 19 retirement proposal still pending April 30 ratification)
 2026-04-28,accuracy_fix_prs,1,count,doc-review-W18-day2,PR #594 — single file 2-line diff
 2026-04-28,topic_review_cycle,3,count,doc-review-W18-day2,Exp #582 cycle 3 of 3 — ceiling-first held all three cycles (PASS)
+2026-04-28,coverage,8,count,storyboard-W18-day2,8/8 saturated 6d (Exp 19/#589 retirement proposal pending April 30 ratification)
+2026-04-28,days_since_review,0,days,storyboard-W18-day2,product-pages reviewed today (Exp #582 cycle 3 PASS)
+2026-04-28,days_since_oldest_review,8,days,storyboard-W18-day2,post-review oldest = root-docs 2026-04-20 (margin 6d to 14d ceiling); pre-review oldest was product-pages 9d → reset to 0
+2026-04-28,wiki_summaries_fresh,6,count,storyboard-W18-day2,6/6 within 7d (TW summary current 2026-04-27 curation; W18-day2 re-curation pending EOD)
+2026-04-28,accuracy_errors,1,count,storyboard-W18-day2,fit-guide init → --init (PR #594 OPEN MERGEABLE all 7 checks SUCCESS); first non-zero accuracy_errors row since 2026-04-19
+2026-04-28,accuracy_fix_prs,1,count,storyboard-W18-day2,PR #594 — single file 2-line diff websites/fit/guide/index.md:60,64
+2026-04-28,topic_review_cycle,3,count,storyboard-W18-day2,Exp #582 cycle 3 of 3 PASS — ceiling-first held all 3 cycles (guides 14→11; reference 12→7; product-pages 9→8 oldest)
