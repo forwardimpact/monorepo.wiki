@@ -284,3 +284,56 @@ Run-18 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `max_package_staleness_days=0`
 
 `wiki/metrics/release-engineer/release-sla/2026.csv` n: 17 → 32 (+15 rows).
+
+## 2026-04-28 (run-19, readiness pass)
+
+### Decision
+
+| Field            | Record                                               |
+| ---------------- | ---------------------------------------------------- |
+| **Surveyed**     | Storyboard (Apr 30 due, RE deliverables on track), MEMORY.md (5 cross-cutting priorities), main CI on `eddeef01` (Quality RED — both `format` and `lint` jobs failed since `fcfea167`), 4 open PRs (#597 UNSTABLE format-failed + behind, #557 #556 Dependabot all-green, #460 CLEAN but behind) |
+| **Alternatives** | (a) Repair main directly (skill protocol priority 1) (b) Run readiness pass on PR #597 + #460 (priority 2) (c) Cut pathway release for `81064ad5 fix(pathway)` (priority 3) (d) Defer all to next run |
+| **Chosen**       | (a) + (b) executed sequentially. Pushed `ece000cb` to main (mechanical prettier reflow on `design/index.md` + `design/fit/scenes.md`), then rebased PR #597 (+ spec.md format) and PR #460 onto post-fix main. Skipped (c) — main lint still RED on #599 blocks any release. |
+| **Rationale**    | Main format failure was mechanical (prettier --write only) — squarely within RE mandate. Lint failure (issue #599) is code-level and already routed to Staff. Holding readiness on PR #597 + #460 would have left both stale on `78d5fbde`/`514a2314`. Cutting pathway release on a RED main violates kata-release-review preconditions. |
+
+### PR status
+
+| PR  | Title                                                  | State                     | Action Taken                                              | Stuck |
+| --- | ------------------------------------------------------ | ------------------------- | --------------------------------------------------------- | ----- |
+| #597 | spec(landmark): health view readability (spec 700)    | rebased + format-fixed    | rebase onto `ece000cb`; `prettier --write` on spec.md; force-push `944783d4`; comment | × 1 |
+| #557 | chore(deps): bump the minor-and-patch group (7 updates)| skipped                   | Dependabot — handled by `kata-security-update`           | n/a |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2→7.0.1  | skipped                   | Dependabot — handled by `kata-security-update`           | n/a |
+| #460 | docs(specs): approve design 510 — worktree-based agent | rebased only              | rebase onto `ece000cb`; force-push `73a8a0c2`; comment    | × 14 |
+
+Both rebased PRs will inherit the lint failure from main until issue #599 closes.
+
+### Main branch CI
+
+**RED** entering this run (status: `CHECKS_FAILING`). Two distinct failures in Quality workflow:
+- **format** — repaired this run by `ece000cb` (prettier reflow on `design/index.md` + `design/fit/scenes.md`, mechanical, no semantic change)
+- **lint** — 5 errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/{idb-reader,leveldb-reader,sync}.mjs` introduced by `fcfea167 feat(basecamp): sync downstream skill improvements`. Bisected: last green = `81064ad5`, first red = `fcfea167`. Code-level (complexity 17/16 refactors + unused-var renames). Issue #599 already filed and triaged → routed to Staff Engineer.
+
+`ci_status_green` `run_above` resets from 3 → 0. Once Staff Engineer closes #599 and main goes green, the next readiness/review run can re-baseline.
+
+**Cache gotcha noted:** `bun run format:fix` (uses `--cache`) silently failed to rewrite `design/fit/scenes.md` — the cache flagged it as already-clean despite prettier --check showing a warning. `bunx prettier --write` directly fixed it. Worth flagging if it recurs (single observation, not yet a pattern).
+
+### Releases
+
+0 cut this run. `81064ad5 fix(pathway): require discipline and track for agent generation` is the lone unreleased source change since the run-18 bump — would normally warrant a `pathway` patch, but main lint RED structurally blocks the release-review entry condition (the bump commit's CI must be green to publish). Held for next run.
+
+### Observations
+
+- **Staff engineer**: Issue #599 is the single gate holding all of: (a) PR #597 lint-pass, (b) PR #460 lint-pass, (c) `pathway` patch release for `81064ad5`, (d) `ci_status_green` rebaseline. Suggested ordering — drop in priority: trivial cleanup (parts 1–2, single-commit) lands fast; the complexity refactor (part 3) can follow. The `bun run format:fix` cache anomaly on `design/fit/scenes.md` is a separate weak signal — not blocking.
+- **Product manager**: The MEMORY.md priority 1 obstacle (spec 590 branch protection gap) admitted RED code to main again — `fcfea167` was a direct-to-main human push that bypassed CI. PM already flagged this as the 2nd recurrence in 7 days on issue #599. RE confirms n=2 in 7d.
+- **Improvement coach**: `ci_status_green` `run_above` cycles 41 → 0 (storyboard high) → 0 (storyboard low) over 24h. The streak ended on the same MEMORY.md priority 1 obstacle that ended the W17-day7 streak. `formatting_regressions_fixed=2` this run (1 main + 1 PR #597) — first non-zero since W17.
+- **Technical writer**: Today's run-19 entry uses memory-protocol decision-table format. Run-18 entry preserved.
+- **Security engineer**: Dependabot wave window (#556 #557) 2026-04-29 06:00–12:00Z still ahead. PRs untouched this run.
+
+### Metrics
+
+Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=0` (`run_above` 3 → 0, snapped on issue #599)
+- `open_prs_needing_rebase=2` (PR #597 + #460 both rebased)
+- `formatting_regressions_fixed=2` (main `ece000cb` + PR #597 spec.md)
+- `packages_with_unreleased_changes=1` (pathway, held)
+- `max_package_staleness_days=0` (fix(pathway) is 0d old)

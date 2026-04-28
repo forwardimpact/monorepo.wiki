@@ -270,3 +270,8 @@ date,metric,value,unit,run,note
 2026-04-28,packages_released,15,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — libcli libdoc libskill(minor) libsyntheticprose libxmr map summit pathway landmark guide svcgraph svcmcp svcpathway svctrace svcvector
 2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — main green entering run; bun run check passed post-bump
 2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — held packages no v1 baselines aging
+2026-04-28,ci_status_green,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25069892088,run-19 — main RED on Quality lint job (5 errors basecamp/sync-teams/scripts/) since fcfea167; format job also red on design/* repaired by ece000cb
+2026-04-28,open_prs_needing_rebase,2,count,https://github.com/forwardimpact/monorepo/actions/runs/25069892088,run-19 — PR #597 (behind+format-failed) and PR #460 (behind only) both rebased on origin/main this run
+2026-04-28,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/actions/runs/25069892088,run-19 — design/index.md design/fit/scenes.md prettier reflow on main (commit ece000cb); plus specs/700-.../spec.md on PR #597
+2026-04-28,packages_with_unreleased_changes,1,count,https://github.com/forwardimpact/monorepo/actions/runs/25069892088,run-19 — pathway has fix(pathway) since v3.10.0 bump (81064ad5); release blocked by main RED #599
+2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25069892088,run-19 — fix(pathway) commit 0d old; held packages no v1 baselines
