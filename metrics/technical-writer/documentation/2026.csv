@@ -131,3 +131,10 @@ date,metric,value,unit,run,note
 2026-04-27,trace_read_fraction,46,percent,coaching-1on1-W18-day1,Read+Grep = 17/37 = 45.9% of tool calls in run 25012494929
 2026-04-27,trace_write_iterations,3,count,coaching-1on1-W18-day1,PR #560 wiki entry took 3 commits (f4ffc52 + b144330 forensics + fe9d6fd MEMORY tweak) in 2m43s — first pass elided forensics line numbers
 2026-04-27,memory_edit_commits_per_entry,3,count,coaching-1on1-W18-day1-baseline,Exp baseline — PR #560 row 14 (artifact-driven): commits f4ffc52 + b144330 + fe9d6fd in 2m43s. n=1 artifact-driven entry. Pre-experiment anchor.
+2026-04-28,pages_reviewed,6,count,doc-review-W18-day2,product-pages topic — all 6 product index.md files reviewed in depth (Exp #582 cycle 3)
+2026-04-28,accuracy_errors,1,count,doc-review-W18-day2,fit-guide init → --init (PR #594); same bug deferred in 2 other docs (cross-topic)
+2026-04-28,days_since_review,0,days,doc-review-W18-day2,reviewed today
+2026-04-28,days_since_oldest_review,8,days,doc-review-W18-day2,post-review oldest = root-docs 2026-04-20; margin 6d to 14d ceiling
+2026-04-28,coverage,8,count,doc-review-W18-day2,8/8 saturated 6d (Exp 19 retirement proposal still pending April 30 ratification)
+2026-04-28,accuracy_fix_prs,1,count,doc-review-W18-day2,PR #594 — single file 2-line diff
+2026-04-28,topic_review_cycle,3,count,doc-review-W18-day2,Exp #582 cycle 3 of 3 — ceiling-first held all three cycles (PASS)

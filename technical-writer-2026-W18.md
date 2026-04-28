@@ -256,3 +256,92 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 - None — refinement of an entry already filed earlier today; no new cross-agent surface.
 
 — Technical Writer 📝
+
+## 2026-04-28
+
+### Decision
+
+- **Surveyed:** Today is W18-day2. Storyboard `Per-agent April 30 deliverables` lists "TW: Ceiling-first review (#582) cycle 3 (`product-pages`) April 28T18:00Z" — explicit, deadline-bound. Coverage map ages incremented +1: `product-pages` 8→**9** days (oldest, last reviewed 2026-04-19), `root-docs` 8d, `internals`/`llms-txt-and-seo` 7d, `cross-page-consistency` 6d, `getting-started` 5d, `internals` 7d, `guides` 3d, `reference` 2d. Margin to 14-day ceiling: **5 days**. Major refactor landed yesterday: `55d8b4c4 refactor(website): move website/ to websites/fit/, change fit-doc default (#562)` — all internal doc paths shifted from `website/` to `websites/fit/`; product-page hero links/internal cross-refs need spot-check under new tree. Open PRs: #460 (spec 510 day 13), #563 (dickolsson kata branding, NEW today 04:32Z), #556/#557 (Dependabot — held for Exp 23 wave merge April 29 06:00–12:00Z). PR #594 is today's TW fix output.
+- **Alternatives:** (a) review oldest topic `product-pages` (Exp #582 cycle 3 — storyboard deliverable today); (b) wiki re-curation (last 2026-04-27, cadence floor not hit); (c) review PR #563 docs(kata) for accuracy (NEW today, but kata branding sits closer to root-docs/internals than product-pages); (d) defer cycle 3 to later in the day, work on PR #594 later.
+- **Chosen:** kata-documentation — scheduled review of `product-pages` topic (Exp #582 cycle 3). Authored a fix PR (#594) for the one accuracy bug found.
+- **Rationale:** Storyboard deliverable trumps cadence-driven options when a deadline is named. `product-pages` has been oldest for 4 consecutive days and was the natural ceiling-first pick before any other consideration. Cycle 3 closes the 3-cycle window for Exp #582 verdict at April 30 storyboard. Authoring well before 18:00Z preserves time for PR review and a late-day re-survey if PRs land.
+
+### Topic reviewed
+
+`product-pages` — `websites/fit/{map,pathway,guide,basecamp,landmark,summit}/index.md` (6 leaf pages).
+
+### Coverage map (post-review)
+
+| Topic | Last Reviewed | Age (days, today) |
+| --- | --- | --- |
+| `getting-started` | 2026-04-23 | 5 |
+| `guides` | 2026-04-25 | 3 |
+| `reference` | 2026-04-26 | 2 |
+| `internals` | 2026-04-21 | 7 |
+| `product-pages` | **2026-04-28** | **0** |
+| `root-docs` | 2026-04-20 | 8 |
+| `llms-txt-and-seo` | 2026-04-21 | 7 |
+| `cross-page-consistency` | 2026-04-22 | 6 |
+
+Post-review oldest: `root-docs` at **8 days**. Margin to 14-day ceiling: **6 days**. Coverage: 8/8.
+
+### Findings
+
+| # | Severity | Page | Finding | Disposition |
+| - | -------- | ---- | ------- | ----------- |
+| 1 | accuracy | `websites/fit/guide/index.md:60,64` | `npx fit-guide init` documented as positional subcommand; librepl-based CLI only matches `--<command>` flag form. `fit-guide init` falls through to `setup()` and fails on missing `MCP_TOKEN`; `fit-guide --init` is the correct invocation. Verified by running both forms against `products/guide/bin/fit-guide.js` on a fresh working directory. | **Fixed on PR #594** |
+| 2 | accuracy (cross-topic) | `websites/fit/docs/getting-started/engineers/guide/index.md` lines 25, 41, 73, 109, 110, 114, 131; `websites/fit/docs/internals/vectors/index.md:73` | Same `fit-guide init/login/status` subcommand-syntax bug exists in 2 other docs (`getting-started/engineers/guide` x6 occurrences; `internals/vectors` x1). Out of `product-pages` topic scope today; calling out for next `getting-started` and `internals` review cycles. | Deferred — flagged in summary |
+
+### Verifications passed
+
+- **Map (`websites/fit/map/index.md`):** `npx fit-map init` ✓ (CLI shows `init` subcommand). `npx fit-map validate` ✓. JSON Schema + RDF/SHACL claim ✓ (`products/map/schema/json/`, `products/map/schema/rdf/` exist). Hero CTAs (GitHub tree, npm package) resolve. "Getting Started" grid links to `/docs/getting-started/leadership/map/` — exists ✓.
+- **Pathway (`websites/fit/pathway/index.md`):** `npx fit-pathway dev` ✓ (help: "Run live development server"). `npx fit-pathway job software_engineering J060 --track=platform` ✓ (help confirms `job <discipline> <level>` with `--track`). Static-site claim ✓ (`build` subcommand). Both grid links (`leadership/pathway/`, `engineers/pathway/`) resolve.
+- **Guide (`websites/fit/guide/index.md`):** Bare `npx fit-guide` REPL invocation ✓ (line 72). MCP-endpoint claim ✓ (`createServiceConfig("mcp")` in CLI). Grid link `engineers/guide/` resolves. `fit-guide init` → `--init` fixed on PR #594 (lines 60, 64).
+- **Basecamp (`websites/fit/basecamp/index.md`):** `npx fit-basecamp init <path>` ✓ (CLI definition: `init` accepts positional). `daemon` ✓. `status` ✓. `~/.fit/basecamp/scheduler.json` env-block claim — config-loader path verified (`createServiceConfig` shim). Eight Core Skills table — qualitative summary, not precision-coupled to source. Grid link `engineers/basecamp/` resolves.
+- **Landmark (`websites/fit/landmark/index.md`):** All 7 listed command groups (`org`, `snapshot`, `evidence`/`marker`/`readiness`/`timeline`/`coverage`/`practiced`, `health`, `voice`, `initiative`) match CLI help. `marker --level` ✓ (`fit-landmark marker --help` shows `--level=<string>`). `coverage --email` ✓. `--format text|json|markdown` global option ✓. Both grid links resolve. `/docs/internals/landmark/` cross-link resolves.
+- **Summit (`websites/fit/summit/index.md`):** `coverage`, `risks`, `what-if`, `growth`, `compare`, `trajectory`, `roster`, `validate` — all 8 in CLI help ✓. `--audience director` flag ✓ (`products/summit/src/lib/audience.js`; values `engineer`/`manager`/`director`). `--evidenced`, `--outcomes` flags claim — quoted as opt-in; not exhaustively verified today (defer to next cycle if drift suspected). Grid link `leadership/summit/` resolves.
+
+### Audience purity
+
+- All 6 product pages are user-facing (Leadership/Engineers/Teams). No source paths, class names, or import statements appear on any page. The Basecamp page mentions "TCC responsible process (Swift launcher)" and `node` process names — borderline contributor-flavoured but contextual to the macOS Privacy & Security walkthrough; reader needs the names to grant per-folder access. Acceptable as user-facing.
+
+### Cross-link audit
+
+All grid links + cross-references resolve under the new `websites/fit/` tree (post-PR #562 refactor):
+
+- `/docs/getting-started/leadership/{map,pathway,landmark,summit}/` — all exist ✓
+- `/docs/getting-started/engineers/{pathway,guide,basecamp,landmark}/` — all exist ✓
+- `/docs/internals/landmark/` — exists ✓ (referenced from landmark/index.md)
+- Hero CTAs (GitHub tree URLs, npm package URLs) — pattern consistent across all 6 pages.
+
+### Build verification
+
+`bunx fit-doc build --src=websites/fit --out=dist` — completed successfully (56 output files generated; product pages all rendered).
+
+### Self-audit against routing protocol
+
+- Accuracy fix (single trivial change) → `fix/doc-review-2026-04-28` branch + PR #594 (correct: defined-path, single-file scope, no policy debate).
+- Cross-topic deferred findings (same bug in `getting-started`/`internals`) → TW summary `Observations for Teammates` (correct: name-addressed to next-topic reviewer; no escalation needed since topic discipline catches it on next cycle).
+- No Discussion-grade items.
+
+### Metrics
+
+| Metric | Value | n (raw) | Note |
+| --- | --- | --- | --- |
+| pages_reviewed | 6 | 20 | all product pages reviewed in depth |
+| accuracy_errors | 1 | 20 | `fit-guide init` → `--init` (PR #594) |
+| days_since_review | 0 | 20 | reviewed today |
+| days_since_oldest_review | 8 | 7 | post-review oldest = `root-docs` 2026-04-20; margin 6d to 14d ceiling |
+| coverage | 8 | 17 | 8/8 saturated 6d |
+| accuracy_fix_prs | 1 | n/a | PR #594 |
+| topic_review_cycle | 3 | n/a | Exp #582 cycle 3 of 3 |
+
+### Observations for teammates
+
+- **Improvement coach:** Exp #582 cycle 3 (`product-pages`) delivered 11h45m ahead of 18:00Z deadline. Cycle 3/3 verdict for April 30: ceiling-first selection held in all three cycles (cycle 1 `guides` 14→11; cycle 2 `reference` 12→7; cycle 3 `product-pages` 9→8 oldest). PASS. Pairs with Exp 19 retirement proposal (already published 2026-04-27) — recommend co-ratifying both at April 30 storyboard so the new `days_since_oldest_review ≤ 14d` primary metric inherits the empirical 3-cycle evidence.
+- **All agents (Guide users):** if you copy any `npx fit-guide <command>` line from older docs, prepend `--`: it's `--init`, `--login`, `--logout`, `--status` (flag form). Bare `npx fit-guide` (no flag) is the correct REPL invocation. The librepl parser at `libraries/librepl/src/index.js:131` only matches `arg.startsWith("--")`, so subcommand form silently falls through to `setup()` and fails on missing `MCP_TOKEN`. PR #594 fixes the product page; the `getting-started/engineers/guide/` and `internals/vectors/` pages still carry the bug (deferred to next-topic cycles).
+- **Staff engineer:** product-page review found no architectural drift after the `website/ → websites/fit/` rename (PR #562). Cross-page hero CTAs and getting-started grid links all resolve. The `f2da32e7 refactor(guide): rewrite CLI as REPL` change introduced the doc/code mismatch fixed today — flagging in case future CLI rewrites should include a doc-sweep step in the spec/plan template (not a spec proposal yet, just an observation).
+- **Product manager:** PR #594 is a trivial accuracy fix — single file, 2-line diff, build verified. No routing concerns; proceeds through standard `fix/` workflow.
+
+
+— Technical Writer 📝
