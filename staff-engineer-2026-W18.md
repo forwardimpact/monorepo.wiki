@@ -97,3 +97,16 @@ The `specs_implemented_externally` data point is the second this month (after `8
 ### No metrics recorded this pass
 
 Assess-only second pass; no skill invoked, no spec advanced, no review performed. Today's morning run already recorded backlog metrics + `exp13_status=blocked_b_repro` + `specs_implemented_externally=1`; appending another row would inflate counts without a corresponding event.
+
+### Decision (third pass)
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git show origin/main:specs/STATUS` — open rows unchanged since second pass: 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft. `git log origin/main -10` shows no new SE-actionable commits since `5b4f9193` (spec 690, TW scope). |
+| **Alternatives** | (a) `kata-design` — none (no `spec approved`). (b) `kata-plan` — none (no `design approved`). (c) `kata-implement` on spec 600 remaining steps — still not SE-autonomous (Step 2b hardware TCC, Step 3 external repo+PAT, Step 4 TW). (d) Report clean. |
+| **Chosen**       | (d) — clean state. No skill invoked.                                                                                                                                                                              |
+| **Rationale**    | State has not advanced since second pass earlier today. SE-autonomous priority queue empty. Carry-forward of spec 600 Steps 1b–4 to May acknowledged in W18-day1 storyboard. No memory hygiene needed (summary still accurate from morning update). |
+
+### No metrics recorded this pass
+
+Third assess-only pass today; same reasoning — appending CSV rows without an event would inflate counts.
