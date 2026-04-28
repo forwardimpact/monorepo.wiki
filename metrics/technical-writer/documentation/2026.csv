@@ -120,3 +120,13 @@ date,metric,value,unit,run,note
 2026-04-27,days_since_oldest_review,8,count,storyboard-W18-day1,oldest: product-pages 2026-04-19 (8d); margin 6d to 14-day ceiling
 2026-04-27,coverage,8,count,storyboard-W18-day1,8/8 topics — saturated 5 days; Exp 19 retirement proposal published today
 2026-04-27,wiki_summaries_fresh,6,count,storyboard-W18-day1,6/6 within 7d: TW last curation 2026-04-24 (3d) — re-curate scheduled April 28
+2026-04-27,pages_reviewed,0,count,coaching-1on1-W18-day1,1on1 coaching session run 25012494929 reflection — no topic review
+2026-04-27,accuracy_errors,0,count,coaching-1on1-W18-day1,no review this run
+2026-04-27,days_since_review,1,days,coaching-1on1-W18-day1,last review: reference 2026-04-26
+2026-04-27,days_since_oldest_review,8,days,coaching-1on1-W18-day1,oldest: product-pages 2026-04-19; margin 6d to 14-day ceiling
+2026-04-27,coverage,8,count,coaching-1on1-W18-day1,8/8 saturated 5d (XmR run_above 13)
+2026-04-27,wiki_summaries_fresh,6,count,coaching-1on1-W18-day1,6/6 within 7d post-curation 17dfb2a (XmR run_above 13)
+2026-04-27,trace_turns,38,count,coaching-1on1-W18-day1,fit-trace numTurns for run 25012494929 (kata-wiki-curate); turnCount=95 incl tool_results
+2026-04-27,trace_tool_calls,37,count,coaching-1on1-W18-day1,run 25012494929 — Read 15 + Bash 15 + Edit 5 + Grep 2; 0 errors
+2026-04-27,trace_read_fraction,46,percent,coaching-1on1-W18-day1,Read+Grep = 17/37 = 45.9% of tool calls in run 25012494929
+2026-04-27,trace_write_iterations,3,count,coaching-1on1-W18-day1,PR #560 wiki entry took 3 commits (f4ffc52 + b144330 forensics + fe9d6fd MEMORY tweak) in 2m43s — first pass elided forensics line numbers
