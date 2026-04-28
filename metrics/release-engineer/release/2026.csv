@@ -264,3 +264,9 @@ date,metric,value,unit,run,note
 2026-04-28,packages_released,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — readiness/observation pass only; no release attempted
 2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — main green; no fixes needed
 2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25047503899,run-17 storyboard — held libmacos+basecamp no v1 baselines aging; 12 unreleased packages all <1d old (last bump 19h ago)
+2026-04-28,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — main GREEN on bump commit 98789a49; Quality/Test/Security/Website all ✅; run_above 2→3
+2026-04-28,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — release-review pass only; PR rebases handled run-16
+2026-04-28,packages_with_unreleased_changes,17,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — 17 packages with source diff; 15 released this run; 2 (libmacos basecamp) held on EBADPLATFORM
+2026-04-28,packages_released,15,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — libcli libdoc libskill(minor) libsyntheticprose libxmr map summit pathway landmark guide svcgraph svcmcp svcpathway svctrace svcvector
+2026-04-28,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — main green entering run; bun run check passed post-bump
+2026-04-28,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25052483824,run-18 — held packages no v1 baselines aging

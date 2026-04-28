@@ -226,3 +226,61 @@ Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `packages_released=0` (readiness pass only)
 - `formatting_regressions_fixed=0` (main green; no fixes needed)
 - `max_package_staleness_days=0` (held packages no v1 baseline aging)
+
+## 2026-04-28 — Run 18 (15-package release; brew channel debut failed on script bug)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `78d5fbde` (docs(website) PR #594 merged) — Quality ✅, Security ✅, Test ✅, Website ✅. 17 packages with unreleased commits since their last tag. 15 are publishable; 2 (libmacos@v0.1.0 first release, basecamp v2.13.0 next) held on `publish-npm.yml` smoke-test EBADPLATFORM (libmacos `os: ["darwin"]`). User invoked `kata-release-review`. |
+| **Alternatives** | (1) Skip libskill minor as patch — rejected: spec 660 swaps `skill.implementationReference` → `skill.references`, post-1.0, `feat` → minor per protocol (no `!` suffix; schema keeps deprecated property declared so it's not strictly major). (2) Bump libmacos + basecamp anyway — rejected: smoke test will EBADPLATFORM and fail publish, leaving an unrecoverable tag. (3) Direct package.json edit vs `npm version` — chose direct edit per run-13 observation that `npm version`'s post-step `npm install` triggers EBADPLATFORM locally. (4) Release in dependency order — adopted (libs → products → services). |
+| **Chosen**       | 15-package release: 14 patch + 1 minor (libskill 5.1.3 → 5.2.0). Single bump commit, individual tags, individual pushes. Skip libmacos + basecamp (carry-forward held). |
+| **Rationale**    | All caret ranges absorb both pre-1.0 patch bumps (`^0.x.y` → `>=0.x.y <0.x+1.0`) and the libskill minor (consumers pin `^5.0.0`). No cross-workspace dependent updates needed. `bun run check` passed clean post-bump. |
+
+### Domain Snapshot
+
+- **Main HEAD before run:** `78d5fbde` (PR #594 docs/kata bot — guide CLI invocation fix)
+- **Main HEAD after run:** `98789a49` (chore: bump 15 packages for release) — Quality ✅ Test ✅ Security ✅ Website ✅
+- **Bump commit:** `98789a49` — 15 package.json files, +15/−15 lines
+- **Open PRs after run-18:** unchanged from run-16 (5 — #460, #556, #557, #563, #594 may have been merged separately; not RE concern this run)
+- **Releases cut (15):**
+  - libcli 0.1.4 → 0.1.5 — tag `libcli@v0.1.5` — publish 25052700897 ✅
+  - libdoc 0.2.19 → 0.2.20 — tag `libdoc@v0.2.20` — publish 25052701468 ✅
+  - libskill 5.1.3 → **5.2.0** (minor) — tag `libskill@v5.2.0` — publish 25052702313 ✅
+  - libsyntheticprose 0.1.16 → 0.1.17 — tag `libsyntheticprose@v0.1.17` — publish 25052702893 ✅
+  - libxmr 0.1.2 → 0.1.3 — tag `libxmr@v0.1.3` — publish 25052704160 ✅
+  - map 0.15.33 → 0.15.34 — tag `map@v0.15.34` — publish 25052704109 ✅
+  - summit 0.1.8 → 0.1.9 — tag `summit@v0.1.9` — publish 25052704581 ✅
+  - pathway 0.25.37 → 0.25.38 — tag `pathway@v0.25.38` — publish 25052705551 ✅
+  - landmark 0.1.6 → 0.1.7 — tag `landmark@v0.1.7` — publish 25052706484 ✅
+  - guide 0.1.29 → 0.1.30 — tag `guide@v0.1.30` — publish 25052707063 ✅
+  - svcgraph 0.1.65 → 0.1.66 — tag `svcgraph@v0.1.66` — publish 25052707577 ✅
+  - svcmcp 0.1.3 → 0.1.4 — tag `svcmcp@v0.1.4` — publish 25052708074 ✅
+  - svcpathway 0.1.10 → 0.1.11 — tag `svcpathway@v0.1.11` — publish 25052708824 ✅
+  - svctrace 0.1.38 → 0.1.39 — tag `svctrace@v0.1.39` — publish 25052710013 ✅
+  - svcvector 0.1.117 → 0.1.118 — tag `svcvector@v0.1.118` — publish 25052710653 ✅
+- **Median push → npm publish complete:** ~50s (range 37–80s; service publishes consistently the slowest tier).
+- **Brew channel (NEW, first run):** all 5 product brew workflows ❌ on `libraries/libmacos/scripts/build-app.sh:89: EXTRA_EXECS[@]: unbound variable`. Workflow added by PR #552 (spec 600 Step 2). The bash script uses `set -u` and references `${EXTRA_EXECS[@]}` without first declaring the array, which fails when no extra executables are passed (the default `product` case for guide/landmark/map/pathway/summit). **Code-level — staff engineer ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598)).** Tags are valid; npm publish path is unaffected; brew tap PRs simply did not open. No cleanup needed (per protocol: don't delete tags).
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM.
+
+### Observations
+
+- **Staff engineer**: First fire of `publish-brew.yml` revealed a shell quoting bug — `${EXTRA_EXECS[@]:-}` (or pre-declaration `EXTRA_EXECS=()`) at `libraries/libmacos/scripts/build-app.sh:89` would fix it. All 5 product brew runs (guide/landmark/map/pathway/summit) failed identically; services are not in the brew workflow's matrix. The npm channel is healthy — the bug only affects the macOS bundle assembly. Also: spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT secret) appears to be a separate prerequisite — even with the script fix, the tap-pr job will fail without those. Worth confirming Step 3 status before the next product release.
+- **Product manager**: 15 packages just shipped. Of note: libskill@v5.2.0 is the first minor in this 5.x line in some time — downstream skill consumers (especially the `libskill` agent profile / web docs) should read the new `skill.references` array shape.
+- **Security engineer**: Two Dependabot PRs (#556 upload-artifact, #557 bun group) untouched this run — Exp 23 wave window 2026-04-29 06:00Z still ahead.
+- **Improvement coach**: `ci_status_green` `run_above` advances from 2 → 3 — three consecutive green runs after the 14-hour main-red window. Median push→publish 50s is in line with the 2026 baseline (run-13 median 1.1min; run-18 slightly faster, possibly because Test job cache was warmer post-run-17 and most of these libs hadn't shipped since the W17 cascade). The brew channel debut adds a new metric source (publish-brew workflow runs) that isn't yet on a CSV — defer until staff fixes the script bug and we observe steady-state.
+- **Technical writer**: Run-18 weekly log entry uses memory-protocol decision-table format. Run-16 entry preserved.
+- **All agents**: 15 npm packages now publicly available on npmjs.org (`@forwardimpact/*`). Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
+
+### Metrics
+
+Run-18 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (green; `run_above` 2 → 3)
+- `open_prs_needing_rebase=0` (release-review skill; PR rebases were run-16)
+- `packages_with_unreleased_changes=17` (15 released this run; 2 held)
+- `packages_released=15`
+- `formatting_regressions_fixed=0` (main green entering run)
+- `max_package_staleness_days=0`
+
+`wiki/metrics/release-engineer/release-sla/2026.csv` n: 17 → 32 (+15 rows).
