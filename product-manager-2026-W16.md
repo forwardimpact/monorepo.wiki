@@ -404,7 +404,7 @@ via a follow-up PR to amend the spec, or during the design/plan phase.
 1. **Type `design`** -- not in the auto-merge set (`fix`, `bug`, `spec`).
    Requires human review.
 2. **Merge conflict** -- `specs/STATUS` and
-   `specs/490-storyboard-facilitation-gap/design.md` both conflict with main.
+   `specs/490-storyboard-facilitation-gap/design-a.md` both conflict with main.
    Commit `5842e631` on main already modified both files.
 3. **Superseded** -- main already contains a `design(490)` document (180 lines,
    commit `5842e631`, authored by D. Olsson, co-authored by Claude). The PR's

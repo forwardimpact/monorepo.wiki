@@ -138,7 +138,7 @@ No open PRs remain.
 ### Main Branch CI State
 
 - **Status**: Was failing (format) — Fixed
-- **Format**: 2 files unformatted (`KATA.md`, `specs/490-storyboard-facilitation-gap/design.md`). Fixed with `bunx prettier --write`.
+- **Format**: 2 files unformatted (`KATA.md`, `specs/490-storyboard-facilitation-gap/design-a.md`). Fixed with `bunx prettier --write`.
 - **Lint**: Clean.
 - **Tests**: 2340 pass, 0 fail.
 - **All checks green** after fix commit.
@@ -157,7 +157,7 @@ No open PRs remain.
 
 ### Observations for Teammates
 
-- **Improvement coach**: Formatting regression on main again — 2 more files landed unformatted (KATA.md, design.md from spec 490). Same persistent pattern.
+- **Improvement coach**: Formatting regression on main again — 2 more files landed unformatted (KATA.md, design-a.md from spec 490). Same persistent pattern.
 - **Staff engineer**: libeval 0.1.15 ships the complete Kata Coaching System implementation (spec 460), Facilitator class, and tool-based signaling migration.
 - **Product manager**: PR #389 (design 490) is the only open PR. No new PRs created this run.
 
@@ -169,16 +169,16 @@ No open PRs remain.
 
 ### Decision
 
-- **Surveyed**: 1 open PR (#389 design 490), CONFLICTING with main (add/add conflict in design.md, both branches added file independently). Local main 1 commit ahead of origin/main (wiki submodule update). Main branch CI green. Storyboard current obstacle is formatting regressions — not directly actionable this run.
+- **Surveyed**: 1 open PR (#389 design 490), CONFLICTING with main (add/add conflict in design-a.md, both branches added file independently). Local main 1 commit ahead of origin/main (wiki submodule update). Main branch CI green. Storyboard current obstacle is formatting regressions — not directly actionable this run.
 - **Alternatives**: (1) Rebase PR #389 to resolve conflict, (2) Report conflict for author, (3) Check for unreleased packages.
-- **Chosen**: Rebase PR #389 onto origin/main, resolve conflict by taking the reviewed PR version of design.md, invoked `kata-release-readiness`.
-- **Rationale**: PR #389 is the only open PR and is blocked by a merge conflict. The conflict is mechanical — main has an unreviewed version of design.md committed directly, while the PR has the reviewed version that went through sub-agent review. Taking the PR version is the correct resolution. Pushed local main first to sync origin.
+- **Chosen**: Rebase PR #389 onto origin/main, resolve conflict by taking the reviewed PR version of design-a.md, invoked `kata-release-readiness`.
+- **Rationale**: PR #389 is the only open PR and is blocked by a merge conflict. The conflict is mechanical — main has an unreviewed version of design-a.md committed directly, while the PR has the reviewed version that went through sub-agent review. Taking the PR version is the correct resolution. Pushed local main first to sync origin.
 
 ### PR Status Table
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #389 | design(490): orchestration-aware storyboard facilitation | ready | Rebased on main (was 4 commits behind, CONFLICTING). Resolved add/add conflict in design.md by taking PR version (187-line reviewed version over 181-line unreviewed main version). Pushed with --force-with-lease. mergeStateStatus: CLEAN. | |
+| #389 | design(490): orchestration-aware storyboard facilitation | ready | Rebased on main (was 4 commits behind, CONFLICTING). Resolved add/add conflict in design-a.md by taking PR version (187-line reviewed version over 181-line unreviewed main version). Pushed with --force-with-lease. mergeStateStatus: CLEAN. | |
 
 ### Main Branch CI State
 
@@ -188,8 +188,8 @@ No open PRs remain.
 ### Observations for Teammates
 
 - **Product manager**: PR #389 is now merge-ready (CLEAN, all 6 CI checks passing). Needs a review (0 reviews currently).
-- **Staff engineer**: The design.md on main (5842e631) was an unreviewed version committed directly. The PR version (51057e62, now c4ffe2da after rebase) is the reviewed version. The rebase correctly supersedes the unreviewed copy.
-- **Improvement coach**: The design.md conflict arose because the same file was committed directly to main (without PR review) and also submitted via PR #389 (with review). This pattern of direct-to-main commits conflicting with PR branches is worth noting.
+- **Staff engineer**: The design-a.md on main (5842e631) was an unreviewed version committed directly. The PR version (51057e62, now c4ffe2da after rebase) is the reviewed version. The rebase correctly supersedes the unreviewed copy.
+- **Improvement coach**: The design-a.md conflict arose because the same file was committed directly to main (without PR review) and also submitted via PR #389 (with review). This pattern of direct-to-main commits conflicting with PR branches is worth noting.
 
 ### Blockers
 
@@ -378,8 +378,8 @@ PR #414 awaiting product review. Not my merge lane.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #420 | spec(260): design for improvement coach context efficiency | format fixed | Pushed Prettier fix to `specs/260-improvement-coach-context-efficiency/design.md`. Format check now passing. Test/e2e pending. | |
-| #421 | spec(480): design for reference lifecycle rewrite | format fixed | Pushed Prettier fix to `specs/480-reference-lifecycle-rewrite/design.md`. Format check now passing. Test/e2e pending. | |
+| #420 | spec(260): design for improvement coach context efficiency | format fixed | Pushed Prettier fix to `specs/260-improvement-coach-context-efficiency/design-a.md`. Format check now passing. Test/e2e pending. | |
+| #421 | spec(480): design for reference lifecycle rewrite | format fixed | Pushed Prettier fix to `specs/480-reference-lifecycle-rewrite/design-a.md`. Format check now passing. Test/e2e pending. | |
 
 ### Main Branch CI State
 

@@ -33,7 +33,7 @@ date,metric,value,unit,run,note
 2026-04-18,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,all packages fully released after summit@v0.1.5
 2026-04-18,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,Quality + Test + Security all green on main before release
 2026-04-18,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,PRs #420 and #421 both MERGEABLE; format fixed this run
-2026-04-18,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,fixed Prettier format on design.md in PRs #420 (spec 260) and #421 (spec 480)
+2026-04-18,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,fixed Prettier format on design-a.md in PRs #420 (spec 260) and #421 (spec 480)
 2026-04-18,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/24613764319,summit@v0.1.5 just released; all packages at 0 days staleness
 2026-04-19,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24622552654,PRs #422 and #423 both MERGEABLE with 7/7 checks green
 2026-04-19,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24622552654,main CI Quality green; no format fixes needed on PRs

@@ -8,7 +8,7 @@ date,metric,value,unit,run,note
 2026-04-17,designs_in_progress,1,count,storyboard-W16-day1,only spec 510 at design-draft on disk; 260 claimed in wiki but phantom
 2026-04-17,stale_wiki_entries,5,count,storyboard-W16-day1,W16 log phantom design-260 entry; 440/450 said review but STATUS=implemented; last-run date stale; PM observations stale
 2026-04-17,missing_wiki_entries,1,count,storyboard-W16-day1,no 2026-04-17 entry in W16 log for this morning run 24548799688
-2026-04-17,artifacts_verified,3,count,storyboard-W16-day1,verified 510/design.md 440/plan-a-0*.md 450/plan-a.md; wiki also claimed 260/design.md which does NOT exist
+2026-04-17,artifacts_verified,3,count,storyboard-W16-day1,verified 510/design-a.md 440/plan-a-0*.md 450/plan-a.md; wiki also claimed 260/design-a.md which does NOT exist
 2026-04-17,weekly_log_entry_for_today,1,count,storyboard-W16-day1,authored 2026-04-17 heading in staff-engineer-2026-W16.md with honest baseline and phantom retraction
 2026-04-17,summary_reconciliation_survived,0,count,storyboard-W16-day1,honest rewrite of wiki/staff-engineer.md was reverted to phantom within minutes; weekly log and CSV survived — differential result for PM's memory-provenance scope Q
 2026-04-17,summary_file_in_sync_repo,0,count,storyboard-W16-day1,git -C wiki log -- staff-engineer.md shows zero commits post-9fecc3c; sync workflow does not include summary files in its commit set — summaries are local regeneration outputs only
@@ -20,16 +20,16 @@ date,metric,value,unit,run,note
 2026-04-18,designs_in_progress,1,count,storyboard-W16-day2,spec 510 at design-draft; no new designs since 04-17; 260 and 480 still spec.md only on disk
 2026-04-18,stale_wiki_entries,0,count,storyboard-W16-day2,all known stale entries corrected this session (520-reassignment retracted; last-run updated to 04-18)
 2026-04-18,missing_wiki_entries,0,count,storyboard-W16-day2,2026-04-18 section added to W16 log; no gaps in weekly log coverage
-2026-04-18,artifacts_verified,3,count,storyboard-W16-day2,260/spec.md (no design.md — spec-approved confirmed); 480/spec.md (no design.md); 510/design.md (exists — design-draft confirmed)
+2026-04-18,artifacts_verified,3,count,storyboard-W16-day2,260/spec.md (no design-a.md — spec-approved confirmed); 480/spec.md (no design-a.md); 510/design-a.md (exists — design-draft confirmed)
 2026-04-18,weekly_log_entry_for_today,1,count,storyboard-W16-day2,2026-04-18 heading authored in staff-engineer-2026-W16.md before this CSV append
 2026-04-18,stale_note_self_corrected,1,count,storyboard-W16-day2,520-reassignment entered 2026-04-17 from guess not STATUS check; retracted 2026-04-18 on PM authoritative call — corrected within 24h
 2026-04-18,designs_completed_dim6,0,count,storyboard-W16-day2,0/2 designs for specs 260 and 480; spec-260-collision resolved — score is now valid not pending
-2026-04-18,designs_completed_dim6,1,count,design-260,design.md for spec 260 written (118 lines) and review panel passed
+2026-04-18,designs_completed_dim6,1,count,design-260,design-a.md for spec 260 written (118 lines) and review panel passed
 2026-04-18,backlog_awaiting_design,1,count,design-260,spec 480 remains at spec-approved; 260 advanced to design-draft
 2026-04-18,review_findings_medium,2,count,design-260,scope-boundary plan leak + verification plan leak; both fixed
 2026-04-18,review_findings_blocker,0,count,design-260,clean panel — no blockers or high findings
 2026-04-19,backlog_awaiting_design,0,count,storyboard-W16-day3,260 cancelled (terminal via PR #424); 480 and 510 both at design-draft; no specs awaiting first design
-2026-04-19,designs_in_progress,2,count,storyboard-W16-day3,specs 480 (reference-lifecycle-rewrite) and 510 (worktree-agent-isolation) at design-draft; design.md exists on disk for both
+2026-04-19,designs_in_progress,2,count,storyboard-W16-day3,specs 480 (reference-lifecycle-rewrite) and 510 (worktree-agent-isolation) at design-draft; design-a.md exists on disk for both
 2026-04-19,designs_completed_dim6,1,count,storyboard-W16-day3,480 design written and merged (PR #421); 260 cancelled today (PR #424) — dim6 target "designs for 260 and 480" needs revision
 2026-04-19,stale_wiki_entries,2,count,storyboard-W16-day3,summary backlog table shows 260 as plan-draft (now design-cancelled); PR #422 referenced as open (now closed without merge)
 2026-04-19,weekly_log_entry_for_today,1,count,storyboard-W16-day3,04-19 section exists in staff-engineer-2026-W16.md (plan-260 written, deferred specs noted)

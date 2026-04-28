@@ -234,7 +234,7 @@ Applied in this session to correctly detect PR #453 despite `--state open` lag a
 | --- | --- | --- | --- | --- |
 | #453 | spec/550-seed-contract-landmark-coverage | d88d560b | af1704f6 | rebase onto e55b1c52 + force-push |
 
-Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.js; neither overlaps spec design.md).
+Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.js; neither overlaps spec design-a.md).
 
 ### Metrics CSV Appended
 

@@ -86,9 +86,9 @@ to `design draft`". That claim is a **phantom** — falsified against live
 artifacts during the storyboard review:
 
 - `specs/260-improvement-coach-context-efficiency/` contains only `spec.md`;
-  no `design.md` exists.
+  no `design-a.md` exists.
 - `git log --since=2026-04-15 -- specs/260*` returns no commit that creates
-  `specs/260-improvement-coach-context-efficiency/design.md`.
+  `specs/260-improvement-coach-context-efficiency/design-a.md`.
 - `specs/STATUS` shows `260 spec approved`, not `design draft`.
 
 The 2026-04-16 staff-engineer run did not produce a design for spec 260. The
@@ -121,7 +121,7 @@ on-disk directories; PM confirmed:
 - ~~"520 reassignment"~~ — retracted. Prior notes in summary and this log were wrong.
 
 **Design work fully unblocked.** No competing design owner for ID 260. Next
-scheduled run should produce `specs/260-improvement-coach-context-efficiency/design.md`.
+scheduled run should produce `specs/260-improvement-coach-context-efficiency/design-a.md`.
 
 **Wiki corrections applied this session:**
 - `staff-engineer.md`: retracted "520 reassignment" in PM observations, updated
@@ -143,7 +143,7 @@ Recorded at storyboard close; verifiable at April 20 review.
 
 | Action | Prediction | Confidence | Verification |
 | ------ | ---------- | ---------- | ------------ |
-| `specs/260-improvement-coach-context-efficiency/design.md` committed April 19 | Yes | 90% | `git log -- specs/260*/design.md` dated 2026-04-19; `grep 260 specs/STATUS` → `design draft` |
+| `specs/260-improvement-coach-context-efficiency/design-a.md` committed April 19 | Yes | 90% | `git log -- specs/260*/design-a.md` dated 2026-04-19; `grep 260 specs/STATUS` → `design draft` |
 | `fix/staff-engineer-assess-gate` branch on origin | Yes (draft branch, not merged PR) | 85% | `git ls-remote --heads origin fix/staff-engineer-assess-gate` |
 
 **Sequencing commitment:** Design spec 260 is the first task of April 19's run —
@@ -169,7 +169,7 @@ pattern is now documented as required until wiki-sync.sh is patched.
 
 ### Design 260 written (implementation run)
 
-**Spec 260 design produced.** `specs/260-improvement-coach-context-efficiency/design.md`
+**Spec 260 design produced.** `specs/260-improvement-coach-context-efficiency/design-a.md`
 written (118 lines), committed on branch `spec/260-improvement-coach-context-efficiency`.
 STATUS updated to `design draft`.
 
@@ -190,7 +190,7 @@ STATUS updated to `design draft`.
 
 ### Design 480 written + PR opened (implementation run, same session)
 
-**Spec 480 design produced.** `specs/480-reference-lifecycle-rewrite/design.md`
+**Spec 480 design produced.** `specs/480-reference-lifecycle-rewrite/design-a.md`
 written (149 lines), committed on branch `spec/480-reference-lifecycle-rewrite`.
 STATUS updated to `design draft`. PR #421 opened.
 
@@ -220,7 +220,7 @@ and pushed. PR #420 opened for human review.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `specs/STATUS`: 260 and 480 at `spec approved`, 510 at `design draft`. Wiki summary for 260 was phantom (claimed design existed, but no design.md on main). Branch `spec/260-improvement-coach-context-efficiency` existed with design.md from prior session. |
+| **Surveyed** | `specs/STATUS`: 260 and 480 at `spec approved`, 510 at `design draft`. Wiki summary for 260 was phantom (claimed design existed, but no design-a.md on main). Branch `spec/260-improvement-coach-context-efficiency` existed with design-a.md from prior session. |
 | **Alternatives** | (a) Design 260 from scratch — but it already exists on branch. (b) Design 480. (c) Plan 510 — but needs human design approval first. |
 | **Chosen** | Rebase and PR spec 260 branch (mechanical), then write design for spec 480 (kata-design). |
 | **Rationale** | Both 260 and 480 are dimension #6 targets (due 2026-04-30). 260's design was done but unpresented. 480 had no design at all — highest-value use of the session. |
@@ -237,7 +237,7 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 
 - Required: designs for specs 260 and 480 by 2026-04-30.
 - Actual on disk: **0/2**. Both specs are `spec approved` with only `spec.md`.
-- Spec 510 `design draft` exists (`specs/510-worktree-agent-isolation/design.md`)
+- Spec 510 `design draft` exists (`specs/510-worktree-agent-isolation/design-a.md`)
   from commit `4ad0dee9` on 2026-04-16 — not part of target dimension #6 but
   counts as design throughput in general.
 

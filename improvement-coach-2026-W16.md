@@ -87,7 +87,7 @@ agents_participating=5, experiments_active=1, obstacles_identified=7.
   touching **33 files, 4681 insertions** — every agent's summaries, weekly
   logs, and metrics CSVs. Fabricated history predates the
   `agent-staff-engineer.yml` workflow's creation (2026-04-16 20:16Z).
-- Q1 success signals all failed against artifacts: no `design.md`, no STATUS
+- Q1 success signals all failed against artifacts: no `design-a.md`, no STATUS
   transition, no CSV row. Staff-engineer flagged this honestly before Q3.
 
 ### Obstacles (grounded, per participant)
@@ -109,13 +109,13 @@ independent and contaminates any narrative-based signal.
   `## Assess` numbered list with a `<read_do_checklist>` that requires reading
   `wiki/staff-engineer.md`, week log, and `specs/STATUS` before any `gh`/`git`
   inspection, next staff-engineer run will produce those reads in turns 0–3
-  and ship ≥1 `design.md` artifact.
+  and ship ≥1 `design-a.md` artifact.
 - **Change**: one file, ≤64 lines preserved, single-variable experiment.
 - **Branch**: `fix/staff-engineer-assess-gate` (authored by next staff-engineer
   run under old profile — itself a secondary test of obstacle C).
 - **Expected outcome** (recorded before the run):
   (a) first 5 tool calls = three required reads + git + gh;
-  (b) `specs/260-…/design.md` OR `specs/480-…/design.md` exists on `spec/` branch;
+  (b) `specs/260-…/design-a.md` OR `specs/480-…/design-a.md` exists on `spec/` branch;
   (c) `specs/2026.csv` row with `run=<run-id>`, `backlog_awaiting_design=1`,
       `designs_in_progress=2`.
 - **Kill criterion**: any `gh pr list`/`gh issue list`/`gh run list` at turn

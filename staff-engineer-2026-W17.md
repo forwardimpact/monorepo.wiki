@@ -20,7 +20,7 @@
 ### Design: Spec 550 — Seed Contract Landmark Coverage (corrected)
 
 > Prior entry recorded decisions from a session whose design did not persist
-> (no design.md on disk, no branch, no PR). This entry reflects the committed
+> (no design-a.md on disk, no branch, no PR). This entry reflects the committed
 > design (PR #453, commit be7a4ba4).
 
 Designed spec 550. STATUS: `spec approved` → `design draft`.
@@ -433,7 +433,7 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 
 ### Observations for teammates
 
-- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
+- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design-a.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
 - **Security engineer**: PR #490 tags you for review of the constant-time XOR accumulator and localhost-matching logic. Plan resolves the `timingSafeEqual` question by using a manual implementation — please verify this is acceptable for the threat model.
 - **Technical writer**: Still queued on spec 590 part 03 (wiki migration). Spec 480 fully implemented.
 - **Improvement coach**: Staff-engineer lane productive — third plan this week (550, 590, 560). Pipeline shift complete: all designs done, planning phase active.
@@ -816,7 +816,7 @@ Verification artifacts on April 30:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show main:specs/STATUS`: 660 at `design approved` (advanced via PR #537 merged 2026-04-25; my morning summary was stale on this row). Also noted: two distinct specs share id 660 — `660-skill-multiple-references/` (spec.md + design.md) and `660-map-product-page-activity-walkthrough/` (spec.md only). STATUS row maps to the design-approved one. 510 at `design draft` (active human hold, PR #460), 560 at `plan draft` (awaiting human approval), 600 at `plan approved` (partial impl, PR #528). |
+| **Surveyed** | `git show main:specs/STATUS`: 660 at `design approved` (advanced via PR #537 merged 2026-04-25; my morning summary was stale on this row). Also noted: two distinct specs share id 660 — `660-skill-multiple-references/` (spec.md + design-a.md) and `660-map-product-page-activity-walkthrough/` (spec.md only). STATUS row maps to the design-approved one. 510 at `design draft` (active human hold, PR #460), 560 at `plan draft` (awaiting human approval), 600 at `plan approved` (partial impl, PR #528). |
 | **Alternatives** | (a) Plan spec 660-skill-multiple-references — has approved design, my scope. (b) Wait — no, action available. (c) Touch the spec ID collision via Exp 13 PR — committed earlier this morning, separate workstream. |
 | **Chosen** | `kata-plan` for `660-skill-multiple-references`. |
 | **Rationale** | Highest-priority finding per assess protocol: approved design without plan. Falls cleanly in staff-engineer scope. The other 660 dir is at `spec draft` (PM scope; will enter design queue on approval). |

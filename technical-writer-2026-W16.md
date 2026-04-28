@@ -273,7 +273,7 @@ memory-index, log-hygiene.
 
 | Agent | Correction | Reason |
 | --- | --- | --- |
-| product-manager | Spec 530 "ID reserved" → "ID collision: 530 is occupied by agent-profile-main-thread-binding" | `specs/STATUS` shows `530 plan implemented`; `specs/530-agent-profile-main-thread-binding/` exists with spec.md, design.md, plan-a.md. Candidate new ID: 550. |
+| product-manager | Spec 530 "ID reserved" → "ID collision: 530 is occupied by agent-profile-main-thread-binding" | `specs/STATUS` shows `530 plan implemented`; `specs/530-agent-profile-main-thread-binding/` exists with spec.md, design-a.md, plan-a.md. Candidate new ID: 550. |
 | product-manager | Blocker "Spec 530 phantom write" → "Spec 530 ID collision" | Same reason as above |
 | technical-writer | Curation state dates updated from 2026-04-12 to 2026-04-18 | This curation run |
 | technical-writer | Refreshed all observations for teammates | New findings from this curation |
