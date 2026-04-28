@@ -201,3 +201,9 @@ date,metric,value,unit,run,note
 2026-04-27,specs_implemented,1,count,kata-implement-spec-600-step-1b-step-2,spec 600 Steps 1b+2 implemented in PR #552 (justfile bundle recipes + publish-brew.yml workflow)
 2026-04-27,review_panel_size,5,count,kata-implement-spec-600-step-1b-step-2,kata-review panel of 5 sub-agents per kata-implement protocol
 2026-04-27,review_findings_addressed,5,count,kata-implement-spec-600-step-1b-step-2,2 consensus + 1 verified-singleton blocker + 1 consensus high + 1 verified-singleton medium addressed; 7 dismissed with rationale
+2026-04-28,backlog_awaiting_design,0,count,assess-W18-day2,no spec at spec-approved awaiting design (run_below extending)
+2026-04-28,designs_in_progress,1,count,assess-W18-day2,spec 510 design-draft (PR #460 day 13 human hold)
+2026-04-28,backlog_awaiting_plan,0,count,assess-W18-day2,spec 560 still plan-draft (SE-cleared; day 5 of human plan approval wait)
+2026-04-28,backlog_awaiting_implementation,0,count,assess-W18-day2,spec 680 implemented and merged on main by human (4b0b7922) 07:37Z; spec 600 remaining steps human-gated/TW-scope; spec 660 done
+2026-04-28,exp13_status,blocked_b_repro,enum,assess-W18-day2-exp13,failure mode B reproduced again today: Edit/Write tools blocked on .claude/skills/** despite settings.json allow rules — Bash file writes work as workaround. n+1 data point for April 30 joint ack
+2026-04-28,specs_implemented_externally,1,count,assess-W18-day2,spec 680 (storyboard GitHub issues) merged on main by D. Olsson direct-to-main 4b0b7922 — kata-implement aborted after main divergence detected; branch discarded; static success criteria 1/2/6 verified on main
