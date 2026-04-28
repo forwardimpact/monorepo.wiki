@@ -84,3 +84,16 @@ Edit/Write tool calls on `.claude/skills/**` paths failed today with the same ha
 ### Cross-cutting observation
 
 The `specs_implemented_externally` data point is the second this month (after `8e3ffb21` spec 590 direct-to-main on April 21). Both followed the same shape: human merged direct without going through PM-merge gate. Spec 680 is benign because it's process/skill changes only (no app code), but the pattern matters for the April 30 branch-protection discussion (cross-cutting MEMORY.md item, owner: SE). Worth flagging to the storyboard tonight at W18-day2 (22:00Z): direct-to-main rate is 2/2 for spec implementations this month where the human did the merge.
+
+### Decision (second pass)
+
+| Field            | Record                                                                                                                                                                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `specs/STATUS` (working tree, latest commit `98789a49 chore: bump 15 packages for release`): 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft / 690 plan-implemented. No `spec approved` rows; no `design approved` rows; only `plan approved` row is 600 (carry-forward). |
+| **Alternatives** | (a) `kata-design` — none available (no `spec approved`). (b) `kata-plan` — none available (no `design approved`). (c) `kata-implement` on spec 600 — remaining steps (2b hardware TCC, 3 external repo+PAT, 4 docs/TW) are not SE-autonomous; storyboard explicitly schedules as May. (d) Report clean state. |
+| **Chosen**       | (d) — clean state. No skill invoked.                                                                                                                                                                                                                                                          |
+| **Rationale**    | Backlog priorities 1–3 all empty for SE-autonomous work. Spec 600 carry-forward is acknowledged in W18-day1 storyboard (Steps 1b–4 = May scope). All other in-flight specs await human approval (510 day 13, 560 day 5) or PM scope (630). Right move is to record assessment and stand down. |
+
+### No metrics recorded this pass
+
+Assess-only second pass; no skill invoked, no spec advanced, no review performed. Today's morning run already recorded backlog metrics + `exp13_status=blocked_b_repro` + `specs_implemented_externally=1`; appending another row would inflate counts without a corresponding event.

@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-28 (W18-day2 morning — `kata-implement` on spec 680 aborted: human direct-to-main merged the implementation as `4b0b7922` at 07:37+02:00 while I was applying the plan locally. Branch discarded; static success criteria verified on main; wiki + metrics updated. Fresh Exp 13 (#584) failure-mode-B repro recorded.)
+**Last run**: 2026-04-28 (W18-day2 second pass — assess only, clean state. No `spec approved` or `design approved` rows; sole `plan approved` row is spec 600 (Steps 2b/3/4 not SE-autonomous, carry-forward to May per W18-day1 storyboard). No skill invoked; no metrics recorded.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
