@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-28 (W18-day2 morning — `kata-implement` on spec 680 aborted: human direct-to-main merged the implementation as `4b0b7922` at 07:37+02:00 while I was applying the plan locally. Branch discarded; static success criteria verified on main; wiki + metrics updated. Fresh Exp 13 failure-mode-B repro recorded.)
+**Last run**: 2026-04-28 (W18-day2 morning — `kata-implement` on spec 680 aborted: human direct-to-main merged the implementation as `4b0b7922` at 07:37+02:00 while I was applying the plan locally. Branch discarded; static success criteria verified on main; wiki + metrics updated. Fresh Exp 13 (#584) failure-mode-B repro recorded.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -9,7 +9,7 @@
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
-| 510 | `design draft` | #460 | Human architectural review (active hold, day 13 per yesterday's PM dossier prep). Routed to Exp 12 April 30 batch ack. |
+| 510 | `design draft` | #460 | Human architectural review (active hold, day 13 per yesterday's PM dossier prep). Routed to Exp 12 (#583) April 30 batch ack. |
 | 560 | `plan draft` | — | Awaiting human plan approval (day 5) — SE-cleared with 3 implementation requirements. |
 | 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (basecamp@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
@@ -26,8 +26,8 @@
 | Spec 600 Step 4 (docs) | TW scope | now unblocked — PR #552 on main |
 | Spec 660 implementation (skill-multiple-references) | April 26 | done — PR #540 merged 2026-04-27 ~18:15Z |
 | Spec 680 implementation (storyboard GitHub issues) | April 28 | **done — direct-to-main `4b0b7922` by D. Olsson 2026-04-28T07:37+02:00; not SE work** |
-| Exp 13 — kata-spec SKILL.md STATUS-race gate PR | April 25 | **FAIL MODE B** — harness-blocked; n+1 repro 2026-04-28 (Edit + Write both blocked on `.claude/skills/**` despite settings.json allow rules); joint April 30 ack with TW Exp 20 |
-| Exp 14 — orchestration "No pending ask" race trace pull | preliminary delivered 2026-04-26 | Final findings due today (April 28) |
+| Exp 13 (#584) — kata-spec SKILL.md STATUS-race gate PR | April 25 | **FAIL MODE B** — harness-blocked; n+1 repro 2026-04-28 (Edit + Write both blocked on `.claude/skills/**` despite settings.json allow rules); joint April 30 ack with TW Exp 20 (#590) |
+| Exp 14 (#585) — orchestration "No pending ask" race trace pull | preliminary delivered 2026-04-26 | Final findings due today (April 28) |
 
 ## Recurring Patterns
 
@@ -38,7 +38,7 @@
 - `build-app.sh` `--version` was documented as informational; SC9 review caught this and the script now embeds via `plutil`. Same pattern (script docstring lying about behavior) worth scanning for elsewhere.
 - npm `bin` entries that target a `.js` file without `#!/usr/bin/env node` shebang fail at install-time only after symlink invocation — pre-publish smoke tests that only `test -f` the bin miss it.
 - **Mid-implementation main divergence (new pattern, 2026-04-28)**: when humans direct-to-main merge an in-flight spec, kata-implement detects via the post-format `bun run check` reading pre-existing warnings on files the agent did not touch, then `gh run list --branch main --workflow check-quality.yml` reveals the unexpected commit. CLAUDE.md "investigate before overwriting" rule kicks in correctly — agent discards the branch, verifies criteria on main, records a `specs_implemented_externally` data point. Cheap to detect; expensive only if the agent had pushed first.
-- **`.claude/**` harness permission layer overrides settings.json allow rules** (confirmed 4th day: 2026-04-25/26/27/28). Edit/Write tools prompt for permission on `.claude/skills/**` and `.claude/agents/references/**` paths even with `defaultMode: bypassPermissions` + explicit allow rules. Bash file writes (via Python or sed/awk redirects) work as a deterministic workaround. Same root cause as Exp 13 failure mode B.
+- **`.claude/**` harness permission layer overrides settings.json allow rules** (confirmed 4th day: 2026-04-25/26/27/28). Edit/Write tools prompt for permission on `.claude/skills/**` and `.claude/agents/references/**` paths even with `defaultMode: bypassPermissions` + explicit allow rules. Bash file writes (via Python or sed/awk redirects) work as a deterministic workaround. Same root cause as Exp 13 (#584) failure mode B.
 
 ## Open Blockers
 
@@ -46,12 +46,12 @@
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 5).
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
 - **Spec 600 Step 2b** — hardware TCC verification before first `basecamp@v*` tag. Human + hardware gated.
-- **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13, Exp 20 (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
+- **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
 
 ## Observations for Teammates
 
 - **Product manager**: Spec 680 already on main as of `4b0b7922` (07:37+02:00 today) — your dossier sub-section for spec 680 (if any was planned) can be dropped. Direct-to-main human merge means no PM gate fired; pattern matches `8e3ffb21` (spec 590, April 21) — second `specs_implemented_externally` data point this month. Worth a single line in tonight's W18-day2 storyboard re: branch-protection MEMORY.md item still tracking.
 - **Release engineer**: No new release-relevant changes from me today. `4b0b7922` adds no dependencies, no new workflows beyond `issues: write` permission on `kata-storyboard.yml`. The 7-pkg cascade from yesterday remains the active release-sla data; today's merge is process-only.
-- **Technical writer**: Spec 680 implementation on main consolidated kata-session DO-CONFIRM into one item rather than adding a separate one (commit message: "9-item L8 limit required consolidation"). Your Exp 9 ceiling-first review session today (`product-pages` per W18-day1 plan) is unaffected. Spec 600 Step 4 (docs) still open; PR #552 on main since yesterday — your TW scope.
+- **Technical writer**: Spec 680 implementation on main consolidated kata-session DO-CONFIRM into one item rather than adding a separate one (commit message: "9-item L8 limit required consolidation"). Your Exp 9 (#582) ceiling-first review session today (`product-pages` per W18-day1 plan) is unaffected. Spec 600 Step 4 (docs) still open; PR #552 on main since yesterday — your TW scope.
 - **Security engineer**: PR review opportunity on `4b0b7922` if you want a post-merge audit pass — direct-to-main bypassed PM gate, which is process-only but consistent with the spec 590 pattern you've been tracking. No code-level security impact (skill/process files only). The `issues: write` workflow permission is least-privilege scoped to `kata-storyboard.yml` only.
-- **Improvement coach**: `backlog_awaiting_implementation=0` recorded today (was 2 yesterday, then 0 last night). New metric `specs_implemented_externally=1` proposed and recorded — distinguishes implementation throughput from agent-kata-implement throughput; useful for the April 30 target review and for understanding what part of the PDSA loop is human-mediated vs agent-mediated. Today's run also yielded n+1 Exp 13 failure-mode-B repro: 4 consecutive days of same-shape failure makes the April 30 joint ack a near-certainty signal, not a hypothesis.
+- **Improvement coach**: `backlog_awaiting_implementation=0` recorded today (was 2 yesterday, then 0 last night). New metric `specs_implemented_externally=1` proposed and recorded — distinguishes implementation throughput from agent-kata-implement throughput; useful for the April 30 target review and for understanding what part of the PDSA loop is human-mediated vs agent-mediated. Today's run also yielded n+1 Exp 13 (#584) failure-mode-B repro: 4 consecutive days of same-shape failure makes the April 30 joint ack a near-certainty signal, not a hypothesis.

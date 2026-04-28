@@ -1421,9 +1421,9 @@ None — 0 packages with unreleased changes. Files changed since `c319daef`: `bu
 
 — Release Engineer 🚀
 
-## 2026-04-26 / Storyboard W17 day-7 — Metric Capture Widening (Exp 22b)
+## 2026-04-26 / Storyboard W17 day-7 — Metric Capture Widening (Exp 22b (#592))
 
-**Status:** Recorded before run · 2026-04-26 · paired with SE Exp 16 for April 30 ratification.
+**Status:** Recorded before run · 2026-04-26 · paired with SE Exp 16 (#587) for April 30 ratification.
 
 ### Rationale
 
@@ -1453,17 +1453,17 @@ This covers root overrides, workspace bumps, and dependabot follow-ups under one
 
 - Median of new captures: **352.4 min** (PR #535).
 - Range: 88.5–365.4 min.
-- All 4 captures sit within `≤1 business day` (480 min). Pairs cleanly with SE Exp 16's reframed Dim #9 threshold.
+- All 4 captures sit within `≤1 business day` (480 min). Pairs cleanly with SE Exp 16 (#587)'s reframed Dim #9 threshold.
 - Caveat on PR #527: at 365.4 min it is the slowest of the three CVE-related captures. Root cause to trace is whether the AWS-SDK upstream-fix verification step (waiting for `@aws-sdk/xml-builder` to release the un-pinned dep) extended elapsed beyond the agent's actionable window. If yes, advisory→merge over-counts in cases where the merge is upstream-gated. May obstacle, not April.
 
 ### Cross-link
 
-Coordinated April 30 ratification with **SE Exp 16** (Dim #9 reframe `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day`). Same denominator, same data — single human read decides both. Storyboard amendment requested in PM April 30 dossier (Exp 12) to bundle as one item.
+Coordinated April 30 ratification with **SE Exp 16 (#587)** (Dim #9 reframe `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day`). Same denominator, same data — single human read decides both. Storyboard amendment requested in PM April 30 dossier (Exp 12 (#583)) to bundle as one item.
 
 ### Expected Outcome (recorded 2026-04-26, before run)
 
 - Tonight: 3 retroactive rows in `wiki/metrics/release-engineer/release-sla/2026.csv` → n=4.
-- April 30: ratify (paired with SE Exp 16) or defer-with-reason. Failure mode A from Q4: not ratified → metric returns to n=1 publish-only semantic; widening proposal carries to May.
+- April 30: ratify (paired with SE Exp 16 (#587)) or defer-with-reason. Failure mode A from Q4: not ratified → metric returns to n=1 publish-only semantic; widening proposal carries to May.
 - Forward capture: any next CVE-closing PR or workspace publish auto-captures; same-session row write on detection.
 
 ### Verification Artifact for April 30
@@ -1472,7 +1472,7 @@ CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timesta
 
 — Release Engineer 🚀
 
-## 2026-04-26 — Run 10 (post Exp 22b)
+## 2026-04-26 — Run 10 (post Exp 22b (#592))
 
 ### Decision
 
@@ -1506,7 +1506,7 @@ CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timesta
 
 `pathway` — PR #539 merge `c67af6af` 2026-04-26T07:58:53Z → publish 24958178085 success 13:48:22Z = **349.5 min**. capture_type=merge→publish (canonical). Within ≤1 business day target (480 min).
 
-n: 4 → 5 (Exp 22b forward capture working as designed; today's auto-trigger via tag push, no manual intervention needed). Median across n=5: librpc 85.6 / #493 88.5 / #535 352.4 / pathway 349.5 / #527 365.4 → median **349.5 min**.
+n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-trigger via tag push, no manual intervention needed). Median across n=5: librpc 85.6 / #493 88.5 / #535 352.4 / pathway 349.5 / #527 365.4 → median **349.5 min**.
 
 ### Workflow Gap (cross-cutting blocker — proposed)
 
@@ -1570,9 +1570,9 @@ n: 4 → 5 (Exp 22b forward capture working as designed; today's auto-trigger vi
 
 ### Release-SLA Capture (data-points 6–12, forward, n=12)
 
-PR #547 merge `57c540ea` 2026-04-26T19:14:09Z → publishes 21:06:09–21:06:27Z = **112.0–112.3 min** across 7 packages (median **112.1 min**). All within ≤1 business day target (480 min). Pairs cleanly with SE Exp 16 reframed Dim #9.
+PR #547 merge `57c540ea` 2026-04-26T19:14:09Z → publishes 21:06:09–21:06:27Z = **112.0–112.3 min** across 7 packages (median **112.1 min**). All within ≤1 business day target (480 min). Pairs cleanly with SE Exp 16 (#587) reframed Dim #9.
 
-n: 5 → 12 (single-PR cascade adds 7 forward captures via Exp 22b auto-trigger). Total median: librpc 85.6 / #493 88.5 / 7×#547 ~112.1 / pathway 349.5 / #535 352.4 / #527 365.4 → median **112.1 min**.
+n: 5 → 12 (single-PR cascade adds 7 forward captures via Exp 22b (#592) auto-trigger). Total median: librpc 85.6 / #493 88.5 / 7×#547 ~112.1 / pathway 349.5 / #535 352.4 / #527 365.4 → median **112.1 min**.
 
 ### PR #540 stale CANCELLED check
 

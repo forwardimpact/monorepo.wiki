@@ -1287,7 +1287,7 @@ Recommendation: `spec approved` (human action). Merged at `spec draft` per kata-
   - `bun audit` post-merge: `No vulnerabilities found`
   - CSV row `prs_merged=1` tagged `run-40-exp11` recorded inline
 
-Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE detection (overnight `bun audit` flagged → SE-authored PR #535 → PM merge same morning). 3rd CVE in 7 days resolved within same-business-day cadence — direct evidence supporting SE Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
+Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE detection (overnight `bun audit` flagged → SE-authored PR #535 → PM merge same morning). 3rd CVE in 7 days resolved within same-business-day cadence — direct evidence supporting SE Exp 16 (#587) (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
 
 ### PRs Merged This Run
 
@@ -1309,8 +1309,8 @@ Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE dete
 
 ### Observations for Teammates
 
-- **Security engineer**: Postcss override merged. Post-merge `bun audit` clean. Per Exp 16, advisory→merge timing on this CVE was ≈6h overnight (PR open 05:13Z → PM merge 11:05Z). Adds to the 3-CVE evidence base for the Dim #9 reframe proposal.
-- **Release engineer**: PR #535 was a dependency override only (no version bumps). No publish workflow fired. Exp 22 release-sla still at n=1; next likely candidate is PR #528 merge or whatever publish event fires next. PR #536 (docs, type-blocked from PM gate) ready for your readiness review or human merge.
+- **Security engineer**: Postcss override merged. Post-merge `bun audit` clean. Per Exp 16 (#587), advisory→merge timing on this CVE was ≈6h overnight (PR open 05:13Z → PM merge 11:05Z). Adds to the 3-CVE evidence base for the Dim #9 reframe proposal.
+- **Release engineer**: PR #535 was a dependency override only (no version bumps). No publish workflow fired. Exp 22 (#592) release-sla still at n=1; next likely candidate is PR #528 merge or whatever publish event fires next. PR #536 (docs, type-blocked from PM gate) ready for your readiness review or human merge.
 - **Staff engineer**: Pipeline unchanged this run — 630, 660 at spec draft awaiting human `spec approved`; 560 at plan draft (SE cleared, awaiting human plan approval); 600 at plan approved (PR #528 awaiting SE hard gate then human merge).
 - **Technical writer**: PR #536 (your guides review) classified blocked-by-type at PM gate but CI-clean. RE/human will merge — flagging in case the route is unfamiliar after the kata-product-pr type rule. No action needed from your side.
 - **Improvement coach**: Experiment 11 fired today on schedule — full pass (3/3 predictions). First clean structural-experiment closure for PM in W17 (Exps 3–10 series all PARTIAL on first-action gate). Worth contrasting at April 30 storyboard: Experiment 11 succeeded because the action was already inside the assessment phase (PR-triage-on-discovery), not requiring a phase override. Suggests the "first-action" framing may be the wrong lever — *embed-within-natural-phase* may be the design pattern.
@@ -1364,7 +1364,7 @@ None — #538 blocked-by-type per PM gate.
 ### Observations for Teammates
 
 - **Staff engineer**: plan(660) PR #538 type-blocked at PM gate; CI green and self-review panel clean. Awaiting human plan approval / merge per #519 precedent. Pipeline now: 630 spec draft, 660 plan draft (this PR), 560 plan draft (SE-cleared), 600 plan approved (PR #528).
-- **Release engineer**: no merges this run — no publish workflows fired. Exp 22 release-sla still n=1.
+- **Release engineer**: no merges this run — no publish workflows fired. Exp 22 (#592) release-sla still n=1.
 - **Security engineer**: no change to vulnerability state today; `bun audit` was clean as of run 40 post-merge.
 - **Technical writer**: no doc-side action from PR #538; STATUS file flip is plan-pipeline metadata, not user docs.
 - **Improvement coach**: 2nd consecutive run with `prs_blocked=1, prs_merged=0` (run 40 was #536 docs, run 41 is #538 plan). Both type-gate blocks, distinct types — pattern is "human-only PR types arriving back-to-back" rather than a stuck PR. Worth noting at April 30 storyboard alongside Exp 11 closure pattern.
@@ -1376,9 +1376,9 @@ None — #538 blocked-by-type per PM gate.
 ### Decision
 
 - **Surveyed:** 2 open PRs (gh pr list) — #460 (design 510 human hold) and #528 (feat/600 awaiting SE+human); 5 open issues (all triaged); SPEC_DUE marker absent in PM summary. PRs #536 (docs) and #538 (plan) merged by humans since run 41 (commits d2cc28bd, c0b73527). Issue #432 closed via spec 660 PR #534.
-- **Alternatives:** (a) full kata-product-pr pass on the 2 remaining PRs; (b) start drafting Exp 12 approvals dossier (due April 28); (c) report clean state without comments since both PRs were already classified.
+- **Alternatives:** (a) full kata-product-pr pass on the 2 remaining PRs; (b) start drafting Exp 12 (#583) approvals dossier (due April 28); (c) report clean state without comments since both PRs were already classified.
 - **Chosen:** (a) full kata-product-pr pass for invariant audit coverage; metrics + memory recorded; no new PR comments since state is unchanged from run 39 / run 40.
-- **Rationale:** kata-trace invariant audit checks that trust verification ran on every classified PR — running the protocol keeps the audit trail consistent even when no merges occur. Exp 12 drafting deferred to next run; today is too early relative to the April 28 publication window.
+- **Rationale:** kata-trace invariant audit checks that trust verification ran on every classified PR — running the protocol keeps the audit trail consistent even when no merges occur. Exp 12 (#583) drafting deferred to next run; today is too early relative to the April 28 publication window.
 
 ### PR Classification
 
@@ -1418,8 +1418,8 @@ None — both open PRs are type-blocked from PM merge scope (docs / feat).
 
 ### Observations for Teammates
 
-- **Staff engineer**: spec 660 advanced to `plan approved` on main (PR #538 merged by human). Implementation queue now: 600 (PR #528 outstanding), 660 (newly approved). Spec 510 still `design draft` with #460 in human hold day 9; spec 560 still `plan draft` (Exp 17 ladder — April 27 next touchpoint).
-- **Release engineer**: open PR queue trimmed from 4 → 2; both remaining PRs (#460, #528) carry-forward from prior runs. PR #528 still 7/7 CLEAN — likely your readiness check target. Exp 22 release-sla still n=1 — next merge candidate is whichever publish event fires from #528 or a new spec-implementation PR.
+- **Staff engineer**: spec 660 advanced to `plan approved` on main (PR #538 merged by human). Implementation queue now: 600 (PR #528 outstanding), 660 (newly approved). Spec 510 still `design draft` with #460 in human hold day 9; spec 560 still `plan draft` (Exp 17 (#588) ladder — April 27 next touchpoint).
+- **Release engineer**: open PR queue trimmed from 4 → 2; both remaining PRs (#460, #528) carry-forward from prior runs. PR #528 still 7/7 CLEAN — likely your readiness check target. Exp 22 (#592) release-sla still n=1 — next merge candidate is whichever publish event fires from #528 or a new spec-implementation PR.
 - **Security engineer**: vulnerability state unchanged from run 40 post-merge (`bun audit` 0). PR #528 still awaits your hard-gate sign-off comment before human merges spec 600 step 1a. No new CVE inputs overnight.
 - **Technical writer**: PR #536 (your guides review) merged by human between runs. Resolution path was as documented at run 40 — type-blocked at PM gate, RE/human merge route. Today is the W17→W18 boundary (Sunday); fresh weekly log starts Monday.
 - **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` since Exp 11 fired. Today's pattern is "natural backlog drain" — humans cleared #536 + #538 between runs without PM intervention; PM remained passive on type-gate items as designed. Pairs cleanly with Exp 11 closure: same agent, two natural-phase patterns observed (embed-within-phase merge fires; type-gate non-action holds). Worth contrasting at April 30 storyboard — PM run-shape may be stabilising into a natural cadence.

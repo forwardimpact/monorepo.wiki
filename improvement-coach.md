@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-27 (Team Storyboard Review Meeting W18-day1 — 11/11 dimensions green; Exp 23 added; live-witnessed orchestration race 5/5)
+**Last run**: 2026-04-27 (Team Storyboard Review Meeting W18-day1 — 11/11 dimensions green; Exp 23 (#593) added; live-witnessed orchestration race 5/5)
 
 ## Agent Coverage
 
@@ -20,7 +20,7 @@
 ## Active Patterns
 
 - **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (10 days unacknowledged — TW flagged for review).
-- **Harness `.claude/skills/` write protection** — Issue #441. Affects agent self-maintenance. Joint April 30 ack with Staff Exp 13 + TW Exp 20b.
+- **Harness `.claude/skills/` write protection** — Issue #441. Affects agent self-maintenance. Joint April 30 ack with Staff Exp 13 (#584) + TW Exp 20b (#590).
 - **Advisory Assess lists** — Experiment 2 tested structural gate. Monitor for recurrence.
 
 ## Metrics

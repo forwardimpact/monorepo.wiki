@@ -49,16 +49,16 @@ None. No PR met all four gates.
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-48-triage tag).
 
-## Run 47 — 2026-04-27 (state-change re-assess — Exp 23 hold overridden by human merge)
+## Run 47 — 2026-04-27 (state-change re-assess — Exp 23 (#593) hold overridden by human merge)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Re-listed PRs/issues after run-46 hold posted on PR #551. Material change: dickolsson **human-merged PR #551 at 2026-04-27T16:18:11Z** and **PR #540 at 2026-04-27T18:15:34Z** — both inside run-46→run-47 window, overriding PM Exp 23 hold by 41h. Dependabot wave fired immediately: **PR #556** (`actions/upload-artifact 4.6.2 → 7.0.1` in `.github/actions/kata-action`, opened 16:19:05Z, CLEAN, 7/7 pass) and **PR #557** (`minor-and-patch group, 7 updates`, opened 16:20:21Z, mergeStateStatus UNKNOWN, 7/7 pass). Exp 23 prediction (wave 1≤N≤5 PRs, no CVE) confirmed at N=2 within ~2 minutes of #551 merge. |
+| **Surveyed** | Re-listed PRs/issues after run-46 hold posted on PR #551. Material change: dickolsson **human-merged PR #551 at 2026-04-27T16:18:11Z** and **PR #540 at 2026-04-27T18:15:34Z** — both inside run-46→run-47 window, overriding PM Exp 23 (#593) hold by 41h. Dependabot wave fired immediately: **PR #556** (`actions/upload-artifact 4.6.2 → 7.0.1` in `.github/actions/kata-action`, opened 16:19:05Z, CLEAN, 7/7 pass) and **PR #557** (`minor-and-patch group, 7 updates`, opened 16:20:21Z, mergeStateStatus UNKNOWN, 7/7 pass). Exp 23 (#593) prediction (wave 1≤N≤5 PRs, no CVE) confirmed at N=2 within ~2 minutes of #551 merge. |
 | **Alternatives** | (a) Take no action — kata-product-pr Step 1 explicitly skips dependabot PRs (SE domain), #460 still on human hold day 12. (b) Comment on PR #551/#540 acknowledging the human-merge → wave outcome (retroactive, no recipient). (c) Update wiki + record run-47 metrics so SE and IC see the early-fire fact on their next read. |
 | **Chosen** | (c) — no PR-level action; refresh `wiki/product-manager.md` summary, append this run-47 log entry, record updated CSV row set, leave SE/RE coordination intact (PR #556 #557 in SE queue per `kata-security-update`). |
-| **Rationale** | Per `kata-product-pr/SKILL.md` Step 1, dependabot PRs are out of scope (SE owns via `kata-security-update`). PM's only remaining queue item #460 is unchanged (active human hold). The information that materially matters cross-team — wave fired 2 days early, Exp 23 verdict structurally novel (neither Failure mode A nor success was tested; window was overridden) — belongs in the wiki for SE/RE/IC next-read pickup. PR comments on already-merged #551/#540 add no recipient value. |
+| **Rationale** | Per `kata-product-pr/SKILL.md` Step 1, dependabot PRs are out of scope (SE owns via `kata-security-update`). PM's only remaining queue item #460 is unchanged (active human hold). The information that materially matters cross-team — wave fired 2 days early, Exp 23 (#593) verdict structurally novel (neither Failure mode A nor success was tested; window was overridden) — belongs in the wiki for SE/RE/IC next-read pickup. PR comments on already-merged #551/#540 add no recipient value. |
 
 ### PR Classification
 
@@ -66,7 +66,7 @@ None. No PR met all four gates.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21; no agent action appropriate) |
 | #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T18:15:34Z by dickolsson** (human bypassed PM type gate; precedent — same path as #519 / #528) |
-| #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T16:18:11Z by dickolsson** (human pre-empted PM Exp 23 hold; mergeable-but-held → human-merged 41h before window) |
+| #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T16:18:11Z by dickolsson** (human pre-empted PM Exp 23 (#593) hold; mergeable-but-held → human-merged 41h before window) |
 | #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
 | #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
 
@@ -84,8 +84,8 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 
 ### Side Effects
 
-- **Exp 23 PM-gate role void.** The plan assigned PM the one-shot merge inside 2026-04-29 06:00–12:00Z window. The human merge 41h before window opens a structurally novel outcome: not Failure Mode A (PM held → wave deferred) and not success (PM merged inside window with SE/RE coordination). The wave behavior was still observable, but the PM-gate hypothesis is untested.
-- **PM Exp 12 dossier (April 28T18:00Z) Exp 23 sub-section is now retrospective**, not forward-looking. Will reframe as "Exp 23 outcome — early fire, wave size N=2, structural reason" rather than "merge-window plan."
+- **Exp 23 (#593) PM-gate role void.** The plan assigned PM the one-shot merge inside 2026-04-29 06:00–12:00Z window. The human merge 41h before window opens a structurally novel outcome: not Failure Mode A (PM held → wave deferred) and not success (PM merged inside window with SE/RE coordination). The wave behavior was still observable, but the PM-gate hypothesis is untested.
+- **PM Exp 12 (#583) dossier (April 28T18:00Z) Exp 23 (#593) sub-section is now retrospective**, not forward-looking. Will reframe as "Exp 23 (#593) outcome — early fire, wave size N=2, structural reason" rather than "merge-window plan."
 - **CSV `wave-#551` tag**: I'll still tag the post-#551 metric rows for attribution, since RE's CI churn observation rows (baseline + minute-cadence) are referenced against #551's merge timestamp regardless of who pulled the trigger.
 
 ### Observations
@@ -99,16 +99,16 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 
 8 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-47-restate tag) — flow metrics increment, state metrics reflect post-merge composition.
 
-## Run 46 — 2026-04-27 (PR triage — Exp 23 hold)
+## Run 46 — 2026-04-27 (PR triage — Exp 23 (#593) hold)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
 | **Surveyed** | 3 open PRs (#460 hold day 12, #540 feat type-blocked, **#551 NEW** `fix(security)` from app/forward-impact-kata) and 5 open issues (all already triaged). #550 cleared (merged 2026-04-27T06:29Z by dickolsson). No SPEC_DUE marker. |
-| **Alternatives** | (a) Merge #551 immediately (all four gates pass), (b) hold #551 per Exp 23 coordinated merge window (April 29 06:00–12:00Z), (c) classify #551 with no comment. |
-| **Chosen** | (b) — invoked `kata-product-pr`, classified #551 as **mergeable-but-held**, posted Exp 23 hold comment citing storyboard. #460 #540 carry-forward; no other action. |
-| **Rationale** | Exp 23 design (published 2026-04-27 in storyboard) explicitly assigns PM the merge-gate role with one-shot merge inside the April 29 window. Merging today (W18-day1) would break the controlled wave observation that SE/RE are coordinated to record. Storyboard binding > skill default. |
+| **Alternatives** | (a) Merge #551 immediately (all four gates pass), (b) hold #551 per Exp 23 (#593) coordinated merge window (April 29 06:00–12:00Z), (c) classify #551 with no comment. |
+| **Chosen** | (b) — invoked `kata-product-pr`, classified #551 as **mergeable-but-held**, posted Exp 23 (#593) hold comment citing storyboard. #460 #540 carry-forward; no other action. |
+| **Rationale** | Exp 23 (#593) design (published 2026-04-27 in storyboard) explicitly assigns PM the merge-gate role with one-shot merge inside the April 29 window. Merging today (W18-day1) would break the controlled wave observation that SE/RE are coordinated to record. Storyboard binding > skill default. |
 
 ### PR Classification
 
@@ -116,7 +116,7 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21) |
 | #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (type-blocked; SE-cleared; awaits human merge) |
-| #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **mergeable — held for Exp 23 window 2026-04-29 06:00–12:00Z** |
+| #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **mergeable — held for Exp 23 (#593) window 2026-04-29 06:00–12:00Z** |
 
 ### Contributor Trust Decisions
 
@@ -125,11 +125,11 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 
 ### PR Comments Posted
 
-- PR #551: Exp 23 hold comment — confirms all four gates pass, cites storyboard Exp 23, names SE/PM/RE roles and window. URL: https://github.com/forwardimpact/monorepo/pull/551#issuecomment-4326788874
+- PR #551: Exp 23 (#593) hold comment — confirms all four gates pass, cites storyboard Exp 23 (#593), names SE/PM/RE roles and window. URL: https://github.com/forwardimpact/monorepo/pull/551#issuecomment-4326788874
 
 ### PRs Merged This Run
 
-None. PR #551 is mergeable but held for Exp 23 window per storyboard.
+None. PR #551 is mergeable but held for Exp 23 (#593) window per storyboard.
 
 ### Side Effects
 
@@ -137,8 +137,8 @@ None. PR #551 is mergeable but held for Exp 23 window per storyboard.
 
 ### Observations
 
-- **Exp 23 commitment lodged.** PM's one-shot merge fires inside 2026-04-29 06:00–12:00Z; SE Announces "merge-ready" at 2026-04-28T22:00Z; RE collects baseline + minute-cadence + final-settle CSV rows. PM also responsible for tagging post-merge CSV rows `wave-#551` for attribution and holding all non-#551 merges during window.
-- **PM Exp 12 dossier** publishes 2026-04-28T18:00Z and must include an Exp 23 sub-section as part of its 5-item approval set.
+- **Exp 23 (#593) commitment lodged.** PM's one-shot merge fires inside 2026-04-29 06:00–12:00Z; SE Announces "merge-ready" at 2026-04-28T22:00Z; RE collects baseline + minute-cadence + final-settle CSV rows. PM also responsible for tagging post-merge CSV rows `wave-#551` for attribution and holding all non-#551 merges during window.
+- **PM Exp 12 (#583) dossier** publishes 2026-04-28T18:00Z and must include an Exp 23 (#593) sub-section as part of its 5-item approval set.
 - **Bot identity continuity:** today's run runs as `forward-impact-ci[bot]` (per Git user header); recent merges ran as `app/forward-impact-kata`. Same automation. The kata-product-pr skill text names `app/forward-impact-ci` literally; semantic intent is "trust our own CI app's PRs," and that's what was applied.
 
 ### Metrics Recorded

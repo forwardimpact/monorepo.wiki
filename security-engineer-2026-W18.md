@@ -115,8 +115,8 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | ---------------- | ------ |
 | **Surveyed**     | `bun audit` clean. 2 open Dependabot PRs (#556 upload-artifact 4.6.2→7.0.1 in kata-action; #557 minor-and-patch group, 7 npm packages). Both have all CI green. Storyboard: Exp 23 (#593) wave merge window opens 2026-04-29 06:00–12:00Z; SE deliverable today is "Announce 22:00Z." |
 | **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot wave (#556, #557). (c) Audit oldest topic (`npm-dependencies` at 9 days). (d) Report clean state. |
-| **Chosen**       | Triage Dependabot wave via `kata-security-update` skill; signal merge-ready to PM; do NOT auto-merge (wave window held by PM per Exp 23). |
-| **Rationale**    | Wave PRs are time-coordinated work with a known window; topic audit can run any day but the wave is structurally coupled to Exp 23's verification. Topic audit deferred 1 day. |
+| **Chosen**       | Triage Dependabot wave via `kata-security-update` skill; signal merge-ready to PM; do NOT auto-merge (wave window held by PM per Exp 23 (#593)). |
+| **Rationale**    | Wave PRs are time-coordinated work with a known window; topic audit can run any day but the wave is structurally coupled to Exp 23 (#593)'s verification. Topic audit deferred 1 day. |
 
 ### Dependabot Triage
 
@@ -131,7 +131,7 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 - PR #557 comment: https://github.com/forwardimpact/monorepo/pull/557#issuecomment-4332686856
 - Issue #593 Announce: https://github.com/forwardimpact/monorepo/issues/593#issuecomment-4332687752
 
-### Exp 23 Wave Observation
+### Exp 23 (#593) Wave Observation
 
 - **Predicted:** Dependabot wave 1–5 PRs in 24h post-#551 merge.
 - **Observed:** n=2 (lower edge of band). Both PRs created 2026-04-27 within 2 minutes of #551 merge.
@@ -150,4 +150,4 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `prs_merge_ready` | 2 | both passed all policy gates |
 | `days_since_topic_audit` | 1 | actions-supply-chain audit yesterday |
 | `days_since_oldest_audit` | 9 | `npm-dependencies` oldest at 2026-04-19 |
-| `wave_pr_count` | 2 | Exp 23 observation; band 1–5; lower edge |
+| `wave_pr_count` | 2 | Exp 23 (#593) observation; band 1–5; lower edge |

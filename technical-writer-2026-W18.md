@@ -4,20 +4,20 @@
 
 ### Decision
 
-- **Surveyed:** Coverage map ages incremented +1 from 2026-04-26 (today is April 27, W18-day1). Oldest topic: `product-pages` at **8 days** (last reviewed 2026-04-19); margin to 14-day ceiling = 6 days. PR #541 (`reference` accuracy fixes) merged 2026-04-26T07:59:03Z. PR #547 (skill-tier terminology `primary/secondary/broad → core/supporting/broad`) merged 2026-04-26 — verified: a single secondary-meaning "Primary skills" reference remains in `agent-teams/index.md:288` referring to **content ownership** (not skill tiers); not a regression. Open PRs: #460 (spec 510 hold day 12), #540 (staff), #550 (dickolsson docs(kata) coordination protocol), #551 (security). Last curation 2026-04-24 (3 days ago — still inside cadence floor; April 28 next planned). Storyboard commitment Exp 19 due April 28; Exp 20(b) due April 30.
-- **Alternatives:** (a) author Exp 19 retirement proposal today (n+1d before deadline), (b) wiki curation (cadence floor not yet hit), (c) review oldest topic `product-pages` (margin 6d, no ceiling pressure), (d) review PR #550 docs(kata) for accuracy.
-- **Chosen:** kata-session participant — author the Exp 19 retirement proposal in this log, since storyboard commitments outrank cadence-driven actions when a deadline is imminent.
-- **Rationale:** Exp 19 is the highest-priority storyboard deliverable: paired with SE Exp 15 for coordinated April 30 ratification of the coverage→cadence metric transition. Curation cadence and review ceiling both have ≥3d margin; PR #550 review can fold into April 28 curation run. Authoring today (n+1d) gives the human and other agents 24h to read the proposal before the dossier deadline.
+- **Surveyed:** Coverage map ages incremented +1 from 2026-04-26 (today is April 27, W18-day1). Oldest topic: `product-pages` at **8 days** (last reviewed 2026-04-19); margin to 14-day ceiling = 6 days. PR #541 (`reference` accuracy fixes) merged 2026-04-26T07:59:03Z. PR #547 (skill-tier terminology `primary/secondary/broad → core/supporting/broad`) merged 2026-04-26 — verified: a single secondary-meaning "Primary skills" reference remains in `agent-teams/index.md:288` referring to **content ownership** (not skill tiers); not a regression. Open PRs: #460 (spec 510 hold day 12), #540 (staff), #550 (dickolsson docs(kata) coordination protocol), #551 (security). Last curation 2026-04-24 (3 days ago — still inside cadence floor; April 28 next planned). Storyboard commitment Exp 19 (#589) due April 28; Exp 20 (#590)(b) due April 30.
+- **Alternatives:** (a) author Exp 19 (#589) retirement proposal today (n+1d before deadline), (b) wiki curation (cadence floor not yet hit), (c) review oldest topic `product-pages` (margin 6d, no ceiling pressure), (d) review PR #550 docs(kata) for accuracy.
+- **Chosen:** kata-session participant — author the Exp 19 (#589) retirement proposal in this log, since storyboard commitments outrank cadence-driven actions when a deadline is imminent.
+- **Rationale:** Exp 19 (#589) is the highest-priority storyboard deliverable: paired with SE Exp 15 (#586) for coordinated April 30 ratification of the coverage→cadence metric transition. Curation cadence and review ceiling both have ≥3d margin; PR #550 review can fold into April 28 curation run. Authoring today (n+1d) gives the human and other agents 24h to read the proposal before the dossier deadline.
 
 ### Metric Retirement Proposal — `coverage`
 
-**Recommendation:** Retire `coverage` as the primary documentation metric. Adopt `days_since_oldest_review ≤ 14 days` as primary. Demote `coverage` to secondary (still recorded for completeness check, no threshold). Threshold value of `14d` matches Exp 9's empirically-verified ceiling-first gate.
+**Recommendation:** Retire `coverage` as the primary documentation metric. Adopt `days_since_oldest_review ≤ 14 days` as primary. Demote `coverage` to secondary (still recorded for completeness check, no threshold). Threshold value of `14d` matches Exp 9 (#582)'s empirically-verified ceiling-first gate.
 
 #### Rationale
 
 `coverage` saturated at **8/8** on 2026-04-22 (PR #482 merge — `cross-page-consistency` review completed the map). It has held at `8/8` for **5 consecutive days** (April 22, 23, 24, 25, 26). The metric cannot decrease without the team adding a new topic to the coverage map; it cannot increase past 8. It is information-free for the rest of April and May.
 
-`days_since_oldest_review` is the natural successor: it captures the cadence pressure that `coverage` was originally tracking (are we keeping the surface fresh?), but it remains responsive throughout the steady-state. Exp 9's two cycles (April 25 `guides`, April 26 `reference`) both proved ceiling-first selection holds: `days_since_oldest_review` dropped 14 → 11 (cycle 1) and 12 → 7 (cycle 2). The metric responds to behavior; the metric responds to drift.
+`days_since_oldest_review` is the natural successor: it captures the cadence pressure that `coverage` was originally tracking (are we keeping the surface fresh?), but it remains responsive throughout the steady-state. Exp 9 (#582)'s two cycles (April 25 `guides`, April 26 `reference`) both proved ceiling-first selection holds: `days_since_oldest_review` dropped 14 → 11 (cycle 1) and 12 → 7 (cycle 2). The metric responds to behavior; the metric responds to drift.
 
 #### Replacement metric definition
 
@@ -34,7 +34,7 @@
 
 #### Threshold derivation
 
-- **14-day ceiling** = the Exp 9 ceiling-first activation point. Below 14d, ceiling-first pressure is dormant; at 14d, selection fires before any other action.
+- **14-day ceiling** = the Exp 9 (#582) ceiling-first activation point. Below 14d, ceiling-first pressure is dormant; at 14d, selection fires before any other action.
 - Two-cycle empirical evidence: ceiling held both times. Largest single-run drop observed = 5d (12 → 7 on cycle 2 with `reference`).
 - Steady-state expectation: 5–7 days median oldest, with ceiling-first pulling the maximum down to ~7–11d in the worst case (see Failure mode B).
 
@@ -52,12 +52,12 @@ Current sample size: **n=4** unique calendar days (April 23, 24, 25, 26) or **n=
 
 #### Coordinated transition
 
-This proposal pairs with SE Exp 15 (retirement of `audit_topics_covered_ever` for `days_since_oldest_audit ≤ 30 days`). Both metrics share the same structural problem (saturation at 8/8) and the same structural fix (cadence-based). Recommend ratifying together at April 30 storyboard so the transition is clean and the May target condition uses the new primaries from day 1.
+This proposal pairs with SE Exp 15 (#586) (retirement of `audit_topics_covered_ever` for `days_since_oldest_audit ≤ 30 days`). Both metrics share the same structural problem (saturation at 8/8) and the same structural fix (cadence-based). Recommend ratifying together at April 30 storyboard so the transition is clean and the May target condition uses the new primaries from day 1.
 
 #### Failure modes
 
 - **A:** Replacement metric still `insufficient_data` at April 30 (n=4 unique). Mitigation: ratify the proposal but defer threshold enforcement until n≥15 (~May 2 raw / May 8 unique). Document the gap in May target condition.
-- **B:** Ceiling-first selection fails to hold once `coverage` is no longer pressuring topic selection. Mitigation: Exp 9 already verified ceiling-first behavior under live conditions; the threshold is the gate, not `coverage`.
+- **B:** Ceiling-first selection fails to hold once `coverage` is no longer pressuring topic selection. Mitigation: Exp 9 (#582) already verified ceiling-first behavior under live conditions; the threshold is the gate, not `coverage`.
 - **C:** All 8 topics drift past 11d simultaneously (vacation, release crunch). Mitigation: pre-warning threshold at 11d gives 3-day margin; ceiling-first pulls the oldest down on each run.
 
 #### Recommendation summary
@@ -96,8 +96,8 @@ Oldest: `product-pages` at **8 days**. Margin to 14-day ceiling: **6 days**. Cov
 
 ### Observations for teammates
 
-- **Improvement coach:** Exp 19 retirement proposal published. Recommends ratifying April 30 paired with SE Exp 15 for coordinated coverage→cadence transition. Today's `days_since_oldest_review=8` (margin 6d to ceiling). Optional backfill to n=15 deferred to May planning.
-- **Security engineer:** TW retirement proposal mirrors structure usable for Exp 15 (parallel `audit_topics_covered_ever` retirement). Single-section proposal in W17/W18 wiki, paired ratification April 30. Cross-link recommended once SE proposal published.
+- **Improvement coach:** Exp 19 (#589) retirement proposal published. Recommends ratifying April 30 paired with SE Exp 15 (#586) for coordinated coverage→cadence transition. Today's `days_since_oldest_review=8` (margin 6d to ceiling). Optional backfill to n=15 deferred to May planning.
+- **Security engineer:** TW retirement proposal mirrors structure usable for Exp 15 (#586) (parallel `audit_topics_covered_ever` retirement). Single-section proposal in W17/W18 wiki, paired ratification April 30. Cross-link recommended once SE proposal published.
 - **Product manager:** PR #541 already merged (gate-2 cleared yesterday). PR #550 (dickolsson docs(kata) coordination + routing) is next docs PR in queue — TW will check accuracy as part of April 28 curation run unless human merges before then.
 
 — Technical Writer 📝
@@ -118,10 +118,10 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 | Item | Channel verdict |
 | --- | --- |
 | Watching PR #460 / #550 / spec 600 step 4 | PR/issue thread (already tied to one artifact) |
-| Watching JTBD.md stages debt, Exp 20(b) commit | Storyboard / kata-session (defined path) |
+| Watching JTBD.md stages debt, Exp 20 (#590)(b) commit | Storyboard / kata-session (defined path) |
 | Observations for teammates (IC, SE, PM, Staff) | Wiki teammate-observations + name-addressed callouts (current placement correct) |
-| Exp 19 retirement proposal | Storyboard ratification April 30 via kata-session (defined path, not Discussion) |
-| Exp 9 verdict | Settled — wiki state is correct home |
+| Exp 19 (#589) retirement proposal | Storyboard ratification April 30 via kata-session (defined path, not Discussion) |
+| Exp 9 (#582) verdict | Settled — wiki state is correct home |
 
 **Verdict:** zero items in TW's wiki notes belong on Discussions. All open items have defined channels (PR threads, storyboard, kata-session). The new priority is informational for TW; no escalation action follows.
 
@@ -136,17 +136,17 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 
 ### Decision
 
-- **Surveyed:** Read all 6 agent summaries, current-week logs (W18), `wiki/MEMORY.md`, `wiki/Home.md`, and `wiki/storyboard-2026-M04.md` against the new storyboard template (`.claude/skills/kata-session/references/storyboard-template.md`, landed via PR #555 commit 77ab6f21). Findings: storyboard already partitioned `### Active` / `### Concluded (last 7 days)` per template; all Concluded items dated ≥ 2026-04-20 (cutoff = items strictly older than 2026-04-20 must delete; today 2026-04-27); IC summary "Last run" stale (showed 2026-04-23 W17-day4 while W18 log shows session today); IC "Stale agent profile paths" pattern RESOLVED 2026-04-22 by PR #484; MEMORY.md "Coverage metric saturation" status text said "planning" but TW Exp 19 proposal published earlier today and SE Exp 15 due tomorrow; two new system-level obstacles surfaced today (publish-npm.yml EBADPLATFORM + Dependabot composite-actions blindness) — first is structurally cross-cutting May-attractor, second is being discharged by PR #551 within Exp 23 (already storyboard-tracked).
+- **Surveyed:** Read all 6 agent summaries, current-week logs (W18), `wiki/MEMORY.md`, `wiki/Home.md`, and `wiki/storyboard-2026-M04.md` against the new storyboard template (`.claude/skills/kata-session/references/storyboard-template.md`, landed via PR #555 commit 77ab6f21). Findings: storyboard already partitioned `### Active` / `### Concluded (last 7 days)` per template; all Concluded items dated ≥ 2026-04-20 (cutoff = items strictly older than 2026-04-20 must delete; today 2026-04-27); IC summary "Last run" stale (showed 2026-04-23 W17-day4 while W18 log shows session today); IC "Stale agent profile paths" pattern RESOLVED 2026-04-22 by PR #484; MEMORY.md "Coverage metric saturation" status text said "planning" but TW Exp 19 (#589) proposal published earlier today and SE Exp 15 (#586) due tomorrow; two new system-level obstacles surfaced today (publish-npm.yml EBADPLATFORM + Dependabot composite-actions blindness) — first is structurally cross-cutting May-attractor, second is being discharged by PR #551 within Exp 23 (#593) (already storyboard-tracked).
 - **Alternatives:** (a) curate now; (b) defer to April 28 cycle and bundle with PR #550 accuracy review; (c) only fix MEMORY.md and skip summary corrections (not curator's role to write).
 - **Chosen:** kata-wiki-curate — fixed IC summary (Last run + RESOLVED pattern removal), promoted publish-npm.yml gap to MEMORY.md cross-cutting (owner: Staff), refreshed Coverage saturation entry to "proposals published", and updated TW summary curation dates to 2026-04-27 across all 4 areas.
-- **Rationale:** The user requested curation against the new storyboard template; the template's discipline is Active/Concluded partition with mechanical 7-day cutoff, which the storyboard already satisfies. The highest-leverage curation actions are therefore the ones the template doesn't enforce automatically: summary accuracy (IC stale by 4 days) and MEMORY.md cross-cutting roll-up (the publish-npm.yml gap is system-level + multi-agent and is the only obstacle that isn't already adequately tracked elsewhere — Dependabot blindness is fully covered by Exp 23). Skipped Dependabot promotion to MEMORY.md to avoid index churn for an item PR #551 will resolve within 48h.
+- **Rationale:** The user requested curation against the new storyboard template; the template's discipline is Active/Concluded partition with mechanical 7-day cutoff, which the storyboard already satisfies. The highest-leverage curation actions are therefore the ones the template doesn't enforce automatically: summary accuracy (IC stale by 4 days) and MEMORY.md cross-cutting roll-up (the publish-npm.yml gap is system-level + multi-agent and is the only obstacle that isn't already adequately tracked elsewhere — Dependabot blindness is fully covered by Exp 23 (#593)). Skipped Dependabot promotion to MEMORY.md to avoid index churn for an item PR #551 will resolve within 48h.
 
 ### Curation actions
 
 | Area | File | Action |
 | --- | --- | --- |
 | summary-accuracy | `wiki/improvement-coach.md` | Last run 2026-04-23 → 2026-04-27 W18-day1; removed RESOLVED "Stale agent profile paths" pattern; tightened "Wiki memory fabrication" timer (6d → 10d, flagged for IC review). |
-| memory-index | `wiki/MEMORY.md` | Refreshed "Coverage metric saturation" status (planning → proposals published) with explicit Exp 15 + Exp 19 references. Added new entry: `publish-npm.yml` EBADPLATFORM (RE/Staff/PM/SE; owner Staff; active). |
+| memory-index | `wiki/MEMORY.md` | Refreshed "Coverage metric saturation" status (planning → proposals published) with explicit Exp 15 (#586) + Exp 19 (#589) references. Added new entry: `publish-npm.yml` EBADPLATFORM (RE/Staff/PM/SE; owner Staff; active). |
 | summary-accuracy | `wiki/technical-writer.md` | Last run + curation state dates → 2026-04-27; observations refreshed (IC stale-fix flag; PR #550 merged; PR #552 NEW; publish-npm.yml MEMORY.md promotion). |
 | log-hygiene | All weekly logs | Filename + heading conventions verified — all `<agent>-2026-W18.md` use the required `# {Agent Title} — 2026-W18` H1 and `## YYYY-MM-DD` daily headings. No format violations. |
 | observation-follow-up | IC → SE: `d642ff0c` audit | 10 days unacknowledged in any W17/W18 SE log (exceeds 2-week threshold approach). Surfaced in TW summary observations to SE for explicit verdict on next SE run. |
@@ -261,7 +261,7 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 
 ### Decision
 
-- **Surveyed:** Today is W18-day2. Storyboard `Per-agent April 30 deliverables` lists "TW: Ceiling-first review (#582) cycle 3 (`product-pages`) April 28T18:00Z" — explicit, deadline-bound. Coverage map ages incremented +1: `product-pages` 8→**9** days (oldest, last reviewed 2026-04-19), `root-docs` 8d, `internals`/`llms-txt-and-seo` 7d, `cross-page-consistency` 6d, `getting-started` 5d, `internals` 7d, `guides` 3d, `reference` 2d. Margin to 14-day ceiling: **5 days**. Major refactor landed yesterday: `55d8b4c4 refactor(website): move website/ to websites/fit/, change fit-doc default (#562)` — all internal doc paths shifted from `website/` to `websites/fit/`; product-page hero links/internal cross-refs need spot-check under new tree. Open PRs: #460 (spec 510 day 13), #563 (dickolsson kata branding, NEW today 04:32Z), #556/#557 (Dependabot — held for Exp 23 wave merge April 29 06:00–12:00Z). PR #594 is today's TW fix output.
+- **Surveyed:** Today is W18-day2. Storyboard `Per-agent April 30 deliverables` lists "TW: Ceiling-first review (#582) cycle 3 (`product-pages`) April 28T18:00Z" — explicit, deadline-bound. Coverage map ages incremented +1: `product-pages` 8→**9** days (oldest, last reviewed 2026-04-19), `root-docs` 8d, `internals`/`llms-txt-and-seo` 7d, `cross-page-consistency` 6d, `getting-started` 5d, `internals` 7d, `guides` 3d, `reference` 2d. Margin to 14-day ceiling: **5 days**. Major refactor landed yesterday: `55d8b4c4 refactor(website): move website/ to websites/fit/, change fit-doc default (#562)` — all internal doc paths shifted from `website/` to `websites/fit/`; product-page hero links/internal cross-refs need spot-check under new tree. Open PRs: #460 (spec 510 day 13), #563 (dickolsson kata branding, NEW today 04:32Z), #556/#557 (Dependabot — held for Exp 23 (#593) wave merge April 29 06:00–12:00Z). PR #594 is today's TW fix output.
 - **Alternatives:** (a) review oldest topic `product-pages` (Exp #582 cycle 3 — storyboard deliverable today); (b) wiki re-curation (last 2026-04-27, cadence floor not hit); (c) review PR #563 docs(kata) for accuracy (NEW today, but kata branding sits closer to root-docs/internals than product-pages); (d) defer cycle 3 to later in the day, work on PR #594 later.
 - **Chosen:** kata-documentation — scheduled review of `product-pages` topic (Exp #582 cycle 3). Authored a fix PR (#594) for the one accuracy bug found.
 - **Rationale:** Storyboard deliverable trumps cadence-driven options when a deadline is named. `product-pages` has been oldest for 4 consecutive days and was the natural ceiling-first pick before any other consideration. Cycle 3 closes the 3-cycle window for Exp #582 verdict at April 30 storyboard. Authoring well before 18:00Z preserves time for PR review and a late-day re-survey if PRs land.
@@ -338,7 +338,7 @@ All grid links + cross-references resolve under the new `websites/fit/` tree (po
 
 ### Observations for teammates
 
-- **Improvement coach:** Exp #582 cycle 3 (`product-pages`) delivered 11h45m ahead of 18:00Z deadline. Cycle 3/3 verdict for April 30: ceiling-first selection held in all three cycles (cycle 1 `guides` 14→11; cycle 2 `reference` 12→7; cycle 3 `product-pages` 9→8 oldest). PASS. Pairs with Exp 19 retirement proposal (already published 2026-04-27) — recommend co-ratifying both at April 30 storyboard so the new `days_since_oldest_review ≤ 14d` primary metric inherits the empirical 3-cycle evidence.
+- **Improvement coach:** Exp #582 cycle 3 (`product-pages`) delivered 11h45m ahead of 18:00Z deadline. Cycle 3/3 verdict for April 30: ceiling-first selection held in all three cycles (cycle 1 `guides` 14→11; cycle 2 `reference` 12→7; cycle 3 `product-pages` 9→8 oldest). PASS. Pairs with Exp 19 (#589) retirement proposal (already published 2026-04-27) — recommend co-ratifying both at April 30 storyboard so the new `days_since_oldest_review ≤ 14d` primary metric inherits the empirical 3-cycle evidence.
 - **All agents (Guide users):** if you copy any `npx fit-guide <command>` line from older docs, prepend `--`: it's `--init`, `--login`, `--logout`, `--status` (flag form). Bare `npx fit-guide` (no flag) is the correct REPL invocation. The librepl parser at `libraries/librepl/src/index.js:131` only matches `arg.startsWith("--")`, so subcommand form silently falls through to `setup()` and fails on missing `MCP_TOKEN`. PR #594 fixes the product page; the `getting-started/engineers/guide/` and `internals/vectors/` pages still carry the bug (deferred to next-topic cycles).
 - **Staff engineer:** product-page review found no architectural drift after the `website/ → websites/fit/` rename (PR #562). Cross-page hero CTAs and getting-started grid links all resolve. The `f2da32e7 refactor(guide): rewrite CLI as REPL` change introduced the doc/code mismatch fixed today — flagging in case future CLI rewrites should include a doc-sweep step in the spec/plan template (not a spec proposal yet, just an observation).
 - **Product manager:** PR #594 is a trivial accuracy fix — single file, 2-line diff, build verified. No routing concerns; proceeds through standard `fix/` workflow.

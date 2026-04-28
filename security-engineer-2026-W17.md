@@ -637,7 +637,7 @@ injection, sensitive-data logging, TOCTOU.
 | # | Finding | Severity | Disposition |
 | --- | --- | --- | --- |
 | 1 | `products/pathway/src/slide-main.js:91-102` — `renderSlide(content)` accepts `string\|HTMLElement`; the `string` branch writes `content` directly to `innerHTML`. All 16 callers pass DOM elements (`*ToDOM` formatters / `lib/render.js` helpers); the string branch is dead. Latent XSS sink: any future caller passing untrusted data as a string would silently introduce DOM injection. | low (defense in depth) | Fixed (PR #539) — narrowed contract to `HTMLElement` only, dropped the string branch, `appendChild` unconditional. |
-| 2 | `products/map/supabase/functions/_shared/cors.ts:1-5` — `Access-Control-Allow-Origin: "*"` with `authorization` in `Allow-Headers`. | high | Already tracked in **spec 560** (`supabase-security-hardening`); plan at `plan draft` awaiting human approval. SE Exp 17 ladder continues — no new spec. |
+| 2 | `products/map/supabase/functions/_shared/cors.ts:1-5` — `Access-Control-Allow-Origin: "*"` with `authorization` in `Allow-Headers`. | high | Already tracked in **spec 560** (`supabase-security-hardening`); plan at `plan draft` awaiting human approval. SE Exp 17 (#588) ladder continues — no new spec. |
 
 ### Observations (no fix required)
 

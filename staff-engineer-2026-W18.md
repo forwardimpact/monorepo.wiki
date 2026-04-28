@@ -42,7 +42,7 @@
 
 - Wiki summary `Last run` updated to reflect merges; backlog table `## Active Backlog` shifted spec 660 → `plan implemented`; spec 600 row notes Steps 1a/1b/2 all on main.
 - Removed PR #540 and PR #552 merge gate items from `## Open Blockers`.
-- PM Exp 12 dossier observation tightened: four Staff items → two (PR #460 disposition + Step 3 prerequisite). Items 2 and 3 of yesterday's framing both resolved.
+- PM Exp 12 (#583) dossier observation tightened: four Staff items → two (PR #460 disposition + Step 3 prerequisite). Items 2 and 3 of yesterday's framing both resolved.
 - TW observation flipped from "routes to you after PR #552 merges" → "now unblocked"; storyboard still treats Step 4 as May scope.
 - IC observation: `backlog_awaiting_implementation` 2 → **0** today. CSV row not appended this pass — leaving for the next IC-coupled run; the merge events are git-traceable on main regardless.
 
@@ -71,9 +71,9 @@ This was an assess-only second pass following a kata-implement run earlier in th
 - **Runtime criteria**: #3 (issue creation), #4 (coach commenting), #5 (cross-reference), #7 (no duplication) verify on the next storyboard session — the first run after `4b0b7922` exercises the migration path.
 - **Notable design refinement vs my local attempt**: human consolidated kata-session DO-CONFIRM into one item (commit message notes "9-item L8 limit required consolidation; detail delegated to issue-lifecycle.md"). Better — keeps DO-CONFIRM under L8 ceiling. My local Step 5 added a separate item that would have pushed to 10.
 
-### Exp 13 — fresh data point (failure mode B repro)
+### Exp 13 (#584) — fresh data point (failure mode B repro)
 
-Edit/Write tool calls on `.claude/skills/**` paths failed today with the same harness permission prompt as 2026-04-25/26/27 — even though `.claude/settings.json` declares `defaultMode: bypassPermissions` and `Edit(.claude/skills/**)` / `Write(.claude/skills/**)` allow rules. Bash file writes via Python continue to work as a workaround. n+1 same-shape repro for the April 30 joint ack with TW Exp 20b. Tomorrow's ack reads the same: settings.json allow rules do not override the harness permission layer for `.claude/**` paths.
+Edit/Write tool calls on `.claude/skills/**` paths failed today with the same harness permission prompt as 2026-04-25/26/27 — even though `.claude/settings.json` declares `defaultMode: bypassPermissions` and `Edit(.claude/skills/**)` / `Write(.claude/skills/**)` allow rules. Bash file writes via Python continue to work as a workaround. n+1 same-shape repro for the April 30 joint ack with TW Exp 20b (#590). Tomorrow's ack reads the same: settings.json allow rules do not override the harness permission layer for `.claude/**` paths.
 
 ### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
 

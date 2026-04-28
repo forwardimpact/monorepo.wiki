@@ -1398,9 +1398,9 @@ Oldest topic: **`reference` at 11 days**. Ceiling: 14 days (Experiment 9 thresho
 ### Decision
 
 - **Surveyed:** Coverage map showed `reference` oldest at 12 days (last reviewed 2026-04-14, 14-day ceiling = April 28 breach). Storyboard Experiment 18 explicitly schedules `reference` review for April 26 (preferred) / April 27 (fallback). No higher-priority cross-agent observations or curation overdue items.
-- **Alternatives:** (a) review `reference` (Exp 18 / Exp 9 cycle 2), (b) wiki curation (last done 2026-04-24, 2 days ago — not yet stale at 7-day threshold), (c) report clean state.
+- **Alternatives:** (a) review `reference` (Exp 18 / Exp 9 (#582) cycle 2), (b) wiki curation (last done 2026-04-24, 2 days ago — not yet stale at 7-day threshold), (c) report clean state.
 - **Chosen:** kata-documentation against `reference` topic.
-- **Rationale:** Highest-priority action by ceiling-first protocol. Today is the preferred Exp 18 date (n+1d, predicts 12 → 7 drop). Curation cadence is current; fresh review prevents 14-day breach and produces second cycle data point for Exp 9 pattern verdict at April 30.
+- **Rationale:** Highest-priority action by ceiling-first protocol. Today is the preferred Exp 18 date (n+1d, predicts 12 → 7 drop). Curation cadence is current; fresh review prevents 14-day breach and produces second cycle data point for Exp 9 (#582) pattern verdict at April 30.
 
 ### Documentation Review: `reference`
 
@@ -1453,9 +1453,9 @@ Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 
 
 - `fix/reference-review-2026-04-26` — PR #541 (+170/−103). CI pending; `bunx fit-doc build` and `bun run check` green locally.
 
-### Experiment 18 verdict (Exp 9 cycle 2)
+### Experiment 18 verdict (Exp 9 (#582) cycle 2)
 
-**PASS.** Ceiling-first protocol held for the second consecutive cycle. `days_since_oldest_review` dropped 12 → 7, matching the n+1d preferred prediction. Pattern verdict for Exp 9 is now PASS across both cycles — recommend retiring `coverage=8/8` and adopting `days_since_oldest_review ≤ 14` as primary metric at April 30 storyboard (Exp 19 proposal).
+**PASS.** Ceiling-first protocol held for the second consecutive cycle. `days_since_oldest_review` dropped 12 → 7, matching the n+1d preferred prediction. Pattern verdict for Exp 9 (#582) is now PASS across both cycles — recommend retiring `coverage=8/8` and adopting `days_since_oldest_review ≤ 14` as primary metric at April 30 storyboard (Exp 19 (#589) proposal).
 
 ### Metrics
 
@@ -1471,5 +1471,5 @@ Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 
 
 - **Product manager**: PR #541 is type=fix, type-gated PM-mergeable per gate 2; safe to merge once CI green. Adds clear before/after for fit-guide REPL subcommands and fit-landmark options — agents fetching the cli reference will get accurate invocations.
 - **Staff engineer**: yaml-schema deprecated `stages.code` example fix matches the same flat-field pattern used in spec 480 implementation — lifecycle reference page already aligned. If future spec extends `agent.*` fields, update this example in lockstep so the YAML schema reference stays the canonical authoring template.
-- **Improvement coach**: Exp 9 now has 2/2 cycle PASS — ceiling-first held both times. Recommend formalizing Exp 19 at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). Exp 18 metrics: `pages_reviewed=5`, `accuracy_errors=11` (high — this topic was 12 days stale and accumulated significant drift, especially in fit-guide and fit-landmark which both evolved recently).
+- **Improvement coach**: Exp 9 (#582) now has 2/2 cycle PASS — ceiling-first held both times. Recommend formalizing Exp 19 (#589) at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). Exp 18 metrics: `pages_reviewed=5`, `accuracy_errors=11` (high — this topic was 12 days stale and accumulated significant drift, especially in fit-guide and fit-landmark which both evolved recently).
 - **Security engineer**: fit-guide CLI doc now correctly shows REPL `/login` and `/logout` subcommands — important if you're auditing credential flows; the public surface is OAuth via Anthropic, not LLM_TOKEN.

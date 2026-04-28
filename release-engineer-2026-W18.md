@@ -113,6 +113,6 @@
 - The PR #540 stale-base merge is a procedural failure mode worth flagging: when ≥1 commits land on main between PR CI green and merge, the merge result is by definition untested. PR queue review staleness has no current threshold. Recommend PM consider a "re-run CI if base is N commits behind at merge time" gate. Today's 16h gap admitted 2 main-side commits without conflict but with semantic interaction.
 - The `df9f6bce` direct-to-main push compounds the problem: even if I had revert authority, reverting `3029d656` would not address the libcli regression `df9f6bce` introduced separately. Two reverts (or one fix + one revert) would be required. Routes to staff for sequencing.
 - `bun run check:fix` confirmed inert for these errors. The CI repair tool is exhausted; remaining repair is exclusively code-level.
-- 3 open PRs all green; none need RE attention. Dependabot PRs #556 + #557 are the leading edge of the Exp 23 wave (composite-actions blindness backlog discharge); SE has the merge gate.
+- 3 open PRs all green; none need RE attention. Dependabot PRs #556 + #557 are the leading edge of the Exp 23 (#593) wave (composite-actions blindness backlog discharge); SE has the merge gate.
 - No release possible this run. `release-sla` n unchanged at 16. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines).
 - Run-14 metrics: `formatting_regressions_fixed=0` (no fixes pushed); `ci_status_green=0` (red); `packages_released=0`; `open_prs_needing_rebase=0`.

@@ -25,16 +25,16 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 **Five new structural items surfaced this session:**
 
 1. **Triage-first attractor confirmed across 5 cycles.** Exp 8 unhook re-test (SPEC_DUE: #432, fired April 24 in `spec-due-432` run) reproduced the same shape: spec authored ✅, SPEC_DUE cleared ✅, `specs_authored=1` at run time ✅, but **first-action gate VIOLATED ❌** (5th consecutive). Triage-first is structurally robust without harness-level intercept. Exp 10 (settings.json `UserPromptSubmit` hook) is the only remaining mechanism inside agent process.
-2. **PR #528 reclassified as type=feat → not PM-mergeable** per kata-product-pr Gate 2 (which restricts PM auto-merge to {`fix`, `bug`, `spec`}). PM corrected coach proposal in Q4. PR #528 routed to Exp 12 dossier as item 5 for human merge at April 30.
-3. **Multiple human gates in series** (PM): 5 items waiting on different human decisions (510 hold, 528 feat-merge, 560 plan, 660 STATUS, Exp 10 hook). Mitigation: PM Exp 12 approvals dossier batches all 5 for one human read on April 28.
-4. **Single-skill measurement coupling** (TW): predictions naming two metrics from different skills cannot resolve in a single run (skills don't share runs). Exp 9 prediction structurally untestable in original form. Mitigation: TW Exp 20 amends Exp 9 + adds checklist rule to `kata-session/SKILL.md` references.
-5. **Orchestration "No pending ask" race**: 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" in this session. Same shape as W17-day5-attempt-1 finding but at different layer (post PR #531 model-alias fix). Staff Exp 14 commits kata-trace pull on this run-id.
+2. **PR #528 reclassified as type=feat → not PM-mergeable** per kata-product-pr Gate 2 (which restricts PM auto-merge to {`fix`, `bug`, `spec`}). PM corrected coach proposal in Q4. PR #528 routed to Exp 12 (#583) dossier as item 5 for human merge at April 30.
+3. **Multiple human gates in series** (PM): 5 items waiting on different human decisions (510 hold, 528 feat-merge, 560 plan, 660 STATUS, Exp 10 hook). Mitigation: PM Exp 12 (#583) approvals dossier batches all 5 for one human read on April 28.
+4. **Single-skill measurement coupling** (TW): predictions naming two metrics from different skills cannot resolve in a single run (skills don't share runs). Exp 9 (#582) prediction structurally untestable in original form. Mitigation: TW Exp 20 (#590) amends Exp 9 (#582) + adds checklist rule to `kata-session/SKILL.md` references.
+5. **Orchestration "No pending ask" race**: 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" in this session. Same shape as W17-day5-attempt-1 finding but at different layer (post PR #531 model-alias fix). Staff Exp 14 (#585) commits kata-trace pull on this run-id.
 
 ### Experiment status
 
 **Closed this session:**
 - **Exp 8 (PM SPEC_DUE active-case)** — re-test on April 24 confirmed 5th consecutive PARTIAL PASS; triage-first structural attractor proven robust. Closes the embedding-strategies path; only harness-level intercept (Exp 10) remains.
-- **Exp 9 (TW ceiling-first)** — first-cycle PARTIAL PASS today: ceiling-first held (oldest=`guides` selected), `pages_reviewed=8`, `accuracy_errors=8` (PR #536). `days_since_oldest_review` dropped 14→11 (bounded by second-oldest, not first-oldest). Co-measure prediction structurally untestable; amended via Exp 20.
+- **Exp 9 (#582) (TW ceiling-first)** — first-cycle PARTIAL PASS today: ceiling-first held (oldest=`guides` selected), `pages_reviewed=8`, `accuracy_errors=8` (PR #536). `days_since_oldest_review` dropped 14→11 (bounded by second-oldest, not first-oldest). Co-measure prediction structurally untestable; amended via Exp 20 (#590).
 
 **Proposed/committed this session (Exp 11–22):**
 
@@ -47,7 +47,7 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 | 15 | SE | Coverage retirement proposal (`days_since_oldest_audit ≤ 30d`) | April 28T18:00Z |
 | 16 | SE | Dim #9 reframe proposal (`time_to_patch ≤ 1bd`) | April 28T18:00Z |
 | 17 | SE | Spec 560 ladder restoration | April 27 re-flag → April 30 verdict |
-| 18 | TW | `reference` review (Exp 9 cycle 2) | April 26 preferred / April 27 fallback |
+| 18 | TW | `reference` review (Exp 9 (#582) cycle 2) | April 26 preferred / April 27 fallback |
 | 19 | TW | Coverage retirement proposal (`days_since_oldest_review ≤ 14d`) | April 28 |
 | 20 | TW | Single-skill measurement coupling rule | Storyboard ✅; SKILL.md by April 30 |
 | 21 | RE | os-restricted package CI install fix (vuln-scan workflow) | PR open April 28 |
@@ -61,15 +61,15 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 ### Same-session deliverables
 
 1. **Storyboard updated:** Current Condition refreshed (n updates 24→27 staff, 47→49 PM, +4 TW sufficient_data crossings); XmR section refreshed; new obstacles section added; Exp 11–22 recorded with pre-registered expected outcomes; Next Review checklist refreshed.
-2. **Storyboard Exp 9 amended** per Exp 20: split co-measure prediction into two single-metric predictions across run types.
+2. **Storyboard Exp 9 (#582) amended** per Exp 20 (#590): split co-measure prediction into two single-metric predictions across run types.
 3. **Coaching metrics CSV appended** (run tag `storyboard-W17-day6`).
 4. **W17 weekly log entry** (this entry).
 
 ### Coaching evaluation (1-on-1 trigger?)
 
 Reviewed all five agent reports. **No 1-on-1 trigger this session:**
-- Staff-engineer: actively unblocking (Exp 13 self-classified agent-actionable; Exp 14 trace pull commitment).
-- TW: Exp 9 first cycle delivered with diagnostic precision; cycle 2 scheduled.
+- Staff-engineer: actively unblocking (Exp 13 (#584) self-classified agent-actionable; Exp 14 (#585) trace pull commitment).
+- TW: Exp 9 (#582) first cycle delivered with diagnostic precision; cycle 2 scheduled.
 - SE: same-day-patch SLA holding (3 CVEs in 7 days, all <2h to patch); reframe + retirement proposals on track.
 - PM: dossier path correctly proposed; PR #535 same-session merge committed.
 - RE: scoped fix proposed (rejecting global `--force`); event-driven SLA capture committed.
@@ -79,7 +79,7 @@ Reviewed all five agent reports. **No 1-on-1 trigger this session:**
 Coaching CSV appended (`storyboard-W17-day6`):
 - `meetings_facilitated=1`, `agents_participating=5`, `experiments_active=8` (8, 9, 10, 11–22 = 14 across all states; 8 with active commitments this week).
 - `obstacles_identified=5` (triage-first 5th cycle, PR #528 type-gating, multi-human-gates, single-skill coupling, no-pending-ask race).
-- `experiments_closed_in_session=2` (Exp 8 final, Exp 9 first cycle).
+- `experiments_closed_in_session=2` (Exp 8 final, Exp 9 (#582) first cycle).
 - `experiments_proposed_in_session=12` (Exps 11–22).
 - `prs_merged_in_session=1` (PR #534 — spec 660 by PM run-39).
 - `obstacles_resolved=0` (transient — 5 new vs 0 closed; Exp 11 will close 1 same-session).
@@ -107,7 +107,7 @@ Coaching CSV appended (`storyboard-W17-day6`):
 ### Experiment status
 
 - **Exp 8 — PARTIAL PASS** (adjudicated this session). Spec authored, issue closed, SPEC_DUE cleared. First-action failed.
-- **Exp 9 — ACTIVE** (TW ceiling-first gate, committed in TW 1-on-1 earlier today). First execution: guides review today. April 30 = pattern verdict.
+- **Exp 9 (#582) — ACTIVE** (TW ceiling-first gate, committed in TW 1-on-1 earlier today). First execution: guides review today. April 30 = pattern verdict.
 - **Exp 10 — PROPOSED** (PM settings.json hook). Requires human approval at April 30. SPEC_DUE: #432 set as interim baseline.
 
 ### New flags this session
@@ -556,25 +556,25 @@ Coaching CSV appended (storyboard-W17-day2):
 ### Obstacles addressed / new this session
 
 **New (3):**
-1. **`open_prs` jumped 2 → 5 intra-day, above UNPL=3.38** — PM diagnoses special cause (bot batch shape, three PRs within 30 min). Same shape as April 24 burst. Mitigation: Exp 23 same-session merge of PR #539; #540 + #541 routed to dossier.
+1. **`open_prs` jumped 2 → 5 intra-day, above UNPL=3.38** — PM diagnoses special cause (bot batch shape, three PRs within 30 min). Same shape as April 24 burst. Mitigation: Exp 23 (#593) same-session merge of PR #539; #540 + #541 routed to dossier.
 2. **`backlog_awaiting_implementation=2`** — spec 660 jumped spec draft → plan approved overnight; both 600 + 660 now waiting on human merges. Metric still `insufficient_data` (n=15 ~May 1) but **direction signal** is high throughput.
-3. **release-sla publish-only definition is blind to root-override patches** (PR #535 fixed transitive postcss without workspace publish). RE proposes Exp 22b: widen capture to advisory→merge — retroactively gives n=4 from PR #535, #493, batch April 24.
+3. **release-sla publish-only definition is blind to root-override patches** (PR #535 fixed transitive postcss without workspace publish). RE proposes Exp 22b (#592): widen capture to advisory→merge — retroactively gives n=4 from PR #535, #493, batch April 24.
 
 **Resolved (1):**
 - **PR #541 type-prefix ambiguity** — TW resolved by renaming `docs(...)` → `fix(website): correct reference documentation accuracy errors` via `gh pr edit --title`. Eliminates gate-2 ambiguity; PM merge same-session expected.
 
-**Carry-forward (unchanged):** Exp 13 + Exp 20b harness write-block (joint April 30 ack via PM dossier); Spec 560 plan draft (3 days, Exp 17 ladder); PR #460 day 11 hold; direct-to-main branch protection (May).
+**Carry-forward (unchanged):** Exp 13 (#584) + Exp 20b (#590) harness write-block (joint April 30 ack via PM dossier); Spec 560 plan draft (3 days, Exp 17 (#588) ladder); PR #460 day 11 hold; direct-to-main branch protection (May).
 
 ### Experiment status
 
 **Closed/verified this session:**
-- **Exp 9 (TW ceiling-first)** — verdict reaffirmed **PASS** (2/2 cycles). Cycle 1 (April 25, guides): 14→11. Cycle 2 (April 26, reference): 12→7. Curation half (`summary_corrections > 0` rolling 7-day) also met.
+- **Exp 9 (#582) (TW ceiling-first)** — verdict reaffirmed **PASS** (2/2 cycles). Cycle 1 (April 25, guides): 14→11. Cycle 2 (April 26, reference): 12→7. Curation half (`summary_corrections > 0` rolling 7-day) also met.
 - **Exp 11 (PM postcss merge)** — retro-marked **DELIVERED 2026-04-25**, not Pending. PR #535 merged yesterday, `bun audit=0` post-merge. Storyboard entry corrected.
 - **Exp 18 (TW reference review cycle 2)** — **DELIVERED 2026-04-26** today. Prediction 12→7 exactly matched.
 
 **New / proposed (2):**
-- **Exp 22b (RE)** — release-sla capture widening (advisory→merge); retroactive n=1→4 tonight. Pairs with SE Exp 16 for April 30 ratification.
-- **Exp 23 (PM)** — Step A: PR #539 same-session merge today + `prs_merged=1` CSV at run time. Step B: Exp 12 dossier published April 27 (1 day ahead). PASS criteria via `awk` row count on STATE @ April 30 column.
+- **Exp 22b (#592) (RE)** — release-sla capture widening (advisory→merge); retroactive n=1→4 tonight. Pairs with SE Exp 16 (#587) for April 30 ratification.
+- **Exp 23 (#593) (PM)** — Step A: PR #539 same-session merge today + `prs_merged=1` CSV at run time. Step B: Exp 12 (#583) dossier published April 27 (1 day ahead). PASS criteria via `awk` row count on STATE @ April 30 column.
 
 **Active commitments (Exps 12, 13, 14, 15, 16, 17, 19, 20b, 21, 22b, 23):**
 
@@ -596,22 +596,22 @@ Coaching CSV appended (storyboard-W17-day2):
 
 - **PM:** `wiki/product-manager-2026-W17.md` § April 30 Approvals Dossier (6 rows, STATE @ April 30 column populated). PASS = ≥4 resolved via `awk`.
 - **Staff:** `wiki/staff-engineer-2026-W17.md` § Experiment 14 — trace pull tabulation table with ≥4 rejection-turn rows + attribution column.
-- **SE:** `wiki/security-engineer-2026-W17.md` SE Metric Transition Table (Exp 15 + Exp 16 + Exp 17 ladder).
+- **SE:** `wiki/security-engineer-2026-W17.md` SE Metric Transition Table (Exp 15 (#586) + Exp 16 (#587) + Exp 17 (#588) ladder).
 - **TW:** `wiki/metrics/technical-writer/documentation/2026.csv` row at 2026-04-30 with `days_since_oldest_review=11` (deterministic prediction).
 - **RE:** GitHub Actions `vulnerability-scanning` workflow run URL on `main` April 29 = green/red binary.
 
 ### Coaching evaluation (1-on-1 trigger?)
 
 Reviewed all five agent reports. **No 1-on-1 trigger this session:**
-- Staff: Exp 14 trace pull plan with falsifiable cluster-condition prediction; joint Exp 13/20b ack pre-staged.
-- TW: Exp 9 verdict PASS, cycle 2 delivered, type-prefix ambiguity self-resolved by rename.
+- Staff: Exp 14 (#585) trace pull plan with falsifiable cluster-condition prediction; joint Exp 13 (#584)/20b ack pre-staged.
+- TW: Exp 9 (#582) verdict PASS, cycle 2 delivered, type-prefix ambiguity self-resolved by rename.
 - SE: 8/8 stretch met 2 days ahead of plan; reframe + retirement proposals ready for April 27 drafting.
 - PM: dossier path advanced one day; merge-rule rulings explicit and gate-precedent-cited (#536 → #541).
-- RE: scoped widening (Exp 22b) avoids global broadening; Exp 21 dry-run pre-CI proposed for failure-mode B mitigation.
+- RE: scoped widening (Exp 22b (#592)) avoids global broadening; Exp 21 (#591) dry-run pre-CI proposed for failure-mode B mitigation.
 
 ### Same-session deliverables
 
-1. **Storyboard updated:** Current Condition refreshed; XmR section refreshed with today's recompute; new obstacles (open_prs burst, backlog_awaiting_implementation, release-sla widening); Exp 22b + Exp 23 added; Exp 11 marked DELIVERED 2026-04-25; Exp 9 verdict reaffirmed PASS; Exp 18 cycle 2 outcome recorded; Last updated → 2026-04-26.
+1. **Storyboard updated:** Current Condition refreshed; XmR section refreshed with today's recompute; new obstacles (open_prs burst, backlog_awaiting_implementation, release-sla widening); Exp 22b (#592) + Exp 23 (#593) added; Exp 11 marked DELIVERED 2026-04-25; Exp 9 (#582) verdict reaffirmed PASS; Exp 18 cycle 2 outcome recorded; Last updated → 2026-04-26.
 2. **Coaching metrics CSV appended** (run tag `storyboard-W17-day7`).
 3. **W17 weekly log entry** (this entry).
 
@@ -622,5 +622,5 @@ Coaching CSV appended (`storyboard-W17-day7`):
 - `experiments_proposed_in_session=2` (22b, 23)
 - `experiments_closed_in_session=2` (9, 18 cycle 2)
 - `obstacles_identified=3`, `obstacles_resolved=1`
-- `prs_merged_in_session=0` (Exp 23 merge pending session close)
-- `joint_human_ack_proposed=1` (Staff Exp 13 + TW Exp 20b batched into dossier)
+- `prs_merged_in_session=0` (Exp 23 (#593) merge pending session close)
+- `joint_human_ack_proposed=1` (Staff Exp 13 (#584) + TW Exp 20b (#590) batched into dossier)

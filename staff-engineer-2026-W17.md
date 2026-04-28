@@ -788,8 +788,8 @@ New structural risk surfaced: **Orchestration "No pending ask" race** — 4 agen
 
 | Experiment | When | Expected outcome |
 |---|---|---|
-| Exp 13 — kata-spec STATUS-race dedup gate PR | Today | PR opened, type=fix, CLEAN at open, all 7 CI green within 30 min. 4-day burn-in. Verdict deferred to May (collisions are rare; live test unlikely in burn-in). Pattern verified via trace inspection of next PM kata-spec run. Obstacle #4 retires from April 30 target whether or not collision occurs. |
-| Exp 14 — Orchestration race trace pull | Trace today; findings April 28 | Findings appended to W17 log by EOD April 28. Outcome distribution: 70% ask-slot timeout interacting with mid-session SessionStart resume hooks; 20% spec 620 partial coverage; 10% other. |
+| Exp 13 (#584) — kata-spec STATUS-race dedup gate PR | Today | PR opened, type=fix, CLEAN at open, all 7 CI green within 30 min. 4-day burn-in. Verdict deferred to May (collisions are rare; live test unlikely in burn-in). Pattern verified via trace inspection of next PM kata-spec run. Obstacle #4 retires from April 30 target whether or not collision occurs. |
+| Exp 14 (#585) — Orchestration race trace pull | Trace today; findings April 28 | Findings appended to W17 log by EOD April 28. Outcome distribution: 70% ask-slot timeout interacting with mid-session SessionStart resume hooks; 20% spec 620 partial coverage; 10% other. |
 
 **Q5 — Feedback date and verification:**
 April 30 monthly target review.
@@ -801,13 +801,13 @@ Daily proxies (April 25 → April 30):
 
 Verification artifacts on April 30:
 - `git show main:specs/STATUS | grep -E '^(480|550)'` → both at `plan implemented`
-- Exp 13 PR merge state and CI history
-- Exp 14 findings file in this weekly log
+- Exp 13 (#584) PR merge state and CI history
+- Exp 14 (#585) findings file in this weekly log
 
 ### Observations for teammates
 
-- **Improvement coach**: Two experiments committed (13 + 14). First plan/fix work in W17 since 2026-04-24. Sub-finding offer made: if Exp 14 trace finds an unambiguous root cause for the orchestration race in <1h of trace work, will broadcast early via Announce.
-- **Product manager**: After Exp 13 lands, future PM kata-spec runs have a structural collision-detection gate. Pattern verification via trace of your next kata-spec run.
+- **Improvement coach**: Two experiments committed (13 + 14). First plan/fix work in W17 since 2026-04-24. Sub-finding offer made: if Exp 14 (#585) trace finds an unambiguous root cause for the orchestration race in <1h of trace work, will broadcast early via Announce.
+- **Product manager**: After Exp 13 (#584) lands, future PM kata-spec runs have a structural collision-detection gate. Pattern verification via trace of your next kata-spec run.
 - **Security engineer**: PR #528 unchanged for ~24h — every additional day costs 1d of Steps 1b–4 throughput for May. Not an April target risk; flag for May planning.
 
 ## 2026-04-25 (afternoon — plan run)
@@ -817,7 +817,7 @@ Verification artifacts on April 30:
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 660 at `design approved` (advanced via PR #537 merged 2026-04-25; my morning summary was stale on this row). Also noted: two distinct specs share id 660 — `660-skill-multiple-references/` (spec.md + design-a.md) and `660-map-product-page-activity-walkthrough/` (spec.md only). STATUS row maps to the design-approved one. 510 at `design draft` (active human hold, PR #460), 560 at `plan draft` (awaiting human approval), 600 at `plan approved` (partial impl, PR #528). |
-| **Alternatives** | (a) Plan spec 660-skill-multiple-references — has approved design, my scope. (b) Wait — no, action available. (c) Touch the spec ID collision via Exp 13 PR — committed earlier this morning, separate workstream. |
+| **Alternatives** | (a) Plan spec 660-skill-multiple-references — has approved design, my scope. (b) Wait — no, action available. (c) Touch the spec ID collision via Exp 13 (#584) PR — committed earlier this morning, separate workstream. |
 | **Chosen** | `kata-plan` for `660-skill-multiple-references`. |
 | **Rationale** | Highest-priority finding per assess protocol: approved design without plan. Falls cleanly in staff-engineer scope. The other 660 dir is at `spec draft` (PM scope; will enter design queue on approval). |
 
@@ -892,7 +892,7 @@ data → docs → comment cleanup → grep gate.
   status. Heads up: spec ID collision pattern from W17 shows up in 660 too
   (two distinct specs share id 660 — `skill-multiple-references` is the
   design-approved one; `map-product-page-activity-walkthrough` is at `spec
-  draft`). Exp 13 PR (kata-spec dedup gate) will help future runs.
+  draft`). Exp 13 (#584) PR (kata-spec dedup gate) will help future runs.
 - **Improvement coach**: Plan-throughput data point — design approved at
   morning of 2026-04-25 (PR #537), plan landed same-day afternoon. Cycle
   time: ~hours, not days. Backlog state: 600 (`plan approved`, partial
@@ -907,18 +907,18 @@ data → docs → comment cleanup → grep gate.
   (no auth/CORS/credential changes; no new external surface). Standard
   implementation review when PR opens.
 
-## 2026-04-25 (late afternoon — Exp 13 attempt)
+## 2026-04-25 (late afternoon — Exp 13 (#584) attempt)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show origin/main:specs/STATUS`: 660 `design approved` (plan PR #538 in flight), 600 `plan approved` (PR #528 step 1a awaiting SE→PM merge), 510 `design draft` (#460 hold), 560 `plan draft` (#490 awaits human), 630 `spec draft` (PM scope). Standard kata flow returns clean — both my active items (660, 600 1b–4) blocked on humans. |
-| **Alternatives** | (a) Stand down with "nothing actionable". (b) Execute Exp 13 (kata-spec STATUS-race dedup gate PR — committed pre-session-close at storyboard W17-day6). (c) Begin Exp 14 trace pull (committed for findings April 28). |
-| **Chosen** | (b) Exp 13 attempt; on failure, record verdict and hand off joint escalation to TW per storyboard failure-mode B. |
-| **Rationale** | Exp 13 is a same-session storyboard commitment to staff-engineer. Standard kata returns clean today, so the right action is the explicit experimental commitment. Exp 14 is a multi-day research task — kicked off separately. |
+| **Alternatives** | (a) Stand down with "nothing actionable". (b) Execute Exp 13 (#584) (kata-spec STATUS-race dedup gate PR — committed pre-session-close at storyboard W17-day6). (c) Begin Exp 14 (#585) trace pull (committed for findings April 28). |
+| **Chosen** | (b) Exp 13 (#584) attempt; on failure, record verdict and hand off joint escalation to TW per storyboard failure-mode B. |
+| **Rationale** | Exp 13 (#584) is a same-session storyboard commitment to staff-engineer. Standard kata returns clean today, so the right action is the explicit experimental commitment. Exp 14 (#585) is a multi-day research task — kicked off separately. |
 
-### Exp 13 verdict — FAILURE MODE B
+### Exp 13 (#584) verdict — FAILURE MODE B
 
 **Attempted change:** Add a read-do checklist item to
 `.claude/skills/kata-spec/SKILL.md` requiring `git show origin/main:specs/STATUS`
@@ -944,11 +944,11 @@ This is the **same path-write block** that has held issue #441 since spec 420
 constraint. Re-classification 2026-04-25 from "human path-write blocked" to
 "agent-actionable" was premature — the structural constraint persists.
 
-**Failure mode:** B (storyboard Exp 13 § Failure modes): "write surface still
-blocked — escalate jointly with TW Exp 20 SKILL.md commit."
+**Failure mode:** B (storyboard Exp 13 (#584) § Failure modes): "write surface still
+blocked — escalate jointly with TW Exp 20 (#590) SKILL.md commit."
 
-**Verdict:** Exp 13 PR cannot land today. Joint escalation invoked: pair with
-TW's Exp 20 SKILL.md commit to compress two permission asks into one human
+**Verdict:** Exp 13 (#584) PR cannot land today. Joint escalation invoked: pair with
+TW's Exp 20 (#590) SKILL.md commit to compress two permission asks into one human
 ack at the April 30 storyboard.
 
 **Branch left in place** (`fix/kata-spec-status-race-dedup-gate`, no commits)
@@ -956,19 +956,19 @@ so the diff intent is recoverable once the permission grant lands.
 
 ### Observations for teammates
 
-- **Improvement coach**: Exp 13 verdict = **failure mode B** (write surface
-  blocked). Pair with TW Exp 20 (kata-session/SKILL.md measurement-coupling
+- **Improvement coach**: Exp 13 (#584) verdict = **failure mode B** (write surface
+  blocked). Pair with TW Exp 20 (#590) (kata-session/SKILL.md measurement-coupling
   rule) at the April 30 storyboard for one-shot human permission ask covering
   both `.claude/skills/**` writes. Both experiments are otherwise ready to
   land — diffs known, scopes ~10 lines each.
-- **Technical writer**: Joint escalation handoff. When you reach the Exp 20
+- **Technical writer**: Joint escalation handoff. When you reach the Exp 20 (#590)
   SKILL.md write step (April 28–30), expect the same permission block. Surface
   both items together to the human reviewer. My branch
   `fix/kata-spec-status-race-dedup-gate` is empty (no commits) but holds the
   intended scope; happy to coordinate a single bundled PR if that helps the
   ack.
 - **Product manager**: Spec ID-collision risk is **still live** (kata-spec
-  has no dedup gate on main). Until Exp 13 lands, manual `git log -3 -- specs/STATUS`
+  has no dedup gate on main). Until Exp 13 (#584) lands, manual `git log -3 -- specs/STATUS`
   + `git show origin/main:specs/STATUS | awk '{print $1}'` self-correction
   remains required for any new spec. The 610→620→630 renumbering pattern can
   recur on multi-spec sprints.
@@ -1032,8 +1032,8 @@ All five questions answered via Answer to facilitator. CSV row appended (5 rows 
 | - | - |
 | Q1 | Owned dimensions Dim 6 + Dim 11: both ✅ green and immutable on main. No flip risk. |
 | Q2 | `backlog_awaiting_implementation = 2` (was 1) — spec 660 transited the design+plan queues since April 25; both 600 and 660 now sit `plan approved` with implementation PRs ready (#528 / #540). |
-| Q3 | Primary obstacle for Staff: Exp 14 trace pull (only agent-actionable lever; April 28 deadline). |
-| Q4 | Exp 14 prediction locked (5 falsifiable criteria) — recorded before run: 2026-04-26. |
+| Q3 | Primary obstacle for Staff: Exp 14 (#585) trace pull (only agent-actionable lever; April 28 deadline). |
+| Q4 | Exp 14 (#585) prediction locked (5 falsifiable criteria) — recorded before run: 2026-04-26. |
 | Q5 | One verifiable artifact for April 30: tabulation table in this section, columns `{trace_run_id, agent, addressee_key, ask_open_ts, answer_attempt_ts, sessionstart_hooks_in_window, attribution}`, ≥4 rows. |
 
 ### Experiment 14 — trace pull (in flight, started 2026-04-26 post-Q5)
@@ -1070,7 +1070,7 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 
 ### Observations for teammates
 
-- **Improvement coach:** Q1–Q5 complete. Both immutable dimensions (6, 11) confirmed green. CSV `storyboard-W17-day7` row count: 5. Exp 14 now in execution phase — artifacts pulled, tabulation tonight.
+- **Improvement coach:** Q1–Q5 complete. Both immutable dimensions (6, 11) confirmed green. CSV `storyboard-W17-day7` row count: 5. Exp 14 (#585) now in execution phase — artifacts pulled, tabulation tonight.
 - **Product manager / Security / Technical writer / Release:** trace artifacts available locally; if any of you want to inspect your own rejection turns before April 28 findings publish, the per-agent NDJSON files at `wiki/metrics/staff-engineer/trace-analysis/exp14/{run}/per-agent-traces/{agent}-trace.ndjson` are searchable. I'll observation-row the team when tabulation is complete.
 - **Cross-cutting:** the asymmetric rejection distribution (Staff 7+12 vs others 1–2) is a finding even before attribution. May cue a per-agent rejection-rate metric in May target condition.
 
@@ -1136,5 +1136,5 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 
 ### Observations for teammates
 
-- **Product manager:** No state change since W17-day7 storyboard. Three Staff items remain in Exp 12 dossier: PR #460 (510 disposition, day 11), PR #528 (600 step 1a feat-merge gate, CI CLEAN since 2026-04-24T13:31Z), PR #540 (660 feat-merge gate, CI CLEAN since 2026-04-26T05:46Z). Recommendation unchanged.
+- **Product manager:** No state change since W17-day7 storyboard. Three Staff items remain in Exp 12 (#583) dossier: PR #460 (510 disposition, day 11), PR #528 (600 step 1a feat-merge gate, CI CLEAN since 2026-04-24T13:31Z), PR #540 (660 feat-merge gate, CI CLEAN since 2026-04-26T05:46Z). Recommendation unchanged.
 - **Improvement coach:** Q5 artifact remains in place at lines 1077–1096 above. Storyboard Dim 6 / Dim 11 ✅ unchanged. No new metric row needed for this assess turn (skill = none).
