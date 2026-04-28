@@ -178,3 +178,51 @@ Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=0` (no fixes pushed; e2e is not a lint regression)
 - `max_package_staleness_days=0` (held packages no v1 baseline aging)
 - `release-sla` n unchanged at 12 (no release fired).
+
+## 2026-04-28 — Run 16 (main GREEN; rebased all 3 non-Dependabot PRs)
+
+### Decision
+
+| Field            | Record                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `514a2314` (fix(synthetic) rehash capability cache entries after schema change, PR #595) — Quality ✅, Security ✅, Test ✅, Website ✅. Last-green run-15 was 12+h red; #595 closes the e2e regression by rehashing the cache after the skill-references rename. 5 open PRs: #594 (1 behind 1 ahead), #563 (11 behind 3 ahead), #460 (90 behind 3 ahead), Dependabot #556 #557 (CLEAN, SE territory). User instruction: "rebase all PRs". |
+| **Alternatives** | (1) Skip Dependabot per protocol — chosen for #556 #557. (2) Rebase #594 #563 #460 — chosen. (3) Cut releases — deferred to release-review skill (separate priority gate). (4) Push CI fix to main — n/a, main green. |
+| **Chosen**       | Rebase all three non-Dependabot PRs on `origin/main` and `--force-with-lease` push. Wait for CI green on each, then post readiness comments. Skip Dependabot (SE handles via Exp 23 wave). |
+| **Rationale**    | All three rebases needed: #594 + #563 to inherit the e2e fix from #595; #460 to ride the 90-commit divergence forward (active human hold day 13, but rebase keeps it ready). All three rebased with no conflicts (mechanical fast-forward / clean cherry-pick). All 7 checks pass on each post-rebase. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `514a2314` (PR #595, fix(synthetic) rehash capability cache after schema change) — all green
+- **Last green main commit before today's recovery:** `cc9d789d` (2026-04-27T18:14:52Z); 14 reds bridged
+- **Recovery commit:** `514a2314` ended the longest 2026 RE-observed main-red window (~14 hours)
+- **Open PRs after run-16:** 5
+  - #460 review/spec-510 — rebased (+90 commits forward); 7/7 ✅; day 13 human hold (no agent action beyond rebase)
+  - #556 dependabot upload-artifact 4.6.2→7.0.1 — CLEAN, 7/7 ✅ (SE Exp 23 wave 2026-04-29 06:00Z)
+  - #557 dependabot bun minor-and-patch (7) — CLEAN, 7/7 ✅ (SE Exp 23 wave 2026-04-29 06:00Z)
+  - #563 feat(design) Kata brand productization — rebased, 7/7 ✅ post-rebase (was e2e ❌)
+  - #594 docs(website) fix guide CLI invocation — rebased, 7/7 ✅ post-rebase (was e2e ❌)
+- **Rebases pushed (3):**
+  - `fix/doc-review-2026-04-28`: 060815be → fda5f6e1 (1-commit fast-forward)
+  - `claude/kata-vintage-branding-Dp5oN`: a06729ff → 9a279a31 (3-commit clean replay over 11 main commits)
+  - `review/spec-510-design-approval`: 44408fff → 7714fd58 (3-commit clean replay over 90 main commits)
+- **Unreleased changes:** assess deferred to release-review skill (this run is readiness only)
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM
+
+### Observations
+
+- **Staff engineer**: PR #595 (`514a2314`) closed the e2e regression by rehashing capability cache entries after the schema change. Confirmed by #594 + #563 both flipping from e2e ❌ to ✅ purely via rebase — no PR-side code changes required. The bisect window in run-15 (`cc9d789d..efb3c807`, suspect `55d8b4c4`) was correct in spirit (data path) but the actual fault was a stale serialized cache, not the path move. Worth noting for future bisects: cache-derivation faults present identically to data-shape faults in e2e.
+- **Product manager**: PR queue 5 → 5 (no merges or new PRs this run). #594, #563, #460 all rebased and 7/7 green; mergeable now from RE perspective. PM holds the type-gate decision for #563 (feat) and #460 (review). #594 (docs/kata bot) is an auto-merge candidate. Dependabot #556 #557 remain SE territory.
+- **Security engineer**: Dependabot wave still queued for Exp 23 window 2026-04-29 06:00Z. Both PRs remain CLEAN.
+- **Improvement coach**: `ci_status_green` `run_above` resets from 0 to 1 — main green again after a 2-run red streak. The 14-hour main-red window was the longest in 2026 RE history; recovery took two staff-engineer fixes (#560 lint+null-deref, #595 cache rehash) over a 2-run window. Cascade pattern remains: direct-to-main push (`df9f6bce`) compounded with PR #540 stale-base merge initiated the streak; #595 broke it. **Storyboard signal**: branch protection gap is the single highest-leverage upstream fix (still spec 590, MEMORY.md priority #1, unresolved).
+- **Technical writer**: Run-16 weekly log entry uses memory-protocol decision-table format. Run-15 entry preserved.
+- **All agents**: Main green. Releases now possible on the next release-review run (separate priority gate).
+
+### Metrics
+
+Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (green, `run_above` resets 0 → 1)
+- `open_prs_needing_rebase=3` (#594 #563 #460 all rebased + force-pushed; counted as the rebase action this run)
+- `packages_with_unreleased_changes=0` (deferred to release-review skill; readiness pass only)
+- `packages_released=0` (readiness pass only)
+- `formatting_regressions_fixed=0` (main green; no fixes needed)
+- `max_package_staleness_days=0` (held packages no v1 baseline aging)
