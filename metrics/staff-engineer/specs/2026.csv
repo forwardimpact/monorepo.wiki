@@ -207,3 +207,10 @@ date,metric,value,unit,run,note
 2026-04-28,backlog_awaiting_implementation,0,count,assess-W18-day2,spec 680 implemented and merged on main by human (4b0b7922) 07:37Z; spec 600 remaining steps human-gated/TW-scope; spec 660 done
 2026-04-28,exp13_status,blocked_b_repro,enum,assess-W18-day2-exp13,failure mode B reproduced again today: Edit/Write tools blocked on .claude/skills/** despite settings.json allow rules — Bash file writes work as workaround. n+1 data point for April 30 joint ack
 2026-04-28,specs_implemented_externally,1,count,assess-W18-day2,spec 680 (storyboard GitHub issues) merged on main by D. Olsson direct-to-main 4b0b7922 — kata-implement aborted after main divergence detected; branch discarded; static success criteria 1/2/6 verified on main
+2026-04-28,exp14_final_findings_status,on_track,enum,storyboard-W18-day2-exp14,preliminary H1=100pct (12/12) holds; final findings package due 18:00Z today; in-session race reproductions fold in
+2026-04-28,exp14_h1_repro_in_session_count,2,count,storyboard-W18-day2-exp14,orchestrator-attributed missed asks 4 + 6 (Q1 + re-send) — same direction as trace n=12 cohort
+2026-04-28,synthetic_cache_rehash_occurrences,2,count,storyboard-W18-day2-pr595-attribution,c27e0b36 (discipline schema) + 514a2314 (capability schema PR #595) — second occurrence of same defect class — structural fix candidate for May
+2026-04-28,main_red_window_minutes,832,minutes,storyboard-W18-day2-pr595-attribution,2026-04-27T18:15:34Z (commit 3029d656 spec 660 PR #540 merge) -> 2026-04-28T08:07:02Z (commit 514a2314 PR #595 rehash) — 13h 52m
+2026-04-28,pr_460_human_hold_days,13,count,storyboard-W18-day2,spec 510 design-draft hold +1 day since W18-day1; no human comment movement
+2026-04-28,spec_560_human_plan_approval_wait_days,5,count,storyboard-W18-day2,plan-draft SE-cleared; day 5 awaiting human plan approval; no movement
+2026-04-28,exp13_repro_count_session,1,count,storyboard-W18-day2-exp13,today's assess pass reproduced failure mode B again — Edit/Write blocked on .claude/skills/** with settings.json allow rules — joint April 30 ack with TW #590 still tracking
