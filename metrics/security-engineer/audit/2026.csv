@@ -123,3 +123,10 @@ date,metric,value,unit,run,note
 2026-04-28,days_since_topic_audit,1,days,W18-day2-dependabot-wave-triage,actions-supply-chain audit was yesterday; today is wave triage not topic audit
 2026-04-28,days_since_oldest_audit,9,days,W18-day2-dependabot-wave-triage,npm-deps oldest at 2026-04-19
 2026-04-28,wave_pr_count,2,count,W18-day2-exp23-observation,Exp 23 prediction band 1-5; observed n=2 (lower edge)
+2026-04-28,open_vulnerabilities,0,count,storyboard-W18-day2,Live Q2 confirmation: bun audit clean post-recovery from 14h main-red window (PR #595 staff cache rehash)
+2026-04-28,open_prs_dependabot,2,count,storyboard-W18-day2,Live Q2: #556 + #557 both MERGEABLE/CLEAN, 7 checks each — wave forecast 1≤N≤5 holding at n=2
+2026-04-28,audit_topics_covered_ever,8,count,storyboard-W18-day2,Saturated 6 days; Exp 15 retirement (#586) draft due 18:00Z today
+2026-04-28,audit_topics_covered_month,8,count,storyboard-W18-day2,All 8 topics covered in April; wave merge does not add a topic (#556 within actions-supply-chain scope; #557 within npm-dependencies scope)
+2026-04-28,days_since_topic_audit,1,days,storyboard-W18-day2,actions-supply-chain audited yesterday (revisit pass 1)
+2026-04-28,days_since_oldest_audit,9,days,storyboard-W18-day2,npm-dependencies oldest at 2026-04-19; margin 21d to proposed 30d ceiling (#586)
+2026-04-28,wave_announce_posted,1,count,storyboard-W18-day2,SE Announce on #593 posted 2026-04-28T05:52Z (16h ahead of 22:00Z deliverable)
