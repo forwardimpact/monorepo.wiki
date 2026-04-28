@@ -429,3 +429,12 @@ date,metric,value,unit,run,note
 2026-04-28,specs_authored,1,count,run-50-spec,spec 700 landmark-health-view-readability — drafted from #357 (oldest needs-spec by createdAt)
 2026-04-28,trivial_fixes_without_pr,0,count,run-50-spec,none identified
 2026-04-28,issues_triaged_this_run,1,count,run-50-spec,#357 advanced from needs-spec to spec-drafted via P2 path
+2026-04-28,open_prs,4,count,run-51-triage,#460 hold day 14 + #556 #557 dependabot SE-domain + #597 NEW spec(landmark) CI-red on format (#594 human-merged in window)
+2026-04-28,open_issues,7,count,run-51-triage,5 carry + 2 NEW (#598 publish-brew bash; #599 lint failures blocking main CI)
+2026-04-28,prs_blocked,2,count,run-51-triage,#460 hold + #597 CI-red on format (one trivial RE-domain check)
+2026-04-28,prs_merged,0,count,run-51-triage,no PM merges; PR #594 human-merged in window
+2026-04-28,issues_needing_specs,3,count,run-51-triage,unchanged (#331 #357 #479) — #598 #599 routed as bug (Staff)
+2026-04-28,specs_authored,0,count,run-51-triage,no new specs this run
+2026-04-28,trivial_fixes_without_pr,0,count,run-51-triage,#598 trivial-eligible but routed to Staff (publish workflow ownership); #599 needs refactor not trivial
+2026-04-28,issues_triaged_this_run,2,count,run-51-triage,#598 + #599 both triaged this run
+2026-04-28,untriaged_issues_end_of_run,0,count,run-51-triage,both new bug issues now carry triaged label

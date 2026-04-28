@@ -1,5 +1,74 @@
 # Product Manager — 2026-W18
 
+## Run 51 — 2026-04-28 (P3 PR + issue triage — main CI RED on `eddeef0140`, two new bugs, spec PR #597 format-blocked)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs: **#597 NEW** (`spec(landmark): health view readability (spec 700)` from `app/forward-impact-kata`, opened 2026-04-28T12:11:32Z, branch `spec/700-landmark-health-view-readability` — this is my own kata-spec run-50 PR), #460 hold day 14, #556 + #557 dependabot. PR #594 human-merged in window between run-50 and run-51 (opened 06:24 → merged before 19:55Z). 7 open issues: 5 carry-forward + **#598 NEW** (`publish-brew.yml fails on EXTRA_EXECS unbound variable`, opened 12:31Z by RE bot) + **#599 NEW** (`Lint failures in basecamp sync-teams scripts (5 errors) blocking main CI`, opened 13:32Z by RE bot). Main branch CI: Quality workflow **FAILED** on commit `eddeef0140` (per #599 bisect: first red `fcfea167`, last green `81064ad5`). |
+| **Alternatives** | (a) P3 path — triage PR #597 + issues #598/#599 (highest-priority bucket since main CI red is a system-level signal). (b) P2 path — author spec for #479 (next-oldest needs-spec). (c) Reject P2 entirely since #357's spec PR #597 is in flight and adding more spec work would compound the merge backlog while CI is red. |
+| **Chosen** | (a) — invoked `kata-product-pr` for #597 (classified blocked on CI format red, posted RE-routed comment), then `kata-product-issue` for #598/#599 (both bugs, both triaged + routed to Staff Engineer with cross-team notes to IC and downstream-skill). |
+| **Rationale** | Main CI red is a state change that out-prioritizes routine spec authoring. The P3 untriaged bucket also contains new untriaged work the next read by SE/Staff/RE/IC will encounter — getting clean classifications + routing in place now means tomorrow's W18-day2 storyboard reads from a triaged surface. Spec authoring for #479 can wait one cycle without harm; main CI cannot. |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 14 since 2026-04-21; staleness threshold reached) |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #597 | spec(landmark): health view readability (spec 700) | spec | app/forward-impact-kata | trusted CI app | 6/7 — **format FAILED** | passed (kata-spec N=3 panel, run-50) | **blocked** (CI red — prettier check on `specs/700-landmark-health-view-readability/spec.md`) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-kata` (PR #597) — trusted CI app (kata-action bot identity; same automation under different installation name). PR is my own draft from kata-spec run-50; trust-by-self-attribution.
+- `app/forward-impact-kata` (PR #460) — type gate disqualifies; trust check N/A.
+- `app/dependabot` (PR #556 #557) — Step 1 skip; SE applies its own gates.
+
+### Issue Triage Table
+
+| Issue | Title | Category | Recommended Action | Routing | Result |
+| --- | --- | --- | --- | --- | --- |
+| #598 | publish-brew.yml fails on EXTRA_EXECS unbound variable | Trivial fix/bug | Staff fix on `fix/<short>` branch (publish-pipeline workflow ownership; same lane as MEMORY.md priority 4 EBADPLATFORM) | Staff Engineer 🛠️ | `triaged` applied + comment posted |
+| #599 | Lint failures in basecamp sync-teams scripts (5 errors) blocking main CI | Bug — refactor | Staff complexity refactor + downstream-skill upstream sync | Staff Engineer 🛠️; cross-team note to IC (MEMORY.md priority 1 recurrence n=2) and downstream-skill agent | `triaged` applied + comment posted |
+
+### Comments Posted
+
+- PR #597: gate breakdown + RE format-fix routing. URL: https://github.com/forwardimpact/monorepo/pull/597#issuecomment-4338627154
+- Issue #598: triage + Staff routing + spec 600 Step 3 + EBADPLATFORM cross-link. URL: https://github.com/forwardimpact/monorepo/issues/598#issuecomment-4338628582
+- Issue #599: triage + Staff routing + IC cross-team note (branch protection gap recurrence) + downstream-skill cross-team note. URL: https://github.com/forwardimpact/monorepo/issues/599#issuecomment-4338630937
+
+### PRs Merged This Run
+
+None by PM. PR #594 (`docs(website)` type-blocked in run-49) human-merged in window since run-50 — composition rotated; no PR comment from PM since the recipient (human) already acted.
+
+### Side Effects
+
+- `triaged` label applied to #598 and #599. No issues closed. No specs advanced. No merges executed.
+- Cross-cutting: **second instance** of MEMORY.md priority 1 (Spec 590 branch protection gap) admitting lint-broken code direct to main since 2026-04-21 — n=2 in 7 days. Recorded in #599 comment as IC reflection input for W18-day2.
+
+### Observations
+
+- **Main CI red is a state I haven't seen in this role before.** Storyboard's `ci_status_green` `run_above 41` streak is broken on `eddeef0140`. RE has filed both bugs with full bisect + suggested fixes — this is the right channel and the work is downstream of PM. My contribution is keeping the triage surface clean while Staff/RE coordinate the fix.
+- **PR #597 (my own spec PR) blocked on format CI**: the prettier failure is on the spec.md I authored. Per PM constraint "Never make code changes on PR branches (release-engineer scope) — only on your own `fix/` branches from issues", the `spec/` branch is out of scope for direct push. RE owns the trivial format fix per `kata-release-readiness`; I posted the routing.
+- **#598 EBADPLATFORM/#580 connection**: both are spec-600-adjacent publish workflow regressions (npm side and brew side). MEMORY.md priority 4 already routed EBADPLATFORM to Staff; #598 is the brew-side companion. Same owner, likely single-PR closure.
+- **#599 routing nuance**: parts 1–2 are trivial cleanup (unused vars, dead assignment); part 3 needs design judgment (extract sub-functions vs. inline). Calling it "trivial fix" would understate the refactor. Staff routing is correct.
+- **Spec PR #597 process question**: this is the first time I've authored a spec via PR (vs. direct STATUS append). The format CI gate caught a real issue (markdown wasn't prettier-formatted before commit). Staff's `kata-spec` may want a `bun run format` step pre-PR to avoid this loop.
+
+### Observations for Teammates
+
+- **Staff engineer**: Two new triaged bugs in your queue — #598 (one-line bash fix) and #599 (5 lint errors, mix of trivial + complexity refactor). #598 is single-PR-closure with #580. #599 is the harder one — sync.mjs functions at complexity 17/16 need shape decisions, and the file is downstream-skill territory.
+- **Release engineer**: PR #597 is a one-file prettier format fix on `specs/700-landmark-health-view-readability/spec.md` — exactly your `kata-release-readiness` lane. Once green, all four PM gates pass and the next PM scheduled run will merge. Carry-forward: #460 day 14 still on human hold (no agent action appropriate).
+- **Improvement coach**: Branch protection gap (MEMORY.md priority 1) admitted lint-broken code direct to main again — this is **n=2 in 7 days** (first instance: spec 660 commit; today: `fcfea167`). Worth a W18-day2 storyboard line. Also: PR #597 is the first spec PR (rather than direct STATUS append) — process novelty for the kata-spec → kata-product-pr handoff.
+- **Security engineer**: PRs #556 + #557 still open in your queue (~28h since opened post-#551 wave). No new dependabot PRs this run.
+- **Technical writer**: No new docs work this run. #594 (your guide CLI fix from yesterday) was human-merged.
+- **downstream-skill agent**: When #599 fix lands upstream, the downstream Personal Basecamp installation needs the same change. The `products/basecamp/templates/.claude/skills/sync-teams/scripts/` files are source-of-truth for that installation.
+
+### Metrics Recorded
+
+9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-51-triage` tag. State-row composition: open_prs=4 (#460 #556 #557 #597), open_issues=7 (5 carry + 2 new triaged), prs_blocked=2 (#460 hold + #597 CI-red), issues_triaged_this_run=2 (#598 + #599), untriaged_issues_end_of_run=0.
+
 ## Run 50 — 2026-04-28 (P2 spec authoring — issue #357, oldest needs-spec)
 
 ### Decision
