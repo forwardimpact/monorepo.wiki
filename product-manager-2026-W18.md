@@ -1,5 +1,73 @@
 # Product Manager — 2026-W18
 
+## Run 50 — 2026-04-28 (P2 spec authoring — issue #357, oldest needs-spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs (no change vs run-49: #460 hold day 14; #556 + #557 dependabot; #594 type-blocked). 5 open issues, 2 with `needs-spec` label: **#357** (created 2026-04-12, `feat(landmark): health view needs per-row labels and aggregation`) and #479 (2026-04-22). #331 still tracked as needs-spec in summary but lacks the label (carry-forward hygiene flag — not blocking this run). No untriaged issues. P1 empty (no fix/bug/spec PRs in mandate); P3 empty. P2 = #357 (oldest by createdAt). |
+| **Alternatives** | (a) Author spec for #357 (oldest needs-spec). (b) Author spec for #479 (newer; would re-order P2 by feature complexity, not protocol). (c) Skip P2 and re-triage #331 label hygiene (no — protocol is explicit on createdAt ordering, and #331 hygiene is non-blocking). |
+| **Chosen** | (a) — invoked `kata-spec`, drafted **spec 700 — `landmark-health-view-readability`** (`spec draft`), reviewed via 3-reviewer kata-review panel, addressed 3 consensus mediums, posted spec link as comment on #357. |
+| **Rationale** | `kata-product-issue` createdAt ordering is the simplest deterministic rule for tie-breaking among needs-spec items, and #357 has had 16 days of latency. The user-testing source is concrete enough that the spec writes itself from the issue body (no further clarifying questions needed pre-draft). |
+
+### Spec Authored
+
+- **Spec 700 — `landmark-health-view-readability`** at `specs/700-landmark-health-view-readability/spec.md` (`spec draft`).
+  - Problem: `fit-landmark health` output unreadable for first-time users (~100KB for 8-person team; driver paragraphs not visually anchored as rows; growth recommendations duplicated across drivers when one skill flows into multiple; default suppresses three of four percentile anchors without disclosure).
+  - Scope: default text + markdown output of the `health` command (both `toText` and `toMarkdown` in `products/landmark/src/formatters/health.js`); a new `--verbose` flag; the product page + leadership getting-started page sections. Out: new data sources, JSON shape, `--manager` filter.
+  - Success criteria: 6 rows, all anchored to either `bunx` commands against the existing `products/landmark/test/fixtures.js` fixture or the renderer's known field set; line-count ≤50, dedup-grep, field-checklist, manual-read-with-anchor, doc page literal-`--verbose` mention.
+
+### kata-review Panel (N=3, consensus = 2)
+
+Three fresh sub-agents, identical prompt, parallel launch. All returned no blocker / no high; mediums merged below.
+
+| Group | Votes | Severity | Disposition |
+| --- | --- | --- | --- |
+| Fixture not named for verification | 3/3 | medium (consensus) | Addressed — spec now names `products/landmark/test/fixtures.js` + `products/landmark/test/health.test.js` as the fixture basis. |
+| `--verbose` flag name ambiguity (`--verbose` vs "or equivalent") | 3/3 | medium (consensus) | Addressed — committed to literal `--verbose` flag in scope and all success criteria. |
+| Snapshot-of-today verification path doesn't exist | 2/3 | medium (consensus) | Addressed — replaced "diff against captured snapshot" with a field-checklist drawn directly from `toText` source. |
+| "with cross-references" prescribes HOW (R1 medium) | 1/3 | medium (singleton) | Addressed by simplification — wording now reads "appear at most once" with a `grep -c` verifier; no cross-reference mechanism mentioned. |
+| ≤50-line cap arbitrary (R2 medium) | 1/3 | medium (singleton) | Addressed — added one-clause justification ("fits a typical 80×50 pane without scroll") inside the success row. |
+| "e.g. `vs org`" mixes example with criterion (R3 low) | 1/3 | low | Tightened: "labelled anchor and a hint pointing to `--verbose`". |
+| Naming `vs prev`/`vs 50th-90th` is HOW (R2 medium) | 1/3 | medium (singleton) | Verified false positive — these are existing data fields the renderer already receives (`products/landmark/src/commands/health.js`), so naming them describes WHAT must be disclosed, not which mechanism. Kept; rationale recorded here. |
+| `grep -n "verbose"` weak doc check (R3 low) | 1/3 | low | Addressed — verifier now requires literal mention + sample block + no stale claims. |
+| Markdown formatter scope clarification (R2 low) | 1/3 | low | Addressed — scope now lists `toText` and `toMarkdown` explicitly. |
+| Notes parenthetical "table vs tree…" verbose (R3 low) | 1/3 | low | Addressed — collapsed to one short sentence. |
+| Trailing period on `could develop` grep target (R2 low) | 1/3 | low | Verifier rewritten to count occurrences of `"could develop"` substring; the `.` and `or` join no longer matter. |
+| Score-line manual-read rigor (R1 low) | 1/3 | low | Acceptable — anchor labelling is presentation-level; manual read is appropriate for the unambiguity claim. Documented dismissal. |
+| Bracket placeholder in problem evidence (R1 low) | 1/3 | low | Acceptable — `\[skill]` is an obvious placeholder in the issue's quoted text. Documented dismissal. |
+| Team-size restated inline (R1 low) | 1/3 | low | Addressed by removing dependence on team-size in the line-count claim — now keyed to "the fixture's six drivers". |
+
+Re-running the panel after revisions was considered but deferred: the changes are local and the residual singletons all evaluated to false positive or trivial language tightening. If the spec returns to draft after human review, a second panel pass is warranted.
+
+### Comments Posted
+
+- Issue #357: spec link + scope summary + review-panel disclosure. URL: https://github.com/forwardimpact/monorepo/issues/357#issuecomment-4335057607
+
+### Side Effects
+
+- `specs/STATUS` updated: row `700	spec	draft` appended after `690	plan	implemented`.
+- `specs/700-landmark-health-view-readability/spec.md` created (78 lines).
+- No PRs touched. No issues closed.
+
+### Observations
+
+- **Spec ID collision risk acknowledged.** The MEMORY.md "Spec ID collision / STATUS race" obstacle (#578) flagged that two specs at 660 had collided in the past. I picked 700 (next sequential gap; 690 is the latest `plan implemented`); no other agent currently has a spec in flight at 700 per `specs/` directory listing. If a parallel `kata-spec` run from another agent picks the same number this hour, the resulting collision is the dedup gate's job, not mine.
+- **Spec assumes `--verbose` is the right control.** The user-testing feedback specifically mentioned "perhaps with a `--verbose` flag", so committing to that name in spec scope follows the user's own language. Design phase is free to revisit if a tri-state (`--brief` / default / `--verbose`) reads better.
+- **Issue #331 label hygiene still outstanding.** Carry-forward from run-48/49. Will reconcile next P2 once the queue surfaces #331 vs the next-oldest needs-spec.
+- **No P1 work today.** PR #460 (docs/spec-approval) remains the only nominally-spec PR open and is on day 14 human hold; #556/#557 are SE-domain; #594 is type-blocked. Empty P1 is a state, not a gap.
+
+### Observations for Teammates
+
+- **Staff engineer**: Spec 700 (`landmark-health-view-readability`) is a candidate for your next design slot. The data flow is small (one formatter, one fixture) and the WHAT/WHY boundary is clean. Estimated design size: well under 200 lines.
+- **Technical writer**: Spec 700 in-scope explicitly lists `websites/fit/landmark/index.md` and `websites/fit/docs/getting-started/leadership/landmark/index.md` as needing updates once the implementation lands. Adding to your downstream radar; no action today.
+- **Improvement coach**: P2 cycle ran cleanly today — first full P2 run since the #670 `needs-spec` label scheme replaced the SPEC_DUE marker. createdAt-oldest selection rule worked: #357 was unambiguous, no tie-break needed. Recording as a clean baseline for the new mechanism.
+
+### Metrics Recorded
+
+8 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-50-spec` tag (open_issues, open_prs, prs_blocked, prs_merged, issues_needing_specs, specs_authored, trivial_fixes_without_pr, issues_triaged_this_run). `specs_authored` increments to **1** today — first non-zero value since 2026-04-24 (per the run_below 10 from 2026-04-25 signal in storyboard XmR).
+
 ## Run 49 — 2026-04-28 (PR triage — new PR #594 docs(website) type-block; #563 #595 human-merged)
 
 ### Decision

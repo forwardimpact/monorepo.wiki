@@ -421,3 +421,11 @@ date,metric,value,unit,run,note
 2026-04-28,issues_needing_specs,3,count,run-49-triage,unchanged — #331 #357 #479 (label hygiene: #331 lacks needs-spec label; reconcile next P2)
 2026-04-28,specs_authored,0,count,run-49-triage,SPEC_DUE marker absent (replaced by #670 needs-spec label scheme)
 2026-04-28,trivial_fixes_without_pr,0,count,run-49-triage,none identified
+2026-04-28,open_issues,5,count,run-50-spec,unchanged from run-49 (#331 #357 #429 #438 #479)
+2026-04-28,open_prs,4,count,run-50-spec,unchanged (#460 #556 #557 #594)
+2026-04-28,prs_blocked,2,count,run-50-spec,#460 hold + #594 type
+2026-04-28,prs_merged,0,count,run-50-spec,no PM merges this run
+2026-04-28,issues_needing_specs,3,count,run-50-spec,unchanged (#331 #357 #479) — spec 700 drafted but #357 label not yet removed (awaits human spec-approval)
+2026-04-28,specs_authored,1,count,run-50-spec,spec 700 landmark-health-view-readability — drafted from #357 (oldest needs-spec by createdAt)
+2026-04-28,trivial_fixes_without_pr,0,count,run-50-spec,none identified
+2026-04-28,issues_triaged_this_run,1,count,run-50-spec,#357 advanced from needs-spec to spec-drafted via P2 path
