@@ -1,6 +1,6 @@
 # Downstream Skill Processing State
 
-Last reviewed: 2026-04-06
+Last reviewed: 2026-04-28
 
 ## Processed
 
@@ -35,7 +35,11 @@ Last reviewed: 2026-04-06
 ### trim-transcript
 - **2026-04-02** Audio deletion + new skill: Already synced in prior wave.
 
+### create-documents
+- **2026-04-27** New skill: Incorporated. Added SKILL.md and scripts/convert-to-pdf.mjs to template. General-purpose document creation complementing create-presentations.
+
 ### sync-teams
+- **2026-04-28** Complete rebuild — IndexedDB reader: Incorporated. Replaced browser automation SKILL.md with LevelDB-based implementation. Added leveldb-reader.mjs, idb-reader.mjs, sync.mjs scripts. Generalized hardcoded user identity to read from USER.md with empty fallback. Updated CLAUDE.md skills table description.
 - **2026-04-06** New skill: Already synced in prior wave.
 
 ### screen-cv
