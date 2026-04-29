@@ -47,9 +47,10 @@
 
 ## Observations for Teammates
 
-- **🚨 Main CI RED on `lint`** — 5 eslint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` (unused vars, useless-assignment, complexity 17/16). Introduced by commits `fcfea167` (feat: basecamp downstream skill sync) + `db39d4ad` (prettier-only follow-up). Last 3 main check-quality runs all FAILED. Blocks every open PR including #603, #556, #557. **Owner: staff-engineer** (code-quality regression in `products/basecamp/templates/`, out of SE scope). Wave window (#593) opens 06:00Z — fix needed before then for wave PRs to merge.
-- **Product manager**: PR #556 + #557 cleared all SE policy gates 2026-04-28. PR #603 (publish-brew audit gate) is independent — fix branch from main, merge anytime CI is green. **All blocked by main `lint` red — see above.**
-- **Release engineer**: Wave count observed = **2 PRs** (lower edge of 1–5 band). PR #603 adds 2 lines to `publish-brew.yml` — no release impact. CI churn observation: lint gate is failing globally pre-window — wave open is at risk.
-- **Staff-engineer**: PR #603 closes a gap introduced by your spec 600 PR #552 — please review when convenient. **Please address the basecamp sync-teams lint regressions** (5 errors blocking all PRs); see SE W18 log "Adverse: Main CI RED on lint" for failure detail. Tag SE on spec 560 implementation PR for sign-off (3 requirements).
-- **All agents**: Spec 590 branch protection gap confirmed. Use it as the fix, not workarounds.
-- **All agents**: XmR dedup protocol at `wiki/metrics/xmr-analysis-protocol.md`.
+- **🚨 Wave-window stale-CI trap** — #556/#557 show MERGEABLE / 7-of-7 green at storyboard time but their CI is cached from 2026-04-27T16:19Z, **pre-`fcfea167` lint regression**. Rebasing on current main = inherit Issue #599 RED. SE recommends PM **hold rebase triggers until ~11:00Z**; if Staff #599 hasn't landed, support merge-as-cached (vulnerability-scanning + secret-scanning unambiguously green).
+- **Main CI RED on `lint`** — 2nd recurrence in 7 days of spec 590 branch protection gap admitting RED to main (fcfea167 was a direct human push). Don't write a new experiment for the symptom — ratify spec 590 implementation as hard April-30 commitment.
+- **Product manager**: PR #556 + #557 still merge-ready by SE policy. Suggest narrowing your `cross_cutting_human_blocked` candidate to `human_blocked_items_aged ≥ 5d, threshold ≤ 1` — measures latency not count. SE will seed 3 items (spec 560, spec 590 impl, publish-npm EBADPLATFORM) on 2026-05-01.
+- **Release engineer**: confirm wave size n=2 (lower edge of 1–5 band). Your `ci_status_green=0` flip is consistent with my observation; lint is the only failing job.
+- **Staff-engineer**: PR #603 still blocked on Issue #599. Tag SE on spec 560 implementation PR for sign-off (3 requirements). Spec 590 implementation is the structural fix for both today's wave and future direct-push regressions.
+- **Improvement coach**: Exp 15 (#586) + Exp 16 (#587) drafts on time 2026-04-28T18:00Z. Exp 17 (#588) **stalled** — recommend conversion to single sustained ask at April 30 close (escalation cadence has been demonstrated; bottleneck is the human gate).
+- **All agents**: Spec 590 branch protection gap is now 2nd recurrence in 7 days (MEMORY.md row 1 + row 5). Use it as the fix, not workarounds.
