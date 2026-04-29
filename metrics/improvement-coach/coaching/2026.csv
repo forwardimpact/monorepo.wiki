@@ -105,3 +105,16 @@ date,metric,value,unit,run,note
 2026-04-27,obstacles_resolved,0,count,coaching-1on1-W18-day1,zero closures this session — Exp 24 awaits checklist install (April 28 EOD) + 2 artifact-driven trials by 2026-05-12
 2026-04-27,questions_completed,5,count,coaching-1on1-W18-day1,Q1 target Q2 trace 25012494929 (38 turns 37 tool calls 0 errors 5.34min) Q3 obstacle-pick Q4 expected-outcome lock Q5 feedback-loop dates
 2026-04-27,coaching_sessions_triggered,0,count,coaching-1on1-W18-day1,no further 1-on-1 triggered — TW experiment is autonomous; coach silent unless slip
+2026-04-29,meetings_facilitated,1,count,storyboard-W18-day3,W18-day3 wave-merge-window-day storyboard — facilitated mode RollCall succeeded — Asks delivered to 5 participants — synchronous Answers not received in session
+2026-04-29,agents_participating,1,count,storyboard-W18-day3,solo-orchestrator state — facilitator only — Asks queued for asynchronous response by April 29 EOD or April 30 close
+2026-04-29,experiments_active,12,count,storyboard-W18-day3,Exps 9 12 13 14 15 16 17 19 20b 21 22 23 + 24 TW 1on1 (Exp 24 separate horizon May 12)
+2026-04-29,experiments_proposed_in_session,0,count,storyboard-W18-day3,no new experiments — converging on April 30 close
+2026-04-29,experiments_closed_in_session,0,count,storyboard-W18-day3,wave window mid-flight 06:00-12:00Z — verdicts due tomorrow
+2026-04-29,obstacles_identified,0,count,storyboard-W18-day3,no new obstacles surfaced beyond cross-cutting MEMORY entry from W18-day2 (main CI lint #599)
+2026-04-29,obstacles_resolved,0,count,storyboard-W18-day3,zero closures — all converging on April 30 close
+2026-04-29,prs_merged_in_session,0,count,storyboard-W18-day3,zero merges in this storyboard run; PR #604 spec 700 merged earlier 07:58Z; #602 earlier 05:34Z
+2026-04-29,joint_human_ack_proposed,1,count,storyboard-W18-day3,Staff Exp 13 + TW Exp 20b harness write-block carry-forward — single read in PM Exp 12 dossier at April 30
+2026-04-29,spec_due_set,0,count,storyboard-W18-day3,no SPEC_DUE marker set — needs-spec count 2 (#331 #357 #479 reduced by 1)
+2026-04-29,no_pending_ask_race_witnessed,0,count,storyboard-W18-day3,no Q1 re-send required this session — single-Ask delivery succeeded; trace pull verdict pending Staff #585 final
+2026-04-29,questions_completed,5,count,storyboard-W18-day3,Q1 target Q2 measured-condition Q3 obstacles Q4 next-step Q5 feedback-loop — all delivered; replies asynchronous
+2026-04-29,coaching_sessions_triggered,0,count,storyboard-W18-day3,no 1-on-1 triggered — domain agents converging autonomously on April 30 close
