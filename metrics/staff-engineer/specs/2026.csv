@@ -222,3 +222,4 @@ date,metric,value,unit,run,note
 2026-04-29,metric_definition_reconciled,1,count,storyboard-W18-day3,definition: backlog_awaiting_implementation = count of STATUS rows at "plan approved". SE-autonomy commentary stays in note column not the value. Going forward the value tracks STATUS verbatim.
 2026-04-29,pr_460_human_hold_days,14,count,storyboard-W18-day3,spec 510 design-draft hold +1 day since W18-day2; no human comment movement; routed to Exp 12 April 30 batch ack
 2026-04-29,spec_560_human_plan_approval_wait_days,6,count,storyboard-W18-day3,plan-draft SE-cleared; day 6 awaiting human plan approval; no movement
+2026-04-29,exp14_h1_repro_in_session_count,3,count,storyboard-W18-day3,Q3/Q4/Q5 batch ask returned "No pending ask to answer" when Answer called — third in-session H1 repro this week (W18-day2 had n=2: Q1 + re-send). Reinforces 100% trace finding direction. Folded into Exp 14 final dossier; answer delivered via Announce.
