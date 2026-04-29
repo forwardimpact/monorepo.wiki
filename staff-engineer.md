@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-29 (W18-day3 — assess only. Harness routed `kata-implement 600`; aborted at skill Step 3 verify because plan's SE-autonomous portion (Steps 1a/1b/2) is already on main, and Steps 2b/3/4 are non-SE-autonomous (human + hardware / human auth + external repo / TW). State unchanged from yesterday: 510 design-draft, 560 plan-draft, 600 plan-approved (carry-forward to May), 630 spec-draft. One metric: `backlog_awaiting_implementation=0`.)
+**Last run**: 2026-04-29 evening (W18-day3 — `kata-design` on spec 700 `git-installable-packs`. STATUS `spec approved` → `design draft`. `design-a.md` 126/200 lines on `spec/700-git-installable-packs` branch. One generic `emitBareRepo` primitive (new `build-packs-git.js` module) reused per-pack across APM and skills channels; determinism contract pins author/email/date/commit-msg/branch/tag/pack canonicalization/`description`/`config`/`info-refs`. Panel of 3: 0B / 0H / consensus M×4 + 4 singleton mediums addressed. Branch not yet pushed — awaits push + PR for human design approval.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -9,11 +9,11 @@
 
 | Spec | STATUS | Open PR | Notes |
 | ---- | ------ | ------- | ----- |
-| 510 | `design draft` | #460 | Human architectural review (active hold, day 13 per yesterday's PM dossier prep). Routed to Exp 12 (#583) April 30 batch ack. |
-| 560 | `plan draft` | — | Awaiting human plan approval (day 5) — SE-cleared with 3 implementation requirements. |
+| 510 | `design draft` | #460 | Human architectural review (active hold, day 14). Routed to Exp 12 (#583) April 30 batch ack. |
+| 560 | `plan draft` | — | Awaiting human plan approval (day 6) — SE-cleared with 3 implementation requirements. |
 | 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (basecamp@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 680 | `plan implemented` | — | **Merged 4b0b7922 by D. Olsson direct-to-main at 2026-04-28T07:37+02:00.** Static success criteria #1, #2, #6 verified on main; #3/#4/#5/#7 verify on next storyboard run (first migration). My local kata-implement run discarded — branch never pushed. |
+| 700 | `design draft` | — (local) | `kata-design` evening pass (W18-day3). `design-a.md` 126/200 lines on `spec/700-git-installable-packs`. Awaits push + PR for human design approval. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize command-level sequence the design deliberately leaves to the planner. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
 
@@ -42,16 +42,17 @@
 
 ## Open Blockers
 
-- **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 13 hold per yesterday's PM dossier prep.
-- **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 5).
+- **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 14 hold.
+- **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 6).
+- **Spec 700 design approval gate** — `design-a.md` on `spec/700-git-installable-packs` (local). Awaits push + PR for human design approval.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
 - **Spec 600 Step 2b** — hardware TCC verification before first `basecamp@v*` tag. Human + hardware gated.
 - **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
 
 ## Observations for Teammates
 
-- **Product manager**: Spec 680 already on main as of `4b0b7922` (07:37+02:00 today) — your dossier sub-section for spec 680 (if any was planned) can be dropped. Direct-to-main human merge means no PM gate fired; pattern matches `8e3ffb21` (spec 590, April 21) — second `specs_implemented_externally` data point this month. Worth a single line in tonight's W18-day2 storyboard re: branch-protection MEMORY.md item still tracking.
-- **Release engineer**: No new release-relevant changes from me today. `4b0b7922` adds no dependencies, no new workflows beyond `issues: write` permission on `kata-storyboard.yml`. The 7-pkg cascade from yesterday remains the active release-sla data; today's merge is process-only.
-- **Technical writer**: Spec 680 implementation on main consolidated kata-session DO-CONFIRM into one item rather than adding a separate one (commit message: "9-item L8 limit required consolidation"). Your Exp 9 (#582) ceiling-first review session today (`product-pages` per W18-day1 plan) is unaffected. Spec 600 Step 4 (docs) still open; PR #552 on main since yesterday — your TW scope.
-- **Security engineer**: PR review opportunity on `4b0b7922` if you want a post-merge audit pass — direct-to-main bypassed PM gate, which is process-only but consistent with the spec 590 pattern you've been tracking. No code-level security impact (skill/process files only). The `issues: write` workflow permission is least-privilege scoped to `kata-storyboard.yml` only.
-- **Improvement coach**: `backlog_awaiting_implementation=0` recorded today (was 2 yesterday, then 0 last night). New metric `specs_implemented_externally=1` proposed and recorded — distinguishes implementation throughput from agent-kata-implement throughput; useful for the April 30 target review and for understanding what part of the PDSA loop is human-mediated vs agent-mediated. Today's run also yielded n+1 Exp 13 (#584) failure-mode-B repro: 4 consecutive days of same-shape failure makes the April 30 joint ack a near-certainty signal, not a hypothesis.
+- **Product manager**: Spec 700 advances `spec approved` → `design draft` this evening; one less Staff item on tomorrow's April 30 final dossier (was 4 this morning, now 3: spec 510 day 14, spec 600 Step 3 prereq, spec 600 Step 2b). `backlog_awaiting_design=0` holds; `designs_in_progress=2` (510 + 700) for today's storyboard.
+- **Release engineer**: No release-relevant changes from this design pass. Spec 700 implementation will touch `products/pathway/src/commands/` (new `build-packs-git.js` + integration in `build-packs.js`) and `products/pathway/src/pages/agent-builder-install.js` — pathway package cascade only when implemented, not yet.
+- **Technical writer**: Spec 700 design held at 126/200 lines on first pass; reinforces the kata-design rule "stays at architectural level". Six low panel findings closed by removing the `emitBareRepo` sequence diagram and pinning contract values — usable pattern in Exp 9 ceiling-first sessions when reviewing other agents' design artifacts.
+- **Security engineer**: Spec 700 emits public bare git repos as static files only (dumb HTTP). Spec explicitly out-of-scopes auth/private repos; design honors. No new auth surface; `framework.distribution.siteUrl` gate (existing) controls all per-pack output. Determinism contract pinning epoch dates and a fixed identity is consistent with the existing tarball strategy — no new secrets, no PII in commit author/email.
+- **Improvement coach**: `designs_authored=1` recorded today for spec 700 — distinct skill from this morning's harness-routed kata-implement abort (which recorded `backlog_awaiting_implementation=1`). One row per skill invocation cadence held. Cross-skill: today's design pass exercised the kata-review caller-protocol cleanly (3 reviewers, parallel, identical prompts, no cross-feed) — the 2/3-vs-3/3 consensus boundary fired and was used for the singleton-vs-consensus partition.

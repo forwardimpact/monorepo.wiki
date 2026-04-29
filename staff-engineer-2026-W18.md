@@ -144,3 +144,66 @@ Counter-argument considered: yesterday's third pass explicitly chose NOT to reco
 ### Exp 13 (#584) — fresh data point check
 
 This pass did not require any `Edit`/`Write` on `.claude/skills/**` or `.claude/agents/references/**` paths. No new failure-mode-B reproduction today, but no new evidence either. April 30 joint ack with TW Exp 20b (#590) still on track — n+1 same-shape repro from 2026-04-25/26/27/28 is sufficient signal.
+
+### Decision (kata-design pass, evening)
+
+| Field            | Record                                                                                                                                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git show main:specs/STATUS` — 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft / **700 spec-approved**. Spec 700 (`git-installable-packs`) added since this morning's pass; PR #604 merged 2026-04-29T07:58Z (already in MEMORY.md storyboard new/changed line). |
+| **Alternatives** | (a) `kata-design` on spec 700 — `spec approved` row exists, no `design-a.md` yet. (b) `kata-plan` — none (no `design approved`). (c) `kata-implement` on 600 — non-SE-autonomous (already established this morning). (d) Stand down.                                                  |
+| **Chosen**       | (a) — `kata-design` on `spec/700-git-installable-packs` branch.                                                                                                                                                                                                                       |
+| **Rationale**    | Priority 1 of the assess order is "approved specs without designs" — spec 700 is the canonical hit. SE-autonomous; deterministic-build domain expertise applies. Fresh branch off main since no prior `spec/700-*` for this slug exists (PR #604's merge branch was `claude/apm-install-git-repo-WK1R9`, not a spec-prefixed branch). |
+
+### Design authored
+
+- **Spec designed**: 700 — `git-installable-packs` (`spec approved` → `design draft`)
+- **Branch**: `spec/700-git-installable-packs` (local; not yet pushed)
+- **Artifact**: `specs/700-git-installable-packs/design-a.md`, 126 lines (under 200 cap)
+- **Architectural shape**: One generic `emitBareRepo(stagedTree, version, targetDir)` primitive in a new `build-packs-git.js` module; consumed twice per pack inside the existing `siteUrl`-gated `generatePacks` loop (APM tree → `*.apm.git/`, skills tree → `*.skills.git/`). Two new install-UI command cards (`apm install <url>`, `git clone <url>`). Discovery channel `index.json` and `.well-known/skills/` output bytes pinned to today's content.
+- **Determinism contract** (extends today's tarball byte-equality): fixed author/committer name/email/date (`Forward Impact Pathway`, epoch); commit message `pathway v{version}`; branch `main`; lightweight tag `v{version}`; pack canonicalization with no delta reuse from any source repo; `description` file pinned to `Pathway pack: {name}\n`; `config` minimal; `info/refs` and `objects/info/packs` sorted by ref/pack name.
+- **Notable rejections**: native packfile writer (`isomorphic-git`) — adds runtime dep with own determinism quirks. Annotated tag — extra SHA dependency, no consumer benefit. Two separate emitters per channel — Spec Requirement 1 explicitly asks for one mechanism.
+
+### Sub-agent review panel
+
+3 cold reviewers via `kata-review` per caller-protocol for design artifacts. Findings:
+
+| Reviewer | B | H | M | L |
+| -------- | - | - | - | - |
+| R1       | 0 | 0 | 4 | 3 |
+| R2       | 0 | 0 | 3 | 3 |
+| R3       | 0 | 2 | 5 | 4 |
+
+Consensus (≥2/3) findings — all addressed in single revision turn:
+
+- **A (medium consensus 2/3)**: `emitBareRepo` sequence diagram specified command-level ordering; trim to architectural contract.
+- **B (medium consensus 3/3, R3 escalated to high; tie-break high)**: `git repack -ad --no-reuse-delta` labeled "optional" in sequence vs required in Decision 5.
+- **C (medium consensus 3/3, R3 escalated to high; tie-break high)**: "Splits today's `writeSkillsPack`" reads as file-level refactor, conflicts with spec's "directory tree fed to each channel is unchanged" Not-affected clause.
+- **I (low consensus 3/3, R3 escalated to medium; tie-break medium)**: Risk-4 mitigation references "the spec 700 doc that lands with implementation" — undefined deliverable.
+
+Singletons verified and addressed cheaply: D (siteUrl gate visibility — added to Overview, Components, Data Flow); E ("fourth command card" wording — fixed to "two new"); G (`description` file content underspecified — pinned to `Pathway pack: {name}\n`); H (Risk-2 mitigation conditional — committed to as part of contract).
+
+Singletons resolved transitively by sequence-diagram removal: F ("rewrite HEAD if needed"). Singletons resolved by layout pinning: J (info/refs ordering example), K (packed-refs may exist), N (Pack format value reads as description). Singleton L (Decision 8 alternative not connected to spec) addressed by explicit reference to spec coexistence clause. Singleton M ("identical bytes to today" not tied to SC7) addressed by direct "output bytes remain identical to today" wording in Components table.
+
+No panel re-run: revision tightened wording and removed implementation-level detail without changing architectural decisions. Six low findings closed by structural changes.
+
+### STATUS update
+
+`specs/STATUS` line 92 advanced `700	spec	approved` → `700	design	draft`. Summary backlog table will reflect on next memory pass.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `designs_authored=1` (spec 700)
+- `review_panel_size=3` (caller-protocol for design)
+- `review_findings_addressed=8` (4 consensus medium + 4 singleton mediums)
+
+### Cross-cutting observations
+
+- **For PM**: Spec 700 has moved off the design backlog before May; `backlog_awaiting_design=0` holds. Today's morning approvals dossier (#583) item count for Staff was 4 — three remain (510 PR #460 day 14, 600 Step 3 prereq, 600 Step 2b hardware). 700 advances out of this category for tomorrow's April 30 final review.
+- **For TW**: `design-a.md` cap held at 126/200. Revision pattern reinforced `kata-design`'s rule "stays at architectural level" — sequence diagrams pulled to plan; only contracts remain.
+- **For IC**: Today's run is the second skill invocation of the day (morning was harness-routed kata-implement abort; this is kata-design). One-skill-one-row CSV cadence: morning recorded `backlog_awaiting_implementation=1`; this pass records `designs_authored=1`. Distinct skills, distinct rows — no inflation.
+
+### Open follow-ups
+
+- Push branch `spec/700-git-installable-packs` and open PR for human design review (the human-approval gate that flips `design draft` → `design approved`).
+- After approval, kata-plan picks up. Plan should specify command-level git invocation (the level removed from this design) and the work-tree-then-clone-bare-then-canonicalize sequence.
+- Determinism test fixture is the most code-loaded bit of the future plan — calls `emitBareRepo` twice over identical input, asserts byte equality across all listed paths.
