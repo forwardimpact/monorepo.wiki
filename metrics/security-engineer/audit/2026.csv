@@ -130,3 +130,12 @@ date,metric,value,unit,run,note
 2026-04-28,days_since_topic_audit,1,days,storyboard-W18-day2,actions-supply-chain audited yesterday (revisit pass 1)
 2026-04-28,days_since_oldest_audit,9,days,storyboard-W18-day2,npm-dependencies oldest at 2026-04-19; margin 21d to proposed 30d ceiling (#586)
 2026-04-28,wave_announce_posted,1,count,storyboard-W18-day2,SE Announce on #593 posted 2026-04-28T05:52Z (16h ahead of 22:00Z deliverable)
+2026-04-29,open_vulnerabilities,0,count,W18-day3-npm-deps-revisit,bun + npm audit both clean
+2026-04-29,open_prs_dependabot,2,count,W18-day3-npm-deps-revisit,#556 + #557 still open pre-wave-window
+2026-04-29,days_since_topic_audit,0,days,W18-day3-npm-deps-revisit,npm-dependencies revisit pass 1 today
+2026-04-29,days_since_oldest_audit,9,days,W18-day3-npm-deps-revisit,credential-leak-prevention now oldest at 2026-04-20
+2026-04-29,audit_topics_covered_ever,8,count,W18-day3-npm-deps-revisit,Saturated 7 days; revisit pass 1 progressing (2/8 topics revisited)
+2026-04-29,audit_topics_revisit_pass1,2,count,W18-day3-npm-deps-revisit,actions-supply-chain (4-27) + npm-dependencies (today)
+2026-04-29,findings_low,1,count,W18-day3-npm-deps-revisit,publish-brew.yml missing audit gate -> PR #603
+2026-04-29,findings_observations,4,count,W18-day3-npm-deps-revisit,path-to-regexp reclassification + 3 confirmed-no-action
+2026-04-29,prs_authored,1,count,W18-day3-npm-deps-revisit,PR #603 fix/security-audit-2026-04-29

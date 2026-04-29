@@ -151,3 +151,83 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `days_since_topic_audit` | 1 | actions-supply-chain audit yesterday |
 | `days_since_oldest_audit` | 9 | `npm-dependencies` oldest at 2026-04-19 |
 | `wave_pr_count` | 2 | Exp 23 (#593) observation; band 1–5; lower edge |
+
+## 2026-04-29
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | `bun audit` clean. `npm audit --audit-level=high --omit=dev --workspaces` clean. 2 open Dependabot PRs (#556, #557) — both already triaged 2026-04-28, held by PM for Exp 23 (#593) wave window 06:00–12:00Z (opens in ~16 min). PR #551 merged 2026-04-27. SE wave-day role per storyboard line 269: post-merge wave observation rows (after window closes 12:00Z). Window-pre time available for oldest topic audit. |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — already triaged yesterday, in PM hands. (c) Audit oldest topic (`npm-dependencies` at 10 days, exceeds revisit cadence). (d) Wait for wave window. (e) Report clean state. |
+| **Chosen**       | `kata-security-audit` on `npm-dependencies` topic, revisit pass 1. |
+| **Rationale**    | No urgent patches; assess gate option 3 selects oldest topic. `npm-dependencies` last audited 2026-04-19 (10 days, oldest in coverage map). PM owns the merge gate during the wave; SE's wave role is post-merge observation only. The pre-window block is the right time for the audit. |
+
+### npm-dependencies Audit (revisit pass 1)
+
+**Topic**: `npm-dependencies` — revisit pass 1 (last audited 2026-04-19, 10 days; selection per coverage map).
+
+#### Scope
+
+Re-ran every check from the 2026-04-19 baseline plus diff-since-baseline coverage:
+
+- `bun audit` — clean
+- `npm audit --audit-level=high --omit=dev --workspaces` (via `just audit-vulnerabilities`) — clean
+- `bun pm ls` — 0 invalid markers (the 4 hits in `bun.lock` for "invalid" are all references to the legitimate `@smithy/invalid-dependency` package; no nested duplicates)
+- `npm outdated --omit=dev --json` — multiple bumps available, all covered by Dependabot PR #557 minor-and-patch group (hono, claude-agent-sdk, jsdom, aws-sdk-{s3,creds}, ajv, supabase-js)
+- Root `package.json` overrides — postcss `^8.5.10`, hono `^4.12.14`, @hono/node-server `^2.0.0`, protobufjs `^7.5.5`, @anthropic-ai/sdk `^0.81.0`, lodash `^4.18.0` — all match SE summary watchlist
+- All publish workflows reviewed for audit gates — see Findings #1
+
+#### Diff vs 2026-04-19 baseline
+
+| Change | Source | Impact |
+| --- | --- | --- |
+| `publish-brew.yml` added | PR #552 (spec 600 Steps 1b–2, merged 2026-04-25) | New publish workflow shipping codesigned macOS bundles to public Homebrew tap. Coverage gap — see Finding #1. |
+| Dependency drift | Routine | All actionable bumps are in PR #557 (already triaged, merge-ready, awaiting wave window) |
+| `serve@14.2.6 → path-to-regexp@3.3.0` watchlist | W17 log entry | **Reclassified.** GHSA-9wv6-86v2-598j (CVE-2024-45296) lists 3.3.0 as the patched version, not the affected version. The 2026-04-19 audit log misclassified this as "low risk CVE in devDep" — corrected here. No action needed. |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| - | ------- | -------- | ----------- |
+| 1 | `publish-brew.yml` lacks `./.github/actions/audit` step before `Build bundle`. CONTRIBUTING.md § Security: "`npm audit --audit-level=high` runs in CI (via temporary lockfile generation) and gates publish workflows." `publish-npm.yml:51` and `publish-macos.yml:27` both have the gate; `publish-brew.yml` does not. Workflow ships codesigned `.app` bundles + opens cask-update PR to public Homebrew tap on every product/services/utilities `*@v*` tag. Gap introduced 2026-04-25 (PR #552), after the most recent cicd-pipeline audit (2026-04-22) and the prior npm-deps audit (2026-04-19). Severity LOW because `check-security.yml` already audits every push to main, and brew tags cut from main are implicitly covered — but no defense-in-depth at publish time and inconsistent with other publish workflows. | low | **Fix PR opened: #603** (`fix/security-audit-2026-04-29`) — adds `./.github/actions/audit` between bootstrap and codegen. |
+| 2 | W17 watchlist entry "`serve@14.2.6 → path-to-regexp@3.3.0` CVE-2024-45296" is a misclassification. GHSA-9wv6-86v2-598j lists 3.3.0 as the patched version. | observation | Corrected here; SE summary watchlist will be cleaned up next curation cycle if still listed (it is not — current summary watchlist does not include this item). |
+| 3 | `publish-skills.yml` runs only `secret-scanning` (vulnerability-scanning disabled) on every push that modifies skill files. Confirmed acceptable — skills are markdown, no npm deps shipped. (Re-confirmed from 2026-04-19 baseline.) | observation | No action. |
+| 4 | All 50 workspace `package.json` files plus root — 0 invalid peer markers in `bun.lock`. The lock-file string "invalid" appears 4× exclusively in references to the `@smithy/invalid-dependency` AWS SDK package (a normal package name). | observation | No action. |
+| 5 | Outdated runtime deps (per `npm outdated --omit=dev`) all covered by Dependabot PR #557 except none of significance. Triage already complete; in PM merge queue for the 06:00Z window. | observation | Already actioned (#557). |
+
+#### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `npm-dependencies` | **2026-04-29** ⬅ revisit pass 1 (this audit) |
+| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-04-20 |
+| `static-analysis` | 2026-04-21 |
+| `cicd-pipeline` | 2026-04-22 |
+| `app-security-services` | 2026-04-23 |
+| `app-security-libraries` | 2026-04-23 |
+| `app-security-products` | 2026-04-26 |
+
+**Next audit candidate**: `credential-leak-prevention` — now oldest at 9 days.
+
+### Outputs
+
+- Fix branch + PR: https://github.com/forwardimpact/monorepo/pull/603 (`fix/security-audit-2026-04-29`)
+- Branch independence: branched from `main`, no dependency on Dependabot wave PRs
+- 1 finding (low → trivial fix), 4 observations
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | bun + npm audit clean |
+| `open_prs_dependabot` | 2 | #556 + #557 still open, in PM merge queue for 06:00Z window |
+| `audit_topics_revisit_pass1` | 2 | actions-supply-chain (2026-04-27) + npm-dependencies (today) |
+| `days_since_topic_audit` | 0 | Today's revisit |
+| `days_since_oldest_audit` | 9 | `credential-leak-prevention` now oldest at 2026-04-20 |
+| `findings_low` | 1 | publish-brew.yml audit gate missing → PR #603 |
+| `findings_observations` | 4 | path-to-regexp reclassification, publish-skills scope, smithy-invalid-dependency naming, PR #557 covers outdated deps |
+| `prs_authored` | 1 | PR #603 |
