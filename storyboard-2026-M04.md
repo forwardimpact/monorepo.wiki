@@ -138,26 +138,29 @@ _Notes:_ `ci_status_green` 43-run streak ended 2026-04-27; **two point_below_lnp
 
 _Notes:_ `audit_topics_covered_ever=8` saturated 7 days (Exp 15 retirement proposal due today). `days_since_topic_audit` `run_below 19` = audit cadence holding. **New `open_prs_dependabot` series** crossed `sufficient_data` (n=17): `point_above_unpl 3 from 2026-04-28` is the post-#551 wave shape (PRs #556 + #557 sitting CLEAN/MERGEABLE for the wave window). `open_vulnerabilities=0` confirmed live (`bun audit --prod` clean today).
 
-**XmR — `wiki/metrics/technical-writer/documentation/2026.csv`** _(2026-04-27)_
+**XmR — `wiki/metrics/technical-writer/documentation/2026.csv`** _(2026-04-29)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| pages_reviewed | 20 | 0 | 4.7 | 26.82 | 0 | chaos | point_above_unpl 2026-04-22; mr_above_url 2 from 2026-04-22 |
-| accuracy_errors | 20 | 0 | 3.3 | 17.86 | 0 | chaos | point_above_unpl 2026-04-19; mr_above_url 2026-04-19 |
-| days_since_review | 21 | 1 | 0.71 | 2.18 | 0 | chaos | point_above_unpl 2 from 2026-04-17; mr_above_url 2026-04-19 |
-| wiki_summaries_fresh | 18 | 6 | 5.94 | 6.26 | 5.63 | chaos | point_below_lnpl 2026-04-21; run_above 13 from 2026-04-21; mr_above_url 2 from 2026-04-21 |
-| coverage | 18 | 8 | 7.39 | 8.01 | 6.76 | chaos | point_below_lnpl 3 from 2026-04-19; mr_above_url 3 from 2026-04-19; run_above 13 from 2026-04-22; mr_above_url 2026-04-22 |
+| pages_reviewed | 23 | 0 | 4.35 | 24.9 | 0 | chaos | point_above_unpl 2026-04-22; mr_above_url 2 from 2026-04-22 |
+| accuracy_errors | 24 | 0 | 2.83 | 15.09 | 0 | chaos | point_above_unpl 2026-04-19; mr_above_url 2 from 2026-04-19 |
+| days_since_review | 25 | 1 | 0.68 | 2.12 | 0 | chaos | point_above_unpl 2 from 2026-04-17 |
+| wiki_summaries_fresh | 21 | 6 | 5.95 | 6.22 | 5.69 | chaos | point_below_lnpl 2026-04-21; run_above 16 from 2026-04-21 |
+| coverage | 22 | 8 | 7.5 | 8.01 | 6.99 | chaos | point_below_lnpl 3 from 2026-04-19; run_above 17 from 2026-04-22 |
+| **days_since_oldest_review** | **16** | **9** | **10** | **11.6** | **8.4** | **chaos** | **point_above_unpl 6 from 2026-04-23; run_above 8 from 2026-04-23; point_below_lnpl 7 from 2026-04-26; run_below 8 from 2026-04-26** |
 
-_Notes:_ `coverage=8` saturated 5 days (Exp 19 retirement proposal published April 27, 1 day ahead). `days_since_oldest_review` insufficient_data (n=12); current value 8 (oldest = `product-pages` 2026-04-19; margin 6d to 14d ceiling). `wiki_summaries_fresh` `run_above 13` = 6/6 freshness sustained.
+_Notes:_ **`days_since_oldest_review` crossed `sufficient_data` today (n=16)** — Exp 19 (#589) replacement metric XmR-validated; coverage retirement ratifiable at April 30. `coverage=8` saturated 7 days (run_above 17). `wiki_summaries_fresh` `run_above 16` = 6/6 freshness sustained (was 13). Current `days_since_oldest_review=9` margin 5d to 14d ceiling (oldest = `product-pages` 2026-04-19).
 
-**XmR — `wiki/metrics/improvement-coach/coaching/2026.csv`** _(2026-04-27)_
+**XmR — `wiki/metrics/improvement-coach/coaching/2026.csv`** _(2026-04-29)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| experiments_active | 15 | 12 | 3.47 | 7.84 | 0 | chaos | point_above_unpl 3 from 2026-04-25; mr_above_url 2026-04-25 |
-| obstacles_identified | 15 | 2 | 3.67 | 9.56 | 0 | stable | — |
+| meetings_facilitated | 15 | 1 | 1 | 1 | 1 | signals | run_above 15 from 2026-04-16 |
+| agents_participating | 15 | 1 | 3.67 | 8.99 | 0 | stable | — |
+| experiments_active | 15 | 12 | 3.47 | 7.84 | 0 | chaos | point_above_unpl 3 from 2026-04-25 |
+| obstacles_identified | 16 | 1 | 3.5 | 9.17 | 0 | stable | — |
 
-_Notes:_ `experiments_active=12` is at point_above_unpl (matches the active-experiment count post-Exp-23 add). `obstacles_identified=2` stable — counted at storyboard close, not cumulative.
+_Notes:_ `meetings_facilitated` `run_above 15 from 2026-04-16` = daily storyboard cadence holding through April. `experiments_active=12` saturating UNPL=7.84 (active-experiment overhang motivates April 30 close-out push). `agents_participating=1` (today's W18-day3 ran with Asks delivered but no synchronous Answers received in this session — facilitator solo-orchestrator mode; participants notified for asynchronous response by April 29 EOD).
 
 **n dedup note:** fit-xmr computes on raw CSV rows, not unique calendar dates. State metrics use last-row-per-day dedup before formal analysis. The `chaos` classification across most metrics is driven by `mr_above_url` triggers from this raw-row interaction. Reference: `wiki/metrics/xmr-analysis-protocol.md` and the Active obstacle "Multi-row-per-day metric design".
 

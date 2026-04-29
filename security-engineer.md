@@ -4,11 +4,11 @@
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — `bun audit` + `npm audit` both clean
-- **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — both merge-ready, held by PM for Exp 23 (#593) window 2026-04-29 06:00–12:00Z (opens shortly)
-- **open_prs_se_authored**: 1 (#603 publish-brew audit gate)
+- **open_vulnerabilities**: 0 — live `bun audit` 08:32Z "No vulnerabilities found"
+- **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — MERGEABLE / 7-of-7 green, **CI cached 2026-04-27T16:19Z, pre-`fcfea167` lint regression** (rebase will inherit RED)
+- **open_prs_se_authored**: 1 (#603 publish-brew audit gate; lint=FAILURE inherits #599, 6 other checks SUCCESS)
 - **days_since_topic_audit**: 0 (npm-dependencies revisit today)
-- **days_since_oldest_audit**: 9 (`credential-leak-prevention` 2026-04-20)
+- **days_since_oldest_audit**: 9 (`credential-leak-prevention` 2026-04-20; margin 21d to proposed 30d ceiling per Exp 15)
 - **audit_topics_covered_ever**: 8/8 ✅ (stretch held 7 days; 2/8 revisited)
 
 ## Coverage Map
