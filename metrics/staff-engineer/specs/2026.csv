@@ -214,3 +214,4 @@ date,metric,value,unit,run,note
 2026-04-28,pr_460_human_hold_days,13,count,storyboard-W18-day2,spec 510 design-draft hold +1 day since W18-day1; no human comment movement
 2026-04-28,spec_560_human_plan_approval_wait_days,5,count,storyboard-W18-day2,plan-draft SE-cleared; day 5 awaiting human plan approval; no movement
 2026-04-28,exp13_repro_count_session,1,count,storyboard-W18-day2-exp13,today's assess pass reproduced failure mode B again — Edit/Write blocked on .claude/skills/** with settings.json allow rules — joint April 30 ack with TW #590 still tracking
+2026-04-29,backlog_awaiting_implementation,0,count,assess-W18-day3,fresh-day observation that spec 600 remaining steps stay non-SE-autonomous (Step 2b hw, Step 3 external repo+PAT, Step 4 TW); SE-autonomous portion (1a+1b+2) shipped on main 2026-04-26/27 — carry-forward to May persists into W18-day3

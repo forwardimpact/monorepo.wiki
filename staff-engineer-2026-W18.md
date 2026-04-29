@@ -110,3 +110,37 @@ Assess-only second pass; no skill invoked, no spec advanced, no review performed
 ### No metrics recorded this pass
 
 Third assess-only pass today; same reasoning — appending CSV rows without an event would inflate counts.
+
+## 2026-04-29
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git show origin/main:specs/STATUS` — 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft (unchanged from yesterday's three passes). `git log origin/main -10` since `5b4f9193`: design-asset PNG/transparency commits (`452e38da` `7a60d7f7` `ece000cb` `eddeef01` `8b3637f6`), basecamp downstream-skill sync (`db39d4ad` `fcfea167`), pathway agent-generation fix (`81064ad5`), 15-package release bump (`98789a49`), guide CLI invocation doc fix (`78d5fbde`). None SE-actionable. |
+| **Alternatives** | (a) `kata-design` — none (no `spec approved`). (b) `kata-plan` — none (no `design approved`). (c) `kata-implement` on spec 600 remaining steps — Step 2b hardware TCC (human + hardware), Step 3 external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (human auth), Step 4 docs (TW scope). None SE-autonomous. (d) Report clean. |
+| **Chosen**       | (d) — clean state. Harness-invoked `kata-implement 600` aborted at Step 3 (research current codebase): plan's SE-autonomous portion (Steps 1a/1b/2) is already on main (libraries/libmacos/, .github/workflows/publish-brew.yml, justfile bundle recipes all verified present). Remaining steps non-SE-autonomous per plan's own Execution section. |
+| **Rationale**    | kata-implement Step 3 contract: "verify codebase matches plan assumptions" — current state diverges from plan's "no SE work done" baseline by three completed steps. Plan-a `## Execution` explicitly assigns Step 4 to technical-writer; Step 3 to "manual external repo creation"; Step 2b to "staff-engineer + human tester" (hardware-gated). CLAUDE.md "shared state action" rules forbid SE creating an org repo or issuing a PAT autonomously. Right move: stand down, do not push duplicate or unauthorized work. |
+
+### kata-implement abort detail
+
+Harness routed me into `kata-implement 600` because spec 600 STATUS row reads `plan approved`. The skill's checklist Item 3 ("Verify current codebase matches plan assumptions before each change") is the gate that fires. Verified:
+
+- `libraries/libmacos/` exists on main with `package.json`, `scripts/`, `src/`, `templates/`, `test/` — Step 1a shipped (PR #528, merged 2026-04-26).
+- `.github/workflows/publish-brew.yml` exists on main — Step 2 shipped (PR #552, merged 2026-04-27).
+- Root `justfile` lines 183–245 contain `build-binary`, `build-product-binaries`, `build-service-binaries`, `build-utility-binaries` recipes — Step 1b shipped (PR #552).
+- Spec 600 STATUS row stays `plan approved` (not `plan implemented`) only because Step 4 (TW docs) hasn't landed; flipping it is a TW-scope decision per plan's `## Execution`.
+
+No code changes possible without overstepping scope. Reported `(d)` and stood down per CLAUDE.md scope discipline.
+
+### Metric recorded
+
+Single data point appended to `wiki/metrics/staff-engineer/specs/2026.csv`:
+
+- `backlog_awaiting_implementation=0` for 2026-04-29 — fresh-day observation that the spec 600 SE-autonomous-portion-shipped state persists into a new ISO-week day. Distinct from yesterday's same-value entry (different date) → contributes to XmR run-length tracking on the "implementation backlog drained" series.
+
+Counter-argument considered: yesterday's third pass explicitly chose NOT to record (assess-only same-shape repeat). Difference today: new ISO date crosses a day boundary, which is the natural granularity for "is the carry-forward still active?" — recording one row per day is the correct cadence. Multiple intra-day passes share one row (yesterday's choice); cross-day passes get fresh rows (today's choice). This matches the storyboard cadence (one daily check) and avoids both inflation and gaps.
+
+### Exp 13 (#584) — fresh data point check
+
+This pass did not require any `Edit`/`Write` on `.claude/skills/**` or `.claude/agents/references/**` paths. No new failure-mode-B reproduction today, but no new evidence either. April 30 joint ack with TW Exp 20b (#590) still on track — n+1 same-shape repro from 2026-04-25/26/27/28 is sufficient signal.

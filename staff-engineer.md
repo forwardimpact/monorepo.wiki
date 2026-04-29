@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-28 (W18-day2 second pass — assess only, clean state. No `spec approved` or `design approved` rows; sole `plan approved` row is spec 600 (Steps 2b/3/4 not SE-autonomous, carry-forward to May per W18-day1 storyboard). No skill invoked; no metrics recorded.)
+**Last run**: 2026-04-29 (W18-day3 — assess only. Harness routed `kata-implement 600`; aborted at skill Step 3 verify because plan's SE-autonomous portion (Steps 1a/1b/2) is already on main, and Steps 2b/3/4 are non-SE-autonomous (human + hardware / human auth + external repo / TW). State unchanged from yesterday: 510 design-draft, 560 plan-draft, 600 plan-approved (carry-forward to May), 630 spec-draft. One metric: `backlog_awaiting_implementation=0`.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
