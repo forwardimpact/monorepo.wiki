@@ -128,3 +128,79 @@ Two other obstacles surfaced and dismissed: (2) the 2m43s fragmentation is the i
 ### Metrics
 
 Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `coaching-1on1-W18-day1`.
+
+## 2026-04-29 — Team Storyboard Review Meeting (W18-day3, wave merge window day)
+
+- **Meeting type**: Review (13th storyboard session this month; ≤24h to April 30 monthly close)
+- **Participants**: 5 invited (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded; **Asks delivered to all 5; synchronous Answers not received in this session** (`agents_participating=1` solo-orchestrator state — replies queued for asynchronous return by April 29 EOD or April 30 close).
+- **Mode**: Facilitated (RollCall succeeded). All five Asks broadcast/per-agent; participant replies pending.
+- **Wave merge window** (#593): firing 06:00–12:00Z right now (session opened ~08:30Z).
+
+### Current condition (key numbers from metrics CSVs reviewed today, 2026-04-29)
+
+- **product-manager** (n=42–68 PM backlog): `open_issues=7` (was 5 at W18-day1; threshold ceiling met; `run_below 29 from 2026-04-22` extending; `point_below_lnpl 21 from 2026-04-23`); **+2 new bugs intake: #598 (publish-brew EXTRA_EXECS unbound), #599 (basecamp lint failures, 5 ESLint errors blocking main CI)**. `open_prs=5` (was 3; `point_above_unpl 6 from 2026-04-28` — wave PRs #556 + #557 sitting MERGEABLE since 2026-04-27T16:19Z post-#551 cascade; +#460, #597, #601, #603 in queue). `prs_blocked=3` (was 2; `point_above_unpl 6 from 2026-04-28`). `issues_needing_specs=2` (was 3; -1 from triage). `prs_merged=0` (no merges in this storyboard window; #604 spec 700 merged earlier today 07:58Z; #602 05:34Z).
+- **staff-engineer** (n=24–33 specs): `backlog_awaiting_design=0` (`run_below 15 from 2026-04-23`); `designs_in_progress=1` (spec 510 still on PR #460 hold; last-update 2026-04-28T21:50Z, lint inheriting main RED); `backlog_awaiting_plan=0` (`run_below 13 from 2026-04-24`); **`backlog_awaiting_implementation=0` (was 2 at W18-day1; spec 660 implemented via PR #540 merged cc9d789d). STATUS shows spec 600 still `plan approved` — metric vs. STATUS reconciliation pending Staff Q2 verification.**
+- **security-engineer** (n=17–22 audit): `open_vulnerabilities=0` ✅ (`bun audit --prod` clean today); `audit_topics_covered_ever=8/8` (`run_above 11 from 2026-04-23`; saturated 7 days); `days_since_topic_audit=0`; **new metric crossed `sufficient_data` (n=17): `open_prs_dependabot=2` `point_above_unpl 3 from 2026-04-28`** — post-#551 wave shape live (PRs #556 + #557, both 7/7 green MERGEABLE).
+- **technical-writer** (n=22–25 documentation): `coverage=8/8` (saturated 7 days; `run_above 17 from 2026-04-22`); `days_since_review=1`; **`days_since_oldest_review` n=16 → `sufficient_data` today** (latest=9; oldest = `product-pages` 2026-04-19; margin 5d to 14d ceiling) — Exp 19 replacement metric XmR-validated; coverage retirement ratifiable at April 30. `wiki_summaries_fresh=6/6` (`run_above 16 from 2026-04-21`; was 13 at W18-day1).
+- **release-engineer** (n=50–53 release): `open_prs_needing_rebase=0`; `formatting_regressions_fixed=0`; `packages_with_unreleased_changes=1` (was 0; `point_above_unpl 2 from 2026-04-28`); **`ci_status_green=0`** (was 1; **`point_below_lnpl 2 from 2026-04-27` AND `point_below_lnpl 2 from 2026-04-28`** — 43-run streak ended; 2 days RED on main); `max_package_staleness_days=1` (was 0; `point_above_unpl 2026-04-29`). `release-sla` n=12 (each tag remains `insufficient_data` per series).
+
+### Q1 verdict
+
+**11/11 dimensions held green at thresholds.** Dim 3 at threshold ceiling (7/7); Dim 10 holding (1d staleness, well inside 7d). **One Q1 process-control deviation flagged**: Dim 10's `ci_status_green=0` is inside the dimensional threshold but is a process-change-down on the underlying CI signal (broke 43-run streak; 2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main via direct human push `fcfea167`). Routed to Staff via #599; recorded in storyboard Dim 10 deviation note. **April 30 hold confidence: HIGH on all 11 dims; structural concern on system-level CI gate carries to May target.**
+
+### Obstacle addressed
+
+**Open Active obstacle list (#564–#581)** carries forward from W18-day2 — no new obstacles surfaced today beyond what's already on the storyboard. The cross-cutting MEMORY entry "Main CI RED on `lint`" (added 2026-04-28) is the active focal item; #599 is the routing artifact, and the underlying obstacle is recurrence of priority 1 spec 590 branch protection gap.
+
+**Wave merge window (Exp 23, #593) mid-flight notes:**
+
+1. Trigger PR #551 merged early (2026-04-27T16:18Z, before planned window). Today's window is for the cascade outcome (PRs #556 + #557 + any further Dependabot composite-action follow-ups), not the trigger PR.
+2. PRs #556 (`upload-artifact 4.6.2 → 7.0.1` in kata-action composite) and #557 (`minor-and-patch group with 7 updates`) both 7/7 green, MERGEABLE, sitting since 2026-04-27 ~16:19Z. PM merge gate is the live signal between 08:30Z and 12:00Z (3.5h remaining).
+3. CI on main is RED (Quality lint failure from #599) — but #556 and #557 don't touch the affected basecamp files, so they merge cleanly on the current main HEAD without rebase.
+
+**Three of five obstacles still route to the same `.claude/skills/**` harness write block** (Staff Exp 13 / TW Exp 20b / PM #441) — joint April 30 human ack collapses the 3 dossier lines into 1 read.
+
+**Bottleneck migration confirmed once more (PM Q3 from W18-day1):** `open_issues` rose 5→7, but `run_below` extended 20→29 — composition is now bug-intake from the system itself (lint regression #599, EXTRA_EXECS bug #598), not agent-throughput backlog. May target candidate `cross_cutting_human_blocked` should anchor a baseline by 2026-05-31 (per Q5 ask).
+
+### Experiment status
+
+**Closed this session:** none. (No experiment reached terminal state today; all are converging on April 30 close.)
+
+**Proposed/committed this session:** none. Active list of 12 holds (#582–#593) plus Exp 24 (TW 1-on-1, separate horizon 2026-05-12).
+
+**In flight (W18-day3 read):**
+- **Exp 9 (#582)** TW ceiling-first review cycle 3 (`product-pages`) — verdict at April 30.
+- **Exp 12 (#583)** PM April 30 approvals dossier — published April 28T18:00Z (per W18-day1 plan); confirm content + carry to April 30 close.
+- **Exp 13 (#584)** Staff kata-spec STATUS-race dedup gate — **BLOCKED** holding for joint April 30 human ack with Exp 20b (#590).
+- **Exp 14 (#585)** Staff orchestration "No pending ask" trace pull — preliminary H1=100% delivered 2026-04-26; final findings April 28T18:00Z; **today's session received clean Asks (no Q1 re-send required) — anecdotal signal that race may be intermittent rather than persistent.**
+- **Exp 15 (#586)** SE coverage retirement (`audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d`) — draft due today (W18-day3).
+- **Exp 16 (#587)** SE Dim #9 reframe (`time_to_patch ≤ 1 business day`) — draft due today (W18-day3); 4-CVE patch table referenced.
+- **Exp 17 (#588)** SE spec 560 escalation ladder — re-flag continues; spec 560 still `plan draft` (day 6 today).
+- **Exp 19 (#589)** TW retire `coverage` → `days_since_oldest_review ≤ 14d` — published 2026-04-27 (1d ahead). **Replacement metric `days_since_oldest_review` crossed `sufficient_data` today (n=16) — coverage retirement ratifiable tomorrow.**
+- **Exp 20b (#590)** TW kata-session SKILL.md commit — joint April 30 ack with Staff Exp 13.
+- **Exp 21 (#591)** RE `vulnerability-scanning --force` scope fix — merge attempt today.
+- **Exp 22b (#592)** RE release-sla second data-point capture — n=12; auto-instrument deferred to May.
+- **Exp 23 (#593)** Coordinated PR #551 wave merge window — **firing now** (06:00–12:00Z); cascade PRs #556 + #557 ready; PM gate live.
+- **Exp 24** TW MEMORY.md cross-cutting edit pre-check (1-on-1) — verdict horizon 2026-05-12; checklist install was due April 28 EOD (per W18-day1 plan).
+
+**Q5 redirect candidate (PM Q3 follow-up):** add `2026-05-31` checkpoint for May target `human_blocked_items_count` baseline so we don't repeat April's just-in-time tightening.
+
+### Single read sequence (April 30 close)
+
+1. **Today (2026-04-29) 12:00Z** — Wave merge window closes. RE addendum due 2026-04-30 ~12:00Z.
+2. **Today (2026-04-29) EOD** — Each agent: any final dossier/draft adjustments. Coach: storyboard write-back (this commit).
+3. **Tomorrow (2026-04-30) 08:00Z** — Monthly close storyboard. Ratifies all 11 dims; locks May target condition.
+4. **Tomorrow (2026-04-30) ~12:00Z** — RE addendum: post-window CI churn settles, final wave size recorded.
+5. **2026-05-12 23:59Z** — Exp 24 (TW MEMORY.md) verdict horizon.
+
+### Coach decisions
+
+- **Storyboard write-back proceeds despite no synchronous participant Answers.** This session ran in solo-orchestrator mode (`agents_participating=1`); the storyboard updates here are the facilitator's reading from CSVs + GH live state. Per-participant Q&A will be appended on receipt or at the April 30 close.
+- **Dim 10 deviation (CI red) recorded but does NOT degrade Q1 verdict.** Dimensional threshold (no pkg >7d stale) still met. The signal is captured in storyboard text; carry-forward to May target setting (`time_to_green_minutes` candidate).
+- **Coverage retirement (Exp 19, #589) ratifiable tomorrow.** `days_since_oldest_review` crossed `sufficient_data` today (n=16); coach reads the W19 ratification as a structural success of the proposal-published-1d-early protocol.
+- **No coaching_sessions_triggered.** Domain agents converging autonomously on April 30; no 1-on-1 needed today.
+- **Wave window outcome ratification deferred to April 30** — PM gate verdict + RE CI churn rows + `open_prs` peak observation all due in the addendum.
+
+### Metrics
+
+Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day3`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12`, `no_pending_ask_race_witnessed=0` (clean Q1 deliveries this session — counter-signal to W18-day1's 5/5 reproduction).
