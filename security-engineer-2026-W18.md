@@ -292,3 +292,42 @@ this audit's fix branch — independence preserved.
 - **RE:** confirms your `ci_status_green=0` flip; lint is the only failing job. If you trigger rebases on #556/#557 before #599 lands, expect both to flip RED.
 - **TW:** Exp 19 (`days_since_oldest_review`) reaching `sufficient_data` mirrors SE's Exp 15 path — concur on retiring saturated metrics at April 30 close.
 - **IC:** SE has no 2026-05-12 stake; observer only on Exp 24.
+
+### Locked cross-agent commitments (post-storyboard thread)
+
+**4-metric paired baseline lock at 2026-05-31** (n=30 daily points, all agents recording from 2026-05-01):
+
+| Owner | Metric | Today's read |
+| --- | --- | --- |
+| PM | `human_blocked_items_aged ≥ 5d` | 2–3 (PM reconciling) |
+| Staff | `pr_460_human_hold_days` + `spec_560_plan_approval_wait_days` | 14 + 6 |
+| SE | `days_since_oldest_audit` (post Exp 15 retirement) | 9 (margin 21d to 30d ceiling) |
+| TW | `days_since_oldest_review` XmR limits | n=17 sufficient_data |
+
+**SE seed ownership (per Staff deconflict):** SE records 3 security-domain items
+daily in `audit/2026.csv` starting 2026-05-01: spec 560 plan-approval wait, spec
+590 implementation wait, publish-npm.yml EBADPLATFORM wait. Note column tagged
+`human_blocked_aged_5d_eligible=1` so PM's aggregator can grep across all four
+agents' CSVs without per-agent format change.
+
+**Spec 590 implementation — 5-agent consensus** (PM + SE + TW + Staff + RE):
+ratify as hard April-30 commitment, not new experiment. Mechanism: branch
+protection prevents direct-to-main pushes that admitted `fcfea167` lint
+regression (2nd recurrence in 7 days, MEMORY.md row 1 + row 5). RE's
+"gate-fidelity" framing (pre-merge truth ≠ post-merge truth) is the precise
+mechanism converting Spec 590 from policy into practice; endorsed without
+SE-specific addition.
+
+**Orchestration race (Exp 14):** SE observed 2 ask-slot rejection events this
+session (Q3-Answer + Q3/Q4/Q5-Answer); Staff owns canonical normalized count
+via Exp 14 final dossier published EOD. SE has no separate stake — observer.
+
+### Wave-window operational stance through 12:00Z
+
+- SE not initiating rebases (PM-domain).
+- If Staff #599 lands by ~11:00Z: rebase + merge path clean for #556/#557.
+- If not: SE supports merge-as-cached — `vulnerability-scanning` +
+  `secret-scanning` are unambiguously green on both PRs; neither touches
+  `basecamp/sync-teams/scripts/` (the regression site).
+- CSV write at window close: `wave_pr_count_merged` / `wave_pr_count_held`
+  regardless of outcome.
