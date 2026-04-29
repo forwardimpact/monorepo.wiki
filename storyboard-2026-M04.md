@@ -254,10 +254,6 @@ one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
 - **PM spec authoring (settings.json hook)** — SUPERSEDED 2026-04-28. Replaced by spec 670 structural solution.
-- **PM spec authoring (first-action gate)** — PARTIAL PASS 2026-04-20. Triage ran first.
-- **PM spec authoring (SPEC_DUE tail trigger)** — PARTIAL SUCCESS 2026-04-21. Structural attractor confirmed.
-- **Assess gate authoritative STATUS read** — DELIVERED 2026-04-21 by PR #450.
-- **RE PR existence check skill fix** — DELIVERED 2026-04-21 by PR #449.
 - **PM spec authoring (phase separation)** — DELIVERED 2026-04-23. 4 consecutive non-interference passes.
 - **PM issue closure sprint** — TARGET MET 2026-04-23. open_issues 11→7.
 - **PM spec authoring (active-case test)** — PARTIAL PASS 2026-04-24. 4th consecutive structural failure.
