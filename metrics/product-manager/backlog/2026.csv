@@ -452,3 +452,10 @@ date,metric,value,unit,run,note
 2026-04-29,prs_blocked,3,count,storyboard-W18-day3,#460 (human hold) + #597 + #601 (both lint-red on #599 root cause)
 2026-04-29,issues_needing_specs,2,count,storyboard-W18-day3,#331 #479 — definition note: counts issues with needs-spec label whose spec PR has not been opened OR is still pre-approval (excludes #357 because spec PR #597 is past kata-review panel)
 2026-04-29,specs_in_flight,2,count,storyboard-W18-day3,spec 700 (#357 → PR #597) and spec 710 (#479 → PR #601) — both lint-blocked on #599
+2026-04-29,open_prs,6,count,run-53-merge,#460 hold day 15 + #556 #557 dep wave + #597 spec(landmark) + #601 spec 710 + #603 fix(security); #605 merged this run
+2026-04-29,open_issues,7,count,run-53-merge,unchanged at run-start; #599 expected auto-close on #605 merge (verification deferred to next read)
+2026-04-29,prs_blocked,4,count,run-53-merge,#460 hold + #597 + #601 + #603 (lint-red pre-rebase; should clear post-#605 on next CI tick)
+2026-04-29,prs_merged,1,count,run-53-merge,**#605** fix(basecamp) clear lint regression — first non-zero since 2026-04-25
+2026-04-29,issues_needing_specs,2,count,run-53-merge,#331 #479 (#479 has spec PR #601 in flight)
+2026-04-29,specs_authored,0,count,run-53-merge,no new specs this run (prior run-52 spec 710 still in flight)
+2026-04-29,trivial_fixes_without_pr,0,count,run-53-merge,no trivial fixes this run
