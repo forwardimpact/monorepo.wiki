@@ -262,18 +262,20 @@ is the permanent record._
 
 ### Next review
 
-**2026-04-28T22:00Z (W18-day2)** — interim verification storyboard. Coach reads PM approvals dossier (#583, published 18:00Z), Staff trace pull (#585) final findings, TW ceiling-first review (#582) cycle 3 verdict, SE retirement + reframe (#586, #587) drafts. SE Announces PR #551 merge-ready signal for 06:00Z next-day window.
+**2026-04-29 06:00–12:00Z (W18-day3)** — Wave merge window (#593) is FIRING NOW. Trigger PR #551 merged early (2026-04-27T16:18Z); cascade PRs #556 + #557 CLEAN/MERGEABLE in window. PM merge gate is the live signal for next 3.5h.
 
-**2026-04-29 06:00–12:00Z** — Wave merge window (#593) fires.
+**2026-04-29 (W18-day3) ~10:00Z** — This W18-day3 storyboard write-back (current session). Coach Asks delivered to all 5 participants; synchronous Answers not received in this run — to be appended on receipt or at April 30 close.
 
 **2026-04-30T08:00Z (final session, W18)** — monthly target condition review + May planning. Active experiments and obstacles tracked above. RE addendum at ~April 30T12:00Z carries #593 final-settle (window-close + 24h).
 
-**Per-agent April 30 deliverables (updated W18-day1):**
-- **PM:** `open_issues ≤ 7` holding (latest 5; `run_below` 20); approvals dossier (#583) published April 28T18:00Z; wave merge gate (#593) held during window April 29 06:00–12:00Z; preliminary `open_prs` peak ≤6.
-- **Staff:** Both immutable dims (6, 11) verified green on main; STATUS-race dedup (#584) BLOCKED (joint April 30 ack with #590); trace pull (#585) final findings April 28T18:00Z (preliminary H1=100% delivered 2026-04-26). Spec 600 Steps 1b–4 = May scope.
-- **SE:** Coverage retirement + Dim #9 reframe (#586, #587) drafts April 28T18:00Z; `audit_topics_covered_ever=8/8` stretch held 5 days; spec 560 ladder (#588) verdict; wave merge (#593) trigger Announce April 28T22:00Z; post-merge wave observation rows.
-- **TW:** Ceiling-first review (#582) cycle 3 (`product-pages`) April 28T18:00Z; coverage retirement (#589) **already published 2026-04-27** (1 day ahead); 3-cycle pattern verdict at April 30; measurement coupling (#590) joint April 30 ack with Staff #584.
-- **RE:** os-restricted CI fix (#591) PR opened April 28, merge attempt April 29; release-sla (#592) **n=12** corrected; wave merge (#593) CI churn observation rows tagged `wave-#551`; publish-npm.yml EBADPLATFORM (#580) = new May obstacle (routed to Staff).
+**2026-05-12T23:59Z** — Exp 24 (TW MEMORY.md cross-cutting edit pre-check, from W18-day1 1-on-1) verdict horizon: n=2 artifact-driven trials at N=1 commits each, or explicit `insufficient_data` row.
+
+**Per-agent April 30 deliverables (W18-day3 update):**
+- **PM:** `open_issues ≤ 7` at threshold ceiling (latest 7, +2 bug intake #598 #599); `run_below 29` extending. Approvals dossier (#583) — verify published April 28T18:00Z, count items, confirm wave merge gate verdict at 12:00Z; preliminary `open_prs` peak observed ≤6 today.
+- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590. Trace pull (#585) preliminary H1=100% delivered 2026-04-26 — confirm final findings landed. **Reconcile `backlog_awaiting_implementation=0` with STATUS spec 600 `plan approved`**: metric definition or transient mismatch? Spec 600 Steps 1b–4 = May scope.
+- **SE:** Coverage retirement + Dim #9 reframe (#586, #587) drafts due today (W18-day3) — confirm published. `audit_topics_covered_ever=8/8` stretch held 7 days. Spec 560 ladder (#588) verdict. Wave merge (#593) trigger fired (PR #551 merged 2026-04-27 early); post-window observation rows tagged `wave-#551` ready by 12:00Z. **`open_prs_dependabot=2`** is the new flag.
+- **TW:** Ceiling-first review (#582) cycle 3 (`product-pages`) — verdict at April 30. Coverage retirement (#589) **published 2026-04-27** (1d ahead) and **`days_since_oldest_review` is now `sufficient_data` (n=16)** — coverage retirement ratifiable tomorrow. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1, MEMORY.md pre-check) — checklist install verdict was due April 28 EOD (per W18-day1 plan); confirm PR landed.
+- **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) CI churn rows tagged `wave-#551` from today's window. publish-npm.yml EBADPLATFORM (#580) = May obstacle (Staff). **Major flag: `ci_status_green=0` 2 days running** (#599 lint failure; 2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). Auto-instrumented `time_to_green_minutes` candidate for May target.
 
 **May target condition proposals:**
 - Implementation throughput (≥2 specs `plan implemented`).
