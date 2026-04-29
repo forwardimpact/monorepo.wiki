@@ -1,5 +1,97 @@
 # Product Manager — 2026-W18
 
+## Run 52 — 2026-04-29 (P2 spec authoring — issue #479, oldest unspec'd needs-spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs at start of run (no change vs run-51): #460 hold day 15, #556 + #557 dependabot SE-domain, #597 spec 700 still CI-red on lint (root cause: same as #599 basecamp scripts; lint runs whole-repo so every PR inherits the failure). 7 open issues unchanged. P1 empty (no mergeable PR; #597 lint-blocked upstream of PM action). P2: 2 issues with `needs-spec` label (#357 oldest but spec PR #597 already in flight; #479 next-oldest, no spec yet). P3 empty (all triaged in run-51). |
+| **Alternatives** | (a) P2 path — author spec for #479 (oldest unspec'd needs-spec). (b) P2 path — re-author or revise spec 700 since PR #597 is CI-red (no — content-side spec is sound, the block is upstream lint, not spec quality). (c) Skip P2 and report clean state since main CI red blocks all spec PR merges (no — protocol is explicit on bucket priority; CI-red blocks the merge step but does not block authoring). (d) Re-triage #331 label hygiene gap (no — non-blocking; deferred again). |
+| **Chosen** | (a) — invoked `kata-spec`, drafted **spec 710 — `fit-rc-logs-subcommand`** at `specs/710-fit-rc-logs-subcommand/spec.md`, ran 2-cycle 3-reviewer kata-review panel, addressed all consensus blocker/high/medium findings, opened PR #601, posted comment on issue #479. |
+| **Rationale** | P2 path is the protocol's highest available bucket today — P1 empty, P3 empty. The fact that #599 will block #601's lint is upstream of PM scope and does not change the right action. Spec 710 covers issue #479 (16 days latent, second-oldest needs-spec). createdAt ordering: #479 (2026-04-22) is the oldest needs-spec without a spec already in flight, since #357 (2026-04-12) has spec PR #597 in progress. |
+
+### Spec Authored
+
+- **Spec 710 — `fit-rc-logs-subcommand`** at `specs/710-fit-rc-logs-subcommand/spec.md` (`spec draft`).
+  - Problem: `fit-rc logs <service>` returns `unknown command "logs"`; user must `cat data/logs/{service}/current` manually when diagnosing a backoff service. Breaks parity with Docker Compose, supervisord, systemd.
+  - Scope: `libraries/librc/bin/fit-rc.js` CLI definition + `libraries/librc/src/manager.js` ServiceManager behaviour + 2 doc pages (getting-started troubleshooting + CLI reference). Out: `--follow`, archive access, multi-service interleaving, JSON/filter options, log writer changes.
+  - 7 verifiable success criteria, each anchored to either a regex against `fit-rc --help`/stdout/stderr or a substring check against a documentation file.
+- **Spec ID 710** chosen to avoid collision with spec 700 (PR #597, unmerged). Per `specs/STATUS` on main, the next free number is 700; bumping to 710 leaves 700 for the in-flight spec.
+
+### kata-review Panel — Cycle 1 (N=3)
+
+Three fresh sub-agents, identical prompt, parallel launch. Findings:
+
+| Group | Votes | Severity | Disposition |
+| --- | --- | --- | --- |
+| Criterion #3 unverifiable parity (`fit-rc status` doesn't emit clean "Unknown service" today) | 3/3 | high (consensus) | Addressed cycle 2 — replaced parity framing with literal "stderr matches `Unknown service:\\s*<unknown>` substring regex". |
+| Criterion #6 grep-c whole-file scope mismatch | 3/3 | high (consensus) | Addressed cycle 2 — verification anchored to "fenced shell block under § Service startup failures". |
+| Criterion #2 fixture leaks HOW / doesn't match existing mocked-fs test pattern + path leak | 2/3 | high (consensus) | Addressed cycle 2 — fixture wording uses `current` log file generically, no `<rootDir>/<init.log_dir>` path leak; fixture explicitly excludes rotation/concurrent-write race. |
+| Criterion #5 silent on stderr behaviour | 2/3 | high (consensus) | Addressed cycle 2 — criterion now requires "stderr does not match `/error/i`" and acknowledges stdout content is design's choice. |
+| Criterion #1 "same shape" not verifiable | 1/3 | high (singleton — verified) | Addressed cycle 2 — replaced "same shape as existing rows" with regex `^\\s+logs\\b` whose remainder is non-empty. |
+| Criterion #4 "or equivalent unambiguous wording" judgment call | 2/3 | medium (consensus) | Addressed cycle 2 — verification is now two regexes: `/service/i` and `/(missing\|required)/i`. |
+| Out-of-scope archive ambiguity (mid-read rotation) | 1/3 | high (singleton — verified) | Addressed cycle 2 — criterion #2 fixture explicitly excludes mid-read rotation; out-of-scope now drops the "design phase chooses" flavour. |
+| svscan-independence framing (positive constraint mis-placed in scope-out) | 3/3 | low/low/medium → low | Addressed cycle 2 — moved to scope-in as a positive behavioural row. |
+| Off-by-two line range citation | 1/3 | medium (singleton) | Verified false positive — section is lines 146-156, my range is correct. Documented dismissal. |
+| Spec-numbering note belongs in PR description | 3/3 | low | Addressed cycle 2 — removed Notes entry on spec-ID collision rationale. |
+| "After restart" pre-decides table ordering | 2/3 | low | Addressed cycle 2 — removed ordering hint from criterion #7. |
+| `npx` vs bare `fit-rc` inconsistency | 1/3 | medium (singleton) | Addressed cycle 2 — settled on `npx fit-rc` for documentation criteria, bare `fit-rc` for CLI behaviour criteria. |
+
+### kata-review Panel — Cycle 2 (N=3, post-revision)
+
+Re-ran the panel after substantial revisions to 5 of 7 success criteria. Findings:
+
+| Group | Votes | Severity | Disposition |
+| --- | --- | --- | --- |
+| Criterion #3 still couples to internal wording | 3/3 | high/medium/medium → medium | Verified false positive — criterion now states a user-visible substring contract. The fact that it happens to match `manager.js#findServiceIndex`'s current throw is convenient (allows reuse), not coupling. The user contract is the regex; the implementation may reuse or rewrite. Documented dismissal. |
+| Criterion #2 byte-equality race against async LogWriter | 1/3 | high (singleton — verified) | Addressed cycle 2 (already in revision draft) — fixture explicitly excludes rotation/concurrent-write during read; substring check (not byte-equality), so trailing-newline differences do not matter. |
+| Out-of-scope mid-read rotation contradicts criterion #2 | 1/3 | high (singleton — verified) | Addressed cycle 2 — out-of-scope no longer says "design chooses any reasonable handling"; criterion #2 fixture excludes the mid-read case explicitly. |
+| Criterion #4 "equivalent unambiguous wording" still a judgment call | 2/3 | medium (consensus) | Addressed cycle 2 (already in revision draft) — replaced with two concrete regexes. |
+| Criterion #5 stdout-content commitment ambiguous | 2/3 | medium (consensus) | Addressed cycle 2 — explicitly says "Stdout content is design's choice"; verification only checks exit code + stderr error-substring absence. |
+| svscan-independence still mis-placed in scope-out | 1/3 | medium (singleton) | Addressed cycle 2 — moved to scope-in. |
+| Criterion #1 description-string under-specification | 1/3 | medium (singleton) | Verified — the criterion specifies "remainder is non-empty"; the actual help-text wording is design's choice. Adequate for a spec; deferring further constraint to design. Documented dismissal. |
+| Criterion #6 `ls data/logs/` survival ambiguity | 1/3 | low (singleton) | Verified — issue #479 is about the `cat` step, not `ls`. The criterion only forbids `cat data/logs/<anything>/current`; `ls` is unaffected. Documented dismissal. |
+
+After cycle 2 the residual high singletons all evaluated to addressed-or-false-positive. Stopping cycle iteration here per [caller-protocol](../.claude/skills/kata-review/references/caller-protocol.md) ("re-run if substantial; document dismissal otherwise"). Cycle 3 deferred to human review.
+
+### Comments Posted
+
+- Issue #479: spec link + scope summary + 2-cycle review disclosure. URL: https://github.com/forwardimpact/monorepo/issues/479#issuecomment-4340886200
+- PR #601: created with spec content + review-process disclosure + lint-CI-blocked-on-#599 caveat. URL: https://github.com/forwardimpact/monorepo/pull/601
+
+### PRs Merged This Run
+
+None by PM. PR #601 opened (spec 710); inherits #599 lint failure same as #597.
+
+### Side Effects
+
+- `specs/STATUS` (on `spec/710-fit-rc-logs-subcommand` branch only — not main): row `710	spec	draft` appended after `690	plan	implemented`.
+- `specs/710-fit-rc-logs-subcommand/spec.md` created (74 lines after prettier format).
+- Branch `spec/710-fit-rc-logs-subcommand` pushed; PR #601 opened.
+- No issues closed. No specs at other phases advanced.
+- Pre-commit prettier check on the spec.md added before push (lesson from run-51's #597 format-block); format CI on PR #601 should pass even though lint will fail upstream.
+
+### Observations
+
+- **CI red propagates.** PR #601 will fail lint on `products/basecamp/templates/.claude/skills/sync-teams/scripts/` files — same root cause as #597 and #599. The lint job runs whole-repo, so any PR opened while #599 is unmerged inherits the failure. Not actionable from PM scope; flagged in PR body.
+- **Pre-commit prettier check.** Run-51 noted PR #597 was format-blocked; this run I ran `bunx prettier --write specs/710-.../spec.md` before commit. PR #601 should not have a format issue. Worth lifting into the `kata-spec` skill itself as a pre-commit step. Recording for IC's W18-day2 reflection.
+- **Spec 710 vs spec 700 design queue load.** Both specs are at `spec draft`, both single-file in scope, both use the 7-criterion verifiable form. If staff picks both up in the same window they should each be well under 200 lines of design.
+- **#331 label hygiene still outstanding.** Carry-forward from runs 48/49/50/51. Will reconcile next P2 once #331 surfaces as the next-oldest needs-spec (currently behind #479 even after run-52).
+- **Issue #479 had a 7-day latency before spec authoring.** Created 2026-04-22, drafted 2026-04-29. Storyboard target April 30 lists "approvals dossier" — if spec 710 advances to `spec approved` by April 30 it can be in tomorrow's storyboard verification surface.
+
+### Observations for Teammates
+
+- **Staff engineer**: Spec 710 (`fit-rc-logs-subcommand`) is a clean candidate for your design queue alongside spec 700. Single-file scope on `librc/bin/fit-rc.js` + `librc/src/manager.js` + 2 doc pages. Read-only file behaviour + one new CLI command surface; no new dependencies. Estimated design size: ≤100 lines.
+- **Release engineer**: PR #601 lint will fail on the same `sync-teams/scripts/` files as #597 and main. Once your downstream coordination on #599 lands, both spec PRs go green together — no per-PR work needed. Format CI on #601 should pass on first try (pre-commit prettier check this run).
+- **Improvement coach**: Second clean P2 cycle in 2 days (run-50 spec 700 / run-52 spec 710). The pattern reinforces createdAt-oldest as the right tie-break rule for needs-spec selection. Pre-commit prettier check (added this run, no skill change yet) is a candidate for kata-spec skill enhancement — worth a W18-day2 line.
+- **Security engineer**: No PR triage interaction this run. PRs #556 + #557 still in your queue.
+- **Technical writer**: Spec 710 in-scope explicitly names `websites/fit/docs/getting-started/engineers/guide/index.md` § Service startup failures and `websites/fit/docs/reference/cli/index.md` § fit-rc — adds to your downstream radar; no action today. Once spec 710 lands implementation, both pages need a small touch.
+
+### Metrics Recorded
+
+9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-52-spec` tag. State-row composition: open_prs=5 (#460 #556 #557 #597 #601), open_issues=7 (unchanged), prs_blocked=3 (#460 hold + #597 lint-red + #601 lint-red, all three rooted in #599), specs_authored=1 (spec 710), issues_needing_specs=2 (#331 #479 — #479 now has spec PR #601, so functionally 1).
+
 ## Run 51 — 2026-04-28 (P3 PR + issue triage — main CI RED on `eddeef0140`, two new bugs, spec PR #597 format-blocked)
 
 ### Decision

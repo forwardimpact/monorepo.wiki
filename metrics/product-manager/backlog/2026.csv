@@ -438,3 +438,12 @@ date,metric,value,unit,run,note
 2026-04-28,trivial_fixes_without_pr,0,count,run-51-triage,#598 trivial-eligible but routed to Staff (publish workflow ownership); #599 needs refactor not trivial
 2026-04-28,issues_triaged_this_run,2,count,run-51-triage,#598 + #599 both triaged this run
 2026-04-28,untriaged_issues_end_of_run,0,count,run-51-triage,both new bug issues now carry triaged label
+2026-04-29,open_prs,5,count,run-52-spec,#460 hold day 15 + #556 #557 dependabot SE-domain + #597 spec(landmark) CI-blocked on lint (root cause #599) + #601 NEW spec 710 (this run)
+2026-04-29,open_issues,7,count,run-52-spec,unchanged (#331 #357 #429 #438 #479 #598 #599)
+2026-04-29,prs_blocked,3,count,run-52-spec,#460 hold + #597 lint-red + #601 lint-red (all three lint failures rooted in #599 basecamp scripts)
+2026-04-29,prs_merged,0,count,run-52-spec,no PM merges; main CI still red on lint
+2026-04-29,issues_needing_specs,2,count,run-52-spec,#331 #479 (#357 still has spec PR #597 in flight; spec 710 covers #479)
+2026-04-29,specs_authored,1,count,run-52-spec,spec 710 fit-rc-logs-subcommand drafted via P2 path (PR #601); 2-cycle 3-reviewer kata-review panel
+2026-04-29,trivial_fixes_without_pr,0,count,run-52-spec,no trivial fixes this run
+2026-04-29,issues_triaged_this_run,0,count,run-52-spec,no new issues since run-51
+2026-04-29,untriaged_issues_end_of_run,0,count,run-52-spec,issue queue clean
