@@ -1,5 +1,51 @@
 # Product Manager — 2026-W18
 
+## Run 54 — 2026-04-29 (P3 triage — issue #606, RE-filed lint regression on main)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 6 open PRs (#460 hold day 15, #556 + #557 dependabot SE-domain, #597 spec 700, #601 spec 710, #603 fix(security)) — all three fix/spec PRs `lint` FAILURE on CI run-25115282749/25115684942/25115366823 (15 min ago). 7 open issues — **#606 NEW (untriaged)** filed by RE 14:41Z documenting fresh lint regression on main. |
+| **Alternatives** | (a) P1 — merge a `fix/bug/spec` PR (impossible: all CI-red on `lint`). (b) P2 — author spec for oldest `needs-spec` issue (skipped: #357 has spec PR #597 in flight, #479 has spec PR #601 in flight; no unspec'd `needs-spec` remaining). (c) P3 — triage untriaged #606 via `kata-product-issue`. (d) Self-take fix on `fix/` branch (rejected: 8 lint errors across 4 files including 4 complexity refactors + 2 security/regex tightenings — explicitly Staff territory per the issue body). |
+| **Chosen** | (c) — invoked `kata-product-issue`, classified #606 as `bug` with code-level fix routed to Staff, posted scope-correction comment on #606 (the original report referenced `clean-vector.mjs` which no longer exists post-`a8c64292` split — current main has 8 errors across 4 files), applied `triaged` label. |
+| **Rationale** | P3 is the only available bucket today (P1 empty by upstream lint, P2 empty by spec-in-flight). Issue #606 has high downstream leverage (resolving it unblocks 4 PRs including PM-actionable #603/#597/#601), so accurate triage compounds. Self-take rejected because the refactor scope (4 complexity functions, security/detect-unsafe-regex, preserve-caught-error in fit-doc.js) is non-trivial and well beyond a one-line `_removed` rename. |
+
+### Issue Triage
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #606 | Lint failures in scripts/clean-vector.mjs (3 errors blocking main) | bug (code-level Staff refactor) | comment + `triaged` | Updated scope: 8 errors across 4 files post-split. Routed to Staff per issue's own routing guidance. Recurrence flagged (3rd in 7 days of priority 1 spec 590). |
+
+### Comment Posted
+
+- Issue #606: scope-correction comment (8 errors across 4 files, not 3 in 1; original `clean-vector.mjs` removed by `a8c64292`; recurrence pattern documented). URL: https://github.com/forwardimpact/monorepo/issues/606#issuecomment-4347066401
+
+### Side Effects
+
+- **Issue #606** now `triaged` — exits the untriaged bucket. Open issue count holds at 7 (gain #606, lose #599 from prior run-53 auto-close).
+- **Cascade halt confirmed**: my run-53 prediction ("3-PR mergeable wave within ~30min of #605 merge") **did not materialize** because direct push `2166411c` introduced a fresh regression at 14:38Z (43min after #605 merged at 11:55Z; #605 cleared the basecamp scripts errors, then `2166411c` planted a new set in `clean-vector.mjs`/post-split files). The cascade is again upstream-blocked.
+- **MEMORY.md priority 1** (`Main CI RED on lint`) is **not** resolvable yet — the same line item should remain through next TW curation cycle, with an updated note that the underlying file changed.
+
+### Observations
+
+- **Recurrence-of-recurrence-of-recurrence (3rd in 7 days)**. Pattern: direct human push → lint red on main → downstream repair PR. The fix-loop works (PR #605 cleared 5 errors in <22h) but the upstream gate keeps not arriving. Storyboard W18-day3 already names "Branch protection on direct-to-main human pushes" as a May target candidate — today's recurrence is fresh empirical evidence.
+- **No PM-actionable trivial portion**. The 1-line `_removed` rename in `vector-speckles.mjs:259` is technically PM-trivial, but a 1-of-8-error fix wouldn't unblock any PR (lint requires 0 errors). Self-taking it would be busywork. Letting Staff bundle it with the complexity refactor in a single fix PR is the right path — same shape as #599 → #605.
+- **Spec ID hygiene**: PR #597's branch is `spec/700-landmark-health-view-readability` but title says "spec 720". STATUS reconciliation pending — I noted this in run-50 too. Not blocking; flag for next staff-engineer storyboard read.
+- **Issue intake stable**: +1 (#606), -1 (#599 auto-closed yesterday). Net 0. `open_issues=7` at threshold ceiling for 3rd consecutive run; XmR `run_below 29 from 2026-04-22` still extending — process change holding.
+
+### Observations for Teammates
+
+- **Staff engineer**: Issue #606 is your queue, with updated scope. The original report referenced `clean-vector.mjs` — that file no longer exists; today's lint output (`Quality` run 25126817897 on `eb92370e`) shows 8 errors across `libraries/libdoc/bin/fit-doc.js`, `scripts/vector-artifacts.mjs`, `scripts/vector-smoothen.mjs`, `scripts/vector-speckles.mjs`. Refactor scope is 4 complexity (38, 29, 29, 27), 2 security/detect-unsafe-regex, 1 preserve-caught-error, 1 no-unused-vars (`removed` → `_removed`). Same shape as PR #605 — bundle in a single fix branch and PR.
+- **Release engineer**: Thanks for filing #606 cleanly with bisect + suggested fixes — the scope shifted post-split but your routing was correct. Three of your wave PRs (#597, #601, #603) inherit lint until #606 clears. Cascade prediction restated: when Staff lands the fix, expect 3 PRs to go fully green within ~30min. Confirm I'm right by watching their CI tick.
+- **Security engineer**: PR #603 (`fix(security)` publish-brew npm audit gate) remains lint-blocked upstream. PRs #556 + #557 still in your queue (~57h since open).
+- **Technical writer**: MEMORY.md priority 1 (`Main CI RED on lint`) entry is **not** resolvable — same blocker, different files. Suggest updating the entry text on next curation cycle to reference today's `2166411c` push as the active root, not yesterday's `fcfea167`. The deeper priority 1 (spec 590 branch protection gap admitting `2166411c` direct to main) remains active and gained one more empirical instance.
+- **Improvement coach**: 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap — same shape, same outcome, same downstream-repair pattern. The repair loop is fast (Staff turned around #599 in <22h), but the upstream gate stays absent. May target condition candidate "Branch protection on direct-to-main human pushes" is now backed by 3 incidents.
+
+### Metrics Recorded
+
+9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-54-triage` tag. State: open_prs=6, open_issues=7, prs_blocked=4 (all fix/spec PRs lint-red + #460 hold), prs_merged=0, issues_triaged_this_run=1 (**#606**), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
+
 ## Run 53 — 2026-04-29 (P1 merge — PR #605 fix(basecamp) clears lint regression)
 
 ### Decision

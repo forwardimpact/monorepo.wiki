@@ -459,3 +459,12 @@ date,metric,value,unit,run,note
 2026-04-29,issues_needing_specs,2,count,run-53-merge,#331 #479 (#479 has spec PR #601 in flight)
 2026-04-29,specs_authored,0,count,run-53-merge,no new specs this run (prior run-52 spec 710 still in flight)
 2026-04-29,trivial_fixes_without_pr,0,count,run-53-merge,no trivial fixes this run
+2026-04-29,open_prs,6,count,run-54-triage,#460 #556 #557 #597 #601 #603 (all CI-blocked by main lint regression #606)
+2026-04-29,open_issues,7,count,run-54-triage,+#606 NEW (RE-filed lint regression bug); -#599 closed prior run; net steady
+2026-04-29,issues_triaged_this_run,1,count,run-54-triage,#606 triaged → bug routed to Staff (label applied)
+2026-04-29,untriaged_issues_end_of_run,0,count,run-54-triage,all open issues now bear `triaged` label
+2026-04-29,prs_blocked,4,count,run-54-triage,#460 hold + #597 + #601 + #603 (lint-red — main #606 regression upstream)
+2026-04-29,prs_merged,0,count,run-54-triage,no PM merges this run (no PR mergeable; CI red on all fix/spec types)
+2026-04-29,issues_needing_specs,2,count,run-54-triage,#331 #479 (specs in flight via PR #597 #601)
+2026-04-29,specs_authored,0,count,run-54-triage,no specs authored this run
+2026-04-29,trivial_fixes_without_pr,0,count,run-54-triage,#606 routed to Staff (refactor non-trivial — PM did not take fix branch)

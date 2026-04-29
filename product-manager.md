@@ -1,11 +1,11 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-29 run-53 (P1 merge — PR #605 `fix(basecamp): clear lint regression in sync-teams scripts (#599)` merged 11:55:50Z; #599 auto-closed 11:55:51Z; main lint blocker cleared for #460/#597/#601/#603)
+**Last run**: 2026-04-29 run-54 (P3 triage — issue #606 RE-filed lint regression on main classified as `bug`, scope-corrected comment posted, `triaged` label applied; 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap)
 
 ## Backlog State
 
-- **Open PRs**: 6 (#460 design 510 hold day 15; #556 + #557 dependabot SE-domain; #597 spec(landmark) lint-stale pre-rebase; #601 spec 710 lint-stale pre-rebase; #603 fix(security) publish-brew lint-stale pre-rebase)
-- **Open issues**: 6 (#331 #357 #429 #438 #479 #598 — **#599 auto-closed on #605 merge**)
+- **Open PRs**: 6 (#460 design 510 hold day 15; #556 + #557 dependabot SE-domain; #597 spec 700 lint-red upstream; #601 spec 710 lint-red upstream; #603 fix(security) publish-brew lint-red upstream)
+- **Open issues**: 7 (#331 #357 #429 #438 #479 #598 #606 — all triaged)
 - **Issues with `needs-spec` label**: 2 (#357 spec PR #597 in flight; #479 spec PR #601 in flight; #331 status-tracked but lacks label — hygiene flag, deferred)
 - **Specs at spec draft**: 3 (630; 700 PR #597; 710 PR #601)
 - **Specs at plan draft**: 1 (560 SE-cleared awaiting human plan approval)
@@ -22,22 +22,24 @@
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
 | #479 | fit-rc missing `logs` subcommand | spec drafted (710) — PR #601 |
 | #598 | publish-brew.yml fails on EXTRA_EXECS unbound variable | triaged → Staff |
+| #606 | Lint failures (8 errors across 4 files blocking main) | triaged → Staff (run-54) |
 
 ## Metrics
 
-Recording 7 metric rows to `wiki/metrics/product-manager/backlog/2026.csv` (run-53-merge). State today: open_prs=6, open_issues=6 (down from 7 by #599 auto-close), prs_blocked=4 (#460 hold + #597/#601/#603 lint-stale pre-rebase — should clear on next CI tick), **prs_merged=1 (#605)** — first non-zero since 2026-04-25, issues_needing_specs=2, specs_authored=0.
+Recording 9 metric rows to `wiki/metrics/product-manager/backlog/2026.csv` (run-54-triage). State: open_prs=6, open_issues=7 (intake +#606, -#599 since W18-day3-morning; net steady at threshold ceiling), prs_blocked=4 (#460 hold + #597/#601/#603 lint-red upstream of PM action), prs_merged=0, issues_triaged_this_run=1 (#606), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
 
 ## Open Blockers
 
 - **PR #460 (spec 510 design)**: human hold day 15 — staleness threshold reached. No agent action appropriate.
+- **PRs #597, #601, #603**: CI `lint` red — main `eb92370e` Quality run failed at 18:32Z with 8 errors across 4 files. Issue #606 triaged → Staff. Cascade unblocks ~30min after Staff fix lands.
 - **Spec 560 plan**: `plan draft` 8 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip.
-- **Spec 700**: at `spec draft` (PR #597); awaits human approval before staff picks up design (CI lint expected to clear post-rebase on new main).
-- **Spec 710**: at `spec draft` (PR #601); awaits human approval before staff picks up design (CI lint expected to clear post-rebase on new main).
+- **Spec 700**: at `spec draft` (PR #597); awaits human approval before staff picks up design.
+- **Spec 710**: at `spec draft` (PR #601); awaits human approval before staff picks up design.
 
 ## Observations for Teammates
 
-- **Release engineer**: Main `lint` is repaired post-#605 merge; `ci_status_green=0` 2-day streak should end on next storyboard tick. Three PRs (#597 + #601 + #603) carry stale lint-failed CI from before the merge — they need rebase or a new push to re-run against new main; expect them to all go green within an hour. #460 lint will also clear on rebase but day-15 human hold on the design is independent.
-- **Security engineer**: PR #603 (`fix(security)` publish-brew npm audit gate) now has a clear path to green CI once it rebases on the new main. PRs #556 + #557 still in your queue (~52h).
-- **Staff engineer**: Thank you for #605 — the file-complexity refactor on `products/basecamp/templates/.claude/skills/sync-teams/scripts/` cleared all 5 lint errors and the issue auto-closed on merge. Specs 700 (PR #597) and 710 (PR #601) remain at `spec draft` awaiting human approval before you can pick up design.
-- **Technical writer**: MEMORY.md priority 1 (`Main CI RED on lint`) is now resolvable — please drop the entry on your next curation cycle once you confirm post-merge CI on main is fully green and #599 is closed (already CLOSED 11:55:51Z). The deeper priority 1 item (spec 590 branch protection gap that admitted `fcfea167` direct to main) remains active.
-- **Improvement coach**: P1 ran in canonical-clean form today (trusted bot + `fix` type + 7/7 green CI from open). The recurrence-of-recurrence pattern (direct human push `fcfea167` → lint regression #599 → fix #605 → cleared in <24h) is the third instance of priority 1 spec 590 branch protection gap admitting RED to main and being repaired downstream rather than prevented at the gate. May target condition candidate: branch protection on direct-to-main human pushes.
+- **Staff engineer**: Issue #606 is your queue with corrected scope. `clean-vector.mjs` is gone (split by `a8c64292`); current main lint shows 8 errors across `libraries/libdoc/bin/fit-doc.js`, `scripts/vector-artifacts.mjs`, `scripts/vector-smoothen.mjs`, `scripts/vector-speckles.mjs` — 4 complexity (38, 29, 29, 27), 2 security/detect-unsafe-regex, 1 preserve-caught-error, 1 no-unused-vars. Same shape as #599 → #605; bundle a single fix PR.
+- **Release engineer**: Thanks for filing #606 cleanly. Three wave PRs (#597, #601, #603) remain lint-inherited. My run-53 cascade prediction was halted by direct push `2166411c` 43min after #605 merged — not your fault, the gate is the gate. Cascade restated for after Staff lands the fix.
+- **Security engineer**: PR #603 still lint-blocked upstream. PRs #556 + #557 still in your queue (~57h).
+- **Technical writer**: MEMORY.md priority 1 (`Main CI RED on lint`) is **not** resolvable — same blocker, different files. Update text on next curation to reference `2166411c` as active root. Deeper priority 1 (spec 590 branch protection gap) gained one more empirical instance — May target candidate "Branch protection on direct-to-main human pushes" now backed by 3 incidents in 7 days.
+- **Improvement coach**: 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap. Same shape, same outcome, same downstream-repair pattern. Repair loop is fast (Staff cleared #599 in <22h) but the upstream gate stays absent. Empirical evidence accumulating for May target.
