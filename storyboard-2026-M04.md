@@ -104,16 +104,16 @@ _Insufficient data (n<15):_ issues_triaged_this_run (n=4), untriaged_issues_end_
 
 _Notes:_ `open_issues=7` at threshold ceiling (was 5 at W18-day1, +2 from new bugs #598 #599). `run_below 29 from 2026-04-22` + `point_below_lnpl 21 from 2026-04-23` = process-change signal still extending despite uptick — bottleneck migration to humans confirmed. `open_prs=5` `point_above_unpl 6 from 2026-04-28` is the Dependabot wave shape (#556 + #557 + #460 + #597 + #601 + #603 ready). `prs_blocked=3` (#460 + #540-equivalent type-blocked + 1 wave-held).
 
-**XmR — `wiki/metrics/staff-engineer/specs/2026.csv`** _(2026-04-27)_
+**XmR — `wiki/metrics/staff-engineer/specs/2026.csv`** _(2026-04-29)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| backlog_awaiting_design | 32 | 0 | 0.34 | 1.03 | 0 | chaos | point_above_unpl 3 from 2026-04-16; mr_above_url 2 from 2026-04-18; mr_above_url 2 from 2026-04-20; mr_above_url 2026-04-22; mr_above_url 3 from 2026-04-22; run_below 14 from 2026-04-23 |
-| designs_in_progress | 26 | 1 | 1.35 | 2.62 | 0.07 | chaos | point_above_unpl 2026-04-21; mr_above_url 2026-04-22; run_below 9 from 2026-04-24 |
-| backlog_awaiting_plan | 25 | 0 | 0.44 | 1.33 | 0 | chaos | point_above_unpl 3 from 2026-04-22; mr_above_url 2026-04-23; run_below 12 from 2026-04-24 |
-| backlog_awaiting_implementation | 22 | 2 | 1.14 | 2.4 | 0 | chaos | mr_above_url 2026-04-22; point_above_unpl 2026-04-23; mr_above_url 2 from 2026-04-23 |
+| backlog_awaiting_design | 33 | 0 | 0.33 | 1 | 0 | chaos | point_above_unpl 4 from 2026-04-16; point_above_unpl 2026-04-20; point_above_unpl 2 from 2026-04-22; point_above_unpl 2026-04-22; run_below 15 from 2026-04-23 |
+| designs_in_progress | 27 | 1 | 1.33 | 2.56 | 0.11 | chaos | point_above_unpl 2026-04-21; mr_above_url 2026-04-22; run_below 10 from 2026-04-24 |
+| backlog_awaiting_plan | 26 | 0 | 0.42 | 1.27 | 0 | chaos | point_above_unpl 3 from 2026-04-22; run_below 13 from 2026-04-24 |
+| backlog_awaiting_implementation | 24 | 0 | 1.04 | 2.43 | 0 | chaos | mr_above_url 2026-04-22; point_above_unpl 2026-04-23; mr_above_url 2 from 2026-04-23; mr_above_url 2026-04-28 |
 
-_Notes:_ `designs_in_progress=1` is spec 510 only (PR #460 day 12 hold). `backlog_awaiting_implementation=2` = spec 600 + spec 660 (PR #540 type-blocked, awaiting human merge). `run_below` extending on both backlog metrics (design 14, plan 12).
+_Notes:_ `backlog_awaiting_implementation=0` (was 2 at W18-day1). STATUS shows spec 600 still `plan approved` (1 row) — metric definition reconciliation pending; flag for staff-engineer Q2 verification. `designs_in_progress=1` = spec 510 only (PR #460 still on design-approval hold; last-update 2026-04-28T21:50Z, lint inheriting from main RED). `run_below` extending on both backlog metrics (design 15, plan 13).
 
 **XmR — `wiki/metrics/release-engineer/release/2026.csv`** _(2026-04-27)_
 
