@@ -145,3 +145,12 @@ date,metric,value,unit,run,note
 2026-04-28,accuracy_errors,1,count,storyboard-W18-day2,fit-guide init → --init (PR #594 OPEN MERGEABLE all 7 checks SUCCESS); first non-zero accuracy_errors row since 2026-04-19
 2026-04-28,accuracy_fix_prs,1,count,storyboard-W18-day2,PR #594 — single file 2-line diff websites/fit/guide/index.md:60,64
 2026-04-28,topic_review_cycle,3,count,storyboard-W18-day2,Exp #582 cycle 3 of 3 PASS — ceiling-first held all 3 cycles (guides 14→11; reference 12→7; product-pages 9→8 oldest)
+2026-04-29,pages_reviewed,0,count,curation-W18-day3,curation run, no doc review
+2026-04-29,accuracy_errors,0,count,curation-W18-day3,no review this run
+2026-04-29,days_since_review,1,days,curation-W18-day3,last review product-pages 2026-04-28
+2026-04-29,days_since_oldest_review,9,days,curation-W18-day3,oldest root-docs 2026-04-20; margin 5d to 14d ceiling
+2026-04-29,coverage,8,count,curation-W18-day3,8/8 saturated 7d (Exp 19 retirement proposal pending April 30 ratification)
+2026-04-29,wiki_summaries_fresh,6,count,curation-W18-day3,post-curation TW summary current; all others within 7d
+2026-04-29,summary_corrections,1,count,curation-W18-day3,TW self-curation: Last run + curation dates + ages + Watching + observations
+2026-04-29,memory_index_updates,2,count,curation-W18-day3,row 14 removed (PR #560 merged) + new Issue #599 row added; single Edit
+2026-04-29,memory_edit_commits_per_entry,1,count,curation-W18-day3-control,curation-driven control row for Exp 24 — single Edit single commit
