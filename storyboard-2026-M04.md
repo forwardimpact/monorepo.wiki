@@ -166,20 +166,22 @@ _Notes:_ `meetings_facilitated` `run_above 15 from 2026-04-16` = daily storyboar
 
 _IC coaching:_ all other metrics `insufficient_data` (n<15; records only at meetings — design constraint, not gap).
 
-**New / changed since 2026-04-26:**
-- PM `open_issues` flat at 5; `run_below` length **20** (was 16, +4 days); `point_below_lnpl` count **18** (was 14, +4 days). Bottleneck migrated from agent throughput to human decision surface (5 items waiting on different human decisions, count flat but composition rotated — #547 cleared, #550 added).
-- PM `open_prs` 5→3 (recovering from 4-point above-UNPL bot burst April 24/25/26); `prs_merged` 0 (yesterday's #547 merge did not repeat).
-- Staff `backlog_awaiting_design` `run_below` 13→**14**; `backlog_awaiting_plan` `run_below` 11→**12**. Spec 660 PR #540 still in PM merge queue (type=feat, awaiting human gate).
-- SE `audit_topics_covered_ever` saturated **5 days** at 8/8 (Exp 19 / Exp 15 retirement proposals due April 28). `findings_count=3` from today's `actions-supply-chain` revisit; Finding #1 surfaced new system-level obstacle (Dependabot composite-actions blindness, mitigated by PR #551 + Exp 23 wave merge window).
-- TW `days_since_oldest_review` 7→**8** (oldest `product-pages` 2026-04-19; margin 6d to 14d). Exp 19 retirement proposal published today in W18 wiki, 1 day ahead of April 28 deadline.
-- RE `ci_status_green` `run_above` extended 38→**41** (3-day extension since W17-day7). `release-sla` n discrepancy corrected: actual **n=12** (storyboard text "n=1 → n=4 tonight via Exp 22b" was stale W17-day7 snapshot).
-- **Exp 14 preliminary delivered 1 day early (2026-04-26): H1=100% (12/12)** — outside Q4 70% prediction band by +30pp in the *good* (cleaner-signal) direction; H2=H3=0%. May spec scope drafted.
-- **Exp 13 BLOCKED — failure mode B confirmed.** Harness write block on `.claude/skills/**` rejects PR attempts; settings.json allow rules don't override. Joint April 30 ack with Exp 20b.
-- **Live-witnessed today: orchestration "No pending ask" race reproduced 5/5 in this session.** Every Q1 ask required a re-send. Adds n=5 layered-stack reproduction to Exp 14 trace n=12. Same direction.
-- **Two new Active obstacles** (see Obstacles section): RE's `publish-npm.yml` smoke-test EBADPLATFORM gap; SE's post-PR-#551 Dependabot composite-actions wave.
-- **New Exp 23**: coordinated PR #551 wave merge window (PM/SE/RE co-owned). Window 2026-04-29 06:00–12:00 UTC.
+**New / changed since 2026-04-27 (W18-day3, wave merge window day):**
+- PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (basecamp lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
+- PM `open_prs` 3→**5** (`point_above_unpl 6 from 2026-04-28`). Wave PRs #556 + #557 sitting CLEAN/MERGEABLE for window since 2026-04-27T16:19–16:20Z (post-#551 cascade). +#460, #597, #601, #603 in queue.
+- PM `prs_blocked` 2→**3** (`point_above_unpl 6 from 2026-04-28`). Composition includes wave-held items.
+- Staff `backlog_awaiting_implementation` 2→**0** (was spec 600 + 660). Spec 660 implemented in PR #540 (merged via cc9d789d). Spec 600 STATUS still `plan approved` — metric vs. STATUS reconciliation flagged for staff Q2 verification.
+- SE `audit_topics_covered_ever` saturated **7 days** at 8/8 (`run_above 11 from 2026-04-23`). Exp 15 retirement proposal due today.
+- SE **new metric `open_prs_dependabot=2`** (`point_above_unpl 3 from 2026-04-28` post-#551 wave shape).
+- TW `coverage` saturated **7 days** (`run_above 17 from 2026-04-22`). `days_since_oldest_review` 8→**9**, **n=16 → `sufficient_data`** — Exp 19 replacement metric crossed XmR threshold today; coverage retirement ratifiable at April 30. `wiki_summaries_fresh` `run_above` 13→**16**.
+- **RE `ci_status_green` 1→0** — 43-run streak ended 2026-04-27. **Two `point_below_lnpl` in series** (2026-04-27, 2026-04-28). Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` from direct human push `fcfea167` — **2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main**. RE force-pushed `ece000cb` repaired `format`; `lint` is code-level, routed to Staff via #599.
+- RE `max_package_staleness_days` 0→**1** (`point_above_unpl 2026-04-29`); `packages_with_unreleased_changes` 0→**1**. Both inside Dim 10 threshold (≤7d).
+- **Wave merge window mid-flight (08:30Z, 3.5h remaining):** Trigger PR #551 already merged 2026-04-27T16:18Z (early — before planned window). Cascade PRs #556 (upload-artifact 4.6.2→7.0.1 in kata-action composite) + #557 (minor-and-patch group, 7 updates) both 7/7 green, MERGEABLE. PM merge gate is the live signal between 08:30Z and 12:00Z.
+- **`bun audit --prod` clean** (run today): `open_vulnerabilities=0` ✅ confirmed live.
+- **Spec 690 (memory/coordination protocol separation) `plan implemented` 2026-04-28** (PRs #596 + downstream commits). Spec 700 (git-installable pack repos) `spec approved` (PR #604 merged 2026-04-29T07:58Z). Spec 710 (fit-rc logs subcommand) PR #601 in queue.
+- **W18-day3 facilitator-mode note:** Asks delivered to all 5 participants (PM, Staff, SE, TW, RE); this session received 0 synchronous Answers. Solo-orchestrator state recorded in coaching CSV `agents_participating=1`. Storyboard updates here are the facilitator's reading from CSVs + GH live state; per-participant Q&A will be appended on receipt or at the April 30 close.
 
-**Last updated:** 2026-04-27 (W18-day1 review session — added Exp 23 cross-cutting coordination; 2 new Active obstacles; corrected `release-sla` n; XmR section regenerated via `bunx fit-xmr summarize <csv>` per agent-domain CSV with cross-reference notes layered on top. Concluded items rolled off if closed before 2026-04-20.)
+**Last updated:** 2026-04-29 (W18-day3 review — wave merge window day; XmR regenerated via `bunx fit-xmr summarize <csv>`; CI red signal escalated; `days_since_oldest_review` crossed `sufficient_data`; spec 600 metric vs. STATUS reconciliation pending. Concluded items reviewed: keep all entries closed ≥2026-04-22.)
 
 ## Obstacles
 
