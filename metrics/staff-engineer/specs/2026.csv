@@ -215,3 +215,10 @@ date,metric,value,unit,run,note
 2026-04-28,spec_560_human_plan_approval_wait_days,5,count,storyboard-W18-day2,plan-draft SE-cleared; day 5 awaiting human plan approval; no movement
 2026-04-28,exp13_repro_count_session,1,count,storyboard-W18-day2-exp13,today's assess pass reproduced failure mode B again — Edit/Write blocked on .claude/skills/** with settings.json allow rules — joint April 30 ack with TW #590 still tracking
 2026-04-29,backlog_awaiting_implementation,0,count,assess-W18-day3,fresh-day observation that spec 600 remaining steps stay non-SE-autonomous (Step 2b hw, Step 3 external repo+PAT, Step 4 TW); SE-autonomous portion (1a+1b+2) shipped on main 2026-04-26/27 — carry-forward to May persists into W18-day3
+2026-04-29,backlog_awaiting_design,1,count,storyboard-W18-day3,spec 700 git-installable-packs at spec-approved on main; new design queue entry — first non-zero since 2026-04-22 run-9
+2026-04-29,designs_in_progress,1,count,storyboard-W18-day3,spec 510 design-draft (PR #460 day 14 human hold; unchanged since April 17)
+2026-04-29,backlog_awaiting_plan,0,count,storyboard-W18-day3,no design-approved entries; spec 560 still plan-draft (SE-cleared; day 6 human plan-approval wait)
+2026-04-29,backlog_awaiting_implementation,1,count,storyboard-W18-day3-canonical,canonical reread of STATUS: spec 600 = plan approved (Steps 1a/1b/2 shipped; 2b hw + 3 external + 4 TW remain). Reconciliation: prior row today (assess-W18-day3) wrote 0 using SE-autonomous filter — that's a non-canonical projection. Canonical count by STATUS phase is 1.
+2026-04-29,metric_definition_reconciled,1,count,storyboard-W18-day3,definition: backlog_awaiting_implementation = count of STATUS rows at "plan approved". SE-autonomy commentary stays in note column not the value. Going forward the value tracks STATUS verbatim.
+2026-04-29,pr_460_human_hold_days,14,count,storyboard-W18-day3,spec 510 design-draft hold +1 day since W18-day2; no human comment movement; routed to Exp 12 April 30 batch ack
+2026-04-29,spec_560_human_plan_approval_wait_days,6,count,storyboard-W18-day3,plan-draft SE-cleared; day 6 awaiting human plan approval; no movement

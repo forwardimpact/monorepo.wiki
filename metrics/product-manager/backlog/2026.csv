@@ -447,3 +447,8 @@ date,metric,value,unit,run,note
 2026-04-29,trivial_fixes_without_pr,0,count,run-52-spec,no trivial fixes this run
 2026-04-29,issues_triaged_this_run,0,count,run-52-spec,no new issues since run-51
 2026-04-29,untriaged_issues_end_of_run,0,count,run-52-spec,issue queue clean
+2026-04-29,open_prs,5,count,storyboard-W18-day3,storyboard-meeting snapshot 08:30Z — #460 hold day 15 + #556 #557 dep wave + #597 spec(landmark) lint-red + #601 spec 710 lint-red
+2026-04-29,open_issues,7,count,storyboard-W18-day3,#331 #357 #429 #438 #479 #598 #599 — at threshold ceiling for dim 3
+2026-04-29,prs_blocked,3,count,storyboard-W18-day3,#460 (human hold) + #597 + #601 (both lint-red on #599 root cause)
+2026-04-29,issues_needing_specs,2,count,storyboard-W18-day3,#331 #479 — definition note: counts issues with needs-spec label whose spec PR has not been opened OR is still pre-approval (excludes #357 because spec PR #597 is past kata-review panel)
+2026-04-29,specs_in_flight,2,count,storyboard-W18-day3,spec 700 (#357 → PR #597) and spec 710 (#479 → PR #601) — both lint-blocked on #599

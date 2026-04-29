@@ -154,3 +154,10 @@ date,metric,value,unit,run,note
 2026-04-29,summary_corrections,1,count,curation-W18-day3,TW self-curation: Last run + curation dates + ages + Watching + observations
 2026-04-29,memory_index_updates,2,count,curation-W18-day3,row 14 removed (PR #560 merged) + new Issue #599 row added; single Edit
 2026-04-29,memory_edit_commits_per_entry,1,count,curation-W18-day3-control,curation-driven control row for Exp 24 — single Edit single commit
+2026-04-29,pages_reviewed,0,count,storyboard-W18-day3,storyboard session — no doc review (last review product-pages 2026-04-28 W18-day2 Exp #582 cycle 3 PASS)
+2026-04-29,accuracy_errors,0,count,storyboard-W18-day3,no review this run; PR #594 (W18-day2 fix) merged 2026-04-28
+2026-04-29,days_since_review,1,days,storyboard-W18-day3,last review: product-pages 2026-04-28
+2026-04-29,days_since_oldest_review,9,days,storyboard-W18-day3,oldest = root-docs 2026-04-20 (NOT product-pages — that was refreshed yesterday); margin 5d to 14d ceiling; n=17 sufficient_data crossed today (n=16 at curation-W18-day3 row)
+2026-04-29,coverage,8,count,storyboard-W18-day3,8/8 saturated 7 days (run_above 17 from 2026-04-22); Exp 19 retirement ratification target tomorrow
+2026-04-29,wiki_summaries_fresh,6,count,storyboard-W18-day3,6/6 within 7d post-curation (run_above ~15)
+2026-04-29,topic_review_cycle,3,count,storyboard-W18-day3,Exp #582 verdict locked 3/3 PASS; carries to ratification April 30

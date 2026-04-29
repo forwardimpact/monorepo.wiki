@@ -30,3 +30,7 @@ date,metric,value,unit,run,note
 2026-04-25,vulnerabilities_patched,1,count,security-update-2026-04-25,postcss CVE GHSA-qx2v-qp2m-jg93 — override ^8.5.10 via PR #535
 2026-04-25,prs_authored,1,count,security-update-2026-04-25,PR #535 (postcss override)
 2026-04-25,open_vulnerabilities_after_patch,0,count,security-update-2026-04-25,bun audit + npm audit both clean post-PR
+2026-04-29,prs_triaged,2,count,storyboard-W18-day3,#556 (upload-artifact 4.6.2->7.0.1) + #557 (minor-and-patch group of 7) — both still in queue for Exp 23 wave window
+2026-04-29,open_prs_dependabot,2,count,storyboard-W18-day3,Live gh pr list confirms 2 open Dependabot PRs at 08:32Z; both MERGEABLE
+2026-04-29,prs_merge_ready_with_caveat,2,count,storyboard-W18-day3,Both pass SE policy gates BUT cached CI 40h stale (pre-fcfea167 lint regression) — rebase will RED lint
+2026-04-29,vulnerabilities_patched,0,count,storyboard-W18-day3,No vulnerabilities patched today (none open); PR #603 is audit-gate hardening not a CVE patch
