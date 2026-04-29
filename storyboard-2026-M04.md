@@ -25,14 +25,14 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM 6 metrics sufficient_data (n=53). Staff 3 (n=23-30). RE 5 (n=37-40). SE 3 (n=17-18). TW 4 (n=15-18). |
-| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ **5** — process change deepening (run_below 16, point_below_lnpl 14, LNPL=7.23). Open: #331 #357 #429 #438 #479. |
-| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + #413 #419 #423 #425 #445 #446 #447 #448 #449 #450 #461 #462 #473 #480 #481 #482 #483 #484 #486 #493 #494 #495 #497 #498 #535 (Exp 11 DELIVERED 2026-04-25) |
+| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ **7** at threshold — process change holding (run_below 29 from 2026-04-22; point_below_lnpl 21 from 2026-04-23; LNPL=6.78). +2 since W18-day1 = bugs #598 (publish-brew EXTRA_EXECS), #599 (basecamp lint failures). |
+| 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + extension series + #551 (composite-actions Dependabot scope, 2026-04-27T16:18Z). #556 + #557 (post-wave) CLEAN/MERGEABLE in window. |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries current; TW last curation 2026-04-24, re-curate planned April 28) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z (immutable on main) |
 | 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ **8/8 STRETCH MET 2026-04-26** (app-security-products audited today, 2 days ahead of plan; 1 LOW → PR #539, 1 HIGH = spec 560, 5 observations) |
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23; guides 2026-04-25; reference 2026-04-26 — Exp 18 cycle 2) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ **0** (postcss CVE patched by PR #535 merge 2026-04-25; bun audit + npm audit both clean today) |
-| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 0 days (no unreleased changes; ci_status_green run_above 38) |
+| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 1 day (well inside threshold; `point_above_unpl 2026-04-29` `max_package_staleness_days=1`; `packages_with_unreleased_changes=1`). `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-run streak broken by main lint failure (#599). |
 | 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-26 via live STATUS (immutable on main) |
 
 _Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
@@ -45,6 +45,8 @@ _Dim 7 stretch met 2026-04-26: app-security-products audit completes 8/8 cumulat
 
 _Dim 9 transient red cleared 2026-04-25: PR #535 merged (postcss CVE GHSA-qx2v-qp2m-jg93). 4-day patch SLA series: fast-xml-parser → dependabot batch → postcss → today's PR #539 finding-on-detection. SE Exp 16 reframe proposes `time_to_patch ≤ 1 business day`._
 
+_Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599). Threshold (no pkg >7d stale) still met; signal flagged here for May target setting (auto-instrumented `time_to_green_minutes` candidate)._
+
 **Due:** 2026-04-30
 
 ## Current Condition
@@ -54,34 +56,37 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 5 ✅⬇  | █▄▄▂▂▂▂▁▁▁▁▁▁▁▁ |
-| product-manager   | backlog       | issues_needing_specs             | 3     | ██████████▁▁▁▂▂▂ |
-| product-manager   | backlog       | open_prs                         | 3 ⬇ recovering | ▅█▅▅▅▁▁▁▁▁▁▁▁█▅ |
+| product-manager   | backlog       | open_issues                      | 7 ✅ at threshold | ▄▄▂▂▂▂▁▁▁▁▁▁▁▁▂ |
+| product-manager   | backlog       | issues_needing_specs             | 2 ⬇   | ██████████▁▁▁▁▁ |
+| product-manager   | backlog       | open_prs                         | 5 ⬆   | █▅▅▅▁▁▁▁▁▁▁▁█▅█ |
+| product-manager   | backlog       | prs_blocked                      | 3 ⬆ point_above_unpl 6 | ▁▁▁▁▁▁▁▁▁▁▁██▁█ |
 | product-manager   | backlog       | prs_merged                       | 0     | ▁▁█▁▁▁▁▁▁▁▁▁▁█▁ |
-| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▅▁▁▁██▁▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁▁██▁█▁▁▁▁ |
-| staff-engineer    | specs         | designs_in_progress              | 1     | ▁▁▅▅▅█▁▅▁▅▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▁▁▃▃▆▆█▃▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 2     | ▁▆▃▃▃█▃▃▃▆▆▃▃▆▆ |
-| security-engineer | audit         | open_vulnerabilities             | 0 ✅⬇ | █▁▁▁▁▁▁▁▁▁▁▁█▁▁ |
-| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 5d | ▁▁▂▃▅▅▆▆▆▇▇████ |
-| security-engineer | audit         | days_since_topic_audit           | 0 ⬇   | ███▁▁▁▁▁▁▁▁▁▂▁▁ |
-| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 5d | ▁▃▅▆▆███████ |
-| technical-writer  | documentation | days_since_review                | 1     | ▅▆█▁▁▁▁▁▁▃▁▁▁▁▂ |
-| technical-writer  | documentation | days_since_oldest_review         | 8 ⬆ +1d | ▁▁▁███▁▁▂ |
-| technical-writer  | documentation | accuracy_errors                  | 0     | ▁▁█▁▁▁▁▁▁▃▁▁▃▃▁ |
-| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ████▁████████ run_above 13 |
-| release-engineer  | release       | packages_with_unreleased_changes | 0     | ▁▁▁▁▁▁▁▁▁█▁▁▁▁▁ |
-| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▁▅▅█▁▁▂▂▂▁▁▁▁▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▂▁▅▂▁▁▁█▁▂▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green                  | 1     | █████████████████ run_above **41** |
-| release-engineer  | release-sla   | release-sla                      | n=12 (Exp 22b backfill + April 26 7-pkg cascade ~112min) | ▁▁▂▃ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▁▁▁██▁▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁██▁█▁▁▁▁▁ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▅▅█▁▅▁▅▁▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▃▃▆▆█▃▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 0 ⬇ ✅ | ▆▃▃▃█▃▃▃▆▆▃▃▆▆▁ |
+| security-engineer | audit         | open_vulnerabilities             | 0 ✅  | █▁▁▁▁▁▁▁▁▁▁█▁▁▁ |
+| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 7d | ▁▂▃▅▅▆▆▆▇▇█████ |
+| security-engineer | audit         | days_since_topic_audit           | 0 ⬇   | ██▁▁▁▁▁▁▁▁▁▂▁▁▁ |
+| security-engineer | audit         | open_prs_dependabot              | 2 wave queued | ▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂ |
+| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 7d | ▃▅▆▆█████████ |
+| technical-writer  | documentation | days_since_review                | 1     | ▆█▁▁▁▁▁▁▃▁▁▁▁▂▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 9 ⬆ +1d, **n=16 sufficient_data** | ▁███▁▁▂▂▃ |
+| technical-writer  | documentation | accuracy_errors                  | 0     | ▁█▁▁▁▁▁▁▃▁▁▃▃▁▁ |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ███▁████████ run_above 16 |
+| release-engineer  | release       | packages_with_unreleased_changes | 1 ⬆   | ▁▁▁▁▁▁▁█▁▁▁▁▁▁▂ |
+| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▅▅█▁▁▂▂▂▁▁▁▁▁▁ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▅▂▁▁▁█▁▂▁▁▁▁▁▁ |
+| release-engineer  | release       | ci_status_green                  | 0 ⬇ point_below_lnpl 2 | ████████████████▁▁ |
+| release-engineer  | release       | max_package_staleness_days       | 1 ⬆ point_above_unpl | ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂ |
+| release-engineer  | release-sla   | release-sla                      | n=12 (each tag insufficient_data per metric) | ▁▁▂▃ |
 
-**XmR process limits (2026-04-27, storyboard-W18-day1):**
+**XmR process limits (2026-04-29, storyboard-W18-day3):**
 
-Generated by `bunx fit-xmr summarize <csv> --markdown` per agent-domain CSV;
-interpretive notes added only where cross-references add information beyond
-the table.
+Generated by `bunx fit-xmr summarize <csv>` per agent-domain CSV (default text
+output is markdown); interpretive notes added only where cross-references add
+information beyond the table.
 
 **XmR — `wiki/metrics/product-manager/backlog/2026.csv`** _(2026-04-27)_
 
