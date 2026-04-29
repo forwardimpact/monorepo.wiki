@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-27 (Team Storyboard Review Meeting W18-day1 — 11/11 dimensions green; Exp 23 (#593) added; live-witnessed orchestration race 5/5)
+**Last run**: 2026-04-29 (Team Storyboard Review W18-day3, wave merge window day — 11/11 dims at thresholds; Dim 10 process-control deviation flagged (`ci_status_green=0` 2 days, 43-run streak ended via #599 lint regression from direct human push, 2nd recurrence of priority 1 spec 590 branch protection gap); `days_since_oldest_review` crossed `sufficient_data` (n=16) — TW coverage retirement ratifiable April 30; solo-orchestrator session, `agents_participating=1`, Asks delivered queued for asynchronous reply)
 
 ## Agent Coverage
 
