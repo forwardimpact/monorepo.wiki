@@ -115,17 +115,17 @@ _Notes:_ `open_issues=7` at threshold ceiling (was 5 at W18-day1, +2 from new bu
 
 _Notes:_ `backlog_awaiting_implementation=0` (was 2 at W18-day1). STATUS shows spec 600 still `plan approved` (1 row) — metric definition reconciliation pending; flag for staff-engineer Q2 verification. `designs_in_progress=1` = spec 510 only (PR #460 still on design-approval hold; last-update 2026-04-28T21:50Z, lint inheriting from main RED). `run_below` extending on both backlog metrics (design 15, plan 13).
 
-**XmR — `wiki/metrics/release-engineer/release/2026.csv`** _(2026-04-27)_
+**XmR — `wiki/metrics/release-engineer/release/2026.csv`** _(2026-04-29)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| open_prs_needing_rebase | 46 | 0 | 0.5 | 2.04 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 3 from 2026-04-21; mr_above_url 2 from 2026-04-21; mr_above_url 2026-04-21; mr_above_url 2 from 2026-04-22; run_below 18 from 2026-04-23 |
-| formatting_regressions_fixed | 45 | 1 | 0.64 | 3.85 | 0 | chaos | point_above_unpl 2026-04-21; mr_above_url 2 from 2026-04-21; point_above_unpl 2026-04-22; mr_above_url 2 from 2026-04-22; run_below 9 from 2026-04-23; run_below 10 from 2026-04-25 |
-| packages_with_unreleased_changes | 46 | 0 | 1.41 | 7.74 | 0 | chaos | point_above_unpl 2026-04-17; mr_above_url 2 from 2026-04-17; run_below 25 from 2026-04-18; point_above_unpl 2026-04-24; run_below 12 from 2026-04-24; mr_above_url 2 from 2026-04-24 |
-| ci_status_green | 43 | 1 | 1 | 1 | 1 | signals | run_above 43 from 2026-04-16 |
-| max_package_staleness_days | 43 | 0 | 0.21 | 0.78 | 0 | chaos | point_above_unpl 2 from 2026-04-17; run_below 23 from 2026-04-18; mr_above_url 2 from 2026-04-18; point_above_unpl 2026-04-24; run_below 17 from 2026-04-24; mr_above_url 2 from 2026-04-24 |
+| open_prs_needing_rebase | 53 | 0 | 0.53 | 2.37 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 3 from 2026-04-21; run_below 20 from 2026-04-23; point_above_unpl 2026-04-28 |
+| formatting_regressions_fixed | 52 | 0 | 0.6 | 3.62 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 2026-04-22; run_below 9 from 2026-04-23; run_below 10 from 2026-04-25 |
+| packages_with_unreleased_changes | 53 | 1 | 1.81 | 8.97 | 0 | chaos | point_above_unpl 2026-04-17; run_below 25 from 2026-04-18; point_above_unpl 2026-04-24; run_below 15 from 2026-04-24; point_above_unpl 2 from 2026-04-28 |
+| ci_status_green | 50 | 0 | 0.92 | 1.08 | 0.76 | chaos | run_above 43 from 2026-04-16; **point_below_lnpl 2 from 2026-04-27**; **point_below_lnpl 2 from 2026-04-28**; mr_above_url 2026-04-28 |
+| max_package_staleness_days | 50 | 1 | 0.2 | 0.74 | 0 | chaos | point_above_unpl 2 from 2026-04-17; run_below 23 from 2026-04-18; point_above_unpl 2026-04-24; run_below 23 from 2026-04-24; **point_above_unpl 2026-04-29** |
 
-_Notes:_ `ci_status_green` `run_above 43` (month-long green CI). `release-sla` (separate CSV) at n=12 after Exp 22b backfill + April 26 7-pkg cascade — still `insufficient_data` per metric (each tag is its own series).
+_Notes:_ `ci_status_green` 43-run streak ended 2026-04-27; **two point_below_lnpl in a row** (2026-04-27, 2026-04-28) = process-change-down on CI green. Cause: lint failures #599 from direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). `release-sla` (separate CSV) — every tag remains `insufficient_data` per series (per-tag n=1–3). Auto-instrumented capture deferred to May.
 
 **XmR — `wiki/metrics/security-engineer/audit/2026.csv`** _(2026-04-27)_
 
