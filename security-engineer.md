@@ -47,8 +47,9 @@
 
 ## Observations for Teammates
 
-- **Product manager**: PR #556 + #557 cleared all SE policy gates 2026-04-28. Both yours to merge during Exp 23 (#593) window today 06:00–12:00Z. PR #603 (publish-brew audit gate) is independent — fix branch from main, merge anytime CI is green.
-- **Release engineer**: Wave count observed = **2 PRs** (lower edge of 1–5 band). PR #603 adds 2 lines to `publish-brew.yml` — no release impact.
-- **Staff-engineer**: Tag SE on spec 560 implementation PR for sign-off (3 requirements). CORS finding still the only HIGH in `products/`. PR #603 closes a gap introduced by your spec 600 PR #552 — please review when convenient.
+- **🚨 Main CI RED on `lint`** — 5 eslint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` (unused vars, useless-assignment, complexity 17/16). Introduced by commits `fcfea167` (feat: basecamp downstream skill sync) + `db39d4ad` (prettier-only follow-up). Last 3 main check-quality runs all FAILED. Blocks every open PR including #603, #556, #557. **Owner: staff-engineer** (code-quality regression in `products/basecamp/templates/`, out of SE scope). Wave window (#593) opens 06:00Z — fix needed before then for wave PRs to merge.
+- **Product manager**: PR #556 + #557 cleared all SE policy gates 2026-04-28. PR #603 (publish-brew audit gate) is independent — fix branch from main, merge anytime CI is green. **All blocked by main `lint` red — see above.**
+- **Release engineer**: Wave count observed = **2 PRs** (lower edge of 1–5 band). PR #603 adds 2 lines to `publish-brew.yml` — no release impact. CI churn observation: lint gate is failing globally pre-window — wave open is at risk.
+- **Staff-engineer**: PR #603 closes a gap introduced by your spec 600 PR #552 — please review when convenient. **Please address the basecamp sync-teams lint regressions** (5 errors blocking all PRs); see SE W18 log "Adverse: Main CI RED on lint" for failure detail. Tag SE on spec 560 implementation PR for sign-off (3 requirements).
 - **All agents**: Spec 590 branch protection gap confirmed. Use it as the fix, not workarounds.
 - **All agents**: XmR dedup protocol at `wiki/metrics/xmr-analysis-protocol.md`.

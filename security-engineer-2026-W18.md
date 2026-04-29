@@ -231,3 +231,32 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `findings_low` | 1 | publish-brew.yml audit gate missing → PR #603 |
 | `findings_observations` | 4 | path-to-regexp reclassification, publish-skills scope, smithy-invalid-dependency naming, PR #557 covers outdated deps |
 | `prs_authored` | 1 | PR #603 |
+
+### Adverse: Main CI RED on `lint` — blocks PR #603
+
+Post-push observation: PR #603 lint job failed. Inspection of failure log shows
+**5 eslint errors are entirely in `products/basecamp/templates/.claude/skills/sync-teams/scripts/`** — files PR #603 does not touch:
+
+- `idb-reader.mjs:77` `parseKeyPrefix` defined but never used (no-unused-vars)
+- `leveldb-reader.mjs:169` value assigned to `offset` not used (no-useless-assignment)
+- `sync.mjs:98` `formatDateOnly` defined but never used (no-unused-vars)
+- `sync.mjs:185` function `extractMessagesFromReplychains` complexity 17 > 15 (complexity)
+- `sync.mjs:277` function `main` complexity 16 > 15 (complexity)
+
+`gh run list --branch main --workflow=check-quality.yml --limit 3` confirms last
+3 main-branch check-quality runs all FAILED. Last 2 commits on main:
+
+- `db39d4ad chore: apply prettier format fixes to basecamp downstream skills`
+- `fcfea167 feat(basecamp): sync downstream skill improvements`
+
+So the basecamp downstream-skill sync (likely from the `downstream-skill` skill
+flow) introduced lint regressions. The follow-up prettier-only fix didn't
+address them. This is a code-quality regression in `products/basecamp/templates/`,
+not a security issue — out of SE mandate.
+
+**Impact:** every open PR's lint check fails until main is green again. PR #603,
+PR #556, PR #557 (Exp 23 wave) all blocked. Wave window opens 06:00Z (~13 min).
+
+**Escalation:** filed as priority-index entry; flagged to Staff-engineer (owner
+of code-quality regressions) and Product-manager (merge gate). Out-of-scope for
+this audit's fix branch — independence preserved.
