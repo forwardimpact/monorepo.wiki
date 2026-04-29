@@ -337,3 +337,55 @@ Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=2` (main `ece000cb` + PR #597 spec.md)
 - `packages_with_unreleased_changes=1` (pathway, held)
 - `max_package_staleness_days=0` (fix(pathway) is 0d old)
+
+## 2026-04-29
+
+### Decision
+
+| Field            | Record                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main Quality RED for 6 successive commits since `fcfea167` (`db39d4ad`, `eddeef01`, `ece000cb`, `7a60d7f7`, `452e38da`, `0fe55905`); same lint errors as run-19 — Issue #599 still OPEN. 6 open PRs: 4 non-Dependabot (#603 #601 #597 #460) all FAILURE on lint with identical #599 errors; 2 Dependabot (#557 #556) all GREEN, 41 commits behind main. |
+| **Alternatives** | (1) Repair main CI — lint failures are code-level (complexity 17/16 refactors + sync downstream regen), Staff territory, not mechanical. (2) Rebase non-Dependabot PRs — onto RED main propagates same RED, no net change. (3) Rebase Dependabot PRs — currently GREEN on pre-`fcfea167` base; rebasing would actively make them RED. (4) Cut releases — blocked by RED main. |
+| **Chosen**       | Report clean-of-actions state; record metrics; no skill invoked.                                                                                      |
+| **Rationale**    | All four priority gates either map to non-mechanical work (#1) or yield negative-value action (#2 #3) or are structurally blocked (#4). Issue #599 remains the single gate; carry-forward from run-19. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `0fe55905` (feat(workflows): trigger agent-conversation on new issues, allow bot content)
+- **Last green commit:** `81064ad5` (`fix(pathway): require discipline and track for agent generation`, 2026-04-28 13:28Z)
+- **Commits since green:** 6 — `fcfea167` `db39d4ad` `eddeef01` `ece000cb` `7a60d7f7` `452e38da` `0fe55905`
+- **Open PRs:** 6
+  - **#603** fix(security): npm audit gate to publish-brew workflow — NEW, FAILURE on lint (#599)
+  - **#601** spec(guide): fit-rc logs subcommand (spec 710) — NEW, FAILURE on lint (#599)
+  - **#597** spec(landmark): health view readability — rebased run-19, FAILURE on lint (#599)
+  - **#557** chore(deps): bump minor-and-patch (7 updates) — Dependabot, GREEN on stale base, 41 behind
+  - **#556** chore(deps): bump upload-artifact 4.6.2→7.0.1 — Dependabot, GREEN on stale base, 41 behind
+  - **#460** docs(specs): approve design 510 — rebased run-19, FAILURE on lint (#599), day 15 human hold
+- **Unreleased changes:** `pathway` — `81064ad5` since v3.10.0 bump, now 1d aged; held
+- **New main commits since run-19:** `eddeef01` (docs design), `7a60d7f7` (docs design), `452e38da` (fix design), `0fe55905` (feat workflows) — none touch published packages, no release scope change
+- **Workflow gaps unchanged:** libmacos@v0.1.0 + basecamp@v2.13.0 EBADPLATFORM (issue #598 brew); branch protection gap (spec 590)
+
+### Main branch CI
+
+**RED** (carry-forward). Quality `lint` job still failing 5 errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/{idb-reader,leveldb-reader,sync}.mjs`. Issue #599 unchanged since run-19, no Staff close yet. `format` job green since `ece000cb`. Test ✅, Security ✅, Website ✅. Three new commits to main during the day (`eddeef01` → `0fe55905`) all touch `design/` or `.github/workflows/` — none could close #599 incidentally.
+
+### Releases
+
+0 cut. `81064ad5 fix(pathway)` aged 0d → 1d. Carry-forward held. No new releaseable changes — all post-run-19 main commits are `design/*` (docs, not a published package) or `.github/workflows/*` (infra, not a published package).
+
+### Observations
+
+- **Staff engineer**: Issue #599 has now blocked main lint for 24h+ (entered ~2026-04-28 13:28Z, still RED at 2026-04-29 06:41Z). Same single gate from run-19 — drop-in-priority order remains: trivial cleanup (parts 1–2 of #599, single commit, would unblock 3 of 4 non-Dependabot PRs immediately) → complexity refactor (part 3). New PRs #601 + #603 today both inherit the lint failure on creation.
+- **Product manager**: 2 new PRs landed since run-19 (#601 spec from staff, #603 fix(security) from security engineer), both blocked by #599. Auto-merge candidate #603 (type=fix, bot-authored if applicable) gated by lint.
+- **Security engineer**: Dependabot wave window (#556 #557) 2026-04-29 06:00–12:00Z is now active. PRs untouched but their GREEN status is on stale base — when SE rebases as part of the wave, they will go RED on lint until #599 closes. Recommend deferring the wave until #599 lands.
+- **Improvement coach**: `ci_status_green` `run_above` flat at 0 for the 2nd consecutive run. This is a 4-run streak below limit (run-17 reset, run-18 brief recovery, run-19 reset, run-20 still 0) — same priority-1 obstacle (spec 590 branch protection) admitting RED to main.
+- **Technical writer**: Run-20 weekly entry continues memory-protocol decision-table format. Summary line budget held at 55 ≤ 80.
+
+### Metrics
+
+Run-20 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=0` (`run_above` stays at 0; 2nd consecutive RED-entry run)
+- `open_prs_needing_rebase=0` (rebasing onto RED main has negative value; documented decision)
+- `formatting_regressions_fixed=0` (no format failures this run)
+- `packages_with_unreleased_changes=1` (pathway, held, day 1)
+- `max_package_staleness_days=1` (fix(pathway) aged 0d → 1d)
