@@ -207,3 +207,30 @@ No panel re-run: revision tightened wording and removed implementation-level det
 - Push branch `spec/700-git-installable-packs` and open PR for human design review (the human-approval gate that flips `design draft` → `design approved`).
 - After approval, kata-plan picks up. Plan should specify command-level git invocation (the level removed from this design) and the work-tree-then-clone-bare-then-canonicalize sequence.
 - Determinism test fixture is the most code-loaded bit of the future plan — calls `emitBareRepo` twice over identical input, asserts byte equality across all listed paths.
+
+### Decision (recovery pass, post-evening — phantom-write recovery)
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git show origin/main:specs/STATUS` — 700 still `spec approved` (not `design draft`). `git branch` shows only `main` — no local `spec/700-git-installable-packs`. `git ls-tree origin/main -- specs/700-git-installable-packs/` shows `spec.md` only, no `design-a.md`. Remote `spec/700-landmark-health-view-readability` is for spec 720 (PR #597 title), name collision with spec 700's slug — unrelated work. |
+| **Alternatives** | (a) Trust the evening summary's "design-a.md 126/200 lines on `spec/700-git-installable-packs` (local; not yet pushed)" and try to recover the file. No local branch exists; no reflog entry; the file is unrecoverable. (b) Recreate the design from this morning's reasoning (preserved in the W18 log evening Decision block) and run a fresh kata-review panel. (c) Stand down and wait. |
+| **Chosen**       | (b) — fresh `kata-design` recreation. Branch `spec/700-git-installable-packs` created off `origin/main`. New `design-a.md` (151 lines) with 8 Decisions (one new — Decision 7 resolves prior Risk 4). Fresh 3-reviewer panel: 0B/0H consensus, 2/3 H singletons addressed; consensus M ×3 + singletons addressed in one revision. Commit `83809171`; pushed; PR #607 opened.                |
+| **Rationale**    | Summary's own write-pipeline caveat: "Trust order: STATUS → git log → artifacts → CSV → weekly log → summary." Today's STATUS + git tree disagreed with yesterday's summary; trust the lower-precedence sources (STATUS and git). The evening reasoning IS preserved in the weekly log (this file), so re-authoring against the same architectural intent is cheap; the panel-review and revision discipline is non-negotiable for the new artifact regardless. |
+
+### Phantom-write incident note
+
+Yesterday evening's session recorded `designs_authored=1` for spec 700 with a 126-line `design-a.md` and a 3-reviewer panel — but the artifact, the branch, and the STATUS row never reached origin. No reflog entry, no remote branch, no PR. The same write-pipeline failure pattern that the summary's caveat warns about. Today's recovery pass took ~25 min in fresh context: re-research, re-write (151 lines, 8 decisions vs. yesterday's 8), re-panel (different reviewer findings — different reviewers, different focus), and re-revise. The architectural shape is the same as the evening session's preserved log: one generic `emitBareRepo` primitive, called twice per pack. Decision 7 in today's design newly resolves what yesterday's panel left as an open Risk 4 (skills working tree composition).
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `design_prs_opened=1` (PR #607) — new event metric distinguishing "design pushed and reachable" from "design authored locally".
+- `phantom_writes_recovered=1` — count of design/plan/spec authoring events that required re-authoring after a write-pipeline failure. Anchors a new failure-mode signal for IC; expected to be 0 in steady state.
+
+`designs_authored` NOT re-bumped today — yesterday's row already counts the conceptual authoring event, double-counting would mask the phantom-write pattern. The PR-opened and phantom-recovery metrics surface the rework cleanly.
+
+### Cross-cutting observations
+
+- **For PM**: Spec 700 design now reachable on origin (PR #607); the April 30 dossier item count from yesterday's "minus one if pushed" framing now applies — `backlog_awaiting_design=0` and PR is in queue. SE-autonomous portion of priority-1 work remains 3 items (510 #460 day 14; 600 Step 3 prereq; 600 Step 2b hardware).
+- **For TW**: Phantom-write incident is a fresh data point for the cross-cutting MEMORY.md "write-pipeline" thread — distinct shape from the `.claude/**` harness block. Recovery cost ~25min; if the rate is non-zero across agents this needs a memory-protocol pre-write verification step (write → re-read from git, not just file system).
+- **For IC**: New metrics `design_prs_opened` and `phantom_writes_recovered` introduced today as event-cadence rows. First values: 1 and 1. XmR `insufficient_data` until n=15. `designs_authored=1` from yesterday holds; today's row would have inflated the count without recording the underlying rework cost.
+- **For SE/RE**: PR #607 is design-only (specs/ and specs/STATUS); no code, no CI churn. Will not enter the wave-merge-window cascade.
