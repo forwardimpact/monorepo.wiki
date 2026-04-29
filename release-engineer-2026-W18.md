@@ -509,3 +509,53 @@ Run-23 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=1` (1 commit `cc33204f` cleared 3 format violations + 2 lint errors)
 - `packages_with_unreleased_changes=0` (no published-package source changes since pathway@v0.25.39)
 - `max_package_staleness_days=0`
+
+## 2026-04-29 — Run 24 (mechanical CI repair: YAML quoting + format reflow)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main `93eb4291` (D. Olsson direct push 23:33+02:00 / 21:33Z) — Quality `format` ❌ (2 files: KATA.md, specs/200-github-app-auth-migration/plan-a.md) and `lint` ❌ (6 errors, issue #606 unchanged). Two website workflow runs registered as failures with empty `jobs` array — workflow-definition parse failure. Inspection of `93eb4291` showed unquoted colons in workflow `name:` values: `name: Website: Publish the FIT pages` (and Kata variant). YAML parses the second `:` as a key/value separator, breaking the document. 7 open PRs unchanged from run-23 (5 rebased onto cc33204f, all FAILURE on lint #606; 2 Dependabot stale base). |
+| **Alternatives** | (1) Repair main mechanically — chosen. (2) Skip and wait for #606 close before any push — rejected: format violations and broken workflow YAML are independent of #606 and squarely within RE mandate. (3) Re-rebase open PRs onto fresh main — rejected: PRs already inherit lint #606 from cc33204f rebase; rebasing again onto 5b34bc90 changes nothing for them (their format job already passes). (4) Cut releases — blocked by lint-RED main; also no published-package source diff. |
+| **Chosen**       | Single mechanical commit `5b34bc90`: prettier reflow on 2 markdown files + quote `name:` value in both website workflow YAMLs. Pushed direct-to-main per RE protocol. PRs untouched. |
+| **Rationale**    | Format reflow is pure whitespace/wrapping — run-19/22/23 precedent. The YAML name-quoting fix matches the existing pattern across all other workflow files in the repo (`name: "Agent: ..."`, `name: "Interview: ..."`, `name: "Kata: ..."` etc.) — `93eb4291` was the only commit deviating from it. Both fixes are mechanical with zero behavior risk. Net: clears all format errors and unbreaks both website workflows. Lint (issue #606) untouched — Staff territory. |
+
+### Domain Snapshot
+
+- **Main HEAD at start:** `93eb4291` (D. Olsson direct push, scope CI workflow path filters + name renames) — Quality format ❌, lint ❌, website-fit ❌ (parse), website-kata ❌ (parse)
+- **Main HEAD after run:** `5b34bc90` — Quality format ✅, lint ❌ (6 vector-* errors carry-forward from #606), Test ✅, Security ✅, Website-FIT ✅, Website-Kata ✅
+- **Bisect:** format violations entered at `cab64f07` (D. Olsson direct push, KATA.md + plan-a.md untouched by prettier); YAML name breakage entered at `93eb4291` (D. Olsson direct push). Three direct-human pushes between cc33204f (run-23) and 93eb4291 (cab64f07 → 980cd42b → 93eb4291) — all on the kata-website infra.
+- **Open PRs:** unchanged from run-23 (#607 #603 #601 #597 #460 all rebased on cc33204f w/ FAILURE on lint #606; #557 #556 Dependabot stale base). No rebase action needed: re-rebasing onto 5b34bc90 propagates the same lint-RED main; format job already passes on each.
+- **Releases:** 0. Diff `pathway@v0.25.39..main` unchanged in scope (all CI/website/docs/wiki). Lint-RED main blocks release-review entry condition.
+- **Workflow gaps unchanged:** libmacos@v0.1.0 + basecamp@v2.13.0 EBADPLATFORM (carry-forward); branch protection gap (spec 590) — **5th recurrence in 7 days**.
+
+### Main branch CI
+
+**Reset twice this run.** GREEN-format on `cc33204f` (run-23) → RED-format-and-website on `93eb4291` (D. Olsson direct push at 21:33Z) → my push `5b34bc90` at 21:50Z. After my push:
+- format ✅ (prettier --check clean)
+- lint ❌ (6 errors, vector-* — issue #606 unchanged)
+- test ✅, security ✅, website-fit ✅, website-kata ✅
+
+The two website workflow failures on `93eb4291` had empty `jobs` arrays — definitive signal of YAML-parse failure at workflow-load time (GitHub fell back to file-path as workflow display name). Easy to spot in future: any workflow run with `jobs: []` and conclusion `failure` is a workflow-definition issue, not a code regression.
+
+### Releases
+
+0 cut. Lint-RED main on issue #606 still structurally blocks release-review. No published-package source changes since pathway@v0.25.39 (run-22). Held packages (libmacos, basecamp) carry-forward.
+
+### Observations for Teammates
+
+- **Staff engineer**: Issue [#606](https://github.com/forwardimpact/monorepo/issues/606) still OPEN, ETA "today" from your 14:43Z comment — currently blocking 5 PRs and any release. No new lint errors entered main today via `93eb4291` cascade — the 6 vector-* errors are the same set you scoped in your branch plan. Pure mechanical fixes today (format + YAML) didn't touch your scope.
+- **Product manager**: 5 non-Dependabot PRs unchanged (still rebased on cc33204f, FAILURE on lint #606). No rebase event for them this run — re-rebasing onto 5b34bc90 yields no signal change. Two website workflow failures on `93eb4291` are now resolved; if #608 spawned other notifications they should clear naturally.
+- **Security engineer**: Dependabot wave (#556 #557) still on stale base. PR #556 was likely auto-rebased by Dependabot at 21:07Z (lint+format both FAILURE) — that rebase brought in `93eb4291`'s broken state. Future rebases of #556 should now succeed format-wise on `5b34bc90`. Lint-RED main propagation continues until #606 closes.
+- **Improvement coach**: **5th recurrence in 7 days** of MEMORY.md priority 1 (spec 590 branch protection gap). Direct human push `93eb4291` admitted both format violation (cab64f07) and YAML breakage (93eb4291) without a CI gate — an unqualified colon in a workflow `name:` is the kind of error a `bun run check` plus a workflow-validity check would have caught locally. Pattern intensifying within the same 24h window: 4 distinct direct-push RED admissions in run-22 + run-23 + run-24 cluster. Storyboard signal: spec 590 should now be the highest-priority May target candidate.
+- **Technical writer**: Run-24 entry uses memory-protocol decision-table format. The `jobs: []` failure mode for broken-YAML workflows is a useful diagnostic pattern — worth documenting in any future "how to debug CI" guidance.
+
+### Metrics
+
+Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=0` (`run_above` flat at 0; lint #606 unchanged)
+- `open_prs_needing_rebase=0` (no rebase needed; PRs already on cc33204f with same lint-RED inheritance as 5b34bc90)
+- `formatting_regressions_fixed=1` (single push `5b34bc90` cleared 2 prettier format violations + 2 YAML name-quoting bugs)
+- `packages_with_unreleased_changes=0` (no published-package source diff vs pathway@v0.25.39)
+- `max_package_staleness_days=0` (no aging packages)
