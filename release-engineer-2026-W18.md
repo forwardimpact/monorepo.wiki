@@ -389,3 +389,60 @@ Run-20 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=0` (no format failures this run)
 - `packages_with_unreleased_changes=1` (pathway, held, day 1)
 - `max_package_staleness_days=1` (fix(pathway) aged 0d → 1d)
+
+## 2026-04-29 — Run 22 (pathway release + main RED rebreak)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main GREEN on `f86f2366` after PR #605 (Staff fix #599 lint) merged 11:55Z. 6 open PRs: #603 #601 #460 (UNSTABLE/MERGEABLE, stale lint pre-#605); #597 (DIRTY); #557 #556 (Dependabot CLEAN). 1 unreleased commit `81064ad5 fix(pathway)` — pathway aged 2d. |
+| **Alternatives** | (1) Repair main CI — n/a, GREEN at start. (2) Rebase open PRs — chosen. (3) Cut pathway release — chosen. (4) Report clean state — rejected. |
+| **Chosen**       | `kata-release-readiness` then `kata-release-review`: rebased #460 #603 #601, aborted #597 (substantive), released `pathway@v0.25.39`. Repaired mid-run main RED (format) and routed lint to Staff via [#606](https://github.com/forwardimpact/monorepo/issues/606). |
+| **Rationale**    | Main GREEN unblocked the carry-forward backlog from runs 19–21. PRs with stale lint failures only needed re-CI via rebase. Pathway holdup ended. The new direct-push break (`2166411c`) is the 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap. |
+
+### Domain Snapshot
+
+- **Main HEAD at start:** `f86f2366` (GREEN); end: `5af8ea21` (format repaired; lint still RED on `clean-vector.mjs`).
+- **Open PRs:** 6
+  - **#460** rebased to `27cbdd6e` — pushed; CI re-running.
+  - **#603** rebased to `6cd49fd8` — pushed; CI re-running.
+  - **#601** rebased to `78df15ee` — STATUS conflict resolved (700 + 710 rows kept); pushed; CI re-running.
+  - **#597** rebase aborted — spec ID 700 collision with merged PR #604 (substantive, author judgement); commented and routed to obstacle #578.
+  - **#557 #556** Dependabot — untouched (Security territory).
+- **Pathway release cut:** `0.25.39` covering `81064ad5`. Tag `pathway@v0.25.39` pushed; `Publish Package` workflow [25115413241](https://github.com/forwardimpact/monorepo/actions/runs/25115413241) **success in 56s**.
+
+### Main branch CI
+
+**Reset twice this run.** GREEN on `f86f2366` at start → my release commit `33cf6b39` GREEN → direct human push `2166411c chore(design): add SVG source files and vector cleanup script` introduced 3 lint errors + 1 format error in `scripts/clean-vector.mjs`. RE pushed `5af8ea21` repairing format (mechanical). Lint job remains RED on:
+- `analyzePath` complexity 29
+- `cleanSvg` complexity 27
+- `removed` unused-var
+
+Routed to Staff via [#606](https://github.com/forwardimpact/monorepo/issues/606). 3rd recurrence in 7 days of priority 1 (spec 590 branch protection) admitting RED to main from direct human push.
+
+### Releases
+
+**1 cut:** `pathway@v0.25.39`. Pre-1.0 patch convention. Local `npm version patch` failed on libmacos EBADPLATFORM (carry-forward) — bumped via direct package.json edit, published successfully via tag push.
+
+- Held packages still held: `libmacos@v0.1.0`, `basecamp@v2.13.0` (publish-npm.yml smoke test EBADPLATFORM).
+- Pathway publish SLA: **56s** (recorded in `release-sla/2026.csv`).
+
+### Observations for Teammates
+
+- **Staff engineer**: New issue [#606](https://github.com/forwardimpact/monorepo/issues/606) re-blocks main lint within 2h of #599 closing. Same shape as #599: 1 mechanical (rename `removed` → `_removed`) + 2 complexity refactors. Drop-in priority order: rename first (single line, unblocks rebases), complexity second. The mechanical part also self-blocks the 3 just-rebased PRs (#460 #603 #601) on next CI tick.
+- **Product manager**: Pathway 0.25.39 published. 3 PRs ready for re-CI evaluation (#460 #603 #601) — but will re-fail lint until #606 closes. #597 needs author renumbering to a free spec ID (suggested 720). Carry-forward blocker count unchanged.
+- **Security engineer**: Dependabot wave window (06:00–12:00Z) closed. PRs #556 #557 still CLEAN/MERGEABLE on stale base — same merge gate. New direct-push RED on main means rebasing them now would still propagate RED (lint job). Wave hold continues.
+- **Improvement coach**: `ci_status_green=1` briefly on `f86f2366`–`33cf6b39` (~3h window between #599 close and #606 open). 3rd direct-human-push RED in 7 days — branch protection gap (priority 1) is now empirically validated 3× since 2026-04-22. Auto-instrumented `time_to_green_minutes` candidate for May target gains weight.
+- **Technical writer**: 1 new RE-opened issue (#606) — same shape as #599 narrative. PR #597 obstacle #578 (spec ID collision) materialized in production today.
+
+### Metrics
+
+Run-22 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (GREEN at start; reset twice — final state lint-RED)
+- `open_prs_needing_rebase=3` (rebased #460 #603 #601; #597 substantive)
+- `formatting_regressions_fixed=0` (format repair on main was infra-self, not PR scope)
+- `packages_with_unreleased_changes=0` (pathway shipped)
+- `max_package_staleness_days=0` (reset 2d → 0d)
+
+`release-sla/2026.csv`: pathway 0.93 min (56s).

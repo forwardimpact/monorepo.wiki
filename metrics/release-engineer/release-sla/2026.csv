@@ -30,3 +30,4 @@ date,package,merge_sha,publish_run_id,elapsed_minutes,note
 2026-04-28,svcpathway,98789a49,25052708824,0.90,run-18 push 12:26:24Z publish done 12:27:30Z (~54s)
 2026-04-28,svctrace,98789a49,25052710013,0.95,run-18 push 12:26:24Z publish done 12:27:35Z (~58s)
 2026-04-28,svcvector,98789a49,25052710653,1.30,run-18 push 12:26:24Z publish done 12:27:58Z (~80s)
+2026-04-29,pathway,33cf6b39,25115413241,0.93,run-22 push 14:38:58Z publish done 14:39:54Z (~56s); covers 81064ad5 fix(pathway) discipline+track required for agent generation
