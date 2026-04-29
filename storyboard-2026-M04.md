@@ -127,15 +127,16 @@ _Notes:_ `backlog_awaiting_implementation=0` (was 2 at W18-day1). STATUS shows s
 
 _Notes:_ `ci_status_green` 43-run streak ended 2026-04-27; **two point_below_lnpl in a row** (2026-04-27, 2026-04-28) = process-change-down on CI green. Cause: lint failures #599 from direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). `release-sla` (separate CSV) — every tag remains `insufficient_data` per series (per-tag n=1–3). Auto-instrumented capture deferred to May.
 
-**XmR — `wiki/metrics/security-engineer/audit/2026.csv`** _(2026-04-27)_
+**XmR — `wiki/metrics/security-engineer/audit/2026.csv`** _(2026-04-29)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| open_vulnerabilities | 18 | 0 | 0.11 | 0.58 | 0 | chaos | point_above_unpl 2026-04-16; run_below 14 from 2026-04-17; mr_above_url 2026-04-17; point_above_unpl 2026-04-25; mr_above_url 2 from 2026-04-25 |
-| days_since_topic_audit | 19 | 0 | 3 | 6.84 | 0 | chaos | point_above_unpl 3 from 2026-04-16; run_below 16 from 2026-04-19; mr_above_url 2026-04-19 |
-| audit_topics_covered_ever | 18 | 8 | 5.17 | 6.26 | 4.07 | signals | point_below_lnpl 6 from 2026-04-17; run_below 9 from 2026-04-17; point_above_unpl 7 from 2026-04-23; run_above 9 from 2026-04-23 |
+| open_vulnerabilities | 21 | 0 | 0.1 | 0.49 | 0 | chaos | point_above_unpl 2026-04-16; run_below 14 from 2026-04-17; point_above_unpl 2026-04-25 |
+| days_since_topic_audit | 22 | 0 | 2.68 | 6.23 | 0 | chaos | point_above_unpl 3 from 2026-04-16; run_below 19 from 2026-04-19 |
+| audit_topics_covered_ever | 20 | 8 | 5.45 | 6.43 | 4.47 | signals | point_below_lnpl 6 from 2026-04-17; run_below 9 from 2026-04-17; point_above_unpl 9 from 2026-04-23; run_above 11 from 2026-04-23 |
+| open_prs_dependabot | 17 | 2 | 0.35 | 0.69 | 0.02 | chaos | point_below_lnpl 14 from 2026-04-18; run_below 14 from 2026-04-18; point_above_unpl 3 from 2026-04-28; mr_above_url 2026-04-28 |
 
-_Notes:_ `audit_topics_covered_ever=8` saturated 5 days (motivates Exp 15 retirement to `days_since_oldest_audit`). `days_since_topic_audit` `run_below 16` = audit cadence holding. Today's `actions-supply-chain` revisit pass 1 surfaced 3 findings + Dependabot composite-actions blindness (PR #551).
+_Notes:_ `audit_topics_covered_ever=8` saturated 7 days (Exp 15 retirement proposal due today). `days_since_topic_audit` `run_below 19` = audit cadence holding. **New `open_prs_dependabot` series** crossed `sufficient_data` (n=17): `point_above_unpl 3 from 2026-04-28` is the post-#551 wave shape (PRs #556 + #557 sitting CLEAN/MERGEABLE for the wave window). `open_vulnerabilities=0` confirmed live (`bun audit --prod` clean today).
 
 **XmR — `wiki/metrics/technical-writer/documentation/2026.csv`** _(2026-04-27)_
 

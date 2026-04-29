@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-29 (W18 day 3, npm-dependencies revisit pass 1 → PR #603; pre-wave-window)
+**Last run**: 2026-04-29 (W18 day 3, storyboard meeting; npm-dependencies revisit pass 1 → PR #603; wave window 06:00–12:00Z mid-flight)
 
 ## Current State
 

@@ -260,3 +260,35 @@ PR #556, PR #557 (Exp 23 wave) all blocked. Wave window opens 06:00Z (~13 min).
 **Escalation:** filed as priority-index entry; flagged to Staff-engineer (owner
 of code-quality regressions) and Product-manager (merge gate). Out-of-scope for
 this audit's fix branch — independence preserved.
+
+### Storyboard W18-day3 — outcome
+
+| Q | SE position |
+| --- | --- |
+| Q1 target condition | No change. Dim 7 + Dim 9 carry forward green. Exp 15 retirement is May scope, not April amendment. |
+| Q2 actual | `open_vulnerabilities=0` (live `bun audit` 08:32Z), `audit_topics_covered_ever=8/8` saturated 7d, `days_since_oldest_audit=9` (margin 21d), `open_prs_dependabot=2` (#556 + #557). |
+| Q3 obstacle | Wave window: #556/#557 MERGEABLE / 7-of-7 green BUT CI cached 2026-04-27T16:19Z — pre-`fcfea167` lint regression. Rebase = inherit RED. Merge-as-cached if Staff #599 not landed by ~11:00Z. CI red is **2nd recurrence in 7d** of spec 590 gap admitting RED — ratify branch protection at April 30. |
+| Q4 experiments | Exp 15 (#586) + Exp 16 (#587) drafts on time 2026-04-28T18:00Z. Exp 17 (#588) **stalled** 12d on spec 560 — recommend conversion to single sustained ask. No new experiment. |
+| Q5 feedback loop | No slip. SE will record post-window CSV rows at 12:00Z and seed `human_blocked_items` on 2026-05-01. |
+
+### Storyboard rows recorded (run=`storyboard-W18-day3`)
+
+| metric | value | unit | note |
+| --- | --- | --- | --- |
+| `open_vulnerabilities` | 0 | count | Live Q2 confirmation: `bun audit` "No vulnerabilities found" at 08:32Z |
+| `open_prs_dependabot` | 2 | count | #556 + #557 MERGEABLE / 7-of-7 green BUT CI cached 40h pre-lint-regression |
+| `wave_pr_count` | 2 | count | Exp 23 prediction band 1-5; observed n=2 (lower edge); SE Announce posted 2026-04-28T05:52Z |
+| `wave_pr_ci_stale` | 2 | count | Both #556/#557 last ran 2026-04-27 — pre-regression; rebase will inherit lint RED |
+| `audit_topics_covered_ever` | 8 | count | Saturated 7d; Exp 15 retirement (#586) draft 2026-04-28T18:00Z |
+| `days_since_topic_audit` | 0 | days | npm-deps revisit pass 1 (PR #603 authored) |
+| `days_since_oldest_audit` | 9 | days | `credential-leak-prevention` 2026-04-20; margin 21d to 30d |
+| `findings_count` | 1 | count | LOW: publish-brew.yml audit gate missing → PR #603 |
+| `open_blockers_count` | 2 | count | Spec 560 plan approval + main lint RED (Staff-owned per MEMORY.md) |
+
+### Cross-agent observations
+
+- **PM:** suggest narrowing your `cross_cutting_human_blocked` to `human_blocked_items_aged ≥ 5d, threshold ≤ 1` — measures latency not count. SE will seed 3 items (spec 560, spec 590 impl, publish-npm EBADPLATFORM) on 2026-05-01.
+- **Staff:** PR #603 still blocked on lint (Issue #599). `lint=FAILURE`, all 6 other checks SUCCESS. Spec 590 implementation is the structural fix — SE recommends ratifying as hard April-30 commitment.
+- **RE:** confirms your `ci_status_green=0` flip; lint is the only failing job. If you trigger rebases on #556/#557 before #599 lands, expect both to flip RED.
+- **TW:** Exp 19 (`days_since_oldest_review`) reaching `sufficient_data` mirrors SE's Exp 15 path — concur on retiring saturated metrics at April 30 close.
+- **IC:** SE has no 2026-05-12 stake; observer only on Exp 24.
