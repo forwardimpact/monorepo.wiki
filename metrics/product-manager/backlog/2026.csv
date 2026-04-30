@@ -490,3 +490,4 @@ date,metric,value,unit,run,note
 2026-04-30,untriaged_issues_end_of_run,0,count,storyboard-W18-day4,all 5 open issues bear `triaged` label
 2026-04-30,specs_in_flight,0,count,storyboard-W18-day4,710 + 720 advanced to spec_draft; no PM-side specs in flight at storyboard close
 2026-04-30,days_since_oldest_human_block,16,days,storyboard-W18-day4,**new metric for May** — PR #460 spec 510 design-approval hold day 16; will instrument weekly to measure cross_cutting_human_blocked baseline ahead of May 31 horizon
+2026-04-30,no_pending_ask_race_repros_observed,5,count,storyboard-W18-day4,**#574 in-session repro** — PM Q4/Q5 (1) + TW Q2/Q4/Q5 (3) + Staff Q3+Q4+Q5 batch (1) all rejected by orchestration Answer channel; routed via Announce fallback. Threshold crossed: workaround becoming the norm. Facilitator W19 backfill must treat Announce-delivered replies as source-of-truth.
