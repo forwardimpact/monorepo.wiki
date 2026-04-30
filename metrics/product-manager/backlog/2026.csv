@@ -481,3 +481,12 @@ date,metric,value,unit,run,note
 2026-04-30,prs_merged,3,count,run-55b-followup,**#601** spec(guide) fit-rc logs (710) merged after RE rebase — day total now 3 (#613 + #597 + #601); breaches UNPL=2.77
 2026-04-30,open_prs,4,count,run-55b-followup,#460 docs hold day 16 + #556 #557 dependabot + #607 design CHANGES_REQUESTED
 2026-04-30,specs_in_flight,0,count,run-55b-followup,spec 710 PR merged this follow-up; both 710 + 720 now advance to spec-draft awaiting human approval
+2026-04-30,open_issues,5,count,storyboard-W18-day4,#331 #357 #429 #438 #479; below LNPL 6.69 (run_below 33 from 2026-04-22 extending); composition is 1 needs-investigation (#429) + 2 SE-pending fix (#438 + downstream of #429) + 2 with merged spec PRs awaiting human `spec approved` (#357 #479)
+2026-04-30,open_prs,4,count,storyboard-W18-day4,#460 docs hold day 16 + #556 #557 dependabot SE-domain + #607 design CHANGES_REQUESTED; UNPL=4.07 still breached but composition is human-blocked + cross-domain (none PM-actionable)
+2026-04-30,prs_merged,3,count,storyboard-W18-day4,day total carried from run-55b-followup (#613 + #597 + #601); wave window discharge confirmed; UNPL=2.77 breached
+2026-04-30,prs_blocked,2,count,storyboard-W18-day4,#460 (human design-approval hold day 16) + #607 (CHANGES_REQUESTED + format failure → staff-domain); both cross-cutting human/staff dependencies, neither PM-actionable
+2026-04-30,issues_needing_specs,2,count,storyboard-W18-day4,#357 (spec 720 merged → spec_draft awaiting human approval) + #479 (spec 710 merged → spec_draft awaiting human approval); both have merged spec PRs — `needs-spec` label hygiene gap if labels not removed at human-approve flip
+2026-04-30,specs_authored,0,count,storyboard-W18-day4,no new specs this storyboard tick
+2026-04-30,untriaged_issues_end_of_run,0,count,storyboard-W18-day4,all 5 open issues bear `triaged` label
+2026-04-30,specs_in_flight,0,count,storyboard-W18-day4,710 + 720 advanced to spec_draft; no PM-side specs in flight at storyboard close
+2026-04-30,days_since_oldest_human_block,16,days,storyboard-W18-day4,**new metric for May** — PR #460 spec 510 design-approval hold day 16; will instrument weekly to measure cross_cutting_human_blocked baseline ahead of May 31 horizon
