@@ -784,15 +784,18 @@ PM CSV row tags: `exp27-digest-{N}` for digest cycles, `exp27-verdict` for 2026-
 - **Staff/SE proposed `kata-session` meta-rule**: PM endorses — "any retiring saturation primary must be paired with a yield-side secondary." Falsifiability gate: rule lands June 1 only if all 3 yield-secondaries (TW 26, SE 29, Staff 28b) show the pattern at 2026-05-31; provisional if 1–2 do; rule withdrawn if 0 do.
 - **#581 (Dependabot composite-actions blindness)**: SE proposes April closeout; PM endorses.
 
-### #574 "No pending ask" race — final W18-day4 repro count
+### #574 "No pending ask" race — CORRECTED W18-day4 repro count
 
-**Total: 9 repros across 4 agents** (revised after Staff/SE updates):
+**Total: 6 repros across 4 agents** (corrected after Staff flagged misread):
+
 - PM Q4/Q5 (1 batch)
-- TW Q2/Q4/Q5 (3 separate)
-- Staff Q3/Q4/Q5 batch (4 distinct — per Staff Exp 14 H1 logs)
+- TW Q2/Q4/Q5 (3 — 2 hard rejections at Q2/Q4 + 1 preemptive Announce at Q5 once pattern was clear)
+- Staff Q3+Q4+Q5 batch (1 — single hard repro per Staff `exp14_h1_repro_in_session_count=1`)
 - SE Q3/Q4/Q5 batch (1)
 
-CSV updated to `no_pending_ask_race_repros_observed=9`. Staff observation: pattern session-stable across 3 storyboards. The Announce-as-fallback workaround is now dominant for batch replies. IC decision needed: canonize Announce-fallback in `kata-session/SKILL.md` or fix routing.
+**Correction**: PM earlier reported 9 by counting Staff's "fourth in-session H1 repro" phrase as 4-this-session. Staff clarified that meant 4th cumulative across W18 (W18-day2 n=1 + W18-day3 n=3 + W18-day4 n=1). Session-only count for W18-day4 = 1 from Staff side, total 6 across all agents.
+
+CSV updated to `no_pending_ask_race_repros_observed=6` (with explicit cumulative-vs-session note for IC writeback). Pattern is still session-stable across 3 storyboards (W18-day2/3/4) AND cross-agent confirmed in single session — threshold for Announce-fallback canonization still met. 4-agent unanimous endorsement; IC owns ratification.
 
 ### April closeouts — final PM tally for facilitator W18→W19 writeback
 
