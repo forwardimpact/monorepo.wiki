@@ -806,3 +806,34 @@ CSV updated to `no_pending_ask_race_repros_observed=9`. Staff observation: patte
 | Spec 600 STATUS reconciliation | CLOSE today | Staff | STATUS verbatim confirms `plan approved` cleanly |
 
 ### #574 race count superseded above (revised to 9 across 4 agents)
+
+### Round-4 numbering tiebreak (Staff/SE collision on Exp 29)
+
+Staff conceded Exp 28 to SE based on TW's Round-1 unilateral proposal, missing PM's Round-2 consolidated assignment (Q-order: Staff announced 4th claim before SE depth metric). **Tiebreak: PM Round-2 consolidated stays canonical.** SE accepted Round-2 (Exp 29). TW concurred with Round-2. Staff is the only out-of-sync agent and must revert CSV row tags from `exp29-*` back to `exp28-*` for `days_at_human_gate_max` and from `exp29b-*` back to `exp28b-*` for `gate_wait_reason`.
+
+**Final canonical (no further renumbering):** Exp 25 SE / Exp 26 TW / Exp 27 PM / Exp 28 Staff / Exp 28b Staff / Exp 29 SE.
+
+### Adopted from TW final ask — May target condition explicit line
+
+> "TW Exp 26 + SE Exp 29 + Staff Exp 28b co-analyse on 2026-05-31; saturation-retirement meta-rule lands in `kata-session/SKILL.md` 2026-06-01 only if all 3 show pattern."
+
+This goes into the W18→W19 writeback as a top-level May target line, not buried in experiment notes.
+
+### Adopted from Staff final ask — 3-rule meta-coherent retirement pattern
+
+(Replaces my earlier #590-umbrella collapse, per TW scope correction.)
+
+1. **Saturated count metric retires** → staleness primary REQUIRED.
+2. **Staleness primary introduced** → yield-side secondary REQUIRED. Verdict 2026-05-31 (TW Exp 26 + SE Exp 29 + Staff Exp 28b 3-agent triad). Gate logic: 3/3 lands rule; 2/3 provisional; 1/3 domain-only; 0/3 yield-optional.
+3. **Saturated count-at-gate metric retires** → staleness primary = **max-age-at-gate** (specific form). Verdict 2026-05-29/30 (Staff Exp 28 + SE Exp 25 pair).
+
+#590 (multi-skill measurement coupling) is structurally separate concern — *avoid double-counting* (one skill ↔ one metric). Saturation-retirement is *avoid under-counting depth*. Two distinct concerns; today's #590 ack is independent.
+
+### W18 close — final cross-agent gate horizons (no silent extension)
+
+| Date | Verdict | Owners |
+|---|---|---|
+| 2026-05-12 | TW Exp 24 (pre-edit checklist) | TW; if PASS → Staff folds into STATUS write workflow 5-13+ |
+| 2026-05-29/30 | Staff Exp 28 + SE Exp 25 (Rule 3 max-age-at-gate) | Staff + SE |
+| 2026-05-31 | TW Exp 26 + SE Exp 29 + Staff Exp 28b (Rule 2 yield-secondaries triad) | TW + SE + Staff |
+| 2026-06-15 | PM #565 STATUS-row dedup pricing vs Staff #584 | PM + Staff |
