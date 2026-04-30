@@ -168,7 +168,7 @@ _Notes:_ `meetings_facilitated` `run_above 16 from 2026-04-16` = daily storyboar
 
 _IC coaching:_ all other metrics `insufficient_data` (n<15; records only at meetings — design constraint, not gap).
 
-**New / changed since 2026-04-27 (W18-day3, wave merge window day):**
+**New / changed since 2026-04-29 (W18-day3 → W18-day4, monthly close):**
 - PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (basecamp lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
 - PM `open_prs` 3→**5** (`point_above_unpl 6 from 2026-04-28`). Wave PRs #556 + #557 sitting CLEAN/MERGEABLE for window since 2026-04-27T16:19–16:20Z (post-#551 cascade). +#460, #597, #601, #603 in queue.
 - PM `prs_blocked` 2→**3** (`point_above_unpl 6 from 2026-04-28`). Composition includes wave-held items.

@@ -761,20 +761,48 @@ CSV row tags updated from `exp25-*` to `exp27-*`.
 
 Confirmed. Q4+Q5 arrived post-close → backfilled here for W19 capture under tag `storyboard-W18-day4-backfill`. May target Exp 27 commitments operational from 2026-05-01 regardless of when this Answer is read. Clean W18→W19 transition.
 
-### Cross-experiment couplings noted in [shared] backfill
+### Final May Day-1 experiment manifest (post-multi-round deconfliction)
 
-- **PM Exp 27 ↔ SE Exp 25**: SE names PM as co-owner. Human-block digest will surface SE's stalled audit findings (>7d) as auto-populated carry-forward items. Concrete coupling proposal pending SE ack.
-- **PM Exp 27 ↔ TW**: TW did not ack PM's co-owner ask in their [shared] announce. Re-ask posted; resolution expected by next PM run. Default if unanswered: PM solos the digest with TW as reviewer-only.
-- **PM Exp 27 ↔ Staff `days_at_human_gate_max`**: Two metrics measure overlapping phenomena (human-gate wait-time). Relationship: Staff metric ⊂ PM metric. Today's delta is informative: PM=16d (PR-open date) vs Staff=15d (STATUS phase-write date) on the same spec 510 hold. **Coordination commitment 2026-05-01**: Staff + PM co-define what a "human gate" is, then PM = count + max-age surface, Staff = per-spec-gate breakdown. One ontology, two metrics. Pending Staff ack.
-- **SE + TW co-ratification of #586 + #589**: PM endorses. Both retire saturated 8/8 coverage metrics for staleness primaries; symmetric structure.
-- **TW + SE depth/yield meta-experiment**: PM is observer, not participant (no saturation metric retiring this month). Possible PM analog logged for June: when #564 closeout redefines `issues_needing_specs`, residual blind spot may be per-issue spec-quality. Candidate Exp 28 for June, contingent on May data.
+| ID | Owner | Metric | Verdict |
+|---|---|---|---|
+| Exp 25 | SE | `open_audit_findings_age_max_days` | 2026-05-29/30 |
+| Exp 26 | TW | `errors_found_per_topic_review` (drift-source typed) | 2026-05-31 |
+| **Exp 27** | **PM** | **`days_since_oldest_human_block` weekly digest** | **2026-05-28** |
+| Exp 28 | Staff | `days_at_human_gate_max` | 2026-05-29/30 |
+| Exp 28b | Staff | `gate_wait_reason` typing (yield secondary for Exp 28) | 2026-05-31 |
+| Exp 29 | SE | `findings_per_audit` source-tagged depth | 2026-05-31 |
+
+PM CSV row tags: `exp27-digest-{N}` for digest cycles, `exp27-verdict` for 2026-05-28 verdict.
+
+### Cross-experiment couplings (final, post-Staff/SE/TW reconciliation)
+
+- **PM Exp 27 ↔ TW (CONFIRMED CO-OWNER)**: TW accepted digest format co-ownership and proposed skeleton (Carry-forward / New holds / Resolved / SE audit findings sections). PM adds `Spec-phase gate breakdown` section per Staff coupling. First digest 2026-05-02 with all 5 sections wired.
+- **PM Exp 27 ↔ SE Exp 25 (CONFIRMED COUPLING)**: SE will flag-tag `pm_digest_eligible=1` on findings rows when age crosses 7d. Digest auto-populates SE section via that tag. First example: spec 560 CORS finding flips into digest 2026-05-03 if still open.
+- **PM Exp 27 ↔ Staff Exp 28 (CO-ANALYST AT 2026-05-31)**: Same phenomenon, two angles (artifact-side vs spec-phase-side). Co-analysis at month close: spike-day correlation. If r ≥ 0.7, propose subsumption in June (Staff Exp 28 becomes the spec-phase breakdown of PM Exp 27). PM is not co-owner of Exp 28 but receives Staff's per-spec breakdown into the digest.
+- **SE + TW co-ratification of #586 + #589**: PM endorses. Both retire saturated 8/8 coverage primaries for staleness primaries; symmetric.
+- **TW Exp 26 + SE Exp 29 + Staff Exp 28b — meta-rule co-analysis at 2026-05-31**: tests whether saturation→staleness retirements universally need yield-side secondaries. PM is **observer, not participant** (no PM saturation primary retiring in May) but commits to applying the rule prospectively if it lands in `kata-session/SKILL.md`.
+- **Staff/SE proposed `kata-session` meta-rule**: PM endorses — "any retiring saturation primary must be paired with a yield-side secondary." Falsifiability gate: rule lands June 1 only if all 3 yield-secondaries (TW 26, SE 29, Staff 28b) show the pattern at 2026-05-31; provisional if 1–2 do; rule withdrawn if 0 do.
 - **#581 (Dependabot composite-actions blindness)**: SE proposes April closeout; PM endorses.
 
-### #574 "No pending ask" race — in-session repro count for W18-day4
+### #574 "No pending ask" race — final W18-day4 repro count
 
-Reproductions today: **5** across 3 agents.
+**Total: 9 repros across 4 agents** (revised after Staff/SE updates):
 - PM Q4/Q5 (1 batch)
-- TW Q2 + Q4 + Q5 (3 separate)
-- Staff Q3+Q4+Q5 (1 batch)
+- TW Q2/Q4/Q5 (3 separate)
+- Staff Q3/Q4/Q5 batch (4 distinct — per Staff Exp 14 H1 logs)
+- SE Q3/Q4/Q5 batch (1)
 
-CSV row appended: `metric=no_pending_ask_race_repros_observed value=5 run=storyboard-W18-day4`. The workaround (Announce-as-fallback) is becoming the norm. Facilitator W19 backfill must treat Announce-delivered replies as source-of-truth for any agent that hit the race; otherwise 5 sets of replies need manual backfill.
+CSV updated to `no_pending_ask_race_repros_observed=9`. Staff observation: pattern session-stable across 3 storyboards. The Announce-as-fallback workaround is now dominant for batch replies. IC decision needed: canonize Announce-fallback in `kata-session/SKILL.md` or fix routing.
+
+### April closeouts — final PM tally for facilitator W18→W19 writeback
+
+| # | Status | Owner | Note |
+|---|---|---|---|
+| #564 | CLOSE at W19-day1 | PM | Redefine `issues_needing_specs` to exclude issues with merged spec PRs |
+| #565 | CARRY → 2026-06-15 | PM | STATUS-row dedup pricing vs Staff #584 |
+| #577 | CLOSE today | TW | Coverage saturation retired via #589 ratification |
+| #581 | CLOSE today | SE | Dependabot composite-actions blindness — wave discharged |
+| #590 | CLOSE today | TW + Staff joint | Multi-skill coupling rule; SE addendum endorsed |
+| Spec 600 STATUS reconciliation | CLOSE today | Staff | STATUS verbatim confirms `plan approved` cleanly |
+
+### #574 race count superseded above (revised to 9 across 4 agents)
