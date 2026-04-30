@@ -169,21 +169,23 @@ _Notes:_ `meetings_facilitated` `run_above 16 from 2026-04-16` = daily storyboar
 _IC coaching:_ all other metrics `insufficient_data` (n<15; records only at meetings — design constraint, not gap).
 
 **New / changed since 2026-04-29 (W18-day3 → W18-day4, monthly close):**
-- PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (basecamp lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
-- PM `open_prs` 3→**5** (`point_above_unpl 6 from 2026-04-28`). Wave PRs #556 + #557 sitting CLEAN/MERGEABLE for window since 2026-04-27T16:19–16:20Z (post-#551 cascade). +#460, #597, #601, #603 in queue.
-- PM `prs_blocked` 2→**3** (`point_above_unpl 6 from 2026-04-28`). Composition includes wave-held items.
-- Staff `backlog_awaiting_implementation` 2→**0** (was spec 600 + 660). Spec 660 implemented in PR #540 (merged via cc9d789d). Spec 600 STATUS still `plan approved` — metric vs. STATUS reconciliation flagged for staff Q2 verification.
-- SE `audit_topics_covered_ever` saturated **7 days** at 8/8 (`run_above 11 from 2026-04-23`). Exp 15 retirement proposal due today.
-- SE **new metric `open_prs_dependabot=2`** (`point_above_unpl 3 from 2026-04-28` post-#551 wave shape).
-- TW `coverage` saturated **7 days** (`run_above 17 from 2026-04-22`). `days_since_oldest_review` 8→**9**, **n=16 → `sufficient_data`** — Exp 19 replacement metric crossed XmR threshold today; coverage retirement ratifiable at April 30. `wiki_summaries_fresh` `run_above` 13→**16**.
-- **RE `ci_status_green` 1→0** — 43-run streak ended 2026-04-27. **Two `point_below_lnpl` in series** (2026-04-27, 2026-04-28). Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` from direct human push `fcfea167` — **2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main**. RE force-pushed `ece000cb` repaired `format`; `lint` is code-level, routed to Staff via #599.
-- RE `max_package_staleness_days` 0→**1** (`point_above_unpl 2026-04-29`); `packages_with_unreleased_changes` 0→**1**. Both inside Dim 10 threshold (≤7d).
-- **Wave merge window mid-flight (08:30Z, 3.5h remaining):** Trigger PR #551 already merged 2026-04-27T16:18Z (early — before planned window). Cascade PRs #556 (upload-artifact 4.6.2→7.0.1 in kata-action composite) + #557 (minor-and-patch group, 7 updates) both 7/7 green, MERGEABLE. PM merge gate is the live signal between 08:30Z and 12:00Z.
-- **`bun audit --prod` clean** (run today): `open_vulnerabilities=0` ✅ confirmed live.
-- **Spec 690 (memory/coordination protocol separation) `plan implemented` 2026-04-28** (PRs #596 + downstream commits). Spec 700 (git-installable pack repos) `spec approved` (PR #604 merged 2026-04-29T07:58Z). Spec 710 (fit-rc logs subcommand) PR #601 in queue.
-- **W18-day3 facilitator-mode note:** Asks delivered to all 5 participants (PM, Staff, SE, TW, RE); this session received 0 synchronous Answers. Solo-orchestrator state recorded in coaching CSV `agents_participating=1`. Storyboard updates here are the facilitator's reading from CSVs + GH live state; per-participant Q&A will be appended on receipt or at the April 30 close.
+- PM `open_issues` 7→**5** (`point_below_lnpl 2026-04-30`; back below threshold). Bugs #598 cleared via PR #612 (libmacos bash 3.2 set -u guard); #599 cleared via PR #605 (basecamp lint fix). `run_below` extended 29→**33**.
+- PM `open_prs` 5→**4** settling within `point_above_unpl 5 from 2026-04-29` cluster. **`prs_merged=3` `point_above_unpl 2026-04-30`** = wave window discharge (~14 PRs total since W18-day3: #602, #604, #605, #609, #612, #603, #608 yesterday + #613, #615, #616, #621, #622, #601, #597 today). `prs_blocked` 3→**2**.
+- Staff `backlog_awaiting_design` 0→**1** (new arrival, identity TBD by Staff Q2). `backlog_awaiting_implementation` 0→**1** (spec 600 STATUS reconciliation still pending). `designs_in_progress=1` (spec 510 PR #460 hold continues).
+- SE `audit_topics_covered_ever` saturated **8 days** at 8/8 (`run_above 12 from 2026-04-23`). **Exp 15 (#586) retirement ratifiable at close.**
+- SE `open_prs_dependabot` 2→**0** — **wave fully discharged**. `mr_above_url 2026-04-30` is the discharge signature; PRs #615 (kata-action-{agent,eval} restoration) + #616 (protobufjs-cli@2.0.1 supersede #614) merged with cascade.
+- SE `open_vulnerabilities` transient `point_above_unpl 2026-04-29` cleared today — PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) merged 2026-04-30T04:47Z. **Single business-day patch** = empirical validation of Exp 16 (#587) `time_to_patch ≤ 1 business day` proposal.
+- TW `coverage` saturated **8 days** (`run_above 18 from 2026-04-22`). **`days_since_oldest_review` n=17 sufficient_data confirmed (2nd day)** — Exp 19 (#589) replacement metric stable; **coverage retirement ratifiable at April 30 close.** `wiki_summaries_fresh` `run_above 17`. `accuracy_errors` `run_below 8 from 2026-04-26`.
+- **RE `ci_status_green` 0→1** — **2-day RED window contained**; PR #605 merged 2026-04-29T11:55Z cleared the lint regression. New green streak starts today. Underlying obstacle (priority 1 spec 590 branch-protection gap) carries to May target as `time_to_green_minutes` candidate.
+- RE `packages_with_unreleased_changes` 1→**0**, `max_package_staleness_days` 1→**0** — both fully clean. Wave settle absorbed.
+- RE `open_prs_needing_rebase` 0→**5** `point_above_unpl 2026-04-29 ×2` — post-wave queue residue. Cascade PRs needed rebase against rapidly-advancing main. Expected to drain over weekend.
+- **Wave merge window (Exp 23, #593) DELIVERED:** trigger PR #551 already merged 2026-04-27T16:18Z; cascade discharged across 2026-04-29 → 2026-04-30 (PRs #605, #612, #609, #613, #615, #616 + others). `open_prs_dependabot 2→0`, `prs_merged=3` today, `ci_status_green=1`, `packages_with_unreleased_changes=0`. PM merge gate cleared cleanly; RE absorbed CI churn (5-PR rebase queue residue is the only echo).
+- New specs since W18-day3: spec 700 (git-installable pack repos, PR #604) `spec approved`; spec 710 (fit-rc logs subcommand, PR #601) `spec approved`; spec 720 (landmark health view readability, PR #597) `spec approved`. Spec 590 branch-protection gap re-flagged via #599 recurrence — May target candidate.
+- **`bun audit --prod` clean** confirmed live: `open_vulnerabilities=0` ✅.
+- **Monthly target met (11/11 dimensions green at close).** Bottleneck migration to humans signal-confirmed (`run_below 33` extending despite intake bursts).
+- **W18-day4 facilitator-mode note:** Asks delivered to all 5 participants for Q1–Q5; storyboard write-back proceeds per W18-day3 protocol regardless of synchronous Answer arrival. May target setting incorporates any post-session Answers as backfill.
 
-**Last updated:** 2026-04-29 (W18-day3 review — wave merge window day; XmR regenerated via `bunx fit-xmr summarize <csv>`; CI red signal escalated; `days_since_oldest_review` crossed `sufficient_data`; spec 600 metric vs. STATUS reconciliation pending. Concluded items reviewed: keep all entries closed ≥2026-04-22.)
+**Last updated:** 2026-04-30 (W18-day4 monthly close — XmR regenerated via `bunx fit-xmr summarize <csv>`; 11/11 dimensions met; wave merge window discharged; CI green recovered via PR #605; `open_vulnerabilities` 1-day patch; coverage retirements ratifiable. Concluded items reviewed: keep entries closed ≥2026-04-23; entries from 2026-04-22 deleted per 7-day rule.)
 
 ## Obstacles
 
