@@ -305,3 +305,8 @@ date,metric,value,unit,run,note
 2026-04-29,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25139621039,run-25 — no format fixes pushed to main; PR-side format checks expected to flip from FAILURE→SUCCESS on rebase-CI runs since main's c598baf5 prettier sweep is now in each branch
 2026-04-29,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25139621039,run-25 — diff pathway@v0.25.39..main unchanged scope (all CI/scripts/docs/wiki); release-review skill not triggered
 2026-04-29,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25139621039,run-25 — no aging packages; libmacos+basecamp held (carry-forward EBADPLATFORM, separate concern)
+2026-04-30,ci_status_green,1,bool,storyboard-W18-day4,April 30 monthly close — main GREEN; recovered after 2-day RED window (run-23/24); wave merge window discharged cleanly (Exp 23 #593)
+2026-04-30,open_prs_needing_rebase,5,count,storyboard-W18-day4,April 30 monthly close — point_above_unpl 2026-04-29 (post-wave rebase queue inheriting from prs_merged=3 today); special cause = wave discharge not process drift
+2026-04-30,formatting_regressions_fixed,0,count,storyboard-W18-day4,April 30 monthly close — no format fixes pushed today; run_below trend continues since c598baf5 prettier sweep landed on main
+2026-04-30,packages_with_unreleased_changes,0,count,storyboard-W18-day4,April 30 monthly close — recovered (was 1 yesterday); pathway 0.25.39 still covers main; no new published-package source diff
+2026-04-30,max_package_staleness_days,0,days,storyboard-W18-day4,April 30 monthly close — staleness held at 0d through wave discharge; libmacos+basecamp held packages excluded (EBADPLATFORM)
