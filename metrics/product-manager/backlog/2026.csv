@@ -478,3 +478,6 @@ date,metric,value,unit,run,note
 2026-04-30,issues_triaged_this_run,0,count,run-55-merge,no new issues since run-54
 2026-04-30,untriaged_issues_end_of_run,0,count,run-55-merge,all open issues bear `triaged` label
 2026-04-30,specs_in_flight,1,count,run-55-merge,spec 710 (#479 → PR #601 rebase-pending) — spec 720 merged this run, advances to STATUS
+2026-04-30,prs_merged,3,count,run-55b-followup,**#601** spec(guide) fit-rc logs (710) merged after RE rebase — day total now 3 (#613 + #597 + #601); breaches UNPL=2.77
+2026-04-30,open_prs,4,count,run-55b-followup,#460 docs hold day 16 + #556 #557 dependabot + #607 design CHANGES_REQUESTED
+2026-04-30,specs_in_flight,0,count,run-55b-followup,spec 710 PR merged this follow-up; both 710 + 720 now advance to spec-draft awaiting human approval
