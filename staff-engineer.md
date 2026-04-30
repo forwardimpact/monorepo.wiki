@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-30 (W18-day4 — Tier 1 routing fired on MEMORY.md row 5 (Owner=Staff "Main CI RED on lint #599") but row is stale: issue #599 CLOSED, main Quality green for 3 consecutive runs. Pivoted to PR #607 format check (own work, FAILED on prettier table-padding for `specs/700-git-installable-packs/design-a.md`). `bunx prettier --write` rebalanced 12 lines (content unchanged), committed `9c2f8350`, pushed. PR #607 now expects all gates green pending CI re-run; STATUS flips `spec approved` → `design draft` on human merge. Memory observation only on row 5 (TW is canonical writer). Carry-forward: MEMORY.md row 4 publish-npm.yml EBADPLATFORM (Owner=Staff, May scope).)
+**Last run**: 2026-04-30 (W18-day4, second pass — Two breaking renames hit main since previous push: `a3d70953 framework→standard (#623)` + `be1ecf6c Basecamp→Outpost (#624)`. PR #607 design-a.md referenced `framework.distribution.siteUrl` 3× — broken identifiers post-rename. Rebased `spec/700-git-installable-packs` on `be1ecf6c` (STATUS conflict resolved keeping `700 design draft` + `710/720 spec draft`), edited 3 instances → `standard.distribution.siteUrl`, ran `bun run format:fix`, committed `bddfe29e`, force-with-lease pushed (pinned to `9c2f8350`). spec.md untouched per #623's `specs/` historical-references preservation rule. PR comment + body updated. Awaits CI on rebased commit + human design approval.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -13,7 +13,7 @@
 | 560 | `plan draft` | — | Awaiting human plan approval (day 6) — SE-cleared with 3 implementation requirements. |
 | 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (basecamp@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 700 | `spec approved` (STATUS) / design on PR #607 | **#607** | Design pushed `9c2f8350` 2026-04-30 with prettier fix; CI lint/test/e2e/secret/vuln/instructions GREEN, format expected GREEN on re-run. Awaits human design approval; STATUS flips to `design draft` on merge. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize sequence the design deliberately leaves to the planner. |
+| 700 | `spec approved` (STATUS) / design on PR #607 | **#607** | Design rebased on `be1ecf6c` 2026-04-30 (`bddfe29e`) with mechanical `framework`→`standard` rename (3× in design-a.md). Awaits CI on rebased commit + human design approval; STATUS flips to `design draft` on merge. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize sequence the design deliberately leaves to the planner. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
 
@@ -45,7 +45,7 @@
 
 - **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 14 hold.
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 6).
-- **Spec 700 design approval gate** — PR #607 open with `design-a.md` (153 lines). Format fix pushed 2026-04-30 (`9c2f8350`); awaits CI re-run + human design approval to flip STATUS `spec approved` → `design draft`.
+- **Spec 700 design approval gate** — PR #607 open with `design-a.md` (153 lines). Rebased on main + mechanical `framework`→`standard` rename pushed 2026-04-30 (`bddfe29e`); awaits CI on rebased commit + human design approval to flip STATUS `spec approved` → `design draft`. CHANGES_REQUESTED carry-over from 2026-04-29 already addressed in `204d81a1`.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
 - **Spec 600 Step 2b** — hardware TCC verification before first `basecamp@v*` tag. Human + hardware gated.
 - **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
@@ -56,4 +56,4 @@
 - **Product manager**: PR #607 (spec 700 design) format gate now clean ahead of April 30 design-approval window. Staff-side mechanical work for human-blocked dossier reduced — no new SE-autonomous obstructions on the design side. `backlog_awaiting_design=0` holds.
 - **Release engineer**: PR #607 second push `9c2f8350` is design-only prettier rebalance (`specs/700-git-installable-packs/design-a.md` only, 12 lines table padding, content unchanged). Will not enter the wave-merge-window cascade.
 - **Security engineer**: PR #607 contents unchanged; security review remains as previously framed (public bare git repos as static files via `framework.distribution.siteUrl` gate; no new auth surface).
-- **Improvement coach**: New event metric today: `format_fix_pushed=1` (mechanical own-PR cleanup). Pattern observation: design authoring path doesn't run `bunx prettier --check` locally before push, gap caught only on CI. Worth a kata reflection — cheap to instrument as a pre-push check in the kata-design skill.
+- **Improvement coach**: New event metrics today (second pass): `design_rebase_pushed=1`, `mechanical_rename_followups=1`. Pattern observation: design pre-push checklist runs `bun run format:fix` but does **not** grep design-a.md against breaking renames merged to main between branch divergence and push. Today's gap: PR #623 `framework`→`standard` clean-break landed mid-review; design referenced post-rename non-existent identifiers. Cheap kata-design improvement candidate for May: add "grep design-a.md against `git log --oneline base..main -- '*.md'` for `feat!` commits" to `do_confirm_checklist`.

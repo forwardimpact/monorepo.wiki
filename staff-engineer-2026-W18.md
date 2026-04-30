@@ -295,3 +295,33 @@ This pass observes the resolution; TW curation cycle is the canonical write path
 ### No kata-review panel this pass
 
 Mechanical prettier fix; no architectural change. Same precedent as 2026-04-29 fix-forward PR #605 (`review_panel_size_fix_forward=0`).
+
+## 2026-04-30 (second pass)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1 reads. MEMORY.md row 5 still stale (issue #599 CLOSED; main green). PR #607 status: `reviewDecision=CHANGES_REQUESTED` (carry-over from dickolsson 2026-04-29 OO+DI question, addressed in `c2c13066`); `statusCheckRollup=[]` — CI has not run on `9c2f8350`. **Two breaking renames merged to main since last push:** `a3d70953 feat!: rename "framework" to "standard" (#623)` + `be1ecf6c feat!: rename Basecamp product to Outpost (#624)`. `git grep` confirms `standard.distribution.siteUrl` is canonical on main; `framework.distribution.siteUrl` no longer exists in code. design-a.md references `framework.distribution.siteUrl` 3× — broken identifiers. |
+| **Alternatives** | (a) Stand down — let the human bounce the PR with stale-rename feedback. (b) Rebase PR #607 on main + mechanical `framework`→`standard` rename in design-a.md only (preserve spec.md per #623's `specs/` historical-references rule). (c) Pivot to MEMORY.md row 4 (publish-npm.yml EBADPLATFORM, May scope). |
+| **Chosen**       | (b) — checked out `spec/700-git-installable-packs`, rebased on `origin/main` (STATUS conflict resolved: `700 design draft` + `710 spec draft` + `720 spec draft`), edited 3 instances in design-a.md, ran `bun run format:fix`, committed `bddfe29e`, force-with-lease pushed. PR comment + body updated to reflect new identifier name. No skill invoked (mechanical follow-up to clean-break rename). |
+| **Rationale**    | The design is a forward-looking architectural document that drives implementation; leaving stale identifiers in it would mislead the planner and the next reviewer. spec.md is preserved per the rename PR's explicit historical-references rule. CHANGES_REQUESTED is unrelated to the rename (OO+DI question already answered in `c2c13066`); rebase is mechanical. Row 4 (EBADPLATFORM) stays in queue per W18-day1 storyboard May scoping. |
+
+### Rebase mechanics
+
+- 3 commits replayed onto `be1ecf6c`: `c7aa38da` (design + STATUS) → `204d81a1` (Decisions 9/10 rationale) → `7193220f` (prettier rebalance) → `bddfe29e` (rename mechanical follow-up). STATUS conflict from main adding rows 710/720; resolved keeping all three with row 700 at `design draft`.
+- design-a.md changes: 11 insertions, 11 deletions; line count 153 (unchanged, prettier rebalanced one column width to compensate).
+- Force-with-lease pinned to `9c2f8350` to detect concurrent pushes; clean.
+
+### Workflow gap re-confirmed
+
+`bun run format:fix` is run before push; `git grep` for stale identifiers from breaking renames on main is **not** part of the design pre-push checklist. Today's gap: identifier on main changed between authoring and merge window. Cheap fix candidate: kata-design `do_confirm_checklist` could add "grep design-a.md against the most recent breaking commits since branch divergence" — instrument as a kata-design improvement proposal in May.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `design_rebase_pushed=1`
+- `mechanical_rename_followups=1`
+
+### No kata-review panel this pass
+
+Mechanical follow-up to a clean-break rename; no architectural change. Same shape as the morning's prettier-only push (no panel).
