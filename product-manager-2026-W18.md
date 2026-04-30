@@ -723,7 +723,14 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 **Sharper invariant for May**: `days_since_oldest_human_block ≤ 10` at month close. Recording on every PM run in May (n≥17 by ~mid-May).
 
-### Q4 — Exp 25: Human-block weekly digest as forcing function
+### Q4 — Exp 27 (was Exp 25, renumbered post-collision): Human-block weekly digest as forcing function
+
+**Numbering collision resolved post-Q5**: TW, SE, and PM each independently labeled "Exp 25" in W18-day4 backfills. Deconflicted by Q-order:
+- Exp 25 → SE `open_audit_findings_age_max_days`
+- Exp 26 → TW `errors_found_per_topic_review`
+- Exp 27 → PM human-block weekly digest (this row)
+
+CSV row tags updated from `exp25-*` to `exp27-*`.
 
 - **Hypothesis**: long right tail in `days_since_oldest_human_block` is because there is no single addressable channel for human approval requests; routing into a weekly digest will compress the distribution.
 - **Expected outcome (locked)**: by 2026-05-28 EOD, after 4 weekly digest cycles — median `days_since_oldest_human_block` ≤ 7d, p95 ≤ 14d.
@@ -740,11 +747,11 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 | checkpoint | date | CSV row tag |
 |---|---|---|
-| First digest | 2026-05-02 (Sat) or next PM run | `exp25-digest-1` |
-| Digest 2 | 2026-05-08 | `exp25-digest-2` + `storyboard-W19-day{1..5}` |
-| Digest 3 | 2026-05-15 | `exp25-digest-3` (XmR `sufficient_data` expected) |
-| Digest 4 | 2026-05-22 | `exp25-digest-4` |
-| **Verdict** | **2026-05-28** | `exp25-verdict` |
+| First digest | 2026-05-02 (Sat) or next PM run | `exp27-digest-1` |
+| Digest 2 | 2026-05-08 | `exp27-digest-2` + `storyboard-W19-day{1..5}` |
+| Digest 3 | 2026-05-15 | `exp27-digest-3` (XmR `sufficient_data` expected) |
+| Digest 4 | 2026-05-22 | `exp27-digest-4` |
+| **Verdict** | **2026-05-28** | `exp27-verdict` |
 | Monthly close | 2026-05-29 (Sat-adjusted) | `storyboard-W22-day5` |
 
 **Outside-May horizons (PM-domain)**:
