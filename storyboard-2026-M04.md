@@ -60,30 +60,30 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 7 ✅ at threshold | ▄▄▂▂▂▂▁▁▁▁▁▁▁▁▂ |
-| product-manager   | backlog       | issues_needing_specs             | 2 ⬇   | ██████████▁▁▁▁▁ |
-| product-manager   | backlog       | open_prs                         | 5 ⬆   | █▅▅▅▁▁▁▁▁▁▁▁█▅█ |
-| product-manager   | backlog       | prs_blocked                      | 3 ⬆ point_above_unpl 6 | ▁▁▁▁▁▁▁▁▁▁▁██▁█ |
-| product-manager   | backlog       | prs_merged                       | 0     | ▁▁█▁▁▁▁▁▁▁▁▁▁█▁ |
-| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▁▁▁██▁▁▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁██▁█▁▁▁▁▁ |
-| staff-engineer    | specs         | designs_in_progress              | 1     | ▅▅█▁▅▁▅▁▁▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▃▃▆▆█▃▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 0 ⬇ ✅ | ▆▃▃▃█▃▃▃▆▆▃▃▆▆▁ |
-| security-engineer | audit         | open_vulnerabilities             | 0 ✅  | █▁▁▁▁▁▁▁▁▁▁█▁▁▁ |
-| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 7d | ▁▂▃▅▅▆▆▆▇▇█████ |
-| security-engineer | audit         | days_since_topic_audit           | 0 ⬇   | ██▁▁▁▁▁▁▁▁▁▂▁▁▁ |
-| security-engineer | audit         | open_prs_dependabot              | 2 wave queued | ▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂ |
-| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 7d | ▃▅▆▆█████████ |
-| technical-writer  | documentation | days_since_review                | 1     | ▆█▁▁▁▁▁▁▃▁▁▁▁▂▁ |
-| technical-writer  | documentation | days_since_oldest_review         | 9 ⬆ +1d, **n=16 sufficient_data** | ▁███▁▁▂▂▃ |
-| technical-writer  | documentation | accuracy_errors                  | 0     | ▁█▁▁▁▁▁▁▃▁▁▃▃▁▁ |
-| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ███▁████████ run_above 16 |
-| release-engineer  | release       | packages_with_unreleased_changes | 1 ⬆   | ▁▁▁▁▁▁▁█▁▁▁▁▁▁▂ |
-| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▅▅█▁▁▂▂▂▁▁▁▁▁▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▅▂▁▁▁█▁▂▁▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green                  | 0 ⬇ point_below_lnpl 2 | ████████████████▁▁ |
-| release-engineer  | release       | max_package_staleness_days       | 1 ⬆ point_above_unpl | ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂ |
+| product-manager   | backlog       | open_issues                      | 5 ⬇ ✅ point_below_lnpl 2026-04-30 | ▄▄▂▂▂▂▁▁▁▁▁▁▁▁▂▁ |
+| product-manager   | backlog       | issues_needing_specs             | 2     | ██████████▁▁▁▁▁▁ |
+| product-manager   | backlog       | open_prs                         | 4 ⬇   | █▅▅▅▁▁▁▁▁▁▁▁█▅█▄ |
+| product-manager   | backlog       | prs_blocked                      | 2 ⬇ point_above_unpl 4 | ▁▁▁▁▁▁▁▁▁▁▁██▁█▄ |
+| product-manager   | backlog       | prs_merged                       | 3 ⬆ point_above_unpl 2026-04-30 | ▁▁█▁▁▁▁▁▁▁▁▁▁█▁█ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▁▁▁██▁▁▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 1 ⬆   | ▁█▁▁▁▁██▁█▁▁▁▁▁▂ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▅▅█▁▅▁▅▁▁▁▁▁▁▁▁▂ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▃▃▆▆█▃▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 1 ⬆   | ▆▃▃▃█▃▃▃▆▆▃▃▆▆▁▂ |
+| security-engineer | audit         | open_vulnerabilities             | 0 ✅  | █▁▁▁▁▁▁▁▁▁▁█▁▁▁▁ |
+| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 8d | ▁▂▃▅▅▆▆▆▇▇██████ |
+| security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▂▁▁▁▁ |
+| security-engineer | audit         | open_prs_dependabot              | 0 ⬇ wave cleared | ▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▁ |
+| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 8d run_above 18 | ▃▅▆▆██████████ |
+| technical-writer  | documentation | days_since_review                | 1     | ▆█▁▁▁▁▁▁▃▁▁▁▁▂▁▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 9 **n=17 sufficient_data ✅** | ▁███▁▁▂▂▃▃ |
+| technical-writer  | documentation | accuracy_errors                  | 0 run_below 8 from 2026-04-26 | ▁█▁▁▁▁▁▁▃▁▁▃▃▁▁▁ |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ███▁█████████ run_above 17 |
+| release-engineer  | release       | packages_with_unreleased_changes | 0 ⬇ ✅ | ▁▁▁▁▁▁▁█▁▁▁▁▁▁▂▁ |
+| release-engineer  | release       | open_prs_needing_rebase          | 5 ⬆ point_above_unpl 2026-04-29 (post-wave) | ▁▅▅█▁▁▂▂▂▁▁▁▁▁▁▅ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▅▂▁▁▁█▁▂▁▁▁▁▁▁▁ |
+| release-engineer  | release       | ci_status_green                  | 1 ⬆ ✅ recovered (PR #605) | ████████████████▁▁█ |
+| release-engineer  | release       | max_package_staleness_days       | 0 ⬇ ✅ | ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁ |
 | release-engineer  | release-sla   | release-sla                      | n=12 (each tag insufficient_data per metric) | ▁▁▂▃ |
 
 **XmR process limits (2026-04-29, storyboard-W18-day3):**
