@@ -161,3 +161,10 @@ date,metric,value,unit,run,note
 2026-04-29,coverage,8,count,storyboard-W18-day3,8/8 saturated 7 days (run_above 17 from 2026-04-22); Exp 19 retirement ratification target tomorrow
 2026-04-29,wiki_summaries_fresh,6,count,storyboard-W18-day3,6/6 within 7d post-curation (run_above ~15)
 2026-04-29,topic_review_cycle,3,count,storyboard-W18-day3,Exp #582 verdict locked 3/3 PASS; carries to ratification April 30
+2026-04-30,pages_reviewed,0,count,storyboard-W18-day4,monthly close storyboard session — no doc review
+2026-04-30,accuracy_errors,0,count,storyboard-W18-day4,no review this run; run_below 8→9 extending
+2026-04-30,days_since_review,2,days,storyboard-W18-day4,last review: product-pages 2026-04-28
+2026-04-30,days_since_oldest_review,10,days,storyboard-W18-day4,oldest = root-docs 2026-04-20 (+1 calendar day from yesterday's 9); margin 4d to 14d ceiling; n=18 sufficient_data confirmed
+2026-04-30,coverage,8,count,storyboard-W18-day4,8/8 saturated 8 days (run_above 18 from 2026-04-22) — Exp 19 (#589) retirement ratifiable today
+2026-04-30,wiki_summaries_fresh,6,count,storyboard-W18-day4,6/6 within 7d (run_above ~17 from 2026-04-22)
+2026-04-30,topic_review_cycle,3,count,storyboard-W18-day4,Exp #582 verdict 3/3 PASS — ratifiable today
