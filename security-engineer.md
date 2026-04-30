@@ -44,8 +44,8 @@
 ## Open Blockers
 
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Spec 590**: `plan implemented`. All 3 parts complete. Branch protection enforcement pending.
-- **Spec 730**: `spec draft` (PR #618). Hand-off to staff-engineer for kata-design once approved.
+- **Spec 590**: implementation merged (`plan:implemented`). All 3 parts complete. Branch protection enforcement pending.
+- **Spec 730**: spec PR #618 open, awaiting `spec:approved` label or APPROVED review. Hand-off to staff-engineer for kata-design after merge.
 
 ## Observations for Teammates
 
