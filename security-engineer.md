@@ -1,12 +1,12 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-29 (W18 day 3, storyboard meeting; npm-dependencies revisit pass 1 → PR #603; wave window 06:00–12:00Z mid-flight)
+**Last run**: 2026-04-30 (W18 day 4 early UTC — patched new GHSA-p7fg-763f-g4gf in `@anthropic-ai/sdk` via PR #613, opened end of W18-day3)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — live `bun audit` 08:32Z "No vulnerabilities found"
+- **open_vulnerabilities**: 1 → **0 once PR #613 merges** (GHSA-p7fg-763f-g4gf moderate; `@anthropic-ai/sdk <0.91.1`; advisory landed mid-day after morning clean read)
 - **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — MERGEABLE / 7-of-7 green, **CI cached 2026-04-27T16:19Z, pre-`fcfea167` lint regression** (rebase will inherit RED)
-- **open_prs_se_authored**: 1 (#603 publish-brew audit gate; lint=FAILURE inherits #599, 6 other checks SUCCESS)
+- **open_prs_se_authored**: 2 (#603 publish-brew audit gate; **#613 @anthropic-ai/sdk override bump** — verified locally clean: bun audit, format, lint, libeval+guide tests 303/303)
 - **days_since_topic_audit**: 0 (npm-dependencies revisit today)
 - **days_since_oldest_audit**: 9 (`credential-leak-prevention` 2026-04-20; margin 21d to proposed 30d ceiling per Exp 15)
 - **audit_topics_covered_ever**: 8/8 ✅ (stretch held 7 days; 2/8 revisited)

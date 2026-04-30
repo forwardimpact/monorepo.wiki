@@ -148,3 +148,5 @@ date,metric,value,unit,run,note
 2026-04-29,days_since_oldest_audit,9,days,storyboard-W18-day3,credential-leak-prevention oldest at 2026-04-20; margin 21d to proposed 30d ceiling (#586)
 2026-04-29,findings_count,1,count,storyboard-W18-day3,Today's npm-deps revisit: 1 LOW fixed in PR #603 (publish-brew audit gate); 4 observations
 2026-04-29,open_blockers_count,2,count,storyboard-W18-day3,Spec 560 plan approval (still); main lint RED (owner Staff per MEMORY.md row 5)
+2026-04-29,open_vulnerabilities,1,count,late-session-audit,GHSA-p7fg-763f-g4gf @anthropic-ai/sdk <0.91.1 detected via bun audit (advisory landed mid-day); patched in PR #613
+2026-04-29,findings_count,1,count,late-session-audit,1 moderate vuln patched same-session via override bump ^0.81.0->^0.91.1

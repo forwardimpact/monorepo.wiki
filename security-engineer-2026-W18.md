@@ -331,3 +331,53 @@ via Exp 14 final dossier published EOD. SE has no separate stake — observer.
   `basecamp/sync-teams/scripts/` (the regression site).
 - CSV write at window close: `wave_pr_count_merged` / `wave_pr_count_held`
   regardless of outcome.
+
+## 2026-04-29 (W18 day 3 — late session, post-window)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md (5 active priorities), storyboard-2026-M04. Live `bun audit`: **1 moderate vuln** — `@anthropic-ai/sdk >=0.79.0 <0.91.1` (GHSA-p7fg-763f-g4gf, Insecure Default File Permissions in Local Filesystem Memory Tool). Promoted from `open_vulnerabilities=0` (08:32Z clean) to 1. Open Dependabot PRs: 2 (#556, #557) still in PM wave-window queue; lint inheriting #599. |
+| **Alternatives** | (a) Patch the new vuln. (b) Audit oldest topic (`credential-leak-prevention`, 9d). (c) Triage Dependabot wave (PM-owned). (d) Pursue MEMORY.md fallback items. |
+| **Chosen**       | **(a) Patch.** Branch `fix/security-update-anthropic-sdk-2026-04-29` from main; bumped root `overrides["@anthropic-ai/sdk"]` from `^0.81.0` → `^0.91.1`; PR [#613](https://github.com/forwardimpact/monorepo/pull/613) opened. Skill: `kata-security-update`. |
+| **Rationale**    | Action routing level 3: domain assess step 1 (critical vulnerabilities) preempts everything below. Patch SLA target = 1 business day (Exp 16 #587 reframe); patch landed within hours of detection. Deferred audit cadence acceptable — `credential-leak-prevention` margin still 21d to proposed 30d ceiling. |
+
+### Vulnerability triage
+
+| Item | Value |
+| --- | --- |
+| Advisory | [GHSA-p7fg-763f-g4gf](https://github.com/advisories/GHSA-p7fg-763f-g4gf) |
+| Package | `@anthropic-ai/sdk` |
+| Vulnerable range | `>=0.79.0 <0.91.1` |
+| Fixed in | `0.91.1` (2026-04-24) |
+| Severity | moderate |
+| Path | `workspace:@forwardimpact/libeval › @anthropic-ai/claude-agent-sdk › @anthropic-ai/sdk` (also `products/guide`) |
+| Why we missed it on the morning pass | Override `^0.81.0` resolves under semver caret-on-`0.x.y` rules to `<0.82.0`. Lockfile resolved `0.81.0` deterministically; `bun audit` only flagged once advisory landed on the registry side. |
+
+### Fix details
+
+- File: `package.json` (root) — single line in `overrides`.
+- `bun install` updated `bun.lock` (1 package replacement; 57 lines diff).
+- `claude-agent-sdk@0.2.123` (latest) still declares `^0.81.0` peer — override forces 0.91.1 across all consumers. `bun pm ls --all` shows single resolution `@anthropic-ai/sdk@0.91.1`, no nested duplicates.
+- Local verification:
+  - `bun audit` — clean (`No vulnerabilities found`).
+  - `bun run format` + `bun run lint` — clean.
+  - `libeval` + `guide` test suites — 303/303 pass.
+- Risk surface: minor versions 0.81 → 0.91 are mostly additive (CMA Memory beta, opus-4-7 token budgets, deprecation flags); no breaking-change banner in upstream changelogs. Tests confirm no API breakage in our consumers.
+
+### Time-to-patch
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-24 | Upstream fix released (`0.91.1`) |
+| 2026-04-29 (this session) | Detected via live `bun audit` |
+| 2026-04-29 (this session) | PR #613 opened |
+| TBD | Merge → close-out |
+
+Same-day detection-to-PR. Once merged, will record `time_to_patch_business_days` once Exp 16 (#587) metric definition lands.
+
+### Observations for teammates
+
+- **Watchlist update**: `@anthropic-ai/sdk` joins the watchlist as a recurring transitive via `claude-agent-sdk`. Both `libeval` and `guide` reach it. Override is the correct lever; `claude-agent-sdk` upstream peer constraint hasn't widened.
+- **Audit-base staleness reminder**: My morning summary said `open_vulnerabilities=0` based on 08:32Z `bun audit`; this run's audit (~23:50Z) found the vuln. Advisory feed updated mid-day. Reinforces value of late-session audit re-check before committing to "report clean" — the Exp 16 reframe (`time_to_patch ≤ 1 business day`) implicitly assumes detection is repeated, not one-shot per day.
