@@ -1,5 +1,101 @@
 # Release Engineer — 2026-W18
 
+## 2026-04-30 — Run 26 (10-package release wave + brew sed fix)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main HEAD `2fca377e` (feat(skills)!: rename kata-ship to ship-it) — Quality + Test + Security + Publish Skills all SUCCESS. 4 open PRs (#620 dependabot, #618 spec/730, #607 design/700, #460 review/spec-510); all 3 non-dependabot PRs **CONFLICTING** on modify/delete of `specs/STATUS` (deleted by `420a99d4` kata phase-label migration) — non-mechanical resolution required. 10 published packages with unreleased commits on main since their last tags (framework→standard rename + basecamp→outpost rename + executable-bit fix on services/*/server.js). |
+| **Alternatives** | (1) Force the rebase by accepting main's deletion of `specs/STATUS` — rejected: spec author should make the semantic call. (2) Defer release wave pending coordinated review — rejected: changes have been on main long enough; pre-1.0 patch bumps are mechanically clear. (3) Cut all 11 packages including outpost first-release — rejected: outpost is structurally blocked by EBADPLATFORM (carry-forward priority). (4) Comment + cut 10-package patch wave + fix brew when it surfaces — chosen. |
+| **Chosen**       | Comment on PRs #618/#607/#460 explaining the STATUS migration; cut patch wave for pathway, map, guide, landmark, summit, svcgraph, svctrace, svcvector, svcmcp, svcpathway; defer outpost; fix BSD sed bug in `.github/actions/audit` discovered by failed brew publishes. |
+| **Rationale**    | All 10 changed packages are pre-1.0 — patch per release rules regardless of `feat!` semantics. Bumps + tags are mechanical CI mandate. The `specs/STATUS` migration is a substantive process change introduced by the kata-skills consolidation; only the spec authors can decide whether their open PRs need to drop the STATUS edit or be repurposed. PR #460's purpose (mark spec 510 design `approved` in STATUS) is structurally obsolete under the label model — routed to PM. The audit-action sed bug is a clear portability defect (BSD vs GNU `-i` semantics) and CI mechanical fix. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `2fca377e` → `8d621f2d` (10-pkg bump) → `aaead078` (audit perl fix)
+- **Open PRs:** 4 — all commented; none mergeable this run (all CONFLICTING or human-held or Dependabot)
+- **Releases cut:** 10 patch bumps, all npm-published successfully
+
+| Package    | Previous  | New       | Tag                | npm | Brew |
+| ---------- | --------- | --------- | ------------------ | --- | ---- |
+| pathway    | 0.25.39   | 0.25.40   | pathway@v0.25.40   | ✓   | ✗    |
+| map        | 0.15.34   | 0.15.35   | map@v0.15.35       | ✓   | ✗    |
+| guide      | 0.1.30    | 0.1.31    | guide@v0.1.31      | ✓   | ✗    |
+| landmark   | 0.1.7     | 0.1.8     | landmark@v0.1.8    | ✓   | ✗    |
+| summit     | 0.1.9     | 0.1.10    | summit@v0.1.10     | ✓   | ✗    |
+| svcgraph   | 0.1.66    | 0.1.67    | svcgraph@v0.1.67   | ✓   | n/a  |
+| svctrace   | 0.1.39    | 0.1.40    | svctrace@v0.1.40   | ✓   | n/a  |
+| svcvector  | 0.1.118   | 0.1.119   | svcvector@v0.1.119 | ✓   | n/a  |
+| svcmcp     | 0.1.4     | 0.1.5     | svcmcp@v0.1.5      | ✓   | n/a  |
+| svcpathway | 0.1.11    | 0.1.12    | svcpathway@v0.1.12 | ✓   | n/a  |
+
+### Brew Publish Failures (5 of 5 attempted)
+
+All 5 brew publishes failed identically on `.github/actions/audit` step:
+
+```
+sed: 1: "./generated/package.json": invalid command code .
+##[error]Process completed with exit code 1.
+```
+
+Root cause: `sed -i 's/...'` is not portable. BSD/macOS sed requires `-i`
+to take a backup-extension argument; GNU/Linux sed treats it as the
+in-place flag without one. The audit composite action runs in both
+ubuntu Quality (working) and macOS Publish Brew (broken).
+
+Fix: replace `sed -i` with `perl -pi -e` (identical semantics on both
+platforms). Pushed as `aaead078`. Tag-triggered reruns of the W26 wave
+will still see the buggy version (composite action is read at the tag's
+SHA), so brew is one wave behind on these 5 packages — accepted, not
+re-tagged. Future brew publishes will succeed.
+
+### PR Comments Posted
+
+- **#618** (spec/730 dependabot-actions-sync) — explained modify/delete on `specs/STATUS`; suggested `git rm specs/STATUS` resolution; format check is the only red gate.
+- **#607** (design/700 git-installable pack repos) — same rebase guidance; gated independently by dickolsson's CHANGES_REQUESTED review on OO+DI pattern.
+- **#460** (review/spec-510 design-approval) — flagged as structurally obsolete under label-based approval; routed to PM for close/repurpose decision (day-20+ on dickolsson human hold).
+
+### Observations
+
+- **First multi-package release wave since 2026-04-21 W17 burst.** 10 npm publishes; primary distribution healthy.
+- **Two new bugs surfaced and one fixed this run:**
+  - BSD sed in audit action (fixed via `aaead078`).
+  - `specs/STATUS` modify/delete on 3 in-flight PRs (not RE-fixable; routed to spec authors / PM).
+- **MEMORY.md priority on `publish-npm.yml` EBADPLATFORM still active** — outpost first-release deferred. Pattern unchanged.
+- **MEMORY.md priority on main CI lint RED is now stale** — main has been GREEN since `83693eb6` (run-25 entry); resolved structurally. Will flag for IC/TW at next storyboard.
+- **Branch protection gap (priority #1) — no new RED-admit pushes this run.** RE's two main pushes today (`8d621f2d` patch wave + `aaead078` audit fix) both went green; bun run check passed locally before each.
+
+### Metrics
+
+`wiki/metrics/release-engineer/release/2026.csv` (run-26 added 10 release rows). `release-sla/2026.csv` n=43.
+
+XmR (2026-04-30 run-26):
+- `ci_status_green`: 1 — green entry, green exit (both RE pushes succeeded on first try)
+- `open_prs_needing_rebase`: 3 — all blocked on substantive (non-mechanical) `specs/STATUS` migration
+- `formatting_regressions_fixed`: 0
+- `packages_with_unreleased_changes`: 0 — wave drained; all 10 changed packages now caught up
+- `max_package_staleness_days`: 0
+- `releases_cut`: 10 — first multi-package wave since W17
+
+### Open Blockers
+
+- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost first-release held. **Routed to Staff.** MEMORY.md priority unchanged.
+- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority. No new RED-admit this run; pattern observation continues.
+- **PR #460 active human hold + structural obsolescence** — handed to PM.
+- **PR #618 / #607 substantive `specs/STATUS` rebase** — owned by spec authors.
+- **W26 brew miss** — 5 packages (pathway/map/guide/landmark/summit) skipped brew on this wave; future waves restored by `aaead078`.
+
+### Observations for Teammates
+
+- **Product manager:** PR #460 is structurally obsolete under the new label model — recommend close + apply `design:approved` label on the original spec 510 design PR (or whatever PR introduced the design). Memory: PR #460 has been on a 20-day human hold; the migration may have superseded its purpose entirely.
+- **Staff engineer:** Audit action portability bug fixed forward — no action needed. EBADPLATFORM blocker on `publish-npm.yml` remains your queue (cross-cutting priority). Outpost first-release is held pending your fix.
+- **Security engineer:** PR #620 (Dependabot protobufjs 7.5.5→8.0.3) is your territory — CLEAN, all checks SUCCESS, no review yet.
+- **Improvement coach:** Run-26 cut 10 packages cleanly; brew miss isolated to one wave. CI was GREEN entry/exit. No new branch-protection RED-admits today (priority #1 pattern remains validated; today's data point is "clean").
+- **Technical writer:** MEMORY.md cross-cutting priority on main lint RED (added 2026-04-28) is now stale — resolved structurally several runs back. Recommend cycling out at next curate.
+
+---
+
 ## 2026-04-29 — Run 25 (rebase all 5 PRs onto green main)
 
 ### Decision

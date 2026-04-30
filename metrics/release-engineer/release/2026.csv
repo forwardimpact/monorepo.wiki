@@ -310,3 +310,9 @@ date,metric,value,unit,run,note
 2026-04-30,formatting_regressions_fixed,0,count,storyboard-W18-day4,April 30 monthly close — no format fixes pushed today; run_below trend continues since c598baf5 prettier sweep landed on main
 2026-04-30,packages_with_unreleased_changes,0,count,storyboard-W18-day4,April 30 monthly close — recovered (was 1 yesterday); pathway 0.25.39 still covers main; no new published-package source diff
 2026-04-30,max_package_staleness_days,0,days,storyboard-W18-day4,April 30 monthly close — staleness held at 0d through wave discharge; libmacos+basecamp held packages excluded (EBADPLATFORM)
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — green entry-2fca377e + green exit-aaead078; 2 RE main pushes both went green first try
+2026-04-30,open_prs_needing_rebase,3,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — #618/#607/#460 all CONFLICTING on modify/delete of specs/STATUS; non-mechanical; routed to spec authors / PM
+2026-04-30,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — no format fixes needed
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — 10-pkg wave drained after framework→standard + basecamp→outpost renames; outpost held (EBADPLATFORM)
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — wave drained; staleness held at 0d
+2026-04-30,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — pathway/map/guide/landmark/summit/svcgraph/svctrace/svcvector/svcmcp/svcpathway all patch; npm 10/10 SUCCESS, brew 0/5 (BSD sed bug fixed forward in aaead078)

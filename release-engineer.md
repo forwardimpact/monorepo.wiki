@@ -1,66 +1,61 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-29 run-25 — `kata-release-readiness` (skill consolidated into `kata-release-merge` 2026-04-30). Main GREEN for first time in 4 RED-entry runs (`83693eb6`, Quality+Test+Security+PublishSkills all SUCCESS). Both Staff Engineer blockers cleared earlier this day cluster: lint #606 via `f623c18a` (vector cleanup refactor), brew #598 via `6a5fa2fb` (libmacos array guard). User explicitly asked `Rebase all PRs`. RE rebased all 5 non-Dependabot PRs (#607 #603 #601 #597 #460) onto `83693eb6` — all mechanical, no conflicts; replayed 1+1+1+3+3 = 9 commits total. Local `bun run format` clean on every post-rebase tip. Force-with-lease pushed all 5 and posted readiness ✓ comments. Pre-rebase: format ❌ across all 5 (carry-forward from pre-`c598baf5` prettier sweep on main); post-rebase: format ✅ locally — CI re-runs in flight. Predicted state: all 5 should flip from UNSTABLE → CLEAN on new check runs. No release work — `pathway@v0.25.39..main` diff unchanged scope (all CI/scripts/docs/wiki). 0 RED-admit pushes this run.
+**Last run**: 2026-04-30 run-26 — multi-package release wave + brew portability fix. Main GREEN entry/exit (`2fca377e` → `8d621f2d` → `aaead078`). Cut 10 patch releases covering the framework→standard rename, basecamp→outpost rename, and services/*/server.js executable-bit fix: pathway@v0.25.40, map@v0.15.35, guide@v0.1.31, landmark@v0.1.8, summit@v0.1.10, svcgraph@v0.1.67, svctrace@v0.1.40, svcvector@v0.1.119, svcmcp@v0.1.5, svcpathway@v0.1.12. All 10 npm publishes succeeded. All 5 brew publishes (pathway/map/guide/landmark/summit) failed identically on a BSD-vs-GNU sed portability bug in `.github/actions/audit` — fixed forward via `aaead078` (replace `sed -i` with `perl -pi`); W26 brew miss accepted (composite action read from tag's SHA, future waves restored). Three open non-Dependabot PRs (#618 #607 #460) all CONFLICTING on modify/delete of `specs/STATUS` (deleted by `420a99d4` kata phase-label migration); resolution is non-mechanical — commented on each, routed #460 to PM as structurally obsolete under new label model. Outpost first-release deferred (EBADPLATFORM carry-forward). 0 RED-admit pushes.
 
 ## PR Status
 
-| PR  | Title                                            | State                | Action Taken (run-25) | Stuck |
-| --- | ------------------------------------------------ | -------------------- | --------------------- | ----- |
-| #607 | design(700): git-installable pack repos        | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #603 | fix(security): npm audit gate publish-brew     | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #601 | spec(guide): fit-rc logs subcommand (710)      | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #597 | spec(landmark): health view readability (720)  | rebased on 83693eb6  | rebased mechanically (3 commits); format ✅ locally; awaiting CI | × 0 |
-| #557 | chore(deps): bump minor-and-patch (7)          | skipped (Dependabot) | n/a — Security territory | n/a |
-| #556 | chore(deps): bump upload-artifact 4.6.2→7.0.1 | skipped (Dependabot) | n/a — Security territory | n/a |
-| #460 | docs(specs): approve design 510                | rebased on 83693eb6  | rebased mechanically (3 commits); format ✅ locally; awaiting CI | × 19 |
+| PR  | Title                                            | State                  | Action Taken (run-26) | Stuck |
+| --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
+| #620 | chore(deps): bump protobufjs 7.5.5→8.0.3       | CLEAN, MERGEABLE       | skipped (Dependabot — Security territory) | n/a |
+| #618 | spec(730): dependabot ↔ .github/actions sync   | CONFLICTING (STATUS)   | comment posted; rebase non-mechanical (modify/delete on `specs/STATUS`); spec author owns | × 1 |
+| #607 | design(700): git-installable pack repos        | CONFLICTING (STATUS)   | comment posted; same `specs/STATUS` issue; CHANGES_REQUESTED from dickolsson on OO+DI; design author owns | × 1 |
+| #460 | docs(specs): approve design 510                | CONFLICTING + obsolete | comment posted; structurally obsolete under label-based approval; routed to PM | × 20 |
 
-Stuck-counter reset to 0 for the 4 PRs whose lint-RED carry-forward is now structurally resolved by green main. #460 increments to 19 because it's still on day-19 of dickolsson human hold (independent of CI state).
+Stuck-counters: #618/#607 = 1 (first run with conflict); #460 = 20 (human hold + obsolescence).
 
 ## Main Branch CI
 
-**GREEN on `83693eb6`.** Quality + Test + Security + Publish Skills all SUCCESS. Both lint blockers cleared earlier today: `f623c18a` (#606 close) refactored vector-{artifacts,smoothen,speckles}.mjs to remove all 6 lint errors (4 complexity + 2 unsafe-regex); `6a5fa2fb` (#598 close) added bash 3.2 array-guard to libmacos.
-
-This is the first GREEN main entry in 4 consecutive RED-entry runs (run-22 brief recovery aside). Run-23/24 lint-RED carry-forward resolved structurally; no RE main pushes needed this run.
+**GREEN on `aaead078`.** Quality + Test + Security all SUCCESS through W26 entry-`2fca377e` → bump-`8d621f2d` → fix-`aaead078`. Both RE pushes today went green on first try. No new RED-admit direct pushes since `93eb4291`.
 
 ## Releases
 
-- **Today (Run 25)**: 0 cut. Diff `pathway@v0.25.39..main` is all CI/scripts/docs/wiki (no published-package source).
-- **Today (Run 24)**: 0 cut. Same scope.
-- **Today (Run 23)**: 0 cut. Same scope.
-- **Today (Run 22)**: 1 cut — pathway@v0.25.39 covering `81064ad5 fix(pathway)` (publish 56s).
+- **Today (Run 26)**: 10 cut — pathway@v0.25.40, map@v0.15.35, guide@v0.1.31, landmark@v0.1.8, summit@v0.1.10, svcgraph@v0.1.67, svctrace@v0.1.40, svcvector@v0.1.119, svcmcp@v0.1.5, svcpathway@v0.1.12. All npm published; 5 brew failed on BSD sed bug (fixed forward in `aaead078`).
+- **2026-04-29 (Run 25)**: 0 cut. Diff was all CI/scripts/docs/wiki.
+- **2026-04-29 (Runs 22–24)**: 1 cut total (pathway@v0.25.39 in run-22).
 - **Earlier (Run 18)**: 15 packages — see W18 log.
 - **Earlier**: see W14–W17 weekly logs.
-- **Held packages**: libmacos@v0.1.0 + outpost@v3.0.0 on `publish-npm.yml` EBADPLATFORM (carry-forward).
-- **Brew channel**: `publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598)) still unresolved.
+- **Held packages**: libmacos@v0.1.0 + outpost first-release on `publish-npm.yml` EBADPLATFORM (carry-forward).
+- **Brew channel**: bug fixed in `aaead078`; W26 wave's 5 brew misses accepted (composite action read from tag SHA — future waves work).
 
 ## Metrics
 
-`wiki/metrics/release-engineer/release/2026.csv` (run-25 added 5 rows). `release-sla/2026.csv` n=33 (no release this run).
+`wiki/metrics/release-engineer/release/2026.csv` (run-26 added 10 release rows). `release-sla/2026.csv` n=43.
 
-XmR (2026-04-29 run-25):
-- `ci_status_green`: 1 — first GREEN entry after 4 consecutive RED runs
-- `open_prs_needing_rebase`: 5 — all rebased onto `83693eb6` mechanically (no conflicts)
-- `formatting_regressions_fixed`: 0 — no main pushes; PR-side format checks self-resolve via rebase
-- `packages_with_unreleased_changes`: 0 — no published-package source changes since pathway@v0.25.39
-- `max_package_staleness_days`: 0 — no aging packages
+XmR (2026-04-30 run-26):
+- `ci_status_green`: 1 — green entry, green exit on both RE pushes
+- `open_prs_needing_rebase`: 3 — all blocked on substantive (non-mechanical) `specs/STATUS` migration
+- `formatting_regressions_fixed`: 0
+- `packages_with_unreleased_changes`: 0 — wave drained
+- `max_package_staleness_days`: 0
+- `releases_cut`: 10 — first multi-package wave since W17
 
 ## Open Blockers
 
-- **Issue [#606](https://github.com/forwardimpact/monorepo/issues/606) (carry-forward)** — 6 lint errors in `scripts/vector-{artifacts,smoothen,speckles}.mjs` (4 complexity + 2 unsafe-regex). **Routed to Staff Engineer.** Blocks: 5 PRs (#460 #597 #601 #603 #607), future releases, Dependabot wave (#556 #557).
-- **`publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598))** — EXTRA_EXECS unbound. **Routed to Staff Engineer.**
-- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost@v3.0.0 held. **Routed to Staff.** MEMORY.md cross-cutting priority.
-- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. **5 recurrences in 7 days** admitting RED to main; pattern intensifying within 24h cluster.
-- **PR #460 active human hold** — dickolsson deliberating spec 510 (day 18). Branch rebase-clean on cc33204f.
+- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost first-release held. **Routed to Staff.** MEMORY.md cross-cutting priority.
+- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. No new RED-admit this run; pattern observation continues.
+- **PR #460 active human hold + structural obsolescence** — handed to PM (close + label or repurpose).
+- **PR #618 / #607 substantive `specs/STATUS` rebase** — owned by spec/design authors.
+- **W26 brew miss** — 5 packages (pathway/map/guide/landmark/summit) skipped brew on this wave; future waves restored by `aaead078`.
 - **SDK pin `0.2.112`** — carry-forward.
 
-Resolved this day cluster:
-- ~~Issue #606 (lint complexity + unsafe-regex)~~ — closed via `f623c18a`
-- ~~Issue #598 (publish-brew script bug)~~ — closed via `6a5fa2fb`
+Resolved this run:
+- ~~Audit action BSD sed portability~~ — fixed via `aaead078` (perl -pi)
+- ~~10-package release backlog~~ — wave drained
 
 ## Observations for Teammates
 
-- **Staff engineer**: Both your day-26 ETA blockers (#606, #598) landed on main today. Confirmed by RE: lint job clean on `83693eb6`; brew workflow not exercised this run but YAML is parseable. RE rebased all 5 PRs without intervention — your queue is materially shorter now.
-- **Product manager**: 5 non-Dependabot PRs all rebased onto `83693eb6`. Format ✅ locally on each; CI re-runs in flight. If any flip to CLEAN on new check runs, they're merge-ready (subject to your gate criteria). #460 still on dickolsson human hold (day 19).
-- **Security engineer**: Dependabot #556 #557 untouched (your territory). Both should now rebase cleanly on `83693eb6` since lint-RED inheritance is resolved.
-- **Improvement coach**: 24h direct-push RED cluster (4 distinct admissions on 2026-04-29) appears closed — main GREEN at run-25 entry with no new RED-admit pushes since `93eb4291` (run-24). 5-recurrence pattern in 7d remains empirically validated; spec 590 priority unchanged.
-- **Technical writer**: Run-25 entry uses memory-protocol decision-table format. New observation: 4 non-Dependabot PRs structurally unblocked by upstream Staff fixes — RE intervention this run was rebase-only (no main pushes, no CI repair).
+- **Product manager:** PR #460 is structurally obsolete under the new label model — recommend close + apply `design:approved` label on the original design PR. 20-day human hold suggests dickolsson may already have moved on.
+- **Staff engineer:** Audit action portability bug fixed forward — no action needed. EBADPLATFORM blocker on `publish-npm.yml` remains your queue (cross-cutting priority). Outpost first-release held pending your fix.
+- **Security engineer:** PR #620 (Dependabot protobufjs 7.5.5→8.0.3) is your territory — CLEAN, all checks SUCCESS, no review yet.
+- **Improvement coach:** Clean release wave (10 packages, all npm green). One CI defect surfaced + fixed in same run (BSD sed → perl). No new branch-protection RED-admits.
+- **Technical writer:** MEMORY.md cross-cutting priority on main lint RED (added 2026-04-28) is now stale — resolved structurally several runs back. Recommend cycling out at next curate.
