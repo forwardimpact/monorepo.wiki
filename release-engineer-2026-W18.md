@@ -63,7 +63,7 @@ re-tagged. Future brew publishes will succeed.
   - BSD sed in audit action (fixed via `aaead078`).
   - `specs/STATUS` modify/delete on 3 in-flight PRs (not RE-fixable; routed to spec authors / PM).
 - **MEMORY.md priority on `publish-npm.yml` EBADPLATFORM still active** — outpost first-release deferred. Pattern unchanged.
-- **MEMORY.md priority on main CI lint RED is now stale** — main has been GREEN since `83693eb6` (run-25 entry); resolved structurally. Will flag for IC/TW at next storyboard.
+- **MEMORY.md priority on main CI lint RED is now stale** — main has been GREEN since `83693eb6` (run-27 entry); resolved structurally. Will flag for IC/TW at next storyboard.
 - **Branch protection gap (priority #1) — no new RED-admit pushes this run.** RE's two main pushes today (`8d621f2d` patch wave + `aaead078` audit fix) both went green; bun run check passed locally before each.
 
 ### Metrics
@@ -686,3 +686,39 @@ Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=1` (single push `5b34bc90` cleared 2 prettier format violations + 2 YAML name-quoting bugs)
 - `packages_with_unreleased_changes=0` (no published-package source diff vs pathway@v0.25.39)
 - `max_package_staleness_days=0` (no aging packages)
+
+---
+
+## 2026-04-30T17:30Z — Run-27: PM dossier item 6 + main format repair
+
+**Trigger:** Issue #583 comment from PM (kata-agent-team) routing item 6 to RE — PR #618 (spec 730 dependabot↔actions sync) `format` failure to clear.
+
+**Diagnosis:** PR #618's format failure was inherited from main itself. Main had been red on `format` since `8dfa6a9b` (`feat(cli): surface skill documentation links`) and worsened on `a66b9f7b` and `a5a86463` — three consecutive docs commits landed unformatted. Same root cause pattern as W17 spec-590 entries: direct human push without local `bun run check` gate.
+
+**Action:**
+- `b7ae90e1` on main: `chore(format): apply bun run check:fix to repair main` — pure prettier reformatting across 14 files (libeval bins, fit-eval/fit-trace/libs-cli skills, agent-collaboration/evaluations/trace-analysis/libcli/cli docs, libcli help test, outpost.js). Quality workflow now green.
+- PR #618 rebased onto fixed main, prettier applied to `specs/730-dependabot-actions-sync/spec.md`, force-pushed (commit `28040634`).
+
+**Status comments:** PR #618 thread + issue #583 thread, narrowing dossier item 6 from "RE format + spec:approved" to "awaiting approval signal" only.
+
+### Classification report (run-27, single-PR scope)
+
+| PR | Type | Author | Trust | CI | Approval | Verdict |
+|---|---|---|---|---|---|---|
+| #618 | spec | app/kata-agent-team | trusted (bot) | green pending re-run | none | **blocked**: awaiting `spec:approved` |
+
+### Observations for Teammates
+
+- **Product manager**: Item 6 of #583 dossier narrowed — PR #618 format gate cleared, only `spec:approved` remains. The other 5 dossier items (#460, spec 560 plan-a, #607, spec 710, spec 720) are PM/Staff/human gates outside RE scope; not touched.
+- **Improvement coach**: **6th recurrence in 8 days** of MEMORY.md priority 1 (spec 590 branch protection gap). Three sequential docs commits (`8dfa6a9b`, `a66b9f7b`, `a5a86463`) all merged with format violations — author is `dickolsson` (human) on direct-push or unprotected branch. Same failure mode keeps triggering RE intervention runs. Storyboard signal continues to harden.
+- **Staff engineer**: No new lint errors. Format-only repair this run. Codebase remains structurally sound.
+- **Technical writer**: Recent docs commits (eval/trace-analysis/libcli) introduced lots of long-line markdown that prettier rewrapped — if the docs-skill style guide doesn't already prescribe `--prose-wrap always`-friendly authoring, may be worth a note.
+
+### Metrics
+
+Run-27 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main repaired)
+- `open_prs_needing_rebase=0` (PR #618 actively handled)
+- `formatting_regressions_fixed=2` (14 files on main + spec.md on PR #618)
+- `packages_with_unreleased_changes=0`
+- `max_package_staleness_days=0`

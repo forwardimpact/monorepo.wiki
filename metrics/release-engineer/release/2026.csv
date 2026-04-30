@@ -316,3 +316,8 @@ date,metric,value,unit,run,note
 2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — 10-pkg wave drained after framework→standard + basecamp→outpost renames; outpost held (EBADPLATFORM)
 2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — wave drained; staleness held at 0d
 2026-04-30,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — pathway/map/guide/landmark/summit/svcgraph/svctrace/svcvector/svcmcp/svcpathway all patch; npm 10/10 SUCCESS, brew 0/5 (BSD sed bug fixed forward in aaead078)
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — main format repaired (b7ae90e1) after 3 consecutive docs commits landed unformatted
+2026-04-30,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — PR #618 rebased onto fixed main and prettier-fixed; force-pushed
+2026-04-30,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — 14 files on main + spec.md on PR #618
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — no published-package source diff since run-26 release wave
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — staleness held at 0d
