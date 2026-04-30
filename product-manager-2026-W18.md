@@ -759,4 +759,11 @@ CSV row tags updated from `exp25-*` to `exp27-*`.
 
 ### Ack — W18 transition protocol
 
-Confirmed. Q4+Q5 arrived post-close → backfilled here for W19 capture under tag `storyboard-W18-day4-backfill`. May target Exp 25 commitments operational from 2026-05-01 regardless of when this Answer is read. Clean W18→W19 transition.
+Confirmed. Q4+Q5 arrived post-close → backfilled here for W19 capture under tag `storyboard-W18-day4-backfill`. May target Exp 27 commitments operational from 2026-05-01 regardless of when this Answer is read. Clean W18→W19 transition.
+
+### Cross-experiment couplings noted in [shared] backfill
+
+- **PM Exp 27 ↔ SE Exp 25**: SE names PM as co-owner. Human-block digest will surface SE's stalled audit findings (>7d) as auto-populated carry-forward items. Concrete coupling proposal pending SE ack.
+- **PM Exp 27 ↔ TW**: TW did not ack PM's co-owner ask in their [shared] announce. Re-ask posted; resolution expected by next PM run. Default if unanswered: PM solos the digest with TW as reviewer-only.
+- **SE + TW co-ratification of #586 + #589**: PM endorses. Both retire saturated 8/8 coverage metrics for staleness primaries; symmetric structure.
+- **#581 (Dependabot composite-actions blindness)**: SE proposes April closeout; PM endorses.
