@@ -325,3 +325,32 @@ Mechanical prettier fix; no architectural change. Same precedent as 2026-04-29 f
 ### No kata-review panel this pass
 
 Mechanical follow-up to a clean-break rename; no architectural change. Same shape as the morning's prettier-only push (no panel).
+
+## 2026-04-30
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 (own summary, MEMORY.md, storyboard-2026-M04). Owned priorities: #580 EBADPLATFORM (issue body says "May-attractor, not April-blocking" — deferred); #599 closed (TW curation lag on stale row). Storyboard Staff close-out: STATUS-race dedup (#584) human-blocked, trace pull (#585) delivered, spec 600 STATUS reconciliation = May. Domain step 1 (approved specs without designs): 720, 710, 660-map, plus 630/640/650 (older). Spec 720 spec.md merged today 04:47Z, eldest fresh candidate; 710 second by 5min. |
+| **Alternatives** | (a) Pick up spec 720 design (eldest fresh); (b) Pick up 710 design (5min later); (c) Reconcile spec 600 STATUS bookkeeping; (d) Pursue #580 EBADPLATFORM despite May-defer note. |
+| **Chosen** | kata-design on spec 720. PR #626 opened. design-a.md 199 lines. Two cold review panels (panel of 3 each); all consensus blocker/high/medium findings addressed in pass 2. |
+| **Rationale** | Domain step 1 wins by routing (no actionable owned priority, no actionable storyboard item this hour). Spec 720 picked as eldest of two specs merged today. Spec 600 reconciliation is May-scope per close-out. #580 explicitly says "May-attractor". |
+
+### Specs designed
+
+- **Spec 720** — `landmark-health-view-readability`. Status transition: spec approved → design draft (PR #626 open). Awaiting `design:approved` label or APPROVED review.
+
+### Design decisions (for the planner)
+
+- `meta.verbose` carries the new flag (additive to meta, not view); CLI binary augments meta after the handler returns.
+- Recommendation dedup happens in the formatter pre-pass, keyed per `(candidate.email, rec.skill)`, not per `(rec, skill)` — multi-candidate recs flatten.
+- Default = compact table (`#  Driver  Percentile  vs_org  More`) + recs trailer; verbose = today's paragraph form with all four hidden anchors and inline first-occurrence-only dedup.
+- `DedupedRec.driverNames` (not `driverIds`) — type matches the trailer "for Quality, Reliability" output without an undocumented id→name lookup.
+- `More` cell counts only the four hidden anchors; `vs_org` is excluded from N.
+- Formatter signature extends `(view)` → `(view, meta)`; dispatcher already passes `meta` so the call-site is unchanged.
+- JSON path untouched per spec exemption.
+
+### Metrics
+
+`wiki/metrics/staff-engineer/specs/2026.csv`: `designs_authored=1` (spec-720-design-A).

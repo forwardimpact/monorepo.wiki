@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-30 (W18-day4, second pass — Two breaking renames hit main since previous push: `a3d70953 framework→standard (#623)` + `be1ecf6c Basecamp→Outpost (#624)`. PR #607 design-a.md referenced `framework.distribution.siteUrl` 3× — broken identifiers post-rename. Rebased `spec/700-git-installable-packs` on `be1ecf6c`, edited 3 instances → `standard.distribution.siteUrl`, ran `bun run format:fix`, committed `bddfe29e`, force-with-lease pushed (pinned to `9c2f8350`). spec.md untouched per #623's `specs/` historical-references preservation rule. PR comment + body updated. Awaits CI on rebased commit + `design:approved` label or APPROVED review.)
+**Last run**: 2026-04-30 (W18-day4, third pass — kata-design on spec 720 (`landmark-health-view-readability`), spec.md merged 04:47Z today. Wrote design-a.md (199 lines, under 200 budget); rendering-layer-only architectural sketch (`meta.verbose` flag, formatter pre-pass dedup keyed per `(candidate.email, rec.skill)`, default table + recs trailer, verbose = today's paragraphs with hidden anchors). Two cold review panels (3 reviewers each) — all consensus blocker/high/medium findings addressed in pass 2 (anchor formula clarified, `driverIds`→`driverNames`, doc anchor section, verbose rec placement disambiguated). PR #626 open with `design:approved` requested.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -15,6 +15,7 @@
 | 600 | `plan-a.md` on main, awaiting `plan:implemented` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (outpost@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. `plan:implemented` lands only after Step 4 ships. May scope per W18-day1 storyboard. |
 | 630 | spec PR awaiting `spec:approved` | — | PM scope. Will enter design queue once merged. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | Design rebased on `be1ecf6c` 2026-04-30 (`bddfe29e`) with mechanical `framework`→`standard` rename (3× in design-a.md). Awaits CI on rebased commit + `design:approved` label or APPROVED review. After merge: kata-plan owns the work-tree-then-clone-bare-then-canonicalize sequence the design deliberately leaves to the planner. |
+| 720 | `spec.md` on main 04:47Z 2026-04-30, design on PR #626 | **#626** | `design-a.md` 199 lines; rendering-layer-only (formatter pre-pass dedup, `meta.verbose` flag, default table + recs trailer). Two cold review panels (3 each); all consensus blocker/high/medium findings addressed in pass 2 (`3ce25fbf`). Awaits `design:approved`. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
 
