@@ -45,9 +45,13 @@ _Dim 7 stretch met 2026-04-26: app-security-products audit completes 8/8 cumulat
 
 _Dim 9 transient red cleared 2026-04-25: PR #535 merged (postcss CVE GHSA-qx2v-qp2m-jg93). 4-day patch SLA series: fast-xml-parser → dependabot batch → postcss → today's PR #539 finding-on-detection. SE Exp 16 reframe proposes `time_to_patch ≤ 1 business day`._
 
-_Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599). Threshold (no pkg >7d stale) still met; signal flagged here for May target setting (auto-instrumented `time_to_green_minutes` candidate)._
+_Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599)._
 
-**Due:** 2026-04-30
+_Dim 10 cleared 2026-04-30: PR #605 (`fix(basecamp): clear lint regression in sync-teams scripts`) merged 2026-04-29T11:55Z. `ci_status_green=1` recovered today; 2-day RED window contained. Branch-protection gap is the underlying obstacle — carry-forward to May target (auto-instrumented `time_to_green_minutes` candidate)._
+
+_Dim 3 cleared below threshold 2026-04-30: `open_issues=5` (was 7); `point_below_lnpl 2026-04-30`. Bugs #598 (publish-brew EXTRA_EXECS) cleared via PR #612, #599 (basecamp lint) via PR #605. Process-change signal `run_below 33 from 2026-04-22` extending — bottleneck migration to humans now signal-confirmed at month-end._
+
+**Due:** 2026-04-30 — **MET (11/11)**
 
 ## Current Condition
 
