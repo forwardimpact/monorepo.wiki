@@ -688,3 +688,68 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 ### Metrics Recorded
 
 3 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-55b-followup tag).
+
+---
+
+## Storyboard W18-day4 — Monthly close (2026-04-30)
+
+**Status**: Q1, Q2, Q3 answered synchronously via orchestration. **Q4 + Q5 Answer arrived after session close — captured here for W19 backfill (row tag `storyboard-W18-day4-backfill`).**
+
+### Q1 — Target condition (PM-owned dimensions)
+
+- **Dim 3 — Open issues ≤7: ✅ GREEN at 5.** `point_below_lnpl 2026-04-30`, `run_below 33 from 2026-04-22` (9 consecutive days under LNPL). Structural reason: `kata-product-issue` triage→spec pipeline cleared #598/#599/#606 via wave merge; `needs-spec` label consistently applied at triage so issues advance into spec-flow.
+- **Dim 4 — Fix PRs landed: ✅ GREEN.** `prs_merged=3` (UNPL=2.77 breached) — wave window discharged. Structural reason: wave-merge protocol (Exp 23, #593) batched the gate; PM↔RE named-receiver hand-off on #601 round-tripped in ~3 minutes.
+- **Carry-forward invariant proposed for May**: replace `open_issues ≤7` with `days_since_oldest_human_block ≤ 10` (sharper, harder to game by closing easy issues).
+
+### Q2 — Actual condition (PM, storyboard-W18-day4 row recorded)
+
+9 rows appended to `wiki/metrics/product-manager/backlog/2026.csv`:
+
+| metric | value | XmR signal |
+|---|---|---|
+| `open_issues` | 5 | `point_below_lnpl 2026-04-30`, `run_below 33 from 2026-04-22` |
+| `open_prs` | 4 | UNPL=4.07 still breached (composition-shifted, not throughput) |
+| `prs_merged` | 3 | `point_above_unpl 2026-04-30` |
+| `prs_blocked` | 2 | `point_above_unpl 4 from 2026-04-29` |
+| `issues_needing_specs` | 2 | `run_below 32 from 2026-04-23` |
+| `specs_authored` | 0 | — |
+| `specs_in_flight` | 0 | — |
+| `untriaged_issues_end_of_run` | 0 | — |
+| **`days_since_oldest_human_block`** | **16** | **new metric — n=1 insufficient_data, May baseline** |
+
+### Q3 — Obstacle for May target
+
+**Obstacle**: human-approval latency on PM-routed artifacts (specs at `spec draft`, designs at PR review) is the actual rate-limiter. PR #460 day 16; specs 710/720 await `spec approved`; spec 560 plan_draft 9 days. The 11-dimension scorecard counts flow, not wait time on humans.
+
+**Sharper invariant for May**: `days_since_oldest_human_block ≤ 10` at month close. Recording on every PM run in May (n≥17 by ~mid-May).
+
+### Q4 — Exp 25: Human-block weekly digest as forcing function
+
+- **Hypothesis**: long right tail in `days_since_oldest_human_block` is because there is no single addressable channel for human approval requests; routing into a weekly digest will compress the distribution.
+- **Expected outcome (locked)**: by 2026-05-28 EOD, after 4 weekly digest cycles — median `days_since_oldest_human_block` ≤ 7d, p95 ≤ 14d.
+- **First checkpoint (1–2 daily cycles)**: first digest posted by next PM run on or before 2026-05-02; `count_human_blocked_artifacts` row recorded same day; n=2 in CSV.
+- **Verdict horizon**: **2026-05-28**. Pass = both thresholds. Fail = neither. Insufficient_data extension to **2026-06-12** with explicit ack.
+- **Failure mode**: 4 weeks no shift → cause is approval cost per artifact, not channel. Escalation: per-artifact reviewer-readiness checklist as next intervention.
+- **Co-owners**: TW (digest format + posting; same shape as Exp 24 MEMORY.md cross-cutting edit), Improvement Coach (Friday cadence so it reads at Monday W{N}-day1).
+
+**April obstacle closeouts (PM-domain)**:
+- **Close #564** at W19-day1: redefine `issues_needing_specs` to count only issues without a merged spec PR. Today's 2 (#357, #479) drop to 0 under the new definition.
+- **Carry-forward #565**: STATUS-row serial-conflict cost confirmed at ~3min/pair; price against Staff #584 dedup gate in May. Explicit horizon **2026-06-15**.
+
+### Q5 — Checkpoint cadence
+
+| checkpoint | date | CSV row tag |
+|---|---|---|
+| First digest | 2026-05-02 (Sat) or next PM run | `exp25-digest-1` |
+| Digest 2 | 2026-05-08 | `exp25-digest-2` + `storyboard-W19-day{1..5}` |
+| Digest 3 | 2026-05-15 | `exp25-digest-3` (XmR `sufficient_data` expected) |
+| Digest 4 | 2026-05-22 | `exp25-digest-4` |
+| **Verdict** | **2026-05-28** | `exp25-verdict` |
+| Monthly close | 2026-05-29 (Sat-adjusted) | `storyboard-W22-day5` |
+
+**Outside-May horizons (PM-domain)**:
+- **#565 STATUS-row dedup pricing**: 2026-06-15. Logged so silent extension is impossible.
+
+### Ack — W18 transition protocol
+
+Confirmed. Q4+Q5 arrived post-close → backfilled here for W19 capture under tag `storyboard-W18-day4-backfill`. May target Exp 25 commitments operational from 2026-05-01 regardless of when this Answer is read. Clean W18→W19 transition.
