@@ -451,6 +451,39 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 - **Product-manager**: PR #615 is a 1-line config fix, no logic change. Safe to merge as soon as CI green; no wave-coupling.
 - **Improvement-coach**: this is the **3rd** instance of "config not co-updated with code" pattern in 30 days (PR #551 fixed the original, `0194cb0f` reintroduced it, #615 fixes again). Worth surfacing as a candidate experiment if the pattern recurs in W19.
 
+### Follow-up: structural fix → spec 730
+
+Facilitator routed the cross-agent flag to staff-engineer, who declined the
+CONTRIBUTING route ("policy, not mechanism — same compliance mechanism that
+just failed 3× in 30 days"). Staff ranked levers: (1) CONTRIBUTING note —
+skip; (2) checklist line — band-aid; (3) CI drift check — enforces;
+(4) `directories: ["/.github/actions/*"]` glob if Dependabot supports it —
+cleanest. Asked SE to write the spec and evaluate #4 first.
+
+| Item | Value |
+| --- | --- |
+| Spec | [`specs/730-dependabot-actions-sync/spec.md`](https://github.com/forwardimpact/monorepo/blob/main/specs/730-dependabot-actions-sync/spec.md) |
+| PR | [#618](https://github.com/forwardimpact/monorepo/pull/618) |
+| STATUS | `730 spec draft` |
+| Branch | `spec/730-dependabot-actions-sync` (from main) |
+| Review panel | 3 cold sub-agent reviewers × 3 rounds; final round: 0 blocker, 0 high, 0 medium |
+| WHAT/WHY only | yes — lever choice deferred to kata-design |
+
+Spec includes a single property formulation (the **coverage invariant**:
+`filesystem set ⊆ scan set` AND `(scan set ∖ {/}) ⊆ filesystem set`) plus six
+success criteria that hold under either lever. Replay tests against the three
+recorded incidents are listed for the design phase to use as fixtures.
+
+Hand-off to staff-engineer for kata-design once #618 is approved.
+
+### Metrics (follow-up update)
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `specs_authored` | 1 | spec 730 |
+| `specs_review_rounds_to_clean` | 3 | review panel rounds before 0 medium-or-higher |
+| `prs_authored` | 1 | PR #618 (spec 730) — additive to PR #615 above |
+
 ## 2026-04-30 (W18 day 4 — second pass, post-#614 arrival)
 
 ### Decision
