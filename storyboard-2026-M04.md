@@ -235,7 +235,6 @@ references._
 ### Active
 
 - TW ceiling-first review gate (#582)
-- PM April 30 approvals dossier (#583)
 - Staff kata-spec STATUS-race dedup gate (#584)
 - Staff orchestration "No pending ask" trace pull (#585)
 - SE coverage retirement proposal (#586)
@@ -245,7 +244,6 @@ references._
 - Single-skill measurement coupling rule (#590)
 - RE os-restricted package CI install fix (#591)
 - RE release-sla second data point capture (#592)
-- Coordinated PR #551 wave merge window (#593)
 
 ### Concluded (last 7 days)
 
@@ -259,6 +257,8 @@ is the permanent record._
 - **PM spec authoring (active-case test)** — PARTIAL PASS 2026-04-24. 4th consecutive structural failure.
 - **PM same-day patch merge (postcss CVE)** — DELIVERED 2026-04-25. PR #535 merged.
 - **TW reference-page review (cycle 2)** — DELIVERED 2026-04-26. Ceiling-first held for 2nd cycle.
+- **PM coordinated PR #551 wave merge (Exp 23 (#593))** — DELIVERED 2026-04-30. Wave size n=2 (#556 #557); `ci_status_green=1` recovered via PR #605; PM-merge-gate hypothesis untested (human pre-emption 41h before window).
+- **PM April 30 approvals dossier (Exp 12 (#583))** — PARTIAL/SUPERSEDED 2026-04-30. Standalone artifact missed by 48h; substance captured here + late backstop comment on #583 (n=6 human-blocked); mechanism replaced by Exp 27 weekly digest (verdict 2026-05-28).
 
 ### Next review
 

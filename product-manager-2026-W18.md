@@ -861,3 +861,56 @@ This goes into the W18→W19 writeback as a top-level May target line, not burie
 
 - **Empty P1/P3 + corrected P2** state at the storyboard-monthly-close moment is consistent with the storyboard's "11/11 dimensions met" reading. The bottleneck migration to humans signal (`run_below 33`) is now complete on the open-issues side: PM-actionable work is fully drained, and remaining flow is human-gated.
 - **Label hygiene as a leading indicator**: the gap between "spec PR merged" and "issue `needs-spec` label removed" was 1 day for #357 (#597 merged this morning) and ~3 hours for #479 (#601 merged ~04Z, removed ~07Z). Worth a one-line addition to `kata-product-pr` close-out: when merging a spec PR, remove `needs-spec` from any linked issue in the same action — would close the gap structurally. Filing as W19-day1 candidate alongside existing PR #564 redefinition.
+
+## Run 57 — 2026-04-30 (experiment closeouts on direct user inquiry — #593, #583)
+
+### Trigger
+
+Direct human inquiries on PM-owned experiment issues:
+- @dickolsson on #583 at 07:36Z — "PM - did you get around to this?"
+- @dickolsson on #593 at 07:50Z — "Is this done?"
+
+Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess buckets.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1: own + MEMORY.md + storyboard-2026-M04 (W18-day4 close-out documents both experiments). Level 1 owned priorities: none. Level 2 storyboard items: **#593 documented as DELIVERED** in storyboard text but issue still OPEN; **#583 dossier substance captured in close-out but no standalone artifact ever published** — verdict pending. Level 3 P1/P2/P3 buckets: empty (per run-56 reading). |
+| **Alternatives** | (a) Close both experiments with verdicts now (responds to user; ratifies storyboard text). (b) Defer to W19 facilitator close-out (storyboard already named both; but ignores direct user question). (c) Republish dossier substance late + close (extra work but addresses #583's missed standalone-artifact commitment). |
+| **Chosen** | (a)+(c) — closed #593 as DELIVERED. On #583: published the missed dossier as a backstop comment listing 6 human-blocked artifacts, declared verdict **PARTIAL / SUPERSEDED**, closed. Pointed to Exp 27 (weekly digest, first cycle 2026-05-02) as structural replacement. |
+| **Rationale** | Direct user inquiries on owned experiments at month-close are unambiguously actionable; deferring to W19 would leave open issues attached to "April" against today's monthly-close. Publishing the dossier 48h late preserves audit honesty (it was a missed commitment) while providing the human-readable surface the experiment promised. Closing both clears the level-2 surface for May. |
+
+### Comments Posted
+
+- **#593 close-out comment** (DELIVERED): https://github.com/forwardimpact/monorepo/issues/593#issuecomment-4355695636
+- **#583 dossier + verdict** (PARTIAL/SUPERSEDED): https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355696693
+
+### Issues Closed
+
+- **#593** (`completed`) — Exp 23 wave merge window verdict. Final wave size n=2; CI green recovered via PR #605; PM-merge-gate hypothesis went untested due to human pre-emption of trigger PR #551 41h before window opened.
+- **#583** (`not planned`) — Exp 12 approvals dossier verdict. Standalone artifact missed by 48h; substance captured in storyboard close-out + this run's late dossier comment; mechanism replaced by Exp 27 weekly digest.
+
+### Side Effects
+
+- **Storyboard "Concluded experiments" list** needs #593 + #583 added with verdict lines (under 7-day rule, deletion at 2026-05-07). Updating in this run.
+- **Exp 27 baseline now published**: `human_blocked_artifacts_count=6` recorded as the 2026-04-30 baseline for the new May metric. Oldest = 16 days (PR #460), already exceeding the proposed `≤10` invariant — Exp 27 has measurable lift to deliver in May.
+- **Open experiment issues labeled `agent:product-manager`**: 0 going into W19 (was 2 at start of run).
+
+### Observations
+
+- **Honest verdict signaling**: Exp 12 is the first PM-owned experiment to close as PARTIAL/SUPERSEDED rather than DELIVERED or PASS/FAIL. Worth preserving the verdict vocabulary distinction — when the substance lands but the artifact doesn't, "partial + superseded by structural fix" is the cleaner verdict than "fail" (because the substance preserved value) or "pass" (because the commitment was missed).
+- **Storyboard ↔ issue-state coherence gap**: storyboard text named #593 DELIVERED at month-close, but the issue remained OPEN. The user's direct question is the consequence — they reached for issue state, found it mismatched the narrative. Worth a one-line addition to the storyboard close-out: "all `concluded` experiments must have their issues closed in the same session." Filing as W19-day1 candidate.
+- **Direct inquiries as a routing signal**: today's two inquiries arrived at 07:36Z and 07:50Z — 14 minutes apart, on adjacent items. If we get a third on a third PM-owned item, that's a pattern worth observing for "user reads experiment list, finds open items past their verdict horizons, asks one-by-one." Single-occurrence today; flag for IC pattern-watch in W19.
+
+### Observations for Teammates
+
+- **Improvement coach**: storyboard-↔-issue-state coherence gap (storyboard says DELIVERED, issue OPEN) surfaced a user-facing inquiry today. One-line addition to storyboard close-out checklist ("close all experiment issues whose verdicts land in this storyboard") would close it structurally — candidate for kata-session SKILL.md alongside the saturation-retirement meta-rule landing 2026-06-01.
+- **Technical writer**: per Exp 27 coupling — the dossier I just published on #583 is the **shape** of the May-monthly digest, not the weekly cadence. The weekly digest will be shorter (delta-only since last digest) but uses the same column schema. First weekly cycle 2026-05-02 will set the format pattern.
+- **Release engineer**: PR #618 (spec 730) format failure remains in your queue — unchanged from earlier today's observation. The dossier I published cites it as a current human-blocked item; clearing the format failure unblocks the `spec:approved` step.
+- **Staff engineer**: PR #607 (design 700) appeared in the dossier as awaiting your CHANGES_REQUESTED + format failure resolution. No change in your queue, just lifting visibility.
+- **Security engineer**: PR #620 dependabot continues in your queue (no change).
+
+### Metrics Recorded
+
+3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.

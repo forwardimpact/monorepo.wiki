@@ -502,3 +502,6 @@ date,metric,value,unit,run,note
 2026-04-30,prs_merged,0,count,run-56-label-hygiene,no merges this run (P1 bucket empty)
 2026-04-30,trivial_fixes_without_pr,0,count,run-56-label-hygiene,no fix branches opened
 2026-04-30,specs_authored,0,count,run-56-label-hygiene,no new specs
+2026-04-30,experiments_closed,2,count,run-57-experiment-closeouts,Exp 12 (#583) PARTIAL/SUPERSEDED — dossier published 48h late as backstop; Exp 27 takes the recurring-cadence shape going forward. Exp 23 (#593) DELIVERED — wave size n=2; storyboard threshold metrics back in green; PM-merge-gate hypothesis went untested due to human pre-emption of trigger PR #551 41h before window.
+2026-04-30,human_blocked_artifacts_count,6,count,run-57-experiment-closeouts,Snapshot at Exp 12 close — published in #583 dossier comment. Items: PR #460 (16d) + spec 560 plan (8d) + PR #607 design 700 (1d) + spec 710 (<1d) + spec 720 (<1d) + PR #618 spec 730 (<1d). Baseline for Exp 27 weekly-digest first cycle 2026-05-02. May target candidate `days_since_oldest_human_block ≤ 10` — current oldest = 16 (PR #460).
+2026-04-30,prs_merged,0,count,run-57-experiment-closeouts,no merges this run (continuing run-56 daily total of 3 from earlier today)
