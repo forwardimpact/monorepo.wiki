@@ -1,12 +1,12 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-30 (W18 day 4 early UTC — patched new GHSA-p7fg-763f-g4gf in `@anthropic-ai/sdk` via PR #613, opened end of W18-day3)
+**Last run**: 2026-04-30 (W18 day 4 — investigated PR #556 Dependabot auto-close; found regression of PR #551 supply-chain coverage in `dependabot.yml` after commit `0194cb0f`; PR #615 opened to restore)
 
 ## Current State
 
 - **open_vulnerabilities**: 1 → **0 once PR #613 merges** (GHSA-p7fg-763f-g4gf moderate; `@anthropic-ai/sdk <0.91.1`; advisory landed mid-day after morning clean read)
 - **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — MERGEABLE / 7-of-7 green, **CI cached 2026-04-27T16:19Z, pre-`fcfea167` lint regression** (rebase will inherit RED)
-- **open_prs_se_authored**: 2 (#603 publish-brew audit gate; **#613 @anthropic-ai/sdk override bump** — verified locally clean: bun audit, format, lint, libeval+guide tests 303/303)
+- **open_prs_se_authored**: 3 (#603 publish-brew audit gate; #613 @anthropic-ai/sdk override bump; **#615 dependabot.yml coverage restore** — `kata-action` path dead after `0194cb0f`, replaced with `kata-action-{agent,eval}`)
 - **days_since_topic_audit**: 0 (npm-dependencies revisit today)
 - **days_since_oldest_audit**: 9 (`credential-leak-prevention` 2026-04-20; margin 21d to proposed 30d ceiling per Exp 15)
 - **audit_topics_covered_ever**: 8/8 ✅ (stretch held 7 days; 2/8 revisited)
@@ -37,7 +37,7 @@
 - **hono@4.12.14** — fast-moving; @hono/node-server now at 2.0.0 (PR #526).
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround.
-- **upload-artifact@v4** — 3 majors stale. Will auto-bump once PR #551 lands and Dependabot scans `.github/actions/kata-action/`.
+- **upload-artifact@v4** — 3 majors stale (latest v7.0.1). 5 refs in `kata-action-eval/action.yml` + `website-{kata,fit}.yaml`. PR #556 (v4→v7 in old `kata-action/`) auto-closed 2026-04-30 because the path was deleted in commit `0194cb0f`. **PR #615** restores Dependabot scanning of the successor `/.github/actions/kata-action-{agent,eval}` paths so a fresh bump can be auto-proposed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Out of `actions-supply-chain` scope; flag for future audit.
 
 ## Open Blockers

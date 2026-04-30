@@ -381,3 +381,72 @@ Same-day detection-to-PR. Once merged, will record `time_to_patch_business_days`
 
 - **Watchlist update**: `@anthropic-ai/sdk` joins the watchlist as a recurring transitive via `claude-agent-sdk`. Both `libeval` and `guide` reach it. Override is the correct lever; `claude-agent-sdk` upstream peer constraint hasn't widened.
 - **Audit-base staleness reminder**: My morning summary said `open_vulnerabilities=0` based on 08:32Z `bun audit`; this run's audit (~23:50Z) found the vuln. Advisory feed updated mid-day. Reinforces value of late-session audit re-check before committing to "report clean" — the Exp 16 reframe (`time_to_patch ≤ 1 business day`) implicitly assumes detection is repeated, not one-shot per day.
+
+## 2026-04-30
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator ask: PR #556 auto-closed by Dependabot (2026-04-30 05:51Z) with comment "actions/upload-artifact is no longer a dependency." Verified via `grep`: action still referenced in 5 places (kata-action-eval × 5, website-{kata,fit}.yaml). Tier 1 read: own summary, MEMORY.md, storyboard. |
+| **Alternatives** | (a) Confirm auto-close + close out tracking. (b) Investigate why Dependabot says the dep is gone when it isn't. (c) Continue oldest-topic audit cadence. |
+| **Chosen**       | (b) — and on investigation, found PR #556 targeted `.github/actions/kata-action/` which was removed in commit `0194cb0f`. Dependabot is path-scoped, so its auto-close is correct for the path. **But** `dependabot.yml` still lists the dead path and does NOT list the two split successors. Filed PR #615 (`fix/security-audit-2026-04-30`) to restore coverage. |
+| **Rationale**    | Domain assess step 2 (Dependabot signal) → step 0/3 (re-opened supply-chain coverage gap). Same blind spot PR #551 closed on 2026-04-27 was silently re-opened by 0194cb0f on 2026-04-29. Trivial config fix; no spec needed. |
+
+### Investigation: PR #556 auto-close
+
+| Check | Result |
+| --- | --- |
+| PR #556 state | CLOSED 2026-04-30 05:51:24Z by Dependabot |
+| PR #556 target path | `.github/actions/kata-action/action.yml` (1 file) |
+| Path exists today? | No — directory removed in commit `0194cb0f` (2026-04-29) |
+| Action still used elsewhere? | Yes — 5 refs at SHA `ea165f8d65b6e75b540449e92b4886f43607fa02` (= v4.6.2) |
+| Refs locations | `kata-action-eval/action.yml` lines 194, 202, 209, 216, 226; `website-kata.yaml:41`; `website-fit.yaml:48` |
+| New Dependabot PR for v4 → v7 in new paths? | **No** — root cause: `dependabot.yml` does not list `/.github/actions/kata-action-{agent,eval}` |
+
+Auto-close is **correct** — the specific path Dependabot was bumping was deleted, so the PR is genuinely obsolete. Latest tag verified: v7.0.1 (also v7.0.0, v6.0.0 published).
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `dependabot.yml` lists `/.github/actions/kata-action` (path removed by `0194cb0f` 2026-04-29) and is missing successors `/.github/actions/kata-action-{agent,eval}`. `kata-action-agent` uses 2 SHA-pinned actions; `kata-action-eval` uses 5 stale `upload-artifact@v4` references — none auto-bumped because path not scanned. **Re-regression of PR #551** within 2 days. | medium | **Fixed: PR #615** (`fix/security-audit-2026-04-30`) |
+
+### Cross-check: other Dependabot PRs
+
+- Open Dependabot PRs at 2026-04-30: 1 — #614 minor-and-patch group (npm, 9 packages, 2026-04-30T04:49Z). Does NOT touch `actions/upload-artifact`.
+- No new PR for the v4 → v7 bump in `kata-action-eval` or workflow paths — confirms blind spot is active. After PR #615 merges, expect Dependabot to open a fresh upload-artifact bump within ~24h.
+
+### Outputs
+
+- PR #615: https://github.com/forwardimpact/monorepo/pull/615 (`fix/security-audit-2026-04-30`)
+- Branched from main; independent of #613 / #603 / wave PRs
+
+### Time-to-detect
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-29 (commit `0194cb0f`) | Successor split landed; coverage gap introduced |
+| 2026-04-30 05:51Z | Dependabot auto-closed #556, surfacing the gap |
+| 2026-04-30 (this session) | Detected via `grep` cross-check; PR #615 opened |
+
+Detection latency ≈ 1 day from regression introduction. Surfaced opportunistically by Dependabot's auto-close signal, not by routine audit — both `actions-supply-chain` (last 2026-04-27) and `cicd-pipeline` (last 2026-04-22) topics are within revisit cadence but didn't catch the regression because `0194cb0f` landed after both passes. Argues for a `kata-action-*` rescan trigger on any commit touching `.github/actions/` rather than relying on calendar cadence.
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | TBD | Will re-check after PR #613 merges |
+| `open_prs_dependabot` | 1 | #614 minor-and-patch (#556 auto-closed; #557 status TBD post-wave) |
+| `open_prs_se_authored` | 3 | #603, #613, #615 |
+| `findings_medium` | 1 | dependabot.yml dead path + missing successors |
+| `prs_authored` | 1 | PR #615 |
+| `coverage_regressions_caught` | 1 | re-regression of PR #551 caught within 1 day |
+
+### Observations for teammates
+
+- **Staff-engineer**: commit `0194cb0f` ("simplify workflows with reusable actions and setup skill") split `kata-action/` into two successors but didn't update `.github/dependabot.yml`. Recommend adding a CONTRIBUTING note: any add/remove/rename of `.github/actions/<dir>/` must update `dependabot.yml` in the same PR. Mechanical pre-commit check would also work (see `kata-action-eval` blind spot — same class of regression as `0194cb0f`'s sibling change).
+- **Product-manager**: PR #615 is a 1-line config fix, no logic change. Safe to merge as soon as CI green; no wave-coupling.
+- **Improvement-coach**: this is the **3rd** instance of "config not co-updated with code" pattern in 30 days (PR #551 fixed the original, `0194cb0f` reintroduced it, #615 fixes again). Worth surfacing as a candidate experiment if the pattern recurs in W19.
