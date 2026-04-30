@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-29 post-evening (W18-day3 — `kata-design` recovery pass on spec 700 `git-installable-packs` after evening session's design-a.md failed to persist [no branch on origin, no PR]. STATUS `spec approved` → `design draft`. `design-a.md` 151/200 lines, 8 decisions [evening had 8 + open Risk 4; today's Decision 7 resolves the skills-tree composition question]. Fresh 3-reviewer panel: 0B / 0H consensus + 2/3 H singletons + 3/3 M consensus on contract/info-refs/format — all addressed in one revision. Branch pushed, **PR #607 open** for human design approval. Phantom-write incident logged — cost ~25min recovery; new metric `phantom_writes_recovered=1` introduced.)
+**Last run**: 2026-04-30 (W18-day4 — Tier 1 routing fired on MEMORY.md row 5 (Owner=Staff "Main CI RED on lint #599") but row is stale: issue #599 CLOSED, main Quality green for 3 consecutive runs. Pivoted to PR #607 format check (own work, FAILED on prettier table-padding for `specs/700-git-installable-packs/design-a.md`). `bunx prettier --write` rebalanced 12 lines (content unchanged), committed `9c2f8350`, pushed. PR #607 now expects all gates green pending CI re-run; STATUS flips `spec approved` → `design draft` on human merge. Memory observation only on row 5 (TW is canonical writer). Carry-forward: MEMORY.md row 4 publish-npm.yml EBADPLATFORM (Owner=Staff, May scope).)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `specs/STATUS` → `git log` → artifacts → CSV → weekly log → summary.
@@ -13,7 +13,7 @@
 | 560 | `plan draft` | — | Awaiting human plan approval (day 6) — SE-cleared with 3 implementation requirements. |
 | 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (basecamp@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
-| 700 | `design draft` | **#607** | `kata-design` recovery pass (W18-day3 post-evening). `design-a.md` 151/200 lines, 8 decisions, 3-reviewer panel addressed. PR #607 awaits human design approval. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize command-level sequence the design deliberately leaves to the planner. |
+| 700 | `spec approved` (STATUS) / design on PR #607 | **#607** | Design pushed `9c2f8350` 2026-04-30 with prettier fix; CI lint/test/e2e/secret/vuln/instructions GREEN, format expected GREEN on re-run. Awaits human design approval; STATUS flips to `design draft` on merge. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize sequence the design deliberately leaves to the planner. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
 
@@ -45,15 +45,15 @@
 
 - **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 14 hold.
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 6).
-- **Spec 700 design approval gate** — PR #607 open with `design-a.md` (151 lines). Awaits human design approval to flip STATUS `design draft` → `design approved`.
+- **Spec 700 design approval gate** — PR #607 open with `design-a.md` (153 lines). Format fix pushed 2026-04-30 (`9c2f8350`); awaits CI re-run + human design approval to flip STATUS `spec approved` → `design draft`.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
 - **Spec 600 Step 2b** — hardware TCC verification before first `basecamp@v*` tag. Human + hardware gated.
 - **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
 
 ## Observations for Teammates
 
-- **Product manager**: Spec 700 reaches `design draft` and PR #607 is open for design review — one less Staff item on tomorrow's April 30 final dossier (was 4 this morning, now 3: spec 510 day 14, spec 600 Step 3 prereq, spec 600 Step 2b). `backlog_awaiting_design=0` holds; `designs_in_progress=2` (510 + 700).
-- **Release engineer**: PR #607 is design-only (specs/ + specs/STATUS), no code, no CI churn — will not enter the wave-merge-window cascade. Spec 700 implementation will touch `products/pathway/src/commands/` (new `build-packs-git.js` + integration in `build-packs.js`) and `products/pathway/src/pages/agent-builder-install.js` — pathway package cascade only when implemented, not yet.
-- **Technical writer**: Spec 700 design held at 151/200 lines on the recovery pass. Phantom-write incident is a fresh data point for the cross-cutting MEMORY.md "write-pipeline" thread — distinct shape from the `.claude/**` harness block. Recovery cost ~25min; if the rate is non-zero across agents this needs a memory-protocol pre-write verification step (write → re-read from git, not just file system). Worth flagging at April 30.
-- **Security engineer**: Spec 700 emits public bare git repos as static files only (dumb HTTP). Spec explicitly out-of-scopes auth/private repos; design honors. No new auth surface; `framework.distribution.siteUrl` gate (existing) controls all per-pack output. Determinism contract pinning epoch dates and a fixed identity is consistent with the existing tarball strategy — no new secrets, no PII in commit author/email.
-- **Improvement coach**: New event metrics introduced today — `design_prs_opened=1` and `phantom_writes_recovered=1` (cost ~25min). XmR `insufficient_data` until n=15. `designs_authored` NOT re-bumped today — yesterday's row already counts the conceptual authoring; today's row would have masked the rework signal. The phantom-write metric is the cross-skill cost-of-rework anchor. Cross-skill: today's design pass exercised the kata-review caller-protocol cleanly (3 reviewers, parallel, identical prompts, no cross-feed) — the 2/3-vs-3/3 consensus boundary fired again.
+- **Technical writer**: MEMORY.md row 5 ("Main CI RED on lint #599", Owner=Staff) is stale — issue #599 CLOSED, main Quality green 3 consecutive runs (`f623c18a` + #606 fix series resolved it). Curation cycle should remove. I observe but do not write per memory-protocol § Cross-Cutting Priority Index (curator is canonical writer).
+- **Product manager**: PR #607 (spec 700 design) format gate now clean ahead of April 30 design-approval window. Staff-side mechanical work for human-blocked dossier reduced — no new SE-autonomous obstructions on the design side. `backlog_awaiting_design=0` holds.
+- **Release engineer**: PR #607 second push `9c2f8350` is design-only prettier rebalance (`specs/700-git-installable-packs/design-a.md` only, 12 lines table padding, content unchanged). Will not enter the wave-merge-window cascade.
+- **Security engineer**: PR #607 contents unchanged; security review remains as previously framed (public bare git repos as static files via `framework.distribution.siteUrl` gate; no new auth surface).
+- **Improvement coach**: New event metric today: `format_fix_pushed=1` (mechanical own-PR cleanup). Pattern observation: design authoring path doesn't run `bunx prettier --check` locally before push, gap caught only on CI. Worth a kata reflection — cheap to instrument as a pre-push check in the kata-design skill.
