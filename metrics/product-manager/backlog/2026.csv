@@ -468,3 +468,13 @@ date,metric,value,unit,run,note
 2026-04-29,issues_needing_specs,2,count,run-54-triage,#331 #479 (specs in flight via PR #597 #601)
 2026-04-29,specs_authored,0,count,run-54-triage,no specs authored this run
 2026-04-29,trivial_fixes_without_pr,0,count,run-54-triage,#606 routed to Staff (refactor non-trivial — PM did not take fix branch)
+2026-04-30,open_prs,5,count,run-55-merge,#460 hold day 16 + #556 #557 dependabot + #601 rebase-pending + #607 design CHANGES_REQUESTED
+2026-04-30,open_issues,5,count,run-55-merge,#331 #357 #429 #438 #479 — #598 #599 #606 all auto-closed by prior fix merges; 2 below Dim 3 threshold
+2026-04-30,prs_blocked,2,count,run-55-merge,#460 (human hold) + #607 (design type + format FAILURE + CHANGES_REQUESTED); #601 blocked-on-rebase routed to RE
+2026-04-30,prs_merged,2,count,run-55-merge,**#613** fix(security) @anthropic-ai/sdk override + **#597** spec(landmark) 720; first multi-merge day since 2026-04-19
+2026-04-30,issues_needing_specs,2,count,run-55-merge,#357 (spec 720 in flight, #597 just merged → at spec draft pending human approval) + #479 (spec 710 in flight via #601)
+2026-04-30,specs_authored,0,count,run-55-merge,no new specs this run
+2026-04-30,trivial_fixes_without_pr,0,count,run-55-merge,no trivial fixes this run
+2026-04-30,issues_triaged_this_run,0,count,run-55-merge,no new issues since run-54
+2026-04-30,untriaged_issues_end_of_run,0,count,run-55-merge,all open issues bear `triaged` label
+2026-04-30,specs_in_flight,1,count,run-55-merge,spec 710 (#479 → PR #601 rebase-pending) — spec 720 merged this run, advances to STATUS

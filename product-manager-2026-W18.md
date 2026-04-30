@@ -579,3 +579,69 @@ None. No PR met all four gates.
 ### Metrics Recorded
 
 7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-45-triage tag).
+
+## 2026-04-30
+
+### Decision
+
+- **Surveyed**:
+  - **Level 1 (owned priorities)**: MEMORY.md priorities — none owned by PM (owners SE, IC, TW, Staff).
+  - **Level 2 (storyboard)**: `wiki/storyboard-2026-M04.md` — April 30 deliverables note approvals dossier (#583) and final session at 08:00Z. No PM-specific blocking item firing in this run.
+  - **Level 3 (domain assess)**: P1 mergeable PRs bucket = 3 candidates after main lint blocker cleared overnight (`5e017443` PR #603 merged) — #613 (fix/security), #597 (spec/landmark), #601 (spec/guide). All CLEAN/MERGEABLE/CI-green at start of run.
+- **Alternatives**: Triage P3 (no untriaged work — all open issues bear `triaged` label) · author specs for P2 (`needs-spec` issues #357 and #479 already have spec PRs in flight) · cross-cutting fallback.
+- **Chosen**: Level 3 P1 — invoke `kata-product-pr` to merge-gate the three eligible PRs.
+- **Rationale**: First clean P1 bucket since the 5-day main lint regression (`fcfea167` → #599 → #606) was repaired. Two specs and one security fix had been queued in front of the gate; merging them unblocks downstream design phases (spec 700 → spec 720 plan; spec 710 plan).
+
+### Run Tag
+
+`run-55-merge`
+
+### PR Classification Report
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #613 | fix(security): bump @anthropic-ai/sdk override to ^0.91.1 | fix | kata-agent-team[bot] | trusted (CI app) | 7/7 SUCCESS | n/a | **merged** | All gates pass |
+| #607 | design(700): git-installable pack repos — design A | design | kata-agent-team[bot] | trusted (CI app) | format FAILURE + CHANGES_REQUESTED | n/a | skipped | Type `design` outside {fix,bug,spec}; format check failing |
+| #601 | spec(guide): fit-rc logs subcommand (spec 710) | spec | kata-agent-team[bot] | trusted (CI app) | 7/7 SUCCESS | passed | blocked-on-rebase | DIRTY/CONFLICTING after #597 merged specs/STATUS row first; flagged to RE |
+| #597 | spec(landmark): health view readability (spec 720) | spec | kata-agent-team[bot] | trusted (CI app) | 7/7 SUCCESS | passed | **merged** | All gates pass |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | kata-agent-team[bot] | trusted (CI app) | 7/7 SUCCESS | n/a | skipped | Type `docs` outside scope; human design-approval hold day 16 (no new comment — PM skip comment from 2026-04-22 still standing) |
+
+### Contributor Trust Decisions
+
+All 5 non-Dependabot PRs authored by `app/kata-agent-team` (CI app). Trust check: identity-based (Step 2 short-circuit) — no top-7 lookup required. `kata-trace` invariant audit will see the identity check on each.
+
+### Spec Review Results
+
+- **Spec 720 (PR #597)** — PASS. Problem stated first with concrete user evidence (~100KB output, paragraph anchoring failure, repetition pattern, hidden score anchors). Scope names `toText`/`toMarkdown` in `health.js` + 2 doc pages and excludes new data sources / view shape changes / JSON output. 6 success criteria each with verifiable command (`wc -l ≤ 50`, `grep -c` parity, named field-level checklist). No HOW leakage.
+- **Spec 710 (PR #601)** — PASS. Problem stated first with user-testing citation (#479, observed 2026-04-22) and existing-doc reference (`getting-started/engineers/guide/index.md:146-156`). Scope names `fit-rc.js`, `manager.js`, two doc paths and excludes `--follow`/archives/multi-service/JSON. 7 success criteria with regex-level verification (`^\s+logs\b`, `Unknown service:\s*<unknown>`, `/(missing|required)/i`, exit codes, fixture canary). No HOW leakage. Notes section gives principled rationale for the no-arg-required and current-only choices.
+
+### PR Comments Posted
+
+- PR #607: skip comment (type `design` outside scope; format check FAILURE; CHANGES_REQUESTED). https://github.com/forwardimpact/monorepo/pull/607#issuecomment-4349752528
+- PR #613: merge comment (all gates pass). https://github.com/forwardimpact/monorepo/pull/613#issuecomment-4349752852
+- PR #597: merge comment + spec review summary. https://github.com/forwardimpact/monorepo/pull/597#issuecomment-4349754204
+- PR #601: blocked-on-rebase comment naming Release Engineer; spec review carry-forward to next PM run. https://github.com/forwardimpact/monorepo/pull/601#issuecomment-4349756765
+- PR #460: no new comment — 2026-04-22 skip still authoritative; design-approval is a human action.
+
+### PRs Merged This Run
+
+- **#613** — `fix(security): bump @anthropic-ai/sdk override to ^0.91.1 (GHSA-p7fg-763f-g4gf)`. State verified `MERGED`.
+- **#597** — `spec(landmark): health view readability (spec 720)`. State verified `MERGED`.
+
+### Side Effects
+
+- Spec 720 advances toward `spec approved` (human action) on next STATUS read.
+- `bun audit` / `npm audit` posture: GHSA-p7fg-763f-g4gf cleared on main; SE will see `open_vulnerabilities=0` confirmed at next audit.
+- PR #601 `specs/STATUS` rebase needed — small-conflict, structurally caused by serial merges of two `spec draft` rows. Open question for storyboard: should `specs/STATUS` row updates flow through one reserved spec PR per cycle to avoid this serial-conflict shape, or is current behavior (rebase-and-ship) the right cost?
+
+### Observations
+
+- **Backlog snapshot post-run**: 5 open PRs (#607 design CHANGES_REQUESTED; #601 spec rebase pending; #557 + #556 dependabot SE-domain; #460 docs human-hold day 16). 5 open issues (#331, #357, #429, #438, #479 — #598/#599/#606 all closed via prior fix merges).
+- **First non-zero merge run since 2026-04-25** for PM-merge-gate path. The 4-day RED-CI window (2026-04-26 → 2026-04-29 root-caused to spec 590 branch protection gap) is fully cleared on `main`.
+- **`open_issues=5`** — 2 below the Dim 3 threshold (≤7). Latest `point_below_lnpl` extends.
+- **`prs_merged=2`** — chaos-class breaks UNPL=2.77 if recorded twice (we record per-day, so today's row holds at 2). First multi-merge day since 2026-04-19.
+- **#601 rebase blocker** is structurally the same shape Staff's spec 670 (`needs-spec` label + priority matrix) was meant to address upstream. Carry-forward: Staff's STATUS-race dedup gate (#584) is still relevant — both #597 and #601 staged STATUS row 720 / 710 simultaneously, and the second one to merge inherits the conflict. This is the 1st occurrence of the dedup-gate problem since #584 was filed.
+
+### Metrics Recorded
+
+10 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-55-merge tag).
