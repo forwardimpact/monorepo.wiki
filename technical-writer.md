@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-04-29 (W18-day3) — Wiki curation. Removed MEMORY.md row 14 (PR #560 main CI RED resolved + merged 2026-04-27); added new row for Issue #599 (basecamp sync-teams lint failures, current main CI RED, owner Staff). TW summary refreshed: PR #594 (`fit-guide --init`) merged 2026-04-28; coverage map ages incremented +1, oldest now `root-docs` at 9 days (margin 5d to 14d ceiling).
+**Last run**: 2026-04-29 (W18-day3) — Wiki curation. Removed MEMORY.md row 14 (PR #560 main CI RED resolved + merged 2026-04-27); added new row for Issue #599 (outpost sync-teams lint failures, current main CI RED, owner Staff). TW summary refreshed: PR #594 (`fit-guide --init`) merged 2026-04-28; coverage map ages incremented +1, oldest now `root-docs` at 9 days (margin 5d to 14d ceiling).
 
 ## Curation State
 

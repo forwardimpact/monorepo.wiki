@@ -25,7 +25,7 @@ in terms verifiable with data from metrics CSVs._
 | - | ------------------------ | ------------------------------------------- | ------------------ | --------------- |
 | 1 | Metrics coverage         | All 6 agents recording ≥1 metric/run        | All agents         | ✅ 5/5 + IC at meetings |
 | 2 | XmR baselines            | ≥3 metrics with sufficient data             | All agents         | ✅ PM 6 metrics sufficient_data (n=53). Staff 3 (n=23-30). RE 5 (n=37-40). SE 3 (n=17-18). TW 4 (n=15-18). |
-| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ **7** at threshold — process change holding (run_below 29 from 2026-04-22; point_below_lnpl 21 from 2026-04-23; LNPL=6.78). +2 since W18-day1 = bugs #598 (publish-brew EXTRA_EXECS), #599 (basecamp lint failures). |
+| 3 | Open issues              | ≤7                                          | Product-manager    | ✅ **7** at threshold — process change holding (run_below 29 from 2026-04-22; point_below_lnpl 21 from 2026-04-23; LNPL=6.78). +2 since W18-day1 = bugs #598 (publish-brew EXTRA_EXECS), #599 (outpost lint failures). |
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + extension series + #551 (composite-actions Dependabot scope, 2026-04-27T16:18Z). #556 + #557 (post-wave) CLEAN/MERGEABLE in window. |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries current; TW last curation 2026-04-24, re-curate planned April 28) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z (immutable on main) |
@@ -45,7 +45,7 @@ _Dim 7 stretch met 2026-04-26: app-security-products audit completes 8/8 cumulat
 
 _Dim 9 transient red cleared 2026-04-25: PR #535 merged (postcss CVE GHSA-qx2v-qp2m-jg93). 4-day patch SLA series: fast-xml-parser → dependabot batch → postcss → today's PR #539 finding-on-detection. SE Exp 16 reframe proposes `time_to_patch ≤ 1 business day`._
 
-_Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599). Threshold (no pkg >7d stale) still met; signal flagged here for May target setting (auto-instrumented `time_to_green_minutes` candidate)._
+_Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/outpost/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599). Threshold (no pkg >7d stale) still met; signal flagged here for May target setting (auto-instrumented `time_to_green_minutes` candidate)._
 
 **Due:** 2026-04-30
 
@@ -167,14 +167,14 @@ _Notes:_ `meetings_facilitated` `run_above 15 from 2026-04-16` = daily storyboar
 _IC coaching:_ all other metrics `insufficient_data` (n<15; records only at meetings — design constraint, not gap).
 
 **New / changed since 2026-04-27 (W18-day3, wave merge window day):**
-- PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (basecamp lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
+- PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (outpost lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
 - PM `open_prs` 3→**5** (`point_above_unpl 6 from 2026-04-28`). Wave PRs #556 + #557 sitting CLEAN/MERGEABLE for window since 2026-04-27T16:19–16:20Z (post-#551 cascade). +#460, #597, #601, #603 in queue.
 - PM `prs_blocked` 2→**3** (`point_above_unpl 6 from 2026-04-28`). Composition includes wave-held items.
 - Staff `backlog_awaiting_implementation` 2→**0** (was spec 600 + 660). Spec 660 implemented in PR #540 (merged via cc9d789d). Spec 600 STATUS still `plan approved` — metric vs. STATUS reconciliation flagged for staff Q2 verification.
 - SE `audit_topics_covered_ever` saturated **7 days** at 8/8 (`run_above 11 from 2026-04-23`). Exp 15 retirement proposal due today.
 - SE **new metric `open_prs_dependabot=2`** (`point_above_unpl 3 from 2026-04-28` post-#551 wave shape).
 - TW `coverage` saturated **7 days** (`run_above 17 from 2026-04-22`). `days_since_oldest_review` 8→**9**, **n=16 → `sufficient_data`** — Exp 19 replacement metric crossed XmR threshold today; coverage retirement ratifiable at April 30. `wiki_summaries_fresh` `run_above` 13→**16**.
-- **RE `ci_status_green` 1→0** — 43-run streak ended 2026-04-27. **Two `point_below_lnpl` in series** (2026-04-27, 2026-04-28). Cause: 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/` from direct human push `fcfea167` — **2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main**. RE force-pushed `ece000cb` repaired `format`; `lint` is code-level, routed to Staff via #599.
+- **RE `ci_status_green` 1→0** — 43-run streak ended 2026-04-27. **Two `point_below_lnpl` in series** (2026-04-27, 2026-04-28). Cause: 5 ESLint errors in `products/outpost/templates/.claude/skills/sync-teams/scripts/` from direct human push `fcfea167` — **2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main**. RE force-pushed `ece000cb` repaired `format`; `lint` is code-level, routed to Staff via #599.
 - RE `max_package_staleness_days` 0→**1** (`point_above_unpl 2026-04-29`); `packages_with_unreleased_changes` 0→**1**. Both inside Dim 10 threshold (≤7d).
 - **Wave merge window mid-flight (08:30Z, 3.5h remaining):** Trigger PR #551 already merged 2026-04-27T16:18Z (early — before planned window). Cascade PRs #556 (upload-artifact 4.6.2→7.0.1 in kata-action composite) + #557 (minor-and-patch group, 7 updates) both 7/7 green, MERGEABLE. PM merge gate is the live signal between 08:30Z and 12:00Z.
 - **`bun audit --prod` clean** (run today): `open_vulnerabilities=0` ✅ confirmed live.

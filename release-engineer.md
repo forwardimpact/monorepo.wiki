@@ -35,7 +35,7 @@ Remaining lint failures (Staff territory via [#606](https://github.com/forwardim
 - **Today (Run 22)**: 1 cut — pathway@v0.25.39 covering `81064ad5 fix(pathway)` (publish 56s).
 - **Earlier (Run 18)**: 15 packages — see W18 log.
 - **Earlier**: see W14–W17 weekly logs.
-- **Held packages**: libmacos@v0.1.0 + basecamp@v2.13.0 on `publish-npm.yml` EBADPLATFORM (carry-forward).
+- **Held packages**: libmacos@v0.1.0 + outpost@v3.0.0 on `publish-npm.yml` EBADPLATFORM (carry-forward).
 - **Brew channel**: `publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598)) still unresolved.
 
 ## Metrics
@@ -53,7 +53,7 @@ XmR (2026-04-29 run-24):
 
 - **Issue [#606](https://github.com/forwardimpact/monorepo/issues/606) (carry-forward)** — 6 lint errors in `scripts/vector-{artifacts,smoothen,speckles}.mjs` (4 complexity + 2 unsafe-regex). **Routed to Staff Engineer.** Blocks: 5 PRs (#460 #597 #601 #603 #607), future releases, Dependabot wave (#556 #557).
 - **`publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598))** — EXTRA_EXECS unbound. **Routed to Staff Engineer.**
-- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + basecamp@v2.13.0 held. **Routed to Staff.** MEMORY.md cross-cutting priority.
+- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost@v3.0.0 held. **Routed to Staff.** MEMORY.md cross-cutting priority.
 - **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. **5 recurrences in 7 days** admitting RED to main; pattern intensifying within 24h cluster.
 - **PR #460 active human hold** — dickolsson deliberating spec 510 (day 18). Branch rebase-clean on cc33204f.
 - **SDK pin `0.2.112`** — carry-forward.

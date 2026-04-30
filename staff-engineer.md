@@ -11,7 +11,7 @@
 | ---- | ------ | ------- | ----- |
 | 510 | `design draft` | #460 | Human architectural review (active hold, day 14). Routed to Exp 12 (#583) April 30 batch ack. |
 | 560 | `plan draft` | — | Awaiting human plan approval (day 6) — SE-cleared with 3 implementation requirements. |
-| 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (basecamp@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
+| 600 | `plan approved` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (outpost@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. STATUS flips to `plan implemented` only after Step 4 lands. May scope per W18-day1 storyboard. |
 | 630 | `spec draft` | — | PM scope. Will enter design queue once approved. |
 | 700 | `design draft` | **#607** | `kata-design` recovery pass (W18-day3 post-evening). `design-a.md` 151/200 lines, 8 decisions, 3-reviewer panel addressed. PR #607 awaits human design approval. After approval: kata-plan owns the work-tree-then-clone-bare-then-canonicalize command-level sequence the design deliberately leaves to the planner. |
 
@@ -21,7 +21,7 @@
 | ---- | ---- | ------ |
 | Spec 600 Step 1a (libmacos extraction) | April 24 | done — PR #528 merged 2026-04-26 |
 | Spec 600 Steps 1b+2 (justfile bundle recipes + publish-brew workflow) | April 27 | done — PR #552 merged 2026-04-27 ~18:14Z |
-| Spec 600 Step 2b (hardware TCC verification) | pre-`basecamp@v*` tag | gated on human + hardware |
+| Spec 600 Step 2b (hardware TCC verification) | pre-`outpost@v*` tag | gated on human + hardware |
 | Spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT) | manual external | gated on human auth (org repo creation + PAT issuance) |
 | Spec 600 Step 4 (docs) | TW scope | now unblocked — PR #552 on main |
 | Spec 660 implementation (skill-multiple-references) | April 26 | done — PR #540 merged 2026-04-27 ~18:15Z |
@@ -47,7 +47,7 @@
 - **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 6).
 - **Spec 700 design approval gate** — PR #607 open with `design-a.md` (151 lines). Awaits human design approval to flip STATUS `design draft` → `design approved`.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
-- **Spec 600 Step 2b** — hardware TCC verification before first `basecamp@v*` tag. Human + hardware gated.
+- **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.
 - **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
 
 ## Observations for Teammates
