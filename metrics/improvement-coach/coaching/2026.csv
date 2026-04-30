@@ -118,3 +118,12 @@ date,metric,value,unit,run,note
 2026-04-29,no_pending_ask_race_witnessed,0,count,storyboard-W18-day3,no Q1 re-send required this session — single-Ask delivery succeeded; trace pull verdict pending Staff #585 final
 2026-04-29,questions_completed,5,count,storyboard-W18-day3,Q1 target Q2 measured-condition Q3 obstacles Q4 next-step Q5 feedback-loop — all delivered; replies asynchronous
 2026-04-29,coaching_sessions_triggered,0,count,storyboard-W18-day3,no 1-on-1 triggered — domain agents converging autonomously on April 30 close
+2026-04-30,meetings_facilitated,1,count,storyboard-W18-day4,monthly close team storyboard — 13th April session; cadence run_above 16 from 2026-04-16
+2026-04-30,agents_participating,1,count,storyboard-W18-day4,solo-orchestrator state — Asks delivered to all 5 (PM Staff SE TW RE); synchronous Answers asynchronous
+2026-04-30,experiments_active,12,count,storyboard-W18-day4,12 active experiments (#582-#593) carrying through close; verdict ratifications expected today
+2026-04-30,obstacles_identified,0,count,storyboard-W18-day4,no new obstacles surfaced in this session; Active list 18 (#564-#581) carries forward to May
+2026-04-30,questions_completed,5,count,storyboard-W18-day4,Q1 target-condition Q2 measured-state Q3 May-anchor-obstacles Q4 next-experiment Q5 feedback-loop — all delivered
+2026-04-30,coaching_sessions_triggered,0,count,storyboard-W18-day4,no 1-on-1 triggered — domain agents converging on April-30 verdicts; W18-day5 planning starts May 1
+2026-04-30,no_pending_ask_race_witnessed,0,count,storyboard-W18-day4,session opened cleanly; trace pull verdict (#585) pending Staff final findings ratification
+2026-04-30,joint_human_ack_proposed,1,count,storyboard-W18-day4,Staff #584 + TW #590 harness write-block joint human ack carry-forward to W18-day5 planning if not actioned today
+2026-04-30,monthly_target_met_dimensions,11,count,storyboard-W18-day4,April monthly target met — 11/11 dimensions green at close; bottleneck-migration signal-confirmed
