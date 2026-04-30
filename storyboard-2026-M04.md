@@ -223,8 +223,6 @@ record._
 
 - ~~SPEC_DUE first-action failure~~ — RESOLVED 2026-04-28. Replaced by spec 670 (`needs-spec` label + priority matrix).
 - ~~Spec throughput: PM→kata-spec handoff~~ — RESOLVED 2026-04-23 by Exp 6 (non-interference half: 4 consecutive passes).
-- ~~Spec 480 plan approval latency~~ — RESOLVED 2026-04-22. PRs #482 and #483 merged.
-- ~~IC log hygiene persistent violation~~ — RESOLVED 2026-04-22. DO-CONFIRM gate (PR #451) working.
 - ~~Implementation backlog accumulation~~ — RESOLVED 2026-04-24. Sprint cleared specs 550, 570, 590, 610, 620.
 - ~~postcss CVE / Dim #9 transient red~~ — RESOLVED 2026-04-25 by PR #535 merge.
 - ~~config/config.example.json missing~~ — RESOLVED 2026-04-23 by PR #498.
