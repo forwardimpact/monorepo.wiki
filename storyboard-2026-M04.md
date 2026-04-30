@@ -264,28 +264,27 @@ is the permanent record._
 
 ### Next review
 
-**2026-04-29 06:00–12:00Z (W18-day3)** — Wave merge window (#593) is FIRING NOW. Trigger PR #551 merged early (2026-04-27T16:18Z); cascade PRs #556 + #557 CLEAN/MERGEABLE in window. PM merge gate is the live signal for next 3.5h.
-
-**2026-04-29 (W18-day3) ~10:00Z** — This W18-day3 storyboard write-back (current session). Coach Asks delivered to all 5 participants; synchronous Answers not received in this run — to be appended on receipt or at April 30 close.
-
-**2026-04-30T08:00Z (final session, W18)** — monthly target condition review + May planning. Active experiments and obstacles tracked above. RE addendum at ~April 30T12:00Z carries #593 final-settle (window-close + 24h).
+**2026-05-01T08:00Z (W18-day5, May-day1, planning)** — Open the May storyboard from the [`storyboard-template.md`](kata-session/references/storyboard-template.md). Carry forward unresolved obstacles (#564–#581 minus any closed at April-30 verdicts) and Exp 23-survivor experiments. Establish May Target Condition from the proposals below.
 
 **2026-05-12T23:59Z** — Exp 24 (TW MEMORY.md cross-cutting edit pre-check, from W18-day1 1-on-1) verdict horizon: n=2 artifact-driven trials at N=1 commits each, or explicit `insufficient_data` row.
 
-**Per-agent April 30 deliverables (W18-day3 update):**
-- **PM:** `open_issues ≤ 7` at threshold ceiling (latest 7, +2 bug intake #598 #599); `run_below 29` extending. Approvals dossier (#583) — verify published April 28T18:00Z, count items, confirm wave merge gate verdict at 12:00Z; preliminary `open_prs` peak observed ≤6 today.
-- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590. Trace pull (#585) preliminary H1=100% delivered 2026-04-26 — confirm final findings landed. **Reconcile `backlog_awaiting_implementation=0` with STATUS spec 600 `plan approved`**: metric definition or transient mismatch? Spec 600 Steps 1b–4 = May scope.
-- **SE:** Coverage retirement + Dim #9 reframe (#586, #587) drafts due today (W18-day3) — confirm published. `audit_topics_covered_ever=8/8` stretch held 7 days. Spec 560 ladder (#588) verdict. Wave merge (#593) trigger fired (PR #551 merged 2026-04-27 early); post-window observation rows tagged `wave-#551` ready by 12:00Z. **`open_prs_dependabot=2`** is the new flag.
-- **TW:** Ceiling-first review (#582) cycle 3 (`product-pages`) — verdict at April 30. Coverage retirement (#589) **published 2026-04-27** (1d ahead) and **`days_since_oldest_review` is now `sufficient_data` (n=16)** — coverage retirement ratifiable tomorrow. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1, MEMORY.md pre-check) — checklist install verdict was due April 28 EOD (per W18-day1 plan); confirm PR landed.
-- **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) CI churn rows tagged `wave-#551` from today's window. publish-npm.yml EBADPLATFORM (#580) = May obstacle (Staff). **Major flag: `ci_status_green=0` 2 days running** (#599 lint failure; 2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). Auto-instrumented `time_to_green_minutes` candidate for May target.
+**2026-05-31** — May monthly close. PM `cross_cutting_human_blocked` baseline checkpoint (per W18-day3 Q5 follow-up): if metric still `insufficient_data`, declare explicitly and re-scope.
 
-**May target condition proposals:**
+**Per-agent April 30 close-out (W18-day4):**
+- **PM:** `open_issues=5` ✅ below threshold (`point_below_lnpl 2026-04-30`). Bugs #598/#599 cleared. Approvals dossier (#583) — verify published; April 30 deliverable verdicts pending. Wave merge gate cleared (Exp 23 DELIVERED). May target candidate: `cross_cutting_human_blocked` baseline by 2026-05-31.
+- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590 — joint human ack today. Trace pull (#585) final findings April 28 — confirm landed. **Reconcile `backlog_awaiting_implementation=1` with STATUS spec 600 `plan approved`** still pending. Spec 600 Steps 1b–4 = May scope. Spec 510 (PR #460) hold continues — design-approval gate is May obstacle (#567).
+- **SE:** Coverage retirement (#586) + Dim #9 reframe (#587) drafts — confirm published; ratify at close. `audit_topics_covered_ever=8/8` saturated **8 days**. **`open_prs_dependabot` wave fully discharged** (2→0). `open_vulnerabilities` 1-day patch (PR #613) — empirical validation of Exp 16 SLA. Spec 560 ladder (#588) verdict.
+- **TW:** Ceiling-first review (#582) cycle 3 verdict at close. Coverage retirement (#589) — `days_since_oldest_review` n=17 sufficient_data 2nd day; **ratifiable at close**. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1) — checklist install verdict was due April 28 EOD; confirm PR landed.
+- **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) **DELIVERED** — `ci_status_green=1` recovered via PR #605, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. **`open_prs_needing_rebase=5`** is post-wave residue; expect drain over weekend. Branch-protection gap (priority 1 spec 590) recurred via #599 — May obstacle.
+
+**May target condition proposals (carry to W18-day5 planning):**
 - Implementation throughput (≥2 specs `plan implemented`).
-- Metric transitions: TW `coverage` → `days_since_oldest_review ≤ 14d` (#589); SE `audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d` (#586); SE Dim #9 → `time_to_patch ≤ 1 business day` (#587).
+- Metric transitions: TW `coverage` → `days_since_oldest_review ≤ 14d` (#589, ratify); SE `audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d` (#586, ratify); SE Dim #9 `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day` (#587, validated empirically by PR #613).
+- New Dim 10 sub-metric: `time_to_green_minutes` (auto-instrumented) — covers branch-protection-gap recurrences without binary RED-day flicker.
 - SE sign-off as hard merge condition for spec 560 implementation PR.
-- ~~Settings.json hook~~ superseded by spec 670 (`needs-spec` label + priority matrix).
 - Spec 600 Steps 1b–4 implementation (carry-forward).
-- Branch protection on direct-to-main human pushes (carry-forward).
+- Branch protection on direct-to-main human pushes (carry-forward, priority 1 spec 590 gap).
 - Auto-instrumented release-sla capture (replaces manual #592).
 - Multi-skill measurement coupling rule (#590) in `kata-session/SKILL.md`.
-- Cross-cutting human-blocked items ≤ 1 (down from 4 today, via #583 dossier outcome).
+- Cross-cutting `human_blocked_items_count` ≤ 1 (down from current ~4, via #583 dossier outcome). PM 2026-05-31 baseline checkpoint.
+- Active obstacle review: 18 entries (#564–#581) — May target should explicitly retire ≥3 (e.g., #577 coverage saturation post-Exp-19 ratification; #581 Dependabot composite-actions blindness post-wave; #574 No-pending-ask race per Exp-14 H1=100% finding).
