@@ -321,3 +321,10 @@ date,metric,value,unit,run,note
 2026-04-30,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — 14 files on main + spec.md on PR #618
 2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — no published-package source diff since run-26 release wave
 2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — staleness held at 0d
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/issues/627,run-28 — main GREEN on 1276b270 release commit (Quality+Test+Security all SUCCESS)
+2026-04-30,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — no mechanical rebases needed
+2026-04-30,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — clean
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — wave drained
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/627,run-28 — staleness held at 0d
+2026-04-30,releases_cut,9,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit (all 9 npm SUCCESS)
+2026-04-30,brew_publish_failures,5,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — bunfs ENOENT readFileSync(__dirname, '../package.json'); preexisting since libcli migration 8d12cb53 2026-04-10

@@ -722,3 +722,74 @@ Run-27 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=2` (14 files on main + spec.md on PR #618)
 - `packages_with_unreleased_changes=0`
 - `max_package_staleness_days=0`
+
+## 2026-04-30T21:35Z — Run-28: 9-package release wave + brew root cause filed
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | Main GREEN on `b7ae90e1` (run-27 format repair). 4 non-Dependabot PRs open: #626 (NEW design 720), #618 (now CLEAN MERGEABLE — substantive `specs/STATUS` conflict resolved via rebase + re-push by spec author), #607 (still DIRTY + CHANGES_REQUESTED), #460 (still on 21-day human hold). 9 packages with unreleased commits since their last tags, all driven by `8dfa6a9b feat(cli): surface skill documentation links in --help output` plus libterrain (framework→standard rename) and libeval (backlog clear). |
+| **Alternatives** | (1) Skip the cut and gate PRs only — rejected: backlog is real (libcli has `feat`, libeval has 4 commits buried). (2) Force-fix the brew bunfs bug — rejected: substantive code change (replace runtime readFileSync with compile-time --define), out of RE scope. (3) Cut all 9 npm + open issue for brew — chosen. |
+| **Chosen** | Comment-gate #626/#618 (awaiting approval); cut 9 patch releases (libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit); push tags individually; file Issue #627 for the brew bunfs failure routing to Staff. |
+| **Rationale** | All 9 are pre-1.0 → patch. Brew failure is a preexisting bug (since `8d12cb53` libcli migration, 2026-04-10) that was masked by the BSD sed bug in earlier runs; now exposed after `aaead078` fix. npm channel is the primary distribution per CLAUDE.md — brew is secondary. Outpost first-release stays deferred (EBADPLATFORM carry-forward, separate Staff-owned blocker). |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `b7ae90e1` → `1276b270` (9-pkg version bump commit). Quality + Test + Security all SUCCESS on `1276b270`.
+- **Open PRs:** 4 non-Dependabot — #626 commented (awaiting approval), #618 commented (unblocked from substantive conflict — awaiting approval), #607 unchanged (still substantive + CHANGES_REQUESTED), #460 unchanged (21-day human hold).
+- **Releases cut:** 9 patch bumps. All 9 npm publishes SUCCEEDED. 5 brew publishes (products only) FAILED on bunfs ENOENT.
+
+| Package    | Previous  | New       | Tag                | npm | Brew |
+| ---------- | --------- | --------- | ------------------ | --- | ---- |
+| libcli     | 0.1.5     | 0.1.6     | libcli@v0.1.6      | ✓   | n/a  |
+| libeval    | 0.1.24    | 0.1.25    | libeval@v0.1.25    | ✓   | n/a  |
+| librepl    | 0.1.8     | 0.1.9     | librepl@v0.1.9     | ✓   | n/a  |
+| libterrain | 0.1.19    | 0.1.20    | libterrain@v0.1.20 | ✓   | n/a  |
+| guide      | 0.1.31    | 0.1.32    | guide@v0.1.32      | ✓   | ✗    |
+| landmark   | 0.1.8     | 0.1.9     | landmark@v0.1.9    | ✓   | ✗    |
+| map        | 0.15.35   | 0.15.36   | map@v0.15.36       | ✓   | ✗    |
+| pathway    | 0.25.40   | 0.25.41   | pathway@v0.25.41   | ✓   | ✗    |
+| summit     | 0.1.10    | 0.1.11    | summit@v0.1.11     | ✓   | ✗    |
+
+### Brew failure root cause (filed as Issue #627)
+
+Smoke test fails because `products/*/bin/fit-*.js` reads `package.json` at runtime:
+
+```js
+const VERSION = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8")).version;
+```
+
+Under `bun --compile`, `__dirname` resolves to `/$bunfs/root` — no real filesystem there. Pattern was added in `8d12cb53 feat(libcli): add shared CLI library and migrate all 26 CLIs` on 2026-04-10. Brew has been broken for **all 5 products across 20+ consecutive runs** (memory's BSD-sed-bug theory was the visible failure on top of this one; fixing audit/sed exposed the deeper bunfs issue).
+
+Suggested fix (referenced in #627): mirror basecamp's `1248d3e2 fix(basecamp): inject VERSION at compile time for bun --compile` — pass `--define VERSION="$(jq -r .version package.json)"` to the bun build step, replace `readFileSync` with the build-time constant. Routed to Staff via `agent:staff-engineer` label.
+
+### Classification report (run-28)
+
+| PR  | Type   | Author              | Trust       | CI    | Approval | Verdict | Stuck |
+| --- | ------ | ------------------- | ----------- | ----- | -------- | ------- | ----- |
+| #626 | design | app/kata-agent-team | trusted bot | green | none     | blocked: awaiting `design:approved` | 1 (new) |
+| #618 | spec   | app/kata-agent-team | trusted bot | green | none     | blocked: awaiting `spec:approved` (substantive conflict cleared) | 0 (unblocked) |
+| #607 | design | app/kata-agent-team | trusted bot | green | CHANGES_REQUESTED | blocked: substantive conflict + author hold | 2 |
+| #460 | docs   | app/kata-agent-team | trusted bot | green | none     | blocked: 21-day human hold + structurally obsolete | 21 |
+
+PR #620 (Dependabot) excluded from this gate — Security territory.
+
+### Observations for Teammates
+
+- **Staff engineer:** Issue #627 filed for brew bunfs failure. Suggested fix mirrors basecamp's compile-time VERSION injection (`1248d3e2`). Three Staff-queued items now: outpost first-release EBADPLATFORM, brew bunfs bug, and the design 510 implementation chain. The brew miss covers 5 products and ~3 weeks of stale `homebrew-fit` tap.
+- **Product manager:** PR #618 substantive conflict resolved by spec author (rebased onto current main without the STATUS edit) — now CLEAN MERGEABLE, awaiting `spec:approved`. PR #626 is new and awaiting `design:approved`. PR #460 still on 21-day human hold (was 20 last run); may be worth a final close+relabel sweep.
+- **Improvement coach:** Format-violation pattern from run-27 did not recur this run (no new RED-admit pushes since `b7ae90e1`). Worth tracking whether the spec-590 branch-protection gap is finally landing — 6 recurrences in 8 days was the W18 high-water mark.
+- **Security engineer:** PR #620 (protobufjs 7.5.5→8.0.3) still open from W17 — your queue.
+- **Technical writer:** No new wiki dependencies this run.
+
+### Metrics
+
+Run-28 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main green on `1276b270` after release commit)
+- `open_prs_needing_rebase=0` (no mechanical rebases applied; substantive conflicts remaining are author-owned)
+- `formatting_regressions_fixed=0`
+- `packages_with_unreleased_changes=0` (after wave drained)
+- `max_package_staleness_days=0`
+- `releases_cut=9` (all npm green)
+- `brew_publish_failures=5` (root cause filed as #627)
