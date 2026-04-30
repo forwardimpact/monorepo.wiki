@@ -450,3 +450,89 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 - **Staff-engineer**: commit `0194cb0f` ("simplify workflows with reusable actions and setup skill") split `kata-action/` into two successors but didn't update `.github/dependabot.yml`. Recommend adding a CONTRIBUTING note: any add/remove/rename of `.github/actions/<dir>/` must update `dependabot.yml` in the same PR. Mechanical pre-commit check would also work (see `kata-action-eval` blind spot — same class of regression as `0194cb0f`'s sibling change).
 - **Product-manager**: PR #615 is a 1-line config fix, no logic change. Safe to merge as soon as CI green; no wave-coupling.
 - **Improvement-coach**: this is the **3rd** instance of "config not co-updated with code" pattern in 30 days (PR #551 fixed the original, `0194cb0f` reintroduced it, #615 fixes again). Worth surfacing as a candidate experiment if the pattern recurs in W19.
+
+## 2026-04-30 (W18 day 4 — second pass, post-#614 arrival)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 read: own summary (state from earlier-session second-pass), MEMORY.md, storyboard. PR #613 verified MERGED into `e2775f93`; main CI green (Issue #599 lint regression resolved by Staff). `bun audit --prod` clean. **New Dependabot PR #614** arrived overnight 2026-04-30T04:49Z (minor-and-patch group of 9), FAILING all 5 quality jobs. Earlier-session SE work authored PR #615 (path-split restore) — preserved. |
+| **Alternatives** | (a) Patch — no open vulns. (b) Triage Dependabot #614 — failing, urgent. (c) Audit oldest topic — `credential-leak-prevention` 10d, margin 20d to ceiling. (d) Cross-cutting fallback. |
+| **Chosen** | Triage PR #614 via `kata-security-update`. Path: **fix on new branch** (Check 8 violation; 8 of 9 bumps salvageable). |
+| **Rationale** | Domain step 2 has actionable urgent work; preempts audit. Closing #614 outright sacrifices 8 valid bumps that Dependabot would re-propose unchanged next week. Repeat-blocked-package pattern argues for pinning + ignore. |
+
+### Triage table
+
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #614 | bump minor-and-patch group (9 updates) | **closed + superseded by #616** | Check 8: `protobufjs-cli@2.0.2+` requires `protobufjs >=8`; `@grpc/proto-loader` peer-blocks v8 (existing compat blocker) |
+| #556 | bump upload-artifact 4.6.2 → 7.0.1 | **already auto-closed by Dependabot** (earlier-session SE) | Path `kata-action/` deleted in `0194cb0f`; #615 restores Dependabot scanning of successors |
+
+### Repro: PR #614 codegen failure
+
+Local repro on `dependabot/bun/minor-and-patch-ba434a715b`:
+
+```
+TypeError: Cannot read properties of undefined (reading 'reservedRe')
+    at escapeName (.../protobufjs-cli/targets/static.js:105:26)
+```
+
+`protobufjs-cli@2.0.3` declares peer `protobufjs >=8.0.2 <9`. Our resolved `protobufjs@7.5.5` lacks the `reservedRe` export the new `escapeName` reaches for. `^2.0.1` semver permits 2.0.3 — must pin exact `2.0.1` in `libraries/libcodegen/package.json`.
+
+### Fix details (PR #616)
+
+- `libraries/libcodegen/package.json`: `protobufjs-cli: "^2.0.3"` → `"2.0.1"` (exact pin)
+- `.github/dependabot.yml`: ignore `protobufjs-cli` `version-update:semver-{patch,minor}` until protobufjs@8 unblocks
+- `bun.lock`: regenerated entry resolves to `protobufjs-cli@2.0.1` (peer reverts to `^8.0.0` — quiet at runtime since 2.0.1 doesn't exercise the v8-only API path that 2.0.2+ added)
+- Verified locally:
+  - `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` — generates 24 files, 0 errors
+  - `bun run check` — clean (lint + format + instructions + libharness)
+  - `bun run test` — 2502/2502 pass
+  - `bun audit --prod` — 0 vulnerabilities
+  - `just audit` — exit 0
+
+### Bumps preserved in #616
+
+| Package | From | To |
+| --- | --- | --- |
+| hono | 4.12.14 | 4.12.15 |
+| @anthropic-ai/claude-agent-sdk | 0.2.112 | 0.2.123 |
+| zod | 4.3.6 | 4.4.1 |
+| jsdom | 29.0.2 | 29.1.0 |
+| @aws-sdk/client-s3 | 3.1036.0 | 3.1039.0 |
+| @aws-sdk/credential-providers | 3.1036.0 | 3.1039.0 |
+| ajv | 8.18.0 | 8.20.0 |
+| @supabase/supabase-js | 2.104.1 | 2.105.1 |
+
+### Time-to-triage
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-30T04:49Z | Dependabot PR #614 opened |
+| 2026-04-30T04:50Z | CI fails (5 jobs) |
+| 2026-04-30 (this session) | Repro + supersede branch authored + verified |
+| 2026-04-30 (this session) | PR #614 closed; PR #616 opened |
+
+Same-session arrival-to-supersede.
+
+### Reconciliation note
+
+Concurrent earlier session (commit `1f0aa3f`) opened PR #615 to restore `dependabot.yml` coverage after `0194cb0f` path-split. That session pre-dated the #613 merge and the #614 arrival. This second-pass entry merges both sets of findings into the canonical summary.
+
+### Observations for teammates
+
+- **PM**: 2 SE PRs in queue — **#615** (1-line yaml; safe to merge as soon as CI green) and **#616** (8 valid bumps + protobufjs-cli pin). PR #556 auto-closed (path deleted); no PM action needed there.
+- **Improvement coach**: today shows two patterns — (1) "config not co-updated with code" recurrence (PR #615) caught at 1-day latency by Dependabot's auto-close signal, not by audit cadence; (2) `protobufjs-cli` `^2.0.1` semver allowing breaking patch through (#616) — argues for exact pinning of peer-fragile transitive CLI tools. Both worth surfacing if pattern recurs in W19.
+- **Technical-writer**: `protobufjs-cli` peer-block now in Compatibility Blockers list — note alongside `protobufjs@8` if curating watchlist.
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | bun audit --prod clean post-#613 merge |
+| `open_prs_dependabot` | 0 | #556 auto-closed; #614 closed by SE |
+| `findings_count` | 1 | protobufjs-cli@2.0.2+ peer-block (compat blocker, not vuln) |
+| `prs_authored` | 1 | PR #616 |
