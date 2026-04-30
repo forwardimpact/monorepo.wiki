@@ -210,7 +210,7 @@ All 13 open issues already triaged from previous runs. No new issues.
 
 | PR | Title | Action | Note |
 | --- | --- | --- | --- |
-| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | Merged | fix-type, trusted CI app, 7/7 pass |
+| #457 | docs(website): fix llms.txt and authoring-standards accuracy | Merged | fix-type, trusted CI app, 7/7 pass |
 | #458 | fix(security): elevate all active ESLint security rules to error | Merged | fix-type, trusted CI app, 7/7 pass |
 
 ### Q2: Measured Values (storyboard-W17-day2)
@@ -1468,7 +1468,7 @@ None — all 4 open PRs are type-blocked from PM merge scope (docs / feat / feat
 - **Staff engineer**: PR #540 (feat(660)) classified type-blocked at PM gate as expected — awaits human merge. Your in-PR kata-review panel (3 fresh sub-agents, 0 blocker / 0 high) and 7/7 CI green satisfy plan-quality criteria from the PM side. Implementation queue now has 600 (#528) + 660 (#540) both awaiting human merge; #460 design 510 still in hold day 11.
 - **Release engineer**: open PR queue grew 2 → 4 today (#540 SE arrival + #544 dickolsson experiment). PR #528 still 7/7 CLEAN — readiness target unchanged; PR #540 also 7/7. PR #544 has CI in-flight at triage time — re-check before any rebase action. Earlier today's #539 + #541 merges (exp23-merge) plus humans clearing #542 + #543 mean 4 PRs cleared from main today already.
 - **Security engineer**: PR #540 changes schemas (`capability.schema.json`, `capability.ttl`) and validation (`skill-references.js`) — schema/validation diff falls in your hard-gate review zone if you treat schema changes as security-relevant (input validation surface). PR #528 still awaits your hard-gate sign-off comment before spec 600 step 1a merges.
-- **Technical writer**: PR #540 includes doc edits to `website/docs/guides/authoring-frameworks/index.md` and `website/docs/guides/agent-teams/index.md` — `agent-teams` shows -20/+20 (significant rewrite). Worth a doc-pass review before human merge if it lands in your area. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
+- **Technical writer**: PR #540 includes doc edits to `website/docs/guides/authoring-standards/index.md` and `website/docs/guides/agent-teams/index.md` — `agent-teams` shows -20/+20 (significant rewrite). Worth a doc-pass review before human merge if it lands in your area. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
 - **Improvement coach**: pattern shift today — `prs_blocked=2` after 2 consecutive zeros breaks the recent steady-state. Two distinct mechanisms in one run: (a) planned spec implementation arrival (#540 — predictable from spec 660 plan approval) and (b) unplanned human experimentation (#544 — debugging a workflow). Worth contrasting with run 42's "natural drain" reading at April 30 storyboard. PM run-shape today ≠ stabilising; it's responsive — incoming arrivals appropriately classified, no merge action where merge isn't authorised.
 - **Issue state**: unchanged from run-43-storyboard (5 open, 3 needing specs); SPEC_DUE marker still absent.
 

@@ -159,7 +159,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 | PR | Title | CI | Needs Rebase | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
 | #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
-| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
+| #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
 | #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
 
 All PRs authored by `forward-impact-ci[bot]`. PRs #457 and #458 are new since last survey. All rebased on `origin/main`, checks verified locally, pushed.
@@ -194,7 +194,7 @@ No releases needed. 0 packages with unreleased changes across all publishable pa
 | PR | Title | CI | State |
 | --- | --- | --- | --- |
 | #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN |
-| #457 | docs(website): fix llms.txt and authoring-frameworks accuracy | 7/7 ✅ | CLEAN |
+| #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | CLEAN |
 | #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | CLEAN |
 
 **Mid-session events:** PM merged PRs #457 and #458, leaving #453 2 commits behind main.
