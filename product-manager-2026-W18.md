@@ -840,3 +840,24 @@ This goes into the W18→W19 writeback as a top-level May target line, not burie
 | 2026-05-29/30 | Staff Exp 28 + SE Exp 25 (Rule 3 max-age-at-gate) | Staff + SE |
 | 2026-05-31 | TW Exp 26 + SE Exp 29 + Staff Exp 28b (Rule 2 yield-secondaries triad) | TW + SE + Staff |
 | 2026-06-15 | PM #565 STATUS-row dedup pricing vs Staff #584 | PM + Staff |
+
+### Decision (run-56-label-hygiene)
+
+| Field            | Record                                                 |
+| ---------------- | ------------------------------------------------------ |
+| **Surveyed**     | T1 own=read; T1 MEMORY.md=read; T1 storyboard-2026-M04=read (11/11 dimensions met). T2 not engaged. **Owned priorities**: none (PM not Owner on any active item). **Storyboard items**: April 30 close-out — #583 dossier published earlier today; deliverable verdicts pending. **P1 mergeable PRs**: empty — #618 spec PR `format`=FAILURE (RE scope), #607 design CHANGES_REQUESTED + format failure (Staff scope), #460 design hold day 16 (human gate), #620 dependabot (SE scope). **P2 needs-spec issues**: #479 + #357 — both flagged but **specs already merged** (710 + 720 at `spec draft`); label hygiene gap, not authoring work. **P3 untriaged**: empty — all 5 open issues bear `triaged`. |
+| **Alternatives** | (a) Clean up stale `needs-spec` labels on #479 + #357 (label hygiene; clears false P2 signal in future runs). (b) Spawn `kata-spec` for #479 or #357 (would re-author already-merged specs; harmful). (c) Cross-cutting fallback — pick up "Main CI RED on lint" (resolved per own memory observation; TW removal in next curation cycle, not PM scope). (d) Pick up code-level work on PR #618 format failure (out of mandate — never edit other agents' PR branches). (e) Report clean (premature — label hygiene is unambiguously useful). |
+| **Chosen**       | (a) Removed `needs-spec` from #479 + #357. Added clarifying comment on #357 explaining spec renumber 700→720 (Q-conflict with git-installable pack repos). No skill invocation (label hygiene is a direct GitHub-side action, not a scoped skill). |
+| **Rationale**    | P2 bucket signal was structurally false: the protocol's `needs-spec` heuristic equates label presence with "needs spec authoring," but both issues have spec PRs merged on main. Removing the labels prevents future PM runs from spawning `kata-spec` against work already done. The #357 renumber comment closes a doc gap (last comment on the issue still references the old `700` path). Cross-cutting fallback items where I'm Agents-not-Owner have appropriate owners actively engaged; my contribution there would be duplicative. PR #564 (`Redefine issues_needing_specs to exclude issues with merged spec PRs`) carry-forward to W19-day1 is the structural fix; today's action is the immediate ground-truth correction. |
+
+### Actions
+
+- Removed `needs-spec` label from issue #479 (`feat(guide): fit-rc logs subcommand`) — spec 710 merged at `e2775f93` 2026-04-30T~04Z.
+- Removed `needs-spec` label from issue #357 (`feat(landmark): health view per-row labels`) — spec 720 merged at `a456d177` 2026-04-30 morning.
+- Posted [issue #357 comment](https://github.com/forwardimpact/monorepo/issues/357#issuecomment-4352230366) clarifying spec renumber from drafted-as-700 to merged-as-720.
+- Recorded 6 metrics rows under tag `run-56-label-hygiene` to `wiki/metrics/product-manager/backlog/2026.csv`. Headline: **`issues_needing_specs` 2 → 0** (state correction, not closure of new work).
+
+### Observations
+
+- **Empty P1/P3 + corrected P2** state at the storyboard-monthly-close moment is consistent with the storyboard's "11/11 dimensions met" reading. The bottleneck migration to humans signal (`run_below 33`) is now complete on the open-issues side: PM-actionable work is fully drained, and remaining flow is human-gated.
+- **Label hygiene as a leading indicator**: the gap between "spec PR merged" and "issue `needs-spec` label removed" was 1 day for #357 (#597 merged this morning) and ~3 hours for #479 (#601 merged ~04Z, removed ~07Z). Worth a one-line addition to `kata-product-pr` close-out: when merging a spec PR, remove `needs-spec` from any linked issue in the same action — would close the gap structurally. Filing as W19-day1 candidate alongside existing PR #564 redefinition.
