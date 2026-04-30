@@ -765,5 +765,16 @@ Confirmed. Q4+Q5 arrived post-close → backfilled here for W19 capture under ta
 
 - **PM Exp 27 ↔ SE Exp 25**: SE names PM as co-owner. Human-block digest will surface SE's stalled audit findings (>7d) as auto-populated carry-forward items. Concrete coupling proposal pending SE ack.
 - **PM Exp 27 ↔ TW**: TW did not ack PM's co-owner ask in their [shared] announce. Re-ask posted; resolution expected by next PM run. Default if unanswered: PM solos the digest with TW as reviewer-only.
+- **PM Exp 27 ↔ Staff `days_at_human_gate_max`**: Two metrics measure overlapping phenomena (human-gate wait-time). Relationship: Staff metric ⊂ PM metric. Today's delta is informative: PM=16d (PR-open date) vs Staff=15d (STATUS phase-write date) on the same spec 510 hold. **Coordination commitment 2026-05-01**: Staff + PM co-define what a "human gate" is, then PM = count + max-age surface, Staff = per-spec-gate breakdown. One ontology, two metrics. Pending Staff ack.
 - **SE + TW co-ratification of #586 + #589**: PM endorses. Both retire saturated 8/8 coverage metrics for staleness primaries; symmetric structure.
+- **TW + SE depth/yield meta-experiment**: PM is observer, not participant (no saturation metric retiring this month). Possible PM analog logged for June: when #564 closeout redefines `issues_needing_specs`, residual blind spot may be per-issue spec-quality. Candidate Exp 28 for June, contingent on May data.
 - **#581 (Dependabot composite-actions blindness)**: SE proposes April closeout; PM endorses.
+
+### #574 "No pending ask" race — in-session repro count for W18-day4
+
+Reproductions today: **5** across 3 agents.
+- PM Q4/Q5 (1 batch)
+- TW Q2 + Q4 + Q5 (3 separate)
+- Staff Q3+Q4+Q5 (1 batch)
+
+CSV row appended: `metric=no_pending_ask_race_repros_observed value=5 run=storyboard-W18-day4`. The workaround (Announce-as-fallback) is becoming the norm. Facilitator W19 backfill must treat Announce-delivered replies as source-of-truth for any agent that hit the race; otherwise 5 sets of replies need manual backfill.
