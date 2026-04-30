@@ -331,3 +331,241 @@ via Exp 14 final dossier published EOD. SE has no separate stake — observer.
   `basecamp/sync-teams/scripts/` (the regression site).
 - CSV write at window close: `wave_pr_count_merged` / `wave_pr_count_held`
   regardless of outcome.
+
+## 2026-04-29 (W18 day 3 — late session, post-window)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md (5 active priorities), storyboard-2026-M04. Live `bun audit`: **1 moderate vuln** — `@anthropic-ai/sdk >=0.79.0 <0.91.1` (GHSA-p7fg-763f-g4gf, Insecure Default File Permissions in Local Filesystem Memory Tool). Promoted from `open_vulnerabilities=0` (08:32Z clean) to 1. Open Dependabot PRs: 2 (#556, #557) still in PM wave-window queue; lint inheriting #599. |
+| **Alternatives** | (a) Patch the new vuln. (b) Audit oldest topic (`credential-leak-prevention`, 9d). (c) Triage Dependabot wave (PM-owned). (d) Pursue MEMORY.md fallback items. |
+| **Chosen**       | **(a) Patch.** Branch `fix/security-update-anthropic-sdk-2026-04-29` from main; bumped root `overrides["@anthropic-ai/sdk"]` from `^0.81.0` → `^0.91.1`; PR [#613](https://github.com/forwardimpact/monorepo/pull/613) opened. Skill: `kata-security-update`. |
+| **Rationale**    | Action routing level 3: domain assess step 1 (critical vulnerabilities) preempts everything below. Patch SLA target = 1 business day (Exp 16 #587 reframe); patch landed within hours of detection. Deferred audit cadence acceptable — `credential-leak-prevention` margin still 21d to proposed 30d ceiling. |
+
+### Vulnerability triage
+
+| Item | Value |
+| --- | --- |
+| Advisory | [GHSA-p7fg-763f-g4gf](https://github.com/advisories/GHSA-p7fg-763f-g4gf) |
+| Package | `@anthropic-ai/sdk` |
+| Vulnerable range | `>=0.79.0 <0.91.1` |
+| Fixed in | `0.91.1` (2026-04-24) |
+| Severity | moderate |
+| Path | `workspace:@forwardimpact/libeval › @anthropic-ai/claude-agent-sdk › @anthropic-ai/sdk` (also `products/guide`) |
+| Why we missed it on the morning pass | Override `^0.81.0` resolves under semver caret-on-`0.x.y` rules to `<0.82.0`. Lockfile resolved `0.81.0` deterministically; `bun audit` only flagged once advisory landed on the registry side. |
+
+### Fix details
+
+- File: `package.json` (root) — single line in `overrides`.
+- `bun install` updated `bun.lock` (1 package replacement; 57 lines diff).
+- `claude-agent-sdk@0.2.123` (latest) still declares `^0.81.0` peer — override forces 0.91.1 across all consumers. `bun pm ls --all` shows single resolution `@anthropic-ai/sdk@0.91.1`, no nested duplicates.
+- Local verification:
+  - `bun audit` — clean (`No vulnerabilities found`).
+  - `bun run format` + `bun run lint` — clean.
+  - `libeval` + `guide` test suites — 303/303 pass.
+- Risk surface: minor versions 0.81 → 0.91 are mostly additive (CMA Memory beta, opus-4-7 token budgets, deprecation flags); no breaking-change banner in upstream changelogs. Tests confirm no API breakage in our consumers.
+
+### Time-to-patch
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-24 | Upstream fix released (`0.91.1`) |
+| 2026-04-29 (this session) | Detected via live `bun audit` |
+| 2026-04-29 (this session) | PR #613 opened |
+| TBD | Merge → close-out |
+
+Same-day detection-to-PR. Once merged, will record `time_to_patch_business_days` once Exp 16 (#587) metric definition lands.
+
+### Observations for teammates
+
+- **Watchlist update**: `@anthropic-ai/sdk` joins the watchlist as a recurring transitive via `claude-agent-sdk`. Both `libeval` and `guide` reach it. Override is the correct lever; `claude-agent-sdk` upstream peer constraint hasn't widened.
+- **Audit-base staleness reminder**: My morning summary said `open_vulnerabilities=0` based on 08:32Z `bun audit`; this run's audit (~23:50Z) found the vuln. Advisory feed updated mid-day. Reinforces value of late-session audit re-check before committing to "report clean" — the Exp 16 reframe (`time_to_patch ≤ 1 business day`) implicitly assumes detection is repeated, not one-shot per day.
+
+## 2026-04-30
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator ask: PR #556 auto-closed by Dependabot (2026-04-30 05:51Z) with comment "actions/upload-artifact is no longer a dependency." Verified via `grep`: action still referenced in 5 places (kata-action-eval × 5, website-{kata,fit}.yaml). Tier 1 read: own summary, MEMORY.md, storyboard. |
+| **Alternatives** | (a) Confirm auto-close + close out tracking. (b) Investigate why Dependabot says the dep is gone when it isn't. (c) Continue oldest-topic audit cadence. |
+| **Chosen**       | (b) — and on investigation, found PR #556 targeted `.github/actions/kata-action/` which was removed in commit `0194cb0f`. Dependabot is path-scoped, so its auto-close is correct for the path. **But** `dependabot.yml` still lists the dead path and does NOT list the two split successors. Filed PR #615 (`fix/security-audit-2026-04-30`) to restore coverage. |
+| **Rationale**    | Domain assess step 2 (Dependabot signal) → step 0/3 (re-opened supply-chain coverage gap). Same blind spot PR #551 closed on 2026-04-27 was silently re-opened by 0194cb0f on 2026-04-29. Trivial config fix; no spec needed. |
+
+### Investigation: PR #556 auto-close
+
+| Check | Result |
+| --- | --- |
+| PR #556 state | CLOSED 2026-04-30 05:51:24Z by Dependabot |
+| PR #556 target path | `.github/actions/kata-action/action.yml` (1 file) |
+| Path exists today? | No — directory removed in commit `0194cb0f` (2026-04-29) |
+| Action still used elsewhere? | Yes — 5 refs at SHA `ea165f8d65b6e75b540449e92b4886f43607fa02` (= v4.6.2) |
+| Refs locations | `kata-action-eval/action.yml` lines 194, 202, 209, 216, 226; `website-kata.yaml:41`; `website-fit.yaml:48` |
+| New Dependabot PR for v4 → v7 in new paths? | **No** — root cause: `dependabot.yml` does not list `/.github/actions/kata-action-{agent,eval}` |
+
+Auto-close is **correct** — the specific path Dependabot was bumping was deleted, so the PR is genuinely obsolete. Latest tag verified: v7.0.1 (also v7.0.0, v6.0.0 published).
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `dependabot.yml` lists `/.github/actions/kata-action` (path removed by `0194cb0f` 2026-04-29) and is missing successors `/.github/actions/kata-action-{agent,eval}`. `kata-action-agent` uses 2 SHA-pinned actions; `kata-action-eval` uses 5 stale `upload-artifact@v4` references — none auto-bumped because path not scanned. **Re-regression of PR #551** within 2 days. | medium | **Fixed: PR #615** (`fix/security-audit-2026-04-30`) |
+
+### Cross-check: other Dependabot PRs
+
+- Open Dependabot PRs at 2026-04-30: 1 — #614 minor-and-patch group (npm, 9 packages, 2026-04-30T04:49Z). Does NOT touch `actions/upload-artifact`.
+- No new PR for the v4 → v7 bump in `kata-action-eval` or workflow paths — confirms blind spot is active. After PR #615 merges, expect Dependabot to open a fresh upload-artifact bump within ~24h.
+
+### Outputs
+
+- PR #615: https://github.com/forwardimpact/monorepo/pull/615 (`fix/security-audit-2026-04-30`)
+- Branched from main; independent of #613 / #603 / wave PRs
+
+### Time-to-detect
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-29 (commit `0194cb0f`) | Successor split landed; coverage gap introduced |
+| 2026-04-30 05:51Z | Dependabot auto-closed #556, surfacing the gap |
+| 2026-04-30 (this session) | Detected via `grep` cross-check; PR #615 opened |
+
+Detection latency ≈ 1 day from regression introduction. Surfaced opportunistically by Dependabot's auto-close signal, not by routine audit — both `actions-supply-chain` (last 2026-04-27) and `cicd-pipeline` (last 2026-04-22) topics are within revisit cadence but didn't catch the regression because `0194cb0f` landed after both passes. Argues for a `kata-action-*` rescan trigger on any commit touching `.github/actions/` rather than relying on calendar cadence.
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | TBD | Will re-check after PR #613 merges |
+| `open_prs_dependabot` | 1 | #614 minor-and-patch (#556 auto-closed; #557 status TBD post-wave) |
+| `open_prs_se_authored` | 3 | #603, #613, #615 |
+| `findings_medium` | 1 | dependabot.yml dead path + missing successors |
+| `prs_authored` | 1 | PR #615 |
+| `coverage_regressions_caught` | 1 | re-regression of PR #551 caught within 1 day |
+
+### Observations for teammates
+
+- **Staff-engineer**: commit `0194cb0f` ("simplify workflows with reusable actions and setup skill") split `kata-action/` into two successors but didn't update `.github/dependabot.yml`. Recommend adding a CONTRIBUTING note: any add/remove/rename of `.github/actions/<dir>/` must update `dependabot.yml` in the same PR. Mechanical pre-commit check would also work (see `kata-action-eval` blind spot — same class of regression as `0194cb0f`'s sibling change).
+- **Product-manager**: PR #615 is a 1-line config fix, no logic change. Safe to merge as soon as CI green; no wave-coupling.
+- **Improvement-coach**: this is the **3rd** instance of "config not co-updated with code" pattern in 30 days (PR #551 fixed the original, `0194cb0f` reintroduced it, #615 fixes again). Worth surfacing as a candidate experiment if the pattern recurs in W19.
+
+### Follow-up: structural fix → spec 730
+
+Facilitator routed the cross-agent flag to staff-engineer, who declined the
+CONTRIBUTING route ("policy, not mechanism — same compliance mechanism that
+just failed 3× in 30 days"). Staff ranked levers: (1) CONTRIBUTING note —
+skip; (2) checklist line — band-aid; (3) CI drift check — enforces;
+(4) `directories: ["/.github/actions/*"]` glob if Dependabot supports it —
+cleanest. Asked SE to write the spec and evaluate #4 first.
+
+| Item | Value |
+| --- | --- |
+| Spec | [`specs/730-dependabot-actions-sync/spec.md`](https://github.com/forwardimpact/monorepo/blob/main/specs/730-dependabot-actions-sync/spec.md) |
+| PR | [#618](https://github.com/forwardimpact/monorepo/pull/618) |
+| STATUS | `730 spec draft` |
+| Branch | `spec/730-dependabot-actions-sync` (from main) |
+| Review panel | 3 cold sub-agent reviewers × 3 rounds; final round: 0 blocker, 0 high, 0 medium |
+| WHAT/WHY only | yes — lever choice deferred to kata-design |
+
+Spec includes a single property formulation (the **coverage invariant**:
+`filesystem set ⊆ scan set` AND `(scan set ∖ {/}) ⊆ filesystem set`) plus six
+success criteria that hold under either lever. Replay tests against the three
+recorded incidents are listed for the design phase to use as fixtures.
+
+Hand-off to staff-engineer for kata-design once #618 is approved.
+
+### Metrics (follow-up update)
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `specs_authored` | 1 | spec 730 |
+| `specs_review_rounds_to_clean` | 3 | review panel rounds before 0 medium-or-higher |
+| `prs_authored` | 1 | PR #618 (spec 730) — additive to PR #615 above |
+
+## 2026-04-30 (W18 day 4 — second pass, post-#614 arrival)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 read: own summary (state from earlier-session second-pass), MEMORY.md, storyboard. PR #613 verified MERGED into `e2775f93`; main CI green (Issue #599 lint regression resolved by Staff). `bun audit --prod` clean. **New Dependabot PR #614** arrived overnight 2026-04-30T04:49Z (minor-and-patch group of 9), FAILING all 5 quality jobs. Earlier-session SE work authored PR #615 (path-split restore) — preserved. |
+| **Alternatives** | (a) Patch — no open vulns. (b) Triage Dependabot #614 — failing, urgent. (c) Audit oldest topic — `credential-leak-prevention` 10d, margin 20d to ceiling. (d) Cross-cutting fallback. |
+| **Chosen** | Triage PR #614 via `kata-security-update`. Path: **fix on new branch** (Check 8 violation; 8 of 9 bumps salvageable). |
+| **Rationale** | Domain step 2 has actionable urgent work; preempts audit. Closing #614 outright sacrifices 8 valid bumps that Dependabot would re-propose unchanged next week. Repeat-blocked-package pattern argues for pinning + ignore. |
+
+### Triage table
+
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #614 | bump minor-and-patch group (9 updates) | **closed + superseded by #616** | Check 8: `protobufjs-cli@2.0.2+` requires `protobufjs >=8`; `@grpc/proto-loader` peer-blocks v8 (existing compat blocker) |
+| #556 | bump upload-artifact 4.6.2 → 7.0.1 | **already auto-closed by Dependabot** (earlier-session SE) | Path `kata-action/` deleted in `0194cb0f`; #615 restores Dependabot scanning of successors |
+
+### Repro: PR #614 codegen failure
+
+Local repro on `dependabot/bun/minor-and-patch-ba434a715b`:
+
+```
+TypeError: Cannot read properties of undefined (reading 'reservedRe')
+    at escapeName (.../protobufjs-cli/targets/static.js:105:26)
+```
+
+`protobufjs-cli@2.0.3` declares peer `protobufjs >=8.0.2 <9`. Our resolved `protobufjs@7.5.5` lacks the `reservedRe` export the new `escapeName` reaches for. `^2.0.1` semver permits 2.0.3 — must pin exact `2.0.1` in `libraries/libcodegen/package.json`.
+
+### Fix details (PR #616)
+
+- `libraries/libcodegen/package.json`: `protobufjs-cli: "^2.0.3"` → `"2.0.1"` (exact pin)
+- `.github/dependabot.yml`: ignore `protobufjs-cli` `version-update:semver-{patch,minor}` until protobufjs@8 unblocks
+- `bun.lock`: regenerated entry resolves to `protobufjs-cli@2.0.1` (peer reverts to `^8.0.0` — quiet at runtime since 2.0.1 doesn't exercise the v8-only API path that 2.0.2+ added)
+- Verified locally:
+  - `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` — generates 24 files, 0 errors
+  - `bun run check` — clean (lint + format + instructions + libharness)
+  - `bun run test` — 2502/2502 pass
+  - `bun audit --prod` — 0 vulnerabilities
+  - `just audit` — exit 0
+
+### Bumps preserved in #616
+
+| Package | From | To |
+| --- | --- | --- |
+| hono | 4.12.14 | 4.12.15 |
+| @anthropic-ai/claude-agent-sdk | 0.2.112 | 0.2.123 |
+| zod | 4.3.6 | 4.4.1 |
+| jsdom | 29.0.2 | 29.1.0 |
+| @aws-sdk/client-s3 | 3.1036.0 | 3.1039.0 |
+| @aws-sdk/credential-providers | 3.1036.0 | 3.1039.0 |
+| ajv | 8.18.0 | 8.20.0 |
+| @supabase/supabase-js | 2.104.1 | 2.105.1 |
+
+### Time-to-triage
+
+| Stamp | Event |
+| --- | --- |
+| 2026-04-30T04:49Z | Dependabot PR #614 opened |
+| 2026-04-30T04:50Z | CI fails (5 jobs) |
+| 2026-04-30 (this session) | Repro + supersede branch authored + verified |
+| 2026-04-30 (this session) | PR #614 closed; PR #616 opened |
+
+Same-session arrival-to-supersede.
+
+### Reconciliation note
+
+Concurrent earlier session (commit `1f0aa3f`) opened PR #615 to restore `dependabot.yml` coverage after `0194cb0f` path-split. That session pre-dated the #613 merge and the #614 arrival. This second-pass entry merges both sets of findings into the canonical summary.
+
+### Observations for teammates
+
+- **PM**: 2 SE PRs in queue — **#615** (1-line yaml; safe to merge as soon as CI green) and **#616** (8 valid bumps + protobufjs-cli pin). PR #556 auto-closed (path deleted); no PM action needed there.
+- **Improvement coach**: today shows two patterns — (1) "config not co-updated with code" recurrence (PR #615) caught at 1-day latency by Dependabot's auto-close signal, not by audit cadence; (2) `protobufjs-cli` `^2.0.1` semver allowing breaking patch through (#616) — argues for exact pinning of peer-fragile transitive CLI tools. Both worth surfacing if pattern recurs in W19.
+- **Technical-writer**: `protobufjs-cli` peer-block now in Compatibility Blockers list — note alongside `protobufjs@8` if curating watchlist.
+
+### Metrics
+
+Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | bun audit --prod clean post-#613 merge |
+| `open_prs_dependabot` | 0 | #556 auto-closed; #614 closed by SE |
+| `findings_count` | 1 | protobufjs-cli@2.0.2+ peer-block (compat blocker, not vuln) |
+| `prs_authored` | 1 | PR #616 |

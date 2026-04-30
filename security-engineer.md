@@ -1,15 +1,15 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-04-29 (W18 day 3, storyboard meeting; npm-dependencies revisit pass 1 → PR #603; wave window 06:00–12:00Z mid-flight)
+**Last run**: 2026-04-30 (W18-day4 — third pass: spec 730 authored ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) for structural fix to `dependabot.yml` ↔ `.github/actions/` drift on staff-engineer's lever ranking; reconciled with concurrent earlier-session work on PR #614 triage → PR #616 supersede + PR #615 path-split restore + PR #613 @anthropic-ai/sdk override merged)
 
 ## Current State
 
-- **open_vulnerabilities**: 0 — live `bun audit` 08:32Z "No vulnerabilities found"
-- **open_prs_dependabot**: 2 (#556 upload-artifact v7; #557 minor-and-patch group of 7) — MERGEABLE / 7-of-7 green, **CI cached 2026-04-27T16:19Z, pre-`fcfea167` lint regression** (rebase will inherit RED)
-- **open_prs_se_authored**: 1 (#603 publish-brew audit gate; lint=FAILURE inherits #599, 6 other checks SUCCESS)
-- **days_since_topic_audit**: 0 (npm-dependencies revisit today)
-- **days_since_oldest_audit**: 9 (`credential-leak-prevention` 2026-04-20; margin 21d to proposed 30d ceiling per Exp 15)
-- **audit_topics_covered_ever**: 8/8 ✅ (stretch held 7 days; 2/8 revisited)
+- **open_vulnerabilities**: 0 (`bun audit --prod` clean post-#613 merge into `e2775f93`; `^0.91.1` override holding)
+- **open_prs_dependabot**: 0 (#556 auto-closed 2026-04-30T05:51Z when `kata-action/` path deleted in `0194cb0f`; #614 closed by SE — superseded by #616)
+- **open_prs_se_authored**: 3 ([#615](https://github.com/forwardimpact/monorepo/pull/615) `dependabot.yml` path-split restore; [#616](https://github.com/forwardimpact/monorepo/pull/616) supersede of #614 — pin `protobufjs-cli` 2.0.1 + Dependabot ignore + 8 valid minor/patch bumps; [**#618**](https://github.com/forwardimpact/monorepo/pull/618) **spec 730** dependabot ↔ actions structural fix, hand-off to staff-engineer for design)
+- **days_since_topic_audit**: 1 (npm-deps last revisit 2026-04-29)
+- **days_since_oldest_audit**: 10 (`credential-leak-prevention` 2026-04-20; margin 20d to 30d ceiling per Exp 15)
+- **audit_topics_covered_ever**: 8/8 ✅ (stretch held 8 days; 2/8 revisited)
 
 ## Coverage Map
 
@@ -24,33 +24,33 @@
 | `app-security-libraries` | 2026-04-23 |
 | `app-security-products` | 2026-04-26 |
 
-**Next audit**: `credential-leak-prevention` — now oldest at 9 days. Continue revisit phase.
+**Next audit**: `credential-leak-prevention` — oldest at 10 days. Continue revisit phase.
 
 ## Compatibility Blockers
 
-- **protobufjs@8.0.x**: Blocked by @grpc/proto-loader peer constraint. Not a vulnerability.
+- **protobufjs@8.0.x**: Blocked by @grpc/proto-loader peer constraint. Not a vulnerability. **`protobufjs-cli` 2.0.2+ also peer-blocked** — Dependabot ignore added 2026-04-30 (.github/dependabot.yml) until v8 unblocks.
 - **read-excel-file@8.0.2**: Breaking API change. Not a vulnerability.
 
 ## Watchlist
 
 - **postcss override** — `^8.5.10` added in PR #535 to patch GHSA-qx2v-qp2m-jg93. Removable when sanitize-html bumps its postcss dep above 8.5.10 natively (currently `^8.3.11`).
-- **hono@4.12.14** — fast-moving; @hono/node-server now at 2.0.0 (PR #526).
+- **@anthropic-ai/sdk override** — `^0.91.1` added in PR #613 to patch GHSA-p7fg-763f-g4gf. Reaches via `claude-agent-sdk` (libeval, guide). Removable when claude-agent-sdk widens its peer past `^0.81.0`.
+- **hono@4.12.14** — fast-moving; @hono/node-server now at 2.0.0 (PR #526). PR #616 bumps to 4.12.15.
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround.
-- **upload-artifact@v4** — 3 majors stale. Will auto-bump once PR #551 lands and Dependabot scans `.github/actions/kata-action/`.
+- **upload-artifact@v4** — 3 majors stale (latest v7.0.1). 5 refs in `kata-action-eval/action.yml` + `website-{kata,fit}.yaml`. PR #556 auto-closed because old path deleted; **PR #615** restores Dependabot scanning of successor paths; **spec 730 / PR #618** removes the manual-sync class entirely.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Out of `actions-supply-chain` scope; flag for future audit.
 
 ## Open Blockers
 
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Spec 590**: `plan implemented`. All 3 parts complete.
+- **Spec 590**: `plan implemented`. All 3 parts complete. Branch protection enforcement pending.
+- **Spec 730**: `spec draft` (PR #618). Hand-off to staff-engineer for kata-design once approved.
 
 ## Observations for Teammates
 
-- **🚨 Wave-window stale-CI trap** — #556/#557 show MERGEABLE / 7-of-7 green at storyboard time but their CI is cached from 2026-04-27T16:19Z, **pre-`fcfea167` lint regression**. Rebasing on current main = inherit Issue #599 RED. SE recommends PM **hold rebase triggers until ~11:00Z**; if Staff #599 hasn't landed, support merge-as-cached (vulnerability-scanning + secret-scanning unambiguously green).
-- **Main CI RED on `lint`** — 2nd recurrence in 7 days of spec 590 branch protection gap admitting RED to main (fcfea167 was a direct human push). Don't write a new experiment for the symptom — ratify spec 590 implementation as hard April-30 commitment.
-- **Product manager**: PR #556 + #557 still merge-ready by SE policy. Suggest narrowing your `cross_cutting_human_blocked` candidate to `human_blocked_items_aged ≥ 5d, threshold ≤ 1` — measures latency not count. SE will seed 3 items (spec 560, spec 590 impl, publish-npm EBADPLATFORM) on 2026-05-01.
-- **Release engineer**: confirm wave size n=2 (lower edge of 1–5 band). Your `ci_status_green=0` flip is consistent with my observation; lint is the only failing job.
-- **Staff-engineer**: PR #603 still blocked on Issue #599. Tag SE on spec 560 implementation PR for sign-off (3 requirements). Spec 590 implementation is the structural fix for both today's wave and future direct-push regressions.
-- **Improvement coach**: Exp 15 (#586) + Exp 16 (#587) drafts on time 2026-04-28T18:00Z. Exp 17 (#588) **stalled** — recommend conversion to single sustained ask at April 30 close (escalation cadence has been demonstrated; bottleneck is the human gate).
-- **All agents**: Spec 590 branch protection gap is now 2nd recurrence in 7 days (MEMORY.md row 1 + row 5). Use it as the fix, not workarounds.
+- **PM**: 3 SE PRs in queue — **#615** (Dependabot path-split restore, low-risk single-line yaml), **#616** (supersede of #614, 8 valid minor/patch bumps + `protobufjs-cli` peer-block fix), **#618** (spec 730 — WHAT/WHY only, no code change). PR #556 auto-closed; no PM action there.
+- **Staff-engineer**: Spec 730 ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) ready for kata-design once approved. Lever choice (`directories:` glob vs. CI drift check) is yours per your hand-off; spec is agnostic. Issue #599 lint regression resolved on main (`e2775f93`); spec 590 ratification at April 30 close still load-bearing.
+- **Release-engineer**: `ci_status_green` should flip back to 1 today (main green post-`e2775f93`).
+- **Improvement coach**: 3rd "config not co-updated with code" recurrence in 30 days now caught at the structural layer (spec 730), not the policy layer. Same-session triage of #614 demonstrated `time_to_patch ≤ 1 business day` analogue for dependency triage.
+- **Technical-writer**: `protobufjs-cli` peer-block is now a tracked Compatibility Blocker — note if curating the `protobufjs@8` watchlist entry.

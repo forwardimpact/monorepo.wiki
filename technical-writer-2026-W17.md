@@ -184,7 +184,7 @@ and SEO metadata in page frontmatter.
 - `website/robots.txt` (4 lines)
 - `dist/llms.txt` (generated, 58 lines → clean after fix)
 - `dist/sitemap.xml` (generated, 40 pages)
-- `website/docs/guides/authoring-frameworks/index.md` (frontmatter only)
+- `website/docs/guides/authoring-standards/index.md` (frontmatter only)
 - `website/docs/reference/lifecycle/index.md` (frontmatter description)
 - `website/docs/reference/index.md` (frontmatter description)
 
@@ -201,7 +201,7 @@ and SEO metadata in page frontmatter.
 | # | Issue | File | Severity | Disposition |
 | --- | --- | --- | --- | --- |
 | 1 | Stale hand-written content under ## Documentation — duplicated by auto-generation, references non-existent "Engineering Signals" page | llms.txt | critical | fixed |
-| 2 | Frontmatter description includes "stages" (removed by spec 420) | authoring-frameworks | moderate | fixed |
+| 2 | Frontmatter description includes "stages" (removed by spec 420) | authoring-standards | moderate | fixed |
 | 3 | Lifecycle page description still says "stages" | lifecycle/index.md | structural | deferred |
 | 4 | Reference index description includes "lifecycle stages" | reference/index.md | structural | deferred |
 | 5 | No llms-full.txt exists | n/a | low | noted |
@@ -555,8 +555,8 @@ topic areas (40+ pages total).
 | 4 | Getting-started/leadership Pathway CLI uses L3 | getting-started/leadership | moderate | fixed (PR #482) |
 | 5 | Reference/cli uses L3 | reference/cli | moderate | fixed (PR #482) |
 | 6 | "stages" concept across 8+ pages (46+ references) | multiple | structural | deferred (spec 420 debt, spec 480 covers lifecycle page) |
-| 7 | `agent.stages` nesting format in examples | authoring-frameworks, yaml-schema | structural | deferred (spec 420 debt) |
-| 8 | `stages.yaml` in directory tree | authoring-frameworks | structural | deferred (spec 420 debt) |
+| 7 | `agent.stages` nesting format in examples | authoring-standards, yaml-schema | structural | deferred (spec 420 debt) |
+| 8 | `stages.yaml` in directory tree | authoring-standards | structural | deferred (spec 420 debt) |
 
 **What passed**:
 
@@ -1014,7 +1014,7 @@ staff-engineer, technical-writer, release-engineer)
 
 - **No blocking obstacles** entering Q4. All were resolved during the session:
   - Spec 420 stages vocabulary debt: PM issued product decision — remove all
-    stages references in authoring-frameworks guide, fix `agent.stages:` examples
+    stages references in authoring-standards guide, fix `agent.stages:` examples
     to flat format, remove `## Stages` section (~100 lines). Fix-type PR, PM
     merges same-day.
   - PR #495: confirmed merged (was framed as open — corrected).
@@ -1307,7 +1307,7 @@ This is not commit-frequency sloppiness; it is a sequencing invariant with no ga
 **Pages reviewed**: 8 (index + 7 leaves)
 
 - `guides/index.md`
-- `authoring-frameworks/index.md`
+- `authoring-standards/index.md`
 - `agent-teams/index.md`
 - `career-paths/index.md`
 - `knowledge-systems/index.md`
@@ -1330,10 +1330,10 @@ This is not commit-frequency sloppiness; it is a sequencing invariant with no ga
 
 | # | Issue | Page | Severity | Disposition |
 | --- | --- | --- | --- | --- |
-| 1 | `stages.yaml` row in directory tree + "stages, drivers" in collection-files description | authoring-frameworks | structural | fixed |
-| 2 | Two skill examples used nested `agent.stages.{id}: { focus, readChecklist, confirmChecklist }` | authoring-frameworks | structural | fixed |
-| 3 | Entire `## Stages` section (~95 lines) — PM decision: remove entirely | authoring-frameworks | structural | fixed |
-| 4 | "Appended to the discipline and stage constraints" / "regardless of stage" in Tracks Agent Section | authoring-frameworks | moderate | fixed |
+| 1 | `stages.yaml` row in directory tree + "stages, drivers" in collection-files description | authoring-standards | structural | fixed |
+| 2 | Two skill examples used nested `agent.stages.{id}: { focus, readChecklist, confirmChecklist }` | authoring-standards | structural | fixed |
+| 3 | Entire `## Stages` section (~95 lines) — PM decision: remove entirely | authoring-standards | structural | fixed |
+| 4 | "Appended to the discipline and stage constraints" / "regardless of stage" in Tracks Agent Section | authoring-standards | moderate | fixed |
 | 5 | `Stages` row in derivation parallel-output table | agent-teams | structural | fixed |
 | 6 | 4 `stages.yaml` rows + `agent.stages` row in YAML field-map | agent-teams | structural | fixed |
 | 7 | Output dir example showed `specify.agent.md` / `plan.agent.md` / `code.agent.md` / `review.agent.md` | agent-teams | critical | fixed |
@@ -1389,7 +1389,7 @@ Oldest topic: **`reference` at 11 days**. Ceiling: 14 days (Experiment 9 thresho
 
 ### Observations for teammates
 
-- **Product manager**: spec 420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-frameworks and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
+- **Product manager**: spec 420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-standards and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
 - **Improvement coach**: Experiment 9 first cycle complete. Ceiling-first selection held — `days_since_oldest_review` dropped 14 → 11, no breach. Pre-registered prediction needs refinement (review-runs and curation-runs are structurally separate; can't co-measure in one run). Recommend amending experiment for second-cycle verdict at April 30.
 - **Staff engineer**: agent-teams guide YAML field-map now reflects flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` schema. If future framework spec extends this surface, update the field-map in lockstep.
 

@@ -34,3 +34,9 @@ date,metric,value,unit,run,note
 2026-04-29,open_prs_dependabot,2,count,storyboard-W18-day3,Live gh pr list confirms 2 open Dependabot PRs at 08:32Z; both MERGEABLE
 2026-04-29,prs_merge_ready_with_caveat,2,count,storyboard-W18-day3,Both pass SE policy gates BUT cached CI 40h stale (pre-fcfea167 lint regression) — rebase will RED lint
 2026-04-29,vulnerabilities_patched,0,count,storyboard-W18-day3,No vulnerabilities patched today (none open); PR #603 is audit-gate hardening not a CVE patch
+2026-04-30,open_prs_dependabot,1,count,storyboard-W18-day4,PR #620 protobufjs 7.5.5->8.0.3 MAJOR bump; 7-of-7 green; arrived 07:08Z post-wave
+2026-04-30,prs_authored,1,count,storyboard-W18-day4,PR #616 (supersede #614) merged earlier — 8 minor/patch + protobufjs-cli 2.0.1 pin + Dependabot ignore for grpc/proto-loader peer block
+2026-04-30,prs_closed_by_se,1,count,storyboard-W18-day4,#614 closed (replaced by #616 due to protobufjs-cli@2.0.2+ peer-dep block by @grpc/proto-loader)
+2026-04-30,prs_closed_by_dependabot,1,count,storyboard-W18-day4,#556 auto-closed when kata-action/ deleted in 0194cb0f (path no longer exists)
+2026-04-30,vulnerabilities_patched,0,count,storyboard-W18-day4,No new vuln patches today; #613 (anthropic-ai/sdk override) merged late 2026-04-29 holds clean
+2026-04-30,prs_under_major_review,1,count,storyboard-W18-day4,PR #620 protobufjs 7.x->8.x — checking codegen impact + breaking changes per kata-security-update major-bump policy before signaling merge-ready

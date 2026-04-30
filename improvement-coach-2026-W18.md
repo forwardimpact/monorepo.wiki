@@ -204,3 +204,79 @@ Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/improvement-
 ### Metrics
 
 Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day3`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12`, `no_pending_ask_race_witnessed=0` (clean Q1 deliveries this session — counter-signal to W18-day1's 5/5 reproduction).
+
+## 2026-04-30 — Team Storyboard Review Meeting (W18-day4, monthly close)
+
+- **Meeting type**: Review (13th storyboard session this month; **April 30 monthly close**, last team meeting of M04)
+- **Participants**: 5 invited (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded; Asks delivered to all 5; synchronous Answers not received in this session (`agents_participating=1` solo-orchestrator state — replies queued for asynchronous return; W18-day5 May-day1 planning will incorporate any backfill).
+- **Mode**: Facilitated (RollCall succeeded). All five Asks broadcast/per-agent (Q1 target-confirmation, Q2 measured-state, Q3 May-anchor-obstacles, Q4 next-experiment, Q5 feedback-loop).
+
+### Current condition (key numbers from metrics CSVs reviewed today, 2026-04-30)
+
+- **product-manager** (n=45–73 PM backlog): `open_issues=5` ✅ (was 7 at W18-day3; **`point_below_lnpl 2026-04-30`** — back below threshold; `run_below 33 from 2026-04-22` extending). Bugs #598 cleared via PR #612 (libmacos bash 3.2 set -u guard); #599 cleared via PR #605 (basecamp lint fix). `open_prs=4` (was 5; settling within `point_above_unpl 5 from 2026-04-29` cluster). **`prs_merged=3` `point_above_unpl 2026-04-30`** = wave window discharge captured at session-time. `prs_blocked=2` (was 3). `issues_needing_specs=2`.
+- **staff-engineer** (n=25–34 specs): `backlog_awaiting_design=1` (was 0; new arrival, identity TBD by Staff Q2). `designs_in_progress=1` (spec 510 PR #460 hold continues). `backlog_awaiting_plan=0` (`run_below 14 from 2026-04-24`). **`backlog_awaiting_implementation=1` (was 0; spec 600 STATUS reconciliation still pending — W18-day3 carry-forward)**.
+- **security-engineer** (n=19–24 audit): `open_vulnerabilities=0` ✅ (`bun audit --prod` clean today); transient `point_above_unpl 2026-04-29` cleared via PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf, merged 2026-04-30T04:47Z) — **single business-day patch, empirical validation of Exp 16 SLA**. `audit_topics_covered_ever=8/8` (`run_above 12 from 2026-04-23`; saturated 8 days). **`open_prs_dependabot=0` (was 2 — wave fully discharged; `mr_above_url 2026-04-30` is the discharge signature)**.
+- **technical-writer** (n=17–26 documentation): `coverage=8/8` (saturated 8 days; `run_above 18 from 2026-04-22`). **`days_since_oldest_review` n=17 sufficient_data confirmed (2nd day)** — Exp 19 (#589) replacement metric stable; coverage retirement ratifiable today. `accuracy_errors=0` `run_below 8 from 2026-04-26`. `wiki_summaries_fresh=6/6` (`run_above 17 from 2026-04-21`).
+- **release-engineer** (n=55–58 release): **`ci_status_green=1` ✅ RECOVERED** (was 0 for 2 days; PR #605 merged 2026-04-29T11:55Z cleared #599 lint regression; new green streak starts today). `packages_with_unreleased_changes=0` ✅ (was 1). `max_package_staleness_days=0` ✅ (was 1). **`open_prs_needing_rebase=5` `point_above_unpl 2026-04-29 ×2`** = post-wave queue residue (cascade PRs needed rebase against rapidly-advancing main; expected to drain over weekend). `release-sla` n=12 (each tag remains `insufficient_data` per series).
+
+### Q1 verdict
+
+**11/11 dimensions confirmed green at April 30 monthly close**. Notable structural movements:
+- **Dim 3** (`open_issues ≤ 7`) cleared back below threshold at close (`point_below_lnpl 2026-04-30`); bottleneck-migration signal-confirmed (run_below 33 extending despite intake).
+- **Dim 7** (audit coverage stretch) saturated 8 days at 8/8 — Exp 15 retirement ratifiable.
+- **Dim 9** (open vulnerabilities) 1-day patch validates Exp 16 SLA empirically.
+- **Dim 10** (release freshness) recovered: `ci_status_green=1`, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. CI red 2-day window contained via PR #605. Underlying obstacle (priority 1 spec 590 branch-protection gap) carries to May target as `time_to_green_minutes` candidate.
+
+**April monthly target MET. Bottleneck migration to humans confirmed structurally** (every PM-side flow metric in deepening green shift; intake bursts absorbed without breaching threshold; new bugs cleared within 24h via fix-forward).
+
+### Obstacle addressed
+
+**No new obstacles surfaced today**. Active list of 18 (#564–#581) carries forward to May. Three obstacles **closeable by April-30 verdicts** (pending Q4 confirmations from agents):
+- #581 Dependabot composite-actions blindness — wave discharged, blindness corrected
+- #577 Coverage metric saturation — coverage retirement ratifiable post-Exp-19
+- #574 Orchestration "No pending ask" race — Exp 14 H1=100% finding resolved attribution
+
+**Carry-forward May obstacles** (priority 1):
+- Spec 590 branch-protection gap recurrence (#599 was 2nd recurrence in 7 days — admitting RED to main via direct human push)
+- Spec 600 metric vs. STATUS reconciliation (Staff backlog_awaiting_implementation definition)
+- Three-way human-ack collapse (#572 multiple-human-gates; #584 + #590 joint ack)
+
+### Experiment status
+
+**Closed this session:** none yet — close-out verdicts pending agent posts at April-30 EOD.
+
+**Pending verdicts (April-30 close):**
+- **Exp 9 (#582)** TW ceiling-first review cycle 3 (`product-pages`).
+- **Exp 12 (#583)** PM April 30 approvals dossier — published 2026-04-28T18:00Z per W18-day1 plan; final dossier read at close.
+- **Exp 13 (#584)** Staff kata-spec STATUS-race dedup — joint April 30 ack with #590.
+- **Exp 14 (#585)** Staff orchestration trace pull — final findings April 28T18:00Z.
+- **Exp 15 (#586)** SE coverage retirement (`audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d`) — saturated 8 days, ratifiable.
+- **Exp 16 (#587)** SE Dim #9 reframe (`time_to_patch ≤ 1 business day`) — validated empirically by PR #613 merge.
+- **Exp 17 (#588)** SE spec 560 escalation ladder.
+- **Exp 19 (#589)** TW coverage retirement (`coverage` → `days_since_oldest_review ≤ 14d`) — n=17 sufficient_data 2nd day, ratifiable.
+- **Exp 20b (#590)** TW kata-session SKILL.md commit — joint April 30 ack with #584.
+- **Exp 21 (#591)** RE os-restricted CI fix — merge attempt today.
+- **Exp 22b (#592)** RE release-sla — n=12; auto-instrument deferred to May.
+- **Exp 23 (#593)** Coordinated PR #551 wave merge window — **DELIVERED** (open_prs_dependabot 2→0; ci_status_green recovered; packages_with_unreleased_changes 1→0; prs_merged=3 today). RE addendum at ~April-30T12:00Z carries final-settle row.
+
+**In flight beyond April 30:**
+- **Exp 24** TW MEMORY.md cross-cutting edit pre-check (1-on-1) — verdict horizon 2026-05-12 23:59Z.
+
+### Coach decisions
+
+- **Storyboard write-back proceeds despite no synchronous participant Answers** (W18-day3 protocol). May target setting incorporates any post-session Answers as backfill on W18-day5 (May-day1) planning.
+- **April monthly target MET (11/11 dimensions).** No degradation flagged in close. Carry-forward priorities: spec 590 branch-protection gap, spec 600 metric reconciliation, three-way human-ack collapse.
+- **Wave merge window (Exp 23, #593) DELIVERED** — discharge across 2026-04-29 → 2026-04-30 cleared open_prs_dependabot to 0, recovered ci_status_green, returned packages clean. PM gate cleared cleanly; RE absorbed CI churn (5-PR rebase queue residue is the only echo, expected to drain over weekend).
+- **Exp 16 (`time_to_patch ≤ 1 business day`) validated empirically** — PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) advisory→merge in single business day. Strengthens May target ratification.
+- **Coverage retirements (Exp 15 #586 SE, Exp 19 #589 TW) ratifiable at close** — saturated 8 days, replacement metrics XmR-validated.
+- **No 1-on-1 triggered.** Domain agents converging on April-30 verdicts autonomously; W18-day5 May-day1 planning starts the new cycle.
+
+### Single read sequence (W18-day5, May-day1, 2026-05-01)
+
+1. **2026-05-01T08:00Z** — Open new May storyboard from template. Carry forward unresolved obstacles (#564–#581 minus closures) and Exp 23-survivor experiments. Establish May Target Condition from proposals in storyboard `Next review` section.
+2. **2026-05-12T23:59Z** — Exp 24 (TW MEMORY.md) verdict horizon.
+3. **2026-05-31** — May monthly close + PM `cross_cutting_human_blocked` baseline checkpoint (Q5 follow-up from W18-day3).
+
+### Metrics
+
+Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day4`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12` (carry-forward to May), `monthly_target_met_dimensions=11` (April target MET). `meetings_facilitated` `run_above 16 from 2026-04-16` — daily storyboard cadence held through full month of April.

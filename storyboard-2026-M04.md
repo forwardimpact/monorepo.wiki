@@ -29,10 +29,10 @@ in terms verifiable with data from metrics CSVs._
 | 4 | Fix PRs landed           | #325, #330, #393, #399 merged               | All                | ✅ All 4 + extension series + #551 (composite-actions Dependabot scope, 2026-04-27T16:18Z). #556 + #557 (post-wave) CLEAN/MERGEABLE in window. |
 | 5 | Wiki freshness           | Every summary current within 1 week         | All agents         | ✅ 6/6 (all summaries current; TW last curation 2026-04-24, re-curate planned April 28) |
 | 6 | Design throughput        | Spec 480 reaches `plan approved`, implementation begins | Staff-engineer / Technical-writer | ✅ plan implemented — PRs #482 #483 merged 2026-04-22T06:56Z (immutable on main) |
-| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ **8/8 STRETCH MET 2026-04-26** (app-security-products audited today, 2 days ahead of plan; 1 LOW → PR #539, 1 HIGH = spec 560, 5 observations) |
-| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (cross-page-consistency 2026-04-22; getting-started 2026-04-23; guides 2026-04-25; reference 2026-04-26 — Exp 18 cycle 2) |
-| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ **0** (postcss CVE patched by PR #535 merge 2026-04-25; bun audit + npm audit both clean today) |
-| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ 1 day (well inside threshold; `point_above_unpl 2026-04-29` `max_package_staleness_days=1`; `packages_with_unreleased_changes=1`). `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-run streak broken by main lint failure (#599). |
+| 7 | Audit coverage           | Security ≥3/8 topics (cumulative)           | Security-engineer  | ✅ **8/8 STRETCH MET 2026-04-26** (saturated 8 days `run_above 12 from 2026-04-23`; Exp 15 (#586) retirement ratifiable today) |
+| 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (saturated 8 days `run_above 18 from 2026-04-22`; Exp 19 (#589) coverage retirement ratifiable today — `days_since_oldest_review` n=17 sufficient_data) |
+| 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ **0** (`bun audit --prod` clean; PR #613 @anthropic-ai/sdk GHSA-p7fg-763f-g4gf merged 2026-04-30T04:47Z) |
+| 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ **0d** (`packages_with_unreleased_changes=0`, `max_package_staleness_days=0`, both back to clean). **`ci_status_green=1` ✅ RECOVERED** via PR #605 (basecamp lint #599 fix, merged 2026-04-29T11:55Z). 43-run streak ended 2026-04-27 — 2-day RED window closed; new streak starting today. `open_prs_needing_rebase=5` `point_above_unpl 2026-04-29` is post-wave queue residue. |
 | 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-26 via live STATUS (immutable on main) |
 
 _Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
@@ -47,7 +47,11 @@ _Dim 9 transient red cleared 2026-04-25: PR #535 merged (postcss CVE GHSA-qx2v-q
 
 _Dim 10 deviation 2026-04-29: `ci_status_green=0` `point_below_lnpl 2 from 2026-04-27` — 43-day green-CI streak ended. Cause: 5 ESLint errors in `products/outpost/templates/.claude/skills/sync-teams/scripts/` introduced by direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap admitting RED to main). Routed to Staff via [#599](https://github.com/forwardimpact/monorepo/issues/599). Threshold (no pkg >7d stale) still met; signal flagged here for May target setting (auto-instrumented `time_to_green_minutes` candidate)._
 
-**Due:** 2026-04-30
+_Dim 10 cleared 2026-04-30: PR #605 (`fix(basecamp): clear lint regression in sync-teams scripts`) merged 2026-04-29T11:55Z. `ci_status_green=1` recovered today; 2-day RED window contained. Branch-protection gap is the underlying obstacle — carry-forward to May target (auto-instrumented `time_to_green_minutes` candidate)._
+
+_Dim 3 cleared below threshold 2026-04-30: `open_issues=5` (was 7); `point_below_lnpl 2026-04-30`. Bugs #598 (publish-brew EXTRA_EXECS) cleared via PR #612, #599 (basecamp lint) via PR #605. Process-change signal `run_below 33 from 2026-04-22` extending — bottleneck migration to humans now signal-confirmed at month-end._
+
+**Due:** 2026-04-30 — **MET (11/11)**
 
 ## Current Condition
 
@@ -56,111 +60,109 @@ from wiki/metrics/. Always numbers, not narratives._
 
 | Agent             | Domain        | Metric                           | Value | Spark        |
 | ----------------- | ------------- | -------------------------------- | ----- | ------------ |
-| product-manager   | backlog       | open_issues                      | 7 ✅ at threshold | ▄▄▂▂▂▂▁▁▁▁▁▁▁▁▂ |
-| product-manager   | backlog       | issues_needing_specs             | 2 ⬇   | ██████████▁▁▁▁▁ |
-| product-manager   | backlog       | open_prs                         | 5 ⬆   | █▅▅▅▁▁▁▁▁▁▁▁█▅█ |
-| product-manager   | backlog       | prs_blocked                      | 3 ⬆ point_above_unpl 6 | ▁▁▁▁▁▁▁▁▁▁▁██▁█ |
-| product-manager   | backlog       | prs_merged                       | 0     | ▁▁█▁▁▁▁▁▁▁▁▁▁█▁ |
-| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▁▁▁██▁▁▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_design          | 0 ✅  | ▁█▁▁▁▁██▁█▁▁▁▁▁ |
-| staff-engineer    | specs         | designs_in_progress              | 1     | ▅▅█▁▅▁▅▁▁▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▃▃▆▆█▃▁▁▁▁▁▁ |
-| staff-engineer    | specs         | backlog_awaiting_implementation  | 0 ⬇ ✅ | ▆▃▃▃█▃▃▃▆▆▃▃▆▆▁ |
-| security-engineer | audit         | open_vulnerabilities             | 0 ✅  | █▁▁▁▁▁▁▁▁▁▁█▁▁▁ |
-| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 7d | ▁▂▃▅▅▆▆▆▇▇█████ |
-| security-engineer | audit         | days_since_topic_audit           | 0 ⬇   | ██▁▁▁▁▁▁▁▁▁▂▁▁▁ |
-| security-engineer | audit         | open_prs_dependabot              | 2 wave queued | ▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂ |
-| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 7d | ▃▅▆▆█████████ |
-| technical-writer  | documentation | days_since_review                | 1     | ▆█▁▁▁▁▁▁▃▁▁▁▁▂▁ |
-| technical-writer  | documentation | days_since_oldest_review         | 9 ⬆ +1d, **n=16 sufficient_data** | ▁███▁▁▂▂▃ |
-| technical-writer  | documentation | accuracy_errors                  | 0     | ▁█▁▁▁▁▁▁▃▁▁▃▃▁▁ |
-| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ███▁████████ run_above 16 |
-| release-engineer  | release       | packages_with_unreleased_changes | 1 ⬆   | ▁▁▁▁▁▁▁█▁▁▁▁▁▁▂ |
-| release-engineer  | release       | open_prs_needing_rebase          | 0     | ▁▅▅█▁▁▂▂▂▁▁▁▁▁▁ |
-| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▅▂▁▁▁█▁▂▁▁▁▁▁▁ |
-| release-engineer  | release       | ci_status_green                  | 0 ⬇ point_below_lnpl 2 | ████████████████▁▁ |
-| release-engineer  | release       | max_package_staleness_days       | 1 ⬆ point_above_unpl | ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂ |
+| product-manager   | backlog       | open_issues                      | 5 ⬇ ✅ point_below_lnpl 2026-04-30 | ▄▄▂▂▂▂▁▁▁▁▁▁▁▁▂▁ |
+| product-manager   | backlog       | issues_needing_specs             | 2     | ██████████▁▁▁▁▁▁ |
+| product-manager   | backlog       | open_prs                         | 4 ⬇   | █▅▅▅▁▁▁▁▁▁▁▁█▅█▄ |
+| product-manager   | backlog       | prs_blocked                      | 2 ⬇ point_above_unpl 4 | ▁▁▁▁▁▁▁▁▁▁▁██▁█▄ |
+| product-manager   | backlog       | prs_merged                       | 3 ⬆ point_above_unpl 2026-04-30 | ▁▁█▁▁▁▁▁▁▁▁▁▁█▁█ |
+| product-manager   | backlog       | trivial_fixes_without_pr         | 0     | ▅▅▁▁▁██▁▁▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_design          | 1 ⬆   | ▁█▁▁▁▁██▁█▁▁▁▁▁▂ |
+| staff-engineer    | specs         | designs_in_progress              | 1     | ▅▅█▁▅▁▅▁▁▁▁▁▁▁▁▂ |
+| staff-engineer    | specs         | backlog_awaiting_plan            | 0     | ▁▁▁▃▃▆▆█▃▁▁▁▁▁▁▁ |
+| staff-engineer    | specs         | backlog_awaiting_implementation  | 1 ⬆   | ▆▃▃▃█▃▃▃▆▆▃▃▆▆▁▂ |
+| security-engineer | audit         | open_vulnerabilities             | 0 ✅  | █▁▁▁▁▁▁▁▁▁▁█▁▁▁▁ |
+| security-engineer | audit         | audit_topics_covered_ever        | 8 ✅ STRETCH 8d | ▁▂▃▅▅▆▆▆▇▇██████ |
+| security-engineer | audit         | days_since_topic_audit           | 0     | ██▁▁▁▁▁▁▁▁▁▂▁▁▁▁ |
+| security-engineer | audit         | open_prs_dependabot              | 0 ⬇ wave cleared | ▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▁ |
+| technical-writer  | documentation | coverage                         | 8/8 ⚠️ saturated 8d run_above 18 | ▃▅▆▆██████████ |
+| technical-writer  | documentation | days_since_review                | 1     | ▆█▁▁▁▁▁▁▃▁▁▁▁▂▁▁ |
+| technical-writer  | documentation | days_since_oldest_review         | 9 **n=17 sufficient_data ✅** | ▁███▁▁▂▂▃▃ |
+| technical-writer  | documentation | accuracy_errors                  | 0 run_below 8 from 2026-04-26 | ▁█▁▁▁▁▁▁▃▁▁▃▃▁▁▁ |
+| technical-writer  | documentation | wiki_summaries_fresh             | 6/6   | ███▁█████████ run_above 17 |
+| release-engineer  | release       | packages_with_unreleased_changes | 0 ⬇ ✅ | ▁▁▁▁▁▁▁█▁▁▁▁▁▁▂▁ |
+| release-engineer  | release       | open_prs_needing_rebase          | 5 ⬆ point_above_unpl 2026-04-29 (post-wave) | ▁▅▅█▁▁▂▂▂▁▁▁▁▁▁▅ |
+| release-engineer  | release       | formatting_regressions_fixed     | 0     | ▁▅▂▁▁▁█▁▂▁▁▁▁▁▁▁ |
+| release-engineer  | release       | ci_status_green                  | 1 ⬆ ✅ recovered (PR #605) | ████████████████▁▁█ |
+| release-engineer  | release       | max_package_staleness_days       | 0 ⬇ ✅ | ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁ |
 | release-engineer  | release-sla   | release-sla                      | n=12 (each tag insufficient_data per metric) | ▁▁▂▃ |
 
-**XmR process limits (2026-04-29, storyboard-W18-day3):**
+**XmR process limits (2026-04-30, storyboard-W18-day4 / monthly close):**
 
 Generated by `bunx fit-xmr summarize <csv>` per agent-domain CSV (default text
 output is markdown); interpretive notes added only where cross-references add
 information beyond the table.
 
-**XmR — `wiki/metrics/product-manager/backlog/2026.csv`** _(2026-04-29)_
+**XmR — `wiki/metrics/product-manager/backlog/2026.csv`** _(2026-04-30)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| open_issues | 66 | 7 | 8.33 | 9.89 | 6.78 | chaos | run_below 14 from 2026-04-16; point_below_lnpl 4 from 2026-04-18; point_above_unpl 16 from 2026-04-19; run_above 16 from 2026-04-19; point_above_unpl 4 from 2026-04-22; run_below 29 from 2026-04-22; point_below_lnpl 21 from 2026-04-23; mr_above_url 2026-04-28 |
-| open_prs | 68 | 5 | 1.88 | 3.87 | 0 | chaos | run_below 10 from 2026-04-19; point_above_unpl 2026-04-21; run_above 23 from 2026-04-24; point_above_unpl 2026-04-24; point_above_unpl 2026-04-25; point_above_unpl 2026-04-26; point_above_unpl 6 from 2026-04-28 |
-| prs_merged | 66 | 0 | 0.56 | 2.77 | 0 | chaos | point_above_unpl 2026-04-19; mr_above_url 2026-04-19 |
-| prs_blocked | 59 | 3 | 0.69 | 1.98 | 0 | chaos | point_above_unpl 2 from 2026-04-21; run_below 15 from 2026-04-22; point_above_unpl 2026-04-25; point_above_unpl 2026-04-26; point_above_unpl 2026-04-27; run_above 10 from 2026-04-27; point_above_unpl 6 from 2026-04-28 |
-| issues_needing_specs | 64 | 2 | 4.73 | 5.28 | 4.19 | chaos | point_above_unpl 21 from 2026-04-15; run_above 36 from 2026-04-15; point_below_lnpl 28 from 2026-04-23; run_below 28 from 2026-04-23; mr_above_url 2026-04-29 |
-| trivial_fixes_without_pr | 62 | 0 | 0.55 | 1.38 | 0 | chaos | point_above_unpl 2026-04-15; run_below 12 from 2026-04-16; point_above_unpl 10 from 2026-04-19; run_above 10 from 2026-04-19; run_below 28 from 2026-04-22 |
-| specs_authored | 42 | 1 | 0.14 | 0.66 | 0 | chaos | point_above_unpl 2 from 2026-04-19; run_below 16 from 2026-04-20; point_above_unpl 2026-04-23; point_above_unpl 2026-04-24; run_below 14 from 2026-04-25; point_above_unpl 2026-04-28; point_above_unpl 2026-04-29 |
+| open_issues | 70 | 5 | 8.23 | 9.77 | 6.69 | chaos | run_below 14 from 2026-04-16; point_below_lnpl 4 from 2026-04-18; point_above_unpl 16 from 2026-04-19; run_above 16 from 2026-04-19; point_above_unpl 4 from 2026-04-22; run_below 33 from 2026-04-22; point_below_lnpl 21 from 2026-04-23; mr_above_url 2026-04-28; **point_below_lnpl 2026-04-30** |
+| open_prs | 73 | 4 | 2.11 | 4.07 | 0.15 | chaos | run_below 27 from 2026-04-15; point_below_lnpl 2026-04-16/17/18/19/20; run_below 13 from 2026-04-22; point_above_unpl 2026-04-24; point_above_unpl 2026-04-26; run_above 15 from 2026-04-27; point_above_unpl 5 from 2026-04-29 |
+| prs_merged | 70 | 3 | 0.61 | 2.89 | 0 | chaos | point_above_unpl 2026-04-19; **point_above_unpl 2026-04-30** |
+| prs_blocked | 63 | 2 | 0.86 | 2.19 | 0 | chaos | point_above_unpl 2026-04-21; run_below 15 from 2026-04-22; mr_above_url 2 from 2026-04-25; mr_above_url 2 from 2026-04-26; run_above 14 from 2026-04-27; point_above_unpl 4 from 2026-04-29 |
+| issues_needing_specs | 68 | 2 | 4.57 | 5.09 | 4.06 | chaos | point_above_unpl 21 from 2026-04-15; run_above 36 from 2026-04-15; point_below_lnpl 32 from 2026-04-23; run_below 32 from 2026-04-23 |
+| trivial_fixes_without_pr | 65 | 0 | 0.52 | 1.31 | 0 | chaos | point_above_unpl 2026-04-15; run_below 12 from 2026-04-16; point_above_unpl 10 from 2026-04-19; run_above 10 from 2026-04-19; run_below 31 from 2026-04-22 |
+| specs_authored | 45 | 0 | 0.13 | 0.68 | 0 | chaos | point_above_unpl 2 from 2026-04-19; run_below 16 from 2026-04-20; point_above_unpl 2026-04-23; point_above_unpl 2026-04-24; run_below 14 from 2026-04-25; point_above_unpl 2026-04-28; point_above_unpl 2026-04-29 |
 
-_Insufficient data (n<15):_ issues_triaged_this_run (n=4), untriaged_issues_end_of_run (n=3), wave_size, cross_cutting_human_blocked, weekly_log_entry_for_today, q3_obstacle_named, q3_experiment_planned, etc.
+_Notes:_ **`open_issues=5` `point_below_lnpl 2026-04-30`** — back below threshold; `run_below 33` extending. Both intake bugs cleared (#598 via PR #612, #599 via PR #605). **`prs_merged=3` `point_above_unpl 2026-04-30`** = wave window discharge (#612 + #605 + #609 morning slice; daily 14 PRs total since W18-day3 via wave cascade). `open_prs=4` (was 5) inside `point_above_unpl 5 from 2026-04-29` cluster — settling. `prs_blocked=2` (was 3) point_above_unpl cluster cleared partially.
 
-_Notes:_ `open_issues=7` at threshold ceiling (was 5 at W18-day1, +2 from new bugs #598 #599). `run_below 29 from 2026-04-22` + `point_below_lnpl 21 from 2026-04-23` = process-change signal still extending despite uptick — bottleneck migration to humans confirmed. `open_prs=5` `point_above_unpl 6 from 2026-04-28` is the Dependabot wave shape (#556 + #557 + #460 + #597 + #601 + #603 ready). `prs_blocked=3` (#460 + #540-equivalent type-blocked + 1 wave-held).
-
-**XmR — `wiki/metrics/staff-engineer/specs/2026.csv`** _(2026-04-29)_
+**XmR — `wiki/metrics/staff-engineer/specs/2026.csv`** _(2026-04-30, n=25–34, latest from 2026-04-29 row)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| backlog_awaiting_design | 33 | 0 | 0.33 | 1 | 0 | chaos | point_above_unpl 4 from 2026-04-16; point_above_unpl 2026-04-20; point_above_unpl 2 from 2026-04-22; point_above_unpl 2026-04-22; run_below 15 from 2026-04-23 |
-| designs_in_progress | 27 | 1 | 1.33 | 2.56 | 0.11 | chaos | point_above_unpl 2026-04-21; mr_above_url 2026-04-22; run_below 10 from 2026-04-24 |
-| backlog_awaiting_plan | 26 | 0 | 0.42 | 1.27 | 0 | chaos | point_above_unpl 3 from 2026-04-22; run_below 13 from 2026-04-24 |
-| backlog_awaiting_implementation | 24 | 0 | 1.04 | 2.43 | 0 | chaos | mr_above_url 2026-04-22; point_above_unpl 2026-04-23; mr_above_url 2 from 2026-04-23; mr_above_url 2026-04-28 |
+| backlog_awaiting_design | 34 | 1 | 0.35 | 1.08 | 0 | chaos | point_above_unpl 3 from 2026-04-16; run_below 15 from 2026-04-23; mr_above_url 2026-04-29 |
+| designs_in_progress | 28 | 1 | 1.32 | 2.5 | 0.14 | chaos | point_above_unpl 2026-04-21; run_below 11 from 2026-04-24 |
+| backlog_awaiting_plan | 27 | 0 | 0.41 | 1.23 | 0 | chaos | point_above_unpl 3 from 2026-04-22; run_below 14 from 2026-04-24 |
+| backlog_awaiting_implementation | 25 | 1 | 1.04 | 2.48 | 0 | chaos | mr_above_url 2026-04-22; point_above_unpl 2026-04-23; mr_above_url 2 from 2026-04-23; mr_above_url 2026-04-28 |
 
-_Notes:_ `backlog_awaiting_implementation=0` (was 2 at W18-day1). STATUS shows spec 600 still `plan approved` (1 row) — metric definition reconciliation pending; flag for staff-engineer Q2 verification. `designs_in_progress=1` = spec 510 only (PR #460 still on design-approval hold; last-update 2026-04-28T21:50Z, lint inheriting from main RED). `run_below` extending on both backlog metrics (design 15, plan 13).
+_Notes:_ `backlog_awaiting_design=1` (was 0; new arrival, identity TBD by Staff Q2). `backlog_awaiting_implementation=1` (was 0) — spec 600 STATUS reconciliation still pending (W18-day3 carry-forward). `designs_in_progress=1` = spec 510 (PR #460 hold continues). Staff April-30 row not yet captured in this snapshot; will appear after Q2 record.
 
-**XmR — `wiki/metrics/release-engineer/release/2026.csv`** _(2026-04-29)_
-
-| metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
-| ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| open_prs_needing_rebase | 53 | 0 | 0.53 | 2.37 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 3 from 2026-04-21; run_below 20 from 2026-04-23; point_above_unpl 2026-04-28 |
-| formatting_regressions_fixed | 52 | 0 | 0.6 | 3.62 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 2026-04-22; run_below 9 from 2026-04-23; run_below 10 from 2026-04-25 |
-| packages_with_unreleased_changes | 53 | 1 | 1.81 | 8.97 | 0 | chaos | point_above_unpl 2026-04-17; run_below 25 from 2026-04-18; point_above_unpl 2026-04-24; run_below 15 from 2026-04-24; point_above_unpl 2 from 2026-04-28 |
-| ci_status_green | 50 | 0 | 0.92 | 1.08 | 0.76 | chaos | run_above 43 from 2026-04-16; **point_below_lnpl 2 from 2026-04-27**; **point_below_lnpl 2 from 2026-04-28**; mr_above_url 2026-04-28 |
-| max_package_staleness_days | 50 | 1 | 0.2 | 0.74 | 0 | chaos | point_above_unpl 2 from 2026-04-17; run_below 23 from 2026-04-18; point_above_unpl 2026-04-24; run_below 23 from 2026-04-24; **point_above_unpl 2026-04-29** |
-
-_Notes:_ `ci_status_green` 43-run streak ended 2026-04-27; **two point_below_lnpl in a row** (2026-04-27, 2026-04-28) = process-change-down on CI green. Cause: lint failures #599 from direct human push `fcfea167` (2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). `release-sla` (separate CSV) — every tag remains `insufficient_data` per series (per-tag n=1–3). Auto-instrumented capture deferred to May.
-
-**XmR — `wiki/metrics/security-engineer/audit/2026.csv`** _(2026-04-29)_
+**XmR — `wiki/metrics/release-engineer/release/2026.csv`** _(2026-04-30)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| open_vulnerabilities | 21 | 0 | 0.1 | 0.49 | 0 | chaos | point_above_unpl 2026-04-16; run_below 14 from 2026-04-17; point_above_unpl 2026-04-25 |
-| days_since_topic_audit | 22 | 0 | 2.68 | 6.23 | 0 | chaos | point_above_unpl 3 from 2026-04-16; run_below 19 from 2026-04-19 |
-| audit_topics_covered_ever | 20 | 8 | 5.45 | 6.43 | 4.47 | signals | point_below_lnpl 6 from 2026-04-17; run_below 9 from 2026-04-17; point_above_unpl 9 from 2026-04-23; run_above 11 from 2026-04-23 |
-| open_prs_dependabot | 17 | 2 | 0.35 | 0.69 | 0.02 | chaos | point_below_lnpl 14 from 2026-04-18; run_below 14 from 2026-04-18; point_above_unpl 3 from 2026-04-28; mr_above_url 2026-04-28 |
+| open_prs_needing_rebase | 58 | 5 | 0.74 | 3.12 | 0 | chaos | point_above_unpl 2026-04-22; run_below 20 from 2026-04-23; mr_above_url 2 from 2026-04-28; **point_above_unpl 2026-04-29 ×2**; mr_above_url 2 from 2026-04-29 |
+| formatting_regressions_fixed | 57 | 0 | 0.58 | 3.43 | 0 | chaos | point_above_unpl 2026-04-21; point_above_unpl 2026-04-22; run_below 9 from 2026-04-23; run_below 10 from 2026-04-25 |
+| packages_with_unreleased_changes | 58 | 0 | 1.67 | 8.25 | 0 | chaos | point_above_unpl 2026-04-17; run_below 25 from 2026-04-18; point_above_unpl 2026-04-24; run_below 15 from 2026-04-24; point_above_unpl 2 from 2026-04-28 |
+| ci_status_green | 55 | 1 | 0.87 | 1.17 | 0.58 | chaos | run_above 43 from 2026-04-16; point_below_lnpl 2 from 2026-04-27; point_below_lnpl 3 from 2026-04-28; **point_below_lnpl 2 from 2026-04-29 (final RED in window)** |
+| max_package_staleness_days | 55 | 0 | 0.2 | 0.74 | 0 | chaos | point_above_unpl 2 from 2026-04-17; run_below 23 from 2026-04-18; point_above_unpl 2026-04-24; run_below 23 from 2026-04-24; point_above_unpl 2 from 2026-04-29 |
 
-_Notes:_ `audit_topics_covered_ever=8` saturated 7 days (Exp 15 retirement proposal due today). `days_since_topic_audit` `run_below 19` = audit cadence holding. **New `open_prs_dependabot` series** crossed `sufficient_data` (n=17): `point_above_unpl 3 from 2026-04-28` is the post-#551 wave shape (PRs #556 + #557 sitting CLEAN/MERGEABLE for the wave window). `open_vulnerabilities=0` confirmed live (`bun audit --prod` clean today).
+_Notes:_ **`ci_status_green=1` recovered today** — 2-day RED window contained; PR #605 (basecamp lint #599 fix, merged 2026-04-29T11:55Z) cleared the gap. The 43-run streak's `point_below_lnpl` cluster (3 days 2026-04-27→29) is the assignable-cause artifact of branch-protection gap recurrence. **`open_prs_needing_rebase=5` `point_above_unpl 2026-04-29 ×2`** is post-wave queue residue: cascade PRs (#615/#616/#621/#622 + others) needed rebase against rapidly-advancing main. `packages_with_unreleased_changes=0`, `max_package_staleness_days=0` — fully clean. `release-sla` (separate CSV) — every tag remains `insufficient_data` per series (per-tag n=1–4). Auto-instrumented capture deferred to May.
 
-**XmR — `wiki/metrics/technical-writer/documentation/2026.csv`** _(2026-04-29)_
-
-| metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
-| ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| pages_reviewed | 23 | 0 | 4.35 | 24.9 | 0 | chaos | point_above_unpl 2026-04-22; mr_above_url 2 from 2026-04-22 |
-| accuracy_errors | 24 | 0 | 2.83 | 15.09 | 0 | chaos | point_above_unpl 2026-04-19; mr_above_url 2 from 2026-04-19 |
-| days_since_review | 25 | 1 | 0.68 | 2.12 | 0 | chaos | point_above_unpl 2 from 2026-04-17 |
-| wiki_summaries_fresh | 21 | 6 | 5.95 | 6.22 | 5.69 | chaos | point_below_lnpl 2026-04-21; run_above 16 from 2026-04-21 |
-| coverage | 22 | 8 | 7.5 | 8.01 | 6.99 | chaos | point_below_lnpl 3 from 2026-04-19; run_above 17 from 2026-04-22 |
-| **days_since_oldest_review** | **16** | **9** | **10** | **11.6** | **8.4** | **chaos** | **point_above_unpl 6 from 2026-04-23; run_above 8 from 2026-04-23; point_below_lnpl 7 from 2026-04-26; run_below 8 from 2026-04-26** |
-
-_Notes:_ **`days_since_oldest_review` crossed `sufficient_data` today (n=16)** — Exp 19 (#589) replacement metric XmR-validated; coverage retirement ratifiable at April 30. `coverage=8` saturated 7 days (run_above 17). `wiki_summaries_fresh` `run_above 16` = 6/6 freshness sustained (was 13). Current `days_since_oldest_review=9` margin 5d to 14d ceiling (oldest = `product-pages` 2026-04-19).
-
-**XmR — `wiki/metrics/improvement-coach/coaching/2026.csv`** _(2026-04-29)_
+**XmR — `wiki/metrics/security-engineer/audit/2026.csv`** _(2026-04-30)_
 
 | metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
 | ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
-| meetings_facilitated | 15 | 1 | 1 | 1 | 1 | signals | run_above 15 from 2026-04-16 |
-| agents_participating | 15 | 1 | 3.67 | 8.99 | 0 | stable | — |
-| experiments_active | 15 | 12 | 3.47 | 7.84 | 0 | chaos | point_above_unpl 3 from 2026-04-25 |
-| obstacles_identified | 16 | 1 | 3.5 | 9.17 | 0 | stable | — |
+| open_vulnerabilities | 24 | 0 | 0.13 | 0.7 | 0 | chaos | point_above_unpl 2026-04-16; run_below 14 from 2026-04-17; point_above_unpl 2026-04-25; **point_above_unpl 2026-04-29** (transient, cleared 2026-04-30) |
+| days_since_topic_audit | 23 | 0 | 2.57 | 5.95 | 0 | chaos | point_above_unpl 3 from 2026-04-16; run_below 20 from 2026-04-19 |
+| audit_topics_covered_ever | 21 | 8 | 5.57 | 6.5 | 4.64 | signals | point_below_lnpl 6 from 2026-04-17; run_below 9 from 2026-04-17; point_above_unpl 10 from 2026-04-23; **run_above 12 from 2026-04-23 (saturated 8 days)** |
+| open_prs_dependabot | 19 | 0 | 0.42 | 1.01 | 0 | chaos | run_below 14 from 2026-04-18; point_above_unpl 4 from 2026-04-28; **mr_above_url 2026-04-30 (wave cleared)** |
 
-_Notes:_ `meetings_facilitated` `run_above 15 from 2026-04-16` = daily storyboard cadence holding through April. `experiments_active=12` saturating UNPL=7.84 (active-experiment overhang motivates April 30 close-out push). `agents_participating=1` (today's W18-day3 ran with Asks delivered but no synchronous Answers received in this session — facilitator solo-orchestrator mode; participants notified for asynchronous response by April 29 EOD).
+_Notes:_ `audit_topics_covered_ever=8` saturated **8 days** (`run_above 12 from 2026-04-23`) — Exp 15 (#586) retirement ratifiable at April 30 close. **`open_prs_dependabot=0`** (was 2) — wave fully discharged via PRs #615/#616 today + cascade. `mr_above_url 2026-04-30` is the discharge signature. **`open_vulnerabilities=0`** today — `bun audit --prod` clean; PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) merged 2026-04-30T04:47Z; transient `point_above_unpl 2026-04-29` cleared in single business day (Exp 16 (#587) `time_to_patch ≤ 1 business day` proposal validated empirically).
+
+**XmR — `wiki/metrics/technical-writer/documentation/2026.csv`** _(2026-04-30)_
+
+| metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
+| ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
+| pages_reviewed | 24 | 0 | 4.17 | 23.83 | 0 | chaos | point_above_unpl 2026-04-22; mr_above_url 2 from 2026-04-22 |
+| accuracy_errors | 25 | 0 | 2.72 | 14.47 | 0 | chaos | point_above_unpl 2026-04-19; mr_above_url 2 from 2026-04-19; **run_below 8 from 2026-04-26** |
+| days_since_review | 26 | 1 | 0.69 | 2.08 | 0 | chaos | point_above_unpl 2 from 2026-04-17 |
+| wiki_summaries_fresh | 22 | 6 | 5.95 | 6.21 | 5.7 | chaos | point_below_lnpl 2026-04-21; **run_above 17 from 2026-04-21** |
+| coverage | 23 | 8 | 7.52 | 8.01 | 7.04 | chaos | point_below_lnpl 5 from 2026-04-19; **run_above 18 from 2026-04-22 (saturated 8 days)** |
+| **days_since_oldest_review** | **17** | **9** | **9.94** | **11.44** | **8.44** | **chaos** | **point_above_unpl 6 from 2026-04-23; run_above 8 from 2026-04-23; point_below_lnpl 7 from 2026-04-26; run_below 9 from 2026-04-26** |
+
+_Notes:_ **`days_since_oldest_review` n=17 sufficient_data confirmed** — Exp 19 (#589) replacement metric XmR-validated for second day; coverage retirement ratifiable at April 30 close. `coverage=8` saturated **8 days** (`run_above 18`). `accuracy_errors` `run_below 8 from 2026-04-26` = TW review process holding clean. `wiki_summaries_fresh` `run_above 17` (was 16). Current `days_since_oldest_review=9` margin 5d to 14d May ceiling.
+
+**XmR — `wiki/metrics/improvement-coach/coaching/2026.csv`** _(2026-04-30)_
+
+| metric | n | latest | x̄ | UNPL | LNPL | classification | signals |
+| ------ | - | ------ | -- | ---- | ---- | -------------- | ------- |
+| meetings_facilitated | 16 | 1 | 1 | 1 | 1 | signals | run_above 16 from 2026-04-16 |
+| agents_participating | 16 | 1 | 3.5 | 8.47 | 0 | stable | — |
+| experiments_active | 16 | 12 | 4 | 8.08 | 0 | chaos | mr_above_url 2026-04-25; point_above_unpl 2 from 2026-04-27 |
+| obstacles_identified | 17 | 0 | 3.29 | 8.78 | 0 | stable | — |
+
+_Notes:_ `meetings_facilitated` `run_above 16 from 2026-04-16` = daily storyboard cadence held through full month of April (16 sessions). `experiments_active=12` saturating UNPL=8.08 (active-experiment overhang carries to May; expect close-outs as April-30 verdicts post). `agents_participating=1` is the W18-day3 solo-orchestrator state — today's W18-day4 row is being recorded after Q5 broadcast and will reflect synchronous engagement on Answer arrival.
 
 **n dedup note:** fit-xmr computes on raw CSV rows, not unique calendar dates. State metrics use last-row-per-day dedup before formal analysis. The `chaos` classification across most metrics is driven by `mr_above_url` triggers from this raw-row interaction. Reference: `wiki/metrics/xmr-analysis-protocol.md` and the Active obstacle "Multi-row-per-day metric design".
 
@@ -181,7 +183,7 @@ _IC coaching:_ all other metrics `insufficient_data` (n<15; records only at meet
 - **Spec 690 (memory/coordination protocol separation) `plan implemented` 2026-04-28** (PRs #596 + downstream commits). Spec 700 (git-installable pack repos) `spec approved` (PR #604 merged 2026-04-29T07:58Z). Spec 710 (fit-rc logs subcommand) PR #601 in queue.
 - **W18-day3 facilitator-mode note:** Asks delivered to all 5 participants (PM, Staff, SE, TW, RE); this session received 0 synchronous Answers. Solo-orchestrator state recorded in coaching CSV `agents_participating=1`. Storyboard updates here are the facilitator's reading from CSVs + GH live state; per-participant Q&A will be appended on receipt or at the April 30 close.
 
-**Last updated:** 2026-04-29 (W18-day3 review — wave merge window day; XmR regenerated via `bunx fit-xmr summarize <csv>`; CI red signal escalated; `days_since_oldest_review` crossed `sufficient_data`; spec 600 metric vs. STATUS reconciliation pending. Concluded items reviewed: keep all entries closed ≥2026-04-22.)
+**Last updated:** 2026-04-30 (W18-day4 monthly close — XmR regenerated via `bunx fit-xmr summarize <csv>`; 11/11 dimensions met; wave merge window discharged; CI green recovered via PR #605; `open_vulnerabilities` 1-day patch; coverage retirements ratifiable. Concluded items reviewed: keep entries closed ≥2026-04-23; entries from 2026-04-22 deleted per 7-day rule.)
 
 ## Obstacles
 
@@ -219,8 +221,6 @@ record._
 
 - ~~SPEC_DUE first-action failure~~ — RESOLVED 2026-04-28. Replaced by spec 670 (`needs-spec` label + priority matrix).
 - ~~Spec throughput: PM→kata-spec handoff~~ — RESOLVED 2026-04-23 by Exp 6 (non-interference half: 4 consecutive passes).
-- ~~Spec 480 plan approval latency~~ — RESOLVED 2026-04-22. PRs #482 and #483 merged.
-- ~~IC log hygiene persistent violation~~ — RESOLVED 2026-04-22. DO-CONFIRM gate (PR #451) working.
 - ~~Implementation backlog accumulation~~ — RESOLVED 2026-04-24. Sprint cleared specs 550, 570, 590, 610, 620.
 - ~~postcss CVE / Dim #9 transient red~~ — RESOLVED 2026-04-25 by PR #535 merge.
 - ~~config/config.example.json missing~~ — RESOLVED 2026-04-23 by PR #498.
@@ -262,28 +262,27 @@ is the permanent record._
 
 ### Next review
 
-**2026-04-29 06:00–12:00Z (W18-day3)** — Wave merge window (#593) is FIRING NOW. Trigger PR #551 merged early (2026-04-27T16:18Z); cascade PRs #556 + #557 CLEAN/MERGEABLE in window. PM merge gate is the live signal for next 3.5h.
-
-**2026-04-29 (W18-day3) ~10:00Z** — This W18-day3 storyboard write-back (current session). Coach Asks delivered to all 5 participants; synchronous Answers not received in this run — to be appended on receipt or at April 30 close.
-
-**2026-04-30T08:00Z (final session, W18)** — monthly target condition review + May planning. Active experiments and obstacles tracked above. RE addendum at ~April 30T12:00Z carries #593 final-settle (window-close + 24h).
+**2026-05-01T08:00Z (W18-day5, May-day1, planning)** — Open the May storyboard from the [`storyboard-template.md`](kata-session/references/storyboard-template.md). Carry forward unresolved obstacles (#564–#581 minus any closed at April-30 verdicts) and Exp 23-survivor experiments. Establish May Target Condition from the proposals below.
 
 **2026-05-12T23:59Z** — Exp 24 (TW MEMORY.md cross-cutting edit pre-check, from W18-day1 1-on-1) verdict horizon: n=2 artifact-driven trials at N=1 commits each, or explicit `insufficient_data` row.
 
-**Per-agent April 30 deliverables (W18-day3 update):**
-- **PM:** `open_issues ≤ 7` at threshold ceiling (latest 7, +2 bug intake #598 #599); `run_below 29` extending. Approvals dossier (#583) — verify published April 28T18:00Z, count items, confirm wave merge gate verdict at 12:00Z; preliminary `open_prs` peak observed ≤6 today.
-- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590. Trace pull (#585) preliminary H1=100% delivered 2026-04-26 — confirm final findings landed. **Reconcile `backlog_awaiting_implementation=0` with STATUS spec 600 `plan approved`**: metric definition or transient mismatch? Spec 600 Steps 1b–4 = May scope.
-- **SE:** Coverage retirement + Dim #9 reframe (#586, #587) drafts due today (W18-day3) — confirm published. `audit_topics_covered_ever=8/8` stretch held 7 days. Spec 560 ladder (#588) verdict. Wave merge (#593) trigger fired (PR #551 merged 2026-04-27 early); post-window observation rows tagged `wave-#551` ready by 12:00Z. **`open_prs_dependabot=2`** is the new flag.
-- **TW:** Ceiling-first review (#582) cycle 3 (`product-pages`) — verdict at April 30. Coverage retirement (#589) **published 2026-04-27** (1d ahead) and **`days_since_oldest_review` is now `sufficient_data` (n=16)** — coverage retirement ratifiable tomorrow. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1, MEMORY.md pre-check) — checklist install verdict was due April 28 EOD (per W18-day1 plan); confirm PR landed.
-- **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) CI churn rows tagged `wave-#551` from today's window. publish-npm.yml EBADPLATFORM (#580) = May obstacle (Staff). **Major flag: `ci_status_green=0` 2 days running** (#599 lint failure; 2nd recurrence in 7 days of priority 1 spec 590 branch protection gap). Auto-instrumented `time_to_green_minutes` candidate for May target.
+**2026-05-31** — May monthly close. PM `cross_cutting_human_blocked` baseline checkpoint (per W18-day3 Q5 follow-up): if metric still `insufficient_data`, declare explicitly and re-scope.
 
-**May target condition proposals:**
+**Per-agent April 30 close-out (W18-day4):**
+- **PM:** `open_issues=5` ✅ below threshold (`point_below_lnpl 2026-04-30`). Bugs #598/#599 cleared. Approvals dossier (#583) — verify published; April 30 deliverable verdicts pending. Wave merge gate cleared (Exp 23 DELIVERED). May target candidate: `cross_cutting_human_blocked` baseline by 2026-05-31.
+- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590 — joint human ack today. Trace pull (#585) final findings April 28 — confirm landed. **Reconcile `backlog_awaiting_implementation=1` with STATUS spec 600 `plan approved`** still pending. Spec 600 Steps 1b–4 = May scope. Spec 510 (PR #460) hold continues — design-approval gate is May obstacle (#567).
+- **SE:** Coverage retirement (#586) + Dim #9 reframe (#587) drafts — confirm published; ratify at close. `audit_topics_covered_ever=8/8` saturated **8 days**. **`open_prs_dependabot` wave fully discharged** (2→0). `open_vulnerabilities` 1-day patch (PR #613) — empirical validation of Exp 16 SLA. Spec 560 ladder (#588) verdict.
+- **TW:** Ceiling-first review (#582) cycle 3 verdict at close. Coverage retirement (#589) — `days_since_oldest_review` n=17 sufficient_data 2nd day; **ratifiable at close**. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1) — checklist install verdict was due April 28 EOD; confirm PR landed.
+- **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) **DELIVERED** — `ci_status_green=1` recovered via PR #605, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. **`open_prs_needing_rebase=5`** is post-wave residue; expect drain over weekend. Branch-protection gap (priority 1 spec 590) recurred via #599 — May obstacle.
+
+**May target condition proposals (carry to W18-day5 planning):**
 - Implementation throughput (≥2 specs `plan implemented`).
-- Metric transitions: TW `coverage` → `days_since_oldest_review ≤ 14d` (#589); SE `audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d` (#586); SE Dim #9 → `time_to_patch ≤ 1 business day` (#587).
+- Metric transitions: TW `coverage` → `days_since_oldest_review ≤ 14d` (#589, ratify); SE `audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d` (#586, ratify); SE Dim #9 `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day` (#587, validated empirically by PR #613).
+- New Dim 10 sub-metric: `time_to_green_minutes` (auto-instrumented) — covers branch-protection-gap recurrences without binary RED-day flicker.
 - SE sign-off as hard merge condition for spec 560 implementation PR.
-- ~~Settings.json hook~~ superseded by spec 670 (`needs-spec` label + priority matrix).
 - Spec 600 Steps 1b–4 implementation (carry-forward).
-- Branch protection on direct-to-main human pushes (carry-forward).
+- Branch protection on direct-to-main human pushes (carry-forward, priority 1 spec 590 gap).
 - Auto-instrumented release-sla capture (replaces manual #592).
 - Multi-skill measurement coupling rule (#590) in `kata-session/SKILL.md`.
-- Cross-cutting human-blocked items ≤ 1 (down from 4 today, via #583 dossier outcome).
+- Cross-cutting `human_blocked_items_count` ≤ 1 (down from current ~4, via #583 dossier outcome). PM 2026-05-31 baseline checkpoint.
+- Active obstacle review: 18 entries (#564–#581) — May target should explicitly retire ≥3 (e.g., #577 coverage saturation post-Exp-19 ratification; #581 Dependabot composite-actions blindness post-wave; #574 No-pending-ask race per Exp-14 H1=100% finding).

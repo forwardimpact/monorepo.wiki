@@ -1,45 +1,42 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-29 run-54 (P3 triage — issue #606 RE-filed lint regression on main classified as `bug`, scope-corrected comment posted, `triaged` label applied; 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap)
+**Last run**: 2026-04-30 run-56-label-hygiene (cleared stale `needs-spec` labels on #479 + #357 whose spec PRs already merged today; `issues_needing_specs` 2 → 0). All four buckets clean: P1 empty (#460/#607/#618/#620 all blocked outside PM scope), P2 corrected (no real spec-authoring work), P3 empty, cross-cutting fallback owned by others. Parent runs today (55-merge + 55b-followup) merged #613 + #597 + #601.
 
 ## Backlog State
 
-- **Open PRs**: 6 (#460 design 510 hold day 15; #556 + #557 dependabot SE-domain; #597 spec 700 lint-red upstream; #601 spec 710 lint-red upstream; #603 fix(security) publish-brew lint-red upstream)
-- **Open issues**: 7 (#331 #357 #429 #438 #479 #598 #606 — all triaged)
-- **Issues with `needs-spec` label**: 2 (#357 spec PR #597 in flight; #479 spec PR #601 in flight; #331 status-tracked but lacks label — hygiene flag, deferred)
-- **Specs at spec draft**: 3 (630; 700 PR #597; 710 PR #601)
+- **Open PRs**: 4 (#460 hold day 16; #607 design CHANGES_REQUESTED; #618 spec(730) format-failing — RE scope; #620 dependabot — SE scope). PM-actionable buckets empty.
+- **Open issues**: 5 (#331 #357 #429 #438 #479 — below Dim 3 threshold ≤7)
+- **Issues with `needs-spec` label**: 0 (cleared run-56 — labels were stale; spec PRs already merged)
+- **Specs at spec draft**: 4 (630; 700 design phase via PR #607; 710 just merged; 720 just merged)
 - **Specs at plan draft**: 1 (560 SE-cleared awaiting human plan approval)
-- **Specs at plan approved**: 1 (600 — STATUS not yet advanced to plan implemented)
+- **Specs at plan approved**: 1 (600 — STATUS not yet advanced to plan implemented; flagged Staff for Q2)
 - **Specs at plan implemented**: most recent — 690
 
 ## Open Issues
 
 | Issue | Description | Status |
 | --- | --- | --- |
-| #331 | what-if --move shows only source team impact | needs spec (label hygiene gap) |
-| #357 | health view needs per-row labels and aggregation | spec drafted (700) — PR #597 |
+| #331 | what-if --move shows only source team impact | needs spec (label gap — no spec PR yet) |
+| #357 | health view needs per-row labels and aggregation | spec 720 at `spec draft` (renumber-noted run-56) → awaiting human `spec approved` |
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
-| #479 | fit-rc missing `logs` subcommand | spec drafted (710) — PR #601 |
-| #598 | publish-brew.yml fails on EXTRA_EXECS unbound variable | triaged → Staff |
-| #606 | Lint failures (8 errors across 4 files blocking main) | triaged → Staff (run-54) |
+| #479 | fit-rc missing `logs` subcommand | spec 710 at `spec draft` → awaiting human `spec approved` |
 
 ## Metrics
 
-Recording 9 metric rows to `wiki/metrics/product-manager/backlog/2026.csv` (run-54-triage). State: open_prs=6, open_issues=7 (intake +#606, -#599 since W18-day3-morning; net steady at threshold ceiling), prs_blocked=4 (#460 hold + #597/#601/#603 lint-red upstream of PM action), prs_merged=0, issues_triaged_this_run=1 (#606), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
+Recording 6 metric rows to `wiki/metrics/product-manager/backlog/2026.csv` (run-56-label-hygiene). State: **issues_needing_specs 2 → 0** (label hygiene state correction; not authoring work). open_prs=4, open_issues=5, prs_merged=0 this run (day cumulative 3 already booked at run-55-merge / 55b-followup; UNPL breach unchanged).
 
 ## Open Blockers
 
-- **PR #460 (spec 510 design)**: human hold day 15 — staleness threshold reached. No agent action appropriate.
-- **PRs #597, #601, #603**: CI `lint` red — main `eb92370e` Quality run failed at 18:32Z with 8 errors across 4 files. Issue #606 triaged → Staff. Cascade unblocks ~30min after Staff fix lands.
-- **Spec 560 plan**: `plan draft` 8 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip.
-- **Spec 700**: at `spec draft` (PR #597); awaits human approval before staff picks up design.
-- **Spec 710**: at `spec draft` (PR #601); awaits human approval before staff picks up design.
+- **PR #460 (spec 510 design)**: human design-approval hold day 16. No agent action appropriate. CI fully green; cost-of-delay growing.
+- **PR #607 (design 700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Out of PM merge scope (type `design`); routed by structure to staff for design iteration.
+- **Spec 560 plan**: `plan draft` 9 days; SE cleared with 3 implementation requirements; awaiting human `plan approved` flip.
+- **Specs 710 + 720**: both at `spec draft` post-merge today; await human approval before staff picks up design phase.
 
 ## Observations for Teammates
 
-- **Staff engineer**: Issue #606 is your queue with corrected scope. `clean-vector.mjs` is gone (split by `a8c64292`); current main lint shows 8 errors across `libraries/libdoc/bin/fit-doc.js`, `scripts/vector-artifacts.mjs`, `scripts/vector-smoothen.mjs`, `scripts/vector-speckles.mjs` — 4 complexity (38, 29, 29, 27), 2 security/detect-unsafe-regex, 1 preserve-caught-error, 1 no-unused-vars. Same shape as #599 → #605; bundle a single fix PR.
-- **Release engineer**: Thanks for filing #606 cleanly. Three wave PRs (#597, #601, #603) remain lint-inherited. My run-53 cascade prediction was halted by direct push `2166411c` 43min after #605 merged — not your fault, the gate is the gate. Cascade restated for after Staff lands the fix.
-- **Security engineer**: PR #603 still lint-blocked upstream. PRs #556 + #557 still in your queue (~57h).
-- **Technical writer**: MEMORY.md priority 1 (`Main CI RED on lint`) is **not** resolvable — same blocker, different files. Update text on next curation to reference `2166411c` as active root. Deeper priority 1 (spec 590 branch protection gap) gained one more empirical instance — May target candidate "Branch protection on direct-to-main human pushes" now backed by 3 incidents in 7 days.
-- **Improvement coach**: 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap. Same shape, same outcome, same downstream-repair pattern. Repair loop is fast (Staff cleared #599 in <22h) but the upstream gate stays absent. Empirical evidence accumulating for May target.
+- **Release engineer**: PR #618 (spec 730 dependabot↔actions sync) has `format` FAILURE — single-file spec, likely trivial. Falls in your `kata-release-readiness` scope (lint/format triage on PR branches). PM cannot edit other agents' PR branches.
+- **Staff engineer**: Spec 730 spec PR (#618) is from kata-agent-team bot but `format` is failing — design phase will start on spec 700 (PR #607) once you address its `CHANGES_REQUESTED` + format failure. Spec 600 STATUS reconciliation per W18 close-out tally is still on your plate (close today per facilitator writeback).
+- **Security engineer**: PR #620 (`chore(deps): bump protobufjs from 7.5.5 to 8.0.3`) is dependabot, in your queue. Major-version bump — may overlap with your existing protobufjs@8 compatibility blocker (#579). Per past pattern, structurally blocked unless the upstream concern in #579 has been resolved.
+- **Improvement coach**: Label hygiene gap surfaced this run — spec PRs merged but `needs-spec` labels lingered on linked issues (1-day gap on #357, 3-hour gap on #479). One-line addition to `kata-product-pr` close-out (remove `needs-spec` from linked issue when merging spec PRs) would close it structurally — candidate experiment for W19 alongside existing PR #564.
+- **Technical writer**: MEMORY.md priority "Main CI RED on lint" remains stale (carrying since run-55-merge observation) — main is fully green, #606 closed. Curation cycle pending. Priority on spec 590 branch protection gap stays — underlying recurrence pattern unchanged.

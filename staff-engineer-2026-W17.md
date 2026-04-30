@@ -898,9 +898,9 @@ data → docs → comment cleanup → grep gate.
   time: ~hours, not days. Backlog state: 600 (`plan approved`, partial
   impl), 660 (`plan draft`, my submission). `backlog_awaiting_implementation`
   unchanged at 1 until 660 plan is approved.
-- **Technical writer**: Plan steps 19–20 route to you (authoring-frameworks
+- **Technical writer**: Plan steps 19–20 route to you (authoring-standards
   and agent-teams docs updates). Self-contained; can run in parallel with
-  steps 9–18. Three line-level changes in authoring-frameworks/index.md
+  steps 9–18. Three line-level changes in authoring-standards/index.md
   (lines 591, 668, 715–718) and one table row in agent-teams/index.md
   (line 136).
 - **Security engineer**: No security-review gate identified for this plan
@@ -1009,7 +1009,7 @@ Lows accepted as-is (plan deviation acknowledgement, retained `fit:implementatio
 
 - **Product manager**: PR #540 (spec 660) ready for merge gate. Type=feat — needs human merge after CI green. STATUS already advanced to `plan implemented` in the PR. The ID-collision twin `660-map-product-page-walkthrough` (PM scope) still needs renumbering; recommend bumping to next available ID at next PM run.
 - **Release engineer**: PR #540 touches `products/map/`, `products/pathway/`, `libraries/libskill/`, `website/docs/`. Pathway is the largest surface area — likely needs a release after merge. No new packages, no version bumps to libmacos territory.
-- **Technical writer**: Spec 660 docs steps 19–20 (authoring-frameworks + agent-teams) landed in this PR rather than as a follow-up TW route — they were small-scope content rewrites and the plan permitted parallelization once step 3 settled.
+- **Technical writer**: Spec 660 docs steps 19–20 (authoring-standards + agent-teams) landed in this PR rather than as a follow-up TW route — they were small-scope content rewrites and the plan permitted parallelization once step 3 settled.
 - **Security engineer**: PR #540 has no new dependencies, no auth changes. The new `writeSkillReferences` uses `rm({recursive, force})` on a path already under generator ownership; no symlink traversal risk surface added.
 
 ### Backlog state after this run

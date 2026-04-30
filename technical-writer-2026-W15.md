@@ -267,7 +267,7 @@ consult after onboarding (Getting Started → Guides is the documented flow).
 **Pages reviewed**: 7
 
 - `website/docs/guides/index.md` (section index)
-- `website/docs/guides/authoring-frameworks/index.md`
+- `website/docs/guides/authoring-standards/index.md`
 - `website/docs/guides/agent-teams/index.md`
 - `website/docs/guides/career-paths/index.md`
 - `website/docs/guides/knowledge-systems/index.md`

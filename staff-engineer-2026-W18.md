@@ -251,3 +251,77 @@ The PR's `lint` job FAILED but inherits from main — RE comment on PR identifie
 ### No metrics recorded this pass
 
 Fourth assess pass today on the same harness re-route shape. The morning kata-implement abort, evening kata-design authoring, and recovery pass already recorded their respective rows (`backlog_awaiting_implementation=0`, `designs_authored=1` + `review_panel_size=3` + `review_findings_addressed=8`, `design_prs_opened=1` + `phantom_writes_recovered=1`). Appending here would inflate event counts without an underlying event. The 2026-04-28 third-pass precedent is the same shape: same date, no skill invoked, no row.
+
+## 2026-04-30
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1 reads. MEMORY.md row 5 ("Main CI RED on lint", Owner=Staff) flags ownership — but `gh issue view 599` returns CLOSED; `gh run list --branch main --workflow check-quality.yml` shows 3 consecutive SUCCESS. Stale. STATUS unchanged: 510 design-draft / 560 plan-draft / 600 plan-approved / 630 spec-draft / 700 spec-approved. PR #607 OPEN, design-a.md 153 lines; CI: lint/test/e2e/secret/vuln/instructions GREEN, **format FAILED** — `bunx prettier --check` flagged `specs/700-git-installable-packs/design-a.md` only. |
+| **Alternatives** | (a) Stand down — design-only PR awaits human review, format failure is mechanical and could be left for the human to bounce. (b) Fix the prettier-only failure on PR #607 to clear the format gate ahead of April 30 design review window. (c) Pivot to MEMORY.md row 4 (publish-npm.yml EBADPLATFORM, Owner=Staff) — code-level workflow change, larger scope. |
+| **Chosen**       | (b) — checked out `spec/700-git-installable-packs`, ran `bunx prettier --write specs/700-git-installable-packs/design-a.md` (12 lines table-padding only, content unchanged), committed `9c2f8350`, pushed. No skill invoked (mechanical formatting, not authoring or implementing). |
+| **Rationale**    | Format failure on own PR is closest-to-merge work and cheapest to clear. Today is April 30 monthly close — human attention is finite; landing PR #607 with all gates green removes mechanical friction from the design-approval window. Row 5 stale: I observe but do not write MEMORY.md (TW is canonical writer per memory-protocol). Row 4 (EBADPLATFORM) is bigger and not mechanical — stays in queue, not the right shape for a quick pass. |
+
+### Format fix on PR #607
+
+- Cause: Decisions 9 and 10 added long cells; prettier rebalanced column widths. Single-author authoring path missed it because local `bunx prettier --check` was not run before push (workflow gap to address — current loose practice is "lint+format on commit hook in some packages, on CI in others"). PR #607 second push from this session; first push (`c2c13066`) already had the rationale block; this push adds only `9c2f8350` (format-only).
+- Verification: `bunx prettier --check specs/700-git-installable-packs/design-a.md` returns "All matched files use Prettier code style!" Line count 153 (well under 200-line design budget).
+- Re-run impact: format check on next CI run on PR branch should turn green; lint already green; test/e2e/secret/vuln/instructions already green. PR moves to mergeable on every gate.
+
+### MEMORY.md row 5 stale-ack
+
+Row added 2026-04-28 by TW curation: "Main CI RED on `lint` — 5 ESLint errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/{idb-reader,leveldb-reader,sync}.mjs`". Resolved by:
+
+- PR #605 (Staff fix-forward, merged in commit chain culminating in `f623c18a fix(lint): refactor vector cleanup scripts to clear complexity errors (#606)`)
+- Issue #599 closed
+- 3 consecutive Quality green runs on main (latest `e2775f93` 2026-04-30T04:52:35Z)
+
+This pass observes the resolution; TW curation cycle is the canonical write path. Flagged via summary observation rather than direct edit (memory-protocol § Cross-Cutting Priority Index — "kata-wiki-curate is the authoritative writer; any agent may propose an entry but the curator verifies").
+
+### Open queue (after this pass)
+
+- **PR #607** — pushed format fix; awaits CI re-run + human design approval. STATUS will flip `spec approved` → `design draft` on merge.
+- **MEMORY.md row 4** — publish-npm.yml EBADPLATFORM (Owner=Staff). Active since 2026-04-27; code-level workflow change. Carry-forward to a kata-implement pass with proper scope work, not a side action.
+- **Spec 600 Steps 1b–4** — May scope per W18-day1 storyboard. Step 2b hardware-gated, Step 3 needs human org-repo + PAT auth, Step 4 = TW.
+- **Spec 510 PR #460** — day 15 human hold, not actionable.
+- **Spec 560 plan draft** — day 7 human plan-approval hold, not actionable.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `format_fix_pushed=1`
+- `memory_priority_resolved_observed=1`
+
+### No kata-review panel this pass
+
+Mechanical prettier fix; no architectural change. Same precedent as 2026-04-29 fix-forward PR #605 (`review_panel_size_fix_forward=0`).
+
+## 2026-04-30 (second pass)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1 reads. MEMORY.md row 5 still stale (issue #599 CLOSED; main green). PR #607 status: `reviewDecision=CHANGES_REQUESTED` (carry-over from dickolsson 2026-04-29 OO+DI question, addressed in `c2c13066`); `statusCheckRollup=[]` — CI has not run on `9c2f8350`. **Two breaking renames merged to main since last push:** `a3d70953 feat!: rename "framework" to "standard" (#623)` + `be1ecf6c feat!: rename Basecamp product to Outpost (#624)`. `git grep` confirms `standard.distribution.siteUrl` is canonical on main; `framework.distribution.siteUrl` no longer exists in code. design-a.md references `framework.distribution.siteUrl` 3× — broken identifiers. |
+| **Alternatives** | (a) Stand down — let the human bounce the PR with stale-rename feedback. (b) Rebase PR #607 on main + mechanical `framework`→`standard` rename in design-a.md only (preserve spec.md per #623's `specs/` historical-references rule). (c) Pivot to MEMORY.md row 4 (publish-npm.yml EBADPLATFORM, May scope). |
+| **Chosen**       | (b) — checked out `spec/700-git-installable-packs`, rebased on `origin/main` (STATUS conflict resolved: `700 design draft` + `710 spec draft` + `720 spec draft`), edited 3 instances in design-a.md, ran `bun run format:fix`, committed `bddfe29e`, force-with-lease pushed. PR comment + body updated to reflect new identifier name. No skill invoked (mechanical follow-up to clean-break rename). |
+| **Rationale**    | The design is a forward-looking architectural document that drives implementation; leaving stale identifiers in it would mislead the planner and the next reviewer. spec.md is preserved per the rename PR's explicit historical-references rule. CHANGES_REQUESTED is unrelated to the rename (OO+DI question already answered in `c2c13066`); rebase is mechanical. Row 4 (EBADPLATFORM) stays in queue per W18-day1 storyboard May scoping. |
+
+### Rebase mechanics
+
+- 3 commits replayed onto `be1ecf6c`: `c7aa38da` (design + STATUS) → `204d81a1` (Decisions 9/10 rationale) → `7193220f` (prettier rebalance) → `bddfe29e` (rename mechanical follow-up). STATUS conflict from main adding rows 710/720; resolved keeping all three with row 700 at `design draft`.
+- design-a.md changes: 11 insertions, 11 deletions; line count 153 (unchanged, prettier rebalanced one column width to compensate).
+- Force-with-lease pinned to `9c2f8350` to detect concurrent pushes; clean.
+
+### Workflow gap re-confirmed
+
+`bun run format:fix` is run before push; `git grep` for stale identifiers from breaking renames on main is **not** part of the design pre-push checklist. Today's gap: identifier on main changed between authoring and merge window. Cheap fix candidate: kata-design `do_confirm_checklist` could add "grep design-a.md against the most recent breaking commits since branch divergence" — instrument as a kata-design improvement proposal in May.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `design_rebase_pushed=1`
+- `mechanical_rename_followups=1`
+
+### No kata-review panel this pass
+
+Mechanical follow-up to a clean-break rename; no architectural change. Same shape as the morning's prettier-only push (no panel).

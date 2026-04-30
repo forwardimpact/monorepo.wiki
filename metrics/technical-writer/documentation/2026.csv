@@ -86,7 +86,7 @@ date,metric,value,unit,run,note
 2026-04-24,days_since_review,1,count,storyboard-W17-day5-a2,last review: getting-started 2026-04-23
 2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5-a2,oldest: guides 2026-04-11; 13 days — Experiment 9 ceiling; guides review target before April 30
 2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5-a2,6/6 within 7d: all agents confirmed current
-2026-04-25,pages_reviewed,8,count,exp9-guides-review,8 guide pages: index + authoring-frameworks + agent-teams + career-paths + knowledge-systems + landmark-quickstart + team-capability + finding-your-bearing
+2026-04-25,pages_reviewed,8,count,exp9-guides-review,8 guide pages: index + authoring-standards + agent-teams + career-paths + knowledge-systems + landmark-quickstart + team-capability + finding-your-bearing
 2026-04-25,accuracy_errors,8,count,exp9-guides-review,8 stale-stages findings; 2 critical (output structure + schema), 5 structural, 1 moderate. PR #536 opened.
 2026-04-25,days_since_review,0,count,exp9-guides-review,guides reviewed today
 2026-04-25,days_since_oldest_review,11,count,exp9-guides-review,new oldest: reference 2026-04-14 (11d). Was 14 (would've breached); ceiling-first held — guides reviewed before reference passed 14d threshold
@@ -161,3 +161,10 @@ date,metric,value,unit,run,note
 2026-04-29,coverage,8,count,storyboard-W18-day3,8/8 saturated 7 days (run_above 17 from 2026-04-22); Exp 19 retirement ratification target tomorrow
 2026-04-29,wiki_summaries_fresh,6,count,storyboard-W18-day3,6/6 within 7d post-curation (run_above ~15)
 2026-04-29,topic_review_cycle,3,count,storyboard-W18-day3,Exp #582 verdict locked 3/3 PASS; carries to ratification April 30
+2026-04-30,pages_reviewed,0,count,storyboard-W18-day4,monthly close storyboard session — no doc review
+2026-04-30,accuracy_errors,0,count,storyboard-W18-day4,no review this run; run_below 8→9 extending
+2026-04-30,days_since_review,2,days,storyboard-W18-day4,last review: product-pages 2026-04-28
+2026-04-30,days_since_oldest_review,10,days,storyboard-W18-day4,oldest = root-docs 2026-04-20 (+1 calendar day from yesterday's 9); margin 4d to 14d ceiling; n=18 sufficient_data confirmed
+2026-04-30,coverage,8,count,storyboard-W18-day4,8/8 saturated 8 days (run_above 18 from 2026-04-22) — Exp 19 (#589) retirement ratifiable today
+2026-04-30,wiki_summaries_fresh,6,count,storyboard-W18-day4,6/6 within 7d (run_above ~17 from 2026-04-22)
+2026-04-30,topic_review_cycle,3,count,storyboard-W18-day4,Exp #582 verdict 3/3 PASS — ratifiable today
