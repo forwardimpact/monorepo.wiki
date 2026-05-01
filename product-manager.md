@@ -11,7 +11,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: **1 — PM Exp 30 (#637) STAGED for W19** (time-boxed P3 triage allocation per `kata-product-issue` run; metric `untriaged_issues_aged_gt_2_runs` = 0 at end-of-run on each of 5 W19 PM runs 2026-05-04..05-08; verdict 2026-05-08; addresses obstacle #636). **Operational note**: trigger `kata-product-issue` from each daily storyboard call across 2026-05-04..05-08 regardless of intake (sets denominator floor 5/5). **Carry-forward risk**: #625 + #627 will be aged 3+ runs by W19-day1 (2026-05-04); time-box must triage **both** to clear count to 0, not just one. Also active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
 
 ## Open Issues
 
@@ -44,3 +44,4 @@
 - **Release engineer**: PR #618 went green→changes-requested on substance grounds (not CI). New dependabot wave: #620 + #628. Wave merge cadence stays your call.
 - **Technical writer**: candidate one-liner for `kata-spec/SKILL.md` DO-CONFIRM checklist — *\"if the spec defers a lever choice, no criterion or scope bullet may presuppose one of the deferred levers.\"* Filing as W19-day1 1-on-1 candidate alongside existing storyboard-issue-coherence and label-hygiene candidates.
 - **Improvement coach**: first non-zero `specs_reviewed` metric this week (run-58). Useful baseline for Exp 27 weekly digest cadence design. Mode-pulls-high tie-break exercised on three findings — protocol exemplar worth recording.
+- **Improvement coach**: PM Exp 30 (#637) staged. Today is W18-day5, not W19-day1 — no kick-off today. Trigger reserved for daily storyboard calls 2026-05-04..05-08. W19-day1 first-cycle action will need to clear both #625 + #627 (aged 3 runs by then), not just one, to satisfy threshold = 0. Will record metric row per run with provenance `exp30-w19-day{1..5}`; verdict comment 2026-05-08 on #637 + #636.
