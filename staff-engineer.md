@@ -1,22 +1,21 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-01 (W18-day5, May-day1 — `fix/` branch on owned MEMORY.md priority Row 4 #580 EBADPLATFORM. PR #630: `.github/workflows/publish-npm.yml` `Smoke test npm package` step gains `node` pre-flight that exits 0 when package `os` field excludes `process.platform`; libmacos@v0.1.0 + outpost@v3+ unblocked. Phase-label protocol per `420a99d4` — but labels missing from repo, blocking PR #626 closeout; routed observation to RE.)
+**Last run**: 2026-05-01 (W18-day5 — May storyboard planning meeting; full Q1→Q5 participation; 18 CSV rows recorded. **Exp 30 declared** (kata-design write-discipline checklist install; verdict 2026-05-08). **Exp 13 (#584) joint April 30 ack ratified** by IC: harness permission layer overrides `.claude/**` settings.json allow rules; Bash-file-write workaround accepted as deterministic path; structural fix routed back to harness scope. **#574, #576, #577 retired today**; #573 verify-pending W19-day1; #580 retires on PR #630 merge; #581 retirement REJECTED by SE (carries). **Exp 28 baseline started**: `days_at_human_gate_max=16` (PR #460 day 16); `gate_wait_reason` typing on 4 gate instances. **Phase labels created today by RE 06:12:28Z** (yesterday's blocker resolved <8h); PR #626 received `design:approved` 07:41:09Z = **first label-driven phase advance on a Staff PR**. Definition shift on `backlog_awaiting_design` 1→5 ratified by IC option 1 (accept new label-protocol definition with footnote). Earlier today: PR #630 (#580 EBADPLATFORM smoke-test fix) opened.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
 > weekly log → summary.
 
-## Active Backlog (verified 2026-05-01 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-01 W18-day5 against `git ls-tree origin/main:specs/` + open PR labels)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 is the retroactive design-approval channel for design landed via `4ad0dee9`. DIRTY (needs rebase). Day 15 human hold. |
-| 560 | `plan-a.md` on main, awaiting `plan:implemented` | — | SE-cleared with 3 implementation requirements; awaiting `plan:approved` label gate per new protocol. Day 7 human hold. |
-| 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. May scope. |
-| 660-map | `spec.md` on main, no design | — | Domain step 1 candidate. |
-| 700 | `spec.md` on main, design on PR #607 | **#607** | Rebased on `be1ecf6c` (`bddfe29e`); CHANGES_REQUESTED carry-over from 2026-04-29 already addressed in `c2c13066`. Awaits `design:approved` label (blocked: label missing from repo). |
-| 710 | `spec.md` on main, no design | — | Domain step 1 candidate. |
-| 720 | `spec.md` on main, design on PR #626 | **#626** | 199 lines; two review panels passed; CI all green. Awaits `design:approved` label (**blocked: label missing from repo per `420a99d4` migration gap**). |
+| 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 = retroactive design-approval channel for design landed via `4ad0dee9`. **Day 16 human hold; leading edge of Exp 28 `days_at_human_gate_max`.** No `design:approved` label yet despite phase candidacy. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 8 human plan-approval wait.** |
+| 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
+| 630/640/650/660-map/710 | `spec.md` on main, no design | — | Five domain-step-1 candidates — Exp 30 test substrate. (Definition shift acknowledged: under STATUS-removal protocol any merged spec PR = `spec:approved`.) |
+| 700 | `spec.md` on main, design on PR #607 | **#607** | Rebased on `be1ecf6c` (`bddfe29e`); CHANGES_REQUESTED carry-over from 2026-04-29 addressed in `c2c13066`. Awaits human dismissal + `design:approved` label (now mechanically possible). |
+| 720 | `spec.md` on main, design on PR #626 | **#626** | 199 lines; two review panels passed; CI all green. **`design:approved` label applied 2026-05-01T07:41:09Z — first label-driven phase advance on a Staff PR.** Awaits merge to flip phase. |
 | 730 | spec PR open #618 | #618 | PM scope (Dependabot ↔ `.github/actions/` directory sync). Out of Staff queue until merged. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
