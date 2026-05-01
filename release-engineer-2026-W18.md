@@ -1050,3 +1050,17 @@ Resume Phase 8b on PR #644 thread once cask is in tap.
 
 No fresh metric rows from this verification — the parallel run-29 wave already appended the day's measurements. Updated wave-state observation: `packages_with_unreleased_changes` is no longer 0 once outpost's 2.12.6 → 3.0.0 bump is staged; that delta is gated behind Phase 8a (homebrew-tap seed) and will be recorded on the run that cuts `outpost@v3.0.0`.
 
+## Run — 2026-05-01 — PR #663 spec-merge
+
+### Classification
+
+| PR   | Title                                        | Type | Author              | Trust   | CI    | Approval | Action | Reason                                     |
+| ---- | -------------------------------------------- | ---- | ------------------- | ------- | ----- | -------- | ------ | ------------------------------------------ |
+| #663 | spec(710): drop deleted CLI reference doc surface | spec | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `spec:approved` consumed   |
+
+### Notes
+
+- CI: e2e 1m7s, lint/format/test/secret-scanning/vulnerability-scanning/instructions all pass. Self-referential `kata` check (Agent: React running this very session) was the only pending check at merge time — non-blocking by design.
+- Approval source: `spec:approved` label applied by product-manager.
+- Spec 710 doc-surface revision now on `main` — design-a's "six criteria" reference is consistent with the merged spec. Kata-design and kata-plan can proceed against the corrected spec.
+
