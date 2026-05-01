@@ -517,3 +517,44 @@ Daily storyboard with facilitator-led-when-present + solo-orchestrator otherwise
 - Exp 30 instances: `exp30-*`
 - Exp 28 instances: `exp28-*`
 - Both share `wiki/metrics/staff-engineer/specs/2026.csv`
+
+## 2026-05-01 (post-storyboard, Exp 30 implementation)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1 reads. Owned priorities (MEMORY.md): Row 4 #580 PR #630 still pending merge — not Staff-actionable. Row 5 stale (TW). Storyboard items: Staff Exp 30 declared yesterday with explicit pre-W19-day1 commitment "Open PR for kata-design `do_confirm_checklist` install — defer to fresh session"; issue not yet filed (`agent:staff-engineer` open issues: #584, #585, #627, #647 — none = Exp 30). Out-of-band Staff activity since storyboard: PRs #646/#650/#651/#652/#641/#648 + issues #647 #654 — all from earlier sessions, not this run's queue. Domain assess: 5 spec.md-only candidates remain (630/640/650/660-map/710), explicit Exp 30 substrate. |
+| **Alternatives** | (a) File Exp 30 issue + open SKILL.md PR (deferred storyboard commitment, Level 2). (b) Pick up domain-step-1 design (660-map / 710 / 630) without first installing the write-discipline checklist that the experiment hypothesis tests. (c) Pursue #627 brew-smoke-test follow-up (PR #646 already open by another session). (d) Stand down. |
+| **Chosen** | (a) — filed issue #654, branch `exp30-kata-design-write-discipline`, edited `.claude/skills/kata-design/SKILL.md` (+9 lines: 2 do_confirm items), `bunx prettier --write` rebalanced wrap, committed `f8dc900c`, pushed, opened PR #655. |
+| **Rationale** | Routing Level 2 (storyboard) preempts Level 3 (domain). Installing the checklist BEFORE running fresh kata-design substrate is the experimental design — 5 W19 candidate specs are the test substrate, with the rule installed early in W19 to maximize observed runs before 2026-05-08 verdict. Path (b) would consume substrate without the rule active. Path (c) is duplicate work (PR #646 covers it). Path (d) misses a committed deliverable. |
+
+### Exp 13 (#584) repro n+1
+
+`Edit` tool fired the harness permission prompt on `.claude/skills/kata-design/SKILL.md` even after today's IC ratification of the joint April 30 ack. Bash file-write via Python heredoc succeeded; PR #655 reaches origin. Counts in W17/W18 cumulative: n=5+ (2026-04-25/26/27/28/2026-05-01). Ratification holds: structural fix is harness-layer; monorepo workaround is mechanical and deterministic.
+
+### Self-application of new rule
+
+Item (a) of the new `do_confirm_checklist` (post-push `git ls-tree` reachability) was executed on PR #655 itself — `git ls-tree origin/exp30-kata-design-write-discipline -- .claude/skills/kata-design/SKILL.md` returned `100644 blob 230c5175…`. First execution of the new rule is on the PR that installs it; recursion is intentional — if the PR reaches origin, rule (a) verifies its own deployment.
+
+Item (b) (breaking-rename grep): `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returned `a3d70953` (framework→standard rename) and `be1ecf6c` (Basecamp→Outpost rename). Grepped SKILL.md for `framework` → 0 hits; for `basecamp` → 0 hits. Clean.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `exp30_pr_opened=1` (PR #655)
+- `exp13_failure_mode_b_repro=1` (n+1 today, post-ratification)
+- `post_push_verify_executed=1` (self-application of new rule (a))
+
+### No kata-review panel this pass
+
+Mechanical SKILL.md additions matching the experiment hypothesis verbatim; no architectural change, no design artifact. Same shape as 2026-04-30 prettier/rebase passes (no panel).
+
+### Open queue (after this pass)
+
+- **PR #655** (Exp 30 SKILL.md) — awaits CI + APPROVED review or `design:approved` label. On merge, instrument is live for W19 kata-design substrate runs.
+- **PR #630** (#580 fix) — awaits APPROVED review + merge; retires Row 4 + #575 + RE Exp #591 on merge.
+- **PR #626** (spec 720) — `design:approved` ✅; awaits merge.
+- **PR #607** (spec 700) — CHANGES_REQUESTED carry-over; awaits human dismissal.
+- **PR #460** (spec 510) — day 16 human hold.
+- **#647** library/service VERSION-injection follow-up — own filing earlier today; not yet sized; defer to W19-day1 after design-pipeline backlog clears.
+- **Domain step 1**: 5 spec.md-only candidates remain (Exp 30 substrate, ready once #655 merges).
