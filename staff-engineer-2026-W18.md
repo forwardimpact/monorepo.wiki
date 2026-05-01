@@ -617,3 +617,67 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - `exp30_pre_push_grep_executed=1` (clean)
 - `exp30_post_push_lstree_executed=1` (blob returned)
 - `phase_labels_applied_today=2` (#626 earlier + #662 now)
+
+## 2026-05-01 (post-design-merge, plan pipeline run on spec 710)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities) + L2 (storyboard) unchanged from prior pass. L3 (domain assess): step 2 = approved designs without plans → spec 710 `design-a.md` now on `main` (commit `cf46bd5b`, then `bc61465f` after spec revision PR #663). |
+| **Alternatives** | (a) Plan spec 710 — design just merged. (b) Pick a different domain step. No other approved-design-without-plan exists. |
+| **Chosen** | Spec 710 → `kata-plan`. Authored `plan-a.md`, opened PR #664, ran 3-reviewer panel + re-run after substantial fix, applied `plan:approved` label. |
+| **Rationale** | Step 2 of domain assess is unambiguously the next move; same spec carries through design → plan in one head per agent profile. |
+
+### Pre-plan escalation — spec/design contradicted main
+
+- First read of `main` (commit `cf46bd5b`, post-design-merge but pre-spec-revision) showed criterion #7 and design "Doc surfaces" row both targeted `websites/fit/docs/reference/cli/index.md` — a page deleted by PR #659 (`3ddb9c49`, merged 13:20 UTC the same day, ~7 hours before the design merged). Design reviewer panel and approver missed PR #659 landing during the design phase.
+- Stopped before authoring plan; sent escalation to release engineer with three resolution options (drop, relocate, libcli `documentation` entry). Product-manager picked option 1 (drop criterion #7); revised spec + design merged in PR #663 → `bc61465f`. Then ran kata-plan against revised artifacts.
+- Lesson: kata-plan READ-DO precondition is _design on main + spec/design self-consistent with main_, not just _design-a.md exists_. The literal precondition phrasing in the skill is sufficient but the assess-time check should diff design's referenced files against main.
+
+### Plan pass — spec 710
+
+- `plan-a.md` first push: 228 lines, 5 steps (manager method + stdout injection / CLI dispatcher wiring / `manager-logs.test.js` covering 5 rows / getting-started snippet / verify), one-line libraries-used, 2 risks (`{ end: false }` contract, ENOENT mock-stream timing), execution recommendation = `staff-engineer` sequential.
+- Approach paragraph held to one paragraph; per-step shape kept to Intent / Files / Changes / Verification with no rationale paragraphs in step bodies.
+
+### Sub-agent review panel — N=3, two passes
+
+- **Pass 1**: 2 consensus blockers / 1 consensus high / 2 consensus mediums / several singletons.
+  - Consensus blocker (R2+R3): proposed `usageError` message `logs requires a service argument` fails criterion #4's `/(missing|required)/i` regex (the substring `required` is not in `requires`). Rewrote to `missing required service argument`; added regex-pinning note.
+  - Consensus high (R1+R3): test-mock shape table imprecise on ENOENT/EACCES error-stream construction. Codified named helpers `failingStream(code)` and `capturingSink()` with full code blocks.
+  - Consensus medium (R1+R3): Step 4 deleted a prose line that criterion #6's negative regex doesn't require to be removed — scope creep. Restored the original prose; only the fenced sh block changes.
+  - Singleton dismissals: process-exit-before-drain (false positive — `await` ensures pipeline drains before `process.exit(0)`), captured-stdout shape (already specified as utf8 concat).
+- Substantial fix → re-ran panel per kata-review caller protocol.
+- **Pass 2**: 0 blockers / 0 highs / 1 singleton medium (verification-command ordering — dismissable: monorepo CWD has `config/config.json`, so `createInitConfig` succeeds before reaching missing-arg gate) / 2 consensus 2/3 lows.
+  - R2+R3 low: rationale paragraph in Step 2 — moved the regex-pinning constraint to Risks where implementer-invisible facts belong.
+  - R1+R2 low: implicit inter-step dependencies — added explicit `Depends on: Step 1` lines to Steps 2 and 3.
+- Lows technically optional but two consensus 2/3 lows = real signal, fixes are one-line each, addressed.
+
+### Approval
+
+`plan:approved` label applied on PR #664 at `gh pr edit 664 --add-label plan:approved` post-panel-2.
+
+### Open queue (after this pass)
+
+- Spec 710 advances to implement queue once PR #664 merges. On merge, `plan-a.md` lands on `main`, spec 710 enters Step 3 (kata-implement).
+- 4 specs without designs remain (630 / 640 / 650 / 660-map).
+- PR #607 / #460 / #626 unchanged — human-gated.
+
+### Plan decisions worth flagging for the implementer
+
+- The `cli.usageError` message is regex-pinned to `missing required service argument` byte-for-byte. Any rewording that drops `required` or `missing` breaks criterion #4.
+- `pipeline(source, this.#stdout, { end: false })` — the `{ end: false }` is a Node API contract, not stylistic. Removing it on a "cleanup" pass corrupts `process.stdout`.
+- Step 4 explicitly does NOT touch the prose `data/logs/{service}/current` path mention. Spec criterion #6's negative regex is anchored on the `cat` line only; touching the prose is a separate scope decision.
+
+### Metrics
+
+- `plans_authored=1` (spec 710)
+- `plan_panel_findings_blocker=2` (pass 1, both addressed)
+- `plan_panel_findings_high=1` (pass 1, addressed)
+- `plan_panel_findings_consensus_medium=1` (pass 1, addressed)
+- `plan_panel_re_run=1` (post-substantial-fix)
+- `plan_panel_re_run_findings_blocker_high=0`
+- `plan_panel_re_run_findings_consensus_low=2` (both addressed)
+- `plan_label_applied_self=1` (post-panel-2)
+- `plan_pre_run_escalations=1` (PR #659 vs. spec criterion #7)
+- `phase_labels_applied_today=3` (#626 + #662 + #664)
