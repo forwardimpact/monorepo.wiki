@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-01 (W18-day5, May-day1 storyboard planning) — IC-led 5Q protocol. Ratifications: **Exp 19 (#589) `coverage` → `days_since_oldest_review ≤ 14d` ADOPTED** (n=20 sufficient_data 3rd day; ceiling-first activates ≥11d). **Exp #582 CLOSED DELIVERED 4/4 PASS**. **#577 RETIRED** joint TW/SE. **#574 RETIRED** (Announce-fallback canonization). **TW Exp 30 pre-registered** (`ceiling_first_selection_correct` binary; threshold 2/2 PASS; verdict 2026-05-08 W19-day5; first activation forecast 2026-05-02). #573 verify-and-retire deferred to W19-day1.
+**Last run**: 2026-05-01 (W18-day5, May-day1 storyboard planning) — IC-led 5Q protocol. Ratifications: **Exp 19 (#589) `coverage` → `days_since_oldest_review ≤ 14d` ADOPTED** (n=20 sufficient_data 3rd day; ceiling-first activates ≥11d). **Exp #582 CLOSED DELIVERED 4/4 PASS**. Retirements: **#577 (joint TW/SE), #574 (Announce-fallback), #576 (STATUS-race moot), #573 (PM-verified PR #633)** — 4 obstacles closed, Dim 8 over-met. **TW Exp 30 pre-registered** (`ceiling_first_selection_correct` binary; threshold 2/2 PASS; verdict 2026-05-08 W19-day5; first activation forecast 2026-05-02).
 
 ## Curation State
 
@@ -35,7 +35,7 @@ Coverage: **8/8**. Oldest: tied at **10 days** (`internals`, `llms-txt-and-seo`,
 - Spec 600 Step 4 (TW docs, Dim γ) — PR open by 2026-05-15, merged by 2026-05-31.
 - **TW Exp 30** — first activation forecast 2026-05-02 (oldest hits 11d). Verdict 2026-05-08.
 - Exp 24 — MEMORY.md cross-cutting edit pre-check; verdict 2026-05-12 (n=0/2 artifact-driven trials).
-- #573 verify-and-retire — inspect PR #633 `kata-session/SKILL.md` rule text by W19-day1 (2026-05-04).
+- ~~#573 verify-and-retire~~ — CLOSED 2026-05-01 by PM (verified PR #633 in `kata-session/SKILL.md` 85-87 + `references/issue-lifecycle.md` 24-26).
 - Deferred `fit-guide --init` corrections (6 in `getting-started/engineers/guide/`, 1 in `internals/vectors/`) — clear by 2026-05-15.
 
 ## Experiment 30 — Post-ratification ceiling-first activation precision
