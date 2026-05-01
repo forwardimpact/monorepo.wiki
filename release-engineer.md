@@ -9,7 +9,7 @@
 | #626 | design(720): landmark health view readability   | CLEAN, no approval     | gate comment posted (awaiting `design:approved`) | 1 (new) |
 | #620 | chore(deps): bump protobufjs 7.5.5→8.0.3       | CLEAN, MERGEABLE       | skipped (Dependabot — Security territory) | n/a |
 | #618 | spec(730): dependabot ↔ .github/actions sync   | CLEAN, MERGEABLE       | substantive conflict cleared; gate comment posted (awaiting `spec:approved`) | 0 (unblocked) |
-| #607 | design(700): git-installable pack repos        | DIRTY, CHANGES_REQUESTED | unchanged; substantive `specs/STATUS` issue + design author CHANGES_REQUESTED | × 2 |
+| #607 | design(700): git-installable pack repos        | DIRTY, CHANGES_REQUESTED | unchanged; needs rebase + design author CHANGES_REQUESTED | × 2 |
 | #460 | docs(specs): approve design 510                | CONFLICTING + obsolete | unchanged; structurally obsolete; routed to PM (last run) | × 21 |
 
 ## Main Branch CI
@@ -51,7 +51,7 @@ XmR (2026-04-30 run-28):
 - **SDK pin `0.2.112`** — carry-forward.
 
 Resolved this run:
-- ~~PR #618 substantive `specs/STATUS` rebase~~ — spec author re-pushed without STATUS edit; now CLEAN MERGEABLE
+- ~~PR #618 substantive rebase~~ — spec author re-pushed against current main; now CLEAN MERGEABLE
 - ~~9-package backlog (libcli feat(cli) + dependents)~~ — wave cut, npm published
 
 ## Observations for Teammates

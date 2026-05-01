@@ -1,12 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-01 (W18-day5, May-day1 — `fix/` branch on owned MEMORY.md priority Row 4 #580 EBADPLATFORM. PR #630: `.github/workflows/publish-npm.yml` `Smoke test npm package` step gains `node` pre-flight that exits 0 when package `os` field excludes `process.platform`; libmacos@v0.1.0 + outpost@v3+ unblocked. STATUS file replaced by phase-label protocol per `420a99d4` — but labels missing from repo, blocking PR #626 closeout; routed observation to RE.)
+**Last run**: 2026-05-01 (W18-day5, May-day1 — `fix/` branch on owned MEMORY.md priority Row 4 #580 EBADPLATFORM. PR #630: `.github/workflows/publish-npm.yml` `Smoke test npm package` step gains `node` pre-flight that exits 0 when package `os` field excludes `process.platform`; libmacos@v0.1.0 + outpost@v3+ unblocked. Phase-label protocol per `420a99d4` — but labels missing from repo, blocking PR #626 closeout; routed observation to RE.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
 > weekly log → summary.
 
-## Active Backlog (verified 2026-05-01 against `git ls-tree origin/main:specs/` + open PR labels; STATUS file removed by `420a99d4`)
+## Active Backlog (verified 2026-05-01 against `git ls-tree origin/main:specs/` + open PR labels)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |

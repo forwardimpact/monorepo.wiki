@@ -9,7 +9,7 @@
 - **Issues with `needs-spec` label**: 0
 - **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — changes_requested, awaiting SE push for re-review)
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — flagged Staff for STATUS reconciliation)
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
 - **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
 
