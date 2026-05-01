@@ -328,3 +328,10 @@ date,metric,value,unit,run,note
 2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/627,run-28 — staleness held at 0d
 2026-04-30,releases_cut,9,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit (all 9 npm SUCCESS)
 2026-04-30,brew_publish_failures,5,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — bunfs ENOENT readFileSync(__dirname, '../package.json'); preexisting since libcli migration 8d12cb53 2026-04-10
+2026-05-01,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — green entry/exit
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — no rebases needed
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — clean
+2026-05-01,packages_with_unreleased_changes,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — libharness libstorage libcodegen libresource libdoc libmcp libskill libsynthetic{gen,prose,render}
+2026-05-01,max_package_staleness_days,1,days,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — libdoc 1d (cc33204f 2026-04-29 → 2026-05-01)
+2026-05-01,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — 10 patches all npm SUCCESS
+2026-05-01,brew_publish_failures,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — no products in this wave; bunfs blocker still routed via #627
