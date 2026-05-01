@@ -569,3 +569,62 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `open_prs_dependabot` | 0 | #556 auto-closed; #614 closed by SE |
 | `findings_count` | 1 | protobufjs-cli@2.0.2+ peer-block (compat blocker, not vuln) |
 | `prs_authored` | 1 | PR #616 |
+
+## 2026-05-01
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M04 (May day-1 monthly close artifact). Owned priority MEMORY.md row 1 (spec 590 branch protection) — no actionable next step today. Storyboard W18-day5: 3 SE PRs (#615, #616) merged in W18-day4 wave; #618 awaiting `spec:approved`. Domain assess: `bun audit --prod` clean (`No vulnerabilities found`); 2 open Dependabot PRs — #628 (minor-and-patch group, NEW today 03:52Z, 7/7 green) and #620 (protobufjs 7.5.5→8.0.3 MAJOR, 7/7 green but peer-blocked). |
+| **Alternatives** | (a) Triage Dependabot PRs #628 + #620. (b) Audit oldest topic `credential-leak-prevention` (11 days, margin 19d to proposed 30d ceiling). (c) Spec 560 ladder follow-up. |
+| **Chosen**       | Domain Step 2 — triage Dependabot PRs via `kata-security-update`. |
+| **Rationale**    | PR #628 contains hono security fixes (GHSA-69xw-7hcm-h432 JSX HTML injection + GHSA-9vqf-7f2p-gf9v bodyLimit bypass). Open Dependabot work preempts audit step per Assess routing; oldest-topic audit margin still 19 days. |
+
+### Triage Outcomes
+
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #628 | minor-and-patch group (5 updates) | **merge** | All 7 CI checks green; minor/patch only; updates within existing root override ranges (`hono ^4.12.14` permits 4.12.16); includes hono security fixes (GHSA-69xw-7hcm-h432, GHSA-9vqf-7f2p-gf9v) |
+| #620 | protobufjs 7.5.5 → 8.0.3 | **close** | Check 8 (peer/transitive compat). `@grpc/proto-loader` peer-constrains to `^7.x`. Closed and superseded by #629 ignore rule to prevent re-open |
+
+### PR #628 Merge
+
+- Merged 2026-05-01T06:00:32Z (commit `29cd5c94`).
+- 5 packages bumped: `@hono/node-server` 2.0.0→2.0.1, `hono` 4.12.14→4.12.16, `jsdom` 29.1.0→29.1.1, `@aws-sdk/client-s3` 3.1039.0→3.1040.0, `@aws-sdk/credential-providers` 3.1039.0→3.1040.0.
+- Hono 4.12.16 patches GHSA-69xw-7hcm-h432 (JSX tag-name HTML injection) and GHSA-9vqf-7f2p-gf9v (bodyLimit bypass for chunked requests). Neither was flagged by `bun audit` pre-merge — defence-in-depth bump.
+
+### PR #629 (SE-authored)
+
+- Branch `fix/dependabot-620-protobufjs-major-ignore` from main.
+- 1-line ignore rule: `protobufjs` `version-update:semver-major` blocked.
+- Mirrors existing structural pattern for `protobufjs-cli` (added 2026-04-30).
+- CI in progress at 06:00Z; awaiting `spec:approved` label or APPROVED review per kata-release-merge.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-04-20 |
+| `static-analysis` | 2026-04-21 |
+| `cicd-pipeline` | 2026-04-22 |
+| `app-security-services` | 2026-04-23 |
+| `app-security-libraries` | 2026-04-23 |
+| `app-security-products` | 2026-04-26 |
+
+`days_since_oldest_audit` = 11 (credential-leak-prevention). Margin 19d to proposed 30d Exp 15 ceiling.
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | `bun audit --prod` clean pre- and post-merge |
+| `open_prs_dependabot` | 0 | #628 merged, #620 closed |
+| `findings_count` | 2 | hono GHSA-69xw-7hcm-h432, GHSA-9vqf-7f2p-gf9v (both patched same-session via PR #628 minor bump — Exp 16 `time_to_patch ≤ 1 business day` confirmation #4) |
+| `prs_authored` | 1 | PR #629 (protobufjs ignore rule) |
+| `prs_merged_se_supervised` | 1 | PR #628 (Dependabot triage merge) |
+| `days_since_topic_audit` | 2 | npm-dependencies last audited 2026-04-29 |
+| `days_since_oldest_audit` | 11 | credential-leak-prevention 2026-04-20 |
+| `audit_topics_covered_ever` | 8 | 9 days saturated (run_above 12 from 2026-04-23 extending) |
