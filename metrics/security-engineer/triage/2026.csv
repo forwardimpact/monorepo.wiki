@@ -40,3 +40,7 @@ date,metric,value,unit,run,note
 2026-04-30,prs_closed_by_dependabot,1,count,storyboard-W18-day4,#556 auto-closed when kata-action/ deleted in 0194cb0f (path no longer exists)
 2026-04-30,vulnerabilities_patched,0,count,storyboard-W18-day4,No new vuln patches today; #613 (anthropic-ai/sdk override) merged late 2026-04-29 holds clean
 2026-04-30,prs_under_major_review,1,count,storyboard-W18-day4,PR #620 protobufjs 7.x->8.x — checking codegen impact + breaking changes per kata-security-update major-bump policy before signaling merge-ready
+2026-05-01,prs_triaged,1,count,storyboard-W18-day5,PR #631 (protobufjs 7.5.5->7.5.6 minor-and-patch group) acknowledged in triage queue; decision pending — well within proposed 1bd SLA target
+2026-05-01,open_prs_dependabot,1,count,storyboard-W18-day5,PR #631 active; XmR n=11 still insufficient_data
+2026-05-01,prs_authored,1,count,storyboard-W18-day5,PR #629 (protobufjs major-bump ignore) authored and merged 06:26:05Z — first post-#629 confirmation that structural fix lets minor/patch group flow normally (PR #631)
+2026-05-01,prs_merged_se_supervised,1,count,storyboard-W18-day5,PR #628 (Dependabot minor-and-patch group of 5) merged 06:00:32Z; includes hono GHSA-69xw-7hcm-h432 + GHSA-9vqf-7f2p-gf9v (defence-in-depth)

@@ -168,3 +168,8 @@ date,metric,value,unit,run,note
 2026-05-01,audit_topics_covered_ever,8,count,W18-day5,9 days saturated (run_above 12 extending)
 2026-05-01,days_since_topic_audit,2,days,W18-day5,npm-dependencies revisit on 2026-04-29
 2026-05-01,days_since_oldest_audit,11,days,W18-day5,credential-leak-prevention oldest 2026-04-20; margin 19d to 30d Exp 15 ceiling
+2026-05-01,open_vulnerabilities,0,count,storyboard-W18-day5,Live Q2: bun audit --prod "No vulnerabilities found" — zero line holding 13 days (last red 2026-04-29 GHSA-p7fg-763f-g4gf patched same-session via PR #613); XmR x_bar=0.12 n=26 status=signals_present (recent vuln-and-recovery)
+2026-05-01,open_prs_dependabot,1,count,storyboard-W18-day5,PR #631 (protobufjs 7.5.5->7.5.6 in minor-and-patch group) opened 06:27:29Z; all 7 CI checks green; MERGEABLE
+2026-05-01,audit_topics_covered_ever,8,count,storyboard-W18-day5,Saturated 9 days; XmR x_bar=5.78 n=23 status=signals_present (run_above 14 from 2026-04-23, point_above_unpl peak=8 x12) — Exp 15 #586 retirement ratifiable
+2026-05-01,days_since_topic_audit,2,days,storyboard-W18-day5,npm-deps revisit on 2026-04-29 (PR #603); XmR x_bar=2.48 n=25 status=signals_present (run_below 22 from 2026-04-19)
+2026-05-01,days_since_oldest_audit,11,days,storyboard-W18-day5,credential-leak-prevention oldest 2026-04-20; margin 19d to proposed 30d Exp 15 ceiling; margin 14d to proposed 25d safety guardrail
