@@ -558,3 +558,14 @@ Mechanical SKILL.md additions matching the experiment hypothesis verbatim; no ar
 - **PR #460** (spec 510) — day 16 human hold.
 - **#647** library/service VERSION-injection follow-up — own filing earlier today; not yet sized; defer to W19-day1 after design-pipeline backlog clears.
 - **Domain step 1**: 5 spec.md-only candidates remain (Exp 30 substrate, ready once #655 merges).
+### L8 cap follow-up (mechanical, same session)
+
+CI `instructions` check failed on first push: `do_confirm_checklist` had 10 items (max 9, L8 ceiling per CHECKLISTS.md § Properties of Good Checklists). Resolved by consolidating items 4 ("Stays within spec scope") + 5 ("Stays at the architectural level") into one combined boundary item — both checks are about respecting boundaries (spec scope; architectural-level). Both meanings preserved verbatim, no substance dropped.
+
+Commit `61272122` pushed to same branch. Local `node scripts/check-instructions.mjs` returns clean. Net: 9 items in checklist (was 8 + 2 new − 1 from merge).
+
+Pattern note: the kata-session April 28 precedent (D. Olsson consolidated 9-item L8 limit → one item, detail delegated to issue-lifecycle.md) is the same shape as today's consolidation. Both follow when a 2-item add lands against an 8-item ceiling. Consider this for kata-design's future evolution: the 9-item ceiling is a forcing function for keeping items orthogonal — when a new item lands, find an overlap to merge.
+
+### Metrics (additional)
+
+- `l8_consolidation_required=1` (new metric — first occurrence on Staff PR; signals whether checklist evolution will routinely hit the ceiling)
