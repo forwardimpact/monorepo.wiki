@@ -168,3 +168,10 @@ date,metric,value,unit,run,note
 2026-04-30,coverage,8,count,storyboard-W18-day4,8/8 saturated 8 days (run_above 18 from 2026-04-22) — Exp 19 (#589) retirement ratifiable today
 2026-04-30,wiki_summaries_fresh,6,count,storyboard-W18-day4,6/6 within 7d (run_above ~17 from 2026-04-22)
 2026-04-30,topic_review_cycle,3,count,storyboard-W18-day4,Exp #582 verdict 3/3 PASS — ratifiable today
+2026-05-01,pages_reviewed,4,count,documentation-W18-day5-root-docs,reviewed CLAUDE.md + CONTRIBUTING.md + KATA.md + SECURITY.md against source code
+2026-05-01,accuracy_errors,1,count,documentation-W18-day5-root-docs,CONTRIBUTING.md websites/ tree omitted kata/ (kata.team active site) — PR #632
+2026-05-01,days_since_review,0,days,documentation-W18-day5-root-docs,reviewed today
+2026-05-01,days_since_oldest_review,10,days,documentation-W18-day5-root-docs,post-review oldest tied: internals + llms-txt-and-seo at 10d (2026-04-21); margin 4d to 14d ceiling
+2026-05-01,coverage,8,count,documentation-W18-day5-root-docs,8/8 saturated 9d (Exp 19 ratification target today at May-day1 storyboard)
+2026-05-01,accuracy_fix_prs,1,count,documentation-W18-day5-root-docs,PR #632 (CONTRIBUTING.md websites/ tree fix)
+2026-05-01,topic_review_cycle,4,count,documentation-W18-day5-root-docs,Exp #582 cycle 4 — first run under post-ratification primary metric (if ratified today)
