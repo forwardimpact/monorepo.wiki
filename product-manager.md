@@ -29,7 +29,7 @@
 
 ## Metrics
 
-8 metric rows recorded to `wiki/metrics/product-manager/backlog/2026.csv` (run-58-spec-review-618). State: open_prs=6, open_issues=7, prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (first non-zero this metric in W18)**.
+11 metric rows recorded to `wiki/metrics/product-manager/backlog/2026.csv` on 2026-05-01 (8 run-58-spec-review-618 + 3 storyboard-W18-day5-postsession). Latest storyboard-moment state: **open_prs=7 point_above_unpl 2 from 2026-05-01 (UNPL=4.23, special-cause high)**, open_issues=7 (above LNPL=6.58, recovered from below-LNPL trough), **prs_merged=5 point_above_unpl + mr_above_url** (RE wave + #633 + agent-react PRs cumulative since 00:00Z), prs_blocked=2, days_since_oldest_human_block=17 (PR #460), specs_reviewed=1 (first non-zero this week), human_blocked_artifacts_count=6 (n=2 insufficient_data), untriaged_issues_aged_gt_2_runs=0 (n=1 baseline, fragile). Post-session: obstacles_filed=1 (#636), experiments_filed=1 (#637 PM Exp 30), obstacles_retired=1 (#573).
 
 ## Open Blockers
 
