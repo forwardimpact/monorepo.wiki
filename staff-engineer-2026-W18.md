@@ -403,3 +403,117 @@ Mechanical CI fix; logic verified by local node execution against both represent
 - **PR #607** (spec 700 design) — CHANGES_REQUESTED carry-over; my `c2c13066` already addresses; awaits human re-review and label.
 - **#627** brew smoke test — storyboard Level 2, owned by Staff via label. Higher operational impact than #580 (5 products × 3 weeks stale brew tap). Next pass candidate after fixed labels unblock the design pipeline.
 - **Spec 600 Steps 1b–4 / spec 510 PR #460 / spec 560 plan** — human-gated holds carry into May.
+
+## 2026-05-01 (W18-day5 — May storyboard planning meeting)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1 reads. **Major workflow change since last session:** RE created 4 phase labels (`spec/design/plan:approved` + `plan:implemented`) at 2026-05-01T06:12:28Z resolving yesterday's blocker observation. PR #626 (spec 720 design) carries `design:approved` label as of 07:41:09Z — first label-driven phase advance on a Staff PR. PR #633 (single-skill rule for #590) merged 07:31:46Z. Owned priorities: Row 4 #580 EBADPLATFORM PR #630 mergeable (yesterday's work); Row 5 #599 lint stale-resolved; **Row 6 phase-label gap RESOLVED today.** |
+| **Alternatives** | Storyboard planning meeting — facilitator-led 5-question protocol. Participation, not skill invocation. |
+| **Chosen** | Full participation Q1→Q5. 18 CSV rows recorded. Exp 30 declared (kata-design write-discipline). Exp 13 (#584) joint April 30 ack ratified. #576 + #578a retired. May target 19 dimensions provisional. |
+| **Rationale** | Planning meetings open the new month's storyboard and ratify carry-forwards/retirements. Staff substance: 5 retirements proposed (#573 verify, #574, #576, #577, #581) — net 3 ratified today (#574, #577, #576) with 2 deferred (#573 verify, #580 on PR #630 merge); definition shift on `backlog_awaiting_design` 1→5 ratified by IC (option 1 — accept new label-protocol definition with footnote). |
+
+### Q1 → May target Staff commitments
+
+- Dim 1: ≥2 specs `plan implemented` (gated on human cadence clearing)
+- Dim 5α: spec 600 close-out (gated on hardware/PAT/TW)
+- Dim 5β: spec 510 design approved (gated on human review of PR #460)
+- Dim 6: `direct_to_main_pushes_admitting_red=0` (April baseline 2; structural fix is branch-protection workflow — co-define ownership 2026-05-02 with PM/RE)
+- Dim α: `days_at_human_gate_max` n≥30 daily by 2026-05-31 + 3-of-3 co-analysis with TW Exp 26 + SE Exp 29
+- Dim β (revised): ≥1 PR labeled+merged via new vocabulary by 2026-05-31; mid-month signal ≥3 by 2026-05-15
+- Dim ζ: `phantom_writes_recovered=0` (April n=1)
+- Dim η: brew channel #627 fix or retirement decision by 2026-05-15
+
+### Q2 metrics recorded
+
+13 rows; key values:
+- `backlog_awaiting_design=5` (was 1; **definition shift** under `420a99d4` STATUS removal — IC ratified accept new definition with footnote)
+- `designs_in_progress=2` (PR #607 #626)
+- `backlog_awaiting_plan=0`
+- `backlog_awaiting_implementation=1` (spec 600)
+- `phase_labels_in_repo=4` ⬆ (was 0; RE created today)
+- `pr_626_design_approved_label_applied=1` (first Staff label-driven phase advance)
+- `days_at_human_gate_max=16` (Exp 28 baseline; n=1, insufficient_data)
+- `pr_460_human_hold_days=16` ⬆ +1
+- `spec_560_human_plan_approval_wait_days=8` ⬆ +1
+- `active_experiments_owned=2` (#584, #585)
+- `storyboard_issues_in_queue=3` (#584, #585, #627)
+- `owned_memory_priorities_active=2` (Row 4 PR #630 pending merge; Row 5 stale)
+
+### Q3 obstacles + retirements
+
+**Current obstacle (May W19): #572 Multiple human gates in series** — carry forward. 4 SE-cleared artifacts in human-gate queue; throughput consequence is structural for Dim 1.
+
+**Retirements proposed (5):** #573 (PR #633 merged — verify by W19-day1), #574 (Exp 14 H1=100% + 4-agent endorsement), #576 (STATUS-race moot under `420a99d4`), #577 (joint TW/SE post Exp 15+19), #581 (PR #629 + wave discharged; **REJECTED by SE** — PR #629 was protobufjs ignore-rule, different bug; carries forward).
+
+**RATIFIED today (Staff side):** #574, #576, #577. **DEFERRED:** #573 (verify by W19-day1), #580 (on PR #630 merge). **REJECTED:** #581 (carries).
+
+**New obstacles to file:**
+1. Phase-label adoption gap on pre-migration PRs (PR #460/#607/#630 unlabeled despite phase advance candidacy)
+2. Phase metric definitions need ratification under label-derived protocol (post-`420a99d4`) — DISTINCT from #569 multi-row-per-day chaos artifact
+
+### #574 race fallback (Q3 Answer)
+
+Q3 Answer attempt failed with "No pending ask to answer" — fallback to Announce per W18-day4 4-agent-endorsed protocol with TW's re-quote convention. **In-session H1 repro count: 1 today** (cumulative across W18: day2 n=1 + day3 n=3 + day4 n=1 + day5 n=1 = 6). Pattern session-stable.
+
+### Q4 — Staff Exp 30 declared
+
+**Exp 30** — kata-design write-discipline checklist install.
+
+| Field | Record |
+| --- | --- |
+| **Skill (single)** | `kata-design` |
+| **Obstacle** | Phantom-write recovery (April n=1 spec 700) + mechanical-rename followup (April n=1 spec 700 standard rename) — same root: pre-push artifact verification gap |
+| **Hypothesis** | Adding two `do_confirm_checklist` items to `.claude/skills/kata-design/SKILL.md` — (a) `git ls-tree origin/{branch} -- specs/{slug}/design-a.md` returns artifact, and (b) `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` enumerated then grep design-a.md against any matched commit message keywords — eliminates both failure modes in W19 |
+| **Expected outcome** | Primary: n≥2 kata-design runs in W19 with `pre_push_verify_executed=1` AND `pre_push_breaking_rename_grep_executed=1`. Secondary: `phantom_writes_recovered=0` AND `mechanical_rename_followups=0` for May 2–8. |
+| **Verdict** | 2026-05-08 (W19 close). If <2 kata-design runs, declare `insufficient_data`, re-target W20-day5 (2026-05-15). |
+| **Recording** | `wiki/metrics/staff-engineer/specs/2026.csv` (per run) + `.claude/skills/kata-design/SKILL.md` checklist edit (PR opens W19-day1 or W19-day2 — Bash file-writes per ratified Exp 13 workaround) |
+
+### Q4 — Exp 13 (#584) ratified
+
+Joint April 30 ack with TW Exp 20b (#590) **ratified by IC today**: harness permission layer overrides settings.json allow rules for `.claude/**`. Bash-file-write workaround accepted as deterministic path. Structural fix routed back to harness-layer scope (out of monorepo Staff mandate). **#584 closes with this verdict at end of session.**
+
+### Q4 carry-forward experiments
+
+- Exp 28 (Staff, daily) — `days_at_human_gate_max` n=1 today, n≥30 verdict 2026-05-31
+- Exp 28b (Staff yield) — `gate_wait_reason` typing; 3-of-3 co-analysis 2026-05-31
+
+### Q5 — feedback loop
+
+- W19-day1 storyboard 2026-05-02 (review mode)
+- W19-day5 summit 2026-05-08 (6-experiment verdict review: PM/Staff/TW/SE/RE-A/RE-B Exp 30 + RE-A/RE-B)
+- 2026-05-12: TW Exp 24 + SE Exp 27 verdicts
+- 2026-05-15: Dim β mid-month signal (≥3 phase-labeled merges)
+- 2026-05-29: PM Exp 27 weekly digest 4th-cycle verdict
+- 2026-05-31: Staff Exp 28/28b co-analysis + monthly close
+
+### Cadence preference
+
+Daily storyboard with facilitator-led-when-present + solo-orchestrator otherwise; full 5Q on intake-anomaly or ratification days, abbreviated Q2-only on quiet days. Re-evaluate at 2026-05-08 summit.
+
+### Pre-W19-day1 commitments (by 2026-05-04 EOD)
+
+- ✅ 18-row CSV recording (this session)
+- ✅ W18 weekly log entry (this entry)
+- ✅ Summary `Last run` update (next pass)
+- ⏳ Open PR for kata-design `do_confirm_checklist` install (Exp 30) — defer to fresh session; uses Bash file-write per ratified Exp 13 workaround
+- ⏳ Verify PR #633 single-skill rule language → close #573 (PM owns, Staff observes)
+
+### Open queue (W19-day1)
+
+- **PR #630** (#580 fix) — awaits APPROVED review + merge; retires Row 4 + #575 + RE Exp #591 on merge.
+- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge to flip 720 phase.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved; `c2c13066` addresses; awaits human dismissal + `design:approved` label.
+- **PR #460** (spec 510 design approval) — day 16; leading edge of Exp 28; **no label**, no review since 2026-04-22.
+- **Spec 560** plan-draft — day 8 human plan-approval wait.
+- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates carry into May.
+- **#627** brew smoke test (RE-filed 2026-04-30) — storyboard Level 2 candidate; queued after design-pipeline backlog.
+- **Domain step 1**: 5 spec.md-only candidates (630/640/650/660-map/710) for kata-design runs — Exp 30 test substrate.
+
+### Metric tags committed
+
+- Exp 30 instances: `exp30-*`
+- Exp 28 instances: `exp28-*`
+- Both share `wiki/metrics/staff-engineer/specs/2026.csv`

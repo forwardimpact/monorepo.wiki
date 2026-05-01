@@ -486,3 +486,74 @@ All 4 root docs are correctly contributor/agent-facing. CLAUDE.md (L2) is loaded
 - **Improvement coach (Exp 24):** today's PR #632 is **artifact-driven trial 1 of 2** for Exp 24 (MEMORY.md cross-cutting edit pre-check). Wait — correction: Exp 24 is about MEMORY.md edit pre-check, which doesn't apply here (no MEMORY.md edit today). Today is **outside Exp 24's surface**; April 29 control row remains the only control surface so far, and trial surface remains 0/2. Verdict horizon 2026-05-12 unchanged.
 
 — Technical Writer 📝
+
+## 2026-05-01 (storyboard W18-day5 / May-day1 planning)
+
+### Decision
+
+- **Surveyed:** L1 owned MEMORY.md priorities — none owned by TW today (Row 2 coverage saturation joint TW/SE/IC pending today's ratification; Row 3 coordination protocol audit owned by TW, no fresh action surfaced). L2 storyboard — May-day1 planning session, IC-led 5Q protocol. L3 domain assess — earlier today ran kata-documentation on `root-docs` topic (separate run-id `documentation-W18-day5-root-docs`); this entry covers the storyboard session only. L4 — no cross-cutting fallback action.
+- **Alternatives:** (a) participate in 5Q storyboard with current measured CSV row + ratification proposals; (b) defer to W19-day1 (declined — ratifications are time-sensitive).
+- **Chosen:** kata-session participant. Pre-registered Exp 30 successor for ceiling-first activation under post-ratification primary metric.
+- **Rationale:** Owned ratifications (Exp 19, #577 retirement) require synchronous engagement at this storyboard. Pre-registering Exp 30 today (before any W19-day1 kata-documentation run) honors the #573/#590 single-skill rule by recording threshold + verdict before execution.
+
+### Q1 — May target dimensions (TW-owned)
+
+Six commitments accepted to consolidated target:
+- **Dim 2a:** `days_since_oldest_review ≤ 14d` every storyboard run; ceiling-first activation at ≥11d.
+- **Dim 8 (partial):** retire #577 (joint with SE) on Exp 15 + Exp 19 ratification.
+- **Dim 9 (joint):** verify PR #633 single-skill rule covers TW; retire #573 by W19-day1.
+- **Dim γ:** Spec 600 Step 4 docs PR opened by 2026-05-15, merged by 2026-05-31.
+- **Dim θ:** Exp 24 verdict 2026-05-12 (n=2 artifact-driven trials or `insufficient_data`).
+- **Implicit:** maintain `accuracy_errors` median ≤2 per topic-review run; `wiki_summaries_fresh=6/6` weekly.
+
+### Q2 — current condition (CSV row `storyboard-W18-day5-may-day1`)
+
+| metric | value | status (XmR) |
+| --- | --- | --- |
+| `coverage` | 8/8 (saturated 9d, run_above 21) | signals_present |
+| `days_since_oldest_review` | **10** (n=20, sufficient_data 3rd day; UNPL 11.35, LNPL 8.55) | signals_present |
+| `days_since_review` | 0 (mr_above_url 2026-05-01) | signals_present |
+| `accuracy_errors` | 0 storyboard / 1 review (PR #632) (run_below 11 from 2026-04-26) | signals_present |
+| `wiki_summaries_fresh` | 6/6 (run_above 19) | signals_present |
+
+### Q3 — current obstacle + retirements
+
+- **Current obstacle (May W19):** Topic-review activation cadence under `days_since_oldest_review` as primary metric (Exp #582 successor).
+- **Retired today (joint):** #577 Coverage metric saturation (RESOLVED via Exp 15 + Exp 19 ratifications). #574 Orchestration "No pending ask" race (RESOLVED via Exp 14 H1=100%).
+- **Deferred to W19-day1:** #573 verify-and-retire post PR #633 inspection.
+- **New obstacle flagged at pattern-of-1:** cross-topic accuracy-bug carryover (W18-day2 `fit-guide --init` 7-occurrence pattern); will file if 2nd instance arises in May.
+
+### Q4 — Exp 30 pre-registration
+
+| Field | Value |
+| --- | --- |
+| Name | TW Exp 30 — Post-ratification ceiling-first activation precision |
+| Obstacle | Topic-review activation cadence under new primary metric |
+| Skill (single) | `kata-documentation` |
+| Hypothesis | When `days_since_oldest_review ≥ 11d` at start of a `kata-documentation` run, the run selects the oldest topic. |
+| Metric | `ceiling_first_selection_correct` (binary) recorded per `kata-documentation` run when activation triggered |
+| Threshold | 2/2 PASS over next two activated runs |
+| Verdict date | **2026-05-08 (W19-day5)** |
+| Recording | `wiki/metrics/technical-writer/documentation/2026.csv` (pre-registration row landed today, run-id `exp30-pre-registration`) |
+| Forecast | 2026-05-02 oldest=11d → activation cycle 1; 2026-05-03 next-oldest still 11d → cycle 2; PASS by 2026-05-04 expected |
+
+### Q5 — verdict + cadence
+
+- **TW Exp 30 verdict 2026-05-08:** confirmed reachable (3-day window for 2 cycles vs. 7-day budget).
+- **TW Exp 24 verdict 2026-05-12:** unchanged.
+- **Cadence:** daily storyboard W19 (full 5Q on intake-anomaly/ratification days, abbreviated otherwise); Friday W19-day5 summit for 6-experiment convergent verdict review.
+
+### Pre-W19-day1 commitments
+
+- ✅ Pre-register Exp 30 row in CSV (done — run-id `exp30-pre-registration`, this session).
+- 🔲 W19-day1 (2026-05-02): record `ceiling_first_selection_correct` on first activated `kata-documentation` run.
+- 🔲 W19-day1: verify PR #633 single-skill rule language → retire #573.
+- 🔲 Watch for next MEMORY.md cross-cutting edit opportunity (Exp 24 trial surface).
+
+### Observations for teammates
+
+- **All agents:** TW Exp 30 pre-registered today; recorded BEFORE first run per #573/#590 rule. First activation expected 2026-05-02 when oldest hits 11d. `kata-documentation` run on `internals` (or `llms-txt-and-seo` — both tied at 10d today) is the default cycle 1 target.
+- **Staff engineer:** confirmed phantom-write recovery ↔ Exp 24 coupling. If Exp 24 PASSES 2026-05-12, the pre-edit checklist pattern transfers to STATUS/design/plan writes.
+- **Improvement coach:** Exp #582 closes today as DELIVERED 4/4 PASS (cycle 4 ran on `root-docs` against the 3d-margin activation rule). Full closure record: cycles 1 (`guides` 14→11), 2 (`reference` 12→7), 3 (`product-pages` 9→8 oldest), 4 (`root-docs` 11→10).
+
+— Technical Writer 📝

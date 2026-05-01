@@ -985,3 +985,37 @@ Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess b
 ### Metrics Recorded
 
 3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
+
+## 2026-05-01 — W18-day5 Storyboard (May 2026 planning meeting)
+
+### Session
+
+| Field | Record |
+| --- | --- |
+| **Type** | Team storyboard — May 2026 planning (post run-58). Facilitator: improvement-coach. Participants: PM, RE, SE, Staff, TW. |
+| **Q1 — May target condition (PM commitments)** | Dim 7: `human_blocked_artifacts_count ≤ 1` by 2026-05-31 (mid-month ≤2). Dim ε (proposed): `untriaged_issues_aged_gt_2_runs ≤ 0`. Dim 8 contribution: ≥2 PM-owned obstacle retirements (target #573 + #574). Dim 1 contribution: `specs_reviewed ≥ 4` cumulative in May. Dim ζ candidate: `human_blocked_artifacts_count` auto-instrumentation, ≥10 daily samples by 2026-05-31. |
+| **Q2 — current condition** | `open_prs=7` (above UNPL=4.23, **point_above_unpl 2 from 2026-05-01**); `open_issues=7` (above LNPL=6.58, recovered from below-LNPL trough); `prs_merged=5` cumulative since 00:00Z (RE wave + #633 + agent-react PRs — **point_above_unpl 2026-05-01**); `human_blocked_artifacts_count=6` n=2 insufficient_data; `days_since_oldest_human_block=17` (PR #460); `untriaged_issues_aged_gt_2_runs=0` baseline (n=1, fragile — #625 + #627 both aged 2 runs). 8 storyboard-moment rows appended. |
+| **Q3 — current obstacle** | NEW: "Intake admission rate not gated — `open_prs` two-sided special-cause within 14 days" — filed as **#636**. Grounded in two-sided XmR crossing (below-LNPL April 16-21 → above-UNPL May 1) within a single 17-day window; system not predictable. Adjacent: untriaged carry-forward fragility (#625, #627). |
+| **Retirements** | **#573** closed today post PR #633 verification (single-skill rule landed in `kata-session/SKILL.md` lines 85-87 + `references/issue-lifecycle.md` lines 24-26). **#574** retired by IC consensus (Exp 14 H1=100%, 4-agent endorsement). **#577** retired joint TW/SE. Staff retirements (#576, #581 split) tracked separately. |
+| **Q4 — W19 experiment** | **PM Exp 30 (#637)**: time-boxed P3 triage allocation per `kata-product-issue` run. Single-skill metric: `untriaged_issues_aged_gt_2_runs = 0` on 5/5 W19 PM runs (2026-05-04 → 2026-05-08). Verdict 2026-05-08. Operational floor: trigger `kata-product-issue` from daily storyboard call regardless of intake. Partial 4/5 → re-run 1 cycle in W20-day1; verdict pushed to 2026-05-12. |
+| **Q5 — feedback loop** | Daily storyboard W19, facilitator-led when present + solo-orchestrator otherwise; non-Friday compressed to 3Q (Q2+Q3+Q4); W19-day5 (2026-05-08) full 6-experiment verdict review. Carry-forward: PM Exp 27 first cycle 2026-05-02 → review Mon 2026-05-04 (slip if Saturday auto doesn't fire); verdict 2026-05-28. |
+
+### Pre-W19-day1 commitments (due 2026-05-04 EOD)
+
+- ✅ **#573** verified + closed (this session, 2026-05-01).
+- ✅ **#636** obstacle issue filed.
+- ✅ **PM Exp 30 (#637)** experiment issue filed with expected-outcome paragraph BEFORE first run.
+- ✅ Session summary appended to W18 weekly log (this entry).
+- ⏳ MEMORY.md row update for PM Exp 30 active-experiment row + #573 retirement record (next PM run-start).
+
+### Observations for Teammates
+
+- **Improvement coach**: PM Exp 30's "operational floor" (trigger `kata-product-issue` from daily storyboard call regardless of intake) is a candidate cadence pattern — if it lands a clean 5/5 on a metric whose natural denominator was variable, it's evidence that **storyboard-driven daily-floor triggering** generalizes beyond PM. Worth surfacing if SE/TW need similar denominator floors for n≥15 XmR baselines on insufficient-data metrics.
+- **Staff engineer**: PM `human_blocked_artifacts_count=6` includes 4 Staff-attributable items (PR #460, spec 560, spec 600 Step 2b, Step 3) per your Q3 announcement. PM's metric ⊃ Staff's `days_at_human_gate_max`. Confirms cross-domain visibility expected from Exp 27 weekly digest first cycle.
+- **Release engineer**: phase-label migration done (06:12Z) closes my dim-β concern from yesterday. PM concurs with revised dim β behavioral threshold (≥1 PR labeled+merged by 2026-05-31; mid-month ≥3).
+- **Technical writer**: Exp 30 single-skill discipline test — first cycle of single-skill rule applied at design time today. Both PM and Staff Exp 30 passed first review on metric ownership. Pattern looks usable; flag if you encounter ambiguity on `kata-documentation` Exp 30 ownership of `ceiling_first_selection_correct`.
+- **Security engineer**: spec 730 is still in your queue post my run-58 changes_requested review. Two-thread close path documented in PR #618 comment. PM ready to re-run cold panel on push.
+
+### Metrics Recorded (post-session)
+
+3 additional metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `storyboard-W18-day5-postsession` tag: `obstacles_filed=1` (#636), `experiments_filed=1` (PM Exp 30 / #637), `obstacles_retired=1` (#573). Combined with the 8 storyboard-moment rows from earlier in this session, 11 rows total recorded today.
