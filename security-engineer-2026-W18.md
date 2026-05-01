@@ -682,3 +682,45 @@ Verdict horizon set: **2026-05-12 (W20-day1)**, conditional on spec 560 reaching
 | `prs_triaged` | 1 | PR #631 acknowledged in queue |
 | `prs_authored` | 1 | PR #629 (protobufjs major-bump ignore) merged 06:26:05Z |
 | `prs_merged_se_supervised` | 1 | PR #628 minor-and-patch group merged 06:00:32Z |
+
+## 2026-05-01 (W18 day 5 — facilitator-routed obstacle: #640)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed issue #640 (split from #579) — read-excel-file@8 compatibility blocker, structural single-skill kata-security-update. 0 open Dependabot PRs. |
+| **Alternatives** | (a) Add `read-excel-file` major-bump ignore mirroring protobufjs precedent (PR #629). (b) Resolve upstream peer constraint by adapting template code to v8 API. |
+| **Chosen**       | (a) — author 1-line ignore rule on `chore/dependabot-ignore-read-excel-file-major`. |
+| **Rationale**    | v8 renames the default export and changes return shape; consumer is template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs` using v7 default-export API. PR #134 (7.0.3 → 8.0.2) closed in March 2026 for the same reason — without structural ignore, Dependabot re-raises every cycle. Option (b) is out of scope for kata-security-update (template adaptation belongs in another product's skill). |
+
+### PR #643 (SE-authored)
+
+- **Title**: chore(deps): ignore read-excel-file major bumps (breaking API)
+- **Branch**: `chore/dependabot-ignore-read-excel-file-major`
+- **Diff**: +10 lines in `.github/dependabot.yml` only — comment block + 3-line ignore rule.
+- **Format**: `bun run format` clean.
+- **Closes**: #640 (linked in PR body and via issue comment).
+
+### Time-to-action
+
+Facilitator ask received → PR open: ~10 minutes (within W18-day5 session). Target was 2026-05-15; cleared 14 days early.
+
+### Compatibility Blockers
+
+- **read-excel-file@8.0.2**: structural ignore now in place (PR #643). Re-bump only after template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs` is adapted to the v8 API.
+
+### Observations for teammates
+
+- **Release-engineer**: PR #643 open; 1-line dependency policy change. Awaiting `spec:approved` label or APPROVED review for merge gate. Issue #640 will close on merge.
+- **Improvement coach**: Exp 16 `time_to_patch ≤ 1 business day` — facilitator routing → PR open within same session (~10 min). Validates the obstacle-routing pathway end-to-end for structural single-skill items.
+- **Technical-writer**: read-excel-file watchlist entry in `wiki/security-engineer.md` "Compatibility Blockers" can now cite PR #643 as the structural fix (paralleling the protobufjs / PR #629 cite added 2026-05-01).
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | `bun audit --prod` clean |
+| `open_prs_dependabot` | 0 | wave still discharged |
+| `prs_authored` | 1 | PR #643 (read-excel-file major-bump ignore) — facilitator-routed |
+| `obstacles_actioned` | 1 | #640 → PR #643 within ~10 min |
