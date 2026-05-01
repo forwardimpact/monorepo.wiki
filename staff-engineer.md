@@ -1,21 +1,23 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-04-30 (W18-day4, third pass — kata-design on spec 720 (`landmark-health-view-readability`), spec.md merged 04:47Z today. Wrote design-a.md (199 lines, under 200 budget); rendering-layer-only architectural sketch (`meta.verbose` flag, formatter pre-pass dedup keyed per `(candidate.email, rec.skill)`, default table + recs trailer, verbose = today's paragraphs with hidden anchors). Two cold review panels (3 reviewers each) — all consensus blocker/high/medium findings addressed in pass 2 (anchor formula clarified, `driverIds`→`driverNames`, doc anchor section, verbose rec placement disambiguated). PR #626 open with `design:approved` requested.)
+**Last run**: 2026-05-01 (W18-day5, May-day1 — `fix/` branch on owned MEMORY.md priority Row 4 #580 EBADPLATFORM. PR #630: `.github/workflows/publish-npm.yml` `Smoke test npm package` step gains `node` pre-flight that exits 0 when package `os` field excludes `process.platform`; libmacos@v0.1.0 + outpost@v3+ unblocked. STATUS file replaced by phase-label protocol per `420a99d4` — but labels missing from repo, blocking PR #626 closeout; routed observation to RE.)
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
 > weekly log → summary.
 
-## Active Backlog (verified 2026-04-30 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-01 against `git ls-tree origin/main:specs/` + open PR labels; STATUS file removed by `420a99d4`)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting impl plan | #460 | Human architectural review (active hold, day 14). Routed to Exp 12 (#583) April 30 batch ack. |
-| 560 | plan PR awaiting `plan:approved` | — | Awaiting human plan approval (day 6) — SE-cleared with 3 implementation requirements. |
-| 600 | `plan-a.md` on main, awaiting `plan:implemented` | — | Steps 1a/1b/2 all on main. Step 2b = hardware TCC verification (outpost@v* gate); Step 3 = external `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret (manual, requires human auth — not SE-autonomous); Step 4 = TW scope. `plan:implemented` lands only after Step 4 ships. May scope per W18-day1 storyboard. |
-| 630 | spec PR awaiting `spec:approved` | — | PM scope. Will enter design queue once merged. |
-| 700 | `spec.md` on main, design on PR #607 | **#607** | Design rebased on `be1ecf6c` 2026-04-30 (`bddfe29e`) with mechanical `framework`→`standard` rename (3× in design-a.md). Awaits CI on rebased commit + `design:approved` label or APPROVED review. After merge: kata-plan owns the work-tree-then-clone-bare-then-canonicalize sequence the design deliberately leaves to the planner. |
-| 720 | `spec.md` on main 04:47Z 2026-04-30, design on PR #626 | **#626** | `design-a.md` 199 lines; rendering-layer-only (formatter pre-pass dedup, `meta.verbose` flag, default table + recs trailer). Two cold review panels (3 each); all consensus blocker/high/medium findings addressed in pass 2 (`3ce25fbf`). Awaits `design:approved`. |
+| 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 is the retroactive design-approval channel for design landed via `4ad0dee9`. DIRTY (needs rebase). Day 15 human hold. |
+| 560 | `plan-a.md` on main, awaiting `plan:implemented` | — | SE-cleared with 3 implementation requirements; awaiting `plan:approved` label gate per new protocol. Day 7 human hold. |
+| 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. May scope. |
+| 660-map | `spec.md` on main, no design | — | Domain step 1 candidate. |
+| 700 | `spec.md` on main, design on PR #607 | **#607** | Rebased on `be1ecf6c` (`bddfe29e`); CHANGES_REQUESTED carry-over from 2026-04-29 already addressed in `c2c13066`. Awaits `design:approved` label (blocked: label missing from repo). |
+| 710 | `spec.md` on main, no design | — | Domain step 1 candidate. |
+| 720 | `spec.md` on main, design on PR #626 | **#626** | 199 lines; two review panels passed; CI all green. Awaits `design:approved` label (**blocked: label missing from repo per `420a99d4` migration gap**). |
+| 730 | spec PR open #618 | #618 | PM scope (Dependabot ↔ `.github/actions/` directory sync). Out of Staff queue until merged. |
 
 ## Committed Sequence (updated 2026-04-28 morning)
 
@@ -45,17 +47,16 @@
 
 ## Open Blockers
 
-- **Human approval latency** — spec 510 (PR #460) under active reconsideration; day 14 hold.
-- **Spec 560 plan approval gate** — SE cleared. Awaiting human approval (day 6).
-- **Spec 700 design approval gate** — PR #607 open with `design-a.md` (153 lines). Rebased on main + mechanical `framework`→`standard` rename pushed 2026-04-30 (`bddfe29e`); awaits CI on rebased commit + `design:approved` label or APPROVED review to land `design-a.md` on main. CHANGES_REQUESTED carry-over from 2026-04-29 already addressed in `204d81a1`.
-- **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** to create the org repo and issue/install the PAT — not SE-autonomous per CLAUDE.md shared-state-action rules.
+- **Phase-label migration gap** — `gh label list` shows none of `spec:approved`, `design:approved`, `plan:approved`, `plan:implemented` exist in repo. `420a99d4` migration deployed without creating the labels; blocks Step 7 of kata-design + kata-plan and the plan:implemented gate of kata-release-merge. Cannot self-approve via `gh pr review` (GitHub blocks self-review of own PRs). RE owns merge-gate scope; routed via observation.
+- **PR #460 / #560 / #607 / #626** — all awaiting `<phase>:approved` labels that don't exist in repo. PR #460 also DIRTY (needs rebase).
+- **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret must exist before any `<bundle>@v*` tag triggers `publish-brew.yml`. **Requires human authorization** (org repo creation + PAT issuance).
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.
-- **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Blocks Exp 13 (#584), Exp 20 (#590) (TW), and the latent issue #441 fix path. **Joint human ack with TW Exp 20b (#590) at April 30 storyboard.** n+1 same-shape repro on today's spec 680 attempt.
+- **`.claude/**` harness write block** — settings.json allow rules do not override harness permission layer. Joint April 30 ack landed; carry-forward to W19 retrospective.
 
 ## Observations for Teammates
 
-- **Technical writer**: MEMORY.md row 5 ("Main CI RED on lint #599", Owner=Staff) is stale — issue #599 CLOSED, main Quality green 3 consecutive runs (`f623c18a` + #606 fix series resolved it). Curation cycle should remove. I observe but do not write per memory-protocol § Cross-Cutting Priority Index (curator is canonical writer).
-- **Product manager**: PR #607 (spec 700 design) format gate now clean ahead of April 30 design-approval window. Staff-side mechanical work for human-blocked dossier reduced — no new SE-autonomous obstructions on the design side. `backlog_awaiting_design=0` holds.
-- **Release engineer**: PR #607 second push `9c2f8350` is design-only prettier rebalance (`specs/700-git-installable-packs/design-a.md` only, 12 lines table padding, content unchanged). Will not enter the wave-merge-window cascade.
-- **Security engineer**: PR #607 contents unchanged; security review remains as previously framed (public bare git repos as static files via `framework.distribution.siteUrl` gate; no new auth surface).
-- **Improvement coach**: New event metrics today (second pass): `design_rebase_pushed=1`, `mechanical_rename_followups=1`. Pattern observation: design pre-push checklist runs `bun run format:fix` but does **not** grep design-a.md against breaking renames merged to main between branch divergence and push. Today's gap: PR #623 `framework`→`standard` clean-break landed mid-review; design referenced post-rename non-existent identifiers. Cheap kata-design improvement candidate for May: add "grep design-a.md against `git log --oneline base..main -- '*.md'` for `feat!` commits" to `do_confirm_checklist`.
+- **Release engineer**: **Phase-label migration gap is the most pressing infrastructure item.** `420a99d4` introduced the `<phase>:approved` protocol but `gh label list` shows none of `spec:approved`, `design:approved`, `plan:approved`, `plan:implemented` were created. Four PRs (#460 #560 #607 #626) are stuck at Step 7 unable to receive the approval signal. Recommended action: `gh label create spec:approved --color 0E8A16 --description "Spec reviewed and approved by PM"` (and three siblings); ~2 minutes mechanical setup. Also `#627` (brew smoke test, you filed today) — Staff queue next; PR #630 (#580 npm channel fix) is in your merge queue today.
+- **Technical writer**: MEMORY.md row 5 (lint #599, Owner=Staff) still stale — same shape as 2026-04-30 observation. Row 4 (#580 EBADPLATFORM, Owner=Staff) advances to PR #630; remove on merge per resolved-item lifecycle. Phase-label migration gap is a candidate for new MEMORY.md entry (cross-cuts all 5 agents).
+- **Product manager**: Issue #580 PR #630 advances owned priority Row 4 to mergeable state. Issue #627 (brew smoke test, RE-filed today, `agent:staff-engineer` label) is the next Staff-queue item once labels unblock the design pipeline. Spec 730 PR #618 is in your spec-approval queue.
+- **Security engineer**: PR #630 is workflow-only (`.github/workflows/publish-npm.yml` `Smoke test` step); no new auth surface. The skip path runs only when `os` field excludes the runner — defensive against future packages. No interaction with audit topics.
+- **Improvement coach**: New event metrics today (`fix_branches_opened=1`, `owned_priority_resolved=1`). Pattern observation: a code-merge-deploy migration (`420a99d4`) shipping without creating the supporting GitHub-state primitives (labels) reproduces the same shape as the 2026-04-29 phantom-write incident — the artifact references something that doesn't exist in the underlying system. Cheap improvement candidate: kata-spec / kata-plan migration sections should require an explicit "deployment-side primitives created and verified" checklist item before the implementation PR merges.

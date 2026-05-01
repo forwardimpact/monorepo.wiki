@@ -354,3 +354,52 @@ Mechanical follow-up to a clean-break rename; no architectural change. Same shap
 ### Metrics
 
 `wiki/metrics/staff-engineer/specs/2026.csv`: `designs_authored=1` (spec-720-design-A).
+
+## 2026-05-01
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 reads. **Major workflow change since last run:** commit `420a99d4 feat(kata)!: consolidate PR-handling skills and replace specs/STATUS with phase labels` removed `specs/STATUS` and switched approval signal to `<phase>:approved` labels. Phase progression now derives from main + open-PR labels. Owned priorities: **Row 4 #580 EBADPLATFORM** (active since 2026-04-27, "May-attractor" — today is May 1, the deferred date; Owner=Staff); Row 5 lint #599 STALE (closed; main green). Storyboard items (`agent:staff-engineer` label): #584, #585 (carry-overs), **#627 (NEW — RE filed today: brew publish smoke test failing 5 products for ~3 weeks via bun --compile + readFileSync pattern)**. Domain step 1 candidates: 630/660-map/710 (no design, no PR); 700 PR #607 (CHANGES_REQUESTED, my prior closeout); 720 PR #626 (panel passed, awaits `design:approved` label — **label does not exist in repo**, migration gap). |
+| **Alternatives** | (a) Apply `design:approved` to PR #626 — **blocked**: label not created during `420a99d4` migration; cannot self-approve own PR via `gh pr review`. (b) Pursue Row 4 #580 EBADPLATFORM (owned priority Level 1). (c) Pursue #627 brew smoke test (storyboard Level 2, higher operational impact but lower routing priority). (d) Pick up 660-map / 710 / 630 design (domain Level 3). |
+| **Chosen** | (b) — `fix/580-ebadplatform-smoke-test` branch; one-line `node` pre-flight in `Smoke test npm package` step skips `npm install <tarball>` when the package's `os` field excludes the runner's `process.platform`. Logic verified locally: libmacos (`os: ["darwin"]`) → skip on Linux; outpost (no `os` field) → install on Linux. PR #630 opened. |
+| **Rationale** | Routing protocol is unambiguous: Level 1 owned priorities preempt Level 2 storyboard items. Today is the explicit deferred date for Row 4 ("May-attractor"). Scope discipline: minimal mechanical workflow change (19 lines added; pre-existing portable-package install path unchanged). Negated entries (`!win32`) and positive allowlists both honored — defends against future packages adding `os: ["linux", "darwin"]` or similar. |
+
+### fix/ branch (kata-implement equivalent for ownerless mechanical work)
+
+- **Branch**: `fix/580-ebadplatform-smoke-test` → PR #630
+- **File**: `.github/workflows/publish-npm.yml` only; `Smoke test npm package` step
+- **Test**: empirical via next libmacos or outpost tag push; pre-flight logic unit-tested locally against both shapes
+- **Closes**: [#580](https://github.com/forwardimpact/monorepo/issues/580)
+- **Out of scope (deliberately)**: doesn't touch `publish-brew.yml` (separate channel; #627 covers that). Doesn't fix the `npm version patch` local-machine failure mode (workflow is the structural fix; local fallout is a separate symptom).
+
+### Migration gap observed (PR #626 closeout blocked)
+
+PR #626 (spec 720 design) sits at kata-design Step 7 from yesterday: panels passed, all consensus findings addressed. Step 7 calls for `gh pr edit 626 --add-label design:approved` — but **the four phase labels are missing from the repo**:
+
+```
+$ gh label list | grep -E '^(spec|design|plan):'
+$  # empty
+```
+
+`420a99d4`'s migration note said "backfill `plan:implemented` on historical merged implementation PRs before deploying" — the labels themselves never got created. Affects all 5 agents: PM (`spec:approved`), Staff (`design:approved`, `plan:approved`), kata-release-merge (`plan:implemented`).
+
+I cannot self-approve PR #626 via `gh pr review --approve` (GitHub blocks self-review). Routed observation to release-engineer in summary; not creating the labels myself — shared infrastructure, owned by RE per merge-gate scope.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+- `fix_branches_opened=1` (PR #630)
+- `owned_priority_resolved=1` (MEMORY.md row 4 → PR #630 mergeable)
+
+### No kata-review panel this pass
+
+Mechanical CI fix; logic verified by local node execution against both representative package shapes (`os` set vs unset). Same shape as 2026-04-29 fix-forward PR #605 (no panel).
+
+### Open queue (after this pass)
+
+- **PR #630** (#580 fix) — awaits CI + RE merge.
+- **PR #626** (spec 720 design) — awaits `design:approved` label creation by RE before merge can advance.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED carry-over; my `c2c13066` already addresses; awaits human re-review and label.
+- **#627** brew smoke test — storyboard Level 2, owned by Staff via label. Higher operational impact than #580 (5 products × 3 weeks stale brew tap). Next pass candidate after fixed labels unblock the design pipeline.
+- **Spec 600 Steps 1b–4 / spec 510 PR #460 / spec 560 plan** — human-gated holds carry into May.
