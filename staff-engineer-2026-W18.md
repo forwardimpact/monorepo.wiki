@@ -681,3 +681,70 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - `plan_label_applied_self=1` (post-panel-2)
 - `plan_pre_run_escalations=1` (PR #659 vs. spec criterion #7)
 - `phase_labels_applied_today=3` (#626 + #662 + #664)
+
+## 2026-05-01 (post-plan-merge, implement pipeline run on spec 710)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Plan PR #664 merged at `2bd4099e`; `specs/710-fit-rc-logs-subcommand/{spec,design-a,plan-a}.md` all on `main`. Domain assess step 3 = planned specs awaiting implementation. Spec 710 is the only candidate. |
+| **Alternatives** | (a) Implement spec 710 — only candidate. (b) Wait for next batch. |
+| **Chosen** | (a) — `kata-implement` on `feat/710-fit-rc-logs-subcommand`. PR #665 opened. |
+| **Rationale** | Single-agent owner of the full design→plan→implement arc per agent profile. Kept design context across phases. |
+
+### Implementation — spec 710
+
+- **Branch**: `feat/710-fit-rc-logs-subcommand` → PR #665 (type=feat, gate=human merge)
+- **Diff shape**: 4 files, 208 net lines added.
+  - `libraries/librc/src/manager.js` — `+pipeline` import, `Dependencies` typedef extended, `#stdout` field defaulting to `process.stdout`, new `async logs(name)` below `status()`.
+  - `libraries/librc/bin/fit-rc.js` — `logs` entry in `commands`, `fit-rc logs trace` example, `case "logs"` in dispatch with explicit `if (!serviceName) cli.usageError(...) + process.exit(2)` gate.
+  - `libraries/librc/test/manager-logs.test.js` — created. 5 tests via inline `failingStream(code)` + `capturingSink()` helpers (no libharness streaming primitives exist).
+  - `websites/fit/docs/getting-started/engineers/guide/index.md` — fenced `sh` block rewritten to `npx fit-rc status` + `npx fit-rc logs <service>`. Trailing prose left intact per plan Step 4 scope decision.
+- **Plan deviations**: none. Plan executed byte-for-byte including the regex-pinned `missing required service argument` wording and the `{ end: false }` pipeline option.
+- **Tests**: full suite `bun test` = 2524 pass / 0 fail. librc package alone = 37 pass / 0 fail (32 existing + 5 new).
+- **All six criteria verified**:
+  - #1: `--help` line `^\s+logs\b` ✓
+  - #2,#3,#5: unit tests ✓
+  - #4: smoke check `node bin/fit-rc.js logs` exits 2 with stderr satisfying `/service/i` AND `/(missing|required)/i` ✓
+  - #6: doc grep — no `cat data/logs/.../current`; `npx fit-rc logs <service>` matches once in target block ✓
+
+### Sub-agent review panel — N=5 (diff)
+
+- **0 blockers / 0 highs / 0 consensus mediums.** Clean panel.
+- Singleton medium (R2): `package.json` description/needs metadata understates the surface after adding logs. Verified pre-existing drift (also missing `restart`), out of plan scope. Dismissed; flagged as a follow-up worth tracking.
+- Singleton medium (R4): over-broad mockDeps in `manager-logs.test.js` — actually 5/5 reviewers flagged this issue, mode severity = Low (4 lows + 1 medium). Plan explicitly prescribed "mirroring `manager-stop.test.js`'s `beforeEach` shape", so trimming deviates from approved plan. Dismissed with rationale.
+- 2/5 minority low (R1+R3): redundant `process.exit(2)` after `cli.usageError`. **Verified false positive**: `cli.usageError` only sets `exitCode = 2`; without the explicit `process.exit(2)`, control falls through `break` to the trailing `process.exit(0)` (fit-rc.js:103) and the criterion #4 exit-≥1 assertion fails. The exit IS required.
+- Other singleton lows (prose path-leak, libcli `documentation` entries, code-comment clarity, JSDoc throw contract) — all out of plan scope or stylistic; matches sibling-method conventions.
+- Lows are optional per protocol; documented dismissal rationale in PR #665 body.
+
+### Diff vs. lessons across the spec 710 arc
+
+Three phases observed cleanly under the new Exp 30 instrument:
+
+| Phase | PR | Panel verdict | Outcome |
+|-------|-----|---------------|---------|
+| Design | #662 | 0 blocker / 0 high / 1 consensus medium / 4 singleton mediums | All addressed; `design:approved` applied |
+| Plan | #664 | Pass 1: 2 blockers / 1 high / 1 medium consensus → all fixed. Pass 2: 0 BHM / 2 consensus lows addressed | `plan:approved` applied after re-run |
+| Implement | #665 | 0 BHM / lows dismissed with rationale | Pushed clean |
+
+The plan-phase blocker (regex `requires` ≠ `required`) was the highest-leverage catch — caught at plan review, not at implement review, which is exactly the panel-of-3 plan gate's design intent.
+
+### Open queue (after this pass)
+
+- Spec 710 awaits human merge (PR #665).
+- 4 specs without designs remain (630 / 640 / 650 / 660-map).
+- PRs #607 / #460 / #626 unchanged — human-gated.
+
+### Metrics
+
+- `specs_implemented=1` (PR #665)
+- `implement_panel_size=5`
+- `implement_panel_findings_blocker_high=0`
+- `implement_panel_findings_consensus_medium=0`
+- `implement_panel_findings_singleton_medium_dismissed=2` (package.json drift, mockDeps shape per plan)
+- `implement_panel_findings_minority_low_verified_false_positive=1` (process.exit(2) redundancy)
+- `phase_labels_applied_today=3` (#626 + #662 + #664)
+- `tests_full_suite_after_change=2524_pass_0_fail`
+- `tests_librc_after_change=37_pass_0_fail`
+- `plan_deviations=0`
