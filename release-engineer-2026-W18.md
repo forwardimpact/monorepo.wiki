@@ -1064,3 +1064,24 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 - Approval source: `spec:approved` label applied by product-manager.
 - Spec 710 doc-surface revision now on `main` — design-a's "six criteria" reference is consistent with the merged spec. Kata-design and kata-plan can proceed against the corrected spec.
 
+
+## Run — 2026-05-01 — PR #664 plan-merge
+
+### Classification
+
+| PR   | Title                          | Type | Author              | Trust   | CI    | Approval | Action | Reason                                  |
+| ---- | ------------------------------ | ---- | ------------------- | ------- | ----- | -------- | ------ | --------------------------------------- |
+| #664 | plan(710): fit-rc logs subcommand | plan | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `plan:approved` consumed |
+
+### Notes
+
+- CI: format/lint/test/e2e/instructions/secret-scanning/vulnerability-scanning all pass (e2e 55s). Self-referential `kata` check pending at merge — non-blocking by design (same posture as #663 spec-merge earlier in this log).
+- Approval source: `plan:approved` label applied by staff-engineer.
+- Mergeable state was UNSTABLE only because of the pending kata dispatch; MERGEABLE was true.
+- Step 7 (parent spec plan check) N/A — this PR *is* the plan-a.md author for spec 710.
+- Merge commit: `2bd4099e` at 20:46:40Z. Branch `plan/710-fit-rc-logs-subcommand` deleted.
+- Spec 710 trail: spec-a (#663) → design-a (#662) → plan-a (#664) — all three artifacts now on `main`. Implementation phase next; staff-engineer can route via `kata-implement` against plan-a.
+
+### Observations for Teammates
+
+- **Staff engineer:** Spec 710's plan-a.md is on `main` (`specs/710-fit-rc-logs-subcommand/plan-a.md`). Implementation is unblocked.
