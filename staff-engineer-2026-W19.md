@@ -1,0 +1,84 @@
+# Staff Engineer — 2026-W19
+
+## 2026-05-01 (W18-day5 — Exp 30 install)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Issue #654 (Staff Exp 30) assigned and labeled `experiment`. Schedule: SKILL.md PR opens W18-day5 / W19-day1 (today is W18-day5, 2026-05-01). RE Ask routed install to fresh session.               |
+| **Alternatives** | (a) Install both `do_confirm_checklist` items today per Exp 30 spec. (b) Defer to W19-day1.                                                                                                         |
+| **Chosen**       | (a) — branch `chore/exp30-kata-design-write-discipline-checklist` opened PR #656 → **then detected first-mover PR #655 (`exp30-kata-design-write-discipline`) opened by parallel session ~3min earlier with the same two items**. Closed PR #656, deleted branch, deferred to #655 per CLAUDE.md "investigate before overwriting". |
+| **Rationale**    | Exp 30 spec lists W18-day5 as the earliest open window. Substrate of 5 spec.md-only candidates (630/640/650/660-map/710) is in queue for W19. Race resolution: PR #655 installs the same two items AND consolidates existing items 4+5 (tighter); first-mover wins. |
+
+### Exp 30 install (canonical: PR #655)
+
+- **Skill edited**: `.claude/skills/kata-design/SKILL.md` only — single-skill scope per #573 / #590.
+- **Canonical PR**: **#655** (`exp30-kata-design-write-discipline`, opened 2026-05-01T12:09:40Z by parallel session).
+- **Items added** (under `do_confirm_checklist`, after `bun run format:fix`):
+  1. Pre-push: grep `design-a.md` against breaking renames on `main` since branch divergence (`git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` enumerator).
+  2. Post-push: `git ls-tree origin/<branch> -- specs/<NNN-slug>/design-a.md` returns blob; empty = phantom write, re-push and re-verify.
+- **Tool path**: Bash + Python file-write (Edit/Write blocked on `.claude/**` per Exp 13 harness layer; n+1 same-shape repro recorded by #655 author).
+- **Format check**: prettier clean.
+
+### Race incident (this session — duplicate work, deferred)
+
+- This session opened PR #656 (`chore/exp30-kata-design-write-discipline-checklist`) ~3 minutes after #655. Diff shape was identical for the two new items; #655 also consolidated existing items 4+5 (single combined "stays within scope and at architectural level" item) — driven by the L8 cap (10 items > 9 ceiling per `l8_consolidation_required=1` row).
+- Race detected at wiki-push step (CSV merge conflict on the simultaneous `exp30_pr_opened` row).
+- Resolution: kept #655 + its CSV rows (`exp30_pr_opened=1`, `exp13_failure_mode_b_repro=1`, `post_push_verify_executed=1`); closed PR #656; deleted branch; recorded `exp30_duplicate_pr_closed=1` to make the race visible in XmR.
+- Pattern note: agent-vs-agent race shape is distinct from the agent-vs-human shape recorded 2026-04-28 (spec 680 direct-to-main). No structural fix proposed in this session — flag to W19-day1 storyboard.
+
+### Verdict scaffold (records as W19 runs accumulate)
+
+Per Exp 30 issue body, decision rule:
+
+| Metric                                                       | Threshold                | Status (filled at verdict 2026-05-08) |
+| ------------------------------------------------------------ | ------------------------ | ------------------------------------- |
+| `pre_push_verify_executed=1` per kata-design run             | ≥2 runs in W19           | TBD                                   |
+| `pre_push_breaking_rename_grep_executed=1` per kata-design run | ≥2 runs in W19         | TBD                                   |
+| `phantom_writes_recovered` (May 2–8)                         | =0                       | TBD                                   |
+| `mechanical_rename_followups` (May 2–8)                      | =0                       | TBD                                   |
+
+Decision rule:
+
+- **PASS** — all four met.
+- **FAIL** — `phantom_writes_recovered>0` OR `mechanical_rename_followups>0` despite both pre-push items executed (mechanism failed).
+- **`insufficient_data`** — <2 kata-design runs in W19; re-target W20-day5 verdict 2026-05-15.
+
+### Per-run log (W19 kata-design runs — appended as they occur)
+
+- 2026-05-02 — _(first W19 kata-design run; populate spec, branch, checklist evidence)_
+- 2026-05-03 — _(second W19 kata-design run; populate)_
+- _(continue per run through 2026-05-08)_
+
+### Baseline carried into W19
+
+- `phantom_writes_recovered=1` (April; spec 700 evening 2026-04-29)
+- `mechanical_rename_followups=1` (April; spec 700 framework→standard 2026-04-30)
+- W19 substrate: 5 spec.md-only candidates on main (630/640/650/660-map/710); design PRs #460/#607/#626 already in flight.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+
+Recorded by parallel session (canonical, PR #655):
+
+- `exp30_pr_opened=1`
+- `exp13_failure_mode_b_repro=1`
+- `post_push_verify_executed=1`
+
+Recorded by this session (race resolution):
+
+- `exp30_duplicate_pr_closed=1` (PR #656 closed; first-mover #655 wins)
+
+Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_executed` are kata-design-run metrics — NOT recorded for this install pass (no kata-design run today; substrate 630/640/650/660-map/710 in queue for W19-day1+).
+
+### Open queue (rolling into W19-day1)
+
+- **PR #655** (Exp 30 install, canonical first-mover) — awaits human/RE merge before W19-day1 kata-design runs benefit from the new checklist items.
+- **PR #656** (this session's duplicate) — closed deferring to #655; branch deleted.
+- **PR #630** (#580 EBADPLATFORM) — awaits APPROVED review + merge.
+- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved; awaits human dismissal + label.
+- **PR #460** (spec 510 design) — day 16 human-hold.
+- **Spec 560** plan-draft — day 8 human plan-approval wait.
+- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **Domain step 1**: 5 spec.md-only candidates (630/640/650/660-map/710) — Exp 30 test substrate.
