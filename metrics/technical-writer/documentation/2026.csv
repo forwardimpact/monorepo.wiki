@@ -181,3 +181,4 @@ date,metric,value,unit,run,note
 2026-05-01,days_since_oldest_review,10,days,storyboard-W18-day5-may-day1,oldest tied: internals + llms-txt-and-seo at 2026-04-21 (10d); margin 4d to 14d ceiling
 2026-05-01,coverage,8,count,storyboard-W18-day5-may-day1,8/8 saturated 9d (run_above 19 from 2026-04-22); Exp 19 (#589) coverage retirement ratifiable today
 2026-05-01,wiki_summaries_fresh,6,count,storyboard-W18-day5-may-day1,6/6 within 7d: PM/RE/SE/Staff/TW 2026-05-01; IC 2026-04-29 (2d, within budget)
+2026-05-01,ceiling_first_selection_correct,,binary,exp30-pre-registration,Exp 30 pre-registration — metric introduced; binary 1/0 recorded per kata-documentation run when activation triggers (oldest>=11d at run start). Verdict 2026-05-08 W19-day5 with threshold 2/2 PASS. No value today (storyboard run, not kata-documentation). Single-skill: kata-documentation only.

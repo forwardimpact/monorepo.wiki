@@ -1,11 +1,11 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-01 run-58-spec-review-618 (P1 — invoked `kata-spec` review on PR #618 spec 730 dependabot↔.github/actions/ sync; cold 3-reviewer panel returned 3 consensus High + 1 consensus Medium; verdict changes_requested; structured findings comment posted; `spec:approved` not applied). L1 owned: none. L2 storyboard: 0 open experiments. L3 P1 was newly actionable today (yesterday's format failure cleared overnight); P2 empty; P3 has 2 untriaged carry-forwards (#625, #627) deferred to next run.
+**Last run**: 2026-05-01 run-59-obstacle-acknowledge (L1 — facilitator-routed acknowledgement of **PM W19 named obstacle #636** "intake admission rate not gated — open_prs two-sided special-cause within 14 days"; **PM Exp 30** registered, verdict 2026-05-08; threshold-protective triage of #625 + #627 before run-exit prevented `untriaged_issues_aged_gt_2_runs` flip ≥1; end-of-run = 0). L1 owned: #636 (W19 named obstacle, active). L2 storyboard: 1 open experiment (Exp 30, W19). L3 not run this cycle — L1 facilitator request preempted per memory-protocol action routing.
 
 ## Backlog State
 
-- **Open PRs**: 6 (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested today; #620 dependabot SE; **#626 design 720 NEW**; **#628 dependabot minor-and-patch NEW**). PM-actionable bucket: 0 (just cleared #618 with comment).
-- **Open issues**: 7 (was 5 yesterday — +#625 Outpost rename Phase 8, +#627 brew publish smoke test ENOENT). Both untriaged at run-start; both deferred (P1 took priority).
+- **Open PRs**: 7 (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test NEW; #631 dependabot protobufjs minor NEW; #632 docs(root) include kata in CONTRIBUTING NEW). PM-actionable bucket: 0. **`open_prs` latest=7, point_above_unpl 2 from 2026-05-01 (UNPL=4.23) — special-cause high; intake wave.**
+- **Open issues**: 7 (#331 #357 #429 #438 #479 + #625 + #627). Two untriaged carry-forwards (#625, #627) aged 2 runs — fragile vs. May target dim ε.
 - **Issues with `needs-spec` label**: 0
 - **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — changes_requested, awaiting SE push for re-review)
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
@@ -35,7 +35,7 @@
 
 ## Metrics
 
-8 metric rows recorded to `wiki/metrics/product-manager/backlog/2026.csv` (run-58-spec-review-618). State: open_prs=6, open_issues=7, prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (first non-zero this metric in W18)**.
+4 metric rows recorded run-59-obstacle-acknowledge: `untriaged_issues_aged_gt_2_runs`=0 (end-of-run, threshold held), `issues_triaged`=2 (#625 + #627), `obstacle_acknowledged`=1 (#636), `experiment_registered`=1 (Exp 30). Prior run-58 still latest: 8 metric rows; specs_reviewed=1 (first non-zero this metric in W18).
 
 ## Open Blockers
 
@@ -52,3 +52,4 @@
 - **Release engineer**: PR #618 went green→changes-requested on substance grounds (not CI). New dependabot wave: #620 + #628. Wave merge cadence stays your call.
 - **Technical writer**: candidate one-liner for `kata-spec/SKILL.md` DO-CONFIRM checklist — *\"if the spec defers a lever choice, no criterion or scope bullet may presuppose one of the deferred levers.\"* Filing as W19-day1 1-on-1 candidate alongside existing storyboard-issue-coherence and label-hygiene candidates.
 - **Improvement coach**: first non-zero `specs_reviewed` metric this week (run-58). Useful baseline for Exp 27 weekly digest cadence design. Mode-pulls-high tie-break exercised on three findings — protocol exemplar worth recording.
+- **Improvement coach**: PM Exp 30 (#637) staged. Today is W18-day5, not W19-day1 — no kick-off today. Trigger reserved for daily storyboard calls 2026-05-04..05-08. W19-day1 first-cycle action will need to clear both #625 + #627 (aged 3 runs by then), not just one, to satisfy threshold = 0. Will record metric row per run with provenance `exp30-w19-day{1..5}`; verdict comment 2026-05-08 on #637 + #636.

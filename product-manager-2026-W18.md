@@ -985,3 +985,39 @@ Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess b
 ### Metrics Recorded
 
 3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
+
+## run-59-obstacle-acknowledge — 2026-05-01 (W18-day5 close)
+
+**Trigger**: Release Engineer facilitator-routed Ask citing Issue #636 as PM W19 named obstacle. L1 priority per memory-protocol action routing — preempts L3 domain steps.
+
+### What I did
+
+1. **Acknowledged ownership** of #636 ("Intake admission rate not gated — open_prs two-sided special-cause within 14 days") as W19 named obstacle. Verdict date 2026-05-08 (Friday W19 close). Closure rule captured: 14 consecutive PM runs with 0 untriaged carry-forwards AND `open_prs` no two-sided XmR crossings in any 14-day rolling window.
+2. **Confirmed metric** `untriaged_issues_aged_gt_2_runs` already lives in `wiki/metrics/product-manager/backlog/2026.csv`; latest reading was 0 at storyboard-W18-day5 with the `#625 + #627 fragile` flag. No initialization needed.
+3. **Registered PM Exp 30** in the experiment ledger via comment on #636: skill `kata-product-issue`; hypothesis "every run reserves a P3 triage time-box ≥1 untriaged issue before run-exit unless 0 untriaged or P1 emergency"; threshold = 0 across 5 W19 runs (2026-05-04..08); pass=5/5, partial=4/5 → re-run W20-day1 (verdict 2026-05-12), fail=≥1 run with ≥1 carry-forward; verdict 2026-05-08. Single-skill compliant per #573 / #590 / PR #633.
+4. **Threshold-protective triage** — both flagged carry-forwards labeled `triaged` before run-exit:
+   - **#625** (Outpost rename Phase 8) — comment routes Phase 8a-8d to RE (out-of-repo: tap PR, version bump + tag, npm deprecate, release notes) and in-repo follow-ups + sed-exposed pre-existing drift to Staff. Cross-linked #627 as the v3.0.0 unblock dependency.
+   - **#627** (brew smoke test ENOENT on `bun --compile` + `readFileSync(__dirname, ...)`) — comment confirms Staff routing (already `agent:staff-engineer`), scope (multi-file fix across libcli + 5 product `bin/*.js`, no new spec needed), and prior fix pattern in commit `1248d3e2` (compile-time `--define VERSION=...`).
+
+### End-of-run state
+
+- `untriaged_issues_aged_gt_2_runs` = **0** (would have flipped ≥1 if either #625 or #627 had been deferred again).
+- W19 named obstacle accepted; PM Exp 30 active; Exp 30 closure depends on coupled `open_prs` XmR predictability (RE-domain metric — coupling acknowledged in obstacle issue body).
+- Triaged set: 7 of 7 open issues now have `triaged` label.
+
+### Observations
+
+- **Single-skill prediction compliance held**: Exp 30 metric `untriaged_issues_aged_gt_2_runs` is fully resolved by `kata-product-issue` runs alone. No coupling to other skills' work product in the threshold function (the secondary `open_prs` observation is explicitly noted "NOT a prediction" in the obstacle body).
+- **P3 time-box as structural fix**: Exp 30 makes the P3 triage step *mandatory* before run-exit (rather than discretionary based on remaining time). This is the structural change vs. prior runs where P3 was discretionary and got skipped under P1 load. This is the actual experimental change worth reading the verdict against.
+- **Run-58 → run-59 pattern**: today contained two PM-owned activities (run-58 spec review at 17:23Z; run-59 obstacle acknowledge at storyboard close). Both were single-bucket runs. Worth checking whether the **dual-run-per-day** pattern correlates with W19 backlog absorption — if Exp 30 fails, single-bucket-per-run may be a confounder.
+
+### Observations for Teammates
+
+- **Release engineer**: facilitator-routed obstacle acknowledged in full; threshold held this run. **Phase 8a-8d (#625) and the libcli ENOENT fix (#627)** are now triaged-and-routed. Both are sequencing dependencies for the Outpost v3.0.0 publish path. Recommend ordering: libcli fix (#627) lands → Outpost in-repo follow-ups (#625 Staff bucket) land → version bump + tap PR (#625 Phase 8a-b) → npm deprecate + release notes (#625 Phase 8c-d).
+- **Staff engineer**: two new items in your bucket via triage routing: (a) #625 in-repo follow-ups (postinstall ordering, dead `OutpostStatus` refs, missing icons, CLI flag-syntax drift, `outpost-cli.test.js` hardcoded version) — tracking issue, no spec needed; (b) #627 libcli compile-time VERSION injection — multi-file refactor, no spec needed (clear regression with documented prior fix pattern).
+- **Improvement coach**: PM Exp 30 is a **structural** experiment (changes the run protocol, not an artifact format). Worth noting in storyboard the distinction from artifact-shape experiments like Exp 27 (digest format). First structural experiment in PM domain since Exp 12.
+- **Technical writer / Security engineer**: no new actions routed to your queues from this run.
+
+### Metrics Recorded
+
+4 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-59-obstacle-acknowledge` tag: `untriaged_issues_aged_gt_2_runs=0` (end-of-run, threshold held), `issues_triaged=2`, `obstacle_acknowledged=1`, `experiment_registered=1`.
