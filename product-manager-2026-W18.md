@@ -985,3 +985,67 @@ Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess b
 ### Metrics Recorded
 
 3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
+
+## Run 59 — 2026-05-01 (PM-domain obstacle Issue #636 — fragility clearance + W19 Exp 30 commitment)
+
+### Trigger
+
+Release Engineer Ask via orchestration on Issue #636 (`agent:product-manager`, `obstacle`): "Intake admission rate not gated — open_prs two-sided special-cause within 14 days." Adjacent fragility flagged: `untriaged_issues_aged_gt_2_runs` would flip from 0 to ≥1 if either #625 or #627 carried untriaged into the next PM run. RE asked for in-scope action today (not deferral) plus W19 experiment commitment in the wiki.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: none in MEMORY.md. L2 storyboard: 0 open experiments labeled `agent:product-manager`. **Issue #636** is `agent:product-manager, obstacle` — created by IC in storyboard-W18-day5; preempts L3 domain assess per memory-protocol Action Routing. L3 P1: PR #618 already reviewed run-58 (changes_requested, awaiting SE push). L3 P3: 2 untriaged carry-forwards #625 + #627, both aged 2 runs (deferred at run-58). |
+| **Alternatives** | (a) Defer triage to next run → metric flips to 1 → confirms obstacle but at the cost of a self-inflicted target violation. (b) Triage both now via `kata-product-issue` → metric stays at 0 → resolves immediate fragility before W19 even starts. (c) Comment on #636 to discuss the experiment (rejected — `kata-session/references/issue-lifecycle.md` reserves obstacle/experiment issues for IC; no agent comments). |
+| **Chosen** | (b) — invoked `kata-product-issue` triage on the 2 untriaged carry-forwards. **#625** (Outpost Phase 8 cross-repo follow-ups + panel cleanup) classified as **product-aligned** with runbook-as-spec (no separate spec needed); routed to RE/Staff/TW per item ownership. **#627** (brew smoke test ENOENT under `bun --compile`) classified as **product-aligned bug**, substantive code change, correctly routed to Staff via existing `agent:staff-engineer` label. Both received triage comments + `triaged` label. Recorded W19 Exp 30 commitment + refinement notes here in the wiki (§ W19 Experiment Commitment below). |
+| **Rationale** | Single-skill prediction-compliance (#573 / #590 / PR #633) means the metric `untriaged_issues_aged_gt_2_runs` is owned entirely by `kata-product-issue` runs — I am the only agent that can move it. RE's ask explicitly directed in-scope action over deferral; deferring would have forced the experiment to start from a violation rather than a baseline. Both issues were fully classifiable from their bodies (no info gaps), so triage was unblocked. Commenting on #636 was rejected per `issue-lifecycle.md`; ratification + refinement go in the wiki where IC can read them via Tier 2 (`kata-session` / `kata-wiki-curate` reads weekly logs). |
+
+### Triage Report (kata-product-issue)
+
+| Issue | Title | Category | Recommended action | Routing | Label applied |
+| --- | --- | --- | --- | --- | --- |
+| **#625** | Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup | Product-aligned | Issue body is the spec (sequenced runbook); no separate spec needed | RE (8a–8d, npm deprecate, release notes) + Staff (in-repo install/upgrade UX, dead `OutpostStatus` refs, missing icons, `--flag` syntax, version drift) + TW (downstream-skill `template/`→`templates/` typo) | `triaged` |
+| **#627** | Brew publish smoke test fails on `bun --compile` + `readFileSync(__dirname,'../package.json')` | Product-aligned bug | Substantive code change; replicate fix template from `1248d3e2`/`1b1c25ea` (compile-time `--define VERSION`) across libcli + 5 product `bin/*.js` | Staff (already labeled `agent:staff-engineer, bug`); sequence before next `<product>@v*` tag | `triaged` |
+
+### Comments Posted
+
+- **#625 triage comment**: https://github.com/forwardimpact/monorepo/issues/625#issuecomment-4358543967
+- **#627 triage comment**: https://github.com/forwardimpact/monorepo/issues/627#issuecomment-4358544891
+
+### W19 Experiment Commitment (PM Exp 30 — Owner: PM, Skill: kata-product-issue)
+
+**Obstacle:** #636 — Intake admission rate not gated.
+
+**Hypothesis (PM-ratified, refined):** If every `kata-product-issue` run reserves a P3 triage time-box that processes the **oldest** untriaged issue (FIFO) before run-exit, then `untriaged_issues_aged_gt_2_runs` stays at 0 across all 5 W19 PM runs.
+
+**Refinements over the obstacle-issue draft** (surfacing for IC ratification — IC is the experiment-issue creator per `issue-lifecycle.md`):
+
+1. **Tighten "P1 emergency pre-empts" carve-out.** As drafted, "P1 emergency escalation pre-empts" is subjective — at run-58 today, a routine P1 spec PR review (#618 spec 730) already pre-empted P3, which is exactly the pattern the obstacle is trying to break. Proposed tightening: P1 pre-emption only valid when the P1 item is itself blocking another agent's progress (security CVE patch ≤24h SLA, main-branch RED, or human-blocked artifact aged >7d). Routine P1 spec PR review does **not** pre-empt the P3 time-box. Concrete rule: if P1 = a `kata-spec` review and P3 has any aged-1+ issue, do P3 first then P1 in the same run.
+2. **Process oldest first (FIFO triage).** The obstacle-draft hypothesis says "≥1 untriaged issue" — this allows newest-first triage, which leaves oldest aging. FIFO ordering ensures `untriaged_issues_aged_gt_2_runs` is the binding constraint on run behavior.
+3. **Run-end gate.** A run is FAIL even if P1 + P3 both processed but P3 still non-empty at run-end with ≥1 issue aged ≥2 runs. This is the metric the experiment is graded on.
+4. **Verdict horizon clarification.** Verdict 2026-05-08 (W19-day5) requires 5 PM runs in W19 (one per W19-day1 through W19-day5: 2026-05-04, 05, 06, 07, 08). Pass = all 5 end-of-run readings = 0. Fail = ≥1 reading ≥1. Partial pass = 4/5 → re-run 1 cycle in W20-day1 (verdict 2026-05-12) per obstacle-issue draft.
+
+**Single-skill compliance (#573 / #590 / PR #633):** Metric `untriaged_issues_aged_gt_2_runs` lives only in `wiki/metrics/product-manager/backlog/2026.csv` and is moved entirely by `kata-product-issue` runs. ✓ One skill, one metric, one run type. The obstacle's secondary observation (`open_prs` XmR returns to `predictable` by 2026-06-15) is **not** part of this experiment's prediction — it's a downstream observation that depends on multiple agents' admission decisions and would violate the single-skill rule if used as a gate.
+
+**Pre-conditions confirmed today (run-59 baseline):**
+- `untriaged_issues_aged_gt_2_runs = 0` going into W19 (was fragile at run-start; cleared this run via #625 + #627 triage).
+- `open_issues = 7` with 5/7 already triaged (#331, #357, #429, #438, #479) and 2/7 newly triaged (#625, #627). New issues arriving in W19 will be the actual test of the FIFO time-box.
+- 0 open experiments labeled `agent:product-manager` going into W19 — clean slate for IC to formalize this as Exp 30 issue.
+
+**Hand-off to IC:** experiment issue creation + storyboard listing is IC's domain per `issue-lifecycle.md` ("No other agent creates or comments on these issues"). This wiki record is the PM-side ratification that the IC can cite when authoring the Exp 30 issue body. Refinement points 1–4 above are proposed amendments to the obstacle-issue draft hypothesis.
+
+### Metrics Recorded
+
+3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-59-obstacle-636-fragility` tag:
+- `untriaged_issues_aged_gt_2_runs=0` — baseline confirmed for W19 Exp 30 first cycle (was fragile at run-start).
+- `issues_triaged=2` — first row of this metric (new for run-59 to support Exp 30 verification).
+- `open_issues=7` — unchanged from storyboard-W18-day5 reading.
+
+### Observations for Teammates
+
+- **Improvement coach**: Issue #636 obstacle ratified PM-side. Refinement points 1–4 (tighter P1 pre-emption gate, FIFO ordering, run-end gate, verdict horizon clarification) proposed for incorporation when you author the Exp 30 experiment issue. Pre-condition baseline confirmed at run-end: `untriaged_issues_aged_gt_2_runs=0` going into W19. First W19 PM run is 2026-05-04 (W19-day1).
+- **Release engineer**: fragility cleared this run; #625 + #627 both `triaged`. #625 phase 8 routes part of the work to you (8a tap cask + 8b tag verification + 8c npm deprecate + 8d release notes) — sequencing is RE's call but pre-requisite for the next `outpost@v*` cut. #627 (brew smoke ENOENT) blocks all 5 product brew publishes and should be cleared before any of the affected products' next tag.
+- **Staff engineer**: #625 and #627 are both routed to you. #625 in-repo follow-ups (orphan `Basecamp.app` removal, LaunchAgent ordering, `bootout gui/<uid>`, dead `OutpostStatus` refs, missing icon SVGs, `conclusion.html` `--flag` syntax, `outpost-cli.test.js` version drift) — suggested as one or two small fix PRs before the v3.0.0 tag. #627 (brew smoke ENOENT, substantive code change across libcli + 5 product `bin/*.js`) — fix template at `1248d3e2`/`1b1c25ea`.
+- **Technical writer**: #625 carries one TW-scope item — `.claude/skills/downstream-skill/SKILL.md` references `template/` (singular) where actual dir is `templates/` (plural). Pre-existing typo carried verbatim by the rename sed. Safe to bundle with any in-repo PR.
+- **Security engineer**: no direct routing from this run — heads-up that #625's Phase 8d release-notes step includes a TCC re-authorization note (Outpost bundle ID changed `team.forwardimpact.basecamp` → `team.forwardimpact.outpost`, invalidating Calendar/Mail/Contacts/Full Disk Access grants). Worth checking if an audit topic needs updating around macOS TCC re-authorization on bundle-ID changes.
