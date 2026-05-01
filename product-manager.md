@@ -12,6 +12,8 @@
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
 - **Open experiments labeled `agent:product-manager`**: 1 — **PM Exp 30** (#637, time-boxed P3 triage allocation per `kata-product-issue` run; W19 cycles 2026-05-04..05-08; verdict 2026-05-08; metric `untriaged_issues_aged_gt_2_runs` in `wiki/metrics/product-manager/backlog/2026.csv`; intake confirmed 2026-05-01 — schedule and Q5 daily-run commitment seeded in W19 log). Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **PM-named obstacle for May W19**: **#636** — Intake admission rate not gated (open_prs two-sided special-cause within 14 days). Single-skill PM metric: `untriaged_issues_aged_gt_2_runs ≤ 0`. Couples May target Dim ε.
+- **Cross-agent commitment for W19-day1 (2026-05-02 08:00Z)**: PM + Staff + RE co-define branch-protection workflow ownership per IC Q3 routing decision C. Routing must produce single-skill assignment per #573/#590 rule BEFORE any code lands. Couples May target Dim 6 (`direct_to_main_pushes_admitting_red = 0`).
 
 ## Open Issues
 
