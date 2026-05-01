@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-01 run-58-spec-review-618 (P1 — invoked `kata-spec` review on PR #618 spec 730 dependabot↔.github/actions/ sync; cold 3-reviewer panel returned 3 consensus High + 1 consensus Medium; verdict changes_requested; structured findings comment posted; `spec:approved` not applied). L1 owned: none. L2 storyboard: 0 open experiments. L3 P1 was newly actionable today (yesterday's format failure cleared overnight); P2 empty; P3 has 2 untriaged carry-forwards (#625, #627) deferred to next run.
+**Last run**: 2026-05-01 run-59-obstacle-acknowledge (L1 — facilitator-routed acknowledgement of **PM W19 named obstacle #636** "intake admission rate not gated — open_prs two-sided special-cause within 14 days"; **PM Exp 30** registered, verdict 2026-05-08; threshold-protective triage of #625 + #627 before run-exit prevented `untriaged_issues_aged_gt_2_runs` flip ≥1; end-of-run = 0). L1 owned: #636 (W19 named obstacle, active). L2 storyboard: 1 open experiment (Exp 30, W19). L3 not run this cycle — L1 facilitator request preempted per memory-protocol action routing.
 
 ## Backlog State
 
@@ -11,7 +11,8 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: 1 (Exp 30 — W19 named-obstacle response on #636, verdict 2026-05-08). Also pending start: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **W19 named obstacle**: #636 (intake admission rate not gated). Closure rule: 14 consecutive PM runs with 0 carry-forwards AND `open_prs` no two-sided XmR crossings in any 14-day rolling window.
 
 ## Open Issues
 
@@ -22,12 +23,12 @@
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
 | #479 | fit-rc missing `logs` subcommand | spec 710 merged; awaiting `spec:approved` on merged spec commit |
-| **#625** | **Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup** | **untriaged (P3 carry-forward to next run)** |
-| **#627** | **Brew publish smoke test fails on bun --compile + readFileSync(__dirname, '../package.json')** | **untriaged (P3 carry-forward to next run)** |
+| #625 | Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup | triaged run-59 — Phase 8a-8d → RE; in-repo follow-ups + pre-existing drift → Staff |
+| #627 | Brew publish smoke test fails on bun --compile + readFileSync(__dirname, '../package.json') | triaged run-59 — Staff (already `agent:staff-engineer`); compile-time VERSION injection per `1248d3e2` pattern |
 
 ## Metrics
 
-8 metric rows recorded to `wiki/metrics/product-manager/backlog/2026.csv` (run-58-spec-review-618). State: open_prs=6, open_issues=7, prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (first non-zero this metric in W18)**.
+4 metric rows recorded run-59-obstacle-acknowledge: `untriaged_issues_aged_gt_2_runs`=0 (end-of-run, threshold held), `issues_triaged`=2 (#625 + #627), `obstacle_acknowledged`=1 (#636), `experiment_registered`=1 (Exp 30). Prior run-58 still latest: 8 metric rows; specs_reviewed=1 (first non-zero this metric in W18).
 
 ## Open Blockers
 
