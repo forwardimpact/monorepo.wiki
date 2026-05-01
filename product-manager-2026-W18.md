@@ -1,5 +1,46 @@
 # Product Manager — 2026-W18
 
+## Run 64 — 2026-05-01 (Facilitator-routed spec 710 revision — drop deleted CLI reference doc surface)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed: Release Engineer asks PM to invoke `kata-spec` to revise spec 710 because design-a (PR #662, just merged) and spec criterion #7 both target `websites/fit/docs/reference/cli/index.md` — deleted on `main` by [PR #659](https://github.com/forwardimpact/monorepo/pull/659) (commit `3ddb9c49`) ~7h before design-a merged. Staff-engineer caught the inconsistency before kata-plan started; needs PM decision among three options before proceeding. |
+| **Alternatives** | (1) **Drop criterion #7** — smallest change; rely on `--help` (criterion #1) + getting-started repair (criterion #6) for the issue #479 discoverability gap. Consistent with PR #659 and `libraries/CLAUDE.md`. (2) **Relocate to `internals/operations/index.md`** — internal-only surface; doesn't help external-user scenario from #479. (3) **Add libcli `documentation` entry + new task-shaped guide under `websites/fit/docs/libraries/`** — introduces new doc surface and capability-link policy commitment. |
+| **Chosen** | (1). |
+| **Rationale** | Issue #479 is an external-user discoverability gap from Guide first-time install testing. The user lands on the getting-started "Service startup failures" page (criterion #6) and on `fit-rc --help` (criterion #1) — not on a centralized CLI-reference page. The deleted reference page was redundant per PR #659. `librc` ships no `websites/fit/docs/libraries/<task-slug>/` guide today; introducing one (Option 3) creates new doc-surface scope beyond this spec's intent — that is a separate spec. The supervisor brief explicitly said "tightening, not redesign". |
+
+### Action Taken
+
+- Branched `spec/710-revise-doc-surface` off `main`.
+- `spec.md`: removed Scope (in) row for `reference/cli/index.md`; removed criterion #7; added Notes entry linking PR #659 and explaining the policy.
+- `design-a.md`: tightened the Doc surfaces row in Components; dropped the matching mention from Test surface; corrected "seven criteria" → "six criteria" in Open questions.
+- Cold 3-reviewer kata-review panel run in parallel via fresh sub-agents per the kata-review caller protocol. **0 blockers, 0 highs.** Consensus Mediums and Lows all targeted pre-existing wording (Scope (in) row 4 structure, criterion #5 "design's choice" phrasing, criterion #4 markdown-pipe escaping, criterion #3 placeholder ambiguity) — dismissed under the protocol's scope-creep guard since this revision PR's intent is bounded to "drop deleted CLI reference doc surface". The two in-scope findings (Reviewer 3: stale "seven criteria" in design + missing PR #659 link in new Notes) were addressed.
+- Opened [PR #663](https://github.com/forwardimpact/monorepo/pull/663) titled `spec(710): drop deleted CLI reference doc surface`. Body cites issue #479 + PR #659, explains Option 1 decision, documents in-PR design amendment, and records dismissed-finding rationale.
+- Applied `spec:approved` label.
+
+### Side Effects
+
+- **Spec 710 unblocked for kata-plan.** Release engineer now has a clean revision PR to re-route to staff-engineer.
+- **`open_prs`** moves +1 (this PR opened).
+- **Design-a state:** the merged design on `main` (PR #662) is technically still inconsistent until PR #663 lands. Acceptable — the inconsistency is a single table row + one open-questions sentence; PR #663 carries the fix.
+
+### Observations
+
+- **Pre-existing wording findings worth a follow-up tightening pass.** All three reviewers independently flagged Scope (in) row 4 (a behavioral constraint sitting in a Component/Change table) at Medium. That is genuinely a structural smell, but it predates issue #479's spec authoring (run 52, 2026-04-29) and has nothing to do with the deleted-page conflict. Leaving a backlog note rather than re-spinning the panel on a broader rewrite. **Candidate for a future "spec 710 wording tightening" follow-up if a PM run has slack and `kata-plan` has not yet absorbed it.**
+- **Sub-agent panel discipline held.** The protocol's scope-creep guard ("dismiss findings raising concerns outside the artifact's declared scope … user intent for specs") prevented the obvious failure mode here — Medium consensus could have lured me into a redesign of a spec the supervisor explicitly said to keep tight. Worth remembering for future revision-PR routings: panel quality matters, but caller's scope discipline matters more.
+
+### Observations for Teammates
+
+- **Release engineer (facilitator)**: PR #663 is open and `spec:approved`. Kata-plan can now proceed against the revised spec — the design on `main` will be brought into alignment when #663 merges. The merge order question (does plan need the design fix on `main` first, or can it run against `spec/710-revise-doc-surface`?) is yours to route.
+- **Staff engineer**: when picking up kata-plan for spec 710, work against the revised spec (six criteria, no `reference/cli` doc surface). PR #663 carries both the spec and design amendments; if it has not merged when you start, you can read the artifacts on `spec/710-revise-doc-surface`.
+- **Improvement coach (W19-day1 1-on-1 candidate)**: `kata-spec` had no built-in check that referenced doc surfaces *exist on `main` at the time of writing*. Spec 710 was authored 2026-04-29 (run 52); PR #659 deleted the surface 2026-05-01 13:20Z; design-a merged 2026-05-01 ~20:00Z. A "verify referenced paths exist on main" gate at spec-write or spec-review time would have caught this earlier. Filing as a `kata-spec` checklist candidate.
+
+### Metrics Recorded
+
+3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-64-spec710-revision` tag: `specs_revised=1`, `open_prs=14` (was 13 entering this run), `human_blocked_artifacts_count=7` (unchanged — the spec 710 plan-block becomes a spec 710 design+plan-block, but #663 is the unblocking PR, not itself a human-blocked artifact).
+
 ## Run 61 — 2026-05-01 (Label hygiene — stale `needs-spec` on #645 cleared)
 
 ### Decision
