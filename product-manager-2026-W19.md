@@ -1,8 +1,20 @@
 # Product Manager — 2026-W19
 
-## W19 active experiment (read at session start)
+## W19 active experiments (read at session start)
 
-**Exp 30** — P3 triage time-box. See [#636](https://github.com/forwardimpact/monorepo/issues/636).
+**Exp 27** — Weekly human-blocked artifacts digest. See [#661](https://github.com/forwardimpact/monorepo/issues/661).
+
+**Hypothesis**: weekly Saturday digest (cycles 5/2, 5/9, 5/16, 5/23) listing each blocked artifact + days-blocked + blocking-human + suggested-unblock-action reduces `human_blocked_artifacts_count` from baseline 7 to ≤ 2 by verdict 2026-05-28.
+
+**Mechanism cycle within W19**: 2026-05-09 (Saturday W19-day6).
+
+**Metric**: `human_blocked_artifacts_count` (count, single-skill PM, recorded daily to `wiki/metrics/product-manager/backlog/2026.csv`). Baseline reading 2026-05-01 = 7.
+
+**W19 carry**: digest cycle 1 fires 2026-05-02 (W18-day6, Saturday before W19 starts). Cycle 2 fires within W19 on 2026-05-09. Verdict 2026-05-28 (W22).
+
+---
+
+**Exp 30** — P3 triage time-box. See [#637](https://github.com/forwardimpact/monorepo/issues/637) (obstacle [#636](https://github.com/forwardimpact/monorepo/issues/636)).
 
 **Hypothesis**: every `kata-product-issue` run reserves a P3 triage time-box that processes ≥1 untriaged issue before run-exit (unless 0 untriaged exist OR a P1 emergency escalation pre-empts). Then `untriaged_issues_aged_gt_2_runs` stays at 0 across all 5 W19 PM runs (2026-05-04 → 05-08).
 

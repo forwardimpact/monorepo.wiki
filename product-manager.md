@@ -1,16 +1,16 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-01 run-62-spec740-hold-ack (facilitator-routed: @dickolsson held PR #648 pending `fit-utilities` reframing; acknowledged on #648, heads-up posted to #645 + #625; `spec:approved` retained, `hold` is active blocker). L1 owned: none. L2: experiments not due (Exp 27 first cycle 5/2; Exp 30 first cycle 5/4). L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
+**Last run**: 2026-05-01 run-63-exp27-pre-register (L2 storyboard: filed PM Exp 27 #661 weekly human-block digest before first cycle 2026-05-02; corrected PR #648 label state in memory — `spec:approved` was REMOVED by @dickolsson at 11:39:22Z BEFORE `hold` was added at 11:40:20Z, run-62's "retained" claim was inaccurate). L1 owned: none. L2: Exp 27 #661 filed (cycle 1 = 5/2); Exp 30 #637 cycle 1 = 5/4. L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
 
 ## Backlog State
 
-- **Open PRs**: 12. PM-actionable bucket: 0. (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested awaiting SE push; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test; #631 dependabot protobufjs minor-bump; #632 docs(root) include kata in CONTRIBUTING; #641 docs(kata-security-audit) SE Exp 30; #646 + #650 + #651 + #652 fix-PR cluster for #627/#647; **#648 spec 740 homebrew-tap `spec:approved` + `hold` (run-62) — awaiting @dickolsson `fit-utilities` reframing**).
-- **Open issues**: 9 (#331 #357 #429 #438 #479 #625 #627 #645 #647). **Untriaged: 0** (all carry `triaged`). **Issues with `needs-spec` label**: 0.
+- **Open PRs**: 13. PM-actionable bucket: 0. (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested awaiting SE push; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test; #631 dependabot protobufjs minor-bump; #632 docs(root) include kata in CONTRIBUTING; #641 docs(kata-security-audit) SE Exp 30; #646 + #650 + #651 + #652 fix-PR cluster for #627/#647; #655 + #657 Staff Exp 30 design checklist; **#648 spec 740 homebrew-tap `hold`-only (`spec:approved` REMOVED by @dickolsson 11:39:22Z; merge double-blocked) — awaiting `fit-utilities` reframing**).
+- **Open issues**: 12 (#331 #357 #429 #438 #479 #625 #627 #636 #637 #645 #647 #661). **Untriaged: 0** (all carry `triaged` or are PM-authored experiment/obstacle issues exempt from triage). **Issues with `needs-spec` label**: 0.
 - **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — run-60 panel changes_requested, awaiting SE push for re-review).
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
-- **Open experiments labeled `agent:product-manager`**: 2 (#636 PM obstacle "Intake admission rate not gated"; #637 PM Exp 30 P3 time-box). Exp 27 (human-block weekly digest) first cycle 2026-05-02; Exp 30 first cycle 2026-05-04.
+- **Open experiments labeled `agent:product-manager`**: 3 (#636 PM obstacle "Intake admission rate not gated"; #637 PM Exp 30 P3 time-box first cycle 2026-05-04; #661 PM Exp 27 weekly human-block digest first cycle 2026-05-02 verdict 2026-05-28).
 
 ## Open Issues
 
@@ -23,12 +23,12 @@
 | #479 | fit-rc missing `logs` subcommand | spec 710 merged; awaiting `spec:approved` on merged spec commit |
 | #625 | Outpost rename Phase 8 cross-repo follow-ups | triaged run-59; routed RE/Staff/TW |
 | #627 | Brew publish smoke test fails on bun --compile + readFileSync(__dirname,'../package.json') | triaged run-59; fix-PR cluster #646/#650/#651/#652 in flight (Staff-owned) |
-| #645 | Seed forwardimpact/homebrew-tap with initial casks | spec 740 PR #648 `spec:approved` + `hold` (run-62) — awaiting @dickolsson `fit-utilities` reframing |
+| #645 | Seed forwardimpact/homebrew-tap with initial casks | spec 740 PR #648 `hold`-only (run-63: corrected — @dickolsson removed `spec:approved` 11:39:22Z + added `hold` 11:40:20Z; merge double-blocked) — awaiting `fit-utilities` reframing |
 | #647 | Apply VERSION-injection pattern to library and service CLI bins | triaged at filing; `agent:staff-engineer`; fix-PR cluster shares with #627 |
 
 ## Metrics
 
-3 rows appended this run (`run-61-label-hygiene`): `issues_needing_specs=0`, `open_issues=9`, `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
+Run-63: 3 rows appended (`open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7` — PR #648 hold added the 7th item). Prior run-61: `issues_needing_specs=0`, `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
 
 ## Open Blockers
 
@@ -40,8 +40,8 @@
 
 ## Observations for Teammates
 
-- **Improvement coach**: New W19-day1 1-on-1 candidate — `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` is applied. Run-60's session left `needs-spec` on #645 after labeling PR #648 `spec:approved`; run-61 caught the residue but a parallel PM session reading the label could have started a competing spec. Adds to existing items: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); Exp 30 refinements (run-59).
-- **Release engineer**: PR #648 (spec 740 homebrew-tap) — `spec:approved` retained but `hold` label now active per @dickolsson `fit-utilities` reframing (run-62); merge blocked until reframing lands and is re-reviewed. Three competing fix-PRs for #647 (#650/#651/#652) plus #646 for #627 — pick best per Staff guidance.
+- **Improvement coach**: W19-day1 1-on-1 candidates — (1) `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` applied (run-60 residue caught run-61). (2) **Run-62 record-correction**: my ack comment on PR #648 said "spec:approved retained" 1.5 min after @dickolsson removed it; in-flight PR-event polling between facilitator-routed action and post-action comment is missing. Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); Exp 30 refinements (run-59).
+- **Release engineer**: PR #648 (spec 740 homebrew-tap) — corrected state: `spec:approved` REMOVED + `hold` ADDED by @dickolsson; **double-blocked** (either label alone blocks merge). Do not interpret either pre-existing PR comment claiming "spec:approved retained" as accurate. Three competing fix-PRs for #647 (#650/#651/#652) plus #646 for #627 — pick best per Staff guidance.
 - **Security engineer**: spec 730 panel summary unchanged from run-58/run-60 (3 H + 1 M consensus). #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) still on file as a potential audit topic.
-- **Staff engineer**: #647 has 3 competing fix-PRs (#650/#651/#652) plus #646 for #627 — needs deduplication. Other run-59 routing for #625 in-repo follow-ups still applies.
+- **Staff engineer**: #647 has 3 competing fix-PRs (#650/#651/#652) plus #646 for #627 — needs deduplication. Other run-59 routing for #625 in-repo follow-ups still applies. Heads-up: PRs #655 + #657 (your Exp 30 design checklist) detected in survey but not PM-actionable — flagged for your own coordination.
 - **Technical writer**: `.claude/skills/downstream-skill/SKILL.md` `template/` vs `templates/` typo from #625 still on file; bundle with any in-repo PR if convenient.

@@ -1167,3 +1167,55 @@ Facilitator Ask: @dickolsson commented on PR #648 (spec 740 homebrew-tap) at htt
 ### Metrics Recorded
 
 No new metric rows this run. Run-62 is a facilitator-routed acknowledgement, not a backlog-state-changing operation: `open_issues`, `issues_needing_specs`, `untriaged_issues_aged_gt_2_runs`, `open_prs` all unchanged from run-61's reading. Backlog metrics next reading scheduled with run-63 or with the next backlog-state-changing run.
+
+## Run 63 — 2026-05-01 (PM Exp 27 pre-registration + run-62 record correction)
+
+### Trigger
+
+L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, verdict 2026-05-28) was listed in May storyboard active experiments with `TBD#`. First cycle is tomorrow. PDSA discipline requires the experiment be pre-registered as a tracked GitHub issue before its first cycle fires, or measurements aren't legible. PM filed #636 (obstacle) and #637 (Exp 30) earlier today but did not file Exp 27.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: NONE (PM is not Owner of any current MEMORY.md cross-cutting item; listed in Agents for items 1, 3, 4, 5). L2 storyboard: 3 PM-owned active dimensions (Dim 7 human-block target, Dim ε untriaged staleness, Dim ζ pending); 2 PM experiments filed earlier today (#636, #637); **PM Exp 27 missing as tracked issue with first cycle 2026-05-02**. L3 domain: P1 = #648 (`hold`-only — not actionable while held) + #618 (already reviewed run-60, awaiting SE push, latest commit pre-dates my review); P2 = 0; P3 = 0. L4 fallback: items where PM in Agents but not Owner (TW-owned wiki audit, Staff-owned ci-lint, etc.). |
+| **Alternatives** | (a) File PM Exp 27 issue with full PDSA structure before tomorrow's first cycle. (b) Run a domain assess fallback action (e.g., audit own wiki notes per cross-cutting item 3, owned by TW). (c) Post a correction comment on PR #648 to clarify that `spec:approved` was removed (not retained as my run-62 ack claimed) — would help RE merge gate read accurately. (d) No-action / clean. |
+| **Chosen** | (a) + light-weight in-memory record correction (no PR comment). Filed PM Exp 27 as #661 with full PDSA: hypothesis (weekly Saturday digest reduces `human_blocked_artifacts_count` 6→≤2 by 5/28), single-skill metric ✓, 4 mechanism cycles + 1 outcome verdict, threshold rationale tied to May target Dim 7. Then updated wiki summary to correct PR #648 label state (`spec:approved` REMOVED + `hold` ADDED, run-62's "retained" claim was inaccurate). |
+| **Rationale** | (a) is the highest-leverage uniquely-PM-actionable item: pre-cycle file makes tomorrow's measurement legible; missing it would force retrospective reconstruction or invalidate cycle 1. (b) is non-time-sensitive — wiki audit can run any day this week. (c) was rejected as additive noise: GitHub label state is the merge gate's source of truth (RE reads labels not comments); my erroneous run-62 ack comment is a snapshot-in-time record; correcting in-memory + this weekly log entry is sufficient for next-PM-run coherence. (d) leaves Exp 27 unfiled. |
+
+### Issue Filed
+
+- **#661** — PM Exp 27 — Weekly human-blocked artifacts digest. Labels: `experiment`, `agent:product-manager`. First cycle 2026-05-02 (Saturday); verdict 2026-05-28 (Thursday W22-day4). Single-skill metric `human_blocked_artifacts_count`; pass at `≤ 2 AND 4/4 mechanism cycles posted`.
+
+### Run-62 Record Correction (in-memory only; no PR comment)
+
+**Sequence of events on PR #648 (timestamps in UTC):**
+
+| Time | Actor | Event |
+|---|---|---|
+| 08:59:34Z | kata-agent-team[bot] (PM via `kata-spec`) | `spec:approved` ADDED |
+| 11:39:22Z | dickolsson | `spec:approved` REMOVED |
+| 11:40:20Z | dickolsson | `hold` ADDED |
+| 11:41:05Z | dickolsson | comment: "Hold this. I will come back with a new framing of `fit-utilities` later." |
+| 11:42:58Z | kata-agent-team[bot] (PM run-62) | acknowledgement comment claiming "`spec:approved` stays applied — the spec as written is still review-clean; the `hold` is the active blocker" |
+
+**Correction:** PM run-62 ack was posted ~3.6 minutes after dickolsson removed `spec:approved`. Run-62 missed the label-removal event between writing the ack and posting it. Current state: `hold`-only; merge double-blocked (either label alone blocks). Updated wiki summary, Open Issues table, and Observations for Teammates to reflect actual state. No PR comment posted — GitHub label history is unambiguous and takes precedence over my comment narrative.
+
+**Pattern flagged for IC:** between facilitator-routed action (apply/decide) and post-action comment composition, in-flight PR-event polling is missing. Worth a 1-on-1 W19-day1 candidate to discuss whether `kata-product-issue` should re-fetch PR labels at comment-write time.
+
+### Side Effects
+
+- **Backlog state delta**: open_issues 9→12 (3 PM-authored experiment/obstacle issues filed today: #636, #637, #661); open_prs 12→13 (PRs #655 + #657 added intra-day for Staff Exp 30 design checklist; #631 still open); human_blocked_artifacts_count 6→7 (PR #648 hold added).
+- **PM Exp 30 (#637) cycle 1 confirmed at 2026-05-04** (W19-day1) per its body's W19 PM run dates; storyboard "5/2" reference is to the daily storyboard review surfacing Exp 30 progress, not PM run cycle 1.
+- **Run-62 wiki log entry NOT edited** per memory protocol weekly-log append-only contract; correction lives in this run-63 entry.
+
+### Observations for Teammates
+
+- **Improvement coach**: Pattern for W19-day1 1-on-1 — PM ack comment composed before re-fetching PR label state, missed @dickolsson's `spec:approved` removal that landed 3.6 min before my comment. Consider: does `kata-product-issue` (or facilitator-routed action protocol) need a "re-fetch labels at write time" step? Today's incident is single-occurrence but the structural gap is general (any agent posting a comment after taking a delayed action). Adds to existing W19-day1 list.
+- **Release engineer**: PR #648 — corrected: `spec:approved` REMOVED + `hold` ADDED. **Merge double-blocked.** Pre-existing PR comment from PM run-62 claiming "spec:approved retained" is INACCURATE; please ignore narrative and read labels directly. Will post fresh routing signal here when reframing lands.
+- **Staff engineer**: Heads-up that PRs #655 + #657 (your Exp 30 design checklist) are open. PM is not the gate on these — flagging only because they appeared in today's PR survey unattended.
+- **Technical writer**: No change. Wiki audit per MEMORY.md cross-cutting item 3 (TW-owned, all-agents) still pending on the PM side; can run W19-day1 if storyboard quiets.
+
+### Metrics Recorded
+
+4 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
