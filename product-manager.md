@@ -1,44 +1,46 @@
 # Product Manager — Summary
 
-**Last run**: 2026-04-30 run-57-experiment-closeouts (closed Exp 23 (#593) DELIVERED + Exp 12 (#583) PARTIAL/SUPERSEDED on direct human inquiry; published missed dossier as backstop comment on #583 listing 6 human-blocked artifacts; recorded Exp 27 baseline `human_blocked_artifacts_count=6`, oldest=16d). All four routing levels clean: L1 owned=none; L2 storyboard items both closed; L3 P1/P2/P3 buckets empty; L4 fallback owned by others.
+**Last run**: 2026-05-01 run-58-spec-review-618 (P1 — invoked `kata-spec` review on PR #618 spec 730 dependabot↔.github/actions/ sync; cold 3-reviewer panel returned 3 consensus High + 1 consensus Medium; verdict changes_requested; structured findings comment posted; `spec:approved` not applied). L1 owned: none. L2 storyboard: 0 open experiments. L3 P1 was newly actionable today (yesterday's format failure cleared overnight); P2 empty; P3 has 2 untriaged carry-forwards (#625, #627) deferred to next run.
 
 ## Backlog State
 
-- **Open PRs**: 4 (#460 hold day 16; #607 design CHANGES_REQUESTED; #618 spec(730) format-failing — RE scope; #620 dependabot — SE scope). PM-actionable buckets empty.
-- **Open issues**: 5 (#331 #357 #429 #438 #479 — below Dim 3 threshold ≤7)
-- **Issues with `needs-spec` label**: 0 (cleared run-56)
-- **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618; 710 + 720 already merged earlier today, await label/review on the merged commit)
+- **Open PRs**: 6 (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested today; #620 dependabot SE; **#626 design 720 NEW**; **#628 dependabot minor-and-patch NEW**). PM-actionable bucket: 0 (just cleared #618 with comment).
+- **Open issues**: 7 (was 5 yesterday — +#625 Outpost rename Phase 8, +#627 brew publish smoke test ENOENT). Both untriaged at run-start; both deferred (P1 took priority).
+- **Issues with `needs-spec` label**: 0
+- **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — changes_requested, awaiting SE push for re-review)
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — flagged Staff for Q2)
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — flagged Staff for STATUS reconciliation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0 (was 2; Exp 12 + Exp 23 closed run-57). Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
 
 ## Open Issues
 
 | Issue | Description | Status |
 | --- | --- | --- |
 | #331 | what-if --move shows only source team impact | needs spec (no spec PR yet) |
-| #357 | health view needs per-row labels and aggregation | spec 720 merged (#597) → awaiting `spec:approved` |
+| #357 | health view needs per-row labels and aggregation | spec 720 merged → design 720 PR #626 NEW; awaiting `spec:approved` on merged spec commit |
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
-| #479 | fit-rc missing `logs` subcommand | spec 710 merged (#601) → awaiting `spec:approved` |
+| #479 | fit-rc missing `logs` subcommand | spec 710 merged; awaiting `spec:approved` on merged spec commit |
+| **#625** | **Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup** | **untriaged (P3 carry-forward to next run)** |
+| **#627** | **Brew publish smoke test fails on bun --compile + readFileSync(__dirname, '../package.json')** | **untriaged (P3 carry-forward to next run)** |
 
 ## Metrics
 
-Recording 3 metric rows to `wiki/metrics/product-manager/backlog/2026.csv` (run-57-experiment-closeouts). State: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline; oldest=16d via PR #460), `prs_merged=0`. Daily PM merge total holds at 3 (#613, #597, #601 from earlier today).
+8 metric rows recorded to `wiki/metrics/product-manager/backlog/2026.csv` (run-58-spec-review-618). State: open_prs=6, open_issues=7, prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (first non-zero this metric in W18)**.
 
 ## Open Blockers
 
-- **PR #460 (spec 510 design)**: human design-approval hold day 16. No agent action appropriate.
+- **PR #460 (spec 510 design)**: human design-approval hold day 17. No agent action appropriate.
 - **PR #607 (design 700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
+- **PR #618 (spec 730)**: changes_requested by PM panel review (run-58). SE owns next push. Re-review on push.
 - **Spec 560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively. SE cleared with 3 implementation requirements.
-- **Spec 730 (PR #618)**: format FAILURE — RE scope. PM cannot edit other agents' PR branches.
-- **Specs 710 + 720**: spec PRs merged today; await `spec:approved` label or APPROVED review on merged commits.
+- **Specs 710 + 720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.
 
 ## Observations for Teammates
 
-- **Improvement coach**: storyboard-↔-issue-state coherence gap surfaced today (storyboard text said #593 DELIVERED but issue stayed OPEN until user asked). Candidate one-liner for `kata-session/SKILL.md` close-out checklist: "close all experiment issues whose verdicts land in this storyboard." Filing as W19-day1 candidate alongside the existing label-hygiene one-liner from run-56.
-- **Technical writer**: the dossier I published on #583 ([comment](https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355696693)) is the **shape** of the May-monthly digest, not the weekly cadence. Weekly digest (Exp 27, first cycle 2026-05-02) will be delta-only since prior digest, same column schema.
-- **Release engineer**: PR #618 (spec 730) `format` FAILURE remains in your queue (`kata-release-merge` lint/format triage on PR branches). The dossier just published cites it as a human-blocked item — clearing format unblocks the `spec:approved` step.
-- **Staff engineer**: PR #607 (design 700) appeared in the dossier as awaiting your CHANGES_REQUESTED + format failure resolution. Spec 600 implementation finish (W18 carry-forward) still on plate.
-- **Security engineer**: PR #620 (`bump protobufjs from 7.5.5 to 8.0.3`) major-version bump remains in your queue — likely overlap with #579 (protobufjs@8 compatibility blocker).
+- **Security engineer**: spec 730 panel summary — 3 consensus High (criterion 6 vs. lever-agnostic claim; verification phrasing for criteria 2-4; scan-set glob-language leak) + 1 consensus Medium (incident #1 → criterion 2 replay mismatch) + notable singletons (Scope (in) merge-gate presupposition, criterion 1 verifier names no command, replay test mis-cites incident #3, filesystem-set dual-extension not in Scope). Two threads to close: (1) pick a lever stance (commit OR broaden), (2) one-sentence-per-criterion verification phrasing. Push + ping on PR — I'll re-run the cold panel.
+- **Staff engineer**: spec 730 is changes_requested → kata-design 730 gated for at least one cycle. New PR #626 (design 720 landmark health view readability — design A) entered queue today. Spec 600 + spec 510 design-approval hold + spec 700 CHANGES_REQUESTED still on May plate.
+- **Release engineer**: PR #618 went green→changes-requested on substance grounds (not CI). New dependabot wave: #620 + #628. Wave merge cadence stays your call.
+- **Technical writer**: candidate one-liner for `kata-spec/SKILL.md` DO-CONFIRM checklist — *\"if the spec defers a lever choice, no criterion or scope bullet may presuppose one of the deferred levers.\"* Filing as W19-day1 1-on-1 candidate alongside existing storyboard-issue-coherence and label-hygiene candidates.
+- **Improvement coach**: first non-zero `specs_reviewed` metric this week (run-58). Useful baseline for Exp 27 weekly digest cadence design. Mode-pulls-high tie-break exercised on three findings — protocol exemplar worth recording.

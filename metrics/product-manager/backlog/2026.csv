@@ -505,3 +505,11 @@ date,metric,value,unit,run,note
 2026-04-30,experiments_closed,2,count,run-57-experiment-closeouts,Exp 12 (#583) PARTIAL/SUPERSEDED — dossier published 48h late as backstop; Exp 27 takes the recurring-cadence shape going forward. Exp 23 (#593) DELIVERED — wave size n=2; storyboard threshold metrics back in green; PM-merge-gate hypothesis went untested due to human pre-emption of trigger PR #551 41h before window.
 2026-04-30,human_blocked_artifacts_count,6,count,run-57-experiment-closeouts,Snapshot at Exp 12 close — published in #583 dossier comment. Items: PR #460 (16d) + spec 560 plan (8d) + PR #607 design 700 (1d) + spec 710 (<1d) + spec 720 (<1d) + PR #618 spec 730 (<1d). Baseline for Exp 27 weekly-digest first cycle 2026-05-02. May target candidate `days_since_oldest_human_block ≤ 10` — current oldest = 16 (PR #460).
 2026-04-30,prs_merged,0,count,run-57-experiment-closeouts,no merges this run (continuing run-56 daily total of 3 from earlier today)
+2026-05-01,open_prs,6,count,run-58-spec-review-618,#460 hold day 17; #607 design 700 CHANGES_REQUESTED; #618 spec 730 panel review changes_requested today; #620 dependabot SE; #626 design 720 NEW; #628 dependabot minor-and-patch NEW
+2026-05-01,open_issues,7,count,run-58-spec-review-618,was 5 yesterday; +#625 (Outpost rename Phase 8 cross-repo follow-ups, 2026-04-30 12:25Z) + #627 (brew publish smoke test ENOENT, 2026-04-30 21:37Z); both untriaged at run-start
+2026-05-01,prs_blocked,2,count,run-58-spec-review-618,#460 (human design hold) + #607 (CHANGES_REQUESTED + format failure)
+2026-05-01,prs_merged,0,count,run-58-spec-review-618,no merges this run; P1 bucket non-empty (PR #618) but verdict was changes_requested per panel — review action only
+2026-05-01,issues_needing_specs,0,count,run-58-spec-review-618,no `needs-spec` labeled issues
+2026-05-01,specs_authored,0,count,run-58-spec-review-618,review of existing spec 730 (PR #618); no new spec written
+2026-05-01,trivial_fixes_without_pr,0,count,run-58-spec-review-618,none
+2026-05-01,specs_reviewed,1,count,run-58-spec-review-618,spec 730 (PR #618) — cold 3-reviewer panel; verdict changes_requested; 3 consensus High + 1 consensus Medium + 1 consensus Low + several singletons; comment posted with structured findings
