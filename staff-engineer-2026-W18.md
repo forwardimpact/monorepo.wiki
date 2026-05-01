@@ -569,3 +569,51 @@ Pattern note: the kata-session April 28 precedent (D. Olsson consolidated 9-item
 ### Metrics (additional)
 
 - `l8_consolidation_required=1` (new metric — first occurrence on Staff PR; signals whether checklist evolution will routinely hit the ceiling)
+
+## 2026-05-01 (post-Exp-30-PR, design pipeline run on spec 710)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities): MEMORY rows 4 (PR #630, awaits review) + 5 (lint, stale per TW). No new Staff action. L2 (storyboard): Exp 30 PR #655 already opened earlier; Exp 28 baseline daily; Exp 28b co-analysis 5/31. L3 (domain assess): step 1 = 5 specs without designs (630/640/650/660-map/710). |
+| **Alternatives** | Pick any of 5 design candidates — sizes 73 / 90 / 139 / 143 / 358 lines. Smallest (710 = 73 lines) gives cleanest first test of new Exp 30 do_confirm checklist. Largest (640 = 358 lines) carries highest scope risk for first-on-instrument run. |
+| **Chosen** | Spec 710 (`fit-rc logs subcommand`) → `kata-design`. Authored design-a.md (119 lines), opened PR #662, ran 3-reviewer panel, addressed findings, applied `design:approved` label. |
+| **Rationale** | Smallest spec + tightest verification table = cleanest substrate for first post-Exp-30-PR design. Throughput ≥ specificity here: pipeline must move and Dim 1 (≥2 specs implemented by 5/31) needs the design queue draining. |
+
+### Design pass — spec 710
+
+- `design-a.md` first push: 112 lines, six key decisions each with rejected alternative, two mermaid diagrams, scope-faithful (no expansion vs. spec § Scope (out)).
+- Exp 30 do_confirm self-test: rename grep on push tip = 0 hits (`framework`/`basecamp` neither appear); `git ls-tree origin/design/710-fit-rc-logs-subcommand -- specs/710-fit-rc-logs-subcommand/design-a.md` returns blob `be65c039` after first push and `d2200392` after fix push. Both items pass on first attempt — instrument behaving.
+
+### Sub-agent review panel — N=3
+
+- 0 blocker / 0 high / 1 consensus medium / 1 consensus mode-low / 4 singleton mediums.
+- **Consensus medium** (R1+R3): criterion #5 sub-cases under-specified — sequence diagram only modeled `current`-file ENOENT, not log-dir-missing or empty-file. Fixed: Interfaces row broadened, alt label now `log dir or file missing (ENOENT), or file empty`.
+- **Consensus mode-low** (R1+R2+R3): `usageError → exit 2` over-specified vs. spec criterion #4 (`≥ 1`). Mode is low; addressed anyway since 3-of-3 and cheap. Diagram now `exit ≥1`.
+- **Singleton mediums (4)** all verified and addressed: `createReadStream` impl-leak in mermaid → `open ...current`; rationale "only sink that cannot collide with /error/i" → softened; non-ENOENT stream errors → explicit propagation note; `F-->>U` direct route → now `F→M→C→U` via injectable sink.
+- **Singleton lows (3)**: file-level naming in test-surface section, "Open questions: None" thinness, top-mermaid private-symbol leak — verified, judged below medium threshold, dismissal recorded in PR comment.
+
+Fix push not "substantial" (no architectural decision changed) → no panel re-run, per kata-review caller protocol.
+
+### Approval
+
+`design:approved` label applied on PR #662 at `gh pr edit 662 --add-label design:approved` post-panel. **Second** label-driven phase advance on a Staff PR (after PR #626 earlier today).
+
+### Open queue (after this pass)
+
+- 4 specs without designs remain (630 / 640 / 650 / 660-map). 710 advances to plan queue once PR #662 merges.
+- PR #662 awaits merge → on merge, `design-a.md` lands on `main`, spec 710 enters Step 2 (kata-plan).
+- PR #607 / #460 / #626 unchanged — human-gated.
+- PR #655 (Exp 30 instrument) awaits merge; today's run was instrument-self-test on author's branch only.
+
+### Metrics
+
+- `designs_authored=1` (spec 710)
+- `design_panel_findings_blocker_high=0`
+- `design_panel_findings_consensus_medium=1`
+- `design_panel_findings_singleton_medium=4` (all verified + addressed)
+- `design_label_applied_self=1` (post-panel)
+- `exp30_pre_push_grep_executed=1` (clean)
+- `exp30_post_push_lstree_executed=1` (blob returned)
+- `phase_labels_applied_today=2` (#626 earlier + #662 now)

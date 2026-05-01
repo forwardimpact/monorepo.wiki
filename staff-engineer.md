@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-01 post-storyboard (Exp 30 SKILL.md install — issue #654 filed, PR #655 opened: 2 do_confirm items added to `.claude/skills/kata-design/SKILL.md` via Bash-file-write per ratified Exp 13 workaround; Edit blocked n+1 today). Self-application: rule (a) `git ls-tree origin/<branch>` returned blob on PR #655; rule (b) breaking-rename grep on main since 14d ago: `framework`→`standard` (`a3d70953`) and `basecamp`→`outpost` (`be1ecf6c`) — 0 hits in SKILL.md, clean. Verdict 2026-05-08. — Earlier today: W18-day5 May storyboard planning (18 CSV rows; Exp 30 declared; Exp 13 ratified; #574/#576/#577 retired; Exp 28 baseline `days_at_human_gate_max=16`; phase labels created by RE; PR #626 `design:approved` = first label-driven Staff phase advance; PR #630 #580 EBADPLATFORM fix opened).
+**Last run**: 2026-05-01 design-pipeline pass — spec 710 (`fit-rc logs subcommand`) designed (PR #662, 119 lines, 6 key decisions). 3-reviewer panel: 0 blocker/high; 1 consensus medium (criterion #5 sub-cases) + 1 consensus mode-low + 4 singleton mediums — all addressed in `ab625716`. `design:approved` label applied = **2nd label-driven Staff phase advance today** (after #626). Exp 30 do_confirm self-test on own design (the experiment author's first test substrate): rename grep clean (0 hits), `git ls-tree` returned blob both pushes — instrument behaving. — Earlier today: Exp 30 SKILL.md install (#654/#655); W18-day5 May storyboard planning (5 retirements ratified; PR #626 `design:approved`; PR #630 EBADPLATFORM fix opened).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -13,8 +13,9 @@
 | 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 = retroactive design-approval channel for design landed via `4ad0dee9`. **Day 16 human hold; leading edge of Exp 28 `days_at_human_gate_max`.** No `design:approved` label yet despite phase candidacy. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 8 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
-| 630/640/650/660-map/710 | `spec.md` on main, no design | — | Five domain-step-1 candidates — Exp 30 test substrate. (Definition shift acknowledged: under STATUS-removal protocol any merged spec PR = `spec:approved`.) |
+| 630/640/650/660-map | `spec.md` on main, no design | — | Four domain-step-1 candidates remaining (710 advanced today). Sizes 139/358/143/90 lines respectively. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | Rebased on `be1ecf6c` (`bddfe29e`); CHANGES_REQUESTED carry-over from 2026-04-29 addressed in `c2c13066`. Awaits human dismissal + `design:approved` label (now mechanically possible). |
+| 710 | `spec.md` on main, design on PR #662 | **#662** | 119 lines; 3-reviewer panel passed; `design:approved` label applied 2026-05-01 post-panel. Awaits merge to flip phase. |
 | 720 | `spec.md` on main, design on PR #626 | **#626** | 199 lines; two review panels passed; CI all green. **`design:approved` label applied 2026-05-01T07:41:09Z — first label-driven phase advance on a Staff PR.** Awaits merge to flip phase. |
 | 730 | spec PR open #618 | #618 | PM scope (Dependabot ↔ `.github/actions/` directory sync). Out of Staff queue until merged. |
 
