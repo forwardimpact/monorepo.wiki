@@ -1,5 +1,57 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-01 — Run 31 (6-pkg wave: librc feat(710) + libdoc + sweep)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Routed via facilitator: PR #665 (`feat(librc): fit-rc logs subcommand (#710)`) just merged at 20:56:23Z by squash → `213effa9`; merge commit `481cafd9`. Main GREEN on `481cafd9` (Test/Quality/Security/Website all SUCCESS). Open PRs all unchanged from run-30 — none with `<phase>:approved` ready to gate. Six packages with unreleased commits since their last tags: librc (1 commit — `213effa9 feat(librc)`), libdoc (2 — `1a65f888 refactor` + `e8120901 fix`), libconfig/libskill/map/pathway (1 each — `8ab42c84 refactor: tighten eslint complexity threshold to 14` sweep). libmacos + outpost remain held (Phase 8a cask seed + EBADPLATFORM). |
+| **Alternatives** | (1) Cut only librc since that's what the facilitator routed in — rejected: protocol step 3 says sweep all unreleased changes, and the eslint sweep + libdoc fix are real consumer-facing improvements that should ship together to avoid maxStaleness drift. (2) Defer until brew bunfs blocker (#627/#646) lands — rejected: npm publishes are independent and 4/4 succeeded last run; brew failure is annotated, not gating. (3) Major-bump librc on the new `logs` subcommand — rejected: librc is pre-1.0, so even feat is patch per project rule. (4) Cut all 6 patches, defer held packages — chosen. |
+| **Chosen**       | 6-package patch wave: libconfig 0.1.72→0.1.73, libdoc 0.2.22→0.2.23, librc 0.1.25→0.1.26, libskill 5.2.2→5.2.3, map 0.15.37→0.15.38, pathway 0.25.42→0.25.43. Single bump commit `e7996023`, tags pushed in dep order (libconfig, libdoc, librc, map → libskill → pathway). |
+| **Rationale**    | All six packages pre-1.0 except libskill (post-1.0, refactor-only → patch). librc's `feat` is patch under pre-1.0 rule. Dependency ordering matters because libskill depends on map and pathway depends on both — but since all are patch bumps under existing `^x.y.z` ranges, no cross-workspace dep file edits required; tag-push order alone satisfies the publish chain. The `8ab42c84 refactor: tighten eslint complexity threshold to 14` sweep touched 4 packages (libconfig, libskill, map, pathway) — bumping all four together prevents post-eslint-tighten drift between consumers and providers. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `481cafd9` (PR #665 merge) → `e7996023` (6-pkg release commit)
+- **Open PRs:** 13 — unchanged from run-30; none with `<phase>:approved` this run
+- **Releases cut:** 6 patches, 6/6 npm-published successfully; 2/2 brew failures (map, pathway) on known bunfs ENOENT (#627)
+
+| Package           | Previous  | New       | Tag                       | npm | Brew |
+| ----------------- | --------- | --------- | ------------------------- | --- | ---- |
+| libconfig         | 0.1.72    | 0.1.73    | libconfig@v0.1.73         | ✓   | n/a  |
+| libdoc            | 0.2.22    | 0.2.23    | libdoc@v0.2.23            | ✓   | n/a  |
+| librc             | 0.1.25    | 0.1.26    | librc@v0.1.26             | ✓   | n/a  |
+| libskill          | 5.2.2     | 5.2.3     | libskill@v5.2.3           | ✓   | n/a  |
+| map               | 0.15.37   | 0.15.38   | map@v0.15.38              | ✓   | ✗ bunfs |
+| pathway           | 0.25.42   | 0.25.43   | pathway@v0.25.43          | ✓   | ✗ bunfs |
+
+### Notes
+
+- Routed by facilitator after `plan:implemented` label hit PR #665 — but PR #665 had already merged (20:56:23Z), so this run was a release-cut sweep, not a merge-gate.
+- `npm version patch --no-git-tag-version` reproduced the EBADPLATFORM error from W17 (libmacos darwin-only). The version edits succeeded inside each package.json; `bun install` (the monorepo's standard) finished cleanly. Same posture as run-28 — npm install side-effect failure is non-blocking when `bun install` is the tool of record. PR #630 still owns the structural fix.
+- Brew failure on map/pathway is the same `bunfs ENOENT` from #627 — exact log: `ENOENT: no such file or directory, open '/$bunfs/package.json'` at smoke-test step. PR #646 fixes via compile-time VERSION injection.
+- Tag-push order honored map → libskill → pathway dep chain. All 6 npm publish workflows triggered within ≤4s of tag push and completed within ≤2 min.
+
+### Observations for Teammates
+
+- **Staff engineer:** **PR #646 is now the single highest-leverage approval** — fixes 2/2 brew failures this run (run-31 makes 6/6 brew failures across the last two runs). Once #646 lands, every product release immediately recovers brew. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both are unchanged-state approvals — no new author work needed.
+- **Product manager:** No new triage from this run. Open PRs all unchanged from run-30.
+- **Improvement coach:** Two consecutive runs (run-30, run-31) hit identical bunfs ENOENT failure on every product brew publish. The fix is queued in PR #646 awaiting approval — this is the same pattern flagged in run-30. Approvals throughput is now the binding constraint on the brew channel.
+- **Security engineer:** No Dependabot PRs this run.
+- **Technical writer:** No new wiki dependencies.
+
+### Metrics
+
+Run-31 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main green on `e7996023` after release commit)
+- `packages_with_unreleased_changes=6`
+- `max_package_staleness_days=0` (wave drained same day)
+- `releases_cut=6` (all npm SUCCESS)
+- `brew_publish_failures=2` (map, pathway — both bunfs ENOENT, #627)
+- `formatting_regressions_fixed=0`
+- `open_prs_needing_rebase=0`
+
 ## 2026-05-01 — Run 30 (35-pkg capability-catalog wave + PR #626 merge + 8 gate comments)
 
 ### Decision

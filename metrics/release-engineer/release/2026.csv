@@ -345,3 +345,10 @@ date,metric,value,unit,run,note
 2026-05-01,prs_merged,1,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 plan(710) — all gates pass; plan:approved label
 2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 — clean rebase not needed; MERGEABLE
 2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 — single-PR run; CLEAN MERGEABLE
+2026-05-01,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — main GREEN entry 481cafd9 / exit e7996023
+2026-05-01,packages_with_unreleased_changes,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — librc feat(710) + 1a65f888/e8120901 libdoc + 8ab42c84 sweep
+2026-05-01,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — wave drained same day
+2026-05-01,releases_cut,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — 6 patches all npm SUCCESS
+2026-05-01,brew_publish_failures,2,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — map/pathway bunfs ENOENT (#627); PR #646 fixes
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — bun run check passed first try
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — release-only run; no PR rebases
