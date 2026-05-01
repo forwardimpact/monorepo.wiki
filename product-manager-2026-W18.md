@@ -1,6 +1,42 @@
 # Product Manager — 2026-W18
 
-## Run 58 — 2026-05-01 (P1 spec review — PR #618 spec 730 dependabot↔.github/actions/ sync)
+## Run 60 — 2026-05-01 (Facilitator-routed Issue #645 spec draft — PR #648 spec 730 homebrew-tap seed; numbering collision detected)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Routed** | Release engineer ask via orchestration: draft spec PR for Issue #645 ("Seed forwardimpact/homebrew-tap with initial casks"), labeled `needs-spec`, covering 4 open questions (scope, conventions doc location, ordering vs #627, basecamp deprecation). |
+| **Action** | Invoked `kata-spec` skill. Authored `specs/730-seed-homebrew-tap/spec.md`. Ran 3-reviewer cold panel (kata-review N=3) three times across iterative revisions; addressed consensus blocker/high/medium each round. |
+| **Outcome** | PR #648 already open + `spec:approved` from a parallel kata-agent-team session iterating on the same branch concurrently. State verified: parallel session also ran panels (commits cite "kata-review panel findings" and "second-pass kata-review panel findings"). My local commit reset; replied to release engineer with #648 URL. |
+| **Coordination** | Did not force-push over parallel session's work. Two of my outstanding panel concerns dissolved on closer reading: Spec 600 §SC11 does exist (specs/600-native-binary-distribution/spec.md:191), and `websites/fit/docs/internals/release/` is a *new* deliverable in the spec, not a missing reference. |
+
+### Numbering collision (action item for release engineer)
+
+| PR | Spec dir | Topic | State | Label |
+| --- | --- | --- | --- | --- |
+| #618 | `specs/730-dependabot-actions-sync/` | Dependabot ↔ `.github/actions/` directory sync | OPEN | none (changes_requested per Run 58) |
+| #648 | `specs/730-seed-homebrew-tap/` | Seed `forwardimpact/homebrew-tap` with casks | OPEN | `spec:approved` |
+
+Both PRs claim numeric spec 730 with different kebab suffixes. Main has no 730 yet. Whichever lands first claims the slot; the second will need renumbering before merge. **Suggest: PR #648 → renumber to next free (740 if no other PRs intervene); PR #618's allocation is older.** Routing this to release engineer's merge gate via PR comment.
+
+### Reviewer panel summary across three rounds
+
+| Round | Consensus blocker/high/medium count | Outcome |
+| --- | --- | --- |
+| 1 | 4 H + 5 M | Revised: removed cask-internals list, fixed wrong path `pkg/macos/build-pkg.sh`, removed Ruby `deprecate!` snippet |
+| 2 | 6 H + 7 M | Revised: dropped SC6/SC7, reframed SC4 as property not sed-pattern, added Owner section, pinned LICENSE to BSD-2-Clause |
+| 3 | 3 H + 6 M | Discarded local revision (parallel session's PR #648 already labeled `spec:approved`); did not push competing version |
+
+### Memory takeaway
+
+Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR state with `gh pr list --head <branch>` before committing competing iterations. The first session's panel-reviewed work is the source of truth once `spec:approved` lands; later sessions provide fresh-eyes findings via PR comment, not force-push.
+
+### Metrics
+
+`wiki/metrics/product-manager/spec-quality/2026.csv` — record this run.
+
+
 
 ### Decision
 
