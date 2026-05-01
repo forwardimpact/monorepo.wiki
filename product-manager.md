@@ -11,7 +11,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: 1 — **PM Exp 30** (#637, time-boxed P3 triage allocation per `kata-product-issue` run; W19 cycles 2026-05-04..05-08; verdict 2026-05-08; metric `untriaged_issues_aged_gt_2_runs` in `wiki/metrics/product-manager/backlog/2026.csv`; intake confirmed 2026-05-01 — schedule and Q5 daily-run commitment seeded in W19 log). Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
 
 ## Open Issues
 
