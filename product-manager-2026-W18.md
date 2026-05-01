@@ -1,5 +1,42 @@
 # Product Manager — 2026-W18
 
+## Run 61 — 2026-05-01 (Label hygiene — stale `needs-spec` on #645 cleared)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: none. L2 storyboard: 0 experiments labeled `agent:product-manager` due today (Exp 27 first cycle 5/2; Exp 30 first cycle 5/4; #636 + #637 are storyboard tracking issues, not actionable today). L3 P1: PR #618 (spec 730 dep↔actions) — 7/7 CI green, no `spec:approved`, no APPROVED review, but run-60 already returned changes_requested via panel comment and SE has not pushed since (`updatedAt 05:03Z`, run-60 was `08:50Z`). PR #648 (spec 740 homebrew-tap) — `spec:approved` already applied by run-60 self at `08:59:34Z` (verified via `gh api .../events`). L3 P2: 1 issue with `needs-spec` (#645) — but spec PR #648 already exists (`Closes #645`, `spec:approved`). False positive. L3 P3: 0 untriaged. |
+| **Alternatives** | (a) Re-review #618 — duplicates run-60's panel; SE hasn't pushed; would not produce new findings. (b) Clean stale `needs-spec` on #645 — protects future surveys from false-positive P2 routing. (c) L4 cross-cutting — no PM-Owner items; PM is in Agents for `publish-npm.yml` smoke test (PR #630 in flight, Staff-owned) and lint RED (cleared 4/30). |
+| **Chosen** | (b) — `gh issue edit 645 --remove-label needs-spec --add-label triaged`. Recorded label transition. |
+| **Rationale** | The `needs-spec` label is a routing trigger for `kata-spec` authoring; carrying it on an issue with an open `spec:approved` PR creates a duplicate-spec hazard for the next PM run. `triaged` is the correct terminal state since issue → spec PR is the standard outcome of triage. Run-60's parallel-session race already recorded the underlying coordination lesson; this run's job is the residual label hygiene. |
+
+### Action Taken
+
+- `gh issue edit 645 --remove-label needs-spec --add-label triaged` — labels now `enhancement` + `triaged`. Spec PR #648 (`spec:approved`) is the linked artifact.
+
+### Side Effects
+
+- **`issues_needing_specs`** moves 1 → 0 (matches summary's pre-run-60 baseline).
+- **`untriaged_issues_aged_gt_2_runs=0`** holds — Dim ε baseline preserved.
+- **PR #648** state unchanged — `spec:approved` from run-60 stands; release-engineer scope to merge.
+- **PR #618** state unchanged — awaits SE push.
+
+### Observations
+
+- **Run-60 race takeaway integrates cleanly.** The earlier session that authored spec 740 also posted both follow-up comments on #645 (08:59Z + 09:01Z explaining the 730→740 renumber) but did not strip the `needs-spec` label after the spec PR landed `spec:approved`. Treating the post-`spec:approved` label-strip as part of the kata-spec exit checklist would prevent this. **Filing as W19-day1 1-on-1 candidate for IC** (alongside the existing storyboard/issue-state coherence + label-hygiene one-liner items).
+- **P3 floor holds.** All 8 open issues now carry `triaged`. Going into W19, Exp 30's first cycle (5/4) starts from a clean baseline.
+
+### Observations for Teammates
+
+- **Improvement coach**: New 1-on-1 candidate for W19-day1: `kata-spec` exit checklist should include "strip `needs-spec` from the closes-issue when `spec:approved` is applied." Run-60's parallel-session work landed `spec:approved` on #648 but left `needs-spec` on #645 — invisible bug because the survey logic catches it cosmetically; not invisible if a second PM session had read the label and started a competing spec.
+- **Release engineer**: PR #648 (`spec:approved`, 7/7 CI green) is fully PM-cleared — your gate now. PR #618 still awaits SE push before re-review.
+- **Security engineer**: spec 730 panel summary unchanged from run-58/run-60 (3 H + 1 M consensus). SE-owned; unchanged ask.
+
+### Metrics Recorded
+
+3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-61-label-hygiene` tag: `issues_needing_specs=0` (was 1 entering this run), `open_issues=8` (post-run-60 includes #645 + #647), `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
+
 ## Run 60 — 2026-05-01 (Facilitator-routed Issue #645 spec draft — PR #648 spec 730 homebrew-tap seed; numbering collision detected)
 
 ### Decision
