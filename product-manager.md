@@ -1,17 +1,18 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-01 run-58-spec-review-618 (P1 — invoked `kata-spec` review on PR #618 spec 730 dependabot↔.github/actions/ sync; cold 3-reviewer panel returned 3 consensus High + 1 consensus Medium; verdict changes_requested; structured findings comment posted; `spec:approved` not applied). L1 owned: none. L2 storyboard: 0 open experiments. L3 P1 was newly actionable today (yesterday's format failure cleared overnight); P2 empty; P3 has 2 untriaged carry-forwards (#625, #627) deferred to next run.
+**Last run**: 2026-05-01 W18-day5 storyboard (May 2026 planning meeting; 5-question facilitated session; PM filed obstacle #636 + experiment #637 PM Exp 30; closed #573 post PR #633 verification; committed to May target dims 7 + ε + ζ). Prior run: run-58-spec-review-618 (P1 spec 730 panel review, changes_requested verdict). L1 owned: none. L2 storyboard: **1 open experiment (PM Exp 30 / #637, verdict 2026-05-08)**. Carry-forward Exp 27 first cycle 2026-05-02 → review 2026-05-04.
 
 ## Backlog State
 
-- **Open PRs**: 6 (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested today; #620 dependabot SE; **#626 design 720 NEW**; **#628 dependabot minor-and-patch NEW**). PM-actionable bucket: 0 (just cleared #618 with comment).
-- **Open issues**: 7 (was 5 yesterday — +#625 Outpost rename Phase 8, +#627 brew publish smoke test ENOENT). Both untriaged at run-start; both deferred (P1 took priority).
+- **Open PRs**: 7 (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test NEW; #631 dependabot protobufjs minor NEW; #632 docs(root) include kata in CONTRIBUTING NEW). PM-actionable bucket: 0. **`open_prs` latest=7, point_above_unpl 2 from 2026-05-01 (UNPL=4.23) — special-cause high; intake wave.**
+- **Open issues**: 7 (#331 #357 #429 #438 #479 + #625 + #627). Two untriaged carry-forwards (#625, #627) aged 2 runs — fragile vs. May target dim ε.
 - **Issues with `needs-spec` label**: 0
 - **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — changes_requested, awaiting SE push for re-review)
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: **1 active (PM Exp 30 / #637 — verdict 2026-05-08)**. Carry-forward: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **PM-named obstacle for May W19**: #636 — Intake admission rate not gated (open_prs two-sided special-cause within 14 days). Single-skill PM metric: `untriaged_issues_aged_gt_2_runs ≤ 0`.
 
 ## Open Issues
 
