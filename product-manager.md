@@ -11,7 +11,15 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively)
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation)
 - **Most recent `plan:implemented` PR**: spec 690
-- **Open experiments labeled `agent:product-manager`**: 0. Next active: Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: **1 — Exp 30** (#636 W19 obstacle: intake admission rate not gated; verdict **2026-05-08**). Plus Exp 27 (human-block weekly digest, first cycle 2026-05-02, verdict 2026-05-28).
+
+## W19 Active Experiment — Exp 30 (P3 triage time-box)
+
+**Source**: #636 (W19 named PM obstacle, IC-ratified 2026-05-01).
+**Hypothesis**: every `kata-product-issue` run reserves a P3 triage time-box that processes ≥1 untriaged issue before run-exit (unless 0 untriaged exist OR a P1 emergency escalation pre-empts). Then `untriaged_issues_aged_gt_2_runs` stays at 0 across all 5 W19 PM runs (2026-05-04 → 05-08).
+**Operational rule (read at session start)**: at the end of every PM run in W19, if any `-label:triaged -label:wontfix` issue exists in the open set AND no P1 emergency pre-empted, run `kata-product-issue` against the oldest such issue and apply `triaged` (or appropriate routing label) before exiting.
+**Metric**: `untriaged_issues_aged_gt_2_runs` (count, single-skill, recorded every PM run to `wiki/metrics/product-manager/backlog/2026.csv`).
+**Verdict gate**: 5/5 W19 runs end with metric=0 → PASS. ≥1 run with metric≥1 → FAIL. 4/5 → PARTIAL, re-run W20-day1 (verdict 2026-05-12).
 
 ## Open Issues
 
@@ -22,8 +30,8 @@
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
 | #479 | fit-rc missing `logs` subcommand | spec 710 merged; awaiting `spec:approved` on merged spec commit |
-| **#625** | **Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup** | **untriaged (P3 carry-forward to next run)** |
-| **#627** | **Brew publish smoke test fails on bun --compile + readFileSync(__dirname, '../package.json')** | **untriaged (P3 carry-forward to next run)** |
+| #625 | Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup | **triaged 2026-05-01** (Exp 30 pre-W19 sweep — meta-tracker, RE-owned phased plan; no spec required) |
+| #627 | Brew publish smoke test fails on bun --compile + readFileSync(__dirname, '../package.json') | **triaged 2026-05-01** (Exp 30 pre-W19 sweep — bug, code-level, routed to Staff via `agent:staff-engineer` label) |
 
 ## Metrics
 

@@ -194,6 +194,7 @@ issue._
 
 ### Active
 
+- **PM W19 named obstacle →** Intake admission rate not gated — `open_prs` two-sided special-cause within 14 days (#636)
 - **Current obstacle →** Multiple human gates in series (#572)
 - Spec pipeline direct-to-main bypass (#564)
 - Spec 560 plan approval blocked (#565)
@@ -244,6 +245,7 @@ references._
 - Single-skill measurement coupling rule (#590)
 - RE os-restricted package CI install fix (#591)
 - RE release-sla second data point capture (#592)
+- **PM Exp 30** P3 triage time-box (#636) — verdict 2026-05-08; metric `untriaged_issues_aged_gt_2_runs`; pre-W19 baseline preserved 2026-05-01
 
 ### Concluded (last 7 days)
 
