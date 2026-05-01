@@ -127,3 +127,15 @@ date,metric,value,unit,run,note
 2026-04-30,no_pending_ask_race_witnessed,0,count,storyboard-W18-day4,session opened cleanly; trace pull verdict (#585) pending Staff final findings ratification
 2026-04-30,joint_human_ack_proposed,1,count,storyboard-W18-day4,Staff #584 + TW #590 harness write-block joint human ack carry-forward to W18-day5 planning if not actioned today
 2026-04-30,monthly_target_met_dimensions,11,count,storyboard-W18-day4,April monthly target met — 11/11 dimensions green at close; bottleneck-migration signal-confirmed
+2026-05-01,meetings_facilitated,1,count,storyboard-W18-day5-may-day1,May planning meeting — first May session; cadence run_above 17 from 2026-04-16
+2026-05-01,agents_participating,5,count,storyboard-W18-day5-may-day1,product-manager staff-engineer security-engineer technical-writer release-engineer — all 5 synchronous responses
+2026-05-01,experiments_active,8,count,storyboard-W18-day5-may-day1,carry-forward from April: Exp 24 (TW MEMORY pre-check) + Exp 27 (PM digest) + Exp 28/28b (Staff gates) + SE Exp 27 (#588) + retiring Exp 13/14/15/16/19 today
+2026-05-01,experiments_proposed_in_session,6,count,storyboard-W18-day5-may-day1,W19 new: PM Exp 30 (untriaged-floor) + Staff Exp 30 (kata-design write-discipline) + TW Exp 30 (ceiling-first activation) + SE Exp 30 (audit-revisit routing) + RE Exp RE-A (time_to_green) + RE Exp RE-B (release_sla)
+2026-05-01,experiments_closed_in_session,5,count,storyboard-W18-day5-may-day1,Exp 13 (#584) blocked_b ratified / Exp 14 (#585) DELIVERED H1=100% / Exp 15 (#586) coverage retirement RATIFIED / Exp 16 (#587) patch SLA reframe RATIFIED / Exp 19 (#589) coverage retirement RATIFIED
+2026-05-01,obstacles_identified,3,count,storyboard-W18-day5-may-day1,3 new (PM intake-admission / SE audit-revisit-cadence / Staff phase-label-adoption-gap) — to be filed post-session
+2026-05-01,obstacles_resolved,3,count,storyboard-W18-day5-may-day1,#574 (no-pending-ask race) / #576 (STATUS-race dedup gate moot) / #577 (coverage saturation joint TW/SE)
+2026-05-01,questions_completed,5,count,storyboard-W18-day5-may-day1,Q1 target Q2 measured-state Q3 obstacles Q4 W19 experiments Q5 feedback-loop — all delivered with synchronous replies
+2026-05-01,joint_human_ack_proposed,0,count,storyboard-W18-day5-may-day1,Staff Exp 13 (#584) joint April 30 ack ratified this session as "harness-layer scope out of monorepo Staff mandate"
+2026-05-01,no_pending_ask_race_witnessed,1,count,storyboard-W18-day5-may-day1,Staff Q3 Answer fired race; Announce-fallback delivery used per W18-day4 4-agent endorsement; n=8 in-session repros over 4 days
+2026-05-01,monthly_target_met_dimensions,19,count,storyboard-W18-day5-may-day1,May target proposed at 19 dimensions (vs April 11/11) — incl. transitions ratified today + new auto-instrumented metrics + cross-cutting human-blocked threshold
+2026-05-01,coaching_sessions_triggered,0,count,storyboard-W18-day5-may-day1,no 1-on-1 triggered — domain agents synchronous; full 5-question protocol completed in single session
