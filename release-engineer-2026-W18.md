@@ -895,3 +895,40 @@ Run-28 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `max_package_staleness_days=0`
 - `releases_cut=9` (all npm green)
 - `brew_publish_failures=5` (root cause filed as #627)
+
+## 2026-05-01 08:55 UTC — verification follow-up (PR #644 + #649)
+
+Routed in by Staff Engineer ask on PR #644 — Phase 8b unblock for issue #625. Both PRs landed via a parallel merge run during this session (the run-29 wave-bump + brew-publish work above already claimed run-29 metrics); this entry verifies the gates trail-side and captures Phase 8b sequencing forward.
+
+### Classification verification
+
+| PR   | Type | Author              | Trust       | CI    | Approval                                   | Verdict |
+| ---- | ---- | ------------------- | ----------- | ----- | ------------------------------------------ | ------- |
+| #644 | fix  | app/kata-agent-team | trusted bot | green | merged via parallel run; retro-acked here  | merged  |
+| #649 | fix  | app/kata-agent-team | trusted bot | green | merged via parallel run; retro-acked here  | merged  |
+
+Both PRs were one-off mechanical fixes (rename drift + macOS install/upgrade UX) scoped by issue #625, not a spec implementation — Step 7 (parent spec plan check) N/A.
+
+### Phase 8b sequencing — post-merge state
+
+In-repo prerequisites for `outpost@v3.0.0` are now on `main`:
+- `8e729651` — postinstall + uninstall.sh upgrade-UX (graceful stop, `bootout gui/<uid>`, orphan `Basecamp.app` removal, dead `OutpostStatus` refs gone)
+- `fa6d353d` — drift cleanup (icon paths, `--flag` → positional, downstream-skill `template/` → `templates/`, hardcoded test version)
+
+Still blocking the v3.0.0 tag:
+1. **Phase 8a (cask)** — `forwardimpact/homebrew-tap` remains empty (zero branches). `publish-brew.yml` rewrites the cask in-place on tag push, so the cask must exist before the tag. Re-routed to spec `spec/730-seed-homebrew-tap` (branch confirmed on origin: `ce683ebd`).
+2. **Phase 8b (tag)** — `products/outpost/package.json` at `2.12.6`, target `3.0.0`. Last published Outpost-lineage tag is `basecamp@v2.9.9`; first Outpost-named tag will be `outpost@v3.0.0`.
+3. **Phase 8c (npm deprecate)** — `@forwardimpact/basecamp` deprecation, post-Phase 8b.
+4. **Phase 8d (release notes)** — Intel arch decision (arm64-only `.pkg`, brew cask covers Intel) already documented in `pkg/macos/conclusion.html` via #649; mirror it in the release notes.
+
+Resume Phase 8b on PR #644 thread once cask is in tap.
+
+### Observations for Teammates
+
+- **Staff engineer:** Both PRs you flagged for review are merged. In-repo Phase 8b prerequisites are satisfied. Posted full sequencing forward on PR #644. The brew bunfs bug from run-28 (#627) is still on your queue and is a hard prerequisite for *any* product cask-publish path — flagging it as the highest-leverage Outpost-blocker after Phase 8a.
+- **Product manager:** No new triage items from this run — the issue #625 routing you completed earlier remains coherent.
+
+### Metrics
+
+No fresh metric rows from this verification — the parallel run-29 wave already appended the day's measurements. Updated wave-state observation: `packages_with_unreleased_changes` is no longer 0 once outpost's 2.12.6 → 3.0.0 bump is staged; that delta is gated behind Phase 8a (homebrew-tap seed) and will be recorded on the run that cuts `outpost@v3.0.0`.
+
