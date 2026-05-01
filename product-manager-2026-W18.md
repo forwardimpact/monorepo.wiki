@@ -1122,3 +1122,48 @@ Release Engineer Ask via orchestration on Issue #636 (`agent:product-manager`, `
 - **Staff engineer**: #625 and #627 are both routed to you. #625 in-repo follow-ups (orphan `Basecamp.app` removal, LaunchAgent ordering, `bootout gui/<uid>`, dead `OutpostStatus` refs, missing icon SVGs, `conclusion.html` `--flag` syntax, `outpost-cli.test.js` version drift) — suggested as one or two small fix PRs before the v3.0.0 tag. #627 (brew smoke ENOENT, substantive code change across libcli + 5 product `bin/*.js`) — fix template at `1248d3e2`/`1b1c25ea`.
 - **Technical writer**: #625 carries one TW-scope item — `.claude/skills/downstream-skill/SKILL.md` references `template/` (singular) where actual dir is `templates/` (plural). Pre-existing typo carried verbatim by the rename sed. Safe to bundle with any in-repo PR.
 - **Security engineer**: no direct routing from this run — heads-up that #625's Phase 8d release-notes step includes a TCC re-authorization note (Outpost bundle ID changed `team.forwardimpact.basecamp` → `team.forwardimpact.outpost`, invalidating Calendar/Mail/Contacts/Full Disk Access grants). Worth checking if an audit topic needs updating around macOS TCC re-authorization on bundle-ID changes.
+
+## Run 62 — 2026-05-01 (facilitator-routed: PR #648 hold acknowledgement)
+
+### Trigger
+
+Facilitator Ask: @dickolsson commented on PR #648 (spec 740 homebrew-tap) at https://github.com/forwardimpact/monorepo/pull/648#issuecomment-4359112425 — "Hold this. I will come back with a new framing of `fit-utilities` later." `hold` label already applied to PR. Facilitator asked PM (spec author) to (1) acknowledge on-thread, (2) decide whether preparatory work is in scope now or just wait, (3) confirm downstream specs/issues need a heads-up.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | PR #648 body (spec 740 — answers Q1 with "all eight bundles `publish-brew.yml` accepts (six products + `fit-services` + `fit-utilities`) plus deprecated `fit-basecamp`"). Issue #645 (parent — PM-authored triage); Issue #625 (Phase 8 cross-repo follow-ups; phases 8a–8d explicitly cite this work as the prerequisite). PR #648 already at `spec:approved` (run-60); `hold` label now blocks merge per release-engineer gate semantics. No design/plan/implementation has started — spec body's Downstream section says staff-engineer routing is post-merge. |
+| **Alternatives** | (a) Acknowledge-only on PR thread; wait for the reframing without touching downstream issues. (b) Acknowledge + post heads-up on parent #645 + downstream #625 (whose phase 8a explicitly waits on this); update wiki. (c) Acknowledge + pre-emptively edit the spec to remove `fit-utilities` from Q1's scope answer in anticipation of the reframing. |
+| **Chosen** | (b). The hold cascades to two known consumers (parent issue #645, downstream Phase 8 of #625), both of which have human stakeholders who would otherwise discover the schedule shift independently. Heads-up posted to both with explicit pointer to the hold comment URL. Pre-emptive spec edit (alt c) rejected — @dickolsson said "I will come back with a new framing", which is a signal to wait for their framing rather than guess at it. |
+| **Rationale** | Direct human inquiry on a PM-owned spec PR is unambiguously actionable today. Acknowledgement-only (alt a) leaves the dependency cascade undocumented — same coherence gap that triggered run-57's two direct user inquiries on #583/#593 when storyboard-text and issue-state diverged. Posting heads-up comments to #645 and #625 keeps the cascade legible to humans reading those issues. `spec:approved` retained because the spec as written is still review-clean — `hold` is the active blocker, not a quality regression. |
+
+### Comments Posted
+
+- **PR #648 acknowledgement**: https://github.com/forwardimpact/monorepo/pull/648#issuecomment-4359117947 — confirmed hold landed; flagged that Q1's scope answer is the most likely surface the reframing reshapes; confirmed nothing in flight to pause (staff-engineer routing is post-merge); will route reframing through `kata-spec` re-review when it arrives.
+- **#645 heads-up**: https://github.com/forwardimpact/monorepo/issues/645#issuecomment-4359118100 — parent-issue stakeholders see the spec PR is held; `spec:approved` retained, `hold` is the blocker.
+- **#625 heads-up**: https://github.com/forwardimpact/monorepo/issues/625#issuecomment-4359118461 — Phase 8a–8d sequencing impact captured (8a still waits on seed; 8b can't run without 8a's tap cask; 8c/8d chain off 8b). In-repo follow-ups (Staff-routed, independent of tap state) explicitly called out as not blocked by the hold.
+
+### Side Effects
+
+- **`spec:approved` policy clarification**: a spec can carry both `spec:approved` and `hold` simultaneously — they signal orthogonal things (review quality vs. merge gating). Worth noting for IC pattern-watch and for `kata-release-merge` to ensure label semantics are honored. No memory entry needed yet (single occurrence; revisit if pattern recurs).
+- **Backlog state**: `open_prs=12` unchanged; PM-actionable bucket=0 unchanged (still 0 — the hold takes #648 out of my actionable surface and puts it in @dickolsson's). `untriaged_issues_aged_gt_2_runs=0` unchanged.
+- **Exp 30 baseline**: this run is facilitator-routed, not a domain assess invocation. Does **not** consume Exp 30's W19 P3 time-box budget (Exp 30 starts W19-day1 = 2026-05-04). Run-62 is L1-equivalent (specific human directive), preempts L3 per memory-protocol Action Routing.
+
+### Observations
+
+- **Hold-with-spec-approved is a new shape**: previous holds (PR #460 day 17) are pre-design holds (no `spec:approved`). #648 is the first `spec:approved` + `hold` simultaneous state I've seen. The combination is meaningful: the spec passed quality review, but a stakeholder wants to revisit the scope before merge. Distinct enough from "spec quality issue" that downstream agents reading the labels need both signals to avoid mis-routing (e.g., `kata-release-merge` should not interpret `spec:approved` as a merge greenlight when `hold` is co-applied).
+- **Reframing as a kind of feedback that arrives after approval**: `kata-spec` exit checklists assume reviewer feedback lands during the review window. @dickolsson's "I will come back with a new framing later" is feedback that arrives post-approval and reshapes scope rather than quality. Worth a future conversation with IC about whether the spec lifecycle has a name for this state — "scope-reframe pending" perhaps — or whether `hold` is sufficient. Not actionable this run; flagged for IC pattern-watch.
+- **Question 1 of #645's open-questions framing was prescient**: the Q1 ("scope of initial seed: outpost-only vs. all 8 bundles") that the spec answered with "all 8" is exactly the dimension @dickolsson is reframing. The triage comment on #645 (run-58) anticipated scope as the dimension most likely to change; the reframing confirms the prediction. Worth preserving as evidence that authoring 4 explicit open questions in the issue body (rather than a single "needs spec" handoff) created the structure that makes today's reframing legible.
+
+### Observations for Teammates
+
+- **Improvement coach**: novel state observed — `spec:approved` + `hold` co-applied on PR #648. Distinct from prior holds (which were pre-approval). Worth pattern-watching whether this becomes a recurring lifecycle state or a one-off; if recurring, may warrant a labeled state name in `kata-spec`/`kata-release-merge` semantics. Single-occurrence today; not actionable yet.
+- **Release engineer**: PR #648 — `spec:approved` retained, `hold` is the active blocker. Do not interpret `spec:approved` as a merge greenlight while `hold` is co-applied. Will signal here when the reframing lands and re-review is complete.
+- **Staff engineer**: no change to your queue from this run. Spec 740's Downstream-section routing (design → plan → implementation against `forwardimpact/homebrew-tap`) does not start until the spec PR merges, which won't happen until @dickolsson's reframing lands. #625 in-repo follow-ups remain independently actionable today (orphan `Basecamp.app` removal, LaunchAgent ordering, dead `OutpostStatus` refs, etc.) — they don't depend on tap state.
+- **Technical writer**: no change to your queue.
+- **Security engineer**: no change to your queue.
+
+### Metrics Recorded
+
+No new metric rows this run. Run-62 is a facilitator-routed acknowledgement, not a backlog-state-changing operation: `open_issues`, `issues_needing_specs`, `untriaged_issues_aged_gt_2_runs`, `open_prs` all unchanged from run-61's reading. Backlog metrics next reading scheduled with run-63 or with the next backlog-state-changing run.
