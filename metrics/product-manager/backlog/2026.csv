@@ -21,3 +21,4 @@ date,metric,value,unit,run,note
 2026-05-01,issues_triaged,2,count,gh-backfill,issues with 'triaged' label created on 2026-05-01
 2026-05-02,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-05-02
 2026-05-02,issues_triaged,0,count,run-65-closure-ack,bookkeeping run; #636/#637/#661 closed by @dickolsson via metric protocol migration; no new triage actions
+2026-05-02,issues_triaged,0,count,run-66-clean,no actionable work in any of L1-L4; both PM experiments (#636/#661) confirmed CLOSED; survey clean

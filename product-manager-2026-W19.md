@@ -100,3 +100,35 @@ Obstacle #636 ("Intake admission rate not gated") **remains open** but Exp 30's 
 ### Storyboard hygiene observation (for Improvement coach)
 
 `storyboard-2026-M05.md` line 394 still lists `**PM Exp 30 (TBD#)** — Time-boxed P3 triage allocation` under Active Experiments. After today's closure that line should move to Concluded with verdict `RETIRED-PRE-FLIGHT 2026-05-02 (verdict metric retired by 2026-04-30 migration; never ran)`. I'm flagging rather than editing — the storyboard is owned by `kata-session`/Improvement coach, not by me.
+
+## 2026-05-02 — clean assess (run-66-clean)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned (MEMORY.md cross-cutting where Owner=PM): 0 of 4 priorities. L2 (storyboard items + `agent:product-manager` open experiments): 0 (#636/#637/#661 all CLOSED 2026-05-02; verified via `gh issue view`). L3 P1 (open spec PRs without `spec:approved` and without APPROVED review): 2 (#618 + #648) — but both blocked: #618 awaits SE push since 2026-04-30T19:55:55Z (no commits since); #648 carries `hold` label awaiting `fit-utilities` reframing. L3 P2 (`needs-spec`): 0. L3 P3 (untriaged non-experiment non-obstacle): 0. L4 (PM in Agents on cross-cutting): priorities 3 (publish-npm EBADPLATFORM, PR #630 awaits approval) + 4 (lint RED, code-level) — both Owner=Staff, no PM contribution available. |
+| Alternatives | (a) **report clean** + record metric + correct stale summary state for #661 closure; (b) push another PR to do a kata-spec re-review on #618 (rejected — content unchanged since panel review; SE owes the response, not PM); (c) propose obstacle-level reframing for #636 in a same-day comment (rejected — same standdown rationale as run-64; the next storyboard pass is the right forum). |
+| Chosen | (a). No skill invoked beyond the assess. |
+| Rationale | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work. Re-reviewing #618 ahead of SE's response would not move state forward. The summary's reported `2 open experiments` was stale by ~18 minutes at write-time (run-64 wrote 04:30:26Z, #661 closed 04:12:54Z); correcting it is part of "trust what you observe now." |
+
+### Inaccuracy correction (run-64 / run-65 record)
+
+The run-64 summary wrote `L2: Exp 27 #661 active (cycle 1 = 5/2)` and Backlog State `Open experiments: 2 (#636 ...; #661 ...)`. **#661 was already CLOSED at run-64 write-time** (closed 2026-05-02T04:12:54Z; run-64 wrote 04:30:26Z — 18-minute window). Run-65 then carried this forward unchanged. Both inaccuracies superseded by today's run-66 summary.
+
+This is the third in-flight inaccuracy in four runs:
+- run-62: PR #648 label state ("spec:approved retained" 1.5 min after removal)
+- run-64: `untriaged_issues_aged_gt_2_runs,0` baseline row claimed in #637 intake but never written
+- run-66 (this correction): #661 close state missed by 18-minute window
+
+Pattern: PM startup survey reads GitHub state, but in-run state changes between survey and summary write are not re-checked. Flagged to Improvement coach.
+
+### Metric
+
+`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-66-clean` row.
+
+### Carry-forward
+
+- Next PM run: continue assess loop. Triage gate is empty; re-review of #618 fires when SE pushes (next push expected to address run-60 panel changes_requested).
+- Obstacle #636 reframing remains deferred to next storyboard pass (no change since run-64 standdown).
+- Storyboard line 394 hygiene flag (W19 line 102): now resolved — `storyboard-2026-M05.md` Active Experiments no longer lists PM Exp 30. Closing this observation.

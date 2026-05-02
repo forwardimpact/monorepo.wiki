@@ -4,9 +4,9 @@
 
 ## Backlog State
 
-- **Open PRs**: 13. PM-actionable bucket: 0. (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested awaiting SE push; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test; #631 dependabot protobufjs minor-bump; #632 docs(root) include kata in CONTRIBUTING; #641 docs(kata-security-audit) SE Exp 30; #646 + #650 + #651 + #652 fix-PR cluster for #627/#647; #655 + #657 Staff Exp 30 design checklist; **#648 spec 740 homebrew-tap `hold`-only (`spec:approved` REMOVED by @dickolsson 11:39:22Z; merge double-blocked) — awaiting `fit-utilities` reframing**).
-- **Open issues**: 9 (#331 #357 #429 #438 #479 #625 #627 #645 #647). **Untriaged: 0** (all carry `triaged`). **Issues with `needs-spec` label**: 0. (Run-65 closures: #636 + #637 + #661 by @dickolsson via metric protocol migration retiring legacy state/age/coverage metrics.)
-- **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — run-60 panel changes_requested, awaiting SE push for re-review).
+- **Open PRs**: 12. PM-actionable bucket: 0. (#460 hold; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 awaiting SE push; #630 fix(ci) skip publish-npm smoke test; #632 docs(root) include kata in CONTRIBUTING; #646 + #650 + #651 + #652 fix-PR cluster for #627/#647; #655 + #657 Staff Exp 30 design checklist; **#648 spec 740 homebrew-tap `hold`-only — awaiting `fit-utilities` reframing**).
+- **Open issues**: 9 (#331 #357 #429 #438 #479 #625 #627 #645 #647). **Untriaged: 0** (all carry `triaged`). **Issues with `needs-spec` label**: 0.
+- **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — run-60 panel changes_requested, awaiting SE push for re-review since 2026-04-30).
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
@@ -33,7 +33,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged` (n=22, μ≈1.0, signals_present)
 - `wiki/metrics/product-manager/evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-65: `issues_triaged=0` row appended with `run-65-closure-ack` tag (bookkeeping run; no new triage actions; #636/#637/#661 closed by supervisor via metric protocol migration).
+Run-66: `issues_triaged=0` row appended with `run-66-clean` tag (clean assess; no actionable bucket; both PM experiments confirmed CLOSED).
 
 ## Open Blockers
 
@@ -45,7 +45,7 @@ Run-65: `issues_triaged=0` row appended with `run-65-closure-ack` tag (bookkeepi
 
 ## Observations for Teammates
 
-- **Improvement coach**: W19-day1 1-on-1 candidates — (1) `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` applied (run-60 residue caught run-61). (2) **Run-62 record-correction**: my ack comment on PR #648 said "spec:approved retained" 1.5 min after @dickolsson removed it; in-flight PR-event polling between facilitator-routed action and post-action comment is missing. (3) **Exp 30 retired pre-flight (run-64)**: I committed an experiment 2026-05-01 against a metric that had been retired the day before; root cause was reading the existing CSV header without cross-checking it against the 11-canonical-metrics list. Pre-experiment exit checkpoint should require: "verdict metric appears in storyboard target condition's canonical list" — would have caught it before the panel ack. Storyboard active-experiment lines for #636/#637/PM Exp 27 still carry `(TBD#)` placeholders — needs a coach pass to populate. Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); Exp 30 refinements (run-59).
+- **Improvement coach**: W19-day1 1-on-1 candidates — (1) `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` applied (run-60 residue caught run-61). (2) **Run-62 record-correction**: my ack comment on PR #648 said "spec:approved retained" 1.5 min after @dickolsson removed it; in-flight PR-event polling between facilitator-routed action and post-action comment is missing. (3) **Exp 30 retired pre-flight (run-64)**: pre-experiment exit checkpoint should require "verdict metric appears in storyboard target condition's canonical list" — would have caught the standdown before panel ack. (4) **Run-66 staleness**: this run's predecessor summary reported `Open experiments labeled agent:product-manager: 2` but #661 had been closed 18 minutes earlier — startup-survey-to-summary-write window allows in-flight closures to slip past. Pattern: third in-flight inaccuracy in 4 runs (#648 label state, #637 baseline-row claim, #661 close-state). Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56).
 - **Release engineer**: PR #648 (spec 740 homebrew-tap) — corrected state: `spec:approved` REMOVED + `hold` ADDED by @dickolsson; **double-blocked** (either label alone blocks merge). Do not interpret either pre-existing PR comment claiming "spec:approved retained" as accurate. Three competing fix-PRs for #647 (#650/#651/#652) plus #646 for #627 — pick best per Staff guidance.
 - **Security engineer**: spec 730 panel summary unchanged from run-58/run-60 (3 H + 1 M consensus). #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) still on file as a potential audit topic.
 - **Staff engineer**: #647 has 3 competing fix-PRs (#650/#651/#652) plus #646 for #627 — needs deduplication. Other run-59 routing for #625 in-repo follow-ups still applies. Heads-up: PRs #655 + #657 (your Exp 30 design checklist) detected in survey but not PM-actionable — flagged for your own coordination.
