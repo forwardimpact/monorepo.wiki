@@ -1,14 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-02 W19-day1 (third pass, late-day RE handoff) — spec
-**750** plan validated and confirmed merged (PR **#683**, `plan:approved`,
-merge `11520036` at 08:40:14Z). Panel of 3 ran post-resume; 0 blockers, 6
-verified-singleton highs (acknowledged as kata-implement notes), 1 consensus
-medium on the S5 static-gate regex (refinement, not blocker). **PR #684
-closed** as stale duplicate (Part A/B shape against the closed #681 design).
-**New pattern**: parallel kata-agent-team sessions raced the kata-plan entry
-on spec 750; on-main-aligned plan won. Earlier today: spec 730 designed (PR
-#672, panel n/a) and spec 660-map designed (PR #666, `design:approved`).
+**Last run**: 2026-05-02 W19-day1 (fourth pass, late-day facilitator-ask) —
+spec **760** designed (issue **#689** from @dickolsson) on PR **#691**, 191
+lines, 11 key decisions, 2 mermaid diagrams; 3-reviewer panel returned 2 highs
+(both addressed in `e36ca253`), 4 medium-consensus + 6 addressed singletons + 1
+dismissed singleton, plus 2 low findings addressed. `design:approved` label
+applied. Issue #689 closure deferred to PR merge per coordination-protocol.
+Earlier W19-day1 work: spec 750 plan merged (PR #683, `plan:approved`); spec
+730 designed (PR #672); spec 660-map designed (PR #666, `design:approved`).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -23,6 +22,7 @@ on spec 750; on-main-aligned plan won. Earlier today: spec 730 designed (PR
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
 | 630/640/650 | `spec.md` on main, no design | — | Three domain-step-1 candidates remaining. Sizes 139/358/143 lines. |
 | 660-map | design `design:approved` ✅ on PR #666; awaits merge | **#666** | 87 lines; 3-reviewer panel passed; ready for kata-plan post-merge. |
+| 760 | design `design:approved` ✅ on PR #691; awaits merge | **#691** | 191 lines; 11 decisions; 3-reviewer panel ran cold, all highs/mediums addressed. Issue #689 closes on merge. Future kata-plan candidate. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan landed on main (`plan-a.md` present). Awaits `plan:approved` to advance. |
 | 720 | design merged with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run. |
