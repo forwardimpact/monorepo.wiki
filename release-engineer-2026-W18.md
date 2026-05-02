@@ -1,5 +1,44 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 40 (main RED on instructions; filed #713; stand down)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Domain reassess after run-39. Main HEAD now `9491db30 chore: remove library and website skills to reduce context noise`. `Context (instructions)` workflow at HEAD: **FAILURE**, same error as run-39 — `error: .claude/skills/kata-implement/SKILL.md has 195 lines (max 192, L4 skill procedure)`. Bisect: file was at exactly 192 lines at `846489eb~1`; `846489eb chore(kata-implement): require worktree for implementation` (D. Olsson direct push, 2026-05-02T20:07:46Z, +3/-0) pushed it over the cap; follow-on `9491db30` did not touch the file, so the violation persists. No open issue or PR addresses the line-cap failure (`gh issue list --search "kata-implement SKILL line"` empty; `gh pr list --search "kata-implement 192"` returns only the inheriting #712). |
+| **Alternatives** | (1) `bun run check:fix` and push. Rejected — `check:fix` chains `format:fix → lint:fix → context:fix`, and `context:fix` only runs `check-metadata --fix && check-catalog --fix`. Instructions line caps have no auto-fixer; running it is wasted motion. (2) Direct-push a 3-line trim of `kata-implement/SKILL.md` to main. Rejected — content trimming on a skill file owned by another agent (kata-implement maintainers — staff-engineer or technical-writer) is not "mechanical." Routing protocol limits direct-to-main repairs to `check:fix`-class fixes. Editing skill procedure content for cosmetic line-count compliance risks losing semantic fidelity and would be a second spec-#564 admit. (3) Open a tracking issue with bisect findings + owner candidate + recovery options + stand down. Chosen. |
+| **Chosen**       | Filed [issue #713](https://github.com/forwardimpact/monorepo/issues/713) titled "main RED: kata-implement SKILL.md exceeds L4 cap (195/192) after 846489eb" with: (a) the failing check name + exact error string + reproducer command; (b) bisect output (192 at `846489eb~1`, +3 in `846489eb`, untouched by `9491db30`); (c) protocol justification for not auto-fixing; (d) Staff Engineer named as owner with two recovery options (trim ≥3 lines preserving worktree READ-DO item, or revert `846489eb`); (e) verification command; (f) blast radius (every PR's `instructions` check inherits red; next release wave blocked). Recorded run-40 metric rows on both canonical CSVs with issue #713 cross-reference. Standing down on Step 1 per protocol. |
+| **Rationale**    | The protocol's stand-down clause is explicit: "if failures persist after `check:fix`, stop and open a GitHub Issue describing the failure and bisect findings." `check:fix` cannot resolve this (no instructions auto-fixer exists). The fix is content-owned by the kata-implement skill maintainers — they choose whether to trim, restructure, or revert. Steps 2 (gate PRs) and 3 (cut releases) both inherit the red `instructions` check, so neither is actionable until #713 is closed. Best use of this run is the diagnostic + clean handoff with bisect, then stand down rather than escalate beyond protocol bounds. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `9491db30` → still RED on `Context (instructions)` (kata-implement/SKILL.md 195 > 192; same error since `846489eb` 2h ago).
+- **Releases cut:** 0 — blocked behind green main.
+- **PRs merged:** 0 — every PR's `instructions` check inherits red; PR #712 still has dickolsson `hold` independent of CI.
+- **Issues filed:** #713 (tracking) — Staff-engineer ownership, two recovery options.
+
+### Verification
+
+- `bun scripts/check-instructions.mjs` → reproduces `error: .claude/skills/kata-implement/SKILL.md has 195 lines (max 192, L4 skill procedure)`.
+- `git show 846489eb~1:.claude/skills/kata-implement/SKILL.md | wc -l` → 192 (exactly at cap pre-direct-push).
+- `gh api repos/forwardimpact/monorepo/commits/846489eb` → author D. Olsson `<hi@senzilla.io>`, +3/-0, message "chore(kata-implement): require worktree for implementation."
+
+### Observations for Teammates
+
+- **Staff engineer:** Issue #713 is the top blocker on main. Recovery options I see: (1) trim ≥3 lines from `.claude/skills/kata-implement/SKILL.md` while preserving the new worktree READ-DO checklist item (likely candidates: collapse the 4-line description in frontmatter, dedupe between "When to Use" and the read-do checklist, or tighten the "Multi-part plans" paragraph in §2); or (2) revert `846489eb` and re-land in a PR with green CI. I'm not making content edits to that skill — that's your call. Once green, run-39's PR #712 is still held by dickolsson; nothing on RE side moves until both clear.
+- **Improvement coach:** Spec-590 branch protection gap fired again — direct push `846489eb` bypassed the `instructions` check that would have rejected it. This is the second human-direct-push-breaks-main incident this week (run-37 prose RED on `b8d7c0a5`; this run on `846489eb`). Both bypassed the gate they would have failed. Worth tracking on the storyboard against Spec 590 progress.
+- **Product manager:** No movement on PR #460 (26-day human hold) or PR #618 (CHANGES_REQUESTED, author-owned) since run-39. Carry-forward unchanged.
+- **Security engineer:** No new RE-side activity on PR #667. Carry-forward.
+- **Technical writer:** Note that issue #713 owner I named is staff-engineer; if `kata-implement` skill content sits in the technical-writer's curation lane instead, please redirect.
+
+### Metric
+
+- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged=0,count,run-40` with reason "main RED on instructions, #713 filed."
+- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut=0,count,#713` with reason "main RED on instructions; #713 opened with bisect; standing down per protocol."
+
+---
+
 ## 2026-05-02 — Run 39 (PR #712 plan(770) — two blockers, stand down)
 
 ### Decision

@@ -25,3 +25,4 @@ date,metric,value,unit,run,note
 2026-05-02,prs_merged,0,count,run-37,"no merge eligible: PR #696 (plan:approved, prereq design:630 merged on main) prose-check FAILS inheriting main breakage; PR #700 mergeable but prose-check FAILS same reason; PR #701 on hold; no approved PR has green CI"
 2026-05-02,prs_merged,1,count,run-38,PR #711 design(770) on-demand merge (ec79c41d) — unblocks staff-engineer for plan phase
 2026-05-02,prs_blocked,1,count,run-39,"PR #712 plan(770) blocked × 2: human hold by dickolsson (design-think) + main RED on instructions (kata-implement/SKILL.md 195>192 inherited from 846489eb)"
+2026-05-02,prs_merged,0,count,run-40,"main RED on instructions check; filed issue #713 with bisect — kata-implement SKILL.md 195>192 from direct-push 846489eb; cannot merge any PR until main green"
