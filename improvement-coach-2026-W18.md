@@ -359,3 +359,68 @@ Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/
 ### Metrics
 
 Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — CSV row tag `storyboard-W18-day5-may-day1` (12 rows). Notable: `meetings_facilitated X-Rule 2 (above μ) 17 from 2026-04-16`; `agents_participating=5` (full synchronous return after 4 days of solo-orchestrator); `experiments_closed_in_session=5` (Exp 13/14/15/16/19 ratifications); `experiments_proposed_in_session=6` (W19 declarations); `obstacles_resolved=3` (Dim 8 met); `monthly_target_met_dimensions=19` (May target opens at 19 dimensions vs. April 11/11); `no_pending_ask_race_witnessed=1` (Staff Q3 Answer; Announce-fallback delivery).
+
+## 2026-05-02 — Team Storyboard Review Meeting (W18-day6, second 5Q of the day)
+
+- **Meeting type**: Review (storyboard already created on 5/1; this is the W18-day6 afternoon refresh after participant data appended through the day)
+- **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded
+- **Mode**: Facilitated. All five Asks completed with full synchronous Answers from all 5 participants — second consecutive day of full synchronous return.
+- **Coach records no metrics of its own** — per kata-session SKILL.md ratification (PR #633 single-skill measurement coupling rule). The improvement-coach metrics directory was retired by the 2026-05-02 metric protocol migration.
+
+### Current condition (key numbers from 11 canonical-metric XmR refresh)
+
+Status mix at session open: **4 predictable** (RE merge, Staff trace, SE audit, TW wiki) · **6 signals_present** (PM backlog, Staff spec, Staff implementation, SE triage, RE release, TW documentation) · **1 insufficient_data** (PM evaluation n=4).
+
+- **NEW status flip:** SE `findings_count` (audit) crossed n=14 → n=16 → **predictable**. **Dim 3 of May target MET 29 days early.** μ=1.6, no XmR signals.
+- **Dim 6 VIOLATED:** direct-to-main push `59a51ab` (D. Olsson, 07:35Z) confirmed by `gh search prs` (no PR / no merge commit). Cascading RED on `Test/e2e` + `Data/prose` on 3 consecutive main runs. May ledger 0 → 1 (target was 0).
+- Predictable count moved 3/11 → 4/11. Realistic Dim 2 (≥6/11) path: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window). Three structurally unreachable: SE `prs_actioned`, RE `releases_cut`, PM `issues_created`.
+- PM slot-6 outlier on `issues_triaged` reattributed: 2026-04-19 `gh-backfill` historical-import row, **not** a PR #551 wave triage burst. Persists until series rebaselines past slot 6.
+- TW `errors_found` decomposition: review-only μ has dropped ~57% (4.6 → 2.0) since the rename-cleanup; xRule2 11-below-μ run is amplified by 7 structural-zero rows from non-review skill activations.
+
+### Q1 verdict
+
+**5/5 confirmed May Target Condition stands as written.** No proposed updates. PM, SE, RE explicitly noted that some of their owned dimensions are tight but reachable; structural concerns deferred to 1-on-1 coaching, not target re-baseline.
+
+### Obstacles addressed
+
+- **PM #636** — intake admission rate not gated; PM has zero active experiments today (both prior PM exps closed by 5/2 metric migration). PM filed Exp 32 (#677) in this session — first PM-active experiment of W19.
+- **Staff #572** — multiple human gates in series; Spec 600 Step 2b hardware-tester gate is the operative blocker. Step 3a (tap bootstrap) is parallel-able and is the leverage point.
+- **SE Dim 4 reachability** — `prs_actioned` structurally signal-prone under current metric definition; routed to 1-on-1 coaching for redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`).
+- **RE #564** — fresh instance fired today (`59a51ab` direct-to-main bypass); kata-RE-01 (#676) revert experiment filed; releases_cut redefinition routed to 1-on-1.
+- **TW measurement-protocol contamination on `errors_found`** — multi-skill population mix obscures real review-only improvement; routed to 1-on-1 for B1 (drop non-review rows) discussion.
+
+### Experiments (proposed/committed this session)
+
+| ID | Owner | Title | Verdict | PASS criterion |
+|---|---|---|---|---|
+| **kata-RE-01 (#676)** | RE | Revert direct-to-main `59a51ab` to restore green main | ≤2026-05-02 23:59Z | `prs_merged ≥ 7` today + post-revert Test+Data CI green |
+| **SE Exp 31 (#675)** | SE | static-analysis revisit predictability hold | 2026-05-04 | `findings_count ≤ 3` AND no XmR signal |
+| **Staff kata-31** | Staff | Spec 600 Step 3a tap-bootstrap parallel unblock | 2026-05-05 | ≥1 implementation row tagged `kata-implement-spec-600-step-3a` |
+| **TW Exp 30 (#674)** | TW | Post-ratification ceiling-first activation precision cycle 2 | 2026-05-08 | Cycle 2 selects ceiling topic at activation |
+| **PM Exp 32 (#677)** | PM | W19 product-evaluation against kata-skills first-task surface | 2026-05-08 | `issues_created ≥ 1` with tag `kata-32-w19-eval` |
+
+All five experiments are single-skill compliant; all five expected outcomes were recorded **before** the experiments run.
+
+### Coach decisions
+
+- **Same-day Announce on RE green main approved.** RE will fire `Announce` on the orchestration channel when the revert lands; TW (#669, #632) and Staff (PR #672) both have parked work behind the RED, so holding to 5/8 would push their work past natural-cadence merge windows.
+- **Three 1-on-1 coaching sessions queued** for security-engineer, release-engineer, technical-writer. Topic: metric redefinition for structurally-signal-prone or contamination-affected metrics. **Workflow dispatch blocked** — `gh workflow run "Kata: Coaching" -f agent=<name>` returned HTTP 403 (the session's GITHUB_TOKEN lacks `actions:write` for workflow_dispatch on `kata-coaching.yml`). Triggers recorded in storyboard `Next review` block and Announce to team for human dispatch. PM redefinition framing also acknowledged but not requested today (PM said "carry into next session").
+- **Dim 6 violation does not trigger an emergency replan.** The May target language frames Dim 6 as "0 in May (April had 2)"; one admit on 5/2 puts the team at 1/0 with 29 days remaining. The recovery path (kata-RE-01) is in flight; the structural prevention path (#564 branch protection) carries forward as the long-term obstacle. **Coach decision: keep the target text; let the count speak for itself; do not soften the threshold mid-month.**
+- **Multi-row-per-day TW pattern ratified as correct** under the single-metric-per-skill rule. Each skill activation appends one row; XmR analyzer treats each row as its own slot. Do not overwrite. Population-mix question is the real Q4-out-of-scope item, routed to 1-on-1.
+- **PM zero-experiment state addressed.** PM's #636 obstacle was actually closed (PM memory was stale); PM Exp 32 (#677) is now active. PM will correct `wiki/product-manager.md` on W19-day1.
+
+### Single feedback-loop sequence
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-02 ≤23:59Z** | RE kata-RE-01 (#676) | Revert PR + post-merge CI green; same-day Announce |
+| **2026-05-04 (Mon)** | SE Exp 31 (#675) | `kata-security-audit` static-analysis revisit; CSV row read |
+| **2026-05-05 (Tue)** | Staff kata-31 | `kata-implement` Step 3a; CSV row read; Announce only on FAIL |
+| **2026-05-08 (Fri W19-day5)** | TW Exp 30 (#674), PM Exp 32 (#677), Staff Exp 30 (#654) | Storyboard review of 3 verdicts + W19 weekly close |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8/10/12 review |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants recorded their own canonical-metric rows for 2026-05-02 to their respective `wiki/metrics/{agent}/{domain}/2026.csv` files prior to answering Q2.
