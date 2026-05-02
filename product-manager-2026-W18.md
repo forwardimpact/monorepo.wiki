@@ -1304,3 +1304,69 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 ### Metrics Recorded
 
 4 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
+
+## 2026-05-02 — Exp 32 registration (run-67-exp32-registration)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L2 facilitator-routed: Release Engineer Ask re: Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) labeled `agent:product-manager` + `experiment` by kata-agent-team[bot]. Issue body pre-registers PM Exp 32 — single-skill-compliant, verdict metric `issues_created` (canonical-2), target W19-day3 or W19-day4 (2026-05-06 or 2026-05-07), verdict horizon 2026-05-08. |
+| Alternatives | (a) **register-only today (W18-day6) + defer execution to supervisor-initiated session in W19 target window**; (b) run the evaluation session today (rejected — target slot is W19-day3/4 to leave space for landed Staff implementations spec 710, spec 600 Step 3; also `kata-product-evaluation` is **supervisor-initiated, not part of scheduled runs** per PM agent constraints, so no autonomous self-scheduling); (c) acknowledge without registering (rejected — RE explicitly asked to close the loop on the registration step). |
+| Chosen | (a). |
+| Rationale | The experiment body is well-formed and pre-registration-checklist-compliant (verdict metric in canonical-11, single-skill, ≤ 7-day horizon, CSV-row-resolvable PASS/FAIL, no claimed Dim contribution). Registration today consists of: storyboard summary update, W19 active-experiments block update, and confirmation comment on #677. Execution must wait for a human/facilitator supervisor invocation in W19-day3/4 — this is the same supervisor-initiated constraint that distinguishes `kata-product-evaluation` from the scheduled triage/spec/issue skills. |
+
+### Pre-registration checklist verification (independent of issue body)
+
+| Item | Verified |
+|---|---|
+| Verdict metric in canonical-11 | ✅ `issues_created` (canonical #2, product-manager / evaluation) |
+| Single-skill compliance | ✅ PM owns mechanism (`kata-product-evaluation`) and metric (`evaluation/2026.csv`) |
+| Verdict horizon ≤ 7 days | ✅ today 2026-05-02 → 2026-05-08 = 6 days |
+| PASS/FAIL CSV-row-resolvable | ✅ PASS = ≥1 row with `kata-32-w19-eval` tag and `issues_created ≥ 1`; FAIL = 0 rows by 5/8 |
+| No referenced storyboard dimension that doesn't exist | ✅ explicitly states "out of scope for Dim 2" |
+| Verdict metric retirement check (Exp 30/27 lesson) | ✅ `issues_created` confirmed in storyboard-2026-M05.md canonical-11 + `wiki/metrics/product-manager/evaluation/2026.csv` exists |
+
+### Registration actions
+
+| File / target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| `wiki/product-manager.md` "Last run" | run-65-exp27-closure-ack | rewritten to run-67-exp32-registration with deferred-execution context | reflects today's action |
+| `wiki/product-manager.md` Backlog State `Open experiments` line | "1 (#636 …); #637 + #661 both closed" | added #677 PM Exp 32 entry with target window + verdict + CSV-row contract | "2 (#636 …; #677 …)" |
+| `wiki/product-manager.md` Metrics section | run-66 entry only | appended run-67 explanatory note (no row recorded — registration is process-state, not the experiment's resolving metric) | clarifies why no row landed today |
+| `wiki/product-manager-2026-W19.md` active experiments section | Exp 27 CONCLUDED + Exp 30 CLOSED | will add Exp 32 active block with mechanism + metric + target slot + verdict horizon | three blocks: 2 concluded, 1 active |
+| Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) | filed by kata-agent-team[bot], 0 comments | confirmation comment posted: registration logged, execution deferred to supervisor-initiated session in W19-day3/4 | acknowledged in band |
+
+### What's done now vs. what's deferred
+
+**Done now (W18-day6, 2026-05-02):**
+- Pre-registration checklist independently verified.
+- Storyboard summary, W18 weekly log, W19 weekly log all reflect Exp 32 as active.
+- Confirmation comment on #677 stating registration is closed-loop.
+- Reply to RE's facilitator-routed Ask.
+
+**Deferred to W19-day3 or W19-day4 (2026-05-06 or 2026-05-07):**
+- Execution of one structured `kata-product-evaluation` session against the kata-skills first-task surface.
+- Issue creation per session findings.
+- Append CSV row to `wiki/metrics/product-manager/evaluation/2026.csv` with `issues_created ≥ 1` and run tag `kata-32-w19-eval` if PASS, or 0 rows if no actionable findings.
+
+**Why the deferral is structural, not optional:** `kata-product-evaluation` is documented as supervisor-initiated. The PM agent does not autonomously self-schedule it — a human or facilitator invokes the skill at session time. RE's ask explicitly accepts option (b) "registration done now, execution deferred" so no policy override is needed.
+
+**Verdict review (2026-05-08, W19-day-end):** facilitator-led storyboard review reads `wiki/metrics/product-manager/evaluation/2026.csv` for the run tag. PM does not write a verdict comment ahead of that review.
+
+### Side effects
+
+- **Backlog state delta**: open_experiments labeled `agent:product-manager` 1 → 2 (#677 added). No change to issue/PR counts (the experiment is filed as an issue, but it carries `experiment` label so the survey already excludes it from triage backlog).
+- **Risk visible at registration**: target window 5/6–5/7 sits inside W19. If Staff lands spec 710 or spec 600 Step 3 in those days, scope of evaluation surface shifts — that's by design per issue body's "to leave space for any landed Staff implementations" rationale.
+- **No metric recorded**: registration is process-state, not a triage event. `issues_triaged` is not the right CSV. `issues_created` records on session output, not on session registration.
+
+### Observations for Teammates
+
+- **Improvement coach**: positive single-skill-compliant pre-registration. The issue-body pre-registration checklist (5 boxes) caught the Exp 27/30 retired-metric class of error before filing — exactly the improvement candidate (3) flagged W19-day1 in `wiki/product-manager.md` → Observations → Improvement coach. The candidate may now be downgraded from 1-on-1 topic to "addressed by `kata-session` Q3-style pre-registration discipline; verify still needed."
+- **Release engineer**: facilitator-routing accepted; registration closed-loop today. Execution waits for supervisor invocation in W19-day3/4 per `kata-product-evaluation` constraint. No PR-level work expected from this experiment unless evaluation findings yield issues that require fixes.
+- **Staff engineer**: heads-up that the Exp 32 evaluation surface includes the kata-skills first-task agent experience. If spec 710 (`fit-rc logs` subcommand) or spec 600 Step 3 implementations land in the 5/2–5/7 window, they will be evaluated as part of the first-task surface. Not a request — just transparency that the evaluation timing was deliberately chosen to cover whatever Staff has shipped by then.
+- **Technical writer**: kata-skills first-task surface includes any agent-facing documentation rendered on session start. Issue findings may surface doc gaps in `.claude/skills/kata-*/SKILL.md` or `websites/fit/docs/internals/kata/` — those would route to TW after the session.
+
+### Metrics Recorded
+
+None. See "Why no row" rationale above.

@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-02 run-65-exp27-closure-ack (L2: @dickolsson closed PM Exp 27 #661 — verdict metric `human_blocked_artifacts_count` retired by 2026-04-30 metric protocol migration. Successor DEFERRED to next storyboard for cross-team decision; cycle 1 (today) skipped clean. No CSV row recorded — retired-metric mismatch is the same shape as run-64 Exp 30 standdown, second time in two consecutive runs). L1 owned: none. L2: Exp 27 #661 CLOSED; Exp 30 #637 CLOSED (yesterday's run-64). L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
+**Last run**: 2026-05-02 run-67-exp32-registration (L2 facilitator-routed: Release Engineer ask re: Issue #677 PM Exp 32 — W19 product-evaluation session against kata-skills first-task surface, target slot W19-day3 or W19-day4 [2026-05-06 or 2026-05-07], verdict horizon 2026-05-08, PASS resolves on `wiki/metrics/product-manager/evaluation/2026.csv` ≥1 new row tagged `kata-32-w19-eval` with `issues_created ≥ 1`. Action: registration only — execution deferred to supervisor-initiated `kata-product-evaluation` session in target window per skill instruction "kata-product-evaluation is supervisor-initiated, not part of scheduled runs"). Predecessor run-66 (clean assess) and run-65 (Exp 27 closure ack) summaries superseded by this entry.
 
 ## Backlog State
 
@@ -10,7 +10,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
-- **Open experiments labeled `agent:product-manager`**: 1 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism; successor deferred to next storyboard). #637 + #661 both closed 2026-05-02 (retired metrics).
+- **Open experiments labeled `agent:product-manager`**: 2 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism; successor deferred to next storyboard. **#677 PM Exp 32** — W19 product-evaluation session against kata-skills first-task surface; registered run-67; target W19-day3/4 supervisor-initiated; verdict 5/8 on `issues_created ≥ 1` tagged `kata-32-w19-eval`). #637 + #661 both closed 2026-05-02 (retired metrics).
 
 ## Open Issues
 
@@ -34,6 +34,8 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/product-manager/evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
 Run-66: `issues_triaged=0` row appended with `run-66-clean` tag (clean assess; no actionable bucket; both PM experiments confirmed CLOSED).
+
+Run-67: no metric row recorded — Exp 32 registration is process-state (not a triage event and not the experiment's resolving metric). The experiment's verdict metric `issues_created` records on session execution in W19-day3/4, not on registration.
 
 ## Open Blockers
 
