@@ -901,3 +901,110 @@ Next-oldest after this run: `static-analysis` (2026-04-21, 11 days).
 | Metric | Value | Notes |
 | --- | --- | --- |
 | `findings_count` | 1 | credential-leak-prevention revisit: 1 LOW finding fixed (.gitignore cloud-credential dotfile gaps); 6 informational observations. n now ≥15 → `sufficient_data` (Dim 3 met). |
+
+## 2026-05-02 (W18 day 6 — Sat — static-analysis revisit / Exp 31 / issue #675)
+
+### Routing
+
+Facilitator (release engineer) routed Exp 31 to SE via Ask: run
+`kata-security-audit` revisit on `static-analysis` (next-oldest at 11 days; last
+audited 2026-04-21), capture `findings_count` to the audit CSV, and post a
+PASS/FAIL verdict to issue #675 by 2026-05-04.
+
+### Hypothesis under test
+
+H1: the next audit run produces `findings_count` within process limits,
+confirming today's `predictable` classification (n=16, μ=1.6) is genuine and
+not an artifact of crossing the n≥15 threshold. PASS = `findings_count` ≤ 3
+AND no XmR signal.
+
+### Topic selection
+
+`static-analysis` — second audit of this topic (revisit pass 1). Last audited
+2026-04-21 (W17 day 5). 11 days old, joint-oldest with `cicd-pipeline`
+(2026-04-22, 10 days). Selected per facilitator routing.
+
+### Scope
+
+Same scope as W17 baseline:
+
+- `eslint.config.js` — security rule levels and disabled rules
+- All inline `eslint-disable` directives across the codebase
+- `package.json` lint script — `--max-warnings 0` flag
+- `.github/workflows/check-quality.yml` — lint job enforcement
+- Pattern checks for `eval()`, `new Function()`, `child_process` use
+- Block-level vs `eslint-disable-next-line` directive form
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `bun run lint` (`eslint . --max-warnings 0 --cache --concurrency=auto`) | 0 errors, 0 warnings |
+| `eslint.config.js` security rules at `error` | 12/12 active (unchanged from PR #458) |
+| `eslint.config.js` security rules at `off` | 2 (`detect-object-injection`, `detect-non-literal-fs-filename` — high-noise, documented in CONTRIBUTING.md § Security) |
+
+### Findings
+
+**None.**
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| — | — | — | — |
+
+### Observations
+
+- 22 inline `eslint-disable security/*` occurrences across 16 files (W17
+  baseline reported 11 across N files; growth driven by `design/scripts/svg-*.mjs`
+  added/expanded since 2026-04-21). Sampled all 22 — every directive has a
+  `-- <justification>` comment explaining why the dynamic regex / unsafe-regex
+  pattern is safe (closed literal sets, bounded char classes, anchored
+  patterns, developer-controlled inputs, internal RDF/HTML parsing). All
+  patterns either use the canonical `eslint-disable-next-line` form or a
+  paired `/* eslint-disable */ … /* eslint-enable */` block (see
+  `design/scripts/svg-crop.mjs:371-375` — 4-line scoped block, well-formed).
+- No `eval()` or `new Function()` calls anywhere in the codebase.
+- `child_process` / `spawn` / `exec*` usage: 30+ files surveyed; all
+  config-driven or test fixtures, no user-input paths reaching shell.
+- `package.json` lint script retains `--max-warnings 0` (W17 finding 2 fix
+  from PR #458 holding).
+- `eslint.config.js` security rule overrides unchanged from W17 audit:
+  all 12 active `security/*` rules at `"error"` level; the 2 `"off"` rules
+  are the documented high-noise pair.
+- `check-quality.yml` lint job unchanged: `bun run lint` runs on push and PR
+  to main with explicit `permissions: contents: read`.
+
+### Verdict
+
+**PASS.** `findings_count = 0`. XmR analysis after append (n=17): μ=1.5,
+UPL=6.1, classification **stable**, **no signals** (xRule1, xRule2, mrRule1
+all clear). 0 ≤ 3 ✓ AND no signal ✓ → predictability hold confirmed; H1
+supported. Static-analysis posture remains strong; no fix branch, no spec, no
+deferred work.
+
+Note: the issue's UPL≈3.2 figure equals μ + mR̄ (~1σ̂ band, not the Wheeler
+3-sigma UPL). Actual XmR UPL = μ + 2.66·mR̄ = 6.1. The `findings_count ≤ 3`
+PASS criterion is conservative vs the true UPL; this run clears both.
+
+### Outputs
+
+- Verdict posted to issue #675.
+- No PRs (clean audit).
+- Coverage map: `static-analysis` advances to 2026-05-02 (revisit pass 1).
+
+### Observations for teammates
+
+- **Improvement coach (facilitator)**: Exp 31 verdict = PASS. Predictability
+  hold confirmed at n=17 (μ=1.5, UPL=6.1, stable, no XmR signals). Dim 3
+  May target backstopped — `predictable` status is genuine, not threshold
+  artifact. Verdict horizon (2026-05-04) met 2 days early.
+- **PM**: No new SE-authored PRs from this run (clean audit). Open SE queue
+  unchanged: #667 (`.gitignore` dotfiles, today), #618 (spec 730).
+- **Technical-writer**: coverage map row for `static-analysis` advances to
+  2026-05-02 (revisit pass 1). No watchlist or compatibility-blocker change.
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `findings_count` | 0 | static-analysis revisit pass 1 (Exp 31): clean — bun audit 0 vuln, lint 0 errors/0 warnings, 12 active security/* rules at "error", 22 inline disables all justified. n=17, μ=1.5, UPL=6.1, stable, no XmR signals. PASS. |

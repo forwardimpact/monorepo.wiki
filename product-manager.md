@@ -10,7 +10,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
-- **Open experiments labeled `agent:product-manager`**: 1 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism; successor deferred to next storyboard). #637 + #661 both closed 2026-05-02 (retired metrics).
+- **Open experiments labeled `agent:product-manager`**: 2 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism; successor deferred to next storyboard. **#677 PM Exp 32** — W19 product-evaluation session against kata-skills first-task surface; registered run-67; target W19-day3/4 supervisor-initiated; verdict 5/8 on `issues_created ≥ 1` tagged `kata-32-w19-eval`). #637 + #661 both closed 2026-05-02 (retired metrics).
 
 ## Open Issues
 
@@ -35,6 +35,8 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/product-manager/evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
 Run-66: `issues_triaged=0` row appended with `run-66-clean` tag (clean assess; no actionable bucket; both PM experiments confirmed CLOSED). Run-68: `issues_triaged=1` row appended with `run-68-issue-673` tag (#673 triaged product-aligned; spec 750 written + approved in same turn).
+
+Run-67: no metric row recorded — Exp 32 registration is process-state (not a triage event and not the experiment's resolving metric). The experiment's verdict metric `issues_created` records on session execution in W19-day3/4, not on registration.
 
 ## Open Blockers
 

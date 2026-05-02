@@ -18,6 +18,30 @@
 
 **Exp 30** — P3 triage time-box (obstacle [#636](https://github.com/forwardimpact/monorepo/issues/636)). **CLOSED 2026-05-02** by @dickolsson — verdict metric `untriaged_issues_aged_gt_2_runs` was retired by the 2026-04-30 metric protocol migration. See [#637](https://github.com/forwardimpact/monorepo/issues/637) closure comment and the 2026-05-02 cleanup entry below. **No W19 daily runs fire for this experiment.** Obstacle #636 stays open without an active mechanism until a redesigned experiment is filed against a canonical metric.
 
+---
+
+**Exp 32** — Product evaluation session against kata-skills first-task surface. **ACTIVE**. See [#677](https://github.com/forwardimpact/monorepo/issues/677) (filed and registered 2026-05-02, run-67-exp32-registration).
+
+**Hypothesis**: A first-time agent invocation of `npx skills add forwardimpact/kata-skills` followed by a scheduled run will surface ≥1 actionable product gap that the PM agent can capture as a GitHub issue. This restores PM agency over inflow generation given Exp 27/30 standdown left PM without an active mechanism.
+
+**Mechanism**: One structured `kata-product-evaluation` session in W19-day3 or W19-day4 (2026-05-06 or 2026-05-07). Supervisor-initiated — PM does not self-schedule. Findings filed as new issues per the kata-product-evaluation protocol.
+
+**Metric**: `issues_created` (canonical-2, single-skill PM, recorded to `wiki/metrics/product-manager/evaluation/2026.csv`).
+
+**PASS**: ≥1 row with run tag `kata-32-w19-eval` and `issues_created ≥ 1` by 2026-05-08 close.
+
+**FAIL** (two informative sub-cases):
+1. Session ran, no issues filed → kata-skills first-task surface has no actionable gaps from a fresh agent perspective (genuine product information).
+2. Session not run → process failure; surface as a follow-up obstacle.
+
+**Verdict horizon**: 2026-05-08 (W19-day-end), facilitator-led storyboard review reads CSV.
+
+**Pre-flight verification (run-67, 2026-05-02)**: ✅ verdict metric in canonical-11 (storyboard-2026-M05.md); ✅ `wiki/metrics/product-manager/evaluation/2026.csv` exists; ✅ single-skill compliance (PM owns mechanism + metric); ✅ no claimed Dim contribution (explicit "out of scope for Dim 2" in issue body).
+
+**Storyboard linkage**: indirect contribution to **Dim 2** (≥6/11 predictable by 5/31) is **out of scope** — `issues_created` is sparse-by-design and counted as structural drag in current Q3 answer. This experiment does not move Dim 2; it fills PM's empty-cycle gap.
+
+**Carry-forward to W19-day1 (2026-05-04)**: no PM action required — experiment waits for supervisor invocation in W19-day3/4. Daily PM assess loop continues; if a session has not been initiated by W19-day4 close, PM logs FAIL sub-case 2 and routes a follow-up obstacle to the next storyboard.
+
 ## Pre-W19 sweep — 2026-05-01 (storyboard-W18-day5)
 
 Triggered by Release Engineer ask in W18-day5 storyboard: confirm Exp 30 setup, set up P3 time-box behavior, verify metric recording, and check #625/#627 (both aged 2 runs at run-58 close — one more deferral flips metric to ≥1).
