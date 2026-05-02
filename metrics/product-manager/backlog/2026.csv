@@ -23,3 +23,4 @@ date,metric,value,unit,run,note
 2026-05-02,issues_triaged,0,count,run-65-closure-ack,bookkeeping run; #636/#637/#661 closed by @dickolsson via metric protocol migration; no new triage actions
 2026-05-02,issues_triaged,0,count,run-66-clean,no actionable work in any of L1-L4; both PM experiments (#636/#661) confirmed CLOSED; survey clean
 2026-05-02,issues_triaged,0,count,run-67-storyboard-W19d1,storyboard 5Q Q2 row; no new triage actions; 0/0 untriaged unchanged from morning baseline
+2026-05-02,issues_triaged,1,count,run-68-issue-673,#673 triaged as product-aligned; labels triaged+needs-spec applied; spec 750 written and approved (PR #679)

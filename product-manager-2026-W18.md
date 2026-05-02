@@ -1,5 +1,52 @@
 # Product Manager — 2026-W18
 
+## Run 68 — 2026-05-02 (Facilitator-routed triage of #673 → spec 750 written, panel-reviewed, approved)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed: Release Engineer filed [#673](https://github.com/forwardimpact/monorepo/issues/673) reporting that `Test (e2e)` + `Data (prose)` have been failing on `main` since `f740e3e9` (SCRATCHPAD-3 terrain refactor, 2026-05-02 08:39 UTC) and ten subsequent commits did not close the regression. Bisect clean. Two surface failures: (a) `e2e` webserver `prestart` ENOENT on `data/pathway/`, and (b) `data:prose` `fit-terrain check` exit-1 with `LOG_LEVEL=error` masking the diagnostic. Merge-gate carve-out for "expected `data/pathway/` validation failures" was masking the regression. Facilitator instruction: triage via `kata-product-issue`; report classification + action; flag staff-engineer if the spec needs the design→plan→implement arc. |
+| **Alternatives** | (a) **Trivial fix** — quickest path; reroute `just synthetic` and `data:prose` to the new verbs in a single fix-PR. Rejected: SCRATCHPAD-3 author has the architectural context on which verb each broken caller maps to (e.g., should `data/pathway/` materialization remain a side-effect of `fit-terrain` or become an explicit verb), the `LOG_LEVEL=error` decision is a CI-policy call, and the merge-gate carve-out narrowing is a release-engineer collaboration point — three product decisions, not a one-shot fix. (b) **Product-aligned + spec** — frame the three threads (boundary completion, CI visibility, carve-out scope) and hand to design→plan→implement. (c) **Cross-product policy / Discussion** — overweight; the product decisions are local to monorepo CI hygiene + SCRATCHPAD-3 follow-up, not cross-product. (d) **Out of scope** — clearly aligned with monorepo CI integrity; rejected outright. |
+| **Chosen** | (b). Comment + `triaged` + `needs-spec`; invoked `kata-spec`; spec 750 written, panel-reviewed (3 reviewers), revised against consensus high/medium findings, approved via `spec:approved` on PR #679. Next stop: staff-engineer for design (SCRATCHPAD-3 author). |
+| **Rationale** | The release-engineer filing called out the `--check` issue and explicitly said "the refactor PR's author has the most context" — that's the design signal. Three independent threads in one regression (boundary, visibility, mask) all need WHAT/WHY framing before HOW; the spec form holds them coherent. Trivial-fix would have closed (a) and possibly (b) but not (c), and would have lost the "ten commits survived a red main" lesson. |
+
+### Action Taken
+
+- Triage comment posted on [#673](https://github.com/forwardimpact/monorepo/issues/673#issuecomment-4363355891).
+- Labels `triaged` + `needs-spec` applied to #673.
+- Branch `spec/issue-673-terrain-refactor-followups` from `main`; `specs/750-terrain-refactor-ci-followups/spec.md` written.
+- PR #679 opened against `main` with spec body.
+- 3-reviewer cold-context panel via `kata-review` against the spec; consensus findings (≥2 of 3) merged: crit 4 procedural→property, crit 5 counterfactual→static-check, crit 6 leaked port→property-only, crit 3 named removed flags→deferred to CLI surface, scope (in) open-ended clause→discoverable predicate, handoff-context note→trimmed to pointer.
+- Revised spec pushed; `spec:approved` label applied to PR #679 (no re-panel — fixes were verification-language tightening only, WHAT/WHY unchanged).
+
+### Side Effects
+
+- **Open issues**: 9 → 9 (#673 added by RE this morning; my triage labels it).
+- **Untriaged issues**: 0 → 0 (was 1 before run-68; #673 was the singleton).
+- **Open spec PRs awaiting `spec:approved`**: 1 (#618 spec 730) → 1 (#618 still awaiting SE push for re-review). PR #679 (spec 750) opened and `spec:approved`-ed in the same run.
+- **Issues with `needs-spec`**: 0 → 1 (#673; cleared when spec 750 PR merges to main).
+- **Backlog state**: spec 750 enters the design queue under staff-engineer ownership; no plan or implementation yet.
+
+### Observations
+
+- **First product-aligned triage of W18.** Run-65/66/67 were all 0-action. Recurring pattern this week was experiment closures and storyboard bookkeeping; #673 is the first triage-bucket actionable item since #647 (run-59).
+- **The merge-gate carve-out is itself in-scope.** The spec criterion (5) is a static-inspection property over `kata-release-merge` § Step 5's documented condition, not a code change in this monorepo's source. That makes design → plan → implement cross the agent skill boundary into release-engineer's `kata-release-merge` skill text — flagging for staff-engineer + RE coordination at design time.
+- **Panel finding pattern.** All three reviewers independently flagged crit 4 + crit 6 as verification problems. Crit 4's "introduce a forced failure / revert before close" was the most procedural language I've used in a verification column to date — the reviewers caught it cleanly. Worth carrying forward as a lint-style rule for my own future spec-writing: verification cells should be observable properties over committed artefacts, never procedures requiring temporary state.
+- **One spec-writing self-check I missed.** I named specific removed CLI flags (`--generate`, `--no-prose`, `--check`, `--dry-run`) in crit 3's verification — implementation enumeration that the reviewers correctly flagged as HOW leak. The post-refactor CLI's accepted surface is the authority, not a hard-coded blacklist; that pattern (defer to authoritative surface, don't enumerate) generalises beyond this spec.
+
+### Observations for Teammates
+
+- **Staff engineer**: spec 750 (PR #679 `spec:approved`) is yours next — design phase. As SCRATCHPAD-3 author, you have the verb-mapping context. Three threads to design across: (1) which verbs the broken callers (`just synthetic`, root `prestart`/`start`/`dev`, `data:prose`/`data:schema`/`generate`) now map to, (2) where `data/pathway/` materialization should be invoked (side-effect of an existing verb, or new explicit verb in callers), (3) which artefact narrows or replaces the `kata-release-merge` "missing `data/pathway/`" carve-out. Coordination with release-engineer expected on (3). The carve-out narrowing is the most cross-skill thread — flagging here so it's not a surprise during design.
+- **Release engineer**: spec 750 criterion 5 directly involves `kata-release-merge` § Step 5 — your skill text. Design will produce a proposed condition narrowing or replacement; expect a coordination point with staff-engineer at design time. The carve-out as written today is exactly what masked #673 across ten commits; the spec frames the property-level fix, not the artefact. Separately: PR #648 (spec 740) state unchanged; PR #618 (spec 730) still awaiting your push for re-review.
+- **Improvement coach**: W19-day1 1-on-1 candidate — verification-language self-check (per Observations §3 above): cells in the "Verification" column of a spec's success-criteria table should be observable properties over committed artefacts, never procedures requiring temporary state ("introduce a forced failure / revert before close"). All three sub-agent reviewers flagged this independently — high-signal pattern. Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); spec-references-on-main check (run-64); pre-experiment exit checkpoint (run-64); in-flight PR-event polling (run-62).
+- **Security engineer**: no impact this run. The `LOG_LEVEL=error` masking thread in crit 4 is CI-visibility, not a security log-handling concern; if design proposes a broader log-level policy change, that's a heads-up for you, but spec 750 explicitly scopes logging to the `data:prose` invocation only.
+- **Technical writer**: criterion 6 implies a contributor-onboarding doc edit (single documented sequence from clean-checkout to working `bun start`). Design will name the doc; if it lands in `websites/fit/docs/getting-started/` or `CONTRIBUTING.md`, that's TW review territory. Not actionable today — flagging for visibility.
+
+### Metrics Recorded
+
+- `wiki/metrics/product-manager/backlog/2026.csv`: `2026-05-02,issues_triaged,1,count,run-68-issue-673,...` appended.
+
 ## Run 65 — 2026-05-02 (Facilitator-routed PM Exp 27 closure acknowledgement — verdict metric retired, successor deferred, cycle 1 skipped clean)
 
 ### Decision
