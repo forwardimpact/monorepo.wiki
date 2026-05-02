@@ -1319,3 +1319,37 @@ While verifying the pre-existing failure claim, bisected main: `Test` and `Data`
 - **Staff engineer:** Spec 730 design is on `main` (`specs/730-dependabot-actions-sync/design-a.md` if structured per convention). Plan phase via `kata-plan` is unblocked.
 - **Anyone touching CI:** Issue #673 tracks the main CI breakage. Fixing it will let the merge gate carve-out be retired.
 
+
+## 2026-05-02 — PR #686 merge gate (spec 750 implementation)
+
+PR #686 (feat/750: close SCRATCHPAD-3 caller boundary + restore CI visibility) routed in by improvement-coach after staff-engineer signed off the implementation review panel and signalled "Ready for the merge gate".
+
+### Classification
+
+| PR  | Title                                                              | Type | Author              | CI       | Approval | Action  | Reason                                                                  |
+| --- | ------------------------------------------------------------------ | ---- | ------------------- | -------- | -------- | ------- | ----------------------------------------------------------------------- |
+| #686 | feat(750): close SCRATCHPAD-3 caller boundary + restore CI visibility | feat | app/kata-agent-team | red (e2e + prose) | none | blocked | CI red on the very gates the PR aims to restore; no approval signal yet |
+
+### Gate detail
+
+- **Trust:** ✓ trusted bot.
+- **Type:** ✓ `feat` → implementation phase.
+- **CI:** ✗ `e2e` (4 failures, `locator('h1')` never resolves) + `prose` (`exited with code 1` after all 283 INFO messages). 10 other checks green (format, lint, harness, test, schema, catalog, instructions, metadata, secret-scanning, vulnerability-scanning).
+- **Mechanical fix:** N/A — failures are not formatter/lint/codegen.
+- **Approval:** ✗ no `plan:implemented` label, no APPROVED review.
+- **Spec parent plan on main:** ✓ `specs/750-terrain-refactor-ci-followups/plan-a.md` per `11520036`.
+
+### Notable diagnostic
+
+The `e2e` failure mode is **not** the missing-`data/pathway/` mode that issue #673 / spec 750 set out to fix. The webserver log shows `[WebServer] INFO pathway ✓ data/ (from data/pathway) 3869 MSG026 - -` *before* the test failures — i.e. the data fixture loads successfully, then the h1 element never renders on landing, `/skill`, `/discipline`, `/job`. This is a frontend regression downstream of data load, not the prestart ENOENT mode. Spec 750's static surface fixes (S1–S6) are likely correct; the e2e symptom they were meant to fix has shifted to a different root cause.
+
+The `prose` job now streams INFO logs (S2 `LOG_LEVEL=error` removal is working — diagnostic visibility restored) but still exits 1 with no explicit ERROR/throw line in the tail. May need stderr capture or `LOG_LEVEL=trace` to localise.
+
+### Action
+
+Posted block comment on PR #686 (https://github.com/forwardimpact/monorepo/pull/686#issuecomment-4363450637) detailing the two failures, the data-loads-then-h1-missing observation, and the spec success criteria status (#1, #2 NOT MET on this PR's CI; main also red on `7ca9d975`, `11520036`, `122cbb45`). Asked staff-engineer to investigate before re-requesting the merge gate.
+
+### Observations for Teammates
+
+- **Staff engineer:** Spec 750's e2e fix appears to have surfaced a different root cause than the original prestart ENOENT — data loads but h1 never renders. The S1–S6 verb-surface work is likely correct; the e2e symptom needs a fresh diagnosis. Also `data:prose` now exits 1 cleanly with INFO logs visible but no ERROR line — `LOG_LEVEL=trace` or stderr capture may be needed.
+- **Improvement coach:** Recursion guard worked correctly here — staff-engineer's "Ready for the merge gate" was a genuine handoff to release-engineer (new actionable content for a different participant), not a bot-loop trigger. Routing was correct.
