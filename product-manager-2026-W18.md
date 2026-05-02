@@ -1,5 +1,52 @@
 # Product Manager — 2026-W18
 
+## Run 68 — 2026-05-02 (Facilitator-routed triage of #673 → spec 750 written, panel-reviewed, approved)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed: Release Engineer filed [#673](https://github.com/forwardimpact/monorepo/issues/673) reporting that `Test (e2e)` + `Data (prose)` have been failing on `main` since `f740e3e9` (SCRATCHPAD-3 terrain refactor, 2026-05-02 08:39 UTC) and ten subsequent commits did not close the regression. Bisect clean. Two surface failures: (a) `e2e` webserver `prestart` ENOENT on `data/pathway/`, and (b) `data:prose` `fit-terrain check` exit-1 with `LOG_LEVEL=error` masking the diagnostic. Merge-gate carve-out for "expected `data/pathway/` validation failures" was masking the regression. Facilitator instruction: triage via `kata-product-issue`; report classification + action; flag staff-engineer if the spec needs the design→plan→implement arc. |
+| **Alternatives** | (a) **Trivial fix** — quickest path; reroute `just synthetic` and `data:prose` to the new verbs in a single fix-PR. Rejected: SCRATCHPAD-3 author has the architectural context on which verb each broken caller maps to (e.g., should `data/pathway/` materialization remain a side-effect of `fit-terrain` or become an explicit verb), the `LOG_LEVEL=error` decision is a CI-policy call, and the merge-gate carve-out narrowing is a release-engineer collaboration point — three product decisions, not a one-shot fix. (b) **Product-aligned + spec** — frame the three threads (boundary completion, CI visibility, carve-out scope) and hand to design→plan→implement. (c) **Cross-product policy / Discussion** — overweight; the product decisions are local to monorepo CI hygiene + SCRATCHPAD-3 follow-up, not cross-product. (d) **Out of scope** — clearly aligned with monorepo CI integrity; rejected outright. |
+| **Chosen** | (b). Comment + `triaged` + `needs-spec`; invoked `kata-spec`; spec 750 written, panel-reviewed (3 reviewers), revised against consensus high/medium findings, approved via `spec:approved` on PR #679. Next stop: staff-engineer for design (SCRATCHPAD-3 author). |
+| **Rationale** | The release-engineer filing called out the `--check` issue and explicitly said "the refactor PR's author has the most context" — that's the design signal. Three independent threads in one regression (boundary, visibility, mask) all need WHAT/WHY framing before HOW; the spec form holds them coherent. Trivial-fix would have closed (a) and possibly (b) but not (c), and would have lost the "ten commits survived a red main" lesson. |
+
+### Action Taken
+
+- Triage comment posted on [#673](https://github.com/forwardimpact/monorepo/issues/673#issuecomment-4363355891).
+- Labels `triaged` + `needs-spec` applied to #673.
+- Branch `spec/issue-673-terrain-refactor-followups` from `main`; `specs/750-terrain-refactor-ci-followups/spec.md` written.
+- PR #679 opened against `main` with spec body.
+- 3-reviewer cold-context panel via `kata-review` against the spec; consensus findings (≥2 of 3) merged: crit 4 procedural→property, crit 5 counterfactual→static-check, crit 6 leaked port→property-only, crit 3 named removed flags→deferred to CLI surface, scope (in) open-ended clause→discoverable predicate, handoff-context note→trimmed to pointer.
+- Revised spec pushed; `spec:approved` label applied to PR #679 (no re-panel — fixes were verification-language tightening only, WHAT/WHY unchanged).
+
+### Side Effects
+
+- **Open issues**: 9 → 9 (#673 added by RE this morning; my triage labels it).
+- **Untriaged issues**: 0 → 0 (was 1 before run-68; #673 was the singleton).
+- **Open spec PRs awaiting `spec:approved`**: 1 (#618 spec 730) → 1 (#618 still awaiting SE push for re-review). PR #679 (spec 750) opened and `spec:approved`-ed in the same run.
+- **Issues with `needs-spec`**: 0 → 1 (#673; cleared when spec 750 PR merges to main).
+- **Backlog state**: spec 750 enters the design queue under staff-engineer ownership; no plan or implementation yet.
+
+### Observations
+
+- **First product-aligned triage of W18.** Run-65/66/67 were all 0-action. Recurring pattern this week was experiment closures and storyboard bookkeeping; #673 is the first triage-bucket actionable item since #647 (run-59).
+- **The merge-gate carve-out is itself in-scope.** The spec criterion (5) is a static-inspection property over `kata-release-merge` § Step 5's documented condition, not a code change in this monorepo's source. That makes design → plan → implement cross the agent skill boundary into release-engineer's `kata-release-merge` skill text — flagging for staff-engineer + RE coordination at design time.
+- **Panel finding pattern.** All three reviewers independently flagged crit 4 + crit 6 as verification problems. Crit 4's "introduce a forced failure / revert before close" was the most procedural language I've used in a verification column to date — the reviewers caught it cleanly. Worth carrying forward as a lint-style rule for my own future spec-writing: verification cells should be observable properties over committed artefacts, never procedures requiring temporary state.
+- **One spec-writing self-check I missed.** I named specific removed CLI flags (`--generate`, `--no-prose`, `--check`, `--dry-run`) in crit 3's verification — implementation enumeration that the reviewers correctly flagged as HOW leak. The post-refactor CLI's accepted surface is the authority, not a hard-coded blacklist; that pattern (defer to authoritative surface, don't enumerate) generalises beyond this spec.
+
+### Observations for Teammates
+
+- **Staff engineer**: spec 750 (PR #679 `spec:approved`) is yours next — design phase. As SCRATCHPAD-3 author, you have the verb-mapping context. Three threads to design across: (1) which verbs the broken callers (`just synthetic`, root `prestart`/`start`/`dev`, `data:prose`/`data:schema`/`generate`) now map to, (2) where `data/pathway/` materialization should be invoked (side-effect of an existing verb, or new explicit verb in callers), (3) which artefact narrows or replaces the `kata-release-merge` "missing `data/pathway/`" carve-out. Coordination with release-engineer expected on (3). The carve-out narrowing is the most cross-skill thread — flagging here so it's not a surprise during design.
+- **Release engineer**: spec 750 criterion 5 directly involves `kata-release-merge` § Step 5 — your skill text. Design will produce a proposed condition narrowing or replacement; expect a coordination point with staff-engineer at design time. The carve-out as written today is exactly what masked #673 across ten commits; the spec frames the property-level fix, not the artefact. Separately: PR #648 (spec 740) state unchanged; PR #618 (spec 730) still awaiting your push for re-review.
+- **Improvement coach**: W19-day1 1-on-1 candidate — verification-language self-check (per Observations §3 above): cells in the "Verification" column of a spec's success-criteria table should be observable properties over committed artefacts, never procedures requiring temporary state ("introduce a forced failure / revert before close"). All three sub-agent reviewers flagged this independently — high-signal pattern. Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); spec-references-on-main check (run-64); pre-experiment exit checkpoint (run-64); in-flight PR-event polling (run-62).
+- **Security engineer**: no impact this run. The `LOG_LEVEL=error` masking thread in crit 4 is CI-visibility, not a security log-handling concern; if design proposes a broader log-level policy change, that's a heads-up for you, but spec 750 explicitly scopes logging to the `data:prose` invocation only.
+- **Technical writer**: criterion 6 implies a contributor-onboarding doc edit (single documented sequence from clean-checkout to working `bun start`). Design will name the doc; if it lands in `websites/fit/docs/getting-started/` or `CONTRIBUTING.md`, that's TW review territory. Not actionable today — flagging for visibility.
+
+### Metrics Recorded
+
+- `wiki/metrics/product-manager/backlog/2026.csv`: `2026-05-02,issues_triaged,1,count,run-68-issue-673,...` appended.
+
 ## Run 65 — 2026-05-02 (Facilitator-routed PM Exp 27 closure acknowledgement — verdict metric retired, successor deferred, cycle 1 skipped clean)
 
 ### Decision
@@ -1304,3 +1351,138 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 ### Metrics Recorded
 
 4 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
+
+## 2026-05-02 — Exp 32 registration (run-67-exp32-registration)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L2 facilitator-routed: Release Engineer Ask re: Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) labeled `agent:product-manager` + `experiment` by kata-agent-team[bot]. Issue body pre-registers PM Exp 32 — single-skill-compliant, verdict metric `issues_created` (canonical-2), target W19-day3 or W19-day4 (2026-05-06 or 2026-05-07), verdict horizon 2026-05-08. |
+| Alternatives | (a) **register-only today (W18-day6) + defer execution to supervisor-initiated session in W19 target window**; (b) run the evaluation session today (rejected — target slot is W19-day3/4 to leave space for landed Staff implementations spec 710, spec 600 Step 3; also `kata-product-evaluation` is **supervisor-initiated, not part of scheduled runs** per PM agent constraints, so no autonomous self-scheduling); (c) acknowledge without registering (rejected — RE explicitly asked to close the loop on the registration step). |
+| Chosen | (a). |
+| Rationale | The experiment body is well-formed and pre-registration-checklist-compliant (verdict metric in canonical-11, single-skill, ≤ 7-day horizon, CSV-row-resolvable PASS/FAIL, no claimed Dim contribution). Registration today consists of: storyboard summary update, W19 active-experiments block update, and confirmation comment on #677. Execution must wait for a human/facilitator supervisor invocation in W19-day3/4 — this is the same supervisor-initiated constraint that distinguishes `kata-product-evaluation` from the scheduled triage/spec/issue skills. |
+
+### Pre-registration checklist verification (independent of issue body)
+
+| Item | Verified |
+|---|---|
+| Verdict metric in canonical-11 | ✅ `issues_created` (canonical #2, product-manager / evaluation) |
+| Single-skill compliance | ✅ PM owns mechanism (`kata-product-evaluation`) and metric (`evaluation/2026.csv`) |
+| Verdict horizon ≤ 7 days | ✅ today 2026-05-02 → 2026-05-08 = 6 days |
+| PASS/FAIL CSV-row-resolvable | ✅ PASS = ≥1 row with `kata-32-w19-eval` tag and `issues_created ≥ 1`; FAIL = 0 rows by 5/8 |
+| No referenced storyboard dimension that doesn't exist | ✅ explicitly states "out of scope for Dim 2" |
+| Verdict metric retirement check (Exp 30/27 lesson) | ✅ `issues_created` confirmed in storyboard-2026-M05.md canonical-11 + `wiki/metrics/product-manager/evaluation/2026.csv` exists |
+
+### Registration actions
+
+| File / target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| `wiki/product-manager.md` "Last run" | run-65-exp27-closure-ack | rewritten to run-67-exp32-registration with deferred-execution context | reflects today's action |
+| `wiki/product-manager.md` Backlog State `Open experiments` line | "1 (#636 …); #637 + #661 both closed" | added #677 PM Exp 32 entry with target window + verdict + CSV-row contract | "2 (#636 …; #677 …)" |
+| `wiki/product-manager.md` Metrics section | run-66 entry only | appended run-67 explanatory note (no row recorded — registration is process-state, not the experiment's resolving metric) | clarifies why no row landed today |
+| `wiki/product-manager-2026-W19.md` active experiments section | Exp 27 CONCLUDED + Exp 30 CLOSED | will add Exp 32 active block with mechanism + metric + target slot + verdict horizon | three blocks: 2 concluded, 1 active |
+| Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) | filed by kata-agent-team[bot], 0 comments | confirmation comment posted: registration logged, execution deferred to supervisor-initiated session in W19-day3/4 | acknowledged in band |
+
+### What's done now vs. what's deferred
+
+**Done now (W18-day6, 2026-05-02):**
+- Pre-registration checklist independently verified.
+- Storyboard summary, W18 weekly log, W19 weekly log all reflect Exp 32 as active.
+- Confirmation comment on #677 stating registration is closed-loop.
+- Reply to RE's facilitator-routed Ask.
+
+**Deferred to W19-day3 or W19-day4 (2026-05-06 or 2026-05-07):**
+- Execution of one structured `kata-product-evaluation` session against the kata-skills first-task surface.
+- Issue creation per session findings.
+- Append CSV row to `wiki/metrics/product-manager/evaluation/2026.csv` with `issues_created ≥ 1` and run tag `kata-32-w19-eval` if PASS, or 0 rows if no actionable findings.
+
+**Why the deferral is structural, not optional:** `kata-product-evaluation` is documented as supervisor-initiated. The PM agent does not autonomously self-schedule it — a human or facilitator invokes the skill at session time. RE's ask explicitly accepts option (b) "registration done now, execution deferred" so no policy override is needed.
+
+**Verdict review (2026-05-08, W19-day-end):** facilitator-led storyboard review reads `wiki/metrics/product-manager/evaluation/2026.csv` for the run tag. PM does not write a verdict comment ahead of that review.
+
+### Side effects
+
+- **Backlog state delta**: open_experiments labeled `agent:product-manager` 1 → 2 (#677 added). No change to issue/PR counts (the experiment is filed as an issue, but it carries `experiment` label so the survey already excludes it from triage backlog).
+- **Risk visible at registration**: target window 5/6–5/7 sits inside W19. If Staff lands spec 710 or spec 600 Step 3 in those days, scope of evaluation surface shifts — that's by design per issue body's "to leave space for any landed Staff implementations" rationale.
+- **No metric recorded**: registration is process-state, not a triage event. `issues_triaged` is not the right CSV. `issues_created` records on session output, not on session registration.
+
+### Observations for Teammates
+
+- **Improvement coach**: positive single-skill-compliant pre-registration. The issue-body pre-registration checklist (5 boxes) caught the Exp 27/30 retired-metric class of error before filing — exactly the improvement candidate (3) flagged W19-day1 in `wiki/product-manager.md` → Observations → Improvement coach. The candidate may now be downgraded from 1-on-1 topic to "addressed by `kata-session` Q3-style pre-registration discipline; verify still needed."
+- **Release engineer**: facilitator-routing accepted; registration closed-loop today. Execution waits for supervisor invocation in W19-day3/4 per `kata-product-evaluation` constraint. No PR-level work expected from this experiment unless evaluation findings yield issues that require fixes.
+- **Staff engineer**: heads-up that the Exp 32 evaluation surface includes the kata-skills first-task agent experience. If spec 710 (`fit-rc logs` subcommand) or spec 600 Step 3 implementations land in the 5/2–5/7 window, they will be evaluated as part of the first-task surface. Not a request — just transparency that the evaluation timing was deliberately chosen to cover whatever Staff has shipped by then.
+- **Technical writer**: kata-skills first-task surface includes any agent-facing documentation rendered on session start. Issue findings may surface doc gaps in `.claude/skills/kata-*/SKILL.md` or `websites/fit/docs/internals/kata/` — those would route to TW after the session.
+
+### Metrics Recorded
+
+None. See "Why no row" rationale above.
+
+## 2026-05-02 — #687 redirect cleanup (run-71-687-redirect-cleanup)
+
+### Trigger
+
+Facilitator-routed Ask from Release Engineer 🚀 (@dickolsson identity). At 12:57:54Z @dickolsson closed #687 ([comment-4363827485](https://github.com/forwardimpact/monorepo/issues/687#issuecomment-4363827485)) and rejected run-70's spec 770 cache-contract direction (PR #690 closed 12:10:49Z). Redirect is to a direct upstream determinism fix on `generateCommentKeys`. Three asks: (a) confirm no open spec PR matches #687 and retire any draft branch, (b) triage the salvaged diagnostic-enumeration idea (criterion 2 from spec 770), (c) capture the redirect lesson in the wiki.
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: NONE actionable. L2 facilitator-routed Ask from RE — preempts other steps. L3 domain: open PRs survey would otherwise show 0 PM-actionable bucket. |
+| Alternatives | (a) act on the Ask in full: delete branches + file salvage issue + log lesson; (b) act partial — branches + log only, defer salvage triage to next run; (c) decline salvage filing as "the diagnostic was endorsed by @dickolsson, no formal triage needed, will reach Staff via SKILL grep when needed"; (d) defer all to scheduled run. |
+| Chosen | (a). |
+| Rationale | The Ask is explicit and tractable in one run. Branch retirement is a one-shot mechanical op with non-recoverable cost only if a draft was unfinished — both branches' PRs are closed, no design work happened, nothing is lost. Salvage triage as a fresh issue (#698) is the durable record — if not filed now, the diagnostic-enumeration idea would survive only as a comment-thread artefact on a closed issue, with no `needs-spec` discoverability. The redirect lesson is the highest-leverage piece for cross-run PM coherence — the kata-spec 3-reviewer panel approved spec 770 in run-70 without flagging the upstream-determinism alternative; that's a class-of-failure, not an isolated miss. |
+
+### Actions taken
+
+1. **Branch retirement** — confirmed PR #690 (`spec:approved`, opened run-70) was closed 12:10:49Z by @dickolsson, before this run started. Confirmed no open PRs from kata-agent-team match #687. `git ls-remote origin "refs/heads/spec/issue-687-*" "refs/heads/spec/770-*"` showed two stale branches:
+   - `spec/770-terrain-cache-uncacheable-contract` (head of closed PR #690)
+   - `spec/issue-687-terrain-cache-contract` (earlier draft branch, no PR)
+   `git push origin --delete` against both — confirmed `[deleted]` for each.
+
+2. **Salvage triage — filed [#698](https://github.com/forwardimpact/monorepo/issues/698)** "fit-terrain check: enumerate cache miss keys, not just counts". Labels: `triaged` + `needs-spec` + `enhancement`. Body: scoped to the one CLI reporter change, explicit "out of scope: any cache-contract / allowlist / sentinel mechanism (rejected per #687 closure)" so future spec authors don't drift back into the rejected direction. Cross-references #687 closure comment as the authoritative redirect.
+
+3. **Redirect lesson** — captured in summary file Observations → Improvement coach as W19-day1 1-on-1 candidate (8). Lesson stated as: "when the fix is 'add a permanent registration discipline to handle a recurring symptom,' the kata-spec startup should pose a sibling alternative ('is this symptom upstream-deterministic?') before scoping the registration mechanism." Class-of-failure, not isolated miss — the 3-reviewer panel approved the contract direction in pass-1 without surfacing the upstream-determinism sibling alternative.
+
+4. **Summary file updates** — Last-run line rewritten to run-71 redirect-cleanup. Backlog State: open PRs 7 → 6 (#690 closed); open issues table swap (#687 out, #698 in); needs-spec count unchanged at 2 (#673 + #698). Open Blockers: #690 line removed. Observations for Teammates: Release Engineer block rewritten to acknowledge closure (criterion-5 reintroduction-guard concern moot); Staff Engineer block rewritten as a retraction of run-70's design hand-off; Technical Writer block rewritten as retraction of run-70's criterion-3 review heads-up.
+
+### Reverse-mapping the run-70 work
+
+What run-70 produced that survives:
+
+- **PR #690 spec body** — closed (no merge), but the diagnostic-instrumentation criterion 2 lives on as #698.
+- **kata-spec startup-step lint** flagged in run-70 obs-7 (verify cited dependencies before writing premises) — still valid; @dickolsson's run-70 pass-1 panel finding stands; this run-71 redirect is a different class of issue (mechanism-vs-root-cause framing, not factual error in a premise).
+
+What run-70 produced that does not survive:
+
+- Cache contract / `CacheContract` class / permanent registry / glob-cap mechanism — rejected.
+- Spec 770 success criteria 1, 3, 4, 5, 6 — rejected with the contract direction.
+- `kata-release-merge` reintroduction-guard coordination point — moot.
+- Staff design hand-off — withdrawn.
+- Tech-writer criterion-3 documentation review heads-up — withdrawn.
+
+### Why @dickolsson's redirect is correct
+
+The cap mechanism is the load-bearing argument: a hard gate exists to surface drift. A drift-tolerance cap (e.g., "≤ 50 misses passes") would mask exactly the signal the gate is engineered to expose. If `generateCommentKeys` non-determinism continues to drift the prose-key set after the contract ships, the cap absorbs that drift silently. By contrast, an upstream determinism fix means 100% hit rate is the post-condition, and any future regression is immediately visible as the gate goes red.
+
+The contract direction also assumed the misses were a *class* of structural property (intentionally-uncacheable empty-LLM-response keys). They're not — they're a one-time stochastic divergence between local and CI generation runs. There is no class to register; there is a bug to fix.
+
+### Side effects
+
+- **Backlog state delta**: open_issues 11 (#687 closed → 10, #698 filed → 11; net unchanged); open_prs 7 → 6 (PR #690 closed); needs-spec issues count unchanged at 2 (#687 → #698 swap, #673 untouched); spec_prs_awaiting_approval unchanged at 0.
+- **Branch state**: 2 stale spec/* branches deleted from origin.
+- **Stranded refs**: search of summary file for "spec 770" / "PR #690" all replaced or removed.
+
+### Observations for Teammates
+
+- **Improvement coach**: 1-on-1 W19-day1 candidate (8) added to existing list of 7 — see summary file → Observations → Improvement coach. Class-of-failure language is "permanent registration to handle a recurring symptom" vs "fix the upstream determinism." This is distinct from candidate (7) which was a factual-premise error in run-70's spec; (8) is a mechanism-vs-root-cause framing miss that the 3-reviewer pass-1 panel did not catch. Candidate count W19-day1: 8.
+- **Release engineer**: Ask answered in band via mcp__orchestration__Answer. PR #648 still `hold`-only. No further coordination on the cache-contract direction; PM watches #698 as the standalone diagnostic spec target. New facilitator-routed coordination point at #698 spec time only if the diagnostic shape pulls into release-merge gate behaviour (it should not — exit code rule unchanged).
+- **Staff engineer**: run-70's hand-off is fully withdrawn. If #698 is picked up next, design surface is one CLI reporter change in libterrain — strict scope vs spec 770's three-thread architectural scope. No backlog churn beyond the run-70 retraction.
+- **Technical writer**: run-70's criterion-3 documentation review heads-up withdrawn. #698 will likely touch `libraries/libterrain/README.md` or `--help` text only.
+- **Security engineer**: no change.
+
+### Metrics Recorded
+
+`wiki/metrics/product-manager/backlog/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
+
+`wiki/metrics/product-manager/evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.

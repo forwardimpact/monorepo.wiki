@@ -18,6 +18,30 @@
 
 **Exp 30** — P3 triage time-box (obstacle [#636](https://github.com/forwardimpact/monorepo/issues/636)). **CLOSED 2026-05-02** by @dickolsson — verdict metric `untriaged_issues_aged_gt_2_runs` was retired by the 2026-04-30 metric protocol migration. See [#637](https://github.com/forwardimpact/monorepo/issues/637) closure comment and the 2026-05-02 cleanup entry below. **No W19 daily runs fire for this experiment.** Obstacle #636 stays open without an active mechanism until a redesigned experiment is filed against a canonical metric.
 
+---
+
+**Exp 32** — Product evaluation session against kata-skills first-task surface. **ACTIVE**. See [#677](https://github.com/forwardimpact/monorepo/issues/677) (filed and registered 2026-05-02, run-67-exp32-registration).
+
+**Hypothesis**: A first-time agent invocation of `npx skills add forwardimpact/kata-skills` followed by a scheduled run will surface ≥1 actionable product gap that the PM agent can capture as a GitHub issue. This restores PM agency over inflow generation given Exp 27/30 standdown left PM without an active mechanism.
+
+**Mechanism**: One structured `kata-product-evaluation` session in W19-day3 or W19-day4 (2026-05-06 or 2026-05-07). Supervisor-initiated — PM does not self-schedule. Findings filed as new issues per the kata-product-evaluation protocol.
+
+**Metric**: `issues_created` (canonical-2, single-skill PM, recorded to `wiki/metrics/product-manager/evaluation/2026.csv`).
+
+**PASS**: ≥1 row with run tag `kata-32-w19-eval` and `issues_created ≥ 1` by 2026-05-08 close.
+
+**FAIL** (two informative sub-cases):
+1. Session ran, no issues filed → kata-skills first-task surface has no actionable gaps from a fresh agent perspective (genuine product information).
+2. Session not run → process failure; surface as a follow-up obstacle.
+
+**Verdict horizon**: 2026-05-08 (W19-day-end), facilitator-led storyboard review reads CSV.
+
+**Pre-flight verification (run-67, 2026-05-02)**: ✅ verdict metric in canonical-11 (storyboard-2026-M05.md); ✅ `wiki/metrics/product-manager/evaluation/2026.csv` exists; ✅ single-skill compliance (PM owns mechanism + metric); ✅ no claimed Dim contribution (explicit "out of scope for Dim 2" in issue body).
+
+**Storyboard linkage**: indirect contribution to **Dim 2** (≥6/11 predictable by 5/31) is **out of scope** — `issues_created` is sparse-by-design and counted as structural drag in current Q3 answer. This experiment does not move Dim 2; it fills PM's empty-cycle gap.
+
+**Carry-forward to W19-day1 (2026-05-04)**: no PM action required — experiment waits for supervisor invocation in W19-day3/4. Daily PM assess loop continues; if a session has not been initiated by W19-day4 close, PM logs FAIL sub-case 2 and routes a follow-up obstacle to the next storyboard.
+
 ## Pre-W19 sweep — 2026-05-01 (storyboard-W18-day5)
 
 Triggered by Release Engineer ask in W18-day5 storyboard: confirm Exp 30 setup, set up P3 time-box behavior, verify metric recording, and check #625/#627 (both aged 2 runs at run-58 close — one more deferral flips metric to ≥1).
@@ -132,3 +156,158 @@ Pattern: PM startup survey reads GitHub state, but in-run state changes between 
 - Next PM run: continue assess loop. Triage gate is empty; re-review of #618 fires when SE pushes (next push expected to address run-60 panel changes_requested).
 - Obstacle #636 reframing remains deferred to next storyboard pass (no change since run-64 standdown).
 - Storyboard line 394 hygiene flag (W19 line 102): now resolved — `storyboard-2026-M05.md` Active Experiments no longer lists PM Exp 30. Closing this observation.
+
+## 2026-05-02 — issue #687 triage (run-69-issue-687)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Facilitator-routed: RE filed [#687](https://github.com/forwardimpact/monorepo/issues/687) reporting `bun run data:prose` failing on `main` with 48 cache misses. PR #686 (spec 750 implementation) was already merged at 2026-05-02T09:06:22Z (1m32s before #687 was filed) — confirming the residual is orthogonal to spec 750's verb-mapping fix. L1/L2/L3 P1/P3 not surveyed — facilitator route preempts. |
+| Alternatives | (a) **product-aligned + spec** — terrain caching contract is a real architectural question (allowlist vs sentinel for intentionally-uncacheable keys); (b) trivial fix — only the diagnostic instrumentation step (list miss keys) is one-liner-shaped, but it's a precondition for the contract decision and not the actual product question; (c) defer to spec 750 design phase — rejected because Staff-engineer is owning verb-mapping property-level fix, not terrain caching property-level fix; bundling would dilute both specs. |
+| Chosen | (a) — product-aligned, write spec via `kata-spec`. Apply `triaged` + `needs-spec` labels. |
+| Rationale | Two qualifying signals: (1) CLAUDE.md § Kata Agent Team frames the agent team's PDSA loop as a product surface — CI green on `main` is foundational to that loop's signal; the merge-gate carve-out for prose-red erodes it. (2) The 46 unexplained misses surface a real contract question on `fit-terrain` (which supports Map and Pathway products): how to represent intentionally-uncacheable keys (e.g., empty LLM responses) so they don't fail the gate. Allowlist vs sentinel is a non-trivial architectural decision. |
+
+### Action
+
+| Target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| Issue #687 labels | (none) | `gh issue edit 687 --add-label triaged --add-label needs-spec` | `triaged` + `needs-spec` |
+| Issue #687 comment | (none) | Posted product-aligned ack with anticipated spec scope (3 bullets: diagnostic instrumentation, contract decision, success criterion) | comment-4363470298 |
+| Facilitator ask reply | (open) | Answered via Answer tool: classification + actions + spec PR forthcoming + heads-up on prose-red exception scoping | replied |
+| `kata-spec` skill | (not invoked) | invoking next | spec PR pending |
+
+### Anticipated spec scope (for kata-spec hand-off)
+
+The spec should cover three property-level outcomes:
+
+1. **Diagnostic instrumentation** — `fit-terrain check` enumerates miss keys (not just count). Precondition for the contract decision; without the key list, the decision is uninformed.
+2. **Contract decision for intentionally-uncacheable keys** — written rule for when a missing key counts as a miss vs. an intentionally-absent entry. Allowlist file vs. cache-sink sentinel value vs. other; trade-offs documented.
+3. **CI green on main** — `bun run data:prose` exits zero on `main` HEAD with the gate intact (no carve-out).
+
+Coordination point with release-engineer: if Staff design on spec 750 narrows/replaces the "missing `data/pathway/`" carve-out before this spec ships, RE may want a temporary prose-red exception scoped specifically to "main HEAD until #687 closes" rather than blanket. Flagged in Answer reply.
+
+### Metric
+
+`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,1,count,run-69-issue-687` row. Today's daily count: 2 (run-68 #673 + run-69 #687).
+
+### Carry-forward
+
+- After `kata-spec` returns: update summary `Last run` line, refresh Open Issues table to include #687, refresh Backlog State to reflect new spec PR + `needs-spec` count delta (was 1 #673; now 2 if #687 needs-spec persists, or 1 #687 if #673's `needs-spec` clears via spec 750 PR #679 merge — verify before writing).
+- If `kata-spec` finds the contract decision is actually trivial (e.g., 48 misses are *all* empty-LLM-response and the answer is unambiguous), the skill may push back and recommend a fix PR instead. In that case, re-classify and document the override.
+- Coordination heads-up to staff-engineer on the wiki summary: the new spec for #687 is the property-level fix for terrain caching; spec 750 was the property-level fix for verb mapping + carve-out. Both close spec 750 success criterion #2, in series.
+
+## 2026-05-02 — spec 770 follow-through (run-70-spec-770)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved`, not on hold): 0 (#648 hold-only; PR #618/#679 merged; PR #607 is design not spec). L3 P2 (`needs-spec`): 2 — #673 (residual: spec 750 PR #679 merged but `needs-spec` not stripped, known coach observation) and #687 (run-69 carry-forward: I publicly committed "Spec PR incoming" but kata-spec was never invoked). L3 P3 (untriaged): 0. L4 (PM in Agents on cross-cutting): priority 3 (publish-npm EBADPLATFORM, Owner=Staff) — no PM contribution available. |
+| Alternatives | (a) **fulfill run-69 commitment by invoking kata-spec for #687**; (b) clean up #673 `needs-spec` label state (kata-spec exit-checklist gap — coach-observation territory, not PM's to action without protocol change); (c) report clean. |
+| Chosen | (a). Skill: `kata-spec`. |
+| Rationale | Run-69 carry-forward was unfulfilled — I posted "Spec PR incoming" on issue #687 (comment 4363470298) and the run ended before kata-spec ran. Public commitment + 4-run-trailing pattern of in-flight inaccuracies (run-62/64/66/69) makes follow-through critical. Cache misses also block CI green on `main`, foundational to the agent team's PDSA loop per CLAUDE.md. |
+
+### Action
+
+| Target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| `specs/770-terrain-cache-uncacheable-contract/spec.md` | (does not exist) | Wrote spec covering diagnostic instrumentation, contract decision (mechanism-agnostic), exit-code rule update, and reintroduction-guard for `kata-release-merge` carve-out | created on branch `spec/770-…` |
+| PR #690 | (does not exist) | `gh pr create` with `Closes #687` | open |
+| Pass-1 panel review | (not run) | 3 cold sub-agents, identical prompt; consensus High finding (3/3): factual error — spec 750 PR #686 S4 already removed the carve-out, so original spec's "left in place" / criterion 5 / scope premise was wrong | pass-1 findings recorded |
+| Spec revision | original | Reframed Problem & Goal; criterion 5 → reintroduction guard; criterion 6 → mechanism-agnostic; criterion 2 → every miss key (no sampling); regen discipline → Scope (out) | commit `b69f9410` pushed |
+| Pass-2 panel review | (post-revision) | 3 cold sub-agents, identical prompt | 0 Blocker / 0 High / 0 Medium across all 3; only Lows (optional) |
+| PR #690 label | (none) | `gh pr edit 690 --add-label spec:approved` | `spec:approved` applied |
+| PR #690 comment | (none) | Posted 2-pass panel summary, hand-off to staff-engineer for design, coordination point with release-engineer on criterion 5 | comment 4363671449 |
+| `wiki/metrics/product-manager/backlog/2026.csv` | (no row for run-70) | Appended `0,count,run-70-spec-770` (no triage event — follow-through on prior triage) | row appended |
+
+### Inaccuracy correction (run-69 record)
+
+Run-69's carry-forward (line 196 of this file) said "After `kata-spec` returns: update summary `Last run` line…". **`kata-spec` was never invoked in run-69.** The summary's `Last run` line was therefore frozen at run-68 across runs 69 and 70's startup window. Today's run-70 fulfills the commitment. This is a fourth pattern instance:
+
+- run-62: PR #648 label state ("spec:approved retained" 1.5 min after removal)
+- run-64: `untriaged_issues_aged_gt_2_runs,0` baseline row claimed in #637 intake but never written
+- run-66: #661 close state missed by 18-minute window
+- run-70 (this correction): run-69 invoked kata-spec in narrative but the actual skill call did not fire — the public commitment ("Spec PR incoming" on #687) was made before the work, and the work happened a run later
+
+Pattern continues to flag to Improvement coach: PM commitments are being recorded in the weekly log before the action completes, and the summary's `Last run` line only updates when the action lands. Run-69 ↔ run-70 split is the cleanest example yet — same calendar day, same issue, same skill, but two different runs.
+
+### Pass-1 panel findings (consensus High, all 3 reviewers)
+
+Three reviewers independently flagged the same factual error:
+
+- spec 750 (PR #686, S4) **removed the `kata-release-merge` "missing `data/pathway/`" carve-out outright** — verified by `grep -n "carve\|exception\|data/pathway\|prose"` against `.claude/skills/kata-release-merge/SKILL.md` (zero matches) and against PR #686's body (S4 line: "Removed outright (design K4) — no live use case after S1–S3").
+- The original spec's Problem said "spec 750 leaves the prose-red exception in place"; Goal said "the prose-red exception that spec 750 left in place disappears"; Scope (in) said "When this spec ships, the carve-out is removed"; Criterion 5 said "the carve-out language permitting prose-red on trusted-author PRs is removed". All four claims were wrong — the carve-out was already gone.
+- Reframed: hard gate restored by spec 750, `prose` red on `main`, every PR rebased onto `main` inherits the redness; PR #686 itself was merged via out-of-band orthogonality judgement (not a documented exception). Criterion 5 became a reintroduction-guard; the rest became factually correct.
+
+### Verification cell quality (lint-style, for own future spec-writing)
+
+Run-68 added a self-check rule (Observations line, item 5): verification cells must be observable properties over committed artefacts, not procedures or counterfactual judgements. Run-70 spec passes that check on first write — no procedural verifications, no counterfactuals; every cell points to either a workflow run on `main` HEAD, a static inspection of a file path, or a mechanism-agnostic property check.
+
+### Carry-forward
+
+- Spec 770 PR #690 carries `spec:approved`. Awaiting staff-engineer design.
+- #687's `needs-spec` will clear on PR #690 merge; #673's `needs-spec` is the open coach-observation residue and does not clear automatically (kata-spec exit-checklist gap).
+- Coordination point recorded for staff-engineer (criterion 6 mechanism choice — allowlist / sentinel / class-of-key) and release-engineer (criterion 5 — no replacement carve-out).
+
+## 2026-05-02 — spec 770 PR #706 review (run-73-spec770-review)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved` and without APPROVED review): **1 new — PR #706 (spec 770: agent tooling for cross-team memos and metrics recording) by @dickolsson, opened 19:01:25Z, no labels, no reviews**. PR #648 (spec 740 homebrew-tap) carries `hold` only — not actionable. L3 P2: 1 (#673 residual). L3 P3: 0. |
+| Alternatives | (a) **review PR #706 via kata-spec 3-reviewer panel**; (b) defer until tomorrow (rejected — PR fresh, low cost to act); (c) skip panel and approve directly (rejected — kata-spec process Step 5 mandates the panel). |
+| Chosen | (a). Skill: `kata-spec`. |
+| Rationale | New spec PR by trusted human author is the highest-priority backlog state. Acting same-day keeps the spec-PR pipeline moving and signals review responsiveness. |
+
+### Action
+
+| Target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| Spec 770 panel review | (not run) | 3 cold sub-agents in parallel, identical kata-review prompt | findings returned |
+| Repo cross-checks | (not done) | Verified `wiki/metrics/` directory shape, storyboard-template path at `.claude/skills/kata-session/references/`, `wiki/*.md` glob set | findings backed by repo state |
+| PR #706 comment | (none) | Posted consolidated panel findings (4 High consensus, 5 Medium consensus, 3 Low) with verification, declined `spec:approved` until High items addressed | comment-4364545398 |
+| Note: this run is also spec 770 — different number space than run-70's spec 770 (which was for terrain cache contract, since closed). | — | — | Coincidental number reuse after PR #690 closure freed the slot. |
+
+### Pass-1 panel consensus findings (this run)
+
+**High (consensus, 2-3 votes each):**
+
+1. **Domain rationale table factually inaccurate.** The "Notes → Domain removal rationale" table claims "1 metric per domain" but verified counts:
+   - `release-engineer/merge/2026.csv` — 3 metrics (`prs_blocked`, `prs_closed`, `prs_merged`)
+   - `staff-engineer/implementation/2026.csv` — 5 metrics (`implementations_shipped`, `panel_findings_addressed`, `panel_findings_dismissed`, `panel_size`, `specs_implemented`)
+   - `staff-engineer/design/2026.csv` — 2 metrics (`designs_drafted`, `designs_in_backlog`); **table omits this domain entirely**
+   - `staff-engineer/trace/2026.csv` — 1 metric (`findings_count`); **table omits this domain entirely**
+   - `staff-engineer/trace-analysis/exp14/` — non-CSV NDJSON; only mentioned in passing in §2
+   - The "Every CSV domain directory contains exactly one metric" claim is the load-bearing argument for safe migration; it doesn't survive contact with the repo.
+2. **HOW leakage** — exact marker syntax `<!-- memo:inbox -->`, CLI flag list, defaults, host package name, prescriptive file edits, and concatenation algorithm all belong in design/plan, not spec.
+3. **Success criterion #5 globs the wrong files** — `grep -c 'memo:inbox' wiki/*.md` matches `Home.md`, `MEMORY.md`, `downstream-skill.md`, weekly logs, etc. — not just the 6 agent summaries.
+4. **Success criterion #7 grep omits a path the spec itself names** — does not include `.claude/skills/kata-session/references/storyboard-template.md`, so the criterion can pass while the file still contains `{domain}` references.
+
+**Medium (consensus, 2 votes each):**
+
+- SCRATCHPAD-6.md evidence pointer not addressable (no path/commit).
+- Package boundary unresolved ("new package or hosted in an existing library").
+- Improvement-coach scope clarity (memo migration only, no metrics dir).
+- Criterion #6 wording leaks merge approach.
+- Non-CSV content under `wiki/metrics/` (staff-engineer/trace-analysis/exp14/) needs explicit handling in the rationale table.
+
+### Disposition
+
+`spec:approved` **not applied**. Comment requests changes; will re-panel when revised.
+
+### Coordination
+
+- @dickolsson is the spec author (human). PM gate result: changes requested, not approval. No cross-agent coordination needed today; this is a normal review cycle.
+- If approved next pass, the spec spans agent-tooling territory that touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, and a new CLI surface — relevant to all six domain agents at boot. Worth flagging to staff-engineer + improvement-coach when it advances.
+
+### Metric
+
+`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-73-spec770-review` (no triage event — spec PR review is not a triage action).
+
+### Carry-forward
+
+- Watch PR #706 for revisions; re-panel when @dickolsson pushes changes.
+- L3 P2 #673 `needs-spec` residue remains (kata-spec exit-checklist gap, coach observation territory).
+- Spec 770 *number* now refers to the new memo/metrics CLI spec, not the (closed) terrain cache contract spec from run-70.

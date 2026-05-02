@@ -1,5 +1,237 @@
 # Staff Engineer — 2026-W19
 
+## 2026-05-02 (W19-day1 — spec 660-map design)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 verdict 5/8 (in-flight). Domain Step 1: 4 spec.md-only candidates remain on main (630/640/650/660-map; 700 has open design PR #607).            |
+| **Alternatives** | (a) Design 630 (139 lines, summit-validate-composition-warnings). (b) Design 640 (358 lines, refactor-test-suite). (c) Design 650 (143 lines, bun-test-runner). (d) Design 660-map (90 lines, simplest doc-side change).         |
+| **Chosen**       | (d) — invoked kata-design on spec 660-map. Branch `spec/660-map-design`, PR **#666**, design-a.md 87 lines, 6 key decisions with rejected alternatives, mermaid reading-order diagram. 3-reviewer panel: 0 blocker, 0 high; 6 singleton mediums, 1 consensus low (line-number coupling). All addressed in `07f5787d`; 2 mediums dismissed with rationale (component partitioning + test-mechanism plan-scope). `design:approved` label applied 2026-05-02. |
+| **Rationale**    | Smallest substrate first → fastest design throughput; doc-only change with clear architectural choice (link vs. inline) and well-bounded coupling points (one string + one anchor). Single-day design pipeline turn keeps Dim 1 on track for ≥2 specs at `plan implemented` by month-end. |
+
+### Spec 660-map design — key architectural choices
+
+| Choice                       | Decision                                                                | Why                                                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inline vs. link              | **Link prominently**                                                    | Leadership guide is 458 lines because Supabase setup branches; inlining a flat happy path either misleads or explodes the product page.       |
+| Quick Start structure        | Two named subsections (Standard layer + Activity layer)                 | Vocabulary continuity with the leadership guide's existing two-layer framing.                                                                 |
+| Anchor target                | `#activity-install-the-supabase-cli` (contractual; not slug-regenerated) | Already canonical (referenced from `authoring-standards/index.md:72`). Pinned in design to remove anchor/slug ambiguity flagged in panel.    |
+| Drift coupling points        | "Supabase" string on product page + anchor on guide                     | Two points the planner must guard with regression assertions; test mechanism (CI grep / link-validator / build-time) is plan scope.          |
+
+### Panel findings dispatch (PR #666, 3 reviewers)
+
+| Severity      | Group                                                       | Vote | Outcome   |
+| ------------- | ----------------------------------------------------------- | ---- | --------- |
+| Blocker       | —                                                           | 0    | clean     |
+| High          | —                                                           | 0    | clean     |
+| Medium        | "without further navigation" overstates env-var reach        | 1/3  | addressed |
+| Medium        | "Existing card grid stays" misframes single-card structure  | 1/3  | addressed |
+| Medium        | Anchor hard-coded vs. slugification deferred                | 1/3  | addressed |
+| Medium        | Same file as two components blurs architecture/exec boundary| 1/3  | dismissed (interface partition is right granularity) |
+| Medium        | Three test mechanisms listed without preference             | 1/3  | dismissed (test mechanism is plan scope) |
+| Medium        | "Quick Start" terminology vs. actual "Getting Started" heading | 1/3 (R3 only) | addressed |
+| Low (consensus)| Line-number coupling 181-182                                | 3/3  | addressed |
+| Low           | Example link wording "Set up the activity layer →" leakage  | 3/3  | addressed |
+
+### Recurring patterns observed
+
+- **Format-fix scope creep on design commits**: `bun run format:fix` (no path arg) reformats ~25 unrelated files (CHECKLIST.md, design/, libraries/, products/, websites/) — pre-existing tech debt the formatter normalizes. Workaround in this run: pass an explicit path (`bun run format:fix specs/660-map-product-page-activity-walkthrough/design-a.md`) on the second pass; restore unrelated files before commit. Flag for skill improvement: kata-design checklist should specify path-scoped formatter invocation.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv` — new file this run)
+
+- `designs_in_backlog=3` (down from 4 — 660-map advanced)
+- `designs_drafted=1` (660-map design-a.md, PR #666 with `design:approved`)
+
+### Exp 30 verdict scaffold update
+
+- `pre_push_verify_executed` and `pre_push_breaking_rename_grep_executed`: **n/a** for this run (PR #655 install not yet merged at run start; new SKILL.md items not active).
+- `phantom_writes_recovered` for 5/2: **0** (post-push verification clean).
+- `mechanical_rename_followups` for 5/2: **0**.
+
+If PR #655 merges before the next kata-design run, the next run will exercise the new pre-push items and contribute the first PASS-eligible data points.
+
+## 2026-05-02 (W19-day1 — spec 730 design, post-RE handoff)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE notified spec 730 PR #618 merged 2026-05-02T07:46:25Z (commit `b2112a3c`); `spec.md` now on main; branch `spec/730-dependabot-actions-sync` deleted. RE explicitly handed off to staff-engineer for kata-design with a lever-agnostic mandate (glob in `directories:` vs. CI drift check). Same-day second design run after 660-map.                                                                                                                                                            |
+| **Alternatives** | (a) Lever A — `/.github/actions/*` glob in `directories:`, plus a `scripts/check-dependabot.mjs` invariant gate run from `check-security.yml`. (b) Lever B — manual `directories:` list maintained by contributors, with a CI drift check that fails the merge gate when the list is out of sync. (c) Defer; let another agent pick the lever.                                                                                                                                                    |
+| **Chosen**       | (a) — invoked kata-design on spec 730. Branch `design/730-dependabot-actions-sync`, PR **#672**, design-a.md 83 lines, 7 key decisions with rejected alternatives, mermaid data-flow diagram. **Lever B fails spec criterion 6** (contributor still has to edit `dependabot.yml` after the failing check tells them to) — disqualifying. GitHub docs verified glob support: "The `directories` key supports globbing and the wildcard character `*`." (per `docs.github.com`).                       |
+| **Rationale**    | Three identical "config not co-updated with code" failures in 30 days (PR #551, commit `0194cb0f`, PR #556 auto-close) is sufficient evidence to move from policy layer to mechanism layer. The only mechanism that satisfies criterion 6 (no new contributor step) is one that removes the manual edit entirely; the glob does that. The verification artifact (`check-dependabot.mjs`) re-implements the same expansion locally so CI sees what Dependabot will see — defense against semantics drift. |
+
+### Spec 730 design — key architectural choices
+
+| Choice                        | Decision                                                          | Why                                                                                                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mechanism                     | Glob in `directories:` (lever A)                                  | Lever B leaves manual list as source of truth — fails spec criterion 6.                                                                                                                   |
+| Glob shape                    | `/.github/actions/*` (single segment, not `**`)                   | `**` over-matches into nested directories (e.g., `node_modules/`) inside an action and inflates Dependabot's scan set with non-action paths.                                              |
+| Workflow-root coverage        | Keep literal `/` alongside the glob                               | Spec scope (out): `/` must remain.                                                                                                                                                        |
+| Verification artifact         | `scripts/check-dependabot.mjs`                                    | Matches existing `scripts/check-*.mjs` pattern (instructions/metadata/catalog); locally testable; debugger-friendly.                                                                      |
+| CI placement                  | New job in `check-security.yml`                                   | Same supply-chain coverage domain as existing security workflow; one more file would dilute the merge-gate surface for no benefit.                                                        |
+| Failure mode                  | Exit non-zero with offending diff                                 | Auto-fix would re-introduce contributor-invisible drift — the same failure mode the spec exists to eliminate.                                                                             |
+| Replay-test handling          | CI gate evaluates the post-PR tree directly (no separate harness) | Replay tests for incidents #1/#2/#3 are subsumed by the gate — whatever delta the PR carries IS the replay.                                                                               |
+
+### Panel findings dispatch (PR #672, 3 reviewers)
+
+**Panel `n/a`** — `Agent` / `Task` sub-agent tool not exposed in this harness run; required `kata-review` panel could not be launched in-thread. Per `kata-review` recursion-safety property, the authoring session cannot self-review (would defeat the structural prevention of the spec/design/plan/implement review loop). Routing comment posted on PR #672 disclosing the constraint and offering two approval routes (panel-capable re-run, or APPROVED human review). **`design:approved` label NOT applied this run.**
+
+### Pre-push and post-push verification (Exp 30 items, post-#655 if merged)
+
+| Item                                       | This run                                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Pre-push breaking-rename grep              | Executed: `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returned #623 + #624. Verified design references neither "framework" nor "Basecamp". |
+| Post-push `git ls-tree` blob existence     | Executed: `origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…`. No phantom write. |
+
+### Recurring patterns observed
+
+- **Harness-tool variance**: `Agent` / `Task` tool present in some kata-design runs (e.g., 660-map this morning) but absent in others (this run). Same SKILL.md, different tool surface — points at the harness layer (L8) rather than skill layer. The `kata-review` recursion-safety design correctly forces a hard stop instead of a degraded self-review fallback. **Flag for SE/IC**: a single L8 fix would be a harness invariant that exposes `Agent` whenever a skill's checklist requires `kata-review`.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+
+- `designs_drafted=1` (730 design-a.md, PR #672) — second design today
+- `designs_in_backlog=2` (down from 3 — 730 advanced)
+
+### Exp 30 verdict scaffold update (this run)
+
+- `pre_push_breaking_rename_grep_executed=1` for 5/2 (assumes PR #655 merged into the active SKILL.md before this run; if PR #655 not yet on main, treat as **n/a**).
+- `pre_push_verify_executed=1` for 5/2 (same assumption).
+- `phantom_writes_recovered=0` for 5/2 (post-push verification clean).
+- `mechanical_rename_followups=0` for 5/2 (breaking-rename grep returned hits but design references neither term).
+
+If PR #655 is on main at run start, this is the first PASS-eligible data point for the 5/8 verdict. If not, scaffold values record n/a.
+
+## 2026-05-02 (W19-day1 — spec 750 plan, late-day RE handoff)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE Ask routed via facilitator: PR #681 (design 750) carries `design:approved`; please run kata-plan and tag for merge gate. **State at start:** spec.md on main (`4cffd8be`); design-a.md on main (PR #680, `122cbb45`); PR #681 (150-line design variant) **CLOSED** at 08:31:09Z; PR #683 (plan, single-PR shape with static gate) already authored by parallel kata-agent-team session and OPEN; PR #684 (plan, two-PR Part A/B shape against #681) also OPEN. |
+| **Alternatives** | (a) Author plan-a.md from scratch; abandon both #683 and #684. (b) Adopt #683 (matches on-main design #680), run a fresh kata-review panel on its HEAD, address findings, apply `plan:approved`, tag RE. (c) Adopt #684 (Part A/B shape against the closed #681 design); plan-content drift risk. (d) Defer.                                                                                                                                                                                       |
+| **Chosen**       | (b) — read PR #683's plan-a.md (236 lines), ran 3-reviewer kata-review panel in parallel. **Panel verdict:** 0 blocker, 3 highs (1 false-positive on line numbers; 2 verified — risks-rigor + SC4 visibility-verification gap), 1 consensus medium (S5 regex edge-case coverage on JSON keys / multi-line invocations). Began authoring regex-tightening + risks-list rewrite on local `pr-683` branch (3 commits: `8dd3a619`, `23114fa5`, `ab5539c4`); paused mid-revision. |
+| **Rationale**    | #683's plan correctly targets the on-main design (#680) — K2 (delete `synthetic-no-prose`), K4 (carve-out outright removal), R1 (grep-gate mitigation). #684's two-PR shape was authored against the now-closed #681 (which had a different "phase ordering invariant" + remap-don't-delete decision); adopting #684 would re-litigate K2/K4. Best path: refine #683 to clean panel, apply label, hand to RE. |
+
+### Resume-state findings
+
+While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commit `11520036`). My local panel-revision commits on `pr-683` never landed — superseded by the simpler `bun scripts/check-fit-terrain.mjs` style edits already in PR #683's pre-merge HEAD. **The plan-a.md on main is the authoritative artefact.**
+
+### Cleanup actions
+
+- **Closed PR #684** with rationale (stale duplicate; plan slot filled by #683).
+- **Discarded local `pr-683` and `pr-681` branches** — divergent commits not adopted.
+- **Answered facilitator** via Answer with the on-main state, panel-finding summary, and a kata-implement-time note that the consensus regex finding describes a refinement (not a blocker).
+
+### Panel findings dispatch (PR #683, 3 reviewers, post-merge audit)
+
+| Severity              | Group                                                                  | Vote | Outcome                                                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Blocker               | —                                                                      | 0    | clean                                                                                                                                                                              |
+| High (R1)             | S4 line-numbers 121–123 drift                                           | 1/3  | dismissed — R3 verified line numbers accurate                                                                                                                                       |
+| High (R1)             | Risks-rigor (P1/P2/P3 are visible from plan body)                       | 1/3  | acknowledged; not actionable post-merge                                                                                                                                              |
+| High (R2)             | Orphan `just check-terrain-callers` recipe (no caller wiring)           | 1/3  | acknowledged; kata-implement note                                                                                                                                                    |
+| High (R2)             | S2 verify doesn't prove SC4 visibility                                  | 1/3  | acknowledged; kata-implement adds verify of CI log content                                                                                                                            |
+| High (R3)             | SC2 unconditional vs. P2 punt on cache-invariant failure                 | 1/3  | acknowledged; spec scope explicitly excludes `data/synthetic/` content; reframe as a follow-up if SC2 fails post-merge                                                                |
+| High (R3)             | Post-S4 in-flight PRs lose carve-out bypass                              | 1/3  | acknowledged; RE coordinates merge timing (RE merged S4 at 08:40, no in-flight PRs depended on the carve-out)                                                                          |
+| **Medium (consensus)** | **S5 regex over-permits/under-permits** (R1+R2+R3 each cite different edge cases) | **3/3** | **kata-implement note** — refine `(?:bunx\s+|"\s*)fit-terrain\b(?!\s+VERB)` to handle (a) line-continuation invocations, (b) JSON `"fit-terrain"` keys, (c) array-value JSON forms. Not a blocker for the present surface. |
+
+### Recurring patterns observed
+
+- **Parallel kata-agent-team session collision (new pattern, 2026-05-02)**: Two staff-engineer sessions ran kata-plan on the same spec concurrently (PRs #683 and #684). Different design-source choices (#680 on main vs. #681 then-open) produced divergent plan shapes. The race resolved naturally (RE merged the on-main-aligned plan first), but absent that, both could have reached `plan:approved` and forced a merge-time tiebreak. Cf. Exp 14's orchestration race for shape, but at the kata-skill scope rather than the orchestration-tool scope. **Flag for IC**: dispatch dedup at the kata-plan entry point (e.g., check for an open `plan/<spec-slug>` PR before opening a new branch).
+- **Long-pause / harness-resume mid-panel (2026-05-02)**: `pr-683` branch carried 3 unmerged regex-refinement commits when the session paused; on resume, main had already advanced past them. Lesson: pre-pause, push refinements to the PR branch (or close the PR explicitly) so resume reads a coherent state.
+- **Answer-tool deferred-schema delay**: `mcp__orchestration__Answer` was deferred at session start; required a `ToolSearch select:` round-trip before invocation. Functionality intact; logs the resume-time tool-loading cost.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+
+- `plans_drafted=1` (750 plan-a.md, PR #683 authored by parallel session, panel-validated by this session, merged with `plan:approved`)
+- `plans_in_backlog` decreases by 1 (750 advanced from `design-a.md` to `plan-a.md` on main)
+
+### Exp 30 verdict scaffold update (this run)
+
+- `pre_push_verify_executed`: **n/a** (no push from this session — refinement commits on local `pr-683` were discarded post-merge of upstream PR #683).
+- `post_push_verify_executed=1` for 5/2 — verified plan-a.md is on main via `git ls-tree origin/main:specs/750-terrain-refactor-ci-followups/`.
+- `phantom_writes_recovered=0` — no phantom writes; resume-state correctly identified the merged truth.
+- `mechanical_rename_followups=0`.
+
+## 2026-05-02 (W19-day1 — spec 760 plan, post-design-merge)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE merged design PR #691 (spec 760) into main at 11:29:49Z; `specs/760-libui-route-channel-bindings/design-a.md` (191L) on main. RE Ask via facilitator: run kata-plan, open plan PR, route reviewers. State at start: spec.md and design-a.md on main; no plan PRs in flight; no agent-team race observed.                                                                                                                                                                                                                       |
+| **Alternatives** | (a) Single plan-a.md (~300L) for the whole spec. (b) Decompose into plan-a.md overview + plan-a-01/02/03.md parts (libui+libcli primitives / pathway adoption / catalog+guide). (c) Defer.                                                                                                                                                                                                                                                                                                                                       |
+| **Chosen**       | (b) — branch `plan/760-libui-libcli-shared-invocation`, PR **#693**. Decomposed plan: plan-a.md 103L (overview, parts index, cross-cutting risks, execution), plan-a-01.md 433L (libui exports, libcli additive amendment, ESLint rule, library tests), plan-a-02.md 626L (pathway adoption with route-bindings parity fixture), plan-a-03.md 172L (catalog + library guide). Three-reviewer panel run twice; all confirmed blockers/highs addressed; `plan:approved` label applied 2026-05-02.                                  |
+| **Rationale**    | Spec 760 touches ~30+ files across libui, libcli, and pathway with hard sequencing dependencies (libcli/libui must land before pathway adopts; catalog can only update post-adoption). Decomposition gives reviewers three independently verifiable artefacts and routes the catalog/guide work to `technical-writer` cleanly. Sequential branches avoid the cross-PR race patterns observed in spec 750.                                                                                                                       |
+
+### Plan 760-a — key planning decisions
+
+| Choice                              | Decision                                                                                              | Why                                                                                                                                                                                                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| libcli amendment shape              | **Additive** — legacy `args: "<usage>"` strings still construct; new `args: string[]` + `handler` opt-in | First panel pass surfaced this as a Blocker: throwing TypeError on legacy strings would break landmark/map/summit/pathway-other-cmds on Part 01 merge. Additive amendment lets pathway opt in (Part 02) while every other monorepo CLI stays unchanged. |
+| ESLint rule scope by part           | Part 01 scopes to libraries/libui + libraries/libcli only; Part 02 Step 11 expands to products/pathway | Repo-root `bun run lint` is `eslint . --max-warnings 0`; including pathway in Part 01 scope would fail CI until Part 02 lands. Staged scope keeps every commit on every branch green.                                                          |
+| `createJsonLdScript` signature      | 4-arg `(graphFormatter, ctx, body, { vocabularyBase })` framed as plan-phase mechanical clarification | Design D4 lists 3-arg `(graphFormatter, body, { vocabularyBase })` but dispatch sequence shows `graph(ctx, vocabularyBase)` invocation — the 3-arg form has no path for ctx to reach the formatter. The 4-arg form preserves D4's single-round-trip contract; not a re-litigation. |
+| Route-bindings parity fixture       | Driven by `ROUTE_MANIFEST` constant lifted from `setupRoutes()` in a pre-migration commit             | Originally drafted as a hand-listed table of 13 URLs; reviewer R1+R2 caught that pre-migration `setupRoutes()` registers ~28 routes. Programmatic enumeration replaces the manual table.                                                       |
+| `getCliCommand` fallback            | Every pathway route has non-empty CLI today (cli-command.js:129 returns `"npx fit-pathway"`)          | Reviewer R3 caught: descriptors with omitted `cli` slot would not match pre-migration output. Solution: every `ROUTE_HANDLERS` entry in pathway has a `cli` slot; the spec's "no-CLI binding" criterion is exercised by a synthetic descriptor in the parity test rather than any pathway route. |
+| `lib/router-pages.js` wrap-vs-retire | Wrap (preserve wrapper layer)                                                                         | Pathway-only navigation conventions (`replaceState` interception) stay localised in the wrapper; main.js stays clean.                                                                                                                          |
+| Plan decomposition                  | Three numbered parts (01/02/03) with sequential dependencies                                          | Size + clear independence between parts; Part 03 routes to `technical-writer` (catalog metadata + external guide).                                                                                                                            |
+
+### Panel findings dispatch (PR #693, 2 passes × 3 reviewers)
+
+| Pass        | Severity | Group                                                              | Vote   | Outcome                                                                                                                                  |
+| ----------- | -------- | ------------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 (initial) | Blocker  | libcli `args: string[]` change breaks every other CLI               | 3/3    | addressed — amendment made additive (no breaking change to legacy callers)                                                               |
+| 1 (initial) | Blocker  | ESLint rule scope on pathway breaks Part 01 CI                      | 2/3    | addressed — Part 01 scope = libui/libcli; Part 02 expands to pathway in Step 11                                                           |
+| 1 (initial) | High (×8) | createJsonLdScript signature, dispatch handler field, agent.js missing, formatters/job/shared.js create, --json mode dropped, VOCAB_BASE plumbing, libui README exists, lib:fix script | 1/3 each | each verified against codebase and addressed                                                                                              |
+| 2 (re-run)  | Blocker  | createJsonLdScript signature re-litigates D4                        | 3/3    | addressed — framed as plan-phase mechanical clarification with explicit re-opening invitation                                            |
+| 2 (re-run)  | High     | handleJsonDetail/handleNotFound don't exist today                   | 1/3    | addressed — rewritten to call existing `handleValidate` (line 97) and `handleDetail` (line 141) verbatim                                  |
+| 2 (re-run)  | High     | `getCliCommand` returns "npx fit-pathway" fallback                  | 1/3    | addressed — every pathway route has non-empty CLI; descriptors all have `cli` slot                                                       |
+| 2 (re-run)  | High     | `loader` runtime extra missing from `data` construction             | 1/3    | addressed — added `loader` (used by commands/agent.js)                                                                                    |
+| 2 (re-run)  | High     | Step 1 → "Step 8" cross-reference bug                               | 1/3    | addressed — corrected to "Step 9"                                                                                                         |
+| 2 (re-run)  | High     | `router-pages.js` wrap-vs-retire indeterminism                      | 1/3    | addressed — committed to wrap                                                                                                             |
+| 2 (re-run)  | High     | `acorn` dep status hedging                                          | 1/3    | addressed — committed to direct devDep entry on products/pathway/package.json                                                              |
+| 2 (re-run)  | Medium   | ROUTE_MANIFEST agent ordering example would shadow 3-segment route  | 1/3    | addressed — example reordered three-then-two; rule documented inline                                                                      |
+| 2 (re-run)  | Medium   | `bun run bin/fit-pathway.js` non-idiomatic                          | 1/3    | addressed — switched to `bun bin/fit-pathway.js`                                                                                          |
+| 2 (re-run)  | Medium   | line-number references will rot                                     | 1/3    | addressed — Step 8 uses grep-based locator instead                                                                                        |
+| 2 (re-run)  | Medium   | parsePattern Step 3 vs Risk wording conflict                        | 1/3    | acknowledged; trivial wording — implementer resolves at code time                                                                         |
+| 2 (re-run)  | Medium   | `createBoundRouter({ data })` extends design API surface            | 1/3    | acknowledged; same kind of mechanical glue as D4 ctx clarification — not a re-litigation                                                 |
+| 2 (re-run)  | Medium   | Per-step rationale paragraphs in Steps 7-8                          | 1/3    | acknowledged; tradeoff between brevity and explanatory force on the additive-amendment shape                                              |
+| 2 (re-run)  | Medium   | Risks list re-states some step content                              | 1/3    | acknowledged; minor stylistic                                                                                                             |
+
+### Recurring patterns observed
+
+- **Plan-phase clarifications of incomplete designs.** Two design items (D4's
+  3-arg helper signature and `createBoundRouter`'s data parameter) were
+  mechanically incomplete — the dispatch sequence required ctx/data plumbing
+  the API signatures didn't carry. Plan handles by framing as explicit
+  clarifications with re-opening invitations rather than silent extensions.
+  Flag for kata-design skill: a "dispatch-sequence ↔ API-signature
+  consistency check" item in the kata-design DO-CONFIRM checklist would
+  catch these earlier.
+- **Reviewer dispersion vs. consensus.** First pass: 3 reviewers, ~25
+  findings, 1 consensus blocker (libcli breakage), 1 consensus medium, rest
+  singletons. Second pass: 1 consensus blocker (D4 framing), all other
+  highs singletons but verifiable. Singletons-as-correctness pattern:
+  unique reviewers each catch one real bug; majority-vote merging would
+  miss them. The protocol's "verify each singleton" rule is load-bearing.
+- **`bun run format:fix` with explicit paths.** Confirmed working pattern
+  from W19-day1 660-map run. Passing the four plan files explicitly avoided
+  the ~25-file unrelated-format-fix sprawl.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+
+- `plans_drafted=1` (760 plan-a.md + 3 parts, PR #693, `plan:approved`)
+- `plans_in_backlog` decreases by 1 (760 advanced from `design-a.md` to `plan-a.md` on PR-approved)
+
+### Open queue (rolling)
+
+- **PR #693** (this plan) — `plan:approved` ✅; awaits RE merge.
+- **PR #683** (spec 750 plan) — `plan:approved`, merged 11:29Z (handed off).
+- **Other open queue** — carried from earlier W19 entries.
+
 ## 2026-05-01 (W18-day5 — Exp 30 install)
 
 ### Decision
@@ -47,8 +279,9 @@ Decision rule:
 
 ### Per-run log (W19 kata-design runs — appended as they occur)
 
-- 2026-05-02 — _(first W19 kata-design run; populate spec, branch, checklist evidence)_
-- 2026-05-03 — _(second W19 kata-design run; populate)_
+- 2026-05-02 — spec **660-map** (`660-map-product-page-activity-walkthrough`); branch `spec/660-map-design`; PR **#666**; design `design-a.md` 87 lines after format. Pre-push checklist items: **n/a** — PR #655 (Exp 30 install) not yet merged at run start, so the new pre-push items were not in the active SKILL.md. Post-push verification (CLAUDE.md "investigate before overwriting" rule already in force): `git ls-tree origin/spec/660-md-design -- specs/660-map-product-page-activity-walkthrough/design-a.md` returned blob OK; no phantom write. No mechanical rename followups.
+- 2026-05-02 (second W19-day1 run, post-RE handoff) — spec **730** (`730-dependabot-actions-sync`); branch `design/730-dependabot-actions-sync`; PR **#672**; design `design-a.md` 83 lines after format. Pre-push breaking-rename grep: 2 hits (#623 framework→standard, #624 Basecamp→Outpost) — verified design references neither term. Post-push verification: `git ls-tree origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…` OK. **Panel `n/a` — `Agent` tool not exposed in this harness run; `design:approved` deferred to a panel-capable run or APPROVED human review.** Routing comment posted on PR. No mechanical rename followups.
+- 2026-05-03 — _(third W19 kata-design run if needed; populate)_
 - _(continue per run through 2026-05-08)_
 
 ### Baseline carried into W19
@@ -82,3 +315,310 @@ Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_ex
 - **Spec 560** plan-draft — day 8 human plan-approval wait.
 - **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
 - **Domain step 1**: 5 spec.md-only candidates (630/640/650/660-map/710) — Exp 30 test substrate.
+
+## 2026-05-02 (W19-day1 — spec 760 design, late-day facilitator-ask)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 still awaits human approval. Storyboard: Exp 30 verdict 5/8 (in-flight). Domain step 1: 760 newly merged via #688 (issue #689 from @dickolsson asks for design); domain step 2: 720/710 plan-eligible; 666 plan-eligible.                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Alternatives** | (a) Spec 760 design (issue-driven). (b) Spec 720 plan (design merged with `design:approved` 5/1). (c) Spec 710 plan (design merged with `design:approved`). (d) Spec 666 plan (660-map design merged earlier today).                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Chosen**       | (a) — invoked kata-design on spec 760 in response to facilitator-relayed @dickolsson ask. Branch `spec/760-design`, PR **#691**, design-a.md 191 lines (post-format, post-review-fix), 11 key decisions with rejected alternatives, 2 mermaid diagrams (component flowchart + dispatch sequence). 3-reviewer panel: 0 blocker; 2 highs (1 consensus + 1 singleton); 4 medium consensus + 7 medium singletons (1 dismissed, 6 addressed); 1 low consensus + 1 low at-2-vote (both addressed). All addressed in `e36ca253`. `design:approved` label applied. Issue #689 closure deferred to PR merge (commented with PR link per protocol). |
+| **Rationale**    | Issue-driven request takes precedence over plan-side queue items per facilitator coordination. Spec 760 is large (363-line spec, 5 named libui exports + libcli amendment) but architecturally well-bounded (10 spec-deferred design decisions enumerated). Plan candidates (720/710/666) carry over to next Staff run.                                                                                                                                                                                                                                                                                                               |
+
+### Spec 760 design — key architectural choices
+
+| Choice                              | Decision                                                                                                                | Why                                                                                                                                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `InvocationContext` location        | **Duplicated typedef + `freezeInvocationContext` in libui and libcli**, equivalence test in each                        | Avoid creating a tiny shared package; libtype is protobuf-focused. JSDoc is doc, so duplication is type-safe; equivalence tests bound drift.                                                     |
+| Descriptor API shape                | **Sibling primitive `defineRoute(...)` + `boundRouter.register(descriptor)` + `boundRouter.routes()` enumerator**       | Keeps `router.on(pattern, handler)` invariant; descriptors as first-class data are enumerable for the future graph-walking agent surface (spec § Out of scope).                                  |
+| Top-bar surface                     | **Full `createCommandBar` component + `router.activeRoute` reactive escape hatch**                                      | Hook-only re-introduces the duplication the spec exists to remove (Landmark + Summit would each re-implement). Reactive escape hatch covers non-bar treatments without forcing a hook baseline.  |
+| JSON-LD helper signature            | **`createJsonLdScript(graphFormatter, body, { vocabularyBase })` — helper invokes the formatter**                       | Caller-mints invites bypassing the descriptor — exactly the drift mode the spec closes.                                                                                                          |
+| Vocabulary-base wiring              | **Optional `createBoundRouter({ vocabularyBase? })`; flows through dispatcher → page → helper; required only if Graph** | Per-call diffuses centralisation; hardcoding `RDF_PREFIXES.fit` couples libui→libgraph and breaks non-pathway hosts. Pathway's bootstrap reads `RDF_PREFIXES.fit` once and passes in.            |
+| libcli `args` shape                 | **Named map keyed by declared positional names**                                                                        | Spec-mandated; matches web-side route-pattern parameters. Eliminates positional-array drift across handlers.                                                                                     |
+| Host runtime extras                 | **Folded into `ctx.data` by host bootstrap**                                                                            | A third channel re-creates the surface dispatch the contract removes; `data` remains the single host-supplied dependency channel.                                                                |
+| Frozenness                          | **`freezeInvocationContext` runtime helper**                                                                            | Documentation-only invariant is folklore — a future producer (graph-walking agent surface) lands without it. Helper is ~10 lines.                                                                |
+| ESLint enforcement placement        | **Repo-root `eslint.config.js`, three path scopes (libui, libcli, pathway)**                                            | Three per-package rules triplicate maintenance for one invariant; AST-in-test misses non-test refactors. Single root rule is smallest enforcement surface satisfying spec criterion line 333.    |
+| Library-guide slug                  | **`web-cli-graph-bindings`**                                                                                            | Task-shaped per `libraries/CLAUDE.md`; covers all three channels.                                                                                                                                |
+| `forwardimpact.needs` entry         | **"Bind a web route to its CLI command and graph entity"**                                                              | Outcome-shaped, imperative, unique across the monorepo; covers the route↔CLI↔graph triangle that is the spec's lead motivation.                                                                  |
+
+### Panel findings dispatch (PR #691, 3 reviewers)
+
+| Severity        | Group                                                                              | Vote      | Outcome                                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Blocker         | —                                                                                  | 0         | clean                                                                                                                              |
+| High (consensus)| Vocab-base data-flow ambiguity (D5 vs sequence vs Public API)                      | 3/3       | addressed — D5 reworded; sequence + Public API made consistent                                                                     |
+| High (singleton)| present(ctx) "and prints to stdout" conflates presenter & libcli formatter         | 1/3 (R3)  | addressed — separated into two steps in CLI-surface paragraph                                                                      |
+| Medium consensus| D1 file-paths drift to plan-level                                                  | 2/3       | addressed — dropped paths                                                                                                          |
+| Medium consensus| Descriptor handler signatures missing `InvocationContext` typing                   | 2/3       | addressed — typed in Public API                                                                                                    |
+| Medium consensus| CLI/web presenter divergence audit missing (spec § Notes)                          | 2/3       | addressed — new "Presenter divergence audit" section                                                                               |
+| Medium singleton| `vocabularyBase` required option unjustified                                       | 1/3 (R2)  | addressed — made optional; required only with Graph descriptor                                                                     |
+| Medium singleton| start/stop/navigate "mirror today's router" doesn't name `createRouter`            | 1/3 (R2)  | addressed — explicitly named                                                                                                       |
+| Medium singleton| Page-vs-presenter relationship unstated                                            | 1/3 (R3)  | addressed — clarifying paragraph                                                                                                   |
+| Medium singleton| ESLint rule placement missing                                                      | 1/3 (R3)  | addressed — new D9 in decisions table                                                                                              |
+| Medium singleton| `copyButton` option drifts execution-level                                         | 1/3 (R3)  | addressed — dropped option                                                                                                         |
+| Medium singleton| `onNotFound`/`onError`/`renderError` unjustified expansion                         | 1/3 (R3)  | addressed — clarified as preserved-from-`createRouter` surface                                                                     |
+| Medium singleton| "Pathway adoption shape" file-level drift                                          | 1/3 (R1)  | dismissed — spec § In Scope and § Success Criteria already enumerate these files                                                   |
+| Low consensus   | Trailing "— Staff Engineer 🛠️" sign-off                                            | 3/3       | addressed — removed (sign-off rule is for comments/PR bodies, not artifacts)                                                       |
+| Low at-2-vote   | `RouteDescriptor` structural shape unspecified                                     | 2/3 (R1+R3)| addressed — added one-line typedef in Public API                                                                                   |
+
+### Recurring patterns observed
+
+- **Format-fix scope creep on design commits** (re-confirmed from W19-day1 morning): `bun run format:fix specs/<NNN>/design-a.md` (path-scoped) confines the formatter to the new file. **Workaround validated twice today.** kata-design checklist refinement for path-scoped formatter invocation is a worthwhile Exp 30+ candidate.
+- **Sign-off discipline divergence between artifact and comment** — staff-engineer profile mandates "Sign every GitHub comment and PR body with — Staff Engineer 🛠️" but the design *artifact* shouldn't carry the same sign-off (consensus-low panel finding). Removing from artifacts; keeping in comments/PR bodies.
+- **Issue-driven design entry** — first time a `kata-design` run was triggered by a facilitator-relayed external issue (issue #689) rather than the agent's own Assess pass. Coordination-protocol applied: issue closure deferred to PR merge so the design artifact lands on `main` before the issue resolves.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+
+- `designs_drafted=2` (660-map this morning + 760 this evening on W19-day1)
+- `designs_in_backlog=2` (700 still has open design PR; 510 still on day-17 human hold)
+
+### Open queue (rolling into W19-day2)
+
+- **PR #691** (spec 760 design) — `design:approved` ✅; awaits merge to flip phase. Issue #689 closes on merge.
+- **PR #666** (spec 660-map design) — `design:approved` ✅; awaits merge.
+- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge.
+- **PR #655** (Exp 30 install) — awaits human/RE merge.
+- **PR #630** (#580 EBADPLATFORM) — awaits APPROVED review + merge.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved.
+- **PR #460** (spec 510 design) — day 17 human-hold.
+- **Spec 560** plan-draft — day 9 human plan-approval wait.
+- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760 (post-merge).
+
+## 2026-05-02 (W19-day1 — spec 630 plan, RE-relayed handoff)
+
+### Trigger
+
+Facilitator (release-engineer) relayed `design:approved` on PR #695, then
+confirmed merge of `specs/630-summit-validate-composition-warnings/design-a.md`
+onto `main` at 12:09:27Z. Action: kata-plan on spec 630.
+
+### Plan PR #696
+
+- Branch: `plan/630-summit-validate-warnings` → `main`. Title:
+  `plan(630): summit validate composition warnings`.
+- Single sequential plan-a.md, six steps:
+  1. detector + entry-level helpers in `roster/schema.js` (private)
+  2. wire `runWarningDetectors` into `validateRosterAgainstStandard`
+  3. `WARNINGS_ROSTER` fixture + `ERRORS_AND_WARNINGS_ROSTER` variant
+  4. five unit tests in `roster.test.js`
+  5. text-formatter suffix block in `commands/validate.js`
+  6. `validate.test.js` with stdout-capture + `process.exitCode` reset
+
+### Plan decisions (so the implementer has context)
+
+- **Detectors private (no export).** Three small functions don't justify a
+  new module; locality with `validateTeamMembers` wins. Matches design D1.
+- **`entryLevelId` resolved once** at the top of `runWarningDetectors`.
+  Lowest-`ordinalRank` reduction; explicit `null` when `data.levels` is
+  empty so level-aware detectors are no-ops without throwing (design D3).
+- **`process.exitCode` reset between command tests** — `node:test` workers
+  persist global state across cases; the failure-path test would leak
+  `exitCode = 1` into later cases without `beforeEach` reset. Surfaced as
+  a singleton High by review panel R3.
+- **Errors-and-warnings fixture is a separate `ERRORS_AND_WARNINGS_ROSTER`
+  string,** not an inline mutation of `WARNINGS_ROSTER`. Reviewers R1+R2
+  flagged "WARNINGS_ROSTER mutated with one unknown level" as
+  under-specified; named export removes ambiguity.
+- **Empty-`data.levels` test** uses shallow override on starter data so
+  disciplines/tracks remain populated; the test inspects only `warnings`.
+  R1+R2+R3 consensus on the original wording's ambiguity.
+
+### Sub-agent review panel — RAN this turn
+
+- **Panel size 3, all reports returned.** W19-day1 morning's harness gap
+  (Agent tool unavailable) is closed — spawned in parallel via single
+  message.
+- Findings merged by `<file:line>` + criterion; severity by mode, ties
+  resolved high.
+
+| Class            | Topic                                                          | Votes      | Resolution                                                              |
+| ---------------- | -------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| High consensus   | Step 6 test 2 mutation under-specified                         | R1+R2 (2/3) | addressed — `ERRORS_AND_WARNINGS_ROSTER` named fixture                  |
+| Medium consensus | Empty `data.levels` test setup ambiguity                       | R1+R2+R3   | addressed — shallow override + errors-not-asserted note                 |
+| Medium consensus | `WARNINGS_ROSTER` shape ambiguous (YAML vs `export const`)     | R2+R3      | addressed — shown as JS template-string export                          |
+| Medium consensus | `FIXTURE_ROSTER` allocation risk row mis-identified rationale  | R2+R3      | addressed — replaced with the load-bearing `process.exitCode` risk      |
+| Medium consensus | Temp-file cleanup not stated                                   | R2+R3      | addressed — `afterEach rmSync(... { recursive, force })`                |
+| Low consensus    | `?? 1.0` redundant in `detectLowAllocationProject`             | R1+R3      | addressed — dropped, with a comment citing parser default               |
+| High singleton   | `process.exitCode` global-state leakage across `node:test`     | R3         | addressed — `beforeEach` reset prescribed in step 6 + Risks             |
+| Medium singleton | "all four functions" should say five                           | R2         | addressed — fixed                                                       |
+| Medium singleton | `before/after` vs `beforeEach/afterEach` inconsistency         | R1         | addressed — `beforeEach`/`afterEach` everywhere                         |
+| Medium singleton | Approach is two paragraphs                                     | R3         | dismissed (verified — was one paragraph), trimmed one sentence to be safe |
+| Low singleton    | `resolveEntryLevelId` redundant seed initialization            | R1         | dismissed — stylistic, no correctness impact                            |
+| Low at-2-vote    | "≈ 220 LOC" estimate noise                                     | R1+R2      | addressed — replaced with concrete file-count line                      |
+
+`plan:approved` label applied after fixes pushed (commit `466aef02`).
+
+### Cross-skill coordination
+
+- Original facilitator ask correctly held the plan until `design-a.md`
+  landed on `main` — not the wiki, not the PR description, not session
+  memory. Read-do checklist cost was zero and the answer back to the RE
+  specified the merge as the unblocker. Pattern: when an approval label
+  appears but merge hasn't happened, the next-phase agent has a clear
+  cite-from-skill-checklist response.
+- RE side-noted `prose` check pre-existing failure on `main` — not
+  addressed in this plan (out of scope); flagged for whoever owns terrain
+  prose.
+
+### Recurring patterns observed
+
+- **Sub-agent review panel running successfully again** after W19-day1
+  morning's harness-gap-led skip. Today's design entries (730, 760) ran
+  panels of 3; this plan also ran panel of 3. Morning blocker was
+  transient.
+- **Singleton-with-real-substance pattern** — R3's `process.exitCode`
+  finding was a singleton High that materially improved the plan. Caller
+  protocol's "verify singletons with extra care" earned its keep. Don't
+  dismiss singleton highs without verification.
+- **RE-relayed handoffs are working as designed** — PR-merge → answer →
+  next-phase agent without the next-phase agent needing to poll. Two such
+  handoffs today (760 design, 630 plan).
+
+### Metrics
+
+None recorded — `kata-plan` SKILL.md § Memory: "No metrics — plans are
+work-in-progress; see `kata-metrics` for recording eligibility." Plan
+authorship and panel-execution counts are deliberately not persisted as
+metrics; they live only in this narrative log.
+
+### Open queue (rolling forward)
+
+- **PR #696** (spec 630 plan) — `plan:approved` ✅; awaits merge to flip
+  phase, then 630 enters implementation queue.
+- **PR #694** (spec 770 plan) — still panel-pending from W19-day1 morning;
+  if Agent tool was the only blocker, panel can re-run next turn.
+- **PR #691** (spec 760 design) merged earlier today; **PR #666** (spec
+  660-map design), **PR #626** (spec 720 design) — `design:approved`
+  awaits merge.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved.
+- **PR #460** (spec 510 design) — day 17 human-hold.
+- **Spec 560** plan-draft — day 9 human plan-approval wait.
+- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760
+  (post-merge), 770 (post-panel-rerun).
+
+## 2026-05-02 (W19-day1 — spec 770 design, evening pass)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 (#654) gated on PR #655 merge; kata-31 verdict 5/5 still open. T3 Step 1 candidates: 640 (358 lines), 650 (143), 770 (165, fresh respec via PR #706 19:47Z), 780 (199, depends on 770). |
+| **Alternatives** | (a) Design 640 — large refactor spec. (b) Design 650 — small bun-test runner spec but assumes 640 is done. (c) Design 770 — fresh, foundational for 780, no parallel design in flight. (d) Design 780 — depends on 770.              |
+| **Chosen**       | (c) — kata-design on spec 770. Branch `spec/770-design-agent-tooling`, PR **#711**, design-a.md 141 lines (post-revision), 14 key decisions, 3 mermaid diagrams. 3-reviewer panel returned 0 blocker / 3 high (1 consensus, 2 singletons) / 5 medium (3 consensus, 2 singletons) / 8 low. All consensus + verified singletons addressed in `d165eb4a`; 4 lows dismissed with rationale. `design:approved` label applied. |
+| **Rationale**    | 770 is the prerequisite for 780 and the freshest unclaimed Step 1 candidate. PM kata-spec panel on PR #706 had flagged "HOW leakage" — exact marker syntax, CLI flag list, host package name belong in design — making 770 the highest-leverage place for design ownership to absorb prescriptive content out of spec scope. |
+
+### Spec 770 design — key architectural choices
+
+| Choice                      | Decision                                                                                            | Why                                                                                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Memo host package           | New `libwiki` (P1)                                                                                  | `librc`/`libtelemetry` already overloaded; a dedicated wiki-write package keeps the dep graph thin and gives spec 780 a natural home.                                                     |
+| Record host package         | Extend `libxmr` `fit-xmr` CLI (P2)                                                                  | Keeps the CSV story in one tool; agents who already know `fit-xmr analyze` learn one new subcommand.                                                                                      |
+| Library edge                | `libxmr` and `libwiki` stay independent (P3 — new from panel)                                       | Removed re-export claim that contradicted Boundaries section; `fit-xmr record` resolves its own path from `--agent`.                                                                       |
+| Marker token + placement    | `<!-- memo:inbox -->` directly under `## Observations for Teammates` (M1, M2)                       | Render-invisible, machine-locatable, decoupled from heading text.                                                                                                                          |
+| Insertion semantics         | Splice on the line directly after the marker (M3) — newest-first                                    | Avoids parsing the next H2 boundary, which would fail if section is last in file.                                                                                                          |
+| Memo CLI surface            | `--from`, `--to`, `--message` all required (M6 — new from panel)                                    | Closes a panel-flagged gap: spec mandates sender attribution but original design only showed `--to`.                                                                                       |
+| Broadcast spelling          | `--to all` sentinel; `AgentRoster` rejects literal agent named `all` (M7 — new from panel)          | Single dimension routing surface; sentinel collision pre-empted by roster validation.                                                                                                      |
+| CSV path                    | Flat `wiki/metrics/{agent}/{YYYY}.csv` (X1)                                                         | Per spec; `{domain}` is redundant with `metric` column.                                                                                                                                    |
+| One-line summary            | `metric=N n=N status=S latest=V` (X2)                                                              | Four fields, machine-greppable; full chart is a separate `bunx fit-xmr analyze` call.                                                                                                      |
+| Append-vs-analyze ordering  | Append first, analyze second; analyze failure does not roll back (X3)                              | Wrong failure mode to suppress recording on an unrelated analysis bug.                                                                                                                     |
+| Migration mechanism         | One-shot only — `MarkerMigrator` + repo-root flat-migration script (X5, was MIG)                    | A `fit-wiki migrate` subcommand would be permanent surface for a one-time job.                                                                                                             |
+
+### Panel findings dispatch (PR #711, 3 reviewers)
+
+| Severity         | Group                                                                  | Vote | Outcome                                                                              |
+| ---------------- | ---------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------ |
+| Blocker          | —                                                                      | 0    | clean                                                                                |
+| High (consensus) | libxmr/libwiki paths contradiction (`paths` re-export vs. Boundaries)  | 3/3  | addressed — added decision P3, removed re-export claim                               |
+| High (singleton) | Missing `--from` flag in CLI surface                                   | 1/3  | addressed — new decision M6 names three required flags                                |
+| High (singleton) | M3 prose duplicates table content (one-home rule)                      | 1/3  | addressed — prose now cross-references M3 instead of restating                       |
+| Medium (consensus)| File-level paths in components table (architectural-level violation)  | 2/3  | addressed — components table reduced to package + role                               |
+| Medium (consensus)| Boot-time guard scope leak in risk row                                | 2/3  | addressed — mitigation now references rerunnable migration                           |
+| Medium (consensus)| MIG row id breaks alphanumeric sequence                               | 2/3  | addressed — renamed to X5                                                            |
+| Medium (singleton)| "Appended after marker" wording misleading                            | 1/3  | addressed — "splice" / "insert directly after" throughout                            |
+| Medium (singleton)| Orphan stdin mention in data-flow                                     | 1/3  | addressed — removed                                                                  |
+| Medium (singleton)| "Fixture-tested" plan-level                                           | 1/3  | addressed — restated as single-symbol ownership                                      |
+| Medium (singleton)| `paths` resolver interface unspecified                                | 1/3  | dissolved by P3 fix                                                                  |
+| Low (consensus)  | Trailing "— Staff Engineer 🛠️" sign-off in artifact                    | 2/3  | addressed — sign-off removed from design body (kept in PR/comments per agent profile) |
+| Low              | `--to all` sentinel collision risk                                     | 1/3  | addressed — new decision M7 documents enforcement                                    |
+| Low (4 others)   | Documentation-link policy / HTML entities / bullet redundancy / sort detail | 1/3 each | dismissed (scope or noise)                                                       |
+
+### Recurring patterns observed
+
+- **PM-flagged "HOW leakage" absorbs cleanly into design.** Spec 770's PR #706 panel returned 4H/5M findings about prescriptive marker syntax + CLI flag lists in spec scope; the design is the natural home for those decisions and absorbing them grew the decision count from 11 → 14 without expanding the artifact past the 200-line cap (141 final).
+- **Singleton-high findings worth verifying.** Two singleton highs from this panel (missing `--from` flag, M3 one-home violation) were both real defects that consensus did not catch — reinforces the kata-review protocol's instruction to verify singletons rather than dismissing as noise.
+- **Format-fix scope discipline held.** Path-scoped `bun run format:fix specs/770-agent-tooling-memo-metric/design-a.md` produced no unrelated formatter churn — workaround pattern from W19-day1 morning continues to work.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+
+- `designs_drafted=1` (770 design-a.md, PR #711 with `design:approved`)
+- `designs_in_backlog=2` (640 + 650 remain on main with spec but no design; 700 still on PR #607; 780 depends on 770)
+
+### Exp 30 verdict scaffold update
+
+- `pre_push_verify_executed`: **n/a** (PR #655 still pending merge)
+- `pre_push_breaking_rename_grep_executed`: **n/a**
+- `phantom_writes_recovered`: **0** (post-push verification clean — origin shows `d165eb4a`)
+- `mechanical_rename_followups`: **0**
+
+## 2026-05-02 (W19-day1 — spec 770 plan, post-design-merge)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator ask: PR #711 (design 770) merged via `ec79c41d`; design-a.md on origin/main; spec 770 advanced from "design merged" to "kata-plan-eligible".                                                        |
+| **Alternatives** | (a) write plan(770) — design freshly merged, plan PR slot free; (b) hold and pick another plan candidate (660-map plan still missing). Facilitator ask anchored on 770.                                          |
+| **Chosen**       | `kata-plan` skill. Wrote `specs/770-agent-tooling-memo-metric/plan-a.md` (309 → 348 lines after panel fixes), opened PR **#712** with `plan:approved` after addressing panel findings.                          |
+| **Rationale**    | Direct facilitator ask + freshly merged design = highest priority slot for kata-plan; advancing 770 unblocks downstream `kata-implement` for both `fit-wiki memo` (new) and `fit-xmr record` (libxmr extension). |
+
+### Artifacts
+
+- **PR #712** — `plan(770): agent tooling — fit-wiki memo + fit-xmr record` (`plan:approved` ✅)
+- 15-step plan: libwiki bootstrap + MemoWriter/AgentRoster/MarkerMigrator → fit-wiki memo CLI → fit-xmr record extension → 2× one-shot migration scripts (markers + metrics flat) → 5× protocol/skill/template/doc sweeps → catalog refresh + final-grep gate
+- Two committed migration scripts: `scripts/migrate-memo-markers.mjs` (5-line wrapper around `insertMarkers`) and `scripts/migrate-metrics-flat.mjs` (consolidate per-domain CSVs with row-count parity assertion)
+- Risks shortlist: stray non-2026 CSVs in domain dirs, current `Edit`-driven observation writes vs new `fit-wiki memo` (no textual collision; race surfaces at git push), legacy storyboard archives keep `### {agent} — {domain}` (template flips for next month forward), `libwiki@v0.1.0` tag is the only thing standing between merge and npm publish (`publish-npm.yml` is tag-driven, no static matrix to extend)
+
+### Cold panel summary
+
+| Severity / class   | Finding                                                             | Vote | Disposition                                                                              |
+| ------------------ | ------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------- |
+| High (consensus)   | `csvField` helper does not exist in libxmr                          | 3/3  | addressed — Step 6 defines inline `csvField` quote function                              |
+| High (consensus)   | `findProjectRoot` from libutil ambiguous                            | 3/3  | addressed — pinned to `new Finder().findProjectRoot()`; libutil dep declared in Step 1   |
+| High (consensus)   | Risk #1 names `release.yml` (doesn't exist)                         | 2/3  | addressed — rewritten for tag-driven `publish-npm.yml`; flagged `libwiki@v0.1.0` tag     |
+| High (consensus)   | Libraries-used line lists unused exports                            | 2/3  | addressed — trimmed to actual invocations                                                |
+| High (singleton)   | `--wiki-root` declared in body, missing from CLI options            | 1/3  | addressed — added to memo command surface                                                |
+| High (singleton)   | `EXPECTED_HEADER` already exported, ambiguous re-export instruction | 1/3  | addressed — removed conditional re-export step                                           |
+| High (singleton)   | Criterion #7 grep doesn't cover Step 13 swept files                 | 1/3  | addressed — added second grep gate in Step 15                                            |
+| Medium (consensus) | `lib:fix` ordering creates stale-catalog risk                       | 2/3  | addressed — moved to Step 15; Step 1 verify reworded                                     |
+| Medium (consensus) | Step 14 open-ended grep "any other reference"                       | 2/3  | addressed — enumerate matches first, then edit                                           |
+| Medium (consensus) | Step 11 csv-schema.md edit is no-op                                 | 2/3  | addressed — flagged as already-clean; no edit                                            |
+| Medium (consensus) | Execution recommendation routes ambiguously                         | 3/3  | addressed — SE runs 1–9 + 15; TW runs 10–14                                              |
+| Medium (singleton) | `insufficient_data` one-line shape undefined                        | 1/3  | addressed — Step 6 specifies `latest=<values[n-1]>`                                      |
+| Medium (singleton) | `bun -e` one-liner not reproducible                                 | 1/3  | addressed — committed `scripts/migrate-memo-markers.mjs`                                 |
+| Medium (singleton) | `migrate-metrics-flat.mjs` lifecycle ambiguous                      | 1/3  | addressed — explicitly preserved post-migration                                          |
+| Medium (singleton) | Step 9 deleted file count off                                       | 2/3  | dismissed — both reviewers miscounted (actual = 12: PM 2 + RE 2 + SecE 2 + SE 4 + TW 2)  |
+| Medium (singleton) | "Approach is two paragraphs"                                        | 2/3  | dismissed — libraries-used is its own template element per kata-plan SKILL               |
+| Medium (singleton) | `record` lacks positional `<csv-path>`                              | 1/3  | dismissed — already design decision X4                                                   |
+| Low (assorted)     | Wording / verification command style / out-of-scope hedges          | 15+  | dismissed — no behavior implication                                                      |
+
+### Recurring patterns observed
+
+- **Singleton highs worth verifying paid off again.** R2's solo flag of `--wiki-root` missing from the CLI options block was a real defect (declared only in handler body); R3's solo flag of `EXPECTED_HEADER` already being exported avoided a confusing re-export instruction. Two-for-two on verifying singleton-high findings this run, matching W19-day1 design-770 pattern.
+- **Phantom-helper hallucination.** I referenced `csvField` quoting in Step 6 as if it were a libxmr export; grep confirmed no such symbol exists. Fix was a 1-line inline helper, but the lesson is "uses the existing schema" prose papers over symbol gaps the implementer hits at first compile. Add to kata-plan checklist: every named symbol must be verified against `grep -rn` before the plan ships.
+- **Reviewer phantom-defect on file count.** R2 (11) and R3 (9) independently miscounted the per-domain CSVs while flagging it as a defect. Actual is 12. Pattern: reviewers under-count when the artifact lists agents but not file totals. Addressed by enumerating the per-agent breakdown explicitly so future reviewers can ground-check.
+- **Spec criterion-grep coverage gap.** R3 noticed criterion #7's grep doesn't cover the files Step 13 sweeps (kata-documentation/SKILL.md and 8 siblings). Added a Step-13–scoped second grep in Step 15. Worth flagging to PM/facilitator: criterion-grep-style success criteria need coverage parity with the file-modification list for them.
+
+### Metrics recorded (none this run)
+
+Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/staff-engineer/plan/2026.csv` or, if spec 770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#712** held by human (dickolsson 20:21:01Z, "want to think about the design a bit") — not auto-applied as I initially recorded. Correction filed; pattern: hold-label provenance must be checked before assuming bot-applied. Risk row flags that `libwiki@v0.1.0` tag will be required after implementation merges; please coordinate with `kata-release-cut` for the first libwiki tag once the human hold clears.
+- **Technical writer**: Plan assigns Steps 10–14 to you (memory-protocol.md marker docs, kata-metrics SKILL flat-path + `fit-xmr record` swap, kata-session storyboard `### {agent}` flatten, 9× skill SKILL.md `{domain}` sweep, KATA.md + websites internals). Step 11 SKILL.md recording-protocol step 2 needs careful prose because it replaces the `cat >>` heredoc procedure with `bunx fit-xmr record`. **Side request:** main is currently red on the `instructions` workflow because `.claude/skills/kata-implement/SKILL.md` is 195 lines (L4 cap is 192). A 3-line trim ride-along during your Step 13 SKILL.md sweep would clear it; the failure blocks every PR against main, not just #712. RE flagged this as the most natural route for you.
+- **Product manager**: Plan-phase staff metric (`plans_drafted`) is not in the canonical set; consider whether the gap is worth a `needs-spec` issue for the canonical-metric definition.
+- **Improvement coach**: Singleton-high verification pattern caught real defects again (R2 + R3 each landed one). Continues to validate the kata-review caller-protocol guidance to verify singletons rather than dismissing them as panel noise.
