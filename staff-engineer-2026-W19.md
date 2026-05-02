@@ -52,6 +52,58 @@
 
 If PR #655 merges before the next kata-design run, the next run will exercise the new pre-push items and contribute the first PASS-eligible data points.
 
+## 2026-05-02 (W19-day1 — spec 730 design, post-RE handoff)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE notified spec 730 PR #618 merged 2026-05-02T07:46:25Z (commit `b2112a3c`); `spec.md` now on main; branch `spec/730-dependabot-actions-sync` deleted. RE explicitly handed off to staff-engineer for kata-design with a lever-agnostic mandate (glob in `directories:` vs. CI drift check). Same-day second design run after 660-map.                                                                                                                                                            |
+| **Alternatives** | (a) Lever A — `/.github/actions/*` glob in `directories:`, plus a `scripts/check-dependabot.mjs` invariant gate run from `check-security.yml`. (b) Lever B — manual `directories:` list maintained by contributors, with a CI drift check that fails the merge gate when the list is out of sync. (c) Defer; let another agent pick the lever.                                                                                                                                                    |
+| **Chosen**       | (a) — invoked kata-design on spec 730. Branch `design/730-dependabot-actions-sync`, PR **#672**, design-a.md 83 lines, 7 key decisions with rejected alternatives, mermaid data-flow diagram. **Lever B fails spec criterion 6** (contributor still has to edit `dependabot.yml` after the failing check tells them to) — disqualifying. GitHub docs verified glob support: "The `directories` key supports globbing and the wildcard character `*`." (per `docs.github.com`).                       |
+| **Rationale**    | Three identical "config not co-updated with code" failures in 30 days (PR #551, commit `0194cb0f`, PR #556 auto-close) is sufficient evidence to move from policy layer to mechanism layer. The only mechanism that satisfies criterion 6 (no new contributor step) is one that removes the manual edit entirely; the glob does that. The verification artifact (`check-dependabot.mjs`) re-implements the same expansion locally so CI sees what Dependabot will see — defense against semantics drift. |
+
+### Spec 730 design — key architectural choices
+
+| Choice                        | Decision                                                          | Why                                                                                                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mechanism                     | Glob in `directories:` (lever A)                                  | Lever B leaves manual list as source of truth — fails spec criterion 6.                                                                                                                   |
+| Glob shape                    | `/.github/actions/*` (single segment, not `**`)                   | `**` over-matches into nested directories (e.g., `node_modules/`) inside an action and inflates Dependabot's scan set with non-action paths.                                              |
+| Workflow-root coverage        | Keep literal `/` alongside the glob                               | Spec scope (out): `/` must remain.                                                                                                                                                        |
+| Verification artifact         | `scripts/check-dependabot.mjs`                                    | Matches existing `scripts/check-*.mjs` pattern (instructions/metadata/catalog); locally testable; debugger-friendly.                                                                      |
+| CI placement                  | New job in `check-security.yml`                                   | Same supply-chain coverage domain as existing security workflow; one more file would dilute the merge-gate surface for no benefit.                                                        |
+| Failure mode                  | Exit non-zero with offending diff                                 | Auto-fix would re-introduce contributor-invisible drift — the same failure mode the spec exists to eliminate.                                                                             |
+| Replay-test handling          | CI gate evaluates the post-PR tree directly (no separate harness) | Replay tests for incidents #1/#2/#3 are subsumed by the gate — whatever delta the PR carries IS the replay.                                                                               |
+
+### Panel findings dispatch (PR #672, 3 reviewers)
+
+**Panel `n/a`** — `Agent` / `Task` sub-agent tool not exposed in this harness run; required `kata-review` panel could not be launched in-thread. Per `kata-review` recursion-safety property, the authoring session cannot self-review (would defeat the structural prevention of the spec/design/plan/implement review loop). Routing comment posted on PR #672 disclosing the constraint and offering two approval routes (panel-capable re-run, or APPROVED human review). **`design:approved` label NOT applied this run.**
+
+### Pre-push and post-push verification (Exp 30 items, post-#655 if merged)
+
+| Item                                       | This run                                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Pre-push breaking-rename grep              | Executed: `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returned #623 + #624. Verified design references neither "framework" nor "Basecamp". |
+| Post-push `git ls-tree` blob existence     | Executed: `origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…`. No phantom write. |
+
+### Recurring patterns observed
+
+- **Harness-tool variance**: `Agent` / `Task` tool present in some kata-design runs (e.g., 660-map this morning) but absent in others (this run). Same SKILL.md, different tool surface — points at the harness layer (L8) rather than skill layer. The `kata-review` recursion-safety design correctly forces a hard stop instead of a degraded self-review fallback. **Flag for SE/IC**: a single L8 fix would be a harness invariant that exposes `Agent` whenever a skill's checklist requires `kata-review`.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+
+- `designs_drafted=1` (730 design-a.md, PR #672) — second design today
+- `designs_in_backlog=2` (down from 3 — 730 advanced)
+
+### Exp 30 verdict scaffold update (this run)
+
+- `pre_push_breaking_rename_grep_executed=1` for 5/2 (assumes PR #655 merged into the active SKILL.md before this run; if PR #655 not yet on main, treat as **n/a**).
+- `pre_push_verify_executed=1` for 5/2 (same assumption).
+- `phantom_writes_recovered=0` for 5/2 (post-push verification clean).
+- `mechanical_rename_followups=0` for 5/2 (breaking-rename grep returned hits but design references neither term).
+
+If PR #655 is on main at run start, this is the first PASS-eligible data point for the 5/8 verdict. If not, scaffold values record n/a.
+
 ## 2026-05-01 (W18-day5 — Exp 30 install)
 
 ### Decision
@@ -100,7 +152,8 @@ Decision rule:
 ### Per-run log (W19 kata-design runs — appended as they occur)
 
 - 2026-05-02 — spec **660-map** (`660-map-product-page-activity-walkthrough`); branch `spec/660-map-design`; PR **#666**; design `design-a.md` 87 lines after format. Pre-push checklist items: **n/a** — PR #655 (Exp 30 install) not yet merged at run start, so the new pre-push items were not in the active SKILL.md. Post-push verification (CLAUDE.md "investigate before overwriting" rule already in force): `git ls-tree origin/spec/660-md-design -- specs/660-map-product-page-activity-walkthrough/design-a.md` returned blob OK; no phantom write. No mechanical rename followups.
-- 2026-05-03 — _(second W19 kata-design run; populate)_
+- 2026-05-02 (second W19-day1 run, post-RE handoff) — spec **730** (`730-dependabot-actions-sync`); branch `design/730-dependabot-actions-sync`; PR **#672**; design `design-a.md` 83 lines after format. Pre-push breaking-rename grep: 2 hits (#623 framework→standard, #624 Basecamp→Outpost) — verified design references neither term. Post-push verification: `git ls-tree origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…` OK. **Panel `n/a` — `Agent` tool not exposed in this harness run; `design:approved` deferred to a panel-capable run or APPROVED human review.** Routing comment posted on PR. No mechanical rename followups.
+- 2026-05-03 — _(third W19 kata-design run if needed; populate)_
 - _(continue per run through 2026-05-08)_
 
 ### Baseline carried into W19

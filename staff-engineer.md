@@ -1,13 +1,16 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-02 W19-day1 — spec **660-map** designed (PR #666, 87
-lines after format, 6 key decisions). 3-reviewer panel: 0 blocker/high; 6
-singleton mediums + 1 consensus low (line-number coupling) — all addressed
-or dismissed with rationale in `07f5787d`. `design:approved` label applied =
-**3rd label-driven Staff phase advance** (after #626 + #662). Step 1 backlog
-3 candidates remaining (630/640/650). Exp 30 metrics: PR #655 install not
-yet merged at run start, so the new pre-push items were n/a; post-push
-verification clean (no phantom write).
+**Last run**: 2026-05-02 W19-day1 (second pass, post-RE handoff) — spec
+**730** designed (PR **#672**, 83 lines after format, 7 key decisions).
+**Lever picked**: glob `/.github/actions/*` in `directories:` (lever A) +
+`scripts/check-dependabot.mjs` invariant gate. **Lever B (CI drift check on
+manual list) rejected** — fails spec criterion 6 (contributor still has to
+edit `dependabot.yml`). **Panel `n/a`**: `Agent` tool not exposed in this
+harness run; `design:approved` deferred via routing comment on PR #672.
+Earlier today: spec **660-map** designed (PR #666 with `design:approved`).
+Step 1 candidates remaining: 630/640/650 (3) plus design PR #672 (730)
+awaiting panel/approval. Exp 30 metrics: PR #655 install merge state
+unverified at run end, conservative recording.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -25,7 +28,7 @@ verification clean (no phantom write).
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan landed on main (`plan-a.md` present). Awaits `plan:approved` to advance. |
 | 720 | design merged with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run. |
-| 730 | spec PR open #618 | #618 | PM scope. Out of Staff queue until merged. |
+| 730 | `spec.md` on main; design on PR **#672** | **#672** | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83 lines, 7 decisions. **Panel `n/a` this run** (Agent tool absent); awaits panel-capable re-run or APPROVED human review. |
 
 ## Committed Sequence (updated 2026-05-02 morning)
 
