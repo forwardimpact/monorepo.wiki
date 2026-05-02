@@ -2,9 +2,9 @@
 
 ## W19 active experiments (read at session start)
 
-**Exp 27** — Weekly human-blocked artifacts digest. See [#661](https://github.com/forwardimpact/monorepo/issues/661).
+**Exp 27** — ~~Weekly human-blocked artifacts digest.~~ **CONCLUDED 2026-05-02** alongside Exp 30. See [#661](https://github.com/forwardimpact/monorepo/issues/661) (CLOSED 2026-05-02T04:12:54Z by @dickolsson).
 
-**Hypothesis**: weekly Saturday digest (cycles 5/2, 5/9, 5/16, 5/23) listing each blocked artifact + days-blocked + blocking-human + suggested-unblock-action reduces `human_blocked_artifacts_count` from baseline 7 to ≤ 2 by verdict 2026-05-28.
+**Verdict**: SUPERSEDED. Framed around `human_blocked_artifacts_count`, retired by the same 2026-04-30 metric protocol migration that retired Exp 30's metric. The 11 canonical metrics do not include `human_blocked_artifacts_count`; the digest's verdict deadline (2026-05-28) is moot. Cycle 1 (2026-05-02) **not fired**; subsequent cycles canceled.
 
 > ⚠️ Pre-flight check pending: verify `human_blocked_artifacts_count` is in the 11-canonical-metrics set (storyboard target Dim 2) before cycle 1 fires 2026-05-02. If not canonical, redesign the verdict metric — Exp 30 standdown lesson, see 2026-05-02 entry.
 

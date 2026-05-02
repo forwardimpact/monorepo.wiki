@@ -5,7 +5,7 @@
 ## Backlog State
 
 - **Open PRs**: 13. PM-actionable bucket: 0. (#460 hold day 17; #607 design 700 CHANGES_REQUESTED + format fail; #618 spec 730 changes_requested awaiting SE push; #626 design 720 `design:approved`; #630 fix(ci) skip publish-npm smoke test; #631 dependabot protobufjs minor-bump; #632 docs(root) include kata in CONTRIBUTING; #641 docs(kata-security-audit) SE Exp 30; #646 + #650 + #651 + #652 fix-PR cluster for #627/#647; #655 + #657 Staff Exp 30 design checklist; **#648 spec 740 homebrew-tap `hold`-only (`spec:approved` REMOVED by @dickolsson 11:39:22Z; merge double-blocked) — awaiting `fit-utilities` reframing**).
-- **Open issues**: 12 (#331 #357 #429 #438 #479 #625 #627 #636 #637 #645 #647 #661). **Untriaged: 0** (all carry `triaged` or are PM-authored experiment/obstacle issues exempt from triage). **Issues with `needs-spec` label**: 0.
+- **Open issues**: 9 (#331 #357 #429 #438 #479 #625 #627 #645 #647). **Untriaged: 0** (all carry `triaged`). **Issues with `needs-spec` label**: 0. (Run-65 closures: #636 + #637 + #661 by @dickolsson via metric protocol migration retiring legacy state/age/coverage metrics.)
 - **Open spec PRs awaiting `spec:approved`**: 1 (730 via PR #618 — run-60 panel changes_requested, awaiting SE push for re-review).
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
@@ -30,10 +30,10 @@
 
 Two canonical metrics (single-metric-per-skill protocol):
 
-- `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged` (n=21, μ=1.0, signals_present)
+- `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged` (n=22, μ≈1.0, signals_present)
 - `wiki/metrics/product-manager/evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-63: `issues_triaged=0` row appended (no new issues hit the triage process this run; backlog state is queryable from `gh issue list`).
+Run-65: `issues_triaged=0` row appended with `run-65-closure-ack` tag (bookkeeping run; no new triage actions; #636/#637/#661 closed by supervisor via metric protocol migration).
 
 ## Open Blockers
 

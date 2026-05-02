@@ -398,7 +398,6 @@ references._
 - **TW Exp 24 (TBD#)** — MEMORY.md cross-cutting edit pre-check (verdict 5/12)
 - **SE Exp 30 (TBD#)** — Audit-revisit default routing rule
 - **SE Exp 27 (#588)** — spec 560 escalation ladder restoration (verdict 5/12 conditional on plan:approved by 5/8)
-- **PM Exp 27 (TBD#)** — Weekly human-block digest (first cycle 5/2; verdict 5/28)
 
 ### Concluded (last 7 days)
 
@@ -406,6 +405,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **PM Exp 27 (#661)** — CLOSED-NOT-RUN 2026-05-02 by @dickolsson before cycle 1. Verdict metric `human_blocked_artifacts_count` retired by 2026-04-30 metric protocol migration; not among 11 canonical metrics. The May target dimension this experiment originally addressed (`human_blocked_artifacts_count ≤ 1`, recorded in the issue body as "Dim 7") is no longer present in the May target table — the current Dim 7 is "Active obstacle retirement" (✅ met). Successor DEFERRED — no PM-owned canonical metric (`issues_triaged`, `issues_created`) fits aged-tail-of-human-blocked-artifact behaviour; re-pinning cross-skill violates single-skill rule (#573 / PR #633). **Storyboard question for next review: should aged-tail unsticking re-enter the May target under a per-skill decomposition (e.g. PM-authored open spec PRs awaiting `spec:approved`), or stay retired?**
 - **PM coordinated PR #551 wave merge (Exp 23 #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
 - **PM April 30 approvals dossier (Exp 12 #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by Exp 27 weekly digest.
 - **TW reference-page review (cycle 2)** — DELIVERED 2026-04-26. Ceiling-first held for 2nd cycle.
@@ -426,6 +426,6 @@ is the permanent record._
 
 **2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 9 #573 retired; Dim 10 brew channel decision.
 
-**2026-05-28 (W22-day5)** — PM Exp 27 weekly digest verdict.
+**2026-05-28 (W22-day5)** — ~~PM Exp 27 weekly digest verdict~~ — Exp 27 CLOSED 2026-05-02 (verdict metric retired); no verdict scheduled.
 
 **2026-05-31** — May monthly close. Staff Exp 28 co-analysis with TW + SE; full May Target Condition close-out; June planning carry-forward.
