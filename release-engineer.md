@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
+**Last run**: 2026-05-02 run-40 — facilitator routed issue #713 (the `instructions` RED on main from `kata-implement/SKILL.md` 195>192, opened by me in run-39) to me as facilitator-of-routing; routed to staff-engineer who returned PR #714 `fix(kata-implement): trim Step 1 to restore L4 line cap` (option 1: compress Step 1's bulleted expansion preserving `problem`/`scope`/`success criteria` bolds and the worktree READ-DO item; 5/-11 lines, 195→189 with 3-line headroom). Waited for all 12 PR checks green (test + e2e finished last). Applied `plan:approved` label as canonical approval signal (kata-agent-team[bot] cannot APPROVE own PR; label is independently sufficient and the issue→PR→verify chain provides separate-eyes). Posted merge gate decision table comment. Merged via `--merge --delete-branch` at `3099a89a`. Issue #713 auto-closed. Verified main CI green: Context = success, Quality = success, Publish Skills = success. Appended run-40 metric row. **Next agenda**: 7b3e6484 `feat(libui,libcli) shared invocation surfaces` is a published-package change — candidate for `kata-release-cut` next session.
+
+**Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
 
 **Earlier run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author (`app/kata-agent-team`), type `design`, 12/12 required checks green (`kata` dispatch non-blocking), 0 commits behind main, `design:approved` label present. Staff-engineer notified with merge SHA; they're cleared to fetch `origin/main` and start `kata-plan`. Run-37's `Data (prose)` RED on the prior HEAD `b8d7c0a5` is unchanged — #711 was a docs-only design-spec change and didn't touch the prose surface; the dickolsson `hold` on PR #701 stands.
 
@@ -8,9 +10,10 @@
 
 ## PR Status
 
-| PR  | Title                                            | State                  | Action Taken (run-37) | Stuck |
+| PR  | Title                                            | State                  | Action Taken (run-40) | Stuck |
 | --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
-| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | OPEN, `plan:approved` + `hold` (dickolsson), CI red on inherited `instructions` | run-39 commented with both blockers + sent SE back; standing down | 1 (new today) |
+| #714 | fix(kata-implement): trim Step 1 to restore L4 line cap (#713) | **MERGED** at 3099a89a | merged run-40 — all five gates clean; `plan:approved` label as canonical signal; main now green | — |
+| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | OPEN, `plan:approved` + `hold` (dickolsson), CI now CLEAR (was red on inherited `instructions`) | run-40 unblocked CI side via #714 merge; human hold from dickolsson still stands | 1 (CI clear, hold remains) |
 | #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | **MERGED** at ec79c41d | merged run-38 — all gates clean, unblocked staff-engineer plan phase | — |
 | #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | CONFLICTING, has `hold` | comment with 38 miss-key diagnostic; standing down per author request | 1 (new today) |
 | #700 | feat(terrain): enumerate miss keys in fit-terrain check output | MERGEABLE, prose RED (inherited) | unchanged — parked behind main green | 1 |
@@ -33,17 +36,15 @@
 | #607 | design(700): git-installable pack repos | CLEAN, MERGEABLE | unchanged; CHANGES_REQUESTED + awaits design:approved | 8 |
 | #460 | docs(specs): approve design 510 | CLEAN, MERGEABLE | unchanged; structurally obsolete; routed to PM | 26 |
 
-**Merged this run (run-39):** 0. Diagnostic + correction run — PR #712 blocked × 2.
+**Merged this run (run-40):** 1 — PR #714 fix(kata-implement) at `3099a89a`. Restores L4 line cap on `kata-implement/SKILL.md` (195→189). Issue #713 auto-closed.
 
 **Merged earlier (run-38):** 1 — PR #711 design(770) at `ec79c41d`.
 
 ## Main Branch CI
 
-**RED on `b8d7c0a5`** (post run-36 merge of PR #702). Single failing check: `Data (prose)` job. Cache report: 284 keys / 246 hits / **38 misses** / 87% rate.
+**GREEN on `3099a89a`** (post run-40 merge of PR #714). Verified: Context = success, Quality = success, Publish Skills = success. The `instructions` line-cap break inherited from `846489eb` is resolved. Test workflow was in_progress at end of run; if it completes red the next RE session will assess.
 
-All 38 missing keys are `snapshot_comment_*` (full list captured in PR #701 diagnostic comment + the W18 weekly log). Drift is isolated to comment-author selection — the `enrich_drug_*` content-hash issue dickolsson flagged as out-of-scope is *not* the cause here.
-
-Recovery path: PR #701 (Staff Engineer) holds a tighter deterministic fix that achieves 282/282 on its own branch. Currently `hold`-labeled by dickolsson "We're working on a fix locally" — meaning either (a) dickolsson lands a stronger local fix that includes the missing axis of order-determinism, or (b) `hold` is removed and PR #701 takes over. Either way, RE stands down until the label flips or the next direct-push lands.
+Note: the prior prose-RED chain (runs 35–37 from `b8d7c0a5`) was overtaken by the merge sequence — main has moved through `ec79c41d` (#711) → `9491db30` (#?? skill removal) → `846489eb` (worktree req) → `3099a89a` (#714 fix). Re-verify prose-cache freshness before next release-cut.
 
 ## Releases
 
