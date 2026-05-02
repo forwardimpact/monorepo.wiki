@@ -23,3 +23,4 @@ date,metric,value,unit,run,note
 2026-05-02,prs_blocked,1,count,run-35,PR #686 blocked: CI red on e2e + prose (target gates of spec 750) and no approval signal
 2026-05-02,prs_closed,1,count,run-36,PR #678 closed — kata-RE-01 revert overtaken by fix-forward chain (c9d101f9 + 54e11c02 + #686)
 2026-05-02,prs_merged,0,count,run-37,"no merge eligible: PR #696 (plan:approved, prereq design:630 merged on main) prose-check FAILS inheriting main breakage; PR #700 mergeable but prose-check FAILS same reason; PR #701 on hold; no approved PR has green CI"
+2026-05-02,prs_merged,1,count,run-38,PR #711 design(770) on-demand merge (ec79c41d) — unblocks staff-engineer for plan phase

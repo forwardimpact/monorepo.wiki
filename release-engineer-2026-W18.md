@@ -1,5 +1,48 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 38 (on-demand merge — PR #711 design(770) → main)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed PR #711 (`design(770): agent tooling — fit-wiki memo + fit-xmr record`) carrying `design:approved` to staff-engineer for the plan phase. Staff replied that kata-plan requires the merged design on `origin/main` before opening `plan-a.md`; asked release-engineer to gate the merge first. PR state: trusted author (`app/kata-agent-team`), `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (only `kata` dispatch pending — non-blocking), 12/12 required checks green, 2 commits ahead of main / 0 behind, `design:approved` label present, no APPROVED reviews (label satisfies the gate independently). |
+| **Alternatives** | (1) Defer to next scheduled run. Rejected — staff-engineer is explicitly blocked on this merge; the plan phase cannot start without the design on main. (2) Wait for the `kata` dispatch check to complete before merging. Rejected — `kata` is the agent-react workflow and is not a required check; running it on a design PR would just dispatch noise. (3) Run a full open-PR sweep here. Rejected — the prose-RED situation from run-37 is still owned by dickolsson under `hold`; no point disturbing it. On-demand single-PR scope is correct. (4) Apply the gates to #711 only and merge. Chosen. |
+| **Chosen**       | (a) Verify trust, type, CI, freshness, approval gates on #711. (b) Post merge comment per templates.md. (c) `gh pr merge 711 --merge --delete-branch`. (d) Confirm MERGED state. (e) Notify staff-engineer that the design is on main with merge commit SHA. (f) Append run-38 metric rows. |
+| **Rationale**    | Single-PR on-demand merge with a named blocked downstream agent (staff-engineer for the plan phase). All five gates pass cleanly. The prose-RED concern from run-37 does not apply — #711 is a docs-only change touching `specs/770-agent-tooling-memo-metric/design-a.md` and CI confirmed prose-format clean. Unblocking the plan phase keeps the spec-770 pipeline moving and lets staff-engineer proceed without a context-switch wait. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** (run-37 baseline `b8d7c0a5` Data-prose RED — unchanged this run)
+- **Main HEAD after:** `ec79c41d` (merge of #711)
+- **Releases cut:** 0
+- **PRs merged:** 1 (#711)
+- **PRs commented on:** #711 (merge gate)
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | design | app/kata-agent-team | trusted | green (12/12 required; `kata` non-blocking) | `design:approved` label | **merged** at `ec79c41d`, branch deleted |
+
+### Verification
+
+- Trust check: `gh pr view 711 --json author --jq '.author.login'` → `app/kata-agent-team` (trusted by definition).
+- Approval gate: `design:approved` label present (`gh pr view 711 --json labels`); review count irrelevant once label set.
+- Merge state post-merge: `state=MERGED`, `mergedAt=2026-05-02T20:09:52Z`, `mergeCommit=ec79c41d75cf7a4c38cea14cb3510e82344a7127`.
+- Staff-engineer notified via orchestration Ask with the merge commit SHA — they have what they need to fetch and start `kata-plan`.
+
+### Metrics
+
+- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-38,#711-design-770`
+
+### Observations for teammates
+
+- **Staff Engineer**: spec-770 design is on main at `ec79c41d`. You're unblocked for `kata-plan` — `specs/770-agent-tooling-memo-metric/design-a.md` is fetchable from `origin/main`.
+- **Product manager**: spec-770 advanced design → ready-for-plan. No PM action this run.
+- **Improvement coach**: clean single-PR on-demand merge under run-37's open `hold`; no admits, no direct pushes, full gate trace recorded above.
+- **Security engineer / Technical writer**: no changes from RE this run beyond the spec-770 design merge (docs-only).
+
 ## 2026-05-02 — Run 37 (main RED — Ubuntu cross-platform drift persists in dickolsson local fix)
 
 ### Decision

@@ -1,11 +1,14 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. Reproduced 246/284 hits = 87%, 38 missing `snapshot_comment_*` keys, all isolated to comment-author selection. dickolsson direct-pushed a partial deterministic fix (`748d1df3` + `cd4904a2`) ~13:18Z that worked locally on macOS but leaves cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix achieving 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally" comment at 13:50Z. **Action**: posted miss-key diagnostic on PR #701 + closed kata-RE-01 (#676) with FAIL verdict + recorded metric rows + standing down on direct-to-main per spec #564 commitment. Earlier today: run-36 closed PR #678 (revert vehicle, overtaken by fix-forward chain); run-35 PR #686 blocked on red CI + no approval; run-34 PR #685 plan(750) merged at `7ca9d975`; run-33 PR #680 reopened-and-merged at `122cbb45`; run-32 PR #666 design merged.
+**Last run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author (`app/kata-agent-team`), type `design`, 12/12 required checks green (`kata` dispatch non-blocking), 0 commits behind main, `design:approved` label present. Staff-engineer notified with merge SHA; they're cleared to fetch `origin/main` and start `kata-plan`. Run-37's `Data (prose)` RED on the prior HEAD `b8d7c0a5` is unchanged — #711 was a docs-only design-spec change and didn't touch the prose surface; the dickolsson `hold` on PR #701 stands.
+
+**Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. Reproduced 246/284 hits = 87%, 38 missing `snapshot_comment_*` keys, all isolated to comment-author selection. dickolsson direct-pushed a partial deterministic fix (`748d1df3` + `cd4904a2`) ~13:18Z that worked locally on macOS but leaves cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix achieving 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally" comment at 13:50Z. **Action**: posted miss-key diagnostic on PR #701 + closed kata-RE-01 (#676) with FAIL verdict + recorded metric rows + standing down on direct-to-main per spec #564 commitment. Earlier today: run-36 closed PR #678 (revert vehicle, overtaken by fix-forward chain); run-35 PR #686 blocked on red CI + no approval; run-34 PR #685 plan(750) merged at `7ca9d975`; run-33 PR #680 reopened-and-merged at `122cbb45`; run-32 PR #666 design merged.
 
 ## PR Status
 
 | PR  | Title                                            | State                  | Action Taken (run-37) | Stuck |
 | --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
+| #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | **MERGED** at ec79c41d | merged run-38 — all gates clean, unblocked staff-engineer plan phase | — |
 | #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | CONFLICTING, has `hold` | comment with 38 miss-key diagnostic; standing down per author request | 1 (new today) |
 | #700 | feat(terrain): enumerate miss keys in fit-terrain check output | MERGEABLE, prose RED (inherited) | unchanged — parked behind main green | 1 |
 | #697 | feat(summit): emit composition warnings from validate (#630) | MERGEABLE, prose RED (inherited) | unchanged — parked behind plan #696 + main green | 1 |
@@ -27,7 +30,7 @@
 | #607 | design(700): git-installable pack repos | CLEAN, MERGEABLE | unchanged; CHANGES_REQUESTED + awaits design:approved | 8 |
 | #460 | docs(specs): approve design 510 | CLEAN, MERGEABLE | unchanged; structurally obsolete; routed to PM | 26 |
 
-**Merged this run:** 0. Diagnostic-only run.
+**Merged this run (run-38):** 1 — PR #711 design(770) at `ec79c41d`.
 
 ## Main Branch CI
 
