@@ -563,3 +563,62 @@ metrics; they live only in this narrative log.
 - `pre_push_breaking_rename_grep_executed`: **n/a**
 - `phantom_writes_recovered`: **0** (post-push verification clean — origin shows `d165eb4a`)
 - `mechanical_rename_followups`: **0**
+
+## 2026-05-02 (W19-day1 — spec 770 plan, post-design-merge)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator ask: PR #711 (design 770) merged via `ec79c41d`; design-a.md on origin/main; spec 770 advanced from "design merged" to "kata-plan-eligible".                                                        |
+| **Alternatives** | (a) write plan(770) — design freshly merged, plan PR slot free; (b) hold and pick another plan candidate (660-map plan still missing). Facilitator ask anchored on 770.                                          |
+| **Chosen**       | `kata-plan` skill. Wrote `specs/770-agent-tooling-memo-metric/plan-a.md` (309 → 348 lines after panel fixes), opened PR **#712** with `plan:approved` after addressing panel findings.                          |
+| **Rationale**    | Direct facilitator ask + freshly merged design = highest priority slot for kata-plan; advancing 770 unblocks downstream `kata-implement` for both `fit-wiki memo` (new) and `fit-xmr record` (libxmr extension). |
+
+### Artifacts
+
+- **PR #712** — `plan(770): agent tooling — fit-wiki memo + fit-xmr record` (`plan:approved` ✅)
+- 15-step plan: libwiki bootstrap + MemoWriter/AgentRoster/MarkerMigrator → fit-wiki memo CLI → fit-xmr record extension → 2× one-shot migration scripts (markers + metrics flat) → 5× protocol/skill/template/doc sweeps → catalog refresh + final-grep gate
+- Two committed migration scripts: `scripts/migrate-memo-markers.mjs` (5-line wrapper around `insertMarkers`) and `scripts/migrate-metrics-flat.mjs` (consolidate per-domain CSVs with row-count parity assertion)
+- Risks shortlist: stray non-2026 CSVs in domain dirs, current `Edit`-driven observation writes vs new `fit-wiki memo` (no textual collision; race surfaces at git push), legacy storyboard archives keep `### {agent} — {domain}` (template flips for next month forward), `libwiki@v0.1.0` tag is the only thing standing between merge and npm publish (`publish-npm.yml` is tag-driven, no static matrix to extend)
+
+### Cold panel summary
+
+| Severity / class   | Finding                                                             | Vote | Disposition                                                                              |
+| ------------------ | ------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------- |
+| High (consensus)   | `csvField` helper does not exist in libxmr                          | 3/3  | addressed — Step 6 defines inline `csvField` quote function                              |
+| High (consensus)   | `findProjectRoot` from libutil ambiguous                            | 3/3  | addressed — pinned to `new Finder().findProjectRoot()`; libutil dep declared in Step 1   |
+| High (consensus)   | Risk #1 names `release.yml` (doesn't exist)                         | 2/3  | addressed — rewritten for tag-driven `publish-npm.yml`; flagged `libwiki@v0.1.0` tag     |
+| High (consensus)   | Libraries-used line lists unused exports                            | 2/3  | addressed — trimmed to actual invocations                                                |
+| High (singleton)   | `--wiki-root` declared in body, missing from CLI options            | 1/3  | addressed — added to memo command surface                                                |
+| High (singleton)   | `EXPECTED_HEADER` already exported, ambiguous re-export instruction | 1/3  | addressed — removed conditional re-export step                                           |
+| High (singleton)   | Criterion #7 grep doesn't cover Step 13 swept files                 | 1/3  | addressed — added second grep gate in Step 15                                            |
+| Medium (consensus) | `lib:fix` ordering creates stale-catalog risk                       | 2/3  | addressed — moved to Step 15; Step 1 verify reworded                                     |
+| Medium (consensus) | Step 14 open-ended grep "any other reference"                       | 2/3  | addressed — enumerate matches first, then edit                                           |
+| Medium (consensus) | Step 11 csv-schema.md edit is no-op                                 | 2/3  | addressed — flagged as already-clean; no edit                                            |
+| Medium (consensus) | Execution recommendation routes ambiguously                         | 3/3  | addressed — SE runs 1–9 + 15; TW runs 10–14                                              |
+| Medium (singleton) | `insufficient_data` one-line shape undefined                        | 1/3  | addressed — Step 6 specifies `latest=<values[n-1]>`                                      |
+| Medium (singleton) | `bun -e` one-liner not reproducible                                 | 1/3  | addressed — committed `scripts/migrate-memo-markers.mjs`                                 |
+| Medium (singleton) | `migrate-metrics-flat.mjs` lifecycle ambiguous                      | 1/3  | addressed — explicitly preserved post-migration                                          |
+| Medium (singleton) | Step 9 deleted file count off                                       | 2/3  | dismissed — both reviewers miscounted (actual = 12: PM 2 + RE 2 + SecE 2 + SE 4 + TW 2)  |
+| Medium (singleton) | "Approach is two paragraphs"                                        | 2/3  | dismissed — libraries-used is its own template element per kata-plan SKILL               |
+| Medium (singleton) | `record` lacks positional `<csv-path>`                              | 1/3  | dismissed — already design decision X4                                                   |
+| Low (assorted)     | Wording / verification command style / out-of-scope hedges          | 15+  | dismissed — no behavior implication                                                      |
+
+### Recurring patterns observed
+
+- **Singleton highs worth verifying paid off again.** R2's solo flag of `--wiki-root` missing from the CLI options block was a real defect (declared only in handler body); R3's solo flag of `EXPECTED_HEADER` already being exported avoided a confusing re-export instruction. Two-for-two on verifying singleton-high findings this run, matching W19-day1 design-770 pattern.
+- **Phantom-helper hallucination.** I referenced `csvField` quoting in Step 6 as if it were a libxmr export; grep confirmed no such symbol exists. Fix was a 1-line inline helper, but the lesson is "uses the existing schema" prose papers over symbol gaps the implementer hits at first compile. Add to kata-plan checklist: every named symbol must be verified against `grep -rn` before the plan ships.
+- **Reviewer phantom-defect on file count.** R2 (11) and R3 (9) independently miscounted the per-domain CSVs while flagging it as a defect. Actual is 12. Pattern: reviewers under-count when the artifact lists agents but not file totals. Addressed by enumerating the per-agent breakdown explicitly so future reviewers can ground-check.
+- **Spec criterion-grep coverage gap.** R3 noticed criterion #7's grep doesn't cover the files Step 13 sweeps (kata-documentation/SKILL.md and 8 siblings). Added a Step-13–scoped second grep in Step 15. Worth flagging to PM/facilitator: criterion-grep-style success criteria need coverage parity with the file-modification list for them.
+
+### Metrics recorded (none this run)
+
+Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/staff-engineer/plan/2026.csv` or, if spec 770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#712** ready for merge gate (plan:approved ✅, hold label auto-applied — needs review/dismissal). Risk row flags that `libwiki@v0.1.0` tag will be required after implementation merges; please coordinate with `kata-release-cut` for the first libwiki tag.
+- **Technical writer**: Plan assigns Steps 10–14 to you (memory-protocol.md marker docs, kata-metrics SKILL flat-path + `fit-xmr record` swap, kata-session storyboard `### {agent}` flatten, 9× skill SKILL.md `{domain}` sweep, KATA.md + websites internals). Step 11 SKILL.md recording-protocol step 2 needs careful prose because it replaces the `cat >>` heredoc procedure with `bunx fit-xmr record`.
+- **Product manager**: Plan-phase staff metric (`plans_drafted`) is not in the canonical set; consider whether the gap is worth a `needs-spec` issue for the canonical-metric definition.
+- **Improvement coach**: Singleton-high verification pattern caught real defects again (R2 + R3 each landed one). Continues to validate the kata-review caller-protocol guidance to verify singletons rather than dismissing them as panel noise.
