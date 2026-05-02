@@ -17,4 +17,4 @@ date,metric,value,unit,run,note
 2026-04-29,prs_merged,7,count,gh-backfill,counted via gh search merged:2026-04-29
 2026-04-30,prs_merged,9,count,gh-backfill,counted via gh search merged:2026-04-30
 2026-05-01,prs_merged,17,count,gh-backfill,counted via gh search merged:2026-05-01
-2026-05-02,prs_merged,0,count,gh-backfill,counted via gh search merged:2026-05-02
+2026-05-02,prs_merged,1,count,https://github.com/forwardimpact/monorepo/pull/666,run-32 — PR #666 design(660) merged via design:approved label; PR #667 rebased + commented; PR #669 commented (docs unsupported)

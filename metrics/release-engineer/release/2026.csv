@@ -20,4 +20,4 @@ date,metric,value,unit,run,note
 2026-05-01,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — 10 patches all npm SUCCESS
 2026-05-01,releases_cut,35,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — 35 patches all npm SUCCESS
 2026-05-01,releases_cut,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — 6 patches all npm SUCCESS
-2026-05-02,releases_cut,0,count,gh-backfill,no release cut
+2026-05-02,releases_cut,0,count,https://github.com/forwardimpact/monorepo/issues/670,run-32 — 36-pkg wave aborted: main RED on instruction line caps (recruiter.md 65/64; fit-xmr SKILL.md 249/192). Issue #670 filed; catalog regen pushed (cd335fb6).

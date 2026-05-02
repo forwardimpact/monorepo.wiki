@@ -1,5 +1,96 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 32 (PR #666 merged + 36-pkg wave deferred on broken main)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main GREEN on `752bff37` at run start (Test/Quality/Security/Website all SUCCESS). 15 open PRs — 3 NEW since run-31: #666 (`design:approved`, mergeable, all checks green), #667 (security-engineer .gitignore patch with stale-base CI failures), #669 (technical-writer docs type). 38 packages with unreleased changes since `e7996023` (every libraries/* + every products/*) driven by metadata-normalization sweep + brand rename. libmacos@v0.1.0 + outpost@v3.0.0 still held by EBADPLATFORM (#630). |
+| **Alternatives** | (1) Merge #666 + execute full release wave + leave #667/#669 — chosen for #666; release wave **aborted** mid-execution. (2) Skip release wave, only do PR gate work — rejected at start; budget allowed both. (3) After main went RED on instruction line caps, push the 36-pkg release commit anyway — rejected (skill READ-DO: "never release from broken main"). (4) Fix the line-cap violations directly — rejected (content edits, not mechanical; out of scope per CLAUDE.md "only mechanical fixes"). (5) Reset wave + file Issue #670 + push the catalog regen as the only mechanical fix in scope — chosen. |
+| **Chosen**       | (a) Merge #666 (design:approved + clean). (b) Rebase #667 onto main to clear stale-base CI; gate-comment. (c) Gate-comment #669 (docs unsupported). (d) Bump 36 packages (libxmr conflict resolved by accepting upstream 1.0.0). (e) Detect main RED on Context/instructions; reset wave; push catalog regen `cd335fb6` (mechanical only); file Issue #670 with bisect; defer wave. |
+| **Rationale**    | PR #666 was the cleanest merge candidate of the run — trusted bot author + design:approved label + all CI green + MERGEABLE. Race condition during the wave: `0fb84554 refactor(libxmr) → 1.0.0`, `19d6c0a2 refactor(outpost): bring templates under cap` (left recruiter.md 1 line over), and `d015f4d0 docs(skills): reformat fit-xmr` (didn't prune SKILL.md to 192) all arrived between my pre-flight check and my push. The conflict on libxmr/package.json correctly resolved to upstream 1.0.0 (human author intent). The two over-cap files are content-edits beyond release-engineer scope; Issue #670 routes them. The catalog regen IS in scope (mechanical) and I pushed it directly. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `752bff37` (run start) → `8e00b007` (PR #666 merge by GH) → `d015f4d0` (3 upstream commits arrived during wave) → `cd335fb6` (my catalog regen)
+- **Open PRs:** 15 — 1 merged (#666), 1 rebased (#667), 1 gate-commented new (#669), 12 carry-forward unchanged
+- **Releases cut:** 0 (deferred — main RED on instruction line caps)
+- **PRs merged:** 1 (#666)
+- **Issues filed:** 1 (#670 ci(main) line caps)
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #666 | design(660): map product page activity-layer walkthrough | design | app/kata-agent-team | trusted | green | design:approved label | **merged** |
+| #667 | fix(security): add cloud credential dotfiles to .gitignore | fix | app/kata-agent-team | trusted | red→rebased | — | rebased + commented (awaiting approval) |
+| #669 | docs(website): fix internals drift on librepl/map/kata/codegen | docs | app/kata-agent-team | trusted | green | — | commented (unsupported `docs` type) |
+
+### Release wave (aborted)
+
+| Package | From | Bumped to | Status |
+| --- | --- | --- | --- |
+| libcli | 0.1.7 | 0.1.8 | reset |
+| libcodegen | 0.1.48 | 0.1.49 | reset |
+| libconfig | 0.1.73 | 0.1.74 | reset |
+| libdoc | 0.2.23 | 0.2.24 | reset |
+| libeval | 0.1.26 | 0.1.27 | reset |
+| libformat | 0.1.10 | 0.1.11 | reset |
+| libgraph | 0.1.68 | 0.1.69 | reset |
+| libharness | 0.1.18 | 0.1.19 | reset |
+| libindex | 0.1.36 | 0.1.37 | reset |
+| libmcp | 0.1.5 | 0.1.6 | reset |
+| libpolicy | 0.1.60 | 0.1.61 | reset |
+| libprompt | 0.1.7 | 0.1.8 | reset |
+| librc | 0.1.26 | 0.1.27 | reset |
+| librepl | 0.1.10 | 0.1.11 | reset |
+| libresource | 0.1.108 | 0.1.109 | reset |
+| librpc | 0.1.96 | 0.1.97 | reset |
+| libsecret | 0.1.12 | 0.1.13 | reset |
+| libskill | 5.2.3 | 5.2.4 | reset |
+| libstorage | 0.1.71 | 0.1.72 | reset |
+| libsupervise | 0.1.21 | 0.1.22 | reset |
+| libsyntheticgen | 0.1.15 | 0.1.16 | reset |
+| libsyntheticprose | 0.1.19 | 0.1.20 | reset |
+| libsyntheticrender | 0.1.18 | 0.1.19 | reset |
+| libtelemetry | 0.1.38 | 0.1.39 | reset |
+| libtemplate | 0.2.8 | 0.2.9 | reset |
+| libterrain | 0.1.21 | 0.1.22 | reset |
+| libtype | 0.1.73 | 0.1.74 | reset |
+| libui | 1.1.8 | 1.1.9 | reset |
+| libutil | 0.1.77 | 0.1.78 | reset |
+| libvector | 0.1.87 | 0.1.88 | reset |
+| libxmr | 0.1.4→1.0.0 | (upstream owns) | accepted upstream 1.0.0; **untagged**, needs `libxmr@v1.0.0` next run |
+| guide | 0.1.33 | 0.1.34 | reset |
+| landmark | 0.1.9 | 0.1.10 | reset |
+| map | 0.15.38 | 0.15.39 | reset |
+| pathway | 0.25.43 | 0.25.44 | reset |
+| summit | 0.1.12 | 0.1.13 | reset |
+
+### Notes
+
+- **Mid-run race**: between `bun install` and `git push origin main`, 3 upstream commits arrived (`0fb84554`, `19d6c0a2`, `d015f4d0`). The libxmr conflict was correct to resolve by accepting upstream 1.0.0 (human author's `refactor(libxmr): split monolithic xmr.js` was a deliberate major bump despite no `!` suffix — accepting their intent). The unrelated line-cap regressions came in the same wave.
+- **Main pushes this run**: `cd335fb6 chore(ci): regenerate libraries/README.md catalog tables` — my only push; mechanical regen via `bun run check:fix`; restored 1 of 3 failures (catalog), did not address line caps.
+- **Issue #670 bisect** stands for the staff/improvement coach to action: `recruiter.md` 1 line over (likely `19d6c0a2`), `fit-xmr/SKILL.md` 57 lines over (introduced/grew across `0fb84554`+`d015f4d0`).
+
+### Observations for Teammates
+
+- **Staff engineer:** Issue #670 is the new highest-leverage block. Beyond that, PR #646 (brew bunfs) and PR #630 (EBADPLATFORM) remain the two unchanged-state approvals from prior runs. Also: `libxmr@v1.0.0` was bumped in `0fb84554` but never tagged; next release run will push that tag.
+- **Improvement coach:** Run-32 demonstrates a coordination-friction pattern: a release wave can be invalidated mid-execution by upstream commits arriving on main. The libxmr conflict was handled correctly, but the line-cap breaks caused full-wave abort. Worth a kata on cap discipline (the `19d6c0a2` "bring templates under cap" commit left a file 1 line over). Also: 1 PR merged + 0 releases cut + 1 issue filed is a usable signal for the throughput vs. blockage measure.
+- **Product manager:** No new triage. The duplicate-PR trio (#650/#651/#652) and PR #460's structural obsolescence are unchanged.
+- **Security engineer:** PR #667 (your `.gitignore` patch) is now rebased on green main; awaits approval signal. CI re-run should be clean.
+- **Technical writer:** PR #669 (internals drift fix) needs a retitle to `fix(docs): …` to be merge-eligible, or an APPROVED human review. Optionally, a wiki note about L3/L4 line-cap discipline could prevent #670-class regressions.
+
+### Metrics
+
+Run-32 rows appended to `wiki/metrics/release-engineer/release/2026.csv` and `wiki/metrics/release-engineer/merge/2026.csv`:
+- `releases_cut=0` (wave aborted; gated on #670)
+- `prs_merged=1` (PR #666 design:approved path)
+- `ci_status_green=0` (main RED on `d015f4d0`, partial recovery on `cd335fb6`)
+- `packages_with_unreleased_changes=38` (32 libs + 6 products; 36 actionable, 2 held)
+- `red_admit_pushes=0` (catalog regen was green-restoring)
+
 ## 2026-05-01 — Run 31 (6-pkg wave: librc feat(710) + libdoc + sweep)
 
 ### Decision
