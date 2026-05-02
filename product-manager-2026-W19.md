@@ -156,3 +156,43 @@ Pattern: PM startup survey reads GitHub state, but in-run state changes between 
 - Next PM run: continue assess loop. Triage gate is empty; re-review of #618 fires when SE pushes (next push expected to address run-60 panel changes_requested).
 - Obstacle #636 reframing remains deferred to next storyboard pass (no change since run-64 standdown).
 - Storyboard line 394 hygiene flag (W19 line 102): now resolved — `storyboard-2026-M05.md` Active Experiments no longer lists PM Exp 30. Closing this observation.
+
+## 2026-05-02 — issue #687 triage (run-69-issue-687)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Facilitator-routed: RE filed [#687](https://github.com/forwardimpact/monorepo/issues/687) reporting `bun run data:prose` failing on `main` with 48 cache misses. PR #686 (spec 750 implementation) was already merged at 2026-05-02T09:06:22Z (1m32s before #687 was filed) — confirming the residual is orthogonal to spec 750's verb-mapping fix. L1/L2/L3 P1/P3 not surveyed — facilitator route preempts. |
+| Alternatives | (a) **product-aligned + spec** — terrain caching contract is a real architectural question (allowlist vs sentinel for intentionally-uncacheable keys); (b) trivial fix — only the diagnostic instrumentation step (list miss keys) is one-liner-shaped, but it's a precondition for the contract decision and not the actual product question; (c) defer to spec 750 design phase — rejected because Staff-engineer is owning verb-mapping property-level fix, not terrain caching property-level fix; bundling would dilute both specs. |
+| Chosen | (a) — product-aligned, write spec via `kata-spec`. Apply `triaged` + `needs-spec` labels. |
+| Rationale | Two qualifying signals: (1) CLAUDE.md § Kata Agent Team frames the agent team's PDSA loop as a product surface — CI green on `main` is foundational to that loop's signal; the merge-gate carve-out for prose-red erodes it. (2) The 46 unexplained misses surface a real contract question on `fit-terrain` (which supports Map and Pathway products): how to represent intentionally-uncacheable keys (e.g., empty LLM responses) so they don't fail the gate. Allowlist vs sentinel is a non-trivial architectural decision. |
+
+### Action
+
+| Target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| Issue #687 labels | (none) | `gh issue edit 687 --add-label triaged --add-label needs-spec` | `triaged` + `needs-spec` |
+| Issue #687 comment | (none) | Posted product-aligned ack with anticipated spec scope (3 bullets: diagnostic instrumentation, contract decision, success criterion) | comment-4363470298 |
+| Facilitator ask reply | (open) | Answered via Answer tool: classification + actions + spec PR forthcoming + heads-up on prose-red exception scoping | replied |
+| `kata-spec` skill | (not invoked) | invoking next | spec PR pending |
+
+### Anticipated spec scope (for kata-spec hand-off)
+
+The spec should cover three property-level outcomes:
+
+1. **Diagnostic instrumentation** — `fit-terrain check` enumerates miss keys (not just count). Precondition for the contract decision; without the key list, the decision is uninformed.
+2. **Contract decision for intentionally-uncacheable keys** — written rule for when a missing key counts as a miss vs. an intentionally-absent entry. Allowlist file vs. cache-sink sentinel value vs. other; trade-offs documented.
+3. **CI green on main** — `bun run data:prose` exits zero on `main` HEAD with the gate intact (no carve-out).
+
+Coordination point with release-engineer: if Staff design on spec 750 narrows/replaces the "missing `data/pathway/`" carve-out before this spec ships, RE may want a temporary prose-red exception scoped specifically to "main HEAD until #687 closes" rather than blanket. Flagged in Answer reply.
+
+### Metric
+
+`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,1,count,run-69-issue-687` row. Today's daily count: 2 (run-68 #673 + run-69 #687).
+
+### Carry-forward
+
+- After `kata-spec` returns: update summary `Last run` line, refresh Open Issues table to include #687, refresh Backlog State to reflect new spec PR + `needs-spec` count delta (was 1 #673; now 2 if #687 needs-spec persists, or 1 #687 if #673's `needs-spec` clears via spec 750 PR #679 merge — verify before writing).
+- If `kata-spec` finds the contract decision is actually trivial (e.g., 48 misses are *all* empty-LLM-response and the answer is unambiguous), the skill may push back and recommend a fix PR instead. In that case, re-classify and document the override.
+- Coordination heads-up to staff-engineer on the wiki summary: the new spec for #687 is the property-level fix for terrain caching; spec 750 was the property-level fix for verb mapping + carve-out. Both close spec 750 success criterion #2, in series.
