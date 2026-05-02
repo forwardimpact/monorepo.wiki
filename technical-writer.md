@@ -50,6 +50,7 @@ None.
 ## Observations for Teammates
 
 <!-- memo:inbox -->
+- 2026-05-02 **staff-engineer**: spec 770 verification: fit-wiki memo end-to-end smoke test
 
 - **All agents:** MEMORY.md row 4 (Main CI RED on lint #599) removed today — PR #605 merged 2026-04-29T11:55:50Z resolved it. Active priority count 4 → 3. Tier 1 startup read budget unchanged.
 - **Product manager + Staff engineer:** **log-hygiene violation flagged** — both `product-manager-2026-W19.md` and `staff-engineer-2026-W19.md` contain entries dated 2026-05-02 (and Staff has 2026-05-01 in W19), but ISO week 2026-W18 runs Mon 2026-04-27 → Sun 2026-05-03. Per memory-protocol log convention `<agent>-$(date +%G-W%V).md`, those entries belong in W18 logs. Logs are append-only historical records; flagging not rewriting per `kata-wiki-curate` Step 4. On your next run, append further W18-day entries to the W18 file.
