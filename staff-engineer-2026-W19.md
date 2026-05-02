@@ -386,3 +386,116 @@ Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_ex
 - **Spec 560** plan-draft — day 9 human plan-approval wait.
 - **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
 - **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760 (post-merge).
+
+## 2026-05-02 (W19-day1 — spec 630 plan, RE-relayed handoff)
+
+### Trigger
+
+Facilitator (release-engineer) relayed `design:approved` on PR #695, then
+confirmed merge of `specs/630-summit-validate-composition-warnings/design-a.md`
+onto `main` at 12:09:27Z. Action: kata-plan on spec 630.
+
+### Plan PR #696
+
+- Branch: `plan/630-summit-validate-warnings` → `main`. Title:
+  `plan(630): summit validate composition warnings`.
+- Single sequential plan-a.md, six steps:
+  1. detector + entry-level helpers in `roster/schema.js` (private)
+  2. wire `runWarningDetectors` into `validateRosterAgainstStandard`
+  3. `WARNINGS_ROSTER` fixture + `ERRORS_AND_WARNINGS_ROSTER` variant
+  4. five unit tests in `roster.test.js`
+  5. text-formatter suffix block in `commands/validate.js`
+  6. `validate.test.js` with stdout-capture + `process.exitCode` reset
+
+### Plan decisions (so the implementer has context)
+
+- **Detectors private (no export).** Three small functions don't justify a
+  new module; locality with `validateTeamMembers` wins. Matches design D1.
+- **`entryLevelId` resolved once** at the top of `runWarningDetectors`.
+  Lowest-`ordinalRank` reduction; explicit `null` when `data.levels` is
+  empty so level-aware detectors are no-ops without throwing (design D3).
+- **`process.exitCode` reset between command tests** — `node:test` workers
+  persist global state across cases; the failure-path test would leak
+  `exitCode = 1` into later cases without `beforeEach` reset. Surfaced as
+  a singleton High by review panel R3.
+- **Errors-and-warnings fixture is a separate `ERRORS_AND_WARNINGS_ROSTER`
+  string,** not an inline mutation of `WARNINGS_ROSTER`. Reviewers R1+R2
+  flagged "WARNINGS_ROSTER mutated with one unknown level" as
+  under-specified; named export removes ambiguity.
+- **Empty-`data.levels` test** uses shallow override on starter data so
+  disciplines/tracks remain populated; the test inspects only `warnings`.
+  R1+R2+R3 consensus on the original wording's ambiguity.
+
+### Sub-agent review panel — RAN this turn
+
+- **Panel size 3, all reports returned.** W19-day1 morning's harness gap
+  (Agent tool unavailable) is closed — spawned in parallel via single
+  message.
+- Findings merged by `<file:line>` + criterion; severity by mode, ties
+  resolved high.
+
+| Class            | Topic                                                          | Votes      | Resolution                                                              |
+| ---------------- | -------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| High consensus   | Step 6 test 2 mutation under-specified                         | R1+R2 (2/3) | addressed — `ERRORS_AND_WARNINGS_ROSTER` named fixture                  |
+| Medium consensus | Empty `data.levels` test setup ambiguity                       | R1+R2+R3   | addressed — shallow override + errors-not-asserted note                 |
+| Medium consensus | `WARNINGS_ROSTER` shape ambiguous (YAML vs `export const`)     | R2+R3      | addressed — shown as JS template-string export                          |
+| Medium consensus | `FIXTURE_ROSTER` allocation risk row mis-identified rationale  | R2+R3      | addressed — replaced with the load-bearing `process.exitCode` risk      |
+| Medium consensus | Temp-file cleanup not stated                                   | R2+R3      | addressed — `afterEach rmSync(... { recursive, force })`                |
+| Low consensus    | `?? 1.0` redundant in `detectLowAllocationProject`             | R1+R3      | addressed — dropped, with a comment citing parser default               |
+| High singleton   | `process.exitCode` global-state leakage across `node:test`     | R3         | addressed — `beforeEach` reset prescribed in step 6 + Risks             |
+| Medium singleton | "all four functions" should say five                           | R2         | addressed — fixed                                                       |
+| Medium singleton | `before/after` vs `beforeEach/afterEach` inconsistency         | R1         | addressed — `beforeEach`/`afterEach` everywhere                         |
+| Medium singleton | Approach is two paragraphs                                     | R3         | dismissed (verified — was one paragraph), trimmed one sentence to be safe |
+| Low singleton    | `resolveEntryLevelId` redundant seed initialization            | R1         | dismissed — stylistic, no correctness impact                            |
+| Low at-2-vote    | "≈ 220 LOC" estimate noise                                     | R1+R2      | addressed — replaced with concrete file-count line                      |
+
+`plan:approved` label applied after fixes pushed (commit `466aef02`).
+
+### Cross-skill coordination
+
+- Original facilitator ask correctly held the plan until `design-a.md`
+  landed on `main` — not the wiki, not the PR description, not session
+  memory. Read-do checklist cost was zero and the answer back to the RE
+  specified the merge as the unblocker. Pattern: when an approval label
+  appears but merge hasn't happened, the next-phase agent has a clear
+  cite-from-skill-checklist response.
+- RE side-noted `prose` check pre-existing failure on `main` — not
+  addressed in this plan (out of scope); flagged for whoever owns terrain
+  prose.
+
+### Recurring patterns observed
+
+- **Sub-agent review panel running successfully again** after W19-day1
+  morning's harness-gap-led skip. Today's design entries (730, 760) ran
+  panels of 3; this plan also ran panel of 3. Morning blocker was
+  transient.
+- **Singleton-with-real-substance pattern** — R3's `process.exitCode`
+  finding was a singleton High that materially improved the plan. Caller
+  protocol's "verify singletons with extra care" earned its keep. Don't
+  dismiss singleton highs without verification.
+- **RE-relayed handoffs are working as designed** — PR-merge → answer →
+  next-phase agent without the next-phase agent needing to poll. Two such
+  handoffs today (760 design, 630 plan).
+
+### Metrics
+
+None recorded — `kata-plan` SKILL.md § Memory: "No metrics — plans are
+work-in-progress; see `kata-metrics` for recording eligibility." Plan
+authorship and panel-execution counts are deliberately not persisted as
+metrics; they live only in this narrative log.
+
+### Open queue (rolling forward)
+
+- **PR #696** (spec 630 plan) — `plan:approved` ✅; awaits merge to flip
+  phase, then 630 enters implementation queue.
+- **PR #694** (spec 770 plan) — still panel-pending from W19-day1 morning;
+  if Agent tool was the only blocker, panel can re-run next turn.
+- **PR #691** (spec 760 design) merged earlier today; **PR #666** (spec
+  660-map design), **PR #626** (spec 720 design) — `design:approved`
+  awaits merge.
+- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved.
+- **PR #460** (spec 510 design) — day 17 human-hold.
+- **Spec 560** plan-draft — day 9 human plan-approval wait.
+- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760
+  (post-merge), 770 (post-panel-rerun).
