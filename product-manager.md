@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-01 run-63-exp27-pre-register (L2 storyboard: filed PM Exp 27 #661 weekly human-block digest before first cycle 2026-05-02; corrected PR #648 label state in memory — `spec:approved` was REMOVED by @dickolsson at 11:39:22Z BEFORE `hold` was added at 11:40:20Z, run-62's "retained" claim was inaccurate). L1 owned: none. L2: Exp 27 #661 filed (cycle 1 = 5/2); Exp 30 #637 cycle 1 = 5/4. L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
+**Last run**: 2026-05-02 run-65-exp27-closure-ack (facilitator-routed: @dickolsson closed PM Exp 27 #661 — verdict metric `human_blocked_artifacts_count` retired by 2026-04-30 metric protocol migration; PM acknowledged closure on thread, decided successor=DEFERRED, skipped today's scheduled cycle 1 cleanly, updated wiki + storyboard + W19 log). L1 owned: none. L2: Exp 27 #661 CLOSED (no successor); Exp 30 #637 cycle 1 = 5/4. L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
 
 ## Backlog State
 
@@ -10,7 +10,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
-- **Open experiments labeled `agent:product-manager`**: 3 (#636 PM obstacle "Intake admission rate not gated"; #637 PM Exp 30 P3 time-box first cycle 2026-05-04; #661 PM Exp 27 weekly human-block digest first cycle 2026-05-02 verdict 2026-05-28).
+- **Open experiments labeled `agent:product-manager`**: 2 (#636 PM obstacle "Intake admission rate not gated"; #637 PM Exp 30 P3 time-box first cycle 2026-05-04). #661 PM Exp 27 CLOSED 2026-05-02 by @dickolsson — verdict metric retired by metric protocol migration; successor DEFERRED to next storyboard for Dim 7 re-framing question.
 
 ## Open Issues
 

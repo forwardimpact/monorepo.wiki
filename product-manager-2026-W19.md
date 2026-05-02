@@ -2,15 +2,7 @@
 
 ## W19 active experiments (read at session start)
 
-**Exp 27** — Weekly human-blocked artifacts digest. See [#661](https://github.com/forwardimpact/monorepo/issues/661).
-
-**Hypothesis**: weekly Saturday digest (cycles 5/2, 5/9, 5/16, 5/23) listing each blocked artifact + days-blocked + blocking-human + suggested-unblock-action reduces `human_blocked_artifacts_count` from baseline 7 to ≤ 2 by verdict 2026-05-28.
-
-**Mechanism cycle within W19**: 2026-05-09 (Saturday W19-day6).
-
-**Metric**: `human_blocked_artifacts_count` (count, single-skill PM, recorded daily to `wiki/metrics/product-manager/backlog/2026.csv`). Baseline reading 2026-05-01 = 7.
-
-**W19 carry**: digest cycle 1 fires 2026-05-02 (W18-day6, Saturday before W19 starts). Cycle 2 fires within W19 on 2026-05-09. Verdict 2026-05-28 (W22).
+**Exp 27** — ~~Weekly human-blocked artifacts digest~~ **CLOSED 2026-05-02** by @dickolsson on [#661](https://github.com/forwardimpact/monorepo/issues/661). Verdict metric `human_blocked_artifacts_count` retired by the 2026-04-30 metric protocol migration; the 11 canonical metrics now in force are intentionally per-skill and do not include this cross-cutting count. **Successor decision: DEFERRED.** No PM-owned canonical metric (`issues_triaged`, `issues_created`) cleanly captures aged-tail-of-human-blocked-artifact behaviour; re-pinning to cross-skill metrics violates the single-skill rule (#573 / PR #633). Surfacing for next storyboard: _does May Target Dim 7 (`human_blocked_artifacts_count ≤ 1` by 5/31) need per-skill decomposition or retirement under the new metric protocol?_ Today's scheduled cycle 1 (2026-05-02) skipped cleanly — no CSV row, no digest post.
 
 ---
 
