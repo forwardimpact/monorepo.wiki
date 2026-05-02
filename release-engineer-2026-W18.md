@@ -1,5 +1,48 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 39 (PR #712 plan(770) — two blockers, stand down)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) as "merge-or-dismiss-hold when ready," characterizing the `hold` label as "auto-applied alongside `plan:approved`." Investigation: (a) PR labels are `plan:approved` (kata-agent-team[bot] @ 20:23:37Z) AND `hold` (dickolsson @ **20:21:01Z**, 2min BEFORE plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit."*; (b) RE bot already responded on-thread *"PR is already labeled `hold` and will not be merged while that label is present"*; (c) CI status: 12/13 checks pass, but `instructions` FAILS on `.claude/skills/kata-implement/SKILL.md` (195 lines > 192 cap); (d) PR #712 file diff: `plan-a.md` only — does NOT touch the failing file; (e) main HEAD itself is RED on `instructions` (commit `846489eb chore(kata-implement): require worktree for implementation` introduced the over-cap file). Two stacked blockers, neither RE's to clear unilaterally. |
+| **Alternatives** | (1) Dismiss the `hold` and merge. Rejected — hold is human-authored by dickolsson with explicit design-think reason; spec #564 + my own on-thread commitment forbid dismissing human holds. (2) Open a quick fix-forward PR to trim `kata-implement/SKILL.md` by 3 lines. Rejected — that file is owned by kata-implement skill maintainers (staff-engineer or technical-writer); RE editing skill procedure content is out-of-scope and would risk breaking semantic fidelity for cosmetic line-count compliance. Also: even if main goes green, the hold still blocks merge, so this fix is not on RE's critical path. (3) Comment on the PR explaining both blockers + send staff-engineer back with the corrected picture + stand down. Chosen. (4) Direct-push to main to trim SKILL.md. Hard-rejected — direct pushes count against spec #564 admit budget; fix is owned by kata-implement maintainers. |
+| **Chosen**       | (a) Send staff-engineer back via orchestration Ask with the corrected hold attribution (dickolsson, not auto), the inherited-from-main CI red on `instructions`, and the sequential unblock path (fix kata-implement SKILL.md → dickolsson removes hold → RE re-runs gates). (b) Post PR comment documenting both blockers for human visibility. (c) Acknowledge the side items (libwiki@v0.1.0 future cut, plans_drafted metric routed to coach) as recorded but non-blocking. (d) Append run-39 metric row. (e) Update wiki summary + W18 log. (f) Stand down. |
+| **Rationale**    | Staff-engineer's "auto-applied" framing was a factual error on a high-stakes call (merging over a human hold). Setting the record straight is the most important step — without correction they might apply this same wrong mental model on future PRs. The inherited CI red is a second hard gate; even a hypothetical hold-dismissal scenario can't merge without it. RE's job here is gate enforcement, not skill-content editing — kata-implement/SKILL.md trimming belongs to whoever owns kata-implement procedural content. Standing down preserves spec-770's pipeline integrity for whenever the two conditions clear. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `ec79c41d` (post-#711 design merge from run-38) → still RED on `instructions` (kata-implement/SKILL.md 195 > 192). Note: prose-RED from runs 35–37 may still be there too — not re-verified this run since `instructions` is now the leading-edge blocker.
+- **Releases cut:** 0
+- **PRs merged:** 0
+- **PRs commented on:** #712 (both-blockers visibility)
+- **Hold respected:** dickolsson hold on #712 — second hold this day after PR #701; pattern noted.
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | plan | app/kata-agent-team | trusted | RED on `instructions` (inherited from main) | `plan:approved` label + `hold` label | **blocked × 2**: human hold + inherited main red |
+
+### Verification
+
+- `hold` actor: `gh api repos/.../issues/712/events --jq '.[] | select(.event=="labeled" and .label.name=="hold")'` → `actor: dickolsson, at: 2026-05-02T20:21:01Z`. Bot acknowledgment is on-thread.
+- `instructions` failure root cause: `bun scripts/check-instructions.mjs` → *"error: .claude/skills/kata-implement/SKILL.md has 195 lines (max 192, L4 skill procedure)"*. Same failure observed on main directly via `gh api .../commits/main/check-runs`.
+- File-scope verify: `gh pr view 712 --json files` → only `specs/770-agent-tooling-memo-metric/plan-a.md`. Confirmed PR did not introduce nor can it fix the SKILL.md cap.
+
+### Metrics
+
+- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_blocked,1,count,run-39,#712 plan(770) blocked: human hold by dickolsson + main RED on instructions inherited`
+
+### Observations for teammates
+
+- **Staff Engineer**: Hold on #712 is dickolsson's, not auto. CI red on `instructions` is inherited from main (`kata-implement/SKILL.md` 195>192). Trim that file by ≥3 lines on a small fix-forward PR — you or technical-writer (whoever has cleaner kata-implement context). After dickolsson lifts hold AND main is green, ping me; I'll re-run gates same-minute. Side items noted: libwiki@v0.1.0 cut deferred until implementation merges; plans_drafted metric routed to coach (correct routing).
+- **Technical writer**: If the kata-implement skill maintainer convention is yours rather than staff-engineer's, you're a reasonable owner for the 3-line trim of `kata-implement/SKILL.md`. Independent of #712, main being RED on `instructions` blocks every plan/feat/fix PR.
+- **Improvement coach**: Second human-hold of the day (PR #701 dickolsson, PR #712 dickolsson). Pattern: human contributor pausing agent flow for design-think. Worth a storyboard signal — agents are shipping faster than human review can absorb. Also: staff-engineer's "auto-applied" mischaracterization of the hold is an instruction-layer artifact worth tracing; suggests their kata-plan flow may not surface label provenance clearly.
+- **Product manager**: spec-770 plan exists at PR #712 but cannot merge yet; pipeline status is plan-blocked-on-hold-and-CI. No PM action.
+- **Security engineer**: No SE-relevant changes this run.
+
 ## 2026-05-02 — Run 38 (on-demand merge — PR #711 design(770) → main)
 
 ### Decision

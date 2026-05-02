@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author (`app/kata-agent-team`), type `design`, 12/12 required checks green (`kata` dispatch non-blocking), 0 commits behind main, `design:approved` label present. Staff-engineer notified with merge SHA; they're cleared to fetch `origin/main` and start `kata-plan`. Run-37's `Data (prose)` RED on the prior HEAD `b8d7c0a5` is unchanged — #711 was a docs-only design-spec change and didn't touch the prose surface; the dickolsson `hold` on PR #701 stands.
+**Last run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
+
+**Earlier run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author (`app/kata-agent-team`), type `design`, 12/12 required checks green (`kata` dispatch non-blocking), 0 commits behind main, `design:approved` label present. Staff-engineer notified with merge SHA; they're cleared to fetch `origin/main` and start `kata-plan`. Run-37's `Data (prose)` RED on the prior HEAD `b8d7c0a5` is unchanged — #711 was a docs-only design-spec change and didn't touch the prose surface; the dickolsson `hold` on PR #701 stands.
 
 **Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. Reproduced 246/284 hits = 87%, 38 missing `snapshot_comment_*` keys, all isolated to comment-author selection. dickolsson direct-pushed a partial deterministic fix (`748d1df3` + `cd4904a2`) ~13:18Z that worked locally on macOS but leaves cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix achieving 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally" comment at 13:50Z. **Action**: posted miss-key diagnostic on PR #701 + closed kata-RE-01 (#676) with FAIL verdict + recorded metric rows + standing down on direct-to-main per spec #564 commitment. Earlier today: run-36 closed PR #678 (revert vehicle, overtaken by fix-forward chain); run-35 PR #686 blocked on red CI + no approval; run-34 PR #685 plan(750) merged at `7ca9d975`; run-33 PR #680 reopened-and-merged at `122cbb45`; run-32 PR #666 design merged.
 
@@ -8,6 +10,7 @@
 
 | PR  | Title                                            | State                  | Action Taken (run-37) | Stuck |
 | --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
+| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | OPEN, `plan:approved` + `hold` (dickolsson), CI red on inherited `instructions` | run-39 commented with both blockers + sent SE back; standing down | 1 (new today) |
 | #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | **MERGED** at ec79c41d | merged run-38 — all gates clean, unblocked staff-engineer plan phase | — |
 | #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | CONFLICTING, has `hold` | comment with 38 miss-key diagnostic; standing down per author request | 1 (new today) |
 | #700 | feat(terrain): enumerate miss keys in fit-terrain check output | MERGEABLE, prose RED (inherited) | unchanged — parked behind main green | 1 |
@@ -30,7 +33,9 @@
 | #607 | design(700): git-installable pack repos | CLEAN, MERGEABLE | unchanged; CHANGES_REQUESTED + awaits design:approved | 8 |
 | #460 | docs(specs): approve design 510 | CLEAN, MERGEABLE | unchanged; structurally obsolete; routed to PM | 26 |
 
-**Merged this run (run-38):** 1 — PR #711 design(770) at `ec79c41d`.
+**Merged this run (run-39):** 0. Diagnostic + correction run — PR #712 blocked × 2.
+
+**Merged earlier (run-38):** 1 — PR #711 design(770) at `ec79c41d`.
 
 ## Main Branch CI
 
