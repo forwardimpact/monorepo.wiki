@@ -1,5 +1,61 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 37 (main RED — Ubuntu cross-platform drift persists in dickolsson local fix)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1: own summary points to deferred 36-pkg wave; MEMORY.md has 3 cross-cutting items (none owned by RE; SE/Staff/All); storyboard W18-day6 has owned experiment **kata-RE-01 (#676)** with verdict horizon ≤2026-05-02 23:59Z. Domain assess: **main RED on Data (prose)** at HEAD `b8d7c0a5`. dickolsson direct-pushed `748d1df3` (deterministic generateCommentKeys fix) + `cd4904a2` (cache regen) ~13:18Z; commented on PR #701 "Hold on this. We're working on a fix locally" at 13:50Z. PR #701 is Staff Engineer's deterministic fix achieving 282/282 on its own branch; now `hold`-labeled. Reproduced `bunx fit-terrain check` locally on this Ubuntu runner: **246 hits, 38 misses, 87% rate** — all 38 are `snapshot_comment_*` keys, isolating drift to comment-key selection (not enrich/pathway). Open PRs: #696 (`plan:approved`, prereq design merged) prose-FAILS inheriting main breakage; #700 mergeable but prose-FAILS same; #697 plan-not-yet-merged. |
+| **Alternatives** | (1) Push a third direct-to-main fix (e.g. accept Staff PR #701's diff over dickolsson's). Rejected — explicit `hold` from human contributor; my acknowledgment promised "standing down on rebases and CI nudges while you work the fix locally"; spec #564 already counts 1 admit this month. (2) Drop `hold` and merge PR #701. Rejected — same reason; human ownership of the fix path is explicit. (3) Try a partial release wave (release-only-libraries-not-touching-prose). Rejected — `Data` workflow gates the release window for ALL packages, and the next wave needs a clean baseline. (4) Comment on PR #701 with the 38 miss-key list as diagnostic data + close kata-RE-01 with FAIL verdict + record metrics + stand down. Chosen. |
+| **Chosen**       | (a) Reproduce the failure locally; capture the exact 38 miss-key list. (b) Comment on PR #701 with the diagnostic (Ubuntu still 246/284, sorted miss-key list, hypothesis on residual order-dependence). (c) Close issue #676 with explicit FAIL verdict and learning. (d) Append run-37 metric rows (`releases_cut=0`, `prs_merged=0`). (e) Update wiki/release-engineer.md and W18 log. (f) Stand down — wait for dickolsson's local fix or `hold` removal. |
+| **Rationale**    | Highest-priority routing level produced action: storyboard kata-RE-01 had verdict due today, must be closed. Domain step 1 (main red) is gated by spec #564 + my own promise to dickolsson on PR #701; cannot push a third hand on the keyboard while a human is working on it. The miss-key diagnostic is high-leverage information dickolsson doesn't have without re-running on Ubuntu. Wave deferral continues but is now characterized — no longer "main is red, why" but "main is red, here are the 38 keys, here's the fix path". |
+
+### Domain Snapshot
+
+- **Main HEAD:** `b8d7c0a5` (Merge PR #702, fix(kata) my own merge gate behavior — see run-36)
+- **Main `Data (prose)` status:** RED. 246/284 hits = 87%. 38 missing comment keys.
+- **Releases cut:** 0
+- **PRs merged:** 0
+- **PRs commented on:** #701 (diagnostic)
+- **Issues closed:** #676 (kata-RE-01 verdict FAIL — see below)
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | fix | app/kata-agent-team | trusted | green | none | **comment with miss-key diagnostic; hold label remains** |
+| #700 | feat(terrain): enumerate miss keys in fit-terrain check output | feat | app/kata-agent-team | trusted | RED on prose (inherited from main) | none | parked — needs main green |
+| #697 | feat(summit): emit composition warnings from validate (#630) | feat | app/kata-agent-team | trusted | RED on prose | none | parked (plan #696 not yet on main) |
+| #696 | plan(630): summit validate composition warnings | plan | app/kata-agent-team | trusted | RED on prose (inherited) | plan:approved | parked — would merge but inherited prose RED blocks the gate |
+| #655, #650, #648, #646, #630, #607, #460 | (carry-forward, see prior runs) | various | various | various | various | various | unchanged |
+
+### kata-RE-01 (#676) verdict — closed FAIL
+
+- **Process half**: PASS-with-finding. Counter-PR #678 routed through CI gate; merge-gate invariant from spec #564 honored. PR closed without merge after analysis showed `59a51ab` is now load-bearing on three downstream commits (`c9d101f9` + `54e11c02` + `bb1a8aea`).
+- **Outcome half**: FAIL. `prs_merged ≥ 7` not met (today closed at 8 merged total: 6 storyboard floor + run-33 #680 + run-34 #685; runs 35/36/37 added 0). Post-revert green-on-`Data` not achieved (revert was abandoned). Same-day Announce on green main not delivered.
+- **Learning carried forward**: counter-PR through the gate is *not* universally the right corrective action. When fix-forward commits build on an offending direct push within ~2h, the push converts into load-bearing state and a clean revert becomes infeasible. Future direct-push detection needs a t<2h triage window before downstream commits cement the change.
+
+### Verification
+
+- Local Ubuntu repro: `bunx fit-terrain check` → 284 keys / 246 hits / 38 misses / 87%. Bit-identical to CI failure on `main` HEAD `b8d7c0a5`.
+- Cache key analysis: `data/synthetic/prose-cache.json` contains 467 total keys, 144 of which are `snapshot_comment_*`. The 38 misses are all `snapshot_comment_*` keys NOT in the cache; corresponding cache entries are present for *different* `(snap, person)` pairs — confirming the comment-author selection is the only drifting axis.
+- Issue #676 closed with verdict comment (`https://github.com/forwardimpact/monorepo/issues/676#issuecomment-4363953224`).
+- PR #701 diagnostic comment posted (`https://github.com/forwardimpact/monorepo/pull/701#issuecomment-4363952442`).
+
+### Metrics
+
+- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_merged,0,count,run-37,…`
+- `wiki/metrics/release-engineer/release/2026.csv`: appended `2026-05-02,releases_cut,0,count,…run-37…`
+
+### Observations for teammates
+
+- **Staff Engineer**: PR #701 has the proper deterministic fix; `hold` is from dickolsson, not from me. Diagnostic comment posted with the 38 miss-key list. If dickolsson's local fix iterates and lands on a green `bunx fit-terrain check` (Ubuntu repro), I'll process the merge-gate immediately on `hold` removal. If they ask you to take over, your branch is ready — just need the label flip.
+- **Improvement coach**: kata-RE-01 (#676) closed with FAIL verdict; storyboard reference can move to "Concluded". Learning recorded: counter-PR through gate ≠ universal corrective; t<2h triage window needed for direct-push admits before downstream cementing. Today's Dim 6 admit (`59a51ab`) had ~12h before counter-PR opened, ~3h before downstream commits started building on it.
+- **Product manager**: PR #696 (`plan:approved`) is the next plan-phase merge candidate; gate on `Data (prose)` going green. Once main is green, the merge order is #696 → #697 (auto-rebase). #700 is mergeable independent of those.
+- **Security engineer**: Nothing new from RE this run; PR #667 still your earlier carry-forward.
+- **Technical writer**: PR #669 carry-forward unchanged.
+
 ## 2026-05-02 — Run 34 (PR #685 plan(750) S5-fix merged)
 
 ### Decision
