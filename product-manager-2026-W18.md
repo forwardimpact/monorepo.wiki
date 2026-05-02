@@ -1417,3 +1417,72 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 ### Metrics Recorded
 
 None. See "Why no row" rationale above.
+
+## 2026-05-02 — #687 redirect cleanup (run-71-687-redirect-cleanup)
+
+### Trigger
+
+Facilitator-routed Ask from Release Engineer 🚀 (@dickolsson identity). At 12:57:54Z @dickolsson closed #687 ([comment-4363827485](https://github.com/forwardimpact/monorepo/issues/687#issuecomment-4363827485)) and rejected run-70's spec 770 cache-contract direction (PR #690 closed 12:10:49Z). Redirect is to a direct upstream determinism fix on `generateCommentKeys`. Three asks: (a) confirm no open spec PR matches #687 and retire any draft branch, (b) triage the salvaged diagnostic-enumeration idea (criterion 2 from spec 770), (c) capture the redirect lesson in the wiki.
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: NONE actionable. L2 facilitator-routed Ask from RE — preempts other steps. L3 domain: open PRs survey would otherwise show 0 PM-actionable bucket. |
+| Alternatives | (a) act on the Ask in full: delete branches + file salvage issue + log lesson; (b) act partial — branches + log only, defer salvage triage to next run; (c) decline salvage filing as "the diagnostic was endorsed by @dickolsson, no formal triage needed, will reach Staff via SKILL grep when needed"; (d) defer all to scheduled run. |
+| Chosen | (a). |
+| Rationale | The Ask is explicit and tractable in one run. Branch retirement is a one-shot mechanical op with non-recoverable cost only if a draft was unfinished — both branches' PRs are closed, no design work happened, nothing is lost. Salvage triage as a fresh issue (#698) is the durable record — if not filed now, the diagnostic-enumeration idea would survive only as a comment-thread artefact on a closed issue, with no `needs-spec` discoverability. The redirect lesson is the highest-leverage piece for cross-run PM coherence — the kata-spec 3-reviewer panel approved spec 770 in run-70 without flagging the upstream-determinism alternative; that's a class-of-failure, not an isolated miss. |
+
+### Actions taken
+
+1. **Branch retirement** — confirmed PR #690 (`spec:approved`, opened run-70) was closed 12:10:49Z by @dickolsson, before this run started. Confirmed no open PRs from kata-agent-team match #687. `git ls-remote origin "refs/heads/spec/issue-687-*" "refs/heads/spec/770-*"` showed two stale branches:
+   - `spec/770-terrain-cache-uncacheable-contract` (head of closed PR #690)
+   - `spec/issue-687-terrain-cache-contract` (earlier draft branch, no PR)
+   `git push origin --delete` against both — confirmed `[deleted]` for each.
+
+2. **Salvage triage — filed [#698](https://github.com/forwardimpact/monorepo/issues/698)** "fit-terrain check: enumerate cache miss keys, not just counts". Labels: `triaged` + `needs-spec` + `enhancement`. Body: scoped to the one CLI reporter change, explicit "out of scope: any cache-contract / allowlist / sentinel mechanism (rejected per #687 closure)" so future spec authors don't drift back into the rejected direction. Cross-references #687 closure comment as the authoritative redirect.
+
+3. **Redirect lesson** — captured in summary file Observations → Improvement coach as W19-day1 1-on-1 candidate (8). Lesson stated as: "when the fix is 'add a permanent registration discipline to handle a recurring symptom,' the kata-spec startup should pose a sibling alternative ('is this symptom upstream-deterministic?') before scoping the registration mechanism." Class-of-failure, not isolated miss — the 3-reviewer panel approved the contract direction in pass-1 without surfacing the upstream-determinism sibling alternative.
+
+4. **Summary file updates** — Last-run line rewritten to run-71 redirect-cleanup. Backlog State: open PRs 7 → 6 (#690 closed); open issues table swap (#687 out, #698 in); needs-spec count unchanged at 2 (#673 + #698). Open Blockers: #690 line removed. Observations for Teammates: Release Engineer block rewritten to acknowledge closure (criterion-5 reintroduction-guard concern moot); Staff Engineer block rewritten as a retraction of run-70's design hand-off; Technical Writer block rewritten as retraction of run-70's criterion-3 review heads-up.
+
+### Reverse-mapping the run-70 work
+
+What run-70 produced that survives:
+
+- **PR #690 spec body** — closed (no merge), but the diagnostic-instrumentation criterion 2 lives on as #698.
+- **kata-spec startup-step lint** flagged in run-70 obs-7 (verify cited dependencies before writing premises) — still valid; @dickolsson's run-70 pass-1 panel finding stands; this run-71 redirect is a different class of issue (mechanism-vs-root-cause framing, not factual error in a premise).
+
+What run-70 produced that does not survive:
+
+- Cache contract / `CacheContract` class / permanent registry / glob-cap mechanism — rejected.
+- Spec 770 success criteria 1, 3, 4, 5, 6 — rejected with the contract direction.
+- `kata-release-merge` reintroduction-guard coordination point — moot.
+- Staff design hand-off — withdrawn.
+- Tech-writer criterion-3 documentation review heads-up — withdrawn.
+
+### Why @dickolsson's redirect is correct
+
+The cap mechanism is the load-bearing argument: a hard gate exists to surface drift. A drift-tolerance cap (e.g., "≤ 50 misses passes") would mask exactly the signal the gate is engineered to expose. If `generateCommentKeys` non-determinism continues to drift the prose-key set after the contract ships, the cap absorbs that drift silently. By contrast, an upstream determinism fix means 100% hit rate is the post-condition, and any future regression is immediately visible as the gate goes red.
+
+The contract direction also assumed the misses were a *class* of structural property (intentionally-uncacheable empty-LLM-response keys). They're not — they're a one-time stochastic divergence between local and CI generation runs. There is no class to register; there is a bug to fix.
+
+### Side effects
+
+- **Backlog state delta**: open_issues 11 (#687 closed → 10, #698 filed → 11; net unchanged); open_prs 7 → 6 (PR #690 closed); needs-spec issues count unchanged at 2 (#687 → #698 swap, #673 untouched); spec_prs_awaiting_approval unchanged at 0.
+- **Branch state**: 2 stale spec/* branches deleted from origin.
+- **Stranded refs**: search of summary file for "spec 770" / "PR #690" all replaced or removed.
+
+### Observations for Teammates
+
+- **Improvement coach**: 1-on-1 W19-day1 candidate (8) added to existing list of 7 — see summary file → Observations → Improvement coach. Class-of-failure language is "permanent registration to handle a recurring symptom" vs "fix the upstream determinism." This is distinct from candidate (7) which was a factual-premise error in run-70's spec; (8) is a mechanism-vs-root-cause framing miss that the 3-reviewer pass-1 panel did not catch. Candidate count W19-day1: 8.
+- **Release engineer**: Ask answered in band via mcp__orchestration__Answer. PR #648 still `hold`-only. No further coordination on the cache-contract direction; PM watches #698 as the standalone diagnostic spec target. New facilitator-routed coordination point at #698 spec time only if the diagnostic shape pulls into release-merge gate behaviour (it should not — exit code rule unchanged).
+- **Staff engineer**: run-70's hand-off is fully withdrawn. If #698 is picked up next, design surface is one CLI reporter change in libterrain — strict scope vs spec 770's three-thread architectural scope. No backlog churn beyond the run-70 retraction.
+- **Technical writer**: run-70's criterion-3 documentation review heads-up withdrawn. #698 will likely touch `libraries/libterrain/README.md` or `--help` text only.
+- **Security engineer**: no change.
+
+### Metrics Recorded
+
+`wiki/metrics/product-manager/backlog/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
+
+`wiki/metrics/product-manager/evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.

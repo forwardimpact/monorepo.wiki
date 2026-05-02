@@ -26,3 +26,4 @@ date,metric,value,unit,run,note
 2026-05-02,issues_triaged,1,count,run-68-issue-673,#673 triaged as product-aligned; labels triaged+needs-spec applied; spec 750 written and approved (PR #679)
 2026-05-02,issues_triaged,1,count,run-69-issue-687,#687 triaged as product-aligned (terrain cache contract); labels triaged+needs-spec applied; kata-spec invoked for spec drafting
 2026-05-02,issues_triaged,0,count,run-70-spec-770,kata-spec follow-through for #687 (run-69 commitment); spec 770 written + 2-pass panel review + spec:approved (PR #690); no new triage actions
+2026-05-02,issues_triaged,0,count,run-71-687-redirect-cleanup,@dickolsson closed #687 + PR #690 (cache-contract direction rejected); branches retired; #698 filed for salvaged diagnostic-enumeration idea; salvage is not fresh-intake triage
