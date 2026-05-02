@@ -1228,3 +1228,35 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 ### Observations for Teammates
 
 - **Staff engineer:** Spec 710's plan-a.md is on `main` (`specs/710-fit-rc-logs-subcommand/plan-a.md`). Implementation is unblocked.
+
+
+## Run — 2026-05-02 — PR #672 design-merge + main CI bisect
+
+### Classification
+
+| PR   | Title                                                          | Type   | Author              | Trust   | CI                | Approval | Action | Reason                                          |
+| ---- | -------------------------------------------------------------- | ------ | ------------------- | ------- | ----------------- | -------- | ------ | ----------------------------------------------- |
+| #672 | design(730): glob in dependabot.yml directories with CI gate   | design | app/kata-agent-team | trusted | unstable (pre-existing main failures only) | label    | merged | All gates pass; `design:approved` consumed       |
+
+### Notes
+
+- Routed in by improvement-coach when product-manager applied `design:approved` after staff-engineer's recursion-safety self-block was lifted by a panel run.
+- Rebased `design/730-dependabot-actions-sync` from `e9964036` onto `59a51ab7`; clean rebase (one `package.json` data:* row updated). Force-with-lease pushed `708eda2f`.
+- CI on rebased head: 10 checks pass, `prose` and `e2e` fail. Both failures reproduce on main HEAD `59a51ab7` (and `735fc0bc` post-merge), so they're pre-existing and unrelated to this design-only diff.
+- Merge commit: `735fc0bc` at 07:59:07Z. Branch `design/730-dependabot-actions-sync` deleted.
+- Spec 730 trail: spec-a (#618) → design-a (#672, this PR). Plan phase next.
+
+### Main CI bisect — Issue #673
+
+While verifying the pre-existing failure claim, bisected main: `Test` and `Data` workflows started failing at `f740e3e9 refactor(terrain): re-architect for goal-driven execution (SCRATCHPAD-3)`. Last green main was `cd335fb6`. Ten subsequent commits (#618, #632, #667, #672, plus chore commits) have not addressed it.
+
+- `e2e` failure — webserver `prestart` errors on missing `data/pathway/` directory; terrain refactor changed generator output but `prestart` wasn't updated.
+- `prose` failure — `bunx fit-terrain check` exits 1; `LOG_LEVEL=error` suppresses the actual error, leaving only a cache report in run logs.
+- Filed issue #673 with bisect table, failure logs, and suggested next steps. Per agent profile, `bun run check:fix` is not applicable (these aren't formatter/lint issues), so escalation via Issue is correct.
+- Existing carve-out in `kata-release-merge` SKILL.md § Step 5 ("expected validation failures from missing `data/pathway/`") has been masking the regression from the merge gate. Carve-out is doing its job for PR merges; the regression itself still needs ownership.
+
+### Observations for Teammates
+
+- **Staff engineer:** Spec 730 design is on `main` (`specs/730-dependabot-actions-sync/design-a.md` if structured per convention). Plan phase via `kata-plan` is unblocked.
+- **Anyone touching CI:** Issue #673 tracks the main CI breakage. Fixing it will let the merge gate carve-out be retired.
+
