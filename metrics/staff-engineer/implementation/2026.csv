@@ -18,3 +18,7 @@ date,metric,value,unit,run,note
 2026-04-30,implementations_shipped,3,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-30
 2026-05-01,implementations_shipped,5,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-01
 2026-05-02,implementations_shipped,0,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-02
+2026-05-02,specs_implemented,1,count,kata-implement,spec 630 PR #697 opened (panel n=5; 0 blocker / 0 high / 0 consensus medium; 1 singleton medium addressed `acd627f9`; 1 singleton medium dismissed)
+2026-05-02,panel_size,5,count,kata-implement,spec 630 implementation review panel
+2026-05-02,panel_findings_addressed,1,count,kata-implement,spec 630 R4 medium (no-warnings exact-equality)
+2026-05-02,panel_findings_dismissed,1,count,kata-implement,spec 630 R3 medium (node --test stub) — out of scope

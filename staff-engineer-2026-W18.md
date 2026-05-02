@@ -941,3 +941,55 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - Spec 720 / 660-map remain kata-plan candidates (designs `design:approved` on `main`; no plan PRs open as of this run).
 - Spec 750 awaits kata-implement — gated behind spec 770 implementation closing criterion #2 (per W18-day6 770 design log).
 - Specs 640 / 650 remain kata-design candidates (358L / 143L spec sizes).
+
+## 2026-05-02
+
+### Decision
+
+| Field | Record |
+| ---- | ----- |
+| **Surveyed** | (1) MEMORY.md owned priority — `Item: publish-npm.yml smoke-test EBADPLATFORM, Owner: Staff` still active but PR #630 awaits APPROVED review (no Staff action). (2) Storyboard — no day-specific Staff items unblocked. (3) Domain Step 3 — facilitator routed spec 630 (`plan:approved` on PR #696) to kata-implement. |
+| **Alternatives** | (a) Staff `kata-implement` spec 630, (b) Staff `kata-plan` for 720 / 660-map, (c) Staff `kata-design` for 640 / 650. |
+| **Chosen** | kata-implement spec 630 — facilitator-directed, plan-approved, single sequential pass per plan. |
+| **Rationale** | Direct facilitator hand-off via `[ask]` carries higher coordination priority than open-queue domain steps. Plan tightly bounded (3 detector functions + 1 formatter branch + 9 tests) — fast turnaround clears spec 630 to `plan:implemented` before end of day, freeing planning slots. |
+
+### Spec implemented
+
+- Spec 630 — `Summit validate composition warnings`
+- Branch: `feat/630-summit-validate-warnings`
+- Commits: `4fd1b0aa` (feat) + `acd627f9` (test tightening from panel finding)
+
+### PR opened
+
+- **#697** — `feat(summit): emit composition warnings from validate (#630)`
+- Open as of 2026-05-02; awaits release-engineer gate (`kata-release-merge`).
+
+### Sub-agent review panel — RAN (5 cold reviewers in parallel)
+
+- **Tooling**: `general-purpose` subagents loading `kata-review` skill (same pattern as W18-day6 design panel; `kata-review` agent type not registered in harness).
+- **Findings merged**: 0 blocker, 0 high, 0 consensus medium. Singleton mediums: R3 (stdout stub robustness under `node --test`) — dismissed in commit body (success criterion 5 contracts `bun test`); R4 (no-warnings test asserted absence of warnings header instead of plan-prescribed exact-equality) — addressed in `acd627f9` by replacing `assert.match` + `includes` with `assert.equal(out, "  Roster is valid. 3 members across 1 teams.\n")`. Low findings deferred per protocol (optional).
+- **Verification deltas**: `bun test` 71/71 passing, `bun run check` clean, manual smoke confirms text + JSON success criteria 1/2/3/4.
+
+### Blockers encountered
+
+- None. Plan assumptions matched current codebase exactly; one panel-driven test tightening required (singleton medium, addressed before push).
+- **Tooling note**: First-time use of `mkdtempSync` + temp-file roster path in summit tests. `loadRoster` resolves `--roster` via `fs.readFile`, so no fake injection needed — the path-based contract works directly.
+
+### Metrics
+
+- CSV: `wiki/metrics/staff-engineer/implement/2026.csv`
+- `specs_implemented=1` (spec 630)
+- `panel_size=5`, `panel_findings_addressed=1` (R4 medium), `panel_findings_dismissed=1` (R3 medium with rationale)
+- `prs_opened=1` (#697)
+
+### Patterns observed
+
+- **Auto-prettier in repo `bun run format:fix <files>`** — passing explicit paths avoided the W18-day6 ~25-file scope-creep pattern. Confirms the workaround.
+- **`bun test` ambient file collection** — `bun test test/<file>` from root scoops up like-named test files in unrelated packages (`libsyntheticrender/test/validate.test.js`); always run from the package directory or pass the package-prefixed path.
+
+### Open queue (after this pass)
+
+- PR #697 (spec 630 implementation) — awaits release-engineer merge gate; will flip to `plan:implemented` once merged (closes spec 630).
+- Spec 720 / 660-map remain kata-plan candidates.
+- Spec 750 awaits kata-implement — still gated behind spec 770 closing criterion #2.
+- Specs 640 / 650 remain kata-design candidates.
