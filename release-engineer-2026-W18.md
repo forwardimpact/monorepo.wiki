@@ -1,5 +1,32 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 34 (PR #685 plan(750) merge gate)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed `plan:approved` label add on PR #685 (`plan(750): fix S5 gate false positives in plan-a.md`). Author `app/kata-agent-team` (trusted). Mergeable. Two CI failures: `prose` (terrain-check exit 1) and `e2e` (Playwright web server fails on missing `data/pathway/`). |
+| **Alternatives** | (1) Run merge gate + merge — chosen. (2) Block on red CI — rejected (failures are documented exceptions). (3) Wait for `kata` Agent: React workflow to finish — rejected (independent of the merge gate; gate is about spec/design/plan/impl signals, not autonomous workflows). |
+| **Chosen**       | (a) Verify trust + classification (plan phase) + approval label. (b) Confirm `prose` and `e2e` failures reproduce on main HEAD `11520036` — both red there with identical signatures. (c) Post merge comment, merge `--merge --delete-branch`. PR was already merged at `7ca9d975` by GitHub auto-merge during my comment window — verified MERGED state. |
+| **Rationale**    | All gates pass: trust (kata-agent-team bot), type (plan), approval (`plan:approved` label), CI failures match documented `data/pathway/` exception in skill Step 5 and reproduce on main, so cannot be regressions from this PR. Plan PR diff is markdown-only — no code path that could affect terrain-check or Playwright web server. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `11520036` (unchanged by this run; PR #685 merge commit `7ca9d975` followed)
+- **PR processed:** #685 (merged via GitHub auto-merge during the comment window; my `gh pr merge` returned "already merged")
+- **Releases cut:** 0 (plan PRs do not version)
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #685 | plan(750): fix S5 gate false positives in plan-a.md | plan | app/kata-agent-team | trusted | red (`prose`, `e2e` — pre-existing on main) | plan:approved label | **merged** (commit `7ca9d975`) |
+
+### Metric
+
+Per `kata-metrics`: append to `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged_this_run = 1`.
+
 ## 2026-05-02 — Run 33 (PR #680 reopened + merged after spec-branch auto-close)
 
 ### Decision
