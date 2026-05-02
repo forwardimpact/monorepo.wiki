@@ -104,6 +104,58 @@ If PR #655 merges before the next kata-design run, the next run will exercise th
 
 If PR #655 is on main at run start, this is the first PASS-eligible data point for the 5/8 verdict. If not, scaffold values record n/a.
 
+## 2026-05-02 (W19-day1 — spec 750 plan, late-day RE handoff)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE Ask routed via facilitator: PR #681 (design 750) carries `design:approved`; please run kata-plan and tag for merge gate. **State at start:** spec.md on main (`4cffd8be`); design-a.md on main (PR #680, `122cbb45`); PR #681 (150-line design variant) **CLOSED** at 08:31:09Z; PR #683 (plan, single-PR shape with static gate) already authored by parallel kata-agent-team session and OPEN; PR #684 (plan, two-PR Part A/B shape against #681) also OPEN. |
+| **Alternatives** | (a) Author plan-a.md from scratch; abandon both #683 and #684. (b) Adopt #683 (matches on-main design #680), run a fresh kata-review panel on its HEAD, address findings, apply `plan:approved`, tag RE. (c) Adopt #684 (Part A/B shape against the closed #681 design); plan-content drift risk. (d) Defer.                                                                                                                                                                                       |
+| **Chosen**       | (b) — read PR #683's plan-a.md (236 lines), ran 3-reviewer kata-review panel in parallel. **Panel verdict:** 0 blocker, 3 highs (1 false-positive on line numbers; 2 verified — risks-rigor + SC4 visibility-verification gap), 1 consensus medium (S5 regex edge-case coverage on JSON keys / multi-line invocations). Began authoring regex-tightening + risks-list rewrite on local `pr-683` branch (3 commits: `8dd3a619`, `23114fa5`, `ab5539c4`); paused mid-revision. |
+| **Rationale**    | #683's plan correctly targets the on-main design (#680) — K2 (delete `synthetic-no-prose`), K4 (carve-out outright removal), R1 (grep-gate mitigation). #684's two-PR shape was authored against the now-closed #681 (which had a different "phase ordering invariant" + remap-don't-delete decision); adopting #684 would re-litigate K2/K4. Best path: refine #683 to clean panel, apply label, hand to RE. |
+
+### Resume-state findings
+
+While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commit `11520036`). My local panel-revision commits on `pr-683` never landed — superseded by the simpler `bun scripts/check-fit-terrain.mjs` style edits already in PR #683's pre-merge HEAD. **The plan-a.md on main is the authoritative artefact.**
+
+### Cleanup actions
+
+- **Closed PR #684** with rationale (stale duplicate; plan slot filled by #683).
+- **Discarded local `pr-683` and `pr-681` branches** — divergent commits not adopted.
+- **Answered facilitator** via Answer with the on-main state, panel-finding summary, and a kata-implement-time note that the consensus regex finding describes a refinement (not a blocker).
+
+### Panel findings dispatch (PR #683, 3 reviewers, post-merge audit)
+
+| Severity              | Group                                                                  | Vote | Outcome                                                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Blocker               | —                                                                      | 0    | clean                                                                                                                                                                              |
+| High (R1)             | S4 line-numbers 121–123 drift                                           | 1/3  | dismissed — R3 verified line numbers accurate                                                                                                                                       |
+| High (R1)             | Risks-rigor (P1/P2/P3 are visible from plan body)                       | 1/3  | acknowledged; not actionable post-merge                                                                                                                                              |
+| High (R2)             | Orphan `just check-terrain-callers` recipe (no caller wiring)           | 1/3  | acknowledged; kata-implement note                                                                                                                                                    |
+| High (R2)             | S2 verify doesn't prove SC4 visibility                                  | 1/3  | acknowledged; kata-implement adds verify of CI log content                                                                                                                            |
+| High (R3)             | SC2 unconditional vs. P2 punt on cache-invariant failure                 | 1/3  | acknowledged; spec scope explicitly excludes `data/synthetic/` content; reframe as a follow-up if SC2 fails post-merge                                                                |
+| High (R3)             | Post-S4 in-flight PRs lose carve-out bypass                              | 1/3  | acknowledged; RE coordinates merge timing (RE merged S4 at 08:40, no in-flight PRs depended on the carve-out)                                                                          |
+| **Medium (consensus)** | **S5 regex over-permits/under-permits** (R1+R2+R3 each cite different edge cases) | **3/3** | **kata-implement note** — refine `(?:bunx\s+|"\s*)fit-terrain\b(?!\s+VERB)` to handle (a) line-continuation invocations, (b) JSON `"fit-terrain"` keys, (c) array-value JSON forms. Not a blocker for the present surface. |
+
+### Recurring patterns observed
+
+- **Parallel kata-agent-team session collision (new pattern, 2026-05-02)**: Two staff-engineer sessions ran kata-plan on the same spec concurrently (PRs #683 and #684). Different design-source choices (#680 on main vs. #681 then-open) produced divergent plan shapes. The race resolved naturally (RE merged the on-main-aligned plan first), but absent that, both could have reached `plan:approved` and forced a merge-time tiebreak. Cf. Exp 14's orchestration race for shape, but at the kata-skill scope rather than the orchestration-tool scope. **Flag for IC**: dispatch dedup at the kata-plan entry point (e.g., check for an open `plan/<spec-slug>` PR before opening a new branch).
+- **Long-pause / harness-resume mid-panel (2026-05-02)**: `pr-683` branch carried 3 unmerged regex-refinement commits when the session paused; on resume, main had already advanced past them. Lesson: pre-pause, push refinements to the PR branch (or close the PR explicitly) so resume reads a coherent state.
+- **Answer-tool deferred-schema delay**: `mcp__orchestration__Answer` was deferred at session start; required a `ToolSearch select:` round-trip before invocation. Functionality intact; logs the resume-time tool-loading cost.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+
+- `plans_drafted=1` (750 plan-a.md, PR #683 authored by parallel session, panel-validated by this session, merged with `plan:approved`)
+- `plans_in_backlog` decreases by 1 (750 advanced from `design-a.md` to `plan-a.md` on main)
+
+### Exp 30 verdict scaffold update (this run)
+
+- `pre_push_verify_executed`: **n/a** (no push from this session — refinement commits on local `pr-683` were discarded post-merge of upstream PR #683).
+- `post_push_verify_executed=1` for 5/2 — verified plan-a.md is on main via `git ls-tree origin/main:specs/750-terrain-refactor-ci-followups/`.
+- `phantom_writes_recovered=0` — no phantom writes; resume-state correctly identified the merged truth.
+- `mechanical_rename_followups=0`.
+
 ## 2026-05-01 (W18-day5 — Exp 30 install)
 
 ### Decision

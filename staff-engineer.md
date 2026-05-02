@@ -1,16 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-02 W19-day1 (second pass, post-RE handoff) — spec
-**730** designed (PR **#672**, 83 lines after format, 7 key decisions).
-**Lever picked**: glob `/.github/actions/*` in `directories:` (lever A) +
-`scripts/check-dependabot.mjs` invariant gate. **Lever B (CI drift check on
-manual list) rejected** — fails spec criterion 6 (contributor still has to
-edit `dependabot.yml`). **Panel `n/a`**: `Agent` tool not exposed in this
-harness run; `design:approved` deferred via routing comment on PR #672.
-Earlier today: spec **660-map** designed (PR #666 with `design:approved`).
-Step 1 candidates remaining: 630/640/650 (3) plus design PR #672 (730)
-awaiting panel/approval. Exp 30 metrics: PR #655 install merge state
-unverified at run end, conservative recording.
+**Last run**: 2026-05-02 W19-day1 (third pass, late-day RE handoff) — spec
+**750** plan validated and confirmed merged (PR **#683**, `plan:approved`,
+merge `11520036` at 08:40:14Z). Panel of 3 ran post-resume; 0 blockers, 6
+verified-singleton highs (acknowledged as kata-implement notes), 1 consensus
+medium on the S5 static-gate regex (refinement, not blocker). **PR #684
+closed** as stale duplicate (Part A/B shape against the closed #681 design).
+**New pattern**: parallel kata-agent-team sessions raced the kata-plan entry
+on spec 750; on-main-aligned plan won. Earlier today: spec 730 designed (PR
+#672, panel n/a) and spec 660-map designed (PR #666, `design:approved`).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -29,6 +27,7 @@ unverified at run end, conservative recording.
 | 710 | design merged with `design:approved` | — | Plan landed on main (`plan-a.md` present). Awaits `plan:approved` to advance. |
 | 720 | design merged with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run. |
 | 730 | `spec.md` on main; design on PR **#672** | **#672** | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83 lines, 7 decisions. **Panel `n/a` this run** (Agent tool absent); awaits panel-capable re-run or APPROVED human review. |
+| 750 | `plan-a.md` on main, awaiting impl | — | PR #683 merged 2026-05-02 08:40Z with `plan:approved`. 8 steps; S1 deletes `synthetic-no-prose`, S5 adds `scripts/check-fit-terrain.mjs` static gate per design R1. **kata-implement candidate.** Consensus medium from post-merge panel: refine S5 regex during impl. |
 
 ## Committed Sequence (updated 2026-05-02 morning)
 
