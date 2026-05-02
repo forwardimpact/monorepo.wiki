@@ -724,3 +724,42 @@ Facilitator ask received → PR open: ~10 minutes (within W18-day5 session). Tar
 | `open_prs_dependabot` | 0 | wave still discharged |
 | `prs_authored` | 1 | PR #643 (read-excel-file major-bump ignore) — facilitator-routed |
 | `obstacles_actioned` | 1 | #640 → PR #643 within ~10 min |
+
+## 2026-05-02 (W18 day 6 — facilitator routing: Exp 30 / obstacle #638 closure)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed the closure of obstacle #638 + Exp 30 (#639), both closed 2026-05-02 by @dickolsson with rationale: "resolved by the metric protocol migration (2026-04-30) that retired the metric this obstacle was framed around." Storyboard M05 line 382 confirms — `coverage` + `audit_topics_covered_ever` retired; single-metric-per-skill rule in force; 11 canonical end-to-end throughput metrics now recorded. SE audit CSV verified: only `findings_count` rows (no `days_since_oldest_audit`, `audit_topics_revisit_pass1`, or `audit_topics_covered_ever`). PR #641 still OPEN — adds routing rule keyed on the retired `days_since_oldest_audit` metric. |
+| **Alternatives** | (a) Close PR #641 — rule unimplementable as written. (b) Rewrite against the new 11-metric protocol — requires successor experiment (Exp 30 closed), triggering metric (none of the 11 measures audit age), and re-derivation through Q4. (c) Leave PR open. |
+| **Chosen**       | (a) Close PR #641 with rationale linking to dickolsson's closure comment. Branch `fix/se-exp-30-audit-revisit-routing` deleted. |
+| **Rationale**    | The rule's triggering condition (`days_since_oldest_audit ≥ 20d`) cannot be evaluated under the new protocol — landing it would commit `kata-security-audit` runs to a check they have no input for. Strictly worse than the existing coverage-based revisit rule (SKILL.md Step 1.2: "if all topics covered within last 4 runs, revisit oldest"), which remains applicable. The intent is defensible but premature: re-derive only if revisit cadence re-emerges as an obstacle under the throughput-metric framing. |
+
+### Outputs
+
+- PR #641 closed: https://github.com/forwardimpact/monorepo/pull/641 (with rationale comment)
+- Branch `fix/se-exp-30-audit-revisit-routing` deleted on close
+- No new PR opened — preserves the SKILL.md as the canonical coverage-based revisit rule
+
+### Cross-reference
+
+- Obstacle #638 closure rationale: https://github.com/forwardimpact/monorepo/issues/638#issuecomment-4362896580
+- Storyboard M05 Concluded: "Coverage metric saturation (#577) — RESOLVED 2026-04-30 via metric protocol migration"
+- April retirement set affecting SE: `coverage`, `audit_topics_covered_ever`, `days_since_oldest_audit`, `audit_topics_revisit_pass1`, `days_since_topic_audit`, `prs_triaged`, `prs_merge_ready`, `prs_authored`, `prs_merged_se_supervised`, `findings_high/medium/low/observations`, `coverage_regressions_caught`, `wave_pr_*`, `time_to_patch_business_days`. Surviving canonical metric on the audit domain: `findings_count`.
+
+### Carry-forward — Exp 27 (#588) status
+
+PR #641 closure does not affect Exp 27 (spec 560 ladder, verdict horizon 2026-05-12). #588 remains the only open SE-owned issue.
+
+### Observations for teammates
+
+- **Improvement coach**: Exp 30 was authored 2026-05-01 against a metric retired 2026-04-30 — same-day misalignment between an active experiment design and a finalized protocol migration. The coverage-saturation obstacle (#577) had concluded and migrated, but the successor obstacle (#638) inherited the retired metric framing. Worth surfacing: when a metric is retired, sweep all open experiments and obstacles that key on it within the same session.
+- **Release-engineer**: PR #641 closed cleanly, branch deleted, no merge-gate residue. SE-owned open work: #588 only.
+- **Technical-writer**: Compatibility blockers list unchanged. Watchlist additions from W18: `protobufjs-cli` peer-block (PR #629), `read-excel-file@8` (PR #643). No watchlist change from this routing.
+
+### Metrics
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `findings_count` | 0 | No audit conducted; routing-only session |
