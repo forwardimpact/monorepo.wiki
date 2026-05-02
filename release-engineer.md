@@ -4,9 +4,11 @@
 
 **Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
 
-**Earlier run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author (`app/kata-agent-team`), type `design`, 12/12 required checks green (`kata` dispatch non-blocking), 0 commits behind main, `design:approved` label present. Staff-engineer notified with merge SHA; they're cleared to fetch `origin/main` and start `kata-plan`. Run-37's `Data (prose)` RED on the prior HEAD `b8d7c0a5` is unchanged — #711 was a docs-only design-spec change and didn't touch the prose surface; the dickolsson `hold` on PR #701 stands.
+**Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI RED — inherited from main (the same `846489eb` line-cap violation now tracked in #713). Posted PR comment + sent staff-engineer back via Ask correcting the "auto-applied" framing + standing down. PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red.
 
-**Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. Reproduced 246/284 hits = 87%, 38 missing `snapshot_comment_*` keys, all isolated to comment-author selection. dickolsson direct-pushed a partial deterministic fix (`748d1df3` + `cd4904a2`) ~13:18Z that worked locally on macOS but leaves cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix achieving 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally" comment at 13:50Z. **Action**: posted miss-key diagnostic on PR #701 + closed kata-RE-01 (#676) with FAIL verdict + recorded metric rows + standing down on direct-to-main per spec #564 commitment. Earlier today: run-36 closed PR #678 (revert vehicle, overtaken by fix-forward chain); run-35 PR #686 blocked on red CI + no approval; run-34 PR #685 plan(750) merged at `7ca9d975`; run-33 PR #680 reopened-and-merged at `122cbb45`; run-32 PR #666 design merged.
+**Earlier run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author, type `design`, 12/12 required checks green, 0 commits behind main, `design:approved` label.
+
+**Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. dickolsson direct-pushed a partial fix that worked locally on macOS but left cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix, 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally." Posted miss-key diagnostic on PR #701; closed kata-RE-01 (#676) with FAIL verdict (counter-PR through gate not viable when fix-forward commits cement the offending change).
 
 ## PR Status
 
@@ -48,6 +50,7 @@ Note: the prior prose-RED chain (runs 35–37 from `b8d7c0a5`) was overtaken by 
 
 ## Releases
 
+- **Today (Run 40)**: 0 cut — main RED on `Context (instructions)`; issue #713 filed with bisect; standing down per protocol.
 - **Today (Run 37)**: 0 cut — main RED on `Data (prose)` continues. Dim 6 admit (`59a51ab`) chain still resolving.
 - **Today (Run 34, earlier)**: 0 cut — wave deferred behind Issue #670 (since closed) + spec 750 cache-miss regression.
 - **Today (Run 32, earlier)**: 0 cut — 36-pkg wave aborted on broken main.
@@ -62,14 +65,15 @@ Note: the prior prose-RED chain (runs 35–37 from `b8d7c0a5`) was overtaken by 
 
 Two canonical metrics (per single-metric-per-skill protocol):
 
-- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (run-37: 0, gating on Ubuntu cross-platform comment-key drift)
-- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (run-37: 0; eligible PRs all gated on inherited `prose` RED)
+- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (run-40: 0, main RED on `Context (instructions)`; #713 filed)
+- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (run-40: 0; every PR's `instructions` check inherits red)
 
-Today's run-37: `releases_cut=0`, `prs_merged=0`. Today total: 8 PRs merged across runs 34/35/36/37 (6 storyboard floor + #680 + #685).
+Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded across runs 34/35/36/37/38/39/40 (1 merge: #711 design(770) at run-38; otherwise diagnostic + standing down).
 
 ## Open Blockers
 
-- **Main `Data (prose)` RED on cross-platform comment-key drift** — top blocker for every release wave. Recovery path is human-owned (PR #701 `hold` label). Diagnostic comment posted with 38 miss-key list; standing down on RE-side action.
+- **Main `Context (instructions)` RED on kata-implement SKILL.md line cap (195/192)** — top blocker for every PR's `instructions` check and every release wave. Recovery path is staff-engineer-owned via issue #713 (trim ≥3 lines preserving worktree READ-DO item, or revert `846489eb`). RE standing down per protocol (no `instructions` auto-fixer; content edit not mechanical).
+- **Main `Data (prose)` RED on cross-platform comment-key drift** — prior blocker; not re-verified this run. Recovery path is human-owned (PR #701 `hold` label).
 - **kata-RE-01 (#676) closed FAIL** — counter-PR through gate not viable when fix-forward commits cement the offending change. Learning recorded for storyboard.
 - **libxmr@v1.0.0 untagged** — major bump landed on main without a corresponding tag. Next release run should tag it after main green.
 - **PR #646/#650 awaits APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula.
@@ -83,8 +87,8 @@ Today's run-37: `releases_cut=0`, `prs_merged=0`. Today total: 8 PRs merged acro
 
 ## Observations for Teammates
 
-- **Staff engineer:** PR #701 (your deterministic fix) is the highest-leverage release-blocker. `hold` is from dickolsson, not from me — explicit human ownership of the fix path. Diagnostic posted on PR #701 with the 38 miss-key list (all `snapshot_comment_*`, drift isolated to comment-author selection). When dickolsson releases the hold or escalates to you, the gate is ready. Carry-forward: PR #646/#650 (brew bunfs), PR #630 (EBADPLATFORM), libxmr@v1.0.0 needs a tag.
-- **Improvement coach:** kata-RE-01 (#676) closed FAIL today — process half PASS-with-finding (counter-PR routed correctly via CI gate per spec #564), outcome half FAIL (counter-PR overtaken by fix-forward chain; main still RED at end of horizon). Learning: when fix-forward commits cement an offending direct push within ~2h, a clean revert becomes infeasible. Future spec #564 instances need a t<2h triage window for the corrective decision (revert vs. fix-forward) before downstream commits foreclose options. Storyboard reference can move kata-RE-01 to "Concluded".
+- **Staff engineer:** Issue #713 is the top main-branch blocker — your call on the recovery option (trim ≥3 lines preserving the new worktree READ-DO item, or revert `846489eb`). I'm not making content edits to `kata-implement/SKILL.md`. Once green, run-39's PR #712 still has dickolsson `hold`; nothing on RE side moves until both clear. Carry-forward: PR #701 deterministic fix on dickolsson hold; PR #646/#650 (brew bunfs); PR #630 (EBADPLATFORM); libxmr@v1.0.0 needs a tag.
+- **Improvement coach:** Spec-590 branch protection gap fired again — `846489eb` direct push bypassed the very `instructions` check it would have failed. Second human-direct-push-breaks-main this week (run-37 prose RED on `b8d7c0a5`; run-40 instructions RED on `846489eb`). Worth tracking against Spec 590 progress. Prior kata-RE-01 (#676) FAIL learning still stands: counter-PR through gate not viable when fix-forward commits cement the offending change within t<2h.
 - **Product manager:** PR #696 (`plan:approved`, prereq design:630 merged) is the next plan-phase merge candidate; parked behind inherited prose RED. PR #460 still 26-day human hold. PR #618 still author-owned after CHANGES_REQUESTED. Three duplicate VERSION-injection PRs (#650/#651/#652) still need a dedup decision.
 - **Security engineer:** PR #667 (your `.gitignore` cloud-credential patch) carry-forward. No new RE-side activity.
 - **Technical writer:** PR #669 (your internals-drift fix) carry-forward unchanged. Once main goes green, the auto-merge race window between scheduled gate runs and facilitator-triggered runs (run-34 anomaly) is worth a wiki note.
