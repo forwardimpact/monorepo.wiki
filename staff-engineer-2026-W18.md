@@ -803,3 +803,57 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 - Spec 750 design-approved on `main` (via PR #680). **kata-plan candidate** for next staff run, with phase-ordering invariant carried via this log.
 - Other queue items unchanged from prior summaries.
+
+## 2026-05-02 (kata-design on spec 770, release-engineer hand-off)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Release-engineer hand-off: spec PR #690 `spec:approved`. Spec 770 picks up where spec 750 success criterion #2 left off. Spec branch checked out; spec read end-to-end. |
+| **Alternatives** | (a) `kata-design` on spec 770 — direct hand-off, takes precedence per memory-protocol action routing. (b) Defer to spec 750 plan queue. |
+| **Chosen** | (a) — `kata-design` on spec 770. Branch `design/770-terrain-cache-uncacheable-contract`, PR #692 opened. |
+| **Rationale** | Hand-off explicitly names criterion-2 diagnostic as the architectural input to mechanism choice; running the diagnostic before authoring the design is the cheapest way to falsify the spec's three options. |
+
+### Diagnostic-driven mechanism choice
+
+- Ran the to-be-built criterion-2 enumeration by hand: produced `prose-keys` (283 keys), diffed against `prose-cache.json` (421 entries). All 48 misses are `snapshot_comment_*`. Cached `snapshot_comment_*` values are non-empty (no near-empty entries in the cache).
+- Root cause is **RNG-shuffle drift** in `generateCommentKeys` (`libsyntheticgen/src/engine/activity-comments.js:97`), not "intentionally empty generator". The `enrich_drug_*` keys named in `54e11c02` are `generateStructured()` content-hash entries — out of spec scope (spec line 82: "`stats.prose.{hits,misses}` not the structured-response set").
+- This falsifies allowlist-by-name (names rotate across runs) and negative-cache sentinel (no LLM call attempted, nothing to mark empty). **Class-of-key is the only mechanism that survives the actual root cause.**
+- Picked class-of-key registry with **per-class `maxMisses` cap** so unbounded class growth still fails the gate (K2). Cap = 60 at 25% headroom over today's 48 (K3).
+
+### Cross-skill coordination — release-engineer
+
+- PR #692 body addresses release-engineer with the precise §§ 4–6 anchor wording for criterion 5: "After rebase, run `bun run check:fix` then `bun run check`. If checks still fail, mark **blocked**…" — no parenthetical. Asked RE to confirm or flag if §§ 4–6 has shifted since spec 750's S4 (`bb1a8aea`).
+- Criterion 5 enforced as **static-absence** (K7): no positive guard test, since that would require a synthetic SKILL.md mutation harness; static absence is verifiable in plan review and PR review.
+
+### Spec dependency — design opened in parallel with spec PR
+
+- Spec PR #690 is `spec:approved` but not yet merged to `main`. Per kata-design READ-DO ("Confirm the spec is approved by checking `specs/NNN/spec.md` exists on `main`"), this is a tension: the label is the trusted-account approval signal but the file is not yet on `main`.
+- Operating per the same pattern as 2026-05-02-am spec 750 design (facilitator-direct routing of an approved spec preempts other queue items). Design branch is based on the spec branch (`b69f9410`) so the PR diff includes both files. The +162-line design is the only design content; PR body explicitly carries the spec dependency.
+
+### Sub-agent review panel — NOT RUN this turn
+
+- Kata-design Step 6 requires N=3 fresh sub-agents in parallel via the Agent / Task tool. The current environment exposes no such tool (only Bash / Edit / Read / Write / Skill / etc.), so the panel cannot run from this session. PR is open and unlabelled awaiting the panel.
+- This is **the same harness gap pattern recorded for Exp 13** — what the skill prescribes is structurally unavailable from this environment. The right move is to stop, not fake a self-review (which would defeat recursion-safe kata-review). PR #692 is left at the panel-pending state per the kata-review caller protocol contract: "missing report is not a pass."
+
+### Plan handoff context (for the next planner)
+
+- Diagnostic miss key set (48): all `snapshot_comment_*`, listed in branch-local working notes (computed at design time on `main` HEAD `f1576f2d`).
+- Registry shape: `data/synthetic/prose-cache-contract.json`, `_schema=1`, classes array of `{ classPattern, maxMisses, rationale }`.
+- New module: `libsyntheticprose/engine/contract.js` — `CacheContract.load(path, logger)`, `coverMisses(missKeys) → { covered, uncovered, classCounts }`.
+- Touch points: `libterrain/bin/fit-terrain.js` `check` verb, `libterrain/src/cli-helpers.js` `printCacheReport`, `libterrain/src/nodes.js` to thread miss-key list through `cache-lookup`, `ProseCache.stats` extension.
+- **Determinism follow-up is K8** — out of scope for this spec; deferred follow-up against `generateCommentKeys` cache-awareness.
+
+### Metrics
+
+- `designs_authored=1` (spec 770; PR #692)
+- `design_panel_size_target=3`
+- `design_panel_runs_attempted=0` (harness gap — Agent tool unavailable)
+- `cross_skill_coordination=1` (release-engineer on §§ 4–6 anchor)
+- `parallel_design_against_unmerged_spec=1` (new pattern — design PR opens with spec PR still open and approved)
+
+### Open queue (after this pass)
+
+- PR #692 awaits panel + label + merge. Once merged, spec 770 enters plan queue.
+- Spec 750 design-approved on `main` (via PR #680) — kata-plan candidate, blocked behind spec 770 implementation closing criterion #2.

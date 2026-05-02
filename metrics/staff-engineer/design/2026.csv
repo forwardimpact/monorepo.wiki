@@ -3,3 +3,4 @@ date,metric,value,unit,run,note
 2026-05-02,designs_drafted,1,count,W19-day1-660-design,spec 660-map design-a.md merged via PR #666 design:approved
 2026-05-02,designs_drafted,1,count,W19-day1-730-design,spec 730 design-a.md PR #672; lever A glob; panel n/a (Agent tool absent)
 2026-05-02,designs_in_backlog,2,count,W19-day1-730-design,specs with spec.md on main and no design-a.md after spec 730 advanced; 630/640/650 remain awaiting design
+2026-05-02,designs_drafted,1,count,W18-day7-770-design,spec 770 design-a.md PR #692 class-of-key cache contract; diagnostic confirmed all 48 misses are snapshot_comment_*; panel n/a (Agent tool absent in this harness)
