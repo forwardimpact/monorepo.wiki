@@ -18,3 +18,5 @@ date,metric,value,unit,run,note
 2026-04-29,issues_triaged,0,count,run-52-spec,no new issues since run-51
 2026-04-29,issues_triaged,1,count,run-54-triage,#606 triaged → bug routed to Staff (label applied)
 2026-04-30,issues_triaged,0,count,run-55-merge,no new issues since run-54
+2026-05-01,issues_triaged,2,count,gh-backfill,issues with 'triaged' label created on 2026-05-01
+2026-05-02,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-05-02

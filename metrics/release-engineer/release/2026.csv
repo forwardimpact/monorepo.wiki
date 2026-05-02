@@ -1,6 +1,23 @@
 date,metric,value,unit,run,note
-2026-04-30,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — pathway/map/guide/landmark/summit/svcgraph/svctrace/svcvector/svcmcp/svcpathway all patch; npm 10/10 SUCCESS, brew 0/5 (BSD sed bug fixed forward in aaead078)
+2026-04-14,releases_cut,0,count,gh-backfill,no release cut
+2026-04-15,releases_cut,0,count,gh-backfill,no release cut
+2026-04-16,releases_cut,0,count,gh-backfill,no release cut
+2026-04-17,releases_cut,0,count,gh-backfill,no release cut
+2026-04-18,releases_cut,0,count,gh-backfill,no release cut
+2026-04-19,releases_cut,0,count,gh-backfill,no release cut
+2026-04-20,releases_cut,0,count,gh-backfill,no release cut
+2026-04-21,releases_cut,0,count,gh-backfill,no release cut
+2026-04-22,releases_cut,0,count,gh-backfill,no release cut
+2026-04-23,releases_cut,0,count,gh-backfill,no release cut
+2026-04-24,releases_cut,0,count,gh-backfill,no release cut
+2026-04-25,releases_cut,0,count,gh-backfill,no release cut
+2026-04-26,releases_cut,0,count,gh-backfill,no release cut
+2026-04-27,releases_cut,0,count,gh-backfill,no release cut
+2026-04-28,releases_cut,0,count,gh-backfill,no release cut
+2026-04-29,releases_cut,0,count,gh-backfill,no release cut
+2026-04-30,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,"run-26 — pathway/map/guide/landmark/summit/svcgraph/svctrace/svcvector/svcmcp/svcpathway all patch; npm 10/10 SUCCESS, brew 0/5 (BSD sed bug fixed forward in aaead078)"
 2026-04-30,releases_cut,9,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit (all 9 npm SUCCESS)
 2026-05-01,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — 10 patches all npm SUCCESS
 2026-05-01,releases_cut,35,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — 35 patches all npm SUCCESS
 2026-05-01,releases_cut,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — 6 patches all npm SUCCESS
+2026-05-02,releases_cut,0,count,gh-backfill,no release cut
