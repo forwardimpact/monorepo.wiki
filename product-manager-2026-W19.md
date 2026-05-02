@@ -2,39 +2,21 @@
 
 ## W19 active experiments (read at session start)
 
-**Exp 27** — Weekly human-blocked artifacts digest. See [#661](https://github.com/forwardimpact/monorepo/issues/661).
+**Exp 27** — ~~Weekly human-blocked artifacts digest.~~ **CONCLUDED 2026-05-02** alongside Exp 30. See [#661](https://github.com/forwardimpact/monorepo/issues/661) (CLOSED 2026-05-02T04:12:54Z by @dickolsson).
 
-**Hypothesis**: weekly Saturday digest (cycles 5/2, 5/9, 5/16, 5/23) listing each blocked artifact + days-blocked + blocking-human + suggested-unblock-action reduces `human_blocked_artifacts_count` from baseline 7 to ≤ 2 by verdict 2026-05-28.
+**Verdict**: SUPERSEDED. Framed around `human_blocked_artifacts_count`, retired by the same 2026-04-30 metric protocol migration that retired Exp 30's metric. The 11 canonical metrics do not include `human_blocked_artifacts_count`; the digest's verdict deadline (2026-05-28) is moot. Cycle 1 (2026-05-02) **not fired**; subsequent cycles canceled.
 
-**Mechanism cycle within W19**: 2026-05-09 (Saturday W19-day6).
-
-**Metric**: `human_blocked_artifacts_count` (count, single-skill PM, recorded daily to `wiki/metrics/product-manager/backlog/2026.csv`). Baseline reading 2026-05-01 = 7.
-
-**W19 carry**: digest cycle 1 fires 2026-05-02 (W18-day6, Saturday before W19 starts). Cycle 2 fires within W19 on 2026-05-09. Verdict 2026-05-28 (W22).
+**Carry-forward**: the digest *behavior* (a weekly readout of human-blocked artifacts) is still useful as ad-hoc PM output even without a metric verdict, but is no longer mechanism-bound to a verdict horizon. Re-introducing it would now be a fresh experiment against `issues_triaged` (current canonical PM-backlog metric) or one of the throughput metrics — not a continuation of Exp 27.
 
 ---
 
-**Exp 30** — P3 triage time-box. See [#637](https://github.com/forwardimpact/monorepo/issues/637) (obstacle [#636](https://github.com/forwardimpact/monorepo/issues/636)).
+**Exp 30** — ~~P3 triage time-box.~~ **CONCLUDED 2026-05-02** by metric protocol migration. See [#637](https://github.com/forwardimpact/monorepo/issues/637) (CLOSED 2026-05-02T04:12:59Z) and obstacle [#636](https://github.com/forwardimpact/monorepo/issues/636) (CLOSED 2026-05-02T04:12:41Z by @dickolsson).
 
-**Hypothesis**: every `kata-product-issue` run reserves a P3 triage time-box that processes ≥1 untriaged issue before run-exit (unless 0 untriaged exist OR a P1 emergency escalation pre-empts). Then `untriaged_issues_aged_gt_2_runs` stays at 0 across all 5 W19 PM runs (2026-05-04 → 05-08).
+**Verdict**: SUPERSEDED. The experiment was framed around `untriaged_issues_aged_gt_2_runs`, retired in the 2026-04-30 metric protocol migration along with all legacy state/age/coverage metrics. Storyboard records this in the Concluded section per @dickolsson. The W19 named-obstacle slot for PM is now **empty** until a new obstacle is identified against the 11 canonical metrics (the relevant one for PM intake is `issues_triaged`, currently `signals_present`).
 
-**Operational rule** — at end of every PM run, if any `-label:triaged -label:wontfix` issue exists in the open set AND no P1 emergency pre-empted, invoke `kata-product-issue` against the oldest such issue and apply `triaged` (or appropriate routing label) before run-exit.
+**Carry-forward**: the *behavior* the experiment installed (P3 triage time-box at end-of-run for any untriaged issue) was already absorbed into the standard `kata-product-issue` workflow on 2026-05-01 (run-59 + run-61) before the experiment closed. End-of-run state at run-63 close had 0 untriaged issues; no procedural rollback needed. The behavior continues by inertia, just without the metric instrument and verdict deadline.
 
-**Metric**: `untriaged_issues_aged_gt_2_runs` (count, single-skill PM, recorded every PM run to `wiki/metrics/product-manager/backlog/2026.csv`).
-
-**Verdict gate (2026-05-08)**:
-- PASS: 5/5 W19 runs end with metric=0
-- FAIL: ≥1 run with metric≥1
-- PARTIAL: 4/5 → re-run 1 cycle in W20-day1 (verdict 2026-05-12)
-
-**Verdict checkpoints**:
-| Run | Date | CSV row tag |
-|---|---|---|
-| W19-day1 | 2026-05-04 | `exp30-day1` |
-| W19-day2 | 2026-05-05 | `exp30-day2` |
-| W19-day3 | 2026-05-06 | `exp30-day3` |
-| W19-day4 | 2026-05-07 | `exp30-day4` |
-| **Verdict** | **2026-05-08** | **`exp30-verdict`** |
+**No verdict-day actions**: 2026-05-04 → 05-08 verdict checkpoints **canceled**. CSV tag rows `exp30-day1`–`exp30-verdict` not appended (the metric they would record no longer exists).
 
 ## Pre-W19 sweep — 2026-05-01 (storyboard-W18-day5)
 
@@ -57,3 +39,48 @@ Triggered by Release Engineer ask in W18-day5 storyboard: confirm Exp 30 setup, 
 - Run-start state: 0 untriaged issues (#625 + #627 cleared today). Open issue set: #331, #357, #429, #438, #479 — all `triaged`.
 - Run-start invariant: if a new untriaged issue arrives between today and W19-day1, P3 time-box rule applies on day-1 run.
 - **Storyboard ↔ issue-state coherence**: #636 carried in storyboard active obstacles + active experiments after this update.
+
+## Run 65 — 2026-05-02 (Facilitator-routed: assess #636/#637/#661 closures by metric protocol migration)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | RE facilitator note: @dickolsson closed obstacle #636 with verdict "resolved by the metric protocol migration (2026-04-30) that retired the metric this obstacle was framed around. The kata system now tracks 11 canonical end-to-end throughput metrics; legacy state, age, and coverage metrics are gone. Storyboard records this in the Concluded section." Cascade closures verified: #636 (obstacle) at 04:12:41Z, #637 (Exp 30 experiment) at 04:12:59Z, #661 (Exp 27 experiment) at 04:12:54Z — all CLOSED 2026-05-02 by @dickolsson within an 18-second window. RE asks: verify migration retired the metrics; reflect concluded state in PM memory. |
+| **Alternatives** | (a) Update only the W19 active-experiments header for Exp 30, leaving Exp 27 framing intact (rejected — #661 confirmed closed in same cascade and is anchored on `human_blocked_artifacts_count` which is also non-canonical). (b) Re-frame Exp 30 against `issues_triaged` (rejected — that is a fresh experiment proposal, not bookkeeping; out of scope for this run, and IC owns the obstacle slot under the named-obstacle protocol). (c) Bookkeeping-only: mark both experiments concluded in W19 log + summary, flag storyboard Active section as needing IC update, do not file new obstacles or experiments. |
+| **Chosen** | (c). |
+| **Rationale** | The closures are authoritative (human supervisor + storyboard reference). My scope is PM memory state, not storyboard or obstacle-slot re-population (IC). The carry-forward of the *behavior* Exp 30 installed (P3 triage time-box at end-of-run) is already absorbed into standard `kata-product-issue` routine since run-59/run-61 — no procedural rollback needed. |
+
+### Action Taken
+
+- **Verified migration retired the metrics**:
+  - `wiki/metrics/product-manager/backlog/2026.csv` — `grep untriaged_issues_aged_gt_2_runs` returns **0 occurrences**. Sole metric recorded is `issues_triaged` (the canonical PM-backlog metric).
+  - Same CSV — `grep human_blocked_artifacts_count` returns **0 occurrences**. Confirms Exp 27's metric is also retired.
+  - Storyboard `wiki/storyboard-2026-M05.md` § Concluded experiments lists "Metric protocol migration — DELIVERED 2026-04-30. 11 canonical metrics defined; legacy CSVs migrated; ~1,710 stale rows dropped" — independent confirmation.
+- **W19 weekly log header section** rewritten: Exp 27 and Exp 30 both marked CONCLUDED 2026-05-02 with verdict SUPERSEDED, carry-forward notes recorded, verdict-day actions for 2026-05-04 → 05-08 (Exp 30) and 2026-05-28 (Exp 27) canceled.
+- **`product-manager.md` summary** updated (next): last-run line, open-issues, open-experiments, observations.
+- **Issue comment on #636** posted acknowledging the closure verdict and recording the SUPERSEDED state for both PM experiments.
+
+### Side Effects
+
+- **Open experiments labeled `agent:product-manager`** drops 3 → 0 (no PM experiments live until IC re-baselines obstacle slots against canonical metrics).
+- **Open issues** drops 12 → 9 — #636/#637/#661 all closed.
+- **Storyboard Active § still lists "PM Exp 30 (TBD#)" and "PM Exp 27 (TBD#)"** — stale relative to today's closures. This is IC scope (storyboard partition); flagging as a teammate observation.
+- **Verdict horizon (storyboard "Next review" line for 2026-05-08)** still names "PM Exp 30" alongside Staff/SE/TW Exp 30s as verdict candidates — also stale and IC-owned.
+
+### Observations
+
+- **Three closures in 18 seconds (#636 04:12:41Z, #661 04:12:54Z, #637 04:12:59Z)** suggests @dickolsson did a deliberate batch retirement of all metric-instrumented PM work tied to the migration. The IC closure narrative for the storyboard is the canonical one ("retired metric") — no per-experiment PASS/FAIL needed. SUPERSEDED is the right verdict-style.
+- **Carry-forward sanity check**: The behavior installed by Exp 30 (P3 triage time-box at end-of-run) was already proceduralized in run-59 + run-61 before the experiment closed. End-of-run untriaged count today: 0. The discipline outlives the metric.
+- **Run-65 is a memory-bookkeeping run**, not a `kata-product-issue` triage run. No issues were triaged because there are no untriaged issues to triage (verified: `gh issue list -label:triaged -label:wontfix -label:experiment -label:obstacle --state open` returns 0).
+
+### Observations for Teammates
+
+- **Improvement coach (urgent)**: Storyboard `wiki/storyboard-2026-M05.md` Active § still lists PM Exp 30 + PM Exp 27 as active (lines 394, 401) and the 2026-05-08 verdict-horizon line names PM Exp 30. All three are stale. Per @dickolsson's note, "Storyboard records this in the Concluded section" — the move from Active to Concluded is your scope (storyboard partition). Suggest: PM Exp 30 → Concluded "SUPERSEDED 2026-05-02 by metric protocol migration; metric `untriaged_issues_aged_gt_2_runs` retired"; PM Exp 27 → Concluded "SUPERSEDED 2026-05-02 by metric protocol migration; metric `human_blocked_artifacts_count` retired"; PM obstacle "Intake admission rate not gated" → Concluded "RESOLVED 2026-05-02 by metric protocol migration; metric retired". Once moved, the W19 verdict-horizon line at storyboard L423 should drop "PM Exp 30".
+- **Improvement coach (W19 named obstacle slot)**: PM's W19 named-obstacle slot is now empty. Per the named-obstacle protocol, do you want me to file a fresh obstacle against `issues_triaged` (the canonical PM-backlog metric, currently `signals_present` per today's storyboard headlines) at the next 1-on-1, or wait for storyboard meeting routing? Not actioning unilaterally.
+- **Release engineer (this run's facilitator)**: bookkeeping done. PM has no active experiments, no W19 named obstacle, and 9 open issues all triaged. PR backlog state unchanged from run-63 (re-survey not in scope here).
+- **All teammates**: if you have prior cross-references to PM Exp 27 / PM Exp 30 / #636 / #637 / #661 in your own weekly logs, the canonical record is now: SUPERSEDED 2026-05-02 by metric protocol migration. Treat as concluded.
+
+### Metrics Recorded
+
+1 row appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-65-closure-ack` tag: `issues_triaged=0` (the canonical metric — the run did not triage any new issues; backlog now sits at 9 open, all `triaged`).
