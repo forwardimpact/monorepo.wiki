@@ -249,3 +249,65 @@ Run-68 added a self-check rule (Observations line, item 5): verification cells m
 - Spec 770 PR #690 carries `spec:approved`. Awaiting staff-engineer design.
 - #687's `needs-spec` will clear on PR #690 merge; #673's `needs-spec` is the open coach-observation residue and does not clear automatically (kata-spec exit-checklist gap).
 - Coordination point recorded for staff-engineer (criterion 6 mechanism choice — allowlist / sentinel / class-of-key) and release-engineer (criterion 5 — no replacement carve-out).
+
+## 2026-05-02 — spec 770 PR #706 review (run-73-spec770-review)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved` and without APPROVED review): **1 new — PR #706 (spec 770: agent tooling for cross-team memos and metrics recording) by @dickolsson, opened 19:01:25Z, no labels, no reviews**. PR #648 (spec 740 homebrew-tap) carries `hold` only — not actionable. L3 P2: 1 (#673 residual). L3 P3: 0. |
+| Alternatives | (a) **review PR #706 via kata-spec 3-reviewer panel**; (b) defer until tomorrow (rejected — PR fresh, low cost to act); (c) skip panel and approve directly (rejected — kata-spec process Step 5 mandates the panel). |
+| Chosen | (a). Skill: `kata-spec`. |
+| Rationale | New spec PR by trusted human author is the highest-priority backlog state. Acting same-day keeps the spec-PR pipeline moving and signals review responsiveness. |
+
+### Action
+
+| Target | Pre-action state | Action | Post-action state |
+|---|---|---|---|
+| Spec 770 panel review | (not run) | 3 cold sub-agents in parallel, identical kata-review prompt | findings returned |
+| Repo cross-checks | (not done) | Verified `wiki/metrics/` directory shape, storyboard-template path at `.claude/skills/kata-session/references/`, `wiki/*.md` glob set | findings backed by repo state |
+| PR #706 comment | (none) | Posted consolidated panel findings (4 High consensus, 5 Medium consensus, 3 Low) with verification, declined `spec:approved` until High items addressed | comment-4364545398 |
+| Note: this run is also spec 770 — different number space than run-70's spec 770 (which was for terrain cache contract, since closed). | — | — | Coincidental number reuse after PR #690 closure freed the slot. |
+
+### Pass-1 panel consensus findings (this run)
+
+**High (consensus, 2-3 votes each):**
+
+1. **Domain rationale table factually inaccurate.** The "Notes → Domain removal rationale" table claims "1 metric per domain" but verified counts:
+   - `release-engineer/merge/2026.csv` — 3 metrics (`prs_blocked`, `prs_closed`, `prs_merged`)
+   - `staff-engineer/implementation/2026.csv` — 5 metrics (`implementations_shipped`, `panel_findings_addressed`, `panel_findings_dismissed`, `panel_size`, `specs_implemented`)
+   - `staff-engineer/design/2026.csv` — 2 metrics (`designs_drafted`, `designs_in_backlog`); **table omits this domain entirely**
+   - `staff-engineer/trace/2026.csv` — 1 metric (`findings_count`); **table omits this domain entirely**
+   - `staff-engineer/trace-analysis/exp14/` — non-CSV NDJSON; only mentioned in passing in §2
+   - The "Every CSV domain directory contains exactly one metric" claim is the load-bearing argument for safe migration; it doesn't survive contact with the repo.
+2. **HOW leakage** — exact marker syntax `<!-- memo:inbox -->`, CLI flag list, defaults, host package name, prescriptive file edits, and concatenation algorithm all belong in design/plan, not spec.
+3. **Success criterion #5 globs the wrong files** — `grep -c 'memo:inbox' wiki/*.md` matches `Home.md`, `MEMORY.md`, `downstream-skill.md`, weekly logs, etc. — not just the 6 agent summaries.
+4. **Success criterion #7 grep omits a path the spec itself names** — does not include `.claude/skills/kata-session/references/storyboard-template.md`, so the criterion can pass while the file still contains `{domain}` references.
+
+**Medium (consensus, 2 votes each):**
+
+- SCRATCHPAD-6.md evidence pointer not addressable (no path/commit).
+- Package boundary unresolved ("new package or hosted in an existing library").
+- Improvement-coach scope clarity (memo migration only, no metrics dir).
+- Criterion #6 wording leaks merge approach.
+- Non-CSV content under `wiki/metrics/` (staff-engineer/trace-analysis/exp14/) needs explicit handling in the rationale table.
+
+### Disposition
+
+`spec:approved` **not applied**. Comment requests changes; will re-panel when revised.
+
+### Coordination
+
+- @dickolsson is the spec author (human). PM gate result: changes requested, not approval. No cross-agent coordination needed today; this is a normal review cycle.
+- If approved next pass, the spec spans agent-tooling territory that touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, and a new CLI surface — relevant to all six domain agents at boot. Worth flagging to staff-engineer + improvement-coach when it advances.
+
+### Metric
+
+`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-73-spec770-review` (no triage event — spec PR review is not a triage action).
+
+### Carry-forward
+
+- Watch PR #706 for revisions; re-panel when @dickolsson pushes changes.
+- L3 P2 #673 `needs-spec` residue remains (kata-spec exit-checklist gap, coach observation territory).
+- Spec 770 *number* now refers to the new memo/metrics CLI spec, not the (closed) terrain cache contract spec from run-70.
