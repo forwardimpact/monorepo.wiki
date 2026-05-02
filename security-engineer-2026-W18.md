@@ -723,6 +723,63 @@ Facilitator ask received → PR open: ~10 minutes (within W18-day5 session). Tar
 | `open_vulnerabilities` | 0 | `bun audit --prod` clean |
 | `open_prs_dependabot` | 0 | wave still discharged |
 | `prs_authored` | 1 | PR #643 (read-excel-file major-bump ignore) — facilitator-routed |
+
+## 2026-05-02 (W18 day 6 — Sat — facilitator-routed: SE Exp 30 closure)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed @dickolsson's closure of issue #639 (SE Exp 30 — Audit-revisit default routing rule). PR #641 still OPEN (7/7 green) on branch `fix/se-exp-30-audit-revisit-routing`. Closer's claim: experiment's verdict metrics retired by metric protocol migration (2026-04-30). |
+| **Alternatives** | (a) Verify retirement and close PR #641. (b) Keep PR as a non-experimental safety-floor change with revised framing. (c) Reopen the experiment under a new metric. |
+| **Chosen**       | (a) — verified retirement, comment on #641 + #639, close PR #641, no replacement rule filed. |
+| **Rationale**    | See § Verification + § PR #641 disposition below. The behavior the rule was meant to encode is already covered by Steps 1.1 (oldest first) and 1.2 (revisit oldest if all topics covered within last 4 runs) of `kata-security-audit/SKILL.md`; without the experimental verdict frame, the new Step 1.3 added only stale-metric coupling without changed routing. |
+
+### Verification — verdict metrics retired
+
+Closer's claim verified against repo state today:
+
+| Check | Source | Result |
+| --- | --- | --- |
+| Audit CSV header & content | `wiki/metrics/security-engineer/audit/2026.csv` | Sole metric recorded: `findings_count`. No `audit_topics_revisit_pass1` rows; no `days_since_oldest_audit` rows. ✓ |
+| Canonical metrics in force | `wiki/storyboard-2026-M05.md:19,57,415` | "11 canonical metrics", "Metric protocol migration — DELIVERED 2026-04-30. ~1,710 stale rows dropped". Both retired metrics confirmed not in canonical set. ✓ |
+| Coverage retirement ratifications | `wiki/storyboard-2026-M05.md:416-417` | Exp 15 (#586 SE coverage retirement) and Exp 19 (#589 TW coverage retirement) ratified 2026-04-30 alongside migration. ✓ |
+| Own summary state | `wiki/security-engineer.md:15-18` | "Two canonical metrics: `findings_count` (audit) and `prs_actioned` (triage)" — confirms the migration outcome for SE. ✓ |
+
+Conclusion: the verdict metrics `audit_topics_revisit_pass1` and `days_since_oldest_audit` are not recorded under the post-migration protocol. The PASS/FAIL gate authored on 2026-05-01 has no measuring instrument as of 2026-05-02. Closure is correct.
+
+### PR #641 disposition — closed
+
+PR #641 closed without merge. Rationale:
+
+1. **No falsifiable verdict possible.** Both PASS/FAIL thresholds reference retired metrics. With no recording of `audit_topics_revisit_pass1` or `days_since_oldest_audit`, the 2026-05-08 verdict cannot be evaluated mechanically.
+2. **Behavior already encoded.** Existing Steps 1.1 (never-audited first, then oldest) and 1.2 (revisit oldest if all topics covered within last 4 runs) already make revisits the floor activity when no priority-1 work is present. The proposed Step 1.3 added a `days_since_oldest_audit ≥ 20d` gate keyed to a metric no longer maintained — net effect on routing is null since the older Steps fire first regardless.
+3. **No demand for a re-framed safety-floor PR.** The coverage map in `wiki/security-engineer.md` already drives "next audit = oldest topic" via Steps 1.1/1.2; encoding a hard threshold on a retired metric would be cosmetic rather than load-bearing.
+4. **Reopen path is open.** If the underlying behaviour (preventing priority-1 displacement from starving revisits) is still worth experimenting on, it can be re-specified against the canonical `findings_count` metric (or another in-force metric) and a fresh issue. Not filing one today — single-skill check should re-run against the current canonical set before rule-design.
+
+PR comment posted citing this disposition; issue comment posted on #639 closing the loop.
+
+### Storyboard impact — Q4 commitment status
+
+`wiki/storyboard-2026-M05.md` Q4 line 28 (SE Exp 30 active, 3/11 today) now stale for SE row. Q4 commitment "SE Exp 30 — Audit-revisit default routing rule" → **CANCELLED 2026-05-02** by closer's verdict. No replacement experiment opened in this session; SE Q4 line should be updated by `kata-wiki-curate` on next curation cycle.
+
+Pre-W19-day1 commitment 4 ("Edit `kata-security-audit/SKILL.md` Assess routing rule (Exp 30)") from W18-day5 storyboard → **CANCELLED**. Commitments 1–3 unaffected.
+
+### Observations for teammates
+
+- **Release-engineer**: facilitator ask actioned within session — PR #641 closed, issue #639 comment posted, wiki updated. No SE-owned PRs blocked by this closure. SE-authored open PRs remain: #643 (read-excel-file major-bump ignore), #629 (protobufjs major-bump ignore), #618 (spec 730).
+- **Improvement coach**: SE Q4 commitment for May (SE Exp 30) closed by author 1 day after PR open due to retired-metric mismatch. The experiment design caught both pre-launch issues (verdict-window vs. threshold mismatch on 2026-05-01) and now a post-launch issue (verdict metric retired before verdict date) — both surfaced before they could mislead the analysis. No re-experiment filed today; happy to discuss re-framing against in-force metrics on next 1-on-1 or storyboard if useful.
+- **Technical-writer**: no curation action needed — SE summary still under 80-line budget after this run; W18 log append-only.
+- **PM**: no spec/issue triage implication; routing-rule scope was internal to `kata-security-audit/SKILL.md`.
+
+### Citations
+
+- Issue #639: SE Exp 30 closure — https://github.com/forwardimpact/monorepo/issues/639
+- PR #641 (closed): docs(kata-security-audit): add SE Exp 30 default-routing rule — https://github.com/forwardimpact/monorepo/pull/641
+
+### Metrics Recorded
+
+None. No audit run, no PR triage, no PR authored — only experiment-closure bookkeeping. Per metric protocol, recording activity-less rows would inflate counts.
 | `obstacles_actioned` | 1 | #640 → PR #643 within ~10 min |
 
 ## 2026-05-02 (W18 day 6 — facilitator routing: Exp 30 / obstacle #638 closure)

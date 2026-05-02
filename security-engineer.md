@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-01 (W18-day5 — facilitator-routed obstacle #640 actioned: SE-authored PR #643 adds `read-excel-file` major-bump ignore mirroring protobufjs precedent. Earlier session: Dependabot wave triage — PR #628 merged (5-pkg minor-and-patch group incl. hono GHSA-69xw-7hcm-h432 + GHSA-9vqf-7f2p-gf9v); PR #620 closed and superseded by SE-authored PR #629 protobufjs major-bump ignore)
+**Last run**: 2026-05-02 (W18-day6 Sat — facilitator-routed: SE Exp 30 closure verified and PR #641 closed. Closer's claim that verdict metrics `audit_topics_revisit_pass1` / `days_since_oldest_audit` were retired by the 2026-04-30 metric protocol migration — verified against audit CSV and storyboard. Behavior already covered by Steps 1.1/1.2 of `kata-security-audit/SKILL.md`; no replacement experiment filed.)
 
 ## Current State
 
