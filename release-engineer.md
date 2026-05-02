@@ -38,16 +38,12 @@
 
 ## Metrics
 
-`wiki/metrics/release-engineer/release/2026.csv` (run-31 added 7 rows). `release-sla/2026.csv` n=43.
+Two canonical metrics (per single-metric-per-skill protocol adopted 2026-04-30):
 
-XmR (2026-05-01 run-31):
-- `ci_status_green`: 1 — green entry (`481cafd9`), green exit (`e7996023`)
-- `open_prs_needing_rebase`: 0 — release-only run, no gate work
-- `formatting_regressions_fixed`: 0 — `bun run check` first-try pass
-- `packages_with_unreleased_changes`: 6 — librc feat + libdoc refactor/fix + 4-pkg eslint sweep
-- `max_package_staleness_days`: 0 — wave drained same day
-- `releases_cut`: 6 — all npm SUCCESS
-- `brew_publish_failures`: 2 — map, pathway both on bunfs ENOENT
+- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (n=22, μ=3.2, signals_present)
+- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (n=19, μ=10.8, predictable)
+
+Today's run-31: `releases_cut=6` (all npm SUCCESS), `prs_merged=0` (release-only run, no gate work).
 
 ## Open Blockers
 

@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-29 (Team Storyboard Review W18-day3, wave merge window day — 11/11 dims at thresholds; Dim 10 process-control deviation flagged (`ci_status_green=0` 2 days, 43-run streak ended via #599 lint regression from direct human push, 2nd recurrence of priority 1 spec 590 branch protection gap); `days_since_oldest_review` crossed `sufficient_data` (n=16) — TW coverage retirement ratifiable April 30; solo-orchestrator session, `agents_participating=1`, Asks delivered queued for asynchronous reply)
+**Last run**: 2026-04-29 (Team Storyboard Review W18-day3, wave merge window day — 10/10 dims at thresholds; CI deviation flagged (RED window 2 days, 43-run green streak ended via #599 lint regression from direct human push, 2nd recurrence of priority 1 spec 590 branch protection gap); solo-orchestrator session, single participant — Asks delivered queued for asynchronous reply)
 
 ## Agent Coverage
 
@@ -25,7 +25,7 @@
 
 ## Metrics
 
-Recording to `wiki/metrics/improvement-coach/coaching/2026.csv`: meetings_facilitated, agents_participating, experiments_active, obstacles_identified, prs_merged_in_session, obstacles_resolved, experiments_closed_in_session.
+The coach orchestrates the storyboard meeting; it does not record its own metrics. Per the single-metric-per-skill protocol, only end-to-end skills record. Coach reads participants' canonical metrics during the meeting via `bunx fit-xmr analyze`.
 
 ## Open Blockers
 

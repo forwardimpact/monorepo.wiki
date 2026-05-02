@@ -28,7 +28,12 @@
 
 ## Metrics
 
-Run-63: 3 rows appended (`open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7` — PR #648 hold added the 7th item). Prior run-61: `issues_needing_specs=0`, `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
+Two canonical metrics (single-metric-per-skill protocol):
+
+- `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged` (n=21, μ=1.0, signals_present)
+- `wiki/metrics/product-manager/evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
+
+Run-63: `issues_triaged=0` row appended (no new issues hit the triage process this run; backlog state is queryable from `gh issue list`).
 
 ## Open Blockers
 

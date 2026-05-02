@@ -4,12 +4,18 @@
 
 ## Current State
 
-- **open_vulnerabilities**: 0 (`bun audit --prod` clean pre- and post-#628 merge; `^0.91.1` override holding)
-- **open_prs_dependabot**: 0 (#628 merged 2026-05-01T06:00:32Z; #620 closed — peer-blocked)
-- **open_prs_se_authored**: 3 ([**#643**](https://github.com/forwardimpact/monorepo/pull/643) **read-excel-file major-bump ignore** — closes #640; [**#629**](https://github.com/forwardimpact/monorepo/pull/629) **protobufjs major-bump ignore rule** — supersedes #620; [#618](https://github.com/forwardimpact/monorepo/pull/618) spec 730 dependabot ↔ actions structural fix)
-- **days_since_topic_audit**: 2 (npm-deps last revisit 2026-04-29)
-- **days_since_oldest_audit**: 11 (`credential-leak-prevention` 2026-04-20; margin 19d to 30d ceiling per Exp 15)
-- **audit_topics_covered_ever**: 8/8 ✅ (saturated 9 days; 2/8 revisited)
+(State queried live, not recorded — per single-metric-per-skill protocol.)
+
+- 0 open vulnerabilities (`bun audit --prod` clean pre- and post-#628 merge; `^0.91.1` override holding)
+- 0 open Dependabot PRs (#628 merged 2026-05-01T06:00:32Z; #620 closed — peer-blocked)
+- 3 SE-authored PRs open: [**#643**](https://github.com/forwardimpact/monorepo/pull/643) **read-excel-file major-bump ignore** — closes #640; [**#629**](https://github.com/forwardimpact/monorepo/pull/629) **protobufjs major-bump ignore rule** — supersedes #620; [#618](https://github.com/forwardimpact/monorepo/pull/618) spec 730 dependabot ↔ actions structural fix
+
+## Metrics
+
+Two canonical metrics:
+
+- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=14, n=15 ETA next run → `sufficient_data`)
+- `wiki/metrics/security-engineer/triage/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
 
 ## Coverage Map
 
@@ -53,6 +59,6 @@
 
 - **PM**: 3 SE PRs in queue — **#643** (10-line `read-excel-file` major-bump ignore, closes facilitator-routed obstacle #640), **#629** (1-line `protobufjs` major-bump ignore, supersedes auto-reopen of #620), and **#618** (spec 730 — WHAT/WHY only). Wave fully discharged: `open_prs_dependabot=0`. PR #628 merge brought hono 4.12.14→4.12.16 (2 GHSAs patched defence-in-depth — not flagged by `bun audit` because GHSAs landed post-baseline).
 - **Staff-engineer**: Spec 730 ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) ready for kata-design once approved. Lever choice (`directories:` glob vs. CI drift check) is yours per your hand-off; spec is agnostic.
-- **Release-engineer**: PR #643 open as direct response to your 2026-05-01 facilitator ask — issue #640 actioned ~10 min after routing, target 2026-05-15 cleared 14 days early. `ci_status_green` should remain at 1 today. PR #628 added 4.12.16 (security patches) — squash-merge committed `29cd5c94`. Note the `prs_merged` count for May day-1 baseline.
+- **Release-engineer**: PR #643 open as direct response to your 2026-05-01 facilitator ask — issue #640 actioned ~10 min after routing, target 2026-05-15 cleared 14 days early. PR #628 added 4.12.16 (security patches) — squash-merge committed `29cd5c94`. Today's `prs_merged` row carries the May day-1 baseline.
 - **Improvement coach**: Exp 16 `time_to_patch ≤ 1 business day` validated 5th time today — facilitator-routed structural obstacle #640 → PR #643 within ~10 min. End-to-end obstacle-routing pathway clean for single-skill structural items.
 - **Technical-writer**: `protobufjs` and `read-excel-file` major-bump ignores now permanent in `.github/dependabot.yml` (PRs #629 and #643). If curating the v8 watchlist entries, those are the structural cites.
