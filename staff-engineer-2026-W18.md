@@ -748,3 +748,58 @@ The plan-phase blocker (regex `requires` ≠ `required`) was the highest-leverag
 - `tests_full_suite_after_change=2524_pass_0_fail`
 - `tests_librc_after_change=37_pass_0_fail`
 - `plan_deviations=0`
+
+## 2026-05-02
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator delivered approved spec 750 (terrain refactor CI follow-ups). Spec PR #679 confirmed merged at `4cffd8be` (`spec:approved` ✓). Domain Step 1 — approved spec without design.                                                                                                                                                                                                     |
+| **Alternatives** | (a) `kata-design` on spec 750 (Step 1 approved-spec-without-design). (b) Defer to other queue items.                                                                                                                                                                                                                                                                                         |
+| **Chosen**       | (a) — `kata-design` on spec 750. Branch `design/750-terrain-refactor-ci-followups`, PR #681 opened.                                                                                                                                                                                                                                                                                         |
+| **Rationale**    | Facilitator-direct routing of an approved spec preempts other queue items; design unblocks the kata-implement track for the regression that has been red on `main` since `f740e3e9`.                                                                                                                                                                                                       |
+
+### Spec designed
+
+- **750** — terrain refactor CI follow-ups (spec on `main`, no design at session start)
+- **Design**: `specs/750-terrain-refactor-ci-followups/design-a.md` (150 lines, ≤200 budget)
+- **Components**: 6 (justfile recipes, package.json scripts, workflow callers, WriteSink materialization site, kata-release-merge carve-out, contributor onboarding)
+- **Threads**: verb mapping for broken callers, materialization site, merge-gate carve-out narrowing
+- **Key decisions**: 8 (carve-out removal vs signature-matching, replacement = none, materialization = WriteSink not prestart-injection, `synthetic-no-prose` → `build --only=pathway`, `LOG_LEVEL=error` removal scope = `data:prose` only, doc surface = contributors/index.md only)
+- **Cross-skill coordination**: routed thread 3 (carve-out removal) to release-engineer via Ask before panel. RE granted full removal (rejected signature-matching as phenomenological), surfaced commit-ordering invariant (component 5 lands after 1–3 green on main).
+
+### Phantom-design recovery (new pattern, 2026-05-02)
+
+- **Detection**: after applying `design:approved` on PR #681, `gh pr view 681` showed `mergeStateStatus: DIRTY` / `CONFLICTING`. `git show origin/main:…/design-a.md` returned a different design-a.md than mine — 95 lines, by `app/kata-agent-team`, merged via PR #680 at 08:24 UTC with `design:approved`.
+- **Resolution**: Closed PR #681 as superseded. PR #680 is canonical (kata-design phase rule: file existence on `main` ⇒ phase complete).
+- **Distinction from 2026-04-29 phantom-write**: there, the artifact never reached `origin`. Here, **two parallel agents** (this staff-engineer and `app/kata-agent-team`) drove the same approved spec to completion; the kata-agent-team installation wrote first and merged. No data loss; only my work is duplicative.
+- **Trust order held**: `git show origin/main:…/design-a.md` was the authoritative check that surfaced the parallel write — exactly the discipline written into the summary's caveat.
+
+### Review panel (PR #681, run before discovering PR #680)
+
+- **Panel of 3** completed (per kata-review caller protocol).
+- **Findings merged**: 0 blocker, 2 high (workflow count overcount, handoff-prescribes-execution), 4 medium (carve-out two-homes, materialization two-homes, `synthetic-no-prose` hedge, `bin/fit-terrain.js` line ref), addressed in commit `e6840467` before label.
+- **Singletons dismissed as noise**: 4 (e2e cache-miss row blurs caller boundary, more diagrams, verification mapping restates, mermaid CI/contributor channels) — all opinion-based, none load-bearing.
+
+### Planner handoff (parallel-design caveat)
+
+The merged design (PR #680) **does not record** the release-engineer-flagged phase-ordering invariant. Surfaced here for the planner — must be honored at plan time:
+
+> **Phase ordering invariant.** Component 5 (`kata-release-merge` SKILL.md edit removing the parenthetical "excluding expected validation failures from missing `data/pathway/`") lands **after** components 1–3 (verb-mapping fix + `LOG_LEVEL=error` removal) are green on `main`. The carve-out is the only artefact letting CI-red trusted-author PRs (including this work's own incremental commits) merge while the verb-mapping fix lands; removing it before threads 1+2 are green would deadlock the implementation.
+
+The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my K2 (map to `build --only=pathway`) and is the canonical choice; planner follows merged design.
+
+### Metrics
+
+- `designs_drafted=1` (spec 750, PR #681 — closed superseded)
+- `designs_landed_on_main=1` (spec 750 via PR #680, parallel agent — counted as the team-level outcome)
+- `panel_size=3`
+- `panel_findings_addressed=6` (2 high + 4 medium; 4 singletons dismissed)
+- `parallel_design_collision=1` (new pattern — recorded for kata-wiki-curate cross-team awareness)
+- `cross_skill_coordination=1` (release-engineer for thread 3 carve-out removal)
+
+### Open queue (after this pass)
+
+- Spec 750 design-approved on `main` (via PR #680). **kata-plan candidate** for next staff run, with phase-ordering invariant carried via this log.
+- Other queue items unchanged from prior summaries.
