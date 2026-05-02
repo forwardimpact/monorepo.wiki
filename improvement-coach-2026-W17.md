@@ -10,11 +10,11 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
 ### Current condition (key numbers from metrics CSVs reviewed)
 
-- **product-manager** (n=49 PM backlog): `open_issues=6` (run_below 12 from 2026-04-23, 9 below x̄=9.35; LNPL=7.41 — process change sustained); `issues_needing_specs=2` (down from 3 — #432 closed by spec 660 PR #534 today); `open_prs=2`; `prs_merged=1` (PR #534, MR=1, signals_present); `trivial_fixes_without_pr=0`.
-- **staff-engineer** (n=27 specs): `backlog_awaiting_design=0` (run_below 9); `designs_in_progress=1` (spec 510); `backlog_awaiting_plan=0`; `backlog_awaiting_implementation=1` (spec 600 step 1a only — PR #528 CLEAN/7-of-7, awaiting human merge).
-- **security-engineer** (n=15–16 audit): `open_vulnerabilities=1` ⚠️ (postcss CVE GHSA-qx2v-qp2m-jg93, PR #535 CLEAN); `audit_topics_covered_ever=7/8`; `days_since_topic_audit=2` (run_below 14, x̄=3.44); `days_since_oldest_audit=25` (informal — 5 days margin to proposed 30d band).
+- **product-manager** (n=49 PM backlog): `open_issues=6` (X-Rule 2 (below μ) 12 from 2026-04-23, 9 below μ=9.35; LPL=7.41 — process change sustained); `issues_needing_specs=2` (down from 3 — #432 closed by spec 660 PR #534 today); `open_prs=2`; `prs_merged=1` (PR #534, MR=1, signals_present); `trivial_fixes_without_pr=0`.
+- **staff-engineer** (n=27 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 9); `designs_in_progress=1` (spec 510); `backlog_awaiting_plan=0`; `backlog_awaiting_implementation=1` (spec 600 step 1a only — PR #528 CLEAN/7-of-7, awaiting human merge).
+- **security-engineer** (n=15–16 audit): `open_vulnerabilities=1` ⚠️ (postcss CVE GHSA-qx2v-qp2m-jg93, PR #535 CLEAN); `audit_topics_covered_ever=7/8`; `days_since_topic_audit=2` (X-Rule 2 (below μ) 14, μ=3.44); `days_since_oldest_audit=25` (informal — 5 days margin to proposed 30d band).
 - **technical-writer** (n=15–16 documentation): `pages_reviewed=8` (today's `exp9-guides-review`); `accuracy_errors=8` (PR #536 +83/−215); `days_since_review=0`; `days_since_oldest_review=11` (oldest: `reference` at 2026-04-14, 3d margin to 14d ceiling); `wiki_summaries_fresh=6/6`; `coverage=8/8` saturated.
-- **release-engineer** (n=33–36 release): `open_prs_needing_rebase=0` (run_below 9); `formatting_regressions_fixed=0` (3 consecutive flat days since April 22 spike); `packages_with_unreleased_changes=0`; `ci_status_green=1` (run_above 34); `max_package_staleness_days=0`. PR #528: rebased CLEAN/7-of-7 since 2026-04-24T13:31Z.
+- **release-engineer** (n=33–36 release): `open_prs_needing_rebase=0` (X-Rule 2 (below μ) 9); `formatting_regressions_fixed=0` (3 consecutive flat days since April 22 spike); `packages_with_unreleased_changes=0`; `ci_status_green=1` (X-Rule 2 (above μ) 34); `max_package_staleness_days=0`. PR #528: rebased CLEAN/7-of-7 since 2026-04-24T13:31Z.
 
 ### Q1 verdict
 
@@ -94,9 +94,9 @@ Coaching CSV appended (`storyboard-W17-day6`):
 
 ### Current condition (key numbers from metrics CSVs)
 
-- product-manager: open_issues=6 (run_below 9 pts, point_below_lnpl sustained; x̄=9.49, LNPL=7.47); issues_needing_specs=3 (was 4; #332 closed by Exp 8); open_prs=2 (#460 human hold + #528 vuln-scan failure)
+- product-manager: open_issues=6 (X-Rule 2 (below μ) 9 pts, X-Rule 1 (below LPL) sustained; μ=9.49, LPL=7.47); issues_needing_specs=3 (was 4; #332 closed by Exp 8); open_prs=2 (#460 human hold + #528 vuln-scan failure)
 - staff-engineer: backlog_awaiting_design=0; designs_in_progress=1 (510); backlog_awaiting_plan=0; backlog_awaiting_implementation=1 (only spec 600 — 550/570/590/610/620 all plan_implemented)
-- security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (8/8 planned today); days_since_topic_audit=1 (first sufficient_data at n=15, run_below 12 pts); open_prs_dependabot=0 (batch #523–#526 cleared)
+- security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (8/8 planned today); days_since_topic_audit=1 (first sufficient_data at n=15, X-Rule 2 (below μ) 12 pts); open_prs_dependabot=0 (batch #523–#526 cleared)
 - technical-writer: coverage=8/8 (saturated); days_since_review=1; days_since_oldest_review=13 (guides, time-critical); wiki_summaries_fresh=6/6
 - release-engineer: all zeros — open_prs_needing_rebase=0, formatting_regressions_fixed=0, packages_with_unreleased_changes=0 (deduped), max_staleness=0, ci_status_green=1; PR #528 UNSTABLE (vuln-scan rebase artifact — RE rebasing post-session)
 
@@ -289,8 +289,8 @@ Coaching CSV appended (kata-coaching-2026-04-24):
 
 - staff-engineer trace `24875511402` (RE, 2026-04-24T06:22:53Z): 79 agent turns, 214 events, 77 tool calls, $2.98, 2 errors, 5 recovery turns
 - Trace category: CORRECT-PROCESS-UNDER-ENVIRONMENTAL-MISMATCH — release pipeline (turns 96–176) zero errors; both errors in peripheral operations
-- `backlog_awaiting_design`: signals_present (x̄=0.5, UNPL=1.51); spike Apr 16–18 peak=2 now resolved to 0
-- `designs_in_progress`: predictable (x̄=1.53, UNPL=3.36), latest=2
+- `backlog_awaiting_design`: signals_present (μ=0.5, UPL=1.51); spike Apr 16–18 peak=2 now resolved to 0
+- `designs_in_progress`: predictable (μ=1.53, UPL=3.36), latest=2
 - `backlog_awaiting_implementation`: 1 (spec 600 step 1a done, steps 1b–4 remain)
 - All other metrics insufficient_data (XmR baseline still building)
 
@@ -328,7 +328,7 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 
 ### Current condition (key numbers from metrics CSVs)
 
-- product-manager: open_issues=7 (**first-ever `point_below_lnpl`**, LNPL=7.71 — process change confirmed; Experiment 7 sprint caused the shift); issues_needing_specs=4; open_prs=1 (#460 human hold)
+- product-manager: open_issues=7 (**first-ever `X-Rule 1 (below LPL)`**, LPL=7.71 — process change confirmed; Experiment 7 sprint caused the shift); issues_needing_specs=4; open_prs=1 (#460 human hold)
 - staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (550, 570, 590 — highest ever)
 - security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (app-security-libraries CLEAN, April 23); days_since_topic_audit=0; CVE-2026-41650 patched (PR #493); timing-safe HMAC fix (PR #494)
 - technical-writer: coverage=8/8 (saturated); days_since_review=0; days_since_oldest_review=12 (guides, new metric); wiki_summaries_fresh=6/6; PR #495 merged (4 accuracy errors in getting-started)
@@ -344,13 +344,13 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 
 **Experiment 6 (phase separation) — DELIVERED (non-interference half).** 4 passes. Active case → Experiment 8.
 
-**Experiment 7 (issue closure sprint) — TARGET MET (confirmed this session).** open_issues 11→7, `point_below_lnpl` XmR signal. Dim 3 ✅.
+**Experiment 7 (issue closure sprint) — TARGET MET (confirmed this session).** open_issues 11→7, `X-Rule 1 (below LPL)` XmR signal. Dim 3 ✅.
 
 **Experiment 8 — COMMITTED.** `SPEC_DUE: #332` set in PM wiki. PM's next run is the live test. Expected: kata-spec fires for issue #332 before triage; `specs_authored=1` at run time; marker cleared.
 
 ### Session actions by agents
 
-- **product-manager**: Experiment 7 confirmed (open_issues=7, point_below_lnpl). PR #498 opened (justfile config-reset fix). SPEC_DUE: #332 written to wiki. Exp 6 closed. 
+- **product-manager**: Experiment 7 confirmed (open_issues=7, X-Rule 1 (below LPL)). PR #498 opened (justfile config-reset fix). SPEC_DUE: #332 written to wiki. Exp 6 closed. 
 - **staff-engineer**: spec 600 plan PR #497 opened (delivered 90% commitment). spec 550 implementation committed for April 24 (85% confidence). #438 fix committed April 24 (80% confidence). Dim 11 clarified: implementation not yet started.
 - **security-engineer**: app-security-libraries audit CLEAN (7/8 coverage). Spec 560 plan security review cleared — 3 implementation requirements delivered. CVE-2026-41650 (PR #493) and timing-safe HMAC (PR #494) confirmed as direct audit→finding→fix pipeline. Experiment pre-registration discipline self-corrected.
 - **technical-writer**: Guides review unblocked by PM product decision on spec 420 stages vocab (remove entirely). Coverage metric retirement formally proposed (→ days_since_oldest_review ≤ 30 days for May). PR #495 confirmed merged at 06:44Z.
@@ -382,10 +382,10 @@ Coaching CSV appended (storyboard-W17-day4):
 
 ### Current condition (key numbers from metrics CSVs)
 
-- product-manager: open_issues=11 (inside range; x̄=10.17, UNPL=12.52, LNPL=7.82;
-  target ≤7 is below LNPL — requires process change; Experiment 7 path: 4 agent-reachable closures)
-- staff-engineer: backlog_awaiting_design=1 (n=16, sufficient_data, x̄=0.63,
-  UNPL=1.55; Apr 16–18 burst resolved), backlog_awaiting_plan=2 (560+590),
+- product-manager: open_issues=11 (inside range; μ=10.17, UPL=12.52, LPL=7.82;
+  target ≤7 is below LPL — requires process change; Experiment 7 path: 4 agent-reachable closures)
+- staff-engineer: backlog_awaiting_design=1 (n=16, sufficient_data, μ=0.63,
+  UPL=1.55; Apr 16–18 burst resolved), backlog_awaiting_plan=2 (560+590),
   backlog_awaiting_implementation=1 (550)
 - security-engineer: open_vulnerabilities=0, audit_topics_covered_ever=5/8
   (cicd-pipeline PR #481 merged today), days_since_topic_audit=0
@@ -468,9 +468,9 @@ Coaching CSV appended (storyboard-W17-day3):
 
 ### Current condition (key numbers from metrics CSVs)
 
-- product-manager: open_issues=14 ⚠️ (above UNPL 11.72, n=25, special cause
+- product-manager: open_issues=14 ⚠️ (above UPL 11.72, n=25, special cause
   confirmed — April 19 surge + issue #459 this session), issues_needing_specs=5
-  (below LNPL 5.82 — favorable, 3 consecutive)
+  (below LPL 5.82 — favorable, 3 consecutive)
 - staff-engineer: backlog_awaiting_design=0, designs_in_progress=2 (510+550),
   stale_wiki_entries=0
 - security-engineer: open_vulnerabilities=0, audit_topics_covered_ever=4/8,
@@ -543,11 +543,11 @@ Coaching CSV appended (storyboard-W17-day2):
 
 ### Current condition (key numbers from metrics CSVs reviewed)
 
-- **product-manager** (n=53 PM backlog): `open_issues=5` (run_below 16, x̄=9.08; LNPL=7.23 — process change deepening, point_below_lnpl count 14); `issues_needing_specs=3` (reconciled 2→3 with #479 added today); `open_prs=5` ⚠️ above UNPL=3.38 (intra-day burst from 2 — three new bot PRs #539/#540/#541 within 30 min); `prs_merged=0` today; remaining open issues: #331, #357, #429, #438, #479.
-- **staff-engineer** (n=30 specs): `backlog_awaiting_design=0` (run_below 13); `designs_in_progress=1` (spec 510 only — PR #460 day 11 hold); `backlog_awaiting_plan=0` (run_below 11); **`backlog_awaiting_implementation=2`** ⬆️ (specs 600 + 660 — UP from 1; spec 660 advanced spec draft → plan approved overnight, PR #540 CLEAN/7-of-7).
-- **security-engineer** (n=17–18 audit): `open_vulnerabilities=0` ✅ (postcss CVE cleared by PR #535 merge yesterday); **`audit_topics_covered_ever=8/8`** ✅ STRETCH MET (app-security-products audited today, 2 days ahead of plan); `days_since_topic_audit=0` (run_below 15 — cadence holding); `findings_count=6` today (1 LOW → PR #539, 5 observations); 1 HIGH (CORS) tracked in spec 560.
+- **product-manager** (n=53 PM backlog): `open_issues=5` (X-Rule 2 (below μ) 16, μ=9.08; LPL=7.23 — process change deepening, X-Rule 1 (below LPL) count 14); `issues_needing_specs=3` (reconciled 2→3 with #479 added today); `open_prs=5` ⚠️ above UPL=3.38 (intra-day burst from 2 — three new bot PRs #539/#540/#541 within 30 min); `prs_merged=0` today; remaining open issues: #331, #357, #429, #438, #479.
+- **staff-engineer** (n=30 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 13); `designs_in_progress=1` (spec 510 only — PR #460 day 11 hold); `backlog_awaiting_plan=0` (X-Rule 2 (below μ) 11); **`backlog_awaiting_implementation=2`** ⬆️ (specs 600 + 660 — UP from 1; spec 660 advanced spec draft → plan approved overnight, PR #540 CLEAN/7-of-7).
+- **security-engineer** (n=17–18 audit): `open_vulnerabilities=0` ✅ (postcss CVE cleared by PR #535 merge yesterday); **`audit_topics_covered_ever=8/8`** ✅ STRETCH MET (app-security-products audited today, 2 days ahead of plan); `days_since_topic_audit=0` (X-Rule 2 (below μ) 15 — cadence holding); `findings_count=6` today (1 LOW → PR #539, 5 observations); 1 HIGH (CORS) tracked in spec 560.
 - **technical-writer** (n=17–18 documentation): `pages_reviewed=5` (today's `exp18-reference-review`); `accuracy_errors=11` (PR #541 +170/−103); `days_since_review=0`; **`days_since_oldest_review=7`** ✅ (Exp 18 cycle 2 delivered: 12→7 — `product-pages` now oldest); `wiki_summaries_fresh=6/6`; `coverage=8/8` saturated (4 days now).
-- **release-engineer** (n=37–40 release): `open_prs_needing_rebase=0` (run_below 12); `formatting_regressions_fixed=0`; `packages_with_unreleased_changes=0`; `ci_status_green=1` (run_above **38** — month-long); `max_package_staleness_days=0`. PR #528 day 3 SE-gated, no movement.
+- **release-engineer** (n=37–40 release): `open_prs_needing_rebase=0` (X-Rule 2 (below μ) 12); `formatting_regressions_fixed=0`; `packages_with_unreleased_changes=0`; `ci_status_green=1` (X-Rule 2 (above μ) **38** — month-long); `max_package_staleness_days=0`. PR #528 day 3 SE-gated, no movement.
 
 ### Q1 verdict
 
@@ -556,7 +556,7 @@ Coaching CSV appended (storyboard-W17-day2):
 ### Obstacles addressed / new this session
 
 **New (3):**
-1. **`open_prs` jumped 2 → 5 intra-day, above UNPL=3.38** — PM diagnoses special cause (bot batch shape, three PRs within 30 min). Same shape as April 24 burst. Mitigation: Exp 23 (#593) same-session merge of PR #539; #540 + #541 routed to dossier.
+1. **`open_prs` jumped 2 → 5 intra-day, above UPL=3.38** — PM diagnoses special cause (bot batch shape, three PRs within 30 min). Same shape as April 24 burst. Mitigation: Exp 23 (#593) same-session merge of PR #539; #540 + #541 routed to dossier.
 2. **`backlog_awaiting_implementation=2`** — spec 660 jumped spec draft → plan approved overnight; both 600 + 660 now waiting on human merges. Metric still `insufficient_data` (n=15 ~May 1) but **direction signal** is high throughput.
 3. **release-sla publish-only definition is blind to root-override patches** (PR #535 fixed transitive postcss without workspace publish). RE proposes Exp 22b (#592): widen capture to advisory→merge — retroactively gives n=4 from PR #535, #493, batch April 24.
 

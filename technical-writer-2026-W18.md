@@ -156,7 +156,7 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 - ✅ Active / Concluded partition present in both Obstacles and Experiments.
 - ✅ Concluded entries are one-liners with status + date + verdict.
 - ✅ All Concluded items dated 2026-04-20 to 2026-04-26 (within the 7-day retention window).
-- ✅ Current Condition uses sparkline column + verbatim `bunx fit-xmr summarize` blocks.
+- ✅ Current Condition uses chart visual + verbatim `bunx fit-xmr summarize` blocks.
 - ✅ Per-agent April 30 deliverables and May target proposals retained — these are forward-looking, not retention-rule-bounded.
 - No template-conformance edits required to the storyboard itself.
 
@@ -510,11 +510,11 @@ Six commitments accepted to consolidated target:
 
 | metric | value | status (XmR) |
 | --- | --- | --- |
-| `coverage` | 8/8 (saturated 9d, run_above 21) | signals_present |
-| `days_since_oldest_review` | **10** (n=20, sufficient_data 3rd day; UNPL 11.35, LNPL 8.55) | signals_present |
-| `days_since_review` | 0 (mr_above_url 2026-05-01) | signals_present |
-| `accuracy_errors` | 0 storyboard / 1 review (PR #632) (run_below 11 from 2026-04-26) | signals_present |
-| `wiki_summaries_fresh` | 6/6 (run_above 19) | signals_present |
+| `coverage` | 8/8 (saturated 9d, X-Rule 2 (above μ) 21) | signals_present |
+| `days_since_oldest_review` | **10** (n=20, sufficient_data 3rd day; UPL 11.35, LPL 8.55) | signals_present |
+| `days_since_review` | 0 (mR-Rule 1 2026-05-01) | signals_present |
+| `accuracy_errors` | 0 storyboard / 1 review (PR #632) (X-Rule 2 (below μ) 11 from 2026-04-26) | signals_present |
+| `wiki_summaries_fresh` | 6/6 (X-Rule 2 (above μ) 19) | signals_present |
 
 ### Q3 — current obstacle + retirements
 

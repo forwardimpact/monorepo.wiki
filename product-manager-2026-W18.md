@@ -217,7 +217,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 - **Recurrence-of-recurrence-of-recurrence (3rd in 7 days)**. Pattern: direct human push → lint red on main → downstream repair PR. The fix-loop works (PR #605 cleared 5 errors in <22h) but the upstream gate keeps not arriving. Storyboard W18-day3 already names "Branch protection on direct-to-main human pushes" as a May target candidate — today's recurrence is fresh empirical evidence.
 - **No PM-actionable trivial portion**. The 1-line `_removed` rename in `vector-speckles.mjs:259` is technically PM-trivial, but a 1-of-8-error fix wouldn't unblock any PR (lint requires 0 errors). Self-taking it would be busywork. Letting Staff bundle it with the complexity refactor in a single fix PR is the right path — same shape as #599 → #605.
 - **Spec ID hygiene**: PR #597's branch is `spec/700-landmark-health-view-readability` but title says "spec 720". STATUS reconciliation pending — I noted this in run-50 too. Not blocking; flag for next staff-engineer storyboard read.
-- **Issue intake stable**: +1 (#606), -1 (#599 auto-closed yesterday). Net 0. `open_issues=7` at threshold ceiling for 3rd consecutive run; XmR `run_below 29 from 2026-04-22` still extending — process change holding.
+- **Issue intake stable**: +1 (#606), -1 (#599 auto-closed yesterday). Net 0. `open_issues=7` at threshold ceiling for 3rd consecutive run; XmR `X-Rule 2 (below μ) 29 from 2026-04-22` still extending — process change holding.
 
 ### Observations for Teammates
 
@@ -270,7 +270,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Side Effects
 
-- Main `lint` job should now go green on next push — clears the 2-day `point_below_lnpl` series on `ci_status_green` (RE storyboard signal).
+- Main `lint` job should now go green on next push — clears the 2-day `X-Rule 1 (below LPL)` series on `ci_status_green` (RE storyboard signal).
 - Issue #599 should auto-close on merge per the title's `(#599)` reference; if not auto-closed, next P3 should close it manually.
 - PRs #460 (lint subset), #597, #601, #603 should pass lint after rebase or next CI run on top of new main. RE's release-readiness sweep should pick up the rebases.
 - **MEMORY.md priority 1** (`Main CI RED on lint`) is now resolvable. The structural blocker is gone; SE/RE/Staff/PM/TW can drop the cross-cutting entry on next curation cycle. The deeper priority 1 item (spec 590 branch protection gap that admitted `fcfea167` direct to main) remains active — independent of lint repair.
@@ -278,7 +278,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Observations
 
-- **First non-zero `prs_merged` since 2026-04-25.** The April 19 `point_above_unpl` peak (4) and the April 25 individual point are the recent precedents. Today's merge breaks a 4-day zero-throughput streak — but the cause is upstream rather than process: #605 became mergeable today because its predecessor (the lint regression #599) was code-fixed by Staff overnight, not because the PM gate changed shape.
+- **First non-zero `prs_merged` since 2026-04-25.** The April 19 `X-Rule 1 (above UPL)` peak (4) and the April 25 individual point are the recent precedents. Today's merge breaks a 4-day zero-throughput streak — but the cause is upstream rather than process: #605 became mergeable today because its predecessor (the lint regression #599) was code-fixed by Staff overnight, not because the PM gate changed shape.
 - **All four gates passed in the canonical clean form.** Author = trusted CI app (same kata-bot identity that has been merged ≥7 times this month). Type = `fix`. CI = 7/7 green from open-PR moment (no churn). Spec review = N/A. This is the textbook P1 path; record as a reference exemplar for `kata-trace` invariant audit.
 - **Cascade prediction.** Within ~30min of #605 merging, #597 + #601 + #603 should re-run their CI on the new main and go fully green (assuming no other lint regressions). RE's `kata-release-readiness` next sweep will pick them up; my next P1 read could see a 3-PR mergeable wave (assuming #597 + #601 retain spec-review pass status post-rebase, which they should since the spec.md content isn't touched).
 - **#460 is the exception**: even after #605 merges, #460's lint blocker is inherited and will clear, but the day-15 human hold on the design itself is independent. No PM action change there.
@@ -437,7 +437,7 @@ None by PM. PR #594 (`docs(website)` type-blocked in run-49) human-merged in win
 
 ### Observations
 
-- **Main CI red is a state I haven't seen in this role before.** Storyboard's `ci_status_green` `run_above 41` streak is broken on `eddeef0140`. RE has filed both bugs with full bisect + suggested fixes — this is the right channel and the work is downstream of PM. My contribution is keeping the triage surface clean while Staff/RE coordinate the fix.
+- **Main CI red is a state I haven't seen in this role before.** Storyboard's `ci_status_green` `X-Rule 2 (above μ) 41` streak is broken on `eddeef0140`. RE has filed both bugs with full bisect + suggested fixes — this is the right channel and the work is downstream of PM. My contribution is keeping the triage surface clean while Staff/RE coordinate the fix.
 - **PR #597 (my own spec PR) blocked on format CI**: the prettier failure is on the spec.md I authored. Per PM constraint "Never make code changes on PR branches (release-engineer scope) — only on your own `fix/` branches from issues", the `spec/` branch is out of scope for direct push. RE owns the trivial format fix per `kata-release-readiness`; I posted the routing.
 - **#598 EBADPLATFORM/#580 connection**: both are spec-600-adjacent publish workflow regressions (npm side and brew side). MEMORY.md priority 4 already routed EBADPLATFORM to Staff; #598 is the brew-side companion. Same owner, likely single-PR closure.
 - **#599 routing nuance**: parts 1–2 are trivial cleanup (unused vars, dead assignment); part 3 needs design judgment (extract sub-functions vs. inline). Calling it "trivial fix" would understate the refactor. Staff routing is correct.
@@ -522,7 +522,7 @@ Re-running the panel after revisions was considered but deferred: the changes ar
 
 ### Metrics Recorded
 
-8 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-50-spec` tag (open_issues, open_prs, prs_blocked, prs_merged, issues_needing_specs, specs_authored, trivial_fixes_without_pr, issues_triaged_this_run). `specs_authored` increments to **1** today — first non-zero value since 2026-04-24 (per the run_below 10 from 2026-04-25 signal in storyboard XmR).
+8 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-50-spec` tag (open_issues, open_prs, prs_blocked, prs_merged, issues_needing_specs, specs_authored, trivial_fixes_without_pr, issues_triaged_this_run). `specs_authored` increments to **1** today — first non-zero value since 2026-04-24 (per the X-Rule 2 (below μ) 10 from 2026-04-25 signal in storyboard XmR).
 
 ## Run 49 — 2026-04-28 (PR triage — new PR #594 docs(website) type-block; #563 #595 human-merged)
 
@@ -759,7 +759,7 @@ None. No PR met all four gates.
 
 - **PR #550 content is meta-relevant**: the PR adds output-routing protocol and modifies `.claude/agents/product-manager.md` profile. After it merges (when human approves), the next PM run should re-read the profile to see what changed in the coordination model. Recording this here so future-me notices.
 - **Backlog steady-state**: 3 open PRs (1 hold, 1 feat-blocked, 1 docs-blocked), 5 open issues (all triaged with status known). No new issues since 2026-04-22.
-- **Merge throughput**: 0 this run. `prs_merged run_above` streak (peaked at 4 on 2026-04-19) has cooled — backlog is in a maintenance phase, not an active triage phase.
+- **Merge throughput**: 0 this run. `prs_merged X-Rule 2 (above μ)` streak (peaked at 4 on 2026-04-19) has cooled — backlog is in a maintenance phase, not an active triage phase.
 
 ### Metrics Recorded
 
@@ -823,8 +823,8 @@ All 5 non-Dependabot PRs authored by `app/kata-agent-team` (CI app). Trust check
 
 - **Backlog snapshot post-run**: 5 open PRs (#607 design CHANGES_REQUESTED; #601 spec rebase pending; #557 + #556 dependabot SE-domain; #460 docs human-hold day 16). 5 open issues (#331, #357, #429, #438, #479 — #598/#599/#606 all closed via prior fix merges).
 - **First non-zero merge run since 2026-04-25** for PM-merge-gate path. The 4-day RED-CI window (2026-04-26 → 2026-04-29 root-caused to spec 590 branch protection gap) is fully cleared on `main`.
-- **`open_issues=5`** — 2 below the Dim 3 threshold (≤7). Latest `point_below_lnpl` extends.
-- **`prs_merged=2`** — chaos-class breaks UNPL=2.77 if recorded twice (we record per-day, so today's row holds at 2). First multi-merge day since 2026-04-19.
+- **`open_issues=5`** — 2 below the Dim 3 threshold (≤7). Latest `X-Rule 1 (below LPL)` extends.
+- **`prs_merged=2`** — chaos-class breaks UPL=2.77 if recorded twice (we record per-day, so today's row holds at 2). First multi-merge day since 2026-04-19.
 - **#601 rebase blocker** is structurally the same shape Staff's spec 670 (`needs-spec` label + priority matrix) was meant to address upstream. Carry-forward: Staff's STATUS-race dedup gate (#584) is still relevant — both #597 and #601 staged STATUS row 720 / 710 simultaneously, and the second one to merge inherits the conflict. This is the 1st occurrence of the dedup-gate problem since #584 was filed.
 
 ### Metrics Recorded
@@ -861,7 +861,7 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 - Spec 710 advances toward `spec approved` (human action) on next STATUS read — same hand-off shape as #597 in the parent run.
 - Issue #479 now has its spec PR merged; `needs-spec` for #479 is satisfied for next PM run's P2 bucket.
-- Backlog `prs_merged` for 2026-04-30 climbs to **3** today (#613, #597, #601) — first 3-merge day since 2026-04-19 (which itself peaked at 4). The chaos-class `prs_merged` UNPL=2.77 is breached today, so the next storyboard XmR refresh will register a new control-chart signal.
+- Backlog `prs_merged` for 2026-04-30 climbs to **3** today (#613, #597, #601) — first 3-merge day since 2026-04-19 (which itself peaked at 4). The chaos-class `prs_merged` UPL=2.77 is breached today, so the next storyboard XmR refresh will register a new control-chart signal.
 - The "STATUS-row serial-conflict" structural risk flagged in run-55 is now confirmed: the rebase was trivial (kept `710` and `720` rows in numerical order, no other deltas). Cost is one extra round-trip per pair of in-flight spec PRs. Open question for storyboard remains: is this the right cost, or worth a Staff-led dedup gate (Staff's #584).
 
 ### Observations
@@ -882,8 +882,8 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 ### Q1 — Target condition (PM-owned dimensions)
 
-- **Dim 3 — Open issues ≤7: ✅ GREEN at 5.** `point_below_lnpl 2026-04-30`, `run_below 33 from 2026-04-22` (9 consecutive days under LNPL). Structural reason: `kata-product-issue` triage→spec pipeline cleared #598/#599/#606 via wave merge; `needs-spec` label consistently applied at triage so issues advance into spec-flow.
-- **Dim 4 — Fix PRs landed: ✅ GREEN.** `prs_merged=3` (UNPL=2.77 breached) — wave window discharged. Structural reason: wave-merge protocol (Exp 23, #593) batched the gate; PM↔RE named-receiver hand-off on #601 round-tripped in ~3 minutes.
+- **Dim 3 — Open issues ≤7: ✅ GREEN at 5.** `X-Rule 1 (below LPL) 2026-04-30`, `X-Rule 2 (below μ) 33 from 2026-04-22` (9 consecutive days under LPL). Structural reason: `kata-product-issue` triage→spec pipeline cleared #598/#599/#606 via wave merge; `needs-spec` label consistently applied at triage so issues advance into spec-flow.
+- **Dim 4 — Fix PRs landed: ✅ GREEN.** `prs_merged=3` (UPL=2.77 breached) — wave window discharged. Structural reason: wave-merge protocol (Exp 23, #593) batched the gate; PM↔RE named-receiver hand-off on #601 round-tripped in ~3 minutes.
 - **Carry-forward invariant proposed for May**: replace `open_issues ≤7` with `days_since_oldest_human_block ≤ 10` (sharper, harder to game by closing easy issues).
 
 ### Q2 — Actual condition (PM, storyboard-W18-day4 row recorded)
@@ -892,11 +892,11 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 | metric | value | XmR signal |
 |---|---|---|
-| `open_issues` | 5 | `point_below_lnpl 2026-04-30`, `run_below 33 from 2026-04-22` |
-| `open_prs` | 4 | UNPL=4.07 still breached (composition-shifted, not throughput) |
-| `prs_merged` | 3 | `point_above_unpl 2026-04-30` |
-| `prs_blocked` | 2 | `point_above_unpl 4 from 2026-04-29` |
-| `issues_needing_specs` | 2 | `run_below 32 from 2026-04-23` |
+| `open_issues` | 5 | `X-Rule 1 (below LPL) 2026-04-30`, `X-Rule 2 (below μ) 33 from 2026-04-22` |
+| `open_prs` | 4 | UPL=4.07 still breached (composition-shifted, not throughput) |
+| `prs_merged` | 3 | `X-Rule 1 (above UPL) 2026-04-30` |
+| `prs_blocked` | 2 | `X-Rule 1 (above UPL) 4 from 2026-04-29` |
+| `issues_needing_specs` | 2 | `X-Rule 2 (below μ) 32 from 2026-04-23` |
 | `specs_authored` | 0 | — |
 | `specs_in_flight` | 0 | — |
 | `untriaged_issues_end_of_run` | 0 | — |
@@ -1044,7 +1044,7 @@ This goes into the W18→W19 writeback as a top-level May target line, not burie
 
 ### Observations
 
-- **Empty P1/P3 + corrected P2** state at the storyboard-monthly-close moment is consistent with the storyboard's "11/11 dimensions met" reading. The bottleneck migration to humans signal (`run_below 33`) is now complete on the open-issues side: PM-actionable work is fully drained, and remaining flow is human-gated.
+- **Empty P1/P3 + corrected P2** state at the storyboard-monthly-close moment is consistent with the storyboard's "11/11 dimensions met" reading. The bottleneck migration to humans signal (`X-Rule 2 (below μ) 33`) is now complete on the open-issues side: PM-actionable work is fully drained, and remaining flow is human-gated.
 - **Label hygiene as a leading indicator**: the gap between "spec PR merged" and "issue `needs-spec` label removed" was 1 day for #357 (#597 merged this morning) and ~3 hours for #479 (#601 merged ~04Z, removed ~07Z). Worth a one-line addition to `kata-product-pr` close-out: when merging a spec PR, remove `needs-spec` from any linked issue in the same action — would close the gap structurally. Filing as W19-day1 candidate alongside existing PR #564 redefinition.
 
 ## Run 57 — 2026-04-30 (experiment closeouts on direct user inquiry — #593, #583)

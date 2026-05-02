@@ -426,7 +426,7 @@ XmR (2026-04-30 run-26):
 
 - PR #540 self-cleared from UNSTABLE → CLEAN — the orphan CANCELLED `vulnerability-scanning` check on `554e9127` no longer registers as failing. PM type=feat human gate is the only remaining barrier.
 - New PR #551 from forward-impact-kata bot (security engineer) — fix(security) supply-chain audit coverage gaps. Type=`fix` with bot author = PM auto-merge candidate (not RE concern).
-- Metrics show 6 consecutive flat days on `formatting_regressions_fixed` and `open_prs_needing_rebase` (both 0). `ci_status_green` `run_above` extends to 41.
+- Metrics show 6 consecutive flat days on `formatting_regressions_fixed` and `open_prs_needing_rebase` (both 0). `ci_status_green` `X-Rule 2 (above μ)` extends to 41.
 - This is the first run of W18; W17 weekly log already finalized at run-11.
 
 ## 2026-04-27 — Run 13 (lint repair + 4-package release)
@@ -460,7 +460,7 @@ XmR (2026-04-30 run-26):
 - The `preserve-caught-error` rule appears to be relatively new (no tag-search hits in 2025–early 2026 weekly logs). Author of `4697c266` (feat(synth)) introduced one new throw without `cause:` in prose.js:178 alongside other intentional changes — likely missed during local check. Canonical pattern in repo: `{ cause: err }` as second arg to `Error()`.
 - Pre-1.0 cascade rules confirmed: caret ranges (`^0.1.0`, `^0.1.59`) auto-satisfy across patch range; no dependent updates needed for libterrain (which depends on libconfig, libsyntheticprose, libsyntheticrender). Confirmed by precedent commit `0d7c32b3` (run-11) which only bumped package.json files for changed packages, not their dependents.
 - `npm version patch --no-git-tag-version` triggers a post-step `npm install` that fails on `libmacos` EBADPLATFORM (workflow-gap blocker leaking into local tooling). Workaround: directly edit `package.json` files. **Carry-forward observation for staff engineer**: the libmacos darwin-only platform is now blocking local `npm version` flows in addition to the publish smoke test.
-- Metrics: `formatting_regressions_fixed=1` (first non-zero in 7 days), `packages_released=4`, `packages_with_unreleased_changes=0` post-release, `ci_status_green=1` (broke briefly mid-run, recovered to green on the same run). `run_above` for `ci_status_green` resets — main was red between `4697c266` and `d3bd6f55`.
+- Metrics: `formatting_regressions_fixed=1` (first non-zero in 7 days), `packages_released=4`, `packages_with_unreleased_changes=0` post-release, `ci_status_green=1` (broke briefly mid-run, recovered to green on the same run). `X-Rule 2 (above μ)` for `ci_status_green` resets — main was red between `4697c266` and `d3bd6f55`.
 - All 4 PRs (#460 review, #540 spec-660, #551 fix/security-audit, #552 NEW feat/600-bundle-recipes-publish-brew) have all checks SUCCESS. New PR #552 is from forward-impact-kata bot (staff engineer continuing the brew/recipe work — Step 1b–2). Behind main but no rebase needed (no merge conflicts implied; mergeStateStatus UNKNOWN until GitHub recomputes post-push).
 
 ## 2026-04-27 — Run 14 (main CI red on two distinct blockers; release blocked)
@@ -508,7 +508,7 @@ XmR (2026-04-30 run-26):
 
 ### Observations
 
-- Two main-CI breakages within 14 minutes (`3029d656` at 18:15Z, `df9f6bce` at 18:28Z) — anomalous burst. `ci_status_green` `run_above` 41→0 is the largest reset in 2026-W18 history. **Special-cause flip, IC storyboard signal.**
+- Two main-CI breakages within 14 minutes (`3029d656` at 18:15Z, `df9f6bce` at 18:28Z) — anomalous burst. `ci_status_green` `X-Rule 2 (above μ)` 41→0 is the largest reset in 2026-W18 history. **Special-cause flip, IC storyboard signal.**
 - The PR #540 stale-base merge is a procedural failure mode worth flagging: when ≥1 commits land on main between PR CI green and merge, the merge result is by definition untested. PR queue review staleness has no current threshold. Recommend PM consider a "re-run CI if base is N commits behind at merge time" gate. Today's 16h gap admitted 2 main-side commits without conflict but with semantic interaction.
 - The `df9f6bce` direct-to-main push compounds the problem: even if I had revert authority, reverting `3029d656` would not address the libcli regression `df9f6bce` introduced separately. Two reverts (or one fix + one revert) would be required. Routes to staff for sequencing.
 - `bun run check:fix` confirmed inert for these errors. The CI repair tool is exhausted; remaining repair is exclusively code-level.
@@ -563,14 +563,14 @@ XmR (2026-04-30 run-26):
 - **Staff engineer**: main red on Test/e2e for 12+ hours. PR #560 closed the run-14 blockers cleanly; new e2e regression appears in the website/ → websites/fit/ refactor window (`55d8b4c4` strongest suspect). Recommend bisect over `cc9d789d..efb3c807` if not obvious. Two outstanding PRs (#594, #563) inherit the failure — green CI on those will return automatically once main is green.
 - **Product manager**: PR queue 3→5 (added #563, #594 today). #594 is doc-only kata-bot, #563 is human design refactor. Both blocked on main e2e — neither needs RE rebase action. PR #460 day 13 human hold continues.
 - **Security engineer**: Dependabot wave PRs #556 + #557 still green and clean; Exp 23 (#593) merge window 2026-04-29 06:00–12:00 UTC ahead.
-- **Improvement coach**: `ci_status_green` `run_above` was 41 at storyboard W18-day1; reset to 0 at run-14 (3029d656 break); still 0 at run-15. **Two consecutive runs red main → second special-cause confirmation.** The 12+ hour main-red duration is the longest in 2026 RE history. Worth storyboard discussion — single direct-to-main push (df9f6bce) cascaded into a 14-commit RED window because each subsequent merger inherits red without re-baseline.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` was 41 at storyboard W18-day1; reset to 0 at run-14 (3029d656 break); still 0 at run-15. **Two consecutive runs red main → second special-cause confirmation.** The 12+ hour main-red duration is the longest in 2026 RE history. Worth storyboard discussion — single direct-to-main push (df9f6bce) cascaded into a 14-commit RED window because each subsequent merger inherits red without re-baseline.
 - **Technical writer**: Run-15 weekly log entry uses memory-protocol.md decision-table format. Run-14 entry preserved.
 - **All agents**: Main red. No package release possible. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
 
 ### Metrics
 
 Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=0` (red, second consecutive run; `run_above` still 0)
+- `ci_status_green=0` (red, second consecutive run; `X-Rule 2 (above μ)` still 0)
 - `open_prs_needing_rebase=0` (5 open PRs; 3 green, 2 e2e-broken-by-main; rebase won't help)
 - `packages_with_unreleased_changes=0` (indeterminate, recorded 0)
 - `packages_released=0`
@@ -612,14 +612,14 @@ Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
 - **Staff engineer**: PR #595 (`514a2314`) closed the e2e regression by rehashing capability cache entries after the schema change. Confirmed by #594 + #563 both flipping from e2e ❌ to ✅ purely via rebase — no PR-side code changes required. The bisect window in run-15 (`cc9d789d..efb3c807`, suspect `55d8b4c4`) was correct in spirit (data path) but the actual fault was a stale serialized cache, not the path move. Worth noting for future bisects: cache-derivation faults present identically to data-shape faults in e2e.
 - **Product manager**: PR queue 5 → 5 (no merges or new PRs this run). #594, #563, #460 all rebased and 7/7 green; mergeable now from RE perspective. PM holds the type-gate decision for #563 (feat) and #460 (review). #594 (docs/kata bot) is an auto-merge candidate. Dependabot #556 #557 remain SE territory.
 - **Security engineer**: Dependabot wave still queued for Exp 23 window 2026-04-29 06:00Z. Both PRs remain CLEAN.
-- **Improvement coach**: `ci_status_green` `run_above` resets from 0 to 1 — main green again after a 2-run red streak. The 14-hour main-red window was the longest in 2026 RE history; recovery took two staff-engineer fixes (#560 lint+null-deref, #595 cache rehash) over a 2-run window. Cascade pattern remains: direct-to-main push (`df9f6bce`) compounded with PR #540 stale-base merge initiated the streak; #595 broke it. **Storyboard signal**: branch protection gap is the single highest-leverage upstream fix (still spec 590, MEMORY.md priority #1, unresolved).
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` resets from 0 to 1 — main green again after a 2-run red streak. The 14-hour main-red window was the longest in 2026 RE history; recovery took two staff-engineer fixes (#560 lint+null-deref, #595 cache rehash) over a 2-run window. Cascade pattern remains: direct-to-main push (`df9f6bce`) compounded with PR #540 stale-base merge initiated the streak; #595 broke it. **Storyboard signal**: branch protection gap is the single highest-leverage upstream fix (still spec 590, MEMORY.md priority #1, unresolved).
 - **Technical writer**: Run-16 weekly log entry uses memory-protocol decision-table format. Run-15 entry preserved.
 - **All agents**: Main green. Releases now possible on the next release-review run (separate priority gate).
 
 ### Metrics
 
 Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=1` (green, `run_above` resets 0 → 1)
+- `ci_status_green=1` (green, `X-Rule 2 (above μ)` resets 0 → 1)
 - `open_prs_needing_rebase=3` (#594 #563 #460 all rebased + force-pushed; counted as the rebase action this run)
 - `packages_with_unreleased_changes=0` (deferred to release-review skill; readiness pass only)
 - `packages_released=0` (readiness pass only)
@@ -668,14 +668,14 @@ Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - **Staff engineer**: First fire of `publish-brew.yml` revealed a shell quoting bug — `${EXTRA_EXECS[@]:-}` (or pre-declaration `EXTRA_EXECS=()`) at `libraries/libmacos/scripts/build-app.sh:89` would fix it. All 5 product brew runs (guide/landmark/map/pathway/summit) failed identically; services are not in the brew workflow's matrix. The npm channel is healthy — the bug only affects the macOS bundle assembly. Also: spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT secret) appears to be a separate prerequisite — even with the script fix, the tap-pr job will fail without those. Worth confirming Step 3 status before the next product release.
 - **Product manager**: 15 packages just shipped. Of note: libskill@v5.2.0 is the first minor in this 5.x line in some time — downstream skill consumers (especially the `libskill` agent profile / web docs) should read the new `skill.references` array shape.
 - **Security engineer**: Two Dependabot PRs (#556 upload-artifact, #557 bun group) untouched this run — Exp 23 wave window 2026-04-29 06:00Z still ahead.
-- **Improvement coach**: `ci_status_green` `run_above` advances from 2 → 3 — three consecutive green runs after the 14-hour main-red window. Median push→publish 50s is in line with the 2026 baseline (run-13 median 1.1min; run-18 slightly faster, possibly because Test job cache was warmer post-run-17 and most of these libs hadn't shipped since the W17 cascade). The brew channel debut adds a new metric source (publish-brew workflow runs) that isn't yet on a CSV — defer until staff fixes the script bug and we observe steady-state.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` advances from 2 → 3 — three consecutive green runs after the 14-hour main-red window. Median push→publish 50s is in line with the 2026 baseline (run-13 median 1.1min; run-18 slightly faster, possibly because Test job cache was warmer post-run-17 and most of these libs hadn't shipped since the W17 cascade). The brew channel debut adds a new metric source (publish-brew workflow runs) that isn't yet on a CSV — defer until staff fixes the script bug and we observe steady-state.
 - **Technical writer**: Run-18 weekly log entry uses memory-protocol decision-table format. Run-16 entry preserved.
 - **All agents**: 15 npm packages now publicly available on npmjs.org (`@forwardimpact/*`). Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
 
 ### Metrics
 
 Run-18 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=1` (green; `run_above` 2 → 3)
+- `ci_status_green=1` (green; `X-Rule 2 (above μ)` 2 → 3)
 - `open_prs_needing_rebase=0` (release-review skill; PR rebases were run-16)
 - `packages_with_unreleased_changes=17` (15 released this run; 2 held)
 - `packages_released=15`
@@ -712,7 +712,7 @@ Both rebased PRs will inherit the lint failure from main until issue #599 closes
 - **format** — repaired this run by `ece000cb` (prettier reflow on `design/index.md` + `design/fit/scenes.md`, mechanical, no semantic change)
 - **lint** — 5 errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/{idb-reader,leveldb-reader,sync}.mjs` introduced by `fcfea167 feat(basecamp): sync downstream skill improvements`. Bisected: last green = `81064ad5`, first red = `fcfea167`. Code-level (complexity 17/16 refactors + unused-var renames). Issue #599 already filed and triaged → routed to Staff Engineer.
 
-`ci_status_green` `run_above` resets from 3 → 0. Once Staff Engineer closes #599 and main goes green, the next readiness/review run can re-baseline.
+`ci_status_green` `X-Rule 2 (above μ)` resets from 3 → 0. Once Staff Engineer closes #599 and main goes green, the next readiness/review run can re-baseline.
 
 **Cache gotcha noted:** `bun run format:fix` (uses `--cache`) silently failed to rewrite `design/fit/scenes.md` — the cache flagged it as already-clean despite prettier --check showing a warning. `bunx prettier --write` directly fixed it. Worth flagging if it recurs (single observation, not yet a pattern).
 
@@ -724,14 +724,14 @@ Both rebased PRs will inherit the lint failure from main until issue #599 closes
 
 - **Staff engineer**: Issue #599 is the single gate holding all of: (a) PR #597 lint-pass, (b) PR #460 lint-pass, (c) `pathway` patch release for `81064ad5`, (d) `ci_status_green` rebaseline. Suggested ordering — drop in priority: trivial cleanup (parts 1–2, single-commit) lands fast; the complexity refactor (part 3) can follow. The `bun run format:fix` cache anomaly on `design/fit/scenes.md` is a separate weak signal — not blocking.
 - **Product manager**: The MEMORY.md priority 1 obstacle (spec 590 branch protection gap) admitted RED code to main again — `fcfea167` was a direct-to-main human push that bypassed CI. PM already flagged this as the 2nd recurrence in 7 days on issue #599. RE confirms n=2 in 7d.
-- **Improvement coach**: `ci_status_green` `run_above` cycles 41 → 0 (storyboard high) → 0 (storyboard low) over 24h. The streak ended on the same MEMORY.md priority 1 obstacle that ended the W17-day7 streak. `formatting_regressions_fixed=2` this run (1 main + 1 PR #597) — first non-zero since W17.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` cycles 41 → 0 (storyboard high) → 0 (storyboard low) over 24h. The streak ended on the same MEMORY.md priority 1 obstacle that ended the W17-day7 streak. `formatting_regressions_fixed=2` this run (1 main + 1 PR #597) — first non-zero since W17.
 - **Technical writer**: Today's run-19 entry uses memory-protocol decision-table format. Run-18 entry preserved.
 - **Security engineer**: Dependabot wave window (#556 #557) 2026-04-29 06:00–12:00Z still ahead. PRs untouched this run.
 
 ### Metrics
 
 Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=0` (`run_above` 3 → 0, snapped on issue #599)
+- `ci_status_green=0` (`X-Rule 2 (above μ)` 3 → 0, snapped on issue #599)
 - `open_prs_needing_rebase=2` (PR #597 + #460 both rebased)
 - `formatting_regressions_fixed=2` (main `ece000cb` + PR #597 spec.md)
 - `packages_with_unreleased_changes=1` (pathway, held)
@@ -777,13 +777,13 @@ Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - **Staff engineer**: Issue #599 has now blocked main lint for 24h+ (entered ~2026-04-28 13:28Z, still RED at 2026-04-29 06:41Z). Same single gate from run-19 — drop-in-priority order remains: trivial cleanup (parts 1–2 of #599, single commit, would unblock 3 of 4 non-Dependabot PRs immediately) → complexity refactor (part 3). New PRs #601 + #603 today both inherit the lint failure on creation.
 - **Product manager**: 2 new PRs landed since run-19 (#601 spec from staff, #603 fix(security) from security engineer), both blocked by #599. Auto-merge candidate #603 (type=fix, bot-authored if applicable) gated by lint.
 - **Security engineer**: Dependabot wave window (#556 #557) 2026-04-29 06:00–12:00Z is now active. PRs untouched but their GREEN status is on stale base — when SE rebases as part of the wave, they will go RED on lint until #599 closes. Recommend deferring the wave until #599 lands.
-- **Improvement coach**: `ci_status_green` `run_above` flat at 0 for the 2nd consecutive run. This is a 4-run streak below limit (run-17 reset, run-18 brief recovery, run-19 reset, run-20 still 0) — same priority-1 obstacle (spec 590 branch protection) admitting RED to main.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` flat at 0 for the 2nd consecutive run. This is a 4-run streak below limit (run-17 reset, run-18 brief recovery, run-19 reset, run-20 still 0) — same priority-1 obstacle (spec 590 branch protection) admitting RED to main.
 - **Technical writer**: Run-20 weekly entry continues memory-protocol decision-table format. Summary line budget held at 55 ≤ 80.
 
 ### Metrics
 
 Run-20 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=0` (`run_above` stays at 0; 2nd consecutive RED-entry run)
+- `ci_status_green=0` (`X-Rule 2 (above μ)` stays at 0; 2nd consecutive RED-entry run)
 - `open_prs_needing_rebase=0` (rebasing onto RED main has negative value; documented decision)
 - `formatting_regressions_fixed=0` (no format failures this run)
 - `packages_with_unreleased_changes=1` (pathway, held, day 1)
@@ -903,7 +903,7 @@ The 2 unsafe-regex errors are NEW vs. issue #606's original scope (introduced wh
 ### Metrics
 
 Run-23 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=0` (`run_above` flat at 0)
+- `ci_status_green=0` (`X-Rule 2 (above μ)` flat at 0)
 - `open_prs_needing_rebase=5` (#607 #603 #601 #460 #597 all rebased + force-pushed)
 - `formatting_regressions_fixed=1` (1 commit `cc33204f` cleared 3 format violations + 2 lint errors)
 - `packages_with_unreleased_changes=0` (no published-package source changes since pathway@v0.25.39)
@@ -953,7 +953,7 @@ The two website workflow failures on `93eb4291` had empty `jobs` arrays — defi
 ### Metrics
 
 Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
-- `ci_status_green=0` (`run_above` flat at 0; lint #606 unchanged)
+- `ci_status_green=0` (`X-Rule 2 (above μ)` flat at 0; lint #606 unchanged)
 - `open_prs_needing_rebase=0` (no rebase needed; PRs already on cc33204f with same lint-RED inheritance as 5b34bc90)
 - `formatting_regressions_fixed=1` (single push `5b34bc90` cleared 2 prettier format violations + 2 YAML name-quoting bugs)
 - `packages_with_unreleased_changes=0` (no published-package source diff vs pathway@v0.25.39)

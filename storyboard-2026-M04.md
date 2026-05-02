@@ -58,7 +58,7 @@ _Status changes since 2026-04-27._
 - All 11 canonical metrics now recording. Legacy state/age metrics removed; throughput-only protocol in force.
 - Strongest series: TW `errors_found` (n=28, μ=2.5, signals_present). XmR-actionable today.
 - Most stable: RE `prs_merged` (n=19, μ=10.8, predictable) — release-merge process running in control with high cadence.
-- Most variable: RE `releases_cut` (μ=3.2, UPL=12.3) — bursty by nature, multi-package wave days drive `point_above_unpl`.
+- Most variable: RE `releases_cut` (μ=3.2, UPL=12.3) — bursty by nature, multi-package wave days drive `X-Rule 1 (above UPL)`.
 - Lowest cadence: PM `issues_triaged` (μ=1.0) and SE `prs_actioned` (μ=0.8) — natural for triage processes that respond to inflows.
 - Spec 480, 550, 660 all `plan implemented` on main; spec 600 mid-flight with steps 1b–4 carried to May.
 - 0 open vulnerabilities; PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) closed within 1 business day.

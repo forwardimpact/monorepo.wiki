@@ -477,7 +477,7 @@ Full Q1–Q5 cycle. Key RE contributions:
 - **Q1**: Confirmed 10/11 green (dims 6 and 11 both flipped green — PRs #483 and #453 merged before storyboard). Dim 3 (open issues) remains red at 11.
 - **Q2**: Live measurement — 1 open PR (#460), 0 unreleased changes, CI green, 0 staleness. Surfaced `open_prs_needing_rebase=5` signal and `formatting_regressions_fixed=7` signal for diagnosis.
 - **Q3**: Diagnosed both signals. `open_prs=5` was a timing artifact (post-release burst, cleared same day). `formatting=7` was a real special cause (direct-to-main commit, spec 580 plan files). System responded with PR #471 (push+PR universal exit gate). Core obstacle identified: multi-row-per-day CSV protocol creates false XmR signals.
-- **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UNPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol.md` documenting state vs. flow metric dedup.
+- **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol.md` documenting state vs. flow metric dedup.
 - **Q5**: Pre-registered April 23 baseline limits. Confirmed dedup-filtered analysis will show `predictable` for `open_prs_needing_rebase` and `formatting_regressions_fixed`, `signals_present` for `packages_with_unreleased_changes` (Apr 17=14, real) and `max_package_staleness_days` (Apr 17=7, real).
 
 ### PR Activity
@@ -499,7 +499,7 @@ Full Q1–Q5 cycle. Key RE contributions:
 ### XmR Analysis Findings
 
 - **`open_prs_needing_rebase` signal (value=5)**: Timing artifact from post-release burst. Under last-row dedup, Apr 22 = 0. No signal.
-- **`formatting_regressions_fixed` signal (value=7)**: Real special cause — direct-to-main commit. Under daily-sum dedup, Apr 21 total = 9, UNPL = 9.98 — just within limits. Signal disappears under correct dedup.
+- **`formatting_regressions_fixed` signal (value=7)**: Real special cause — direct-to-main commit. Under daily-sum dedup, Apr 21 total = 9, UPL = 9.98 — just within limits. Signal disappears under correct dedup.
 - **Root issue**: Multi-row-per-day recording creates false MR signals and can erase real signals. Documented in `wiki/metrics/xmr-analysis-protocol.md`.
 
 ### Metrics CSV Appended
@@ -799,7 +799,7 @@ fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` 
 
 ### Q3 Findings (Storyboard W17-day4)
 
-**Q3.1 — April 22 `formatting_regressions_fixed` = 13 (confirmed special cause, UNPL=6.79)**
+**Q3.1 — April 22 `formatting_regressions_fixed` = 13 (confirmed special cause, UPL=6.79)**
 
 Root cause: 4 direct-to-main pushes by dickolsson without running `bun run check:fix`:
 
@@ -1081,11 +1081,11 @@ Appended 5 rows to `wiki/metrics/release-engineer/release/2026.csv` (storyboard 
 
 | Metric | Value | XmR |
 | --- | --- | --- |
-| open_prs_needing_rebase | 0 | signals_present (run_below) |
+| open_prs_needing_rebase | 0 | signals_present (X-Rule 2 (below μ)) |
 | formatting_regressions_fixed | 0 | signals_present |
 | packages_with_unreleased_changes | 0 | signals_present (dedup: MR=38 batch artifact resolves to 0) |
-| ci_status_green | 1 | run_above 28+ consecutive |
-| max_package_staleness_days | 0 | signals_present (run_below) |
+| ci_status_green | 1 | X-Rule 2 (above μ) 28+ consecutive |
+| max_package_staleness_days | 0 | signals_present (X-Rule 2 (below μ)) |
 
 ### PR #528 Root Cause — RESOLVED
 
@@ -1485,7 +1485,7 @@ CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timesta
 
 ### Pre-Flight
 
-- **Main CI**: Green on `556e624a` (HEAD: PR #528 merge). 4/4 workflows success (Quality, Test, Security, Publish the Website). `run_above` length 39.
+- **Main CI**: Green on `556e624a` (HEAD: PR #528 merge). 4/4 workflows success (Quality, Test, Security, Publish the Website). `X-Rule 2 (above μ)` length 39.
 - **Lockfile**: clean before bump; `bun install` after bump produced no changes (1 package installed line is the workspace itself).
 - **`bun run check`**: passed (exit=0) on bumped tree.
 

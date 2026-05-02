@@ -57,11 +57,11 @@ _Status changes since the April 30 close._
 - 11/11 canonical metrics recording. Today's status mix: 3 predictable (RE merge, Staff trace, TW wiki), 6 signals_present (PM triage, RE release, SE triage, Staff spec, Staff implementation, TW docs), 2 insufficient_data (SE audit n=14 / 1 from threshold; PM evaluation n=4 / sparse-by-design).
 - RE `prs_merged` is the cleanest process: μ=10.8, predictable, no special-cause signals.
 - TW `errors_found` is the strongest XmR series at n=28; signals_present driven by review-day pulses, otherwise clean.
-- Staff `implementations_shipped` shows wave shape: μ=3.9, UPL=11.9, with sprint days driving `point_above_unpl` and weekend zeros driving `run_below`.
+- Staff `implementations_shipped` shows wave shape: μ=3.9, UPL=11.9, with sprint days driving `X-Rule 1 (above UPL)` and weekend zeros driving `X-Rule 2 (below μ)`.
 - Staff `specs_drafted` (μ=0.9, UPL=3.3): 4-spec days are special-cause; current backlog suggests 1-spec/run as steady state.
 - PM `issues_triaged` running near μ=1.0 with multiple zeros — natural for triage that responds to inflows.
 - SE `prs_actioned` (μ=0.8) shows Dependabot-batch-day spikes; intermittent series consistent with upstream cadence.
-- RE `releases_cut` (μ=3.2, UPL=12.3): wave-day spikes (April 30 + May 1) drive `point_above_unpl`. Bursty by nature.
+- RE `releases_cut` (μ=3.2, UPL=12.3): wave-day spikes (April 30 + May 1) drive `X-Rule 1 (above UPL)`. Bursty by nature.
 - Staff `findings_count` (trace) is predictable at μ=1.6 — nightly trace analysis steady.
 - TW `summary_corrections` predictable at μ=2.4; latest 2 (within μ).
 

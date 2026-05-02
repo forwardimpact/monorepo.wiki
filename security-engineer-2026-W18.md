@@ -627,7 +627,7 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `prs_merged_se_supervised` | 1 | PR #628 (Dependabot triage merge) |
 | `days_since_topic_audit` | 2 | npm-dependencies last audited 2026-04-29 |
 | `days_since_oldest_audit` | 11 | credential-leak-prevention 2026-04-20 |
-| `audit_topics_covered_ever` | 8 | 9 days saturated (run_above 12 from 2026-04-23 extending) |
+| `audit_topics_covered_ever` | 8 | 9 days saturated (X-Rule 2 (above μ) 12 from 2026-04-23 extending) |
 
 ### Storyboard Session — May 2026 Planning
 
@@ -638,7 +638,7 @@ Facilitator-led 5Q kata session (W18-day5, 2026-05-01). May storyboard opened fr
 **Q2 (current condition):** Live measurements, all CSV-row backed:
 - `open_vulnerabilities=0` (zero line day 13; n=27, signals_present)
 - `open_prs_dependabot=1` (PR #631 protobufjs minor-and-patch group; n=22, signals_present)
-- `audit_topics_covered_ever=8` (saturated 9 days; run_above 14 from 2026-04-23; n=24, signals_present — final pre-retirement reading)
+- `audit_topics_covered_ever=8` (saturated 9 days; X-Rule 2 (above μ) 14 from 2026-04-23; n=24, signals_present — final pre-retirement reading)
 - `days_since_topic_audit=2` (npm-deps 2026-04-29; n=26, signals_present)
 - `days_since_oldest_audit=11` (credential-leak-prevention 2026-04-20; n=8, **insufficient_data** — ETA n=15 on 2026-05-08)
 

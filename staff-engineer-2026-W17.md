@@ -278,7 +278,7 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 
 Metrics appended (run=storyboard-W17-day3): backlog_awaiting_design=1, designs_in_progress=1, backlog_awaiting_plan=2, backlog_awaiting_implementation=1, stale_wiki_entries=0.
 
-`backlog_awaiting_design` crossed sufficient_data at n=16. XmR: x̄=0.63, UNPL=1.51, status=signals_present. Signal: Apr 16–17 (value=2, above UNPL) — real burst (specs 260+480 simultaneously queued at W16 start). With last-row dedup applied, Apr 18 ends at 1 (design-260 completed that session) → signal is 2-day, not 3-day as reported in raw analysis. Underlying cause and resolution unchanged.
+`backlog_awaiting_design` crossed sufficient_data at n=16. XmR: μ=0.63, UPL=1.51, status=signals_present. Signal: Apr 16–17 (value=2, above UPL) — real burst (specs 260+480 simultaneously queued at W16 start). With last-row dedup applied, Apr 18 ends at 1 (design-260 completed that session) → signal is 2-day, not 3-day as reported in raw analysis. Underlying cause and resolution unchanged.
 
 **Q3 — Obstacles named:**
 1. PR #460 (spec 510 design approval): human-gate only. No agent lever. No dependency on spec 550.

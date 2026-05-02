@@ -63,9 +63,9 @@ Evaluated against do-confirm checklist:
 
 ### XmR Signals Observed
 
-- `open_issues` at 14: point above UNPL (11.21) — special cause. Root cause: April 19 evaluation surge (+9 issues from 6 evaluation sessions). External cause, not systemic instability.
-- `issues_needing_specs` at 6: below LNPL (6.07) — favorable signal. Root cause: spec 550 closing issue #354.
-- `prs_merged` spike of 4 on April 19: above UNPL (2.70) — favorable burst (4 PRs merged in run-19-triage-spec).
+- `open_issues` at 14: point above UPL (11.21) — special cause. Root cause: April 19 evaluation surge (+9 issues from 6 evaluation sessions). External cause, not systemic instability.
+- `issues_needing_specs` at 6: below LPL (6.07) — favorable signal. Root cause: spec 550 closing issue #354.
+- `prs_merged` spike of 4 on April 19: above UPL (2.70) — favorable burst (4 PRs merged in run-19-triage-spec).
 - `prs_blocked` irregular mR: attributable entirely to PR #414 (6 consecutive feat-type blocks). One-time event.
 
 ### Experiment 4 Verdict
@@ -241,7 +241,7 @@ All 13 open issues already triaged from previous runs. No new issues.
 
 ### Dim 3 Update (open_issues ≤ 7)
 
-At 13 — still above UNPL (11.21). Down 1 from day1 (14→13). The April 19 evaluation surge (+9 issues) is the known cause. No new issues since April 19. Closing #408 (spec 570 covers 7/10 gaps) would bring count to 12 — still above target.
+At 13 — still above UPL (11.21). Down 1 from day1 (14→13). The April 19 evaluation surge (+9 issues) is the known cause. No new issues since April 19. Closing #408 (spec 570 covers 7/10 gaps) would bring count to 12 — still above target.
 
 ### Metrics Recorded
 
@@ -681,7 +681,7 @@ Live counts measured (2026-04-22, storyboard-W17-day3):
 
 Metrics rows appended to CSV (tag: storyboard-W17-day3-Q2).
 
-**XmR context**: `open_issues` x̄=10.17, UNPL=12.52, LNPL=7.82. Currently at 11 — inside natural range, trending down from Apr 19 peak of 15. Target ≤7 is below LNPL: requires deliberate action, not drift.
+**XmR context**: `open_issues` μ=10.17, UPL=12.52, LPL=7.82. Currently at 11 — inside natural range, trending down from Apr 19 peak of 15. Target ≤7 is below LPL: requires deliberate action, not drift.
 
 **Experiment 6 status**: SKILL.md change landed (PR #473). Step 2 "Check SPEC_DUE Obligation" is structural in `kata-product-pr/SKILL.md`. Not yet tested in a live non-storyboard run. SPEC_DUE marker is currently absent.
 
@@ -704,7 +704,7 @@ Metrics rows appended to CSV (tag: storyboard-W17-day3-Q2).
 - #429 (Supabase CLI v2.92.1 regression — no repro env)
 - 5 spec-path issues (#331 #332 #335 #357 #432 — require full spec cycles)
 
-**Structural obstacle (LNPL signal)**: The spec-path equilibrium creates a stable floor of ~5 issues. At current velocity (1–2 specs/week, implement cycles taking 2–3 weeks), ≤7 is achievable as a transient but not sustainable without faster implement cycles or a cap on spec-path intake. Evaluation workflows are manual (workflow_dispatch only) — not a scheduled source of new issues, which is better than expected.
+**Structural obstacle (LPL signal)**: The spec-path equilibrium creates a stable floor of ~5 issues. At current velocity (1–2 specs/week, implement cycles taking 2–3 weeks), ≤7 is achievable as a transient but not sustainable without faster implement cycles or a cap on spec-path intake. Evaluation workflows are manual (workflow_dispatch only) — not a scheduled source of new issues, which is better than expected.
 
 **Experiment 6 interaction**: SPEC_DUE not set → gate won't slow fix PR flow this run. Low risk.
 
@@ -1064,7 +1064,7 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 
 1. **PR #510 merged** (spec 630 — summit validate composition warnings for #332)
 2. **Issue #332 closed** — `spec draft` status on main
-3. **Open issues**: 7 → 6 (below LNPL 7.71 — extends favorable signal)
+3. **Open issues**: 7 → 6 (below LPL 7.71 — extends favorable signal)
 4. **Open PRs**: 2 → 1 (#460 remains under human hold)
 
 ### Experiment 8 Observation
@@ -1110,7 +1110,7 @@ SPEC_DUE marker absent — consumed by previous run. Spec 630 authored (PR #510,
 
 - **Specs pipeline**: 510 design draft (hold), 560 plan draft (SE-cleared, awaiting human), 600 plan approved (awaiting impl), 620 plan implemented (PR #521 merged), 630 spec draft
 - **Issues needing specs**: 3 (#331, #357, #432)
-- **open_issues XmR**: 6 — below LNPL (7.71), favorable signal continues
+- **open_issues XmR**: 6 — below LPL (7.71), favorable signal continues
 
 ### Observations
 
@@ -1303,7 +1303,7 @@ Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE dete
 - `open_prs=3` — #460 (hold), #528 (feat), #536 (docs, new this morning)
 - `prs_blocked=1` — #536 newly blocked with comment; #460 + #528 already classified in prior runs
 - `open_issues=6` — unchanged
-- `issues_needing_specs=2` — #331, #357 (run_below 24+ consecutive)
+- `issues_needing_specs=2` — #331, #357 (X-Rule 2 (below μ) 24+ consecutive)
 - `specs_authored=0` — SPEC_DUE not active
 - `trivial_fixes_without_pr=0` — none identified
 
@@ -1357,7 +1357,7 @@ None — #538 blocked-by-type per PM gate.
 - `prs_merged=0`
 - `prs_blocked=1` — #538 type=plan
 - `open_issues=6` — unchanged
-- `issues_needing_specs=2` — #331, #357 (run_below 25+ consecutive)
+- `issues_needing_specs=2` — #331, #357 (X-Rule 2 (below μ) 25+ consecutive)
 - `specs_authored=0` — SPEC_DUE not active
 - `trivial_fixes_without_pr=0`
 
@@ -1413,8 +1413,8 @@ None — both open PRs are type-blocked from PM merge scope (docs / feat).
 
 ### XmR Notes
 
-- `open_issues=5` first below LNPL threshold (LNPL=7.41) since `run_below` reset; `run_below` length now 13 (sustained from 2026-04-23). Spec 660 closure is the latest sustaining input.
-- `prs_merged=0` for 2nd consecutive run — within UNPL; backlog is in steady-state, not stuck.
+- `open_issues=5` first below LPL threshold (LPL=7.41) since `X-Rule 2 (below μ)` reset; `X-Rule 2 (below μ)` length now 13 (sustained from 2026-04-23). Spec 660 closure is the latest sustaining input.
+- `prs_merged=0` for 2nd consecutive run — within UPL; backlog is in steady-state, not stuck.
 
 ### Observations for Teammates
 
@@ -1459,9 +1459,9 @@ None — all 4 open PRs are type-blocked from PM merge scope (docs / feat / feat
 
 ### XmR Notes
 
-- `open_prs=4` first above UNPL=3.38 since the metric stabilised — special cause: same-day arrival of #540 (planned) + #544 (unplanned experimental). External cause, not PM-side instability.
+- `open_prs=4` first above UPL=3.38 since the metric stabilised — special cause: same-day arrival of #540 (planned) + #544 (unplanned experimental). External cause, not PM-side instability.
 - `prs_blocked=2` first non-zero since 2 consecutive zeros (run 41, run 42). Two simultaneous first-classifications, both type-blocked. Carry-forward streaks (#460=11, #528=5) not counted to avoid double-counting.
-- `open_issues=5` continues `run_below` streak (now length 14 below LNPL=7.23 per CSV note).
+- `open_issues=5` continues `X-Rule 2 (below μ)` streak (now length 14 below LPL=7.23 per CSV note).
 
 ### Observations for Teammates
 

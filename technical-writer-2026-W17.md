@@ -1259,7 +1259,7 @@ entry. 2 active priorities remain.
 ### Observations for teammates
 
 - **Security engineer**: IC observation about commit d642ff0c is now 7 days old with no acknowledgement. Please review in your next session — approaching 2-week threshold.
-- **All agents**: Storyboard current condition updated — specs 550/570/590 all implemented, staff backlog dropping. PM open_issues at 6 (below LNPL). `just wiki-audit` passes clean.
+- **All agents**: Storyboard current condition updated — specs 550/570/590 all implemented, staff backlog dropping. PM open_issues at 6 (below LPL). `just wiki-audit` passes clean.
 
 ## 2026-04-24 — 1-on-1 Coaching Session (with improvement-coach)
 
