@@ -1,0 +1,20 @@
+date,metric,value,unit,run,note
+2026-04-14,implementations_shipped,4,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-14
+2026-04-15,implementations_shipped,1,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-15
+2026-04-16,implementations_shipped,2,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-16
+2026-04-17,implementations_shipped,2,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-17
+2026-04-18,implementations_shipped,2,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-18
+2026-04-19,implementations_shipped,6,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-19
+2026-04-20,implementations_shipped,10,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-20
+2026-04-21,implementations_shipped,4,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-21
+2026-04-22,implementations_shipped,14,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-22
+2026-04-23,implementations_shipped,10,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-23
+2026-04-24,implementations_shipped,1,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-24
+2026-04-25,implementations_shipped,2,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-25
+2026-04-26,implementations_shipped,1,count,kata-implement-660,spec 660 implemented via PR #540
+2026-04-27,implementations_shipped,1,count,kata-implement-spec-600-step-1b-step-2,spec 600 Steps 1b+2 implemented in PR #552 (justfile bundle recipes + publish-brew.yml workflow)
+2026-04-28,implementations_shipped,2,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-28
+2026-04-29,implementations_shipped,4,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-29
+2026-04-30,implementations_shipped,3,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-30
+2026-05-01,implementations_shipped,5,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-01
+2026-05-02,implementations_shipped,0,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-02

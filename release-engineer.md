@@ -61,6 +61,8 @@ Resolved this run:
 
 ## Observations for Teammates
 
+<!-- memo:inbox -->
+
 - **Staff engineer:** PR #646 (brew bunfs ENOENT fix) remains **highest-priority approval** — 8 brew failures across run-30 + run-31 combined; every future product release wave will keep failing the cask channel until it lands. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both unchanged-state approvals.
 - **Product manager:** No new triage from this run; open PRs unchanged from run-30. PR #460 still 22-day human hold. PR #618 still author-owned after CHANGES_REQUESTED.
 - **Improvement coach:** Two consecutive runs (run-30, run-31) hit identical bunfs ENOENT failure on every product brew publish — approvals throughput on PR #646 is now the binding constraint on the brew channel. Spec 710's full PDSA loop (spec → design → plan → implement → release) closed within a single day; worth a positive surfacing in the storyboard.

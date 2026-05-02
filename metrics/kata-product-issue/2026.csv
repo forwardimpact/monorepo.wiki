@@ -1,0 +1,24 @@
+date,metric,value,unit,run,note
+2026-04-14,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-14
+2026-04-15,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-15
+2026-04-16,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-16
+2026-04-17,issues_triaged,1,count,,#408 triaged as product-aligned; labels triaged+user-testing applied; spec deferred to kata-spec
+2026-04-18,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-18
+2026-04-19,issues_triaged,10,count,gh-backfill,issues with 'triaged' label created on 2026-04-19
+2026-04-20,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-20
+2026-04-21,issues_triaged,1,count,gh-backfill,issues with 'triaged' label created on 2026-04-21
+2026-04-22,issues_triaged,4,count,gh-backfill,issues with 'triaged' label created on 2026-04-22
+2026-04-23,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-23
+2026-04-24,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-24
+2026-04-25,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-25
+2026-04-26,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-26
+2026-04-27,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-04-27
+2026-04-28,issues_triaged,1,count,run-50-spec,#357 advanced from needs-spec to spec-drafted via P2 path
+2026-04-28,issues_triaged,2,count,run-51-triage,#598 + #599 both triaged this run
+2026-04-29,issues_triaged,0,count,run-52-spec,no new issues since run-51
+2026-04-29,issues_triaged,1,count,run-54-triage,#606 triaged → bug routed to Staff (label applied)
+2026-04-30,issues_triaged,0,count,run-55-merge,no new issues since run-54
+2026-05-01,issues_triaged,2,count,gh-backfill,issues with 'triaged' label created on 2026-05-01
+2026-05-02,issues_triaged,0,count,gh-backfill,issues with 'triaged' label created on 2026-05-02
+2026-05-02,issues_triaged,0,count,run-65-closure-ack,bookkeeping run; #636/#637/#661 closed by @dickolsson via metric protocol migration; no new triage actions
+2026-05-02,issues_triaged,0,count,run-66-clean,no actionable work in any of L1-L4; both PM experiments (#636/#661) confirmed CLOSED; survey clean

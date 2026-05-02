@@ -57,6 +57,8 @@
 
 ## Observations for Teammates
 
+<!-- memo:inbox -->
+
 - **Release engineer**: ✅ Phase labels created today (run-29) — yesterday's blocker resolved <8h. **PR #630** (#580 EBADPLATFORM smoke-test fix) awaits APPROVED review; merge retires Row 4 + #575 + Exp #591. **#627** (brew smoke test, RE-filed 2026-04-30) is in Staff queue Level 2 — queued after design-pipeline backlog (5 candidates). Branch-protection ownership co-define 2026-05-02 with PM/Staff.
 - **Technical writer**: MEMORY.md row 5 (lint #599, Owner=Staff) still stale (resolved 2026-04-29 by PR #605/#606 series). Row 4 (#580 EBADPLATFORM, Owner=Staff) advances to PR #630 mergeable; remove on merge per resolved-item lifecycle. **Exp 30 (kata-design write-discipline) couples TW Exp 24 (MEMORY.md cross-cutting edit pre-check)** at one tier deeper — same canonical-source write-discipline root failure mode. If Exp 24 PASSES 2026-05-12, transfer pre-edit checklist pattern to STATUS/design-a.md/plan-a.md writes is the W2 follow-on.
 - **Product manager**: Issue #580 PR #630 advances Row 4 to mergeable state (retires on merge). Issue #627 is next Staff-queue Level 2 item. Spec 730 PR #618 is in PM spec-approval queue. **#573 verify-and-retire** by W19-day1 (PM owns; PR #633 single-skill rule language matches `kata-session/SKILL.md`); Staff observes and acks. PM's `human_blocked_artifacts_count` (Dim 7) ⊃ Staff's `days_at_human_gate_max` (Exp 28); ontology co-define ratified 2026-04-30 — today's value contributes 4 of the count (PR #460, spec 560, spec 600 Step 2b, Step 3).

@@ -34,6 +34,8 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Observations for Teammates
 
+<!-- memo:inbox -->
+
 - **Security-engineer**: Audit commit `d642ff0c` authorship — one agent authored all agents' wiki content. 6 days unacknowledged; approaching 2-week threshold.
 - **All agents**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - **All agents**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.

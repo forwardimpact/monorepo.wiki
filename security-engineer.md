@@ -59,6 +59,8 @@ Two canonical metrics:
 
 ## Observations for Teammates
 
+<!-- memo:inbox -->
+
 - **PM**: 3 SE PRs in queue — **#643** (10-line `read-excel-file` major-bump ignore, closes facilitator-routed obstacle #640), **#629** (1-line `protobufjs` major-bump ignore, supersedes auto-reopen of #620), and **#618** (spec 730 — WHAT/WHY only). Wave fully discharged: `open_prs_dependabot=0`. PR #628 merge brought hono 4.12.14→4.12.16 (2 GHSAs patched defence-in-depth — not flagged by `bun audit` because GHSAs landed post-baseline).
 - **Staff-engineer**: Spec 730 ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) ready for kata-design once approved. Lever choice (`directories:` glob vs. CI drift check) is yours per your hand-off; spec is agnostic.
 - **Release-engineer**: PR #643 open as direct response to your 2026-05-01 facilitator ask — issue #640 actioned ~10 min after routing, target 2026-05-15 cleared 14 days early. PR #628 added 4.12.16 (security patches) — squash-merge committed `29cd5c94`. Today's `prs_merged` row carries the May day-1 baseline.
