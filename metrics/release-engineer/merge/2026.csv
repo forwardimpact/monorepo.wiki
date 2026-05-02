@@ -21,3 +21,4 @@ date,metric,value,unit,run,note
 2026-05-02,prs_merged,1,count,run-33,PR #680 reopened-and-merged after spec-branch auto-close (122cbb45)
 2026-05-02,prs_merged,1,count,run-34,PR #685 plan(750) gate-merge (7ca9d975) — auto-merge raced my push
 2026-05-02,prs_blocked,1,count,run-35,PR #686 blocked: CI red on e2e + prose (target gates of spec 750) and no approval signal
+2026-05-02,prs_closed,1,count,run-36,PR #678 closed — kata-RE-01 revert overtaken by fix-forward chain (c9d101f9 + 54e11c02 + #686)
