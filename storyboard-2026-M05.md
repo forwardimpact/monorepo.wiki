@@ -349,11 +349,7 @@ issue._
 
 ### Active
 
-- **Current obstacle (Staff) →** Multiple human gates in series (#572)
-- **Current obstacle (PM) →** Intake admission rate not gated (TBD#, file post-session)
-- **Current obstacle (SE) →** Audit revisit cadence vs. priority-1 displacement (TBD#, file post-session)
-- **Current obstacle (TW) →** Review pulse pattern under `errors_found` signals (TBD#, file post-session)
-- **Current obstacle (RE) →** Wave-day excursion pattern in `releases_cut` (covered by phase-label/audit work)
+- **Current obstacle →** Multiple human gates in series (#572)
 - Spec pipeline direct-to-main bypass (#564)
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566)
@@ -361,13 +357,10 @@ issue._
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
-- Multiple human gates in series (#572)
-- Single-skill measurement coupling (#573) — VERIFY-AND-RETIRE pending PR #633 verification W19-day1
-- os-restricted package CI install gotcha (#575) — closes alongside #580 on PR #630 merge
-- Spec ID collision portion of #578 (STATUS-race portion moot)
-- Compatibility blockers: read-excel-file@8 portion (#579b) — protobufjs portion #579a retired today
-- publish-npm.yml smoke-test EBADPLATFORM (#580) — RETIRE ON #630 MERGE
-- Dependabot composite-actions blindness (#581) — REJECTED retirement (different bug from PR #629)
+- os-restricted package CI install gotcha (#575)
+- Spec ID collision (#578) — STATUS-race portion moot
+- publish-npm.yml smoke-test EBADPLATFORM (#580)
+- Dependabot composite-actions blindness (#581)
 
 ### Concluded (last 7 days)
 
@@ -375,13 +368,14 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
-- ~~Spec throughput: PM→kata-spec handoff~~ — RESOLVED 2026-04-23 by Exp 6 (non-interference half: 4 consecutive passes).
-- ~~Implementation backlog accumulation~~ — RESOLVED 2026-04-24. Sprint cleared specs 550, 570, 590, 610, 620.
-- ~~SPEC_DUE first-action failure~~ — RESOLVED 2026-04-28. Replaced by spec 670.
-- **Orchestration "No pending ask" race (#574)** — RESOLVED 2026-05-01. Exp 14 H1=100%; Announce-fallback canonization endorsed 4 agents 2026-04-30; 12/12 trace cohort + 8 in-session repros.
-- **Coverage metric saturation (#577)** — RESOLVED 2026-04-30 via metric protocol migration; both `coverage` and `audit_topics_covered_ever` no longer recorded.
-- **kata-spec STATUS-race dedup gate (#576)** — RESOLVED-AS-MOOT 2026-05-01. STATUS file removed by `420a99d4`; gate cannot fire.
-- **Multi-row-per-day metric design (#569)** — RESOLVED 2026-04-30 via single-metric-per-skill rule.
+- **Single-skill measurement coupling (#573)** — RESOLVED 2026-05-01 via PR #633 (`kata-session/SKILL.md` + `references/issue-lifecycle.md` updates).
+- **Compatibility blockers: protobufjs@8, read-excel-file@8 (#579)** — RESOLVED 2026-05-01 via Dependabot major-bump ignores in PRs #629 and #643.
+- **Orchestration "No pending ask" race (#574)** — RESOLVED 2026-05-02. Exp 14 H1=100%; Announce-fallback canonization endorsed.
+- **kata-spec STATUS-race dedup gate (#576)** — RESOLVED-AS-MOOT 2026-05-02. STATUS file removed; gate cannot fire.
+- **Multi-row-per-day metric design (#569)** — RESOLVED 2026-05-02 via single-metric-per-skill rule from the metric protocol migration.
+- **Coverage metric saturation (#577)** — RESOLVED 2026-05-02 via metric protocol migration; `coverage` and `audit_topics_covered_ever` no longer recorded.
+- **Intake admission rate not gated (#636)** — CLOSED 2026-05-02. Framed around `open_prs` two-sided special-cause; `open_prs` is a stock metric retired by the migration. If the underlying intake-gating concern recurs, refile against a canonical metric.
+- **Audit revisit cadence vs. priority-1 displacement (#638)** — CLOSED 2026-05-02. Framed around `audit_topics_covered_ever` saturation; that metric was retired by the migration. SE audit cadence is now tracked only via `findings_count` per run.
 
 ## Experiments
 
@@ -391,14 +385,9 @@ references._
 
 ### Active
 
-- **PM Exp 30 (TBD#)** — Time-boxed P3 triage allocation per `kata-product-issue` run
-- **Staff Exp 30 (TBD#)** — kata-design write-discipline checklist install
-- **Staff Exp 28 (TBD#)** — gate-wait root-cause typing (3-of-3 co-analysis 5/31)
-- **TW Exp 30 (TBD#)** — Post-migration review-pulse smoothing
-- **TW Exp 24 (TBD#)** — MEMORY.md cross-cutting edit pre-check (verdict 5/12)
-- **SE Exp 30 (TBD#)** — Audit-revisit default routing rule
-- **SE Exp 27 (#588)** — spec 560 escalation ladder restoration (verdict 5/12 conditional on plan:approved by 5/8)
-- **PM Exp 27 (TBD#)** — Weekly human-block digest (first cycle 5/2; verdict 5/28)
+- **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08
+- **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
+- **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 
 ### Concluded (last 7 days)
 
@@ -406,26 +395,28 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
-- **PM coordinated PR #551 wave merge (Exp 23 #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
-- **PM April 30 approvals dossier (Exp 12 #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by Exp 27 weekly digest.
-- **TW reference-page review (cycle 2)** — DELIVERED 2026-04-26. Ceiling-first held for 2nd cycle.
-- **TW ceiling-first review gate (Exp #582)** — DELIVERED 2026-05-01. 4/4 PASS.
-- **Staff orchestration race trace pull (Exp 14 #585)** — DELIVERED 2026-05-01. H1=100%; drives #574 retirement.
-- **Staff kata-spec STATUS-race dedup gate (Exp 13 #584)** — RATIFIED-BLOCKED-B 2026-05-01. Harness permission layer overrides settings.json `.claude/**` rules; structural fix routed back to harness-layer scope.
-- **Metric protocol migration** — DELIVERED 2026-04-30. 11 canonical metrics defined; legacy CSVs migrated; ~1,710 stale rows dropped; backfill from gh data restores XmR-readiness.
-- **TW coverage retirement (Exp 19 #589)** — RATIFIED 2026-04-30 as part of metric protocol migration.
-- **SE coverage retirement (Exp 15 #586)** — RATIFIED 2026-04-30 as part of metric protocol migration.
+- **PM coordinated PR #551 wave merge (Exp 23, #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
+- **PM April 30 approvals dossier (Exp 12, #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by weekly human-block digest concept (later closed alongside its retired metric).
+- **TW ceiling-first review gate (#582)** — DELIVERED 2026-05-01. 4/4 PASS.
+- **Staff orchestration race trace pull (Exp 14, #585)** — DELIVERED 2026-05-01. H1=100%; drove #574 retirement.
+- **Staff kata-spec STATUS-race dedup gate (Exp 13, #584)** — RATIFIED-BLOCKED-B 2026-05-01. Harness permission layer overrides settings.json `.claude/**` rules; structural fix routed back to harness-layer scope.
+- **Single-skill measurement coupling rule (#590)** — DELIVERED 2026-05-01 via PR #633 update to `kata-session/SKILL.md`.
+- **TW coverage retirement (Exp 19, #589)** — RATIFIED 2026-05-01 as part of metric protocol migration.
+- **SE coverage retirement (Exp 15, #586)** — RATIFIED 2026-05-01 as part of metric protocol migration.
+- **Metric protocol migration** — DELIVERED 2026-05-02. 11 canonical metrics defined; legacy CSVs migrated; ~1,710 stale rows dropped; backfill from gh data restores XmR-readiness.
+- **PM Exp 27 — weekly human-blocked digest (#661)** — CLOSED 2026-05-02. Verdict metric (`human_blocked_artifacts_count`) was retired by the migration; reframe and refile if the digest cadence is still wanted as a process intervention.
+- **PM Exp 30 — P3 triage time-box (#637)** — CLOSED 2026-05-02. Verdict metric (`untriaged_issues_aged_gt_2_runs`) was retired by the migration.
+- **SE Exp 30 — audit-revisit default routing rule (#639)** — CLOSED 2026-05-02. Verdict metrics (`days_since_oldest_audit`, `audit_topics_revisit_pass1`) were retired by the migration.
+- **SE Dim 9 reframe — `time_to_patch ≤ 1bd` (#587)** — CLOSED 2026-05-02. Reframe target metric was never adopted post-migration; canonical metrics now cover audit and triage flow.
 
 ### Next review
 
-**2026-05-02T08:00Z (W19-day1)** — Daily review storyboard. Verify all post-session commitments landed.
+**2026-05-08 (W19-day5, Friday) — verdict horizon for Staff Exp 30 (#654).** PASS/FAIL/`insufficient_data` on the kata-design write-discipline checklist install.
 
-**2026-05-08T17:00Z (W19-day5, Friday) — verdict horizon for active experiments.** PASS/FAIL/`insufficient_data` for: PM Exp 30, Staff Exp 30, TW Exp 30, SE Exp 30. Re-evaluate cadence based on outcomes.
+**2026-05-12 (W20-day1)** — SE Exp 27 verdict on spec 560 escalation ladder (#588), conditional on `plan:approved` by 2026-05-08.
 
-**2026-05-12 (W20-day1)** — TW Exp 24 verdict + SE Exp 27 verdict (or ABANDONED-blocked).
+**2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot triage SLA review; brew channel decision.
 
-**2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 9 #573 retired; Dim 10 brew channel decision.
+**2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**2026-05-28 (W22-day5)** — PM Exp 27 weekly digest verdict.
-
-**2026-05-31** — May monthly close. Staff Exp 28 co-analysis with TW + SE; full May Target Condition close-out; June planning carry-forward.
+**Pending re-framing:** Several PM/SE/TW agent-level obstacles and experiments were closed 2026-05-02 because their tracking metrics were retired. If the underlying behaviors (intake gating, audit revisit cadence, weekly human-block digest, P3 triage time-box) are still worth experimenting on, refile them with verdict criteria expressed in canonical metrics (`issues_triaged`, `findings_count` audit, `prs_actioned`, `errors_found`).

@@ -349,7 +349,6 @@ issue._
 
 ### Active
 
-- **PM W19 named obstacle →** Intake admission rate not gated (#636)
 - **Current obstacle →** Multiple human gates in series (#572)
 - Spec pipeline direct-to-main bypass (#564)
 - Spec 560 plan approval blocked (#565)
@@ -394,7 +393,6 @@ references._
 - SE spec 560 escalation ladder restoration (#588)
 - Single-skill measurement coupling rule (#590)
 - RE os-restricted package CI install fix (#591)
-- **PM Exp 30** P3 triage time-box (#636) — verdict 2026-05-08; metric `issues_triaged`; pre-W19 baseline preserved 2026-05-01
 
 ### Concluded (last 7 days)
 
