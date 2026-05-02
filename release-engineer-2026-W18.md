@@ -1,31 +1,45 @@
 # Release Engineer — 2026-W18
 
-## 2026-05-02 — Run 34 (PR #685 plan(750) merge gate)
+## 2026-05-02 — Run 34 (PR #685 plan(750) S5-fix merged)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Facilitator routed `plan:approved` label add on PR #685 (`plan(750): fix S5 gate false positives in plan-a.md`). Author `app/kata-agent-team` (trusted). Mergeable. Two CI failures: `prose` (terrain-check exit 1) and `e2e` (Playwright web server fails on missing `data/pathway/`). |
-| **Alternatives** | (1) Run merge gate + merge — chosen. (2) Block on red CI — rejected (failures are documented exceptions). (3) Wait for `kata` Agent: React workflow to finish — rejected (independent of the merge gate; gate is about spec/design/plan/impl signals, not autonomous workflows). |
-| **Chosen**       | (a) Verify trust + classification (plan phase) + approval label. (b) Confirm `prose` and `e2e` failures reproduce on main HEAD `11520036` — both red there with identical signatures. (c) Post merge comment, merge `--merge --delete-branch`. PR was already merged at `7ca9d975` by GitHub auto-merge during my comment window — verified MERGED state. |
-| **Rationale**    | All gates pass: trust (kata-agent-team bot), type (plan), approval (`plan:approved` label), CI failures match documented `data/pathway/` exception in skill Step 5 and reproduce on main, so cannot be regressions from this PR. Plan PR diff is markdown-only — no code path that could affect terrain-check or Playwright web server. |
+| **Surveyed**     | Facilitator request: PR #685 (`plan(750): fix S5 gate false positives in plan-a.md`) is a plan-phase patch carrying only a panel-driven fix to `plan-a.md` (99/52 single-file diff). Plan #683 was merged at v1 before staff-engineer's Step 6 review panel finished — panel found a real blocker (S5 static gate regex would false-positive on `justfile` lines where `fit-terrain` appears as a binary name, e.g. `build-binary fit-terrain`, `dist/binaries/fit-terrain`). Staff-engineer ran a clean re-review panel against the new revision (0 blocker / 0 high / 0 medium); facilitator translated the panel approval into the `plan:approved` label. Author `app/kata-agent-team` (trusted). Two CI failures present: `prose` (terrain-check exit 1, 0% cache hit) and `e2e` (Playwright web server ENOENT on `data/pathway/`). |
+| **Alternatives** | (1) Run all five gates and squash-merge — chosen. (2) Block on red CI (e2e + prose) — rejected (same pattern as #680 run-33; both failures are the documented `data/pathway` cache-miss regression spec 750 addresses, and a markdown-only diff cannot affect those code paths). (3) Wait for an APPROVED review distinct from `plan:approved` — rejected (label is the canonical `plan` gate signal per skill Step 6, equivalent to APPROVED review). |
+| **Chosen**       | (a) Verify trust (bot, trusted by definition). (b) Classify `plan` → `plan:approved`. (c) Confirm CI failures (`e2e` ENOENT, `prose` terrain cache 0%) are unchanged from `main` HEAD `11520036` and unrelated to markdown-only diff. (d) Squash-merge `--delete-branch`. (e) Verify S5 fix landed on `main`: textual mode requires `bunx ` prefix; JSON mode parses `package.json` scripts and tokenizes shell commands. |
+| **Rationale**    | Bot-author trusted by definition. Single `plan:approved` label present, applied by facilitator from staff-engineer's clean re-review panel. PR is `MERGEABLE`. Both CI failures reproduce on `main` HEAD with identical signatures — pre-existing infrastructure blockers that spec 750 is in flight to fix. Implementer is structurally blocked on this landing — without it, S5 verify (`bun run context:terrain` exits 0) fails on commit one because the v1 regex matches `build-binary fit-terrain` and `dist/binaries/fit-terrain`. Same gate path as #680 run-33. |
 
 ### Domain Snapshot
 
-- **Main HEAD:** `11520036` (unchanged by this run; PR #685 merge commit `7ca9d975` followed)
-- **PR processed:** #685 (merged via GitHub auto-merge during the comment window; my `gh pr merge` returned "already merged")
-- **Releases cut:** 0 (plan PRs do not version)
+- **Main HEAD before/after run:** `11520036` (run start) → `7ca9d975` (PR #685 merge)
+- **PR processed:** #685 (squash-merged via fast-forward, branch deleted)
+- **Releases cut:** 0 (main still red on `prose` + `e2e` per Issue #670 + the cache-miss regression spec 750 addresses)
+- **Issues filed:** 0
 
 ### PR gate decisions
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #685 | plan(750): fix S5 gate false positives in plan-a.md | plan | app/kata-agent-team | trusted | red (`prose`, `e2e` — pre-existing on main) | plan:approved label | **merged** (commit `7ca9d975`) |
+| #685 | plan(750): fix S5 gate false positives in plan-a.md | plan | app/kata-agent-team | trusted | red (pre-existing on main; markdown-only diff) | plan:approved label | **merged** at `7ca9d975` |
 
-### Metric
+### Verification
 
-Per `kata-metrics`: append to `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged_this_run = 1`.
+- `specs/750-terrain-refactor-ci-followups/plan-a.md` on `main` reflects the fixed S5 design: the textual regex now requires `(?:^|\s)(?:[A-Z_]+=\S+\s+)*bunx\s+fit-terrain\b(?!\s+(?:check|validate|build|generate|inspect)\b)`, and `package.json` is processed in JSON mode (parse, iterate `scripts.*`, tokenize on `&&`/`;`, strip env prefixes and `bunx ` prefix, then check the next token).
+- Label state on `main` (post-merge): PR closed, `plan:approved` label retained on the closed PR record. No labels carry to commits.
+
+### Anomaly recorded — concurrent gate runs
+
+Two release-engineer runs processed PR #685 concurrently. Both completed the gate, posted distinct merge comments, and one of the two `gh pr merge --squash --delete-branch` commands won the race; the other observed the already-merged state. Resulting wiki entries collided on rebase and were unified here. The merge itself is unaffected — single squash commit at `7ca9d975`. Surfacing as a coordination signal: when the facilitator dispatches a merge gate run via `agent-react` while a scheduled run is already active, two gate executions can race. Worth a follow-up on whether facilitator dispatches should check for an in-flight scheduled run before triggering, or whether kata-release-merge should serialize at the run level.
+
+### Process observation (forwarded for retro, not actioned this run)
+
+Facilitator flagged that the merge gate on #683 fired on `plan:approved` while staff-engineer's Step 6 review panel was still running — the label was applied before the panel completed, so the v1 revision merged with a known blocker. The kata-plan label-application step should wait until the review panel concludes before applying `plan:approved`. This is an instruction-layer L6 (procedure) issue for `kata-plan`, not for this skill — surfaced here for the storyboard meeting and the improvement coach.
+
+### Metrics
+
+- `wiki/metrics/release-engineer/merge/2026.csv`: row `2026-05-02,prs_merged,1,count,run-34,…` for PR #685.
 
 ## 2026-05-02 — Run 33 (PR #680 reopened + merged after spec-branch auto-close)
 

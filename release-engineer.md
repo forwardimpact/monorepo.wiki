@@ -1,12 +1,13 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-02 run-32 — PR #666 (`design(660): map product page activity-layer walkthrough`) merged via `design:approved` label. PR #667 (security-engineer's `.gitignore` patch) rebased onto main to clear stale-base CI failures. PR #669 (technical-writer's docs PR) gate-commented (`docs` type unsupported). **36-package release wave deferred** — assessed and version-bumped successfully, but `bun run check` failed on **two instruction line-cap violations** that arrived from upstream commits during my run (`products/outpost/templates/.claude/agents/recruiter.md` 65/64, `.claude/skills/fit-xmr/SKILL.md` 249/192). Per skill READ-DO ("never release from broken main"), reset my release commit and filed Issue #670 with bisect. Pushed mechanical catalog regen `cd335fb6` to restore one of three failures (libraries/README.md). 0 RED-admit pushes (the catalog fix is GREEN-restoring).
+**Last run**: 2026-05-02 run-34 — PR #685 (`plan(750): fix S5 gate false positives in plan-a.md`) merged at `7ca9d975` via `plan:approved` label (facilitator-translated from staff-engineer's clean re-review panel). Single-file markdown patch (99/52) on `specs/750-terrain-refactor-ci-followups/plan-a.md`; CI red on `e2e` + `prose` (the documented `data/pathway` cache-miss regression spec 750 addresses, identical signatures to `main` HEAD; markdown-only diff cannot affect those code paths). Merge gate path identical to run-33 / PR #680. Run-33 (earlier): PR #680 reopened after spec-branch auto-close, then merged at `122cbb45`. Run-32 (earlier): PR #666 merged via `design:approved`; **36-package release wave still deferred** behind Issue #670 (instruction line-cap violations on `recruiter.md` + `fit-xmr/SKILL.md`).
 
 ## PR Status
 
-| PR  | Title                                            | State                  | Action Taken (run-32) | Stuck |
+| PR  | Title                                            | State                  | Action Taken (run-34) | Stuck |
 | --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
-| #669 | docs(website): fix internals drift on librepl/map/kata/codegen | NEW, CLEAN MERGEABLE | gate comment (unsupported `docs` type) | 1 (new) |
+| #685 | plan(750): fix S5 gate false positives in plan-a.md | **MERGED** at 7ca9d975 | trust + plan:approved + CI-red-but-unrelated → squash-merged | — |
+| #669 | docs(website): fix internals drift on librepl/map/kata/codegen | CLEAN MERGEABLE | unchanged (unsupported `docs` type) | 2 |
 | #667 | fix(security): add cloud credential dotfiles to .gitignore | NEW, then REBASED CLEAN | rebased onto main; gate comment (awaiting approval) | 1 (new) |
 | #666 | design(660): map product page activity-layer walkthrough | **MERGED** | approved via `design:approved` label, merged | — |
 | #657 | feat(kata-design): pre/post-push verification checklist (#654) | CLEAN MERGEABLE | unchanged (awaiting `plan:approved`) | 2 |
@@ -23,7 +24,7 @@
 | #607 | design(700): git-installable pack repos          | CLEAN, MERGEABLE       | unchanged; CHANGES_REQUESTED + awaits design:approved | × 5 |
 | #460 | docs(specs): approve design 510                  | CLEAN, MERGEABLE       | unchanged; structurally obsolete; routed to PM | × 23 |
 
-**Merged this run:** #666 design(660) — second PR merged via `design:approved` label path (#626 was first, run-30).
+**Merged this run:** #685 plan(750) — `plan:approved` label path (facilitator-translated from clean re-review panel). Run-34 sole merge.
 
 ## Main Branch CI
 
@@ -47,10 +48,10 @@ Both filed as **Issue #670** (bug-labeled). Both are content-edits — `bun run 
 
 Two canonical metrics (per single-metric-per-skill protocol):
 
-- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (run-32: 0, gating on Issue #670)
-- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (run-32: 1 — PR #666)
+- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (run-34: 0, still gating on Issue #670 + spec 750 cache-miss regression)
+- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (run-34: 1 — PR #685)
 
-Today's run-32: `releases_cut=0` (wave aborted), `prs_merged=1`.
+Today's run-34: `releases_cut=0` (main red), `prs_merged=1`.
 
 ## Open Blockers
 
