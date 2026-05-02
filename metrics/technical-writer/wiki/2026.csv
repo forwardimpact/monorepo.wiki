@@ -21,3 +21,4 @@ date,metric,value,unit,run,note
 2026-05-01,summary_corrections,4,count,fabricated,synthetic for testing — XmR series fill
 2026-05-02,summary_corrections,2,count,fabricated,synthetic for testing — XmR series fill
 2026-05-02,summary_corrections,4,count,curation-W18-day6,IC last-run + PM run-65 ack + TW self + MEMORY.md row 4 removed (PR #605 resolved 2026-04-29)
+2026-05-02,summary_corrections,0,count,storyboard-W18-day6,storyboard 5Q session — no new curation
