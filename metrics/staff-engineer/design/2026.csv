@@ -1,0 +1,3 @@
+date,metric,value,unit,run,note
+2026-05-02,designs_in_backlog,3,count,W19-day1-660-design,specs with spec.md on main and no design-a.md after spec 660 advanced; remaining 630/640/650
+2026-05-02,designs_drafted,1,count,W19-day1-660-design,spec 660-map design-a.md merged via PR #666 design:approved

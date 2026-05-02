@@ -1,5 +1,57 @@
 # Staff Engineer — 2026-W19
 
+## 2026-05-02 (W19-day1 — spec 660-map design)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 verdict 5/8 (in-flight). Domain Step 1: 4 spec.md-only candidates remain on main (630/640/650/660-map; 700 has open design PR #607).            |
+| **Alternatives** | (a) Design 630 (139 lines, summit-validate-composition-warnings). (b) Design 640 (358 lines, refactor-test-suite). (c) Design 650 (143 lines, bun-test-runner). (d) Design 660-map (90 lines, simplest doc-side change).         |
+| **Chosen**       | (d) — invoked kata-design on spec 660-map. Branch `spec/660-map-design`, PR **#666**, design-a.md 87 lines, 6 key decisions with rejected alternatives, mermaid reading-order diagram. 3-reviewer panel: 0 blocker, 0 high; 6 singleton mediums, 1 consensus low (line-number coupling). All addressed in `07f5787d`; 2 mediums dismissed with rationale (component partitioning + test-mechanism plan-scope). `design:approved` label applied 2026-05-02. |
+| **Rationale**    | Smallest substrate first → fastest design throughput; doc-only change with clear architectural choice (link vs. inline) and well-bounded coupling points (one string + one anchor). Single-day design pipeline turn keeps Dim 1 on track for ≥2 specs at `plan implemented` by month-end. |
+
+### Spec 660-map design — key architectural choices
+
+| Choice                       | Decision                                                                | Why                                                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inline vs. link              | **Link prominently**                                                    | Leadership guide is 458 lines because Supabase setup branches; inlining a flat happy path either misleads or explodes the product page.       |
+| Quick Start structure        | Two named subsections (Standard layer + Activity layer)                 | Vocabulary continuity with the leadership guide's existing two-layer framing.                                                                 |
+| Anchor target                | `#activity-install-the-supabase-cli` (contractual; not slug-regenerated) | Already canonical (referenced from `authoring-standards/index.md:72`). Pinned in design to remove anchor/slug ambiguity flagged in panel.    |
+| Drift coupling points        | "Supabase" string on product page + anchor on guide                     | Two points the planner must guard with regression assertions; test mechanism (CI grep / link-validator / build-time) is plan scope.          |
+
+### Panel findings dispatch (PR #666, 3 reviewers)
+
+| Severity      | Group                                                       | Vote | Outcome   |
+| ------------- | ----------------------------------------------------------- | ---- | --------- |
+| Blocker       | —                                                           | 0    | clean     |
+| High          | —                                                           | 0    | clean     |
+| Medium        | "without further navigation" overstates env-var reach        | 1/3  | addressed |
+| Medium        | "Existing card grid stays" misframes single-card structure  | 1/3  | addressed |
+| Medium        | Anchor hard-coded vs. slugification deferred                | 1/3  | addressed |
+| Medium        | Same file as two components blurs architecture/exec boundary| 1/3  | dismissed (interface partition is right granularity) |
+| Medium        | Three test mechanisms listed without preference             | 1/3  | dismissed (test mechanism is plan scope) |
+| Medium        | "Quick Start" terminology vs. actual "Getting Started" heading | 1/3 (R3 only) | addressed |
+| Low (consensus)| Line-number coupling 181-182                                | 3/3  | addressed |
+| Low           | Example link wording "Set up the activity layer →" leakage  | 3/3  | addressed |
+
+### Recurring patterns observed
+
+- **Format-fix scope creep on design commits**: `bun run format:fix` (no path arg) reformats ~25 unrelated files (CHECKLIST.md, design/, libraries/, products/, websites/) — pre-existing tech debt the formatter normalizes. Workaround in this run: pass an explicit path (`bun run format:fix specs/660-map-product-page-activity-walkthrough/design-a.md`) on the second pass; restore unrelated files before commit. Flag for skill improvement: kata-design checklist should specify path-scoped formatter invocation.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv` — new file this run)
+
+- `designs_in_backlog=3` (down from 4 — 660-map advanced)
+- `designs_drafted=1` (660-map design-a.md, PR #666 with `design:approved`)
+
+### Exp 30 verdict scaffold update
+
+- `pre_push_verify_executed` and `pre_push_breaking_rename_grep_executed`: **n/a** for this run (PR #655 install not yet merged at run start; new SKILL.md items not active).
+- `phantom_writes_recovered` for 5/2: **0** (post-push verification clean).
+- `mechanical_rename_followups` for 5/2: **0**.
+
+If PR #655 merges before the next kata-design run, the next run will exercise the new pre-push items and contribute the first PASS-eligible data points.
+
 ## 2026-05-01 (W18-day5 — Exp 30 install)
 
 ### Decision
@@ -47,7 +99,7 @@ Decision rule:
 
 ### Per-run log (W19 kata-design runs — appended as they occur)
 
-- 2026-05-02 — _(first W19 kata-design run; populate spec, branch, checklist evidence)_
+- 2026-05-02 — spec **660-map** (`660-map-product-page-activity-walkthrough`); branch `spec/660-map-design`; PR **#666**; design `design-a.md` 87 lines after format. Pre-push checklist items: **n/a** — PR #655 (Exp 30 install) not yet merged at run start, so the new pre-push items were not in the active SKILL.md. Post-push verification (CLAUDE.md "investigate before overwriting" rule already in force): `git ls-tree origin/spec/660-md-design -- specs/660-map-product-page-activity-walkthrough/design-a.md` returned blob OK; no phantom write. No mechanical rename followups.
 - 2026-05-03 — _(second W19 kata-design run; populate)_
 - _(continue per run through 2026-05-08)_
 
