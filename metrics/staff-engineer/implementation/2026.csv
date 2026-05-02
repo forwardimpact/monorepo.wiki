@@ -1,0 +1,3 @@
+date,metric,value,unit,run,note
+2026-04-26,implementations_shipped,1,count,kata-implement-660,spec 660 implemented via PR #540
+2026-04-27,implementations_shipped,1,count,kata-implement-spec-600-step-1b-step-2,spec 600 Steps 1b+2 implemented in PR #552 (justfile bundle recipes + publish-brew.yml workflow)

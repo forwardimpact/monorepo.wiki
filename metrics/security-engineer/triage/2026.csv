@@ -1,48 +1,12 @@
 date,metric,value,unit,run,note
-2026-04-17,prs_triaged,6,count,,Dependabot batch: 3 actions + 2 npm major + 1 npm group
-2026-04-17,prs_merged,4,count,,#401 #402 #403 #404 merged; #405 #406 pending rebase
-2026-04-17,prs_closed,0,count,,No policy violations requiring closure
-2026-04-17,open_vulnerabilities,0,count,,protobufjs fix in PR #407; hono and sanitize-html fixed by PR #404
-2026-04-17,nested_duplicates_eliminated,3,count,,zod x2 (PR #406) and marked x1 (PR #405) nested copies removed
-2026-04-17,open_prs_dependabot,2,count,,#405 marked 17->18 #406 zod 3->4 both mergeable still open
-2026-04-17,open_prs_other,0,count,,No non-bot PRs currently open
-2026-04-17,nested_duplicates_live,5,count,,Live bun pm ls vs main HEAD 2094023c: zod x2 (3.25.76+4.3.6 via @hono/node-server) marked x3 (17.0.5+14.1.4 via marked-terminal+4.3.0 via hono). Prior eliminated=3 was aspirational — #405/#406 still open.
-2026-04-19,prs_triaged,0,count,storyboard-W16-day3,No open Dependabot PRs; quiet day — daily zero-row recording protocol begins
-2026-04-19,open_prs_dependabot,0,count,storyboard-W16-day3,0 open Dependabot PRs confirmed via gh pr list
-2026-04-20,prs_triaged,0,count,storyboard-W17-day1,No open Dependabot PRs; daily zero-row recording
-2026-04-20,open_prs_dependabot,0,count,storyboard-W17-day1,0 open Dependabot PRs confirmed via gh pr list
-2026-04-21,prs_triaged,0,count,storyboard-W17-day2,No open Dependabot PRs; daily zero-row recording
-2026-04-21,open_prs_dependabot,0,count,storyboard-W17-day2,0 open Dependabot PRs confirmed via gh pr list
-2026-04-22,prs_triaged,0,count,storyboard-W17-day3,No open Dependabot PRs; daily zero-row recording
-2026-04-22,open_prs_dependabot,0,count,storyboard-W17-day3,0 open Dependabot PRs confirmed via gh pr list — only PR #460 open (non-Dependabot)
-2026-04-23,prs_triaged,0,count,vuln-fix-W17-day4,No Dependabot PRs; direct vulnerability fix via override
-2026-04-23,open_prs_dependabot,0,count,vuln-fix-W17-day4,0 open Dependabot PRs
-2026-04-23,prs_triaged,0,count,storyboard-W17-day4,No open Dependabot PRs; daily zero-row recording
-2026-04-23,open_prs_dependabot,0,count,storyboard-W17-day4,0 open Dependabot PRs confirmed via gh pr list
-2026-04-23,prs_authored,2,count,storyboard-W17-day4,PR #493 (CVE-2026-41650 override) + PR #494 (timing-safe HMAC fix) — both authored and merged by security-engineer today
-2026-04-24,prs_triaged,4,count,triage-W17-day5,Dependabot batch: #523 actions/setup-node 6.4.0 + #524 minor-and-patch group (5 deps) + #525 marked 18.0.2 + #526 @hono/node-server 2.0.0
-2026-04-24,prs_merged,4,count,triage-W17-day5,All 4 Dependabot PRs merged (#523 #524 #525 #526); all CI green; all policy checks pass
-2026-04-24,prs_closed,0,count,triage-W17-day5,No policy violations requiring closure
-2026-04-24,open_prs_dependabot,0,count,triage-W17-day5,0 open Dependabot PRs after batch merge
-2026-04-24,prs_authored,1,count,triage-W17-day5,PR #527 (remove fast-xml-parser CVE override — AWS SDK v3.1036.0 includes fix natively)
-2026-04-24,prs_triaged,0,count,storyboard-W17-day5,No new Dependabot PRs at storyboard time; 4 already triaged this morning
-2026-04-24,open_prs_dependabot,0,count,storyboard-W17-day5,0 open Dependabot PRs confirmed
-2026-04-25,vulnerabilities_patched,1,count,security-update-2026-04-25,postcss CVE GHSA-qx2v-qp2m-jg93 — override ^8.5.10 via PR #535
-2026-04-25,prs_authored,1,count,security-update-2026-04-25,PR #535 (postcss override)
-2026-04-25,open_vulnerabilities_after_patch,0,count,security-update-2026-04-25,bun audit + npm audit both clean post-PR
-2026-04-29,prs_triaged,2,count,storyboard-W18-day3,#556 (upload-artifact 4.6.2->7.0.1) + #557 (minor-and-patch group of 7) — both still in queue for Exp 23 wave window
-2026-04-29,open_prs_dependabot,2,count,storyboard-W18-day3,Live gh pr list confirms 2 open Dependabot PRs at 08:32Z; both MERGEABLE
-2026-04-29,prs_merge_ready_with_caveat,2,count,storyboard-W18-day3,Both pass SE policy gates BUT cached CI 40h stale (pre-fcfea167 lint regression) — rebase will RED lint
-2026-04-29,vulnerabilities_patched,0,count,storyboard-W18-day3,No vulnerabilities patched today (none open); PR #603 is audit-gate hardening not a CVE patch
-2026-04-30,open_prs_dependabot,1,count,storyboard-W18-day4,PR #620 protobufjs 7.5.5->8.0.3 MAJOR bump; 7-of-7 green; arrived 07:08Z post-wave
-2026-04-30,prs_authored,1,count,storyboard-W18-day4,PR #616 (supersede #614) merged earlier — 8 minor/patch + protobufjs-cli 2.0.1 pin + Dependabot ignore for grpc/proto-loader peer block
-2026-04-30,prs_closed_by_se,1,count,storyboard-W18-day4,#614 closed (replaced by #616 due to protobufjs-cli@2.0.2+ peer-dep block by @grpc/proto-loader)
-2026-04-30,prs_closed_by_dependabot,1,count,storyboard-W18-day4,#556 auto-closed when kata-action/ deleted in 0194cb0f (path no longer exists)
-2026-04-30,vulnerabilities_patched,0,count,storyboard-W18-day4,No new vuln patches today; #613 (anthropic-ai/sdk override) merged late 2026-04-29 holds clean
-2026-04-30,prs_under_major_review,1,count,storyboard-W18-day4,PR #620 protobufjs 7.x->8.x — checking codegen impact + breaking changes per kata-security-update major-bump policy before signaling merge-ready
-2026-05-01,prs_triaged,1,count,storyboard-W18-day5,PR #631 (protobufjs 7.5.5->7.5.6 minor-and-patch group) acknowledged in triage queue; decision pending — well within proposed 1bd SLA target
-2026-05-01,open_prs_dependabot,1,count,storyboard-W18-day5,PR #631 active; XmR n=11 still insufficient_data
-2026-05-01,prs_authored,1,count,storyboard-W18-day5,PR #629 (protobufjs major-bump ignore) authored and merged 06:26:05Z — first post-#629 confirmation that structural fix lets minor/patch group flow normally (PR #631)
-2026-05-01,prs_merged_se_supervised,1,count,storyboard-W18-day5,PR #628 (Dependabot minor-and-patch group of 5) merged 06:00:32Z; includes hono GHSA-69xw-7hcm-h432 + GHSA-9vqf-7f2p-gf9v (defence-in-depth)
-2026-05-01,prs_merged_se_supervised,1,count,post-storyboard-W18-day5,PR #631 (protobufjs 7.5.5->7.5.6 minor-and-patch group) merged 08:38:50Z (commit a65977d2) — first post-#629 confirmation that ignore rule lets minor/patch flow normally; closes #579a (protobufjs portion)
-2026-05-01,prs_authored,1,count,post-storyboard-W18-day5,PR #641 (kata-security-audit default-routing rule, SE Exp 30) opened from fix/se-exp-30-audit-revisit-routing
+2026-04-17,prs_actioned,6,count,,Dependabot batch: 3 actions + 2 npm major + 1 npm group
+2026-04-19,prs_actioned,0,count,storyboard-W16-day3,No open Dependabot PRs; quiet day — daily zero-row recording protocol begins
+2026-04-20,prs_actioned,0,count,storyboard-W17-day1,No open Dependabot PRs; daily zero-row recording
+2026-04-21,prs_actioned,0,count,storyboard-W17-day2,No open Dependabot PRs; daily zero-row recording
+2026-04-22,prs_actioned,0,count,storyboard-W17-day3,No open Dependabot PRs; daily zero-row recording
+2026-04-23,prs_actioned,0,count,vuln-fix-W17-day4,No Dependabot PRs; direct vulnerability fix via override
+2026-04-23,prs_actioned,0,count,storyboard-W17-day4,No open Dependabot PRs; daily zero-row recording
+2026-04-24,prs_actioned,4,count,triage-W17-day5,Dependabot batch: #523 actions/setup-node 6.4.0 + #524 minor-and-patch group (5 deps) + #525 marked 18.0.2 + #526 @hono/node-server 2.0.0
+2026-04-24,prs_actioned,0,count,storyboard-W17-day5,No new Dependabot PRs at storyboard time; 4 already triaged this morning
+2026-04-29,prs_actioned,2,count,storyboard-W18-day3,#556 (upload-artifact 4.6.2->7.0.1) + #557 (minor-and-patch group of 7) — both still in queue for Exp 23 wave window
+2026-05-01,prs_actioned,1,count,storyboard-W18-day5,PR #631 (protobufjs 7.5.5->7.5.6 minor-and-patch group) acknowledged in triage queue; decision pending — well within proposed 1bd SLA target

@@ -1,0 +1,9 @@
+date,metric,value,unit,run,note
+2026-04-18,summary_corrections,2,count,curation-2026-04-18,PM spec 530 ID collision + PM blocker update
+2026-04-21,summary_corrections,4,count,wiki-curation,staff-engineer (spec 580) + PM (3 stale observations/blocker) + storyboard (dims 7/8 + exp 5c + current condition)
+2026-04-23,summary_corrections,4,count,curation-2026-04-23,IC last-run date + SE spec-560 blocker + RE PR table + storyboard dim3/exp7
+2026-04-23,summary_corrections,5,count,wiki-curate-2,5 summaries rewritten for spec 590 contract conformance (budget + section order)
+2026-04-24,summary_corrections,7,count,wiki-curate,staff×4 PM×2 SE×1 spec status drift from 10 main commits
+2026-04-24,summary_corrections,3,count,wiki-curate-2,staff blocker×1 storyboard×4 MEMORY.md×1
+2026-04-25,summary_corrections,0,count,storyboard-W17-day6,no curation step in storyboard run
+2026-04-29,summary_corrections,1,count,curation-W18-day3,TW self-curation: Last run + curation dates + ages + Watching + observations

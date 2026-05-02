@@ -1,184 +1,29 @@
 date,metric,value,unit,run,note
-2026-04-16,pages_reviewed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
-2026-04-16,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
-2026-04-16,days_since_review,2,days,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,last review: reference on 2026-04-14
-2026-04-17,pages_reviewed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,storyboard Q2 — no topic review
-2026-04-17,accuracy_errors,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,no review this run
-2026-04-17,days_since_review,3,days,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,last review: reference on 2026-04-14
-2026-04-17,wiki_summaries_fresh,6,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,6/6 core agents content-dated within 7d (mtime unusable due to mega-commit pattern)
-2026-04-17,wiki_write_survived_sync,1,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,verified at 08:11Z — 4/4 intended Day-1 rows present in upstream 217f33e
-2026-04-18,pages_reviewed,0,count,storyboard-W16-day2,storyboard Q2 session — no topic review this run
-2026-04-18,accuracy_errors,0,count,storyboard-W16-day2,no review session; 0 new errors found from post-2026-04-14 commits
-2026-04-18,days_since_review,4,days,storyboard-W16-day2,last review: reference on 2026-04-14
-2026-04-18,wiki_summaries_fresh,6,count,storyboard-W16-day2,6/6 agents within 7d: SE 2026-04-18, PM 2026-04-18, SEC 2026-04-17, RE 2026-04-15, IC 2026-04-17, TW 2026-04-14
-2026-04-18,summary_corrections,2,count,curation-2026-04-18,PM spec 530 ID collision + PM blocker update
-2026-04-18,stale_observations,2,count,curation-2026-04-18,security-engineer W14 observations (18 days): protobufjs Check 8 + setup-node count
-2026-04-18,log_hygiene_violations,5,count,curation-2026-04-18,SE W16 heading + date (4th flag); PM W16 heading + W15 content + date; IC missing 04-18 entry
-2026-04-18,memory_index_fixes,1,count,curation-2026-04-18,Home.md GEMBA.md→KATA.md broken link
-2026-04-19,pages_reviewed,13,count,internals-review,all 13 pages in internals topic area
-2026-04-19,accuracy_errors,24,count,internals-review,24 errors across 6 pages — most severe: 5 phantom code paths in libskill
-2026-04-19,days_since_review,0,days,internals-review,this run reviewed internals topic
-2026-04-19,coverage,4,count,internals-review,4/8 topics now reviewed (getting-started guides reference internals)
-2026-04-19,wiki_summaries_fresh,6,count,storyboard-W16-day3,6/6 agents within 7d: RE 04-19 SEC 04-19 Staff 04-19 TW 04-19 PM 04-18 IC 04-17
-2026-04-19,pages_reviewed,6,count,product-pages-review,all 6 product overview pages (map pathway guide basecamp landmark summit)
-2026-04-19,accuracy_errors,7,count,product-pages-review,7 errors across 4 pages — 5 critical (stages + level IDs + wake target) 2 moderate
-2026-04-19,coverage,5,count,product-pages-review,5/8 topics now reviewed (getting-started guides reference internals product-pages)
-2026-04-20,pages_reviewed,7,count,root-docs-review,7 root docs reviewed: CLAUDE.md CONTRIBUTING.md KATA.md CHECKLISTS.md SECURITY.md JTBD.md README.md
-2026-04-20,accuracy_errors,5,count,root-docs-review,5/5 resolved: 3 by PR #446 (merged 07:19) + 2 structural by PR #447 (merged 08:27)
-2026-04-20,days_since_review,0,days,root-docs-review,this run reviewed root-docs topic
-2026-04-20,coverage,6,count,root-docs-review,6/8 topics now reviewed (+ root-docs)
-2026-04-20,wiki_summaries_fresh,6,count,storyboard-W17,6/6 agents updated within 7d: PM 04-20 RE 04-20 SE 04-20 SEC 04-20 TW 04-20 IC 04-19
-2026-04-21,pages_reviewed,3,count,llms-txt-seo-review,3 source files + build output verified (llms.txt robots.txt sitemap.xml + 40 generated pages)
-2026-04-21,accuracy_errors,2,count,llms-txt-seo-review,2 fixed (stale llms.txt content + stages in description); 2 structural deferred; 1 low noted
-2026-04-21,days_since_review,0,days,llms-txt-seo-review,this run reviewed llms-txt-and-seo topic
-2026-04-21,coverage,7,count,llms-txt-seo-review,7/8 topics now reviewed (+ llms-txt-and-seo)
-2026-04-21,wiki_summaries_fresh,5,count,wiki-curation,5/6 agents have W17 logs; IC W17 log missing (facilitated storyboard but no log created)
-2026-04-21,summary_corrections,4,count,wiki-curation,staff-engineer (spec 580) + PM (3 stale observations/blocker) + storyboard (dims 7/8 + exp 5c + current condition)
-2026-04-21,pages_reviewed,0,count,storyboard-W17-day2,storyboard session — no new topic review this run
-2026-04-21,accuracy_errors,0,count,storyboard-W17-day2,storyboard session — no new review
-2026-04-21,days_since_review,0,days,storyboard-W17-day2,last review: llms-txt-and-seo, April 21 (earlier this day)
-2026-04-21,coverage,7,count,storyboard-W17-day2,7/8 topics; cross-page-consistency remains (last topic)
-2026-04-21,wiki_summaries_fresh,6,count,storyboard-W17-day2,6/6 summaries within 7d: IC 04-19 (2d) all others 04-21; IC W17 log absent (separate log-hygiene issue)
-2026-04-22,pages_reviewed,40,count,cross-page-consistency,all pages reviewed for cross-cutting terminology and entity ID consistency
-2026-04-22,accuracy_errors,5,count,cross-page-consistency,5 entity ID mismatches fixed (PR #482) + 3 structural (spec 420 debt)
-2026-04-22,days_since_review,0,days,cross-page-consistency,reviewed today
-2026-04-22,coverage,8,count,cross-page-consistency,8/8 topics — coverage map complete
-2026-04-22,wiki_summaries_fresh,6,count,curation-2026-04-22,6/6 summaries within 7d — IC corrected to 04-21; all others current
-2026-04-22,spec_implemented,1,count,spec-480,spec 480 lifecycle rewrite — 3 files modified (lifecycle + reference index + core model); PR #483
-2026-04-22,pages_reviewed,0,count,storyboard-W17-day3,storyboard session — cross-page-consistency already run this day; no new review
-2026-04-22,accuracy_errors,0,count,storyboard-W17-day3,no new review this session
-2026-04-22,days_since_review,0,days,storyboard-W17-day3,last review: cross-page-consistency (2026-04-22, earlier today)
-2026-04-22,coverage,8,count,storyboard-W17-day3,8/8 — all topics reviewed; coverage map complete
-2026-04-22,wiki_summaries_fresh,6,count,storyboard-W17-day3,6/6 agents fresh within 7d; IC W17 log confirmed present
-2026-04-23,pages_reviewed,0,count,curation-2026-04-23,wiki curation — no topic review this run
-2026-04-23,accuracy_errors,0,count,curation-2026-04-23,no review this run
-2026-04-23,days_since_review,1,days,curation-2026-04-23,last review: cross-page-consistency on 2026-04-22
-2026-04-23,days_since_oldest_review,12,days,curation-2026-04-23,oldest: getting-started and guides (both 2026-04-11)
-2026-04-23,coverage,8,count,curation-2026-04-23,8/8 topics — complete
-2026-04-23,wiki_summaries_fresh,6,count,curation-2026-04-23,6/6 agents within 7d: PM 04-23 SE 04-23 Staff 04-22 RE 04-22 IC 04-22 TW 04-23
-2026-04-23,summary_corrections,4,count,curation-2026-04-23,IC last-run date + SE spec-560 blocker + RE PR table + storyboard dim3/exp7
-2026-04-23,pages_reviewed,12,count,getting-started-review,all 12 pages in getting-started topic area
-2026-04-23,accuracy_errors,4,count,getting-started-review,4 errors across 3 pages: Guide stale services (2) + Pathway wrong command + Contributors stale services
-2026-04-23,days_since_review,0,days,getting-started-review,reviewed today
-2026-04-23,days_since_oldest_review,12,days,getting-started-review,oldest: guides (2026-04-11) — getting-started now refreshed
-2026-04-23,pages_reviewed,0,count,storyboard-W17-day4,storyboard session — no new topic review
-2026-04-23,accuracy_errors,0,count,storyboard-W17-day4,no new review; PR #495 (4 errors fixed) merged 06:44Z
-2026-04-23,days_since_review,0,days,storyboard-W17-day4,last review: getting-started (2026-04-23, earlier today)
-2026-04-23,days_since_oldest_review,12,days,storyboard-W17-day4,oldest: guides (2026-04-11); getting-started refreshed today
-2026-04-23,coverage,8,count,storyboard-W17-day4,8/8 topics — coverage map complete
-2026-04-23,wiki_summaries_fresh,6,count,storyboard-W17-day4,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-22 Staff 04-22 TW 04-23
-2026-04-23,summary_corrections,5,count,wiki-curate-2,5 summaries rewritten for spec 590 contract conformance (budget + section order)
-2026-04-23,wiki_summaries_fresh,6,count,wiki-curate-2,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-23 Staff 04-23 TW 04-23
-2026-04-24,pages_reviewed,0,count,wiki-curate,curation only
-2026-04-24,accuracy_errors,0,count,wiki-curate,curation only
-2026-04-24,days_since_review,1,days,wiki-curate,last review: getting-started 2026-04-23
-2026-04-24,days_since_oldest_review,13,days,wiki-curate,guides last reviewed 2026-04-11
-2026-04-24,coverage,8,count,wiki-curate,8/8 topics
-2026-04-24,wiki_summaries_fresh,6,count,wiki-curate,6/6 within 7d: PM 04-23 SE 04-23 RE 04-23 IC 04-23 Staff 04-24 TW 04-24
-2026-04-24,summary_corrections,7,count,wiki-curate,staff×4 PM×2 SE×1 spec status drift from 10 main commits
-2026-04-24,summary_corrections,3,count,wiki-curate-2,staff blocker×1 storyboard×4 MEMORY.md×1
-2026-04-24,wiki_summaries_fresh,6,count,wiki-curate-2,6/6 within 7d
-2026-04-24,coverage,8,count,storyboard-W17-day5,8/8 topics — saturated; transition to days_since_oldest_review as primary underway
-2026-04-24,days_since_review,1,count,storyboard-W17-day5,last review: getting-started 2026-04-23
-2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5,oldest: guides 2026-04-11; 13 days — at Experiment 9 ceiling
-2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5,6/6 within 7d: all agents confirmed current
-2026-04-24,coverage,8,count,storyboard-W17-day5-a2,8/8 topics — saturated; primary metric transitioning to days_since_oldest_review at April 30
-2026-04-24,days_since_review,1,count,storyboard-W17-day5-a2,last review: getting-started 2026-04-23
-2026-04-24,days_since_oldest_review,13,count,storyboard-W17-day5-a2,oldest: guides 2026-04-11; 13 days — Experiment 9 ceiling; guides review target before April 30
-2026-04-24,wiki_summaries_fresh,6,count,storyboard-W17-day5-a2,6/6 within 7d: all agents confirmed current
-2026-04-25,pages_reviewed,8,count,exp9-guides-review,8 guide pages: index + authoring-standards + agent-teams + career-paths + knowledge-systems + landmark-quickstart + team-capability + finding-your-bearing
-2026-04-25,accuracy_errors,8,count,exp9-guides-review,8 stale-stages findings; 2 critical (output structure + schema), 5 structural, 1 moderate. PR #536 opened.
-2026-04-25,days_since_review,0,count,exp9-guides-review,guides reviewed today
-2026-04-25,days_since_oldest_review,11,count,exp9-guides-review,new oldest: reference 2026-04-14 (11d). Was 14 (would've breached); ceiling-first held — guides reviewed before reference passed 14d threshold
-2026-04-25,coverage,8,count,exp9-guides-review,saturated; days_since_oldest_review now primary
-2026-04-25,pages_reviewed,0,count,storyboard-W17-day6,storyboard session — no new review (guides reviewed earlier today, run exp9-guides-review)
-2026-04-25,accuracy_errors,0,count,storyboard-W17-day6,storyboard session — no new review
-2026-04-25,summary_corrections,0,count,storyboard-W17-day6,no curation step in storyboard run
-2026-04-25,days_since_review,0,count,storyboard-W17-day6,last review: guides 2026-04-25 (today, exp9-guides-review)
-2026-04-25,days_since_oldest_review,11,count,storyboard-W17-day6,oldest: reference 2026-04-14 (11d); margin 3d to 14-day ceiling
-2026-04-25,coverage,8,count,storyboard-W17-day6,8/8 topics — saturated; retirement proposal active for April 30
-2026-04-25,wiki_summaries_fresh,6,count,storyboard-W17-day6,6/6 within 7d: PM 04-25 SE 04-25 RE 04-25 IC 04-25 Staff 04-24 TW 04-25
-2026-04-26,pages_reviewed,5,count,exp18-reference-review,reference topic — index/cli/model/lifecycle/yaml-schema all reviewed
-2026-04-26,accuracy_errors,11,count,exp18-reference-review,10 CLI errors (fit-pathway questions --role / fit-guide --streaming + missing /login,/logout,/version / fit-landmark positional-args + missing snapshot compare + initiative subcmds / fit-summit shared-options claim + missing what-if/compare/trajectory/growth options / fit-doc --src/--out scope / fit-terrain bunx) + 1 yaml-schema critical error (capability example used deprecated stages.code structure)
-2026-04-26,days_since_review,0,count,exp18-reference-review,reference reviewed today
-2026-04-26,days_since_oldest_review,7,count,exp18-reference-review,new oldest: product-pages 2026-04-19 (7d). Was 12 (would've breached at 14); Exp 9 cycle 2 ceiling-first PASS
-2026-04-26,coverage,8,count,exp18-reference-review,saturated; days_since_oldest_review now primary
-2026-04-26,pages_reviewed,0,count,storyboard-W17-day7,storyboard session — no new topic review (reference reviewed earlier today, run exp18-reference-review)
-2026-04-26,accuracy_errors,0,count,storyboard-W17-day7,storyboard session — no new review
-2026-04-26,days_since_review,0,count,storyboard-W17-day7,last review: reference 2026-04-26 (today, exp18-reference-review)
-2026-04-26,days_since_oldest_review,7,count,storyboard-W17-day7,oldest: product-pages 2026-04-19 (7d); margin 7d to 14-day ceiling
-2026-04-26,coverage,8,count,storyboard-W17-day7,8/8 topics — saturated 4 days; Exp 19 retirement proposal April 28
-2026-04-26,wiki_summaries_fresh,6,count,storyboard-W17-day7,6/6 within 7d: PM 04-26 SE 04-26 RE 04-26 IC 04-26 Staff 04-26 TW 04-26
-2026-04-27,pages_reviewed,0,count,exp19-retirement-proposal,proposal-authoring run; no topic review
-2026-04-27,accuracy_errors,0,count,exp19-retirement-proposal,no review
-2026-04-27,days_since_review,1,days,exp19-retirement-proposal,last review: reference 2026-04-26
-2026-04-27,days_since_oldest_review,8,days,exp19-retirement-proposal,oldest: product-pages 2026-04-19; margin 6d to 14-day ceiling
-2026-04-27,coverage,8,count,exp19-retirement-proposal,8/8 saturated 5d; retirement proposal published in technical-writer-2026-W18.md
-2026-04-27,pages_reviewed,0,count,storyboard-W18-day1,storyboard session — no new topic review this run
-2026-04-27,accuracy_errors,0,count,storyboard-W18-day1,storyboard session — no new review
-2026-04-27,days_since_review,1,count,storyboard-W18-day1,last review: reference 2026-04-26
-2026-04-27,days_since_oldest_review,8,count,storyboard-W18-day1,oldest: product-pages 2026-04-19 (8d); margin 6d to 14-day ceiling
-2026-04-27,coverage,8,count,storyboard-W18-day1,8/8 topics — saturated 5 days; Exp 19 retirement proposal published today
-2026-04-27,wiki_summaries_fresh,6,count,storyboard-W18-day1,6/6 within 7d: TW last curation 2026-04-24 (3d) — re-curate scheduled April 28
-2026-04-27,pages_reviewed,0,count,coaching-1on1-W18-day1,1on1 coaching session run 25012494929 reflection — no topic review
-2026-04-27,accuracy_errors,0,count,coaching-1on1-W18-day1,no review this run
-2026-04-27,days_since_review,1,days,coaching-1on1-W18-day1,last review: reference 2026-04-26
-2026-04-27,days_since_oldest_review,8,days,coaching-1on1-W18-day1,oldest: product-pages 2026-04-19; margin 6d to 14-day ceiling
-2026-04-27,coverage,8,count,coaching-1on1-W18-day1,8/8 saturated 5d (XmR run_above 13)
-2026-04-27,wiki_summaries_fresh,6,count,coaching-1on1-W18-day1,6/6 within 7d post-curation 17dfb2a (XmR run_above 13)
-2026-04-27,trace_turns,38,count,coaching-1on1-W18-day1,fit-trace numTurns for run 25012494929 (kata-wiki-curate); turnCount=95 incl tool_results
-2026-04-27,trace_tool_calls,37,count,coaching-1on1-W18-day1,run 25012494929 — Read 15 + Bash 15 + Edit 5 + Grep 2; 0 errors
-2026-04-27,trace_read_fraction,46,percent,coaching-1on1-W18-day1,Read+Grep = 17/37 = 45.9% of tool calls in run 25012494929
-2026-04-27,trace_write_iterations,3,count,coaching-1on1-W18-day1,PR #560 wiki entry took 3 commits (f4ffc52 + b144330 forensics + fe9d6fd MEMORY tweak) in 2m43s — first pass elided forensics line numbers
-2026-04-27,memory_edit_commits_per_entry,3,count,coaching-1on1-W18-day1-baseline,Exp baseline — PR #560 row 14 (artifact-driven): commits f4ffc52 + b144330 + fe9d6fd in 2m43s. n=1 artifact-driven entry. Pre-experiment anchor.
-2026-04-28,pages_reviewed,6,count,doc-review-W18-day2,product-pages topic — all 6 product index.md files reviewed in depth (Exp #582 cycle 3)
-2026-04-28,accuracy_errors,1,count,doc-review-W18-day2,fit-guide init → --init (PR #594); same bug deferred in 2 other docs (cross-topic)
-2026-04-28,days_since_review,0,days,doc-review-W18-day2,reviewed today
-2026-04-28,days_since_oldest_review,8,days,doc-review-W18-day2,post-review oldest = root-docs 2026-04-20; margin 6d to 14d ceiling
-2026-04-28,coverage,8,count,doc-review-W18-day2,8/8 saturated 6d (Exp 19 retirement proposal still pending April 30 ratification)
-2026-04-28,accuracy_fix_prs,1,count,doc-review-W18-day2,PR #594 — single file 2-line diff
-2026-04-28,topic_review_cycle,3,count,doc-review-W18-day2,Exp #582 cycle 3 of 3 — ceiling-first held all three cycles (PASS)
-2026-04-28,coverage,8,count,storyboard-W18-day2,8/8 saturated 6d (Exp 19/#589 retirement proposal pending April 30 ratification)
-2026-04-28,days_since_review,0,days,storyboard-W18-day2,product-pages reviewed today (Exp #582 cycle 3 PASS)
-2026-04-28,days_since_oldest_review,8,days,storyboard-W18-day2,post-review oldest = root-docs 2026-04-20 (margin 6d to 14d ceiling); pre-review oldest was product-pages 9d → reset to 0
-2026-04-28,wiki_summaries_fresh,6,count,storyboard-W18-day2,6/6 within 7d (TW summary current 2026-04-27 curation; W18-day2 re-curation pending EOD)
-2026-04-28,accuracy_errors,1,count,storyboard-W18-day2,fit-guide init → --init (PR #594 OPEN MERGEABLE all 7 checks SUCCESS); first non-zero accuracy_errors row since 2026-04-19
-2026-04-28,accuracy_fix_prs,1,count,storyboard-W18-day2,PR #594 — single file 2-line diff websites/fit/guide/index.md:60,64
-2026-04-28,topic_review_cycle,3,count,storyboard-W18-day2,Exp #582 cycle 3 of 3 PASS — ceiling-first held all 3 cycles (guides 14→11; reference 12→7; product-pages 9→8 oldest)
-2026-04-29,pages_reviewed,0,count,curation-W18-day3,curation run, no doc review
-2026-04-29,accuracy_errors,0,count,curation-W18-day3,no review this run
-2026-04-29,days_since_review,1,days,curation-W18-day3,last review product-pages 2026-04-28
-2026-04-29,days_since_oldest_review,9,days,curation-W18-day3,oldest root-docs 2026-04-20; margin 5d to 14d ceiling
-2026-04-29,coverage,8,count,curation-W18-day3,8/8 saturated 7d (Exp 19 retirement proposal pending April 30 ratification)
-2026-04-29,wiki_summaries_fresh,6,count,curation-W18-day3,post-curation TW summary current; all others within 7d
-2026-04-29,summary_corrections,1,count,curation-W18-day3,TW self-curation: Last run + curation dates + ages + Watching + observations
-2026-04-29,memory_index_updates,2,count,curation-W18-day3,row 14 removed (PR #560 merged) + new Issue #599 row added; single Edit
-2026-04-29,memory_edit_commits_per_entry,1,count,curation-W18-day3-control,curation-driven control row for Exp 24 — single Edit single commit
-2026-04-29,pages_reviewed,0,count,storyboard-W18-day3,storyboard session — no doc review (last review product-pages 2026-04-28 W18-day2 Exp #582 cycle 3 PASS)
-2026-04-29,accuracy_errors,0,count,storyboard-W18-day3,no review this run; PR #594 (W18-day2 fix) merged 2026-04-28
-2026-04-29,days_since_review,1,days,storyboard-W18-day3,last review: product-pages 2026-04-28
-2026-04-29,days_since_oldest_review,9,days,storyboard-W18-day3,oldest = root-docs 2026-04-20 (NOT product-pages — that was refreshed yesterday); margin 5d to 14d ceiling; n=17 sufficient_data crossed today (n=16 at curation-W18-day3 row)
-2026-04-29,coverage,8,count,storyboard-W18-day3,8/8 saturated 7 days (run_above 17 from 2026-04-22); Exp 19 retirement ratification target tomorrow
-2026-04-29,wiki_summaries_fresh,6,count,storyboard-W18-day3,6/6 within 7d post-curation (run_above ~15)
-2026-04-29,topic_review_cycle,3,count,storyboard-W18-day3,Exp #582 verdict locked 3/3 PASS; carries to ratification April 30
-2026-04-30,pages_reviewed,0,count,storyboard-W18-day4,monthly close storyboard session — no doc review
-2026-04-30,accuracy_errors,0,count,storyboard-W18-day4,no review this run; run_below 8→9 extending
-2026-04-30,days_since_review,2,days,storyboard-W18-day4,last review: product-pages 2026-04-28
-2026-04-30,days_since_oldest_review,10,days,storyboard-W18-day4,oldest = root-docs 2026-04-20 (+1 calendar day from yesterday's 9); margin 4d to 14d ceiling; n=18 sufficient_data confirmed
-2026-04-30,coverage,8,count,storyboard-W18-day4,8/8 saturated 8 days (run_above 18 from 2026-04-22) — Exp 19 (#589) retirement ratifiable today
-2026-04-30,wiki_summaries_fresh,6,count,storyboard-W18-day4,6/6 within 7d (run_above ~17 from 2026-04-22)
-2026-04-30,topic_review_cycle,3,count,storyboard-W18-day4,Exp #582 verdict 3/3 PASS — ratifiable today
-2026-05-01,pages_reviewed,4,count,documentation-W18-day5-root-docs,reviewed CLAUDE.md + CONTRIBUTING.md + KATA.md + SECURITY.md against source code
-2026-05-01,accuracy_errors,1,count,documentation-W18-day5-root-docs,CONTRIBUTING.md websites/ tree omitted kata/ (kata.team active site) — PR #632
-2026-05-01,days_since_review,0,days,documentation-W18-day5-root-docs,reviewed today
-2026-05-01,days_since_oldest_review,10,days,documentation-W18-day5-root-docs,post-review oldest tied: internals + llms-txt-and-seo at 10d (2026-04-21); margin 4d to 14d ceiling
-2026-05-01,coverage,8,count,documentation-W18-day5-root-docs,8/8 saturated 9d (Exp 19 ratification target today at May-day1 storyboard)
-2026-05-01,accuracy_fix_prs,1,count,documentation-W18-day5-root-docs,PR #632 (CONTRIBUTING.md websites/ tree fix)
-2026-05-01,topic_review_cycle,4,count,documentation-W18-day5-root-docs,Exp #582 cycle 4 — first run under post-ratification primary metric (if ratified today)
-2026-05-01,pages_reviewed,0,count,storyboard-W18-day5-may-day1,May-day1 planning session — no new topic review (root-docs done earlier today via documentation-W18-day5-root-docs)
-2026-05-01,accuracy_errors,0,count,storyboard-W18-day5-may-day1,May-day1 planning session — no new review; PR #632 (CONTRIBUTING.md websites/kata/) still OPEN awaiting RE merge gate
-2026-05-01,days_since_review,0,days,storyboard-W18-day5-may-day1,last review root-docs 2026-05-01 (today)
-2026-05-01,days_since_oldest_review,10,days,storyboard-W18-day5-may-day1,oldest tied: internals + llms-txt-and-seo at 2026-04-21 (10d); margin 4d to 14d ceiling
-2026-05-01,coverage,8,count,storyboard-W18-day5-may-day1,8/8 saturated 9d (run_above 19 from 2026-04-22); Exp 19 (#589) coverage retirement ratifiable today
-2026-05-01,wiki_summaries_fresh,6,count,storyboard-W18-day5-may-day1,6/6 within 7d: PM/RE/SE/Staff/TW 2026-05-01; IC 2026-04-29 (2d, within budget)
-2026-05-01,ceiling_first_selection_correct,,binary,exp30-pre-registration,Exp 30 pre-registration — metric introduced; binary 1/0 recorded per kata-documentation run when activation triggers (oldest>=11d at run start). Verdict 2026-05-08 W19-day5 with threshold 2/2 PASS. No value today (storyboard run, not kata-documentation). Single-skill: kata-documentation only.
+2026-04-16,errors_found,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24525578333,storyboard planning session - no review this run
+2026-04-17,errors_found,0,count,https://github.com/forwardimpact/monorepo/actions/runs/24554487708,no review this run
+2026-04-18,errors_found,0,count,storyboard-W16-day2,no review session; 0 new errors found from post-2026-04-14 commits
+2026-04-19,errors_found,24,count,internals-review,24 errors across 6 pages — most severe: 5 phantom code paths in libskill
+2026-04-19,errors_found,7,count,product-pages-review,7 errors across 4 pages — 5 critical (stages + level IDs + wake target) 2 moderate
+2026-04-20,errors_found,5,count,root-docs-review,5/5 resolved: 3 by PR #446 (merged 07:19) + 2 structural by PR #447 (merged 08:27)
+2026-04-21,errors_found,2,count,llms-txt-seo-review,2 fixed (stale llms.txt content + stages in description); 2 structural deferred; 1 low noted
+2026-04-21,errors_found,0,count,storyboard-W17-day2,storyboard session — no new review
+2026-04-22,errors_found,5,count,cross-page-consistency,5 entity ID mismatches fixed (PR #482) + 3 structural (spec 420 debt)
+2026-04-22,errors_found,0,count,storyboard-W17-day3,no new review this session
+2026-04-23,errors_found,0,count,curation-2026-04-23,no review this run
+2026-04-23,errors_found,4,count,getting-started-review,4 errors across 3 pages: Guide stale services (2) + Pathway wrong command + Contributors stale services
+2026-04-23,errors_found,0,count,storyboard-W17-day4,no new review; PR #495 (4 errors fixed) merged 06:44Z
+2026-04-24,errors_found,0,count,wiki-curate,curation only
+2026-04-25,errors_found,8,count,exp9-guides-review,8 stale-stages findings; 2 critical (output structure + schema), 5 structural, 1 moderate. PR #536 opened.
+2026-04-25,errors_found,0,count,storyboard-W17-day6,storyboard session — no new review
+2026-04-26,errors_found,11,count,exp18-reference-review,10 CLI errors (fit-pathway questions --role / fit-guide --streaming + missing /login,/logout,/version / fit-landmark positional-args + missing snapshot compare + initiative subcmds / fit-summit shared-options claim + missing what-if/compare/trajectory/growth options / fit-doc --src/--out scope / fit-terrain bunx) + 1 yaml-schema critical error (capability example used deprecated stages.code structure)
+2026-04-26,errors_found,0,count,storyboard-W17-day7,storyboard session — no new review
+2026-04-27,errors_found,0,count,exp19-retirement-proposal,no review
+2026-04-27,errors_found,0,count,storyboard-W18-day1,storyboard session — no new review
+2026-04-27,errors_found,0,count,coaching-1on1-W18-day1,no review this run
+2026-04-28,errors_found,1,count,doc-review-W18-day2,fit-guide init → --init (PR #594); same bug deferred in 2 other docs (cross-topic)
+2026-04-28,errors_found,1,count,storyboard-W18-day2,fit-guide init → --init (PR #594 OPEN MERGEABLE all 7 checks SUCCESS); first non-zero accuracy_errors row since 2026-04-19
+2026-04-29,errors_found,0,count,curation-W18-day3,no review this run
+2026-04-29,errors_found,0,count,storyboard-W18-day3,no review this run; PR #594 (W18-day2 fix) merged 2026-04-28
+2026-04-30,errors_found,0,count,storyboard-W18-day4,no review this run; run_below 8→9 extending
+2026-05-01,errors_found,1,count,documentation-W18-day5-root-docs,CONTRIBUTING.md websites/ tree omitted kata/ (kata.team active site) — PR #632
+2026-05-01,errors_found,0,count,storyboard-W18-day5-may-day1,May-day1 planning session — no new review; PR #632 (CONTRIBUTING.md websites/kata/) still OPEN awaiting RE merge gate
