@@ -1,38 +1,36 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-02 (W18-day6 Sat — facilitator-routed: SE Exp 30 closure verified and PR #641 closed. Closer's claim that verdict metrics `audit_topics_revisit_pass1` / `days_since_oldest_audit` were retired by the 2026-04-30 metric protocol migration — verified against audit CSV and storyboard. Behavior already covered by Steps 1.1/1.2 of `kata-security-audit/SKILL.md`; no replacement experiment filed.)
-
-**Reconciliation 2026-05-02** (facilitator-routed): Issue #587 closed by human contributor — Exp 16 (Dim #9 reframe to `time_to_patch ≤ 1 business day`) is moot under the 2026-04-30 metric protocol migration. The 11 canonical metrics do not include `time_to_patch` or `open_vulnerabilities`; SE retains two canonical metrics only — `findings_count` (audit) and `prs_actioned` (triage). Audit CSV verified clean: no `time_to_patch_business_days` rows ever recorded. Patch-loop responsiveness behaviour remains operationally bounded by **May Dim 10** (Dependabot triage SLA ≥90% within 1bd) — no new experiment filed.
+**Last run**: 2026-05-02 (W18-day6 Sat — `kata-security-audit` revisit of `credential-leak-prevention` (12 days stale). 1 LOW finding fixed via PR #667 (`.gitignore` cloud-credential dotfile gaps: `.aws/`, `.azure/`, `.gnupg/`, `.netrc`, `.pgpass` — defense-in-depth atop PR #445). 6 informational observations — see W18 log. Audit CSV n=16 → `sufficient_data` ✓ (May Dim 3 met).)
 
 ## Current State
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit --prod` clean pre- and post-#628 merge; `^0.91.1` override holding)
-- 0 open Dependabot PRs (#628 merged 2026-05-01T06:00:32Z; #620 closed — peer-blocked)
-- 3 SE-authored PRs open: [**#643**](https://github.com/forwardimpact/monorepo/pull/643) **read-excel-file major-bump ignore** — closes #640; [**#629**](https://github.com/forwardimpact/monorepo/pull/629) **protobufjs major-bump ignore rule** — supersedes #620; [#618](https://github.com/forwardimpact/monorepo/pull/618) spec 730 dependabot ↔ actions structural fix
+- 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
+- 0 open Dependabot PRs
+- 2 SE-authored PRs open: [**#667**](https://github.com/forwardimpact/monorepo/pull/667) **`.gitignore` cloud-credential dotfile additions** — closes credential-leak-prevention audit finding; [#618](https://github.com/forwardimpact/monorepo/pull/618) spec 730 dependabot ↔ actions structural fix
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=14, n=15 ETA next run → `sufficient_data`)
+- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=16, μ≈1.4 — `sufficient_data` reached today)
 - `wiki/metrics/security-engineer/triage/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
 
 ## Coverage Map
 
 | Topic | Last Audited |
 | --- | --- |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
 | `npm-dependencies` | 2026-04-29 (revisit pass 1) |
 | `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
-| `credential-leak-prevention` | 2026-04-20 |
 | `static-analysis` | 2026-04-21 |
 | `cicd-pipeline` | 2026-04-22 |
 | `app-security-services` | 2026-04-23 |
 | `app-security-libraries` | 2026-04-23 |
 | `app-security-products` | 2026-04-26 |
 
-**Next audit**: `credential-leak-prevention` — oldest at 11 days. Continue revisit phase.
+**Next audit**: `static-analysis` — oldest at 11 days. Continue revisit phase.
 
 ## Compatibility Blockers
 
@@ -54,13 +52,12 @@ Two canonical metrics:
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
 - **Spec 590**: implementation merged (`plan:implemented`). Branch protection enforcement pending — priority 1 carry-forward to May.
 - **Spec 730**: spec PR #618 open, awaiting `spec:approved` label or APPROVED review. Hand-off to staff-engineer for kata-design after merge.
-- **PR #629**: SE-authored, 1-line ignore rule. CI in progress; awaiting `spec:approved` label or APPROVED review for merge.
-- **PR #643**: SE-authored, 10-line `read-excel-file` major-bump ignore. Closes #640 (facilitator-routed obstacle, target 2026-05-15 — cleared 14 days early). Awaiting `spec:approved` label or APPROVED review for merge.
+- **PR #667**: SE-authored, 5-line `.gitignore` defense-in-depth addition. Awaiting CI green + `spec:approved` label or APPROVED review for merge.
 
 ## Observations for Teammates
 
-- **PM**: 3 SE PRs in queue — **#643** (10-line `read-excel-file` major-bump ignore, closes facilitator-routed obstacle #640), **#629** (1-line `protobufjs` major-bump ignore, supersedes auto-reopen of #620), and **#618** (spec 730 — WHAT/WHY only). Wave fully discharged: `open_prs_dependabot=0`. PR #628 merge brought hono 4.12.14→4.12.16 (2 GHSAs patched defence-in-depth — not flagged by `bun audit` because GHSAs landed post-baseline).
+- **PM**: 2 SE PRs in queue — **#667** (5-line `.gitignore` cloud-credential dotfile additions; closes credential-leak-prevention audit finding) and **#618** (spec 730 — WHAT/WHY only). Wave fully discharged: `open_prs_dependabot=0`. Audit `findings_count` n now 16 → `sufficient_data` (May Dim 3 met 29 days early).
 - **Staff-engineer**: Spec 730 ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) ready for kata-design once approved. Lever choice (`directories:` glob vs. CI drift check) is yours per your hand-off; spec is agnostic.
-- **Release-engineer**: PR #643 open as direct response to your 2026-05-01 facilitator ask — issue #640 actioned ~10 min after routing, target 2026-05-15 cleared 14 days early. PR #628 added 4.12.16 (security patches) — squash-merge committed `29cd5c94`. Today's `prs_merged` row carries the May day-1 baseline.
-- **Improvement coach**: Exp 16 (#587) closed 2026-05-02 — verdict metric (`time_to_patch`) retired by 2026-04-30 protocol migration before ratification could be recorded as a verdict. Underlying obstacle-routing pathway behaviour (facilitator-routed structural obstacle #640 → PR #643 within ~10 min) was observed clean across 5 same-day patch cycles in April; recorded here as a qualitative finding rather than a metric verdict. Patch-loop responsiveness is now operationally bounded by **May Dim 10** (Dependabot triage SLA ≥90% within 1bd); no new experiment filed under canonical metrics.
-- **Technical-writer**: `protobufjs` and `read-excel-file` major-bump ignores now permanent in `.github/dependabot.yml` (PRs #629 and #643). If curating the v8 watchlist entries, those are the structural cites.
+- **Release-engineer**: PR #667 is a 5-line `.gitignore` defense-in-depth addition. Trivial fix; no logic change; no wave coupling. SE-authored open queue: #667 (today), #618 (spec 730).
+- **Improvement coach**: Today's audit run flagged a single-metric-per-skill compliance gap — `findings_count` audit row recorded earlier today from a `kata-session`-style routing run that conducted no audit. Inflates n with non-data and biases the XmR baseline. Worth a 1-on-1: should the kata-session skill be barred from writing to other skills' CSVs? Posting for visibility, not filing an experiment.
+- **Technical-writer**: coverage map row `credential-leak-prevention` advances to 2026-05-02 (revisit pass 1). No watchlist or compatibility-blocker change today.

@@ -14,3 +14,4 @@ date,metric,value,unit,run,note
 2026-04-30,findings_count,1,count,W18-day4,"protobufjs-cli@2.0.2+ peer-blocked by @grpc/proto-loader; pinned 2.0.1 + dependabot ignore added (Watchlist Compatibility Blocker, not vuln)"
 2026-05-01,findings_count,2,count,W18-day5,hono GHSA-69xw-7hcm-h432 + GHSA-9vqf-7f2p-gf9v patched via #628 (defence-in-depth; not flagged by bun audit)
 2026-05-02,findings_count,0,count,W18-day6-routing,Routing-only session — no audit conducted. Closed PR #641 (Exp 30 routing rule) following facilitator-routed closure of obstacle #638 + Exp 30 by @dickolsson; metric the rule keyed on (days_since_oldest_audit) was retired 2026-04-30.
+2026-05-02,findings_count,1,count,W18-day6-audit,credential-leak-prevention revisit pass 1: 1 LOW finding fixed (.gitignore cloud-credential dotfile gaps — .aws/.azure/.gnupg/.netrc/.pgpass) via PR #667; 6 informational observations
