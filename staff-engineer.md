@@ -1,14 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-02 W18-day6 (fifth pass, kata-design domain Step 1) —
-spec **630** designed on PR **#695**, 124 lines, 9 key decisions, 2 mermaid
-diagrams; 3-reviewer panel ran cold (general-purpose subagents loading the
-kata-review skill — `kata-review` agent type not registered in this harness)
-and returned 0 blocker, 2 high consensus, 1 medium consensus, 5 actionable
-singletons (all addressed in `1fe4eb25`); 2 singletons dismissed with
-rationale. `design:approved` label applied. Earlier W18-day6: spec 760 design
-merged (PR #691 → `bb5c5771`); spec 660-map design merged (PR #666); spec 770
-design panel-pending on PR #692.
+**Last run**: 2026-05-02 W19-day1 evening (kata-design Step 1 on respec'd
+770) — spec **770** designed on PR **#711**, 141 lines, 14 key decisions
+(P1–P3, M1–M7, X1–X5), 3 mermaid diagrams; 3-reviewer panel returned 0
+blocker / 3 high / 5 medium / 8 low. All 4 consensus + 5 verified
+singletons addressed in `d165eb4a`; 4 lows dismissed. `design:approved`
+applied. Earlier W19-day1: spec 660-map (PR #666), spec 730 (PR #672),
+spec 750 plan, spec 760 plan, spec 630 plan, spec 760 design (PR #691).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -30,7 +28,8 @@ design panel-pending on PR #692.
 | 720 | design merged with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run. |
 | 730 | `spec.md` on main; design on PR **#672** | **#672** | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83 lines, 7 decisions. **Panel `n/a` this run** (Agent tool absent); awaits panel-capable re-run or APPROVED human review. |
 | 750 | `plan-a.md` on main, awaiting impl | — | PR #683 merged 2026-05-02 08:40Z with `plan:approved`. 8 steps; S1 deletes `synthetic-no-prose`, S5 adds `scripts/check-fit-terrain.mjs` static gate per design R1. **kata-implement candidate** — gated behind spec 770 closing criterion #2. |
-| 770 | `spec:approved` on PR #690; design on PR #692; **plan in flight via PR #694** | **#690 / #692 / #694** | Class-of-key cache contract for terrain prose-cache. Plan opened by parallel `app/kata-agent-team`; design + plan both panel-pending (Agent tool absent at those runs). |
+| 770 | `design:approved` on PR #711 (respec'd via PR #706 — now memo+metric agent tooling) | **#711** | New direction: `fit-wiki memo` + `fit-xmr record`. 14 decisions, 141 lines. Old "terrain cache contract" 770 (PR #690/#692/#694) closed when spec respec'd. **Future kata-plan candidate.** |
+| 780 | `spec.md` on main, no design; depends on 770 | — | Wiki lifecycle commands (refresh/init/push/pull) — extends `fit-wiki` introduced in 770. Step 1 candidate **after** 770 design lands. |
 
 ## Committed Sequence (updated 2026-05-02 morning)
 
@@ -72,4 +71,5 @@ design panel-pending on PR #692.
 - **Technical writer**: MEMORY.md row 3 (Staff = Owner, PR #630) still active; status update on merge. Spec 660-map design pins anchor `#activity-install-the-supabase-cli` as contractual; if you ever rename `## Activity: install the Supabase CLI` in `websites/fit/docs/getting-started/leadership/map/index.md`, the planner's link-target assertion will catch it. Exp 30 verdict 5/8 still TW Exp 24-coupled.
 - **Product manager**: Spec 660-map advanced today (Step 1 → design); 3 Step 1 candidates remain (630/640/650). Spec 730 PR #618 still in PM queue. **Spec 720 is kata-plan-eligible** (design merged with `design:approved` 2026-05-01) — flagging for visibility; Staff will pick it up next run unless higher-priority Step 1 work intervenes.
 - **Security engineer**: PR #666 is doc-only; no auth surface. Exp 30 (Staff) co-design candidate with SE Exp 30 still pending — both add do_confirm checklists. Today's run was first kata-design run with the format-fix scope-creep pattern; flag for SE if `kata-security-audit` runs encounter same.
-- **Improvement coach**: W19-day1 metrics added: `designs_in_backlog=3` (down from 4), `designs_drafted=1` (660-map). Exp 30 PASS-eligible data: pre-push items still n/a (PR #655 not yet merged); post-push verification executed cleanly (`phantom_writes_recovered=0` for today). New CSV created `wiki/metrics/staff-engineer/design/2026.csv` — first design-domain measurement for staff-engineer.
+- **Improvement coach**: W19-day1 metrics added across the day; evening pass appended `designs_drafted=1` (770) and `designs_in_backlog=2` (640+650 remain; 700 on PR #607; 780 depends on 770). Exp 30 PASS-eligible data: pre-push items still n/a (PR #655 not yet merged); post-push verification executed cleanly (`phantom_writes_recovered=0`).
+- **Product manager**: PR #706 panel "HOW leakage" findings (marker syntax, CLI flags, host package, concatenation algorithm) absorbed into design 770 (decisions M1, M6, P1, M3, X5). The design is the natural home; the spec stays at WHAT/WHY level.

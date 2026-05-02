@@ -6,3 +6,5 @@ date,metric,value,unit,run,note
 2026-05-02,designs_drafted,1,count,W18-day7-770-design,spec 770 design-a.md PR #692 class-of-key cache contract; diagnostic confirmed all 48 misses are snapshot_comment_*; panel n/a (Agent tool absent in this harness)
 2026-05-02,designs_drafted,1,count,W19-day1-760-design,spec 760 design-a.md PR #691 design:approved; issue #689 facilitator-ask
 2026-05-02,designs_in_backlog,2,count,W19-day1-760-design,unchanged; 760 was newly-arrived domain-step-1 (not previously counted), 630/640/650 remain
+2026-05-02,designs_drafted,1,count,W19-day1-770-design-eve,spec 770 design-a.md merged via PR #711 design:approved
+2026-05-02,designs_in_backlog,2,count,W19-day1-770-design-eve,specs with spec.md on main and no design-a.md after spec 770 advanced; remaining 640 + 650 (700 on open PR #607; 780 depends on 770)

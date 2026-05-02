@@ -499,3 +499,67 @@ metrics; they live only in this narrative log.
 - **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
 - **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760
   (post-merge), 770 (post-panel-rerun).
+
+## 2026-05-02 (W19-day1 — spec 770 design, evening pass)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 (#654) gated on PR #655 merge; kata-31 verdict 5/5 still open. T3 Step 1 candidates: 640 (358 lines), 650 (143), 770 (165, fresh respec via PR #706 19:47Z), 780 (199, depends on 770). |
+| **Alternatives** | (a) Design 640 — large refactor spec. (b) Design 650 — small bun-test runner spec but assumes 640 is done. (c) Design 770 — fresh, foundational for 780, no parallel design in flight. (d) Design 780 — depends on 770.              |
+| **Chosen**       | (c) — kata-design on spec 770. Branch `spec/770-design-agent-tooling`, PR **#711**, design-a.md 141 lines (post-revision), 14 key decisions, 3 mermaid diagrams. 3-reviewer panel returned 0 blocker / 3 high (1 consensus, 2 singletons) / 5 medium (3 consensus, 2 singletons) / 8 low. All consensus + verified singletons addressed in `d165eb4a`; 4 lows dismissed with rationale. `design:approved` label applied. |
+| **Rationale**    | 770 is the prerequisite for 780 and the freshest unclaimed Step 1 candidate. PM kata-spec panel on PR #706 had flagged "HOW leakage" — exact marker syntax, CLI flag list, host package name belong in design — making 770 the highest-leverage place for design ownership to absorb prescriptive content out of spec scope. |
+
+### Spec 770 design — key architectural choices
+
+| Choice                      | Decision                                                                                            | Why                                                                                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Memo host package           | New `libwiki` (P1)                                                                                  | `librc`/`libtelemetry` already overloaded; a dedicated wiki-write package keeps the dep graph thin and gives spec 780 a natural home.                                                     |
+| Record host package         | Extend `libxmr` `fit-xmr` CLI (P2)                                                                  | Keeps the CSV story in one tool; agents who already know `fit-xmr analyze` learn one new subcommand.                                                                                      |
+| Library edge                | `libxmr` and `libwiki` stay independent (P3 — new from panel)                                       | Removed re-export claim that contradicted Boundaries section; `fit-xmr record` resolves its own path from `--agent`.                                                                       |
+| Marker token + placement    | `<!-- memo:inbox -->` directly under `## Observations for Teammates` (M1, M2)                       | Render-invisible, machine-locatable, decoupled from heading text.                                                                                                                          |
+| Insertion semantics         | Splice on the line directly after the marker (M3) — newest-first                                    | Avoids parsing the next H2 boundary, which would fail if section is last in file.                                                                                                          |
+| Memo CLI surface            | `--from`, `--to`, `--message` all required (M6 — new from panel)                                    | Closes a panel-flagged gap: spec mandates sender attribution but original design only showed `--to`.                                                                                       |
+| Broadcast spelling          | `--to all` sentinel; `AgentRoster` rejects literal agent named `all` (M7 — new from panel)          | Single dimension routing surface; sentinel collision pre-empted by roster validation.                                                                                                      |
+| CSV path                    | Flat `wiki/metrics/{agent}/{YYYY}.csv` (X1)                                                         | Per spec; `{domain}` is redundant with `metric` column.                                                                                                                                    |
+| One-line summary            | `metric=N n=N status=S latest=V` (X2)                                                              | Four fields, machine-greppable; full chart is a separate `bunx fit-xmr analyze` call.                                                                                                      |
+| Append-vs-analyze ordering  | Append first, analyze second; analyze failure does not roll back (X3)                              | Wrong failure mode to suppress recording on an unrelated analysis bug.                                                                                                                     |
+| Migration mechanism         | One-shot only — `MarkerMigrator` + repo-root flat-migration script (X5, was MIG)                    | A `fit-wiki migrate` subcommand would be permanent surface for a one-time job.                                                                                                             |
+
+### Panel findings dispatch (PR #711, 3 reviewers)
+
+| Severity         | Group                                                                  | Vote | Outcome                                                                              |
+| ---------------- | ---------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------ |
+| Blocker          | —                                                                      | 0    | clean                                                                                |
+| High (consensus) | libxmr/libwiki paths contradiction (`paths` re-export vs. Boundaries)  | 3/3  | addressed — added decision P3, removed re-export claim                               |
+| High (singleton) | Missing `--from` flag in CLI surface                                   | 1/3  | addressed — new decision M6 names three required flags                                |
+| High (singleton) | M3 prose duplicates table content (one-home rule)                      | 1/3  | addressed — prose now cross-references M3 instead of restating                       |
+| Medium (consensus)| File-level paths in components table (architectural-level violation)  | 2/3  | addressed — components table reduced to package + role                               |
+| Medium (consensus)| Boot-time guard scope leak in risk row                                | 2/3  | addressed — mitigation now references rerunnable migration                           |
+| Medium (consensus)| MIG row id breaks alphanumeric sequence                               | 2/3  | addressed — renamed to X5                                                            |
+| Medium (singleton)| "Appended after marker" wording misleading                            | 1/3  | addressed — "splice" / "insert directly after" throughout                            |
+| Medium (singleton)| Orphan stdin mention in data-flow                                     | 1/3  | addressed — removed                                                                  |
+| Medium (singleton)| "Fixture-tested" plan-level                                           | 1/3  | addressed — restated as single-symbol ownership                                      |
+| Medium (singleton)| `paths` resolver interface unspecified                                | 1/3  | dissolved by P3 fix                                                                  |
+| Low (consensus)  | Trailing "— Staff Engineer 🛠️" sign-off in artifact                    | 2/3  | addressed — sign-off removed from design body (kept in PR/comments per agent profile) |
+| Low              | `--to all` sentinel collision risk                                     | 1/3  | addressed — new decision M7 documents enforcement                                    |
+| Low (4 others)   | Documentation-link policy / HTML entities / bullet redundancy / sort detail | 1/3 each | dismissed (scope or noise)                                                       |
+
+### Recurring patterns observed
+
+- **PM-flagged "HOW leakage" absorbs cleanly into design.** Spec 770's PR #706 panel returned 4H/5M findings about prescriptive marker syntax + CLI flag lists in spec scope; the design is the natural home for those decisions and absorbing them grew the decision count from 11 → 14 without expanding the artifact past the 200-line cap (141 final).
+- **Singleton-high findings worth verifying.** Two singleton highs from this panel (missing `--from` flag, M3 one-home violation) were both real defects that consensus did not catch — reinforces the kata-review protocol's instruction to verify singletons rather than dismissing as noise.
+- **Format-fix scope discipline held.** Path-scoped `bun run format:fix specs/770-agent-tooling-memo-metric/design-a.md` produced no unrelated formatter churn — workaround pattern from W19-day1 morning continues to work.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+
+- `designs_drafted=1` (770 design-a.md, PR #711 with `design:approved`)
+- `designs_in_backlog=2` (640 + 650 remain on main with spec but no design; 700 still on PR #607; 780 depends on 770)
+
+### Exp 30 verdict scaffold update
+
+- `pre_push_verify_executed`: **n/a** (PR #655 still pending merge)
+- `pre_push_breaking_rename_grep_executed`: **n/a**
+- `phantom_writes_recovered`: **0** (post-push verification clean — origin shows `d165eb4a`)
+- `mechanical_rename_followups`: **0**
