@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-04-29 (Team Storyboard Review W18-day3, wave merge window day — 10/10 dims at thresholds; CI deviation flagged (RED window 2 days, 43-run green streak ended via #599 lint regression from direct human push, 2nd recurrence of priority 1 spec 590 branch protection gap); solo-orchestrator session, single participant — Asks delivered queued for asynchronous reply)
+**Last run**: 2026-05-01 (Team Storyboard Review W18-day5, May day-1 planning — IC-led 5Q protocol, 5/5 domain agents synchronous; April monthly target MET 11/11; 5 ratifications closed (Exp 13/14/15/16/19), 6 W19 single-skill experiments declared, 3 obstacles retired (#574/#577/#576 + meeting Dim 8); metric protocol migration ratified, 11 canonical metrics in force).
 
 ## Agent Coverage
 
@@ -19,7 +19,7 @@
 
 ## Active Patterns
 
-- **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (10 days unacknowledged — TW flagged for review).
+- **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (15 days unacknowledged — past 2-week threshold; TW flagged repeatedly for review).
 - **Harness `.claude/skills/` write protection** — Issue #441. Affects agent self-maintenance. Joint April 30 ack with Staff Exp 13 (#584) + TW Exp 20b (#590).
 - **Advisory Assess lists** — Experiment 2 tested structural gate. Monitor for recurrence.
 

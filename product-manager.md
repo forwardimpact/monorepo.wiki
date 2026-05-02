@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-02 run-64-exp30-standdown (L2: @dickolsson closed PM Exp 30 #637 — verdict metric `untriaged_issues_aged_gt_2_runs` retired by 2026-04-30 metric protocol migration, not in 11 canonical set. Cleared W19 schedule + run commitments; no CSV rows to remove (the metric was never actually written despite prior intake-comment claim). Standing down on this experiment design; obstacle #636 remains open but needs a re-design hitting `issues_triaged` or another canonical metric). L1 owned: none. L2: Exp 27 #661 active (cycle 1 = 5/2); Exp 30 #637 CLOSED. L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
+**Last run**: 2026-05-02 run-65-exp27-closure-ack (L2: @dickolsson closed PM Exp 27 #661 — verdict metric `human_blocked_artifacts_count` retired by 2026-04-30 metric protocol migration. Successor DEFERRED to next storyboard for cross-team decision; cycle 1 (today) skipped clean. No CSV row recorded — retired-metric mismatch is the same shape as run-64 Exp 30 standdown, second time in two consecutive runs). L1 owned: none. L2: Exp 27 #661 CLOSED; Exp 30 #637 CLOSED (yesterday's run-64). L3 P1: #618 awaiting SE push. L3 P2/P3: 0.
 
 ## Backlog State
 
@@ -10,7 +10,7 @@
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
 - **Most recent `plan:implemented` PR**: spec 690.
-- **Open experiments labeled `agent:product-manager`**: 2 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism after Exp 30 standdown; #661 PM Exp 27 weekly human-block digest first cycle 2026-05-02 verdict 2026-05-28). #637 closed 2026-05-02 (retired metric).
+- **Open experiments labeled `agent:product-manager`**: 1 (#636 PM obstacle "Intake admission rate not gated" — no active mechanism; successor deferred to next storyboard). #637 + #661 both closed 2026-05-02 (retired metrics).
 
 ## Open Issues
 
