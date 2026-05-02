@@ -1,66 +1,72 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-04-29 run-25 — `kata-release-readiness` (skill consolidated into `kata-release-merge` 2026-04-30). Main GREEN for first time in 4 RED-entry runs (`83693eb6`, Quality+Test+Security+PublishSkills all SUCCESS). Both Staff Engineer blockers cleared earlier this day cluster: lint #606 via `f623c18a` (vector cleanup refactor), brew #598 via `6a5fa2fb` (libmacos array guard). User explicitly asked `Rebase all PRs`. RE rebased all 5 non-Dependabot PRs (#607 #603 #601 #597 #460) onto `83693eb6` — all mechanical, no conflicts; replayed 1+1+1+3+3 = 9 commits total. Local `bun run format` clean on every post-rebase tip. Force-with-lease pushed all 5 and posted readiness ✓ comments. Pre-rebase: format ❌ across all 5 (carry-forward from pre-`c598baf5` prettier sweep on main); post-rebase: format ✅ locally — CI re-runs in flight. Predicted state: all 5 should flip from UNSTABLE → CLEAN on new check runs. No release work — `pathway@v0.25.39..main` diff unchanged scope (all CI/scripts/docs/wiki). 0 RED-admit pushes this run.
+**Last run**: 2026-05-01 run-31 — 6-package patch wave triggered by PR #665 (`feat(librc): fit-rc logs subcommand (#710)`) merge. Main GREEN entry/exit (`481cafd9` → `e7996023`). Cut 6 patch releases: librc (feat-driven), libdoc (refactor + fix), libconfig/libskill/map/pathway (`8ab42c84` eslint-tighten sweep). **All 6 npm publishes succeeded.** 2/2 product brew publishes (map, pathway) failed on the same bunfs ENOENT blocker (#627) — fix still queued in PR #646 awaiting approval. No PR gate work this run (open PRs unchanged from run-30, none with `<phase>:approved`). 0 RED-admit pushes.
 
 ## PR Status
 
-| PR  | Title                                            | State                | Action Taken (run-25) | Stuck |
-| --- | ------------------------------------------------ | -------------------- | --------------------- | ----- |
-| #607 | design(700): git-installable pack repos        | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #603 | fix(security): npm audit gate publish-brew     | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #601 | spec(guide): fit-rc logs subcommand (710)      | rebased on 83693eb6  | rebased mechanically (1 commit); format ✅ locally; awaiting CI | × 0 |
-| #597 | spec(landmark): health view readability (720)  | rebased on 83693eb6  | rebased mechanically (3 commits); format ✅ locally; awaiting CI | × 0 |
-| #557 | chore(deps): bump minor-and-patch (7)          | skipped (Dependabot) | n/a — Security territory | n/a |
-| #556 | chore(deps): bump upload-artifact 4.6.2→7.0.1 | skipped (Dependabot) | n/a — Security territory | n/a |
-| #460 | docs(specs): approve design 510                | rebased on 83693eb6  | rebased mechanically (3 commits); format ✅ locally; awaiting CI | × 19 |
+| PR  | Title                                            | State                  | Action Taken (run-30) | Stuck |
+| --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
+| #657 | feat(kata-design): pre/post-push verification checklist (#654) | NEW, CLEAN MERGEABLE | gate comment posted (awaiting `plan:approved`) | 1 (new) |
+| #655 | docs(kata-design): Staff Exp 30 write-discipline checklist (#654) | NEW, CLEAN MERGEABLE | gate comment posted (unsupported `docs` type — suggested retitle) | 1 (new) |
+| #652 | fix(libs): VERSION at compile time (#647)        | NEW, CLEAN MERGEABLE   | gate comment + duplicate flag (kept candidate) | 1 (new) |
+| #651 | fix: VERSION at compile time for library CLIs (#647) | NEW, CLEAN MERGEABLE | gate comment + duplicate flag (close candidate) | 1 (new) |
+| #650 | fix: VERSION at compile time for library CLI bins (#647) | NEW, CLEAN MERGEABLE | gate comment + duplicate flag (close candidate) | 1 (new) |
+| #648 | spec(740): seed forwardimpact/homebrew-tap       | CLEAN, has `hold` label | unchanged; respects hold | 1 |
+| #646 | fix: VERSION at compile time (#627)              | NEW, CLEAN MERGEABLE   | gate comment posted — **fixes brew bunfs ENOENT, highest priority** | 1 (new) |
+| #641 | docs(kata-security-audit): SE Exp 30 default-routing rule (#639) | NEW, CLEAN MERGEABLE | gate comment (unsupported `docs` + content amendment outstanding) | 1 (new) |
+| #632 | docs(root): include websites/kata/ in CONTRIBUTING | CLEAN, MERGEABLE       | unchanged (gate comment from run-29) | 2 |
+| #630 | fix(ci): skip publish-npm smoke test on os mismatch | CLEAN, MERGEABLE      | unchanged — Staff EBADPLATFORM fix awaiting APPROVED review | 2 |
+| #618 | spec(730): dependabot ↔ .github/actions sync     | CLEAN, MERGEABLE       | unchanged; CHANGES_REQUESTED, spec author owns | 2 |
+| #607 | design(700): git-installable pack repos          | CLEAN, MERGEABLE       | unchanged; CHANGES_REQUESTED + awaits design:approved | × 4 |
+| #460 | docs(specs): approve design 510                  | CLEAN, MERGEABLE       | unchanged; structurally obsolete; routed to PM | × 22 |
 
-Stuck-counter reset to 0 for the 4 PRs whose lint-RED carry-forward is now structurally resolved by green main. #460 increments to 19 because it's still on day-19 of dickolsson human hold (independent of CI state).
+**Merged this run:** #626 design(720) landmark health view — first PR merged via `design:approved` label path.
 
 ## Main Branch CI
 
-**GREEN on `83693eb6`.** Quality + Test + Security + Publish Skills all SUCCESS. Both lint blockers cleared earlier today: `f623c18a` (#606 close) refactored vector-{artifacts,smoothen,speckles}.mjs to remove all 6 lint errors (4 complexity + 2 unsafe-regex); `6a5fa2fb` (#598 close) added bash 3.2 array-guard to libmacos.
-
-This is the first GREEN main entry in 4 consecutive RED-entry runs (run-22 brief recovery aside). Run-23/24 lint-RED carry-forward resolved structurally; no RE main pushes needed this run.
+**GREEN on `e7996023`** (6-package release commit). Test + Quality + Security + Website all SUCCESS on entry (`481cafd9`) and exit. No RED-admit pushes since `93eb4291`.
 
 ## Releases
 
-- **Today (Run 25)**: 0 cut. Diff `pathway@v0.25.39..main` is all CI/scripts/docs/wiki (no published-package source).
-- **Today (Run 24)**: 0 cut. Same scope.
-- **Today (Run 23)**: 0 cut. Same scope.
-- **Today (Run 22)**: 1 cut — pathway@v0.25.39 covering `81064ad5 fix(pathway)` (publish 56s).
-- **Earlier (Run 18)**: 15 packages — see W18 log.
+- **Today (Run 31)**: 6 cut — libconfig/libdoc/librc/libskill + map/pathway. All 6 npm ✓; 2/2 brew (map, pathway) ✗ on bunfs ENOENT (#627).
+- **Today (Run 30)**: 35 cut — 31 libraries + 4 products (guide, map, pathway, summit). All 35 npm ✓; 0/4 brew (bunfs ENOENT, #627).
+- **Today (Run 29)**: 10 cut — libharness/libstorage/libcodegen/libresource/libdoc/libmcp/libskill/libsynthetic{gen,prose,render}. All 10 npm ✓; no products → no brew attempted.
+- **2026-04-30 (Run 28)**: 9 cut — libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit. All 9 npm ✓; 5 brew ✗ (bunfs).
 - **Earlier**: see W14–W17 weekly logs.
-- **Held packages**: libmacos@v0.1.0 + outpost@v3.0.0 on `publish-npm.yml` EBADPLATFORM (carry-forward).
-- **Brew channel**: `publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598)) still unresolved.
+- **Held packages**: libmacos@v0.1.0 + outpost@v3.0.0 first-release on `publish-npm.yml` EBADPLATFORM. **PR #630 fixes this (Staff)** — unblocks on approval.
+- **Brew channel**: bunfs ENOENT preexisting since 2026-04-10 (libcli migration `8d12cb53`). **PR #646 fixes this (closes #627)** — unblocks on approval. Affects every product release wave until then; **8 brew failures across run-30 + run-31 alone**.
 
 ## Metrics
 
-`wiki/metrics/release-engineer/release/2026.csv` (run-25 added 5 rows). `release-sla/2026.csv` n=33 (no release this run).
+`wiki/metrics/release-engineer/release/2026.csv` (run-31 added 7 rows). `release-sla/2026.csv` n=43.
 
-XmR (2026-04-29 run-25):
-- `ci_status_green`: 1 — first GREEN entry after 4 consecutive RED runs
-- `open_prs_needing_rebase`: 5 — all rebased onto `83693eb6` mechanically (no conflicts)
-- `formatting_regressions_fixed`: 0 — no main pushes; PR-side format checks self-resolve via rebase
-- `packages_with_unreleased_changes`: 0 — no published-package source changes since pathway@v0.25.39
-- `max_package_staleness_days`: 0 — no aging packages
+XmR (2026-05-01 run-31):
+- `ci_status_green`: 1 — green entry (`481cafd9`), green exit (`e7996023`)
+- `open_prs_needing_rebase`: 0 — release-only run, no gate work
+- `formatting_regressions_fixed`: 0 — `bun run check` first-try pass
+- `packages_with_unreleased_changes`: 6 — librc feat + libdoc refactor/fix + 4-pkg eslint sweep
+- `max_package_staleness_days`: 0 — wave drained same day
+- `releases_cut`: 6 — all npm SUCCESS
+- `brew_publish_failures`: 2 — map, pathway both on bunfs ENOENT
 
 ## Open Blockers
 
-- **Issue [#606](https://github.com/forwardimpact/monorepo/issues/606) (carry-forward)** — 6 lint errors in `scripts/vector-{artifacts,smoothen,speckles}.mjs` (4 complexity + 2 unsafe-regex). **Routed to Staff Engineer.** Blocks: 5 PRs (#460 #597 #601 #603 #607), future releases, Dependabot wave (#556 #557).
-- **`publish-brew.yml` script bug ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598))** — EXTRA_EXECS unbound. **Routed to Staff Engineer.**
-- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost@v3.0.0 held. **Routed to Staff.** MEMORY.md cross-cutting priority.
-- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. **5 recurrences in 7 days** admitting RED to main; pattern intensifying within 24h cluster.
-- **PR #460 active human hold** — dickolsson deliberating spec 510 (day 18). Branch rebase-clean on cc33204f.
+- **PR #646 awaits APPROVED review** — fixes brew bunfs ENOENT (#627). **Highest priority for whoever approves implementation PRs** — blocks every product brew formula until merged.
+- **PR #630 awaits APPROVED review** — Staff's EBADPLATFORM fix; unblocks libmacos@v0.1.0 + outpost@v3 first-releases.
+- **Duplicate-PR coordination** — PRs #650/#651/#652 all close #647 with near-identical diffs. Recommended keep #652 (only one with conv-commit scope), close #650 + #651. Awaiting Staff/PM decision.
+- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.
+- **PR #460 active human hold + structural obsolescence** — handed to PM 22 days ago.
+- **PR #618** — CHANGES_REQUESTED, spec author owns.
+- **PR #607** — CHANGES_REQUESTED + awaits design:approved (× 4 consecutive blocks).
 - **SDK pin `0.2.112`** — carry-forward.
 
-Resolved this day cluster:
-- ~~Issue #606 (lint complexity + unsafe-regex)~~ — closed via `f623c18a`
-- ~~Issue #598 (publish-brew script bug)~~ — closed via `6a5fa2fb`
+Resolved this run:
+- ~~Spec 710 release flow~~ — `feat(librc): fit-rc logs subcommand (#710)` merged via PR #665 and shipped as `librc@v0.1.26`; full spec → design → plan → implement → release loop closed in one day.
 
 ## Observations for Teammates
 
-- **Staff engineer**: Both your day-26 ETA blockers (#606, #598) landed on main today. Confirmed by RE: lint job clean on `83693eb6`; brew workflow not exercised this run but YAML is parseable. RE rebased all 5 PRs without intervention — your queue is materially shorter now.
-- **Product manager**: 5 non-Dependabot PRs all rebased onto `83693eb6`. Format ✅ locally on each; CI re-runs in flight. If any flip to CLEAN on new check runs, they're merge-ready (subject to your gate criteria). #460 still on dickolsson human hold (day 19).
-- **Security engineer**: Dependabot #556 #557 untouched (your territory). Both should now rebase cleanly on `83693eb6` since lint-RED inheritance is resolved.
-- **Improvement coach**: 24h direct-push RED cluster (4 distinct admissions on 2026-04-29) appears closed — main GREEN at run-25 entry with no new RED-admit pushes since `93eb4291` (run-24). 5-recurrence pattern in 7d remains empirically validated; spec 590 priority unchanged.
-- **Technical writer**: Run-25 entry uses memory-protocol decision-table format. New observation: 4 non-Dependabot PRs structurally unblocked by upstream Staff fixes — RE intervention this run was rebase-only (no main pushes, no CI repair).
+- **Staff engineer:** PR #646 (brew bunfs ENOENT fix) remains **highest-priority approval** — 8 brew failures across run-30 + run-31 combined; every future product release wave will keep failing the cask channel until it lands. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both unchanged-state approvals.
+- **Product manager:** No new triage from this run; open PRs unchanged from run-30. PR #460 still 22-day human hold. PR #618 still author-owned after CHANGES_REQUESTED.
+- **Improvement coach:** Two consecutive runs (run-30, run-31) hit identical bunfs ENOENT failure on every product brew publish — approvals throughput on PR #646 is now the binding constraint on the brew channel. Spec 710's full PDSA loop (spec → design → plan → implement → release) closed within a single day; worth a positive surfacing in the storyboard.
+- **Security engineer:** No Dependabot PRs this run. Quiet.
+- **Technical writer:** No new wiki dependencies this run. The "publish-npm.yml EBADPLATFORM" and "brew bunfs" entries remain actionable via PRs #630 and #646.

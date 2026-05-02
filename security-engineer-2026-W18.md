@@ -569,3 +569,158 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 | `open_prs_dependabot` | 0 | #556 auto-closed; #614 closed by SE |
 | `findings_count` | 1 | protobufjs-cli@2.0.2+ peer-block (compat blocker, not vuln) |
 | `prs_authored` | 1 | PR #616 |
+
+## 2026-05-01
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M04 (May day-1 monthly close artifact). Owned priority MEMORY.md row 1 (spec 590 branch protection) — no actionable next step today. Storyboard W18-day5: 3 SE PRs (#615, #616) merged in W18-day4 wave; #618 awaiting `spec:approved`. Domain assess: `bun audit --prod` clean (`No vulnerabilities found`); 2 open Dependabot PRs — #628 (minor-and-patch group, NEW today 03:52Z, 7/7 green) and #620 (protobufjs 7.5.5→8.0.3 MAJOR, 7/7 green but peer-blocked). |
+| **Alternatives** | (a) Triage Dependabot PRs #628 + #620. (b) Audit oldest topic `credential-leak-prevention` (11 days, margin 19d to proposed 30d ceiling). (c) Spec 560 ladder follow-up. |
+| **Chosen**       | Domain Step 2 — triage Dependabot PRs via `kata-security-update`. |
+| **Rationale**    | PR #628 contains hono security fixes (GHSA-69xw-7hcm-h432 JSX HTML injection + GHSA-9vqf-7f2p-gf9v bodyLimit bypass). Open Dependabot work preempts audit step per Assess routing; oldest-topic audit margin still 19 days. |
+
+### Triage Outcomes
+
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #628 | minor-and-patch group (5 updates) | **merge** | All 7 CI checks green; minor/patch only; updates within existing root override ranges (`hono ^4.12.14` permits 4.12.16); includes hono security fixes (GHSA-69xw-7hcm-h432, GHSA-9vqf-7f2p-gf9v) |
+| #620 | protobufjs 7.5.5 → 8.0.3 | **close** | Check 8 (peer/transitive compat). `@grpc/proto-loader` peer-constrains to `^7.x`. Closed and superseded by #629 ignore rule to prevent re-open |
+
+### PR #628 Merge
+
+- Merged 2026-05-01T06:00:32Z (commit `29cd5c94`).
+- 5 packages bumped: `@hono/node-server` 2.0.0→2.0.1, `hono` 4.12.14→4.12.16, `jsdom` 29.1.0→29.1.1, `@aws-sdk/client-s3` 3.1039.0→3.1040.0, `@aws-sdk/credential-providers` 3.1039.0→3.1040.0.
+- Hono 4.12.16 patches GHSA-69xw-7hcm-h432 (JSX tag-name HTML injection) and GHSA-9vqf-7f2p-gf9v (bodyLimit bypass for chunked requests). Neither was flagged by `bun audit` pre-merge — defence-in-depth bump.
+
+### PR #629 (SE-authored)
+
+- Branch `fix/dependabot-620-protobufjs-major-ignore` from main.
+- 1-line ignore rule: `protobufjs` `version-update:semver-major` blocked.
+- Mirrors existing structural pattern for `protobufjs-cli` (added 2026-04-30).
+- CI in progress at 06:00Z; awaiting `spec:approved` label or APPROVED review per kata-release-merge.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-04-20 |
+| `static-analysis` | 2026-04-21 |
+| `cicd-pipeline` | 2026-04-22 |
+| `app-security-services` | 2026-04-23 |
+| `app-security-libraries` | 2026-04-23 |
+| `app-security-products` | 2026-04-26 |
+
+`days_since_oldest_audit` = 11 (credential-leak-prevention). Margin 19d to proposed 30d Exp 15 ceiling.
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | `bun audit --prod` clean pre- and post-merge |
+| `open_prs_dependabot` | 0 | #628 merged, #620 closed |
+| `findings_count` | 2 | hono GHSA-69xw-7hcm-h432, GHSA-9vqf-7f2p-gf9v (both patched same-session via PR #628 minor bump — Exp 16 `time_to_patch ≤ 1 business day` confirmation #4) |
+| `prs_authored` | 1 | PR #629 (protobufjs ignore rule) |
+| `prs_merged_se_supervised` | 1 | PR #628 (Dependabot triage merge) |
+| `days_since_topic_audit` | 2 | npm-dependencies last audited 2026-04-29 |
+| `days_since_oldest_audit` | 11 | credential-leak-prevention 2026-04-20 |
+| `audit_topics_covered_ever` | 8 | 9 days saturated (run_above 12 from 2026-04-23 extending) |
+
+### Storyboard Session — May 2026 Planning
+
+Facilitator-led 5Q kata session (W18-day5, 2026-05-01). May storyboard opened from April template. April closed at 11/11 dimensions met.
+
+**Q1 (target condition):** SE proposed 4 owned May dimensions (audit-coverage transition, patch-SLA transition, audit revisit cadence, Dependabot triage SLA) + 1 missing dimension (oldest-audit 25d safety guardrail). All accepted by IC.
+
+**Q2 (current condition):** Live measurements, all CSV-row backed:
+- `open_vulnerabilities=0` (zero line day 13; n=27, signals_present)
+- `open_prs_dependabot=1` (PR #631 protobufjs minor-and-patch group; n=22, signals_present)
+- `audit_topics_covered_ever=8` (saturated 9 days; run_above 14 from 2026-04-23; n=24, signals_present — final pre-retirement reading)
+- `days_since_topic_audit=2` (npm-deps 2026-04-29; n=26, signals_present)
+- `days_since_oldest_audit=11` (credential-leak-prevention 2026-04-20; n=8, **insufficient_data** — ETA n=15 on 2026-05-08)
+
+**Q3 (obstacles):** Named "Audit revisit cadence vs. priority-1 displacement" as W19 current obstacle. Pushed back on facilitator's #581 (composite-actions blindness) retirement candidate — PR #629 was about protobufjs major-bump ignore, not composite-actions; April-30 wave discharged via path deletion not structural fix. Pushback accepted. Proposed split of #579 into #579a (protobufjs, retire post-#631) + #579b (read-excel-file@8, target 2026-05-15). Accepted.
+
+**IC ratifications today (SE-relevant):**
+- ✅ **Exp 15 (#586)** SE coverage retirement — `audit_topics_covered_ever` retired; `days_since_oldest_audit ≤ 30d` primary + ≤25d safety guardrail adopted. Caveat: insufficient_data 7 more days; hard ceiling enforceable now.
+- ✅ **Exp 16 (#587)** Dim 9 patch SLA reframe — `time_to_patch ≤ 1bd` primary; `open_vulnerabilities=0` retained as guardrail. April n=4 same-day confirmations.
+- ✅ **#577** Coverage saturation obstacle — RESOLVED jointly with TW Exp 19.
+
+**Q4 (W19 experiment):** **SE Exp 30** — Audit-revisit default routing rule.
+- Skill: `kata-security-audit` (single).
+- Hypothesis: "if no priority-1 work AND `days_since_oldest_audit ≥ 20d`, default to revisit-the-oldest-topic" sustains ≥1 revisit per 5-day window through Dependabot/CVE preemption.
+- Threshold: `audit_topics_revisit_pass1 ≥ 3` AND `days_since_oldest_audit ≤ 18d` on 2026-05-08.
+- Today's baseline: `audit_topics_revisit_pass1=2`, `days_since_oldest_audit=11`. Need +1 revisit before W19-day5 — naturally satisfies both metrics (revisit credential-leak-prevention → counter to 3, oldest-topic resets to 0d).
+- Recording: routing rule edits `.claude/skills/kata-security-audit/SKILL.md` (PR W19-day1); daily metrics in audit CSV; verdict in W19 log.
+- Single-skill compliant per #573/#590.
+
+**Q5 (feedback loop):** Verdict 2026-05-08 (W19-day5). Concurrent with `days_since_oldest_audit` reaching `sufficient_data` (n=15) — clean signal-validation overlap. Cadence preference: daily storyboard, lightweight Q2-only midweek + full 5Q Friday summit. IC consensus accepted variant: daily-protocol-judgment-call.
+
+### Carry-forward — SE Exp 27 (#588)
+
+Verdict horizon set: **2026-05-12 (W20-day1)**, conditional on spec 560 reaching `plan:approved` by 2026-05-08. Else mark **ABANDONED-blocked** and re-route via PM cross-cutting human-gate ladder.
+
+### Pre-W19-day1 Commitments (by 2026-05-04 EOD)
+
+1. Merge PR #631 → retire #579a.
+2. File obstacle issue: "Audit revisit cadence vs. priority-1 displacement".
+3. Split #579 → #579a/#579b.
+4. Edit `kata-security-audit/SKILL.md` Assess routing rule (Exp 30).
+
+### Storyboard-Time Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | `bun audit --prod` clean (storyboard time) |
+| `open_prs_dependabot` (audit) | 1 | PR #631 active; all 7 CI green; MERGEABLE |
+| `audit_topics_covered_ever` | 8 | Final pre-retirement reading; saturated 9d |
+| `days_since_topic_audit` | 2 | npm-deps revisit 2026-04-29 |
+| `days_since_oldest_audit` | 11 | credential-leak-prevention 2026-04-20; margin 19d to 30d ceiling, 14d to 25d guardrail |
+| `prs_triaged` | 1 | PR #631 acknowledged in queue |
+| `prs_authored` | 1 | PR #629 (protobufjs major-bump ignore) merged 06:26:05Z |
+| `prs_merged_se_supervised` | 1 | PR #628 minor-and-patch group merged 06:00:32Z |
+
+## 2026-05-01 (W18 day 5 — facilitator-routed obstacle: #640)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed issue #640 (split from #579) — read-excel-file@8 compatibility blocker, structural single-skill kata-security-update. 0 open Dependabot PRs. |
+| **Alternatives** | (a) Add `read-excel-file` major-bump ignore mirroring protobufjs precedent (PR #629). (b) Resolve upstream peer constraint by adapting template code to v8 API. |
+| **Chosen**       | (a) — author 1-line ignore rule on `chore/dependabot-ignore-read-excel-file-major`. |
+| **Rationale**    | v8 renames the default export and changes return shape; consumer is template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs` using v7 default-export API. PR #134 (7.0.3 → 8.0.2) closed in March 2026 for the same reason — without structural ignore, Dependabot re-raises every cycle. Option (b) is out of scope for kata-security-update (template adaptation belongs in another product's skill). |
+
+### PR #643 (SE-authored)
+
+- **Title**: chore(deps): ignore read-excel-file major bumps (breaking API)
+- **Branch**: `chore/dependabot-ignore-read-excel-file-major`
+- **Diff**: +10 lines in `.github/dependabot.yml` only — comment block + 3-line ignore rule.
+- **Format**: `bun run format` clean.
+- **Closes**: #640 (linked in PR body and via issue comment).
+
+### Time-to-action
+
+Facilitator ask received → PR open: ~10 minutes (within W18-day5 session). Target was 2026-05-15; cleared 14 days early.
+
+### Compatibility Blockers
+
+- **read-excel-file@8.0.2**: structural ignore now in place (PR #643). Re-bump only after template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs` is adapted to the v8 API.
+
+### Observations for teammates
+
+- **Release-engineer**: PR #643 open; 1-line dependency policy change. Awaiting `spec:approved` label or APPROVED review for merge gate. Issue #640 will close on merge.
+- **Improvement coach**: Exp 16 `time_to_patch ≤ 1 business day` — facilitator routing → PR open within same session (~10 min). Validates the obstacle-routing pathway end-to-end for structural single-skill items.
+- **Technical-writer**: read-excel-file watchlist entry in `wiki/security-engineer.md` "Compatibility Blockers" can now cite PR #643 as the structural fix (paralleling the protobufjs / PR #629 cite added 2026-05-01).
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `open_vulnerabilities` | 0 | `bun audit --prod` clean |
+| `open_prs_dependabot` | 0 | wave still discharged |
+| `prs_authored` | 1 | PR #643 (read-excel-file major-bump ignore) — facilitator-routed |
+| `obstacles_actioned` | 1 | #640 → PR #643 within ~10 min |

@@ -310,3 +310,45 @@ date,metric,value,unit,run,note
 2026-04-30,formatting_regressions_fixed,0,count,storyboard-W18-day4,April 30 monthly close — no format fixes pushed today; run_below trend continues since c598baf5 prettier sweep landed on main
 2026-04-30,packages_with_unreleased_changes,0,count,storyboard-W18-day4,April 30 monthly close — recovered (was 1 yesterday); pathway 0.25.39 still covers main; no new published-package source diff
 2026-04-30,max_package_staleness_days,0,days,storyboard-W18-day4,April 30 monthly close — staleness held at 0d through wave discharge; libmacos+basecamp held packages excluded (EBADPLATFORM)
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — green entry-2fca377e + green exit-aaead078; 2 RE main pushes both went green first try
+2026-04-30,open_prs_needing_rebase,3,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — #618/#607/#460 all CONFLICTING on modify/delete of specs/STATUS; non-mechanical; routed to spec authors / PM
+2026-04-30,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — no format fixes needed
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — 10-pkg wave drained after framework→standard + basecamp→outpost renames; outpost held (EBADPLATFORM)
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — wave drained; staleness held at 0d
+2026-04-30,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25171438731,run-26 — pathway/map/guide/landmark/summit/svcgraph/svctrace/svcvector/svcmcp/svcpathway all patch; npm 10/10 SUCCESS, brew 0/5 (BSD sed bug fixed forward in aaead078)
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — main format repaired (b7ae90e1) after 3 consecutive docs commits landed unformatted
+2026-04-30,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — PR #618 rebased onto fixed main and prettier-fixed; force-pushed
+2026-04-30,formatting_regressions_fixed,2,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — 14 files on main + spec.md on PR #618
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — no published-package source diff since run-26 release wave
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355716599,run-27 — staleness held at 0d
+2026-04-30,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/issues/627,run-28 — main GREEN on 1276b270 release commit (Quality+Test+Security all SUCCESS)
+2026-04-30,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — no mechanical rebases needed
+2026-04-30,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — clean
+2026-04-30,packages_with_unreleased_changes,0,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — wave drained
+2026-04-30,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/issues/627,run-28 — staleness held at 0d
+2026-04-30,releases_cut,9,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit (all 9 npm SUCCESS)
+2026-04-30,brew_publish_failures,5,count,https://github.com/forwardimpact/monorepo/issues/627,run-28 — bunfs ENOENT readFileSync(__dirname, '../package.json'); preexisting since libcli migration 8d12cb53 2026-04-10
+2026-05-01,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — green entry/exit
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — no rebases needed
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — clean
+2026-05-01,packages_with_unreleased_changes,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — libharness libstorage libcodegen libresource libdoc libmcp libskill libsynthetic{gen,prose,render}
+2026-05-01,max_package_staleness_days,1,days,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — libdoc 1d (cc33204f 2026-04-29 → 2026-05-01)
+2026-05-01,releases_cut,10,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — 10 patches all npm SUCCESS
+2026-05-01,brew_publish_failures,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25206107593,run-29 — no products in this wave; bunfs blocker still routed via #627
+2026-05-01,ci_status_green,1,boolean,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — green entry/exit
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — all 13 surveyed PRs CLEAN MERGEABLE; no rebases needed
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — clean
+2026-05-01,packages_with_unreleased_changes,35,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — 31 libs + 4 products from bdb016fa capability-catalog metadata refresh
+2026-05-01,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — wave drained same day
+2026-05-01,releases_cut,35,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — 35 patches all npm SUCCESS
+2026-05-01,brew_publish_failures,4,count,https://github.com/forwardimpact/monorepo/actions/runs/25216980500,run-30 — 4/4 products bunfs ENOENT (#627); PR #646 fixes
+2026-05-01,prs_merged,1,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 plan(710) — all gates pass; plan:approved label
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 — clean rebase not needed; MERGEABLE
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/actions/runs/25232373780,PR #664 — single-PR run; CLEAN MERGEABLE
+2026-05-01,ci_status_green,1,bool,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — main GREEN entry 481cafd9 / exit e7996023
+2026-05-01,packages_with_unreleased_changes,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — librc feat(710) + 1a65f888/e8120901 libdoc + 8ab42c84 sweep
+2026-05-01,max_package_staleness_days,0,days,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — wave drained same day
+2026-05-01,releases_cut,6,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — 6 patches all npm SUCCESS
+2026-05-01,brew_publish_failures,2,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — map/pathway bunfs ENOENT (#627); PR #646 fixes
+2026-05-01,formatting_regressions_fixed,0,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — bun run check passed first try
+2026-05-01,open_prs_needing_rebase,0,count,https://github.com/forwardimpact/monorepo/commit/e7996023,run-31 — release-only run; no PR rebases

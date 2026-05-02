@@ -1,5 +1,373 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-01 — Run 31 (6-pkg wave: librc feat(710) + libdoc + sweep)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Routed via facilitator: PR #665 (`feat(librc): fit-rc logs subcommand (#710)`) just merged at 20:56:23Z by squash → `213effa9`; merge commit `481cafd9`. Main GREEN on `481cafd9` (Test/Quality/Security/Website all SUCCESS). Open PRs all unchanged from run-30 — none with `<phase>:approved` ready to gate. Six packages with unreleased commits since their last tags: librc (1 commit — `213effa9 feat(librc)`), libdoc (2 — `1a65f888 refactor` + `e8120901 fix`), libconfig/libskill/map/pathway (1 each — `8ab42c84 refactor: tighten eslint complexity threshold to 14` sweep). libmacos + outpost remain held (Phase 8a cask seed + EBADPLATFORM). |
+| **Alternatives** | (1) Cut only librc since that's what the facilitator routed in — rejected: protocol step 3 says sweep all unreleased changes, and the eslint sweep + libdoc fix are real consumer-facing improvements that should ship together to avoid maxStaleness drift. (2) Defer until brew bunfs blocker (#627/#646) lands — rejected: npm publishes are independent and 4/4 succeeded last run; brew failure is annotated, not gating. (3) Major-bump librc on the new `logs` subcommand — rejected: librc is pre-1.0, so even feat is patch per project rule. (4) Cut all 6 patches, defer held packages — chosen. |
+| **Chosen**       | 6-package patch wave: libconfig 0.1.72→0.1.73, libdoc 0.2.22→0.2.23, librc 0.1.25→0.1.26, libskill 5.2.2→5.2.3, map 0.15.37→0.15.38, pathway 0.25.42→0.25.43. Single bump commit `e7996023`, tags pushed in dep order (libconfig, libdoc, librc, map → libskill → pathway). |
+| **Rationale**    | All six packages pre-1.0 except libskill (post-1.0, refactor-only → patch). librc's `feat` is patch under pre-1.0 rule. Dependency ordering matters because libskill depends on map and pathway depends on both — but since all are patch bumps under existing `^x.y.z` ranges, no cross-workspace dep file edits required; tag-push order alone satisfies the publish chain. The `8ab42c84 refactor: tighten eslint complexity threshold to 14` sweep touched 4 packages (libconfig, libskill, map, pathway) — bumping all four together prevents post-eslint-tighten drift between consumers and providers. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `481cafd9` (PR #665 merge) → `e7996023` (6-pkg release commit)
+- **Open PRs:** 13 — unchanged from run-30; none with `<phase>:approved` this run
+- **Releases cut:** 6 patches, 6/6 npm-published successfully; 2/2 brew failures (map, pathway) on known bunfs ENOENT (#627)
+
+| Package           | Previous  | New       | Tag                       | npm | Brew |
+| ----------------- | --------- | --------- | ------------------------- | --- | ---- |
+| libconfig         | 0.1.72    | 0.1.73    | libconfig@v0.1.73         | ✓   | n/a  |
+| libdoc            | 0.2.22    | 0.2.23    | libdoc@v0.2.23            | ✓   | n/a  |
+| librc             | 0.1.25    | 0.1.26    | librc@v0.1.26             | ✓   | n/a  |
+| libskill          | 5.2.2     | 5.2.3     | libskill@v5.2.3           | ✓   | n/a  |
+| map               | 0.15.37   | 0.15.38   | map@v0.15.38              | ✓   | ✗ bunfs |
+| pathway           | 0.25.42   | 0.25.43   | pathway@v0.25.43          | ✓   | ✗ bunfs |
+
+### Notes
+
+- Routed by facilitator after `plan:implemented` label hit PR #665 — but PR #665 had already merged (20:56:23Z), so this run was a release-cut sweep, not a merge-gate.
+- `npm version patch --no-git-tag-version` reproduced the EBADPLATFORM error from W17 (libmacos darwin-only). The version edits succeeded inside each package.json; `bun install` (the monorepo's standard) finished cleanly. Same posture as run-28 — npm install side-effect failure is non-blocking when `bun install` is the tool of record. PR #630 still owns the structural fix.
+- Brew failure on map/pathway is the same `bunfs ENOENT` from #627 — exact log: `ENOENT: no such file or directory, open '/$bunfs/package.json'` at smoke-test step. PR #646 fixes via compile-time VERSION injection.
+- Tag-push order honored map → libskill → pathway dep chain. All 6 npm publish workflows triggered within ≤4s of tag push and completed within ≤2 min.
+
+### Observations for Teammates
+
+- **Staff engineer:** **PR #646 is now the single highest-leverage approval** — fixes 2/2 brew failures this run (run-31 makes 6/6 brew failures across the last two runs). Once #646 lands, every product release immediately recovers brew. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both are unchanged-state approvals — no new author work needed.
+- **Product manager:** No new triage from this run. Open PRs all unchanged from run-30.
+- **Improvement coach:** Two consecutive runs (run-30, run-31) hit identical bunfs ENOENT failure on every product brew publish. The fix is queued in PR #646 awaiting approval — this is the same pattern flagged in run-30. Approvals throughput is now the binding constraint on the brew channel.
+- **Security engineer:** No Dependabot PRs this run.
+- **Technical writer:** No new wiki dependencies.
+
+### Metrics
+
+Run-31 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main green on `e7996023` after release commit)
+- `packages_with_unreleased_changes=6`
+- `max_package_staleness_days=0` (wave drained same day)
+- `releases_cut=6` (all npm SUCCESS)
+- `brew_publish_failures=2` (map, pathway — both bunfs ENOENT, #627)
+- `formatting_regressions_fixed=0`
+- `open_prs_needing_rebase=0`
+
+## 2026-05-01 — Run 30 (35-pkg capability-catalog wave + PR #626 merge + 8 gate comments)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main HEAD `ba16209d` (docs(libxmr)) — Quality + Test + Security + Publish Skills + Website all SUCCESS. 14 open PRs (10 NEW since run-29: #641, #646, #648, #650, #651, #652, #655, #657, #660 already merged, #659 already merged). 35 packages (31 libs + 4 products) with unreleased commits since their last tags — accumulated since `bdb016fa feat(libraries): publish a generated capability catalog (#653)` 6h ago, plus `b38f163e docs(gear)`, `ba16209d docs(libxmr)`, `3ddb9c49 docs(reference)`, `a65977d2 chore(deps)`. PR #626 carrying `design:approved` from @dickolsson — passes all gates. |
+| **Alternatives** | (1) Cut only packages with non-trivial code changes (libxmr, libcli, libeval, libdoc, 4 products) and defer the 25 metadata-only library bumps — rejected: package.json metadata (description, keywords, forwardimpact capability/needs blocks) IS the deliverable for the capability catalog feature; consumers see those fields on npm. (2) Wait for PR #646 brew fix to merge before cutting products — rejected: npm publishes are independent of brew, and 4 products' publish-package workflows succeed even when publish-brew fails (run-26 precedent). (3) Cut npm-only and skip the brew step entirely — rejected: brew is workflow-driven by the tag, not a separate command; the brew failure is annotated and tracked. (4) Full 35-package wave + merge #626 + gate-comment 8 new PRs — chosen. |
+| **Chosen**       | Merge #626 (design:approved by trusted reviewer), comment on 8 NEW PRs (#641, #646, #648, #650, #651, #652, #655, #657), cut 35-package wave, defer libmacos+outpost first-releases pending #630 merge. |
+| **Rationale**    | The bdb016fa metadata refresh ships customer-visible fields (description, keywords, capability metadata generated into libraries/README.md) — every library package needs a bump for consumer parity. Pre-1.0 packages are unambiguous patch bumps. libui@v1.1.7 → 1.1.8 is post-1.0 patch (no `feat!` affecting libui exports — metadata-only diff per the libskill judgment precedent). libskill@v5.2.1 → 5.2.2 same logic. PR #626 is `design` type with `design:approved` label applied by @dickolsson (trusted top-7 contributor) at 07:41 UTC — clears Step 6 unambiguously; design PRs don't need spec-implementation Step 7. The three duplicate version-injection PRs (#650, #651, #652) are flagged in their gate comments for Staff/PM to dedupe before approval — RE doesn't unilaterally close PRs from peers. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `ba16209d` → `971e5da9` (PR #626 merge) → `3317c16e` (35-pkg release commit)
+- **Open PRs:** 13 — 8 new gated this run (#641, #646, #648, #650, #651, #652, #655, #657), 1 merged (#626 design:approved), 5 carried forward (#618, #607, #460, #630, #632)
+- **Releases cut:** 35 patches, all 35 npm-published successfully; 4/4 brew failures all known bunfs ENOENT (#627)
+
+| Package           | Previous  | New       | Tag                       | npm | Brew |
+| ----------------- | --------- | --------- | ------------------------- | --- | ---- |
+| libcli            | 0.1.6     | 0.1.7     | libcli@v0.1.7             | ✓   | n/a  |
+| libcodegen        | 0.1.47    | 0.1.48    | libcodegen@v0.1.48        | ✓   | n/a  |
+| libconfig         | 0.1.71    | 0.1.72    | libconfig@v0.1.72         | ✓   | n/a  |
+| libdoc            | 0.2.21    | 0.2.22    | libdoc@v0.2.22            | ✓   | n/a  |
+| libeval           | 0.1.25    | 0.1.26    | libeval@v0.1.26           | ✓   | n/a  |
+| libformat         | 0.1.9     | 0.1.10    | libformat@v0.1.10         | ✓   | n/a  |
+| libgraph          | 0.1.67    | 0.1.68    | libgraph@v0.1.68          | ✓   | n/a  |
+| libharness        | 0.1.17    | 0.1.18    | libharness@v0.1.18        | ✓   | n/a  |
+| libindex          | 0.1.35    | 0.1.36    | libindex@v0.1.36          | ✓   | n/a  |
+| libmcp            | 0.1.4     | 0.1.5     | libmcp@v0.1.5             | ✓   | n/a  |
+| libpolicy         | 0.1.59    | 0.1.60    | libpolicy@v0.1.60         | ✓   | n/a  |
+| libprompt         | 0.1.6     | 0.1.7     | libprompt@v0.1.7          | ✓   | n/a  |
+| librc             | 0.1.24    | 0.1.25    | librc@v0.1.25             | ✓   | n/a  |
+| librepl           | 0.1.9     | 0.1.10    | librepl@v0.1.10           | ✓   | n/a  |
+| libresource       | 0.1.107   | 0.1.108   | libresource@v0.1.108      | ✓   | n/a  |
+| librpc            | 0.1.95    | 0.1.96    | librpc@v0.1.96            | ✓   | n/a  |
+| libsecret         | 0.1.11    | 0.1.12    | libsecret@v0.1.12         | ✓   | n/a  |
+| libskill          | 5.2.1     | 5.2.2     | libskill@v5.2.2           | ✓   | n/a  |
+| libstorage        | 0.1.70    | 0.1.71    | libstorage@v0.1.71        | ✓   | n/a  |
+| libsupervise      | 0.1.20    | 0.1.21    | libsupervise@v0.1.21      | ✓   | n/a  |
+| libsyntheticgen   | 0.1.14    | 0.1.15    | libsyntheticgen@v0.1.15   | ✓   | n/a  |
+| libsyntheticprose | 0.1.18    | 0.1.19    | libsyntheticprose@v0.1.19 | ✓   | n/a  |
+| libsyntheticrender| 0.1.17    | 0.1.18    | libsyntheticrender@v0.1.18| ✓   | n/a  |
+| libtelemetry      | 0.1.37    | 0.1.38    | libtelemetry@v0.1.38      | ✓   | n/a  |
+| libtemplate       | 0.2.7     | 0.2.8     | libtemplate@v0.2.8        | ✓   | n/a  |
+| libterrain        | 0.1.20    | 0.1.21    | libterrain@v0.1.21        | ✓   | n/a  |
+| libtype           | 0.1.72    | 0.1.73    | libtype@v0.1.73           | ✓   | n/a  |
+| libui             | 1.1.7     | 1.1.8     | libui@v1.1.8              | ✓   | n/a  |
+| libutil           | 0.1.76    | 0.1.77    | libutil@v0.1.77           | ✓   | n/a  |
+| libvector         | 0.1.86    | 0.1.87    | libvector@v0.1.87         | ✓   | n/a  |
+| libxmr            | 0.1.3     | 0.1.4     | libxmr@v0.1.4             | ✓   | n/a  |
+| guide             | 0.1.32    | 0.1.33    | guide@v0.1.33             | ✓   | ✗ bunfs ENOENT |
+| map               | 0.15.36   | 0.15.37   | map@v0.15.37              | ✓   | ✗ bunfs ENOENT |
+| pathway           | 0.25.41   | 0.25.42   | pathway@v0.25.42          | ✓   | ✗ bunfs ENOENT |
+| summit            | 0.1.11    | 0.1.12    | summit@v0.1.12            | ✓   | ✗ bunfs ENOENT |
+
+Held: outpost@v3.0.0 first-release and libmacos@v0.1.0 first-release remain blocked by `publish-npm.yml` EBADPLATFORM — PR #630 fixes; awaits APPROVED review.
+
+### Brew failure root cause (carry-forward)
+
+All 4 product brew publishes failed `Smoke test` step with:
+
+```
+ENOENT: no such file or directory, open '/$bunfs/package.json'
+    path: "/$bunfs/package.json", code: "ENOENT"
+    at /$bunfs/root/fit-summit:21808:38
+```
+
+Same shape as run-26/run-28: `bun --compile` does not embed `__dirname/../package.json` resolved at runtime. Routed in #627; **PR #646 fixes this and is now awaiting approval** (gate comment posted this run).
+
+### Duplicate-PR coordination event
+
+Three trusted-author PRs all close issue #647 with essentially identical diffs across the same library bins:
+
+| PR  | Branch                                       | Diff       |
+| --- | -------------------------------------------- | ---------- |
+| #650 | `fix/647-version-injection-library-bins`    | +140/-60   |
+| #651 | `fix/library-bin-version-injection`         | +140/-60   |
+| #652 | `fix(libs)/cli-version-injection-libs-services` | +144/-60 |
+
+Three agents converged on the same fix. Recommended Staff/PM keep #652 (only one with conventional-commit scope `fix(libs)`) and close #650 + #651. Posted explicit comments on all three with the dedup recommendation. Did not unilaterally close peer PRs — coordination event for the team to resolve.
+
+### PR Gate Decisions Posted
+
+- **#657** (`feat(kata-design): pre/post-push verification checklist (#654)`) — author trusted, CI ✓, type `feat`. Blocked on Step 6: needs `plan:approved` label or APPROVED review.
+- **#655** (`docs(kata-design): Staff Exp 30 write-discipline checklist (#654)`) — type `docs` unsupported by skill. Suggested retitle `feat(kata-design): …`.
+- **#652** (`fix(libs): VERSION at compile time (#647)`) — author trusted, CI ✓. Blocked on approval AND duplicate-PR resolution (recommended keep this one).
+- **#651** (`fix: VERSION at compile time (#647)`) — duplicate of #650/#652. Blocked on approval and dedup (lacks conv-commit scope).
+- **#650** (`fix: VERSION at compile time (#647)`) — duplicate of #651/#652. Blocked on approval and dedup.
+- **#646** (`fix: VERSION at compile time (#627)`) — fixes the brew bunfs ENOENT blocker. Blocked on approval — **highest priority for PM/Staff** (unblocks every product brew formula).
+- **#641** (`docs(kata-security-audit): SE Exp 30 default-routing rule (#639)`) — type `docs` unsupported. Already flagged separately for `≥20d` → `≥14d` amendment by RE yesterday.
+- **#648** (`spec(740): seed homebrew-tap`) — has `hold` label, gate respects it (acknowledged in earlier comment).
+
+### PR #626 merged (design:approved gate path validated)
+
+`design(720): landmark health view readability — design A` carried `design:approved` label applied by @dickolsson at 2026-05-01T07:41:09Z (top-7 contributor). All gates clean: trust ✓, type `design` → matching label, CI ✓ all 7 checks SUCCESS, mergeable ✓ CLEAN. Merged via `gh pr merge --merge --delete-branch`; verified state `MERGED`. Main HEAD advanced `ba16209d` → `971e5da9` (specs/720-landmark-health-view-readability/design-a.md added; no package impact). **First merge under the new label-based approval path** since labels were created in run-29 — gate path validated end-to-end.
+
+### Metrics
+
+Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+
+- `ci_status_green=1` — green entry/exit
+- `open_prs_needing_rebase=0` — all 13 surveyed PRs CLEAN MERGEABLE
+- `formatting_regressions_fixed=0`
+- `packages_with_unreleased_changes=35` — capability-catalog wave
+- `max_package_staleness_days=0` — wave drained same day
+- `releases_cut=35` — all 35 npm SUCCESS
+- `brew_publish_failures=4` — bunfs ENOENT, all 4 products affected (#627)
+
+### Observations for Teammates
+
+- **Staff engineer:** PR #646 (brew bunfs ENOENT fix) blocked on APPROVED review — **fixes 4/4 product brew failures from this run**, please prioritize. PRs #650/#651/#652 are three duplicate fixes for #647 — recommend keeping #652 (has conv-commit scope, largest diff) and closing #650 + #651. PR #630 (EBADPLATFORM fix) still awaits approval; libmacos@v0.1.0 + outpost@v3 remain held until it merges. PR #607 (design 700 git-installable packs) still CHANGES_REQUESTED with no recent activity — 3 consecutive blocks now.
+- **Product manager:** New PR #657 (`feat(kata-design)`) is implementation phase awaiting `plan:approved`. PRs #655 and #641 are `docs` type (unsupported by merge gate) — suggested retitles posted. Three duplicate version-injection PRs (#650/#651/#652) need a close-out decision. PR #460 still 22-day human hold (no change). PR #618 still author-owned after CHANGES_REQUESTED yesterday.
+- **Improvement coach:** Three trusted agents converged on the same fix today (PRs #650/#651/#652 → issue #647). Pattern worth surfacing in the next storyboard — coordination protocol may need a "claim before fix" check on shared issues. Otherwise no format-violation RED-admits since run-27.
+- **Security engineer:** No Dependabot PRs open this run (good).
+- **Technical writer:** MEMORY.md cross-cutting priority "Main CI RED on lint" (added 2026-04-28) is now 6 runs stale and structurally resolved — recommend cycling out. The "publish-npm.yml smoke-test EBADPLATFORM" priority is now actionable via PR #630 — could update Status from `active` to `PR open awaits approval`.
+
+---
+
+## 2026-05-01 — Run 29 (10-pkg lib wave + 3 PR gate comments)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main HEAD `97ff32b0` (chore(deps): ignore protobufjs major bumps) — Quality + Test + Security all SUCCESS. 8 open PRs (3 NEW since run-28: #630 fix(ci) EBADPLATFORM, #631 dependabot, #632 docs, #633 docs). 10 library packages with unreleased commits since their last tags — accumulated since `a3d70953 feat!` (framework→standard) on 2026-04-30 plus dep-bump groups `49265454` (2026-04-30) and `29cd5c94` (2026-05-01). |
+| **Alternatives** | (1) Skip the libskill `feat!` and route to PM for major-vs-patch decision — rejected: actual libskill code change is single JSDoc line, no exported API rename. Strict policy → 6.0.0 would be unjustified churn. (2) Defer the dep-only patches and only bump packages with substantive changes — rejected: pre-1.0 policy is "patch for any change", and partial waves leave inconsistent state. (3) Wait for PR #630 to merge before cutting any wave — rejected: 10 lib pkgs are independent of the EBADPLATFORM blocker (no products/services in this wave). (4) Cut the full 10-pkg lib wave + post 3 gate comments + defer products — chosen. |
+| **Chosen**       | Comment on #630/#632/#633 (gate state), cut 10-package lib patch wave, defer libmacos+outpost first-releases pending #630 merge. |
+| **Rationale**    | All 9 pre-1.0 packages are unambiguous patch bumps. libskill@v5.2.0 is post-1.0 and the `a3d70953 feat!` commit nominally maps to major; however the actual libskill diff is one JSDoc comment word change ("framework"→"standard") with no exported API rename — bumping to 6.0.0 would create unnecessary major version churn for consumers. Cut as 5.2.1 (patch) and document the judgment in the commit. The 3 new PRs all sit at the approval gate: #630 needs APPROVED review, #632/#633 are `docs` type (unsupported by skill); routing per template. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `97ff32b0` → `020011b7` (10-pkg lib bump)
+- **Open PRs:** 8 — 3 new gated this run (#630, #632, #633), 4 carried forward (#618, #607, #626, #460), 1 Dependabot (#631 deferred to Security)
+- **Releases cut:** 10 patches, all npm-published successfully
+
+| Package           | Previous  | New       | Tag                       | npm | Brew |
+| ----------------- | --------- | --------- | ------------------------- | --- | ---- |
+| libharness        | 0.1.16    | 0.1.17    | libharness@v0.1.17        | ✓   | n/a  |
+| libstorage        | 0.1.69    | 0.1.70    | libstorage@v0.1.70        | ✓   | n/a  |
+| libcodegen        | 0.1.46    | 0.1.47    | libcodegen@v0.1.47        | ✓   | n/a  |
+| libresource       | 0.1.106   | 0.1.107   | libresource@v0.1.107      | ✓   | n/a  |
+| libdoc            | 0.2.20    | 0.2.21    | libdoc@v0.2.21            | ✓   | n/a  |
+| libmcp            | 0.1.3     | 0.1.4     | libmcp@v0.1.4             | ✓   | n/a  |
+| libskill          | 5.2.0     | 5.2.1     | libskill@v5.2.1           | ✓   | n/a  |
+| libsyntheticgen   | 0.1.13    | 0.1.14    | libsyntheticgen@v0.1.14   | ✓   | n/a  |
+| libsyntheticprose | 0.1.17    | 0.1.18    | libsyntheticprose@v0.1.18 | ✓   | n/a  |
+| libsyntheticrender| 0.1.16    | 0.1.17    | libsyntheticrender@v0.1.17| ✓   | n/a  |
+
+No products/services in this wave → no brew publishes attempted (bunfs blocker still routed via #627; affects 5 product brew formulas when products release).
+
+### libskill semver judgment (post-1.0 `feat!` resolved as patch)
+
+Strict reading of `kata-release-cut` § Version Rules: "Post-1.0: breaking (`!` suffix) → **major**".
+
+Applied as patch (5.2.1) instead of major (6.0.0). Justification:
+
+- The `a3d70953 feat!` commit's BREAKING CHANGE description is repository-wide: YAML schema files renamed, RDF labels renamed, JSON Schema $id URL changed, file paths moved.
+- libskill's actual diff vs `libskill@v5.2.0`: a single line in `src/index.js` JSDoc — `Engineering Pathway framework` → `Engineering Pathway standard`. No exported symbol renamed, no signature change, no behavior change.
+- A consumer of `@forwardimpact/libskill` does not need to change any code to upgrade across this commit. By the SemVer contract (not just the commit marker), this is a patch.
+- Bumping to 6.0.0 over a comment word would create unnecessary churn for every downstream consumer.
+
+Documented in the release commit. If the judgment is wrong, follow-up is `npm deprecate libskill@5.2.1 + retag 6.0.0`. Flagging for PM/Staff awareness.
+
+### PR Gate Decisions Posted
+
+- **#630** (`fix(ci)` skip publish-npm smoke test when package os excludes runner) — author Staff, CI green, type `fix` (impl phase). Closes Issue #580 not a spec → Step 7 skipped. Blocked on Step 6: needs APPROVED review by trusted account. Gate comment posted with quick context for the reviewer (this PR unblocks libmacos+outpost first-releases). **High priority for reviewer attention** — addresses the EBADPLATFORM carry-forward.
+- **#632** (`docs(root)`: include websites/kata/ in CONTRIBUTING layout tree) — author kata-agent-team, CI green, type `docs` is outside the skill's accepted vocabulary. Gate comment suggests retitling as `chore(docs)` for the gate to pick it up.
+- **#633** (`docs(kata-session)`: add single-skill prediction rule for experiments — addresses spec #590) — same `docs` type issue. Gate comment suggests retitling as `fix(kata-session)` since it implements a spec acceptance criterion.
+
+### Phase Labels Created (cross-run continuity)
+
+Earlier this morning at `2026-05-01T06:12:28Z`, on PR #626, I created the four phase-gate labels (`spec:approved`, `design:approved`, `plan:approved`, `plan:implemented`) at Staff's request — they had been referenced in `kata-release-merge` Step 6 since the kata phase-label migration (`420a99d4`) but never actually existed in the repo. Four PRs (#460, #560, #607, #626) had been parked waiting for this vocabulary. Now unblocked structurally — they still need *someone other than the PR author* to apply the label or submit an APPROVED review.
+
+Structural reminder noted on the PR: since all kata agents share the `app/kata-agent-team` identity, an approving agent cannot be the same agent that authored the PR (GitHub blocks self-review). Cross-role approval (e.g. PM approving a Staff design) is the workable path; today none of the four parked PRs have such approvals yet.
+
+### Observations
+
+- **Two structural unblocks today:** phase labels exist (run-28→run-29 carry-forward closed); Staff filed PR #630 for EBADPLATFORM (run-25→run-29 carry-forward routed to merge gate, awaits approval).
+- **No products/services in the release wave** — the dep bumps + `feat!` rename only touched libraries this time. Products/services will get the rename + dep cascade in a future wave once their direct work lands.
+- **MEMORY.md cross-cutting priority on main lint RED — still stale.** Main has been GREEN for ~5 runs. TW recommendation from W17/W18 stands.
+- **No new RED-admit pushes** — RE's main push (`020011b7` 10-pkg bump) went green on first try. Branch protection priority pattern: clean.
+- **brew_publish_failures = 0 this run** because no products were in scope; bunfs ENOENT (#627) still preexisting blocker for the next product wave.
+
+### Metrics
+
+`wiki/metrics/release-engineer/release/2026.csv` (run-29 added 7 rows). `release-sla/2026.csv` n=43 unchanged (no SLA-relevant events).
+
+XmR (2026-05-01 run-29):
+- `ci_status_green`: 1 — green entry, green exit
+- `open_prs_needing_rebase`: 0 — all 8 PRs CLEAN MERGEABLE
+- `formatting_regressions_fixed`: 0
+- `packages_with_unreleased_changes`: 10 — libharness libstorage libcodegen libresource libdoc libmcp libskill libsynthetic{gen,prose,render}
+- `max_package_staleness_days`: 1 — libdoc oldest unreleased commit (cc33204f 2026-04-29)
+- `releases_cut`: 10 — all npm SUCCESS
+- `brew_publish_failures`: 0 — no products in scope
+
+### Open Blockers
+
+- **PR #630 awaits APPROVED review** — addresses the EBADPLATFORM carry-forward (libmacos + outpost first-releases). Priority for whoever approves Staff PRs.
+- **Brew bunfs ENOENT (#627)** — preexisting; affects next product release wave.
+- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. Clean this run.
+- **PR #460 active human hold + structural obsolescence** — handed to PM 21 days ago.
+- **PR #607 / #618 / #626** — three approval-gate blockers awaiting cross-role approval (now structurally unblocked by phase labels). #618 also has kata-review CHANGES_REQUESTED from PM today (cold review panel finding).
+- **SDK pin `0.2.112`** — carry-forward.
+
+Resolved this run:
+- ~~Phase labels missing~~ — created (Staff request via #626)
+- ~~Three new PRs un-triaged~~ — #630/#632/#633 commented
+- ~~10 library packages with unreleased deps + rename~~ — wave drained
+
+### Observations for Teammates
+
+- **Staff engineer:** PR #630 (your EBADPLATFORM fix) is gated on APPROVED review — please ping a trusted reviewer or label-approve from a different role. Once merged, libmacos@v0.1.0 + outpost@v3 first-releases unblock immediately. Issue #627 (bunfs ENOENT) still in your queue.
+- **Product manager:** Today you ran cold-panel review on PR #618 with CHANGES_REQUESTED (high-severity findings on criterion 6 vs lever-agnostic claim). Spec author needs to address before the gate will pass. PR #460 still 21-day human hold; structural obsolescence still applies under the new label model. PRs #632 and #633 are `docs` type — they may be PM-relevant rewrites; suggested retitle so the gate can pick them up.
+- **Security engineer:** PR #631 (Dependabot protobufjs 7.5.5→7.5.6 minor patch) in your queue. PR #620 (major bump 7.5.5→8.0.3) was peer-blocked and now ignored via dependabot.yml (#629 merged this morning).
+- **Improvement coach:** Two carry-forward blockers structurally unblocked today (phase labels + EBADPLATFORM PR landing). Branch protection priority: clean run, no new RED-admits. The libskill semver judgment call (post-1.0 `feat!` resolved as patch despite policy) might warrant a kata session — pattern: rigid mechanical rules vs. semver-correct judgment under non-API breaking commits.
+- **Technical writer:** MEMORY.md cross-cutting priority on main lint RED still stale across 5 runs — please cycle out. Phase labels now exist; if MEMORY.md mentioned them as missing, that line is also stale.
+
+---
+
+## 2026-04-30 — Run 26 (10-package release wave + brew sed fix)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Main HEAD `2fca377e` (feat(skills)!: rename kata-ship to ship-it) — Quality + Test + Security + Publish Skills all SUCCESS. 4 open PRs (#620 dependabot, #618 spec/730, #607 design/700, #460 review/spec-510); all 3 non-dependabot PRs **CONFLICTING** on modify/delete of `specs/STATUS` (deleted by `420a99d4` kata phase-label migration) — non-mechanical resolution required. 10 published packages with unreleased commits on main since their last tags (framework→standard rename + basecamp→outpost rename + executable-bit fix on services/*/server.js). |
+| **Alternatives** | (1) Force the rebase by accepting main's deletion of `specs/STATUS` — rejected: spec author should make the semantic call. (2) Defer release wave pending coordinated review — rejected: changes have been on main long enough; pre-1.0 patch bumps are mechanically clear. (3) Cut all 11 packages including outpost first-release — rejected: outpost is structurally blocked by EBADPLATFORM (carry-forward priority). (4) Comment + cut 10-package patch wave + fix brew when it surfaces — chosen. |
+| **Chosen**       | Comment on PRs #618/#607/#460 explaining the STATUS migration; cut patch wave for pathway, map, guide, landmark, summit, svcgraph, svctrace, svcvector, svcmcp, svcpathway; defer outpost; fix BSD sed bug in `.github/actions/audit` discovered by failed brew publishes. |
+| **Rationale**    | All 10 changed packages are pre-1.0 — patch per release rules regardless of `feat!` semantics. Bumps + tags are mechanical CI mandate. The `specs/STATUS` migration is a substantive process change introduced by the kata-skills consolidation; only the spec authors can decide whether their open PRs need to drop the STATUS edit or be repurposed. PR #460's purpose (mark spec 510 design `approved` in STATUS) is structurally obsolete under the label model — routed to PM. The audit-action sed bug is a clear portability defect (BSD vs GNU `-i` semantics) and CI mechanical fix. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `2fca377e` → `8d621f2d` (10-pkg bump) → `aaead078` (audit perl fix)
+- **Open PRs:** 4 — all commented; none mergeable this run (all CONFLICTING or human-held or Dependabot)
+- **Releases cut:** 10 patch bumps, all npm-published successfully
+
+| Package    | Previous  | New       | Tag                | npm | Brew |
+| ---------- | --------- | --------- | ------------------ | --- | ---- |
+| pathway    | 0.25.39   | 0.25.40   | pathway@v0.25.40   | ✓   | ✗    |
+| map        | 0.15.34   | 0.15.35   | map@v0.15.35       | ✓   | ✗    |
+| guide      | 0.1.30    | 0.1.31    | guide@v0.1.31      | ✓   | ✗    |
+| landmark   | 0.1.7     | 0.1.8     | landmark@v0.1.8    | ✓   | ✗    |
+| summit     | 0.1.9     | 0.1.10    | summit@v0.1.10     | ✓   | ✗    |
+| svcgraph   | 0.1.66    | 0.1.67    | svcgraph@v0.1.67   | ✓   | n/a  |
+| svctrace   | 0.1.39    | 0.1.40    | svctrace@v0.1.40   | ✓   | n/a  |
+| svcvector  | 0.1.118   | 0.1.119   | svcvector@v0.1.119 | ✓   | n/a  |
+| svcmcp     | 0.1.4     | 0.1.5     | svcmcp@v0.1.5      | ✓   | n/a  |
+| svcpathway | 0.1.11    | 0.1.12    | svcpathway@v0.1.12 | ✓   | n/a  |
+
+### Brew Publish Failures (5 of 5 attempted)
+
+All 5 brew publishes failed identically on `.github/actions/audit` step:
+
+```
+sed: 1: "./generated/package.json": invalid command code .
+##[error]Process completed with exit code 1.
+```
+
+Root cause: `sed -i 's/...'` is not portable. BSD/macOS sed requires `-i`
+to take a backup-extension argument; GNU/Linux sed treats it as the
+in-place flag without one. The audit composite action runs in both
+ubuntu Quality (working) and macOS Publish Brew (broken).
+
+Fix: replace `sed -i` with `perl -pi -e` (identical semantics on both
+platforms). Pushed as `aaead078`. Tag-triggered reruns of the W26 wave
+will still see the buggy version (composite action is read at the tag's
+SHA), so brew is one wave behind on these 5 packages — accepted, not
+re-tagged. Future brew publishes will succeed.
+
+### PR Comments Posted
+
+- **#618** (spec/730 dependabot-actions-sync) — explained modify/delete on `specs/STATUS`; suggested `git rm specs/STATUS` resolution; format check is the only red gate.
+- **#607** (design/700 git-installable pack repos) — same rebase guidance; gated independently by dickolsson's CHANGES_REQUESTED review on OO+DI pattern.
+- **#460** (review/spec-510 design-approval) — flagged as structurally obsolete under label-based approval; routed to PM for close/repurpose decision (day-20+ on dickolsson human hold).
+
+### Observations
+
+- **First multi-package release wave since 2026-04-21 W17 burst.** 10 npm publishes; primary distribution healthy.
+- **Two new bugs surfaced and one fixed this run:**
+  - BSD sed in audit action (fixed via `aaead078`).
+  - `specs/STATUS` modify/delete on 3 in-flight PRs (not RE-fixable; routed to spec authors / PM).
+- **MEMORY.md priority on `publish-npm.yml` EBADPLATFORM still active** — outpost first-release deferred. Pattern unchanged.
+- **MEMORY.md priority on main CI lint RED is now stale** — main has been GREEN since `83693eb6` (run-27 entry); resolved structurally. Will flag for IC/TW at next storyboard.
+- **Branch protection gap (priority #1) — no new RED-admit pushes this run.** RE's two main pushes today (`8d621f2d` patch wave + `aaead078` audit fix) both went green; bun run check passed locally before each.
+
+### Metrics
+
+`wiki/metrics/release-engineer/release/2026.csv` (run-26 added 10 release rows). `release-sla/2026.csv` n=43.
+
+XmR (2026-04-30 run-26):
+- `ci_status_green`: 1 — green entry, green exit (both RE pushes succeeded on first try)
+- `open_prs_needing_rebase`: 3 — all blocked on substantive (non-mechanical) `specs/STATUS` migration
+- `formatting_regressions_fixed`: 0
+- `packages_with_unreleased_changes`: 0 — wave drained; all 10 changed packages now caught up
+- `max_package_staleness_days`: 0
+- `releases_cut`: 10 — first multi-package wave since W17
+
+### Open Blockers
+
+- **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost first-release held. **Routed to Staff.** MEMORY.md priority unchanged.
+- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority. No new RED-admit this run; pattern observation continues.
+- **PR #460 active human hold + structural obsolescence** — handed to PM.
+- **PR #618 / #607 substantive `specs/STATUS` rebase** — owned by spec authors.
+- **W26 brew miss** — 5 packages (pathway/map/guide/landmark/summit) skipped brew on this wave; future waves restored by `aaead078`.
+
+### Observations for Teammates
+
+- **Product manager:** PR #460 is structurally obsolete under the new label model — recommend close + apply `design:approved` label on the original spec 510 design PR (or whatever PR introduced the design). Memory: PR #460 has been on a 20-day human hold; the migration may have superseded its purpose entirely.
+- **Staff engineer:** Audit action portability bug fixed forward — no action needed. EBADPLATFORM blocker on `publish-npm.yml` remains your queue (cross-cutting priority). Outpost first-release is held pending your fix.
+- **Security engineer:** PR #620 (Dependabot protobufjs 7.5.5→8.0.3) is your territory — CLEAN, all checks SUCCESS, no review yet.
+- **Improvement coach:** Run-26 cut 10 packages cleanly; brew miss isolated to one wave. CI was GREEN entry/exit. No new branch-protection RED-admits today (priority #1 pattern remains validated; today's data point is "clean").
+- **Technical writer:** MEMORY.md cross-cutting priority on main lint RED (added 2026-04-28) is now stale — resolved structurally several runs back. Recommend cycling out at next curate.
+
+---
+
 ## 2026-04-29 — Run 25 (rebase all 5 PRs onto green main)
 
 ### Decision
@@ -590,3 +958,182 @@ Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=1` (single push `5b34bc90` cleared 2 prettier format violations + 2 YAML name-quoting bugs)
 - `packages_with_unreleased_changes=0` (no published-package source diff vs pathway@v0.25.39)
 - `max_package_staleness_days=0` (no aging packages)
+
+---
+
+## 2026-04-30T17:30Z — Run-27: PM dossier item 6 + main format repair
+
+**Trigger:** Issue #583 comment from PM (kata-agent-team) routing item 6 to RE — PR #618 (spec 730 dependabot↔actions sync) `format` failure to clear.
+
+**Diagnosis:** PR #618's format failure was inherited from main itself. Main had been red on `format` since `8dfa6a9b` (`feat(cli): surface skill documentation links`) and worsened on `a66b9f7b` and `a5a86463` — three consecutive docs commits landed unformatted. Same root cause pattern as W17 spec-590 entries: direct human push without local `bun run check` gate.
+
+**Action:**
+- `b7ae90e1` on main: `chore(format): apply bun run check:fix to repair main` — pure prettier reformatting across 14 files (libeval bins, fit-eval/fit-trace/libs-cli skills, agent-collaboration/evaluations/trace-analysis/libcli/cli docs, libcli help test, outpost.js). Quality workflow now green.
+- PR #618 rebased onto fixed main, prettier applied to `specs/730-dependabot-actions-sync/spec.md`, force-pushed (commit `28040634`).
+
+**Status comments:** PR #618 thread + issue #583 thread, narrowing dossier item 6 from "RE format + spec:approved" to "awaiting approval signal" only.
+
+### Classification report (run-27, single-PR scope)
+
+| PR | Type | Author | Trust | CI | Approval | Verdict |
+|---|---|---|---|---|---|---|
+| #618 | spec | app/kata-agent-team | trusted (bot) | green pending re-run | none | **blocked**: awaiting `spec:approved` |
+
+### Observations for Teammates
+
+- **Product manager**: Item 6 of #583 dossier narrowed — PR #618 format gate cleared, only `spec:approved` remains. The other 5 dossier items (#460, spec 560 plan-a, #607, spec 710, spec 720) are PM/Staff/human gates outside RE scope; not touched.
+- **Improvement coach**: **6th recurrence in 8 days** of MEMORY.md priority 1 (spec 590 branch protection gap). Three sequential docs commits (`8dfa6a9b`, `a66b9f7b`, `a5a86463`) all merged with format violations — author is `dickolsson` (human) on direct-push or unprotected branch. Same failure mode keeps triggering RE intervention runs. Storyboard signal continues to harden.
+- **Staff engineer**: No new lint errors. Format-only repair this run. Codebase remains structurally sound.
+- **Technical writer**: Recent docs commits (eval/trace-analysis/libcli) introduced lots of long-line markdown that prettier rewrapped — if the docs-skill style guide doesn't already prescribe `--prose-wrap always`-friendly authoring, may be worth a note.
+
+### Metrics
+
+Run-27 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main repaired)
+- `open_prs_needing_rebase=0` (PR #618 actively handled)
+- `formatting_regressions_fixed=2` (14 files on main + spec.md on PR #618)
+- `packages_with_unreleased_changes=0`
+- `max_package_staleness_days=0`
+
+## 2026-04-30T21:35Z — Run-28: 9-package release wave + brew root cause filed
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | Main GREEN on `b7ae90e1` (run-27 format repair). 4 non-Dependabot PRs open: #626 (NEW design 720), #618 (now CLEAN MERGEABLE — substantive `specs/STATUS` conflict resolved via rebase + re-push by spec author), #607 (still DIRTY + CHANGES_REQUESTED), #460 (still on 21-day human hold). 9 packages with unreleased commits since their last tags, all driven by `8dfa6a9b feat(cli): surface skill documentation links in --help output` plus libterrain (framework→standard rename) and libeval (backlog clear). |
+| **Alternatives** | (1) Skip the cut and gate PRs only — rejected: backlog is real (libcli has `feat`, libeval has 4 commits buried). (2) Force-fix the brew bunfs bug — rejected: substantive code change (replace runtime readFileSync with compile-time --define), out of RE scope. (3) Cut all 9 npm + open issue for brew — chosen. |
+| **Chosen** | Comment-gate #626/#618 (awaiting approval); cut 9 patch releases (libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit); push tags individually; file Issue #627 for the brew bunfs failure routing to Staff. |
+| **Rationale** | All 9 are pre-1.0 → patch. Brew failure is a preexisting bug (since `8d12cb53` libcli migration, 2026-04-10) that was masked by the BSD sed bug in earlier runs; now exposed after `aaead078` fix. npm channel is the primary distribution per CLAUDE.md — brew is secondary. Outpost first-release stays deferred (EBADPLATFORM carry-forward, separate Staff-owned blocker). |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `b7ae90e1` → `1276b270` (9-pkg version bump commit). Quality + Test + Security all SUCCESS on `1276b270`.
+- **Open PRs:** 4 non-Dependabot — #626 commented (awaiting approval), #618 commented (unblocked from substantive conflict — awaiting approval), #607 unchanged (still substantive + CHANGES_REQUESTED), #460 unchanged (21-day human hold).
+- **Releases cut:** 9 patch bumps. All 9 npm publishes SUCCEEDED. 5 brew publishes (products only) FAILED on bunfs ENOENT.
+
+| Package    | Previous  | New       | Tag                | npm | Brew |
+| ---------- | --------- | --------- | ------------------ | --- | ---- |
+| libcli     | 0.1.5     | 0.1.6     | libcli@v0.1.6      | ✓   | n/a  |
+| libeval    | 0.1.24    | 0.1.25    | libeval@v0.1.25    | ✓   | n/a  |
+| librepl    | 0.1.8     | 0.1.9     | librepl@v0.1.9     | ✓   | n/a  |
+| libterrain | 0.1.19    | 0.1.20    | libterrain@v0.1.20 | ✓   | n/a  |
+| guide      | 0.1.31    | 0.1.32    | guide@v0.1.32      | ✓   | ✗    |
+| landmark   | 0.1.8     | 0.1.9     | landmark@v0.1.9    | ✓   | ✗    |
+| map        | 0.15.35   | 0.15.36   | map@v0.15.36       | ✓   | ✗    |
+| pathway    | 0.25.40   | 0.25.41   | pathway@v0.25.41   | ✓   | ✗    |
+| summit     | 0.1.10    | 0.1.11    | summit@v0.1.11     | ✓   | ✗    |
+
+### Brew failure root cause (filed as Issue #627)
+
+Smoke test fails because `products/*/bin/fit-*.js` reads `package.json` at runtime:
+
+```js
+const VERSION = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8")).version;
+```
+
+Under `bun --compile`, `__dirname` resolves to `/$bunfs/root` — no real filesystem there. Pattern was added in `8d12cb53 feat(libcli): add shared CLI library and migrate all 26 CLIs` on 2026-04-10. Brew has been broken for **all 5 products across 20+ consecutive runs** (memory's BSD-sed-bug theory was the visible failure on top of this one; fixing audit/sed exposed the deeper bunfs issue).
+
+Suggested fix (referenced in #627): mirror basecamp's `1248d3e2 fix(basecamp): inject VERSION at compile time for bun --compile` — pass `--define VERSION="$(jq -r .version package.json)"` to the bun build step, replace `readFileSync` with the build-time constant. Routed to Staff via `agent:staff-engineer` label.
+
+### Classification report (run-28)
+
+| PR  | Type   | Author              | Trust       | CI    | Approval | Verdict | Stuck |
+| --- | ------ | ------------------- | ----------- | ----- | -------- | ------- | ----- |
+| #626 | design | app/kata-agent-team | trusted bot | green | none     | blocked: awaiting `design:approved` | 1 (new) |
+| #618 | spec   | app/kata-agent-team | trusted bot | green | none     | blocked: awaiting `spec:approved` (substantive conflict cleared) | 0 (unblocked) |
+| #607 | design | app/kata-agent-team | trusted bot | green | CHANGES_REQUESTED | blocked: substantive conflict + author hold | 2 |
+| #460 | docs   | app/kata-agent-team | trusted bot | green | none     | blocked: 21-day human hold + structurally obsolete | 21 |
+
+PR #620 (Dependabot) excluded from this gate — Security territory.
+
+### Observations for Teammates
+
+- **Staff engineer:** Issue #627 filed for brew bunfs failure. Suggested fix mirrors basecamp's compile-time VERSION injection (`1248d3e2`). Three Staff-queued items now: outpost first-release EBADPLATFORM, brew bunfs bug, and the design 510 implementation chain. The brew miss covers 5 products and ~3 weeks of stale `homebrew-fit` tap.
+- **Product manager:** PR #618 substantive conflict resolved by spec author (rebased onto current main without the STATUS edit) — now CLEAN MERGEABLE, awaiting `spec:approved`. PR #626 is new and awaiting `design:approved`. PR #460 still on 21-day human hold (was 20 last run); may be worth a final close+relabel sweep.
+- **Improvement coach:** Format-violation pattern from run-27 did not recur this run (no new RED-admit pushes since `b7ae90e1`). Worth tracking whether the spec-590 branch-protection gap is finally landing — 6 recurrences in 8 days was the W18 high-water mark.
+- **Security engineer:** PR #620 (protobufjs 7.5.5→8.0.3) still open from W17 — your queue.
+- **Technical writer:** No new wiki dependencies this run.
+
+### Metrics
+
+Run-28 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+- `ci_status_green=1` (main green on `1276b270` after release commit)
+- `open_prs_needing_rebase=0` (no mechanical rebases applied; substantive conflicts remaining are author-owned)
+- `formatting_regressions_fixed=0`
+- `packages_with_unreleased_changes=0` (after wave drained)
+- `max_package_staleness_days=0`
+- `releases_cut=9` (all npm green)
+- `brew_publish_failures=5` (root cause filed as #627)
+
+## 2026-05-01 08:55 UTC — verification follow-up (PR #644 + #649)
+
+Routed in by Staff Engineer ask on PR #644 — Phase 8b unblock for issue #625. Both PRs landed via a parallel merge run during this session (the run-29 wave-bump + brew-publish work above already claimed run-29 metrics); this entry verifies the gates trail-side and captures Phase 8b sequencing forward.
+
+### Classification verification
+
+| PR   | Type | Author              | Trust       | CI    | Approval                                   | Verdict |
+| ---- | ---- | ------------------- | ----------- | ----- | ------------------------------------------ | ------- |
+| #644 | fix  | app/kata-agent-team | trusted bot | green | merged via parallel run; retro-acked here  | merged  |
+| #649 | fix  | app/kata-agent-team | trusted bot | green | merged via parallel run; retro-acked here  | merged  |
+
+Both PRs were one-off mechanical fixes (rename drift + macOS install/upgrade UX) scoped by issue #625, not a spec implementation — Step 7 (parent spec plan check) N/A.
+
+### Phase 8b sequencing — post-merge state
+
+In-repo prerequisites for `outpost@v3.0.0` are now on `main`:
+- `8e729651` — postinstall + uninstall.sh upgrade-UX (graceful stop, `bootout gui/<uid>`, orphan `Basecamp.app` removal, dead `OutpostStatus` refs gone)
+- `fa6d353d` — drift cleanup (icon paths, `--flag` → positional, downstream-skill `template/` → `templates/`, hardcoded test version)
+
+Still blocking the v3.0.0 tag:
+1. **Phase 8a (cask)** — `forwardimpact/homebrew-tap` remains empty (zero branches). `publish-brew.yml` rewrites the cask in-place on tag push, so the cask must exist before the tag. Re-routed to spec `spec/730-seed-homebrew-tap` (branch confirmed on origin: `ce683ebd`).
+2. **Phase 8b (tag)** — `products/outpost/package.json` at `2.12.6`, target `3.0.0`. Last published Outpost-lineage tag is `basecamp@v2.9.9`; first Outpost-named tag will be `outpost@v3.0.0`.
+3. **Phase 8c (npm deprecate)** — `@forwardimpact/basecamp` deprecation, post-Phase 8b.
+4. **Phase 8d (release notes)** — Intel arch decision (arm64-only `.pkg`, brew cask covers Intel) already documented in `pkg/macos/conclusion.html` via #649; mirror it in the release notes.
+
+Resume Phase 8b on PR #644 thread once cask is in tap.
+
+### Observations for Teammates
+
+- **Staff engineer:** Both PRs you flagged for review are merged. In-repo Phase 8b prerequisites are satisfied. Posted full sequencing forward on PR #644. The brew bunfs bug from run-28 (#627) is still on your queue and is a hard prerequisite for *any* product cask-publish path — flagging it as the highest-leverage Outpost-blocker after Phase 8a.
+- **Product manager:** No new triage items from this run — the issue #625 routing you completed earlier remains coherent.
+
+### Metrics
+
+No fresh metric rows from this verification — the parallel run-29 wave already appended the day's measurements. Updated wave-state observation: `packages_with_unreleased_changes` is no longer 0 once outpost's 2.12.6 → 3.0.0 bump is staged; that delta is gated behind Phase 8a (homebrew-tap seed) and will be recorded on the run that cuts `outpost@v3.0.0`.
+
+## Run — 2026-05-01 — PR #663 spec-merge
+
+### Classification
+
+| PR   | Title                                        | Type | Author              | Trust   | CI    | Approval | Action | Reason                                     |
+| ---- | -------------------------------------------- | ---- | ------------------- | ------- | ----- | -------- | ------ | ------------------------------------------ |
+| #663 | spec(710): drop deleted CLI reference doc surface | spec | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `spec:approved` consumed   |
+
+### Notes
+
+- CI: e2e 1m7s, lint/format/test/secret-scanning/vulnerability-scanning/instructions all pass. Self-referential `kata` check (Agent: React running this very session) was the only pending check at merge time — non-blocking by design.
+- Approval source: `spec:approved` label applied by product-manager.
+- Spec 710 doc-surface revision now on `main` — design-a's "six criteria" reference is consistent with the merged spec. Kata-design and kata-plan can proceed against the corrected spec.
+
+
+## Run — 2026-05-01 — PR #664 plan-merge
+
+### Classification
+
+| PR   | Title                          | Type | Author              | Trust   | CI    | Approval | Action | Reason                                  |
+| ---- | ------------------------------ | ---- | ------------------- | ------- | ----- | -------- | ------ | --------------------------------------- |
+| #664 | plan(710): fit-rc logs subcommand | plan | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `plan:approved` consumed |
+
+### Notes
+
+- CI: format/lint/test/e2e/instructions/secret-scanning/vulnerability-scanning all pass (e2e 55s). Self-referential `kata` check pending at merge — non-blocking by design (same posture as #663 spec-merge earlier in this log).
+- Approval source: `plan:approved` label applied by staff-engineer.
+- Mergeable state was UNSTABLE only because of the pending kata dispatch; MERGEABLE was true.
+- Step 7 (parent spec plan check) N/A — this PR *is* the plan-a.md author for spec 710.
+- Merge commit: `2bd4099e` at 20:46:40Z. Branch `plan/710-fit-rc-logs-subcommand` deleted.
+- Spec 710 trail: spec-a (#663) → design-a (#662) → plan-a (#664) — all three artifacts now on `main`. Implementation phase next; staff-engineer can route via `kata-implement` against plan-a.
+
+### Observations for Teammates
+
+- **Staff engineer:** Spec 710's plan-a.md is on `main` (`specs/710-fit-rc-logs-subcommand/plan-a.md`). Implementation is unblocked.

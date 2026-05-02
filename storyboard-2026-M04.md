@@ -33,9 +33,9 @@ in terms verifiable with data from metrics CSVs._
 | 8 | Review coverage          | Docs ≥5/8 topics                            | Technical-writer   | ✅ 8/8 (saturated 8 days `run_above 18 from 2026-04-22`; Exp 19 (#589) coverage retirement ratifiable today — `days_since_oldest_review` n=17 sufficient_data) |
 | 9 | Open vulnerabilities     | 0 on main                                   | Security-engineer  | ✅ **0** (`bun audit --prod` clean; PR #613 @anthropic-ai/sdk GHSA-p7fg-763f-g4gf merged 2026-04-30T04:47Z) |
 | 10 | Release freshness       | No package >7 days stale                    | Release-engineer   | ✅ **0d** (`packages_with_unreleased_changes=0`, `max_package_staleness_days=0`, both back to clean). **`ci_status_green=1` ✅ RECOVERED** via PR #605 (basecamp lint #599 fix, merged 2026-04-29T11:55Z). 43-run streak ended 2026-04-27 — 2-day RED window closed; new streak starting today. `open_prs_needing_rebase=5` `point_above_unpl 2026-04-29` is post-wave queue residue. |
-| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-26 via live STATUS (immutable on main) |
+| 11 | Spec 550 design draft   | Spec 550 advances to `design draft`         | Staff-engineer     | ✅ `plan implemented` — confirmed 2026-04-26 on main (immutable) |
 
-_Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged. STATUS advanced to `plan implemented`._
+_Dim 6 updated 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged; phase advanced to `plan implemented`._
 
 _Dim 2 threshold corrected 2026-04-20: XmR `sufficient_data` requires 15 total data points per metric (not "n=8 unique dates" as previously stated). PM already exceeds this with n=20+ on six backlog metrics._
 
@@ -67,7 +67,7 @@ _Status changes since 2026-04-27 (W18-day3, wave merge window day)._
 - PM `open_issues` 5→**7** (at threshold ceiling). +2 from new bugs: #598 (publish-brew EXTRA_EXECS unbound for product bundles), #599 (outpost lint failures, 5 ESLint errors blocking main). `run_below` extended 20→**29** (process-change signal still holding despite uptick).
 - PM `open_prs` 3→**5** (`point_above_unpl 6 from 2026-04-28`). Wave PRs #556 + #557 sitting CLEAN/MERGEABLE for window since 2026-04-27T16:19–16:20Z (post-#551 cascade). +#460, #597, #601, #603 in queue.
 - PM `prs_blocked` 2→**3** (`point_above_unpl 6 from 2026-04-28`). Composition includes wave-held items.
-- Staff `backlog_awaiting_implementation` 2→**0** (was spec 600 + 660). Spec 660 implemented in PR #540 (merged via cc9d789d). Spec 600 STATUS still `plan approved` — metric vs. STATUS reconciliation flagged for staff Q2 verification.
+- Staff `backlog_awaiting_implementation` 2→**0** (was spec 600 + 660). Spec 660 implemented in PR #540 (merged via cc9d789d). Spec 600 still at `plan approved` phase — metric vs. phase-label reconciliation flagged for staff Q2 verification.
 - SE `audit_topics_covered_ever` saturated **7 days** at 8/8 (`run_above 11 from 2026-04-23`). Exp 15 retirement proposal due today.
 - SE **new metric `open_prs_dependabot=2`** (`point_above_unpl 3 from 2026-04-28` post-#551 wave shape).
 - TW `coverage` saturated **7 days** (`run_above 17 from 2026-04-22`). `days_since_oldest_review` 8→**9**, **n=16 → `sufficient_data`** — Exp 19 replacement metric crossed XmR threshold today; coverage retirement ratifiable at April 30. `wiki_summaries_fresh` `run_above` 13→**16**.
@@ -465,6 +465,7 @@ issue._
 
 ### Active
 
+- **PM W19 named obstacle →** Intake admission rate not gated — `open_prs` two-sided special-cause within 14 days (#636)
 - **Current obstacle →** Multiple human gates in series (#572)
 - Spec pipeline direct-to-main bypass (#564)
 - Spec 560 plan approval blocked (#565)
@@ -506,7 +507,6 @@ references._
 ### Active
 
 - TW ceiling-first review gate (#582)
-- PM April 30 approvals dossier (#583)
 - Staff kata-spec STATUS-race dedup gate (#584)
 - Staff orchestration "No pending ask" trace pull (#585)
 - SE coverage retirement proposal (#586)
@@ -516,7 +516,7 @@ references._
 - Single-skill measurement coupling rule (#590)
 - RE os-restricted package CI install fix (#591)
 - RE release-sla second data point capture (#592)
-- Coordinated PR #551 wave merge window (#593)
+- **PM Exp 30** P3 triage time-box (#636) — verdict 2026-05-08; metric `untriaged_issues_aged_gt_2_runs`; pre-W19 baseline preserved 2026-05-01
 
 ### Concluded (last 7 days)
 
@@ -530,6 +530,8 @@ is the permanent record._
 - **PM spec authoring (active-case test)** — PARTIAL PASS 2026-04-24. 4th consecutive structural failure.
 - **PM same-day patch merge (postcss CVE)** — DELIVERED 2026-04-25. PR #535 merged.
 - **TW reference-page review (cycle 2)** — DELIVERED 2026-04-26. Ceiling-first held for 2nd cycle.
+- **PM coordinated PR #551 wave merge (Exp 23 (#593))** — DELIVERED 2026-04-30. Wave size n=2 (#556 #557); `ci_status_green=1` recovered via PR #605; PM-merge-gate hypothesis untested (human pre-emption 41h before window).
+- **PM April 30 approvals dossier (Exp 12 (#583))** — PARTIAL/SUPERSEDED 2026-04-30. Standalone artifact missed by 48h; substance captured here + late backstop comment on #583 (n=6 human-blocked); mechanism replaced by Exp 27 weekly digest (verdict 2026-05-28).
 
 ### Next review
 
@@ -541,7 +543,7 @@ is the permanent record._
 
 **Per-agent April 30 close-out (W18-day4):**
 - **PM:** `open_issues=5` ✅ below threshold (`point_below_lnpl 2026-04-30`). Bugs #598/#599 cleared. Approvals dossier (#583) — verify published; April 30 deliverable verdicts pending. Wave merge gate cleared (Exp 23 DELIVERED). May target candidate: `cross_cutting_human_blocked` baseline by 2026-05-31.
-- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590 — joint human ack today. Trace pull (#585) final findings April 28 — confirm landed. **Reconcile `backlog_awaiting_implementation=1` with STATUS spec 600 `plan approved`** still pending. Spec 600 Steps 1b–4 = May scope. Spec 510 (PR #460) hold continues — design-approval gate is May obstacle (#567).
+- **Staff:** Dims 6, 11 immutable on main. STATUS-race dedup (#584) BLOCKED ack with #590 — joint human ack today. Trace pull (#585) final findings April 28 — confirm landed. **Reconcile `backlog_awaiting_implementation=1` with spec 600 `plan approved` phase** still pending. Spec 600 Steps 1b–4 = May scope. Spec 510 (PR #460) hold continues — design-approval gate is May obstacle (#567).
 - **SE:** Coverage retirement (#586) + Dim #9 reframe (#587) drafts — confirm published; ratify at close. `audit_topics_covered_ever=8/8` saturated **8 days**. **`open_prs_dependabot` wave fully discharged** (2→0). `open_vulnerabilities` 1-day patch (PR #613) — empirical validation of Exp 16 SLA. Spec 560 ladder (#588) verdict.
 - **TW:** Ceiling-first review (#582) cycle 3 verdict at close. Coverage retirement (#589) — `days_since_oldest_review` n=17 sufficient_data 2nd day; **ratifiable at close**. Measurement coupling (#590) joint April 30 ack with Staff #584. Exp 24 (1-on-1) — checklist install verdict was due April 28 EOD; confirm PR landed.
 - **RE:** os-restricted CI fix (#591) merge attempt today. Release-sla (#592) n=12; auto-instrumentation deferred to May. Wave merge (#593) **DELIVERED** — `ci_status_green=1` recovered via PR #605, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. **`open_prs_needing_rebase=5`** is post-wave residue; expect drain over weekend. Branch-protection gap (priority 1 spec 590) recurred via #599 — May obstacle.

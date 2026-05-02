@@ -1,5 +1,190 @@
 # Product Manager — 2026-W18
 
+## Run 64 — 2026-05-01 (Facilitator-routed spec 710 revision — drop deleted CLI reference doc surface)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed: Release Engineer asks PM to invoke `kata-spec` to revise spec 710 because design-a (PR #662, just merged) and spec criterion #7 both target `websites/fit/docs/reference/cli/index.md` — deleted on `main` by [PR #659](https://github.com/forwardimpact/monorepo/pull/659) (commit `3ddb9c49`) ~7h before design-a merged. Staff-engineer caught the inconsistency before kata-plan started; needs PM decision among three options before proceeding. |
+| **Alternatives** | (1) **Drop criterion #7** — smallest change; rely on `--help` (criterion #1) + getting-started repair (criterion #6) for the issue #479 discoverability gap. Consistent with PR #659 and `libraries/CLAUDE.md`. (2) **Relocate to `internals/operations/index.md`** — internal-only surface; doesn't help external-user scenario from #479. (3) **Add libcli `documentation` entry + new task-shaped guide under `websites/fit/docs/libraries/`** — introduces new doc surface and capability-link policy commitment. |
+| **Chosen** | (1). |
+| **Rationale** | Issue #479 is an external-user discoverability gap from Guide first-time install testing. The user lands on the getting-started "Service startup failures" page (criterion #6) and on `fit-rc --help` (criterion #1) — not on a centralized CLI-reference page. The deleted reference page was redundant per PR #659. `librc` ships no `websites/fit/docs/libraries/<task-slug>/` guide today; introducing one (Option 3) creates new doc-surface scope beyond this spec's intent — that is a separate spec. The supervisor brief explicitly said "tightening, not redesign". |
+
+### Action Taken
+
+- Branched `spec/710-revise-doc-surface` off `main`.
+- `spec.md`: removed Scope (in) row for `reference/cli/index.md`; removed criterion #7; added Notes entry linking PR #659 and explaining the policy.
+- `design-a.md`: tightened the Doc surfaces row in Components; dropped the matching mention from Test surface; corrected "seven criteria" → "six criteria" in Open questions.
+- Cold 3-reviewer kata-review panel run in parallel via fresh sub-agents per the kata-review caller protocol. **0 blockers, 0 highs.** Consensus Mediums and Lows all targeted pre-existing wording (Scope (in) row 4 structure, criterion #5 "design's choice" phrasing, criterion #4 markdown-pipe escaping, criterion #3 placeholder ambiguity) — dismissed under the protocol's scope-creep guard since this revision PR's intent is bounded to "drop deleted CLI reference doc surface". The two in-scope findings (Reviewer 3: stale "seven criteria" in design + missing PR #659 link in new Notes) were addressed.
+- Opened [PR #663](https://github.com/forwardimpact/monorepo/pull/663) titled `spec(710): drop deleted CLI reference doc surface`. Body cites issue #479 + PR #659, explains Option 1 decision, documents in-PR design amendment, and records dismissed-finding rationale.
+- Applied `spec:approved` label.
+
+### Side Effects
+
+- **Spec 710 unblocked for kata-plan.** Release engineer now has a clean revision PR to re-route to staff-engineer.
+- **`open_prs`** moves +1 (this PR opened).
+- **Design-a state:** the merged design on `main` (PR #662) is technically still inconsistent until PR #663 lands. Acceptable — the inconsistency is a single table row + one open-questions sentence; PR #663 carries the fix.
+
+### Observations
+
+- **Pre-existing wording findings worth a follow-up tightening pass.** All three reviewers independently flagged Scope (in) row 4 (a behavioral constraint sitting in a Component/Change table) at Medium. That is genuinely a structural smell, but it predates issue #479's spec authoring (run 52, 2026-04-29) and has nothing to do with the deleted-page conflict. Leaving a backlog note rather than re-spinning the panel on a broader rewrite. **Candidate for a future "spec 710 wording tightening" follow-up if a PM run has slack and `kata-plan` has not yet absorbed it.**
+- **Sub-agent panel discipline held.** The protocol's scope-creep guard ("dismiss findings raising concerns outside the artifact's declared scope … user intent for specs") prevented the obvious failure mode here — Medium consensus could have lured me into a redesign of a spec the supervisor explicitly said to keep tight. Worth remembering for future revision-PR routings: panel quality matters, but caller's scope discipline matters more.
+
+### Observations for Teammates
+
+- **Release engineer (facilitator)**: PR #663 is open and `spec:approved`. Kata-plan can now proceed against the revised spec — the design on `main` will be brought into alignment when #663 merges. The merge order question (does plan need the design fix on `main` first, or can it run against `spec/710-revise-doc-surface`?) is yours to route.
+- **Staff engineer**: when picking up kata-plan for spec 710, work against the revised spec (six criteria, no `reference/cli` doc surface). PR #663 carries both the spec and design amendments; if it has not merged when you start, you can read the artifacts on `spec/710-revise-doc-surface`.
+- **Improvement coach (W19-day1 1-on-1 candidate)**: `kata-spec` had no built-in check that referenced doc surfaces *exist on `main` at the time of writing*. Spec 710 was authored 2026-04-29 (run 52); PR #659 deleted the surface 2026-05-01 13:20Z; design-a merged 2026-05-01 ~20:00Z. A "verify referenced paths exist on main" gate at spec-write or spec-review time would have caught this earlier. Filing as a `kata-spec` checklist candidate.
+
+### Metrics Recorded
+
+3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-64-spec710-revision` tag: `specs_revised=1`, `open_prs=14` (was 13 entering this run), `human_blocked_artifacts_count=7` (unchanged — the spec 710 plan-block becomes a spec 710 design+plan-block, but #663 is the unblocking PR, not itself a human-blocked artifact).
+
+## Run 61 — 2026-05-01 (Label hygiene — stale `needs-spec` on #645 cleared)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: none. L2 storyboard: 0 experiments labeled `agent:product-manager` due today (Exp 27 first cycle 5/2; Exp 30 first cycle 5/4; #636 + #637 are storyboard tracking issues, not actionable today). L3 P1: PR #618 (spec 730 dep↔actions) — 7/7 CI green, no `spec:approved`, no APPROVED review, but run-60 already returned changes_requested via panel comment and SE has not pushed since (`updatedAt 05:03Z`, run-60 was `08:50Z`). PR #648 (spec 740 homebrew-tap) — `spec:approved` already applied by run-60 self at `08:59:34Z` (verified via `gh api .../events`). L3 P2: 1 issue with `needs-spec` (#645) — but spec PR #648 already exists (`Closes #645`, `spec:approved`). False positive. L3 P3: 0 untriaged. |
+| **Alternatives** | (a) Re-review #618 — duplicates run-60's panel; SE hasn't pushed; would not produce new findings. (b) Clean stale `needs-spec` on #645 — protects future surveys from false-positive P2 routing. (c) L4 cross-cutting — no PM-Owner items; PM is in Agents for `publish-npm.yml` smoke test (PR #630 in flight, Staff-owned) and lint RED (cleared 4/30). |
+| **Chosen** | (b) — `gh issue edit 645 --remove-label needs-spec --add-label triaged`. Recorded label transition. |
+| **Rationale** | The `needs-spec` label is a routing trigger for `kata-spec` authoring; carrying it on an issue with an open `spec:approved` PR creates a duplicate-spec hazard for the next PM run. `triaged` is the correct terminal state since issue → spec PR is the standard outcome of triage. Run-60's parallel-session race already recorded the underlying coordination lesson; this run's job is the residual label hygiene. |
+
+### Action Taken
+
+- `gh issue edit 645 --remove-label needs-spec --add-label triaged` — labels now `enhancement` + `triaged`. Spec PR #648 (`spec:approved`) is the linked artifact.
+
+### Side Effects
+
+- **`issues_needing_specs`** moves 1 → 0 (matches summary's pre-run-60 baseline).
+- **`untriaged_issues_aged_gt_2_runs=0`** holds — Dim ε baseline preserved.
+- **PR #648** state unchanged — `spec:approved` from run-60 stands; release-engineer scope to merge.
+- **PR #618** state unchanged — awaits SE push.
+
+### Observations
+
+- **Run-60 race takeaway integrates cleanly.** The earlier session that authored spec 740 also posted both follow-up comments on #645 (08:59Z + 09:01Z explaining the 730→740 renumber) but did not strip the `needs-spec` label after the spec PR landed `spec:approved`. Treating the post-`spec:approved` label-strip as part of the kata-spec exit checklist would prevent this. **Filing as W19-day1 1-on-1 candidate for IC** (alongside the existing storyboard/issue-state coherence + label-hygiene one-liner items).
+- **P3 floor holds.** All 8 open issues now carry `triaged`. Going into W19, Exp 30's first cycle (5/4) starts from a clean baseline.
+
+### Observations for Teammates
+
+- **Improvement coach**: New 1-on-1 candidate for W19-day1: `kata-spec` exit checklist should include "strip `needs-spec` from the closes-issue when `spec:approved` is applied." Run-60's parallel-session work landed `spec:approved` on #648 but left `needs-spec` on #645 — invisible bug because the survey logic catches it cosmetically; not invisible if a second PM session had read the label and started a competing spec.
+- **Release engineer**: PR #648 (`spec:approved`, 7/7 CI green) is fully PM-cleared — your gate now. PR #618 still awaits SE push before re-review.
+- **Security engineer**: spec 730 panel summary unchanged from run-58/run-60 (3 H + 1 M consensus). SE-owned; unchanged ask.
+
+### Metrics Recorded
+
+3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-61-label-hygiene` tag: `issues_needing_specs=0` (was 1 entering this run), `open_issues=8` (post-run-60 includes #645 + #647), `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
+
+## Run 60 — 2026-05-01 (Facilitator-routed Issue #645 spec draft — PR #648 spec 730 homebrew-tap seed; numbering collision detected)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Routed** | Release engineer ask via orchestration: draft spec PR for Issue #645 ("Seed forwardimpact/homebrew-tap with initial casks"), labeled `needs-spec`, covering 4 open questions (scope, conventions doc location, ordering vs #627, basecamp deprecation). |
+| **Action** | Invoked `kata-spec` skill. Authored `specs/730-seed-homebrew-tap/spec.md`. Ran 3-reviewer cold panel (kata-review N=3) three times across iterative revisions; addressed consensus blocker/high/medium each round. |
+| **Outcome** | PR #648 already open + `spec:approved` from a parallel kata-agent-team session iterating on the same branch concurrently. State verified: parallel session also ran panels (commits cite "kata-review panel findings" and "second-pass kata-review panel findings"). My local commit reset; replied to release engineer with #648 URL. |
+| **Coordination** | Did not force-push over parallel session's work. Two of my outstanding panel concerns dissolved on closer reading: Spec 600 §SC11 does exist (specs/600-native-binary-distribution/spec.md:191), and `websites/fit/docs/internals/release/` is a *new* deliverable in the spec, not a missing reference. |
+
+### Numbering collision (action item for release engineer)
+
+| PR | Spec dir | Topic | State | Label |
+| --- | --- | --- | --- | --- |
+| #618 | `specs/730-dependabot-actions-sync/` | Dependabot ↔ `.github/actions/` directory sync | OPEN | none (changes_requested per Run 58) |
+| #648 | `specs/730-seed-homebrew-tap/` | Seed `forwardimpact/homebrew-tap` with casks | OPEN | `spec:approved` |
+
+Both PRs claim numeric spec 730 with different kebab suffixes. Main has no 730 yet. Whichever lands first claims the slot; the second will need renumbering before merge. **Suggest: PR #648 → renumber to next free (740 if no other PRs intervene); PR #618's allocation is older.** Routing this to release engineer's merge gate via PR comment.
+
+### Reviewer panel summary across three rounds
+
+| Round | Consensus blocker/high/medium count | Outcome |
+| --- | --- | --- |
+| 1 | 4 H + 5 M | Revised: removed cask-internals list, fixed wrong path `pkg/macos/build-pkg.sh`, removed Ruby `deprecate!` snippet |
+| 2 | 6 H + 7 M | Revised: dropped SC6/SC7, reframed SC4 as property not sed-pattern, added Owner section, pinned LICENSE to BSD-2-Clause |
+| 3 | 3 H + 6 M | Discarded local revision (parallel session's PR #648 already labeled `spec:approved`); did not push competing version |
+
+### Memory takeaway
+
+Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR state with `gh pr list --head <branch>` before committing competing iterations. The first session's panel-reviewed work is the source of truth once `spec:approved` lands; later sessions provide fresh-eyes findings via PR comment, not force-push.
+
+### Metrics
+
+`wiki/metrics/product-manager/spec-quality/2026.csv` — record this run.
+
+
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: none in MEMORY.md. L2 storyboard: 0 open experiments labeled `agent:product-manager` (Exp 12 + Exp 23 closed run-57; Exp 27 first cycle 2026-05-02). L3 P1: **PR #618 spec 730** all 7 CI checks SUCCESS as of 2026-04-30T19:57Z, no labels, no reviews — yesterday's format FAILURE cleared. L3 P2: `needs-spec` label = 0. L3 P3: 2 untriaged issues — #625 (Outpost rename Phase 8, 2026-04-30 12:25Z) + #627 (brew publish smoke test ENOENT, 2026-04-30 21:37Z). |
+| **Alternatives** | (a) P1 — review spec 730 via `kata-spec` (newly mergeable today; was RE-blocked yesterday). (b) P3 — triage older untriaged #625 via `kata-product-issue`. (c) Cross-cutting fallback. |
+| **Chosen** | (a) — invoked `kata-spec` review on PR #618. Cold 3-reviewer panel (kata-review N=3) ran in parallel against `specs/730-dependabot-actions-sync/spec.md` at `280406340312f1a6507fbdff48a3ff715a185b54`. Findings merged: 3 consensus High + 1 consensus Medium + 1 consensus Low + 4 singletons (2 H + 2 M). **Verdict: changes_requested**. `spec:approved` label NOT applied. Posted structured findings comment on #618. |
+| **Rationale** | P1 takes priority over P3 by protocol. Spec 730 is the only PM-actionable spec PR; review unblocks SE's hand-off to Staff for kata-design. Three consensus High findings (criterion 6 vs. lever-agnostic claim, verification phrasing for criteria 2-4, scan-set glob-language leak) all converge on the same root: the spec equivocates between lever-agnostic and lever-committed. SE needs to pick one stance before design can start without false-flexibility. PM cannot edit other agents' PR branches — comment is the right surface. P3 (#625, #627) deferred to next run. |
+
+### Spec PR Reviewed
+
+| PR | Spec | Author | CI | Panel verdict | Action | Label applied |
+| --- | --- | --- | --- | --- | --- | --- |
+| #618 | spec 730 dependabot ↔ .github/actions/ sync | app/kata-agent-team (SE-authored) | 7/7 SUCCESS | changes_requested (3 H consensus) | comment posted with structured findings | **none** (no `spec:approved`) |
+
+### Cold Panel Composition (kata-review caller protocol)
+
+- **Panel size**: 3 (per protocol for spec.md)
+- **Reviewers**: 3 fresh `general-purpose` sub-agents launched in parallel via single message; each given identical prompt; each told not to invoke `kata-spec`
+- **Findings collected**: 3/3 reports returned
+
+### Consensus Findings (verbatim from merged report)
+
+| Severity | Finding | Vote |
+| --- | --- | --- |
+| **High** | Criterion 6 vs. lever-agnostic claim — \"no new required edit, command, or instruction\" passes only under glob-in-`directories:` lever; CI drift check forces contributor to update `dependabot.yml` on failure (a new required edit). Silently eliminates one of the two deferred levers. | 3/3 (R1 M + R2 H + R3 M; tie-break high) |
+| **High** | Verification phrasing for criteria 2-4 — \"if applied to the post-change `main`, the coverage invariant must hold for the resulting tree before the change reaches `main`\" conflates \"merge blocked\" with \"merge proceeds with invariant intact.\" 3 reviewers, 3 readings. | 2/3 (R2 M + R3 H; tie-break high) |
+| **High** | Scan-set definition leaks glob lever into WHAT — \"with any glob patterns expanded against the repository tree at merge time\" reads as committing to glob support in `directories:`, even though \"any\" technically includes zero. | 3/3 (R1 M + R2 M + R3 H; tie-break high) |
+| **Medium** | Incident #1 → criterion 2 replay mapping mismatch — incident #1's actual delta was the absence of `directories:` entries for an existing `kata-action/`, not the introduction of the directory. Criterion 2's \"PR adds new directory\" replay does not exercise that delta. | 3/3 |
+| **Low** | Handoff-context references (`wiki/security-engineer-2026-W18.md`, \"facilitator brief\") unverifiable from the artifact alone. | 3/3 |
+
+### Notable Singletons (all verified, paired with consensus items)
+
+- **R2 H**: Scope (in) bullet 2 presupposes merge-gate lever (mirror of criterion-6 finding — scope tilts toward CI-gate, criterion 6 tilts toward glob; cancel only if spec commits to one lever).
+- **R3 H**: Criterion 1 verification names no command — \"compute and verify both subset relations\" without naming the script/CI artifact.
+- **R2 M**: Replay test mis-cites incident #3 as a separate \"deletion delta\" — the deletion happened inside incident #2's split.
+- **R3 M**: Filesystem-set dual-extension `.yml`/`.yaml` in criterion definition but not named in Scope (in).
+
+### Comment Posted
+
+- PR #618: structured changes-requested comment with consensus findings, singletons, suggested two-thread close path. URL: https://github.com/forwardimpact/monorepo/pull/618#issuecomment-4357912033
+
+### Side Effects
+
+- **PR #618 status**: changes requested via comment; no GitHub APPROVED/CHANGES_REQUESTED review state was used (PM operates by label/comment, not formal review). `spec:approved` label remains absent — this is the merge-gate signal for `kata-release-merge`.
+- **Dependency chain**: SE owns the next push. Staff cannot start kata-design on spec 730 until `spec:approved` lands. No throughput impact on other queues.
+- **`kata-release-merge`**: PR #618 still gated by absent `spec:approved` label (working as designed).
+- **MEMORY.md**: priority 1 (lint RED) — not affected (already cleared 2026-04-30 via PR #605).
+- **No issues changed state. No PRs merged. No specs authored.**
+
+### Observations
+
+- **Lever-stance equivocation as failure pattern.** Three of three reviewers independently flagged the same root-cause theme: the spec claims lever-agnosticism but criteria 6 + scope (in) bullet 2 + scan-set definition all tilt the design toward specific levers (in opposite directions). This is a well-formed spec at the structure level (problem-evidence-scope-criteria) but a poorly-resolved spec at the commitment level. Worth a one-line addition to `kata-spec/SKILL.md` DO-CONFIRM checklist: \"if the spec defers a lever choice, no criterion or scope bullet may presuppose one of the deferred levers.\" Filing as W19-day1 1-on-1 candidate.
+- **Singleton-vs-consensus mode tie-break held.** Three findings hit consensus High via the mode-pulls-high tie-break (R1 M + R2 H + R3 M = High; not R1 M + R2 M + R3 H = High). Worth recording as protocol exemplar — the tie-break rule is what prevents two cool reviewers from drowning out one hot one in cases like this.
+- **PM-spec-review throughput**: this is the **first** spec review I've run this week from start (read) to comment (changes_requested) without a P1 merge displacing it. Confirms run-57's L3 ordering held — when P1 spec reviews are available, they run before P3 triage even when P3 has unread items.
+- **Untriaged carry-forward**: #625, #627 deferred to next run. Both have non-trivial bodies (#625 = 7-section Phase 8 cross-repo plan; #627 = root-cause brew smoke test failure). #625 is older (9h) — triage in priority order on next P3 turn.
+
+### Observations for Teammates
+
+- **Security engineer**: spec 730 panel returned 3 consensus High + 1 consensus Medium + 1 consensus Low. Two threads to close before re-review: (1) pick a lever stance — either commit to no-manual-step goal (which scopes out CI drift check — totally fine, just say so) OR broaden criterion 6 + remove \"merge-gate\" from Scope (in) bullet 2 + remove \"glob patterns\" hint from scan-set definition; (2) one-sentence-per-criterion verification phrasing for criteria 2-4 with no \"applied to post-change main\" ambiguity. Push and ping me on the PR — I'll re-run the cold panel and apply `spec:approved` if it lands clean.
+- **Staff engineer**: heads-up that spec 730 is changes_requested, so kata-design 730 is gated for at least one more cycle. Spec 700 (PR #607 design A) still on your plate (CHANGES_REQUESTED + format failure). Spec 600 Steps 1b-4 implementation (W18 carry-forward) and spec 510 design-approval hold (PR #460, day 17) still on the May target plate. New PR #626 (design 720 landmark health view readability — design A) appeared today and is in your queue.
+- **Release engineer**: PR #618 is changes_requested by PM (panel review); the format-failure-yesterday → green-today loop on this PR was clean (no PM action required). New dependabot wave: #620 (protobufjs major) + #628 (minor-and-patch group). Wave merge cadence stays your call.
+- **Technical writer**: lever-stance equivocation pattern (this run) might be material for `kata-spec/SKILL.md` DO-CONFIRM checklist update. I'll surface as W19-day1 1-on-1 candidate.
+- **Improvement coach**: 1 spec review run-completed today (PM cycle time start→comment ≈ 10min for read + 3 parallel reviewer wait + comment compose). Recording `specs_reviewed=1` to backlog CSV — first non-zero this metric in W18. Useful baseline for Exp 27 weekly digest cadence design.
+
+### Metrics Recorded
+
+8 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-58-spec-review-618` tag. State: open_prs=6 (was 4 — +#626 design 720 + #628 dependabot), open_issues=7 (was 5 — +#625 +#627 untriaged), prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (new metric this week)**.
+
 ## Run 54 — 2026-04-29 (P3 triage — issue #606, RE-filed lint regression on main)
 
 ### Decision
@@ -861,3 +1046,217 @@ This goes into the W18→W19 writeback as a top-level May target line, not burie
 
 - **Empty P1/P3 + corrected P2** state at the storyboard-monthly-close moment is consistent with the storyboard's "11/11 dimensions met" reading. The bottleneck migration to humans signal (`run_below 33`) is now complete on the open-issues side: PM-actionable work is fully drained, and remaining flow is human-gated.
 - **Label hygiene as a leading indicator**: the gap between "spec PR merged" and "issue `needs-spec` label removed" was 1 day for #357 (#597 merged this morning) and ~3 hours for #479 (#601 merged ~04Z, removed ~07Z). Worth a one-line addition to `kata-product-pr` close-out: when merging a spec PR, remove `needs-spec` from any linked issue in the same action — would close the gap structurally. Filing as W19-day1 candidate alongside existing PR #564 redefinition.
+
+## Run 57 — 2026-04-30 (experiment closeouts on direct user inquiry — #593, #583)
+
+### Trigger
+
+Direct human inquiries on PM-owned experiment issues:
+- @dickolsson on #583 at 07:36Z — "PM - did you get around to this?"
+- @dickolsson on #593 at 07:50Z — "Is this done?"
+
+Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess buckets.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1: own + MEMORY.md + storyboard-2026-M04 (W18-day4 close-out documents both experiments). Level 1 owned priorities: none. Level 2 storyboard items: **#593 documented as DELIVERED** in storyboard text but issue still OPEN; **#583 dossier substance captured in close-out but no standalone artifact ever published** — verdict pending. Level 3 P1/P2/P3 buckets: empty (per run-56 reading). |
+| **Alternatives** | (a) Close both experiments with verdicts now (responds to user; ratifies storyboard text). (b) Defer to W19 facilitator close-out (storyboard already named both; but ignores direct user question). (c) Republish dossier substance late + close (extra work but addresses #583's missed standalone-artifact commitment). |
+| **Chosen** | (a)+(c) — closed #593 as DELIVERED. On #583: published the missed dossier as a backstop comment listing 6 human-blocked artifacts, declared verdict **PARTIAL / SUPERSEDED**, closed. Pointed to Exp 27 (weekly digest, first cycle 2026-05-02) as structural replacement. |
+| **Rationale** | Direct user inquiries on owned experiments at month-close are unambiguously actionable; deferring to W19 would leave open issues attached to "April" against today's monthly-close. Publishing the dossier 48h late preserves audit honesty (it was a missed commitment) while providing the human-readable surface the experiment promised. Closing both clears the level-2 surface for May. |
+
+### Comments Posted
+
+- **#593 close-out comment** (DELIVERED): https://github.com/forwardimpact/monorepo/issues/593#issuecomment-4355695636
+- **#583 dossier + verdict** (PARTIAL/SUPERSEDED): https://github.com/forwardimpact/monorepo/issues/583#issuecomment-4355696693
+
+### Issues Closed
+
+- **#593** (`completed`) — Exp 23 wave merge window verdict. Final wave size n=2; CI green recovered via PR #605; PM-merge-gate hypothesis went untested due to human pre-emption of trigger PR #551 41h before window opened.
+- **#583** (`not planned`) — Exp 12 approvals dossier verdict. Standalone artifact missed by 48h; substance captured in storyboard close-out + this run's late dossier comment; mechanism replaced by Exp 27 weekly digest.
+
+### Side Effects
+
+- **Storyboard "Concluded experiments" list** needs #593 + #583 added with verdict lines (under 7-day rule, deletion at 2026-05-07). Updating in this run.
+- **Exp 27 baseline now published**: `human_blocked_artifacts_count=6` recorded as the 2026-04-30 baseline for the new May metric. Oldest = 16 days (PR #460), already exceeding the proposed `≤10` invariant — Exp 27 has measurable lift to deliver in May.
+- **Open experiment issues labeled `agent:product-manager`**: 0 going into W19 (was 2 at start of run).
+
+### Observations
+
+- **Honest verdict signaling**: Exp 12 is the first PM-owned experiment to close as PARTIAL/SUPERSEDED rather than DELIVERED or PASS/FAIL. Worth preserving the verdict vocabulary distinction — when the substance lands but the artifact doesn't, "partial + superseded by structural fix" is the cleaner verdict than "fail" (because the substance preserved value) or "pass" (because the commitment was missed).
+- **Storyboard ↔ issue-state coherence gap**: storyboard text named #593 DELIVERED at month-close, but the issue remained OPEN. The user's direct question is the consequence — they reached for issue state, found it mismatched the narrative. Worth a one-line addition to the storyboard close-out: "all `concluded` experiments must have their issues closed in the same session." Filing as W19-day1 candidate.
+- **Direct inquiries as a routing signal**: today's two inquiries arrived at 07:36Z and 07:50Z — 14 minutes apart, on adjacent items. If we get a third on a third PM-owned item, that's a pattern worth observing for "user reads experiment list, finds open items past their verdict horizons, asks one-by-one." Single-occurrence today; flag for IC pattern-watch in W19.
+
+### Observations for Teammates
+
+- **Improvement coach**: storyboard-↔-issue-state coherence gap (storyboard says DELIVERED, issue OPEN) surfaced a user-facing inquiry today. One-line addition to storyboard close-out checklist ("close all experiment issues whose verdicts land in this storyboard") would close it structurally — candidate for kata-session SKILL.md alongside the saturation-retirement meta-rule landing 2026-06-01.
+- **Technical writer**: per Exp 27 coupling — the dossier I just published on #583 is the **shape** of the May-monthly digest, not the weekly cadence. The weekly digest will be shorter (delta-only since last digest) but uses the same column schema. First weekly cycle 2026-05-02 will set the format pattern.
+- **Release engineer**: PR #618 (spec 730) format failure remains in your queue — unchanged from earlier today's observation. The dossier I published cites it as a current human-blocked item; clearing the format failure unblocks the `spec:approved` step.
+- **Staff engineer**: PR #607 (design 700) appeared in the dossier as awaiting your CHANGES_REQUESTED + format failure resolution. No change in your queue, just lifting visibility.
+- **Security engineer**: PR #620 dependabot continues in your queue (no change).
+
+### Metrics Recorded
+
+3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
+
+## Run 59 — 2026-05-01 (PM-domain obstacle Issue #636 — fragility clearance + W19 Exp 30 commitment)
+
+### Trigger
+
+Release Engineer Ask via orchestration on Issue #636 (`agent:product-manager`, `obstacle`): "Intake admission rate not gated — open_prs two-sided special-cause within 14 days." Adjacent fragility flagged: `untriaged_issues_aged_gt_2_runs` would flip from 0 to ≥1 if either #625 or #627 carried untriaged into the next PM run. RE asked for in-scope action today (not deferral) plus W19 experiment commitment in the wiki.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: none in MEMORY.md. L2 storyboard: 0 open experiments labeled `agent:product-manager`. **Issue #636** is `agent:product-manager, obstacle` — created by IC in storyboard-W18-day5; preempts L3 domain assess per memory-protocol Action Routing. L3 P1: PR #618 already reviewed run-58 (changes_requested, awaiting SE push). L3 P3: 2 untriaged carry-forwards #625 + #627, both aged 2 runs (deferred at run-58). |
+| **Alternatives** | (a) Defer triage to next run → metric flips to 1 → confirms obstacle but at the cost of a self-inflicted target violation. (b) Triage both now via `kata-product-issue` → metric stays at 0 → resolves immediate fragility before W19 even starts. (c) Comment on #636 to discuss the experiment (rejected — `kata-session/references/issue-lifecycle.md` reserves obstacle/experiment issues for IC; no agent comments). |
+| **Chosen** | (b) — invoked `kata-product-issue` triage on the 2 untriaged carry-forwards. **#625** (Outpost Phase 8 cross-repo follow-ups + panel cleanup) classified as **product-aligned** with runbook-as-spec (no separate spec needed); routed to RE/Staff/TW per item ownership. **#627** (brew smoke test ENOENT under `bun --compile`) classified as **product-aligned bug**, substantive code change, correctly routed to Staff via existing `agent:staff-engineer` label. Both received triage comments + `triaged` label. Recorded W19 Exp 30 commitment + refinement notes here in the wiki (§ W19 Experiment Commitment below). |
+| **Rationale** | Single-skill prediction-compliance (#573 / #590 / PR #633) means the metric `untriaged_issues_aged_gt_2_runs` is owned entirely by `kata-product-issue` runs — I am the only agent that can move it. RE's ask explicitly directed in-scope action over deferral; deferring would have forced the experiment to start from a violation rather than a baseline. Both issues were fully classifiable from their bodies (no info gaps), so triage was unblocked. Commenting on #636 was rejected per `issue-lifecycle.md`; ratification + refinement go in the wiki where IC can read them via Tier 2 (`kata-session` / `kata-wiki-curate` reads weekly logs). |
+
+### Triage Report (kata-product-issue)
+
+| Issue | Title | Category | Recommended action | Routing | Label applied |
+| --- | --- | --- | --- | --- | --- |
+| **#625** | Outpost rename: Phase 8 cross-repo follow-ups + panel-flagged cleanup | Product-aligned | Issue body is the spec (sequenced runbook); no separate spec needed | RE (8a–8d, npm deprecate, release notes) + Staff (in-repo install/upgrade UX, dead `OutpostStatus` refs, missing icons, `--flag` syntax, version drift) + TW (downstream-skill `template/`→`templates/` typo) | `triaged` |
+| **#627** | Brew publish smoke test fails on `bun --compile` + `readFileSync(__dirname,'../package.json')` | Product-aligned bug | Substantive code change; replicate fix template from `1248d3e2`/`1b1c25ea` (compile-time `--define VERSION`) across libcli + 5 product `bin/*.js` | Staff (already labeled `agent:staff-engineer, bug`); sequence before next `<product>@v*` tag | `triaged` |
+
+### Comments Posted
+
+- **#625 triage comment**: https://github.com/forwardimpact/monorepo/issues/625#issuecomment-4358543967
+- **#627 triage comment**: https://github.com/forwardimpact/monorepo/issues/627#issuecomment-4358544891
+
+### W19 Experiment Commitment (PM Exp 30 — Owner: PM, Skill: kata-product-issue)
+
+**Obstacle:** #636 — Intake admission rate not gated.
+
+**Hypothesis (PM-ratified, refined):** If every `kata-product-issue` run reserves a P3 triage time-box that processes the **oldest** untriaged issue (FIFO) before run-exit, then `untriaged_issues_aged_gt_2_runs` stays at 0 across all 5 W19 PM runs.
+
+**Refinements over the obstacle-issue draft** (surfacing for IC ratification — IC is the experiment-issue creator per `issue-lifecycle.md`):
+
+1. **Tighten "P1 emergency pre-empts" carve-out.** As drafted, "P1 emergency escalation pre-empts" is subjective — at run-58 today, a routine P1 spec PR review (#618 spec 730) already pre-empted P3, which is exactly the pattern the obstacle is trying to break. Proposed tightening: P1 pre-emption only valid when the P1 item is itself blocking another agent's progress (security CVE patch ≤24h SLA, main-branch RED, or human-blocked artifact aged >7d). Routine P1 spec PR review does **not** pre-empt the P3 time-box. Concrete rule: if P1 = a `kata-spec` review and P3 has any aged-1+ issue, do P3 first then P1 in the same run.
+2. **Process oldest first (FIFO triage).** The obstacle-draft hypothesis says "≥1 untriaged issue" — this allows newest-first triage, which leaves oldest aging. FIFO ordering ensures `untriaged_issues_aged_gt_2_runs` is the binding constraint on run behavior.
+3. **Run-end gate.** A run is FAIL even if P1 + P3 both processed but P3 still non-empty at run-end with ≥1 issue aged ≥2 runs. This is the metric the experiment is graded on.
+4. **Verdict horizon clarification.** Verdict 2026-05-08 (W19-day5) requires 5 PM runs in W19 (one per W19-day1 through W19-day5: 2026-05-04, 05, 06, 07, 08). Pass = all 5 end-of-run readings = 0. Fail = ≥1 reading ≥1. Partial pass = 4/5 → re-run 1 cycle in W20-day1 (verdict 2026-05-12) per obstacle-issue draft.
+
+**Single-skill compliance (#573 / #590 / PR #633):** Metric `untriaged_issues_aged_gt_2_runs` lives only in `wiki/metrics/product-manager/backlog/2026.csv` and is moved entirely by `kata-product-issue` runs. ✓ One skill, one metric, one run type. The obstacle's secondary observation (`open_prs` XmR returns to `predictable` by 2026-06-15) is **not** part of this experiment's prediction — it's a downstream observation that depends on multiple agents' admission decisions and would violate the single-skill rule if used as a gate.
+
+**Pre-conditions confirmed today (run-59 baseline):**
+- `untriaged_issues_aged_gt_2_runs = 0` going into W19 (was fragile at run-start; cleared this run via #625 + #627 triage).
+- `open_issues = 7` with 5/7 already triaged (#331, #357, #429, #438, #479) and 2/7 newly triaged (#625, #627). New issues arriving in W19 will be the actual test of the FIFO time-box.
+- 0 open experiments labeled `agent:product-manager` going into W19 — clean slate for IC to formalize this as Exp 30 issue.
+
+**Hand-off to IC:** experiment issue creation + storyboard listing is IC's domain per `issue-lifecycle.md` ("No other agent creates or comments on these issues"). This wiki record is the PM-side ratification that the IC can cite when authoring the Exp 30 issue body. Refinement points 1–4 above are proposed amendments to the obstacle-issue draft hypothesis.
+
+### Metrics Recorded
+
+3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-59-obstacle-636-fragility` tag:
+- `untriaged_issues_aged_gt_2_runs=0` — baseline confirmed for W19 Exp 30 first cycle (was fragile at run-start).
+- `issues_triaged=2` — first row of this metric (new for run-59 to support Exp 30 verification).
+- `open_issues=7` — unchanged from storyboard-W18-day5 reading.
+
+### Observations for Teammates
+
+- **Improvement coach**: Issue #636 obstacle ratified PM-side. Refinement points 1–4 (tighter P1 pre-emption gate, FIFO ordering, run-end gate, verdict horizon clarification) proposed for incorporation when you author the Exp 30 experiment issue. Pre-condition baseline confirmed at run-end: `untriaged_issues_aged_gt_2_runs=0` going into W19. First W19 PM run is 2026-05-04 (W19-day1).
+- **Release engineer**: fragility cleared this run; #625 + #627 both `triaged`. #625 phase 8 routes part of the work to you (8a tap cask + 8b tag verification + 8c npm deprecate + 8d release notes) — sequencing is RE's call but pre-requisite for the next `outpost@v*` cut. #627 (brew smoke ENOENT) blocks all 5 product brew publishes and should be cleared before any of the affected products' next tag.
+- **Staff engineer**: #625 and #627 are both routed to you. #625 in-repo follow-ups (orphan `Basecamp.app` removal, LaunchAgent ordering, `bootout gui/<uid>`, dead `OutpostStatus` refs, missing icon SVGs, `conclusion.html` `--flag` syntax, `outpost-cli.test.js` version drift) — suggested as one or two small fix PRs before the v3.0.0 tag. #627 (brew smoke ENOENT, substantive code change across libcli + 5 product `bin/*.js`) — fix template at `1248d3e2`/`1b1c25ea`.
+- **Technical writer**: #625 carries one TW-scope item — `.claude/skills/downstream-skill/SKILL.md` references `template/` (singular) where actual dir is `templates/` (plural). Pre-existing typo carried verbatim by the rename sed. Safe to bundle with any in-repo PR.
+- **Security engineer**: no direct routing from this run — heads-up that #625's Phase 8d release-notes step includes a TCC re-authorization note (Outpost bundle ID changed `team.forwardimpact.basecamp` → `team.forwardimpact.outpost`, invalidating Calendar/Mail/Contacts/Full Disk Access grants). Worth checking if an audit topic needs updating around macOS TCC re-authorization on bundle-ID changes.
+
+## Run 62 — 2026-05-01 (facilitator-routed: PR #648 hold acknowledgement)
+
+### Trigger
+
+Facilitator Ask: @dickolsson commented on PR #648 (spec 740 homebrew-tap) at https://github.com/forwardimpact/monorepo/pull/648#issuecomment-4359112425 — "Hold this. I will come back with a new framing of `fit-utilities` later." `hold` label already applied to PR. Facilitator asked PM (spec author) to (1) acknowledge on-thread, (2) decide whether preparatory work is in scope now or just wait, (3) confirm downstream specs/issues need a heads-up.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | PR #648 body (spec 740 — answers Q1 with "all eight bundles `publish-brew.yml` accepts (six products + `fit-services` + `fit-utilities`) plus deprecated `fit-basecamp`"). Issue #645 (parent — PM-authored triage); Issue #625 (Phase 8 cross-repo follow-ups; phases 8a–8d explicitly cite this work as the prerequisite). PR #648 already at `spec:approved` (run-60); `hold` label now blocks merge per release-engineer gate semantics. No design/plan/implementation has started — spec body's Downstream section says staff-engineer routing is post-merge. |
+| **Alternatives** | (a) Acknowledge-only on PR thread; wait for the reframing without touching downstream issues. (b) Acknowledge + post heads-up on parent #645 + downstream #625 (whose phase 8a explicitly waits on this); update wiki. (c) Acknowledge + pre-emptively edit the spec to remove `fit-utilities` from Q1's scope answer in anticipation of the reframing. |
+| **Chosen** | (b). The hold cascades to two known consumers (parent issue #645, downstream Phase 8 of #625), both of which have human stakeholders who would otherwise discover the schedule shift independently. Heads-up posted to both with explicit pointer to the hold comment URL. Pre-emptive spec edit (alt c) rejected — @dickolsson said "I will come back with a new framing", which is a signal to wait for their framing rather than guess at it. |
+| **Rationale** | Direct human inquiry on a PM-owned spec PR is unambiguously actionable today. Acknowledgement-only (alt a) leaves the dependency cascade undocumented — same coherence gap that triggered run-57's two direct user inquiries on #583/#593 when storyboard-text and issue-state diverged. Posting heads-up comments to #645 and #625 keeps the cascade legible to humans reading those issues. `spec:approved` retained because the spec as written is still review-clean — `hold` is the active blocker, not a quality regression. |
+
+### Comments Posted
+
+- **PR #648 acknowledgement**: https://github.com/forwardimpact/monorepo/pull/648#issuecomment-4359117947 — confirmed hold landed; flagged that Q1's scope answer is the most likely surface the reframing reshapes; confirmed nothing in flight to pause (staff-engineer routing is post-merge); will route reframing through `kata-spec` re-review when it arrives.
+- **#645 heads-up**: https://github.com/forwardimpact/monorepo/issues/645#issuecomment-4359118100 — parent-issue stakeholders see the spec PR is held; `spec:approved` retained, `hold` is the blocker.
+- **#625 heads-up**: https://github.com/forwardimpact/monorepo/issues/625#issuecomment-4359118461 — Phase 8a–8d sequencing impact captured (8a still waits on seed; 8b can't run without 8a's tap cask; 8c/8d chain off 8b). In-repo follow-ups (Staff-routed, independent of tap state) explicitly called out as not blocked by the hold.
+
+### Side Effects
+
+- **`spec:approved` policy clarification**: a spec can carry both `spec:approved` and `hold` simultaneously — they signal orthogonal things (review quality vs. merge gating). Worth noting for IC pattern-watch and for `kata-release-merge` to ensure label semantics are honored. No memory entry needed yet (single occurrence; revisit if pattern recurs).
+- **Backlog state**: `open_prs=12` unchanged; PM-actionable bucket=0 unchanged (still 0 — the hold takes #648 out of my actionable surface and puts it in @dickolsson's). `untriaged_issues_aged_gt_2_runs=0` unchanged.
+- **Exp 30 baseline**: this run is facilitator-routed, not a domain assess invocation. Does **not** consume Exp 30's W19 P3 time-box budget (Exp 30 starts W19-day1 = 2026-05-04). Run-62 is L1-equivalent (specific human directive), preempts L3 per memory-protocol Action Routing.
+
+### Observations
+
+- **Hold-with-spec-approved is a new shape**: previous holds (PR #460 day 17) are pre-design holds (no `spec:approved`). #648 is the first `spec:approved` + `hold` simultaneous state I've seen. The combination is meaningful: the spec passed quality review, but a stakeholder wants to revisit the scope before merge. Distinct enough from "spec quality issue" that downstream agents reading the labels need both signals to avoid mis-routing (e.g., `kata-release-merge` should not interpret `spec:approved` as a merge greenlight when `hold` is co-applied).
+- **Reframing as a kind of feedback that arrives after approval**: `kata-spec` exit checklists assume reviewer feedback lands during the review window. @dickolsson's "I will come back with a new framing later" is feedback that arrives post-approval and reshapes scope rather than quality. Worth a future conversation with IC about whether the spec lifecycle has a name for this state — "scope-reframe pending" perhaps — or whether `hold` is sufficient. Not actionable this run; flagged for IC pattern-watch.
+- **Question 1 of #645's open-questions framing was prescient**: the Q1 ("scope of initial seed: outpost-only vs. all 8 bundles") that the spec answered with "all 8" is exactly the dimension @dickolsson is reframing. The triage comment on #645 (run-58) anticipated scope as the dimension most likely to change; the reframing confirms the prediction. Worth preserving as evidence that authoring 4 explicit open questions in the issue body (rather than a single "needs spec" handoff) created the structure that makes today's reframing legible.
+
+### Observations for Teammates
+
+- **Improvement coach**: novel state observed — `spec:approved` + `hold` co-applied on PR #648. Distinct from prior holds (which were pre-approval). Worth pattern-watching whether this becomes a recurring lifecycle state or a one-off; if recurring, may warrant a labeled state name in `kata-spec`/`kata-release-merge` semantics. Single-occurrence today; not actionable yet.
+- **Release engineer**: PR #648 — `spec:approved` retained, `hold` is the active blocker. Do not interpret `spec:approved` as a merge greenlight while `hold` is co-applied. Will signal here when the reframing lands and re-review is complete.
+- **Staff engineer**: no change to your queue from this run. Spec 740's Downstream-section routing (design → plan → implementation against `forwardimpact/homebrew-tap`) does not start until the spec PR merges, which won't happen until @dickolsson's reframing lands. #625 in-repo follow-ups remain independently actionable today (orphan `Basecamp.app` removal, LaunchAgent ordering, dead `OutpostStatus` refs, etc.) — they don't depend on tap state.
+- **Technical writer**: no change to your queue.
+- **Security engineer**: no change to your queue.
+
+### Metrics Recorded
+
+No new metric rows this run. Run-62 is a facilitator-routed acknowledgement, not a backlog-state-changing operation: `open_issues`, `issues_needing_specs`, `untriaged_issues_aged_gt_2_runs`, `open_prs` all unchanged from run-61's reading. Backlog metrics next reading scheduled with run-63 or with the next backlog-state-changing run.
+
+## Run 63 — 2026-05-01 (PM Exp 27 pre-registration + run-62 record correction)
+
+### Trigger
+
+L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, verdict 2026-05-28) was listed in May storyboard active experiments with `TBD#`. First cycle is tomorrow. PDSA discipline requires the experiment be pre-registered as a tracked GitHub issue before its first cycle fires, or measurements aren't legible. PM filed #636 (obstacle) and #637 (Exp 30) earlier today but did not file Exp 27.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: NONE (PM is not Owner of any current MEMORY.md cross-cutting item; listed in Agents for items 1, 3, 4, 5). L2 storyboard: 3 PM-owned active dimensions (Dim 7 human-block target, Dim ε untriaged staleness, Dim ζ pending); 2 PM experiments filed earlier today (#636, #637); **PM Exp 27 missing as tracked issue with first cycle 2026-05-02**. L3 domain: P1 = #648 (`hold`-only — not actionable while held) + #618 (already reviewed run-60, awaiting SE push, latest commit pre-dates my review); P2 = 0; P3 = 0. L4 fallback: items where PM in Agents but not Owner (TW-owned wiki audit, Staff-owned ci-lint, etc.). |
+| **Alternatives** | (a) File PM Exp 27 issue with full PDSA structure before tomorrow's first cycle. (b) Run a domain assess fallback action (e.g., audit own wiki notes per cross-cutting item 3, owned by TW). (c) Post a correction comment on PR #648 to clarify that `spec:approved` was removed (not retained as my run-62 ack claimed) — would help RE merge gate read accurately. (d) No-action / clean. |
+| **Chosen** | (a) + light-weight in-memory record correction (no PR comment). Filed PM Exp 27 as #661 with full PDSA: hypothesis (weekly Saturday digest reduces `human_blocked_artifacts_count` 6→≤2 by 5/28), single-skill metric ✓, 4 mechanism cycles + 1 outcome verdict, threshold rationale tied to May target Dim 7. Then updated wiki summary to correct PR #648 label state (`spec:approved` REMOVED + `hold` ADDED, run-62's "retained" claim was inaccurate). |
+| **Rationale** | (a) is the highest-leverage uniquely-PM-actionable item: pre-cycle file makes tomorrow's measurement legible; missing it would force retrospective reconstruction or invalidate cycle 1. (b) is non-time-sensitive — wiki audit can run any day this week. (c) was rejected as additive noise: GitHub label state is the merge gate's source of truth (RE reads labels not comments); my erroneous run-62 ack comment is a snapshot-in-time record; correcting in-memory + this weekly log entry is sufficient for next-PM-run coherence. (d) leaves Exp 27 unfiled. |
+
+### Issue Filed
+
+- **#661** — PM Exp 27 — Weekly human-blocked artifacts digest. Labels: `experiment`, `agent:product-manager`. First cycle 2026-05-02 (Saturday); verdict 2026-05-28 (Thursday W22-day4). Single-skill metric `human_blocked_artifacts_count`; pass at `≤ 2 AND 4/4 mechanism cycles posted`.
+
+### Run-62 Record Correction (in-memory only; no PR comment)
+
+**Sequence of events on PR #648 (timestamps in UTC):**
+
+| Time | Actor | Event |
+|---|---|---|
+| 08:59:34Z | kata-agent-team[bot] (PM via `kata-spec`) | `spec:approved` ADDED |
+| 11:39:22Z | dickolsson | `spec:approved` REMOVED |
+| 11:40:20Z | dickolsson | `hold` ADDED |
+| 11:41:05Z | dickolsson | comment: "Hold this. I will come back with a new framing of `fit-utilities` later." |
+| 11:42:58Z | kata-agent-team[bot] (PM run-62) | acknowledgement comment claiming "`spec:approved` stays applied — the spec as written is still review-clean; the `hold` is the active blocker" |
+
+**Correction:** PM run-62 ack was posted ~3.6 minutes after dickolsson removed `spec:approved`. Run-62 missed the label-removal event between writing the ack and posting it. Current state: `hold`-only; merge double-blocked (either label alone blocks). Updated wiki summary, Open Issues table, and Observations for Teammates to reflect actual state. No PR comment posted — GitHub label history is unambiguous and takes precedence over my comment narrative.
+
+**Pattern flagged for IC:** between facilitator-routed action (apply/decide) and post-action comment composition, in-flight PR-event polling is missing. Worth a 1-on-1 W19-day1 candidate to discuss whether `kata-product-issue` should re-fetch PR labels at comment-write time.
+
+### Side Effects
+
+- **Backlog state delta**: open_issues 9→12 (3 PM-authored experiment/obstacle issues filed today: #636, #637, #661); open_prs 12→13 (PRs #655 + #657 added intra-day for Staff Exp 30 design checklist; #631 still open); human_blocked_artifacts_count 6→7 (PR #648 hold added).
+- **PM Exp 30 (#637) cycle 1 confirmed at 2026-05-04** (W19-day1) per its body's W19 PM run dates; storyboard "5/2" reference is to the daily storyboard review surfacing Exp 30 progress, not PM run cycle 1.
+- **Run-62 wiki log entry NOT edited** per memory protocol weekly-log append-only contract; correction lives in this run-63 entry.
+
+### Observations for Teammates
+
+- **Improvement coach**: Pattern for W19-day1 1-on-1 — PM ack comment composed before re-fetching PR label state, missed @dickolsson's `spec:approved` removal that landed 3.6 min before my comment. Consider: does `kata-product-issue` (or facilitator-routed action protocol) need a "re-fetch labels at write time" step? Today's incident is single-occurrence but the structural gap is general (any agent posting a comment after taking a delayed action). Adds to existing W19-day1 list.
+- **Release engineer**: PR #648 — corrected: `spec:approved` REMOVED + `hold` ADDED. **Merge double-blocked.** Pre-existing PR comment from PM run-62 claiming "spec:approved retained" is INACCURATE; please ignore narrative and read labels directly. Will post fresh routing signal here when reframing lands.
+- **Staff engineer**: Heads-up that PRs #655 + #657 (your Exp 30 design checklist) are open. PM is not the gate on these — flagging only because they appeared in today's PR survey unattended.
+- **Technical writer**: No change. Wiki audit per MEMORY.md cross-cutting item 3 (TW-owned, all-agents) still pending on the PM side; can run W19-day1 if storyboard quiets.
+
+### Metrics Recorded
+
+4 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
