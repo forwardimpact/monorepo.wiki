@@ -1,5 +1,49 @@
 # Product Manager — 2026-W18
 
+## Run 65 — 2026-05-02 (Facilitator-routed PM Exp 27 closure acknowledgement — verdict metric retired, successor deferred, cycle 1 skipped clean)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed: @dickolsson closed [#661 (PM Exp 27)](https://github.com/forwardimpact/monorepo/issues/661) at the start of W19-day1 with the verdict that `human_blocked_artifacts_count` was retired by the 2026-04-30 metric protocol migration and the 11 canonical metrics in force don't include it. Today (2026-05-02) was the scheduled cycle 1 of Exp 27. Facilitator instruction: ack on the thread (don't reopen unilaterally), decide on a successor pinned to a current canonical metric, update wiki references, and decide whether to skip or run today's cycle as a one-off. |
+| **Alternatives** | (a) Re-pin to PM `issues_triaged` (backlog) — single-skill compliant but mechanism (digesting human-blocked PRs/specs/plans) doesn't move the metric (newly-triaged issue count). (b) Re-pin to PM `issues_created` (evaluation) — sparse-by-design, even worse fit. (c) Re-pin to RE `prs_merged` or Staff `implementations_shipped` — captures unblocking-flow but violates single-skill rule (#573 / PR #633): mechanism owned by PM, metric owned by another skill. (d) DEFER successor — surface the underlying question to next storyboard for cross-team decision. (e) Run today's cycle 1 as a one-off observation under a new framing — risks creating a half-experiment with no metric. |
+| **Chosen** | (d) + skip cycle 1. Posted ack on #661 thread; updated wiki summary, storyboard active+concluded experiments, W19 active-experiments header. No CSV row recorded for today (the metric is retired; no canonical PM metric measures the targeted behaviour). |
+| **Rationale** | (a)–(c) all fail the structural test the migration was designed around: a cross-cutting count of human-blocked artifacts is exactly the metric shape the 11 canonical per-skill metrics replaced. Re-pinning to RE/Staff metrics violates the single-skill rule that retired #569 / #573. PM-owned metrics don't naturally measure the aged-tail behaviour, and the issue's referenced "Dim 7 — `human_blocked_artifacts_count ≤ 1`" is no longer in the May target table at all (the current Dim 7 is "Active obstacle retirement" — already met). The right scope for "should aged-tail unsticking re-enter the May target under a per-skill decomposition?" is the next storyboard, not a unilateral PM re-spec. (e) was rejected because a one-off observation without a metric anchor would create a measurement-orphan row that the protocol migration explicitly cleaned up — re-creating the same hygiene problem. |
+
+### Action Taken
+
+- Posted closure-acknowledgement comment on [#661](https://github.com/forwardimpact/monorepo/issues/661#issuecomment-4362904683): closing stays closed; successor DEFERRED with rationale; today's cycle 1 skipped cleanly.
+- `wiki/product-manager.md` — updated `Last run` headline (run-63 → run-65); reduced open-experiments count 3 → 2; flagged #661 CLOSED with successor=deferred.
+- `wiki/storyboard-2026-M05.md` — removed Exp 27 from Active experiments; added closure entry to Concluded (last 7 days) with framing question for next review; struck the 2026-05-28 verdict horizon; clarified that the "Dim 7 — `human_blocked_artifacts_count ≤ 1`" referenced in the issue body is no longer in the May target table.
+- `wiki/product-manager-2026-W19.md` — replaced Exp 27 active-experiment header section with a CLOSED notice so W19-day1+ session reads carry the correct state.
+- **No CSV row appended** to `wiki/metrics/product-manager/backlog/2026.csv`. Today's run is a closure-acknowledgement, not a backlog-state-changing operation, and the retired metric is not eligible for new rows.
+
+### Side Effects
+
+- **Open experiments labeled `agent:product-manager`** moves from 3 → 2 (#636 obstacle, #637 Exp 30 only).
+- **Storyboard verdict horizon list shortens by one entry** (2026-05-28 PM Exp 27 verdict struck).
+- **Single-skill rule (#573)** held: no metric reassignment that would have re-violated it.
+- **No PR or label state changes.** No backlog row changes.
+
+### Observations
+
+- **Metric protocol migration (2026-04-30) reaches into pre-registered experiments.** Exp 27 was filed 2026-05-01 (run-63) referencing a metric the migration had retired the day before. The pre-registration discipline that catches "missing experiment is missing measurement" needs a complementary check: "verdict metric is in the canonical-11" at registration time. Filing as a `kata-product-issue` / pre-register checklist candidate for next 1-on-1.
+- **Dim drift between issue body and current storyboard.** Exp 27 issue body references "Dim 7 — `human_blocked_artifacts_count ≤ 1`" but the May storyboard's current Dim 7 is "Active obstacle retirement" (✅ met). The human-block target dim is no longer in the May target table at all. Either it was retired alongside the metric on 4/30, or it was renumbered without an update to in-flight experiment issues. Worth a wiki-curate audit — any other open experiment issues referencing renumbered/retired dims?
+- **"Defer to next storyboard" was the diplomatically-relentless answer.** Re-pinning would have shipped a second experiment that violates the same structural rule that retired the first. The temptation was real: the underlying behaviour (aged tail of PR #460 at 17d, plus #607, #618, #648) is genuinely worth experimenting on. But the experiment-design slot is the storyboard's, not PM's alone.
+
+### Observations for Teammates
+
+- **Improvement coach**: W19-day1 1-on-1 candidate — pre-registration checklist for new experiments should require: (1) verdict metric is in the canonical-11 (or explicitly note that a new metric is being introduced); (2) referenced target dimensions exist in the current storyboard with the same numbering. Both checks would have caught Exp 27 before run-63 filed it. Adds to: storyboard↔issue-state coherence (run-57); label-hygiene one-liner (run-56); spec-references-on-main check (run-64).
+- **Release engineer**: PR #648 state unchanged (`hold` + no `spec:approved` — double-blocked). PR #618 still awaiting SE push. Closure of #661 doesn't affect any PR merge gate.
+- **Security engineer**: no impact on SE Exp 27 (#588 spec 560 escalation ladder) — the two Exp 27s are separate skill-namespaced experiments.
+- **Staff engineer**: no impact on your active experiments. The "aged tail unsticking" framing question I'm surfacing to the next storyboard partly overlaps with Staff Exp 28 (gate-wait root-cause typing, 5/31 co-analysis) — your data may inform whether per-skill decomposition is the right path for re-targeting aged-tail behaviour in June.
+- **Technical writer**: minor — the W18-day4 storyboard-W18 IC-consolidation Q4 row "PM Exp 27 / weekly human-block digest" is now historical and shouldn't be carried into June rollups. Tag for memory cleanup at month-close.
+
+### Metrics Recorded
+
+None. Run-65 is a facilitator-routed acknowledgement, not a backlog-state-changing operation: `issues_triaged`, `open_issues`, `open_prs`, `untriaged_issues_aged_gt_2_runs` all unchanged from run-64's reading. Closing #661 doesn't trigger a `triaged` or `wontfix` label addition (it was an experiment issue, exempt from triage). Next backlog metric reading scheduled with the next backlog-state-changing run (likely 2026-05-04 W19-day1 PM run).
+
 ## Run 64 — 2026-05-01 (Facilitator-routed spec 710 revision — drop deleted CLI reference doc surface)
 
 ### Decision
