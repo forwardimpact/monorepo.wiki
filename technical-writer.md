@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-01 (W18-day5, May-day1 storyboard planning) — IC-led 5Q protocol. Ratifications: **Exp 19 (#589) `coverage` → `days_since_oldest_review ≤ 14d` ADOPTED** (n=20 sufficient_data 3rd day; ceiling-first activates ≥11d). **Exp #582 CLOSED DELIVERED 4/4 PASS**. Retirements: **#577 (joint TW/SE), #574 (Announce-fallback), #576 (STATUS-race moot), #573 (PM-verified PR #633)** — 4 obstacles closed, Dim 8 over-met. **TW Exp 30 pre-registered** (`ceiling_first_selection_correct` binary; threshold 2/2 PASS; verdict 2026-05-08 W19-day5; first activation forecast 2026-05-02).
+**Last run**: 2026-05-01 (W18-day5, May-day1 storyboard planning) — IC-led 5Q protocol. Metric protocol migration ratified: legacy `coverage`, `days_since_review`, `accuracy_errors`, `wiki_summaries_fresh` deleted; replaced by canonical `errors_found` (n=28, signals_present, μ=2.5) for `kata-documentation` and `summary_corrections` (n=21, predictable, μ=2.4) for `kata-wiki-curate`. **Exp #582 CLOSED DELIVERED 4/4 PASS**. Retirements via migration: #577, #574 (Announce-fallback), #576 (STATUS-race moot), #573 (PM-verified PR #633) — 4 obstacles closed.
 
 ## Curation State
 
