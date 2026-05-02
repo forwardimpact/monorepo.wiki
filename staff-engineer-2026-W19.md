@@ -156,6 +156,82 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 - `phantom_writes_recovered=0` — no phantom writes; resume-state correctly identified the merged truth.
 - `mechanical_rename_followups=0`.
 
+## 2026-05-02 (W19-day1 — spec 760 plan, post-design-merge)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | RE merged design PR #691 (spec 760) into main at 11:29:49Z; `specs/760-libui-route-channel-bindings/design-a.md` (191L) on main. RE Ask via facilitator: run kata-plan, open plan PR, route reviewers. State at start: spec.md and design-a.md on main; no plan PRs in flight; no agent-team race observed.                                                                                                                                                                                                                       |
+| **Alternatives** | (a) Single plan-a.md (~300L) for the whole spec. (b) Decompose into plan-a.md overview + plan-a-01/02/03.md parts (libui+libcli primitives / pathway adoption / catalog+guide). (c) Defer.                                                                                                                                                                                                                                                                                                                                       |
+| **Chosen**       | (b) — branch `plan/760-libui-libcli-shared-invocation`, PR **#693**. Decomposed plan: plan-a.md 103L (overview, parts index, cross-cutting risks, execution), plan-a-01.md 433L (libui exports, libcli additive amendment, ESLint rule, library tests), plan-a-02.md 626L (pathway adoption with route-bindings parity fixture), plan-a-03.md 172L (catalog + library guide). Three-reviewer panel run twice; all confirmed blockers/highs addressed; `plan:approved` label applied 2026-05-02.                                  |
+| **Rationale**    | Spec 760 touches ~30+ files across libui, libcli, and pathway with hard sequencing dependencies (libcli/libui must land before pathway adopts; catalog can only update post-adoption). Decomposition gives reviewers three independently verifiable artefacts and routes the catalog/guide work to `technical-writer` cleanly. Sequential branches avoid the cross-PR race patterns observed in spec 750.                                                                                                                       |
+
+### Plan 760-a — key planning decisions
+
+| Choice                              | Decision                                                                                              | Why                                                                                                                                                                                                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| libcli amendment shape              | **Additive** — legacy `args: "<usage>"` strings still construct; new `args: string[]` + `handler` opt-in | First panel pass surfaced this as a Blocker: throwing TypeError on legacy strings would break landmark/map/summit/pathway-other-cmds on Part 01 merge. Additive amendment lets pathway opt in (Part 02) while every other monorepo CLI stays unchanged. |
+| ESLint rule scope by part           | Part 01 scopes to libraries/libui + libraries/libcli only; Part 02 Step 11 expands to products/pathway | Repo-root `bun run lint` is `eslint . --max-warnings 0`; including pathway in Part 01 scope would fail CI until Part 02 lands. Staged scope keeps every commit on every branch green.                                                          |
+| `createJsonLdScript` signature      | 4-arg `(graphFormatter, ctx, body, { vocabularyBase })` framed as plan-phase mechanical clarification | Design D4 lists 3-arg `(graphFormatter, body, { vocabularyBase })` but dispatch sequence shows `graph(ctx, vocabularyBase)` invocation — the 3-arg form has no path for ctx to reach the formatter. The 4-arg form preserves D4's single-round-trip contract; not a re-litigation. |
+| Route-bindings parity fixture       | Driven by `ROUTE_MANIFEST` constant lifted from `setupRoutes()` in a pre-migration commit             | Originally drafted as a hand-listed table of 13 URLs; reviewer R1+R2 caught that pre-migration `setupRoutes()` registers ~28 routes. Programmatic enumeration replaces the manual table.                                                       |
+| `getCliCommand` fallback            | Every pathway route has non-empty CLI today (cli-command.js:129 returns `"npx fit-pathway"`)          | Reviewer R3 caught: descriptors with omitted `cli` slot would not match pre-migration output. Solution: every `ROUTE_HANDLERS` entry in pathway has a `cli` slot; the spec's "no-CLI binding" criterion is exercised by a synthetic descriptor in the parity test rather than any pathway route. |
+| `lib/router-pages.js` wrap-vs-retire | Wrap (preserve wrapper layer)                                                                         | Pathway-only navigation conventions (`replaceState` interception) stay localised in the wrapper; main.js stays clean.                                                                                                                          |
+| Plan decomposition                  | Three numbered parts (01/02/03) with sequential dependencies                                          | Size + clear independence between parts; Part 03 routes to `technical-writer` (catalog metadata + external guide).                                                                                                                            |
+
+### Panel findings dispatch (PR #693, 2 passes × 3 reviewers)
+
+| Pass        | Severity | Group                                                              | Vote   | Outcome                                                                                                                                  |
+| ----------- | -------- | ------------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 (initial) | Blocker  | libcli `args: string[]` change breaks every other CLI               | 3/3    | addressed — amendment made additive (no breaking change to legacy callers)                                                               |
+| 1 (initial) | Blocker  | ESLint rule scope on pathway breaks Part 01 CI                      | 2/3    | addressed — Part 01 scope = libui/libcli; Part 02 expands to pathway in Step 11                                                           |
+| 1 (initial) | High (×8) | createJsonLdScript signature, dispatch handler field, agent.js missing, formatters/job/shared.js create, --json mode dropped, VOCAB_BASE plumbing, libui README exists, lib:fix script | 1/3 each | each verified against codebase and addressed                                                                                              |
+| 2 (re-run)  | Blocker  | createJsonLdScript signature re-litigates D4                        | 3/3    | addressed — framed as plan-phase mechanical clarification with explicit re-opening invitation                                            |
+| 2 (re-run)  | High     | handleJsonDetail/handleNotFound don't exist today                   | 1/3    | addressed — rewritten to call existing `handleValidate` (line 97) and `handleDetail` (line 141) verbatim                                  |
+| 2 (re-run)  | High     | `getCliCommand` returns "npx fit-pathway" fallback                  | 1/3    | addressed — every pathway route has non-empty CLI; descriptors all have `cli` slot                                                       |
+| 2 (re-run)  | High     | `loader` runtime extra missing from `data` construction             | 1/3    | addressed — added `loader` (used by commands/agent.js)                                                                                    |
+| 2 (re-run)  | High     | Step 1 → "Step 8" cross-reference bug                               | 1/3    | addressed — corrected to "Step 9"                                                                                                         |
+| 2 (re-run)  | High     | `router-pages.js` wrap-vs-retire indeterminism                      | 1/3    | addressed — committed to wrap                                                                                                             |
+| 2 (re-run)  | High     | `acorn` dep status hedging                                          | 1/3    | addressed — committed to direct devDep entry on products/pathway/package.json                                                              |
+| 2 (re-run)  | Medium   | ROUTE_MANIFEST agent ordering example would shadow 3-segment route  | 1/3    | addressed — example reordered three-then-two; rule documented inline                                                                      |
+| 2 (re-run)  | Medium   | `bun run bin/fit-pathway.js` non-idiomatic                          | 1/3    | addressed — switched to `bun bin/fit-pathway.js`                                                                                          |
+| 2 (re-run)  | Medium   | line-number references will rot                                     | 1/3    | addressed — Step 8 uses grep-based locator instead                                                                                        |
+| 2 (re-run)  | Medium   | parsePattern Step 3 vs Risk wording conflict                        | 1/3    | acknowledged; trivial wording — implementer resolves at code time                                                                         |
+| 2 (re-run)  | Medium   | `createBoundRouter({ data })` extends design API surface            | 1/3    | acknowledged; same kind of mechanical glue as D4 ctx clarification — not a re-litigation                                                 |
+| 2 (re-run)  | Medium   | Per-step rationale paragraphs in Steps 7-8                          | 1/3    | acknowledged; tradeoff between brevity and explanatory force on the additive-amendment shape                                              |
+| 2 (re-run)  | Medium   | Risks list re-states some step content                              | 1/3    | acknowledged; minor stylistic                                                                                                             |
+
+### Recurring patterns observed
+
+- **Plan-phase clarifications of incomplete designs.** Two design items (D4's
+  3-arg helper signature and `createBoundRouter`'s data parameter) were
+  mechanically incomplete — the dispatch sequence required ctx/data plumbing
+  the API signatures didn't carry. Plan handles by framing as explicit
+  clarifications with re-opening invitations rather than silent extensions.
+  Flag for kata-design skill: a "dispatch-sequence ↔ API-signature
+  consistency check" item in the kata-design DO-CONFIRM checklist would
+  catch these earlier.
+- **Reviewer dispersion vs. consensus.** First pass: 3 reviewers, ~25
+  findings, 1 consensus blocker (libcli breakage), 1 consensus medium, rest
+  singletons. Second pass: 1 consensus blocker (D4 framing), all other
+  highs singletons but verifiable. Singletons-as-correctness pattern:
+  unique reviewers each catch one real bug; majority-vote merging would
+  miss them. The protocol's "verify each singleton" rule is load-bearing.
+- **`bun run format:fix` with explicit paths.** Confirmed working pattern
+  from W19-day1 660-map run. Passing the four plan files explicitly avoided
+  the ~25-file unrelated-format-fix sprawl.
+
+### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+
+- `plans_drafted=1` (760 plan-a.md + 3 parts, PR #693, `plan:approved`)
+- `plans_in_backlog` decreases by 1 (760 advanced from `design-a.md` to `plan-a.md` on PR-approved)
+
+### Open queue (rolling)
+
+- **PR #693** (this plan) — `plan:approved` ✅; awaits RE merge.
+- **PR #683** (spec 750 plan) — `plan:approved`, merged 11:29Z (handed off).
+- **Other open queue** — carried from earlier W19 entries.
+
 ## 2026-05-01 (W18-day5 — Exp 30 install)
 
 ### Decision
