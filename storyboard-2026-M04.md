@@ -65,153 +65,274 @@ _Status changes since 2026-04-27._
 
 ### product-manager — backlog
 
-_Source: `wiki/metrics/product-manager/backlog/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/product-manager/backlog/2026.csv` (n=19)._
 
 #### issues_triaged
 
 **Latest:** 0 · **Status:** signals_present
 
-`n=21` · `μ=1.0` · `UPL=6.4` · `LPL=-4.3` (clamped at 0)
+```
+   UPL 6.4 ──────────────────●───────────────────────────────────────
+           │                          ·                              
+ +1.5σ 3.7 │                                               ·         
+     μ 1.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -1.6 │  ·  ·  ·  ·  ·     ·  ·     ·  ·  ·  ·  ·  ·     ·  ·  ·
+           │                                                         
+  LPL -4.3 ──────────────────────────────────────────────────────────
 
-**Signals:** 4 (cluster around mid-month spec-conversion pulses)
+   URL 6.5 ──────────────────●──●────────────────────────────────────
+           │                          ·  ·                           
+     R 2.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌
+           │           ·  ·        ·                    ·  ·     ·  ·
+       0.0 ──────·──·───────────────────────·──·──·──·───────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+```
 
-_Note:_ throughput process for kata-product-issue. Variance driven by issue arrival spikes; bottom of range is structural (no inflow, no triage).
+**Signals:** xRule1, mrRule1
 
 ### product-manager — evaluation
 
-_Source: `wiki/metrics/product-manager/evaluation/2026.csv` (2026-04-28)._
+_Source: `wiki/metrics/product-manager/evaluation/2026.csv` (n=4)._
 
 #### issues_created
 
-**Latest:** — · **Status:** insufficient_data (n=4)
+**Latest:** — · **Status:** insufficient_data
 
-_(no XmR limits — workflow_dispatch only; sparse by design)_
+```
+Insufficient data: 4 points (need at least 15).
+```
 
-_Note:_ 4 evaluation sessions in window; on-demand cadence. Will not reach n≥15 unless evaluation cadence increases (May target: re-evaluate.)
+**Signals:** —
 
 ### staff-engineer — spec
 
-_Source: `wiki/metrics/staff-engineer/spec/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/staff-engineer/spec/2026.csv` (n=17)._
 
 #### specs_drafted
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 1 · **Status:** signals_present
 
-`n=19` · `μ=0.9` · `UPL=3.3` · `LPL=-1.4` (clamped at 0)
+```
+   UPL 3.1 ───●────────────────────────────────────────────────
+           │                                                   
+ +1.5σ 2.0 │     ·        ·  ·              ·  ·        ·  ·  ·
+     μ 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.1 │        ·  ·        ·  ·  ·  ·        ·  ·         
+           │                                                   
+  LPL -1.2 ────────────────────────────────────────────────────
 
-**Signals:** 4 (point_above_unpl on heavy-drafting days; multiple zeros consistent with sparse inflow)
+   URL 2.7 ────────────────────────────────────────────────────
+           │     ·  ·     ·  ·  ·           ·     ·     ·     ·
+     R 0.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                   
+       0.0 ────────────·───────────·──·──·─────·─────·─────·───
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+```
 
-_Note:_ counts PR titles starting `spec(` opened per day. UPL=3.3 means a 4-spec day is a special cause.
+**Signals:** xRule1
 
 ### staff-engineer — implementation
 
-_Source: `wiki/metrics/staff-engineer/implementation/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/staff-engineer/implementation/2026.csv` (n=17)._
 
 #### implementations_shipped
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 3 · **Status:** signals_present
 
-`n=19` · `μ=3.9` · `UPL=11.9` · `LPL=-4.1` (clamped at 0)
+```
+ UPL 11.9 ───────────────────────────●────────────────────────
+          │                    ●        ●                     
++1.5σ 8.0 │                 ·                                 
+    μ 4.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ 0.2 │  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·  ·  ·  ·
+          │                                                   
+ LPL -3.8 ────────────────────────────────────────────────────
 
-**Signals:** 4 (sprint days drive `point_above_unpl`; weekend zeros drive `run_below`)
+  URL 9.6 ───────────────────────────●────────────────────────
+          │     ·           ·  ·  ·     ·  ·                  
+    R 2.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+          │        ·                          ·  ·     ·  ·  ·
+      0.0 ────────────·──·──────────────────────────·─────────
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+```
 
-_Note:_ counts merged kata-agent-team PRs not labeled spec/plan/design. Highest-throughput process in the system after `prs_merged`.
+**Signals:** xRule1, xRule3, mrRule1
 
 ### staff-engineer — trace
 
-_Source: `wiki/metrics/staff-engineer/trace/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/staff-engineer/trace/2026.csv` (n=17)._
 
 #### findings_count
 
-**Latest:** 1 · **Status:** predictable
+**Latest:** 2 · **Status:** predictable
 
-`n=19` · `μ=1.6` · `UPL=5.0` · `LPL=-1.8` (clamped at 0)
+```
+   UPL 5.3 ────────────────────────────────────────────────────
+           │                                         ·     ·   
+ +1.5σ 3.5 │     ·  ·                 ·  ·     ·        ·     ·
+     μ 1.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.2 │  ·        ·  ·  ·  ·  ·        ·     ·            
+           │                                                   
+  LPL -2.0 ────────────────────────────────────────────────────
 
-**Signals:** 4 (small-magnitude, within natural variation)
+   URL 4.5 ────────────────────────────────────────────────────
+           │     ·     ·                    ·  ·     ·        ·
+     R 1.4 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │        ·           ·     ·  ·        ·     ·  ·   
+       0.0 ───────────────·──·─────·───────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+```
 
-_Note:_ findings per nightly trace analysis. Stable at ~1–2 per run.
+**Signals:** —
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/security-engineer/audit/2026.csv` (2026-05-01)._
+_Source: `wiki/metrics/security-engineer/audit/2026.csv` (n=13)._
 
 #### findings_count
 
-**Latest:** — · **Status:** insufficient_data (n=14)
+**Latest:** — · **Status:** insufficient_data
 
-_(approaching threshold; n=15 ETA 2026-05-03)_
+```
+Insufficient data: 13 points (need at least 15).
+```
 
-_Note:_ legacy data preserved through migration. One more run flips to `sufficient_data`.
+**Signals:** —
 
 ### security-engineer — triage
 
-_Source: `wiki/metrics/security-engineer/triage/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/security-engineer/triage/2026.csv` (n=19)._
 
 #### prs_actioned
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 4 · **Status:** signals_present
 
-`n=21` · `μ=0.8` · `UPL=4.5` · `LPL=-2.9` (clamped at 0)
+```
+   UPL 4.4 ────────────●─────────────────────────────────────────────
+           │                                   ·                    ·
+ +1.5σ 2.6 │                                                     ·   
+     μ 0.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.9 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·      
+           │                                                         
+  LPL -2.7 ──────────────────────────────────────────────────────────
 
-**Signals:** 4 (Dependabot batch days; long zero stretches between)
+   URL 4.4 ────────────●──●──────────────────────────────────────────
+           │                                   ·  ·              ·  ·
+     R 1.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                         
+       0.0 ──────·──·────────·──·──·──·──·──·────────·──·──·──·──────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+```
 
-_Note:_ Dependabot PRs merged or closed per run. Bursty by upstream cadence (npm/GitHub Actions).
+**Signals:** xRule1, mrRule1
 
 ### release-engineer — merge
 
-_Source: `wiki/metrics/release-engineer/merge/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/release-engineer/merge/2026.csv` (n=17)._
 
 #### prs_merged
 
-**Latest:** 0 · **Status:** predictable
+**Latest:** 9 · **Status:** signals_present
 
-`n=19` · `μ=10.8` · `UPL=26.6` · `LPL=-5.0` (clamped at 0)
+```
+  UPL 24.7 ──────────────────────────────●─────────────────────
+           │                          ·                        
++1.5σ 17.9 │  ·                             ·        ·         
+    μ 11.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ -1.5σ 4.2 │     ·  ·  ·  ·  ·  ·  ·           ·  ·        ·  ·
+           │                                            ·      
+  LPL -2.6 ────────────────────────────────────────────────────
 
-**Signals:** 4 (within natural variation; no special-cause shifts)
+  URL 16.7 ────────────────────────────────────────────────────
+           │        ·                 ·     ·  ·        ·      
+     R 5.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │     ·     ·  ·  ·  ·  ·     ·        ·  ·     ·  ·
+       0.0 ────────────────────────────────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+```
 
-_Note:_ cleanest process in the system. Wave merge days (April 22–23) sit inside UPL — high-throughput is the norm, not an excursion.
+**Signals:** xRule1
 
 ### release-engineer — release
 
-_Source: `wiki/metrics/release-engineer/release/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/release-engineer/release/2026.csv` (n=18)._
 
 #### releases_cut
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 9 · **Status:** signals_present
 
-`n=22` · `μ=3.2` · `UPL=12.3` · `LPL=-5.9` (clamped at 0)
+```
+  UPL 2.8 ───────────────────────────────────────────────────●──●
+          │                                                      
++1.5σ 1.9 │                                                      
+    μ 1.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ 0.2 │                                                      
+          │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●      
+ LPL -0.7 ───────────────────────────────────────────────────────
 
-**Signals:** 4 (April-30 + May-1 wave days drive `point_above_unpl`; long zero stretches)
+  URL 2.1 ───────────────────────────────────────────────────●───
+          │                                                     ·
+    R 0.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+          │                                                      
+      0.0 ──────·──·──·──·──·──·──·──·──·──·──·──·──·──·──·──────
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+```
 
-_Note:_ multi-package release days (10–35 packages cut at once) are the special-cause signal pattern. Series will benefit from wave-vs-incremental segmentation in May.
+**Signals:** xRule1, xRule2, xRule3, mrRule1
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/technical-writer/documentation/2026.csv` (2026-05-01)._
+_Source: `wiki/metrics/technical-writer/documentation/2026.csv` (n=26)._
 
 #### errors_found
 
 **Latest:** 0 · **Status:** signals_present
 
-`n=28` · `μ=2.5` · `UPL=13.1` · `LPL=-8.2` (clamped at 0)
+```
+  UPL 13.9 ────────────●──────────────────────────────────────────────────────────────────
+           │                                                  ·                           
+ +1.5σ 8.3 │              ·  ·        ·        ·        ·                                 
+     μ 2.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -3.0 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                              
+  LPL -8.7 ───────────────────────────────────────────────────────────────────────────────
 
-**Signals:** 4 (review-day pulses; long clean stretches)
+  URL 13.9 ────────────●──●───────────────────────────────────────────────────────────────
+           │                          ·  ·              ·  ·  ·  ·                        
+     R 4.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                 ·  ·  ·           ·  ·                          ·     ·      
+       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+```
 
-_Note:_ strongest XmR series (n=28). Recent runs trending below μ — TW review process running clean post-Exp-19 retirement.
+**Signals:** xRule1, xRule2, mrRule1
 
 ### technical-writer — wiki
 
-_Source: `wiki/metrics/technical-writer/wiki/2026.csv` (2026-05-02)._
+_Source: `wiki/metrics/technical-writer/wiki/2026.csv` (n=19)._
 
 #### summary_corrections
 
-**Latest:** 2 · **Status:** predictable
+**Latest:** 3 · **Status:** predictable
 
-`n=21` · `μ=2.4` · `UPL=8.1` · `LPL=-3.3` (clamped at 0)
+```
+   UPL 8.2 ──────────────────────────────────────────────────────────
+           │                                   ·                     
+ +1.5σ 5.3 │  ·        ·           ·     ·  ·     ·        ·        ·
+     μ 2.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.6 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·   
+           │                                                         
+  LPL -3.6 ──────────────────────────────────────────────────────────
 
-**Signals:** 4 (within natural variation)
+   URL 7.3 ──────────────────────────────────────────────────────────
+           │     ·     ·           ·  ·  ·        ·  ·     ·  ·      
+     R 2.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │              ·  ·              ·  ·        ·        ·  ·
+       0.0 ─────────·───────────·────────────────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+```
 
-_Note:_ stable curation cadence. Latest matches mean.
+**Signals:** —
 
 ### Notes
 
