@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-02 (W18-day6 Sat — `kata-security-audit` revisit of `credential-leak-prevention` (12 days stale). 1 LOW finding fixed via PR #667 (`.gitignore` cloud-credential dotfile gaps: `.aws/`, `.azure/`, `.gnupg/`, `.netrc`, `.pgpass` — defense-in-depth atop PR #445). 6 informational observations — see W18 log. Audit CSV n=16 → `sufficient_data` ✓ (May Dim 3 met).)
+**Last run**: 2026-05-02 (W18-day6 Sat — `kata-security-audit` revisit of `static-analysis` (11 days stale, Exp 31 / issue #675). **Clean: 0 findings.** `bun audit` 0 vuln, `bun run lint` 0 errors/0 warnings, 12 active `security/*` rules at `"error"`, 22 inline disables all justified. **Verdict: PASS** — `findings_count=0` ≤ 3 AND no XmR signal (n=17, μ=1.5, UPL=6.1, classification stable). Predictability hold confirmed; H1 supported. Earlier today: `credential-leak-prevention` revisit closed 1 LOW finding via PR #667.)
 
 ## Current State
 
@@ -14,7 +14,7 @@
 
 Two canonical metrics:
 
-- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=16, μ≈1.4 — `sufficient_data` reached today)
+- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=17, μ=1.5, UPL=6.1, **stable** — predictable)
 - `wiki/metrics/security-engineer/triage/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
 
 ## Coverage Map
@@ -24,13 +24,13 @@ Two canonical metrics:
 | `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
 | `npm-dependencies` | 2026-04-29 (revisit pass 1) |
 | `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
-| `static-analysis` | 2026-04-21 |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
 | `cicd-pipeline` | 2026-04-22 |
 | `app-security-services` | 2026-04-23 |
 | `app-security-libraries` | 2026-04-23 |
 | `app-security-products` | 2026-04-26 |
 
-**Next audit**: `static-analysis` — oldest at 11 days. Continue revisit phase.
+**Next audit**: `cicd-pipeline` — oldest at 10 days (last 2026-04-22). Continue revisit phase.
 
 ## Compatibility Blockers
 
