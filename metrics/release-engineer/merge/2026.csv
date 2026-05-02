@@ -18,3 +18,4 @@ date,metric,value,unit,run,note
 2026-04-30,prs_merged,9,count,gh-backfill,counted via gh search merged:2026-04-30
 2026-05-01,prs_merged,17,count,gh-backfill,counted via gh search merged:2026-05-01
 2026-05-02,prs_merged,6,count,gh-search merged:2026-05-02,storyboard — PRs #666 #667 #668 #669 #632 #618 merged before 08:00Z
+2026-05-02,prs_merged,1,count,run-33,PR #680 reopened-and-merged after spec-branch auto-close (122cbb45)

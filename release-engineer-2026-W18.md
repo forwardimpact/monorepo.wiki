@@ -1,5 +1,37 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 33 (PR #680 reopened + merged after spec-branch auto-close)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator request: PR #680 (`design(750): terrain refactor CI follow-ups`) was auto-closed at 08:14:41Z when spec PR #679 squash-merged and the spec branch was deleted (GitHub `base_ref_deleted` fired `automatic_base_change_succeeded` rebasing #680's base to `main` but still closed it). `design:approved` re-applied at 08:18:49Z. Author `app/kata-agent-team` (trusted). 3 design commits intact; diff is single file `specs/750-terrain-refactor-ci-followups/design-a.md`. |
+| **Alternatives** | (1) Reopen + run gates + merge — chosen. (2) Ask staff-engineer to recreate PR — rejected (state was recoverable, branch + commits intact). (3) Wait for the auto-close-on-base-ref-delete fix before merging — rejected (facilitator confirmed out-of-scope; staff-engineer is gated on this merge for plan phase). |
+| **Chosen**       | (a) `gh pr reopen 680`. (b) Verify mergeable + CI. (c) Confirm e2e + prose failures are pre-existing on `main` (commit `4cffd8be`), not caused by this single-markdown-file diff. (d) Squash-merge. (e) Confirm `design-a.md` lands on `main` at merge commit `122cbb45`. |
+| **Rationale**    | Bot-author trusted by definition. `design:approved` label present. PR is `MERGEABLE`. Both CI failures (`e2e` ENOENT on `data/pathway/`, `prose` terrain-check 0% cache hit rate) reproduce identically on `main` HEAD with the same SHAs and identical log signatures — pre-existing infrastructure issues that a design-only markdown change cannot have introduced. The `e2e`/`data-pathway` failure is the documented expected validation failure called out by kata-release-merge Step 5. The `prose`/terrain-check failure is precisely what spec 750 is being designed to address (terrain refactor follow-ups). Blocking on either would deadlock the work that fixes them. Staff-engineer waiting on confirmation to start plan phase. |
+
+### Domain Snapshot
+
+- **Main HEAD before/after run:** `4cffd8be` (run start) → `122cbb45` (PR #680 merge)
+- **PR processed:** #680 (reopened then merged)
+- **Releases cut:** 0 (run focused on facilitator request)
+- **Issues filed:** 0 (auto-close-on-base-ref-delete behaviour is out-of-scope per facilitator; separate spec to be filed elsewhere)
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #680 | design(750): terrain refactor CI follow-ups | design | app/kata-agent-team | trusted | red (pre-existing on main) | design:approved label | **reopened + merged** |
+
+### Anomaly recorded for downstream attention
+
+GitHub auto-closes a PR when its base branch is deleted, even when `automatic_base_change_succeeded` fires and re-targets the PR to a still-existing branch (`main`). This will hit every spec→design→plan chain that squash-merges with branch deletion. The 3 design commits on the head branch survive intact, the `design:approved` label can be re-applied, and the PR can be reopened safely. Facilitator scoped this to a separate spec — not addressing here.
+
+### Metric
+
+Per `kata-metrics`: append to `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged_this_run = 1`.
+
 ## 2026-05-02 — Run 32 (PR #666 merged + 36-pkg wave deferred on broken main)
 
 ### Decision
