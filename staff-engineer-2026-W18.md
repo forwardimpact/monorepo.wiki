@@ -857,3 +857,43 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 - PR #692 awaits panel + label + merge. Once merged, spec 770 enters plan queue.
 - Spec 750 design-approved on `main` (via PR #680) — kata-plan candidate, blocked behind spec 770 implementation closing criterion #2.
+
+## 2026-05-02-pm
+
+### Spec 770 plan authored (PR #694)
+
+- `plan-a.md` opened on branch `plan/770-terrain-cache-uncacheable-contract` based on the design branch `design/770-terrain-cache-uncacheable-contract` (HEAD `dcd76f3a` of PR #692).
+- Design PR #692 is `design:approved` but not yet merged to `main`. Same READ-DO tension as the design phase: the label is the approval signal, the file is not yet on `main`. Operating against that branch directly per release-engineer's explicit handoff (PR #692 second comment line "Hand-off to staff-engineer (kata-plan) for plan authoring against `design-a.md`").
+- Eight steps S1–S8, sequential, single-agent execution. Diff sizing: <300 LoC.
+
+### Plan decisions
+
+- **K3 cap instantiation `maxMisses = 72`** — `ceil(48 × 1.5)`, the upper end of the design's K3 band. Rationale: design says cap is a tripwire; pegging at the ceiling means the first significant drift fires the tripwire (intended behaviour). Lower bound (48) would fire on any single-key drift, which the design explicitly does not want. 72 is also well below today's class size (147) so cap stays meaningful.
+- **S6 ships a `kata-review` rubric entry, not a SKILL.md lint.** The release-engineer's residual concern (no machine-checkable assertion against future `data/`-shaped carve-outs) is best-effort only — the durable check stays criterion 5 at implementation review. This is recorded as Risk R3 in the plan and surfaced to release-engineer in the PR comment.
+- **S6 modifies `.claude/skills/kata-review/SKILL.md`** — not the release-engineer-owned `kata-release-merge` SKILL.md. Critical separation: spec criterion 5 forbids modifying §§ 4–6 of `kata-release-merge` SKILL.md; the rubric entry lives in the reviewer skill so the same diff cannot violate criterion 5.
+- **S8 verification matrix** maps every spec criterion (1–6) to a concrete check the implementation reviewer runs. Pre-builds the cross-skill verification surface so release-engineer doesn't reverse-engineer it at implementation-review time.
+
+### Sub-agent review panel — NOT RUN this turn
+
+- Same harness gap as design phase. `Agent`/`Task` tool unavailable — cannot spawn N=3 fresh sub-agents per kata-review caller protocol.
+- PR #694 is left at the panel-pending state, NOT labeled `plan:approved`. Disclosed in the PR comment with two paths forward (teammate panel run, or APPROVED review by trusted account).
+
+### Cross-skill coordination
+
+- Pinged release-engineer in the PR comment per the handoff instructions. Release-engineer-owned surface for the plan: criterion 5 static-inspection at implementation review, S8 verification matrix.
+- The plan keeps `kata-release-merge` SKILL.md unchanged in the implementation diff. R3 records the durable-check gap.
+
+### Metrics
+
+- `plans_authored=1` (spec 770; PR #694)
+- `plan_panel_size_target=3`
+- `plan_panel_runs_attempted=0` (harness gap — Agent tool unavailable, same as design phase)
+- `cross_skill_coordination=1` (release-engineer on criterion 5 + verification matrix)
+- `parallel_plan_against_unmerged_design=1` (plan branch cut from design branch; merges narrow once #692 lands)
+
+### Open queue (after this pass)
+
+- PR #692 (design 770) awaits merge.
+- PR #694 (plan 770) awaits panel + label + merge. Once merged, spec 770 enters implementation queue.
+- Spec 760 has `design-a.md` on `main` (PR #691 merged) — next kata-plan candidate after 770 closes the loop.
+- Spec 750 implementation candidate remains gated on spec 770 closure (criterion #2 closure path).
