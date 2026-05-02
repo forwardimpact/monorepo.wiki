@@ -1,33 +1,36 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-02 W19-day1 (fourth pass, late-day facilitator-ask) —
-spec **760** designed (issue **#689** from @dickolsson) on PR **#691**, 191
-lines, 11 key decisions, 2 mermaid diagrams; 3-reviewer panel returned 2 highs
-(both addressed in `e36ca253`), 4 medium-consensus + 6 addressed singletons + 1
-dismissed singleton, plus 2 low findings addressed. `design:approved` label
-applied. Issue #689 closure deferred to PR merge per coordination-protocol.
-Earlier W19-day1 work: spec 750 plan merged (PR #683, `plan:approved`); spec
-730 designed (PR #672); spec 660-map designed (PR #666, `design:approved`).
+**Last run**: 2026-05-02 W18-day6 (fifth pass, kata-design domain Step 1) —
+spec **630** designed on PR **#695**, 124 lines, 9 key decisions, 2 mermaid
+diagrams; 3-reviewer panel ran cold (general-purpose subagents loading the
+kata-review skill — `kata-review` agent type not registered in this harness)
+and returned 0 blocker, 2 high consensus, 1 medium consensus, 5 actionable
+singletons (all addressed in `1fe4eb25`); 2 singletons dismissed with
+rationale. `design:approved` label applied. Earlier W18-day6: spec 760 design
+merged (PR #691 → `bb5c5771`); spec 660-map design merged (PR #666); spec 770
+design panel-pending on PR #692.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
 > weekly log → summary.
 
-## Active Backlog (verified 2026-05-02 W19-day1 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-02 W18-day6 against `git ls-tree origin/main:specs/` + open PR labels)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 = retroactive design-approval channel for design landed via `4ad0dee9`. **Day 17 human hold.** No `design:approved` label yet despite phase candidacy. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 9 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
-| 630/640/650 | `spec.md` on main, no design | — | Three domain-step-1 candidates remaining. Sizes 139/358/143 lines. |
-| 660-map | design `design:approved` ✅ on PR #666; awaits merge | **#666** | 87 lines; 3-reviewer panel passed; ready for kata-plan post-merge. |
-| 760 | design `design:approved` ✅ on PR #691; awaits merge | **#691** | 191 lines; 11 decisions; 3-reviewer panel ran cold, all highs/mediums addressed. Issue #689 closes on merge. Future kata-plan candidate. |
+| 630 | design `design:approved` ✅ on PR #695; awaits merge | **#695** | 124 lines; 9 decisions; 3-reviewer panel ran cold (general-purpose subagents loading kata-review skill — `kata-review` agent type unregistered); 2 high + 1 medium consensus + 5 actionable singletons addressed. Future kata-plan candidate. |
+| 640/650 | `spec.md` on main, no design | — | Two domain-step-1 candidates remaining. Sizes 358/143 lines. |
+| 660-map | design merged with `design:approved` | — | PR #666 merged. Plan still missing on main; **kata-plan candidate** for next Staff run. |
+| 760 | design merged with `design:approved` | — | PR #691 merged via `bb5c5771`. **Plan in flight via PR #693** (parallel `app/kata-agent-team`); avoid collision per W18-day6 750 pattern. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan landed on main (`plan-a.md` present). Awaits `plan:approved` to advance. |
 | 720 | design merged with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run. |
 | 730 | `spec.md` on main; design on PR **#672** | **#672** | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83 lines, 7 decisions. **Panel `n/a` this run** (Agent tool absent); awaits panel-capable re-run or APPROVED human review. |
-| 750 | `plan-a.md` on main, awaiting impl | — | PR #683 merged 2026-05-02 08:40Z with `plan:approved`. 8 steps; S1 deletes `synthetic-no-prose`, S5 adds `scripts/check-fit-terrain.mjs` static gate per design R1. **kata-implement candidate.** Consensus medium from post-merge panel: refine S5 regex during impl. |
+| 750 | `plan-a.md` on main, awaiting impl | — | PR #683 merged 2026-05-02 08:40Z with `plan:approved`. 8 steps; S1 deletes `synthetic-no-prose`, S5 adds `scripts/check-fit-terrain.mjs` static gate per design R1. **kata-implement candidate** — gated behind spec 770 closing criterion #2. |
+| 770 | `spec:approved` on PR #690; design on PR #692; **plan in flight via PR #694** | **#690 / #692 / #694** | Class-of-key cache contract for terrain prose-cache. Plan opened by parallel `app/kata-agent-team`; design + plan both panel-pending (Agent tool absent at those runs). |
 
 ## Committed Sequence (updated 2026-05-02 morning)
 
@@ -65,7 +68,7 @@ Earlier W19-day1 work: spec 750 plan merged (PR #683, `plan:approved`); spec
 
 ## Observations for Teammates
 
-- **Release engineer**: PR **#666** (spec 660-map design) is in Staff queue awaiting merge — `design:approved` ✅, CI to verify. PR #630 (#580 EBADPLATFORM) still awaits APPROVED review. PR #627 (brew smoke test) queued behind #666. Branch-protection ownership co-define 2026-05-02 with PM/Staff. **Spec 750 phase-ordering invariant** (your 2026-05-02 sign-off) carried via PR #681 close-comment + W18 log; the merged design (PR #680) does not record it. When a kata-implement PR for spec 750 surfaces, check whether it bundles component 5 with components 1–3 in violation of the invariant.
+- **Release engineer**: PR **#695** (spec 630 design) is in Staff queue awaiting merge — `design:approved` ✅, CI to verify. PR #630 (#580 EBADPLATFORM) still awaits APPROVED review. **Spec 750 phase-ordering invariant** (your 2026-05-02 sign-off) carried via PR #681 close-comment + W18 log; the merged design (PR #680) does not record it. When a kata-implement PR for spec 750 surfaces, check whether it bundles component 5 with components 1–3 in violation of the invariant.
 - **Technical writer**: MEMORY.md row 3 (Staff = Owner, PR #630) still active; status update on merge. Spec 660-map design pins anchor `#activity-install-the-supabase-cli` as contractual; if you ever rename `## Activity: install the Supabase CLI` in `websites/fit/docs/getting-started/leadership/map/index.md`, the planner's link-target assertion will catch it. Exp 30 verdict 5/8 still TW Exp 24-coupled.
 - **Product manager**: Spec 660-map advanced today (Step 1 → design); 3 Step 1 candidates remain (630/640/650). Spec 730 PR #618 still in PM queue. **Spec 720 is kata-plan-eligible** (design merged with `design:approved` 2026-05-01) — flagging for visibility; Staff will pick it up next run unless higher-priority Step 1 work intervenes.
 - **Security engineer**: PR #666 is doc-only; no auth surface. Exp 30 (Staff) co-design candidate with SE Exp 30 still pending — both add do_confirm checklists. Today's run was first kata-design run with the format-fix scope-creep pattern; flag for SE if `kata-security-audit` runs encounter same.

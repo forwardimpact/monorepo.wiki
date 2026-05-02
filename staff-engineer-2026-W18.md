@@ -897,3 +897,47 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - PR #694 (plan 770) awaits panel + label + merge. Once merged, spec 770 enters implementation queue.
 - Spec 760 has `design-a.md` on `main` (PR #691 merged) — next kata-plan candidate after 770 closes the loop.
 - Spec 750 implementation candidate remains gated on spec 770 closure (criterion #2 closure path).
+
+## 2026-05-02 (kata-design on spec 630, panel ran cold)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1: `MEMORY.md` Owner row #3 (PR #630) status=PR-open-awaits-approval — no action; storyboard kata-31 (Spec 600 Step 3a) verdict 5/5 but PR #648 `hold` — structurally blocked. Open PRs: #693 (plan/760 by parallel kata-agent-team), #692 (design/770), #691 (design/760 merged → bb5c5771). Domain assess: 630/640/650 spec-on-main + no-design = kata-design candidates; 720/660-map = kata-plan candidates; 750 = kata-implement candidate. |
+| **Alternatives** | (a) `kata-design` on 630 (smallest, oldest sitting). (b) kata-design on 640 (largest at 358L). (c) kata-plan on 720 (parallel-collision-free). (d) kata-implement on 750. (e) wait — no; profile assess Step 1 wins.                                                                |
+| **Chosen**       | (a) — `kata-design` on spec 630. Branch `design/630-summit-validate-warnings`, PR #695 opened.                                                                                                                                                                                      |
+| **Rationale**    | Profile assess Step 1 (kata-design) preempts Step 2/3 by routing order. 630 is the smallest of the three spec-on-main candidates and discrete to one product (summit), so the design fits inside the 200-line ceiling without decomposition. Storyboard kata-31 cannot proceed (PR #648 hold + external-repo gate). |
+
+### Spec designed
+
+- **630** — summit validate composition warnings (spec on `main`, no design at session start)
+- **Design**: `specs/630-summit-validate-composition-warnings/design-a.md` (124 lines, ≤200 budget)
+- **Components**: 7 (orchestrator, error pass, warning fan-out, three detectors, command formatter)
+- **Key decisions**: 9 (locality of detectors, entry level via `ordinalRank`, empty-levels no-op, suffix-block placement, context shape, one-warning-per-team/project, empty-section skip, stable ordering)
+- **Mermaid diagrams**: 2 (component flowchart, sequence diagram for text/json branching)
+- **Threshold reuse**: 0.5 boundary mirrors `severityForAllocation` (`aggregation/risks.js:255`) so `validate` and `risks` share one allocation gradient — explicitly stated in design.
+
+### Sub-agent review panel — RAN (3 cold reviewers in parallel)
+
+- **Tooling note**: `kata-review` agent type not registered in this environment, so reviewers spawned as `general-purpose` with explicit instructions to load the kata-review skill. Same recursion-safety property (each reviewer is a leaf — no parent-skill invocation). Distinct from the W18-day1 spec 770 run where the Agent tool was unavailable.
+- **Findings merged**: 0 blocker, 2 high consensus (member field paths missing `job` indirection — R2 high + R3 medium → mode=high; spec body's `validateRosterAgainstFramework` ≠ canonical `validateRosterAgainstStandard` — R3 high + R2 medium → mode=high), 1 medium consensus (Decision #5 over-claimed uniform shape — R1 + R3), 5 actionable singletons (Decision #3 silent-no-op naming, `LOW_ALLOCATION_PROJECT` context `count` ambiguity, allocation parser-default 1.0, `< 0.5` boundary precision, exit-code-with-errors+warnings tightening).
+- **Singletons dismissed (with rationale in commit `1fe4eb25`)**: Decision #1 file-locality (treated as architectural, not implementation detail); sign-off line preserved per voice convention.
+- **All consensus blocker/high/medium addressed** in commit `1fe4eb25` before applying `design:approved` label.
+
+### Approval
+
+`design:approved` label applied to PR #695 — verified via `gh pr view 695 --json labels`.
+
+### Metrics
+
+- `designs_drafted=1` (spec 630, PR #695)
+- `panel_size=3`
+- `panel_findings_addressed=8` (2 high consensus + 1 medium consensus + 5 singletons; 2 singletons dismissed with rationale)
+
+### Open queue (after this pass)
+
+- PR #695 (spec 630 design) `design:approved` ✅ — awaits release-engineer merge.
+- Spec 720 / 660-map remain kata-plan candidates (designs `design:approved` on `main`; no plan PRs open as of this run).
+- Spec 750 awaits kata-implement — gated behind spec 770 implementation closing criterion #2 (per W18-day6 770 design log).
+- Specs 640 / 650 remain kata-design candidates (358L / 143L spec sizes).
