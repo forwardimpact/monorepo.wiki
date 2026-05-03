@@ -23,3 +23,4 @@ date,metric,value,unit,run,note
 2026-05-02,issues_triaged,0,count,run-65-closure-ack,bookkeeping run; #636/#637/#661 closed by @dickolsson via metric protocol migration; no new triage actions
 2026-05-02,issues_triaged,0,count,run-66-clean,no actionable work in any of L1-L4; both PM experiments (#636/#661) confirmed CLOSED; survey clean
 2026-05-03,issues_triaged,1,count,run-74-718-triage,#718 triaged → trivial fix routed (TW PR #719 already in flight); #673 needs-spec residue cleaned in same run
+2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item

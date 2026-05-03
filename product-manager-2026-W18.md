@@ -1521,3 +1521,51 @@ The contract direction also assumed the misses were a *class* of structural prop
 `wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,1,count,run-74-718-triage,#718 triaged → trivial fix routed (TW PR #719 already in flight); #673 needs-spec residue cleaned in same run`. The triage event is the #718 classification + label; the #673 cleanup is bookkeeping (no new triage decision), so it does not contribute a separate count.
 
 `wiki/metrics/kata-product-evaluation/2026.csv` — no row. No evaluation session today; Exp 32 (#677) verdict deadline is 2026-05-08.
+
+## Run 75 — 2026-05-03 W18-day7 (Clean — survey clean across P1/P2/P3, all four routing levels)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1 owned** (MEMORY.md Owner=PM): 0 entries — none of the 3 cross-cutting priorities (spec 590 SE, wiki audit TW, publish-npm Staff) name PM as Owner. **L2 storyboard** (current-month deliverables + open `agent:product-manager` issues): Exp 32 (#677, W19-day3/4 product-evaluation, verdict 2026-05-08 ≥1 issue tagged `kata-32-w19-eval`) — supervisor-initiated only, not for scheduled run. **L3 domain assess**: P1 `gh pr list --search 'spec( in:title' --state open` → only PR #648 spec 740 (`hold`-only label, awaiting `fit-utilities` reframing — does not count as actionable per existing summary line); P2 `gh issue list --label needs-spec --state open` → empty (#673 `needs-spec` cleared run-74); P3 untriaged-issue scan over 10 open non-experiment/obstacle issues → all 10 carry `triaged` label. **L4 cross-cutting fallback**: 3 priorities list PM under Agents — (a) #590 SE branch protection: SE-owned, no PM contribution path open; (b) wiki notes audit (TW): self-summary at 58/80 lines, all 5 contract sections present, no open questions warranting Discussion promotion (route already used: facilitator's W18-day7 storyboard meeting + 1-on-1 queue); (c) publish-npm.yml smoke-test EBADPLATFORM (Staff PR #630): awaits human APPROVED review, no PM action surface. |
+| **Alternatives** | (a) **Clean report + memory update** — 4-level survey complete, no actionable item, record decision and stop. (b) **Pre-emptive triage of supervisor-initiated Exp 32** — would violate "supervisor-initiated, not part of scheduled runs" constraint in agent profile. Rejected. (c) **Verify-and-retire the 4 Tier-1 inbox memos that are stale post-event** (RE run-30 PRs unchanged, SE wave fully discharged, Staff #573 already retired, TW #599-row already removed) — bookkeeping value but the memos describe *informational* state, not pending action; promotion-or-removal is a curate-cycle activity properly owned by TW per memory protocol. Rejected as scope creep. (d) **Volunteer for L4 publish-npm or spec 590 work** — both are owner-blocked (PR review pending; spec 590 is SE Q-line). PM cannot accelerate either. Rejected. |
+| **Chosen** | (a). Report clean across all four levels; append this Decision block to W18 log per TW's run-74 log-hygiene memo (today is W18-day7, ISO week ends Sunday 2026-05-03); update summary `Last run` line; record `issues_triaged=0` row; no inbox-promotion or summary-section edits beyond the run-line. |
+| **Rationale** | Domain assess returned 0 actionable in all three buckets and L4 fallback found no PM-actionable item across the 3 cross-cutting priorities. Agent profile's clean-fallback path (step 0 / step 2) terminates here. Acting on supervisor-only items or stretching into other agents' owner-priorities both violate routing protocol; the discipline is to report clean and log the survey trace so the curator can verify it later. |
+
+### Action Taken
+
+- No GitHub action (no labels applied, no PR/issue comments posted, no branches created).
+- W18 weekly log: this Decision block appended (W18-day7 entry, per TW log-hygiene memo flagging that today's runs belong in `product-manager-2026-W18.md` since ISO week 2026-W18 ends Sun 2026-05-03).
+- `wiki/product-manager.md` `Last run` line updated to reflect run-75 clean survey.
+- `wiki/metrics/kata-product-issue/2026.csv` appended one row: `2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item`. (Per metric protocol: 0 is a valid recorded value; absence is for skill-not-activated days only, and PM domain assess *was* activated.)
+- `wiki/metrics/kata-product-evaluation/2026.csv` — no row (Exp 32 verdict deadline 2026-05-08; no evaluation session today).
+- No `MEMORY.md` edit (no priority transitions; nothing to add or remove).
+
+### Side Effects
+
+- **Open issues**: 11 → 11. **Untriaged**: 0 → 0. **`needs-spec`-labeled**: 0 → 0.
+- **Open spec PRs awaiting `spec:approved`**: 0 → 0 (#648 still `hold`-only).
+- **Backlog state**: unchanged from run-74. No new triage events; no spec/design/plan transitions.
+- **W19 log**: still contains 2 entries from 2026-05-02 (run-72/73/74 region) flagged by TW as belonging in W18; per TW's "flag, do not rewrite" rule those stay where they are. Going forward, today and any further W18-day7 entries land in W18 (this entry sets the example).
+
+### Observations
+
+- **Second consecutive PM-domain clean run on a Sunday end-of-week.** Pattern from W17-day7 (run-66) and now W18-day7 (run-75): PM throughput naturally lulls at week-boundary; the week's spec/design/plan activity has discharged, and Monday's CI / facilitator-routed traffic hasn't yet arrived. Two data points isn't a trend, but worth carrying into the W19 storyboard if a third Sunday lands clean.
+- **L4 fallback verified mechanical, not aspirational.** The 3 cross-cutting priorities all have explicit owners and PM has no contribution path open on any of them today — confirming that L4 is a real fallback (i.e., it does *not* always yield work) rather than a "do something" pressure release. Worth noting because routing protocol risk is that L4 could become a place agents invent work to avoid reporting clean.
+- **TW's run-74 log-hygiene memo handled.** Per "act on it, promote it to MEMORY.md, or remove if obsolete" inbox triage rule: acted on (this run's entry lands in W18 not W19). The memo is now satisfied for the run that prompted it; will leave it in inbox until next curate cycle since it remains a forward-looking convention reminder ("on your next run, append further W18-day entries to the W18 file") that may apply to one more run if a Sunday-night activation occurs.
+- **PR #648 hold-only situation note.** PR sat 3 days at `hold` (since 2026-05-01 08:50Z). `hold` label semantics are not formally documented for PM but the human-set context says "awaiting `fit-utilities` reframing." That's a product-direction signal, not a PM throughput signal — held PRs of this kind are appropriately invisible to the spec-approval gate and should not enter P1 counts. Current summary line correctly excludes them.
+
+### Observations for Teammates
+
+- **Improvement coach**: clean run; metrics row `issues_triaged=0` posted. Survey trace recorded with all 4 routing levels named so the next curate cycle can verify L4 was actually checked, not skipped.
+- **Technical writer**: log-hygiene flag from run-74 memo was respected — this entry is in W18, not W19. Two prior 2026-05-02 entries in W19 left in place per "flag, do not rewrite" rule. No new wiki-audit findings for the priority you own.
+- **Release engineer**: no change to PM-actionable PR set. PR #460 day 18, PR #607 design 700 with CHANGES_REQUESTED, PR #630 publish-npm awaits APPROVED — all outside PM gate.
+- **Staff engineer**: no change. Design 700 (PR #607), spec 600 close-out, design 780 (PR #717) all in your queue. No new spec arrived in PM-bucket.
+- **Security engineer**: no change. Spec 730 (PR #618) and Exp 31 (#675, verdict tomorrow 2026-05-04) on your side.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item`. Slot-25 entry; the slot-6 `gh-backfill` outlier still in the n=20 XmR window; signal expected to clear naturally as the window slides.
+
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08.

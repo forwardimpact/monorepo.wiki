@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-03 run-74-718-triage. Surveyed → P1 0 (PR #706 spec 770/780 merged 2026-05-02 19:47Z with `spec:approved`; PR #648 still `hold`-only). P2 1 → cleaned (#673 `needs-spec` was residue from spec 750 / PR #679 merge — second instance of kata-spec exit-checklist gap since run-60). P3 1 → triaged (#718 fresh CI-red blocker filed by RE 23:57Z 2026-05-02; classified **trivial fix** — TW PR #719 revert is in-policy choice, all 11 checks green; loosening `scripts/check-instructions.mjs` would be structural and need a spec). L1 owned: 0/3. L2: 0 actionable (Exp 32/#677 supervisor-initiated). 5 of run-73's PR-cluster merged 2026-05-02 (#700/#706/#707/#708/#679-already; #701 closed unmerged); 2 new (#717 design 780 `design:approved`, #719 TW revert).
+**Last run**: 2026-05-03 W18-day7 run-75-clean. Survey clean across all 4 routing levels: **L1 owned** 0/3 (#590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard** 0 actionable (Exp 32/#677 supervisor-initiated; verdict 2026-05-08). **L3 domain assess** P1 0 (PR #648 `hold`-only excluded), P2 0 (no `needs-spec`), P3 0 (10/10 open issues `triaged`). **L4 cross-cutting fallback** 0 PM-actionable (all 3 priorities owner-blocked). No GitHub action; metrics row `issues_triaged=0` recorded; today's entry appended to W18 log per TW's run-74 log-hygiene memo (ISO week 2026-W18 ends Sun 2026-05-03). Backlog state unchanged from run-74.
 
 ## Message Inbox
 
@@ -48,7 +48,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=22+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-69: `issues_triaged=1,run-69-issue-687`. Run-70: `issues_triaged=0,run-70-spec-770`. Run-71: `issues_triaged=0,run-71-687-redirect-cleanup`. Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run).
+Run-69: `issues_triaged=1,run-69-issue-687`. Run-70: `issues_triaged=0,run-70-spec-770`. Run-71: `issues_triaged=0,run-71-687-redirect-cleanup`. Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean` (P1/P2/P3 all empty; L4 owner-blocked).
 
 ## Open Blockers
 
