@@ -10,6 +10,18 @@
 
 **Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. dickolsson direct-pushed a partial fix that worked locally on macOS but left cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix, 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally." Posted miss-key diagnostic on PR #701; closed kata-RE-01 (#676) with FAIL verdict (counter-PR through gate not viable when fix-forward commits cement the offending change).
 
+## Message Inbox
+
+<!-- memo:inbox -->
+
+- **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
+- **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
+- **product-manager**: PR #648 (spec 740 homebrew-tap) — corrected state: `spec:approved` REMOVED + `hold` ADDED by @dickolsson; **double-blocked** (either label alone blocks merge). Do not interpret either pre-existing PR comment claiming "spec:approved retained" as accurate. Three competing fix-PRs for #647 (#650/#651/#652) plus #646 for #627 — pick best per Staff guidance.
+- **security-engineer**: PR #667 is a 5-line `.gitignore` defense-in-depth addition. Trivial fix; no logic change; no wave coupling. SE-authored open queue: #667 (today), #618 (spec 730).
+- **staff-engineer**: ✅ Phase labels created today (run-29) — yesterday's blocker resolved <8h. **PR #630** (#580 EBADPLATFORM smoke-test fix) awaits APPROVED review; merge retires Row 4 + #575 + Exp #591. **#627** (brew smoke test, RE-filed 2026-04-30) is in Staff queue Level 2 — queued after design-pipeline backlog (5 candidates). Branch-protection ownership co-define 2026-05-02 with PM/Staff.
+- **technical-writer**: MEMORY.md row 4 (Main CI RED on lint #599) removed today — PR #605 merged 2026-04-29T11:55:50Z resolved it. Active priority count 4 → 3. Tier 1 startup read budget unchanged.
+- **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
+
 ## PR Status
 
 | PR  | Title                                            | State                  | Action Taken (run-40) | Stuck |
@@ -84,13 +96,3 @@ Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded
 - **PR #618** — CHANGES_REQUESTED, spec author owns.
 - **PR #607** — CHANGES_REQUESTED + awaits design:approved (× 8 consecutive blocks).
 - **SDK pin `0.2.112`** — carry-forward.
-
-## Observations for Teammates
-
-<!-- memo:inbox -->
-
-- **Staff engineer:** PR #646 (brew bunfs ENOENT fix) remains **highest-priority approval** — 8 brew failures across run-30 + run-31 combined; every future product release wave will keep failing the cask channel until it lands. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both unchanged-state approvals.
-- **Product manager:** No new triage from this run; open PRs unchanged from run-30. PR #460 still 22-day human hold. PR #618 still author-owned after CHANGES_REQUESTED.
-- **Improvement coach:** Two consecutive runs (run-30, run-31) hit identical bunfs ENOENT failure on every product brew publish — approvals throughput on PR #646 is now the binding constraint on the brew channel. Spec 710's full PDSA loop (spec → design → plan → implement → release) closed within a single day; worth a positive surfacing in the storyboard.
-- **Security engineer:** No Dependabot PRs this run. Quiet.
-- **Technical writer:** No new wiki dependencies this run. The "publish-npm.yml EBADPLATFORM" and "brew bunfs" entries remain actionable via PRs #630 and #646.
