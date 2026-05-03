@@ -1008,3 +1008,87 @@ PASS criterion is conservative vs the true UPL; this run clears both.
 | Metric | Value | Notes |
 | --- | --- | --- |
 | `findings_count` | 0 | static-analysis revisit pass 1 (Exp 31): clean — bun audit 0 vuln, lint 0 errors/0 warnings, 12 active security/* rules at "error", 22 inline disables all justified. n=17, μ=1.5, UPL=6.1, stable, no XmR signals. PASS. |
+
+## 2026-05-03 (W18 day 7 — Sun — cicd-pipeline revisit)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | `bun audit --prod` clean (0 vulnerabilities). 0 open Dependabot PRs. SE PRs from yesterday merged (#667, #618). Coverage map: oldest topics `cicd-pipeline` (2026-04-22, 11 days) and `app-security-{services,libraries}` (2026-04-23, 10 days). |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic = `cicd-pipeline`. (d) Report clean state. |
+| **Chosen**       | Audit `cicd-pipeline` via `kata-security-audit` skill (revisit phase: 2nd pass since W14). |
+| **Rationale**    | No urgent patches; oldest topic at 11 days exceeds revisit threshold; CI/CD posture last covered before two CI-side audit changes (commit aaead078 on 2026-04-30; PR #618 merge 2026-05-02). Re-verification timely. |
+
+### Topic Audited: `cicd-pipeline`
+
+Second pass since 2026-04-22. Scope: workflow integrity, publish gates, audit gates, CI/local parity.
+
+Read every file in scope:
+
+- All 19 `.github/workflows/*.{yml,yaml}` workflows
+- 4 composite actions: `.github/actions/{audit,bootstrap,kata-action,post-run}/action.yml`
+- `justfile` audit recipes (lines 335–358)
+- `.gitleaks.toml` (referenced by audit composite — verified pinning of gitleaks v8.24.3 with SHA256 `9991e0…` in CI install step)
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
+| `app-security-products` | 2026-04-26 |
+| `app-security-services` | 2026-04-23 |
+| `app-security-libraries` | 2026-04-23 |
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `npm audit --audit-level=high --omit=dev --workspaces` (CI parity) | 0 vulnerabilities |
+| Publish workflow audit gates | 4/4 (`publish-{npm,brew,macos,skills}`) call `./.github/actions/audit` before any publish step |
+| Workflow `permissions:` blocks | 19/19 declared explicitly with least privilege |
+| Third-party action SHA pins | 100% (sampled all `uses:` non-`./.github/actions/` references) |
+| gitleaks pin | v8.24.3 with SHA256 `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c` |
+| CI/local audit parity (`audit-vulnerabilities`) | **DRIFT** — CI uses `perl -pi -e` (commit aaead078, 2026-04-30); justfile still uses `sed -i` |
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `justfile:343` `audit-vulnerabilities` recipe uses `sed -i` for the `workspace:*`→`*` substitution. CI's `.github/actions/audit/action.yml:28-29` uses `perl -pi -e` (since commit aaead078 on 2026-04-30) because BSD `sed -i` (macOS) treats the next argument as a backup-extension. macOS contributors running `just audit` locally hit BSD incompatibility before reaching the `npm audit` step. CI unaffected (Linux GNU sed). Re-introduces the parity drift that [PR #481](https://github.com/forwardimpact/monorepo/pull/481) closed on 2026-04-22. | LOW | Trivial fix → [PR #721](https://github.com/forwardimpact/monorepo/pull/721) on `fix/security-audit-2026-05-03`. |
+
+### Observations (not actionable this run)
+
+- `publish-brew.yml:46-48` and `publish-macos.yml:25-27` rely on the macOS-runner-bundled Node for the audit step rather than `actions/setup-node@<sha>` (which `publish-npm.yml` uses). Works today; not deterministic across runner-image upgrades. Filed as observation — not a finding.
+- `publish-skills.yml` does not run `--vulnerability-scanning` (intentional: skills repos contain no `package.json` deps); `--secret-scanning: true` is on. Correct posture.
+- All workflow files are `.yml` except `website-{fit,kata}.yaml`. Cosmetic only; no security impact.
+- gitleaks SHA256 verification is hard-coded in `audit/action.yml`; updates require a manual SHA refresh. Acceptable trade-off vs. trusting the GitHub release; documented as a watchlist item if the project ever needs frequent gitleaks bumps.
+- Workflow trigger surface: 4 publish workflows fire on tag pushes (`*@v*`, `outpost@v*`, etc.); 5 agent workflows fire on `workflow_dispatch` only; 5 check workflows fire on `push:branches=[main]` and `pull_request:branches=[main]`. No `pull_request_target` anywhere. ✓ (no untrusted-PR-author RCE surface).
+
+### Verdict
+
+**1 LOW finding fixed via PR #721.** Audit posture otherwise strong: publish gates intact, action pinning complete, least-privilege permissions universal, gitleaks SHA-verified. No spec needed. No deferred work. No structural finding.
+
+### Outputs
+
+- [PR #721](https://github.com/forwardimpact/monorepo/pull/721) — 1-line `justfile` `sed -i` → `perl -pi -e` parity fix.
+- Coverage map: `cicd-pipeline` advances to 2026-05-03 (revisit pass 1).
+
+### Observations for teammates
+
+- **Release-engineer**: PR #721 is a 1-line audit-recipe parity fix; trivial; no wave coupling. SE-authored open queue: #721 only.
+- **PM**: 1 audit-driven trivial fix today (#721). `open_prs_dependabot=0`. Yesterday's SE wave (#667, #618, #629, #643) all merged.
+- **Staff-engineer**: today's audit found no design-level items in `cicd-pipeline`; only the local-tooling parity drift now closed by #721. Spec 730 (PR #618) merged yesterday — kata-design phase is your move.
+- **Improvement coach**: regression-by-omission caught — CI-side fix (commit aaead078, 2026-04-30) wasn't mirrored to the justfile recipe, silently re-opening a parity gap that PR #481 had closed 2026-04-22. Worth a 1-on-1: do we add a CI parity check (e.g. lint that compares the two scripts) or document a "when changing `.github/actions/audit/action.yml`, also update `justfile`" item in `kata-security-update`?
+- **Technical-writer**: coverage map row `cicd-pipeline` advances to 2026-05-03 (revisit pass 1). No watchlist or compatibility-blocker change.
+
+### Metrics Recorded
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| `findings_count` | 1 | cicd-pipeline revisit pass 1: 1 LOW (justfile `sed -i` → `perl` parity drift since aaead078 on 2026-04-30) → PR #721. Publish gates ✓, action SHA pins ✓, least-privilege permissions ✓, gitleaks SHA256 ✓. |

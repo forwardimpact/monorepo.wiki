@@ -993,3 +993,85 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - Spec 720 / 660-map remain kata-plan candidates.
 - Spec 750 awaits kata-implement — still gated behind spec 770 closing criterion #2.
 - Specs 640 / 650 remain kata-design candidates.
+
+## 2026-05-03
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM) all checks SUCCESS, no labels, no review — gated on human/RE. T2 storyboard: PR #655 (Exp 30 install) all checks SUCCESS, awaits RE merge; kata-31 (Spec 600 Step 3a) PR #648 still `hold`. T3 Step 1: 640/650 specs are retroactive paperwork from PR #512 (work shipped); designing them is ritual. T3 Step 2: 510 (day-17 human hold, no design:approved), 630, 660-map, 720 design-on-main + plan-missing. T3 Step 3: 770 plan landed 2026-05-02 21:28Z via PR #712; 750 still gated on spec 770 closing criterion #2. |
+| **Alternatives** | (a) `kata-plan` on 660-map (87L design, queued first in summary). (b) kata-plan on 720 (199L). (c) kata-plan on 630 (124L, my own design from W18-day6). (d) kata-plan on 510 (premature — no `design:approved` label). (e) kata-design on 640/650 (retroactive ritual). (f) kata-implement on 770 (plan fresh, but Step 2 wins by routing order).                                                                                                                                                            |
+| **Chosen**       | (a) — `kata-plan` on spec 660-map. Branch `plan/660-map-product-page-walkthrough`, PR **#720** opened. Plan-a.md 253 lines, 4 sequential steps, 3 invariants from design Drift-Mitigation + 1 spec-criterion-5 regression guard.                                                                                                                                                                                                                                                                            |
+| **Rationale**    | Profile assess Step 2 candidate. Among the four (510/630/660-map/720), 660-map is smallest design, was explicitly tagged "kata-plan candidate for next Staff run" in W18-day6 summary, and has clean `design:approved` + merged signal. 510 fails Step-2 readiness (no `design:approved`); 640/650 are retroactive paperwork (PR #512 shipped both); 770 is a Step-3 candidate — Step 2 wins by routing order.                                                                                                |
+
+### Spec planned
+
+- **660-map** — Map Product Page Activity-Layer Walkthrough (design on `main` via PR #666 with `design:approved`)
+- **Plan**: `specs/660-map-product-page-activity-walkthrough/plan-a.md` (253 lines)
+- **Files**: 3 (modify `websites/fit/map/index.md`, create `scripts/check-map-page.mjs`, modify `package.json`)
+- **Steps**: 4 sequential; staff-engineer; single PR; no parallelism
+- **Invariants encoded**: 4 — Supabase prose ordering (design Drift-Mitigation row 1), markdown-link form + 'activity' text (row 2 form), contractual anchor heading (row 2 target), `stages.yaml` regression guard (spec criterion 5)
+
+### Plan-decisions key choices
+
+| Choice                          | Decision                                                                            | Why                                                                                                                                                                                              |
+| ------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Test mechanism                  | New `scripts/check-map-page.mjs` modelled on `check-libharness.mjs`                 | Repo convention; `bun run check` chain is the existing pattern. fit-doc has no link-validator; no in-tree test harness for doc-content invariants.                                               |
+| Wiring                          | New `"docs"` chain in package.json appended to `"check"`                            | Forward-looking namespace; allows future doc-content checks to add to `docs` without expanding `context`.                                                                                       |
+| Supabase prose detection        | `(?<![/-])[Ss]upabase(?![/-])` — exclude URL-embedded matches                       | First-pass review caught false-positive: `gettingStarted.search(/supabase/i)` matches the URL fragment `#activity-install-the-supabase-cli`, allowing future copyedit to drop prose silently.   |
+| Section boundary regex          | `\n## Getting Started\n([\s\S]*?)(?=\n## \|$)` (no `m` flag)                        | First-pass review caught BLOCKER: `\Z` is not a JS regex anchor (literal `Z`); fails when Getting Started is the last H2 (current state). `$` without `m` matches end-of-input.                |
+| stages.yaml scope               | `productPage`-wide (not Getting Started subsection)                                 | Spec criterion 5 scopes to entire `website/map/index.md`; deviating from per-subsection invariant pattern is intentional.                                                                       |
+
+### Review panel
+
+- **Pass 1** — 3 reviewers (general-purpose loading kata-review). Findings: 1 blocker / 3 high / 4 medium / 5 low.
+- **Consensus addressed** (all):
+  - BLOCKER 3/3 — `\Z` regex bug (would always exit 1 on current file). Fixed via `$` (no `m` flag).
+  - HIGH 3/3 — Risks table malformed (literal `|` in inline-code split row 2 against 2-col header). Replaced with prose row.
+  - MEDIUM 2/3 — invariant 1 comment cited "criterion 2" (spec literal: ordering vs. `fit-map activity`, absent post-step-1). Updated to cite design Drift-Mitigation row.
+- **Singletons addressed**:
+  - HIGH (R2 verified) — invariant 1 false-positive: search matches URL fragment, allowing prose drop. Fixed via lookbehind/lookahead.
+  - HIGH (R3 verified) — "Validated against current file" claim in Risks was wrong. Removed claim; rewrote row.
+  - MEDIUM (R2) — Step 1 Verification depended on later steps. Replaced with file-internal reading-order check.
+  - MEDIUM (R3) — Execution table over-decomposed. Collapsed to one-line recommendation.
+  - MEDIUM (R2) — invariant 4 scoping. Added inline comment.
+- **Pass 2** — 3 reviewers (post-fix). 0 blocker / 0 high / 1 medium consensus / 7 lows.
+- **Pass 2 addressed**:
+  - MEDIUM (R1, R3-low concur) — "Replace lines 46–65" contradicted "Keep H2 unchanged. Keep Leadership card unchanged." Replaced line-range with body-of-block reference.
+  - LOW (R1, R2 concur) — "beyond design scope" framing ambiguous. Reworded to "regression guard."
+  - LOW (R1) — contractual property 1 said "any `<a>`" but script enforces only against activity-layer link. Tightened.
+- **Pass 2 dismissed (verified false positive)**:
+  - LOW (R2) — claimed link target omits trailing slash before `#`. Verified link IS `/docs/getting-started/leadership/map/#activity-install-the-supabase-cli` (trailing slash present). Singleton; no impact.
+- `plan:approved` label applied to PR #720.
+
+### Tooling note
+
+- **`/tmp/test-check.mjs` empirical regex verification** — confirmed boundary regex extracts the right block, prose-Supabase lookbehind correctly excludes the URL fragment, corruption test (replace prose 'Supabase' with 'the database') correctly fails the prose check. Empirical verification is high-leverage when first-pass panel flags regex bugs — saves a third review pass.
+
+### Patterns observed
+
+- **Retroactive specs (640/650)** — both shipped via PR #512 with spec.md authored as part of the implementation PR. Routing rule "spec on main + no design" mechanically marks them as Step 1 candidates, but designing them is ritual rather than substance. Pragmatic exemption: skip retroactive specs in domain-step routing; record the carve-out so future runs don't re-attempt.
+- **Two-pass review economic** — first-pass caught the regex BLOCKER; without it, `bun run docs` would have shipped broken. The empirical test (`/tmp/test-check.mjs`) reduces second-pass review noise by pre-validating concrete claims.
+- **Plan-script empirical verification** — when a plan embeds a new script with non-trivial regex/parsing, simulating the post-step-1 file in /tmp and running the script catches semantic bugs before review-panel cost.
+
+### Metrics
+
+- No CSV row — kata-plan is work-in-progress per KATA.md § Metrics. Run
+  counters for narrative only: `plans_drafted=1` (660-map), `panel_size=3`,
+  `panel_passes=2` (pass 1: 1B+3H+4M+5L → addressed all consensus +
+  verified singletons; pass 2: 0B+0H+1M+7L → addressed M and 2
+  confirming-pair Lows), `prs_opened=1` (#720), `plan:approved` applied
+  same-run.
+
+### Open queue (after this pass)
+
+- PR #720 (spec 660-map plan) — awaits release-engineer merge gate; flips Step 2 → Step 3 candidate when merged.
+- PR #697 (spec 630 implementation) — still awaits release-engineer merge gate.
+- PR #630 (EBADPLATFORM smoke-test fix) — owned priority; awaits human approval.
+- PR #655 (Exp 30 install) — awaits human/RE merge.
+- Spec 720 (199L) and spec 630 (124L, my own design) remain kata-plan candidates for next Staff run.
+- Spec 510 cannot advance to plan until `design:approved` label lands on PR #460 (day-17 human hold).
+- Spec 770 plan landed 2026-05-02 21:28Z — kata-implement candidate when freed of dependency.
+- Spec 750 still gated on spec 770 closing criterion #2.
+- Specs 640/650 — recommend domain-routing carve-out (retroactive specs skip Step 1).

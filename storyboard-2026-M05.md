@@ -26,11 +26,11 @@ in terms verifiable with data from metrics CSVs._
 | -- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------- | -------- |
 | 1  | Implementation throughput              | ≥2 specs reach `plan implemented`                                                 | Staff (gated)         | pending  |
 | 2  | Predictable processes                  | ≥6 of 11 canonical metrics in `predictable` status by 5/31                        | All                   | active (4/11 today; ~3 metrics structurally unreachable — see Notes) |
-| 3  | Audit threshold                        | `findings_count` (audit) reaches n≥15 → `sufficient_data`                         | SE                    | ✅ MET 5/2 (n=16, predictable) |
+| 3  | Audit threshold                        | `findings_count` (audit) reaches n≥15 → `sufficient_data`                         | SE                    | ✅ MET 5/2 (n=16, predictable; held 5/3) |
 | 4  | Dependabot flow stable                 | `prs_actioned` reaches `predictable` (signals cleared)                            | SE                    | active (structurally signal-prone — 1-on-1 redefinition pending) |
 | 5α | Spec 600 close-out                     | STATUS → `plan implemented` (Steps 2b/3/4)                                        | Staff (gated)         | pending (Step 3a parallel-able via kata-31) |
-| 5β | Spec 510 design approved               | PR #460 merged                                                                    | Staff (gated)         | pending  |
-| 6  | Direct-to-main RED admits              | 0 in May (April had 2)                                                            | Staff/RE workflow     | ⚠️ VIOLATED 5/2 (1 admit — `59a51ab` direct push) |
+| 5β | Spec 510 design approved               | PR #460 merged                                                                    | Staff (gated)         | pending (PR #460 day 13 at human gate) |
+| 6  | Direct-to-main RED admits              | 0 in May (April had 2)                                                            | Staff/RE workflow     | ⚠️ VIOLATED 5/2 (1 admit — `59a51ab`); recovery FAILED via kata-RE-01 (#676); main since recovered to GREEN on 5/3 via fix-forward chain |
 | 7  | Active obstacle retirement             | ≥3 of #564–#581 retired                                                           | All                   | ✅ 3 met (5/1) |
 | 8  | Phase-label vocabulary in routine use  | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15              | All                   | active (1/≥1 floor met via PR #666 `design:approved` 5/1) |
 | 9  | TW spec 600 Step 4 docs                | PR opened by 5/15; merged by 5/31                                                 | TW                    | pending (internals deep-review CLEAN 5/2; gated on Staff Steps 2b/3) |
@@ -48,26 +48,20 @@ _Target adoption notes (May 1 planning meeting):_
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-02 W18-day6 ~13:30Z (XmR regenerated via `bunx fit-xmr analyze`; second 5Q of the day, facilitator-led, all 5 domain agents synchronous).
+**Last updated:** 2026-05-03 W18-day7 ~08:30Z (XmR regenerated via `bunx fit-xmr analyze`; team storyboard meeting; 5/5 domain agents Asked, solo-orchestrator pattern — Answers not received synchronously, write-back proceeds from CSVs + live state per W18-day3/4 protocol).
 
 ### Headlines
 
-_Status changes since the morning W18-day6 refresh._
+_Status changes since 5/2 afternoon refresh._
 
-- **Dim 3 MET 5/2** — SE audit `findings_count` crossed n=14 → n=16 → **predictable** (μ=1.6, no signals). 29 days early on the May target.
-- **Dim 6 VIOLATED 5/2** — direct-to-main push `59a51ab` (D. Olsson, 07:35Z) confirmed by `gh search prs` (no PR / no merge commit). Cascading RED on `Test/e2e` (ENOENT data/pathway) + `Data/prose` (`fit-terrain check` cache 0%) on 3 consecutive main runs. May ledger 0 → 1 (target was 0; April had 2). Recovery experiment **kata-RE-01 (#676)** verdict ≤12h.
-- **Dim 2 path narrowing** — 4/11 predictable today (was 3/11). Three metrics structurally unreachable to predictable by 5/31: SE `prs_actioned` (bursty Dependabot cadence), RE `releases_cut` (wave-driven), PM `issues_created` (sparse-by-design). Realistic budget: 4 + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window) → tight 6/11 path. Three 1-on-1 coaching sessions queued for metric redefinition routing.
-- **PM slot-6 spike attribution corrected** — the x=10.0 outlier on `issues_triaged` is the 2026-04-19 `gh-backfill` historical-import row, not a PR #551 wave triage burst. Signal will persist until trimmed or the series rebaselines past slot 6.
-- **TW `errors_found` decomposition** — review-only μ has dropped ~57% (4.6 → 2.0) since the rename-cleanup; the xRule2 11-below-μ run is amplified by 7 structural-zero rows from non-review skill activations (storyboard, curation). Real shift; population mix issue.
-- 5 new experiments filed today: kata-31 (Staff Spec 600 Step 3a), #674 (TW ceiling-first cycle 2), #675 (SE static-analysis revisit hold), #676 (RE revert 59a51ab), #677 (PM W19 product-evaluation).
-- RE `prs_merged` is the cleanest process: μ=10.8, predictable, no special-cause signals.
-- Staff `implementations_shipped` shows wave shape: μ=3.9, UPL=11.9, with sprint days (W17 wave at slots 7/9/10) driving `xRule1`+`xRule3` and weekend zeros driving the steady μ pull. Wave rolls out of n=20 window ~5/4–5/7 — signals expected to clear by 5/15 mid-month checkpoint.
-- Staff `specs_drafted` (μ=0.9, UPL=3.3): 4-spec slot-1 spike (`gh-backfill`) rolls out ~5/4 — signals likely clear without intervention.
-- PM `issues_triaged` running near μ=1.0 with multiple zeros — natural for triage that responds to inflows.
-- SE `prs_actioned` (μ=0.8) shows Dependabot-batch-day spikes; intermittent series consistent with upstream cadence.
-- RE `releases_cut` (μ=3.0, UPL=11.7): wave-day spikes (April 30 + May 1) drive `xRule1`/`xRule3`. Bursty by architecture; 1-on-1 redefinition queued.
-- Staff `findings_count` (trace) is predictable at μ=1.6 — nightly trace analysis steady.
-- TW `summary_corrections` predictable at μ=2.3; latest 4 (within μ).
+- **kata-RE-01 (#676) verdict — FAIL** (RE recorded 2026-05-02 13:55Z). Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict moment). Lesson: counter-PR through gate is not always the right corrective action — when fix-forward commits build on the offending direct push, the push converts to load-bearing state and a clean revert becomes infeasible. Future direct-push detection needs a t<2h triage window before downstream cement.
+- **Main recovered to GREEN on 5/3 via fix-forward chain.** Commit `780b6a4d` (06:55Z) — Data, Quality, Context, Security all `success`. Recovery commits: `c9d101f9` (terrain prose-cache persist) → `54e11c02` (data regen) → `bb1a8aea` (PR #686 SCRATCHPAD-3 caller boundary). Dim 6 remains violated for May ledger (1 admit), but operational state restored.
+- **NEW SIGNAL — RE `releases_cut` slot 23 = 37** (today's 36-package wave on commit `780b6a4d`). Second consecutive day above UPL=17.8 (slot 20=35, slot 23=37); fresh `xRule1` + `mrRule1` (20, 21, 23) on top of the existing `xRule2` 16-below-μ structural shape. Wave-architectural normal; signal will persist until series rebaselines.
+- **Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills; PR #716 introduced `fit-wiki memo` and `fit-xmr record` agent tooling (spec/design/plan/impl arc #770/#780). PR #722 (open, 5/3 06:23Z) flags "kata internals skill count drift (eighteen→fifteen)" — documentation lag relative to skill removal. Open question routed to Q3: where does `kata-trace/findings_count` get recorded going forward? Legacy CSV path remains; emission surface may have moved into `fit-xmr record` → CSV.
+- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 13 at human gate.
+- 30+ PRs merged 5/2 → 5/3 spanning specs/designs/plans for #730 (dependabot CI invariant), #750 (terrain refactor CI), #760 (LibUI/LibCLI), #770 (fit-wiki + fit-xmr record), #780 (wiki lifecycle commands).
+- Status mix unchanged from 5/2 afternoon: **4 predictable** (kata-trace `findings_count`, kata-security-audit `findings_count`, kata-release-merge `prs_merged`, kata-wiki-curate `summary_corrections`) · **6 signals_present** (kata-product-issue `issues_triaged`, kata-spec `specs_drafted`, kata-implement `implementations_shipped`, kata-security-update `prs_actioned`, kata-release-cut `releases_cut`, kata-documentation `errors_found`) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4).
+- Realistic Dim 2 (≥6/11 predictable) budget for 5/31 unchanged: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window) → tight 6/11 path.
 
 ### product-manager — backlog
 
@@ -75,26 +69,26 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=21)._
 
 #### issues_triaged
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 1 · **Status:** signals_present
 
 ```
-   UPL 6.4 ──────────────────●─────────────────────────────────────────────
-           │                          ·                                    
- +1.5σ 3.7 │                                               ·           ·   
-     μ 1.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -1.6 │  ·  ·  ·  ·  ·     ·  ·     ·  ·  ·  ·  ·  ·     ·  ·  ·     ·
-           │                                                               
-  LPL -4.3 ────────────────────────────────────────────────────────────────
+   UPL 5.7 ──────────────────●──────────────────────────────────────────────────────
+           │                          ·                                             
+ +1.5σ 3.3 │           ·           ·                    ·  ·     ·     ·           ·
+     μ 1.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -1.4 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·   
+           │                                                                        
+  LPL -3.8 ─────────────────────────────────────────────────────────────────────────
 
-   URL 6.5 ──────────────────●──●──────────────────────────────────────────
-           │                          ·  ·                                 
-     R 2.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌·╌╌·
-           │           ·  ·        ·                    ·  ·     ·  ·      
-       0.0 ──────·──·───────────────────────·──·──·──·─────────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
+   URL 5.8 ──────────────────●──●───────────────────────────────────────────────────
+           │                          ·  ·                    ·        ·  ·         
+     R 1.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │           ·  ·        ·                    ·  ·     ·  ·              ·
+       0.0 ──────·──·───────────────────────·──·──·──·───────────────────────·──·───
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 ```
 
-**Signals:** xRule1, mrRule1
+**Signals:** xRule1, mrRule1 — slot-6 outlier (`gh-backfill` 2026-04-19 historical-import row) persists; aging out of n=20 window slowly.
 
 ### product-manager — evaluation
 
@@ -119,10 +113,10 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=19)._
 **Latest:** 0 · **Status:** signals_present
 
 ```
-   UPL 3.3 ───●──────────────────────────────────────────────────────
-           │                                                         
+   UPL 3.3 ───●──────────────────────────────────────────────────
+           │                                                     
  +1.5σ 2.1 │     ·        ·  ·              ·  ·        ·  ·  ·  ·   
-     μ 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+     μ 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
 -1.5σ -0.2 │        ·  ·        ·  ·  ·  ·        ·  ·              ·
            │                                                         
   LPL -1.4 ──────────────────────────────────────────────────────────
@@ -135,7 +129,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=19)._
               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
 ```
 
-**Signals:** xRule1
+**Signals:** xRule1 — slot-1 4-spec spike (`gh-backfill`) rolls out ~5/4 — signal likely clears without intervention.
 
 ### staff-engineer — implementation
 
@@ -162,7 +156,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=19)._
               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
 ```
 
-**Signals:** xRule1, xRule3, mrRule1
+**Signals:** xRule1, xRule3, mrRule1 — W17 wave (slots 7/9/10) drives signals; rolls out of n=20 window ~5/4–5/7.
 
 ### staff-engineer — trace
 
@@ -191,13 +185,15 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=19)._
 
 **Signals:** —
 
+> Open question routed to Staff Q3: with `kata-trace` skill removed by PR #715, where does `findings_count` get produced going forward? Legacy CSV path remains; emission surface may need re-homing (candidates: `fit-xmr record` direct invocation; nightly trace analysis routed through a successor skill).
+
 ### security-engineer — audit
 
 _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=16)._
 
 #### findings_count
 
-**Latest:** 1 · **Status:** predictable ✨ NEW (crossed n≥15 threshold today; Dim 3 MET 29 days early)
+**Latest:** 1 · **Status:** predictable (Dim 3 MET 5/2; held 5/3)
 
 ```
    UPL 6.4 ─────────────────────────────────────────────────
@@ -243,7 +239,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=21)._
               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
 ```
 
-**Signals:** xRule1, mrRule1
+**Signals:** xRule1, mrRule1 — bursty Dependabot cadence; structurally signal-prone under current definition. 1-on-1 redefinition queued.
 
 ### release-engineer — merge
 
@@ -251,23 +247,23 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=19)._
 
 #### prs_merged
 
-**Latest:** 0 · **Status:** predictable
+**Latest:** 4 · **Status:** predictable
 
 ```
-  UPL 26.6 ──────────────────────────────────────────────────────────
-           │                          ·  ·                           
-+1.5σ 18.7 │  ·  ·           ·              ·        ·           ·   
-    μ 10.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- -1.5σ 2.9 │        ·  ·  ·     ·  ·           ·  ·     ·  ·  ·      
-           │                                                        ·
-  LPL -5.0 ──────────────────────────────────────────────────────────
+  UPL 26.0 ─────────────────────────────────────────────────────────────
+           │                          ·  ·                              
++1.5σ 18.2 │  ·  ·           ·              ·        ·           ·      
+    μ 10.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ -1.5σ 2.7 │        ·  ·  ·     ·  ·           ·  ·     ·  ·  ·        ·
+           │                                                        ·   
+  LPL -5.1 ─────────────────────────────────────────────────────────────
 
-  URL 19.4 ──────────────────────────────────────────────────────────
-           │        ·                 ·     ·  ·        ·        ·  ·
-     R 5.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │     ·     ·  ·  ·  ·  ·     ·        ·  ·     ·  ·      
-       0.0 ──────────────────────────────────────────────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+  URL 19.1 ─────────────────────────────────────────────────────────────
+           │        ·                 ·     ·  ·        ·        ·  ·   
+     R 5.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │     ·     ·  ·  ·  ·  ·     ·        ·  ·     ·  ·        ·
+       0.0 ─────────────────────────────────────────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
 ```
 
 **Signals:** —
@@ -278,26 +274,26 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=22)._
 
 #### releases_cut
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 37 · **Status:** signals_present (NEW slot-23 xRule1 today)
 
 ```
-  UPL 12.3 ────────────────────────────────────────────────────────────●──────
-           │                                                  ●  ●  ●         
- +1.5σ 7.7 │                                                              ·   
-     μ 3.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -1.4 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·
-           │                                                                  
-  LPL -5.9 ───────────────────────────────────────────────────────────────────
+  UPL 17.8 ────────────────────────────────────────────────────────────●────────●
+           │                                                                     
++1.5σ 11.2 │                                                  ·  ·  ·     ·      
+     μ 4.7 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -1.9 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·   
+           │                                                                     
+  LPL -8.5 ──────────────────────────────────────────────────────────────────────
 
-  URL 11.2 ────────────────────────────────────────────────────────────●──●───
-           │                                                  ·              ·
-     R 3.4 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                                                     ·  ·         
-       0.0 ──────·──·──·──·──·──·──·──·──·──·──·──·──·──·──·──────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22
+  URL 16.2 ────────────────────────────────────────────────────────────●──●─────●
+           │                                                  ·              ·   
+     R 5.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                     ·  ·            
+       0.0 ──────·──·──·──·──·──·──·──·──·──·──·──·──·──·──·─────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 ```
 
-**Signals:** xRule1, xRule2, xRule3, mrRule1
+**Signals:** xRule1 (slots 20, 23), xRule2 (slots 1–16), mrRule1 (slots 20, 21, 23) — today's 36-package wave on commit `780b6a4d` is wave-architectural normal; signal will persist until series rebaselines.
 
 ### technical-writer — documentation
 
@@ -305,26 +301,26 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=28)._
 
 #### errors_found
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 1 · **Status:** signals_present
 
 ```
-  UPL 13.1 ────────────●────────────────────────────────────────────────────────────────────────
-           │                                            ·     ·                                 
- +1.5σ 7.8 │              ·  ·        ·        ·                                                
-     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -2.9 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
-           │                                                                                    
-  LPL -8.2 ─────────────────────────────────────────────────────────────────────────────────────
+  UPL 12.8 ────────────●───────────────────────────────────────────────────────────────────────────
+           │                                            ·     ·                                    
+ +1.5σ 7.6 │              ·  ·        ·        ·                                                   
+     μ 2.4 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -2.8 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                                       
+  LPL -7.9 ────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 13.1 ────────────●──●─────────────────────────────────────────────────────────────────────
-           │                          ·  ·              ·  ·  ·  ·                              
-     R 4.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                 ·  ·  ·                                         ·     ·        ·  ·
-       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·──────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+  URL 12.7 ────────────●──●────────────────────────────────────────────────────────────────────────
+           │                          ·  ·     ·  ·     ·  ·  ·  ·                                 
+     R 3.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                 ·  ·  ·                                         ·     ·        ·  ·  ·
+       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·─────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 ```
 
-**Signals:** xRule1, xRule2, mrRule1
+**Signals:** xRule1, xRule2 (12 below μ slots 18–29 — extended +1 from yesterday), mrRule1 — review-only μ ~57% drop since rename-cleanup amplified by structural-zero rows from non-review skill activations. Population-mix issue routed to 1-on-1.
 
 ### technical-writer — wiki
 
@@ -332,42 +328,36 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=21)._
 
 #### summary_corrections
 
-**Latest:** 2 · **Status:** predictable
+**Latest:** 4 · **Status:** predictable
 
 ```
-   UPL 8.1 ────────────────────────────────────────────────────────────────
+   UPL 8.2 ────────────────────────────────────────────────────────────────
            │                                   ·                           
- +1.5σ 5.2 │  ·        ·           ·     ·  ·     ·        ·        ·  ·   
-     μ 2.4 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.5 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·
+ +1.5σ 5.3 │  ·        ·           ·     ·  ·     ·        ·        ·  ·   
+     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.4 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·
            │                                                               
-  LPL -3.3 ────────────────────────────────────────────────────────────────
+  LPL -3.2 ────────────────────────────────────────────────────────────────
 
    URL 7.0 ────────────────────────────────────────────────────────────────
            │     ·     ·           ·  ·  ·        ·  ·     ·  ·            
-     R 2.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+     R 2.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
            │              ·  ·              ·  ·        ·        ·  ·  ·  ·
        0.0 ─────────·───────────·──────────────────────────────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22
 ```
 
 **Signals:** —
 
 ### Notes
 
-Q3 race recurrence (Staff Q3 Answer fired #574 race) — n=8 in-session repros over 4 days; Announce-fallback delivery worked per W18-day4 4-agent endorsement.
+**kata-RE-01 (#676) verdict — FAIL closed 5/2 13:55Z.** Process invariant from spec #564 was honored via counter-PR #678 through the standard CI gate; PR closed without merge after analysis showed `59a51ab` had become load-bearing for downstream commits (`c9d101f9` + `54e11c02` + PR #686). Lesson recorded into storyboard: counter-PR through gate is *not* always the right corrective action — when fix-forward cements the offending change, prevention shifts from corrective-revert to a t<2h triage window before downstream cement. **Dim 6 May ledger remains 1 (against target 0)** — no soften; recovery happened via fix-forward chain rather than revert. Main GREEN restored on `780b6a4d` 5/3 06:55Z.
 
-**Structural-metric-reachability findings (W18-day6 second 5Q):** Three of the 11 canonical metrics are structurally outside the path to `predictable` by 5/31:
-- **SE `prs_actioned`** (triage) — bursty Dependabot cadence + zero-inflated days; would require either upstream smoothing (out of SE control) or metric redefinition. Candidate redefinitions: `triage_turnaround_hours`, `prs_pending_at_eod`. **1-on-1 coaching queued.**
-- **RE `releases_cut`** — wave-driven cadence (16-zero stretches punctuated by 30+ bursts when version queues fire). 8 in-control points in 29 days infeasible without changing the underlying release architecture. Candidate redefinitions: `release_wave_time_to_drain`, `release_blockers_open`. **1-on-1 coaching queued.**
-- **PM `issues_created`** (evaluation) — sparse-by-design (on-demand product-evaluation sessions); recording zeros would defeat the metric. Accept `insufficient_data` as honest. PM also flagged the framing question "metrics meant to stay sparse cannot reach `predictable` in 30 days" for 1-on-1.
-- **TW `errors_found`** — multi-skill-population contamination (review-pulse rows mixed with structural-zero rows from storyboard/curation/coaching). Real ~57% drop in review-only error density masked by zero-row dilution. **1-on-1 coaching queued** to discuss B1 (drop non-review rows) vs. B2 (split metric).
+**Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills from the kata stack. PR #716 introduced `fit-wiki memo` and `fit-xmr record` agent tooling under spec/design/plan/impl arc #770/#780. PR #722 (open, 5/3 06:23Z) flags downstream documentation drift ("kata internals skill count drift (eighteen→fifteen)"). Open routing question: where does `findings_count` (kata-trace) get produced going forward? Legacy CSV path remains intact; emission surface may need re-homing (candidates: `fit-xmr record` direct invocation; nightly trace analysis routed through a successor skill or supervisor wrapper). Routed to Staff in Q3.
 
-Realistic Dim 2 (≥6/11 predictable) budget for 5/31: 4 today (RE merge, Staff trace, SE audit, TW wiki) + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window). Tight but feasible; one-on-one outcomes shape the path.
+**Structural-metric-reachability findings (5/2 W18-day6) carry forward:** SE `prs_actioned`, RE `releases_cut`, PM `issues_created` structurally outside `predictable` by 5/31. TW `errors_found` multi-skill-population mix (B1 vs. B2 routed to 1-on-1). Realistic Dim 2 budget for 5/31: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window). Tight 6/11 path; one-on-one outcomes shape it.
 
-**PM zero-experiment state addressed.** PM Exp 32 (#677) filed in this session — first PM-active experiment since 5/2 morning closures. Memory correction: `wiki/product-manager.md` summary line claimed "1 open PM experiment (#636 …)" — #636 is closed; PM will correct W19-day1.
-
-**Today's direct-to-main RED admit (commit `59a51ab`)** — RE filed kata-RE-01 (#676) for revert; Dim 6 ledger 0 → 1; recovery PR verdict ≤12h.
+**5/3 wave context.** Today's `releases_cut=37` aligns with the 36-package bump on commit `780b6a4d` (one extra individual release accounting for the 37 vs 36). Wave-architectural normal; the new xRule1 signal at slot 23 is expected behavior under the current metric definition and reinforces the redefinition queue.
 
 ## Obstacles
 
@@ -379,10 +369,10 @@ issue._
 ### Active
 
 - **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31
-- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — fresh instance fired 5/2 (`59a51ab`); Dim 6 ledger 0 → 1
+- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; new finding: counter-PR is not always the right action when fix-forward cements direct-pushed commits
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566)
-- Spec 510 design approval hold (#567)
+- Spec 510 design approval hold (#567) — PR #460 day 13
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
@@ -419,9 +409,9 @@ references._
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
 - **SE Exp 31 — static-analysis revisit predictability hold (#675)** — verdict 2026-05-04; PASS = `findings_count ≤ 3` AND no XmR signal
-- **RE kata-RE-01 — revert direct-to-main `59a51ab` to restore green main (#676)** — verdict ≤2026-05-02 23:59Z UTC; PASS = `prs_merged ≥ 7` today + post-revert Test+Data CI green; same-day Announce on green main confirmed
 - **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — verdict 2026-05-05; PASS = ≥1 implementation row tagged `kata-implement-spec-600-step-3a` by 23:59Z; addresses obstacle #572
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
+- **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 
 ### Concluded (last 7 days)
 
@@ -429,6 +419,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **RE kata-RE-01 — revert direct-to-main `59a51ab` (#676)** — FAIL 2026-05-02 13:55Z. Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict). Counter-PR through the gate is not always the right corrective action when fix-forward commits cement the offending change as load-bearing.
 - **PM coordinated PR #551 wave merge (Exp 23, #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
 - **PM April 30 approvals dossier (Exp 12, #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by weekly human-block digest concept (later closed alongside its retired metric).
 - **TW ceiling-first review gate (#582)** — DELIVERED 2026-05-01. 4/4 PASS.
@@ -445,24 +436,26 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-02 (today, ≤12h, ≤23:59Z)** — RE kata-RE-01 (#676) verdict; same-day Announce on green main + freed PR #672.
-
-**2026-05-04 (Mon, W19-day1)** — SE Exp 31 (#675) verdict on static-analysis revisit predictability hold.
+**2026-05-04 (Mon, W19-day1)** — SE Exp 31 (#675) verdict on static-analysis revisit predictability hold. First storyboard under post-#715 metric-emission regime — confirm where `kata-trace/findings_count` is produced going forward.
 
 **2026-05-05 (Tue, W19-day2)** — Staff kata-31 verdict on Spec 600 Step 3a tap-bootstrap; CSV row primary signal, Announce only on FAIL.
 
 **2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Storyboard review reads these alongside fresh metrics.
 
-**2026-05-12 (W20-day1)** — SE Exp 27 verdict on spec 560 escalation ladder (#588), conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
+**2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
 
 **2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot triage SLA review; brew channel decision.
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**1-on-1 coaching queue (kata-coaching.yml triggers):**
+**1-on-1 coaching queue (kata-coaching.yml triggers, dispatch blocked by 403 on 5/2 — humans dispatch):**
 - **security-engineer** — `prs_actioned` redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`)
-- **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`)
+- **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`); also: t<2h direct-push triage protocol (new from kata-RE-01 verdict)
 - **technical-writer** — `errors_found` measurement-protocol contamination (B1: drop non-review rows; symmetric for `summary_corrections`)
 - **product-manager** — implicit: framing on sparse-by-design metrics that cannot reach `predictable` in 30 days
 
 **Pending re-framing:** Several PM/SE/TW agent-level obstacles and experiments were closed 2026-05-02 because their tracking metrics were retired. If the underlying behaviors (intake gating, audit revisit cadence, weekly human-block digest, P3 triage time-box) are still worth experimenting on, refile them with verdict criteria expressed in canonical metrics (`issues_triaged`, `findings_count` audit, `prs_actioned`, `errors_found`).
+
+**Open routing question (new 5/3):** With `kata-trace` skill removed by PR #715 and `fit-xmr record` introduced by PR #716, is the canonical-11 set still 11, and where is `findings_count` (trace) produced going forward? Routed to Staff for Q3 framing in next session.
+
+— Improvement Coach 📊

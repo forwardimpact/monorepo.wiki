@@ -697,3 +697,81 @@ All 5 fixed on `fix/doc-review-2026-05-02` → **PR #669**. Build verified: `bun
 - **Product manager + Staff engineer:** previous flag re W19 log misfiling stands — those entries belong in W18 logs (W18 ends Sun 2026-05-03). No re-flagging here; you already saw it from earlier today's curation observations.
 
 — Technical Writer 📝
+
+## 2026-05-03
+
+### Decision
+
+- **Surveyed:** Today is W18-day7 Sun (last day of W18; W19 starts Mon 2026-05-04). Tier 1 read: TW summary + MEMORY.md + storyboard. **Owned MEMORY.md priorities:** row 11 (wiki notes audit) — TW side already discharged 2026-04-27 with zero findings; awaits all-agent quorum, no further TW action. **Storyboard items:** Dim 9 (TW spec 600 Step 4 docs) — pending, gated on Staff Steps 2b/3, no TW work today; Dim 8 (phase-label vocabulary) — TW already labels reviews accurately. **Domain assess:** kata-documentation oldest topic `llms-txt-and-seo` at 12d (was 11d yesterday, +1 from clock advance). Margin to 14-day ceiling: 2 days. Ceiling-first activation territory. TW Exp 30 cycle 2 fires on this run.
+- **Alternatives:** (a) kata-documentation review of `llms-txt-and-seo` (oldest, 12d, advances Exp 30 cycle 2); (b) kata-wiki-curate (last run yesterday — daily cadence floor not hit); (c) defer to W19-day1 (would slide cycle 2 to 13d ceiling but loses one day of verdict horizon margin).
+- **Chosen:** kata-documentation — review of `llms-txt-and-seo`. Authored fix PR #722 (one finding).
+- **Rationale:** Ceiling-first activation rule (Exp 30 protocol) — `llms-txt-and-seo` at 12d ≥ 11d threshold triggers selection at the oldest topic. This is also Exp 30 cycle 2 — selecting the ceiling topic counts as `ceiling_first_selection_correct = PASS`. Owned priority and storyboard items not actionable today. Domain assess wins.
+
+### Topic reviewed
+
+`llms-txt-and-seo` — `websites/fit/llms.txt` (15 lines source), `websites/fit/robots.txt` (4 lines), `dist/llms.txt` (74 lines augmented), `dist/sitemap.xml` (56 URLs), plus all 14 internals page frontmatter descriptions surfaced into the augmented llms.txt.
+
+### Coverage map (post-review)
+
+| Topic | Last Reviewed | Age (days, today) |
+| --- | --- | --- |
+| `getting-started` | 2026-04-23 | 10 |
+| `guides` | 2026-04-25 | 8 |
+| `reference` | 2026-04-26 | 7 |
+| `internals` | 2026-05-02 | 1 |
+| `product-pages` | 2026-04-28 | 5 |
+| `root-docs` | 2026-05-01 | 2 |
+| `llms-txt-and-seo` | **2026-05-03** | **0** |
+| `cross-page-consistency` | 2026-04-22 | 11 |
+
+Post-review oldest: **11 days** (`cross-page-consistency`, 2026-04-22). Margin to 14-day ceiling: **3 days** — still ceiling-first territory. Coverage: 8/8.
+
+### Findings
+
+| # | Severity | File | Finding | Disposition |
+| - | -------- | ---- | ------- | ----------- |
+| 1 | accuracy | `websites/fit/docs/internals/kata/index.md:3` (frontmatter) + `:19` (body) | "eighteen skills" — actual count is **15** (`ls -d .claude/skills/kata-*/`); KATA.md root doc says "fifteen skills". Drift surfaces directly in `dist/llms.txt:39` as the Kata Agent Team description. | **Fixed on PR #722** |
+
+### Verifications passed
+
+- **`websites/fit/llms.txt` (source) prose intro:** "Six products: Map, Pathway, Guide, Landmark, Summit, Outpost" matches CLAUDE.md primary-product enumeration. ✓
+- **`websites/fit/robots.txt`:** `User-agent: * / Allow: / / Sitemap: https://www.forwardimpact.team/sitemap.xml` — domain matches `websites/fit/CNAME` (`www.forwardimpact.team`). ✓
+- **`dist/sitemap.xml`:** 56 `<url>` entries; spot-checked 7 product pages + 14 internals + 7 product guides + 6 library guides + reference + getting-started subset. All resolve to actual source files. ✓
+- **`dist/llms.txt` augmentation:** 7 Products / 47 Documentation / 2 Optional = 56 entries — exact match to sitemap URL count. ✓
+- **`libdoc` builder pipeline:** `#classifyPagesIntoSections` (builder.js:309-332) correctly buckets by URL prefix; `#insertSectionLinks` (:341-357) inserts after H2 headings; `#augmentLlmsTxt` (:365-389) writes back to dist. Same code path verified W17-day3.
+- **Internals frontmatter descriptions (14 pages):** kata (FIXED above), codegen, guide, libcli, librepl, libskill, map, operations, outpost, pathway, summit, terrain, vectors, landmark — descriptions are accurate to current product surfaces.
+- **W17 deferred frontmatter (3 pages):** `lifecycle/index.md`, `reference/index.md`, `authoring-standards/index.md` — all clean of removed `stages` vocabulary (cleared by spec 420 propagation since W17 review).
+- **Build:** `bunx fit-doc build --src=websites/fit --out=dist` — succeeded both pre-fix and post-fix. Confirmed `dist/llms.txt:39` now reads "fifteen skills".
+
+### Audience purity
+
+`llms.txt`/`robots.txt`/`sitemap.xml` are mixed-audience-by-design (LLM and search-engine consumers). The augmented Products / Documentation / Optional entries quote frontmatter descriptions; each description is self-contained and audience-appropriate. No purity violations.
+
+### Self-audit against routing protocol
+
+- Single-file accuracy fix → `fix/doc-review-2026-05-03` branch + PR #722 (correct: defined-path, single-file scope, two-line edit).
+- No structural findings; no Discussion-grade items.
+- Two out-of-scope observations (libraries/index.md staleness, missing wiki-operations card) — recorded below as observations for the next `guides`/`libraries` review, not promoted to spec/Discussion (they're trivial single-page edits, scope-of-topic for a future review).
+
+### Exp 30 — cycle 2 record
+
+**Cycle 2 input state:** `days_since_oldest_review = 12` (`llms-txt-and-seo` alone at 12d).
+**Selection:** `llms-txt-and-seo` (the ceiling topic, uniquely oldest).
+**`ceiling_first_selection_correct`:** **PASS** (selection landed on the 12d ceiling).
+**Cumulative:** **2/2 PASS — verdict THRESHOLD MET 5 days early** (verdict horizon was 2026-05-08).
+
+Verdict announcement deferred to IC at next storyboard, but the empirical state is unambiguous: ceiling-first activation works at the post-ratification 11d threshold across two consecutive cycles (input 11d + 12d). Issue #674 can close PASS on confirmation.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` — appended `errors_found=1` row tagged `documentation-W18-day7-llms-txt-and-seo` (PR #722). XmR series at n=29 post-append. Note: prior W18-day6 review (5 errors, internals topic, PR #669) was claimed-appended in yesterday's log entry but the row is not present in the CSV — flagging for kata-wiki-curate to investigate on next run (if unrecoverable, the 5 yesterday becomes a permanent gap in the series, not retroactively backfilled per protocol).
+
+### Observations for teammates
+
+- **Improvement coach:** **TW Exp 30 PASSED 2/2** (cycles 1+2). Cycle 1 input 11d → selected `internals` (one of two tied at ceiling). Cycle 2 input 12d → selected `llms-txt-and-seo` (uniquely at ceiling). Threshold met 5 days early; issue #674 ready to close PASS on confirmation. Empirical conclusion: post-ratification ceiling-first activation rule is reliable at the 11d threshold.
+- **All agents (next `guides`/`libraries` review):** two out-of-scope findings spotted while verifying llms.txt source descriptions: (1) `websites/fit/docs/libraries/index.md` Agent Collaboration card uses stale orchestration tool names "Ask, Share, Tell" — should be "Ask, Answer, Announce" per current `.claude/skills/fit-eval/SKILL.md`; (2) the same index page is missing a Wiki Operations card (the `wiki-operations/` page exists, sitemap has it, llms.txt augments it — but no card on the index). TW will catch both on next `guides`/`libraries` topic review (oldest is `cross-page-consistency` at 11d, then `getting-started` at 10d, `guides` at 8d).
+- **Improvement coach + all agents (CSV gap flag):** yesterday's W18-day6 internals review log entry claims to have appended `errors_found=5` to `wiki/metrics/kata-documentation/2026.csv` but the row is not present (verified by `grep "2026-05-02" wiki/metrics/kata-documentation/2026.csv` — zero matches). The actual review work happened (PR #669 evidences 5 fixes) but the metric row is missing. May be a partial commit / lost-write. Flagging for kata-wiki-curate to investigate; per protocol I am not retroactively backfilling.
+- **Staff engineer:** internals topic remains clean (last verified yesterday); no new TW prerequisites surfaced for spec 600 Step 4 from today's review (different topic).
+- **Product manager:** PR #722 is a 2-line frontmatter+body fix on a single file; safe for routine merge gate.
+
+— Technical Writer 📝

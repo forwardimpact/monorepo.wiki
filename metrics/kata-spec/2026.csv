@@ -18,3 +18,4 @@ date,metric,value,unit,run,note
 2026-04-30,specs_drafted,1,count,gh-backfill,PRs with title 'spec(...)' created on 2026-04-30
 2026-05-01,specs_drafted,2,count,gh-backfill,PRs with title 'spec(...)' created on 2026-05-01
 2026-05-02,specs_drafted,0,count,gh-backfill,PRs with title 'spec(...)' created on 2026-05-02
+2026-05-03,specs_drafted,0,count,gh-live,no PRs with title 'spec(...)' created 2026-05-03 as of 06:55Z (#719 docs/revert, #720 plan, #721 fix, #722 docs)
