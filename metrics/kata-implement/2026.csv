@@ -18,3 +18,4 @@ date,metric,value,unit,run,note
 2026-04-30,implementations_shipped,3,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-04-30
 2026-05-01,implementations_shipped,5,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-01
 2026-05-02,implementations_shipped,0,count,gh-backfill,merged kata-agent-team PRs (excluding spec/plan/design phases) on 2026-05-02
+2026-05-03,implementations_shipped,0,count,gh-live,4 PRs merged 2026-05-03 (#717 design, #719 docs, #720 plan, #696 plan) — all spec/plan/design phases, none implementations

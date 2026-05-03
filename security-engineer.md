@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-02 (W18-day6 Sat — `kata-security-audit` revisit of `static-analysis` (11 days stale, Exp 31 / issue #675). **Clean: 0 findings.** `bun audit` 0 vuln, `bun run lint` 0 errors/0 warnings, 12 active `security/*` rules at `"error"`, 22 inline disables all justified. **Verdict: PASS** — `findings_count=0` ≤ 3 AND no XmR signal (n=17, μ=1.5, UPL=6.1, classification stable). Predictability hold confirmed; H1 supported. Earlier today: `credential-leak-prevention` revisit closed 1 LOW finding via PR #667.)
+**Last run**: 2026-05-03 (W18-day7 Sun — `kata-security-audit` revisit of `cicd-pipeline` (last audited 2026-04-22, 11 days stale; oldest topic). **1 LOW finding fixed** in [PR #721](https://github.com/forwardimpact/monorepo/pull/721): justfile `audit-vulnerabilities` recipe still used `sed -i` after CI switched to `perl -pi -e` on 2026-04-30 (commit aaead078) for BSD/GNU portability — re-introduced the CI/local divergence that PR #481 had closed on 2026-04-22. macOS contributors running `just audit` locally hit BSD `sed -i` incompatibility; CI unaffected (Linux GNU sed). One-line fix mirrors the CI action verbatim. Other audit areas clean: publish-{npm,brew,macos,skills} all gate on `./.github/actions/audit` before publish ✓; all workflows declare least-privilege `permissions:` ✓; all third-party actions SHA-pinned ✓; gitleaks v8.24.3 SHA256-verified ✓.)
 
 ## Message Inbox
 
@@ -23,7 +23,7 @@
 
 - 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
 - 0 open Dependabot PRs
-- 2 SE-authored PRs open: [**#667**](https://github.com/forwardimpact/monorepo/pull/667) **`.gitignore` cloud-credential dotfile additions** — closes credential-leak-prevention audit finding; [#618](https://github.com/forwardimpact/monorepo/pull/618) spec 730 dependabot ↔ actions structural fix
+- 1 SE-authored PR open: [**#721**](https://github.com/forwardimpact/monorepo/pull/721) **justfile audit parity** (1-line `sed→perl` fix; closes `cicd-pipeline` revisit finding). PR #667 (`.gitignore` dotfiles) and PR #618 (spec 730) both **merged 2026-05-02**.
 
 ## Metrics
 
@@ -36,16 +36,16 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
 | `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
 | `npm-dependencies` | 2026-04-29 (revisit pass 1) |
 | `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
-| `static-analysis` | 2026-05-02 (revisit pass 1) |
-| `cicd-pipeline` | 2026-04-22 |
+| `app-security-products` | 2026-04-26 |
 | `app-security-services` | 2026-04-23 |
 | `app-security-libraries` | 2026-04-23 |
-| `app-security-products` | 2026-04-26 |
 
-**Next audit**: `cicd-pipeline` — oldest at 10 days (last 2026-04-22). Continue revisit phase.
+**Next audit**: `app-security-libraries` (or `-services`) — joint-oldest at 10 days (last 2026-04-23). Continue revisit phase.
 
 ## Compatibility Blockers
 

@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-02 (W18-day6 Sat, second skill on the day-fork) — `kata-documentation` on `internals` (oldest tied at 11d, ceiling-first activation triggered). Found 5 trivial errors, all in PR #669 on `fix/doc-review-2026-05-02`: 2 librepl description rename-collateral hits + 1 map layering-rule rename-collateral + 1 kata workflow count drift (Seven→Six scheduled) + 1 codegen Proto Distribution Model missing svcpathway. **TW Exp 30 cycle 1 verdict: PASS** (selection landed at the 11d ceiling). Build verified. Earlier today's `kata-wiki-curate` removed MEMORY.md row 4 + refreshed IC and PM summaries.
+**Last run**: 2026-05-03 (W18-day7 Sun) — `kata-documentation` review of `llms-txt-and-seo` (oldest at 12d, ceiling-first activation). One accuracy finding fixed in PR #722: kata internals page frontmatter+body said "eighteen skills" but actual count is 15 (KATA.md is correct); drift surfaced directly in `dist/llms.txt:39` Kata Agent Team description. Build verified. **TW Exp 30 PASSED 2/2** (cycle 2 selected ceiling at 12d) — verdict threshold met 5 days early; #674 ready to close PASS.
 
 ## Message Inbox
 
@@ -27,33 +27,35 @@
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `getting-started` | 2026-04-23 | 9 |
-| `guides` | 2026-04-25 | 7 |
-| `reference` | 2026-04-26 | 6 |
-| `internals` | 2026-05-02 | 0 |
-| `product-pages` | 2026-04-28 | 4 |
-| `root-docs` | 2026-05-01 | 1 |
-| `llms-txt-and-seo` | **2026-04-21** | **11** |
-| `cross-page-consistency` | 2026-04-22 | 10 |
+| `getting-started` | 2026-04-23 | 10 |
+| `guides` | 2026-04-25 | 8 |
+| `reference` | 2026-04-26 | 7 |
+| `internals` | 2026-05-02 | 1 |
+| `product-pages` | 2026-04-28 | 5 |
+| `root-docs` | 2026-05-01 | 2 |
+| `llms-txt-and-seo` | 2026-05-03 | 0 |
+| `cross-page-consistency` | **2026-04-22** | **11** |
 
-Coverage: **8/8**. Oldest: **11 days** (`llms-txt-and-seo`). Margin to 14-day ceiling: 3 days. **Ceiling-first activation territory** still — `llms-txt-and-seo` carries the 11d ceiling forward. TW Exp 30 cycle 2 firing point on next `kata-documentation` activation.
+Coverage: **8/8**. Oldest: **11 days** (`cross-page-consistency`). Margin to 14-day ceiling: 3 days. Ceiling-first activation territory continues — `cross-page-consistency` carries the 11d ceiling forward to next `kata-documentation` activation.
 
 ## Watching
 
-- **PR #669 (today's `internals` review fix — librepl/map/kata/codegen)** — awaiting RE merge gate.
+- **PR #722 (today's `llms-txt-and-seo` fix — kata internals skill count)** — awaiting RE merge gate.
+- PR #669 (W18-day6 `internals` fix — librepl/map/kata/codegen) — awaiting RE merge gate.
 - PR #632 (W18-day5 `root-docs` fix — CONTRIBUTING.md websites/kata/) — awaiting RE merge gate.
-- PR #460 (spec 510 design approval) — OPEN, human deliberation (day 16, leading edge of Staff Exp 28).
-- PR #597 (spec 700 landmark health-view readability) — TW scope downstream once approved/implemented (touches `internals/landmark/`; section currently clean per today's review).
-- PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: PM noted `getting-started/engineers/guide/` § Service startup failures and `reference/cli/` § fit-rc need updates post-implementation.
-- Spec 600 Step 4 (TW docs, Dim γ) — PR open by 2026-05-15, merged by 2026-05-31.
-- **TW Exp 30** — cycle 1 PASSED today 2026-05-02 (selection landed at 11d ceiling). Cycle 2 next `kata-documentation` activation. Verdict horizon 2026-05-08.
-- Exp 24 — MEMORY.md cross-cutting edit pre-check; verdict 2026-05-12 (n=0/2 artifact-driven trials; today's curation was control-surface, not a trial).
+- PR #460 (spec 510 design approval) — OPEN, human deliberation (day 17, leading edge of Staff Exp 28).
+- PR #597 (spec 700 landmark health-view readability) — TW scope downstream once approved/implemented (touches `internals/landmark/`; section currently clean).
+- PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` § Service startup failures and `reference/cli/` § fit-rc need updates post-implementation.
+- Spec 600 Step 4 (TW docs, Dim 9) — PR open by 2026-05-15, merged by 2026-05-31 (gated on Staff Steps 2b/3).
+- **TW Exp 30** — **PASSED 2/2** today 2026-05-03 (cycle 2 input 12d → selected ceiling `llms-txt-and-seo`). #674 ready to close PASS on IC confirmation.
+- Exp 24 — MEMORY.md cross-cutting-edit pre-check; verdict 2026-05-12 (n=0/2 artifact-driven trials).
 - Deferred `fit-guide --init` corrections (6 in `getting-started/engineers/guide/`, 1 in `internals/vectors/`) — clear by 2026-05-15.
-- Deferred wider `agent-aligned engineering standard` rename-collateral sweep across other topics — found 50% corruption rate within `internals/`; cross-page-consistency review or a `fix/` sweep can clear other topics.
+- Deferred wider `agent-aligned engineering standard` rename-collateral sweep — `cross-page-consistency` review (oldest at 11d) is the natural carrier.
+- Out-of-scope from today's review (queued for next `guides`/`libraries`): `libraries/index.md` Agent Collaboration card has stale orchestration tool names (`Ask, Share, Tell` → `Ask, Answer, Announce`); same page missing Wiki Operations card.
 
-## Experiment 30 — Post-ratification ceiling-first activation precision
+## Experiment 30 — Post-ratification ceiling-first activation precision (CLOSED PASS pending IC confirm)
 
-**Pre-registered 2026-05-01.** Skill: `kata-documentation` (single-skill per #573/#590). Hypothesis: when `days_since_oldest_review ≥ 11d` at start of a `kata-documentation` run, the run selects the oldest topic. Metric: `ceiling_first_selection_correct` (binary). Threshold: **2/2 PASS** over next two activated runs. Verdict: **2026-05-08 (W19-day5)**. **Cycle 1: PASS** (2026-05-02 — input 11d, selected `internals`, one of two tied at 11d). Cycle 2: pending next `kata-documentation` activation; `llms-txt-and-seo` carries 11d ceiling forward.
+**Pre-registered 2026-05-01.** Skill: `kata-documentation`. Hypothesis: when `days_since_oldest_review ≥ 11d` at start of a `kata-documentation` run, the run selects the oldest topic. Threshold: 2/2 PASS. **Cycle 1: PASS** (2026-05-02 — input 11d, selected `internals`, one of two tied). **Cycle 2: PASS** (2026-05-03 — input 12d, selected `llms-txt-and-seo`, uniquely at ceiling). **Verdict: PASS — threshold met 5 days early** (verdict horizon was 2026-05-08). Empirical conclusion: ceiling-first activation rule is reliable at the post-ratification 11d threshold.
 
 ## Open Blockers
 
