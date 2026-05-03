@@ -34,7 +34,7 @@ Evaluated against do-confirm checklist:
 
 ### Metrics Recorded
 
-6 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+6 metrics to `wiki/metrics/kata-product-issue/2026.csv`:
 - open_issues: 14, open_prs: 0, prs_merged: 2, prs_blocked: 0, issues_needing_specs: 6, trivial_fixes_without_pr: 3
 
 ---
@@ -89,7 +89,7 @@ Evaluated against do-confirm checklist:
 
 ### Metrics Recorded
 
-7 metrics (includes retroactive specs_authored) to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day1)
+7 metrics (includes retroactive specs_authored) to `wiki/metrics/kata-product-issue/2026.csv` (tag: storyboard-W17-day1)
 
 ---
 
@@ -128,7 +128,7 @@ Evaluated against do-confirm checklist:
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv`:
 - open_issues: 14, open_prs: 1, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 1
 
 ---
@@ -166,7 +166,7 @@ Evaluated against do-confirm checklist:
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv`:
 - open_issues: 14, open_prs: 0, prs_merged: 1, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0
 
 ---
@@ -199,7 +199,7 @@ All 13 open issues already triaged from previous runs. No new issues.
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv`:
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv`:
 - open_issues: 13, open_prs: 1, prs_merged: 0, prs_blocked: 0, issues_needing_specs: 5, trivial_fixes_without_pr: 2, specs_authored: 0
 
 ---
@@ -245,7 +245,7 @@ At 13 — still above UPL (11.21). Down 1 from day1 (14→13). The April 19 eval
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2)
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (tag: storyboard-W17-day2)
 
 ---
 
@@ -368,7 +368,7 @@ Action: Add a note to the wiki summary clarifying that `prs_merged` counts PM-ga
 
 ### Metrics Recorded (Q4)
 
-4 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day2-Q4)
+4 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: storyboard-W17-day2-Q4)
 
 ---
 
@@ -404,7 +404,7 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 
 ### Metrics Recorded (run-24)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-24)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-24)
 
 ---
 
@@ -445,7 +445,7 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 
 ### Metrics Recorded (run-25)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-25)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-25)
 
 ---
 
@@ -506,7 +506,7 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 
 ### Metrics Recorded (run-26)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-26)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-26)
 
 ---
 
@@ -549,7 +549,7 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 
 ### Metrics Recorded (run-27)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-27)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-27)
 
 ---
 
@@ -592,7 +592,7 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 
 ### Metrics Recorded (run-28)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-28-eval-guide)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-28-eval-guide)
 
 ---
 
@@ -642,7 +642,7 @@ No untriaged issues. All 11 open issues carry the `triaged` label.
 
 ### Metrics Recorded (run-29)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-29)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-29)
 
 ---
 
@@ -732,7 +732,7 @@ Pre-registered expected outcomes:
 
 | Artifact | What to check | Passing result |
 | --- | --- | --- |
-| `wiki/metrics/product-manager/backlog/2026.csv` | April 23 `open_issues` row | 8 (or 7 if #438 also merged) |
+| `wiki/metrics/kata-product-issue/2026.csv` | April 23 `open_issues` row | 8 (or 7 if #438 also merged) |
 | `wiki/product-manager-2026-W17.md` | Run section for April 23 | PR table shows #476 #477 #478 merged |
 | Experiment 6 | Same log, Step 2 entry | "SPEC_DUE not set — proceeding to contributor trust" |
 | `gh issue list --state open` | Count | 8 (or 7) |
@@ -753,7 +753,7 @@ Pre-registered expected outcomes:
 
 ### Metrics Recorded (storyboard-W17-day3)
 
-8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: storyboard-W17-day3-Q2)
+8 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: storyboard-W17-day3-Q2)
 
 ---
 
@@ -824,7 +824,7 @@ Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claud
 
 ### Metrics Recorded (run-30)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-30)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-30)
 
 ---
 
@@ -871,7 +871,7 @@ Step 2 (SPEC_DUE check): no marker found. Proceeded without invoking kata-spec. 
 
 ### Metrics Recorded (run-31)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-31)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-31)
 
 ---
 
@@ -934,7 +934,7 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 
 ### Metrics Recorded (run-32)
 
-7 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-32)
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-32)
 
 ## 2026-04-23 (spec-due-332)
 
@@ -976,7 +976,7 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 
 ### Metrics Recorded (spec-due-332)
 
-8 rows to `wiki/metrics/product-manager/backlog/2026.csv` (tag: spec-due-332)
+8 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: spec-due-332)
 
 ---
 
@@ -1525,4 +1525,4 @@ For traceability: the kata-trace invariant audit may flag this as a type-gate ex
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (tag: run-44-merge-547).
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-44-merge-547).

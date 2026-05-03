@@ -45,7 +45,7 @@
 
 Two canonical metrics (single-metric-per-skill protocol):
 
-- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=22+, μ≈1.0, signals_present)
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
 Run-69: `issues_triaged=1,run-69-issue-687`. Run-70: `issues_triaged=0,run-70-spec-770`. Run-71: `issues_triaged=0,run-71-687-redirect-cleanup`. Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean` (P1/P2/P3 all empty; L4 owner-blocked).

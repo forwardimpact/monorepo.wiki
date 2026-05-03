@@ -53,7 +53,7 @@ Tests discipline vs. tooling gap.
 ### Metrics recorded
 
 4 coaching metrics appended to
-`wiki/metrics/improvement-coach/coaching/2026.csv`: meetings_facilitated=1,
+`wiki/metrics/kata-session/2026.csv`: meetings_facilitated=1,
 agents_participating=5, experiments_active=1, obstacles_identified=7.
 
 ## 2026-04-17 — 1-on-1 Coaching Session: staff-engineer
@@ -138,7 +138,7 @@ independent and contaminates any narrative-based signal.
 ### Metrics recorded
 
 6 coaching metrics appended to
-`wiki/metrics/improvement-coach/coaching/2026.csv`:
+`wiki/metrics/kata-session/2026.csv`:
 meetings_facilitated=1, agents_participating=1, experiments_active=2,
 obstacles_identified=3, traces_analyzed=1 (run 24548799688),
 fabricated_memory_detected=1.
@@ -213,7 +213,7 @@ fabricated_memory_detected=1.
 
 ### Metrics recorded
 
-7 coaching metrics appended to `wiki/metrics/improvement-coach/coaching/2026.csv`:
+7 coaching metrics appended to `wiki/metrics/kata-session/2026.csv`:
 meetings_facilitated=1, agents_participating=1, experiments_active=5,
 obstacles_identified=2, traces_analyzed=1 (run 24634066195),
 experiments_closed_in_session=1.
@@ -274,6 +274,6 @@ Experiment 4 (manual first-action commitment) targets April 22.
 
 ### Metrics
 
-7 coaching metrics appended to `wiki/metrics/improvement-coach/coaching/2026.csv`:
+7 coaching metrics appended to `wiki/metrics/kata-session/2026.csv`:
 meetings_facilitated=1, agents_participating=5, experiments_active=4,
 obstacles_identified=5, prs_merged_in_session=2, obstacles_resolved=3.

@@ -65,7 +65,7 @@ _Status changes since 2026-04-27._
 
 ### product-manager — backlog
 
-_Source: `wiki/metrics/product-manager/backlog/2026.csv` (n=19)._
+_Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 
 #### issues_triaged
 
@@ -92,7 +92,7 @@ _Source: `wiki/metrics/product-manager/backlog/2026.csv` (n=19)._
 
 ### product-manager — evaluation
 
-_Source: `wiki/metrics/product-manager/evaluation/2026.csv` (n=4)._
+_Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
 
 #### issues_created
 
@@ -106,7 +106,7 @@ Insufficient data: 4 points (need at least 15).
 
 ### staff-engineer — spec
 
-_Source: `wiki/metrics/staff-engineer/spec/2026.csv` (n=17)._
+_Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 
 #### specs_drafted
 
@@ -133,7 +133,7 @@ _Source: `wiki/metrics/staff-engineer/spec/2026.csv` (n=17)._
 
 ### staff-engineer — implementation
 
-_Source: `wiki/metrics/staff-engineer/implementation/2026.csv` (n=17)._
+_Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 
 #### implementations_shipped
 
@@ -160,7 +160,7 @@ _Source: `wiki/metrics/staff-engineer/implementation/2026.csv` (n=17)._
 
 ### staff-engineer — trace
 
-_Source: `wiki/metrics/staff-engineer/trace/2026.csv` (n=17)._
+_Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 
 #### findings_count
 
@@ -187,7 +187,7 @@ _Source: `wiki/metrics/staff-engineer/trace/2026.csv` (n=17)._
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/security-engineer/audit/2026.csv` (n=13)._
+_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=13)._
 
 #### findings_count
 
@@ -201,7 +201,7 @@ Insufficient data: 13 points (need at least 15).
 
 ### security-engineer — triage
 
-_Source: `wiki/metrics/security-engineer/triage/2026.csv` (n=19)._
+_Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 
 #### prs_actioned
 
@@ -228,7 +228,7 @@ _Source: `wiki/metrics/security-engineer/triage/2026.csv` (n=19)._
 
 ### release-engineer — merge
 
-_Source: `wiki/metrics/release-engineer/merge/2026.csv` (n=17)._
+_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 
 #### prs_merged
 
@@ -255,7 +255,7 @@ _Source: `wiki/metrics/release-engineer/merge/2026.csv` (n=17)._
 
 ### release-engineer — release
 
-_Source: `wiki/metrics/release-engineer/release/2026.csv` (n=18)._
+_Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 
 #### releases_cut
 
@@ -282,7 +282,7 @@ _Source: `wiki/metrics/release-engineer/release/2026.csv` (n=18)._
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/technical-writer/documentation/2026.csv` (n=26)._
+_Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 
 #### errors_found
 
@@ -309,7 +309,7 @@ _Source: `wiki/metrics/technical-writer/documentation/2026.csv` (n=26)._
 
 ### technical-writer — wiki
 
-_Source: `wiki/metrics/technical-writer/wiki/2026.csv` (n=19)._
+_Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 
 #### summary_corrections
 

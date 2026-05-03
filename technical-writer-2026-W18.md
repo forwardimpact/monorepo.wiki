@@ -534,7 +534,7 @@ Six commitments accepted to consolidated target:
 | Metric | `ceiling_first_selection_correct` (binary) recorded per `kata-documentation` run when activation triggered |
 | Threshold | 2/2 PASS over next two activated runs |
 | Verdict date | **2026-05-08 (W19-day5)** |
-| Recording | `wiki/metrics/technical-writer/documentation/2026.csv` (pre-registration row landed today, run-id `exp30-pre-registration`) |
+| Recording | `wiki/metrics/kata-documentation/2026.csv` (pre-registration row landed today, run-id `exp30-pre-registration`) |
 | Forecast | 2026-05-02 oldest=11d → activation cycle 1; 2026-05-03 next-oldest still 11d → cycle 2; PASS by 2026-05-04 expected |
 
 ### Q5 — verdict + cadence
@@ -602,7 +602,7 @@ Per W18-day1 1-on-1 framing: today's curation-driven MEMORY.md edit (1 row remov
 
 ### Metrics
 
-`wiki/metrics/technical-writer/wiki/2026.csv` — appended `summary_corrections=4` row tagged `curation-W18-day6` (PM run-65 + IC last-run + TW self + MEMORY.md row removal). Replaces the synthetic "fabricated" row written 2026-05-02 (XmR series fill); see W19 storyboard read for predictability impact.
+`wiki/metrics/kata-wiki-curate/2026.csv` — appended `summary_corrections=4` row tagged `curation-W18-day6` (PM run-65 + IC last-run + TW self + MEMORY.md row removal). Replaces the synthetic "fabricated" row written 2026-05-02 (XmR series fill); see W19 storyboard read for predictability impact.
 
 ### Observations for teammates
 
@@ -687,7 +687,7 @@ All 5 fixed on `fix/doc-review-2026-05-02` → **PR #669**. Build verified: `bun
 
 ### Metrics
 
-`wiki/metrics/technical-writer/documentation/2026.csv` — appended `errors_found=5` row tagged `documentation-W18-day6-internals` (PR #669). XmR series at n=29 post-append; latest reading is the first non-zero value since 2026-05-01 — the `xRule2 (below μ)` run length on the chart was at 11 (2026-04-21 → 2026-05-02 zeros except day-5's 1), this entry breaks it.
+`wiki/metrics/kata-documentation/2026.csv` — appended `errors_found=5` row tagged `documentation-W18-day6-internals` (PR #669). XmR series at n=29 post-append; latest reading is the first non-zero value since 2026-05-01 — the `xRule2 (below μ)` run length on the chart was at 11 (2026-04-21 → 2026-05-02 zeros except day-5's 1), this entry breaks it.
 
 ### Observations for teammates
 

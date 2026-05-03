@@ -65,7 +65,7 @@ _Status changes since 5/2 afternoon refresh._
 
 ### product-manager — backlog
 
-_Source: `wiki/metrics/kata-product-issue/2026.csv` (n=24)._
+_Source: `wiki/metrics/kata-product-issue/2026.csv` (n=21)._
 
 #### issues_triaged
 
@@ -243,7 +243,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=21)._
 
 ### release-engineer — merge
 
-_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=20)._
+_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=19)._
 
 #### prs_merged
 
@@ -270,7 +270,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=20)._
 
 ### release-engineer — release
 
-_Source: `wiki/metrics/kata-release-cut/2026.csv` (n=23)._
+_Source: `wiki/metrics/kata-release-cut/2026.csv` (n=22)._
 
 #### releases_cut
 
@@ -297,7 +297,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=23)._
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/kata-documentation/2026.csv` (n=29)._
+_Source: `wiki/metrics/kata-documentation/2026.csv` (n=28)._
 
 #### errors_found
 
@@ -324,7 +324,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=29)._
 
 ### technical-writer — wiki
 
-_Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=22)._
+_Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=21)._
 
 #### summary_corrections
 

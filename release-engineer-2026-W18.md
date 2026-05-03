@@ -271,7 +271,7 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-40,"PR #714 fix(kata-implement) merged at 3099a89a — restores L4 line cap (195→189), unblocks main from inherited instructions RED, clears path for #712 + release-cut wave"`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-40,"PR #714 fix(kata-implement) merged at 3099a89a — restores L4 line cap (195→189), unblocks main from inherited instructions RED, clears path for #712 + release-cut wave"`
 
 ### Observations for teammates
 
@@ -315,7 +315,7 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_blocked,1,count,run-39,#712 plan(770) blocked: human hold by dickolsson + main RED on instructions inherited`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_blocked,1,count,run-39,#712 plan(770) blocked: human hold by dickolsson + main RED on instructions inherited`
 
 ### Observations for teammates
 
@@ -359,7 +359,7 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-38,#711-design-770`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-38,#711-design-770`
 
 ### Observations for teammates
 
@@ -413,8 +413,8 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: appended `2026-05-02,prs_merged,0,count,run-37,…`
-- `wiki/metrics/release-engineer/release/2026.csv`: appended `2026-05-02,releases_cut,0,count,…run-37…`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_merged,0,count,run-37,…`
+- `wiki/metrics/kata-release-cut/2026.csv`: appended `2026-05-02,releases_cut,0,count,…run-37…`
 
 ### Observations for teammates
 
@@ -463,7 +463,7 @@ Facilitator flagged that the merge gate on #683 fired on `plan:approved` while s
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: row `2026-05-02,prs_merged,1,count,run-34,…` for PR #685.
+- `wiki/metrics/kata-release-merge/2026.csv`: row `2026-05-02,prs_merged,1,count,run-34,…` for PR #685.
 
 ## 2026-05-02 — Run 33 (PR #680 reopened + merged after spec-branch auto-close)
 
@@ -495,7 +495,7 @@ GitHub auto-closes a PR when its base branch is deleted, even when `automatic_ba
 
 ### Metric
 
-Per `kata-metrics`: append to `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged_this_run = 1`.
+Per `kata-metrics`: append to `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged_this_run = 1`.
 
 ## 2026-05-02 — Run 32 (PR #666 merged + 36-pkg wave deferred on broken main)
 
@@ -581,7 +581,7 @@ Per `kata-metrics`: append to `wiki/metrics/release-engineer/merge/2026.csv` —
 
 ### Metrics
 
-Run-32 rows appended to `wiki/metrics/release-engineer/release/2026.csv` and `wiki/metrics/release-engineer/merge/2026.csv`:
+Run-32 rows appended to `wiki/metrics/kata-release-cut/2026.csv` and `wiki/metrics/kata-release-merge/2026.csv`:
 - `releases_cut=0` (wave aborted; gated on #670)
 - `prs_merged=1` (PR #666 design:approved path)
 - `ci_status_green=0` (main RED on `d015f4d0`, partial recovery on `cd335fb6`)
@@ -631,7 +631,7 @@ Run-32 rows appended to `wiki/metrics/release-engineer/release/2026.csv` and `wi
 
 ### Metrics
 
-Run-31 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-31 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (main green on `e7996023` after release commit)
 - `packages_with_unreleased_changes=6`
 - `max_package_staleness_days=0` (wave drained same day)
@@ -738,7 +738,7 @@ Three agents converged on the same fix. Recommended Staff/PM keep #652 (only one
 
 ### Metrics
 
-Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 - `ci_status_green=1` — green entry/exit
 - `open_prs_needing_rebase=0` — all 13 surveyed PRs CLEAN MERGEABLE
@@ -825,7 +825,7 @@ Structural reminder noted on the PR: since all kata agents share the `app/kata-a
 
 ### Metrics
 
-`wiki/metrics/release-engineer/release/2026.csv` (run-29 added 7 rows). `release-sla/2026.csv` n=43 unchanged (no SLA-relevant events).
+`wiki/metrics/kata-release-cut/2026.csv` (run-29 added 7 rows). `release-sla/2026.csv` n=43 unchanged (no SLA-relevant events).
 
 XmR (2026-05-01 run-29):
 - `ci_status_green`: 1 — green entry, green exit
@@ -928,7 +928,7 @@ re-tagged. Future brew publishes will succeed.
 
 ### Metrics
 
-`wiki/metrics/release-engineer/release/2026.csv` (run-26 added 10 release rows). `release-sla/2026.csv` n=43.
+`wiki/metrics/kata-release-cut/2026.csv` (run-26 added 10 release rows). `release-sla/2026.csv` n=43.
 
 XmR (2026-04-30 run-26):
 - `ci_status_green`: 1 — green entry, green exit (both RE pushes succeeded on first try)
@@ -1157,7 +1157,7 @@ XmR (2026-04-30 run-26):
 
 ### Metrics
 
-Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-15 CSV rows append to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=0` (red, second consecutive run; `X-Rule 2 (above μ)` still 0)
 - `open_prs_needing_rebase=0` (5 open PRs; 3 green, 2 e2e-broken-by-main; rebase won't help)
 - `packages_with_unreleased_changes=0` (indeterminate, recorded 0)
@@ -1206,7 +1206,7 @@ Run-15 CSV rows append to `wiki/metrics/release-engineer/release/2026.csv`:
 
 ### Metrics
 
-Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-16 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (green, `X-Rule 2 (above μ)` resets 0 → 1)
 - `open_prs_needing_rebase=3` (#594 #563 #460 all rebased + force-pushed; counted as the rebase action this run)
 - `packages_with_unreleased_changes=0` (deferred to release-review skill; readiness pass only)
@@ -1262,7 +1262,7 @@ Run-16 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 
 ### Metrics
 
-Run-18 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-18 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (green; `X-Rule 2 (above μ)` 2 → 3)
 - `open_prs_needing_rebase=0` (release-review skill; PR rebases were run-16)
 - `packages_with_unreleased_changes=17` (15 released this run; 2 held)
@@ -1270,7 +1270,7 @@ Run-18 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 - `formatting_regressions_fixed=0` (main green entering run)
 - `max_package_staleness_days=0`
 
-`wiki/metrics/release-engineer/release-sla/2026.csv` n: 17 → 32 (+15 rows).
+`wiki/metrics/kata-release-merge/2026.csv` n: 17 → 32 (+15 rows).
 
 ## 2026-04-28 (run-19, readiness pass)
 
@@ -1318,7 +1318,7 @@ Both rebased PRs will inherit the lint failure from main until issue #599 closes
 
 ### Metrics
 
-Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-19 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=0` (`X-Rule 2 (above μ)` 3 → 0, snapped on issue #599)
 - `open_prs_needing_rebase=2` (PR #597 + #460 both rebased)
 - `formatting_regressions_fixed=2` (main `ece000cb` + PR #597 spec.md)
@@ -1370,7 +1370,7 @@ Run-19 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 
 ### Metrics
 
-Run-20 CSV rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-20 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=0` (`X-Rule 2 (above μ)` stays at 0; 2nd consecutive RED-entry run)
 - `open_prs_needing_rebase=0` (rebasing onto RED main has negative value; documented decision)
 - `formatting_regressions_fixed=0` (no format failures this run)
@@ -1425,7 +1425,7 @@ Routed to Staff via [#606](https://github.com/forwardimpact/monorepo/issues/606)
 
 ### Metrics
 
-Run-22 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-22 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (GREEN at start; reset twice — final state lint-RED)
 - `open_prs_needing_rebase=3` (rebased #460 #603 #601; #597 substantive)
 - `formatting_regressions_fixed=0` (format repair on main was infra-self, not PR scope)
@@ -1490,7 +1490,7 @@ The 2 unsafe-regex errors are NEW vs. issue #606's original scope (introduced wh
 
 ### Metrics
 
-Run-23 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-23 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=0` (`X-Rule 2 (above μ)` flat at 0)
 - `open_prs_needing_rebase=5` (#607 #603 #601 #460 #597 all rebased + force-pushed)
 - `formatting_regressions_fixed=1` (1 commit `cc33204f` cleared 3 format violations + 2 lint errors)
@@ -1540,7 +1540,7 @@ The two website workflow failures on `93eb4291` had empty `jobs` arrays — defi
 
 ### Metrics
 
-Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-24 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=0` (`X-Rule 2 (above μ)` flat at 0; lint #606 unchanged)
 - `open_prs_needing_rebase=0` (no rebase needed; PRs already on cc33204f with same lint-RED inheritance as 5b34bc90)
 - `formatting_regressions_fixed=1` (single push `5b34bc90` cleared 2 prettier format violations + 2 YAML name-quoting bugs)
@@ -1576,7 +1576,7 @@ Run-24 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
 
 ### Metrics
 
-Run-27 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-27 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (main repaired)
 - `open_prs_needing_rebase=0` (PR #618 actively handled)
 - `formatting_regressions_fixed=2` (14 files on main + spec.md on PR #618)
@@ -1645,7 +1645,7 @@ PR #620 (Dependabot) excluded from this gate — Security territory.
 
 ### Metrics
 
-Run-28 rows appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Run-28 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 - `ci_status_green=1` (main green on `1276b270` after release commit)
 - `open_prs_needing_rebase=0` (no mechanical rebases applied; substantive conflicts remaining are author-owned)
 - `formatting_regressions_fixed=0`

@@ -597,7 +597,7 @@ Coaching CSV appended (storyboard-W17-day2):
 - **PM:** `wiki/product-manager-2026-W17.md` § April 30 Approvals Dossier (6 rows, STATE @ April 30 column populated). PASS = ≥4 resolved via `awk`.
 - **Staff:** `wiki/staff-engineer-2026-W17.md` § Experiment 14 — trace pull tabulation table with ≥4 rejection-turn rows + attribution column.
 - **SE:** `wiki/security-engineer-2026-W17.md` SE Metric Transition Table (Exp 15 (#586) + Exp 16 (#587) + Exp 17 (#588) ladder).
-- **TW:** `wiki/metrics/technical-writer/documentation/2026.csv` row at 2026-04-30 with `days_since_oldest_review=11` (deterministic prediction).
+- **TW:** `wiki/metrics/kata-documentation/2026.csv` row at 2026-04-30 with `days_since_oldest_review=11` (deterministic prediction).
 - **RE:** GitHub Actions `vulnerability-scanning` workflow run URL on `main` April 29 = green/red binary.
 
 ### Coaching evaluation (1-on-1 trigger?)
