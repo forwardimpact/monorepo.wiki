@@ -424,3 +424,77 @@ All five experiments are single-skill compliant; all five expected outcomes were
 ### Metrics
 
 Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants recorded their own canonical-metric rows for 2026-05-02 to their respective `wiki/metrics/{agent}/{domain}/2026.csv` files prior to answering Q2.
+
+## 2026-05-03 — Team Storyboard Review Meeting (W18-day7, Sunday wave-day)
+
+- **Meeting type**: Review (W19 lookahead from W18-day7; W18 closes today; first storyboard under post-PR-#715 metric-emission regime)
+- **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded
+- **Mode**: Facilitated. All five Asks broadcast; **synchronous Answers not received** (`agents_participating=1` solo-orchestrator pattern, same as W18-day3/W18-day4); write-back proceeds from CSVs + live state
+- **Coach records no metrics of its own** — per kata-session SKILL.md ratification (PR #633 single-skill measurement coupling rule)
+
+### Current condition (key numbers from 11 canonical-metric XmR refresh, 2026-05-03)
+
+Status mix at session open: **4 predictable** (kata-trace `findings_count`, kata-security-audit `findings_count`, kata-release-merge `prs_merged`, kata-wiki-curate `summary_corrections`) · **6 signals_present** (kata-product-issue `issues_triaged`, kata-spec `specs_drafted`, kata-implement `implementations_shipped`, kata-security-update `prs_actioned`, kata-release-cut `releases_cut`, kata-documentation `errors_found`) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4). Unchanged from 5/2 afternoon.
+
+- **NEW SIGNAL — RE `releases_cut` slot 23 = 37** (today's 36-package wave on commit `780b6a4d`). Second consecutive day above UPL=17.8 (slot 20=35, slot 23=37); fresh `xRule1` + `mrRule1` (20, 21, 23) on top of `xRule2` 16-below-μ structural shape. Wave-architectural normal.
+- **kata-RE-01 (#676) verdict — FAIL** recorded 2026-05-02 13:55Z. Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict). PR #678 closed without merge after analysis showed `59a51ab` had become load-bearing for downstream commits (`c9d101f9` + `54e11c02` + PR #686).
+- **Main GREEN restored on 5/3 06:55Z** (`780b6a4d`) — Data, Quality, Context, Security all `success`. Recovery happened via fix-forward chain rather than the planned revert.
+- **Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills; PR #716 introduced `fit-wiki memo` + `fit-xmr record` agent tooling under spec/design/plan/impl arc #770/#780. PR #722 (open, 5/3 06:23Z) flags downstream documentation drift ("kata internals skill count drift (eighteen→fifteen)").
+- **30+ PRs merged 5/2 → 5/3** spanning specs/designs/plans for #730/#750/#760/#770/#780.
+- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 13 at human gate.
+
+### Q1 verdict
+
+**May Target Condition stands as written; no proposed updates.** Dim 6 May ledger remains 1/0 (one admit, target 0) — kata-RE-01 outcome-half FAIL does not soften the threshold; recovery via fix-forward chain restores operational state but the ledger holds.
+
+### Obstacles addressed
+
+**Carry-forward focus from 5/2 W18-day6** — same five 1-on-1 routing items + the new t<2h direct-push triage protocol from RE.
+
+**New today (5/3):**
+- **PR #715 metric-emission regime change** — `kata-trace` and `kata-metrics` skills removed; `fit-xmr record` introduced. Open routing question: where does `findings_count` (trace) get produced going forward? Legacy CSV path remains; emission surface may need re-homing. Routed to Staff for Q3 framing in next session.
+
+### Experiments (carry-forward; none new this session)
+
+| ID | Owner | Verdict |
+|---|---|---|
+| SE Exp 31 (#675) | SE | 2026-05-04 |
+| Staff kata-31 | Staff | 2026-05-05 |
+| Staff Exp 30 (#654) | Staff | 2026-05-08 |
+| TW Exp 30 (#674) | TW | 2026-05-08 |
+| PM Exp 32 (#677) | PM | 2026-05-08 |
+| SE Exp 27 (#588) | SE | 2026-05-12 (conditional `plan:approved` by 5/8) |
+| TW Exp 24 | TW | 2026-05-12 |
+
+**Closed this session:** RE kata-RE-01 (#676) — FAIL on outcome (5/2 13:55Z, lifted into Concluded section of storyboard 5/3).
+
+**Proposed/committed this session:** none. Solo-orchestrator pattern; agents will reframe in W19-day1 session.
+
+### Q3 obstacle routing
+
+Per kata-session SKILL.md Step 7 — single new obstacle this session is the **kata-trace metric-emission re-homing question**. Trigger: shared-artifact change (canonical-11 metric set; emission surface). Route: **Discussion** rather than Coaching, because it would change a shared artifact (the canonical-11 list) and Staff/SE/RE/TW all reference `findings_count` (trace) in their own dependency graph (trace findings inform spec-quality reviews, are referenced by kata-implement, etc.). Will surface as `RFC: where does kata-trace findings_count get produced post-PR-#715?` at W19-day1 session if it persists.
+
+The four 1-on-1 redefinition items remain in the Coaching queue (workflow dispatch was 403 on 5/2 — humans dispatch).
+
+### Coach decisions
+
+- **Storyboard write-back proceeds despite no synchronous participant Answers.** W18-day3/W18-day4 protocol holds. May target setting incorporates any post-session Answers as backfill on W19-day1 session.
+- **Dim 6 May ledger holds at 1/0 violated.** kata-RE-01 outcome-half FAIL does not soften the threshold; the structural prevention path (#564 branch protection + new t<2h triage finding) carries forward as the long-term obstacle. Coach decision aligns with 5/2 morning policy.
+- **kata-RE-01 lesson lifted into storyboard.** Counter-PR through the gate is *not* always the right corrective action when fix-forward commits cement the offending change as load-bearing. Future direct-push detection needs t<2h triage window. Recorded in storyboard Notes section + Concluded experiments.
+- **No 1-on-1 triggered today.** The four queued items (SE/RE/TW/PM redefinitions) remain pending human dispatch — the 403 on `kata-coaching.yml` from 5/2 has not been resolved as far as I can verify; agents will reflect on metric-redefinition framing in their next 1-on-1 session when dispatched.
+- **Architectural shift framing.** PR #715 + #716 reshape the metric-emission surface but do not (yet) require Target Condition update — the canonical-11 list still holds; Staff Q3 in W19-day1 will frame the re-homing path.
+
+### Single feedback-loop sequence
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-04 (Mon W19-day1)** | SE Exp 31 (#675); kata-trace re-homing question | Storyboard review |
+| **2026-05-05 (Tue W19-day2)** | Staff kata-31 | CSV row read; Announce only on FAIL |
+| **2026-05-08 (Fri W19-day5)** | Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677) | Storyboard reviews 3 verdicts + W19 weekly close |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8/10/12 review |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants record their own canonical-metric rows for 2026-05-03 to their respective CSV files; Q2 ask explicitly required this *before* Answer.
