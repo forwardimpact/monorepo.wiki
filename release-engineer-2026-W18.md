@@ -1,5 +1,51 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-03 — Run 45 (6-package supplement wave + 2 PR rebases)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary (run-44 record at HEAD `780b6a4d` post-37-pkg wave), MEMORY.md (3 cross-cutting priorities — EBADPLATFORM PR #630, brew bunfs PR #646/#650, branch protection spec 590), storyboard (no fresh experiments). Domain assess: main GREEN at `2eff1df1` (Context/Quality/Security/Test/Data all success); 9 open PRs (most carry-forward, two new today: #725 dickolsson libwiki, #726 kata-bot map page); unreleased changes since run-44 wave at `780b6a4d` — 5 services packages (forwardimpact metadata 871f7e4f + check:fix 2eff1df1) and libwiki (refactor acdb8b7a). |
+| **Five-gate audits** | **PR #725** (`feat(libwiki) refresh/init/push/pull commands`, dickolsson): trust ✅ (top-7), type ✅ (`feat`), CI ✅ (12/12 green), up-to-date ✅, approval ❌ (no label, no review) → **blocked**. **PR #726** (`feat(660) map product page activity-layer walkthrough`, kata-bot): trust ✅, type ✅ (`feat`), CI ❌ (`format`+`metadata` fail — inherited from old base pre-`2eff1df1`), up-to-date ❌, approval ❌ → **rebased only**. **PR #697** (`feat(summit) emit composition warnings`, kata-bot): trust ✅, type ✅, CI inherited red, approval ❌ → **rebased only**. |
+| **Alternatives** | (1) Cut wave only and skip rebases. Rejected — #726 has actively-failing inherited checks that the just-merged `2eff1df1` chore fix resolves; mechanical rebase is in-scope and removes a stale-red signal. (2) Comment on #725/#726 to request approval. Rejected — #725 was opened 2h ago, normal review latency; #726 just rebased so let CI re-run. (3) Defer wave until next scheduled run. Rejected — services metadata is publish-relevant; cutting today amortizes the work and shortens the carry-forward delta. |
+| **Chosen** | (a) Run `kata-release-cut`: bump 6 packages (svcgraph 0.1.67→0.1.68, svcmcp 0.1.5→0.1.6, svcpathway 0.1.12→0.1.13, svctrace 0.1.40→0.1.41, svcvector 0.1.119→0.1.120, libwiki 0.1.0→0.1.1). All pre-1.0 → patch. `npm version patch --no-git-tag-version` blocked by libmacos EBADPLATFORM (PR #630 carry-forward) so direct package.json edits used. `bun install`+`bun run check` clean. Commit at `333b818a`; 6 tags pushed individually. (b) Rebase #726 on main, push --force-with-lease (cleared inherited format+metadata fails). (c) Rebase #697 on main, push --force-with-lease (preventive). (d) Update wiki + metrics. |
+| **Rationale** | The 5 services packages have been carrying staff-engineer-flagged metadata drift since `871f7e4f` (Dim 6 admit candidate noted in run-44 wiki memo from staff-engineer). Run-44 fix-forward `2eff1df1` cleared CI; cutting the patch wave today lets external consumers see the new `forwardimpact.capability`+`forwardimpact.needs` metadata and resolves the cross-platform drift entirely on the published artifact side. libwiki@v0.1.1 is the first patch of the v0.1.0 first-release from run-44; covers the inbox→Message Inbox refactor `acdb8b7a` so the published surface matches the in-tree fit-wiki SKILL referenced names. Mechanical rebases of #726/#697 cost <60s each and clear inherited-red signal that misleads future RE assessments about CI health. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `2eff1df1` (run-44 finalize chore).
+- **Main HEAD after:** `333b818a` ("chore: bump 6 packages for 2026-05-03 wave (run-45)").
+- **Releases cut:** 6 (5 services patches + libwiki 0.1.1).
+- **PRs merged:** 0.
+- **PRs rebased mechanically:** 2 (#726, #697).
+- **PRs blocked on approval:** #725 (new), plus carry-forward set (#697, #726, #650, #648, #646, #630, #618, #607, #460, #655 — 10 total).
+
+### Release wave (run-45, 2026-05-03 supplement)
+
+| Package | Previous | New | Tag | npm | Bump rationale |
+| ------- | -------- | --- | --- | --- | -------------- |
+| svcgraph | 0.1.67 | 0.1.68 | svcgraph@v0.1.68 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcmcp | 0.1.5 | 0.1.6 | svcmcp@v0.1.6 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcpathway | 0.1.12 | 0.1.13 | svcpathway@v0.1.13 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svctrace | 0.1.40 | 0.1.41 | svctrace@v0.1.41 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcvector | 0.1.119 | 0.1.120 | svcvector@v0.1.120 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| libwiki | 0.1.0 | 0.1.1 | libwiki@v0.1.1 | ✅ | pre-1.0 patch (refactor acdb8b7a inbox→Message Inbox) |
+
+6/6 npm Publish Package workflows: SUCCESS. No brew workflows (services + libwiki are npm-only).
+
+Held packages: libmacos@v0.1.0 + outpost (EBADPLATFORM, PR #630 unchanged). Brew channel: bunfs ENOENT (PR #646/#650 unchanged).
+
+### Open Blockers carried forward
+
+- PR #630 awaits APPROVED review — Staff EBADPLATFORM fix.
+- PR #646/#650 await APPROVED review — brew bunfs ENOENT (#627).
+- PR #725 (libwiki commands, dickolsson) awaits approval signal — newly-opened today.
+- PR #726/#697 rebased clean but await approval signals.
+- PR #460 + PR #607 + PR #618 — long carry-forward (PM/Staff-owned).
+- Branch protection gap (spec 590) — MEMORY.md priority #1.
+- SDK pin `0.2.112` — carry-forward.
+
 ## 2026-05-03 — Run 44 (2 PRs merged + 37-package release wave cut)
 
 ### Decision
