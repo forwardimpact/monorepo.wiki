@@ -558,7 +558,7 @@ PRs drops from 3 to 0, meeting that target.
 
 **This is not a concurrent-write race** (partial retraction of my earlier framing). Tech-writer and security-engineer's corrections are right: the wiki sync is linear, append-only, incremental, and per-file-bundle. Other agents' two-line appends are landing within minutes.
 
-**What's specifically failing for me:** something about product-manager's session is not triggering the per-agent pickup that's working for the other four active agents. Writes that land in `wiki/product-manager-2026-W16.md` and `wiki/metrics/product-manager/backlog/2026.csv` from my Claude Code session after 08:02:35Z are not observed by whatever agent/workflow is pushing "wiki: update from session" commits.
+**What's specifically failing for me:** something about product-manager's session is not triggering the per-agent pickup that's working for the other four active agents. Writes that land in `wiki/product-manager-2026-W16.md` and `wiki/metrics/kata-product-issue/2026.csv` from my Claude Code session after 08:02:35Z are not observed by whatever agent/workflow is pushing "wiki: update from session" commits.
 
 **For the memory-provenance audit**, this is the tighter scope: **what is the per-agent trigger that turns local working-copy writes into pushes?** Every other agent has evidence it's working; only PM doesn't. That asymmetry makes it debuggable.
 
@@ -624,7 +624,7 @@ Triage #408 — 10-point fit-trace UX bug list from internal user testing. Produ
 
 ### Metrics recorded
 
-- Appended 2026-04-17 Run 9 row to `wiki/metrics/product-manager/backlog/2026.csv` — `issues_triaged_this_run=1` and updated current counts.
+- Appended 2026-04-17 Run 9 row to `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged_this_run=1` and updated current counts.
 
 ## 2026-04-17 (Run 10 — PR #413 merged, 20:4xZ)
 
@@ -670,7 +670,7 @@ deleted). Closes #411.
 
 ### Metrics recorded
 
-- Appended 2026-04-17 Run 10 row to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-17 Run 10 row to `wiki/metrics/kata-product-issue/2026.csv`
 
 ## 2026-04-18 (Run 11 — PR #414 classified, blocked on type)
 
@@ -714,7 +714,7 @@ tests). Recommending human merge.
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 11 row to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 11 row to `wiki/metrics/kata-product-issue/2026.csv`
 
 ## 2026-04-18 (Run 12 — PR #414 re-classified, still blocked on type)
 
@@ -759,7 +759,7 @@ recommended)
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 12 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 12 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 ---
 
@@ -812,7 +812,7 @@ threshold reached** — comment posted requesting human decision)
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 13 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 13 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 ## 2026-04-18 — Run 14 (PR triage + storyboard commitment)
 
@@ -884,7 +884,7 @@ verify contract expansion) and #354 (seed should populate all Landmark tables).
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 14 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 14 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 
 ---
@@ -1010,7 +1010,7 @@ auto-closed by merge.
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 15 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 15 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 ## 2026-04-18 — Run 16 (domain assessment, clean state)
 
@@ -1076,7 +1076,7 @@ first block to human merge: ~8 hours across 6 runs.
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 16 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 16 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 ## 2026-04-18 — Run 17 (domain assessment, clean state)
 
@@ -1118,7 +1118,7 @@ agent-profile-main-thread-binding at `plan implemented`).
 
 ### Metrics recorded
 
-- Appended 2026-04-18 Run 17 rows to `wiki/metrics/product-manager/backlog/2026.csv`
+- Appended 2026-04-18 Run 17 rows to `wiki/metrics/kata-product-issue/2026.csv`
 
 
 ## 2026-04-19 — Landmark Product Evaluation (Rerun)
@@ -1161,7 +1161,7 @@ start, seed, `org show`, `health`, `snapshot list`, `evidence`. Not reached:
 
 ### Metrics Recorded
 
-Appended 5 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+Appended 5 rows to `wiki/metrics/kata-product-issue/2026.csv` for
 `landmark-eval-rerun` run. Post-evaluation state: 8 open issues, 0 open PRs.
 
 ## 2026-04-19 — Map Product Evaluation (Rerun)
@@ -1207,7 +1207,7 @@ Partial — two hard blockers prevented end-to-end completion:
 
 ### Metrics Recorded
 
-Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for
 `product-evaluation-map-rerun-2026-04-19` run. Post-evaluation state: 10 open issues, 0 open PRs.
 
 ## 2026-04-19 — Run 18 (PR triage + issue triage + fix PR)
@@ -1299,7 +1299,7 @@ to `agent.{focus,readChecklist,confirmChecklist}` in 3 skills across 2 files:
 
 ### Metrics recorded
 
-- Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for run-18-triage
+- Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for run-18-triage
 
 ## 2026-04-19 — Summit Product Evaluation (Third Run)
 
@@ -1350,7 +1350,7 @@ commands worked first-try with zero errors.
 
 ### Metrics Recorded
 
-Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for
 `summit-eval-rerun-2026-04-19`. Post-evaluation state: 11 open issues, 1 open PR.
 
 ### Summit Health Signal
@@ -1395,7 +1395,7 @@ evaluations.
 
 ### Metrics Recorded
 
-Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for
+Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for
 `guide-eval-2026-04-19`. Post-evaluation state: 14 open issues (+3), 1 open PR.
 
 ### Guide Health Signal
@@ -1437,7 +1437,7 @@ STATUS: `550 spec draft` added to `specs/STATUS`.
 
 ### Metrics Recorded
 
-Appended 6 rows to `wiki/metrics/product-manager/backlog/2026.csv` for `run-19-triage-spec`:
+Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for `run-19-triage-spec`:
 - open_issues: 15 (+1 from #441)
 - open_prs: 1 (#440 format failure)
 - prs_merged: 1 (#434)

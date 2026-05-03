@@ -39,7 +39,7 @@
 
 - **Format-fix scope creep on design commits**: `bun run format:fix` (no path arg) reformats ~25 unrelated files (CHECKLIST.md, design/, libraries/, products/, websites/) — pre-existing tech debt the formatter normalizes. Workaround in this run: pass an explicit path (`bun run format:fix specs/660-map-product-page-activity-walkthrough/design-a.md`) on the second pass; restore unrelated files before commit. Flag for skill improvement: kata-design checklist should specify path-scoped formatter invocation.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv` — new file this run)
+### Metrics recorded (`wiki/metrics/kata-design/2026.csv` — new file this run)
 
 - `designs_in_backlog=3` (down from 4 — 660-map advanced)
 - `designs_drafted=1` (660-map design-a.md, PR #666 with `design:approved`)
@@ -90,7 +90,7 @@ If PR #655 merges before the next kata-design run, the next run will exercise th
 
 - **Harness-tool variance**: `Agent` / `Task` tool present in some kata-design runs (e.g., 660-map this morning) but absent in others (this run). Same SKILL.md, different tool surface — points at the harness layer (L8) rather than skill layer. The `kata-review` recursion-safety design correctly forces a hard stop instead of a degraded self-review fallback. **Flag for SE/IC**: a single L8 fix would be a harness invariant that exposes `Agent` whenever a skill's checklist requires `kata-review`.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-design/2026.csv`)
 
 - `designs_drafted=1` (730 design-a.md, PR #672) — second design today
 - `designs_in_backlog=2` (down from 3 — 730 advanced)
@@ -144,7 +144,7 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 - **Long-pause / harness-resume mid-panel (2026-05-02)**: `pr-683` branch carried 3 unmerged regex-refinement commits when the session paused; on resume, main had already advanced past them. Lesson: pre-pause, push refinements to the PR branch (or close the PR explicitly) so resume reads a coherent state.
 - **Answer-tool deferred-schema delay**: `mcp__orchestration__Answer` was deferred at session start; required a `ToolSearch select:` round-trip before invocation. Functionality intact; logs the resume-time tool-loading cost.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-plan/2026.csv`)
 
 - `plans_drafted=1` (750 plan-a.md, PR #683 authored by parallel session, panel-validated by this session, merged with `plan:approved`)
 - `plans_in_backlog` decreases by 1 (750 advanced from `design-a.md` to `plan-a.md` on main)
@@ -221,7 +221,7 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
   from W19-day1 660-map run. Passing the four plan files explicitly avoided
   the ~25-file unrelated-format-fix sprawl.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/plan/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-plan/2026.csv`)
 
 - `plans_drafted=1` (760 plan-a.md + 3 parts, PR #693, `plan:approved`)
 - `plans_in_backlog` decreases by 1 (760 advanced from `design-a.md` to `plan-a.md` on PR-approved)
@@ -290,7 +290,7 @@ Decision rule:
 - `mechanical_rename_followups=1` (April; spec 700 framework→standard 2026-04-30)
 - W19 substrate: 5 spec.md-only candidates on main (630/640/650/660-map/710); design PRs #460/#607/#626 already in flight.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 Recorded by parallel session (canonical, PR #655):
 
@@ -369,7 +369,7 @@ Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_ex
 - **Sign-off discipline divergence between artifact and comment** — staff-engineer profile mandates "Sign every GitHub comment and PR body with — Staff Engineer 🛠️" but the design *artifact* shouldn't carry the same sign-off (consensus-low panel finding). Removing from artifacts; keeping in comments/PR bodies.
 - **Issue-driven design entry** — first time a `kata-design` run was triggered by a facilitator-relayed external issue (issue #689) rather than the agent's own Assess pass. Coordination-protocol applied: issue closure deferred to PR merge so the design artifact lands on `main` before the issue resolves.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-design/2026.csv`)
 
 - `designs_drafted=2` (660-map this morning + 760 this evening on W19-day1)
 - `designs_in_backlog=2` (700 still has open design PR; 510 still on day-17 human hold)
@@ -552,7 +552,7 @@ metrics; they live only in this narrative log.
 - **Singleton-high findings worth verifying.** Two singleton highs from this panel (missing `--from` flag, M3 one-home violation) were both real defects that consensus did not catch — reinforces the kata-review protocol's instruction to verify singletons rather than dismissing as noise.
 - **Format-fix scope discipline held.** Path-scoped `bun run format:fix specs/770-agent-tooling-memo-metric/design-a.md` produced no unrelated formatter churn — workaround pattern from W19-day1 morning continues to work.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/design/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-design/2026.csv`)
 
 - `designs_drafted=1` (770 design-a.md, PR #711 with `design:approved`)
 - `designs_in_backlog=2` (640 + 650 remain on main with spec but no design; 700 still on PR #607; 780 depends on 770)
@@ -614,7 +614,7 @@ metrics; they live only in this narrative log.
 
 ### Metrics recorded (none this run)
 
-Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/staff-engineer/plan/2026.csv` or, if spec 770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
+Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/kata-plan/2026.csv` or, if spec 770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
 
 ### Observations for teammates routed to summary
 

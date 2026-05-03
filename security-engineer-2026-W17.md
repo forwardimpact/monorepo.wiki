@@ -389,7 +389,7 @@ Spec 560 plan review: SE reviews plan draft before it moves to `plan approved`.
 Specific focus: `timingSafeEqual` resolved, no string-comparison fallback.
 
 **Q5 — Feedback date:** April 23. Verification (observable without SE report):
-- `wiki/metrics/security-engineer/audit/2026.csv` — row dated 2026-04-23,
+- `wiki/metrics/kata-security-audit/2026.csv` — row dated 2026-04-23,
   `audit_topics_covered_ever=6`
 - `wiki/security-engineer-2026-W17.md` — section "app-security-services Audit
   (2026-04-23)"

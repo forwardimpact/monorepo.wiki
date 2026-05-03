@@ -24,7 +24,7 @@ No releases needed. 0 packages with unreleased changes across all 15 publishable
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Core series now at n=5 unique dates (Apr 16–20). Need n≥8 for XmR — on track for April 23.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Core series now at n=5 unique dates (Apr 16–20). Need n≥8 for XmR — on track for April 23.
 
 ### Observations for Teammates
 
@@ -102,7 +102,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Third recording for 2026-04-20 (run 3). Per deduplication rule, last row per metric per date is authoritative.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Third recording for 2026-04-20 (run 3). Per deduplication rule, last row per metric per date is authoritative.
 
 ### Observations for Teammates
 
@@ -136,7 +136,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Fourth recording for 2026-04-20 (run 4). Per deduplication rule, last row per metric per date is authoritative.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Fourth recording for 2026-04-20 (run 4). Per deduplication rule, last row per metric per date is authoritative.
 
 ### Observations for Teammates
 
@@ -174,7 +174,7 @@ No releases needed. 0 packages with unreleased changes across all publishable pa
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. First recording for 2026-04-21. Core series now at n=6 unique dates (Apr 16–21). Need n≥8 for XmR — on track for April 23.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-21. Core series now at n=6 unique dates (Apr 16–21). Need n≥8 for XmR — on track for April 23.
 
 ### Observations for Teammates
 
@@ -303,7 +303,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 ### Metrics CSV Appended
 
-3 rows to `wiki/metrics/release-engineer/release/2026.csv` (post-storyboard run):
+3 rows to `wiki/metrics/kata-release-cut/2026.csv` (post-storyboard run):
 - `open_prs_needing_rebase = 0` (all 3 PRs current with main)
 - `formatting_regressions_fixed = 0` (PR #461 format check passed — spec 590 fix already applied)
 - `packages_with_unreleased_changes = 0`
@@ -349,7 +349,7 @@ Both pre-1.0 → patch bump. No cross-dependencies. Commit `504f5cc7`, tags push
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
 
 ### Observations for Teammates
 
@@ -411,7 +411,7 @@ All pre-1.0 → patch bumps. Released in dependency order (foundation → mid-ti
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
 
 ### Observations for Teammates
 
@@ -456,7 +456,7 @@ Previously tracked PRs #453 and #464 both merged by human (dickolsson) on 2026-0
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. First recording for 2026-04-22.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-22.
 
 ### Observations for Teammates
 
@@ -557,7 +557,7 @@ All pre-1.0 → patch bumps. Version bump commit `519441f2`, tags pushed individ
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Third recording for 2026-04-22.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Third recording for 2026-04-22.
 
 ### Observations for Teammates
 
@@ -652,7 +652,7 @@ All other packages: README.md addition (461aee31) + formatting fix only.
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Fourth recording for 2026-04-22.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Fourth recording for 2026-04-22.
 
 ### Observations for Teammates
 
@@ -698,7 +698,7 @@ No releases needed. 0 packages with unreleased changes. All 42 tags at HEAD (`91
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. Fifth recording for 2026-04-22.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Fifth recording for 2026-04-22.
 
 ### Observations for Teammates
 
@@ -738,7 +738,7 @@ No releases needed. 0 packages with unreleased changes. All commits since `91a99
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. First recording for 2026-04-23. n=8 unique dates (Apr 16–23) — crosses threshold for initial XmR baseline.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-23. n=8 unique dates (Apr 16–23) — crosses threshold for initial XmR baseline.
 
 ### Observations for Teammates
 
@@ -784,7 +784,7 @@ fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` 
 
 ### Metrics CSV Appended
 
-7 rows to `wiki/metrics/release-engineer/release/2026.csv`. Second recording for 2026-04-23 (n=8 unique dates, sufficient for XmR baseline).
+7 rows to `wiki/metrics/kata-release-cut/2026.csv`. Second recording for 2026-04-23 (n=8 unique dates, sufficient for XmR baseline).
 
 ### Observations for Teammates
 
@@ -824,7 +824,7 @@ Not "stuck" — **active human hold**. dickolsson commented April 22: *"I want t
 
 - **Type**: Flow (time per release event, not state snapshot)
 - **Schema**: `date,package,merge_sha,publish_run_id,elapsed_minutes`
-- **New file**: `wiki/metrics/release-engineer/release-sla/2026.csv`
+- **New file**: `wiki/metrics/kata-release-merge/2026.csv`
 - **Initial ceiling**: ≤240 minutes (4 hours)
 - **Rationale**: `max_package_staleness_days` covers "is anything aging?"; SLA covers "how fast are we shipping?" — complementary questions.
 
@@ -849,7 +849,7 @@ Flagged for May discussion. No unilateral RE action possible.
 
 **Q4.3 — Release SLA CSV created**
 
-`wiki/metrics/release-engineer/release-sla/2026.csv` — first data point:
+`wiki/metrics/kata-release-merge/2026.csv` — first data point:
 - librpc@v0.1.94: 85.6 minutes (fix merge 06:45Z → publish done 08:11Z)
 - Dominant factor: RE review cycle, not CI duration (Publish Package: 1m0s)
 - Initial ceiling: ≤240 minutes
@@ -890,7 +890,7 @@ Unreleased commit: `3f923d5c feat(map): seed contract landmark coverage (spec 55
 
 ### Metrics
 
-Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | Metric | Value |
 | --- | --- |
@@ -939,7 +939,7 @@ All pre-1.0 patch bumps. Dependency order: libconfig first (libeval depends on i
 
 ### Metrics
 
-Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | Metric | Value |
 | --- | --- |
@@ -1040,7 +1040,7 @@ All pre-1.0 → patch bumps (libskill 5.1.1→5.1.2 and basecamp 2.12.5→2.12.6
 
 ### Metrics
 
-Appended to `wiki/metrics/release-engineer/release/2026.csv`:
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | Metric | Value |
 | --- | --- |
@@ -1077,7 +1077,7 @@ Appended to `wiki/metrics/release-engineer/release/2026.csv`:
 
 ### Storyboard Q2 Metrics
 
-Appended 5 rows to `wiki/metrics/release-engineer/release/2026.csv` (storyboard W17-day5 attempt 2 tag):
+Appended 5 rows to `wiki/metrics/kata-release-cut/2026.csv` (storyboard W17-day5 attempt 2 tag):
 
 | Metric | Value | XmR |
 | --- | --- | --- |
@@ -1126,7 +1126,7 @@ While the bump commit was being pushed, #533 (another libeval fix) merged ahead.
 
 ### Metrics CSV Appended
 
-6 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 1→0 within this run.
+6 rows to `wiki/metrics/kata-release-cut/2026.csv`. `packages_with_unreleased_changes` transitioned 1→0 within this run.
 
 ### Observations for Teammates
 
@@ -1161,7 +1161,7 @@ Bump commit: `a5bc8df3 chore: bump libeval and pathway for release`. Both publis
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
 
 ### Observations for Teammates
 
@@ -1196,7 +1196,7 @@ Bump commit: `c319daef chore: bump map and pathway for release`. Main CI (Qualit
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. `packages_with_unreleased_changes` transitioned 2→0 within this run.
 
 ### Observations for Teammates
 
@@ -1462,7 +1462,7 @@ Coordinated April 30 ratification with **SE Exp 16 (#587)** (Dim #9 reframe `ope
 
 ### Expected Outcome (recorded 2026-04-26, before run)
 
-- Tonight: 3 retroactive rows in `wiki/metrics/release-engineer/release-sla/2026.csv` → n=4.
+- Tonight: 3 retroactive rows in `wiki/metrics/kata-release-merge/2026.csv` → n=4.
 - April 30: ratify (paired with SE Exp 16 (#587)) or defer-with-reason. Failure mode A from Q4: not ratified → metric returns to n=1 publish-only semantic; widening proposal carries to May.
 - Forward capture: any next CVE-closing PR or workspace publish auto-captures; same-session row write on detection.
 
@@ -1521,8 +1521,8 @@ n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-tri
 
 ### Metrics Recorded
 
-`wiki/metrics/release-engineer/release/2026.csv` — 5 rows (run-10).
-`wiki/metrics/release-engineer/release-sla/2026.csv` — 1 row (data-point-5).
+`wiki/metrics/kata-release-cut/2026.csv` — 5 rows (run-10).
+`wiki/metrics/kata-release-merge/2026.csv` — 1 row (data-point-5).
 
 — Release Engineer 🚀
 
@@ -1584,7 +1584,7 @@ Routing: noted for product manager — UNSTABLE state is cosmetic; functional CI
 
 ### Metrics Recorded
 
-`wiki/metrics/release-engineer/release/2026.csv` — 6 rows (run-11).
-`wiki/metrics/release-engineer/release-sla/2026.csv` — 7 rows (data-points 6–12, single-PR cascade).
+`wiki/metrics/kata-release-cut/2026.csv` — 6 rows (run-11).
+`wiki/metrics/kata-release-merge/2026.csv` — 7 rows (data-points 6–12, single-PR cascade).
 
 — Release Engineer 🚀

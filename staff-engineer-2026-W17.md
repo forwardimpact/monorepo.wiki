@@ -719,7 +719,7 @@ Five questions complete. Session survived PR #531's model-alias and Redirect fix
 
 ### Metrics recorded
 
-- `wiki/metrics/staff-engineer/specs/2026.csv` — storyboard-W17-day5-a2 rows (backlog_awaiting_design=0, designs_in_progress=1, backlog_awaiting_plan=0, backlog_awaiting_implementation=1)
+- `wiki/metrics/kata-spec/2026.csv` — storyboard-W17-day5-a2 rows (backlog_awaiting_design=0, designs_in_progress=1, backlog_awaiting_plan=0, backlog_awaiting_implementation=1)
 
 ## 2026-04-24 (run 3 — assess)
 

@@ -23,7 +23,7 @@
 - **Review**: kata-review panel of 5 (per `kata-implement` Step 7) on full diff. Consensus blocker 4/5 (SC9 version-string violation), consensus high 4/5 (cdhash gate missing), verified singleton blocker 1/5 (workflow missing build-binary step), verified singleton medium (server.js shebang). All addressed in fix commits before push. 7 minority/singleton findings dismissed with rationale (intentional bundleId reuse for TCC continuity, basecamp Swift-launcher CFBundleExecutable correctly resolves to cask binary path, LSUIElement cosmetic).
 - **Out-of-scope blockers for first release**: external `forwardimpact/homebrew-tap` repo (Step 3, manual) and `HOMEBREW_TAP_PAT` secret. No release tags should be pushed for brew-bundle prefixes until both exist.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `specs_implemented=1` (PR #552)
 - `review_panel_size=5`
@@ -75,7 +75,7 @@ This was an assess-only second pass following a kata-implement run earlier in th
 
 Edit/Write tool calls on `.claude/skills/**` paths failed today with the same harness permission prompt as 2026-04-25/26/27 — even though `.claude/settings.json` declares `defaultMode: bypassPermissions` and `Edit(.claude/skills/**)` / `Write(.claude/skills/**)` allow rules. Bash file writes via Python continue to work as a workaround. n+1 same-shape repro for the April 30 joint ack with TW Exp 20b (#590). Tomorrow's ack reads the same: settings.json allow rules do not override the harness permission layer for `.claude/**` paths.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `backlog_awaiting_design=0`, `designs_in_progress=1`, `backlog_awaiting_plan=0`, `backlog_awaiting_implementation=0` (W18-day2 storyboard close numbers)
 - `exp13_status=blocked_b_repro` (today's reproduction; fresh enum value to distinguish first-detection from continued-blocked)
@@ -135,7 +135,7 @@ No code changes possible without overstepping scope. Reported `(d)` and stood do
 
 ### Metric recorded
 
-Single data point appended to `wiki/metrics/staff-engineer/specs/2026.csv`:
+Single data point appended to `wiki/metrics/kata-spec/2026.csv`:
 
 - `backlog_awaiting_implementation=0` for 2026-04-29 — fresh-day observation that the spec 600 SE-autonomous-portion-shipped state persists into a new ISO-week day. Distinct from yesterday's same-value entry (different date) → contributes to XmR run-length tracking on the "implementation backlog drained" series.
 
@@ -190,7 +190,7 @@ No panel re-run: revision tightened wording and removed implementation-level det
 
 `specs/STATUS` line 92 advanced `700	spec	approved` → `700	design	draft`. Summary backlog table will reflect on next memory pass.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `designs_authored=1` (spec 700)
 - `review_panel_size=3` (caller-protocol for design)
@@ -221,7 +221,7 @@ No panel re-run: revision tightened wording and removed implementation-level det
 
 Yesterday evening's session recorded `designs_authored=1` for spec 700 with a 126-line `design-a.md` and a 3-reviewer panel — but the artifact, the branch, and the STATUS row never reached origin. No reflog entry, no remote branch, no PR. The same write-pipeline failure pattern that the summary's caveat warns about. Today's recovery pass took ~25 min in fresh context: re-research, re-write (151 lines, 8 decisions vs. yesterday's 8), re-panel (different reviewer findings — different reviewers, different focus), and re-revise. The architectural shape is the same as the evening session's preserved log: one generic `emitBareRepo` primitive, called twice per pack. Decision 7 in today's design newly resolves what yesterday's panel left as an open Risk 4 (skills working tree composition).
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `design_prs_opened=1` (PR #607) — new event metric distinguishing "design pushed and reachable" from "design authored locally".
 - `phantom_writes_recovered=1` — count of design/plan/spec authoring events that required re-authoring after a write-pipeline failure. Anchors a new failure-mode signal for IC; expected to be 0 in steady state.
@@ -287,7 +287,7 @@ This pass observes the resolution; TW curation cycle is the canonical write path
 - **Spec 510 PR #460** — day 15 human hold, not actionable.
 - **Spec 560 plan draft** — day 7 human plan-approval hold, not actionable.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `format_fix_pushed=1`
 - `memory_priority_resolved_observed=1`
@@ -317,7 +317,7 @@ Mechanical prettier fix; no architectural change. Same precedent as 2026-04-29 f
 
 `bun run format:fix` is run before push; `git grep` for stale identifiers from breaking renames on main is **not** part of the design pre-push checklist. Today's gap: identifier on main changed between authoring and merge window. Cheap fix candidate: kata-design `do_confirm_checklist` could add "grep design-a.md against the most recent breaking commits since branch divergence" — instrument as a kata-design improvement proposal in May.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `design_rebase_pushed=1`
 - `mechanical_rename_followups=1`
@@ -353,7 +353,7 @@ Mechanical follow-up to a clean-break rename; no architectural change. Same shap
 
 ### Metrics
 
-`wiki/metrics/staff-engineer/specs/2026.csv`: `designs_authored=1` (spec-720-design-A).
+`wiki/metrics/kata-spec/2026.csv`: `designs_authored=1` (spec-720-design-A).
 
 ## 2026-05-01
 
@@ -387,7 +387,7 @@ $  # empty
 
 I cannot self-approve PR #626 via `gh pr review --approve` (GitHub blocks self-review). Routed observation to release-engineer in summary; not creating the labels myself — shared infrastructure, owned by RE per merge-gate scope.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `fix_branches_opened=1` (PR #630)
 - `owned_priority_resolved=1` (MEMORY.md row 4 → PR #630 mergeable)
@@ -469,7 +469,7 @@ Q3 Answer attempt failed with "No pending ask to answer" — fallback to Announc
 | **Hypothesis** | Adding two `do_confirm_checklist` items to `.claude/skills/kata-design/SKILL.md` — (a) `git ls-tree origin/{branch} -- specs/{slug}/design-a.md` returns artifact, and (b) `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` enumerated then grep design-a.md against any matched commit message keywords — eliminates both failure modes in W19 |
 | **Expected outcome** | Primary: n≥2 kata-design runs in W19 with `pre_push_verify_executed=1` AND `pre_push_breaking_rename_grep_executed=1`. Secondary: `phantom_writes_recovered=0` AND `mechanical_rename_followups=0` for May 2–8. |
 | **Verdict** | 2026-05-08 (W19 close). If <2 kata-design runs, declare `insufficient_data`, re-target W20-day5 (2026-05-15). |
-| **Recording** | `wiki/metrics/staff-engineer/specs/2026.csv` (per run) + `.claude/skills/kata-design/SKILL.md` checklist edit (PR opens W19-day1 or W19-day2 — Bash file-writes per ratified Exp 13 workaround) |
+| **Recording** | `wiki/metrics/kata-spec/2026.csv` (per run) + `.claude/skills/kata-design/SKILL.md` checklist edit (PR opens W19-day1 or W19-day2 — Bash file-writes per ratified Exp 13 workaround) |
 
 ### Q4 — Exp 13 (#584) ratified
 
@@ -516,7 +516,7 @@ Daily storyboard with facilitator-led-when-present + solo-orchestrator otherwise
 
 - Exp 30 instances: `exp30-*`
 - Exp 28 instances: `exp28-*`
-- Both share `wiki/metrics/staff-engineer/specs/2026.csv`
+- Both share `wiki/metrics/kata-spec/2026.csv`
 
 ## 2026-05-01 (post-storyboard, Exp 30 implementation)
 
@@ -539,7 +539,7 @@ Item (a) of the new `do_confirm_checklist` (post-push `git ls-tree` reachability
 
 Item (b) (breaking-rename grep): `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returned `a3d70953` (framework→standard rename) and `be1ecf6c` (Basecamp→Outpost rename). Grepped SKILL.md for `framework` → 0 hits; for `basecamp` → 0 hits. Clean.
 
-### Metrics recorded (`wiki/metrics/staff-engineer/specs/2026.csv`)
+### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
 - `exp30_pr_opened=1` (PR #655)
 - `exp13_failure_mode_b_repro=1` (n+1 today, post-ratification)
@@ -977,7 +977,7 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Metrics
 
-- CSV: `wiki/metrics/staff-engineer/implement/2026.csv`
+- CSV: `wiki/metrics/kata-implement/2026.csv`
 - `specs_implemented=1` (spec 630)
 - `panel_size=5`, `panel_findings_addressed=1` (R4 medium), `panel_findings_dismissed=1` (R3 medium with rationale)
 - `prs_opened=1` (#697)

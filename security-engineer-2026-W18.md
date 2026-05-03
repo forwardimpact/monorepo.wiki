@@ -91,7 +91,7 @@ have continued to be missed indefinitely.
 
 ### Metrics
 
-Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
 
 ### Metrics
 
-Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ Re-ran every check from the 2026-04-19 baseline plus diff-since-baseline coverag
 
 ### Metrics
 
-Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
@@ -434,7 +434,7 @@ Detection latency ≈ 1 day from regression introduction. Surfaced opportunistic
 
 ### Metrics
 
-Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
@@ -561,7 +561,7 @@ Concurrent earlier session (commit `1f0aa3f`) opened PR #615 to restore `dependa
 
 ### Metrics
 
-Recorded to `wiki/metrics/security-engineer/audit/2026.csv`:
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
@@ -741,7 +741,7 @@ Closer's claim verified against repo state today:
 
 | Check | Source | Result |
 | --- | --- | --- |
-| Audit CSV header & content | `wiki/metrics/security-engineer/audit/2026.csv` | Sole metric recorded: `findings_count`. No `audit_topics_revisit_pass1` rows; no `days_since_oldest_audit` rows. ✓ |
+| Audit CSV header & content | `wiki/metrics/kata-security-audit/2026.csv` | Sole metric recorded: `findings_count`. No `audit_topics_revisit_pass1` rows; no `days_since_oldest_audit` rows. ✓ |
 | Canonical metrics in force | `wiki/storyboard-2026-M05.md:19,57,415` | "11 canonical metrics", "Metric protocol migration — DELIVERED 2026-04-30. ~1,710 stale rows dropped". Both retired metrics confirmed not in canonical set. ✓ |
 | Coverage retirement ratifications | `wiki/storyboard-2026-M05.md:416-417` | Exp 15 (#586 SE coverage retirement) and Exp 19 (#589 TW coverage retirement) ratified 2026-04-30 alongside migration. ✓ |
 | Own summary state | `wiki/security-engineer.md:15-18` | "Two canonical metrics: `findings_count` (audit) and `prs_actioned` (triage)" — confirms the migration outcome for SE. ✓ |
@@ -882,7 +882,7 @@ Next-oldest after this run: `static-analysis` (2026-04-21, 11 days).
 
 ### Metric protocol observation
 
-`wiki/metrics/security-engineer/audit/2026.csv` shows a `2026-05-02 findings_count=0` row recorded earlier today from a routing-only session (W18-day6 SE Exp 30 closure). Per single-metric-per-skill rule, the `findings_count` audit metric should only be recorded when `kata-security-audit` actually executes — recording 0 from a `kata-session`-style routing run inflates n with non-data and biases the XmR baseline. Today's audit run appends a real findings_count row; not retroactively editing prior rows but flagging for IC consideration on next 1-on-1.
+`wiki/metrics/kata-security-audit/2026.csv` shows a `2026-05-02 findings_count=0` row recorded earlier today from a routing-only session (W18-day6 SE Exp 30 closure). Per single-metric-per-skill rule, the `findings_count` audit metric should only be recorded when `kata-security-audit` actually executes — recording 0 from a `kata-session`-style routing run inflates n with non-data and biases the XmR baseline. Today's audit run appends a real findings_count row; not retroactively editing prior rows but flagging for IC consideration on next 1-on-1.
 
 ### Outputs
 

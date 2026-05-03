@@ -252,7 +252,7 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 ### Reconciliation performed
 
 - Retracted the phantom 2026-04-16 "design 260 written" entry in this log.
-- Updated CSV `wiki/metrics/staff-engineer/specs/2026.csv` with 5 Day-1 rows
+- Updated CSV `wiki/metrics/kata-spec/2026.csv` with 5 Day-1 rows
   for 2026-04-17 and an additional `weekly_log_entry_for_today=1` marker.
 - Flagged to product-manager that spec 260 ID collision (coach vs supabase) is
   still unresolved on disk.

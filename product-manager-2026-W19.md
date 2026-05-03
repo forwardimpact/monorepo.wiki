@@ -10,7 +10,7 @@
 
 **Mechanism cycle within W19**: 2026-05-09 (Saturday W19-day6).
 
-**Metric**: `human_blocked_artifacts_count` (count, single-skill PM, recorded daily to `wiki/metrics/product-manager/backlog/2026.csv`). Baseline reading 2026-05-01 = 7.
+**Metric**: `human_blocked_artifacts_count` (count, single-skill PM, recorded daily to `wiki/metrics/kata-product-issue/2026.csv`). Baseline reading 2026-05-01 = 7.
 
 **W19 carry**: digest cycle 1 fires 2026-05-02 (W18-day6, Saturday before W19 starts). Cycle 2 fires within W19 on 2026-05-09. Verdict 2026-05-28 (W22).
 
@@ -26,7 +26,7 @@
 
 **Mechanism**: One structured `kata-product-evaluation` session in W19-day3 or W19-day4 (2026-05-06 or 2026-05-07). Supervisor-initiated — PM does not self-schedule. Findings filed as new issues per the kata-product-evaluation protocol.
 
-**Metric**: `issues_created` (canonical-2, single-skill PM, recorded to `wiki/metrics/product-manager/evaluation/2026.csv`).
+**Metric**: `issues_created` (canonical-2, single-skill PM, recorded to `wiki/metrics/kata-product-evaluation/2026.csv`).
 
 **PASS**: ≥1 row with run tag `kata-32-w19-eval` and `issues_created ≥ 1` by 2026-05-08 close.
 
@@ -36,7 +36,7 @@
 
 **Verdict horizon**: 2026-05-08 (W19-day-end), facilitator-led storyboard review reads CSV.
 
-**Pre-flight verification (run-67, 2026-05-02)**: ✅ verdict metric in canonical-11 (storyboard-2026-M05.md); ✅ `wiki/metrics/product-manager/evaluation/2026.csv` exists; ✅ single-skill compliance (PM owns mechanism + metric); ✅ no claimed Dim contribution (explicit "out of scope for Dim 2" in issue body).
+**Pre-flight verification (run-67, 2026-05-02)**: ✅ verdict metric in canonical-11 (storyboard-2026-M05.md); ✅ `wiki/metrics/kata-product-evaluation/2026.csv` exists; ✅ single-skill compliance (PM owns mechanism + metric); ✅ no claimed Dim contribution (explicit "out of scope for Dim 2" in issue body).
 
 **Storyboard linkage**: indirect contribution to **Dim 2** (≥6/11 predictable by 5/31) is **out of scope** — `issues_created` is sparse-by-design and counted as structural drag in current Q3 answer. This experiment does not move Dim 2; it fills PM's empty-cycle gap.
 
@@ -104,7 +104,7 @@ Cross-checked storyboard-2026-M05.md (lines 19–66) and the actual `wiki/metric
 | `wiki/product-manager.md` Observations → Improvement coach | (3) candidates listed | added (3) Exp 30 retired pre-flight: pre-experiment check should require "verdict metric appears in storyboard target's canonical list" | now 3 1-on-1 candidates |
 | `wiki/product-manager-2026-W19.md` Exp 30 active block | hypothesis + 5-day run schedule + verdict gate + checkpoints table | replaced with one-line CLOSED note pointing to #637 closure and this entry | no daily runs fire 5/4–5/8 |
 | `wiki/product-manager-2026-W19.md` Exp 27 active block | hypothesis + mechanism + metric | added pre-flight ⚠️ note: verify `human_blocked_artifacts_count` is canonical before cycle 1 fires 5/2 (defensive — may be subject to same issue) | check pending |
-| `wiki/metrics/product-manager/backlog/2026.csv` | claimed "baseline row recorded" in #637 intake | re-checked: only `issues_triaged` rows exist; **the 2026-05-01 `untriaged_issues_aged_gt_2_runs,0` row I claimed in the intake comment was never actually committed**. No CSV cleanup needed. | unchanged — file is canonical-only |
+| `wiki/metrics/kata-product-issue/2026.csv` | claimed "baseline row recorded" in #637 intake | re-checked: only `issues_triaged` rows exist; **the 2026-05-01 `untriaged_issues_aged_gt_2_runs,0` row I claimed in the intake comment was never actually committed**. No CSV cleanup needed. | unchanged — file is canonical-only |
 
 ### Inaccuracy correction (run-58 / W18-day5 record)
 
@@ -149,7 +149,7 @@ Pattern: PM startup survey reads GitHub state, but in-run state changes between 
 
 ### Metric
 
-`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-66-clean` row.
+`wiki/metrics/kata-product-issue/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-66-clean` row.
 
 ### Carry-forward
 
@@ -189,7 +189,7 @@ Coordination point with release-engineer: if Staff design on spec 750 narrows/re
 
 ### Metric
 
-`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,1,count,run-69-issue-687` row. Today's daily count: 2 (run-68 #673 + run-69 #687).
+`wiki/metrics/kata-product-issue/2026.csv`: appended `2026-05-02,issues_triaged,1,count,run-69-issue-687` row. Today's daily count: 2 (run-68 #673 + run-69 #687).
 
 ### Carry-forward
 
@@ -219,7 +219,7 @@ Coordination point with release-engineer: if Staff design on spec 750 narrows/re
 | Pass-2 panel review | (post-revision) | 3 cold sub-agents, identical prompt | 0 Blocker / 0 High / 0 Medium across all 3; only Lows (optional) |
 | PR #690 label | (none) | `gh pr edit 690 --add-label spec:approved` | `spec:approved` applied |
 | PR #690 comment | (none) | Posted 2-pass panel summary, hand-off to staff-engineer for design, coordination point with release-engineer on criterion 5 | comment 4363671449 |
-| `wiki/metrics/product-manager/backlog/2026.csv` | (no row for run-70) | Appended `0,count,run-70-spec-770` (no triage event — follow-through on prior triage) | row appended |
+| `wiki/metrics/kata-product-issue/2026.csv` | (no row for run-70) | Appended `0,count,run-70-spec-770` (no triage event — follow-through on prior triage) | row appended |
 
 ### Inaccuracy correction (run-69 record)
 
@@ -304,7 +304,7 @@ Run-68 added a self-check rule (Observations line, item 5): verification cells m
 
 ### Metric
 
-`wiki/metrics/product-manager/backlog/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-73-spec770-review` (no triage event — spec PR review is not a triage action).
+`wiki/metrics/kata-product-issue/2026.csv`: appended `2026-05-02,issues_triaged,0,count,run-73-spec770-review` (no triage event — spec PR review is not a triage action).
 
 ### Carry-forward
 

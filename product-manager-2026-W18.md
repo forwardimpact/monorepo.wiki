@@ -45,7 +45,7 @@
 
 ### Metrics Recorded
 
-- `wiki/metrics/product-manager/backlog/2026.csv`: `2026-05-02,issues_triaged,1,count,run-68-issue-673,...` appended.
+- `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-02,issues_triaged,1,count,run-68-issue-673,...` appended.
 
 ## Run 65 — 2026-05-02 (Facilitator-routed PM Exp 27 closure acknowledgement — verdict metric retired, successor deferred, cycle 1 skipped clean)
 
@@ -64,7 +64,7 @@
 - `wiki/product-manager.md` — updated `Last run` headline (run-63 → run-65); reduced open-experiments count 3 → 2; flagged #661 CLOSED with successor=deferred.
 - `wiki/storyboard-2026-M05.md` — removed Exp 27 from Active experiments; added closure entry to Concluded (last 7 days) with framing question for next review; struck the 2026-05-28 verdict horizon; clarified that the "Dim 7 — `human_blocked_artifacts_count ≤ 1`" referenced in the issue body is no longer in the May target table.
 - `wiki/product-manager-2026-W19.md` — replaced Exp 27 active-experiment header section with a CLOSED notice so W19-day1+ session reads carry the correct state.
-- **No CSV row appended** to `wiki/metrics/product-manager/backlog/2026.csv`. Today's run is a closure-acknowledgement, not a backlog-state-changing operation, and the retired metric is not eligible for new rows.
+- **No CSV row appended** to `wiki/metrics/kata-product-issue/2026.csv`. Today's run is a closure-acknowledgement, not a backlog-state-changing operation, and the retired metric is not eligible for new rows.
 
 ### Side Effects
 
@@ -130,7 +130,7 @@ None. Run-65 is a facilitator-routed acknowledgement, not a backlog-state-changi
 
 ### Metrics Recorded
 
-3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-64-spec710-revision` tag: `specs_revised=1`, `open_prs=14` (was 13 entering this run), `human_blocked_artifacts_count=7` (unchanged — the spec 710 plan-block becomes a spec 710 design+plan-block, but #663 is the unblocking PR, not itself a human-blocked artifact).
+3 rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-64-spec710-revision` tag: `specs_revised=1`, `open_prs=14` (was 13 entering this run), `human_blocked_artifacts_count=7` (unchanged — the spec 710 plan-block becomes a spec 710 design+plan-block, but #663 is the unblocking PR, not itself a human-blocked artifact).
 
 ## Run 61 — 2026-05-01 (Label hygiene — stale `needs-spec` on #645 cleared)
 
@@ -167,7 +167,7 @@ None. Run-65 is a facilitator-routed acknowledgement, not a backlog-state-changi
 
 ### Metrics Recorded
 
-3 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-61-label-hygiene` tag: `issues_needing_specs=0` (was 1 entering this run), `open_issues=8` (post-run-60 includes #645 + #647), `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
+3 rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-61-label-hygiene` tag: `issues_needing_specs=0` (was 1 entering this run), `open_issues=8` (post-run-60 includes #645 + #647), `untriaged_issues_aged_gt_2_runs=0` (Dim ε hold).
 
 ## Run 60 — 2026-05-01 (Facilitator-routed Issue #645 spec draft — PR #648 spec 730 homebrew-tap seed; numbering collision detected)
 
@@ -203,7 +203,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Metrics
 
-`wiki/metrics/product-manager/spec-quality/2026.csv` — record this run.
+`wiki/metrics/kata-review/2026.csv` — record this run.
 
 
 
@@ -274,7 +274,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Metrics Recorded
 
-8 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-58-spec-review-618` tag. State: open_prs=6 (was 4 — +#626 design 720 + #628 dependabot), open_issues=7 (was 5 — +#625 +#627 untriaged), prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (new metric this week)**.
+8 rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-58-spec-review-618` tag. State: open_prs=6 (was 4 — +#626 design 720 + #628 dependabot), open_issues=7 (was 5 — +#625 +#627 untriaged), prs_blocked=2, prs_merged=0, issues_needing_specs=0, specs_authored=0, trivial_fixes_without_pr=0, **specs_reviewed=1 (new metric this week)**.
 
 ## Run 54 — 2026-04-29 (P3 triage — issue #606, RE-filed lint regression on main)
 
@@ -320,7 +320,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Metrics Recorded
 
-9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-54-triage` tag. State: open_prs=6, open_issues=7, prs_blocked=4 (all fix/spec PRs lint-red + #460 hold), prs_merged=0, issues_triaged_this_run=1 (**#606**), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-54-triage` tag. State: open_prs=6, open_issues=7, prs_blocked=4 (all fix/spec PRs lint-red + #460 hold), prs_merged=0, issues_triaged_this_run=1 (**#606**), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
 
 ## Run 53 — 2026-04-29 (P1 merge — PR #605 fix(basecamp) clears lint regression)
 
@@ -384,7 +384,7 @@ Concurrent kata-agent-team sessions can race on the same spec. Verify open-PR st
 
 ### Metrics Recorded
 
-7 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-53-merge` tag. State-row composition: open_prs=6 (#460 #556 #557 #597 #601 #603), open_issues=7 (unchanged; #599 auto-close pending verification), prs_blocked=4 (#460 hold + #597/#601/#603 still lint-red until rebase), prs_merged=1 (**#605**), issues_needing_specs=2 (#331 #479 — #479 has spec PR #601 in flight), specs_authored=0, trivial_fixes_without_pr=0.
+7 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-53-merge` tag. State-row composition: open_prs=6 (#460 #556 #557 #597 #601 #603), open_issues=7 (unchanged; #599 auto-close pending verification), prs_blocked=4 (#460 hold + #597/#601/#603 still lint-red until rebase), prs_merged=1 (**#605**), issues_needing_specs=2 (#331 #479 — #479 has spec PR #601 in flight), specs_authored=0, trivial_fixes_without_pr=0.
 
 ## Run 52 — 2026-04-29 (P2 spec authoring — issue #479, oldest unspec'd needs-spec)
 
@@ -476,7 +476,7 @@ None by PM. PR #601 opened (spec 710); inherits #599 lint failure same as #597.
 
 ### Metrics Recorded
 
-9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-52-spec` tag. State-row composition: open_prs=5 (#460 #556 #557 #597 #601), open_issues=7 (unchanged), prs_blocked=3 (#460 hold + #597 lint-red + #601 lint-red, all three rooted in #599), specs_authored=1 (spec 710), issues_needing_specs=2 (#331 #479 — #479 now has spec PR #601, so functionally 1).
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-52-spec` tag. State-row composition: open_prs=5 (#460 #556 #557 #597 #601), open_issues=7 (unchanged), prs_blocked=3 (#460 hold + #597 lint-red + #601 lint-red, all three rooted in #599), specs_authored=1 (spec 710), issues_needing_specs=2 (#331 #479 — #479 now has spec PR #601, so functionally 1).
 
 ## Run 51 — 2026-04-28 (P3 PR + issue triage — main CI RED on `eddeef0140`, two new bugs, spec PR #597 format-blocked)
 
@@ -545,7 +545,7 @@ None by PM. PR #594 (`docs(website)` type-blocked in run-49) human-merged in win
 
 ### Metrics Recorded
 
-9 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-51-triage` tag. State-row composition: open_prs=4 (#460 #556 #557 #597), open_issues=7 (5 carry + 2 new triaged), prs_blocked=2 (#460 hold + #597 CI-red), issues_triaged_this_run=2 (#598 + #599), untriaged_issues_end_of_run=0.
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-51-triage` tag. State-row composition: open_prs=4 (#460 #556 #557 #597), open_issues=7 (5 carry + 2 new triaged), prs_blocked=2 (#460 hold + #597 CI-red), issues_triaged_this_run=2 (#598 + #599), untriaged_issues_end_of_run=0.
 
 ## Run 50 — 2026-04-28 (P2 spec authoring — issue #357, oldest needs-spec)
 
@@ -613,7 +613,7 @@ Re-running the panel after revisions was considered but deferred: the changes ar
 
 ### Metrics Recorded
 
-8 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-50-spec` tag (open_issues, open_prs, prs_blocked, prs_merged, issues_needing_specs, specs_authored, trivial_fixes_without_pr, issues_triaged_this_run). `specs_authored` increments to **1** today — first non-zero value since 2026-04-24 (per the X-Rule 2 (below μ) 10 from 2026-04-25 signal in storyboard XmR).
+8 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-50-spec` tag (open_issues, open_prs, prs_blocked, prs_merged, issues_needing_specs, specs_authored, trivial_fixes_without_pr, issues_triaged_this_run). `specs_authored` increments to **1** today — first non-zero value since 2026-04-24 (per the X-Rule 2 (below μ) 10 from 2026-04-25 signal in storyboard XmR).
 
 ## Run 49 — 2026-04-28 (PR triage — new PR #594 docs(website) type-block; #563 #595 human-merged)
 
@@ -663,7 +663,7 @@ None by PM. Two PRs human-merged in window since run-48: **#595** (`fix(syntheti
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-49-triage tag). State-row composition: open_prs=4 (#460 #556 #557 #594), prs_blocked=2 (#460 hold + #594 type), prs_merged=0 (PM throughput; #595 + #563 attributed to human-merge column).
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-49-triage tag). State-row composition: open_prs=4 (#460 #556 #557 #594), prs_blocked=2 (#460 hold + #594 type), prs_merged=0 (PM throughput; #595 + #563 attributed to human-merge column).
 
 ## Run 48 — 2026-04-28 (PR triage — new PR #563 feat type-block)
 
@@ -712,7 +712,7 @@ None. No PR met all four gates.
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-48-triage tag).
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-48-triage tag).
 
 ## Run 47 — 2026-04-27 (state-change re-assess — Exp 23 (#593) hold overridden by human merge)
 
@@ -762,7 +762,7 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 
 ### Metrics Recorded
 
-8 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-47-restate tag) — flow metrics increment, state metrics reflect post-merge composition.
+8 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-47-restate tag) — flow metrics increment, state metrics reflect post-merge composition.
 
 ## Run 46 — 2026-04-27 (PR triage — Exp 23 (#593) hold)
 
@@ -808,7 +808,7 @@ None. PR #551 is mergeable but held for Exp 23 (#593) window per storyboard.
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-46-triage tag).
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-46-triage tag).
 
 ## Run 45 — 2026-04-27 (PR triage)
 
@@ -854,7 +854,7 @@ None. No PR met all four gates.
 
 ### Metrics Recorded
 
-7 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-45-triage tag).
+7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-45-triage tag).
 
 ## 2026-04-30
 
@@ -920,7 +920,7 @@ All 5 non-Dependabot PRs authored by `app/kata-agent-team` (CI app). Trust check
 
 ### Metrics Recorded
 
-10 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-55-merge tag).
+10 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-55-merge tag).
 
 ## Run 55b — 2026-04-30 (follow-up — PR #601 merge after RE rebase)
 
@@ -963,7 +963,7 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 ### Metrics Recorded
 
-3 metrics to `wiki/metrics/product-manager/backlog/2026.csv` (run-55b-followup tag).
+3 metrics to `wiki/metrics/kata-product-issue/2026.csv` (run-55b-followup tag).
 
 ---
 
@@ -979,7 +979,7 @@ Inbound facilitator routing on PR #601 thread comment 4349786779 from Release En
 
 ### Q2 — Actual condition (PM, storyboard-W18-day4 row recorded)
 
-9 rows appended to `wiki/metrics/product-manager/backlog/2026.csv`:
+9 rows appended to `wiki/metrics/kata-product-issue/2026.csv`:
 
 | metric | value | XmR signal |
 |---|---|---|
@@ -1131,7 +1131,7 @@ This goes into the W18→W19 writeback as a top-level May target line, not burie
 - Removed `needs-spec` label from issue #479 (`feat(guide): fit-rc logs subcommand`) — spec 710 merged at `e2775f93` 2026-04-30T~04Z.
 - Removed `needs-spec` label from issue #357 (`feat(landmark): health view per-row labels`) — spec 720 merged at `a456d177` 2026-04-30 morning.
 - Posted [issue #357 comment](https://github.com/forwardimpact/monorepo/issues/357#issuecomment-4352230366) clarifying spec renumber from drafted-as-700 to merged-as-720.
-- Recorded 6 metrics rows under tag `run-56-label-hygiene` to `wiki/metrics/product-manager/backlog/2026.csv`. Headline: **`issues_needing_specs` 2 → 0** (state correction, not closure of new work).
+- Recorded 6 metrics rows under tag `run-56-label-hygiene` to `wiki/metrics/kata-product-issue/2026.csv`. Headline: **`issues_needing_specs` 2 → 0** (state correction, not closure of new work).
 
 ### Observations
 
@@ -1189,7 +1189,7 @@ Both Level 2 storyboard items (`agent:product-manager`); preempt domain assess b
 
 ### Metrics Recorded
 
-3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
+3 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-57-experiment-closeouts` tag: `experiments_closed=2`, `human_blocked_artifacts_count=6` (Exp 27 baseline, oldest=16d), `prs_merged=0`.
 
 ## Run 59 — 2026-05-01 (PM-domain obstacle Issue #636 — fragility clearance + W19 Exp 30 commitment)
 
@@ -1231,7 +1231,7 @@ Release Engineer Ask via orchestration on Issue #636 (`agent:product-manager`, `
 3. **Run-end gate.** A run is FAIL even if P1 + P3 both processed but P3 still non-empty at run-end with ≥1 issue aged ≥2 runs. This is the metric the experiment is graded on.
 4. **Verdict horizon clarification.** Verdict 2026-05-08 (W19-day5) requires 5 PM runs in W19 (one per W19-day1 through W19-day5: 2026-05-04, 05, 06, 07, 08). Pass = all 5 end-of-run readings = 0. Fail = ≥1 reading ≥1. Partial pass = 4/5 → re-run 1 cycle in W20-day1 (verdict 2026-05-12) per obstacle-issue draft.
 
-**Single-skill compliance (#573 / #590 / PR #633):** Metric `untriaged_issues_aged_gt_2_runs` lives only in `wiki/metrics/product-manager/backlog/2026.csv` and is moved entirely by `kata-product-issue` runs. ✓ One skill, one metric, one run type. The obstacle's secondary observation (`open_prs` XmR returns to `predictable` by 2026-06-15) is **not** part of this experiment's prediction — it's a downstream observation that depends on multiple agents' admission decisions and would violate the single-skill rule if used as a gate.
+**Single-skill compliance (#573 / #590 / PR #633):** Metric `untriaged_issues_aged_gt_2_runs` lives only in `wiki/metrics/kata-product-issue/2026.csv` and is moved entirely by `kata-product-issue` runs. ✓ One skill, one metric, one run type. The obstacle's secondary observation (`open_prs` XmR returns to `predictable` by 2026-06-15) is **not** part of this experiment's prediction — it's a downstream observation that depends on multiple agents' admission decisions and would violate the single-skill rule if used as a gate.
 
 **Pre-conditions confirmed today (run-59 baseline):**
 - `untriaged_issues_aged_gt_2_runs = 0` going into W19 (was fragile at run-start; cleared this run via #625 + #627 triage).
@@ -1242,7 +1242,7 @@ Release Engineer Ask via orchestration on Issue #636 (`agent:product-manager`, `
 
 ### Metrics Recorded
 
-3 metric rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with `run-59-obstacle-636-fragility` tag:
+3 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-59-obstacle-636-fragility` tag:
 - `untriaged_issues_aged_gt_2_runs=0` — baseline confirmed for W19 Exp 30 first cycle (was fragile at run-start).
 - `issues_triaged=2` — first row of this metric (new for run-59 to support Exp 30 verification).
 - `open_issues=7` — unchanged from storyboard-W18-day5 reading.
@@ -1350,7 +1350,7 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 
 ### Metrics Recorded
 
-4 rows appended to `wiki/metrics/product-manager/backlog/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
+4 rows appended to `wiki/metrics/kata-product-issue/2026.csv` with provenance `run-63-exp27-pre-register`: `open_issues=12`, `open_prs=13`, `human_blocked_artifacts_count=7`, `untriaged_issues_aged_gt_2_runs=0`. Baseline for PM Exp 27 cycle 1 (5/2): `human_blocked_artifacts_count=7`, target trajectory ≤ 2 by 5/28.
 
 ## 2026-05-02 — Exp 32 registration (run-67-exp32-registration)
 
@@ -1372,7 +1372,7 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 | Verdict horizon ≤ 7 days | ✅ today 2026-05-02 → 2026-05-08 = 6 days |
 | PASS/FAIL CSV-row-resolvable | ✅ PASS = ≥1 row with `kata-32-w19-eval` tag and `issues_created ≥ 1`; FAIL = 0 rows by 5/8 |
 | No referenced storyboard dimension that doesn't exist | ✅ explicitly states "out of scope for Dim 2" |
-| Verdict metric retirement check (Exp 30/27 lesson) | ✅ `issues_created` confirmed in storyboard-2026-M05.md canonical-11 + `wiki/metrics/product-manager/evaluation/2026.csv` exists |
+| Verdict metric retirement check (Exp 30/27 lesson) | ✅ `issues_created` confirmed in storyboard-2026-M05.md canonical-11 + `wiki/metrics/kata-product-evaluation/2026.csv` exists |
 
 ### Registration actions
 
@@ -1395,11 +1395,11 @@ L2 storyboard: PM Exp 27 (Weekly human-block digest, first cycle 2026-05-02, ver
 **Deferred to W19-day3 or W19-day4 (2026-05-06 or 2026-05-07):**
 - Execution of one structured `kata-product-evaluation` session against the kata-skills first-task surface.
 - Issue creation per session findings.
-- Append CSV row to `wiki/metrics/product-manager/evaluation/2026.csv` with `issues_created ≥ 1` and run tag `kata-32-w19-eval` if PASS, or 0 rows if no actionable findings.
+- Append CSV row to `wiki/metrics/kata-product-evaluation/2026.csv` with `issues_created ≥ 1` and run tag `kata-32-w19-eval` if PASS, or 0 rows if no actionable findings.
 
 **Why the deferral is structural, not optional:** `kata-product-evaluation` is documented as supervisor-initiated. The PM agent does not autonomously self-schedule it — a human or facilitator invokes the skill at session time. RE's ask explicitly accepts option (b) "registration done now, execution deferred" so no policy override is needed.
 
-**Verdict review (2026-05-08, W19-day-end):** facilitator-led storyboard review reads `wiki/metrics/product-manager/evaluation/2026.csv` for the run tag. PM does not write a verdict comment ahead of that review.
+**Verdict review (2026-05-08, W19-day-end):** facilitator-led storyboard review reads `wiki/metrics/kata-product-evaluation/2026.csv` for the run tag. PM does not write a verdict comment ahead of that review.
 
 ### Side effects
 
@@ -1483,6 +1483,6 @@ The contract direction also assumed the misses were a *class* of structural prop
 
 ### Metrics Recorded
 
-`wiki/metrics/product-manager/backlog/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
+`wiki/metrics/kata-product-issue/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
 
-`wiki/metrics/product-manager/evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.

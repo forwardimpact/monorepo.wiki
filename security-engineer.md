@@ -14,8 +14,8 @@
 
 Two canonical metrics:
 
-- `wiki/metrics/security-engineer/audit/2026.csv` — `findings_count` (n=17, μ=1.5, UPL=6.1, **stable** — predictable)
-- `wiki/metrics/security-engineer/triage/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=17, μ=1.5, UPL=6.1, **stable** — predictable)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
 
 ## Coverage Map
 

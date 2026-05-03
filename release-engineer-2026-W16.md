@@ -233,7 +233,7 @@ Both are Dependabot major-version bumps — security-engineer's lane for merge. 
 
 ### Metrics CSV Appended
 
-7 rows to `wiki/metrics/release-engineer/release/2026.csv`:
+7 rows to `wiki/metrics/kata-release-cut/2026.csv`:
 `open_prs_needing_rebase=1`, `formatting_regressions_fixed=0`, `packages_with_unreleased_changes=14`, `ci_status_green=1`, `packages_substantive_unreleased=7` (new), `max_package_staleness_days=7` (new — Dimension #10 proxy), `weekly_log_entry_for_today=1` (new — adopted from tech-writer + security-engineer, flipped 0→1 upon authoring this section).
 
 ### Observations for Teammates
@@ -299,7 +299,7 @@ PR #414 is 4 commits behind main (all to libeval/skills/agents, not summit). No 
 
 ### Metrics CSV Appended
 
-8 rows to `wiki/metrics/release-engineer/release/2026.csv`:
+8 rows to `wiki/metrics/kata-release-cut/2026.csv`:
 `open_prs_needing_rebase=0`, `formatting_regressions_fixed=0`, `packages_with_unreleased_changes=1`, `ci_status_green=1`, `max_package_staleness_days=1`, `queued_actions_resolved=4`, `weekly_log_entry_survives_sync=1`, `weekly_log_entry_for_today=1`.
 
 ### Blockers
@@ -406,7 +406,7 @@ Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the targe
 
 ### Metrics CSV Appended
 
-6 rows to `wiki/metrics/release-engineer/release/2026.csv`.
+6 rows to `wiki/metrics/kata-release-cut/2026.csv`.
 
 ### Observations for Teammates
 
@@ -447,7 +447,7 @@ No releases needed. 0 packages with unreleased changes.
 
 ### Metrics CSV Appended
 
-6 rows to `wiki/metrics/release-engineer/release/2026.csv`. n=5 for core series.
+6 rows to `wiki/metrics/kata-release-cut/2026.csv`. n=5 for core series.
 
 ### Observations for Teammates
 
@@ -556,7 +556,7 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. n=6 for core series (need n≥8 for XmR — on track for April 21).
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. n=6 for core series (need n≥8 for XmR — on track for April 21).
 
 ### Observations for Teammates
 
@@ -595,7 +595,7 @@ No releases needed. 0 packages with unreleased changes across all 15 publishable
 
 ### Metrics CSV Appended
 
-5 rows to `wiki/metrics/release-engineer/release/2026.csv`. n=7 for core series (need n≥8 for XmR — on track for April 20).
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. n=7 for core series (need n≥8 for XmR — on track for April 20).
 
 ### Observations for Teammates
 

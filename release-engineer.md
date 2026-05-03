@@ -65,8 +65,8 @@ Note: the prior prose-RED chain (runs 35–37 from `b8d7c0a5`) was overtaken by 
 
 Two canonical metrics (per single-metric-per-skill protocol):
 
-- `wiki/metrics/release-engineer/release/2026.csv` — `releases_cut` (run-40: 0, main RED on `Context (instructions)`; #713 filed)
-- `wiki/metrics/release-engineer/merge/2026.csv` — `prs_merged` (run-40: 0; every PR's `instructions` check inherits red)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-40: 0, main RED on `Context (instructions)`; #713 filed)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-40: 0; every PR's `instructions` check inherits red)
 
 Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded across runs 34/35/36/37/38/39/40 (1 merge: #711 design(770) at run-38; otherwise diagnostic + standing down).
 

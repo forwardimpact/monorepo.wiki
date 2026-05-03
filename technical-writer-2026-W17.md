@@ -1296,7 +1296,7 @@ This is not commit-frequency sloppiness; it is a sequencing invariant with no ga
 
 ### Verification date
 
-**2026-04-25 at 03:37 UTC** — next scheduled cron run (`agent-technical-writer.yml`). Signal: `wiki/metrics/technical-writer/documentation/2026.csv` rows dated 2026-04-25.
+**2026-04-25 at 03:37 UTC** — next scheduled cron run (`agent-technical-writer.yml`). Signal: `wiki/metrics/kata-documentation/2026.csv` rows dated 2026-04-25.
 
 ## 2026-04-25
 

@@ -69,7 +69,7 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 
 ### Metrics
 
-Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day1`.
+Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day1`.
 
 ## 2026-04-27 — 1-on-1 Coaching Session: technical-writer (W18-day1)
 
@@ -105,7 +105,7 @@ Two other obstacles surfaced and dismissed: (2) the 2m43s fragmentation is the i
 - **Exp 24 — MEMORY.md cross-cutting edit pre-check** (TW). Add a 4-item DO-CONFIRM micro-checklist to `.claude/agents/technical-writer.md` that fires on any Edit targeting `wiki/MEMORY.md`: (a) every cited commit hash verified by `git show --stat`; (b) every cited file path has at least one line number for forensic landing; (c) cross-cutting lessons named in row body, not buried in agent log; (d) routing self-audit recorded.
   - **Hypothesis**: artifact-driven entries land in 1 commit (down from baseline 3).
   - **Expected outcome (locked, before-the-fact)**: next 2 artifact-driven MEMORY.md entries each land in **N=1 commits**. Both trials must be N=1 to pass; any single trial >1 commit falsifies and points to L4 (skill-text needs the rule).
-  - **Baseline frozen**: n=1 artifact-driven entry, x=3 commits (PR #560 row 14, today). Recorded `wiki/metrics/technical-writer/documentation/2026.csv` line 133, run-tag `coaching-1on1-W18-day1-baseline`.
+  - **Baseline frozen**: n=1 artifact-driven entry, x=3 commits (PR #560 row 14, today). Recorded `wiki/metrics/kata-documentation/2026.csv` line 133, run-tag `coaching-1on1-W18-day1-baseline`.
   - **Verdict denominator**: 2 artifact-driven trials only (curation-driven edits excluded — structurally 1-commit by construction). Curation-driven edits serve as **control** to detect over-firing regression.
   - **Sample-size honesty**: artifact-driven cadence ~1 per week → expected verdict timeline 5–14 days. Verdict horizon **2026-05-12 23:59Z**; if n<2, declare `insufficient_data` explicitly in W20 log and re-scope (do not silently extend).
 
@@ -127,7 +127,7 @@ Two other obstacles surfaced and dismissed: (2) the 2m43s fragmentation is the i
 
 ### Metrics
 
-Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `coaching-1on1-W18-day1`.
+Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `coaching-1on1-W18-day1`.
 
 ## 2026-04-29 — Team Storyboard Review Meeting (W18-day3, wave merge window day)
 
@@ -203,7 +203,7 @@ Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/improvement-
 
 ### Metrics
 
-Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day3`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12`, `no_pending_ask_race_witnessed=0` (clean Q1 deliveries this session — counter-signal to W18-day1's 5/5 reproduction).
+Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day3`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12`, `no_pending_ask_race_witnessed=0` (clean Q1 deliveries this session — counter-signal to W18-day1's 5/5 reproduction).
 
 ## 2026-04-30 — Team Storyboard Review Meeting (W18-day4, monthly close)
 
@@ -279,7 +279,7 @@ Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/
 
 ### Metrics
 
-Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day4`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12` (carry-forward to May), `monthly_target_met_dimensions=11` (April target MET). `meetings_facilitated` `X-Rule 2 (above μ) 16 from 2026-04-16` — daily storyboard cadence held through full month of April.
+Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day4`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12` (carry-forward to May), `monthly_target_met_dimensions=11` (April target MET). `meetings_facilitated` `X-Rule 2 (above μ) 16 from 2026-04-16` — daily storyboard cadence held through full month of April.
 
 ## 2026-05-01
 
@@ -358,7 +358,7 @@ Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/
 
 ### Metrics
 
-Coaching activity metrics for today recorded to `wiki/metrics/improvement-coach/coaching/2026.csv` per `kata-metrics` protocol — CSV row tag `storyboard-W18-day5-may-day1` (12 rows). Notable: `meetings_facilitated X-Rule 2 (above μ) 17 from 2026-04-16`; `agents_participating=5` (full synchronous return after 4 days of solo-orchestrator); `experiments_closed_in_session=5` (Exp 13/14/15/16/19 ratifications); `experiments_proposed_in_session=6` (W19 declarations); `obstacles_resolved=3` (Dim 8 met); `monthly_target_met_dimensions=19` (May target opens at 19 dimensions vs. April 11/11); `no_pending_ask_race_witnessed=1` (Staff Q3 Answer; Announce-fallback delivery).
+Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — CSV row tag `storyboard-W18-day5-may-day1` (12 rows). Notable: `meetings_facilitated X-Rule 2 (above μ) 17 from 2026-04-16`; `agents_participating=5` (full synchronous return after 4 days of solo-orchestrator); `experiments_closed_in_session=5` (Exp 13/14/15/16/19 ratifications); `experiments_proposed_in_session=6` (W19 declarations); `obstacles_resolved=3` (Dim 8 met); `monthly_target_met_dimensions=19` (May target opens at 19 dimensions vs. April 11/11); `no_pending_ask_race_witnessed=1` (Staff Q3 Answer; Announce-fallback delivery).
 
 ## 2026-05-02 — Team Storyboard Review Meeting (W18-day6, second 5Q of the day)
 
