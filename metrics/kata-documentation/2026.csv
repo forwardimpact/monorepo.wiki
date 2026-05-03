@@ -27,3 +27,4 @@ date,metric,value,unit,run,note
 2026-04-30,errors_found,0,count,storyboard-W18-day4,no review this run; X-Rule 2 (below μ) 8→9 extending
 2026-05-01,errors_found,1,count,documentation-W18-day5-root-docs,CONTRIBUTING.md websites/ tree omitted kata/ (kata.team active site) — PR #632
 2026-05-01,errors_found,0,count,storyboard-W18-day5-may-day1,May-day1 planning session — no new review; PR #632 (CONTRIBUTING.md websites/kata/) still OPEN awaiting RE merge gate
+2026-05-03,errors_found,1,count,documentation-W18-day7-llms-txt-and-seo,kata internals page eighteen→fifteen skill count drift (PR #722); affected dist/llms.txt:39 augmentation
