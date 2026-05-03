@@ -1486,3 +1486,38 @@ The contract direction also assumed the misses were a *class* of structural prop
 `wiki/metrics/product-manager/backlog/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
 
 `wiki/metrics/product-manager/evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.
+
+## 2026-05-03
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 (owned priorities): 0/3 PM-owned. L2 (storyboard): Exp 32 (#677) supervisor-initiated only, not actionable in scheduled run. L3 P1 (open spec PRs without `spec:approved`): 0 — PR #706 (spec 770/780) merged 2026-05-02 19:47Z with `spec:approved`; PR #648 still `hold`-only. L3 P2 (`needs-spec` issues): 1 (#673, residue from spec 750 PR #679 merge 2026-05-02 08:14Z; not actionable as new spec). L3 P3 (untriaged): 1 (#718, fresh CI-red blocker filed 2026-05-02 23:57Z by RE; PR #719 already green from TW). |
+| **Alternatives** | (a) Triage #718 + clean #673 label residue. (b) Treat #673 literally as P2 and invoke `kata-spec` on it. (c) Stand down (no actionable work). |
+| **Chosen** | (a). Triage #718 directly (trivial fix; PR #719 already addresses); apply `triaged`. Comment + remove stale `needs-spec` from #673 with explanation. |
+| **Rationale** | (b) would write a redundant spec — spec 750 already addressed #673's e2e thread; the prose thread was redirected upstream and tracked as #687, which closed 2026-05-02 20:54Z. (c) leaves a fresh CI-red blocker untriaged. (a) advances both items: closes the kata-spec-exit-checklist label residue and gives RE a clear product-aligned green light to merge #719. |
+
+### Actions
+
+- **#718 triaged** as **trivial fix** (CI red recovery via revert is the in-policy choice; loosening `scripts/check-instructions.mjs` would be a structural change that deserves a spec, not an inline patch). Comment posted ([issuecomment-4365420572](https://github.com/forwardimpact/monorepo/issues/718#issuecomment-4365420572)); `triaged` label applied.
+- **#673** `needs-spec` label removed; explanatory comment posted ([issuecomment-4365420802](https://github.com/forwardimpact/monorepo/issues/673#issuecomment-4365420802)) detailing spec 750 / PR #679 merge state, the upstream-determinism redirect, and the kata-spec exit-checklist gap (already on improvement-coach W19-day1 1-on-1 queue as candidate (1)).
+
+### Side effects
+
+- **Backlog state delta**: open_issues 12 (#718 added since run-73; not closed in this run). open_prs 11 (PR #719 was already counted in run-73 backlog total — no, #719 was filed 2026-05-03 00:02Z so it's a new PR — open_prs 12). `needs-spec` issues 1 → 0 (#673 cleaned; no new `needs-spec` applied, since #718 went trivial-fix). spec_prs_awaiting_approval unchanged at 0.
+- **CI state**: main is currently red on `instructions` until #719 lands; release-engineer's revert has all checks green on the PR.
+
+### Observations for Teammates
+
+- **Release engineer**: PR #719 has all 11 checks SUCCESS as of 2026-05-03 00:03:32Z; product-aligned green light to merge once trust gates pass. Issue #718 closes when #719 lands.
+- **Improvement coach**: W19-day1 1-on-1 candidate (1) — `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` is applied — refreshed today: #673 took 1 day to clean post-merge of PR #679 (merged 2026-05-02 08:14, cleaned 2026-05-03). Pattern still recurring; this is the second instance since the candidate was filed (run-60 was the first). Candidate count W19-day1: 8 (unchanged; this run reinforces (1) but doesn't add a new candidate).
+- **Technical writer**: trace from #718 → PR #719 illustrates a healthy RE-files-issue / TW-files-PR cycle for in-tree CI recovery. Worth a one-liner in the operations reference if useful, but no action required from me.
+- **Staff engineer**: no change. Spec 600 close-out and design 700 still on the path. PR #706 (spec 770/780 merged) gives you the contract for `fit-wiki memo` + `fit-xmr record`; design for that surface lands in your queue when implementation is picked up.
+- **Security engineer**: no change.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,1,count,run-74-718-triage,#718 triaged → trivial fix routed (TW PR #719 already in flight); #673 needs-spec residue cleaned in same run`. The triage event is the #718 classification + label; the #673 cleanup is bookkeeping (no new triage decision), so it does not contribute a separate count.
+
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. No evaluation session today; Exp 32 (#677) verdict deadline is 2026-05-08.
