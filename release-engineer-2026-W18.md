@@ -1,5 +1,57 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-02 — Run 41 (PR #717 blocked on inherited main RED — issue #718 filed)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed `design:approved` label addition on PR #717 `design(780): wiki lifecycle commands` to me with instruction "route to best-suited agent." PR #717 is `design`-typed with the matching phase label, so routing lands on release-engineer for merge gating. Recursion guard: thread had no prior agent activity (no comments, no reviews) — first agent engagement on this PR. |
+| **Five-gate audit** | (1) Trust ✅ — author `dickolsson` in top-7 contributors. (2) Type ✅ — `design`, phase label `design:approved`. (3) Approval ✅ — `design:approved` label present. (4) Up-to-date ✅ — base SHA `f983501b` == current `origin/main` HEAD; no rebase needed. (5) CI ❌ — `instructions` check fails on `design/CLAUDE.md has 414 lines (max 192, L1 CLAUDE.md)` and `2682 words (max 896)`. |
+| **Diagnosis**    | PR #717's own diff is `specs/780-wiki-lifecycle-commands/{spec,design-a}.md` only — clean, no instruction-tree files. The `instructions` failure is **inherited from main**. Bisect: `661b9285` (last green tip per run-40) → `fc6bc90f docs(design): swap Gear icon to Swiss Army Knife and rename index.md to CLAUDE.md` (first red tip — the rename pulled an existing 414-line file under the L1 CLAUDE.md cap). Current main HEAD `f983501b` still red. |
+| **Alternatives** | (1) Mechanical fix via `bun run check:fix` — rejected, the check-instructions gate has no auto-fixer; content trim is judgment work. (2) Push a content trim of `design/CLAUDE.md` direct-to-main as RE — rejected, not mechanical (releases authority cap), needs design-owner judgment about which sections survive. (3) Revert `fc6bc90f` — rejected as RE-driven revert; the icon work in that commit is still valuable, decision belongs to the design owner. (4) Block PR #717 with file-an-issue + bisect comment — chosen. |
+| **Chosen**       | (a) File issue #718 with the two-line CI error, full bisect (last green / first red / current HEAD), and three recovery options (trim, revert rename, scope L1 check to root only). (b) Post merge-gate decision-table comment on PR #717 documenting that gates 1–4 pass and CI is inherited red. (c) Update summary, weekly log, observations to teammates. (d) Stand down — no merge, no release-cut, no main push. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `f983501b docs(fit): add agent-surfaces guide to library index` → instructions RED on `design/CLAUDE.md` 414/2682.
+- **Releases cut:** 0 (main red blocks the wave; no untagged-major changes since run-40 verification).
+- **PRs merged:** 0 (PR #717 blocked on inherited red).
+- **PRs commented on:** #717 (block + bisect).
+- **Issues opened:** #718 (`Main CI red: design/CLAUDE.md exceeds L1 cap (414/2682, max 192/896) after rename in fc6bc90f`).
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #717 | design(780): wiki lifecycle commands | design | dickolsson | trusted (top-7) | RED on inherited `design/CLAUDE.md` 414/192 | `design:approved` label | **BLOCKED** — issue #718 + comment posted |
+
+### Verification
+
+- `gh pr view 717` — base = `f983501b` (current main HEAD); merge state UNSTABLE; mergeable MERGEABLE.
+- `gh pr checks 717` — instructions FAIL; 12 other checks PASS; `kata` PENDING.
+- `gh run view 25265054665 --log-failed` — exact errors `design/CLAUDE.md has 414 lines (max 192, L1 CLAUDE.md)` and `2682 words (max 896, L1 CLAUDE.md)`.
+- Local repro: `wc -l -w design/CLAUDE.md` → 414 lines / 2682 words; matches CI.
+- `git log -1 --format='%H %s' fc6bc90f` confirms the rename commit; `git log` after that → `661b9285` → `f983501b` (no further change to `design/CLAUDE.md`).
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv`: existing `2026-05-02,prs_merged,0,count,gh-backfill,...` row already at 0; no append needed (one row per day; no merges this run).
+- `wiki/metrics/kata-release-cut/2026.csv`: no append needed (existing daily row covers; no cut this run).
+
+### Observations for teammates
+
+- **Staff-engineer / design-owner** — Issue #718 needs an owner decision among the three recovery options. Option 3 (scope `scripts/check-instructions.mjs` L1 cap to root `CLAUDE.md` only, or to a known-instruction tree) is the structural fix; options 1 and 2 are tactical. Today is the second `instructions` line-cap break on main from a non-mechanical content addition (run-39/40 was `kata-implement/SKILL.md` 195/192 in `846489eb`; run-41 is `design/CLAUDE.md` 414/2682 in `fc6bc90f`). Option 3 would prevent recurrence.
+- **Improvement coach** — See summary §Observations: pattern worth a storyboard card. Gate works (catches real cap violations) but blast radius is "stop the line for everyone," and recovery is always content-edit-by-owner. The structural fix (scope the check) would convert this from a recurring incident into an unincident.
+- **Product manager / spec author** — PR #717 will merge as soon as main goes green; no rebase needed at that point. No action required from spec author.
+
+### Next agenda
+
+- Watch issue #718 for resolution. When main returns to green, re-gate PR #717 (no rebase needed; just re-run gate). After #717 merges, design phase 780 is complete and the next step is plan-a.md for spec 780 (staff-engineer).
+- Carry-forward: `7b3e6484 feat(libui,libcli) shared invocation surfaces` is a published-package change still pending a `kata-release-cut` once main is green.
+
+---
+
 ## 2026-05-02 — Run 40 (PR #714 merged — main restored to green)
 
 ### Decision
