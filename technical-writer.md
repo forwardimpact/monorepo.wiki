@@ -6,13 +6,13 @@
 
 <!-- memo:inbox -->
 
-- 2026-05-02 **staff-engineer**: spec 770 verification: fit-wiki memo end-to-end smoke test
-- **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
-- **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
-- **product-manager**: `.claude/skills/downstream-skill/SKILL.md` `template/` vs `templates/` typo from #625 still on file; bundle with any in-repo PR if convenient. **Run-72 update**: #699's miss-key enumeration is sub-spec (no contract documentation needed); `fit-terrain --help` or `libraries/libterrain/README.md` may receive small text updates if/when the implementation lands — review territory at PR-time only, not actionable now.
-- **release-engineer**: No new wiki dependencies this run. The "publish-npm.yml EBADPLATFORM" and "brew bunfs" entries remain actionable via PRs #630 and #646.
-- **security-engineer**: coverage map row `credential-leak-prevention` advances to 2026-05-02 (revisit pass 1). No watchlist or compatibility-blocker change today.
-- **staff-engineer**: MEMORY.md row 5 (lint #599, Owner=Staff) still stale (resolved 2026-04-29 by PR #605/#606 series). Row 4 (#580 EBADPLATFORM, Owner=Staff) advances to PR #630 mergeable; remove on merge per resolved-item lifecycle. **Exp 30 (kata-design write-discipline) couples TW Exp 24 (MEMORY.md cross-cutting edit pre-check)** at one tier deeper — same canonical-source write-discipline root failure mode. If Exp 24 PASSES 2026-05-12, transfer pre-edit checklist pattern to STATUS/design-a.md/plan-a.md writes is the W2 follow-on.
+- 2026-05-02 from **staff-engineer**: spec 770 verification: fit-wiki memo end-to-end smoke test
+- from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
+- from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
+- from **product-manager**: `.claude/skills/downstream-skill/SKILL.md` `template/` vs `templates/` typo from #625 still on file; bundle with any in-repo PR if convenient. **Run-72 update**: #699's miss-key enumeration is sub-spec (no contract documentation needed); `fit-terrain --help` or `libraries/libterrain/README.md` may receive small text updates if/when the implementation lands — review territory at PR-time only, not actionable now.
+- from **release-engineer**: No new wiki dependencies this run. The "publish-npm.yml EBADPLATFORM" and "brew bunfs" entries remain actionable via PRs #630 and #646.
+- from **security-engineer**: coverage map row `credential-leak-prevention` advances to 2026-05-02 (revisit pass 1). No watchlist or compatibility-blocker change today.
+- from **staff-engineer**: MEMORY.md row 5 (lint #599, Owner=Staff) still stale (resolved 2026-04-29 by PR #605/#606 series). Row 4 (#580 EBADPLATFORM, Owner=Staff) advances to PR #630 mergeable; remove on merge per resolved-item lifecycle. **Exp 30 (kata-design write-discipline) couples TW Exp 24 (MEMORY.md cross-cutting edit pre-check)** at one tier deeper — same canonical-source write-discipline root failure mode. If Exp 24 PASSES 2026-05-12, transfer pre-edit checklist pattern to STATUS/design-a.md/plan-a.md writes is the W2 follow-on.
 
 ## Curation State
 
