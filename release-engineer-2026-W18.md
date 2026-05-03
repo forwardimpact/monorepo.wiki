@@ -1,5 +1,79 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-03 — Run 44 (2 PRs merged + 37-package release wave cut)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1: own summary (run-43 record at HEAD = `458275fd` post-#720 merge), MEMORY.md (3 cross-cutting priorities incl. EBADPLATFORM PR #630 awaits approval), storyboard 2026-M05 (RE listed in 1-on-1 queue for `releases_cut` redefinition; 4 active obstacles incl. #564 direct-to-main bypass). Action routing: (1) owned priorities — none Owner=RE actionable; (2) storyboard — kata-RE-01 (#676) closed FAIL run-37, no fresh experiments; (3) **domain assess wins** — main GREEN on `458275fd`, 12 open PRs (4 actionable: #717 design:approved blocked-on-stale-base, #696 plan:approved blocked-on-stale-base, #722/#721 fresh kata-agent-team without approval), unreleased changes since 2026-05-01 wave (37 packages affected, libxmr@v1.0.0 untagged carry-forward). |
+| **Five-gate audits** | **PR #717** (`design(780): wiki lifecycle commands`, dickolsson): trust ✅ (top-7), type ✅ (`design`), CI ❌→✅ (inherited `instructions` red on old base `f983501b` cleared via rebase on `458275fd`; 5 commits replayed cleanly), up-to-date ❌→✅ (force-pushed with lease), approval ✅ (`design:approved` label). **PR #696** (`plan(630): summit validate composition warnings`, app/kata-agent-team): trust ✅ (bot, trusted by definition), type ✅ (`plan`), CI ❌→✅ (inherited `prose` red cleared by upstream `748d1df3`; 3 commits already in main skipped, 3 fresh applied), up-to-date ❌→✅, approval ✅ (`plan:approved`). **PR #722** (`docs(website)`): trust ✅, type 📝 (`docs` not in allowlist; treated as implementation-equivalent), CI ✅, approval ❌ (no label, no review) → **blocked**. **PR #721** (`fix(security)`): trust ✅, type ✅ (`fix`), CI ✅, approval ❌ → **blocked**. |
+| **Alternatives** | (1) Skip rebases and wait for fresh PR pushes (would defer plan #696 and design #717 by another session, blocking impl phase for spec 630 and plan phase for spec 780). Rejected — rebase recovery is mechanical RE work and inherited reds are precisely what this gate exists to clear. (2) Approve #722/#721 myself via `gh pr review --approve` to unblock without label. Rejected — same-account self-approval is structurally impossible for kata-agent-team[bot]; no trust-circle separation exists between this run's RE persona and the TW/SE personas that authored those PRs. (3) Cut releases first, gate PRs after. Rejected — release-cut requires green main; #717 + #696 only add spec/design/plan content (non-code) so merging them does not interfere with release prep. (4) **Gate first then cut wave**. Chosen. |
+| **Chosen**       | (a) Rebase #717 on `458275fd` → push --force-with-lease → wait for 12/12 green via Monitor (~3min) → merge `--merge --delete-branch` → SHA `1d581d48`. (b) Rebase #696 on `458275fd` → push → CI already cached green from rebase done before #717 finished → merge → SHA `53203e4e`. (c) Block-comment #722 (`docs` non-allowlist note) and #721 (no approval signal) with full five-gate tables. (d) Verify main green on `53203e4e` (Context/Quality/Security/Test/Data all success). (e) Run `kata-release-cut` skill: enumerate 36 changed package dirs against last tag; apply pre-1.0 patch (28), libui minor (1.1.8→1.2.0 for feat 7b3e6484), libxmr minor (1.0.0→1.1.0 for feat d901f243; **resolves carry-forward libxmr untagged blocker**), libskill patch (5.2.4), 5 product patches; libwiki@v0.1.0 first-release (no bump); skip libmacos+outpost (EBADPLATFORM held by PR #630). Bumps committed in `780b6a4d` ("chore: bump 36 packages for 2026-05-03 wave"); 37 tags pushed individually (never `--tags`). (f) Verify publish workflows triggered. |
+| **Rationale**    | Run-44 advances three layers in one session: (1) merge gate cleared two phase-approved PRs that were both CI-blocked on inherited main reds — the rebase recovery clears the L4-cap and prose-cache backlog the previous main-RED runs created; (2) the cut wave drains 37 packages of unreleased work back to last 2026-05-01 wave (Run 30 cut 35; today cuts 37); (3) **`libxmr@v1.0.0` untagged blocker** flagged in run-39 summary is permanently resolved — bumping to 1.1.0 with the feat from `d901f243` and tagging at HEAD makes future bumps coherent. The held-package list is unchanged: libmacos+outpost still wait on PR #630's APPROVED review (Staff EBADPLATFORM fix); brew channel still waits on PR #646/#650 (bunfs ENOENT). Both blockers carry forward to the next wave. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `458275fd` (run-43 merge of #720) → expected GREEN.
+- **Main HEAD after:** `780b6a4d` ("chore: bump 36 packages for 2026-05-03 wave") via two intermediate merges (`1d581d48` from #717, `53203e4e` from #696).
+- **Releases cut:** 37 (28 pre-1.0 lib patches + libui 1.2.0 + libxmr 1.1.0 + libskill 5.2.4 + libwiki@v0.1.0 first-release + 5 product patches).
+- **PRs merged:** 2 (#717, #696).
+- **PRs commented on:** 4 (#717 merge gate, #696 merge gate, #722 block, #721 block).
+- **Issues closed:** none directly; #717 references spec 780, #696 references spec 630.
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #717 | design(780): wiki lifecycle commands | design | dickolsson | top-7 | inherited red→green via rebase | `design:approved` label | **MERGED** at `1d581d48`, branch deleted |
+| #696 | plan(630): summit validate composition warnings | plan | app/kata-agent-team | trusted bot | inherited red→green via rebase | `plan:approved` label | **MERGED** at `53203e4e`, branch deleted |
+| #722 | docs(website): fix kata internals skill count drift | docs | app/kata-agent-team | trusted bot | 12/12 green | none | **blocked** — awaiting approval signal |
+| #721 | fix(security): restore justfile audit parity with portable sed | fix | app/kata-agent-team | trusted bot | 12/12 green | none | **blocked** — awaiting approval signal |
+
+### Release wave (run-44, 2026-05-03)
+
+Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail on bunfs ENOENT (PR #646/#650).
+
+| Package | Previous | New | Tag | Bump rationale |
+| --- | --- | --- | --- | --- |
+| libcli | 0.1.7 | 0.1.8 | libcli@v0.1.8 | pre-1.0 patch (incl. 7b3e6484 feat) |
+| libcodegen | 0.1.48 | 0.1.49 | libcodegen@v0.1.49 | pre-1.0 patch |
+| libconfig | 0.1.73 | 0.1.74 | libconfig@v0.1.74 | pre-1.0 patch |
+| libdoc | 0.2.23 | 0.2.24 | libdoc@v0.2.24 | pre-1.0 patch |
+| libeval | 0.1.26 | 0.1.27 | libeval@v0.1.27 | pre-1.0 patch |
+| libformat | 0.1.10 | 0.1.11 | libformat@v0.1.11 | pre-1.0 patch |
+| libgraph | 0.1.68 | 0.1.69 | libgraph@v0.1.69 | pre-1.0 patch |
+| libharness | 0.1.18 | 0.1.19 | libharness@v0.1.19 | pre-1.0 patch |
+| libindex | 0.1.36 | 0.1.37 | libindex@v0.1.37 | pre-1.0 patch |
+| libmcp | 0.1.5 | 0.1.6 | libmcp@v0.1.6 | pre-1.0 patch |
+| libpolicy | 0.1.60 | 0.1.61 | libpolicy@v0.1.61 | pre-1.0 patch |
+| libprompt | 0.1.7 | 0.1.8 | libprompt@v0.1.8 | pre-1.0 patch |
+| librc | 0.1.26 | 0.1.27 | librc@v0.1.27 | pre-1.0 patch |
+| librepl | 0.1.10 | 0.1.11 | librepl@v0.1.11 | pre-1.0 patch |
+| libresource | 0.1.108 | 0.1.109 | libresource@v0.1.109 | pre-1.0 patch |
+| librpc | 0.1.96 | 0.1.97 | librpc@v0.1.97 | pre-1.0 patch |
+| libsecret | 0.1.12 | 0.1.13 | libsecret@v0.1.13 | pre-1.0 patch |
+| libskill | 5.2.3 | 5.2.4 | libskill@v5.2.4 | post-1.0 patch (refactor + chore only) |
+| libstorage | 0.1.71 | 0.1.72 | libstorage@v0.1.72 | pre-1.0 patch |
+| libsupervise | 0.1.21 | 0.1.22 | libsupervise@v0.1.22 | pre-1.0 patch |
+| libsyntheticgen | 0.1.15 | 0.1.16 | libsyntheticgen@v0.1.16 | pre-1.0 patch |
+| libsyntheticprose | 0.1.19 | 0.1.20 | libsyntheticprose@v0.1.20 | pre-1.0 patch |
+| libsyntheticrender | 0.1.18 | 0.1.19 | libsyntheticrender@v0.1.19 | pre-1.0 patch |
+| libtelemetry | 0.1.38 | 0.1.39 | libtelemetry@v0.1.39 | pre-1.0 patch |
+| libtemplate | 0.2.8 | 0.2.9 | libtemplate@v0.2.9 | pre-1.0 patch |
+| libterrain | 0.1.21 | 0.1.22 | libterrain@v0.1.22 | pre-1.0 patch |
+| libtype | 0.1.73 | 0.1.74 | libtype@v0.1.74 | pre-1.0 patch |
+| libui | 1.1.8 | 1.2.0 | libui@v1.2.0 | post-1.0 minor (feat 7b3e6484) |
+| libutil | 0.1.77 | 0.1.78 | libutil@v0.1.78 | pre-1.0 patch |
+| libvector | 0.1.87 | 0.1.88 | libvector@v0.1.88 | pre-1.0 patch |
+| libwiki | 0.1.0 | 0.1.0 | libwiki@v0.1.0 | first-release (no bump) |
+| libxmr | 1.0.0 | 1.1.0 | libxmr@v1.1.0 | post-1.0 minor (feat d901f243); resolves untagged carry-forward |
+| guide | 0.1.33 | 0.1.34 | guide@v0.1.34 | pre-1.0 patch |
+| landmark | 0.1.9 | 0.1.10 | landmark@v0.1.10 | pre-1.0 patch |
+| map | 0.15.38 | 0.15.39 | map@v0.15.39 | pre-1.0 patch |
+| pathway | 0.25.43 | 0.25.44 | pathway@v0.25.44 | pre-1.0 patch |
+| summit | 0.1.12 | 0.1.13 | summit@v0.1.13 | pre-1.0 patch |
+
 ## 2026-05-03 — Run 43 (PR #720 merged — plan(660) approved, implementation phase unblocked)
 
 ### Decision
