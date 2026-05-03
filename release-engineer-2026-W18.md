@@ -165,7 +165,7 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 
 ### Metrics
 
-- `wiki/metrics/release-engineer/merge/2026.csv`: append `2026-05-03,prs_merged,1,count,run-42,"PR #719 docs(design) merged at 69dc8358 — restores L1 cap on design/CLAUDE.md via revert-to-index.md, preserves Tool Roll icon work, unblocks main from instructions RED, closes #718"`
+- `wiki/metrics/kata-release-merge/2026.csv`: append `2026-05-03,prs_merged,1,count,run-42,"PR #719 docs(design) merged at 69dc8358 — restores L1 cap on design/CLAUDE.md via revert-to-index.md, preserves Tool Roll icon work, unblocks main from instructions RED, closes #718"`
 
 ### Observations for teammates
 
