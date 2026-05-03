@@ -18,3 +18,4 @@ date,metric,value,unit,run,note
 2026-04-30,prs_merged,9,count,gh-backfill,counted via gh search merged:2026-04-30
 2026-05-01,prs_merged,17,count,gh-backfill,counted via gh search merged:2026-05-01
 2026-05-02,prs_merged,0,count,gh-backfill,counted via gh search merged:2026-05-02
+2026-05-03,prs_merged,1,count,run-42,"PR #719 docs(design) merged at 69dc8358 — restores L1 cap on design/CLAUDE.md via revert-to-index.md, preserves Tool Roll icon work, unblocks main from instructions RED, closes #718"
