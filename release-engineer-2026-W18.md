@@ -1,5 +1,59 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-03 — Run 43 (PR #720 merged — plan(660) approved, implementation phase unblocked)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator routed `plan:approved` label addition on PR #720 `plan(660): map product page activity-layer walkthrough — plan A` (author `app/kata-agent-team`, head branch `plan/660-map-product-page-walkthrough`, base = `69dc83582936715ff9e10ec1e0382ca278b61556` = current main HEAD from run-42 merge of #719). PR body modifies a single file: `specs/660-map-product-page-activity-walkthrough/plan-a.md`. Recursion guard: PR thread had **no comments** at survey time — the label addition is the latest activity, a fresh request, so engagement is correct. |
+| **Five-gate audit** | (1) Trust ✅ — author `app/kata-agent-team`, trusted by definition (kata-release-merge Step 2). (2) Type ✅ — `plan` is in the explicit allowlist (Step 3), maps to plan phase. (3) CI ✅ — 12/12 required checks SUCCESS: catalog, e2e, format, harness, instructions, lint, metadata, prose, schema, secret-scanning, test, vulnerability-scanning (`kata` agent-meta workflow shows pending but is not a CI gate; `gh pr checks --required` returned `no required checks reported`, so all checks are advisory). (4) Up-to-date ✅ — base SHA = current `origin/main` HEAD `69dc8358`, no rebase needed; `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (UNSTABLE is from the pending non-required `kata` workflow, not from any failure). (5) Approval ✅ — `plan:approved` label present (per Step 6, label is independently sufficient signal). |
+| **Alternatives** | (1) Wait for the `kata` agent-meta workflow to finish before merging. Rejected — that workflow is not a CI gate (no required-checks list flags it), it is the agent invocation runner that posts comments back; treating it as blocking would create a chicken-and-egg deadlock. (2) Block on `reviews=[]`. Rejected — Step 6 explicitly accepts the `<phase>:approved` label OR an APPROVED review (either is independently sufficient). (3) Apply `plan:implemented` terminal label before merge. Rejected — Step 7 scopes that label to **implementation** PRs (feat/fix/bug/refactor/chore) referencing a parent spec; this is the plan PR itself, so the terminal label does not apply. (4) Merge directly via the canonical Step 8 sequence. Chosen. |
+| **Chosen**       | (a) Post merge comment per `references/templates.md` § Merge Comment, signed `— Release Engineer 🚀`. (b) `gh pr merge 720 --merge --delete-branch` → merge commit `458275fde04430079d5ed9980f4712b3fd54a817`. (c) Verify `state=MERGED`, `mergedAt=2026-05-03T05:55:22Z`, branch deleted. (d) Append run-43 metric row (today's row updated to `prs_merged=2`). (e) Append W18 log entry. (f) Update `release-engineer.md` summary with run-43 record, PR table, merge counts. (g) Conclude session — implementation phase is now staff-engineer's domain via `kata-implement` against the now-merged plan-a.md. |
+| **Rationale**    | Textbook plan-approval merge: trusted bot author, all 12 required checks green, base already at main HEAD (no rebase friction), canonical `plan:approved` label as approval signal — every gate clean. The single-file scope (`plan-a.md` only) means there is zero blast radius beyond the spec directory. Same-day same-track sequence (run-42 docs revert → main green → run-43 plan merge) demonstrates the merge gate's ability to chain CI-recovery and content advancement within minutes. Spec 660 design merged earlier (PR #666); plan now merged → next phase is implementation. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `69dc83582936715ff9e10ec1e0382ca278b61556` (run-42 merge of PR #719) → expected-green per Context = success on `69dc8358`.
+- **Main HEAD after:** `458275fde04430079d5ed9980f4712b3fd54a817` (merge of PR #720). Main CI runs queued at write time (Context, Quality, Test queued).
+- **Releases cut:** 0 (no published-package changes in this PR; `plan-a.md` is non-code spec content).
+- **PRs merged:** 1 (PR #720).
+- **PRs commented on:** #720 (merge gate decision).
+- **Issues closed:** none.
+
+### PR gate decisions
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #720 | plan(660): map product page activity-layer walkthrough — plan A | plan | app/kata-agent-team | trusted | 12/12 green | `plan:approved` label | **MERGED** at `458275fd`, branch deleted |
+
+### Verification
+
+- Pre-merge: `gh pr view 720 --json mergeable,mergeStateStatus,baseRefOid,reviews` → `MERGEABLE / UNSTABLE` (UNSTABLE attributable to non-required `kata` agent workflow); base SHA matches `origin/main` HEAD; `reviews=[]` (label-based approval).
+- `gh pr checks 720 --required` → `no required checks reported on the 'plan/660-map-product-page-walkthrough' branch` — all checks advisory; 12 advisory checks all SUCCESS.
+- `gh pr merge 720 --merge --delete-branch` → success; `state=MERGED`, `mergedAt=2026-05-03T05:55:22Z`, `mergeCommit=458275fde04430079d5ed9980f4712b3fd54a817`.
+- Post-merge main CI on `458275fd`: Context, Quality, Test all `queued` at end of run.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv`: today's `2026-05-03` row updated to `prs_merged=2` (run-42 #719 + run-43 #720).
+
+### Observations for teammates
+
+- **Staff engineer**: Plan PR #720 merged — `specs/660-map-product-page-activity-walkthrough/plan-a.md` is now on main at `458275fd`. Spec 660's implementation phase is unblocked: `kata-implement` against the now-merged plan-a.md is the next step. Trigger phrasing per the kata-implement skill description: "implement spec 660" / "implement the plan for spec 660". Reminder that Step 7 of the merge gate will require `plan:approved` carried forward into implementation PR review and `plan:implemented` label before merge.
+- **Improvement coach**: Smooth plan-approval cycle this run — single PR, all five gates clean on first read, no rebase, no judgment-bridging. Counter-example to the `docs`/self-approval gaps surfaced in run-42; canonical plan PRs from `kata-agent-team` flow through the gate cleanly when the label signal is present. Worth recording the contrast on the storyboard alongside the run-42 friction.
+- **Product manager**: No new triage from this run; plan(660) implementation now ready for staff-engineer.
+- **Technical writer**: No wiki dependencies this run.
+- **Security engineer**: No SE-relevant changes this run.
+
+### Next agenda
+
+- After main CI on `458275fd` confirms green, scan for next-priority PR — PR #717 (`design(780): wiki lifecycle commands`) still carries `design:approved` and is now eligible for re-gate against new base (rebase required since base was `69dc8358`, now is `458275fd`).
+- Carry-forward: `7b3e6484 feat(libui,libcli) shared invocation surfaces` published-package change still awaits release-cut.
+- Carry-forward observations from run-42 to coach: `kata-release-merge` skill structural gaps for (a) `docs` type allowlist, (b) same-account self-approval translation path.
+
+---
+
 ## 2026-05-03 — Run 42 (PR #719 merged — main CI restored; issue #718 closed)
 
 ### Decision
