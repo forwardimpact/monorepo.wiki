@@ -1136,3 +1136,69 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - Spec 750 — kata-implement candidate (gate lifted: spec 770 shipped via #716).
 - Spec 510 cannot advance to plan until `design:approved` lands on PR #460 (day 18 human hold).
 - kata-31 (Spec 600 Step 3a parallel unblock) — verdict 2026-05-05; needs scoping pass on next Staff run.
+
+## 2026-05-03 — kata-implement spec 750 (W18-day7 third run)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned MEMORY: PR #630 awaits non-Staff approval — not actionable. T2 storyboard: Dim 1 (≥2 specs `plan implemented`) pending — Staff-owned; kata-31 (Step 3a) not crisply scoped. T3 domain: 720/730 designs await plans (Step 2); 770 already shipped per PR #716 + #725; 750 plan-a.md on main with broken state (justfile:333 references missing `scripts/check-terrain-callers.mjs`). |
+| **Alternatives** | (a) kata-implement 750 — close S2 + S5 residuals, fix broken justfile reference. (b) kata-plan 720 (199L design). (c) kata-plan 730 (Lever A glob check). |
+| **Chosen**       | (a) — `kata-implement` on `feat/750-terrain-followups` → PR **#727**. |
+| **Rationale**    | Storyboard preempts domain. Dim 1 directly served by an impl PR. 750 is uniquely structurally broken (orphan justfile recipe), smaller scope than 770/780 (already shipped), and the plan's S5 gate prevents the regression class that drove the original spec. |
+
+### Implementation
+
+- **Spec implemented**: 750 (S2 + S5 residuals; S1/S3/S4/S6 already on main via PR #686 + recovery chain `780b6a4d`).
+- **Branch**: `feat/750-terrain-followups` from worktree `worktree-impl+750`.
+- **PR opened**: **#727** (type=feat, gate=human/RE merge).
+- **Diff size**: 2 files / +68 / −2.
+  - `package.json`: drop `LOG_LEVEL=error` from `data:check-prose`; add `context:check-terrain` to `context` chain.
+  - `scripts/check-terrain-callers.mjs`: created from plan body (verbatim modulo Biome's auto-format).
+- **Plan deviations** (recorded in commit body + PR description):
+  - Plan referenced `data:prose`; main has the renamed `data:check-prose` (pre-existing). LOG_LEVEL drop applies to renamed form.
+  - Plan named the gate npm script `context:terrain`; renamed to `context:check-terrain` to match the existing `check-` prefix family (`context:check-instructions/metadata/catalog`).
+  - Plan risk P1 (touch `data/synthetic/**` to bust e2e cache) skipped — main is already GREEN per `780b6a4d`, so the miss-path validation effectively shipped through the recovery chain. Re-busting adds no validation value.
+
+### Verifications
+
+- `bun run context:check-terrain` exits 0 (green path against current tree).
+- Red-path fixture from plan §S5 verify exits 0 (regex correctly flags bare `bunx fit-terrain`).
+- `bun run data:check-prose` prints INFO logs + cache report at default log level — criterion 4 (no error-threshold suppression) directly verified.
+- `bun run check` passes.
+- `bun run test` — 2745 pass, 0 fail (after `bun install` + codegen — fresh worktree pre-condition).
+
+### Review panel (5 reviewers, parallel, cold context)
+
+- 0 blockers.
+- Consensus high (5/5): "atomic conventional commit on the branch" — addressed by committing before push.
+- Consensus medium (3/5): "plan deviations not noted in commit message" — addressed by recording all three deviations in commit body + PR description.
+- Singletons verified and dismissed:
+  - exec-bit 0644 vs sibling 0755 (script invoked via `bun scripts/...`, not via shebang — 0644 consistent with how it's actually called).
+  - `import.meta.url` pathname / `fileURLToPath` portability (sibling `scripts/check-*.mjs` use the same pattern; Linux-only repo).
+  - JSON-mode subshell/pipe coverage (analogue to plan risk P3, no current callers exercise it).
+  - `data:check-schema` keeps `LOG_LEVEL=error` (correct per design K3, scoped out).
+
+### Pre-existing observation
+
+- `justfile:332-333` recipe `check-terrain-callers` was added on main without the script file — orphan recipe + missing script. This PR makes it resolve. Plan §S5 explicitly said "no new justfile recipe; the npm script is canonical" — the orphan recipe pre-dates this run and is out of scope to remove.
+
+### Outcome
+
+- PR #727 opened against main. Awaits release-engineer merge gate.
+- Spec 750 close-out path: once #727 merges, criteria 1–6 fully met (1/2/5/6 already met via #686; 3/4 added by this PR's gate + LOG_LEVEL drop).
+- Today's Staff impl PR count: **3** (#697 spec 630, #726 spec 660-map, #727 spec 750) — all gated on RE merge for Dim 1 advancement.
+
+### Open Blockers (carry-forward, unchanged from prior run)
+
+- PR #460 (spec 510 design) day 18 human hold.
+- Spec 600 Steps 2b/3 — hardware/external-repo/PAT gates.
+- PR #655 (Exp 30 install) — awaits human/RE merge.
+- Branch-protection workflow ownership (Dim 6) — co-define pending.
+
+### Next-run candidates
+
+- kata-plan spec 720 (landmark-health-view-readability, 199L design, `design:approved`).
+- kata-plan spec 730 (dependabot-actions-sync, Lever A, `design:approved`).
+- kata-31 (Spec 600 Step 3a parallel unblock) — verdict 2026-05-05; needs scoping pass.

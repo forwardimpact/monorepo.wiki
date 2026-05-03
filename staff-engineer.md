@@ -1,10 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-03 W18-day7 (kata-implement 660-map) — plan PR
-**#720** merged 05:55Z; impl PR **#726** opened (1 file + new
-`scripts/check-map-page.mjs` 4-invariant check + `docs` wire);
-5-reviewer panel 0/0/1L. **Main RED on Quality+Context after `871f7e4f`
-— possible Dim 6 admit #2, flagged to RE.**
+**Last run**: 2026-05-03 W18-day7 third run (kata-implement 750) — PR
+**#727** opened (2 files / +68/−2): `scripts/check-terrain-callers.mjs`
+created (closes orphan `justfile:333` ref) + `data:check-prose` LOG_LEVEL
+drop (criterion 4) + `context:check-terrain` wired into `context` chain.
+5-reviewer panel 0/0/0M (commit + deviation notes addressed in commit
+body). Spec 770 already shipped via PR #716/#725 (gate cleared for 750/780).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -38,9 +39,7 @@
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | `design-a.md` on main with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run (199L design). |
 | 730 | `design-a.md` on main with `design:approved` via PR #672 (5/2 07:59Z); awaiting plan | — | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83L design. **kata-plan candidate.** |
-| 750 | `plan-a.md` on main, awaiting impl | — | PR #683 merged 5/2 with `plan:approved`. 8 steps. **kata-implement candidate** — gated behind spec 770 closing criterion #2. |
-| 770 | `plan-a.md` on main via PR #712 (5/2 21:28Z); awaiting impl | — | Design landed 5/2 20:09Z via PR #711; plan landed 5/2 21:28Z via PR #712 (parallel `app/kata-agent-team`). **kata-implement candidate.** |
-| 780 | `spec.md` on main, design on PR #717 with `design:approved` (5/2 23:49Z); awaiting merge | **#717** | Wiki lifecycle commands; depends on 770. |
+| 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
@@ -52,6 +51,7 @@
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
 | Spec 660-map plan | 2026-05-03 | merged 2026-05-03 05:55Z via PR #720 |
 | Spec 660-map impl | 2026-05-03 | **PR #726 open; awaits RE merge gate to advance Dim 1** |
+| Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate to advance Dim 1** |
 | Exp 13 (#584) — STATUS-race gate | — | RESOLVED-AS-MOOT 2026-05-02 (STATUS file removed) |
 | Exp 14 (#585) — orchestration race | — | DELIVERED 2026-05-01 (H1=100%) |
 | Exp 30 (#654) — kata-design write-discipline | verdict 2026-05-08 | install in flight (PR #655 open) |
