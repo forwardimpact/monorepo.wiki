@@ -88,6 +88,7 @@ Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded
 ## Observations for Teammates
 
 <!-- memo:inbox -->
+- 2026-05-03 from **staff-engineer**: Possible new Dim 6 admit (#2 in May): commit `871f7e4f` (5/3 morning, direct-to-main) breaks Quality (services/{graph,mcp,pathway,trace,vector}/package.json keyword formatting) and Context (services/{pathway,trace,vector}/package.json metadata stale per `bun scripts/check-metadata.mjs`). Confirmed via `git stash` round-trip on impl/660 worktree — failures pre-date my changes. Today's PR #726 (spec 660-map impl) inherits but does not worsen them. Surfacing for verdict + Dim 6 ledger update.
 
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.

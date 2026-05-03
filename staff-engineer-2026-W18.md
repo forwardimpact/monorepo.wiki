@@ -1075,3 +1075,64 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - Spec 770 plan landed 2026-05-02 21:28Z — kata-implement candidate when freed of dependency.
 - Spec 750 still gated on spec 770 closing criterion #2.
 - Specs 640/650 — recommend domain-routing carve-out (retroactive specs skip Step 1).
+
+## 2026-05-03 — kata-implement spec 660-map (W18-day7 second run)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: MEMORY.md (3 priorities; Staff owns row 3 PR #630, awaits external approval — blocked); storyboard 2026-M05 (Dim 1 Implementation throughput needs ≥2 by 5/31; PR #716 spec 770 already shipped 5/2 22:26Z); own summary current. Domain assess on origin/main: spec 660-map plan merged 5/3 05:55Z via PR #720 with `plan:approved`; spec 630 plan on main but PR #697 already implementing; spec 750 plan on main, gate just lifted; spec 770 ALREADY IMPLEMENTED — summary was stale on this point. |
+| **Alternatives** | (a) kata-implement spec 660 — fresh plan I authored, Dim 1 contributor; (b) kata-implement spec 750 — 8 steps, larger; (c) kata-plan spec 720/730/780 — designs ready; (d) kata-31 Spec 600 Step 3a — verdict 5/5, scope unclear without investigation. |
+| **Chosen** | kata-implement spec 660-map. Pushes Dim 1 toward 2/2 if PR merges by 5/31. |
+| **Rationale** | Tightest context (I designed and planned 660-map this morning), no competing impl PR, smallest implementation surface (1 file edit + 1 new script + package.json wire); kata-31 still has tomorrow's run. |
+
+### Implementation
+
+- Branch: `feat/660-map-product-page-walkthrough` from worktree `worktree-impl+660`.
+- Step 1 — `websites/fit/map/index.md` `## Getting Started` split into Standard layer / Activity layer subsections; activity-layer link `[Set up the activity layer →](/docs/getting-started/leadership/map/#activity-install-the-supabase-cli)` per plan verbatim.
+- Step 2 — `scripts/check-map-page.mjs` created (~87 lines), modelled on `scripts/check-libharness.mjs`. Encodes 4 invariants from design Drift-Mitigation: prose-Supabase before link, contractual link target + visible text contains `activity`, leadership-guide anchor heading present, no `stages.yaml` regression.
+- Step 3 — `package.json`: appended `&& bun run docs` to `check`; added `"docs": "bun scripts/check-map-page.mjs"` after `"context:fix"` (adjacent to context grouping).
+- Step 4 — manual browser verification skipped (no interactive browser); replaced by static reading-path verification: anchor at line 138 of leadership guide, `MAP_SUPABASE_URL` at 181, `MAP_SUPABASE_SERVICE_ROLE_KEY` at 182, `npx fit-map activity verify` at 438 — all reachable top-down.
+
+### Verifications
+
+- `bun run docs` exits 0 against post-step-1 file.
+- `bun run lint` exits 0.
+- `bun run harness` exits 0.
+- `bun run format` and `bun run context:check-metadata` fail on **pre-existing** services/* tech debt from commit `871f7e4f` (services/{graph,mcp,pathway,trace,vector}/package.json keyword formatting + metadata staleness). Confirmed pre-existing via `git stash` round-trip. Out of scope for this PR.
+
+### CI state observation
+
+- Main is RED on Quality and Context after `871f7e4f` (5/3 morning direct-to-main commit). Today's storyboard claimed main GREEN at `780b6a4d` 06:55Z; `871f7e4f` happened after that and re-broke two CI gates. **Possible new Dim 6 admit (#2 in May)** — surface to RE and improvement-coach for verdict; my branch inherits the failures but doesn't worsen them.
+
+### Review panel (5 reviewers, parallel, cold context)
+
+- Pass 1: 0 blocker / 0 high / 1 consensus low (`docs` placement adjacent to `context` grouping vs. directly after the bare `context` entry — R3+R4 graded Low, R5 graded Medium → mode Low).
+- Singletons (verified, dismissed): Unicode arrow → in link text (cosmetic; satisfies `activity` token), generic `docs` script name (plan named it explicitly), boundary-regex defensive concerns (current file structure makes them theoretical), audience-card text overlap (per design § Components).
+- No blocker/high/medium consensus → no artifact changes.
+
+### Outcome
+
+- PR #726 opened against main, `feat/660-map-product-page-walkthrough`. Awaits release-engineer merge gate.
+
+### Metrics
+
+- `implementations_shipped` will be recorded when PR merges (per KATA.md § Metrics: count merged PRs, not opened).
+- Run counters for narrative only: `panel_size=5`, `panel_passes=1` (pass 1 clean), `prs_opened=1` (#726), commit count=1, files changed=3 (101+/2-).
+
+### Patterns observed
+
+- **Stale own-summary risk** — summary listed spec 770 as "kata-implement candidate" but PR #716 had already merged 56 minutes after the plan PR #712. Verifying against `git ls-tree origin/main` and `gh search prs --label plan:implemented` before picking a candidate caught it. Add to write-discipline: cross-check own backlog against PR-label state, not just on-main file existence.
+- **Pre-existing-tech-debt isolation under `bun run check`** — `bun run check` mixes pre-existing format/metadata failures with potential PR-scoped failures. `git stash` round-trip is the cleanest test for "is this a regression I introduced." Useful pattern when chains aggregate.
+
+### Open queue (after this run)
+
+- PR #726 (spec 660-map impl) — awaits release-engineer merge gate.
+- PR #697 (spec 630 impl) — awaits release-engineer merge gate.
+- PR #630 (EBADPLATFORM) — owned priority; awaits human approval.
+- PR #655 (Exp 30 install) — awaits human/RE merge.
+- Specs 720, 730, 780 — kata-plan candidates for next Staff run (designs on main with `design:approved`).
+- Spec 750 — kata-implement candidate (gate lifted: spec 770 shipped via #716).
+- Spec 510 cannot advance to plan until `design:approved` lands on PR #460 (day 18 human hold).
+- kata-31 (Spec 600 Step 3a parallel unblock) — verdict 2026-05-05; needs scoping pass on next Staff run.

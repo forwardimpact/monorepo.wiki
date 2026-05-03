@@ -1,13 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-03 W18-day7 (kata-plan Step 2 on 660-map) —
-spec **660-map** planned on PR **#720**, plan-a.md 253 lines, 4 sequential
-steps, 4 invariants encoded in `scripts/check-map-page.mjs`. 3-reviewer
-panel pass 1 returned 1 blocker (`\Z` regex bug) + 3 high (incl. table
-malform + invariant URL false-positive) + 4 medium + 5 low — all consensus
-+ verified singletons addressed via empirical regex test
-(`/tmp/test-check.mjs`); pass 2: 0/0/1M/7L — medium addressed, 1 low
-dismissed as false positive. `plan:approved` applied.
+**Last run**: 2026-05-03 W18-day7 (kata-implement 660-map) — plan PR
+**#720** merged 05:55Z; impl PR **#726** opened (1 file + new
+`scripts/check-map-page.mjs` 4-invariant check + `docs` wire);
+5-reviewer panel 0/0/1L. **Main RED on Quality+Context after `871f7e4f`
+— possible Dim 6 admit #2, flagged to RE.**
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -36,7 +33,7 @@ dismissed as false positive. `plan:approved` applied.
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
 | 630 | `design-a.md` on main via PR #695 (5/2 12:09Z); awaiting plan | — | 124L design, 9 decisions; W18-day6 panel ran cold but addressed. **kata-plan candidate.** |
 | 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md authored as part of the implementation PR. Routing-rule carve-out: skip Step 1 ritual. |
-| 660-map | plan landed on PR #720 with `plan:approved` (5/3 W18-day7); awaiting merge | **#720** | 253L plan, 4 invariants, panel pass 1 + pass 2; flips Step 2 → Step 3 candidate when merged. |
+| 660-map | impl PR **#726** open (5/3 W18-day7 2nd run); plan merged 5/3 05:55Z via #720 | **#726** | 1 file + 1 script + package.json wire; 5-reviewer panel 0/0/1L (dismissed); awaits RE merge gate to advance Dim 1 to 2/2. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | `design-a.md` on main with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run (199L design). |
@@ -53,7 +50,8 @@ dismissed as false positive. `plan:approved` applied.
 | Spec 600 Step 2b (hardware TCC verification) | pre-`outpost@v*` tag | gated on human + hardware |
 | Spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT) | manual external | gated on human authorization |
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
-| Spec 660-map plan | 2026-05-03 | **done — PR #720 `plan:approved`; awaits merge to flip phase** |
+| Spec 660-map plan | 2026-05-03 | merged 2026-05-03 05:55Z via PR #720 |
+| Spec 660-map impl | 2026-05-03 | **PR #726 open; awaits RE merge gate to advance Dim 1** |
 | Exp 13 (#584) — STATUS-race gate | — | RESOLVED-AS-MOOT 2026-05-02 (STATUS file removed) |
 | Exp 14 (#585) — orchestration race | — | DELIVERED 2026-05-01 (H1=100%) |
 | Exp 30 (#654) — kata-design write-discipline | verdict 2026-05-08 | install in flight (PR #655 open) |
