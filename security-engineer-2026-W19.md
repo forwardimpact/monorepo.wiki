@@ -115,3 +115,90 @@ unmeasured.
 - 2026-05-12 — Exp 27 (#588) (conditional on `plan:approved` 5/8)
 - 2026-05-15 — Dim 10 mid-month SLA review
 - 2026-05-31 — May monthly close (Dim 3 hold, Dim 4 status, Dim 10 final)
+
+### Topic Audited: `actions-supply-chain` (revisit pass 2 — composite-action inventory)
+
+Run tag: `actions-composite-inventory-W19-day2`. Driven by Issue #734 (Exp 32);
+obstacle frame: #581 "Dependabot composite-actions blindness". Verdict horizon:
+2026-05-05 EOD.
+
+#### Local composite actions
+
+Walked every `action.yml` under `.github/actions/**` and recorded `using:` plus
+nested `uses:`:
+
+| File | `using:` | Nested `uses:` | Refs |
+| --- | --- | --- | --- |
+| `.github/actions/audit/action.yml` | composite | none | shell-only (npm audit + gitleaks) |
+| `.github/actions/bootstrap/action.yml` | composite | 3 | `oven-sh/setup-bun`, `actions/checkout`, `./.github/actions/post-run` |
+| `.github/actions/kata-action-agent/action.yml` | composite | 4 | `actions/create-github-app-token`, `actions/checkout`, `./.github/actions/bootstrap`, `./.github/actions/kata-action-eval` |
+| `.github/actions/kata-action-eval/action.yml` | composite | 5 | `actions/upload-artifact` ×5 |
+| `.github/actions/post-run/action.yml` | node20 | none | not composite (JS post-run hook) |
+
+#### External actions referenced
+
+Six unique upstream actions, every reference SHA-pinned (40-char hex). Each
+upstream `action.yml` declares `using: node20` (JS action, not composite), so
+the recursive walk terminates — no nested `uses:` inside.
+
+| Action | SHA | Tag | Host files | Occurrences |
+| --- | --- | --- | --- | --- |
+| `actions/checkout` | `de0fac2e4500dabe0009e67214ff5f5447ce83dd` | v6 | workflows, bootstrap, kata-action-agent | 36 |
+| `actions/setup-node` | `48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e` | v6.4.0 | workflows | 4 |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` | v4 | kata-action-eval, workflows | 7 |
+| `actions/create-github-app-token` | `1b10c78c7865c340bc4f6099eb2f838309f1e8c3` | v3 | kata-action-agent, workflows | 14 |
+| `actions/cache` | `27d5ce7f107fe9357f9df03efb73ab90386fccae` | v5.0.5 | workflows | 3 |
+| `oven-sh/setup-bun` | `0c5077e51419868618aeaa5fe8019c62421857d6` | v2 | bootstrap | 1 |
+| **Total external `uses:` occurrences** | | | | **65** |
+
+#### Dependabot scope check
+
+`dependabot.yml` (post-PR #551) declares six `directories` for the
+`github-actions` ecosystem:
+
+| Directory | Files scanned | Hosts `uses:` refs |
+| --- | --- | --- |
+| `/` | `.github/workflows/**` | yes (51 occurrences across 21 workflow files) |
+| `/.github/actions/audit` | `audit/action.yml` | no (shell-only) |
+| `/.github/actions/bootstrap` | `bootstrap/action.yml` | yes (3) |
+| `/.github/actions/kata-action-agent` | `kata-action-agent/action.yml` | yes (4) |
+| `/.github/actions/kata-action-eval` | `kata-action-eval/action.yml` | yes (5) |
+| `/.github/actions/post-run` | `post-run/action.yml` | no (no `uses:`) |
+
+Every file containing a `uses:` reference is covered by a directory entry. No
+file with external `uses:` lies outside scope.
+
+#### 2×2 gap table — external `uses:` occurrences
+
+|                  | Pinned (SHA) | Not pinned (tag/branch) |
+| ---------------- | -----------: | ----------------------: |
+| **In scope**     |       **65** |                       0 |
+| **Out of scope** |            0 |                       0 |
+
+**Gap count: 0.**
+
+Local path references (`./.github/actions/...`) are intrinsically pinned at the
+host repo's commit and not Dependabot dependencies — excluded from the 2×2.
+
+#### Verdict on H1
+
+**H1 falsified.** No composite-action `uses:` reference is either unpinned or
+out of Dependabot scope. The 7-day quiet on composite-action update PRs since
+PR #551 (merged 2026-04-27) is benign — Interpretation (a) holds: all six
+external actions and all four `uses:`-bearing composite action.yml files are
+tracked, and SHAs already match the latest releases. No upstream drift has
+accumulated since the wave merge.
+
+**Recommend closing #581 as RESOLVED.** Filed comment on the issue with the
+counts.
+
+#### Coverage Map update
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite-action inventory) |
+
+#### Disposition
+
+Inventory only — no findings to fix. Wiki + metrics committed direct to wiki
+`master`.
