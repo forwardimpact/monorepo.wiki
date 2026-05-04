@@ -8,3 +8,5 @@ date,metric,value,unit,run,note
 2026-05-02,designs_in_backlog,2,count,W19-day1-760-design,unchanged; 760 was newly-arrived domain-step-1 (not previously counted), 630/640/650 remain
 2026-05-02,designs_drafted,1,count,W19-day1-770-design-eve,spec 770 design-a.md merged via PR #711 design:approved
 2026-05-02,designs_in_backlog,2,count,W19-day1-770-design-eve,specs with spec.md on main and no design-a.md after spec 770 advanced; remaining 640 + 650 (700 on open PR #607; 780 depends on 770)
+2026-05-04,designs_in_backlog,2,count,W19-day1-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/2 close; 640 + 650 remain (700 open PR #607; 780 depends on 770)
+2026-05-04,designs_drafted,0,count,W19-day1-storyboard,no design-a.md PRs created 2026-05-04 as of 08:40Z; emission surface still insufficient_data (n≈5)
