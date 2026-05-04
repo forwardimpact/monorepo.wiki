@@ -202,3 +202,57 @@ counts.
 
 Inventory only — no findings to fix. Wiki + metrics committed direct to wiki
 `master`.
+
+### Topic Audited: `app-security-services` (revisit pass 1)
+
+Run tag: `W19-day1-services`. Sole oldest at 11+ days (last 2026-04-23). OWASP
+Top 10 sweep across all five services: graph (66+21 LOC), mcp (181+27 LOC),
+pathway (278+43+386 LOC), trace (61+19 LOC), vector (45+38 LOC) — 1165 LOC
+total, read in full.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 730 packages audited |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `services/mcp/index.js:40` — `isAuthorized()` compares `req.headers.authorization` to `\`Bearer ${expectedToken}\`` with `===`. JS string `===` short-circuits at the first byte mismatch, so an attacker on the same network as the MCP HTTP listener (default `0.0.0.0:3005`) can extract the token byte-by-byte via timing oracle. Service-level Bearer is the only auth gate. | low | **Fixed** — replaced with `crypto.timingSafeEqual` after `length` check; rejects non-string `authorization` values (defensive against array-shaped headers from a malicious proxy). Function exported and existing tests rewritten to call the real function instead of inlining the comparison (5 tests now cover: missing, wrong, length-mismatch, non-string, valid). |
+
+#### Observations (not findings)
+
+- `services/mcp/index.js:70` — `sessions` Map is unbounded for authenticated
+  callers. Idle sweep at 30 minutes. A token-holding attacker could OOM the
+  server. **Out of threat model** — assumes token compromise. Defence-in-depth
+  cap could be added later if the trust boundary tightens.
+- `services/vector/server.js:18-19` — `EMBEDDING_BASE_URL` env var defaults to
+  `http://localhost:8080`. SSRF surface only if attacker controls env, which
+  implies they already have process access. **Process hygiene, not security.**
+- `services/pathway/index.js:139,234,265,83,89` — error messages echo back
+  request IDs (`discipline=…`, `level=…`). The IDs are user input being
+  reflected; not sensitive data. Standard validation-error pattern. **No
+  finding.**
+- `services/pathway/src/serialize.js` — all string content flows through
+  `n3.literal()`/`namedNode()` which handle Turtle escaping. IDs are validated
+  via `#findDiscipline`/`#findLevel`/`#findTrack` lookups before use.
+- `services/graph/index.js:51,29,63` — read-only RPCs over gRPC. No size limit
+  on results, but gRPC's default 4MB message cap bounds blast radius. Threat
+  model excludes the gRPC peer.
+- `services/trace/index.js:34` — `RecordSpan` accepts arbitrary span size,
+  bounded by gRPC message cap. `QuerySpans` requires at least one filter
+  (line 46-48) — good.
+
+#### Coverage Map update
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+
+#### Disposition
+
+Single LOW fix on `fix/security-audit-2026-05-04-mcp-timing-safe` — independent
+branch from `main` per skill protocol.
