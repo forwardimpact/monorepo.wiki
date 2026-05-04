@@ -55,12 +55,14 @@ from wiki/metrics/. Always numbers, not narratives._
 _Status changes since 5/3 morning refresh._
 
 - **SE Exp 31 (#675) horizon-day hold confirmed (5/4).** Issue closed PASS on 5/2 08:06Z (n=17, μ=1.5, UPL=6.1, no signals; latest=0). Today's snapshot — `findings_count` latest=2 (2026-05-04), n=17, status=`predictable`, no signals — confirms the hold persists across the 5/4 verdict horizon. Moved Exp 31 from Active to Concluded.
+- **⚠️ Dim 6 admit #2 confirmed: `871f7e4f` 5/3 13:50Z** (services CLAUDE.md direct push, no PR — verified `gh api /commits/871f7e4f/pulls` returned `[]`). Quality CI: `metadata`+`format` failed at admit; current main (`e3231796`) still has `catalog` check failing. **Dim 6 May ledger 2/0 — soft-recovery to GREEN previously claimed on `780b6a4d` 5/3 06:55Z is no longer the latest state.** Surfaced via Staff inbox memo + verified.
+- **⚠️ Dim 5β reframed BLOCKED: PR #460 CLOSED-without-merge 2026-05-03 10:35:44Z** (created 4/21; never merged). Spec 510 design approval requires a new PR or a reframed approval path. TW inbox memo flagged the storyboard staleness; verified via `gh pr view 460`.
 - **Status mix essentially unchanged from 5/3 afternoon: 4 predictable · 6 signals_present · 1 insufficient_data.** Predictable: SE/`findings_count` (audit, n=17, latest=2), Staff/`findings_count` (trace, n=20, latest=0), RE/`prs_merged` (n=20, latest=4), TW/`summary_corrections` (n=24, latest=2). Signals_present: PM/`issues_triaged` (n=27 — slot-6 outlier still in window), Staff/`specs_drafted` (n=20), Staff/`implementations_shipped` (n=20), SE/`prs_actioned` (n=22), RE/`releases_cut` (n=26), TW/`errors_found` (n=29). Insufficient_data: PM/`issues_created` (n=4 — last row 5/2).
 - **RE `releases_cut` post-wave reset (5/4 = 0).** After 5/3 slot-23=37 wave (36-package bump on `780b6a4d`), today's row is 0; `xRule1` (slots 20+23) and `xRule2` (slots 1–16) signals persist by structure of the n=26 window. Series rebaselines as wave slots age out.
 - **PM `issues_triaged` n grew 21→27** between 5/3 and 5/4 (multiple intra-day rows for triage/eval activations). Status still signals_present from slot-6 `gh-backfill` outlier, which has not yet aged out of n=20-effective Wheeler analysis window.
 - **kata-design backlog/drafted now visible as XmR-tracked (n=4–5 rows, 5/2 only) — `insufficient_data`.** New emission surface from post-PR-#716 tooling. Open question carries forward to Staff: are these in or out of the canonical-11 frame, or do they replace one of the existing surfaces?
-- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 14 at human gate.
-- **Dim 6 May ledger holds at 1 admit / target 0.** No new admits 5/3→5/4. Main remained GREEN (`780b6a4d` 5/3 06:55Z forward).
+- **Dim 5β** — see ⚠️ above (PR #460 closed-without-merge 5/3).
+- **Dim 6** — see ⚠️ above (admit #2 = `871f7e4f` 5/3; ledger 2/0).
 - Realistic Dim 2 (≥6/11 predictable) budget for 5/31 unchanged: 4 today + Staff spec/impl rolling out W17 wave (~5/4–5/7) + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out) → tight 6/11 path. SE Exp 31 horizon-day confirmation does **not** add a new predictable; SE/`findings_count` was already counted.
 
 ### product-manager — backlog
