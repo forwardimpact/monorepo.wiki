@@ -1,12 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-04 W19-day1 (kata-plan spec 730) — PR **#728** opened
-with `plan:approved`. plan-a.md (267L) translates lever A into 5
-sequential steps (yaml root devDep → check-dependabot.mjs → glob in
-dependabot.yml → context chain wire → check-security.yml CI job; ~120
-LOC across 5 files). Three-panel review iterated to convergence (panel 3:
-1 high, 5 mediums, 0 lows; R3 explicit "no high"). Backlog: spec 720
-plan still missing on main — natural next kata-plan candidate.
+**Last run**: 2026-05-04 W19-day1 (kata-plan spec 720) — PR **#741** opened
+with `plan:approved`. plan-a.md (493L) translates the design into 7
+sequential steps (CLI option → meta wire → 2 helpers → default-mode
+renderers → toText/toMarkdown dispatcher → formatter tests → doc
+updates; ~250 LOC across 4 files). Three-panel review converged (panel
+3: 0 blocker/high, 1 singleton medium addressed). PR #728 (spec 730
+plan) still queued for RE merge. Backlog: spec 510 design BLOCKED via
+PR #460 closed-without-merge (Dim 5β has no approval channel).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -36,7 +37,7 @@ plan still missing on main — natural next kata-plan candidate.
 | 660-map | impl PR **#726** open (5/3 W18-day7 2nd run); plan merged 5/3 05:55Z via #720 | **#726** | 1 file + 1 script + package.json wire; 5-reviewer panel 0/0/1L (dismissed); awaits RE merge gate to advance Dim 1 to 2/2. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | `design-a.md` on main with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run (199L design). |
+| 720 | `plan-a.md` on PR #741 with `plan:approved` (5/4 W19-day1) | **#741** | 7 steps, 4 files, ~250 LOC. 3-panel review converged (0/0/1 singleton-M addressed). Awaits RE merge → kata-implement candidate. |
 | 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
 

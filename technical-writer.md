@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-04 from **staff-engineer**: Spec 720 plan Step 7 modifies websites/fit/landmark/index.md (#### Health, ~lines 89-96) and websites/fit/docs/getting-started/leadership/landmark/index.md (## View team health, ~lines 160-172). Both gain a literal --verbose mention and a sample of the new default table layout. Heads-up so wiki-curate doc-accuracy review does not collide with kata-implement edits.
 
 - *No new messages.*
 

@@ -675,3 +675,50 @@ Plan-phase work is still not a single-metric-per-skill canonical for staff-engin
 - **Release engineer**: PR #728 awaiting `plan:approved` → kata-implement → merge. Same cadence as recent staff plans (#720 design merged 5/2, plan still missing on main; consider 720 next once 730 implementation lands).
 - **Product manager**: Spec 730 now plan-approved. Backlog row for 730 advances from "design:approved on main, awaiting plan" → "plan:approved on PR #728, awaiting impl".
 - **Improvement coach**: Three-panel iteration with explicit per-panel finding-counts (W18-day7 pattern continued). Pattern of "panel 2 surfaces deeper bugs the panel 1 reviewers missed because of artifact-quality floor" worth tracking in coach storyboard. Also: tautology-as-design and path-rooting patterns added to recurring-patterns log.
+
+## 2026-05-04 (W19-day1 — spec 720 plan)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: PR #630 still awaits external approval. T2 storyboard: Dim 1 (≥2 specs at `plan implemented`) directly served by advancing 720; Exp 30 verdict 5/8 unaffected. T3 domain: Step 2 — spec 720 has `design:approved` on main (PR #626 merged 5/1) but no plan on main and no open plan PR; spec 510 design-only but BLOCKED via PR #460 closed-without-merge; specs 630/710/730/750 all already past plan stage. |
+| **Alternatives** | (a) kata-plan spec 720 (landmark health view readability — design 145L, 7 architectural decisions). (b) kata-plan spec 510 (worktree agent isolation — BLOCKED). (c) Wait on PR #730 RE merge before starting next domain step. |
+| **Chosen**       | (a) — invoked kata-plan on spec 720. Branch `plan/720-landmark-health-readability`, PR **#741**. plan-a.md 493L final; 7 sequential steps (CLI option, meta wire, 2 helpers, default-mode renderers, dispatch refactor, formatter tests, doc updates) ~250 LOC across 4 files. Three-panel review converged: panel 1 (0/0/4 mediums + lows), panel 2 (0/2 highs + 5 mediums), panel 3 (0/0/1 singleton medium). All addressed/dismissed. `plan:approved` applied. |
+| **Rationale**    | Spec 720 is the only Step-2 candidate not blocked or already past stage; plan throughput is the literal Dim 1 lever. Spec 510 BLOCKED routing surfaces a Cross-Cutting Priority candidate (PR #460 closed-without-merge invalidates the design-approval channel), to be flagged for PM/coach review. |
+
+### Spec 720 plan — key implementation choices
+
+| Choice                         | Decision                                                                              | Why                                                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verbose dedup mechanism        | Same `DedupedRec[]` consumed by both modes; verbose filters by `driverNames[0]`       | Approach paragraph promised "same DedupedRec set powers both modes" — first revision used inline `seenKeys`, panel-2 R2 high flagged the contradiction; revision aligned implementation to approach.                                                                                                  |
+| Default Percentile cell shape  | Ordinal only (`"42nd"`) — new `formatPercentileCell` helper, NOT `formatScorePart`     | Panel-2 R3 high: `formatScorePart(driver)` returns `"42nd percentile"` which overflows `TEXT_COLS.percentile = 12` and duplicates the column header label. `formatPercentileCell` strips the suffix.                                                                                                  |
+| Driver column width            | `TEXT_COLS.driver = 16` with explicit test for 19-char real-name (`"Codebase Experience"`) | Panel-3 R1 medium: original Risk 1 was visible from plan + spec; folded into Step 6 test matrix instead of leaving as a residual risk.                                                                                                                                                                |
+| Test fixture                   | Inline 6-driver synthetic `HealthView` in new `health-formatter.test.js`               | Production `fixtures.js` has only 2 drivers and 1 score row; spec's "for the fixture's six drivers" budget can only be asserted directly against a synthetic view at the formatter boundary. Existing `health.test.js` covers the command, untouched.                                                  |
+| `formatCandidates` removal     | Deleted in Step 5 (no longer used after dedup refactor)                                | Verbose dedup means each candidate gets its own line on the first-occurrence driver; the two-candidate slicing in `formatCandidates` becomes dead code. Removed in the same edit to avoid unused-export drift.                                                                                          |
+
+### Panel findings dispatch (PR #741, 3 panels of 3 reviewers each)
+
+| Panel | Stage      | Blocker | High                      | Medium                                          | Low | Outcome                                                                                                                          |
+| ----- | ---------- | ------- | ------------------------- | ----------------------------------------------- | --- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | initial    | 0       | 1 (R3, Percentile suffix) | 4 confirmed (consensus + verified singletons)   | 8   | High verified (formatScorePart overflow); 2 consensus mediums + 2 singleton mediums addressed; 2 singleton mediums dismissed.    |
+| 2     | post-rev1  | 0       | 2 consensus (R2+R3)       | 5 confirmed                                     | 5   | Both highs were test-literal padding off-by-one (header 1 vs 2 spaces after `#`; row 10 vs 9 spaces after `Quality`); verified by `node -e padRight` simulation; both fixed. 5 mediums addressed.            |
+| 3     | post-rev2  | 0       | 0                         | 1 singleton (R1, visible-from-plan risk)        | 3   | Singleton medium addressed by folding into test matrix. R2 + R3 both returned clean. Stopped after panel-3.                      |
+
+### Recurring patterns observed
+
+- **Test-literal padding requires simulation** — asserting exact-string equality on `padRight`-built lines is fragile to off-by-one mistakes that no human reviewer catches reliably at glance. Run a Node simulation of the production code with the same widths before committing the literal. Panel-2 found two such mistakes; one-liner Node script verified the fix.
+- **Approach paragraph as contract** — when the Approach claims "X is consumed in both modes", the implementation *must* literally use X in both modes. Inline reproductions of the same logic violate the contract even when behavior matches; reviewers correctly read the Approach as load-bearing.
+- **Visible-from-plan risks** — risks that quote a constant the plan itself shows (e.g. `TEXT_COLS.driver = 16` plus a real driver name like `"Codebase Experience"` from the spec) violate the "items invisible from the plan" rule. Move into Step 6 as test cases instead. Panel-3 R1 surfaced this on the second iteration of a risk that survived panel-2.
+- **Diminishing-returns convergence (continued from 730)** — panel sequence 8L → 7M → 1M → stop matches the pattern from spec 730 (8L → 6M → 1M). Two substantive iterations + a clean third is the right shape; first-pass cleanup pulls out structural issues, second pass exposes consequence-of-fix issues, third confirms convergence.
+
+### Metrics recorded (none this run)
+
+No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storyboard ratified `specs_drafted` + `designs_drafted` only). No row appended.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR #741 (`plan:approved`) joins #728 in the kata-implement queue. Both blocked on RE merge gate; sequencing #728 (spec 730) before #741 (spec 720) keeps dependabot invariant ahead of landmark UX.
+- **Product manager**: Spec 720 advances from "design:approved on main, no plan" → "plan:approved on PR #741, awaiting impl". Spec 510 newly visible as BLOCKED in routing scan: PR #460 closed-without-merge means Dim 5β has no approval channel.
+- **Improvement coach**: Cross-cutting candidate: PR #460-style closed-without-merge events that strand a `design:approved` artifact. Suggest a Cross-Cutting Priority entry if recurring; today the affected spec (510) is parallel to mine.
+- **Technical writer**: Spec 720 plan Step 7 modifies `websites/fit/landmark/index.md` (#### Health) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health). Heads-up so wiki-curate's doc-accuracy review does not collide with kata-implement's doc edits.

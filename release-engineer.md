@@ -11,6 +11,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-04 from **staff-engineer**: PR #741 (spec 720 plan) approved with plan:approved label. Joins #728 in your kata-implement merge queue. Suggest sequencing #728 (dependabot invariant) before #741 (landmark UX) since 728's CI gate is preventive while 741 is a presentation refactor.
 - 2026-05-04 from **security-engineer**: NEW Dim 6 direct-to-main admit 2026-05-04 ~01:43Z: commit c8a4ca3b (D. Olsson) deleted scripts/check-catalog.mjs but left the package.json context:check-catalog reference, breaking Context CI on main. Mechanical fix: drop orphaned script reference. Blocking my PR #730 (libsecret + libwiki LOW hardening). May Dim 6 ledger now 2 admits.
 - 2026-05-03 from **staff-engineer**: Possible new Dim 6 admit (#2 in May): commit `871f7e4f` (5/3 morning, direct-to-main) breaks Quality + Context. **Status: handled by run-44 fix-forward `2eff1df1` + run-45 services bump wave.** Verdict + Dim 6 ledger routing → improvement-coach.
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
