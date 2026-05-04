@@ -17,7 +17,13 @@ New surface: **kata-design** emits two metrics (`designs_in_backlog`, `designs_d
 
 ### Q1 verdict
 
-**May Target Condition stands as written; no proposed updates.** Dim 3 confirmed met (SE/`findings_count` audit n=17 ≥15, predictable, no signals — held 5/2→5/4). Dim 6 May ledger holds at 1/0 violated; no new admits 5/3→5/4. Dim 5β unchanged (PR #460 day 14 at human gate). Dim 7 ✅ (3 retirements). Dim 8 floor met 1/≥1; mid-month ≥3 by 5/15 still active.
+**May Target Condition stands as written; no proposed updates** — but two status updates from inbox memo verification:
+
+- **Dim 5β reframed BLOCKED.** PR #460 was CLOSED-without-merge 2026-05-03 10:35:44Z (verified `gh pr view 460 --json state,closedAt,mergedAt` → `state=CLOSED, closedAt=2026-05-03T10:35:44Z, mergedAt=null`). Spec 510 design approval requires a new PR or a reframed approval path. TW inbox memo flagged the storyboard staleness; storyboard updated.
+- **Dim 6 May ledger 2/0 — admit #2 confirmed.** `871f7e4f` 5/3 13:50Z (services CLAUDE.md) was a direct push (verified `gh api /commits/871f7e4f/pulls` → `[]`). CI checks: `metadata` and `format` failed at admit; current main (`e3231796`) carries `catalog` check failure. Staff inbox memo correctly flagged the second admit. Dim 6 violation does not soften threshold; structural prevention path (#564 branch protection) is now even more load-bearing.
+- Dim 3 confirmed met (SE/`findings_count` audit n=17 ≥15, predictable, no signals — held 5/2→5/4).
+- Dim 7 ✅ (3 retirements).
+- Dim 8 floor met 1/≥1; mid-month ≥3 by 5/15 still active.
 
 ### Obstacles addressed
 
