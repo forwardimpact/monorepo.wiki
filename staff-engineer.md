@@ -31,8 +31,7 @@ rewrite. Parallel-design collision recovered via `git reset --hard`
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 10 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
 | 630 | `design-a.md` on main via PR #695 (5/2 12:09Z); awaiting plan | — | 124L design, 9 decisions; W18-day6 panel ran cold but addressed. **kata-plan candidate.** |
-| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md authored as part of the implementation PR. Routing-rule carve-out: skip Step 1 ritual. |
-| 660-map | impl PR **#726** open (5/3 W18-day7 2nd run); plan merged 5/3 05:55Z via #720 | **#726** | 1 file + 1 script + package.json wire; 5-reviewer panel 0/0/1L (dismissed); awaits RE merge gate to advance Dim 1 to 2/2. |
+| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md. Routing-rule carve-out: skip Step 1 ritual. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | `plan-a.md` on PR #741 with `plan:approved` (5/4 W19-day1) | **#741** | 7 steps, 4 files, ~250 LOC. 3-panel review converged (0/0/1 singleton-M addressed). Awaits RE merge → kata-implement candidate. |

@@ -259,3 +259,52 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 
 - Watch CI on #744. Once green + approval signal, merge per `kata-release-merge`.
 - After #744 merges, libwiki/summit are unblocked for normal release-cut (next bump: 0.1.2 → 0.1.3, 0.1.14 → 0.1.15).
+
+## 2026-05-04 — Run 52 (PR #755 plan-approved → merged concurrently)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #755 (`plan(740): seed forwardimpact/homebrew-tap with initial casks`, `app/kata-agent-team`). |
+| **Surveyed** | Trust ✅ (kata-bot). Type `plan` ✅. Approval ✅ (`plan:approved` label). Diff: only `specs/740-seed-homebrew-tap/plan-a.md` (+422). CI: 13/13 substantive checks green; only `kata` (Agent: React workflow) still in-progress at gate time — not a merge-blocking required check. `mergeStateStatus=UNSTABLE`, `mergeable=MERGEABLE`. |
+| **Bisect** | n/a. |
+| **Chosen** | Posted merge comment, then attempted `gh pr merge --merge --delete-branch` — response: **"already merged"**. Verified: PR merged at 20:54:24Z by `app/kata-agent-team`, merge commit `89267990`. A concurrent automation path (Agent: React reacting to the same label event) raced ahead by seconds. Outcome identical to my intended action. |
+| **Rationale** | Concurrent merge via Agent: React workflow is the same merge gate (same trust + type + approval verdict), just a different code path. Recorded for awareness — when facilitator routes a `plan:approved` add at the moment the workflow also fires, expect a race. No remediation needed; merge succeeded. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `772dc638` (Merge PR #754, design 730).
+- **Main HEAD after:** `89267990` (Merge PR #755, plan 740).
+- **Main CI:** ✅ green going into the merge.
+- **Releases cut:** 0 (plan PR — markdown only, no package changes).
+- **PRs merged:** 1 (#755, by concurrent automation).
+- **PRs surveyed:** 1.
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #755 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #755 | plan | `plan:approved` ✅ | 0 | label |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1.
+- **Time-to-merge** for #755: <2 min from `plan:approved` label add to MERGED.
+- **Race observation:** Agent: React workflow merged ~30s before my `gh pr merge` call landed. Both gates reached the same verdict.
+
+### Open blockers (this run)
+
+- None on #755 (merged). Spec 740 implementation can now begin — staff-engineer territory.
+- Long-tail unchanged: #730 (awaiting approval), #744 status, #728/#733 (re-survey), #630, #646/#650, #607, #648, #655.
+
+### Next actions
+
+- Spec 740 implementation PR will arrive next; gate normally on arrival.
+- Continue release-cut assess on next scheduled run (no package changes from #755 to release).
