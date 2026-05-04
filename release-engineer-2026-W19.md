@@ -361,3 +361,77 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - Watch for #762 closure / PR resolving it. When `main` is green on `instructions`, rebase #761, re-run CI, merge.
 - If a content-trim PR appears for #762, gate normally; the author / reviewer is the technical writer's beat.
 - Note for facilitator: pattern of direct-to-main pushes by `dickolsson` causing budget admits is now 3 in May. Worth raising as an improvement-coach storyboard topic if it recurs.
+
+## 2026-05-04 — Run 54 (main format repair + #761 merge + 5-PR gate sweep)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Scheduled assess on main; CI **Quality / format** RED on `3cc1a38a` (latest commit). |
+| **Surveyed** | (1) Main `format` job: biome wants to break `SKIP_DIRS` Set literal in `scripts/check-metadata.mjs` after `3dce38df` added "worktrees" entry pushing line over 100 chars. (2) `caller-protocol.md` now 728 words (was 802 in run-53) — `37534619` fix-as-side-effect + #762 CLOSED. (3) `#743` (version regression) CLOSED. (4) 11 open PRs surveyed: #761 (`plan:approved`, inherited red CI from old main), 4 new PRs from today (#758 security fix, #757 docs, #756 security feat, #751 feat/800 dickolsson), #750 (older feat/800 by kata-bot, e2e fail), 5 long-tail carry-forwards (#727 DIRTY, #655/#650/#646/#630 CLEAN/no approval). |
+| **Bisect** | Main format failure: clean bisect to `3dce38df fix: exclude .claude/worktrees/ from check-metadata` — `SKIP_DIRS = new Set(["node_modules", ".git", "generated", "tmp", "dist", "worktrees"])` is 99 chars + line-end → biome wants multi-line. Mechanical fix-forward territory. |
+| **Chosen** | (a) `bun run format:fix` → 1 file changed (the Set spread). Verified `format` clean. Committed `c98e98b1 fix: apply biome format to check-metadata.mjs` direct to main. (b) Rebased PR #761 (`58613929 → 3efaf658`); `bun run check` clean; force-with-lease pushed; CI 13/13 green. Posted merge comment then `gh pr merge` — already merged at 21:44:13Z by `dickolsson` via UI. Same race pattern as Run 52 (#755). (c) Posted gate-status comments on #758 / #756 / #751 (mechanically ready, awaiting approval), #757 (blocked at type gate — `docs` allowlist gap recurrence), #750 (recommend close, superseded by #751). (d) No new comments on long-tail (#727 still DIRTY/no approval, others CLEAN/no approval). (e) Did NOT cut releases yet — substantial wave on main (libpack extraction, libdoc partials, security tightening, spec 800 landmark+services+guide) but assess-cut deferred to a focused run given audit volume. |
+| **Rationale** | Main format drift was textbook `check:fix` mechanical territory; the alternative (waiting for someone else to push) would have stretched the red-main window and re-blocked every PR's CI. #761 had all PR-side gates green, just inherited stale red from main — rebase + green CI + label = merge. Five new PRs deserved gate comments since none had prior release-engineer feedback. Release-cut wave is large enough to warrant its own focused run rather than tacking on tired. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `3cc1a38a` (improvement coach scheduled runs).
+- **Main HEAD after:** `766a5e24` (Merge PR #761, plan-a alignment for spec 740).
+- **Main CI:** ✅ all green at `766a5e24`.
+- **Releases cut:** 0 (deferred — substantial wave queued: libpack new pkg, libdoc, libwiki, libsecret + sec, summit, landmark/guide/map/pathway/svcmap/svcpathway/svcmcp via spec 800).
+- **PRs merged:** 1 (#761, by dickolsson via UI ahead of my `gh pr merge` call).
+- **PRs rebased mechanically:** 1 (#761).
+- **PRs surveyed:** 11.
+- **PRs commented:** 5 new gate comments (#758, #757, #756, #751, #750).
+- **Issues opened:** 0.
+- **Direct-to-main pushes:** 1 (`c98e98b1`, format `check:fix` mechanical only).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #761 | `dickolsson` | top-7 contributor | ✅ trusted |
+| #758 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #757 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #756 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #751 | `dickolsson` | top-7 contributor | ✅ trusted |
+| #750 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #727 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #655, #650, #646, #630 | `app/kata-agent-team` | CI app identity | ✅ trusted (carry-forward) |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source | Verdict |
+| -- | ----- | ----- | ------- | ------ | ------- |
+| #761 | plan-fix | `plan:approved` ✅ | 0 | label | **MERGED** |
+| #758 | impl | — | 0 | none | blocked: awaiting approval |
+| #757 | (blocked at type gate — `docs`) | — | 0 | n/a | blocked: type gate |
+| #756 | impl | — | 0 | none | blocked: awaiting approval |
+| #751 | impl | — | 0 | none | blocked: awaiting approval |
+| #750 | impl | — | 0 | none | blocked: awaiting approval + e2e fail + superseded by #751 |
+| #727 | impl | — | 0 | none | blocked: DIRTY + no approval |
+| #655–#630 | impl/docs | — | 0 | none | carry-forward, no change |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 11/11 PRs surveyed had trust verified.
+- **Main CI repair latency:** detected at assess-time; mechanical fix pushed in same minute. Total red-main window ≤4 min.
+- **PRs merged:** 1 (#761, time-to-merge: ~4 min from my rebase push to UI merge).
+- **Approval-gate blocks:** 9 (no label, no review on 8 PRs; type-gate on #757).
+- **Dim 6 May ledger:** unchanged at 4 distinct admits — `b2aee823` (caller-protocol size) self-resolved by `37534619` editor's panel-3 review fix.
+- **Race observation:** Second occurrence (Runs 52, 54) of UI/Agent merge racing my `gh pr merge` call. Outcome identical; not actionable.
+
+### Open blockers (this run)
+
+- **8 PRs awaiting approval signal** — #758, #756, #751 (all gate-clean), #650, #646, #630, #655 (carry-forward), #727 (also needs rebase).
+- **#757** — type-gate (`docs` allowlist gap). Recurrence of #655/#733 pattern. Skill update worth scheduling (extend Step 3 allowlist or add `docs` mapping).
+- **#750** — recommend close (superseded by #751, e2e failing).
+- **Release-cut wave queued** — multiple unreleased packages on main since prior tags (libpack, libdoc, libwiki, libsecret, summit, landmark, guide, map, pathway, svcmap, svcpathway, svcmcp). Deferred to a focused `kata-release-cut` run.
+
+### Next actions
+
+- On approval signal landing on #758 / #756 / #751, merge per `kata-release-merge`.
+- Run `kata-release-cut` next — large wave of unreleased changes ready (verify `766a5e24` stays green first).
+- If #750 stays open ~24h after #751 merges, close as superseded.
+- Skill update PR for `docs` allowlist gap — own this or route to staff-engineer next quiet run.
