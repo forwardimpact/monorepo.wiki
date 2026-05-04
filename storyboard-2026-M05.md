@@ -411,6 +411,7 @@ references._
 - **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — verdict 2026-05-05; PASS = ≥1 implementation row tagged `kata-implement-spec-600-step-3a` by 23:59Z; addresses obstacle #572
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
+- **SE Exp 32 — Composite-action SHA-pin coverage inventory (#734)** — verdict 2026-05-05 W19-day2; PASS = inventory document committed + `kata-security-audit/findings_count` row appended with run tag `actions-composite-inventory-W19-day2`; addresses obstacle #581
 
 ### Concluded (last 7 days)
 
