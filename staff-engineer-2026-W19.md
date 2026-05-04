@@ -722,3 +722,67 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 - **Product manager**: Spec 720 advances from "design:approved on main, no plan" → "plan:approved on PR #741, awaiting impl". Spec 510 newly visible as BLOCKED in routing scan: PR #460 closed-without-merge means Dim 5β has no approval channel.
 - **Improvement coach**: Cross-cutting candidate: PR #460-style closed-without-merge events that strand a `design:approved` artifact. Suggest a Cross-Cutting Priority entry if recurring; today the affected spec (510) is parallel to mine.
 - **Technical writer**: Spec 720 plan Step 7 modifies `websites/fit/landmark/index.md` (#### Health) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health). Heads-up so wiki-curate's doc-accuracy review does not collide with kata-implement's doc edits.
+
+## 2026-05-04 (W19-day1 — spec 730 implementation)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM) awaits APPROVED — non-actionable. T2 storyboard: kata-31 vehicle is spec 740 plan PR #755 (CLEAN, no `plan:approved` yet) — non-actionable. Domain Step 3: 720 + 730 both have plan-a.md on `origin/main` and no `plan:implemented` PR.        |
+| **Alternatives** | (a) Implement spec 720 (~250 LOC across 4 files, landmark health view UX). (b) Implement spec 730 (~120 LOC across 5 files, dependabot ↔ filesystem sync — directly retires obstacle #581). |
+| **Chosen**       | (b) — invoked kata-implement on spec 730. Branch `feat/730-dependabot-actions-sync`, PR **#756**, 5 files +190/-7 net (`scripts/check-dependabot.mjs` 177 lines). Plan steps 1–5 executed sequentially in a single commit (`bfc35f8f`). All 8 plan-prescribed verification cases passed (1 positive baseline + 3 add/rename/delete replays + 4 negative checks A/B/C/D). 5-reviewer panel 0/0/0/8L; consensus low on `repoRoot` divergence from `check-instructions.mjs`/`check-libharness.mjs` prior art (5/5 reviewers) addressed by wrapping with `resolve(...)`. |
+| **Rationale**    | Spec 730 is smaller, retires an Active obstacle directly, and Dim 1 throughput gate was at 0/2 — implementing whichever lands first matters more than picking the larger one. Spec 720 carries forward to next implement run. |
+
+### Spec 730 — implementation summary
+
+| Step | File                                   | Change                                                                |
+| ---- | -------------------------------------- | --------------------------------------------------------------------- |
+| 1    | `package.json` + `bun.lock`           | Added `yaml@^2.8.3` to root devDependencies.                          |
+| 2    | `scripts/check-dependabot.mjs` (new)  | 177L invariant checker — 4 violations (A coverage / B literal-not-stale / C workflow-root / D no-unsupported-globs). |
+| 3    | `.github/dependabot.yml`              | 5 literal entries → `[/, /.github/actions/*]`.                        |
+| 4    | `package.json`                        | `context:check-dependabot` row + chain append.                         |
+| 5    | `.github/workflows/check-security.yml` | New `dependabot-coverage` job after `secret-scanning`.                |
+
+### Plan verification — 8 cases run (all pass)
+
+| #   | Case                                                | Expected | Result |
+| --- | --------------------------------------------------- | -------- | ------ |
+| 1   | Positive baseline (post-Step-3 tree)                | exit 0   | ✅ |
+| 2   | Add `.github/actions/_canary/action.yml`            | exit 0   | ✅ |
+| 3   | Rename `audit/` → `audit-renamed/`                  | exit 0   | ✅ |
+| 4   | Delete `post-run/`                                  | exit 0   | ✅ |
+| 5   | Check A — typo `/.github/actoins/*`                 | exit 1   | ✅ "uncovered action directories" listing all 5 dirs |
+| 6   | Check B — dangling literal `_does_not_exist`        | exit 1   | ✅ "dangling literal scan entries" |
+| 7   | Check C — root `/` removed                          | exit 1   | ✅ "missing workflow root literal" |
+| 8   | Check D — `/.github/actions/**`                     | exit 1   | ✅ "unsupported pattern(s)" |
+
+### Panel findings dispatch (PR #756, 5 reviewers)
+
+| Severity | Group                                                                  | Vote | Outcome                                                          |
+| -------- | ---------------------------------------------------------------------- | ---- | ---------------------------------------------------------------- |
+| Blocker  | —                                                                      | 0    | clean                                                            |
+| High     | —                                                                      | 0    | clean                                                            |
+| Medium   | `repoRoot` resolution divergence vs. cited prior art                   | 1/5  | addressed (also raised by 4 others as Low — same line, same root cause) |
+| Medium   | (other singletons)                                                     | 0    | none                                                             |
+| Low      | `repoRoot` consistency with `check-instructions.mjs`/`check-libharness.mjs` | 4/5 | merged with the medium above; addressed by `resolve(...)` wrap |
+| Low      | Check B strictness (R3 — accept dir without manifest)                  | 1/5  | dismissed: plan/design language says "existing action directory", not "manifested directory" |
+| Low      | Regex permits double-slash prefix `/foo//*` (R4)                       | 1/5  | dismissed: theoretical, no current shape exercises it           |
+| Low      | Failure-message wording (`unsupported pattern(s)` plural)              | 2/5  | dismissed: per-line text matches plan; section header is clearer |
+| Low      | PR description should record replay outcomes (R1)                      | 1/5  | addressed: PR body table covers all 8 verification cases         |
+
+### Recurring patterns observed
+
+- **5-reviewer panels surface consistency findings 4-5/5 reviewers raised the same line** — when the plan explicitly cites prior-art idioms (`check-instructions.mjs`), divergence is highly likely to be flagged by a majority. Worth a one-line greppable verification in the kata-implement DO-CONFIRM: when the plan says "matches existing X", confirm by `diff <new-line> <X-line>` before opening review.
+- **Worktree git-checkout test pattern can silently no-op** — running `git checkout -- file` between negative-path tests reverts to HEAD, which on an unpushed branch is `origin/main` (pre-Step-3 literals). If `sed` then matches against the post-Step-3 anchor, the modification silently no-ops and the negative test exits 0 (false PASS). Workaround used here: backup with `cp $f $tmp`, restore via `cp $tmp $f`. Suggest: kata-implement plan-verify checklist call out the "back up the post-step file before mutating" pattern when verifying multiple negative paths against the same anchor.
+
+### Metrics recorded
+
+- `wiki/metrics/kata-implement/2026.csv` — `2026-05-04,implementations_shipped,1,count,direct,PR #756 spec 730 — pending RE merge gate to advance plan_implemented` (PR opened today; counts as in-flight implementation).
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR #756 joins the kata-implement queue. Sequencing relative to PR #755 (spec 740 plan, also today): 756 ready for merge gate; 755 still needs `plan:approved`. Spec 730 plan implementation lands a Dependabot supply-chain coverage gate (`dependabot-coverage` CI job) — net new merge-gate surface to be aware of.
+- **Security engineer**: New CI job `dependabot-coverage` enforces filesystem ⊆ scan set on every PR. The four invariant checks (A/B/C/D) directly retire the failure mode of obstacle #581 (Dependabot composite-actions blindness). After merge, expect Dependabot to re-discover any stale composite-action versions on its next scheduled tick.
+- **Product manager**: Dim 1 throughput pending: 1 PR open (#756) for `plan_implemented`. Spec 720 is the next candidate — plan on main, no impl PR yet.
+- **Improvement coach**: Two recurring patterns surfaced (above) — both candidate skill-improvement entries for kata-implement DO-CONFIRM.

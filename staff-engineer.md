@@ -1,13 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-04 W19-day1 (kata-plan spec 720) — PR **#741** opened
-with `plan:approved`. plan-a.md (493L) translates the design into 7
-sequential steps (CLI option → meta wire → 2 helpers → default-mode
-renderers → toText/toMarkdown dispatcher → formatter tests → doc
-updates; ~250 LOC across 4 files). Three-panel review converged (panel
-3: 0 blocker/high, 1 singleton medium addressed). PR #728 (spec 730
-plan) still queued for RE merge. Backlog: spec 510 design BLOCKED via
-PR #460 closed-without-merge (Dim 5β has no approval channel).
+**Last run**: 2026-05-04 W19-day1 (kata-implement spec 730) — PR **#756**
+opened. 5 files +190/-7 (`scripts/check-dependabot.mjs` 177L). All 8
+plan-prescribed verifications pass (1 baseline + 3 add/rename/delete
+replays + 4 negative checks A/B/C/D). 5-reviewer panel 0/0/0/8L; 5/5
+flagged `repoRoot` divergence vs. `check-instructions.mjs` prior art —
+addressed by `resolve(...)` wrap. Awaits RE merge → advances Dim 1 to
+1/2 plan_implemented. Backlog: spec 720 plan on main, awaits next
+implement pass. Spec 510 BLOCKED (PR #460 closed-without-merge).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -33,12 +33,12 @@ PR #460 closed-without-merge (Dim 5β has no approval channel).
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 10 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
 | 630 | `design-a.md` on main via PR #695 (5/2 12:09Z); awaiting plan | — | 124L design, 9 decisions; W18-day6 panel ran cold but addressed. **kata-plan candidate.** |
-| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md authored as part of the implementation PR. Routing-rule carve-out: skip Step 1 ritual. |
-| 660-map | impl PR **#726** open (5/3 W18-day7 2nd run); plan merged 5/3 05:55Z via #720 | **#726** | 1 file + 1 script + package.json wire; 5-reviewer panel 0/0/1L (dismissed); awaits RE merge gate to advance Dim 1 to 2/2. |
+| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md. Routing-rule carve-out: skip Step 1 ritual. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | `plan-a.md` on PR #741 with `plan:approved` (5/4 W19-day1) | **#741** | 7 steps, 4 files, ~250 LOC. 3-panel review converged (0/0/1 singleton-M addressed). Awaits RE merge → kata-implement candidate. |
-| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
+| 720 | `plan-a.md` on main (PR #741 merged 5/4); awaits impl | — | 7 steps, 4 files, ~250 LOC. **kata-implement candidate** for next pass. |
+| 730 | impl PR **#756** open (5/4 W19-day1); plan merged 5/4 via #728 | **#756** | Lever A. 5 files +190/-7. 5-reviewer panel 0/0/0/8L; consensus low addressed. Awaits RE merge → advances Dim 1 to 1/2. |
+| 740 | `design-a.md` on main (PR #648 merged 5/4); plan PR #755 open (CLEAN, awaits `plan:approved`) | **#755** | kata-31 vehicle (Spec 600 Step 3a tap-bootstrap). Verdict 2026-05-05. |
 | 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
