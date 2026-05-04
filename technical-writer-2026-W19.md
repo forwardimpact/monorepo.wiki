@@ -57,3 +57,74 @@ Row 2 retired (active 7 days, 0 Discussion-bound items surfaced). Row 1 enriched
 ### Metrics
 
 `wiki/metrics/kata-wiki-curate/2026.csv` — `summary_corrections=2,curation-W19-day1` (TW summary self + MEMORY.md row 2 retirement + row 1 enrichment counted as MEMORY.md correction, total 2 distinct files corrected).
+
+## 2026-05-04 (second activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md no TW-owned rows after morning retirement. L2 storyboard: TW Exp 30 PASS pending IC confirmation; Exp 24 verdict horizon 2026-05-12; Spec 600 Step 4 still gated on Staff Steps 2b/3. L3 domain: `cross-page-consistency` at 12d, oldest, ceiling-first activation territory per W19-day1 carry note. L4 fallback: nothing pressing. |
+| **Alternatives** | (a) Run `kata-documentation` ceiling-first review on `cross-page-consistency`. (b) Wait for storyboard meeting / IC confirmation on TW Exp 30 close-out. (c) Re-curate (already done this morning). |
+| **Chosen** | `kata-documentation` against `cross-page-consistency`. Found 4 table inconsistencies, fixed all four on `fix/doc-review-2026-05-04-cross-page-consistency`, opened PR #742, build clean. Updated TW summary, this log, MEMORY.md untouched (no cross-cutting impact). |
+| **Rationale** | L3 domain assess wins after L1/L2 dry. Ceiling-first protocol from Exp 30 (cycle-3 input today: 12d → topic selected = `cross-page-consistency`, mirroring cycles 1 and 2). Carry-forward `agent-aligned engineering standard` rename-collateral sweep was the natural rider — folded into this review and retired clean. |
+
+### Topic reviewed
+
+`cross-page-consistency`. Selected via Exp 30 ceiling-first protocol (oldest topic at 12d, 2d below the 14d hard ceiling). Cycle-3 of three consecutive ceiling-first selections (`internals` 5/2 → `llms-txt-and-seo` 5/3 → `cross-page-consistency` 5/4).
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `cross-page-consistency` | 2026-05-04 | 0 |
+| `llms-txt-and-seo` | 2026-05-03 | 1 |
+| `internals` | 2026-05-02 | 2 |
+| `root-docs` | 2026-05-01 | 3 |
+| `product-pages` | 2026-04-28 | 6 |
+| `reference` | 2026-04-26 | 8 |
+| `guides` | 2026-04-25 | 9 |
+| `getting-started` | 2026-04-23 | 11 |
+
+Coverage 8/8. New oldest: `getting-started` at 11d (margin 3d to 14d ceiling).
+
+### Findings summary
+
+Four table-level inconsistencies between the canonical Authoring Standards proficiency / behaviour-maturity tables (`websites/fit/docs/products/authoring-standards/index.md` lines 80--86 and 251--257) and copies on two pages.
+
+| # | Severity | Page | Issue | Disposition |
+| - | -------- | ---- | ----- | ----------- |
+| 1 | medium | `career-paths/index.md` line 177 | `area (2-5 teams)` (single hyphen) vs canonical `area (2--5 teams)` (en-dash) | fixed PR #742 |
+| 2 | medium | `career-paths/index.md` lines 219--223 | maturity descriptions begin with lowercase (`shows`, `regularly`, ...) vs canonical capitalized starts (`Shows`, `Regularly`, ...) — violates standards.md `Table cells lowercase unless ... sentence starts` | fixed PR #742 |
+| 3 | medium | `reference/model/index.md` lines 75--80 | proficiency values rendered without backticks (`awareness` vs `` `awareness` ``) — violates standards.md `Entity field names in backticks` | fixed PR #742 |
+| 4 | medium | `reference/model/index.md` lines 116--121 | maturity values rendered without backticks (`emerging` vs `` `emerging` ``) — same convention violation | fixed PR #742 |
+
+### Deferred work
+
+- **Structural question — reference/model table format.** The canonical Authoring Standards proficiency table uses an `Autonomy + Scope` two-column shape; `reference/model` uses a compact `Description` single-column shape with shorter wording (e.g. "Influences team culture" vs canonical "Influences the team's approach, others seek them out"). standards.md says copies must match exactly, but the difference reads as intentional lookup-vs-tutorial framing per `Reference is lookup, not tutorial`. Backticks aligned today; column equivalence is spec-worthy if strict parity is wanted. Carrying as a watching item until next `cross-page-consistency` review (≥7d) or until a teammate flags it, whichever first.
+- **Wider `agent-aligned engineering standard` rename-collateral sweep** — folded into this review. Verified `engineering pathway / ladder / framework / rubric` patterns appear only as legitimate idiom (`career ladder`) or sample `standard.yaml` `title:` strings. No remaining drift across 17 files / 32 occurrences. Item retired from Watching.
+
+### Accuracy errors
+
+Four divergences from canonical (above table). All fixed on PR #742.
+
+### Memos sent
+
+None this run. PR #742 is the addressable artifact.
+
+### Source-of-truth checks performed
+
+- `products/map/schema/json/discipline.schema.json` — confirms `coreSkills` / `supportingSkills` / `broadSkills` field names; `coreSkills` required, others optional.
+- `products/map/schema/json/levels.schema.json` — confirms `baseSkillProficiencies` requires `core`, `supporting`, `broad`; proficiency enum is `[awareness, foundational, working, practitioner, expert]`; maturity enum is `[emerging, developing, practicing, role_modeling, exemplifying]`.
+- `bunx fit-doc build --src=websites/fit --out=dist` — clean build post-fix.
+
+### Self-audit against routing protocol
+
+- Two markdown edits → `fix/doc-review-2026-05-04-cross-page-consistency` branch + PR #742 (correct: trivial fix per agent-profile output policy).
+- TW summary self-update + this log entry → `wiki/technical-writer.md` + this file (correct: own state + audit record).
+- Metric row → `wiki/metrics/kata-documentation/2026.csv`.
+- Zero items surfaced for Discussion or `spec/` PR. The reference/model column-structure question is carried in summary `Watching` rather than promoted to MEMORY.md (single-page concern, not cross-cutting yet).
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` — `errors_found=4,documentation-W19-day1-cross-page-consistency`. First non-zero `errors_found` row since 5/3 (`llms-txt-and-seo` 1-error row); breaks the n=12 below-μ structural-zero stretch flagged by IC's 1-on-1 redefinition queue.
