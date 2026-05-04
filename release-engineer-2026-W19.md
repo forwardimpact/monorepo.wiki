@@ -101,3 +101,57 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 
 - Watch for #729 + #732 closure (PRs by content owners). Once main is green, rebase + re-run #728 and merge.
 - If a PR appears for the workflow fix, gate normally (mechanical → can fast-track on trust + green CI).
+
+## 2026-05-04 — Run 49 (PR #733 gate — fix for #732)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: technical-writer commented on issue #732 announcing PR #733 ready for the merge gate. |
+| **Surveyed** | PR #733 (`docs(website): extract guide map from websites/CLAUDE.md to sub-page`, `app/kata-agent-team`). Diff: only `websites/CLAUDE.md` (283→132 lines / 1592→615 words) and new `websites/GUIDE-MAP.md`. CI: 12/13 green; `instructions` ✅ (the failure I opened #732 for); `catalog` ❌ inherited from main (#729). `mergeStateStatus=UNSTABLE`, no labels, no reviews. |
+| **Bisect** | n/a — PR self-resolves the issue's bisect target (`e66f78a3`). The remaining red (`catalog`) is the unrelated #729 main breakage. |
+| **Chosen** | Blocked at type gate per `kata-release-merge` Step 3 — `docs` is not in the implementation allowlist (`feat`/`fix`/`bug`/`refactor`/`chore`). Also blocked at approval gate — no label, no APPROVED review. Posted block comment recommending retitle to `fix(docs): …` (plainly accurate; routes through implementation phase) and requesting APPROVED review by a trusted account. Did not retitle myself — type is the author's call. |
+| **Rationale** | `docs:` allowlist gap is known carry-forward (#655 is the stuck demo). I follow the skill rather than silently extend the allowlist. The PR is the recovery path for #732, so I want it merged — the comment makes the path explicit (retitle + approve) so the technical writer can act in one round trip. Note even after PR-side gates clear, branch protection holds the merge until #729 (catalog) is fixed on main. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `e66f78a3` (unchanged this run).
+- **Main CI:** Context still RED on `catalog` (#729). `instructions` red on every PR EXCEPT #733 (which fixes it).
+- **Releases cut:** 0.
+- **PRs merged:** 0.
+- **PRs surveyed:** 1 (#733, single-PR trigger).
+- **Issues opened:** 0.
+- **PRs commented:** #733 (block: type + approval).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #733 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #733 | (blocked on type) | — | 0 | none |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1 PRs gated this run had trust verified.
+- **Type-gate blocks:** 1 (`docs` allowlist gap, #655 carry-forward pattern).
+- **Approval-gate blocks:** 1 (no label, no review).
+- **Time-to-block-comment:** ~5 min from facilitator route.
+
+### Open blockers (this run)
+
+- **#733** — needs retitle (`docs` → `fix(docs)`) + APPROVED review. Once both land, re-gate. Even then, blocked behind #729 (catalog) until main is green.
+- **#732** — will close on #733 merge.
+- **#729** — workflow still calls deleted script. Blocks #733 + #728 + every other PR's `catalog` job on main.
+- **#728** — `plan:approved` but blocked behind both #733 (instructions/main) and #729 (catalog/main).
+- Carry-forward unchanged: #630, #646/#650, #607, #648, #655.
+
+### Next actions
+
+- Watch PR #733 for retitle + APPROVED review. On both, re-gate (and verify `catalog` is the only remaining red — it will be inherited from main).
+- Watch #729 for a workflow-fix PR. When `main` is green, sequence: merge #733 → main green on `instructions` → rebase #728 → merge #728.
