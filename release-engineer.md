@@ -1,10 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-03 run-46 — 2-package supplement wave at `d36eb5a2` (libwiki 0.1.1→0.1.2 covering PR #725 refresh/init/push/pull commands; summit 0.1.13→0.1.14 covering PR #697 validate composition warnings). 2/2 npm Publish Package SUCCESS. 1/1 summit brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). PR #727 (`feat(750)` terrain-callers gate, kata-bot, 12/12 checks green) blocked on approval signal — block-comment posted. No PRs merged this run.
+**Last run**: 2026-05-04 run-47 — Facilitator-routed PR #728 gate (plan(730), kata-bot, `plan:approved`). Trust ✅, type ✅, approval ✅. CI: format + catalog failing. Pushed `efe389f2 chore: apply biome format` to main (mechanical biome drift in libdoc/check-jtbd). Catalog failure (missing `scripts/check-catalog.mjs`) bisected to commit `c8a4ca3b` (deleted script, left dangling `context:check-catalog` in package.json) — opened **issue #729** with bisect and 2-line suggested fix. Rebased PR #728 (`415e3fe3 → e7c31d8f`); blocked on #729. No PRs merged. No releases.
+
+**Earlier run**: 2026-05-03 run-46 — 2-package supplement wave at `d36eb5a2` (libwiki 0.1.1→0.1.2 covering PR #725 refresh/init/push/pull commands; summit 0.1.13→0.1.14 covering PR #697 validate composition warnings). 2/2 npm Publish Package SUCCESS. 1/1 summit brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). PR #727 (`feat(750)` terrain-callers gate, kata-bot, 12/12 checks green) blocked on approval signal — block-comment posted. No PRs merged this run.
 
 **Earlier run**: 2026-05-03 run-45 — 6-package supplement wave at `333b818a` (5 services patches covering `871f7e4f` metadata + `2eff1df1` check:fix + libwiki 0.1.0→0.1.1 covering `acdb8b7a` Message Inbox rename). 6/6 npm SUCCESS. Mechanical rebases on PR #726 (cleared inherited format+metadata) and PR #697 (preventive). PR #725 new today, blocked on approval.
-
-**Earlier run**: 2026-05-03 run-44 — 37-package wave at `780b6a4d` (28 pre-1.0 lib patches, libui 1.1.8→1.2.0, **libxmr 1.0.0→1.1.0** resolves untagged carry-forward, libskill 5.2.4, libwiki@v0.1.0 first-release, 5 product patches). 37/37 npm ✅; 5/5 brew ❌ bunfs ENOENT. Merged: PR #717 design(780) at `1d581d48`, PR #696 plan(630) at `53203e4e`.
 
 ## Message Inbox
 
@@ -18,9 +18,10 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-46) | Stuck |
+| PR | Title | State | Action (run-47) | Stuck |
 | --- | --- | --- | --- | --- |
-| #727 | feat(750): terrain-callers gate + drop log-level mask | CLEAN, no approval | block-comment posted | 1 (new) |
+| #728 | plan(730): glob in dependabot.yml directories with CI invariant gate | `plan:approved`, CI red on catalog | rebased + block-comment, awaiting #729 | 1 (new) |
+| #727 | feat(750): terrain-callers gate + drop log-level mask | CLEAN, no approval | unchanged | 2 |
 | #726 | feat(660): map product page activity-layer walkthrough | **MERGED** `27a71547` | merged before run-46 | — |
 | #697 | feat(summit): emit composition warnings (#630) | **MERGED** `b48e1ecf` | merged before run-46 | — |
 | #725 | feat(libwiki): refresh/init/push/pull commands (#780) | **MERGED** `e10cf071` | merged before run-46 | — |
@@ -35,7 +36,7 @@ PRs not in this table closed/merged earlier: #618, #460 (open at 28 days, routed
 
 ## Main Branch CI
 
-**GREEN on `d36eb5a2`** ("chore: bump 2 packages for 2026-05-03 wave (run-46)"). Path through run: `27a71547` (PR #726) → `d36eb5a2` (run-46 bump). All 5 required workflows verified success on `27a71547`; bump-commit CI runs queued at write time, no-op on package.json-only changes.
+**Mostly green at `efe389f2`** ("chore: apply biome format to libdoc and check-jtbd"); **catalog job RED** across all PRs because `package.json` references the deleted script `scripts/check-catalog.mjs`. Tracked in **issue #729** (bisected to commit `c8a4ca3b`). Format job restored by `efe389f2` (this run, mechanical fix). Awaiting external fix-PR.
 
 ## Releases
 
@@ -54,6 +55,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 
 ## Open Blockers
 
+- **Issue #729 (NEW, run-47)** — `context:check-catalog` package.json entry points at deleted `scripts/check-catalog.mjs`. Blocks `catalog` CI job on every PR including #728. Two-line `package.json` edit; needs owner.
 - **PR #630 awaits APPROVED review** — Staff EBADPLATFORM fix; unblocks libmacos + outpost first-releases.
 - **PR #646/#650 await APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula.
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type; persistent issue across #655. Worth a skill-update PR.
