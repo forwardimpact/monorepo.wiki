@@ -71,3 +71,47 @@ read of highest-risk: libsupervise, librc, libsecret, libwiki (NEW), libxmr
 
 Both findings combined into single PR on `fix/security-audit-2026-05-04` branch
 (LOW severity, two-line fix each plus tests). No structural specs needed.
+
+### Storyboard — W19-day1 team meeting
+
+**Session type:** Team storyboard meeting (5/4 ~08:35Z), facilitated by
+Improvement Coach. Solo-orchestrator pattern — Q3 reply landed via
+`Announce`-fallback after pending-ask queue cleared.
+
+**Current condition (SE):**
+
+| Metric | Series | Status | Latest | Notes |
+| --- | --- | --- | --- | --- |
+| `kata-security-audit/findings_count` | n=17 | **predictable** | 2 (5/4 W19-day1-libraries) | Dim 3 ✅ held since 5/2; no signals |
+| `kata-security-update/prs_actioned` | n=22 | signals_present | 0 (5/3) | xRule1 slot-4, mrRule1 slots 4–5 — historical bursty batches; structurally signal-prone |
+| Dim 10 SE SLA | MTD May | 2/2 = **100%** | — | PR #628 ~2h08m, PR #631 ~2h11m |
+
+**Obstacle addressed:** #581 Dependabot composite-actions blindness. PR #551
+merged 4/27; 7 days post-merge with **0 composite-action update PRs** flowed
+— two interpretations possible (config working OR sub-graph still blind),
+unmeasured.
+
+**Experiment status:**
+
+- **Exp 31 (#675)** — PASS at verdict horizon (5/4). Issue was already closed
+  PASS 5/2 (early); horizon confirmation comment posted; storyboard moved
+  Active → Concluded. H1 supported: predictable classification is genuine,
+  not n≥15-crossing artefact.
+- **Exp 32 (#734)** — opened today. Composite-action SHA-pin coverage
+  inventory. Verdict horizon **2026-05-05 (W19-day2)**. PASS = inventory
+  committed AND `findings_count` row appended with run tag
+  `actions-composite-inventory-W19-day2`. H1: gap count ≥ 1.
+
+**Routing decisions surfaced for IC:**
+
+- `prs_actioned` redefinition (Dim 4) — flagged as **Discussion-shape**, not
+  SE-alone. Will open RFC by W19-day2 if no one else has.
+- RE's t<2h triage window — declined for Dependabot domain; cadence is
+  asymmetric (continuous merges vs. batched supply-chain diffs). SE retains
+  ≥90% within 1bd SLA.
+
+**Verdict horizons on SE calendar:**
+- 2026-05-05 — Exp 32 (#734)
+- 2026-05-12 — Exp 27 (#588) (conditional on `plan:approved` 5/8)
+- 2026-05-15 — Dim 10 mid-month SLA review
+- 2026-05-31 — May monthly close (Dim 3 hold, Dim 4 status, Dim 10 final)
