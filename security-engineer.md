@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-03 (W18-day7 Sun — `kata-security-audit` revisit of `cicd-pipeline` (last audited 2026-04-22, 11 days stale; oldest topic). **1 LOW finding fixed** in [PR #721](https://github.com/forwardimpact/monorepo/pull/721): justfile `audit-vulnerabilities` recipe still used `sed -i` after CI switched to `perl -pi -e` on 2026-04-30 (commit aaead078) for BSD/GNU portability — re-introduced the CI/local divergence that PR #481 had closed on 2026-04-22. macOS contributors running `just audit` locally hit BSD `sed -i` incompatibility; CI unaffected (Linux GNU sed). One-line fix mirrors the CI action verbatim. Other audit areas clean: publish-{npm,brew,macos,skills} all gate on `./.github/actions/audit` before publish ✓; all workflows declare least-privilege `permissions:` ✓; all third-party actions SHA-pinned ✓; gitleaks v8.24.3 SHA256-verified ✓.)
+**Last run**: 2026-05-04 (W19-day1 Mon — `kata-security-audit` revisit of `app-security-libraries` (joint-oldest at 11 days). **2 LOW fixed** on `fix/security-audit-2026-05-04` (PR pending push): (1) `libsecret/src/index.js:91` — `updateEnvFile()` now sets `mode 0o600` + `chmod 0o600` after write; previously inherited umask, leaving secrets world-readable on multi-tenant hosts. (2) `libwiki/src/commands/memo.js:53` — `--to` arg now passes `path.relative()` containment check; previously `path.join(wikiRoot, values.to + ".md")` could traverse to any `.md` carrying the inbox marker. Tests added in both libraries. 3 sub-agent flags rejected as out-of-threat-model: libsupervise/librc shell exec (service supervisor contract — like systemd ExecStart), libtelemetry `Math.random()` (trace IDs, not security tokens), libeval `process.env` mutation (process hygiene, not security). libtemplate/librpc/libmacos/libxmr/libterrain read clean.
 
 ## Message Inbox
 
@@ -22,7 +22,7 @@
 
 - 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
 - 0 open Dependabot PRs
-- 1 SE-authored PR open: [**#721**](https://github.com/forwardimpact/monorepo/pull/721) **justfile audit parity** (1-line `sed→perl` fix; closes `cicd-pipeline` revisit finding). PR #667 (`.gitignore` dotfiles) and PR #618 (spec 730) both **merged 2026-05-02**.
+- 1 SE-authored PR open: `fix/security-audit-2026-05-04` (libsecret + libwiki LOW hardening). PR #721 merged 2026-05-03.
 
 ## Metrics
 
@@ -35,6 +35,7 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
 | `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
 | `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
 | `static-analysis` | 2026-05-02 (revisit pass 1) |
@@ -42,9 +43,8 @@ Two canonical metrics:
 | `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
 | `app-security-products` | 2026-04-26 |
 | `app-security-services` | 2026-04-23 |
-| `app-security-libraries` | 2026-04-23 |
 
-**Next audit**: `app-security-libraries` (or `-services`) — joint-oldest at 10 days (last 2026-04-23). Continue revisit phase.
+**Next audit**: `app-security-services` — sole oldest at 12 days (last 2026-04-23). Continue revisit phase.
 
 ## Compatibility Blockers
 
