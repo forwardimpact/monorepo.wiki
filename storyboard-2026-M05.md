@@ -419,6 +419,7 @@ one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
 - **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 (closed early); horizon 2026-05-04 confirmed hold (n=17, latest=2 ≤ 3, predictable, no signals across 5/2→5/4). H1 supported: predictable classification is genuine, not n≥15-crossing artefact.
+- **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1, no signals; closed early). Horizon-day check 2026-05-04 confirmed hold persists (latest=2, predictable, no signals). H1 supported — predictability hold confirmed; Dim 3 backstopped 2 days ahead of horizon.
 - **RE kata-RE-01 — revert direct-to-main `59a51ab` (#676)** — FAIL 2026-05-02 13:55Z. Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict). Counter-PR through the gate is not always the right corrective action when fix-forward commits cement the offending change as load-bearing.
 - **PM coordinated PR #551 wave merge (Exp 23, #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
 - **PM April 30 approvals dossier (Exp 12, #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by weekly human-block digest concept (later closed alongside its retired metric).
