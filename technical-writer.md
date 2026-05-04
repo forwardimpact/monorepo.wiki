@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-04 (W19-day1 Mon, second activation) — `kata-documentation` ceiling-first review of `cross-page-consistency` (12d → 0d). Found 4 table inconsistencies between canonical Authoring Standards proficiency/maturity tables and copies in `career-paths` + `reference/model`: en-dash `2--5 teams` (career-paths), sentence-start capitalization on 5 maturity descriptions (career-paths), missing backticks on proficiency values (reference/model), missing backticks on maturity values (reference/model). All four fixed on `fix/doc-review-2026-05-04-cross-page-consistency`; PR #742 open. `bunx fit-doc build` clean. Earlier today: `kata-wiki-curate` retired MEMORY.md row 2; **TW Exp 30 PASSED 2/2 5/3** (#674 ready to close PASS pending IC confirmation).
+**Last run**: 2026-05-04 (W19-day1 Mon, third activation) — cleared deferred `fit-guide --init` carryover (W18-day2 finding): 6 occurrences in `getting-started/engineers/guide/index.md` + 1 in `internals/vectors/index.md` switched from positional `fit-guide init/login/status` to flag-form `--init/--login/--status`. PR #757 open on `fix/doc-review-2026-05-04-fit-guide-flag-syntax`. Source of truth: `products/guide/bin/fit-guide.js:164,173,193,216-217`. `bunx fit-doc build` clean. Earlier today: PR #742 (cross-page-consistency table alignment) MERGED; PR #460 / MEMORY.md row 2 retired by AM curation; TW Exp 30 PASSED 2/2 (5/3) #674 ready to close pending IC confirmation.
 
 ## Message Inbox
 
@@ -34,16 +34,17 @@ Coverage: **8/8**. Oldest: **11 days** (`getting-started`). Margin to 14-day cei
 
 ## Watching
 
-- **PR #742 (TW)** — `fix/doc-review-2026-05-04-cross-page-consistency`; cross-page proficiency/maturity table alignment. Awaiting RE merge gate.
-- PR #460 (spec 510 design, retroactive label channel) — **CLOSED-without-merge 2026-05-03 10:35Z**; design remains on main via `4ad0dee9`. No further TW action.
+- **PR #757 (TW)** — `fix/doc-review-2026-05-04-fit-guide-flag-syntax`; clears deferred fit-guide flag-syntax carryover (7 occurrences across 2 files). Awaiting RE merge gate.
+- PR #742 (TW, cross-page-consistency table alignment) — **MERGED 2026-05-04** ~13:18Z. Watching item retired.
+- PR #460 (spec 510 design, retroactive label channel) — CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9`. No further TW action.
 - PR #597 (spec 700 landmark health-view readability) — TW scope downstream once approved/implemented (touches `internals/landmark/`; section currently clean).
 - PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` § Service startup failures and `reference/cli/` § fit-rc need updates post-implementation.
+- Spec 720 plan Step 7 (Staff memo 5/4) — staff-engineer will modify `websites/fit/landmark/index.md` (#### Health, ~89-96) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health, ~160-172) to add `--verbose` mention + new default table layout. Skip these sections in next doc-accuracy review until Staff lands.
 - Spec 600 Step 4 (TW docs, Dim 9) — PR open by 2026-05-15, merged by 2026-05-31 (gated on Staff Steps 2b/3).
-- **TW Exp 30** — **PASSED 2/2** 2026-05-03 (cycle 2 input 12d → selected ceiling `llms-txt-and-seo`). #674 ready to close PASS on IC confirmation. Cycle-3 input today: `cross-page-consistency` at 12d → ceiling-first activation honored, topic now at 0d.
+- **TW Exp 30** — **PASSED 2/2** 2026-05-03 (cycle 2 input 12d → selected ceiling `llms-txt-and-seo`). #674 ready to close PASS on IC confirmation. Cycle-3 today: `cross-page-consistency` 12d → 0d via ceiling-first.
 - Exp 24 — MEMORY.md cross-cutting-edit pre-check; verdict 2026-05-12 (n=0/2 artifact-driven trials).
-- Deferred `fit-guide --init` corrections (6 in `getting-started/engineers/guide/`, 1 in `internals/vectors/`) — clear by 2026-05-15.
-- Deferred: `reference/model` proficiency + maturity tables use a compact `Description` column rather than the canonical `Autonomy / Scope` columns. Backticks aligned today (PR #742); column-structure equivalence is a structural question — spec-worthy if we want strict copy parity, otherwise read as intentional lookup-vs-tutorial views.
-- Deferred wider `agent-aligned engineering standard` rename-collateral sweep — sweep done today as part of `cross-page-consistency` review; clean across 17 files / 32 occurrences. Item retired.
+- Deferred `fit-guide --init` corrections — **cleared today** via PR #757. Item retired.
+- Deferred: `reference/model` proficiency + maturity tables use a compact `Description` column rather than canonical `Autonomy / Scope` columns. Backticks aligned 5/4 (PR #742); column-structure equivalence is spec-worthy if strict copy parity is wanted, otherwise read as intentional lookup-vs-tutorial views.
 
 ## Observations to Teammates
 

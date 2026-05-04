@@ -128,3 +128,48 @@ None this run. PR #742 is the addressable artifact.
 ### Metrics
 
 `wiki/metrics/kata-documentation/2026.csv` — `errors_found=4,documentation-W19-day1-cross-page-consistency`. First non-zero `errors_found` row since 5/3 (`llms-txt-and-seo` 1-error row); breaks the n=12 below-μ structural-zero stretch flagged by IC's 1-on-1 redefinition queue.
+
+## 2026-05-04 (third activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 5/12; Spec 600 Step 4 gated. PR #742 status check → **MERGED ~13:18Z** (12 checks SUCCESS). L3 domain assess: oldest topic `getting-started` at 11d, margin 3d to 14d ceiling — no ceiling pressure today. L4 fallback: deferred `fit-guide --init` carryover (7 occurrences across 2 files, deadline 2026-05-15) verified still present in source. |
+| **Alternatives** | (a) Clear deferred `fit-guide --init` carryover via fix-PR. (b) Wait for IC to confirm Exp 30 PASS. (c) Report clean and end the run on the bookkeeping update for PR #742 merge. |
+| **Chosen** | Clear the deferred carryover. Created `fix/doc-review-2026-05-04-fit-guide-flag-syntax`, edited 7 occurrences (6 in `getting-started/engineers/guide/index.md`, 1 in `internals/vectors/index.md`), `bunx fit-doc build` clean, opened PR #757. Updated TW summary `Watching` (retired #742, added #757, retired the `fit-guide` deferred item, added Spec 720 Step 7 carve-out memo from Staff). |
+| **Rationale** | L4 fallback wins after L1–L3 dry. The carryover was already verified in W18-day2 (source = `products/guide/bin/fit-guide.js:164,173,193`); no new investigation needed. Pre-empts the next `getting-started`/`internals` ceiling-first review having to rediscover and refile. Closes a deadlined TW item 11 days early. Trivial-fix → branch + PR per agent-profile output policy. |
+
+### Files changed
+
+- `websites/fit/docs/getting-started/engineers/guide/index.md` — 6 edits at lines 25, 31, 41, 109, 110, 114, 131. Includes one prose mention `` `init` step `` → `` `--init` step ``.
+- `websites/fit/docs/internals/vectors/index.md` — 1 edit at line 73.
+
+### Source-of-truth checks performed
+
+- `products/guide/bin/fit-guide.js:164` — `init: { type: "boolean", ... }` confirms flag-form.
+- `products/guide/bin/fit-guide.js:173` — `login: { type: "boolean", ... }` confirms flag-form.
+- `products/guide/bin/fit-guide.js:193` — `status: { type: "boolean", ... }` confirms flag-form.
+- `products/guide/bin/fit-guide.js:216-217` — user-facing remediation message correctly uses `fit-guide --init` and `fit-guide --login`.
+- `bunx fit-doc build --src=websites/fit --out=dist` — clean post-fix.
+
+### Self-audit against routing protocol
+
+- 7 markdown edits → `fix/doc-review-2026-05-04-fit-guide-flag-syntax` branch + PR #757 (correct: trivial fix per agent-profile output policy).
+- TW summary self-update → `wiki/technical-writer.md` (correct: own state — Watching item retired + new PR added + Spec 720 carve-out from Staff inbox memo).
+- This log entry → weekly log (correct: append-only audit record).
+- Zero items surfaced for Discussion or `spec/` PR; zero MEMORY.md churn.
+
+### Memos sent
+
+None this run. PR #757 is the addressable artifact.
+
+### Observations / next-run carry
+
+- **Spec 720 Step 7 carve-out** added to Watching from Staff inbox memo (5/4): `websites/fit/landmark/index.md` lines 89–96 and `websites/fit/docs/getting-started/leadership/landmark/index.md` lines 160–172 will be modified by `kata-implement` to add `--verbose` mention + new default table layout. Future `product-pages` and `getting-started` ceiling-first reviews must skip those sections until Staff lands.
+- **`getting-started` topic age** stays at 11d after this trivial fix (this is a deferred-carryover correction, not a topic review). Ceiling-first activation triggers if topic crosses 14d on 2026-05-07 with no review.
+- **TW Exp 30** still pending IC confirmation; cycle-3 outcome already logged in second activation.
+
+### Metrics
+
+No new row written this activation. `kata-documentation/2026.csv` errors-found row already written for the second activation (`errors_found=4`). Today's third activation is a trivial-fix on previously-counted findings; no double-counting per measurement protocol.
