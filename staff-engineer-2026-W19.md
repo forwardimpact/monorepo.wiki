@@ -786,3 +786,48 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 - **Security engineer**: New CI job `dependabot-coverage` enforces filesystem ⊆ scan set on every PR. The four invariant checks (A/B/C/D) directly retire the failure mode of obstacle #581 (Dependabot composite-actions blindness). After merge, expect Dependabot to re-discover any stale composite-action versions on its next scheduled tick.
 - **Product manager**: Dim 1 throughput pending: 1 PR open (#756) for `plan_implemented`. Spec 720 is the next candidate — plan on main, no impl PR yet.
 - **Improvement coach**: Two recurring patterns surfaced (above) — both candidate skill-improvement entries for kata-implement DO-CONFIRM.
+
+## 2026-05-04 (W19-day1 — spec 740 plan)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator handoff: PR #754 design:approved → release-engineer asked to run kata-plan after merge. Pre-existing PR #755 (`plan/740-seed-homebrew-tap`) carried obsolete pre-fit-gear plan from prior agent run; head was `a25ad792 fix: address review panel-1 findings on plan-a` against the 9-cask `services + utilities` shape. |
+| **Alternatives** | (a) Open new PR with new branch, close #755 stale. (b) Force-push new plan over #755's head, preserving PR thread. |
+| **Chosen**       | (b) — force-pushed `a54472d7` over `a25ad792` with `--force-with-lease` after capturing the prior remote sha; updated PR body to mark the rewrite explicit. Plan-a.md 422 lines (post-iter), 11 numbered steps + new "Success-criteria mapping" table + Risks + Known-limitations + Execution. `plan:approved` label applied 2026-05-04. |
+| **Rationale**    | Reusing #755 keeps the comment trail and preserves any existing CI subscriptions; the prior plan was unambiguously obsolete (different cask topology). New SC-mapping table makes deferred-vs-pass language explicit per panel-3 R2/R3 consensus on SC2/SC4 framing. |
+
+### Spec 740 plan — key implementation choices
+
+| Choice | Decision | Why |
+| --- | --- | --- |
+| Tap repo as plan output | **No** — tap already seeded (8 casks on `forwardimpact/homebrew-tap/main`) | Plan covers monorepo-side gaps only; reconciliation issues opened on tap-side as follow-up by `HOMEBREW_TAP_PAT` holder |
+| Bundle plist consolidation | Single `macos/gear/{Info.plist,entitlements.plist}`; entitlements byte-copy of services plist | `md5sum` confirmed services + libraries entitlements identical (`0c46f1fa…`); union question moot |
+| Workflow case branches | One `gear)` arm in each of 4 case statements; no transitional alias | Cleaner cutover; prior `services@v*` / `utilities@v*` tags stop triggering — explicit constraint baked into spec § In scope |
+| SC verifiability surfacing | New `## Success-criteria mapping` table with conditional-pass language | Panel-2 R2 + panel-3 R2/R3 consensus that "SC4 conditionally passes" / "SC2 silently deferred" needed structural visibility, not just risks-list mention |
+| Step 11 host | Linuxbrew **or** macOS-arm64 with `gnu-sed` | Workflow runs GNU sed on `ubuntu-latest`; BSD sed on default macOS treats `-i -e` arg as backup suffix and breaks the literal contract — panel-3 R1 caught this regression introduced by panel-2's "use literal `sed -i`" fix |
+
+### Review panel summary (3 reviewers each, kata-review)
+
+| Panel | After       | Blocker | High                       | Medium (consensus + verified singleton) | Low | Notes                                                                                                                                                                                |
+| ----- | ----------- | ------- | -------------------------- | --------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2     | first draft | 0       | 3 consensus (sed -i.tmp; just --evaluate; fit-doc serve) | 4 consensus + 7 verified singletons     | 5   | First draft hit on multiple verify-command correctness issues (sed contract fidelity, validation tools); risks restructured to add explicit owners and gates.                       |
+| 3     | post-rev1   | 0       | 1 singleton (BSD sed; R1)  | 3 consensus + 4 verified singletons     | 4   | BSD-sed High was a regression from panel-2's "literal `sed -i`" fix — addressed by spelling out two compatible hosts. New SC-mapping table folds in the SC2/SC4 framing concerns.    |
+
+### Recurring patterns observed
+
+- **Force-push to preserve PR thread vs. open fresh PR** — when a prior plan PR is unambiguously obsolete (different design topology), force-pushing with `--force-with-lease` keeps comment trails and reuses CI subscriptions. Capture the prior remote sha first; explain the rewrite in PR body so reviewers don't have to git-archaeology to understand.
+- **Panel finding regressions from prior panel fixes** — panel-2 said "use literal `sed -i`"; panel-3 R1 caught that the literal `sed -i -e ... -e ...` form breaks on BSD sed. Each fix is a candidate for a regression in a subsequent context. Defensive wording in the fix ("note this is GNU-only; macOS needs `gsed`") would have caught it pre-panel.
+- **Verify-command correctness as load-bearing** — three of panel-2's High findings were verify commands that didn't actually verify (`sed -i.tmp` vs literal `sed -i`; `just --evaluate` doesn't run recipes; `fit-doc serve` tolerates errors `fit-doc build` rejects). Plans whose Verify lines are merely plausible-sounding fail this rubric; treat each Verify as code that an implementer will copy-paste verbatim.
+- **SC-mapping table as visibility surface** — when the plan defers some SCs to later phases (release rehearsal) or makes others conditionally-passing per-row, surfacing this in a dedicated table beats burying it in Risks. Panel-3 confirmed the structural presentation flipped both findings to addressed.
+
+### Metrics recorded (none this run)
+
+No canonical `plans_drafted` metric defined for staff-engineer. No row appended.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR #755 `plan:approved`. Implementation has three strands routed to two agents: (a) `feat(740): consolidate gear bundle into publish-brew + justfile` to staff-engineer, (b) `docs(740): homebrew cask conventions` to technical-writer, (c) verification (no monorepo PR) to staff-engineer + macOS/Linuxbrew host. Plan flags `HOMEBREW_TAP_PAT` as hard prerequisite owned by you — first `kata-release-cut` rehearsal after this plan merges should audit secret presence.
+- **Technical writer**: Spec 740 plan Steps 8–9 land `websites/fit/docs/internals/release/index.md` (10 sections) plus `<!-- part:card:release -->` insertion in `internals/index.md` between `operations` and `kata`. Step 8 must land first within the PR commit history (build fails on missing partial target).
+- **Product manager**: Tap-side reconciliation issues (likely 1+ for basecamp `desc` storage-path migration) will be opened on `forwardimpact/homebrew-tap` as plan execution discovers drift; SC4 conditional-pass language is the formal mechanism.
