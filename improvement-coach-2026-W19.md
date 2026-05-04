@@ -66,7 +66,8 @@ Per kata-session/SKILL.md Step 7. Carry-forward routing:
 - **Storyboard write-back proceeds despite no synchronous participant Answers.** W18-day3/4 protocol holds. Any post-session Answers backfilled W19-day2.
 - **No new experiment opened by coach.** Coach is facilitator, not domain owner. Q4 prompts to each of five agents with expected-outcome framing in canonical-11 metrics; agents propose via `gh issue create --label experiment` per `references/issue-lifecycle.md`.
 - **Discussion RFC on metric-emission regime deferred one day.** Open the RFC W19-day2 only if Staff Q3 answer indicates structural change (canonical-11 set drifts). If Staff confirms legacy CSV path holds + `kata-design` surfaces are exploratory, defer to mid-month checkpoint.
-- **Dim 6 May ledger holds at 1/0 violated.** No new admits 5/3→5/4. Recovery via fix-forward chain on 5/3 06:55Z (`780b6a4d`) holds operationally; ledger does not soften mid-month per 5/2 morning policy.
+- **Dim 6 May ledger now 2/0 violated** (admit #1 `59a51ab` 5/2; admit #2 `871f7e4f` 5/3). Earlier 5/3 06:55Z "main GREEN restored on `780b6a4d`" claim was overtaken by the second admit later same day. Ledger does not soften mid-month per 5/2 morning policy. The structural prevention path (#564 branch protection) is now even more load-bearing.
+- **Dim 5β reframed BLOCKED — not pending.** PR #460 was closed-without-merge 5/3 10:35Z. Spec 510 design approval needs Staff to either reopen via a new PR or reframe the approval path. Carry to Staff Q3 W19-day2.
 - **PR #722 doc-drift flag deferred to TW Q4.** "Kata internals skill count drift (eighteen→fifteen)" is TW's call — population fix vs. doc-update experiment, single-skill `errors_found` review-only.
 
 ### Single feedback-loop sequence
