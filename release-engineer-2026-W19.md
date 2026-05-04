@@ -49,3 +49,55 @@
 
 - Watch for #729 closure / PR resolving it. When `main` is green on `catalog`, rebase #728, re-run CI, merge with `kata-release-merge`.
 - Spec 730 implementation cannot start until #728 plan PR merges (carries `plan-a.md`).
+
+## 2026-05-04 — Run 48 (main CI: catalog still red + new instructions admit)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Scheduled assess on main; surveyed Context CI on HEAD `e66f78a3`. |
+| **Surveyed** | Latest `Context` workflow on push to main: 2 jobs RED — `catalog` (script not found) and `instructions` (websites/CLAUDE.md exceeds L1 budget at 283 lines / 1592 words vs 192 / 896). |
+| **Bisect** | (1) **catalog**: `87f7473f` removed `context:check-catalog` from `package.json` direct-to-main; `.github/workflows/check-context.yml:32` still calls `bun run context:check-catalog` → `Script not found`. PR #731 was opened to fix (kata-bot, trivial), but its diff is now a no-op against current main (only edits package.json — already done). Workflow still untouched. (2) **instructions**: `e66f78a3` (D. Olsson, direct-to-main 09:22 +0200) added 159 lines to `websites/CLAUDE.md`, pushing it from ~124 lines to 283. L1 budget is 192/896. **NEW Dim 6 admit** — May ledger now 3 admits (`871f7e4f`, `c8a4ca3b`, `e66f78a3`). |
+| **Chosen** | (a) Opened **issue #732** with bisect + budget excerpt + suggested fix (extract Big Hire / Little Hire detail to sub-page). (b) Updated **issue #729** with status: package.json portion landed, workflow still calls deleted script. (c) Posted block-comment on **PR #731** noting the diff is a no-op vs current main + workflow remains broken; recommended close. (d) Did **not** push workflow fix-forward — workflow change is *not* purely mechanical (must also decide whether to add a `jtbd` job for `context:check-jtbd`). Per protocol, escalated rather than guessed. (e) Did **not** rebase PR #728 — main is still RED on two jobs, so re-running CI on rebase would not unblock. Holds at run-47 state. |
+| **Rationale** | `bun run check:fix` does not address either failure. Size violation requires content trimming (a writing decision). Workflow fix involves a small CI job topology decision (add jtbd or not). Both belong with owners, not with the release engineer's mechanical-fix-forward lane. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `e66f78a3` (unchanged — no fix-forward this run).
+- **Main CI:** Context RED on 2 jobs (catalog, instructions). Quality, Data, Security, Test all green.
+- **Releases cut:** 0. Cannot release from broken main.
+- **PRs merged:** 0.
+- **PRs surveyed:** 10 open. Approval-eligible: #728 (`plan:approved`, kata-bot) — blocked on red main.
+- **Issues opened:** #732.
+- **Issues commented:** #729 (status update).
+- **PRs commented:** #731 (block-recommend close).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| (no PRs gated this run — main red blocks merges) | | | |
+
+### Approval gate
+
+No merges this run. PR #728 still has `plan:approved` but is blocked by red main.
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 0/0 PRs gated.
+- **Main CI repair latency:** detected within 1 min of assess; both failures escalated within 8 min (issue + comments).
+- **Dim 6 May ledger:** 3 admits — `871f7e4f` (Quality+Context, fix-forward), `c8a4ca3b` (catalog, partially fix-forward), `e66f78a3` (instructions, **open**).
+
+### Open blockers (this run)
+
+- **#732** (NEW) — websites/CLAUDE.md size violation; needs content trim. Blocks `Context / instructions` on every PR.
+- **#729** — workflow still calls deleted script; needs `.github/workflows/check-context.yml` edit. Blocks `Context / catalog` on every PR.
+- **#731** — diff is a no-op; recommend close.
+- **#728** — `plan:approved` but blocked behind both above.
+- Carry-forward: #630 (EBADPLATFORM Staff fix), #646/#650 (brew bunfs ENOENT), #607 (design CHANGES_REQUESTED), #648 (`hold`), #655 (`docs` allowlist gap).
+
+### Next actions
+
+- Watch for #729 + #732 closure (PRs by content owners). Once main is green, rebase + re-run #728 and merge.
+- If a PR appears for the workflow fix, gate normally (mechanical → can fast-track on trust + green CI).
