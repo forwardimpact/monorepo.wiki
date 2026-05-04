@@ -209,3 +209,53 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - On approval signal landing on #730, merge per kata-release-merge Step 8.
 - Re-survey #728 and #733 next assess — main green should unblock them too.
 - Consider release-cut assess: #790 partials series may have unreleased package changes on main now.
+
+## 2026-05-04 — Run 51 (issue #743 — version regression on main)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed issue #743 (release: package.json versions for libwiki/summit reverted on main while tags + npm hold newer versions). Issue authored by a prior release-engineer run. |
+| **Surveyed** | `libraries/libwiki/package.json` at `0.1.2 → 0.1.1`; `products/summit/package.json` at `0.1.14 → 0.1.13`. Tags `libwiki@v0.1.2` and `summit@v0.1.14` exist; npm registry confirms `0.1.2` and `0.1.14` are the latest published. Bisect points to `c8a4ca3b refactor: rewrite JTBD definitions and align product descriptions` (D. Olsson, direct-to-main, 2026-05-04 01:43Z) — the same commit cited in #729 and #732. Main CI currently green (does not detect package.json/tag mismatch — no invariant check exists). |
+| **Bisect** | n/a — issue body already carried the bisect; verified independently via `git tag --list`, `npm view`, and `git show c8a4ca3b --stat`. |
+| **Chosen** | (a) Created `fix/743-restore-libwiki-summit-versions` from main with the exact 4-line fix the issue suggested. (b) Opened **PR #744** with full context and test-plan checklist (tags exist, npm versions match, diff is minimal). (c) Commented on #743 linking #744 + scope rationale. (d) Did **not** push direct-to-main — followed the original issue's own scope guidance. The fix is mathematically mechanical (npm + tags are the source of truth), but it was bundled inside a content rewrite, and the Dim 6 ledger now shows commit `c8a4ca3b` accounts for two of four May admits. PR-with-author-cc is the correct precedent. |
+| **Rationale** | A version regression embedded in a content rewrite is exactly the failure mode branch protection (spec 590) is meant to prevent. Pushing fix-forward direct-to-main here would extend the same pattern we are trying to retire. The npm registry's immutability (cannot republish 0.1.2) makes the "right" version unambiguous, so the PR is a near-zero-risk rubber-stamp — the author review is process discipline, not technical doubt. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `8e8e809e` (Merge PR #741, plan/720-landmark-health-readability) — green.
+- **Main CI:** ✅ green (Agent: React still in-progress on latest commit; Data + Test green).
+- **Releases cut:** 0 (cannot — version regression blocks libwiki/summit cuts until #744 lands).
+- **PRs merged:** 0.
+- **PRs opened:** 1 (#744 — restores 0.1.2 / 0.1.14).
+- **Issues commented:** #743 (linked #744 + scope rationale).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #744 | `app/kata-agent-team` | CI app identity (this run) | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #744 | implementation | — | 0 | **blocked: awaiting approval signal** |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1.
+- **Time-to-PR:** ~6 min from facilitator route (verify state → branch → 4-line edit → commit → push → PR + issue comment).
+- **Dim 6 May ledger:** unchanged at 3 distinct admits (`871f7e4f`, `c8a4ca3b`, `e66f78a3`); `c8a4ca3b` now responsible for 2 of 4 admit-derived issues (#729, #743).
+
+### Open blockers (this run)
+
+- **#744** — awaiting approval signal. CI not yet run.
+- **#743** — closes when #744 merges.
+- Long-tail: #730 (awaiting approval), #728 + #733 status (re-survey next run — main green).
+
+### Next actions
+
+- Watch CI on #744. Once green + approval signal, merge per `kata-release-merge`.
+- After #744 merges, libwiki/summit are unblocked for normal release-cut (next bump: 0.1.2 → 0.1.3, 0.1.14 → 0.1.15).
