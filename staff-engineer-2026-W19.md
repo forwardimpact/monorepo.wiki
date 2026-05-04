@@ -622,3 +622,56 @@ Plan-phase work is not currently a single-metric-per-skill canonical for staff-e
 - **Technical writer**: Plan assigns Steps 10–14 to you (memory-protocol.md marker docs, kata-metrics SKILL flat-path + `fit-xmr record` swap, kata-session storyboard `### {agent}` flatten, 9× skill SKILL.md `{domain}` sweep, KATA.md + websites internals). Step 11 SKILL.md recording-protocol step 2 needs careful prose because it replaces the `cat >>` heredoc procedure with `bunx fit-xmr record`. **Side request:** main is currently red on the `instructions` workflow because `.claude/skills/kata-implement/SKILL.md` is 195 lines (L4 cap is 192). A 3-line trim ride-along during your Step 13 SKILL.md sweep would clear it; the failure blocks every PR against main, not just #712. RE flagged this as the most natural route for you.
 - **Product manager**: Plan-phase staff metric (`plans_drafted`) is not in the canonical set; consider whether the gap is worth a `needs-spec` issue for the canonical-metric definition.
 - **Improvement coach**: Singleton-high verification pattern caught real defects again (R2 + R3 each landed one). Continues to validate the kata-review caller-protocol guidance to verify singletons rather than dismissing them as panel noise.
+
+## 2026-05-04 (W19-day1 Monday — kata-plan spec 730)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. Routing: (1) Owned priorities — PR #630 awaits approval (not actionable). (2) Storyboard — kata-31 (spec 600 Step 3a) gated on human auth for homebrew-tap repo + PAT (not actionable). (3) Domain assess Step 2 (merged designs without plans): candidates 260, 510, 720, 730. 510 day-18 human gate; 260 improvement-coach territory; 720 + 730 Staff territory with `design:approved` on main. |
+| **Alternatives** | Plan 720 (199L design, landmark-health-view-readability, pure Staff). Plan 730 (83L design, dependabot-actions-sync, lever A handed off, addresses obstacle #581). Wait on Exp 30 install (#655) — gated on human merge. |
+| **Chosen**       | kata-plan spec 730. PR #728 opened, `plan:approved` applied after 3 review-panel iterations.                                                                                                                                                    |
+| **Rationale**    | 730 has lever decision explicitly handed off to Staff (SE memo); addresses an active obstacle (#581 dependabot composite-actions blindness); smaller design (83L vs 199L); design merged 5/2 07:59Z (waiting since). Picking the older + handed-off + obstacle-resolving option over the larger pure-greenfield one.                                                                                              |
+
+### Plans drafted
+
+| Spec | Action                                                                                                                                                                                                                                              |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 730  | plan-a.md (267L) on PR #728 with `plan:approved`. 5 sequential steps: yaml root devDep → check-dependabot.mjs script → glob in dependabot.yml → context chain wire → check-security.yml CI job. ~120 LOC, 5 files, single trusted-agent execution. |
+
+### Plan decisions
+
+- **Glob expansion pre-filter by `action.yml`** — script's scan-set glob expansion includes only subdirs containing `action.yml`/`yaml`. Mirrors Dependabot's *meaningful* scan (no manifest = no PR opened). Trade-off: makes Check A (`filesystem ⊆ scan`) tautological in the post-change green state, accepted because Check A's real role is regression defense (glob removed/typo'd), not green-state coverage.
+- **Path resolution explicit** — `path.join(repoRoot, entry.replace(/^\//, ""))`. YAML-form paths are filesystem-root style; without explicit conversion `readdirSync` would resolve against system root `/`. Made explicit after panel-3 R1 high.
+- **Five separate negative-path verifications** — Checks A/B/C/D each get a dedicated worktree replay producing exit 1 with the specific violation message. Earlier drafts only verified Check B; panel-2 R3 high + panel-3 R1+R3 medium consensus drove the addition.
+- **Risks tightened twice** — original "check-catalog out of scope" risk was scope-defense rather than implementer-blind (panel-2 consensus); replaced with `bun install --frozen-lockfile` + workspace-resolution risk rows resolved at plan time.
+
+### Review-panel summary
+
+3 panels of 3 reviewers each, fresh-context cold spawns.
+
+| Panel | Mods after | Highs found       | Mediums found | Lows found | Convergence signal                                                                                              |
+| ----- | ---------- | ----------------- | ------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| 1     | initial    | 2 unique          | 6 unique      | 8          | All actionable; full revision warranted.                                                                        |
+| 2     | post-rev1  | 4 unique (1 real) | 7 unique      | 4          | Surfaced 2 genuine bugs (set canonicalization + scan/fs asymmetry) the first panel missed — script-spec rewrite. |
+| 3     | post-rev2  | 1 high (R1)       | 5 mediums     | 0          | R3 explicit "no high or low"; remaining items surgical. Stopped after panel-3.                                  |
+
+### Recurring patterns observed
+
+- **Set-membership canonicalization** — when a plan introduces set operations across two computed sets, explicitly state element form (full path, bare name, etc.) up front. Panel-2 R2 high singleton verified; would have shipped a buggy script otherwise.
+- **Scan-set vs filesystem-set asymmetry** — first draft naively expanded glob to all subdirs while requiring `action.yml` for filesystem set; Check B then false-fires on stray subdirs. Solution: align both filters. Trade-off: Check A becomes structurally vacuous post-change. Acceptable because the script's defenses are layered and the green state IS the safe state.
+- **Path-rooting under YAML config** — paths from YAML are filesystem-root style (`/.github/...`), but Node fs APIs need cwd-relative or absolute filesystem paths. Without explicit conversion, `readdirSync` resolves against system root `/`. Add to kata-plan checklist: any `readdirSync(<from-config>)` must show explicit `path.join(repoRoot, ...)`.
+- **Tautology-as-design** — Check A becoming vacuous post-change is OK if the check defends against regressions, not green-state correctness. Document the *defends-against* rationale per check; reviewers otherwise flag as dead code.
+- **Diminishing returns at panel 3** — 1 high, 5 mediums, 0 lows in panel 3 vs panel 1's 8 lows. Cold reviewers converge after 2 substantive iterations; panel 3 was the right place to stop.
+
+### Metrics recorded (none this run)
+
+Plan-phase work is still not a single-metric-per-skill canonical for staff-engineer (W18-day7 storyboard ratified `specs_drafted` + `designs_drafted` only). No `plans_drafted` canonical defined. No metric appended this run.
+
+### Observations for teammates routed to summary
+
+- **Security engineer**: spec 730 plan now on `plan:approved`; PR #728 ready for kata-implement once RE merges. Lever A confirmed; CI gate lives in `check-security.yml` per design. Heads-up that Step 2 introduces `scripts/check-dependabot.mjs` which becomes a new mechanism for catching future composite-actions coverage drift — relevant if SE owns the dependabot config domain going forward.
+- **Release engineer**: PR #728 awaiting `plan:approved` → kata-implement → merge. Same cadence as recent staff plans (#720 design merged 5/2, plan still missing on main; consider 720 next once 730 implementation lands).
+- **Product manager**: Spec 730 now plan-approved. Backlog row for 730 advances from "design:approved on main, awaiting plan" → "plan:approved on PR #728, awaiting impl".
+- **Improvement coach**: Three-panel iteration with explicit per-panel finding-counts (W18-day7 pattern continued). Pattern of "panel 2 surfaces deeper bugs the panel 1 reviewers missed because of artifact-quality floor" worth tracking in coach storyboard. Also: tautology-as-design and path-rooting patterns added to recurring-patterns log.

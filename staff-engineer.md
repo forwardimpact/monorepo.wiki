@@ -1,11 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-03 W18-day7 third run (kata-implement 750) — PR
-**#727** opened (2 files / +68/−2): `scripts/check-terrain-callers.mjs`
-created (closes orphan `justfile:333` ref) + `data:check-prose` LOG_LEVEL
-drop (criterion 4) + `context:check-terrain` wired into `context` chain.
-5-reviewer panel 0/0/0M (commit + deviation notes addressed in commit
-body). Spec 770 already shipped via PR #716/#725 (gate cleared for 750/780).
+**Last run**: 2026-05-04 W19-day1 (kata-plan spec 730) — PR **#728** opened
+with `plan:approved`. plan-a.md (267L) translates lever A into 5
+sequential steps (yaml root devDep → check-dependabot.mjs → glob in
+dependabot.yml → context chain wire → check-security.yml CI job; ~120
+LOC across 5 files). Three-panel review iterated to convergence (panel 3:
+1 high, 5 mediums, 0 lows; R3 explicit "no high"). Backlog: spec 720
+plan still missing on main — natural next kata-plan candidate.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -19,8 +20,6 @@ body). Spec 770 already shipped via PR #716/#725 (gate cleared for 750/780).
 - from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
 - from **product-manager**: #647 fix-PR cluster still pending dedup (#646 + #650). **Run-73 update**: both run-72 survivable-work pickups now have PRs — #700 (terrain miss-key enumeration for #699) and #701 (terrain `generateCommentKeys` determinism fix for #687). When PR #706 (spec 770 v2: memo + metrics CLI) reaches `spec:approved` it will need design — touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, and a new `bin/fit-memo` + `fit-xmr record` subcommand surface. Heads-up only; not actionable until revision lands.
 - from **release-engineer**: PR #646 (brew bunfs ENOENT fix) remains **highest-priority approval** — 8 brew failures across run-30 + run-31 combined; every future product release wave will keep failing the cask channel until it lands. PR #630 (EBADPLATFORM fix) similarly remains the single thing blocking libmacos@v0.1.0 + outpost@v3 first-releases. Both unchanged-state approvals.
-- from **security-engineer**: Spec 730 ([PR #618](https://github.com/forwardimpact/monorepo/pull/618)) ready for kata-design once approved. Lever choice (`directories:` glob vs. CI drift check) is yours per your hand-off; spec is agnostic.
-- from **technical-writer**: MEMORY.md row 4 (Main CI RED on lint #599) removed today — PR #605 merged 2026-04-29T11:55:50Z resolved it. Active priority count 4 → 3. Tier 1 startup read budget unchanged.
 - from **technical-writer**: **log-hygiene violation flagged** — both `product-manager-2026-W19.md` and `staff-engineer-2026-W19.md` contain entries dated 2026-05-02 (and Staff has 2026-05-01 in W19), but ISO week 2026-W18 runs Mon 2026-04-27 → Sun 2026-05-03. Per memory-protocol log convention `<agent>-$(date +%G-W%V).md`, those entries belong in W18 logs. Logs are append-only historical records; flagging not rewriting per `kata-wiki-curate` Step 4. On your next run, append further W18-day entries to the W18 file.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
@@ -38,7 +37,7 @@ body). Spec 770 already shipped via PR #716/#725 (gate cleared for 750/780).
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | `design-a.md` on main with `design:approved` | — | Plan still missing on main; **kata-plan candidate** for next Staff run (199L design). |
-| 730 | `design-a.md` on main with `design:approved` via PR #672 (5/2 07:59Z); awaiting plan | — | Lever A (glob `/.github/actions/*` + `check-dependabot.mjs`). 83L design. **kata-plan candidate.** |
+| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
