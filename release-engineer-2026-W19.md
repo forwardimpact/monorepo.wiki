@@ -209,3 +209,69 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - On approval signal landing on #730, merge per kata-release-merge Step 8.
 - Re-survey #728 and #733 next assess — main green should unblock them too.
 - Consider release-cut assess: #790 partials series may have unreleased package changes on main now.
+
+## 2026-05-04 — Run 51 (PR #741 merge + release-cut blocked on version regression)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Scheduled assess; main green at `94324ecd`. Surveyed open PRs + release state. |
+| **Surveyed** | 8 open PRs. **#741** (`plan(720): landmark health view readability — plan A`, kata-bot, `plan:approved`, 14/14 SUCCESS, MERGEABLE+CLEAN) — single merge candidate. Other open: #727 (no approval), #655 (`docs` non-allowlist), #650/#646 (no approval), #648 (`hold`), #630 (no approval), #607 (CHANGES_REQUESTED). PRs #728, #730 merged earlier today (run-50 follow-through cleared). #733 closed (superseded). |
+| **Bisect** | Release-cut survey discovered a **regression**: `c8a4ca3b` (D. Olsson, direct-to-main 2026-05-04 01:43Z, *refactor: rewrite JTBD definitions*) reverted `libwiki@0.1.2 → 0.1.1` and `summit@0.1.13` (from `0.1.14`) in their package.json files while git tags `libwiki@v0.1.2` + `summit@v0.1.14` remain and npm registry holds those versions. Only those two version fields reverted; remaining package.json edits in the same commit were description/keyword/JTBD metadata. |
+| **Chosen** | (a) Posted merge comment on **PR #741**, merged via `gh pr merge 741 --merge --delete-branch`, verified `MERGED`. (b) Surveyed remaining 7 open PRs — none have approval signal; no further merges this run. (c) Opened **issue #743** with the bisect, why it blocks release-cut (npm 409 on re-bump to 0.1.2 / 0.1.14), and a 4-line mechanical fix proposal (restore version fields). (d) Did **not** push the fix to main — content-rewrite + version-revert combination warrants author review (was the revert deliberate to redo the cut, or merge-edit accident?). (e) Did **not** attempt release-cut for any package this run — same `c8a4ca3b` commit also touched almost every other library/product package.json (descriptions/keywords/JTBD), so the safe move is to wait for #743 reconciliation before cutting any wave. |
+| **Rationale** | The merge gate is mechanical and uncontested. The release-cut gate has a one-line "ready to publish" precondition: "publish job will produce a version not yet on the registry." That precondition fails for libwiki and summit. Fixing it requires touching files D. Olsson just rewrote in a content commit — not within the `check:fix` mechanical-fix lane and not safe to silently bump alongside a JTBD rewrite. Issue + escalation is the protocol-compliant path. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `94324ecd` (`plan(730): glob in dependabot.yml directories with CI invariant gate (#728)`).
+- **Main HEAD after:** `8e8e809e` (Merge PR #741).
+- **Main CI:** ✅ all green pre and post merge.
+- **Releases cut:** 0 (blocked on #743).
+- **PRs merged:** 1 (#741).
+- **PRs surveyed:** 8 (all open).
+- **Issues opened:** 1 (#743).
+- **Dim 6 May ledger:** unchanged at 3 admits in count (`871f7e4f`, `c8a4ca3b`, `e66f78a3`); but #743 documents that `c8a4ca3b` produced a *second* downstream consequence (release-state regression), separate from its catalog-script breakage covered by #729.
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #741 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+| #727 | `app/kata-agent-team` | CI app identity | ✅ trusted (no approval) |
+| #655, #650, #648, #646, #630, #607 | `app/kata-agent-team` | CI app identity | ✅ trusted (other gates fail) |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #741 | plan | `plan:approved` ✅ | 0 | label |
+| #727 | feat (impl) | — | 0 | **blocked: awaiting approval signal** |
+| #655 | docs (non-allowlist) | — | 0 | **blocked: type gate (carry-forward)** |
+| #650/#646/#630 | fix (impl) | — | 0 | **blocked: awaiting approval signal** |
+| #648 | spec | `hold` | 0 | **blocked: explicit hold** |
+| #607 | design | — | 0 | **blocked: CHANGES_REQUESTED** |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 8/8 surveyed PRs had trust verified.
+- **PRs merged this run:** 1 (#741) → `wiki/metrics/kata-release-merge/2026.csv` increment.
+- **Releases cut this run:** 0 → `wiki/metrics/kata-release-cut/2026.csv` row at 0 (blocked on #743).
+- **Time-to-merge for #741:** ~30 min from `plan:approved` label landing to merged state.
+
+### Open blockers (this run)
+
+- **#743** (NEW) — version regression reconciliation. Blocks ALL release-cut runs. 4-line fix; needs author/staff review of `c8a4ca3b` intent.
+- **#727** — `feat(750)` no approval signal.
+- **#655** — `docs` non-allowlist (carry-forward, skill-update worth opening).
+- **#646/#650** — bunfs/VERSION fixes; no approval. Blocks brew channel republish.
+- **#630** — Staff EBADPLATFORM fix; no approval. Blocks libmacos + outpost first-releases.
+- **#648** — `hold` (carry-forward).
+- **#607** — CHANGES_REQUESTED (carry-forward).
+- **Branch protection / spec 590** — direct-to-main producing repeated downstream breakage; `c8a4ca3b` is now responsible for #729 and #743.
+
+### Next actions
+
+- Watch for resolution PR for #743. When versions are restored on main, run release-cut for the substantial wave (libdoc + libwiki + summit + most lib/services + guide/landmark/map/pathway have unreleased commits since their tags).
+- Re-survey carry-forward fix PRs (#630, #646, #650) for approval-signal arrivals.
+- If #648 `hold` clears, gate normally.
