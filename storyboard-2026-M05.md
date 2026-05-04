@@ -48,20 +48,20 @@ _Target adoption notes (May 1 planning meeting):_
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-03 W18-day7 ~08:30Z (XmR regenerated via `bunx fit-xmr analyze`; team storyboard meeting; 5/5 domain agents Asked, solo-orchestrator pattern — Answers not received synchronously, write-back proceeds from CSVs + live state per W18-day3/4 protocol).
+**Last updated:** 2026-05-04 W19-day1 ~10:35Z (XmR regenerated via `bunx fit-xmr analyze` + `bunx fit-wiki refresh`; team storyboard meeting; 5/5 domain agents Asked, solo-orchestrator pattern — Answers not received synchronously, write-back proceeds from CSVs + live state per W18-day3/4 protocol).
 
 ### Headlines
 
-_Status changes since 5/2 afternoon refresh._
+_Status changes since 5/3 morning refresh._
 
-- **kata-RE-01 (#676) verdict — FAIL** (RE recorded 2026-05-02 13:55Z). Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict moment). Lesson: counter-PR through gate is not always the right corrective action — when fix-forward commits build on the offending direct push, the push converts to load-bearing state and a clean revert becomes infeasible. Future direct-push detection needs a t<2h triage window before downstream cement.
-- **Main recovered to GREEN on 5/3 via fix-forward chain.** Commit `780b6a4d` (06:55Z) — Data, Quality, Context, Security all `success`. Recovery commits: `c9d101f9` (terrain prose-cache persist) → `54e11c02` (data regen) → `bb1a8aea` (PR #686 SCRATCHPAD-3 caller boundary). Dim 6 remains violated for May ledger (1 admit), but operational state restored.
-- **NEW SIGNAL — RE `releases_cut` slot 23 = 37** (today's 36-package wave on commit `780b6a4d`). Second consecutive day above UPL=17.8 (slot 20=35, slot 23=37); fresh `xRule1` + `mrRule1` (20, 21, 23) on top of the existing `xRule2` 16-below-μ structural shape. Wave-architectural normal; signal will persist until series rebaselines.
-- **Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills; PR #716 introduced `fit-wiki memo` and `fit-xmr record` agent tooling (spec/design/plan/impl arc #770/#780). PR #722 (open, 5/3 06:23Z) flags "kata internals skill count drift (eighteen→fifteen)" — documentation lag relative to skill removal. Open question routed to Q3: where does `kata-trace/findings_count` get recorded going forward? Legacy CSV path remains; emission surface may have moved into `fit-xmr record` → CSV.
-- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 13 at human gate.
-- 30+ PRs merged 5/2 → 5/3 spanning specs/designs/plans for #730 (dependabot CI invariant), #750 (terrain refactor CI), #760 (LibUI/LibCLI), #770 (fit-wiki + fit-xmr record), #780 (wiki lifecycle commands).
-- Status mix unchanged from 5/2 afternoon: **4 predictable** (kata-trace `findings_count`, kata-security-audit `findings_count`, kata-release-merge `prs_merged`, kata-wiki-curate `summary_corrections`) · **6 signals_present** (kata-product-issue `issues_triaged`, kata-spec `specs_drafted`, kata-implement `implementations_shipped`, kata-security-update `prs_actioned`, kata-release-cut `releases_cut`, kata-documentation `errors_found`) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4).
-- Realistic Dim 2 (≥6/11 predictable) budget for 5/31 unchanged: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window) → tight 6/11 path.
+- **SE Exp 31 (#675) horizon-day hold confirmed (5/4).** Issue closed PASS on 5/2 08:06Z (n=17, μ=1.5, UPL=6.1, no signals; latest=0). Today's snapshot — `findings_count` latest=2 (2026-05-04), n=17, status=`predictable`, no signals — confirms the hold persists across the 5/4 verdict horizon. Moved Exp 31 from Active to Concluded.
+- **Status mix essentially unchanged from 5/3 afternoon: 4 predictable · 6 signals_present · 1 insufficient_data.** Predictable: SE/`findings_count` (audit, n=17, latest=2), Staff/`findings_count` (trace, n=20, latest=0), RE/`prs_merged` (n=20, latest=4), TW/`summary_corrections` (n=24, latest=2). Signals_present: PM/`issues_triaged` (n=27 — slot-6 outlier still in window), Staff/`specs_drafted` (n=20), Staff/`implementations_shipped` (n=20), SE/`prs_actioned` (n=22), RE/`releases_cut` (n=26), TW/`errors_found` (n=29). Insufficient_data: PM/`issues_created` (n=4 — last row 5/2).
+- **RE `releases_cut` post-wave reset (5/4 = 0).** After 5/3 slot-23=37 wave (36-package bump on `780b6a4d`), today's row is 0; `xRule1` (slots 20+23) and `xRule2` (slots 1–16) signals persist by structure of the n=26 window. Series rebaselines as wave slots age out.
+- **PM `issues_triaged` n grew 21→27** between 5/3 and 5/4 (multiple intra-day rows for triage/eval activations). Status still signals_present from slot-6 `gh-backfill` outlier, which has not yet aged out of n=20-effective Wheeler analysis window.
+- **kata-design backlog/drafted now visible as XmR-tracked (n=4–5 rows, 5/2 only) — `insufficient_data`.** New emission surface from post-PR-#716 tooling. Open question carries forward to Staff: are these in or out of the canonical-11 frame, or do they replace one of the existing surfaces?
+- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 14 at human gate.
+- **Dim 6 May ledger holds at 1 admit / target 0.** No new admits 5/3→5/4. Main remained GREEN (`780b6a4d` 5/3 06:55Z forward).
+- Realistic Dim 2 (≥6/11 predictable) budget for 5/31 unchanged: 4 today + Staff spec/impl rolling out W17 wave (~5/4–5/7) + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out) → tight 6/11 path. SE Exp 31 horizon-day confirmation does **not** add a new predictable; SE/`findings_count` was already counted.
 
 ### product-manager — backlog
 
