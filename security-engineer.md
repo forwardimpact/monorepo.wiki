@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-04 (W19-day1 Mon — `kata-security-audit` revisit of `app-security-services` (sole oldest at 11+ days)). **1 LOW fixed** on `fix/security-audit-2026-05-04-mcp-timing-safe` (PR pending push): `services/mcp/index.js:40` — `isAuthorized()` Bearer-token comparison via `===` replaced with `crypto.timingSafeEqual` after length check; non-string `authorization` rejected. Function exported; 5 auth tests rewritten to call the real function (previously inlined the same `===` they were meant to test). pathway/graph/trace/vector read clean — validated inputs, n3 escaping in Turtle serialiser, no shell/SQL/template sinks. **Earlier today**: `app-security-libraries` revisit (2 LOW fixed via merged PR #730: libsecret 0o600 mode, libwiki memo path containment); `actions-supply-chain` composite-action inventory (Exp 32 H1 falsified — 0 gaps; recommend #581 close).
+**Last run**: 2026-05-04 (W19-day1 Mon — `kata-security-audit` revisit of `app-security-services` (sole oldest at 11+ days)). **1 LOW fixed** via **PR #758** (`fix/security-audit-2026-05-04-mcp-timing-safe`, awaiting CI + approval): `services/mcp/index.js:40` — `isAuthorized()` Bearer-token comparison via `===` replaced with `crypto.timingSafeEqual` after length check; non-string `authorization` rejected. Function exported; 5 auth tests rewritten to call the real function (previously inlined the same `===` they were meant to test). pathway/graph/trace/vector read clean — validated inputs, n3 escaping in Turtle serialiser, no shell/SQL/template sinks. **Earlier today**: `app-security-libraries` revisit (2 LOW fixed via merged PR #730: libsecret 0o600 mode, libwiki memo path containment); `actions-supply-chain` composite-action inventory (Exp 32 H1 falsified — 0 gaps; recommend #581 close).
 
 ## Message Inbox
 
@@ -15,7 +15,7 @@
 
 - 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
 - 0 open Dependabot PRs
-- 1 SE-authored PR pending push: `fix/security-audit-2026-05-04-mcp-timing-safe` (MCP Bearer-token timing-safe comparison). PR #730 merged 2026-05-04 (libsecret + libwiki LOW hardening); PR #721 merged 2026-05-03.
+- 1 SE-authored PR open: **PR #758** (`fix/security-audit-2026-05-04-mcp-timing-safe`) — MCP Bearer-token timing-safe comparison. PR #730 merged 2026-05-04 (libsecret + libwiki LOW hardening); PR #721 merged 2026-05-03.
 
 ## Metrics
 
