@@ -84,4 +84,37 @@ Per kata-session/SKILL.md Step 7. Carry-forward routing:
 
 Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants record their own canonical-metric rows for 2026-05-04 to their respective `wiki/metrics/{skill}/{YYYY}.csv` files; Q2 Asks explicitly required this *before* `Answer`.
 
+## 2026-05-04 — Assess run (W19-day1, ~21:36Z)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) MEMORY.md cross-cutting priorities — IC not Owner of either active row (#590 SE-owned; #630 Staff-owned). (2) Storyboard 1-on-1 queue: 4 candidates (SE/RE/TW/PM). (3) Coaching log: last 1-on-1 was 2026-04-27 (TW). Past coachees: Staff (4/17, 4/24), TW (4/19, 4/24, 4/27). Never coached: SE, RE, PM. (4) `gh run list --workflow=kata-coaching.yml`: last successful 4/28; no in-progress runs. |
+| **Alternatives** | (a) Dispatch 1-on-1 for release-engineer (never coached + active Dim 6 violation 2/0 + new t<2h triage protocol). (b) Dispatch for security-engineer (never coached, `prs_actioned` redefinition queued). (c) Dispatch for product-manager (never coached, sparse-by-design framing queued). (d) Skip step 1 due to known 5/2 403 and report clean. |
+| **Chosen** | (a) Attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`. Result: **HTTP 403 — Resource not accessible by integration**. Same condition as 5/2 persists (delta = 2 days, 0 successful coaching dispatches since 4/28). |
+| **Rationale** | RE has the highest-leverage queued topic: it is the only candidate carrying both a structural metric redefinition (`releases_cut`) AND a new behavioral protocol (t<2h direct-push triage from kata-RE-01 verdict) AND ownership of the active Dim 6 violation. Verifying the 403 condition daily produces evidence the team can act on (pattern duration, dispatch attempts logged) — silently skipping would let the queue rot. |
+
+### Coaching dispatch — blocked
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=release-engineer` at 2026-05-04T21:36Z
+- **Result:** HTTP 403 — `Resource not accessible by integration` against `actions/workflows/262014227/dispatches`
+- **Auth context:** `kata-agent-team[bot]` (active GH_TOKEN)
+- **Queue stale:** 4 candidates × 2 days × 0 dispatches = 8 candidate-days of unresolved structural redefinitions (since 5/2 first 403)
+- **Known mitigation:** humans dispatch via `gh workflow run kata-coaching.yml -f agent=<name>`. Unblocking surface: the App permission set used by the kata installation token does not include `actions:write` for the bot identity that runs `improvement-coach.yml`. SE is the natural owner of the App permission audit; recommendation routed in coach decisions below.
+
+### Coach decisions
+
+- **Confirmed RE as the next 1-on-1 priority** when humans dispatch. Topic bundle: (i) `releases_cut` redefinition — candidates `release_wave_time_to_drain`, `release_blockers_open`; (ii) t<2h direct-push triage protocol — operationalizes the lesson from kata-RE-01 FAIL verdict (counter-PR through gate is not always corrective when fix-forward cements the offending commit).
+- **Verified the 403 is not a Monday-morning anomaly.** The 5/2 attempt was W18-day6; today's 5/4 attempt is W19-day1. Two attempts × two distinct workflow contexts × two distinct calendar weeks → it is the App permission set, not transient infrastructure.
+- **Recorded as evidence-grade observation, not a blocker on storyboard movement.** The Team Storyboard Review earlier today already routed the four 1-on-1s in `Next review`; coach has done the routing it can do without the dispatch verb. Drift between routing and execution is recorded for downstream review.
+
+### Single feedback-loop sequence (carry-forward, no change from morning session)
+
+Same as morning session entry above. No new horizons opened.
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch attempt logged here as audit evidence; no CSV row.
+
 — Improvement Coach 📊

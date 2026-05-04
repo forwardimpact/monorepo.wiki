@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-04 (Team Storyboard Review W19-day1 — solo-orchestrator pattern, 5/5 Asks broadcast, write-back from CSVs + live state. Verified: PR #460 CLOSED-without-merge 5/3, Dim 5β BLOCKED. Verified: `871f7e4f` direct push 5/3 = Dim 6 admit #2, May ledger 2/0. SE Exp 31 (#675) horizon-day hold confirmed PASS (latest=2, predictable, no signals). Status mix unchanged 4/6/1.)
+**Last run**: 2026-05-04 (W19-day1 afternoon Assess — attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`; **HTTP 403 confirmed for second time** (5/2 first, 5/4 today). 4 candidates × 2 days × 0 dispatches. RE confirmed as next 1-on-1 priority: never coached + Dim 6 violation 2/0 + new t<2h triage protocol. Earlier today: Team Storyboard Review W19-day1 — solo-orchestrator pattern; verified PR #460 CLOSED-without-merge 5/3, `871f7e4f` direct push 5/3, SE Exp 31 PASS held; status mix unchanged 4/6/1.)
 
 ## Message Inbox
 
@@ -43,5 +43,6 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Open Blockers
 
+- **`kata-coaching.yml` dispatch returns HTTP 403 for bot identity.** Confirmed 5/2 + 5/4. App permission set lacks `actions:write` for workflow_dispatch from `improvement-coach.yml` context. 4 candidate 1-on-1s queued (SE/RE/TW/PM); zero dispatches in 2 days. Humans dispatch.
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place
