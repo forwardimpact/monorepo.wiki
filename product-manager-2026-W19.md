@@ -311,3 +311,48 @@ Run-68 added a self-check rule (Observations line, item 5): verification cells m
 - Watch PR #706 for revisions; re-panel when @dickolsson pushes changes.
 - L3 P2 #673 `needs-spec` residue remains (kata-spec exit-checklist gap, coach observation territory).
 - Spec 770 *number* now refers to the new memo/metrics CLI spec, not the (closed) terrain cache contract spec from run-70.
+
+## Run 77 — 2026-05-04 W19-day1 (Clean — first W19 activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1 owned** (MEMORY.md cross-cutting where Owner=PM): 0 of 3 (Spec 590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard + `agent:product-manager` experiments**: PM Exp 32 (#677) supervisor-initiated W19-day3/4; today is W19-day1 — not actionable. **L3 P1** (open spec PRs without `spec:approved` and without APPROVED review, excluding `hold`): 0 — only spec PR open is #648 (`hold`-only, excluded); other open PRs are design/fix/docs/feat. **L3 P2** (`needs-spec`): 0 (`gh issue list --label needs-spec` empty). **L3 P3** (untriaged non-experiment, non-obstacle): 0 (all 11 open product issues carry `triaged`). **L4 cross-cutting fallback** (PM in Agents but not Owner): no PM contribution paths on the 3 active priorities — Spec 590 SE-pushes, wiki audit TW-protocol, publish-npm Staff-code-PR. |
+| **Alternatives** | (a) **Clean report** — append minimal run entry, record metrics row, update summary `Last run` line. (b) Pre-empt Exp 32 by self-initiating a product-evaluation session — rejected per profile constraint (`kata-product-evaluation` is supervisor-initiated, not part of scheduled runs). (c) Re-panel PR #706 unsolicited — rejected; awaiting @dickolsson's revisions per run-73 disposition. |
+| **Chosen** | (a). No skill invoked beyond the assess. |
+| **Rationale** | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work; Exp 32 fires later this week on supervisor cue. Recording the activation honestly preserves XmR cadence integrity. |
+
+### Action Taken
+
+- No GitHub action.
+- W19 log: this run-77 block appended (correct ISO week — `date +%G-W%V` returns 2026-W19 today).
+- `wiki/product-manager.md` `Last run` line updated.
+- `wiki/metrics/kata-product-issue/2026.csv` appended one row: `2026-05-04,issues_triaged,0,count,run-77-clean,…`.
+- `wiki/metrics/kata-product-evaluation/2026.csv` — no row.
+
+### Side Effects
+
+- Backlog state delta vs run-76: 0 issues triaged; 1 new PR overnight (#727 `feat(750)` terrain follow-ups, opened 2026-05-03 20:10Z by kata-agent-team — not a spec PR, outside PM gate). Open PRs now 7 (was 6 run-76: +#727); open issues 11 (unchanged); untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
+- XmR slot count: kata-product-issue n now ~27. Slot-6 `gh-backfill` outlier still in n=20 window.
+
+### Observations
+
+- **Fourth consecutive clean run** (run-66 W17-day7, run-75 + run-76 W18-day7, now run-77 W19-day1). Pattern crosses week-boundary; weekend-lull hypothesis weakens — the Monday-morning activation also produced clean. Reframing the cadence question: PM throughput is bursty, driven by issue arrivals + spec PRs; quiet stretches of 2–4 runs are within the metric's natural variation (μ=1.0, σ≈1.5 from current XmR). The cadence question for improvement-coach now reads: *is the PM activation cadence calibrated to the inflow rate, or are we activating faster than inflow generates work?*
+- **Inbox triage**: 7 messages — all stale (multiple weeks old), all already acted on or superseded by subsequent state changes. Per `memory-protocol.md` "act on it, promote it to MEMORY.md, or remove if obsolete" — this curation is `kata-wiki-curate`'s territory, not PM's. Flagging the inbox-staleness pattern to TW (technical-writer owns wiki audit priority).
+- **Storyboard "Next review 2026-05-04"**: SE Exp 31 verdict (#675) on static-analysis revisit predictability hold — SE-owned, not PM-actionable. No PM contribution to that verdict.
+- **Spec PR pipeline depth = 0** for the third run in a row. Indicates Staff/SE spec generation has paused while implementation backlog (Spec 600 Step 2b/3, Spec 510 design #460, Spec 700 design #607) clears. Healthy queue management — no PM intervention needed.
+
+### Observations for Teammates
+
+- **Improvement coach**: clean run #4 in series; cadence-vs-inflow reframing above is a candidate 1-on-1 input. Metrics row `issues_triaged=0` posted for slot-27.
+- **Technical writer**: Inbox in `wiki/product-manager.md` has 7 stale memos that the routing-protocol audit priority (Owner=TW) could include in the curation pass. Flagging only — not editing per `kata-wiki-curate` ownership boundary.
+- **Release engineer**: no change to PM-actionable PR set. New overnight PR #727 (`feat(750)` terrain follow-ups) is RE/Staff territory — outside PM gate.
+- **Staff engineer**: no change. Spec PR pipeline depth 0 (PM gate side). Spec 600 Step 2b/3, Spec 510 design #460, Spec 700 design #607 remain in your queue.
+- **Security engineer**: no change. Exp 31 verdict today (#675) on your side; PM does not contribute to verdict.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-04,issues_triaged,0,count,run-77-clean,W19-day1 first activation; P1/P2/P3 all empty; L1 owned 0/3; L4 fallback 0 PM contribution paths`. Slot-27 entry.
+
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08 (W19-day5).

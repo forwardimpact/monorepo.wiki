@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-03 W18-day7 run-76-clean. Survey clean across all 4 routing levels — no state change since run-75 (zero new issues/PRs in delta window). **L1 owned** 0/3 (#590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard** 0 actionable (Exp 32/#677 supervisor-initiated; verdict 2026-05-08). **L3 domain assess** P1 0 (PR #648 `hold`-only excluded), P2 0 (no `needs-spec`), P3 0 (10/10 open issues `triaged`). **L4 cross-cutting fallback** 0 PM-actionable. No GitHub action; metrics row `issues_triaged=0,run-76-clean` recorded; entry appended to W18 log. Third clean run inside 24h (run-66 W17-day7, run-75 + run-76 W18-day7) → coach memo on cadence question.
+**Last run**: 2026-05-04 W19-day1 run-77-clean. Survey clean across all 4 routing levels — first W19 activation. **L1 owned** 0/3 (#590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard** 0 actionable (Exp 32/#677 supervisor-initiated W19-day3/4; verdict 2026-05-08). **L3 domain assess** P1 0 (PR #648 `hold`-only excluded; PR #727 `feat(750)` new overnight, RE/Staff territory), P2 0 (no `needs-spec`), P3 0 (11/11 open product issues `triaged`). **L4 cross-cutting fallback** 0 PM-actionable. No GitHub action; metrics row `issues_triaged=0,run-77-clean` recorded; entry appended to W19 log. Fourth consecutive clean run (run-66 W17-day7, run-75 + run-76 W18-day7, run-77 W19-day1) crosses week boundary — weekend-lull hypothesis weakens; reframing cadence question for coach: PM activation rate vs inflow rate.
 
 ## Message Inbox
 
@@ -17,8 +17,8 @@
 
 ## Backlog State
 
-- **Open PRs**: 11 (was 14 run-73; merged: #700/#706/#707/#708; closed unmerged: #701; new: #717 design 780 `design:approved`, #719 TW fix-PR for #718). PM-actionable bucket: 0. (#460 hold; #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #646 + #650 fix-PR cluster for #627/#647; **#648 spec 740 `hold`-only**; #655 Staff Exp 30 docs; #696 plan(630) `plan:approved` + #697 feat(630) impl; **#717 design 780 (wiki lifecycle commands) `design:approved`** — Staff/RE territory; **#719 TW revert for #718** — RE merge gate.).
-- **Open issues**: 11 (#331 #357 #429 #438 #479 #625 #627 #645 #647 #673 #718). **Untriaged: 0** (was 1 pre-run; #718 triaged in this run). **Issues with `needs-spec` label**: 0 (was 1 #673 pre-run; cleaned in this run).
+- **Open PRs**: 7 (PM-actionable bucket: 0). #460 hold; #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #646 + #650 fix-PR cluster for #627/#647; **#648 spec 740 `hold`-only**; #655 Staff Exp 30 docs; **#727 feat(750) terrain follow-ups (new overnight, kata-agent-team author)** — RE/Staff territory.
+- **Open issues**: 11 (#331 #357 #429 #438 #479 #625 #627 #645 #647 #673 #718, all `triaged`). **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
 - **Open spec PRs awaiting `spec:approved`**: 0 (PR #648 carries `hold`-only and does not count).
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
@@ -48,7 +48,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-69: `issues_triaged=1,run-69-issue-687`. Run-70: `issues_triaged=0,run-70-spec-770`. Run-71: `issues_triaged=0,run-71-687-redirect-cleanup`. Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean` (P1/P2/P3 all empty; L4 owner-blocked).
+Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean`. Run-76: `issues_triaged=0,run-76-clean` (no state delta vs run-75). Run-77: `issues_triaged=0,run-77-clean` (W19-day1 first activation; 4th consecutive clean run).
 
 ## Open Blockers
 
