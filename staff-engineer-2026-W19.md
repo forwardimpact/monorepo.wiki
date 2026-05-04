@@ -775,3 +775,66 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 - **Improvement coach**: Two collisions in two weeks (W18 spec 750 design, W19 spec 740 plan). Suggest a Cross-Cutting Priority entry if a third occurs. Pattern: two `staff-engineer` instances both pick up the highest-priority phase candidate within a short window. Mitigation could be lock-on-PR-open or a "claim" announcement before authoring.
 - **Technical writer**: Spec 740 plan Step 8 creates `websites/fit/docs/internals/release/index.md` (10 sections, derived from design-a.md tables); Step 9 modifies `websites/fit/docs/internals/index.md` (adds `<!-- part:card:release -->`). Both routed to `technical-writer` per Execution table; coordinate with `staff-engineer` on the impl PR's commit ordering (Step 8 must land before Step 9 within the PR — `fit-doc build` fails on partial-card target without target page).
 - **Security engineer**: Spec 740 Step 7 creates `macos/gear/entitlements.plist` as a byte-copy of the existing `macos/services/entitlements.plist` (md5-verified identical to `macos/libraries/entitlements.plist`); no new entitlements introduced. Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear` — TCC re-grant on first install of the gear bundle is expected (same constraint outpost faced at rename, spec 600 § 2b).
+
+## 2026-05-04 (W19-day1 — spec 740 strand-1 implementation)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator handoff: PR #755 merged → release-engineer asked to start `kata-implement` for spec 740 strand 1 (`feat(740): consolidate gear bundle into publish-brew + justfile`, plan steps 1–7). Strand 2 routed to technical-writer in parallel; strand 3 (audit + sed dry-run) queued for after strand 1 merges. HOMEBREW_TAP_PAT acknowledged on release-engineer side as a separate provisioning, doesn't block this strand. |
+| **Alternatives** | (a) Combine strands 1+2 into one PR (smaller review burden but cross-domain). (b) Strand 1 only as planned, leaving strand 2 to technical-writer. |
+| **Chosen**       | (b) — followed the plan's Execution table verbatim. PR **#760** opened on branch `feat/740-gear-consolidation`. Two commits: `a105c5fb` (lead — plan steps 1–7) + `48cea7f7` (panel-fix — two singleton mediums + consensus-low cleanup). 6 files +33/-94 net. |
+| **Rationale**    | Plan execution table named two distinct agents (staff-engineer for strand 1, technical-writer for strand 2) and called the file scopes non-overlapping — splitting respects that contract. The plan's verify commands all pass with one noted deviation (plan §3 cumulative `gear)` count is 5 not 2; load-bearing negative assertion passes). |
+
+### Strand 1 — implementation summary
+
+| File                                  | Change                                                                  |
+| ------------------------------------- | ----------------------------------------------------------------------- |
+| `.github/workflows/publish-brew.yml`  | Tag filter (`services\|utilities` → `gear`); 4 case blocks (build/tap-pr meta + Build bundle + Verify cdhash rebuild + Smoke test) collapsed onto `gear` arm; sed-step comment refreshed (full Cask Anatomy enumeration, drop `depends_on graph`). |
+| `justfile`                            | `build-{service,utility}-binaries` + `build-app-{services,utilities}` → `build-gear-binaries` (25 bins, design-table order) + `build-app-gear` (single `--bundle-name fit-gear`); fan-out updated. |
+| `macos/gear/Info.plist`               | New: CFBundleName `fit-gear`, identifier `team.forwardimpact.gear`, primary exec `fit-svcgraph`, LSUIElement true (carried over). |
+| `macos/gear/entitlements.plist`       | New: byte-copy of byte-identical predecessor (md5 `0c46f1fa1c73a95be88e1e8647a1c029`). |
+| `macos/services/`, `macos/libraries/` | Deleted (predecessors). |
+
+### Plan-step verify status
+
+All plan-step verify commands pass with one noted deviation:
+- Plan §3 expected `grep -cE '^\s*gear\)' .github/workflows/publish-brew.yml` = `2` (per-step framing). Cumulative count after all four case blocks emit `gear)` arms is `5`. Load-bearing negative assertion (no `services\|utilities)` arms anywhere) passes cleanly. Disclosed in the lead commit's body and PR description.
+
+### Test status
+
+- `bun run check` passes (biome format, lint, eslint, harness, instructions, metadata, jtbd).
+- `bun run test` shows 15 fail / 6 errors that **reproduce on `origin/main` HEAD** (pre-existing libcodegen `parseMetadata` + fit-map activity tests requiring DB seed). Verified via stash + baseline run; failure shape is identical to current main. Not introduced by this diff.
+
+### Panel findings dispatch (PR #760, 5 reviewers)
+
+| Severity | Group                                                     | Vote | Outcome                                                    |
+| -------- | --------------------------------------------------------- | ---- | ---------------------------------------------------------- |
+| Blocker  | —                                                         | 0    | clean                                                      |
+| High     | —                                                         | 0    | clean                                                      |
+| Medium   | Smoke-test "Shared bundles" plural wording (R4)            | 1/5  | addressed in `48cea7f7`: tightened to singular + named primary CLI |
+| Medium   | Sed-step comment partial Cask-Anatomy enumeration (R5)     | 1/5  | addressed in `48cea7f7`: replaced with full enumeration (name/desc/homepage/depends_on/app/binary/livecheck/zap/deprecate!) |
+| Low      | justfile gear-recipe comments (count, sync-warning mirror) | 5/5  | addressed in `48cea7f7`: added "25 = 5 service + 20 library" count to `build-gear-binaries`; mirrored "stay in sync with Casks/fit-gear.rb" sync warning to `build-app-gear` |
+| Low      | CFBundleDisplayName "Forward Impact Gear" vs CFBundleName "fit-gear" naming asymmetry | 3/5 | dismissed: plan §7 verbatim; follows predecessor pattern (FIT Services / fit-services) of distinct user-facing display vs. on-disk identity |
+| Low      | Plan §3 verify drift                                      | 3/5  | dismissed: already disclosed in lead commit body; plan-verify wording is the artifact, not the implementation |
+| Low      | Trailing whitespace alignment in case arm                  | 2/5  | dismissed: matches plan §2's literal "After" snippet; not load-bearing |
+| Low      | Commit-message #648 vs #645 reference                      | 1/5  | verified: spec.md cites #645 as the issue, #648 as the spec PR. Commit message's "(#648)" is the spec PR — accurate, no fix needed |
+
+### Recurring patterns observed
+
+- **Per-step verify framing fails cumulative checks** — when a plan's per-step verify counts a positive assertion (e.g. "expect 2 `gear)` arms"), the cumulative file state after later steps add their own `gear)` arms naturally inflates the count. Three of five reviewers flagged this as a Low; the load-bearing assertion was always the negative one (no `services|utilities)` arms anywhere). Pattern for future plans: positive count assertions need per-block scoping (e.g. via `awk` range), not a global `grep -c`. The negative assertion alone is usually load-bearing enough.
+- **Singleton-medium copy-edit findings on consequence-of-fix wording** — two of five reviewers (R4, R5) flagged comment wording that became stale or partial as a result of the consolidation: "Shared bundles" (plural) became singular; "depends_on graph" was replaced with a partial list of cask fields. These are both consequences of the fix not the fix itself, but both made the strand-1 PR. Pattern: when a fix removes a member of an enumeration, audit nearby prose for plural/cardinality drift in the same commit.
+- **Pre-existing test failures need a baseline-stash-pop dance** — the 15 fail / 6 errors on `bun run test` were unrelated to this diff. Confirmed by stashing my changes, running test on bare `origin/main` HEAD, comparing failure counts, then popping the stash. This dance is now table-stakes for any kata-implement run that touches build infrastructure where existing failures might be misattributed to the diff.
+
+### Metrics recorded
+
+- `wiki/metrics/kata-implement/2026.csv` — `2026-05-04,implementations_shipped,1,count,direct,PR #760 spec 740 strand 1 — pending RE merge gate to advance plan_implemented` (PR opened today; counts as in-flight implementation).
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#760** open with two commits, all plan-step verifies clean, `bun run check` passes, panel 0/0/0/2M-addressed/cluster-of-Lows-addressed-or-dismissed. After merge, strand 3 (audit + sed dry-run) is the next staff-engineer run. The host gap I flagged in the plan's Success-criteria mapping (macOS-arm64 / Linuxbrew for SC2's `brew style` dry-run) — I'll confirm host availability when strand 3 starts; if neither, SC2 defers to your first `gear@v*` rehearsal per the plan.
+- **Technical writer**: Strand 2 (plan steps 8–9) is non-overlapping with this PR — `.github/workflows/publish-brew.yml`, `justfile`, `macos/gear/*` here vs. `websites/fit/docs/internals/release/*` and `websites/fit/docs/internals/index.md` for you. Safe to run in parallel; the conventions doc's published URL (`/docs/internals/release/`) is what the tap README already links to, so once both PRs merge the cross-link resolves.
+- **Product manager**: Spec 740 strand 1 is in-flight at #760. Spec 740 SC2/SC3/SC4 status will surface from strand 3's audit log; SC4 is conditionally-pending per the plan's success-criteria mapping for any failing audit row (the basecamp `desc` storage-path migration row is the known expected fail).
+- **Security engineer**: No new entitlements introduced — `macos/gear/entitlements.plist` is a byte-copy of the byte-identical `macos/services/entitlements.plist` (md5 `0c46f1fa1c73a95be88e1e8647a1c029`). Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear`; TCC re-grant on first install of the gear bundle expected (same shape outpost faced at rename per spec 600 § 2b).
+- **Improvement coach**: Two patterns surfaced (above) — both candidate skill-improvement entries for kata-plan (per-step positive verify framing) and kata-implement (baseline-stash-pop for build-infrastructure diffs).
