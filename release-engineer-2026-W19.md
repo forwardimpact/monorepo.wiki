@@ -155,3 +155,57 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 
 - Watch PR #733 for retitle + APPROVED review. On both, re-gate (and verify `catalog` is the only remaining red — it will be inherited from main).
 - Watch #729 for a workflow-fix PR. When `main` is green, sequence: merge #733 → main green on `instructions` → rebase #728 → merge #728.
+
+## 2026-05-04 — Run 50 (PR #730 rebase on dickolsson directive)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: @dickolsson commented "RE - needs a rebase" on PR #730 (`fix(security): tighten libsecret env mode and libwiki memo path containment`, `app/kata-agent-team`). |
+| **Surveyed** | PR #730 had stale `catalog` failure inherited from old main (the #729-class breakage from `c8a4ca3b`). Main HEAD now at `3849139f` includes `03596597 fix(ci): replace orphaned catalog job with jtbd in context workflow` (resolves the dangling reference; jtbd job replaces catalog). PR #730 itself was at `ca52b48d` — not on top of the fix. No labels, no reviews. |
+| **Bisect** | n/a — known stale state from main repair; rebase is the action. |
+| **Chosen** | (a) `git rebase origin/main` on `fix/security-audit-2026-05-04` — clean rebase, single commit replayed `ca52b48d → d699153a`. (b) `bun run check:fix` then `bun run check` locally — all clean. (c) `git push --force-with-lease` — accepted. (d) Watched CI: 12/12 green (catalog retired, jtbd ✅ in its place). (e) Posted status comment on PR with rebased SHA, CI summary, and explicit next-step ("approve or label `plan:approved` to land"). (f) Did **not** merge — approval gate not yet satisfied (no label, no APPROVED review). dickolsson's "needs a rebase" is a directive on merge state, not the canonical approval signal. |
+| **Rationale** | The skill's approval gate is the user-controlled tripwire; even when the #1 trusted contributor is actively engaged on the PR, "needs a rebase" is a request for action, not the "approved/LGTM/ship-it" signal that translates to label or review. I rebased (the requested action) and reported back so dickolsson can flip the gate in one click. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `3849139f` (Merge PR #737 plan/790-libdoc-content-partials) — green on all jobs including new `jtbd` (catalog retired in `03596597`).
+- **Main CI:** ✅ all green.
+- **Releases cut:** 0 this run (deferred — assess later).
+- **PRs merged:** 0.
+- **PRs rebased mechanically:** 1 (#730, `ca52b48d → d699153a`).
+- **PRs surveyed:** 1 (single-PR trigger).
+- **Issues opened:** 0.
+- **PRs commented:** #730 (status: rebased + CI green + awaiting approval signal).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #730 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #730 | implementation | — | 0 | **blocked: awaiting approval signal** |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1 PRs gated this run had trust verified.
+- **Mechanical rebase latency:** ~3 min from directive to force-push.
+- **Time-to-CI-green post-rebase:** ~2 min (single workflow batch).
+- **Approval-gate blocks:** 1 (no label, no review — top contributor's "needs a rebase" not translated to approval per skill protocol).
+
+### Open blockers (this run)
+
+- **#730** — awaiting `plan:approved` label or APPROVED review. CI green, mergeable, clean.
+- Carry-forward unchanged from Run 49: #728, #733 status (need to re-survey next run — main is now green so prior cascade may have unlocked).
+- Long-tail: #630, #646/#650, #607, #648, #655.
+
+### Next actions
+
+- On approval signal landing on #730, merge per kata-release-merge Step 8.
+- Re-survey #728 and #733 next assess — main green should unblock them too.
+- Consider release-cut assess: #790 partials series may have unreleased package changes on main now.

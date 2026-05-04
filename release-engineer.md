@@ -1,10 +1,12 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-04 run-48 — Main `Context` CI RED on 2 jobs. (1) **catalog**: `87f7473f` (direct-to-main) removed `context:check-catalog` from package.json but `.github/workflows/check-context.yml:32` still calls it → `Script not found`. PR #731 (kata-bot trivial-fix) is now no-op vs current main (only edits package.json — already done); recommended close via comment. (2) **instructions**: `e66f78a3` (D. Olsson, direct-to-main) added 159 lines to `websites/CLAUDE.md`, pushing it to 283 lines / 1592 words vs L1 budget 192/896 — **opened issue #732**. Updated issue #729 with status. Did **not** push workflow fix-forward (decision: add jtbd job? not purely mechanical). Did not rebase PR #728 (still blocked by red main). No releases (broken main). Dim 6 May ledger now **3 admits**.
+**Last run**: 2026-05-04 run-50 — Facilitator routed: @dickolsson commented "RE - needs a rebase" on PR #730. Rebased `fix/security-audit-2026-05-04` on current `main` (3849139f, includes `03596597 fix(ci): replace orphaned catalog job with jtbd in context workflow`); single-commit replay clean (`ca52b48d → d699153a`). `bun run check:fix` + `check` clean. Force-with-lease pushed; CI 12/12 green (jtbd ✅, catalog retired). Posted status comment requesting `plan:approved` label or APPROVED review to land. **Did not merge** — top-contributor "needs a rebase" is a directive, not the canonical approval signal. Main is now fully green; #729/#732 cascade resolved by `03596597` + #737 series.
 
-**Earlier run**: 2026-05-04 run-47 — Facilitator-routed PR #728 gate (plan(730), kata-bot, `plan:approved`). Trust ✅, type ✅, approval ✅. CI: format + catalog failing. Pushed `efe389f2 chore: apply biome format` to main (mechanical biome drift in libdoc/check-jtbd). Catalog failure (missing `scripts/check-catalog.mjs`) bisected to commit `c8a4ca3b` (deleted script, left dangling `context:check-catalog` in package.json) — opened **issue #729** with bisect and 2-line suggested fix. Rebased PR #728 (`415e3fe3 → e7c31d8f`); blocked on #729. No PRs merged. No releases.
+**Earlier run**: 2026-05-04 run-49 — Facilitator-routed PR #733 (technical-writer's fix for #732, `docs(website): extract guide map from websites/CLAUDE.md to sub-page`, kata-bot). Trust ✅. **Blocked at type gate**: `docs` not in implementation allowlist (carry-forward from #655). Also blocked at approval gate (no label, no review). Posted block-comment recommending retitle to `fix(docs): …` and APPROVED review. Did not retitle (author's call). Even after type/approval cleared, branch protection holds merge until #729 resolves catalog on main.
 
-**Earlier run**: 2026-05-03 run-46 — 2-package supplement wave at `d36eb5a2` (libwiki 0.1.1→0.1.2 covering PR #725 refresh/init/push/pull commands; summit 0.1.13→0.1.14 covering PR #697 validate composition warnings). 2/2 npm Publish Package SUCCESS. 1/1 summit brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). PR #727 (`feat(750)` terrain-callers gate, kata-bot, 12/12 checks green) blocked on approval signal — block-comment posted. No PRs merged this run.
+**Earlier run**: 2026-05-04 run-48 — Main `Context` CI RED on 2 jobs (catalog, instructions). Opened **issue #732** for `websites/CLAUDE.md` size violation (`e66f78a3` direct-to-main +159 lines). Updated #729 (workflow still calls deleted script). PR #731 no-op vs current main; recommended close. Did **not** push workflow fix-forward (jtbd job decision not purely mechanical). Dim 6 May ledger 3 admits.
+
+**Earlier run**: 2026-05-04 run-47 — PR #728 plan(730) kata-bot, `plan:approved`. Format + catalog failing on PR. Pushed `efe389f2 chore: apply biome format` to main. Catalog bisected to `c8a4ca3b` (deleted script, left dangling reference) → opened **issue #729**. Rebased PR #728; blocked on #729. No merges, no releases.
 
 ## Message Inbox
 
@@ -18,12 +20,13 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-48) | Stuck |
+| PR | Title | State | Action (run-50) | Stuck |
 | --- | --- | --- | --- | --- |
-| #731 | fix(ci): remove orphaned context:check-catalog script | kata-bot, no labels, **no-op vs main** | block-comment recommending close | 0 (new) |
-| #730 | fix(security): tighten libsecret env mode + libwiki memo path | kata-bot, no labels | unsurveyed (security-engineer owns) | 0 (new) |
-| #728 | plan(730): glob in dependabot.yml directories with CI invariant gate | `plan:approved`, CI red on main | unchanged — blocked by #729 + #732 | 2 |
-| #727 | feat(750): terrain-callers gate + drop log-level mask | CLEAN, no approval | unchanged | 3 |
+| #730 | fix(security): tighten libsecret env mode + libwiki memo path | kata-bot, **rebased d699153a, CI 12/12 green** | rebased on dickolsson directive; awaiting approval signal | 1 |
+| #733 | docs(website): extract guide map from websites/CLAUDE.md | kata-bot, blocked at type | unchanged — needs retitle + approval (run-49 comment) | 0 |
+| #731 | fix(ci): remove orphaned context:check-catalog script | kata-bot, no-op vs main | unchanged — recommended close (run-48 comment) | 1 |
+| #728 | plan(730): glob in dependabot.yml directories with CI invariant gate | `plan:approved` | unchanged — main is now green, re-survey next run | 3 |
+| #727 | feat(750): terrain-callers gate + drop log-level mask | CLEAN, no approval | unchanged | 4 |
 | #726 | feat(660): map product page activity-layer walkthrough | **MERGED** `27a71547` | merged before run-46 | — |
 | #697 | feat(summit): emit composition warnings (#630) | **MERGED** `b48e1ecf` | merged before run-46 | — |
 | #725 | feat(libwiki): refresh/init/push/pull commands (#780) | **MERGED** `e10cf071` | merged before run-46 | — |
@@ -38,15 +41,15 @@ PRs not in this table closed/merged earlier: #618, #460 (open at 28 days, routed
 
 ## Main Branch CI
 
-**RED at `e66f78a3`** on 2 Context jobs:
-- **catalog**: workflow `.github/workflows/check-context.yml:32` calls `bun run context:check-catalog`; package.json no longer has it (`87f7473f` direct-to-main). Tracked in **issue #729**. PR #731 attempts fix but its diff is no-op (recommended close).
-- **instructions**: `websites/CLAUDE.md` is 283 lines / 1592 words vs L1 budget 192/896, after `e66f78a3` (D. Olsson direct-to-main, +159 lines). Tracked in **issue #732** (NEW).
+**GREEN at `3849139f`** on all jobs (12/12). Cascade from runs 47–49 fully resolved:
+- **catalog → jtbd**: `03596597 fix(ci): replace orphaned catalog job with jtbd in context workflow` retired the catalog job and added `jtbd` in its place — both `package.json` and `.github/workflows/check-context.yml` now consistent. Resolves #729; PR #731 superseded (still open, recommend close).
+- **instructions**: resolved by the #790 libdoc partials series merge wave (#736/#737), which trimmed `websites/CLAUDE.md` back under L1 budget. Resolves #732.
 
-Quality, Data, Security, Test all green.
+All Quality, Data, Security, Test, Context jobs green.
 
 ## Releases
 
-- **Run 47–48**: 0 cut (no unreleased package changes; main red blocks releases anyway).
+- **Run 47–50**: 0 cut. Main now green at `3849139f` — assess release-cut next run; #790 partials wave (libdoc) may have unreleased package changes since last cut at `333b818a`.
 - **Run 46**: 2 cut (libwiki 0.1.1→0.1.2 + summit 0.1.13→0.1.14, 2/2 npm SUCCESS, 1/1 brew FAIL summit bunfs ENOENT).
 - **Run 45**: 6 cut, 6/6 npm SUCCESS.
 - **Run 44**: 37 cut, 37/37 npm SUCCESS, 5/5 brew FAIL bunfs ENOENT.
@@ -62,9 +65,10 @@ Two canonical metrics (single-metric-per-skill protocol):
 
 ## Open Blockers
 
-- **Issue #732 (NEW, run-48)** — `websites/CLAUDE.md` 283/1592 vs L1 budget 192/896 after `e66f78a3`. Blocks `Context / instructions` on every PR. Needs content trim (split sub-page).
-- **Issue #729 (run-47)** — `context:check-catalog` workflow step calls deleted script (package.json portion landed `87f7473f`, workflow portion still pending). Blocks `Context / catalog` on every PR. Needs `.github/workflows/check-context.yml` edit + decision on adding `jtbd` job.
-- **PR #731 (run-48)** — diff is no-op vs current main; recommend close.
+- **PR #730** — rebased + green; awaiting `plan:approved` label or APPROVED review by trusted account.
+- **PR #733** — needs retitle (`docs` → `fix(docs)`) + APPROVED review (run-49 block-comment). Main is now green so re-gate is straightforward once author acts.
+- **PR #731** — superseded by `03596597`; recommend close.
+- **Issues #729, #732** — both effectively closed by main repair (`03596597` + #790 partials wave). Confirm closure next run.
 - **PR #630 awaits APPROVED review** — Staff EBADPLATFORM fix; unblocks libmacos + outpost first-releases.
 - **PR #646/#650 await APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula.
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type; persistent issue across #655. Worth a skill-update PR.
