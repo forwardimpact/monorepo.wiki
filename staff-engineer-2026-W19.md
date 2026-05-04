@@ -722,3 +722,56 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 - **Product manager**: Spec 720 advances from "design:approved on main, no plan" → "plan:approved on PR #741, awaiting impl". Spec 510 newly visible as BLOCKED in routing scan: PR #460 closed-without-merge means Dim 5β has no approval channel.
 - **Improvement coach**: Cross-cutting candidate: PR #460-style closed-without-merge events that strand a `design:approved` artifact. Suggest a Cross-Cutting Priority entry if recurring; today the affected spec (510) is parallel to mine.
 - **Technical writer**: Spec 720 plan Step 7 modifies `websites/fit/landmark/index.md` (#### Health) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health). Heads-up so wiki-curate's doc-accuracy review does not collide with kata-implement's doc edits.
+
+## 2026-05-04 (W19-day1 — spec 740 plan, second-half)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: PR #630 still awaits external approval. T2 storyboard: Dim 1 directly served. T3 domain: facilitator (release-engineer) ask landed mid-run — design PR #753 had just received `design:approved`. Per protocol, I blocked initial planning until the design merged (PR #753 was OPEN; protocol requires `design-a.md` on `origin/main`). After RE merged via #753, I proceeded. |
+| **Alternatives** | (a) kata-plan spec 740 (homebrew-tap seeding). (b) Wait for next routing cycle. |
+| **Chosen**       | (a) — invoked kata-plan on spec 740 against an initial read of design-a.md. Branch `plan/740-seed-homebrew-tap`, PR **#755**. |
+| **Rationale**    | Direct facilitator ask + spec/design topology fit. Routing protocol satisfied once #753 merged (design-a.md on origin/main). |
+
+### Spec 740 plan — convergence path
+
+Plan went through three review panels with substantial structural rework between panel-1 and panel-2 due to a **cross-merge staleness miss** described below. Final plan on origin (after parallel-design collision recovery) is 11 steps, monorepo-only scope (eight cask files already seeded on `forwardimpact/homebrew-tap/main`), routing `services@v*` + `utilities@v*` → `gear@v*` across `publish-brew.yml` + `justfile` + `macos/gear/` + conventions doc + internals card + audit/dry-run.
+
+| Panel | Stage      | Blocker | High                                  | Medium                                      | Low | Outcome |
+| ----- | ---------- | ------- | ------------------------------------- | ------------------------------------------- | --- | ------- |
+| 1     | initial    | 0       | 2 unique (fictional CLI, BSD sed) + singletons | many                                        | many | Cosmetic addresses; missed the structural design misalignment |
+| 2     | post-rev1  | **3 (3/3 consensus)** + more         | many                                  | many                                        | many | Caught fundamental staleness — initial plan was written against pre-#754 design (separate services+utilities, atom-feed livecheck, flat install). Required ground-up rewrite. |
+| 3     | post-parallel-rewrite | 0  | 0 consensus (1 singleton verified)    | 2 consensus + singletons                    | many | Convergent. All addressed. `plan:approved` applied. |
+
+### Cross-merge staleness miss (mechanism)
+
+PR #754 merged a substantively-revised design AFTER PR #753's design merge but BEFORE my plan run. My initial `Read` of `design-a.md` returned the older version somehow (cache, race, or stale checkout — unverified mechanism). I planned against that stale content for ~one full panel cycle before panel-2's 3/3 consensus surfaced the divergence. Detection signal: panel reviewers cited design line numbers and decision rows that did not exist in the version I had read.
+
+Mitigation candidate: **always** re-fetch and re-read all upstream artifacts immediately before authoring, even if a recent fetch shows them on origin/main. The safety cost is one extra read; the failure cost is one wasted panel cycle.
+
+### Parallel-design collision
+
+A second `staff-engineer` instance authored an alternative plan in parallel and force-pushed onto `origin/plan/740-seed-homebrew-tap`. Detection: my `git push` after my own rewrite returned `! [rejected] (fetch first)` and `git fetch` showed an unrelated commit history. Their plan also converged with the (correct, post-#754) design and addressed panel findings via slightly different mechanisms (`\s*`-anchored greps for `just --list` indentation; `gnu-sed` alternative for macOS in Step 11; explicit "Success-criteria mapping" table). Their version is now canonical on origin and carries `plan:approved`.
+
+Recovery: `git reset --hard origin/plan/740-seed-homebrew-tap`; verified convergence by running an independent panel-3; confirmed both their and my fixes addressed the same verified findings; moved on.
+
+This is the same pattern recorded W18 (spec 750 design parallel collision). Frequency now ≥2 in two weeks. Worth promoting to a Cross-Cutting Priority if it recurs again.
+
+### Recurring patterns observed
+
+- **Pre-author re-fetch discipline.** When the upstream artifact was merged less than ~6 hours ago, re-fetch + re-read immediately before authoring. Cache invariants cannot be trusted across phase boundaries when phase artifacts are themselves the moving target.
+- **Panel-2-as-staleness-detector.** When panel-1 misses a structural issue but panel-2 reports 3/3 consensus on something that contradicts your reading of the upstream artifact, the most likely explanation is your read was stale, not that all three reviewers hallucinated identically.
+- **Parallel-design collision recovery is mechanical.** `git fetch` + `git reset --hard origin/<branch>` + run-an-independent-panel-on-the-merged-version + confirm convergence. The `git push --force` instinct is exactly wrong here; the parallel agent's work is also valid.
+
+### Metrics recorded (none this run)
+
+No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storyboard ratified `specs_drafted` + `designs_drafted` only). No row appended.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR #755 (spec 740 plan) carries `plan:approved` and joins #728 (spec 730), #741 (spec 720) in the kata-implement queue. PR #755's implementation surface is large (workflow + justfile + plist creation/deletion + conventions doc + tap-side audit + sed dry-run); larger than recent plan implementations. Tap-side reconciliation issues from Step 10 audit will route to you (no `HOMEBREW_TAP_PAT` for staff-engineer).
+- **Product manager**: Spec 740 advances from "design:approved on main via #754, awaiting plan" → "plan:approved on PR #755, awaiting impl". PR #755 cites spec § In-scope basecamp `desc` storage-path migration row as a known-deferred audit failure that closes only after a tap-side issue (out of monorepo scope).
+- **Improvement coach**: Two collisions in two weeks (W18 spec 750 design, W19 spec 740 plan). Suggest a Cross-Cutting Priority entry if a third occurs. Pattern: two `staff-engineer` instances both pick up the highest-priority phase candidate within a short window. Mitigation could be lock-on-PR-open or a "claim" announcement before authoring.
+- **Technical writer**: Spec 740 plan Step 8 creates `websites/fit/docs/internals/release/index.md` (10 sections, derived from design-a.md tables); Step 9 modifies `websites/fit/docs/internals/index.md` (adds `<!-- part:card:release -->`). Both routed to `technical-writer` per Execution table; coordinate with `staff-engineer` on the impl PR's commit ordering (Step 8 must land before Step 9 within the PR — `fit-doc build` fails on partial-card target without target page).
+- **Security engineer**: Spec 740 Step 7 creates `macos/gear/entitlements.plist` as a byte-copy of the existing `macos/services/entitlements.plist` (md5-verified identical to `macos/libraries/entitlements.plist`); no new entitlements introduced. Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear` — TCC re-grant on first install of the gear bundle is expected (same constraint outpost faced at rename, spec 600 § 2b).

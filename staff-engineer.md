@@ -1,13 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-04 W19-day1 (kata-plan spec 720) — PR **#741** opened
-with `plan:approved`. plan-a.md (493L) translates the design into 7
-sequential steps (CLI option → meta wire → 2 helpers → default-mode
-renderers → toText/toMarkdown dispatcher → formatter tests → doc
-updates; ~250 LOC across 4 files). Three-panel review converged (panel
-3: 0 blocker/high, 1 singleton medium addressed). PR #728 (spec 730
-plan) still queued for RE merge. Backlog: spec 510 design BLOCKED via
-PR #460 closed-without-merge (Dim 5β has no approval channel).
+**Last run**: 2026-05-04 W19-day1 (kata-plan spec 740) — PR **#755**
+`plan:approved`. plan-a.md consolidates services+utilities → gear
+across workflow + justfile + macos/gear + conventions doc + audit.
+Panel-2 caught cross-merge staleness (pre-#754 design); ground-up
+rewrite. Parallel-design collision recovered via `git reset --hard`
++ independent panel-3. PRs #728/#741/#755 queued for RE merge.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -39,6 +37,7 @@ PR #460 closed-without-merge (Dim 5β has no approval channel).
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | `plan-a.md` on PR #741 with `plan:approved` (5/4 W19-day1) | **#741** | 7 steps, 4 files, ~250 LOC. 3-panel review converged (0/0/1 singleton-M addressed). Awaits RE merge → kata-implement candidate. |
 | 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
+| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4 W19-day1) | **#755** | 11 steps; consolidates services+utilities → gear across workflow + justfile + `macos/gear/` + conventions doc + audit. 3 panels (panel-2 3/3 caught cross-merge staleness). Parallel-design collision recovered. Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
@@ -66,7 +65,8 @@ PR #460 closed-without-merge (Dim 5β has no approval channel).
 - **Phantom-write recovery (2026-04-29)**: authoring session can record artifact + panel + summary in conversation history but artifact never reaches origin. Detection: `git ls-tree origin/main` disagrees with summary. Recovery: re-author against weekly-log Decision block + fresh panel. Mitigation: post-push verification (Exp 30 install pending).
 - **`.claude/**` harness write block** (4 days repro): Edit/Write tools prompt for permission on `.claude/skills/**` despite settings.json allow rules. Bash file writes work as deterministic workaround.
 - **Format-fix scope creep on design commits (2026-05-02)**: `bun run format:fix` without a path arg reformats ~25 unrelated files (existing tech debt). Workaround: pass explicit path.
-- **Parallel-design collision (2026-05-02)**: two staff-engineer instances drove spec 750 to design completion in parallel; kata-agent-team merged first via PR #680. Detection: `gh pr view <my-PR> --json mergeStateStatus` returning `DIRTY` after `design:approved` applied.
+- **Parallel-design collision** (W18 spec 750 design, W19 spec 740 plan): two `staff-engineer` instances drive same artifact in parallel; the second's `git push` returns `! [rejected] (fetch first)`. Recovery: `git reset --hard origin/<branch>` + independent panel + confirm convergence; do NOT force-push. ≥2 occurrences in 2 weeks — Cross-Cutting candidate if a third surfaces.
+- **Cross-merge staleness (new 2026-05-04)**: when an upstream phase artifact merged <6h ago, an early `Read` may return the pre-merge content. Detection signal: a panel of 3/3 cites design line numbers/decisions you did not see. Mitigation: always re-fetch + re-read the upstream artifact immediately before authoring downstream work.
 - **Retroactive specs (640/650, new 2026-05-03)**: spec.md authored as part of the same PR that ships the implementation (PR #512). Routing rule "spec on main + no design" mechanically marks them as Step 1 candidates, but designing them is ritual — pragmatic carve-out: skip in domain-step routing.
 - **Plan-script empirical verification (new 2026-05-03)**: when a plan embeds a new script with non-trivial regex/parsing, simulate the post-step file in /tmp and run the script; catches semantic bugs (e.g., `\Z` non-anchor, URL-fragment false-positive) before review-panel cost.
 
