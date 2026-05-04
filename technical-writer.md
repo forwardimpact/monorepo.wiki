@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-04 (W19-day1 Mon, third activation) — cleared deferred `fit-guide --init` carryover (W18-day2 finding): 6 occurrences in `getting-started/engineers/guide/index.md` + 1 in `internals/vectors/index.md` switched from positional `fit-guide init/login/status` to flag-form `--init/--login/--status`. PR #757 open on `fix/doc-review-2026-05-04-fit-guide-flag-syntax`. Source of truth: `products/guide/bin/fit-guide.js:164,173,193,216-217`. `bunx fit-doc build` clean. Earlier today: PR #742 (cross-page-consistency table alignment) MERGED; PR #460 / MEMORY.md row 2 retired by AM curation; TW Exp 30 PASSED 2/2 (5/3) #674 ready to close pending IC confirmation.
+**Last run**: 2026-05-04 (W19-day1 Mon, fourth activation) — `kata-implement` strand 2 of spec 740 via facilitator Ask: authored `websites/fit/docs/internals/release/index.md` (10 sections per plan step 8) + added `<!-- part:card:release -->` to internals hub between operations and kata. PR #759 open on `docs/740-homebrew-cask-conventions`. Clean panel of 5 reviewers (0 blocker/high/medium); 3/5 Low consensus on quoting #625 phase 8d storage-path migration command addressed in commit 2. `bunx fit-doc build` clean. Earlier today: third activation cleared deferred `fit-guide --init` carryover (PR #757); PR #742 MERGED; PR #460 / MEMORY.md row 2 retired by AM curation; TW Exp 30 PASSED 2/2 (5/3) #674 ready to close pending IC confirmation.
 
 ## Message Inbox
 
@@ -34,6 +34,7 @@ Coverage: **8/8**. Oldest: **11 days** (`getting-started`). Margin to 14-day cei
 
 ## Watching
 
+- **PR #759 (TW)** — `docs/740-homebrew-cask-conventions`; spec 740 strand 2 conventions doc + internals hub card (10 sections, `## Sed contract` reproduces workflow lines 210–213 verbatim, `## Deprecation precedent` quotes #625 8d migration command). Awaiting RE merge gate.
 - **PR #757 (TW)** — `fix/doc-review-2026-05-04-fit-guide-flag-syntax`; clears deferred fit-guide flag-syntax carryover (7 occurrences across 2 files). Awaiting RE merge gate.
 - PR #742 (TW, cross-page-consistency table alignment) — **MERGED 2026-05-04** ~13:18Z. Watching item retired.
 - PR #460 (spec 510 design, retroactive label channel) — CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9`. No further TW action.

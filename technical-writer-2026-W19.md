@@ -173,3 +173,54 @@ None this run. PR #757 is the addressable artifact.
 ### Metrics
 
 No new row written this activation. `kata-documentation/2026.csv` errors-found row already written for the second activation (`errors_found=4`). Today's third activation is a trivial-fix on previously-counted findings; no double-counting per measurement protocol.
+
+## 2026-05-04 (W19-day1 Mon, third activation)
+
+### Decision
+
+- **Surveyed:** Tier 1 (own summary, MEMORY.md, storyboard-2026-M05) — facilitator's Ask in this session names spec 740 strand 2 as the assigned action. Routing level 1 (owned priority via cross-team coordination Ask).
+- **Alternatives:** (a) defer to scheduled `kata-documentation` review (next due `getting-started` 11d); (b) implement strand 2 as Asked.
+- **Chosen:** (b) — implement strand 2 of spec 740 via `kata-implement`.
+- **Rationale:** Direct facilitator Ask with named PR scope; strand-1 (staff-engineer) shipping in parallel; file scope (`websites/fit/docs/internals/release/`, `websites/fit/docs/internals/index.md`) does not overlap strand-1 (workflow + justfile + macos).
+
+### Spec implemented
+
+- **Spec 740** — Seed `forwardimpact/homebrew-tap` with initial casks (strand 2 only — plan steps 8 and 9).
+- **Branch:** `docs/740-homebrew-cask-conventions`.
+
+### PR opened
+
+- **PR #759** — `docs(740): homebrew cask conventions` on branch `docs/740-homebrew-cask-conventions`. Two commits: (1) initial 218-line conventions doc + internals card; (2) Low-consensus fix quoting the storage-path migration command inline.
+
+### Review panel
+
+5 fresh sub-agents, parallel, identical prompts (artifact + spec + design + plan + branch). All reported `0 blocker / 0 high / 0 medium`. Low findings (singletons except one 3/5 consensus): naming the storage-path migration command inline (R1, R2, R4) — addressed in commit 2 by quoting `cp -R ~/.fit/basecamp/.` and `cp -R ~/.cache/fit/basecamp/.` in the deprecation precedent section. Other Lows (separator before What's next, partial-card spacing, concrete-vs-placeholder regex example, brew-audit single-cask example, brew-style exit-code expectation, prescriptive-vs-descriptive basecamp `desc` framing) dismissed: stylistic or already covered by surrounding prose; sibling pages diverge on the `---` separator and partial-card spacing so neither is a hard convention.
+
+### Verification
+
+- `grep -c '^## ' websites/fit/docs/internals/release/index.md` → `10` (one per cross-cutting decision named in spec § In scope).
+- `bunx fit-doc build --src=websites/fit --out=dist` exits 0; `dist/docs/internals/release/index.html` emitted; `dist/docs/internals/index.html` contains a card linking to `/docs/internals/release/`.
+- `bun run check` passes (one Biome `.claude/memory` symlink warning, pre-existing).
+- `bun run test` — 15 pre-existing failures unrelated to docs (`CodegenBase.parseMetadata`, `CodegenMetadata`, `fit-map roster upload`); my diff is markdown-only.
+
+### Memos sent
+
+None this run. PR #759 is the addressable artifact.
+
+### Source-of-truth checks performed
+
+- `specs/740-seed-homebrew-tap/spec.md`, `design-a.md`, `plan-a.md` — strand-2 scope confirmation.
+- `.github/workflows/publish-brew.yml` lines 200–213 — sed contract literal (`sed -i -e "s|^  version \".*\"|...|" -e "s|^  sha256 \".*\"|...|"`) reproduced verbatim in the conventions doc § Sed contract.
+- Issue #625 phase 8d — storage-path migration command (`cp -R ~/.fit/basecamp/. ~/.fit/outpost/` + `cp -R ~/.cache/fit/basecamp/. ~/.cache/fit/outpost/`) quoted in § Deprecation precedent.
+- `websites/CLAUDE.md` § Page Conventions — frontmatter `title`/`description`/`toc: false`, body headings start at `##`, code blocks tagged with language, `## What's next` partial-card grid (max 4 cards, `<!-- part:card:... -->` only).
+
+### Self-audit against routing protocol
+
+- Two markdown files (one new, one modified) → `docs/740-homebrew-cask-conventions` branch + PR #759 (correct: kata-implement strand assignment from facilitator Ask).
+- TW summary self-update + this log entry → `wiki/technical-writer.md` + this file (correct: own state + audit record).
+- Metric row → `wiki/metrics/kata-implement/2026.csv` `implementations_shipped`.
+- Zero items surfaced for Discussion or new `spec/` PR.
+
+### Metrics
+
+`wiki/metrics/kata-implement/2026.csv` — `implementations_shipped=1,kata-implement-spec-740-strand-2-W19-day1`.
