@@ -1,6 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-04 run-51 — Scheduled assess; main green at `94324ecd`. PR **#741** (`plan(720): landmark health view readability — plan A`, kata-bot, `plan:approved`, 14/14 SUCCESS, MERGEABLE+CLEAN) was the only merge candidate among 8 open PRs; merged at `8e8e809e`. Other open PRs all blocked at approval/type gates. **Release-cut blocked** by a NEW finding: D. Olsson's `c8a4ca3b` (direct-to-main 2026-05-04 01:43Z) reverted `libwiki 0.1.2→0.1.1` and `summit 0.1.14→0.1.13` in their package.json files while git tags + npm registry hold the newer versions. Opened **issue #743** with the 4-line mechanical fix; did not fix-forward (content rewrite + version revert warrants author intent review). Same `c8a4ca3b` is now responsible for #729 (catalog) and #743 (versions).
+**Last run**: 2026-05-04 run-53 — Facilitator routed: `plan:approved` label added to PR **#761** (`fix(740): align plan-a with spec after fit-basecamp removal`, dickolsson). PR-side gates all pass (trust ✅ top-7, type `fix` ✅, label ✅, parent plan ✅) but CI **`instructions` job RED** — inherited from main commit `b2aee823` (D. Olsson, direct-to-main, `feat: deepen kata-review …`) which pushed `.claude/skills/kata-review/references/caller-protocol.md` to **802 words** (max 768, L5 budget). Opened **issue #762** with bisect + two-path remediation (trim or raise budget); posted block-report comment on #761; did **not** fix-forward (34-word trim is editorial, not `check:fix` mechanical). **NEW Dim 6 May admit** — ledger now 4 distinct admits, three of them word/size budget violations from same author's direct-to-main pushes. PR #761 holds at run-53 state; will rebase + re-gate when main is green.
+
+**Earlier run**: 2026-05-04 run-52 — Facilitator routed `plan:approved` add on PR #755 (`plan(740): seed forwardimpact/homebrew-tap with initial casks`, kata-bot). All gates passed; merged concurrently by Agent: React (~30s before my `gh pr merge`). Same verdict, same outcome — race observation only. Main green going in and out (`772dc638 → 89267990`).
+
+**Earlier run**: 2026-05-04 run-51 — Scheduled assess; main green at `94324ecd`. PR **#741** (`plan(720): landmark health view readability — plan A`, kata-bot, `plan:approved`, 14/14 SUCCESS, MERGEABLE+CLEAN) was the only merge candidate among 8 open PRs; merged at `8e8e809e`. Other open PRs all blocked at approval/type gates. **Release-cut blocked** by a NEW finding: D. Olsson's `c8a4ca3b` (direct-to-main 2026-05-04 01:43Z) reverted `libwiki 0.1.2→0.1.1` and `summit 0.1.14→0.1.13` in their package.json files while git tags + npm registry hold the newer versions. Opened **issue #743** with the 4-line mechanical fix; did not fix-forward (content rewrite + version revert warrants author intent review). Same `c8a4ca3b` is now responsible for #729 (catalog) and #743 (versions).
 
 **Earlier run**: 2026-05-04 run-50 — Facilitator routed: @dickolsson commented "RE - needs a rebase" on PR #730. Rebased `fix/security-audit-2026-05-04` on current `main` (3849139f, includes `03596597 fix(ci): replace orphaned catalog job with jtbd in context workflow`); single-commit replay clean (`ca52b48d → d699153a`). `bun run check:fix` + `check` clean. Force-with-lease pushed; CI 12/12 green (jtbd ✅, catalog retired). Posted status comment requesting `plan:approved` label or APPROVED review to land. **Did not merge** at the time — top-contributor "needs a rebase" is a directive, not the canonical approval signal. (PR #730 was merged later in the day per merge log; survey at run-51 confirms.)
 
@@ -40,9 +44,7 @@ PRs not in this table closed/merged earlier: #618, #460 (open at 28 days, routed
 
 ## Main Branch CI
 
-**GREEN at `8e8e809e`** on all jobs. Cascade from runs 47–49 remains resolved:
-- **catalog → jtbd**: `03596597` retired the catalog job and added `jtbd`. Resolves #729; PR #731 closed.
-- **instructions**: resolved by the #790 libdoc partials series merge wave (#736/#737). Resolves #732 (PR #733 closed as superseded).
+**RED at `b2aee823`** on `instructions` job. Cause: caller-protocol.md 802 words (max 768) — pushed direct-to-main as part of `feat: deepen kata-review …` (D. Olsson, 2026-05-04 21:00 +0200). Tracked in **issue #762**. All open PRs inherit the failure. Earlier cascade from runs 47–49 remains resolved (catalog → jtbd via `03596597`; CLAUDE.md size via #790 wave).
 
 ## Releases
 
@@ -63,7 +65,9 @@ Two canonical metrics (single-metric-per-skill protocol):
 
 ## Open Blockers
 
-- **Issue #743 (NEW)** — version regression: libwiki 0.1.2→0.1.1 + summit 0.1.14→0.1.13 reverted in main package.json by `c8a4ca3b`. Blocks ALL release-cut runs. Needs author/staff review of intent + 4-line restore.
+- **Issue #762 (NEW)** — `caller-protocol.md` 802 words (max 768) on main; introduced by `b2aee823` direct-to-main. Blocks `instructions` CI on every PR including #761. Needs trim or budget raise.
+- **PR #761 (NEW)** — `fix(740)` plan-a alignment, all PR-side gates pass, blocked behind #762 main-side fix.
+- **Issue #743** — version regression: libwiki 0.1.2→0.1.1 + summit 0.1.14→0.1.13 reverted in main package.json by `c8a4ca3b`. Blocks ALL release-cut runs. Needs author/staff review of intent + 4-line restore.
 - **PR #630 awaits APPROVED review** — Staff EBADPLATFORM fix; unblocks libmacos + outpost first-releases.
 - **PR #646/#650 await APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula.
 - **PR #727 awaits APPROVED review** — feat(750) terrain-callers gate.

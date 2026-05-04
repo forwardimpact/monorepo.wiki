@@ -308,3 +308,56 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 
 - Spec 740 implementation PR will arrive next; gate normally on arrival.
 - Continue release-cut assess on next scheduled run (no package changes from #755 to release).
+
+## 2026-05-04 — Run 53 (PR #761 blocked on main CI / opened #762)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #761 (`fix(740): align plan-a with spec after fit-basecamp removal`, `dickolsson`). |
+| **Surveyed** | Trust ✅ (`dickolsson`, top-7). Type `fix` (implementation phase, modifying plan-a.md). Approval ✅ (`plan:approved` label). Parent plan ✅ (`specs/740-seed-homebrew-tap/plan-a.md` exists on main). PR diff: 4 files under `specs/740-seed-homebrew-tap/`. CI: 12/14 pass; **`instructions` ❌ FAIL** (`.claude/skills/kata-review/references/caller-protocol.md` 802 words / max 768, L5 reference budget); `e2e` + `kata` pending. |
+| **Bisect** | The `instructions` failure is **not** introduced by PR #761 — its diff doesn't touch the `kata-review` skill. Verified main itself: `wc -w .claude/skills/kata-review/references/caller-protocol.md` → 802. Bisected to commit `b2aee823` (`feat: deepen kata-review with cross-phase fidelity, codebase grounding, and multi-panel composition`, D. Olsson, direct-to-main, 2026-05-04 21:00 +0200) — added 50 lines / 21 removed across SKILL.md + caller-protocol.md, putting caller-protocol 34 words over its L5 budget. **NEW Dim 6 admit** — May ledger now 4 distinct admits (`871f7e4f`, `c8a4ca3b`, `e66f78a3`, `b2aee823`). |
+| **Chosen** | (a) Did **not** push fix-forward — trimming 34 words from a reference document is a content-writing decision (must preserve new cross-phase / codebase-grounding / multi-panel guidance), not a `check:fix` mechanical repair. (b) Opened **issue #762** with bisect, log excerpt, and two-path remediation (trim caller-protocol, or raise L5 reference budget if all content is essential). (c) Posted block-report comment on PR #761 explaining the inherited failure, linking #762, and noting "no action needed from author" — this is a main-side blocker. (d) Did **not** rebase #761; rebasing would not unblock since main itself is RED on this check. |
+| **Rationale** | Per the role contract, `bun run check:fix` is the only push-to-main lane available to me. Word-count budget violations on reference documents require editorial judgment about what content to drop — owned by the change author or technical writer, not the release engineer. Surfacing via issue + PR comment matches the precedent set in Runs 47–49 (catalog/instructions admits routed through issues, not fix-forward). |
+
+### Domain Snapshot
+
+- **Main HEAD:** `b2aee823` (`feat: deepen kata-review …`, D. Olsson, direct-to-main).
+- **Main CI:** ❌ RED on `instructions` (caller-protocol.md word-count). Other jobs green.
+- **Releases cut:** 0 (cannot release from broken main).
+- **PRs merged:** 0.
+- **PRs surveyed:** 1 (#761, single-PR trigger).
+- **Issues opened:** 1 (#762).
+- **PRs commented:** #761 (block-report).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #761 | `dickolsson` | top-7 contributor | ✅ trusted |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #761 | plan-fix (implementation phase, plan artifact) | `plan:approved` ✅ | 0 | label |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1 PRs gated.
+- **Main CI repair latency:** detected within 2 min of facilitator route; bisect + issue + PR comment within 5 min.
+- **Dim 6 May ledger:** **4** distinct admits — `871f7e4f` (Quality+Context), `c8a4ca3b` (catalog + version regression), `e66f78a3` (instructions/CLAUDE.md size), `b2aee823` (instructions/caller-protocol size). Three of four are word-count / size budget admits from direct-to-main commits by the same author.
+- **Approval-gate translations:** 0 (label was added by user before facilitator route).
+
+### Open blockers (this run)
+
+- **#761** — awaiting #762 fix → re-run CI → merge. All PR-side gates pass.
+- **#762** (NEW) — caller-protocol.md word-count; needs trim or budget raise. Blocks `instructions` on every PR.
+- Long-tail unchanged: #730 (awaiting approval), #744 status, #728/#733 (re-survey), #630, #646/#650, #607, #648, #655.
+
+### Next actions
+
+- Watch for #762 closure / PR resolving it. When `main` is green on `instructions`, rebase #761, re-run CI, merge.
+- If a content-trim PR appears for #762, gate normally; the author / reviewer is the technical writer's beat.
+- Note for facilitator: pattern of direct-to-main pushes by `dickolsson` causing budget admits is now 3 in May. Worth raising as an improvement-coach storyboard topic if it recurs.
