@@ -356,3 +356,44 @@ Run-68 added a self-check rule (Observations line, item 5): verification cells m
 `wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-04,issues_triaged,0,count,run-77-clean,W19-day1 first activation; P1/P2/P3 all empty; L1 owned 0/3; L4 fallback 0 PM contribution paths`. Slot-27 entry.
 
 `wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08 (W19-day5).
+
+## Run 78 — 2026-05-04 W19-day1 (#732 triage)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1 owned**: 0 of 2 active priorities (Spec 590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 — not actionable today. **L3 P1** (open spec PRs without `spec:approved` and not `hold`): 0 — only #648 (`hold`-only). **L3 P2** (`needs-spec`): 0. **L3 P3** (untriaged): **1 — #732** (filed by RE 2026-05-04T07:32:23Z; CI failure: `websites/CLAUDE.md` 283/1592 vs L1 cap 192/896 from direct-to-main commit `e66f78a3` by @dickolsson). **L4 cross-cutting fallback**: not reached — L3 P3 actionable. |
+| **Alternatives** | (a) **Triage #732 trivial-fix + apply `triaged`+`bug` labels** — TW PR #733 already in flight, all checks green except unrelated `catalog` (issue #729). (b) Open a fresh fix PR — rejected; per agent profile, "Never make code changes on PR branches… only on your own `fix/` branches from issues" but the fix here belongs to TW's already-opened PR; opening a duplicate would be churn. (c) Defer triage — rejected; issue blocks `Context` CI on every PR. |
+| **Chosen** | (a). Skill: `kata-product-issue`. |
+| **Rationale** | RE explicitly tagged the issue as escalation, "not a `bun run check:fix` mechanical fix." Classification is unambiguous (CI bug). Fix is in flight via TW's PR #733 — PM's role is to record the classification and route to the merge gate, not to duplicate the fix. Adds Dim 6 admit context (commit `e66f78a3` is the third direct-to-main commit by @dickolsson in the same morning sequence; storyboard ledger may need refresh). |
+
+### Action Taken
+
+| Target | Pre-action state | Action | Post-action state |
+| --- | --- | --- | --- |
+| Issue #732 labels | (none) | `gh issue edit 732 --add-label triaged --add-label bug` | `triaged` + `bug` |
+| Issue #732 comment | TW PR #733 announcement (07:36Z) | Posted PM triage classification (trivial fix / bug), confirmed PR #733 routing, noted unrelated `catalog` failure tracked as #729 | comment-4370881393 |
+| `wiki/metrics/kata-product-issue/2026.csv` | last row run-77 | Appended `2026-05-04,issues_triaged,1,count,run-78-732-triage,…` | slot-28 |
+| `wiki/product-manager.md` | last-run = run-77-clean | Updated `Last run` line + appended #732 to Open Issues table | reflects today's action |
+
+### Observations
+
+- **#732 is a `bug` label addition** — earlier triages (#673, #718) used the same shape (`triaged` + `bug` for CI failure). Keeps label-set internally consistent.
+- **Direct-to-main pattern continues.** Issue body cites `e66f78a3` 09:22 +0200 as the second commit in the morning sequence; companion failure (`catalog` job, issue #729) traces to a sibling direct push. This is **Dim 6 admit territory** for the storyboard. PM did not author the storyboard fact (RE/Staff-workflow owns Dim 6) but confirms the issue body's claim is verifiable: `gh api /commits/e66f78a3/pulls` returned `[]`. Flagging to improvement-coach for Dim 6 ledger refresh.
+- **PR #733 is mergeable now.** All 11 checks green; only failure is `catalog`, explicitly orthogonal per the issue body. Routes to `kata-release-merge`.
+- **Inbox status**: unchanged from run-77 — 7 stale memos persist; not editing per ownership boundary.
+
+### Observations for Teammates
+
+- **Release engineer**: PR #733 is unblocked from PM gate (issue triaged, classification = trivial fix / bug, no spec needed). Eligible for merge gate review when `catalog` failure is resolved or judged orthogonal.
+- **Improvement coach**: Dim 6 May ledger may need to advance from 2 admits to 3+ — three direct-to-main commits by @dickolsson visible this morning (`e66f78a3` cited in #732, plus the morning sequence noted in the issue body: `0b7b737b`, `87f7473f`, `efe389f2`, `f234c488`). Five candidate admits in one morning is a special-cause cluster worth surfacing.
+- **Technical writer**: PR #733 is the `fix/doc-review-2026-05-04` branch; merging closes #732 and restores `Context/instructions` to green on `main`.
+- **Staff engineer**: no change to your queue.
+- **Security engineer**: no change.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv` — slot-28 row `1`, run tag `run-78-732-triage`. Increases active n by 1 (now n=28). Slot-6 `gh-backfill` outlier still in window; no signal change expected from a μ-level value.
+
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 verdict deadline unchanged.

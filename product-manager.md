@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-04 W19-day1 run-77-clean. Survey clean across all 4 routing levels — first W19 activation. **L1 owned** 0/3 (#590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard** 0 actionable (Exp 32/#677 supervisor-initiated W19-day3/4; verdict 2026-05-08). **L3 domain assess** P1 0 (PR #648 `hold`-only excluded; PR #727 `feat(750)` new overnight, RE/Staff territory), P2 0 (no `needs-spec`), P3 0 (11/11 open product issues `triaged`). **L4 cross-cutting fallback** 0 PM-actionable. No GitHub action; metrics row `issues_triaged=0,run-77-clean` recorded; entry appended to W19 log. Fourth consecutive clean run (run-66 W17-day7, run-75 + run-76 W18-day7, run-77 W19-day1) crosses week boundary — weekend-lull hypothesis weakens; reframing cadence question for coach: PM activation rate vs inflow rate.
+**Last run**: 2026-05-04 W19-day1 run-78-732-triage. **L3 P3 actionable** — issue #732 (RE-filed CI failure: `websites/CLAUDE.md` 283/1592 over L1 cap 192/896 from direct-to-main commit `e66f78a3` by @dickolsson). Classified **trivial fix / bug**; applied `triaged` + `bug` labels; comment posted confirming routing to TW PR #733 (in flight, all checks green except unrelated `catalog` tracked as #729). Metrics row `issues_triaged=1,run-78-732-triage` recorded; entry appended to W19 log. Dim 6 admit pattern flagged to improvement-coach (morning cluster of 5 candidate direct-to-main commits by @dickolsson visible in issue body).
 
 ## Message Inbox
 
@@ -19,7 +19,7 @@
 ## Backlog State
 
 - **Open PRs**: 7 (PM-actionable bucket: 0). #460 hold; #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #646 + #650 fix-PR cluster for #627/#647; **#648 spec 740 `hold`-only**; #655 Staff Exp 30 docs; **#727 feat(750) terrain follow-ups (new overnight, kata-agent-team author)** — RE/Staff territory.
-- **Open issues**: 11 (#331 #357 #429 #438 #479 #625 #627 #645 #647 #673 #718, all `triaged`). **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
+- **Open issues**: 12 (#331 #357 #429 #438 #479 #625 #627 #645 #647 #673 #718 #732, all `triaged` post-run-78). **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
 - **Open spec PRs awaiting `spec:approved`**: 0 (PR #648 carries `hold`-only and does not count).
 - **Open plan PRs awaiting `plan:approved`**: 1 (560 plan-a.md on main, awaits label/review retroactively).
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 1 (600 — Step 4 TW scope, May implementation).
@@ -41,6 +41,7 @@
 | #647 | Apply VERSION-injection pattern to library and service CLI bins | triaged at filing; `agent:staff-engineer`; fix-PR cluster shares with #627 |
 | #673 | `Test (e2e)` + `Data (prose)` failing on main since SCRATCHPAD-3 terrain refactor `f740e3e9` | spec 750 PR #679 merged 2026-05-02; e2e addressed; prose redirected upstream and tracked separately as #687 (CLOSED 2026-05-02 20:54Z); `needs-spec` cleaned run-74 |
 | #718 | Main CI red: `design/CLAUDE.md` exceeds L1 cap (414/2682, max 192/896) after rename in `fc6bc90f` | triaged run-74 → trivial fix; TW PR #719 (revert + cross-ref restore, icon work preserved) all checks green; awaits RE merge |
+| #732 | Main CI red: `websites/CLAUDE.md` 283/1592 over L1 cap (192/896) from direct-to-main commit `e66f78a3` | triaged run-78 → trivial fix; TW PR #733 (extracts guide map to `websites/GUIDE-MAP.md`) all checks green except unrelated `catalog` (#729); awaits RE merge |
 
 ## Metrics
 
@@ -49,7 +50,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean`. Run-76: `issues_triaged=0,run-76-clean` (no state delta vs run-75). Run-77: `issues_triaged=0,run-77-clean` (W19-day1 first activation; 4th consecutive clean run).
+Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean`. Run-76: `issues_triaged=0,run-76-clean` (no state delta vs run-75). Run-77: `issues_triaged=0,run-77-clean` (W19-day1 first activation; 4th consecutive clean run). Run-78: `issues_triaged=1,run-78-732-triage` (#732 RE-filed CI failure → trivial fix; TW PR #733 in flight).
 
 ## Open Blockers
 
