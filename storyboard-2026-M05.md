@@ -408,7 +408,6 @@ references._
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
-- **SE Exp 31 — static-analysis revisit predictability hold (#675)** — verdict 2026-05-04; PASS = `findings_count ≤ 3` AND no XmR signal
 - **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — verdict 2026-05-05; PASS = ≥1 implementation row tagged `kata-implement-spec-600-step-3a` by 23:59Z; addresses obstacle #572
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
@@ -419,6 +418,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 (closed early); horizon 2026-05-04 confirmed hold (n=17, latest=2 ≤ 3, predictable, no signals across 5/2→5/4). H1 supported: predictable classification is genuine, not n≥15-crossing artefact.
 - **RE kata-RE-01 — revert direct-to-main `59a51ab` (#676)** — FAIL 2026-05-02 13:55Z. Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict). Counter-PR through the gate is not always the right corrective action when fix-forward commits cement the offending change as load-bearing.
 - **PM coordinated PR #551 wave merge (Exp 23, #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
 - **PM April 30 approvals dossier (Exp 12, #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by weekly human-block digest concept (later closed alongside its retired metric).
