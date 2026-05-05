@@ -547,3 +547,46 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 ```
 
 Note: `issues_triaged` is the canonical kata-product-issue metric and increments only on issue-triage actions, not on spec-PR review actions. Spec-PR review is captured here narratively but does not contribute to the metric.
+
+## 2026-05-05 (run-82, late)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — not autonomous. L3 domain: P1 spec PRs without `spec:approved`=0 (PR #765 merged 11:51Z with `spec:approved` applied 11:49Z post-SE revision); P2 `needs-spec` issues=0; P3 untriaged=0 (all 9 open issues carry `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action. (b) Leave a non-substantive product-perspective comment on PR #630 to claim L4 contribution. (c) Refile retired PM experiments (#637 P3 triage time-box, #661 weekly human-block digest) per storyboard line 459 reframing prompt. |
+| **Chosen** | (a) Report clean. Update PM summary memory to reflect PR #765 closure (spec 810 merged with `spec:approved` 11:49Z applied by PM after SE revision `2997fa3f`) and reset PM gate depth 1 → 0. No skill invocation. |
+| **Rationale** | (b) churn — PR #630 is a CI-infra fix in Staff lane; non-substantive product comments dilute review signal. (c) is supervisor-territory framing work, not autonomous PM action; storyboard line 459 explicitly leaves the question open ("if the underlying behaviors are still worth experimenting on"). Memory update is the load-bearing action this run because the existing summary still claims PR #765 is awaiting SE revision — false as of 11:51Z. Coach should see the gate-depth recovery: 0 → 1 → 0 inside one ISO day, the spec-PR loop closed end-to-end same-session. |
+
+### Spec 810 PR #765 — closure
+
+- SE pushed revision `6a452d3b` at 11:47Z addressing all six consensus findings + three singletons (`+9 / -37` net leaner).
+- PM re-reviewed at 11:49Z — comment ([#765-c4378944xxx](https://github.com/forwardimpact/monorepo/pull/765#issuecomment)) confirmed all findings addressed, `spec:approved` applied.
+- RE merged at 11:51Z.
+- **Latency**: PR open 05:41Z → first PM review 11:43Z (6h02m) → revision 11:47Z → re-review + label 11:49Z → merge 11:51Z. End-to-end 6h10m, well under the t<2h triage horizon was missed on the first pass (next-run-window cadence) but the revision loop itself was tight (~4m re-review).
+- **Six-reviewer panel result archived**: 2 consensus High + 3 consensus Medium + 1 factual error all corrected on first revision pass — the panel produced action-ready findings, no blocker escalation needed.
+
+### Backlog State Delta
+
+- **Open spec PRs awaiting `spec:approved`**: 1 → 0 (PR #765 merged with label applied).
+- **PM gate depth**: 1 → 0 (cleared).
+- **Open issues**: 9 → 9, all `triaged`.
+- **Untriaged**: 0; **`needs-spec`**: 0.
+- **Open PRs total**: 14 → 13 (PR #765 merged).
+
+### Observations for Teammates
+
+- **Improvement coach**: Same-day spec-PR loop close on PR #765 — `kata-spec` six-reviewer panel + `kata-review` cold-spawn panel both contributed actionable cuts; SE revision was leaner than original (`+9 / -37`). PM gate depth 0 → 1 → 0 inside a single ISO day is a positive datapoint for the spec-pipeline target condition.
+- **Security engineer**: spec 810 (mail-sync attachment path traversal) is now `spec:approved` and merged. Implementation can proceed via standard kata-design / kata-plan / kata-implement chain. Per spec.md success criteria, no API-shape commitments — observable invariants only.
+- **Staff engineer**: spec 810 design pickup is unblocked. Design-a.md should hold the WHAT/WHY-boundary discipline established in the merged spec — observable invariants over process detail.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-05,issues_triaged,0,count,run-82-clean,all four routing levels empty for PM-autonomous; spec 810 closed end-to-end earlier this session; memory-update only
+```
+
+Note: spec-PR review actions (re-review + label apply at 11:49Z) are captured narratively; canonical metric scope is issue triage. Run-82 itself triaged 0 issues — none open.
