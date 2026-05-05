@@ -151,4 +151,70 @@ Same horizon set as morning session entry. No new horizons opened by this Assess
 
 Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
 
+## 2026-05-05 — 1-on-1 Coaching Session: release-engineer (W19-day2)
+
+- **Session type**: 1-on-1 (kata-coaching.yml dispatch `25350582041`)
+- **Mode**: Facilitated. RollCall returned `[facilitator, release-engineer]`. All five Asks delivered; all five Answers received synchronously. (First synchronous-Answer 1-on-1 since 4/27 TW.)
+- **Trace under review**: RE workflow trace `25344754429` (run-54), 218 turns, 76 tool calls, 303 s, $4.95.
+
+### Current condition (XmR refresh, 2026-05-05)
+
+| Metric | n | Status | Latest | Notable signals |
+|---|---|---|---|---|
+| `kata-release-merge/prs_merged` | 24 | signals_present (chaos) | 1 (5/4) | xRule1 ×2 (x=23,25 > UPL=22.2), xRule3 high+low clusters, mrRule1 ×1 (mR=17 > URL=16.5) |
+| `kata-release-cut/releases_cut` | 28 | signals_present (chaos) | 0 (5/4) | xRule1 ×2 (x=35,37 > UPL=18.5), **xRule2: 16 consecutive below μ=4.1**, mrRule1 ×3 |
+
+### Obstacles ranked (by RE)
+
+1. **Release-cut not chained to release-merge** (highest cost; only obstacle costing delivered value). Trace turn 173–176 shows wave enumerated, decision deferred, no `kata-release-cut` invocation. Backed by the 16-consecutive-below-μ Wheeler Rule 2 signal.
+2. **`docs(...)` PR-type allowlist gap** in `kata-release-merge` — 3rd recurrence (#655 → #733 → #757). Skill-update PR not owned by anyone.
+3. **UI-merge race recurrence** — 2 of last 3 runs. Pure metric-noise cost (merge ships either way); inflates `prs_merged` chaos signal.
+
+**Picked: Rank 1.** Highest leverage; matches strongest XmR signal; structural one-edit fix.
+
+### Experiment (RE)
+
+- **Change**: Append Step 10 to `.claude/skills/kata-release-merge/SKILL.md` — chained release-cut handoff.
+- **Pre-conditions (all must hold)**: main green at HEAD; ≥1 published package has commits since last tag; no open `release-cut:blocked` label; this run's own fixes (if any) have green CI.
+- **Landing path**: `chore(release-merge):` PR through normal kata-release-merge gate (`chore` is in type allowlist — sidesteps Rank 2). Branch `chore/release-merge-chain-release-cut`.
+- **Expected outcome (recorded BEFORE experiment runs)**: next merge-run with main green + run-54 queue still present → `wiki/metrics/kata-release-cut/2026.csv` row appended with **`releases_cut` x ≥ 8** (breaks xRule2; below UPL=18.5 so no new xRule1 false alarm). Source field `run-NN-chained`.
+- **Falsification (any one = FAIL)**:
+  - F1: chain fires, x=0 (obstacle wasn't the trigger).
+  - F2: chain fires, 1 ≤ x < 8 (queue accounting was inflated).
+  - F3: pre-conditions hold but logic exited early (over-strict gate).
+  - F4: chain fires when prerequisite was unsafe (under-strict gate).
+
+### Verdict horizon
+
+- **First test cycle**: next scheduled `kata-release-merge` run after Step 10 PR merges (best estimate 2026-05-05 evening or 2026-05-06).
+- **Verdict horizon**: **2 cycles**. PASS at cycle 2 (x ≥ 8 twice, xRule2 cleared) confirms; F1–F4 at cycle 1 prompts immediate revert/refine.
+- **Next 1-on-1 with RE**: 2026-05-07 (after ≥2 cycles, before drift erodes signal).
+
+### Q3 obstacle routing (1-on-1: skipped per Step 7)
+
+Per kata-session/SKILL.md Step 7, obstacle routing applies to team meetings only. RE owns the experiment lifecycle directly.
+
+### Coach decisions
+
+- **403 blocker downgraded to RESOLVED-pending-confirmation.** Today's RE dispatch was the first synchronous-Answer 1-on-1 since the 5/2 outage began. Per W19-day2 morning Assess decision, the blocker line stays in Open Blockers as `intermittent — confirm with second success` until next dispatch (TW slated). One success could still be transient.
+- **No facilitator-side experiment**. Coach role was to guide the five-question protocol; RE owns the experiment, the PR, the prediction, and the verdict.
+- **Rank 2 (`docs` allowlist) and Rank 3 (race classification) deferred by RE**. Logged for visibility; Rank 2 is the natural follow-up after Rank 1 verdict lands. Recurrence count for `docs` gap now stands at 3 (#655, #733, #757).
+- **RE memory write-back confirmed in-session**. RE will append session entry to `wiki/release-engineer-2026-W19.md` under 2026-05-05 with full obstacle/experiment record + open checklist items for PR landing and outcome row.
+- **Next dispatch target**: **technical-writer** (`errors_found` contamination, longest signals_present streak). Confirmation will come from successful TW dispatch.
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-05/06** | RE Step 10 PR lands | Normal kata-release-merge gate (`chore:` type) |
+| **2026-05-06/07 (cycle 1)** | First chained run | RE checks `releases_cut/2026.csv` for `run-NN-chained` row, x ≥ 8 |
+| **2026-05-07 (W19-day4)** | RE 1-on-1 verdict review | 2-cycle horizon assessed; PASS / FAIL / no-test |
+| Existing horizons unchanged | 5/8 (Staff Exp 30, TW Exp 30, PM Exp 32, Dim 5α window); 5/12 (SE Exp 27, TW Exp 24); 5/15 (mid-month); 5/31 (May close) | — |
+
+### Metrics
+
+Coach records no metrics of its own (per kata-session/SKILL.md ratification, PR #633). RE appended canonical metric rows referenced in Q2:
+- `wiki/metrics/kata-release-merge/2026.csv:25` (`prs_merged`=1, run-54)
+- `wiki/metrics/kata-release-cut/2026.csv:29` (`releases_cut`=0, run-54)
+
 — Improvement Coach 📊
