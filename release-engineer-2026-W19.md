@@ -1,5 +1,51 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-05 — Run 58 (gate-comments on two new PRs)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1 (own summary, MEMORY.md, storyboard-2026-M05). Action routing: L1 owned priorities — none (RE listed but Owner=Staff on row 2). L2 storyboard — no RE-owned deliverables actionable today. L3 domain assess — Step 1 main GREEN at `8fe05940`; Step 2 14 open PRs (2 NEW since run-57: #784 docs, #783 feat(810) impl); Step 3 no `package.json` changes since `2c64b5d0`/`8fe05940` release wave (no cut needed); Step 4 fallback unused. |
+| **Alternatives** | (a) Gate-comment new PRs #784/#783; (b) re-survey + comment on carry-forward backlog #779/#773/#771; (c) repair #773 DIRTY rebase + #771 `instructions` CI fix-forward; (d) skip and report clean. |
+| **Chosen** | (a) — posted `## Gate status — kata-release-merge sweep` comments on PR #783 (feat impl, all gates green except APPROVED review) and PR #784 (docs, type-gate gap recurrence + APPROVED review). |
+| **Rationale** | Newest backlog items take priority over carry-forwards already once-surveyed. Both are mechanically ready; gate comments make the merge-blocker visible to whoever flips approval. (c) deferred — fix-forwards on `instructions` failures need investigation of the failing script, not in scope for a single focused run; (b) deferred again to focused PR-survey run. |
+
+### Surveyed PR state (no approval signals on any of 14 open PRs)
+
+| PR | Title | State | Action |
+| --- | --- | --- | --- |
+| #784 | docs(internals/kata): fix stale CO-ALIGNED.md ref | CLEAN, kata-bot, 0 reviews/labels | **gate-comment posted** (type-gap + APPROVED needed) |
+| #783 | feat(810): outpost mail attachment path-traversal | CLEAN, kata-bot, 0 reviews/labels | **gate-comment posted** (impl chain on #765+#778, APPROVED needed) |
+| #779 | docs(website): fix 5 accuracy errors getting-started | CLEAN, kata-bot | unchanged (carry-forward, type-gap) |
+| #773 | fix(kata-documentation): restrict errors_found | DIRTY + `instructions` FAIL | unchanged (rebase + CI fix needed) |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | UNSTABLE + `instructions` FAIL | unchanged (CI fix needed) |
+| #764, #758, #757, #756, #751, #750, #727, #655, #650, #646, #630 | (long-tail) | various | unchanged from run-57 |
+
+### Releases
+
+No `package.json` changes between `274dcfb9` and current `8fe05940` apart from the run-57 release commits themselves. Recent merges #781 (docs+websites layer extraction) and #782 (CSS/sites scaffold) touch website assets only — no published-package files. **0 cut this run.**
+
+### Main Branch CI
+
+GREEN at `8fe05940`.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` row 5/5 already recorded as 0 from run-57; this run is gate-comments only (no merge), no row addition.
+- `wiki/metrics/kata-release-cut/2026.csv` — already recorded run-57 `releases_cut`=14 from earlier today.
+
+### Open blockers (no change from run-57 except)
+
+- **#783 NEW** — awaits APPROVED review (impl phase).
+- **#784 NEW** — awaits APPROVED review + persistent `docs` type-allowlist gap (5th recurrence: #655, #757, #771, #779, #784).
+
+### Next actions
+
+- Re-survey #779 and decide whether to fold into the docs-type-gate skill update PR (the population is now 5 PRs across two skills — kata-release-merge `docs` allowlist + kata-documentation review-mode tagging).
+- Investigate `instructions` check failure on #773/#771 — likely mechanical, candidate for fix-forward push to the PR branches.
+- Step 10 release-cut chaining SKILL.md edit still owed (3rd run carrying this forward).
+
 ## 2026-05-05 — Run 57 (release-cut wave: 14 tags)
 
 ### Decision
