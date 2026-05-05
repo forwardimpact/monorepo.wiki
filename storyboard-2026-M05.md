@@ -371,18 +371,18 @@ issue._
 
 ### Active
 
-- **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31
-- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; new finding: counter-PR is not always the right action when fix-forward cements direct-pushed commits
+- **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET — Staff to interpret)
+- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; t<2h triage protocol pending 1-on-1
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566)
-- Spec 510 design approval hold (#567) — PR #460 day 13
+- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (15 cal days at gate)
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
 - os-restricted package CI install gotcha (#575)
 - Spec ID collision (#578) — STATUS-race portion moot
 - publish-npm.yml smoke-test EBADPLATFORM (#580)
-- Dependabot composite-actions blindness (#581)
+- Dependabot composite-actions blindness (#581) — **SE recommended close as RESOLVED 5/4 via Exp 32 H1 falsification; pending SE issue close**
 
 ### Concluded (last 7 days)
 
