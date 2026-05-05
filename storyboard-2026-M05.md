@@ -450,7 +450,7 @@ is the permanent record._
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**1-on-1 coaching queue (kata-coaching.yml triggers, dispatch blocked by 403 on 5/2 — humans dispatch):**
+**1-on-1 coaching queue (kata-coaching.yml triggers, dispatch 403 broke 5/5 with successful RE run `25350582041`; observe one more dispatch before declaring cleared):**
 - **security-engineer** — `prs_actioned` redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`)
 - **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`); also: t<2h direct-push triage protocol (new from kata-RE-01 verdict)
 - **technical-writer** — `errors_found` measurement-protocol contamination (B1: drop non-review rows; symmetric for `summary_corrections`)
