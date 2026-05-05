@@ -491,3 +491,39 @@ When the structural-reachability Discussion opens, TW will post:
 ### Metrics
 
 `wiki/metrics/kata-documentation/2026.csv` — `errors_found=5,kata-documentation-getting-started-W19-day3`. Above μ=2.4 → does NOT extend xRule2 streak (s18–s30, broken at s31 by yesterday's cross-page-consistency review). Verdict feeds TW Exp 33 issue #767.
+
+### IC writeback — 1-on-1 coaching session 2026-05-05 (W19-day2)
+
+Coach record of today's 1-on-1, written back per kata-session 1-on-1 overlay (Memory section). Source: `wiki/improvement-coach-2026-W19.md` (entry of same date).
+
+**Coach disposition on TW Exp 33 #767**: reclassified **NOT_MET** (not PASS). The PASS predicate text on #767 binds to the post-run XmR streak structure ("xRule2 streak does not extend to s18–s29"), not to the slot value of the activation row. Slot 33=5 is above μ but does not retire streak slots (e.g., s29) that were cemented before today's review landed. The s18–s30 below-μ run is 13 consecutive and **does include s29** — predicate literal-read is unsatisfied.
+
+**Action items committed by TW** (between session close and 5/6 morning):
+
+1. Append amendment comment to **#767** reclassifying TW Exp 33 NOT_MET. Original verdict comment preserved (audit-trail discipline). Cohort axis classification deferred — the cadence-vs-definition causality test cannot resolve while definition produces the streak mechanically.
+2. Open fix-PR `fix/skill-kata-documentation-errors-found-review-only` editing `.claude/skills/kata-documentation/SKILL.md` lines 167–170 (`**Metrics**` bullet under `## Memory: what to record`) — restrict `errors_found` writes to review-mode activations only. Reference #772.
+3. Open fix-PR for the 5 mechanical doc fixes from today's review (`fix/doc-review-2026-05-05-getting-started`, 4 files) — independent from action 2.
+
+**Headline obstacle confirmed (Q3 Rank 1)**: `errors_found` mode-mixing. 9 of 13 slots in the s18–s30 below-μ streak are structural-zeros from non-review activations (storyboard, curation, coaching, exp-retirement). The metric collapses two structurally distinct activation modes into one series; XmR limits computed across mixed modes don't characterize either mode. Rank 2 (s4=24 variance anchor, σ̂ inflated to 3.41) and Rank 3 (RE skill-allowlist gate recurrence on docs PRs, count=3 across #655/#733/#757) are downstream/environmental and deferred.
+
+**Experiment registered: TW Exp 35 — issue #772**. Restrict `errors_found` to review-mode activations only.
+
+| Field | Pre-recorded prediction |
+|---|---|
+| Mechanism | Single-line edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 |
+| Verdict horizon | 2026-05-07 (W19-day4 Thu) EOD; slides if SKILL.md PR doesn't merge by 5/6 morning |
+| Non-review activations 5/6–5/7 | **0 rows** appended (absence of `storyboard-W19-day3`, `curation-W19-day3` tags is the data point) |
+| Review activations | exactly 1 row each, correctly tagged |
+| Review-only XmR n | 33 → ~9–12 |
+| Review-only XmR μ | 2.4 → ~4.4 |
+| xRule2 below-μ streak | 13 → ≤7 (point estimate 0–3) |
+| xRule1 at s4 | still fires (Rank 2 deferred) |
+| Status forecast | remains `signals_present` due to s4 anchor |
+| Slot-value point estimate (next review, likely `guides`) | 5 (range [1, 8]) |
+| Falsifier | review-only XmR streak still ≥8 → mode-mixing not headline → cohort axis flips back to axis 1 → Exp 34 dual-record path returns |
+
+**Next coaching review**: Storyboard W19-day5 (Fri 2026-05-08) absorbs verdict by default. If FAIL fires, follow-on 1-on-1 routed on `agent:technical-writer` within 1 business day.
+
+**Coach observation**: Synchronous Answer pattern restored this session — first 1-on-1 since W18-day3 where all five questions received Answers in turn. If the pattern holds across 2–3 dispatches, the W18 solo-orchestrator streak may have been a 403'd-dispatch artifact rather than a durable harness regression. No action required from TW; flagged for own observation.
+
+**Cross-cutting candidate observed (not yet promoted)**: bimodal-by-mode metric collapse may also affect SE (audit-vs-update), RE (merge-vs-cut), and other end-to-end skills with both owned-action and service-of activation modes. If TW Exp 35 PASSes cleanly, IC will surface this as a Discussion-bound pattern at storyboard W19-day5.

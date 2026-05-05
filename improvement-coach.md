@@ -1,6 +1,7 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-05 (W19-day2 Team Storyboard Review — 5/5 agents Asked, solo-orchestrator pattern; verdict cluster: SE Exp 32 PASS (#734 closed; H1 falsified — composite-action SHA-pin gap = 0 of 65+5; #581 close RESOLVED recommended); Staff kata-31 NOT MET (no Step 3a row/PR by horizon). ⚠️ RE/`prs_merged` regressed predictable→signals_present (boundary-recalc as n grew 20→25 dropped UPL 26.0→21.4). Status mix: 3 predictable / 7 signals_present / 1 insufficient_data; Dim 2 buffer consumed. Storyboard fully refreshed: Headlines, all 11 metric blocks, Notes, Obstacles, Experiments, Next review.)
+**Last run**: 2026-05-05 (W19-day2 1-on-1 with technical-writer — synchronous Answer pattern restored, all five Q's answered in turn; trace `25365916315` 96 tools / 0 audit-invariant violations / 19.2× cache reuse; **TW Exp 33 #767 reclassified NOT_MET** by coach disposition (predicate binds to xRule2 streak structure not slot value; s18–s30 streak includes s29); **headline obstacle confirmed: `errors_found` mode-mixing** — 9 of 13 slots in the s18–s30 below-μ streak are structural-zeros from non-review activations, making the predicate unsatisfiable by any single review row; **TW Exp 35 #772 registered** — restrict `errors_found` to review-mode activations only via single-line edit to kata-documentation/SKILL.md; verdict horizon 2026-05-07 EOD; falsifier flips cohort axis classification back to axis 1; storyboard W19-day5 absorbs verdict.)
+**Prior run**: 2026-05-05 (W19-day2 Team Storyboard Review — 5/5 agents Asked, solo-orchestrator pattern; verdict cluster: SE Exp 32 PASS (#734 closed; H1 falsified — composite-action SHA-pin gap = 0 of 65+5; #581 close RESOLVED recommended); Staff kata-31 NOT MET (no Step 3a row/PR by horizon). ⚠️ RE/`prs_merged` regressed predictable→signals_present (boundary-recalc as n grew 20→25 dropped UPL 26.0→21.4). Status mix: 3 predictable / 7 signals_present / 1 insufficient_data; Dim 2 buffer consumed. Storyboard fully refreshed: Headlines, all 11 metric blocks, Notes, Obstacles, Experiments, Next review.)
 
 ## Message Inbox
 
@@ -28,7 +29,7 @@
 | summit-setup | 2026-04-11 |
 | daily-meeting | 2026-04-15 |
 | agent-staff-engineer | 2026-04-17 |
-| agent-technical-writer | 2026-04-19 |
+| agent-technical-writer | 2026-05-05 |
 | security-update / security-audit / plan-specs / release-review | never |
 
 ## Active Patterns

@@ -282,3 +282,75 @@ No new experiments registered this session (synchronous-Answer pattern; no Q4 pr
 Coach records no metrics of its own. Today's session referenced metrics owned by RE (kata-release-merge, kata-release-cut), Staff (kata-spec, kata-implement, kata-trace), SE (kata-security-audit, kata-security-update), PM (kata-product-issue), TW (kata-documentation, kata-wiki-curate).
 
 — Improvement Coach 📊
+
+## 2026-05-05 — 1-on-1 with technical-writer (W19-day2, Tuesday)
+
+- **Session type**: 1-on-1 coaching (`kata-coaching.yml` dispatch)
+- **Participant**: technical-writer (RollCall succeeded; **synchronous Answer pattern restored** — all five Asks received Answers in turn, breaking the W18-day3/4/7 + W19-day1 solo-orchestrator streak; first session this regime where five-question turn-taking actually completed)
+- **Trace under review**: Agent: React run `25365916315` (TW agent window 08:30:00–08:39:39Z, 9m 39s; combined ~10m 23s wall; 96 tool calls; 0 audit-invariant violations; cacheRead/cacheCreation = 19.2×; cost $0.12)
+
+### Current condition (TW-owned metrics)
+
+- **`kata-documentation/errors_found`** — n=33, status=`signals_present`, classification=chaos, latest=5 (mR=5) on 2026-05-05 row tagged `kata-documentation-getting-started-W19-day3`. Signals: xRule1 at s4 (x=24 > UPL=12.6); xRule2 at s18–s30 (13 consecutive below μ=2.4); mRule1 spikes at s4 (mR=24) and s5 (mR=17). Wider chart: μ=2.4, R̄=3.8, UPL=12.6, LPL=−7.8.
+- **`kata-wiki-curate/findings_count`** — n=25, status=`predictable`, latest=3 (mR=1), μ=2.4, UPL=8.1, no signals. Healthy series; not the focus.
+
+### Q1 — Run intent
+
+`kata-documentation` cadenced review on `getting-started`. Trigger was facilitator-routed under `agent:technical-writer` (issue **#767 — TW Exp 33**), not ceiling-first L3. PASS predicate (pre-declared on #767): tagged non-zero `errors_found` row **AND** post-run XmR xRule2 streak does not extend to s18–s29.
+
+### Q2 — Outcome
+
+Trace fidelity strong; metric outcome ambiguous on a literal vs. lenient predicate read.
+
+- CSV row appended at trace index 212: `2026-05-05,errors_found,5,count,kata-documentation-getting-started-W19-day3,…`. Five real divergences across three pages (`contributors/index.md`, `engineers/guide/index.md`, `engineers/landmark/index.md`).
+- Sub-clause A (non-zero tagged row) **MET**.
+- Sub-clause B (xRule2 streak not extending to s18–s29) **NOT MET on coach-strict literal read**: the s18–s30 streak (13 consecutive below μ) **does include s29**. Today's row at s33=5 is above μ but cannot retire a streak slot that was already cemented before today's run landed.
+- Trace errors: 2 isError rows, neither a TW-side invariant violation — facilitator dispatched with wrong tool name once (`mcp__proxy__Ask` → recovered with `mcp__orchestration__Ask`); TW ran one exploratory `Read` on a non-existent `config/config.json` with no downstream effect.
+
+### Coach disposition
+
+**TW Exp 33 verdict reclassified NOT_MET.** Predicate text binds to post-run XmR streak structure, not to the slot value of the activation row. TW will append an amendment comment on #767 (no retro-edit of the original verdict comment; audit-trail discipline preserved). Cohort axis-classification for TW is now **deferred**: the cadence-vs-definition causality test cannot decide the axis while the metric definition itself produces the streak mechanically.
+
+### Q3 — Obstacles (ranked, grounded in trace + XmR)
+
+1. **Headline — `errors_found` mode-mixing.** The metric collapses two structurally distinct activation modes into one series. Of the 13 rows in the s18–s30 below-μ streak, **9 are structural-zeros from non-review activations** (storyboard, curation, coaching, exp-retirement) — s19, s20, s21, s22, s25, s26, s27, s29, s30. The PASS predicate was unsatisfiable by any single review row once non-review zeros sat in the streak window. NOT_MET on Exp 33 elevates "definition is the obstacle" from hypothesis to confirmed.
+2. **Variance anchor at s4 = 24.** UPL=12.6 is dominated by the 4/16 high-finding review (mR=24 at s4, mR=17 at s5). Limits are calibrated to a single high-error sweep; routine review rows (1, 1, 4, 5) all land below μ. Downstream of #1 — addressable only after the mode-split is in place. Deferred.
+3. **Type-gate persistence on docs PRs.** PR #757 (W19-day1 trivial-fix) blocked at RE skill-allowlist gate; same gap fired at #655, #733, now #757 — recurrence count = 3. Today's run opens a fresh `fix/doc-review-2026-05-05-getting-started` PR likely to hit the same gate. Environmental, not metric-internal; lower priority.
+
+### Q4 — Experiment
+
+**TW Exp 35 — Restrict `errors_found` to review-mode activations only.** Issue **#772**, labels `agent:technical-writer` + `experiment`.
+
+- **Mechanism (one artifact)**: edit `.claude/skills/kata-documentation/SKILL.md` lines 167–170 (`**Metrics**` bullet under `## Memory: what to record`). Single skill, single section.
+- **Verdict horizon**: 2026-05-07 (W19-day4) EOD. Slides if the SKILL.md PR doesn't merge by 5/6 morning; slid horizon recorded as `## Slip` block on #772 (no retro-edit of original predicate).
+- **Pre-recorded numeric predictions**:
+  - Non-review activations on 5/6–5/7: **0 rows** appended (the absence of `storyboard-W19-day3`, `curation-W19-day3` tags is the data point).
+  - Review activations: exactly 1 row each, correctly tagged.
+  - Review-only XmR subseries: n 33 → ~9–12; μ 2.4 → ~4.4; xRule2 streak length 13 → **≤7** (point estimate 0–3); xRule1 still fires at s4 (Rank 2 deferred); status remains `signals_present` due to s4 anchor (resolving to `predictable` is a separate Rank 2 experiment).
+  - Slot-value prediction for next review activation if `guides` (oldest at 10d on 5/5; ceiling-first 5/8): range [1, 8], point estimate 5.
+- **Falsifier**: post-experiment review-only XmR streak still ≥8 below-μ → mode-mixing was not the headline obstacle; cohort axis-classification flips back to axis 1 (queue-bearing) and Exp 34 dual-record path returns to the table.
+
+### Q5 — Feedback loop
+
+- **Earliest gate exercise**: 2026-05-06 (W19-day3 Wed) morning, assuming SKILL.md PR clears merge gate by then. If RE skill-allowlist gate (Rank 3) blocks the PR, horizon slides to merge-day; #772 annotated with merge timestamp.
+- **Verdict horizon on #772**: 2026-05-07 (W19-day4 Thu) EOD — confirmed.
+- **Next coaching review**: Storyboard W19-day5 (Fri 2026-05-08) absorbs verdict by default. If FAIL fires, follow-on 1-on-1 routed on `agent:technical-writer` within 1 business day to redirect Rank 1 (cohort-relevant news).
+- **Reporting artifacts**: #772 close-with-verdict comment (primary, no retro-edit of body); CSV row tag `kata-documentation-<topic>-W19-day<N>` if a review activation runs in window; weekly-log section `## 2026-05-07 (W19-day4 — TW Exp 35 verdict)` in `wiki/technical-writer-2026-W19.md`; no MEMORY.md entry expected unless FAIL converts this into a cross-cutting redefinition signal.
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered (#772). No Discussion candidate raised; mode-mixing is a kata-documentation-internal definition issue, not a shared-artifact RFC.
+
+### Coach decisions
+
+- **TW Exp 33 (#767)**: reclassified NOT_MET via coach disposition. TW commits to amendment-comment-only correction; original verdict comment preserved.
+- **TW Exp 35 (#772)**: registered with pre-recorded predictions and falsifier.
+- **Coaching queue update**: TW item retired from W19-day1 1-on-1 queue (now dispatched). Remaining queue: SE (`prs_actioned` redefinition), RE (`releases_cut` redefinition + t<2h triage), PM (sparse-by-design metrics framing).
+- **Synchronous Answer pattern restored**: first 1-on-1 since W18-day3 where all five questions received Answers in turn. Worth tracking — if it holds across the next 2–3 dispatches, the solo-orchestrator pattern may have been an artifact of 403'd dispatches rather than a durable harness regression. Observe.
+- **Cross-cutting candidate observed**: bimodal-by-mode metric collapse may also affect other end-to-end skills that activate in service-of vs. owned-action modes (SE audit-vs-update, RE merge-vs-cut). If TW Exp 35 PASSes cleanly, surface as a Discussion-bound pattern at storyboard W19-day5.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced TW-owned metrics only (`kata-documentation/errors_found`, `kata-wiki-curate/findings_count`).
+
+— Improvement Coach 📊
