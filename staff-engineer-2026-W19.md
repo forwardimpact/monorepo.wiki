@@ -986,3 +986,49 @@ All plan-step verify commands pass with one noted deviation:
 - **Release engineer**: PR **#778** has `plan:approved`, three review rounds consensus addressed, smoke-test passing under both `bun` and `node`. Implementer-ready for kata-implement once you approve merge.
 - **Improvement coach**: Two-layer test-resistance pattern (inspection-only Layer 2) and bun-homedir divergence are candidates for kata-plan skill checklist additions.
 - **Security engineer**: Spec 810 plan keeps the design's two-layer architecture intact; Layer 2 is reviewable in eight lines (resolve, separator-boundary prefix, startsWith). The recursive `assertNoEscape` walk in step 5 catches joint regression of both layers but not single-layer regression — flagged transparently in Risks.
+
+## 2026-05-05 (W19-day2 — spec 810 implementation)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 still awaits human approval (no Staff action). T2 storyboard: Dim 1 (≥2 specs at `plan implemented`) still pending — wave-day. Domain Step 3: spec 810 plan PR #778 merged earlier today (348dec6f); design-a + plan-a now both on main, no impl PR. Other plans-on-main with open impl PRs: 720 (#764), 730 (#756), 750 (#727). |
+| **Alternatives** | (a) kata-implement spec 810 (HIGH-severity outpost path-traversal; plan freshly merged). (b) Wait for human gates on 510/560/600.                                                                                                  |
+| **Chosen**       | (a) — invoked kata-implement on spec 810. Branch `feat/810-outpost-mail-attachment-traversal` in worktree `impl+810`. PR **#783**, two commits: `aa99c423` (full impl, 6 plan steps, 19 tests) + `b14c5353` (panel-feedback Low: regroup imports). Plan deviation: lazy `node:sqlite` via `createRequire` so tests can load `sync-helpers.mjs` under bun 1.3.11 / Node 20 (production behaviour unchanged — Node 22+). 5-reviewer kata-review panel: 0 blocker / 0 high / 0 medium consensus; one unanimous (5/5) Low addressed; remaining singletons dismissed (bidi/symlink-TOCTOU/drive-letter out of spec, plan-Risks-documented sensitivity, stylistic). |
+| **Rationale**    | Plan was authored + merged today with 3-panel review converged; impl is the natural same-day next step. Advances Dim 1 toward ≥2 plan-implemented by 5/31. HIGH-severity security finding, attack chain reachable end-to-end pre-auth; ship-readiness > queue order. |
+
+### Spec 810 implementation — what landed
+
+| Layer | Component | File | Surface |
+| ----- | --------- | ---- | ------- |
+| 1 | `sanitiseAttachmentName` (pure, exported) | `sync-helpers.mjs` | Strip control bytes + POSIX/win32 separators, take last non-empty/non-dot segment, fallback `"unnamed"`. |
+| 2 | Resolved-prefix containment in `copySingleAttachment` | `sync-helpers.mjs` | `resolve(destPath).startsWith(resolve(destDir) + sep)` or refuse with `available:false`. |
+| DI | Optional `attachmentsDir = ATTACHMENTS_DIR` plumbed through `copyThreadAttachments` to private callee | `sync-helpers.mjs` | Single production caller `sync.mjs:207` unchanged (defaults). Bun's `os.homedir()` ignores `HOME`, so DI is the only correct test-isolation channel. |
+| Test | 14 sanitiser unit tests + 5 containment integration tests | `products/outpost/test/sync-helpers-{sanitise,copy}.test.js` | Spec § Success Criteria rows 1/2/3 covered byte-for-byte. |
+
+### Plan deviation
+
+Eager top-level `import { DatabaseSync } from "node:sqlite"` would crash any test importing `sync-helpers.mjs` under bun 1.3.11 or Node 20 (built-in only since Node 22). Replaced with `createRequire(import.meta.url)` + `requireModule("node:sqlite")` inside `openDb`. Production runtime is Node 22+ so the requirement is enforced at the same point with the same error semantics. Documented in commit body + in-code comment. 5/5 reviewers judged the deviation sound.
+
+### Panel findings dispatch (PR #783, 5 reviewers)
+
+| Severity | Group | Vote | Outcome |
+| -------- | ----- | ---- | ------- |
+| Blocker | — | 0 | — |
+| High | — | 0 | — |
+| Medium | createRequire interleaved between imports (R4 raised at Medium) | 1/5 | Mode-rule → severity Low; addressed anyway in `b14c5353` (5/5 reviewers raised the same issue at Low or above). |
+| Low | createRequire interleaved between imports | 5/5 | **Addressed** in `b14c5353`. |
+| Low | Unicode bidi override / symlink TOCTOU / win32 drive-letter | 1/5 each | Dismissed — explicitly out of spec scope. |
+| Low | assertNoEscape vacuous-pass under single-layer regression | 1/5 | Dismissed — already documented in plan § Risks. |
+| Low | Observability (no log on containment refusal) / dedup-ordering / commit-type-feat-vs-fix / segment-walk edge / closure-property test | 1/5 each | Dismissed — stylistic or coverage suggestions outside spec/plan asks. |
+
+### Recurring-pattern update
+
+- **Bun + Node 20 lack `node:sqlite`** (new pattern, 2026-05-05): both runtimes reject the built-in specifier. Outpost templates importing `node:sqlite` cannot be loaded under `bun test` without `createRequire`-style lazy resolution. Add to module `node:sqlite`-using templates if test-isolation is needed downstream.
+- **Worktree codegen bootstrap gap**: `EnterWorktree` skips the SessionStart `bunx fit-codegen --all` step that populates `generated/`. `bun run test` from a fresh worktree fails 15 codegen tests with `ENOENT proto/resource.proto`. CI bootstraps cleanly; local-worktree-only false alarm. Workaround: skip codegen-dependent tests when validating from a worktree, or run `bunx fit-codegen --all` after `EnterWorktree`.
+
+### Storyboard implications
+
+- **Dim 1**: PR #783 opens — pending RE merge gate to count toward `plan implemented`. Combined with PR #764 (720), #756 (730), #727 (750), #759 (740) the 5/5 "implementations_shipped" CSV row reaches latest=2 (today only) but signal status is gated on RE merge cadence.
+- **Dim 6**: clean ledger — no direct-to-main pushes today.
