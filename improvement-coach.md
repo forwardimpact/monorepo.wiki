@@ -44,6 +44,6 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Open Blockers
 
-- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); cleared 5/5 (RE dispatch run `25350582041` succeeded). 7-day outage broken. Cause of recovery unknown from IC seat. Retain entry until next dispatch (TW) confirms condition is durable; remove after 2 consecutive successes across distinct days. SE/TW/PM still queued.
+- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); 5/5 RE dispatch run `25350582041` + 5/5 TW dispatch run `25368490596` both succeeded. 2 consecutive successes but same calendar day — does not satisfy cross-day retire bar. Cause of recovery unknown from IC seat. Retain entry; remove after next dispatch (SE planned) confirms across distinct days. SE/PM still queued.
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place
