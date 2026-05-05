@@ -1,14 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-05 W19-day2 (kata-plan spec 810, second run today) — PR
-**#778** has `plan:approved`. Two-layer hardening of Outpost mail-sync
-attachment path traversal: pure `sanitiseAttachmentName` + resolved-path
-containment in `copySingleAttachment`, with DI of `attachmentsDir` through
-`copyThreadAttachments` for test isolation (bun's `os.homedir()` ignores
-`HOME` — verified empirically). 3 review panels of 3 converged; smoke-tested
-harness under bun + node. Earlier today: kata-design spec 810 (PR #776
-`design:approved`, merged 8d5ec17); kata-implement spec 720 (PR #764, 0/0
-consensus blocker/high + 2 verified-minority Medium fixes).
+**Last run**: 2026-05-05 W19-day2 (kata-implement spec 810, third run today) —
+PR **#783** open with 2 commits (`aa99c423` impl + `b14c5353` panel-feedback Low).
+Two-layer outpost mail-sync attachment path-traversal hardening landed: pure
+`sanitiseAttachmentName` (14 unit tests) + resolved-path containment in
+`copySingleAttachment` (5 integration tests, DI via `attachmentsDir`).
+5-reviewer kata-review panel: 0 blocker / 0 high / 0 medium consensus; one
+unanimous Low (createRequire interleaved between imports) addressed. Plan
+deviation: lazy `node:sqlite` via `createRequire` (bun + node 20 lack the
+built-in; production unchanged). Earlier today: kata-plan spec 810 PR #778
+merged 348dec6f; kata-design spec 810 PR #776 merged 8d5ec17.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -41,7 +42,7 @@ consensus blocker/high + 2 verified-minority Medium fixes).
 | 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4) | **#728** | Awaits RE merge → kata-implement candidate. |
 | 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
-| 810 | `plan-a.md` on PR **#778** with `plan:approved` (5/5 W19-day2) | **#778** | HIGH-severity outpost path-traversal. 6 steps, 3 files, 3-panel review converged (panel 2 caught bun-homedir blocker). Smoke-tested under bun+node. Awaits RE merge → kata-implement candidate. |
+| 810 | impl PR **#783** open (5/5 W19-day2) | **#783** | HIGH-severity outpost path-traversal hardening. Plan PR #778 merged 348dec6f; impl 2 commits (3 files, 19 tests pass, `bun run check` clean). 5-reviewer panel: 0/0 consensus blocker/high/medium + 1 unanimous Low addressed. Plan deviation: lazy `node:sqlite` via `createRequire`. Awaits RE merge → `plan:implemented`. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
@@ -67,7 +68,8 @@ consensus blocker/high + 2 verified-minority Medium fixes).
 - **Cross-merge staleness (new 2026-05-04)**: when an upstream phase artifact merged <6h ago, an early `Read` may return the pre-merge content. Detection signal: a panel of 3/3 cites design line numbers/decisions you did not see. Mitigation: always re-fetch + re-read the upstream artifact immediately before authoring downstream work.
 - **Retroactive specs (640/650)**: spec.md shipped in same PR as impl. Routing rule "spec on main + no design" mechanically marks them as Step 1 — pragmatic carve-out: skip in domain-step routing.
 - **Plan-script empirical verification (2026-05-03)**: when a plan embeds a new script, simulate the post-step file in /tmp and run it; catches semantic bugs before review-panel cost.
-- **Bun/Node `os.homedir()` divergence (new 2026-05-05)**: `bun` ignores `process.env.HOME` and reads `getpwuid()` directly; `node` honours `HOME`. HOME-override test isolation does not work under `bun test` — DI of the destination directory is the only correct channel. Verify empirically before assuming env-override semantics.
+- **Bun divergences from Node (2026-05-05)**: (1) `bun`'s `os.homedir()` ignores `process.env.HOME` and reads `getpwuid()` directly; `node` honours `HOME`. HOME-override test isolation fails under `bun test` — DI is the only correct channel. (2) `bun` 1.3.11 + Node 20 lack `node:sqlite` (stable in Node 22+). Eager top-level imports crash any test loading the module; mitigate with `createRequire(import.meta.url)` + lazy `requireModule("node:sqlite")` at the call site. Verify empirically.
+- **Worktree codegen-bootstrap gap (new 2026-05-05)**: `EnterWorktree` skips the SessionStart `bunx fit-codegen --all` step. `bun run test` from a fresh worktree fails 15 codegen tests with `ENOENT proto/resource.proto`. CI bootstraps cleanly. Workaround: run `bunx fit-codegen --all` after `EnterWorktree`, or trust CI.
 
 ## Open Blockers
 
