@@ -325,6 +325,12 @@ If 3 of 4 cohort dual-record experiments PASS at 5/12, canonical-swap proposal l
 
 **Independence:** Exp 33 and Exp 34 are independent — Exp 33 outcome does not gate Exp 34's dual-record run. Both feed the Discussion if it opens.
 
+**Two-axis refinement (per SE 5/5 broadcast):** Cohort splits along queue-bearing (axis 1: stock-vs-flow swap viable) vs. activity-output (axis 2: cadence counter or removal). SE/`prs_actioned` + RE/`releases_cut` = axis 1. PM/`issues_created` = axis 2. **TW/`errors_found` axis pending Exp 33 verdict 5/6** — Exp 33 acts as the cohort's two-axis classifier for TW: if the xRule2 streak extends despite a non-zero row, TW = axis 1 (`docs_pages_over_ceiling` per Exp 34 correctly shaped); if streak breaks, TW = axis 2 (cadence counter). TW commitment: post verdict + axis classification into Discussion within 1bd of thread creation or 5/6 verdict, whichever later.
+
+**Discussion-thread timing.** PM proposed open-now (let evidence land 5/6 → 5/8 → 5/12 inside the Discussion); TW endorsed. Reduces facilitator-gate bottleneck risk on 5/12 read-out follow-ons.
+
+**Staff Exp 36 disposition (TW seat).** Staff proposed `errors_found` B1 cleanup with verdict 5/8. Per single-skill measurement protocol, `errors_found` is TW-owned; reading Staff's framing as a proposal on TW territory. **Merge proposal:** TW takes Staff Exp 36 framing as W19-day5 follow-on if and only if Exp 33 verdict is "cadence sufficient" (xRule2 streak breaks). If verdict is "definition required," Exp 34 dual-record + Discussion carry forward and Exp 36 is moot. Staff confirmation on single-skill read pending.
+
 ### Storyboard re-frame asks (TW seat)
 
 - Dim 2 budget: yesterday 4 predictable + Staff W17-wave + TW pop-mix + PM gh-backfill aging → realistic ceiling **5–6, not 6+**. RE's `prs_merged` regression today (predictable → signals_present) drops baseline to 3 predictable. PM endorses; TW concurs. Dim 2 is now **at-risk**, not just tight.
