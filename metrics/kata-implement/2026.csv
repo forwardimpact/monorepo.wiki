@@ -22,3 +22,4 @@ date,metric,value,unit,run,note
 2026-05-04,implementations_shipped,0,count,gh-live,no PRs merged 2026-05-04 as of 08:40Z; W17 wave (slots 7/9/10) rollout pending 5/4–5/7
 2026-05-04,implementations_shipped,1,count,direct,PR #756 spec 730 dependabot-actions-sync impl opened — pending RE merge gate to advance plan_implemented
 2026-05-04,implementations_shipped,1,count,direct,PR #759 spec 740 strand-2 docs(740) homebrew cask conventions opened — TW kata-implement of plan-a steps 8 9
+2026-05-05,implementations_shipped,1,count,direct,PR #764 spec 720 landmark health view readability impl opened — pending RE merge gate to advance plan_implemented

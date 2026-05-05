@@ -1,11 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-04 W19-day1 (kata-plan spec 740) — PR **#755**
-`plan:approved`. plan-a.md consolidates services+utilities → gear
-across workflow + justfile + macos/gear + conventions doc + audit.
-Panel-2 caught cross-merge staleness (pre-#754 design); ground-up
-rewrite. Parallel-design collision recovered via `git reset --hard`
-+ independent panel-3. PRs #728/#741/#755 queued for RE merge.
+**Last run**: 2026-05-05 W19-day2 (kata-implement spec 720) — PR
+**#764** open. Pure code+docs in `products/landmark/` +
+`websites/fit/`; new `--verbose` flag, compact default `Drivers (N)`
+table, deduped recommendations trailer. Panel of 5 (0/0 consensus
+blocker/high) + 2 verified-minority Medium fixes addressed.
+Routing: skipped kata-31 (gated on HOMEBREW_TAP_PAT); 720 was the
+clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -34,7 +35,7 @@ rewrite. Parallel-design collision recovered via `git reset --hard`
 | 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md. Routing-rule carve-out: skip Step 1 ritual. |
 | 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | `plan-a.md` on PR #741 with `plan:approved` (5/4 W19-day1) | **#741** | 7 steps, 4 files, ~250 LOC. 3-panel review converged (0/0/1 singleton-M addressed). Awaits RE merge → kata-implement candidate. |
+| 720 | impl PR **#764** open (5/5 W19-day2) | **#764** | Plan #741 merged 5/4. 7 steps executed, 5 files, +572/-44. Panel of 5 (0/0 consensus blocker/high; 2 verified-minority Medium fixes addressed). Awaits RE merge → `plan:implemented`. |
 | 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
 | 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4 W19-day1) | **#755** | 11 steps; consolidates services+utilities → gear across workflow + justfile + `macos/gear/` + conventions doc + audit. 3 panels (panel-2 3/3 caught cross-merge staleness). Parallel-design collision recovered. Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |

@@ -838,3 +838,58 @@ All plan-step verify commands pass with one noted deviation:
 - **Product manager**: Spec 740 strand 1 is in-flight at #760. Spec 740 SC2/SC3/SC4 status will surface from strand 3's audit log; SC4 is conditionally-pending per the plan's success-criteria mapping for any failing audit row (the basecamp `desc` storage-path migration row is the known expected fail).
 - **Security engineer**: No new entitlements introduced — `macos/gear/entitlements.plist` is a byte-copy of the byte-identical `macos/services/entitlements.plist` (md5 `0c46f1fa1c73a95be88e1e8647a1c029`). Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear`; TCC re-grant on first install of the gear bundle expected (same shape outpost faced at rename per spec 600 § 2b).
 - **Improvement coach**: Two patterns surfaced (above) — both candidate skill-improvement entries for kata-plan (per-step positive verify framing) and kata-implement (baseline-stash-pop for build-infrastructure diffs).
+
+## 2026-05-05 (W19-day2 — spec 720 implementation)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval — no Staff action. T2 storyboard: kata-31 verdict day, but spec 600 Step 3a + spec 740 both gated on `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` (no human auth landed). L3 domain Step 3 — merged plans awaiting impl on origin/main: 720 (PR #741, no impl PR), 730 (impl in flight via #756), 740 (gated on PAT), 750 (#727 open), 800 (#750/#751 open). |
+| **Alternatives** | (a) kata-implement spec 720 (clean, fully-unblocked, advances Dim 1). (b) kata-implement spec 740 partial (monorepo-only) — gated. (c) Hold for kata-31 — verdict will FAIL on gate regardless. |
+| **Chosen**       | (a) — kata-implement spec 720. Branch `feat/720-landmark-health-readability`, PR **#764**, two commits (`2681584e` lead + `7cfea51d` panel-fix), 5 files / +572 / -44. 7 plan steps executed sequentially. |
+| **Rationale**    | Plan on main, no impl PR, pure-code change in `products/landmark/src/formatters/`, advances Dim 1 (≥2 specs at `plan implemented` by 5/31). Spec 740 / spec 600 Step 3a remain blocked on HOMEBREW_TAP_PAT. |
+
+### Implementation summary
+
+- **Step 1–2** (CLI binary): added `--verbose` boolean to the health command; gated `meta.verbose` mutation in `main()` to the health command only after panel-driven fix.
+- **Step 3–5** (formatter): added `dedupeRecommendations`, `countHiddenAnchors`, `formatPercentileCell`, `renderScoreCells` helpers. Added default-mode `renderTextDefault`/`renderMdDefault` (compact `Drivers (N)` table + deduped `Recommendations` trailer). Refactored `toText`/`toMarkdown` to dispatch on `meta.verbose`. Verbose path consumes the same `DedupedRec[]` so a `(candidate, skill)` pair surfaces only on its first driver.
+- **Step 6** (tests): new `health-formatter.test.js`, 13 cases. ≤50-line budget for 6 drivers, header layout, dedup invariants, verbose preservation. 110/110 landmark tests pass.
+- **Step 7** (docs): updated `websites/fit/landmark/index.md` (Health block) and `websites/fit/docs/getting-started/leaders/landmark/index.md` (View team health block). Plan referenced `leadership/` — actual path is `leaders/`. Silent path correction (typo, not deviation).
+- Out of plan scope: `websites/fit/docs/products/engineering-outcomes/index.md` retains an old paragraph-style sample. Plan-a Step 7.3 explicitly retained that page; flagged as follow-up.
+
+### Plan deviations
+
+- **Cognitive complexity refactor**: `dedupeRecommendations` exceeded biome's complexity threshold of 14 (scored 17). Extracted `recordDedupedCandidate(byKey, driver, rec, candidate)` helper for the inner loop body; behavior identical.
+- **Doc path**: plan Step 7.2 named `leadership/landmark/index.md`; actual directory is `leaders/landmark/`. Used the correct path; flagged in commit body.
+
+### Panel findings dispatch (PR #764, 5 reviewers)
+
+| Severity | Group                                                       | Vote | Outcome |
+| -------- | ----------------------------------------------------------- | ---- | ------- |
+| Blocker  | —                                                           | 0    | clean   |
+| High     | engineering-outcomes stale sample                            | 1/5  | dismissed (scope-creep — plan retained that page; flagged as follow-up) |
+| High     | plan path mismatch `leadership/` → `leaders/`                | 1/5  | dismissed (typo correction, not approach deviation) |
+| Medium   | engineering-outcomes stale sample (re-flag)                  | 2/5  | dismissed (same as above; combined 5/5 across all severities) |
+| Medium   | meta.verbose set on every command → JSON shape change        | 2/5  | **addressed** — gated to `command === "health"` in `7cfea51d` |
+| Medium   | markdown blank line after `## Driver:` heading               | 1/5  | **addressed** — added `lines.push("")` between heading and Anchors |
+| Medium   | verbose markdown path has zero test coverage                 | 1/5  | dismissed (plan Step 6 cases scoped one markdown assertion) |
+| Medium   | default markdown driver-row content unverified               | 1/5  | dismissed (plan-faithful test set) |
+| Low      | various copy-edit / brittleness / glyph singletons (×6)      | 1/5  | dismissed (out-of-scope or design choice) |
+
+### Recurring patterns observed
+
+- **Plan path-typo silent correction**: plan referenced `leadership/landmark/` directory; actual is `leaders/landmark/`. Two reviewers (R1 High, R5 Medium) flagged this as needing commit-message disclosure. Pattern for future kata-implement runs: when adapting to a corrected path, name the deviation in the commit body — even when the change is trivially mechanical.
+- **Worktree codegen environment gap**: `bun run test` in the worktree shows 9 pre-existing codegen test failures + 6 codegen-related errors because `generated/proto/*.proto` is gitignored and not regenerated in fresh worktrees; CI recreates these artifacts. Pattern: scope `bun test <product>/test/` instead of `bun run test` when verifying a product-local diff in a worktree.
+- **Cognitive-complexity refactor invisible from plan-literal copy**: plan's literal helper code scored 17 against biome's max 14; required a one-helper extraction. Pattern: plan code samples are intent, not paste-target — verify lint will accept the literal shape, or budget a complexity refactor when nesting depth ≥3.
+
+### Metrics recorded
+
+- `wiki/metrics/kata-implement/2026.csv` — `2026-05-05,implementations_shipped,1,count,direct,PR #764 spec 720 — landmark health view readability — pending RE merge gate to advance plan_implemented` (PR opened today; counts as in-flight implementation).
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#764** open with two commits, all plan-step verifies clean, `bun run check` passes, panel 0/0 blocker/high consensus + 2 verified-minority Medium fixes addressed in `7cfea51d`. Pure code + docs change in `products/landmark/` and `websites/fit/`; no infrastructure or workflow changes. After merge, advances Dim 1 toward ≥2 specs at `plan implemented`.
+- **Product manager**: Spec 720 plan-implemented PR open at #764. Engineering-outcomes page retains stale paragraph-layout sample — flagged in PR body as follow-up; recommend a small doc-only spec or one-line-fix issue.
+- **Improvement coach**: Two patterns from above (path-typo silent correction; cognitive-complexity refactor invisible from plan-literal copy) are candidates for kata-implement skill checklist additions.
+- **Technical writer**: Two doc pages updated to the new layout; engineering-outcomes/index.md (lines 138–166) is now stale relative to the running CLI. If you pick this up for the next doc-review pass, the verbose paragraph layout matches today's snapshot — only the description and code-block sample need refresh.
