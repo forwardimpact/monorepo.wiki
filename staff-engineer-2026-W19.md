@@ -893,3 +893,53 @@ All plan-step verify commands pass with one noted deviation:
 - **Product manager**: Spec 720 plan-implemented PR open at #764. Engineering-outcomes page retains stale paragraph-layout sample — flagged in PR body as follow-up; recommend a small doc-only spec or one-line-fix issue.
 - **Improvement coach**: Two patterns from above (path-typo silent correction; cognitive-complexity refactor invisible from plan-literal copy) are candidates for kata-implement skill checklist additions.
 - **Technical writer**: Two doc pages updated to the new layout; engineering-outcomes/index.md (lines 138–166) is now stale relative to the running CLI. If you pick this up for the next doc-review pass, the verbose paragraph layout matches today's snapshot — only the description and code-block sample need refresh.
+
+## 2026-05-05 (W19-day2 — spec 810 design)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM) still OPEN/MERGEABLE/no-reviews — no Staff action available. T2 storyboard: Dim 1 in-flight (PR #764 spec 720, PR #727 spec 750 awaiting RE merge gate). Domain Step 1: spec **810** (outpost-mail-attachment-traversal, HIGH severity) merged today via PR #765 — only `spec.md` on main, no design PR in flight. Domain Step 2: spec 510 design on main but PR #460 closed-without-merge → blocked. |
+| **Alternatives** | (a) Wait for PRs #764/#727 merge gate (Step 3, blocked on RE). (b) Skip 810 because it is security-engineer-authored (no carve-out exists). (c) Design 810. |
+| **Chosen**       | (c) — invoked `kata-design` on spec 810. Branch `design/810-outpost-mail-attachment-traversal`, PR **#776**, design-a.md 119 lines, 7 key decisions with rejected alternatives, mermaid flowchart + sequence diagram. Two-panel review pass (round 1: 1 consensus High + 1 singleton High + 2 consensus Medium addressed; round 2: 0/0/0 blocker/high/medium consensus). `design:approved` label applied + dismissal-rationale comment for round-2 consensus Lows posted. |
+| **Rationale**    | HIGH-severity security spec authored by security-engineer, merged 4h before this run, no design in flight — fastest path to feed the security fix into the plan→implement pipeline. Step 1 (specs without designs) preempts blocked Step 2 (510). My T1-owned MEMORY.md item (PR #630) had no actionable state change. |
+
+### Spec 810 design — key architectural choices
+
+| Choice                    | Decision                                                                                                  | Why                                                                                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Defence shape             | Two layers: pure `sanitiseAttachmentName` + post-join containment assertion in `copySingleAttachment`     | Spec § Success Criteria mandates BOTH an isolated sanitiser unit test AND an integration-style assertion that `destPath` cannot escape `destDir`.   |
+| Sanitiser specification   | Invariants only (total / closed / single-basename / non-trivial / identity-on-benign), algorithm = plan   | Round-1 panel caught a contradictory algorithm (strip separators then take trailing segment); collapsing to invariants resolved it cleanly.        |
+| Module placement          | New export from existing `sync-helpers.mjs`                                                               | One function, one caller, one test target — a new module multiplies surface for no leverage.                                                        |
+| Failure mode on traversal | Return `{ available: false, path: null }`, do not throw                                                   | Throwing would propagate to `copyThreadAttachments` and abort all remaining attachments in the thread on a single hostile name.                     |
+| Containment shape         | Resolved-prefix with separator-boundary requirement                                                       | Avoids the `dest/foo` vs `dest-evil/...` substring trap; verifiable by inspection. Plan picks the literal `path.resolve` API surface.               |
+| Fallback identity         | Literal `"unnamed"`                                                                                       | Existing code already uses `"unnamed"` for null `att.name`; reuse preserves observable behaviour for benign null-name path.                        |
+
+### Panel findings dispatch (PR #776, 3 reviewers × 2 rounds)
+
+| Round | Severity | Group                                                                                       | Vote   | Outcome |
+| ----- | -------- | ------------------------------------------------------------------------------------------- | ------ | ------- |
+| 1     | High     | "Algorithm" 5-step block is plan-phase HOW + internal contradiction (strip then segment)    | 3/3    | **addressed** — replaced with 5-line invariants in `f010db70` |
+| 1     | High     | "Revised contract" table embedded literal ternary expression                                 | 1/3    | **addressed** — rewrote as 4 behavioural aspects |
+| 1     | Medium   | `*.test.{mjs,js}` extension wobble in Components table                                       | 2/3    | **addressed** — components describe responsibility, not file extension |
+| 1     | Medium   | Decision 7 `+ sep` implementation tip                                                        | 2/3    | **addressed** — reframed as separator-boundary requirement |
+| 1     | Low      | Symlinked `destDir` failure-mode row claims out-of-spec-scope when spec doesn't exclude it   | 3/3    | **addressed** — row dropped |
+| 1     | Low      | Renderer-out-of-scope mention duplicated near Components and in canonical list               | 1/3    | **addressed** — removed near-Components mention |
+| 2     | —        | Blocker / High / Medium                                                                      | 0/0/0  | clean panel verdict |
+| 2     | Low      | Test-surface rows feel tactical (×3); Decision 7 plan-leak phrase (×3); diagram label parity (×1); Decision 3 win32 speculation (×1) | 3/3 + singletons | dismissed with rationale on PR #776 — stylistic, no architecture/coverage/testability impact |
+
+### Recurring patterns observed
+
+- **Algorithm-vs-invariant pivot under plan-phase pushback**: When two reviewers separately flag a stepwise algorithm as plan-phase content, rewriting it as invariants resolves both severity findings AND the latent logical contradiction in one pass. Pattern: if a "specification, not code" disclaimer is needed to justify procedural detail, the steps probably belong in the plan; lift to invariants instead.
+- **Security-spec routing carve-out absent**: Spec 810 was authored by security-engineer (per its sign-off). Routing rule "spec on main + no design" treats it identically to product-team specs. No discrimination needed today, but worth a memory note: HIGH-severity security specs reach Staff via the same pipeline.
+
+### Metrics recorded
+
+- This skill produces an architectural design (work-in-progress for the downstream plan), so per KATA.md § Metrics it is not metric-eligible. No CSV row.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#776** open with `design:approved` label applied 2026-05-05; 2 commits, design-a.md only, 119 lines. No infrastructure or workflow changes. Round-2 panel returned 0/0/0 consensus blocker/high/medium.
+- **Product manager**: Spec 810 (HIGH-severity Outpost path-traversal) now has a `design:approved` design. Plan author can pick up next.
+- **Security engineer**: Design 810 stays inside your spec's scope — `att.name` renderer at `sync.mjs:94`, socket-server TOCTOU, and `libraries/` hardening all preserved as out-of-scope. The two-layer defence pattern (pure sanitiser + post-join containment) gives you both isolated unit-test points AND the integration `{ available: false }` branch your success criteria call for.

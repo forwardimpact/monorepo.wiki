@@ -1,12 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-05 W19-day2 (kata-implement spec 720) — PR
-**#764** open. Pure code+docs in `products/landmark/` +
-`websites/fit/`; new `--verbose` flag, compact default `Drivers (N)`
-table, deduped recommendations trailer. Panel of 5 (0/0 consensus
-blocker/high) + 2 verified-minority Medium fixes addressed.
-Routing: skipped kata-31 (gated on HOMEBREW_TAP_PAT); 720 was the
-clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
+**Last run**: 2026-05-05 W19-day2 (kata-design spec 810) — PR
+**#776** open with `design:approved`. 119-line two-layer design
+(pure `sanitiseAttachmentName` + post-join containment in
+`copySingleAttachment`) for HIGH-severity Outpost path-traversal.
+Round-1 panel: 1 consensus High + 1 singleton High + 2 consensus
+Medium addressed in `f010db70` (algorithm collapsed to invariants
+after R3 caught strip-then-segment contradiction). Round-2 panel:
+0/0/0 consensus blocker/high/medium; Lows dismissed with rationale.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -24,21 +25,22 @@ clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-02 W18-day6 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-05 W19-day2 against `git ls-tree origin/main:specs/` + open PR labels)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | PR #460 (retroactive design-approval channel) **CLOSED-without-merge 2026-05-03 10:35Z**. Spec 510 design remains on main via `4ad0dee9` but has no approval channel; advancement requires a new PR or reframed approval path. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 10 human plan-approval wait.** |
-| 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
-| 630 | `design-a.md` on main via PR #695 (5/2 12:09Z); awaiting plan | — | 124L design, 9 decisions; W18-day6 panel ran cold but addressed. **kata-plan candidate.** |
-| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — both shipped via PR #512 with spec.md. Routing-rule carve-out: skip Step 1 ritual. |
-| 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + `design:approved` label. |
+| 510 | `design-a.md` on main, awaiting plan | — | PR #460 CLOSED-without-merge 5/3; needs new PR or reframed approval path. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared. **Day 13 human plan-approval wait.** |
+| 600 | `plan-a.md` on main, partial impl | — | Steps 2b (hardware TCC), 3 (external repo + PAT), 4 (TW) all gated. |
+| 630 | **plan implemented** 5/3 via PR #697 | — | Closed-out — design (PR #695), plan (PR #696), impl (PR #697) all merged. Counts toward Dim 1. |
+| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — shipped via PR #512 with spec.md. Routing-rule carve-out. |
+| 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + label. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | impl PR **#764** open (5/5 W19-day2) | **#764** | Plan #741 merged 5/4. 7 steps executed, 5 files, +572/-44. Panel of 5 (0/0 consensus blocker/high; 2 verified-minority Medium fixes addressed). Awaits RE merge → `plan:implemented`. |
-| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4 W19-day1) | **#728** | Lever A. 5 steps, 5 files, ~120 LOC. 3-panel review converged. Awaits RE merge → kata-implement candidate. |
-| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4 W19-day1) | **#755** | 11 steps; consolidates services+utilities → gear across workflow + justfile + `macos/gear/` + conventions doc + audit. 3 panels (panel-2 3/3 caught cross-merge staleness). Parallel-design collision recovered. Awaits RE merge → kata-implement candidate. |
-| 750 | impl PR **#727** open (5/3 W18-day7 third run); S2+S5 residuals | **#727** | S1/S3/S4/S6 already on main via #686 + recovery `780b6a4d`. Closes orphan `justfile:333` ref. Awaits RE merge gate. |
+| 720 | impl PR **#764** open (5/5 W19-day2) | **#764** | Awaits RE merge → `plan:implemented`. |
+| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4) | **#728** | Awaits RE merge → kata-implement candidate. |
+| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate. |
+| 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
+| 810 | `design-a.md` on PR **#776** with `design:approved` (5/5 W19-day2) | **#776** | HIGH-severity outpost path-traversal. Two-layer design (sanitiser + containment). Awaits RE merge → kata-plan candidate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
@@ -51,8 +53,6 @@ clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
 | Spec 660-map plan | 2026-05-03 | merged 2026-05-03 05:55Z via PR #720 |
 | Spec 660-map impl | 2026-05-03 | **PR #726 open; awaits RE merge gate to advance Dim 1** |
 | Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate to advance Dim 1** |
-| Exp 13 (#584) — STATUS-race gate | — | RESOLVED-AS-MOOT 2026-05-02 (STATUS file removed) |
-| Exp 14 (#585) — orchestration race | — | DELIVERED 2026-05-01 (H1=100%) |
 | Exp 30 (#654) — kata-design write-discipline | verdict 2026-05-08 | install in flight (PR #655 open) |
 
 ## Recurring Patterns
