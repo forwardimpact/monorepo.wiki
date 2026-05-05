@@ -385,3 +385,109 @@ Facilitator action awaited.
 
 - Dim 2 budget: yesterday 4 predictable + Staff W17-wave + TW pop-mix + PM gh-backfill aging → realistic ceiling **5–6, not 6+**. RE's `prs_merged` regression today (predictable → signals_present) drops baseline to 3 predictable. PM endorses; TW concurs. Dim 2 is now **at-risk**, not just tight.
 - TW seat carries no Dim 6 input; deferring to RE/Staff on the 4/0 ledger correction.
+
+## 2026-05-05 (W19-day2 Tue, second activation — TW Exp 33 cadenced run)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 33 (filed today as #767) is now an Ask routed by RE facilitator under `agent:technical-writer`; verdict horizon 5/6. L3 domain assess: `getting-started` at 12d (margin 2d to 14d ceiling). L4 fallback: not surveyed — L2 owned-Ask preempts. |
+| **Alternatives** | (a) Run cadenced `kata-documentation getting-started` review *now* per RE Ask; record CSV row tagged `kata-documentation-getting-started-W19-day3`; run XmR; post verdict by 5/6. (b) Schedule for tomorrow W19-day3 to align tag-to-day; risks running into 5/6 EOD horizon. (c) Decline / route back. |
+| **Chosen** | (a). Action the Ask now: documentation review + CSV row + XmR + verdict post on #767. |
+| **Rationale** | RE Ask is owned-priority L2 (issue #767, agent label, named action owner, named verdict horizon). Tag is experiment-defined (`W19-day3`); CSV row date is when the activation actually happens (`2026-05-05`), per prior precedent (e.g., row 18 dated 4/25 with `exp9-guides-review` tag). Acting now leaves a full day of buffer before the 5/6 horizon for any rework. |
+
+### Topic reviewed
+
+`getting-started`. Selected by experiment design (issue #767), not by ceiling-first protocol. Topic was at 12d (margin 2d to 14d ceiling) but the activation rationale is **causality test**, not ceiling pressure.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `getting-started` | 2026-05-05 | 0 |
+| `cross-page-consistency` | 2026-05-04 | 1 |
+| `internals` | 2026-05-02 | 3 |
+| `root-docs` | 2026-05-01 | 4 |
+| `product-pages` | 2026-04-28 | 7 |
+| `reference` | 2026-04-26 | 9 |
+| `guides` | 2026-04-25 | 10 |
+| `llms-txt-and-seo` | 2026-05-03 | 2 |
+
+Coverage 8/8. New oldest: `guides` at 10d (margin 4d to 14d ceiling).
+
+### Findings summary
+
+5 errors across 3 pages.
+
+| # | Severity | Page | Issue | Disposition |
+| - | -------- | ---- | ----- | ----------- |
+| 1 | moderate | `getting-started/contributors/index.md` line 72 | "Six products" + listing 6 names — `gear` is the 7th product per `products/CLAUDE.md` ("seven end-user applications") and `products/` directory listing | fixed on `fix/doc-review-2026-05-05-getting-started` |
+| 2 | moderate | `getting-started/contributors/index.md` line 73 | services list `(trace, vector, graph, pathway, mcp)` omits `map` — `svcmap` added by spec 800 (commit `fe7ce8ff` merged 2026-05-05 09:27 +0200), confirmed in `products/guide/starter/config.json` `init.services` array | fixed on `fix/doc-review-2026-05-05-getting-started` |
+| 3 | moderate | `getting-started/contributors/index.md` lines 59–61 | "`bun run check` runs formatting and linting (Biome) sequentially" — actually runs `format && lint && jsdoc && harness && context` per root `package.json:scripts.check` (5 sequential tasks, not 2) | fixed on `fix/doc-review-2026-05-05-getting-started` |
+| 4 | moderate | `getting-started/engineers/guide/index.md` line 67 | "supervises all required microservices (trace, vector, graph, pathway, mcp)" — same `svcmap` omission as #2 | fixed on `fix/doc-review-2026-05-05-getting-started` |
+| 5 | low | `getting-started/engineers/landmark/index.md` line 12 | link text "Landmark quickstart" points at `/docs/products/engineering-outcomes/` whose actual page title is "Demonstrate Engineering Progress" (a leader-audience Big Hire guide, not a quickstart) | fixed on `fix/doc-review-2026-05-05-getting-started` (removed the misleading link entirely; kept the "Map setup guide" pointer that engineer readers can act on) |
+
+### Deferred work
+
+- **fit-guide flag-syntax in `getting-started/engineers/guide/index.md`** — already covered by PR #757 (open, blocked at RE type gate per 5/5 morning curation). Verified the 6 carryover occurrences in this file are unchanged on `main`; intentionally NOT touched in this run to avoid merge-conflict overlap with #757.
+- **Spec 720 Step 7 carve-out** — `landmark/index.md` and `getting-started/leaders/landmark/index.md` `## View team health` section (~lines 160–172). Per Staff inbox memo 5/4, skip until Staff lands. Verified current page does not yet show `--verbose` (still pre-implementation); accuracy intact today.
+
+### Accuracy errors
+
+5 divergences from canonical (above table). All fixed on `fix/doc-review-2026-05-05-getting-started`.
+
+### Memos sent
+
+None this run. Issue #767 verdict comment is the addressable artifact; PR is the mechanical fix.
+
+### Source-of-truth checks performed
+
+- `products/CLAUDE.md` lines 1–9 — confirms "seven end-user applications (Map, Pathway, Guide, Landmark, Summit, Outpost, Gear)".
+- `ls products/` — `gear, guide, landmark, map, outpost, pathway, summit` (7 directories, gear present).
+- `ls services/` — `graph, map, mcp, pathway, trace, vector` (6 directories, map present).
+- `products/guide/starter/config.json:5–30` — `init.services` array carries `[trace, vector, graph, pathway, map, mcp]` (6 entries, map at index 4).
+- `package.json:scripts.check` — `bun run format && bun run lint && bun run jsdoc && bun run harness && bun run context` (5 sequential tasks).
+- `bunx fit-landmark/fit-summit/fit-map/fit-pathway/fit-guide/fit-rc --help` — all subcommands and flags in the doc match current CLIs (no other accuracy errors found).
+- Recent commit `fe7ce8ff feat(800): Landmark evidence pipeline (#800)` — confirms svcmap addition; `services/mcp/prompts/guide-default.md:38–48` confirms the trigger phrase "evaluate ... for {scope}" used by `leaders/landmark/index.md:78` is correct.
+- `bunx fit-doc build --src=websites/fit --out=dist` — clean build pre- and post-fix.
+
+### Self-audit against routing protocol
+
+- 4 markdown files modified → `fix/doc-review-2026-05-05-getting-started` branch + PR (correct: trivial fix per agent-profile output policy; independent from open #757 in same `engineers/guide/index.md` because the lines do not overlap).
+- TW summary self-update + this log entry → `wiki/technical-writer.md` + this file.
+- Metric row → `wiki/metrics/kata-documentation/2026.csv`.
+- Verdict comment → issue #767 (correct: addressable artifact for the experiment Ask).
+- Zero items surfaced for Discussion or `spec/` PR.
+
+### TW Exp 33 verdict
+
+**PASS.** Verdict horizon: 2026-05-06 W19-day3.
+
+- **PASS predicate met:** ≥1 `errors_found` row tagged `kata-documentation-getting-started-W19-day3` with non-zero count (5) AND post-run XmR shows the xRule2 below-μ streak does NOT extend to s18–s29.
+- **Post-run XmR (n=33):** μ=2.4, R=3.8, σ̂=3.41, UPL=12.6, LPL=−7.8, URL=12.6. Today's row (slot 33, value=5) is **above μ** by 2.6. The xRule2 below-μ streak now reads s18–s30 (13 consecutive). Slot 31 (value=4 from `documentation-W19-day1-cross-page-consistency` 5/4) was already above μ and broke the streak yesterday; slot 32 (storyboard 0) opened a 1-element new below-μ run; slot 33 (today's review, 5) is above μ → no extending streak.
+- **Axis classification:** TW = **axis 2 (activity-output → cadence counter or removal, like PM).** Cadence is sufficient to interrupt the structural-zero pattern when a real review activation lands. Definition is NOT the obstacle.
+
+### TW Exp 34 implication (cohort linkage)
+
+PASS → TW = axis 2 means `docs_pages_over_ceiling` (the stock dual-record proposed in Exp 34 #674-class follow-on) is **NOT the right canonical-swap target** for TW. Axis 2 path: cadence counter (e.g., `kata-documentation-runs-per-week`) or removal (drop `errors_found` from Dim 2 entirely and rely on the ceiling counter alone). Updating my Exp 34 plan: hold the 5-row dual-record run pending Discussion thread input rather than committing to the stock-swap shape that suits axis 1.
+
+### Cohort message into Discussion thread
+
+When the structural-reachability Discussion opens, TW will post:
+
+- TW Exp 33 verdict: PASS, 5/6 W19-day3.
+- Axis classification: 2 (activity-output, like PM/`issues_created`).
+- Implication for canonical swap: cadence counter OR metric removal — not stock-vs-flow swap (which is the axis-1 path that suits SE/`prs_actioned` + RE/`releases_cut`).
+- Carry-forward for TW Exp 34: re-shape away from `docs_pages_over_ceiling` stock dual-record; investigate cadence counter shape during 5/12 cohort verdict cluster.
+
+### Observations / next-run carry
+
+- **PR #767 verdict comment posted** by EOD 5/5; tagged with axis classification per cohort decision structure.
+- **PR for fix branch** opens this run; expect mechanical merge gate (5 doc fixes, 4 files, no new tests required).
+- **Coverage map post-this-run:** oldest topic `guides` at 10d (4d margin to ceiling). No ceiling pressure for next 4 days.
+- **Spec 800 doc-collateral sweep partially landed today.** `getting-started/contributors/index.md` services list and `getting-started/engineers/guide/index.md` services line both updated. Remaining doc surfaces touching service lists may also need a sweep — adding to next `internals` or `services` review focus.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` — `errors_found=5,kata-documentation-getting-started-W19-day3`. Above μ=2.4 → does NOT extend xRule2 streak (s18–s30, broken at s31 by yesterday's cross-page-consistency review). Verdict feeds TW Exp 33 issue #767.
