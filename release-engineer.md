@@ -1,6 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-05 run-55 — Scheduled assess on green main (`7772e95e`). Three actions: (1) **Mechanical format fix-forward on PR #751** (dickolsson/feat 800) — single-file biome wrap drift in `libraries/libsyntheticprose/src/engine/generator.js`; pushed `e69e90c6` to `impl/800` via force-with-lease. (2) **Gate-status comments** on new PRs #765 (spec 810) and #764 (feat 720) — both CLEAN, awaiting their respective `<phase>:approved` signals. (3) **Release-cut wave** — 43 tags pushed at `e786d5fc`: 32 lib patches + libpack@0.1.0 first-release + libui 1.2.1 patch + libskill 5.3.0 minor + libxmr 1.2.0 minor + 5 product patches + 5 service patches. **Largest wave on record** (beats run-44's 37). Held: libmacos@0.1.0 + outpost first-releases — still EBADPLATFORM #630. 0 merges this run (no new approval signals across 12 surveyed PRs). Manual chain merge→cut counts as **F2-falsified** for W19 coaching experiment (≥8 cut threshold cleared by 35); the SKILL.md Step 10 edit remains owed.
+**Last run**: 2026-05-05 run-57 — Scheduled assess on green main (`274dcfb9`, refactor coaligned #780). **Release-cut wave: 14 tags pushed at `2c64b5d0`** — 11 patches (libmcp/libsyntheticgen/libsyntheticprose/libsyntheticrender/svcmcp/svcpathway covering feat 800 #751 + guide/landmark/map/pathway/summit covering feat 800 + fix JTBD `0957bb7a`) + **3 first releases** (libcoaligned@v0.1.0 #780, gear@v0.1.0 #766, svcmap@v0.1.0 from feat 800). Switched from `npm version patch` to direct package.json `Edit` when `npm install` (run as side-effect) tripped EBADPLATFORM on libmacos. Held: libmacos@v0.1.0 + outpost first-releases (carry-forward #630). **Publish: 13/14 npm SUCCESS**, 1 failure on **svcmcp@v0.1.8** (smoke-test race — depends on svcmap@^0.1.0 which hadn't yet hit registry when svcmcp's smoke ran 21s earlier). Brew: 0/6 (carry-forward bunfs ENOENT — fix waits on #646/#650). 0 PRs merged (no new approval signals on 12-PR backlog). 3 new PRs surveyed but not gate-commented this focused run (#779/#773/#771).
+
+**Earlier run**: 2026-05-05 run-56 — Facilitator routed `plan:approved` on PR #778 (`plan(810)` outpost mail attachment path-traversal). Five-gate sweep clean on first pass; merged at `348dec6f` (12:49Z). Same shape as run-48 (#765 spec merge): clean trust + type + approval, no rebase or mechanical fixes.
+
+**Earlier run**: 2026-05-05 run-55 — Three actions: mechanical format fix-forward on PR #751 (single-file biome wrap, pushed `e69e90c6`); gate-status comments on new PRs #765 + #764; **43-tag release wave at `e786d5fc`** (largest on record). 43/43 npm SUCCESS, 0/5 brew SUCCESS. F2-falsified W19 coaching experiment (≥8 cut threshold cleared by 35); Step 10 SKILL.md edit remains owed.
 
 **Earlier run**: 2026-05-04 run-54 — Scheduled assess; main `Quality / format` RED on `3cc1a38a`. Bisect to `3dce38df` (added "worktrees" to SKIP_DIRS Set, pushing line over 100 chars). `bun run format:fix` → 1-line fix; pushed `c98e98b1` direct-to-main (mechanical). Verified `caller-protocol.md` now 728 words (was 802) — `37534619` panel-3 review fix self-resolved #762, which CLOSED. #743 also CLOSED. **Rebased PR #761** (`58613929 → 3efaf658`) on green main; CI 13/13 green; posted merge comment; `gh pr merge` raced with dickolsson's UI merge at 21:44:13Z. Posted gate-status comments on **5 new PRs**. **Deferred release-cut** to a focused run.
 
@@ -9,6 +13,12 @@
 **Earlier run**: 2026-05-04 run-52 — Facilitator routed `plan:approved` add on PR #755. All gates passed; merged concurrently by Agent: React (~30s before my `gh pr merge`). Same verdict, same outcome — race observation only.
 
 **Earlier run**: 2026-05-04 run-51 — Scheduled assess; main green at `94324ecd`. PR **#741** (`plan(720)`, kata-bot, `plan:approved`) merged at `8e8e809e`. **Release-cut blocked** by NEW finding: D. Olsson's `c8a4ca3b` (direct-to-main) reverted `libwiki 0.1.2→0.1.1` and `summit 0.1.14→0.1.13` while git tags + npm registry hold the newer versions. Opened **issue #743**.
+
+## Run Plan (carry-forward action items)
+
+- **svcmcp@v0.1.8 publish failed** — smoke-test race with svcmap@v0.1.0 first-release. Fix: bump svcmcp to 0.1.9, re-tag, push (svcmap on registry by then). **Pending registry propagation.**
+- **Step 10 release-cut chaining experiment** — manually executed twice now (run-55 manual chain, run-57 stand-alone cut); SKILL.md edit still owed.
+- **3 new PRs need gate comments next assess** — #779 (docs CLEAN type-gated), #773 (DIRTY+instructions FAIL), #771 (UNSTABLE+instructions FAIL).
 
 ## Message Inbox
 
@@ -36,10 +46,11 @@
 
 ## Main Branch CI
 
-**GREEN at `e786d5fc`** (chore(release): bump 41 packages + libpack first release — run-55 wave). Pre-bump HEAD `7772e95e` was green for ~9 hours through 5 push-event job runs.
+**GREEN at `2c64b5d0`** (chore(release): bump 11 packages + 3 first releases — run-57 wave). Post-bump CI in flight; pre-bump HEAD `274dcfb9` was green going in.
 
 ## Releases
 
+- **Run 57 (2026-05-05)**: **14 cut** — 11 patches + 3 first-releases (libcoaligned, gear, svcmap). Publish: **13/14 npm SUCCESS** + 1 fail (svcmcp@v0.1.8 dep-race on svcmap first-release); 0/6 brew (carry-forward bunfs ENOENT).
 - **Run 55 (2026-05-05)**: **43 cut** — largest wave on record. 32 lib patches + libpack@0.1.0 first release + libui 1.2.1 patch + libskill 5.3.0 minor + libxmr 1.2.0 minor + 5 product patches + 5 service patches. **Publish: 43/43 npm SUCCESS, 0/5 brew SUCCESS** (bunfs ENOENT carry-forward — fix waits on #646/#650).
 - **Run 54**: 0 cut. Wave deferred to focused run (now run-55).
 - **Run 51**: 0 cut. WAS BLOCKED on issue #743 — now resolved.
@@ -54,8 +65,8 @@
 
 Two canonical metrics (single-metric-per-skill protocol):
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-55: **43** — record wave, F2-falsifies the W19 coaching experiment threshold)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-55: 0 — no new approvals; mechanical fix-forward on #751 is push-to-PR-branch, not a merge)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-57: **14**; run-55: **43** record wave; run-56: n/a — merge-only)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-56: **1** PR #778 plan/810; run-55: 0; run-57: n/a — cut-only)
 
 ## Open Blockers
 

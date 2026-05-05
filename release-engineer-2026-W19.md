@@ -1,5 +1,75 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-05 — Run 57 (release-cut wave: 14 tags)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Scheduled assess on main; HEAD `274dcfb9` (refactor coaligned #780). All push-event jobs SUCCESS at HEAD; HEAD has been green for ~30 min through Data/Security/Quality/Context/Test workflow batch. |
+| **Surveyed** | 16 commits since run-55's `e786d5fc`: feat(800) #751 landmark evidence pipeline (touches 11 packages incl. NEW svcmap), feat(740) #766 gear+cask (NEW gear product, libsyntheticprose), fix JTBD `0957bb7a` (all 7 products), feat #775 kata-interview (no published-package files), refactor #780 (NEW libcoaligned). Spec/design/plan-810 commits markdown-only. |
+| **Bisect** | n/a — straight enumeration via `git log <tag>..HEAD -- <pkg>` per package. |
+| **Chosen** | (a) **Patch bumps (11)**: libmcp 0.1.7→0.1.8, libsyntheticgen 0.1.17→0.1.18, libsyntheticprose 0.1.21→0.1.22, libsyntheticrender 0.1.20→0.1.21, guide 0.1.35→0.1.36, landmark 0.1.11→0.1.12, map 0.15.40→0.15.41, pathway 0.25.45→0.25.46, summit 0.1.15→0.1.16, svcmcp 0.1.7→0.1.8, svcpathway 0.1.14→0.1.15. (b) **First releases (3, no version edit, already 0.1.0)**: libcoaligned (#780), gear (#766), svcmap (feat 800). (c) **Held**: libmacos@v0.1.0 + outpost first-releases — EBADPLATFORM #630 carry-forward. (d) Switched from `npm version patch` to direct `Edit` tool on package.json files when `npm install` (run as side-effect of `npm version`) tripped EBADPLATFORM on libmacos. (e) `bun install` (no lock changes — workspace-only relink) + `bun run check` GREEN. (f) Committed `2c64b5d0 chore(release): bump 11 packages + 3 first releases (run-57 wave)`, pushed to main. (g) Tagged 14 names individually + pushed each. |
+| **Rationale** | Wave was queue-buildup since the run-55 cut at `e786d5fc` 06:39Z + 4 fresh feat/fix merges between then and HEAD. Most impactful: feat(800) Landmark evidence pipeline (#751) which spans library + service + product layers. svcmap is a NEW first-release introduced as the activity-data gateway for spec 800. libcoaligned is a NEW first-release extracted from `scripts/check-instructions.mjs` + `check-jtbd.mjs` to a libcli-based package. gear is a NEW first-release meta-package for shared CLIs. The npm version → EBADPLATFORM gotcha is a recurring pattern — using direct edits + `bun install` is the correct lane in this workspace until libmacos can be excluded from root install or PR #630 lands. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `274dcfb9` (refactor(coaligned) #780).
+- **Main HEAD after:** `2c64b5d0` (chore(release): bump 11 packages + 3 first releases — run-57 wave).
+- **Main CI:** ✅ green going in. Post-bump CI in flight on `2c64b5d0` (only package.json version-line changes — expected green).
+- **Releases cut:** **14** (11 patches + 3 first-releases).
+- **PRs merged:** 0 (no new approval signals on the 12-PR open backlog this run).
+- **PRs surveyed:** 3 new (#779 docs CLEAN type-gated, #773 fix DIRTY+instructions FAIL, #771 docs UNSTABLE+instructions FAIL); 9 carry-forward unchanged.
+- **PRs commented:** 0 this run (focused release-cut; PR sweep deferred).
+- **Issues opened/commented:** 0.
+- **Direct-to-main pushes:** 1 (`2c64b5d0`, the release-cut wave commit — explicit release path, not check:fix).
+
+### Releases cut (14 tags at `2c64b5d0`)
+
+**Pre-1.0 patch (11):**
+
+| Package | Previous | New | Tag |
+| ------- | -------- | --- | --- |
+| libmcp | 0.1.7 | 0.1.8 | `libmcp@v0.1.8` |
+| libsyntheticgen | 0.1.17 | 0.1.18 | `libsyntheticgen@v0.1.18` |
+| libsyntheticprose | 0.1.21 | 0.1.22 | `libsyntheticprose@v0.1.22` |
+| libsyntheticrender | 0.1.20 | 0.1.21 | `libsyntheticrender@v0.1.21` |
+| guide | 0.1.35 | 0.1.36 | `guide@v0.1.36` |
+| landmark | 0.1.11 | 0.1.12 | `landmark@v0.1.12` |
+| map | 0.15.40 | 0.15.41 | `map@v0.15.41` |
+| pathway | 0.25.45 | 0.25.46 | `pathway@v0.25.46` |
+| summit | 0.1.15 | 0.1.16 | `summit@v0.1.16` |
+| svcmcp | 0.1.7 | 0.1.8 | `svcmcp@v0.1.8` |
+| svcpathway | 0.1.14 | 0.1.15 | `svcpathway@v0.1.15` |
+
+**First release (3):**
+
+| Package | Version | Tag | Source |
+| ------- | ------- | --- | ------ |
+| libcoaligned | 0.1.0 | `libcoaligned@v0.1.0` | #780 (extracted check scripts) |
+| gear | 0.1.0 | `gear@v0.1.0` | #766 (meta-package for shared CLIs) |
+| svcmap | 0.1.0 | `svcmap@v0.1.0` | feat 800 (#751) activity gateway |
+
+**Held (2):** libmacos@v0.1.0, outpost@v2.12.6 — EBADPLATFORM #630 carry-forward.
+
+### Metrics (KATA.md § Metrics)
+
+- **Releases cut:** 14 (11 patch + 3 first-release). Source: queue-buildup + spec 800 wave + 2 new product packages.
+- **Trust gate:** n/a (no PRs gated this run; release-cut only).
+- **Direct-to-main path:** explicit release path (commit + tags); not a Dim 6 admit.
+- **Publish outcomes:** in-flight at write time. 14 npm + 6 brew (gear/guide/landmark/map/pathway/summit) workflows triggered.
+
+### Experiment status (W19 coaching session)
+
+- **Step 10 release-cut chaining experiment** — second qualifying state. This run is a stand-alone scheduled `kata-release-cut`, not a chain from `kata-release-merge`. Step 10 SKILL.md edit remains an open action item. Counts as additional supporting datum: when wave is queued, the cut goes large (run-55: 43, run-57: 14). The Step 10 chain will collapse merge-cycle latency further but is not a precondition for cuts happening.
+
+### Next actions
+
+- Watch publish workflow outcomes; record npm/brew SUCCESS/FAIL counts when complete.
+- Step 10 SKILL.md edit: still owed (now W19 carry-forward into next coaching review).
+- Three new PRs (#779/#773/#771) need gate comments next assess — none have approval signals; #773 needs rebase; #771 + #779 are `docs` type-gate.
+- Brew workflow expected fail (bunfs ENOENT) until #646/#650 land.
+
 ## 2026-05-05 — Run 56 (PR #778 plan merge)
 
 ### Decision
