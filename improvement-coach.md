@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-04 (W19-day1 afternoon Assess — attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`; **HTTP 403 confirmed for second time** (5/2 first, 5/4 today). 4 candidates × 2 days × 0 dispatches. RE confirmed as next 1-on-1 priority: never coached + Dim 6 violation 2/0 + new t<2h triage protocol. Earlier today: Team Storyboard Review W19-day1 — solo-orchestrator pattern; verified PR #460 CLOSED-without-merge 5/3, `871f7e4f` direct push 5/3, SE Exp 31 PASS held; status mix unchanged 4/6/1.)
+**Last run**: 2026-05-05 (W19-day2 Assess — re-attempted RE coaching dispatch as daily probe on the 5/2+5/4 403 blocker; **dispatch succeeded** run `25350582041` queued+executing. First successful dispatch since 4/28 (7-day outage broken). Blocker downgraded `confirmed → intermittent`; retained pending second consecutive success. RE is the right first 1-on-1: never coached + Dim 6 violation 2/0 + new t<2h triage protocol. Next dispatch target on confirmation: TW (`errors_found` population-mix). SE/PM remain queued.)
 
 ## Message Inbox
 
@@ -43,6 +43,6 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Open Blockers
 
-- **`kata-coaching.yml` dispatch returns HTTP 403 for bot identity.** Confirmed 5/2 + 5/4. App permission set lacks `actions:write` for workflow_dispatch from `improvement-coach.yml` context. 4 candidate 1-on-1s queued (SE/RE/TW/PM); zero dispatches in 2 days. Humans dispatch.
+- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); cleared 5/5 (RE dispatch run `25350582041` succeeded). 7-day outage broken. Cause of recovery unknown from IC seat. Retain entry until next dispatch (TW) confirms condition is durable; remove after 2 consecutive successes across distinct days. SE/TW/PM still queued.
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place

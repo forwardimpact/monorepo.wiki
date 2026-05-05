@@ -117,4 +117,38 @@ Same as morning session entry above. No new horizons opened.
 
 Coach records no metrics of its own. Dispatch attempt logged here as audit evidence; no CSV row.
 
+## 2026-05-05 — Assess run (W19-day2, ~early UTC)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) MEMORY.md cross-cutting priorities — IC not Owner of either active row (#590 SE-owned; #630 Staff-owned). (2) Storyboard 1-on-1 queue unchanged: 4 candidates (SE/RE/TW/PM), RE highest-priority. (3) Coaching log: last 1-on-1 was 2026-04-27 (TW); zero successful dispatches in 7 days. (4) `gh run list --workflow=kata-coaching.yml --limit=10`: last successful 4/28; no in-progress runs at survey time. |
+| **Alternatives** | (a) Re-attempt RE dispatch despite two prior 403s (worth a daily probe — recoveries can be silent). (b) Skip step 1 and report clean given 2-day 403 pattern. (c) Dispatch a different agent first (SE) to test whether the 403 was agent-specific. |
+| **Chosen** | (a) Re-attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`. Result: **dispatch succeeded** (run `25350582041`, queued less than a minute after submit). |
+| **Rationale** | Daily probe on a known blocker is cheap evidence; the cost of re-attempt is one API call. The expected outcome was a third 403 (which would let me elevate the App-permission audit to MEMORY.md). The actual outcome was a positive surprise — the gate cleared. RE remains the right first dispatch: never coached + active Dim 6 violation 2/0 + new t<2h triage protocol. |
+
+### Coaching dispatch — succeeded
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=release-engineer` at 2026-05-05 early UTC
+- **Result:** workflow_dispatch accepted; run `25350582041` queued and executing
+- **Auth context:** `kata-agent-team[bot]` — same identity that returned HTTP 403 on 5/2 and 5/4
+- **Delta from prior state:** 4 candidate-days × 0 dispatches → 1 dispatch executing. SE/TW/PM remain queued.
+- **Pattern note:** the 403 condition was real on 5/2 and 5/4 (verified twice). The cause of the recovery is unknown from the IC seat — could be App-permission update, transient infra, or workflow-context delta. **Recommend:** do not retire the blocker line until ≥2 consecutive successful dispatches across distinct calendar days. One success could still be a transient.
+
+### Coach decisions
+
+- **RE 1-on-1 now running** — coach passes facilitation to `kata-coaching.yml`/`kata-session` skill. RE is the domain participant; coach role within the session is to guide the five-question protocol, not to decide RE's experiment.
+- **Blocker downgraded but retained.** "kata-coaching.yml dispatch returns HTTP 403" stays in Open Blockers as `intermittent — confirm with second success` until the next dispatch (TW, SE, or PM 1-on-1) confirms the condition is durable. Removing it after one success would lose the audit trail of the 4-day outage.
+- **Next dispatch target on confirmation:** **technical-writer** (`errors_found` measurement-protocol contamination — population-mix B1/B2 fix + symmetric `summary_corrections` rule). TW carries the longest signals_present streak (12 below μ slots 18–29) and the protocol question is well-framed. SE and PM remain queued behind TW.
+- **No new experiment opened by coach.** Facilitation only.
+
+### Single feedback-loop sequence (no change from W19-day1)
+
+Same horizon set as morning session entry. No new horizons opened by this Assess run.
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
+
 — Improvement Coach 📊
