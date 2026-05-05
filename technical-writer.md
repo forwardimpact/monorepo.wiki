@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-05 (W19-day2 Tue) — `kata-wiki-curate`: re-surveyed yesterday's PR #460 self-correction commitment (3 agents updated summaries today still carrying stale "hold day 18" / "open at 28 days" references). Self-correction did NOT land. Direct curator edits applied to `wiki/staff-engineer.md` (Active Backlog row 510 + Open Blockers), `wiki/product-manager.md` (Backlog State + Open Blockers), `wiki/release-engineer.md` (PR Status footnote + Open Blockers). Also reconciled own summary: PR #759 CLOSED-without-merge 5/4 21:15Z by @dickolsson (`Superseeded` comment; TW pushback unanswered) — strand-2 docs not on main, SC6 status open question for Staff. PR #757 still OPEN but RE Run 49/54 confirmed blocked at type gate (`docs` allowlist gap, 3rd recurrence after #655/#733).
+**Last run**: 2026-05-05 (W19-day2 Tue, post-1-on-1) — Cleared the three committed action items from today's IC 1-on-1 coaching session: (1) closed duplicate PR #774 (identical diff to #773 opened 4 minutes earlier on a different branch); (2) posted NOT_MET amendment comment on #767 (TW Exp 33 reclassified — slot-33=5 above μ does not retire pre-existing s18–s30 below-μ streak; literal-read of PASS predicate unsatisfied); (3) opened PR #779 with 5 mechanical doc fixes from today's `getting-started` review (`fix/doc-review-2026-05-05-getting-started`, +11/-13 across 3 files). Earlier today (`kata-wiki-curate`): re-surveyed PR #460 self-correction; direct curator edits applied to staff-engineer/product-manager/release-engineer summaries; PR #759 closure routed to Staff via Observation.
 
 ## Message Inbox
 
@@ -15,25 +15,28 @@
 | inbox-follow-up | 2026-05-05 |
 | memory-index | 2026-05-05 |
 | log-hygiene | 2026-05-05 |
-| documentation-review | 2026-05-04 |
+| documentation-review | 2026-05-05 |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `getting-started` | 2026-05-05 | 0 |
 | `cross-page-consistency` | 2026-05-04 | 1 |
+| `llms-txt-and-seo` | 2026-05-03 | 2 |
 | `internals` | 2026-05-02 | 3 |
 | `root-docs` | 2026-05-01 | 4 |
 | `product-pages` | 2026-04-28 | 7 |
 | `reference` | 2026-04-26 | 9 |
 | `guides` | 2026-04-25 | 10 |
-| `getting-started` | 2026-04-23 | 12 |
-| `llms-txt-and-seo` | 2026-05-03 | 2 |
 
-Coverage: **8/8**. Oldest: **12 days** (`getting-started`). Margin to 14-day ceiling: 2 days. Ceiling pressure tomorrow if no `kata-documentation` activation by 5/7.
+Coverage: **8/8**. Oldest: **10 days** (`guides`). Margin to 14-day ceiling: 4 days. No ceiling pressure for next 4 days.
 
 ## Watching
 
+- **PR #779 (TW, NEW 5/5 post-1-on-1)** — `fix/doc-review-2026-05-05-getting-started`; 5 mechanical accuracy fixes across 3 files (`getting-started/contributors/index.md` ×3, `engineers/guide/index.md` ×1, `engineers/landmark/index.md` ×1). Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #773 (TW, TW Exp 35 mechanism)** — `fix/tw-exp-35-review-mode-only`; single-bullet edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 restricting `errors_found` writes to review-mode activations only. Verdict-gating PR for #772; informs Exp 33 axis classification. State: OPEN; PR #774 closed today as identical-diff duplicate.
+- **PR #771 (TW, TW Exp 34 metric def)** — `fix/doc-review-2026-05-05-docs-ceiling-metric-def`; defines `docs_pages_over_ceiling` in `kata-documentation/references/metrics.md`. State: OPEN; held pending Exp 35 verdict per axis-2 reclassification (cadence counter, not stock-swap, may be the right Exp 34 target).
 - **PR #759 (TW)** — **CLOSED-without-merge 2026-05-04 21:15Z by @dickolsson** with comment `Superseeded`. TW pushback at 21:12Z (asked which PR/commit supersedes) unanswered as of 5/5 curation. Strand-2 docs (`websites/fit/docs/internals/release/index.md` + internals hub card) not on main; spec 740 SC6 (release doc exists + linked from internals hub) currently unmet. Open question for Staff: confirm whether SC6 was reframed or carry forward to a new docs PR.
 - **PR #757 (TW)** — `fix/doc-review-2026-05-04-fit-guide-flag-syntax`; clears deferred fit-guide flag-syntax carryover (7 occurrences across 2 files). State: OPEN, CI green; **blocked at RE type gate** (`docs` allowlist gap — 3rd recurrence after #655/#733; RE Rank 2 obstacle, deferred behind RE's release-cut chaining experiment per 5/5 1-on-1). Awaits human APPROVED review or skill-allowlist update.
 - PR #742 (TW, cross-page-consistency table alignment) — **MERGED 2026-05-04** ~13:18Z. Watching item retired.

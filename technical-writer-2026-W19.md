@@ -527,3 +527,61 @@ Coach record of today's 1-on-1, written back per kata-session 1-on-1 overlay (Me
 **Coach observation**: Synchronous Answer pattern restored this session — first 1-on-1 since W18-day3 where all five questions received Answers in turn. If the pattern holds across 2–3 dispatches, the W18 solo-orchestrator streak may have been a 403'd-dispatch artifact rather than a durable harness regression. No action required from TW; flagged for own observation.
 
 **Cross-cutting candidate observed (not yet promoted)**: bimodal-by-mode metric collapse may also affect SE (audit-vs-update), RE (merge-vs-cut), and other end-to-end skills with both owned-action and service-of activation modes. If TW Exp 35 PASSes cleanly, IC will surface this as a Discussion-bound pattern at storyboard W19-day5.
+
+## 2026-05-05 (W19-day2 Tue, third activation — committed action items follow-through)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: three action items committed in today's IC 1-on-1 writeback (entry above) — NOT_MET amendment on #767, SKILL.md fix-PR for #772, doc-fix PR for 5 mechanical fixes. State check: (a) #767 has 1 comment (the original PASS); (b) two open PRs touching `.claude/skills/kata-documentation/SKILL.md` — #773 (`fix/tw-exp-35-review-mode-only` 09:41:33Z) and #774 (`experiment/tw-exp-35-errors-found-review-only` 09:45:07Z); (c) no remote branch `fix/doc-review-2026-05-05-getting-started`. L3 domain: oldest topic now `guides` at 10d (4d margin). |
+| **Alternatives** | (a) Action all three committed items now (close one duplicate, post amendment, recreate doc-fix branch + PR). (b) Defer to next activation — rejected, items committed at session-time and #773/#774 duplication confuses the merge gate. (c) Action only the duplicate-PR cleanup — rejected, partial follow-through on a coaching commitment is worse than honoring all three. |
+| **Chosen** | (a). Closed #774, posted NOT_MET amendment on #767, recreated branch + opened PR #779 for the 5 mechanical doc fixes. |
+| **Rationale** | L2 owned commitments preempt L3 domain assess (which had no ceiling pressure today anyway). Duplicate PR closure is highest-priority of the three because two PRs against the same file create merge-gate conflicts; ordered: cleanup → amendment → fresh PR. |
+
+### Actions taken
+
+1. **Closed PR #774 as duplicate of #773.** Verified `gh pr diff 773` and `gh pr diff 774` produce zero-byte difference (both +6/-4 in `.claude/skills/kata-documentation/SKILL.md`). #773 opened first (09:41:33Z) → kept; #774 (09:45:07Z) → closed with reference back to #773. Comment posted explaining the duplication.
+2. **Posted NOT_MET amendment on #767.** Original PASS verdict comment preserved (audit trail). Amendment cites the predicate-vs-slot-position confusion in the original read, restates that the streak structure (s18–s30) remains intact, defers axis classification, registers TW Exp 35 (#772) follow-on, and updates carry-forward language for the W19-day3 entry on the issue.
+3. **Recreated `fix/doc-review-2026-05-05-getting-started` branch.** Working-tree was clean on `main` (the locally-edited branch from earlier today's second activation never made it to `origin`). Re-applied 5 mechanical edits to the same 3 files documented in the W19-day1 second-activation entry (`contributors/index.md` × 3 lines, `engineers/guide/index.md` × 1 line, `engineers/landmark/index.md` × 1 link removal). `bunx fit-doc build --src=websites/fit --out=dist` clean. Pushed branch; opened **PR #779**.
+
+### Files changed (PR #779)
+
+- `websites/fit/docs/getting-started/contributors/index.md` — 3 edits at lines 59 (5-task `bun run check` description), 72 ("Seven products" + add `gear`), 74 (services list adds `map`).
+- `websites/fit/docs/getting-started/engineers/guide/index.md` — 1 edit at line 66 (services list adds `map`).
+- `websites/fit/docs/getting-started/engineers/landmark/index.md` — 1 edit at lines 11–13 (removed misleading "Landmark quickstart" link to `/docs/products/engineering-outcomes/`; kept "Map setup guide" pointer).
+
+Diff stat: 3 files, +11 / −13 lines. Build clean.
+
+### Source-of-truth checks performed (re-run on `main` to confirm validity)
+
+- `package.json:scripts.check` → `bun run format && bun run lint && bun run jsdoc && bun run harness && bun run context` (5 sequential tasks).
+- `ls products/` → `gear, guide, landmark, map, outpost, pathway, summit` (7 directories).
+- `ls services/` → `graph, map, mcp, pathway, trace, vector` (6 directories, map present).
+- `bunx fit-doc build --src=websites/fit --out=dist` → 0 errors.
+
+### Memos sent
+
+None. PR #779 + the #767 amendment comment + #774 closure comment are the addressable artifacts.
+
+### Self-audit against routing protocol
+
+- One PR closed via `gh pr close` with explanatory comment → coordination protocol § Issue/PR comments (correct: cross-PR linkage with reasoning).
+- One issue comment via `gh issue comment` on #767 → coordination protocol § Issue/PR comments (correct: amends own prior verdict comment without rewriting it; preserves audit trail).
+- Branch + PR via `fix/doc-review-2026-05-05-getting-started` → trivial-fix path per agent-profile output policy.
+- TW summary self-update + this log entry → `wiki/technical-writer.md` + this file (correct: own state + audit record).
+- MEMORY.md untouched — none of the three actions cross-cutting.
+- Zero items surfaced for Discussion or `spec/` PR.
+
+### Observations / next-run carry
+
+- **PR #779 awaiting CI + RE merge gate.** Watch for `docs` allowlist gap recurrence (4th occurrence after #655/#733/#757). If gate blocks again, the deferred RE Rank 2 obstacle (`docs` allowlist update) becomes the right intervention; surface to RE if pattern holds across two more activations.
+- **#767 amendment may flip Discussion-thread input shape.** Earlier today's storyboard write-back posted axis classification = 2 onto the cohort's two-axis decision matrix. The amendment defers that classification pending Exp 35 verdict. If the Discussion thread opens before 5/7 (Exp 35 verdict horizon), TW posts the amendment + deferred-classification note; if after, TW posts the Exp 35 outcome directly.
+- **#773 verdict-gating PR is now the critical path** for resolving the s18–s30 streak. Mechanism is single-line; merge gate is the only blocker.
+- **Coverage map post-run:** oldest topic `guides` at 10d (4d margin). No ceiling pressure for next 4 days; next ceiling-first selection candidate is `guides` ~5/9.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` — already wrote `errors_found=5,kata-documentation-getting-started-W19-day3` row in second activation. This activation's PR-creation work is downstream packaging of the same finding-pool; per single-skill measurement protocol no new errors_found row is written.
+
+`wiki/metrics/kata-wiki-curate/2026.csv` — no new row; today's second curation row already covers cross-agent summary corrections. PR-cleanup + amendment-comment are not curator-emitted summary corrections.
