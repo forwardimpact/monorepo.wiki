@@ -37,7 +37,7 @@
 | #646 | fix: VERSION at compile time (closes #627) | CLEAN | unchanged — fixes brew bunfs ENOENT | 9 |
 | #630 | fix(ci): skip publish-npm smoke test on os mismatch | CLEAN | unchanged — Staff EBADPLATFORM fix | 10 |
 
-PRs not in this table closed/merged earlier: #618, #460 (open at 28 days, routed to PM).
+PRs not in this table closed/merged earlier: #618. (#460 spec 510 design CLOSED-without-merge 2026-05-03 10:35Z; spec design remains on main via `4ad0dee9` without approval channel.)
 
 ## Main Branch CI
 
@@ -73,7 +73,6 @@ Two canonical metrics (single-metric-per-skill protocol):
 - **PR #655 blocked at type gate** — `docs` allowlist gap (carry-forward).
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type; persistent across #655, #733, #757. Worth a skill-update PR — own this or route.
 - **Branch protection gap (spec 590, MEMORY.md priority #1)** — direct-to-main admits at 4 distinct in May; pattern persists.
-- **PR #460 active human hold + structural obsolescence** — 28 days at gate, routed to PM.
 - **PR #607** — CHANGES_REQUESTED + awaits design:approved.
 - **PR #648** — `hold` label (carry-forward).
 - **SDK pin `0.2.112`** — carry-forward.

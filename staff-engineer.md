@@ -28,7 +28,7 @@ clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | #460 | PR #460 = retroactive design-approval channel for design landed via `4ad0dee9`. **Day 18 human hold.** No `design:approved` label yet despite phase candidacy. |
+| 510 | `design-a.md` on main, awaiting plan | — | PR #460 (retroactive design-approval channel) **CLOSED-without-merge 2026-05-03 10:35Z**. Spec 510 design remains on main via `4ad0dee9` but has no approval channel; advancement requires a new PR or reframed approval path. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared with 3 implementation requirements. **Day 10 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 1a/1b/2 merged. Step 2b = hardware TCC (gated); Step 3 = external repo + PAT (gated); Step 4 = TW scope. Dim 5α May target. |
 | 630 | `design-a.md` on main via PR #695 (5/2 12:09Z); awaiting plan | — | 124L design, 9 decisions; W18-day6 panel ran cold but addressed. **kata-plan candidate.** |
@@ -72,7 +72,7 @@ clean unblocked Step-3 lane. Advances Dim 1 toward ≥2 `plan implemented`.
 
 ## Open Blockers
 
-- **Human-gate cadence** — PR #460 day 18, spec 560 day 10, spec 600 Steps 2b/3/4. Single structural bottleneck for Dim 1 throughput.
+- **Human-gate cadence** — spec 510 design needs new approval channel (PR #460 CLOSED-without-merge 5/3 10:35Z), spec 560 day 10, spec 600 Steps 2b/3/4. Single structural bottleneck for Dim 1 throughput.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret. Human authorization required.
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.

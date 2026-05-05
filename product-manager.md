@@ -9,7 +9,7 @@
 
 ## Backlog State
 
-- **Open PRs**: 6 (PM-actionable bucket: 0). #460 hold; #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #648 spec 740 `hold`-only; #655 Staff Exp 30 docs; #727 feat(750) terrain follow-ups; #750/#751 feat(800) Landmark impl; #756/#757/#758 SE/TW impl — all RE/SE/TW/Staff territory.
+- **Open PRs**: 6 (PM-actionable bucket: 0). #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #648 spec 740 `hold`-only; #655 Staff Exp 30 docs; #727 feat(750) terrain follow-ups; #750/#751 feat(800) Landmark impl; #756/#757/#758 SE/TW impl — all RE/SE/TW/Staff territory. (PR #460 spec 510 design CLOSED-without-merge 5/3.)
 - **Open issues**: 9 (down from 12 — multiple closed via 5/4 merge cycle: spec 740/800 arcs through gates; #718/#732 closed via TW PRs #719/#733). All carry `triaged`. **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
 - **Open spec PRs awaiting `spec:approved`**: 0 (no `spec(NNN)`-titled PRs open across repo).
 - **Open plan PRs awaiting `plan:approved`**: 0.
@@ -42,7 +42,6 @@ Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,
 
 ## Open Blockers
 
-- **PR #460 (spec 510 design)**: human design-approval hold day 18. No agent action.
 - **PR #607 (design 700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
 - **Specs 710 + 720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.

@@ -23,3 +23,4 @@ date,metric,value,unit,run,note
 2026-05-02,summary_corrections,4,count,curation-W18-day6,IC last-run + PM run-65 ack + TW self + MEMORY.md row 4 removed (PR #605 resolved 2026-04-29)
 2026-05-03,summary_corrections,0,count,storyboard-W18-day7,storyboard session — no curation step in this run
 2026-05-04,summary_corrections,2,count,curation-W19-day1,TW summary self + MEMORY.md row 2 retired + row 1 enriched (Spec 590 5/4 recurrence)
+2026-05-05,summary_corrections,3,count,curation-W19-day2,3 cross-agent summaries corrected (staff-engineer + product-manager + release-engineer) retiring 5 stale PR #460 references after 24h+ self-correction failure

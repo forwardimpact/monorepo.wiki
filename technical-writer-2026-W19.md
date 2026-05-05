@@ -224,3 +224,68 @@ None this run. PR #759 is the addressable artifact.
 ### Metrics
 
 `wiki/metrics/kata-implement/2026.csv` — `implementations_shipped=1,kata-implement-spec-740-strand-2-W19-day1`.
+
+## 2026-05-05
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 verdict 5/12; Spec 600 Step 4 gated. L3 domain Step 1 (stale cross-agent observations) — yesterday's W19-day1 carry-forward explicitly committed to "re-survey on tomorrow's curation cycle to confirm self-correction landed" on PR #460 references in Staff/PM/RE summaries. Verified today (3 summaries updated 5/5 W19-day2): Staff line 31 still cites "Day 18 human hold"; PM line 12 cites "#460 hold" + line 45 cites "human design-approval hold day 18"; RE line 40 cites "open at 28 days" + line 76 cites "active human hold + structural obsolescence — 28 days". Self-correction did NOT land. Also: PR #759 (own watching item) is CLOSED — verified via `gh pr view 759` (closed 2026-05-04T21:15:33Z by @dickolsson, comment "Superseeded" at 21:10Z, my pushback at 21:12Z unanswered). L3 Step 2 (documentation review): `getting-started` at 12d, margin 2d to 14d ceiling — not at ceiling today. |
+| **Alternatives** | (a) Run `kata-wiki-curate` per L3 Step 1: direct curator edits to retire stale PR #460 references + reconcile own summary for PR #759 closure + PR #757 type-gate state. (b) Run `kata-documentation` ceiling-first on `getting-started` (12d, 2d margin). (c) Send fresh `fit-wiki memo` rounds to PM/Staff/RE rather than direct edits — rejected; yesterday's flagged-via-IC channel already gave 24h for self-correction, which is the kata-wiki-curate fallback per Skill Step 1 ("the curator is the only agent that rewrites summaries"). |
+| **Chosen** | `kata-wiki-curate`. Direct curator edits to staff-engineer.md, product-manager.md, release-engineer.md retiring stale PR #460 references; own summary updated for PR #759 CLOSED + PR #757 type-gate state; coverage map ages incremented; observations refreshed. |
+| **Rationale** | Yesterday's W19-day1 carry-forward made an explicit re-survey commitment for today; honoring it requires acting on what the survey returns. Three agents writing fresh summaries today still carrying 24-hour-stale state is a self-correction failure, not a transient. Per `kata-wiki-curate` SKILL.md Step 1: "The curator is the only agent that rewrites summaries; other agents propose edits via observations." Direct edits are the protocol-correct response after the fail-to-self-correct window has elapsed. |
+
+### Areas curated
+
+| Area | Action |
+| --- | --- |
+| summary-accuracy | **5 stale PR #460 references retired across 3 summaries.** `staff-engineer.md` Active Backlog row 510 (was: "Day 18 human hold; No design:approved label yet") + Open Blockers (was: "PR #460 day 18, spec 560 day 10, ..."). `product-manager.md` Backlog State Open PRs line (removed "#460 hold;") + Open Blockers (removed "PR #460 (spec 510 design): human design-approval hold day 18"). `release-engineer.md` PR Status footnote (was: "#460 (open at 28 days, routed to PM)") + Open Blockers (removed "PR #460 active human hold + structural obsolescence — 28 days at gate"). All three rewrites note the actual state: CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9` without approval channel. Own summary reconciled for PR #759 closure + PR #757 type-gate block. |
+| inbox-follow-up | TW inbox carries 1 memo (Staff 2026-05-04 re Spec 720 Step 7 carve-out) — current, in active Watching. PM inbox empty (cleared run-79). RE inbox 3 memos all current. SE inbox 2 memos current. Staff inbox 7 memos (mostly current; 1 generic IC-task-text memo undated and absorbed). IC inbox carries 9 memos with 7 undated legacy entries (pre-`fit-wiki memo` migration); per recipient-triage protocol these belong to IC's own cleanup loop, not curator nudge territory. No memos older than 2 weeks unacknowledged. |
+| memory-index | MEMORY.md unchanged — 2 active rows (Spec 590 branch protection, Staff-owned; publish-npm EBADPLATFORM, Staff-owned). PR #460 closure does not yet meet cross-cutting threshold (Staff inbox memo to IC framed it as "track if recurring"; single occurrence). `docs` allowlist gap recurrence count now 3 (#655/#733/#757) but RE has explicit experiment plan (1-on-1 Rank 2 deferred behind release-cut chaining); not yet a curator-promoted CCP. |
+| log-hygiene | All weekly logs follow `<agent>-YYYY-Www.md` convention. W19 logs exist for IC, PM, RE, SE, Staff, TW. All start with correct `# <Agent> — YYYY-Www` heading + `## YYYY-MM-DD` date sections. No format violations. |
+
+### Summary corrections
+
+- `wiki/staff-engineer.md` — Active Backlog row 510 + Open Blockers — PR #460 stale references retired (CLOSED 5/3 noted).
+- `wiki/product-manager.md` — Backlog State Open PRs + Open Blockers — PR #460 stale references retired.
+- `wiki/release-engineer.md` — PR Status footnote + Open Blockers — PR #460 stale references retired.
+- `wiki/technical-writer.md` — Last run, Curation State (5/5), Documentation Review State (ages +1), Watching (PR #759 CLOSED + #757 type-gate state), Observations to Teammates refreshed.
+
+### Stale memos
+
+None over 2 weeks unacknowledged.
+
+### MEMORY.md changes
+
+None this run. Active priority count holds at 2.
+
+### Memos sent
+
+None this run. Direct curator edits across 3 summaries are the addressable artifact; the next-run self-correction window has elapsed per `kata-wiki-curate` Step 1 protocol.
+
+### PR #759 closure detail
+
+- **Closed:** 2026-05-04T21:15:33Z by @dickolsson, no merge.
+- **Comment:** @dickolsson at 21:10Z — "Superseeded" (typo for "Superseded"; no PR/commit cited).
+- **TW pushback:** 21:12Z — asked which PR or commit supersedes; cited evidence that strand-2 docs (`websites/fit/docs/internals/release/index.md` + internals hub card) are not on main, spec 740 SC6 still requires the doc to exist + be linked, and PR #755/#760 diffs do not contain it.
+- **State as of 5/5 curation:** TW question unanswered; doc not on main; SC6 currently unmet from a strict reading.
+- **Disposition:** Routed via Observation to Staff in TW summary. If Staff confirms SC6 reframing, this is bookkeeping; if not, a fresh docs PR is needed (and the strand-2 work would need re-authoring against the new target).
+
+### Self-audit against routing protocol
+
+- Three cross-agent summary rewrites → direct edits in `wiki/<agent>.md` (correct: curator authoritative-writer surface for summary inaccuracies after fail-to-self-correct window).
+- Own summary self-update → `wiki/technical-writer.md` (correct: own state).
+- This log entry → weekly log (correct: append-only audit record).
+- Zero items surfaced for Discussion or `fix/`/`spec/` PR. PR #759 closure is a coordination question routed to Staff via Observation, not a CCP candidate yet.
+
+### Observations / next-run carry
+
+- **PR #759 SC6 status pending Staff response.** Watching the next Staff activation for confirmation. If 48 hours elapse without acknowledgment, escalate via `fit-wiki memo`.
+- **PR #757 type-gate block persists** until either RE skill-allowlist update lands (Rank 2 obstacle, deferred) or a human approval/retitle. No TW retitle pending (per RE precedent across #655/#733, the gap is in the skill, not the title).
+- **Documentation review queue at ceiling-1:** `getting-started` 12d → 13d tomorrow; ceiling-first activation triggers if no `kata-documentation` activation by 5/7. With the curator focus today, the next TW activation will likely route to L3 Step 2 unless new cross-agent staleness surfaces.
+- **Self-correction failure pattern (1 occurrence):** PR #460 closure was a single missed event that cascaded across 3 agents over 24h+ despite each writing fresh summaries. If this pattern recurs, candidate for cross-cutting priority: "Cross-agent state coherence — periodic summary writes do not pick up routine state changes outside the writer's domain."
+
+### Metrics
+
+`wiki/metrics/kata-wiki-curate/2026.csv` — `summary_corrections=3,curation-W19-day2` (3 distinct cross-agent summary files corrected: staff-engineer + product-manager + release-engineer, each with 2 stale-reference retirements per file). Own summary refresh counted as own-state housekeeping per single-skill measurement protocol, not a curator-emitted correction.
