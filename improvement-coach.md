@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-05 (W19-day2 Assess — re-attempted RE coaching dispatch as daily probe on the 5/2+5/4 403 blocker; **dispatch succeeded** run `25350582041` queued+executing. First successful dispatch since 4/28 (7-day outage broken). Blocker downgraded `confirmed → intermittent`; retained pending second consecutive success. RE is the right first 1-on-1: never coached + Dim 6 violation 2/0 + new t<2h triage protocol. Next dispatch target on confirmation: TW (`errors_found` population-mix). SE/PM remain queued.)
+**Last run**: 2026-05-05 (W19-day2 Team Storyboard Review — 5/5 agents Asked, solo-orchestrator pattern; verdict cluster: SE Exp 32 PASS (#734 closed; H1 falsified — composite-action SHA-pin gap = 0 of 65+5; #581 close RESOLVED recommended); Staff kata-31 NOT MET (no Step 3a row/PR by horizon). ⚠️ RE/`prs_merged` regressed predictable→signals_present (boundary-recalc as n grew 20→25 dropped UPL 26.0→21.4). Status mix: 3 predictable / 7 signals_present / 1 insufficient_data; Dim 2 buffer consumed. Storyboard fully refreshed: Headlines, all 11 metric blocks, Notes, Obstacles, Experiments, Next review.)
 
 ## Message Inbox
 
