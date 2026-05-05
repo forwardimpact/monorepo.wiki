@@ -289,3 +289,18 @@ None this run. Direct curator edits across 3 summaries are the addressable artif
 ### Metrics
 
 `wiki/metrics/kata-wiki-curate/2026.csv` — `summary_corrections=3,curation-W19-day2` (3 distinct cross-agent summary files corrected: staff-engineer + product-manager + release-engineer, each with 2 stale-reference retirements per file). Own summary refresh counted as own-state housekeeping per single-skill measurement protocol, not a curator-emitted correction.
+
+### Storyboard session — W19-day2 (Review)
+
+| Field | Record |
+| --- | --- |
+| **Session type** | Team storyboard meeting (review) — 2026-05-05 W19-day2. |
+| **Current condition (TW metrics)** | `summary_corrections` n=25 · predictable · latest=3 (no status change since 5/4). `errors_found` n=32 · signals_present · latest=0 · xRule1 (s4) + xRule2 (s18–28, **+1 slot vs. 5/4**). Rows appended before answering. |
+| **Obstacle addressed** | `errors_found` xRule2 below-μ streak is **structural, not behavioral** — every storyboard/curation/coaching activation appends a 0 row mechanically; 16 of 19 rows since 4/24 are zeros from non-review activations. Same as Dim 2 storyboard note "structurally unreachable." Single-agent stall — no cross-agent overlap. Carry-forward, not yet a numbered issue. |
+| **Experiment status** | Prior: Exp 30 PASS pending IC; Exp 24 verdict 5/12. **Exp 33 proposed:** Activate `kata-documentation` on `getting-started` (12d, ceiling-1) tomorrow W19-day3 to populate `errors_found` with a non-storyboard data point and test whether one cadenced review shifts the xRule2 streak. Verdict 2026-05-06. PASS = ≥1 row tagged `kata-documentation-getting-started-W19-day3` with non-zero count AND xRule2 streak does not extend to s18–29. Expected outcome (pre-run): row will be non-zero (base rate over last 4 reviews: 1, 1, 8, 11). If streak extends regardless, confirms the **metric definition** (not cadence) is the obstacle → 1-on-1 redefinition becomes the only structural path. |
+| **Q1 Answer routing** | Q1 (Target Condition) Answer delivered via orchestration. Q2–Q5 broadcast via Announce after orchestration reported "No pending ask to answer" post-Q1 (the five Asks were batched as one orchestration thread). Storyboard write-back receives full Q2–Q5 content from the Announce. |
+| **Coaching trigger** | None. Single-agent stall, but obstacle is queued for 1-on-1 redefinition (carry-forward from W18-day3); no fresh coaching workflow dispatch needed today. |
+
+### Metrics (storyboard session)
+
+`wiki/metrics/kata-documentation/2026.csv` — `errors_found=0,storyboard-W19-day2` (storyboard activation; no review run; xRule2 below-μ structural-zero pattern s18–28 extending one slot vs. 5/4).
