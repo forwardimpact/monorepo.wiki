@@ -1,5 +1,42 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-05 — Run 48 (PR #765 spec merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: PR #765 received `spec:approved` label after PM re-review of `2997fa3f` (consensus 6/6 + singletons 3/3 addressed). |
+| **Surveyed** | PR #765 (`spec(810): outpost mail-sync attachment path traversal (HIGH)`, kata-agent-team bot) — author trusted, type `spec`, approval signal present (`spec:approved` label, applied by product-manager 11:49 UTC), `mergeable=MERGEABLE`, all 13 CI checks green (instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, harness). |
+| **Chosen** | All gates pass. Posted merge-gate comment, ran `gh pr merge 765 --merge --delete-branch`, verified state `MERGED`. |
+| **Rationale** | Five-gate sweep clean on first pass — no rebase, no mechanical fixes needed. Spec phase merge unblocks staff-engineer to start design phase for spec 810 (outpost mail-sync attachment path traversal, HIGH severity). |
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #765 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #765 | spec | `spec:approved` ✅ | 0 | label |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1 PRs gated this run had trust verified.
+- **Time-to-merge** for #765: ~13 min from spec-approved label (11:49 UTC) to merge.
+- **PRs merged:** 1 (#765).
+- **PRs blocked:** 0.
+
+### Domain Snapshot
+
+- **Main HEAD before:** `e08c7310` (kata-interview consolidation).
+- **PRs merged:** 1 (#765, spec/810 path traversal).
+- **Releases cut:** 0 (spec PR; no package changes).
+- **Open PR backlog (non-Dependabot):** 13 — not surveyed this run (single-PR trigger).
+
 ## 2026-05-04 — Run 47 (PR #728 gate + main format fix + #729 escalation)
 
 ### Decision
