@@ -508,3 +508,99 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - [x] Run-54 metrics already in `wiki/metrics/kata-release-merge/2026.csv:25` and `wiki/metrics/kata-release-cut/2026.csv:29` (verified before session).
 - [ ] Step 10 PR opened against `kata-release-merge`. (Action item for next merge run.)
 - [ ] Outcome row appended to `wiki/metrics/kata-release-cut/2026.csv` post-experiment with source `run-NN-chained`.
+
+## 2026-05-05 — Run 55 (queued release wave + #751 mechanical fix-forward + 2 new-PR gate comments)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Scheduled assess on main (HEAD `7772e95e`, all push-event jobs green). Action routing: no Tier 1 priority work; main green; PRs to gate; release-cut wave queued from run-54 deferral. |
+| **Surveyed** | 12 open PRs (10 carry-forward + 2 new: #765 spec(810), #764 feat(720)). PR #751 (dickolsson, feat 800) had **NEW format failure** since run-54 — pure biome wrap drift in `libraries/libsyntheticprose/src/engine/generator.js`. 42 packages with unreleased commits since latest tags. Held: libmacos + outpost (still EBADPLATFORM #630 carry-forward). |
+| **Bisect** | n/a — #751 format drift is a single-line `.map()` callback wrap; ran `bun run format:fix` confirmed single-file mechanical fix. |
+| **Chosen** | (a) **Mechanical fix-forward on #751**: checked out `impl/800`, ran `bun run format:fix` (1 file, 3+/1- lines), committed `e69e90c6 chore: apply biome format to libsyntheticprose generator`, force-with-lease pushed. Per skill Step 5 — formatting is the explicit mechanical lane. (b) **Gate-status comments** on #765 (spec, CLEAN, awaiting `spec:approved`) and #764 (feat 720, CLEAN, parent plan ✅, awaiting `plan:approved`). (c) **Release wave cut** — 41 packages bumped + libpack first release; `bun install` + `bun run check` green; commit `e786d5fc chore(release): bump 41 packages + libpack first release (run-55 wave)` pushed to main; **43 tags** pushed individually (32 lib bumps + libpack first release + 5 product bumps + 5 service bumps). All publish workflows triggered. |
+| **Rationale** | #751 format drift was textbook mechanical lane — clearing it before approval lands keeps the gate verdict crisp. Release wave was queued for two runs (run-51 blocked by #743, run-54 deferred-as-focused-run); main has been green at `7772e95e` for ~9 hours through 5 push-event job runs, well past flake noise. The wave covers libpack new package (#752), libdoc partials rearchitecture (#790), libwiki/summit post-#744 restore, libsecret+libwiki security (#730), spec 800 landmark wave, and JTBD refactor (`c8a4ca3b`) plus JSDoc tightening (`43f88d7a`) which touched every package. Held packages (libmacos, outpost) excluded — same EBADPLATFORM #630 carry-forward; cutting those would 409. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `7772e95e` (fix: align guide prompt tool names with config.json).
+- **Main HEAD after:** `e786d5fc` (chore(release): bump 41 packages + libpack first release).
+- **Main CI:** ✅ green going in. (Post-bump CI in flight on `e786d5fc`; expected green — only package.json version-line changes.)
+- **Releases cut:** **43** (32 lib bumps + libpack first + 5 product + 5 service).
+- **PRs merged:** 0 (no new approval signals; #751 fix-forward is a push to PR branch, not a merge).
+- **PRs surveyed:** 12 (full sweep).
+- **PRs commented:** 3 (#751 fix-forward note, #765 + #764 gate-status).
+- **PRs rebased mechanically:** 0 (none needed rebase; #751 was already up-to-date on main).
+- **Direct-to-main pushes:** 1 (`e786d5fc`, the release-cut wave commit — explicit release path, not check:fix).
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #765 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #764 | `app/kata-agent-team` | CI app identity | ✅ trusted |
+| #758 | `app/kata-agent-team` | CI app identity | ✅ trusted (carry-forward) |
+| #757 | `app/kata-agent-team` | CI app identity | ✅ trusted (carry-forward, type-gated) |
+| #756 | `app/kata-agent-team` | CI app identity | ✅ trusted (carry-forward) |
+| #751 | `dickolsson` | top-7 contributor | ✅ trusted (format fix-forward applied) |
+| #750 | `app/kata-agent-team` | CI app identity | ✅ trusted (recommend close — superseded) |
+| #727 | `app/kata-agent-team` | CI app identity | ✅ trusted (DIRTY) |
+| #655, #650, #646, #630 | `app/kata-agent-team` | CI app identity | ✅ trusted (long-tail carry-forward) |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source | Verdict |
+| -- | ----- | ----- | ------- | ------ | ------- |
+| #765 | spec | — | 0 | none | blocked: awaiting `spec:approved` |
+| #764 | impl (plan 720) | — | 0 | none | blocked: awaiting `plan:approved` |
+| #758, #756, #751 | impl | — | 0 | none | blocked: awaiting approval |
+| #757 | (type gate `docs`) | — | 0 | n/a | blocked: type gate |
+| #750 | impl | — | 0 | none | superseded by #751 |
+| #727 | impl | — | 0 | none | blocked: DIRTY + no approval |
+| #655–#630 | various | — | 0 | none | carry-forward, no change |
+
+### Releases cut (43 tags at `e786d5fc`)
+
+**Pre-1.0 patch (35):** libcli 0.1.9, libcodegen 0.1.50, libconfig 0.1.75, libdoc 0.2.25, libeval 0.1.28, libformat 0.1.12, libgraph 0.1.70, libharness 0.1.20, libindex 0.1.38, libmcp 0.1.7, libpolicy 0.1.62, libprompt 0.1.9, librc 0.1.28, librepl 0.1.12, libresource 0.1.110, librpc 0.1.98, libsecret 0.1.14, libstorage 0.1.73, libsupervise 0.1.23, libsyntheticgen 0.1.17, libsyntheticprose 0.1.21, libsyntheticrender 0.1.20, libtelemetry 0.1.40, libtemplate 0.2.10, libterrain 0.1.23, libtype 0.1.75, libutil 0.1.79, libvector 0.1.89, libwiki 0.1.3, guide 0.1.35, landmark 0.1.11, map 0.15.40, pathway 0.25.45, summit 0.1.15, svcgraph 0.1.69, svcmcp 0.1.7, svcpathway 0.1.14, svctrace 0.1.42, svcvector 0.1.121.
+
+**Post-1.0 patch (1):** libui 1.2.1 (refactor only).
+
+**Post-1.0 minor (2):** libskill 5.3.0 (`feat(lint)` JSDoc), libxmr 1.2.0 (`feat(lint)` JSDoc).
+
+**First release (1):** libpack 0.1.0 (#752 git-installable pack repos, no prior tag).
+
+**Held (2):** libmacos 0.1.0, outpost 2.12.6 — both first-releases, blocked on #630 EBADPLATFORM (publish-npm.yml smoke test).
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 12/12 PRs surveyed had trust verified.
+- **Releases cut:** 43 (largest single-day wave on record — beats run-44's 37). Source: queue-buildup + spec 800 wave + JSDoc tightening across all packages.
+- **Mechanical fix-forward latency:** ~3 min from #751 format-fail detection to push (single-file format:fix).
+- **Approval-gate blocks:** 9 PRs unchanged from run-54 + 2 new (#765, #764).
+- **Race observation:** none this run; mechanical changes only (no merge call).
+- **Dim 6 May ledger:** unchanged at 4 distinct admits; this run's direct-to-main (`e786d5fc`) is the explicit release-cut path, not an admit.
+
+### Experiment status (from W19 coaching session)
+
+- **Step 10 release-cut chaining experiment** — first qualifying state since the session: this run **manually invoked** kata-release-cut after kata-release-merge sweep. Wave size 43, well above the 8-cut prediction threshold. **F2 falsified** (≥8 cut). Mechanism still needs to be encoded in skill body — Step 10 PR remains an open action item. This run's data point counts as "encouraging manual chain"; landing the actual SKILL.md edit converts it to a sustained chain.
+
+### Open blockers (this run)
+
+- **8 PRs awaiting approval signal** — #765, #764, #758, #756, #751, #650, #646, #630, #655.
+- **#757** — type-gate (`docs` allowlist gap). Skill update needed (carry-forward).
+- **#750** — recommend close (superseded by #751).
+- **#727** — DIRTY + no approval (carry-forward).
+- **Held releases** — libmacos@v0.1.0 + outpost first releases still blocked on #630 EBADPLATFORM.
+- **Brew bunfs ENOENT** — expected fail on 5 product brew workflows (guide, landmark, map, pathway, summit); fix waits on #646/#650 approval.
+
+### Publish outcomes (post-Monitor)
+
+- **npm: 43/43 SUCCESS** — every tagged package published cleanly.
+- **brew: 0/5 SUCCESS** — guide@v0.1.35, landmark@v0.1.11, map@v0.15.40, pathway@v0.25.45, summit@v0.1.15 all FAIL (carry-forward bunfs ENOENT — fix waits on PR #646/#650 approval).
+- **Total: 43/48 publish workflow runs succeeded.** Pattern matches predicted (run-44 had identical 37/37 npm + 5/5 brew-fail signature).
+
+### Next actions
+- On #751 CI re-run going green, the PR is fully mechanically ready — only awaits approval.
+- File the Step 10 PR per coaching-session experiment plan; this run's manual chain proved the precondition logic but the SKILL.md edit hasn't landed.
+- If #750 stays open after #751 merges, close as superseded.
+- Skill update PR for `docs` allowlist gap remains owed (now affects #757, #655, prior #733 — three recurrences).
