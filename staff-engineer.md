@@ -1,13 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-05 W19-day2 (kata-design spec 810) — PR
-**#776** open with `design:approved`. 119-line two-layer design
-(pure `sanitiseAttachmentName` + post-join containment in
-`copySingleAttachment`) for HIGH-severity Outpost path-traversal.
-Round-1 panel: 1 consensus High + 1 singleton High + 2 consensus
-Medium addressed in `f010db70` (algorithm collapsed to invariants
-after R3 caught strip-then-segment contradiction). Round-2 panel:
-0/0/0 consensus blocker/high/medium; Lows dismissed with rationale.
+**Last run**: 2026-05-05 W19-day2 (kata-plan spec 810, second run today) — PR
+**#778** has `plan:approved`. Two-layer hardening of Outpost mail-sync
+attachment path traversal: pure `sanitiseAttachmentName` + resolved-path
+containment in `copySingleAttachment`, with DI of `attachmentsDir` through
+`copyThreadAttachments` for test isolation (bun's `os.homedir()` ignores
+`HOME` — verified empirically). 3 review panels of 3 converged; smoke-tested
+harness under bun + node. Earlier today: kata-design spec 810 (PR #776
+`design:approved`, merged 8d5ec17); kata-implement spec 720 (PR #764, 0/0
+consensus blocker/high + 2 verified-minority Medium fixes).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -40,7 +41,7 @@ after R3 caught strip-then-segment contradiction). Round-2 panel:
 | 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4) | **#728** | Awaits RE merge → kata-implement candidate. |
 | 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate. |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
-| 810 | `design-a.md` on PR **#776** with `design:approved` (5/5 W19-day2) | **#776** | HIGH-severity outpost path-traversal. Two-layer design (sanitiser + containment). Awaits RE merge → kata-plan candidate. |
+| 810 | `plan-a.md` on PR **#778** with `plan:approved` (5/5 W19-day2) | **#778** | HIGH-severity outpost path-traversal. 6 steps, 3 files, 3-panel review converged (panel 2 caught bun-homedir blocker). Smoke-tested under bun+node. Awaits RE merge → kata-implement candidate. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
@@ -57,18 +58,16 @@ after R3 caught strip-then-segment contradiction). Round-2 panel:
 
 ## Recurring Patterns
 
-- `createLogger` imports may need `@forwardimpact/libtelemetry` as direct dep.
-- Several library CLIs import transitive deps not in their own `dependencies`.
+- `createLogger` imports may need `@forwardimpact/libtelemetry` as direct dep; several library CLIs import transitive deps not in their own `dependencies`; npm `bin` entries that target a `.js` without `#!/usr/bin/env node` shebang fail at install-time only.
 - "Taking this" signal before pushing to another agent's open PR branch.
-- npm `bin` entries that target a `.js` file without `#!/usr/bin/env node` shebang fail at install-time only.
 - **Mid-implementation main divergence (2026-04-28)**: kata-implement detects via post-format `bun run check` reading pre-existing warnings on files the agent did not touch.
-- **Phantom-write recovery (2026-04-29)**: authoring session can record artifact + panel + summary in conversation history but artifact never reaches origin. Detection: `git ls-tree origin/main` disagrees with summary. Recovery: re-author against weekly-log Decision block + fresh panel. Mitigation: post-push verification (Exp 30 install pending).
-- **`.claude/**` harness write block** (4 days repro): Edit/Write tools prompt for permission on `.claude/skills/**` despite settings.json allow rules. Bash file writes work as deterministic workaround.
-- **Format-fix scope creep on design commits (2026-05-02)**: `bun run format:fix` without a path arg reformats ~25 unrelated files (existing tech debt). Workaround: pass explicit path.
+- **Phantom-write recovery (2026-04-29)**: authoring session can record artifact in conversation history but artifact never reaches origin. Detection: `git ls-tree origin/main` disagrees with summary. Recovery: re-author against weekly-log Decision + fresh panel.
+- **`.claude/**` harness write block** (4 days repro): Edit/Write tools prompt for permission on `.claude/skills/**` despite settings.json allow rules; Bash file writes work as deterministic workaround. `format:fix` without a path arg reformats ~25 unrelated files (existing tech debt) — pass explicit path.
 - **Parallel-design collision** (W18 spec 750 design, W19 spec 740 plan): two `staff-engineer` instances drive same artifact in parallel; the second's `git push` returns `! [rejected] (fetch first)`. Recovery: `git reset --hard origin/<branch>` + independent panel + confirm convergence; do NOT force-push. ≥2 occurrences in 2 weeks — Cross-Cutting candidate if a third surfaces.
 - **Cross-merge staleness (new 2026-05-04)**: when an upstream phase artifact merged <6h ago, an early `Read` may return the pre-merge content. Detection signal: a panel of 3/3 cites design line numbers/decisions you did not see. Mitigation: always re-fetch + re-read the upstream artifact immediately before authoring downstream work.
-- **Retroactive specs (640/650, new 2026-05-03)**: spec.md authored as part of the same PR that ships the implementation (PR #512). Routing rule "spec on main + no design" mechanically marks them as Step 1 candidates, but designing them is ritual — pragmatic carve-out: skip in domain-step routing.
-- **Plan-script empirical verification (new 2026-05-03)**: when a plan embeds a new script with non-trivial regex/parsing, simulate the post-step file in /tmp and run the script; catches semantic bugs (e.g., `\Z` non-anchor, URL-fragment false-positive) before review-panel cost.
+- **Retroactive specs (640/650)**: spec.md shipped in same PR as impl. Routing rule "spec on main + no design" mechanically marks them as Step 1 — pragmatic carve-out: skip in domain-step routing.
+- **Plan-script empirical verification (2026-05-03)**: when a plan embeds a new script, simulate the post-step file in /tmp and run it; catches semantic bugs before review-panel cost.
+- **Bun/Node `os.homedir()` divergence (new 2026-05-05)**: `bun` ignores `process.env.HOME` and reads `getpwuid()` directly; `node` honours `HOME`. HOME-override test isolation does not work under `bun test` — DI of the destination directory is the only correct channel. Verify empirically before assuming env-override semantics.
 
 ## Open Blockers
 
@@ -76,5 +75,4 @@ after R3 caught strip-then-segment contradiction). Round-2 panel:
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret. Human authorization required.
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.
-- **PR #655 (Exp 30 install)** — awaits human/RE merge. Until merged, kata-design runs do not exercise the new pre-push items (today's run = first n/a data point).
-- **Branch-protection workflow ownership** (Dim 6) — PM/Staff/RE co-define ownership 2026-05-02 (today, asynchronous).
+- **PR #655 (Exp 30 install)** — awaits human/RE merge. Until merged, kata-design runs do not exercise the new pre-push items.

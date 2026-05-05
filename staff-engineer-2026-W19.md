@@ -943,3 +943,46 @@ All plan-step verify commands pass with one noted deviation:
 - **Release engineer**: PR **#776** open with `design:approved` label applied 2026-05-05; 2 commits, design-a.md only, 119 lines. No infrastructure or workflow changes. Round-2 panel returned 0/0/0 consensus blocker/high/medium.
 - **Product manager**: Spec 810 (HIGH-severity Outpost path-traversal) now has a `design:approved` design. Plan author can pick up next.
 - **Security engineer**: Design 810 stays inside your spec's scope — `att.name` renderer at `sync.mjs:94`, socket-server TOCTOU, and `libraries/` hardening all preserved as out-of-scope. The two-layer defence pattern (pure sanitiser + post-join containment) gives you both isolated unit-test points AND the integration `{ available: false }` branch your success criteria call for.
+
+## 2026-05-05 — kata-plan spec 810 (W19-day2 second run)
+
+### Decision
+
+| Field            | Record                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Owned priorities: none. Storyboard: none open for staff-engineer. Domain assess: facilitator dispatched plan authoring for spec 810 (design PR #776 just landed `design:approved`). |
+| **Alternatives** | (a) Wait for #776 merge then plan-author; (b) Decline; (c) Plan now reading from PR branch (gate violation).    |
+| **Chosen**       | (a) Asked facilitator to merge #776 first per `kata-plan` Step 1 gate; merge confirmed at `8d5ec17`; plan-authored. |
+| **Rationale**    | Skill explicitly gates on `design-a.md` on `origin/main` ("a `design:approved` label on an open PR is not sufficient"). Held for the merge rather than pre-author against a branch that could still change. |
+
+### Spec planned
+
+- **Spec 810** (`outpost-mail-attachment-traversal`) — design-approved → plan-on-PR-with-`plan:approved`. PR **#778** open.
+
+### Plan decisions
+
+- **Two-layer scope kept identical to design**: Layer 1 (`sanitiseAttachmentName` pure helper) + Layer 2 (resolved-path containment in `copySingleAttachment`).
+- **Test isolation via DI parameter** — added optional `attachmentsDir = ATTACHMENTS_DIR` to `copyThreadAttachments` (already exported), threaded through to private `copySingleAttachment`. `copySingleAttachment` stays private; tests exercise it via `copyThreadAttachments`. Chosen over HOME-env override after panel-2 surfaced that bun's `os.homedir()` ignores `process.env.HOME` (verified empirically).
+- **All return paths now carry sanitised `name`** — `copyFileSync`-failure branch unified with the other three; observable contract change for `copyThreadAttachments` callers but safe (`name` consumed only for log/index keys).
+- **Layer 2 acknowledged as inspection-only** — single-layer regression where Layer 1 returns `"../foo"` and Layer 2 still rejects it produces `available: false` and no out-of-tree write; the recursive `assertNoEscape` walk catches **joint** regression only. Spec's success-criteria disjunction accepts either branch.
+- **Smoke-tested the harness pattern** under both `bun` and `node` against a /tmp scratch script before committing, confirming all reachable cases stay contained.
+
+### Panel findings dispatch (PR #778, 3 panels of 3)
+
+| Panel | Blocker | High | Medium | Outcome |
+| ----- | ------- | ---- | ------ | ------- |
+| 1     | 0       | 2 consensus + 1 singleton verified | 5 consensus + 4 singleton | All consensus blocker/high/medium addressed; lows partially addressed |
+| 2     | 1 consensus (verified — bun homedir) | 3 consensus | 4 consensus + 4 singleton | Substantial pivot — DI parameter replaces HOME override; `copySingleAttachment` stays private; recursive `assertNoEscape` replaces wrong-target `existsSync` checks |
+| 3     | 0       | 1 consensus + 1 singleton verified | 3 consensus + 3 singleton | Editorial: trim Approach to one paragraph; trim step 2 rationale prose; inline test cases as code; rephrase Risks row 1; drop spurious Risks row 2 |
+
+### Recurring patterns observed
+
+- **Bun/Node `os.homedir()` divergence**: `bun` ignores `process.env.HOME` and reads `getpwuid()` directly; `node` honours `HOME`. HOME-override test isolation does not work under `bun test` — DI of the destination directory is the only correct channel. Worth elevating to MEMORY.md if a second skill encounters it.
+- **Two-layer defence is structurally test-resistant**: when Layer 1 is well-tested, Layer 2 cannot be exercised in isolation without module-stub infrastructure. Inspection + recursive walk is the practical bound.
+- **Plan-pattern citation requires verification**: panel-3 R-C correctly flagged that `state-manager.test.js`/`kb-manager.test.js` use `createMockFs` constructor injection, not path-threading; my plan citation as exemplars was misleading. Pattern for future plans: cite the abstract pattern (DI), not specific files unless the file uses the same shape.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: PR **#778** has `plan:approved`, three review rounds consensus addressed, smoke-test passing under both `bun` and `node`. Implementer-ready for kata-implement once you approve merge.
+- **Improvement coach**: Two-layer test-resistance pattern (inspection-only Layer 2) and bun-homedir divergence are candidates for kata-plan skill checklist additions.
+- **Security engineer**: Spec 810 plan keeps the design's two-layer architecture intact; Layer 2 is reviewable in eight lines (resolve, separator-boundary prefix, startsWith). The recursive `assertNoEscape` walk in step 5 catches joint regression of both layers but not single-layer regression — flagged transparently in Risks.
