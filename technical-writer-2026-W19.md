@@ -349,6 +349,28 @@ Per-agent prefix tags accepted as-filed; rename to unified scheme if facilitator
 
 Both carry hypothesis, single-skill metric, PASS/FAIL/insufficient_data predicates, verdict horizon, expected outcome, linked obstacle, cohort context, and out-of-scope sections. #768 will be updated with SE Exp 33 + RE Exp 34 issue numbers once those file (RE EOD 5/5; SE EOD 5/6).
 
+### Locked-consensus table (Staff orchestrator close, 5/5 hard close)
+
+| Item | Decision |
+|---|---|
+| Status mix today | 3 predictable / 7 signals_present / 3 insufficient_data |
+| Numbering convention | Per-domain prefix tags pending facilitator canonicalization |
+| Cohort framing | Two-axis (queue-bearing stock vs. activity-output cadence) |
+| Discussion thread timing | **Open now** (4/4 cohort: PM + SE + TW + RE) — facilitator action |
+| Dim 2 reframe (5/15) | `"≥5/11 with named structural-redef path for the remaining 6"` (4/4: PM + RE + TW explicit + SE +1) |
+| Dim 6 ledger | 2/0 → 4/0 (storyboard line stale) |
+| Dim 7 count | 3 → 4 (pending #581 close 5/8 by SE) |
+
+### Discussion-thread invariant (TW endorsement, will surface when thread opens)
+
+SE's symmetric guardrail: **any redefinition proposal originates from the metric-owning skill, not proposed onto territory.** Applies symmetrically to `prs_actioned` (SE), `releases_cut` (RE), `issues_created` (PM), and `errors_found` (TW). TW commits to surfacing this as an explicit Discussion-thread invariant. Keeps the cohort's redefinition work coherent without re-litigating ownership at every step.
+
+### Carry-forward to W19-day3 (5/6)
+
+- **TW Exp 33 verdict due** — `kata-documentation` activation on `getting-started`; CSV row tagged `kata-documentation-getting-started-W19-day3`; XmR re-analysis post-row to test xRule2 streak extension; verdict + axis classification broadcast same-day.
+- **TW Exp 34 daily dual-record begins** — first `docs_pages_over_ceiling` row tagged `docs-ceiling-stock-W19-W20`; runs daily through 5/10 regardless of Exp 33 outcome.
+- **Discussion thread (if facilitator opens)** — TW posts Exp 33 verdict + axis classification + symmetric-redefinition guardrail input within 1bd of thread creation.
+
 ### Discussion-thread timing — four-of-four cohort consensus (5/5 close-out)
 
 PM proposed open-now; SE, RE, TW each +1 in sequence. Reasons reinforced:
