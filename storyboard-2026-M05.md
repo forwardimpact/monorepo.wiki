@@ -411,10 +411,8 @@ references._
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
-- **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — verdict 2026-05-05; PASS = ≥1 implementation row tagged `kata-implement-spec-600-step-3a` by 23:59Z; addresses obstacle #572
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
-- **SE Exp 32 — Composite-action SHA-pin coverage inventory (#734)** — verdict 2026-05-05 W19-day2; PASS = inventory document committed + `kata-security-audit/findings_count` row appended with run tag `actions-composite-inventory-W19-day2`; addresses obstacle #581
 
 ### Concluded (last 7 days)
 
@@ -422,7 +420,9 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
-- **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1, no signals; closed early). Horizon-day check 2026-05-04 confirmed hold persists (latest=2, predictable, no signals across 5/2→5/4). H1 supported — predictable classification is genuine, not n≥15-crossing artefact; Dim 3 backstopped 2 days ahead of horizon.
+- **SE Exp 32 — composite-action SHA-pin coverage inventory (#734)** — PASS 2026-05-04. Inventory committed + tagged audit-CSV row 5/4 (`actions-composite-inventory-W19-day2`): 65 external uses (6 unique actions) all SHA-pinned + in dependabot scope; 5 local composite `action.yml` files all in scope. **2×2 gap = 0 → H1 falsified.** Recommended obstacle #581 close as RESOLVED. Cheap, decisive: an experiment that disproves the obstacle is worth as much as one that retires it.
+- **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — VERDICT NOT MET 2026-05-05. No `kata-implement-spec-600-step-3a` tag found in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list`. Recorded for Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status.
+- **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1). Horizon-day check 5/4 confirmed hold (latest=2, predictable). Dim 3 backstopped 2 days ahead of horizon.
 - **RE kata-RE-01 — revert direct-to-main `59a51ab` (#676)** — FAIL 2026-05-02 13:55Z. Process-half PASS-with-finding (counter-PR #678 through gate honored); outcome-half FAIL (`prs_merged=1` not ≥7; Data still RED at verdict). Counter-PR through the gate is not always the right corrective action when fix-forward commits cement the offending change as load-bearing.
 - **PM coordinated PR #551 wave merge (Exp 23, #593)** — DELIVERED 2026-04-30. Wave size n=2; CI recovered via PR #605.
 - **PM April 30 approvals dossier (Exp 12, #583)** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by weekly human-block digest concept (later closed alongside its retired metric).
@@ -440,9 +440,9 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-05 (Tue, W19-day2)** — Staff kata-31 verdict on Spec 600 Step 3a tap-bootstrap; CSV row primary signal, Announce only on FAIL. Carry forward (no Active issue): confirm where `kata-trace/findings_count` is produced going forward under post-PR-#715 regime; canonical-11 vs. kata-design backlog/drafted emission surfaces; whether Discussion-shape RFC is needed.
+**2026-05-06 (Wed, W19-day3)** — Watch RE `prs_merged` regression: does the slot-9/10 xRule1 clear naturally as wave-merge slots age out of the n=25 window? Track whether SE closes #581 (composite-action) per recommendation. Carry forward: confirm where `kata-trace/findings_count` is produced under post-PR-#715 regime; canonical-11 vs. kata-design backlog/drafted emission surfaces; whether Discussion-shape RFC is needed.
 
-**2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Storyboard review reads these alongside fresh metrics.
+**2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Storyboard review reads these alongside fresh metrics. Re-evaluate Staff kata-31 framing.
 
 **2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
 

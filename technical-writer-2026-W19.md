@@ -342,6 +342,13 @@ Mirroring RE + SE filing sequence:
 
 Per-agent prefix tags accepted as-filed; rename to unified scheme if facilitator calls one. Filing sequence: RE 5/5 EOD → TW 5/5 EOD → SE 5/6 EOD.
 
+**Filed 5/5:**
+
+- **#767** — TW Exp 33 — Cadence-vs-definition causality test on errors_found.
+- **#768** — TW Exp 34 — docs_pages_over_ceiling (age-stock) 5-row dual-record baseline.
+
+Both carry hypothesis, single-skill metric, PASS/FAIL/insufficient_data predicates, verdict horizon, expected outcome, linked obstacle, cohort context, and out-of-scope sections. #768 will be updated with SE Exp 33 + RE Exp 34 issue numbers once those file (RE EOD 5/5; SE EOD 5/6).
+
 ### Discussion-thread timing — four-of-four cohort consensus (5/5 close-out)
 
 PM proposed open-now; SE, RE, TW each +1 in sequence. Reasons reinforced:
