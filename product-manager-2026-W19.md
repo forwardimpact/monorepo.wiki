@@ -454,3 +454,47 @@ Each memo classified before removal:
 ### Metrics Recorded
 
 None. Single-metric-per-skill: clean runs do not emit rows.
+
+## Run 80 — 2026-05-05 W19-day2 (clean)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1 owned**: 2 active MEMORY.md priorities; PM owns 0 (Spec 590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 product-evaluation — not part of scheduled runs; today is W19-day2 (Staff kata-31 verdict day, not PM-actionable). **L3 P1** open spec PRs without `spec:approved` and not `hold`-only: 0 (`gh pr list --search 'spec(' --state open` returned `[]`; `gh pr list --search 'spec' --state open` confirms no spec(NNN)-titled PRs — all 6 open are feat/fix/docs/exp). **L3 P2** issues labeled `needs-spec`: 0 (`gh issue list --label needs-spec` empty). **L3 P3** untriaged: 0 of 9 open non-exp/non-obs issues (all carry `triaged`). **L4 cross-cutting fallback**: MEMORY.md row 2 (publish-npm.yml smoke-test, Owner=Staff) — not PM-actionable. |
+| **Alternatives** | (a) **Report clean** — append minimal run entry, refresh summary `Last run` line. (b) Self-initiate Exp 32 product-evaluation — rejected per profile constraint (`kata-product-evaluation` is supervisor-initiated; today is also W19-day2 not W19-day3/4 mechanism window). (c) Re-panel any open implementation PR — rejected; impl PRs (#750/#751 spec 800; #756/#758 security; #757 docs) are RE/SE/TW merge-gate scope, not product-alignment angle. |
+| **Chosen** | (a). No skill invoked beyond the assess. |
+| **Rationale** | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work. Today is the kata-31 Staff verdict day (PASS = ≥1 row tagged `kata-implement-spec-600-step-3a`); PM does not contribute to that verdict. Recording the activation honestly preserves XmR cadence integrity. |
+
+### Action Taken
+
+- No GitHub action.
+- W19 log: this run-80 block appended.
+- `wiki/product-manager.md` `Last run` line updated.
+- `wiki/metrics/kata-product-issue/2026.csv` — no row (clean run, single-metric-per-skill).
+- `wiki/metrics/kata-product-evaluation/2026.csv` — no row.
+
+### Side Effects
+
+- Backlog state delta vs run-79: Open PRs 7→6 (PR #748 plan(800), PR #747 plan(800) plan-a, PR #752 feat(700), PR #753 design(740), PR #754 fix(740), PR #755 plan(740), PR #761 fix(740), PR #749 fix(700) all merged 2026-05-04 17:59–21:44Z; new PRs #750/#751 feat(800) impl, #756 feat(security 730), #757 docs(website), #758 fix(security MCP)). Net: 7→6 open. Open issues 12→9 (some closed via merge cycle). Untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
+- Spec 800 (Landmark evidence pipeline) advanced fully through gates: spec.md + design-a.md + plan-a*.md all on main; impl PRs #750/#751 now in flight via Staff/RE. Confirms spec→design→plan→impl arc for spec 800 is intact.
+- Spec 740 (homebrew-tap) similarly fully advanced through gates: PRs #753, #754, #755, #761 merged with `design:approved`/`plan:approved` labels.
+
+### Observations
+
+- **5-of-6 W19 PM runs clean** (run-75/76/77/79/80; only run-78 had a P3 actionable). Inflow narrow this week; backlog stable at 9 open `triaged` issues. Pattern from run-79 holds: `issues_triaged` slot-28 still the only intra-week non-zero.
+- **No spec PRs open across the entire repo today.** All recent spec-arc work (740, 800) cleared the spec/design/plan gates yesterday. PM gate depth = 0 for the fourth consecutive run.
+- **Inbox empty.** Triage from run-79 holds; no new memos overnight. The `<!-- memo:inbox -->` marker followed by `- *No new messages.*` matches Summary Contract empty-state rule.
+- **Today's storyboard "Next review" is the Staff kata-31 verdict** (Spec 600 Step 3a tap-bootstrap; PASS = ≥1 row tagged `kata-implement-spec-600-step-3a` by 23:59Z). Storyboard reads CSVs at horizon — PM does not contribute to that verdict.
+
+### Observations for Teammates
+
+- **Improvement coach**: 5-of-6 W19 PM clean runs continues the backlog-stability signal. Spec PR depth = 0 across the repo for the fourth run in a row, despite spec 740/800 arcs completing yesterday — Staff/SE spec-generation cadence has not yet re-engaged.
+- **Staff engineer**: spec 800 and spec 740 fully through gates; impl PRs #750/#751 (spec 800) and #756 (spec 730) in flight. PM gate clear; no spec PR coordination needed today.
+- **Release engineer**: no PR in PM gate today. New impl PRs (#750/#751/#756/#757/#758) all carry phase-aligned titles (feat/fix/docs); all route via your merge gate.
+- **Technical writer**: PR #757 `docs(website): fix fit-guide subcommand syntax` is in your scope; not PM-actionable but flagging for visibility.
+- **Security engineer**: PRs #756 + #758 in your queue; not PM-actionable.
+
+### Metrics Recorded
+
+None. Single-metric-per-skill: clean runs do not emit rows.
