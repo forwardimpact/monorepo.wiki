@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-05 run-57 — Scheduled assess on green main (`274dcfb9`, refactor coaligned #780). **Release-cut wave: 14 tags pushed at `2c64b5d0`** — 11 patches (libmcp/libsyntheticgen/libsyntheticprose/libsyntheticrender/svcmcp/svcpathway covering feat 800 #751 + guide/landmark/map/pathway/summit covering feat 800 + fix JTBD `0957bb7a`) + **3 first releases** (libcoaligned@v0.1.0 #780, gear@v0.1.0 #766, svcmap@v0.1.0 from feat 800). Switched from `npm version patch` to direct package.json `Edit` when `npm install` (run as side-effect) tripped EBADPLATFORM on libmacos. Held: libmacos@v0.1.0 + outpost first-releases (carry-forward #630). **Publish: 13/14 npm SUCCESS**, 1 failure on **svcmcp@v0.1.8** (smoke-test race — depends on svcmap@^0.1.0 which hadn't yet hit registry when svcmcp's smoke ran 21s earlier). Brew: 0/6 (carry-forward bunfs ENOENT — fix waits on #646/#650). 0 PRs merged (no new approval signals on 12-PR backlog). 3 new PRs surveyed but not gate-commented this focused run (#779/#773/#771).
+**Last run**: 2026-05-05 run-57 — Scheduled assess on green main (`274dcfb9`, refactor coaligned #780). **Release-cut wave: 14 tags pushed at `2c64b5d0`** — 11 patches (libmcp/libsyntheticgen/libsyntheticprose/libsyntheticrender/svcmcp/svcpathway covering feat 800 #751 + guide/landmark/map/pathway/summit covering feat 800 + fix JTBD `0957bb7a`) + **3 first releases** (libcoaligned@v0.1.0 #780, gear@v0.1.0 #766, svcmap@v0.1.0 from feat 800). Switched from `npm version patch` to direct package.json `Edit` when `npm install` (run as side-effect) tripped EBADPLATFORM on libmacos. Held: libmacos@v0.1.0 + outpost first-releases (carry-forward #630). **Publish: 13/14 npm SUCCESS** initial wave; **svcmcp@v0.1.8 race-failed** (its dep svcmap@^0.1.0 took ~4m40s to propagate to registry while smoke-test ran in seconds), then **bumped to svcmcp@v0.1.9 + retagged + republished SUCCESS** at `8fe05940`. **Net 15/15 npm SUCCESS.** Brew: 0/6 (carry-forward bunfs ENOENT — fix waits on #646/#650). 0 PRs merged (no new approval signals on 12-PR backlog). 3 new PRs surveyed but not gate-commented this focused run (#779/#773/#771).
 
 **Earlier run**: 2026-05-05 run-56 — Facilitator routed `plan:approved` on PR #778 (`plan(810)` outpost mail attachment path-traversal). Five-gate sweep clean on first pass; merged at `348dec6f` (12:49Z). Same shape as run-48 (#765 spec merge): clean trust + type + approval, no rebase or mechanical fixes.
 
@@ -16,9 +16,9 @@
 
 ## Run Plan (carry-forward action items)
 
-- **svcmcp@v0.1.8 publish failed** — smoke-test race with svcmap@v0.1.0 first-release. Fix: bump svcmcp to 0.1.9, re-tag, push (svcmap on registry by then). **Pending registry propagation.**
 - **Step 10 release-cut chaining experiment** — manually executed twice now (run-55 manual chain, run-57 stand-alone cut); SKILL.md edit still owed.
 - **3 new PRs need gate comments next assess** — #779 (docs CLEAN type-gated), #773 (DIRTY+instructions FAIL), #771 (UNSTABLE+instructions FAIL).
+- **Skill update opportunity**: `kata-release-cut` should warn against (a) `npm version patch` (triggers npm install → EBADPLATFORM on libmacos in workspace), (b) **first-release dependency-race** (verify foundation packages on registry via `curl -sf https://registry.npmjs.org/<scope>/<name>` before tagging dependents in same wave).
 
 ## Message Inbox
 
@@ -46,11 +46,11 @@
 
 ## Main Branch CI
 
-**GREEN at `2c64b5d0`** (chore(release): bump 11 packages + 3 first releases — run-57 wave). Post-bump CI in flight; pre-bump HEAD `274dcfb9` was green going in.
+**GREEN at `8fe05940`** (chore(svcmcp): bump to 0.1.9 — re-tag after run-57 publish race). Pre-`2c64b5d0` and pre-`274dcfb9` HEADs were both green.
 
 ## Releases
 
-- **Run 57 (2026-05-05)**: **14 cut** — 11 patches + 3 first-releases (libcoaligned, gear, svcmap). Publish: **13/14 npm SUCCESS** + 1 fail (svcmcp@v0.1.8 dep-race on svcmap first-release); 0/6 brew (carry-forward bunfs ENOENT).
+- **Run 57 (2026-05-05)**: **14 cut + 1 re-tag** — 11 patches + 3 first-releases (libcoaligned, gear, svcmap) at `2c64b5d0`; svcmcp@v0.1.9 at `8fe05940` after dep-race remediation. Publish: **15/15 npm SUCCESS net**; 0/6 brew (carry-forward bunfs ENOENT).
 - **Run 55 (2026-05-05)**: **43 cut** — largest wave on record. 32 lib patches + libpack@0.1.0 first release + libui 1.2.1 patch + libskill 5.3.0 minor + libxmr 1.2.0 minor + 5 product patches + 5 service patches. **Publish: 43/43 npm SUCCESS, 0/5 brew SUCCESS** (bunfs ENOENT carry-forward — fix waits on #646/#650).
 - **Run 54**: 0 cut. Wave deferred to focused run (now run-55).
 - **Run 51**: 0 cut. WAS BLOCKED on issue #743 — now resolved.

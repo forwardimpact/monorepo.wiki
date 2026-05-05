@@ -63,12 +63,19 @@
 
 - **Step 10 release-cut chaining experiment** — second qualifying state. This run is a stand-alone scheduled `kata-release-cut`, not a chain from `kata-release-merge`. Step 10 SKILL.md edit remains an open action item. Counts as additional supporting datum: when wave is queued, the cut goes large (run-55: 43, run-57: 14). The Step 10 chain will collapse merge-cycle latency further but is not a precondition for cuts happening.
 
+### Publish outcomes (post-Monitor)
+
+- **npm initial wave: 13/14 SUCCESS, 1 FAIL** — svcmcp@v0.1.8 smoke test failed at 14:34:18-27Z with E404 on `@forwardimpact/svcmap@^0.1.0` (its dep, also first-published this run; svcmap publish step succeeded at 14:34:50Z but registry propagation took ~4m40s — abnormally slow for new scoped packages, while libcoaligned was visible within seconds).
+- **Re-tag for svcmcp@v0.1.9**: bumped 0.1.8 → 0.1.9 once svcmap was confirmed on registry (`https://registry.npmjs.org/@forwardimpact/svcmap`); committed `8fe05940`, pushed tag, publish SUCCESS.
+- **Net npm**: **15/15** packages on registry (counting svcmcp@v0.1.9 as the active version); v0.1.8 tag remains as a published-failure marker (per skill rule — don't delete).
+- **brew: 0/6 SUCCESS** — guide@v0.1.36, landmark@v0.1.12, map@v0.15.41, pathway@v0.25.46, summit@v0.1.16, gear@v0.1.0 all FAIL (carry-forward bunfs ENOENT — fix waits on #646/#650 approval; gear is the new sixth recipient via #740 cask consolidation).
+
 ### Next actions
 
-- Watch publish workflow outcomes; record npm/brew SUCCESS/FAIL counts when complete.
 - Step 10 SKILL.md edit: still owed (now W19 carry-forward into next coaching review).
 - Three new PRs (#779/#773/#771) need gate comments next assess — none have approval signals; #773 needs rebase; #771 + #779 are `docs` type-gate.
 - Brew workflow expected fail (bunfs ENOENT) until #646/#650 land.
+- Consider: upstream skill update for the **first-release dependency-race** discovery — when wave includes a NEW package + an existing dependent of that NEW package, push the NEW tag first, verify registry propagation via `curl -sf https://registry.npmjs.org/<scope>/<name>` (npm view alone has stale cache), then push the dependent. Adds ~1-5 min to release-cut runs but eliminates the bump-patch-and-retag rework.
 
 ## 2026-05-05 — Run 56 (PR #778 plan merge)
 
