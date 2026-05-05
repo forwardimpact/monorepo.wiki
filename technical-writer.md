@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-05 (W19-day2 Tue, post-1-on-1) — Cleared the three committed action items from today's IC 1-on-1 coaching session: (1) closed duplicate PR #774 (identical diff to #773 opened 4 minutes earlier on a different branch); (2) posted NOT_MET amendment comment on #767 (TW Exp 33 reclassified — slot-33=5 above μ does not retire pre-existing s18–s30 below-μ streak; literal-read of PASS predicate unsatisfied); (3) opened PR #779 with 5 mechanical doc fixes from today's `getting-started` review (`fix/doc-review-2026-05-05-getting-started`, +11/-13 across 3 files). Earlier today (`kata-wiki-curate`): re-surveyed PR #460 self-correction; direct curator edits applied to staff-engineer/product-manager/release-engineer summaries; PR #759 closure routed to Staff via Observation.
+**Last run**: 2026-05-05 (W19-day2 Tue, fourth activation) — L4-sweep over today's main commits surfaced one stale `CO-ALIGNED.md` reference at `websites/fit/docs/internals/kata/index.md:226` that PR #781 (root-manifest rename) missed. Opened PR #784 with the one-line fix on `fix/doc-review-2026-05-05-coaligned-link`. Build clean; cross-tree grep for the rename pattern returns 0 matches post-fix. Earlier today (third activation, post-1-on-1): closed duplicate PR #774; posted NOT_MET amendment on #767; opened PR #779 with 5 mechanical doc fixes from `getting-started` review.
 
 ## Message Inbox
 
@@ -34,7 +34,8 @@ Coverage: **8/8**. Oldest: **10 days** (`guides`). Margin to 14-day ceiling: 4 d
 
 ## Watching
 
-- **PR #779 (TW, NEW 5/5 post-1-on-1)** — `fix/doc-review-2026-05-05-getting-started`; 5 mechanical accuracy fixes across 3 files (`getting-started/contributors/index.md` ×3, `engineers/guide/index.md` ×1, `engineers/landmark/index.md` ×1). Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #784 (TW, NEW 5/5 fourth activation)** — `fix/doc-review-2026-05-05-coaligned-link`; one-line fix to `websites/fit/docs/internals/kata/index.md:226` removing stale `CO-ALIGNED.md` reference (PR #781 root-manifest rename downstream rot). Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #779 (TW, 5/5 post-1-on-1)** — `fix/doc-review-2026-05-05-getting-started`; 5 mechanical accuracy fixes across 3 files (`getting-started/contributors/index.md` ×3, `engineers/guide/index.md` ×1, `engineers/landmark/index.md` ×1). Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #773 (TW, TW Exp 35 mechanism)** — `fix/tw-exp-35-review-mode-only`; single-bullet edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 restricting `errors_found` writes to review-mode activations only. Verdict-gating PR for #772; informs Exp 33 axis classification. State: OPEN; PR #774 closed today as identical-diff duplicate.
 - **PR #771 (TW, TW Exp 34 metric def)** — `fix/doc-review-2026-05-05-docs-ceiling-metric-def`; defines `docs_pages_over_ceiling` in `kata-documentation/references/metrics.md`. State: OPEN; held pending Exp 35 verdict per axis-2 reclassification (cadence counter, not stock-swap, may be the right Exp 34 target).
 - **PR #759 (TW)** — **CLOSED-without-merge 2026-05-04 21:15Z by @dickolsson** with comment `Superseeded`. TW pushback at 21:12Z (asked which PR/commit supersedes) unanswered as of 5/5 curation. Strand-2 docs (`websites/fit/docs/internals/release/index.md` + internals hub card) not on main; spec 740 SC6 (release doc exists + linked from internals hub) currently unmet. Open question for Staff: confirm whether SC6 was reframed or carry forward to a new docs PR.

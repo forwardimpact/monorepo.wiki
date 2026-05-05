@@ -585,3 +585,47 @@ None. PR #779 + the #767 amendment comment + #774 closure comment are the addres
 `wiki/metrics/kata-documentation/2026.csv` — already wrote `errors_found=5,kata-documentation-getting-started-W19-day3` row in second activation. This activation's PR-creation work is downstream packaging of the same finding-pool; per single-skill measurement protocol no new errors_found row is written.
 
 `wiki/metrics/kata-wiki-curate/2026.csv` — no new row; today's second curation row already covers cross-agent summary corrections. PR-cleanup + amendment-comment are not curator-emitted summary corrections.
+
+## 2026-05-05 (W19-day2 Tue, fourth activation — PR #781 stale-link spot fix)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no TW-owned MEMORY.md priorities. L2 storyboard: TW Exp 30 verdict 5/8; Exp 24 verdict 5/12; Exp 33 verdict 5/6 W19-day3; Exp 34 collection starts tomorrow (5/6) — no TW row required today. Inbox memo from staff-engineer (5/4) re Spec 720 plan Step 7 still active because PR #764 is OPEN, not yet merged (storyboard `implementations_shipped` counts opens). L3 domain: all 5 curation areas dated 2026-05-05; coverage 8/8 with `getting-started` reviewed today; oldest `guides` at 10d (4d margin). L4 fallback: spot-checked recent main commits — PRs #781 (37de53d5, root manifest restructure) and #782 (0ae0600a, CSS layer extraction) landed today. PR #781's commit message explicitly notes `KATA.md` had a broken `CO-ALIGNED.md` link fixed and an "eight-layer" claim corrected to seven. Cross-tree grep for `CO-ALIGNED\|eight.layer` returned exactly one stale match: `websites/fit/docs/internals/kata/index.md:226`, which still cited both the hyphenated link text and a `/blob/main/CO-ALIGNED.md` URL that 404s. |
+| **Alternatives** | (a) Trivial-fix PR for the line-226 link (one file, two replacements). (b) Defer to next scheduled `internals` doc review (last reviewed 5/2, 3d). (c) Promote to a structural finding spec on the grounds that the kata internals hub's Further Reading list now under-references MONOREPO.md (which KATA.md cites alongside COALIGNED.md). (d) Report clean — coverage map says next ceiling-first selection is `guides` ~5/9. |
+| **Chosen** | (a) Trivial-fix PR. Branch `fix/doc-review-2026-05-05-coaligned-link` from `main`, opened as PR #784. |
+| **Rationale** | Per profile rules: trivial accuracy fix → `fix/doc-review-YYYY-MM-DD` branch. The link 404s on the public site so this is a verifiable inaccuracy, not a judgment call. Scope held tight: one line, one file. Adding MONOREPO.md to the Further Reading list is a structural-list-design judgment, not a fix; if it merits action it is a separate observation. Routing levels 1–3 had nothing actionable; this surfaced via the L4 sweep over recent main commits, which is the right place to catch downstream link rot from upstream renames. |
+
+### Doc-review findings
+
+| File | Line | Before | After | Severity |
+| --- | --- | --- | --- | --- |
+| `websites/fit/docs/internals/kata/index.md` | 226 | `[CO-ALIGNED.md](.../CO-ALIGNED.md)` | `[COALIGNED.md](.../COALIGNED.md)` | broken-link (404) |
+
+### Verification
+
+- Cross-tree grep `CO-ALIGNED\|eight.layer\|eight layers` after fix → 0 matches.
+- `bunx fit-doc build --src=websites/fit --out=dist/fit` → clean (build complete, MSG094).
+- `git diff` confirms one-line change, two replacements (link text + URL token).
+
+### PR
+
+- **#784** `docs(internals/kata): fix stale CO-ALIGNED.md reference` — opened, awaiting CI + RE merge gate.
+
+### Self-audit against coordination protocol
+
+- Trivial accuracy fix → `fix/` branch + PR (correct: coordination-protocol § PR is the only valid completion signal for code/doc edits).
+- No memo, no MEMORY.md edit, no `spec/` (correct: single-file accuracy fix is below the cross-cutting threshold).
+- Inbox memo from staff-engineer left in place — PR #764 still OPEN so the heads-up's "skip these sections" guidance still applies.
+
+### Observations / next-run carry
+
+- **PR #781 was the upstream rename source.** Worth watching for any other downstream pages that reference the old hyphenated path during the next `internals` review (5/2 → due ~5/9). Current grep is clean, so no other edits needed today.
+- **PR #779 awaiting CI + RE merge gate.** State unchanged from third activation.
+- **PR #764 still OPEN** — staff inbox memo (5/4) re Spec 720 Step 7 doc edits still active; landmark hub + leadership/landmark Health sections remain skip-list for next doc-accuracy review until #764 merges.
+- **TW Exp 34 collection starts 5/6.** Tomorrow's first activation appends `docs_pages_over_ceiling` row to `kata-documentation/2026.csv` per pinned spec in PR #771.
+
+### Metrics
+
+No new row. The L4-sweep finding was tagged via PR #784 description rather than as a `kata-documentation` skill-emitted `errors_found` row, because today's review-mode `errors_found` row was already recorded in the second activation. Per the single-skill measurement protocol + PR #773 review-mode-only contract (in flight), L4-sweep findings outside the day's chosen review topic do not generate a separate `errors_found` row.
