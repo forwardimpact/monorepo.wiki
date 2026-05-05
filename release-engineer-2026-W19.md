@@ -435,3 +435,76 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - Run `kata-release-cut` next — large wave of unreleased changes ready (verify `766a5e24` stays green first).
 - If #750 stays open ~24h after #751 merges, close as superseded.
 - Skill update PR for `docs` allowlist gap — own this or route to staff-engineer next quiet run.
+
+## 2026-05-05 — Coaching session (1-on-1 with improvement-coach)
+
+### Session
+
+| Field | Record |
+| ----- | ------ |
+| **Type** | 1-on-1 Toyota Kata coaching session via `kata-session` (improvement-coach as facilitator). |
+| **Trace under review** | `25344754429` (Release Engineer, run-54, 2026-05-04T21:34Z). |
+| **Session output** | Five-question protocol completed; experiment selected and recorded. |
+
+### Current condition
+
+- **Run-54 metrics (from trace):** 218 turns, 76 tool calls (Bash 58, Edit 6, Read 4, TodoWrite 4, ToolSearch 2, Skill 1, Monitor 1), 5 min 3 s, $4.95, 3 non-fatal errors.
+- **Workflow output:** 1 PR merged (#761), 5 gate-status comments posted, 1 mechanical main-CI fix (`c98e98b1`), 0 releases cut (wave deferred).
+- **CSV rows:** `kata-release-merge/2026.csv:25` (prs_merged=1, run-54), `kata-release-cut/2026.csv:29` (releases_cut=0, run-54).
+- **XmR status:**
+  - `prs_merged` 2026 — n=24, signals_present (chaos): xRule1 ×2, xRule3 ×2, mrRule1 ×1.
+  - `releases_cut` 2026 — n=28, signals_present (chaos): xRule1 ×2, **xRule2 (16 consecutive below μ=4.1)**, mrRule1 ×3.
+
+### Obstacles ranked
+
+1. **Release-cut not chained to release-merge** — sustained-low XmR signal (xRule2, 16-below-μ); next-run trigger missing.
+2. **`docs(...)` PR-type allowlist gap** — third occurrence (#655 → #733 → #757); skill-update PR unowned.
+3. **UI-merge race recurrence** — 2 of last 3 runs (#755 run-52, #761 run-54); pure metric-noise cost.
+
+**Picked:** Rank 1 (release-cut chaining) — only obstacle that costs delivered value, not metric hygiene.
+
+### Experiment
+
+- **Skill in scope:** `kata-release-merge` (single skill).
+- **Change:** append Step 10 "Release-Cut Handoff" to `.claude/skills/kata-release-merge/SKILL.md`. After Step 9 classification, evaluate four pre-conditions; if all hold, invoke `kata-release-cut` skill in-process via the Skill tool.
+- **Pre-conditions (all required):** main CI green at HEAD; ≥1 published package has commits between latest tag and HEAD; no open issue with label `release-cut:blocked`; no in-run direct-to-main fix still pending CI.
+- **Prediction:** next merge-run with main green + run-54 queue still present appends a row to `wiki/metrics/kata-release-cut/2026.csv` with **`releases_cut` x ≥ 8** and source field `run-NN-chained`.
+- **XmR prediction:** the row breaks Wheeler Rule 2 on `releases_cut` (8 > μ=4.1, ends 16-consecutive-below-μ string) without triggering Rule 1 (8 < UPL=18.5).
+- **Falsification:**
+  - **F1** trigger fires, `releases_cut` row x=0 → cut skill is the obstacle, not the trigger.
+  - **F2** trigger fires, 1 ≤ x < 8 → run-54 queue accounting was inflated.
+  - **F3** state qualifies but Step 10 exits early → pre-conditions over-strict.
+  - **F4** trigger fires when state was actually unsafe (publish 409, tag conflict, version-revert) → pre-conditions under-strict.
+- "No data yet" (no green main, or no queue) → not a fail; wait one cycle.
+
+### Landing path
+
+- **Mechanism:** `chore(release-merge): chain release-cut on green main with queued wave (Step 10)` — opened as a normal PR through `kata-release-merge`, *not* direct-to-main. Type prefix `chore` is in the existing allowlist (sidesteps Rank 2 docs-allowlist gap entirely).
+- **Branch:** `chore/release-merge-chain-release-cut` (to be created).
+- **Approval signal:** `plan:approved` not applicable (skill change is mechanical/protocol — request APPROVED review by staff-engineer or kata-agent-team).
+- **Self-merge note:** if I happen to be the one running `kata-release-merge` when this PR is up, the existing trust gate (top-7 / kata-agent-team) gates it normally — no special handling.
+
+### Verdict horizon
+
+- **First test cycle:** next scheduled `kata-release-merge` run after the PR merges. Best estimate: 2026-05-05 morning run.
+- **Verdict count:** **2 cycles** (1 cycle = first signal, 2 cycles = confidence). One green chain = encouraging; two green chains = confirm and leave Step 10 in.
+- **Next coaching session:** schedule for 2026-05-07 (after ≥2 cycles), or sooner if F1/F3/F4 fires (premature termination — fix and re-experiment).
+
+### Decision rule (next coaching review)
+
+| Observation | Action |
+| ----------- | ------ |
+| 2 chained runs, both x ≥ 8, xRule2 cleared | Confirm Step 10. Move to Rank 2 (docs allowlist) next. |
+| 1 chained run, x ≥ 8, await second cycle | No change; one more cycle. |
+| F1 (chained, x=0) | Revert Step 10. Pivot to inspecting cut skill internals. |
+| F2 (chained, 1 ≤ x < 8) | Keep Step 10. Re-audit run-54 queue accounting. |
+| F3 (state qualified, exited early) | Loosen pre-condition logic; re-test. |
+| F4 (chained unsafely) | Tighten pre-conditions; add the missed check. |
+| No qualifying state (red main / no queue) | Wait. Not a verdict. |
+
+### Memory write-back checklist
+
+- [x] This session entry appended to `wiki/release-engineer-2026-W19.md`.
+- [x] Run-54 metrics already in `wiki/metrics/kata-release-merge/2026.csv:25` and `wiki/metrics/kata-release-cut/2026.csv:29` (verified before session).
+- [ ] Step 10 PR opened against `kata-release-merge`. (Action item for next merge run.)
+- [ ] Outcome row appended to `wiki/metrics/kata-release-cut/2026.csv` post-experiment with source `run-NN-chained`.
