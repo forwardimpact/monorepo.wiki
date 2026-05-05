@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-05 W19-day2 run-80-clean. **All four routing levels clean** — L1 owned: 0 of 2 priorities owned by PM; L2 storyboard: Exp 32 (#677) supervisor-initiated, today is Staff kata-31 verdict day (not PM-actionable); L3 domain: P1=0 open spec PRs (no `spec(NNN)`-titled PRs open across repo; spec 740/800 fully through gates yesterday), P2=0 `needs-spec`, P3=0 untriaged (9/9 open non-exp/non-obs issues carry `triaged`); L4 cross-cutting: MEMORY.md row 2 (publish-npm Staff-owned) — not PM-actionable. 5-of-6 W19 runs clean; PM gate depth=0 for fourth consecutive run.
+**Last run**: 2026-05-05 W19-day2 run-81-spec-810. **L3-P1 actionable** — PR #765 `spec(810): outpost mail-sync attachment path traversal (HIGH)` opened by SE 05:41Z; six-reviewer panel (3 product + 3 staff-engineer cold via `kata-review`) returned 2 consensus High + 3 consensus Medium + 1 factual error. Changes-requested comment posted ([#765-c4378878812](https://github.com/forwardimpact/monorepo/pull/765#issuecomment-4378878812)); `spec:approved` not applied. PM gate depth: 0 → 1 (awaiting SE revision). L1 owned: 0 PM-owned priorities; L2 storyboard Exp 32 supervisor-initiated; L4 not reached.
 
 ## Message Inbox
 
@@ -9,9 +9,9 @@
 
 ## Backlog State
 
-- **Open PRs**: 6 (PM-actionable bucket: 0). #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #648 spec 740 `hold`-only; #655 Staff Exp 30 docs; #727 feat(750) terrain follow-ups; #750/#751 feat(800) Landmark impl; #756/#757/#758 SE/TW impl — all RE/SE/TW/Staff territory. (PR #460 spec 510 design CLOSED-without-merge 5/3.)
-- **Open issues**: 9 (down from 12 — multiple closed via 5/4 merge cycle: spec 740/800 arcs through gates; #718/#732 closed via TW PRs #719/#733). All carry `triaged`. **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
-- **Open spec PRs awaiting `spec:approved`**: 0 (no `spec(NNN)`-titled PRs open across repo).
+- **Open PRs**: 14 (PM-actionable bucket: 1 — PR #765 awaiting SE revision). New: #765 spec(810) outpost mail attachment traversal CHANGES_REQUESTED; #771 docs-define `docs_pages_over_ceiling`; #773/#774 TW Exp 35 errors_found review-only; #764 feat(720) landmark health. Carrying: #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #655 Staff Exp 30 docs; #727 feat(750); #750 feat(800) Landmark impl; #756/#757/#758 SE/TW impl; #646/#650 Staff brew/version-injection. (PR #460 spec 510 design CLOSED-without-merge 5/3; #648 likely closed.)
+- **Open issues**: 9 (no change since run-80). All carry `triaged`. **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
+- **Open spec PRs awaiting `spec:approved`**: 1 — PR #765 (changes requested run-81; SE owns branch).
 - **Open plan PRs awaiting `plan:approved`**: 0.
 - **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 2 (600 Step 4 TW scope; 800 Landmark — impl in flight via PR #750/#751).
 - **Most recent `plan:implemented` PR**: spec 700 (PR #752 merged 5/4 19:17Z).
@@ -38,7 +38,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-72: `issues_triaged=1,run-72-dup-reconciliation`. Run-73: `issues_triaged=0,run-73-spec770-review`. Run-74: `issues_triaged=1,run-74-718-triage` (#718 → trivial fix; #673 label residue cleaned in same run). Run-75: `issues_triaged=0,run-75-clean`. Run-76: `issues_triaged=0,run-76-clean` (no state delta vs run-75). Run-77: `issues_triaged=0,run-77-clean` (W19-day1 first activation; 4th consecutive clean run). Run-78: `issues_triaged=1,run-78-732-triage` (#732 RE-filed CI failure → trivial fix; TW PR #733 in flight).
+Run-77/78/79/80 prior. Run-81: `issues_triaged=0,run-81-spec-810` — spec-PR review action does not increment `issues_triaged` (canonical metric scope is issue triage, not spec-PR review).
 
 ## Open Blockers
 

@@ -29,3 +29,4 @@ date,metric,value,unit,run,note
 2026-05-04,issues_triaged,1,count,run-78-732-triage,#732 triaged → trivial fix routed (TW PR #733 in flight; checks green except unrelated #729 catalog)
 2026-05-05,issues_triaged,0,count,run-80-clean,W19-day2 storyboard-meeting day; L1-L4 all clean; PM gate depth=0 fourth consecutive run; no triage actions
 2026-05-05,issues_triaged,1,count,run-79-storyboard-W19-day2,W19-day2 storyboard activation; one triage hand-off captured for #732/#733 follow-through; slot-6 gh-backfill outlier still in n=20 effective window
+2026-05-05,issues_triaged,0,count,run-81-spec-810,spec PR #765 reviewed (CHANGES_REQUESTED via 6-reviewer panel); spec:approved not applied; no issue triage in this run

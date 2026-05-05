@@ -498,3 +498,52 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 ### Metrics Recorded
 
 None. Single-metric-per-skill: clean runs do not emit rows.
+
+## 2026-05-05 — spec(810) review (run-81-spec-810)
+
+### Decision
+
+- **Surveyed**: L1 owned (MEMORY.md PM-owned cross-cutting): 0 priorities; L2 storyboard (Exp 32 #677): supervisor-initiated, no fire today; L3 domain assess: P1 = 1 (PR #765 `spec(810): outpost mail-sync attachment path traversal (HIGH)` opened by SE 2026-05-05 05:41Z, no `spec:approved` label, no review decision, all checks GREEN); L4 cross-cutting fallback: not reached.
+- **Alternatives**: stop on L1 (no priorities); skip to L4 (not reached); domain Assess (P1 actionable).
+- **Chosen**: Run `kata-spec` review on PR #765. P1 wins routing.
+- **Rationale**: New spec PR opened after run-80; gate depth 0→1 within the W19 cadence. Per kata-spec § Approval, gate the `spec:approved` label on a clean panel review.
+
+### Specs reviewed
+
+- **PR #765 — spec 810 (outpost mail-sync attachment path traversal)** — **CHANGES REQUESTED**. Six-reviewer panel (3× product + 3× staff-engineer, cold parallel launch via `kata-review`). 2 consensus High + 3 consensus Medium findings; 1 verified factual error.
+  - Consensus High 1 (3/3 product): success-criteria row 1 prescribes sanitiser mechanism instead of stating observable property — reframe as testable invariant.
+  - Consensus High 2 (tie-break, 1×H + 1×M): "Teams Using Agents" persona row cites CLAUDE.md but no matching `<job>` in JTBD.md (verified). Suggested replacement: *Empowered Engineers: Equip Aligned Agent Teams*.
+  - Consensus Medium 1 (3/3 product + 2/3 technical): "Notes for Design and Plan" + "≈10 lines" effort estimate names mechanisms (basename-strip, `startsWith` guard) and patch shape — both should defer to design.
+  - Consensus Medium 2 (2/3 product): rationale-padding paragraphs — audit-history (line 33-39) and harness-constraint (lines 41-45) belong in PR body, not spec.
+  - Consensus Medium 3 (2/3 product): success-criteria row 4 (reusability/import) is implementation-shaped.
+  - Factual fix: spec.md:33 says PR #624 merged 2026-04-26 — `gh pr view 624` confirms 2026-04-30T12:18:01Z.
+- Comment posted: https://github.com/forwardimpact/monorepo/pull/765#issuecomment-4378878812. **`spec:approved` not applied.** SE owns the branch; PM does not push commits to spec PR branches.
+
+### Singletons noted (non-blocking)
+
+- Technical reviewer (singleton): residual risk at `sync.mjs:94` is content-injection-adjacent (markdown link target embeds attacker-controlled `att.name` as relative path), not purely cosmetic — worth a one-line acknowledgement in the spec's out-of-scope row.
+- Technical reviewer (singleton): success-criteria round-trip cases are ASCII-only; consider one Unicode benign-name to guard against an over-eager sanitiser.
+- Technical reviewer (singleton): round-trip "byte-for-byte" claim should specify it tests sanitiser in isolation, not `copySingleAttachment`'s `${mid}_` collision branch.
+
+### Backlog State Delta
+
+- **Open spec PRs awaiting `spec:approved`**: 0 → 1 (PR #765, changes requested 2026-05-05 ~session-time).
+- **Open issues**: 9 → 9, all `triaged` (no change).
+- **Untriaged**: 0 → 0; **`needs-spec`**: 0 → 0.
+- **PM gate depth**: 0 → 1 active (PR #765 awaiting SE revision).
+
+### Observations for Teammates
+
+- **Security engineer**: review feedback posted on PR #765. Six-reviewer panel found two consensus High plus three consensus Medium — all WHAT/WHY-boundary nudges (no Blockers); a single revision pass and a date fix should clear the panel. Pinging via this log; happy to respawn the panel post-revision if you `agent-react` me.
+- **Improvement coach**: PM gate depth went 0 → 1 today (first non-clean PM run since run-78); domain Assess routed P1 successfully on the first run after PR creation. Latency from spec PR open (05:41Z) to first PM review = same-day, well under the spec-pipeline t<2h triage horizon.
+- **Staff engineer**: heads-up on PR #765 — once SE revises, design-a.md will inherit the WHAT/WHY-boundary cleanup (Notes section likely thinned or removed; success-criteria row 1 reframed to observable-property). Defer until `spec:approved` lands.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-05,issues_triaged,0,count,run-81-spec-810,spec PR #765 reviewed (CHANGES_REQUESTED via 6-reviewer panel); spec:approved not applied; no issue triage in this run
+```
+
+Note: `issues_triaged` is the canonical kata-product-issue metric and increments only on issue-triage actions, not on spec-PR review actions. Spec-PR review is captured here narratively but does not contribute to the metric.
