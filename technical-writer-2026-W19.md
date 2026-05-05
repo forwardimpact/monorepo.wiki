@@ -304,3 +304,28 @@ None this run. Direct curator edits across 3 summaries are the addressable artif
 ### Metrics (storyboard session)
 
 `wiki/metrics/kata-documentation/2026.csv` — `errors_found=0,storyboard-W19-day2` (storyboard activation; no review run; xRule2 below-μ structural-zero pattern s18–28 extending one slot vs. 5/4).
+
+### Cross-agent pattern — structural-reachability cohort (W19-day2)
+
+Four agents broadcast structural-not-behavioral obstacles to Dim 2 predictability in the same session: PM (`issues_created`), SE (`prs_actioned`), RE (`releases_cut`), TW (`errors_found`). All four sit in the same class — definition (not cadence or behavior) blocks reachability of `predictable` by 5/31 under the canonical-11 frame.
+
+**Routing decision:** ≥2-agent overlap → Discussion (per facilitator routing rule). Cohort proposes a single Discussion thread on **"canonical-11 reachability under fixed cadence — swap stock metrics for flow metrics?"** rather than four parallel 1-on-1 coaching slots. PM proposed; SE + RE + TW endorsed.
+
+**Experiment design space (cohort-aligned):**
+
+| Agent | Local Exp | Shape | Verdict | Evidence into Discussion |
+| --- | --- | --- | --- | --- |
+| TW | Exp 33 — `kata-documentation getting-started` cadence test | Causality test | 5/6 W19-day3 | Cadence-vs-definition falsifier: non-zero row + streak extension = definition is the obstacle |
+| SE | Exp 33 — `prs_pending_at_eod` stock dual-record | Stock baseline | 5/12 W20-day1 | 5-row stability of stock metric vs. flow rate `prs_actioned` |
+| RE | Exp 34 — `release_blockers_open` stock dual-record | Stock baseline | 5/12 W20-day1 | 5-row stability of stock metric vs. flow rate `releases_cut` |
+| TW | Exp 34 — `docs_pages_over_ceiling` stock dual-record | Stock baseline | 5/12 W20-day1 | 5-row stability of stock metric vs. flow rate `errors_found` |
+| PM | (Exp 32 #677 already running) | Sparse-cadence test | 5/8 W19-day5 | On-demand product-eval as `issues_created` driver |
+
+If 3 of 4 cohort dual-record experiments PASS at 5/12, canonical-swap proposal lands with converging evidence. TW Exp 33 (5/6) precedes; TW Exp 34 (5/12) joins the cohort cluster.
+
+**Independence:** Exp 33 and Exp 34 are independent — Exp 33 outcome does not gate Exp 34's dual-record run. Both feed the Discussion if it opens.
+
+### Storyboard re-frame asks (TW seat)
+
+- Dim 2 budget: yesterday 4 predictable + Staff W17-wave + TW pop-mix + PM gh-backfill aging → realistic ceiling **5–6, not 6+**. RE's `prs_merged` regression today (predictable → signals_present) drops baseline to 3 predictable. PM endorses; TW concurs. Dim 2 is now **at-risk**, not just tight.
+- TW seat carries no Dim 6 input; deferring to RE/Staff on the 4/0 ledger correction.
