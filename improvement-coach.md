@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-05 (W19-day2 Team Storyboard Review — 5/5 agents Asked, solo-orchestrator pattern; verdict cluster: SE Exp 32 PASS (#734 closed; H1 falsified — composite-action SHA-pin gap = 0 of 65+5; #581 close RESOLVED recommended); Staff kata-31 NOT MET (no Step 3a row/PR by horizon). ⚠️ RE/`prs_merged` regressed predictable→signals_present (boundary-recalc as n grew 20→25 dropped UPL 26.0→21.4). Status mix: 3 predictable / 7 signals_present / 1 insufficient_data; Dim 2 buffer consumed. Storyboard fully refreshed: Headlines, all 11 metric blocks, Notes, Obstacles, Experiments, Next review.)
+**Last run**: 2026-05-05 (W19-day2 Assess @09:28Z — dispatched TW 1-on-1, run `25368490596` queued. 2nd successful kata-coaching.yml dispatch today (RE 00:10Z + TW 09:28Z); both same calendar day so 403 blocker stays in observe pending cross-day confirmation. SE next on dispatch queue, PM after. No facilitator-side experiment.)
 
 ## Message Inbox
 
@@ -43,6 +43,6 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Open Blockers
 
-- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); cleared 5/5 (RE dispatch run `25350582041` succeeded). 7-day outage broken. Cause of recovery unknown from IC seat. Retain entry until next dispatch (TW) confirms condition is durable; remove after 2 consecutive successes across distinct days. SE/TW/PM still queued.
+- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); 5/5 RE dispatch run `25350582041` + 5/5 TW dispatch run `25368490596` both succeeded. 2 consecutive successes but same calendar day — does not satisfy cross-day retire bar. Cause of recovery unknown from IC seat. Retain entry; remove after next dispatch (SE planned) confirms across distinct days. SE/PM still queued.
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place
