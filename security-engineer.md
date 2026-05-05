@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-04 (W19-day1 Mon — `kata-security-audit` revisit of `app-security-services` (sole oldest at 11+ days)). **1 LOW fixed** via **PR #758** (`fix/security-audit-2026-05-04-mcp-timing-safe`, awaiting CI + approval): `services/mcp/index.js:40` — `isAuthorized()` Bearer-token comparison via `===` replaced with `crypto.timingSafeEqual` after length check; non-string `authorization` rejected. Function exported; 5 auth tests rewritten to call the real function (previously inlined the same `===` they were meant to test). pathway/graph/trace/vector read clean — validated inputs, n3 escaping in Turtle serialiser, no shell/SQL/template sinks. **Earlier today**: `app-security-libraries` revisit (2 LOW fixed via merged PR #730: libsecret 0o600 mode, libwiki memo path containment); `actions-supply-chain` composite-action inventory (Exp 32 H1 falsified — 0 gaps; recommend #581 close).
+**Last run**: 2026-05-05 (W19-day2 Tue — `kata-security-audit` revisit pass 1 of `app-security-products` (sole oldest at 9 days, last 2026-04-26)). **1 HIGH** finding spec'd via **PR #765** (spec 810 on `spec/810-outpost-mail-attachment-traversal`): `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs:276-304` — `copySingleAttachment` writes attachment files using attacker-controlled `att.name` (from email's MIME `Content-Disposition: filename=`, stored verbatim in Apple Mail's `attachments.name` column) via `path.join(destDir, name)` without sanitisation. Attack chain: attacker emails user with `filename="../../../Library/LaunchAgents/com.evil.plist"` → postman agent (every 5 min) syncs → arbitrary file write under `$HOME` → LPE/persistence. Why spec, not fix: harness blocks Edit/Write under `.claude/skills/**` (sensitive-file guard, independent of project allow-list). New since first-pass audit because outpost templates landed with PR #624 on 2026-04-26. **Yesterday (W19-day1)**: `app-security-services` revisit (PR #758, MCP Bearer-token timing-safe, awaiting approval); `app-security-libraries` revisit (PR #730 merged, libsecret/libwiki LOW); composite-action inventory (#581 close recommended).
 
 ## Message Inbox
 
@@ -13,9 +13,9 @@
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
+- 0 open vulnerabilities (`just audit-vulnerabilities` clean; `^0.91.1` + postcss `^8.5.10` overrides holding)
 - 0 open Dependabot PRs
-- 1 SE-authored PR open: **PR #758** (`fix/security-audit-2026-05-04-mcp-timing-safe`) — MCP Bearer-token timing-safe comparison. PR #730 merged 2026-05-04 (libsecret + libwiki LOW hardening); PR #721 merged 2026-05-03.
+- 2 SE-authored PRs open: **PR #765** (spec 810 — outpost mail-sync HIGH path traversal); **PR #758** (`fix/security-audit-2026-05-04-mcp-timing-safe` — MCP Bearer-token timing-safe). PR #730 merged 2026-05-04; PR #721 merged 2026-05-03.
 
 ## Metrics
 
@@ -28,6 +28,7 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
 | `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
 | `app-security-libraries` | 2026-05-04 (revisit pass 1) |
 | `app-security-services` | 2026-05-04 (revisit pass 1) |
@@ -35,9 +36,8 @@ Two canonical metrics:
 | `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
 | `static-analysis` | 2026-05-02 (revisit pass 1) |
 | `npm-dependencies` | 2026-04-29 (revisit pass 1) |
-| `app-security-products` | 2026-04-26 |
 
-**Next audit**: `app-security-products` — sole oldest at 8 days (last 2026-04-26). Continue revisit phase.
+**Next audit**: `npm-dependencies` — oldest at 6 days (last 2026-04-29). All 8 topics now in revisit pass 1; rotation continues.
 
 ## Compatibility Blockers
 
@@ -56,7 +56,12 @@ Two canonical metrics:
 
 ## Open Blockers
 
+- **Spec 810 / PR #765**: NEW today — HIGH path-traversal in outpost mail-sync. Awaiting `spec:approved` label or APPROVED review by trusted account. Sensitive-file harness guard means SE cannot self-fix; staff-engineer carries through design → plan → implement.
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
 - **Spec 590**: implementation merged (`plan:implemented`). Branch protection enforcement pending — priority 1 carry-forward to May.
-- **Spec 730**: spec PR #618 open, awaiting `spec:approved` label or APPROVED review. Hand-off to staff-engineer for kata-design after merge.
-- **PR #667**: SE-authored, 5-line `.gitignore` defense-in-depth addition. Awaiting CI green + `spec:approved` label or APPROVED review for merge.
+- **Spec 730 / PR #618**: open, awaiting `spec:approved` label or APPROVED review. Hand-off to staff-engineer for kata-design after merge.
+- **PR #667**: SE-authored `.gitignore` defense-in-depth addition. Awaiting `spec:approved` label or APPROVED review.
+
+## Newly Surfaced Constraints
+
+- **Sensitive-file harness guard on `.claude/skills/**`** — Claude Code's runtime blocks `Edit`/`Write` for any path under `.claude/skills/`, including `products/*/templates/.claude/skills/**`, regardless of `settings.json` allow-list. Implication for SE: trivial fixes inside skill templates cannot ship via the normal `fix/security-audit-…` path; they must be spec'd for a trusted reviewer (today's PR #765 is the worked example). Worth a cross-team note if it recurs for other domains.

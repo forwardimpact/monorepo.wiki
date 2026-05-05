@@ -256,3 +256,116 @@ total, read in full.
 
 Single LOW fix on `fix/security-audit-2026-05-04-mcp-timing-safe` — independent
 branch from `main` per skill protocol.
+
+## 2026-05-05
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: PR #758 still awaiting approval (checks green). L2 storyboard: nothing due today. L3 domain: `just audit-vulnerabilities` clean (0 vulns); 0 open Dependabot PRs; coverage map sole-oldest is `app-security-products` at 9 days (last 2026-04-26). |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit `app-security-products` (oldest, and the topic that gained the most new surface since first pass: outpost templates landed 2026-04-26 with PR #624). (d) Report clean. |
+| **Chosen** | Audit `app-security-products` revisit pass 1 via `kata-security-audit`. |
+| **Rationale** | L3 wins per routing protocol (L1/L2 not actionable). Outpost templates were never end-to-end audited — basecamp→outpost rename (#624) merged the same day as the first pass, and template skills (sync-apple-mail, sync-apple-calendar, draft-emails, hyprnote-*, sync-teams, req-*) are net-new attack surface. |
+
+### Topic Audited: `app-security-products` (revisit pass 1)
+
+OWASP Top 10 sweep across all 6 products: outpost (deep, new), guide,
+landmark, map, pathway, summit (revisit). Deep-read 14 files in outpost
+templates; spot-checked changed files in pathway/map/summit since
+2026-04-26 (mostly Biome migration, JSDoc tightening, line-limit
+refactors — no new sinks).
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit-vulnerabilities` (npm path) | 0 vulnerabilities, 730 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs:276-304` — `copySingleAttachment` writes to `path.join(destDir, att.name)` without sanitisation. `att.name` originates from Apple Mail's `attachments.name` SQL column, which preserves the email sender's `Content-Disposition: filename=` header verbatim. A filename like `../../../Library/LaunchAgents/com.evil.plist` resolves outside `~/.cache/fit/outpost/apple_mail/attachments/<tid>/`. Postman agent runs sync every 5 min by default → arbitrary file write under `$HOME` → LPE/persistence at next login. | **HIGH** | **Spec'd** as spec 810 / PR #765 — harness's sensitive-file guard on `.claude/skills/**` blocks SE from applying the trivial-fix branch directly. Trusted reviewer carries through design → plan → implement. |
+
+#### Observations (not findings)
+
+- `socket-server.js:256-258` — Unix-domain socket created via `listen()` then
+  `chmodSync(0o600)`. TOCTOU window between bind and chmod; `~/.fit/outpost/`
+  is user-owned so practical exposure is microseconds. Defence-in-depth via
+  `process.umask(0o077)` before listen. Logged for future revisit.
+- `sync-helpers.mjs` and `sync-apple-calendar/sync.mjs` — SQL queries built
+  via string interpolation (`${tid}`, `${idList}`, `${sinceTs}`). All values
+  originate from local SQLite reads of the user's own DB or numeric Date
+  math. Not parameterised, but threat model excludes the local DB attacker.
+  Defence-in-depth refactor candidate; not security-critical.
+- `req-scan/scripts/state.mjs` — TSV writes via tab-joined string; agent-
+  supplied `name`/`source`/`id` containing literal `\t` or `\n` corrupt
+  format. Agent is the trusted writer here. Robustness, not security.
+- `update.js` (pathway) — `execFileSync("npm", ["install", "-g",
+  ` + "`@forwardimpact/pathway@${newVersion}`" + `])`. `newVersion` from bundle's
+  `package.json`. Array-form, no shell. Trust model: user already trusts
+  `siteUrl` configured in `~/.fit/data/pathway/standard.yaml`.
+- `extract-pptx.mjs` — custom ZIP central-directory parser; reads only,
+  never extracts to disk. No ZIP-slip surface.
+- `parse-emlx.mjs` — read-only MIME walker. No FS writes from parsed data.
+- `login.js` (guide) — OAuth PKCE with `randomBytes(32)` verifier, S256
+  challenge, `randomBytes(16)` state; `127.0.0.1` localhost callback only;
+  `execFile("open", [url])` array form. Clean.
+- `cors.ts` (map) — wildcard `Access-Control-Allow-Origin: "*"` with
+  `authorization` in allowed headers. **Already tracked in spec 560**;
+  status quo since 2026-04-26 first pass. No new finding.
+
+#### Coverage Map (post-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | **2026-05-05 (revisit pass 1)** |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+
+**Result: 8/8 topics now covered in revisit pass 1.** Next oldest is
+`npm-dependencies` at 6 days.
+
+#### Disposition
+
+- **Spec'd (1):** PR #765 — outpost mail-sync attachment path traversal
+  (HIGH). Spec 810 on `spec/810-outpost-mail-attachment-traversal`. Sub-
+  agent review panel run; 1 high + 2 medium addressed in second commit
+  (`deca28a0`).
+- **Observations (8):** logged above; no SE action required this cycle.
+
+#### Newly surfaced operational constraint
+
+The sensitive-file harness guard on `.claude/skills/**` means the SE's
+`fix/security-audit-…` trivial-fix path is unavailable for findings inside
+skill templates — including `products/*/templates/.claude/skills/**`,
+which is where outpost's mail-sync, calendar-sync, draft-emails, and
+hyprnote skills all live. Today's HIGH would normally have been a 10-line
+patch plus unit test on a fix branch. Instead it had to round-trip
+through spec → design → plan → implement. Recording in the summary's
+"Newly Surfaced Constraints" section so the rest of the team sees the
+amplification factor: any future SE finding inside a skill template
+incurs ~3× the lead time. If this recurs more than once a week, file a
+meta-spec to relax the guard for SE-authored security-grade patches.
+
+#### Outputs
+
+- Spec branch + PR: https://github.com/forwardimpact/monorepo/pull/765
+- Spec file: `specs/810-outpost-mail-attachment-traversal/spec.md`
+- Branch independence: branched from `main`, no dependency on PR #758.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | HIGH path traversal in outpost mail-sync (spec'd, PR #765) |
