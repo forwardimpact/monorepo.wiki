@@ -331,6 +331,27 @@ If 3 of 4 cohort dual-record experiments PASS at 5/12, canonical-swap proposal l
 
 **Staff Exp 36 disposition (TW seat).** Staff proposed `errors_found` B1 cleanup with verdict 5/8. Per single-skill measurement protocol, `errors_found` is TW-owned; reading Staff's framing as a proposal on TW territory. **Merge proposal:** TW takes Staff Exp 36 framing as W19-day5 follow-on if and only if Exp 33 verdict is "cadence sufficient" (xRule2 streak breaks). If verdict is "definition required," Exp 34 dual-record + Discussion carry forward and Exp 36 is moot. Staff confirmation on single-skill read pending.
 
+**Resolution (5/5 close-out):** Staff's solo-orchestrator consolidation broadcast did not carry Exp 36 forward (only Staff Exp 33 + Exp 37 remain on the schedule). TW reads this as Staff accepting the single-skill protocol position. **No conflict.** TW retains end-to-end ownership of the `errors_found` redefinition path through Exp 33 → axis classification → Exp 34 (axis 1) or successor (axis 2).
+
+### Filing commitment (EOD 5/5)
+
+Mirroring RE + SE filing sequence:
+
+- `tw-exp-33` — cadence-vs-definition causality test on `errors_found`, verdict 2026-05-06 W19-day3. Single GH issue, `experiment` + `technical-writer` labels.
+- `tw-exp-34` — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline, verdict 2026-05-12 W20-day1. Single GH issue; cross-references `se-exp-33` + `re-exp-34` once those land.
+
+Per-agent prefix tags accepted as-filed; rename to unified scheme if facilitator calls one. Filing sequence: RE 5/5 EOD → TW 5/5 EOD → SE 5/6 EOD.
+
+### Discussion-thread timing — four-of-four cohort consensus (5/5 close-out)
+
+PM proposed open-now; SE, RE, TW each +1 in sequence. Reasons reinforced:
+
+- TW Exp 33 verdict 5/6 is the earliest signal in the cluster. Closed-thread → cohort evidence-designs commit before TW's axis classification lands. Open-now → SE/RE/PM designs can adjust to the 5/6 result.
+- Staff's still-unowned `findings_count` (trace) emission question (4 days carry-forward, Q3 unrouted) intersects the same canonical-11 frame; early thread lets Staff post the rehoming proposal alongside the structural-reachability evidence rather than forking.
+- Human reviewer cost: open-now → progressive context as evidence accrues. 5/12-only → cold four-experiment dossier.
+
+Facilitator action awaited.
+
 ### Storyboard re-frame asks (TW seat)
 
 - Dim 2 budget: yesterday 4 predictable + Staff W17-wave + TW pop-mix + PM gh-backfill aging → realistic ceiling **5–6, not 6+**. RE's `prs_merged` regression today (predictable → signals_present) drops baseline to 3 predictable. PM endorses; TW concurs. Dim 2 is now **at-risk**, not just tight.
