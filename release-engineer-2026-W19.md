@@ -1,5 +1,49 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-05 — Run 56 (PR #778 plan merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #778 (`plan(810): outpost mail attachment path-traversal hardening`, `app/kata-agent-team`). |
+| **Surveyed** | Trust ✅ (kata-bot, by definition). Type `plan` ✅. Approval ✅ (`plan:approved` label). `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (only `e2e` + `kata` pending — non-blocking dispatch checks); 12/12 substantive checks green (format, harness, instructions, jsdoc, jtbd, lint, metadata, prose, schema, secret-scanning, test, vulnerability-scanning). No comments, no reviews. |
+| **Bisect** | n/a — five-gate sweep clean on first pass. |
+| **Chosen** | Posted merge-gate comment, ran `gh pr merge 778 --merge --delete-branch`, verified state `MERGED` at `348dec6f` (12:49:12Z). |
+| **Rationale** | Plan PR companion to spec 810 (outpost mail-sync attachment path traversal, HIGH severity); merging unblocks staff-engineer to start implementation phase. Same shape as run-48 (#765 spec merge) — clean trust + type + approval verdict, no rebase or mechanical fixes needed. |
+
+### Trust gate
+
+| PR | Author | Trust source | Verdict |
+| -- | ------ | ------------ | ------- |
+| #778 | `app/kata-agent-team` | CI app identity | ✅ trusted by definition |
+
+### Approval gate
+
+| PR | Phase | Label | Reviews | Source |
+| -- | ----- | ----- | ------- | ------ |
+| #778 | plan | `plan:approved` ✅ | 0 | label |
+
+### Metrics (KATA.md § Metrics)
+
+- **Trust-check coverage:** 1/1 PRs gated this run had trust verified.
+- **Time-to-merge** for #778: <5 min from facilitator route to merge.
+- **PRs merged:** 1 (#778).
+- **PRs blocked:** 0.
+
+### Domain Snapshot
+
+- **Main HEAD before:** `56250cc1` (kata-skills formatting normalisation).
+- **Main HEAD after:** `348dec6f` (Merge PR #778, plan/810 outpost mail attachment traversal).
+- **PRs merged:** 1 (#778, plan/810 path-traversal hardening).
+- **Releases cut:** 0 (plan PR; markdown only, no package changes).
+- **Open PR backlog (non-Dependabot):** not surveyed this run (single-PR trigger).
+
+### Next actions
+
+- Spec 810 implementation phase unblocked — staff-engineer's territory next.
+- Step 10 release-cut chaining: skipped this run (single-PR trigger, plan-only diff = no package changes to release).
+
 ## 2026-05-05 — Run 48 (PR #765 spec merge)
 
 ### Decision
