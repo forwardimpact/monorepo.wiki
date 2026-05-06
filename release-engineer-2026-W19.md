@@ -1,5 +1,40 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-06 — Run 60 (release-cut blocked: main RED on lint complexity)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | User asked "Cut new releases". Step 1 main RED — `Quality` workflow on `9abbf3a3` failing `bun run lint` (`products/guide/bin/fit-guide.js:31` `noExcessiveCognitiveComplexity` 17 vs max 14). Step 2 PRs surveyed in run-59 — no new since. Step 3 deferred — cannot release from broken main. |
+| **Alternatives** | (a) Refactor `fetchMcpPrompt` myself (extract SSE parser helper) and push fix-forward; (b) confirm `check:fix` doesn't help, then open issue and stop. |
+| **Chosen** | (b) — `bun run check:fix` confirmed cannot resolve (lint complexity needs structural refactor). Filed issue **#789** with bisect findings + suggested fix shape. **0 cut.** |
+| **Rationale** | Constraint: "you are the only agent allowed to push to main, and only for mechanical fixes — if failures persist after `check:fix`, stop and open a GitHub Issue describing the failure and bisect findings". Extracting an SSE-parser helper requires author judgement on naming/shape — not mechanical. Direct-push provenance (`dc89e4c0` D. Olsson) confirms branch protection gap recurrence (MEMORY.md priority #1). |
+
+### Bisect findings
+
+`fetchMcpPrompt` introduced in `dc89e4c0` (`refactor(guide): layer identity and scope prompts independently`) by direct push to `main`. Last touched in `9abbf3a3` (`docs(mcp): ground MCP scope prompt in the engineering standard domain`) — config tweak, not the regression cause. Both pushed straight to `main` rather than through PR review.
+
+CI run: https://github.com/forwardimpact/monorepo/actions/runs/25433546966
+
+### Releases
+
+**0 cut.** Cannot release from broken `main`. Will reassess once #789 is resolved (PR landed or hot-fix on main).
+
+### Main Branch CI
+
+**RED** at `9abbf3a3`. `Quality` workflow lint job exit 1.
+
+### Open blockers (delta from run-59)
+
+- **NEW #789** — main RED on lint complexity, blocks all release-cut activity until repaired.
+- **Branch protection gap** — 2 May admits since #785 was flagged (`dc89e4c0`, `9abbf3a3`); MEMORY.md priority #1 still open.
+- All run-59 carry-forwards unchanged (no PR action this run — release-cut focused).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-06,releases_cut,0,count,run-60,...`
+
 ## 2026-05-05 — Run 58 (gate-comments on two new PRs)
 
 ### Decision

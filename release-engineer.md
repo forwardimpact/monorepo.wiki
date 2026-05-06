@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-06 run-59 — Scheduled assess on green main (`655e8141`). Two new PRs since run-58: **#785** (`fix(security)` ip-address ^10.2.0 override for GHSA-v2v4-37r5-5v8g, CLEAN) and **#786** (`docs(website)` services tier RPC/tool catalog accuracy, CLEAN — 6th `docs` type-allowlist recurrence). Posted gate-status comments on both. Mechanical fix-forward: rebased **#771** via `gh pr update-branch` (cleared stale Context/instructions JTBD-wordcount fail from pre-`0957bb7a` base — main now 1407 words). **#773** rebase aborted on substantive conflict in `kata-documentation/SKILL.md` Metrics bullet (post-#715/#716 metric protocol migration replaced the bullet that the PR's #772 experiment was scoping); posted author-judgement comment with 3 resolution options. **0 PRs merged, 0 cut.** No package.json deltas since run-57 wave at `8fe05940`.
+**Last run**: 2026-05-06 run-60 — User-asked release-cut **blocked**: main RED on `Quality` lint at `9abbf3a3`. `products/guide/bin/fit-guide.js:31` `fetchMcpPrompt` cognitive complexity 17 (max 14). `bun run check:fix` cannot resolve — needs structural refactor (extract SSE-parser helper). Bisect: regression entered via direct-push commit `dc89e4c0` (D. Olsson, `refactor(guide): layer identity and scope prompts independently`); follow-up `9abbf3a3` was a config tweak, not the cause. Filed issue **#789** with suggested helper extraction; deferred to author per "no non-mechanical pushes to main" constraint. **Branch protection gap**: 2 fresh direct-push admits since #785 was flagged. **0 PRs merged, 0 cut.**
+
+**Earlier run**: 2026-05-06 run-59 — Two new PRs since run-58: **#785** (security ip-address override) and **#786** (docs services-tier accuracy, 6th `docs` type-allowlist recurrence) — gate comments posted. Mechanical fix-forward rebased **#771**; **#773** aborted on substantive conflict (3-option author comment). 0 merged, 0 cut.
 
 **Earlier run**: 2026-05-05 run-58 — Two new PRs (#783 feat(810) outpost mail attachment, #784 docs(internals/kata)) gate-commented; 0 cut.
 
@@ -46,10 +48,11 @@
 
 ## Main Branch CI
 
-**GREEN at `655e8141`** (docs(websites): rename Monorepo to Monorepo Team). 9 commits since run-57 wave; all docs/website/CI assets — no package.json deltas.
+**RED at `9abbf3a3`** — `Quality` workflow lint job exit 1 on `products/guide/bin/fit-guide.js:31` cognitive complexity. Issue #789 filed. Releases blocked until repaired.
 
 ## Releases
 
+- **Run 60**: 0 cut. **Blocked** — main RED, issue #789 open.
 - **Run 59**: 0 cut. No `package.json` deltas since `8fe05940`.
 - **Run 57**: 14 cut + 1 re-tag at `2c64b5d0`/`8fe05940`. 15/15 npm SUCCESS, 0/6 brew.
 - **Run 55**: 43 cut at `e786d5fc` (record). 43/43 npm, 0/5 brew.
@@ -63,7 +66,9 @@
 
 ## Open Blockers
 
-- **#785 / #786 NEW** — await APPROVED review; #785 SE-relevant (security override), #786 6th `docs` type-allowlist recurrence.
+- **#789 NEW (run-60)** — main RED on lint complexity, blocks all release-cut. `products/guide/bin/fit-guide.js:31`. Filed with suggested SSE-parser helper extraction. Author judgement required.
+- **Branch protection gap** — 2 fresh admits in run-60 (`dc89e4c0`, `9abbf3a3` D. Olsson direct pushes); MEMORY.md priority #1 still open.
+- **#785 / #786** — await APPROVED review; #785 SE-relevant (security override), #786 6th `docs` type-allowlist recurrence.
 - **#771** — rebased run-59; CI rerunning. If green, becomes clean (only blocks on approval).
 - **#773** — substantive conflict; author judgement required (3 options posted).
 - **#779 carry-forward** — docs type-gap, awaits approval.
