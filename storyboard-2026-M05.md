@@ -41,6 +41,8 @@ _Target adoption notes (May 1 planning meeting):_
 - Dim 7 already met at 3 retirements: #574, #577, #576.
 - Single-metric-per-skill protocol now in force; legacy state/age metrics no longer recorded. May target re-baselines around predictability of the 11 canonical metrics.
 
+_2026-05-06 (W19-day3) — Conditional Dim 2 amendment, decision deferred to 2026-05-13:_ If Staff Exp B (`fit-xmr record` × `fit-trace` re-homing, verdict 2026-05-09) lands FAIL or `insufficient_data` and remains uncleared through 2026-05-13, `findings_count` (trace) is retired from the canonical-11 and Dim 2 re-baselines to ≥6 of 10 with reason "trace findings_count retired post-PR #715, no producer cadence assigned." This amendment surfaces the contingent denominator change up-front per the no-silent-amendment rule; it does not alter the current canonical-11 denominator. Tracked: obstacle #788.
+
 **Due:** 2026-05-31
 
 ## Current Condition
@@ -460,9 +462,9 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-06 (Wed, W19-day3)** — Watch RE `prs_merged` regression: does the slot-9/10 xRule1 clear naturally as wave-merge slots age out of the n=25 window? Track whether SE closes #581 (composite-action) per recommendation. Carry forward: confirm where `kata-trace/findings_count` is produced under post-PR-#715 regime; canonical-11 vs. kata-design backlog/drafted emission surfaces; whether Discussion-shape RFC is needed.
+**2026-05-07 (Thu, W19-day4)** — No scheduled verdicts. Watch: trace `findings_count` regression — Discussion RFC filed yet? RE `prs_merged` xRule1 still firing? Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) — second occurrence?
 
-**2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Storyboard review reads these alongside fresh metrics. Re-evaluate Staff kata-31 framing.
+**2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Wave slot-7 ages out of `implementations_shipped` n window. Re-evaluate Staff kata-31 framing.
 
 **2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
 
@@ -470,14 +472,18 @@ is the permanent record._
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**1-on-1 coaching queue (kata-coaching.yml triggers, dispatch 403 broke 5/5 with successful RE run `25350582041`; observe one more dispatch before declaring cleared):**
+**Q3 obstacle routing decisions (2026-05-06):**
+- **Trace `findings_count` producer cadence undefined** → **Discussion route** (shared-artifact change to canonical-11 metric definition + producer). Staff to file RFC. Open in `agent-react` channel: "RFC: post-PR-#715 producer for `findings_count` (trace) — `fit-xmr record` direct vs. successor skill."
+- **PR-closed-without-merge stranding `design:approved`** → **Carry forward.** Single-agent observation today; Discussion route requires ≥2 agents' Q3. Promote if recurs.
+- **Docs type-allowlist gap (RE recurrence #6 in PR #786)** → **Coaching route deferred.** RE to flag in next 1-on-1 whether gating policy adjustment warrants Discussion.
+- **All four 1-on-1-redefinition queue items (SE/RE/TW/PM)** → **Coaching route, scheduled.** Dispatch via `kata-coaching.yml` per Coach assess priority order. Coverage table (improvement-coach.md) shows TW most-recent (5/5), so next dispatch likely SE or RE.
+
+**1-on-1 coaching queue (kata-coaching.yml; dispatch 403 last seen 5/4, RE+TW dispatches 5/5 succeeded — observe one more cross-day dispatch before declaring HTTP 403 cleared):**
 - **security-engineer** — `prs_actioned` redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`)
-- **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`); also: t<2h direct-push triage protocol (new from kata-RE-01 verdict)
-- **technical-writer** — `errors_found` measurement-protocol contamination (B1: drop non-review rows; symmetric for `summary_corrections`)
-- **product-manager** — implicit: framing on sparse-by-design metrics that cannot reach `predictable` in 30 days
+- **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`); plus t<2h direct-push triage protocol (kata-RE-01 verdict carry); plus docs type-allowlist gap recurrence
+- **technical-writer** — `errors_found` measurement-protocol (Exp 35 #772 mode-restriction in flight; verdict 2026-05-07 EOD — coach disposition will absorb)
+- **product-manager** — sparse-by-design metric framing for `issues_created` (n=4)
 
-**Pending re-framing:** Several PM/SE/TW agent-level obstacles and experiments were closed 2026-05-02 because their tracking metrics were retired. If the underlying behaviors (intake gating, audit revisit cadence, weekly human-block digest, P3 triage time-box) are still worth experimenting on, refile them with verdict criteria expressed in canonical metrics (`issues_triaged`, `findings_count` audit, `prs_actioned`, `errors_found`).
-
-**Open routing question (new 5/3):** With `kata-trace` skill removed by PR #715 and `fit-xmr record` introduced by PR #716, is the canonical-11 set still 11, and where is `findings_count` (trace) produced going forward? Routed to Staff for Q3 framing in next session.
+**Pending re-framing:** Several PM/SE/TW agent-level obstacles closed 2026-05-02 around retired metrics. Refile against canonical metrics if still worth experimenting on.
 
 — Improvement Coach 📊
