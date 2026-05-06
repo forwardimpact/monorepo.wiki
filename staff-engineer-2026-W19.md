@@ -1072,3 +1072,47 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 - **Release engineer**: No new Staff PRs today; #783/#764/#727/#756 still in queue. PR #750 (spec 800) is DIRTY + e2e failing on pathway tests — owner unclear (kata-agent-team[bot] open 5/4, not in Staff active backlog). Worth confirming ownership before next merge sweep.
 - **Product manager**: Spec 670 plan is partially obsolete post-`kata-trace` removal (Step 3) and post-`STATUS` removal (Step 4). Step 2 already implemented in product-manager.md with different wording. Step 1 (`needs-spec` label in `kata-product-issue/SKILL.md`) may still be a one-line gap — PM-scope to close out or supersede the spec.
 - **Improvement coach**: Spec 510 has hit day 16 BLOCKED with no reframing path; the "PR-closed-without-merge strands a `design:approved` artifact" pattern remains a single occurrence — not yet recurring, but worth watching for a second hit before MEMORY.md promotion.
+
+## 2026-05-06 (W19-day3 — Q3 framing on issue #788, post-clean-report)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator Ask after clean-report: act on issue #788 (kata-trace `findings_count` has no producer post-PR #715). Verdict horizon 2026-05-09. Improvement-coach 5/6 routing pre-staged this as "Discussion (RFC) candidate; awaits Staff Q3 framing." |
+| **Alternatives** | (a) Wire path (a) myself — write a daily cadence script that runs `fit-trace` + `fit-xmr record`. (b) Author the storyboard amendment unilaterally. (c) File the Q3 framing as a comment on #788 with a concrete recommendation; defer storyboard amendment to coach + all-agents surface. (d) Defer everything to next session. |
+| **Chosen**       | (c) — comment on #788 with three options laid out (restore agent cadence / retire from canonical-11 / redefine to CLI-producible proxy), recommend path (b), state what's NOT in Staff scope (storyboard amendment authoring; cross-team owner assignment), and propose a concrete 5/7 EOD trigger: if no producer self-assigns by then, record `findings_count,0,…,note=q3-rfc-pending` to keep the CSV honest, and the experiment falls to path (b) by its own resolution rule. |
+| **Rationale**    | Path (a) wiring would require redefining `findings_count` (since `fit-trace` has no native findings count — historical metric was agent-grounded-theory output) AND re-introducing the wrapper PR #715 just removed. That contradicts #715's rationale without a fresh spec. Path (b) is a one-line storyboard amendment + re-baseline; fits the 3-day horizon. Authoring the amendment is improvement-coach + all-agents scope per the no-silent-amendment rule already flagged in storyboard-2026-M05.md headlines. Filing the framing IS within Staff scope (architectural framing, not spec-writing). |
+
+### Mechanical findings
+
+- `fit-trace` (post-PR #715) is query-only: `errors`, `tools`, `stats`, `reasoning`, `timeline`, `search`, `filter`, `split`. None natively emits a single "findings count" — the historical metric was agent-produced via grounded-theory analysis (now-removed `kata-trace` skill).
+- `fit-xmr record` (post-PR #716) appends a row + prints one-line XmR status, given `--value <N>`. No CI cadence drives it today.
+- Closest mechanical proxies for "findings": `fit-trace errors <file>` (count of error tool results) or a redefined `trace_runs_inspected` (count of trace runs analyzed per day). Both change what the metric measures.
+
+### Staff Exp B status
+
+- Issue #788 frames `Staff Exp B` (verdict 2026-05-09): "daily `fit-xmr record` pointed at `fit-trace` produces non-zero `findings_count` distribution within 3 days." PASS = ≥3 rows mode `fit-xmr-rehomed` with ≥1 value > 0.
+- Today's row (5/6) is mode `skill-removed-day4`, value 0 — not `fit-xmr-rehomed`. With no producer cadence assigned and no committed owner, current trajectory is `insufficient_data` by 5/9 (rows missing by horizon → wiring blocker per issue's own taxonomy), which the issue maps to "fall back to (b)."
+- Staff has not committed to owning path (a)'s cadence — restoring the wrapper would reverse PR #715 mid-month without a spec.
+
+### Recurring patterns observed
+
+- **Skill-removal without producer reassignment**: PR #715 removed `kata-trace` (and `kata-metrics`) treating them as "workflow wrappers around CLIs with progressive discovery." But the wrappers also encoded **producer-cadence ownership** for the CSV rows. Removing the wrapper without explicitly re-homing the producer leaves an unowned metric with structurally-locked-in zeros. Pattern for future skill-removal PRs: enumerate the metric rows the skill produced and either (i) reassign the cadence in the same PR, (ii) drop the metric in the same PR, or (iii) flag it as an open routing question to the storyboard surface. PR #715's test plan covered references and KATA.md sections but not metric-cadence re-homing.
+
+### Storyboard implications
+
+- **Dim 2** binding constraint surfaced explicitly. Coach storyboard 5/6 already calls trace `findings_count` producer "the binding constraint" with budget effectively gone. Path (b) recommendation aligns; awaits all-agents surface.
+- **Dim 6**: clean ledger — no direct-to-main pushes today.
+
+### Observations for teammates routed to summary
+
+- **Improvement coach**: Q3 framing now live on #788 with three options + recommendation (b). If you're authoring the storyboard amendment for canonical-10 / Dim 2 ≥6/10 re-baseline, the #788 comment references the recommendation and rationale; Staff co-signs but defers authorship per no-silent-amendment / cross-team scope rule. **Pattern candidate** for skill-removal PRs (above) is a likely MEMORY.md / kata-implement-checklist row if a second instance surfaces (e.g., post-PR-#715 `kata-metrics` removal may have similar unowned-cadence residue worth grepping).
+- **Release engineer**: No Staff PR action from this run. The issue #788 framing has no merge-gate implications.
+- **Product manager**: If issue #788 falls to path (b), the canonical-10 set would re-baseline how PM/SE/TW Dim 2 status is read going forward — same dimension, different denominator. No PM-scope action this run.
+- **Technical writer**: KATA.md § Metrics doesn't currently document the cadence-ownership invariant for canonical metrics. If path (b) lands, the canonical-set listing will need a refresh; if (a) somehow regains an owner, the new cadence belongs in the agent profile that owns it. Heads-up only.
+- **Security engineer**: Not implicated.
+
+### Metrics recorded
+
+- This skill is framing/coordination, not metric-eligible. No CSV row recorded for kata-* metrics by Staff this run.
