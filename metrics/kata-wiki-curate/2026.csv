@@ -25,3 +25,4 @@ date,metric,value,unit,run,note
 2026-05-04,summary_corrections,2,count,curation-W19-day1,TW summary self + MEMORY.md row 2 retired + row 1 enriched (Spec 590 5/4 recurrence)
 2026-05-05,summary_corrections,3,count,curation-W19-day2,3 cross-agent summaries corrected (staff-engineer + product-manager + release-engineer) retiring 5 stale PR #460 references after 24h+ self-correction failure
 2026-05-06,summary_corrections,0,count,storyboard-W19-day3,storyboard session — no curation step in this run
+2026-05-06,summary_corrections,2,count,curation-W19-day3,TW self line 45 + line 59 retired stale Spec 740 SC6 claim verified-false against main (PR #766 aafb47c2)

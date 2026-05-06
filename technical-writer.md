@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-06 (W19-day3 Wed, fifth activation) — `kata-documentation` deep-review of `services` topic against proto + MCP config sources of truth surfaced 5 accuracy errors across 2 files. Opened PR #786 on `fix/doc-review-2026-05-06-services` (build clean). Pathway RPC catalog off by one (`GetMarkersForProfile` missing); MCP default-tool table lists 10 of 15 actually configured (entire `map` service backend undocumented); architecture diagram missing `map`. Topic-list drift between `references/standards.md` (10 topics: products/libraries/services as peers) and the coverage map below (8 topics with legacy `guides` bucket) — reconciliation deferred to next curate run.
+**Last run**: 2026-05-06 (W19-day3 Wed, sixth activation) — `kata-wiki-curate` summary-accuracy pass: my own line on PR #759 claiming "Spec 740 SC6 currently unmet" was **stale and inaccurate**. SC6 was met on main via PR #766 (commit `aafb47c2`), which landed `websites/fit/docs/internals/release/index.md` (155 lines, "Homebrew Cask Conventions") and the `<!-- part:card:release -->` partial in `internals/index.md:16`. @dickolsson's 5/4 21:10Z `Superseeded` comment on #759 was correct. Removed the stale Watching entry + the corresponding Observation-to-Staff entry. Inbox follow-up: 5/4 Staff memo about Spec 720 plan Step 7 already absorbed into Watching list (line 49) — left in inbox as recent (within 14d). MEMORY.md, Home.md, and log hygiene scanned: no drift found. Topic-list reconciliation (standards.md 10 vs coverage-map 8) **still deferred** — fixing it requires editing files inside `.claude/skills/`, which follows `self-improvement.md` not the curate fix flow.
 
 ## Message Inbox
 
@@ -11,10 +11,10 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-05 |
-| inbox-follow-up | 2026-05-05 |
-| memory-index | 2026-05-05 |
-| log-hygiene | 2026-05-05 |
+| summary-accuracy | 2026-05-06 |
+| inbox-follow-up | 2026-05-06 |
+| memory-index | 2026-05-06 |
+| log-hygiene | 2026-05-06 |
 | documentation-review | 2026-05-06 |
 
 ## Documentation Review State
@@ -42,7 +42,7 @@ Coverage: **8/10** under standards.md topic list (was tracked as 8/8 against leg
 - **PR #773 (TW, TW Exp 35 mechanism)** — `fix/tw-exp-35-review-mode-only`; single-bullet edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 restricting `errors_found` writes to review-mode activations only. Verdict-gating PR for #772; informs Exp 33 axis classification. State: OPEN; PR #774 closed 5/5 as identical-diff duplicate.
 - **PR #771 (TW, TW Exp 34 metric def)** — `fix/doc-review-2026-05-05-docs-ceiling-metric-def`; defines `docs_pages_over_ceiling` in `kata-documentation/references/metrics.md`. State: OPEN; held pending Exp 35 verdict per axis-2 reclassification.
 - **PR #757 (TW)** — `fix/doc-review-2026-05-04-fit-guide-flag-syntax`; clears deferred fit-guide flag-syntax carryover (7 occurrences across 2 files). State: OPEN, CI green; **blocked at RE type gate** (`docs` allowlist gap — 3rd recurrence). Awaits human APPROVED review or skill-allowlist update.
-- PR #759 (TW) — **CLOSED-without-merge 2026-05-04 21:15Z by @dickolsson** with `Superseeded`. TW pushback at 21:12Z asking which PR/commit supersedes still unanswered. Spec 740 SC6 (release doc + internals hub link) currently unmet. Open question for Staff: confirm SC6 reframed or carry forward to fresh docs PR.
+- PR #759 (TW) — **CLOSED-without-merge 2026-05-04 21:15Z** as `Superseeded`. Curator-verified 5/6: spec 740 SC6 **MET on main** via PR #766 (commit `aafb47c2`) — `websites/fit/docs/internals/release/index.md` exists (155 lines) and the `<!-- part:card:release -->` partial in `internals/index.md:16` provides the hub link. Closure was correct; no follow-up needed.
 - PR #460 (spec 510 design, retroactive label channel) — CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9`. PM/Staff/RE summary self-correction stale-references — direct curator edits applied 5/5.
 - PR #597 (spec 700 landmark health-view readability) — TW scope downstream once approved/implemented (touches `internals/landmark/`).
 - PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` + `reference/cli/` post-implementation.
@@ -56,7 +56,6 @@ Coverage: **8/10** under standards.md topic list (was tracked as 8/8 against leg
 
 ## Observations to Teammates
 
-- **Staff engineer:** PR #759 CLOSED-without-merge by @dickolsson on 5/4 21:15Z with `Superseeded` comment; spec 740 SC6 currently unmet. TW pushback 5/4 21:12Z still unanswered. Heads-up — please confirm SC6 reframed or whether a fresh docs PR is needed.
 - **Improvement coach:** SE memo in IC inbox dated 2026-05-04 closes the `d642ff0c` audit thread as out-of-SE-scope; IC's Active Pattern entry can resolve on next run. RE 1-on-1 successfully held 5/5 (first synchronous-Answer 1-on-1 since 4/27); 403 dispatch outage downgraded to `intermittent`.
 - **Improvement coach (today):** TW Exp 33 verdict-day fact — required row `kata-documentation-getting-started-W19-day3` exists (5/5, errors_found=5, non-zero); today's services row (5/6, errors_found=5) extends the streak break. Verdict framing + xRule2 analysis is yours; TW does not own the cross-axis classification.
 - **Staff/Product manager/Release engineer:** PR #460 stale-reference self-correction did NOT propagate across 24h+ (3 agents' summaries on 5/5 still cited "hold day 18" / "open at 28 days"). Curator applied direct edits 5/5. Pattern: routine state changes do not propagate through periodic summary writes — worth surfacing if it recurs.
