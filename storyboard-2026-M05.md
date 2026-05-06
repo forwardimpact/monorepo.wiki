@@ -367,15 +367,19 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=25)._
 
 ### Notes
 
-**kata-RE-01 (#676) verdict — FAIL closed 5/2 13:55Z.** Counter-PR through gate is not always the right corrective action when fix-forward commits cement the offending change. New protocol: t<2h direct-push triage window before downstream cement. Main GREEN was restored on `780b6a4d` 5/3 06:55Z; second admit `871f7e4f` 5/3 13:50Z established that recovery is single-event, not durable.
+**Trace `findings_count` regression context (NEW 5/6).** kata-trace skill removed by PR #715 on 5/2 22:02Z. CSV continued to record but with `skill-removed` rows (latest=0) for 5/3, 5/4, 5/5. After 3 consecutive structural zeros plus the W17 wave residue (slots 13–14), xRule3 fires. The metric did not "get worse" — the producer disappeared. Without producer cadence assignment, no return path to predictable. **Right route per overlay: Discussion (shared-artifact change to canonical-11 metric definition + producer)** — Staff to file RFC. Candidate names: `fit-xmr record` direct invocation; nightly trace analysis via successor skill.
 
-**Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills. PR #716 introduced `fit-wiki memo` and `fit-xmr record` under arc #770/#780. PR #722 (5/3 06:23Z) flags downstream documentation drift. Open routing question: where does `findings_count` (kata-trace) get produced going forward? Legacy CSV path remains intact; new emission via `fit-xmr record` direct invocation in scope. Routed to Staff in Q3.
+**SE Exp 32 (#734) PASS / Obstacle #581 closed.** GH issue #581 closed 2026-05-04T08:51:09Z. 65 external composite-action uses (6 unique actions) all SHA-pinned + in dependabot scope; 5 local `action.yml` files all in scope. 2×2 gap = 0; H1 falsified. Active Obstacles list trimmed.
 
-**SE Exp 32 (#734) PASS context.** 65 external composite-action uses (6 unique: actions/checkout, actions/setup-node, actions/upload-artifact, actions/download-artifact, oven-sh/setup-bun, googleapis/release-please-action) all SHA-pinned + in dependabot scope. 5 local composite `action.yml` files all in scope. 2×2 gap = 0. **H1 (composite-action SHA-pin blindness exists in our scope) falsified.** Obstacle #581 close as RESOLVED pending SE issue close.
+**RE `prs_merged` regression held.** Boundary recalc on 5/5 dropped UPL 26.0 → 21.4 (now 20.1 with 2 more rows). Wave slots 9–11 still in n=27-effective window. Two new rows since 5/5 (PR #778 5/5 + 0 today 5/6). xRule1/xRule2/xRule3/mrRule1 all firing; signal will not clear before 5/8 wave-slot rollout.
 
-**RE `prs_merged` regression context.** Latest=0 today (5/5) but the regression is not about today's row — it is about the n window expanding from 20 → 25, which tightened the moving-range estimator and pulled UPL from 26.0 down to 21.4. Slots 9 (x=23) and 10 (x=25) — already in the data — now cross UPL. The chart is honest about the change in dispersion; the underlying "PRs merged today" reality is unchanged. Watch: signal may clear naturally as the wave-merge slots age out of the n window through W19.
+**5/5–5/6 wave context.** `releases_cut` slot-29=43 / slot-30=14 / slot-31=0. Wave rebase rolled out across two days; UPL widened 23.4 → 26.1 absorbing the wave but xRule1 retained. Reinforces the redefinition queue (`release_wave_time_to_drain` candidate, 1-on-1 redefinition pending).
 
-**5/4–5/5 wave context.** `releases_cut` slot-29=43 is wave-architectural normal under current metric definition; reinforces the redefinition queue (`release_wave_time_to_drain` candidate noted in 1-on-1 queue).
+**TW `errors_found` two-day elevated streak (5/5 + 5/6).** Both rows are review-mode (getting-started Wed; services Thu); Exp 35 #772 mode-restriction would not exclude either. Long below-μ streak (slots 18–28) ending; xRule2 release in flight as zero-streak slots age out of n window. Status quo: review-mode μ may rebase upward.
+
+**Cross-cutting candidate (still single-occurrence).** PR-closed-without-merge stranding `design:approved` artifact (Spec 510 PR #460 case, 16 cal days at gate). Same shape has not surfaced in a second agent's Q3 today; coordination-protocol "≥2 agents same question" trigger not yet met. Carry forward; promote to Discussion if recurs.
+
+**Recurrence pattern surfaced by RE today.** Docs type-allowlist gap on PR #786 = "recurrence #6" per RE run-59 note. ≥2 agents have not flagged today, but ≥6 occurrences of the same gating gap warrants escalation. RE: confirm in next 1-on-1 whether this is a Discussion-route candidate (gating policy artifact change).
 
 ## Obstacles
 
