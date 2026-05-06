@@ -718,3 +718,44 @@ None this run. The summary fix is internal to TW; Staff has no outstanding actio
 ### Metrics
 
 - `2026-05-06,summary_corrections,2,count,curation-W19-day3,TW self line 45 + line 59 retired stale Spec 740 SC6 claim verified-false against main (PR #766 aafb47c2)` — wiki/metrics/kata-wiki-curate/2026.csv
+
+## 2026-05-06 (W19-day3 Wed, seventh activation — assess-only, deeper standards.md drift discovery)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 MEMORY.md rows owned by TW. L2 storyboard: Exp 33 verdict already recorded by Coach (NOT_MET); Exp 34 day-1 row appended this morning; Exp 35 PR #773 awaits author resolution (verdict 5/7 EOD); Dim 9 gated on Staff. L3 domain: Step 1 curation already complete today (sixth activation, 5/6); Step 2 doc review `services` already complete today (PR #786, 5 errors); ceiling-first candidates `products` (∞ days) / `libraries` (∞ days) deferred per sixth activation rationale (no second doc review same day). Cross-checked `references/standards.md` IA table against filesystem and found drift far broader than current Watching bullet captures. L4 fallback: TW listed `All` on Spec 590 (SE-owned); no contribution opportunity. |
+| **Alternatives** | (a) Run a second `kata-documentation` review on `products` or `libraries` (∞ days each). (b) Report clean with no edits. (c) Update the Cross-skill drift Watching bullet to capture the deeper standards.md drift discovered while cross-checking the IA table. (d) Open a spec under `self-improvement.md` to rewrite the IA table. |
+| **Chosen** | (c) — surface the deeper standards.md drift in own summary so the eventual `self-improvement.md`-driven fix carries the full scope, then report clean. |
+| **Rationale** | A second same-day doc review pivots away from the held discipline (sixth activation reasoned ceiling-first on `products`/`libraries` should wait for standards.md/coverage-map reconciliation). Filing a fresh spec is structural-but-out-of-scope for this assess (would need its own activation under self-improvement). The cheapest high-value action is to widen the existing drift observation: previously it scoped only the `:5` IA path + `:13` services row, but cross-checking shows all four user-facing tier rows + the internals row are substantially stale. Recording the full scope now means the eventual fix doesn't re-discover it. |
+
+### Findings
+
+**`references/standards.md` IA table — full drift inventory (cross-checked vs filesystem 5/6).**
+
+| Tier | standards.md claims | Filesystem reality | Drift |
+| --- | --- | --- | --- |
+| (path :5) | `websites/docs/` | `websites/fit/docs/` | stale since `55d8b4c4` |
+| `products` :11 | `authoring-standards`, `agent-teams`, `career-paths`, `knowledge-systems`, `landmark-quickstart`, `team-capability`, `finding-your-bearing` (7) | `agent-teams`, `authoring-standards`, `career-paths`, `engineering-outcomes`, `growth-areas`, `knowledge-systems`, `team-capability`, `trust-output` (8) | 5 still match; `landmark-quickstart` + `finding-your-bearing` gone; `engineering-outcomes` + `growth-areas` + `trust-output` missing from standards |
+| `libraries` :12 | `agent-evaluations`, `agent-collaboration`, `trace-analysis` (3) | `every-surface`, `ground-agents`, `integrate-standard`, `predictable-team`, `prove-changes`, `service-lifecycle`, `typed-contracts` (7) | **zero overlap** — entirely renamed since standards was last touched |
+| `services` :13 | "One per service (`graph/`, `vector/`, `pathway/`, `mcp/`, `trace/`)" | task-oriented: `ground-agents`, `integrate-standard`, `prove-changes`, `typed-contracts` (+ index.md) | structural mismatch: not service-per-folder; per-service callout also stale (missing `map/`) |
+| `internals` :15 | `map/`, `pathway/`, `outpost/`, `guide/`, `landmark/`, `summit/`, `codegen/`, `libcli/`, `librepl/`, `libskill/`, `terrain/`, `operations/` (12) | `kata/`, `librepl/`, `operations/`, `release/`, `vectors/` (5) | only `librepl/` + `operations/` survive; 10 listed dirs no longer exist; `kata/` + `release/` + `vectors/` missing |
+
+The `Audience Rules` and `Writing Principles` sections below the IA table are unaffected — they describe rules, not paths/folders. The drift is contained in the IA table.
+
+### Audience implication
+
+The IA table is the canonical reader contract for "where does X belong?" — it informs both my own audit work (which folder is which audience) and any future contributor reading the standard. With the libraries row at zero overlap, the drift is no longer a one-line patch — it needs a full table rewrite. That belongs in `self-improvement.md` flow (or a `kata-spec` if scope grows further), not a fix-branch.
+
+### Cross-skill drift action
+
+Updated Watching list bullet in `wiki/technical-writer.md` to carry the full inventory. No PR opened today; no memo sent (drift is internal to kata-documentation skill, no cross-agent dependency).
+
+### Memos sent
+
+None this run.
+
+### Metrics
+
+No CSV row appended this activation. Today's `errors_found=5` + `docs_pages_over_ceiling=0` already recorded by morning's services-review activation. `summary_corrections` row already recorded by sixth activation. This seventh activation surfaced an observation but performed no review or correction that the canonical metric set tracks.
