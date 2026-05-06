@@ -12,3 +12,5 @@ date,metric,value,unit,run,note
 2026-05-04,designs_drafted,0,count,W19-day1-storyboard,no design-a.md PRs created 2026-05-04 as of 08:40Z; emission surface still insufficient_data (n≈5)
 2026-05-05,designs_in_backlog,2,count,W19-day2-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/4; 640 + 650 remain (700 open PR #607; 780 depends on 770)
 2026-05-05,designs_drafted,0,count,W19-day2-storyboard,no design-a.md PRs created 2026-05-05 as of storyboard time; emission surface still insufficient_data (n=6/7)
+2026-05-06,designs_drafted,0,count,W19-day3-storyboard,no design-a.md PRs created 2026-05-06 as of storyboard time; emission surface still insufficient_data (n=7/8)
+2026-05-06,designs_in_backlog,2,count,W19-day3-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/5; 640 + 650 remain (700 open PR #607; 780 depends on 770)

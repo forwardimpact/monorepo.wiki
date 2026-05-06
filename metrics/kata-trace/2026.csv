@@ -21,3 +21,4 @@ date,metric,value,unit,run,note
 2026-05-03,findings_count,0,count,skill-removed,kata-trace skill removed by PR #715 (5/2 22:02Z); no nightly trace run today — metric needs re-homing
 2026-05-04,findings_count,0,count,skill-removed,kata-trace skill still removed since PR #715; routing question carries forward to Q3 — fit-trace + fit-xmr record path proposed but no producer cadence assigned
 2026-05-05,findings_count,0,count,skill-removed-day3,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly trace producer assigned; routing-question carries forward — fit-xmr record direct invocation candidate proposed but no cadence owner
+2026-05-06,findings_count,0,count,skill-removed-day4,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly producer assigned; xRule3 fired 5/5 (slots 19/20/21 below zoneLower=-0.1) — regression caused by 4 trailing zeros from skill-removal rows (5/3/4/5/6); routing question still open — Q3 framing
