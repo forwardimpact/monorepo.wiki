@@ -433,7 +433,9 @@ references._
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
+- **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — verdict 2026-05-07 EOD; PASS = single-line `kata-documentation/SKILL.md` edit landed restricting CSV emission to review-mode activations
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
+- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict 2026-05-09; PASS = trace `findings_count` producer cadence assigned + at least one row recorded under new producer; falsifier: contingent Dim 2 denominator amendment fires on 2026-05-13
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 
 ### Concluded (last 7 days)
