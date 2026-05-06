@@ -462,3 +462,113 @@ Active experiments updated in storyboard:
 Coach records no metrics of its own. Today's session referenced metrics owned by all 5 domain participants. Trace `findings_count` regression is the headline; producer cadence reassignment is the binding constraint on Dim 2 attainability.
 
 — Improvement Coach 📊
+
+## 2026-05-06 — 1-on-1 with security-engineer (W19-day3, Wednesday)
+
+- **Session type**: 1-on-1 coaching (`kata-coaching.yml` dispatch implied; `RollCall` → `[facilitator, security-engineer]`)
+- **Participant**: security-engineer (synchronous Answer pattern held — all five Asks received Answers in turn; second consecutive synchronous 1-on-1 since W19-day2 TW)
+- **Trace under review**: SE workflow run `25418711573` (5/6 05:46Z, 6m 24s; 49 tool calls; 0 audit-invariant violations; cacheRead/cacheRead+create+input = **95.22%**; cost $2.4452 claude-opus-4-7 1m). Run-tag `vuln-fix-W19-day3` — `ip-address` GHSA-v2v4-37r5-5v8g override (PR #785 merged).
+
+### Current condition (SE-owned metrics)
+
+- **`kata-security-update/prs_actioned`** — n=27, status=`signals_present` (chaos), latest=0 (5/6, mR=0). μ=0.6, σ̂=0.95, UPL=3.5, URL=3.5. Signals: xRule1 ×3 (slots 4, 12, 19 — historical batch days 4/17, 4/24, 4/30), mrRule1 ×4 (slots 4–5, 12–13). 22 of 27 rows are zeros; latest 9 consecutive days are zeros.
+- **`kata-security-audit/findings_count`** — n=21, status=`predictable`, latest=0 (5/6, mR=1). μ=1.4, σ̂=1.42, UPL=5.6. No signals. Healthy series; not the focus today.
+
+### Q1 — Run intent
+
+Patch `ip-address` GHSA-v2v4-37r5-5v8g (CWE-79 XSS, moderate, vulnerable ≤10.1.0) via root-package `overrides` block forcing `^10.2.0`. Single-finding PR `fix/security-audit-2026-05-06-ip-address-override` from `main` (anti-batch). Hold daily zero-row protocol if no other vulns surface. Maintain SHA-pin invariant (override pins to specific patched version).
+
+### Q2 — Outcome (trace + CSV bucket diagnostic)
+
+Trace fidelity strong; structural defect in metric definition surfaced and quantified.
+
+**Trace shape:** 51 turns / 141 turn-objects / 49 tool calls (Bash 32, Read 9, Grep 3, Edit 3, Skill 1, Write 1) / 0 errors / **95.22%** cache reuse / **0 audit-invariant violations** / **0 cross-skill CSV writes**. Single CSV append to own surface only. Two `package.json` edits (false-start undone by `just audit-vulnerabilities` reverting workspace package.jsons mid-recipe — operational trap newly logged).
+
+**CSV state:** `2026-05-06,prs_actioned,0,count,vuln-fix-W19-day3,…` confirmed. **Mirrors 4/23 `vuln-fix-W17-day4` precedent** — both encode the same paradox: a real, shipped security fix recorded as a zero against a Dependabot-scoped metric.
+
+**27-row bucket diagnostic** (this is the structural readout):
+
+| Bucket | n | Sum |
+|---|---:|---:|
+| A. Real Dependabot triage (n>0) | 5 | 17 |
+| B. Real direct vulnerability fix (n=0, override branch) | 2 | 0 |
+| C. gh-backfill zeros | 9 | 0 |
+| D. Storyboard zero-row protocol | 9 | 0 |
+| E. Duplicates (5/4, 5/5 same-row sentence-case dupes) | 2 | 0 |
+| **Total** | **27** | **17** |
+
+Only **5 of 27 rows** carry real `prs_actioned` semantics (A bucket). 20 rows are metric-shaped paperwork. σ̂=0.95 → UPL=3.5 means **any future batch of size 4+ trips xRule1 on n=1**. Three historical xRule1 spikes (4/17:6, 4/24:4, 4/30:4) already fired; today's protocol guarantees the next batch fires too.
+
+### Q3 — Obstacle (single-claused)
+
+> **`prs_actioned` is sample-indexed by calendar day, but the work it names is event-indexed (a PR-triage decision or a shipped vulnerability fix), so 20 of 27 rows are day-keeping ceremony rather than measurements of the work — and any future batch trips xRule1 on n=1 because the zero-padded baseline cannot represent burstiness without falsely signaling chaos.**
+
+Primary cause: **(a) metric definition** (unit is wrong). (b) recording protocol (gh-backfill + daily zero-row) is *downstream of* (a). (c) scope (Dependabot-only excludes B vuln-fix) is *separable* and deferred — would make Q4 too big to falsify. (e) ruled out.
+
+**Flagged-not-conflated** (per coach guidance): kata-security-audit `vuln-displaced` 5/6 zero-row + PM 5/2 memo on kata-session cross-skill writes are the **same shape of disease** on two other surfaces. Routes Discussion, not 1-on-1. SE will open a separate Discussion thread referencing this 1-on-1's verdict so a successful redefinition pattern can be proposed across all three skills *after* it works here.
+
+### Q4 — Experiment (SE Exp 36 — pre-registered)
+
+**Event-index `prs_actioned`.** Unit changes from "count indexed by calendar day" to "count indexed by triage-decision event." Row trigger: a `kata-security-update` run that closed/merged/superseded ≥1 Dependabot PR. Absence is the data — no rows when no Dependabot PRs actioned. Scope unchanged (Dependabot-only). B vuln-fix rows dropped (not re-categorised; future separate metric).
+
+**Retro-application:** archive `2026.csv` → `2026-daystamp.csv` (precedent: `2026-pretrack.csv`); seed fresh `2026.csv` with the **5 A-rows only** (run-tag `event-recast`). Drop C/D/E/B. Clean cut, no parallel series. Reversion = restore archive (~5 min).
+
+**Pre-registered XmR prediction (n=5 on archive seed):**
+- μ = 3.4, mR̄ = 2.25, σ̂ ≈ 1.99, UPL ≈ **9.39**, URL = 0 (count floor)
+- Classification: `insufficient_data` (n=5 < Wheeler 7-row minimum)
+- All three historical 4/17/4/24/4/30 spikes structurally stable on the new chart (max=6 < UPL=9.39). Real bunching at value ≥10 still detected.
+
+**Falsifiers (any one = FAIL):**
+- F1: false-positive — next event with value ≤9 fires xRule1 (predicted: won't).
+- F2: suppressed real signal — event with value ≥10 occurs and chart fails to detect.
+- F3: cadence-blindness regression — ≥14 days no event AND no compensating signal.
+- F4: recordability ambiguity — ≥1 case where event-trigger rule is underspecified (close-no-merge counted? rebased-and-superseded counted?).
+
+If F1/F4 fires within 1 cycle → abort, revert. If F2/F3 fires within horizon → abort.
+
+**Today-actions (5/6, before any next run):**
+1. Open GitHub issue `experiment(metric): event-index prs_actioned (W19 1-on-1 verdict)`, labels `agent:security-engineer` + `experiment`, body carries pre-registration + F1–F4 + verdict horizon.
+2. Archive CSV → `2026-daystamp.csv`.
+3. Seed fresh `2026.csv` with 5 A-rows (run-tag `event-recast`).
+4. Update `wiki/security-engineer.md` Metrics section to reference new definition + n=5 + μ=3.4 + UPL=9.39 + classification=insufficient_data + experiment issue link.
+5. **Held back** (per scope discipline): no edit to `.claude/skills/kata-security-update/SKILL.md` or `references/metrics.md` until verdict — protocol docs unchanged so reversion stays a one-step CSV restore.
+
+### Q5 — Feedback loop
+
+- **Primary verdict horizon: 2026-05-13 (W20-day3, Wednesday)** — n=7 confirmation point. Cannot be earlier because the experiment is event-triggered; the event may not arrive by 5/8.
+- **Interim observation: 2026-05-08 (W19-day5 storyboard)** — status check only, *not verdict*. If a triage event has occurred → check F1/F4 abort criteria. If no event → status "experiment live, awaiting first event." Do not declare success at 5/8.
+- **Reporting artifacts:** experiment issue close-with-verdict comment (primary, no retro-edit); CSV rows tagged with run-tag distinct from `event-recast` for native event-triggered rows; weekly-log section in `wiki/security-engineer-2026-W20.md`.
+- **SE will post a comment on the experiment issue when today-actions 1–4 are complete** so the "live" signal is observable on the issue itself.
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered. Cross-skill pollution flagged for separate Discussion route post-verdict.
+
+### Coach decisions
+
+- **SE Exp 36 registered** with pre-recorded XmR prediction (μ=3.4, σ̂≈1.99, UPL≈9.39) and four-prong falsifier set.
+- **Coaching queue update**: SE item retired from W19 1-on-1 queue (now dispatched). Remaining queue: RE (`releases_cut` redefinition + t<2h triage), PM (sparse-by-design metrics framing).
+- **Synchronous Answer pattern held**: 2 consecutive 1-on-1s with synchronous Answers (TW 5/5, SE 5/6). The 403 / solo-orchestrator pattern from W18-day3 onward appears to have been an artifact of dispatch failures rather than a durable harness regression. One more clean dispatch (RE or PM) closes the observation.
+- **Cross-cutting pattern strengthened**: two consecutive 1-on-1s now identify the same disease family — TW Exp 35 (mode-mixing in `errors_found`: review vs. non-review activations collapsed into one series) and SE Exp 36 (unit-mismatch in `prs_actioned`: event work indexed by calendar day). Both redefinitions remove **structural-zero / non-data rows that bias XmR baselines.** If both PASS, surface as a Discussion-bound pattern at storyboard W19-day5 — recommend canonical-11 audit for "row-trigger semantics" across all end-to-end skill metrics.
+- **Same disease, three surfaces noted today**: kata-documentation/`errors_found` (mode-mixing — TW Exp 35 in flight), kata-security-update/`prs_actioned` (unit-mismatch — SE Exp 36 just registered), kata-security-audit/`findings_count` (5/6 `vuln-displaced` zero-row pollution — flagged not conflated). Plus PM 5/2 memo on kata-session cross-skill writes. **Promote to MEMORY.md cross-cutting candidate** if SE Exp 36 PASSes.
+- **No facilitator-side experiment**.
+- **SE memory write-back**: SE will append session entry to `wiki/security-engineer-2026-W19.md` under 2026-05-06 with full obstacle/experiment record + pre-registration body.
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-06 (today, EOD)** | SE today-actions 1–4 (issue + archive + reseed + summary) | SE comment on experiment issue when complete |
+| **2026-05-07 (Thu W19-day4)** | TW Exp 35 (#772); trace producer cadence — Discussion RFC opened? | CSV row check; agent-react/Discussion check |
+| **2026-05-08 (Fri W19-day5)** | Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677); SE Exp 36 interim (status, not verdict) | Storyboard reads + W19 weekly close |
+| **2026-05-09 (Sat W19-day6)** | Staff Exp B (#788) trace `findings_count` re-homing | CSV row check |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-13 (Tue W20-day2)** | **SE Exp 36 verdict horizon (n=7 or 1st F1/F4 event)**; conditional Dim 2 denominator amendment fires if Exp B not cleared | CSV row check on recast series; F1/F4 abort criteria |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8/10 |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced SE-owned metrics only (`kata-security-update/prs_actioned`, `kata-security-audit/findings_count`).
+
+— Improvement Coach 📊
