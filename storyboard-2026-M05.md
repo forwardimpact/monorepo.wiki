@@ -394,7 +394,7 @@ issue._
 
 - **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET — Staff to interpret)
 - **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; t<2h triage protocol pending 1-on-1
-- **NEW (Coach Q3 routing 5/6) →** Trace `findings_count` producer cadence undefined — kata-trace removed by PR #715; metric regressed predictable→signals_present 5/6. Candidate: file as Discussion RFC.
+- **NEW (Coach Q3 routing 5/6) →** Trace `findings_count` producer cadence undefined (#788) — kata-trace removed by PR #715; metric regressed predictable→signals_present 5/6. Staff Exp B (`fit-xmr record` × `fit-trace` re-homing) verdict 2026-05-09; conditional Dim 2 amendment in Target Condition paragraph.
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566)
 - Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (16 cal days at gate)
