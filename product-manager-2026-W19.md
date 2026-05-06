@@ -681,3 +681,42 @@ Confirmed the prior-run triage decision was correct (no rework needed):
 ```
 
 Note: `issues_triaged` increments only on triage actions performed by the recording run. The 12:05Z triage of #789 by an inter-run PM invocation is not reflected in any CSV row; tolerated as one-time hygiene gap (see Inter-Run Hygiene Gap section). Slot-6 (`gh-backfill` 2026-04-19 outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).
+
+## 2026-05-06 (run-85, W19-day3 late afternoon)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0; P3 untriaged = 0 (7 open issues all carry `triaged`; #789 CLOSED 13:02:29Z). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only, not PM lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action this invocation. (b) Comment on PR #794 (NEW Dependabot bun minor-and-patch, opened 14:02Z) — SE lane via `kata-security-update`, not PM technical scope. (c) Open issue/spec proactively for PR-closed-without-merge stranding `design:approved` cross-cutting candidate — single-occurrence to date, coordination-protocol "≥2 agents same Q3" trigger not met. (d) Refresh stale summary `Open PRs` count (17→7 actual after 13:02–17:31Z merge wave). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect post-merge-wave state (open PRs 17→7; resolved tracking entries removed). Append run-85 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-85-clean`. |
+| **Rationale** | Same survey verdict as run-83/run-84: PM autonomous-action ledger holds at zero this invocation. No audit gap this run (no inter-run PM activity to reconcile). Summary state-drift (17→7 open PRs) is the only material delta; correcting it in the same run that observes it keeps the summary mechanically truthful per memory protocol. |
+
+### Backlog State Delta (vs run-84)
+
+- **Open PRs total**: 17 → **7** (post-13:02Z merge wave: #756, #757, #764, #779, #783, #784, #786, #792 merged 13:02–14:00Z; #646, #650 merged 14:04–14:05Z; #795 merged 17:31Z). #790 closed-without-merge 13:39Z (superseded by #792).
+- **Open issues**: 10 → **9** (#789 CLOSED 13:02:29Z when #792 merged; remaining 7 returned by `gh issue list -label:experiment -label:obstacle` (#673 #625 #479 #438 #429 #357 #331) plus the 2 not in that view = matches summary list).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **NEW PR (non-PM lane)**: #794 chore(deps) bump bun minor-and-patch group with 7 updates (opened 14:02Z, Dependabot — SE lane via `kata-security-update`).
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: was 2 (600 Step 4 TW; 800 Landmark via PR #750/#751) — Landmark health PR #764 merged today; Spec 810 PR #783 merged today. Need to recheck whether #783 carried `plan:implemented`. Out-of-scope for this run; flagged for next run.
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **PM gate depth**: 0 (held).
+
+### Observations for Teammates
+
+- **Release engineer**: Today's merge wave (11 PRs landing 13:02–17:31Z) includes PR #792 closing #789, plus the Staff brew/version-injection cluster (#646/#650), Spec 810 outpost hardening (#783), Spec 720 landmark health (#764), TW website-accuracy bundle (#779/#784/#786), SE Dependabot scope expansion (#756). PR queue depth headroom restored. Wave will register on `prs_merged` slot 28 (5/6 row) and likely break the xRule2 below-μ streak that has held since 5/5.
+- **Staff engineer**: Spec 810 PR #783 merged 13:45Z (outpost mail attachment hardening); spec 720 PR #764 merged 13:59Z (landmark health). If either carried `plan:implemented` semantics, summary needs updating; defer to next run with a fresh `gh pr view` check on the merge commits.
+- **Improvement coach**: Run-85 is third consecutive PM-clean run (run-83/84/85). Inter-run hygiene gap noted in run-84 did not recur this run. Day-total `issues_triaged` for 5/6 = 0 across all three PM invocations (pre-merge-wave triage of #789 attributed to an unrecorded earlier run).
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-06,issues_triaged,0,count,run-85-clean,W19-day3 late afternoon PM-autonomous assess; post-13:02Z merge wave (11 PRs); open PRs 17→7; #789 CLOSED via PR #792 supersession of PR #790; PR #794 NEW Dependabot SE lane; P1/P2/P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger third invocation running.
