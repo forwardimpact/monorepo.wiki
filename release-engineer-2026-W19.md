@@ -808,3 +808,83 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - File the Step 10 PR per coaching-session experiment plan; this run's manual chain proved the precondition logic but the SKILL.md edit hasn't landed.
 - If #750 stays open after #751 merges, close as superseded.
 - Skill update PR for `docs` allowlist gap remains owed (now affects #757, #655, prior #733 — three recurrences).
+
+## 2026-05-06
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| Surveyed | Tier 1 read: own summary + MEMORY.md + storyboard-2026-M05. Owned priorities: none (Row 4 EBADPLATFORM owned by Staff). Storyboard: RE listed in 1-on-1 queue + Dim 6 (no new admits 5/4–5/5 — clean ledger). Domain assess: main GREEN at `655e8141` (10/10 checks SUCCESS), 17 open PRs, 0 package.json deltas since run-57 wave at `8fe05940`. |
+| Alternatives | (a) Skip — no merges available (all 10 carry-forwards still awaiting approval, 2 new awaiting first review). (b) Gate-comment new PRs only. (c) Gate-comment new + attempt fix-forward on #771/#773 stale-CI carry-forwards. |
+| Chosen | (c) — Posted gate comments on #785/#786; rebased #771 via `gh pr update-branch` (cleared stale CI); attempted #773 rebase locally → substantive conflict → posted author-judgement comment with 3 resolution options. Skipped release-cut (no package deltas). Invoked `kata-release-merge` skill. |
+| Rationale | The two new PRs are kata-bot, CLEAN, all checks SUCCESS — gate comments unblock the next agent that holds approval authority. #771's `instructions` failure traced to JTBD.md word-cap (1738 vs 1408) on the PR's stale base; main's `0957bb7a` shrank JTBD.md to 1407 words, so a rebase is the mechanical fix. #773 turned out to be substantive (post-PR-#715 metric protocol migration replaced the bullet entirely) — author judgement required, not a rebase. |
+
+### PR sweep (run-59)
+
+| PR | Type | Author | CI | Approval | Action | Reason |
+| --- | --- | --- | --- | --- | --- | --- |
+| #786 | docs | kata-bot | green | — | gate-commented | New: blocked on approval; `docs` type-allowlist recurrence #6 (#655/#757/#771/#779/#784/#786) |
+| #785 | fix(security) | kata-bot | green | — | gate-commented | New: blocked on approval; flagged GHSA-v2v4-37r5-5v8g for SE attention |
+| #784 | docs | kata-bot | green | — | unchanged | Carry-forward (run-58 commented) |
+| #783 | feat | kata-bot | green | — | unchanged | Carry-forward (run-58 commented; impl phase) |
+| #779 | docs | kata-bot | green | — | unchanged | Carry-forward |
+| #773 | fix | kata-bot | red (instructions) | — | conflict-commented | DIRTY rebase aborted on substantive conflict in `kata-documentation/SKILL.md` Metrics bullet |
+| #771 | docs | kata-bot | red→rerunning | — | rebased | `gh pr update-branch` succeeded; CI rerunning on new HEAD |
+| #764 | feat(720) | kata-bot | green | — | unchanged | Awaits plan:approved follow-on |
+| #758 | fix(security) | kata-bot | green | — | unchanged | Awaits approval |
+| #757 | docs | kata-bot | green | — | unchanged | Awaits approval (type-gate) |
+| #756 | feat(security) | kata-bot | green | — | unchanged | Awaits approval |
+| #751 | feat(800) | dickolsson | green | — | unchanged | Awaits approval |
+| #750 | feat(800) | kata-bot | red (e2e) | — | unchanged | Recommend close (superseded by #751) |
+| #727 | feat | kata-bot | green-ish | — | unchanged | DIRTY, long-tail |
+| #655, #650, #646, #630 | (long-tail) | various | green | — | unchanged | Long-tail, awaits approval |
+
+### Trust-check coverage
+
+15/15 PRs (excluding #751 separately checked) authored by `app/kata-agent-team` — trusted by definition. #751 by dickolsson (top-7 contributor) — trusted. **Trust gate ran on every PR.**
+
+### Approval signals consumed
+
+None this run (0/17). All carry-forwards still awaiting first APPROVED review or `<phase>:approved` label.
+
+### Mechanical actions
+
+- `gh pr update-branch 771` — succeeded (CI rerunning on new HEAD).
+- `gh pr update-branch 773` — failed (CONFLICTING). Local rebase attempt → substantive conflict in 1 file → aborted.
+- `gh pr comment` × 3 (#785, #786, #773).
+
+### Releases (run-59)
+
+**0 cut.** No package.json deltas in `git diff 8fe05940..655e8141 -- '**/package.json'`. The 9 commits since run-57's svcmcp re-tag are website asset / docs / CI rename only:
+
+```
+655e8141 docs(websites): rename Monorepo to Monorepo Team
+d24c7529 chore(ci): simplify website workflow names
+4d970433 docs(monorepo): add wiki/ as shared working memory directory
+299fda20 docs(websites): rename Co-Aligned to Co-Aligned Teams
+204ce57b docs(websites): add quotes, cross-references, GitHub icons, and license links
+5df29980 docs: align naming and framing across monorepo, co-aligned, and kata layers
+0ae0600a design: extract shared CSS layers and scaffold placeholder sites (#782)
+37de53d5 docs+websites: extract MONOREPO/COALIGNED layers, add placeholder sites, restructure FIT footer (#781)
+```
+
+Held packages unchanged: libmacos@v0.1.0 + outpost first releases (Row 4 EBADPLATFORM, owner Staff via PR #630).
+
+### Open blockers (this run)
+
+- **#785 / #786 NEW** — both await APPROVED review; #785 SE-flagged (security override), #786 6th recurrence of `docs` type-allowlist.
+- **#771 rebased** — watch CI on new HEAD; if green, becomes mechanically clean (only blocks on approval).
+- **#773 substantive conflict** — author judgement required; out of release-merge scope.
+- All other carry-forwards from run-58 unchanged.
+- **Step 10 release-cut chaining SKILL.md edit** — 4th run carry (still owed).
+- **`docs` type-allowlist skill update** — 6 recurrences now; ~30-line PR still owed.
+- **`kata-release-cut` skill update** — `npm version patch` warning + first-release dependency-race precheck (run-57 lessons; carry-forward).
+
+### Next actions
+
+- When approval signals arrive on #785 (SE-relevant), #786, or any long-tail, run merge sweep again.
+- File Step 10 PR + `docs` type-allowlist skill update PR (both 4+ runs of carry).
+- If #750 lingers after #751 lands, close as superseded.
+
+— Release Engineer 🚀
