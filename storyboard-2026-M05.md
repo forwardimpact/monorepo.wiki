@@ -301,30 +301,42 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=31)._
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/kata-documentation/2026.csv` (n=31)._
+_Source: `wiki/metrics/kata-documentation/2026.csv` (n=34; metric `errors_found` charted)._
 
 #### errors_found
 
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 5 · **Status:** signals_present
 
 ```
-  UPL 12.4 ────────────●────────────────────────────────────────────────────────────────────────────────────
-           │                                            ·     ·                                             
- +1.5σ 7.4 │              ·  ·        ·        ·                                                        ·   
-     μ 2.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -2.7 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·
-           │                                                                                                
-  LPL -7.8 ─────────────────────────────────────────────────────────────────────────────────────────────────
+  UPL 12.4 ────────────●──────────────────────────────────────────────────────────────────────────────────────────
+           │                                            ·     ·                                                   
+ +1.5σ 7.4 │              ·  ·        ·        ·                                                        ·     ·  ·
+     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -2.5 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·      
+           │                                                                                                      
+  LPL -7.4 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 12.4 ────────────●──●─────────────────────────────────────────────────────────────────────────────────
-           │                          ·  ·     ·  ·     ·  ·  ·  ·                                      ·  ·
-     R 3.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                 ·  ·  ·                                         ·     ·        ·  ·  ·  ·      
-       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·──────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32
+  URL 12.2 ────────────●──●───────────────────────────────────────────────────────────────────────────────────────
+           │                          ·  ·     ·  ·     ·  ·  ·  ·                                      ·  ·  ·   
+     R 3.7 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                 ·  ·  ·                                         ·     ·        ·  ·  ·  ·            
+       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·───────────────────────·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
 ```
 
-**Signals:** xRule1 (s4 24-error spike), xRule2 (slots 18–28 below LCL-zone — 11-run streak), mrRule1 — slot-29 (5/4) value=4 broke recent zero-streak; slot-31 (5/5) back to 0. Review-only μ ~57% drop since rename-cleanup amplified by structural-zero rows from non-review skill activations. Population-mix issue routed to 1-on-1.
+**Signals:** xRule1 (s4 24-error spike), xRule2 (slots 18–28 below LCL-zone — 11-run streak), mrRule1 — slots 32–33 (5/5–5/6) two consecutive review-mode rows of 5 broke the long zero-streak. Both rows are review-mode activations; Exp 35 #772 mode-restriction would not exclude either. Sustained-elevated review activations may pull μ back up; xRule2 streak ages out as fresh non-zero rows enter window.
+
+#### docs_pages_over_ceiling
+
+**Latest:** 0 · **Status:** insufficient_data (n=1; new metric)
+
+```
+Insufficient data: 1 point (need at least 15).
+```
+
+**Signals:** —
+
+> Note (TW): standards.md topic table lists 10 topics (products/libraries split); coverage map shows 8 (legacy `guides` bucket). Reconciliation pending; count = 0 under either interpretation. 5-row dual-record window opens W19-day3.
 
 ### technical-writer — wiki
 
