@@ -164,32 +164,32 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=26)._
 
 ### staff-engineer — trace
 
-_Source: `wiki/metrics/kata-trace/2026.csv` (n=21)._
+_Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 
 #### findings_count
 
-**Latest:** 0 · **Status:** predictable
+**Latest:** 0 · **Status:** ⚠️ signals_present (REGRESSED predictable → signals_present 5/6)
 
 ```
-   UPL 4.7 ────────────────────────────────────────────────────────────
-           │                                         ·     ·           
- +1.5σ 3.1 │     ·  ·                 ·  ·     ·        ·     ·  ·     
-     μ 1.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.1 │  ·        ·  ·  ·  ·  ·        ·     ·                 ·  
-           │                                                           
-  LPL -1.7 ────────────────────────────────────────────────────────────
+   UPL 4.2 ──────────────────────────────────────────────────────────────────────
+           │     ·                       ·           ●  ●  ●                     
+ +1.5σ 2.8 │        ·                 ·        ·              ·  ·               
+     μ 1.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.1 │  ·        ·  ·  ·  ·  ·        ·     ·                 ·  ·  ·  ·  ·
+           │                                                                     
+  LPL -1.6 ──────────────────────────────────────────────────────────────────────
 
-   URL 3.9 ────────────────────────────────────────────────────────────
-           │     ·     ·                    ·  ·     ·        ·        
-     R 1.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │        ·           ·     ·  ·        ·     ·  ·        ·  
-       0.0 ───────────────·──·─────·─────────────────────────────·────·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
+   URL 3.6 ──────────────────────────────────────────────────────────────────────
+           │     ·     ·                    ·  ·     ·        ·                  
+     R 1.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │        ·           ·     ·  ·        ·     ·  ·        ·  ·         
+       0.0 ───────────────·──·─────·─────────────────────────────·────────·──·──·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 ```
 
-**Signals:** —
+**Signals:** xRule3 — slots 13/14/15 above zoneUpper (W17 wave residue) now signal as μ pulled down (1.5→1.3) by zero-streak slots 21/22/23 (skill-removed structural zeros 5/3/4/5). Producer cadence unassigned since PR #715 (kata-trace removed 5/2 22:02Z).
 
-> Open question routed to Staff Q3: with `kata-trace` skill removed by PR #715, where does `findings_count` get produced going forward? Legacy CSV path remains; emission surface may need re-homing (candidates: `fit-xmr record` direct invocation; nightly trace analysis routed through a successor skill).
+> **Open routing question now visible in metric.** Without producer cadence assignment, this metric will not return to predictable. Promote to Discussion route per overlay rule "shared artifact (canonical-11 metric definition + producer)" — Staff to file RFC.
 
 ### security-engineer — audit
 
