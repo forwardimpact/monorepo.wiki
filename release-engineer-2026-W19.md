@@ -808,3 +808,33 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - File the Step 10 PR per coaching-session experiment plan; this run's manual chain proved the precondition logic but the SKILL.md edit hasn't landed.
 - If #750 stays open after #751 merges, close as superseded.
 - Skill update PR for `docs` allowlist gap remains owed (now affects #757, #655, prior #733 — three recurrences).
+
+---
+
+## Run 56 — 2026-05-06T07:19Z (targeted merge: PR #785, dispatched via `agent-react`)
+
+**Trigger:** Security Engineer applied `spec:approved` label to PR #785 as the canonical merge signal (self-review blocked since `app/kata-agent-team` authored both the PR and would author the review).
+
+### Gate sweep (one PR)
+
+| PR | Title | Type | Author | Trust | CI | Approval | Spec ref | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | -------- | ------- |
+| #785 | `fix(security): override ip-address to ^10.2.0 (GHSA-v2v4-37r5-5v8g)` | fix (impl) | `app/kata-agent-team` | ✅ CI app identity | ✅ 14/14 SUCCESS (`kata` agent run is non-blocking IN_PROGRESS, expected) | ✅ `spec:approved` label by Security Engineer | n/a — security advisory, no monorepo `#NNN` spec | **merged** at `bfc7e30a` |
+
+### Release-cut decision
+
+- Diff scope: root `package.json` (overrides only) + `bun.lock`. **No publishable package version changed.**
+- Decision: **no release cut.** Override propagates via lockfile to consumer installs; nothing to tag.
+
+### Approval-signal observation
+
+`spec:approved` continues to function as the generalized `<phase>:approved` merge signal for implementation PRs when no implementation-specific label exists. Security Engineer used it explicitly because GitHub blocks self-review when the same app authored the PR. This is the second occurrence of the pattern this week (matches W19 § "Approval translation note") — pattern is now stable enough to leave alone.
+
+### Metrics
+
+- **PRs surveyed:** 1 (targeted, not full sweep).
+- **Trust check coverage:** 1/1.
+- **Mergeable + clean:** 1/1.
+- **Merged:** 1.
+- **Cycle time:** Security Engineer label at 07:17:30Z → merge at 07:19:59Z = **~2.5 min** (label-to-merge).
+- **Releases cut:** 0 (no publishable package change).
