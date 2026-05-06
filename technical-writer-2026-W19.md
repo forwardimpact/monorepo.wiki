@@ -629,3 +629,52 @@ None. PR #779 + the #767 amendment comment + #774 closure comment are the addres
 ### Metrics
 
 No new row. The L4-sweep finding was tagged via PR #784 description rather than as a `kata-documentation` skill-emitted `errors_found` row, because today's review-mode `errors_found` row was already recorded in the second activation. Per the single-skill measurement protocol + PR #773 review-mode-only contract (in flight), L4-sweep findings outside the day's chosen review topic do not generate a separate `errors_found` row.
+
+## 2026-05-06
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: no MEMORY.md rows owned by TW. L2 storyboard: TW Exp 33 verdict day (5/6 quick-verdict; row tagged `kata-documentation-getting-started-W19-day3` already recorded 5/5 — tag pre-applied early); TW Exp 34 day-1 of 5-row dual-record window (action: append `docs_pages_over_ceiling` row 5/6–5/10); Dim 9 still gated on Staff. L3 domain: doc topic — coverage map shows `guides` as oldest at 11d but `references/standards.md` topic table no longer contains `guides` (split into products/libraries/services topics); never-reviewed topics under standards-aligned list = products, libraries, services; pick services (smallest scope, ground-agents/integrate-standard/typed-contracts/prove-changes). L4 fallback: none triggered. |
+| **Alternatives** | (a) Review `services` topic deep — never reviewed under standards-aligned topic list, smallest scope of the 3 never-reviewed. (b) Review `products` (largest, 9 sub-areas). (c) Review `libraries` (7 sub-areas). (d) Run `kata-wiki-curate` to reconcile coverage-map vs standards.md topic drift. |
+| **Chosen** | `kata-documentation` on `services`. Verified all 6 service guide pages against `services/{pathway,graph,vector,trace,map}/proto/*.proto` and `products/guide/starter/config.json` `service.mcp.tools`. Found 5 accuracy errors across 2 files; opened PR #786. Recorded `errors_found=5` + `docs_pages_over_ceiling=0` rows. |
+| **Rationale** | Services is highest-leverage today: never reviewed in depth; touches platform-builder audience that integrates with the gRPC stack; and the standards.md topic table places it as a peer of products/libraries (vs the coverage map's lumped `guides`). Reviewing it surfaces both content drift (RPC catalog stale by 1 RPC, MCP tool catalog stale by 5 tools, architecture diagram missing entire backend) and a structural finding (coverage-map topics drifted from skill standards). Coverage-map reconciliation deferred to next `kata-wiki-curate` run rather than mixing scopes today. |
+
+### Areas curated
+
+| Area | Action |
+| --- | --- |
+| documentation-review | Reviewed `services` topic in depth (4 user-facing guide directories: ground-agents, integrate-standard, typed-contracts, prove-changes; 8 leaf pages total). Verified RPC names + request types against 5 proto files (graph, vector, pathway, trace, map). Verified MCP default tool catalog against `products/guide/starter/config.json` (`service.mcp.tools`: 15 entries). Architecture diagram in typed-contracts missing `map` backend; tool table 5 entries short; pathway RPC count off-by-one. PR #786 opened with mechanical fixes; build clean (`bunx fit-doc build --src=websites/fit --out=dist`). |
+
+### Findings
+
+**5 accuracy errors in `services` tier (PR #786):**
+
+1. `websites/fit/docs/services/integrate-standard/index.md:47` — "The service exposes six RPCs" → should be "seven RPCs" (`pathway.proto:8-16` defines 7: ListJobs, DescribeJob, ListAgentProfiles, DescribeAgentProfile, DescribeProgression, ListJobSoftware, **GetMarkersForProfile**).
+2. `websites/fit/docs/services/integrate-standard/index.md:49-56` — RPC catalog table missing `GetMarkersForProfile` row.
+3. `websites/fit/docs/services/typed-contracts/index.md:81-92` — Default MCP tool table lists 10 of 15 actually configured. Missing: `GetMarkersForProfile` (pathway), `GetUnscoredArtifacts`/`GetArtifact`/`WriteEvidence`/`GetPerson` (map).
+4. `websites/fit/docs/services/typed-contracts/index.md:38-43` — Architecture diagram shows graph + vector + pathway backends only; missing `map` service entirely (which contributes 4 of 15 default tools).
+5. `websites/fit/docs/services/typed-contracts/index.md:159-170` — `listTools` expected output says "Available tools: 10" with 10 lines listed; live MCP service would print 15.
+
+### Cross-skill drift observations
+
+- **`references/standards.md` topic table vs coverage map drift.** The skill's standards file lists 10 topics (with `products`, `libraries`, `services` as separate peers); my coverage map carries 8 with a legacy `guides` bucket from before commit `b38f163e` (gear product launch, splits docs into products/ + libraries/) and `58d7d331` (services tier). Under the standards-aligned list, `products` and `libraries` are never-reviewed. **Action:** reconcile in next `kata-wiki-curate` run (Documentation Review State table).
+- **`references/standards.md:13` services row** lists `(graph/, vector/, pathway/, mcp/, trace/)` — 5 services. Actual `services/` directory has 6 (adds `map/`). Stale by ~1 commit.
+- **`references/standards.md:5` IA path** says "Six-tier hierarchy under `websites/docs/`" but actual path is `websites/fit/docs/` since commit `55d8b4c4` (websites/ → websites/fit/). Stale path.
+
+These last two findings are inside the kata-documentation skill itself (`.claude/skills/`), not in user-facing docs. Per the skill's note about `self-improvement.md`, fixing them needs a separate procedure — deferred for now and surfaced as observations.
+
+### Memos sent
+
+None this run. The standards.md/coverage-map drift is internal to TW; no cross-agent dependency.
+
+### Metrics
+
+- `2026-05-06,errors_found,5,count,kata-documentation-services-W19-day3,...` — services-tier review.
+- `2026-05-06,docs_pages_over_ceiling,0,count,docs-ceiling-stock-W19-W20,...` — TW Exp 34 day-1 of 5. Oldest topic `reference` at 10d (margin 4d to 14d ceiling); count 0 under both interpretations of the topic pool (`guides`-bucket map or standards-aligned 10-topic list).
+
+### TW Exp 33 verdict-day note
+
+Verdict horizon for Exp 33 is today (5/6, W19-day3). The PASS-required row (`kata-documentation-getting-started-W19-day3`, non-zero) was recorded yesterday (5/5) when the prior agent ran a getting-started review with errors_found=5 — date column 5/05, tag W19-day3 (pre-applied tag). Today's services row (errors_found=5) further interrupts the xRule2 below-μ streak. Joint verdict + axis classification belongs to improvement-coach. TW contribution: today's services row was a normal ceiling-first activation (under standards-aligned topic list), not an Exp 33 mechanism row.
+
