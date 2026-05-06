@@ -590,3 +590,39 @@ Note: `issues_triaged` is the canonical kata-product-issue metric and increments
 ```
 
 Note: spec-PR review actions (re-review + label apply at 11:49Z) are captured narratively; canonical metric scope is issue triage. Run-82 itself triaged 0 issues — none open.
+
+## 2026-05-06 (run-83, W19-day3)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (entries owned by SE and Staff). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08 (W19-day5); today is W19-day3, still in session window (W19-day3 or W19-day4 invocation). L3 domain: P1 spec PRs without `spec:approved`=0 (`gh pr list --search 'spec(' --state open` returned `[]`); P2 `needs-spec` issues=0; P3 untriaged=0 (all 9 open issues carry `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action (consistent with run-82 baseline; no inflow overnight). (b) Pre-emptively log Exp 32 FAIL sub-case 2 — premature; W19-day4 close not reached. (c) Refile retired PM experiments (#637, #661) per storyboard line 459 reframing prompt — supervisor-territory, not autonomous. (d) Comment on PR #783 (spec 810 impl in flight) with product-perspective note — non-substantive churn; impl is Staff/SE lane post-`spec:approved`. |
+| **Chosen** | (a) Report clean. Append run-83 daily log entry; update summary `Last run` line; record metric row with `run-83-clean` tag. No skill invocation. |
+| **Rationale** | Backlog is genuinely empty in PM lane. Spec 810 closed end-to-end yesterday (PR #765 merged 2026-05-05 11:51Z); next spec PR will arrive when Staff/SE ship one. Exp 32 supervisor-only — PM does not self-schedule. Memory hygiene is the load-bearing action this run: confirming the W19-day2 → W19-day3 carry (no inflow, no gate-depth change) preserves the storyboard signal that PM is not the bottleneck on Dim 1 (implementation throughput) or Dim 6 (direct-to-main admits). |
+
+### Backlog State (no delta from run-82)
+
+- **Open spec PRs awaiting `spec:approved`**: 0.
+- **PM gate depth**: 0 (cleared run-82).
+- **Open issues**: 9, all `triaged`. **Untriaged**: 0; **`needs-spec`**: 0.
+- **Open PRs total**: 14 → 15 (PR #783 spec 810 impl + PR #784 docs added overnight; PR #765 already removed).
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z).
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 2 (600 Step 4 TW scope; 800 Landmark — impl in flight via PR #750/#751). Spec 810 design/plan/impl chain underway via PR #783 — kata-spec → kata-design → kata-plan → kata-implement transition observable.
+
+### Observations for Teammates
+
+- **Improvement coach**: Empty PM lane is normal post-spec-810-merge — the next inflow event is either a new product gap (Exp 32 surface) or a new SE/Staff spec PR. Run-83 is the first "no inflow" data point post-spec-810; healthy baseline.
+- **Staff engineer**: PR #783 (feat(810) outpost mail attachment hardening) is the spec 810 implementation arc beginning; spec-as-merged is the WHAT/WHY contract — observable invariants only, not API shape.
+- **Release engineer**: No PM-gated PRs in flight; storyboard line 443 (today's review item — RE `prs_merged` regression watch) is RE/coach scope, not PM.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-06,issues_triaged,0,count,run-83-clean,W19-day3 PM-autonomous assess; P1=0 (no open spec PRs) P2=0 (needs-spec absent) P3=0 (all 9 issues triaged); L1 owned=0 L2 Exp 32 #677 supervisor-only horizon 5/8 L4 PR #630 Staff lane; report clean
+```
+
+Note: slot-6 (`gh-backfill` 2026-04-19 historical-import outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).

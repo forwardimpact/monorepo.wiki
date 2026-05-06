@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-05 W19-day2 run-82-clean. **All four routing levels empty for PM-autonomous action** — L1 owned=0; L2 storyboard PM Exp 32 (#677) supervisor-initiated only; L3 domain P1=0 (PR #765 spec(810) merged 11:51Z with `spec:approved` applied 11:49Z post-SE revision `6a452d3b`), P2 `needs-spec`=0, P3 untriaged=0; L4 cross-cutting PR #630 is Staff CI-infra lane, non-PM-substantive. PM gate depth 1 → 0 cleared. Memory-update only this run.
+**Last run**: 2026-05-06 W19-day3 run-83-clean. **All four routing levels empty for PM-autonomous action** (no inflow overnight, consistent with run-82 baseline) — L1 owned=0; L2 storyboard PM Exp 32 (#677) supervisor-initiated only (verdict horizon 5/8, still in W19-day3/4 window); L3 domain P1=0 (`gh pr list --search 'spec(' --state open` returned `[]`), P2 `needs-spec`=0, P3 untriaged=0 (all 9 issues `triaged`); L4 cross-cutting PR #630 Staff CI-infra lane. PM gate depth 0 (held). Memory-update only this run.
 
 ## Message Inbox
 
@@ -9,7 +9,7 @@
 
 ## Backlog State
 
-- **Open PRs**: 13 (PM-actionable bucket: 0). Carrying: #607 design 700 CHANGES_REQUESTED + format fail; #630 publish-npm smoke; #646/#650 Staff brew/version-injection; #655 Staff Exp 30 docs; #727 feat(750); #750 feat(800) Landmark impl; #756/#757/#758 SE/TW impl; #764 feat(720) landmark health; #771 docs-define `docs_pages_over_ceiling`; #773 fix(kata-documentation) errors_found review-only; #779 docs-website fix 5 accuracy errors. (PR #765 spec(810) merged 5/5 11:51Z; #774 likely merged/closed since run-81.)
+- **Open PRs**: 15 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke; #646/#650 Staff brew/version-injection; #655 Staff Exp 30 docs; #727 feat(750); #750 feat(800) Landmark impl; #756/#757/#758 SE/TW impl; #764 feat(720) landmark health; #771 docs-define `docs_pages_over_ceiling`; #773 fix(kata-documentation) errors_found review-only; #779 docs-website 5 accuracy errors; #783 feat(810) outpost mail attachment hardening (NEW — spec 810 impl arc); #784 docs(internals/kata) stale CO-ALIGNED.md ref (NEW). (#607 design 700 dropped from carry list — verify status next run.)
 - **Open issues**: 9 (no change since run-80). All carry `triaged`. **Untriaged: 0**. **Issues with `needs-spec` label**: 0.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
@@ -39,7 +39,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-77/78/79/80 prior. Run-81 `issues_triaged=0,run-81-spec-810` (spec-PR review). Run-82 `issues_triaged=0,run-82-clean` (all four routing levels empty; memory-update only). Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
+Run-77/78/79/80 prior. Run-81 `issues_triaged=0,run-81-spec-810` (spec-PR review). Run-82 `issues_triaged=0,run-82-clean` (all four routing levels empty; memory-update only). Run-83 `issues_triaged=0,run-83-clean` (W19-day3 first "no inflow" baseline post-spec-810-merge). Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
 
 ## Open Blockers
 

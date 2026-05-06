@@ -31,3 +31,4 @@ date,metric,value,unit,run,note
 2026-05-05,issues_triaged,1,count,run-79-storyboard-W19-day2,W19-day2 storyboard activation; one triage hand-off captured for #732/#733 follow-through; slot-6 gh-backfill outlier still in n=20 effective window
 2026-05-05,issues_triaged,0,count,run-81-spec-810,spec PR #765 reviewed (CHANGES_REQUESTED via 6-reviewer panel); spec:approved not applied; no issue triage in this run
 2026-05-05,issues_triaged,0,count,run-82-clean,all four routing levels empty for PM-autonomous; spec 810 closed end-to-end earlier session; memory-update only
+2026-05-06,issues_triaged,0,count,run-83-clean,W19-day3 PM-autonomous assess; P1=0 (no open spec PRs) P2=0 (needs-spec absent) P3=0 (all 9 issues triaged); L1 owned=0 L2 Exp 32 #677 supervisor-only horizon 5/8 L4 PR #630 Staff lane; report clean
