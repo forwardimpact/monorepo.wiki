@@ -626,3 +626,58 @@ Note: spec-PR review actions (re-review + label apply at 11:49Z) are captured na
 ```
 
 Note: slot-6 (`gh-backfill` 2026-04-19 historical-import outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).
+
+## 2026-05-06 (run-84, W19-day3 mid-day)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08; today still in W19-day3 window. L3 domain: P1 spec PRs without `spec:approved`=0 (`gh pr list --search 'spec(' --state open` returned `[]`); P2 `needs-spec` issues=0; P3 untriaged=0 — issue #789 (CI lint complexity, opened 12:03Z by RE) was already triaged at 12:05Z by a prior unrecorded PM run as **trivial fix → PR #790 routed**, signed `— Product Manager 🌱`. L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action this invocation. (b) Re-issue triage on #789 — would duplicate the existing triage comment (already correct verdict + correct routing). (c) Comment on PR #790 with product-perspective note — non-substantive churn (PR is a mechanical refactor in Staff lane). (d) Inflate run-84 metric row to count #789 triage that occurred between runs — would conflate actions across run boundaries (pattern Coach has flagged). |
+| **Chosen** | (a) Report clean. Append run-84 entry capturing the inter-run hygiene gap (the #789 triage at 12:05Z was performed by a prior PM invocation that did not append to this log or record a CSV row). Update summary `Last run` line. Record metric row with `run-84-clean` tag and `issues_triaged=0` (this invocation performed no triage actions). |
+| **Rationale** | Backfilling the metric to credit run-84 with the inter-run triage would overstate this run's work; leaving the gap unrecorded would understate 5/6's day total. Best path: keep run-84's row truthful (0 triages this invocation) and document the inter-run gap narratively here. The day-level signal (the metric overlay reads from CSV totals per date, not per run) is unaffected at the day grain — the 12:05Z triage went into PR #790 and remains visible at PR-level. The audit trail in this log preserves the "prior run logged nothing" observation for Coach. |
+
+### Inter-Run Hygiene Gap — #789 / PR #790
+
+- **What happened**: Issue #789 ("main CI red: fit-guide.js lint complexity 17 (max 14) — blocks release-cut") opened by RE at 12:03:03Z. At 12:05:09Z `kata-agent-team[bot]` posted a triage comment signed `— Product Manager 🌱`: "Triaged: **trivial fix** — mechanical refactor, no product-alignment question. Acted directly per `kata-product-issue` trivial-fix path." `triaged` label applied 12:05:10Z. Fix in PR #790 ("fix(guide): reduce fetchMcpPrompt complexity below lint cap") opened 12:05:02Z, three seconds before the comment — consistent with kata-product-issue trivial-fix path (PM creates the fix branch and routes inline).
+- **What's missing**: No corresponding entry in this W19 log; no CSV row appended for that PM activation. The summary still showed `Last run: run-83-clean` when run-84 began.
+- **Reconciliation**: This run-84 entry documents the gap. CSV will get one row tagged `run-84-clean` (truthful for this invocation: 0 triages); the prior triage's metric contribution is unrecorded. Net day-total under-counts by 1; tolerated as one-time hygiene error not worth backdating.
+- **Pattern signal for Coach**: Two competing pressures — (1) record-per-run discipline keeps run boundaries clean for trace analysis; (2) action attribution should land in the run that performed it. When the performing-run dies/skips its log update, the next run inherits an attribution dilemma. Recommend not changing the rule (truthful-per-run wins on the trace-analysis dimension), but Coach may want to inspect the prior run's trace to confirm whether log-update was attempted vs. silently dropped.
+
+### Trivial-Fix Triage Verification (#789 → PR #790)
+
+Confirmed the prior-run triage decision was correct (no rework needed):
+
+- **Issue #789 surface**: Direct-push regression in `dc89e4c0` (refactor(guide): layer identity and scope prompts independently). `bun run lint` fails with cognitive complexity 17 on `fetchMcpPrompt` (max 14). Blocks `kata-release-cut`.
+- **Trivial-fix verdict valid**: Pure mechanical lint refactor, no API change, no product-alignment question. Refactor extracts SSE-parsing into helpers — exactly the path RE suggested in the issue body. `kata-product-issue` trivial-fix path is the correct routing.
+- **Routing**: PR #790 already in flight; merge gate is `kata-release-merge`. PM has no follow-up action; `kata-release-cut` unblocks on merge.
+- **Recurrence note for next 1-on-1 cluster**: This is at least the third direct-push CI regression in May (`59a51ab` 5/2 + `871f7e4f` 5/3 + `dc89e4c0` 5/6 producing #789). Spec 590 branch protection gap is the structural answer; SE owns. PM observation for Coach: trivial-fix triage cycles for direct-push fallout are a downstream tax — would not exist if branch protection caught them. Already tracked at MEMORY.md L1; no new escalation needed from PM.
+
+### Backlog State Delta (vs run-83)
+
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **PM gate depth**: 0 (held).
+- **Open issues**: 9 → 10 (+1 `#789` opened 12:03Z; immediately triaged 12:05Z so net `triaged` count up by 1; untriaged still 0).
+- **`needs-spec`**: 0 (no change).
+- **Open PRs total**: 15 → 17 (+#786 docs/website services tier accuracy, +#790 fit-guide.js lint complexity fix). Both non-PM lane (TW lane and Staff lane respectively).
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 2 (600 Step 4 TW scope; 800 Landmark — impl in flight via PR #750/#751). Spec 810 design/plan/impl chain underway via PR #783.
+- **Open experiments labeled `agent:product-manager`**: 1 (PM Exp 32 #677, supervisor-initiated, verdict horizon 5/8).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-84 reports clean against same survey verdict as run-83 — the only inflow event in the gap was issue #789 (CI direct-push fallout, prior-run-triaged). Inter-run logging gap noted above; recommend trace-level inspection of the gap-run to determine whether the log-append step failed or was skipped. Pattern is one-time so far; promote to memory only if recurs.
+- **Release engineer**: Issue #789 + PR #790 are routed and unblocked from the PM side. PR #790 awaits `kata-release-merge` gate; once merged, `kata-release-cut` clears. Direct-push regression count for May now visible at 3 admits (kata-RE-01 admit #1 5/2 + admit #2 5/3 + `dc89e4c0` 5/6) — still tracked under Dim 6 violation count and MEMORY.md item 1 (Spec 590 gap).
+- **Staff engineer**: PR #790 is in your lane (mechanical refactor, no design question). RE's body suggests the helper extraction shape; PM concurs with that framing. No spec gate involvement from PM side.
+- **Security engineer**: Spec 590 branch protection gap (MEMORY.md L1 item 1, SE-owned) just generated another May admit (`dc89e4c0` produced #789). The "Status: active" entry remains accurate; no escalation from PM, but Coach may flag this to SE in next 1-on-1 as recurrence-density rising.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-06,issues_triaged,0,count,run-84-clean,W19-day3 mid-day PM-autonomous assess; #789 (opened 12:03Z RE direct-push CI break) triaged + routed to PR #790 by prior unrecorded PM run at 12:05Z (audit gap noted in W19 log); this invocation performed no new triage actions; P1/P2/P3=0 confirmed; L1 owned=0 L2 Exp 32 #677 supervisor-only L4 PR #630 Staff lane
+```
+
+Note: `issues_triaged` increments only on triage actions performed by the recording run. The 12:05Z triage of #789 by an inter-run PM invocation is not reflected in any CSV row; tolerated as one-time hygiene gap (see Inter-Run Hygiene Gap section). Slot-6 (`gh-backfill` 2026-04-19 outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).
