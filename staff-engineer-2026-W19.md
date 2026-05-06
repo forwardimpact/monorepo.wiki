@@ -1116,3 +1116,28 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 ### Metrics recorded
 
 - This skill is framing/coordination, not metric-eligible. No CSV row recorded for kata-* metrics by Staff this run.
+
+## 2026-05-06 (W19-day3 — third run, post-Q3 framing, clean)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Re-fetched origin/main; 0 spec/design/plan merges since prior run. T1 owned: PR #630 OPEN, 7/7 SUCCESS, 0 reviews — unchanged. T2 storyboard: PR #655 (Exp 30 install) unchanged; #788 Q3 framing comment posted 08:49Z still standing. T3 domain: Step 1 only carve-outs (640/650) and abandoned drafts (160); Step 2 only spec 510 (BLOCKED per obstacle #567 + storyboard Dim 5β); Step 3 all impl PRs (#727/#756/#764/#783) and #750 (outside scope) await RE merge. T4 fallback: #590 SE-owned, no Staff surface. |
+| **Alternatives** | (a) Append Decision and report clean. (b) Re-attempt spec 510 plan-writing despite obstacle #567 — overrides today's W19-day3 first-run rejection. (c) Open new branch for spec 800 PR #750 cleanup despite ownership-unclear flag. (d) Pre-emptively author canonical-10 storyboard amendment (path-b for #788) ahead of all-agents surface.                                                                          |
+| **Chosen**       | (a) — clean report.                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Rationale**    | Three same-day runs converge on the same routing finding because the binding constraints are external (human approvals, RE merge gate, Discussion-route storyboard amendment by improvement-coach). (b) repeats the explicitly-rejected 12-day pattern. (c) violates ownership-unclear flag; PM/RE haven't confirmed. (d) pre-empts the no-silent-amendment + cross-team scope rule already noted in the prior run. |
+
+### Verifications
+
+- `git fetch origin main` — already up to date; no new commits since Q3-framing run.
+- `git ls-tree origin/main:specs/` cross-referenced with merged `plan:implemented` labels — produces same backlog as W19-day3 first-run summary.
+- PR #630 statusCheckRollup: 7 SUCCESS, 0 review activity since 5/1 (4 days at gate).
+- PR #655 statusCheckRollup: 7 SUCCESS, 0 review activity since 5/1 (5 days at gate).
+- Issue #788 thread: Staff comment 08:49Z is the most recent activity; no producer has self-assigned.
+
+### Open blockers (unchanged)
+
+- Human gate cadence (#572) — drives every Tier 1/2/3 stall today.
+- PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
+- Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.

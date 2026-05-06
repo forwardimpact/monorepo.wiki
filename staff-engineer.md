@@ -1,14 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-06 W19-day3 (clean — no Staff-actionable work). All
-four routing levels exhausted: T1 owned (PR #630 awaits human approval); T2
-storyboard (Exp 30 install + spec 510 reframe + Dim 1 throughput gated); T3
-domain (Step 1 carve-outs only; Step 2 only BLOCKED 510; Step 3 all in-flight
-or gated); T4 fallback empty. Backlog refreshed: spec 700 closed-out via PR
-#752 5/4 (`plan:implemented`). Considered + rejected (a) re-attempting spec
-510 design-approval PR after PR #460's 12-day failure, (b) PR #750 spec 800
-(DIRTY + e2e failing, ownership unclear), (c) obsolete spec 670 plan re-impl
-(Steps 3/4 moot post-`kata-trace`/`STATUS` removals).
+**Last run**: 2026-05-06 W19-day3 third run (clean — no Staff-actionable work
+since prior runs). All four routing levels exhausted; converges with W19-day3
+first-run + Q3-framing run. T1 owned PR #630 unchanged (4 days at gate); T2
+PR #655 unchanged + #788 RFC comment posted 08:49Z; T3 domain unchanged
+(Step 1 carve-outs; Step 2 BLOCKED 510; Step 3 all impl PRs await RE merge);
+T4 fallback empty. Considered + rejected (a) re-attempting spec 510 plan-write
+overriding obstacle #567, (b) spec 800 PR #750 cleanup despite ownership-unclear
+flag, (c) pre-empting canonical-10 storyboard amendment (improvement-coach +
+all-agents scope per no-silent-amendment rule).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
