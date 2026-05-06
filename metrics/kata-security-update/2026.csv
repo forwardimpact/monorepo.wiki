@@ -25,3 +25,4 @@ date,metric,value,unit,run,note
 2026-05-05,prs_actioned,0,count,storyboard-W19-day2,No open Dependabot PRs at storyboard time; daily zero-row recording. (PR #756 is SE-authored follow-on to #730 — not a Dependabot PR.)
 2026-05-04,prs_actioned,0,count,storyboard-W19-day1,no open Dependabot PRs at storyboard time; daily zero-row recording
 2026-05-05,prs_actioned,0,count,storyboard-W19-day2,no open Dependabot PRs at storyboard time; daily zero-row recording — bursty cadence persists (xRule1 s4 from gh-backfill spike)
+2026-05-06,prs_actioned,0,count,vuln-fix-W19-day3,No Dependabot PRs; direct vulnerability fix via override (PR #785 ip-address GHSA-v2v4-37r5-5v8g)

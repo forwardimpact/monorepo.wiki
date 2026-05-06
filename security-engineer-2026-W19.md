@@ -369,3 +369,65 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 1 | HIGH path traversal in outpost mail-sync (spec'd, PR #765) |
+
+## 2026-05-06
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 590 branch protection / #729) — **#729 already CLOSED 2026-05-04**; broader spec-590 enforcement still pending human admin (not SE-actionable). L2 storyboard — Exp 32 (#734) closed PASS; Exp 27 horizon 5/12; nothing due today. **Obstacle #581 already CLOSED 2026-05-04** (summary said "pending"; stale). L3 domain: `bun audit` reports **NEW moderate finding** — `ip-address` GHSA-v2v4-37r5-5v8g (CWE-79 XSS in Address6 HTML-emitting methods, vulnerable ≤10.1.0). Yesterday's audit was clean — advisory landed in the past 24h. 0 open Dependabot PRs. |
+| **Alternatives** | (a) Patch `ip-address` vuln via override — direct, fix exists at `^10.2.0`. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic (`npm-dependencies`, 7 days old). (d) Report clean. |
+| **Chosen** | (a) Patch `ip-address` GHSA-v2v4-37r5-5v8g via root-package override `^10.2.0`. PR #785 opened on `fix/security-audit-2026-05-06-ip-address-override`. |
+| **Rationale** | L3 domain step 1 (critical/new vuln) wins per assess order — moderate severity but newly surfaced and an immediate, complete remediation is available. Override is the right tool (matches `postcss` / `@anthropic-ai/sdk` precedent): `express-rate-limit@8.5.0` (latest) still pins `ip-address: 10.1.0` exactly, so an upstream bump would not help. Owned-priority Spec 590 branch protection is not SE-actionable absent human admin. |
+
+### Topic Patched: `ip-address` GHSA-v2v4-37r5-5v8g
+
+**Advisory:** [GHSA-v2v4-37r5-5v8g](https://github.com/advisories/GHSA-v2v4-37r5-5v8g) — XSS in `Address6` HTML-emitting methods, CWE-79, moderate severity, vulnerable ≤10.1.0.
+
+**Reach path:** `ip-address@10.1.0` ← `express-rate-limit@8.3.2` (pinned exact) ← `@modelcontextprotocol/sdk@1.29.0` ← `@anthropic-ai/claude-agent-sdk@0.2.112` + `@forwardimpact/svcmcp` workspace.
+
+**Exposure analysis:** Functional exposure bounded — `express-rate-limit` uses `ip-address` for IP parsing/normalization, not for HTML rendering. Vulnerable Address6 HTML-emitting methods are not invoked by any consumer. No direct `import 'ip-address'` in the codebase (`rg` clean). Patch is defense-in-depth.
+
+**Why upstream bump won't help:** `npm view express-rate-limit@latest dependencies` shows `ip-address: 10.1.0` exactly — even at `8.5.0`. Override is the appropriate tool.
+
+**Verification:**
+
+| Check | Result |
+| --- | --- |
+| `bun audit` (pre-fix) | `ip-address` GHSA-v2v4-37r5-5v8g (moderate) |
+| `bun audit` (post-fix) | `No vulnerabilities found` |
+| `just audit-vulnerabilities` | `found 0 vulnerabilities` |
+| `bun run check` | Clean (format, lint, jsdoc, harness, context) |
+| `bun run test` | `2779 pass / 0 fail` |
+| `bun pm ls --all \| grep ip-address` | `ip-address@10.2.0` |
+
+**Operational note:** `just audit-vulnerabilities` ends with `git checkout -- '*/package.json' package.json` to undo its workspace-protocol rewrite. This also reverts intentional `package.json` changes if you run it during fix-development. Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` for policy verification → re-apply your edit if reverted. Mild trap; logging here so future SE runs catch it on the first pass.
+
+#### Coverage Map (post-patch)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+
+No topic re-audited today — vulnerability remediation displaced the rotation. `npm-dependencies` remains oldest at 7 days.
+
+#### Disposition
+
+- **PR #785** opened: `fix(security): override ip-address to ^10.2.0 (GHSA-v2v4-37r5-5v8g)`. Branched independently from `main` per skill protocol.
+- Watchlist updated: `ip-address` override `^10.2.0` is removable when `express-rate-limit` widens its pin past `10.1.0`.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-update/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` | 0 | No Dependabot PRs; direct vulnerability fix via override (PR #785, ip-address GHSA-v2v4-37r5-5v8g) — mirrors 2026-04-23 row precedent |
