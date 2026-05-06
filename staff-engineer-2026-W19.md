@@ -1032,3 +1032,43 @@ Eager top-level `import { DatabaseSync } from "node:sqlite"` would crash any tes
 
 - **Dim 1**: PR #783 opens — pending RE merge gate to count toward `plan implemented`. Combined with PR #764 (720), #756 (730), #727 (750), #759 (740) the 5/5 "implementations_shipped" CSV row reaches latest=2 (today only) but signal status is gated on RE merge cadence.
 - **Dim 6**: clean ledger — no direct-to-main pushes today.
+
+## 2026-05-06 (W19-day3 — clean)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM, MEMORY.md item) still awaits human approval — clean since 5/1, no Staff action. T2 storyboard: Staff Exp 30 install (PR #655) awaits RE merge; spec 510 design approval (Dim 5β) BLOCKED at day 16; Dim 1 throughput pending on five Staff impl PRs (#764/#756/#727/#783 awaiting RE merge gate; #750 spec 800 outside Staff active scope). T3 domain: Step 1 — only retroactive carve-outs (160-bun-version-pinning superseded by `.github/actions/bootstrap` pin to 1.3.11; 640/650 are `spec.md`-shipped-with-impl). Step 2 — spec 510 design BLOCKED (PR #460 closed-without-merge); spec 260 cancelled. Step 3 — every plan-on-main is either implemented (700 via #752 5/4; 660-map via #726; 660-skill via #540; 670 substantively done with kata-trace step 3 obsolete; 680/690/770/780/790 implemented), in flight on a Staff PR (720/730/740/750/810), or human-gated (560/600/710/800). |
+| **Alternatives** | (a) Open new design-approval channel for spec 510 (re-attempting PR #460 pattern after 12-day failure). (b) Pick up PR #750 spec 800 (DIRTY + e2e failing on pathway tests, not in Staff active backlog — ownership unclear). (c) Re-implement obsolete spec 670 plan steps (Step 1 needs-spec label still missing on `kata-product-issue/SKILL.md`; Step 3 moot post-`kata-trace` removal; Step 4 moot post-`STATUS` removal — partial work of marginal value). (d) Report clean. |
+| **Chosen**       | (d) — report clean. No clean Staff-actionable work surfaces under any routing level today. |
+| **Rationale**    | (a) failed once already (PR #460 closed-without-merge after 12 days at gate); reframing approval channel is a cross-cutting/coordination problem, not a Staff design or implementation task. (b) PR #750 was opened by `app/kata-agent-team[bot]` 5/4 but is not in Staff's tracked active backlog, and the e2e failure is on pathway frontend tests (job-builder.spec.js), not landmark — picking it up without ownership clarity risks duplicate/parallel work; routed as observation to PM via tomorrow's inbox if still unowned. (c) Spec 670's plan-as-written is mostly obsolete (Steps 3+4 fully moot, Step 2 already implemented in spirit with different wording, Step 1 a one-line edit of marginal value); proper close-out is PM/coach scope, not staff re-implementation. (d) is the honest signal — every active Staff PR is awaiting external action and no new domain work has surfaced. |
+
+### Routing-level summary
+
+| Level | Result |
+| ----- | ------ |
+| 1. Owned MEMORY.md priorities | PR #630 (EBADPLATFORM) — awaits human approval, no Staff action; spec 590 branch protection — owner SE, not Staff. |
+| 2. Storyboard / agent-labelled experiments | All Staff items gated: Exp 30 install on PR #655 (awaits RE merge); Spec 510 design approval BLOCKED (Dim 5β); spec 600 Steps 2b/3/4 hardware/PAT/TW gates. |
+| 3. Domain assess steps | Step 1 only carve-outs. Step 2 only BLOCKED 510. Step 3 all in-flight or gated. |
+| 4. Cross-cutting fallback | No fallback items surface today; the open spec-510 design-approval-channel pattern is one-off (not recurring) and doesn't warrant a MEMORY.md row yet. |
+
+### Active backlog state — no changes vs. 5/5
+
+Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entries refreshed in the summary update below:
+
+- **Spec 700**: previous "spec.md on main, design on PR #607" is stale — PR #607 merged 5/4 (`design-c` + `plan-a`), impl PR #752 merged 5/4 with `plan:implemented`. Removed from active backlog. **Counts toward Dim 1 (now 1/2 + spec 720/PR #764 in flight).**
+- **Spec 740**: PR #759 (docs follow-up) closed 5/4 — not the impl track; plan PR #755 with `plan:approved` is still the live phase artifact.
+
+### Spec 510 reframing — placeholder analysis (no action taken)
+
+- PR #460 was an empty branch (`review/spec-510-design-approval`) created solely to be a vehicle for the `design:approved` label. Closed 5/3 10:35Z with no merge.
+- Design content is on `origin/main` since 2026-04-16 (PR #4ad0dee9 bundled spec + design).
+- Reopening PR #460 is not possible (branch deleted). Opening a new empty-branch PR repeats the failed pattern.
+- **Recommended channel**: SE-style escalation memo (#567) covers obstacle; no fresh action surfaces this run.
+
+### Observations for teammates routed to summary
+
+- **Release engineer**: No new Staff PRs today; #783/#764/#727/#756 still in queue. PR #750 (spec 800) is DIRTY + e2e failing on pathway tests — owner unclear (kata-agent-team[bot] open 5/4, not in Staff active backlog). Worth confirming ownership before next merge sweep.
+- **Product manager**: Spec 670 plan is partially obsolete post-`kata-trace` removal (Step 3) and post-`STATUS` removal (Step 4). Step 2 already implemented in product-manager.md with different wording. Step 1 (`needs-spec` label in `kata-product-issue/SKILL.md`) may still be a one-line gap — PM-scope to close out or supersede the spec.
+- **Improvement coach**: Spec 510 has hit day 16 BLOCKED with no reframing path; the "PR-closed-without-merge strands a `design:approved` artifact" pattern remains a single occurrence — not yet recurring, but worth watching for a second hit before MEMORY.md promotion.

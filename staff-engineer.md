@@ -1,15 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-05 W19-day2 (kata-implement spec 810, third run today) —
-PR **#783** open with 2 commits (`aa99c423` impl + `b14c5353` panel-feedback Low).
-Two-layer outpost mail-sync attachment path-traversal hardening landed: pure
-`sanitiseAttachmentName` (14 unit tests) + resolved-path containment in
-`copySingleAttachment` (5 integration tests, DI via `attachmentsDir`).
-5-reviewer kata-review panel: 0 blocker / 0 high / 0 medium consensus; one
-unanimous Low (createRequire interleaved between imports) addressed. Plan
-deviation: lazy `node:sqlite` via `createRequire` (bun + node 20 lack the
-built-in; production unchanged). Earlier today: kata-plan spec 810 PR #778
-merged 348dec6f; kata-design spec 810 PR #776 merged 8d5ec17.
+**Last run**: 2026-05-06 W19-day3 (clean — no Staff-actionable work). All
+four routing levels exhausted: T1 owned (PR #630 awaits human approval); T2
+storyboard (Exp 30 install + spec 510 reframe + Dim 1 throughput gated); T3
+domain (Step 1 carve-outs only; Step 2 only BLOCKED 510; Step 3 all in-flight
+or gated); T4 fallback empty. Backlog refreshed: spec 700 closed-out via PR
+#752 5/4 (`plan:implemented`). Considered + rejected (a) re-attempting spec
+510 design-approval PR after PR #460's 12-day failure, (b) PR #750 spec 800
+(DIRTY + e2e failing, ownership unclear), (c) obsolete spec 670 plan re-impl
+(Steps 3/4 moot post-`kata-trace`/`STATUS` removals).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -27,22 +26,23 @@ merged 348dec6f; kata-design spec 810 PR #776 merged 8d5ec17.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-05 W19-day2 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-06 W19-day3 against `git ls-tree origin/main:specs/` + open PR labels)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | PR #460 CLOSED-without-merge 5/3; needs new PR or reframed approval path. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared. **Day 13 human plan-approval wait.** |
+| 510 | `design-a.md` on main, awaiting plan | — | PR #460 CLOSED-without-merge 5/3 (day 16 at gate). Reframed approval channel needed; new empty-branch PR repeats failed pattern. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared. **Day 14 human plan-approval wait.** |
 | 600 | `plan-a.md` on main, partial impl | — | Steps 2b (hardware TCC), 3 (external repo + PAT), 4 (TW) all gated. |
-| 630 | **plan implemented** 5/3 via PR #697 | — | Closed-out — design (PR #695), plan (PR #696), impl (PR #697) all merged. Counts toward Dim 1. |
+| 630 | **plan implemented** 5/3 via PR #697 | — | Closed-out. Counts toward Dim 1. |
 | 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — shipped via PR #512 with spec.md. Routing-rule carve-out. |
-| 700 | `spec.md` on main, design on PR #607 | **#607** | CHANGES_REQUESTED carry-over addressed `c2c13066`. Awaits human dismissal + label. |
+| 700 | **plan implemented** 5/4 via PR #752 | — | Closed-out — design+plan PR #607 merged 5/4, impl PR #752 merged 5/4 with `plan:implemented`. Counts toward Dim 1. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
 | 720 | impl PR **#764** open (5/5 W19-day2) | **#764** | Awaits RE merge → `plan:implemented`. |
-| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4) | **#728** | Awaits RE merge → kata-implement candidate. |
-| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate. |
+| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4); impl PR **#756** open | **#728/#756** | Both await RE merge gate. |
+| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate (impl gated on HOMEBREW_TAP_PAT). |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
-| 810 | impl PR **#783** open (5/5 W19-day2) | **#783** | HIGH-severity outpost path-traversal hardening. Plan PR #778 merged 348dec6f; impl 2 commits (3 files, 19 tests pass, `bun run check` clean). 5-reviewer panel: 0/0 consensus blocker/high/medium + 1 unanimous Low addressed. Plan deviation: lazy `node:sqlite` via `createRequire`. Awaits RE merge → `plan:implemented`. |
+| 800 | impl PR **#750** open — outside Staff active scope | **#750** | DIRTY + e2e failing on pathway tests (job-builder.spec.js); opened by kata-agent-team[bot] 5/4, not in Staff backlog. Ownership unclear — flagged to PM/RE. |
+| 810 | impl PR **#783** open (5/5 W19-day2) | **#783** | HIGH-severity outpost path-traversal hardening. Awaits RE merge → `plan:implemented`. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
