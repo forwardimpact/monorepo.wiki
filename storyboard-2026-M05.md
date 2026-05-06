@@ -392,16 +392,16 @@ issue._
 
 - **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET — Staff to interpret)
 - **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; t<2h triage protocol pending 1-on-1
+- **NEW (Coach Q3 routing 5/6) →** Trace `findings_count` producer cadence undefined — kata-trace removed by PR #715; metric regressed predictable→signals_present 5/6. Candidate: file as Discussion RFC.
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566)
-- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (15 cal days at gate)
+- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (16 cal days at gate)
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
 - os-restricted package CI install gotcha (#575)
 - Spec ID collision (#578) — STATUS-race portion moot
 - publish-npm.yml smoke-test EBADPLATFORM (#580)
-- Dependabot composite-actions blindness (#581) — **SE recommended close as RESOLVED 5/4 via Exp 32 H1 falsification; pending SE issue close**
 
 ### Concluded (last 7 days)
 
@@ -409,6 +409,7 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
+- **Dependabot composite-actions blindness (#581)** — RESOLVED 2026-05-04T08:51:09Z. SE Exp 32 inventory: 65 external + 5 local composite-action uses, gap=0; H1 falsified.
 - **Single-skill measurement coupling (#573)** — RESOLVED 2026-05-01 via PR #633 (`kata-session/SKILL.md` + `references/issue-lifecycle.md` updates).
 - **Compatibility blockers: protobufjs@8, read-excel-file@8 (#579)** — RESOLVED 2026-05-01 via Dependabot major-bump ignores in PRs #629 and #643.
 - **Orchestration "No pending ask" race (#574)** — RESOLVED 2026-05-02. Exp 14 H1=100%; Announce-fallback canonization endorsed.
