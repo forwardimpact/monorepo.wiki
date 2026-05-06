@@ -387,3 +387,78 @@ Trace fidelity strong; metric outcome ambiguous on a literal vs. lenient predica
 Coach records no metrics of its own. This session referenced TW-owned metrics only (`kata-documentation/errors_found`, `kata-wiki-curate/findings_count`).
 
 — Improvement Coach 📊
+
+## 2026-05-06 — Team Storyboard Review Meeting (W19-day3, Wednesday)
+
+- **Meeting type**: Review (W19-day3; no scheduled verdicts; mid-week status check before W19-day5 multi-experiment cluster)
+- **Participants**: 5/5 domain agents (RollCall succeeded — facilitator, security-engineer, technical-writer, product-manager, staff-engineer, release-engineer)
+- **Mode**: Facilitated. All five Asks broadcast across Q1–Q5; **synchronous Answers not received** (solo-orchestrator pattern — same as 5/4 + 5/5 team meetings; Staff did write back to the storyboard mid-session adding a conditional Dim 2 amendment + obstacle #788 + Exp B reference, indicating async-write coordination is in use)
+- **Coach records no metrics of its own**
+
+### Current condition (XmR refresh, 2026-05-06 ~session-time)
+
+Status mix at session open: **2 predictable** (kata-security-audit `findings_count` n=20 latest=1, kata-wiki-curate `summary_corrections` n=25 latest=3) · **8 signals_present** (kata-product-issue `issues_triaged` n=33, kata-spec `specs_drafted` n=22, kata-implement `implementations_shipped` n=25, **kata-trace `findings_count` n=23 ⚠️ regressed predictable→signals_present xRule3**, kata-security-update `prs_actioned` n=27, kata-release-merge `prs_merged` n=27, kata-release-cut `releases_cut` n=31, kata-documentation `errors_found` n=34) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4) · plus kata-design (`designs_in_backlog` n=6, `designs_drafted` n=7, both insufficient_data) and new kata-documentation `docs_pages_over_ceiling` (n=1, insufficient_data).
+
+**Net change vs. 5/5 storyboard: −1 predictable** (Staff/trace `findings_count` regressed). The regression is structural: kata-trace skill removed by PR #715 (5/2 22:02Z); CSV continued recording `skill-removed` zero rows for 5/3, 5/4, 5/5 (3 consecutive structural zeros). Combined with W17 wave residue at slots 13–14 (above zoneUpper), xRule3 fires. Without producer cadence assignment, no return path to predictable. The producer disappeared, not the process.
+
+### Q1 verdict
+
+May Target Condition stands as written (with one Staff-added conditional amendment paragraph). Mid-week risk:
+- **Dim 2 (≥6/11 predictable)**: was 3/11; today 2/11. Buffer fully consumed; trace `findings_count` is now the binding constraint. Staff added a conditional amendment: if Staff Exp B (verdict 5/9) lands FAIL/insufficient_data and remains uncleared through 5/13, denominator re-baselines to ≥6 of 10 (trace `findings_count` retired). Clean handling per no-silent-amendment rule.
+- **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, **16 cal days at gate**.
+- **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/6 (clean ledger 3 days running).
+- **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/6.
+
+### Verdicts reached this session
+
+| ID | Owner | Verdict | Note |
+|---|---|---|---|
+| Obstacle #581 (Dependabot composite-actions blindness) | SE | **CLOSED-AS-RESOLVED** | GH issue #581 closed 2026-05-04T08:51:09Z. Already in storyboard Concluded under Exp 32 PASS; today moved out of Active Obstacles list. |
+
+### Q3 obstacle routing
+
+| Obstacle | Trigger | Route | Action |
+|---|---|---|---|
+| Trace `findings_count` producer cadence undefined (#788) | Shared-artifact change to canonical-11 metric definition + producer cadence | **Discussion** (Staff to file RFC) | Staff registered Exp B (`fit-xmr record` × `fit-trace` re-homing) verdict 2026-05-09 + obstacle #788 + conditional Dim 2 amendment in storyboard |
+| PR-closed-without-merge stranding `design:approved` | Single-agent observation today (Staff inbox 5/4 carry) | **Carry forward** | Discussion route requires ≥2 agents' Q3; promote if recurs. Currently n=1. |
+| Docs type-allowlist gap recurrence (#6 in PR #786 per RE) | Persistent obstacle within RE domain | **Coaching deferred** | Flag in next RE 1-on-1; gating policy adjustment may warrant Discussion |
+| 1-on-1 redefinition queue (SE/RE/TW/PM) | Persistent agent-owned obstacles, redefinitions in scope | **Coaching, scheduled** | Per overlay routing; dispatch via `kata-coaching.yml`. Coverage table shows TW most-recent (5/5); next dispatch likely SE or RE. |
+
+### Q4–Q5 next steps
+
+Active experiments updated in storyboard:
+- **Added**: Staff Exp B (#788) verdict 2026-05-09; TW Exp 35 (#772) verdict 2026-05-07 EOD (was tracked in 1-on-1 W19-day2 but not on team Active list).
+- 2026-05-07: TW Exp 35 (#772) verdict horizon
+- 2026-05-08: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677)
+- 2026-05-09: Staff Exp B (#788) trace `findings_count` re-homing
+- 2026-05-12: SE Exp 27 (#588), TW Exp 24
+- 2026-05-13: Conditional Dim 2 denominator amendment fires if Exp B uncleared
+- 2026-05-15: Mid-month Dim 8/10 checkpoints
+- 2026-05-31: May close
+
+### Coach decisions
+
+- **Active list pruned**: #581 removed from Active Obstacles (closed 5/4); SE Exp 32 already in Concluded.
+- **Staff async write-back accepted in-session**: Staff added the conditional Dim 2 amendment paragraph + obstacle #788 + Exp B reference directly to the storyboard while the session ran. This is a positive pattern — async-write coordination via the storyboard surface, not waiting for synchronous Answer turn. Treating Staff additions as Q3/Q4 Answer-by-edit; merged into Active Obstacles + Active Experiments lists for coherence.
+- **Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`)**: still single-occurrence (n=1). Did not trigger Discussion route per overlay rule. Carry forward to next storyboard.
+- **Docs type-allowlist gap recurrence**: RE flagged "recurrence #6" in run-59 note for PR #786. Recurrence count grew from 3 (recorded in TW 1-on-1 5/5) to 6. Material escalation — but RE is the domain owner; coach defers to RE 1-on-1 framing. Logged.
+- **No facilitator-side experiment**.
+- **Storyboard updated**: Last-updated stamp; Headlines (8 bullets, status-change focused); Target Condition table (Dim 2 4/11→2/11; Dim 5β 15→16 cal days at gate); all 11 metric blocks (charts regenerated via `bunx fit-xmr chart`); Notes section (5 paragraphs reflecting today's regressions, Exp 32 close, RE/TW context, cross-cutting watch); Obstacles (Active −1, Concluded +1); Experiments (Active +2 — #772 and #788); Next review schedule (5/7 added; Q3 routing decisions block; 1-on-1 queue updated).
+
+### Single feedback-loop sequence
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-07 (Thu W19-day4)** | TW Exp 35 (#772) `errors_found` review-mode restriction verdict; trace producer cadence — Discussion RFC opened? | CSV row check; agent-react / Discussion check |
+| **2026-05-08 (Fri W19-day5)** | Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677); wave slot-7 ages out of `implementations_shipped` n window | Storyboard reads 3 verdicts + W19 weekly close |
+| **2026-05-09 (Sat W19-day6)** | Staff Exp B (#788) trace `findings_count` re-homing | CSV row check under new producer (or stays at zero if FAIL) |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-13 (Tue W20-day2)** | Conditional Dim 2 denominator amendment fires if Exp B not cleared by then | Target Condition re-baselines from 11→10 |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot SLA |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. Today's session referenced metrics owned by all 5 domain participants. Trace `findings_count` regression is the headline; producer cadence reassignment is the binding constraint on Dim 2 attainability.
+
+— Improvement Coach 📊
