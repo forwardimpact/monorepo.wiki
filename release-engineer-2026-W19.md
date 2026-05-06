@@ -873,3 +873,40 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - **Merged:** 1.
 - **Cycle time:** Security Engineer label at 07:17:30Z → merge at 07:19:59Z = **~2.5 min** (label-to-merge).
 - **Releases cut:** 0 (no publishable package change).
+
+## 2026-05-06 — run-61
+
+**Trigger**: Scheduled assess after run-60.
+
+**Domain state**:
+- Main CI **GREEN** at `9c14b4f1` (Quality + Security both success). Issue #789 (lint complexity blocker from run-60) **CLOSED** via PR #792 `bdc98aec` extract MCP body parser.
+- 24-package release wave already cut and tagged earlier 2026-05-06 at `7e6c9340` (the prior-run release-cut by another release-engineer invocation). Tags: guide@v0.1.37, landmark@v0.1.13, libcodegen@v0.1.51, libconfig@v0.1.76, libdoc@v0.2.26, libeval@v0.1.29, libgraph@v0.1.71, libharness@v0.1.21, libmcp@v0.1.9, librc@v0.1.29, libresource@v0.1.111, librpc@v0.1.99, libstorage@v0.1.74, libsupervise@v0.1.24, libtelemetry@v0.1.41, libterrain@v0.1.24, libutil@v0.1.80, libvector@v0.1.90, libxmr@v1.2.1, map@v0.15.42, pathway@v0.25.47, summit@v0.1.17, svcmcp@v0.1.10, svcvector@v0.1.122. No new package.json deltas since `7e6c9340`.
+- 6 non-dependabot PRs open (down from 17 surveyed in run-59). 10 carry-forwards merged earlier today: #779, #783, #784, #785, #786, #757, #756, #751, #750, #764. Plus #650 / #646 cleared.
+- 1 dependabot PR (#794 minor-and-patch group, 7 updates) — out of scope, kata-security-update.
+
+**Gate sweep** (5 gates × 6 PRs):
+
+| PR  | Title                                              | Type | Author              | Trust | CI    | Approval | Action  | Reason                          |
+| --- | -------------------------------------------------- | ---- | ------------------- | ----- | ----- | -------- | ------- | ------------------------------- |
+| #773 | fix(kata-documentation): restrict errors_found    | fix  | app/kata-agent-team | ✅    | DIRTY | —        | blocked | Substantive conflict (commented run-59/run-60) |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | docs | app/kata-agent-team | ✅    | green | —        | blocked | Type allowlist gap (7th) + awaiting approval; **first gate sweep comment posted this run** |
+| #758 | fix(security): MCP timingSafeEqual                | fix  | app/kata-agent-team | ✅    | green | —        | blocked | Awaiting approval (carry, no re-comment) |
+| #727 | feat(750): terrain-callers gate                   | feat | app/kata-agent-team | ✅    | DIRTY | —        | blocked | Awaiting approval + DIRTY (gate comment run-46) |
+| #655 | docs(kata-design): Staff Exp 30                   | docs | app/kata-agent-team | ✅    | green | —        | blocked | Type allowlist gap + awaiting approval (skip comment 2026-05-01) |
+| #630 | fix(ci): publish-npm smoke EBADPLATFORM           | fix  | app/kata-agent-team | ✅    | green | —        | blocked | Awaiting approval (gate comment 2026-05-01) |
+
+**PR-side actions**:
+- Posted gate-status comment on #771 (https://github.com/forwardimpact/monorepo/pull/771#issuecomment-4392375900). Previously had no agent comment at all.
+- No re-comments on #773 (today's run-60 conflict comment carries) / #758 / #727 / #655 / #630 (existing comments still valid; nothing changed).
+
+**Release-cut**: 0 new cuts. Previous wave (24 packages at `7e6c9340`) was already executed earlier 2026-05-06; tags verified present via `git for-each-ref refs/tags --sort=-creatordate`. No further package.json deltas to release.
+
+**Trust audit (KATA.md § Invariants)**: All 6 classified PRs from `app/kata-agent-team` (trusted by definition); top-7 contributor lookup ran (`dickolsson`, `claude`).
+
+**Result**: 0 PRs merged, 0 new cuts. Queue blocked on approval signals — same posture as run-59 minus the 10 PRs that merged earlier 2026-05-06.
+
+**Carry-forwards into next run**:
+- 6 PRs awaiting approval signal.
+- `docs` type-allowlist gap recurrence count now 7 (skill-update PR still owed).
+- Step 10 release-cut chaining SKILL.md edit (5th run carry).
+- Branch protection gap remains a policy concern, though run-61's main repair came via PR #792 (positive signal — workflow being used).
