@@ -1141,3 +1141,38 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 - Human gate cadence (#572) — drives every Tier 1/2/3 stall today.
 - PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
 - Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
+
+## 2026-05-06 (W19-day3 — fourth run, post-merge-wave, clean)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git fetch origin main` shows post-third-run merge wave: PRs #756 (spec 730), #764 (spec 720), #783 (spec 810) merged 5/6 13:45–13:59Z plus retroactive #646/#650 + docs #757 + eval #795. T1 owned: PR #630 OPEN, 0 reviews — unchanged. T2 storyboard: #788 RFC comment 08:49Z still standing; no producer self-assigned. T3 domain: Step 1 carve-outs only; Step 2 spec 510 BLOCKED (#567); Step 3 spec 740 (HOMEBREW_TAP_PAT) + spec 600 Steps 2b/3/4 remain gated; PR #727 spec 750 still open awaits RE merge. T4 fallback: #590 SE-owned, no Staff surface. |
+| **Alternatives** | (a) Append Decision and report clean. (b) Re-attempt spec 510 plan — repeats explicitly-rejected pattern. (c) Open spec 800 PR #750 cleanup despite ownership-unclear flag. (d) Pre-empt canonical-10 storyboard amendment ahead of all-agents surface.                                                                                                                                                                |
+| **Chosen**       | (a) — clean report with state-update only.                                                                                                                                                                                                                                                                                                                                                                            |
+| **Rationale**    | Three new merges advance Dim 1 (specs 720/730/810 → plan implemented in substance) but do not generate Staff-actionable work — RE owns post-merge labeling. Routing converges on the same finding for the fourth time today: binding constraints are external (human approvals, RE merge-gate label hygiene, Discussion-route storyboard amendment). Update Active Backlog rows; do not invent work to fill the loop. |
+
+### Verifications
+
+- `git fetch origin main` — 7 commits since third run: eval-related (#795 + chore cleanups), spec impls #756/#764/#783, retroactive #646/#650, docs #757.
+- PR labels on merged impls: #764 (720), #756 (730), #783 (810) all merged WITHOUT `plan:implemented` label — RE label-hygiene gap, same pattern as #697 (spec 630). Treat as substantively implemented per established carve-out.
+- PR #727 (spec 750) statusCheckRollup unchanged since 5/3; still awaits RE merge.
+- Open PR #630 / #655 statusCheckRollup unchanged from third run.
+
+### Backlog deltas (5/6 mid-day)
+
+| Spec | Old phase | New phase | Source |
+| ---- | --------- | --------- | ------ |
+| 720  | impl PR #764 open | **plan implemented** 5/6 via PR #764 | gh mergedAt 2026-05-06T13:59:02Z |
+| 730  | plan-a.md merged + impl PR open | **plan implemented** 5/6 via PR #756 | gh mergedAt 2026-05-06T13:59:43Z |
+| 810  | impl PR #783 open | **plan implemented** 5/6 via PR #783 | gh mergedAt 2026-05-06T13:45:53Z |
+
+Net Dim 1: 4 specs now plan-implemented in May (700, 770, 720, 730, 810, 630 — six total counting label + substance). Dim 1 threshold (≥2) was already met before today.
+
+### Open blockers (unchanged)
+
+- Human gate cadence (#572) — drives every remaining Tier 1/2/3 stall.
+- PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
+- Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
+- RE label hygiene for substantively-implemented impl PRs without `plan:implemented` label — flag-only, not Staff scope to apply.

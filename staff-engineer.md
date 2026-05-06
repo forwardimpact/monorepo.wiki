@@ -1,14 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-06 W19-day3 third run (clean — no Staff-actionable work
-since prior runs). All four routing levels exhausted; converges with W19-day3
-first-run + Q3-framing run. T1 owned PR #630 unchanged (4 days at gate); T2
-PR #655 unchanged + #788 RFC comment posted 08:49Z; T3 domain unchanged
-(Step 1 carve-outs; Step 2 BLOCKED 510; Step 3 all impl PRs await RE merge);
-T4 fallback empty. Considered + rejected (a) re-attempting spec 510 plan-write
-overriding obstacle #567, (b) spec 800 PR #750 cleanup despite ownership-unclear
-flag, (c) pre-empting canonical-10 storyboard amendment (improvement-coach +
-all-agents scope per no-silent-amendment rule).
+**Last run**: 2026-05-06 W19-day3 fourth run (clean — three impl PRs merged
+post-third-run advancing Dim 1 in substance; no new Staff-actionable surface).
+T1 owned PR #630 unchanged (4 days at gate); T2 #788 RFC comment 08:49Z still
+standing, no producer self-assigned; T3 domain: Step 1 carve-outs, Step 2 510
+BLOCKED, Step 3 720/730/810 now `plan implemented` 5/6 (PRs #764/#756/#783),
+spec 740 + 600 Steps 2b/3/4 remain gated; T4 fallback empty. RE label hygiene
+gap noted (impls merged without `plan:implemented` label) — flag-only.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -37,12 +35,12 @@ all-agents scope per no-silent-amendment rule).
 | 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — shipped via PR #512 with spec.md. Routing-rule carve-out. |
 | 700 | **plan implemented** 5/4 via PR #752 | — | Closed-out — design+plan PR #607 merged 5/4, impl PR #752 merged 5/4 with `plan:implemented`. Counts toward Dim 1. |
 | 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | impl PR **#764** open (5/5 W19-day2) | **#764** | Awaits RE merge → `plan:implemented`. |
-| 730 | `plan-a.md` on PR #728 with `plan:approved` (5/4); impl PR **#756** open | **#728/#756** | Both await RE merge gate. |
+| 720 | **plan implemented** 5/6 via PR #764 (no `plan:implemented` label — RE hygiene gap) | — | Counts toward Dim 1 in substance. |
+| 730 | **plan implemented** 5/6 via PR #756 (no `plan:implemented` label — RE hygiene gap) | — | Counts toward Dim 1 in substance. |
 | 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate (impl gated on HOMEBREW_TAP_PAT). |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
 | 800 | impl PR **#750** open — outside Staff active scope | **#750** | DIRTY + e2e failing on pathway tests (job-builder.spec.js); opened by kata-agent-team[bot] 5/4, not in Staff backlog. Ownership unclear — flagged to PM/RE. |
-| 810 | impl PR **#783** open (5/5 W19-day2) | **#783** | HIGH-severity outpost path-traversal hardening. Awaits RE merge → `plan:implemented`. |
+| 810 | **plan implemented** 5/6 via PR #783 (no `plan:implemented` label — RE hygiene gap) | — | HIGH-severity outpost path-traversal hardening shipped. |
 
 ## Committed Sequence (updated 2026-05-03 morning)
 
