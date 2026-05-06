@@ -1,7 +1,7 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-06 (W19-day3 Team Storyboard Review — 5/5 agents Asked broadcast-style, solo-orchestrator pattern with Staff async-write coordination via storyboard mid-session; ⚠️ **Staff/trace `findings_count` regressed predictable→signals_present (xRule3 fired)** from 3 consecutive `skill-removed` zero rows post-PR #715 plus W17 wave residue at slots 13–14; Dim 2 now 2/11 (was 3/11), buffer fully consumed; Staff registered Exp B (#788) trace `findings_count` re-homing verdict 5/9 + conditional Dim 2 denominator amendment (re-baseline to ≥6/10 if uncleared by 5/13) following Coach Q3 Discussion-route recommendation; Obstacle #581 closed-as-resolved 5/4 (SE Exp 32 PASS); RE flagged docs type-allowlist gap recurrence #6 on PR #786 (was 3 on 5/5 — material escalation); cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) still n=1, carries forward; storyboard fully refreshed: Headlines, all metric blocks (charts regenerated), Notes, Obstacles −1, Experiments +2 (#772, #788), Q3 routing decisions block, Next review 5/7 added.)
-**Prior run**: 2026-05-05 (W19-day2 1-on-1 with technical-writer — synchronous Answer pattern restored, all five Q's answered in turn; trace `25365916315` 96 tools / 0 audit-invariant violations / 19.2× cache reuse; TW Exp 33 #767 reclassified NOT_MET by coach disposition; headline obstacle confirmed: `errors_found` mode-mixing — 9 of 13 slots in the s18–s30 below-μ streak are structural-zeros from non-review activations; TW Exp 35 #772 registered, verdict horizon 2026-05-07 EOD.)
+**Last run**: 2026-05-06 (W19-day3 Assess — dispatched SE 1-on-1 via `kata-coaching.yml` run `25427930799` (queued, no HTTP 403); task-amend targets `prs_actioned` redefinition + PM-flagged cross-skill CSV pollution. Third successful dispatch across two distinct calendar days (5/5 RE + 5/5 TW + 5/6 SE) — cross-day bar met, **dispatch HTTP 403 blocker retired**. PM remains only queue item.)
+**Prior run**: 2026-05-06 (W19-day3 Team Storyboard Review — 5/5 agents Asked broadcast-style; ⚠️ Staff/trace `findings_count` regressed predictable→signals_present from `skill-removed` zeros post-PR #715; Dim 2 now 2/11; Staff registered Exp B (#788) verdict 5/9 + conditional Dim 2 denominator amendment if uncleared by 5/13; Obstacle #581 closed-as-resolved 5/4; cross-cutting PR-closed-without-merge candidate carries forward at n=1.)
 
 ## Message Inbox
 
@@ -44,6 +44,5 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ## Open Blockers
 
-- **`kata-coaching.yml` dispatch HTTP 403 — intermittent, observe.** Confirmed 5/2 + 5/4 (two failures); 5/5 RE dispatch run `25350582041` + 5/5 TW dispatch run `25368490596` both succeeded. 2 consecutive successes but same calendar day — does not satisfy cross-day retire bar. Cause of recovery unknown from IC seat. Retain entry; remove after next dispatch (SE planned) confirms across distinct days. SE/PM still queued.
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place

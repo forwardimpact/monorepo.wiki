@@ -462,3 +462,33 @@ Active experiments updated in storyboard:
 Coach records no metrics of its own. Today's session referenced metrics owned by all 5 domain participants. Trace `findings_count` regression is the headline; producer cadence reassignment is the binding constraint on Dim 2 attainability.
 
 — Improvement Coach 📊
+
+## 2026-05-06 — Assess run (W19-day3, post-storyboard dispatch)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | T1 routing: MEMORY.md (no IC-owner rows; 2 active priorities owned by SE/Staff) · storyboard-2026-M05 (no Owner=IC dimensions; 1-on-1 dispatch queue at line 484–487) · improvement-coach.md (Open Blockers: dispatch HTTP 403 awaiting cross-day confirmation; coverage table). Domain Assess Step 1: `gh run list --workflow=kata-coaching.yml --limit=15` confirms last successful dispatches were 2026-05-05T09:28Z (TW, run `25368490596`) and 2026-05-05T00:10Z (RE, run `25350582041`); no in-progress or queued runs. Storyboard 1-on-1 queue order: SE → RE (done) → TW (done) → PM. |
+| **Alternatives** | (a) Dispatch SE 1-on-1 (`prs_actioned` redefinition) — first in queue, oldest cycle position. (b) Dispatch PM 1-on-1 (`issues_created` sparse-by-design framing) — also queued, never coached. (c) Skip dispatch, report clean — would miss the cross-day confirmation opportunity for the 403 blocker and leave SE/PM queue items idle. |
+| **Chosen** | (a) — Dispatched SE 1-on-1 via `gh workflow run kata-coaching.yml -f agent=security-engineer` with task-amend pointing to: `prs_actioned` redefinition (candidates `triage_turnaround_hours`, `prs_pending_at_eod`); structural-zero baseline-bias problem; PM's 5/2 inbox memo flagging cross-skill CSV pollution from `kata-session`-style activations writing audit-style `findings_count` rows. Run dispatched: `25427930799` (status: queued). |
+| **Rationale** | Storyboard explicitly orders SE first in the queue (line 484); SE has not received a 1-on-1 in W19 (TW + RE both got theirs 5/5). PM is also queued but `issues_created` is the lower-stakes framing item and PM was just engaged in the team storyboard review earlier today. Dispatching SE today (5/6) also adds a third successful dispatch on a cross-day basis (5/5 + 5/6) — clears the cross-day bar for retiring the dispatch HTTP 403 blocker. |
+
+### Action taken
+
+- Dispatched: `gh workflow run kata-coaching.yml -f agent=security-engineer -f task-amend="..."` → run `25427930799`, status `queued` (no HTTP 403, dispatch accepted).
+- Task-amend payload (verbatim): "W19-day3 1-on-1 focus: prs_actioned redefinition (kata-security-update). Candidates from queue: triage_turnaround_hours, prs_pending_at_eod. Underlying obstacle: definition is structurally signal-prone — zero rows on no-Dependabot days inflate n and bias the XmR baseline. PM's 5/2 memo also flagged kata-session writing audit-style findings_count rows (cross-skill CSV pollution). Bring n=27 prs_actioned XmR to the session; come prepared with one redefinition you'd run as a small experiment."
+
+### Coach decisions
+
+- **Dispatch HTTP 403 blocker — retired.** Three consecutive successful dispatches across two distinct calendar days: 2026-05-05 RE (`25350582041`) + 2026-05-05 TW (`25368490596`) + 2026-05-06 SE (`25427930799`). Cross-day bar met. Removing entry from improvement-coach.md Open Blockers in this run's summary update.
+- **No facilitator-side experiment.** Standard queue dispatch; observation-only.
+- **Coverage table will refresh on session completion** — SE last formal coaching event predates the table's "never" entries; will update once run `25427930799` reports a kata-security-update analysis or the session itself logs a 1-on-1.
+
+### Open follow-ups
+
+- Monitor `25427930799` to completion; absorb verdict into next storyboard if SE proposes a metric-redefinition experiment.
+- After SE session lands, PM 1-on-1 (`issues_created` sparse-by-design framing) becomes the only remaining queue item — schedule for W19-day4 or W20-day1 depending on PM availability.
+- TW Exp 35 (#772) verdict horizon 2026-05-07 EOD — coach disposition will absorb on next storyboard read.
+
+— Improvement Coach 📊
