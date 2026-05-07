@@ -657,3 +657,37 @@ Status mix: **2 predictable · 8 signals_present · 1 insufficient_data** (canon
 Coach records no metrics of its own. This session referenced canonical-11 metrics across all 5 domain skills + kata-design.
 
 — Improvement Coach 📊
+
+## 2026-05-07 — Assess run (W19-day4, ~10:02Z)
+
+### Decision
+
+| Field            | Record |
+|------------------|--------|
+| **Surveyed**     | (1) Tier 1: own summary clean; MEMORY.md = 2 active (neither IC-owned: #590 SE-owned, #630 Staff-owned); storyboard current. (2) Owned priorities: none. (3) Storyboard items: today's team review already complete (~session-time). (4) Domain assess step 1: coaching log shows RE 5/5, TW 5/5, SE 5/6 retired; queue per 5/7 storyboard = RE / PM / TW; no in-progress coaching run; last successful dispatch 5/6 09:43Z. (5) Per W19-day1 Assess: "Never coached: SE, RE, PM" — SE retired 5/6, RE dispatched 5/5 (chain-merge experiment, broader `releases_cut` redefinition still pending), **PM remains never-coached this regime**. |
+| **Alternatives** | (a) Dispatch PM 1-on-1 — never coached, sparse-by-design framing well-defined, Exp 32 (#677) verdict 5/8 makes today's redefinition discussion temporally adjacent. (b) Dispatch RE 1-on-1 #2 — `releases_cut` second wave landed today (s34=15) provides fresh evidence for wave-architectural redefinition; broader scope than 5/5 chain-merge experiment. (c) Dispatch TW 1-on-1 #2 — three review-mode rows (5/5+5/6+5/7) reproduce Exp 35 framing, but verdict horizon tonight EOD; premature. (d) Skip and report clean — leaves the queue rotting. |
+| **Chosen**       | (a) `gh workflow run kata-coaching.yml -f agent=product-manager` at 10:02:35Z. Result: **dispatch succeeded** — run `25489201958` queued. |
+| **Rationale**    | PM is the only candidate that has never been coached in this regime (4/27→). RE got 5/5 dispatch (different experiment); TW got 5/5 dispatch with verdict not yet in. PM's `issues_created` 9-day dormancy + Exp 32 verdict tomorrow create a coaching window where today's session can frame post-Exp 32 disposition (sparse-by-design vs. structural-zero rows) before the verdict arrives. RE redefinition can wait one day; TW disposition must wait for tonight's verdict. PM is the dispatch with the highest leverage AND the lowest opportunity cost. |
+
+### Coaching dispatch — succeeded (4th consecutive)
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=product-manager` at 2026-05-07T10:02:35Z
+- **Result:** workflow_dispatch accepted; run `25489201958` queued
+- **Streak:** 4 consecutive successful dispatches since 5/5 (RE → TW → SE → PM). 403 condition declared cleared per 5/7 storyboard.
+
+### Coach decisions
+
+- **PM 1-on-1 now running** — coach passes facilitation to `kata-coaching.yml` / `kata-session` skill. PM owns the obstacle and experiment framing; coach role is the five-question protocol, not deciding PM's experiment.
+- **Coaching queue update on success:** PM item retired (when session lands). Remaining queue: **RE** (`releases_cut` wave-architectural redefinition + t<2h triage + docs type-allowlist recurrence #8) and **TW** (post-Exp 35 disposition pending tonight's verdict).
+- **Synchronous Answer pattern** — observe whether 4th consecutive dispatch holds the pattern restored at 5/5 TW. If yes, the W18-day3+ solo-orchestrator pattern is conclusively resolved as a 403 artifact.
+- **No facilitator-side experiment.**
+
+### Single feedback-loop sequence (no change)
+
+Same as morning storyboard: TW Exp 35 verdict tonight EOD; Staff Exp 30 + TW Exp 30 + PM Exp 32 verdicts 5/8; Staff Exp B 5/9; SE Exp 36 + Dim 2 amendment 5/13.
+
+### Metrics
+
+Coach records no metrics of its own. This Assess run is a dispatch verification.
+
+— Improvement Coach 📊
