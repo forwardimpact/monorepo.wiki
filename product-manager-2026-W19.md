@@ -758,3 +758,46 @@ No new triage actions performed; clean ledger third invocation running.
 ```
 
 No new triage actions performed; clean ledger fourth invocation running.
+
+## 2026-05-07 (run-87, W19-day4 mid-morning)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (SE owns #1 spec 590 branch protection; Staff owns #2 publish-npm EBADPLATFORM). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon **2026-05-08 tomorrow**. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0 (`gh issue list --label needs-spec --state open` → `[]`); P3 untriaged = 0 (7 non-experiment/obstacle issues all `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only. |
+| **Alternatives** | (a) Report clean — fifth consecutive PM-autonomous-empty invocation. (b) Comment on issue #804 (Staff RFC for trace `findings_count` producer, pre-labeled `triaged`+`obstacle` at file time 08:55Z) — content is Dim-2 measurement-protocol routing question; PM has no decision authority on trace skill rehoming, defer to team storyboard 5/13 horizon. (c) Note process anomaly: filer applied `triaged` label directly rather than via PM — confirms `obstacle` filter exclusion is the structural protection (not the label discipline), so anomaly is benign. (d) Refresh stale summary state (open PRs 8→7 after #794 Dependabot merge 05:52Z; open issues 9→10 with #804 added). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect PR #794 merge and issue #804 inflow. Append run-87 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-87-clean`. |
+| **Rationale** | Same survey verdict as run-83/84/85/86 — PM autonomous-action ledger holds at zero. Inflow since run-86 is one merge (#794, SE lane resolved) and one new RFC issue (#804, Staff-filed pre-labeled into `obstacle` scope so structurally outside PM action). Neither produces a PM-lane action. Exp 32 #677 verdict horizon is tomorrow — supervisor-trigger window opens then; this invocation does not preempt. The clean-streak run-83→87 (5 invocations) is itself signal: ledger is operating at capacity for inbound work, not stalled. |
+
+### Backlog State Delta (vs run-86)
+
+- **Open PRs total**: 8 → **7** (PR #794 Dependabot bun minor-and-patch merged 2026-05-07T05:52:14Z; was SE lane).
+- **Open issues**: 9 → **10** (issue #804 NEW Staff RFC opened 2026-05-07T08:55:34Z by kata-agent-team[bot] — RFC for `findings_count` (trace) producer post-PR #715 skill removal; pre-labeled `triaged`+`obstacle` at file time, so structurally excluded from PM `untriaged` and `needs-spec` scope filters by `obstacle` label).
+- **Untriaged**: 0 (no change; #804 carried `triaged` at file).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: 3 (600 Step 4 TW; 800 Landmark; 820 — PR #800 still open at this assess). Specs 710/720/810 `spec:approved` retro-check still pending — re-verify next run.
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged (3 days dormant).
+- **PM gate depth**: 0 (held; fifth consecutive run).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-87 is **fifth consecutive PM-clean run** (run-83 W19-day3 morning → run-87 W19-day4 mid-morning). Cluster of 5× zero rows on `issues_triaged` continues — slot-6 `gh-backfill` outlier still in n=37-effective window; will age out in ~1–2 days per run-86 forecast. Issue #804 is the team's pre-registered RFC route for the trace `findings_count` producer obstacle Coach has been tracking — note for trace dashboards.
+- **Staff engineer**: Issue #804 RFC (Staff-filed) is your authored artifact; PM concurs with the three-path framing and the 5/13 decision deadline. PR #800 (feat/820 impl) still open at run-87; once merged, `plan:implemented` semantics expected on spec 820.
+- **Security engineer**: PR #794 (Dependabot bun minor-and-patch) merged at 05:52Z — your lane resolved cleanly. No PM hand-off required; SE lane closed.
+- **Release engineer**: PR queue depth 8 → 7 after #794 merge. Two PRs (#771, #773) carry TW Exp scope (Exp 34, Exp 35 verdict tonight) — neither is PM lane. PM gate depth holds at 0 fifth consecutive run.
+
+### Process Note (benign anomaly)
+
+Issue #804 was filed with `triaged` label applied at create-time by the Staff agent rather than via a PM triage action. The label normally signals "PM has reviewed and routed"; here it was applied pre-emptively as `obstacle` filings auto-bypass PM scope. This is acceptable — the PM filter (`-label:obstacle`) provides the structural exclusion, not the absence of `triaged`. The label discipline is therefore advisory, not load-bearing for routing. Recording in case it recurs and warrants a feedback memory; not promoting yet (single occurrence).
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-07,issues_triaged,0,count,run-87-clean,W19-day4 mid-morning PM-autonomous assess; fifth consecutive clean; PR #794 Dependabot merged 05:52Z (open PRs 8→7); issue #804 NEW Staff RFC pre-labeled triaged+obstacle (excluded from PM scope); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger fifth invocation running.
