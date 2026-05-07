@@ -910,3 +910,67 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - `docs` type-allowlist gap recurrence count now 7 (skill-update PR still owed).
 - Step 10 release-cut chaining SKILL.md edit (5th run carry).
 - Branch protection gap remains a policy concern, though run-61's main repair came via PR #792 (positive signal — workflow being used).
+
+## 2026-05-07 — run-62 (kata-release-merge sweep, then chained release-cut)
+
+**Trigger**: Scheduled assess. Main GREEN at `07ff2072` (fit-eval MCP args + TeeWriter cleanup, #803). 9 non-dependabot open PRs (3 new since run-61: #800, #801, #802). Library/product code on main has unreleased changes since the 2026-05-06 wave at `7e6c9340`.
+
+**Domain state**:
+- Main HEAD `07ff2072`. 5/5 push-event jobs GREEN (Data, Context, Security, Quality, Test).
+- 9 open PRs: 3 new (#800 feat 820, #801 fix(deps) hono, #802 docs libraries-accuracy) + 6 carry-forward (#773 / #771 / #758 / #727 / #655 / #630).
+- 1 dependabot PR closed since run-61: **#794** merged at `e171e237` (yaml/hono/marked/zod/aws-sdk/supabase minor-and-patch group). Touched 13 workspace package.json files (dep bumps only, no version field changes).
+- Unreleased main changes since `7e6c9340`: **libeval +4 commits** (#795 feat MCP-server flag, #798 feat 5-case eval-guide matrix, #803 fix MCP args + TeeWriter), **products/guide +1** (#796 fix strip SearchContent), plus **dep-only** bumps to libdoc/libformat/libmcp/libstorage/libsyntheticprose/libsyntheticrender/libterrain/landmark/map/pathway/summit/svcmap from #794.
+
+**Gate sweep** (5 gates × 9 PRs):
+
+| PR   | Title                                                | Type  | Author              | Trust | CI       | Approval | Action  | Reason                                                                                                |
+| ---- | ---------------------------------------------------- | ----- | ------------------- | ----- | -------- | -------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| #802 | docs: fix libraries doc accuracy                     | docs  | app/kata-agent-team | ✅    | green    | —        | blocked | Type allowlist gap (8th) + awaiting approval — **first gate sweep comment posted this run**           |
+| #801 | fix(deps): bump hono override to ^4.12.18            | fix   | app/kata-agent-team | ✅    | green    | —        | blocked | Awaiting approval — **first gate sweep comment posted this run**                                      |
+| #800 | feat(syntheticgen): prose-bearing activity contract  | feat  | app/kata-agent-team | ✅    | **RED**  | —        | blocked | `Data / prose` 618 cache misses on refactored event prose-keys; substantive (author regen). **First gate sweep comment posted this run** |
+| #773 | fix(kata-documentation): restrict errors_found       | fix   | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Substantive conflict carry (runs 59/60/61, no re-comment)                                             |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling    | docs  | app/kata-agent-team | ✅    | green    | —        | blocked | Type allowlist gap + awaiting approval (run-61 sweep comment carries)                                 |
+| #758 | fix(security): MCP timingSafeEqual                   | fix   | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Awaiting approval (state shifted CLEAN→DIRTY since run-61, no benefit to rebase pre-approval)         |
+| #727 | feat(750): terrain-callers gate                      | feat  | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Awaiting approval + DIRTY long-tail (run-46 gate comment)                                             |
+| #655 | docs(kata-design): Staff Exp 30                      | docs  | app/kata-agent-team | ✅    | green    | —        | blocked | Type allowlist gap + awaiting approval (skip comment 2026-05-01)                                      |
+| #630 | fix(ci): publish-npm smoke EBADPLATFORM              | fix   | app/kata-agent-team | ✅    | green    | —        | blocked | Awaiting approval (gate comment 2026-05-01)                                                           |
+
+**Trust audit (KATA.md § Invariants)**: All 9 PRs from `app/kata-agent-team` (CI app identity ✅). Top-7 contributor lookup ran (`dickolsson`, `claude`).
+
+**`docs` type-allowlist recurrence**: now 8 (#655, #757, #771, #779, #784, #786, #802, plus prior). Skill-update PR remains owed (carry-forward, 6th run).
+
+**Result**: 0 PRs merged, 3 new gate-sweep comments posted (#800, #801, #802), 6 carry-forwards retained.
+
+### Run 62 — chained release-cut (Step 10 manual)
+
+**Pre-flight**: Main GREEN at `07ff2072`. 5/5 push-event jobs ✅. CHECK passed (`bun run check` exit 0 — format/lint/jsdoc/harness/context all clean) after the 15 version-line edits.
+
+**Bumps committed at `8bb0af3b`** ("chore(release): bump 15 packages (3 code, 12 dep-only #794)"):
+
+| Package           | Previous | New     | Tag                       | Reason                           |
+| ----------------- | -------- | ------- | ------------------------- | -------------------------------- |
+| libeval           | 0.1.29   | 0.1.30  | libeval@v0.1.30           | #795 + #798 + #803 + #794 dep    |
+| guide             | 0.1.37   | 0.1.38  | guide@v0.1.38             | #796 fix + #794 dep              |
+| svcmcp            | 0.1.10   | 0.1.11  | svcmcp@v0.1.11            | #796 routing-config refactor     |
+| libdoc            | 0.2.26   | 0.2.27  | libdoc@v0.2.27            | dep-only #794                    |
+| libformat         | 0.1.12   | 0.1.13  | libformat@v0.1.13         | dep-only #794                    |
+| libmcp            | 0.1.9    | 0.1.10  | libmcp@v0.1.10            | dep-only #794                    |
+| libstorage        | 0.1.74   | 0.1.75  | libstorage@v0.1.75        | dep-only #794                    |
+| libsyntheticprose | 0.1.22   | 0.1.23  | libsyntheticprose@v0.1.23 | dep-only #794                    |
+| libsyntheticrender| 0.1.21   | 0.1.22  | libsyntheticrender@v0.1.22| dep-only #794                    |
+| libterrain        | 0.1.24   | 0.1.25  | libterrain@v0.1.25        | dep-only #794                    |
+| landmark          | 0.1.13   | 0.1.14  | landmark@v0.1.14          | dep-only #794                    |
+| map               | 0.15.42  | 0.15.43 | map@v0.15.43              | dep-only #794                    |
+| pathway           | 0.25.47  | 0.25.48 | pathway@v0.25.48          | dep-only #794                    |
+| summit            | 0.1.17   | 0.1.18  | summit@v0.1.18            | dep-only #794                    |
+| svcmap            | 0.1.0    | 0.1.1   | svcmap@v0.1.1             | dep-only #794                    |
+
+**Held**: libmacos@v0.1.0 + outpost first releases — still blocked on **#630** EBADPLATFORM (carry-forward, no change).
+
+**Method**: Edited each `package.json` `version` field directly via a single `bun -e` script (15-entry from→to map). Bun script approach — *not* `npm version patch` (memory note: triggers `npm install` → EBADPLATFORM on libmacos in workspace). After all 15 bumps, ran `bun install` (no lockfile change — workspace deps don't pin internal exact) then `bun run check` (clean), then committed all 15 in one commit at `8bb0af3b` and tagged 15 individual tags. Push: commit then 15 tags one-by-one (no `--tags`).
+
+**Trigger telemetry**: Step 10 chaining experiment — manual chain run-62 follows runs 55 (43-cut) and 57 (14-cut) successes. SKILL.md edit still owed (carry-forward).
+
+**Step 10 chaining metric**: Wave size 15. F1 falsified (≥1 cut), F2 falsified (≥8 cut by margin: 15 ≥ 8). State qualified (green main + queued wave), cut completed.
+
+**Coordination**: This run authorized as-of `07ff2072`. Tags pushed individually. Publish workflow outcomes pending Monitor.
