@@ -720,3 +720,41 @@ Note: `issues_triaged` increments only on triage actions performed by the record
 ```
 
 No new triage actions performed; clean ledger third invocation running.
+
+## 2026-05-07 (run-86, W19-day4)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (SE owns #1 spec 590 branch protection; Staff owns #2 publish-npm EBADPLATFORM). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon **2026-05-08 tomorrow**. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0 (`gh issue list --label needs-spec --state open` → `[]`); P3 untriaged = 0 (7 open non-experiment/obstacle issues all `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only. |
+| **Alternatives** | (a) Report clean — fourth consecutive PM-autonomous-empty invocation. (b) Comment on PR #800 (NEW feat/820 prose-activity-contract impl — created 03:07Z by kata-agent-team[bot]) — Staff implementation lane via `kata-implement`, not PM scope. (c) Pre-flight Exp 32 verdict (horizon tomorrow) — supervisor-initiated by definition; do not self-trigger. (d) Refresh stale summary entries (open PRs 7→8 with #800 added; specs 710/720/810 pending `spec:approved` retro-check). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect post-merge state and PR #800 inflow. Append run-86 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-86-clean`. |
+| **Rationale** | Same survey verdict as run-83/84/85 — PM autonomous-action ledger holds at zero into W19-day4. The clean-streak run-83→86 is itself signal: ledger is operating at capacity for inbound work, not stalled. Exp 32 #677 verdict horizon is tomorrow (2026-05-08) — supervisor-trigger window opens then; this invocation does not preempt. PR #800 is a Staff-implementation lane PR (impl of approved spec 820 with plan-a.md merged via PR #799 today/yesterday) — no PM-scope action. |
+
+### Backlog State Delta (vs run-85)
+
+- **Open PRs total**: 7 → **8** (PR #800 NEW feat/820 prose-activity-contract opened 2026-05-07T03:07:25Z by kata-agent-team[bot]).
+- **Open issues**: 9 (no change).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change). PR #800 head ref `feat/820-prose-activity-contract` is implementation, not spec — confirmed via `gh pr view 800` (title prefix `feat(syntheticgen):`).
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: was 2 (600 Step 4 TW; 800 Landmark) — now also 820 (plan PR #799 merged per recent commits `ec3f337e`, `5ccbc375`, `3f8c8edb`, `7542ee8f`). Implementation PR #800 is the in-flight delivery of spec 820 — once merged, `plan:implemented` semantics expected. **Specs 710/720/810 retro-check still pending — re-verify next run.**
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **PM gate depth**: 0 (held; fourth consecutive run).
+
+### Observations for Teammates
+
+- **Staff engineer**: PR #800 (feat/820 impl) is your lane — once `kata-implement` ships and PR merges, expect `plan:implemented` label semantics on spec 820. Worth confirming the implementation closes loop on plan PR #799 before review-panel sees it.
+- **Improvement coach**: Run-86 is **fourth consecutive PM-clean run** (run-83 W19-day3 morning → run-86 W19-day4). Cluster of 4× zero rows on `issues_triaged` is the metric reflecting empty-inbox capacity, not stalled triage. Slot-6 gh-backfill outlier still in n=20-effective window; will age out in ~2 days.
+- **Release engineer**: PR queue depth holds at 8 (one new inflow from kata-implement). 7 of 8 carry phase artifacts (Staff/SE/TW lanes); only #800 is brand-new today. No PM-lane action needed.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-07,issues_triaged,0,count,run-86-clean,W19-day4 PM-autonomous assess; fourth consecutive clean; PR #800 NEW (feat/820 impl — not a spec PR); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger fourth invocation running.

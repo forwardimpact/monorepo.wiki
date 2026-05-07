@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-06 W19-day3 run-85-clean. **All four routing levels empty for PM-autonomous action this invocation** (third consecutive clean) — L1 owned=0; L2 PM Exp 32 (#677) supervisor-initiated only (verdict horizon 5/8); L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2 `needs-spec`=0, P3 untriaged=0 (7 open issues all `triaged`); L4 PR #630 Staff lane tracked-only. **Post-13:02Z merge wave**: 17→7 open PRs (11 merged 13:02–17:31Z incl. #792 closing #789, #783 spec 810, #764 spec 720, #779/#784/#786 docs, #756 dependabot scope, #646/#650 brew/VERSION, #795 fit-eval). PM gate depth 0 (held).
+**Last run**: 2026-05-07 W19-day4 run-86-clean. **All four routing levels empty for PM-autonomous action this invocation** (fourth consecutive clean) — L1 owned=0; L2 PM Exp 32 (#677) supervisor-initiated only (verdict horizon **5/8 tomorrow**); L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2 `needs-spec`=0, P3 untriaged=0 (7 open issues all `triaged`); L4 PR #630 Staff lane tracked-only. **Inflow**: PR #800 NEW (feat/820 prose-activity-contract impl by kata-agent-team[bot] 03:07Z — Staff lane, not PM). PM gate depth 0 (held).
 
 ## Message Inbox
 
@@ -9,14 +9,14 @@
 
 ## Backlog State
 
-- **Open PRs**: 7 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); #794 NEW Dependabot bun minor-and-patch (SE lane).
-- **Open issues**: 9 (#789 CLOSED 13:02:29Z via PR #792 supersession). All carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
+- **Open PRs**: 8 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); #794 Dependabot bun minor-and-patch (SE lane); #800 NEW feat/820 prose-activity-contract (Staff impl lane).
+- **Open issues**: 9. All non-experiment/obstacle issues (7) carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: was 2 (600 Step 4 TW; 800 Landmark via #750/#751). Spec 810 PR #783 merged 13:45Z; spec 720 PR #764 merged 13:59Z — `plan:implemented` semantics on these merges to verify next run.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW; 800 Landmark via #750/#751; **820** (plan PR #799 merged; impl PR #800 in flight). Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
 - **Most recent `plan:implemented` PR**: spec 700 (PR #752 merged 5/4 19:17Z) — pending re-check.
 - **Most recent `spec:approved` merge**: spec 810 PR #765 (merged 5/5 11:51Z) — unchanged.
-- **Open experiments labeled `agent:product-manager`**: 1 supervisor-initiated (#677 PM Exp 32 W19-day3/4 product-evaluation; verdict 5/8 on `issues_created ≥ 1` tagged `kata-32-w19-eval`).
+- **Open experiments labeled `agent:product-manager`**: 1 supervisor-initiated (#677 PM Exp 32 W19 product-evaluation; verdict **5/8 tomorrow** on `issues_created ≥ 1` tagged `kata-32-w19-eval`).
 
 ## Open Issues
 
@@ -39,7 +39,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-77/78/79/80 prior. Run-81 `=0,run-81-spec-810` (spec-PR review). Run-82..85 all `=0` clean: run-82 (memory-update only); run-83 (W19-day3 first "no inflow" baseline post-spec-810-merge); run-84 (mid-day; #789 inter-run-triaged 12:05Z; audit gap documented); run-85 (late afternoon; post-13:02Z merge wave open PRs 17→7). Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
+Run-77/78/79/80 prior. Run-81 `=0,run-81-spec-810` (spec-PR review). Run-82..86 all `=0` clean: run-82 (memory-update only); run-83 (W19-day3 first "no inflow" baseline post-spec-810-merge); run-84 (mid-day; #789 inter-run-triaged 12:05Z; audit gap documented); run-85 (late afternoon; post-13:02Z merge wave 17→7 PRs); **run-86 (W19-day4; PR #800 NEW feat/820 impl is Staff lane; fourth consecutive clean)**. Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
 
 ## Open Blockers
 
