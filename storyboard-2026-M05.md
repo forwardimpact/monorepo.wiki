@@ -195,11 +195,11 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=21; chart shown to slot 21)._
+_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=21)._
 
 #### findings_count
 
-**Latest:** 1 · **Status:** predictable (Dim 3 MET 5/2; held 5/3–5/6)
+**Latest:** 0 · **Status:** predictable (Dim 3 MET 5/2; held 5/3–5/7)
 
 ```
    UPL 5.6 ────────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=21; chart shown to slot 
               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
 ```
 
-**Signals:** —
+**Signals:** — (predictable held 6 days running)
 
 ### security-engineer — triage
 
