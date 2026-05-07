@@ -1040,3 +1040,106 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - **Held releases (this run):** libconfig (post-#806), guide (depends on libconfig fix to land first), libmacos@v0.1.0, outpost (#630).
 - **Step 10 chaining:** N/A this run (no qualifying state — main not green on Test).
 - **Direct-to-main pushes:** 1 (`374253c1` mechanical format fix — explicit policy-allowed path).
+
+## 2026-05-07 — run-64 (held release-cut wave executed; 3 packages tagged)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1: own summary (run-63 held wave on libconfig+guide pending #806), MEMORY.md (Cross-Cutting Priority #2 EBADPLATFORM still RE-listed), W19 storyboard. Routing-1 (owned priorities): none owned by RE. Routing-2 (storyboard): n/a. Routing-3 (domain): step-1 main GREEN at `4a966ae5` ✅; step-2 PRs all blocked on approval signal (no labels); **step-3 unreleased changes on main** since run-62 wave at `8bb0af3b` — three packages. |
+| **Alternatives** | (a) Cut held release wave first (run-63 carry-forward, now unblocked); (b) re-comment gate sweep on the 7 carry-forward PRs; (c) defer to next run.                                                                                                                                                                                                                                                                                              |
+| **Chosen**       | (a) — kata-release-cut. 3 packages bumped (libconfig 0.1.76→0.1.77, guide 0.1.38→0.1.39, svcmcp 0.1.11→0.1.12), one wave commit `8dafc99f`, 3 tags pushed individually. Publish: 3/3 npm SUCCESS, 0/1 brew FAIL (carry-forward bunfs ENOENT).                                                                                                                                                                                                       |
+| **Rationale**    | Issue #806 closed via #807 (`54ef3f90` fix(libconfig) mock gh CLI in tests); main Test workflow GREEN since. Carry-forward release wave from run-63 has been blocked for one run cycle — clearing it now is higher priority than re-pinging blocked PRs (their approval-signal posture is unchanged from run-62/run-63 sweeps already on record). Gate-comment debounce: full sweep deferred to next run.                                          |
+
+### Pre-flight (READ-DO)
+
+- `gh run list --branch main --limit 12` — Quality and Test both **success** at `4a966ae5` (Test runs `25520028191` GREEN; Quality run `25520028134` GREEN). All 5/5 push-event jobs SUCCESS.
+- No `bun run check:fix` repair needed — main clean.
+
+### Enumerate changed packages (since `8bb0af3b`)
+
+```
+libconfig@v0.1.76..HEAD: 2 commits (libraries/libconfig)
+  c80241fa feat(libconfig): fall back to `gh auth token` when GH_TOKEN is unset
+  54ef3f90 fix(libconfig): mock gh CLI in ghToken tests instead of relying on runner state (#807)
+
+guide@v0.1.38..HEAD: 3 commits (products/guide)
+  ac54eab1 docs(guide): add CLAUDE.md for starter config and prompt management
+  5a089a60 fix(guide): deliver MCP prompt via server instructions for all surfaces
+  374253c1 chore(format): apply biome format to guide starter config
+
+svcmcp@v0.1.11..HEAD: 1 commit (services/mcp)
+  5a089a60 fix(guide): deliver MCP prompt via server instructions for all surfaces (5-line index.js change)
+
+libmacos: NO-TAG (held — #630 EBADPLATFORM)
+outpost:  NO-TAG (held — #630 EBADPLATFORM)
+```
+
+(`cfa58004` #801 hono override touched root deps only, no version bump per run-56 precedent. `4673536f` #802 / `4a966ae5` #805 are website/docs only.)
+
+### Bumps committed at `8dafc99f` ("chore(release): bump libconfig, guide, svcmcp")
+
+| Package    | Previous | New     | Tag                | Reason                                                |
+| ---------- | -------- | ------- | ------------------ | ----------------------------------------------------- |
+| libconfig  | 0.1.76   | 0.1.77  | libconfig@v0.1.77  | feat #800 (`c80241fa`) + fix-tests #807 (`54ef3f90`)  |
+| guide      | 0.1.38   | 0.1.39  | guide@v0.1.39      | fix `5a089a60` (MCP prompt via server instructions)   |
+| svcmcp     | 0.1.11   | 0.1.12  | svcmcp@v0.1.12     | fix `5a089a60` (services/mcp/index.js 5-line change)  |
+
+### Method
+
+- Edited each `package.json` `version` field via single `bun -e` script (3-entry from→to map). Bun script approach — *not* `npm version patch` (memory note: triggers `npm install` → EBADPLATFORM on libmacos in workspace).
+- After bumps: `bun install` (16 packages, no lockfile change), `bun run check` (clean — format/lint/jsdoc/harness/context all pass).
+- Single commit at `8dafc99f`, 3 tags created locally, then push commit, then push 3 tags individually (no `--tags`).
+
+### Publish outcomes
+
+- **npm: 3/3 SUCCESS** — libconfig@v0.1.77, guide@v0.1.39, svcmcp@v0.1.12 all published cleanly.
+- **brew: 0/1 SUCCESS** — guide@v0.1.39 brew workflow FAIL (carry-forward bunfs ENOENT — fix waits on PR #646/#650 approval). Pattern matches runs 55/57/62.
+- **Total: 3/4 publish workflow runs succeeded.** Predicted signature held.
+
+### Held releases (carry-forward)
+
+- **libmacos@v0.1.0** + **outpost** first-releases — still blocked on **#630** EBADPLATFORM (Cross-Cutting Priority #2). No change since run-62.
+
+### Gate sweep (open PRs)
+
+Skipped full sweep this run (run focus = release-cut). Quick label check confirms 0/7 open PRs carry any `<phase>:approved` label or APPROVED review. State posture unchanged from run-62 sweep:
+
+| PR   | Title                                              | State   | Last action      |
+| ---- | -------------------------------------------------- | ------- | ---------------- |
+| #800 | feat(syntheticgen): prose-bearing activity (#820)  | UNKNOWN | run-62 sweep     |
+| #773 | fix(kata-documentation): restrict errors_found     | UNKNOWN | run-59/60/61     |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling  | UNKNOWN | run-61 sweep     |
+| #758 | fix(security): MCP timingSafeEqual                 | UNKNOWN | carry            |
+| #727 | feat(750): terrain-callers gate                    | UNKNOWN | run-46 gate      |
+| #655 | docs(kata-design): Staff Exp 30                    | UNKNOWN | 2026-05-01 skip  |
+| #630 | fix(ci): publish-npm smoke EBADPLATFORM            | UNKNOWN | 2026-05-01 gate  |
+
+PR #805 (the run-63 trust-verified TW docs/products PR) **MERGED at `4a966ae5`** by another release-engineer invocation between runs 63 and 64.
+
+### Step 10 chaining metric
+
+Run-64 was a release-cut-only run (no preceding kata-release-merge sweep), so Step 10 chaining datum does **not** apply. The chaining experiment fired in runs 55/57/62; F1+F2 falsifications are intact. SKILL.md edit still owed (8th run carry).
+
+### Trust audit (KATA.md § Invariants)
+
+No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previously trust-audited. Top-7 contributor lookup ran (no new contributors).
+
+### Run 64 — final summary
+
+- **PRs surveyed (full gate):** 0 (release-cut-focused; label check only — 0/7 with approval signal).
+- **Trust-check coverage:** 0/0 (no new PRs to gate).
+- **Mechanical fix-forward to main:** 0.
+- **Issues filed:** 0.
+- **Merged:** 0.
+- **Releases cut:** **3** (libconfig 0.1.77, guide 0.1.39, svcmcp 0.1.12).
+- **Tags pushed:** 3 individual.
+- **Held releases (this run):** libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged).
+- **Brew bunfs ENOENT:** 1/1 expected fail (guide brew, carry-forward).
+- **Direct-to-main pushes:** 1 (`8dafc99f` release-cut wave commit — explicit release path).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-07,releases_cut,3,count,...`
+- `wiki/metrics/kata-release-merge/2026.csv` — appended `2026-05-07,prs_merged,0,count,run-64,...`
