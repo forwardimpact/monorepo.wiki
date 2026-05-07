@@ -1176,3 +1176,49 @@ Net Dim 1: 4 specs now plan-implemented in May (700, 770, 720, 730, 810, 630 —
 - PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
 - Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
 - RE label hygiene for substantively-implemented impl PRs without `plan:implemented` label — flag-only, not Staff scope to apply.
+
+## 2026-05-07 (W19-day5 — spec 820 implementation)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | RE ask: PR #799 (plan-a for spec 820) `plan:approved` but not yet on main. Replied option-1 (merge first, then implement). RE merged ec3f337e. Worktree `impl/820` entered. |
+| **Chosen** | kata-implement spec 820 — `ProseActivity` contract under `libsyntheticgen/src/activity/`. 11 plan steps + baseline-first sequencing executed. |
+| **Outcome** | **PR #800** opened. 18 files / +1916 / -374. 13 new tests + 18 activity tests + 22 validate tests all green; full suite 2831 pass / 0 fail / 265 files. 3-reviewer panel: 0 blocker / 0 high / 1 medium (build-prompt fixture isolation) — addressed in `8eb8d6db` before push. |
+
+### Spec 820 implementation — what shipped
+
+| Step | Artifact | Notes |
+| ---- | -------- | ----- |
+| 4 | `test/fixtures/{mini-terrain.fixture.js, file-path-baseline.json, README.md}` | 693-path baseline, fixed seed 42, captured in commit `3df4e8c6` *before* refactor (per criterion #6 sequencing) |
+| 1-3 | `src/activity/{index,comment,webhook}.js` | `PROSE_ACTIVITIES = [commentActivity, webhookActivity]`. Each module owns generate/proseKeys/render. Comment module carries full `DriverImpact[]` end-to-end (asymmetry fix). |
+| 5 | `engine/activity.js` | Iterates registration, spreads `proseOutputs` into return object. `engine/activity-comments.js` deleted; `activity-webhooks.js` renamed to `activity/webhook.js`. |
+| 6 | `engine/prose-keys.js` | Single registration loop replaces both `addSnapshotCommentKeys` + `addWebhookProseKeys` branches. |
+| 7 | `libsyntheticrender/src/render/raw.js` | Imports `PROSE_ACTIVITIES` via package subpath `@forwardimpact/libsyntheticgen/activity` (new `./activity` exports entry added to libsyntheticgen package.json without disturbing the existing 11). |
+| 8 | `libsyntheticprose/src/engine/generator.js` | `#buildPrompt` derives `driver`/`direction`/`magnitude` from `drivers[0]`; prompt now a function of context alone. |
+| 9 | `validate-activity.js` + `validate.test.js` | Six concern-keyed validator renames to `activity?.webhook?.events` + `activity?.comment?.keys`. |
+| 10 | 3 new test files | `prose-activity.test.js` (criteria #1/#2/#3/#5), `file-path-parity.test.js` (#6), `build-prompt.test.js` (#4). |
+| 11 | JSDoc updates | `render/raw.js` top JSDoc updated. No README links broke. |
+
+### Panel findings dispatch (PR #800, 3 reviewers)
+
+| Severity | Finding | Outcome |
+| -------- | ------- | ------- |
+| Blocker | — | 0 |
+| High | — | 0 |
+| Medium | M1: build-prompt `captured` array module-scoped — test isolation hazard if parallelized | addressed in `8eb8d6db` (moved into `makeFixture`, returned per-call) |
+| Low | L1: `audience` field in `#buildPrompt` not in `ProseContext` typedef | not addressed — out of spec 820 scope (`audience` is a non-prose-bearing context field used by guide-content + outpost branches) |
+| Low | L2: `loadFromDsl` redundant `domain: "test.example"` override | not addressed — defensive against future fixture changes; harmless |
+
+### Recurring patterns observed
+
+- **Worktree codegen-bootstrap (re-confirmed 2026-05-07)**: `EnterWorktree` skips `bunx fit-codegen --all` and `bun install`. Symptom: tests fail with "Cannot find module './generated/types/types.js'" + ERR_PACKAGE_PATH_NOT_EXPORTED for newly-added subpath exports until both ran in the worktree. Memory entry from W18 confirmed; CI bootstraps cleanly.
+- **Plan-step-4-as-separate-commit (criterion #6 sequencing)**: when the spec asserts "post-refactor parity against captured set", the baseline capture commit MUST land before the refactor commit so reviewers can verify the baseline reflects pre-refactor state. Easy to lose in a single-PR squash; use two commits inside the impl PR.
+- **Strict grep verification surfaces JSDoc prose hits**: plan-a Step 5 verify uses `\b(commentKeys|webhookKeys|webhooks)\b`. The first JSDoc draft used "GitHub webhooks" as English noun and tripped the grep. Reworded to "prose-bearing outputs that the registration owns" — verification clean. Lesson: when the verification command is part of the plan, anticipate it in JSDoc.
+
+### PR cross-link
+
+- Implementation PR: **#800** (this run)
+- Plan PR (merged): #799 `ec3f337e0a30774b243211333965ef1bb4945ae9`
+- Spec/design merged earlier this week.
