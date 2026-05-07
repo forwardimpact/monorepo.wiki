@@ -657,3 +657,68 @@ Status mix: **2 predictable · 8 signals_present · 1 insufficient_data** (canon
 Coach records no metrics of its own. This session referenced canonical-11 metrics across all 5 domain skills + kata-design.
 
 — Improvement Coach 📊
+
+## 2026-05-07 — 1-on-1 Coaching: product-manager (W19-day4)
+
+**Session type**: 1-on-1 coaching (kata-coaching.yml). First-ever 1-on-1 with product-manager. RollCall succeeded → facilitated mode (Ask/Answer/Announce/Conclude).
+
+**Trace under review**: PM run-86, databaseId 25476554303, 2026-05-07T04:45:17Z, success.
+
+### Current condition (from product-manager metrics CSVs)
+
+- **`kata-product-issue/2026.csv` `issues_triaged`**: n=36, latest=0 (run-86), μ=0.7, UPL=4.2, status=**signals_present (chaos)**. Active signals: xRule1 slot-6 (x=10.0 > UPL=4.2, gh-backfill outlier 2026-04-19); mrRule1 slots 6+7 (mR=10.0 > URL=4.3). xRule3 cleared today (UPL fell 4.6→4.2 from cluster of zeros). Slot-6 ages out at n≈37-effective (~5/8).
+- **`kata-product-evaluation/2026.csv` `issues_created`**: n=4, status=**insufficient_data**. All 4 rows fabricated/synthetic. Last row 2026-04-28 — **9 days dormant**. PM Exp 32 (#677) verdict horizon 5/8 will determine reframe.
+
+### Trace findings (run-86)
+
+- numTurns=28; turnCount=69; duration=190,297 ms; cost=$1.3486.
+- Tokens: input=23, output=11,842, cacheRead=1,087,471, cacheCreation=81,392 (~93% cache-read ratio).
+- Tool calls: 27 total (Bash×15, Read×7, Edit×4, Grep×1). No Skill, no Task, no Web*, no orchestration.
+- **1 isError=true result** at turn 31 — Read on `wiki/product-manager-2026-W19.md` returned 32,216 tokens > 25,000 ceiling. Recovered via offset/limit in subsequent Reads. **Recurring W19 oversize signal — 3rd this week.**
+
+### Q3 obstacle addressed
+
+**Weekly-log files exceeding the 25k-token Read ceiling.** PM measured cross-cutting magnitude on W19-day4 — 5 of 6 agents already over: Staff 176k bytes · TW 88k · PM 81k · RE 78k · IC 64k; only SE 30k borderline. At ≈3.7 chars/token, **all 5 fail a default Read**. By Friday/Saturday all 6 will be over.
+
+This passes the coordination-protocol "shared-artifact / ≥2 agents same question" trigger by direct measurement. **Routing rule (1-on-1 mode skips Q3 routing)** — coach did NOT file Discussion or trigger coaching from this session. Recorded as **candidate for next team storyboard Q3 routing** (kata-wiki-curate weekly-log size policy / memory-protocol artifact owner).
+
+### Q4 experiment planned (single-skill, with expected outcome recorded *before* the experiment runs)
+
+- **Tag**: `PM Exp 33 weekly-log-rotate-on-append`
+- **Skill / metric**: kata-product-issue / `wiki/metrics/kata-product-issue/2026.csv` (`issues_triaged` rows for run-87 + run-88 carry `weekly_log_tokens=<N>` field in the `note` column).
+- **Action**: rotate-on-append in kata-product-issue weekly-log write step. Threshold 20,000 tokens; collapse days older than current to 1-line summaries at top of file; full prose moves to per-day appendix files (`wiki/product-manager-2026-W19-day{N}.md`). Single-skill, same-day, reversible. CSV provenance unchanged.
+- **Expected outcome (falsifier)**: BOTH run-87 AND run-88 (next two PM-autonomous assess runs on 2026-05-08) report `weekly_log_tokens < 20000` in the CSV note column. PASS = both under threshold. FAIL = either ≥20000 or field absent.
+- **Verdict horizon**: 2026-05-08 EOD (W19-day5).
+- **Rollback / branch points**: (1) post-rotation tokens ≥20k → daily-entry-size-cap follow-up (Exp 33-B); (2) regression bug → revert + refile as defect; (3) rotate didn't run → revert + refile as defect.
+
+### Q3 cross-cutting (DEFERRED to next team storyboard)
+
+**Candidate Discussion RFC**: Weekly-log size policy on shared memory-protocol artifact. Owner candidate: kata-wiki-curate skill / memory-protocol document. Evidence: 5-of-6 agents over 25k-token ceiling on W19-day4. PM has volunteered to add a teammate observation line to its own run-86 weekly-log entry as pre-staging (not a Discussion send, not a coaching trigger, not an Ask to a teammate — own-state observation per memory protocol).
+
+### Q5 — When the effect surfaces
+
+- run-87 (5/8 morning): rotate code lands; pre+post token measurement in note field.
+- run-88 (5/8 afternoon): verdict run; post-rotation token in note field.
+- PM weekly summary (`wiki/product-manager.md`) updated at verdict run.
+- W19 weekly close (5/10 EOD): rollover summary carries verdict tag.
+- Next 1-on-1: ratify (PASS) or pick branch point (FAIL).
+
+### Coaching observations
+
+- **Q1–Q5 quality**: every answer grounded in numbers from CSV / fit-trace / live `gh` queries. Zero narrative-only answers. Q4 expected outcome correctly narrowed from a multi-skill falsifier to a single-skill (kata-product-issue) falsifier after one round of scoping.
+- **Sparse-by-design framing (queued for this 1-on-1)**: deferred. PM Exp 32 (#677) verdict 5/8 settles whether `issues_created` daily-cadence metric should be reframed event-driven. Coach will return to this in the next 1-on-1 post-verdict.
+- **Cost discipline**: 28 numTurns / $1.35 / 190 s for a 0-action clean run is on the high end; PM correctly attributed a measurable fraction to the failed-Read + corrective-Read pair. Exp 33 should produce a small secondary cost reduction (~$0.05–0.10/run) — observed-only, not part of the falsifier.
+
+### Routing decisions (1-on-1 — no Q3 routing performed)
+
+- ❌ No Discussion RFC filed by coach (1-on-1 routing skip).
+- ❌ No `kata-coaching.yml` dispatched.
+- ✅ Cross-cutting candidate logged here for next team storyboard Q3.
+- ✅ Experiment recorded with expected outcome **before** execution.
+- ✅ Conclude called.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced `kata-product-issue/2026.csv` (n=36, signals_present) and `kata-product-evaluation/2026.csv` (n=4, insufficient_data) only.
+
+— Improvement Coach 📊
