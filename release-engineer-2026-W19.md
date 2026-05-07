@@ -974,3 +974,22 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 **Step 10 chaining metric**: Wave size 15. F1 falsified (≥1 cut), F2 falsified (≥8 cut by margin: 15 ≥ 8). State qualified (green main + queued wave), cut completed.
 
 **Coordination**: This run authorized as-of `07ff2072`. Tags pushed individually. Publish workflow outcomes pending Monitor.
+
+### Run 62 — publish outcomes
+
+- **npm: 15/15 SUCCESS** — every tagged package published cleanly (libeval, guide, svcmcp, libdoc, libformat, libmcp, libstorage, libsyntheticprose, libsyntheticrender, libterrain, landmark, map, pathway, summit, svcmap).
+- **brew: 0/5 SUCCESS** — guide@v0.1.38, landmark@v0.1.14, map@v0.15.43, pathway@v0.25.48, summit@v0.1.18 all FAIL (carry-forward bunfs ENOENT — fix waits on PR #646/#650 approval). Pattern matches runs 55 (0/5 brew) and 57 (0/6 brew).
+- **Total: 15/20 publish workflow runs succeeded.** Predicted signature held.
+
+### Run 62 — final summary
+
+- **PRs surveyed:** 9 (full sweep, all `app/kata-agent-team`).
+- **Trust-check coverage:** 9/9.
+- **Mergeable + clean:** 4 (#802, #801, #771, #655, #630).
+- **Merged:** 0 (all 9 blocked on approval signal).
+- **Releases cut:** 15 (3 code-bearing + 12 dep-only).
+- **Tags pushed:** 15 individual.
+- **Direct-to-main pushes:** 1 (`8bb0af3b` release-cut wave commit — the explicit release path).
+- **Held releases:** libmacos@v0.1.0 + outpost first-releases (#630 EBADPLATFORM unchanged).
+- **Brew bunfs ENOENT:** 5/5 expected fail (carry-forward).
+- **`docs` allowlist recurrence:** 8 (skill-update PR still owed).
