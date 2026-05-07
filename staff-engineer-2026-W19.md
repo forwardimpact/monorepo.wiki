@@ -1176,3 +1176,44 @@ Net Dim 1: 4 specs now plan-implemented in May (700, 770, 720, 730, 810, 630 —
 - PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
 - Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
 - RE label hygiene for substantively-implemented impl PRs without `plan:implemented` label — flag-only, not Staff scope to apply.
+
+## 2026-05-07
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned PR #630 unchanged; T2 storyboard nothing new; T3 domain Step 2 — facilitator-routed `kata-plan` for spec 820 (PR #797 spec+design landed at 8c0537cf); T4 fallback empty.                                                                                                                          |
+| **Alternatives** | (a) decline until normal Step-2 sweep finds it; (b) take the facilitator route immediately.                                                                                                                                                                                                                |
+| **Chosen**       | (b) — `kata-plan` on spec 820, opened PR #799 with `plan-a.md`, ran two cold 3-reviewer panels, addressed all consensus findings, applied `plan:approved` label.                                                                                                                                            |
+| **Rationale**    | Facilitator-asks override domain assess order (per Action Routing); spec+design merged in same wave; no other plannable spec on `origin/main` lacks a plan today.                                                                                                                                            |
+
+### Specs planned
+
+- **820 — Synthetic pipeline uniform activity interface**: spec on main → design-a on main → plan-a on PR #799 → `plan:approved` 2026-05-07. Translates to 11 sequenced steps under `libraries/libsyntheticgen/src/activity/` with two `ProseActivity` registrations (`comment`, `webhook`), shimmed at the three call sites (`engine/activity.js`, `engine/prose-keys.js`, `render/raw.js`), with `#buildPrompt` scalar derivation and validate-activity field renames. Tests aligned to all 6 success criteria including a captured baseline-fixture for criterion #6 file-path parity.
+
+### Plan decisions
+
+- **Comment-key `driver_name` preserved** (round-1 blocker fix): downstream consumer at `products/map/src/activity/transform/getdx.js:256` reads it from rendered JSON, so `commentActivity.generate` looks it up from `ast.standard.drivers` and stashes on each key as a render-only convenience scalar (not part of `ProseContext`).
+- **Per-output `TOut` keyed by `ProseActivity.id`**: `entities.activity.comment = { keys }`, `entities.activity.webhook = { events, keys }`. Old top-level `commentKeys`/`webhookKeys`/`webhooks` removed.
+- **Cross-step sequencing** (round-2 fix): Steps 5–9 form one atomic field-shape migration; `bun run check` is red between Step 5 and Step 7+9 unless treated as one commit boundary. Step 4 (baseline capture) **must** precede Step 5.
+- **Shared MINI_TERRAIN fixture** (round-2 fix): extracted from `activity.test.js` into `test/fixtures/mini-terrain.fixture.js`, imported by both `activity.test.js` and the new `file-path-parity.test.js`. Regeneration one-liner spelled out for the baseline JSON.
+
+### Review panels (3-reviewer technical, two rounds)
+
+| Round | Reviewers                                          | Findings (Blocker / High / Medium / Low) | Outcome                                                                                                                       |
+| ----- | -------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1     | staff-engineer + security-engineer + technical-writer | 2 / 4 / 6 / many                         | All consensus blocker/high/medium addressed in commit `3f8c8edb` — Step 2 `driver_name` preservation, Step 9→10 cross-refs, additive package.json patch, validate.test.js named explicitly, line-number re-anchor. |
+| 2     | staff-engineer + security-engineer + technical-writer | 0 / 7 / 12 / many                        | All consensus and verified high-confidence singletons addressed in commit `5ccbc375` — fixture form picked, regeneration one-liner spelled out, cross-step sequencing section added, Step 5 `\b`-anchored grep, Step 7 full-body wording. |
+
+### Verifications
+
+- `git fetch origin main` — main at 8c0537cf with spec 820 + design-a; PR #797 merged.
+- `gh pr view 799 --json labels` — `plan:approved` applied.
+- Plan size: 432 lines after format.
+
+### Backlog deltas (5/7)
+
+| Spec | Old phase                                    | New phase                                  | Source                                                                 |
+| ---- | -------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------- |
+| 820  | spec+design on main, no plan                 | `plan-a.md` on PR #799 with `plan:approved` | This run; awaits RE merge → `kata-implement` candidate.                |
