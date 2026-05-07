@@ -27,3 +27,4 @@ date,metric,value,unit,run,note
 2026-05-06,summary_corrections,0,count,storyboard-W19-day3,storyboard session — no curation step in this run
 2026-05-06,summary_corrections,2,count,curation-W19-day3,TW self line 45 + line 59 retired stale Spec 740 SC6 claim verified-false against main (PR #766 aafb47c2)
 2026-05-07,summary_corrections,0,count,storyboard-W19-day4,storyboard session — no curation step in this run
+2026-05-07,summary_corrections,3,count,curation-W19-day4,SE section reorder + obsolete composite-actions memo removal (post-#581 RESOLVED) + RE 4-run summary trim restoring 80-line budget

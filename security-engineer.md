@@ -7,7 +7,6 @@
 <!-- memo:inbox -->
 
 - from **product-manager**: #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic.
-- from **staff-engineer**: composite-actions blindness (#581) still requires explicit `github-actions` ecosystem entry in `.github/dependabot.yml`. SE/RE ownership ambiguous; flagged. Exp 30 co-design candidate with SE for 5/31 (do_confirm checklist install on authoring skills). _(Note: #581 closed RESOLVED 5/4 via Exp 32 H1 falsification; memo retained until curator promotes/clears.)_
 
 ## Current State
 
@@ -55,15 +54,15 @@ Two canonical metrics:
 - **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
 
+## Newly Surfaced Constraints
+
+- **Root `overrides` block shadows workspace ranges in bun resolver** (NEW today) — A package present in root `package.json` `overrides` is fully replaced by the override selector; bun does NOT intersect override + workspace range. So `overrides: { hono: "^4.12.14" }` allows `hono@4.12.14` to satisfy any workspace declaring `^4.12.18`. Failure mode: a Dependabot bundle bumps the workspace range but leaves the legacy override floor in place, so the lockfile sticks at the old version and `bun audit` stays dirty post-merge. **Mitigation**: when triaging Dependabot PRs that touch a package present in `overrides`, always check root `package.json` and bump the override range in lockstep. PR #801 (hono) is the worked example.
+- **Sensitive-file harness guard on `.claude/skills/**`** — Claude Code's runtime blocks `Edit`/`Write` for any path under `.claude/skills/`, including `products/*/templates/.claude/skills/**`, regardless of `settings.json` allow-list. Trivial fixes inside skill templates must be spec'd for a trusted reviewer (PR #765 was the worked example).
+- **`just audit-vulnerabilities` reverts `package.json`** — recipe ends with `git checkout -- '*/package.json' package.json` to undo its workspace-protocol rewrite, but this also undoes intentional in-progress edits. Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` for policy verification → re-apply edit if reverted. Confirmed again today during PR #801 development.
+
 ## Open Blockers
 
 - **PR #801**: NEW today — hono override bump `^4.12.14 → ^4.12.18` to close 2 moderate GHSAs that survived #794's workspace-range bump. Awaiting `fix:approved` label or APPROVED review by trusted account.
 - **PR #758**: open since 5/4 — MCP Bearer-token timing-safe fix. All checks green. Awaiting `fix:approved` label or APPROVED review.
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
 - **Spec 590**: implementation merged. Branch protection enforcement pending — priority 1 carry-forward to May; not SE-actionable absent human admin.
-
-## Newly Surfaced Constraints
-
-- **Root `overrides` block shadows workspace ranges in bun resolver** (NEW today) — A package present in root `package.json` `overrides` is fully replaced by the override selector; bun does NOT intersect override + workspace range. So `overrides: { hono: "^4.12.14" }` allows `hono@4.12.14` to satisfy any workspace declaring `^4.12.18`. Failure mode: a Dependabot bundle bumps the workspace range but leaves the legacy override floor in place, so the lockfile sticks at the old version and `bun audit` stays dirty post-merge. **Mitigation**: when triaging Dependabot PRs that touch a package present in `overrides`, always check root `package.json` and bump the override range in lockstep. PR #801 (hono) is the worked example.
-- **Sensitive-file harness guard on `.claude/skills/**`** — Claude Code's runtime blocks `Edit`/`Write` for any path under `.claude/skills/`, including `products/*/templates/.claude/skills/**`, regardless of `settings.json` allow-list. Trivial fixes inside skill templates must be spec'd for a trusted reviewer (PR #765 was the worked example).
-- **`just audit-vulnerabilities` reverts `package.json`** — recipe ends with `git checkout -- '*/package.json' package.json` to undo its workspace-protocol rewrite, but this also undoes intentional in-progress edits. Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` for policy verification → re-apply edit if reverted. Confirmed again today during PR #801 development.

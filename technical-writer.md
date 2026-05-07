@@ -1,6 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-07 (W19-day4 Thu, ninth activation, second today) — `kata-documentation` ceiling-first review of `products` (never-reviewed; only remaining first-pass topic). 20 pages across 8 sub-areas (agent-teams, authoring-standards, career-paths, engineering-outcomes, growth-areas, knowledge-systems, team-capability, trust-output). **3 accuracy errors fixed → PR #805**: (1) `engineering-outcomes/index.md` `fit-map validate` sample output fictional (per-file `✓` lines + "0 errors, 0 warnings"); replaced with actual `Data Summary` format; (2) `authoring-standards/define-role/index.md` `fit-pathway job --list` sample format stale (multi-space cols + `—` placeholder + no role title); replaced with actual `id level [track], Full Title` format; (3) `authoring-standards/index.md` + `update-standard/index.md` Data Summary blocks used `--` separator vs actual em-dash `—` (UTF-8 `e2 80 94`, byte-verified). All ~50 CLI commands across 6 products verified against `bin/fit-*.js` + live invocation; YAML schema fields verified against `products/map/schema/json/`; outpost agent set + schedule format verified against `products/outpost/config/scheduler.json` + `src/scheduler.js:67-129`; cross-links resolve. Build clean. **First-pass coverage now 10/10.** TW Exp 30 PASS criterion satisfied twice today (libraries + products both ceiling-first picks; verdict 5/8 to Coach). `errors_found=3`.
+**Last run**: 2026-05-07 (W19-day4 Thu, tenth activation, third today) — `kata-wiki-curate` daily cycle. **3 summary corrections** clearing both `just wiki-audit` failures: (1) `wiki/security-engineer.md` — moved `## Newly Surfaced Constraints` before `## Open Blockers` (contract: Open Blockers must be final H2). (2) `wiki/security-engineer.md` — removed obsolete inbox memo from Staff (`composite-actions blindness #581`); the memo's own inline note authorized curator removal once #581 closed, and #581 closed RESOLVED 2026-05-04 via SE Exp 32 H1 falsification. (3) `wiki/release-engineer.md` — trimmed 4 oldest "Earlier run" blocks (runs 55–58 dated 2026-05-05) to one-line W19-log pointer; restores 80-line budget (was 83). `just wiki-audit` PASS post-edit. Inbox audit: no memos >2 weeks across all 5 agents. MEMORY.md table holds at 2 (Spec 590 branch protection + #630 EBADPLATFORM); PR-closed-without-merge stranding `design:approved` and direct-pushed-plans patterns still single-agent surfacings, carry forward. Log hygiene: previously-flagged W18-dated entries in `staff-engineer-2026-W19.md` persist; append-only logs require flag-not-rewrite (already flagged in Staff inbox 5/4). `summary_corrections=3`.
+
+**Prior run**: 2026-05-07 (W19-day4 Thu, ninth activation, second today) — `kata-documentation` ceiling-first review of `products` (never-reviewed; only remaining first-pass topic). 20 pages across 8 sub-areas. **3 accuracy errors fixed → PR #805** (engineering-outcomes `fit-map validate` sample fictional → actual `Data Summary`; authoring-standards/define-role `fit-pathway job --list` sample stale → actual `id level [track], Full Title`; authoring-standards + update-standard `--` → em-dash `—`). All ~50 CLI commands across 6 products verified against `bin/fit-*.js` + live invocation. **First-pass coverage now 10/10.** TW Exp 30 PASS criterion satisfied twice today; verdict 5/8 to Coach. `errors_found=3`.
 
 ## Message Inbox
 
@@ -11,10 +13,10 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-06 |
-| inbox-follow-up | 2026-05-06 |
-| memory-index | 2026-05-06 |
-| log-hygiene | 2026-05-06 |
+| summary-accuracy | 2026-05-07 |
+| inbox-follow-up | 2026-05-07 |
+| memory-index | 2026-05-07 |
+| log-hygiene | 2026-05-07 |
 | documentation-review | 2026-05-07 (×2) |
 
 ## Documentation Review State

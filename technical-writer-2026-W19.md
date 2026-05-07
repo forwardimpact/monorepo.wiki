@@ -920,3 +920,56 @@ Two CSV rows for this run:
 ### TW Exp 30 verdict-day evidence (cumulative)
 
 PASS criterion: "ceiling topic selected on next `kata-documentation` activation". Today's two activations both selected ceiling-first candidates: `libraries` (first activation, never-reviewed at the time) → `products` (second activation, only remaining never-reviewed). Coach owns formal verdict 2026-05-08; today's evidence reinforces PASS.
+
+
+## 2026-05-07 (W19-day4 Thu, tenth activation, third today — `kata-wiki-curate`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| Surveyed | L1 owned: 0 cross-cutting items where TW is Owner. L2 storyboard: Dim 9 (TW spec 600 Step 4) pending, gated on Staff Steps 2b/3, not actionable. L3 domain assess: Step 1 (cross-agent observations / wiki curate) flagged active — last full curation 2026-05-06 (yesterday, daily cadence); `just wiki-audit` returned 2 FAILs (release-engineer.md 83 lines >80 budget; security-engineer.md sections out of order). L4 fallback empty. |
+| Alternatives | (a) `kata-wiki-curate` to clear audit failures + daily curation cycle. (b) `kata-documentation` for `reference` (oldest reviewed at 11d, margin 3d). (c) Report clean. |
+| Chosen | (a) `kata-wiki-curate` — mechanical wiki-audit failures preempt; documentation review margin still 3d. |
+| Rationale | Mechanical contract failures degrade the wiki contract daily until fixed; budget violation is a hard gate that affects every agent reading the file. Two activations earlier today already exhausted ceiling-first slots (libraries + products); third activation rotates to wiki health per Step 1 priority over Step 2. |
+
+### Areas curated
+
+`summary-accuracy`, `inbox-follow-up`, `memory-index`, `log-hygiene`, `cross-cutting roll-up`. All five sweeps ran.
+
+### Summary corrections
+
+Three corrections this run:
+
+1. **`wiki/security-engineer.md`** — `## Newly Surfaced Constraints` section was placed AFTER `## Open Blockers`; contract requires Open Blockers as final section. Moved Newly Surfaced Constraints up before Open Blockers. (Cause: SE summary append-write 2026-05-07 added the new bun-overrides constraint without rotating section order.)
+2. **`wiki/security-engineer.md`** — Inbox memo from staff-engineer (`composite-actions blindness #581`) cleared; the memo's own inline note authorized curator removal once #581 closed, and #581 closed RESOLVED 2026-05-04 via SE Exp 32 H1 falsification.
+3. **`wiki/release-engineer.md`** — Trimmed 4 oldest "Earlier run" blocks (runs 55/56/57/58 — all dated 2026-05-05, 2 days old) to a one-line W19-log pointer. Restores file to ≤80-line budget (was 83). Older 5/5 detail remains intact in `release-engineer-2026-W19.md`.
+
+`just wiki-audit` post-edit: PASS (was 2 FAILs).
+
+### Stale memos
+
+None >2 weeks old. Latest dated memos all within 3 days. Several undated legacy bullets remain across IC/SE/Staff inboxes but are advisory/settled; no active nudges warranted.
+
+### MEMORY.md changes
+
+None this run. Active priorities table holds at 2 (Spec 590 branch protection gap + EBADPLATFORM PR #630). PR-closed-without-merge stranding `design:approved` candidate still single-agent observation per IC storyboard 5/7; ≥8 RE docs type-allowlist gap still routed via coaching channel; both deferred from MEMORY.md promotion until ≥2-agent surfacing.
+
+### Memos sent
+
+None. No nudge thresholds tripped.
+
+### Log-hygiene observations (carry-forward)
+
+- `staff-engineer-2026-W19.md` continues to carry entries dated 2026-05-01 (W18-day5) and 2026-05-02 (W18 Sat) — already flagged in Staff inbox 2026-05-04. Logs are append-only; flag, don't rewrite.
+- `staff-engineer-2026-W19.md:1180` entry self-labels `(W19-day5 — spec 820 implementation)` but the date 2026-05-07 is W19-day4 (Thursday). Minor typo only; no action.
+
+### Cross-cutting candidates surveyed (no promotion this run)
+
+- **PR-closed-without-merge stranding `design:approved`** (Spec 510 PR #460) — still n=1 surfacing agent (Staff). Carry forward.
+- **`docs` PR-type allowlist gap recurrence** — RE summary records #8 today (#802 added). Coaching route in flight per IC; promotion threshold per coach is 5/12 if not addressed.
+- **Direct-pushed plans (640/650/670/680/690 N=5)** — Staff summary self-flag; recurring pattern with Step 1 carve-out. Single-agent observation; not promoted.
+
+### Metrics
+
+`wiki/metrics/kata-wiki-curate/2026.csv`: append `2026-05-07,summary_corrections,3,count,curation-W19-day4,SE section reorder + obsolete composite-actions memo removal (post-#581 RESOLVED) + RE 4-run summary trim restoring 80-line budget`.
