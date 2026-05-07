@@ -303,42 +303,42 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=34)._
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/kata-documentation/2026.csv` (n=34; metric `errors_found` charted)._
+_Source: `wiki/metrics/kata-documentation/2026.csv` (n=35 errors_found; n=2 docs_pages_over_ceiling)._
 
 #### errors_found
 
-**Latest:** 5 · **Status:** signals_present
+**Latest:** 2 · **Status:** signals_present
 
 ```
-  UPL 12.4 ────────────●──────────────────────────────────────────────────────────────────────────────────────────
-           │                                            ·     ·                                                   
- +1.5σ 7.4 │              ·  ·        ·        ·                                                        ·     ·  ·
-     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -2.5 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·      
-           │                                                                                                      
-  LPL -7.4 ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  UPL 12.3 ────────────●─────────────────────────────────────────────────────────────────────────────────────────────
+           │                                            ·     ·                                                      
+ +1.5σ 7.4 │              ·  ·        ·        ·                                                        ·     ·  ·   
+     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -2.5 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·
+           │                                                                                                         
+  LPL -7.4 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 12.2 ────────────●──●───────────────────────────────────────────────────────────────────────────────────────
-           │                          ·  ·     ·  ·     ·  ·  ·  ·                                      ·  ·  ·   
-     R 3.7 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                 ·  ·  ·                                         ·     ·        ·  ·  ·  ·            
-       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·───────────────────────·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
+  URL 12.1 ────────────●──●──────────────────────────────────────────────────────────────────────────────────────────
+           │                          ·  ·     ·  ·     ·  ·  ·  ·                                      ·  ·  ·      
+     R 3.7 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                 ·  ·  ·                                         ·     ·        ·  ·  ·  ·              ·
+       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·───────────────────────·───
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
 ```
 
-**Signals:** xRule1 (s4 24-error spike), xRule2 (slots 18–28 below LCL-zone — 11-run streak), mrRule1 — slots 32–33 (5/5–5/6) two consecutive review-mode rows of 5 broke the long zero-streak. Both rows are review-mode activations; Exp 35 #772 mode-restriction would not exclude either. Sustained-elevated review activations may pull μ back up; xRule2 streak ages out as fresh non-zero rows enter window.
+**Signals:** xRule1 (s4 24-error spike), xRule2 (slots 18–30 below LCL-zone — **13-run streak**), mrRule1 (s4, s5) — slots 32 (5/5 getting-started=5), 33 (5/6 services=5), 35 (5/7 libraries=2) three consecutive review-mode rows broke the long zero-streak. All three rows are review-mode activations; Exp 35 #772 mode-restriction would not exclude any. Sustained review activations are pulling distribution back; xRule2 streak ages out as fresh non-zero rows enter window.
 
 #### docs_pages_over_ceiling
 
-**Latest:** 0 · **Status:** insufficient_data (n=1; new metric)
+**Latest:** 0 · **Status:** insufficient_data (n=2; TW Exp 34 day-2 of 5)
 
 ```
-Insufficient data: 1 point (need at least 15).
+Insufficient data: 2 points (need at least 15).
 ```
 
 **Signals:** —
 
-> Note (TW): standards.md topic table lists 10 topics (products/libraries split); coverage map shows 8 (legacy `guides` bucket). Reconciliation pending; count = 0 under either interpretation. 5-row dual-record window opens W19-day3.
+> Note (TW): standards.md topic table lists 10 topics (products/libraries split); coverage 9/10 today (libraries reviewed 5/7 PR #802; reference 11d, margin 3d to 14d ceiling); 0 topics over ceiling. 5-row dual-record window: day-2 of 5.
 
 ### technical-writer — wiki
 
