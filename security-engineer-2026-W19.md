@@ -431,3 +431,76 @@ Recorded to `wiki/metrics/kata-security-update/2026.csv`:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `prs_actioned` | 0 | No Dependabot PRs; direct vulnerability fix via override (PR #785, ip-address GHSA-v2v4-37r5-5v8g) — mirrors 2026-04-23 row precedent |
+
+## 2026-05-07
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 590 branch protection / #729) — closed; broader enforcement still pending human admin. L2 storyboard — Exp 27 horizon 5/12; nothing due today. L3 domain: PR #785 (ip-address override) **merged 5/6 morning**. **PR #794 (Dependabot minor-and-patch group of 7) NEW open** — bumps yaml/hono/marked/zod/aws-sdk/supabase. `bun audit` reports **2 NEW moderate findings**: hono GHSA-9vqf-7f2p-gf9v (bodyLimit bypass) + GHSA-69xw-7hcm-h432 (hono/jsx HTML injection), both at `<4.12.16`. PR #794 bumps hono `4.12.14 → 4.12.18` which would patch both. PR #758 (MCP timing-safe) still awaiting approval. |
+| **Alternatives** | (a) Triage and merge PR #794 (covers both new GHSAs). (b) Patch hono separately. (c) Audit oldest topic (`npm-dependencies`, 8 days). |
+| **Chosen** | (a) Triage PR #794 → merge (all policies pass, CI green) + (b-prime) follow-up PR for root override that shadowed the workspace bump. |
+| **Rationale** | L3 step 1 (critical/new vulnerability) wins per assess order. PR #794 is a same-action two-for-one — minor/patch bundle, all CI green, vulnerability-scanning + dependabot-coverage checks SUCCESS, mergeStateStatus CLEAN. Merging eliminates both hono CVEs without bespoke patch work. |
+
+### Topic Patched: hono GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432
+
+**Advisories:**
+- [GHSA-9vqf-7f2p-gf9v](https://github.com/advisories/GHSA-9vqf-7f2p-gf9v) — Hono `bodyLimit()` bypass for chunked / unknown-length requests (moderate, <4.12.16)
+- [GHSA-69xw-7hcm-h432](https://github.com/advisories/GHSA-69xw-7hcm-h432) — `hono/jsx` unvalidated JSX tag names allow HTML injection (moderate)
+
+**Reach paths:** `workspace:@forwardimpact/libdoc › hono` (direct), `workspace:@forwardimpact/libdoc › @hono/node-server`, `workspace:@forwardimpact/svcmcp › @modelcontextprotocol/sdk`. libdoc is the runtime sink for fit-doc preview server (`hono.html()` + JSX); svcmcp pulls hono transitively via `@modelcontextprotocol/sdk`.
+
+**Action 1 — PR #794 (Dependabot bundle):** All policies passed (CI green, no GHA changes, version ranges aligned, vulnerability-scanning + dependabot-coverage SUCCESS, minor/patch only). Merged via `gh pr merge --squash --auto`.
+
+**NEW NON-OBVIOUS FINDING — root overrides shadow workspace ranges:** After #794 merged, `bun audit` was **still reporting both hono CVEs**. Investigation:
+
+- libdoc/package.json correctly bumped: `"hono": "^4.12.16" → "^4.12.18"`
+- bun.lock STILL resolved `hono@4.12.14`
+- Root cause: root `package.json` `overrides` block contained `"hono": "^4.12.14"` (left over from PR #628 era), which **takes precedence over workspace ranges** in bun's resolver
+- Bun does not compute the intersection of override + workspace range — the override **replaces** the workspace constraint wholesale
+- `^4.12.14` allows 4.12.14 (the lockfile pick), so the audit stayed dirty
+
+This is a previously-unrecorded class of finding: **a root override pinned at a stale floor will silently undermine Dependabot bundle bumps for the same package.** Rule of thumb: any package present in `overrides` must be bumped in lockstep with workspace-range bumps. Add to next-audit checklist for `npm-dependencies` topic.
+
+**Action 2 — PR #801 (this fix branch):** `fix/security-audit-2026-05-07-hono-override` branched from `main` post-#794-merge. Bumps root override `hono: ^4.12.14 → ^4.12.18`. `bun install` re-resolves hono to 4.12.18 in lockfile.
+
+**Verification:**
+
+| Check | Result |
+| --- | --- |
+| `bun audit` (post-#794-merge) | **2 hono CVEs still present** (override shadowed workspace bump) |
+| `bun audit` (post-#801-fix) | `No vulnerabilities found` |
+| `just audit-vulnerabilities` | `found 0 vulnerabilities` (note: reverts package.json — re-applied edit per W19-day3 operational note) |
+| `bun run check` | Clean (format, lint, jsdoc, harness, context) |
+| `bun run test` | `2818 pass / 0 fail / 71 expect()` |
+| `bun pm ls --all \| grep hono` | `hono@4.12.18` |
+
+#### Coverage Map (post-patch)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+
+No topic re-audited today — vulnerability remediation displaced the rotation. `npm-dependencies` remains oldest at 8 days.
+
+#### Disposition
+
+- **PR #794** merged 2026-05-07 05:52Z. Closed both hono GHSAs at the workspace-range layer.
+- **PR #801** opened: `fix(deps): bump hono override to ^4.12.18 (patch 2 moderate GHSAs)`. Branched independently from `main` post-#794. Awaiting `fix:approved` label or APPROVED review.
+- **Watchlist updated**: hono override bumped to `^4.12.18`. Removable when MCP SDK's transitive constraint catches up (currently `^4.11.4`).
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-update/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` | 1 | PR #794 merged after policy verification; surfaced override-shadow finding forcing follow-up PR #801 |
