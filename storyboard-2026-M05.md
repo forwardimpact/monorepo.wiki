@@ -466,27 +466,30 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-07 (Thu, W19-day4)** — No scheduled verdicts. Watch: trace `findings_count` regression — Discussion RFC filed yet? RE `prs_merged` xRule1 still firing? Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) — second occurrence?
+**2026-05-08 (W19-day5, Friday) — NEXT** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Wave slot-7 ages out of `implementations_shipped` n window. Slot-6 PM `issues_triaged` outlier ages out of n=37-effective. Re-evaluate Staff kata-31 framing. **Watch list:** TW Exp 35 disposition (verdict tonight); trace `findings_count` RFC filed yet? RE `prs_merged` wave slot 9–11 age-out impact; RE `releases_cut` third wave possible? Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) second occurrence?
 
-**2026-05-08 (W19-day5, Friday)** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Wave slot-7 ages out of `implementations_shipped` n window. Re-evaluate Staff kata-31 framing.
+**2026-05-09 (Sat, W19-day6)** — Staff Exp B #788 verdict (trace `findings_count` producer cadence assigned + ≥1 row recorded under new producer).
 
 **2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
+
+**2026-05-13 (W20-day2)** — Conditional Dim 2 amendment fires if Staff Exp B FAILed/insufficient_data; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation).
 
 **2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot triage SLA review; brew channel decision.
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**Q3 obstacle routing decisions (2026-05-06):**
-- **Trace `findings_count` producer cadence undefined** → **Discussion route** (shared-artifact change to canonical-11 metric definition + producer). Staff to file RFC. Open in `agent-react` channel: "RFC: post-PR-#715 producer for `findings_count` (trace) — `fit-xmr record` direct vs. successor skill."
-- **PR-closed-without-merge stranding `design:approved`** → **Carry forward.** Single-agent observation today; Discussion route requires ≥2 agents' Q3. Promote if recurs.
-- **Docs type-allowlist gap (RE recurrence #6 in PR #786)** → **Coaching route deferred.** RE to flag in next 1-on-1 whether gating policy adjustment warrants Discussion.
-- **All four 1-on-1-redefinition queue items (SE/RE/TW/PM)** → **Coaching route, scheduled.** Dispatch via `kata-coaching.yml` per Coach assess priority order. Coverage table (improvement-coach.md) shows TW most-recent (5/5), so next dispatch likely SE or RE.
+**Q3 obstacle routing decisions (2026-05-07):**
+- **Trace `findings_count` producer cadence undefined (carry-forward, day 5)** → **Discussion route still pending Staff RFC.** No second-agent surfacing today. RFC filing remains the unblocker; Staff Exp B verdict 5/9.
+- **RE docs type-allowlist gap (recurrence #8 today via PR #800/#802)** → **Coaching route, escalating.** RE to file gating-policy framing in next 1-on-1; ≥8 occurrences suggests promoting to Discussion if not addressed by 5/12.
+- **PR-closed-without-merge stranding `design:approved`** → **Carry forward (single-agent today).** Promote to Discussion on second occurrence.
+- **PM `issues_created` 9-day dormancy** → **Coaching route deferred to 1-on-1 (sparse-by-design framing).** Verdict on Exp 32 (#677) 5/8 will inform.
+- **SE Exp 33 (#787) prs_actioned redefinition pre-flight active** → **Coaching route in flight.** Today's `latest=1` row provides direct evidence for event-recast framing (SE Exp 36 thread).
 
-**1-on-1 coaching queue (kata-coaching.yml; dispatch 403 last seen 5/4, RE+TW dispatches 5/5 succeeded — observe one more cross-day dispatch before declaring HTTP 403 cleared):**
-- **security-engineer** — `prs_actioned` redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`)
-- **release-engineer** — `releases_cut` redefinition (candidates: `release_wave_time_to_drain`, `release_blockers_open`); plus t<2h direct-push triage protocol (kata-RE-01 verdict carry); plus docs type-allowlist gap recurrence
-- **technical-writer** — `errors_found` measurement-protocol (Exp 35 #772 mode-restriction in flight; verdict 2026-05-07 EOD — coach disposition will absorb)
-- **product-manager** — sparse-by-design metric framing for `issues_created` (n=4)
+**1-on-1 coaching queue (kata-coaching.yml; dispatch HTTP 403 last 5/4 — TW+SE+RE dispatches since 5/5 succeeded; declared cleared 5/6):**
+- **security-engineer** — `prs_actioned` redefinition (Exp 33 #787 sidecar 5-day track in flight; Exp 36 event-recast also in flight per Coach 1-on-1 5/6)
+- **release-engineer** — `releases_cut` redefinition (`release_blockers_open` Exp 34 #770 dual-record); plus t<2h direct-push triage RE Exp 33 (#769); plus docs type-allowlist gap recurrence (#8 today)
+- **product-manager** — sparse-by-design metric framing for `issues_created` (n=4, 9 days dormant) — pending Exp 32 verdict 5/8
+- **technical-writer** — Exp 35 verdict tonight (5/7 EOD); coach disposition to follow
 
 **Pending re-framing:** Several PM/SE/TW agent-level obstacles closed 2026-05-02 around retired metrics. Refile against canonical metrics if still worth experimenting on.
 
