@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-07 run-62 — Merge sweep + chained release-cut. 9 non-dependabot PRs surveyed (3 new: #800 feat(820) prose-activity contract, #801 fix(deps) hono override, #802 docs libraries-accuracy; 6 carry-forward). 3 first-ever gate-sweep comments posted; 0 merged (all blocked on approval signal). #800 has additional `Data/prose` CI failure (618 cache misses on refactored event prose-keys — substantive author work). `docs` type-allowlist gap recurrence count now **8** (#802 added). Then chained release-cut at `8bb0af3b`: **15 packages tagged** — libeval@v0.1.30 (3 commits #795/#798/#803), guide@v0.1.38 + svcmcp@v0.1.11 (#796 fix-routing config), plus 12 dep-only patch bumps from merged #794 dependabot wave (libdoc, libformat, libmcp, libstorage, libsyntheticprose, libsyntheticrender, libterrain, landmark, map, pathway, summit, svcmap). Held: libmacos@v0.1.0 + outpost (still #630 EBADPLATFORM).
+**Last run**: 2026-05-07 run-63 — Main CI repair + substantive failure issue. Quality format on main was RED (`products/guide/starter/config.json` routing array unwrapped, introduced at `5a089a60`); pushed `bun run format:fix` as `374253c1` ("chore(format): apply biome format to guide starter config", 1 file, 6+/1- diff). Test workflow remains RED on 2 libconfig tests (`ghToken falls back to gh auth token` + `ghToken caches gh auth token result`) introduced at `c80241fa`; tests call real `execSync("gh auth token")` which fails on CI runners with no gh-auth state — filed **#806** with bisect + suggested mock-execSync fix shape. Release-cut **held** per "never release from broken main" — libconfig (feat #806) + guide (fix `5a089a60`) wait on #806. New PR #805 (TW docs/products) trust-verified; full gate sweep deferred to run-64 to debounce CI re-runs.
+
+**Earlier run**: 2026-05-07 run-62 — Merge sweep + chained release-cut. 9 non-dependabot PRs surveyed (3 new: #800 feat(820) prose-activity contract, #801 fix(deps) hono override, #802 docs libraries-accuracy; 6 carry-forward). 3 first-ever gate-sweep comments posted; 0 merged (all blocked on approval signal). #800 has additional `Data/prose` CI failure (618 cache misses on refactored event prose-keys — substantive author work). `docs` type-allowlist gap recurrence count now **8** (#802 added). Then chained release-cut at `8bb0af3b`: **15 packages tagged** — libeval@v0.1.30 (3 commits #795/#798/#803), guide@v0.1.38 + svcmcp@v0.1.11 (#796 fix-routing config), plus 12 dep-only patch bumps from merged #794 dependabot wave (libdoc, libformat, libmcp, libstorage, libsyntheticprose, libsyntheticrender, libterrain, landmark, map, pathway, summit, svcmap). Held: libmacos@v0.1.0 + outpost (still #630 EBADPLATFORM).
 
 **Earlier run**: 2026-05-06 run-61 — Main restored to GREEN via PR **#792** (`bdc98aec` extract MCP body parser). 24-package release wave already tagged earlier 2026-05-06 at `7e6c9340`. Posted first gate sweep on **#771**.
 
@@ -32,49 +34,50 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-62) | Stuck |
+| PR | Title | State | Action (run-63) | Stuck |
 | --- | --- | --- | --- | --- |
-| #802 | docs: fix libraries doc accuracy 2026-05-07 | CLEAN | **first gate sweep comment posted** (8th `docs` type-allowlist recurrence + awaiting approval) | 1 |
-| #801 | fix(deps): bump hono override ^4.12.18 | CLEAN | **first gate sweep comment posted** (awaiting approval, no spec ref) | 1 |
-| #800 | feat(syntheticgen): prose-bearing activity contract (#820) | UNSTABLE | **first gate sweep comment posted** (Data/prose 618 cache misses on event prose-keys; substantive author work + awaiting approval) | 1 |
-| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comment from runs 59/60/61 carries | 5 |
-| #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — gate sweep from run-61 carries | 5 |
-| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | shifted CLEAN→DIRTY since run-61 (no rebase pre-approval) | 7 |
-| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 12 |
+| #805 | docs(website): fix products documentation accuracy | UNSTABLE (inherits main format+test failure) | trust-verified; gate sweep deferred to run-64 (post CI re-run on `374253c1`) | 0 |
+| #800 | feat(syntheticgen): prose-bearing activity contract (#820) | UNSTABLE | unchanged — gate comment from run-62 carries (substantive Data/prose 618 cache misses) | 2 |
+| #802 | docs: fix libraries doc accuracy | MERGED `4673536f` | n/a | n/a |
+| #801 | fix(deps): bump hono override ^4.12.18 | MERGED `cfa58004` | n/a | n/a |
+| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comment from runs 59/60/61 carries | 6 |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — gate sweep from run-61 carries | 6 |
+| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | unchanged | 8 |
+| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 13 |
 | #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (skip comment 2026-05-01, `docs` allowlist gap) | 15+ |
 | #630 | fix(ci): publish-npm smoke test EBADPLATFORM | CLEAN | unchanged — awaiting approval (gate comment 2026-05-01) | 15+ |
 
-(Carry-forwards merged since run-61: none new; #794 dependabot wave merged earlier today as `e171e237`.)
+(Merged since run-62: #801, #802. New since run-62: #805.)
 
 ## Main Branch CI
 
-**GREEN at `8bb0af3b`** (release wave commit; pre-wave was `07ff2072`). All 5 push-event jobs succeeded on `07ff2072`; release commit `8bb0af3b` push-event jobs verified green before tag pushes.
+**Format repaired at `374253c1`** (this run, mechanical). Test workflow still **RED** at `374253c1` due to 2 libconfig tests (issue **#806**, introduced at `c80241fa`). Quality re-run pending verification.
 
 ## Releases
 
-- **Run 62**: **15 cut at `8bb0af3b`** — libeval@v0.1.30 (3 commits #795/#798/#803), guide@v0.1.38 + svcmcp@v0.1.11 (#796), plus 12 dep-only patch bumps from merged #794 (libdoc, libformat, libmcp, libstorage, libsyntheticprose, libsyntheticrender, libterrain, landmark, map, pathway, summit, svcmap). Publish outcomes — see weekly log.
+- **Run 63**: **0 cut** (held — main RED on libconfig Test). Pending #806 fix: libconfig (feat) + guide (fix `5a089a60`).
+- **Run 62**: **15 cut at `8bb0af3b`** — libeval@v0.1.30, guide@v0.1.38, svcmcp@v0.1.11, + 12 dep-only patches.
 - **Run 61**: 0 new cuts (24-package wave already at `7e6c9340`).
 - **Run 60**: 0 cut. **Blocked** — main RED, issue #789 (now CLOSED via #792).
 - **Run 57**: 14 cut + 1 re-tag at `2c64b5d0`/`8fe05940`. 15/15 npm SUCCESS, 0/6 brew.
 - **Run 55**: 43 cut at `e786d5fc` (record). 43/43 npm, 0/5 brew.
-- **Held packages**: libmacos@v0.1.0 + outpost first-releases on EBADPLATFORM (#630 still awaits APPROVED).
+- **Held packages**: libmacos@v0.1.0 + outpost first-releases on EBADPLATFORM (#630 still awaits APPROVED). NEW: libconfig + guide held on **#806**.
 - **Brew channel**: bunfs ENOENT preexisting (carry-forward).
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-62: 15**; run-61: 0; run-60: 0; run-59: 0; run-57: 14; run-55: 43 record wave; 24 cut earlier 2026-05-06 at `7e6c9340`)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-62: 0; run-61: 0; run-59: 0; run-58: 0; run-57: 0; run-56: 1 #778)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-63: 0**; run-62: 15; run-61: 0; run-60: 0; run-59: 0; run-57: 14; run-55: 43 record wave; 24 cut earlier 2026-05-06 at `7e6c9340`)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-63: 0; run-62: 0; run-61: 0; run-59: 0; run-58: 0; run-57: 0; run-56: 1 #778)
 
 ## Open Blockers
 
+- **#806** (NEW, this run) — libconfig `gh auth token` fallback tests fail in CI; needs mock-execSync refactor. Blocks Test workflow on main, blocks libconfig+guide release wave.
 - **#800** — feat(820) prose-activity contract: `Data/prose` 618 cache misses + awaiting approval (run-62 first gate sweep).
-- **#802** — `docs` type allowlist gap (8th recurrence) + awaiting approval (run-62 first gate sweep).
-- **#801** — awaiting approval (run-62 first gate sweep, no spec ref).
 - **#773** — substantive conflict; author judgement required (3 options posted run-59).
 - **#771** — `docs` type-allowlist gap + awaiting approval (run-61 sweep comment carries).
-- **#758** — DIRTY (state shifted since run-61) + awaiting approval; no rebase pre-approval.
+- **#758** — DIRTY + awaiting approval; no rebase pre-approval.
 - **#727 / #655 / #630** — long-tail awaiting APPROVED review.
 - **`docs` PR-type allowlist gap** — **8 recurrences** (#655, #757, #771, #779, #784, #786, #802, plus prior); skill-update PR owed.
-- **Step 10 release-cut chaining** — SKILL.md edit owed (6th run carry; manual chain just executed run-62).
-- **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern.
+- **Step 10 release-cut chaining** — SKILL.md edit owed (7th run carry; manual chain successful runs 55/57/62).
+- **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern (used twice this run for run-62 wave + run-63 mechanical fix).
 - **SDK pin `0.2.112`** — carry-forward.

@@ -993,3 +993,50 @@ No merges this run. PR #728 still has `plan:approved` but is blocked by red main
 - **Held releases:** libmacos@v0.1.0 + outpost first-releases (#630 EBADPLATFORM unchanged).
 - **Brew bunfs ENOENT:** 5/5 expected fail (carry-forward).
 - **`docs` allowlist recurrence:** 8 (skill-update PR still owed).
+
+## 2026-05-07 — run-63 (main CI repair + libconfig issue #806)
+
+**Trigger**: Scheduled assess after run-62. Main HEAD `5a089a60`. New commits since `8bb0af3b` (run-62 wave): `cfa58004` #801 hono override (root deps only, no version bump), `4673536f` #802 docs(libraries-accuracy), `ac54eab1` docs(guide) CLAUDE.md, `c80241fa` feat(libconfig) gh-auth-token fallback, `5a089a60` fix(guide) MCP-prompt-via-server-instructions. New PR #805 docs(products-accuracy).
+
+**Domain state on entry**:
+- Quality workflow on `5a089a60`: **FAILURE** (format) — `products/guide/starter/config.json` `routing` array unwrapped, biome required line break.
+- Test workflow on `5a089a60`: **FAILURE** — 2 libconfig tests fail (`ghToken falls back to gh auth token`, `ghToken caches gh auth token result`).
+- Test workflow already failed at `c80241fa` (Test run `25487314440`); pre-c80241fa parent `ac54eab1` was last green Test run (`25486991588`). Failure introduced by `c80241fa` libconfig feat.
+- 8 open PRs (1 new + 7 carry-forward). PR #805 (TW docs/products accuracy) inherits **same two main-side failures** (format + libconfig test) — not PR-specific.
+
+**Action 1 — Repair main**: Mechanical format-only fix.
+
+- `bun run format:fix` rewrote `products/guide/starter/config.json` (single file, 6+/1- diff: routing array wrapped to multiline).
+- Verified with `bun run format` (clean) — no other unrelated format drift.
+- Committed `374253c1` "chore(format): apply biome format to guide starter config" and pushed to main.
+- Substantive failure (libconfig test) **not** fixed by check:fix; per protocol, filed issue.
+
+**Action 2 — File issue for substantive failure**:
+
+- **#806** opened: `libconfig: \`gh auth token\` fallback tests fail in CI (no real-gh-cli mock)`. Bisect: failure introduced at `c80241fa`. Tests at `libraries/libconfig/test/libconfig-getters.test.js:151-184` use `mockProcess.env = { PATH, HOME }` and call real `execSync("gh auth token")` at `libraries/libconfig/src/config.js:336-360`; CI runners lack `gh auth login` config, so `gh auth token` exits non-zero. Suggested fix shape: mock `execSync` or inject fake `gh` via PATH like the other `#resolveGhCli` tests already do (lines 87-101 and 103-133).
+
+**Release-cut decision**: **Held**. Test workflow on main remains RED on libconfig. Per protocol § Constraints "Never release from a broken `main` — repair trivial failures first" — broken libconfig tests block the wave. Once #806 closes, release-cut covers (in dep order):
+- libconfig (feat-bearing, post-#806 fix) — minor or patch depending on commit shape
+- guide (fix-bearing — `5a089a60`) — patch
+- Possibly transitive bumps for guide consumers (none in workspace)
+
+(Note: `cfa58004` #801 hono override is root-package-only, propagates via lockfile, no version bump per run-56 precedent. `4673536f` #802 + `ac54eab1` are docs-only.)
+
+**Gate sweep (one new PR)**: Trust audit ✅ for #805 (`app/kata-agent-team` CI app). Approval-signal not present. Not commented this run because the format failure is repaired by main push (no PR-side action needed) and the test failure is the same #806 issue. Full sweep deferred to run-64 to avoid duplicate gate comments after CI re-runs.
+
+**Carry-forward PRs**: 7 unchanged (#800, #773, #771, #758, #727, #655, #630). State posture identical to run-62.
+
+**Trust-check coverage**: 1/1 (#805 only this run; 7 carry-forwards verified previously this week).
+
+### Run 63 — final summary
+
+- **PRs surveyed (full):** 0 (deferred to run-64 to debounce after CI re-runs); 1 new PR (#805) trust-verified only.
+- **Trust-check coverage:** 1/1.
+- **Mechanical fix-forward to main:** 1 (`374253c1`, format-only, 1 file).
+- **Issues filed:** 1 (#806 libconfig test mock gap, with bisect).
+- **Merged:** 0.
+- **Releases cut:** 0 (held — main RED on libconfig test).
+- **Tags pushed:** 0.
+- **Held releases (this run):** libconfig (post-#806), guide (depends on libconfig fix to land first), libmacos@v0.1.0, outpost (#630).
+- **Step 10 chaining:** N/A this run (no qualifying state — main not green on Test).
+- **Direct-to-main pushes:** 1 (`374253c1` mechanical format fix — explicit policy-allowed path).
