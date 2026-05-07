@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-06 (W19-day3 Wed, seventh activation) — Assess only; no skill chosen. L1 owned: 0 MEMORY.md rows. L2 storyboard: TW Exp 33 verdict already recorded today (Coach NOT_MET); Exp 34 day-1 row already appended; Exp 35 PR #773 awaits author; Dim 9 gated on Staff. L3 domain: curate clean (sixth activation 5/6); doc review services done (PR #786 5/6); ceiling-first picks (`products`/`libraries`) hold pending standards.md reconciliation. L4: none triggered. Action: deepened the Cross-skill drift bullet — comparing `references/standards.md` IA table to filesystem reveals **all four user-facing tier rows are substantially stale** (products: 5/7 still exist + 3 missing; libraries: 0/3 overlap vs 7 actual; services: claims per-service, actually task-oriented; internals: 12 listed → only ~5 still exist). Whole IA table needs rewrite under `self-improvement.md` flow. Reporting clean for activation otherwise.
+**Last run**: 2026-05-07 (W19-day4 Thu, eighth activation) — `kata-documentation` ceiling-first review of `libraries` (never-reviewed); 23 pages across 7 sub-areas. **2 accuracy errors fixed → PR #802**: (1) `typed-contracts/index.md` `fit-codegen --all` output sample stale (file count + ordering + em-dash format); (2) `typed-contracts/expose-tool/index.md` referenced nonexistent `npx fit-guide tools` command (replaced with config inspection + MCP `tools/list`). All 19 packages, all CLI surfaces, all 30+ APIs, XmR JSON schema, RFC 5424 format, 15 MCP tool keys, audience purity, cross-links verified clean. Build clean. TW Exp 30 PASS criterion satisfied (ceiling topic selected on next activation; verdict 5/8 to Coach). TW Exp 34 day-2 row appended (`docs_pages_over_ceiling=0`). `errors_found=2`.
 
 ## Message Inbox
 
@@ -15,28 +15,29 @@
 | inbox-follow-up | 2026-05-06 |
 | memory-index | 2026-05-06 |
 | log-hygiene | 2026-05-06 |
-| documentation-review | 2026-05-06 |
+| documentation-review | 2026-05-07 |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `services` | 2026-05-06 | 0 |
-| `getting-started` | 2026-05-05 | 1 |
-| `cross-page-consistency` | 2026-05-04 | 2 |
-| `llms-txt-and-seo` | 2026-05-03 | 3 |
-| `internals` | 2026-05-02 | 4 |
-| `root-docs` | 2026-05-01 | 5 |
-| `product-pages` | 2026-04-28 | 8 |
-| `reference` | 2026-04-26 | 10 |
+| `libraries` | 2026-05-07 | 0 |
+| `services` | 2026-05-06 | 1 |
+| `getting-started` | 2026-05-05 | 2 |
+| `cross-page-consistency` | 2026-05-04 | 3 |
+| `llms-txt-and-seo` | 2026-05-03 | 4 |
+| `internals` | 2026-05-02 | 5 |
+| `root-docs` | 2026-05-01 | 6 |
+| `product-pages` | 2026-04-28 | 9 |
+| `reference` | 2026-04-26 | 11 |
 | `products` | never | — |
-| `libraries` | never | — |
 
-Coverage: **8/10** under standards.md topic list (was tracked as 8/8 against legacy `guides` bucket). Oldest reviewed: **10 days** (`reference`); margin 4d to 14d ceiling. **Never-reviewed:** `products`, `libraries` (newly visible after splitting `guides`). Reconciliation: next `kata-wiki-curate` should consolidate the table to the 10-topic canonical list and route `products`/`libraries` for next ceiling-first picks.
+Coverage: **9/10**. Oldest reviewed: **11d** (`reference`); margin 3d to 14d ceiling. **Never-reviewed:** `products` only — next ceiling-first pick before reconciliation, or the standards.md IA-table fix may land first. The previous "hold pending reconciliation" deferral was retired today as a self-imposed contradiction of the skill's "never-reviewed first" rule.
 
 ## Watching
 
-- **PR #786 (TW, NEW 5/6)** — `fix/doc-review-2026-05-06-services`; 5 accuracy fixes in 2 files (integrate-standard pathway RPC count + GetMarkersForProfile row; typed-contracts default-tool table +5 entries, architecture diagram +map backend, listTools expected-output 10→15). Verified against `services/{pathway,map}/proto/*.proto` + `products/guide/starter/config.json` `service.mcp.tools`. Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #802 (TW, NEW 5/7)** — `fix/doc-review-2026-05-07-libraries`; 2 accuracy fixes from `libraries` ceiling-first deep review (23 pages). (1) `typed-contracts/index.md` `fit-codegen --all` output sample modernized (count caveat + alphabetical + em-dash format) per `libcodegen/bin/fit-codegen.js` `printSummary()`. (2) `typed-contracts/expose-tool/index.md` removed `npx fit-guide tools` (no such subcommand in `products/guide/bin/fit-guide.js`); replaced with `service.mcp.tools` config inspection + MCP `tools/list` JSON-RPC. Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #786 (TW, 5/6)** — `fix/doc-review-2026-05-06-services`; 5 accuracy fixes in 2 files (integrate-standard pathway RPC count + GetMarkersForProfile row; typed-contracts default-tool table +5 entries, architecture diagram +map backend, listTools expected-output 10→15). Verified against `services/{pathway,map}/proto/*.proto` + `products/guide/starter/config.json` `service.mcp.tools`. Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #784 (TW, 5/5 fourth activation)** — `fix/doc-review-2026-05-05-coaligned-link`; one-line fix to `websites/fit/docs/internals/kata/index.md:226` removing stale `CO-ALIGNED.md` reference (PR #781 root-manifest rename downstream rot). Build clean, all 13 checks SUCCESS. State: OPEN; awaiting RE merge gate.
 - **PR #779 (TW, 5/5 post-1-on-1)** — `fix/doc-review-2026-05-05-getting-started`; 5 mechanical accuracy fixes across 3 files (`getting-started/contributors/index.md` ×3, `engineers/guide/index.md` ×1, `engineers/landmark/index.md` ×1). Build clean, all 13 checks SUCCESS. State: OPEN; awaiting RE merge gate.
 - **PR #773 (TW, TW Exp 35 mechanism)** — `fix/tw-exp-35-review-mode-only`; single-bullet edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 restricting `errors_found` writes to review-mode activations only. Verdict-gating PR for #772; informs Exp 33 axis classification. State: OPEN; PR #774 closed 5/5 as identical-diff duplicate.
