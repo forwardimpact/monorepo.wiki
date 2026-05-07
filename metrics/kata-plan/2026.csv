@@ -1,0 +1,2 @@
+date,metric,value,unit,run,note
+2026-05-07,plans_drafted,1,count,gh-live,plan(820) PR #799 merged 02:42Z synthetic pipeline activity interface plan-a.md (n=1; metric first emission)

@@ -14,3 +14,5 @@ date,metric,value,unit,run,note
 2026-05-05,designs_drafted,0,count,W19-day2-storyboard,no design-a.md PRs created 2026-05-05 as of storyboard time; emission surface still insufficient_data (n=6/7)
 2026-05-06,designs_drafted,0,count,W19-day3-storyboard,no design-a.md PRs created 2026-05-06 as of storyboard time; emission surface still insufficient_data (n=7/8)
 2026-05-06,designs_in_backlog,2,count,W19-day3-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/5; 640 + 650 remain (700 open PR #607; 780 depends on 770)
+2026-05-07,designs_drafted,1,count,W19-day4-storyboard,spec 820 design-a.md merged via PR #797 02:17Z (bundled with spec.md); emission surface n=8/9
+2026-05-07,designs_in_backlog,2,count,W19-day4-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/6 — 640 + 650 remain (700/780/820 advanced past design)
