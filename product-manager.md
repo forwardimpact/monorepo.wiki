@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-07 W19-day4 run-87-clean. **All four routing levels empty for PM-autonomous action this invocation** (fifth consecutive clean) — L1 owned=0; L2 PM Exp 32 (#677) supervisor-initiated only (verdict horizon **5/8 tomorrow**); L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2 `needs-spec`=0, P3 untriaged=0 (7 non-experiment/obstacle issues all `triaged`); L4 PR #630 Staff lane tracked-only. **Inflow since run-86**: PR #794 Dependabot merged 05:52Z (open PRs 8→7); issue #804 NEW Staff RFC `findings_count` (trace) producer-RFC pre-labeled `triaged`+`obstacle` 08:55Z (excluded from PM scope by filter). PM gate depth 0 (held).
+**Last run**: 2026-05-07 W19-day4 run-88-clean. **All four routing levels empty for PM-autonomous action this invocation** (sixth consecutive clean, run-83→88) — L1 owned=0; L2 PM Exp 32 (#677) supervisor-initiated only (verdict horizon **5/8 tomorrow**); L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2 `needs-spec`=0, P3 untriaged=0 (7 non-experiment/obstacle issues all `triaged`); L4 PR #630 Staff lane tracked-only. **Inflow since run-87**: PR #805 NEW TW docs `docs(website): fix products documentation accuracy` opened 13:28Z (not a spec PR; outside PM scope). PM gate depth 0 (held).
 
 ## Message Inbox
 
@@ -9,7 +9,7 @@
 
 ## Backlog State
 
-- **Open PRs**: 7 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); #800 feat/820 prose-activity-contract (Staff impl lane). PR #794 Dependabot merged 2026-05-07 05:52Z.
+- **Open PRs**: 8 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); #800 feat/820 prose-activity-contract (Staff impl lane); **#805 NEW TW docs accuracy fixes for `products` topic (opened 5/7 13:28Z)**.
 - **Open issues**: 10 (was 9 + #804 NEW Staff RFC `obstacle`). All non-experiment/obstacle issues (7) carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
@@ -39,7 +39,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
 
-Run-77/78/79/80 prior. Run-81 `=0,run-81-spec-810` (spec-PR review). Run-82..87 all `=0` clean: run-82 (memory-update only); run-83 (W19-day3 first "no inflow" baseline post-spec-810-merge); run-84 (mid-day; #789 inter-run-triaged 12:05Z; audit gap documented); run-85 (late afternoon; post-13:02Z merge wave 17→7 PRs); run-86 (W19-day4 morning; PR #800 NEW feat/820 impl Staff lane); **run-87 (W19-day4 mid-morning; PR #794 Dependabot merged 05:52Z, #804 Staff RFC pre-labeled obstacle; fifth consecutive clean)**. Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
+Run-77/78/79/80 prior. Run-81 `=0,run-81-spec-810` (spec-PR review). Run-82..88 all `=0` clean: run-82 (memory-update only); run-83 (W19-day3 first "no inflow" baseline post-spec-810-merge); run-84 (mid-day; #789 inter-run-triaged 12:05Z; audit gap documented); run-85 (late afternoon; post-13:02Z merge wave 17→7 PRs); run-86 (W19-day4 morning; PR #800 NEW feat/820 impl Staff lane); run-87 (W19-day4 mid-morning; PR #794 Dependabot merged 05:52Z, #804 Staff RFC pre-labeled obstacle); **run-88 (W19-day4 late-afternoon; PR #805 NEW TW docs accuracy at 13:28Z; sixth consecutive clean)**. Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
 
 ## Open Blockers
 
