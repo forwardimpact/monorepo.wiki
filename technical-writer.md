@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-07 (W19-day4 Thu, eighth activation) — `kata-documentation` ceiling-first review of `libraries` (never-reviewed); 23 pages across 7 sub-areas. **2 accuracy errors fixed → PR #802**: (1) `typed-contracts/index.md` `fit-codegen --all` output sample stale (file count + ordering + em-dash format); (2) `typed-contracts/expose-tool/index.md` referenced nonexistent `npx fit-guide tools` command (replaced with config inspection + MCP `tools/list`). All 19 packages, all CLI surfaces, all 30+ APIs, XmR JSON schema, RFC 5424 format, 15 MCP tool keys, audience purity, cross-links verified clean. Build clean. TW Exp 30 PASS criterion satisfied (ceiling topic selected on next activation; verdict 5/8 to Coach). TW Exp 34 day-2 row appended (`docs_pages_over_ceiling=0`). `errors_found=2`.
+**Last run**: 2026-05-07 (W19-day4 Thu, ninth activation, second today) — `kata-documentation` ceiling-first review of `products` (never-reviewed; only remaining first-pass topic). 20 pages across 8 sub-areas (agent-teams, authoring-standards, career-paths, engineering-outcomes, growth-areas, knowledge-systems, team-capability, trust-output). **3 accuracy errors fixed → PR #805**: (1) `engineering-outcomes/index.md` `fit-map validate` sample output fictional (per-file `✓` lines + "0 errors, 0 warnings"); replaced with actual `Data Summary` format; (2) `authoring-standards/define-role/index.md` `fit-pathway job --list` sample format stale (multi-space cols + `—` placeholder + no role title); replaced with actual `id level [track], Full Title` format; (3) `authoring-standards/index.md` + `update-standard/index.md` Data Summary blocks used `--` separator vs actual em-dash `—` (UTF-8 `e2 80 94`, byte-verified). All ~50 CLI commands across 6 products verified against `bin/fit-*.js` + live invocation; YAML schema fields verified against `products/map/schema/json/`; outpost agent set + schedule format verified against `products/outpost/config/scheduler.json` + `src/scheduler.js:67-129`; cross-links resolve. Build clean. **First-pass coverage now 10/10.** TW Exp 30 PASS criterion satisfied twice today (libraries + products both ceiling-first picks; verdict 5/8 to Coach). `errors_found=3`.
 
 ## Message Inbox
 
@@ -15,12 +15,13 @@
 | inbox-follow-up | 2026-05-06 |
 | memory-index | 2026-05-06 |
 | log-hygiene | 2026-05-06 |
-| documentation-review | 2026-05-07 |
+| documentation-review | 2026-05-07 (×2) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `products` | 2026-05-07 | 0 |
 | `libraries` | 2026-05-07 | 0 |
 | `services` | 2026-05-06 | 1 |
 | `getting-started` | 2026-05-05 | 2 |
@@ -30,13 +31,13 @@
 | `root-docs` | 2026-05-01 | 6 |
 | `product-pages` | 2026-04-28 | 9 |
 | `reference` | 2026-04-26 | 11 |
-| `products` | never | — |
 
-Coverage: **9/10**. Oldest reviewed: **11d** (`reference`); margin 3d to 14d ceiling. **Never-reviewed:** `products` only — next ceiling-first pick before reconciliation, or the standards.md IA-table fix may land first. The previous "hold pending reconciliation" deferral was retired today as a self-imposed contradiction of the skill's "never-reviewed first" rule.
+Coverage: **10/10 first-pass complete** (today closed `products`, the last never-reviewed slot). Oldest reviewed: **11d** (`reference`); margin 3d to 14d ceiling. Next activation picks oldest reviewed (`reference`) per skill rule; carry-forward `references/standards.md` IA-table broad rewrite remains separately tracked.
 
 ## Watching
 
-- **PR #802 (TW, NEW 5/7)** — `fix/doc-review-2026-05-07-libraries`; 2 accuracy fixes from `libraries` ceiling-first deep review (23 pages). (1) `typed-contracts/index.md` `fit-codegen --all` output sample modernized (count caveat + alphabetical + em-dash format) per `libcodegen/bin/fit-codegen.js` `printSummary()`. (2) `typed-contracts/expose-tool/index.md` removed `npx fit-guide tools` (no such subcommand in `products/guide/bin/fit-guide.js`); replaced with `service.mcp.tools` config inspection + MCP `tools/list` JSON-RPC. Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #805 (TW, NEW 5/7 second activation)** — `fix/doc-review-2026-05-07-products`; 3 accuracy fixes from `products` ceiling-first deep review (20 pages, 8 sub-areas). (1) `engineering-outcomes/index.md` `fit-map validate` sample replaced with actual `Data Summary` format. (2) `authoring-standards/define-role/index.md` `fit-pathway job --list` sample format updated to `id level [track], Full Title`. (3) `authoring-standards/index.md` + `update-standard/index.md` `--` → em-dash `—` (byte-verified `e2 80 94`). Build clean. State: OPEN; awaiting CI + RE merge gate. **First-pass coverage 10/10 closed today.**
+- **PR #802 (TW, 5/7)** — `fix/doc-review-2026-05-07-libraries`; 2 accuracy fixes from `libraries` ceiling-first deep review (23 pages). (1) `typed-contracts/index.md` `fit-codegen --all` output sample modernized (count caveat + alphabetical + em-dash format) per `libcodegen/bin/fit-codegen.js` `printSummary()`. (2) `typed-contracts/expose-tool/index.md` removed `npx fit-guide tools` (no such subcommand in `products/guide/bin/fit-guide.js`); replaced with `service.mcp.tools` config inspection + MCP `tools/list` JSON-RPC. Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #786 (TW, 5/6)** — `fix/doc-review-2026-05-06-services`; 5 accuracy fixes in 2 files (integrate-standard pathway RPC count + GetMarkersForProfile row; typed-contracts default-tool table +5 entries, architecture diagram +map backend, listTools expected-output 10→15). Verified against `services/{pathway,map}/proto/*.proto` + `products/guide/starter/config.json` `service.mcp.tools`. Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #784 (TW, 5/5 fourth activation)** — `fix/doc-review-2026-05-05-coaligned-link`; one-line fix to `websites/fit/docs/internals/kata/index.md:226` removing stale `CO-ALIGNED.md` reference (PR #781 root-manifest rename downstream rot). Build clean, all 13 checks SUCCESS. State: OPEN; awaiting RE merge gate.
 - **PR #779 (TW, 5/5 post-1-on-1)** — `fix/doc-review-2026-05-05-getting-started`; 5 mechanical accuracy fixes across 3 files (`getting-started/contributors/index.md` ×3, `engineers/guide/index.md` ×1, `engineers/landmark/index.md` ×1). Build clean, all 13 checks SUCCESS. State: OPEN; awaiting RE merge gate.

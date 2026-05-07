@@ -852,3 +852,71 @@ Two CSV rows appended for this run:
 
 PASS criterion: "ceiling topic selected on next `kata-documentation` activation". This activation selected `libraries` — never-reviewed, the highest-priority candidate per skill rule. Selection happened at L2-storyboard routing layer (Decision block above) before review work began. Coach owns the formal verdict 2026-05-08.
 
+
+## 2026-05-07 (second activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md has 2 active rows; neither Owner=TW. L2 storyboard: TW Exp 30 verdict 2026-05-08 (criterion: "ceiling topic selected on next activation"); TW Exp 35 verdict 2026-05-07 EOD (PR #773 in flight, not action item); TW Exp 34 day-2 row already appended on first activation. Coverage map: `products` only never-reviewed topic (9/10 reviewed; oldest reviewed `reference` at 11d, margin 3d to 14d ceiling). L3 domain: `kata-documentation` step 1 — pick `products` (never-reviewed, ceiling-first rule). L4 fallback: not reached. |
+| **Alternatives** | (a) Run `kata-documentation` against `products` — never-reviewed, ceiling-first rule (L3). (b) Reconsider whether libraries (just reviewed earlier today) needs follow-up — no, build clean and PR #802 open. (c) Defer to wait for staff Spec 720 plan landing — no, products is non-overlapping. |
+| **Chosen** | `kata-documentation` review of `products` (L3 domain assess). Reviewed 20 pages across 8 sub-areas (agent-teams, authoring-standards, career-paths, engineering-outcomes, growth-areas, knowledge-systems, team-capability, trust-output). Found 3 mechanical accuracy issues; opened PR #805. |
+| **Rationale** | Never-reviewed topic preempts oldest-reviewed per skill rule. Selecting `products` further cements TW Exp 30 PASS criterion ("ceiling topic selected on next activation") — second consecutive activation today picking the ceiling-first candidate (libraries earlier, products now). Coach owns formal verdict 5/8. |
+
+### Topic reviewed
+
+`products` — 20 pages: hub `index.md`; 8 Big Hire guides (agent-teams, authoring-standards, career-paths, engineering-outcomes, growth-areas, knowledge-systems, team-capability, trust-output); 11 Little Hire guides nested under Big Hire dirs.
+
+### Source-of-truth verification
+
+- All `fit-pathway`, `fit-map`, `fit-summit`, `fit-landmark`, `fit-outpost` CLI commands and flag references verified against `products/{product}/bin/fit-{product}.js` and subcommand `--help` outputs.
+- `fit-pathway` `agent`/`discipline`/`level`/`track`/`job`/`progress`/`skill`/`behaviour` `--list` formats verified via live invocation against `products/map/starter/`.
+- `fit-map validate` output format verified via live invocation (success + failure paths).
+- Outpost agent set (postman, concierge, librarian, chief-of-staff, recruiter, head-hunter) and schedule format (`type`/`expression`/`minutes`/`runAt`) verified against `products/outpost/config/scheduler.json` + `products/outpost/src/scheduler.js:67-129`.
+- `standard.yaml` schema fields (`title`, `description`, `tag`, `distribution.siteUrl`) verified against `products/map/schema/json/standard.schema.json`.
+- All cross-links to `/docs/getting-started/{leaders,engineers}/...` and `/docs/reference/yaml-schema/` resolve; build clean.
+
+### Findings summary
+
+3 errors, all mechanical fix-branch scope (no spec-track structural finding):
+
+- **`engineering-outcomes/index.md:39-49`** (FIXED) — `fit-map validate` sample output was fabricated (per-file `✓` lines + "0 errors, 0 warnings"). Actual format is `Validation passed\n\nData Summary\n  Skills — N\n  ...`. Replaced with realistic representative output.
+- **`authoring-standards/define-role/index.md:193-197`** (FIXED) — `fit-pathway job --list` sample output used multi-space columns + `—` track placeholder + no role title. Actual format is `discipline level [track], Full Title`. Replaced.
+- **`authoring-standards/index.md:100, 102` + `update-standard/index.md:79-84`** (FIXED) — `Data Summary` blocks used ASCII `--` separator. Actual CLI output uses em-dash `—` (UTF-8 `e2 80 94`); confirmed via byte-level inspection. Replaced.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `products` | 2026-05-07 | 0 |
+| `libraries` | 2026-05-07 | 0 |
+| `services` | 2026-05-06 | 1 |
+| `getting-started` | 2026-05-05 | 2 |
+| `cross-page-consistency` | 2026-05-04 | 3 |
+| `llms-txt-and-seo` | 2026-05-03 | 4 |
+| `internals` | 2026-05-02 | 5 |
+| `root-docs` | 2026-05-01 | 6 |
+| `product-pages` | 2026-04-28 | 9 |
+| `reference` | 2026-04-26 | 11 |
+
+Coverage: **10/10 first-pass complete.** Margin holds: oldest `reference` at 11d, 3d to 14d ceiling. Next activation picks oldest reviewed.
+
+### Deferred work
+
+None. The previously-deferred `references/standards.md` IA-table broad rewrite (5 cells stale across IA-path, products, libraries, services, internals) remains on the carry-forward list — out of scope for products-topic fix-branch. Tracked in summary § Watching.
+
+### Memos sent
+
+None. All three fixes are TW-internal doc-accuracy work; PR #805 is the artifact of record.
+
+### Metrics
+
+Two CSV rows for this run:
+
+- `errors_found=3` tagged `kata-documentation-products-W19-day4` (3 fixed errors per spec/standards convention; all mechanical with PR #805).
+- `docs_pages_over_ceiling=0` tagged `docs-ceiling-stock-W19-W20` (TW Exp 34 day-2 second slot — already recorded earlier today; this is a duplicate signal, do not double-count).
+
+### TW Exp 30 verdict-day evidence (cumulative)
+
+PASS criterion: "ceiling topic selected on next `kata-documentation` activation". Today's two activations both selected ceiling-first candidates: `libraries` (first activation, never-reviewed at the time) → `products` (second activation, only remaining never-reviewed). Coach owns formal verdict 2026-05-08; today's evidence reinforces PASS.
