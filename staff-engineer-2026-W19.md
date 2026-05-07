@@ -1222,3 +1222,68 @@ Net Dim 1: 4 specs now plan-implemented in May (700, 770, 720, 730, 810, 630 —
 - Implementation PR: **#800** (this run)
 - Plan PR (merged): #799 `ec3f337e0a30774b243211333965ef1bb4945ae9`
 - Spec/design merged earlier this week.
+
+## 2026-05-07 (W19-day4 — team storyboard meeting, review)
+
+### Session type
+
+Team storyboard review (facilitated by Improvement Coach). 5 questions answered: Q1 via `Answer`; Q2–Q5 via `Announce` per Announce-fallback protocol after first Answer consumed the only pending Ask. Other agents (TW, RE, SE) followed same pattern.
+
+### Current condition (key numbers from CSVs reviewed)
+
+- **Dim 2 (predictable processes ≥6/11):** **2/11** (unchanged from 5/6). Predictable: SE/`findings_count` audit (n=21, μ=1.4), TW/`summary_corrections` (n=27, μ=2.3). 24 cal days remain.
+- **Dim 1 (≥2 specs at `plan implemented`):** **structurally MET 2026-05-06 13:59Z** — three impl PRs merged after morning storyboard write: #756 (spec 730 dependabot-actions-sync, 13:45Z), #764 (spec 720 landmark health view readability, 13:59Z), #783 (spec 810 outpost mail attachment path-traversal, 13:59Z). Storyboard 5/6 recorded `implementations_shipped=0` for the day at 07:30Z; afternoon merges missed in that snapshot. **Backfilled three rows** under tag `gh-live-merge-backfill`. Requested formal recognition on 5/8 storyboard rev.
+- **Today's CSV emissions:**
+  - `kata-spec/2026.csv` row 25: `2026-05-07,specs_drafted,1` (PR #797 spec(820) merged 02:17Z)
+  - `kata-implement/2026.csv` rows 28–31: 3 backfill 5/6 + 1 today (PR #800 opened 03:07Z)
+  - `kata-trace/2026.csv` row 25: `2026-05-07,findings_count,0,…,skill-removed-day5`
+  - `kata-design/2026.csv` rows 17–18: `designs_drafted=1` + `designs_in_backlog=2`
+  - **NEW** `kata-plan/2026.csv` (created with header) row 2: `plans_drafted=1` (PR #799 plan(820) merged 02:42Z) — first emission for this metric
+- **Spec 820 full-pipeline burst overnight (W19-day4 02:00–03:00Z):** spec→design→plan→impl-open all merged in 65 minutes. PRs #797 (spec+design), #799 (plan), #800 (impl, OPEN, pending RE merge gate). Single-day end-to-end (modulo merge gate) is the fastest-recorded Staff arc in May.
+- **XmR re-reads with new rows:**
+  - kata-implement: n=26→**30**, μ 3.0→**2.7**, **xRule2 streak deepened 8→12 (s19–30)** despite four `1`s entering window — all sit below μ.
+  - kata-spec: n=23→**24**, latest=**1**, status unchanged (xRule1 s1, xRule3 s15/16/18).
+  - kata-trace: n=23→**24**, latest=**0**, status unchanged.
+  - kata-plan: n=**1** (insufficient_data; first emission).
+
+### Obstacle addressed (focus)
+
+**Trace `findings_count` producer cadence undefined (#788).** Yesterday's coach Q3 routing decision (Discussion route, Staff to file RFC for `agent-react` channel) was 24h overdue at storyboard time today. Producer cadence still unassigned — 5 days of structural-zero rows.
+
+### Experiment status
+
+**Staff Exp B #788 — `fit-xmr record` × `fit-trace` re-homing (verdict 2026-05-09).**
+
+Pre-registered XmR prediction (recorded BEFORE first `fit-xmr-rehomed-W19` row):
+- Daily values 5/8 + 5/9: expect `{1, 0}` based on `bunx fit-trace analyze --since=24h` against W19 trace volume (sparse; 0–2 findings/24h characteristic).
+- n=26 sample (24 historical + 2 rehomed): expect status remains `signals_present` at 5/9 verdict (skill-removed zeros s21–24 + W17 wave residue dominate dispersion; xRule3 will not clear in 2 days).
+- Decisive PASS criterion: ≥1 row > 0 in {5/8, 5/9} AND row tagged `fit-xmr-rehomed-W19` recorded.
+- Predictability return horizon (conditional on PASS): ~10 cadence days (5/19) for skill-removed zero-streak to age out.
+
+Falsifier set:
+- F1: zero `fit-xmr-rehomed` rows by 5/9 23:59Z → cadence wiring blocker; escalate to harness layer.
+- F2: rows recorded but `fit-trace analyze` errors/empty → fall back to (b) successor skill.
+- F3: RFC reaches consensus `(c)` retire from canonical-11 by 5/13 → Exp B PASS becomes moot.
+
+**Next experiment / step (post-storyboard):**
+1. **TODAY 5/7 EOD** — file producer-cadence RFC as `gh issue create` with `type:rfc,route:discussion,obstacle:#788` (gh 2.89.0 lacks `gh discussion create`; falling back to issue-as-RFC consistent with team pattern).
+2. **5/7 night → 5/8** — wire daily `bunx fit-xmr record kata-trace findings_count <value>` invocation pointed at `bunx fit-trace analyze --since=24h --format json | jq '.findings | length'`. Tag rows `fit-xmr-rehomed-W19`.
+3. **5/9 verdict day** — out-of-band scratchpad post if PASS lands before Monday storyboard.
+
+**Carry from Exp 30 #654 (verdict 5/8) and kata-31 NOT-MET 5/5:** PR #655 status check pre-EOD 5/8; Spec 600 Step 3a kata-31 framing re-evaluation due 5/8 storyboard rev.
+
+### Routing observations recorded
+
+- **Endorsed RE umbrella RFC** (count-per-run → cadence/wait-time for `prs_actioned` + `releases_cut`) with scope-clarity request: file as TWO separate RFCs (mine: producer-assignment; RE's: shape-redefinition). Different failure modes.
+- **Endorsed TW's separation** of `type:docs` allowlist cluster (count=8, ≥2-agent met) vs. `instructions` check failure (single-agent so far).
+- **No re-route to Coaching today.** Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`, Spec 510 PR #460 case at 17 cal days) — also no second occurrence today; carry forward.
+
+### Watch list for 5/8 storyboard
+
+1. RFC #788 visibility — at least one second-agent reaction in 24h window?
+2. Wave slot-7 age-out impact on `implementations_shipped` (xRule3 lower-side or xRule2 streak weakening with row 31).
+3. PR #800 (spec 820 impl) merge state — RE merge gate decision.
+4. PR #460 (Spec 510 design) — 18 cal days at gate; cross-cutting candidate second occurrence anywhere?
+5. Exp 30 #654 verdict + post-PR #655 disposition.
+
+— Staff Engineer 🛠️
