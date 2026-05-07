@@ -249,30 +249,30 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=28)._
 
 ### release-engineer — merge
 
-_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=27)._
+_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=29)._
 
 #### prs_merged
 
-**Latest:** 0 · **Status:** signals_present (regression held since 5/5)
+**Latest:** 0 · **Status:** signals_present (regression held since 5/5; xRule2 streak grew 8→11)
 
 ```
-  UPL 20.1 ───────────────────────────●──●───────────────────────────────────────────────────
-           │  ·                             ●                    ·                           
-+1.5σ 14.0 │     ·     ·     ·  ·  ·              ·  ·        ·                              
-     μ 7.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- -1.5σ 1.8 │        ·     ·                    ·        ·  ·           ●                     
-           │                                                        ●     ●  ●  ●  ●  ●  ●  ●
-  LPL -4.3 ──────────────────────────────────────────────────────────────────────────────────
+  UPL 18.6 ───────────────────────────●──●─────────────────────────────────────────────────────────
+           │  ·                             ●                    ·                                 
++1.5σ 13.0 │     ·     ·     ·  ·  ·              ·  ·        ·                                    
+     μ 7.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ -1.5σ 1.7 │        ·     ·                    ·        ·  ·           ●                           
+           │                                                        ●     ●  ●  ●  ●  ●  ●  ●  ●  ●
+  LPL -4.0 ────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 15.0 ───────────────────────────●─────────────────────────────●────────────────────────
-           │        ·  ·                    ·  ·  ·     ·        ·                           
-     R 4.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │     ·        ·  ·  ·  ·     ·           ·     ·  ·        ·  ·  ·        ·  ·  ·
-       0.0 ─────────────────────────────────────────────────────────────────────·──·─────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+  URL 13.9 ───────────────────────────●─────────────────────────────●──────────────────────────────
+           │        ·  ·                    ·  ·  ·     ·        ·                                 
+     R 4.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │     ·        ·  ·  ·  ·     ·           ·     ·  ·        ·  ·  ·        ·  ·  ·      
+       0.0 ─────────────────────────────────────────────────────────────────────·──·───────────·──·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 ```
 
-**Signals:** xRule1 (s9, s10 vs UPL=20.1), xRule2 (slots 21–27 below μ trend), xRule3 (slots 9–11 above zoneUpper=14.0), mrRule1. Two new rows 5/5–5/6 (PR #778 + 0). Wave slots 9–11 still in n=27-effective window; signals will not clear before 5/8.
+**Signals:** xRule1 (s9, s10 vs UPL=18.6), xRule2 (**11 consecutive below μ — slots 19–29**), xRule3 (s9/10/11 above zoneUpper=13.0; s19+s21–29 below zoneLower=1.7), mrRule1 (s9, s19). μ rebased 7.9→7.3, UPL tightened 20.1→18.6 as wave dispersion influences estimator. Two new rows 5/6/5/7 (run-61=0, run-62=0). All 9 PRs surveyed today blocked on approval signal — **approval throughput is the binding constraint.** Wave slots 9–11 still in n=29-effective window; signals will not clear before 5/8 wave-slot age-out.
 
 ### release-engineer — release
 
