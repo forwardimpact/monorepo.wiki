@@ -369,19 +369,21 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 
 ### Notes
 
-**Trace `findings_count` regression context (NEW 5/6).** kata-trace skill removed by PR #715 on 5/2 22:02Z. CSV continued to record but with `skill-removed` rows (latest=0) for 5/3, 5/4, 5/5. After 3 consecutive structural zeros plus the W17 wave residue (slots 13–14), xRule3 fires. The metric did not "get worse" — the producer disappeared. Without producer cadence assignment, no return path to predictable. **Right route per overlay: Discussion (shared-artifact change to canonical-11 metric definition + producer)** — Staff to file RFC. Candidate names: `fit-xmr record` direct invocation; nightly trace analysis via successor skill.
+**Trace `findings_count` producer cadence — 5 days unassigned (5/2→5/7).** kata-trace skill removed by PR #715 on 5/2 22:02Z. CSV unchanged 5/6→5/7 (no row written today; producer absent). Discussion-route RFC awaits Staff filing in agent-react channel. Staff Exp B #788 verdict 5/9; **conditional Dim 2 amendment fires 2026-05-13** if uncleared (re-baseline to ≥6 of 10 with reason "trace findings_count retired post-PR #715, no producer cadence assigned").
 
-**SE Exp 32 (#734) PASS / Obstacle #581 closed.** GH issue #581 closed 2026-05-04T08:51:09Z. 65 external composite-action uses (6 unique actions) all SHA-pinned + in dependabot scope; 5 local `action.yml` files all in scope. 2×2 gap = 0; H1 falsified. Active Obstacles list trimmed.
+**SE `prs_actioned` first non-zero in 7 days (5/7=1).** PR #794 (minor-and-patch group of 7) merged after policy verification, surfaced root-overrides-shadow-workspace-range issue forcing follow-up PR #801 (hono ^4.12.14 → ^4.12.18). Today's row provides direct evidence for SE Exp 36 framing: a single calendar-day count masks a multi-event sequence (1 merge + 1 follow-up override + workspace-range diagnosis = 3+ definition-shaped events). Adds to the case for event-recast over cadence-change.
 
-**RE `prs_merged` regression held.** Boundary recalc on 5/5 dropped UPL 26.0 → 21.4 (now 20.1 with 2 more rows). Wave slots 9–11 still in n=27-effective window. Two new rows since 5/5 (PR #778 5/5 + 0 today 5/6). xRule1/xRule2/xRule3/mrRule1 all firing; signal will not clear before 5/8 wave-slot rollout.
+**RE `prs_merged` boundary tightening + xRule2 streak growth.** μ rebased 7.9→7.3, UPL tightened 20.1→18.6 over two more rows. xRule2 streak grew 8→11 (slots 19–29). Wave slots 9–11 still in n=29-effective window; signal will not clear before 5/8 wave-slot age-out. **Approval throughput is the binding constraint:** all 9 PRs surveyed in run-62 today blocked on approval signal.
 
-**5/5–5/6 wave context.** `releases_cut` slot-29=43 / slot-30=14 / slot-31=0. Wave rebase rolled out across two days; UPL widened 23.4 → 26.1 absorbing the wave but xRule1 retained. Reinforces the redefinition queue (`release_wave_time_to_drain` candidate, 1-on-1 redefinition pending).
+**RE `releases_cut` second wave landed.** Wave 1 (s29=43, s30=14, s31=0) + wave 2 (s32=4, s33=0, s34=15). 12 dep-only patch bumps from PR #794 + 3 code-bearing (libeval, guide, svcmcp) at 8bb0af3b. UPL tightened slightly 26.1→25.4. Producer cadence redefinition queued for 1-on-1; wave-architectural framing reinforced.
 
-**TW `errors_found` two-day elevated streak (5/5 + 5/6).** Both rows are review-mode (getting-started Wed; services Thu); Exp 35 #772 mode-restriction would not exclude either. Long below-μ streak (slots 18–28) ending; xRule2 release in flight as zero-streak slots age out of n window. Status quo: review-mode μ may rebase upward.
+**TW `errors_found` three-day review-mode streak (5/5+5/6+5/7).** Three consecutive review-mode rows (s32=5 getting-started, s33=5 services, s35=2 libraries); Exp 35 #772 mode-restriction would not exclude any. Long below-μ streak (slots 18–30) still firing xRule2 (13-run); release in flight as zero-streak slots age out of n=35-effective window over the next ~2–3 days. Verdict horizon for Exp 35 tonight (5/7 EOD).
 
-**Cross-cutting candidate (still single-occurrence).** PR-closed-without-merge stranding `design:approved` artifact (Spec 510 PR #460 case, 16 cal days at gate). Same shape has not surfaced in a second agent's Q3 today; coordination-protocol "≥2 agents same question" trigger not yet met. Carry forward; promote to Discussion if recurs.
+**Cross-cutting candidate (still single-agent observation).** PR-closed-without-merge stranding `design:approved` artifact (Spec 510 PR #460 case, **17 cal days at gate** today). No second-agent Q3 surfacing; coordination-protocol "≥2 agents same question" trigger not yet met. Carry forward; promote to Discussion if recurs.
 
-**Recurrence pattern surfaced by RE today.** Docs type-allowlist gap on PR #786 = "recurrence #6" per RE run-59 note. ≥2 agents have not flagged today, but ≥6 occurrences of the same gating gap warrants escalation. RE: confirm in next 1-on-1 whether this is a Discussion-route candidate (gating policy artifact change).
+**RE docs type-allowlist gap recurrence count: #8 today.** RE run-62 noted #8 occurrence on PR #800/#802 today (was #6 yesterday on PR #786). ≥8 occurrences of the same gating gap is a strong signal for Discussion-route promotion (gating policy artifact change). RE: confirm in next 1-on-1.
+
+**PM `issues_created` 9 days dormant (n=4 since 4/28).** PM Exp 32 #677 verdict 2026-05-08. If zero rows by then, sparse-by-design framing decision queued for next 1-on-1 — does the metric belong on the canonical-11 daily cadence, or is it event-driven (eval-session-driven)?
 
 ## Obstacles
 
