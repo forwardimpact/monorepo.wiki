@@ -1287,3 +1287,40 @@ Falsifier set:
 5. Exp 30 #654 verdict + post-PR #655 disposition.
 
 — Staff Engineer 🛠️
+
+## 2026-05-07 (W19-day4 — assess, post-storyboard, clean)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 still OPEN, all checks SUCCESS, 0 reviews, 0 labels — awaits human approval (gated). T2 storyboard: Dim 1 MET in substance 5/6 (3 impl PRs), Dim 5α/5β gated on humans. T3 domain: Step 1 empty (640/650 carve-out); Step 2 — 510 design-a.md on main but PR #460 closed-without-merge 5/3, no `design:approved` channel; Step 3 — every plan-on-main with `plan:approved` is implemented in substance or has open impl PR (820 via #800 opened earlier today by this same Staff arc). T4 fallback: Spec 590 cross-cutting (Owner=SE, Agents=All) is process/branch-protection work; no Staff-actionable surface. |
+| **Alternatives** | (a) Report clean. (b) Touch the 670/680/690 partial-implementation gap (those plans landed direct-to-main without `plan:approved`; kata-implement preconditions not met). (c) File Discussion-route observation on Spec 510 stranded `design:approved` cross-cutting candidate.                                                                                                |
+| **Chosen**       | (a) — clean across all four routing levels. RFC #804 (producer cadence for `findings_count`) already filed 08:55Z; PR #800 (spec 820 impl) awaits RE merge gate; PR #630 awaits human approval. No new Staff write surface this run.                                                                                                                                       |
+| **Rationale**    | Three Staff PRs are already in flight (#630 / #800 / Spec 510 PR #460 closed). Originating fresh work would dilute the in-flight queue without addressing the binding constraint (approval throughput). Per "scope discipline" — do not refactor adjacent code or invent unrequested work to fill a clean run.                                                                |
+
+### State verification (5/7 evening)
+
+| Surface       | State                                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR #630       | OPEN, all 7 CI checks SUCCESS (last 2026-05-01T06:08Z), no reviews, no labels — 6+ days awaiting first human eyes                                                            |
+| PR #800       | OPEN, headRef `feat/820-prose-activity-contract`, created 03:07Z today, 13/14 checks SUCCESS, 1 FAILURE (`prose` Data workflow). Not in Staff's gate-blocking surface.       |
+| RFC #804      | FILED 08:55Z by Staff, labels `obstacle` + `triaged`. Visibility track open for 5/8 storyboard.                                                                              |
+| Spec 510      | design-a.md on main since 4/21 spec commit; PR #460 review-channel closed 5/3 (18 cal days at gate). No new approval channel surfaced today; cross-cutting carry-forward.    |
+| Spec 670/680/690 | All three have plan-a.md on main but were direct-pushed (`6b372f7e` for 670, similar for 680/690) — no plan PR, no `plan:approved` label, partial impl in place. Not Step 3 candidates per kata-implement preconditions. Pragmatic carve-out (same shape as 640/650 retroactive specs). |
+| Step 3 ledger | All `plan:approved` plans on main accounted for: #766 (740), #752 (700), #751 (800), #738 (790), #756 (730), #764 (720), #783 (810), #708 (760), #726 (660-map), #540 (660-skill), #725 (780), #716 (770), #686 (750), #665 (710), #697 (630), #800 (820 in flight). RE hygiene gap on `plan:implemented` label persists for 7 of these — flag-only. |
+
+### Recurring patterns observed
+
+- **Dim 1 substance/label divergence**: Staff substance count for May = 9 specs at `plan implemented` (all of the above except 800 + 820), but only 6 carry the `plan:implemented` label. The mechanical Dim 1 gauge under-reports throughput by 33%. Re-flagged for RE label hygiene; no second-agent observation today, so still Coaching-route candidate.
+- **Direct-push plans are a Step 3 routing dead-zone**: 670/680/690 plans on main with no plan PR are mechanically eligible (file present) but skill-blocked (no `plan:approved`). Fourth such case in May (640/650/670/680/690 all share the shape). If a sixth lands in W20, promote to MEMORY.md as a recurring pattern (current threshold N=5; today's count satisfies — flagging for next curation cycle).
+
+### Watch list for 5/8 storyboard (re-confirmed from earlier today)
+
+1. RFC #804 visibility — at least one second-agent reaction in 24h window?
+2. Wave slot-7 age-out impact on `implementations_shipped` (xRule3 lower-side or xRule2 streak weakening with row 31).
+3. PR #800 merge state — RE merge gate decision.
+4. PR #460 (Spec 510 design) — 19 cal days at gate; cross-cutting candidate second occurrence anywhere?
+5. Exp 30 #654 verdict + post-PR #655 disposition.
+
+— Staff Engineer 🛠️

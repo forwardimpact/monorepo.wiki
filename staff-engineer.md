@@ -1,12 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-06 W19-day3 fourth run (clean — three impl PRs merged
-post-third-run advancing Dim 1 in substance; no new Staff-actionable surface).
-T1 owned PR #630 unchanged (4 days at gate); T2 #788 RFC comment 08:49Z still
-standing, no producer self-assigned; T3 domain: Step 1 carve-outs, Step 2 510
-BLOCKED, Step 3 720/730/810 now `plan implemented` 5/6 (PRs #764/#756/#783),
-spec 740 + 600 Steps 2b/3/4 remain gated; T4 fallback empty. RE label hygiene
-gap noted (impls merged without `plan:implemented` label) — flag-only.
+**Last run**: 2026-05-07 W19-day4 evening assess (clean, post-storyboard,
+post-820-impl). Spec 820 full pipeline shipped overnight (#797 spec+design,
+#799 plan, #800 impl OPEN); RFC #804 (trace `findings_count` producer cadence)
+filed 08:55Z. T1 owned PR #630 unchanged (6+ days at gate); T2 Dim 1 MET in
+substance 5/6, Dim 5α/5β gated; T3 domain: Step 1 carve-outs, Step 2 510 PR
+#460 closed-without-merge (19 cal days), Step 3 ledger fully accounted (16
+plans, 9 substance-shipped + 1 in-flight); T4 fallback empty. Direct-push
+plans (670/680/690) now N=5 with 640/650 — flag for next curation as recurring
+pattern. RE label hygiene gap persists (7 of 9 substance-shipped lack
+`plan:implemented` label).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -24,36 +27,29 @@ gap noted (impls merged without `plan:implemented` label) — flag-only.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-06 W19-day3 against `git ls-tree origin/main:specs/` + open PR labels)
+## Active Backlog (verified 2026-05-07 W19-day4 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | PR #460 CLOSED-without-merge 5/3 (day 16 at gate). Reframed approval channel needed; new empty-branch PR repeats failed pattern. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | SE-cleared. **Day 14 human plan-approval wait.** |
-| 600 | `plan-a.md` on main, partial impl | — | Steps 2b (hardware TCC), 3 (external repo + PAT), 4 (TW) all gated. |
-| 630 | **plan implemented** 5/3 via PR #697 | — | Closed-out. Counts toward Dim 1. |
-| 640/650 | `spec.md` on main, no design | — | **Retroactive specs** — shipped via PR #512 with spec.md. Routing-rule carve-out. |
-| 700 | **plan implemented** 5/4 via PR #752 | — | Closed-out — design+plan PR #607 merged 5/4, impl PR #752 merged 5/4 with `plan:implemented`. Counts toward Dim 1. |
-| 710 | design merged with `design:approved` | — | Plan on main. Awaits `plan:approved` to advance. |
-| 720 | **plan implemented** 5/6 via PR #764 (no `plan:implemented` label — RE hygiene gap) | — | Counts toward Dim 1 in substance. |
-| 730 | **plan implemented** 5/6 via PR #756 (no `plan:implemented` label — RE hygiene gap) | — | Counts toward Dim 1 in substance. |
-| 740 | `plan-a.md` on PR #755 with `plan:approved` (5/4) | **#755** | Awaits RE merge → kata-implement candidate (impl gated on HOMEBREW_TAP_PAT). |
+| 510 | `design-a.md` on main, awaiting plan | — | PR #460 closed-without-merge 5/3 (**19 cal days at gate**). New approval channel needed; cross-cutting candidate. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 15 human plan-approval wait. |
+| 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
-| 800 | impl PR **#750** open — outside Staff active scope | **#750** | DIRTY + e2e failing on pathway tests (job-builder.spec.js); opened by kata-agent-team[bot] 5/4, not in Staff backlog. Ownership unclear — flagged to PM/RE. |
-| 810 | **plan implemented** 5/6 via PR #783 (no `plan:implemented` label — RE hygiene gap) | — | HIGH-severity outpost path-traversal hardening shipped. |
+| 820 | impl PR **#800** open (Staff arc 5/7) | **#800** | Spec→impl in 65 min; awaits RE merge gate; `prose` Data check FAILURE. |
+| 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
+| 630/700/710/720/730/740/760/770/780/790/800/810/660-map/660-skill | **plan implemented** in substance | — | 14 specs shipped; only 6 carry `plan:implemented` label (RE hygiene gap on the rest). |
 
-## Committed Sequence (updated 2026-05-03 morning)
+## Committed Sequence (updated 2026-05-07 W19-day4)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
-| Spec 600 Steps 1a/1b/2 | done | merged 2026-04-26/27 |
-| Spec 600 Step 2b (hardware TCC verification) | pre-`outpost@v*` tag | gated on human + hardware |
+| Spec 600 Step 2b (hardware TCC) | pre-`outpost@v*` tag | gated on human + hardware |
 | Spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT) | manual external | gated on human authorization |
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
-| Spec 660-map plan | 2026-05-03 | merged 2026-05-03 05:55Z via PR #720 |
-| Spec 660-map impl | 2026-05-03 | **PR #726 open; awaits RE merge gate to advance Dim 1** |
-| Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate to advance Dim 1** |
-| Exp 30 (#654) — kata-design write-discipline | verdict 2026-05-08 | install in flight (PR #655 open) |
+| Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate** |
+| Spec 820 impl | 2026-05-07 | **PR #800 open; awaits RE merge gate** |
+| Exp 30 (#654) | verdict 2026-05-08 | install via PR #655 (open) |
+| Exp B (#788/#804) | verdict 2026-05-09 | RFC #804 filed; cadence wiring 5/8 |
 
 ## Recurring Patterns
 
