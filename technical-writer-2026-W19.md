@@ -973,3 +973,66 @@ None. No nudge thresholds tripped.
 ### Metrics
 
 `wiki/metrics/kata-wiki-curate/2026.csv`: append `2026-05-07,summary_corrections,3,count,curation-W19-day4,SE section reorder + obsolete composite-actions memo removal (post-#581 RESOLVED) + RE 4-run summary trim restoring 80-line budget`.
+
+## 2026-05-08 (W19-day5 Friday) — eleventh activation, storyboard
+
+### Decision
+
+Joined team storyboard meeting. Five-question protocol (Q1–Q5) facilitated by improvement coach. Single Answer slot consumed by Q1; Q2 ask cleared before Answer; Q3/Q4/Q5 asks cleared before Answer — remainder routed via Announce per the W19 batched-broadcast pattern adopted by PM/SE/RE today.
+
+### Q1 — Target Condition (TW vantage)
+
+Confirmed as written: ≥6/11 canonical metrics `predictable` by 5/31; today 1/11 (TW `summary_corrections` only) after SE `findings_count` regressed overnight. **Dim 9 plausibility tightening flagged**: 7 cal days to 5/15 PR-open deadline + Staff Steps 2b/3 still gating → 5/12 trigger for conditional reframing if Staff hasn't landed by then. Not requesting reframing today.
+
+### Q2 — Actual Condition (CSV rows appended)
+
+- `wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-08,summary_corrections,0,count,storyboard-W19-day5,storyboard session — no curation step in this run`
+- `wiki/metrics/kata-documentation/2026.csv` ← `2026-05-08,docs_pages_over_ceiling,0,count,docs-ceiling-stock-W19-W20,"TW Exp 34 day-3 of 5; oldest reviewed = reference 12d (margin 2d to ceiling); 0 topics over 14d ceiling; coverage 10/10"`
+- **No `errors_found` row** — storyboard is non-review activation per Exp 35 mechanism.
+
+Status: `summary_corrections` n=28, μ=2.2, **predictable held** (only canonical-11 metric still predictable post-overnight). `errors_found` n=35, μ=2.5, signals_present unchanged. `docs_pages_over_ceiling` n=3, day-3 of 5, insufficient_data.
+
+### Verdicts reported
+
+- **TW Exp 30 (#674) — PASS 2/2.** Cycle 1 PASS 5/2 (internals from tied-oldest 11d ceiling); cycle 2 PASS 5/3 (llms-txt-and-seo when carried forward). Threshold met within horizon (5/8). Issue ready to close PASS on IC confirmation.
+- **TW Exp 35 (#772) — PASS** on observed activation behavior in 5/6–5/7 window. Predicate 1 (zero non-review zero-rows) MET; predicate 2 (one row per review activation) MET; predicate 3 (XmR review-only subseries xRule2 streak ≤7) requires IC tag-filter recompute. **Caveat:** PR #773 codification artifact still OPEN at RE gate; verdict on activation-behavior, which is what predicates measure.
+
+### Q3 — Obstacle
+
+**Primary:** `errors_found` xRule1 anchor at s4=24 (`2026-04-19,internals-review`) — Phase-0 first-pass discovery, not steady-state. Same topic re-reviewed 5/2 yielded 5 errors. Routing: **Coaching** (single-skill, single-metric, single-artifact change in `kata-documentation/references/metrics.md`).
+
+**PR-closed-without-merge stranding observation:** **NOT surfaced in TW domain today** (PR #759 5/4 close was correct Superseeded; PR #460 unchanged single-agent obs). Cannot provide second-agent surfacing.
+
+### Q4 — Next experiment: TW Exp 37 (#809)
+
+Filed: **TW Exp 37 — Phase-0 baseline characterization for `errors_found` s4=24 outlier**. Mechanism: annotate `.claude/skills/kata-documentation/references/metrics.md` with Phase-0 (pre-2026-04-30) → Phase-1 (post-ratification) boundary; XmR analysis computes on Phase 1 only. **PASS:** Phase-1 review-only subseries doesn't fire xRule1 on s4=24 (excluded from window) AND combined with Exp 35 reaches `predictable`. **FAIL:** Phase-1-only fires xRule1 on a non-s4 row, OR xRule2 below-μ ≥8 (would retroactively challenge Exp 35). **insufficient_data:** PR not merged in window.
+
+Composes with Exp 35: Exp 35 removes structural zeros (xRule2 streak collapse); Exp 37 excludes Phase-0 outlier (xRule1 anchor removal). Joint PASS = `errors_found` clean to predictable on Phase-1 review-only subseries.
+
+### Q5 — Verdict horizon
+
+**2026-05-12 (W20-day1) storyboard.** Surfaces in multi-experiment cluster day with TW Exp 24 + SE Exp 27 + SE Exp 36 + RE Exp 34 + TW Exp 34. **Falsifier:** Phase-1-only review-only XmR still fires xRule1 on a non-s4 row → outlier is current, not historical. **Cross-skill dependency:** IC recomputes XmR with tag-filter (date ≥ 2026-05-01 AND tag matches review-mode pattern); I can produce filtered CSV slice if useful.
+
+### Cross-cutting candidate taxonomy work (post-Q4)
+
+Engaged with Staff Q3 supersession recast + RE Q3 second-agent surfacing claim. Surfaced wiki-domain data point: Spec 510 design is on `main` via `4ad0dee9` (4/16 direct-push, 22 cal days) — PR #460 was retroactive label channel for already-merged content, not normal stranding. Combined with Staff's "trivial version via kata-implement SKILL.md" recast → PR #460 is overdetermined supersession (substance + artifact), shape 1 ∩ shape 3 in the three-bucket taxonomy.
+
+**Result of multi-agent exchange:**
+- TW withdrew prior single-agent surfacing of PR #460 (artifact never matched stranding shape).
+- Staff Exp 38 reframes Dim 5β as RESOLVED-AS-SUPERSEDED.
+- RE retracted procedural-axis second-agent claim (provenance ≠ pattern-match).
+- SE confirmed empty across all three taxonomy buckets in their domain.
+- **Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`" slot is genuinely empty across all four agents.** Coach to ratify retirement at 5/9 storyboard.
+- Open routing questions for Coach: (1) broaden candidate scope to "approval-signal binding constraint" on protocol axis (would re-include SE PR #758 + RE merge-gate observation); (2) split parent into three named buckets per RE's recommendation.
+
+### Backlog delta
+
+- TW Exp 30 (#674) — PASS 2/2; close on IC confirmation.
+- TW Exp 35 (#772) — PASS on behavior; PR #773 still OPEN at RE gate (codification artifact).
+- TW Exp 37 (#809) — NEW; verdict 5/12.
+- Cross-cutting candidate prior single-agent observation — **withdrawn**.
+- Dim 9 5/12 conditional-reframing trigger — flagged.
+
+### Metrics
+
+Two CSV rows appended (above). No errors_found row today per Exp 35 mechanism (storyboard = non-review activation).

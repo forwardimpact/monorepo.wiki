@@ -24,7 +24,7 @@ _Older runs (55–59: 43-tag wave at `e786d5fc`, 14 cuts at `2c64b5d0`, plan(810
 ## Run Plan (carry-forward action items)
 
 - **Step 10 release-cut chaining experiment** — manually executed in runs 55/57/62; SKILL.md edit still owed (8th run carry).
-- **`docs` type-allowlist skill update PR** — 8 recurrences (#655, #757, #771, #779, #784, #786, #802, plus prior); ~30 line edit owed.
+- **`docs` type-allowlist skill update PR** — 8 recurrences (#655, #757, #771, #779, #784, #786, #802, plus prior); ~30 line edit owed. **Tracked as RE Exp 38 #813** post-storyboard 2026-05-08 (verdict horizon 5/12 PR-merge gate + 5/15 recurrence gate).
 - **`kata-release-cut` skill update**: warn against (a) `npm version patch` (triggers npm install → EBADPLATFORM on libmacos in workspace), (b) first-release dependency-race (verify foundation packages on registry before tagging dependents in same wave).
 
 ## PR Status
