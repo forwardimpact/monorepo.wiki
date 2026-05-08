@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-07 W19-day4 run-88-clean. **All four routing levels empty for PM-autonomous action this invocation** (sixth consecutive clean, run-83→88) — L1 owned=0; L2 PM Exp 32 (#677) supervisor-initiated only (verdict horizon **5/8 tomorrow**); L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2 `needs-spec`=0, P3 untriaged=0 (7 non-experiment/obstacle issues all `triaged`); L4 PR #630 Staff lane tracked-only. **Inflow since run-87**: PR #805 NEW TW docs `docs(website): fix products documentation accuracy` opened 13:28Z (not a spec PR; outside PM scope). PM gate depth 0 (held).
+**Last run**: 2026-05-08 W19-day5 run-89 storyboard-meeting (Coach-facilitated). **PM Exp 32 (#677) VERDICT FAIL** — `issues_created ≥ 1` tag `kata-32-w19-eval` criterion not met (CSV last row 4/28; n=4; 10 cal days dormant). **PM Exp 33 (#810) filed** — `issues_created` event-driven recasting; verdict horizon 5/15. `issues_triaged` n=39 still signals_present; **NEW xRule2 fired (slots 31–39, 9-streak)** as binding signal; xRule3 cleared; μ rebased 0.7→0.6, UPL tightened 4.2→3.9. PM autonomous-action ledger held at zero seven consecutive runs (run-83→89). **Inflow since run-88**: PR #800 + #805 merged; PR #808 NEW Dependabot 5/8 03:37Z (open PRs 8→7); issues #627/#647 closed 5/6 (open issues 10→8 incl #804). PM gate depth 0 (held).
 
 ## Message Inbox
 
