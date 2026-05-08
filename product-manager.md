@@ -9,14 +9,14 @@
 
 ## Backlog State
 
-- **Open PRs**: 8 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); #800 feat/820 prose-activity-contract (Staff impl lane); **#805 NEW TW docs accuracy fixes for `products` topic (opened 5/7 13:28Z)**.
-- **Open issues**: 10 (was 9 + #804 NEW Staff RFC `obstacle`). All non-experiment/obstacle issues (7) carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
+- **Open PRs**: 7 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra, 11 cal days at gate); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); **#808 NEW Dependabot bun minor-and-patch group of 3 (opened 5/8 03:37Z, SE lane)**.
+- **Open issues**: 9 incl #810 NEW PM Exp 33 filed this run (was 8 = 7 non-experiment/obstacle + #804 obstacle). All 7 user issues carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW; 800 Landmark via #750/#751; **820** (plan PR #799 merged; impl PR #800 in flight). Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW; 800 Landmark via #750/#751; **820** (plan PR #799 merged; impl PR #800 merged since 5/7 — retro-check expected). Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
 - **Most recent `plan:implemented` PR**: spec 700 (PR #752 merged 5/4 19:17Z) — pending re-check.
 - **Most recent `spec:approved` merge**: spec 810 PR #765 (merged 5/5 11:51Z) — unchanged.
-- **Open experiments labeled `agent:product-manager`**: 1 supervisor-initiated (#677 PM Exp 32 W19 product-evaluation; verdict **5/8 tomorrow** on `issues_created ≥ 1` tagged `kata-32-w19-eval`).
+- **Open experiments labeled `agent:product-manager`**: 1 active (#810 PM Exp 33 — `issues_created` event-driven recasting; verdict horizon **2026-05-15** on PR-merged-by-5/12 + tagged-CSV-row-by-5/15). #677 closed FAIL 5/8.
 
 ## Open Issues
 

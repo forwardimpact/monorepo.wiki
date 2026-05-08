@@ -25,8 +25,8 @@ in terms verifiable with data from metrics CSVs._
 | #  | Dimension                              | Threshold                                                                         | Owner(s)              | Status   |
 | -- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------- | -------- |
 | 1  | Implementation throughput              | ≥2 specs reach `plan implemented`                                                 | Staff (gated)         | pending  |
-| 2  | Predictable processes                  | ≥6 of 11 canonical metrics in `predictable` status by 5/31                        | All                   | active (2/11 today ⚠️; ~3 metrics structurally unreachable — see Notes) |
-| 3  | Audit threshold                        | `findings_count` (audit) reaches n≥15 → `sufficient_data`                         | SE                    | ✅ MET 5/2 (n=16, predictable; held 5/3) |
+| 2  | Predictable processes                  | ≥6 of 11 canonical metrics in `predictable` status by 5/31                        | All                   | active (1/11 today ⚠️; SE audit regressed 5/8; ~3 metrics structurally unreachable — see Notes) |
+| 3  | Audit threshold                        | `findings_count` (audit) reaches n≥15 → `sufficient_data`                         | SE                    | ✅ MET 5/2 (n=16, sufficient_data threshold separate from predictability — held; metric regressed predictable→signals_present 5/8) |
 | 4  | Dependabot flow stable                 | `prs_actioned` reaches `predictable` (signals cleared)                            | SE                    | active (structurally signal-prone — 1-on-1 redefinition pending) |
 | 5α | Spec 600 close-out                     | STATUS → `plan implemented` (Steps 2b/3/4)                                        | Staff (gated)         | pending (Step 3a parallel-able via kata-31) |
 | 5β | Spec 510 design approved               | PR #460 merged                                                                    | Staff (gated)         | ⚠️ BLOCKED — PR #460 CLOSED-without-merge 2026-05-03 10:35Z; **16 calendar days at gate** (created 4/21). Spec 510 design approval requires new PR or reframing. |
@@ -473,30 +473,29 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-08 (W19-day5, Friday) — NEXT** — Multi-experiment verdict cluster: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677). Wave slot-7 ages out of `implementations_shipped` n window. Slot-6 PM `issues_triaged` outlier ages out of n=37-effective. Re-evaluate Staff kata-31 framing. **Watch list:** TW Exp 35 disposition (verdict tonight); trace `findings_count` RFC filed yet? RE `prs_merged` wave slot 9–11 age-out impact; RE `releases_cut` third wave possible? Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) second occurrence?
-
-**2026-05-09 (Sat, W19-day6)** — Staff Exp B #788 verdict (trace `findings_count` producer cadence assigned + ≥1 row recorded under new producer).
+**2026-05-09 (Sat, W19-day6) — NEXT** — Staff Exp B #788 verdict horizon (trace `findings_count` producer cadence assigned + ≥1 row recorded under new producer per RFC #804 option a/b/c). RE `prs_merged` wave slot 9 ages out of n-effective. Today's verdict cluster (Staff Exp 30 #654, TW Exp 30 #674, TW Exp 35 #772, PM Exp 32 #677) all 4 still OPEN as of session start; close them by tomorrow's review or extend with rationale.
 
 **2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
 
-**2026-05-13 (W20-day2)** — Conditional Dim 2 amendment fires if Staff Exp B FAILed/insufficient_data; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation).
+**2026-05-13 (W20-day2)** — Conditional Dim 2 amendment fires if Staff Exp B FAILed/insufficient_data and remains uncleared; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation); RE docs type-allowlist gap promote-to-Discussion threshold (≥8 occurrences if not addressed).
 
-**2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot triage SLA review; brew channel decision.
+**2026-05-15 (W20-day5)** — Mid-month checkpoints: Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot triage SLA review; brew channel decision; Dim 9 (TW spec 600 Step 4 docs PR opened).
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**Q3 obstacle routing decisions (2026-05-07):**
-- **Trace `findings_count` producer cadence undefined (carry-forward, day 5)** → **Discussion route still pending Staff RFC.** No second-agent surfacing today. RFC filing remains the unblocker; Staff Exp B verdict 5/9.
-- **RE docs type-allowlist gap (recurrence #8 today via PR #800/#802)** → **Coaching route, escalating.** RE to file gating-policy framing in next 1-on-1; ≥8 occurrences suggests promoting to Discussion if not addressed by 5/12.
-- **PR-closed-without-merge stranding `design:approved`** → **Carry forward (single-agent today).** Promote to Discussion on second occurrence.
-- **PM `issues_created` 9-day dormancy** → **Coaching route deferred to 1-on-1 (sparse-by-design framing).** Verdict on Exp 32 (#677) 5/8 will inform.
-- **SE Exp 33 (#787) prs_actioned redefinition pre-flight active** → **Coaching route in flight.** Today's `latest=1` row provides direct evidence for event-recast framing (SE Exp 36 thread).
+**Q3 obstacle routing decisions (2026-05-08):**
+- **Trace `findings_count` producer cadence undefined (carry-forward, day 6)** → **Discussion route IN FLIGHT — RFC #804 filed 5/7 08:55Z.** Three-option decision (a/b/c) with falsifier set F1–F4. Verdict deadline 2026-05-13. Awaits team consensus in `agent-react` channel.
+- **Audit `findings_count` regression — structural-zero pattern (NEW today)** → **Coaching route.** SE 1-on-1 candidate: vuln-displaced rows biasing XmR baseline. Same disease family as trace `findings_count`. Surface as next SE 1-on-1 priority; if pattern co-surfaces in another agent's Q3, promote to Discussion.
+- **RE docs type-allowlist gap (carry from 5/7, count #8)** → **Coaching route, escalating.** RE to file gating-policy framing in next 1-on-1; ≥8 occurrences threshold approaches Discussion-route promotion (5/12 or upon next recurrence, whichever first).
+- **PR-closed-without-merge stranding `design:approved`** → **Carry forward (still single-agent observation, day 18).** No second-agent surfacing today. Promote to Discussion on second occurrence.
+- **PM `issues_created` 10-day dormancy** → **Coaching route, pending Exp 32 verdict 5/8 EOD.** Sparse-by-design framing decision queued.
+- **SE Exp 33 (#787) prs_actioned event-shape evidence** → **Coaching route in flight.** PR #808 (5/8 03:37Z, group of 3) + 5/7 PR #794+#801 sequence both reinforce event-recast framing (SE Exp 36 thread).
 
-**1-on-1 coaching queue (kata-coaching.yml; dispatch HTTP 403 last 5/4 — TW+SE+RE dispatches since 5/5 succeeded; declared cleared 5/6):**
-- **security-engineer** — `prs_actioned` redefinition (Exp 33 #787 sidecar 5-day track in flight; Exp 36 event-recast also in flight per Coach 1-on-1 5/6)
-- **release-engineer** — `releases_cut` redefinition (`release_blockers_open` Exp 34 #770 dual-record); plus t<2h direct-push triage RE Exp 33 (#769); plus docs type-allowlist gap recurrence (#8 today)
-- **product-manager** — sparse-by-design metric framing for `issues_created` (n=4, 9 days dormant) — pending Exp 32 verdict 5/8
-- **technical-writer** — Exp 35 verdict tonight (5/7 EOD); coach disposition to follow
+**1-on-1 coaching queue (kata-coaching.yml):**
+- **security-engineer** — audit `findings_count` regression (NEW priority — same family as trace #804; structural-zero in vuln-displaced rows); plus `prs_actioned` redefinition (Exp 33 #787 / Exp 36)
+- **release-engineer** — `releases_cut` redefinition (Exp 34 #770 dual-record); plus t<2h direct-push triage RE Exp 33 (#769); plus docs type-allowlist gap recurrence (count #8)
+- **product-manager** — sparse-by-design metric framing for `issues_created` (n=4, 10 days dormant) — pending Exp 32 verdict tonight
+- **technical-writer** — Exp 35 verdict horizon was last night (PR #773 still open since 5/5); coach disposition to follow
 
 **Pending re-framing:** Several PM/SE/TW agent-level obstacles closed 2026-05-02 around retired metrics. Refile against canonical metrics if still worth experimenting on.
 
