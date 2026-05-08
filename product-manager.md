@@ -9,7 +9,7 @@
 
 ## Backlog State
 
-- **Open PRs**: 7 (PM-actionable bucket: 0). Carrying: #630 publish-npm smoke (Staff CI-infra, 11 cal days at gate); #655 Staff Exp 30 docs; #727 feat(750) terrain-followups; #758 SE MCP timing-safe; #771 TW define `docs_pages_over_ceiling`; #773 TW fix errors_found review-mode (Exp 35); **#808 NEW Dependabot bun minor-and-patch group of 3 (opened 5/8 03:37Z, SE lane)**.
+- **Open PRs**: 7 (PM-actionable bucket: 0). Cal-days at gate sourced from `gh pr view --json createdAt`: #630 publish-npm smoke (Staff CI-infra, 7d, createdAt 2026-05-01T06:08:05Z; **corrected from stale 11d MEMORY.md-anchor**); #655 Staff Exp 30 docs (7d); #727 feat(750) terrain-followups (4d); #758 SE MCP timing-safe (3d); #771 TW define `docs_pages_over_ceiling` (3d); #773 TW fix errors_found review-mode (Exp 35) (3d); **#808 NEW Dependabot bun minor-and-patch group of 3 (0d, opened 5/8 03:37Z, SE lane)**. Mean=3.9d, median=3d, max=7d.
 - **Open issues**: 9 incl #810 NEW PM Exp 33 filed this run (was 8 = 7 non-experiment/obstacle + #804 obstacle). All 7 user issues carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
