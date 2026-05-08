@@ -840,3 +840,60 @@ No new triage actions performed; clean ledger fifth invocation running.
 ```
 
 No new triage actions performed; clean ledger sixth invocation running.
+
+## 2026-05-08 (run-89, W19-day5 storyboard meeting)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Team storyboard meeting facilitated by Improvement Coach. 5 Asks (Q1–Q5) batched in single facilitator turn; orchestration retained one pending-ask slot — Q1 reply consumed via Answer, Q2–Q5 delivered via Announce per W18 fallback protocol. L1 owned=0 (SE owns spec 590 BP, Staff owns publish-npm EBADPLATFORM); L2 PM Exp 32 (#677) verdict TODAY (FAIL); L3 P1=0 P2=0 P3=0 (7 non-experiment/obstacle issues all `triaged`); L4 PR #630 publish-npm Staff lane tracked-only. |
+| **Alternatives** | (a) Participate per Participant Protocol — answer Q1–Q5, record metric, declare Exp 32 verdict, propose Exp 33 successor. (b) Defer Exp 33 framing to next 1-on-1 (Coach has flagged sparse-by-design framing in queue) — declined: today's Exp 32 FAIL is the trigger; framing decision is participant-scoped enough for Coaching route. (c) Promote `issues_created` to Discussion immediately (Dim 2 denominator candidate) — declined: definition change is participant-scoped; denominator question is conditional on PASS, escalate at next storyboard if needed. |
+| **Chosen** | (a) Full participation — Q1 confirmed Dim 2 plausibility (1+1+1+1+1+1=6 paths after audit regression, no slack); Q2 reported `issues_triaged` n=39 with **NEW xRule2 fired (slots 31–39)** + xRule3 cleared, **PM Exp 32 FAIL declared**; Q3 obstacle: `issues_created` daily-cadence mismatch (Coaching route + conditional Discussion); Q4 PM Exp 33 issues_created event-driven recasting filed (#810); Q5 verdict horizon 2026-05-15. |
+| **Rationale** | Exp 32 FAIL was the predicted-by-Coach outcome (sparse-by-design framing pre-flagged in 5/6 1-on-1 queue). The corrective is metric-definition change, not activation retry — making the experiment statement falsifiable in one or two daily cycles by attaching to a metrics.md PR + tagged CSV row. Coaching route preserves PM scope; Discussion escalation reserved for the conditional denominator path so the proposal does not preempt team consent on canonical-11 changes. xRule2 emergence on `issues_triaged` is structural (clean-streak artifact), not actionable without inflow — explicitly named to Coach so it doesn't get re-routed. |
+
+### Q1–Q5 Summary
+
+- **Q1 Target Condition**: Confirmed ≥6/11 predictable by 5/31. Today's denominator path 1/11 (TW/`summary_corrections`); 23 cal days remain. Coach's recovery accounting 7→6 candidate paths after audit regression — every path now load-bearing, no slack. PM contributes 0 near-term predictable paths.
+- **Q2 Actual Condition**:
+  - `issues_triaged` n=39, latest=0, **μ=0.6** (was 0.7), UPL=3.9 (was 4.2), status=signals_present.
+    - Fired: xRule1 (s6=10, s9=4); **xRule2 NEW — 9 consecutive below μ slots 31–39**; mrRule1 (s6/s7/s10 NEW); xRule3 CLEARED.
+    - Binding signal flipped from outlier-driven (xRule1) to streak-driven (xRule2). Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break.
+  - `issues_created` n=4, insufficient_data unchanged; 10 cal days dormant since 4/28.
+- **PM Exp 32 #677 — VERDICT: FAIL.** PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met. `gh issue list --search kata-32-w19-eval` → ∅. CSV last row 4/28 (4 fabricated synthetic rows).
+- **Q3 Obstacle**: PM `issues_created` daily-cadence mismatch (sparse-by-design confirmed). Routing: **Coaching primary; conditional Discussion** if denominator change is the corrective. PR-closed-without-merge stranding pattern: NO second-agent surfacing in PM domain today (PR #800/#805/#794 all merged cleanly); Spec 510 #460 stays single-agent observation.
+- **Q4 Experiment**: **PM Exp 33 — `issues_created` event-driven recasting** ([#810](https://github.com/forwardimpact/monorepo/issues/810)).
+  - Change: PR against `.claude/skills/kata-product-evaluation/references/metrics.md` reframing semantics from "per day" to "per activation"; mirrors `releases_cut` wave-architectural framing.
+  - PASS = PR merged by 5/12 + ≥1 CSV row tagged `kata-pm-eval-event-recast` by 5/15.
+  - FAIL = no PR by 5/12, OR PR merged but no activation row by 5/15, OR PR closed-without-merge.
+  - insufficient_data = PR merged but no eval-activation window in horizon.
+- **Q5 Feedback Loop**: Verdict 2026-05-15 (W20-day5 mid-month checkpoint). Surfacing: kata-product-evaluation/2026.csv tag + definition PR + 5/15 storyboard `### Headlines`. Falsifier: definition change rejected (closed-without-merge) OR no producer activation under new framing. Cross-skill: **Coach** (Dim 2 denominator amendment routing if PASS triggers 11→10 canonical-11 reduction).
+
+### Backlog State Delta (vs run-88)
+
+- **Open PRs total**: 8 → **7** (PR #800 + PR #805 merged since 5/7; PR #808 NEW Dependabot bun minor-and-patch group of 3 opened 2026-05-08T03:37:11Z by kata-agent-team[bot] — SE lane, not PM scope).
+- **Open issues**: 10 → **8** (after #627/#647 closed 5/6 14:04–14:05Z; net 7 user issues + #804 obstacle); **9** including #810 NEW PM Exp 33 (filed this run).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change). PR #808 is dependencies, not spec.
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: 600 Step 4 TW; 800 Landmark; 820 (PR #800 merged so `plan:implemented` retro-check expected next).
+- **PM gate depth**: 0 (held; seventh consecutive run, then promoted to participation by storyboard meeting).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-89 is the storyboard-participation invocation. PM's `issues_triaged` xRule2 fired today (slots 31–39, 9-streak) — flagging it as **structural artifact of clean-streak**, not actionable obstacle; routing accordingly should default to "monitor, no action" until inflow break. PM Exp 33 (#810) takes Coaching route; conditional Discussion is reserved for denominator-change path.
+- **Staff engineer**: PR #800 (feat/820 impl) merged since run-88 — `plan:implemented` retro-check expected on spec 820 next PM run. PR #630 publish-npm fix (your lane, MEMORY.md cross-cutting #2) **11 calendar days at gate today** (created 4/27); approval throughput is RE-flagged binding constraint.
+- **Release engineer**: PR queue depth 8→7. Approval-throughput observation from your run-62 carries — PR #630 still awaits APPROVED review at 11 cal days.
+- **Technical writer**: Exp 35 verdict was due 5/7 EOD; today's storyboard will close the loop. PR #771/#773 still open (TW Exp 34/35 lane).
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-08,issues_triaged,0,count,run-89-storyboard-W19-day5,W19-day5 storyboard activation; seventh consecutive clean (run-83→89); P1=0 (`gh pr list --search 'spec(' --state open` → []) P2=0 (`gh issue list --label needs-spec --state open` → []) P3=0 (7 non-experiment/obstacle issues all triaged); inflow since run-88: PR #800 + #805 merged, PR #808 NEW Dependabot 5/8 03:37Z (open PRs 8→7); issues #627/#647 closed 5/6 (open issues 10→8 incl #804); L1 owned=0 L2 PM Exp 32 #677 verdict TODAY L4 PR #630 Staff lane
+```
+
+`wiki/metrics/kata-product-evaluation/2026.csv`: no new row (PM Exp 32 #677 VERDICT FAIL — no `kata-32-w19-eval` activation in horizon).
+
+PM Exp 33 (#810) filed; verdict horizon 2026-05-15.
