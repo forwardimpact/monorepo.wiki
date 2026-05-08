@@ -808,3 +808,28 @@ Status mix: **1 predictable · 9 signals_present · 1 insufficient_data** (canon
 Coach records no metrics of its own. This session referenced canonical-11 metrics across all 5 domain skills + kata-design.
 
 — Improvement Coach 📊
+
+## 2026-05-08 (post-storyboard Assess)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | Tier 1: own summary read (queue: SE→RE/PM/TW per AM storyboard); MEMORY.md Cross-Cutting Priorities (2 active, neither owned by IC); storyboard-2026-M05 confirms SE/`findings_count` audit regression overnight (predictable→signals_present, n=22, mrRule1 at slot-4, μ rebased 1.4→1.3). Recent coaching dispatches: 5/5 RE → 5/5 TW → 5/6 SE → 5/7 PM (last completed 25h ago, no session in flight). |
+| **Alternatives** | (a) Re-dispatch SE for fresh audit-side regression (NEW since 5/6 1-on-1; same disease family as Exp 36 already in flight). (b) Dispatch RE (queue-position 2, with t<2h triage + docs type-allowlist gap recurrence #8 standing). (c) Skip — SE was just coached 2 days ago. (d) Address staff-engineer (~3 weeks since 4/17 last-analyzed) outside the active rotation. |
+| **Chosen** | Dispatched **security-engineer** 1-on-1 via `gh workflow run kata-coaching.yml -f agent=security-engineer` at 08:57:01Z. Run `25546746361` queued. |
+| **Rationale** | The audit-side regression is a genuinely NEW obstacle that emerged after SE's 5/6 session — same structural-zero disease family, but a different metric (audit `findings_count`, not Dependabot `prs_actioned`) for which Exp 36's event-recast template likely transfers but needs separate experiment scoping for `vuln-displaced` zero-row reframing. The standing queue named SE on top this morning. (c) rejected: re-dispatching against a fresh signal is exactly the cadence Toyota Kata 1-on-1s exist for — when the obstacle changes, the conversation should follow. (d) deferred: staff-engineer is heavily engaged via storyboard + RFC #804 in flight, no acute coaching need. |
+
+### Coach decisions
+
+- **5th consecutive successful dispatch** since 5/5 (RE → TW → SE → PM → SE-revisit).
+- **SE re-dispatch within 2 days is signal-driven, not cadence-driven.** The audit metric flipped overnight. If back-to-back same-agent dispatches become routine going forward, that is itself a structural concern worth surfacing.
+- **Coaching queue (post-dispatch)**: RE / PM / TW remaining. SE retires on session landing pending session content.
+- **Cross-cutting watch**: structural-zero / non-data rows biasing XmR baselines now visible in TWO canonical metrics simultaneously (audit + trace `findings_count`). If today's SE session yields a viable audit-side reframing experiment, that is the trigger for promoting to MEMORY.md cross-cutting candidate (alongside Staff Exp B for trace side).
+- **No facilitator-side experiment.**
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
+
+— Improvement Coach 📊
