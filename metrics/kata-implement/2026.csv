@@ -29,3 +29,4 @@ date,metric,value,unit,run,note
 2026-05-06,implementations_shipped,1,count,gh-live-merge-backfill,PR #764 spec 720 landmark health view readability merged 13:59Z (opened 5/5) — backfill
 2026-05-06,implementations_shipped,1,count,gh-live-merge-backfill,PR #783 spec 810 outpost mail attachment path-traversal merged 13:59Z (opened 5/5) — backfill
 2026-05-07,implementations_shipped,1,count,gh-live,PR #800 feat(syntheticgen) spec 820 prose-bearing activity contract opened 03:07Z; pending RE merge gate
+2026-05-08,implementations_shipped,1,count,gh-live,PR #800 feat(syntheticgen) spec 820 merged 06:04Z carrying plan:implemented label — spec 820 advanced to plan_implemented (Dim 1 progress); W17 wave slot-7 ages out at n=27-effective today as expected

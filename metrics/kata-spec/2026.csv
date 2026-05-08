@@ -23,3 +23,4 @@ date,metric,value,unit,run,note
 2026-05-05,specs_drafted,0,count,gh-live,no PRs with title 'spec(...)' created 2026-05-05 as of storyboard time; #765 spec(810) was opened by SE for path-traversal but counted under different surface; slot-1 gh-backfill spike rolling out of n=20 window
 2026-05-06,specs_drafted,0,count,gh-live,no PRs with title 'spec(...)' created 2026-05-06 as of storyboard time (07:30Z); merged today: #785 fix(security); created today: #786 docs(website); no Staff specs drafted; n=22 slot-1 gh-backfill 4-spec spike has not yet rolled out
 2026-05-07,specs_drafted,1,count,gh-live,spec(820) PR #797 merged 02:17Z synthetic pipeline uniform activity interface (spec.md + design-a.md bundled)
+2026-05-08,specs_drafted,0,count,gh-live,no spec(NNN) PRs created 2026-05-08 as of 07:51Z; only PR #808 dependabot chore(deps) bump (not Staff spec); slot-1 gh-backfill 4-spec spike now 2 rows from rolling out (n≈25-effective horizon)
