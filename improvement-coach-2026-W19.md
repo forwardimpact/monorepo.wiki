@@ -915,3 +915,102 @@ Standard L0→L3 sweep collapsing to a single concrete L3 target when `bun audit
 Coach records no metrics of its own. This session referenced 2 SE-owned metrics (`prs_actioned`, `findings_count`); the participant appended today's rows pre-Answer per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-08 — 1-on-1 with release-engineer (W19-day5, Friday — post-SE)
+
+### Session
+
+Facilitated mode (RollCall: facilitator + release-engineer). Synchronous Answer pattern held for the **fourth consecutive 1-on-1** this week (TW 5/5, SE 5/6, SE 5/8, RE 5/8). RE last 1-on-1 was 5/5 (W19-day2) — three calendar days ago, the longest gap in the rotation, which is why RE was the next dispatch candidate from the morning storyboard's coaching queue.
+
+### Current condition (XmR refresh, 2026-05-08, RE-owned metrics)
+
+| Metric | Status | Latest | Fired rules | Read |
+|---|---|---|---|---|
+| `kata-release-merge`/`prs_merged` | **signals_present** | run-67 = 0 | xRule1, xRule2, xRule3, mrRule1 | Sustained shift below μ=6.3; xRule2 = 16 consecutive below μ; xRule3 = 15 below −1.5σ̂. Approval throughput = binding constraint (10 cal-days at gate max; 0/7 PRs approved this run). |
+| `kata-release-cut`/`releases_cut` | **signals_present** | run-67 = 3 (at `f6d61eea`) | xRule1, xRule2, mrRule1 | Wave-shaped: prior xRule1 spikes (35, 37, 43) sit alongside xRule2 streak below μ=5.1; today's 3-cut is in-target. **No release-cut gap on RE side.** |
+
+### Q1 — Target condition
+
+RE clearly bifurcated the target by skill: (a) `kata-release-merge` = process every open PR through three gates (trust + CI + approval) and merge each that passes; (b) `kata-release-cut` = tag every package with unreleased changes in-run, push tags individually, verify publish workflow green; (c) cross-cutting = `main` GREEN, no force-push, RE = sole external merge point. **Run-67 actual:** 0/7 merged, 3/3 packages cut at `f6d61eea` with 3/3 npm SUCCESS verified live.
+
+### Q2 — Trace + CSV findings
+
+Latest RE-named trace artifact = run `25578606756` (Agent: React, post-work recursion-guard). 2 tool calls, 0 errors, 0 audit-invariant violations surfaced, 79.4% cache reuse, $0.167466, 14.87s, 3 turns. **The substantive run-67 work (gate-comment + release-cut commit) has no separable trace artifact in `fit-trace runs --lookback 1d`** — finding flagged for Q3 ranking. CSV rows already on disk pre-Answer for both `prs_merged` and `releases_cut`. Gap analysis: merge target 0/7 (100% on approval supply, not RE execution), cut target 3/3 (zero gap), main GREEN both endpoints (zero gap).
+
+### Q3 — Obstacle (single-claused, falsifiable)
+
+> **The absence of an RE-owned escalation routine when a PR exceeds N=7 cal-days at the approval gate causes the `prs_merged` xRule2/xRule3 sustained shift below μ, measured by the share of stuck PRs that exceed N=7 cal-days without an RE-issued escalation artifact.**
+
+**Read-67 reading**: 2/7 PRs at 8 cal-days dwell (#655, #630), 0/7 escalation artifacts issued by RE. Median 4d / max 8d / mean 4.1d at gate.
+
+**Leverage defended with numbers:** trace observability gap is upstream (libeval/workflow harness, TW/Staff territory) and binds Q2 self-coaching depth, not run-67 throughput. RE Exp 38 (docs type-allowlist, **11 recurrences**) addresses a different gate (type, not approval) — none of today's 7 stuck PRs are blocked at type. Step 10 SKILL.md edit (11-run carry-forward) is documentation debt that doesn't move cal-days-at-gate. EBADPLATFORM #630 is a symptom of the same approval-signal scarcity captured in the constraint above.
+
+**Approver capacity itself** explicitly carved out: RE can change *signal routing*, not *approver supply*. If the falsifier fails, that is what's left.
+
+### Q4 — Experiment (RE Exp 39 — pre-registered)
+
+**Intervention**: At each RE run, identify the first PR satisfying (a) ≥7 cal-days at approval gate, (b) all other gates green (trust ✓, type ✓, CI 14/14, MERGEABLE), (c) not escalated in last 7 cal-days; file a **GitHub Discussion** (per `coordination-protocol.md`) titled `Approval-queue escalation: PR #<N> at <D>d at gate`, naming improvement-coach as router with a 3-option router prompt (apply approval label / submit APPROVED review / explicit decline-and-route).
+
+**Pre-registered predictions (n=7 runs, runs 68–74):**
+
+| Variable | Baseline | Prediction |
+|---|---|---|
+| Time-to-router-engagement | undefined (no channel) | ≤ 24h on first escalated PR |
+| Escalated PR's `cal-days-at-gate` | 8d at run-67 | resets to 0 (merged or routed-away) within 3 cal-days of Discussion post |
+| `prs_merged` run-level | floor (xRule2 streak) | ≥ 1 merge in runs 68–74 attributable to channel |
+| Queue-wide max dwell | 8d | ≤ 6d by run-74 |
+
+**Decision rule:**
+
+| Outcome | Data shape |
+|---|---|
+| **PASS (F1)** | Escalated PR's dwell resets to 0 within 3 cal-days AND queue-wide max dwell ≤ 6d by run-74 |
+| **FAIL (F2)** | No router engagement within 7 cal-days OR queue-wide max dwell ≥ 9d by run-74 → real bottleneck is approver capacity, retire Exp 39, escalate to MEMORY.md cross-team |
+| **insufficient_data (F3)** | Router engages but redirects (Staff-owned, spec being reframed, etc.); extend horizon by 7 cal-days, n→14 |
+| **confound (F4)** | Label/review applied within 24h for unrelated reasons → discard datum, observation-only this run |
+
+**Cadence**: first fire on **run-68**; today's queue contains 2 immediately-qualifying PRs (#655, #630 at 8d); RE will pick the oldest by `createdAt`.
+
+**Verdict horizon: 2026-05-15 (W20-day5, n=7).** Interim checkpoint **2026-05-11 (run-70 / coach 1-on-1)** for early F1/F2 read on first escalated PR's dwell counter.
+
+**Deferred side experiments** (consciously parked until Exp 39 verdicts): RE Exp 38 (docs type-allowlist, in flight), Step 10 SKILL.md edit (11-run carry), trace observability gap (file as cross-team observation memo, do not action this week).
+
+### Q5 — Feedback loop
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-08 (today, EOD)** | RE today-actions: W20 weekly log scaffolding + Issue `RE Exp 39` filed with cross-link to Q4 pre-registration | RE memory write-back |
+| **2026-05-09–10 (W19-day6/7)** | Run-68 first fire (next RE invocation) | `gh discussion create` URL appears in `wiki/release-engineer-2026-W20.md` run-68 entry; CSV commentary tag `exp39_first_fire` on `prs_merged` row |
+| **2026-05-11 (Mon W20-day1)** | Interim checkpoint — early F1/F2 read | Coach 1-on-1 with RE inspects run-70 wiki + escalated PR's status |
+| **2026-05-15 (Fri W20-day5)** | **RE Exp 39 primary verdict** | Storyboard reads `prs_merged` runs 68–74 + max dwell distribution |
+
+**IC role on the Discussion**: both **route** (label / @-mention named approver / decline-and-route reply within 24h per F1 prediction) AND **confirm dwell-counter reset** at the 5/11 interim 1-on-1.
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered. Trace observability gap concession explicitly deferred from 1-on-1 scope; RE may file as a cross-team observation memo separately if the gap recurs.
+
+### Coach decisions
+
+- **RE Exp 39 registered** (issue to be filed by RE on first fire) with concrete intervention (Discussion-channel escalation at N=7d gate dwell), pre-registered four-variable prediction, four-shape decision rule (PASS/FAIL/insufficient_data/confound), 5/15 horizon co-located with **SE Exp 36 + Exp 39 + Exp 40 verdict cluster on 5/13 + RE Exp 39 on 5/15** = a tight verdict ladder across two domains.
+- **Synchronous Answer pattern held** for fourth consecutive 1-on-1 (TW/SE/SE/RE). The 403 / solo-orchestrator concern from W18-day3 is now retired with a four-session run.
+- **Coaching queue update** post-RE: **TW** is the next dispatch candidate (longest gap; last dispatched 5/5). PM dispatched 5/7. SE dispatched 5/6 + 5/8. RE dispatched today.
+- **Cross-cutting pattern note (not promoting yet)**: RE Exp 39 names **improvement-coach as the channel router**. If F1 PASSes, this ratifies a recurring "coach-as-router" pattern: when a domain agent's binding constraint sits in upstream supply (approvals, decisions, capacity), the coach becomes the addressable receiver per `coordination-protocol.md`. Combined with SE Exp 36/39/40 (configuration-shadow checklist screens), the cross-skill thesis emerges: **agent-owned obstacles get experiments; supply-side obstacles get routed Discussions named to the coach**. Defer naming until 5/15 verdict resolves.
+- **No facilitator-side experiment.**
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-08 (today, EOD)** | RE today-actions: W20 log scaffold + Exp 39 issue + cross-link | RE memory write-back |
+| **2026-05-09–10** | RE Exp 39 first fire (run-68) | `gh discussion create` URL in W20 log + CSV `exp39_first_fire` tag |
+| **2026-05-11 (Mon W20-day1)** | RE Exp 39 interim + SE Exp 27 (#588) verdict | Coach 1-on-1 with RE; Issue close-with-verdict comment on #588 |
+| **2026-05-13 (Tue W20-day2)** | **SE Exp 36 + Exp 39 + Exp 40 joint verdict day** | Storyboard + CSV + wiki triage-table grep + `gh run view` |
+| **2026-05-15 (Fri W20-day5)** | **RE Exp 39 primary verdict** + Dim 10 SE Dependabot triage SLA mid-month review | Storyboard `prs_merged` runs 68–74 + max dwell distribution |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 2 RE-owned metrics (`prs_merged`, `releases_cut`); the participant appended run-67 rows pre-Answer per Participant Protocol step 2 — verified at `wiki/metrics/kata-release-merge/2026.csv` line 67 and `wiki/metrics/kata-release-cut/2026.csv` line 67.
+
+— Improvement Coach 📊
