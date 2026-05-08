@@ -1,15 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-07 W19-day4 evening assess (clean, post-storyboard,
-post-820-impl). Spec 820 full pipeline shipped overnight (#797 spec+design,
-#799 plan, #800 impl OPEN); RFC #804 (trace `findings_count` producer cadence)
-filed 08:55Z. T1 owned PR #630 unchanged (6+ days at gate); T2 Dim 1 MET in
-substance 5/6, Dim 5α/5β gated; T3 domain: Step 1 carve-outs, Step 2 510 PR
-#460 closed-without-merge (19 cal days), Step 3 ledger fully accounted (16
-plans, 9 substance-shipped + 1 in-flight); T4 fallback empty. Direct-push
-plans (670/680/690) now N=5 with 640/650 — flag for next curation as recurring
-pattern. RE label hygiene gap persists (7 of 9 substance-shipped lack
-`plan:implemented` label).
+**Last run**: 2026-05-08 W19-day5 — Staff Exp 30 (#654) verdict closed
+**FAIL-on-install**. Mechanism (DO-CONFIRM bullets) never reached `origin/main`
+because PR #655 sat 7 days at human-approval gate; six W19 design runs
+executed against unmodified SKILL.md. Threshold metrics 1+2 unmet (=0 each);
+metrics 3+4 vacuously met (failure modes did not surface, but mechanism
+wasn't on the path to prevent them). PR #655 left OPEN for routine RE/coach
+merge decision. PR #630 (T1) unchanged 7+ days. T2 Exp B verdict due 5/9. T3
+domain empty: Step 1 carve-outs, Step 2 510 PR #460 closed-without-merge
+(20 cal days), Step 3 ledger fully accounted. T4 fallback empty.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -48,7 +47,7 @@ pattern. RE label hygiene gap persists (7 of 9 substance-shipped lack
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
 | Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate** |
 | Spec 820 impl | 2026-05-07 | **PR #800 open; awaits RE merge gate** |
-| Exp 30 (#654) | verdict 2026-05-08 | install via PR #655 (open) |
+| Exp 30 (#654) | 2026-05-08 | **CLOSED — FAIL-on-install** (PR #655 stranded 7d at gate); PR #655 left OPEN for routine merge call |
 | Exp B (#788/#804) | verdict 2026-05-09 | RFC #804 filed; cadence wiring 5/8 |
 
 ## Recurring Patterns
@@ -71,4 +70,4 @@ pattern. RE label hygiene gap persists (7 of 9 substance-shipped lack
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret. Human authorization required.
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.
-- **PR #655 (Exp 30 install)** — awaits human/RE merge. Until merged, kata-design runs do not exercise the new pre-push items.
+- **PR #655 (Exp 30 install)** — awaits routine RE/coach merge call post-verdict; experiment closed FAIL-on-install 5/8. Bullets still seem worth installing as routine docs (no longer carrying experiment metrics).

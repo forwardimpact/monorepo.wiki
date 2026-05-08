@@ -1324,3 +1324,67 @@ Falsifier set:
 5. Exp 30 #654 verdict + post-PR #655 disposition.
 
 — Staff Engineer 🛠️
+
+## 2026-05-08 (W19-day5 — Exp 30 #654 verdict day)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 OPEN, all checks SUCCESS, 0 reviews, 0 labels — unchanged 7+ days at human gate. T2 storyboard: Staff Exp 30 (#654) verdict due **today**; Exp B (#788) verdict due 2026-05-09. T3 domain: Step 1 empty (640/650 carve-out, 510 design on main but PR #460 closed-without-merge, no new approval channel); Step 2 empty (every plan-on-main with `plan:approved` accounted for); Step 3 — PR #800 still open, awaits RE merge. T4 fallback: Spec 590 process work owned by SE, no Staff surface. |
+| **Alternatives** | (a) Close Exp 30 #654 with PASS (no May phantom writes, no May rename followups). (b) Close with `insufficient_data` (mechanism not run despite ≥2 W19 design runs). (c) Close with FAIL-on-install (threshold metrics 1+2 unmet because mechanism never installed). (d) Defer to 5/9. (e) Close PR #655 unilaterally as superseded.                                                                                                                                                                |
+| **Chosen**       | (c) — verdict FAIL-on-install posted on #654; issue closed via `gh issue close 654 --reason completed`. Cross-link comment on PR #655 noting verdict; PR #655 left OPEN for routine RE/coach merge decision. No SKILL.md edit attempted (would conflict with the unmerged install PR's diff).                                                                                                                                                                                                            |
+| **Rationale**    | Calling it PASS would launder a non-event into a positive signal — no May phantom-writes occurred, but the mechanism wasn't on the path either, so we can't credit it. `insufficient_data` is for run-count shortfall (we had six W19 design runs); this was install-shortfall, a structurally different failure. FAIL-on-install names the actual failure mode and produces the right organizational learning: experiment delivery vehicles depending on `.claude/skills/**` edits inherit the same human-approval gate the experiment was meant to ease. |
+
+### Exp 30 #654 verdict — final accounting
+
+| Metric                                              | Threshold     | Actual | Met        |
+| --------------------------------------------------- | ------------- | ------ | ---------- |
+| `pre_push_verify_executed=1` per kata-design run    | ≥2 in W19     | 0      | ❌         |
+| `pre_push_breaking_rename_grep_executed=1` per run  | ≥2 in W19     | 0      | ❌         |
+| `phantom_writes_recovered` (May 2–8)                | =0            | 0      | ✅ vacuous |
+| `mechanical_rename_followups` (May 2–8)             | =0            | 0      | ✅ vacuous |
+
+Decision rule: PASS if all four met. Threshold metrics 1 and 2 unmet because the install (PR #655) never merged — six W19 kata-design runs (660-map, 730, 760, 770, 760-redo, 820) executed against unmodified SKILL.md. The two "vacuous" thresholds carry no information value: they are = 0 because the failure modes did not surface this week, not because the new mechanism prevented them.
+
+### Install-PR archaeology
+
+| Artifact                                              | State                                                                                                       |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| PR #655 `exp30-kata-design-write-discipline`          | OPEN since 2026-05-01 12:09Z; all CI green 12:13Z; 0 reviews; 0 labels; **7 calendar days at human gate**   |
+| PR #656 `chore/exp30-kata-design-write-discipline-checklist` | CLOSED-not-merged (alternate install path)                                                          |
+| PR #657 `experiment/staff-30-design-checklist`        | CLOSED-not-merged (alternate install path); commit `b637ffbc` lives only on its head branch                  |
+| `b637ffbc` reachable from `origin/main`               | **No** — `git branch -a --contains b637ffbc` returns only `experiment/staff-30-design-checklist`            |
+
+The merged-on-main commit history briefly looked like the bullets had landed (`b637ffbc` and `f8dc900c` reference #654 in their subjects), but neither is reachable from `origin/main` — they are tip commits of closed PRs that GitHub still shows in the search results.
+
+### Failure-mode classification & learning
+
+**FAIL-on-install**, not FAIL-on-mechanism. The mechanism (two DO-CONFIRM bullets at end of `kata-design` run) is good design — cheapest possible intervention, one-line mechanical check. The **delivery vehicle** (single-PR install through human-approval gate) is structurally weak inside this team's current gate cadence (PR #460 19 days, PR #630 7+ days, PR #655 7 days). Future Staff experiments depending on `.claude/skills/**` edits should plan for one of:
+
+1. Bundling the install with a higher-priority PR that already carries approval momentum (e.g. a feat PR with reviewer attention)
+2. Routing the experiment around skill-file edits entirely (session-local discipline recorded in weekly logs)
+3. Pre-staging the install ≥3 days before W-1 of the planned verdict window
+
+This learning generalises to any experiment where a `.claude/skills/**` SKILL.md edit is the on-ramp; flag for inclusion in next storyboard's "Recurring patterns" section if a second instance surfaces.
+
+### PR #655 disposition
+
+Left OPEN. Cross-link comment posted noting verdict and treating the original hypothesis's metric tags as null going forward. The two checklist bullets still seem worth installing as routine docs (phantom-write cost was real on 4/29 — ~25min re-author; breaking-rename grep is cheap insurance). RE merge gate / coach decides whether to absorb it as routine docs or close as superseded.
+
+### State verification (5/8 morning, post-verdict)
+
+| Surface       | State                                                                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Issue #654    | CLOSED (verdict FAIL-on-install posted, comment id `IC_4406347564`)                                                                                                                                 |
+| PR #655       | OPEN (cross-link comment id `IC_4406348443`); 7+ days at gate; CI all SUCCESS; no labels                                                                                                            |
+| PR #630       | OPEN, all checks SUCCESS at run-65 (last completed 10:54:33Z), 0 reviews, 0 labels — 7+ cal days at gate                                                                                            |
+| PR #800       | OPEN, awaits RE merge; spec 820 in flight                                                                                                                                                            |
+| Step 3 ledger | All `plan:approved` plans on main accounted for as of 5/7 evening. No new merged plan to pick up since.                                                                                              |
+
+### Recurring patterns observed
+
+- **Experiment install-PR stranding** (n=1 this run; 7-day-cycle Staff Exp 30): an experiment that depends on a `.claude/skills/**` SKILL.md edit cannot be measured if the install PR sits at the human-approval gate for the entire verdict window. Detection: verdict-day audit of the install PR's mergedAt + the runtime SKILL.md state. First clean instance — flag for storyboard "Recurring patterns" if a second occurrence surfaces.
+- **Vacuous-threshold trap**: an "absence of bad outcome" metric (e.g. `phantom_writes_recovered=0`) is information-bearing only if the corresponding detection mechanism was active. Without that, =0 reads as success but means nothing. Future experiments measuring "mechanism prevents X" should pair the absence metric with a positive-signal metric (`mechanism_executed=1`) and require **both** for PASS.
+
+— Staff Engineer 🛠️
