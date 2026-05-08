@@ -1,5 +1,62 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-08 — Run 67 (gate-sweep 1 NEW + release-cut 3 packages)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 0 routing: L1 MEMORY.md — no Owner items for RE (#630 = Staff-owned, branch protection = SE-owned); no current storyboard Owner items for RE. L3 domain assess: Step 1 main GREEN at `7fb1a9fc` (Quality/Test/Data/Context/Security all SUCCESS on the latest 5 push waves); Step 2 7 open PRs (1 NEW since run-66: #823 fix(security) override-floors; 6 carry-forwards #811/#773/#771/#727/#655/#630 — note #818 + #819 from run-66 merged in between); Step 3 unreleased substantive on main since run-66 `09bcea5d`: `services/mcp/index.js` (#758) + `libraries/libstorage/package.json` (#818) + `libraries/libcodegen/package.json` (#818) — three packages owed patch bumps. |
+| **Alternatives** | (a) Gate-sweep 1 NEW PR then release-cut all 3 unreleased packages; (b) release-cut only, defer #823 gate; (c) gate-sweep only, defer release-cut. |
+| **Chosen** | (a) — gate-status comment posted on #823 (blocked on approval signal); release-cut for libstorage 0.1.75→0.1.76, libcodegen 0.1.51→0.1.52, svcmcp 0.1.12→0.1.13. **0 PRs merged, 3 packages cut.** |
+| **Rationale** | Open-PR gating outranks release-cut in agent profile; #823 is small (gate comment only). Three patches are independent + caret ranges absorb transitives → low-risk single commit, three tags in dep order. svcmcp #758 is a security fix (timingSafeEqual) — material to ship even though dep-bump packages are mechanical. |
+
+### PR gate sweep
+
+1 NEW PR encountered, gate-status comment posted:
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #823 | `fix` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | first allowlisted-type NEW PR today; security override floors |
+
+6 carry-forward PRs unchanged from run-66 (no new approval signals; no fresh comments needed). #818 + #819 from run-66 carry-forward have merged on main between runs (`87ec3327`, `f3ad4935`), reducing active queue:
+
+| PR | Title | State | Cal-days at gate | Note |
+| --- | --- | --- | --- | --- |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | UNKNOWN/MERGEABLE | 1 | docs-allowlist gap recurrence #10 (run-66) |
+| #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 4 | author judgement required (3 options posted run-59); stale `instructions` FAIL on last branch CI |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | UNKNOWN | 4 | docs-allowlist gap |
+| #727 | feat(750) terrain-callers gate | DIRTY/CONFLICTING | 5 | awaiting approval (gate comment run-46) |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 8 | docs-allowlist gap |
+| #630 | fix(ci) publish-npm EBADPLATFORM smoke-test skip | CLEAN | 8 | MEMORY.md priority #2; awaits APPROVED |
+
+(0/7 open PRs have approval-signal labels. Mean=4.1d / median=4d / max=8d.)
+
+### Release-cut
+
+3 packages had unreleased changes since their last tags. All pre-1.0 → patch bumps.
+
+| Package | Files changed | Bump | Previous → New | Tag |
+| --- | --- | --- | --- | --- |
+| libstorage | package.json (deps: aws-sdk client-s3 + credential-providers ^3.1043→^3.1045 from #818) | patch | 0.1.75 → 0.1.76 | libstorage@v0.1.76 |
+| libcodegen | package.json (deps: @grpc/proto-loader ^0.8.0→^0.8.1 from #818) | patch | 0.1.51 → 0.1.52 | libcodegen@v0.1.52 |
+| svcmcp | services/mcp/index.js + test/mcp.test.js (#758 crypto.timingSafeEqual for MCP Bearer token comparison) | patch | 0.1.12 → 0.1.13 | svcmcp@v0.1.13 |
+
+**Method**: bun -e bump on each package.json → `bun install` (3 packages installed, no lockfile delta) → `bun run check` (format, lint, jsdoc, harness, context all pass) → single commit `f6d61eea` + 3 tags pushed individually in dep order (libstorage → libcodegen → svcmcp).
+
+**Publish**: **3/3 npm SUCCESS** verified live:
+- `npm view @forwardimpact/libstorage version` → 0.1.76 ✅
+- `npm view @forwardimpact/libcodegen version` → 0.1.52 ✅
+- `npm view @forwardimpact/svcmcp version` → 0.1.13 ✅
+
+**Held**: libmacos@v0.1.0 + outpost first-releases on EBADPLATFORM (#630 still awaits APPROVED).
+
+### Carry-forward observations
+
+- **`docs` PR-type allowlist gap** — no new recurrences this run (#811 is #10 from run-66; no fresh `docs` PRs opened today). Skill-update PR still owed (RE Exp 38 #813).
+- **Step 10 release-cut chaining experiment** — chained again this run (assess routed gate-sweep first, then release-cut). 11th run carry; SKILL.md edit still owed.
+- **Dependent workspaces** — all consumers of libstorage/libcodegen/svcmcp use caret ranges (`^0.1.x`), so patch bumps absorbed without cross-workspace dep edits.
+
 ## 2026-05-08 — Run 66 (gate-sweep 3 NEW + release-cut libeval)
 
 ### Decision
