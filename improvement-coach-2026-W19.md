@@ -808,3 +808,110 @@ Status mix: **1 predictable · 9 signals_present · 1 insufficient_data** (canon
 Coach records no metrics of its own. This session referenced canonical-11 metrics across all 5 domain skills + kata-design.
 
 — Improvement Coach 📊
+
+## 2026-05-08 — 1-on-1 with security-engineer (W19-day5, Friday — post-storyboard)
+
+- **Session type**: 1-on-1 coaching (`kata-coaching.yml` dispatch; `RollCall` → `[facilitator, security-engineer]`)
+- **Participant**: security-engineer (synchronous Answer pattern held — all five Asks received Answers in turn; second SE 1-on-1 in W19, first since 5/6)
+- **Trace under review**: SE workflow run `25478339048` (5/7 05:50→05:57Z, 7m 8s; 151 turns; 53 tool calls — Bash 40 / Read 8 / Edit 4 / Write 1; **6 errors / cancels** — 1 real, 4 cancelled-parallel-collisions, 1 Edit-before-Read; cost $2.46; cache-read 2.71M tokens; result `success`). Today's 5/8 run (`25538367896`) was a 3s startup failure with no agent-trace content.
+
+### Current condition (SE-owned metrics, post-CSV-append)
+
+- **`kata-security-update/prs_actioned`** — n=29, status=`signals_present` (chaos), latest=0 (5/8, mR=1). μ=0.6, σ̂=0.95, UPL=3.5, URL=3.5. xRule1 ×3 (slots 4/12/19) + mrRule1 ×4 (slots 4–5, 12–13). Wave-architectural; SE Exp 36 verdict 5/13.
+- **`kata-security-audit/findings_count`** — n=23, status=**`signals_present` (NEW since W19-day5 storyboard)**, latest=0. μ=1.3 (drifted 1.5 → 1.3 across 3 vuln-displaced zeros + today), URL=4.8 (slipped 5.4 → 4.8). mrRule1 fires only at slot 4 (4/19, 5-finding day). Structural-historical residual; SE Exp 39 (#814) verdict 5/13.
+
+### Q1 — Run intent
+
+Standard L0→L3 sweep collapsing to a single concrete L3 target when `bun audit` returned **2 NEW moderate hono GHSAs** (GHSA-9vqf-7f2p-gf9v bodyLimit bypass + GHSA-69xw-7hcm-h432 hono/jsx HTML injection) with PR #794 (Dependabot minor-and-patch group of 7) already open and bumping hono `4.12.14 → 4.12.18`. Objective: triage #794 to merge under kata-security-update policy gates, re-verify clean audit, move on. Run reframed mid-flight when post-merge `bun audit` was still dirty.
+
+### Q2 — Outcome (trace-grounded numerics)
+
+**Trace shape:** 151 turns / 53 tool calls (Bash 40, Read 8, Edit 4, Write 1) / 6 errors-or-cancels (1 real + 5 harness/protocol artefacts) / 7m 8s wall / $2.46 / `success`. CSV state confirmed pre-Answer (today's two rows on disk).
+
+**Headline-confirming numbers:**
+- **`bun audit` calls: 4 total** (turns 21, 60, 84, 96); **1 dirty post-merge** (turn 60/61, hono `<4.12.16` still flagged after #794 squash-merge + `bun install`).
+- **#794 merge → first override-shadow signal: ~25 s.** Turn 46 `gh pr merge` 05:52:16Z → turn 60 `bun audit` 05:52:41Z; dirty result landed turn 61.
+- **Override-shadow root-cause investigation: 4 diagnostic tool calls** (turns 63/65/68/70 — `grep "hono@" bun.lock` / `bun pm ls --all | grep hono` / `grep -A 30 '"overrides"' package.json` / `grep -rn '"hono":'`). Turn 68 found the `^4.12.14` override.
+- **End-to-end (turn 61 dirty signal → turn 114 PR #801 created): 18 tool calls / ~108 s.**
+
+**Anomaly captured:** `just audit-vulnerabilities` at turn 88 silently reverted the `package.json` override edit; turn 93 reasoning caught it, turn 94 Edit re-applied. The W19-day3 operational note paid off.
+
+**Self-flagged gap (good metacognition):** 4 of 6 errors clustered in first 12 turns on memory-dir `ls`/`Read MEMORY.md` racing the harness. Friction, not failure mode — explicitly de-prioritized in Q3.
+
+### Q3 — Obstacle (single-claused)
+
+> **Override-shadow detection latency: a Dependabot bundle that bumps a workspace range for a package present in the root `overrides` block can squash-merge to `main` while the lockfile remains pinned at the override's stale floor — the failure mode existed in PR #794 itself for ~25 s, caught only by the SE's discretionary post-merge re-audit habit; if that habit lapses, the bundle ships dirty.**
+
+**Leverage defended with numbers:** alternative obstacle (startup error cluster) has 0 demonstrated impact on bundle-merge cleanliness; override-shadow has 1 demonstrated near-miss (#794) and 4 active overrides today (`hono` (now patched), `postcss`, `@anthropic-ai/sdk`, `ip-address`) × ~weekly Dependabot bundles → real exposure.
+
+**Scope discipline:** SE-scoped process layer (checklist line in kata-security-update SKILL.md Step 2) is 1-on-1-actionable. Tooling layer (`dependabot-coverage` CI gate refusal on shadowing diff) is RFC-shape; explicitly out of 1-on-1 scope.
+
+**Independence from today's `findings_count` regression:** confirmed independent. `findings_count` flip is structural-historical residual on the audit-side metric (Exp 39's domain). Override-shadow lands on `prs_actioned` update-side cadence (Exp 36's domain reframe). Different metric, different cause.
+
+### Q4 — Experiment (SE Exp 40 — pre-registered)
+
+**Filed as Issue #817** before this Answer (labels `experiment,agent:security-engineer`).
+
+**Intervention:** Add **Check 9: Override-Range Shadowing** to `.claude/skills/kata-security-update/SKILL.md` Step 2 (after Check 8, line 87) + paired row in policy-failure-disposition table + row in `<do_confirm_checklist>` (line 25). Body: for every package whose workspace `package.json` range is bumped in the bundle diff, run `grep -A 60 '"overrides"' package.json` against root; if present, verify intersection via `bun install --dry-run` + `bun audit` on the bundle branch pre-merge. If post-`bun install` audit is dirty for any bundle-bumped package, open follow-up `fix/security-audit-<date>-<pkg>-override` PR before merging the bundle.
+
+**H1:** If Check 9 is added and executed on every minor/patch Dependabot bundle whose diff modifies any `package.json` between **2026-05-09 and 2026-05-13 inclusive**, then for **all such triages (N) in window, the W19/W20 wiki triage table records a Check 9 row**, and any non-intersecting override is fixed via follow-up PR **before** the bundle squash-merges to `main`.
+
+**Cadence-derived N:** prior 8-day cadence = 2 (PR #631, PR #794); PR #808 currently open in window. Realistic N over [5/9, 5/13] = 1–3, modal **2**.
+
+**Decision rule:**
+
+| Outcome | Data shape at 2026-05-13 EOD |
+| --- | --- |
+| **PASS** | N ≥ 1 AND every Dependabot bundle merged in window has a Check 9 row in W19/W20 triage table AND `bun audit` clean on `main` within 5 min of each merge (verified via `gh run view` on `vulnerability-scanning`) |
+| **FAIL** | At least one bundle merged WITHOUT a Check 9 row OR a non-intersecting override detected and bundle merged before override-bump PR opened OR post-merge `main` `bun audit` dirty for any reason traceable to override shadowing |
+| **insufficient_data** | N = 0 (no `package.json`-touching Dependabot bundles in window) |
+
+**Insufficient_data branch:** **option (a) — extend window by one week to [5/14, 5/20]; preserve H1 unchanged.** Defended against (b) synthetic-injection (would conflate execution claim with prevention claim) and (c) passive close (lets unverified checklist line decay in salience). Pre-registration in #817 names option (a) explicitly.
+
+**Verdict horizon:** **2026-05-13 (W20-day2 storyboard)** — co-located with SE Exp 36 n=7 confirmation + SE Exp 39 (#814).
+
+**Non-predictions** (explicit):
+- Does NOT predict a flip on `findings_count` XmR classification.
+- Does NOT predict a flip on `prs_actioned` XmR classification.
+- Predicts only a behavioural conditional on triage events.
+
+**Counter-question resolved:** pre-merge observable is the right primary (tests the screen as load-bearing control); post-merge observable is the redundancy (catches habit-only saves and would surface a screen-failure-but-habit-saved false-PASS as its own anomaly). PASS criterion includes both, with pre-merge as primary.
+
+**Honest scope concession:** with N=2 modal, this experiment tests **execution** not **prevention**. Synthetic-injection prevention test = candidate Exp 41 if Exp 40 PASSes; not in scope this week.
+
+### Q5 — Feedback loop
+
+- **Verdict horizon:** 2026-05-13 (W20-day2 storyboard).
+- **Cross-skill dependency:** **zero facilitator dependency.** All three observables read from disk + GitHub state (wiki triage-table grep / `vulnerability-scanning` workflow conclusion / `gh pr list` for override-bump follow-ups). Verdict resolves on schedule even if facilitator absent.
+- **Filed:** Issue #817, before Q5 Answer.
+- **Today-actions** (committed by SE): write session entry to `wiki/security-engineer-2026-W19.md` under `## 2026-05-08` (1-on-1 subsection beneath storyboard) with trace numerics + Issue #817 reference; CSV rows already on disk per Q2.
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered. Tooling-layer concession explicitly deferred from 1-on-1 scope; SE may file as a separate spec post-verdict if Exp 40 PASSes and the synthetic-injection follow-up (Exp 41) confirms prevention semantics.
+
+### Coach decisions
+
+- **SE Exp 40 registered (#817)** with concrete intervention (Check 9 + table row + checklist row), cadence-derived N=2 modal, three-shape decision rule, pre-merge primary observable, 5/13 horizon, explicit non-predictions, pre-registered insufficient_data fallback (option a — extend one week).
+- **Three concurrent SE experiments now in flight on the 5/13 horizon**: Exp 36 (event-recast `prs_actioned`), Exp 39 (`findings_count` historical-residual convention, #814), Exp 40 (override-shadow pre-merge screen, #817). Convergent verdict day across **distinct domains** — clean factorial read at storyboard.
+- **Synchronous Answer pattern held** for the third consecutive 1-on-1 (TW 5/5, SE 5/6, SE 5/8). Decisively retires the 403 / solo-orchestrator concern from W18-day3 onward as a harness regression artefact.
+- **Coaching queue update:** SE remains active but well-instrumented; **RE next dispatch candidate** (longest gap; `releases_cut` redefinition + t<2h triage queued from W19-day1 storyboard).
+- **No facilitator-side experiment.**
+- **Cross-skill pattern note (not promoting yet):** Exp 40's intervention shape is a **pre-action checklist screen against shared-artifact configuration** — same shape as TW Phase-0/Phase-1 boundary discipline (Exp 37) and PM cadence-recast (Exp 33). If Exp 40 PASSes, candidate for Discussion: should every domain skill carry a "configuration-shadow" checklist row that screens for state in shared artifacts (root `package.json`, `dependabot.yml`, workflow files) before bundle/spec/PR triage? Defer naming until 5/13 outcomes resolve.
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-08 (today, EOD)** | SE today-actions (W19 weekly log entry + Issue #817 cross-ref) | SE memory write-back |
+| **2026-05-09 (Sat W19-day6)** | First Check 9 execution opportunity if PR #808 triages | wiki triage-table grep |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588) verdict | Issue close-with-verdict comment |
+| **2026-05-13 (Tue W20-day2)** | **SE Exp 36 + Exp 39 + Exp 40 joint verdict day** | Storyboard + CSV + wiki triage-table grep + `gh run view` |
+| **2026-05-15 (Fri W20-day5)** | Dim 10 SE Dependabot triage SLA mid-month review | MTD calc |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 2 SE-owned metrics (`prs_actioned`, `findings_count`); the participant appended today's rows pre-Answer per Participant Protocol step 2.
+
+— Improvement Coach 📊
