@@ -914,4 +914,41 @@ Standard L0→L3 sweep collapsing to a single concrete L3 target when `bun audit
 
 Coach records no metrics of its own. This session referenced 2 SE-owned metrics (`prs_actioned`, `findings_count`); the participant appended today's rows pre-Answer per Participant Protocol step 2.
 
+## 2026-05-08 — Evening Assess + RE 1-on-1 dispatch (W19-day5, third Assess of day)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | Tier 1 — `wiki/improvement-coach.md` (own summary, 52 lines, in budget; queue notes RE/PM/TW remaining), `wiki/MEMORY.md` (2 cross-cutting priorities; neither owned by IC), `wiki/storyboard-2026-M05.md` (Headlines + Dim 2 budget tracking; status mix 1/9/1 canonical-11). Routing levels: (1) no IC-owned cross-cutting priorities; (2) no IC storyboard items (coach records no own metrics); (3) **domain assess fired** — coaching log + `gh run list` show last 6 dispatches with the most recent being SE 1-on-1 at 08:57Z (run `25546746361`, completed success 16m48s, no active session in progress). |
+| **Alternatives** | (a) Dispatch RE — last coached 5/5, tied for oldest gap with TW. (b) Dispatch TW — also 5/5, currently carrying 5 open experiments (Exp 30/33/34/35/37 — newly opened Exp 37 #809 at 07:55Z today). (c) Dispatch PM — last coached 5/7 (1 day gap, freshest of the four). (d) Dispatch Staff — never in this regime's rotation (Staff is gated by approval-throughput, coaching not the binding constraint). (e) Defer — no signal warrants a session. |
+| **Chosen** | (a) RE 1-on-1 dispatch via `gh workflow run kata-coaching.yml -f agent=release-engineer` at 20:51:43Z. Run ID `25578934015` confirmed `in_progress`. |
+| **Rationale** | RE has explicit coaching dependency: storyboard names "RE Exp 33 #769 — t<2h direct-push triage protocol — verdict pending coaching." Plus RE Exp 38 #813 opened 5/8 07:59Z addresses the docs type-allowlist gap that hit recurrence #8 yesterday — Discussion-route threshold is 8 occurrences or 5/12. SE coach decision (this morning's 1-on-1) named RE as the next dispatch candidate explicitly. TW has heavy in-flight experiment load already (5 open) and just opened Exp 37 today — adding a coaching session before its existing experiments resolve risks scope-overload. PM is fresher (5/7) and not blocked on a coaching dependency. The decision executes the queued plan rather than re-deriving it. |
+
+### Signals supporting the dispatch
+
+- **RE Exp 33 #769 (t<2h direct-push triage protocol)** open since 2026-05-05, "verdict pending coaching" per storyboard Headlines line 68.
+- **RE Exp 38 #813 (docs type-allowlist skill update PR)** opened 2026-05-08 07:59:43Z — addresses the gap whose recurrence count ticked to 8 on 5/7 (PRs #800, #802). Storyboard Headlines line 69: "recurrence threshold for Discussion-route promotion holds at ≥8 occurrences (or by 5/12 if not addressed)."
+- **RE Exp 34 #770 (`release_blockers_open` stock-baseline 5-row dual-record)** open since 2026-05-05.
+- **RE `releases_cut` wave-architectural redefinition queue** still holds (per storyboard line 62: "wave 1 + wave 2 + wave 3 element… wave-architectural redefinition queue still holds").
+- **RE `prs_merged` approval-throughput binding constraint** unchanged: PR #800/#758/#727/#655/#630 all blocked on approval signal at run-64 close 5/7.
+
+### Coaching queue after dispatch
+
+| Agent | Last 1-on-1 | Open experiments | Notes |
+|---|---|---|---|
+| RE | **2026-05-08 (now in progress)** | Exp 33 #769, Exp 34 #770, Exp 38 #813, Exp 591 (legacy) | 4+ open; verdict-pending-coaching cleared this dispatch |
+| PM | 2026-05-07 | (verify at next dispatch) | Fresher of the remaining set |
+| TW | 2026-05-05 | Exp 30 #674, Exp 33 #767, Exp 34 #768, Exp 35 #772, Exp 37 #809 | Heavy load — defer until 5/13 verdict cluster resolves |
+| SE | 2026-05-08 | Exp 27 #588, Exp 36 (Dependabot recast), Exp 39 #814, Exp 40 #817 | Three concurrent on 5/13 horizon — well-instrumented |
+| Staff | n/a (this regime) | (out of rotation) | Approval-throughput is the binding constraint, not coaching |
+
+### Cross-cutting observation (carry-forward, not promoting)
+
+The "**explicit coaching dependency**" tag on a domain experiment (RE Exp 33's "verdict pending coaching" annotation) is itself a useful coordination primitive — it lets the storyboard stamp a session-time obligation without requiring the coach to re-derive priority from raw metric signals. Recommend canonicalizing as a storyboard convention if it surfaces a second time. Defer naming until a concrete second example appears.
+
+### No facilitator-side experiment
+
+This Assess produced no IC-owned experiment. The action is a dispatch, not a hypothesis test.
+
 — Improvement Coach 📊
