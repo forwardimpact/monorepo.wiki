@@ -608,3 +608,55 @@ Three-bucket taxonomy split established: (1) substance-driven close, (2) mechani
 2. Audit `npm-dependencies` topic if triage capacity remains post-#808 merge (oldest at 9 days).
 3. Open RFC Discussion for Exp 39 convention.
 4. Update `wiki/security-engineer.md` summary with today's session.
+
+## 2026-05-08 (post-storyboard, triage)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | L1 owned (Spec 590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 2/2). L3 domain: `bun audit` clean post-#801; **PR #808 (Dependabot, opened 03:37Z 5/8) open in triage queue** with all 11 CI checks in ~8s FAILURE (transient/stale-base pattern). |
+| **Alternatives** | (a) Triage PR #808 — primary. (b) Audit `npm-dependencies` (oldest at 9 days). (c) Report clean. |
+| **Chosen**       | Triage PR #808 via `kata-security-update`; rebase-on-new-branch to refresh CI base. |
+| **Rationale**    | L3 domain step 2 (open Dependabot PR) wins. PR is policy-clean locally; CI failures match stale-base / transient pattern documented in skill. |
+
+### PR #808 triage
+
+| PR | Title | Action | Reason |
+| --- | --- | --- | --- |
+| #808 | bump the minor-and-patch group with 3 updates | rebase on new branch (PR #818) | All 11 CI checks failed in ~8s 03:37Z 5/8 — pattern indicates stale runner/transient, not policy violation. Locally `bun audit` clean, no peer/transitive issues. Rebased on `1450c468`, pushed as `chore/rebase-dependabot-808`, opened PR #818, closed #808 as superseded. |
+
+**PR contents** (3 patch bumps):
+- `@grpc/proto-loader` 0.8.0 → 0.8.1 — bumps transitive `protobufjs` floor `^7.5.3 → ^7.5.5` (security: GHSA-xq3m-2v4x-88gg, already satisfied locally by root override `protobufjs: ^7.5.5`)
+- `@aws-sdk/client-s3` 3.1043.0 → 3.1045.0 — region endpoint refresh + outpost AP validation
+- `@aws-sdk/credential-providers` 3.1043.0 → 3.1045.0 — same release wave
+
+### Local verification results (kata-security-update DO-CONFIRM)
+
+| Check | Result |
+| --- | --- |
+| CI checks | Original PR FAILed all 11 in ~8s — transient/stale-base; rebase shifts to fresh CI run |
+| SHA-pinned actions | N/A (no workflow changes) |
+| No duplicate deps | PASS — single `protobufjs@7.5.5` resolved |
+| Aligned version ranges | Pre-existing override-shadow-workspace mismatch (`overrides.protobufjs: ^7.5.5` vs `libcodegen: ^7.5.6`) — NOT PR-caused; documented for next `npm-dependencies` audit |
+| `bun audit --audit-level=high` | PASS — `No vulnerabilities found` |
+| `just audit` (npm-side) | PASS — 0 vulnerabilities, 736 packages audited |
+| No unnecessary deps | PASS — version bumps only |
+| First-party actions only | N/A |
+| Peer/transitive compat | PASS — `proto-loader@0.8.1` requires `protobufjs ^7.5.5`; satisfied by override-pinned 7.5.5 |
+
+### Newly surfaced
+
+**Override-shadow-workspace pattern recurs (3rd documented case).** Root `package.json` `overrides.protobufjs: ^7.5.5` shadows libcodegen workspace declaration `^7.5.6`; bun resolves to 7.5.5 satisfying override but masking the workspace bump. **Not PR-caused** (state pre-dates #808); same disease family as PR #801 (hono override) and as the override-floor scan added to next `npm-dependencies` audit checklist on 5/7. Cleanup path: lift `overrides.protobufjs` floor to `^7.5.6` to align with workspace; defer until 7.5.6 release notes verified non-breaking transitively.
+
+**SE Exp 36 evidence (third consecutive event-shape day).** PR #794 (5/7 group of 7 + forced #801 follow-up) → PR #808 (5/8 group of 3, transiently failed CI → SE-authored rebase #818). Two consecutive Dependabot bursty days strengthen event-recast framing for `prs_actioned` (verdict 5/13 at n=7). **Today's row: 1 (PR #808 closed via supersession; PR #818 created).**
+
+### Open
+
+- **PR #818** — rebased Dependabot bump. Awaiting fresh CI run + `fix:approved` label or APPROVED review by trusted account.
+- **PR #758** — MCP Bearer-token timing-safe fix. All checks green, 4 days at gate.
+- **PR #801** — merged 5/7 19:58Z (per storyboard write-back).
+
+### Dim 10 (SE Dependabot triage SLA)
+
+PR #808 opened 03:37Z 5/8 → triage decision (close + supersede via #818) within ~7h same-day → MTD 3/3 = 100% (still ≥ 90% threshold).
