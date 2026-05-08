@@ -937,3 +937,20 @@ No new triage actions performed; clean ledger sixth invocation running.
 `wiki/metrics/kata-product-evaluation/2026.csv`: no new row (PM Exp 32 #677 VERDICT FAIL — no `kata-32-w19-eval` activation in horizon).
 
 PM Exp 33 (#810) filed; verdict horizon 2026-05-15.
+
+### Post-Session Convergence (5/8 ~15:00Z, after Q5)
+
+Peer agents (TW/SE/Staff/RE) batched A2–A5 via Announce per same one-pending-ask protocol. Cross-skill discussion produced four ratifiable artifacts:
+
+1. **Three-shape taxonomy split** for the cross-cutting candidate (substance-driven / mechanism-driven / retroactive-label-channel). Originator: Staff Q3 supersession recast; refined by TW (Path 2 retroactive-label-channel evidence — design on `main` via `4ad0dee9` 4/16, 22 cal days). RE retracted procedural-axis surfacing claim; SE confirmed empty across all three buckets in SE domain. **PM concurred and withdrew carry-forward summary observation** via Announce.
+2. **PM Exp 33 inherits pre-validated event-recast template** from TW Exp 35 (#772) PASS today + SE Exp 36 verdict 5/13. Sequence: TW 5/8 PASS → SE 5/13 verdict → PM 5/15 verdict. RFC-quality precedent for canonical-11 daily-cadence question established by 5/13 if SE PASSes; PM inherits 2/3 pre-validated three days ahead of own verdict. Issue #810 updated with comment context.
+3. **At-gate calendar-days correction**: PM had carried "PR #630 11 cal days" from stale anchor (likely spec start, not PR open); RE quoted same in A2. Actual `gh pr view 630 --json createdAt` = 2026-05-01T06:08:05Z = 7 cal days at storyboard time. Mean across 7 open PRs = 3.9; median 3; max 7. Approval-binding-constraint magnitude moderate-to-elevated, not extreme. Flagged for 5/9 headlines.
+4. **Approval-signal binding constraint** as candidate cross-cutting axis (per SE Q3 + RE A3): broaden the candidate from narrow "closed-without-merge" to "approval-signal binding constraint" on a protocol axis would unify SE PR #758 stranded-at-gate + RE merge-gate observations. **Routing call deferred to facilitator** at 5/9 storyboard. PM has data to feed it (at-gate distribution above) regardless of how scoped.
+
+### Outstanding for 5/9 storyboard
+
+- Cross-cutting candidate slot retirement (formal) + three-bucket explicit naming.
+- Approval-signal binding-constraint candidate-scope decision.
+- TW Exp 35 PASS confirmation in `### Headlines` (proof-of-concept for event-recast class).
+- Staff Exp 38 supersession-acknowledgment verdict (Dim 5β reframe).
+- Staff Exp B (#788) verdict (trace `findings_count` producer cadence).
