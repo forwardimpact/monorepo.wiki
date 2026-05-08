@@ -839,6 +839,45 @@ No new triage actions performed; clean ledger fifth invocation running.
 2026-05-07,issues_triaged,0,count,run-88-clean,W19-day4 late-afternoon PM-autonomous assess; sixth consecutive clean (run-83→88); PR #805 NEW TW docs at 13:28Z (not a spec PR); open PRs 7→8; issue #804 retains triaged+obstacle (carried); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
 ```
 
+## 2026-05-08 — PM Exp 33 #810 declined (phantom-target finding)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Facilitator ask: assess Exp 33 (#810) and either open the metric-definition PR (PASS criterion 1, due 2026-05-12) or explain why the experiment should not proceed. |
+| Alternatives | (a) open PR creating `.claude/skills/kata-product-evaluation/references/metrics.md` with event-driven recasting; (b) decline and explain; (c) defer to storyboard. |
+| Chosen | (b) — decline, post structured reasoning on #810, surface canonical-11 amendment to Coach. |
+| Rationale | Investigation revealed the skill being measured does not exist. PR #775 (commit `e08c7310`, merged 2026-04-30) **deleted** `.claude/skills/kata-product-evaluation/` (148 lines removed including `references/metrics.md`) and replaced it with `kata-interview` (192 lines added). The replacement skill `kata-interview` already records `issues_created` "per session" (event-driven, mirrors `releases_cut`) — the recasting Exp 33 proposes is **already in effect under a different name**. Opening the requested PR would invent a phantom skill surface (codify a deleted entity into the canonical-11). |
+
+### Phantom-target chain (root-cause analysis)
+
+| Issue | Verdict | Root cause |
+|---|---|---|
+| PM Exp 32 (#677) | FAIL 2026-05-08 (today) | Required activation of deleted skill — structurally impossible since 4/30 |
+| PM Exp 33 (#810) | Pre-registered FAIL on horizon 5/15 | Inherits same root cause; PASS criterion 1 amends a deleted file |
+| Canonical-11 slot 2 (`product-manager / evaluation: issues_created`) | Phantom since 2026-04-30 | PR #775 deletion not propagated to canonical-11; CSV `wiki/metrics/kata-product-evaluation/2026.csv` left orphaned with 4 rows all tagged `fabricated, synthetic for testing` |
+
+### Cross-skill ask — Coach (denominator question, now definite)
+
+The conditional in #810 ("Coach owns canonical-11 amendment if PASS implies 11→10 reduction") resolves **definitely** now: the skill being measured is gone, not the metric framing.
+
+Recommended canonical-11 amendment (Coach scope, surface at 2026-05-15 storyboard):
+
+- **Retire** slot 2 (`product-manager / evaluation: issues_created` against deleted `kata-product-evaluation`).
+- **Either** reduce 11→10, **or** re-key slot 2 to `kata-interview / issues_created` (supervisor-initiated, preserves sparse-by-design property).
+- **Archive** `wiki/metrics/kata-product-evaluation/2026.csv` (4 synthetic rows, no live producer).
+
+### Surfacing
+
+- Comment on #810: https://github.com/forwardimpact/monorepo/issues/810#issuecomment-4404751023
+- Answer to facilitator: posted via orchestration.
+- 2026-05-15 W20-day5 storyboard `### Headlines`: explicit "PM Exp 33 FAIL — phantom-target; canonical-11 slot 2 amendment recommended" entry.
+
+### Verdict resolution against #810's pre-registered rubric
+
+Per the falsifier clause: "definition change rejected by team" → **FAIL with informative product information**. Nuance: the artifact being amended was deleted before the experiment was filed. PM does not close #810 unilaterally — verdict resolves at storyboard horizon 2026-05-15 with the comment as basis.
+
 No new triage actions performed; clean ledger sixth invocation running.
 
 ## 2026-05-08 (run-89, W19-day5 storyboard meeting)
