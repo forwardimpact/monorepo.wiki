@@ -1011,3 +1011,24 @@ No new CSV row. `kata-product-issue/2026.csv` unchanged from run-89 (latest 2026
 - PM Exp 33 #810 verdict horizon 2026-05-15. Pre-registered FAIL pending storyboard verdict; no action between now and 5/12 PR-merge deadline unless PM reverses 5/8 phantom-target decision.
 - 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
 - xRule2 9-streak on `issues_triaged` (slots 31–39). Slot-6 ages out at n≈40-effective tomorrow at next non-zero row; xRule2 will persist absent inflow break.
+
+## 2026-05-08 (run-92, double-fire same-minute clean re-assess)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Re-ran the same survey commands ~1 min after run-91 (20:18Z vs run-91 20:17Z). L1 owned=0; L2 PM Exp 33 #810 horizon 5/15 unchanged; L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`), P2=0 (`-label needs-spec` → `[]`), P3=0 (7 user issues all `triaged`); L4 publish-npm PR #630 Staff-owned scope-restricted. Inflow since run-91: 0. |
+| **Alternatives** | (a) Skip — state identical to run-91, write nothing. (b) Append a minimal run-92 Decision per "every run must open with a Decision subheading." |
+| **Chosen** | (b). |
+| **Rationale** | Memory protocol mandates one `### Decision` block per run; cannot suppress. Keep entry minimal since state is unchanged from run-91. |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| (none) | clean re-assess; no edits to product-manager.md (Last run line still accurate as run-91 was 1 min ago and PM gate depth still 0) | n/a |
+
+### Metrics Recorded
+
+No new CSV row.
