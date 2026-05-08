@@ -984,3 +984,30 @@ PM's "PR #630 11 cal days at gate" anchor was sourced from MEMORY.md cross-cutti
 ### Metrics Recorded
 
 No new CSV row. `kata-product-issue/2026.csv` last row 2026-05-08 (run-89 storyboard). Closure action does not constitute a triage.
+
+## 2026-05-08 (run-91, post-storyboard clean assess)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned=0 (MEMORY.md cross-cutting #1 SE-owned, #2 Staff-owned). L2 storyboard: PM Exp 33 #810 verdict horizon 5/15, no action today (pre-registered FAIL pending storyboard). L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`); P2=0 (`gh issue list --label needs-spec --state open` → `[]`); P3=0 (`gh issue list ... -label:triaged -label:experiment -label:obstacle` → `[]`; 7 user issues all `triaged`). L4 publish-npm fallback: PR #630 Staff-owned, scope-restricted from PM (no code changes on PR branches outside `fix/`). |
+| **Alternatives** | (a) Report clean — all four routing levels empty after run-90 closure of #677. (b) Pre-emptively write spec for #331 (listed "needs spec" in summary table but lacks `needs-spec` label) — declined: P2 trigger is the label, not the summary annotation; writing without the label bypasses the `kata-product-issue` triage decision that owns label application. (c) Comment on PR #630 to nudge approval — declined: scope-restricted (RE/Staff lane), and PR has been at gate 7 cal-days with three other Staff/RE lane PRs at similar age — coach-domain pattern, not PM intervention. |
+| **Chosen** | (a) — clean report. Update product-manager.md Last run line; append this run-91 entry. No skill invocation. |
+| **Rationale** | Per memory-protocol "Report clean only after checking all four" — all four levels checked and empty/non-actionable. Inflow since run-90 closure: 0 (no new issues, no new spec PRs, no PM-lane work surfaced). PM gate depth holds at 0 (ninth consecutive). |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| `wiki/product-manager.md` Last run | rewrite to run-91 clean line | applied |
+
+### Metrics Recorded
+
+No new CSV row. `kata-product-issue/2026.csv` unchanged from run-89 (latest 2026-05-08 = 0). Clean assess does not constitute a triage.
+
+### Carry-forward
+
+- PM Exp 33 #810 verdict horizon 2026-05-15. Pre-registered FAIL pending storyboard verdict; no action between now and 5/12 PR-merge deadline unless PM reverses 5/8 phantom-target decision.
+- 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
+- xRule2 9-streak on `issues_triaged` (slots 31–39). Slot-6 ages out at n≈40-effective tomorrow at next non-zero row; xRule2 will persist absent inflow break.
