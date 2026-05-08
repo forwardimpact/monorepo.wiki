@@ -660,3 +660,95 @@ Three-bucket taxonomy split established: (1) substance-driven close, (2) mechani
 ### Dim 10 (SE Dependabot triage SLA)
 
 PR #808 opened 03:37Z 5/8 → triage decision (close + supersede via #818) within ~7h same-day → MTD 3/3 = 100% (still ≥ 90% threshold).
+
+## 2026-05-08 (post-merge, audit)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | L1 owned (Spec 590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 3/3, today's PR #818 absorbed). L3 domain: PR #818 + PR #758 **both merged today**; `bun audit` clean; 0 open Dependabot PRs; coverage map sole-oldest is `npm-dependencies` at 9 days (last 2026-04-29, displaced 3 consecutive days). |
+| **Alternatives** | (a) Audit `npm-dependencies` (oldest, primary checklist item: scan root `overrides` for stale floors that shadow workspace-range bumps). (b) Report clean. |
+| **Chosen**       | Audit `npm-dependencies` revisit pass 2 via `kata-security-audit`. |
+| **Rationale**    | L3 domain step 3 (audit oldest topic) wins per assess order. Two override-shadow cases on file (hono fixed 5/7; protobufjs surfaced 5/8 morning during PR #808 triage). Today's audit is the right cycle to close out the policy gap rather than wait for the next CVE-driven bump. |
+
+### Topic Audited: `npm-dependencies` (revisit pass 2)
+
+Run tag: `W19-day5-npm-dependencies`. Specifically targeting the override-shadow-workspace pattern that surfaced twice in the past 48h.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 737 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+#### Override block — full reconciliation
+
+Cross-referenced every override floor against workspace declarations + lockfile resolution:
+
+| Override | Floor (pre) | Workspace minimum (rg-confirmed) | Lockfile pre | Lockfile post | Shadowing? | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| `@anthropic-ai/sdk` | `^0.91.1` | (none direct) | `0.91.1` | `0.91.1` | no | clean |
+| `@hono/node-server` | `^2.0.0` | `libdoc: ^2.0.1` | `2.0.0` | `2.0.2` | **YES** | **fixed (PR #823)** |
+| `fast-uri` | `^3.1.2` | (transitive only) | `3.1.2` | `3.1.2` | no | clean |
+| `fast-xml-builder` | `^1.1.7` | (transitive only) | `1.2.0` | `1.2.0` | no | clean |
+| `hono` | `^4.12.18` | `libdoc: ^4.12.18` | `4.12.18` | `4.12.18` | no | clean (post-PR #801) |
+| `ip-address` | `^10.2.0` | (transitive only) | `10.2.0` | `10.2.0` | no | clean |
+| `lodash` | `^4.18.0` | (transitive only) | `4.18.1` | `4.18.1` | no | clean |
+| `postcss` | `^8.5.10` | (transitive only) | `8.5.10` | `8.5.10` | no | clean |
+| `protobufjs` | `^7.5.5` | `libcodegen: ^7.5.6` | `7.5.5` | `7.5.6` | **YES** | **fixed (PR #823)** |
+
+**Confirmed**: 2/9 overrides shadowed workspace ranges (22%). Both same family as PR #801.
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | Root `overrides.@hono/node-server: ^2.0.0` shadows libdoc workspace range `^2.0.1`. Bun's resolver fully replaces (does not intersect) workspace ranges, so `libdoc` was installing 2.0.0 instead of the 2.0.1 it declared. Not a CVE; policy violation of override-shadow-workspace rule. | low | **Fixed** — PR #823 bumps override to `^2.0.1`. Lockfile re-resolves to 2.0.2 (latest minor). |
+| 2 | Root `overrides.protobufjs: ^7.5.5` shadows libcodegen workspace range `^7.5.6`. Same mechanism — libcodegen was installing 7.5.5 instead of the 7.5.6 it declared. Surfaced 5/8 morning during PR #808 triage, deferred to today's audit per same-day check. Not a CVE; policy violation. | low | **Fixed** — PR #823 bumps override to `^7.5.6`. Lockfile re-resolves to 7.5.6. `protobufjs@8` major still blocked by `@grpc/proto-loader` peer constraint and remains in `dependabot.yml` ignore. |
+
+#### Observations (not findings)
+
+- `dependabot.yml` ignore list still correct: protobufjs major, protobufjs-cli minor/patch, claude-agent-sdk minor/patch (per PRs #629, #643, #529). All three rationales documented inline; verified upstream constraints unchanged.
+- 4 floating Dockerfile tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19) — no `docker` ecosystem in `dependabot.yml`. Watchlist item; future audit topic. Not regressed.
+- Third override-shadow case in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, not a one-off. Override-floor scan is now confirmed-load-bearing for the `npm-dependencies` audit checklist; keep.
+
+#### Verification
+
+| Check | Result |
+| --- | --- |
+| `bun install` (post-edit) | resolves cleanly; protobufjs@7.5.6 + @hono/node-server@2.0.2 installed |
+| `bun audit` (post-fix) | 0 vulnerabilities |
+| `just audit-vulnerabilities` | 0 vulnerabilities (re-applied package.json edit per documented revert quirk) |
+| `bun run check` | clean (format/lint/jsdoc/harness/context) |
+
+#### Coverage Map (post-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `npm-dependencies` | **2026-05-08 (revisit pass 2)** |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+
+Next oldest: `static-analysis` and `credential-leak-prevention` tied at 6 days.
+
+#### Disposition
+
+- **PR #823** opened: `fix(security): bump override floors to match workspace ranges`. Branched from `main` per skill protocol, independent of #818/#758 (both merged earlier today). Two trivial-fix findings combined per skill convention (low severity, single-package-json edit).
+- **Watchlist updated**: hono override note unchanged (still removable when MCP SDK widens `^4.11.4` peer); protobufjs and @hono/node-server now non-shadowing post-#823.
+- **Coverage map updated**: rotation back to 1-day-old `npm-dependencies` after 9-day stale.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv` (today's row updated 0 → 2):
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 2 | Two override-shadow-workspace policy violations (PR #823 trivial fix). No CVEs. |
