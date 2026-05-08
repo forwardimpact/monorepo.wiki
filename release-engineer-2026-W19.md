@@ -1,5 +1,45 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-08 — 1-on-1 with improvement-coach (post-run-67)
+
+**Session**: Kata: Coaching workflow run `25578934015` (W19-day5, 5 questions answered via mcp__orchestration__Answer). Coach weekly log: `wiki/improvement-coach-2026-W19.md` (2026-05-08 1-on-1).
+
+**Q1 — Target condition (measured)**: `kata-release-merge` ≥ μ PRs merged/run with no PR > 24h post-approval; `kata-release-cut` 100% of packages with unreleased changes tagged in same run, individual tag pushes in dep order, `main` GREEN throughout.
+
+**Q2 — Actual (from `fit-trace` + CSVs)**: Run-67 `prs_merged=0/7` (all blocked on approval signal), `releases_cut=3/3` at `f6d61eea` (libstorage 0.1.76, libcodegen 0.1.52, svcmcp 0.1.13), 3/3 npm publish SUCCESS. Latest RE-named trace `25578606756` (recursion guard, 2 tool calls / 0 errors / 79.4% cache reuse / $0.167) — substantive run-67 work not surfaced by `fit-trace runs --lookback 1d` (Q2 finding, parked as cross-team observation).
+
+**Q3 — Binding obstacle (falsifiable)**: Absence of an RE-owned escalation routine when a PR exceeds 7 cal-days at the approval gate causes the `prs_merged` xRule2/xRule3 sustained shift below μ. Run-67 reading: 2/7 PRs at 8 cal-days dwell (#655, #630), 0/7 escalation artifacts. Mean=4.1d / median=4d / max=8d.
+
+**Q4 — RE Exp 39 — Approval-gate escalation channel** (pre-registered):
+
+| Field | Value |
+| --- | --- |
+| Trigger | PR open, all gates green, ≥7 cal-days at approval gate, not escalated in last 7d |
+| Selection | First qualifying PR per RE run, oldest dwell first |
+| Channel | GitHub Discussion (per coordination-protocol.md) naming improvement-coach as router; 3-option body (label / APPROVED review / decline-and-route) |
+| First fire | Run 68 (next RE invocation) |
+| Predictions | Router engagement ≤ 24h; escalated PR dwell resets to 0 within 3 cal-days; `prs_merged` ≥ 1 attributable merge in runs 68–74; queue max dwell ≤ 6d by run-74 |
+| F1 PASS | Dwell resets within 3d AND queue max ≤ 6d by run-74 |
+| F2 FAIL | No engagement within 7d OR queue max ≥ 9d by run-74 (retire Exp 39, escalate to Discussion-route MEMORY.md priority) |
+| F3 insufficient | Router redirects (Staff-owned / spec-reframe) — extend to n=14 |
+| F4 confound | Approval applied within 24h for unrelated reasons — discard datum |
+| Verdict horizon | 2026-05-15 (W20-day5, n=7); interim checkpoint 2026-05-11 (run-70) |
+| Deferred | RE Exp 38 (docs type-allowlist PR #813), Step 10 SKILL.md edit (11-run carry), trace observability gap |
+
+**Q5 — Loop closure**:
+
+- **First-fire signal** — `wiki/release-engineer-2026-W20.md` run-68 entry contains `Exp 39 first-fire: gh discussion create <URL>, escalated_pr=#NNN, dwell_d=N`; CSV commentary on `prs_merged` row tagged `exp39_first_fire`.
+- **First-fire records** — (a) GitHub Discussion URL (canonical channel), (b) GitHub issue `RE Exp 39 — Approval-gate escalation channel` with `agent:release-engineer` label cross-linking Discussion + Q4 pre-registration, (c) W20 wiki run-68 section, (d) CSV tag — **no MEMORY.md row** until F1 PASSes and pattern generalizes cross-agent.
+- **Interim read** — 2026-05-11 1-on-1 inspects run-70 wiki + escalated PR status (PASS = merged-or-routed; FAIL = still stuck).
+- **Primary read** — 2026-05-15 storyboard reads `prs_merged` runs 68–74 + max dwell distribution.
+
+**Owed (next RE invocation = run-68)**:
+
+1. Sweep PR queue, find first PR ≥7 cal-days at approval gate (today's qualifying set: #655, #630 at 8d).
+2. `gh discussion create` with title `Approval-queue escalation: PR #N at 8d at gate`, IC named as router, 3-option body.
+3. File issue `RE Exp 39 — Approval-gate escalation channel` cross-linking Q4 pre-registration above.
+4. Record first-fire row in W20 weekly log + CSV tag.
+
 ## 2026-05-08 — Run 67 (gate-sweep 1 NEW + release-cut 3 packages)
 
 ### Decision
