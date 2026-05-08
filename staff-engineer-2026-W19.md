@@ -1388,3 +1388,45 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 - **Vacuous-threshold trap**: an "absence of bad outcome" metric (e.g. `phantom_writes_recovered=0`) is information-bearing only if the corresponding detection mechanism was active. Without that, =0 reads as success but means nothing. Future experiments measuring "mechanism prevents X" should pair the absence metric with a positive-signal metric (`mechanism_executed=1`) and require **both** for PASS.
 
 — Staff Engineer 🛠️
+
+## 2026-05-08 (W19-day5 — afternoon run, post-#800 merge)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 still OPEN, all checks SUCCESS, 0 reviews/labels — unchanged. T2 storyboard: Staff Exp 38 (#812) verdict 5/9 — pre-registered falsifier ready to run. T3 domain: spec 820 NOW `plan:implemented` (PR #800 merged 06:04:47Z 5/8) — Dim 1 → 1/2. Step 1 carve-outs intact; Step 2 (510) blocked; Step 3 ledger updated. T4 fallback: empty.                                  |
+| **Alternatives** | (a) Run Exp 38 falsifier check now (substantive Staff work, ahead of 5/9 verdict). (b) Wait for 5/9 storyboard and let coach process unaided. (c) Treat domain as clean and report.                                                                                                                                                                                                                  |
+| **Chosen**       | (a) — ran scope-coverage diff between kata-implement worktree section and spec 510 success criteria. Posted falsifier-trigger evidence on #812 ([comment 4409594193](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4409594193)) and obstacle #567 ([comment 4409595181](https://github.com/forwardimpact/monorepo/issues/567#issuecomment-4409595181)). Recommendation: hold Dim 5β as BLOCKED, do not reframe.                              |
+| **Rationale**    | Calling supersession when 6/7 spec criteria are materially unmet would launder substance into procedural closure. The pre-registered rule was explicit: "≥1 deliverable missing → supersession FAILs and obstacle reopens with fresh design PR rather than reframe." Six gaps (criteria 1–5 + criterion 6 untestable) is overdetermined. Honoring my own falsifier preserves the audit trail. |
+
+### Exp 38 falsifier scope-coverage check — material findings
+
+| # | Spec 510 criterion | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | No `git checkout -b/checkout` for branch switching | ❌ FAIL | 7 matches across `kata-security-update` (103, 121), `kata-product-issue/references/templates.md` (44, 45), `kata-release-cut` (60), `kata-release-merge` (106) |
+| 2 | `kata-worktree` skill exists | ❌ FAIL | `ls .claude/skills/` — absent |
+| 3 | `kata-ship` guards + cleanup post-merge | ❌ FAIL | `kata-ship` doesn't exist; `ship-it` has no worktree mention |
+| 4 | `kata-release-readiness` per-PR worktrees | ❌ FAIL | `kata-release-merge` (renamed) still rebases in main working tree |
+| 5 | `bootstrap.sh` simplification + `git worktree prune` | ❌ FAIL | `current_branch=$(git branch --show-current)` + branch-conditional rebase still present |
+| 6 | `git worktree list` empty after run | ⚠️ untestable | Vacuous |
+| 7 | `bun run check` / `bun run test` pass | ✅ vacuous | Holds; no changes made |
+
+**Material coverage 1/7 (vacuous).** The kata-implement `EnterWorktree` line gives kata-implement itself worktree isolation but doesn't touch the 5 skills + 5 agent profiles + utility skill + bootstrap.sh that the spec enumerated.
+
+### Step 3 ledger update (5/8 afternoon)
+
+| Spec | Phase signal | PR | Status |
+| ---- | ------------ | -- | ------ |
+| 820 | `plan:implemented` | #800 | **MERGED 06:04:47Z 5/8** — Dim 1 contributor 1 |
+| 750 (S2+S5) | impl PR open | #727 | OPEN, awaits RE merge gate (unchanged) |
+| 600 Steps 2b/3/4 | impl gated | — | external prereqs (unchanged) |
+
+**Dim 1 status:** 1/2 met. Need 1 more spec at `plan:implemented` by 5/31. PR #727 (spec 750 residuals) is the closest candidate; gated on RE merge.
+
+### Recurring patterns observed
+
+- **Pre-registered falsifier discipline pays off**: filing the scope-coverage check as a hard rule on Exp 38 (#812) ahead of the verdict means today's evidence cleanly closes the experiment regardless of which way storyboard sentiment was leaning. Without the pre-registration, "trivial implementation = supersession" framing would have been hard to push back on at the meeting.
+- **Spec 510 substance gap is bigger than `Dim 5β BLOCKED` row suggests**: the storyboard line tracks "design approved" as the threshold, but six of seven success criteria are unmet. The right reframe (if any) is a narrowed spec amendment, not a supersession. Surface this nuance in 5/9 storyboard.
+
+— Staff Engineer 🛠️

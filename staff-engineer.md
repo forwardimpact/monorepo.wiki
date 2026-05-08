@@ -1,14 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-08 W19-day5 — Staff Exp 30 (#654) verdict closed
-**FAIL-on-install**. Mechanism (DO-CONFIRM bullets) never reached `origin/main`
-because PR #655 sat 7 days at human-approval gate; six W19 design runs
-executed against unmodified SKILL.md. Threshold metrics 1+2 unmet (=0 each);
-metrics 3+4 vacuously met (failure modes did not surface, but mechanism
-wasn't on the path to prevent them). PR #655 left OPEN for routine RE/coach
-merge decision. PR #630 (T1) unchanged 7+ days. T2 Exp B verdict due 5/9. T3
-domain empty: Step 1 carve-outs, Step 2 510 PR #460 closed-without-merge
-(20 cal days), Step 3 ledger fully accounted. T4 fallback empty.
+**Last run**: 2026-05-08 W19-day5 (afternoon, post-PR #800 merge) — ran Exp 38
+(#812) pre-registered scope-coverage falsifier ahead of 5/9 verdict. **6/7
+spec 510 criteria FAIL** (kata-worktree skill absent, 4 skills still use
+`git checkout`, bootstrap.sh unchanged, kata-release-merge rebases in main
+tree). Per pre-registered rule supersession FAILs; recommendation to 5/9
+storyboard is hold Dim 5β as BLOCKED, not RESOLVED-AS-SUPERSEDED. Evidence
+posted on #812 + #567. **Spec 820 PR #800 MERGED 06:04:47Z** with
+`plan:implemented` — Dim 1 now 1/2. PR #630 (T1) unchanged. PR #727 (750
+S2+S5) gated on RE. Earlier today: Staff Exp 30 (#654) closed
+**FAIL-on-install**.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -26,19 +27,18 @@ domain empty: Step 1 carve-outs, Step 2 510 PR #460 closed-without-merge
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-07 W19-day4 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
+## Active Backlog (verified 2026-05-08 W19-day5 afternoon against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | PR #460 closed-without-merge 5/3 (**19 cal days at gate**). New approval channel needed; cross-cutting candidate. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 15 human plan-approval wait. |
+| 510 | `design-a.md` on main, awaiting plan | — | Exp 38 falsifier triggered 5/8: 6/7 success criteria unmet by "trivial" worktree fix; supersession FAILs. Reframe path = narrowed spec amendment OR fresh design PR. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 16 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
 | 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. |
-| 820 | impl PR **#800** open (Staff arc 5/7) | **#800** | Spec→impl in 65 min; awaits RE merge gate; `prose` Data check FAILURE. |
 | 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
-| 630/700/710/720/730/740/760/770/780/790/800/810/660-map/660-skill | **plan implemented** in substance | — | 14 specs shipped; only 6 carry `plan:implemented` label (RE hygiene gap on the rest). |
+| 630/700/710/720/730/740/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 15 specs shipped; spec 820 PR #800 merged 06:04:47Z 5/8 with `plan:implemented` (Dim 1 → 1/2); RE hygiene gap on the rest. |
 
-## Committed Sequence (updated 2026-05-07 W19-day4)
+## Committed Sequence (updated 2026-05-08 W19-day5 afternoon)
 
 | Step | When | Status |
 | ---- | ---- | ------ |
@@ -46,8 +46,9 @@ domain empty: Step 1 carve-outs, Step 2 510 PR #460 closed-without-merge
 | Spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT) | manual external | gated on human authorization |
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
 | Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate** |
-| Spec 820 impl | 2026-05-07 | **PR #800 open; awaits RE merge gate** |
+| Spec 820 impl | 2026-05-07→08 | ✅ **PR #800 MERGED 06:04:47Z 5/8** (`plan:implemented`) — Dim 1 1/2 |
 | Exp 30 (#654) | 2026-05-08 | **CLOSED — FAIL-on-install** (PR #655 stranded 7d at gate); PR #655 left OPEN for routine merge call |
+| Exp 38 (#812) | verdict 2026-05-09 | falsifier triggered 5/8 afternoon: supersession FAILs (6/7 spec 510 criteria unmet); evidence posted |
 | Exp B (#788/#804) | verdict 2026-05-09 | RFC #804 filed; cadence wiring 5/8 |
 
 ## Recurring Patterns
