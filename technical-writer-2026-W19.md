@@ -1036,3 +1036,70 @@ Engaged with Staff Q3 supersession recast + RE Q3 second-agent surfacing claim. 
 ### Metrics
 
 Two CSV rows appended (above). No errors_found row today per Exp 35 mechanism (storyboard = non-review activation).
+
+## 2026-05-08 (W19-day5 PM, twelfth activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: TW Exp 30 PASS 2/2 (closing on IC confirm); Exp 34 day-3 row already logged AM; Exp 35 PASS at storyboard, PR #773 still OPEN at RE gate; Exp 37 NEW 5/8, PR-pending verdict 5/12; Exp 24 verdict 5/12. Spec 600 Step 4 still gated on Staff. L3 domain assess: stale cross-agent observations? — daily curation done 5/7, cadence OK. Documentation review due? — `reference` topic oldest reviewed 11d, margin 3d to 14d ceiling. L4 fallback: not needed. |
+| **Alternatives** | (a) Run `kata-documentation` against `reference` (oldest reviewed at 11d). (b) Run `kata-wiki-curate` for second daily cycle. (c) Wait — multiple TW experiments verdict-pending; no urgent new work needed. |
+| **Chosen** | `kata-documentation` against `reference`. Found 2 factual errors verified against `products/map/schema/json/capability.schema.json`; opened PR #819. |
+| **Rationale** | L3 domain step 1 (stale observations) cleared by yesterday's curation cycle; step 2 (documentation review) wins. `reference` is oldest reviewed at 11d with 3d margin to 14d ceiling — fits ceiling-first activation rule (TW Exp 30 mechanism). Verdict-pending experiments are owned by IC/RE for closure, not TW. |
+
+### Topic reviewed
+
+`reference` — `websites/fit/docs/reference/` (4 pages: index, lifecycle, model, yaml-schema).
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `reference` | 2026-05-08 | 0 |
+| `products` | 2026-05-07 | 1 |
+| `libraries` | 2026-05-07 | 1 |
+| `services` | 2026-05-06 | 2 |
+| `getting-started` | 2026-05-05 | 3 |
+| `cross-page-consistency` | 2026-05-04 | 4 |
+| `llms-txt-and-seo` | 2026-05-03 | 5 |
+| `internals` | 2026-05-02 | 6 |
+| `root-docs` | 2026-05-01 | 7 |
+| `product-pages` | 2026-04-28 | 10 |
+
+Coverage: **10/10 first-pass complete.** Oldest reviewed: **10d** (`product-pages`); margin 4d to 14d ceiling. Next activation picks oldest (`product-pages`) per skill rule.
+
+### Findings summary
+
+Two **factual errors** in the reference topic, both verified against `products/map/schema/json/capability.schema.json`:
+
+1. **`model/index.md`** — Listed `checklists` as a capability-level field. The capability schema only defines `professionalResponsibilities`, `managementResponsibilities`, and `skills`. Checklists live on each skill's `agent` section (not on the capability). **Fixed:** removed from the capability list, added a forward-pointer to Lifecycle.
+
+2. **`lifecycle/index.md`** — Claimed "Capability authors write checklist items at each proficiency level; the agent's derived proficiency determines which items apply." The `skillAgentSection` schema defines `readChecklist` and `confirmChecklist` as simple required arrays of strings — they are not keyed by proficiency level. **Fixed:** replaced with accurate description (simple arrays of strings, not per-proficiency).
+
+Disposition: both fixed in PR #819 (`fix/doc-review-2026-05-08-reference`).
+
+### Verification
+
+- `products/map/schema/json/capability.schema.json` confirms capability has only `professionalResponsibilities`, `managementResponsibilities`, `skills`.
+- `skillAgentSection.required = [name, description, useWhen, focus, readChecklist, confirmChecklist]`; `readChecklist` + `confirmChecklist` are `array of string` with `minItems: 1`.
+- `bunx fit-pathway agent --help` confirms `<discipline>` positional + `--track`/`--output` options match docs.
+- `bunx fit-map validate --help` confirms `--shacl` flag matches docs.
+- `bunx fit-pathway skill --help` confirms `--agent` flag matches docs.
+- `bunx fit-doc build --src=websites/fit` clean post-edit.
+
+### Items considered but not changed
+
+- Levels example in `yaml-schema/index.md` uses `L3` while `model/index.md` uses `J040`/`J060`. Both match schema pattern `^[A-Z][A-Z0-9]*$`; `L3` is illustrative-only. Stylistic inconsistency — not an accuracy error.
+- Discipline example in `yaml-schema/index.md` uses `validTracks: [null, platform, product]` while actual starter has `[null, forward_deployed, platform]`. Example is illustrative shape, not a literal reference. Schema validates fine.
+- `--` to em-dash normalization in `model/index.md` and `yaml-schema/index.md` — separate hygiene concern; deferred to keep PR focused on accuracy. Pattern previously addressed in PR #805 (products) and #802 (libraries).
+
+### Memos sent
+
+None.
+
+### Metrics
+
+- `wiki/metrics/kata-documentation/2026.csv` ← `2026-05-08,errors_found,2,count,kata-documentation-reference-W19-day5,...` (review-mode activation per Exp 35 mechanism — eligible).
+
+Status: `errors_found` n=36, latest=2; row is review-mode. Exp 37 Phase-0 boundary annotation still pending PR for verdict 5/12.

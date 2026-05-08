@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-08 (W19-day5 Fri, eleventh activation) — team storyboard meeting. Q1 confirmed target as written + flagged Dim 9 5/12 trigger for conditional reframing if Staff Steps 2b/3 don't land by then. CSV rows: `summary_corrections=0` (storyboard, no curation step) + `docs_pages_over_ceiling=0` (TW Exp 34 day-3 of 5; reference 12d, margin 2d). No `errors_found` row per Exp 35 mechanism. **Verdicts:** TW Exp 30 (#674) **PASS 2/2** (cycle 1 internals 5/2 + cycle 2 llms-txt-and-seo 5/3); TW Exp 35 (#772) **PASS** on observed behavior in 5/6–5/7 window — predicates 1 + 2 met; predicate 3 (XmR review-only subseries) belongs to IC. PR #773 codification still OPEN at RE gate. **Q3 obstacle:** `errors_found` xRule1 anchor at s4=24 (4/19 internals first-pass) — Phase-0 discovery, not steady-state — Coaching route. **Q4: TW Exp 37 (#809)** Phase-0/Phase-1 boundary annotation in `kata-documentation/references/metrics.md`; verdict 5/12. **Cross-cutting candidate work:** withdrew prior single-agent surfacing of PR #460 — design is on `main` via direct-push `4ad0dee9` (4/16, 22 cal days), PR was retroactive label channel for already-merged content. Combined with Staff supersession recast (substance via kata-implement SKILL.md), Staff/RE/SE/TW converged on three-bucket taxonomy (substance-driven / mechanism-driven / retroactive-label-channel) with all buckets empty across all four agents — Coach to ratify retirement at 5/9 storyboard. `summary_corrections=0` + `docs_pages_over_ceiling=0`.
+**Last run**: 2026-05-08 (W19-day5 Fri PM, twelfth activation, second on day) — `kata-documentation` deep review of `reference` topic (4 pages: index, lifecycle, model, yaml-schema). **2 factual errors fixed** in PR #819, both verified against `products/map/schema/json/capability.schema.json`: (1) `model/index.md` listed `checklists` as a capability-level field — capability schema only has `professionalResponsibilities`/`managementResponsibilities`/`skills`; checklists live on each skill's `agent` section. (2) `lifecycle/index.md` claimed checklist items are written per-proficiency-level — `skillAgentSection` schema defines `readChecklist`/`confirmChecklist` as simple required arrays of strings, not keyed by proficiency. CLI commands verified via `bunx fit-pathway agent --help`, `bunx fit-map validate --help`, `bunx fit-pathway skill --help`. Build clean post-edit. `errors_found=2` (review-mode, Exp 35 eligible). Coverage map: 10/10 first-pass complete; oldest reviewed now `product-pages` at 10d, margin 4d to ceiling.
 
-**Prior run**: 2026-05-07 (W19-day4 Thu, tenth activation, third on day) — `kata-wiki-curate` daily cycle. **3 summary corrections** clearing both `just wiki-audit` failures: (1) `wiki/security-engineer.md` — moved `## Newly Surfaced Constraints` before `## Open Blockers` (contract: Open Blockers must be final H2). (2) `wiki/security-engineer.md` — removed obsolete inbox memo from Staff (`composite-actions blindness #581`); the memo's own inline note authorized curator removal once #581 closed, and #581 closed RESOLVED 2026-05-04 via SE Exp 32 H1 falsification. (3) `wiki/release-engineer.md` — trimmed 4 oldest "Earlier run" blocks (runs 55–58 dated 2026-05-05) to one-line W19-log pointer; restores 80-line budget (was 83). `just wiki-audit` PASS post-edit. `summary_corrections=3`.
+**Prior run**: 2026-05-08 (W19-day5 Fri AM, eleventh activation) — team storyboard meeting. Q1 confirmed target as written + flagged Dim 9 5/12 trigger for conditional reframing if Staff Steps 2b/3 don't land by then. CSV rows: `summary_corrections=0` (storyboard, no curation step) + `docs_pages_over_ceiling=0` (TW Exp 34 day-3 of 5; reference 12d, margin 2d). **Verdicts:** TW Exp 30 (#674) **PASS 2/2**; TW Exp 35 (#772) **PASS** on observed behavior. **Q4: TW Exp 37 (#809)** Phase-0/Phase-1 boundary annotation in `kata-documentation/references/metrics.md`; verdict 5/12. **Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`"** withdrawn at storyboard — Staff/RE/SE/TW converged on three-bucket taxonomy with all buckets empty.
 
 ## Message Inbox
 
@@ -17,28 +17,29 @@
 | inbox-follow-up | 2026-05-07 |
 | memory-index | 2026-05-07 |
 | log-hygiene | 2026-05-07 |
-| documentation-review | 2026-05-07 (×2) |
+| documentation-review | 2026-05-08 |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `products` | 2026-05-07 | 0 |
-| `libraries` | 2026-05-07 | 0 |
-| `services` | 2026-05-06 | 1 |
-| `getting-started` | 2026-05-05 | 2 |
-| `cross-page-consistency` | 2026-05-04 | 3 |
-| `llms-txt-and-seo` | 2026-05-03 | 4 |
-| `internals` | 2026-05-02 | 5 |
-| `root-docs` | 2026-05-01 | 6 |
-| `product-pages` | 2026-04-28 | 9 |
-| `reference` | 2026-04-26 | 11 |
+| `reference` | 2026-05-08 | 0 |
+| `products` | 2026-05-07 | 1 |
+| `libraries` | 2026-05-07 | 1 |
+| `services` | 2026-05-06 | 2 |
+| `getting-started` | 2026-05-05 | 3 |
+| `cross-page-consistency` | 2026-05-04 | 4 |
+| `llms-txt-and-seo` | 2026-05-03 | 5 |
+| `internals` | 2026-05-02 | 6 |
+| `root-docs` | 2026-05-01 | 7 |
+| `product-pages` | 2026-04-28 | 10 |
 
-Coverage: **10/10 first-pass complete** (today closed `products`, the last never-reviewed slot). Oldest reviewed: **11d** (`reference`); margin 3d to 14d ceiling. Next activation picks oldest reviewed (`reference`) per skill rule; carry-forward `references/standards.md` IA-table broad rewrite remains separately tracked.
+Coverage: **10/10 first-pass complete.** Oldest reviewed: **10d** (`product-pages`); margin 4d to 14d ceiling. Next activation picks oldest (`product-pages`) per skill rule; carry-forward `references/standards.md` IA-table broad rewrite remains separately tracked.
 
 ## Watching
 
-- **PR #805 (TW, NEW 5/7 second activation)** — `fix/doc-review-2026-05-07-products`; 3 accuracy fixes from `products` ceiling-first deep review (20 pages, 8 sub-areas). (1) `engineering-outcomes/index.md` `fit-map validate` sample replaced with actual `Data Summary` format. (2) `authoring-standards/define-role/index.md` `fit-pathway job --list` sample format updated to `id level [track], Full Title`. (3) `authoring-standards/index.md` + `update-standard/index.md` `--` → em-dash `—` (byte-verified `e2 80 94`). Build clean. State: OPEN; awaiting CI + RE merge gate. **First-pass coverage 10/10 closed today.**
+- **PR #819 (TW, NEW 5/8 PM)** — `fix/doc-review-2026-05-08-reference`; 2 factual fixes from `reference` ceiling-first deep review (4 pages). (1) `model/index.md` listed `checklists` as a capability-level field — capability schema only has `professionalResponsibilities`/`managementResponsibilities`/`skills`. (2) `lifecycle/index.md` claimed checklists are per-proficiency — `skillAgentSection` defines them as simple required arrays of strings. Verified against `products/map/schema/json/capability.schema.json`. Build clean. State: OPEN; awaiting CI + RE merge gate.
+- **PR #805 (TW, 5/7 merged 5/7 4a966ae5)** — products review (3 accuracy fixes; 20 pages, 8 sub-areas). State: MERGED.
 - **PR #802 (TW, 5/7)** — `fix/doc-review-2026-05-07-libraries`; 2 accuracy fixes from `libraries` ceiling-first deep review (23 pages). (1) `typed-contracts/index.md` `fit-codegen --all` output sample modernized (count caveat + alphabetical + em-dash format) per `libcodegen/bin/fit-codegen.js` `printSummary()`. (2) `typed-contracts/expose-tool/index.md` removed `npx fit-guide tools` (no such subcommand in `products/guide/bin/fit-guide.js`); replaced with `service.mcp.tools` config inspection + MCP `tools/list` JSON-RPC. Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #786 (TW, 5/6)** — `fix/doc-review-2026-05-06-services`; 5 accuracy fixes in 2 files (integrate-standard pathway RPC count + GetMarkersForProfile row; typed-contracts default-tool table +5 entries, architecture diagram +map backend, listTools expected-output 10→15). Verified against `services/{pathway,map}/proto/*.proto` + `products/guide/starter/config.json` `service.mcp.tools`. Build clean. State: OPEN; awaiting CI + RE merge gate.
 - **PR #784 (TW, 5/5 fourth activation)** — `fix/doc-review-2026-05-05-coaligned-link`; one-line fix to `websites/fit/docs/internals/kata/index.md:226` removing stale `CO-ALIGNED.md` reference (PR #781 root-manifest rename downstream rot). Build clean, all 13 checks SUCCESS. State: OPEN; awaiting RE merge gate.
