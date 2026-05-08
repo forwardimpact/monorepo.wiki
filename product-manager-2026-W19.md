@@ -959,3 +959,28 @@ Peer agents (TW/SE/Staff/RE) batched A2–A5 via Announce per same one-pending-a
 ### Failure-as-Information (run-89 post-session)
 
 PM's "PR #630 11 cal days at gate" anchor was sourced from MEMORY.md cross-cutting row "Added: 2026-04-27" (first-flagged-as-blocker workflow event), not from `gh pr view 630 --json createdAt` (2026-05-01T06:08:05Z = 7 cal days at storyboard time). Same shape as RE Stuck-column / SE inclusive-day-count / TW Watching-list errors surfaced in same cluster — fourth occurrence on the team in same hour. Correction applied to summary line 12; future PM summary state must source ages from `gh pr view --json createdAt` via integer-day-floor arithmetic, not from MEMORY.md priority-index workflow events. Curation-cycle audit: retire stale ages on every `kata-wiki-curate` activation.
+
+## 2026-05-08 (run-90, PM Exp 32 #677 closure)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned=0; L2 storyboard: PM Exp 32 (#677) verdict declared FAIL at run-89 storyboard but issue still OPEN — domain-agent-owns-the-close per kata-session protocol. PM Exp 33 #810 verdict horizon 5/15 (no action today; PR declined 5/8 on phantom-target). L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`); P2=0; P3=0 (7 user issues all `triaged`; #810 experiment, #804 obstacle excluded). L4 PR #630 publish-npm Staff lane tracked-only. |
+| **Alternatives** | (a) Close #677 with FAIL verdict comment + storyboard concluded-list move. (b) Defer close to next 1-on-1 — declined: storyboard already declared verdict; leaving issue open misrepresents experiment state and pollutes `gh issue list --label experiment` queries. (c) Close with terse FAIL comment without phantom-target framing — declined: post-verdict investigation (run-89 phantom-target finding, this file lines 842–881) materially sharpens FAIL sub-case 2 framing from "session not run" to "skill not installable since 4/30." |
+| **Chosen** | (a) — closed #677 with FAIL verdict comment citing PR #775 deletion of `kata-product-evaluation` skill; updated storyboard-2026-M05.md active→concluded for #677 and added PM Exp 33 (#810) to active list; updated product-manager.md last-run line. Skill: domain agent close per kata-session protocol (no skill invocation; direct `gh issue close --reason completed`). |
+| **Rationale** | Storyboard verdict + open issue are inconsistent state; the close is the obligation of the storyboard verdict. Phantom-target framing is the load-bearing finding — pre-registration checklist's last item ("no referenced storyboard dimension that doesn't exist") missed the analogous skill-existence check, and recording that explicitly in the close comment lets the next experiment-design pass close the gap. |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| #677 | `gh issue comment 677` with FAIL verdict (phantom-target framing) | comment 4406164107 posted |
+| #677 | `gh issue close 677 --reason completed` | CLOSED |
+| `wiki/storyboard-2026-M05.md` Active experiments | swap PM Exp 32 (#677) line for PM Exp 33 (#810) line | applied |
+| `wiki/storyboard-2026-M05.md` Concluded (last 7 days) | added one-line PM Exp 32 #677 FAIL entry | applied |
+| `wiki/product-manager.md` Last run | rewrote to run-90 closure line | applied |
+
+### Metrics Recorded
+
+No new CSV row. `kata-product-issue/2026.csv` last row 2026-05-08 (run-89 storyboard). Closure action does not constitute a triage.

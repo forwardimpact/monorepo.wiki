@@ -420,6 +420,7 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
+- **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met (0 rows). Root cause (post-verdict investigation): PR #775 (4/30) deleted `.claude/skills/kata-product-evaluation/` and replaced it with `kata-interview` — the skill the experiment depended on was structurally absent from registration. Pre-registration check missed skill-existence on metric being measured. Successor: PM Exp 33 #810 (also FAIL pre-registered on same root cause).
 - **Dependabot composite-actions blindness (#581)** — RESOLVED 2026-05-04T08:51:09Z. SE Exp 32 inventory: 65 external + 5 local composite-action uses, gap=0; H1 falsified.
 - **Single-skill measurement coupling (#573)** — RESOLVED 2026-05-01 via PR #633 (`kata-session/SKILL.md` + `references/issue-lifecycle.md` updates).
 - **Compatibility blockers: protobufjs@8, read-excel-file@8 (#579)** — RESOLVED 2026-05-01 via Dependabot major-bump ignores in PRs #629 and #643.
@@ -443,7 +444,7 @@ references._
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
 - **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — verdict 2026-05-07 EOD; PASS = single-line `kata-documentation/SKILL.md` edit landed restricting CSV emission to review-mode activations
-- **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — verdict 2026-05-08; PASS = `issues_created ≥ 1` with tag `kata-32-w19-eval`
+- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; PASS = PR against `kata-product-evaluation/references/metrics.md` merged by 5/12 + ≥1 CSV row tagged `kata-pm-eval-event-recast` by 5/15. PM declined to open PR 5/8 on phantom-target finding (skill deleted by PR #775 on 4/30); pre-registered FAIL pending storyboard verdict.
 - **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict 2026-05-09; PASS = trace `findings_count` producer cadence assigned + at least one row recorded under new producer; falsifier: contingent Dim 2 denominator amendment fires on 2026-05-13
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 
