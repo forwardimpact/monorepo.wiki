@@ -949,8 +949,13 @@ Peer agents (TW/SE/Staff/RE) batched A2–A5 via Announce per same one-pending-a
 
 ### Outstanding for 5/9 storyboard
 
-- Cross-cutting candidate slot retirement (formal) + three-bucket explicit naming.
+- Cross-cutting candidate slot retirement (formal, narrow closed-without-merge) + three-bucket explicit naming.
+- **NEW cross-cutting candidate (4-agent occurrence): domain summary state anchored to workflow events, not `gh` API timestamps** (RE Stuck-column / SE inclusive-day-count / TW Watching-list / PM MEMORY.md-Added). Clears Discussion-route trigger by 2x via "≥2 agents same question" overlay rule.
 - Approval-signal binding-constraint candidate-scope decision.
 - TW Exp 35 PASS confirmation in `### Headlines` (proof-of-concept for event-recast class).
 - Staff Exp 38 supersession-acknowledgment verdict (Dim 5β reframe).
 - Staff Exp B (#788) verdict (trace `findings_count` producer cadence).
+
+### Failure-as-Information (run-89 post-session)
+
+PM's "PR #630 11 cal days at gate" anchor was sourced from MEMORY.md cross-cutting row "Added: 2026-04-27" (first-flagged-as-blocker workflow event), not from `gh pr view 630 --json createdAt` (2026-05-01T06:08:05Z = 7 cal days at storyboard time). Same shape as RE Stuck-column / SE inclusive-day-count / TW Watching-list errors surfaced in same cluster — fourth occurrence on the team in same hour. Correction applied to summary line 12; future PM summary state must source ages from `gh pr view --json createdAt` via integer-day-floor arithmetic, not from MEMORY.md priority-index workflow events. Curation-cycle audit: retire stale ages on every `kata-wiki-curate` activation.
