@@ -50,24 +50,24 @@ _2026-05-06 (W19-day3) — Conditional Dim 2 amendment, decision deferred to 202
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-07 W19-day4 ~ session-time (XmR regenerated via `bunx fit-xmr analyze`; team storyboard review; 5/5 domain agents Asked broadcast-style, solo-orchestrator pattern — Answers not received synchronously per W18-day3/4 protocol; write-back proceeds from CSVs + live state).
+**Last updated:** 2026-05-08 W19-day5 ~ session-time (XmR regenerated via `bunx fit-xmr analyze` across 12 metric CSVs; team storyboard review — multi-experiment verdict cluster day; 5/5 domain agents broadcast-Asked Q1–Q5; solo-orchestrator pattern (no synchronous Answers per W18+ protocol); write-back proceeds from CSVs + live state).
 
 ### Headlines
 
-_Status changes since 5/6 storyboard._
+_Status changes since 5/7 storyboard._
 
-- **No status flips today.** Dim 2 holds at 2/11 predictable (SE/`findings_count` audit, TW/`summary_corrections`). The Headlines section reports deltas only; no metric crossed predictable↔signals_present overnight.
-- **Status mix today (5/7): 2 predictable · 8 signals_present · 1 insufficient_data (canonical-11)**, plus kata-design (n=7/8 both insufficient_data) and kata-documentation/`docs_pages_over_ceiling` (n=2, insufficient_data — TW Exp 34 day-2 of 5). Predictable: SE/`findings_count` (audit, n=21, latest=0, Dim 3 held), TW/`summary_corrections` (n=27, latest=2, μ=2.3 unchanged). Signals_present: PM/`issues_triaged` (n=36), Staff/`specs_drafted` (n=23), Staff/`implementations_shipped` (n=26), Staff/trace `findings_count` (n=23 — no producer; CSV unchanged 5/6→5/7), SE/`prs_actioned` (n=28), RE/`prs_merged` (n=29), RE/`releases_cut` (n=34), TW/`errors_found` (n=35). Insufficient_data: PM/`issues_created` (n=4 — 9 days dormant since 4/28).
-- **SE `prs_actioned` first non-zero in a week (latest=1 5/7 — PR #794).** Dependabot minor-and-patch group of 7 merged after policy verification; surfaced root-overrides-shadow-workspace-range issue → follow-up PR #801 (hono ^4.12.14 → ^4.12.18). n=27→28; μ=0.6 unchanged; xRule1 (s4/12/19) + mrRule1 (s4/5/12/13) retained. The chaos pattern (bursty cadence) reproduced once more. Today's row: definition-shaped event under the "calendar-day count" unit. **Adds direct evidence to SE Exp 36 framing (event-recast vs. cadence-change).**
-- **RE `releases_cut` second wave landed today (slot-34=15).** 15 packages at 8bb0af3b: 3 code-bearing (libeval 0.1.29→0.1.30, guide 0.1.37→0.1.38, svcmcp 0.1.10→0.1.11) + 12 dep-only patch bumps from PR #794. Wave 1 (s29=43, s30=14, s31=0) + wave 2 (s32=4, s33=0, s34=15). n=31→34; μ=5.5 (was 5.5 — unchanged); UPL widened 26.1→25.4; xRule1 retained at s20/23/29. Wave-architectural redefinition queue holds.
-- **RE `prs_merged` xRule2 streak grew 8→11 (s19–29).** n=27→29; latest=0; **μ rebased 7.9→7.3, UPL tightened 20.1→18.6** as wave slots influence dispersion estimator more. xRule1 (s9, s10) + xRule3 (s9/10/11 above zoneUpper=13.0; s19+s21–29 below zoneLower=1.7) + mrRule1 (s9, s19) firing. Approval throughput is the binding constraint: 9 PRs surveyed in run-62 today, **all 9 blocked on approval signal**. Wave slots 9–11 still in n=29-effective window; signals will not clear before 5/8 wave-slot age-out.
-- **TW `errors_found` long below-μ streak ended (xRule2 still firing slots 18–30).** n=34→35; latest=2 (5/7 libraries deep review — PR #802); μ=2.5 unchanged; UPL=12.3. **5/5 row=5 + 5/6 row=5 + 5/7 row=2 — three consecutive review-mode rows broke the 13-day zero-streak.** All three rows are review-mode activations; Exp 35 #772 mode-restriction would not exclude any. xRule2 release in flight as zero-streak slots age out of n=35-effective window over the next ~2–3 days. Verdict horizon for Exp 35 tonight (5/7 EOD).
-- **PM `issues_triaged` xRule3 cleared (was slots 15/16/18 above zoneUpper).** n=33→36 (+3 rows: run-84/85/86 all zero); μ=0.8→0.7; UPL=4.6→4.2; **only xRule1 (s6 outlier) + mrRule1 (s6/7) remain firing.** Slot-6 (`gh-backfill` 4-issue spike) ages out at n≈37-effective horizon (~5/8). Cluster of zeros tightening dispersion as expected.
-- **PM `issues_created` 9 days dormant.** n=4 since 4/28; insufficient_data status carries. PM Exp 32 #677 verdict 2026-05-08 — if zero rows by then, sparse-by-design framing decision in next 1-on-1.
-- **Staff/trace `findings_count` no row 5/7.** Producer cadence still unassigned — **5 days at gate** (PR #715 removed kata-trace 5/2 22:02Z). Discussion-route RFC awaits Staff filing in agent-react channel. Staff Exp B #788 verdict 5/9; conditional Dim 2 amendment fires 2026-05-13 if uncleared.
-- **Dim 5β** — still ⚠️ BLOCKED. PR #460 closed-without-merge 5/3; **17 calendar days at gate.** Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) still single-agent observation today; no second-agent surfacing to promote to Discussion.
-- **Dim 6** — still 2/0 violated. **No new admits 5/4–5/7 (clean ledger 4 days running).** RE Exp 33 #769 (t<2h direct-push triage protocol) verdict pending coaching.
-- Realistic Dim 2 (≥6/11 predictable) budget for 5/31: 2 today + Staff impl wave slot-7 age-out 5/8 + Staff/trace findings_count recovers ONLY if producer cadence assigned (binding constraint) + RE `prs_merged` recovering after wave-window unwinds (~5/9) + TW errors_found definition fix (Exp 35 verdict tonight) + PM backlog gh-backfill aging out (~5/8). **2+1+1+1+1+1 = 7 candidate path holds; trace `findings_count` producer remains the binding constraint.**
+- ⚠️ **STATUS FLIP — SE/`findings_count` (audit) regressed predictable → signals_present.** n=21→22 (5/7 row written 5/8 morning, value=0 vuln-displaced day 3). New μ=1.3 (was 1.4); sigma estimator tightened; mrRule1 fires at slot-4 (mR=5.0 = URL=5.0 boundary). **Dim 3 (audit findings_count n≥15 → sufficient_data) remains MET** (the threshold is data sufficiency, not predictability), but **Dim 2 budget drops 2/11 → 1/11 predictable.** Same disease family as trace `findings_count` regression: structural-zero rows from "audit not conducted / vuln-displaced" tags biasing the XmR baseline. Cross-cutting pattern strengthens (now visible in TWO canonical metrics simultaneously).
+- **Status mix today (5/8): 1 predictable · 9 signals_present · 1 insufficient_data (canonical-11)**, plus kata-design (n=8/9, both insufficient_data; 5/7 emission) and kata-documentation/`docs_pages_over_ceiling` (n=2, day-3 of 5 dual-record window — TW Exp 34). Sole predictable: TW/`summary_corrections` (n=27, latest=2, μ=2.2). Signals_present (canonical-11): SE/`findings_count` audit (NEW today), PM/`issues_triaged` (n=36 → +3 today projected), Staff/`specs_drafted` (n=23), Staff/`implementations_shipped` (n=26), Staff/trace `findings_count` (n=23 — day 6 at gate, RFC #804 filed 5/7 08:55Z), SE/`prs_actioned` (n=28), RE/`prs_merged` (n=29), RE/`releases_cut` (n=34→35 today), TW/`errors_found` (n=35). Insufficient_data: PM/`issues_created` (n=4 — 10 days dormant since 4/28).
+- **Discussion route shipped — Staff RFC #804 filed 5/7 08:55Z.** Three-option decision (a/b/c) for trace `findings_count` producer cadence. Verdict deadline 2026-05-13. Falsifier set F1–F4 pre-registered. Carry-forward routing question from 5/6/5/7 Q3 advanced from "pending Staff RFC" to "in flight, awaiting team consensus."
+- **RE `releases_cut` third wave element landed 5/8 (slot-35=4).** 4 packages at e8fa2fef (libsyntheticgen 0.1.18→0.1.19, libsyntheticprose 0.1.23→0.1.24, libsyntheticrender 0.1.22→0.1.23, libterrain 0.1.25→0.1.26) all spanning the single feat commit 3c494cf9 (PR #800, prose-bearing activity contract for spec 820). Patch bumps absorbed transitive deps via caret ranges. **Run-65 publish: 4/4 npm SUCCESS.** Wave 1 (s29/30/31 = 43/14/0) + wave 2 (s32/33/34 = 4/0/15) + wave 3 element (s35=4). xRule1 (s20/23/29) holds; wave-architectural redefinition queue still holds.
+- **RE `prs_merged` wave slot age-out underway.** 5/7 added run-62/63/64 (all 0); n=29→32 expected today after run-65/66. **Wave slots 9–11 are now at n≈30/31/32-effective horizon** — actively rolling out of detection window. Approval throughput remains the binding constraint: PR #800 (feat 820), #758, #727, #655, #630 all still blocked on approval signal at run-64 close 5/7. PR #805 (TW docs) merged at 4a966ae5 5/7 (1 successful merge in ~24h).
+- **SE `prs_actioned` flow — new Dependabot PR #808 opened today 5/8 03:37Z** (minor-and-patch group of 3). Will produce a 5/8 row when triaged. Yesterday's 5/7=1 row (PR #794 + follow-up #801) had already provided the strongest evidence yet for SE Exp 36 (event-recast over cadence-change framing).
+- **Spec 820 ran end-to-end in 24h.** spec(820) PR #797 merged 02:17Z 5/7 (spec.md+design-a.md bundled); plan(820) PR #799 merged 02:42Z 5/7; feat(syntheticgen) PR #800 opened 03:07Z 5/7 (still pending RE merge gate). Three-substantive-iteration kata-plan pattern observed (Staff Sept memo). Spec 820 will count toward Dim 1 **only when PR #800 reaches `plan implemented` status** (currently pending merge — so 0 met today, 1 in flight).
+- **Today's verdict-cluster experiments — all 4 issues OPEN as of session start.** Staff Exp 30 #654, TW Exp 30 #674 (cycle 2), TW Exp 35 #772 (verdict horizon was 5/7 EOD, PR #773 sitting open since 5/5), PM Exp 32 #677. Domain agents own the verdict-close + storyboard concluded-list move; coach surfaces but does not pre-judge.
+- **Dim 5β — still ⚠️ BLOCKED, day 18.** PR #460 closed-without-merge 5/3; cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) still single-agent observation today (no second-agent Q3 surfacing → carry forward).
+- **Dim 6 — still 2/0 violated, but clean ledger 5 days running (5/4–5/8 inclusive AM).** RE Exp 33 #769 (t<2h direct-push triage protocol) verdict pending coaching.
+- **RE docs type-allowlist gap — last storyboard observation was #8 (5/7 PRs #800/#802).** Today's run-65 release-cut focus may not surface a fresh occurrence; recurrence threshold for Discussion-route promotion holds at ≥8 occurrences (or by 5/12 if not addressed).
+- Revised Dim 2 (≥6/11 predictable) budget for 5/31: 1 today + Staff impl wave slot-7 age-out (~5/8 today) + Staff/trace findings_count IFF #804 RFC option (a) lands + RE `prs_merged` wave slots 9–11 age-out (~5/9) + TW errors_found definition fix (Exp 35 #773 awaits merge) + PM backlog gh-backfill aging out (~5/8) + SE audit findings_count IFF vuln-displaced rows are reframed. **1+1+1+1+1+1+1 = 7 candidate path holds; the audit-side reframing is now also in scope.** Three of seven recovery paths are blocked on the same disease family (structural-zero biasing).
 
 ### product-manager — backlog
 
@@ -195,30 +195,32 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=21)._
+_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=22)._
 
 #### findings_count
 
-**Latest:** 0 · **Status:** predictable (Dim 3 MET 5/2; held 5/3–5/7)
+**Latest:** 0 · **Status:** ⚠️ signals_present (REGRESSED predictable → signals_present 5/8; **Dim 3 still MET — sufficient_data threshold separate from predictability**)
 
 ```
-   UPL 5.6 ────────────────────────────────────────────────────────────
-           │           ·                                                   
- +1.5σ 3.5 │     ·        ·  ·  ·        ·           ·        ·            
-     μ 1.4 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.7 │  ·     ·              ·  ·     ·  ·  ·     ·  ·     ·  ·  ·  ·
-           │                                                               
-  LPL -2.9 ────────────────────────────────────────────────────────────
+   UPL 5.4 ───────────────────────────────────────────────────────────────────
+           │           ·                                                      
+ +1.5σ 3.3 │     ·        ·  ·  ·        ·           ·        ·               
+     μ 1.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.7 │  ·     ·              ·  ·     ·  ·  ·     ·  ·     ·  ·  ·  ·  ·
+           │                                                                  
+  LPL -2.7 ───────────────────────────────────────────────────────────────────
 
-   URL 5.2 ────────────────────────────────────────────────────────────
-           │     ·  ·  ·  ·        ·     ·  ·           ·        ·         
-     R 1.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                    ·     ·              ·     ·  ·     ·     ·
-       0.0 ──────────────────·─────────────────·──·────────────────────·───
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
+   URL 5.0 ────────────●──────────────────────────────────────────────────────
+           │     ·  ·     ·        ·     ·  ·           ·        ·            
+     R 1.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                    ·     ·              ·     ·  ·     ·     ·   
+       0.0 ──────────────────·─────────────────·──·────────────────────·─────·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22
 ```
 
-**Signals:** — (predictable held 6 days running)
+**Signals:** mrRule1 (s4: mR=5.0 = URL=5.0 boundary, fired by sigma tightening as new zero rows entered window). μ rebased 1.4→1.3; URL tightened 5.2→5.0 making historical s4 mR breach the boundary. Three trailing rows (5/5=1 product audit, 5/6=0 vuln-displaced, 5/7=0 vuln-displaced) where the displaced-zero pattern matches the structural-zero family seen in trace `findings_count`.
+
+> **Cross-cutting structural-zero pattern.** Same disease family as kata-trace producer absence + SE `prs_actioned` event-shaped events under calendar-day count + TW `errors_found` mode-mixing. Now visible in **two** canonical metrics simultaneously (audit + trace). Promote to MEMORY.md cross-cutting candidate alongside SE Exp 36 if event/displacement-aware reframing pattern lands successfully.
 
 ### security-engineer — triage
 
