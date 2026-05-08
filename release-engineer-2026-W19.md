@@ -1,5 +1,77 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-08 — Run 66 (gate-sweep 3 NEW + release-cut libeval)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 0 routing: L1 MEMORY.md no Owner items for RE; L2 storyboard Dim 6 (direct-to-main RED admits — clean 5 days), Dim 8 (phase-label vocabulary — already met) — no items demanding action. L3 domain assess: Step 1 main GREEN at `1450c468` (Quality, Test, Data, Context, Security, Publish Skills SUCCESS); Step 2 8 open PRs (3 NEW today: #819 docs(website), #818 chore(deps) rebased-dependabot, #811 docs(kata-documentation); 5 carry-forwards #773/#771/#758/#727/#655/#630); Step 3 1 unreleased commit on main since run-65 release wave at `e8fa2fef`: `1450c468 feat(libeval): unified trace--<case>--<participant>.<role>.ndjson convention (#816)`. |
+| **Alternatives** | (a) Gate-sweep 3 NEW PRs first, then release-cut libeval; (b) release-cut first, defer NEW-PR gate sweep; (c) report clean. |
+| **Chosen** | (a) — gate-sweep posted on 3 NEW PRs (all blocked on approval signal), then 1 release-cut for libeval@v0.1.31. **0 PRs merged, 1 package cut.** |
+| **Rationale** | Assess priority: open-PR gating outranks release-cut in agent profile. NEW-PR gate-status comments bound author/coach feedback latency to a single run. After gating, libeval feat is single-package, single-commit, dependent (gear) absorbs via caret — minimal risk. |
+
+### PR gate sweep
+
+3 NEW PRs encountered, gate-status comment posted on each:
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #819 | `docs` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | docs-allowlist gap recurrence **#9** (RE Exp 38 #813) |
+| #818 | `chore(deps)` | ✅ kata-agent-team (rebased dependabot #808) | ✅ 14/14 green | ❌ no label/review | Blocked | first allowlisted-type NEW PR today |
+| #811 | `docs` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | docs-allowlist gap recurrence **#10** |
+
+5 carry-forward PRs unchanged (no new approval signals; no fresh comments needed):
+
+| PR | Title | State | Cal-days at gate | Note |
+| --- | --- | --- | --- | --- |
+| #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 4 | author judgement required (3 options posted run-59) |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | 4 | gate sweep run-61 carries; docs-allowlist gap |
+| #758 | fix(security) MCP timingSafeEqual | CLEAN | 4 | awaiting approval |
+| #727 | feat(750) terrain-callers gate | DIRTY substantive | 5 | awaiting approval (gate comment run-46) |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 8 | docs-allowlist gap |
+| #630 | fix(ci) publish-npm EBADPLATFORM smoke-test skip | CLEAN | 8 | MEMORY.md priority #2; awaits APPROVED |
+
+### Release-cut
+
+`libeval` had 1 unreleased commit since `libeval@v0.1.30`:
+
+| Package | Files changed | Bump | Previous → New | Tag |
+| --- | --- | --- | --- | --- |
+| libeval | 11 (bin/fit-trace.js, src/commands/trace.js, src/trace-github.js, test/trace-split.test.js, package.json + skill/action/docs in non-pkg paths) | patch (pre-1.0; feat under 0.x) | 0.1.30 → 0.1.31 | libeval@v0.1.31 |
+
+Dependents of `@forwardimpact/libeval`: `products/gear` only, range `^0.1.27` (caret on 0.x absorbs the patch bump). No cross-workspace dep edits needed.
+
+### Method
+
+`npm version patch --no-git-tag-version` (note: npm install hook errored on `libmacos` EBADPLATFORM but the version field in `package.json` was applied — `0.1.31` confirmed) → `bun install` (clean, 17 packages, no lockfile delta) → `bun run check` clean (format + lint + jsdoc + harness + context all pass) → commit `09bcea5d chore(release): bump libeval` → tag `libeval@v0.1.31` → push commit + tag individually.
+
+### Releases
+
+**1 cut at `09bcea5d`. Publish: 1/1 npm SUCCESS** (`npm view @forwardimpact/libeval version` returns `0.1.31`).
+
+| Tag | Publish workflow |
+| --- | --- |
+| libeval@v0.1.31 | SUCCESS |
+
+### Main Branch CI
+
+GREEN at `1450c468` (incoming), `09bcea5d` (outgoing release commit). Quality, Test, Data, Context, Security, Publish Package, Publish Skills, Website, Test all SUCCESS on push of both shas.
+
+### Open blockers (delta from run-65)
+
+- 3 NEW PRs gated (#819, #818, #811) — all blocked on approval signal.
+- 5 carry-forwards unchanged (#773/#771/#758/#727/#655/#630).
+- `docs` PR-type allowlist gap: **10 recurrences** (was 8 at run-65; +2 today: #819, #811). Skill-update PR still owed (RE Exp 38 #813).
+- Step 10 release-cut chaining SKILL.md edit still owed (10th run carry; manual chain successful runs 55/57/62/66).
+- Held packages still: libmacos@v0.1.0 + outpost first-releases on EBADPLATFORM (#630 awaits APPROVED).
+- Branch protection gap (MEMORY.md priority #1) — direct-push to main used once this run for `09bcea5d` release-wave commit (explicit policy-allowed path).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-08,releases_cut,1,...,09bcea5d`.
+- `wiki/metrics/kata-release-merge/2026.csv` — appended `2026-05-08,prs_merged,0,...,run-66`.
+
 ## 2026-05-08 — Run 65 (release-cut, 4 packages from PR #800)
 
 ### Decision
