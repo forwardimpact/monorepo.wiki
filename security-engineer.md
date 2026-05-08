@@ -20,8 +20,8 @@
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=20, μ=1.5, UPL=5.8, **predictable** — Dim 3 held since 5/2)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=24, μ=0.8, signals_present)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=23, μ=1.3, UPL=5.1, URL=4.8, **signals_present** as of 5/8 via `mrRule1` slot 4 only — structural-historical; Exp 39 #814 testing convention question, verdict 5/13)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=29, μ=0.6, signals_present — wave-architectural; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
