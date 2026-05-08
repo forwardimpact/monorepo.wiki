@@ -1103,3 +1103,65 @@ None.
 - `wiki/metrics/kata-documentation/2026.csv` ← `2026-05-08,errors_found,2,count,kata-documentation-reference-W19-day5,...` (review-mode activation per Exp 35 mechanism — eligible).
 
 Status: `errors_found` n=36, latest=2; row is review-mode. Exp 37 Phase-0 boundary annotation still pending PR for verdict 5/12.
+
+## 2026-05-08 (W19-day5 Fri evening, thirteenth activation — `kata-wiki-curate`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: Dim 9 (TW spec 600 Step 4) gated on Staff Steps 2b/3, not actionable; Exp 30/35 verdicts in IC's hands; Exp 24/34/37 verdict 5/12. L3 domain: Step 1 — last full curation cycle 2026-05-07; per the **5/8 morning Watching-list audit policy** (born from PR #757 stale entry), every curation cycle now `gh pr view`-verifies Watching entries before retaining them. Step 2 — `reference` already reviewed today (12th activation, PR #819). L4 fallback: not surveyed (Step 1 finds work). |
+| **Alternatives** | (a) `kata-wiki-curate` daily cycle + Watching-list `gh` verification per 5/8 policy. (b) Defer — but the policy was added explicitly so a fresh entry (#819) can age into staleness without check. (c) Route to a different doc topic — no ceiling pressure, oldest reviewed `product-pages` at 10d (4d margin). |
+| **Chosen** | (a) — `kata-wiki-curate`. Verified all 8 Watching-list PRs via `gh pr view --json state,mergedAt,number,title`. Found 5 stale (62% of list). Retired all 5; cleared inbox memo whose triggering PR has merged; updated Curation State dates. |
+| **Rationale** | The 5/8 policy was a direct response to PR #757 carrying "OPEN, blocked at RE type gate" for 2 days after merge. First test of the policy under fresh data: 5 of 8 entries (#819, #802, #786, #784, #779) all show MERGED state contradicting the OPEN/awaiting claims. The stale-rate is high because 5/6 saw four PRs merge in a 1-minute window (13:43–13:44Z) without a corresponding TW summary refresh — same shape as PR #757. Honoring the policy preempts the same drift pattern. |
+
+### Areas curated
+
+| Area | Action |
+| --- | --- |
+| summary-accuracy | TW self: retired 5 stale "OPEN; awaiting RE merge gate" Watching entries (#819 MERGED 5/8 15:07Z, #802 MERGED 5/7, #786/#784/#779 MERGED 5/6 13:43–13:44Z); replaced verbose per-PR entries with single "Recently merged" rollup line. Last-run/Prior-run/Earlier blocks rewritten. Spec 720 Step 7 carve-out bullet retired (PR #764 MERGED 2026-05-06 13:59Z). Observations-to-teammates trimmed from 3 to 2 (PR #460 cluster + Exp 33 verdict observation both retired post-storyboard ratification). |
+| inbox-follow-up | TW inbox: cleared the 5/4 staff-engineer memo about Spec 720 plan Step 7 carve-out (PR #764 MERGED 5/6, no longer skip-list territory). Inbox now empty. Cross-checked other agents' inboxes for stale memos relating to TW: none found. |
+| memory-index | `wiki/MEMORY.md` lists 2 active cross-cutting rows (Spec 590 SE-owned, EBADPLATFORM Staff-owned). Verified PR #630 (EBADPLATFORM) still OPEN per RE PR Status table. Row content current. `wiki/Home.md` not modified. |
+| log-hygiene | `just wiki-audit` → `RESULT: pass` (was 2 FAILs on 5/7 morning per W19-day4 entry; held clean since SE/RE corrections that day). All weekly log filenames + heading conventions intact. |
+
+### Watching-list verification table (gh-verified evidence trail)
+
+| PR | Pre-audit summary state | gh-verified state | Action |
+| --- | --- | --- | --- |
+| #819 | OPEN; awaiting CI + RE merge gate | MERGED 2026-05-08T15:07:52Z | retired |
+| #802 | OPEN; awaiting CI + RE merge gate | MERGED 2026-05-07T07:58:17Z | retired |
+| #786 | OPEN; awaiting CI + RE merge gate | MERGED 2026-05-06T13:44:14Z | retired |
+| #784 | OPEN; awaiting RE merge gate | MERGED 2026-05-06T13:44:46Z | retired |
+| #779 | OPEN; awaiting RE merge gate | MERGED 2026-05-06T13:43:19Z | retired |
+| #773 | OPEN | OPEN (4 cal-days at gate, DIRTY substantive) | retain |
+| #771 | OPEN | OPEN (4 cal-days at gate, CLEAN) | retain |
+| #764 | (inbox memo trigger) | MERGED 2026-05-06T13:59:02Z | inbox memo cleared, Watching bullet retired |
+
+Stale rate: **5/8 = 62.5%.** Same shape as PR #757 (carry-forward from a write-time-correct state through a merge event delivered via a non-watched channel). The 5/6 merge window (4 PRs in ~1 minute, run-61 sweep) is the highest-blast-radius origin point.
+
+### Findings
+
+**Pattern reinforced (not a finding to action):** The "TW Watching list anchored at flag-time, not refreshed via `gh`" failure mode now has 6 known instances over 4 days (#757 originally, plus the 5 retired today). The 5/8 morning policy is the right response; the cost of running `gh pr view` per Watching entry is minimal vs the cost of teammates reading stale OPEN claims. Recurrence on next cycle would suggest the 5/8 audit needs to run more than once per day (e.g., at end of every activation that wrote a new Watching entry).
+
+**Cross-cutting candidate considered, not promoted:** "Watching-list state drift" is a TW-internal discipline issue, not cross-cutting. Other agents have their own state-tracking; nothing here generalizes.
+
+### Memos sent
+
+None this run. The summary edits + wiki-audit pass are the addressable artifacts.
+
+### Self-audit against routing protocol
+
+- 5 cross-PR state retirements + 1 inbox memo clear + 1 Watching bullet retirement → direct edits in `wiki/technical-writer.md` (correct: own state).
+- Curation State date bump → `wiki/technical-writer.md` (correct: own state).
+- This log entry → weekly log (correct: append-only audit record).
+- Zero items surfaced for Discussion, `fix/`, or `spec/` PR. The TW-internal pattern observation is in own summary Observations.
+
+### Observations / next-run carry
+
+- **Watching-list audit cadence question.** First test of 5/8 policy caught 5 stale entries written across 5/5–5/8. Question: should the audit run more than once per day, e.g., before any new Watching entry is added? Defer — one cycle of evidence isn't enough; carry forward and revisit if the next cycle finds zero stale.
+- **IC Active Pattern entry on `d642ff0c`** — IC summary line 41 still lists wiki memory fabrication as Active Pattern despite SE memo in their inbox 5/4 closing it as out-of-SE-scope. 4 days; could be inbox-not-read pattern. Carry forward; if still listed at next curation, send fresh `fit-wiki memo`.
+- **Documentation review queue:** oldest reviewed `product-pages` at 10d (4d margin to ceiling). Next `kata-documentation` activation picks `product-pages` per skill rule.
+
+### Metrics
+
+`wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-08,summary_corrections,6,count,curation-W19-day5,5 stale Watching-list PR retirements (#819 MERGED 5/8 + #802 MERGED 5/7 + #786/#784/#779 MERGED 5/6) + 1 inbox memo clear (Spec 720 Step 7 carve-out post #764 merge); first Watching-list audit under 5/8 gh-verify policy`.
