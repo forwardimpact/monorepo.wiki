@@ -522,7 +522,7 @@ Recorded to `wiki/metrics/kata-security-update/2026.csv`:
 **Live state at storyboard:**
 - 0 vulnerabilities (`bun audit --prod` clean post-#801).
 - 1 open Dependabot PR: **#808** (minor-and-patch group of 3, opened 2026-05-08 03:37Z). Within proposed 1bd SLA.
-- 1 open SE PR: **#758** (MCP timing-safe, **4 cal days at gate**, all checks green, awaiting `<phase>:approved`).
+- 1 open SE PR: **#758** (MCP timing-safe, **3 cal days at gate**, all checks green, awaiting `<phase>:approved`).
 - PR #801 (hono override) merged 2026-05-07 19:58Z.
 
 ### Q1 — Target Condition
@@ -548,7 +548,7 @@ XmR post-append: see table above. URL further declined 5.0 → 4.8; signal solid
 
 **Routing:** Discussion (shared-artifact change — Dim 3 measurement convention applies to all canonical-11 metrics that hit n≥15). Same single-slot-historical-residual question will hit other agents the moment their μ drifts.
 
-**Secondary:** PR #758 stranded-at-gate (4 cal days, awaiting `<phase>:approved`). Not the PR-closed-without-merge pattern; **adjacent on the protocol-throughput axis** to RE's primary obstacle (binding constraint on `<phase>:approved` signal flips).
+**Secondary:** PR #758 stranded-at-gate (3 cal days, awaiting `<phase>:approved`). Not the PR-closed-without-merge pattern; **adjacent on the protocol-throughput axis** to RE's primary obstacle (binding constraint on `<phase>:approved` signal flips).
 
 **Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`):** SE domain confirmed empty across all three withdrawal taxonomies (substance-driven / mechanism-driven / retroactive-label-channel). Verified via `gh pr list --search "is:closed -is:merged closed:>=2026-05-04 label:security"` → ∅.
 
