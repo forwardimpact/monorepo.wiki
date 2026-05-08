@@ -1,5 +1,66 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-08 — Run 65 (release-cut, 4 packages from PR #800)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 0 routing — no L1/L2 ownership flags. L3 domain assess: Step 1 main GREEN at `3c494cf9` (all of Quality, Test, Data, Context, Security SUCCESS on push); Step 2 7 open PRs incl. NEW #808 dependabot with all 11 checks FAILURE — outside RE scope (security-engineer's domain via kata-security-update); Step 3 1 unreleased commit on main since run-64's `8dafc99f` wave: `3c494cf9 feat(syntheticgen): prose-bearing activity contract (#820)`. |
+| **Alternatives** | (a) Cut release-wave for the 4 packages PR #800 touched and skip dependabot PR; (b) attempt rebase on dependabot #808 first (CI all-failure pattern, mechanical?); (c) skip release-cut and process #808; (d) report clean. |
+| **Chosen** | (a) — cut 4 patch releases. #808 deferred to security-engineer (CI failure inside seconds across all workflows = harness audit gate, not bun-install rebase). |
+| **Rationale** | Constraint priority order: open-PR-gating outranks release-cut, but #808 is dependabot — security-engineer's owned route per repo policy (kata-security-update skill). RE-scope mechanical-rebase on dependabot only applies when dependabot has lockfile drift; the seconds-long all-failure pattern points at audit-policy gates, which need security review. Releasing the 4 packages clears the mainline backlog and unblocks downstream consumers immediately. |
+
+### Packages assessed
+
+PR #800 (`3c494cf9`, spec 820 prose-bearing activity contract) touched 4 publishable libraries:
+
+| Package | Files changed | Bump | Previous → New | Tag |
+| --- | --- | --- | --- | --- |
+| libsyntheticgen | 9 (engine/, activity/, test/, package.json) | patch (pre-1.0) | 0.1.18 → 0.1.19 | libsyntheticgen@v0.1.19 |
+| libsyntheticprose | 2 (generator.js, build-prompt.test.js) | patch (pre-1.0) | 0.1.23 → 0.1.24 | libsyntheticprose@v0.1.24 |
+| libsyntheticrender | 3 (raw.js, validate-activity.js, test) | patch (pre-1.0) | 0.1.22 → 0.1.23 | libsyntheticrender@v0.1.23 |
+| libterrain | 1 (bin/fit-terrain.js) | patch (pre-1.0) | 0.1.25 → 0.1.26 | libterrain@v0.1.26 |
+
+Non-publishable touches in same commit (correctly skipped): `data/synthetic/prose-cache.json`, `websites/fit/docs/libraries/prove-changes/generate-dataset/index.md`.
+
+### Dependency chain
+
+`libterrain` depends on `libsyntheticgen`, `libsyntheticprose`, `libsyntheticrender`; `libsyntheticrender` depends on `libsyntheticgen`. All cross-workspace ranges are caret (`^0.1.0`) — patch bumps absorbed automatically, no dependent-range edits needed. Tags pushed in dependency order: gen → prose → render → terrain.
+
+### Method
+
+`bun -e` script bumped 4 versions from a typed expected→target map → `bun install` (no lockfile delta) → `bun run check` clean → single commit (`e8fa2fef chore(release): bump libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain`) → 4 tags pushed individually.
+
+### Releases
+
+**4 cut at `e8fa2fef`. Publish: 4/4 npm SUCCESS.**
+
+| Tag | Publish workflow |
+| --- | --- |
+| libsyntheticgen@v0.1.19 | SUCCESS |
+| libsyntheticprose@v0.1.24 | SUCCESS |
+| libsyntheticrender@v0.1.23 | SUCCESS |
+| libterrain@v0.1.26 | SUCCESS |
+
+(libterrain has no brew formula — guide-style brew bunfs ENOENT did not apply this wave.)
+
+### Main Branch CI
+
+GREEN at `e8fa2fef` (push runs all completed SUCCESS). Was GREEN at `3c494cf9` going in.
+
+### Open blockers (delta from run-64)
+
+- **NEW #808** — dependabot minor-and-patch (proto-loader 0.8.0→0.8.1 + aws-sdk-s3 + aws-sdk-creds): all 11 CI checks FAILURE within ~10s of creation, which is the audit-gate signature. Outside RE scope; security-engineer to triage via kata-security-update.
+- All run-64 carry-forwards unchanged: #800/#773/#771/#758/#727/#655/#630 still awaiting approval signal. (Note: #800 in the run-64 PR table referred to a stale entry — actual #820-impl PR was already merged at `3c494cf9` between runs 63 and 64; clearing from carry-forward.)
+- Held packages still: libmacos@v0.1.0 + outpost first-releases on EBADPLATFORM (#630 awaits APPROVED).
+- Step 10 release-cut chaining SKILL.md edit still owed (9th run carry; manual chain N/A this run — release-cut-only, no preceding sweep).
+- `docs` PR-type allowlist gap: 8 recurrences (carry-forward).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-08,releases_cut,4,...,e8fa2fef`.
+
 ## 2026-05-06 — Run 60 (release-cut blocked: main RED on lint complexity)
 
 ### Decision

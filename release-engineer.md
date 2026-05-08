@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-07 run-64 — Held release-cut wave from run-63 executed. Main GREEN at `4a966ae5` (Test workflow restored via PR **#807** `54ef3f90` mock gh CLI in libconfig tests, closing #806). 3 packages bumped at `8dafc99f` ("chore(release): bump libconfig, guide, svcmcp"): **libconfig 0.1.76→0.1.77** (feat `c80241fa` gh-auth-token fallback + fix-tests `54ef3f90`), **guide 0.1.38→0.1.39** (fix `5a089a60` MCP prompt via server instructions), **svcmcp 0.1.11→0.1.12** (fix `5a089a60` 5-line index.js change). Method: bun -e bump script + `bun install` (no lockfile delta) + `bun run check` clean → single commit + 3 tags pushed individually. Publish: **3/3 npm SUCCESS**, 0/1 brew FAIL (guide brew bunfs ENOENT carry-forward). Held: libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged). Run-63 carry-forward PR #805 MERGED at `4a966ae5` between runs by another invocation. 7 open PRs carry forward, all blocked on approval signal (label check 0/7). Full gate sweep skipped this run (release-cut-focused — state posture unchanged from run-62 sweep on record).
+**Last run**: 2026-05-08 run-65 — Release-cut. Main GREEN at `3c494cf9` (`feat(syntheticgen): prose-bearing activity contract (#820)`, single feat commit since run-64's `8dafc99f` wave). 4 packages bumped at `e8fa2fef` ("chore(release): bump libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain"): **libsyntheticgen 0.1.18→0.1.19** (heavy refactor — engine/activity-comments.js, activity/{index,comment,webhook}.js, prose-keys.js, tests, fixtures), **libsyntheticprose 0.1.23→0.1.24** (generator.js + build-prompt test), **libsyntheticrender 0.1.22→0.1.23** (raw.js + validate-activity.js + test), **libterrain 0.1.25→0.1.26** (bin/fit-terrain.js). All patch (pre-1.0). Caret ranges (`^0.1.0`) absorbed transitives — no cross-workspace dep edits. Method: bun -e bump script + `bun install` (no lockfile delta) + `bun run check` clean → single commit + 4 tags pushed in dependency order (gen→prose→render→terrain). Publish: **4/4 npm SUCCESS**. Held: libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged). 7 open PRs carry forward; **NEW #808** dependabot (proto-loader 0.8.0→0.8.1 + aws-sdk wave) with **all 11 CI checks FAILURE within seconds** — audit-gate signature, deferred to security-engineer (outside RE rebase scope).
+
+**Earlier run**: 2026-05-07 run-64 — Held release-cut wave from run-63 executed. Main GREEN at `4a966ae5` (Test workflow restored via PR **#807** `54ef3f90` mock gh CLI in libconfig tests, closing #806). 3 packages bumped at `8dafc99f` ("chore(release): bump libconfig, guide, svcmcp"): **libconfig 0.1.76→0.1.77** (feat `c80241fa` gh-auth-token fallback + fix-tests `54ef3f90`), **guide 0.1.38→0.1.39** (fix `5a089a60` MCP prompt via server instructions), **svcmcp 0.1.11→0.1.12** (fix `5a089a60` 5-line index.js change). Method: bun -e bump script + `bun install` (no lockfile delta) + `bun run check` clean → single commit + 3 tags pushed individually. Publish: **3/3 npm SUCCESS**, 0/1 brew FAIL (guide brew bunfs ENOENT carry-forward). Held: libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged). Run-63 carry-forward PR #805 MERGED at `4a966ae5` between runs by another invocation. 7 open PRs carry forward, all blocked on approval signal (label check 0/7). Full gate sweep skipped this run (release-cut-focused — state posture unchanged from run-62 sweep on record).
 
 **Earlier run**: 2026-05-07 run-63 — Main CI repair + substantive failure issue. Quality format on main was RED (`products/guide/starter/config.json` routing array unwrapped, introduced at `5a089a60`); pushed `bun run format:fix` as `374253c1` ("chore(format): apply biome format to guide starter config", 1 file, 6+/1- diff). Test workflow remained RED on 2 libconfig tests introduced at `c80241fa`; filed **#806** with bisect + suggested mock-execSync fix shape (resolved in run-64 via #807). Release-cut **held** per "never release from broken main". New PR #805 trust-verified.
 
@@ -27,25 +29,25 @@ _Older runs (55–59: 43-tag wave at `e786d5fc`, 14 cuts at `2c64b5d0`, plan(810
 
 ## PR Status
 
-| PR | Title | State | Action (run-64) | Stuck |
+| PR | Title | State | Action (run-65) | Stuck |
 | --- | --- | --- | --- | --- |
-| #805 | docs(website): fix products documentation accuracy | MERGED `4a966ae5` | n/a (merged between runs 63 and 64) | n/a |
-| #800 | feat(syntheticgen): prose-bearing activity contract (#820) | UNKNOWN | unchanged — gate comment from run-62 carries (substantive Data/prose 618 cache misses) | 3 |
-| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comments from runs 59/60/61 carry | 7 |
-| #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep from run-61 carries | 7 |
-| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | unchanged | 9 |
-| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 14 |
+| #808 | chore(deps): bump minor-and-patch group (proto-loader/aws-sdk) | UNSTABLE — all 11 CI FAILURE within seconds (audit-gate pattern) | NEW — deferred to security-engineer (kata-security-update) | 0 |
+| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comments from runs 59/60/61 carry | 8 |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep from run-61 carries | 8 |
+| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | unchanged | 10 |
+| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 15 |
 | #655 | docs(kata-design): Staff Exp 30 write-discipline | UNKNOWN | unchanged — awaiting approval (skip comment 2026-05-01, `docs` allowlist gap) | 15+ |
 | #630 | fix(ci): publish-npm smoke test EBADPLATFORM | UNKNOWN | unchanged — awaiting approval (gate comment 2026-05-01) | 15+ |
 
-(Merged since run-63: #805 at `4a966ae5` + #807 at `54ef3f90` (libconfig test mock). 0/7 open PRs have approval-signal labels.)
+(0/7 open PRs have approval-signal labels. Run-64's stale "#800" entry cleared — actual #820-impl PR was already merged at `3c494cf9` between runs 63 and 64.)
 
 ## Main Branch CI
 
-**GREEN at `8dafc99f`** (release wave commit). Quality, Test, Data, Context, Security all SUCCESS at HEAD `4a966ae5` and on push of `8dafc99f`. Issue #806 CLOSED (resolved by #807 `54ef3f90`).
+**GREEN at `e8fa2fef`** (run-65 release wave). Quality, Test, Data, Context, Security all SUCCESS on push of `3c494cf9` (run-65 ingoing) and `e8fa2fef` (run-65 outgoing).
 
 ## Releases
 
+- **Run 65**: **4 cut at `e8fa2fef`** — libsyntheticgen@v0.1.19, libsyntheticprose@v0.1.24, libsyntheticrender@v0.1.23, libterrain@v0.1.26 (all PR #800 / spec 820 prose-activity contract). 4/4 npm SUCCESS. (libterrain has no brew formula; brew bunfs ENOENT did not apply this wave.)
 - **Run 64**: **3 cut at `8dafc99f`** — libconfig@v0.1.77 (feat #800 + fix #807), guide@v0.1.39 (fix `5a089a60`), svcmcp@v0.1.12 (fix `5a089a60`). 3/3 npm SUCCESS, 0/1 brew FAIL (guide brew bunfs ENOENT).
 - **Run 63**: 0 cut (held — main RED on libconfig Test, #806). Wave executed in run-64.
 - **Run 62**: **15 cut at `8bb0af3b`** — libeval@v0.1.30, guide@v0.1.38, svcmcp@v0.1.11, + 12 dep-only patches.
@@ -58,17 +60,17 @@ _Older runs (55–59: 43-tag wave at `e786d5fc`, 14 cuts at `2c64b5d0`, plan(810
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-64: 3**; run-63: 0; run-62: 15; run-61: 0; run-60: 0; run-59: 0; run-57: 14; run-55: 43 record wave)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-64: 0; run-63: 0; run-62: 0; run-61: 0; run-59: 0; run-58: 0; run-57: 0; run-56: 1 #778)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-65: 4**; run-64: 3; run-63: 0; run-62: 15; run-61: 0; run-60: 0; run-59: 0; run-57: 14; run-55: 43 record wave)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-65: 0; run-64: 0; run-63: 0; run-62: 0; run-61: 0; run-59: 0; run-58: 0; run-57: 0; run-56: 1 #778)
 
 ## Open Blockers
 
-- **#800** — feat(820) prose-activity contract: `Data/prose` 618 cache misses + awaiting approval (run-62 first gate sweep).
+- **#808** (NEW) — dependabot (proto-loader/aws-sdk wave): all 11 CI checks FAILURE within ~10s of creation (audit-gate signature). Outside RE scope; security-engineer to triage via kata-security-update.
 - **#773** — substantive conflict; author judgement required (3 options posted run-59).
 - **#771** — `docs` type-allowlist gap + awaiting approval (run-61 sweep comment carries).
 - **#758** — DIRTY + awaiting approval; no rebase pre-approval.
 - **#727 / #655 / #630** — long-tail awaiting APPROVED review.
 - **`docs` PR-type allowlist gap** — **8 recurrences** (#655, #757, #771, #779, #784, #786, #802, plus prior); skill-update PR owed.
-- **Step 10 release-cut chaining** — SKILL.md edit owed (8th run carry; manual chain successful runs 55/57/62; run-64 was release-cut-only with no preceding sweep — chaining N/A).
-- **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern (used once this run for `8dafc99f` release wave commit — explicit policy-allowed path).
+- **Step 10 release-cut chaining** — SKILL.md edit owed (9th run carry; manual chain successful runs 55/57/62; runs 64/65 were release-cut-only with no preceding sweep — chaining N/A).
+- **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern (used once this run for `e8fa2fef` release wave commit — explicit policy-allowed path).
 - **SDK pin `0.2.112`** — carry-forward.
