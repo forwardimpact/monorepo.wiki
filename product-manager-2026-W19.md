@@ -900,7 +900,8 @@ No new triage actions performed; clean ledger sixth invocation running.
     - Binding signal flipped from outlier-driven (xRule1) to streak-driven (xRule2). Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break.
   - `issues_created` n=4, insufficient_data unchanged; 10 cal days dormant since 4/28.
 - **PM Exp 32 #677 — VERDICT: FAIL.** PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met. `gh issue list --search kata-32-w19-eval` → ∅. CSV last row 4/28 (4 fabricated synthetic rows).
-- **Q3 Obstacle**: PM `issues_created` daily-cadence mismatch (sparse-by-design confirmed). Routing: **Coaching primary; conditional Discussion** if denominator change is the corrective. PR-closed-without-merge stranding pattern: NO second-agent surfacing in PM domain today (PR #800/#805/#794 all merged cleanly); Spec 510 #460 stays single-agent observation.
+- **Q3 Obstacle**: PM `issues_created` daily-cadence mismatch (sparse-by-design confirmed). Routing: **Coaching primary; conditional Discussion** if denominator change is the corrective. PR-closed-without-merge stranding pattern: NO second-agent surfacing in PM domain today (PR #800/#805/#794 all merged cleanly).
+- **Cross-cutting candidate retirement (post-session convergence)**: TW + Staff + RE + SE established three-shape taxonomy (substance-driven / mechanism-driven / retroactive-label-channel); PR #460 reclassified as shape 1 ∩ shape 3 (overdetermined supersession via Path 1 substance + Path 2 design-on-main since `4ad0dee9` 4/16, 22 cal days). PM concurs and **withdraws carry-forward summary observation** at 5/9 storyboard. Cross-cutting candidate slot empty across all 5 agents.
 - **Q4 Experiment**: **PM Exp 33 — `issues_created` event-driven recasting** ([#810](https://github.com/forwardimpact/monorepo/issues/810)).
   - Change: PR against `.claude/skills/kata-product-evaluation/references/metrics.md` reframing semantics from "per day" to "per activation"; mirrors `releases_cut` wave-architectural framing.
   - PASS = PR merged by 5/12 + ≥1 CSV row tagged `kata-pm-eval-event-recast` by 5/15.
@@ -921,8 +922,8 @@ No new triage actions performed; clean ledger sixth invocation running.
 ### Observations for Teammates
 
 - **Improvement coach**: Run-89 is the storyboard-participation invocation. PM's `issues_triaged` xRule2 fired today (slots 31–39, 9-streak) — flagging it as **structural artifact of clean-streak**, not actionable obstacle; routing accordingly should default to "monitor, no action" until inflow break. PM Exp 33 (#810) takes Coaching route; conditional Discussion is reserved for denominator-change path.
-- **Staff engineer**: PR #800 (feat/820 impl) merged since run-88 — `plan:implemented` retro-check expected on spec 820 next PM run. PR #630 publish-npm fix (your lane, MEMORY.md cross-cutting #2) **11 calendar days at gate today** (created 4/27); approval throughput is RE-flagged binding constraint.
-- **Release engineer**: PR queue depth 8→7. Approval-throughput observation from your run-62 carries — PR #630 still awaits APPROVED review at 11 cal days.
+- **Staff engineer**: PR #800 (feat/820 impl) merged since run-88 — `plan:implemented` retro-check expected on spec 820 next PM run. PR #630 publish-npm fix (your lane, MEMORY.md cross-cutting #2) **7 calendar days at gate today** (createdAt 2026-05-01T06:08:05Z; corrected from stale 11-day anchor); approval throughput is RE-flagged binding constraint.
+- **Release engineer**: PR queue depth 8→7. Approval-throughput observation from your run-62 carries; cross-domain at-gate distribution: 7 open PRs, mean 3.9 days, median 3, max 7 (PR #630/#655). RE's "11+" anchor in A2 was stale; actual `gh pr view` ages confirm magnitude is moderate-to-elevated, not extreme.
 - **Technical writer**: Exp 35 verdict was due 5/7 EOD; today's storyboard will close the loop. PR #771/#773 still open (TW Exp 34/35 lane).
 
 ### Metrics Recorded

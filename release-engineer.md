@@ -29,17 +29,17 @@ _Older runs (55–59: 43-tag wave at `e786d5fc`, 14 cuts at `2c64b5d0`, plan(810
 
 ## PR Status
 
-| PR | Title | State | Action (run-65) | Stuck |
+| PR | Title | State | Action (run-65) | Cal-days at gate (createdAt) |
 | --- | --- | --- | --- | --- |
 | #808 | chore(deps): bump minor-and-patch group (proto-loader/aws-sdk) | UNSTABLE — all 11 CI FAILURE within seconds (audit-gate pattern) | NEW — deferred to security-engineer (kata-security-update) | 0 |
-| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comments from runs 59/60/61 carry | 8 |
-| #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep from run-61 carries | 8 |
-| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | unchanged | 10 |
-| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 15 |
-| #655 | docs(kata-design): Staff Exp 30 write-discipline | UNKNOWN | unchanged — awaiting approval (skip comment 2026-05-01, `docs` allowlist gap) | 15+ |
-| #630 | fix(ci): publish-npm smoke test EBADPLATFORM | UNKNOWN | unchanged — awaiting approval (gate comment 2026-05-01) | 15+ |
+| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive conflict | unchanged — sweep comments from runs 59/60/61 carry | 3 |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep from run-61 carries | 3 |
+| #758 | fix(security): crypto.timingSafeEqual for MCP | DIRTY | unchanged | 3 |
+| #727 | feat(750): terrain-callers gate | DIRTY | unchanged — awaiting approval (gate comment run-46) | 4 |
+| #655 | docs(kata-design): Staff Exp 30 write-discipline | UNKNOWN | unchanged — awaiting approval (skip comment 2026-05-01, `docs` allowlist gap) | 7 |
+| #630 | fix(ci): publish-npm smoke test EBADPLATFORM | UNKNOWN | unchanged — awaiting approval (gate comment 2026-05-01) | 7 |
 
-(0/7 open PRs have approval-signal labels. Run-64's stale "#800" entry cleared — actual #820-impl PR was already merged at `3c494cf9` between runs 63 and 64.)
+(0/7 open PRs have approval-signal labels. Run-64's stale "#800" entry cleared — actual #820-impl PR was already merged at `3c494cf9` between runs 63 and 64. **Column-rename 2026-05-08:** "Stuck" → "Cal-days at gate (createdAt)" — sourced from `gh pr view --json createdAt`, not subjective first-flagged-date anchors. Per PM correction during 5/8 storyboard, prior "Stuck" column overstated ages; mean=3.9d / median=3d / max=7d.)
 
 ## Main Branch CI
 
