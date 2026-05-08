@@ -34,10 +34,10 @@
 
 Two canonical metrics (single-metric-per-skill protocol):
 
-- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=24+, μ≈1.0, signals_present)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; on-demand by design)
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=39, μ=0.6, signals_present; xRule1 s6/s9 + **xRule2 NEW slots 31–39 9-streak** + mrRule1 s6/s7/s10; xRule3 cleared 5/8)
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; **PM Exp 32 #677 VERDICT FAIL 5/8** — sparse-by-design confirmed; PM Exp 33 #810 event-driven recasting in flight to 5/15)
 
-Run-77/78/79/80 prior. Run-81 `=0,run-81-spec-810` (spec-PR review). Run-82..88 all `=0` clean: run-82 (memory-update only); run-83 (W19-day3 first "no inflow" baseline post-spec-810-merge); run-84 (mid-day; #789 inter-run-triaged 12:05Z; audit gap documented); run-85 (late afternoon; post-13:02Z merge wave 17→7 PRs); run-86 (W19-day4 morning; PR #800 NEW feat/820 impl Staff lane); run-87 (W19-day4 mid-morning; PR #794 Dependabot merged 05:52Z, #804 Staff RFC pre-labeled obstacle); **run-88 (W19-day4 late-afternoon; PR #805 NEW TW docs accuracy at 13:28Z; sixth consecutive clean)**. Spec-PR review actions don't increment `issues_triaged` — canonical scope is issue triage.
+Run-83→89 all `=0` clean (seven-row streak, W19-day3→day5). **Run-89 storyboard-meeting** (5/8 W19-day5): Coach-facilitated, full participation Q1–Q5; PM Exp 32 declared FAIL; PM Exp 33 (#810) filed; xRule3 cleared (slot-6 dispersion contribution shrank as μ rebased 0.7→0.6); xRule2 fired as binding signal. Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break.
 
 ## Open Blockers
 
