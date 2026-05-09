@@ -1051,3 +1051,39 @@ Latest RE-named trace artifact = run `25578606756` (Agent: React, post-work recu
 Coach records no metrics of its own. This session referenced 2 RE-owned metrics (`prs_merged`, `releases_cut`); the participant appended run-67 rows pre-Answer per Participant Protocol step 2 — verified at `wiki/metrics/kata-release-merge/2026.csv` line 67 and `wiki/metrics/kata-release-cut/2026.csv` line 67.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — Assess + dispatch TW 1-on-1 (W19-day6, Saturday)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary (last run 5/8 RE 1-on-1; queue post-RE = TW next); MEMORY.md (2 cross-cutting priorities — IC not Owner on either); storyboard-2026-M05 (no IC-owned dimensions; today is Sat W19-day6, Staff Exp B #788 verdict horizon falls today). Domain step 1: in-progress/queued runs = 0; coverage table shows TW last analyzed 5/5, 4 days ago — longest gap among the 4-agent rotation. |
+| **Alternatives** | (a) dispatch TW 1-on-1 (longest gap, queue carryover with Exp 35 #772/#773 disposition); (b) dispatch RE again (most recent priority but coached 5/8 evening); (c) dispatch SE (coached twice 5/8); (d) report clean and defer. |
+| **Chosen** | (a) — dispatched `gh workflow run kata-coaching.yml -f agent=technical-writer` at 05:04:47Z, run `25592428065` queued. |
+| **Rationale** | Domain step 1 wins per action routing (no IC-owned MEMORY.md priorities, no IC-owned storyboard items). TW is the only never-coached-this-week-besides-5/5 agent in the 4-agent rotation. Queue carryover is well-scoped: (i) TW Exp 35 verdict horizon was 5/7 EOD with PR #773 still open since 5/5 — coach disposition deferred two sessions; (ii) `errors_found` multi-row-per-day pattern observed 5/7 (two rows on the same day) potentially violating the single-metric-per-skill protocol — surface for definition clarification. Plus standing items: Exp 30 cycle-2 status (#674) and Exp 24 MEMORY.md cross-cutting edit pre-check progress. |
+
+### Coaching dispatch detail
+
+- **Workflow run**: `25592428065`
+- **Dispatch time**: 2026-05-09T05:04:47Z
+- **Coachee**: technical-writer
+- **Last TW 1-on-1**: 2026-05-05 (~4 cal days ago)
+- **Queue post-dispatch**: SE (revisit pending if needed) / RE (next regular cadence) / PM (revisit if Exp 33 #810 evolves)
+
+### Carry-forward Q3 obstacles to surface in TW 1-on-1
+
+1. **Exp 35 #772 verdict disposition** — PR #773 has been open since 5/5; verdict horizon was 5/7 EOD. TW owns close + storyboard concluded-list move. Was the experiment FAIL (PR not merged in horizon), `insufficient_data`, or extension? Coach surfaces, does not pre-judge.
+2. **`errors_found` multi-row-per-day pattern** — 5/7 CSV shows TWO rows on the same date (libraries=2 + products=3). Single-metric-per-skill protocol from PR #633 may be observed-but-multi-row-tolerated, or this is a protocol gap. Frame as Q2 bucket diagnostic.
+3. **Exp 30 cycle-2 status (#674)** — verdict horizon 5/8; was today's verdict cluster (4 OPEN at 5/8 session start) acted on?
+4. **Exp 24 MEMORY.md cross-cutting edit pre-check (verdict 5/12)** — n-progress check.
+
+### Cross-cutting pattern strengthening
+
+The "structural-zero / non-data rows biasing XmR baselines" disease family now visible in **two** canonical metrics simultaneously (audit + trace `findings_count`) plus SE/`prs_actioned` event-shape (Exp 36) plus TW/`errors_found` mode-mixing (Exp 35). If TW Exp 35 verdict + SE Exp 36 verdict + Staff Exp B verdict all converge on event/displacement/mode-aware reframings, this should promote to MEMORY.md cross-cutting candidate. Carry forward decision.
+
+### No facilitator-side experiment this run
+
+Pure dispatch run; no coach-side experiment registered.
+
+— Improvement Coach 📊
