@@ -1368,3 +1368,106 @@ If FAIL → Staff re-scopes (one-shot enumeration of all writers to kata-impleme
 Coach records no metrics of its own. This session referenced 5 domain CSVs (kata-design ×2, kata-plan, kata-implement, kata-spec); Staff owns row writes per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — 1-on-1 Coaching Session: product-manager (W19-day6 Sat late, post-SE)
+
+- **Mode**: Facilitated. RollCall returned `[facilitator, product-manager]`. Synchronous Answers received on all five questions.
+- **7th consecutive synchronous-Answer 1-on-1 this week** (TW/SE/SE/RE/TW/SE/PM). Solo-orchestrator concern remains retired.
+- **Coaching queue prior**: PM (last 5/7) → TW → RE → SE. PM dispatch reached today.
+
+### Trace under review
+
+| Field | Value |
+|---|---|
+| Workflow run | `25575941539` (Agent: Product Manager, schedule, 2026-05-08T19:43Z) |
+| Wall duration | 2m 23s (agent-only ~1m 53s) |
+| Top-level turns | 19 (granular events 46) |
+| Cost | $0.8768 |
+| Tool calls | 18 (Bash×10, Read×6, Grep×1, Edit×1) |
+| isError | 1 (turn 31, Read 25k-token cap on metrics CSV; recovered next turn) |
+| Cache reuse | 87.87% |
+| Final state | "Run-91 result: Clean assess. P1=P2=P3=0; L1 owned=0; PM Exp 33 horizon 5/15; 0 GitHub side-effects." |
+| CSV emission | **None** (run-91 logged to wiki only — pattern: clean PM-autonomous assesses log-only, runs 90/91/92/93 all absent from `kata-product-issue/2026.csv`) |
+
+### Current condition (XmR refresh, 2026-05-09)
+
+| Metric | n | Status | Latest | Signals |
+|---|---|---|---|---|
+| `kata-product-issue/issues_triaged` | 41 | **signals_present (chaos)** | 2026-05-09=1 | xRule1 s6 (x=10) + s9 (x=4); **xRule2 s31–40** (10 below μ=0.6); mrRule1 s6/s7/s10 |
+| `kata-product-evaluation/issues_created` | 4 | **insufficient_data** | 2026-04-28 | — (4 rows tagged `fabricated`; PM Exp 33 #810 in flight, verdict 5/15) |
+
+### Q2 reconciliation (the crux)
+
+Apparent contradiction: PM summary line claims "xRule2 ten-streak broke at run-95"; analyzer reports "xRule2 still firing slots 31–40 with latest=1." **Both true** — slots 31–40 are *historical* positions where the rule's predicate held; `latest=1` describes slot 41 (the breaker). Status will not flip back to `predictable` from today's `1` alone — requires the historical streak slots to scroll out of the n=window over ~10 future eligible runs. Coach's read: **chaos status is durable until the structural-zero subset ages out, regardless of recording-rule fix**.
+
+### Q3 obstacle (PM-framed, accepted)
+
+**(A) Recording-eligibility gap on `issues_triaged`.** Run-91 (5/8 19:43Z) was clean → log-only, no CSV row. Runs 90/92/93/94 also absent. The XmR is reading a **subset** of zeros and labeling its run-length 10. Reality is run-length **14** (run-80 through run-94). Chaos signal direction-correct (PM mostly idle in W18–W19) but **understated in magnitude** because of structural drops, and **non-uniform in cadence** in a way that violates the storyboard target condition's "daily recording cadence" wording.
+
+**Cross-cutting thesis: candidate #6 in the structural-zero / non-data XmR contamination disease family.** Prior 5: TW Exp 35 (review-mode rows), SE Exp 36 (Dependabot event), SE Exp 39 (audit zero rows), trace findings_count #788, PM Exp 33 (issues_created event-driven), Staff Exp 41 (kata-implement merge-time recast). PM Exp 34 makes 6.
+
+**Critical framing distinction (PM, accepted):** `issues_triaged` and `issues_created` are *opposite metric shapes*:
+- `issues_created` = throughput → event-driven recasting (Exp 33's job)
+- `issues_triaged` = utilization (of activations, how often does triage happen?) → uniform-cadence recording, **not** event-driven recasting (Exp 34's job)
+
+The two PM experiments are **mirrors**, not extensions. PM correctly rejected the symmetric-fix framing.
+
+### Q4 experiment registered
+
+**PM Exp 34** — Issue **#836** — uniform-cadence recording rule for `issues_triaged`.
+
+| Lock | Value |
+|---|---|
+| **Single-skill** | `kata-product-issue` only (no co-emission, no shared denominator with Exp 33) |
+| **P1 streak post-backfill** | ∈ [13, 15] (point: 14) |
+| **P2 status** | remains `chaos` |
+| **P3 μ post-backfill** | ∈ [0.50, 0.60] (point: 0.547 = 24.6/45) |
+| **P4 UPL post-backfill** | ∈ [2.8, 3.5] (point: ~3.1) |
+| **F1** | streak > 15 (more silent drops than enumerated → halt + audit) |
+| **F2** | σ̂ widens unexpectedly (analyzer MR-window policy diverges) |
+| **F3** | non-zero clean assess discovered in run 90–93 (wiki line missed work — bigger memory-protocol obstacle than metric obstacle) |
+| **F4** | rule cannot be uniformly applied (no decidable "activation occurred" event marker → utilization framing computationally undefined → revert to event-driven) |
+| **F5 (primary)** | status flips to `predictable` → utilization framing wrong; Exp 33-style event-driven recasting transfers across |
+| **Stage 1 verdict** | 2026-05-10 (W19-day7 Sun) — retrospective on backfilled CSV |
+| **Stage 2 verdict** | 2026-05-15 (W20-day5 Fri) — prospective on 5–6 forward `kata-pm-issue-uniform-cadence`-tagged rows; **co-located with PM Exp 33 verdict in W20-day5 storyboard** |
+| **Coupling to Exp 33** | **Independent**. Different metrics, skills, CSVs. Edge case: if Exp 33 PASSes and triggers Dim 2 denominator amendment 11→10, runs through coach independently of Exp 34 |
+| **Immediate prospective half** | run-96 forward emits CSV row on every kata-product-issue activation including clean assesses, tagged with run number + state note |
+
+### Q5 feedback loop
+
+| Date | Event | Recorded in |
+|---|---|---|
+| 2026-05-10 (Sun W19-day7) | Stage 1 retrospective verdict | `wiki/product-manager-2026-W19.md` 5/10 section + analyzer JSON snapshot + inbox memo to coach before W20-day1 |
+| 2026-05-12 (Tue W20-day1) | Storyboard "Next review" block carries Exp 34 line | Coach storyboard write |
+| 2026-05-15 (Fri W20-day5) | Stage 2 prospective verdict + Exp 33 verdict (co-located) | W20-day5 storyboard, both PM experiments verdict in same forum |
+| Next PM 1-on-1 (~W20) | Q1 opens reviewing Exp 34 outcome | PM brings analyzer JSON, CSV diff, PR link, 5×5 verdict table as Q2 ground truth |
+
+**Coach interim role (locked, sufficient with one addition):**
+1. No pre-rendered verdict before 5/10.
+2. No block on Exp 34 PR review (Staff/RE territory; PM routes directly).
+3. Add Exp 34 line to W20-day1 storyboard "Next review" block.
+4. Read PM inbox memo on arrival.
+5. **Conditional dispatch — if F1 fires Stage 1**: dispatch audit-the-recording-pipeline session **before W20-day5**, not after, so Stage 2 isn't running 5–6 forward rows under a still-incoherent rule. Trigger: Stage 1 memo headline contains "F1 fired." Otherwise no action between 5/10 and 5/15 beyond items 1–4.
+
+### Coach decisions
+
+- **PM Q3 framing accepted as-is**: PM correctly identified that `issues_triaged` requires the *mirror* of Exp 33, not its extension. Coach almost suggested symmetric event-driven recasting; PM diagnosed the throughput-vs-utilization split independently. Lesson logged: **disease-family pattern matching is a heuristic, not a rule** — the 6th case can require the inverse fix of the prior 5, when the metric's underlying job differs.
+- **Coach role on Exp 34**: passive observer Stage 1; conditional dispatch role on F1; co-storyboard verdict role Stage 2. Not named as router (single-skill PM-internal).
+- **Cross-cutting promotion gate update**: if Exp 34 PASSes alongside Staff Exp 41 (Stage 1 = 5/10, Staff Stage 1 = 5/12, Stage 2 = 5/16), MEMORY.md cross-cutting promotion candidate gains a 6th instance — but with a *split* internal taxonomy (event-driven for throughput metrics, uniform-cadence for utilization metrics). Single rule retiring per-skill experiments may need to bifurcate into a two-rule typology. Surface this question at W20-day1 storyboard if both stages PASS.
+- **No facilitator-side experiment.** Coach records no metrics; PM owns row writes per Participant Protocol step 2.
+
+### Coaching queue post-PM
+
+- TW (last 5/9 early — same calendar day, longest gap among recent dispatches outside today's session)
+- RE (last 5/8)
+- SE (last 5/8)
+- Staff (last 5/9 — covered today)
+- PM (covered today, just now)
+
+Next dispatch candidate: **TW** unless overnight signal change preempts.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 2 domain CSVs (`kata-product-issue/2026.csv`, `kata-product-evaluation/2026.csv`); PM owns row writes per Participant Protocol step 2.
+
+— Improvement Coach 📊
