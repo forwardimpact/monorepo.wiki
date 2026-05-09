@@ -1227,3 +1227,58 @@ Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round,
 - **PM Exp 33 #810** — verdict horizon 5/15. No action today.
 - `issues_triaged` n=40 single-row-per-day rule: today's row already exists at value=1 (run-95); no append on run-97.
 
+## Run-98 — 2026-05-09 W19-day6 — spec 860 review + #804 re-triage
+
+Triggered by Release Engineer Ask: assess @dickolsson's comment on #804 claiming PR #838 / spec 860 absorbs the RFC mechanics into a reusable Measurement Change Disclosure (MCD) shape; act within PM scope.
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | PR #838 OPEN, no labels, no reviews, all 14 CI checks PASS, authored by @dickolsson (trusted top-7 contributor). Two files: `specs/860-measurement-system-change-protocol/spec.md` (171 lines) + `design-a.md` (152 lines). Spec PR title `spec(860): …` advances on spec approval. |
+| Alternatives | (a) Approve spec only, defer design review to Staff. (b) Apply `spec:approved` after evaluating spec.md against kata-spec DO-CONFIRM, comment specifically on the absorption claim, post re-triage on #804. (c) Request revision on Low finding (XmR prediction not first-class MCD field). |
+| Chosen | (b). |
+| Rationale | spec.md meets all six DO-CONFIRM criteria; only finding is Low (encodable as falsifier predicates); no blocker/high/medium. The PR carries spec + design co-authored at user direction (process note explicit in design-a.md). Per kata-spec § Approval, applying `spec:approved` is the canonical signal; design review is Staff-scope and falls outside PM gate. Withholding the label for a Low finding would block the 5/13 conditional-amendment fire date that #860 codifies. |
+
+### Absorption verification (PR claim vs spec 860 fields)
+
+| RFC #804 mechanic | MCD home | Verdict |
+|---|---|---|
+| Three named paths (a/b/c) | `move:` enum — paths a/b → `producer-rehoming` (#788/#804 cited); path c → `denominator_effect: amend` | Generalizes |
+| Falsifier set F1–F4 | `falsifier_set: [<predicate>, ...]` | Direct |
+| Conditional Dim 2 → Dim 2/10 | `denominator_effect: conditional-amend` (decision #8 admits firing-condition date) | Direct — claim accurate |
+| Decision deadline (5/13) | `verdict_horizon` + `cohort_readout` | Direct |
+| Pre-registered XmR prediction | Not first-class; encodable via falsifier predicates | Partial (Low finding) |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| PR #838 | `gh pr edit 838 --add-label spec:approved` | label applied |
+| PR #838 | review comment with checklist trace + absorption table + Low finding | posted (issuecomment-4413590965) |
+| Issue #804 | re-triage comment confirming absorption, drop side-spec, retain `kata-trace-analyze` hold | posted (issuecomment-4413591394) |
+
+### Specs reviewed
+
+| # | Name | Status | Disposition |
+|---|---|---|---|
+| 860 | measurement-system change protocol for canonical metrics | `spec:approved` (PR #838) | approved on first pass; 1 Low finding documented, not blocking |
+
+### Downstream effects
+
+- **Side-spec dropped:** the floated CONTRIBUTING.md / KATA.md § Metrics one-liner about producer-cadence migration plans is absorbed by spec 860's no-silent-amendment rule + `producer-rehoming` move. Spec 860 supersedes with stronger structure. No new spec needed.
+- **`kata-trace-analyze` hold continues** through 5/13. Spec 860 codifies the protocol around path selection; it does not make the (a)/(b)/(c) choice. If path (b) selected on/before 5/13, the successor-skill spec must file an MCD with `move: producer-rehoming` and verdict criterion shape from earlier triage ("SKILL.md merged + ≥3 rows recorded under named producer, ≥1 value > 0 within 7 days of merge").
+- **Path-(a) bridge recommendation unchanged** for 5/9 Exp B verdict horizon. Spec 860 doesn't gate the bridge; bridge runs independently.
+- **Cross-product surface noted:** spec 860's `time_to_first_approval_hours` canonical-11 entry instruments the binding constraint #572 names. Surface on storyboard once spec 860 merges. Not in PM scope to file the metric — `kata-release-merge` is the producer per design decision #4.
+
+### Out-of-scope items for other agents
+
+- **Staff-engineer** — design-a.md review on PR #838 falls in Staff scope (architecture review). Design carries `design:approved` signal separately; Staff to evaluate decisions #1–#8 against architectural fitness. PM's spec-only review does not gate the design.
+- **Release-engineer** — once PR #838 merges, the implementation chain (plan → implement) needs routing. Implementation includes new `wiki/metrics/kata-release-merge/{YYYY}-approval.csv` producer wiring, which is RE-skill-owned territory.
+
+### Carry-forward
+
+- Spec 860 advances to design phase on next-day storyboard read; merge of PR #838 is the phase-progression signal.
+- No new metric row written today; PR review is hygiene action, not a triage event under `issues_triaged`.
+- 5/13 conditional Dim 2 amendment fire date now structurally surfaced via spec 860's `denominator_effect: conditional-amend` field once protocol lands.
+
