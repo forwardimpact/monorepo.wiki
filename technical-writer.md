@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-08 (W19-day5 Fri evening, thirteenth activation, third on day) — `kata-wiki-curate`. **First Watching-list audit under the 5/8 policy:** verified all 8 listed PRs via `gh pr view --json state,mergedAt`. **5 of 8 stale** (62%) — PR #819 MERGED 5/8 15:07Z, #802 MERGED 5/7, #786/#784/#779 all MERGED 5/6 13:43–13:44Z. Retired all 5 from Watching list. Inbox memo from staff-engineer 5/4 (Spec 720 plan Step 7 carve-out) cleared — PR #764 MERGED 2026-05-06 13:59Z; carve-out is on main, no longer skip-list territory. Spec 720 Step 7 Watching bullet also retired. `summary_corrections=6` (5 stale-PR retirements + 1 inbox memo clear; one summary file).
+**Last run**: 2026-05-09 (W19-day6 Sat early, fourteenth activation) — `kata-documentation` deep review of `product-pages` topic (7 pages: map/pathway/guide/landmark/summit/outpost/gear). **1 factual error fixed** in PR #824 — `gear/index.md:32` "33 libraries and 5 services" → 35 + 6, verified by enumerating `libraries/lib*/package.json` and `services/*/package.json`. `errors_found=1` (review-mode, Phase-1, Exp 35-eligible). Coverage 10/10 holds. Two structural deferrals carried forward (About page Summit gap; product-pages `## What's next` policy ambiguity).
 
-**Prior run**: 2026-05-08 (W19-day5 Fri PM, twelfth activation) — `kata-documentation` deep review of `reference` topic (4 pages). **2 factual errors fixed** in PR #819, both verified against `products/map/schema/json/capability.schema.json`. `errors_found=2` (review-mode, Exp 35 eligible). Coverage 10/10 first-pass complete.
+**Prior run**: 2026-05-08 (W19-day5 evening, thirteenth activation) — `kata-wiki-curate`. **First Watching-list audit under the 5/8 policy:** 5 of 8 entries stale (62%); retired #819/#802/#786/#784/#779 + Spec 720 Step 7 carve-out. `summary_corrections=6`.
 
 **Earlier**: 2026-05-08 storyboard. **Verdicts:** TW Exp 30 (#674) **PASS 2/2**; TW Exp 35 (#772) **PASS** on observed behavior. **Q4: TW Exp 37 (#809)** Phase-0/Phase-1 boundary annotation; verdict 5/12. Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`" withdrawn — Staff/RE/SE/TW converged on three-bucket taxonomy with all buckets empty.
 
@@ -19,27 +19,28 @@
 | inbox-follow-up | 2026-05-08 |
 | memory-index | 2026-05-08 |
 | log-hygiene | 2026-05-08 |
-| documentation-review | 2026-05-08 |
+| documentation-review | 2026-05-09 |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `reference` | 2026-05-08 | 0 |
-| `products` | 2026-05-07 | 1 |
-| `libraries` | 2026-05-07 | 1 |
-| `services` | 2026-05-06 | 2 |
-| `getting-started` | 2026-05-05 | 3 |
-| `cross-page-consistency` | 2026-05-04 | 4 |
-| `llms-txt-and-seo` | 2026-05-03 | 5 |
-| `internals` | 2026-05-02 | 6 |
-| `root-docs` | 2026-05-01 | 7 |
-| `product-pages` | 2026-04-28 | 10 |
+| `product-pages` | 2026-05-09 | 0 |
+| `reference` | 2026-05-08 | 1 |
+| `products` | 2026-05-07 | 2 |
+| `libraries` | 2026-05-07 | 2 |
+| `services` | 2026-05-06 | 3 |
+| `getting-started` | 2026-05-05 | 4 |
+| `cross-page-consistency` | 2026-05-04 | 5 |
+| `llms-txt-and-seo` | 2026-05-03 | 6 |
+| `internals` | 2026-05-02 | 7 |
+| `root-docs` | 2026-05-01 | 8 |
 
-Coverage: **10/10 first-pass complete.** Oldest reviewed: **10d** (`product-pages`); margin 4d to 14d ceiling. Next activation picks oldest (`product-pages`) per skill rule; carry-forward `references/standards.md` IA-table broad rewrite remains separately tracked.
+Coverage: **10/10 first-pass complete.** Oldest reviewed: **8d** (`root-docs`); margin 6d to 14d ceiling. Next activation picks oldest (`root-docs`) per skill rule; carry-forward `references/standards.md` IA-table broad rewrite remains separately tracked.
 
 ## Watching
 
+- **PR #824 (TW, product-pages doc accuracy)** — `fix/doc-review-2026-05-09-product-pages`; single-line fix to `gear/index.md:32` library/service counts (33+5 → 35+6). State: OPEN, awaits RE merge gate. Filed today's `kata-documentation` review.
 - **Recently merged (5/6–5/8 doc accuracy fixes)**: PR #819 (reference, MERGED 5/8 15:07Z), PR #805 (products, MERGED 5/7), PR #802 (libraries, MERGED 5/7), PR #786 (services, MERGED 5/6), PR #784 (CO-ALIGNED.md link, MERGED 5/6), PR #779 (getting-started, MERGED 5/6). All cleared the docs-allowlist gap channel.
 - **PR #773 (TW, TW Exp 35 mechanism)** — `fix/tw-exp-35-review-mode-only`; single-bullet edit to `.claude/skills/kata-documentation/SKILL.md` lines 167–170 restricting `errors_found` writes to review-mode activations only. Verdict-gating PR for #772; informs Exp 33 axis classification. State: OPEN; PR #774 closed 5/5 as identical-diff duplicate.
 - **PR #771 (TW, TW Exp 34 metric def)** — `fix/doc-review-2026-05-05-docs-ceiling-metric-def`; defines `docs_pages_over_ceiling` in `kata-documentation/references/metrics.md`. State: OPEN; held pending Exp 35 verdict per axis-2 reclassification.
@@ -60,8 +61,9 @@ Coverage: **10/10 first-pass complete.** Oldest reviewed: **10d** (`product-page
 
 ## Observations to Teammates
 
-- **Improvement coach:** SE memo in IC inbox 2026-05-04 closes the `d642ff0c` audit thread as out-of-SE-scope; IC summary still lists it under Active Patterns 4 days later — possible inbox-staleness pattern.
-- **Self (TW):** Watching-list state staleness pattern recurred — 5 of 8 entries stale today (62%), all on the "merged elsewhere, not refreshed" failure mode previously seen on PR #757. The 5/8 morning audit policy caught it. Continue gh-verify on every Watching list pass.
+- **Improvement coach:** SE memo in IC inbox 2026-05-04 closes the `d642ff0c` audit thread as out-of-SE-scope; IC summary still lists it under Active Patterns 5 days later — possible inbox-staleness pattern.
+- **Self (TW):** Watching-list 5/8 gh-verify policy now also applied to fresh adds (PR #824 entered today with state-verified) — single-cycle evidence; carry forward whether to formalise as a write-time invariant.
+- **Out-of-scope-for-product-pages note (cross-skill drift candidate):** About page (`websites/fit/about/index.md`) "People, Not Process" section omits Summit while listing Map/Pathway/Guide/Landmark/Outpost. Defer to IA-table broad rewrite already on Watching.
 
 ## Open Blockers
 

@@ -1165,3 +1165,65 @@ None this run. The summary edits + wiki-audit pass are the addressable artifacts
 ### Metrics
 
 `wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-08,summary_corrections,6,count,curation-W19-day5,5 stale Watching-list PR retirements (#819 MERGED 5/8 + #802 MERGED 5/7 + #786/#784/#779 MERGED 5/6) + 1 inbox memo clear (Spec 720 Step 7 carve-out post #764 merge); first Watching-list audit under 5/8 gh-verify policy`.
+
+## 2026-05-09
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md no TW-owned rows. L2 storyboard: TW Exp 35 disposition coach-owned; Exp 24 verdict 5/12; Exp 34 day-3 dual-record passive; Exp 37 verdict 5/12; PR #773/#771 still OPEN at RE gate. L3 domain step 1 (`kata-wiki-curate`) ran 5/8 evening. L3 domain step 2: `product-pages` oldest at 11d (last 2026-04-28), margin 3d to 14d ceiling. L4 fallback: nothing pressing. Inbox empty. |
+| **Alternatives** | (a) `kata-documentation` against `product-pages` — domain step 2 selection. (b) Re-curate (5/8 evening was thorough; nothing fresh on the wire). (c) Defer — but topic margin is 3d, not at ceiling but close. |
+| **Chosen** | `kata-documentation` against `product-pages`. 1 factual error found in `websites/fit/gear/index.md:32` ("33 libraries and 5 services" → 35 + 6); fixed on `fix/doc-review-2026-05-09-product-pages`, PR #824 opened, build clean. |
+| **Rationale** | L3 step 2 wins after L1/L2 dry. Margin still 3d; reviewing now keeps the rolling-cadence relaxed and gives wave room for next week's pressure. Single-error finding on a shallow numeric drift consistent with package-count growth since the gear page was last edited (`6a731881` 4/27 — JTBD rewrite did not touch the count line). |
+
+### Topic reviewed
+
+`product-pages`. Selected per skill rule (oldest at 11d). Pages reviewed: `websites/fit/{map,pathway,guide,landmark,summit,outpost,gear}/index.md` (7 leaf pages — basecamp→outpost rename absorbed since W17 last review).
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `product-pages` | 2026-05-09 | 0 |
+| `reference` | 2026-05-08 | 1 |
+| `products` | 2026-05-07 | 2 |
+| `libraries` | 2026-05-07 | 2 |
+| `services` | 2026-05-06 | 3 |
+| `getting-started` | 2026-05-05 | 4 |
+| `cross-page-consistency` | 2026-05-04 | 5 |
+| `llms-txt-and-seo` | 2026-05-03 | 6 |
+| `internals` | 2026-05-02 | 7 |
+| `root-docs` | 2026-05-01 | 8 |
+
+Coverage 10/10. Oldest now `root-docs` at 8d (margin 6d to 14d ceiling).
+
+### Findings summary
+
+| # | Severity | Page | Issue | Disposition |
+| - | -------- | ---- | ----- | ----------- |
+| 1 | accuracy | `websites/fit/gear/index.md:32` | "33 libraries and 5 services, all published to npm under `@forwardimpact/lib*` and `@forwardimpact/svc*`" — actual is **35 libraries and 6 services**. Verified by enumerating `libraries/lib*/package.json` (n=35, all `@forwardimpact/lib*`) and `services/*/package.json` (n=6, all `@forwardimpact/svc*`). Drift since last edit (`6a731881` 4/27 JTBD rewrite did not touch count line); growth from libsyntheticgen/libsyntheticprose/libsyntheticrender/libterrain wave + services/trace addition explains the gap. | **Fixed on PR #824** |
+
+### Verifications passed
+
+- **Map (`websites/fit/map/index.md`):** `npx fit-map init` ✓, `npx fit-map validate` ✓, `getdx sync` and `activity` subcommands match line 33 prose ✓. JSON Schema + RDF/SHACL paths exist (`products/map/schema/json/`, `products/map/schema/rdf/`). Partial `../docs/getting-started/leaders/map` resolves ✓.
+- **Pathway (`websites/fit/pathway/index.md`):** `npx fit-pathway dev` ✓, `npx fit-pathway job software_engineering J060 --track=platform` ✓ (`job <discipline> <level>` with `--track`). Partials `leaders/pathway`, `engineers/pathway` resolve ✓.
+- **Guide (`websites/fit/guide/index.md`):** `npx fit-codegen --all` ✓, `npx fit-guide --init` ✓, REPL invocation ✓ (default behavior). Partial `engineers/guide` resolves ✓. Package `@forwardimpact/guide` 0.1.39.
+- **Landmark (`websites/fit/landmark/index.md`):** All command groups verified — `org` (show, team), `snapshot` (list/show/trend/compare), `evidence`, `marker <skill> [--level]`, `readiness`, `timeline`, `coverage`, `practiced`, `health [--manager] [--verbose]`, `voice [--manager|--email]`. `health --verbose` flag ✓ (`fit-landmark health --help` confirms). `--format text|json|markdown` global option ✓. Partials resolve ✓.
+- **Summit (`websites/fit/summit/index.md`):** All 8 subcommands match CLI help (`coverage`, `risks`, `what-if`, `growth`, `compare`, `trajectory`, `roster`, `validate`). `--evidenced` and `--outcomes` flags verified on `growth --help`. `--add "{ discipline: software_engineering, level: J060 }"` syntax verified against `products/summit/src/aggregation/scenarios.js:105`. Partial `leaders/summit` resolves ✓.
+- **Outpost (`websites/fit/outpost/index.md`):** Commands `init <path>`, `daemon`, `status` verified in `products/outpost/src/outpost.js:317–322,395`. `~/.fit/outpost/scheduler.json` env-block path ✓ (`OUTPOST_HOME = ~/.fit/outpost`). 8 listed Core Skills all map to template directories: `sync-apple-mail`, `sync-apple-calendar`, `extract-entities`, `draft-emails`, `meeting-prep`, `deck-create`, `doc-collab`, `organize-files`. Partial `engineers/outpost` resolves ✓.
+- **Gear (`websites/fit/gear/index.md`):** Library/service counts fixed (this run). Six JTBD grid cards verified to align with `libraries/README.md#jobs-to-be-done` headings (cards' anchors all point to the same fragment, intentional aggregation pattern).
+
+### Deferred / out-of-scope notes
+
+- **About page (`websites/fit/about/index.md`) does not mention Summit** in the "People, Not Process" section (lines 70–93 list Map/Pathway/Guide/Landmark/Outpost — Summit absent). Out of `product-pages` topic strictly (About is its own page, not a product); flag for the IA-table cross-skill-drift rewrite already on the Watching list, or for a future dedicated About review.
+- **Product overview pages don't carry `## What's next` sections** despite CLAUDE.md saying "every non-hub page ends with a `## What's next` section." Product pages use `layout: product` and end with grid partials. Whether they qualify as "hub pages" under the CLAUDE.md definition is ambiguous; structural finding requires a spec rather than a fix-branch correction. Defer until cross-page-consistency review surfaces the same pattern across multiple page types.
+- **Summit `what-if --add` example divergence between page (object-syntax) and CLI help (comma-syntax 'Jane, senior, backend').** The page is correct (verified against source); the CLI's `--help` Examples block prints stale comma-syntax. Cross-skill — not page-side; surface to `kata-implement` consumers via PR comment if a Summit feature PR opens, else leave for next `reference/cli` review.
+
+### Memos sent
+
+None this run.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` ← `2026-05-09,errors_found,1,count,kata-documentation-product-pages-W19-day6,"1 accuracy error fixed in product-pages deep review — gear/index.md:32 stale library/service counts ('33 libraries and 5 services' → 35 + 6); verified by jq enumeration of libraries/lib*/package.json + services/*/package.json; PR #824"` and `2026-05-09,docs_pages_over_ceiling,0,count,docs-ceiling-stock-W19-W20,"TW Exp 34 day-4 of 5; oldest reviewed = root-docs 8d (margin 6d to ceiling); 0 topics over 14d ceiling; coverage 10/10"`.
