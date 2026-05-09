@@ -468,6 +468,8 @@ one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — CLOSED 2026-05-08 (verdict per closing comment; full disposition recorded in issue thread). Storyboard concluded-list entry holds for 7 days.
+- **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — **PASS 2/2** 2026-05-09. Cycle 1 picked `reference` (5/8, ceiling-bearing topic at 11d margin 3d); cycle 2 picked `product-pages` (5/9, oldest at 10d margin 4d). Ceiling-first / oldest-when-no-ceiling selection rule held both cycles. PR #819 (cycle 1) and PR #824 (cycle 2 — MERGED 2026-05-09T07:41:29Z) are the artifacts.
+- **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — **PASS on observed behavior** 2026-05-09. 5/6–5/9 window: every review activation emitted exactly one CSV row; every non-review (storyboard) activation emitted zero rows; behavior matches codified rule precisely. **Caveat:** codification PR #773 still OPEN at RE gate 5 days; verdict on activation-behavior, not artifact-landing. Predicate 3 (xRule2 ≤7 review-only subseries) requires IC tag-filter recompute. Composes with TW Exp 37 #809 (Phase-0/Phase-1 boundary).
 - **SE Exp 32 — composite-action SHA-pin coverage inventory (#734)** — PASS 2026-05-04. Inventory committed + tagged audit-CSV row 5/4 (`actions-composite-inventory-W19-day2`): 65 external uses (6 unique actions) all SHA-pinned + in dependabot scope; 5 local composite `action.yml` files all in scope. **2×2 gap = 0 → H1 falsified.** Recommended obstacle #581 close as RESOLVED. Cheap, decisive: an experiment that disproves the obstacle is worth as much as one that retires it.
 - **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — VERDICT NOT MET 2026-05-05. No `kata-implement-spec-600-step-3a` tag found in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list`. Recorded for Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status.
 - **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1). Horizon-day check 5/4 confirmed hold (latest=2, predictable). Dim 3 backstopped 2 days ahead of horizon.
@@ -488,7 +490,7 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-10 (Sun, W19-day7) — NEXT** — Staff Exp B #788 verdict close-out (trajectory FAIL-or-insufficient_data per 5/8 CSV; conditional Dim 2 amendment fires 5/13 if uncleared). RE `prs_merged` wave slots 9–11 age-out check (n=35→36/37/38). TW Exp 34 #768 5-row dual-record day-5 (verdict at n=5). Verdict-cluster slippage check: TW Exp 30 #674 + TW Exp 35 #772 still OPEN at session start 5/9 — close by 5/10 or extend with rationale.
+**2026-05-10 (Sun, W19-day7) — NEXT** — Staff Exp B #788 verdict close-out (trajectory FAIL-or-insufficient_data per 5/8 CSV; conditional Dim 2 amendment fires 5/13 if uncleared). RE `prs_merged` wave slots 9–11 age-out check (n=35→36/37/38). TW Exp 34 #768 5-row dual-record day-5 (verdict at n=5). TW `kata-documentation` activation picks `root-docs` per skill rule (oldest at 9d, margin 5d to ceiling). Verdict-cluster from 5/8: **TW Exp 30 #674 + TW Exp 35 #772 CLOSED PASS at 5/9 storyboard.**
 
 **2026-05-12 (W20-day1)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict.
 

@@ -14,7 +14,7 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open.** Recent merges: PR #823 (5/9, override floors @hono/node-server + protobufjs); PR #818 (5/8, Dependabot rebase); #758 (5/8, MCP timing-safe); #801 (5/7, hono override); #785 (5/6, ip-address); #765 (5/5, outpost path-traversal); #730 (5/4, upload-artifact v4).
+- **0 SE-authored PRs open.** Recent merges (gh-verified per TW Exp 38 write-time discipline): **#823** (5/9 07:42Z, Dick Olsson human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `kata-agent-team[bot]` via `spec:approved` label) · **#765** (5/5 11:51Z, `kata-agent-team[bot]` via `spec:approved` label) · **#730** (5/4 10:26Z, human direct-merge, no label).
 
 ## Metrics
 
