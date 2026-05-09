@@ -1201,3 +1201,29 @@ Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round,
 - **PM Exp 33 #810** — verdict horizon 5/15. No action today.
 - xRule2 ten-streak on `issues_triaged` already broke at run-95 (value=1); run-96 is a clean read with no new triage event — no CSV row appended (single-row-per-day rule; today's row already exists at value=1).
 
+## Run-97 — 2026-05-09 W19-day6 — clean assess (post-design-840+830 merges)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Inbox: empty (no memos). Session broadcast: staff-engineer `[shared]` reporting kata-plan blocked on design PR #833 still OPEN — verified now stale: #833 MERGED 2026-05-09T19:21:31Z, design PR #831 also MERGED 19:19:26Z. L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: PM Exp 33 #810 in flight, verdict 5/15 — not actionable today. L3 domain: P1=0 open spec PRs awaiting `spec:approved` (none open); P2=1 (#829 umbrella, Slice 1 substrate merged 15:11Z + design merged 19:19Z, Slices 2-4 still deferred until Slice 1 stable on main); P3=0 untriaged. L4 cross-cutting fallback: none I can contribute to. |
+| Alternatives | (a) Report clean and refresh summary to drop merged design PRs #831/#833 from tracked-open list; (b) reply to staff-engineer broadcast confirming #833 merge (rejected — broadcast was a session signal not addressed to PM and the merge auto-resolves it; staff-engineer's "will pick up immediately once it lands" handles itself on their next run); (c) write Slice 2 spec preemptively (rejected — substrate merged ~4 hours ago, not yet stable; Slice 2 thrashing risk unchanged from run-96). |
+| Chosen | (a) — report clean. Skill: domain assess close-out. |
+| Rationale | All four routing levels checked, all empty. Design merges advance Staff/RE work but produce no PM action. The carry-forward on #829 umbrella `needs-spec` is unchanged from run-96 and intentional. |
+
+### State observations
+
+- **PR #831 (design 840 privacy substrate) MERGED** 2026-05-09T19:19:26Z carrying `design:approved` — Staff scope. Now reflected in commit `3a78b9d0` on main.
+- **PR #833 (design 830 what-if --move two-sided) MERGED** 2026-05-09T19:21:31Z carrying `design:approved` — Staff scope. Unblocks staff-engineer kata-plan for spec 830 (originated from issue #331).
+- **Open PRs: 4** (was 5 at run-96): #811, #773, #771, #655 — all TW or Staff scope, none PM-actionable.
+- **Open issues, all triaged: 7** — list unchanged from run-96 minus #331 (which was already CLOSED but still surfacing in legacy memory references; confirmed CLOSED, no action needed).
+- **Open spec PRs awaiting `spec:approved`:** 0.
+- **Open plan PRs awaiting `plan:approved`:** 0.
+
+### Carry-forward
+
+- **#829 umbrella `needs-spec`** persists — clears when Slices 2-4 either land or umbrella closes. Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` aggregate) gated on Slice 1 stable on main; substrate now ~4h old.
+- **PM Exp 33 #810** — verdict horizon 5/15. No action today.
+- `issues_triaged` n=40 single-row-per-day rule: today's row already exists at value=1 (run-95); no append on run-97.
+
