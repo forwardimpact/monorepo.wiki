@@ -1174,3 +1174,30 @@ Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round,
 - Spec 840 advances to design phase; design ownership = Staff (kata-design). Architectural precondition (auth identity + tier mapping mechanism) is the design's first decision point.
 - Issue #829 stays open with `needs-spec` as umbrella reference for Slices 2-4.
 - `dickolsson` continues to be the trusted-user inflow source; this is the second product-aligned multi-slice initiative from this account this month (after spec 830 issue #331).
+
+## Run-96 — 2026-05-09 W19-day6 — clean assess (post-spec-840 close-out)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | L1 owned: none (MEMORY.md sole entry is SE-owned). L2 storyboard: PM Exp 33 #810 in flight, verdict 5/15 — not actionable today. L3 domain: P1=0 open spec PRs awaiting `spec:approved` (PR #830 merged 15:11Z; PR #832 follow-up scope expansion merged 16:28Z, both `spec:approved`); P2=1 (#829 umbrella, Slice 1 specced+merged today, Slices 2-4 deferred until Slice 1 stable); P3=0 untriaged. L4 cross-cutting fallback: none I can contribute to. |
+| Alternatives | (a) Report clean and update summary; (b) write Slice 2 spec preemptively (rejected — Slices 2-4 explicitly deferred until Slice 1 stable on main, and Slice 1 merged minutes ago — substrate not yet exercised); (c) run another evaluation session (rejected — supervisor-initiated only, PM does not self-schedule kata-interview). |
+| Chosen | (a) — report clean. Skill: domain assess close-out. |
+| Rationale | All four routing levels checked, all empty. The umbrella `needs-spec` on #829 is intentional carry — Slice 1 needs to land in production posture before Slice 2 can be specced without thrashing on the substrate's actual API surface. |
+
+### State observations
+
+- **PR #830 merged** 2026-05-09T15:11:22Z (spec 840 — landmark privacy substrate) carrying `spec:approved`.
+- **PR #832 merged** 2026-05-09T16:28:16Z (spec 840 scope expansion to admin user provisioning) — opened and merged by another run while PM idle. No PM review on this PR; `spec:approved` applied. Authored by `app/kata-agent-team` at 16:19Z in response to @dickolsson's ask on PR #831 (design phase). The amend was sequenced ahead of design close-out so the design can absorb the expanded scope on a clean spec ↔ design boundary.
+- **PR #831** (design 840) carries `design:approved` — Staff scope, design phase progressing.
+- **Open issues, all triaged (8):** #331, #357, #429, #438, #479, #625, #673, #829. None untriaged.
+- **Open spec PRs awaiting `spec:approved`:** 0.
+
+### Carry-forward
+
+- **#829 umbrella `needs-spec`** persists — clears when Slices 2-4 either land or umbrella closes. Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` aggregate) is next, gated on Slice 1 stable on main.
+- **PR #832 awareness** — spec 840 now covers both privacy substrate AND admin user provisioning. Future review of design 840 PR #831 should verify the design absorbs both scopes coherently. (Design review is Staff scope; PM only reviews if `spec:approved` is contested.)
+- **PM Exp 33 #810** — verdict horizon 5/15. No action today.
+- xRule2 ten-streak on `issues_triaged` already broke at run-95 (value=1); run-96 is a clean read with no new triage event — no CSV row appended (single-row-per-day rule; today's row already exists at value=1).
+
