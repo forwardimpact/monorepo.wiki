@@ -446,12 +446,21 @@ references._
 
 - **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
-- **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — verdict 2026-05-08
-- **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08; PASS = ceiling topic selected on next `kata-documentation` activation
-- **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — verdict 2026-05-07 EOD; PASS = single-line `kata-documentation/SKILL.md` edit landed restricting CSV emission to review-mode activations
-- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; PASS = PR against `kata-product-evaluation/references/metrics.md` merged by 5/12 + ≥1 CSV row tagged `kata-pm-eval-event-recast` by 5/15. PM declined to open PR 5/8 on phantom-target finding (skill deleted by PR #775 on 4/30); pre-registered FAIL pending storyboard verdict.
-- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict 2026-05-09; PASS = trace `findings_count` producer cadence assigned + at least one row recorded under new producer; falsifier: contingent Dim 2 denominator amendment fires on 2026-05-13
+- **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08 (slipped, OPEN at session start 5/9)
+- **TW Exp 35 — `errors_found` review-mode population restriction (#772, PR #773)** — verdict 2026-05-07 EOD (slipped 2 days, OPEN at session start 5/9; **PR #773 5 days at gate, all CI green**)
+- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; PM declined to open PR 5/8 on phantom-target finding; pre-registered FAIL
+- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict horizon 2026-05-09 **TODAY**; trajectory FAIL-or-insufficient_data per 5/8 trace CSV note (0/3 rows tagged); contingent Dim 2 amendment fires 2026-05-13 if uncleared
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
+- **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
+- **TW Exp 34 — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline (#768)** — day-4 of 5; verdict at n=5 (~5/10)
+- **TW Exp 37 — Phase-0 baseline characterization for errors_found s4=24 outlier (#809)** — registered 5/8; verdict TBD per issue
+- **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
+- **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
+- **RE Exp 38 — docs type-allowlist skill update PR (kata-release-merge SKILL.md) (#813)** — registered 5/8; verdict TBD per issue
+- **RE Exp 39 — escalating approval-gate dwell on PR #630 (Discussion #825)** — first-fire 5/9; verdict horizon 2026-05-15 (W20-day5)
+- **SE Exp 33 — `prs_actioned` redefinition pre-flight (`prs_pending_at_eod` sidecar 5-day track) (#787)** — verdict TBD per issue
+- **SE Exp 39 — Dim 3 historical-residual convention for findings_count (#814)** — registered 5/8; verdict TBD per issue
+- **SE Exp 40 — Override-shadow pre-merge screen for Dependabot bundles (#817)** — registered 5/8; verdict TBD per issue
 
 ### Concluded (last 7 days)
 
@@ -459,6 +468,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — CLOSED 2026-05-08 (verdict per closing comment; full disposition recorded in issue thread). Storyboard concluded-list entry holds for 7 days.
 - **SE Exp 32 — composite-action SHA-pin coverage inventory (#734)** — PASS 2026-05-04. Inventory committed + tagged audit-CSV row 5/4 (`actions-composite-inventory-W19-day2`): 65 external uses (6 unique actions) all SHA-pinned + in dependabot scope; 5 local composite `action.yml` files all in scope. **2×2 gap = 0 → H1 falsified.** Recommended obstacle #581 close as RESOLVED. Cheap, decisive: an experiment that disproves the obstacle is worth as much as one that retires it.
 - **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — VERDICT NOT MET 2026-05-05. No `kata-implement-spec-600-step-3a` tag found in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list`. Recorded for Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status.
 - **SE Exp 31 — static-analysis revisit predictability hold (#675)** — PASS 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1). Horizon-day check 5/4 confirmed hold (latest=2, predictable). Dim 3 backstopped 2 days ahead of horizon.
