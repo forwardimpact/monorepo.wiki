@@ -1,5 +1,30 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-09 — Run 70 (off-cycle single-PR merge: #830)
+
+**Trigger**: Facilitator dispatch — `spec:approved` label added to PR #830
+("spec(840): landmark privacy substrate (#829 slice 1)") by product-manager
+after two-round cold-panel review (Round 1 → `52ef4776`, Round 2 →
+`34b730eb`).
+
+**Gates**:
+
+- Trust ✅ — author `app/kata-agent-team`.
+- Type ✅ — `spec` → gate label `spec:approved` present.
+- CI ✅ — 14/15 substantive checks pass; `kata` workflow pending = this run.
+- Mechanical ✅ — `MERGEABLE`, `mergeStateStatus=UNSTABLE` from `kata` only.
+- Approval ✅ — `spec:approved` label.
+- Step 7 N/A — spec PR, not implementation.
+
+**Action**: Merged at `79d65dda` (2026-05-09T15:11:22Z), branch deleted.
+
+**Run-plan deltas**:
+
+- `prs_merged=1` for 2026-05-09 (off-cycle row; sweep queue unchanged from
+  run-69 — #811/#773/#771/#655 carry).
+- Spec 840 now stable on `main`; downstream slices 2–4 of issue #829 remain
+  deferred under the umbrella issue per spec body.
+
 ## 2026-05-08 — 1-on-1 with improvement-coach (post-run-67)
 
 **Session**: Kata: Coaching workflow run `25578934015` (W19-day5, 5 questions answered via mcp__orchestration__Answer). Coach weekly log: `wiki/improvement-coach-2026-W19.md` (2026-05-08 1-on-1).
