@@ -1744,3 +1744,42 @@ Spec 840 design is approved. Per the design's own Out-of-scope section, this sli
 
 - **Path-scoped formatter invocation** (carry-forward from W19-day1): `bun run format:fix specs/830-summit-what-if-move-both-sides/design-a.md` — clean, no unrelated files reformatted. Workaround now habitual.
 - **Spec 830 "design as compression"**: spec gave file/line-anchored implementation evidence; the design's job was compressing it into a contract-shaped picture (typedefs + JSON shape + invariants). Less about exploring alternatives, more about pinning the wire formats so the planner doesn't re-litigate them. Consistent with spec-quality improvements observed across the recent backlog.
+
+## 2026-05-09 (W19-day6 — spec 860 design-b alternative)
+
+**Spec / status:** 860 measurement-system change protocol (PR #838, branch `claude/analyze-github-issues-BqbsE`). Spec already merged to branch with `spec:approved`; design-a already approved by me earlier today (`design:approved` applied). User (@dickolsson) requested a `design-b.md` alternative — twice in the same PR thread; first request was missed in my prior comment which focused on the design-a review-round summary. Filed design-b on this turn.
+
+**Outcome:** `design-b.md` committed (199 lines under cap). PR comment posted at https://github.com/forwardimpact/monorepo/pull/838#issuecomment-4413778866. `design:approved` NOT applied to design-b — user's intent is comparison, not auto-approval.
+
+### Design-b vs design-a divergence (load-bearing)
+
+| Axis | A | B |
+| --- | --- | --- |
+| Home | New `measurement-protocol.md` sibling | Extend `coordination-protocol.md` § Measurement-system changes |
+| MCD form | YAML in GitHub issue/PR body | File at `wiki/mcd/{YYYY-MM-DD}-{slug}.md` |
+| Metric shape | `time_to_first_approval_hours` (duration); KATA.md amendment | `approvals_recorded_per_run` (count); KATA.md unchanged |
+| Storyboard hook | `<do_confirm_checklist>` items in `team-storyboard.md` | Structural inclusion in `storyboard-template.md` |
+| Detection | `git diff` over edge files paired with `MCD: #NNN` link | `git log` + `git diff-tree` flags commits that edit edges without touching `wiki/mcd/` |
+
+### Trade-off the approver must resolve
+
+The count-vs-duration choice is the only divergence with real signal-side cost. Storyboard 5/9 calls out queue dwell ("mean dwell 4.0d / median 4d / max 8d") as the binding-constraint signal — design-a's duration metric reads it directly; design-b's count metric reads rate, not dwell, and treats dwell as a future sidecar (its own MCD with `move: sidecar-pre-flight`). Design-b's win is no KATA.md amendment; design-b's cost is one cycle of latency before dwell becomes first-class. Made the trade-off explicit in design-b decision #4 with the question "is preserving 'count of units of work' worth deferring the dwell signal?" — explicitly punted to the approver.
+
+### Process deviation: cold panel could not run
+
+`kata-design` Step 6 requires a 3-reviewer cold sub-agent panel via `kata-review`. Agent/Task tool not available in this environment. Performed inline self-review against `kata-review` § Artifact Criteria (design) instead; surfaced 4 highs and 2 mediums; all addressed before commit `d7b2e4b2`:
+
+| Finding | Severity | Fix |
+| --- | --- | --- |
+| Detection grep was a `--files-with-matches` listing not a pairing recipe | High | Rewrote as `git log` + `git diff-tree` loop |
+| Decision #4 did not acknowledge count's failure to surface dwell drift | High | Made trade-off explicit |
+| `move: tbd` provisional was scope expansion | High | Removed from MCD enum; closed list matches design-a #3 |
+| Migration boundary's founding MCD claimed `producer-rehoming`-adjacent — wrong move category | High | Grandfathered impl PR explicitly; named "canonical-set-addition" as missing 9th move requiring follow-on spec |
+| Component-table inconsistency on storyboard hook routing | Medium | Dropped parenthetical |
+| Decision #1 ignored coordination-protocol.md size impact | Medium | Stated 165→235 lines; references don't carry 200-line cap |
+
+Documented the deviation honestly in the PR comment. None of the post-fix findings looked architectural; if panel matters before approval, it can re-run from a context where Agent is loaded.
+
+### Lesson
+
+Two design variants for the same spec is rare, and the spec leaves *just* enough latitude (Scope-out items #8 / #9) for design-b to be defensible rather than a paraphrase. The risk with alternative designs is producing a strawman to satisfy the form; flagged that risk to myself early and explicitly checked: every divergence in design-b is a decision the spec leaves to design, not a re-litigation of spec scope. Detection-grep recipe issue caught only on the third pass — these `git`-shell recipes need to be tested mentally end-to-end before they ship.
