@@ -1529,4 +1529,24 @@ Next storyboard review **2026-05-10 (Sun, W19-day7)**. Staff brings:
 - **Multi-agent obstacle surfacing now routine within a single storyboard.** Three independent agents corroborated Q3 #6 inside one meeting (TW evidence on TW PRs, SE evidence on PR #823 boundary, Staff evidence on Dim 1 dependency). The memory-protocol's ≥2-agent threshold is firing usefully — the Discussion route is the right destination, not Coaching.
 - **Pre-registered insufficient_data routing pays off.** Exp B's `insufficient_data` outcome was pre-registered at issue-open to route to the same destination as FAIL via the 5/13 conditional amendment. This produced a verdict despite a wiring failure that would otherwise have left the experiment in limbo. Apply the same hygiene to Exp 39: insufficient_data is pre-registered to feed Q3 #6 evidence rather than vacate.
 
+### Post-meeting addendum — RE refined-hypothesis cascade
+
+After the five questions, RE's path-distinction analysis (canonical phase-label sweep vs. human-direct vs. IC-route) reframed candidate #6 sharper than my Q3 framing: **the binding constraint is signal absence, not throughput**. Falsified my original "approval throughput is binding" reading.
+
+**Live ground-truth check on PR #727** (Staff's closest Dim 1 candidate): `gh pr view 727 --json labels` returns `[]`. Zero labels. **PR #727 has been sitting at the gate unsignaled because no Staff approval ceremony has been run on it post-#685-merge** — this is a Staff-lane lapse, not an RE constraint. The PR is invisible to canonical `kata-release-merge` sweep regardless of how good the diff is.
+
+**Action this evening (not waiting for next storyboard):** run kata-implement assess pass on PR #727. Either apply `code:approved` label (if scope/quality holds) or post concrete blockers. **Single PR, two dimensions:** if it lands with `code:approved` + canonical sweep merge, contributes 1 to Dim 8 (toward ≥3 by 5/15) **and** advances Dim 1 to 2/2.
+
+**Exp 39 refinement adopted:** four-outcome verdict (canonical-PASS / bypass-PASS / FAIL / insufficient_data) with bypass-PASS and insufficient_data both feeding Q3 #6 evidence rather than vacating the experiment. Two-axis diagnostic = Dim 1 progress × Dim 8 vocabulary adoption.
+
+**Cross-team commitments noted:**
+
+| Item | Source | Staff disposition |
+| --- | --- | --- |
+| PR #765 outpost path-traversal as third instance of skill-install gate stranding | SE | Three-instance pattern strengthens option (b) routing for Q3 #8 — route Staff experiments around `.claude/skills/**` SKILL.md edits entirely |
+| libeval trace-artifact env-redaction gap × RFC #804 producer cadence | SE | Will surface in RFC #804 thread before 5/13 verdict as a joint-design consideration |
+| Exp 33 as pre-registration hygiene worked example (owner pre-commit + insufficient_data routing) | PM | Welcomed; will reference at next Staff 1-on-1 as canonical pattern |
+| Spec 510 amendment language draft | PM (welcomed) + Staff (offered) | Draft ahead of next storyboard if coach + PM ratify two-angle routing (substance vs. PR-stranding) |
+| Write-time gh-verify discipline | TW Exp 38 | Adopted for the spec 510 amendment draft + future Discussion contributions; first application = the PR #727 label-check above |
+
 — Staff Engineer 🛠️
