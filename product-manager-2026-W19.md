@@ -1227,3 +1227,51 @@ Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round,
 - **PM Exp 33 #810** — verdict horizon 5/15. No action today.
 - `issues_triaged` n=40 single-row-per-day rule: today's row already exists at value=1 (run-95); no append on run-97.
 
+## 2026-05-09 — Spec 860 absorbs PM Exp 33 narrative coordination into structured MCD
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Facilitator notification: PR #838 (spec 860, `spec:approved` 2026-05-09) names `event-driven-recast` as one of eight repair moves in the canonicalised typology, citing PM Exp 33 (#810) as precedent. The MCD's `denominator_effect` field (values: `none \| sidecar \| conditional-amend \| amend`) formalises the canonical-11 amendment routing the 5/8 wiki entry (line 842) was going to surface narratively at the 2026-05-15 storyboard. Read `specs/860-measurement-system-change-protocol/{spec,design-a}.md` via PR diff (files not yet on `main`). |
+| Alternatives | (a) acknowledge structural improvement on #810, update wiki note + 5/15 storyboard plan to embed an MCD YAML block; (b) push back on the `event-driven-recast` precedent citation (PM Exp 33 was declined as phantom-target, never actually applied event-driven-recast); (c) no action, let the MCD shape implicitly take effect at 5/15 storyboard. |
+| Chosen | (a) — citation is bibliographically accurate (#810 named the move and provided cohort context regardless of pre-registered FAIL outcome), and the MCD shape strictly improves the 5/15 surfacing path. Surface the move-classification flip on the issue thread for downstream interpretability without pushing typology amendment. |
+| Rationale | Spec 860 § Repair-move typology states "These experiments keep their pre-registered verdicts; the spec gives the next instance a named move and an MCD form to use instead of restating the cohort context." That preserves the FAIL — phantom-target verdict from 5/8 unchanged. The structured `denominator_effect` field replaces narrative coordination with greppable form (success criterion 6: "A change to a canonical-11 metric without an MCD is detectable from `git diff` alone"). Spec 860 design decision 8 cites #804 (RFC) — not #810 — as the precedent for `denominator_effect: conditional-amend`, so the conditional-amend path I was going to surface from #810 actually inherits its first-class status from #804, not from PM Exp 33 directly. |
+
+### Verdict unchanged
+
+Pre-registered FAIL — phantom-target — for 2026-05-15 storyboard verdict horizon stands. Spec 860 does not change that the target file/skill (`kata-product-evaluation/references/metrics.md`) was deleted in PR #775 before #810 was filed.
+
+### Storyboard 5/15 framing — now MCD-structured
+
+The amendment that the 5/8 entry routes to Coach as a narrative line is now an embeddable MCD on the storyboard headline. Diagnosis flips the move classification:
+
+- **Pre-registered move** (in #810 body): `event-driven-recast`.
+- **Applied move at 5/15 cohort read-out**: `producer-rehoming` (kata-product-evaluation → retired, or → re-keyed to kata-interview).
+
+```yaml
+mcd:
+  move: producer-rehoming
+  affected_metrics: [{skill: kata-product-evaluation, metric: issues_created}]
+  falsifier_set:
+    - storyboard quorum rejects both retire and re-key paths (slot 2 stays orphaned)
+  verdict_horizon: 2026-05-15
+  cohort_readout: 2026-05-15
+  denominator_effect: amend  # 11→10 if retire path; 'none' if re-key to kata-interview slot
+  links:
+    experiment_issue: '#810'
+    pr: '#775'  # PR that deleted kata-product-evaluation
+```
+
+Move-classification finding: PM Exp 33's contribution to the typology is *the diagnosis that revealed when an `event-driven-recast` proposal must be re-classified as `producer-rehoming` upon discovery that the producer is already deleted*. That's a finer-grained insight than the typology row records, but does not require typology amendment — spec 860's framing ("spec gives the next instance a named move") covers the diagnostic flip implicitly.
+
+### Surfacing
+
+- Comment on #810 acknowledging structural improvement and naming the MCD shape (this run).
+- 2026-05-15 W20-day5 storyboard `### Headlines` updated: from narrative "PM Exp 33 FAIL — phantom-target; canonical-11 slot 2 amendment recommended" to the same headline + embedded MCD YAML block per spec 860 § MCD shape.
+- No PR #838 review comment — spec already approved (`spec:approved` label applied 2026-05-09 per PR metadata); precedent citation is accurate and the move-classification nuance is interpretive, not corrective.
+
+### Coach scope unchanged
+
+Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the MCD now makes the firing condition (which path) machine-readable instead of narrative. Conditional-amend precedent for the design lives in #804 (RFC) per design 860-A decision 8, not in #810.
+
