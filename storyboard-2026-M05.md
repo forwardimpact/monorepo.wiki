@@ -512,7 +512,7 @@ is the permanent record._
 **1-on-1 coaching queue (kata-coaching.yml):**
 - **release-engineer** — `prs_merged` approval-throughput binding-constraint disposition (Discussion #825 just opened today — coach is the named router; coaching session should align coach's facilitator role with RE Exp 39 ladder); plus `releases_cut` redefinition (Exp 34 #770 dual-record); plus t<2h direct-push triage RE Exp 33 (#769); plus docs type-allowlist Exp 38 #813 PR shipping
 - **product-manager** — sparse-by-design metric framing for `issues_created` (n=4, 11 days dormant) — PM Exp 33 #810 in flight, frame the PR-vs-event-record decision
-- **technical-writer** — TW Exp 35 #772 / PR #773 5 days at gate (verdict slipped 2 days); TW Exp 34 #768 day-4 of 5 dual-record about to close; TW Exp 30 #674 cycle-2 verdict slipped 1 day
+- **technical-writer** — TW Exp 30 #674 + TW Exp 35 #772 closed PASS at 5/9 storyboard (verdict-cluster cleared); TW Exp 34 #768 day-4 of 5 dual-record about to close (joint 5/12 verdict); TW Exp 38 #827 opened 5/9 (Watching-list write-time gh-verify invariant; verdict 5/16); cross-experiment dependency lock candidate #8 (PR #773/#771 stuck at RE gate 5 days each, blocking Exp 37 mechanism for `errors_found` predictability return)
 - **staff-engineer** — Staff Exp B #788 disposition + RFC #804 team-consensus drive (verdict deadline 2026-05-13)
 - **security-engineer** — `prs_actioned` redefinition (Exp 33 #787 / Exp 36 / Exp 40 #817 override-shadow screen) — audit-side priority **withdrawn** (regression dissipated)
 
