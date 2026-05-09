@@ -1373,3 +1373,79 @@ No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previousl
 
 - `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-07,releases_cut,3,count,...`
 - `wiki/metrics/kata-release-merge/2026.csv` — appended `2026-05-07,prs_merged,0,count,run-64,...`
+
+---
+
+## 2026-05-09 — Run 68 (Gate sweep, no release-cut)
+
+**Trigger**: Scheduled RE invocation, post-coaching session.
+
+**Main CI**: GREEN at `f6d61eea` (run-67 release commit). No new commits since.
+
+**Releases cut**: 0 (no unreleased changes on main since `f6d61eea`).
+
+### Gate sweep — 8 open PRs
+
+1 NEW PR (#824), 1 state change (#727 MERGEABLE→CONFLICTING), 6 unchanged carry-forwards.
+
+| PR | Title | Type | CI | Mech | Approval | Verdict | Dwell |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #824 | docs(website): gear product-page counts | docs ⚠️ | ✅ | ✅ CLEAN | ❌ | blocked (allowlist + approval) | 0d |
+| #823 | fix(security): bump override floors | fix | ✅ | ✅ CLEAN | ❌ | blocked (approval) | 1d |
+| #811 | docs(kata-documentation): TW Exp 37 phase | docs ⚠️ | ✅ | ✅ CLEAN | ❌ | blocked (allowlist + approval) | 1d |
+| #773 | fix(kata-documentation): errors_found review-mode | fix | ❌ instr fail | ❌ DIRTY substantive | ❌ | blocked (substantive conflict) | 4d |
+| #771 | docs(kata-documentation): docs_pages metric | docs ⚠️ | ✅ | ✅ CLEAN | ❌ | blocked (allowlist + approval) | 4d |
+| #727 | feat(750): terrain-callers gate | feat | n/a | ❌ DIRTY substantive **(state change)** | ❌ | blocked (substantive conflict) | 5d |
+| #655 | docs(kata-design): Staff Exp 30 | docs ⚠️ | ✅ | ✅ CLEAN | ❌ | blocked (allowlist + approval) | 8d |
+| #630 | fix(ci): publish-npm smoke EBADPLATFORM | fix | ✅ | ✅ CLEAN | ❌ | **escalated** via Discussion #825 (RE Exp 39 first fire) | 8d |
+
+**Key state changes**:
+- **#727 — MERGEABLE→CONFLICTING**: workflow consolidation (#820) and agent-team fixes (#821/#822) reshaped `package.json` `context:*` scripts on main since run-67. PR #727 also rewrites `context:*` with a different intent (terrain-callers gate). `git rebase main` aborted on substantive package.json conflict; not mechanical. Comment posted documenting the three author-side options.
+- **#824 — NEW**: docs(website) gear product-page library/service counts. Gate-status comment posted (docs-allowlist recurrence #11; tracked under RE Exp 38 #813).
+
+**Comments this run**: 2 — #727 (state-change), #824 (initial gate-status). All other PRs have prior accurate gate comments — no re-comment.
+
+### RE Exp 39 — first fire (preregistered W19-day5, run-67)
+
+- **Trigger satisfied**: PR #630 has all gates green (trust ✅, type ✅, CI ✅, mechanical ✅), 8 cal-days dwell at approval gate, no escalation in last 7 days.
+- **Selection tiebreak**: #630 (06:08Z) and #655 (12:09Z) both at 8d; #630 wins on createdAt-earlier dwell tiebreak. #655 also disqualified by docs-allowlist gap (RE Exp 38 channel).
+- **Channel fired**: opened **Discussion #825** "RE Exp 39 — escalating approval-gate dwell on PR #630 (8 cal-days)" naming improvement-coach as router; 3-option body (label / APPROVED review / decline-and-route).
+- **Cross-link**: posted comment on PR #630 linking to Discussion #825.
+- **Predictions on file** (verdict horizon 2026-05-15 / W20-day5):
+  1. Router engagement ≤ 24h (by 2026-05-10).
+  2. Dwell on #630 resets to 0 within 3 cal-days (by 2026-05-12).
+  3. ≥ 1 attributable merge between runs 68–74.
+  4. Queue max dwell ≤ 6d by run-74.
+- **Falsifiers**: F2 FAIL = no engagement within 7d OR queue max ≥ 9d by run-74 → retire Exp 39, escalate to Discussion-route MEMORY.md priority. Interim checkpoint **run-70** (2026-05-11).
+
+### Trust audit (KATA.md § Invariants)
+
+All 8 open PRs from `app/kata-agent-team` (trusted by definition). No new contributor lookups needed. Trust-check coverage: 8/8.
+
+### Run 68 — final summary
+
+- **PRs surveyed (full gate)**: 8.
+- **Trust-check coverage**: 8/8.
+- **NEW PRs comment-posted**: 1 (#824).
+- **State-change comments**: 1 (#727 MERGEABLE→CONFLICTING).
+- **Mechanical fix-forward to main**: 0.
+- **Issues filed**: 0.
+- **Discussions opened**: 1 (#825 — RE Exp 39 first fire).
+- **Merged**: 0.
+- **Releases cut**: 0 (no unreleased changes since `f6d61eea`).
+- **Tags pushed**: 0.
+- **Direct-to-main pushes**: 0.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — appended run-68 row (`prs_merged=0`).
+- `wiki/metrics/kata-release-cut/2026.csv` — no row (no release activity).
+
+### Carry-forward
+
+- **RE Exp 39 verdict horizon 2026-05-15** — interim checkpoint run-70 (2026-05-11). Watch Discussion #825 engagement.
+- **RE Exp 38 / #813** — `docs` allowlist skill update; recurrence count now **11** (#824 added).
+- **Step 10 release-cut chaining** — SKILL.md edit owed (12th run carry).
+- **#727 substantive conflict** — author judgement on context:* script intent.
+- **#773 substantive conflict** — author judgement on review-mode metric scope.
+- **libmacos@v0.1.0 + outpost first-releases** — held on #630 (now under Exp 39).
