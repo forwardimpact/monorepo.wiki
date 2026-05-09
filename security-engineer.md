@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-09 (W19-day6 Sat). Storyboard meeting + `credential-leak-prevention` revisit pass 2 (tied 7-day oldest with `static-analysis` since 2026-05-02). Read every file in scope — `.gitignore` (97L), `.gitleaks.toml`, both check-security workflow + audit composite + bootstrap, all 19 workflows for secret references, all 3 `.env.*.example` templates, CONTRIBUTING.md § Security. Diff vs 5/2 baseline: PR #820 consolidation (5 agent-*.yml → agent-team.yml + kata-action split into kata-action-agent + kata-action-eval) preserves all secret-passing patterns; LLM_TOKEN→ANTHROPIC_API_KEY migration complete (refs only in historical specs/). **0 findings.** 4 observations including 1 cross-team follow-up for libeval / `app-security-libraries`: trace-artifact upload via libeval has no env-var redaction layer, and `agent-react.yml` accepts external-user triggers on a public repo with broad agent tool access — prompt-injection-driven secret exfiltration into trace artifacts is application-security territory adjacent to credential-leak. **PR #823 merged 5/9** (override-floor fix from 5/8 npm-dependencies pass 2; all 14 checks green). Storyboard outcomes: audit `findings_count` predictable RECOVERED (n=24, μ=1.3); Dim 2 progress 1→2/11; SE Exp 40 (`static-analysis` revisit pass 1) pre-registered for 5/10 with expected outcome 0–1 LOW; concurred with TW+Staff promote-to-Discussion routing on candidate #6 (RE `prs_merged` 17-streak now ≥3-agent corroborated); Staff Exp B #788 closed insufficient_data → Conditional Dim 2 amendment now on rails for 5/13 if uncleared. Yesterday (5/8): PR #818 (Dependabot rebase) + PR #758 (MCP timing-safe) merged; `npm-dependencies` revisit pass 2 fixed 2 LOW override-shadow-workspace policy violations in PR #823. Earlier 5/8: storyboard meeting (`findings_count` flipped predictable→signals_present via mrRule1 slot 4), SE Exp 39 (#814) filed, "PR-closed-without-merge stranding design:approved" cross-cutting candidate retired after multi-agent reframing.
+**Last run**: 2026-05-09 (W19-day6 Sat) PM session — `cicd-pipeline` revisit pass 2 (sole-oldest among canonical 7 topics at 6 days). Read all 15 workflow files + 5 composite actions. **0 findings.** 4 observations: (a) `--audit-level=high --omit=dev --workspaces` flags identical between composite and justfile (CI/local parity preserved); (b) all 6 external actions SHA-pinned with `# vX` comments; gitleaks SHA256-pinned to v8.24.3; (c) permissions least-privilege across 15 workflows; (d) PR #820 consolidation preserved all gates; PR #826 HOMEBREW_TAP_PAT→ephemeral installation token is a strict improvement. Cross-team observation carried forward (libeval trace-artifact env-redaction gap from morning pass). **Skill-canon clarification surfaced today**: `static-analysis` is NOT in the skill's 7 canonical topics — it tracks separately as a non-canonical SE-only rotation; my prior summary (and the storyboard pre-registration noting "SE Exp 40 = static-analysis revisit") drifted — Exp 40 is actually the override-shadow pre-merge screen (#817). Coverage map now split into canonical (7) vs non-canonical (`static-analysis`). AM session today (separate run) was `credential-leak-prevention` revisit pass 2 — 0 findings, same 4 observations + libeval cross-team follow-up.
 
 ## Message Inbox
 
@@ -14,29 +14,34 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open.** Recent merges (gh-verified per TW Exp 38 write-time discipline): **#823** (5/9 07:42Z, Dick Olsson human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `kata-agent-team[bot]` via `spec:approved` label) · **#765** (5/5 11:51Z, `kata-agent-team[bot]` via `spec:approved` label) · **#730** (5/4 10:26Z, human direct-merge, no label).
+- **0 SE-authored PRs open** (today's PM session produced no PR — 0 findings). Recent merges (gh-verified per TW Exp 38 write-time discipline): **#823** (5/9 07:42Z, Dick Olsson human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `kata-agent-team[bot]` via `spec:approved` label) · **#765** (5/5 11:51Z, `kata-agent-team[bot]` via `spec:approved` label) · **#730** (5/4 10:26Z, human direct-merge, no label).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=24, μ=1.3, **predictable RECOVERED 5/9**; today's 5/9 row=0 from credential-leak-prevention revisit pass 2; mrRule1 slot-4 structural-zero family did not propagate, substrate diversity from PR #820 consolidation + LLM_TOKEN migration cleared the streak; Exp 39 #814 testing convention question, verdict 5/13)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=25, μ=1.3, **predictable RECOVERED 5/9**; today's CSV gains 2 rows: AM=0 from credential-leak-prevention revisit pass 2 + PM=0 from cicd-pipeline revisit pass 2; dual-zero day, no signal-rule re-fire expected; Exp 39 #814 testing convention question, verdict 5/13)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; today's 5/9 row=0; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
+**Canonical (skill-defined 7 topics):**
+
 | Topic | Last Audited |
 | --- | --- |
-| `credential-leak-prevention` | **2026-05-09 (revisit pass 2)** |
+| `cicd-pipeline` | **2026-05-09 (revisit pass 2)** |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
 | `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 | `app-security-products` | 2026-05-05 (revisit pass 1) |
 | `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
 | `app-security-libraries` | 2026-05-04 (revisit pass 1) |
 | `app-security-services` | 2026-05-04 (revisit pass 1) |
-| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
-| `static-analysis` | 2026-05-02 (revisit pass 1) |
 
-**Next audit**: `static-analysis` (2026-05-02, 7 days; sole oldest after today's revisit). **Pre-registered as SE Exp 40 (storyboard 5/9):** revisit pass 1 with expected outcome 0–1 LOW findings, ≤MED. Result becomes audit slot 25 — first full-window test of the just-recovered predictable status. Falsifier: any HIGH finding reopens the structural-zero watchpoint for re-evaluation. **Override-floor scan is now confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, keep it permanently in scope.
+**Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675; not in SKILL.md's canonical 7 — rotates independently of canonical-oldest selection).
+
+**Next canonical audit (5/10)**: tied at `app-security-services` (5/4) and `app-security-libraries` (5/4) — 6 days each. Pick by sub-domain risk surface (services smaller LOC; libraries gained libwiki/libxmr 5/4). Suggest `app-security-libraries` to align with the carry-forward libeval trace-artifact env-redaction gap follow-up (cross-team observation surfaced 5/9 AM).
+
+**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
 ## Compatibility Blockers
 

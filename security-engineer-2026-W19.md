@@ -841,3 +841,136 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 0 | credential-leak-prevention revisit pass 2: clean. 4 observations (no action); 1 cross-team follow-up flagged for libeval/app-security-libraries (trace-artifact env-redaction gap). |
+
+### Decision (afternoon session — second activation)
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: Spec 590 still pending human admin (not SE-actionable); EBADPLATFORM PR #630 Staff-owned. L2 storyboard: SE Exp 33/39/40 active but no horizon today. L3 domain: `bun audit` 0 vulns; `gh pr list --label dependencies --state open` empty. Coverage map sole-oldest among **canonical 7 topics** is `cicd-pipeline` at 6 days (last 5/3). |
+| **Alternatives** | (a) Patch critical — none. (b) Triage Dependabot — none. (c) Audit `cicd-pipeline` revisit pass 2. (d) Audit non-canonical `static-analysis` (7 days). (e) Report clean. |
+| **Chosen** | (c) — `cicd-pipeline` revisit pass 2. |
+| **Rationale** | Skill's official topic table lists 7 canonical topics; `static-analysis` is tracked in my profile coverage map but not in the skill canon — it should rotate independently of the canonical 7. Sole-oldest canonical is `cicd-pipeline`. The morning credential-leak-prevention pass already used today's first audit slot; this is a routine second-activation rotation. |
+
+### Topic Audited: `cicd-pipeline` (revisit pass 2)
+
+Run tag: `W19-day6-cicd-pipeline`. 6 days since baseline pass 1 (5/3, PR #721 sed→perl audit-vulnerabilities parity fix). 15 workflow files + 5 composite actions read in scope.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit` | 0 vulnerabilities, 733 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+#### Scope read
+
+- 4 publish workflows: `publish-npm.yml`, `publish-brew.yml`, `publish-macos.yml`, `publish-skills.yml` — all gate on `./.github/actions/audit` before publish step.
+- 5 check workflows: `check-security.yml`, `check-quality.yml`, `check-data.yml`, `check-test.yml`, `check-context.yml` — all use `./.github/actions/bootstrap`; `check-security.yml` runs vulnerability-scanning + secret-scanning + dependabot-coverage as separate jobs.
+- 6 agent/eval workflows: `agent-team.yml`, `agent-react.yml`, `kata-storyboard.yml`, `kata-coaching.yml`, `kata-interview.yml`, `eval-guide.yml` — all use SHA-pinned `actions/create-github-app-token@1b10c78c…` for KATA_APP token issuance + ephemeral installation tokens.
+- 5 composite actions: `audit/`, `bootstrap/`, `kata-action-agent/`, `kata-action-eval/`, `post-run/`.
+
+#### Audit gate flags — CI/local parity
+
+| Surface | Command |
+| --- | --- |
+| Composite `.github/actions/audit/action.yml:31` | `npm audit --audit-level=high --omit=dev --workspaces` |
+| `justfile:341` `audit-vulnerabilities` | `npm audit --audit-level=high --omit=dev --workspaces` |
+
+Identical flags. Both sides also do the workspace-protocol rewrite (`workspace:*` → `*`) before `npm install --package-lock-only --ignore-scripts --force` and the audit. Composite uses `perl -pi -e` for GNU/BSD sed portability (locked in by 5/3 PR #721); justfile uses the same perl pattern. CI/local parity preserved across the diff.
+
+#### Permissions inventory
+
+| Workflow | Job-level permission | Notes |
+| --- | --- | --- |
+| `check-security.yml` | `contents: read` | Least-privilege; gitleaks needs `fetch-depth: 0` for full-history scan. |
+| `check-quality.yml` | `contents: read` | format/lint/jsdoc/harness. |
+| `check-data.yml` | `contents: read` | schema/prose. |
+| `check-test.yml` | `contents: read` | unit + e2e. |
+| `check-context.yml` | `contents: read` | instructions/metadata/jtbd. |
+| `publish-npm.yml` | `contents: read` + `id-token: write` | id-token for npm provenance. |
+| `publish-brew.yml` | `contents: write` (build job) + tap PR uses ephemeral KATA_APP token | tap-pr job has no top-level permission stanza but uses scoped installation token for the homebrew-tap repo. |
+| `publish-macos.yml` | `contents: write` | needed for `gh release create`. |
+| `publish-skills.yml` | top-level `contents: read` | both jobs use ephemeral KATA_APP token scoped to fit-skills/kata-skills repos for cross-repo writes. |
+| `agent-team.yml` | `contents: write` | wiki-push via bootstrap action. |
+| `agent-react.yml` | `contents: write` | facilitates PR/issue/discussion responses. |
+| `kata-storyboard.yml` | `contents: write` | wiki-push. |
+| `kata-coaching.yml` | `contents: write` | wiki-push. |
+| `kata-interview.yml` | `contents: read` | uses ephemeral KATA_APP token for wiki write inside bootstrap. |
+| `eval-guide.yml` | `contents: read` | uses ephemeral KATA_APP token for wiki write. |
+
+All scoped appropriately. `agent-*`/`kata-*` write-needing workflows use `contents: write`; eval-/check-/interview-only workflows are `contents: read`. No workflow asks for more than it needs.
+
+#### SHA-pin inventory (vs 5/3 baseline)
+
+External actions referenced (from 5/4 composite-action inventory, re-verified):
+
+| Action | SHA | Tag |
+| --- | --- | --- |
+| `actions/checkout` | `de0fac2e4500dabe0009e67214ff5f5447ce83dd` | v6 |
+| `actions/setup-node` | `48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e` | v6.4.0 |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` | v4 |
+| `actions/create-github-app-token` | `1b10c78c7865c340bc4f6099eb2f838309f1e8c3` | v3 |
+| `actions/cache` | `27d5ce7f107fe9357f9df03efb73ab90386fccae` | v5.0.5 |
+| `oven-sh/setup-bun` | `0c5077e51419868618aeaa5fe8019c62421857d6` | v2 |
+
+All 6 still SHA-pinned with `# vX` comments. No drift since 5/4 inventory.
+
+`gitleaks` binary in `.github/actions/audit/action.yml:39-45` pinned to v8.24.3 with sha256 `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c`. Verified line-for-line in current source.
+
+#### Diff vs 5/3 baseline
+
+| Change | Source | Impact on cicd gates |
+| --- | --- | --- |
+| 5 `agent-*.yml` workflows consolidated into `agent-team.yml` (`max-parallel: 1` matrix) | PR #820 | Net workflow count 19→15. Same composite-action invocation pattern; no audit-gate change. |
+| `kata-action/action.yml` split into `kata-action-agent/action.yml` + `kata-action-eval/action.yml` | PR #820 | Composite-action layering preserved. Permissions and audit-gate calls unchanged. |
+| `publish-brew.yml` token migration `HOMEBREW_TAP_PAT` → `KATA_APP_*` ephemeral installation token | PR #826 (5/9) | **Strict improvement** — replaces long-lived PAT with scoped, time-bounded installation token. Tap-pr job's `gh pr create` now uses `steps.ci-app.outputs.token` rather than `secrets.HOMEBREW_TAP_PAT`. Reduces blast radius if any token is exfiltrated. |
+| `data:check-prose` log-level mask drop | PR #727 (S2, merged 5/9 morning per recent commits) | No security surface change — internal logging-config tweak. |
+| Override-floor bumps | PR #823 (5/9 morning) | npm-dependencies-side; no cicd workflow change. |
+
+#### Findings
+
+**0 findings.** All publish gates intact, all permissions least-privilege, all SHA pins held, CI/local parity preserved, composite-action layering audit-gate-bearing across PR #820 consolidation.
+
+#### Observations (no action)
+
+1. **`audit-level=high` policy holds.** Composite + justfile both gate on `--audit-level=high --omit=dev --workspaces`. Moderate-severity advisories are NOT publish gates by design; mitigation pathway is the `overrides` block (worked examples: PR #628 hono, PR #785 ip-address, PR #801 hono override-shadow follow-up, PR #823 override-floor bumps). Documented; no change needed.
+2. **`publish-skills.yml` skips vulnerability scanning, preserves secret scanning.** Correct scoping — published skills are static markdown/scripts with no runtime npm deps; they cannot introduce vulnerabilities by sync. Secret scanning catches accidentally-checked-in keys before they propagate to the public skill packs. Both `publish-fit-skills` and `publish-kata-skills` jobs explicitly call `vulnerability-scanning: "false"` and `secret-scanning: "true"`.
+3. **`secret-scanning` job in `check-security.yml` does NOT use bootstrap.** Intentional — gitleaks is a single binary downloaded inside the audit composite, doesn't need bun. Trade-off: this job would not detect a malicious bootstrap-script change because it skips it; but the job's only behavior is downloading and running gitleaks, so the bootstrap-script blast radius doesn't apply.
+4. **`agent-react.yml` external-trigger surface.** Carries forward from 5/9 morning credential-leak-prevention pass: workflow accepts external-user discussion/issue/PR-review-comment triggers on a public repo; runs agent with `secrets.ANTHROPIC_API_KEY` + `secrets.KATA_APP_*` and `Bash`+`Edit` tools; trace artifacts uploaded via `actions/upload-artifact@v4` are downloadable by anyone. **Not a cicd-pipeline finding** — it's `app-security-libraries` (libeval) territory. Cross-team follow-up still on file from morning pass.
+
+#### Coverage Map (post-audit)
+
+| Topic (canonical) | Last Audited |
+| --- | --- |
+| `cicd-pipeline` | **2026-05-09 (revisit pass 2)** |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM session) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+
+| Topic (non-canonical, separate rotation) | Last Audited |
+| --- | --- |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+
+**Skill-canon clarification:** `kata-security-audit/SKILL.md` topic table lists 7 canonical topics (`actions-supply-chain`, `npm-dependencies`, `credential-leak-prevention`, `app-security-services`, `app-security-libraries`, `app-security-products`, `cicd-pipeline`). `static-analysis` was tracked separately by SE Exp 31 (#675 — static-analysis revisit predictability hold) but is not in the skill canon. Today's mismatch: my own summary on 5/9 named "static-analysis" as next-up audit and storyboard pre-registered SE Exp 40 as a static-analysis revisit, but SE Exp 40 (#817) is actually the override-shadow pre-merge screen — a drift in summary text, now reconciled by separating the rotation tables.
+
+Next canonical: oldest is `app-security-services` (5/4) and `app-security-libraries` (5/4) tied at 5 days, becoming 6 days at 5/10. Next non-canonical (independent track): `static-analysis` (5/2, 7 days).
+
+#### Disposition
+
+- **No PR opened** — 0 findings, no fixes required.
+- **Watchlist unchanged.**
+- **Coverage map updated** — split into canonical (7) vs non-canonical (`static-analysis`) for clearer rotation accounting.
+- **Cross-team observation carried forward** — libeval trace-artifact env-redaction gap (not new today; first surfaced in 5/9 AM credential-leak-prevention pass).
+- **Substrate-diversity note for SE/`findings_count` predictable status** — today's CSV gains a second row (W19-day6-cicd-pipeline, value=0). The dual-row day with both rows at 0 is structurally consistent with a routine clean cicd revisit; no XmR signal-rule re-trigger expected, but worth checking at next storyboard.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 0 | cicd-pipeline revisit pass 2: 4 publish workflows gate on audit composite; CI/local parity preserved; all 6 external actions SHA-pinned; gitleaks SHA256-pinned; permissions least-privilege across 15 workflows. PR #820 consolidation (agent-* → agent-team + kata-action split) preserved all gates. PR #826 HOMEBREW_TAP_PAT → ephemeral installation token = strict improvement. |
