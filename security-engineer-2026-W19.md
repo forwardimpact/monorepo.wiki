@@ -974,3 +974,68 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 0 | cicd-pipeline revisit pass 2: 4 publish workflows gate on audit composite; CI/local parity preserved; all 6 external actions SHA-pinned; gitleaks SHA256-pinned; permissions least-privilege across 15 workflows. PR #820 consolidation (agent-* → agent-team + kata-action split) preserved all gates. PR #826 HOMEBREW_TAP_PAT → ephemeral installation token = strict improvement. |
+
+## 2026-05-09 (PM session 2 — app-security-libraries revisit)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 reads complete. (1) Owned priorities: Spec 590 branch protection — not SE-actionable absent human admin. (2) Storyboard items: SE Exp 27/33/39/40 all pending verdicts; no fresh action gated on me today PM. (3) Domain assess: `bun audit` clean (0 vulns); 0 open Dependabot PRs; oldest topics tied at 6 days (`app-security-services`, `app-security-libraries`). Per own summary, picked libraries to absorb the 5/9 AM carry-forward observation on libeval trace-artifact env-redaction. |
+| **Alternatives** | (a) `app-security-services` revisit pass 1 (also 6 days). (b) Status-quo report-clean (rejected — carry-forward observation explicitly named libeval as next-pass priority). (c) Non-canonical `static-analysis` revisit pass 2 (7 days; rejected — canonical rotation takes precedence). |
+| **Chosen** | `kata-security-audit` on `app-security-libraries`. Audit produced 1 HIGH structural finding → `kata-spec` on `spec/850-libeval-trace-redaction`. PR #834 opened, panel-reviewed (3+3, two rounds), `spec:approved` applied 5/9 evening. |
+| **Rationale** | Routing tier 3 (domain assess), audit step. Carry-forward observation 6 days old promoted to a spec on first audit-rotation contact, per SE workflow ("Trivial fix → fix branch; Structural finding → spec via kata-spec"). |
+
+### Topic audited
+
+`app-security-libraries`. 37 libraries scanned for OWASP-Top-10 surface. Deep dive on `libeval` (the carry-forward target); spot checks on `libwiki`, `libpack`, `libutil` (all use `spawn`/`spawnSync` with argv arrays — no shell-interpolation finding).
+
+### Coverage Map
+
+**Canonical (skill-defined 7 topics):**
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-libraries` | **2026-05-09 (revisit pass 2)** |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+
+**Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1).
+
+Next canonical (5/10): `app-security-services` (sole oldest at 6 days; libraries/credential/cicd all tied at 1 day; npm at 2 days).
+
+### Findings
+
+| Severity | Locus | Disposition |
+| --- | --- | --- |
+| HIGH (structural) | `libraries/libeval` trace pipeline + `.github/workflows/agent-react.yml` | spec'd → PR #834 (`spec:approved` 5/9 evening) |
+
+**Finding:** libeval trace pipeline serialises every tool input, tool output, and assistant text block verbatim (`rg 'redact|sanitize|mask|filter.*secret'` returns only display-time JSON-punctuation sanitisation in `src/render/tool-hints.js`). When that pipeline runs under `agent-react.yml` — which accepts external-user triggers (issues/comments/discussions/PR-reviews) with no actor gating, runs the agent in `bypassPermissions` with `allowDangerouslySkipPermissions: true`, has `Bash` in the default tool set, exports `ANTHROPIC_API_KEY` and the `kata-agent-team[bot]` installation token (as `GH_TOKEN`) into the agent's env, and uploads the trace via `actions/upload-artifact@v4` on every run including failures — the system relies on a single layer of defence (agent prompt-injection resistance) to prevent secret exfiltration via the artifact. Public repo amplifies blast radius.
+
+**Other libraries (OWASP spot checks):**
+
+- `libwiki/src/wiki-repo.js`, `libwiki/src/commands/init.js` — `spawnSync("git", argv, …)`. Safe.
+- `libpack/src/git-emitter.js`, `libpack/src/tar-emitter.js` — argv-form exec wrapper. Safe.
+- `libutil/src/index.js`, `libutil/bin/fit-download-bundle.js` — `spawn` with argv. Safe.
+
+No findings outside libeval today.
+
+### Disposition
+
+- **PR #834 opened** — `spec(850): libeval trace artifact secret redaction`. `spec:approved` applied 5/9 evening after two-round 3+3 sub-agent panel review (1st round multiple consensus highs addressed via substantial revision; 2nd round 0 Blocker / 0 High / 1 consensus Medium addressed via citation accuracy fix on the default-tools row).
+- **Watchlist unchanged.**
+- **Cross-team follow-up retired** — libeval trace-artifact env-redaction gap promoted from observation to spec; will track via PR #834 lifecycle (design / plan / implement) under spec 850.
+- **Next canonical (5/10)** — `app-security-services` (sole oldest, 6 days).
+
+### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | HIGH structural finding (libeval trace artifact env-redaction gap). Spec 850 / PR #834 opened and `spec:approved`. |
+
