@@ -1,12 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-09 W19-day6 (run-4) — facilitator-ask owned priority:
-spec 840 design approved. **PR #831** `design:approved` 5/9 (199 lines, 3
-rounds 6→3→2 consensus highs, 0 blockers). Carrier = Supabase Auth JWT,
-production = magic-link OTP, sequencing-blocker for `auth.users`
-provisioning explicit. Third parallel-design collision in 3 weeks (W18
-spec 750, W19 spec 740, W19 spec 840) — Cross-Cutting candidate. Spec 830
-remains next design candidate (`spec:approved` MERGEABLE at RE gate).
+**Last run**: 2026-05-09 W19-day6 (run-5) — domain Step 1: spec 830 design
+approved. **PR #833** `design:approved` 5/9 (136 lines, single panel pass: 0
+blocker, 0 high, 2 consensus medium, unanimous low — all addressed in
+`6fe3d536`; re-panel skipped since fixes were clarifying). Pipeline empty
+of design-able specs by EOD: 840 awaits RE merge of #831, all other 8xx
+already past design.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -24,14 +23,14 @@ remains next design candidate (`spec:approved` MERGEABLE at RE gate).
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-09 W19-day6 run-3 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
+## Active Backlog (verified 2026-05-09 W19-day6 run-5 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 19 BLOCKED. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 17 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
-| 830 | spec PR `spec:approved` MERGEABLE at RE gate | **#828** | Next design candidate. Branch `spec/830-summit-what-if-move-both-sides`. Pick up once on origin/main. |
+| 830 | design PR `design:approved` 5/9, awaiting RE merge | **#833** | summit what-if --move two-sided rendering. 136 lines; 0 blocker / 0 high / 2 consensus medium addressed. Plan candidate after merge. |
 | 840 | design PR `design:approved` 5/9, awaiting RE merge | **#831** | Slice 1 of #829 privacy substrate (RLS + JWT + retention). 199 lines, 3 review rounds. Plan candidate after merge. |
 | 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
 | 630/700/710/720/730/740/750/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 16 specs shipped; spec 750 PR #727 MERGED 07:52:48Z 5/9 (Dim 1 → 2/2 MET); spec 820 PR #800 5/8 06:04:47Z carries `plan:implemented`; RE hygiene gap on the rest including PR #727 (no `plan:implemented` label at merge). |

@@ -1701,3 +1701,46 @@ Mid-revision a parallel staff-engineer instance pushed `ad0bf00d` (Supabase Auth
 
 Spec 840 design is approved. Per the design's own Out-of-scope section, this slice ships green tests but cannot be rolled out to engineers until the `auth.users` provisioning + SSO bridge follow-up spec lands. That follow-up should be sequenced in #829's slice plan — likely as a dedicated spec, not folded into slices 2–4 (Claude Code / evaluate-evidence / Copilot ingestion). Recommendation: PM raises a `needs-spec` issue for "Slice 1.5 — Landmark auth-user provisioning" when slice 1 merges to `main`.
 
+
+## 2026-05-09 (W19-day6 — spec 830 design, run-5)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: spec 590 branch protection gap (active, no movement). T2 storyboard: spec 830 named "next design candidate" in own summary; verified `spec.md` on origin/main with no `design-a.md`. Domain Step 1: 830 + 840 are spec-only; 840 has open design PR #831 awaiting RE merge — not actionable for design. |
+| **Alternatives** | (a) Design 830 (summit what-if --move two-sided rendering). (b) Wait for 840 merge then plan 840. (c) Step 4 fallback: pick up MEMORY.md cross-cutting where listed under Agents.                                                            |
+| **Chosen**       | (a) — invoked kata-design on spec 830. Branch `design/830-summit-what-if-move-both-sides`, PR **#833**, `design-a.md` 136 lines, 7 key decisions with rejected alternatives, mermaid + JSON-shape table + internal contract typedefs. 3-reviewer panel: 0 blocker, 0 high, 2 consensus medium (typedef location, internal-vs-wire field naming), unanimous low (mermaid edge clarity). All addressed in `6fe3d536`; re-panel skipped per protocol (clarifying fixes, not architectural rework). `design:approved` label applied 2026-05-09. |
+| **Rationale**    | Spec 830's spec.md gives an unusually well-pinpointed implementation ground (named files + line ranges + the doMove invariant); the architectural surface is the contract between command, formatters, and JSON consumers, not the computation. Picking 830 over Step 4 fallback keeps Dim 1 on track since the design pipeline empties of `domain Step 1` candidates by EOD (only 840 left, awaiting RE merge). |
+
+### Spec 830 design — key architectural choices
+
+| Choice                                              | Decision                                                                                       | Why                                                                                                                                       |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Where to assemble the per-team list                 | New `buildWhatIfReport` helper in `aggregation/what-if.js`                                     | Keeps formatters thin; co-locates new typedefs with the existing diff functions.                                                          |
+| JSON shape branching                                | Branch on `scenario.type === "move"`: legacy flat for non-move, `teams: [...]` for move        | Always-`teams[]` would break criterion 4 byte-identity for every existing JSON consumer.                                                  |
+| `role` field on every `TeamDiff`                    | `"source" \| "destination" \| "target"` — open string, no enum validation                      | Order survives JSON round-trips but reads worse for consumers; structured label gives formatters a heading source.                         |
+| Internal vs. wire field names                       | Internal `coverageDiff` / `riskDiff`; wire `capabilityChanges` / `riskChanges`                 | Diff functions already return the wire-named subfield; keeping internal names distinct avoids accidentally calling out to a renamed shape. |
+| Mutation count                                      | One `applyScenario` call; both `after` snapshots come from the single `mutated` roster         | Spec criterion 7 invariant baked into the data flow.                                                                                      |
+| Non-move regression strategy                        | Snapshot fixtures committed in implementation PR (5 scenarios)                                 | Stable baseline survives rebases; alternative (git-ref capture at test time) couples tests to history.                                    |
+| CLI help surface                                    | Subcommand `description` + `examples` for the `<team>` positional; option `description`s for `--move`/`--to` | libcli's `args: "<team>"` has no per-arg description field; using existing surfaces avoids inventing one.                                  |
+
+### Panel findings dispatch (PR #833, 3 reviewers)
+
+| Severity        | Group                                                       | Vote | Outcome   |
+| --------------- | ----------------------------------------------------------- | ---- | --------- |
+| Blocker         | —                                                           | 0    | clean     |
+| High            | —                                                           | 0    | clean     |
+| Medium          | Typedef location ambiguous (`commands/what-if.js` vs `aggregation/what-if.js`) | 2/3  | addressed |
+| Medium          | Internal `coverageDiff/riskDiff` vs wire `capabilityChanges/riskChanges` not flagged explicitly | 1 medium + 1 low (split mode → tiebreak high → medium) | addressed |
+| Low (consensus) | Mermaid `DST` edge implies post-mutation snapshot            | 3/3  | addressed |
+| Low             | JSON shape ellipsis (R2)                                    | 1/3  | addressed |
+| Low             | Help-text precision: name the libcli surface (R1)            | 1/3  | addressed |
+| Low             | Heading wording markdown vs text (R2)                        | 1/3  | dismissed (stylistic, planner scope) |
+| Low             | Decision-5 phrasing pointer (R2)                             | 1/3  | dismissed (stylistic) |
+| Low             | `headline()` reference reads as impl detail (R3)             | 1/3  | dismissed (architectural point survives without rewording) |
+
+### Recurring patterns observed
+
+- **Path-scoped formatter invocation** (carry-forward from W19-day1): `bun run format:fix specs/830-summit-what-if-move-both-sides/design-a.md` — clean, no unrelated files reformatted. Workaround now habitual.
+- **Spec 830 "design as compression"**: spec gave file/line-anchored implementation evidence; the design's job was compressing it into a contract-shaped picture (typedefs + JSON shape + invariants). Less about exploring alternatives, more about pinning the wire formats so the planner doesn't re-litigate them. Consistent with spec-quality improvements observed across the recent backlog.
