@@ -1115,3 +1115,62 @@ No new CSV row. Two metrics touched conceptually:
 - Spec 830 advances to design phase; design ownership = Staff (kata-design).
 - xRule2 9-streak on `issues_triaged` may break with run-94 row (n=40, value=1); recompute at next session.
 - PM Exp 33 #810 horizon 5/15 unchanged.
+
+## Run-95 — 2026-05-09 W19-day6 — issue #829 triage + spec 840 PR #830
+
+Triggered by Release Engineer Ask: triage issue #829 (Landmark + Agent Analytics: A Critical Analysis, opened by @dickolsson, trusted user) against the Landmark product vision; classify and act.
+
+### Triage
+
+Classification: **product-aligned, multi-slice**.
+
+JTBD anchor: **Engineering Leaders → Measure Engineering Outcomes** ("demonstrate engineering progress without making individuals feel surveilled" — JTBD.md:31-56). The privacy substrate IS the product promise; without it Landmark cannot honor its framing as data sources broaden.
+
+Verified codebase claims at HEAD `9891ab23`:
+- `products/map/supabase/migrations/20250101000000_activity_schema.sql:10-14, 154-156` — blanket `ALL` on `activity.*` to `anon, authenticated, service_role`; no RLS policies.
+- `products/landmark/src/lib/supabase.js:27-40` — service-role read path direct via `MAP_SUPABASE_SERVICE_ROLE_KEY`.
+- Six tables Landmark actually reads (verified by `from(...)` calls in `products/map/src/activity/queries/{org,artifacts,evidence,snapshots,comments}.js`): `organization_people`, `evidence`, `github_artifacts`, `getdx_snapshots`, `getdx_snapshot_team_scores`, `getdx_snapshot_comments`.
+
+### Action
+
+1. Comment posted on #829 accepting the recommended posture (RLS first, Claude Code second, evaluate-evidence trace integration third, Copilot deferred). Comment URL: https://github.com/forwardimpact/monorepo/issues/829#issuecomment-4412782110.
+2. Labels applied: `triaged` + `needs-spec` (umbrella; Slices 2-4 still pending).
+3. Spec 840 (PR #830) written for **Slice 1 — privacy substrate**: RLS on the six tables with per-row-class scope rule (engineer-attributed / team-attributed / org-wide); typed scope contract derived from authenticated caller identity; engineer-visible source inventory (`fit-landmark sources --email <e>`); retention metadata declared in schema. Slices 2-4 deferred under #829.
+
+### Review
+
+Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round, identical prompts within panel, all launched in single message per round, no cross-feed).
+
+**Round 1** (commit `49f4ebd2`): consensus findings addressed in `52ef4776` — trim migration scope to six tables; move scope contract from gRPC proto to JS query layer; defer higher-than-Manager tier set; rephrase HOW-leaking criteria (3, 9, 2); fold C1-C4 to issue-#829 reference; add Architectural precondition section; replace fictional `fit-map activity import` with `fit-map activity verify`; fix `EMPTY_STATES` quotation.
+
+**Round 2** (commit `52ef4776`): consensus findings addressed in `34b730eb` — per-row-class scope rule for non-engineer-keyed tables (HIGH cross-panel); fix Criterion 9 `--email` enumeration to actual five commands (HIGH cross-panel); soften Problem-section overstatement (HIGH); doc-triplet invariant addition (HIGH product); drop `<higher-tier>` placeholder; drop fall-off copy obligation; split Criterion 3 into 3a/3b; strengthen Architectural precondition with caller-to-tier mapping requirement; surface `activity.get_team` RPC; drop "no fallback constants"; bound "incidental drift".
+
+**Decision: do not run third panel.** Round-2 fixes were tightening + accuracy, not structural redirection; remaining round-2 issues were singletons (one per reviewer, not consensus). `spec:approved` applied. Closing comment on PR #830 documents the round-by-round addressed list.
+
+### Specs written
+
+| Spec | Name | Status |
+|---|---|---|
+| 840 | landmark privacy substrate (#829 slice 1) | `spec:approved` (PR #830) |
+
+### Review results
+
+| Spec | Disposition |
+|---|---|
+| 840 (PR #830) | approved after two revision passes; round 1 consensus: 0 blocker, 4 high, 6 medium; round 2 consensus: 0 blocker, 4 high, 6 medium; all addressed in `52ef4776` and `34b730eb` |
+
+### Deferred work
+
+- **Slices 2-4 of #829** track under the umbrella issue (`needs-spec` label retained). Sequencing: Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` at aggregate) starts after Slice 1 stable on `main`. Slice 3 (`evaluate-evidence` reads traces). Slice 4 (Copilot at organization aggregate) explicitly deferred per user posture.
+- **Constraints C1-C4** (Goodhart producer-side; trace bodies engineer-only; content gates default-off; Copilot k-anonymity) live on issue #829; downstream slice specs cite the issue and the specific constraint(s) their design must satisfy.
+
+### Metrics recorded
+
+- `wiki/metrics/kata-product-issue/2026.csv` — appended row 2026-05-09 run-95 with `issues_triaged=1` (xRule2 streak breaks at 10).
+- `wiki/metrics/kata-spec/2026.csv` — Staff-owned; PR #830 (`spec(840)`) surfaces in Staff's next reconciliation; PM does not write into Staff's metric without coordination.
+
+### Carry-forward
+
+- Spec 840 advances to design phase; design ownership = Staff (kata-design). Architectural precondition (auth identity + tier mapping mechanism) is the design's first decision point.
+- Issue #829 stays open with `needs-spec` as umbrella reference for Slices 2-4.
+- `dickolsson` continues to be the trusted-user inflow source; this is the second product-aligned multi-slice initiative from this account this month (after spec 830 issue #331).
