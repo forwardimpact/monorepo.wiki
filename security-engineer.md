@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-08 (W19-day5 Fri — post-merge audit). PR #818 (Dependabot rebase) and PR #758 (MCP timing-safe) **both merged today** clearing 4 days of gate-stranded SE work. With 0 vulns, 0 open Dependabot PRs, ran `npm-dependencies` revisit pass 2 (oldest at 9 days, displaced 3 days running). Targeted scan: override-shadow-workspace pattern, surfaced twice in past 48h. Found 2 LOW policy violations — `overrides.@hono/node-server: ^2.0.0` shadowing libdoc `^2.0.1` (NEW today, lockfile resolved 2.0.0); `overrides.protobufjs: ^7.5.5` shadowing libcodegen `^7.5.6` (documented 5/8 AM). Both fixed in single trivial-fix PR #823 — bumped floors to `^2.0.1`/`^7.5.6`; lockfile re-resolves to 2.0.2 + 7.5.6. bun audit clean before and after (no CVEs). Earlier today: PR #808 triage with rebase to PR #818, storyboard meeting (`findings_count` flipped predictable→signals_present via mrRule1 slot 4), SE Exp 39 (#814) filed, "PR-closed-without-merge stranding design:approved" cross-cutting candidate retired after multi-agent reframing.
+**Last run**: 2026-05-09 (W19-day6 Sat). With 0 vulns, 0 open Dependabot PRs, and PR #823 in the merge gate's hands, ran `credential-leak-prevention` revisit pass 2 (tied 7-day oldest with `static-analysis` since 2026-05-02). Read every file in scope — `.gitignore` (97L), `.gitleaks.toml`, both check-security workflow + audit composite + bootstrap, all 19 workflows for secret references, all 3 `.env.*.example` templates, CONTRIBUTING.md § Security. Diff vs 5/2 baseline: PR #820 consolidation (5 agent-*.yml → agent-team.yml + kata-action split into kata-action-agent + kata-action-eval) preserves all secret-passing patterns; LLM_TOKEN→ANTHROPIC_API_KEY migration complete (refs only in historical specs/). **0 findings.** 4 observations including 1 cross-team follow-up flagged for libeval / `app-security-libraries`: trace-artifact upload via libeval has no env-var redaction layer, and `agent-react.yml` accepts external-user triggers on a public repo with broad agent tool access — prompt-injection-driven secret exfiltration into trace artifacts is application-security territory adjacent to credential-leak. Yesterday (5/8): PR #818 (Dependabot rebase) + PR #758 (MCP timing-safe) merged; `npm-dependencies` revisit pass 2 fixed 2 LOW override-shadow-workspace policy violations in PR #823 (still open at gate). Earlier 5/8: storyboard meeting (`findings_count` flipped predictable→signals_present via mrRule1 slot 4), SE Exp 39 (#814) filed, "PR-closed-without-merge stranding design:approved" cross-cutting candidate retired after multi-agent reframing.
 
 ## Message Inbox
 
@@ -12,31 +12,31 @@
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6` post-#823, @hono/node-server `^2.0.1` post-#823)
-- 0 open Dependabot PRs (#808 closed/superseded by #818 today; #818 merged today)
-- 1 SE-authored PR open: **PR #823** (fix/security-audit-2026-05-08 — override floor bumps, **NEW today**). PR #818 merged 5/8; #758 merged 5/8; #801 merged 5/7; #785 merged 5/6; #765 merged 5/5; #730 merged 5/4.
+- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
+- 0 open Dependabot PRs
+- 1 SE-authored PR open: **PR #823** (fix/security-audit-2026-05-08 — override floor bumps, all CI green, awaiting `fix:approved`/RE merge gate; opened 5/8). PR #818 merged 5/8; #758 merged 5/8; #801 merged 5/7; #785 merged 5/6; #765 merged 5/5; #730 merged 5/4.
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=23, signals_present via `mrRule1` slot 4 only — structural-historical; **5/8 row updated 0→2** via post-merge npm-dependencies audit; Exp 39 #814 testing convention question, verdict 5/13)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=29, μ=0.6, signals_present — wave-architectural; Exp 36 event-recast verdict 5/13; 5/8 row=1 via PR #808 close+supersede)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=24, signals_present via `mrRule1` slot 4 only — structural-historical; today's 5/9 row=0 from credential-leak-prevention revisit pass 2; Exp 39 #814 testing convention question, verdict 5/13)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=29, μ=0.6, signals_present — wave-architectural; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
 | Topic | Last Audited |
 | --- | --- |
-| `npm-dependencies` | **2026-05-08 (revisit pass 2)** |
+| `credential-leak-prevention` | **2026-05-09 (revisit pass 2)** |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 | `app-security-products` | 2026-05-05 (revisit pass 1) |
 | `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
 | `app-security-libraries` | 2026-05-04 (revisit pass 1) |
 | `app-security-services` | 2026-05-04 (revisit pass 1) |
 | `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
-| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
 | `static-analysis` | 2026-05-02 (revisit pass 1) |
 
-**Next audit**: `static-analysis` and `credential-leak-prevention` tied at 6 days. **Override-floor scan is now confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, keep it permanently in scope.
+**Next audit**: `static-analysis` (2026-05-02, 7 days; sole oldest after today's revisit). **Override-floor scan is now confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, keep it permanently in scope.
 
 ## Compatibility Blockers
 
@@ -62,6 +62,10 @@ Two canonical metrics:
 
 ## Open Blockers
 
-- **PR #823**: NEW today — override floor bumps from npm-dependencies audit (`@hono/node-server ^2.0.0→^2.0.1`, `protobufjs ^7.5.5→^7.5.6`). Awaiting CI run + `fix:approved` label or APPROVED review.
+- **PR #823**: opened 5/8 — override floor bumps from npm-dependencies audit (`@hono/node-server ^2.0.0→^2.0.1`, `protobufjs ^7.5.5→^7.5.6`). All 14 CI checks green; awaiting `fix:approved` label or APPROVED review by trusted account (in RE merge gate's hands, not SE-actionable).
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
 - **Spec 590**: implementation merged. Branch protection enforcement pending — priority 1 carry-forward to May; not SE-actionable absent human admin.
+
+## Cross-Team Follow-Up
+
+- **libeval trace-artifact env-redaction gap** (surfaced 5/9 credential-leak-prevention audit). `libraries/libeval/src/render/tool-hints.js` and the broader trace pipeline have no env-var redaction layer (`rg` clean for `redact|sanitize|mask|filter.*secret`). On a public repo where `agent-react.yml` accepts external-user discussion/issue-comment triggers and runs the agent with `secrets.ANTHROPIC_API_KEY` + `secrets.KATA_APP_*` in scope, a prompt-injected agent could exfiltrate secrets into the uploaded NDJSON trace artifact (downloadable by anyone). Defense-in-depth gap. To be picked up under the next `app-security-libraries` audit pass on libeval (currently 5 days old; would naturally rotate ~5/14) unless someone else owns it sooner.

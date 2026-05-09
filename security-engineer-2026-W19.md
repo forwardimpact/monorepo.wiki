@@ -752,3 +752,92 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv` (today's row updated 0 �
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 2 | Two override-shadow-workspace policy violations (PR #823 trivial fix). No CVEs. |
+
+## 2026-05-09
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | L0 routing: Tier 1 read complete. L1 owned (Spec 590) — pending human admin, not SE-actionable; PR #630 (publish-npm EBADPLATFORM) Staff-owned. L2 storyboard — Exp 36 + Exp 39 verdict 5/13; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit` clean; 0 open Dependabot PRs; PR #823 (5/8 override-floor bumps) all CI green, awaiting `fix:approved`/RE merge gate; `static-analysis` and `credential-leak-prevention` tied at 7 days oldest (last 2026-05-02). |
+| **Alternatives** | (a) Patch — none open. (b) Triage Dependabot — none open. (c) Audit oldest topic — `credential-leak-prevention` or `static-analysis` (tied at 7 days). (d) Report clean. |
+| **Chosen**       | Audit `credential-leak-prevention` via `kata-security-audit` (revisit pass 2 since 2026-05-02 pass 1 baseline). |
+| **Rationale**    | L3 domain step 3 (audit oldest topic) wins per assess routing — no urgent patches and PR #823 is in RE's hands. Tie-break favours `credential-leak-prevention` over `static-analysis`: the surface gained the most new content in the past 7 days (PR #820 agent-team consolidation + kata-action split + LLM_TOKEN→ANTHROPIC_API_KEY migration), whereas `static-analysis` rules haven't moved since the 5/2 revisit. |
+
+### Topic Audited: `credential-leak-prevention` (revisit pass 2)
+
+Run tag: `W19-day6-credential-leak-prevention`. Read every relevant file:
+`.gitignore` (97 lines), `.gitleaks.toml` (7 lines), `.github/workflows/check-security.yml` (42 lines),
+`.github/actions/audit/action.yml` (52 lines), `.github/actions/bootstrap/action.yml`,
+`.github/workflows/agent-team.yml` (50 lines, NEW per PR #820), `.github/workflows/agent-react.yml` (192 lines),
+`.github/actions/kata-action-agent/action.yml` (132 lines, NEW per PR #820),
+`.github/actions/kata-action-eval/action.yml` (234 lines), `.github/workflows/eval-guide.yml` (186 lines),
+`.github/workflows/publish-brew.yml` (audit-gate region), `.github/workflows/publish-npm.yml` (audit-gate region),
+CONTRIBUTING.md § Security (lines 195–207). Verified all 19 workflow files for hardcoded secrets via 8
+distinct token-format greps. Verified no committed sensitive files via `git ls-files` + `git grep` real-pattern
+scan. Examined all 3 `.env.*.example` templates.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `just audit` (vulnerabilities portion) | 0 vulnerabilities, 737 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+| Hardcoded secret pattern grep across `.github/` (`sk-ant-`, `sk-`, `ghp_`, `gho_`, `github_pat_`, `AKIA`, `xox[baprs]-`, JWT `eyJ.eyJ.`) | 0 matches |
+| `git grep` real-pattern (`AKIA[0-9A-Z]{16}`, `sk-ant-[…]{40,}`, `ghp_[…]{36}`, `gho_[…]{36}`, `github_pat_[…]{82}`, `xoxb-…`) across all tracked files | 0 matches |
+| Committed sensitive files (`.env`, `*.pem`, `*.key`, `credentials.json`, `id_rsa`, etc.) | 0 (only `.env.local.example`, `.env.docker-native.example`, `.env.docker-supabase.example` — all clean placeholders) |
+| Workflow `${{ secrets.* }}` references | 60+ across 12 files — all reference `KATA_APP_ID`, `KATA_APP_PRIVATE_KEY`, `ANTHROPIC_API_KEY`, `HOMEBREW_TAP_PAT`, `NPM_TOKEN` (5 distinct production secrets) |
+
+#### Diff vs 2026-05-02 baseline
+
+| Change | Source | Impact |
+| --- | --- | --- |
+| `agent-product-manager.yml` + 4 sibling agent-*.yml files removed; `agent-team.yml` added | PR #820 (2026-05-08) | Same secret-passing pattern as before — `secrets.KATA_APP_ID`, `secrets.KATA_APP_PRIVATE_KEY`, `secrets.ANTHROPIC_API_KEY` flow through `with:` into `./.github/actions/kata-action-agent`. No new leak surface. |
+| `kata-action/action.yml` split into `kata-action-agent/action.yml` + `kata-action-eval/action.yml` | PR #820 | Composite-action layering preserved; the agent action passes credentials via inputs to the eval action's env, identical to the prior monolithic action. No new leak surface. |
+| `LLM_TOKEN` → `ANTHROPIC_API_KEY` migration | commit `6999631c` | Migration complete. Remaining `LLM_TOKEN` refs are in `specs/580-guide-claude-sdk-mcp/` and `specs/370-guide-status-flag/` only — historical documentation of prior state, not active code. Clean. |
+| `agent-team.yml` schedule (3 cron lines) added | PRs #820/#821 | No credential-leak surface change — schedules don't expose secrets to additional triggers. |
+| New secret `HOMEBREW_TAP_PAT` referenced in `publish-brew.yml` | PR #552 era (pre-baseline, but worth noting as 5th secret in inventory) | Properly `secrets.*`-referenced. Used only in publish-brew workflow on `*@v*` tag triggers. |
+
+#### Findings
+
+**0 findings.** The surface remained clean across the diff. Today's revisit
+confirms PR #667 (5/2) closed the only outstanding gap (cloud-credential
+dotfiles in `.gitignore`).
+
+#### Observations (no action)
+
+1. **Public repo + `agent-react.yml` accepts external-user triggers.** `agent-react.yml` fires on `discussion`, `discussion_comment`, `issues` (opened), `issue_comment`, `pull_request_review`, `pull_request_review_comment`, and `pull_request_target` (labeled). External users can post discussion/issue comments which trigger the workflow. The workflow has access to `secrets.KATA_APP_ID`, `secrets.KATA_APP_PRIVATE_KEY`, and `secrets.ANTHROPIC_API_KEY`, and runs `kata-action-eval` in `facilitate` mode with `Bash`+`Edit` tools. Trace bundles (NDJSON of every tool input/output) are uploaded as `actions/upload-artifact@v4` and downloadable by anyone (public repo). **An agent prompt-injected by hostile discussion content could `printenv ANTHROPIC_API_KEY` or `cat /run/agent/secrets` and the secret would land in the trace artifact.** `libeval/src/render/tool-hints.js` has no env-var redaction layer (verified: `rg redact|sanitize|mask|filter.*secret libraries/libeval/src` — no matches). This is application-security territory, not credential-leak-prevention strictly — flagging here for cross-team awareness; would file as its own audit item under `app-security-libraries` next pass on libeval if no one else owns it sooner.
+2. **`.husky/` still absent.** No pre-commit hooks. Same trade-off as 5/2 baseline: avoids per-developer install; gitleaks runs on push/PR in CI. Acceptable.
+3. **`eval-guide.yml` `Dump service logs` on failure cats `data/logs/*.log`.** Service logs (`trace.log`, `graph.log`, `pathway.log`, `mcp.log`) include any startup banner / error trace. The MCP_TOKEN and SERVICE_SECRET in this workflow are generated locally by `fit-guide init` (line 118: `runInitCommand()`) — not from `secrets.*`. So even if the services log them, no production secret leaks. ANTHROPIC_API_KEY is set on the `Run eval` step only (line 158), not on the service-start step (line 136), so it's not in the service-startup environment. Defense-in-depth: services should not log credentials at any verbosity level, but that's an app-security concern.
+4. **`.gitleaks.toml` is allowlist-only (3 paths).** Same as 5/2: relies entirely on gitleaks default ruleset (v8.24.3, SHA256-pinned in `.github/actions/audit/action.yml:39-45`). Default rules cover Anthropic, AWS, GitHub PATs, JWTs, generic high-entropy keys. Adequate for the 5 production secrets in inventory. No custom rules needed.
+
+#### Coverage Map (post-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `credential-leak-prevention` | **2026-05-09 (revisit pass 2)** |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+
+Next-oldest after this run: `static-analysis` (2026-05-02, 7 days). Becomes 8 days at 5/10.
+
+#### Disposition
+
+- **No PR opened** — 0 findings, no fixes required.
+- **Watchlist unchanged.**
+- **Coverage map updated**: rotation now 7-day oldest is `static-analysis` after `credential-leak-prevention` advances from 7d→0d.
+- **Cross-team observation #1 logged for libeval / app-security-libraries follow-up**: trace-artifact env-redaction gap.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 0 | credential-leak-prevention revisit pass 2: clean. 4 observations (no action); 1 cross-team follow-up flagged for libeval/app-security-libraries (trace-artifact env-redaction gap). |
