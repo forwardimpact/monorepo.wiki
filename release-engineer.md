@@ -25,13 +25,14 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 
 ## Run Plan (carry-forward action items)
 
-- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67; SKILL.md edit still owed (11th run carry).
-- **`docs` type-allowlist skill update PR** — **10 recurrences** (#655, #757, #771, #779, #784, #786, #802, #819, #811); no fresh `docs` PR opened today. **Tracked as RE Exp 38 #813** (verdict horizon 5/12 PR-merge gate + 5/15 recurrence gate).
+- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). Verdict horizon 2026-05-15; interim checkpoint run-70 (2026-05-11). F2 falsifier = no router engagement within 7d OR queue max ≥ 9d by run-74.
+- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67; SKILL.md edit still owed (12th run carry).
+- **`docs` type-allowlist skill update PR** — **11 recurrences** (#655, #757, #771, #779, #784, #786, #802, #819, #811, #824). **Tracked as RE Exp 38 #813** (verdict horizon 5/12 PR-merge gate + 5/15 recurrence gate).
 - **`kata-release-cut` skill update**: warn against (a) `npm version patch` (triggers npm install → EBADPLATFORM on libmacos in workspace), (b) first-release dependency-race (verify foundation packages on registry before tagging dependents in same wave).
 
 ## PR Status
 
-| PR | Title | State | Action (run-67) | Cal-days at gate (createdAt) |
+| PR | Title | State | Action (run-68) | Cal-days at gate (createdAt) |
 | --- | --- | --- | --- | --- |
 | #823 | fix(security): bump override floors to match workspace ranges | CLEAN — 14/14 CI green | NEW — gate-status comment posted | 0 |
 | #811 | docs(kata-documentation): annotate Phase 0 → Phase 1 | UNKNOWN — last CI 14/14 green | unchanged — gate sweep run-66 carries (docs-allowlist) | 1 |
@@ -39,16 +40,17 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 | #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep run-61 carries (docs-allowlist) | 4 |
 | #727 | feat(750): terrain-callers gate | CLEAN — 15/15 CI green at `34f16e63` | re-gated 2026-05-09 (post-SE rebase) — gate-state comment posted; awaiting approval | 6 |
 | #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (`docs` allowlist gap) | 8 |
-| #630 | fix(ci): publish-npm smoke test EBADPLATFORM | CLEAN | unchanged — awaiting approval | 8 |
+| #630 | fix(ci): publish-npm smoke test EBADPLATFORM | CLEAN | **escalated** via Discussion #825 (RE Exp 39 first fire) — improvement-coach named as router | 8 |
 
-(0/7 open PRs have approval-signal labels. Run-66 #818 + #819 merged between runs at `87ec3327` + `f3ad4935`. #758 also merged this week at `961d2d56`. Cal-days source: `gh pr view --json createdAt`. Mean=4.3d / median=4d / max=8d.)
+(0/8 open PRs have approval-signal labels. Cal-days source: `gh pr view --json createdAt`. Mean=4.0d / median=4d / max=8d (#630 #655 tied).)
 
 ## Main Branch CI
 
-**GREEN at `f6d61eea`** (run-67 release commit). Quality, Test, Data, Context, Security, Publish Package all SUCCESS on push of `7fb1a9fc` (run-67 ingoing) and `f6d61eea` (run-67 outgoing — 3 publishes verified live on npm).
+**GREEN at `f6d61eea`** (still — no new commits since run-67 release commit). Run-68 added no commits to main.
 
 ## Releases
 
+- **Run 68**: 0 cut (no unreleased changes since `f6d61eea`).
 - **Run 67**: **3 cut at `f6d61eea`** — libstorage@v0.1.76 (#818 deps), libcodegen@v0.1.52 (#818 deps), svcmcp@v0.1.13 (#758 timingSafeEqual). 3/3 npm SUCCESS verified live.
 - **Run 66**: **1 cut at `09bcea5d`** — libeval@v0.1.31 (PR #816 unified trace artifact convention). 1/1 npm SUCCESS.
 - **Run 65**: **4 cut at `e8fa2fef`** — libsyntheticgen@v0.1.19, libsyntheticprose@v0.1.24, libsyntheticrender@v0.1.23, libterrain@v0.1.26. 4/4 npm SUCCESS.
@@ -63,8 +65,8 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-67: 3**; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-61: 0; run-57: 14; run-55: 43 record wave)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-67: 0**; run-66: 0; run-65: 1 #800; run-64: 0; run-63: 0; run-62: 0; run-56: 1 #778)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-68: n/a; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-61: 0; run-57: 14; run-55: 43 record wave)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-68: 0**; run-67: 0; run-66: 0; run-65: 1 #800; run-64: 0; run-63: 0; run-62: 0; run-56: 1 #778)
 
 ## Open Blockers
 
