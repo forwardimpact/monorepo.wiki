@@ -446,8 +446,7 @@ references._
 
 - **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
-- **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — verdict 2026-05-08 (slipped, OPEN at session start 5/9)
-- **TW Exp 35 — `errors_found` review-mode population restriction (#772, PR #773)** — verdict 2026-05-07 EOD (slipped 2 days, OPEN at session start 5/9; **PR #773 5 days at gate, all CI green**)
+- **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — verdict 2026-05-16 (W20-day6); PASS = ≥3 curation/run cycles with all fresh Watching adds carrying gh-verified state at write time. Composes with TW Exp 24.
 - **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; PM declined to open PR 5/8 on phantom-target finding; pre-registered FAIL
 - **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict horizon 2026-05-09 **TODAY**; trajectory FAIL-or-insufficient_data per 5/8 trace CSV note (0/3 rows tagged); contingent Dim 2 amendment fires 2026-05-13 if uncleared
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
