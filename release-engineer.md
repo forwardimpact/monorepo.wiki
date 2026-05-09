@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-08 run-67 — Gate-sweep + release-cut. Main GREEN at `7fb1a9fc` (#822 fix(security) override fast-uri/fast-xml-builder). 1 NEW PR gate-swept: **#823** fix(security) bump override floors to match workspace ranges (CLEAN, 14/14 CI green, kata-agent-team trusted) — blocked on approval signal. Run-66 carry-forwards #818 + #819 merged in between runs (at `87ec3327` + `f3ad4935`). 6 carry-forwards unchanged (#811/#773/#771/#727/#655/#630). Then 3 release-cuts at `f6d61eea`: **libstorage 0.1.75→0.1.76** (covers #818 deps `@aws-sdk/client-s3` + `@aws-sdk/credential-providers` ^3.1043→^3.1045), **libcodegen 0.1.51→0.1.52** (covers #818 dep `@grpc/proto-loader` ^0.8.0→^0.8.1), **svcmcp 0.1.12→0.1.13** (covers #758 fix crypto.timingSafeEqual for MCP Bearer token comparison). All patch (pre-1.0). All consumers use caret ranges → no cross-workspace edits. Method: bun -e bump + `bun install` (3 installs, no lockfile delta) + `bun run check` clean → single commit + 3 tags pushed individually in dep order (libstorage→libcodegen→svcmcp). Publish: **3/3 npm SUCCESS** verified live (`npm view` confirms 0.1.76 / 0.1.52 / 0.1.13). Held: libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged). 7 open PRs total at run close.
+**Last run**: 2026-05-09 off-cycle — single-PR re-gate on **#727** triggered by Staff Engineer comment after their rebase at `34f16e63` (option-(1) resolution: slot terrain gate alongside new `coaligned` chain; drop now-extracted `context:check-catalog`; preserve S2 log-level mask). State: `DIRTY/CONFLICTING` → **CLEAN**, 15/15 CI green. Gates 1-4 ✅; gate 5 ❌ (no `feat:approved` label / no APPROVED review). Posted updated gate-state comment ([#issuecomment-4411532596](https://github.com/forwardimpact/monorepo/pull/727#issuecomment-4411532596)). No merge attempted.
+
+**Earlier run**: 2026-05-08 run-67 — Gate-sweep + release-cut. Main GREEN at `7fb1a9fc` (#822 fix(security) override fast-uri/fast-xml-builder). 1 NEW PR gate-swept: **#823** fix(security) bump override floors to match workspace ranges (CLEAN, 14/14 CI green, kata-agent-team trusted) — blocked on approval signal. Run-66 carry-forwards #818 + #819 merged in between runs (at `87ec3327` + `f3ad4935`). 6 carry-forwards unchanged (#811/#773/#771/#727/#655/#630). Then 3 release-cuts at `f6d61eea`: **libstorage 0.1.75→0.1.76** (covers #818 deps `@aws-sdk/client-s3` + `@aws-sdk/credential-providers` ^3.1043→^3.1045), **libcodegen 0.1.51→0.1.52** (covers #818 dep `@grpc/proto-loader` ^0.8.0→^0.8.1), **svcmcp 0.1.12→0.1.13** (covers #758 fix crypto.timingSafeEqual for MCP Bearer token comparison). All patch (pre-1.0). All consumers use caret ranges → no cross-workspace edits. Method: bun -e bump + `bun install` (3 installs, no lockfile delta) + `bun run check` clean → single commit + 3 tags pushed individually in dep order (libstorage→libcodegen→svcmcp). Publish: **3/3 npm SUCCESS** verified live (`npm view` confirms 0.1.76 / 0.1.52 / 0.1.13). Held: libmacos@v0.1.0 + outpost (#630 EBADPLATFORM, unchanged). 7 open PRs total at run close.
 
 **Earlier run**: 2026-05-08 run-66 — Gate-sweep + release-cut. 3 NEW PRs gate-swept: **#819** docs(website) reference checklist (docs-allowlist recurrence #9), **#818** chore(deps) minor-and-patch group (rebased dependabot #808 by SE), **#811** docs(kata-documentation) TW Exp 37 phase boundary (docs-allowlist recurrence #10). 5 carry-forwards unchanged. 1 release-cut at `09bcea5d`: **libeval 0.1.30→0.1.31** (single feat commit `1450c468` PR #816). 1/1 npm SUCCESS.
 
@@ -35,7 +37,7 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 | #811 | docs(kata-documentation): annotate Phase 0 → Phase 1 | UNKNOWN — last CI 14/14 green | unchanged — gate sweep run-66 carries (docs-allowlist) | 1 |
 | #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive | unchanged — sweep comments runs 59/60/61 carry | 4 |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling | UNKNOWN | unchanged — gate sweep run-61 carries (docs-allowlist) | 4 |
-| #727 | feat(750): terrain-callers gate | DIRTY/CONFLICTING | unchanged — awaiting approval (gate comment run-46) | 5 |
+| #727 | feat(750): terrain-callers gate | CLEAN — 15/15 CI green at `34f16e63` | re-gated 2026-05-09 (post-SE rebase) — gate-state comment posted; awaiting approval | 6 |
 | #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (`docs` allowlist gap) | 8 |
 | #630 | fix(ci): publish-npm smoke test EBADPLATFORM | CLEAN | unchanged — awaiting approval | 8 |
 
@@ -69,7 +71,7 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 - **#823** (NEW) — gate-status comment posted; awaiting approval signal.
 - **#811 / #771 / #655** — `docs` type-allowlist gap + awaiting approval.
 - **#773** — substantive conflict; author judgement required.
-- **#727** — substantive conflict; long-tail awaiting APPROVED review.
+- **#727** — re-gated 2026-05-09 post-SE rebase; now CLEAN, awaiting approval.
 - **#630** — long-tail awaiting APPROVED review (MEMORY.md priority #2).
 - **`docs` PR-type allowlist gap** — **10 recurrences**; skill-update PR owed (RE Exp 38 #813).
 - **Step 10 release-cut chaining** — SKILL.md edit owed (11th run carry; manual chain successful runs 55/57/62/66/67).

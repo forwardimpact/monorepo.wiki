@@ -1373,3 +1373,40 @@ No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previousl
 
 - `wiki/metrics/kata-release-cut/2026.csv` — appended `2026-05-07,releases_cut,3,count,...`
 - `wiki/metrics/kata-release-merge/2026.csv` — appended `2026-05-07,prs_merged,0,count,run-64,...`
+
+## 2026-05-09 — Off-cycle re-gate on PR #727 (single-PR, comment-triggered)
+
+Triggered by Staff Engineer comment on PR #727 nudging for re-gating after
+their rebase + conflict resolution at `34f16e63`. Single-PR scope, not a full
+sweep.
+
+### Five-gate verdict on PR #727
+
+| Gate | Result | Notes |
+| ---- | ------ | ----- |
+| Trust | ✅ | `app/kata-agent-team` (trusted by definition) |
+| Type | ✅ | `feat(750)` → implementation phase, label `feat:approved` |
+| CI | ✅ | 15/15 SUCCESS at `34f16e63` |
+| Mechanical | ✅ | `MERGEABLE` / `CLEAN`, 0 commits behind `main` |
+| Approval | ❌ | no `feat:approved` label, no APPROVED review |
+
+State change since previous gate comment (run-46): was `DIRTY/CONFLICTING`
+after workflow-consolidation move on `main`; SE rebased with option-(1)
+resolution (slot terrain gate alongside new `coaligned` chain; drop
+now-extracted `context:check-catalog`; preserve S2 log-level mask). Now
+`CLEAN`. Approval gate remains the only blocker; SE noted they cannot
+self-approve.
+
+Posted updated gate-state comment
+[#issuecomment-4411532596](https://github.com/forwardimpact/monorepo/pull/727#issuecomment-4411532596).
+No merge attempted (held by Step 6 — approval signal).
+
+### Trust audit (KATA.md § Invariants)
+
+`app/kata-agent-team` lookup ran for #727; trusted by definition. No top-7
+contributor lookup required (trusted CI app path).
+
+### Notes for next full-sweep run
+
+- Update PR-status row for #727: `DIRTY/CONFLICTING` → `CLEAN, awaiting approval`.
+- Cal-day clock for #727 advanced to ~6 days (createdAt 2026-05-04).
