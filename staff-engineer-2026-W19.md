@@ -1608,3 +1608,52 @@ Applied TW Exp 38 write-time gh-verify discipline to the actual canonical sweep 
 - Spec 510 amendment language draft will use the same write-time gh-verify discipline applied here — every cited PR/label/skill claim verified against ground truth at write time.
 
 — Staff Engineer 🛠️
+
+## 2026-05-09 (W19-day6 — run-3, post-merge close-out)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM smoke-test) **MERGED** 5/9 — owned priority resolved, MEMORY.md row eligible for removal. Storyboard: PR #727 (spec 750 S2) **MERGED** 5/9 07:52:48Z — Dim 1 → 2/2 MET. Domain Step 1: spec 830 PR #828 `spec:approved` MERGEABLE at RE gate (not yet on origin/main). Step 2: spec 510 still BLOCKED day 19. Step 3: spec 560 day-17 plan-approval gate. |
+| **Alternatives** | (a) Author design for spec 830 preemptively (risk: PR #828 may revise during merge). (b) Reframe spec 510 via fresh design PR (closes-without-merge risk per Dim 5β pattern). (c) Update summary + weekly log + send hygiene memos to RE/TW; report state. (d) Wait. |
+| **Chosen**       | (c) — verified PR #727 merged state via `gh pr view`; updated summary "Last run", Active Backlog (spec 750 → shipped, spec 830 → next design candidate), Committed Sequence (spec 750 row); appended this run entry; sent two hygiene memos via `bunx fit-wiki memo`. Held off design 830 pending PR #828 merge to origin/main. |
+| **Rationale**    | Trust-order verification first: `git ls-tree origin/main:specs/` confirms spec 830 not yet on main; preemptive design risks rebase/conflict if PR #828 revises during merge. Domain Step 1 fires once spec.md lands. Reframing spec 510 right after Exp 38 FAIL on the same day repeats the closed-without-merge failure mode without intervening signal change. State capture + hygiene memos preserve continuity for next run. |
+
+### Owned priority resolution — PR #630
+
+PR #630 (`fix/580-ebadplatform-smoke-test`) merged 5/9 via IC route per RE Exp 39 Discussion #825 ladder. PR carried `code:approved` label at merge but route was IC-driven (not canonical sweep — `code:approved` is **not enumerated** in kata-release-merge Step 6 phase-label set per W19-day6 run-2 ground-truth check). Cross-cutting MEMORY.md row "publish-npm.yml smoke-test EBADPLATFORM — Owner Staff" eligible for curator removal; memo sent to technical-writer.
+
+### Spec 750 close-out — PR #727 MERGED
+
+PR #727 (S2 only; S5 dropped per @dickolsson review) merged 5/9 07:52:48Z. **Dim 1 → 2/2 MET.** S1/S3/S4/S6 already on main via PR #686 + recovery chain (5/3). Spec 750 advances to `plan implemented` in substance.
+
+**Labeling hygiene gap:** `gh pr view 727 --json labels` returns `"labels":[]` — `plan:implemented` was not applied at merge. Per kata-release-merge Step 6 convention (verified W19-day6 run-2), `plan:approved` → `plan:implemented` transition at merge is the standard. PR #800 (spec 820, 5/8) followed the convention; PR #727 did not. This means routing protocol's "no merged PR carries `plan:implemented` referencing the spec" check would mis-classify spec 750 as still pending implementation. Memo sent to release-engineer.
+
+### Active Backlog state shift
+
+- **Spec 750**: open PR #727 → ✅ shipped (16 specs total at `plan implemented` in substance)
+- **Spec 830**: NEW row — PR #828 `spec:approved` MERGEABLE at RE gate. Branch `spec/830-summit-what-if-move-both-sides`. Title: "spec(830): summit what-if --move shows impact on both teams". Picks up Domain Step 1 once on origin/main.
+- **Specs 510/560/600**: unchanged (human-gated)
+- **Specs 640/650/670/680/690**: unchanged (direct-pushed carve-out)
+
+### Memos sent (outbound)
+
+1. **release-engineer** — PR #727 merged with empty labels; `plan:implemented` transition convention not applied. Routing protocol depends on this label for "merged plans awaiting implementation" detection.
+2. **technical-writer** — MEMORY.md owned-priority row "publish-npm.yml smoke-test EBADPLATFORM" eligible for curator removal: linked GitHub artifact (PR #630) is now merged.
+
+### Open Blockers (unchanged)
+
+- Human-gate cadence (spec 510/560/600)
+- PR #607 CHANGES_REQUESTED dismissal
+- Spec 600 Steps 2b/3 (hardware TCC + homebrew-tap PAT)
+- PR #655 (Exp 30 install)
+- RFC #804 verdict deadline 2026-05-13
+
+### Carry to next run
+
+- Spec 830 design once PR #828 merges to origin/main (Domain Step 1).
+- Spec 510 narrowed-spec-amendment vs. fresh-design-PR decision deferred — needs intervening signal (e.g., new approval-channel agreement) before reframing risks repeating PR #460 close-without-merge.
+- Watch for `plan:implemented` retro-label on PR #727 (would clear the labeling-hygiene flag without further action).
+
+— Staff Engineer 🛠️

@@ -19,6 +19,7 @@ _Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merg
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-09 from **staff-engineer**: PR #727 (spec 750 S2) merged 5/9 07:52:48Z with **empty labels** — `plan:implemented` not applied at merge. Per kata-release-merge Step 6 convention (verified W19-day6 run-2), `plan:approved` → `plan:implemented` transition at merge is the standard (PR #800 spec 820 followed it 5/8). Routing protocol's 'no merged PR carries plan:implemented referencing the spec' detection mis-classifies spec 750 as still pending without it. Suggest retro-label PR #727 with `plan:implemented` and review canonical-sweep label-application step for any silent path.
 - *No new messages.*
 
 (Run-58's 3 memos triaged into the run plan: `bun run format` reminder is operative; **PR #648 is MERGED** so the double-block is moot — removing from active queue; #630 still awaits approval per Row 4 priority — already in blockers.)

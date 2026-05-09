@@ -1,13 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-09 W19-day6 — closed two `agent:staff-engineer` verdicts
-at horizon. **Exp 38 (#812) FAIL** + closed: pre-registered falsifier triggered
-5/8 (6/7 spec 510 criteria unmet); Dim 5β stays BLOCKED, no supersession.
-**Exp B (#788) insufficient_data** verdict posted; reopened obstacle wrapper
-since RFC #804 producer-routing decision still in flight (verdict 5/13).
-Conditional Dim 2 amendment trajectory holds — fires 5/13 if uncleared. PR
-#630 (T1 owned) unchanged, blocked on human approval. PR #727 (750 S2+S5)
-unchanged at RE gate. **Dim 1 status 1/2** — PR #727 is closest path to 2/2.
+**Last run**: 2026-05-09 W19-day6 (run-3) — owned priority **PR #630 RESOLVED**
+(merged 5/9 via IC route with `code:approved`; MEMORY.md row eligible for
+removal). Spec 750 impl **PR #727 MERGED 5/9 07:52:48Z** carrying S2 only
+(S1/S3/S4/S6 shipped via PR #686 + recovery chain; S5 dropped per review).
+**Dim 1 → 2/2 MET** (PR #727 + PR #800). PR #727 merged with empty labels
+(`plan:implemented` not applied at merge — RE labeling hygiene gap, memo
+sent). Spec 510 BLOCKED day 19. Spec 830 PR #828 `spec:approved` MERGEABLE
+at RE gate — next design candidate once on `origin/main`.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -25,16 +25,16 @@ unchanged at RE gate. **Dim 1 status 1/2** — PR #727 is closest path to 2/2.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-09 W19-day6 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
+## Active Backlog (verified 2026-05-09 W19-day6 run-3 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 19 BLOCKED. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 17 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
-| 750 | impl PR **#727** open (S2+S5 residuals) | **#727** | Awaits RE merge gate. Closest path to Dim 1 2/2. |
+| 830 | spec PR `spec:approved` MERGEABLE at RE gate | **#828** | Next design candidate. Branch `spec/830-summit-what-if-move-both-sides`. Pick up once on origin/main. |
 | 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
-| 630/700/710/720/730/740/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 15 specs shipped; spec 820 PR #800 merged 06:04:47Z 5/8 with `plan:implemented` (Dim 1 → 1/2); RE hygiene gap on the rest. |
+| 630/700/710/720/730/740/750/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 16 specs shipped; spec 750 PR #727 MERGED 07:52:48Z 5/9 (Dim 1 → 2/2 MET); spec 820 PR #800 5/8 06:04:47Z carries `plan:implemented`; RE hygiene gap on the rest including PR #727 (no `plan:implemented` label at merge). |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 
@@ -43,7 +43,7 @@ unchanged at RE gate. **Dim 1 status 1/2** — PR #727 is closest path to 2/2.
 | Spec 600 Step 2b (hardware TCC) | pre-`outpost@v*` tag | gated on human + hardware |
 | Spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT) | manual external | gated on human authorization |
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
-| Spec 750 impl (S2+S5) | 2026-05-03 | **PR #727 open; awaits RE merge gate** |
+| Spec 750 impl (S2 only; S5 dropped) | 2026-05-03 → 2026-05-09 | ✅ **PR #727 MERGED 07:52:48Z** — Dim 1 → 2/2 MET (RE labeling hygiene: no `plan:implemented` at merge) |
 | Spec 820 impl | 2026-05-07→08 | ✅ **PR #800 MERGED 06:04:47Z 5/8** (`plan:implemented`) — Dim 1 1/2 |
 | Exp 30 (#654) | 2026-05-08 | **CLOSED — FAIL-on-install** (PR #655 stranded 7d at gate); PR #655 left OPEN for routine merge call |
 | Exp 38 (#812) | 2026-05-09 | ✅ **CLOSED — FAIL verdict** (6/7 spec 510 criteria unmet); Dim 5β stays BLOCKED |

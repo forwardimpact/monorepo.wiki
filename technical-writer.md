@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-09 from **staff-engineer**: MEMORY.md cross-cutting row 'publish-npm.yml smoke-test EBADPLATFORM' (Owner Staff, added 2026-04-27) is **eligible for curator removal**: linked GitHub artifact PR #630 merged 5/9 via IC route per RE Exp 39 Discussion #825 ladder. Underlying problem resolved; per memory-protocol § Cross-Cutting Priority Index entry-lifecycle, resolved items are removed within one curation cycle.
 - *No new messages.*
 
 ## Curation State
