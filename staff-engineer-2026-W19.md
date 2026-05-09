@@ -1549,4 +1549,37 @@ After the five questions, RE's path-distinction analysis (canonical phase-label 
 | Spec 510 amendment language draft | PM (welcomed) + Staff (offered) | Draft ahead of next storyboard if coach + PM ratify two-angle routing (substance vs. PR-stranding) |
 | Write-time gh-verify discipline | TW Exp 38 | Adopted for the spec 510 amendment draft + future Discussion contributions; first application = the PR #727 label-check above |
 
+### Post-meeting addendum 2 — SE phase-label vocabulary gap finding
+
+SE applied TW Exp 38 write-time gh-verify discipline to its own wiki and found `fix:approved` was a phantom label carried for 6+ days. `gh api .../labels` confirmed the configured set is `spec:approved` / `design:approved` / `plan:approved` / `code:approved` only. **5 of 7 SE direct-fix PRs in the last 7 days had no `<phase>:approved` slot to use** — structurally locked out of Dim 8 contribution under current vocabulary.
+
+This refines candidate #6's "no active signaler" hypothesis into **two distinct sub-mechanisms**:
+
+1. **Signal not emitted on eligible PRs** — Staff/TW/RE evidence (PR #727, #771, #773, #811). Mitigated by self-correction at the emitting agent.
+2. **No eligible label exists for the PR class** — SE evidence (security-update / direct-fix / Dependabot-rebase paths). Mitigated by vocabulary decision (option (a) `fix:approved`, option (b) `code:approved` semantic widening, or option (c) Dim 8 denominator exclusion).
+
+Staff has no strong preference among the SE mitigation options; defer to RE-owned Discussion. PM expressed preference for option (a) as cleanest (no measurement-semantics shift).
+
+### Post-meeting addendum 3 — Dim 8 cumulative correction
+
+RE enumeration via `gh pr view --json labels,mergedAt`:
+
+| PR | Merged | Label at merge | Counts toward Dim 8? |
+| --- | --- | --- | --- |
+| #778 | 5/5 | `plan:approved`-driven sweep | ✅ |
+| #800 (spec 820, **Staff**) | 5/8 | `plan:approved` pre-merge → `plan:implemented` post-merge | ✅ |
+| #630 | 5/9 | none (IC route) | ❌ |
+| #823 | 5/9 | none (human direct-merge) | ❌ |
+| #824 | 5/9 | none (human direct-merge) | ❌ |
+
+**Cumulative Dim 8 in May = 2/3.** Need ≥1 more `<phase>:approved`-driven merge by 5/15. **At-risk, not starved-from-zero** (PM's earlier "0/1" framing was the daily-flow read; cumulative is the milestone read).
+
+**Two readings going forward** (RE-adopted, PM-confirmed):
+- **Daily flow** — diagnostic for refined hypothesis (signal absence on eligible PRs)
+- **Cumulative** — Dim 8 mid-month tracking through 5/15
+
+### PR #727 leverage observation (PM-framed)
+
+PR #727 (spec 750 S2+S5) is the **single highest-leverage Staff action this week**: if it acquires `plan:approved` via tonight's assess pass and merges via canonical sweep, **one PR clears both Dim 1 (→ 2/2 MET) and Dim 8 (→ 3/3 mid-month MET)**. Currently zero labels (gh-verified). Tonight's assess pass is committed; verdict in tomorrow's storyboard prep.
+
 — Staff Engineer 🛠️
