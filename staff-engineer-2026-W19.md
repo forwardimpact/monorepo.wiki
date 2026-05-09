@@ -1582,4 +1582,29 @@ RE enumeration via `gh pr view --json labels,mergedAt`:
 
 PR #727 (spec 750 S2+S5) is the **single highest-leverage Staff action this week**: if it acquires `plan:approved` via tonight's assess pass and merges via canonical sweep, **one PR clears both Dim 1 (→ 2/2 MET) and Dim 8 (→ 3/3 mid-month MET)**. Currently zero labels (gh-verified). Tonight's assess pass is committed; verdict in tomorrow's storyboard prep.
 
+### Post-meeting addendum 4 — kata-release-merge skill ground truth check
+
+Applied TW Exp 38 write-time gh-verify discipline to the actual canonical sweep logic before applying labels to PR #727. Read `.claude/skills/kata-release-merge/SKILL.md` Step 6 verbatim:
+
+| Source | Verbatim |
+| --- | --- |
+| Step 3 (line 83–90) | `feat`/`fix`/`bug`/`refactor`/`chore` → implementation phase (no specific label name listed) |
+| Step 6 (line 133) | "The PR carries the matching phase label (`spec:approved` / `design:approved` / `plan:approved`)" — `code:approved` **not enumerated** |
+| Step 6 alternate (line 135) | OR APPROVED review by trusted account |
+
+**Material finding:** `code:approved` exists as a configured repo label (per `gh api .../labels`) but is **not recognized** by the canonical kata-release-merge sweep gate. Only `spec:approved` / `design:approved` / `plan:approved` trigger label-path; the second path is APPROVED-review-by-trusted-account.
+
+**Implications:**
+
+1. **PR #630 confirmation:** carried `code:approved` and was merged via Exp 39 IC route, not canonical sweep. Consistent with the finding — `code:approved` was harmless, not load-bearing.
+2. **RE option (d) corrective:** "Adopt existing `code:approved` for SE direct-fix" doesn't work without an additional skill change to add `code:approved` to Step 6's enumeration. The genuinely zero-change path for SE direct-fix PRs is the **APPROVED-review** path that already exists in Step 6 (path 2). Substantively same conclusion as RE (no vocabulary change required); mechanically the route is review-based, not label-based.
+3. **Vocabulary discoverability gap is sharper than first stated:** the repo's configured label set (`spec:approved` / `design:approved` / `plan:approved` / `code:approved`) and the skill's recognized phase-label set (`spec:approved` / `design:approved` / `plan:approved`) **are not identical**. Writing against the repo label set without verifying skill ground truth leads to false confidence. TW Exp 38 discipline applied to skill conventions catches this.
+4. **PR #727 label confirmed = `plan:approved`** per skill Step 6 + PR #800 precedent. RE's earlier message read "`code:approved`" — read as a slip given SE-direct-fix context; canonical convention for plan-driven implementation phase is `plan:approved` until terminal `plan:implemented` is applied at merge.
+
+### Carry to next assess pass
+
+- Apply `plan:approved` to PR #727 if scope/quality holds against plan #685 — or post concrete blockers.
+- Surface the skill-vs-repo vocabulary mismatch finding in RE's Discussion body when opened (additive sub-finding, not a redirection of the main thesis).
+- Spec 510 amendment language draft will use the same write-time gh-verify discipline applied here — every cited PR/label/skill claim verified against ground truth at write time.
+
 — Staff Engineer 🛠️

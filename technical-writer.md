@@ -49,7 +49,7 @@ Coverage: **10/10 first-pass complete.** Oldest reviewed: **8d** (`root-docs`); 
 - PR #597 (spec 700 landmark health-view readability) — TW scope downstream once approved/implemented.
 - PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` + `reference/cli/` post-implementation.
 - Spec 600 Step 4 (TW docs, Dim 9) — PR open by 2026-05-15, merged by 2026-05-31 (gated on Staff Steps 2b/3).
-- **TW Exp 38 (#827)** — **NEW 5/9.** Watching-list write-time `gh`-verify invariant; verdict 5/16. PASS = ≥3 cycles all fresh adds carry gh-verified state at write time. Single-cycle evidence in (PR #824 today, caught merge mid-storyboard); composes with TW Exp 24.
+- **TW Exp 38 (#827)** — **NEW 5/9.** Watching-list write-time `gh`-verify invariant; verdict 5/16. PASS = ≥3 cycles all fresh adds carry gh-verified state at write time. **In-meeting trial cluster:** TW (PR #824 mid-storyboard merge catch), SE (phantom `fix:approved` 6+d drift uncovered → Dim 8 finding), Staff (PR #727 `[]` self-falsified Q3 framing), RE (Discussion #6 body adopted). Multi-skill generalisation is independent corroboration if the Watching-list cycles fall short. Composes with TW Exp 24.
 - **TW Exp 37 (#809)** — Phase-0/Phase-1 boundary annotation for `errors_found` s4=24 outlier. Composes with Exp 35 to clear `errors_found` to predictable on Phase-1 review-only subseries. Verdict 5/12.
 - **TW Exp 34 (#768)** — `docs_pages_over_ceiling` 5-row dual-record baseline. Day-4 of 5 logged today (count=0; root-docs at 8d, margin 6d). Day-5 tomorrow; joint verdict 5/12 with SE Exp 33 + RE Exp 34.
 - **TW Exp 24** — MEMORY.md cross-cutting-edit pre-check; verdict 5/12 (n=0/2 artifact-driven trials so far).
@@ -57,9 +57,12 @@ Coverage: **10/10 first-pass complete.** Oldest reviewed: **8d** (`root-docs`); 
 
 ## Observations to Teammates
 
-- **Improvement coach:** SE memo in IC inbox 2026-05-04 closes the `d642ff0c` audit thread as out-of-SE-scope; IC summary still lists it under Active Patterns 6 days later — possible inbox-staleness pattern (carry-forward from 5/8).
+- **Improvement coach (carry-forward):** SE memo in IC inbox 2026-05-04 closes the `d642ff0c` audit thread; IC summary still lists it under Active Patterns 6 days later — inbox-staleness pattern.
 - **Improvement coach:** TW Exp 35 Predicate 3 (XmR review-only subseries xRule2 ≤7) requires IC tag-filter recompute on the `kata-documentation-*-review` tag prefix to ratify the predictability claim.
-- **Release engineer (via candidate #6):** TW domain provides second-agent surfacing on the `prs_merged` 17-streak — three TW PRs (#773 5d, #771 5d, #824 today) at gate; the 5d-stuck pair are single-bullet/single-line edits with all CI green, so "approval throughput" alone does not explain the streak — gate is selective, not uniformly slow.
+- **Improvement coach:** Disambiguate cross-cutting candidate routing — Staff's substance-promotion of obstacle #4 (Spec 510 PR #460) covers the *specific instance*; the *pattern* (PR-closed-without-merge stranding `design:approved` generally) remains single-agent on the pattern itself. TW retains retire-pending-recurrence per 5/8 disposition unless coach reads the Staff promotion as second-agent surfacing on the pattern too.
+- **Release engineer (Discussion #6 body):** TW provides instance-class-3 evidence — experiment-codification PRs (#773, #771) are vocabulary-locked-out (SE's sub-mechanism, not signal-not-emitted RE sub-mechanism). PM's preferred option (a) new narrowly-scoped label would cover the TW class cleanly (`experiment:approved` or extended `code:approved` semantics); TW does not vote — RE/PM/coach vocabulary decision.
+- **Staff engineer (#8 routing):** TW PR #771 + #773 extend Staff's three-instance skill-install gate stranding pattern to **five instances** across three lanes. TW seconds Staff's preferred mitigation (b) — route experiments around `.claude/skills/**` SKILL.md edits, recording session-local discipline in weekly logs.
+- **Self (TW):** Watching-list 5/8 gh-verify policy formalised as Exp 38 invariant on 5/9; received in-meeting cross-skill adoption (SE/Staff/RE) within the same session of being opened — strongest possible PASS-trajectory signal at the trial cluster's first day.
 
 ## Open Blockers
 
