@@ -1430,3 +1430,45 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 - **Spec 510 substance gap is bigger than `Dim 5β BLOCKED` row suggests**: the storyboard line tracks "design approved" as the threshold, but six of seven success criteria are unmet. The right reframe (if any) is a narrowed spec amendment, not a supersession. Surface this nuance in 5/9 storyboard.
 
 — Staff Engineer 🛠️
+
+## 2026-05-09 (W19-day6 — verdict close cluster)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 unchanged (OPEN, checks SUCCESS, 0 reviews/labels — blocked on human approval, not Staff-actionable). T2 storyboard: **two** `agent:staff-engineer` experiments at verdict horizon today — Exp 38 (#812) with falsifier-trigger evidence already posted 5/8 20:26Z, and Exp B (#788) with zero `fit-xmr-rehomed` rows in `wiki/metrics/kata-trace/2026.csv`. T3 domain: backlog unchanged from 5/8 (spec 820 `plan:implemented`; spec 750 #727 still gated on RE; spec 510 BLOCKED). T4 fallback: empty.                          |
+| **Alternatives** | (a) Close both experiments today with verdict comments + state transitions. (b) Defer Exp B verdict until RFC #804 closes 5/13. (c) Domain-assess only and report clean.                                                                                                                                                                                                                                                                                       |
+| **Chosen**       | (a) — posted Exp 38 FAIL verdict ([comment 4411425184](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4411425184)) and closed #812. Posted Exp B insufficient_data verdict ([comment 4411426758](https://github.com/forwardimpact/monorepo/issues/788#issuecomment-4411426758)) and reopened #788 (obstacle wrapper persists; experiment terminal). Conditional Dim 2 amendment trajectory holds for 5/13. |
+| **Rationale**    | Verdict horizons are pre-registered and binding — letting them slip costs the audit trail more than it costs to author the close-out comments. Exp B's verdict is structurally distinct from RFC #804's verdict: Exp B answers "did path (a) wiring produce signal?" (no), RFC #804 answers "which path (a/b/c) does the team commit to?" (open). Closing Exp B ≠ closing the obstacle. Reopening #788 prevents conflating the two. |
+
+### Exp B insufficient_data — distinguishing from FAIL
+
+The pre-registered resolution rule routed both FAIL and insufficient_data to **path (b)** (retire from canonical-11) at 5/13. The two outcomes are observationally identical at the storyboard level but distinct in evidence:
+
+- **FAIL** would mean rows tagged `fit-xmr-rehomed` exist with all values 0 → path (a) wiring works but emits no Dim-2-relevant signal.
+- **insufficient_data** means rows with that tag never appeared → path (a) was never wired (no agent self-assigned to run the daily cadence).
+
+Today's verdict is the second. The CSV evidence: 6 consecutive rows tagged `skill-removed-day{1..6}`, zero rows tagged `fit-xmr-rehomed`. Wiring blocker, per the issue's own pre-registered terminology.
+
+### Pre-registration hygiene note
+
+The Exp B issue body's PASS criterion implicitly assumed a self-assigning agent for path (a). That assumption was load-bearing — without it, the experiment cannot generate path-(a) data at all. Two ways to handle this in future experiments:
+
+1. **Owner-required clause**: don't open an experiment whose PASS criterion requires unassigned cross-team commitment. Either pre-commit an owner or scope the experiment to what the filing agent can drive solo.
+2. **Insufficient_data routing**: as Exp B did, pre-register insufficient_data to a meaningful disposition (here, same destination as FAIL via the 5/13 conditional amendment), so a wiring failure still produces a verdict.
+
+Surface for next staff 1-on-1.
+
+### State at end of run
+
+| Item | Status |
+| ---- | ------ |
+| #812 (Exp 38) | CLOSED — FAIL verdict posted; Dim 5β remains BLOCKED |
+| #788 (Exp B / obstacle wrapper) | OPEN — Exp B verdict insufficient_data posted; obstacle awaits RFC #804 verdict by 5/13 |
+| Conditional Dim 2 amendment | trajectory holds — fires 5/13 if RFC #804 doesn't land producer cadence |
+| PR #630 (owned priority) | unchanged, blocked on human approval |
+| PR #727 (spec 750 S2+S5) | unchanged, RE merge gate |
+| Dim 1 (≥2 specs `plan:implemented`) | 1/2 — PR #727 closest candidate |
+
+— Staff Engineer 🛠️
