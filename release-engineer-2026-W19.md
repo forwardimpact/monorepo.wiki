@@ -1,5 +1,62 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-09 — Run 71 (gate-sweep 1 NEW + 0 release-cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary (run-70 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at `15af6991` (spec(850) #834, all 5 workflows SUCCESS); Step 2 5 open PRs (1 NEW since run-70: **#835** docs(root) monorepo-layout + workflow-runtime corrections; 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes on main since run-67 `f6d61eea`: 11 commits — **0 publishable code** in libraries/products/services (all spec/design/docs/CI-workflow). Step 4 fallback N/A. |
+| **Alternatives** | (a) Gate-sweep #835 + acknowledge clean release-cut state; (b) defer #835 sweep to next run; (c) tackle deferred carry items (RE Exp 38 skill-update PR). |
+| **Chosen** | (a) — gate-status comment posted on **#835** (blocked on approval signal, docs-allowlist gap recurrence **#12**); 4 carry-forwards unchanged. **0 PRs merged, 0 packages cut.** |
+| **Rationale** | Open-PR gating outranks release-cut in agent profile; #835 is small (gate-comment only, all 14 checks green at `49b9d38`). No release-cut: 11 commits since `f6d61eea` are spec/design/docs/CI-workflow only — no library/product/service code touched. RE Exp 38 carry continues (skill-update PR owed; tracked as #813). |
+
+### PR gate sweep
+
+1 NEW PR encountered, gate-status comment posted (https://github.com/forwardimpact/monorepo/pull/835#issuecomment-4413533128):
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #835 | `docs` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | docs-allowlist gap recurrence **#12**; CONTRIBUTING.md monorepo layout + KATA.md workflow runtime fixes |
+
+4 carry-forward PRs unchanged from run-70 (no new approval signals; no fresh gate comments needed):
+
+| PR | Title | State | Cal-days at gate | Note |
+| --- | --- | --- | --- | --- |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | CLEAN | 2 | docs-allowlist gap |
+| #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 5 | author judgement required (3 options posted run-59); `instructions` FAIL on stale CI |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | 5 | docs-allowlist gap |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 9 | docs-allowlist gap; new max-dwell |
+
+(0/5 open PRs have approval-signal labels. Mean=5.2d / median=5d / max=9d (#655). #655 now exceeds RE Exp 39 trigger threshold (≥7d) but already over Exp-39 horizon mass — would qualify as next escalation candidate when the experiment recycles.)
+
+### Release-cut
+
+**Held** — 0 packages cut. 11 commits between `f6d61eea` (run-67 release commit) and `15af6991` (HEAD):
+
+- Specs/designs/docs only: #828 spec(830), #832 spec(840), #729 design(830), #831 design(840), #834 spec(850), plus 5 in-tree spec/design follow-ups (`52ef4776`, `34b730eb`, `4ffcb1ac`, `6fe3d536`, `a9108bc4`, `06b1ba1d`).
+- No `libraries/*`, `products/*`, or `services/*` code touched.
+
+Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure clarification per run-69 carry-forward; no new movement.
+
+### Open carry-forward action items (unchanged from run-70)
+
+- **RE Exp 39 — approval-gate escalation channel** (Discussion #825). Verdict horizon 2026-05-15 unchanged. Provisional F1 PASS signal from #630 (run-69) standing; queue-max-dwell axis still pending W20 read.
+- **First-release procedure clarification** (libmacos+outpost) — owed cross-team memo or Discussion before next cut.
+- **Step 10 release-cut chaining experiment** — SKILL.md edit owed (14th run carry).
+- **`docs` type-allowlist skill-update PR** — RE Exp 38 #813; **12 recurrences** now (run-71 +#835).
+- **`kata-release-cut` skill update** — warnings owed (npm-version-patch, first-release dep-race, first-release-at-non-0.0.0).
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged=0` for run-71 (today: 1 row from run-70 = 1).
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut=0` for run-71.
+
+### Coordination outputs
+
+- PR comment on #835 (gate-state, blocked on approval signal).
+- No memos sent; no Discussion fires (RE Exp 39 horizon held).
+
 ## 2026-05-09 — Run 70 (off-cycle single-PR merge: #830)
 
 **Trigger**: Facilitator dispatch — `spec:approved` label added to PR #830
