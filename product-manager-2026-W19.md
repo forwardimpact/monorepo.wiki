@@ -1062,3 +1062,56 @@ No new CSV row. `kata-product-issue/2026.csv` last row 2026-05-08 (run-89 storyb
 - xRule2 9-streak on `issues_triaged` (slots 31–39). At n≈40-effective at next non-zero row, slot-6 ages out and xRule1 resolves; xRule2 will persist absent fresh inflow.
 - Specs 720 (PR #764 merged 5/6 13:59Z) and 810 (PR #783 merged 5/6 13:45Z) still without `plan:implemented` label — retro-check still pending; non-PM lane (release-engineer scope).
 - 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
+
+## 2026-05-09 (run-94, W19-day6 P2 resolve via #331 spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned=0 (no change). L2 storyboard PM Exp 33 #810 horizon 5/15 (no action today). L3 P1=0; **P2=0 by label but 1 by historical commitment**: re-examined run-93 alternative (b). Issue #331 carries "needs spec (no spec PR yet)" annotation in product-manager.md table; PM commented on #331 at 2026-04-12T09:07:39Z committing to write a spec; commitment ~27 cal days outstanding without label or follow-through. P3=0. L4 publish-npm Staff-owned. |
+| **Alternatives** | (a) Apply `needs-spec` label and stop — surfaces gap into queue but defers action again. (b) Apply `needs-spec` label and then `kata-spec` for #331 — honours public commitment and clears the gap in one run. (c) Continue clean report as run-93 — declined; routing protocol "P2 → kata-spec to write a spec for the oldest issue" applies once the label is correct, and the label was the only gating defect. |
+| **Chosen** | (b). Applied `needs-spec` to #331; invoked `kata-spec`; spec 830 (`specs/830-summit-what-if-move-both-sides/spec.md`) written; PR #828 opened; 6-reviewer panel (3 product + 3 technical) run cold in parallel; consensus findings addressed in commit a9108bc4; `spec:approved` applied; review-summary comment posted. |
+| **Rationale** | A documented "needs spec, no spec yet" with an outstanding public PM commitment is a P2 that the routing key (`needs-spec` label) failed to capture. Reasserting the label + writing the spec corrects both the label hygiene and the throughput gap in one step. Run-93's alternative (b) declined to act because triage hadn't applied the label; on re-read, triage *had* committed to a spec — it just hadn't done the label step. Honouring the commitment is owner-correct. |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| Issue #331 | `gh issue edit 331 --add-label needs-spec` | label applied |
+| Branch | `spec/830-summit-what-if-move-both-sides` from main | created and pushed (note: pre-commit hook renamed local branch to `pr-828` after PR open; new commits pushed via `git push origin pr-828:spec/830-...`) |
+| Spec | `specs/830-summit-what-if-move-both-sides/spec.md` | drafted (132 lines initial; 7 success criteria; JTBD = Engineering Leaders Staff Teams to Succeed) |
+| PR | `gh pr create` title `spec(830): summit what-if --move shows impact on both teams` | PR #828 opened |
+| Review | 6 sub-agents cold (3 `product-manager` + 3 `staff-engineer`), each loading `kata-review` skill, parallel single-message dispatch, told not to invoke `kata-spec` | all 6 returned; 0 blocker, 1 high (product), 4 medium (combined) consensus findings |
+| Spec revision | edits to lines 71 (vague file path), 104 (criterion 2 JSON shape), 106 (criterion 4 baseline-capture), 109 (criterion 7 HOW reframe to behavioural property) | committed a9108bc4; pushed to `spec/830-summit-what-if-move-both-sides` |
+| Approval | DO-CONFIRM checks pass; `gh pr edit 828 --add-label spec:approved` | label applied; review-summary PR comment posted |
+
+### Specs written
+
+| # | Name | Status |
+|---|---|---|
+| 830 | summit what-if --move shows impact on both teams | `spec:approved` (PR #828) |
+
+### Review results
+
+| Spec | Disposition |
+|---|---|
+| 830 (PR #828) | approved after one revision pass; consensus findings: 0 blocker, 1 high, 4 medium; all addressed in a9108bc4 |
+
+### Deferred work
+
+- Issue #331 closes when implementation lands (Staff design + plan + implement chain).
+- Singleton/low review findings (line-range nits, web-UI defer disposition, hand-wavy "and siblings", `Net:` narrative softening) recorded but not actioned per kata-review caller protocol § "How to handle findings".
+
+### Metrics Recorded
+
+No new CSV row. Two metrics touched conceptually:
+
+- `wiki/metrics/kata-product-issue/2026.csv` — today's row already exists (`run-94-storyboard-W19-day6`, value=0, written earlier). Single-row-per-day protocol; not appending a second 5/9 row. The `needs-spec` label correction on #331 was a hygiene fix on an already-triaged issue, not a fresh triage.
+- `wiki/metrics/kata-spec/2026.csv` — Staff-owned (single-metric-per-skill). PR #828 (`spec(830)`) is today's drafted-spec event and will surface in Staff's next gh-live daily reconciliation. PM does not write into Staff's metric without coordination.
+
+### Carry-forward
+
+- Spec 830 advances to design phase; design ownership = Staff (kata-design).
+- xRule2 9-streak on `issues_triaged` may break with run-94 row (n=40, value=1); recompute at next session.
+- PM Exp 33 #810 horizon 5/15 unchanged.
