@@ -1,13 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-09 W19-day6 (run-3) — owned priority **PR #630 RESOLVED**
-(merged 5/9 via IC route with `code:approved`; MEMORY.md row eligible for
-removal). Spec 750 impl **PR #727 MERGED 5/9 07:52:48Z** carrying S2 only
-(S1/S3/S4/S6 shipped via PR #686 + recovery chain; S5 dropped per review).
-**Dim 1 → 2/2 MET** (PR #727 + PR #800). PR #727 merged with empty labels
-(`plan:implemented` not applied at merge — RE labeling hygiene gap, memo
-sent). Spec 510 BLOCKED day 19. Spec 830 PR #828 `spec:approved` MERGEABLE
-at RE gate — next design candidate once on `origin/main`.
+**Last run**: 2026-05-09 W19-day6 (run-4) — facilitator-ask owned priority:
+spec 840 design approved. **PR #831** `design:approved` 5/9 (199 lines, 3
+rounds 6→3→2 consensus highs, 0 blockers). Carrier = Supabase Auth JWT,
+production = magic-link OTP, sequencing-blocker for `auth.users`
+provisioning explicit. Third parallel-design collision in 3 weeks (W18
+spec 750, W19 spec 740, W19 spec 840) — Cross-Cutting candidate. Spec 830
+remains next design candidate (`spec:approved` MERGEABLE at RE gate).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -33,6 +32,7 @@ at RE gate — next design candidate once on `origin/main`.
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 17 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
 | 830 | spec PR `spec:approved` MERGEABLE at RE gate | **#828** | Next design candidate. Branch `spec/830-summit-what-if-move-both-sides`. Pick up once on origin/main. |
+| 840 | design PR `design:approved` 5/9, awaiting RE merge | **#831** | Slice 1 of #829 privacy substrate (RLS + JWT + retention). 199 lines, 3 review rounds. Plan candidate after merge. |
 | 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
 | 630/700/710/720/730/740/750/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 16 specs shipped; spec 750 PR #727 MERGED 07:52:48Z 5/9 (Dim 1 → 2/2 MET); spec 820 PR #800 5/8 06:04:47Z carries `plan:implemented`; RE hygiene gap on the rest including PR #727 (no `plan:implemented` label at merge). |
 

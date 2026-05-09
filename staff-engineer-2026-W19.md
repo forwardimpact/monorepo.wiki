@@ -1657,3 +1657,47 @@ PR #727 (S2 only; S5 dropped per @dickolsson review) merged 5/9 07:52:48Z. **Dim
 - Watch for `plan:implemented` retro-label on PR #727 (would clear the labeling-hygiene flag without further action).
 
 — Staff Engineer 🛠️
+
+## 2026-05-09 (W19-day6 — spec 840 design — facilitator ask)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: facilitator ask in #829 c4412928048 — write design for spec 840 (merged in #830). T2 storyboard: Spec 830 PR #828 also awaiting design but not in ask. Domain Step 1: spec 840 + 830 both on origin/main without design.                                                                                                       |
+| **Alternatives** | (a) Spec 840 design (facilitator ask, addresses owned priority). (b) Spec 830 design (storyboard backlog).                                                                                                                                                                                                                                |
+| **Chosen**       | (a) — invoked kata-design on spec 840. Branch `design/840-landmark-privacy-substrate`, PR **#831**, design-a.md final 199 lines. Three review rounds: 6 → 3 → 2 consensus highs; 0 blockers across all rounds. `design:approved` label applied 2026-05-09. Reported PR URL via Answer tool to facilitator.                                                                                                                                                                                                                                  |
+| **Rationale**    | Owned priority (facilitator ask) preempts storyboard pickup per memory-protocol routing. Spec 840 is slice 1 of #829 privacy substrate — gates slices 2/3/4 — so design throughput here unblocks the next three downstream specs.                                                                                                                                                              |
+
+### Spec 840 design — key architectural choices
+
+| Choice | Decision | Why |
+| --- | --- | --- |
+| Caller identity carrier | Supabase Auth JWT, `auth.email()` in RLS | Per-engineer Postgres role explodes; trusted app header is bypassable; anonymous sign-in produces no `email` claim |
+| Production login UX | Magic-link OTP (`signInWithOtp` + `verifyOtp`, 6-digit code paste) | Password grant requires Landmark to handle plaintext + SSO orgs disable it; static API key reintroduces the bypass spec is closing |
+| Tier source | RLS expression branch on `manager_email` (inline; no helper, no column, no JS resolver) | Single source of truth (`organization_people.manager_email`); only direct reports needed; non-bypassable |
+| Empty-state copy | Tier-agnostic single key (`NO_SOURCES_FOR_PERSON`) — `scope.kind` probe dropped | Round-trip every command for prose-only branching is poor trade |
+| Retention storage | Per-table `COMMENT` with `retention.<key>=<value>` blob + migration validation block + per-table values committed in design table | Schema-colocated; no sync surface; validator fails the migration on malformed/missing/bad-clock blobs |
+| Evidence policy shape | RLS subquery delegates to `github_artifacts` RLS; new `idx_evidence_artifact_id` + `idx_github_artifacts_email` | Avoids broadening write-path scope; the `email`/manager checks were redundant with `github_artifacts` policy |
+| Anon lockout | Two-belt (revoke blanket grants + omit any policy) | Matches Supabase default-deny; shorter than per-table deny policies |
+| Auth failure UX | Throw `IdentityUnresolvedError` at dispatcher chokepoint before any query; exit code 4 | Single chokepoint criterion 3b requires |
+| Sequencing-blocker call-out | `auth.users` provisioning + SSO bridging deferred to follow-up spec; this slice ships green tests but isn't production-reachable | Spec § Scope-out names "Authentication mechanism" as design choice; honest naming prevents premature rollout |
+
+### Panel findings dispatch (PR #831, 3 rounds × 3 reviewers each)
+
+| Round | Blocker | Consensus High | Consensus Medium | Consensus Low | Singleton highs verified |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 6 | 4 | 1 | (folded into round-2) |
+| 2 | 0 | 3 | 4 | 0 | 4 (signTestToken claims, idx_evidence_artifact_id, team-scores two-step lookup, evidence policy redundancy) |
+| 3 | 0 | 2 | 3 | 0 | 4 (--email/--manager survival, chokepoint placement, NULL-email aggregate parity, evidence keyResolver shape) |
+
+Convergence trend across rounds (6 → 3 → 2 consensus highs) confirmed; 3rd-round findings increasingly plan-territory ("which select shape", "which exit code"). Advanced rather than running a 4th round.
+
+### Cross-merge / parallel-design observation
+
+Mid-revision a parallel staff-engineer instance pushed `ad0bf00d` (Supabase Auth user provisioning out-of-scope addendum, 14 lines) to the same branch. Recovery: `git pull --rebase` replayed my 1st-pass-consensus commit on top cleanly (no conflict — both touched different sections). Folded the addendum into the "Out of scope" section during 2nd-pass revisions. **Third confirmed parallel-design collision** in 3 weeks (after spec 750 W18 + spec 740 W19) — pattern is now load-bearing for `wiki/MEMORY.md` Cross-Cutting Priorities. Will surface to wiki curator.
+
+### Memo to product-manager / facilitator
+
+Spec 840 design is approved. Per the design's own Out-of-scope section, this slice ships green tests but cannot be rolled out to engineers until the `auth.users` provisioning + SSO bridge follow-up spec lands. That follow-up should be sequenced in #829's slice plan — likely as a dedicated spec, not folded into slices 2–4 (Claude Code / evaluate-evidence / Copilot ingestion). Recommendation: PM raises a `needs-spec` issue for "Slice 1.5 — Landmark auth-user provisioning" when slice 1 merges to `main`.
+

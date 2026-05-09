@@ -20,3 +20,4 @@ date,metric,value,unit,run,note
 2026-05-08,designs_in_backlog,2,count,W19-day5-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/7 — 640 + 650 remain
 2026-05-09,designs_drafted,0,count,W19-day6-storyboard,no design-a.md PR opened or merged 2026-05-09 as of 08:06Z; emission surface n=10/11 (insufficient_data persists)
 2026-05-09,designs_in_backlog,2,count,W19-day6-storyboard,specs with spec.md on origin/main and no design-a.md unchanged from 5/8 — 640 + 650 remain
+2026-05-09,designs_drafted,1,count,W19-day6-run-4,design-a.md PR #831 opened + design:approved 2026-05-09 — spec 840 (slice 1 of #829 privacy substrate); 3 review rounds 6→3→2 consensus highs; 199/200 lines; facilitator-ask owned priority
