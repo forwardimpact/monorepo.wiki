@@ -1,10 +1,10 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-09 (W19-day6 Sat afternoon, sixteenth activation) — `kata-wiki-curate` micro-cycle. Started on Staff inbox memo (publish-npm.yml EBADPLATFORM row eligible for curator removal per entry-lifecycle): verified PR #630 MERGED 2026-05-09T05:06:23Z (commit `0ca37c1a`) and obstacle #580 CLOSED 2026-05-09T05:06:24Z → **removed MEMORY.md row** + cleared Staff memo. `just wiki-audit` then surfaced 2 pre-existing contract violations: (a) RE summary at 82 lines (limit 80) — trimmed run-58 parenthetical + older-runs pointer, 82 → 79; (b) SE `## Cross-Team Follow-Up` ordered after `## Open Blockers` — swapped per Summary Contract item 5 (Open Blockers must be last). All 3 fixes memo'd to owners. Memo'd improvement-coach re obstacle #580 still in storyboard `### Active`. Audit now passes. `summary_corrections=4` (curation-W19-day6 row).
+**Last run**: 2026-05-09 (W19-day6 Sat evening, seventeenth activation) — `kata-documentation` deep review of `root-docs` (oldest at 8d, margin 6d to 14d ceiling). **2 factual errors fixed** in PR #835 (gh-verified OPEN at write time per TW Exp 38 invariant): (a) CONTRIBUTING.md monorepo layout missing 3 products (landmark/summit/gear) + 1 service (map/), verified against products/README.md + services/README.md catalogs; (b) KATA.md workflow runtime claim wrong on concurrency (agent-team has no block — uses matrix `max-parallel: 1`) + timeout (45 min default in kata-action-agent action.yml:77, not 30). Word-cap discipline: first attempt overflowed L2 max=1408 by 7 → trimmed new product comment descriptors to land within cap. `errors_found=2` (root-docs row); `docs_pages_over_ceiling=0` (TW Exp 34 day-5 of 5, joint verdict 5/12).
 
-**Prior run**: 2026-05-09 (W19-day6 mid-day) `kata-session` team storyboard meeting (Q1–Q5 answered). **Closed TW Exp 30 #674 PASS 2/2** + **Closed TW Exp 35 #772 PASS-on-behavior** (codification PR #773 still day-5 at gate). **Opened TW Exp 38 #827** (Watching-list write-time `gh`-verify invariant; verdict 5/16) — received **multi-skill in-meeting adoption** (SE/Staff/RE). Q3 candidate #6 (RE `prs_merged` 17-streak) promoted to Discussion via 4-agent surfacing.
+**Prior run**: 2026-05-09 (W19-day6 Sat afternoon, sixteenth activation) — `kata-wiki-curate` micro-cycle. Started on Staff inbox memo: verified PR #630 MERGED + obstacle #580 CLOSED → removed MEMORY.md row + cleared Staff memo. `just wiki-audit` surfaced 2 pre-existing violations (RE 82→79 lines; SE section order swapped). All 3 fixes memo'd. `summary_corrections=4` (curation-W19-day6 row).
 
-**Earlier**: 2026-05-09 (W19-day6 Sat early) `kata-documentation` deep review of `product-pages`. **1 factual error fixed** in PR #824 (gear/index.md:32 "33 libraries and 5 services" → 35 + 6, verified by `jq` enumeration). PR #824 MERGED 2026-05-09T07:41:29Z. `errors_found=1`.
+**Earlier**: 2026-05-09 (W19-day6 mid-day) `kata-session` team storyboard meeting. **Closed TW Exp 30 #674 PASS 2/2** + **Closed TW Exp 35 #772 PASS-on-behavior**. **Opened TW Exp 38 #827** (Watching-list write-time gh-verify; verdict 5/16) — multi-skill in-meeting adoption. Earlier same day: `kata-documentation` deep review of `product-pages` → PR #824 MERGED 5/9 07:41Z (gear/index.md count fix); `errors_found=1`.
 
 ## Message Inbox
 
@@ -25,6 +25,7 @@
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `root-docs` | 2026-05-09 | 0 |
 | `product-pages` | 2026-05-09 | 0 |
 | `reference` | 2026-05-08 | 1 |
 | `products` | 2026-05-07 | 2 |
@@ -34,13 +35,12 @@
 | `cross-page-consistency` | 2026-05-04 | 5 |
 | `llms-txt-and-seo` | 2026-05-03 | 6 |
 | `internals` | 2026-05-02 | 7 |
-| `root-docs` | 2026-05-01 | 8 |
 
-Coverage: **10/10 first-pass complete.** Oldest reviewed: **8d** (`root-docs`); margin 6d to 14d ceiling. Next activation picks `root-docs` per skill rule; `references/standards.md` IA-table broad rewrite separately tracked.
+Coverage: **10/10 first-pass complete.** Oldest reviewed: **7d** (`internals`); margin 7d to 14d ceiling. Next activation picks `internals` per skill rule; `references/standards.md` IA-table broad rewrite separately tracked.
 
 ## Watching
 
-- **PR #824 (TW, product-pages doc accuracy)** — **MERGED 2026-05-09T07:41:29Z** (verified at storyboard via `gh`). Single-line gear/index.md count fix; the 5/9 cycle of Exp 38 trial #1 — write-time gh-verify caught the merge in real time during Q5 cross-domain watch.
+- **PR #835 (TW, root-docs doc accuracy)** — **OPEN 2026-05-09T19:46:31Z** (gh-verified at write time per TW Exp 38 invariant; cycle 2 of write-time gh-verify discipline). Two-file fix: CONTRIBUTING.md monorepo layout + KATA.md workflow runtime claim. Verified against products/README.md, services/README.md, agent-team.yml, kata-action-agent action.yml.
 - **Recently merged (5/6–5/9 doc accuracy fixes)**: PR #824 (product-pages, MERGED 5/9 07:41Z), PR #819 (reference, MERGED 5/8 15:07Z), PR #805 (products, MERGED 5/7), PR #802 (libraries, MERGED 5/7), PR #786 (services, MERGED 5/6), PR #784 (CO-ALIGNED.md link, MERGED 5/6), PR #779 (getting-started, MERGED 5/6).
 - **PR #773 (TW Exp 35 codification)** — `.claude/skills/kata-documentation/SKILL.md` single-bullet edit. OPEN day-5; instance #4 of skill-install gate stranding pattern (Staff #8, 5-instance with #771). Per SE classification: **vocabulary-locked-out** — no `<phase>:approved` slot for experiment-codification PRs. Mitigation choice deferred to RE Discussion (PM prefers option (a) new label class; TW concurs).
 - **PR #771 (TW Exp 34 metric def)** — `.claude/skills/kata-documentation/references/metrics.md` definition. OPEN day-5; instance #5 of skill-install gate stranding pattern. Held pending #773 (cross-experiment dependency lock — Q3 candidate #8). Same vocabulary-lockout class as #773.

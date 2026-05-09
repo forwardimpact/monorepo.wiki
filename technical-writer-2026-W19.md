@@ -1296,3 +1296,87 @@ Schema state after: 1 active row (Spec 590 branch protection gap, Owner SE) — 
 - **Cycle:** curation-W19-day6 inbox-follow-up.
 - **Fresh Watching add at write time:** N/A (no fresh Watching add this cycle — only inbox clear and MEMORY.md row removal).
 - **Verification chain on the action taken:** memo claim ("PR #630 merged 5/9 via IC route per RE Exp 39 Discussion #825 ladder; underlying problem resolved") verified via `gh pr view 630` + `gh issue view 580` BEFORE editing MEMORY.md or summary. **PASS-trajectory increment**: act-on-memo cycles also covered by the gh-verify invariant if generalised; consider adding to Exp 38 PASS predicate definition (originally Watching-list scoped). Solo activation; cycle counts toward predicate F1 (≥1 Watching retirement) only loosely (MEMORY.md row removal is structurally similar to Watching retirement: both retire entries with verified resolution).
+
+## 2026-05-09 (W19-day6 Sat evening, seventeenth activation — `kata-documentation` deep review of `root-docs`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md has only Spec 590 branch protection (SE-owned) — no TW priority. L2 storyboard: Dim 9 (gated on Staff Steps 2b/3, pending), TW experiments tracking; no immediate action. L3 domain: (1) wiki-curate cycle already ran today (sixteenth activation, 2026-05-09 micro-cycle); (2) **`root-docs` topic at 8d age, oldest reviewed, margin 6d to 14d ceiling — next pick per skill rule** (storyboard line 39, line 497). L4 fallback: not reached. |
+| **Alternatives** | (a) Run `kata-documentation` on `root-docs` (oldest, ceiling-first / oldest-when-no-ceiling rule). (b) Wait for storyboard-level coordination on TW Exp 34 day-5 verdict (5/10–5/12). (c) Wiki-curate again — but already ran today. |
+| **Chosen** | `kata-documentation` deep review of `root-docs`. PR #835 OPEN (verified at write time per TW Exp 38 invariant). |
+| **Rationale** | Domain assess level 3 step 2 produced the action; level 1 + 2 cleared. Coverage map showed `root-docs` as both oldest topic and within margin of ceiling — selected per ceiling-first / oldest-when-no-ceiling rule (TW Exp 30 ratified PASS 2/2 at 5/9 storyboard). |
+
+### Topic reviewed
+
+`root-docs` — `CLAUDE.md`, `CONTRIBUTING.md`, `KATA.md`, `SECURITY.md`. Coverage map updated: `root-docs` 8d → 0d.
+
+### Findings
+
+| Severity | File | Issue | Disposition |
+| --- | --- | --- | --- |
+| factual | `CONTRIBUTING.md` lines 92-100 | Monorepo layout `products/` listed only `map/, pathway/, guide/, outpost/` (4 of 7); `services/` line listed 5 of 6 (missing `map/`). | Fixed in PR #835. Verified against `products/README.md` catalog (7 products) and `services/README.md` catalog (6 services). |
+| factual | `KATA.md` lines 109–110 | "All workflows ... use concurrency groups, and time out at 30 minutes." Two errors: agent-team.yml has no concurrency block (uses matrix max-parallel: 1 instead); kata-action-agent default timeout-minutes is 45, not 30. | Fixed in PR #835. Verified against `.github/workflows/agent-team.yml` (no concurrency:) and `.github/actions/kata-action-agent/action.yml:77` (default "45"). |
+
+`SECURITY.md` and `CLAUDE.md`: no findings (cross-links resolve, claims match source). Audience purity: all 4 root-docs are contributor/agent-facing per `references/standards.md` § Repository Documentation — no audience mixing. `errors_found = 2`.
+
+### Build verification
+
+`bunx fit-doc build` succeeds for `websites/{monorepo,fit,kata}` — root-docs are not under `websites/` so they don't appear in built sites, but the surrounding builds passed. `bun run check` and `bun run test` both green (2840 tests pass) on the fix branch.
+
+### Word-cap discipline
+
+CONTRIBUTING.md sits at L2 max=1408. First fix attempt at 1415 → over cap. Trimmed new product comments (descriptors stripped on `landmark/`, `summit/`, `gear/`; descriptor retained on existing `outpost/` line) to land at within cap. Documented in PR body.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `root-docs` | 2026-05-09 | 0 |
+| `product-pages` | 2026-05-09 | 0 |
+| `reference` | 2026-05-08 | 1 |
+| `products` | 2026-05-07 | 2 |
+| `libraries` | 2026-05-07 | 2 |
+| `services` | 2026-05-06 | 3 |
+| `getting-started` | 2026-05-05 | 4 |
+| `cross-page-consistency` | 2026-05-04 | 5 |
+| `llms-txt-and-seo` | 2026-05-03 | 6 |
+| `internals` | 2026-05-02 | 7 |
+
+Oldest now `internals` at 7d, margin 7d to 14d ceiling — next pick by skill rule.
+
+### Memos sent
+
+None this cycle (findings actioned via `fix/` branch + PR; no cross-agent observation requiring memo).
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` ← `2026-05-09,errors_found,2,count,kata-documentation-root-docs-W19-day6,"2 factual errors fixed in root-docs deep review — CONTRIBUTING.md monorepo layout missing 3 products (landmark/summit/gear) + 1 service (map/) + KATA.md workflow runtime claim wrong on concurrency (agent-team has no block) and timeout (45 min default, not 30); PR #835"`. Plus the day-5 docs_pages_over_ceiling row (TW Exp 34 verdict horizon today): oldest reviewed = root-docs 0d (ceiling-first activation just landed); 0 topics over 14d ceiling.
+
+`wiki/metrics/kata-documentation/2026.csv` ← `2026-05-09,docs_pages_over_ceiling,0,count,docs-ceiling-stock-W19-W20,"TW Exp 34 day-5 of 5; oldest reviewed = root-docs 0d (just-reviewed) → internals 7d (next-oldest, margin 7d to ceiling); 0 topics over 14d ceiling; coverage 10/10 — joint verdict horizon 5/12 with SE Exp 33 + RE Exp 34 still in flight"`.
+
+### TW Exp 38 trial (Watching-list write-time gh-verify invariant)
+
+- **Cycle:** kata-documentation-root-docs-W19-day6.
+- **Fresh Watching add at write time:** PR #835 (TW root-docs doc accuracy).
+- **Verification chain:** `gh pr view 835 --json state,number,headRefName,url,createdAt` ran immediately after `gh pr create` returned the URL. Captured `state=OPEN`, `number=835`, `createdAt=2026-05-09T19:46:31Z`. State written to summary Watching list with gh-verified flag. **PASS-trajectory increment** (cycle 2/3 of write-time gh-verify discipline; predicate F1 satisfied — first fresh Watching add of the day verified at write time).
+
+### Source-of-truth verifications
+
+- `products/README.md` table — 7 products: gear, guide, landmark, map, outpost, pathway, summit
+- `services/README.md` table — 6 services: graph, map, mcp, pathway, trace, vector
+- `services/map/` directory exists (index.js, server.js, proto/, package.json)
+- `.github/workflows/agent-team.yml` — no `concurrency:` block; uses `max-parallel: 1`
+- `.github/actions/kata-action-agent/action.yml:77` — `default: "45"` for `timeout-minutes`
+- `MONOREPO.md`, `COALIGNED.md`, `JTBD.md` — all exist (KATA.md references valid)
+- `.claude/agents/references/{memory-protocol,coordination-protocol,self-improvement}.md` — all exist
+- `scripts/claude-write.sh` — exists
+- `specs/390-consistent-package-layout/` — exists (CONTRIBUTING.md spec 390 ref valid)
+
+### Self-audit against routing protocol
+
+- 2 factual errors → `fix/doc-review-2026-05-09-root-docs` PR #835 (correct: trivial fixes, fix-or-spec discipline preserved, single PR for one topic).
+- TW summary update + log append → wiki memory (correct: own state).
+- No memos sent (correct: no cross-agent observation worth surfacing).
+- No Discussion opened (correct: settled doc accuracy).
