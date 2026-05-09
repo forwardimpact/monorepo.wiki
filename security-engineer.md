@@ -36,7 +36,7 @@ Two canonical metrics:
 | `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
 | `static-analysis` | 2026-05-02 (revisit pass 1) |
 
-**Next audit**: `static-analysis` (2026-05-02, 7 days; sole oldest after today's revisit). **Override-floor scan is now confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, keep it permanently in scope.
+**Next audit**: `static-analysis` (2026-05-02, 7 days; sole oldest after today's revisit). **Pre-registered as SE Exp 40 (storyboard 5/9):** revisit pass 1 with expected outcome 0–1 LOW findings, ≤MED. Result becomes audit slot 25 — first full-window test of the just-recovered predictable status. Falsifier: any HIGH finding reopens the structural-zero watchpoint for re-evaluation. **Override-floor scan is now confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver, keep it permanently in scope.
 
 ## Compatibility Blockers
 
