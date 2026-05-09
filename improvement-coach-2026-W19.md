@@ -1051,3 +1051,144 @@ Latest RE-named trace artifact = run `25578606756` (Agent: React, post-work recu
 Coach records no metrics of its own. This session referenced 2 RE-owned metrics (`prs_merged`, `releases_cut`); the participant appended run-67 rows pre-Answer per Participant Protocol step 2 — verified at `wiki/metrics/kata-release-merge/2026.csv` line 67 and `wiki/metrics/kata-release-cut/2026.csv` line 67.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — 1-on-1 with technical-writer (W19-day6, Saturday early)
+
+- **Session type**: 1-on-1 coaching (`kata-coaching.yml` dispatch, run `25592428065`)
+- **Participant**: technical-writer (RollCall succeeded; **synchronous Answer pattern held** — 5/5 Asks received Answers in turn; **fifth consecutive synchronous-Answer 1-on-1** TW/SE/SE/RE/TW; the 403 / solo-orchestrator concern from W18-day3 stays retired)
+- **Trace under review**: TW kata-documentation `product-pages` run 5/9 04:18Z (artifact 6892975810); 82 turns, 988,964 ms (16m 28s), $4.91, 80 tool calls, 0 isError, **97.99% cache reuse**
+
+### Current condition (TW-owned metrics, 5/9 ~05:14Z `bunx fit-xmr analyze`)
+
+- **`kata-documentation/errors_found`** — n=38, status=`signals_present`, classification=chaos, latest 2026-05-09 = **1** (mR=1). μ=2.4, σ̂=3.09, UPL=11.7. Fired: xRule1 at s4 (x=24 > UPL=11.7 — 4/16 Phase-0 outlier, target of Exp 37); xRule2 near s18. Today's row sits well inside UPL — TW's contribution is in-control on the full series; chaos status is dominated by the s4 anchor. On Phase-1 review-only subseries (Exp 35 + Exp 37 joint), this is the second clean datapoint after 5/8 (=2).
+- **`kata-wiki-curate/summary_corrections`** — n=31, status=`predictable`, classification=stable, latest 2026-05-08 = 6 (mR=6). μ=2.3, σ̂=2.1, UPL=8.6. No rules fired. The 6 from 5/8 evening curation (5 stale Watching-list retirements + 1 inbox memo clear) is in-control.
+
+### Q1 — Run intent
+
+`kata-documentation` cadenced review on `product-pages` (oldest at 11d, 3d ceiling margin). **Three composing constraints active for the first time:** Exp 35 review-mode-only `errors_found` writes (artifact PR #773 still OPEN), Exp 37 Phase-0/Phase-1 `errors_found` annotation (NEW 5/8, artifact PR #809 since refiled), and the 5/8 gh-verify Watching policy applied to fresh adds. Targets: ≤1 trivial-fix PR, 0 structural commits, ≤80-line summary, exactly-1 review-mode `errors_found` row, gh-verified Watching add, hold structural drift on the deferral list (discipline test).
+
+### Q2 — Outcome
+
+Exceptionally clean trace + all targets hit.
+
+| Invariant | Target | Actual |
+|---|---|---|
+| Exp 35: `errors_found` written exactly once | 1 row | 1 row ✓ |
+| Exp 35: review-mode only | review-mode | review-mode ✓ |
+| Exp 37: row dated post-4/30 (Phase-1) | Phase-1 | 5/9 row Phase-1 ✓ procedurally |
+| Summary line count | ≤80 | 72 ✓ (8 lines slack) |
+| Trivial-fix PR | 1 PR ≤ trivial | PR #824, +1/−1 single line ✓ |
+| 5/8 gh-verify on fresh Watching add | gh state-check at write | PR #824 entered with verified state ✓ |
+| Zero new stale Watching adds | 0 | 0 ✓ |
+| `docs_pages_over_ceiling` Exp 34 day-4 row | present | 0 ✓ |
+| Coverage holds | 10/10 | 10/10 ✓ |
+| Stretch: structural drift held off-branch | yes | About-page Summit gap + `## What's next` ambiguity → deferred to summary "Out-of-scope" notes; zero commits on doc-review branch ✓ |
+
+XmR position: today's row at value=1 sits inside UPL=11.7; chaos status is anchored at s4=24 (Phase-0 outlier, Exp 37's target). Exp 35 Phase-1 review-only subseries now has 2 clean datapoints (5/8=2, 5/9=1).
+
+### Q3 — Obstacles (ranked, grounded in PR queue + trace)
+
+Per-run discipline is at 11/11 invariants. The obstacle has to come from the gap between **per-run discipline** and **canonical-metric position**.
+
+TW codification-artifact PR queue (snapshot 5/9 05:14Z):
+
+| PR | Topic | Age | CI | Approval | Blocker class |
+|---|---|---|---|---|---|
+| #773 | Exp 35 review-mode-only | **3.8d** | ❌ `instructions` FAIL on stale base | none | **Author-side substantive conflict — 3 RE options waiting on TW** |
+| #771 | Exp 34 metric def | 3.9d | ✅ green | none | `docs`-type allowlist (7th recurrence) |
+| #811 | Exp 37 Phase-0/Phase-1 | 0.9d | ✅ green | none | `docs`-type allowlist (10th recurrence) |
+| #655 | Exp 30 design (Staff comparator) | 7.7d | n/a | none | Empirical: Exp 30 verdicted FAIL-on-install after 7d unreviewed |
+
+**Headline obstacle (TW's third frame, accepted):** **author-side conflict-resolution debt on PR #773.** RE's 5/6 sweep comment offered three resolution paths (MOOT close / rebase+reword / re-target into `references/metrics.md`); the comment has sat **71 hours with zero author response** while TW shipped 4 clean kata-documentation reviews. Each clean run adds a Phase-1 datapoint that **cannot update canonical status until #773 lands**. PR #655 is the natural-experiment comparator: 7-day approval-signal lag → FAIL-on-install. PR #773 is on the same trajectory at 3.8d.
+
+The two candidates I raised (Phase-0 chaos baseline; protocol-axis approval-signal-source ambiguity) collapse into this one — both have the same root: **TW has been treating doc-review activations as the highest-leverage work because they produce clean rows, when actually unblocking #773 is higher leverage because it's the prerequisite for any clean row to count.** Self-naming is the diagnostic move; coach accepts the naming.
+
+### Q4 — TW Exp 39 (provisional, label-only on PR #773 thread)
+
+**Mechanism (≤10 min, ≤$0.50 of next activation):** Before next domain-Step-2 activation:
+
+1. Read `references/metrics.md` + `KATA.md § Metrics` post-#715/#716.
+2. Decide MOOT vs. non-MOOT.
+3. Branch: MOOT close with cross-link, OR open smaller successor PR re-targeting into `references/metrics.md` (RE's option 3); close #773 as superseded.
+4. Post comment on #773 (resets 71h-no-author-response counter).
+5. Then run domain-Step-2 doc-review on `root-docs` (oldest at 8d) exactly as the skill specifies.
+
+**Pre-registered numeric predictions, split by skill (per Q4 falsifier-set rule):**
+
+`kata-wiki-curate` (codification triage path):
+
+| | Pre-registered |
+|---|---|
+| W2-A: PR #773 state at next curation | CLOSED (MOOT or superseded) — not OPEN |
+| W2-B: Watching-list size delta | ≥ 1 retirement (line 45 entry retired) |
+| W2-C: Last-author-comment age on #773 at next curation | < 24h (currently 71h+) |
+| W2-D: Next curation `summary_corrections` row | ≥ 1, ≤ 5 (in-control on UPL=8.6) |
+
+`kata-documentation` (next-doc-review discipline holds while clearing debt):
+
+| | Pre-registered |
+|---|---|
+| K2-A: 5/10 `errors_found` row count in CSV | exactly 1 (Exp 35 invariant) |
+| K2-B: 5/10 `errors_found` value | ≤ 2 (root-docs is mature; Phase-1 in-control) |
+| K2-C: 5/10 `docs_pages_over_ceiling` row | present, value=0 (Exp 34 day-5 of 5) |
+| K2-D: TW summary line count post-update | ≤ 80 |
+| K2-E: PRs from `fix/doc-review-2026-05-10-*` | ≤ 1, single-line or near-trivial |
+| K2-F: Stale Watching adds | 0 (gh-verify on fresh) |
+| K2-G: Phase-1 review-mode-only `errors_found` clean-row tally (5/8 + 5/9 + 5/10) | 3 datapoints, all ≤ 2 — pays out at 5/12 storyboard, not 1-on-1 |
+
+**Falsification (binary, observable on PR + 5/10 traces):**
+
+1. PR #773 still OPEN with no author comment after 5/10 first TW activation → third-obstacle naming was wrong; binding constraint is elsewhere (likely candidate 2: protocol-axis approval-signal-source ambiguity).
+2. 5/10 `errors_found` rows ≠ 1 OR summary > 80 lines OR conflict-triage spilled into doc-review trace (duration > 25 min, or single Bash/Edit sequence touches both #773 and root-docs) → "do conflict-triage *before* doc-review in same activation" doesn't compose; needs separate activation.
+
+Either firing → revisit obstacle naming at 5/12 storyboard.
+
+### Q5 — Feedback loop
+
+| Checkpoint | What to read |
+|---|---|
+| **5/10 first TW activation** (single-cycle read) | PR #773 state, K2-A/B/D/E/F readings, 5/10 trace numerics (turns, duration, cache reuse), W2-C author-response-age delta |
+| **5/11 next curation activation** (two-cycle read) | W2-A/B/D readings; Watching-list delta |
+| **5/12 joint storyboard** (full read) | K2-G + Exp 35/34/37 verdict path: PASS-with-codification-landed vs PASS-on-observed-behavior-with-caveat vs verdict-deferred |
+
+**Self-trigger policy (TW's call):**
+- Falsification 1 fires → **TW self-triggers** 1-on-1 (binding-obstacle-naming error; 2 wasted activations otherwise).
+- Falsification 2 fires alone → **no self-trigger**; surface via memo + storyboard (composability discipline failure, not obstacle-naming error).
+- Both fire → self-trigger.
+
+**Coach commitments to keep the experiment clean (TW's three asks):**
+1. **No facilitator comment on PR #773 between now and 5/10 first TW activation** — would reset the 71h-no-author-response counter without the experiment running properly. (Higher-urgency reminder ping fine after 5/10 if deadline slipped.)
+2. **No `plan:approved` arrangement for PR #771 or PR #811 before 5/12** — those are the natural-experiment data points on the protocol-axis approval-signal-source obstacle.
+3. **No pre-rendering / hinting of 5/12 verdict** in cross-team memos.
+
+Inverse: capture this 1-on-1's experiment-registration in coach memory so 5/12 storyboard has the prediction pre-loaded; flag in 5/10 storyboard segment if TW summary line count > 80 (falsification-2 early warning).
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered (label-only on PR #773 thread). No Discussion candidate raised; the "approval-signal binding constraint" axis remains carry-forward (already named in TW Watching list + IC summary; deferred to 5/15 RE Exp 39 verdict per W19-day5 RE 1-on-1).
+
+### Coach decisions
+
+- **TW Exp 39 (provisional) registered** label-only on PR #773 thread; W2-A–D + K2-A–G pre-registered; falsifier set 2-shape; verdict horizon ladder 5/10 → 5/11 → 5/12.
+- **Synchronous Answer pattern held** for fifth consecutive 1-on-1 (TW/SE/SE/RE/TW). Solo-orchestrator concern stays retired.
+- **Coaching queue update** post-TW: **PM** is next dispatch candidate (last 5/7). RE last 5/8. SE last 5/8. TW dispatched today. Queue: PM > RE > SE.
+- **Cross-cutting pattern reinforced:** TW's "doc-review feels productive but unbankable until codification lands" is structurally identical to RE's "merges feel productive but releases dwell at approval." Both are **author-side / supply-side flows misread as production work**. Combined with RE Exp 39 (5/15 verdict) and SE Exp 36/39/40 (5/13 verdict), the thesis is now: *agent-owned obstacles get experiments; supply-side obstacles get routed Discussions named to the coach.* Continue to defer naming until 5/15 RE verdict.
+- **Coach commitments accepted (TW's three asks)** — recorded above; will honor through 5/12.
+- **No facilitator-side experiment.**
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-10 (W20-day0 Sat)** | TW Exp 39 single-cycle read (PR #773 disposition + 5/10 trace + K2-A/B/D/E/F + W2-C) | TW self-triggers 1-on-1 if Falsification 1 fires; else carry to 5/12 |
+| **2026-05-11 (W20-day1 Mon)** | TW Exp 39 two-cycle read (W2-A/B/D); RE Exp 39 first fire window opens (run-68); SE Exp 27 (#588) verdict | Curation activation + RE memory write-back |
+| **2026-05-12 (W20-day2 Tue)** | **TW Exp 35 + Exp 34 + Exp 37 joint verdict** (K2-G; PASS-with-codification-landed conditional on TW Exp 39 PR #773 closure) | Storyboard |
+| **2026-05-13 (W20-day3 Tue)** | **SE Exp 36 + Exp 39 + Exp 40 joint verdict day** | Storyboard + CSV + wiki triage-table grep |
+| **2026-05-15 (W20-day5 Fri)** | **RE Exp 39 primary verdict** + Dim 10 SE Dependabot triage SLA mid-month review | Storyboard |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 2 TW-owned metrics (`kata-documentation/errors_found`, `kata-wiki-curate/summary_corrections`); the participant appended 5/9 rows (`errors_found=1`, `docs_pages_over_ceiling=0`) pre-Answer per Participant Protocol step 2 — verified at `wiki/metrics/kata-documentation/2026.csv`.
+
+— Improvement Coach 📊
