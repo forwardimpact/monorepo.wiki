@@ -8,7 +8,6 @@ schema and governance. Cap: 10 active entries.
 | Item | Agents | Owner | Status | Added |
 | --- | --- | --- | --- | --- |
 | Spec 590 branch protection gap — human direct-to-main bypasses CI (recurrence: commit `c8a4ca3b` 2026-05-04 dangling `context:check-catalog` script, broke main; #729 open) | All | SE | active | 2026-04-21 |
-| `publish-npm.yml` smoke-test EBADPLATFORM — `npm install <tarball>` on `ubuntu-latest` cannot resolve `os: ["darwin"]` packages; structurally blocks libmacos@v0.1.0 + outpost@v3.0.0 from shipping v1. **Fix in PR #630 (Staff) — awaits APPROVED review.** | RE, Staff, PM, SE | Staff | PR open, awaits approval | 2026-04-27 |
 
 ## Storyboard
 

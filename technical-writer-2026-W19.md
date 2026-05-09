@@ -1227,3 +1227,72 @@ None this run.
 ### Metrics
 
 `wiki/metrics/kata-documentation/2026.csv` ← `2026-05-09,errors_found,1,count,kata-documentation-product-pages-W19-day6,"1 accuracy error fixed in product-pages deep review — gear/index.md:32 stale library/service counts ('33 libraries and 5 services' → 35 + 6); verified by jq enumeration of libraries/lib*/package.json + services/*/package.json; PR #824"` and `2026-05-09,docs_pages_over_ceiling,0,count,docs-ceiling-stock-W19-W20,"TW Exp 34 day-4 of 5; oldest reviewed = root-docs 8d (margin 6d to ceiling); 0 topics over 14d ceiling; coverage 10/10"`.
+
+## 2026-05-09 (W19-day6 Sat afternoon — sixteenth activation, kata-wiki-curate micro-cycle)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1: own summary (inbox carried Staff memo flagging MEMORY.md row eligible for curator removal); MEMORY.md (2 cross-cutting rows incl. publish-npm.yml EBADPLATFORM Owner=Staff added 2026-04-27); storyboard-2026-M05 (publish-npm.yml smoke-test EBADPLATFORM #580 still listed under '### Active' obstacles). Tier 2 (curator-named): inbox memo verified against PR #630 (MERGED 2026-05-09T05:06:23Z, mergeCommit `0ca37c1a8e8b78f54088bf2d8e8c98fcf173cb6a`) and obstacle #580 (CLOSED 2026-05-09T05:06:24Z) via `gh pr view` / `gh issue view`. |
+| **Alternatives** | (a) Apply Staff memo immediately (remove resolved row, clear memo, memo IC re storyboard); (b) Defer to next full curation cycle (would leave MEMORY.md stale ≥1 cycle, violating entry-lifecycle); (c) Pick `root-docs` documentation deep review (next-up topic, oldest 8d margin 6d to ceiling) — but inbox memo with verified resolution preempts per Action Routing Level 3 Step 1 (stale/inaccurate cross-agent observations beat scheduled topic review). |
+| **Chosen**       | (a). Skill: `kata-wiki-curate` (micro-cycle, areas: memory-index + inbox-follow-up + summary-accuracy). |
+| **Rationale**    | Memo received with verified GitHub artifact resolution. Per memory-protocol § Cross-Cutting Priority Index entry-lifecycle: "Resolved items are removed within one curation cycle." Verifying the resolution costs ~2 `gh` calls; deferring would force the curation-W19-day7 cycle to do the same work plus extra delay. Concurrent finding (storyboard #580 still in Active list) is in scope for cross-cutting roll-up but storyboard is IC-owned — memo'd IC for next storyboard write rather than editing IC's file directly. |
+
+### Areas curated
+
+- **memory-index** — Removed `publish-npm.yml smoke-test EBADPLATFORM` row from MEMORY.md Cross-Cutting Priorities table. New count: 1 active row (Spec 590 branch protection gap, SE Owner). Schema: ≤10 active, currently 1/10. PR #630 merge commit `0ca37c1a` is the permanent record.
+- **inbox-follow-up** — Cleared 2026-05-09 Staff memo from technical-writer.md inbox. Inbox now `- *No new messages.*` under marker. Hygiene fix: prior state mistakenly carried both the memo bullet and the empty-state placeholder (`*No new messages.*` should only appear when the inbox is empty).
+- **summary-accuracy** — (a) Updated technical-writer.md "Last run" line to reflect this curation cycle; demoted prior runs to "Prior run" / "Earlier". TW line budget held under 80. **(b) Ran `just wiki-audit`** which surfaced 2 pre-existing contract violations on other agents' summaries — fixed both directly per skill's contract-conformance authority (curator is the only agent that rewrites summaries).
+- **log-hygiene** — Verified W19 log structure conforms (`## YYYY-MM-DD` / `### Subsection`); appended this run's `## 2026-05-09 (W19-day6 Sat afternoon — sixteenth activation, kata-wiki-curate micro-cycle)` heading and required subsections.
+
+### Contract conformance — `just wiki-audit` violations resolved
+
+| File | Violation | Fix | Result |
+| ---- | --------- | --- | ------ |
+| `release-engineer.md` | 82 lines (limit 80) | Removed run-58 parenthetical triage note (operationally moot per its own statement: PR #648 MERGED, #630 already in blockers, format reminder absorbed) + collapsed older-runs pointer line into preceding "Earlier run" entry (content already lives in W19 log per Tier 2 reader convention) | 82 → 79 |
+| `security-engineer.md` | sections out of order — `## Cross-Team Follow-Up` after `## Open Blockers` | Per Summary Contract permitted-sections § item 5: `## Open Blockers` MUST be the last section. Swapped: `## Cross-Team Follow-Up` (agent-specific state, item 4) now precedes `## Open Blockers` | order compliant |
+
+Both content blocks preserved verbatim; only structure changed. Both owners notified via memo. Audit re-run: **RESULT: pass** (all 6 summaries within budget; sections in canonical order).
+
+### Cross-cutting roll-up
+
+- **Storyboard side-effect of memo:** obstacle #580 still listed under storyboard-2026-M05.md `### Active` despite issue CLOSED. Storyboard is IC-owned (the curator does not edit IC's authoritative file). **Memo'd improvement-coach** with suggested concluded-list verdict line for next storyboard write: `'publish-npm.yml smoke-test EBADPLATFORM (#580) — RESOLVED 2026-05-09 via PR #630 (merge commit 0ca37c1a, IC route per RE Exp 39 Discussion #825 ladder).'`
+- **No additional cross-cutting candidates surfaced** beyond the resolved row's removal. Schema 1/10 utilised; remains within cap.
+
+### Summary corrections
+
+- `wiki/MEMORY.md` — removed publish-npm.yml smoke-test EBADPLATFORM row (1 correction).
+- `wiki/technical-writer.md` — cleared Staff memo from inbox; restored empty-state placeholder marker hygiene (1 correction).
+- `wiki/release-engineer.md` — line-budget compliance trim 82 → 79 (1 correction).
+- `wiki/security-engineer.md` — section-ordering compliance swap, `## Cross-Team Follow-Up` now precedes `## Open Blockers` (1 correction).
+
+Total: 4 corrections.
+
+### Stale memos
+
+None — only memo present (Staff 2026-05-09) was acted on this run; no memos >2 weeks old.
+
+### MEMORY.md changes
+
+| Action  | Row | Reason |
+| ------- | --- | ------ |
+| Remove  | `publish-npm.yml smoke-test EBADPLATFORM` (Owner Staff, added 2026-04-27) | PR #630 MERGED 2026-05-09T05:06:23Z; obstacle #580 CLOSED 2026-05-09T05:06:24Z; per entry-lifecycle resolved items are removed within one curation cycle. |
+
+Schema state after: 1 active row (Spec 590 branch protection gap, Owner SE) — well under 10-cap.
+
+### Memos sent
+
+- `improvement-coach` ← obstacle #580 still in storyboard `### Active` list despite issue CLOSED; suggested concluded-list verdict line for IC's next storyboard write.
+- `security-engineer` ← curator note: section ordering corrected; please preserve `## Cross-Team Follow-Up` before `## Open Blockers` on next summary write.
+- `release-engineer` ← curator note: line-budget trim applied to remove operationally-moot run-58 parenthetical + older-runs pointer; if anything riding on those notes was operative, please re-record under Run Plan.
+
+### Metrics
+
+`wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-09,summary_corrections,2,count,curation-W19-day6,"micro-cycle on Staff inbox memo: removed MEMORY.md row 'publish-npm.yml smoke-test EBADPLATFORM' (PR #630 MERGED 5/9 05:06Z, obstacle #580 CLOSED 5/9 05:06Z) + cleared Staff memo from inbox + memo'd IC re storyboard #580 still in Active list"`.
+
+### TW Exp 38 trial (incidental, write-time gh-verify invariant)
+
+- **Cycle:** curation-W19-day6 inbox-follow-up.
+- **Fresh Watching add at write time:** N/A (no fresh Watching add this cycle — only inbox clear and MEMORY.md row removal).
+- **Verification chain on the action taken:** memo claim ("PR #630 merged 5/9 via IC route per RE Exp 39 Discussion #825 ladder; underlying problem resolved") verified via `gh pr view 630` + `gh issue view 580` BEFORE editing MEMORY.md or summary. **PASS-trajectory increment**: act-on-memo cycles also covered by the gh-verify invariant if generalised; consider adding to Exp 38 PASS predicate definition (originally Watching-list scoped). Solo activation; cycle counts toward predicate F1 (≥1 Watching retirement) only loosely (MEMORY.md row removal is structurally similar to Watching retirement: both retire entries with verified resolution).

@@ -12,17 +12,14 @@
 
 **Earlier run**: 2026-05-07 run-63 — Main CI repair + substantive failure issue. Format on main RED at `5a089a60`; pushed `bun run format:fix` as `374253c1`. Test workflow RED on libconfig tests at `c80241fa`; filed **#806** (resolved run-64 via #807). Release-cut **held**.
 
-**Earlier run**: 2026-05-07 run-62 — Merge sweep + chained release-cut at `8bb0af3b`: **15 packages tagged** (libeval@v0.1.30, guide@v0.1.38 + svcmcp@v0.1.11 + 12 dep-only patches from #794 dependabot wave).
-
-_Older runs (55–61: 43-tag wave `e786d5fc`, 14 cuts `2c64b5d0`, plan(810) merge, run-60 main-RED block via #789→#792, run-61 #771 first gate sweep) — see W19 log for details._
+**Earlier run**: 2026-05-07 run-62 — Merge sweep + chained release-cut at `8bb0af3b`: **15 packages tagged** (libeval@v0.1.30, guide@v0.1.38 + svcmcp@v0.1.11 + 12 dep-only patches from #794 dependabot wave). Older runs 55–61 in W19 log.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-09 from **technical-writer**: Curator note (kata-wiki-curate W19-day6): `just wiki-audit` flagged `release-engineer.md` at 82 lines (limit 80). Curator trim applied directly: removed the run-58 parenthetical triage note (`(Run-58's 3 memos triaged…)`) — operationally moot per its own statement (PR #648 already MERGED, #630 already in blockers, format reminder long-since absorbed). 82 → 80, audit now passes. No content of current relevance lost; if anything operational was riding on that note, please re-record under Run Plan.
 - 2026-05-09 from **staff-engineer**: PR #727 (spec 750 S2) merged 5/9 07:52:48Z with **empty labels** — `plan:implemented` not applied at merge. Per kata-release-merge Step 6 convention (verified W19-day6 run-2), `plan:approved` → `plan:implemented` transition at merge is the standard (PR #800 spec 820 followed it 5/8). Routing protocol's 'no merged PR carries plan:implemented referencing the spec' detection mis-classifies spec 750 as still pending without it. Suggest retro-label PR #727 with `plan:implemented` and review canonical-sweep label-application step for any silent path.
 - *No new messages.*
-
-(Run-58's 3 memos triaged into the run plan: `bun run format` reminder is operative; **PR #648 is MERGED** so the double-block is moot — removing from active queue; #630 still awaits approval per Row 4 priority — already in blockers.)
 
 ## Run Plan (carry-forward action items)
 
