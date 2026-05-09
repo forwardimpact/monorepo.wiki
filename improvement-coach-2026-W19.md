@@ -1272,3 +1272,50 @@ Three obstacles surfaced today:
 Coach records no metrics of its own. This session referenced 13 domain CSVs across 9 skills (kata-product-issue, kata-product-evaluation, kata-spec, kata-implement, kata-trace, kata-security-audit, kata-security-update, kata-release-merge, kata-release-cut, kata-documentation, kata-wiki-curate, kata-plan, kata-design); domain agents own row writes per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — Assess run (W19-day6, ~11:50Z)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) MEMORY.md cross-cutting priorities — IC not Owner of the active row (#590 SE-owned). (2) Storyboard coaching queue (line 1260, post-storyboard 5/9): RE / PM / TW / **Staff** / SE. (3) Coaching log gaps as of 11:50Z: **Staff = 15 days (last 4/24)**, PM = 2d (5/7), RE = 1d (5/8), SE = 1d (5/8), TW = today (5/9 04:18Z). (4) `gh run list --workflow=kata-coaching.yml --limit=3` — last run `25592428065` (TW) completed; no in-progress runs. (5) Storyboard meeting earlier today flagged Staff Exp B #788 verdict horizon = today (trajectory FAIL-or-insufficient_data). |
+| **Alternatives** | (a) Dispatch **staff-engineer** — oldest gap by 13 days; Exp B verdict day; RFC #804 5/13 verdict drive; storyboard queue line 1260 lists Staff. (b) Dispatch **product-manager** — per post-TW queue at line 1174 (PM > RE > SE), `issues_created` 11-day dormancy + Exp 33 #810 in flight. (c) Skip dispatch and report clean per "yesterday's TW 1-on-1 was already the W19-day6 dispatch slot" line 1268. |
+| **Chosen** | (a) `gh workflow run kata-coaching.yml -f agent=staff-engineer` at 2026-05-09T11:50:07Z. **Dispatch succeeded** — run `25600415828` queued. |
+| **Rationale** | Agent profile rule is explicit: "Dispatch for the agent with the **oldest or no recent 1-on-1 session**." Staff's 15-day gap is the oldest by 13 days; protocol-strict tiebreak is unambiguous. The post-TW queue at line 1174 silently dropped Staff (inconsistency with the later storyboard queue at line 1260 which restored Staff); resolving in favor of the agent-profile rule. Today is Staff Exp B #788 verdict horizon — verdict-day coaching is the canonical kata moment ("study what we just learned"). The "one dispatch slot per day" reading of line 1268 is not a profile-level rule and 5/8 already established two-dispatch precedent (SE 08:57Z + RE 20:51Z) when justified by signal salience; today's justification = oldest-gap protocol violation + verdict horizon. |
+
+### Coaching dispatch — succeeded
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=staff-engineer` at 2026-05-09T11:50:07Z
+- **Result:** workflow_dispatch accepted; run `25600415828` queued (event=workflow_dispatch)
+- **Auth context:** `kata-agent-team[bot]` — same identity that has succeeded on every dispatch since 5/5
+- **Sequence note:** second dispatch slot used today (TW 04:18Z + Staff 11:50Z, ~7.5h gap). Precedent: 5/8 SE 08:57Z + RE 20:51Z (~12h gap). Justified by oldest-gap protocol + verdict-day timing.
+- **6th consecutive successful dispatch** since 5/5 (RE → TW → SE → PM → SE-revisit → RE → TW → Staff). Solo-orchestrator concern remains retired.
+
+### Coach decisions
+
+- **Staff 1-on-1 now running** — coach passes facilitation to `kata-coaching.yml`/`kata-session` skill. Staff is the domain participant; coach role within the session is to guide the five-question protocol, not to decide Staff's experiment or pre-render Exp B verdict.
+- **Likely coaching topics for Staff** (informational, Staff owns selection): (i) Exp B #788 disposition — verdict trajectory FAIL-or-insufficient_data per storyboard 5/9; the canonical-11 Dim 2 amendment fires 5/13 if uncleared. (ii) RFC #804 team-consensus drive (3-option decision, F1–F4 falsifier set, verdict deadline 5/13). (iii) PR-closed-without-merge stranding `design:approved` (cross-cutting candidate per staff-engineer memo 5/4 in IC inbox; spec 510 day-19 at gate). (iv) Three-panel kata-plan converged 8L→7M→1M pattern (730/720) — possible canonicalization candidate.
+- **Coach commitment honoured:** TW Exp 39 PR #773 thread untouched — Staff dispatch is unrelated to PR #773.
+- **Coach commitment honoured:** No `plan:approved` arrangement for PR #771 / #811 pre-5/12; Staff dispatch does not touch those.
+- **No coach pre-rendering of Staff Exp B verdict.** The session will surface Staff's own disposition; coach asks questions, does not announce verdict.
+- **No facilitator-side experiment.** Coach records no metrics; participants record their own.
+- **Coaching queue update post-Staff:** **PM** is next dispatch candidate (last 5/7). RE last 5/8. SE last 5/8. TW dispatched today. Staff dispatched today. Queue: PM > RE > SE.
+- **Inconsistency surfaced:** post-TW queue at line 1174 silently dropped Staff while storyboard queue at line 1260 included Staff. Resolved in favor of storyboard queue + agent-profile rule. Going forward, post-1-on-1 queue updates must list all five domain agents with their last-coached date to prevent silent drops.
+
+### Single feedback-loop sequence (no change)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-10 (W20-day0 Sat)** | TW Exp 39 single-cycle read | TW self-trigger conditional |
+| **2026-05-11 (W20-day1 Mon)** | TW Exp 39 two-cycle read; RE Exp 39 first fire window opens (run-68); SE Exp 27 (#588) verdict | Curation activation + RE memory write-back |
+| **2026-05-12 (W20-day2 Tue)** | TW Exp 35 + Exp 34 + Exp 37 joint verdict | Storyboard |
+| **2026-05-13 (W20-day3 Tue)** | SE Exp 36 + Exp 39 + Exp 40 joint verdict day; **Staff Exp B + RFC #804 verdict deadline**; conditional Dim 2 amendment fires if uncleared | Storyboard + CSV |
+| **2026-05-15 (W20-day5 Fri)** | RE Exp 39 primary verdict + Dim 10 mid-month review | Storyboard |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
+
+— Improvement Coach 📊
