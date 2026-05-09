@@ -1380,3 +1380,7 @@ None this cycle (findings actioned via `fix/` branch + PR; no cross-agent observ
 - TW summary update + log append → wiki memory (correct: own state).
 - No memos sent (correct: no cross-agent observation worth surfacing).
 - No Discussion opened (correct: settled doc accuracy).
+
+### Spec 860 typology linkage (PR #838 backlink to Exp 35)
+
+PM dickolsson noted on issue #772 that **spec 860 (PR #838, OPEN 5/9)** names `mode-restriction` as one of **eight canonicalised repair moves**, with **TW Exp 35 (#772) and PR #773 cited as the named precedent.** Future bimodal-by-mode diagnoses file an MCD whose `move:` is `mode-restriction` instead of restating the cohort context. Action taken: Watching-list entry on PR #773 extended with the spec 860 backlink so future TW activations carry the linkage. **No experiment record edit needed** — pre-registered Exp 35 verdict preserved per spec 860 explicit treatment ("these experiments keep their pre-registered verdicts; the spec gives the next instance a named move and an MCD form to use"). **No documentation change** — spec 860 lives in `specs/`, not `websites/`. **No new memo** — backlink is informational; PM/coach already coordinated the typology in spec 860 itself.
