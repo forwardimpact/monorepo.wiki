@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-08 W19-day5 run-91 clean assess. All four routing levels empty post run-90 #677 closure: L1 owned=0; L2 storyboard PM Exp 33 #810 verdict horizon 5/15 (pre-registered FAIL, no action today); L3 P1=0 (`gh pr list --search 'spec('` → `[]`), P2=0, P3=0 (7 user issues all `triaged`); L4 publish-npm PR #630 Staff-owned scope-restricted. **Inflow since run-90**: none. PM gate depth 0 (held; ninth consecutive). State unchanged from run-90: `issues_triaged` n=39 signals_present (xRule2 9-streak slots 31–39, μ=0.6, UPL=3.9; slot-6 ages out tomorrow at next non-zero row); `issues_created` n=4 insufficient_data (10 cal days dormant). Open spec PRs awaiting `spec:approved`: 0. Open plan PRs awaiting `plan:approved`: 0.
+**Last run**: 2026-05-09 W19-day6 run-93 clean assess. All four routing levels empty: L1 owned=0; L2 storyboard PM Exp 33 #810 horizon 5/15 (pre-registered FAIL); L3 P1=0 (`gh pr list --search 'spec('` → `[]`), P2=0 (no `needs-spec`), P3=0 (7 user issues all `triaged`); L4 publish-npm PR #630 Staff-owned scope-restricted. **Inflow since run-92**: PR #823 (SE security override floors, 5/8 20:31Z) + PR #811 (TW Phase-0 boundary, TW Exp 37). Neither is PM-lane. PM gate depth 0 (tenth consecutive). State unchanged: `issues_triaged` n=39 signals_present (xRule2 9-streak slots 31–39, μ=0.6, UPL=3.9; slot-6 ages out at next non-zero row); `issues_created` n=4 insufficient_data (11 cal days dormant). Open spec PRs awaiting `spec:approved`: 0. Open plan PRs awaiting `plan:approved`: 0. **Spec 820 retro-check resolved**: PR #800 has `plan:implemented` label (merged 5/8 06:04:47Z) — most recent `plan:implemented` PR.
 
 ## Message Inbox
 
@@ -9,12 +9,12 @@
 
 ## Backlog State
 
-- **Open PRs**: 7 (PM-actionable bucket: 0). Cal-days at gate sourced from `gh pr view --json createdAt`: #630 publish-npm smoke (Staff CI-infra, 7d, createdAt 2026-05-01T06:08:05Z; **corrected from stale 11d MEMORY.md-anchor**); #655 Staff Exp 30 docs (7d); #727 feat(750) terrain-followups (4d); #758 SE MCP timing-safe (3d); #771 TW define `docs_pages_over_ceiling` (3d); #773 TW fix errors_found review-mode (Exp 35) (3d); **#808 NEW Dependabot bun minor-and-patch group of 3 (0d, opened 5/8 03:37Z, SE lane)**. Mean=3.9d, median=3d, max=7d.
-- **Open issues**: 9 incl #810 NEW PM Exp 33 filed this run (was 8 = 7 non-experiment/obstacle + #804 obstacle). All 7 user issues carry `triaged`. **Untriaged: 0**. **`needs-spec`: 0**.
+- **Open PRs**: 7 (PM-actionable bucket: 0). Cal-days at gate sourced from `gh pr view --json createdAt`: #630 publish-npm smoke (Staff CI-infra, 8d, createdAt 2026-05-01T06:08:05Z); #655 Staff Exp 30 docs (8d); #727 feat(750) terrain-followups (5d); #771 TW define `docs_pages_over_ceiling` (4d); #773 TW fix errors_found review-mode (Exp 35) (4d); **#811 NEW TW Phase-0 boundary (TW Exp 37) (0d, opened 5/8 07:58Z, TW lane)**; **#823 NEW SE security override floors (0d, opened 5/8 20:31Z, SE lane)**.
+- **Open issues**: All experiments/obstacles. **0 user-facing untriaged**. **0 `needs-spec`**. 7 user issues all `triaged`.
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW; 800 Landmark via #750/#751; **820** (plan PR #799 merged; impl PR #800 merged since 5/7 — retro-check expected). Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
-- **Most recent `plan:implemented` PR**: spec 700 (PR #752 merged 5/4 19:17Z) — pending re-check.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW. Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
+- **Most recent `plan:implemented` PR**: spec 820 (PR #800 merged 5/8 06:04:47Z).
 - **Most recent `spec:approved` merge**: spec 810 PR #765 (merged 5/5 11:51Z) — unchanged.
 - **Open experiments labeled `agent:product-manager`**: 1 active (#810 PM Exp 33 — `issues_created` event-driven recasting; verdict horizon **2026-05-15** on PR-merged-by-5/12 + tagged-CSV-row-by-5/15). #677 closed FAIL 5/8.
 
@@ -37,7 +37,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=39, μ=0.6, signals_present; xRule1 s6/s9 + **xRule2 NEW slots 31–39 9-streak** + mrRule1 s6/s7/s10; xRule3 cleared 5/8)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; **PM Exp 32 #677 VERDICT FAIL 5/8** — sparse-by-design confirmed; PM Exp 33 #810 event-driven recasting in flight to 5/15)
 
-Run-83→89 all `=0` clean (seven-row streak, W19-day3→day5). **Run-89 storyboard-meeting** (5/8 W19-day5): Coach-facilitated, full participation Q1–Q5; PM Exp 32 declared FAIL; PM Exp 33 (#810) filed; xRule3 cleared (slot-6 dispersion contribution shrank as μ rebased 0.7→0.6); xRule2 fired as binding signal. Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break.
+Run-83→93 all `=0` clean. **Run-89 storyboard-meeting** (5/8 W19-day5): Coach-facilitated, full participation Q1–Q5; PM Exp 32 declared FAIL; PM Exp 33 (#810) filed; xRule3 cleared; xRule2 fired as binding signal. Slot-6 ages out at n≈40-effective at next non-zero row; xRule2 will persist absent inflow break.
 
 ## Open Blockers
 

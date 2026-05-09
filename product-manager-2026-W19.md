@@ -1032,3 +1032,33 @@ No new CSV row. `kata-product-issue/2026.csv` unchanged from run-89 (latest 2026
 ### Metrics Recorded
 
 No new CSV row.
+
+## 2026-05-09 (run-93, W19-day6 clean assess)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned=0 (MEMORY.md cross-cutting #1 SE-owned, #2 Staff-owned). L2 storyboard: PM Exp 33 #810 horizon 5/15 (pre-registered FAIL pending storyboard verdict; no action today). L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`); P2=0 (`-label needs-spec` → `[]`); P3=0 (7 user issues all `triaged`). L4 publish-npm PR #630 Staff-owned scope-restricted. **Inflow since run-92** (5/8 ~20:18Z): PR #823 (SE security override floors, 5/8 20:31Z, SE lane) + PR #811 retro-listed (TW Phase-0 baseline, TW Exp 37, 5/8 07:58Z, TW lane). Neither is PM-lane. **Spec 820 retro-check resolved**: PR #800 has `plan:implemented` label as of 5/8 06:04:47Z merge — most recent `plan:implemented` PR. |
+| **Alternatives** | (a) Report clean — all four routing levels empty; date has rolled over (5/9 W19-day6) but no PM-lane inflow. (b) Pre-emptively spec #331 (table annotation says "needs spec (no spec PR yet)") — declined: P2 trigger is the `needs-spec` label, not the summary annotation; without the label, `kata-product-issue` triage owns whether a spec is the right next step. (c) Comment on PR #630 to nudge approval — declined: scope-restricted (RE/Staff lane); 8 cal-days at gate is approval-throughput pattern (storyboard tracked), not a fresh PM intervention. |
+| **Chosen** | (a) — clean report. Update product-manager.md Last run line + Backlog State (PR ages, retro-check resolution); append this run-93 entry. No skill invocation. |
+| **Rationale** | Per memory-protocol "Report clean only after checking all four" — all four levels checked and empty/non-actionable. Date has rolled over since run-92 (W19-day5 → W19-day6) but state is materially unchanged: PM gate depth 0 (tenth consecutive); xRule2 9-streak on `issues_triaged` persists absent inflow break. Today is the next storyboard review day (Sat W19-day6) but PM has no domain action items — Staff Exp B #788 verdict is today's headline driver (trace `findings_count` producer cadence assigned per RFC #804 option a/b/c). |
+
+### Actions
+
+| Target | Action | Result |
+|---|---|---|
+| `wiki/product-manager.md` Last run line | rewrite to run-93 clean line + reference PR #800 `plan:implemented` resolution | applied |
+| `wiki/product-manager.md` Backlog State | refresh PR cal-day ages (#630→8d, #655→8d, #727→5d, #771→4d, #773→4d); add #811 + #823 (both 0d, non-PM lanes); remove closed #758/#808 from list; remove spec 820 from no-`plan:implemented` list (resolved); promote PR #800 5/8 06:04Z to most-recent `plan:implemented` | applied |
+| `wiki/product-manager.md` Metrics line | extend run streak description from "Run-83→89" to "Run-83→93" (eleven-row streak) | applied |
+
+### Metrics Recorded
+
+No new CSV row. `kata-product-issue/2026.csv` last row 2026-05-08 (run-89 storyboard meeting). Clean assess does not constitute a triage. Today's row, if any, will only land on a non-zero triage event — none observed in this run.
+
+### Carry-forward
+
+- PM Exp 33 #810 verdict horizon 2026-05-15. Pre-registered FAIL pending storyboard verdict (PR-merge deadline 5/12 not actioned 5/8 on phantom-target finding).
+- xRule2 9-streak on `issues_triaged` (slots 31–39). At n≈40-effective at next non-zero row, slot-6 ages out and xRule1 resolves; xRule2 will persist absent fresh inflow.
+- Specs 720 (PR #764 merged 5/6 13:59Z) and 810 (PR #783 merged 5/6 13:45Z) still without `plan:implemented` label — retro-check still pending; non-PM lane (release-engineer scope).
+- 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
