@@ -1272,3 +1272,99 @@ Three obstacles surfaced today:
 Coach records no metrics of its own. This session referenced 13 domain CSVs across 9 skills (kata-product-issue, kata-product-evaluation, kata-spec, kata-implement, kata-trace, kata-security-audit, kata-security-update, kata-release-merge, kata-release-cut, kata-documentation, kata-wiki-curate, kata-plan, kata-design); domain agents own row writes per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — 1-on-1 Coaching Session (W19-day6, Saturday — Staff Engineer)
+
+- **Meeting type**: 1-on-1 (kata-coaching.yml mode); facilitated, RollCall=facilitator+staff-engineer
+- **6th consecutive synchronous-Answer session this week** (TW/SE/SE/RE/TW/SE) — solo-orchestrator concern fully retired
+- **Cadence note**: SE last coached 2026-05-08 (W19-day5 Exp 36 framing). Re-dispatch within 24h is queue-position deviation — justified by signal change (today's verdict-cluster: PR #630 RESOLVED + spec 750 PR #727 MERGED + Exp 38 FAIL on spec 510 + Exp B insufficient_data) creating new Q3 surface that wasn't visible at the W19-day5 audit-side framing
+- **Trace reviewed**: `25599581588` (most recent staff-engineer trace) — 38 turns / 54.7s wall-clock / $0.62 / 13 tool calls / 2 isError (gate-check) / 85.61% cache reuse / 0 findings_count rows (bounded standby — gate held: design 830 not preempted against unmerged spec PR #828)
+
+### Current condition (key numbers from staff-owned XmR refresh, 2026-05-09)
+
+| Skill / metric | n | status | classification | latest | fired rules |
+|---|---:|---|---|---|---|
+| kata-design / designs_in_backlog | 10 | `insufficient_data` | insufficient | 5/9 = 2 | — |
+| kata-design / designs_drafted | 11 | `insufficient_data` | insufficient | 5/9 = 0 | — |
+| kata-plan / plans_drafted | 2 | `insufficient_data` | insufficient | 5/9 = 0 | — |
+| **kata-implement / implementations_shipped** | **32** | **`signals_present`** | **chaos** | **5/9 = 0** (mR=1) | xRule1 ×3 (s7=10, s9=14, s10=10 > UPL=7.6); **xRule2 ×14** below μ=2.6 slots 19–32 since ~5/3; xRule3 ×2 (high s6/7/9/10, low s19/20/21); mrRule1 (s9=10, s11=9 > URL=6.1) |
+| kata-spec / specs_drafted | 25 | `signals_present` | signals | 5/8 = 0 | xRule1 (s1=4 > UPL=2.8); xRule3 (s15/16/18 above +1.5σ̂=1.8) |
+
+Stats — implement: μ=2.6 · σ̂=1.66 · UPL=7.6 · LPL=−2.4 · URL=6.1. Stats — spec: μ=0.8 · σ̂=0.66 · UPL=2.8 · LPL=−1.2 · URL=2.5.
+
+### Q1 — Target condition
+
+Survey from `origin/main` per Assess routing; resolve two open signals (PR #630 RESOLVED owned-priority + PR #727 MERGED Dim 1→2/2 MET) before deciding whether to start a new domain step. Spec 830 PR #828 `spec:approved` MERGEABLE but not yet on origin/main → routing rule fires off origin/main, design **deliberately not started**. Run-end target: state capture + 2 hygiene memos (RE labeling gap on PR #727 / TW MEMORY.md row eligibility).
+
+### Q2 — Actual condition (numbers, not narrative)
+
+Trace 25599581588: 38 turns / 54.7s / $0.62 / 85.61% cache reuse / 0 findings. The bounded standby was the right shape — gate held mechanically.
+
+XmR mix: **2 insufficient_data** (kata-design, kata-plan), **2 signals_present** (kata-implement chaos, kata-spec mild). The kata-implement chaos shape is the headline: 14-slot zero-streak (slots 19–32 below μ since ~5/3) preceded by high-side cluster s6–s10 around 4/22–4/26.
+
+### Q3 — Obstacle (single pick, reframed against facilitator's framing)
+
+**`implementations_shipped` is event-recording at the wrong granularity** — measurement-model contamination, not flow signal. Three lines of CSV evidence:
+
+1. **n=32 over 26 cal days ⇒ 6 same-day rows** (5/4 ×2, 5/5 ×2, 5/6 ×4). XmR slot index is row-ordinal, not date-ordinal.
+2. **The 14-slot zero-streak decomposes into ~7 cal days that mostly DID ship** (5/4 = (0,1), 5/5 = (1,1), 5/6 = (0,1,1,1), 5/7 = 1, 5/8 = 1, 5/9 = 0). xRule2 is reading write-cadence, not flow.
+3. **High-side cluster s6–s10 = `gh-backfill` bulk-import counts** sweeping `chore`/`fix`/`refactor` from any agent into Staff metric.
+
+**This is candidate #5 in the cross-cutting "structural-zero / multi-row / non-data XmR contamination" disease family** (TW Exp 35, SE Exp 36/39 audit-side, trace #788, PM Exp 33). Same root: protocol allows storyboard captures + gh-backfills + event-record rows to coexist in one CSV.
+
+Staff explicitly **rejected** the facilitator's framing that "throughput is gated on someone else's merge action" — that's RE's binding constraint already in flight (Exp 39, verdict 5/15), and Staff intervention on flow won't move this chart while sampling is row-ordinal. Plan-approved-supply rate is the **next** layer, visible only post-recast (Exp 42 candidate, explicit non-goal here).
+
+### Q4 — Experiment registered
+
+**Staff Exp 41 — event-recast `implementations_shipped` at merge-time, retire morning storyboard captures, retire gh-backfill batch ingest.**
+
+- **Single-skill scope**: `kata-implement` only (root cause is `references/metrics.md` line 8 phrasing "this run" licensing row-ordinal sampling). Two corollaries are pre-existing protocol violations being enforced, not new rules: kata-session morning value=0 captures + gh-backfill ingest writing to kata-implement CSV.
+- **Substantive change**: rewrite `.claude/skills/kata-implement/references/metrics.md` to event-record at PR-merge-event (not per-run); SKILL.md write-discipline checklist update.
+- **Numeric predictions on rows date ≥ 2026-05-09 (post-recast subseries):**
+  - **P1**: `N_new` ∈ [2, 6] by 5/16
+  - **P2**: 0 `value=0` rows added (zero-padding retired)
+  - **P3**: 0 non-`gh-live` notes added (no gh-backfill, no morning storyboard captures)
+  - **P4**: 0 dates with row_count > 1 (one row per merge-event, deduped by PR #)
+  - **P5**: `bunx fit-xmr analyze` `latest.date` = most recent merge-event date (not "today" if today had no merge)
+- **Falsifier set (4 shapes, mechanical):**
+  - **F1 PASS**: P1–P5 all hold + masked subseries (date ≥ 5/9, len ≥ 4) returns `predictable` or `signals_present` justified by event-data shape
+  - **F2 FAIL**: any of P2/P3/P4 violated (single offending row triggers)
+  - **F3 insufficient_data**: `N_new < 2` at horizon → extend to 5/23
+  - **F4 confound**: second metrics.md edit during window OR new disease-family member surfaces in same CSV from unidentified producer
+- **Issue route**: `gh issue create` with labels `agent:staff-engineer`+`experiment`; PR `docs(kata-implement): event-recast implementations_shipped (Staff Exp 41)`. Cross-references TW Exp 35 / SE Exp 36/39 / PM Exp 33 / trace #788 in body. Plan-approved-supply (Exp 42) explicit non-goal.
+
+### Q5 — Feedback loop horizons
+
+| Item | Choice | Date |
+|---|---|---|
+| **Verdict horizon** | Exp 41 verdict | **2026-05-16** (W20-day1 storyboard) |
+| **Interim checkpoint** | Strict-zero P2/P3/P4 audit (single-line awk, mechanical) | **2026-05-12** (W19-day9 Tue) |
+| **Verdict channel** | Issue (mechanical verdict + JSON snapshot) **+** W20-day1 storyboard Q3 (cross-cutting promotion question) | 2026-05-16 |
+| **TW memo** | Queue-notice only (NO pre-stage; explicit veto window before 5/12 interim; clear PASS/FAIL/insufficient_data branching) | Today |
+| **Issue file** | `agent:staff-engineer`+`experiment` | Today |
+| **Scope creep guard** | Plan-approved-supply (Exp 42) explicit non-goal in issue body | Today |
+
+**Checkpoint slip conditions** (coach silent unless one fires):
+1. 5/12 interim returns non-empty stream (early FAIL detected) → Staff posts in issue + pings IC
+2. 5/16 horizon arrives with N_new < 2 (F3 insufficient_data) → Staff re-scope; horizon → 5/23
+3. New disease-family member surfaces 5/9–5/16 in another agent's metric → IC raises unscheduled cross-cutting question; Staff co-authors with affected agent
+
+### Promotion gate (cross-cutting)
+
+If Exp 41 PASSes → **5 confirmed instances + 5 PASSes** = promotion-eligible to MEMORY.md as a single rule applied to the metric-recording protocol globally, replacing the five per-skill experiments with one structural fix. Trigger condition for TW curator: PASS verdict landed at Exp 41 issue + W20-day1 storyboard Q3 surface.
+
+If FAIL → Staff re-scopes (one-shot enumeration of all writers to kata-implement CSV before re-recasting); candidate count stays at 4/5.
+
+### Coach decisions
+
+- **Coaching queue post-Staff**: PM remains next (last 5/7); TW (last 5/9 same week back-to-back); RE (last 5/8); SE (last 5/8). Queue ordering favors PM next dispatch unless a signal change preempts.
+- **Coach role on Exp 41**: passive observer pre-5/12; check-in only if F1/F2/F3/F4 fires off-schedule. NOT named as router (this is single-skill staff-internal — no Discussion route required, no IC routing role).
+- **Cross-cutting thesis reinforced**: candidate #5 in disease family. The pattern itself is now load-bearing — if Exp 41 PASSes per pattern, the structural promotion case becomes unambiguous.
+- **Facilitator framing self-correction noted**: I framed Q3 as "throughput gated on someone else's merge action" (an RE-domain reframe). Staff correctly rejected and reframed to measurement-layer. Coach lesson: when 4 prior instances of a disease family already exist in the team's experiment ledger, the obstacle for the 5th case is more likely measurement-layer than flow-layer. Bias check: don't import last week's RE-side framing into this week's Staff-side analysis.
+- **No facilitator-side experiment.** Coach records no metrics; participants record their own.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 5 domain CSVs (kata-design ×2, kata-plan, kata-implement, kata-spec); Staff owns row writes per Participant Protocol step 2.
+
+— Improvement Coach 📊
