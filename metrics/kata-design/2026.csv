@@ -18,3 +18,5 @@ date,metric,value,unit,run,note
 2026-05-07,designs_in_backlog,2,count,W19-day4-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/6 — 640 + 650 remain (700/780/820 advanced past design)
 2026-05-08,designs_drafted,0,count,W19-day5-storyboard,no design-a.md PRs created 2026-05-08 as of 07:51Z; emission surface n=9/10 (insufficient_data); kata-design SKILL.md edit for Exp 30 (#654) pre-push checklist items NOT INSTALLED — verdict FAIL-on-mechanism today
 2026-05-08,designs_in_backlog,2,count,W19-day5-storyboard,specs with spec.md on main and no design-a.md unchanged from 5/7 — 640 + 650 remain
+2026-05-09,designs_drafted,0,count,W19-day6-storyboard,no design-a.md PR opened or merged 2026-05-09 as of 08:06Z; emission surface n=10/11 (insufficient_data persists)
+2026-05-09,designs_in_backlog,2,count,W19-day6-storyboard,specs with spec.md on origin/main and no design-a.md unchanged from 5/8 — 640 + 650 remain

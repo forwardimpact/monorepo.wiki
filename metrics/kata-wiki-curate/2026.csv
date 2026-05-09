@@ -30,3 +30,4 @@ date,metric,value,unit,run,note
 2026-05-07,summary_corrections,3,count,curation-W19-day4,SE section reorder + obsolete composite-actions memo removal (post-#581 RESOLVED) + RE 4-run summary trim restoring 80-line budget
 2026-05-08,summary_corrections,0,count,storyboard-W19-day5,storyboard session — no curation step in this run
 2026-05-08,summary_corrections,6,count,curation-W19-day5,"5 stale Watching-list PR retirements (#819 MERGED 5/8 + #802 MERGED 5/7 + #786/#784/#779 MERGED 5/6) + 1 inbox memo clear (Spec 720 Step 7 carve-out post #764 merge); first Watching-list audit under 5/8 gh-verify policy"
+2026-05-09,summary_corrections,0,count,storyboard-W19-day6,storyboard session — no curation step in this run

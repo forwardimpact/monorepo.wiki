@@ -30,3 +30,4 @@ date,metric,value,unit,run,note
 2026-05-06,implementations_shipped,1,count,gh-live-merge-backfill,PR #783 spec 810 outpost mail attachment path-traversal merged 13:59Z (opened 5/5) — backfill
 2026-05-07,implementations_shipped,1,count,gh-live,PR #800 feat(syntheticgen) spec 820 prose-bearing activity contract opened 03:07Z; pending RE merge gate
 2026-05-08,implementations_shipped,1,count,gh-live,PR #800 feat(syntheticgen) spec 820 merged 06:04Z carrying plan:implemented label — spec 820 advanced to plan_implemented (Dim 1 progress); W17 wave slot-7 ages out at n=27-effective today as expected
+2026-05-09,implementations_shipped,0,count,gh-live,no Staff-authored implementation PR opened or merged 2026-05-09 as of 08:06Z; PR #727 (spec 750 S2+S5) still OPEN gated on RE; PR #800 (spec 820) merged 5/8 carrying plan:implemented (counted against 5/8)
