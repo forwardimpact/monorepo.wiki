@@ -426,6 +426,7 @@ record._
 
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met (0 rows). Root cause (post-verdict investigation): PR #775 (4/30) deleted `.claude/skills/kata-product-evaluation/` and replaced it with `kata-interview` — the skill the experiment depended on was structurally absent from registration. Pre-registration check missed skill-existence on metric being measured. Successor: PM Exp 33 #810 (also FAIL pre-registered on same root cause).
 - **Dependabot composite-actions blindness (#581)** — RESOLVED 2026-05-04T08:51:09Z. SE Exp 32 inventory: 65 external + 5 local composite-action uses, gap=0; H1 falsified.
+- **Audit `findings_count` regression to signals_present (Coach Q3 5/8 carry-forward)** — RESOLVED 2026-05-09. Pattern dissipated within 24h: 5/9 routine credential-leak-prevention pass row stabilised the sigma estimator; status recovered predictable → Dim 2 budget recovers to 2/11. Cross-cutting candidate retired against this metric; trace `findings_count` remains the lone canonical instance.
 - **Single-skill measurement coupling (#573)** — RESOLVED 2026-05-01 via PR #633 (`kata-session/SKILL.md` + `references/issue-lifecycle.md` updates).
 - **Compatibility blockers: protobufjs@8, read-excel-file@8 (#579)** — RESOLVED 2026-05-01 via Dependabot major-bump ignores in PRs #629 and #643.
 - **Orchestration "No pending ask" race (#574)** — RESOLVED 2026-05-02. Exp 14 H1=100%; Announce-fallback canonization endorsed.
