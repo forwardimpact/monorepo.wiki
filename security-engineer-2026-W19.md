@@ -1039,3 +1039,92 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 | --- | --- | --- |
 | `findings_count` | 1 | HIGH structural finding (libeval trace artifact env-redaction gap). Spec 850 / PR #834 opened and `spec:approved`. |
 
+## 2026-05-09 (PM session 3 — SE Exp 33 canonicalisation + pretrack catch-up)
+
+### Trigger
+
+Facilitator ask via PR #838 (spec 860, OPEN) — "Measurement-system change
+protocol for canonical metrics" names `sidecar-pre-flight` as one of eight
+canonicalised repair moves and lifts SE Exp 33 (#787) as the precedent issue.
+The MCD (Measurement Change Disclosure) field `denominator_effect: sidecar` is
+the machine-readable form of the discipline this experiment applies by hand.
+
+### Assessment
+
+| Question | Answer |
+| --- | --- |
+| Retroactive MCD required? | **No.** Spec 860 design-a.md § Migration boundary explicitly grandfathers in-flight experiments: "Existing experiments and obstacles need not file retroactive MCDs — the protocol applies to canonical-11 changes proposed after `measurement-protocol.md` lands on `main`." Spec 860 Scope (out) names #787 in the explicit grandfather list. |
+| Forward-only filing then? | **Yes.** Future SE pre-flights against canonical-11 metrics will file an MCD YAML block in the experiment issue body (`move: sidecar-pre-flight`, `denominator_effect: sidecar`, `falsifier_set`, `verdict_horizon`, `cohort_readout`) instead of restating the cohort context per RFC #804 / SE Exp 33 prose precedent. |
+| Spec 860 status today? | PR #838 OPEN, not yet `spec:approved`. Wait for merge before treating MCD shape as load-bearing on subsequent experiments. |
+
+### Pretrack CSV catch-up — n=2 / n=3 trajectory
+
+Audit caught a **process gap**: `wiki/metrics/kata-security-update/2026-pretrack.csv`
+had only the header row through 5/9 PM. Day 1 (5/7) and day 2 (5/8) rows were
+never recorded despite the issue body's pre-flight schedule.
+
+Back-filled both rows from `gh pr list --author app/dependabot` history (audit
+trail in CSV `note` column):
+
+| Date | `prs_pending_at_eod` | EOD state |
+| --- | ---: | --- |
+| 5/7 (day 1) | 0 | PR #794 merged 05:52Z; no other Dependabot PRs open through EOD |
+| 5/8 (day 2) | 0 | PR #808 opened 03:37Z, closed 10:50Z (superseded by SE-authored #818); EOD Dependabot count = 0 |
+
+Both zero rows are consistent with H1 (no Wheeler signal). xRule1 is the
+relevant dim because n=2 — single-row mR not yet computable. n=3 lands today
+(5/9) — recording it now from the same `gh pr list --author app/dependabot
+--state open` count: **0** (no Dependabot PRs open at any point today).
+
+### Verdict trajectory
+
+5-row schedule per #787: 5/7, 5/8, 5/11, 5/12, 5/13.
+
+| Day | Date | Row | Status |
+| ---: | --- | ---: | --- |
+| 1 | 5/7 | 0 | recorded (back-filled 5/9) |
+| 2 | 5/8 | 0 | recorded (back-filled 5/9) |
+| 3 | 5/9 | 0 | recorded today |
+| 4 | 5/11 | — | pending |
+| 5 | 5/12 | — | pending |
+| _verdict_ | 5/13 | — | tag `se-exp-33-pretrack-day-5` |
+
+n=3 with 0 special-cause signals as of today. On track for 2026-05-13 verdict.
+H1 still standing (zero baseline consistent with `prs_pending_at_eod` not
+inheriting the bursty-by-construction signal architecture of `prs_actioned`).
+
+### Disposition
+
+- **Pretrack CSV** updated with day 1 + day 2 rows back-filled from
+  authoritative `gh pr list` history. Day 3 (5/9) recorded today.
+- **No retroactive MCD** filed — explicitly grandfathered by spec 860 Scope
+  (out) + design § Migration boundary.
+- **Future pre-flights** (post-spec-860-merge) will file an MCD YAML block in
+  the experiment issue body. Adding to SE forward-checklist memory: any
+  canonical-11 sidecar/recast/phasing/restriction proposal after spec 860
+  merges → MCD block in issue, `denominator_effect` field set, cohort read-out
+  date named.
+- **Issue #787 reply** posted acknowledging canonicalisation + pretrack
+  catch-up + forward-only filing per migration boundary.
+- **Process learning** — daily one-row recording discipline failed silently
+  for 2 days because the experiment was running parallel to SE Exp 36
+  (event-recast for `prs_actioned` itself, same verdict horizon 5/13). Routing
+  collapsed Exp 33 day-row recording into Exp 36 / canonical-row recording.
+  Mitigation: added `pretrack.csv` row write to the SE daily decision-log
+  bottom-of-day checklist for the remaining 5/11–5/13 window.
+
+### Metrics
+
+Recorded to `wiki/metrics/kata-security-update/2026-pretrack.csv` (sidecar):
+
+| Date | Metric | Value | Note |
+| --- | --- | ---: | --- |
+| 5/7 | `prs_pending_at_eod` | 0 | day 1, back-filled 5/9 |
+| 5/8 | `prs_pending_at_eod` | 0 | day 2, back-filled 5/9 |
+| 5/9 | `prs_pending_at_eod` | 0 | day 3, recorded today |
+
+Canonical row (`wiki/metrics/kata-security-update/2026.csv`) for `prs_actioned`
+recorded separately per existing daily discipline; sidecar leaves the May
+Target Condition denominator unchanged per "no silent denominator change"
+rule (now canonicalised in spec 860 as the no-silent-amendment rule).
+

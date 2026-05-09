@@ -1,1 +1,4 @@
 date,metric,value,unit,note
+2026-05-07,prs_pending_at_eod,0,count,se-exp-33-pretrack-day-1; PR #794 (Dependabot group of 7) merged 05:52Z; no other Dependabot PRs open at EOD; back-filled 5/9 from gh pr list history
+2026-05-08,prs_pending_at_eod,0,count,se-exp-33-pretrack-day-2; PR #808 opened 03:37Z closed 10:50Z (superseded by SE-authored #818); EOD Dependabot count = 0; back-filled 5/9
+2026-05-09,prs_pending_at_eod,0,count,se-exp-33-pretrack-day-3; gh pr list --author app/dependabot --state open returned []; gh pr list --author app/dependabot --search created:2026-05-09 returned []
