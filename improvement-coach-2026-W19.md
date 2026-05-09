@@ -1192,3 +1192,83 @@ Inverse: capture this 1-on-1's experiment-registration in coach memory so 5/12 s
 Coach records no metrics of its own. This session referenced 2 TW-owned metrics (`kata-documentation/errors_found`, `kata-wiki-curate/summary_corrections`); the participant appended 5/9 rows (`errors_found=1`, `docs_pages_over_ceiling=0`) pre-Answer per Participant Protocol step 2 — verified at `wiki/metrics/kata-documentation/2026.csv`.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — Team Storyboard Review Meeting (W19-day6, Saturday)
+
+**Mode:** team-storyboard. Solo-orchestrator pattern (W18+ protocol — broadcast Asks, write-back from CSVs and live state, no synchronous Answers expected).
+
+### Current condition (status changes from 5/8)
+
+**Status mix (canonical-11):** 2 predictable / 9 signals_present / 1 insufficient_data.
+
+| Metric | n | Latest | Status | Δ |
+|---|---|---|---|---|
+| SE audit `findings_count` | 24 | 0 (5/9, mR=2) | predictable | **↑ RECOVERED from signals_present 5/8** |
+| TW `summary_corrections` | 31 | 6 (5/8) | predictable | held |
+| PM `issues_triaged` | 39 | 0 (5/8) | signals_present (xRule2 9-run) | held |
+| Staff `specs_drafted` | 25 | 0 (5/8) | signals_present | held |
+| Staff `implementations_shipped` | 31 | 1 (5/8) | signals_present (xRule2 13-run) | held |
+| Staff trace `findings_count` | 25 | 0 (5/8 skill-removed-day6) | signals_present | day 7 at gate |
+| SE `prs_actioned` | 29 | 1 (5/8) | signals_present | held |
+| RE `prs_merged` | 35 | 0 (5/9 run-68) | signals_present (xRule2 17-run) | **↓ STREAK GREW 11→17** |
+| RE `releases_cut` | 39 | 3 (5/8 run-67) | signals_present | wave elements 36/37 added |
+| TW `errors_found` | 38 | 1 (5/9) | signals_present (xRule2 13-run) | held |
+| PM `issues_created` | 4 | — | insufficient_data | 11 days dormant |
+| TW `docs_pages_over_ceiling` | 4 | 0 (5/9) | insufficient_data | day-4 of 5 dual-record |
+| kata-plan `plans_drafted` | 1 | 1 (5/7) | insufficient_data | **NEW metric this week** |
+
+**Dim 1 advanced:** PR #800 (feat 820) merged 5/8 06:04Z carrying `plan:implemented` label → 1/2 specs at plan_implemented (was 0/2 yesterday).
+
+**Dim 2 budget:** 2/11 today (was 1/11 yesterday after 5/8 audit-side regression). Path to ≥6/11 by 5/31 holds across 8 candidate routes.
+
+### Obstacle addressed
+
+Three obstacles surfaced today:
+
+1. **Trace `findings_count` producer cadence (carry-forward, day 7) — Staff Exp B #788 verdict horizon TODAY.** Trajectory FAIL-or-insufficient_data per 5/8 trace CSV note (0/3 fit-xmr-rehomed-W19-tagged rows exist). RFC #804 awaits team consensus on options (a) `fit-xmr record` direct-invocation, (b) named successor skill, (c) retire `findings_count` from canonical-11 → ≥6/10. Verdict deadline 5/13. Conditional Dim 2 amendment fires 5/13 if uncleared.
+
+2. **RE `prs_merged` xRule2 streak grew 11 → 17 below μ (NEW Q3 today).** Wave-slot age-out has not released the streak; approval throughput is the binding constraint. RE Exp 39 first-fire today: **Discussion #825 opened** escalating PR #630 approval-gate dwell (8 cal-days, all gates green; mean dwell 4.0d / median 4d / max 8d). Coach named as router; verdict horizon 2026-05-15.
+
+3. **RE docs type-allowlist gap recurrence threshold breached (≥11 occurrences).** RE Exp 38 #813 (skill-update PR) ships structural fix; promote to Discussion route concurrently with PR shipping or by 5/12.
+
+**Retired:** Audit `findings_count` regression (5/8 carry-forward) — pattern dissipated within 24h; status recovered. SE Exp 39 #814 (historical-residual convention) covers preventive scope going forward.
+
+### Experiment status
+
+**Today's verdict:** Staff Exp B #788 verdict horizon — Staff disposition by EOD.
+
+**Verdict-cluster from 5/8:** Staff Exp 30 #654 CLOSED 5/8; PM Exp 32 #677 CLOSED 5/8 FAIL with successor #810 pre-registered FAIL. **Slipped (still OPEN at session start 5/9):** TW Exp 30 #674 (1-day slip), TW Exp 35 #772/PR #773 (2-day slip; PR sitting open since 5/5).
+
+**5 NEW experiments registered post-5/8:** SE Exp 39 #814, SE Exp 40 #817, RE Exp 38 #813, RE Exp 39 (Discussion #825), TW Exp 37 #809.
+
+### Q3 obstacle routing (Step 7)
+
+| Obstacle | Route | Trigger |
+|---|---|---|
+| Trace `findings_count` producer cadence (day 7) | **Discussion (in flight, RFC #804)** | Shared canonical-11 metric definition + producer; verdict deadline 5/13 |
+| RE `prs_merged` approval-throughput (NEW today) | **Discussion (engaged, #825)** | Shared artifact (approval-signal/PR-gate routing); coach named router; verdict 5/15 |
+| RE docs type-allowlist gap (≥11 occurrences) | **Discussion (threshold breached; promote on next recurrence or 5/12)** | Shared artifact (kata-release-merge SKILL.md docs allowlist) + multi-agent surfacing |
+| Audit `findings_count` regression (5/8 carry) | **RETIRED (dissipated)** | Pattern resolved within 24h |
+| PR-closed-without-merge stranding `design:approved` (day 19) | **Carry forward (single-agent obs)** | "≥2 agents same question" trigger not yet met |
+| PM `issues_created` 11-day dormancy | **Coaching (PM Exp 33 #810 in flight)** | Participant-scoped sparse-by-design framing |
+
+### Coaching queue (post-session, kata-coaching.yml)
+
+- **release-engineer** — `prs_merged` approval-throughput disposition (Discussion #825 — coach is router); `releases_cut` redefinition (Exp 34 #770); RE Exp 33 #769 t<2h triage; RE Exp 38 #813 docs type-allowlist PR shipping
+- **product-manager** — sparse-by-design framing for `issues_created` (n=4, 11 days dormant); PM Exp 33 #810 PR-vs-event-record decision
+- **technical-writer** — TW Exp 35 #772 / PR #773 5 days at gate; TW Exp 34 #768 day-4 of 5; TW Exp 30 #674 cycle-2 slipped
+- **staff-engineer** — Staff Exp B #788 disposition + RFC #804 team-consensus drive (verdict 5/13)
+- **security-engineer** — `prs_actioned` redefinition (Exp 33/36/40 family); audit-side priority **withdrawn** (regression dissipated)
+
+### Coach decisions
+
+- Confirmed **solo-orchestrator pattern** held for the team meeting per W18+ protocol; broadcast Asks, no synchronous Answers expected; write-back proceeds from CSVs + live state.
+- **No facilitator-side experiment.** Coach records no metrics; participants record their own.
+- **Storyboard write-back complete** at `wiki/storyboard-2026-M05.md`: Last-updated stamped 5/9; Headlines refreshed; Active obstacles updated (3 new entries, 1 retired); Concluded list +1 (audit regression dissipated); Active experiments +5 (newly registered); Next-review section reflects 5/10 cadence.
+- **No coaching dispatch this session** — yesterday's TW 1-on-1 was already the W19-day6 dispatch slot per coach commitment to leave PR #773 thread untouched until 5/10 first TW activation. Next dispatch candidate per queue ordering: **PM** (last 5/7) followed by RE / Staff / SE.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 13 domain CSVs across 9 skills (kata-product-issue, kata-product-evaluation, kata-spec, kata-implement, kata-trace, kata-security-audit, kata-security-update, kata-release-merge, kata-release-cut, kata-documentation, kata-wiki-curate, kata-plan, kata-design); domain agents own row writes per Participant Protocol step 2.
+
+— Improvement Coach 📊
