@@ -404,11 +404,13 @@ issue._
 
 - **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET — Staff to interpret)
 - **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; t<2h triage protocol RE Exp 33 (#769) pending 1-on-1
-- **Carry-forward (Coach Q3 5/6) →** Trace `findings_count` producer cadence undefined (#788, #804) — **6 days at gate**; kata-trace removed by PR #715; metric in signals_present since 5/6. **Staff RFC #804 filed 5/7 08:55Z** (3-option decision a/b/c). Staff Exp B verdict 2026-05-09; conditional Dim 2 amendment fires 2026-05-13 if uncleared.
-- **Carry-forward (Coach Q3 5/8) →** Audit `findings_count` regression to signals_present — vuln-displaced zero rows biasing XmR baseline; same structural-zero family as #788. SE 1-on-1 candidate; coaching route.
+- **Carry-forward (Coach Q3 5/6) →** Trace `findings_count` producer cadence undefined (#788, #804) — **day 7 at gate**; **TODAY is Staff Exp B #788 verdict horizon.** kata-trace removed by PR #715; metric in signals_present since 5/6. RFC #804 awaits team consensus on options a/b/c by 5/13. Trajectory: 0/3 fit-xmr-rehomed-W19-tagged rows exist → FAIL-or-insufficient_data trending; conditional Dim 2 amendment fires 5/13 if uncleared.
+- **Carry-forward (Coach Q3 5/8) →** ~~Audit `findings_count` regression to signals_present~~ **PARTIALLY DISSIPATED 5/9** (status recovered to predictable). Watch for recurrence; promote to obstacle only if pattern returns. SE Exp 39 #814 (historical-residual convention) registered 5/8 to address the structural-zero family preventively.
+- **NEW (Coach Q3 5/9) →** RE `prs_merged` xRule2 streak grew 11 → 17 below μ; approval throughput is the binding constraint, escalated to Discussion #825 (RE Exp 39 first-fire). Discussion route engaged; coach named as router; verdict horizon 2026-05-15.
+- **NEW (Coach Q3 5/9) →** RE docs type-allowlist gap recurrences crossed Discussion threshold (≥11 occurrences, threshold ≥8). RE Exp 38 #813 (skill-update PR) ships the structural fix; promote concurrently to Discussion route on next recurrence or by 5/12.
 - Spec 560 plan approval blocked (#565)
-- PR escalation latency (#566)
-- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**18 cal days at gate**)
+- PR escalation latency (#566) — **mean dwell 4.0d / max 8d** per Discussion #825 evidence today
+- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**19 cal days at gate**)
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
