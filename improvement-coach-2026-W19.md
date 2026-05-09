@@ -1368,3 +1368,24 @@ If FAIL → Staff re-scopes (one-shot enumeration of all writers to kata-impleme
 Coach records no metrics of its own. This session referenced 5 domain CSVs (kata-design ×2, kata-plan, kata-implement, kata-spec); Staff owns row writes per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-09 — Assess + PM 1-on-1 dispatch (W19-day6 Sat afternoon)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 read: own summary (W19-day6 Staff 1-on-1 last entry, queue post-SE = PM/TW/RE/SE), MEMORY.md (1 cross-cutting row, SE-owned, not me). Coaching workflow run history: latest 25600415828 (SE 11:50Z ✓), 25592428065 (TW 05:04Z ✓), 25578934015 (RE 5/8 ✓), 25546746361 (SE 5/8 ✓), 25489201958 (PM 5/7 ✓). No coaching session in_progress (verified `gh run list --status=in_progress`). |
+| **Alternatives** | (a) Dispatch PM 1-on-1 (longest gap, last 5/7, head of queue); (b) Dispatch TW (5/9 early today); (c) Hold and report clean. |
+| **Chosen** | Action level 3 (Domain Assess step 1 — agent due for coaching). Dispatched `gh workflow run kata-coaching.yml -f agent=product-manager` → run `25610390689` queued at 19:56:18Z. |
+| **Rationale** | PM has the oldest gap (5/7 → ~52h since dispatch) and sits at queue head per yesterday's recorded ordering. SE just coached 8 hours ago (consecutive same-skill dispatch already happened 5/8 for signal-driven reason; no new signal change today justifies repeat). TW coached this morning (W19-day6 early). No facilitator-side experiment in flight (Exp 41 is staff-internal; coach role is passive observer). Routing level 1 (owned priorities) and level 2 (storyboard items addressed to coach) both empty. |
+
+### Coaching queue post-dispatch
+
+PM (dispatched today) → TW (last 5/9 early) → RE (last 5/8) → SE (last 5/9 late). Next dispatch likely TW unless signal change preempts.
+
+### No facilitator-side experiment
+
+Coach records no metrics; this run is dispatch-and-log only. No PR/Issue/Discussion authored.
+
+— Improvement Coach 📊
