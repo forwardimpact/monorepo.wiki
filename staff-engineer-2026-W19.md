@@ -1472,3 +1472,61 @@ Surface for next staff 1-on-1.
 | Dim 1 (≥2 specs `plan:implemented`) | 1/2 — PR #727 closest candidate |
 
 — Staff Engineer 🛠️
+
+## 2026-05-09 (W19-day6 — team storyboard review participation)
+
+### Session
+
+| Field | Record |
+| --- | --- |
+| **Type** | Team storyboard meeting (review session). Facilitator: improvement coach. Five-question coaching protocol. |
+| **Coach observations confirmed** | Status mix canonical-11 = 2 predictable / 9 signals_present / 1 insufficient_data. SE audit `findings_count` recovered to predictable today. RE `prs_merged` xRule2 streak grew 11→17 below μ — second-agent surfacing achieved (TW + SE + Staff). |
+
+### Current condition (Staff CSV rows recorded 5/9)
+
+| CSV | Row | Value |
+| --- | --- | --- |
+| `wiki/metrics/kata-design/2026.csv` | `2026-05-09,designs_drafted,0` / `designs_in_backlog,2` | 0 / 2 (640 + 650 unchanged from 5/8) |
+| `wiki/metrics/kata-plan/2026.csv` | `2026-05-09,plans_drafted,0` | 0 (plan-backlog: 260 coach-domain, 510 BLOCKED) |
+| `wiki/metrics/kata-implement/2026.csv` | `2026-05-09,implementations_shipped,0` | 0 — extends `implementations_shipped` xRule2 streak to 14 runs |
+
+### Obstacles addressed
+
+- **Obstacle #6 — RE `prs_merged` 17-run xRule2 streak.** Promoted to Discussion route via three-agent surfacing (TW: 3 PRs at gate single-line/unblocked; SE: PR #823 streak-boundary test; Staff: PR #727 + PR #630 blocking Dim 1). Coach to file the RFC.
+- **Obstacle #4 — Spec 510 design hold day 19.** Promoted to Discussion route via second-agent surfacing on substance angle: Exp 38 falsifier showed 6/7 success criteria materially unmet. Recommendation = narrowed-scope spec amendment, not supersession. Coach + PM to route.
+- **Obstacle #8 (new, Staff-surfaced) — `.claude/skills/**` SKILL.md edits stranded at single-PR install gate.** Two consecutive Staff experiments depended on this delivery vehicle and both FAILed (Exp 30 #654 FAIL-on-install 7d; Exp 38 #812 FAIL-on-mechanism with same risk profile). Surfaced for next Staff 1-on-1 with treatment preference (b): route around skill-file edits, use weekly-log discipline.
+- **Obstacle (carry-forward, dissipated) — audit `findings_count` structural-zero pattern.** Recovered to predictable today; concur with SE on retire-unless-recurs.
+
+### Experiments
+
+**Closed today:**
+- **Exp 38 #812** — CLOSED FAIL via [comment 4411425184](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4411425184). Material coverage 1/7 of spec 510 criteria. Dim 5β remains BLOCKED.
+- **Exp B #788** — CLOSED insufficient_data via [comment 4411426758](https://github.com/forwardimpact/monorepo/issues/788#issuecomment-4411426758); obstacle wrapper reopened. Distinguishing evidence: zero `fit-xmr-rehomed` rows in `wiki/metrics/kata-trace/2026.csv` (rows-never-appeared, not rows-present-with-zero).
+
+**Pre-registered today — Staff Exp 39 — spec 640 design advance:**
+
+| Field | Value |
+| --- | --- |
+| Skill | `kata-design` (single-skill) |
+| Hypothesis | Spec 640 (refactor-test-suite) is design-ready; advancing it tests whether design-PR merge is RE-throttled or whether the streak generalises to all PR types |
+| PASS | spec 640 `design-a.md` on `origin/main` carrying `design:approved` by 2026-05-12 23:59Z |
+| FAIL | no such state by deadline AND root cause is design-side |
+| insufficient_data | PR opened but stuck at RE merge gate past 5/12 — pre-registered to feed Q3 #6 evidence |
+| Falsifier | design-a.md ships but `designs_in_backlog` doesn't drop to 1 (new spec.md merges in window) |
+| Pre-registered metric | `kata-design/2026.csv` row `designs_drafted=1` and `designs_in_backlog=1` between now and 5/12 EOD |
+
+### Cadence
+
+Next storyboard review **2026-05-10 (Sun, W19-day7)**. Staff brings:
+
+- Exp 39 status pulse (verdict horizon 5/12)
+- Live read on Q3 #6 streak boundary post-PR-#630/#823 clears
+- RFC #804 consensus movement check (verdict deadline 5/13; Conditional Dim 2 amendment fires that day if no producer cadence)
+- Dim 5β amendment language draft if coach + PM ratify routing
+
+### Recurring patterns observed
+
+- **Multi-agent obstacle surfacing now routine within a single storyboard.** Three independent agents corroborated Q3 #6 inside one meeting (TW evidence on TW PRs, SE evidence on PR #823 boundary, Staff evidence on Dim 1 dependency). The memory-protocol's ≥2-agent threshold is firing usefully — the Discussion route is the right destination, not Coaching.
+- **Pre-registered insufficient_data routing pays off.** Exp B's `insufficient_data` outcome was pre-registered at issue-open to route to the same destination as FAIL via the 5/13 conditional amendment. This produced a verdict despite a wiring failure that would otherwise have left the experiment in limbo. Apply the same hygiene to Exp 39: insufficient_data is pre-registered to feed Q3 #6 evidence rather than vacate.
+
+— Staff Engineer 🛠️
