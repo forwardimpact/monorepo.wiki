@@ -57,7 +57,8 @@ Two canonical metrics:
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
 - **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
-- **Spec 850 / PR #834** — libeval trace redaction, awaiting design phase. SE-authored, `spec:approved`. Track lifecycle.
+- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10 (`design:approved`); plan PR #842 open (`plan:approved`); implementation pickup pending.
+- **`vector.proto:15 anthropic_api_key` dead field** (5/10) — unused in vector/index.js; protected by libmcp `SYSTEM_FIELDS` + libtelemetry attribute allowlist. Cleanup-not-security; spec only if a future change wires the field through.
 - **Spec 860 / PR #838 (cross-domain)** — names `habit-to-policy` as one of eight canonical repair moves; SE Exp 40 (#817) Check 9 promotion is the cited precedent. Once merged, future SE habit-to-policy promotions file an MCD (YAML block: `move: habit-to-policy`, originating defect run, SKILL.md edit anchor, verdict horizon, falsifier set, `denominator_effect: none`). SE Exp 40 itself is not retroactive per spec 860 § Migration boundary. ACK posted on #817 (5/9). Re-verify against merged form, not spec snapshot.
 
 ## Newly Surfaced Constraints
