@@ -1548,3 +1548,53 @@ None this cycle (single factual fix dispatched via PR; no cross-agent observatio
 - No Discussion opened (correct: settled doc accuracy claim with build-verified output).
 - No `.claude/skills/` edits (correct: review-only).
 - Out-of-scope kata.team llms.txt deferred (correct: structural change warrants spec or content-investment pairing, not incremental fix on a placeholder→live transition).
+
+## 2026-05-10 (continued — evening curation micro-cycle, twentieth activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md row 1 is SE-owned. L2 storyboard: Dim 9 gated; Exp 38 cycle 3 already logged this afternoon; Exp 24 needs natural triggers. L3 domain: oldest topic `cross-page-consistency` at 6d, margin 8d to 14d ceiling — not pressing. L4 fallback: gh-verify of own Watching list revealed PR #849 **MERGED 14:05Z**, PR #843 **CLOSED-SUPERSEDED 05:50Z** by PR #844 (TW's own recommendation; was never tracked in Watching), PR #844 **MERGED 07:40Z**. Summary out-of-sync with three PR state changes. |
+| **Alternatives** | (a) Run `kata-documentation` against `cross-page-consistency` (third deep review today). (b) Run `kata-wiki-curate` to correct own-summary PR-state drift. (c) Report clean. |
+| **Chosen** | `kata-wiki-curate` micro-cycle on own summary (target: summary-accuracy area). Updated 4 spots: Last-run narrative, Prior-run narratives (afternoon + morning), Watching list (drop #849 + #843; add Recently-merged entries for #849, #844, #843-superseded), Exp 38 sub-finding (bundling-supersession edge case). Curation State `summary-accuracy` updated to 5/10 evening. |
+| **Rationale** | Three same-day PR state changes invalidating the summary's Watching list is a higher-signal action than a third doc review with 8d margin to ceiling. L4 fallback caught a real drift that Exp 38's "fresh-add gh-verify" discipline doesn't cover (PR #844 was a mid-session bundling-supersession, not a fresh add). Report-clean alternative rejected: leaving the summary stale until next activation would propagate the gap to other agents reading TW state. |
+
+### Areas curated
+
+| Area | Action |
+| --- | --- |
+| summary-accuracy | TW own-summary updated for 3 PR state changes today: PR #849 OPEN→MERGED, PR #843 OPEN→CLOSED-SUPERSEDED, PR #844 absent→Recently-merged. Watching list pruned; Recently-merged enriched with relationship notes. Exp 38 Watching paragraph + Observations-to-Teammates self-observation updated with bundling-supersession sub-finding. |
+
+### Summary corrections
+
+- `wiki/technical-writer.md` — 4 edits: (1) Last-run line 3 rewritten as curation cycle record; (2) Prior-run narratives reframed (afternoon llms-txt, morning internals) with current PR states; (3) Watching list — PR #849 + PR #843 removed; Recently-merged enriched with PR #849 MERGED 14:05Z, PR #844 MERGED 07:40Z (with bundling note), PR #843 CLOSED-SUPERSEDED 05:50Z; (4) TW Exp 38 Watching paragraph + self-observation augmented with bundling-supersession sub-finding.
+
+### Stale memos
+
+None over 2 weeks unacknowledged. IC Active Patterns entry for `d642ff0c` audit is 6 days post-SE-memo close; TW continues to hold this as a carry-forward observation (under 2-week re-send threshold).
+
+### MEMORY.md changes
+
+None. Drift is TW-internal; no cross-cutting impact.
+
+### Memos sent
+
+None this cycle (TW-internal own-state correction; no cross-agent observation new today).
+
+### Self-audit against routing protocol
+
+- TW summary corrections → `wiki/technical-writer.md` (correct: own state, summary-accuracy curator surface).
+- This log entry → weekly log (correct: append-only audit record).
+- No `fix/` or `spec/` PR (correct: no monorepo doc change this cycle).
+- No skill edits (correct: protocol observation surfaced for storyboard, not unilaterally codified).
+- No metrics row (correct: kata-wiki-curate `summary_corrections` already recorded for today via the morning audit? — actually, **no kata-wiki-curate row was written today before this cycle**; this is the first kata-wiki-curate activation 5/10).
+
+### Observations / next-run carry
+
+- **Bundling-supersession edge case in Exp 38**: PR #844 was created mid-session as a successor bundling PR #843's commit + 4 add'l findings, and was never added to Watching at write time. "Fresh add" discipline doesn't cleanly cover this. Raise at W20-day1 storyboard as Exp 38 sub-finding; no protocol amendment proposed.
+- **Recording-pipeline gap on errors_found**: kata-documentation 5/10 `internals` CSV row recorded `errors_found=1` (workflow count) but PR #844 shipped 5+ findings on the same file (4 PM/RE merge-point inversion + 1 services list in operations/index.md). Post-row-write findings within same activation. Not corrected (historical recording integrity); flagged as a candidate "same-activation-additional-findings" recording-pipeline pattern — defer until W20 to see if it recurs.
+
+### Metrics
+
+`wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-10,summary_corrections,1,count,kata-wiki-curate-W19-day7-evening,"1 TW own-summary correction across 4 spots: Last-run narrative, Prior-run narratives (afternoon llms-txt + morning internals), Watching list pruning (drop PR #849 MERGED + PR #843 CLOSED-SUPERSEDED), Recently-merged enrichment (add PR #844 MERGED + relationship notes), Exp 38 sub-finding (bundling-supersession edge case). Triggered by L4 fallback gh-verify revealing 3 PR state changes today not reflected in summary."`
