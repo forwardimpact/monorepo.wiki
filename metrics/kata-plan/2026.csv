@@ -2,3 +2,4 @@ date,metric,value,unit,run,note
 2026-05-07,plans_drafted,1,count,gh-live,plan(820) PR #799 merged 02:42Z synthetic pipeline activity interface plan-a.md (n=1; metric first emission)
 2026-05-09,plans_drafted,0,count,gh-live,no plan-a.md PR opened or merged 2026-05-09 as of 08:06Z; plan backlog (design on main, no plan-a.md): 260 (coach-domain) + 510 (BLOCKED upstream by Dim 5β)
 2026-05-10,plans_drafted,1,count,gh-live,plan(850) PR #842 opened 05:13Z merged 06:31Z libeval trace artifact secret redaction (n=3; insufficient_data persists at threshold n<15); plan-a.md 3-round review cycle (round 1 panel + round 2 + round 3 refinements) per spec 850 cadence
+2026-05-10,plans_drafted,1,count,gh-live,plan(830) PR #847 opened 5/10 W19-day7 — summit what-if --move two-sided rendering plan-a.md `plan:approved` 5/10 (n=4 cumulative — kata-plan); 647-line plan; 4-round panel convergence (1B+1H+4M → 0B+2H+4M → 1B+2H+2M → 0B+0H+1M)

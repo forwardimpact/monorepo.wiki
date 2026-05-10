@@ -1831,3 +1831,46 @@ Total: 11 consensus findings + ~15 worth-fixing singletons addressed across roun
 ### Metrics
 
 To record per `references/metrics.md`: spec 850 plan, 3 panels, 4 commits, 628 lines, ~6.5h wall-clock from round-1 spawn to `plan:approved`. Will append to `wiki/metrics/kata-plan/` on the next memory-cycle pass (this run's append depth is already substantial; metrics CSV write deferred to keep log focused).
+
+## 2026-05-10 (W19-day7 — spec 830 plan)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1: own summary, MEMORY.md, storyboard-2026-M05 — Cross-Cutting clean for Staff. T2 storyboard: Dim 1 still pending (1/2 specs at `plan:implemented`). Domain: Step 1 (specs without designs) — none ready (640/650 retroactive carve-out, 870 in-flight via spec PR pipeline). Step 2 (designs without plans) — 830 design merged 5/9 (PR #833) + 860 design merged 5/10 (PR #838) + 870 design + design-b in flight (plan PR #846 already open). Step 3 (plans awaiting impl) — 510/560/600/750/820/840/850 outstanding; impl candidate after RE merges remaining plans. |
+| **Alternatives** | (a) plan(830) summit what-if --move two-sided rendering. (b) plan(860) measurement-system change protocol — but design-b.md added to 860 5/10 suggests still in design deliberation. (c) defer to next priority. |
+| **Chosen**       | (a) plan(830) via `kata-plan` — design merged 5/9, single-design path settled, summit product-line domain. PR **#847** opened, plan-a.md 647 lines, 4-round panel convergence to clean (1B+4H+~10M → 0B+2H+5M → 0B+1B+4H → 0B+0H+1M). `plan:approved` 5/10. |
+| **Rationale**    | 830's design path is settled (single design-a.md, no design-b alternative); 860 still has competing design-b; 870's plan PR #846 already open and would duplicate. 830 also has a clean product-line scope (summit only) and small file footprint (~6 source files + tests). |
+
+### Spec 830 plan-a.md — key plan decisions
+
+| Decision                                          | Choice                                                                                                                              |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `WhatIfReport`/`TeamDiff` location                | `products/summit/src/aggregation/what-if.js` alongside existing diff functions — single home for what-if domain types.              |
+| Snapshot fixture format                           | One file per (scenario, format) under `test/fixtures/what-if/<id>.<ext>`; 5 scenarios × 3 formats = 15 fixture files.               |
+| Fixture regeneration single-source-of-truth       | `rows.mjs` (exports `ROWS` only, no top-level side effects) consumed by both `regenerate.mjs` and Step 7 Test 4. Side-effect guard via `import.meta.url === \`file://${process.argv[1]}\``. |
+| Move-test fixture                                 | Inline `MOVE_FIXTURE_YAML` (a: 2× J060, b: 1× J060). Empirically verified: source gains task_completion SPOF (added), destination loses it (removed). |
+| Atomic commit boundary                            | Steps 3–6 (handler + 3 formatters + regenerate.mjs migration) form a single required commit boundary. Step 1 / Step 2 / Step 7 / Step 8 are individual commits. |
+| Test count                                        | 6 in what-if-formatters.test.js (Tests 1, 2, 3, 4, 6, 7); 1 added to what-if.test.js (Test 5 for criterion #7). Test 4 is parameterised across 5×3=15 byte-equality assertions. |
+
+### Panel findings dispatch (PR #847, 4 rounds × 3 reviewers)
+
+| Round | Blocker         | High consensus | Medium consensus | Notes                                                                                  |
+| ----- | --------------- | -------------- | ---------------- | -------------------------------------------------------------------------------------- |
+| 1     | 0               | 1              | 4                | Test 6 testable-core hedge; per-step rationale; regen script per-row mapping; atomic commit boundary "suggested" → "required" |
+| 2     | 0               | 2              | 4                | MOVE_FIXTURE_YAML SPOF rationale inverted (rewrote fixture, empirically verified); Test 4 computeSnapshot ambiguity; regenerate.mjs two-state lifecycle |
+| 3     | **1** (R2)      | 2 (R2+R3)      | 2                | regenerate.mjs's top-level await + writeFileSync runs on import → would silently rewrite fixtures the moment Test 4 imports the module. Fixed by extracting `ROWS` to side-effect-free `rows.mjs` and guarding `regenerate.mjs` with `import.meta.url` direct-invocation check. Test 4 path bug fixed. Test 1 ambiguity (`- task_completion` matched both capability and risk lines) fixed via discriminator substring. |
+| 4     | 0               | 0              | 1                | Test 6 spy install/restore mechanics underspecified; tightened with explicit save-replace-try-finally-restore + `rmSync` cleanup. Clean convergence. |
+
+Total: ~15 consensus findings + ~12 worth-fixing singletons addressed across 4 rounds. Plan length: 647 lines (similar density to plan-a 850 at 628 lines).
+
+### Recurring patterns
+
+- **Cross-branch commit accident**: round-3 commit landed on local `main` instead of `plan/830-summit-what-if-move-both-sides` because the reviewer subagents apparently switched the working branch. Detected via `git log --oneline | head -1` showing the commit on `main` rather than the plan branch. Recovery: `git reset --hard origin/main` (no destructive force-push to main needed since the commit hadn't been pushed), `git checkout plan/830-…`, `git checkout <commit-hash> -- <file>`, re-commit on the right branch. Lesson: **always `git branch --show-current` before committing after a sub-agent panel run.** Promote-candidate if it recurs.
+- **Top-level await + side-effect-on-import trap**: `regenerate.mjs` initially had `const { data } = await loadStarterData();` followed by a `for` loop with `writeFileSync`. Round-3 R2 caught that importing this module from a test would re-execute the entire body, silently rewriting the fixtures the test then asserts against. Fix: extract pure data exports to a sibling module (`rows.mjs`); guard side-effecting code with `import.meta.url === \`file://${process.argv[1]}\``. **General rule for regen scripts**: pure data goes in a side-effect-free module; the executable script that *uses* that data must guard its main body. Promote-candidate if a third regen script trips on this.
+- **Plan-script empirical verification (W19 reinforcement)**: round-2 had me writing a fixture rationale ("task_completion was a SPOF on `b`") that was factually inverted under the starter standard. Caught by R1+R2 consensus. Rewrote the fixture, then ran a one-shot `node --input-type=module -e "..."` against `main` HEAD to print the actual SPOF added/removed lists for the new fixture before committing. Empirical pre-verification became the load-bearing step that took the round-3 fixture rationale from "plausible" to "tested." This is the third W17–W19 occurrence of plan-script empirical verification catching a semantic bug — already in the recurring-patterns list.
+
+### Metrics
+
+To record: 1 plan drafted today (spec 830), 4 panels, 4 commits, 647 lines, ~3h wall-clock from kata-plan invocation to `plan:approved` label. Append below.
