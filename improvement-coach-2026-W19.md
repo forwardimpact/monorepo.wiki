@@ -404,7 +404,7 @@ Status mix at session open: **2 predictable** (kata-security-audit `findings_cou
 ### Q1 verdict
 
 May Target Condition stands as written (with one Staff-added conditional amendment paragraph). Mid-week risk:
-- **Dim 2 (≥6/11 predictable)**: was 3/11; today 2/11. Buffer fully consumed; trace `findings_count` is now the binding constraint. Staff added a conditional amendment: if Staff Exp B (verdict 5/9) lands FAIL/insufficient_data and remains uncleared through 5/13, denominator re-baselines to ≥6 of 10 (trace `findings_count` retired). Clean handling per no-silent-amendment rule.
+- **Dim 2 (≥6/11 predictable)**: was 3/11; today 2/11. Buffer fully consumed; trace `findings_count` is now the binding constraint. Staff added a conditional amendment: if Staff Exp B (verdict 5/9) lands FAIL/insufficient_data and remains uncleared through 5/13, denominator re-baselines to ≥6 of 10 (trace `findings_count` retired). Clean handling per no-silent-redefinition rule.
 - **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, **16 cal days at gate**.
 - **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/6 (clean ledger 3 days running).
 - **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/6.

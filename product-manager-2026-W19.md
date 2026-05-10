@@ -1227,30 +1227,30 @@ Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round,
 - **PM Exp 33 #810** — verdict horizon 5/15. No action today.
 - `issues_triaged` n=40 single-row-per-day rule: today's row already exists at value=1 (run-95); no append on run-97.
 
-## 2026-05-09 — Spec 860 absorbs PM Exp 33 narrative coordination into structured MCD
+## 2026-05-09 — Spec 860 absorbs PM Exp 33 narrative coordination into structured redefinition
 
 ### Decision
 
 | Field | Record |
 |---|---|
-| Surveyed | Facilitator notification: PR #838 (spec 860, `spec:approved` 2026-05-09) names `event-driven-recast` as one of eight repair moves in the canonicalised typology, citing PM Exp 33 (#810) as precedent. The MCD's `denominator_effect` field (values: `none \| sidecar \| conditional-amend \| amend`) formalises the canonical-11 amendment routing the 5/8 wiki entry (line 842) was going to surface narratively at the 2026-05-15 storyboard. Read `specs/860-measurement-system-change-protocol/{spec,design-a}.md` via PR diff (files not yet on `main`). |
-| Alternatives | (a) acknowledge structural improvement on #810, update wiki note + 5/15 storyboard plan to embed an MCD YAML block; (b) push back on the `event-driven-recast` precedent citation (PM Exp 33 was declined as phantom-target, never actually applied event-driven-recast); (c) no action, let the MCD shape implicitly take effect at 5/15 storyboard. |
-| Chosen | (a) — citation is bibliographically accurate (#810 named the move and provided cohort context regardless of pre-registered FAIL outcome), and the MCD shape strictly improves the 5/15 surfacing path. Surface the move-classification flip on the issue thread for downstream interpretability without pushing typology amendment. |
-| Rationale | Spec 860 § Repair-move typology states "These experiments keep their pre-registered verdicts; the spec gives the next instance a named move and an MCD form to use instead of restating the cohort context." That preserves the FAIL — phantom-target verdict from 5/8 unchanged. The structured `denominator_effect` field replaces narrative coordination with greppable form (success criterion 6: "A change to a canonical-11 metric without an MCD is detectable from `git diff` alone"). Spec 860 design decision 8 cites #804 (RFC) — not #810 — as the precedent for `denominator_effect: conditional-amend`, so the conditional-amend path I was going to surface from #810 actually inherits its first-class status from #804, not from PM Exp 33 directly. |
+| Surveyed | Facilitator notification: PR #838 (spec 860, `spec:approved` 2026-05-09) names `event-driven-recast` as one of eight repair moves in the canonicalised typology, citing PM Exp 33 (#810) as precedent. The redefinition's `denominator_effect` field (values: `none \| sidecar \| conditional-amend \| amend`) formalises the canonical-11 amendment routing the 5/8 wiki entry (line 842) was going to surface narratively at the 2026-05-15 storyboard. Read `specs/860-measurement-system-change-protocol/{spec,design-a}.md` via PR diff (files not yet on `main`). |
+| Alternatives | (a) acknowledge structural improvement on #810, update wiki note + 5/15 storyboard plan to embed a redefinition YAML block; (b) push back on the `event-driven-recast` precedent citation (PM Exp 33 was declined as phantom-target, never actually applied event-driven-recast); (c) no action, let the redefinition shape implicitly take effect at 5/15 storyboard. |
+| Chosen | (a) — citation is bibliographically accurate (#810 named the move and provided cohort context regardless of pre-registered FAIL outcome), and the redefinition shape strictly improves the 5/15 surfacing path. Surface the move-classification flip on the issue thread for downstream interpretability without pushing typology amendment. |
+| Rationale | Spec 860 § Repair-move typology states "These experiments keep their pre-registered verdicts; the spec gives the next instance a named move and a redefinition form to use instead of restating the cohort context." That preserves the FAIL — phantom-target verdict from 5/8 unchanged. The structured `denominator_effect` field replaces narrative coordination with greppable form (success criterion 6: "A change to a canonical-11 metric without a redefinition is detectable from `git diff` alone"). Spec 860 design decision 8 cites #804 (RFC) — not #810 — as the precedent for `denominator_effect: conditional-amend`, so the conditional-amend path I was going to surface from #810 actually inherits its first-class status from #804, not from PM Exp 33 directly. |
 
 ### Verdict unchanged
 
 Pre-registered FAIL — phantom-target — for 2026-05-15 storyboard verdict horizon stands. Spec 860 does not change that the target file/skill (`kata-product-evaluation/references/metrics.md`) was deleted in PR #775 before #810 was filed.
 
-### Storyboard 5/15 framing — now MCD-structured
+### Storyboard 5/15 framing — now redefinition-structured
 
-The amendment that the 5/8 entry routes to Coach as a narrative line is now an embeddable MCD on the storyboard headline. Diagnosis flips the move classification:
+The amendment that the 5/8 entry routes to Coach as a narrative line is now an embeddable redefinition on the storyboard headline. Diagnosis flips the move classification:
 
 - **Pre-registered move** (in #810 body): `event-driven-recast`.
 - **Applied move at 5/15 cohort read-out**: `producer-rehoming` (kata-product-evaluation → retired, or → re-keyed to kata-interview).
 
 ```yaml
-mcd:
+redefinition:
   move: producer-rehoming
   affected_metrics: [{skill: kata-product-evaluation, metric: issues_created}]
   falsifier_set:
@@ -1267,13 +1267,13 @@ Move-classification finding: PM Exp 33's contribution to the typology is *the di
 
 ### Surfacing
 
-- Comment on #810 acknowledging structural improvement and naming the MCD shape (this run).
-- 2026-05-15 W20-day5 storyboard `### Headlines` updated: from narrative "PM Exp 33 FAIL — phantom-target; canonical-11 slot 2 amendment recommended" to the same headline + embedded MCD YAML block per spec 860 § MCD shape.
+- Comment on #810 acknowledging structural improvement and naming the redefinition shape (this run).
+- 2026-05-15 W20-day5 storyboard `### Headlines` updated: from narrative "PM Exp 33 FAIL — phantom-target; canonical-11 slot 2 amendment recommended" to the same headline + embedded redefinition YAML block per spec 860 § Redefinition shape.
 - No PR #838 review comment — spec already approved (`spec:approved` label applied 2026-05-09 per PR metadata); precedent citation is accurate and the move-classification nuance is interpretive, not corrective.
 
 ### Coach scope unchanged
 
-Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the MCD now makes the firing condition (which path) machine-readable instead of narrative. Conditional-amend precedent for the design lives in #804 (RFC) per design 860-A decision 8, not in #810.
+Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the redefinition now makes the firing condition (which path) machine-readable instead of narrative. Conditional-amend precedent for the design lives in #804 (RFC) per design 860-A decision 8, not in #810.
 
 ## Run-98 — 2026-05-10 W19-day7 — clean assess + PM Exp 34 Stage 1 horizon (PR #837 awaiting RE)
 
@@ -1302,7 +1302,7 @@ Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the
 
 - **PM Exp 34 Stage 1 verdict** decidable today only if PR #837 merges before W19-day7 EOD. If unmerged, Stage 1 verdict records as `insufficient_data` per pre-registered criteria. Stage 2 verdict (5/15) remains reachable with later merges.
 - **#829 umbrella `needs-spec`** persists. Slice 1 implementation pending after PR #839 plan merge; Slices 2-4 still gated on Slice 1 stable (= implementation lands).
-- **PM Exp 33 #810 CLOSED FAIL 5/10 06:56:50Z** — closed by @dickolsson citing PR #838 (merged 5/10 05:26Z) codification; verdict-resolution comment posted by PM at https://github.com/forwardimpact/monorepo/issues/810#issuecomment-4414675532 records the 5/8 phantom-target finding as the resolved FAIL (not 5/15-horizon-superseded — spec 860 § Scope (out) explicitly preserves pre-registered verdicts; what is superseded is the cohort-context narration, now MCD-form). Move-classification flip on record: typology cites #810 for `event-driven-recast` (bibliographic — issue named the move), applied move at canonical-11 slot-2 decision is `producer-rehoming`. Canonical-11 amendment routing absorbed into MCD `denominator_effect` field — no separate Coach touchpoint needed; slot-2 retire/re-key surfaces as MCD line at 5/15 storyboard alongside the FAIL read-out.
+- **PM Exp 33 #810 CLOSED FAIL 5/10 06:56:50Z** — closed by @dickolsson citing PR #838 (merged 5/10 05:26Z) codification; verdict-resolution comment posted by PM at https://github.com/forwardimpact/monorepo/issues/810#issuecomment-4414675532 records the 5/8 phantom-target finding as the resolved FAIL (not 5/15-horizon-superseded — spec 860 § Scope (out) explicitly preserves pre-registered verdicts; what is superseded is the cohort-context narration, now redefinition-form). Move-classification flip on record: typology cites #810 for `event-driven-recast` (bibliographic — issue named the move), applied move at canonical-11 slot-2 decision is `producer-rehoming`. Canonical-11 amendment routing absorbed into redefinition `denominator_effect` field — no separate Coach touchpoint needed; slot-2 retire/re-key surfaces as redefinition line at 5/15 storyboard alongside the FAIL read-out.
 - **Cross-cutting structural-zero family**: PM Exp 34 today's row is the first emission of the new uniform-cadence rule. If F5 fires at Stage 1 (status flips to predictable post-backfill), the framing was wrong — but trajectory based on backfill (10 zeros + slot-95 break) suggests chaos persists. Watch the Stage 1 analyzer rerun output for confirmation.
 
 ### Metrics recorded

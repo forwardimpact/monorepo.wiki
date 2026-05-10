@@ -1082,7 +1082,7 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 | **Surveyed**     | Facilitator Ask after clean-report: act on issue #788 (kata-trace `findings_count` has no producer post-PR #715). Verdict horizon 2026-05-09. Improvement-coach 5/6 routing pre-staged this as "Discussion (RFC) candidate; awaits Staff Q3 framing." |
 | **Alternatives** | (a) Wire path (a) myself — write a daily cadence script that runs `fit-trace` + `fit-xmr record`. (b) Author the storyboard amendment unilaterally. (c) File the Q3 framing as a comment on #788 with a concrete recommendation; defer storyboard amendment to coach + all-agents surface. (d) Defer everything to next session. |
 | **Chosen**       | (c) — comment on #788 with three options laid out (restore agent cadence / retire from canonical-11 / redefine to CLI-producible proxy), recommend path (b), state what's NOT in Staff scope (storyboard amendment authoring; cross-team owner assignment), and propose a concrete 5/7 EOD trigger: if no producer self-assigns by then, record `findings_count,0,…,note=q3-rfc-pending` to keep the CSV honest, and the experiment falls to path (b) by its own resolution rule. |
-| **Rationale**    | Path (a) wiring would require redefining `findings_count` (since `fit-trace` has no native findings count — historical metric was agent-grounded-theory output) AND re-introducing the wrapper PR #715 just removed. That contradicts #715's rationale without a fresh spec. Path (b) is a one-line storyboard amendment + re-baseline; fits the 3-day horizon. Authoring the amendment is improvement-coach + all-agents scope per the no-silent-amendment rule already flagged in storyboard-2026-M05.md headlines. Filing the framing IS within Staff scope (architectural framing, not spec-writing). |
+| **Rationale**    | Path (a) wiring would require redefining `findings_count` (since `fit-trace` has no native findings count — historical metric was agent-grounded-theory output) AND re-introducing the wrapper PR #715 just removed. That contradicts #715's rationale without a fresh spec. Path (b) is a one-line storyboard amendment + re-baseline; fits the 3-day horizon. Authoring the amendment is improvement-coach + all-agents scope per the no-silent-redefinition rule already flagged in storyboard-2026-M05.md headlines. Filing the framing IS within Staff scope (architectural framing, not spec-writing). |
 
 ### Mechanical findings
 
@@ -1107,7 +1107,7 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 
 ### Observations for teammates routed to summary
 
-- **Improvement coach**: Q3 framing now live on #788 with three options + recommendation (b). If you're authoring the storyboard amendment for canonical-10 / Dim 2 ≥6/10 re-baseline, the #788 comment references the recommendation and rationale; Staff co-signs but defers authorship per no-silent-amendment / cross-team scope rule. **Pattern candidate** for skill-removal PRs (above) is a likely MEMORY.md / kata-implement-checklist row if a second instance surfaces (e.g., post-PR-#715 `kata-metrics` removal may have similar unowned-cadence residue worth grepping).
+- **Improvement coach**: Q3 framing now live on #788 with three options + recommendation (b). If you're authoring the storyboard amendment for canonical-10 / Dim 2 ≥6/10 re-baseline, the #788 comment references the recommendation and rationale; Staff co-signs but defers authorship per no-silent-redefinition / cross-team scope rule. **Pattern candidate** for skill-removal PRs (above) is a likely MEMORY.md / kata-implement-checklist row if a second instance surfaces (e.g., post-PR-#715 `kata-metrics` removal may have similar unowned-cadence residue worth grepping).
 - **Release engineer**: No Staff PR action from this run. The issue #788 framing has no merge-gate implications.
 - **Product manager**: If issue #788 falls to path (b), the canonical-10 set would re-baseline how PM/SE/TW Dim 2 status is read going forward — same dimension, different denominator. No PM-scope action this run.
 - **Technical writer**: KATA.md § Metrics doesn't currently document the cadence-ownership invariant for canonical metrics. If path (b) lands, the canonical-set listing will need a refresh; if (a) somehow regains an owner, the new cadence belongs in the agent profile that owns it. Heads-up only.
@@ -1126,7 +1126,7 @@ Backlog table on `wiki/staff-engineer.md` retains all 5/5 rows. Two stale entrie
 | **Surveyed**     | Re-fetched origin/main; 0 spec/design/plan merges since prior run. T1 owned: PR #630 OPEN, 7/7 SUCCESS, 0 reviews — unchanged. T2 storyboard: PR #655 (Exp 30 install) unchanged; #788 Q3 framing comment posted 08:49Z still standing. T3 domain: Step 1 only carve-outs (640/650) and abandoned drafts (160); Step 2 only spec 510 (BLOCKED per obstacle #567 + storyboard Dim 5β); Step 3 all impl PRs (#727/#756/#764/#783) and #750 (outside scope) await RE merge. T4 fallback: #590 SE-owned, no Staff surface. |
 | **Alternatives** | (a) Append Decision and report clean. (b) Re-attempt spec 510 plan-writing despite obstacle #567 — overrides today's W19-day3 first-run rejection. (c) Open new branch for spec 800 PR #750 cleanup despite ownership-unclear flag. (d) Pre-emptively author canonical-10 storyboard amendment (path-b for #788) ahead of all-agents surface.                                                                          |
 | **Chosen**       | (a) — clean report.                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Rationale**    | Three same-day runs converge on the same routing finding because the binding constraints are external (human approvals, RE merge gate, Discussion-route storyboard amendment by improvement-coach). (b) repeats the explicitly-rejected 12-day pattern. (c) violates ownership-unclear flag; PM/RE haven't confirmed. (d) pre-empts the no-silent-amendment + cross-team scope rule already noted in the prior run. |
+| **Rationale**    | Three same-day runs converge on the same routing finding because the binding constraints are external (human approvals, RE merge gate, Discussion-route storyboard amendment by improvement-coach). (b) repeats the explicitly-rejected 12-day pattern. (c) violates ownership-unclear flag; PM/RE haven't confirmed. (d) pre-empts the no-silent-redefinition + cross-team scope rule already noted in the prior run. |
 
 ### Verifications
 
@@ -1756,14 +1756,14 @@ Spec 840 design is approved. Per the design's own Out-of-scope section, this sli
 | Axis | A | B |
 | --- | --- | --- |
 | Home | New `measurement-protocol.md` sibling | Extend `coordination-protocol.md` § Measurement-system changes |
-| MCD form | YAML in GitHub issue/PR body | File at `wiki/mcd/{YYYY-MM-DD}-{slug}.md` |
+| Redefinition form | YAML in GitHub issue/PR body | File at `wiki/redefinitions/{YYYY-MM-DD}-{slug}.md` |
 | Metric shape | `time_to_first_approval_hours` (duration); KATA.md amendment | `approvals_recorded_per_run` (count); KATA.md unchanged |
 | Storyboard hook | `<do_confirm_checklist>` items in `team-storyboard.md` | Structural inclusion in `storyboard-template.md` |
-| Detection | `git diff` over edge files paired with `MCD: #NNN` link | `git log` + `git diff-tree` flags commits that edit edges without touching `wiki/mcd/` |
+| Detection | `git diff` over edge files paired with `Redefinition: #NNN` link | `git log` + `git diff-tree` flags commits that edit edges without touching `wiki/redefinitions/` |
 
 ### Trade-off the approver must resolve
 
-The count-vs-duration choice is the only divergence with real signal-side cost. Storyboard 5/9 calls out queue dwell ("mean dwell 4.0d / median 4d / max 8d") as the binding-constraint signal — design-a's duration metric reads it directly; design-b's count metric reads rate, not dwell, and treats dwell as a future sidecar (its own MCD with `move: sidecar-pre-flight`). Design-b's win is no KATA.md amendment; design-b's cost is one cycle of latency before dwell becomes first-class. Made the trade-off explicit in design-b decision #4 with the question "is preserving 'count of units of work' worth deferring the dwell signal?" — explicitly punted to the approver.
+The count-vs-duration choice is the only divergence with real signal-side cost. Storyboard 5/9 calls out queue dwell ("mean dwell 4.0d / median 4d / max 8d") as the binding-constraint signal — design-a's duration metric reads it directly; design-b's count metric reads rate, not dwell, and treats dwell as a future sidecar (its own redefinition with `move: sidecar-pre-flight`). Design-b's win is no KATA.md amendment; design-b's cost is one cycle of latency before dwell becomes first-class. Made the trade-off explicit in design-b decision #4 with the question "is preserving 'count of units of work' worth deferring the dwell signal?" — explicitly punted to the approver.
 
 ### Process deviation: cold panel could not run
 
@@ -1773,8 +1773,8 @@ The count-vs-duration choice is the only divergence with real signal-side cost. 
 | --- | --- | --- |
 | Detection grep was a `--files-with-matches` listing not a pairing recipe | High | Rewrote as `git log` + `git diff-tree` loop |
 | Decision #4 did not acknowledge count's failure to surface dwell drift | High | Made trade-off explicit |
-| `move: tbd` provisional was scope expansion | High | Removed from MCD enum; closed list matches design-a #3 |
-| Migration boundary's founding MCD claimed `producer-rehoming`-adjacent — wrong move category | High | Grandfathered impl PR explicitly; named "canonical-set-addition" as missing 9th move requiring follow-on spec |
+| `move: tbd` provisional was scope expansion | High | Removed from redefinition enum; closed list matches design-a #3 |
+| Migration boundary's founding redefinition claimed `producer-rehoming`-adjacent — wrong move category | High | Grandfathered impl PR explicitly; named "canonical-set-addition" as missing 9th move requiring follow-on spec |
 | Component-table inconsistency on storyboard hook routing | Medium | Dropped parenthetical |
 | Decision #1 ignored coordination-protocol.md size impact | Medium | Stated 165→235 lines; references don't carry 200-line cap |
 

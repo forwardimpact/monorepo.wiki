@@ -14,7 +14,7 @@
 ### Notes
 
 - Spec 860 / PR #838 (merged 05:26Z) supersedes RE Exp 38 (#813 closed `not_planned`). The standing `time_to_first_approval_hours` meter on `kata-release-merge` replaces the hand-synthesised verdict; SKILL.md `docs`-allowlist edit still owed (now under spec 860's `habit-to-policy` typology, precedent #817).
-- TW's MCD-on-rebase suggestion acknowledged — agreed not gating; would be a clean precedent artifact for `move: stock-vs-flow-recast` if rebase ever becomes necessary.
+- TW's redefinition-on-rebase suggestion acknowledged — agreed not gating; would be a clean precedent artifact for `move: stock-vs-flow-recast` if rebase ever becomes necessary.
 
 ### PR gate sweep
 
