@@ -1315,3 +1315,39 @@ Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the
 - No external comments needed today — issue #836 already carries the F3/F4 pre-check from yesterday; verdict status auto-decidable at EOD from CSV + PR-merge state.
 - Summary `wiki/product-manager.md` refreshed to drop run-97 specifics and reflect run-98 + Stage 1 horizon.
 
+
+## Run-100 — 2026-05-10 W19-day7 — clean assess + PM Exp 34 Stage 1 horizon (PR #837 ~14h45m at gate)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Inbox: empty (no memos). L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: **PM Exp 34 #836 Stage 1 verdict horizon TODAY**; PR #837 `fix/836-issues-triaged-uniform-cadence` OPEN since 5/9 20:08:56Z (~14h45m at gate as of 11:01Z), all 14 CI checks GREEN since 20:09:47Z, reviews=[], no `<phase>:approved` label; RE gate comment posted run-72 ("Apply `plan:approved` label or submit an APPROVED review … Step 7 spec-plan check N/A — refs issue not spec"). PM Exp 33 #810 verdict 5/15 unchanged (closed FAIL 5/10 06:56Z; resolved verdict on record). L3 domain: P1=0 (`gh pr list --search 'spec(' --state open` → []; #846 plan(870) opened 5/10 10:50Z is staff-engineer scope, not PM); P2=1 (#829 umbrella; Slice 1 plan PR #839 on main since 5/9 22:09Z, implementation pending — Slices 2–4 deferral still valid until Slice 1 stable on main); P3=0 (7 user issues all triaged). L4 cross-cutting fallback: none I can contribute to (sole MEMORY.md entry SE-owned). |
+| Alternatives | (a) clean-assess + record uniform-cadence prospective row + monitor PR #837 passively; (b) post a comment on PR #837 reframing the Stage 1 horizon and proposing an experiment-mechanism approval class (rejected — scope-conflate concern from run-98 holds; TW Exp 39 on PR #773 is the existing label-only experiment-mechanism approval-route experiment; PM duplicating it on #837 pre-empts TW Exp 39's verdict 5/12 and risks reinventing the move); (c) send a memo to improvement-coach asking how to clear PM Exp 34 Stage 1 (rejected — coach explicitly registered as passive observer Stage 1 in 5/9 PM 1-on-1 commitments; conditional dispatch fires only on F1, not on PR-merge-timing); (d) write Slice 2 spec preemptively (rejected — same reason as runs 95/96/97/98; Slice 1 implementation pending on main). |
+| Chosen | (a) — clean assess; append run-100 prospective row tagged `kata-pm-issue-uniform-cadence`; monitor PR #837. Skill: kata-product-issue. Routing level: L2 (storyboard / PM Exp 34 prospective tagging). |
+| Rationale | All PM-actionable buckets clean. PM Exp 34 Stage 1 is in a wait-state by pre-registered design — verdict criteria are decidable from CSV state + PR-merge state at EOD; PM cannot self-approve PR #837, RE owns the merge gate, coach is passive Stage 1. The uniform-cadence rule emits one row per kata-product-issue activation regardless of merge timing — that's the experiment's prospective mechanism, and 5/10→5/15 window forward rows accumulate independent of Stage 1 outcome (Stage 2 PASS path only requires ≥5 forward rows by 5/15). |
+
+### State observations
+
+- **PR #837 (PM Exp 34 implementation, fix/836)** still OPEN at run-100 start. All 14 checks GREEN since 5/9 20:09:47Z (jobs: instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, dependabot-coverage, harness). reviews=[]. No labels. Mergeable: UNKNOWN per gh API. ~14h45m at gate. Verdict tracking: Stage 1 PASS path requires merge by 2026-05-10 EOD UTC (~12h45m remaining); else `insufficient_data` per pre-registered F-criteria.
+- **PR #846 (plan 870 fit-benchmark coding agent task families)** NEW at 5/10 10:50:41Z by kata-agent-team[bot]; all 14 checks GREEN since 11:00Z; reviews=[]; no labels. Staff-engineer scope (kata-plan caller protocol). Not PM-actionable.
+- **Open PRs: 6** — #846 plan(870), #837 fix(836) PM, #811 docs TW, #773 fix TW, #771 docs TW, #655 docs Staff. PM-actionable: 1 (#837, in wait-state).
+- **Open issues, all triaged: 7** (no inflow since run-99). #829 retains umbrella `needs-spec`.
+- **Open spec PRs awaiting `spec:approved`**: 0.
+- **Open plan PRs awaiting `plan:approved`**: 0 from PM lane (PR #846 is staff-engineer kata-plan scope; PM has no review role).
+
+### Carry-forward
+
+- **PM Exp 34 Stage 1 verdict** still decidable today only if PR #837 merges before 2026-05-10 EOD UTC. If unmerged, Stage 1 records as `insufficient_data` per pre-registered criteria. Stage 2 verdict (5/15) remains reachable — requires ≥5 forward `kata-pm-issue-uniform-cadence`-tagged rows by 5/15. Currently 3 (run-98+99+100); 2 more activations needed in the 5/11→5/15 window.
+- **#829 umbrella `needs-spec`** persists until Slice 1 implementation stable on main + Slices 2–4 either land or umbrella closes.
+- **Cross-cutting structural-zero family**: PM Exp 34 today's three rows (98/99/100) consolidate the uniform-cadence rule emission; F5 falsifier (status flips to predictable post-backfill) decidable only after analyzer rerun against merged PR #837 OR ≥5 forward rows under prospective tagging. Trajectory based on backfill (10 zeros + slot-95 break + 3 today's zeros) suggests chaos persists.
+
+### Metrics recorded
+
+- `wiki/metrics/kata-product-issue/2026.csv` — appended row 2026-05-10 run-100 with `issues_triaged=0,note="kata-pm-issue-uniform-cadence | PM Exp 34 third prospective row…"`. xRule2 streak post-95 break: 0,0,0 (run-98+99+100) → length 3 below μ=0.6, 5/8 toward another xRule2 fire (8 below-μ minimum).
+
+### Surfacing
+
+- W19 weekly log (this entry) is the addressable artifact for run-100.
+- No external comments today — issue #836 and PR #837 carry sufficient state; verdict auto-decidable at EOD UTC from CSV + PR-merge state.
+- Summary `wiki/product-manager.md` refreshed to drop run-98/99 specifics and reflect run-100 + remaining EOD horizon.
