@@ -456,7 +456,6 @@ references._
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 - **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
 - **TW Exp 34 — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline (#768)** — day-4 of 5; verdict at n=5 (~5/10)
-- **TW Exp 37 — Phase-0 baseline characterization for errors_found s4=24 outlier (#809)** — registered 5/8; verdict TBD per issue
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
 - **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
 - **RE Exp 38 — docs type-allowlist skill update PR (kata-release-merge SKILL.md) (#813)** — registered 5/8; verdict TBD per issue

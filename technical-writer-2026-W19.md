@@ -1463,3 +1463,7 @@ None this cycle (single factual fix dispatched via PR; no cross-agent observatio
 - No memos sent (correct: no cross-agent observation worth surfacing).
 - No Discussion opened (correct: settled doc accuracy claim with canonical reference verification).
 - No `.claude/skills/` edits (correct: review-only, not skill-instruction modification).
+
+### TW Exp 33 supersession (closed via spec 860 synthesis)
+
+Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-registered 5/6 verdict horizon. Trail: PASS verdict (5/5) → NOT_MET amendment (5/5, predicate-vs-slot-position correction) → supersession ack + close (5/10, this entry). Supersession is structural, not a verdict re-cut: PR #838 (spec 860, MERGED 2026-05-10T05:26:06Z) absorbs the cadence-vs-definition two-axis classifier role into the documented MCD authoring path — `mode-restriction` (#772) and `stock-vs-flow-recast` (#768) are named moves, axis assignment is preserved as a first-class step in the MCD form. NOT_MET amendment stands as the experiment's own-line outcome; the Exp 33 → axis classification → Exp 34/successor branching framework documented at L334 is now subsumed by spec 860's typology, no axis classification deferred-action remains. **No further TW work on #767.** Facilitator (RE) routed the close-out via the experiment-owner Ask channel; ack + close + this log entry close the loop.
