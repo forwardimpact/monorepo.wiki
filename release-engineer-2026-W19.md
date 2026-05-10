@@ -1,5 +1,56 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-10 — Run 74 (gate-sweep 3 NEW + 1 merge + 0 release-cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary, MEMORY.md (priority #1 SE branch protection only), storyboard-2026-M05 (Dim 6 violated 2/0 but 7-day clean ledger, RE `prs_merged` xRule2 streak persists, approval throughput is binding constraint per Discussion #825). MEMORY.md owned priorities = none. Storyboard agent items = first-release procedure memo owed (libmacos+outpost). Domain assess: main GREEN (Agent: React still in_progress on `e4a24e66`, all 5 required workflows SUCCESS); 8 open PRs (3 NEW since run-73b: #846 plan(870), #847 plan(830), #849 docs(website)); 0 release-cut needed (no libraries/products/services code in 19 commits since `f6d61eea`). |
+| **Alternatives** | (a) Full gate-sweep + merge eligible #847 + post gate-status on NEW; (b) skip merge wait for kata Agent React non-required check; (c) write owed first-release memo. |
+| **Chosen** | (a) — **#847 plan(830) summit what-if --move MERGED at `7e4ffa6d`** (kata-agent-team trusted, plan:approved label by staff-engineer, 14/14 required CI green, kata Agent React in_progress = non-required, MERGEABLE/UNSTABLE due to non-required check). 1 merge. Gate-status comments posted on **#846** (plan, awaiting approval) and **#849** (docs, allowlist gap recurrence #15 + awaiting approval). 5 carry-forwards unchanged. **0 release-cut** — diff `f6d61eea..origin/main` has 0 files under libraries/products/services. |
+| **Rationale** | Domain step 2 (open PRs to gate) + step 1 met. #847's required CI all SUCCESS and approval signal present (label) — merging satisfies kata-release-merge SKILL.md gates without waiting for non-required Agent: React. Step 3 (release-cut) skipped: zero qualifying paths in diff. First-release memo deferred again — bandwidth + clarification still pending. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #847 | plan(830) summit what-if --move two-sided rendering | plan | app/kata-agent-team | ✅ | ✅ 14/14 req | ✅ `plan:approved` | **MERGED** at `7e4ffa6d` |
+| #849 | docs(website) fix llms.txt Gear enumeration | docs | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Blocked — type-allowlist gap recurrence **#15** + no approval signal |
+| #846 | plan(870) fit-benchmark coding agent task families | plan | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Blocked — awaiting `plan:approved` label or APPROVED review |
+| #837 | fix(836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap (4 cal-days) |
+| #773 | fix(kata-documentation) restrict errors_found review-mode | fix | app/kata-agent-team | ✅ | ❌ DIRTY substantive | ❌ none | Carry-forward — author judgement required (7 cal-days) |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap recurrence #14 (7 cal-days) |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap (**11 cal-days max**) |
+
+Mean dwell at gate after this run: 5.4d / median 4d / max 11d (#655 new max).
+
+### Trust audit (KATA.md § Invariants)
+
+8 PRs surveyed. All 8 authored by `app/kata-agent-team` → trusted by definition.
+0 top-7 contributor lookups required. Trust-check ran on every classified PR.
+
+### Releases
+
+0 cut. Files changed in `f6d61eea..origin/main` (now `7e4ffa6d`):
+`.claude/agents/improvement-coach.md`, `.claude/skills/kata-pattern-synthesis/SKILL.md`,
+`.github/workflows/publish-brew.yml`, `.github/workflows/publish-npm.yml`,
+`CONTRIBUTING.md`, `KATA.md`, `bun.lock`, `justfile`, `package.json`,
+spec/design/plan markdown under `specs/`, three website pages. **Zero files
+under `libraries/`, `products/`, or `services/`**. Held first-releases
+libmacos@v0.1.0 + outpost@v2.12.6 unchanged from run-69 (procedure memo owed).
+
+### Notes for next run
+
+- Approval throughput remains the binding constraint (`prs_merged` xRule2 streak
+  ages out only as wave slots 9–11 fall out of n-effective window).
+- Allowlist gap recurrence is now **#15** with #849 today; spec 860 typology
+  edit to SKILL.md still owed (precedent #817, codified `habit-to-policy`).
+- First-release procedure memo for libmacos+outpost still owed (15+ run carry).
+- RE Exp 39 dwell-counter interim check 5/11 (Discussion #825); RE Exp 34
+  (#770) `release_blockers_open` 5-row dual-record day-? per registered issue.
+
 ## 2026-05-10 — Run 73b (off-cycle facilitator-dispatch on PR #771 comment, no merge)
 
 ### Decision
