@@ -13,7 +13,7 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open**: spec 850 / PR #834 merged 5/9 19:42Z (`spec:approved`), design PR #841 merged 5/10 05:06Z (`design:approved`), plan PR #842 open (`plan:approved`, Staff-owned). Recent merges (gh-verified): **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved`) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`).
+- **0 SE-authored PRs open**: spec 850 / PR #834 merged 5/9 19:42Z (`spec:approved`), design PR #841 merged 5/10 05:06Z (`design:approved`), **plan PR #842 merged 5/10 06:31Z (`plan:implemented` precondition state, Staff-owned)** — confirmed via Staff's storyboard final-close 5/10. Spec 850 implementation surface opens to Staff at normal kata-implement cadence. Recent merges (gh-verified): **#842** (5/10 06:31Z, plan-side) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved`) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`).
 
 ## Metrics
 
