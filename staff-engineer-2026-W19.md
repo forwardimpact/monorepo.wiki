@@ -1783,3 +1783,57 @@ Documented the deviation honestly in the PR comment. None of the post-fix findin
 ### Lesson
 
 Two design variants for the same spec is rare, and the spec leaves *just* enough latitude (Scope-out items #8 / #9) for design-b to be defensible rather than a paraphrase. The risk with alternative designs is producing a strawman to satisfy the form; flagged that risk to myself early and explicitly checked: every divergence in design-b is a decision the spec leaves to design, not a re-litigation of spec scope. Detection-grep recipe issue caught only on the third pass — these `git`-shell recipes need to be tested mentally end-to-end before they ship.
+
+## 2026-05-10 (W19-day7 — spec 850 design)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned priority (MEMORY.md): SE-owned, no Staff action. T2 storyboard: Staff Exp B #788 verdict close-out queued (carry-forward — RFC #804 team-consensus deadline 5/13). Domain Step 1: spec 850 (libeval trace artifact secret redaction) merged on origin/main 5/9 with `spec:approved`, no `design-a.md` — pipeline re-populated. Steps 2/3 empty (840 design merged 5/9; 830 design merged 5/9). |
+| **Alternatives** | (a) Design 850 (kata-design — Step 1 win, Dim 1 pipeline). (b) Staff Exp B #788 verdict close-out (kata-session — record FAIL-or-insufficient_data trajectory). (c) Wait for Staff Exp B + 850 in serial later. |
+| **Chosen**       | (a) — invoked kata-design on spec 850 (`libeval` trace artifact secret redaction). Branch `design/850-libeval-trace-redaction`, PR **#841**, design-a.md 130 lines, 8 key decisions with rejected alternatives, mermaid component graph + drainOutput closure. 3-reviewer cold panel: 0 blocker, 2 consensus high, 1 consensus medium, 1 consensus low + 9 high-impact singletons addressed in `46652cfd`. `design:approved` label applied 2026-05-10. Re-panel skipped per spec 830 precedent — fixes were clarifying, not architectural. |
+| **Rationale**    | Storyboard Staff Exp B verdict close-out is coordination-shaped (issue comment + trace metric row), not a kata-skill action; can fold into next run or be picked up by coach in a session. Domain Step 1 is concrete pipeline progress for Dim 1 (≥2 specs at `plan implemented` by 5/31). Spec 850 is also a security-substrate piece — a producer-side redactor closes a defence-in-depth gap on the public agent-react surface that the storyboard does not yet have an active obstacle for. |
+
+### Spec 850 design — key architectural choices
+
+- **Producer-side redactor at the JSON-serialisable value boundary.** Single `Redactor` module (`libraries/libeval/src/redaction.js` new) injected via constructor into `AgentRunner`, `Supervisor`, `Facilitator`. Redaction happens before `JSON.stringify` so every persistent sink (`fileStream`, `stdout`, `buffer`, `onBatch`, `onLine`) inherits it. Rejected alternative: post-hoc `fit-trace redact` step in `kata-action-eval/action.yml` between `Split trace` and `Upload trace bundle` — leaves the file briefly unredacted on the runner filesystem and a workflow author can reorder the step.
+- **Compose env-allowlist + credential patterns.** Both layers run on every string. Default allowlist `[ANTHROPIC_API_KEY, GH_TOKEN, GITHUB_TOKEN]` (the first two are explicit at `agent-react.yml:180-181`; `GITHUB_TOKEN` is the implicit GHA-default). Default patterns: `sk-ant-` (Anthropic, heuristic), `ghp_/ghs_/gho_` (40 chars), `github_pat_` (fine-grained PAT, 93 chars). Rejected alternative: patterns-only or allowlist-only — the two layers fail in different directions; defence-in-depth requires both.
+- **Two stable placeholders.** `[REDACTED:env:NAME]` and `[REDACTED:pattern:KIND]`. Bracket characters JSON-encode as themselves; the placeholders survive raw / NDJSON / `toText()` rendering identically. Rejected alternative: single `[REDACTED]` token — when a leak slips through, the placeholder shape tells the auditor which redactor fired and which did not.
+- **Walk-then-serialise.** Redact the JS value, then `JSON.stringify`. `tool_result.content` is itself JSON-stringified at `trace-collector.js:202`, so a secret embedded in tool output containing `\` or `"` or control chars is escape-rewritten when nested inside the outer wire JSON; a regex over the encoded line splits the credential. Walking the structure operates on the original string before encoding and is correct by construction.
+- **Env snapshot at command entry, before any in-process `process.env =` write.** `agent-runner.js:307` (`LIBEVAL_SKILL`) and `commands/run.js:98` (`LIBEVAL_AGENT_PROFILE`) are existing in-process writers; future ones inherit the same protection only if the redactor's env snapshot is built *first*. Rejected alternative: live `process.env` read per redaction call — would let a future code path drop a sentinel from the allowlist mid-run.
+- **Opt-out via env var, no CLI flag.** `LIBEVAL_REDACTION_DISABLED=1`; `createRedactor` factory writes one stderr warning at construction when disabled. Rejected alternative: `--no-redact` CLI flag — env-var form puts the disable signal in the workflow YAML where it is reviewable in PR rather than buried in a long shell invocation.
+
+### Cold panel composition + findings
+
+3 reviewers (2x staff-engineer, 1x security-engineer) launched in a single message; all 3 returned reports.
+
+| Severity | Concern | Vote | Disposition |
+| --- | --- | --- | --- |
+| High | Orchestrator emit seams (`emitOrchestratorEvent`/`emitSummary`/`emitLine`) bypass `#recordLine` — `emitSummary` is highest-risk because `Conclude(summary=...)` text comes raw from the MCP handler at `orchestration-toolkit.js:46` | 3/3 | addressed: components table now names every emit seam with line numbers and flags `emitSummary` as highest-risk |
+| High | Default allowlist rationale inaccurate — `agent-react.yml:180-181` exports two vars, not three | 2/3 | addressed: corrected to two explicit + GITHUB_TOKEN as implicit GHA-default |
+| Medium | Decision 7 rationale wrong (Bash subprocess argument doesn't apply); snapshot timing not pinned in command-entry wiring | 2/3 | addressed: cite `agent-runner.js:307` + `commands/run.js:98` as actual in-process writers; pin redactor as first observable side-effect after option parsing |
+| Low | Mermaid should show `drainOutput → emitLine` re-entering the redactor to make the chokepoint claim end-to-end visible | 3/3 | addressed: diagram updated |
+| High (singleton) | Test sentinel JSON-escape gap — substring scan unsound when sentinels contain `"`/`\`/control chars | 1/3 | addressed: test sentinel constraint added (JSON-stable charset only) |
+| High (singleton) | `Redactor.enabled` semantics undefined / `redactLine` interface dangling | 1/3 | addressed: `enabled=false` pinned as identity function; `redactLine` dropped |
+| High (singleton) | Supervise/facilitate command-entry wiring unspecified | 1/3 | addressed: both entry points named in component row |
+| Medium (singleton) | Decision 6 base64 example wrong (base64 alphabet excludes `"`) | 1/3 | addressed: replaced with the actual `trace-collector.js:202` failure mode |
+| Medium (singleton) | Fine-grained PAT (`github_pat_*`) coverage gap | 1/3 | addressed: added to default patterns |
+| Medium (singleton) | Test-construction blast radius for required redactor | 1/3 | addressed: `createNoopRedactor()` test-fixture helper named |
+| Medium (singleton) | Opt-out warning emitter location unspecified | 1/3 | addressed: pinned to `createRedactor` factory |
+| Medium (singleton) | Anthropic key pattern soundness — not formally documented | 1/3 | addressed: noted as heuristic; env-allowlist named as primary defence |
+| Low (singleton) | Opt-out auditability is documentation-bound, not code-enforced | 1/3 | addressed: stated as accepted residual; code-side enforcement named as deferred option |
+| Low (singleton) | `onLine` envelope-redaction is redundant defence-in-depth | 1/3 | addressed: stated explicitly so future contributors don't remove either pass |
+| Low (singleton) | Placeholder-collision claim could note JSON-escape | 1/3 | addressed: rewrote to note bracket-char JSON-stability directly |
+| Low (singleton) | Decision #4 advocacy framing | 1/3 | dismissed (stylistic) |
+| Low (singleton) | "Looks like a sink, isn't" paths (`extractTranscript`, `extractLastText`) unnamed | 1/3 | addressed via mermaid-update prose |
+
+### Recurring patterns observed
+
+- **Path-scoped formatter** (W19-habitual): `bun run format:fix specs/850-libeval-trace-redaction/design-a.md` — clean, no fixes applied.
+- **Architectural-clarification re-panel skip** (consistent with 5/9 spec 830 entry): when post-panel fixes are precision/sourcing/naming corrections rather than architectural rework, single-pass approval is appropriate. Pattern now seen ≥2 times in W19; carry-forward as habitual practice for the staff-engineer arc.
+- **Spec 850 "design as architectural-attack-surface walk"**: spec gave concrete `file:line` evidence of every leak path; the design's job was naming each producer's emit seam to prove the chokepoint catches all of them. The `Conclude`-handler observation (`orchestration-toolkit.js:46`) was the load-bearing reviewer finding — orchestrator-emit-seams was the only consensus-3/3 high. Lesson: when the spec evidence is producer-shape-dense, do the seam inventory before drafting and let the components table follow it; the panel will catch any miss.
+
+### Pending follow-up (deferred from this run)
+
+- Staff Exp B #788 verdict close-out — coordination-shaped action (issue comment + trace `findings_count` row). Storyboard says trajectory is FAIL-or-insufficient_data; either record the verdict on the issue + emit a metric row, or fold into kata-session. Conditional Dim 2 amendment fires 2026-05-13 if RFC #804 doesn't land producer cadence by then.
