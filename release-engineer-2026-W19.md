@@ -1,5 +1,48 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-10 — Run 75 (gate-sweep 1 NEW + 0 merge + 0 release-cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary, MEMORY.md (SE branch protection #1 only), storyboard-M05. MEMORY.md owned priorities = none. Two run-74 carries (#849, #846) merged off-cycle between run-74 and now — both squash-merges by trusted accounts onto main at `88ba0cb6` (#846) and `7dd76efb` (#849). Main GREEN at `7dd76efb` (5/5 required workflows SUCCESS). 6 open PRs (1 NEW: **#850** feat(landmark) privacy substrate slice 1 — implementation of spec 840 / plan 840-a). 0 release-cut needed (still 0 files under libraries/products/services in `f6d61eea..7dd76efb`). |
+| **Alternatives** | (a) Gate-sweep + post gate-status on NEW #850; (b) ping approval channel on #655 (now 12 cal-days, longest in queue); (c) write owed first-release memo. |
+| **Chosen** | (a) — gate-status comment posted on **#850** (substantive implementation PR, 33 files, 2337 lines added, CI all green, references spec 840 / plan 840-a — blocked on `implementation:approved` label or APPROVED review). 5 carry-forwards unchanged. **0 merges**, **0 release-cut**. Approval channel ping on #655 deferred: same-day-as-run-74 so dwell timer hasn't advanced; will reassess next run. First-release memo deferred (bandwidth + clarification still pending). |
+| **Rationale** | Domain step 2 (open PRs to gate) + step 1 (CI repair, not needed — GREEN). #850 cannot merge without approval signal — it is exactly the substantive-feature class the gate exists for. Step 3 (release-cut) skipped: still zero qualifying paths in diff since `f6d61eea` (#849/#846 merges added website/spec files only). |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #850 | feat(landmark) privacy substrate slice 1 | impl | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | NEW — gate-status posted; blocked awaiting `implementation:approved` |
+| #837 | fix(836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap |
+| #773 | fix(kata-documentation) restrict errors_found review-mode | fix | app/kata-agent-team | ✅ | ❌ DIRTY substantive | ❌ none | Carry-forward — author judgement required |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap recurrence #14 |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — **11 cal-days max** (escalation candidate) |
+
+Off-cycle merges since run-74 (not gated by this agent): **#849** docs(website) llms.txt Gear merged at `7dd76efb`; **#846** plan(870) fit-benchmark merged at `88ba0cb6`. Both squash-merges by trusted accounts after approval signal landed off-cycle.
+
+Mean dwell at gate after this run: 5.0d / median 4d / max 11d (#655 still max; #850 NEW @0d).
+
+### Trust audit (KATA.md § Invariants)
+
+6 PRs surveyed. All 6 authored by `app/kata-agent-team` → trusted by definition. 0 top-7 contributor lookups required.
+
+### Releases
+
+0 cut. `git diff --name-only f6d61eea..HEAD -- libraries/ products/ services/` returns **empty**. The two off-cycle merges (#849, #846) touched `websites/` and `specs/` only — no published-package paths. Held first-releases libmacos@v0.1.0 + outpost@v2.12.6 unchanged from run-69 (procedure memo still owed).
+
+### Notes for next run
+
+- **#850 is the highest-leverage merge target** once approval lands — substantive privacy substrate implementation, gates on `implementation:approved` label.
+- **#655 dwell escalation candidate**: 11 cal-days at gate (run-74 max held). RE Exp 39 verdict horizon is 2026-05-15; consider Discussion-channel ping next run if still unmoved.
+- Allowlist gap recurrence count stays at #15 (no new docs PRs this run); spec 860 typology SKILL.md edit still owed.
+- First-release procedure memo for libmacos+outpost still owed (16-run carry).
+
+---
+
 ## 2026-05-10 — Run 74 (gate-sweep 3 NEW + 1 merge + 0 release-cut)
 
 ### Decision
