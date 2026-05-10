@@ -1128,3 +1128,79 @@ recorded separately per existing daily discipline; sidecar leaves the May
 Target Condition denominator unchanged per "no silent denominator change"
 rule (now canonicalised in spec 860 as the no-silent-amendment rule).
 
+
+## 2026-05-10
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned (MEMORY.md): Spec 590 branch protection — pending human admin, not SE-actionable. L2 storyboard: SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all in flight per their issue verdict horizons (5/13 cluster); no action due today. L3 domain: `bun audit` 0 vulns, `just audit` clean (733 packages); 0 open Dependabot PRs. Coverage map sole-oldest is `app-security-services` at 6 days (last 2026-05-04 revisit pass 1). |
+| **Alternatives** | (a) Patch critical vuln — none. (b) Triage Dependabot PRs — none. (c) Audit `app-security-services` revisit pass 2 (sole oldest; substantial new surface since pass 1 — services/map entirely new from spec 800 #800 Landmark evidence pipeline). (d) Report clean. |
+| **Chosen** | Audit `app-security-services` revisit pass 2 via `kata-security-audit`. |
+| **Rationale** | L3 wins per routing protocol (L1/L2 not actionable). Pass 1 (5/4) audited 5 services; #800 merged 5/5 added a 6th service (`map`) with new gRPC RPCs touching Supabase activity tables + a marker-grounding flow that crosses pathway, plus changes to mcp/index.js, mcp/server.js, pathway/index.js, vector/proto. Net-new attack surface deserves a revisit pass. |
+
+### Topic Audited: `app-security-services` (revisit pass 2)
+
+Run tag: `W19-day7-app-security-services-pass2`. Sole oldest at 6 days (last 2026-05-04). OWASP Top 10 sweep across all six services; deep-read services/map (new) + changed files in mcp/pathway/vector since pass 1; spot-check unchanged graph/trace.
+
+#### Diff scope (since 2026-05-04)
+
+`git log --since="2026-05-04" -- services/`:
+
+- **services/map/* — entirely NEW** (commit `fe7ce8ff` feat(800) Landmark evidence pipeline). 6 files: `index.js` 163 LOC, `server.js` 31 LOC, `proto/map.proto` 47 LOC, `test/map.test.js` 265 LOC, README, package.json.
+- **services/mcp/index.js** — 5 code-touching commits: `961d2d56` fix(security) #758 timing-safe (prior pass fix), `5a089a60` deliver MCP prompt via server instructions, `30e6dfc7` fix(eval) strip SearchContent in CI #796, `dc89e4c0` refactor(guide) layer identity/scope, `651782e0` refactor(guide) move system prompt to config + extract evidence skill, `fe7ce8ff` feat(800) wiring.
+- **services/mcp/server.js** — feat(800) wiring (mapClient added).
+- **services/pathway/index.js + proto/pathway.proto** — feat(800) added GetMarkersForProfile RPC.
+- **services/vector/proto/vector.proto** — `6999631c` refactor: LLM_TOKEN→ANTHROPIC_API_KEY rename of optional dead field.
+- **services/graph, services/trace** — package.json bumps only; no code change.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 733 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| — | None. | — | — |
+
+#### Prior-fix verification
+
+`services/mcp/index.js:64-70` — `isAuthorized()` retains `crypto.timingSafeEqual` with length-mismatch fast path and non-string guard from PR #758. Unit tests (`test/mcp.test.js:189-212`) cover all five branches (missing, wrong, length-mismatch, non-string array, valid). **Fix held.**
+
+#### Observations (not findings)
+
+- `services/map/server.js:17-20` — uses Supabase service-role key (`SUPABASE_SERVICE_ROLE_KEY` / `MAP_SUPABASE_SERVICE_ROLE_KEY`) bypassing RLS. Required for backend-as-trusted-tier (the gRPC service IS the trust boundary above the DB). Standard pattern; out of threat model.
+- `services/map/index.js:121-146` — `#validateMarkerGrounding` builds `${row.skill_id}\t${row.level_id}\t${row.marker_text}` and checks against `parseMarkerSet(markersResult.content)` which `.split("\t").slice(0,3).join("\t")`. If `marker_text` contains `\t`, the constructed key has 4+ fields while canonical has 3 → no Set match → write rejected. **Fail-closed; no bypass.** Worth a pass-3 follow-up if anyone proposes loosening the truncation.
+- `services/map/index.js:83,89,105-109,117,127,129,142-144,151` — error messages echo user-supplied IDs (artifact_id, skill_id, level_id, marker_text, email) back to the gRPC caller. gRPC peer is HMAC-authenticated (librpc/src/auth.js + interceptor); not an information-leak vector to untrusted callers.
+- `services/vector/proto/vector.proto:15` — `optional string anthropic_api_key = 3;` is **dead** in `services/vector/index.js` SearchContent (lines 33-44 never read it). Defensively excluded from MCP tool schemas by `libraries/libmcp/src/schema.js:3` `SYSTEM_FIELDS` set, so MCP-bridged callers can't populate it. Logging is allowlist-based via `libraries/libtelemetry/src/attributes.js` (TELEMETRY_ATTRIBUTES_MAP doesn't include the field). **Latent foot-gun**: if a future maintainer wires the field through, the value becomes routable and could end up in error reflections; cleanest action is to remove the proto field altogether. Not actioning today — change crosses proto/codegen + multiple consumers, deserves a spec if pursued.
+- `services/mcp/test/mcp.test.js:8-59` — `createMockConfig()` defines 10 tools (graph/vector/pathway only); test "registers all 10 expected tools" asserts exact count. Production `config/config.json` adds `map.*` tools post-#800. Test coverage doesn't exercise map tool registration through the MCP bridge. Not a security gap; functional test coverage observation.
+- `services/map/index.js:109` — `req.matched == null` uses loose equality to catch null+undefined. proto3 default-to-false means a missing `matched` field arrives as `false` server-side and passes the null check. The author acknowledged in `fe7ce8ff` commit body ("dismissed singletons: proto3 bool default — JS null check sufficient"). No security impact: other required-field checks (artifact_id, skill_id, rationale, level_id) and `#validateMarkerGrounding` gate the write.
+
+#### Coverage Map update
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-10 (revisit pass 2)** |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
+
+**Next canonical audit (5/11)**: `actions-supply-chain` (sole oldest at 7 days, last 2026-05-04 composite-inventory pass).
+
+#### Disposition
+
+0 findings, 0 fix branches, 0 specs. Pure inventory + verification pass. Wiki + metrics committed direct to wiki `master`. Audit `findings_count` extends predictable streak (n=27 after today's row, μ=1.3); 5/9 PM2 value=1 row remains the only non-zero in 7 days.
+
+#### Cross-Team Notes
+
+- **Inbox memo from technical-writer (5/9)**: section ordering preserved — Cross-Team Follow-Up before Open Blockers (Open Blockers stays last). Verified on summary write below.
+- **PR landscape since last audit summary**: Spec 850 / PR #834 **MERGED 5/9 19:42Z** (`spec:approved`) — the libeval trace redaction spec I authored. Design phase landed: PR #841 **MERGED 5/10 05:06Z** (`design:approved`). Plan phase open: PR #842 (`plan:approved` per shared message). Spec 850 lifecycle now in implementation-phase pickup; SE tracking continues on Watchlist as it advances.

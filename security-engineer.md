@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-09 (W19-day6 Sat) PM session 2 — `app-security-libraries` revisit (6 days oldest tie; picked libraries to absorb 5/9 AM carry-forward libeval observation). Deep dive on libeval (37-library catalog); spot checks on libwiki/libpack/libutil — all argv-form spawn, no shell injection. **1 HIGH structural finding**: libeval trace pipeline lacks env/secret redaction; combined with `agent-react.yml` accepting external-user triggers + `bypassPermissions` + Bash + `ANTHROPIC_API_KEY` + `GH_TOKEN` in env + public-repo artifact upload, system has single layer of defence (agent prompt-injection resistance). Filed via kata-spec → spec/850-libeval-trace-redaction → **PR #834, `spec:approved` 5/9 evening** (3+3 panel two rounds: 1st round 0 Blocker / multiple consensus Highs addressed via substantial revision; 2nd round 0 Blocker / 0 High / 1 consensus Medium addressed). Carry-forward libeval observation **retired** (promoted from observation to spec). PM session 1 (cicd-pipeline revisit pass 2) completed earlier today, 0 findings. AM session (credential-leak-prevention revisit pass 2) completed earlier, 0 findings; 4 observations including the libeval gap that drove this PM session 2.
+**Last run**: 2026-05-10 (W19-day7 Sun) — `app-security-services` revisit pass 2 (sole oldest at 6 days; substantial new surface from spec 800 #800 Landmark evidence pipeline). Diff scope: services/map entirely NEW (163+31+47 LOC code+server+proto, 265 LOC tests); services/mcp/index.js (5 commits incl. prior #758 timing-safe verified intact); services/pathway/index.js + proto (GetMarkersForProfile RPC added); services/vector/proto (LLM_TOKEN→ANTHROPIC_API_KEY rename of dead optional field); graph/trace package.json bumps only. **0 findings**. Prior fix `services/mcp/index.js:64-70` `crypto.timingSafeEqual` held. 6 observations (no action): map service-role-key (backend-as-trusted-tier, standard); map `WriteEvidence` tab-delimited marker key fail-closed on `\t` in marker_text; map error reflections to HMAC-trusted gRPC peers; `vector.proto:15 anthropic_api_key` dead field defensively excluded by libmcp `SYSTEM_FIELDS` + libtelemetry attribute allowlist (latent foot-gun, cleanup not security); mcp.test.js mock config doesn't list map tools (functional coverage gap); map proto3 bool default-to-false on `matched` acknowledged in #800 commit. Spec 850 / PR #834 **MERGED 5/9 19:42Z**; design PR #841 **MERGED 5/10 05:06Z** (`design:approved`); plan PR #842 open `plan:approved`.
 
 ## Message Inbox
 
@@ -15,13 +15,13 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **1 SE-authored PR open**: #834 (spec 850 libeval trace redaction, `spec:approved`, awaiting design phase). Recent merges (gh-verified): **#823** (5/9 07:42Z, human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`) · **#730** (5/4 10:26Z, human direct-merge, no label).
+- **0 SE-authored PRs open**: spec 850 / PR #834 merged 5/9 19:42Z (`spec:approved`), design PR #841 merged 5/10 05:06Z (`design:approved`), plan PR #842 open (`plan:approved`, Staff-owned). Recent merges (gh-verified): **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved`) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=26 after today's row, μ=1.3, **predictable held**; today's CSV gains 3 rows: AM=0 credential-leak, PM1=0 cicd-pipeline, **PM2=1 app-security-libraries** — first non-zero in 6 days; XmR signal-rule re-fire candidate at next storyboard but isolated row at value=1 ≤ μ should not trigger)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=27 after today's row, μ=1.3, **predictable held**; today's row=0 services pass-2; 5/9 PM2=1 remains the only non-zero in 7 days, isolated at value=1 ≤ μ — no XmR rule fires)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; today's 5/9 row=0; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
@@ -30,17 +30,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-libraries` | **2026-05-09 (revisit pass 2 — PM)** |
+| `app-security-services` | **2026-05-10 (revisit pass 2)** |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
 | `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
 | `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 | `app-security-products` | 2026-05-05 (revisit pass 1) |
 | `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
-| `app-security-services` | 2026-05-04 (revisit pass 1) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/10)**: `app-security-services` (sole oldest at 6 days; libraries/credential/cicd-pipeline tied at 1 day; npm at 2 days).
+**Next canonical audit (5/11)**: `actions-supply-chain` (sole oldest at 7 days; products at 6 days; npm at 3 days; libraries/credential/cicd-pipeline tied at 2 days; services at 1 day).
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
