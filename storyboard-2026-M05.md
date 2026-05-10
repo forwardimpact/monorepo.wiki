@@ -418,7 +418,6 @@ issue._
 - Spec 560 plan approval re-escalation (#571)
 - os-restricted package CI install gotcha (#575)
 - Spec ID collision (#578) — STATUS-race portion moot
-- publish-npm.yml smoke-test EBADPLATFORM (#580)
 
 ### Concluded (last 7 days)
 
@@ -426,6 +425,7 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
+- **publish-npm.yml smoke-test EBADPLATFORM (#580)** — RESOLVED 2026-05-09 via PR #630 (merge commit 0ca37c1a, IC route per RE Exp 39 Discussion #825 ladder). First-fire of the approval-gate escalation channel resolved an 8-day dwell within Discussion #825's 24h TTR target.
 - **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met (0 rows). Root cause (post-verdict investigation): PR #775 (4/30) deleted `.claude/skills/kata-product-evaluation/` and replaced it with `kata-interview` — the skill the experiment depended on was structurally absent from registration. Pre-registration check missed skill-existence on metric being measured. Successor: PM Exp 33 #810 (also FAIL pre-registered on same root cause).
 - **Dependabot composite-actions blindness (#581)** — RESOLVED 2026-05-04T08:51:09Z. SE Exp 32 inventory: 65 external + 5 local composite-action uses, gap=0; H1 falsified.
 - **Audit `findings_count` regression to signals_present (Coach Q3 5/8 carry-forward)** — ~~RESOLVED 2026-05-09~~ **RE-OPENED 2026-05-10** as third cycle in 48h. 5/9 recovery did not hold; 5/10 row regressed mr1. Mechanism is sigma-estimator instability on n=27 with zero-weighted trailing window — preventive scope (SE Exp 39 #814 → Spec 860) does not address per-cycle recurrence. Carry forward as Active obstacle.
