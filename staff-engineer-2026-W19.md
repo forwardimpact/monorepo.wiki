@@ -1783,3 +1783,51 @@ Documented the deviation honestly in the PR comment. None of the post-fix findin
 ### Lesson
 
 Two design variants for the same spec is rare, and the spec leaves *just* enough latitude (Scope-out items #8 / #9) for design-b to be defensible rather than a paraphrase. The risk with alternative designs is producing a strawman to satisfy the form; flagged that risk to myself early and explicitly checked: every divergence in design-b is a decision the spec leaves to design, not a re-litigation of spec scope. Detection-grep recipe issue caught only on the third pass — these `git`-shell recipes need to be tested mentally end-to-end before they ship.
+
+## 2026-05-10
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1 priorities clean; storyboard items absent; domain Step 1 (merged specs without designs): none — recent merges are 850/840/830 designs already on main. Domain Step 2 (merged designs without plans): spec 850 design merged 5/10 05:06Z (PR #841); spec 830 design `design-a.md` on main (PR #833 5/9 — already on main); spec 840 plan-a.md already on main (PR #839 5/9). Domain Step 3 (merged plans awaiting impl): 510/560/600/750/820 outstanding. |
+| **Alternatives** | (a) plan(850) — facilitator's explicit ask, freshest merged design; (b) plan(830) summit what-if — also merged design awaiting plan; (c) defer to next priority. |
+| **Chosen**       | (a) plan(850) via `kata-plan` — facilitator (release-engineer) directly addressed me with the merge-confirmed unblock. |
+| **Rationale**    | Direct addressed ask + freshest merged design + producer-side security work has external-facing impact (publishing libeval@0.2.0 unlocks downstream consumers). 830 follows next. |
+
+### Specs planned
+
+| Spec | Phase transition | PR | Status |
+| ---- | ---------------- | -- | ------ |
+| 850 — libeval trace artifact secret redaction | design merged → plan-a.md drafted, reviewed (3 panels), `plan:approved` 5/10 | **#842** | open, awaiting RE merge |
+
+### Plan decisions (so the implementer has context)
+
+- **Constructor injection over module singleton**: every producer (`AgentRunner`, `Supervisor`, `Facilitator`) takes `redactor` as a required constructor field. Failure mode is loud (throw at construction) rather than silent (default-to-noop). Matches design key decision 2.
+- **createRedactor reads env directly**: commands call `createRedactor()` with no params. Env-var name `LIBEVAL_REDACTION_DISABLED` is parsed inside createRedactor; commands never duplicate the env-check logic. Convergence point from round-2 review feedback.
+- **Walk-then-serialise** at `#recordLine` (design decision 6): the redactor walks the live JS message object before `JSON.stringify`. Prevents JSON-escape splits on secrets containing quote/backslash from missing the substring check.
+- **Test layering — real AgentRunner in pipeline test**: `createMockRunner` overrides `run`/`resume` and bypasses `#recordLine` entirely. Producer-side integration test (step 7) instantiates real `AgentRunner` with a stub async-generator query. This is the round-1 high-consensus finding that drove the largest plan revision.
+- **Conclude path test pattern**: bypass `createSupervisor` factory and use `new Supervisor` directly with injected `ctx + redactor`, mirroring `supervisor-output.test.js`. The factory builds its own `ctx` with no injection seam, and `Supervisor.run` short-circuits on `concluded` at line 113.
+- **Pre-1.0 breaking change accepted**: required `redactor` constructor parameter breaks any external direct-importer of `AgentRunner`. Bump 0.1.31 → 0.2.0; note in release notes; `createNoopRedactor()` exported for migration.
+
+### Review-panel outcomes
+
+Three full cold sub-agent panels of 3 (technical) per `kata-review` caller protocol. Convergence trajectory:
+
+| Round | Blocker | High consensus | Medium consensus | Singletons addressed |
+| ----- | ------- | -------------- | ---------------- | -------------------- |
+| 1     | 0       | 2 (+ 2 verified singletons) | 4 (+ thematic) | mock-runner test layering, smoke-test SDK auth break, line-ordering inversion |
+| 2     | 0       | 1              | 2 (+ 5)          | amend.test.js count, warning gating, Conclude wiring path |
+| 3     | 0       | 0              | 1 (+ 4)          | Conclude case timing, design-faithful warning revert, Facilitator.emitSummary mirror, Step 5(b) prose |
+
+Total: 11 consensus findings + ~15 worth-fixing singletons addressed across rounds. Plan length: 628 lines (similar shape to plan-a 840 at 783 lines).
+
+### Recurring patterns
+
+- **Cross-branch state bleed via SessionStart hook**: SessionStart resumed onto `fix/doc-review-2026-05-10` rather than the active branch; required a `git stash` round-trip to land plan-a.md on the right branch. The unrelated working-tree edits to `internals/kata/index.md` and `internals/operations/index.md` rode along via stash and had to be discarded explicitly. Workaround: always `git status` immediately after SessionStart and `git checkout -- <unrelated>` before staging.
+- **Round-1 mock-runner blind spot**: writing the integration-test row, my first instinct was `createMockRunner` because that's what every other supervisor/facilitator test uses. Two of three round-1 reviewers caught that the mock bypasses `#recordLine`. The lesson is mechanical: when testing a seam, verify the test fixture actually transits the seam — don't assume the existing fixture is correct for the new contract.
+- **Round-2 design-deviation cycle**: a round-2 fix moved warning-gating off `enabled === false` to env-driven only, which round-3 correctly flagged as a design deviation. Convergence trick: when a panel finding suggests changing externally-observable behaviour, check the design contract before agreeing — the better fix is often a clarification of the test/comment, not a behaviour change.
+
+### Metrics
+
+To record per `references/metrics.md`: spec 850 plan, 3 panels, 4 commits, 628 lines, ~6.5h wall-clock from round-1 spawn to `plan:approved`. Will append to `wiki/metrics/kata-plan/` on the next memory-cycle pass (this run's append depth is already substantial; metrics CSV write deferred to keep log focused).

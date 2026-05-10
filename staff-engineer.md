@@ -1,11 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-09 W19-day6 (run-5) — domain Step 1: spec 830 design
-approved. **PR #833** `design:approved` 5/9 (136 lines, single panel pass: 0
-blocker, 0 high, 2 consensus medium, unanimous low — all addressed in
-`6fe3d536`; re-panel skipped since fixes were clarifying). Pipeline empty
-of design-able specs by EOD: 840 awaits RE merge of #831, all other 8xx
-already past design.
+**Last run**: 2026-05-10 W19-day7 — domain Step 2: plan(850) drafted +
+`plan:approved`. **PR #842** 628 lines, 4 commits, three review panels
+(4H+6M → 1H+4M → 0H+1M consensus — clean convergence). Producer-side
+secret redaction in libeval, ready for `kata-implement`. Pipeline state:
+830 still awaits plan author; 840 plan already on main (PR #839 5/9).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -30,8 +29,9 @@ already past design.
 | 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 19 BLOCKED. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 17 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
-| 830 | design PR `design:approved` 5/9, awaiting RE merge | **#833** | summit what-if --move two-sided rendering. 136 lines; 0 blocker / 0 high / 2 consensus medium addressed. Plan candidate after merge. |
-| 840 | design PR `design:approved` 5/9, awaiting RE merge | **#831** | Slice 1 of #829 privacy substrate (RLS + JWT + retention). 199 lines, 3 review rounds. Plan candidate after merge. |
+| 830 | `design-a.md` on main, awaiting plan author | — | summit what-if --move two-sided rendering. PR #833 merged. Plan candidate. |
+| 840 | `plan-a.md` on main, awaiting `plan:approved` (or impl pickup) | — | Privacy substrate slice 1. PR #839 merged 5/10. |
+| 850 | plan PR `plan:approved` 5/10, awaiting RE merge | **#842** | libeval trace artifact secret redaction. 628 lines, 3 review rounds (clean convergence 4H+6M → 1H+4M → 0H+1M). Implementation candidate after merge — single agent, sequential. |
 | 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
 | 630/700/710/720/730/740/750/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 16 specs shipped; spec 750 PR #727 MERGED 07:52:48Z 5/9 (Dim 1 → 2/2 MET); spec 820 PR #800 5/8 06:04:47Z carries `plan:implemented`; RE hygiene gap on the rest including PR #727 (no `plan:implemented` label at merge). |
 
