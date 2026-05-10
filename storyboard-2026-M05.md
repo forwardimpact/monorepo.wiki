@@ -456,7 +456,6 @@ references._
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 - **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
 - **TW Exp 34 — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline (#768)** — day-4 of 5; verdict at n=5 (~5/10)
-- **TW Exp 37 — Phase-0 baseline characterization for errors_found s4=24 outlier (#809)** — registered 5/8; verdict TBD per issue
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
 - **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
 - **RE Exp 38 — docs type-allowlist skill update PR (kata-release-merge SKILL.md) (#813)** — registered 5/8; verdict TBD per issue
@@ -471,6 +470,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **TW Exp 37 — Phase-0 baseline characterization for errors_found s4=24 outlier (#809)** — **SUPERSEDED** 2026-05-10 by spec 860 / PR #838. Pre-registered 5/12 verdict horizon withdrawn; `historical-phasing` is now a named entry in the repair-move typology (annotation-only, no CSV backfill). #809 + PR #811 cited as the precedent. Future canonical-11 phase boundaries file an MCD with `move: historical-phasing` instead of restating the discipline inline.
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — CLOSED 2026-05-08 (verdict per closing comment; full disposition recorded in issue thread). Storyboard concluded-list entry holds for 7 days.
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — **PASS 2/2** 2026-05-09. Cycle 1 picked `reference` (5/8, ceiling-bearing topic at 11d margin 3d); cycle 2 picked `product-pages` (5/9, oldest at 10d margin 4d). Ceiling-first / oldest-when-no-ceiling selection rule held both cycles. PR #819 (cycle 1) and PR #824 (cycle 2 — MERGED 2026-05-09T07:41:29Z) are the artifacts.
 - **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — **PASS on observed behavior** 2026-05-09. 5/6–5/9 window: every review activation emitted exactly one CSV row; every non-review (storyboard) activation emitted zero rows; behavior matches codified rule precisely. **Caveat:** codification PR #773 still OPEN at RE gate 5 days; verdict on activation-behavior, not artifact-landing. Predicate 3 (xRule2 ≤7 review-only subseries) requires IC tag-filter recompute. Composes with TW Exp 37 #809 (Phase-0/Phase-1 boundary).

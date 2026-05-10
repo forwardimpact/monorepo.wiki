@@ -50,7 +50,7 @@ Coverage: **10/10 first-pass complete.** Oldest: **7d** (`llms-txt-and-seo`); ma
 - PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` + `reference/cli/` post-implementation.
 - Spec 600 Step 4 (TW docs, Dim 9) — PR open by 2026-05-15, merged by 2026-05-31 (gated on Staff Steps 2b/3).
 - **TW Exp 38 (#827)** — Watching-list write-time gh-verify; verdict 5/16. **Cycle 2 logged today** (PR #843 add). Multi-skill in-meeting trial cluster started 5/9 (TW/SE/Staff/RE).
-- **TW Exp 37 (#809)** — Phase-0/Phase-1 boundary annotation for `errors_found` s4=24 outlier. Verdict 5/12.
+- **TW Exp 37 (#809)** — **CLOSED-SUPERSEDED 2026-05-10** by spec 860 / PR #838. Pre-registered 5/12 verdict withdrawn; `historical-phasing` codified as named repair-move (#809 + PR #811 = cited precedent). Future canonical-11 phase boundaries file MCD `move: historical-phasing` (annotation-only, no CSV backfill).
 - **TW Exp 34 (#768)** — `docs_pages_over_ceiling` 5-row baseline **DATA-COMPLETE 5/9**. No 5/10 row recorded (post-baseline). Joint verdict 5/12 with SE Exp 33 + RE Exp 34. Post-spec-860: future stock-baseline runs file MCD `move: stock-vs-flow-recast`.
 - **TW Exp 24** — MEMORY.md cross-cutting-edit pre-check; verdict 5/12 (n=0/2 trials so far).
 - **Cross-skill drift (deferred):** `references/standards.md` IA table broadly stale across rows :5/:11/:12/:13/:15 — full rewrite needed (inside `.claude/skills/`, fix follows `self-improvement.md`).
