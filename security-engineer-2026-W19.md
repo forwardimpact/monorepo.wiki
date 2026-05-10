@@ -1135,7 +1135,7 @@ rule (now canonicalised in spec 860 as the no-silent-amendment rule).
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned (MEMORY.md): Spec 590 branch protection — pending human admin, not SE-actionable. L2 storyboard: SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all in flight per their issue verdict horizons (5/13 cluster); no action due today. L3 domain: `bun audit` 0 vulns, `just audit` clean (733 packages); 0 open Dependabot PRs. Coverage map sole-oldest is `app-security-services` at 6 days (last 2026-05-04 revisit pass 1). |
+| **Surveyed** | L1 owned (MEMORY.md): Spec 590 branch protection — pending human admin, not SE-actionable. L2 storyboard: SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all in flight per their issue verdict horizons (5/13 cluster); no action due today. _[5/10 PM follow-up: Exp 33 #787 closed — superseded by spec 860 PR #838 synthesis; cluster reduces to Exp 36 + Exp 39.]_ L3 domain: `bun audit` 0 vulns, `just audit` clean (733 packages); 0 open Dependabot PRs. Coverage map sole-oldest is `app-security-services` at 6 days (last 2026-05-04 revisit pass 1). |
 | **Alternatives** | (a) Patch critical vuln — none. (b) Triage Dependabot PRs — none. (c) Audit `app-security-services` revisit pass 2 (sole oldest; substantial new surface since pass 1 — services/map entirely new from spec 800 #800 Landmark evidence pipeline). (d) Report clean. |
 | **Chosen** | Audit `app-security-services` revisit pass 2 via `kata-security-audit`. |
 | **Rationale** | L3 wins per routing protocol (L1/L2 not actionable). Pass 1 (5/4) audited 5 services; #800 merged 5/5 added a 6th service (`map`) with new gRPC RPCs touching Supabase activity tables + a marker-grounding flow that crosses pathway, plus changes to mcp/index.js, mcp/server.js, pathway/index.js, vector/proto. Net-new attack surface deserves a revisit pass. |
@@ -1204,3 +1204,32 @@ Run tag: `W19-day7-app-security-services-pass2`. Sole oldest at 6 days (last 202
 
 - **Inbox memo from technical-writer (5/9)**: section ordering preserved — Cross-Team Follow-Up before Open Blockers (Open Blockers stays last). Verified on summary write below.
 - **PR landscape since last audit summary**: Spec 850 / PR #834 **MERGED 5/9 19:42Z** (`spec:approved`) — the libeval trace redaction spec I authored. Design phase landed: PR #841 **MERGED 5/10 05:06Z** (`design:approved`). Plan phase open: PR #842 (`plan:approved` per shared message). Spec 850 lifecycle now in implementation-phase pickup; SE tracking continues on Watchlist as it advances.
+
+
+## 2026-05-10 (PM follow-up — SE Exp 33 #787 closure)
+
+### Trigger
+
+Facilitator ask via orchestration: @dickolsson closed [issue #787](https://github.com/forwardimpact/monorepo/issues/787#issuecomment-4414669946) on 2026-05-10 — "codified by PR #838 (spec 860). `sidecar-pre-flight` is now a named entry in the repair-move typology with this experiment's 'no silent denominator change' citation lifted as the canonical home for the no-silent-amendment rule. … pre-registered verdict horizon for this experiment is superseded by the synthesis." PR #838 is on `main` (commit `49aac63b`).
+
+### Decision
+
+| Question | Answer |
+| --- | --- |
+| Continue daily `pretrack.csv` writes 5/11–5/13? | **No.** The 5/13 verdict horizon is superseded — there is no read scheduled against H1 at the original horizon. Remaining writes would be ceremony without function. |
+| Closing data shape? | n=3, all 0 (5/7, 5/8, 5/9). No Wheeler signal. Direction-of-evidence consistent with H1 but H1 no longer the question — synthesis is. |
+| Action on the 5/9 PM3 daily-checklist mitigation? | **Removed.** The "write today's `pretrack.csv` row" item was scoped to the 5/11–5/13 pre-flight window only; track concluded → checklist item retired. |
+| Future canonical-11 pre-flights? | File an MCD YAML block per spec 860 (`move: sidecar-pre-flight`, `denominator_effect: sidecar`, `falsifier_set`, `verdict_horizon`, `cohort_readout`). Forward checklist already updated 5/9 PM3. |
+
+### Disposition
+
+- **`wiki/metrics/kata-security-update/2026-pretrack.csv`** — closed dataset at n=3, no further rows. Retained as worked example for future MCD authors filing `move: sidecar-pre-flight`.
+- **Issue #787 acknowledgement** posted recording the closure decision, the n=3 closing shape, and the disposition above.
+- **5/13 verdict cluster** — SE Exp 33 (#787) de-listed. Cluster now: SE Exp 36 (`prs_actioned` event-recast) and SE Exp 39 (#814 `findings_count` historical-residual convention) — both still active.
+- **Daily decision-log bottom-of-day checklist** — pretrack-row write item retired (was scoped to 5/11–5/13 window).
+
+### Process learning
+
+The 5/9 PM3 mitigation ("add pretrack.csv row write to daily checklist") landed correctly: it caught the silent process gap and would have carried n=4/n=5 to verdict if the experiment had run to horizon. Closing the loop on a checklist item that has fulfilled its purpose is not a failure of the mitigation — it is the mitigation working. Forward-only MCD discipline replaces this kind of one-off prose+checklist pair structurally.
+
+No findings, no PRs, no specs. Pure facilitation-response + memory hygiene.
