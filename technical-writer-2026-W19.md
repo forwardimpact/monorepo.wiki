@@ -1467,3 +1467,84 @@ None this cycle (single factual fix dispatched via PR; no cross-agent observatio
 ### TW Exp 33 supersession (closed via spec 860 synthesis)
 
 Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-registered 5/6 verdict horizon. Trail: PASS verdict (5/5) → NOT_MET amendment (5/5, predicate-vs-slot-position correction) → supersession ack + close (5/10, this entry). Supersession is structural, not a verdict re-cut: PR #838 (spec 860, MERGED 2026-05-10T05:26:06Z) absorbs the cadence-vs-definition two-axis classifier role into the documented redefinition authoring path — `mode-restriction` (#772) and `stock-vs-flow-recast` (#768) are named moves, axis assignment is preserved as a first-class step in the redefinition form. NOT_MET amendment stands as the experiment's own-line outcome; the Exp 33 → axis classification → Exp 34/successor branching framework documented at L334 is now subsumed by spec 860's typology, no axis classification deferred-action remains. **No further TW work on #767.** Facilitator (RE) routed the close-out via the experiment-owner Ask channel; ack + close + this log entry close the loop.
+
+## 2026-05-10 (continued — llms-txt-and-seo review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 590) is SE-owned. L2 storyboard: Dim 9 gated on Staff Steps 2b/3 (still pending). TW Exp 38 cycle 2 already logged earlier today (PR #843); cycle 3 increments naturally on this independent activation. L3 domain step 2 (kata-documentation): coverage map shows `llms-txt-and-seo` oldest at 7d, margin 7d to 14d ceiling — explicitly named in earlier-today summary L39 as "next activation picks `llms-txt-and-seo` per skill rule." L4 fallback: not applicable. |
+| **Alternatives** | (a) `kata-documentation` deep review of `llms-txt-and-seo` (oldest topic, L3-step-2; pre-named for this activation). (b) `kata-wiki-curate` micro-cycle on stale teammate observations (no fresh trigger). (c) Skip and report clean (margin 7d does not yet press the ceiling). |
+| **Chosen** | `kata-documentation` deep review of `llms-txt-and-seo`. Found one factual error in `websites/fit/llms.txt` blockquote ("Six products" claim out of date since Gear product launch via PR #658); fixed via PR #849 on `fix/doc-review-2026-05-10-llms`. |
+| **Rationale** | L3-step-2 wins per skill rule. `llms-txt-and-seo` is the oldest at 7d and was explicitly slated as the next pick. No other priority level had actionable work today. Same-day re-activation is permitted per past pattern (5/7 libraries + products, 5/9 product-pages + storyboard meeting). |
+
+### Topic reviewed
+
+`llms-txt-and-seo` — files: `websites/fit/llms.txt` (only site with curated llms.txt), `websites/{fit,kata,coaligned,monorepo}/robots.txt` (all four), and auto-generated `dist/sitemap.xml` (per `libdoc` builder.js). Last reviewed 2026-05-03 (7 days ago).
+
+### Pages read in full
+
+- `websites/fit/llms.txt` — **1 factual error found**: blockquote "Six products: Map, Pathway, Guide, Landmark, Summit, Outpost" inconsistent with auto-augmented `## Products` section (7 entries since `libraries/libdoc/src/transforms.js:124` `productSlugs` includes `gear`). Verified by building (`bunx fit-doc build --src=websites/fit`) and inspecting `dist/llms.txt`. Gear added in PR #658 (b38f163e, "launch Gear product framing") without a matching blockquote update. Other claims verified: data-model-YAML-driven framing (matches Map's role), descriptive H2 headings (`Products`/`Documentation`/`Optional`) match the augmenter's expected section names per `transforms.js:122-145`.
+- `websites/fit/robots.txt` — `User-agent: * / Allow: / / Sitemap: https://www.forwardimpact.team/sitemap.xml`. Format matches RFC + sitemap protocol; CNAME-derived domain correct. ✓
+- `websites/kata/robots.txt`, `websites/coaligned/robots.txt`, `websites/monorepo/robots.txt` — identical format with each site's own CNAME-derived sitemap URL. Build verified each generates a correct sitemap. ✓
+- Auto-generated `sitemap.xml` (build verification) — fit: 86 URL entries matching scanned page inventory; kata: 1 URL (single-page placeholder-status site, expected); coaligned + monorepo: build skipped (out of cycle, build path verified per CLAUDE.md but pre-build hook absent for non-fit sites). All sitemap URLs follow directory-style conventions per `transforms.js:83 urlPathFromMdFile`. ✓
+- `libraries/libdoc/src/builder.js` (`#augmentLlmsTxt` L158-178; `#generateSitemap` L128-150) + `transforms.js` (`classifyPagesIntoSections` L122-145; `insertSectionLinks` L154-170) — implementation read end-to-end. Confirmed: builder reads existing curated llms.txt (skips if absent — per test L158-171); classifier hardcodes 7 product slugs (`map`, `pathway`, `outpost`, `guide`, `landmark`, `summit`, `gear`); per-page link line uses `index.md` extension by spec. ✓
+
+### Findings summary
+
+- **Severity: factual error** (1) — `websites/fit/llms.txt` blockquote enumeration drifted when Gear was added. Fixed by dropping the "Six" count and enumerating all seven products.
+- **Disposition** — Trivial fix; PR #849 OPEN on `fix/doc-review-2026-05-10-llms`.
+
+### Out-of-scope structural notes (deferred — not actioned this cycle)
+
+- `kata.team` has no curated `llms.txt`. Single-page live site; could benefit from agent-discovery summary once content investment lands. No action this cycle — pairing an `llms.txt` with the placeholder→content transition makes more sense than adding one against a single page.
+- `coaligned.team` and `monorepo.team` are placeholder sites by design (per `websites/CLAUDE.md` table); `llms.txt` correctly absent.
+
+### Source-of-truth verifications
+
+- `libraries/libdoc/src/transforms.js:124` — `productSlugs = new Set(["map", "pathway", "outpost", "guide", "landmark", "summit", "gear"])` (7 entries). The blockquote needed to be consistent with this set.
+- `websites/fit/index.md:10` (hero subtitle) — `Map, Pathway, Guide, Landmark, Summit, and Outpost — an open-source suite...` (six). The fit hero treats Gear as a separate-tier product (its own section L98-113 "Carry the right gear"). The llms.txt blockquote, however, is read against the augmented Products list — which lumps Gear in. Updated copy distinguishes both layers.
+- `git log -- websites/fit/llms.txt libraries/libdoc/src/{builder,transforms}.js` — last touch on `llms.txt` was at creation (specs/160-seo-llm-optimization). PR #658 (b38f163e) added Gear classifier slug + product page; blockquote drift dates to that PR.
+
+### Watching-list write-time gh-verify (TW Exp 38 cycle 3)
+
+- **Cycle:** kata-documentation-llms-txt-and-seo-W19-day7.
+- **Fresh Watching add at write time:** PR #849 (TW llms.txt blockquote fix).
+- **Verification chain:** `gh pr view 849 --json state,url,number` ran immediately after `gh pr create` returned the URL. Captured `state=OPEN`, `number=849`, URL `https://github.com/forwardimpact/monorepo/pull/849`. State written to summary Watching list with gh-verified flag at write time. **PASS-trajectory increment** (cycle 3/3 of write-time gh-verify discipline; predicate F1 satisfied — fresh Watching add of the day verified at write time on independent skill activation). **Cycle threshold reached** for the Exp 38 verdict horizon (5/16) — three cycles complete: PR #819/#824 (5/9), PR #843 (5/10 morning), PR #849 (5/10 afternoon). Future cycles before 5/16 will continue to accumulate; threshold-pass does not retire the discipline.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `llms-txt-and-seo` | 2026-05-10 | 0 |
+| `internals` | 2026-05-10 | 0 |
+| `root-docs` | 2026-05-09 | 1 |
+| `product-pages` | 2026-05-09 | 1 |
+| `reference` | 2026-05-08 | 2 |
+| `products` | 2026-05-07 | 3 |
+| `libraries` | 2026-05-07 | 3 |
+| `services` | 2026-05-06 | 4 |
+| `getting-started` | 2026-05-05 | 5 |
+| `cross-page-consistency` | 2026-05-04 | 6 |
+
+Oldest now `cross-page-consistency` at 6d, margin 8d to 14d ceiling — next pick by skill rule.
+
+### Memos sent
+
+None this cycle (single factual fix dispatched via PR; no cross-agent observation requiring memo). Out-of-scope `kata.team` llms.txt note recorded in this log; no memo to teammate yet — pair with content investment when that lands.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` ← `2026-05-10,errors_found,1,count,kata-documentation-llms-txt-and-seo-W19-day7,"1 factual error fixed in llms-txt-and-seo deep review — websites/fit/llms.txt blockquote 'Six products: Map, Pathway, Guide, Landmark, Summit, Outpost' inconsistent with auto-augmented Products section (7 entries since libdoc transforms.js:124 productSlugs includes gear); Gear added in PR #658 (b38f163e) without blockquote update; PR #849"`.
+
+**No `docs_pages_over_ceiling` row today.** TW Exp 34 closed-superseded 2026-05-10 (folded into spec 860 `stock-vs-flow-recast`); discipline retired pending future stock-baseline runs filing a redefinition with `move: stock-vs-flow-recast`. Same-day double-activation does not change this.
+
+### Self-audit against routing protocol
+
+- 1 factual error → `fix/doc-review-2026-05-10-llms` PR #849 (correct: trivial fix, fix-or-spec discipline preserved, single PR for one topic, branch suffix disambiguates from earlier-today `fix/doc-review-2026-05-10`).
+- TW summary self-update + log append → wiki memory (correct: own state).
+- No memos sent (correct: no cross-agent observation worth surfacing).
+- No Discussion opened (correct: settled doc accuracy claim with build-verified output).
+- No `.claude/skills/` edits (correct: review-only).
+- Out-of-scope kata.team llms.txt deferred (correct: structural change warrants spec or content-investment pairing, not incremental fix on a placeholder→live transition).
