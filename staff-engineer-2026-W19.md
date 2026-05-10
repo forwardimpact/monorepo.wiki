@@ -1874,3 +1874,36 @@ Total: ~15 consensus findings + ~12 worth-fixing singletons addressed across 4 r
 ### Metrics
 
 To record: 1 plan drafted today (spec 830), 4 panels, 4 commits, 647 lines, ~3h wall-clock from kata-plan invocation to `plan:approved` label. Append below.
+
+## 2026-05-10 (W19-day7 run-3 — spec 840 implementation)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 own summary, MEMORY.md (Spec 590 owned-priority — tracking only, #729 open), storyboard-2026-M05 (Dim 1 = 1/2, Owner Staff). T2 storyboard headlines: PRs #842 (spec 850 plan), #847 (spec 830 plan) merged today carrying `plan:approved`; spec 840 plan PR #839 merged 5/9; spec 870 plan PR #846 merged 5/10. Backlog: 4 specs ready for implementation (830/840/850/870). |
+| **Alternatives** | (a) impl(840) landmark privacy substrate — explicit Dim 1 candidate per storyboard. (b) impl(850) libeval trace-redaction — smaller surface. (c) impl(830) summit what-if --move two-sided rendering. (d) impl(870) fit-benchmark coding tasks. (e) plan(860) measurement-system change protocol — has two designs, Step 2 (designs without plans). |
+| **Chosen**       | (a) impl(840) via `kata-implement`. PR **#850** opened with 1979+ insertions across 33 files; 298 landmark+map tests + 2873 repo-total tests green. Three-reviewer panel run (general-purpose × 3 in parallel) returned 2 blockers + 7 highs + 8 mediums + 12 lows; all blockers + every consensus high/medium addressed in commit 5c921cf7 before push. |
+| **Rationale**    | 840 was the explicitly-named Dim 1 candidate ("Slice 1 implementation pending Staff scope") in 5/10 storyboard; sliced scope (#829 slice 1) keeps blast radius bounded; touches privacy substrate the next three slices depend on. Other three candidates remain available for follow-up implementation. |
+
+### Spec 840 — implementation arc
+
+- 10 plan steps executed sequentially per `plan-a.md` § Execution (single agent, sequential).
+- New surfaces: `fit-landmark sources --email <e>` (engineer-facing inventory), `fit-map people provision` (operator-facing auth.users reconciliation).
+- New substrate: RLS migration on 6 activity tables, identity resolver + JWT chokepoint in dispatcher, retention metadata in schema COMMENT.
+- Static-locked criterion 3a: no `MAP_SUPABASE_SERVICE_ROLE_KEY` and no `auth.admin.` reachable from `products/landmark/src/` or `bin/`.
+
+### Recurring patterns (new)
+
+- **Worktree write-vs-cwd trap** (W19-day7 first occurrence): EnterWorktree sets the session cwd to the new worktree, but Write/Edit tools resolve absolute paths against the literal filesystem — writes against `/home/runner/work/monorepo/monorepo/...` land on the **main repo working tree**, not the worktree. Detection: `git status` in the main repo shows the supposedly-isolated changes. Recovery: `git stash --include-untracked` in main, then `git stash pop` in the worktree. **Mitigation rule**: after EnterWorktree, always reference files via paths anchored to the worktree's actual location (e.g. `/home/runner/work/monorepo/monorepo/.claude/worktrees/impl+NNN/...`). The session cwd is a red herring for the Write tool. Cross-cutting candidate if a second instance surfaces.
+- **bun workspace symlinks ignore worktrees**: `node_modules/@forwardimpact/<pkg>` symlinks under the main repo's `node_modules` resolve `../../products/<pkg>` → MAIN repo's source, never the worktree's. Running the worktree's `bin/fit-<x>.js` reads the main repo's package.json `exports`. Mitigation: `bun install` inside the worktree creates a fresh node_modules with symlinks anchored to the worktree's products/.
+- **Spawn-from-`bun test` vs `node` divergence on dispatcher tests**: spawnSync(process.execPath, ...) inside `bun test` may not faithfully reproduce the node CLI surface external users invoke. Pin to `"node"` explicitly when the test asserts exit codes are user-observable.
+- **Static lint robustness**: the no-test-helper-in-prod grep originally only matched `import x from "/test/..."`. Reviewer flagged that dynamic `import("/test/...")` and `require("/test/...")` defeat it. Generalize to alternation `(?:from\s+|import\(\s*|require\(\s*)["'][^"']*\/test\//` for production-side static-locks.
+
+### Metrics
+
+To record: 1 implementation shipped (spec 840), 3 kata-review panels, 2 commits (initial 631d8b05 + review-fixes 5c921cf7), 1979+ insertions, ~4h wall-clock from `kata-implement` invocation to PR open. Append to `wiki/metrics/kata-implement/` on next memory pass.
+
+### Open follow-ups
+
+- **Spec 840 regression-scope golden capture**: deferred per PR #850 body. Needs a future slice to capture pre-840 row sets from a live stack and commit the goldens. Tracked in PR description; file a `kata-spec` follow-up if the next slice (Claude Code ingestion) doesn't naturally cover the same criterion.
