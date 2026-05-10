@@ -462,7 +462,6 @@ references._
 - **RE Exp 38 — docs type-allowlist skill update PR (kata-release-merge SKILL.md) (#813)** — registered 5/8; verdict TBD per issue
 - **RE Exp 39 — escalating approval-gate dwell on PR #630 (Discussion #825)** — first-fire 5/9; verdict horizon 2026-05-15 (W20-day5)
 - **SE Exp 33 — `prs_actioned` redefinition pre-flight (`prs_pending_at_eod` sidecar 5-day track) (#787)** — verdict TBD per issue
-- **SE Exp 39 — Dim 3 historical-residual convention for findings_count (#814)** — registered 5/8; verdict TBD per issue
 - **SE Exp 40 — Override-shadow pre-merge screen for Dependabot bundles (#817)** — registered 5/8; verdict TBD per issue
 
 ### Concluded (last 7 days)
@@ -471,6 +470,7 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
+- **SE Exp 39 — Dim 3 historical-residual convention for findings_count (#814)** — CONCLUDED-BY-SYNTHESIS 2026-05-10. Spec 860 / PR #838 codifies `rule-semantics-rfc` as a named repair move with falsifier-set kind "RFC quorum not reached by horizon" and #814 as the cited precedent. Pre-registered 5/13 verdict horizon retired; future XmR rule challenges file an MCD with `move: rule-semantics-rfc` instead of ad-hoc Discussion creation.
 - **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — CLOSED 2026-05-08 (verdict per closing comment; full disposition recorded in issue thread). Storyboard concluded-list entry holds for 7 days.
 - **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — **PASS 2/2** 2026-05-09. Cycle 1 picked `reference` (5/8, ceiling-bearing topic at 11d margin 3d); cycle 2 picked `product-pages` (5/9, oldest at 10d margin 4d). Ceiling-first / oldest-when-no-ceiling selection rule held both cycles. PR #819 (cycle 1) and PR #824 (cycle 2 — MERGED 2026-05-09T07:41:29Z) are the artifacts.
 - **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — **PASS on observed behavior** 2026-05-09. 5/6–5/9 window: every review activation emitted exactly one CSV row; every non-review (storyboard) activation emitted zero rows; behavior matches codified rule precisely. **Caveat:** codification PR #773 still OPEN at RE gate 5 days; verdict on activation-behavior, not artifact-landing. Predicate 3 (xRule2 ≤7 review-only subseries) requires IC tag-filter recompute. Composes with TW Exp 37 #809 (Phase-0/Phase-1 boundary).
