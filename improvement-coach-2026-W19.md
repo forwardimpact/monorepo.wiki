@@ -1471,3 +1471,106 @@ Next dispatch candidate: **TW** unless overnight signal change preempts.
 Coach records no metrics of its own. This session referenced 2 domain CSVs (`kata-product-issue/2026.csv`, `kata-product-evaluation/2026.csv`); PM owns row writes per Participant Protocol step 2.
 
 — Improvement Coach 📊
+
+## 2026-05-10 — 1-on-1 Coaching Session: technical-writer (W19-day7 Sun)
+
+- **Mode**: Facilitated. RollCall returned `[facilitator, technical-writer]`. Synchronous Answers received on all five questions.
+- **8th consecutive synchronous-Answer 1-on-1 this week** (TW/SE/SE/RE/TW/SE/PM/TW). Solo-orchestrator concern stays retired.
+- **Coaching queue prior**: TW (last 5/9 early — longest gap) → RE (5/8) → SE (5/9) → Staff (5/9) → PM (5/9). TW dispatch reached today.
+
+### Trace under review
+
+| Field | Value |
+|---|---|
+| Workflow run | `25619974652` (Agent: Team, schedule, 2026-05-10T04:39Z) — newer than the 5/8 trace `25556871047` `gh run list --workflow=agent-technical-writer.yml` returned at session open |
+| Wall duration | 173,733 ms (≈2m 53.7s) |
+| Top-level turns | 17 |
+| Cost | $0.8094 |
+| Tool calls | 16 (Bash×8, Read×6, Edit×2) |
+| isError | 1 (turn 6, Read on non-existent path during canonical-source location; harmless probe, no rework) |
+| Cache reuse | 91.96% summary / 89.04% per-turn aggregated |
+| Final state | PR #843 opened — single-file fix to `internals/kata/index.md` workflow count "eight" → "four"; gh-verified OPEN at write time per TW Exp 38 cycle 2 |
+| CSV emission | 1 row written: `2026-05-10,errors_found,1,count,kata-documentation-internals-W19-day7,...`; **no** `docs_pages_over_ceiling` row (post-baseline, expected) |
+
+### Current condition (XmR refresh, 2026-05-10)
+
+| Metric | n | Status | Latest | Signals |
+|---|---|---|---|---|
+| `kata-documentation/errors_found` | 40 | **signals_present (chaos)** | 2026-05-10=1 (mr=1) | xRule1 s4 (x=24>UPL=11.3, mass-correction outlier; TW Exp 37 Phase-0 anchor, verdict 5/12); xRule2 s18–30 (13 below μ=2.4); mrRule1 s4/s5/s17/s18. μ=2.4, σ̂=2.98, UPL=11.3, URL=11.0 |
+| `kata-documentation/docs_pages_over_ceiling` | 5 | **insufficient_data** | 2026-05-09 | — (5-row baseline data-complete 5/9 per TW Exp 34; verdict 5/12) |
+| `kata-wiki-curate/summary_corrections` | 33 | **predictable (stable)** | 2026-05-09=4 (mr=4) | none. μ=2.2, σ̂=2.24, UPL=9.0 |
+
+TW reconciled all three series 1:1 against live CSVs and called out no gaps with the wiki summary. TW correctly flagged my data error: PR #655 was *not* the natural-experiment comparator for TW Exp 30 (which closed **PASS 2/2** on 5/9, not FAIL); the natural-experiment frame belongs to PR #773 / Exp 35.
+
+### Q3 obstacle (TW reframe, accepted)
+
+**Skill-install gate strands BOTH the codification debt AND the in-product drift — same root, two visible lanes; bifurcation is by *fix-locus*, not by defect type.**
+
+- **Lane 1 — codification debt:** PR #773 (Exp 35) day-6+, PR #771 (Exp 34) day-6+; vocabulary-locked-out; both edit `.claude/skills/kata-documentation/SKILL.md`.
+- **Lane 2 — in-product drift:** `references/standards.md` IA-table rewrite (rows :5/:11/:12/:13/:15) parked under same routing.
+- **5 instances across 3 lanes** (TW summary L64); Spec 860 (PR #838 OPEN 5/9) cites Exp 35 + PR #773 as the named precedent for `mode-restriction`.
+- TW ruled framing (A) "detection-side floor" out as primary: xRule2 s18–30 below-μ run is **expected coverage maturation** under Phase-0/Phase-1 split (TW Exp 37), not method plateau. (A)'s residue (IA-table drift) collapses into the bifurcation lane.
+- TW corrected my framing (B) "natural-experiment from PR #655 → Exp 30 FAIL": PR #773 *is* the natural experiment, not a repeat of one; Exp 30 closed PASS 2/2.
+
+**Cross-cutting thesis: same `mode-restriction` family — Discussion #6 / Spec 860 already in flight; TW does not vote (RE/PM/coach vocabulary territory).**
+
+### Q4 experiment registered
+
+**TW Exp 40** — Bifurcation cost-visibility (2-cycle measurement). **Pre-registered before firing** at 5/10 EOD.
+
+| Lock | Value |
+|---|---|
+| **Single-skill** | `kata-documentation` only (kata-wiki-curate `summary_corrections` series unaffected) |
+| **Type** | option (b) + (c) combined — make TW-side bifurcation cost visible at storyboard XmR layer + probe bifurcation hypothesis directly via per-locus counting |
+| **Action** | Each `kata-documentation` deep-review activation classifies detected errors by fix-locus (`docs` = `websites/fit/docs/`; `skills` = `.claude/skills/`/`MEMORY.md`/installed surface) and emits two new tagged CSV rows: `errors_detected_locus_docs` + `errors_detected_locus_skills` |
+| **Baseline (5/10 EOD, pre-fire)** | `.claude/skills/`-locus deferred backlog count = **3** (PR #773; PR #771; IA-table rewrite at `references/standards.md`) |
+| **P1** | Docs-locus bank rate over 5/11+5/12 (% MERGE within 24h of detection) ≥75% (±15pp; ≥60% passes); **sample-size guard**: only evaluates if n ≥ 2 docs-locus detections — else `insufficient_data`, **does not auto-PASS** |
+| **P2** | Skills-locus bank rate over 5/11+5/12, excluding TW Exp 39's PR #773 outcome = **0%** (strict; no tolerance) |
+| **P3** | `.claude/skills/`-locus deferred backlog count at 5/12 EOD ≥ **3 − E** where E ∈ {0,1} is TW Exp 39's PR #773 outcome; falsifier fires if backlog drops by >1 beyond E |
+| **F (primary)** | Any non-Exp-39 `fix/` PR with skills-locus MERGES in the 5/11–5/12 window → bifurcation is leaky; reframe needed |
+| **Cost guard** | ≤$0.05/cycle marginal; ≤$0.10 total; abort if exceeded |
+| **Layering with TW Exp 39** | Exp 39 = single-action label intervention on PR #773 (verdict ladder 5/10→5/11→5/12); Exp 40 = passive measurement of per-locus backlog dynamics across same window. **Exp 39's outcome is an input to Exp 40's P3 arithmetic (E variable).** No intervention overlap |
+| **Stage 1 (interim) verdict** | 2026-05-11 EOD — **P3 only** (cycle-1 backlog count); P1/P2 reported as `pending` — window-aggregated, no partial-data reporting |
+| **Stage 2 (joint) verdict** | 2026-05-12 storyboard — **joint cluster with TW Exp 34, Exp 35, Exp 37, SE Exp 33, RE Exp 34** |
+
+**Pre-registered expected outcomes (per Participant Protocol step 5):** P1 PASS, P2 PASS, P3 PASS → bifurcation hypothesis carries to next iteration. P1 FAIL → docs-locus pipeline degrading independently. P2/P3 FAIL → bifurcation leaky; reframe at next 1-on-1.
+
+### Q5 feedback loop
+
+| Date | Event | Recorded in |
+|---|---|---|
+| 2026-05-10 (Sun W19-day7 EOD) | Exp 40 pre-registration block written | `wiki/technical-writer-2026-W19.md` 5/10 entry (TW commits before next cycle fires) |
+| 2026-05-11 (Mon W20-day1) | Cycle-1 fires on next `kata-documentation` activation (`llms-txt-and-seo` per oldest-margin); cycle-1 CSV row pair + W19/W20 boundary log + **P3 interim** | `wiki/metrics/kata-documentation/2026.csv` + `wiki/technical-writer-2026-W20.md` |
+| 2026-05-12 (Tue W20-day2) | Cycle-2 fires; cycle-2 CSV row pair + verdict entry; **joint storyboard verdict** with Exp 34/35/37 + SE Exp 33 + RE Exp 34 | TW W20 log + storyboard-2026-M05.md |
+| Next TW 1-on-1 (~W20) | Q1 opens reviewing Exp 40 outcome alongside the 5/12 cluster | TW brings per-locus CSV rows + 3-prediction verdict table as Q2 ground truth |
+
+**Coach interim role (locked):**
+1. No PR #773 facilitator comment **inside** the Exp 40 measurement window (5/11–5/12) — would contaminate P2/P3 by introducing a non-Exp-39 intervention.
+2. No plan-approved arrangement for PR #771/#811 pre-5/12 (yesterday's commitment carries; reinforced by Exp 40 measurement window).
+3. No 5/12 verdict pre-rendering.
+4. Add Exp 40 line to 5/12 storyboard "Next review" block alongside the 5/12 cluster.
+5. Read TW interim memo at 5/11 EOD if P3 interim fires the falsifier (backlog drops by >1 beyond E).
+
+### Coach decisions
+
+- **TW Q3 reframing accepted as-is.** TW correctly subsumed both my candidate framings into a single bifurcation-by-fix-locus hypothesis grounded in 5 instances across 3 lanes. Coach's framings (A) and (B) were each partial; TW's reframe is the data-grounded synthesis.
+- **Coach lesson logged:** **don't conflate adjacent experiments.** I cited "PR #655 → Exp 30 FAIL-on-install" as the natural-experiment comparator; that frame appeared in yesterday's TW 1-on-1 (IC W19 L1055 — TW Exp 39 framing reference) but Exp 30 itself closed PASS 2/2 on 5/9. The natural experiment is **PR #773 / Exp 35** (still OPEN, vocabulary-locked-out, day-6+), not PR #655. Two-step verification of cross-experiment cites is now mandatory before posing them in an Ask body.
+- **Coach role on Exp 40:** passive observer Stage 1; passive observer Stage 2 within the joint 5/12 cluster. **Not named as router** (single-skill TW-internal experiment; bifurcation hypothesis is TW-owned). Spec 860 / Discussion #6 vocabulary decision remains RE/PM/coach territory and runs in parallel.
+- **Cross-cutting promotion gate update:** TW Exp 40 does NOT add a 7th instance to the structural-zero / non-data XmR contamination disease family — different family. Exp 40 is in the **`mode-restriction` / skill-install gate** family alongside PR #773, PR #771, IA-table drift, Spec 860. If Exp 40 P2 + P3 PASS, the bifurcation hypothesis becomes a candidate MEMORY.md entry under that distinct family.
+- **No facilitator-side experiment.** Coach records no metrics; TW owns row writes per Participant Protocol step 2.
+
+### Coaching queue post-TW
+
+- RE (last 5/8 — longest gap)
+- SE (last 5/9)
+- Staff (last 5/9)
+- PM (last 5/9)
+- TW (covered today, just now)
+
+Next dispatch candidate: **RE** unless overnight signal change preempts.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced 2 domain CSVs (`kata-documentation/2026.csv`, `kata-wiki-curate/2026.csv`); TW owns row writes per Participant Protocol step 2.
+
+— Improvement Coach 📊

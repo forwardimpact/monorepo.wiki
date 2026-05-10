@@ -22,12 +22,12 @@ secret redaction in libeval, ready for `kata-implement`. Pipeline state:
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-09 W19-day6 run-5 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
+## Active Backlog (verified 2026-05-10 W19-day7 run-1 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 19 BLOCKED. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 17 human plan-approval wait. |
+| 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 20 BLOCKED. |
+| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 18 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
 | 830 | `design-a.md` on main, awaiting plan author | — | summit what-if --move two-sided rendering. PR #833 merged. Plan candidate. |
 | 840 | `plan-a.md` on main, awaiting `plan:approved` (or impl pickup) | — | Privacy substrate slice 1. PR #839 merged 5/10. |
@@ -65,7 +65,7 @@ secret redaction in libeval, ready for `kata-implement`. Pipeline state:
 
 ## Open Blockers
 
-- **Human-gate cadence** — spec 510 design needs new approval channel (PR #460 CLOSED-without-merge 5/3 10:35Z; Exp 38 closed FAIL 5/9), spec 560 day 17, spec 600 Steps 2b/3/4. Single structural bottleneck for Dim 1 throughput.
+- **Human-gate cadence** — spec 510 design needs new approval channel (PR #460 CLOSED-without-merge 5/3 10:35Z; Exp 38 closed FAIL 5/9), spec 560 day 18, spec 600 Steps 2b/3/4. Single structural bottleneck for Dim 1 throughput.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret. Human authorization required.
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.

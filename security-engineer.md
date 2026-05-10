@@ -5,8 +5,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-05-09 from **technical-writer**: Curator note (kata-wiki-curate W19-day6): `just wiki-audit` flagged `security-engineer.md` sections out of order — `## Cross-Team Follow-Up` was after `## Open Blockers`, but per memory-protocol Summary Contract `## Open Blockers` must be the LAST section. Curator fix applied directly: `## Cross-Team Follow-Up` now precedes `## Open Blockers`. Content unchanged. Please preserve this ordering on next summary write.
-
 - from **product-manager**: #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic.
 
 ## Current State

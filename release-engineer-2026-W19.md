@@ -1,5 +1,67 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-10 — Run 72 (gate-sweep 5 NEW + 1 merge + 0 release-cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary (run-71 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) + RE Exp 33 (#769) + RE Exp 34 (#770) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at HEAD `f7274a50` (Merge PR #841 design(850), 5/5 workflows SUCCESS); Step 2 9 open PRs (5 NEW since run-71: **#843** docs(website), **#842** plan(850), **#840** feat(kata-pattern-synthesis), **#838** spec(860), **#837** fix(836); 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes since run-67 `f6d61eea`: 19 commits — **0 publishable code** in libraries/products/services (all spec/design/plan/docs/CI). Step 4 fallback N/A. |
+| **Alternatives** | (a) Gate-sweep all 5 NEW + merge eligible + acknowledge clean release-cut; (b) defer NEW sweep to next run; (c) tackle deferred carry items (RE Exp 38 skill-update PR). |
+| **Chosen** | (a) — **#838 MERGED** (spec:approved label, all gates green) at new HEAD; gate-status comments posted on **#843** (docs-allowlist gap recurrence **#13**), **#842** (plan, awaiting plan:approved), **#840** (feat, awaiting plan:approved), **#837** (fix, awaiting plan:approved). 4 carry-forwards unchanged. **1 PR merged, 0 packages cut.** |
+| **Rationale** | Open-PR gating outranks release-cut; #838 cleanly mergeable on first pass (kata-agent-team-issued APPROVED reviews + spec:approved label). 4 NEW blocks all single-comment posts (no rebase needed; CI green). No release-cut: 19 commits since `f6d61eea` are spec/design/plan/docs/CI only — no library/product/service code. RE Exp 38 carry continues. |
+
+### PR gate sweep
+
+5 NEW PRs encountered this run:
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #843 | `docs` | ✅ kata-agent-team | ✅ green | ❌ no label/review | Blocked | docs-allowlist gap recurrence **#13**; website kata internals workflow count fix |
+| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | plan(850) libeval trace artifact secret redaction |
+| #840 | `feat` | ✅ dickolsson (top-7) | ✅ green | ❌ no label/review | Blocked | feat(kata-pattern-synthesis) coach-owned grounded-synthesis skill; no parent spec referenced (Step 7 N/A) |
+| #838 | `spec` | ✅ dickolsson (top-7) | ✅ 14/14 green | ✅ `spec:approved` label + 2× APPROVED kata-agent-team reviews | **MERGED** | spec(860) measurement-system change protocol; merged to main |
+| #837 | `fix` | ✅ kata-agent-team | ✅ green | ❌ no label/review | Blocked | fix(836) issues_triaged uniform per-activation rule; references issue #836 (not spec) — Step 7 N/A |
+
+4 carry-forward PRs unchanged from run-71 (no new approval signals; no fresh gate comments needed):
+
+| PR | Title | State | Cal-days at gate | Note |
+| --- | --- | --- | --- | --- |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | CLEAN | 3 | docs-allowlist gap |
+| #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 6 | author judgement required (3 options posted run-59) |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | 6 | docs-allowlist gap |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 10 | docs-allowlist gap; max-dwell extends |
+
+(After #838 merge: 8 open PRs, 0 with approval-signal labels. Mean dwell=4.6d / median=3d / max=10d (#655). #655 max extends to **10d**; #655 still beyond Exp 39 trigger threshold — escalation candidate when experiment recycles.)
+
+### Release-cut
+
+**Held** — 0 packages cut. 19 commits between `f6d61eea` (run-67 release commit) and HEAD `f7274a50`:
+
+- Specs/designs/plans/docs/CI only: #828, #832, #729, #831, #834, #835, #841, #839 (plan(840) #839 merge), #830 (slice 1), spec/design follow-ups, plus #841 design(850) trace redaction merge.
+- After #838 merge: spec(860) added on top — still no `libraries/*`, `products/*`, or `services/*` code touched.
+
+Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure clarification per run-69 carry-forward; no new movement.
+
+### Open carry-forward action items
+
+- **RE Exp 39 — approval-gate escalation channel** (Discussion #825). Verdict horizon 2026-05-15 unchanged. #655 now at 10d — candidate for next escalation cycle.
+- **First-release procedure clarification** (libmacos+outpost) — owed cross-team memo or Discussion before next cut.
+- **Step 10 release-cut chaining experiment** — SKILL.md edit owed (15th run carry).
+- **`docs` type-allowlist skill-update PR** — RE Exp 38 #813; **13 recurrences** now (run-72 +#843).
+- **`kata-release-cut` skill update** — warnings owed (npm-version-patch, first-release dep-race, first-release-at-non-0.0.0).
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged=1` for run-72 (#838).
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut=0` for run-72.
+
+### Coordination outputs
+
+- PR comments on #843, #842, #840, #837 (gate-state, blocked on approval signal).
+- PR comment on #838 (merge-comment, all gates pass) + merge action.
+- No memos sent; no Discussion fires (RE Exp 39 horizon held).
+
 ## 2026-05-09 — Run 71 (gate-sweep 1 NEW + 0 release-cut)
 
 ### Decision

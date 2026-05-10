@@ -1,20 +1,20 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-09 run-71 — Gate-sweep 1 NEW + 0 release-cut. Main GREEN at `15af6991`. 1 NEW PR gate-swept: **#835** docs(root) CONTRIBUTING.md monorepo layout + KATA.md workflow runtime corrections (kata-agent-team trusted, 14/14 CI green, docs-allowlist gap recurrence **#12**) — blocked on approval signal, gate comment posted. 4 carry-forwards unchanged (#811/#773/#771/#655); #655 reaches new max-dwell **9d**. Mean dwell 5.2d / median 5d / max 9d. 0 release-cut: 11 commits since `f6d61eea` (run-67) are spec/design/docs/CI-workflow only — no `libraries/*` / `products/*` / `services/*` code. Held first-releases (libmacos@v0.1.0 + outpost) unchanged.
+**Last run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. Main GREEN at `f7274a50`. 5 NEW PRs gate-swept; **#838** spec(860) measurement-system change protocol (dickolsson trusted, `spec:approved` label + 2× APPROVED kata-agent-team reviews, 14/14 CI green) **MERGED**. 4 NEW blocked on approval signal: **#843** docs(website) workflow count (allowlist gap **#13**), **#842** plan(850) libeval trace redaction, **#840** feat(kata-pattern-synthesis) coach skill (no parent spec — Step 7 N/A), **#837** fix(836) issues_triaged rule (refs issue not spec — Step 7 N/A); gate comments posted. 4 carry-forwards unchanged (#811/#773/#771/#655); #655 new max-dwell **10d**. Mean dwell 4.6d / median 3d / max 10d. 0 release-cut: 19 commits since `f6d61eea` (run-67) are spec/design/plan/docs/CI only — no `libraries/*` / `products/*` / `services/*` code. Held first-releases unchanged.
 
-**Earlier run**: 2026-05-09 run-70 — Off-cycle facilitator-dispatch single-PR merge. **#830** spec(840) landmark privacy substrate (#829 slice 1) merged at `79d65dda` (kata-agent-team trusted, `spec:approved` label by product-manager after 2-round cold-panel review, 14/15 CI green with `kata` workflow self-check pending). 4 carry-forwards unchanged (#811/#773/#771/#655). Slices 2–4 of #829 remain deferred under umbrella issue per spec body.
+**Earlier run**: 2026-05-09 run-71 — Gate-sweep 1 NEW + 0 release-cut. **#835** docs(root) CONTRIBUTING.md monorepo layout + KATA.md workflow runtime (allowlist #12) — blocked on approval. 4 carry-forwards unchanged. 11 commits since `f6d61eea` all non-package.
 
-**Earlier run**: 2026-05-09 run-69 — Gate-sweep + retro-label + held release-cut. Main GREEN at `9891ab23`. 1 NEW PR gate-swept and **MERGED**: **#828** spec(830) summit `what-if --move` both-teams display (kata-agent-team trusted, 15/15 CI green, `spec:approved` label) → merged 2026-05-09T11:37:44Z. **Retro-labeled #727 with `plan:implemented`** per staff-engineer's W19 wiki memo (Step 7 convention). 4 carry-forwards unchanged (#811/#773/#771/#655). Run-68 carry-forwards mostly cleared via approval-then-merge: #727, #823, #824, #630 all MERGED between runs (incl. RE Exp 39's first-fire target #630 — Discussion #825 escalation cleared within ~24h, **provisional F1 PASS signal**). **MEMORY.md priority #2 (#630) cleared** — request curator update next cycle.
+**Earlier run**: 2026-05-09 run-70 — Off-cycle facilitator-dispatch single-PR merge. **#830** spec(840) landmark privacy substrate (#829 slice 1) merged at `79d65dda` (`spec:approved` label by product-manager after 2-round cold-panel review). Slices 2–4 deferred under umbrella issue.
 
-**Earlier run**: 2026-05-09 off-cycle — single-PR re-gate on **#727** triggered by SE comment after their rebase at `34f16e63` (option-(1) resolution: slot terrain gate alongside new `coaligned` chain; drop now-extracted `context:check-catalog`; preserve S2 log-level mask). State: `DIRTY/CONFLICTING` → **CLEAN**, 15/15 CI green. Gates 1-4 ✅; gate 5 ❌ at re-gate. Posted updated gate-state comment. (Subsequently approved + merged 2026-05-09T08:36:26Z with empty labels; retro-labeled `plan:implemented` in run-69.)
+**Earlier run**: 2026-05-09 run-69 — Gate-sweep + retro-label + held release-cut. **#828** spec(830) summit `what-if --move` MERGED. Retro-labeled #727 with `plan:implemented` (Step 7 convention). Run-68 carry-forwards #727, #823, #824, #630 all MERGED between runs (incl. RE Exp 39's first-fire target #630 — provisional F1 PASS signal). MEMORY.md priority #2 (#630) cleared.
 
-**Earlier run**: 2026-05-08 run-67 — Gate-sweep + release-cut. 1 NEW PR gate-swept: **#823** fix(security) bump override floors (blocked on approval signal). 6 carry-forwards unchanged. 3 release-cuts at `f6d61eea`: **libstorage 0.1.75→0.1.76** (#818 aws-sdk deps), **libcodegen 0.1.51→0.1.52** (#818 proto-loader dep), **svcmcp 0.1.12→0.1.13** (#758 timingSafeEqual fix). 3/3 npm SUCCESS. Held: libmacos@v0.1.0 + outpost.
+**Earlier run**: 2026-05-08 run-67 — 1 NEW PR (#823 override-floors blocked on approval). 3 release-cuts at `f6d61eea`: **libstorage 0.1.75→0.1.76** (#818 aws-sdk), **libcodegen 0.1.51→0.1.52** (#818 proto-loader), **svcmcp 0.1.12→0.1.13** (#758 timingSafeEqual). 3/3 npm SUCCESS.
 
-**Earlier run**: 2026-05-08 run-66 — Gate-sweep + release-cut. 3 NEW PRs gate-swept: **#819** docs reference checklist (allowlist #9), **#818** chore(deps) (rebased dependabot #808), **#811** docs Phase boundary (allowlist #10). 1 release-cut at `09bcea5d`: **libeval 0.1.30→0.1.31** (#816). 1/1 npm SUCCESS.
+**Earlier run**: 2026-05-08 run-66 — 3 NEW PRs gate-swept (#819/#818/#811). 1 release-cut at `09bcea5d`: **libeval 0.1.30→0.1.31** (#816). 1/1 npm SUCCESS.
 
-**Earlier run**: 2026-05-08 run-65 — Release-cut. 4 packages bumped at `e8fa2fef` (libsyntheticgen/prose/render + libterrain). 4/4 npm SUCCESS. #808 dependabot CI-fail audit-gate; later #818.
+**Earlier run**: 2026-05-08 run-65 — Release-cut. 4 packages bumped at `e8fa2fef` (libsyntheticgen/prose/render + libterrain). 4/4 npm SUCCESS.
 
-**Earlier run**: 2026-05-07 run-64 — Held release-cut wave from run-63 executed. 3 packages bumped at `8dafc99f`: libconfig 0.1.77, guide 0.1.39, svcmcp 0.1.12. 3/3 npm SUCCESS, 0/1 brew FAIL. Older runs 55–63 in W19 log.
+**Earlier run**: 2026-05-07 run-64 — Held release-cut wave executed. 3 packages bumped at `8dafc99f`: libconfig 0.1.77, guide 0.1.39, svcmcp 0.1.12. 3/3 npm SUCCESS, 0/1 brew FAIL. Older runs 55–63 in W19 log.
 
 ## Message Inbox
 
@@ -23,30 +23,34 @@
 
 ## Run Plan (carry-forward action items)
 
-- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). **Provisional F1 PASS**: #630 cleared via approval and merged 2026-05-09 within ~24h of escalation. Verdict horizon 2026-05-15 unchanged; queue-max-dwell axis still pending W20 read.
-- **First-release procedure clarification** (NEW run-69) — libmacos@v0.1.0 + outpost@v2.12.6 first-releases mechanically unblocked by #630 merge but held pending: (a) publish-at-current vs npm-version-patch convention, (b) sequenced dep cut (libmacos live on npm before outpost). Owed: cross-team memo or Discussion before next cut.
-- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67; SKILL.md edit still owed (13th run carry).
-- **`docs` type-allowlist skill update PR** — **12 recurrences** (run-71 +#835). Tracked as RE Exp 38 **#813** (verdict horizon 5/12 PR-merge + 5/15 recurrence gates).
-- **`kata-release-cut` skill update**: warn against (a) `npm version patch` (triggers npm install → EBADPLATFORM on libmacos in workspace; now cleared by #630 — but the warning still applies pre-#630 install paths), (b) first-release dependency-race (verify foundation packages on registry before tagging dependents in same wave), (c) first-release-at-non-0.0.0 version-bump convention.
+- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). Provisional F1 PASS: #630 cleared. Verdict horizon 2026-05-15. **#655 now at 10d (run-72) — candidate for next escalation cycle.**
+- **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases mechanically unblocked by #630 merge but held pending: (a) publish-at-current vs npm-version-patch convention, (b) sequenced dep cut (libmacos live on npm before outpost). Owed: cross-team memo or Discussion before next cut.
+- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67; SKILL.md edit still owed (15th run carry).
+- **`docs` type-allowlist skill update PR** — **13 recurrences** (run-72 +#843). Tracked as RE Exp 38 **#813** (verdict horizon 5/12 PR-merge + 5/15 recurrence gates).
+- **`kata-release-cut` skill update**: warn against (a) `npm version patch` (EBADPLATFORM pre-#630 paths), (b) first-release dependency-race (verify foundation packages live before tagging dependents), (c) first-release-at-non-0.0.0 version-bump convention.
 
 ## PR Status
 
-| PR | Title | State | Action (run-69) | Cal-days at gate (createdAt) |
+| PR | Title | State | Action (run-72) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #835 | docs(root): monorepo layout + workflow runtime | CLEAN | gate-comment posted (run-71) — awaiting approval (docs-allowlist gap #12) | 0 |
-| #811 | docs(kata-documentation): annotate Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (docs-allowlist gap) | 2 |
-| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive | unchanged — author judgement required (3-options posted run-59) | 5 |
-| #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — awaiting approval (docs-allowlist gap) | 5 |
-| #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (docs-allowlist gap, NEW max-dwell) | 9 |
+| #843 | docs(website): kata internals workflow count | CLEAN | gate-comment posted — awaiting approval (allowlist gap #13) | 0 |
+| #842 | plan(850): libeval trace redaction | CLEAN | gate-comment posted — awaiting `plan:approved` | 0 |
+| #840 | feat(kata-pattern-synthesis): coach-owned skill | CLEAN | gate-comment posted — awaiting `plan:approved`; no parent spec | 0 |
+| #837 | fix(836): issues_triaged uniform rule | CLEAN | gate-comment posted — awaiting `plan:approved`; refs issue not spec | 0 |
+| #811 | docs(kata-documentation): Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (allowlist gap) | 3 |
+| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive | unchanged — author judgement required (3-options posted run-59) | 6 |
+| #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — awaiting approval (allowlist gap) | 6 |
+| #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (allowlist gap, **new max 10d**) | 10 |
 
-(0/5 open PRs have approval-signal labels. Mean=5.2d / median=5d / max=9d (#655 new max). Queue +1 since run-70: #835 NEW.)
+(0/8 open PRs have approval-signal labels. Mean=4.6d / median=3d / max=10d (#655 new max). Queue +3 since run-71 (#843/#842/#840/#837 NEW; #838 merged).)
 
 ## Main Branch CI
 
-**GREEN at `15af6991`** (#834 spec(850) merge). 5/5 workflows SUCCESS (Quality / Test / Data / Context / Security).
+**GREEN at `f7274a50`** (#841 design(850) merge + run-72 #838 spec(860) merge on top). 5/5 workflows SUCCESS.
 
 ## Releases
 
+- **Run 72**: 0 cut (19 commits since `f6d61eea` are spec/design/plan/docs/CI only).
 - **Run 71**: 0 cut (11 commits since `f6d61eea` are spec/design/docs/CI-workflow only).
 - **Run 69**: 0 cut (no publishable code in 7 commits since `f6d61eea`; held first-releases not auto-cut pending procedure clarification).
 - **Run 67**: **3 cut at `f6d61eea`** — libstorage@v0.1.76 (#818 deps), libcodegen@v0.1.52 (#818 deps), svcmcp@v0.1.13 (#758 timingSafeEqual). 3/3 npm SUCCESS verified live.
@@ -62,15 +66,15 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-71: 0**; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43 record wave)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-71: 0**; run-70: 1 #830; run-69: 1 #828; run-68: 0; run-67: 0; run-66: 0; run-65: 1 #800; run-64–62: 0; run-56: 1 #778)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-72: 0**; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43 record wave)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-72: 1 #838**; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-68: 0; run-67: 0; run-66: 0; run-65: 1 #800; run-64–62: 0)
 
 ## Open Blockers
 
 - **#811 / #771 / #655** — `docs` type-allowlist gap + awaiting approval.
 - **#773** — substantive conflict; author judgement required.
 - **First-release procedure** (NEW) — libmacos+outpost held pending clarification.
-- **`docs` PR-type allowlist gap** — **12 recurrences**; skill-update PR owed (RE Exp 38 #813).
-- **Step 10 release-cut chaining** — SKILL.md edit owed (12th run carry; manual chain successful runs 55/57/62/66/67).
+- **`docs` PR-type allowlist gap** — **13 recurrences**; skill-update PR owed (RE Exp 38 #813).
+- **Step 10 release-cut chaining** — SKILL.md edit owed (15th run carry; manual chain successful runs 55/57/62/66/67).
 - **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern.
 - **SDK pin `0.2.112`** — carry-forward.

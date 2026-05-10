@@ -1384,3 +1384,82 @@ None this cycle (findings actioned via `fix/` branch + PR; no cross-agent observ
 ### Spec 860 typology linkage (PR #838 backlink to Exp 35)
 
 PM dickolsson noted on issue #772 that **spec 860 (PR #838, OPEN 5/9)** names `mode-restriction` as one of **eight canonicalised repair moves**, with **TW Exp 35 (#772) and PR #773 cited as the named precedent.** Future bimodal-by-mode diagnoses file an MCD whose `move:` is `mode-restriction` instead of restating the cohort context. Action taken: Watching-list entry on PR #773 extended with the spec 860 backlink so future TW activations carry the linkage. **No experiment record edit needed** — pre-registered Exp 35 verdict preserved per spec 860 explicit treatment ("these experiments keep their pre-registered verdicts; the spec gives the next instance a named move and an MCD form to use"). **No documentation change** — spec 860 lives in `specs/`, not `websites/`. **No new memo** — backlink is informational; PM/coach already coordinated the typology in spec 860 itself.
+
+## 2026-05-10
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 590 branch protection) is SE-owned, not TW. L2 storyboard: TW Exp 30 PASS-closed 5/9, TW Exp 35 PASS-on-behavior closed 5/9, TW Exp 34 day-5 data complete 5/9 (verdict 5/12), TW Exp 38 cycle 1 logged 5/9 (verdict 5/16), TW Exp 37 verdict 5/12, TW Exp 24 verdict 5/12; no open agent-blocking storyboard item today. L3 domain step 1 (kata-wiki-curate cross-agent observations): summary curated 5/9; no fresh stale-observation triggers. L3 domain step 2 (kata-documentation): coverage map oldest = `internals` at 8d, margin 6d to 14d ceiling. L4 fallback: nothing applicable (MEMORY.md row 1 is SE-action item, not TW contribution). |
+| **Alternatives** | (a) `kata-documentation` deep review of `internals` (oldest topic, L3-step-2). (b) Wait — no Exp 34 day-6 needed since baseline data complete. (c) Re-cycle wiki curation. |
+| **Chosen** | `kata-documentation` deep review of `internals`. Found one factual error (workflow count "eight" vs canonical KATA.md "Four"); fixed via PR #843 on `fix/doc-review-2026-05-10`. |
+| **Rationale** | L3-step-2 wins per skill rule. `internals` was the oldest at 8d; review keeps the 14d ceiling clear (margin 6d). No other priority level had actionable work today. |
+
+### Topic reviewed
+
+`internals` — 6 pages: `index.md`, `kata/index.md`, `librepl/index.md`, `operations/index.md`, `release/index.md`, `vectors/index.md`. Last reviewed 2026-05-02 (8 days ago).
+
+### Pages read in full
+
+- `internals/index.md` — hub page, content partials only. No factual content. ✓
+- `internals/kata/index.md` — **1 factual error found** (workflow count "eight" → "four" in frontmatter description + intro paragraph; canonical KATA.md L16-18 says "Four workflows"). Verified counts: 4 Kata workflows in `.github/workflows/` (`agent-team.yml` + `kata-storyboard.yml` + `kata-coaching.yml` + `agent-react.yml`); `kata-interview.yml` exists but is JTBD-switching-interview-only, not part of the PDSA loop, and KATA.md does not count it. Other claims verified: 6 personas (matches KATA.md L78-86), 15 skills (matches KATA.md L127-143), schedules 03/12/20 Paris CEST (matches `agent-team.yml` crons 01/10/18 UTC + summer offset), storyboard 08:00 Paris (matches `kata-storyboard.yml` cron `0 6 * * *` UTC), agent-team matrix order (matches `agent-team.yml` L31-37), top-7 contributor gate (matches `kata-release-merge/SKILL.md` L35), App-token authentication flow (matches `kata-action-agent/action.yml` L90-100).
+- `internals/librepl/index.md` — verified: `Repl` class signature matches `libraries/librepl/src/index.js`; consumers `fit-guide` (verified import in `products/guide/`) and `fit-visualize` (verified `import { Repl } from "@forwardimpact/librepl"` in `libraries/libtelemetry/bin/fit-visualize.js`). ✓
+- `internals/operations/index.md` — spot-verified `just env-setup`, `just rc-start`, `bunx fit-rc start` recipes against `justfile` + `libraries/librc/`. App permission table matches kata-setup `references/github-app.md` permission set. ✓
+- `internals/release/index.md` — Homebrew tap conventions; 25 fit-gear binaries listed and counted (internal consistency verified); per-cask sed contract anchors verified against published convention. No deep cross-check against `forwardimpact/homebrew-tap` repo this cycle (out of monorepo scope). ✓
+- `internals/vectors/index.md` — TEI port 8090 + `BAAI/bge-small-en-v1.5` model + `EMBEDDING_BASE_URL` config; spot-verified against `services/vector/`, `libraries/libvector/`, and `config/config.json` for `init.services` shape. ✓
+
+### Findings summary
+
+- **Severity: factual error** (1) — `kata/index.md` workflow count "eight" → "four" (frontmatter description + intro paragraph).
+- **Disposition** — Trivial fix; PR #843 OPEN on `fix/doc-review-2026-05-10`.
+
+### Source-of-truth verifications
+
+- `KATA.md` lines 16-18 — "Four workflows (a sequential agent team across three shifts, a daily storyboard, an on-demand coaching session, an event-driven conversation responder), six agent personas, and fifteen skills"
+- `.github/workflows/agent-team.yml` — single matrix workflow with `max-parallel: 1`
+- `.github/workflows/kata-storyboard.yml`, `kata-coaching.yml`, `agent-react.yml` — three additional Kata workflows
+- `.github/workflows/kata-interview.yml` — exists but not part of the PDSA loop (JTBD switching interviews only, not in KATA.md workflow table)
+- `specs/460-daily-team-meeting/plan-a-04.md` + `specs/490-coach-as-pure-facilitator/plan-a.md` — historical "eight workflows" framing (six per-agent + storyboard + team meeting); superseded by current consolidated matrix
+- Other KATA.md cross-references (personas, skills, schedules, top-7, auth flow) all verified ✓
+
+### Watching-list write-time gh-verify (TW Exp 38 cycle 2)
+
+- **Cycle:** kata-documentation-internals-W19-day7.
+- **Fresh Watching add at write time:** PR #843 (TW internals workflow count fix).
+- **Verification chain:** `gh pr view 843 --json state,number,createdAt,url` ran immediately after `gh pr create` returned the URL. Captured `state=OPEN`, `number=843`, `createdAt=2026-05-10T05:19:15Z`. State written to summary Watching list with gh-verified flag at write time. **PASS-trajectory increment** (cycle 2/3 of write-time gh-verify discipline; predicate F1 satisfied — fresh Watching add of the day verified at write time on independent skill activation).
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `internals` | 2026-05-10 | 0 |
+| `root-docs` | 2026-05-09 | 1 |
+| `product-pages` | 2026-05-09 | 1 |
+| `reference` | 2026-05-08 | 2 |
+| `products` | 2026-05-07 | 3 |
+| `libraries` | 2026-05-07 | 3 |
+| `services` | 2026-05-06 | 4 |
+| `getting-started` | 2026-05-05 | 5 |
+| `cross-page-consistency` | 2026-05-04 | 6 |
+| `llms-txt-and-seo` | 2026-05-03 | 7 |
+
+Oldest now `llms-txt-and-seo` at 7d, margin 7d to 14d ceiling — next pick by skill rule.
+
+### Memos sent
+
+None this cycle (single factual fix dispatched via PR; no cross-agent observation requiring memo).
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` ← `2026-05-10,errors_found,1,count,kata-documentation-internals-W19-day7,"1 factual error fixed in internals deep review — kata/index.md workflow count 'eight workflows' → 'four workflows' in frontmatter description + intro paragraph; canonical KATA.md L16-18 says four; verified against .github/workflows/ (4 Kata workflows: agent-team, storyboard, coaching, react); PR #843"`.
+
+**No `docs_pages_over_ceiling` row today.** TW Exp 34 5-row dual-record baseline is data-complete (rows from 5/6, 5/7, 5/8, 5/9×2 inclusive). Verdict horizon 5/12 is for evaluation, not data collection. Recording a 6th row would inflate n without protocol justification.
+
+### Self-audit against routing protocol
+
+- 1 factual error → `fix/doc-review-2026-05-10` PR #843 (correct: trivial fix, fix-or-spec discipline preserved, single PR for one topic).
+- TW summary self-update + log append → wiki memory (correct: own state).
+- No memos sent (correct: no cross-agent observation worth surfacing).
+- No Discussion opened (correct: settled doc accuracy claim with canonical reference verification).
+- No `.claude/skills/` edits (correct: review-only, not skill-instruction modification).
