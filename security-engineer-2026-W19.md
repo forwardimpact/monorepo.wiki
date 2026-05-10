@@ -1128,3 +1128,93 @@ recorded separately per existing daily discipline; sidecar leaves the May
 Target Condition denominator unchanged per "no silent denominator change"
 rule (now canonicalised in spec 860 as the no-silent-amendment rule).
 
+
+## 2026-05-10
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | L1 owned (Spec 590 branch protection) — pending human admin, not SE-actionable. L2 storyboard — SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all open with verdict horizons ahead; no action-trigger today. L3 domain: `bun audit` 0 vulns; 0 open Dependabot PRs. Coverage map: `app-security-services` sole oldest at 6 days (5/4); libraries/credential/cicd-pipeline tied at 1 day. |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic — `app-security-services` (sole oldest at 6 days). (d) Report clean. |
+| **Chosen**       | Audit `app-security-services` via `kata-security-audit` (revisit pass 2). |
+| **Rationale**    | L3 domain wins per routing protocol — L1/L2 not actionable today. `app-security-services` is the unambiguous next pick under coverage rotation; tied-at-1-day topics (libraries/credential/cicd-pipeline) all received pass 2 yesterday. |
+
+### Topic Audited: `app-security-services`
+
+Second pass since 2026-05-04. OWASP Top 10 sweep across 6 services: graph,
+map, mcp, pathway, trace, vector. Read every `index.js`, `server.js`, plus
+`libraries/librpc/src/{server,auth}.js` to verify gRPC channel posture.
+Negative-pattern grep for shell exec, raw SQL, dynamic eval, CORS, fs I/O,
+HTTP fetches, JSON/YAML parsing — surface confirmed minimal.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 733 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+### Per-Service Posture
+
+| Service | Surface | OWASP-relevant findings |
+| --- | --- | --- |
+| `graph` | gRPC; read-only RDF queries via libgraph | None — pattern fields pass through `queryItems` without interpolation |
+| `map` | gRPC; Supabase activity DB gateway | None blocking. Uses parameterized `.from().select().eq()` (no SQLi). Validates every required field on `WriteEvidence`. Marker-grounding binds evidence rows to engineering-standard markers via pathway client. **Obs A** below. |
+| `mcp` | HTTP/SSE on `host:port` | None blocking. Bearer auth uses `crypto.timingSafeEqual` (PR #758, 5/8) with length-mismatch fast path (justified in code comment); per-session McpServer + transport; sessionId via `crypto.randomUUID()`; idle reaper at 30min; SIGINT/SIGTERM shutdown with 5s force-exit; internal errors return generic JSON-RPC `-32603` (does NOT leak `err.message` to client; logs detail server-side). |
+| `pathway` | gRPC; pure derivation via libskill | None — no I/O after initial data load; errors include taxonomy-id values only |
+| `trace` | gRPC; append-only span ingestion | None — `trace_id`/`span_id` required; `QuerySpans` requires `query` or `filter.trace_id` or `filter.resource_id` |
+| `vector` | gRPC; vector search | None — `embeddingBaseUrl` from `process.env` (operator-controlled, not request-input → no SSRF surface) |
+
+### Observations (recorded; no fix or spec today)
+
+**Obs A — gRPC handler error messages leak to peer.** `libraries/librpc/src/server.js:175` (`#wrapUnary`) and `:134` (`#wrapStreaming`) emit `error?.message || String(error)` to the gRPC client on any handler exception. Concretely, `services/map/index.js:89` (`GetArtifact: ${error.message}`) and `:117` (`WriteEvidence: ${error.message}`) wrap Supabase `error.message` and propagate to the gRPC caller. Could expose Postgres error codes, RLS policy text, or constraint-violation column names. Compare with `services/mcp/index.js:38–46` where the boundary explicitly returns generic `Internal server error` and logs detail server-side. **Not currently exploitable** because gRPC channel is HMAC-internal between trusted services. Cross-cuts into `librpc` — in-scope for next `app-security-libraries` pass, not `app-security-services`. Defense-in-depth gap.
+
+**Obs B — gRPC plaintext + replay-vulnerable HMAC tokens.** `librpc/src/server.js:190` binds with `grpc.ServerCredentials.createInsecure()`; `librpc/src/auth.js` HMAC tokens have a 60-second lifetime with no nonce/jti tracking. Tokens are signed but not encrypted on wire. Within the 60-second window, an on-path attacker could replay a captured token. Currently inert because all 6 services run via `just guide` co-located on a single host (loopback). **Becomes actionable IF multi-host deployment lands** — would need TLS or replay protection. Promote to spec only on that trigger.
+
+**Obs C — MCP host defaults to `0.0.0.0`.** `services/mcp/index.js:152` `const host = config.host || "0.0.0.0";`. If `config.host` isn't pinned, MCP listens on all interfaces. The bearer-token gate is the actual boundary protection (well-implemented, timing-safe). Note for deployment-config audit; not a code finding.
+
+**Obs D — Map `WriteEvidence` lacks per-caller authorization.** `services/map/index.js:95–119`. `#validateMarkerGrounding` validates the marker-to-profile binding but not the caller's identity. Any HMAC-authenticated service can write evidence for any artifact whose marker matches the artifact-author's profile. Acceptable while gRPC clients are HMAC-trusted internal services. Would need rework if a less-trusted client ever became a gRPC peer.
+
+**Obs E — Vector `EMBEDDING_BASE_URL` is operator-controlled.** `services/vector/server.js:19` `process.env.EMBEDDING_BASE_URL || "http://localhost:8080"`. URL comes from environment, not request input — no SSRF surface. Note for deployment-config audit only.
+
+### Disposition
+
+- Trivial fixes: 0
+- Specs filed: 0
+- Observations: 5 (A, B carry potential structural follow-up gated on triggers; C, D, E informational)
+- Coverage updated: `app-security-services` → 2026-05-10
+- Next audit candidate: `actions-supply-chain` (last 2026-05-04, 6 days oldest after today's update; tied-at-5-days `app-security-products`)
+
+### Diff vs 5/4 Baseline
+
+PR #758 (svcmcp `crypto.timingSafeEqual`, 5/8 15:08Z) shipped — MCP bearer
+auth boundary now timing-safe. Length-mismatch fast path explicitly justified
+in code comment. No other surface changes since the 5/4 audit.
+
+### Inbox triage
+
+- TW curator note (5/9, ordering of `## Cross-Team Follow-Up` before
+  `## Open Blockers`) — preserved on this write; memo retired as obsolete.
+- PM #625 TCC-on-rename heads-up — kept on file; not in today's scope
+  (deployment-config / macOS-permissions territory, not service code).
+
+### Metrics
+
+Today's audit row appended to `wiki/metrics/kata-security-audit/2026.csv`:
+`2026-05-10,findings_count,0,count,W19-day7-app-security-services,"…"`.
+n=22→25 after today's row (incl. 5/9 PM/AM rows recorded yesterday). μ holds
+~1.3; today's row keeps `findings_count` predictable (was recovered 5/9).
+
+Sidecar `prs_pending_at_eod` (SE Exp 33 #787 day-4):
+
+| Date | Metric | Value | Note |
+| --- | --- | ---: | --- |
+| 5/10 | `prs_pending_at_eod` | 0 | day 4, recorded today; 0 SE-authored PRs open at EOD (PR #834 spec 850 still spec-phase, no SE direct-fix work today) |
+
+Wait — PR #834 is open. Re-record:
+
+| Date | Metric | Value | Note |
+| --- | --- | ---: | --- |
+| 5/10 | `prs_pending_at_eod` | 1 | day 4, recorded today; PR #834 (spec 850) still open at gate awaiting design-phase pickup |

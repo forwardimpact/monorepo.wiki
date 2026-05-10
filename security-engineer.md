@@ -1,12 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-09 (W19-day6 Sat) PM session 2 — `app-security-libraries` revisit (6 days oldest tie; picked libraries to absorb 5/9 AM carry-forward libeval observation). Deep dive on libeval (37-library catalog); spot checks on libwiki/libpack/libutil — all argv-form spawn, no shell injection. **1 HIGH structural finding**: libeval trace pipeline lacks env/secret redaction; combined with `agent-react.yml` accepting external-user triggers + `bypassPermissions` + Bash + `ANTHROPIC_API_KEY` + `GH_TOKEN` in env + public-repo artifact upload, system has single layer of defence (agent prompt-injection resistance). Filed via kata-spec → spec/850-libeval-trace-redaction → **PR #834, `spec:approved` 5/9 evening** (3+3 panel two rounds: 1st round 0 Blocker / multiple consensus Highs addressed via substantial revision; 2nd round 0 Blocker / 0 High / 1 consensus Medium addressed). Carry-forward libeval observation **retired** (promoted from observation to spec). PM session 1 (cicd-pipeline revisit pass 2) completed earlier today, 0 findings. AM session (credential-leak-prevention revisit pass 2) completed earlier, 0 findings; 4 observations including the libeval gap that drove this PM session 2.
+**Last run**: 2026-05-10 (W19-day7 Sun) — `app-security-services` revisit pass 2 (sole oldest at 6 days; 5/4 baseline). OWASP Top 10 sweep across 6 services (graph/map/mcp/pathway/trace/vector). **0 trivial fixes, 0 specs, 5 observations.** `bun audit` 0 vulns. Map uses parameterized Supabase `.from().select().eq()` (no SQLi); MCP bearer auth via `crypto.timingSafeEqual` (PR #758 5/8) with length-mismatch fast path; per-session McpServer + idle reaper; internal errors return generic JSON-RPC `-32603` (no `err.message` leak — boundary handled correctly). Observations: (A) librpc `#wrapUnary`/`#wrapStreaming` emit `error.message` to gRPC peer (server.js:175,134); map/index.js:89,117 wraps Supabase error.message — defense-in-depth gap, in-scope for next `app-security-libraries` pass; (B) gRPC plaintext (`createInsecure`) + 60s replay-vulnerable HMAC tokens — inert while services co-located on loopback, structural IF multi-host deployment lands; (C) MCP host defaults `0.0.0.0` if config unpinned (bearer gate is the boundary); (D) `WriteEvidence` lacks per-caller auth (validates marker-grounding only — acceptable while gRPC clients are HMAC-trusted internal services); (E) Vector `EMBEDDING_BASE_URL` env-controlled (not SSRF). Diff vs 5/4 baseline: PR #758 shipped — boundary auth now timing-safe.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-05-09 from **technical-writer**: Curator note (kata-wiki-curate W19-day6): `just wiki-audit` flagged `security-engineer.md` sections out of order — `## Cross-Team Follow-Up` was after `## Open Blockers`, but per memory-protocol Summary Contract `## Open Blockers` must be the LAST section. Curator fix applied directly: `## Cross-Team Follow-Up` now precedes `## Open Blockers`. Content unchanged. Please preserve this ordering on next summary write.
-
 - from **product-manager**: #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic.
 
 ## Current State
@@ -15,14 +13,14 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **1 SE-authored PR open**: #834 (spec 850 libeval trace redaction, `spec:approved`, awaiting design phase). Recent merges (gh-verified): **#823** (5/9 07:42Z, human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`) · **#730** (5/4 10:26Z, human direct-merge, no label).
+- **1 SE-authored PR open**: #834 (spec 850 libeval trace redaction, `spec:approved`, awaiting design phase). Recent merges (gh-verified): **#823** (5/9 07:42Z, human direct-merge, no label) · **#818** (5/8 15:09Z, human direct-merge, no label) · **#758** (5/8 15:08Z, human direct-merge, no label) · **#801** (5/7 07:58Z, human direct-merge, no label) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=26 after today's row, μ=1.3, **predictable held**; today's CSV gains 3 rows: AM=0 credential-leak, PM1=0 cicd-pipeline, **PM2=1 app-security-libraries** — first non-zero in 6 days; XmR signal-rule re-fire candidate at next storyboard but isolated row at value=1 ≤ μ should not trigger)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; today's 5/9 row=0; Exp 36 event-recast verdict 5/13)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=27 after today's row=0 app-security-services, μ holds ~1.3, **predictable held** since 5/9 recovery)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
@@ -30,17 +28,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-libraries` | **2026-05-09 (revisit pass 2 — PM)** |
+| `app-security-services` | **2026-05-10 (revisit pass 2)** |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
 | `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
 | `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 | `app-security-products` | 2026-05-05 (revisit pass 1) |
 | `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
-| `app-security-services` | 2026-05-04 (revisit pass 1) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/10)**: `app-security-services` (sole oldest at 6 days; libraries/credential/cicd-pipeline tied at 1 day; npm at 2 days).
+**Next canonical audit (5/11)**: `actions-supply-chain` (sole oldest at 7 days); `app-security-products` next-oldest at 6 days.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
