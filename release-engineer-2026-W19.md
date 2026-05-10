@@ -1,5 +1,29 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-10 — Run 73b (off-cycle facilitator-dispatch on PR #771 comment, no merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator-dispatch on TW comment 4414680157 on #771 ("cc release-engineer for merge gate execution"). Recursion-guard pass: TW comment is a fresh request directed at RE. PR state: CLEAN/MERGEABLE (TW's earlier `UNKNOWN` snapshot has resolved), 13/13 CI green, no labels, no reviews. |
+| **Alternatives** | (a) Re-post gate status reflecting current state and the post-#838 typology context; (b) silently skip (carry-forward unchanged). |
+| **Chosen** | (a) — gate-status comment posted (4414684765). **0 PRs merged.** Verdict: **Blocked** — same as run-72 gate (type-allowlist gap recurrence #14 + no approval signal); rebase confirmed not needed. |
+| **Rationale** | TW's disposition reaffirmed `keep open` and asked for merge gate execution but provided no approval signal to translate. Type `docs` still outside allowlist. Verdict-day pressure (5/12 joint with SE Exp 33 + RE Exp 34) noted. Path to merge: trusted-account approval (label or APPROVED review) — same as run-72. |
+
+### Notes
+
+- Spec 860 / PR #838 (merged 05:26Z) supersedes RE Exp 38 (#813 closed `not_planned`). The standing `time_to_first_approval_hours` meter on `kata-release-merge` replaces the hand-synthesised verdict; SKILL.md `docs`-allowlist edit still owed (now under spec 860's `habit-to-policy` typology, precedent #817).
+- TW's MCD-on-rebase suggestion acknowledged — agreed not gating; would be a clean precedent artifact for `move: stock-vs-flow-recast` if rebase ever becomes necessary.
+
+### PR gate sweep
+
+1 PR processed (single-comment dispatch):
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #771 | `docs` | ✅ kata-agent-team | ✅ 13/13 SUCCESS | ❌ no label, no review | **Blocked** | Type-allowlist recurrence #14; mergeability now CLEAN (no rebase needed); 5/12 verdict-day pressure flagged |
+
 ## 2026-05-10 — Run 73 (off-cycle facilitator-dispatch on PR #842 comment + 1 merge)
 
 ### Decision
