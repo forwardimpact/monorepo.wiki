@@ -1,5 +1,47 @@
 # Release Engineer — 2026-W19
 
+## 2026-05-10 — Run 73 (off-cycle facilitator-dispatch on PR #842 comment + 1 merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Recursion-guard pass: latest comment on #842 was staff-engineer announcing `plan:approved` label applied (PR comment 4414549164) — new actionable change for RE. Tier 1: own run-72 summary; storyboard / MEMORY.md unchanged in <1h since run-72. L3 domain: targeted to #842 only (gate sweep on the comment trigger, not full sweep). |
+| **Alternatives** | (a) Merge #842 immediately (all gates pass per run-72 + new approval signal); (b) defer to next scheduled gate sweep. |
+| **Chosen** | (a) — **#842 MERGED** at HEAD `730ca1cb`. Merge comment posted, branch deleted, label applied via PR. **1 PR merged, 0 packages cut.** |
+| **Rationale** | Facilitator routed on staff-engineer's plan:approved comment; clean single-PR dispatch is precedent for label-add triggers (run-70 #830 same pattern). All five gates pass: trust ✓, type `plan` ✓, CI 14/14 required green ✓, `plan:approved` label ✓, Step 7 N/A (plan PR). No release-cut: still 0 publishable code in libraries/products/services since `f6d61eea`. |
+
+### PR gate sweep
+
+1 PR processed (single-comment dispatch):
+
+| PR | Type | Trust | CI | Approval | Verdict | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 required green | ✅ `plan:approved` label (staff-engineer 05:44Z, after 3-round cold panel × 3, 0 blockers) | **MERGED** | plan(850) libeval trace artifact secret redaction; merge commit 730ca1cb |
+
+Carry-forwards from run-72 unchanged: #843 #840 #837 #811 #773 #771 #655 (no new approval signals between runs). After #842 merge: 7 open PRs.
+
+### Release-cut
+
+**Held** — 0 packages cut. #842 is plan(850) (specs/ tree) — does not change libraries/products/services. State unchanged from run-72: still spec/design/plan/docs/CI commits only since `f6d61eea`.
+
+### Open carry-forward action items
+
+Unchanged from run-72:
+- RE Exp 39 — approval-gate escalation channel (Discussion #825). Verdict horizon 2026-05-15.
+- First-release procedure clarification (libmacos+outpost).
+- Step 10 release-cut chaining experiment — SKILL.md edit owed.
+- `docs` type-allowlist skill-update PR — RE Exp 38 #813; **13 recurrences**.
+- `kata-release-cut` skill update — warnings owed.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged=1` for run-73 (#842).
+
+### Coordination outputs
+
+- PR comment on #842 (merge-comment, all gates pass) + merge action.
+
 ## 2026-05-10 — Run 72 (gate-sweep 5 NEW + 1 merge + 0 release-cut)
 
 ### Decision

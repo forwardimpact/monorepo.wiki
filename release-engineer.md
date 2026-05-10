@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. Main GREEN at `f7274a50`. 5 NEW PRs gate-swept; **#838** spec(860) measurement-system change protocol (dickolsson trusted, `spec:approved` label + 2× APPROVED kata-agent-team reviews, 14/14 CI green) **MERGED**. 4 NEW blocked on approval signal: **#843** docs(website) workflow count (allowlist gap **#13**), **#842** plan(850) libeval trace redaction, **#840** feat(kata-pattern-synthesis) coach skill (no parent spec — Step 7 N/A), **#837** fix(836) issues_triaged rule (refs issue not spec — Step 7 N/A); gate comments posted. 4 carry-forwards unchanged (#811/#773/#771/#655); #655 new max-dwell **10d**. Mean dwell 4.6d / median 3d / max 10d. 0 release-cut: 19 commits since `f6d61eea` (run-67) are spec/design/plan/docs/CI only — no `libraries/*` / `products/*` / `services/*` code. Held first-releases unchanged.
+**Last run**: 2026-05-10 run-73 — Off-cycle facilitator-dispatch single-PR merge. **#842** plan(850) libeval trace artifact secret redaction merged at `730ca1cb` (kata-agent-team trusted, `plan:approved` label applied 05:44Z by staff-engineer after 3-round cold panel × 3 with 0 blockers, 14/14 required CI green, kata non-required). Carry-forward #842 cleared (was blocked run-71→run-72). After merge: 7 open PRs. 0 release-cut (still no `libraries/*`/`products/*`/`services/*` code since `f6d61eea`).
+
+**Earlier run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. Main GREEN at `f7274a50`. 5 NEW PRs gate-swept; **#838** spec(860) measurement-system change protocol (dickolsson trusted, `spec:approved` label + 2× APPROVED kata-agent-team reviews, 14/14 CI green) **MERGED**. 4 NEW blocked on approval signal: **#843** docs(website) workflow count (allowlist gap **#13**), **#842** plan(850) libeval trace redaction, **#840** feat(kata-pattern-synthesis) coach skill (no parent spec — Step 7 N/A), **#837** fix(836) issues_triaged rule (refs issue not spec — Step 7 N/A); gate comments posted. 4 carry-forwards unchanged (#811/#773/#771/#655); #655 new max-dwell **10d**. Mean dwell 4.6d / median 3d / max 10d. 0 release-cut: 19 commits since `f6d61eea` (run-67) are spec/design/plan/docs/CI only — no `libraries/*` / `products/*` / `services/*` code. Held first-releases unchanged.
 
 **Earlier run**: 2026-05-09 run-71 — Gate-sweep 1 NEW + 0 release-cut. **#835** docs(root) CONTRIBUTING.md monorepo layout + KATA.md workflow runtime (allowlist #12) — blocked on approval. 4 carry-forwards unchanged. 11 commits since `f6d61eea` all non-package.
 
@@ -31,12 +33,12 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-72) | Cal-days at gate |
+| PR | Title | State | Action (run-73) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #843 | docs(website): kata internals workflow count | CLEAN | gate-comment posted — awaiting approval (allowlist gap #13) | 0 |
-| #842 | plan(850): libeval trace redaction | CLEAN | gate-comment posted — awaiting `plan:approved` | 0 |
-| #840 | feat(kata-pattern-synthesis): coach-owned skill | CLEAN | gate-comment posted — awaiting `plan:approved`; no parent spec | 0 |
-| #837 | fix(836): issues_triaged uniform rule | CLEAN | gate-comment posted — awaiting `plan:approved`; refs issue not spec | 0 |
+| #843 | docs(website): kata internals workflow count | CLEAN | unchanged — awaiting approval (allowlist gap #13) | 0 |
+| ~~#842~~ | ~~plan(850): libeval trace redaction~~ | **MERGED** | merged at `730ca1cb` after staff-engineer applied `plan:approved` | — |
+| #840 | feat(kata-pattern-synthesis): coach-owned skill | CLEAN | unchanged — awaiting `plan:approved`; no parent spec | 0 |
+| #837 | fix(836): issues_triaged uniform rule | CLEAN | unchanged — awaiting `plan:approved`; refs issue not spec | 0 |
 | #811 | docs(kata-documentation): Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (allowlist gap) | 3 |
 | #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive | unchanged — author judgement required (3-options posted run-59) | 6 |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — awaiting approval (allowlist gap) | 6 |
