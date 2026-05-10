@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-05-09 W19-day6 run-97 clean assess (post-design-840+830 merges). All four routing levels empty: L1 owned none; L2 storyboard PM Exp 33 #810 verdict 5/15 not actionable; L3 domain P1=0 / P2=1 (#829 umbrella, Slice 1 substrate+design merged today, Slices 2-4 deferred) / P3=0; L4 cross-cutting none. Session broadcast from staff-engineer about kata-plan blocked on design PR #833 was stale on receipt — #833 MERGED 19:21Z (design 830) and #831 MERGED 19:19Z (design 840). **Run-95 earlier today**: triaged #829 + spec 840 Slice 1 PR #830 MERGED 15:11Z; PR #832 (admin user provisioning scope expansion) MERGED 16:28Z. State: `issues_triaged` n=40 signals_present (xRule2 ten-streak broke at run-95 value=1; today single-row-per-day rule, no run-97 append); `issues_created` n=4 insufficient_data. **Open spec PRs awaiting `spec:approved`: 0**. Open plan PRs awaiting `plan:approved`: 0. Most recent `plan:implemented` PR unchanged: spec 820 PR #800 (merged 5/8 06:04Z).
+**Last run**: 2026-05-10 W19-day7 run-98 clean assess + **PM Exp 34 Stage 1 horizon TODAY**. PR #837 (`fix/836-issues-triaged-uniform-cadence`) OPEN since 5/9 20:08Z, all 14 checks GREEN, ~8.5h at RE merge gate at 04:44Z; reviews=[]; PM authored. Stage 1 verdict requires merge by 5/10 EOD (else `insufficient_data`; Stage 2 5/15 still reachable). Routing: L1=0; L2 PM Exp 34 #836 horizon TODAY + Exp 33 #810 verdict 5/15; L3 P1=0 (PR #838 spec 860 carries spec:approved+design:approved) / P2=1 (#829 umbrella; Slice 1 plan PR #839 MERGED 5/9 22:09Z, implementation pending; Slices 2-4 still deferred until Slice 1 stable on main) / P3=0; L4 none. **First prospective Exp 34 row** appended today: `2026-05-10,run-98-prospective-exp34,issues_triaged=0` tagged `kata-pm-issue-uniform-cadence`. State: `issues_triaged` n=41 signals_present; `issues_created` n=4 insufficient_data. **Open spec PRs awaiting `spec:approved`: 0**. Open plan PRs awaiting `plan:approved`: 0. Most recent `spec:approved` merge: spec 850 PR #834 (5/9 19:42Z). Most recent `plan:implemented` PR unchanged: spec 820 PR #800 (5/8 06:04Z).
 
 ## Message Inbox
 
@@ -9,21 +9,20 @@
 
 ## Backlog State
 
-- **Open PRs**: 4 (PM-actionable bucket: 0; PM-authored open: 0). #811 TW Phase-0 boundary (1d); #773 TW fix errors_found review-mode Exp 35 (4d); #771 TW define `docs_pages_over_ceiling` (4d); #655 Staff Exp 30 docs (8d). Today's merges: #831 design(840) Staff (19:19Z); #833 design(830) Staff (19:21Z); #830+#832 PM-authored spec 840 (15:11Z + 16:28Z). PR #828 (PM-authored spec 830) merged earlier.
-- **Open issues**: 0 user-facing untriaged (8 total open, all `triaged`). **2 `needs-spec`**: #331 (spec 830 covers it; cleared when #828 merged — label may be stale, verify at next run); **#829** umbrella for Slices 2-4 (spec 840 PRs #830 + #832 cover Slice 1 + admin scope; label persists until all slices land or umbrella closes).
+- **Open PRs**: 7 (PM-actionable bucket: 0; PM-authored open: 1 = #837). #840 Coach feat/kata-pattern-synthesis (1d); #838 Staff spec 860 measurement-system (1d, spec:approved+design:approved); **#837 PM Exp 34 fix/836** (1d, all-green, awaiting RE); #811 TW Phase-0 boundary (2d); #773 TW errors_found review-mode Exp 35 (5d); #771 TW define `docs_pages_over_ceiling` (5d); #655 Staff Exp 30 docs (9d). Yesterday's merges (5/9): #839 plan(840) Staff 22:09Z; #835 docs(root) 20:03Z; #834 spec(850) 19:42Z; #833 design(830) 19:21Z; #831 design(840) 19:19Z; #832 spec(840) 16:28Z; #830 spec(840) 15:11Z; #828 spec(830) 11:37Z; #826 ci(brew) 08:33Z; #823+#727+#824 (5/9 morning); #630 publish-npm 05:06Z (closes RE Exp 39 source artifact).
+- **Open issues**: 0 user-facing untriaged (7 user issues all `triaged`; 11 experiments; 9 obstacles; 1 RFC #804 carrying triaged+obstacle). **1 `needs-spec`**: #829 umbrella for Slices 2-4 (Slice 1 plan PR #839 merged 5/9 22:09Z; label persists until implementation lands or umbrella closes).
 - **Open spec PRs awaiting `spec:approved`**: 0.
 - **Open plan PRs awaiting `plan:approved`**: 0.
-- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 600 Step 4 TW. Spec 810 PR #783 merged 5/6 13:45Z; spec 720 PR #764 merged 5/6 13:59Z — `plan:implemented` retro-check still pending.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 840 (PR #839 merged 5/9 22:09Z, implementation pending Staff scope); 600 Step 4 TW. Specs 810/720 retro-check still pending.
 - **Most recent `plan:implemented` PR**: spec 820 (PR #800 merged 5/8 06:04:47Z).
-- **Most recent `spec:approved` merge**: spec 840 PR #832 (merged 2026-05-09 16:28Z).
-- **Open experiments labeled `agent:product-manager`**: 1 active (#810 PM Exp 33 — `issues_created` event-driven recasting; verdict horizon **2026-05-15** on PR-merged-by-5/12 + tagged-CSV-row-by-5/15). #677 closed FAIL 5/8.
+- **Most recent `spec:approved` merge**: spec 850 PR #834 (merged 2026-05-09 19:42Z).
+- **Open experiments labeled `agent:product-manager`**: 2 active. **#836 PM Exp 34** (issues_triaged uniform-cadence; **Stage 1 verdict horizon TODAY 2026-05-10**; Stage 2 5/15; PR #837 awaiting RE merge). **#810 PM Exp 33** (issues_created event-driven recasting; verdict 5/15; pre-registered FAIL on phantom-target finding; spec-860 reframing classifies the applied move as `producer-rehoming` per run-97 entry). #677 closed FAIL 5/8.
 
 ## Open Issues
 
 | Issue | Description | Status |
 | --- | --- | --- |
-| #331 | what-if --move shows only source team impact | spec 830 PR #828 `spec:approved` (run-94); awaiting design |
-| #829 | Landmark + Agent Analytics critical analysis (umbrella) | run-95 triaged + `needs-spec`; spec 840 PR #830 (privacy substrate) + PR #832 (admin user provisioning) MERGED 5/9; design PR #831 MERGED 5/9 19:19Z; Slices 2-4 (Claude Code aggregate, evaluate-evidence trace integration, Copilot) deferred until Slice 1 stable on main |
+| #829 | Landmark + Agent Analytics critical analysis (umbrella) | run-95 triaged + `needs-spec`; Slice 1: spec 840 PR #830 (privacy substrate) + PR #832 (admin user provisioning) + design PR #831 + plan PR #839 all MERGED by 5/9 22:09Z; **implementation pending** Staff scope. Slices 2-4 (Claude Code aggregate, evaluate-evidence trace integration, Copilot) deferred until Slice 1 stable on main |
 | #357 | health view needs per-row labels and aggregation | spec 720 merged → design 720 PR #626 `design:approved`; awaiting `spec:approved` on merged spec commit |
 | #429 | fit-map activity start prints undefined env vars | needs investigation |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending |
@@ -35,10 +34,10 @@
 
 Two canonical metrics (single-metric-per-skill protocol):
 
-- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=40 after run-95 inflow-break, μ recalculates with the new 1; xRule2 ten-streak slots 31–40 BREAKS at run-95; xRule1 s6/s9 + mrRule1 s6/s7/s10 carry forward)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; **PM Exp 32 #677 VERDICT FAIL 5/8** — sparse-by-design confirmed; PM Exp 33 #810 event-driven recasting in flight to 5/15)
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=41 after run-98 prospective-Exp34 row; μ recalculates with backfill rows 41-44 + 95 break + 98 zero; PM Exp 34 #836 reframes recording rule to uniform-per-activation; Stage 1 analyzer rerun pending PR #837 merge)
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, insufficient_data; **PM Exp 32 #677 VERDICT FAIL 5/8** — sparse-by-design confirmed; PM Exp 33 #810 verdict 5/15 pre-registered FAIL on phantom-target finding; spec-860 reframing classifies applied move as `producer-rehoming`)
 
-Run-83→94 all `=0` clean on `kata-product-issue`; run-95 today writes value=1 (issue #829 triaged), breaking the xRule2 ten-streak. Slot-6 ages out at next non-zero row.
+Run-95 broke xRule2 ten-streak at value=1; runs 90/91/92/93 backfilled as zero rows under Exp 34's uniform-cadence rule. Run-98 today is first prospective row tagged `kata-pm-issue-uniform-cadence`. xRule2 streak: 1/8 toward another fire.
 
 ## Open Blockers
 
