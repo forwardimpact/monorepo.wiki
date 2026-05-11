@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-11 (W20-day1 Mon AM) — `kata-security-audit` on `actions-supply-chain` (sole oldest at 7 days). 3 trivial findings, all defense-in-depth (top-level `permissions:` missing from 3 publish workflows; `publish-brew.yml` `tap-pr` job had no `permissions:` block at all). Single bundled fix: **PR #857** (`fix/security-audit-2026-05-11`, `code:approved`, mergeable). SHA-pin discipline intact (5 actions/* + 1 oven-sh, all SHA-pinned with `# vX` comments). Dependabot scope still covers `/` + `/.github/actions/*` (SE Exp 32 holding 7 days post-merge). bun audit clean. Today's non-zero `findings_count=3` row is the routine non-zero input the sigma estimator needs to start clearing the 5/10 second-cycle regression — sigma-stabilization-via-cadence vs. preventive-scope (Spec 860) was the watched mechanism.
+**Last run**: 2026-05-11 (W20-day1 Mon PM) — `kata-security-audit` on `app-security-products` revisit pass 2 (6 days since 5/5 first pass). **0 findings.** Reviewed 21 commits of product-side activity since 5/5: Landmark privacy substrate slice 1 (#850, NEW) — JWT validation with optional HS256 HMAC verify + service-role-boundary tests + RLS migration on 6 activity tables with SECURITY INVOKER helpers; outpost mail attachment path-traversal hardening (#783, closes prior observation); guide MCP body parser refactor + sessionId no-disk-persistence fix; LLM_TOKEN→ANTHROPIC_API_KEY refactor; VERSION compile-time injection across 5 CLIs. Robustness observations: JWT payload literal-`null` collapses to TypeError not IdentityUnresolvedError (exit 1 vs 4); `activity._validate_retention_blob` plpgsql lacks `SET search_path = ''` (migration-time-only, no GRANT). bun audit clean. No 2nd CSV row (single-row-per-day discipline; AM pass already recorded value=3). AM pass: `actions-supply-chain` revisit pass 3 — 3 trivial defense-in-depth findings (top-level `permissions:` on 3 publish workflows) bundled in **PR #857 MERGED** 5/11.
 
 ## Message Inbox
 
@@ -13,7 +13,7 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **1 SE-authored PR open**: **PR #857** (`fix/security-audit-2026-05-11`, top-level permissions on 3 publish workflows, `code:approved`, mergeable, all gates running). Recent merges (gh-verified): **#842** (5/10 06:31Z, plan-side spec 850) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved` spec 850) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge).
+- **0 SE-authored PRs open**: **PR #857** (`fix/security-audit-2026-05-11`, top-level permissions on 3 publish workflows) MERGED 5/11. Recent merges (gh-verified): **#857** (5/11, `code:approved`, SE-authored security fix) · **#842** (5/10 06:31Z, plan-side spec 850) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved` spec 850) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge).
 
 ## Metrics
 
@@ -28,17 +28,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `actions-supply-chain` | **2026-05-11 (revisit pass 3)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | **2026-05-11 (revisit pass 2 — PM)** |
 | `app-security-services` | 2026-05-10 (revisit pass 2) |
-| `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
-| `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
-| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
 | `npm-dependencies` | 2026-05-08 (revisit pass 2) |
-| `app-security-products` | 2026-05-05 (revisit pass 1) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/12)**: `app-security-products` (sole oldest at 7 days; npm at 4 days; libraries/credential/cicd-pipeline tied at 3 days; services at 2 days; actions at 1 day).
+**Next canonical audit (5/12)**: `app-security-services` (sole oldest at 2 days). After 5/12: libraries/credential/cicd tied at 3 days; npm at 4 days; actions+products tied at 1 day.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
@@ -57,9 +57,9 @@ Two canonical metrics:
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
 - **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
-- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10; plan PR #842 merged 5/10; implementation pickup pending (Staff).
-- **`vector.proto:15 anthropic_api_key` dead field** (5/10) — unused in vector/index.js; protected by libmcp `SYSTEM_FIELDS` + libtelemetry attribute allowlist. Cleanup-not-security; spec only if a future change wires the field through.
-- **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857. The other 17 workflows already follow deny-by-default. No structural fix needed; routine audit caught the gap.
+- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10; plan PR #842 merged 5/10; impl pending Staff. Related: `vector.proto:15 anthropic_api_key` dead field (5/10), unused in vector/index.js, protected by libmcp `SYSTEM_FIELDS` + libtelemetry allowlist — spec only if a future change wires the field through.
+- **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857 (MERGED). Other 17 already deny-by-default. Routine audit caught the gap.
+- **Landmark privacy substrate (5/11, PM audit pass 2)** — Spec 840 slice 1 (PR #850) introduces JWT-validated, RLS-clamped reads. `resolveIdentity` enforces HS256+JWT header (rejects `alg: none`) and verifies HMAC when `MAP_SUPABASE_JWT_SECRET` is present; in production-engineer path (no secret) trusts JWT shape but treats `email` as opaque (contract enforced by code review — `identity.email` is unused in `products/landmark/src/`). RLS migration grants SELECT only to authenticated, all 6 tables ENABLE ROW LEVEL SECURITY, SECURITY INVOKER helpers with `SET search_path = ''`. Service-role boundary protected by two complementary tests: `landmark/test/lib/no-service-role-in-src.test.js` (no `MAP_SUPABASE_SERVICE_ROLE_KEY` in landmark src/bin) and `map/test/activity/service-role-still-used.test.js` (>=1 reference in map src/). 0 findings; 2 robustness observations for next defense-in-depth edit (typed-error coverage for `claims === null` path; `SET search_path = ''` on `activity._validate_retention_blob`).
 - **Spec 860 / PR #838 (cross-domain)** — names `habit-to-policy` as one of eight canonical repair moves; SE Exp 40 (#817) Check 9 promotion is the cited precedent. Once merged, future SE habit-to-policy promotions file a redefinition (YAML block: `move: habit-to-policy`, originating defect run, SKILL.md edit anchor, verdict horizon, falsifier set, `denominator_effect: none`). SE Exp 40 itself is not retroactive per spec 860 § Migration boundary. ACK posted on #817 (5/9). Re-verify against merged form, not spec snapshot.
 
 ## Newly Surfaced Constraints

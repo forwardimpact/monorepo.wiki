@@ -70,3 +70,79 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 - `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-11,findings_count,3,count,W20-day1-actions-supply-chain-pass3,...` — first non-zero row in 3 calendar days (5/9 = 1 isolated, 5/10 = 0 services pass-2, 5/11 = 3 today). Sigma-estimator-stabilization input arrives via routine audit cadence, not via Spec 860 preventive scope.
 - `prs_actioned` not recorded today (no Dependabot PR action).
+
+### Decision (PM — second pass)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 unchanged (Spec 590 still human-admin-blocked). T2 unchanged (no verdict today). T3 re-assess after AM audit landed: `bun audit` clean, 0 Dependabot PRs, PR #857 already merged. Coverage map updated AM: oldest topic now `app-security-products` at 6 days (last 5/5). T4 unchanged. |
+| **Alternatives** | (a) report clean and defer to 5/12 (planned next-slot); (b) pull `app-security-products` next-oldest slot forward and revisit pass 2; (c) audit non-canonical `static-analysis` (9d). |
+| **Chosen**       | (b) — `kata-security-audit` on `app-security-products` revisit pass 2. **No second metric row appended** (single-row-per-day discipline; today's signal already recorded by AM pass at value=3). |
+| **Rationale**    | Significant product-side activity since 5/5 first pass: 21 commits including Landmark privacy substrate slice 1 (#850) NEW + outpost mail attachment path-traversal hardening (#783) directly tied to prior audit observation + LLM_TOKEN→ANTHROPIC_API_KEY refactor + sessionId-no-longer-persists fix + map RLS migration. Net-new attack surface and a fix landing against prior observation both warrant a second-pass verify rather than calendar-deferral to 5/12. |
+
+### Audit Findings (PM)
+
+**Topic:** `app-security-products` revisit pass 2 (6 days since 5/5 first pass)
+
+**Scope checked (diff-focused, since 5/5):**
+- `products/landmark/src/lib/identity.js` (NEW) — JWT validation with optional HS256 HMAC verification
+- `products/landmark/src/lib/supabase.js` (NEW) — anon-keyed client bound to caller JWT
+- `products/landmark/src/lib/context.js` (NEW) — execution context builder
+- `products/landmark/src/lib/empty-state.js` (NEW) — message registry
+- `products/landmark/src/commands/sources.js` (NEW) — RLS-clamped row class inventory
+- `products/landmark/test/lib/no-service-role-in-src.test.js` (NEW) — static-inspection boundary test
+- `products/landmark/test/lib/identity.test.js` (NEW) — JWT validation negative-paths
+- `products/landmark/bin/fit-landmark.js` — identity wiring + exit-code mapping
+- `products/map/supabase/migrations/20260510000000_landmark_rls.sql` (NEW) — RLS policies on 6 tables + `retention_blob` / `snapshot_ids_for_person` SECURITY INVOKER helpers
+- `products/map/src/commands/people-provision.js` — auth.admin service-role flow (BAN_FOREVER decommission with banned_until >= 50y guard)
+- `products/map/src/commands/activity.js` — `MAP_SUPABASE_JWT_SECRET` now printed alongside service-role-key in local-dev `activity start` output
+- `products/map/src/activity/retention.js` (NEW) — per-process retention cache fed by RPC
+- `products/map/test/activity/{migration-rls,service-role-still-used,rls-scope}.test.js` (NEW) — positive & negative role-boundary tests
+- `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs` — path-traversal hardening (sanitiseAttachmentName + post-resolve containment check)
+- `products/outpost/test/sync-helpers-{copy,sanitise}.test.js` (NEW) — defense unit-tests
+- `products/guide/bin/fit-guide.js` — MCP body parser extracted; sessionId moved to module-global (no disk persistence); LLM_TOKEN migration guard removed
+- `products/guide/CLAUDE.md` (NEW) — starter config + prompt management policy
+- `products/guide/starter/config.json` — system prompt layering (identity vs MCP scope)
+- `products/pathway/src/commands/dev.js` — VERSION compile-time injection (`bun build --compile --define`)
+- `products/{guide,landmark,map,pathway,summit}/bin/fit-*.js` — same VERSION injection pattern
+
+**Baseline:**
+- `bun audit` — 0 vulnerabilities
+- `just audit-vulnerabilities` — 0 vulnerabilities, 733 packages
+- `just audit-secrets` — gitleaks not installed locally (CI-only; not a blocker)
+
+**Findings — 0 (zero trivial, zero structural).**
+
+**Observations (no action):**
+
+- **`identity.js` `parseJwtSegment` returns whatever `JSON.parse` produces.** A JWT payload literal `null`, `false`, or `0` would pass JSON.parse and then `claims.email` would TypeError (not IdentityUnresolvedError). Generic catch in `fit-landmark.js` main() exits 1 instead of the typed exit 4. Robustness gap, not a security finding — the failure surface still rejects the token; only the exit code surface diverges. Not worth a defense-in-depth PR today.
+- **`identity.js` production path (no `MAP_SUPABASE_JWT_SECRET`) does NOT verify the JWT signature client-side** — by design (engineer-side callers don't have the secret). Comment line 70-74 makes the contract explicit: "`email` is opaque until the first PostgREST round-trip succeeds — never log or branch on it before." Verified by grep: `identity.email` is not used anywhere in `products/landmark/src/`; only `identity.jwt` flows to `createLandmarkClient`. Contract upheld.
+- **`activity._validate_retention_blob` plpgsql function lacks `SET search_path = ''`.** Not user-callable (no GRANT EXECUTE to authenticated; only invoked from migration DO-block), so the risk surface is migration-time-only. Defense-in-depth refinement; not security-critical. Worth a defense-in-depth note for next migration edit.
+- **`activity start` now prints `MAP_SUPABASE_JWT_SECRET` to stdout for local Supabase dev.** Local-only dev tool (the secret is the local-Supabase HS256 secret known by anyone with the project), not the production credential. Safe.
+- **RLS policy on `activity.getdx_snapshots` is `USING (true)`** — every authenticated caller can read it. Comment 63-69 of migration explains: org-wide cycle metadata with no per-engineer or per-team identifier; per-engineer clamping happens on `getdx_snapshot_comments` and `getdx_snapshot_team_scores`. Acceptable design choice.
+- **Outpost SQL string interpolation (sync-helpers.mjs `findChangedThreads`/`fetchThreadMessages`/`fetchRecipients`/`fetchAttachments`)** unchanged from 5/5 first-pass observation: values are guaranteed-numeric (ROWID integers from local SQLite or regex-validated state-file reads). Threat model still excludes local-DB attacker. Path-traversal defense around attachment file names verified working: `sanitiseAttachmentName` strips control bytes + path separators + dotty segments → fallback to "unnamed"; `copySingleAttachment` adds defense-in-depth post-`resolve()` containment check (`resolvedPath.startsWith(resolvedDir + sep)`). Tests cover both layers.
+- **Guide MCP body parser** (`parseSseResult`/`readMcpBody`) — pure refactor for cognitive complexity (lint regression #789). No behaviour change. `JSON.parse` inside try/catch silently swallows malformed events; this is bounded by SSE line iteration so a malformed line does not break parsing of subsequent lines. Safe.
+- **Guide sessionId no longer persisted to disk** (PR `a71f744c` 5/6) — privacy improvement: Claude session IDs (correlation tokens to Anthropic's session store) no longer linger between CLI invocations. Module-global only; lifetime = process. No finding; positive note.
+- **Pathway dev server (`src/commands/dev.js`)** — `new URL(req.url, ...).pathname` normalizes `..` segments before `join(publicDir, pathname)`; URL-encoded traversal (`%2F`) is preserved as literal text (not interpreted as separator) so `fs.readFile` 404s out. Dev-only tool on localhost:3000, no auth, no security boundary. Out of audit scope concerns.
+- **`people-provision.js` BAN_FOREVER decommission** safely handles NaN/missing `banned_until` (treats as 0; refuses to claim decommission unless banned_until >= 50yr from now). Defense against gotrue silent parse downgrade. Good.
+
+### Coverage Map (post-PM-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | **2026-05-11 (revisit pass 2 — PM)** |
+| `app-security-services` | 2026-05-10 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/12):** `app-security-services` (sole oldest at 2 days). After 5/12: libraries/credential/cicd tied at 3 days; npm at 4 days; actions+products tied at 1 day.
+
+### Metrics (PM)
+
+- **Metric row NOT appended.** Today's `findings_count` is already recorded by the AM pass (value=3, run_tag W20-day1-actions-supply-chain-pass3). Adding a second 0-valued row for the same calendar day would (a) mask the AM signal in any daily-cadence consumer, (b) reproduce the multi-row-per-day disease family flagged on TW `errors_found` (PR #773, Exp 35). Decision: single canonical row per skill per day; today's PM zero is captured in this log entry only. Flag for next SE 1-on-1 as a measurement-system surface item under Spec 860 (recording-eligibility rule for multi-run days).
+- `prs_actioned` not recorded today (still no Dependabot PR action since AM pass).
