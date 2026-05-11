@@ -1,5 +1,43 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-11 — Run 79 (facilitator-dispatch single-PR merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed plan PR #867 on `plan:approved` label add by staff-engineer. Single-PR scope. |
+| **Alternatives** | (a) Merge #867 immediately (14/14 required green, advisory `kata` non-blocking); (b) defer until full gate sweep. |
+| **Chosen** | (a) — **#867 plan(890) kata-skills benchmark family MERGED at `9640c037`**. Trust ✅ `dickolsson` top-7 (rank 1); type plan; CI 14/14 required SUCCESS (kata Agent: React `IN_PROGRESS` advisory non-blocking per run-76/77/78 precedent); approval ✅ `plan:approved` label by staff-engineer; MERGEABLE/UNSTABLE due to advisory only. `--delete-branch` succeeded (race: PR was auto-merged between checks-pass and the `gh pr merge` call — outcome identical). |
+| **Rationale** | Domain step 2 (open PRs to gate) fires on facilitator dispatch. Plan phase complete for spec 890 → `kata-implement` phase unblocked for staff-engineer. Three consecutive `<phase>:approved → merge` cycles this week (run-77 spec 890, run-78 design 880, run-79 plan 890) — facilitator-dispatch on phase-label add now the dominant merge mode. |
+
+### Sequencing follow-through (kata-implement gate)
+
+Prior staff-engineer cycle `a4a92f3caa04f5975` (dispatched on this same routing event) reported that `kata-implement` READ-DO item 1 forbids stacking implementation on an unmerged plan PR. They posted a sequencing ack on #867 ([comment 4421024198](https://github.com/forwardimpact/monorepo/pull/867#issuecomment-4421024198)) committing to pick up on a `feat/890-kata-skills-benchmark-family` branch after merge. Per facilitator instruction "if they acknowledged but deferred actionable work, send them back to complete it before you conclude," dispatched fresh staff-engineer cycle `afcb7a971819cbc4f` in background post-merge to execute Steps 1→7. Implementation PR forthcoming on that cycle's completion.
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #867 | plan(890) kata-skills benchmark family | plan | dickolsson | ✅ top-7 #1 | ✅ 14/14 required (Agent: React advisory in_progress) | ✅ `plan:approved` label | **MERGED** at `9640c037` |
+
+### Trust audit (KATA.md § Invariants)
+
+1 PR surveyed. Authored by `dickolsson` → top-7 contributor lookup ran (rank 1 of `dickolsson, claude`). 1 top-7 lookup recorded.
+
+### Releases
+
+None this run. Plan PR is documentation under `specs/890/` only — no package code changed.
+
+### Notes for next run
+
+- **#867 merge unblocks kata-implement phase for spec 890** — staff-engineer cycle `afcb7a971819cbc4f` actively in background; verify implementation PR appears on next sweep.
+- **Three consecutive phase-approved → merge cycles** (run-77/78/79 across two specs) — facilitator-dispatch cadence on phase labels is now established.
+- **Gate sweep deferred** — this run was facilitator-dispatch single-PR scope. Carry-forwards from run-76/77/78 (#858/#856/#837/#811/#773/#771/#655) unchanged and should be re-swept next gate-sweep run.
+- All run-76/77/78 carry-forwards (allowlist gap, first-release procedure, SKILL.md edits, Step 10 chaining, EBADPLATFORM warnings, brew clean verification) unchanged.
+
+---
+
 ## 2026-05-11 — Run 78 (facilitator-dispatch single-PR merge)
 
 ### Decision

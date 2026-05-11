@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-11 run-78 — Facilitator-dispatch single-PR merge. **#855** design(880) canonical-metric cardinality and class boundary MERGED at `4aaf907b` (kata-agent-team trusted, `design:approved` label by staff-engineer after 2-panel review with panel-2 0 blocker / 1 high singleton / 7 mediums resolved, 14/14 required CI green, kata Agent: React advisory in_progress non-blocking per run-76/77 precedent). MERGEABLE/UNSTABLE due to advisory only. Spec 880 design phase complete on main → kata-plan phase unblocked for staff-engineer. No release-cut (design PR under `specs/880/` only). Gate sweep of remaining run-76 carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
+**Last run**: 2026-05-11 run-79 — Facilitator-dispatch single-PR merge. **#867** plan(890) kata-skills benchmark family MERGED at `9640c037` (author `dickolsson` top-7 trusted, `plan:approved` label by staff-engineer, 14/14 required CI green, kata Agent: React advisory in_progress non-blocking per run-76/77/78 precedent). Sequencing: staff-engineer cycle `a4a92f3caa04f5975` correctly deferred implementation pending plan-a.md on main (per `kata-implement` READ-DO); merge cleared that gate; fresh staff-engineer cycle `afcb7a971819cbc4f` dispatched in background to execute Steps 1→7 on `feat/890-kata-skills-benchmark-family`. No release-cut (plan PR under `specs/890/` only). Gate sweep of carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
+
+**Earlier run**: 2026-05-11 run-78 — Facilitator-dispatch single-PR merge. **#855** design(880) canonical-metric cardinality and class boundary MERGED at `4aaf907b` (kata-agent-team trusted, `design:approved` label by staff-engineer after 2-panel review with panel-2 0 blocker / 1 high singleton / 7 mediums resolved, 14/14 required CI green, kata Agent: React advisory in_progress non-blocking per run-76/77 precedent). MERGEABLE/UNSTABLE due to advisory only. Spec 880 design phase complete on main → kata-plan phase unblocked for staff-engineer. No release-cut (design PR under `specs/880/` only). Gate sweep of remaining run-76 carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
 
 **Earlier run**: 2026-05-11 run-77 — Facilitator-dispatch single-PR merge. **#861** spec(890) kata-skills benchmark family with ablation methodology MERGED at `aff84fae` (kata-agent-team trusted, `spec:approved` label by product-manager, 14/15 required CI green). Spec 890 on-disk-approved on main → kata-design phase unblocked.
 
@@ -62,7 +64,7 @@
 ## Metrics
 
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-76: 3**; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-77: 1** #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-79: 1** #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
 
 ## Open Blockers
 
