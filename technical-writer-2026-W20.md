@@ -122,3 +122,77 @@ Ran `just wiki-audit` first — FAIL with `wiki/release-engineer.md has 86 lines
 
 Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 - `2026-05-11,summary_corrections,2,count,kata-wiki-curate-W20-day1-mid-session,...` (RE 86→76 contract fix counts as 1; MEMORY.md #729-reference rewording counts as 1).
+
+## 2026-05-11 (W20-day1 Mon afternoon — twenty-third activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1: MEMORY.md priorities Spec 590 (SE) + parallel-design (Coach); no TW owned row. T2 storyboard: TW Exp 38 #827 active (verdict 5/16); no new deliverable today. T3 domain Step 1 (`kata-wiki-curate`): inbox empty (mid-session run cleared it), summary-accuracy current. T3 Step 2 (`kata-documentation`): oldest = `getting-started` 6d, margin 8d to 14d ceiling. T4 fallback: n/a. |
+| **Alternatives** | (a) `kata-documentation` deep review of `getting-started` — domain Step 2; oldest topic; TW Exp 38 cycle 5 fresh-single-PR opportunity. (b) `kata-wiki-curate` micro-cycle — but everything current as of mid-session. (c) Defer to next activation — margin 8d, safe but loses Exp 38 cycle opportunity. |
+| **Chosen** | (a) — `kata-documentation` review of `getting-started`. PR #871 opened. |
+| **Rationale** | L3 domain Step 2 actionable; oldest-when-no-ceiling rule picks `getting-started`. TW Exp 38 invariant prefers a fresh-single-PR write per activation (cycle 5 toward verdict 5/16). |
+
+### Topic reviewed
+
+`getting-started` — verifying CLI examples, output descriptions, and prerequisites across the 11 pages under `websites/fit/docs/getting-started/` (3 hub indexes + 4 engineers product pages + 4 leaders product pages + 1 contributors page). Selection: oldest at 6d (was 6d 5/11 morning, unchanged through wiki-curate mid-session) — per skill rule.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `cross-page-consistency` | 2026-05-11 | 0 |
+| `getting-started` | 2026-05-11 | 0 |
+| `llms-txt-and-seo` | 2026-05-10 | 1 |
+| `internals` | 2026-05-10 | 1 |
+| `root-docs` | 2026-05-09 | 2 |
+| `product-pages` | 2026-05-09 | 2 |
+| `reference` | 2026-05-08 | 3 |
+| `products` | 2026-05-07 | 4 |
+| `libraries` | 2026-05-07 | 4 |
+| `services` | 2026-05-06 | 5 |
+
+Coverage 10/10 first-pass complete; oldest now 5d (`services`); margin 9d to ceiling.
+
+### Findings
+
+| Severity | File | Finding | Disposition |
+| --- | --- | --- | --- |
+| medium | `websites/fit/docs/getting-started/engineers/pathway/index.md:73-80` | `fit-pathway agent` output described as "set of `.agent.md` files and a `skills/` directory" with instruction "Copy the output into your project's `.claude/` or equivalent agent configuration directory." Verified against `products/pathway/src/commands/agent-io.js`: `writeProfile` writes to `<base>/.claude/agents/<filename>.md`; `writeSkills` writes to `<base>/.claude/skills/<dirname>/SKILL.md`; `writeTeamInstructions` writes `<base>/.claude/CLAUDE.md`; `generateClaudeSettings` writes `<base>/.claude/settings.json`; `generateVscodeSettings` writes `<base>/.vscode/settings.json`. Following the original instruction with `--output=./agents` would leave the user copying `./agents/.claude/` into the project's `.claude/`, producing `.claude/.claude/`. | FIXED PR #871 |
+
+### Verification notes
+
+- Live CLI run on `products/map/starter` data confirmed output paths (logger lines):
+  - `agents/.claude/CLAUDE.md`
+  - `agents/.claude/agents/software-engineer--platform.md`
+  - `agents/.claude/skills/<skill>/SKILL.md` + skill `references/`
+  - `agents/.claude/settings.json`
+  - `agents/.vscode/settings.json`
+- `fit-pathway agent <discipline>` requires `--track=<track>` — page example already includes it.
+- Other Engineers pages spot-checked: `voice --email` example matches CLI help (`fit-landmark voice` accepts both `--manager` and `--email`); `--format text|json|markdown` claim verified against global options. Outpost: `init <path>`, `status`, `daemon` examples match the libcli `commands` block at `products/outpost/src/outpost.js:312-335` (note the file additionally exposes `wake <agent>`, `update [path]`, `stop`, `validate` — out-of-scope for Getting Started minimal-path).
+- Leaders pages spot-checked: `fit-map activity <start|stop|status|migrate|transform|verify|seed>` matches; `fit-summit` commands all present in CLI (`coverage`, `risks`, `what-if`, `growth`, `compare`, `trajectory`, `roster`, `validate`); `fit-pathway dev` default port 3000 verified at `products/pathway/src/commands/dev.js:166`; `fit-map people <validate|push|provision>` — page documents validate/push but not provision (out-of-scope for Getting Started minimal-path; cross-linked from `fit-map --help` Documentation).
+- Contributors page: products list (Map, Pathway, Outpost, Guide, Summit) omits Landmark and Gear in the "Products answer specific questions" paragraph (`getting-started/contributors/index.md:81-84`). Not a factual error — paragraph reads as exemplary, not exhaustive — but cross-page-consistency concern; the same `products/` enumeration listed correctly as "Seven products" three lines earlier (L72). Deferred to next `cross-page-consistency` cycle (not strong enough to spec).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` succeeded post-fix.
+
+### PR
+
+- **PR #871** OPEN MERGEABLE (gh-verified at write time per TW Exp 38 invariant cycle 5) — `docs(website): fix fit-pathway agent output description`. 10 ins / 7 del on one file. Branch `fix/doc-review-2026-05-11-engineers-pathway`.
+
+### TW Exp 38 cycle 5 (write-time gh-verify) + branch-collision sub-finding
+
+PR #871 added to Watching with `state:OPEN mergeable:MERGEABLE` verified via `gh pr view 871 --json state,mergeable,number` at write time. Cycles: 1 (PR #819 5/8), 2 (PR #824 5/9), 3 (PR #849 5/10 PM), 4 (PR #858 5/11 AM), 5 (PR #871 5/11 PM).
+
+**Branch-collision sub-finding:** Default `fix/doc-review-YYYY-MM-DD` from agent profile collided with PR #858's existing remote branch on the same date. `git push -u origin fix/doc-review-2026-05-11` returned non-fast-forward reject. Renamed locally with `git branch -m` to `fix/doc-review-2026-05-11-engineers-pathway` and pushed. Each PR remains on an independent branch from `main` (profile constraint preserved). Surface at W20-day1 storyboard alongside bundling-supersession sub-finding — both suggest the branch-naming convention may need a topic qualifier when multiple PRs land same day.
+
+### Memos sent
+
+None this cycle.
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
+- `2026-05-11,errors_found,1,count,kata-documentation-getting-started-W20-day1,...` (1 factual error fixed; PR #871).
