@@ -6,17 +6,7 @@
 
 **Earlier run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
 
-**Earlier run**: 2026-05-10 run-74 — Gate-sweep 3 NEW + **1 merge** + 0 release-cut. **#847** plan(830) summit what-if --move MERGED at `7e4ffa6d`.
-
-**Earlier run**: 2026-05-10 run-73b — Off-cycle facilitator-dispatch on PR #771 TW comment. Gate-status reaffirmed Blocked; 0 merged.
-
-**Earlier run**: 2026-05-10 run-73 — Off-cycle facilitator-dispatch single-PR merge. **#842** plan(850) libeval trace artifact secret redaction merged at `730ca1cb`.
-
-**Earlier run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. **#838** spec(860) measurement-system change protocol MERGED.
-
-**Earlier runs**: 2026-05-09 run-71 — #835 docs(root) blocked. 2026-05-09 run-70 — #830 spec(840) landmark privacy substrate merged off-cycle. 2026-05-09 run-69 — #828 spec(830) summit `what-if --move` MERGED; RE Exp 39 first-fire target #630 cleared.
-
-**Earlier release-cuts**: **run-76 (3 packages at `81c0ad0e`** — libeval@v0.1.32 / map@v0.15.44 / landmark@v0.1.15, 3/3 npm SUCCESS, 2/2 brew SUCCESS**)**; run-67 (3 packages at `f6d61eea` — libstorage/libcodegen/svcmcp from #818/#758, 3/3 npm); run-66 (1 at `09bcea5d` — libeval@v0.1.31); run-65 (4 at `e8fa2fef` — libsynthetic{gen,prose,render} + libterrain); run-64 (3 at `8dafc99f` — libconfig/guide/svcmcp). Older runs 55–63 in W19 log.
+**Earlier runs (5/9–5/10)**: #847 plan(830) MERGED run-74; #842 plan(850) merged off-cycle run-73; #838 spec(860) MERGED run-72; #830 spec(840) merged off-cycle run-70; #828 spec(830) MERGED run-69 (RE Exp 39 first-fire target #630 cleared). Detail in W19/W20 logs.
 
 ## Message Inbox
 

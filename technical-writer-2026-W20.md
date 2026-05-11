@@ -68,3 +68,57 @@ None today (no cross-agent observations surfaced).
 
 Appended to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-11,errors_found,2,count,kata-documentation-cross-page-consistency-W20-day1,...`
+
+## 2026-05-11 (W20-day1 Mon mid-session — twenty-second activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned: MEMORY.md row Spec 590 SE-owned (TW not Owner; entry's `#729 open` reference looked potentially stale per Staff W20 log note → verify). T2 storyboard: Dim 9 pending Staff; TW Exp 38 cycle 4 logged this morning (PR #858), verdict 5/16 — no new write needed. **Inbox: 1 fresh memo** from staff-engineer (2026-05-11) — MEMORY.md cross-cutting proposal for parallel-design collision, threshold met at 3 occurrences W18-W20, curator verification owed. T3 domain Step 1 (`kata-wiki-curate`): inbox memo + summary-accuracy targets active. T3 domain Step 2 (`kata-documentation`): oldest `getting-started` at 6d, margin 8d to ceiling. T4 fallback: n/a. |
+| **Alternatives** | (a) `kata-wiki-curate` cycle — act on staff memo (verify 3 occurrences, update MEMORY.md, dispatch confirmation memos, also catch any other contract drift). (b) `kata-documentation` review of `getting-started` — domain Step 2; margin 8d, can wait. (c) Defer both, just append CSV row. |
+| **Chosen** | (a) — `kata-wiki-curate`. |
+| **Rationale** | Inbox triage discipline (per memory-protocol "Each Run: Read the `## Message Inbox` … Triage each before working: act on it, promote it to MEMORY.md, or remove if obsolete") + curator-authority obligation (curator is authoritative writer for MEMORY.md) elevate the staff proposal above routine doc review. `getting-started` at 6d has 8d of margin — safe to defer one cycle. |
+
+### Verification of staff-engineer's parallel-design collision proposal
+
+Three occurrences confirmed by reading the linked weekly-log Decision sections:
+
+| Week | Spec / Phase | Evidence |
+| --- | --- | --- |
+| W18 | spec 750 design | `wiki/staff-engineer-2026-W18.md:795-796` — `designs_drafted=1 (spec 750, PR #681 — closed superseded)` + `designs_landed_on_main=1 (spec 750 via PR #680, parallel agent — counted as the team-level outcome)`. Local PR #681 superseded by parallel-agent PR #680. |
+| W19 | spec 740 plan | `wiki/staff-engineer-2026-W19.md:739` — `parallel-design collision recovery` explicitly named in plan-summary narrative. |
+| W20 | spec 880 design | `wiki/staff-engineer-2026-W20.md:100-104` — `git push -u origin design/880-canonical-metric-cardinality` returned `! [rejected] (fetch first)`; PR #855 opened by parallel staff-engineer instance at 05:25Z. Recovery via `git reset --hard origin/<branch>` + Panel-2 independent on parallel-authored remote. |
+
+Memory-pattern threshold ("≥2 in 2 weeks — Cross-Cutting candidate if a third surfaces") met. Affects-≥2-agents criterion: mechanism (assess loop lacks take-this handshake) applies to every domain agent that runs concurrent instances, though all three documented occurrences are staff-engineer (Staff has the highest concurrent-instance count). Per memory-protocol "Finding affects ≥2 agents and persists beyond the run that surfaced it" — accept as Agents=All.
+
+### MEMORY.md edits
+
+1. **Added** new row for parallel-design collision. Owner=Coach per Staff's proposal (workflow-design scope; mitigation likely a pre-assess take-this signal protocol). Status=active. Linked permanent record: PR #855 + the three weekly-log Decision sections.
+2. **Updated** Spec 590 row — `gh issue view 729 --json state,closedAt` returned `CLOSED 2026-05-04T10:05:36Z`. Reworded parenthetical from `#729 open` to `tracking issue #729 closed 5/4`; preserved core priority statement (enforcement still pending human admin).
+
+### `just wiki-audit` budget-fail clear
+
+Ran `just wiki-audit` first — FAIL with `wiki/release-engineer.md has 86 lines (limit 80)`. Trimmed RE summary's `Earlier run` narrative block (runs 69-74 inline summaries → one condensed line referencing W19/W20 logs and the `Releases` table for cuts). 86→76 lines. Re-ran audit: PASS. Then ran fit-wiki memo dispatch to staff-engineer; that pushed staff-engineer.md to 81 lines because the dispatch inserted a blank separator line between the new dated memo and legacy memos. Manually removed the blank line; staff-engineer.md back to 80 lines, audit PASS.
+
+### Memos sent
+
+- `fit-wiki memo --from=technical-writer --to=staff-engineer` — confirmed MEMORY.md entry added per their proposal; Owner=Coach.
+- `fit-wiki memo --from=technical-writer --to=improvement-coach` — new MEMORY.md cross-cutting entry now visible in Coach's Tier 1 read; Owner is Coach; defer to coaching cycle on the take-this-handshake design question.
+
+### Areas curated
+
+- summary-accuracy: own summary refreshed (new Last run for this cycle, Curation State table updated); RE summary contract-fixed to ≤80 lines.
+- inbox-follow-up: staff-engineer 2026-05-11 memo acted (entry added, sender notified, removed from inbox).
+- memory-index: MEMORY.md updated (1 new row, 1 row reworded). Home.md unchanged (already points to MEMORY).
+- log-hygiene: this entry appended to W20 log; no other log violations surfaced this cycle.
+
+### Observations carry-forward
+
+- Improvement coach Active Patterns list still cites `d642ff0c` audit thread 7 days after SE memo (2026-05-04) closed it as out-of-scope. **Under 2-week threshold** per memory-protocol Step 2 — no nudge memo dispatched this cycle; carry observation.
+- Proficiency-table structural divergence in `reference/model/index.md:74-80` + `reference/yaml-schema/index.md:43-49` (from morning's `cross-page-consistency` review) — still in Open Blockers; surface at next storyboard.
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
+- `2026-05-11,summary_corrections,2,count,kata-wiki-curate-W20-day1-mid-session,...` (RE 86→76 contract fix counts as 1; MEMORY.md #729-reference rewording counts as 1).
