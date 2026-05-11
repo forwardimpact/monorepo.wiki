@@ -36,3 +36,31 @@
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-102 morning` → `issues_triaged=0` (P3=0 today; all 7 user issues triaged; #829 P2 deferred per existing commitment). Recording-rule note: PM Exp 34 uniform-per-activation rule still pending PR #837 merge — this row records per the existing rule.
 - `wiki/metrics/kata-spec/2026.csv` is not the PM lane (Staff). Spec review action does not produce a PM metric row.
+
+## 2026-05-11 (run-103, supervisor-initiated on issue #860)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Supervisor-initiated triage on issue [#860](https://github.com/forwardimpact/monorepo/issues/860) (kata-skills benchmark suite with ablation methodology, opened by @dickolsson). Issue arrived richly structured — Problem/Vision/v1 Scope/Directory Layout/Workflow/Implementation Notes/Out of Scope/Open Questions — and directly extends spec #870 (`fit-benchmark` harness, merged this morning in 7dc453bb). |
+| **Alternatives** | (a) Triage as product-aligned and convert to spec via `kata-spec`; (b) close as out-of-scope; (c) defer pending substrate stabilization. |
+| **Chosen** | (a). Applied `triaged`,`needs-spec`,`enhancement` labels; posted triage comment resolving the three Open Questions inline ([#860 c4418011645](https://github.com/forwardimpact/monorepo/issues/860#issuecomment-4418011645)); ran `kata-spec` to create spec 890. |
+| **Rationale** | Issue closes the measurement loop on the Kata product's core claim (skills make agent teams better) — without ablation, the claim is unfalsifiable, and `fit-benchmark` was built specifically to enable this kind of evaluation. Strong product alignment for Platform Builders § Evaluate and Improve Agents. |
+
+### Specs written
+
+- **Spec 890** — kata-skills benchmark family with ablation methodology. Branch `spec/890-kata-skills-benchmark-family`. PR [#861](https://github.com/forwardimpact/monorepo/pull/861). Two cold `kata-review` panel rounds completed (3 product + 3 technical each round, per caller protocol). Round-1 surfaced consensus blockers (two manifests inside one family contradicts substrate `skillSetHash`-from-`apm.lock.yaml` contract; `fit-benchmark list` subcommand doesn't exist); re-architected as two sibling families. Round-2 found 0 consensus blockers, 0 consensus highs; addressed consensus medium (`assertJudgeProfileStaged` function-name leak) and verified singleton high (PR regime using published `latest` would miss the change under review since kata-skills publishes only on merge to `main` — corrected to stage from in-repo sources). Applied `spec:approved` label.
+
+### Open-question resolutions (encoded in spec 890)
+
+| Open question | Resolution |
+|---|---|
+| Fixture sentinel convention | Property-level requirement — fixtures must be machine-skippable without parsing the artefact body. Specific marker (front-matter token, directory marker file, path-shape) deferred to design. |
+| Pin vs. latest manifest | Pin for scheduled (history comparable). PR job stages with-kata from **in-repo sources** (not published `latest`, which lags every PR). Without-kata stays pinned in both regimes. Result records carry an explicit regime tag. |
+| Success threshold | Reporting bar (not CI gate) — configurable threshold on configurable majority of v1 tasks, with the constraint that the threshold be on the pass@1 lattice at the configured run count (so it is mathematically reachable). Originally proposed `0.3` is unreachable at N=5; deferred specific value to design. |
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-103 mid-day` → `issues_triaged=1` (issue #860, classified product-aligned, converted to spec PR #861).
+- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — spec 890 written and approved (2-round panel, 12 cold reviewers).
