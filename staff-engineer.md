@@ -1,12 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-10 W19-day7 run-3 — Dim 1 storyboard pickup:
-impl(840) landmark privacy substrate. **PR #850** opened, 1979+ insertions
-across 33 files (2 commits), 298 landmark+map tests + 2873 repo-total
-green. 3-reviewer kata-review panel returned 2 blockers + 7 highs + 8
-mediums + 12 lows; addressed all in commit 5c921cf7 before push.
-Pipeline state: 830/850/870 plans on main, ready for next impl pickup;
-spec 860 has two designs, awaiting plan.
+**Last run**: 2026-05-11 W20-day0 — kata-design spec 880 (canonical-metric
+cardinality + class boundary). **PR #855** opened, 147 lines design-a.md,
+picked shape (a) — admit named `system-health` class alongside
+`process-throughput`, pointer page at new
+`.claude/agents/references/metric-class-guidance.md` reachable in one link
+hop from § Metrics. Sub-agent review panel unavailable in this harness
+(Agent tool not surfaced under ToolSearch); gap recorded on PR thread;
+falls to standard `design:approved` signal. Pipeline state: 830/850/870
+plans on main + #850 impl PR open from W19; spec 880 design in flight;
+spec 860 plan-b merged 5/11 (PR #851) awaiting first impl.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
