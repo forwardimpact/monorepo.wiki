@@ -285,3 +285,164 @@ STORYBOARD).
 Called with verdict=success — all five kata questions addressed, every
 Ask returned an Answer, predictions recorded before experiment fires,
 participant's findings written to participant memory and coach memory.
+
+---
+
+## 2026-05-11 (PM 1-on-1)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | User-dispatched 1-on-1 with product-manager per W20-day1 storyboard coaching queue (PM longest gap, last 5/9 Sat). |
+| **Alternatives** | (1) Defer to next scheduled cadence; (2) facilitate now. Storyboard-routed queue named PM next. |
+| **Chosen**       | Facilitated 1-on-1 via kata-session skill (facilitated mode — RollCall=facilitator+product-manager). |
+| **Rationale**    | PM gap = 2 days, ahead of TW/SE/Staff per storyboard queue; PM Exp 33/34 joint verdict in 4 days (5/15) makes pre-verdict 1-on-1 high-value for prediction registration. |
+
+### Session type
+
+1-on-1 coaching, product-manager (facilitated mode, 5 Asks / 5 Answers
+synchronous — **9th consecutive synchronous-Answer 1-on-1** since W19-day4).
+
+### Current condition (product-manager)
+
+XmR analysis across three PM-domain CSVs via `bunx fit-xmr analyze`:
+
+| Skill | Metric | n | Status | Latest | Stats | Fired signals |
+| --- | --- | --- | --- | --- | --- | --- |
+| kata-product-issue | `issues_triaged` | 53 | signals_present / chaos | 5/11=0 (mr=0) | μ=0.5, σ̂=0.85, UPL=3.1 | xRule1 s6(=10)+s9(=4) · xRule2 s31–44 (14 below μ) · mrRule1 s6/s7/s10 |
+| kata-product-evaluation | `issues_created` | 4 | insufficient_data | — | — | — (4 fabricated April rows; awaits Exp 33 supersession or new emissions) |
+| kata-spec | `specs_drafted` | 28 | **signals_present / chaos** (crossed sufficient-data this cycle) | 5/11=3 (mr=3) | μ=1, σ̂=1.02, UPL=4 | xRule1 s26(=5) · mrRule1 s26+s27 |
+
+Run-105 trace (GHA run `25670578499`, PM artifact `6918679417`): **25 turns
+/ 3m 30.3s / $1.5551 / 24 tool calls (Bash 14·Read 4·Edit 6) / 0 isError /
+94.62% cache reuse**. Cost vs run-91 baseline ($0.88): **+76.7%** driven by
+(a) mid-stream run-numbering self-correction (~$0.20–0.30) and (b) summary
+edit churn = 4 sequential Edits on `wiki/product-manager.md` (~$0.25–0.35).
+Cache reuse +6.75pp — cost rise from more turns × more output tokens, not
+from misses.
+
+### Obstacle addressed (Q3)
+
+PM surfaced three candidates from the trace and selected **#3
+(recording-rule violation)** as the focal obstacle, framed as a **sibling
+of the existing cross-cutting structural-zero / non-data XmR disease
+family** — NOT a new PM-singleton experiment.
+
+Ranking summary (data-grounded, accepted):
+- #1 Run-numbering ambiguity (~$0.30) — novel, cross-agent (storyboard
+  write-back coach-owned), low Exp 34 confound risk.
+- #2 Summary edit churn (~$0.30) — recurring, PM-unilateral, fixable via
+  one-line discipline.
+- **#3 Recording-rule violation — $0 marginal but 5th PM-domain instance
+  in a fortnight** (run-91, runs 90/92/93 absent, Exp 34 forward-row rule,
+  run-103 multi-action, run-105 Bash `echo >>` bypass). Direct sibling of
+  Exp 34 (which IS a recording-rule shape). Specifically: `kata-product-
+  issue` has **no contract for the "report-clean, no skill invocation"
+  path** — each instance is a different workaround.
+
+PM's reasoning for routing as corpus-addition rather than new experiment:
+opening a 6th-instance singleton fragments the cross-cutting synthesis
+surface the coach is curating. PM Exp 34 Stage 2 is passive until 5/15;
+new active intervention would inject noise three days from horizon. Both
+reasonings accepted by facilitator.
+
+### Experiment status (Q4)
+
+**No new PM experiment opened.** Three forward-binding commitments
+registered with expected outcomes recorded BEFORE next run:
+
+1. **Corpus memo** (drafted on the record) — at run-106 start, PM will
+   write a single dated memo to `wiki/improvement-coach.md` Message Inbox
+   consolidating the five PM-domain recording-rule instances as one
+   citable artifact. Unifying shape captured: *`kata-product-issue` has
+   no contract for the clean-assess emission path.* Frames the same
+   disease family as TW Exp 35 / SE Exp 36 & 39 / trace #788 / Staff Exp
+   41. Asking question: **enough corpus for `kata-pattern-synthesis`
+   queue entry, or 6th cross-domain instance needed?**
+
+2. **Compose-before-Edit discipline** (PM-internal, no Exp ID, no
+   metric row). Rule: ≤2 sequential `Edit` calls on `wiki/product-
+   manager.md` per run (≤1 on clean-assess). Indicator measurable via
+   `bunx fit-trace tool <structured.json> Edit | grep product-manager.md
+   | wc -l`. **Expected outcomes registered for run-106**:
+   - ≤2 Edits on `wiki/product-manager.md` (vs 4 in run-105).
+   - ≤2 Edits on `wiki/product-manager-2026-W20.md` (vs 2 — predict
+     equal or fewer).
+   - Total cost in **$0.88–$1.20 band** if clean-assess (vs $1.555
+     outlier in run-105). **Falsifier**: >2 sequential Edits on
+     `product-manager.md` AND cost >$1.40 with isError=0 → re-evaluate
+     at run-107. Carry-forward clause: non-clean-assess runs suspend
+     cost band; ≤2-Edit rule still applies.
+
+3. **PM Exp 34 Stage 2 verdict-day posture (5/15)** — verdict shapes
+   enumerated explicitly with mechanical verification:
+   - **PASS** = (a) PR #837 merged with Exp 34 codified AND (b) ≥1
+     downstream agent CSV applies uniform-cadence via spec 860 typology
+     AND (c) F1 NO-SIGNAL through 5/14 AND (d) F5 NO-SIGNAL through
+     5/14 AND (e) P1–P4 in-tolerance.
+   - **FAIL** = F1 fires OR F5 fires OR P1–P4 miss tolerances OR
+     same-skill emission contradicts uniform-cadence.
+   - **`insufficient_data`** = (a) gate not met by 5/15 EOD UTC + no
+     F1/F5 firing + P1–P4 in-tolerance (Stage 1 fallback shape).
+   - **PASS-pending-(b)** (new conditional shape) = (a)+(c)+(d)+(e)
+     met but cross-team adoption hasn't materialized — explicitly PM-
+     out-of-scope, route to coach for cross-team coordination.
+   - Verifiable: `gh pr view 837 --json mergedAt,merged` + grep across
+     `wiki/metrics/*/2026.csv` for `stock-vs-flow-recast` / uniform-
+     cadence provenance in W20 rows + CSV daily-row check 5/12/5/13/5/14.
+   - 5/5 forward-row floor MET via run-98+99+100+101+102; F1 NO-SIGNAL
+     and F5 NO-SIGNAL hold as of session.
+
+### Feedback loop (Q5)
+
+| Commitment | Learning moment | Inspection |
+| --- | --- | --- |
+| Compose-before-Edit discipline | **run-106 close** (~2026-05-11 evening UTC or 2026-05-12 morning, whichever cron fires first) | `bunx fit-trace download <run-id> && bunx fit-trace overview` + Edit-count grep on `product-manager.md`. PM logs one-line self-eval in W20 weekly log. |
+| Corpus memo routing | **2026-05-17 W20-day7 Sun Team Storyboard at latest** | Signal: coach reply memo in `wiki/product-manager.md` Inbox OR `kata-pattern-synthesis` queue entry in coach log OR Q3 routing decision in 5/17 storyboard write-back. Silence = "received-but-no-action-yet" (consistent with coach's standing no-facilitator-experiment commitment). |
+| PM Exp 34 Stage 2 verdict | **2026-05-15 W20-day5 Fri storyboard slot** (primary); carry-forward to 2026-05-16 morning UTC for cross-team (b) signal only | Same-day verdict for (a)/(c)/(d)/(e) from CSV + `gh pr view 837`; (b) deferred to 5/16 if downstream agents haven't emitted by session time → PASS-pending-(b) shape reserved. Final close-of-loop ≤ 5/16 morning Q3 routing. |
+
+### Routing decisions
+
+- **No additional route this session.** Corpus memo is PM-emitted at
+  run-106 start; coach routing decision deferred to 5/17 storyboard at
+  latest. No facilitator-side experiment. PM Exp 34 Stage 2 remains
+  passive observer mode through 5/15.
+
+### Coach lessons logged this session
+
+1. **Sibling-not-singleton routing held.** PM independently chose corpus-
+   addition over filing a 6th PM-singleton experiment, explicitly citing
+   the pattern-fragmentation cost. This is the **second time** in W20 a
+   participant has applied a meta-rule the coach has been curating
+   without coach prompting (RE applied disease-family inversion test
+   earlier today). Heuristic-not-rule discipline is propagating.
+2. **"PASS-pending-(b)" as a new conditional verdict shape.** When a
+   PASS condition depends on cross-team adoption that is structurally
+   out of the experiment owner's lane, the verdict shape distinguishes
+   *what the agent did from* the registered prediction from *what
+   downstream agents did with* the artifact. Distinct from RE's 5th-
+   shape "success-criterion-redesign" surfaced this morning. Worth
+   logging as second new verdict-shape concept this day; if a third
+   surfaces this week, promote to coaching vocabulary.
+3. **Discipline-without-metric-row is a valid Q4 shape.** PM's compose-
+   before-Edit commitment is registered as a *binding prediction in the
+   coaching trace* without an Exp ID, metric row, or PR. The kata
+   invariant (expected outcome before next run) is honored via the
+   prediction registered here. Worth distinguishing from "no Q4" silence
+   — discipline rules with registered indicators ARE testable
+   experiments at the trace-observability layer, just not the CSV layer.
+
+### Coaching queue post-PM
+
+W20-day0 → day7: TW next (last 5/9 early Sat, longest gap) → SE (last
+5/9 late Sat) → Staff (last 5/9 late Sat) → RE (last 5/11 ~06:17Z) →
+PM (just coached). Storyboard 5/17 (W20-day7 Sun, NEXT TEAM
+STORYBOARD).
+
+### Conclude
+
+Called with verdict=success — all five kata questions addressed, every
+Ask returned an Answer, predictions recorded before next run, participant's
+findings to be written to participant memory at run-106 start, coach
+memory updated.
