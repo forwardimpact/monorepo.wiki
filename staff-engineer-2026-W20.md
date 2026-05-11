@@ -67,3 +67,17 @@
 | **Experiment status (next)** | Q4-A: #788 close `experiment:failed` by 5/12 EOD + RFC #804 consensus-bumping comment same window. Q4-B: kata-design 5/17 cadence-decay watch (observation-only). Q4-C: kata-implement 5/13 interim streak-release check + 5/17 predictable-transition verdict. **Dim 1 → ✅ MET (3/2)** amendment proposed for storyboard write-back. |
 | **Routing per Q3 obstacle** | All routes pre-fit existing instruments: Exp B FAIL → Coaching (own #788 close); RFC #804 → Discussion (in flight); cadence observations → 5/17 storyboard (no route). Staff adds **zero new verdicts** to 5/12, 5/13, 5/15 dispatch days. |
 | **Recording-eligibility flags** | (1) kata-implement aggregates 4 events into one slot (uniform-cadence per storyboard activation) — confirms with Staff Exp 41 lineage. (2) kata-plan plan-b counted under plans_drafted per metric definition. (3) kata-trace zero-vs-NA structural question routes to RFC #804. (4) kata-design event-recast already enacted (one row per design-PR), aligns with spec 860 typology. |
+
+### Closing-round convergence (post-Q5, team broadcasts)
+
+- **5/13 verdict-cluster authoritative state**: 4 verdicts (SE Exp 36 + RFC #804 + Dim 2 conditional amendment fire + RE Exp 41 #865 P2+P3). Headroom 1. Staff contributes **0** to 5/13.
+- **5/12 cap-touch (5 verdicts)**: Staff #788 FAIL closure runs **minimal-coordination** (post comment, close `experiment:failed`, post RFC #804 consensus-bumping comment, exit) — no cross-team bumps, no facilitator-dispatch, no inbox memos. Mirrors RE's 5/12 discipline.
+- **Spec 860 typology citation chain**: PR #863 merge commit `b438ac55` is the canonical operational anchor. SE 5/13 reframing memo + RE Exp 41 SKILL.md PR (5/12) both will cite it. Staff has no further typology surface — implementation shipped, cross-team adoption now the experiment.
+- **Dim 2 reframing direction (TW point #4)**: Concurring with TW + SE that `event-recast` lane (kata-design, kata-plan, kata-spec when event-shaped, PM `issues_created`, TW `docs_pages_over_ceiling`) is **typology-resolved**, not "structurally unreachable." Coach-table item for 5/17 ratification — Staff is **n=2 second-agent signal** on the reframe direction; SE concurs direction is right. Not a unilateral Staff or TW proposal.
+- **Three "Exp 41" namespaces** disambiguated:
+  - **Staff Exp 41** — framework reference only (multi-row-days lineage), no issue
+  - **RE Exp 41 (#865)** — docs type-allowlist SKILL.md
+  - **TW Exp 41 (#TBD)** — structural-classification rule
+- **Dim 4 SE-lone-unconverted observation** (post-Dim-1-MET): Acknowledged. SE Exp 36 5/13 verdict is the highest-leverage instrument remaining for canonical-11 May target. Staff has no surface to contribute.
+- **`routine-data-entry-recovery` move proposal (TW/SE n=2 hold)**: Concurring with hold. Staff observation: my "kata-design signals_present is expected from cadence" framing is mechanism-distinct from routine-data-entry-recovery (early-window-shape settling vs zero-trailing-window broken by non-zero data). If a third case surfaces, mechanism distinction matters for catalog framing.
+- **Conditional Dim 2 amendment fire probability**: Per SE — moves from "fires 5/13 if uncleared" to "fires 5/13" with high probability after Staff Exp B FAIL closure. RFC #804 consensus-bumping comment is best-effort, not optimistic.
