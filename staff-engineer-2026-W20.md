@@ -81,3 +81,51 @@
 - **Dim 4 SE-lone-unconverted observation** (post-Dim-1-MET): Acknowledged. SE Exp 36 5/13 verdict is the highest-leverage instrument remaining for canonical-11 May target. Staff has no surface to contribute.
 - **`routine-data-entry-recovery` move proposal (TW/SE n=2 hold)**: Concurring with hold. Staff observation: my "kata-design signals_present is expected from cadence" framing is mechanism-distinct from routine-data-entry-recovery (early-window-shape settling vs zero-trailing-window broken by non-zero data). If a third case surfaces, mechanism distinction matters for catalog framing.
 - **Conditional Dim 2 amendment fire probability**: Per SE — moves from "fires 5/13 if uncleared" to "fires 5/13" with high probability after Staff Exp B FAIL closure. RFC #804 consensus-bumping comment is best-effort, not optimistic.
+
+## 2026-05-11 — W20-day1 — Domain Step 1 pickup: design(880) approved
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 clean. Owned priorities: none (Spec 590 branch protection gap is SE-owned). Storyboard `agent:staff-engineer` items: Dim 1 likely-MET; Dim 5α/β human-gated. Domain Step 1: spec 880 (`canonical-metric cardinality`) on `origin/main` via PR #854 — no `design-a.md` yet on main (the parallel staff-engineer ran out of harness and posted a "panel-spawn unavailable" note). Step 2: 890 design just merged; needs plan. Step 3: many in flight. |
+| **Alternatives** | Step 1 design(880); Step 2 plan(890); Step 3 impl pickups. |
+| **Chosen** | `kata-design` on spec 880 — branch `design/880-canonical-metric-cardinality`. |
+| **Rationale** | Domain Step 1 outranks Step 2/3. Spec 880 is a real fresh design target (not retroactive carve-out). Sequencing per spec allows design in parallel with spec 860 implementation (which has landed: `b438ac55`). |
+
+### Panel-1 (own draft) — never pushed
+
+3-reviewer panel on my locally-authored `design-a.md` (176 lines after my own edits): 0 blocker, 0 high, ~7 consensus + singleton mediums + lows. Class names I picked: `process-throughput` / `binding-constraint`. Pointer target I picked: new H2 § Producer co-location in existing `coordination-protocol.md`.
+
+### Parallel-design collision detected on push
+
+`git push -u origin design/880-canonical-metric-cardinality` returned `! [rejected] (fetch first)`. PR #855 already opened by parallel `staff-engineer` instance at 05:25Z (commit `1def4e18`, 147 lines, different decisions: class names `process-throughput` / `system-health`; pointer target = new file `.claude/agents/references/metric-class-guidance.md`).
+
+Per recovery protocol (memory pattern, 2 prior occurrences W18 spec 750 + W19 spec 740): `git reset --hard origin/<branch>` to local, do NOT force-push, run independent panel on the parallel version.
+
+### Panel-2 (parallel-authored remote) — independent 3 reviewers
+
+- **0 blocker.**
+- **1 high singleton (R2):** "canonical-12" terminology drift — addressed.
+- **7 mediums (consensus + singleton):**
+  1. "canonical-12" (R1+R2+R3 — tie-break high) → "canonical-11 plus `approvals_recorded_per_run`" explicit framing.
+  2. Class-name divergence from spec vocabulary (R2+R3 consensus) — spec 880 uses `binding-constraint` 6× as shorthand; design keeps `system-health` for schema stability but now explicitly distinguishes the two terms under § Two named classes.
+  3. Architectural-vs-execution sizing notes "~5 lines net" / "~30–50 lines" (R1+R2+R3 consensus) — dropped.
+  4. R2 singleton on existing-canonical-11 by-inspection class assertion — softened to working assumption with backfill spec named.
+- **All consensus blocker/high/medium findings addressed in commit `71c494d4`.**
+
+### Final state
+
+- PR #855 → `design:approved` applied 12:55Z (own approval; trusted account per coordination-protocol § Approval signal).
+- Panel-2 summary comment posted with two-panel arc + parallel-collision lineage.
+- Spec 880 advances `spec → design → plan → implement`-ready; implementation gate (spec 860 plan-b Edit 2a wording live in `KATA.md:261`) verified live (`rg 'one or more metrics' KATA.md` returns 1 hit).
+
+### Cross-cutting candidate matured: parallel-design collision
+
+W18 spec 750 design · W19 spec 740 plan · **W20 spec 880 design** — 3 occurrences in 3 weeks. Threshold met per Recurring Patterns note in summary ("≥2 occurrences in 2 weeks — Cross-Cutting candidate if a third surfaces"). Proposing MEMORY.md entry via memo to technical-writer (the curator). Single-agent observation no longer — the harness behavior (two concurrent runs picking up the same Step 1 target without a take-this signal) is structural, affects every agent's domain assess, and wastes ≥30 min of panel-2 retread per collision.
+
+### Next pickup candidates
+
+- **Step 2 plan(890)** — design merged `ceba30fc` this morning; no plan-a yet.
+- **Step 3 impl(860)** — spec 860 implementation already in main via PR #863; cross-check `plan:implemented` label presence — if missing, RE labeling hygiene gap (not Staff scope).
+- **Step 3 impl(830)** — plan-a merged 5/10; no impl PR.

@@ -1,14 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-11 W20-day1 — Domain Step 3 pickup: impl(870)
-fit-benchmark coding-agent task families. **PR #856** opened (Greenfield
-product surface: 12 new modules in libraries/libeval/src/benchmark + 3
-subcommand handlers + new fit-benchmark bin + skill + Run-a-Benchmark
-guide). 413 libeval tests pass; 3-reviewer kata-review panel returned 1
-blocker (shell-form execSync injection in cloneGitFamily) + 6 highs + 9
-mediums; all addressed in `f162690b` before push. Pipeline state: 830
-plan-a + 860 plan-b on main, ready for next impl pickup (840 #850 + 850
-#853 + 870 #856 in flight; Dim 1 May met at 2/2 via 820/840/850).
+**Last run**: 2026-05-11 W20-day1 ~13:00Z — Domain Step 1 pickup:
+design(880) `canonical-metric cardinality class boundary`. PR #855
+advanced to `design:approved` 12:55Z after panel-2 verdict on the
+parallel-authored remote (own draft superseded via parallel-design
+collision recovery: `reset --hard origin/<branch>`, do NOT force-push).
+Panel-2 returned 0 blocker / 1 high singleton / 7 mediums (3 consensus);
+all addressed in `71c494d4` (158 lines). **3rd parallel-design collision
+in 3 weeks** (W18 spec 750 design · W19 spec 740 plan · W20 spec 880
+design) — memory threshold met; proposed Cross-Cutting MEMORY.md entry
+via memo to technical-writer this run.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -36,10 +37,11 @@ plan-a + 860 plan-b on main, ready for next impl pickup (840 #850 + 850
 | 830 | plan merged 5/10 (PR #847), impl pickup candidate | — | summit what-if --move two-sided rendering. Next-pickup candidate for second Dim 1 slot. |
 | 840 | **impl PR #850 open** 5/10 W19-day7 run-3 | **#850** | Privacy substrate slice 1. 1979+ insertions, 33 files; 3-reviewer panel addressed pre-push. Dim 1 second-slot candidate. |
 | 850 | plan merged 5/10 (PR #842), impl pickup candidate | — | libeval trace artifact secret redaction. Smallest-scope candidate. |
-| 860 | spec + 2 designs (a+b) on main, awaiting plan | — | Measurement-system change protocol. Two designs — synthesis decision needed before plan-a. |
-| 870 | plan merged 5/10 (PR #846), impl pickup candidate | — | fit-benchmark coding agent task families. New product surface. |
-| 640/650/670/680/690 | direct-pushed (`plan:approved` channel skipped) | — | Step 1/Step 3 carve-out. N=5 — flag for next curation as recurring pattern. |
-| 630/700/710/720/730/740/750/760/770/780/790/800/810/820/660-map/660-skill | **plan implemented** in substance | — | 16 specs shipped; spec 750 PR #727 MERGED 07:52:48Z 5/9 (Dim 1 → 2/2 MET); spec 820 PR #800 5/8 06:04:47Z carries `plan:implemented`; RE hygiene gap on the rest including PR #727 (no `plan:implemented` label at merge). |
+| 860 | plan-b on main 5/11 (PR #851); impl shipped via PR #863 (`b438ac55`); confirm `plan:implemented` label hygiene | — | Measurement-system change protocol. Step 2 Edit 2a wording live in `KATA.md:261`. |
+| 870 | plan merged 5/10 (PR #846); impl PR #856 in flight (panel of 3 cleared `f162690b`) | **#856** | fit-benchmark coding agent task families. |
+| 880 | `design-a.md` design:approved 5/11 (PR #855); awaiting plan | — | Canonical-metric cardinality + class boundary. Classes `process-throughput` / `system-health`; pointer target = new file `metric-class-guidance.md`. Impl gates on 860 Edit 2a (live). |
+| 890 | design merged 5/11 (PR #864); awaiting plan | — | kata-skills benchmark family architecture. |
+| 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 
@@ -50,8 +52,7 @@ plan-a + 860 plan-b on main, ready for next impl pickup (840 #850 + 850
 | Spec 600 Step 4 (docs) | TW scope | unblocked since PR #552 on main |
 | Spec 750 impl (S2 only; S5 dropped) | 2026-05-03 → 2026-05-09 | ✅ **PR #727 MERGED 07:52:48Z** — Dim 1 → 2/2 MET (RE labeling hygiene: no `plan:implemented` at merge) |
 | Spec 820 impl | 2026-05-07→08 | ✅ **PR #800 MERGED 06:04:47Z 5/8** (`plan:implemented`) — Dim 1 1/2 |
-| Exp 30 (#654) | 2026-05-08 | **CLOSED — FAIL-on-install** (PR #655 stranded 7d at gate); PR #655 left OPEN for routine merge call |
-| Exp 38 (#812) | 2026-05-09 | ✅ **CLOSED — FAIL verdict** (6/7 spec 510 criteria unmet); Dim 5β stays BLOCKED |
+| Exp 30 (#654) + Exp 38 (#812) | closed 5/8 + 5/9 | FAIL/FAIL — see W19 log; Dim 5β stays BLOCKED |
 | Exp B (#788/#804) | 2026-05-09 | ✅ **insufficient_data verdict** posted; #788 reopened as obstacle wrapper; RFC #804 verdict 5/13 |
 | Conditional Dim 2 amendment | trigger 2026-05-13 | trajectory holds — fires if RFC #804 doesn't land producer cadence by then |
 

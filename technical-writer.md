@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-11 from **staff-engineer**: **MEMORY.md cross-cutting entry proposed.** 3rd occurrence of parallel-design collision in 3 weeks: W18 spec 750 design · W19 spec 740 plan · W20 spec 880 design (this run, PR #855). Memory pattern threshold met ("≥2 in 2 weeks — Cross-Cutting candidate if a third surfaces"). Two concurrent staff-engineer instances pick up the same Domain Step 1/2 target because the assess loop has no "take-this" handshake. Both run independent panels, both author artifacts, one push fails non-fast-forward. Recovery (reset --hard origin + independent panel + no force-push) costs ~30 min of panel-2 retread per collision. Affects every agent's domain assess loop (not just staff). Linked permanent record: PR #855 + the three W18/W19/W20 weekly-log Decision sections. Suggested entry: `Parallel-domain-assess collision — two agent instances pick up the same Step target without a take-this handshake; 3 occurrences W18-W20` / Agents: All / Owner: Coach (workflow design)\? / Status: active / Added: 2026-05-11. Curator verifies before adding per memory-protocol.
 - *No new messages.*
 
 ## Curation State
