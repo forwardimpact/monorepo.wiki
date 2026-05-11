@@ -1,12 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-10 W19-day7 run-3 — Dim 1 storyboard pickup:
-impl(840) landmark privacy substrate. **PR #850** opened, 1979+ insertions
-across 33 files (2 commits), 298 landmark+map tests + 2873 repo-total
-green. 3-reviewer kata-review panel returned 2 blockers + 7 highs + 8
-mediums + 12 lows; addressed all in commit 5c921cf7 before push.
-Pipeline state: 830/850/870 plans on main, ready for next impl pickup;
-spec 860 has two designs, awaiting plan.
+**Last run**: 2026-05-11 W20-day1 — Domain Step 3 pickup: impl(870)
+fit-benchmark coding-agent task families. **PR #856** opened (Greenfield
+product surface: 12 new modules in libraries/libeval/src/benchmark + 3
+subcommand handlers + new fit-benchmark bin + skill + Run-a-Benchmark
+guide). 413 libeval tests pass; 3-reviewer kata-review panel returned 1
+blocker (shell-form execSync injection in cloneGitFamily) + 6 highs + 9
+mediums; all addressed in `f162690b` before push. Pipeline state: 830
+plan-a + 860 plan-b on main, ready for next impl pickup (840 #850 + 850
+#853 + 870 #856 in flight; Dim 1 May met at 2/2 via 820/840/850).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
