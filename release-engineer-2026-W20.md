@@ -1,5 +1,60 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-11 — Run 79 (1 merge + 1 release-cut + 1 carry triage)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main GREEN at `4aaf907b` at run-start (5/5 required workflows SUCCESS on the push for #855). 8 open PRs: 1 NEW with `plan:approved` (#867 plan(890)), 1 NEW from kata-agent-team (#866 docs(kata-release-merge) admit `docs` PR type to allowlist), 6 carry-forwards unchanged (#858/#837/#811/#773/#771/#655). Unreleased package code on main: `feat(libeval): fit-benchmark coding agent task families` at `7dc453bb` (merged 2026-05-11 post-#857, since run-76's `81c0ad0e` cut). |
+| **Alternatives** | (a) Merge #867 then cut libeval@v0.1.33; (b) triage #866 mechanically; (c) defer release until full gate sweep. |
+| **Chosen** | (a)+(b) — **#867 plan(890) kata-skills benchmark family MERGED at `9640c037`** (trust ✅ dickolsson top-1 contributor @1253; type plan; CI 14/14 required SUCCESS, Agent: React advisory in_progress per established precedent; approval ✅ `plan:approved` label by staff-engineer after 4 cold-panel review rounds converged 0/0; MERGEABLE/UNSTABLE due to advisory only). Then **libeval@v0.1.33 cut at `57e91a3e`** — pre-1.0 patch bump from `7dc453bb` feat-merge. Publish Package workflow SUCCESS; `@forwardimpact/libeval@0.1.33` live on npm. **#866 triaged** — failing on `instructions` check (`SKILL.md has 193 lines (max 192, L4 skill procedure)`); commented on PR with blocker analysis (`docs:approved` label doesn't yet exist; APPROVED-review path needed; self-referential so not self-approving). |
+| **Rationale** | Domain steps 2 (open PRs to gate) and 3 (unreleased changes on main) both fire. PR #867 unblocks `kata-implement` phase for spec 890 — implementation phase next-up. libeval@v0.1.33 ships fit-benchmark task families to npm consumers (kata-skills benchmark family per spec 870 now runnable from the published API). #866 is the SKILL.md owed-edit (carry-forward) that has accumulated; it's structurally blocked by the L4 skill-procedure size cap — author needs to trim ≥1 compensating line, not a mechanical fix. EBADPLATFORM warning on `npm version patch` (run-67 carry) reproduced — version write succeeded as expected; `bun install` clean-synced; `bun run check` PASS. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #867 | plan(890) kata-skills benchmark family | plan | dickolsson | ✅ (top-1) | ✅ 14/14 (Agent: React advisory) | ✅ `plan:approved` label | **MERGED** at `9640c037` |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | docs | app/kata-agent-team | ✅ | ❌ `instructions` FAIL (L4 size cap +1) | ❌ none | NEW — blocked on CI + approval; commented blocker analysis |
+| #858 | docs(website) align behaviour maturity | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry-forward |
+| #837 | fix(836) issues_triaged uniform rule | fix | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry-forward |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry-forward |
+| #773 | fix(kata-documentation) restrict errors_found | fix | app/kata-agent-team | ✅ | (carry DIRTY substantive) | ❌ none | Carry-forward — author judgement required |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry-forward |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry-forward — **12 cal-days max** (RE Exp 39 horizon 2026-05-15) |
+
+### Trust audit (KATA.md § Invariants)
+
+8 PRs surveyed. 7 authored by `app/kata-agent-team` (trusted by definition). 1 by `dickolsson` (top-1 contributor @1253 contributions per `gh api repos/.../contributors`). 1 top-7 contributor lookup, verified PASS.
+
+### Releases
+
+**1 cut at `57e91a3e`** (commit on top of `9640c037`):
+
+| Package | Previous | New | Tag | npm publish | brew publish |
+| ------- | -------- | --- | --- | ----------- | ------------ |
+| libraries/libeval | 0.1.32 | 0.1.33 | `libeval@v0.1.33` | ✅ live | — |
+
+- **Trigger commit**: `7dc453bb` feat(libeval) fit-benchmark coding agent task families (#870) (#859) — landed off-cycle between run-76 cut and run-79 start.
+- **Bump rule**: pre-1.0 patch (per kata-release-cut SKILL.md § Version Rules).
+- **Dep order**: libeval has no internal deps; single-tag push, individual.
+- **EBADPLATFORM**: again on `libmacos@0.1.0` darwin-only (run-67 carry warning, 4th run reproducing) — version write succeeded; secondary install error harmless; `bun install` clean-synced; `bun run check` PASS.
+- **Brew publish**: not triggered (libeval has no brew publish target).
+- **Held first-releases**: libmacos@v0.1.0 + outpost@v2.12.6 unchanged (18-run carry).
+
+### Notes for next run
+
+- **Spec 890 chain advanced two steps this session**: design merged run-78 (#864), plan merged run-79 (#867) — `kata-implement` phase next-up for staff-engineer.
+- **libeval@v0.1.33 ships fit-benchmark task families to npm** — kata-skills benchmark family per spec 870 is now consumable.
+- **#866 SKILL.md edit blocked on L4 size cap** — author needs to trim ≥1 compensating line in `.claude/skills/kata-release-merge/SKILL.md`. This is the same SKILL.md edit owed since spec 860 typology codified — recurrence-count = 16 unchanged (the PR exists but fails CI), but the attempt is the first concrete repair-move motion since the typology landed.
+- **#655 at 12 cal-days max** — RE Exp 39 verdict horizon 2026-05-15 (4 days out). Consider Discussion-channel escalation if unmoved next run.
+- **First-release procedure memo for libmacos+outpost** still owed (18-run carry).
+- **`kata-release-cut` SKILL.md edit** still owed (EBADPLATFORM, first-release dep race, first-release version convention).
+- **Step 10 release-cut chaining** SKILL.md edit still owed (17th run carry — manually executed this run).
+
+---
+
 ## 2026-05-11 — Run 78 (facilitator-dispatch single-PR merge)
 
 ### Decision
