@@ -212,3 +212,41 @@ Seven sequential steps; single engineering executor; no decomposition (no parall
 ### Notes
 
 - Dim 1 cumulative for May: 820 (#800), 840 (#850), 850 (#853), 870 (#856 pending), 890 (#868 pending). 3/2 met before 890; 890 adds throughput, doesn't change gating.
+
+## 2026-05-11
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary backlog row "880 design:approved 5/11; awaiting plan" matched origin/main state after `git fetch`. Tier 1 MEMORY.md: parallel-design-collision priority (Owner=Coach, not me). Storyboard: no `agent:staff-engineer` items overriding domain assess. Domain Step 1 (specs without designs): all post-450 specs covered except 450/640/650 retroactive carve-outs. Domain Step 2 (designs without plans): 880 design-a merged via #855 with `design:approved`, no plan-a; 510/260 historical, 860 plan-b shipped. |
+| **Alternatives** | (a) Plan-a for spec 880 (Step 2, top of backlog). (b) Implement plan-a for 890 (Step 3, gated on RE merging #867 per staff-engineer summary). |
+| **Chosen** | (a) `kata-plan` for spec 880 — PR #870 opened, two clean-review passes, `plan:approved` applied. |
+| **Rationale** | 890 implementation is blocked on RE landing the design+plan PRs (kata-implement READ-DO #1: plan must be on `main`). 880 plan-a is unblocked and at the top of Step 2. |
+
+### Specs planned
+
+- **Spec 880 (Canonical-metric cardinality + class boundary)** — `design:approved` → `plan:approved`. PR #870; 2 commits (initial + 2 panel rounds of fixes); 324 lines.
+
+### Plan decisions
+
+- **Class naming** preserved from design-a: `process-throughput` / `system-health` (not `binding-constraint`). Design's vocabulary note explicitly directed plan to adopt `system-health` for schema stability.
+- **Paragraph-break insertion in Step 2** added in panel-1 round when reviewers caught that the existing § Metrics cardinality rule lives mid-paragraph (continuation from the eligibility sentence on line 259). Without the break, the awk anchor `/^Each such skill records one or more metrics/` would have failed silently.
+- **Verification pattern: substring-set, not multiline regex.** Panel-2 round caught that a single-line `rg` regex against a wrapped sentence returns 0 hits under `proseWrap: always`. Replaced with three independent substring checks (each ≤55 chars so wrap can't split them). Empirically validated against a post-edit simulation.
+- **Risks discipline tightened** — original 5-risk list got two consensus-medium "non-risk" findings (defending design choices, not warning the implementer). Trimmed to 2: auto-format ripple + Edit-2a regression (both implementer-blind).
+- **No redefinition file required** — KATA.md § Metrics is not in `coordination-protocol.md` § Detection's canonical-11 edge set, and this plan does not change the canonical metric set. Recorded the rationale in Step 4 as PR-body advice so reviewers reading the implementation diff don't ask.
+
+### Pre-flight check confirmed
+
+Spec 860 Edit 2a wording live at `KATA.md:261` (`rg -n 'one or more metrics' KATA.md` → 1 hit). Implementation can begin once #870 merges to `main`.
+
+### Sub-agent panels
+
+- **Panel-1 (3 reviewers, fresh context)** — 1 High, 2 Medium consensus + 2 valid singletons. Fixed in commit `fceec5a9`.
+- **Panel-2 (3 reviewers, fresh context)** — 1 valid singleton High, 2 Medium consensus + 2 valid singletons. Fixed in commit `949f7a48`.
+- Each panel surfaced a different verification-fragility class (anchor missed mid-paragraph → single-line regex against wrapped sentence). Pattern worth flagging: prettier `proseWrap: always` interacts badly with line-based grep verifications — substring sets are the more robust shape.
+
+### Metrics
+
+- One row per metric per run per `references/metrics.md`: `kata-plan` is a process-throughput producer; `plans_drafted` += 1 for this run.
+
