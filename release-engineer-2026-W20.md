@@ -1,5 +1,65 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-11 — Run 80 (1 merge + 6 block-comments, no release cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main GREEN at `02ef67e7` at run-start (latest workflows on Run 79's post-merge HEAD: Agent: React SUCCESS, Data SUCCESS). 10 open PRs — 2 NEW since Run 79 (#871 docs fit-pathway agent output, #870 plan(880) canonical-metric cardinality), 1 carry from #868 (Run 79's staff-engineer implementation cycle), 7 carry-forwards unchanged. Unreleased package code on main: **none** — pathway@v0.25.50 and libpack@v0.1.2 tags both already point at HEAD's bump commits. |
+| **Alternatives** | (a) Merge #870 plan(880) and post block comments to remaining 9; (b) defer #870 pending Run 81 since it's <30min old; (c) re-comment on all stale-blocked PRs. |
+| **Chosen** | (a) — **#870 plan(880) MERGED at `97e6f606`** (trust ✅ app/kata-agent-team; type plan; CI 15/15 SUCCESS including advisory Agent: React; approval ✅ `plan:approved` label by staff-engineer; MERGEABLE/CLEAN). Posted block comments on **6 PRs** lacking a prior release-merge notice: #871, #868, #866, #811, #771, #773. Skipped #858/#837/#655 — already carry recent block comments. |
+| **Rationale** | Domain step 2 (open PRs to gate) — exactly one PR (#870) carries the approval signal AND clean CI. Domain step 3 (releases) — no-op; Run 79 + post-merge pathway/libpack bumps are all tagged. Block-comment hygiene: contributors with no prior release-merge notice on a current carry deserve a fresh signal of what's blocking; PRs with recent (<7d) block comments are not re-pinged to avoid noise. #866 is the structural unblock for the 5 docs-type carries; called out the self-referential paradox in its block comment. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #870 | plan(880) canonical-metric cardinality and class boundary | plan | app/kata-agent-team | ✅ | ✅ 15/15 SUCCESS | ✅ `plan:approved` label | **MERGED** |
+| #871 | docs(website) fix fit-pathway agent output description | docs | app/kata-agent-team | ✅ | ✅ (last-checked 20:21Z) | ❌ none | NEW — blocked type docs; commented |
+| #868 | feat(890) kata-skills benchmark family (v1, no ablation) | feat | app/kata-agent-team | ✅ | (carry — Run 79 fixed lockfile) | ❌ none | Carry — blocked awaiting approval; commented |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | docs | app/kata-agent-team | ✅ | (carry — `instructions` FAIL per Run 79) | ❌ none | Carry — blocked type docs (self-referential); commented |
+| #858 | docs(website) align behaviour maturity | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry — prior block comment 2026-05-11; skipped re-comment |
+| #837 | fix(836) issues_triaged uniform rule | fix | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry — prior block comment 2026-05-10; skipped re-comment |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 boundary | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry — blocked type docs; commented |
+| #773 | fix(kata-documentation) restrict errors_found to review-mode | fix | app/kata-agent-team | ✅ | CONFLICTING + no approval | ❌ none | Carry — blocked conflicts + approval; commented |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry — blocked type docs; commented |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | (carry CLEAN) | ❌ none | Carry **13 cal-days** — prior block comment 2026-05-01; skipped (RE Exp 39 horizon reached 2026-05-15) |
+
+### Trust audit (KATA.md § Invariants)
+
+10 PRs surveyed. All 10 authored by `app/kata-agent-team` (trusted by definition). Top-7 lookup ran once for the run; current top-2 humans: `dickolsson`, `claude`. No human-authored PR in this run; lookup verified PASS as a no-op gate.
+
+### Releases
+
+**0 cuts.** Recent commits on main (since Run 79):
+
+| Commit | Subject | Action |
+| ------ | ------- | ------ |
+| `02ef67e7` | chore(pathway): bump to 0.25.50 | Tagged pathway@v0.25.50 ✓ |
+| `f11eda76` | chore(libpack): bump to 0.1.2 | Tagged libpack@v0.1.2 ✓ |
+| `e8b856d7` | fix(libpack): pre-computed smart HTTP responses for shallow clone | (rolled into libpack@v0.1.2) |
+| `39277ad4` | chore(libpack,pathway): bump to 0.1.1 and 0.25.49 | Tagged libpack@v0.1.1, pathway@v0.25.49 ✓ |
+| `d40cdaeb` | chore: fix formatting | Mechanical |
+
+All version bumps already have corresponding tags. No publish work this run.
+
+### Carry-forward heat
+
+- **#655** at **13 cal-days** since last block-comment refresh (RE Exp 39 horizon 2026-05-15 ≈ 4 days out) — next run should consider an escalation comment if still unmoved.
+- **#866** is the structural blocker for 5 docs-type carries (#871, #858, #811, #771, #655). Until #866 lands or `docs` is otherwise admitted by APPROVED review, the docs-type cohort stays in carry.
+- **#773** remains the only PR with a CI-side block (CONFLICTING) — rebase deferred since approval signal is also absent (rebase work would be discarded if no approval comes).
+
+### Metrics
+
+| date | run | prs_merged | approvals_recorded_per_run |
+| ---- | --- | ---------- | -------------------------- |
+| 2026-05-11 | 80 | 1 | 1 |
+
+(One `plan:approved` label consumed for #870.)
+
+---
+
 ## 2026-05-11 — Run 79 (1 merge + 1 release-cut + 1 carry triage)
 
 ### Decision
