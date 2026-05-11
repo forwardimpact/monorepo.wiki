@@ -79,3 +79,18 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-105 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment; no new issues since run-104).
+
+## 2026-05-11 (run-106, scheduled)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 590 SE-owned; second entry (parallel-domain-assess collision) Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 landed earlier 5/11, observation window not yet open); P3=0 (untriaged-issue search returns `[]`). **L4** none. Noted PR #868 (`feat(890): kata-skills benchmark family v1 no ablation`) is the **implementation** of spec 890 (PR #861 merged in run-103), not a spec PR — outside PM gating. |
+| **Alternatives** | (a) Report clean and append metric row; (b) re-broach #829 Slice 2 spec writing (violates explicit 5/9 deferral); (c) author a memo about PR #837 (no new signal since run-101 PR comment); (d) survey other open PRs for product alignment outside PM gate (out of scope). |
+| **Chosen** | (a). Report clean. Append `issues_triaged=0` row. No skill invocation. |
+| **Rationale** | All four routing levels clean for PM action. Survey output is identical to run-105 modulo PR #868 surfacing (which is non-PM-gated implementation). Deferral commitment from 5/9 still binds. No memo prompt — Staff/RE channels not stalled on PM-side gating. |
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-106 scheduled` → `issues_triaged=0` (P3=0; #829 P2 deferred; PR #868 spec-890 implementation visible but outside PM gate).
