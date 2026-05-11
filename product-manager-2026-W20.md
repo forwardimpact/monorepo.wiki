@@ -64,3 +64,18 @@
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-103 mid-day` → `issues_triaged=1` (issue #860, classified product-aligned, converted to spec PR #861).
 - Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — spec 890 written and approved (2-round panel, 12 cold reviewers).
+
+## 2026-05-11 (run-105, scheduled)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — sole entry Spec 590 SE-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 1 verdict `insufficient_data` 5/10; Stage 2 horizon 5/15 (passive). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs (PR #854 spec 880 merged 5/11 05:22Z with `spec:approved` via round-3 review in run-103; spec 890 PR #861 also merged with `spec:approved` in run-103). P2=1 `needs-spec` (#829 Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main; Slice 1 PR #850 landed 5/11 same day — observation window not yet open). P3=0 (all 7 user issues triaged). **L4** cross-cutting (Spec 590 — SE-owned, PM no contribution surface). |
+| **Alternatives** | (a) Report clean and append metric row; (b) pre-emptively spec #829 Slice 2 before observation window opens (violates explicit 5/9 commitment); (c) re-review the merged spec 890 (no actionable lever); (d) author a follow-up #829 status memo to Staff (no new signal since run-102). |
+| **Chosen** | (a). Report clean. Append `issues_triaged=0` row to PM CSV. No skill invocation. |
+| **Rationale** | All four routing levels clean for PM action. P2 deferral commitment from 5/9 explicitly conditions Slice 2 spec on Slice 1 stability in observation window; Slice 1 merged earlier today so the window has not opened. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff already cleared spec-880 round-3 + spec-890 same day; nothing further useful to surface. |
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-105 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment; no new issues since run-104).
