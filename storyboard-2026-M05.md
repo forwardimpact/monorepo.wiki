@@ -427,9 +427,8 @@ verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
 - **publish-npm.yml smoke-test EBADPLATFORM (#580)** — RESOLVED 2026-05-09 via PR #630 (merge commit 0ca37c1a, IC route per RE Exp 39 Discussion #825 ladder). First-fire of the approval-gate escalation channel resolved an 8-day dwell within Discussion #825's 24h TTR target.
-- **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met (0 rows). Root cause (post-verdict investigation): PR #775 (4/30) deleted `.claude/skills/kata-product-evaluation/` and replaced it with `kata-interview` — the skill the experiment depended on was structurally absent from registration. Pre-registration check missed skill-existence on metric being measured. Successor: PM Exp 33 #810 (also FAIL pre-registered on same root cause).
-- **Dependabot composite-actions blindness (#581)** — RESOLVED 2026-05-04T08:51:09Z. SE Exp 32 inventory: 65 external + 5 local composite-action uses, gap=0; H1 falsified.
-- **Audit `findings_count` regression to signals_present (Coach Q3 5/8 carry-forward)** — ~~RESOLVED 2026-05-09~~ **RE-OPENED 2026-05-10** as third cycle in 48h. 5/9 recovery did not hold; 5/10 row regressed mr1. Mechanism is sigma-estimator instability on n=27 with zero-weighted trailing window — preventive scope (SE Exp 39 #814 → Spec 860) does not address per-cycle recurrence. Carry forward as Active obstacle.
+- **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. Successor: PM Exp 33 #810 (FAIL pre-registered same root cause).
+- **Audit `findings_count` 3rd-cycle regression hypothesis** — DROPPED 2026-05-11. Today's 5/11 row=3 (`W20-day1-product-security-services-pass`, mr=3) broke the zero-streak; n=27→28, only mrRule1 s4 (historical 4/19 spike) boundary remains. Sigma stabilization through routine non-zero data row, not amendment. Structural-zero recurrence falsified by data.
 
 ## Experiments
 
