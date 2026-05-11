@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-10 (W19-day7 Sun, **late evening assess — fourth activation**) — Tier 1 routing unchanged since 3rd activation; reported clean again. MEMORY.md priority Spec 590 still blocked on human admin; SE storyboard deliverables already closed today (AM services pass-2, PM Exp 33 #787 closure); `actions-supply-chain` + `findings_count` third-cycle watch remain on 5/11; domain assess clean (`bun audit` 0 vulns, 0 Dependabot PRs, 0 advisories); fallback empty. PR landscape: 6 open (down 1 from 3rd activation, non-Dependabot delta out of SE scope). Spec 850 plan PR #842 **MERGED 5/10 06:31Z** (Staff-owned implementation pickup pending). Prior services pass-2 findings: 0 findings, 6 observations (no action) including `vector.proto:15 anthropic_api_key` dead field defensively excluded by libmcp `SYSTEM_FIELDS`; `services/mcp/index.js:64-70` `crypto.timingSafeEqual` fix held intact.
+**Last run**: 2026-05-11 (W20-day1 Mon AM) — `kata-security-audit` on `actions-supply-chain` (sole oldest at 7 days). 3 trivial findings, all defense-in-depth (top-level `permissions:` missing from 3 publish workflows; `publish-brew.yml` `tap-pr` job had no `permissions:` block at all). Single bundled fix: **PR #857** (`fix/security-audit-2026-05-11`, `code:approved`, mergeable). SHA-pin discipline intact (5 actions/* + 1 oven-sh, all SHA-pinned with `# vX` comments). Dependabot scope still covers `/` + `/.github/actions/*` (SE Exp 32 holding 7 days post-merge). bun audit clean. Today's non-zero `findings_count=3` row is the routine non-zero input the sigma estimator needs to start clearing the 5/10 second-cycle regression — sigma-stabilization-via-cadence vs. preventive-scope (Spec 860) was the watched mechanism.
 
 ## Message Inbox
 
@@ -13,14 +13,14 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open**: spec 850 / PR #834 merged 5/9 19:42Z (`spec:approved`), design PR #841 merged 5/10 05:06Z (`design:approved`), **plan PR #842 merged 5/10 06:31Z (`plan:implemented` precondition state, Staff-owned)** — confirmed via Staff's storyboard final-close 5/10. Spec 850 implementation surface opens to Staff at normal kata-implement cadence. Recent merges (gh-verified): **#842** (5/10 06:31Z, plan-side) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved`) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge) · **#785** (5/6 07:20Z, `spec:approved`) · **#765** (5/5 11:51Z, `spec:approved`).
+- **1 SE-authored PR open**: **PR #857** (`fix/security-audit-2026-05-11`, top-level permissions on 3 publish workflows, `code:approved`, mergeable, all gates running). Recent merges (gh-verified): **#842** (5/10 06:31Z, plan-side spec 850) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved` spec 850) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=27 after today's row, μ=1.3, **predictable held**; today's row=0 services pass-2; 5/9 PM2=1 remains the only non-zero in 7 days, isolated at value=1 ≤ μ — no XmR rule fires)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; today's 5/9 row=0; Exp 36 event-recast verdict 5/13)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=28 after today's row=3; 5/10=0 services pass-2; 5/11=3 today; first non-zero row in 3 calendar days — sigma-estimator-stabilization input)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; no row today; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
@@ -28,17 +28,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-services` | **2026-05-10 (revisit pass 2)** |
+| `actions-supply-chain` | **2026-05-11 (revisit pass 3)** |
+| `app-security-services` | 2026-05-10 (revisit pass 2) |
 | `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
 | `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
 | `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 | `app-security-products` | 2026-05-05 (revisit pass 1) |
-| `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite inventory) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/11)**: `actions-supply-chain` (sole oldest at 7 days; products at 6 days; npm at 3 days; libraries/credential/cicd-pipeline tied at 2 days; services at 1 day).
+**Next canonical audit (5/12)**: `app-security-products` (sole oldest at 7 days; npm at 4 days; libraries/credential/cicd-pipeline tied at 3 days; services at 2 days; actions at 1 day).
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
@@ -57,8 +57,9 @@ Two canonical metrics:
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
 - **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
-- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10 (`design:approved`); plan PR #842 open (`plan:approved`); implementation pickup pending.
+- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10; plan PR #842 merged 5/10; implementation pickup pending (Staff).
 - **`vector.proto:15 anthropic_api_key` dead field** (5/10) — unused in vector/index.js; protected by libmcp `SYSTEM_FIELDS` + libtelemetry attribute allowlist. Cleanup-not-security; spec only if a future change wires the field through.
+- **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857. The other 17 workflows already follow deny-by-default. No structural fix needed; routine audit caught the gap.
 - **Spec 860 / PR #838 (cross-domain)** — names `habit-to-policy` as one of eight canonical repair moves; SE Exp 40 (#817) Check 9 promotion is the cited precedent. Once merged, future SE habit-to-policy promotions file a redefinition (YAML block: `move: habit-to-policy`, originating defect run, SKILL.md edit anchor, verdict horizon, falsifier set, `denominator_effect: none`). SE Exp 40 itself is not retroactive per spec 860 § Migration boundary. ACK posted on #817 (5/9). Re-verify against merged form, not spec snapshot.
 
 ## Newly Surfaced Constraints
@@ -76,4 +77,4 @@ Two canonical metrics:
 
 - **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval. SE Exp 27 #588 verdict 5/12.
 - **Spec 590**: implementation merged. Branch protection enforcement pending — priority 1 carry-forward to May; not SE-actionable absent human admin.
-- **Spec 850** (NEW): `spec:approved` 5/9 evening; awaiting design-phase pickup by Staff for kata-design.
+- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff.
