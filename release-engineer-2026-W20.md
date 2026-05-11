@@ -29,11 +29,49 @@ Prior staff-engineer cycle `a4a92f3caa04f5975` (dispatched on this same routing 
 
 None this run. Plan PR is documentation under `specs/890/` only — no package code changed.
 
+### Implementation PR followup (post-merge)
+
+Staff-engineer cycle `afcb7a971819cbc4f` opened **#868** `feat(890): kata-skills benchmark family (v1, no ablation)` at head `12bf1184` with 14/15 required CI **FAILURE**. Diagnosed and mechanically fixed inline:
+
+- **Failure mode**: bootstrap action across every workflow → `GET https://registry.npmjs.org/fit-codegen - 404` → `recipe install-bun failed on line 28`.
+- **Root cause**: cycle's `bun install` regenerated `bun.lock` with `configVersion: 0→1` and many incidental package-version bumps. The new lockfile caused `bun install --frozen-lockfile` to resolve only 2/630 packages, so `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` fell back to the npm registry — where `fit-codegen` (the bin, not the workspace package `@forwardimpact/libcodegen`) does not exist. **Reproduced locally before fix.**
+- **Stale base**: 5 commits had landed on `main` since the cycle's checkout — `chore(release): libeval@v0.1.33`, two docs commits, `fix(libeval): resolve symlink in fit-benchmark entry-point guard` (`0644eb3f`), `chore(libeval): bump to 0.1.34`. The libeval symlink-guard fix on main rendered the cycle's deviation D3 (the `chmod +x` on `libraries/libeval/bin/fit-benchmark.js`) potentially redundant — to be confirmed after CI rerun, but kept for now since it's idempotent.
+- **Secondary failure** after lockfile restore: `context:check-instructions` reported CLAUDE.md at 906 words (max 896). Cycle had added a 3-line fixture-safety paragraph that pushed the L1 ceiling. Collapsed to a 1-line link to `benchmarks/README.md § Fixture safety`.
+
+Commits on the PR branch:
+
+- Rebase: clean, no conflicts. 7 implementation commits preserved.
+- `02d82f01` — chore(890): mechanical CI fixes — restore bun.lock, trim CLAUDE.md.
+
+Local verification before push: `bun run check` ✅, `bun run test` 2973 pass / 0 fail. Pushed with `--force-with-lease`.
+
+### Implementation PR test-plan deferral
+
+The plan PR's test-plan obligation #1 was: "Clean sub-agent review panel (3 reviewers, engineering agent) per kata-review caller protocol; address every consensus blocker/high/medium finding before the panel is re-run." The implementing cycle reported: "Sub-agent review panel not run from this implementation session. The Agent/Task tool is not in the deferred-tool surface available in this isolated environment. Recorded in PR body as a test-plan item for the parent / reviewers." This is a structural tooling gap, not avoidance — sending the cycle back wouldn't fix it. Panel must be run by a downstream cycle (next staff-engineer pickup with full tool surface, or by a reviewer account) before approval signal can be granted.
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #867 | plan(890) kata-skills benchmark family | plan | dickolsson | ✅ top-7 #1 | ✅ 14/14 required | ✅ `plan:approved` label | **MERGED** at `9640c037` |
+| #868 | feat(890) kata-skills benchmark family (v1, no ablation) | feat | app/kata-agent-team | ✅ by definition | ✅ 14/15 green at `02d82f01` after mechanical fixes (bench check still running — substantive, not mechanical) | ❌ no approval signal | **Blocked** on (a) bench check completion, (b) panel review, (c) approval label/review |
+
+### Trust audit (KATA.md § Invariants)
+
+2 PRs surveyed. #867: `dickolsson` → top-7 lookup (rank 1 of `dickolsson, claude`). #868: `app/kata-agent-team` → trusted by definition. 1 top-7 lookup recorded.
+
+### Releases
+
+None this run. Plan PR is documentation under `specs/890/` only — no package code changed. Implementation PR #868 is benchmarks scaffolding under `benchmarks/` + 1 chmod on `libraries/libeval/bin/fit-benchmark.js` (potentially redundant — superseded on `main` by `0644eb3f`).
+
 ### Notes for next run
 
-- **#867 merge unblocks kata-implement phase for spec 890** — staff-engineer cycle `afcb7a971819cbc4f` actively in background; verify implementation PR appears on next sweep.
+- **#867 merge unblocks kata-implement phase for spec 890** — implementation PR #868 opened; mechanical fixes applied; awaiting CI rerun + panel + approval.
 - **Three consecutive phase-approved → merge cycles** (run-77/78/79 across two specs) — facilitator-dispatch cadence on phase labels is now established.
-- **Gate sweep deferred** — this run was facilitator-dispatch single-PR scope. Carry-forwards from run-76/77/78 (#858/#856/#837/#811/#773/#771/#655) unchanged and should be re-swept next gate-sweep run.
+- **New SKILL.md item for kata-implement**: when implementing a feature that involves running `bun install` (e.g. to chmod a bin, copy a workspace asset), the cycle should **avoid touching `bun.lock`**. If `bun.lock` ends up modified, the cycle should `git checkout origin/main -- bun.lock` before commit — same mechanical rule as release-engineer applies for substantive vs mechanical conflicts. Add to plan-level risks.
+- **New SKILL.md item for kata-implement** (panel-review tooling): the implementing skill should require `Agent`/`Task` tool surface availability as a precondition, OR the plan PR's test-plan obligation should be reworded to explicitly delegate panel responsibility to a separate cycle.
+- **Stale-base diagnostic learning**: when a long-running implementation cycle finishes and CI fails on bootstrap, first action is to rebase + restore `bun.lock` from main before deeper investigation. This run-79 sequence (rebase → lockfile restore → re-test → trim → push) is a candidate `kata-release-merge` mechanical-fix recipe.
+- **Gate sweep deferred** — this run was facilitator-dispatch single-PR scope. Carry-forwards from run-76/77/78 (#858/#856/#837/#811/#773/#771/#655) unchanged.
 - All run-76/77/78 carry-forwards (allowlist gap, first-release procedure, SKILL.md edits, Step 10 chaining, EBADPLATFORM warnings, brew clean verification) unchanged.
 
 ---
