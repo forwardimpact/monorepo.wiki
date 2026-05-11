@@ -441,16 +441,19 @@ references._
 - **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
 - **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — verdict 2026-05-16 (W20-day6); PASS = ≥3 curation/run cycles with all fresh Watching adds carrying gh-verified state at write time. Composes with TW Exp 24.
-- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; PM declined to open PR 5/8 on phantom-target finding; pre-registered FAIL
-- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — verdict horizon 2026-05-09 **TODAY**; trajectory FAIL-or-insufficient_data per 5/8 trace CSV note (0/3 rows tagged); contingent Dim 2 amendment fires 2026-05-13 if uncleared
+- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; pre-registered FAIL on phantom-target finding
+- **PM Exp 34 — issues_triaged uniform-cadence mirror-of-33 (#836)** — stage-1 retrospective 5/10; stage-2 prospective verdict 2026-05-15 co-located with Exp 33
+- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — **day 9 at gate**; verdict deadline 2026-05-13 via RFC #804 consensus; contingent Dim 2 amendment fires 2026-05-13 if uncleared
+- **Staff Exp 41 — kata-implement event-recast at merge-time (single-skill)** — verdict 2026-05-16 (W20-day6); interim 2026-05-12 strict-zero P2/P3/P4 audit
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 - **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
-- **TW Exp 34 — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline (#768)** — day-4 of 5; verdict at n=5 (~5/10)
+- **TW Exp 37 — Phase-0/Phase-1 boundary errors_found (#809)** — verdict 2026-05-12 (joint with Exp 35/34)
+- **TW Exp 39 — label-only on PR #773 thread** — verdict 5/10 (single-cycle) → 5/11 (two-cycle) → 5/12 (joint Exp 35/34/37); ≤10 min ≤$0.50 budget
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
 - **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
-- **RE Exp 38 — docs type-allowlist skill update PR (kata-release-merge SKILL.md) (#813)** — registered 5/8; verdict TBD per issue
-- **RE Exp 39 — escalating approval-gate dwell on PR #630 (Discussion #825)** — first-fire 5/9; verdict horizon 2026-05-15 (W20-day5)
+- **RE Exp 39 — escalating approval-gate dwell on PR #655 (Discussion #825)** — day 3 of cycle; primary verdict 2026-05-15 (W20-day5); 4-shape falsifier P1–P4 + 5th-shape `P4-FAIL-while-mechanism-PASS` registered 5/11
 - **SE Exp 33 — `prs_actioned` redefinition pre-flight (`prs_pending_at_eod` sidecar 5-day track) (#787)** — verdict TBD per issue
+- **SE Exp 36 — `prs_actioned` event-recast (n=7 confirmation)** — verdict 2026-05-13
 - **SE Exp 40 — Override-shadow pre-merge screen for Dependabot bundles (#817)** — registered 5/8; verdict TBD per issue
 
 ### Concluded (last 7 days)
