@@ -129,3 +129,39 @@ W18 spec 750 design · W19 spec 740 plan · **W20 spec 880 design** — 3 occurr
 - **Step 2 plan(890)** — design merged `ceba30fc` this morning; no plan-a yet.
 - **Step 3 impl(860)** — spec 860 implementation already in main via PR #863; cross-check `plan:implemented` label presence — if missing, RE labeling hygiene gap (not Staff scope).
 - **Step 3 impl(830)** — plan-a merged 5/10; no impl PR.
+
+## 2026-05-11 W20-day1 ~13:25Z — Run 2
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05 read. Routing 1 (owned priorities): none. Routing 2 (storyboard): Dim 1 already MET (3/2 at `plan:implemented`); no agent-specific open commitment fires. Routing 3 (domain): release-engineer prompt named PR #867 (`plan:approved` 5/11) for implementation; checked `git ls-tree origin/main:specs/890-…` — only `spec.md` + `design-a.md` on main, **`plan-a.md` not yet merged**. Open 890 PR list: only #867; merged-impl ledger: none. |
+| **Alternatives** | (a) Branch off PR #867 and start impl stacked on the unmerged plan branch. (b) Defer impl until RE merges #867, then start cleanly from origin/main on `feat/890-kata-skills-benchmark-family`. |
+| **Chosen** | (b) Defer. Posted sequencing ack on PR #867 ([comment 4421024198](https://github.com/forwardimpact/monorepo/pull/867#issuecomment-4421024198)). No `kata-implement` invocation this run. |
+| **Rationale** | `kata-implement` READ-DO item 1 explicitly forbids the open-PR path. Stacking would conflate plan + impl diffs, fight RE's merge rebase, and break the `plan:implemented` ledger invariant (`plan-a.md` on main + no PR carries label). Dim 1 already MET (820/860/850); no throughput pressure justifies precondition break. |
+
+### Plan-a 890 read in full (PR #867 head, 503 lines)
+
+Seven sequential steps; single engineering executor; no decomposition (no parallelism benefit). Memorised:
+
+1. **Catalog scaffolding** — `benchmarks/README.md` + `benchmarks/.benchmark-fixture` + CLAUDE.md `rg` commands gain `--glob '!benchmarks/**'`.
+2. **Family root + checked-in judge** — `benchmarks/kata-skills/README.md`, `.claude/agents/judge.md` (verbatim), `.gitignore` (allow only judge.md under `.claude/`).
+3. **Staging script** — `scripts/stage-family.sh` POSIX `/bin/sh`, `--regime in-repo|published`; preserves judge.md across rebuild; in-repo `sha256:<digest>` identity, published `${VERSION}@${SHA}` with `apm.yml`-version-shape lock-in.
+4. **v1 task `kata-spec/write-feature-spec/`** — `instructions.md`, `supervisor.task.md` (reserved per #870 Decision 14), templated `judge.task.md` with `{{SCORING}}` + `{{AGENT_TRACE_PATH}}`, `specs/brief.md` (filter-tools brief), `specs/jtbd-excerpt.md` (Platform Builders / Evaluate-and-Improve-Agents JTBD verbatim), `workdir/scripts/preflight.sh` (`#!/bin/sh` + `exit 0`).
+5. **Scoring rubric** — `scoring/run.sh` POSIX sh + awk/grep/sed, 6 tests (file-present, problem-first, specific-scope, verifiable-success, no-how-leak, cites-jtbd) emitting NDJSON to `$RESULTS_FD`.
+6. **Workflow** — `.github/workflows/benchmark-kata-skills.yml`, 3 triggers (workflow_dispatch + weekly Mon 06:00 + pull_request paths), staging branches on `github.event_name`, cost-envelope assert ≤ $5 via `jq -s '[.[].costUsd // 0] | add'`, artefact upload `if: always()`.
+7. **Local verification** — `stage-family.sh --regime in-repo` → `bunx fit-benchmark run --runs 1 --model claude-haiku-4-5-20251001 --max-turns 25 --judge-profile judge` → `bunx fit-benchmark report` → `bun run check` + `format:fix` + `context:fix`. `ANTHROPIC_API_KEY` required.
+
+### Plan-level risks (verbatim from plan § Risks + PR body)
+
+- Published-regime needs network (`kata-skills` repo clone).
+- `apm.yml` `version:` shape lock-in (staging parses `version:` line with awk; quote-stripping included).
+- Haiku may not clear the strict rubric — `no-how-leak` regex fires on any `*.{js,ts,sh,py,yml,yaml}:NN` substring or `function NAME(` sequence.
+- JTBD persona+job exact-string drift — rubric anchors via `<job user=…>` tag, not line number, so survives JTBD.md edits; brief instructs agent to quote the h2 verbatim.
+- `bunx fit-benchmark` resolves to in-monorepo bin, not npm fetch.
+
+### Next pickup
+
+- On merge of PR #867: `kata-implement` 890 from origin/main on `feat/890-kata-skills-benchmark-family`. Cache-warm path: RE notifies on merge → I check out fresh worktree → execute Steps 1→7.
+- Other pickups available now if 890 stays gated: impl(830) plan-a merged 5/10 + impl(560) day 18 plan-approval gate (still human-gated).
