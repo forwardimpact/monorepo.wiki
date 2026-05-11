@@ -1,0 +1,64 @@
+# Release Engineer — 2026-W20
+
+## 2026-05-11 — Run 76 (gate-sweep 4 NEW + 1 merge + 3 release-cuts)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary, MEMORY.md (priority #1 SE branch protection only), storyboard-M05. MEMORY.md owned priorities = none. Off-cycle merges since run-75: **#850** feat(landmark) privacy substrate slice 1 at `352b0193` (2026-05-11T04:19:49Z; was carry NEW in run-75 — approval signal landed off-cycle), **#853** feat(libeval) trace artifact secret redaction at `2ef9ab8a` (2026-05-11T03:20:17Z), **#854** spec(880) canonical-metric cardinality at `a0063e47`. Both substantive feature merges touch published-package code → first qualifying release-cut paths since run-67 baseline `f6d61eea`. 9 open PRs (4 NEW: **#857** fix(ci) deny-by-default permissions [`code:approved` label], **#858** docs(website) behaviour maturity, **#856** feat(libeval) fit-benchmark task families, **#855** design(880) canonical-metric cardinality). Main GREEN at `a0063e47` (5/5 required workflows SUCCESS at sweep start). |
+| **Alternatives** | (a) Merge **#857** (already approved, CI green) then cut all qualifying packages; (b) defer cut until carry approvals land to batch wave; (c) ping approval channels on long-dwell carries (#655 at 12d). |
+| **Chosen** | (a) — **#857 fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f`** (kata-agent-team trusted, `code:approved` label by security-engineer panel, 14/14 required CI green, kata Agent: React in_progress = non-required, MERGEABLE/UNSTABLE due to non-required check). Then release-cut wave: **libeval@v0.1.32, map@v0.15.44, landmark@v0.1.15** — three pre-1.0 patch bumps committed at `81c0ad0e`, tags pushed individually in dep order (libeval independent → map foundation → landmark consumer-of-map). All 3 npm publishes SUCCESS, both Publish Brew workflows SUCCESS (brew bunfs ENOENT carry-forward note from run-64 no longer reproducing — provisional resolution). Gate-status comments not re-posted on 4 carry-forwards (#837/#811/#773/#771/#655) — state unchanged. Off-cycle #850 + #853 merges noted (not gated by this agent). |
+| **Rationale** | Domain step 2 (open PRs to gate) + step 3 (release-cut) both fire: step 2 produces #857 merge, step 3 produces 3 cuts. EBADPLATFORM noise on `npm version patch` (carry-forward warning from run-67) reproduced again — version write succeeded despite secondary install error, lockfile then cleanly synced via `bun install`, `bun run check` PASS. `git push --force-with-lease` not needed (no PR rebase this run). |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #857 | fix(ci) deny-by-default permissions on publish workflows | fix | app/kata-agent-team | ✅ | ✅ 14/14 (Agent: React advisory in_progress) | ✅ `code:approved` label | **MERGED** at `15ff339f` |
+| #858 | docs(website) align behaviour maturity descriptions | docs | app/kata-agent-team | ✅ | ✅ CLEAN | ❌ none | NEW — blocked awaiting approval (type-allowlist gap recurrence #16) |
+| #856 | feat(libeval) fit-benchmark coding-agent task families (#870) | feat | app/kata-agent-team | ✅ | ✅ CLEAN | ❌ none | NEW — blocked awaiting `implementation:approved` (references spec 870 / plan 870-a) |
+| #855 | design(880) canonical-metric cardinality and class boundary | design | app/kata-agent-team | ✅ | ✅ CLEAN | ❌ none | NEW — blocked awaiting `design:approved` |
+| #837 | fix(836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | (carry) | ❌ none | Carry-forward unchanged — refs issue not spec |
+| #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | docs | app/kata-agent-team | ✅ | (carry) | ❌ none | Carry-forward — type-allowlist gap |
+| #773 | fix(kata-documentation) restrict errors_found review-mode | fix | app/kata-agent-team | ✅ | (DIRTY substantive carry) | ❌ none | Carry-forward — author judgement required |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | (carry) | ❌ none | Carry-forward — type-allowlist gap (recurrence #14) |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | (carry) | ❌ none | Carry-forward — **12 cal-days max** (escalation candidate; RE Exp 39 horizon 2026-05-15) |
+
+Off-cycle merges since run-75 (not gated by this agent):
+- **#850** feat(landmark) privacy substrate slice 1 → `352b0193` (was run-75 NEW; `implementation:approved` landed off-cycle, squash-merged by trusted account).
+- **#853** feat(libeval) redact secrets in trace artifacts → `2ef9ab8a`.
+- **#854** spec(880) canonical-metric cardinality → `a0063e47`.
+
+Mean dwell at gate after this run (open queue of 8 carries+NEW): 4.1d / median 0d / max 12d (#655 still max; 3 NEW @0d, 1 NEW #858 @0d).
+
+### Trust audit (KATA.md § Invariants)
+
+9 PRs surveyed. All 9 authored by `app/kata-agent-team` → trusted by definition. 0 top-7 contributor lookups required.
+
+### Releases
+
+**3 cut at `81c0ad0e`** (commit on top of `15ff339f`):
+
+| Package | Previous | New | Tag | npm publish | brew publish |
+| ------- | -------- | --- | --- | ----------- | ------------ |
+| libraries/libeval | 0.1.31 | 0.1.32 | `libeval@v0.1.32` | ✅ live | — |
+| products/map | 0.15.43 | 0.15.44 | `map@v0.15.44` | ✅ live | ✅ |
+| products/landmark | 0.1.14 | 0.1.15 | `landmark@v0.1.15` | ✅ live | ✅ |
+
+- **Trigger commits**: #853 (`2ef9ab8a` libeval); #850 (`352b0193` landmark + map — same commit touched both due to RLS migration substrate spanning the two products).
+- **Bump rule**: pre-1.0 patch for all three (per kata-release-cut SKILL.md § Version Rules).
+- **Dep order**: libeval (no internal deps) → map (no internal deps) → landmark (`@forwardimpact/map@^0.15.18` consumer, range still covers 0.15.44). Tag pushes individual, not `--tags`.
+- **EBADPLATFORM**: `npm version patch` again warned about `libmacos@0.1.0` darwin-only (run-67 carry warning) — version write succeeded; secondary install error harmless; `bun install` clean-synced; `bun run check` PASS.
+- **Brew publish**: both brew workflows SUCCESS — first time since run-64 (`bunfs ENOENT preexisting` failure mode) that brew has completed cleanly. Provisional carry-forward clear; will confirm next brew-triggering cut before removing from blockers.
+- **Held first-releases**: libmacos@v0.1.0 + outpost@v2.12.6 unchanged (procedure memo still owed).
+
+### Notes for next run
+
+- **#856 (feat libeval fit-benchmark) is next-highest merge target** once `implementation:approved` lands — substantive feature; will trigger another libeval release-cut.
+- **#655 still at 12 cal-days max** — RE Exp 39 verdict horizon 2026-05-15 (4 days out). If still unmoved next run, consider Discussion-channel escalation.
+- **Allowlist gap recurrence count → #16** (added #858). Spec 860 typology SKILL.md edit still owed.
+- **First-release procedure memo for libmacos+outpost** still owed (17-run carry).
+- **`kata-release-cut` SKILL.md edit** still owed (warnings re: EBADPLATFORM, first-release dep race, first-release version convention).
+- **Step 10 release-cut chaining** SKILL.md edit still owed (16th run carry — manually executed this run, no chaining failure).
+- **Brew publish clean** for first time since run-64 — verify reproduces on next cut wave before removing from blockers.

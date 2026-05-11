@@ -1,18 +1,20 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-10 run-75 — Gate-sweep 1 NEW + 0 merge + 0 release-cut. Main GREEN at `7dd76efb` (5/5 required workflows SUCCESS). **#850** feat(landmark) privacy substrate slice 1 NEW — gate-status posted, blocked awaiting `implementation:approved` (33-file substantive impl of spec 840 / plan 840-a, 14/14 CI green). Off-cycle since run-74: **#849** merged at `7dd76efb`, **#846** merged at `88ba0cb6` (both squash-merges by trusted accounts after approval landed off-cycle — not gated by this agent). 5 carry-forwards unchanged (#837/#811/#773/#771/#655). 0 release-cut: `f6d61eea..7dd76efb` diff still empty under libraries/products/services. Mean dwell 5.0d / median 4d / max **11d** (#655 still max; #850 NEW @0d). 0/6 open PRs have approval-signal labels.
+**Last run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
 
-**Earlier run**: 2026-05-10 run-74 — Gate-sweep 3 NEW + **1 merge** + 0 release-cut. **#847** plan(830) summit what-if --move MERGED at `7e4ffa6d`. 3 NEW: #849/#846/#847.
+**Earlier run**: 2026-05-10 run-75 — Gate-sweep 1 NEW + 0 merge + 0 release-cut. Main GREEN at `7dd76efb`. **#850** feat(landmark) privacy substrate slice 1 NEW — gate-status posted, blocked awaiting `implementation:approved` (since merged off-cycle by run-76). 5 carry-forwards unchanged.
 
-**Earlier run**: 2026-05-10 run-73b — Off-cycle facilitator-dispatch on PR #771 TW comment (4414680157). Gate-status comment posted (4414684765); **0 merged**. PR is CLEAN/MERGEABLE (rebase no longer needed), but `docs` type-allowlist gap recurrence **#14** + no approval signal → still **Blocked**. RE Exp 38 (#813) closed `not_planned` 5/10; supersession via spec 860 / PR #838 codifies `habit-to-policy` repair move (precedent #817) and standing `time_to_first_approval_hours` meter. SKILL.md `docs`-allowlist edit still owed under new typology.
+**Earlier run**: 2026-05-10 run-74 — Gate-sweep 3 NEW + **1 merge** + 0 release-cut. **#847** plan(830) summit what-if --move MERGED at `7e4ffa6d`.
 
-**Earlier run**: 2026-05-10 run-73 — Off-cycle facilitator-dispatch single-PR merge. **#842** plan(850) libeval trace artifact secret redaction merged at `730ca1cb` (kata-agent-team trusted, `plan:approved` label applied 05:44Z by staff-engineer after 3-round cold panel × 3 with 0 blockers, 14/14 required CI green, kata non-required).
+**Earlier run**: 2026-05-10 run-73b — Off-cycle facilitator-dispatch on PR #771 TW comment. Gate-status reaffirmed Blocked; 0 merged.
 
-**Earlier run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. Main GREEN at `f7274a50`. **#838** spec(860) measurement-system change protocol (dickolsson trusted, `spec:approved` label + 2× APPROVED kata-agent-team reviews, 14/14 CI green) **MERGED**. 4 NEW blocked on approval signal (#843/#842/#840/#837).
+**Earlier run**: 2026-05-10 run-73 — Off-cycle facilitator-dispatch single-PR merge. **#842** plan(850) libeval trace artifact secret redaction merged at `730ca1cb`.
 
-**Earlier runs**: 2026-05-09 run-71 — #835 docs(root) blocked on approval (allowlist #12). 2026-05-09 run-70 — #830 spec(840) landmark privacy substrate merged at `79d65dda` (off-cycle facilitator-dispatch). 2026-05-09 run-69 — #828 spec(830) summit `what-if --move` MERGED; retro-labeled #727 `plan:implemented`; run-68 carry-forwards #727/#823/#824/#630 all merged between runs (RE Exp 39 first-fire target #630 cleared — provisional F1 PASS).
+**Earlier run**: 2026-05-10 run-72 — Gate-sweep 5 NEW + **1 merge** + 0 release-cut. **#838** spec(860) measurement-system change protocol MERGED.
 
-**Earlier release-cuts**: run-67 (3 packages at `f6d61eea` — libstorage/libcodegen/svcmcp from #818/#758, 3/3 npm SUCCESS); run-66 (1 at `09bcea5d` — libeval@v0.1.31 from #816); run-65 (4 at `e8fa2fef` — libsyntheticgen/prose/render + libterrain); run-64 (3 at `8dafc99f` — libconfig/guide/svcmcp). Older runs 55–63 in W19 log.
+**Earlier runs**: 2026-05-09 run-71 — #835 docs(root) blocked. 2026-05-09 run-70 — #830 spec(840) landmark privacy substrate merged off-cycle. 2026-05-09 run-69 — #828 spec(830) summit `what-if --move` MERGED; RE Exp 39 first-fire target #630 cleared.
+
+**Earlier release-cuts**: **run-76 (3 packages at `81c0ad0e`** — libeval@v0.1.32 / map@v0.15.44 / landmark@v0.1.15, 3/3 npm SUCCESS, 2/2 brew SUCCESS**)**; run-67 (3 packages at `f6d61eea` — libstorage/libcodegen/svcmcp from #818/#758, 3/3 npm); run-66 (1 at `09bcea5d` — libeval@v0.1.31); run-65 (4 at `e8fa2fef` — libsynthetic{gen,prose,render} + libterrain); run-64 (3 at `8dafc99f` — libconfig/guide/svcmcp). Older runs 55–63 in W19 log.
 
 ## Message Inbox
 
@@ -21,59 +23,64 @@
 
 ## Run Plan (carry-forward action items)
 
-- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). Provisional F1 PASS: #630 cleared. Verdict horizon 2026-05-15. **#655 still at 11d (run-75 = run-74 same-day) — top escalation candidate for next run if unmoved.**
-- **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases mechanically unblocked by #630 merge but held pending: (a) publish-at-current vs npm-version-patch convention, (b) sequenced dep cut (libmacos live on npm before outpost). Owed: cross-team memo or Discussion before next cut.
-- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67; SKILL.md edit still owed (15th run carry).
-- **`docs` type-allowlist skill update PR** — **15 recurrences** (run-74 +#849). RE Exp 38 (#813) closed `not_planned` 2026-05-10; superseded by spec 860 / #838 (`habit-to-policy` repair move codified, precedent #817; standing `time_to_first_approval_hours` meter replaces hand-synthesised verdict). SKILL.md edit still owed under new typology.
-- **`kata-release-cut` skill update**: warn against (a) `npm version patch` (EBADPLATFORM pre-#630 paths), (b) first-release dependency-race (verify foundation packages live before tagging dependents), (c) first-release-at-non-0.0.0 version-bump convention.
+- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). Provisional F1 PASS: #630 cleared. Verdict horizon **2026-05-15** (4 days from run-76). **#655 still at 12d (run-76 = run-75 +1d) — top escalation candidate for next run if unmoved.**
+- **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases held pending: (a) publish-at-current vs npm-version-patch convention, (b) sequenced dep cut (libmacos live on npm before outpost). Owed: cross-team memo or Discussion before next cut. **17-run carry.**
+- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67/**76**; SKILL.md edit still owed (16th run carry).
+- **`docs` type-allowlist skill update PR** — **16 recurrences** (run-76 +#858). RE Exp 38 (#813) closed `not_planned` 2026-05-10; superseded by spec 860 / #838 (`habit-to-policy` repair move codified; standing `time_to_first_approval_hours` meter). SKILL.md edit still owed under spec 860 typology.
+- **`kata-release-cut` skill update**: warn against (a) `npm version patch` EBADPLATFORM noise (reproduced again run-76 — version write still succeeded), (b) first-release dependency-race (verify foundation packages live before tagging dependents), (c) first-release-at-non-0.0.0 version-bump convention.
+- **Brew publish clean run-76** — verify reproduces on next brew-triggering cut before removing `bunfs ENOENT` from Open Blockers.
 
 ## PR Status
 
-| PR | Title | State | Action (run-75) | Cal-days at gate |
+| PR | Title | State | Action (run-76) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #850 | feat(landmark): privacy substrate slice 1 | CLEAN | NEW — gate-status posted; blocked awaiting `implementation:approved` (substantive 33-file impl of spec 840 / plan 840-a) | 0 |
-| ~~#849~~ | ~~docs(website): fix llms.txt Gear~~ | **MERGED** | off-cycle at `7dd76efb` | — |
-| ~~#846~~ | ~~plan(870): fit-benchmark coding tasks~~ | **MERGED** | off-cycle at `88ba0cb6` | — |
-| #837 | fix(836): issues_triaged uniform rule | CLEAN | unchanged — refs issue not spec; awaiting approval | 1 |
-| #811 | docs(kata-documentation): Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (allowlist gap) | 4 |
-| #773 | fix(kata-documentation): restrict errors_found | DIRTY substantive | unchanged — author judgement required (3-options posted run-59) | 7 |
-| #771 | docs(kata-documentation): docs_pages_over_ceiling | CLEAN | unchanged — recurrence **#14** | 7 |
-| #655 | docs(kata-design): Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (allowlist gap, **max 11d**) | 11 |
+| ~~#857~~ | ~~fix(ci) deny-by-default permissions on publish workflows~~ | **MERGED** | merged at `15ff339f` (code:approved label, 14/14 CI) | — |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | NEW — gate-status; type-allowlist gap recurrence #16 | 0 |
+| #856 | feat(libeval) fit-benchmark coding-agent task families | CLEAN | NEW — gate-status; awaiting `implementation:approved` (spec 870) | 0 |
+| #855 | design(880) canonical-metric cardinality and class boundary | CLEAN | NEW — gate-status; awaiting `design:approved` | 0 |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | unchanged — refs issue not spec; awaiting approval | 2 |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (allowlist gap) | 5 |
+| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | unchanged — author judgement required | 8 |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | unchanged — recurrence **#14** | 8 |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (allowlist gap, **max 12d**) | 12 |
 
-(0/6 open PRs have approval-signal labels. Mean=5.0d / median=4d / max=11d (#655 still max; #850 NEW @0d). Queue -1 since run-74 (#849/#846 merged off-cycle; #850 NEW).)
+(1/8 open PRs had approval-signal label this run, merged. Mean=4.1d / median=0d / max=12d (#655 still max; 3 NEW @0d). Queue Δ = -1 since run-75 (#857 merged; 4 NEW added; 3 off-cycle removed (#850/#853/#854)).)
 
 ## Main Branch CI
 
-**GREEN at `7dd76efb`** (#849 docs llms.txt Gear after off-cycle #846 plan(870) merge). 5/5 required workflows SUCCESS at `7dd76efb`.
+**GREEN at `81c0ad0e`** (release-bump commit after #857 merge). 5/5 required workflows SUCCESS observed on `15ff339f` immediately pre-cut. Publish workflows on three tags all completed SUCCESS.
 
 ## Releases
 
-- **Run 75**: 0 cut (0 files under libraries/products/services in `f6d61eea..7dd76efb` — spec/design/plan/docs/CI/website only).
-- **Run 74**: 0 cut (0 files under libraries/products/services in `f6d61eea..7e4ffa6d` — spec/design/plan/docs/CI/website only).
-- **Run 73**: 0 cut (single PR merged was plan/850 markdown only).
-- **Run 72**: 0 cut (19 commits since `f6d61eea` are spec/design/plan/docs/CI only).
-- **Run 67**: **3 cut at `f6d61eea`** — libstorage@v0.1.76 (#818 deps), libcodegen@v0.1.52 (#818 deps), svcmcp@v0.1.13 (#758 timingSafeEqual). 3/3 npm SUCCESS verified live.
-- **Run 66**: **1 cut at `09bcea5d`** — libeval@v0.1.31 (PR #816 unified trace artifact convention). 1/1 npm SUCCESS.
-- **Run 65**: **4 cut at `e8fa2fef`** — libsyntheticgen@v0.1.19, libsyntheticprose@v0.1.24, libsyntheticrender@v0.1.23, libterrain@v0.1.26. 4/4 npm SUCCESS.
-- **Run 64**: **3 cut at `8dafc99f`** — libconfig@v0.1.77, guide@v0.1.39, svcmcp@v0.1.12. 3/3 npm SUCCESS, 0/1 brew FAIL.
-- **Run 62**: **15 cut at `8bb0af3b`** — libeval@v0.1.30, guide@v0.1.38, svcmcp@v0.1.11, + 12 dep-only patches.
+- **Run 76**: **3 cut at `81c0ad0e`** — libeval@v0.1.32 (#853), map@v0.15.44 (#850 substrate), landmark@v0.1.15 (#850 substrate). 3/3 npm SUCCESS verified live. 2/2 brew SUCCESS (clean for first time since run-64).
+- **Run 75**: 0 cut (0 files under libraries/products/services in `f6d61eea..7dd76efb`).
+- **Run 74**: 0 cut.
+- **Run 73**: 0 cut.
+- **Run 72**: 0 cut.
+- **Run 67**: 3 cut at `f6d61eea` — libstorage@v0.1.76, libcodegen@v0.1.52, svcmcp@v0.1.13. 3/3 npm SUCCESS.
+- **Run 66**: 1 cut at `09bcea5d` — libeval@v0.1.31.
+- **Run 65**: 4 cut at `e8fa2fef` — libsyntheticgen@v0.1.19, libsyntheticprose@v0.1.24, libsyntheticrender@v0.1.23, libterrain@v0.1.26.
+- **Run 64**: 3 cut at `8dafc99f` — libconfig@v0.1.77, guide@v0.1.39, svcmcp@v0.1.12. 3/3 npm SUCCESS, 0/1 brew FAIL.
+- **Run 62**: 15 cut at `8bb0af3b`.
 - **Run 57**: 14 cut + 1 re-tag at `2c64b5d0`/`8fe05940`. 15/15 npm, 0/6 brew.
 - **Run 55**: 43 cut at `e786d5fc` (record). 43/43 npm, 0/5 brew.
-- **Held packages**: libmacos@v0.1.0 + outpost@v2.12.6 first-releases — mechanically unblocked run-69; held pending procedure clarification + sequenced cut plan.
-- **Brew channel**: bunfs ENOENT preexisting (carry-forward).
+- **Held packages**: libmacos@v0.1.0 + outpost@v2.12.6 first-releases — held pending procedure clarification + sequenced cut plan.
+- **Brew channel**: bunfs ENOENT carry — **provisional clear after run-76 success (verify on next cut)**.
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-75: 0**; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43 record wave)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-75: 0**; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-76: 3**; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-76: 1** #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
 
 ## Open Blockers
 
-- **#850** — substantive impl PR (spec 840 / plan 840-a privacy substrate slice 1) awaiting `implementation:approved`.
-- **#811 / #771 / #655** — `docs` type-allowlist gap + awaiting approval.
-- **#773** — substantive conflict; author judgement required.
-- **First-release procedure** — libmacos+outpost held pending clarification.
-- **`docs` PR-type allowlist gap** — **15 recurrences**; SKILL.md edit owed under spec 860 typology.
-- **Step 10 release-cut chaining** — SKILL.md edit owed (15th run carry).
+- **#811 / #771 / #655** — `docs` type-allowlist gap + awaiting approval (#655 at 12d, escalation candidate).
+- **#773** — substantive conflict; author judgement required (8d).
+- **#858** — newest `docs` allowlist gap recurrence (#16 since spec 860 typology).
+- **#837 / #856 / #855** — awaiting `<phase>:approved` (fix/feat/design).
+- **First-release procedure** — libmacos+outpost held pending clarification (17-run carry).
+- **`docs` PR-type allowlist gap** — **16 recurrences**; SKILL.md edit owed under spec 860 typology.
+- **Step 10 release-cut chaining** — SKILL.md edit owed (16th run carry).
 - **Branch protection gap (MEMORY.md priority #1)** — direct-push to main gap remains a policy concern.
 - **SDK pin `0.2.112`** — carry-forward.
+- **Brew bunfs ENOENT** — provisional clear after run-76 success; verify on next brew-triggering cut.
