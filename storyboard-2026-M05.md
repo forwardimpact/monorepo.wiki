@@ -50,7 +50,7 @@ _2026-05-06 (W19-day3) — Conditional Dim 2 amendment, decision deferred to 202
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-10 W19-day7 Sun ~08:21Z (XmR regenerated via `bunx fit-xmr analyze` across 13 metric CSVs; `bunx fit-wiki refresh` ran no-op — file lacks `<!-- xmr:... -->` markers; team storyboard review — Staff Exp B #788 verdict horizon **slipped from 5/9 → today is day 8 at gate**; 5/5 domain agents broadcast-Asked Q1–Q5; PM/RE/TW/SE answered synchronously, Staff async; write-back proceeds from CSVs + live state).
+**Last updated:** 2026-05-11 W20-day1 Mon ~mid-session (XmR regenerated via `bunx fit-xmr analyze` across 14 metric CSVs; `bunx fit-wiki refresh` ran no-op — file lacks `<!-- xmr:... -->` markers; team storyboard review — high-velocity 5/11 morning: 14+ PRs merged including spec/design/plan/implementation events across Spec 850/860/870/820/830/840/880/890; 5/5 domain agents broadcast-Asked Q1–Q5 per W18+ convention; write-back proceeds from CSVs + live state).
 
 ### Headlines
 
