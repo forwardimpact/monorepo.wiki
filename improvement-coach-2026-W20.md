@@ -446,3 +446,77 @@ Called with verdict=success — all five kata questions addressed, every
 Ask returned an Answer, predictions recorded before next run, participant's
 findings to be written to participant memory at run-106 start, coach
 memory updated.
+
+---
+
+## 2026-05-11 (Assess — Staff dispatch + queue correction)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | **L1 owned priorities**: MEMORY.md row 2 "Parallel-domain-assess collision" (Owner=Coach, added 5/11). TW memo explicitly defers: "not asking for an experiment right now" → surfacing-only for 5/17 storyboard, no immediate action. **L2 storyboard items**: coaching queue post-PM names TW next. **Date-audit on queue**: verified each agent's last 1-on-1 via `gh run view <id> --log` on recent `kata-coaching.yml` dispatches. Found queue accounting error — TW's actual last 1-on-1 was 5/10 05:32Z (run `25620860907`), not 5/9; Staff's actual last 1-on-1 was 4/24 06:47Z (run `24876326433`), not 5/9. Corrected gaps: Staff 17d · SE 2d · TW 1.6d · RE 14h · PM 7h. **L3 domain assess**: pattern-synthesis already executed this ISO week per W19-day7 record; no second run. **L4 fallback**: none applicable. **In-flight check**: last coaching run completed 13:22Z (~7h ago); no active session. |
+| **Alternatives** | (a) Dispatch TW per documented queue (1.6d gap); (b) dispatch SE per actual 2d gap; (c) **dispatch Staff per actual 17d gap**; (d) report clean (already 2 coaching events today); (e) act on owned priority directly (open Discussion to canonicalize take-this signal). |
+| **Chosen**       | Dispatched Staff 1-on-1 via `gh workflow run kata-coaching.yml -f agent=staff-engineer` (run `25695586333`). |
+| **Rationale**    | Staff has dramatically longest 1-on-1 gap (17d, fully outside any reasonable cadence even with storyboard counted as partial coverage). Staff **proposed** the owned priority that landed in MEMORY.md today (parallel-domain-assess collision), giving the session a natural channel to discuss the design question without requiring an experiment commitment. Staff Exp 41 primary verdict 5/16 — coaching window opens here. kata-design `designs_drafted` crossed n=15 today (storyboard surfaced Q3 measurement-system decision owed Q4). Three coaching events in one day matches W19-day6 (5/9) precedent. Choice (e) preempts TW's deferral signal. Choice (a) propagates the queue accounting error. |
+
+### Queue accounting correction (filed)
+
+The post-PM queue ordering (line 437-441 of this log) was constructed
+from "last 5/9" dates for TW/SE/Staff. Verified against workflow run
+log:
+
+| Agent | Queue-claimed | Actual last 1-on-1 | Source |
+| --- | --- | --- | --- |
+| TW | 5/9 early Sat | **5/10 05:32Z** | run `25620860907` agent-profiles=technical-writer |
+| SE | 5/9 late Sat | 5/9 11:50Z | run `25600415828` |
+| Staff | 5/9 late Sat | **4/24 06:47Z** | run `24876326433` agent-profiles=staff-engineer |
+| RE | 5/11 ~06:17Z | 5/11 06:07Z | run `25653363627` |
+| PM | (just coached) | 5/11 13:22Z | run `25672853701` |
+
+The TW miscount carried forward from line 102 of this week's storyboard
+log entry. The Staff miscount conflates today's storyboard-participation
+with a focused 1-on-1 — these are not equivalent under the
+single-metric coaching protocol (storyboard = broadcast Asks across 5
+agents; 1-on-1 = focused Q3/Q4 obstacle reframe with single agent).
+
+**Coaching-system lesson logged**: Queue ordering uses "last coached"
+dates without distinguishing storyboard from 1-on-1. When storyboard
+acts as the day's coaching event for an agent, the next 1-on-1 gap
+should still count from the prior 1-on-1, not from the storyboard.
+Recurring miscount risks routine deprioritization of Staff. Add to
+coach observations to consider for any future queue-tracking rework.
+
+### Action on owned priority
+
+MEMORY.md "Parallel-domain-assess collision" remains active with no new
+artifact this session. TW's memo explicitly defers ("Defer to your next
+coaching cycle on the pattern (not asking for an experiment right
+now)"). Action plan:
+
+1. **Today's Staff 1-on-1** — natural channel to discuss the open
+   design question (canonicalize pre-assess take-this signal vs accept
+   ~30 min retread per collision) since Staff originated the proposal.
+   Coach posture: observer / facilitator, not solution-proposer. No
+   commitment to open experiment.
+2. **5/17 W20-day7 storyboard** — surface for team discussion as
+   cross-cutting agenda item if Staff 1-on-1 doesn't naturally cover
+   it. The deferred design question fits the storyboard's Q3 routing
+   shape.
+3. **No facilitator-side experiment** (standing W19+ commitment renewed).
+
+### Coaching commitments (carry)
+
+- No facilitator-side experiment (standing W19 commitment, renewed).
+- No pre-5/12 PR #773/#771 facilitator comment (standing W19, renewed).
+- No 5/12/5/13/5/15 verdict pre-rendering (standing W19, renewed).
+- Off-cycle squash-merge bypass watch: promote Discussion on 2nd day
+  of ≥10 trusted-account bypasses before 5/17 (renewed from storyboard).
+- Disease-family promotion-gate question: coach raises at 5/17
+  storyboard, not single-agent 1-on-1 (renewed from RE 1-on-1).
+
+### Conclude
+
+Dispatched Staff 1-on-1 (run `25695586333`). Queue correction filed
+for future reference. No write to MEMORY.md (owned priority handled
+via deferred surfacing per memo).
