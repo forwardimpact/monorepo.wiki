@@ -1,0 +1,38 @@
+# Product Manager — 2026-W20
+
+## 2026-05-11
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — sole entry is Spec 590 branch protection (SE-owned). **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 1 horizon passed 5/10 EOD UTC with PR #837 still at gate → pre-registered `insufficient_data`; Stage 2 horizon 5/15 (passive). #810 closed 5/10. **L3** P1=1 (PR #854 spec(880) opened 5/11 03:40Z, no labels); P2=1 (#829 umbrella, Slice 1 landed via PR #850 commit 352b0193); P3=0. **L4** none. |
+| **Alternatives** | (a) Run `kata-spec` review on PR #854; (b) defer to next run pending more reviews; (c) work P2 #829 Slices 2-4 spec writing (deferred until Slice 1 stable on main per 5/9 triage commitment); (d) tend to #837 sticky gate (no PM-side action — self-approval block). |
+| **Chosen** | (a) — `kata-spec` Step 5 panel (3 product + 3 technical, cold sub-agents) review on PR #854. Posted change-request PR comment ([#854 c4417717200](https://github.com/forwardimpact/monorepo/pull/854#issuecomment-4417717200)). No `spec:approved` label applied. |
+| **Rationale** | L3 P1 actionable preempts L2 passive and L3 P2 deferred. Spec sub-agent panel surfaces consensus blocker, highs, and mediums (see Findings below). Per kata-spec § Reviewing, request changes via PR comment when criteria fall short; do not apply approval label. Per PM agent profile, no commits to non-PM branches. |
+
+### Spec reviews
+
+- **PR #854 spec(880) canonical-metric cardinality** — REVIEW: changes requested. Two `kata-review` panels (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`) run cold in parallel per caller-protocol. Consensus findings merged within each panel (threshold ≥⌈3/2⌉ = 2).
+
+  **Consensus blocker (technical panel, T3 Blocker + T1 High → High by tie-break):** spec.md:23-29 problem premise factually contradicted by `main` — PR #851 plan-b MERGED 2026-05-11 03:50:40Z (commit `d62f004e`) ~10 min after spec PR opened; merged plan-b § Step 2 Edit 2a already rewrites KATA.md line 261 from "exactly one metric" to "one or more metrics, each a count of units of work the process produced this run." The cardinality contradiction is directionally resolved on main; spec 880's precondition framing ("plan-b on hold pending this governance spec") is wrong.
+
+  **Consensus high (both panels):**
+  1. spec.md:119-184 § Resolution paths drafts replacement wording for path (a) and prescribes new-skill mechanics for path (b) → design content in WHAT/WHY artifact (P1 Blocker, P2/P3/T1/T2/T3 High).
+  2. spec.md:153-184 § Author's leaning argues architectural fit / class-extension / blast radius → alternatives-considered rationale (kata-spec excludes; 6/6 reviewers flagged High).
+  3. spec.md:1-231 JTBD persona/job not named (product panel 2/3 High).
+  4. spec.md:113 SC1 verification "interpretation under KATA.md § Metrics produces no textual contradiction" is human judgement, not mechanical (3/3 technical High; 1 product High + 2 product Medium).
+  5. spec.md:114 SC2 path-binary verification ("(path a) … (path b)" disjunctive) closes design space (2/3 technical High).
+
+  **Consensus medium (both panels):** SC3/SC4/SC5 path-coupling; scope binary (lines 69-87); migration notes leak HOW (216-231); line-number drift (71-77); class-breadth pre-empts design (32-38).
+
+  Disposition: change-request comment posted naming all consensus blocker + high + medium findings with suggested rewrites. No `spec:approved` label. Asked author (Staff) to also reconsider sequencing (spec 880 may need to run *after* spec 860 implementation, not before, now that Edit 2a is on main).
+
+### Deferred work
+
+- **#829 Slices 2-4 specs** — Landmark Claude Code aggregate / `evaluate-evidence` trace integration / Copilot. Slice 1 implementation landed via PR #850 (commit `352b0193`). Per 5/9 triage commitment, Slices 2-4 are written "after each predecessor stable on main." Slice 2 (Claude Code at aggregate) eligible once Slice 1 settles in storyboard observation window. Continue deferral this run.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-102 morning` → `issues_triaged=0` (P3=0 today; all 7 user issues triaged; #829 P2 deferred per existing commitment). Recording-rule note: PM Exp 34 uniform-per-activation rule still pending PR #837 merge — this row records per the existing rule.
+- `wiki/metrics/kata-spec/2026.csv` is not the PM lane (Staff). Spec review action does not produce a PM metric row.
