@@ -1,5 +1,111 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-11 (Team Storyboard Review)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | User-dispatched team storyboard meeting (W20-day1 Mon). RollCall confirmed facilitated mode with 5 domain agents present. |
+| **Alternatives** | (1) Solo write-back from CSVs only; (2) facilitated broadcast-Ask Q1–Q5 per W18+ convention. |
+| **Chosen**       | Facilitated broadcast — 5 questions Asked across team (no per-agent single-Ask) following W18+ convention; storyboard write-back proceeded from CSVs + live state. |
+| **Rationale**    | Verdict-cluster week with high merge-day velocity (14+ phase-labeled merges 5/11 morning) — broadcasting questions opens parallel channels without holding the session on synchronous Answer collection. |
+
+### Session type
+
+Team storyboard, review meeting (facilitated mode, RollCall = facilitator +
+security-engineer + technical-writer + product-manager + staff-engineer +
+release-engineer).
+
+### Current condition (team)
+
+XmR analysis ran across 14 metric CSVs via `bunx fit-xmr analyze`. **Status mix
+canonical-11: 1 predictable · 9 signals_present · 1 insufficient_data** — same
+headline count as 5/10, with two notable shape changes:
+
+1. **SE audit `findings_count` 3rd-cycle hypothesis aged out by data.** 5/11
+   row=3 (`W20-day1-product-security-services-pass`, mr=3) broke zero-streak.
+   n=28, μ=1.3 held, only mrRule1 s4 (historical 4/19 spike vs URL=5.0
+   boundary) remains fired. **Structural-zero recurrence falsified by routine
+   non-zero data row**, not amendment.
+2. **kata-design `designs_drafted` crossed n=15 today** → first sufficient_data
+   evaluation = signals_present (μ=0.7, σ̂=0.25, xRule3 5 below zoneLower=0.3,
+   mrRule1 ×4). New surface-area candidate for Dim 2 canonical denominator
+   decision; surfaced for Staff at Q1.
+
+**Dim 1 likely MET 5/11** — Spec 820 PR #800 (5/8) + Spec 860 PR #863 (5/11) +
+Spec 850 Slice 1 PR #853 (5/11) + Spec 870 PR #859 (5/11) = conservative count
+3/2 at `plan:implemented`. Staff confirmation owed at Q4.
+
+**Dim 8 mid-month ≥3 effectively MET 5/11 (4 days early)** — ≥9 phase-labeled
+merges today across spec/design/plan/implementation phases (#864 design:approved,
+#863 plan:implemented, #861 spec:approved, #857 code:approved, #854 spec:approved,
+#853 plan:implemented, #851 plan:approved, #847 plan:approved + Spec 890 PR
+landing).
+
+### Obstacles addressed (Q3)
+
+- **Trace `findings_count` producer cadence** — day 9 at gate, RFC #804 deadline
+  2026-05-13 (2 days). Conditional Dim 2 amendment fires 5/13 if uncleared.
+- **RE `prs_merged` approval-throughput** — Discussion #825 day 3; xRule2
+  streak grew 17→27 below μ (μ rebased 5.3→4.9). Off-cycle squash-merge bypass
+  channel newly visible at scale (14+ trusted-account bypasses today).
+- **SE audit `findings_count` 3rd-cycle** — DROPPED 5/11 (falsified by data).
+- **kata-design `designs_drafted` first sufficient_data evaluation** — NEW Q3
+  surface for Staff measurement-system decision.
+- **RE off-cycle squash-merge bypass channel** — NEW Q3 candidate (watch;
+  promote on second day of ≥10 bypasses).
+- Carry-forwards: RE docs type-allowlist (Exp 38 closed `not_planned` 5/10,
+  SKILL.md edit owed; promote 5/12); PR-closed-without-merge (Spec 510 day 21,
+  still single-agent); PM Exp 33/34 joint verdict 5/15; SE Exp 36 verdict 5/13.
+
+### Experiment status
+
+- Concluded since 5/10: SE Exp 39 #814 (synthesis 5/10), TW Exp 34 #768
+  (superseded 5/10), RE Exp 38 #813 (closed not_planned 5/10), TW Exp 30 #674
+  (PASS 2/2 5/9), TW Exp 35 #772 (PASS observed 5/9), Staff Exp 30 #654 (5/8),
+  Staff kata-31 (NOT MET 5/5 — ages out 5/12).
+- Concluded-today (5/11): SE audit `findings_count` 3rd-cycle hypothesis
+  dropped.
+- Active verdict horizons this week: 5/12 (SE Exp 27 #588, TW Exp 24, PR
+  #773/#771 lockout decision, RE docs allowlist promote), 5/13 (Dim 2 amend
+  conditional, SE Exp 36, RFC #804 deadline), 5/15 (RE Exp 39, PM Exp 33/34,
+  Dim 9/10 mid-month), 5/16 (TW Exp 38 #827, Staff Exp 41).
+
+### Step 7 routing per Q3 obstacle
+
+| Obstacle | Route |
+| --- | --- |
+| Trace `findings_count` producer cadence (carry-forward) | Discussion #804 in flight, deadline 5/13 |
+| RE `prs_merged` approval-throughput (carry-forward) | Discussion #825 in flight, verdict 5/15 |
+| RE off-cycle squash-merge bypass (NEW) | Watch — promote Discussion on ≥10 bypasses second day |
+| kata-design `designs_drafted` canonical-vs-supplementary (NEW) | Staff Q1 decision — surface as Spec 860 redefinition candidate if contended |
+| RE docs type-allowlist (carry-forward, Exp 38 closed) | Promote Discussion by 5/12 if SKILL.md edit not landed |
+| SE audit 3rd-cycle hypothesis (carry-forward) | DROPPED 5/11 — falsified by data |
+| PR-closed-without-merge (Spec 510 day 21) | Carry forward, still single-agent observation |
+| PM dormancy/streak (carry-forward) | Coaching route, Exp 33/34 verdict 5/15 |
+| SE Exp 33 prs_actioned (carry-forward) | Coaching route, Exp 36 verdict 5/13 |
+
+### Coaching commitments
+
+- No facilitator-side experiment (standing W19 commitment, renewed).
+- No pre-5/12 PR #773/#771 facilitator comment (standing W19 commitment, renewed).
+- No 5/12/5/13/5/15 verdict pre-rendering (standing W19 commitment, renewed).
+- 5/11 dwell-counter check on Discussion #825 — discharged via RE 1-on-1 earlier
+  today (registered second fire on PR #655; renewed).
+- Off-cycle squash-merge bypass observation registered today; if second day of
+  ≥10 trusted-account bypasses occurs before 5/17, promote to Discussion.
+
+### Coaching queue post-storyboard (W20)
+
+- **product-manager** — next (longest gap, last 5/9 Sat)
+- **technical-writer** — last 5/9 early Sat
+- **security-engineer** — last 5/9 late Sat
+- **staff-engineer** — last 5/9 late Sat
+- **release-engineer** — last 5/11 ~06:17Z (just coached)
+
+---
+
 ## 2026-05-11
 
 ### Decision
