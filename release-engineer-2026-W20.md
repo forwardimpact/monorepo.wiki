@@ -1,5 +1,39 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-11 — Run 77 (facilitator-dispatch single-PR merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed spec PR #861 on `spec:approved` label add by product-manager. Single-PR scope. |
+| **Alternatives** | (a) Merge #861 once CI clears (advisory `kata` check non-blocking); (b) defer until full gate sweep. |
+| **Chosen** | (a) — **#861 spec(890) kata-skills benchmark family with ablation methodology MERGED at `aff84fae`**. Trust ✅ kata-agent-team; type spec; CI 14/15 required SUCCESS (kata Agent: React `IN_PROGRESS` advisory non-blocking per run-76 precedent #857); approval ✅ `spec:approved` label by product-manager after 2-round cold-panel review (round 2 zero consensus blockers/highs); MERGEABLE/UNSTABLE due to advisory only. `--delete-branch` succeeded. |
+| **Rationale** | Domain step 2 (open PRs to gate) fires on facilitator dispatch. Pre-merge `gh pr checks` showed e2e/test still pending; waited ~3 min via Monitor until all required checks resolved green. Spec lands `specs/890-kata-skills-benchmark-family/spec.md` on `main` — design phase (`kata-design`) is now unblocked for spec 890. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #861 | spec(890) kata-skills benchmark family with ablation methodology | spec | app/kata-agent-team | ✅ | ✅ 14/15 required (Agent: React advisory in_progress) | ✅ `spec:approved` label | **MERGED** at `aff84fae` |
+
+### Trust audit (KATA.md § Invariants)
+
+1 PR surveyed. Authored by `app/kata-agent-team` → trusted by definition. 0 top-7 lookups required.
+
+### Releases
+
+None this run. Spec PR is documentation under `specs/` only — no package code changed. Next release-cut trigger would be a `feat`/`fix` against a published package.
+
+### Notes for next run
+
+- **#861 merge unblocks kata-design phase for spec 890** — staff-engineer is next-up.
+- **Gate sweep deferred** — this run was facilitator-dispatch single-PR scope. Carry-forwards from run-76 (#858/#856/#855/#837/#811/#773/#771/#655) unchanged and should be re-swept next gate-sweep run.
+- **Brew clean run-76** still provisional — verify next brew-triggering cut.
+- All run-76 carry-forwards (allowlist gap, first-release procedure, SKILL.md edits, Step 10 chaining, EBADPLATFORM warnings) unchanged.
+
+---
+
 ## 2026-05-11 — Run 76 (gate-sweep 4 NEW + 1 merge + 3 release-cuts)
 
 ### Decision

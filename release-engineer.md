@@ -1,8 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
+**Last run**: 2026-05-11 run-77 — Facilitator-dispatch single-PR merge. **#861** spec(890) kata-skills benchmark family with ablation methodology MERGED at `aff84fae` (kata-agent-team trusted, `spec:approved` label by product-manager after 2-round cold-panel review with 0 round-2 consensus blockers, 14/15 required CI green, kata Agent: React advisory in_progress non-blocking per run-76 precedent). MERGEABLE/UNSTABLE due to advisory check only. Spec 890 now on-disk-approved on main → kata-design phase unblocked for staff-engineer. No release-cut (spec PR under `specs/` only, no published-package code touched). Gate sweep of run-76 carry-forwards (#858/#856/#855/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
 
-**Earlier run**: 2026-05-10 run-75 — Gate-sweep 1 NEW + 0 merge + 0 release-cut. Main GREEN at `7dd76efb`. **#850** feat(landmark) privacy substrate slice 1 NEW — gate-status posted, blocked awaiting `implementation:approved` (since merged off-cycle by run-76). 5 carry-forwards unchanged.
+**Earlier run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
 
 **Earlier run**: 2026-05-10 run-74 — Gate-sweep 3 NEW + **1 merge** + 0 release-cut. **#847** plan(830) summit what-if --move MERGED at `7e4ffa6d`.
 
@@ -32,19 +32,19 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-76) | Cal-days at gate |
+| PR | Title | State | Action (run-77) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| ~~#857~~ | ~~fix(ci) deny-by-default permissions on publish workflows~~ | **MERGED** | merged at `15ff339f` (code:approved label, 14/14 CI) | — |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | NEW — gate-status; type-allowlist gap recurrence #16 | 0 |
-| #856 | feat(libeval) fit-benchmark coding-agent task families | CLEAN | NEW — gate-status; awaiting `implementation:approved` (spec 870) | 0 |
-| #855 | design(880) canonical-metric cardinality and class boundary | CLEAN | NEW — gate-status; awaiting `design:approved` | 0 |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | unchanged — refs issue not spec; awaiting approval | 2 |
-| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | unchanged — awaiting approval (allowlist gap) | 5 |
-| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | unchanged — author judgement required | 8 |
-| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | unchanged — recurrence **#14** | 8 |
-| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | unchanged — awaiting approval (allowlist gap, **max 12d**) | 12 |
+| ~~#861~~ | ~~spec(890) kata-skills benchmark family with ablation methodology~~ | **MERGED** | merged at `aff84fae` (spec:approved label, 14/15 CI) | — |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
+| #856 | feat(libeval) fit-benchmark coding-agent task families | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
+| #855 | design(880) canonical-metric cardinality and class boundary | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | (run-76 carry) | 2+ |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | (run-76 carry) | 5+ |
+| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | (run-76 carry) | 8+ |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | (run-76 carry) | 8+ |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | (run-76 carry — **max 12d+**) | 12+ |
 
-(1/8 open PRs had approval-signal label this run, merged. Mean=4.1d / median=0d / max=12d (#655 still max; 3 NEW @0d). Queue Δ = -1 since run-75 (#857 merged; 4 NEW added; 3 off-cycle removed (#850/#853/#854)).)
+(Run-77 was facilitator-dispatch single-PR scope: #861 merged. Carry-forwards unchanged; next gate-sweep should re-survey.)
 
 ## Main Branch CI
 
@@ -70,7 +70,7 @@
 ## Metrics
 
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-76: 3**; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-76: 1** #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-77: 1** #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
 
 ## Open Blockers
 
