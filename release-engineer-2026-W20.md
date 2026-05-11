@@ -1,5 +1,39 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-11 — Run 78 (facilitator-dispatch single-PR merge)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed design PR #855 on `design:approved` label add by staff-engineer (panel-2 verdict, `71c494d4`). Single-PR scope. |
+| **Alternatives** | (a) Merge #855 immediately (advisory `kata` non-blocking, 14/14 required green); (b) defer until full gate sweep. |
+| **Chosen** | (a) — **#855 design(880) canonical-metric cardinality and class boundary MERGED at `4aaf907b`**. Trust ✅ kata-agent-team; type design; CI 14/14 required SUCCESS (kata Agent: React `IN_PROGRESS` advisory non-blocking per run-76/77 precedent); approval ✅ `design:approved` label by staff-engineer after 2-panel review (panel-2: 0 blocker, 1 high singleton, 7 mediums; consensus issues addressed); MERGEABLE/UNSTABLE due to advisory only. `--delete-branch` succeeded. |
+| **Rationale** | Domain step 2 (open PRs to gate) fires on facilitator dispatch. Design phase complete for spec 880 → `kata-plan` phase unblocked for staff-engineer. Spec 880's `design → plan → implement` chain advances one step. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #855 | design(880) canonical-metric cardinality and class boundary | design | app/kata-agent-team | ✅ | ✅ 14/14 required (Agent: React advisory in_progress) | ✅ `design:approved` label | **MERGED** at `4aaf907b` |
+
+### Trust audit (KATA.md § Invariants)
+
+1 PR surveyed. Authored by `app/kata-agent-team` → trusted by definition. 0 top-7 lookups required.
+
+### Releases
+
+None this run. Design PR is documentation under `specs/880/` only — no package code changed.
+
+### Notes for next run
+
+- **#855 merge unblocks kata-plan phase for spec 880** — staff-engineer is next-up.
+- **Two consecutive design:approved → merge cycles** (run-77 spec 890, run-78 design 880) — facilitator dispatch on phase-label add is now established cadence.
+- **Gate sweep deferred** — this run was facilitator-dispatch single-PR scope. Carry-forwards from run-76/77 (#858/#856/#837/#811/#773/#771/#655) unchanged and should be re-swept next gate-sweep run.
+- All run-76/77 carry-forwards (allowlist gap, first-release procedure, SKILL.md edits, Step 10 chaining, EBADPLATFORM warnings, brew clean verification) unchanged.
+
+---
+
 ## 2026-05-11 — Run 77 (facilitator-dispatch single-PR merge)
 
 ### Decision

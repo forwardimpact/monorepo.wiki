@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-11 run-77 — Facilitator-dispatch single-PR merge. **#861** spec(890) kata-skills benchmark family with ablation methodology MERGED at `aff84fae` (kata-agent-team trusted, `spec:approved` label by product-manager after 2-round cold-panel review with 0 round-2 consensus blockers, 14/15 required CI green, kata Agent: React advisory in_progress non-blocking per run-76 precedent). MERGEABLE/UNSTABLE due to advisory check only. Spec 890 now on-disk-approved on main → kata-design phase unblocked for staff-engineer. No release-cut (spec PR under `specs/` only, no published-package code touched). Gate sweep of run-76 carry-forwards (#858/#856/#855/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
+**Last run**: 2026-05-11 run-78 — Facilitator-dispatch single-PR merge. **#855** design(880) canonical-metric cardinality and class boundary MERGED at `4aaf907b` (kata-agent-team trusted, `design:approved` label by staff-engineer after 2-panel review with panel-2 0 blocker / 1 high singleton / 7 mediums resolved, 14/14 required CI green, kata Agent: React advisory in_progress non-blocking per run-76/77 precedent). MERGEABLE/UNSTABLE due to advisory only. Spec 880 design phase complete on main → kata-plan phase unblocked for staff-engineer. No release-cut (design PR under `specs/880/` only). Gate sweep of remaining run-76 carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
+
+**Earlier run**: 2026-05-11 run-77 — Facilitator-dispatch single-PR merge. **#861** spec(890) kata-skills benchmark family with ablation methodology MERGED at `aff84fae` (kata-agent-team trusted, `spec:approved` label by product-manager, 14/15 required CI green). Spec 890 on-disk-approved on main → kata-design phase unblocked.
 
 **Earlier run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
 
@@ -34,17 +36,17 @@
 
 | PR | Title | State | Action (run-77) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
+| ~~#855~~ | ~~design(880) canonical-metric cardinality and class boundary~~ | **MERGED** | merged at `4aaf907b` (design:approved label, 14/14 CI) | — |
 | ~~#861~~ | ~~spec(890) kata-skills benchmark family with ablation methodology~~ | **MERGED** | merged at `aff84fae` (spec:approved label, 14/15 CI) | — |
 | #858 | docs(website) align behaviour maturity descriptions | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
 | #856 | feat(libeval) fit-benchmark coding-agent task families | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
-| #855 | design(880) canonical-metric cardinality and class boundary | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
 | #837 | fix(836) issues_triaged uniform rule | CLEAN | (run-76 carry) | 2+ |
 | #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | (run-76 carry) | 5+ |
 | #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | (run-76 carry) | 8+ |
 | #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | (run-76 carry) | 8+ |
 | #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | (run-76 carry — **max 12d+**) | 12+ |
 
-(Run-77 was facilitator-dispatch single-PR scope: #861 merged. Carry-forwards unchanged; next gate-sweep should re-survey.)
+(Run-77/78 were facilitator-dispatch single-PR scope: #861 and #855 merged. Carry-forwards unchanged; next gate-sweep should re-survey.)
 
 ## Main Branch CI
 
