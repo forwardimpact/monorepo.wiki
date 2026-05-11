@@ -24,7 +24,7 @@ in terms verifiable with data from metrics CSVs._
 
 | #  | Dimension                              | Threshold                                                                         | Owner(s)              | Status   |
 | -- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------- | -------- |
-| 1  | Implementation throughput              | ≥2 specs reach `plan implemented`                                                 | Staff (gated)         | pending  |
+| 1  | Implementation throughput              | ≥2 specs reach `plan implemented`                                                 | Staff (gated)         | ✅ likely MET 5/11 — Spec 820 (PR #800, 5/8) + Spec 860 (PR #863, 5/11) + Spec 850 Slice 1 (PR #853, 5/11) + Spec 870 (PR #859, 5/11); conservative count = 3/2; Staff to confirm |
 | 2  | Predictable processes                  | ≥6 of 11 canonical metrics in `predictable` status by 5/31                        | All                   | active (1/11 today ⚠️; SE audit regressed 5/8; ~3 metrics structurally unreachable — see Notes) |
 | 3  | Audit threshold                        | `findings_count` (audit) reaches n≥15 → `sufficient_data`                         | SE                    | ✅ MET 5/2 (n=16, sufficient_data threshold separate from predictability — held; metric regressed predictable→signals_present 5/8) |
 | 4  | Dependabot flow stable                 | `prs_actioned` reaches `predictable` (signals cleared)                            | SE                    | active (structurally signal-prone — 1-on-1 redefinition pending) |
@@ -32,7 +32,7 @@ in terms verifiable with data from metrics CSVs._
 | 5β | Spec 510 design approved               | PR #460 merged                                                                    | Staff (gated)         | ⚠️ BLOCKED — PR #460 CLOSED-without-merge 2026-05-03 10:35Z; **16 calendar days at gate** (created 4/21). Spec 510 design approval requires new PR or reframing. |
 | 6  | Direct-to-main RED admits              | 0 in May (April had 2)                                                            | Staff/RE workflow     | ⚠️ VIOLATED 2/0 — admit #1: `59a51ab` 5/2 (kata-RE-01 FAILED, fix-forward chain restored 5/3 06:55Z); admit #2: `871f7e4f` 5/3 13:50Z (services CLAUDE.md direct push — Quality `metadata`+`format` checks failed; main RED). Current main: `catalog` check failing on latest (5/4). |
 | 7  | Active obstacle retirement             | ≥3 of #564–#581 retired                                                           | All                   | ✅ 3 met (5/1) |
-| 8  | Phase-label vocabulary in routine use  | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15              | All                   | active (1/≥1 floor met via PR #666 `design:approved` 5/1) |
+| 8  | Phase-label vocabulary in routine use  | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15              | All                   | ✅ mid-month ≥3 effectively MET 5/11 (≥9 labeled merges today across spec/design/plan/implementation phases) |
 | 9  | TW spec 600 Step 4 docs                | PR opened by 5/15; merged by 5/31                                                 | TW                    | pending (internals deep-review CLEAN 5/2; gated on Staff Steps 2b/3) |
 | 10 | SE Dependabot triage SLA               | ≥90% of Dependabot PRs receive merge/close decision within 1bd                    | SE                    | active (MTD 2/2 = 100%) |
 
