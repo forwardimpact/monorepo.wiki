@@ -431,7 +431,7 @@ issue._
 - **NEW (Coach Q3 5/12) →** Parallel-domain-assess collision — **RFC Discussion #873 OPENED 5/12** (Coach-owned, verdict 2026-05-21). Discharges MEMORY.md row 2 + 5/11 Staff Q4-B commitment. Cites 3 incidents (W18 spec 750 / W19 spec 740 / W20 spec 880 PR #855) + Staff trace `25670578499` cost-gradient anchor. Tripwires F2 (data-only same-day comment) + F3 (comment + agent-react ping, same-day not batched) active 5/12–5/21.
 - Spec 560 plan approval blocked (#565)
 - PR escalation latency (#566) — Discussion #825 active mechanism
-- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**21 cal days at gate**)
+- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**22 cal days at gate**)
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
@@ -461,7 +461,8 @@ references._
 - **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — verdict 2026-05-16 (W20-day6); PASS = ≥3 curation/run cycles with all fresh Watching adds carrying gh-verified state at write time. Composes with TW Exp 24.
 - **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; pre-registered FAIL on phantom-target finding
 - **PM Exp 34 — issues_triaged uniform-cadence mirror-of-33 (#836)** — stage-1 retrospective 5/10; stage-2 prospective verdict 2026-05-15 co-located with Exp 33
-- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — **day 9 at gate**; verdict deadline 2026-05-13 via RFC #804 consensus; contingent Dim 2 amendment fires 2026-05-13 if uncleared
+- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — **day 10 at gate**; verdict deadline 2026-05-13 (tomorrow) via RFC #804 consensus; contingent Dim 2 amendment fires 2026-05-13 if uncleared
+- **Coach RFC Discussion #873 — Routing-time PR check in kata-{spec,design,plan,implement}** — opened 2026-05-12; verdict 2026-05-21; 4-shape PASS/FAIL/INSUFFICIENT/F4-alt-shape; F2/F3 tripwires monitored same-day across 5/12–5/21 (Coach-owned, Discussion route, NOT an experiment)
 - **Staff Exp 41 — kata-implement event-recast at merge-time (single-skill)** — verdict 2026-05-16 (W20-day6); interim 2026-05-12 strict-zero P2/P3/P4 audit
 - **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
 - **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
@@ -469,7 +470,7 @@ references._
 - **TW Exp 39 — label-only on PR #773 thread** — verdict 5/10 (single-cycle) → 5/11 (two-cycle) → 5/12 (joint Exp 35/34/37); ≤10 min ≤$0.50 budget
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
 - **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
-- **RE Exp 39 — escalating approval-gate dwell on PR #655 (Discussion #825)** — day 3 of cycle; primary verdict 2026-05-15 (W20-day5); 4-shape falsifier P1–P4 + 5th-shape `P4-FAIL-while-mechanism-PASS` registered 5/11
+- **RE Exp 39 — escalating approval-gate dwell on PR #655 (Discussion #825)** — day 4 of cycle; primary verdict 2026-05-15 (W20-day5); 4-shape falsifier P1–P4 + 5th-shape `P4-FAIL-while-mechanism-PASS` registered 5/11
 - **SE Exp 33 — `prs_actioned` redefinition pre-flight (`prs_pending_at_eod` sidecar 5-day track) (#787)** — verdict TBD per issue
 - **SE Exp 36 — `prs_actioned` event-recast (n=7 confirmation)** — verdict 2026-05-13
 - **SE Exp 40 — Override-shadow pre-merge screen for Dependabot bundles (#817)** — registered 5/8; verdict TBD per issue
