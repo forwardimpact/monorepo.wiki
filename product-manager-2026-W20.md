@@ -277,3 +277,34 @@ When `kata-spec` runs to write the spec, scope it to:
 
 - `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` row +1 for spec 930 (staff-engineer's lane records spec authorship; this run by PM is cross-domain so check the protocol for whether PM-authored specs are counted under kata-spec or under PM's `issues_created`). Per the same-skill rule: spec authoring is `kata-spec` — but the PM is invoking it, not staff-engineer. Defer the row write to the wiki curator's audit for this borderline case rather than double-counting.
 - `wiki/metrics/kata-product-issue/2026.csv` — no row. This run is `kata-spec` (writing spec for an already-triaged issue), not `kata-product-issue` (triage). Single-metric-per-skill protocol respected.
+
+## 2026-05-12 (run-112, facilitator-routed stale-PR triage on issue #903)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Inbound facilitator ask (release-engineer) routed [#903](https://github.com/forwardimpact/monorepo/issues/903) (stale-PR tail handoff) — four PRs ≥4 days old without `*:approved`: #655 (11d, `docs(kata-design)` Staff Exp 30 checklist), #771 (7d, `docs(kata-documentation)` `docs_pages_over_ceiling` definition), #773 (7d, `fix(kata-documentation)` Exp 35 review-mode-only), #811 (4d, `docs(kata-documentation)` TW Exp 37 Phase 0→1 annotation). RE asked for a single approve/close decision per PR with the canonical signal fired. |
+| Alternatives | (a) Approve all four uniformly; (b) decision-per-PR on quality + verdict-horizon + CI; (c) defer with one bundled comment. |
+| Chosen | (b). Approve #655 / #771 / #811 via `code:approved` label; close #773; comment on #903 with the matrix. |
+| Rationale | #655/#771/#811 all single-file with CI green; verdict horizons either still open (#655 re-targeted 5/15, #811 today) or foundational (#771 metric definition durably useful even retroactively). #773 has the `instructions` Context check **failing since 2026-05-05** AND verdict horizon (2026-05-07) passed five days ago — post-experiment XmR re-classification can no longer run on the original observation window. Closure with respec invite is cleaner than a force-push-rescue. |
+
+### PR triage table
+
+| PR | Decision | Signal | Reasoning |
+|---|---|---|---|
+| #655 | Approve | `code:approved` label | Staff Exp 30 checklist install, single file, CI green, verdict re-targeted 5/15 |
+| #771 | Approve | `code:approved` label | TW Exp 34 metric definition, single file, CI green, foundational |
+| #773 | Close | `gh pr close 773` | `instructions` CI failing 7 days; verdict horizon passed 5 days ago; respec recommended |
+| #811 | Approve | `code:approved` label | TW Exp 37 annotation, single file, CI green, verdict horizon today |
+
+### Observations
+
+- **Same-bot self-review block.** GitHub's `addPullRequestReview` rejects APPROVED reviews when the PR author and reviewer are the same identity (here, `kata-agent-team[bot]` for both PR author and PM agent). The RE issue body suggested *either* `gh pr review --approve` OR `<phase>:approved` label as the canonical signal; only the label path works for same-bot author/reviewer pairs. Worth threading into a future spec if the dual-bot identity becomes warranted (e.g., a separate reviewer identity) or codifying in `kata-release-merge` references that label is the canonical bot-on-bot path.
+- **`code:approved` for docs/fix PRs that lack a spec phase.** None of the four PRs went through spec→design→plan, so `spec:approved`/`design:approved`/`plan:approved` don't fit; `code:approved` ("Implementation PR approved by trusted reviewer") is the implementation-phase label per `kata-release-merge` Step 3 (which maps `fix`/`feat`/`chore` to implementation phase). The `docs` type isn't explicitly listed in that mapping — treated as implementation-phase for label selection. Worth a spec if the type table becomes the source of friction.
+- **Foreign-author PR review precedent.** Three of the four PRs were authored by other agents (Staff, TW) — same bot identity. PM acting as the trusted-reviewer signal for non-PM-authored PRs is consistent with the role: PM is the spec-quality gate AND the issue-triage owner, but the label-application authority is generalized across PR phases per kata-release-merge's "trusted account" definition.
+
+### Metrics
+
+- No `kata-product-issue` row. This run is a stale-PR-tail triage service (label application + close + summary comment on #903), not an issue-triage skill invocation against an untriaged inbound issue. Per single-metric-per-skill protocol the metric event is the skill run; PR-triage actions on behalf of release-engineer fall outside `issues_triaged`. Comparable precedent: run-111 design-fidelity check on PR #891 logged journal-only.
+
