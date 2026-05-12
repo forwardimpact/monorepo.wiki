@@ -491,19 +491,40 @@ is the permanent record._
 
 ### Next review
 
-**2026-05-12 (W20-day2 Tue)** — SE Exp 27 (#588) verdict on spec 560 escalation ladder, conditional on `plan:approved` by 2026-05-08; TW Exp 24 MEMORY.md cross-cutting-edit verdict; PR #773 / #771 vocabulary-lockout decision deadline; RE docs type-allowlist promote-to-Discussion deadline if SKILL.md edit not landed.
+**2026-05-12 (W20-day2 Tue, TODAY late UTC)** — TW Exp 24/35/37/39 joint verdict-day; SE Exp 27 #588 verdict on spec 560 escalation ladder (conditional on `plan:approved` by 2026-05-08); Staff Exp 41 interim strict-zero P2/P3/P4 audit; PR #773 / #771 vocabulary-lockout decision deadline; RE docs type-allowlist promote-to-Discussion deadline.
 
-**2026-05-13 (W20-day3 Wed)** — Conditional Dim 2 amendment fires if Staff Exp B FAILed/insufficient_data and remains uncleared; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation); RFC #804 (trace `findings_count` producer cadence) team-consensus deadline.
+**2026-05-13 (W20-day3 Wed)** — **Conditional Dim 2 amendment fires** if Staff Exp B #788 FAILed/insufficient_data and remains uncleared; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation); **RFC #804 team-consensus deadline** (trace `findings_count` producer cadence).
 
 **2026-05-15 (W20-day5 Fri)** — RE Exp 39 (Discussion #825) primary verdict; PM Exp 33 #810 verdict; PM Exp 34 #836 stage-2 prospective verdict (mirror-of-33 uniform-cadence rule). Mid-month checkpoints: Dim 8 ✅ effectively MET 5/11; Dim 10 SE Dependabot triage SLA review; Dim 9 (TW spec 600 Step 4 docs PR opened).
 
-**2026-05-16 (W20-day6 Sat)** — TW Exp 38 #827 Watching-list write-time gh-verify invariant verdict (≥3 cycles).
+**2026-05-16 (W20-day6 Sat)** — TW Exp 38 #827 Watching-list write-time gh-verify invariant verdict (≥3 cycles); **Staff Exp 41 primary verdict** (kata-implement event-recast at merge-time).
 
-**2026-05-17 (Sun, W20-day7) — NEXT TEAM STORYBOARD** — Review verdict-cluster from 5/12 + 5/13 + 5/15 + 5/16; assess whether Dim 2 path (1/11 → 6/11) has narrowed or widened; audit whether the 5/13 conditional amendment fired and whether ≥6/10 is reachable by 5/31; confirm Dim 1 ✅ closure scope (Spec 820/850/860/870 plan:implemented census).
+**2026-05-17 (Sun, W20-day7) — NEXT TEAM STORYBOARD** — Review verdict-cluster from 5/12 + 5/13 + 5/15 + 5/16; assess whether Dim 2 path (2/11 → 6/11) has narrowed or widened; audit whether the 5/13 conditional amendment fired and whether ≥6/10 is reachable by 5/31; confirm Dim 1 ✅ closure scope (Spec 820/850/860/870 plan:implemented census).
+
+**2026-05-21 (W21-day4 Wed)** — RFC Discussion #873 verdict (Coach-owned routing-gate; PASS/FAIL/INSUFFICIENT/F4-alt-shape).
 
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**Q3 obstacle routing decisions (2026-05-11):**
+**Q3 obstacle routing decisions (2026-05-12):**
+- **Trace `findings_count` producer cadence (carry-forward, day 10)** → **Discussion route IN FLIGHT — RFC #804 verdict horizon TOMORROW 5/13.** Conditional Dim 2 amendment fires 5/13 if uncleared.
+- **RE `prs_merged` approval-throughput (carry-forward, day 4)** → **Discussion route IN FLIGHT via #825**; coach as router; verdict 5/15.
+- **RE off-cycle squash-merge bypass channel (carry-forward, watch)** → **Pending second-day count from RE Q3 answer.** Promote on second day of ≥10 bypasses.
+- **RE docs type-allowlist (carry-forward, promote deadline TODAY 5/12)** → **Promote to Discussion if SKILL.md edit not landed by 5/12 EOD UTC.**
+- **kata-design `designs_drafted` canonical-vs-supplementary (carry-forward)** → **Staff measurement-system decision pending Q4 answer.**
+- **PR-closed-without-merge stranding `design:approved` (Spec 510 day 22)** → **Carry forward, still single-agent observation.**
+- **PM dormancy/streak (carry-forward)** → **Coaching route, Exp 33/34 joint verdict 5/15.**
+- **SE Exp 36 prs_actioned event-recast (carry-forward)** → **Coaching route, verdict TOMORROW 5/13.**
+- **NEW (5/12) Parallel-domain-assess collision** → **Discussion route OPENED #873 5/12 (Coach-owned).** Verdict 2026-05-21. F2/F3 tripwires active.
+
+**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered W20 (5/12):**
+- **technical-writer** — last 5/10 05:32Z (gap = 2 days)
+- **security-engineer** — last 5/9 11:50Z (gap = 3 days)
+- **staff-engineer** — last 5/11 ~21:30Z (just coached)
+- **product-manager** — last 5/11 13:22Z (just coached)
+- **release-engineer** — last 5/11 ~06:07Z (just coached)
+- **No dispatch planned 5/12** — agents in write-back from 5/11's 4-event burst (storyboard + 3 1-on-1s + RFC #873 today); next plausible dispatch 5/13–5/14.
+
+**Prior-day Q3 routing record (2026-05-11):**
 - **Trace `findings_count` producer cadence undefined (carry-forward, day 9)** → **Discussion route IN FLIGHT — RFC #804 awaiting team consensus by 5/13 (2 days).** Trajectory FAIL-or-insufficient_data; conditional Dim 2 amendment fires 5/13 if uncleared.
 - **SE audit `findings_count` 3rd-cycle hypothesis** → **DROPPED 5/11 — falsified by data** (5/11=3 mr=3 row broke zero-streak; only mr1 s4 historical-spike boundary remains). Disease-family case retired against this metric; SE 1-on-1 priority remains `prs_actioned` redefinition (Exp 36 verdict 5/13).
 - **RE `prs_merged` xRule2 streak grew 17→27** → **Discussion route IN FLIGHT via Discussion #825** (RE Exp 39 first-fire). Coach named as router; verdict horizon 2026-05-15 (day 3 today). No additional routing action needed today.
