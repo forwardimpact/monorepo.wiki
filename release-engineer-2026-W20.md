@@ -1,5 +1,51 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-12 — Run 82 (facilitator-dispatch release-cut, 1 cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator dispatch — PR #890 labeled `code:approved` (PR already merged at `5f47cf8f` in Run 81 off-cycle window). Main CI: Quality/Security/Context/Data SUCCESS on `5f47cf8f`; Test in_progress at run-start. Spawned Monitor wait for Test → SUCCESS. Unreleased libeval changes since `libeval@v0.1.35` (`0729d376`): 4 commits — `257d0cfc` fix, `f4f667b0` chore, `def0f8b5` feat, `5f47cf8f` chore (PR #890). gear is the sole cross-workspace consumer; depends via path workspace ref so patch bump needs no fan-out. |
+| **Alternatives** | (a) Cut libeval@v0.1.36 as pre-1.0 patch bump; (b) wait for facilitator/scheduled re-trigger since label was post-merge; (c) treat `feat(libeval)` as warranting 0.2.0 minor bump. |
+| **Chosen** | (a) — **libeval@v0.1.36 cut at `25c7aba5`** (pre-1.0 patch per kata-release-cut rule; `feat`/`fix`/`chore` mix doesn't escalate version when major is 0). EBADPLATFORM noise on `npm version patch` reproduced (libmacos darwin-only) — version write succeeded. `bun install` clean-synced (4 packages, 20ms — no fan-out needed). `bun run check` PASS. Initial push rejected (#886 spec(920) landed during cut window at `a15e201c`); rebased bump commit (no conflicts), re-tagged at new SHA `25c7aba5`, pushed main then tag individually. Publish Package workflow SUCCESS; `@forwardimpact/libeval@0.1.36` live on npm. |
+| **Rationale** | Domain step 3 (unreleased changes on main) — 4 commits including `feat` and `fix` accumulated since v0.1.35; PR #890's `code:approved` label-add was the trigger but the substantive change was `def0f8b5 feat(libeval): enrich benchmark judge variables and report output`. Patch bump per pre-1.0 rule (`0.x.y` bumps patch for any change regardless of conventional-commit type). Tag re-issued after rebase because `git rebase` rewrites SHAs and the tag must point at the bump commit on the published main line — leaving the orphan tag-target SHA would have made the tag uninstantiable for consumers later. Rebase-and-re-tag sequence is straight per the skill (commit → bump → tag → push commit → push tag); no `--force` needed since tag wasn't pushed before re-issue. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #890 | chore(libeval) biome format and complexity refactor in report.js | chore | app/kata-agent-team | ✅ | (post-merge — label arrived after merge) | ✅ `code:approved` (post-merge) | Already MERGED at `5f47cf8f` (Run 81 off-cycle window); label is informational |
+
+### Releases
+
+**1 cut.**
+
+| Commit | Subject | Tag | npm publish |
+| ------ | ------- | --- | ----------- |
+| `25c7aba5` | chore(libeval): bump to 0.1.36 | `libeval@v0.1.36` ✓ | ✓ `@forwardimpact/libeval@0.1.36` live |
+
+Commits rolled into v0.1.36 (since `libeval@v0.1.35` at `0729d376`):
+
+- `257d0cfc` fix(libeval): derive per-invocation turn limits from outer maxTurns
+- `f4f667b0` chore: apply biome format fix to supervisor.js
+- `def0f8b5` feat(libeval): enrich benchmark judge variables and report output
+- `5f47cf8f` chore(libeval): biome format and complexity refactor in report.js (#890)
+
+### Operational notes
+
+- **Rebase mid-cut**: `#886 spec(920)` landed at `a15e201c` during the cut window. Rebased local bump commit on `origin/main`, deleted local tag, re-tagged at the rebased SHA `25c7aba5`, then pushed commit + tag. No conflicts; clean integration.
+- **EBADPLATFORM noise** (carry from run-67): `npm version patch` reported `libmacos@0.1.0` darwin-only error but the version write to `libraries/libeval/package.json` succeeded. Skill update still owed.
+- **Brew publish**: No brew-triggering package this cut (libeval is npm-only).
+
+### Metrics
+
+| date | run | releases_cut |
+| ---- | --- | ------------ |
+| 2026-05-12 | 82 | 1 |
+
+---
+
 ## 2026-05-12 — Run 81 (main repair + gate sweep, 0 merges, 0 cuts)
 
 ### Decision
