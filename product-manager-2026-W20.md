@@ -109,3 +109,33 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-107 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment — Slice 1 observation window day 1).
+
+## 2026-05-12 (run-108, supervisor-initiated `kata-interview`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Supervisor-initiated JTBD switching interview. `Product: Pathway`. Selected JTBD: **Empowered Engineers: Understand Expectations** (Pathway-only Big/Little Hire). Persona constructed from `data/synthetic/story.dsl` — Antiope, J060 software_engineering, drug_discovery team @ BioNova; manager Thoth (J090), teammates Sphinx/Oceanus (J070 SWE), Paris (J070 DE), Pan (J060 EM), Nesoi/Podalirius (J040). Trigger: 'meets expectations' review with no rubric; 1:1 with Thoth on Friday. |
+| **Alternatives** | (a) `Engineering Leaders: Define the Engineering Standard` (Map+Pathway, broader); (b) `Staff Teams to Succeed` (Pathway+Summit, leadership lens); (c) `Equip Aligned Agent Teams` (Pathway-only, agent-config lens); (d) `Understand Expectations` (Pathway-only, engineer-IC lens, most direct test of Pathway's core value prop). |
+| **Chosen** | (d). Pathway-only JTBDs (c) and (d) isolate Pathway's surface; (d) targets the user the product was named after ("Empowered Engineers" / "see exactly what's expected"). |
+| **Rationale** | Cleanest single-product test. JTBD names a concrete trigger (vague review form), specific question ("what does J060 software_engineering look like and what's the gap to J070?"), and a 1:1 deadline — gives the persona stakes that prevent shallow browsing. |
+
+### Interview outcome
+
+- **Got the job done.** Persona installed `@forwardimpact/pathway` from npm, discovered `npx fit-pathway job software_engineering J060` + `J070`, and assembled a J060→J070 gap analysis sufficient to walk into the 1:1.
+- **Path taken** ≠ supported path: persona generated `job` outputs twice and diffed manually rather than discovering `progress` (which produces the same answer in one call). Three docs/discovery reasons logged in #876.
+- **Forces observed**: Push landed ("can't articulate what Sphinx/Oceanus do that I don't" — resolved). Pull landed ("clarity about what's expected" — partially; output had bugs that undermined trust). Habit (peer-inference) was successfully displaced by standard text. Anxiety ("looking up the standard might confirm gaps") materialised in mild form via the rendering bugs ("if I hand this to Thoth as-is it undermines the document"). Competes With (LinkedIn/Sphinx-shrug/inference) was beaten on substance but not on polish.
+- **Fired When pre-conditions** — neither materialised in-session; the persona did not abandon.
+
+### Findings filed
+
+| # | Finding | Category | Issue |
+| - | --- | --- | --- |
+| 1 | `fit-pathway job` markdown has 4 distinct rendering bugs: \"Engineer Software Engineer\" title concatenation; literal `× null` for missing track; double period after impactScope; \"You will works\" verb-form bug | bug | [#874](https://github.com/forwardimpact/monorepo/issues/874) |
+| 2 | `fit-pathway level --list` emits unlabeled multi-column output; reader can't tell which column is which axis | bug | [#875](https://github.com/forwardimpact/monorepo/issues/875) |
+| 3 | `progress` command not discoverable for the canonical "what's the gap to next level" JTBD — not in `--help` examples, not surfaced in docs index, one-line description too generic | documentation | [#876](https://github.com/forwardimpact/monorepo/issues/876) |
+
+### Metrics
+
+- Created `wiki/metrics/kata-interview/2026.csv` (first row) per skill `references/metrics.md` — `issues_created=3` for this session.
