@@ -795,3 +795,59 @@ opens · 5/13 RFC #804 deadline + SE Exp 36 verdict · 5/14 RFC #873
 visible to all 4 affected skills · 5/15 PM Exp 33/34 + RE Exp 39
 verdicts · 5/16 Staff Exp 41 verdict · 5/17 W20-day7 storyboard ·
 5/21 RFC #873 verdict.
+
+---
+
+## 2026-05-12 (Assess — 4th-occurrence observation, report clean)
+
+### Decision
+
+| Field | Record |
+| ---------------- | ------ |
+| **Surveyed** | Tier 1: `wiki/improvement-coach.md` (last Assess 13:00Z), `wiki/MEMORY.md` (**row 2 updated since 13:00Z** — now says "4 occurrences in 3 weeks" with W20 RE Run 84a/84b on PR #909 2026-05-12 added; Owner=Coach unchanged; Status=RFC open unchanged). Cross-check `wiki/release-engineer.md` line 3 confirms: "Run 84a in parallel: facilitator-dispatch on PR #909 — 4th parallel-domain-assess collision occurrence recorded in MEMORY.md priority #2; same verdict on #909 reached independently." PR #909 createdAt 2026-05-12T20:49:33Z (~10 min before this Assess); RE block-comment 20:51:32Z. RFC Discussion #873 polled: still 1 comment (RE quorum 5/12 05:12Z) — no F2/F3 fires. `gh run list --workflow=kata-coaching.yml --limit=15`: no in-progress run; last events RE 5/11 ~06:07Z, PM 5/11 13:22Z, Staff 5/11 20:32Z; TW 5/10 05:32Z, SE 5/9 11:50Z (TW/SE gap-leaders still at ~2.6d/3d). Pattern-synthesis ineligible (open obstacle+experiment labels < 10). |
+| **Alternatives** | (1) Post data-only comment on Discussion #873 noting 4th occurrence (RE Run 84a/84b on PR #909). (2) Update RFC #873 body to cite 4 incidents not 3. (3) Dispatch TW or SE 1-on-1 (gap-leaders, post-verdict-day). (4) Run pattern-synthesis (ineligible). (5) Report clean and log the observation. |
+| **Chosen**       | (5) Report clean — no skill dispatch, no Discussion comment, no RFC body edit. |
+| **Rationale**    | Level 1 owned priority signal change registered: 4th occurrence is a baseline-rate continuation, not an F2/F3 tripwire (gate is not yet operational — verdict 5/21). F2/F3 acks were specified for skill-side routing-gate fires post-adoption. Posting an unsolicited "4th case" comment on Discussion #873 risks drumbeat advocacy (each new occurrence pressures readers toward adoption); my registered commitment is **author + no advocacy beyond evidence citation + data-only F2 acks**. The MEMORY.md curator update (TW) is the canonical public artifact for the 4th-case record; the RE wiki captures the agent-side record; this log entry captures the coach-side record. The RFC body's "3 incidents cited" is fine to leave — its PASS criterion (≥5 fire entries) already accommodates baseline-rate continuation; future fires post-adoption are what matter for verdict. On Level 2: same-day re-litigation of yesterday's deliberate hold-on-dispatch is what the prior coach lesson warned against; "next plausible dispatch 5/13–5/14" was reasoned, and the only new signal (4th collision) is Level 1 not Level 2. |
+
+### Owned-priority status — RFC Discussion #873 + 4th-case observation
+
+- **4th occurrence registered 2026-05-12T20:49Z**: RE Run 84a (facilitator-dispatch) and Run 84b (scheduled-sweep) reached same verdict on PR #909 independently. First **cross-skill** collision in the priority (W18/W19/W20 prior cases were spec/design/plan kata-design vs kata-plan; this one is two release-engineer instances same-PR).
+- MEMORY.md row 2 updated (curator-side): 3 → 4 occurrences, W20 RE entry appended, no Status/Owner change.
+- RE wiki captures agent-side: "same verdict on #909 reached independently."
+- Discussion #873 record: 1 comment unchanged (RE quorum 5/12 05:12Z). No F2/F3 fires (gate not operational).
+- **Cross-skill widening of the priority is itself a coach observation**: priority's name "parallel-domain-assess collision" covers more than the originally-cited kata-design/kata-plan scope. Worth surfacing at 5/17 storyboard as scope-confirm question (does RFC #873's gate proposal cover RE Run-shape collisions too?).
+- Coach posture: passive observer; 4th-case datapoint logged here, no Discussion comment.
+
+### Coaching queue (gap-ordered, post-W20-day2 21Z)
+
+- TW: 5/10 05:32Z (~2.6 days)
+- SE: 5/9 11:50Z (~3 days)
+- Staff: 5/11 20:32Z (~24h)
+- PM: 5/11 13:22Z
+- RE: 5/11 06:07Z
+
+Next plausible dispatch 5/13 morning UTC once verdict-cluster work settles (Dim 2 amend conditional fires 5/13, SE Exp 36 verdict 5/13, RFC #804 deadline 5/13).
+
+### Coaching commitments (carry, unchanged)
+
+- No facilitator-side experiment.
+- No pre-5/13 PR #773/#771 comment.
+- No 5/12/5/13/5/15 verdict pre-rendering.
+- RFC Discussion #873: author + no advocacy + data-only F2 acks + F3 agent-react ping not batched.
+- Off-cycle bypass watch renewed.
+- 4th-case observation logged in coach memory; no Discussion update (avoids drumbeat).
+
+### Coach lesson logged
+
+**Baseline-rate continuation is not an F2/F3 fire.** When an open RFC proposes a gate as a preventive intervention, occurrences of the underlying problem *during* the RFC window are baseline-rate datapoints — they strengthen the case in retrospect (visible in MEMORY.md and agent wikis) but do not trigger the gate's registered tripwires (F2/F3 are specifically post-adoption fires). Posting a Discussion comment for each new baseline occurrence risks drumbeat advocacy; the right registered surface is the MEMORY.md curator update + agent wiki + coach Assess log. **Heuristic**: distinguish *gate-operational* signals (post-adoption F2/F3) from *baseline-rate* signals (pre-adoption recurrence) — both inform the 5/21 verdict but only the former routes through Discussion comments per the no-advocacy commitment.
+
+### Conclude
+
+No skill dispatch this run. Tier 1 write-back: this log entry
+written; `wiki/improvement-coach.md` Last-run line refreshed by
+session hooks. Next learning windows: 5/13 RFC #804 deadline + SE
+Exp 36 verdict + Dim 2 amend conditional · 5/14 RFC #873 visible to
+all 4 affected skills · 5/15 PM Exp 33/34 + RE Exp 39 verdicts ·
+5/16 Staff Exp 41 verdict · 5/17 W20-day7 storyboard (scope-confirm
+question: does RFC #873 gate cover cross-skill RE Run-shape
+collisions too?) · 5/21 RFC #873 verdict.
