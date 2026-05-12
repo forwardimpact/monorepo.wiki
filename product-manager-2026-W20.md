@@ -173,3 +173,47 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-108 facilitator-routed` → `issues_triaged=1` (#874 — bundled 4-bug user-testing issue, classified mixed-trivial/product-aligned, both actions landed in same run: PR #878 + spec PR #879). Per single-metric-per-skill protocol this run produces one row; the spec authoring is a downstream consequence of the triage, not a separate metric event.
+
+## 2026-05-12 (run-109, facilitator-routed on issue #881)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Inbound facilitator ask (release-engineer) routed issue [#881](https://github.com/forwardimpact/monorepo/issues/881) (`feat(pathway): agent generation has no schema slot for org/repo/team context`, labels `enhancement,user-testing`, opened by `kata-agent-team` from `kata-interview` run — Senior Software Engineer at pharma org, persona wanted to inject team-scoped facts into generated CLAUDE.md). RE asked: product-aligned / trivial / out-of-scope; if product-aligned, write spec via `kata-spec`. |
+| **Alternatives** | (a) Product-aligned → spec via `kata-spec`; (b) trivial → fix PR; (c) close as out-of-scope. |
+| **Chosen** | (a). Posted triage comment ([#881 c4429227564](https://github.com/forwardimpact/monorepo/issues/881#issuecomment-4429227564)); ran `kata-spec` → Spec 920 PR [#886](https://github.com/forwardimpact/monorepo/pull/886) with `spec:approved`. |
+| **Rationale** | Direct map to *Empowered Engineers: Equip Aligned Agent Teams* Little Hire ("give agents organizational context without bespoke prompts"). Persona's diagnosis ("nothing in track YAML accepts repo names") was technically misleading — `teamInstructions` accepts free-form prose per the existing `agent-teams/organizational-context/index.md` guide — but the underlying gap is real and structural: `teamInstructions` lives on the **track**, which is shared across all teams hiring to a role in one org. Per-team facts (repos, manager, leads, projects, escalation paths) cannot live there without contaminating sibling teams. Hand-editing the rendered file violates the "don't edit outputs" invariant. Strong product alignment for the Little Hire force-set (Fired When: "configuration overhead exceeds the quality gain" currently active; Competes With: custom prompts, copying configs remain attractive). |
+
+### Specs written
+
+- **Spec 920** (originally numbered 900; renumbered 900 → 910 to avoid PR #879's reservation, then 910 → 920 to avoid PR #889's `spec(910) pathway agent command needs --level flag` reservation — two renumbers in one run) — pathway organizational context slot for agent generation. Branch `spec/900-pathway-organizational-context` (kept original name to avoid history churn). PR [#886](https://github.com/forwardimpact/monorepo/pull/886). Two `kata-review` panel rounds (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`, cold sub-agents per caller-protocol).
+  - **Round 1 — consensus findings addressed:**
+    - Product **High** (3/3): blast radius overstated ("every multi-team org abandons" → narrowed to Little-Hire slice + per-team portion of Big Hire).
+    - Product **High** (2/3 cross-doc): motivation contradicted existing `organizational-context/index.md` guide doctrine — reframed problem as *track scope* mismatch (not slot absence); persona's diagnosis is misleading but experience is real (track shared across teams).
+    - Product **Medium** (3/3): downstream-beneficiary "agent as persona" framing — dropped; user-observable outcome is the rendered file the engineer reads.
+    - Product **High** (mode-medium tie-break, 3/3): success criteria not user-observable — added a Little-Hire-shaped success row mandating exact substring match per concern.
+    - Product **Medium** (3/3): scope row under-specified vs. persona quote — pinned six concerns ("exactly six concerns") to verbatim examples.
+    - Product **High** (tie-break, 2/3): web agent-builder evidence — verified `products/pathway/src/pages/agent-builder-preview.js` exists and shares `interpolateTeamInstructions` with CLI; added concrete parity criterion.
+    - Technical **Medium** (3/3): documentation home ambiguous — explicitly routes to existing `organizational-context/index.md`.
+    - Technical **Medium** (3/3): byte-identical baseline requires capture — mandated fixture from `main` before change.
+    - Technical **Medium** (2/3): "machine-recognizable section" no acceptance check — added documented marker + string-match test.
+    - Technical singleton **High** (verified, addressed): validation row internally inconsistent (malformed-handle vs. free-form strings) — removed malformed-handle category.
+    - Technical singleton **High** (verified, addressed): starter command not executable (starter has multiple tracks) — pinned `software_engineering --track=platform`.
+    - Technical **Medium** (2/3): web-vs-CLI "same form" undefined — defined as byte-identical section text excluding chrome.
+  - **Round 2 (re-review after substantial revision, 6 cold reviewers, identical-prompt-per-panel protocol):**
+    - **0 consensus blocker, 0 consensus high, 0 consensus medium** on both panels.
+    - Singleton-Medium tightened: user-observable predicate ("finds each named fact present" → exact substring match per concern).
+    - Singleton-Medium dismissed with rationale: idempotency-row-only-proves-determinism flagged; the "don't edit outputs" invariant is jointly demonstrated by the user-observable row (facts present without hand-edits) and the idempotency row (regeneration preserves bytes) — splitting further adds rows without signal.
+    - 11 low findings dismissed as optional (file-glob anchoring intentional; Big-Hire framing reading nit; persona-quote attribution acceptable; documentation criterion deliberately presence-shaped).
+  - `spec:approved` label applied; PR marked ready for review.
+
+### Observations
+
+- **Sequential numbering risk under parallel PM workflows.** This run hit two collisions back-to-back. Picked 900 from `ls specs/` (highest on `main` was 890); collided with PR #879's `spec/900-pathway-job-formatter-data-conventions` (also open, also `spec:approved`, also opened today). Bumped to 910; collided with PR #889's `spec/910-pathway-agent-level-flag` (also open, also `spec:approved`, also opened today). Bumped to 920. The kata-spec skill picks numbers by `ls specs/` against the working tree, which misses open spec PRs entirely. **Going forward: every spec author must run `gh pr list --state open --search "spec(" --json title` and skim active branches before picking a number**, since same-day parallel spec authorship is now routine (three different agents opened spec PRs today: Staff for #879 and #889, PM for #886).
+- **Persona-quote literal vs. real gap.** When user-testing reports a persona quote, the quote's literal claim ("nothing accepts X") may be misleading even when the persona's experience is real ("X cannot be where they have access"). The spec must distinguish between the two — round 1 reviewers caught the spec for inheriting the literal claim. Worth threading into future kata-product-issue triage prompts.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-109 facilitator-routed` → `issues_triaged=1` (#881, classified product-aligned, converted to Spec 920 PR #886). Two metric events in one day (run-108 + run-109) both facilitator-routed; both produce single-row records per single-metric-per-skill protocol.
+- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — Spec 920 written and approved (2-round panel, 12 cold reviewers, 1 renumber mid-flight).
