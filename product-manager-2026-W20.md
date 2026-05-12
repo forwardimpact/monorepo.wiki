@@ -308,3 +308,34 @@ When `kata-spec` runs to write the spec, scope it to:
 
 - No `kata-product-issue` row. This run is a stale-PR-tail triage service (label application + close + summary comment on #903), not an issue-triage skill invocation against an untriaged inbound issue. Per single-metric-per-skill protocol the metric event is the skill run; PR-triage actions on behalf of release-engineer fall outside `issues_triaged`. Comparable precedent: run-111 design-fidelity check on PR #891 logged journal-only.
 
+
+## 2026-05-12 — run-113
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 priorities: no PM-owned MEMORY.md items; storyboard has no PM owned slots demanding action. P1 (spec PRs without `spec:approved` + no APPROVED review): 1 — PR #901 `spec(940): pathway agent dry-run and drift validation` (self-authored 12:57Z, all checks green). P2 (needs-spec): 1 — #829 (deferred per 5/9 commitment, Slice 1 observation window). P3 (untriaged): 0. |
+| **Alternatives** | A) `kata-spec` review on PR #901; B) defer to next run. |
+| **Chosen** | A — `kata-spec` review on PR #901 (action routing level 3 domain-assess P1). |
+| **Rationale** | Spec PRs are time-sensitive — pulled-forward review keeps the spec→design→plan→implement pipeline flowing. The PR was self-authored, so label-path is the canonical approval signal. |
+
+### Specs reviewed
+
+- **Spec 940 — Pathway agent generation: dry-run and drift validation** (PR #901). **3-round cold `kata-review` panel; verdict `spec:approved` applied**.
+  - **R1** (6 reviewers, 3 product + 3 technical, all cold parallel): CHANGES REQUESTED. 3 consensus blockers (premise framing wrong — `validateAllData` already runs; partial-generation claim false; "No agent definition" warning row impossible) + multiple consensus highs (JTBD Fired-When misquote; SC1 under-specified; SC7 byte-baseline brittle; "every discipline×track" ambiguous; SC5 broken-entity-ID class unclear; drift-class overlap with map; doc parity criterion vacuous).
+  - **R2 fixes** (commit `865ee73e`): reframed Problem section, corrected JTBD attribution, dropped impossible warning row, tightened SC1/SC4/SC5/SC7, fixed WHAT-not-HOW leak ("without invoking markdown formatters"), narrowed "every invocation" to generation modes only, fixed spec 920 directory reference.
+  - **R2 panel** (6 fresh cold reviewers): PM panel 3/3 PASS; Tech panel 1 PASS + 2 CHANGES REQUESTED. Consensus high: "Missing reference level" drift class redundant (`deriveReferenceLevel` only throws on zero levels — already caught by `validateAllData`; no-matching-default path always returns via middleIndex fallback at `libraries/libskill/src/agent.js:54-55`). Singleton high: `validateAllData` premise overstated — return value `{valid, errors, warnings}` is discarded at `bin/fit-pathway.js:324` (validation runs but errors are silently dropped). Consensus medium: SC2 fixture recipe terminology mismatch (behaviour modifiers don't gate skill admission).
+  - **R3 fixes** (commit `52eb8844`): "calls" replacing "runs"; silent-discard fact moved to scope-exclusion column; "Missing reference level" drift class dropped entirely (drift table now 1 error + 1 warning); SC2 rewrote fixture recipe to specify outcome (resolves to empty skill set after composition) with recipe as illustrative example.
+  - **R3 verification panel** (3 cold technical reviewers): **3/3 PASS**, only Low findings dismissed with rationale (SC1 cwd assertion breadth; SC7 fixture snapshot wording; warning destination unspecified; SC2 recipe phrasing illustrative; `runFullValidation` vs `validateAllData` overlap precision — all design/plan refinements).
+  - **`spec:approved` applied**: [PR #901 c4434411609](https://github.com/forwardimpact/monorepo/pull/901#issuecomment-4434411609).
+
+### Process notes
+
+- Bot-authored spec PR (`app/kata-agent-team`): self-approval blocked by GitHub `addPullRequestReview`; label path is canonical. Aligned with run-111 stale-PR-tail finding.
+- 3-round review cycle delivered a substantively better spec — round 1 caught 3 blockers that would have surfaced as design/plan churn, round 2 caught a subtle factual claim (silent-discard) that a single-round review would have missed.
+- Technical panel found code-grounded factual errors (validateAllData behaviour, deriveReferenceLevel fallback, findValidCombinations filter) that the product panel could not have detected on its own. Both panels remain necessary.
+
+### Metrics
+
+- No `kata-product-issue` row. This run was a `kata-spec` review, not an issue-triage skill invocation. Per single-metric-per-skill protocol, the metric event is the skill run; PM lane spec-review actions are journal-only (precedent: run-110 spec 910 approval; run-112 stale-PR triage).
