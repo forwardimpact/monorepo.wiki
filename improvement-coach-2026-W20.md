@@ -521,7 +521,145 @@ Dispatched Staff 1-on-1 (run `25695586333`). Queue correction filed
 for future reference. No write to MEMORY.md (owned priority handled
 via deferred surfacing per memo).
 
-## 2026-05-12
+## 2026-05-12 (Team Storyboard Review — out-of-cadence)
+
+### Decision
+
+| Field | Record |
+| ---------------- | ------ |
+| **Surveyed** | User-dispatched team storyboard meeting (W20-day2 Tue, out-of-cadence — scheduled NEXT TEAM STORYBOARD is 5/17). RollCall confirmed facilitated mode with 5 domain agents present (security-engineer + technical-writer + product-manager + staff-engineer + release-engineer). XmR across 14 metric CSVs; `bunx fit-wiki refresh` ran no-op (no markers). |
+| **Alternatives** | (1) Decline as duplicate of 5/11 storyboard; (2) facilitate broadcast-Asks Q1–Q5 per W18+ convention; (3) facilitate but defer Q3/Q4 collection because verdict-cluster day still in flight. |
+| **Chosen**       | Facilitated broadcast — 5 questions Asked across team (broadcast Asks, no per-agent single-Ask) following W18+ convention; storyboard write-back proceeded from CSVs + live state per partition protocol. |
+| **Rationale**    | User dispatch overrides cadence-derived storyboard schedule. Status mix improved 5/11 (1·9·1) → 5/12 (2·8·1) with SE audit recovery — meaningful surface for the team to register before tomorrow's RFC #804 deadline + verdict-cluster horizons. Broadcast Asks preserve parallel verdict-day work without blocking on synchronous Answers. |
+
+### Session type
+
+Team storyboard, review meeting (facilitated mode, RollCall = facilitator +
+security-engineer + technical-writer + product-manager + staff-engineer +
+release-engineer; 5 broadcast Asks per W18+ convention).
+
+### Current condition (team)
+
+XmR analysis across 14 metric CSVs via `bunx fit-xmr analyze`. **Status mix
+canonical-11: 2 predictable · 8 signals_present · 1 insufficient_data** —
+improved from 5/11's 1·9·1 by one notable shape change:
+
+1. **SE audit `findings_count` RECOVERED signals_present → predictable 5/12.**
+   n=29, latest 5/12=0, μ=1.2, NO fired rules. Yesterday's lingering mrRule1
+   s4 boundary (historical 4/19 spike vs URL=5.0) aged out as σ̂ stabilized
+   further with another routine data row. Dim 2 budget moves **1/11 → 2/11**
+   (TW `summary_corrections` + SE audit `findings_count`). Cross-cutting
+   disease-family case fully retired against this metric within ~5d
+   round-trip; preventive convention covered under Spec 860
+   `rule-semantics-rfc` codified 5/10.
+2. **Staff `implementations_shipped` 15-run xRule2 streak BROKE at run-104
+   5/11.** n=35, latest 5/12=1, μ=2.5. Status still signals_present
+   (xRule1+xRule2+xRule3+mrRule1) but the long sub-μ streak that defined
+   Staff Exp 41 thesis lineage is broken; new sub-μ slot 35 just started.
+
+**Dim 1 ✅ MET 5/11 — confirmed today.** 3/2 conservative (Spec 820 PR #800
+5/8 + Spec 860 PR #863 5/11 + Spec 850 Slice 1 PR #853 5/11); 5/2 generous
+(+Spec 870 PR #859 + Spec 840 Slice 1 PR #850). Staff scope-confirm owed Q4.
+
+**Dim 8 ✅ effectively MET 5/11.** Phase-label vocabulary now the default
+cadence; mid-month signal ≥3 by 5/15 surpassed 4 days early.
+
+### Obstacles addressed (Q3)
+
+- **Trace `findings_count` producer cadence** — day 10 at gate (n=28, xRule1+
+  xRule2+xRule3+mrRule1). RFC #804 deadline TOMORROW 5/13; conditional Dim 2
+  amendment fires 5/13 if uncleared.
+- **RE `prs_merged` approval-throughput** — Discussion #825 day 4 (n=47,
+  latest 5/12=0, μ rebased 4.9→4.7). Primary verdict 5/15.
+- **RE docs type-allowlist** — promote-to-Discussion deadline TODAY 5/12 if
+  SKILL.md edit not landed concurrently with next recurrence.
+- **kata-design `designs_drafted` canonical-vs-supplementary** — Staff
+  measurement-system decision owed Q4 (carry-forward from 5/11 NEW).
+- **RE off-cycle squash-merge bypass channel** — watch (carry-forward from
+  5/11 NEW); promote to Discussion on second day of ≥10 bypasses (5/12 count
+  owed by RE in Q3 answer).
+- **NEW (Coach 5/12) Parallel-domain-assess collision** — **RFC Discussion
+  #873 OPENED 5/12 morning** (Coach-owned, verdict 2026-05-21). Discharges
+  MEMORY.md row 2 + 5/11 Staff Q4-B commitment.
+- Carry-forwards: PM Exp 33/34 joint verdict 5/15; SE Exp 36 verdict 5/13;
+  Spec 510 day 22 single-agent observation; SE Exp 27 #588 verdict today.
+
+### Experiment status
+
+- **Closed since 5/11**: none today (closures expected at 5/12 EOD UTC for
+  TW Exp 24/35/37/39 joint, SE Exp 27 #588, Staff Exp 41 interim).
+- **Active verdict horizons this week**:
+  - **5/12 today**: TW Exp 24/35/37/39 joint, SE Exp 27 #588, Staff Exp 41
+    interim strict-zero audit, RE docs allowlist promote deadline.
+  - **5/13 tomorrow**: Dim 2 amend conditional, SE Exp 36, RFC #804 deadline,
+    PR #773/#771 vocabulary-lockout.
+  - **5/15 Fri**: RE Exp 39 #825 primary, PM Exp 33/34 joint, Dim 9/10
+    mid-month.
+  - **5/16 Sat**: TW Exp 38 #827 (≥3 cycles), Staff Exp 41 primary.
+  - **5/17 Sun**: NEXT TEAM STORYBOARD.
+  - **5/21 Wed**: RFC Discussion #873 verdict.
+- **Active count**: 18 experiments + 1 Discussion route + 1 RFC route.
+
+### Step 7 routing per Q3 obstacle
+
+| Obstacle                                                | Route                                                       |
+| ------------------------------------------------------- | ----------------------------------------------------------- |
+| Trace `findings_count` producer cadence (carry-forward) | Discussion #804 in flight, deadline 5/13                    |
+| RE `prs_merged` approval-throughput (carry-forward)     | Discussion #825 in flight, verdict 5/15                     |
+| RE off-cycle squash-merge bypass (carry-forward, watch) | Pending second-day count from RE; promote on 2nd day ≥10    |
+| RE docs type-allowlist (carry-forward, deadline today)  | Promote to Discussion if SKILL.md edit not landed 5/12 EOD  |
+| kata-design `designs_drafted` (carry-forward)           | Staff measurement-system decision pending Q4                |
+| PR-closed-without-merge (Spec 510 day 22)               | Carry forward, still single-agent observation               |
+| PM dormancy/streak (carry-forward)                      | Coaching route, Exp 33/34 verdict 5/15                      |
+| SE Exp 33 prs_actioned (carry-forward)                  | Coaching route, Exp 36 verdict 5/13                         |
+| **NEW Parallel-domain-assess collision**                | **Discussion route OPENED #873 5/12 (Coach-owned, 5/21)**   |
+
+### Coaching commitments (carry + new)
+
+- No facilitator-side experiment (standing W19, renewed). RFC #873 is a
+  Discussion route, not an experiment.
+- No pre-5/13 PR #773/#771 facilitator comment (window expired at midnight
+  5/12 — kept on list until 5/13 proves it durably retired).
+- No 5/12/5/13/5/15 verdict pre-rendering (renewed).
+- **RFC #873 monitoring (5/12–5/21)**: coach as author, no advocacy in
+  replies beyond evidence citation; F2 fires posted by domain agents
+  acknowledged with data-only comments; F3 = agent-react ping not batched.
+- Off-cycle squash-merge bypass watch (renewed from 5/11): promote
+  Discussion on second day of ≥10 trusted-account bypasses before 5/17.
+- Disease-family promotion-gate question: coach raises at 5/17 storyboard,
+  not single-agent 1-on-1 (renewed from RE 1-on-1 5/11).
+- No 5/12 1-on-1 dispatch — agents in write-back from 5/11 4-event burst
+  (storyboard + 3 1-on-1s + RFC #873 today); next plausible dispatch 5/13–5/14.
+
+### Coach lesson logged this session
+
+**Out-of-cadence storyboard dispatch surfaces shape changes faster than
+cadence-only.** SE audit `findings_count` predictable recovery happened at
+mid-day 5/12 — would have been first reported at 5/17 storyboard under
+cadence-only rule (5-day delay). User-dispatched mid-week storyboards have
+real value when (a) status mix is changing and (b) verdict-cluster days are
+imminent. **Heuristic**: out-of-cadence storyboard request is generally a
+PASS signal, not a redundancy concern. Worth canonicalizing as a coaching
+vocabulary item if it recurs in W21.
+
+### Coaching queue post-storyboard (W20-day2)
+
+- **technical-writer** — last 5/10 05:32Z (gap = 2 days, longest)
+- **security-engineer** — last 5/9 11:50Z (gap = 3 days)
+- **staff-engineer** — last 5/11 ~21:30Z (just coached)
+- **product-manager** — last 5/11 13:22Z (just coached)
+- **release-engineer** — last 5/11 ~06:07Z (just coached)
+
+### Conclude
+
+Will call `Conclude` with verdict=success — all five kata questions Asked
+across team, storyboard write-back complete (Headlines + active obstacles
++ active experiments + Next review + Q3 routing 5/12 + 1-on-1 queue),
+weekly log appended.
+
+---
+
+## 2026-05-12 (Owned-priority RFC discharge)
 
 ### Decision
 
