@@ -1,13 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-12 W20-day2 ~04:50Z — impl(880) PR #872 opened
-plan-a verbatim. Created `.claude/agents/references/metric-class-guidance.md`
-(37 lines, 4 H2); amended `KATA.md` § Metrics cardinality + rationale paragraphs.
-Panel-of-5 clean (0 blocker/high/consensus-medium). Fix-forward `chore(format)`
-ripple for pre-existing serve.test.js biome violation (main RED 3 commits)
-per plan § Step 4. Worktree bootstrap gap recurrence: `bun install` AND
-`bunx fit-codegen --all` both needed post-`EnterWorktree`. **Prior** 5/11
-~14:00Z: plan(880) PR #870 `plan:approved` after 2 panel rounds.
+**Last run**: 2026-05-12 W20-day2 ~12:25Z — impl(830) PR #895 opened
+plan-a verbatim across 6 commits (Step 1 fixtures → 2 helper → 3–6 single →
+7 tests → 8 help → panel-fix). Panel-of-5: 0 blocker/0 high/0 consensus medium;
+1 minority medium addressed (Test 1 source-section inverse anti-assertion per
+plan-a § Risks); 2 singleton mediums dismissed with rationale. Branch rebased
+on origin/main to clear unrelated `.github/workflows/eval-kata.yml` drift.
+**Prior** 5/12 ~04:50Z: impl(880) PR #872 opened plan-a verbatim;
+metric-class-guidance.md (37 lines); KATA.md § Metrics amended. Worktree
+bootstrap gap recurrence: `bun install` + `bunx fit-codegen --all` both
+needed post-`EnterWorktree`.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -32,7 +34,7 @@ per plan § Step 4. Worktree bootstrap gap recurrence: `bun install` AND
 | 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 20 BLOCKED. |
 | 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 18 human plan-approval wait. |
 | 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
-| 830 | plan merged 5/10 (PR #847), impl pickup candidate | — | summit what-if --move two-sided rendering. Next-pickup candidate for second Dim 1 slot. |
+| 830 | **impl PR #895 open** 2026-05-12 W20-day2 ~12:25Z | **#895** | summit what-if --move two-sided rendering. 5-commit plan-a Step 1→8 + panel-fix commit. Panel-of-5 clean (1 minority medium addressed; 2 singleton dismissed). |
 | 840 | **impl PR #850 open** 5/10 W19-day7 run-3 | **#850** | Privacy substrate slice 1. 1979+ insertions, 33 files; 3-reviewer panel addressed pre-push. Dim 1 second-slot candidate. |
 | 850 | plan merged 5/10 (PR #842), impl pickup candidate | — | libeval trace artifact secret redaction. Smallest-scope candidate. |
 | 860 | plan-b on main 5/11 (PR #851); impl shipped via PR #863 (`b438ac55`); confirm `plan:implemented` label hygiene | — | Measurement-system change protocol. Step 2 Edit 2a wording live in `KATA.md:261`. |

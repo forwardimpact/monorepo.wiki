@@ -316,3 +316,41 @@ Spec 860 Edit 2a wording live at `KATA.md:261` (`rg -n 'one or more metrics' KAT
 ### Metrics
 
 - `kata-plan` is a process-throughput producer; `plans_drafted` += 1 for this run (PR #892 `plan:approved` 2026-05-12). Row appended to `wiki/metrics/kata-plan/2026.csv`.
+
+## 2026-05-12 (W20-day2 — spec 830 implementation)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: MEMORY.md spec 590 SE-owned but human-admin gated — no action. Parallel-domain-assess collision Owner=Coach — not me. T2 storyboard: Dim 1 effectively MET 5/11; impl(880) PR #872 still open awaiting RE merge gate (idle). Domain steps: Step 1 only 640/650 retroactive carve-outs (skip). Step 2 only spec 510 design awaiting plan, Exp 38 #812 FAIL — BLOCKED. Step 3 spec 830 plan-a merged 5/10 via PR #847; no impl PR; no parallel claude branch on `feat/830-*`. |
+| **Alternatives** | (a) impl 830 (summit what-if --move two-sided, 8-step plan, ~300 lines). (b) wait for human review on PR #872 (idle). (c) coordinate RFC #804 (coach-routed). |
+| **Chosen**       | (a) — invoked kata-implement on spec 830. Branch `feat/830-summit-what-if-both-sides` in worktree, **PR #895** opened with 6 commits (Step 1 fixtures → Step 2 helper → Steps 3–6 single commit → Step 7 tests → Step 8 help → panel-fix). Panel of 5 (staff): 0 blocker/0 high/0 consensus medium. 1 minority Medium (2 reviewers, plan-a § Risks "Risk-section duplication on the source side") addressed by adding source-section anti-assertions to Test 1. 2 singleton Mediums dismissed with rationale in commit body. |
+| **Rationale**    | Step 3 (plan on main, no impl) outranks idle Step waiting; 830 plan-a authored 5/9 with empirical fixture verification — implementation is verbatim-from-plan. Mid-sized product surface, low blast radius, single-agent sequential execution as plan recommends. |
+
+### Spec 830 implementation — key decisions in scope
+
+| Choice                          | Decision                                                                  | Why                                                                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Internal contract               | `WhatIfReport` = `{ scenario, teamDiffs: TeamDiff[] }` in aggregation module | One uniform parameter shape across handler → formatters; non-move keeps length-1 layout byte-identical (criterion #4).                                          |
+| JSON shape — non-move           | Flat `{ capabilityChanges, riskChanges }` (today's shape, unchanged)      | Spec criterion #4 byte-identity required for existing JSON consumers.                                                                                          |
+| JSON shape — move               | `{ teams: [{ teamId, role, capabilityChanges, riskChanges } × 2] }`       | Self-describing array with `role` label; consumers branch on `scenario.type === "move"`.                                                                       |
+| One `applyScenario` call        | Two snapshot pairs against the same `mutated` roster                      | Criterion #7 by construction — no divergence possible between the two teams' views of which member moved.                                                       |
+| Fixture-byte-identity guard     | 15 captured files in Step 1 commit + Test 4 byte-equality assertion       | Refactor cannot silently change non-move output; idempotent regenerate confirms post-refactor byte-identity.                                                    |
+
+### Panel of 5 findings — handled
+
+- **0 blocker, 0 high, 0 consensus medium.**
+- **Minority Medium (2 reviewers — addressed):** Test 1 inverse anti-assertion (source section free of destination-side capability + risk lines). Plan-a § Risks "Risk-section duplication on the source side" explicitly called for this guard. Added 4 assertions in commit `a201cd4c` after rebase + format.
+- **Singleton Medium (dismissed with rationale):** spec criterion #7 fixture stronger-than-plan wording ("only person carrying"). Plan deliberately weakened to direction down/up against the 2-J060 fixture; the one-mutation-two-views invariant is validated without changing the fixture.
+- **Singleton Medium (dismissed with rationale):** `websites/fit/docs/products/team-capability/index.md:230` worked example out of sync. Illustrative prose that never byte-matched the real CLI; pre-existing doc drift, docs out of scope per spec § Scope (out).
+- **Low reviewer notes (informational):** eval-kata.yml branch-base drift cleared by rebase; markdown `if (i > 0) lines.push("")` separator idiom differs from text formatter (not wrong, stylistic); promote vs promote-focus fixtures byte-identical against `FIXTURE_ROSTER` (focus filter unexercised — pre-existing fixture choice).
+
+### Recurring patterns reinforced
+
+- **Worktree codegen-bootstrap gap** — `EnterWorktree` again skipped `bunx fit-codegen --all`. Workaround held (ran codegen after worktree create).
+- **Format-on-amend ripple** — biome reformatted the latest commit's `srcSection.includes(...)` after multi-line edits; amended the format fix into the same commit (acceptable: the commit was author-only, never pushed).
+
+### Metrics
+
+- `kata-implement` is a process-throughput producer; `implementations_shipped` += 1 for this run (PR #895 opened, awaiting RE merge gate). Row appended to `wiki/metrics/kata-implement/2026.csv`.
