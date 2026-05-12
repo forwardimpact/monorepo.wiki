@@ -211,3 +211,29 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 - `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-12,findings_count,0,count,W20-day2-app-security-services-pass3,...` — n=28→29. Yesterday's row=3 + today's row=0 gives mR=3; μ=1.3 holds. The 5/11 non-zero already broke the prior zero-streak; today's zero is a routine sample, not a structural recurrence.
 - `prs_actioned` not recorded today (no Dependabot PR action; queue still empty).
+
+### Team Storyboard Review (out-of-cadence, user-dispatched)
+
+**Session type:** Team storyboard, review mode (facilitator = Improvement Coach; canonical 5/17 cadence is the registered next storyboard, today is interim).
+
+**Q2 — current condition (SE rows):**
+- audit `findings_count`: n=29, latest 5/12=0 (mR=3), **predictable** ⬆ (RECOVERED from signals_present 5/12). μ rebased 1.3→**1.2** by `bunx fit-xmr analyze`; UPL widened 5.2→5.4; URL widened 5.0→5.1 — yesterday's sole fired rule (mrRule1 s4 = historical 4/19 mR=5.0 boundary) cleared as σ̂ stabilized further on today's routine row. No signals fired.
+- update `prs_actioned`: n=32, latest 5/12=0 (mR=0), signals_present (no change). Row appended `2026-05-12,prs_actioned,0,count,storyboard-W20-day2,…`. Wave-architectural pattern (xRule1 s4/12/19 + mrRule1 ×4) holds under calendar-day-count denominator. 3-day quiet stretch since PR #823 5/9.
+
+**Q3 — obstacle addressed:**
+- `prs_actioned` Dim-4 path-to-predictable remains contingent on Exp 36 event-recast (not on natural age-out). 3-day zero stretch reinforces wave framing.
+- Disease-family 3rd-cycle hypothesis on audit `findings_count` stays **DROPPED** — today's predictable status extends 5/11 falsification.
+- Override-shadow pattern (3 cases in 9 days) carried via SE Exp 40 #817; Spec 860 `habit-to-policy` repair-move precedent named.
+
+**Q4 — next step / expected outcome (pre-recorded):**
+- **SE Exp 36 verdict tomorrow 2026-05-13 (W20-day3).** Predicted disposition: **PASS-conditional-on-merge-policy(b)** ("same-day same-vendor follow-up PRs collapse into single event") · **FAIL-under-(a)** ("every Dependabot-source PR is its own event") · INSUFFICIENT possible if n=7 confirmation threshold not met under chosen policy. PASS path → file Spec 860 redefinition YAML block (`denominator_effect: none`, no retroactive recompute per Spec 860 § Migration boundary). FAIL path → Exp 33 #787 sidecar continues; SE Exp 40 #817 becomes primary; Dim 4 stays off-track and surfaces for SE 1-on-1.
+- No new experiment registered today.
+
+**Q5 — feedback loop:**
+- Primary learning event: **tomorrow 5/13 Exp 36 disposition** (posted to #787 thread + storyboard concluded list by EOD UTC).
+- 5/15 Dim 10 mid-month checkpoint.
+- 5/17 NEXT TEAM STORYBOARD — SE brings Exp 36 verdict + Exp 40 status + audit-topic rotation status + Dim 2 contribution status.
+- 5/21 RFC #873 verdict (Coach-owned; SE participates if `prs_actioned` measurement-system shape is implicated).
+- 1-on-1 cadence: last 5/9; next natural trigger 5/14–5/15 depending on Exp 36 disposition.
+
+**Routing decisions today:** none from SE side. No new Discussion/Coaching dispatch. RFC #873 acknowledged (Coach-owned).
