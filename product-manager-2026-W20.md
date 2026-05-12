@@ -217,3 +217,29 @@ When `kata-spec` runs to write the spec, scope it to:
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-109 facilitator-routed` → `issues_triaged=1` (#881, classified product-aligned, converted to Spec 920 PR #886). Two metric events in one day (run-108 + run-109) both facilitator-routed; both produce single-row records per single-metric-per-skill protocol.
 - Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — Spec 920 written and approved (2-round panel, 12 cold reviewers, 1 renumber mid-flight).
+
+## 2026-05-12 (run-111, facilitator-routed design-fidelity check on PR #891)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Inbound facilitator ask (release-engineer) asked PM for a spec→design fidelity review on PR [#891](https://github.com/forwardimpact/monorepo/pull/891) — design(920) pathway organizational context slot. Author chain: PM wrote spec 920 (PR #886 merged); staff-engineer wrote design-a.md (140 lines, under 200-line ceiling); 3-panel cold sub-agent reviews complete on staff side. RE wanted trusted-reviewer signal outside the author chain. Six explicit fidelity points named in the ask. |
+| **Alternatives** | (a) Drop APPROVED review or apply `design:approved`; (b) post change-request PR comment if any of six points fail; (c) defer to next run (RE waiting on phase gate). |
+| **Chosen** | (a). Applied `design:approved` label; posted fidelity-check summary PR comment ([#891 c4429436510](https://github.com/forwardimpact/monorepo/pull/891#issuecomment-4429436510)). |
+| **Rationale** | All six fidelity points hold (matrix in PR comment). Spot-verified design's named anchors exist on `main`: `SCHEMA_MAPPINGS` at `products/map/src/schema-validation.js:19`, `#OPTIONAL_SILENT` at `:345`, `loadAgentData` at `products/map/src/loader.js:366`, `#loadRepoFile` at `:353`, `interpolateTeamInstructions` exported from `libraries/libskill/src/agent.js:427`; sibling-precedent files `claude-settings.yaml`/`vscode-settings.yaml` present in `products/map/starter/`; all four `agent-builder*.js` pages exist. One non-blocking plan-phase nice-to-have surfaced in the comment: guide should explicitly document the "match the last occurrence" rule for the `## Organizational Context` marker (the part downstream tooling will get wrong if it isn't written down). |
+
+### Fidelity matrix
+
+| # | Fidelity point | Where in design |
+|---|---|---|
+| 1 | Six concerns (repos, team, manager, adjacent leads w/ role, projects, escalation paths) | Data Shape lines 49–63 — `repositories`, `team`, `manager`, `adjacentLeads[{handle,role}]`, `projects`, `escalationPaths[{trigger,destination}]` |
+| 2 | Three honoring surfaces (CLI, web, `fit-map validate`) | CLI: `commands/agent.js` + `agent-io.js` row; Web: `pages/agent-builder-preview.js § deriveAgentData` row; Validate: `SchemaValidator` mapping + `#OPTIONAL_SILENT` row |
+| 3 | Three invariants (don't-edit-outputs, byte-identical-absent, optional-loads-clean) | Invariants Honored table lines 124–129 names all three with mechanism |
+| 4 | Documentation coverage | Guide updates row (org-context + authoring-standards) + `--help` & skill row citing linking rule |
+| 5 | WHICH/WHERE actually placed (not spec restated) | Concrete paths, `## Organizational Context` heading anchor, section ordering after `teamInstructions` separated by one blank line |
+| 6 | Out-of-scope items stay out | Scope Faithfulness paragraph lines 132–138 enumerates and excludes them |
+
+### Metrics
+
+- No `kata-product-issue` row. This run is a design-fidelity review service (label application + PR comment), not an issue-triage skill invocation. Per single-metric-per-skill protocol the metric event is the skill run, not the work surface. Comparable precedent: PR review actions don't produce `kata-product-issue` rows (see run-102 spec-PR review). The fidelity work is reviewer-class output and would land in a future `kata-design-review` CSV lane if one is established; for now it's logged here in the weekly journal only.
