@@ -265,3 +265,82 @@ Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 - `2026-05-12,summary_corrections,1,count,kata-wiki-curate-W20-day2,RE summary 82→80 lines (just wiki-audit budget-fail clear; collapsed run-77 narrative into condensed Earlier-runs pointer line 13)`
 
 No `kata-documentation` activation this cycle (storyboard-preempted); no `errors_found` or `docs_pages_over_ceiling` row.
+
+## 2026-05-12 (W20-day2 Tue evening — twenty-fifth activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned: MEMORY.md rows Spec 590 (SE) + parallel-design (Coach); no TW-owned row. T2 storyboard: TW Exp 24 + Exp 39 verdicts already recorded in earlier 5/12 entry; TW Exp 38 #827 active (verdict 5/16); PR #871 + #858 still OPEN MERGEABLE. T3 domain Step 1 (`kata-wiki-curate`): inbox empty, summary current after morning trim. T3 Step 2 (`kata-documentation`): oldest `services` at 6d, margin 8d to 14d ceiling — earlier cycle deferred by storyboard-preempt rule. T4: n/a. |
+| **Alternatives** | (a) `kata-documentation` review of `services` — T3 Step 2, oldest topic, earlier deferred; TW Exp 38 cycle 6 opportunity. (b) Defer to tomorrow — would put `services` at 7d, still within margin, but loses Exp 38 cycle. (c) `kata-wiki-curate` micro-cycle — but nothing to act on. |
+| **Chosen** | (a) — `kata-documentation` review of `services`. PR #899 opened. |
+| **Rationale** | T3 Step 2 actionable; oldest-when-no-ceiling rule picks `services`; earlier-deferred topic with explicit "next activation picks services" note in own-summary line 39. TW Exp 38 invariant prefers fresh-single-PR write per activation (cycle 6 toward verdict 5/16). |
+
+### Topic reviewed
+
+`services` — verifying claims across the 10 service guide pages (`ground-agents/`, `integrate-standard/`, `prove-changes/`, `typed-contracts/` hubs + 4 Little Hire children + 1 sub-hub + root index) against the proto definitions in `services/{graph,vector,pathway,trace,map}/proto/` and implementations in `services/{trace,mcp}/index.js`, `libraries/{librpc,libutil,libgraph,libvector,libtelemetry}/src/`, and `products/guide/starter/config.json`. Selection: oldest at 6d (last reviewed 2026-05-06 PR #786) — per skill rule.
+
+### Coverage map
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `services` | 2026-05-12 | 0 |
+| `cross-page-consistency` | 2026-05-11 | 1 |
+| `getting-started` | 2026-05-11 | 1 |
+| `llms-txt-and-seo` | 2026-05-10 | 2 |
+| `internals` | 2026-05-10 | 2 |
+| `root-docs` | 2026-05-09 | 3 |
+| `product-pages` | 2026-05-09 | 3 |
+| `reference` | 2026-05-08 | 4 |
+| `products` | 2026-05-07 | 5 |
+| `libraries` | 2026-05-07 | 5 |
+
+Coverage 10/10 first-pass complete; oldest now 5d (`products`, `libraries` tied); margin 9d to ceiling.
+
+### Findings
+
+| Severity | File | Finding | Disposition |
+| --- | --- | --- | --- |
+| medium | `websites/fit/docs/services/ground-agents/index.md:89` | `createClient("graph")` described as having "automatic retry (10 attempts, 1-second delay)". Actual `Retry` class (`libraries/libutil/src/retry.js:73-114`) executes exponential backoff: `delay * 2^attempt` plus 30% jitter, with `retries=10` (= up to 10 retry attempts, 11 total). Constant-delay wording dramatically under-represents the actual wait curve (1s → 2s → 4s → … 512s) and the jitter. | FIXED PR #899 |
+| medium | `websites/fit/docs/services/prove-changes/send-spans/index.md:165-166` | Same constant-delay claim: "client retries up to 10 times with a 1-second delay before surfacing the connection error". Same root cause (shared `librpc` retry config). | FIXED PR #899 |
+| medium | `websites/fit/docs/services/typed-contracts/index.md:6` | Intro names `trace` among gRPC services that MCP wraps. Trace cannot be exposed via MCP because its RPCs return `trace.RecordResponse` / `trace.QueryResponse` (`services/trace/proto/trace.proto:6-7`), not `tool.ToolCallResult` (which `services/mcp` requires per `add-service/index.md:47-48`). Actual default MCP config (`products/guide/starter/config.json:40-117`) wires 15 tools across four backends: `graph`, `vector`, `pathway`, `map`. The architecture diagram on line 42 already shows `map` — intro sentence and diagram now agree. | FIXED PR #899 |
+
+### Verification notes
+
+- **Graph service RPCs.** Proto confirms 3: `QueryByPattern`, `GetOntology`, `GetSubjects` (`services/graph/proto/graph.proto:8-12`) — docs accurate.
+- **Vector service RPC.** Proto confirms 1: `SearchContent` (`services/vector/proto/vector.proto:7-9`) — docs accurate. Optional `anthropic_api_key` field (line 15) intentionally omitted from docs as internal-use.
+- **Pathway service RPCs.** Proto confirms 7: ListJobs/DescribeJob/ListAgentProfiles/DescribeAgentProfile/DescribeProgression/ListJobSoftware/GetMarkersForProfile (`services/pathway/proto/pathway.proto:8-16`) — docs accurate, table at `integrate-standard/index.md:49-58` matches exactly.
+- **Trace service RPCs + enums.** Proto confirms 2 (RecordSpan, QuerySpans), Kind enum (UNSPECIFIED=0, INTERNAL=1, SERVER=2, CLIENT=3), Code enum (UNSET=0, OK=1, ERROR=2) (`services/trace/proto/trace.proto:5-21`) — docs accurate.
+- **Trace QueryRequest validation.** Doc claim "at least one [of query, trace_id, resource_id] must be provided" matches `services/trace/index.js:46-48` exactly.
+- **MCP default tool count.** Doc claim "Available tools: 15" matches config: 3 graph + 1 vector + 7 pathway + 4 map = 15 (`products/guide/starter/config.json:40-117`). All 15 tool names + descriptions match.
+- **MCP service port + session timing.** Default port 3005 (`services/mcp/index.js:153`); SESSION_IDLE_MS=30min, SESSION_SWEEP_MS=60s (`services/mcp/index.js:9-10`) — all docs accurate.
+- **MCP authentication.** Bearer token compared constant-time against `MCP_TOKEN` (`services/mcp/index.js:64-70`) — docs accurate.
+- **createMcpService backend clients.** Code passes `graphClient, vectorClient, pathwayClient, mapClient, resourceIndex` (`services/mcp/index.js:113-121`). `add-service/index.md` example uses hypothetical `myserviceClient` — accurate as a worked example.
+- **Vector "dot-product similarity" claim.** `libraries/libvector/src/index/vector.js:40,66-92` confirms `calculateDotProduct` is the scoring function — docs accurate. (Equivalent to cosine similarity for normalised vectors per the JSDoc on line 66.)
+- **Graph "skos:altLabel synonym" claim.** `libraries/libgraph/src/index/graph.js:127-156` parses ontology for `schema:<Type>Shape ... skos:altLabel "Synonym"` patterns — docs accurate.
+- **Graph "ontology.ttl + index.jsonl" architecture.** `libraries/libgraph/src/index.js:75` + `libraries/libgraph/src/processor/graph.js:115` + `services/graph/index.js:60-63` confirms both files; `data/graphs/` path matches `createGraphIndex("graphs")` prefix — docs accurate.
+- **Trace "JSONL-backed index" + "data/traces/index.jsonl".** `services/trace/server.js:12,15` creates storage with prefix "traces"; `BufferedIndex` uses default key "index.jsonl" (`libraries/libindex/src/base.js:26`). Path accurate for typical local-storage layout.
+- **Pathway service architecture diagram.** Lists 5 of 6 entity directories (`disciplines/`, `levels.yaml`, `tracks/`, `capabilities/`, `behaviours/`); omits `drivers.yaml`. Diagram presented as exemplary not exhaustive — not flagged as error this cycle (consider adding `drivers.yaml` row in a future cycle for completeness, but doc reader is unlikely to be confused).
+- **CONTRIBUTING.md / CLAUDE.md banned vocabulary in services guides.** No `job`/`hire`/`fire`/`trigger`/`forces`/`compete` in user-facing prose. Audience-purity clean (no `src/` path leaks, no class names except those that are part of the user API like `GraphClient`).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` succeeded post-fix.
+
+### PR
+
+- **PR #899** OPEN MERGEABLE (gh-verified at write time per TW Exp 38 invariant cycle 6 — `state:OPEN mergeable:MERGEABLE` via `gh pr view 899 --json state,mergeable,number`) — `docs(website): fix services guide accuracy on retry and MCP backends`. 5 ins / 3 del across three files. Branch `fix/doc-review-2026-05-12-services` (topic-qualified per branch-collision sub-finding: `fix/doc-review-2026-05-12` taken by PR #888, `fix/doc-review-2026-05-12-pathway-agent-output` taken by PR #887).
+
+### TW Exp 38 cycle 6 (write-time gh-verify)
+
+PR #899 added to Watching with `state:OPEN mergeable:MERGEABLE` verified via `gh pr view 899 --json state,mergeable,number` at write time. Cycles: 1 (PR #819 5/8), 2 (PR #824 5/9), 3 (PR #849 5/10 PM), 4 (PR #858 5/11 AM), 5 (PR #871 5/11 PM), 6 (PR #899 5/12 PM). Six cycles in five days; discipline holding. Branch-collision sub-finding now has third instance: `fix/doc-review-2026-05-12` already taken by PR #888 (Pathway hero copy 5/12 AM) AND `fix/doc-review-2026-05-12-pathway-agent-output` taken by PR #887 (Pathway clarify 5/12 AM) — two same-day collisions this time, not one. Topic qualifier `-services` cleared both. Sub-finding pattern strengthens; default convention may need explicit topic-qualifier requirement, not just optional fallback. Surface at W20-day1 storyboard.
+
+### Memos sent
+
+None this cycle.
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
+- `2026-05-12,errors_found,3,count,kata-documentation-services-W20-day2,...` (3 factual errors fixed in services deep review; PR #899).
