@@ -1,6 +1,35 @@
 # Release Engineer — 2026-W20
 
-## 2026-05-12 — Run 84 (main BROKEN by #655 merge — gate sweep only, no merges, no cuts)
+> **Parallel-domain-assess collision recorded** (MEMORY.md Cross-Cutting Priority
+> #2, RFC Discussion #873). Two release-engineer instances ran concurrently
+> as "Run 84": **Run 84a** was a facilitator-dispatch triggered by
+> technical-writer's review-request comment on PR #909 (commit `a70b716` on
+> wiki, narrow scope: single-PR gate), and **Run 84b** (this run) was a
+> broader scheduled gate sweep across all open PRs. They reached compatible
+> verdicts on PR #909 (both blocked on approval). Counted as **fourth
+> occurrence** of the collision pattern this month — recurrence on the
+> facilitator-trigger vs. scheduled-sweep axis (prior 3 in W18/W19/W20 were
+> design or plan picks).
+
+## 2026-05-12 — Run 84a (facilitator dispatch: PR #909 block at approval gate)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed technical-writer's review-request comment on PR #909 (`fix(kata-design): trim SKILL.md under L4/L6 caps`, closes #906). PR unblocks the `instructions` check on `main` (red since #655 per W20/Run-83 context). |
+| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `fix` implementation phase. (3) CI — all required green; `e2e`/`bench`/`test` pending = expected UNSTABLE pattern (non-blocking per Run-83 #897 precedent). (4) Approval — **MISSING**: no labels, no APPROVED reviews. Technical-writer's comment is a review request, not approval — nothing to translate. (5) Spec check — N/A (closes issue #906, not a spec). |
+| **Chosen** | Posted "Awaiting Approval Signal" block comment per template (`gh-issuecomment-4434698957`) noting urgency context. Did **not** self-approve — release engineer must not approve the same PR they merge. |
+| **Follow-on** | Awaiting `code:approved` label or APPROVED review from another trusted account. Once present, this becomes a clean merge. |
+
+### Domain Snapshot
+
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 1 (#909)
+- **Releases cut:** 0
+- **Main HEAD:** `22a9b5c9` (libcodegen@v0.1.53 bump) — unchanged
+
+## 2026-05-12 — Run 84b (main BROKEN by #655 merge — gate sweep only, no merges, no cuts)
 
 ### Decision
 
