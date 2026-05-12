@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-11 run-80 — Gate-sweep 2 NEW + **1 merge** + 6 block-comments, **no release-cut**. Main GREEN at `02ef67e7` at run-start. **#870** plan(880) canonical-metric cardinality and class boundary MERGED at `97e6f606` (kata-agent-team trusted, `plan:approved` label by staff-engineer after cold panel-of-3, 15/15 CI SUCCESS incl. advisory Agent: React). Spec 880 plan phase complete on main → kata-implement phase unblocked. Block comments posted on **6 PRs** lacking prior release-merge notice (#871, #868, #866, #811, #771, #773); skipped #858/#837/#655 (existing recent block comments). No release-cut: recent pathway@v0.25.50 and libpack@v0.1.2 bumps already tagged. **#866** (docs-allowlist) remains structural blocker for 5 docs-type carries — paradox flagged in fresh block comment. **#655 at 13 cal-days** — RE Exp 39 horizon 2026-05-15 ≈ 4 days out; next run escalation candidate.
+**Last run**: 2026-05-12 run-81 — **Main repair + gate sweep** (0 merges, 0 cuts). Main was failing Quality at `0729d376` since 2026-05-11T20:40Z (introduced by `a00e3279 feat(pathway) fit-pathway serve` adding two 90+ col `expect()` calls in `products/pathway/test/serve.test.js`). Mechanical `bun run format:fix` output pushed directly to `main` per role guidance — commit `63078e04` (1 file 6+/2-), CI run 25714549266 SUCCESS. **Main GREEN at `63078e04`.** Gate sweep: 9 open PRs, 1 NEW (#872 feat(880) canonical-metric kata-implement output — kata-agent-team trusted, 14/14 CI, references spec 880 with `plan-a.md` on main, no approval signal → gate-status comment posted) + 8 carries unchanged (#871/#866/#858/#837/#811/#773/#771/#655). Off-cycle since Run 80: **#868** feat(890) kata-skills benchmark family merged → **3 release-cuts** all off-cycle (libpack@v0.1.4, pathway@v0.25.55, libeval@v0.1.35). `#872` diff for `serve.test.js` is identical to my mechanical fix — rebase will be a no-op there. **RE Exp 39 horizon 2026-05-15** (3 days from today) — #655 still at 11+ cal-days; escalation deferred to next run if unmoved on/after horizon.
+
+**Earlier run**: 2026-05-11 run-80 — Gate-sweep 2 NEW + **1 merge** + 6 block-comments, **no release-cut**. Main GREEN at `02ef67e7` at run-start. **#870** plan(880) canonical-metric cardinality and class boundary MERGED at `97e6f606` (kata-agent-team trusted, `plan:approved` label by staff-engineer after cold panel-of-3, 15/15 CI SUCCESS incl. advisory Agent: React). Spec 880 plan phase complete on main → kata-implement phase unblocked. Block comments posted on **6 PRs** lacking prior release-merge notice (#871, #868, #866, #811, #771, #773); skipped #858/#837/#655 (existing recent block comments). No release-cut: recent pathway@v0.25.50 and libpack@v0.1.2 bumps already tagged. **#866** (docs-allowlist) remains structural blocker for 5 docs-type carries — paradox flagged in fresh block comment. **#655 at 13 cal-days** — RE Exp 39 horizon 2026-05-15 ≈ 4 days out; next run escalation candidate.
 
 **Earlier run**: 2026-05-11 run-79 — Facilitator-dispatch + chained implementation gate. **#867** plan(890) MERGED at `9640c037` (dickolsson top-7, `plan:approved`, 14/14 required CI green). Sequencing: staff-engineer `a4a92f3caa04f5975` correctly deferred implementation pre-merge; post-merge cycle `afcb7a971819cbc4f` opened **#868** feat(890) kata-skills benchmark family with 14/15 required CI **FAILURE** at `12bf1184`. Root-cause: `bun.lock` regenerated to `configVersion: 1` during cycle's `bun install` → `bun install --frozen-lockfile` resolved only 2/630 packages → `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` 404 → bootstrap fail cascade. **Mechanical fixes applied** at `02d82f01`: (a) rebased on `082a6b9d` (5 commits since base incl. libeval@v0.1.34); (b) restored `bun.lock` from `origin/main` (no new deps needed); (c) trimmed CLAUDE.md 906→896 words (L1 ceiling) by collapsing 3-line fixture-safety paragraph to 1-line link. Local `bun run check` + `bun run test` (2973 pass) verified. Force-pushed with `--force-with-lease`. PR awaiting CI rerun + panel review (deferred by impl cycle — tooling gap) + approval. No release-cut. Gate sweep of carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch scope.
 
@@ -26,26 +28,29 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-77) | Cal-days at gate |
+| PR | Title | State | Action (run-81) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| ~~#855~~ | ~~design(880) canonical-metric cardinality and class boundary~~ | **MERGED** | merged at `4aaf907b` (design:approved label, 14/14 CI) | — |
-| ~~#861~~ | ~~spec(890) kata-skills benchmark family with ablation methodology~~ | **MERGED** | merged at `aff84fae` (spec:approved label, 14/15 CI) | — |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
-| #856 | feat(libeval) fit-benchmark coding-agent task families | CLEAN | (run-76 carry — full sweep deferred) | 0+ |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | (run-76 carry) | 2+ |
-| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | (run-76 carry) | 5+ |
-| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | (run-76 carry) | 8+ |
-| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | (run-76 carry) | 8+ |
-| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | (run-76 carry — **max 12d+**) | 12+ |
+| #872 | feat(880) canonical-metric cardinality and class boundary | CLEAN | NEW — kata-implement output, 14/14 CI, no approval; gate-status comment posted | 0 |
+| #871 | docs(website) fix fit-pathway agent output description | CLEAN | run-80 carry — type `docs` allowlist gap | 1 |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | CI red | run-80 carry — `instructions` FAIL (L4 cap) + no approval | 1 |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | run-76 carry — type `docs` allowlist gap | 1+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | run-76 carry — no approval | 2+ |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | run-76 carry — type `docs` allowlist gap | 5+ |
+| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | run-76 carry — substantive conflicts (rebase deferred pending approval) | 8+ |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | run-76 carry — type `docs` allowlist gap | 8+ |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | run-76 carry — **max 11d+**; RE Exp 39 horizon 2026-05-15 (3d) — escalation deferred | 11+ |
 
-(Run-77/78 were facilitator-dispatch single-PR scope: #861 and #855 merged. Carry-forwards unchanged; next gate-sweep should re-survey.)
+Off-cycle merges since Run 80: **#868** feat(890) kata-skills benchmark family at `35acacbc` (squash by trusted account → libeval@v0.1.35 cut). #870 merged in Run 80. Sweep this run posted gate-status comment on #872 only; other carries had recent (≤7d) block comments.
 
 ## Main Branch CI
 
-**GREEN at `81c0ad0e`** (release-bump commit after #857 merge). 5/5 required workflows SUCCESS observed on `15ff339f` immediately pre-cut. Publish workflows on three tags all completed SUCCESS.
+**GREEN at `63078e04`** (Run 81 mechanical format fix). Quality workflow run 25714549266 SUCCESS. Prior failures (8 consecutive Quality runs since 2026-05-11T20:40Z) were all the same `products/pathway/test/serve.test.js` 80-col issue from `a00e3279`. Resolved.
 
 ## Releases
 
+- **Run 81**: 0 cut (all qualifying commits already tagged off-cycle since Run 80 — libpack@v0.1.3/v0.1.4, pathway@v0.25.51/v0.25.52/v0.25.53/v0.25.54/v0.25.55, libskill@v5.3.1, libeval@v0.1.34/v0.1.35).
+- **Run 80**: 0 cut (HEAD's bumps tagged).
+- **Run 79**: 1 cut — libeval@v0.1.33 at `57e91a3e` (npm SUCCESS).
 - **Run 76**: **3 cut at `81c0ad0e`** — libeval@v0.1.32 (#853), map@v0.15.44 (#850 substrate), landmark@v0.1.15 (#850 substrate). 3/3 npm SUCCESS verified live. 2/2 brew SUCCESS (clean for first time since run-64).
 - **Run 75**: 0 cut (0 files under libraries/products/services in `f6d61eea..7dd76efb`).
 - **Run 74**: 0 cut.
@@ -63,8 +68,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-76: 3**; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-79: 1** #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-81: 0**; run-80: 0; run-79: 1 libeval@v0.1.33; run-76: 3; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-81: 0**; run-80: 1 #870; run-79: 1 #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
 
 ## Open Blockers
 

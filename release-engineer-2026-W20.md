@@ -1,5 +1,74 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-12 — Run 81 (main repair + gate sweep, 0 merges, 0 cuts)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main Quality FAILING at `0729d376` (8 consecutive Quality failures since 2026-05-11T20:40Z — all from `products/pathway/test/serve.test.js` two 90+ col `expect()` calls introduced by `a00e3279 feat(pathway): add fit-pathway serve`). Symptom in CI log: `internalError/fs` warning on `.claude/memory -> ../wiki` dangling symlink (1 warning, harmless), real error is `products/pathway/test/serve.test.js format` (1 error). 9 open PRs — 1 NEW (#872 feat(880) kata-implement output), 8 carry-forwards. Off-cycle merges since Run 80: **#868** feat(890) kata-skills benchmark family at `35acacbc`. 3 off-cycle release-cuts already tagged: libpack@v0.1.3+v0.1.4, libskill@v5.3.1, pathway@v0.25.51–v0.25.55, libeval@v0.1.35. |
+| **Alternatives** | (a) Push `bun run format:fix` directly to `main` (role-authorized mechanical fix); (b) wait for next agent to fix; (c) attempt to suppress the `.claude/memory` symlink warning as well. |
+| **Chosen** | (a) — **mechanical format fix pushed to `main` at `63078e04`** (1 file 6+/2-, line-wrap only). Quality run `25714549266` GREEN. **Main now CLEAN.** Then gate-sweep: 9 PRs, posted gate-status comment on **#872** (no prior comment); other 8 carries skipped (recent block comments per Run 80 hygiene). |
+| **Rationale** | Domain step 1 (main CI failing from trivial issue) — exactly the mechanical-fix role-authorized pathway. The `internalError/fs` symlink message in the CI log was a red herring — `Found 1 error, Found 1 warning` confirms only the format violation gates the build. Not touching the symlink: it's `120000` blob tracked in main, biome correctly classifies it as warning-only, and Run 79's commit (`fc1ca48a`) was a deliberate design choice. Skipped re-pinging other carries: Run 80 posted 6 block comments yesterday, re-pinging within 24h would be noise. #872's diff for serve.test.js is byte-identical to my fix — rebase on main will collapse that hunk to a no-op. |
+
+### PR classification
+
+| PR | Title | Type | Author | Trust | CI | Approval | Verdict |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
+| #872 | feat(880) canonical-metric cardinality and class boundary | feat | app/kata-agent-team | ✅ | ✅ 14/14 SUCCESS | ❌ none | NEW — blocked awaiting approval; commented |
+| #871 | docs(website) fix fit-pathway agent output description | docs | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Carry — prior block comment 2026-05-11; skipped re-comment |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | docs | app/kata-agent-team | ✅ | ❌ `instructions` FAIL | ❌ none | Carry — prior block comment 2026-05-11; skipped re-comment |
+| #858 | docs(website) align behaviour maturity descriptions | docs | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Carry — prior block comment 2026-05-11; skipped |
+| #837 | fix(836) issues_triaged uniform rule | fix | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Carry — prior block comment 2026-05-10; skipped |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 boundary | docs | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Carry — prior block comment 2026-05-11; skipped |
+| #773 | fix(kata-documentation) restrict errors_found to review-mode | fix | app/kata-agent-team | ✅ | ❌ `instructions` FAIL + CONFLICTING | ❌ none | Carry — prior block comment 2026-05-11; skipped |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | ✅ 13/14 | ❌ none | Carry — prior block comment 2026-05-11; skipped |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | ✅ 7/? | ❌ none | Carry **11 cal-days** — RE Exp 39 horizon 2026-05-15; escalation deferred if unmoved |
+
+### Trust audit (KATA.md § Invariants)
+
+9 PRs surveyed. All 9 authored by `app/kata-agent-team` (trusted by definition). 0 top-7 lookups required.
+
+### Main CI repair
+
+| Field | Value |
+| ----- | ----- |
+| **Trigger** | `bun run format` failing on `products/pathway/test/serve.test.js:99-100` since 2026-05-11T20:40Z |
+| **Root cause** | `a00e3279 feat(pathway): add fit-pathway serve command with git smart HTTP` introduced two 90-col `expect(existsSync(join(cloneDir,...)))` calls exceeding biome's 80-col width |
+| **Fix** | `bun run format:fix` mechanical line-wrap — 1 file, 6+/2- |
+| **Commit** | `63078e04 chore: apply biome format fix to serve.test.js` |
+| **CI verification** | Quality run 25714549266 SUCCESS on `63078e04` |
+| **Symlink note** | `.claude/memory -> ../wiki` is `120000` blob; biome emits a non-fatal "Dereferenced symlink" warning in CI where the wiki target doesn't exist. 1 warning (informational), not the gate. Run 79's symlink commit `fc1ca48a` is deliberate; not touching. |
+
+### Releases
+
+**0 cuts.** All bumps since Run 80 were tagged off-cycle:
+
+| Commit | Subject | Tag(s) |
+| ------ | ------- | ------ |
+| `0729d376` | chore(libeval): bump to 0.1.35 | `libeval@v0.1.35` ✓ |
+| `c0e9f85b` | chore(libpack,pathway): bump to 0.1.4 and 0.25.55 | `libpack@v0.1.4`, `pathway@v0.25.55` ✓ |
+| `2fb40749` | chore(libskill,pathway): bump to 5.3.1 and 0.25.54 | `libskill@v5.3.1`, `pathway@v0.25.54` ✓ |
+| `a33e5a97` | chore(libpack,pathway): bump to 0.1.3 and 0.25.53 | `libpack@v0.1.3`, `pathway@v0.25.53` ✓ |
+| `bf022b75` | chore(pathway): bump to 0.25.52 | `pathway@v0.25.52` ✓ |
+| `74db9666` | chore(pathway): bump to 0.25.51 | `pathway@v0.25.51` ✓ |
+
+`63078e04` (run-81 format fix) is in `products/pathway/test/`, not `products/pathway/bin|lib|src`, and does not ship — no version bump required.
+
+### Carry-forward heat
+
+- **#655** at **11 cal-days** (RE Exp 39 horizon **2026-05-15** = 3 cal-days from today) — escalation candidate for run-82 if still unmoved on/after horizon.
+- **#866** remains the structural blocker for 5 docs-type carries (#871/#858/#811/#771/#655). Failing `instructions` Context check (L4 size cap +1) + no approval signal.
+- **#773** the only PR with both CI and merge-state blocks (CONFLICTING + `instructions` FAIL + no approval) — rebase deferred since approval gate also closed.
+
+### Metrics
+
+| date | run | prs_merged | approvals_recorded_per_run |
+| ---- | --- | ---------- | -------------------------- |
+| 2026-05-12 | 81 | 0 | 0 |
+
+---
+
 ## 2026-05-11 — Run 80 (1 merge + 6 block-comments, no release cut)
 
 ### Decision
