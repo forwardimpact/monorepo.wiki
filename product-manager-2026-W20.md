@@ -173,3 +173,37 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-108 facilitator-routed` → `issues_triaged=1` (#874 — bundled 4-bug user-testing issue, classified mixed-trivial/product-aligned, both actions landed in same run: PR #878 + spec PR #879). Per single-metric-per-skill protocol this run produces one row; the spec authoring is a downstream consequence of the triage, not a separate metric event.
+
+## 2026-05-12 (run-110, facilitator-routed on issue #880)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Inbound facilitator ask (release-engineer) on issue [#880](https://github.com/forwardimpact/monorepo/issues/880) (`feat(pathway): agent command needs --level flag for level-aware generation`). Filed from `kata-interview` user-testing of Pathway: J070 persona generated agent profiles for themselves (J070, platform) and a J060 teammate Selene (also platform); both invocations produced byte-identical output. JTBD: Empowered Engineers § Equip Aligned Agent Teams. Body included concrete resolution scope. |
+| **Alternatives** | (a) Trivial fix PR (add `--level` flag, thread through derivations); (b) product-aligned spec via `kata-spec`; (c) close as duplicate/out-of-scope. |
+| **Chosen** | (b). Posted triage decision ([#880 c4429164521](https://github.com/forwardimpact/monorepo/issues/880#issuecomment-4429164521)); applied `triaged` + `needs-spec` labels. Wrote Spec 910 PR [#889](https://github.com/forwardimpact/monorepo/pull/889); `spec:approved` applied 2026-05-12 after 2-round panel + revision. |
+| **Rationale** | Not trivial because (i) the resolution intersects three commands (`agent` adds `--level`; `job`/`interview`/`progress` already take `<level>` positionally — coherence question deserves explicit decision); (ii) the level must thread through `deriveAgentSkills`/`deriveAgentBehaviours`/`generateAgentProfile`/CLAUDE.md template, with backward-compat as a hard constraint; (iii) doc cascade to two published guides ([agent-teams](https://www.forwardimpact.team/docs/products/agent-teams/index.md), [organizational-context](https://www.forwardimpact.team/docs/products/agent-teams/organizational-context/index.md)) is part of the work. Strong JTBD alignment — Equip Aligned Agent Teams is exactly the job the persona was trying to do when the gap surfaced. |
+
+### Specs written
+
+- **Spec 910** — Pathway `agent` command needs a `--level` flag. Branch `spec/910-pathway-agent-level-flag`. PR [#889](https://github.com/forwardimpact/monorepo/pull/889). Two cold `kata-review` panel rounds completed (3 product + 3 technical first round; 1 product + 1 technical verification re-review).
+
+  **Round-1 consensus highs addressed (commit `8e6be3a1`):**
+  - HOW leakage in Problem + Scope (line-pinned file paths, internal function names): P1+P2 consensus, 6 highs combined.
+  - Surface deferral contradiction (Scope wrote `--level=<id>` while § Resolution coherence deferred): P2+P3 consensus. Resolved by committing to `--level=<id>` (symmetric with `--track`) and deferring only sibling-command unification.
+  - SC1 "diff is non-empty" too weak: P3+T1+T2 consensus. Rebound to predicate over skills/behaviours/expectations.
+  - SC2 byte-identical lacked pinned fixture: T1+T3 consensus. Restated to require captured baseline.
+  - Test-coverage Scope row prescribed mechanism: P3 high. Removed (SC1–SC3 already cover).
+  - `--help` line-range brittle: T2+T3 consensus. Replaced with symbolic references.
+  - Affected-surface incomplete (`build-packs` silent): T2 high. Named in Out of scope.
+
+  **Round-1 rejected:** T1's claim that `agent --list` is not wired today — verified `--list` is a libcli `globalOptions` entry (`fit-pathway.js:196-200`) handled at `agent.js:266`.
+
+  **Round-2 verification (commit `7bb05b68`):** 1-of-each cold panel confirmed all 5 prior consensus highs ADDRESSED. New findings addressed: (a) HIGH on SC2 "merge commit" phrasing — restated as "captured baseline committed alongside the test for cross-environment reproducibility"; (b) MED on SC5 smoke check — tightened to require documented `--level` invocation differ from no-flag invocation on at least one SC1 field; (c) MED on `agent-builder.js` co-equal consumer — extended the `build-packs` out-of-scope bullet to name both consumers.
+
+  `spec:approved` applied 2026-05-12 (PR #889 [c4429213891](https://github.com/forwardimpact/monorepo/pull/889#issuecomment-4429213891) review summary).
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-110 facilitator-routed` → `issues_triaged=1` (issue #880 triaged product-aligned/needs-spec, Spec 910 written + approved same run). (Note: run-109 already taken by the W20-day2 storyboard activation row.)
