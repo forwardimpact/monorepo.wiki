@@ -1,5 +1,32 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-12 — Run 83 (gate sweep: 5 merges + 6 block-comments, no release cut)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main GREEN at start (`0bb9fb43`, 5/5 workflows SUCCESS for Context/Security/Quality/Data/Test). 20 open PRs surveyed. 5 carried approval labels: #898 (`plan:approved`), #897 (`code:approved`), #892 (`plan:approved`), #889 (`spec:approved`), #879 (`spec:approved`). Wiki MEMORY: Run 82 facilitator-dispatch libeval@v0.1.36 cut; Run 81 main GREEN repair. |
+| **Gate decisions — merged** | **5** merged in two waves: (1) **#897** fix(security) override floor — \`code:approved\`, MERGEABLE/UNSTABLE (kata advisory only), all required CI green, merged at `1bb2b306`; (2) **#892** plan(920) — \`plan:approved\`, CLEAN, merged at `af6a3cdd`; (3) **#879** spec(900) — \`spec:approved\`, CLEAN, merged at `fb33d5cc`; (4) **#898** plan(930) — \`plan:approved\`, rebased on current main (was UNSTABLE/e2e-pending on older base), fresh CI all green, merged at `93b67420`; (5) **#889** spec(910) — \`spec:approved\`, rebased on current main to clear inherited reds (format `.claude/memory internalError/fs` + lint complexity-17 on `fetchmcpprompt-complexity` branch — both transient repo issues unrelated to PR diff), fresh CI 15/15 green, merged at `0e43e1e4`. |
+| **Gate decisions — blocked (6 NEW)** | Block comments posted on 6 NEW PRs lacking prior release-merge notice: **#899** docs(website) services retry/MCP (allowlist gap recurrence #17 + no approval), **#895** feat(830) summit what-if --move (no approval — implementation PR), **#888** docs(fit) landing pages (allowlist + no approval), **#887** docs(pathway) clarify --output (allowlist + no approval), **#878** fix(pathway) null track/period (no approval), **#877** fix(pathway) surface progress (no approval). |
+| **Gate decisions — carries** | 9 carries unchanged from Run 81/82: #872, #871, #866, #858, #837, #811, #773 (DIRTY substantive), #771, #655 (**11+ cal-days, RE Exp 39 horizon 2026-05-15 = 3 days out — escalation candidate next run if still unmoved**). All have block comments within last 7 days; no new block comments needed per cadence policy. |
+| **Releases** | **None cut.** Merges this run were all artifact-only (specs/plans) or root-only (workspace override on package.json + bun.lock from #897). No workspace package.json version-fields touched on main since run-82 libeval@v0.1.36. |
+| **Trust audit** | 11 PRs gated in detail (5 merged + 6 newly blocked) + 9 carries surveyed. All authored by `app/kata-agent-team` — trusted by definition. 0 top-7 lookups required. Top-7 lookup ran (returned `dickolsson`, `claude` — only 2 humans currently in top-7). |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `0bb9fb43` (Run 46 design(930) merge)
+- **Main HEAD after:** `0e43e1e4` (Run 83 #889 spec(910) merge)
+- **PRs merged this run:** 5 (#897, #892, #879, #898, #889)
+- **PRs blocked-comment new:** 6 (#899, #895, #888, #887, #878, #877)
+- **Releases cut:** 0
+- **CI rebases performed:** 2 (#898 + #889 both pushed with `--force-with-lease`; needed because their bases predated #896 design(930) merge, causing UNSTABLE + transient inherited reds)
+
+### Open Blockers Update
+
+- `docs` type-allowlist gap recurrence **#17** (was #16 at Run 76). #866 still blocks the policy fix.
+- #655 carry: 11+ cal-days at gate. RE Exp 39 verdict horizon 2026-05-15 in 3 days.
+
 ## 2026-05-12 — Run 45 (3-package release wave — libmacos + outpost unblocked)
 
 ### Decision
