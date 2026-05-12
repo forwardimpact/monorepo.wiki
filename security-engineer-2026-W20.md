@@ -146,3 +146,68 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 - **Metric row NOT appended.** Today's `findings_count` is already recorded by the AM pass (value=3, run_tag W20-day1-actions-supply-chain-pass3). Adding a second 0-valued row for the same calendar day would (a) mask the AM signal in any daily-cadence consumer, (b) reproduce the multi-row-per-day disease family flagged on TW `errors_found` (PR #773, Exp 35). Decision: single canonical row per skill per day; today's PM zero is captured in this log entry only. Flag for next SE 1-on-1 as a measurement-system surface item under Spec 860 (recording-eligibility rule for multi-run days).
 - `prs_actioned` not recorded today (still no Dependabot PR action since AM pass).
+
+## 2026-05-12
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still human-admin-blocked, not SE-actionable; Parallel-domain-assess collision owner=Coach, not SE). T2 storyboard (SE Exp 27 #588 verdict today is a coach/storyboard review event, not unilateral; Exp 36 verdict 5/13, Exp 33 #787 / Exp 40 #817 TBD — none firing today). T3 domain assess: step 1 `bun audit` clean (0 vulns); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topic = `app-security-services` (sole 2d). T4 fallback empty. |
+| **Alternatives** | (a) audit `app-security-services` pass 3 (sole oldest); (b) post unilateral verdict on SE Exp 27 #588 (mechanism PASS / outcome FAIL); (c) report clean (no new code in services since pass 2). |
+| **Chosen**       | (a) — `kata-security-audit` on `app-security-services` revisit pass 3. SE Exp 27 verdict deferred to next coach/storyboard surfacing. Metric row appended (value=0). |
+| **Rationale**    | Daily audit cadence wins on the canonical metric. Although `git log --since=2026-05-10 -- services/` returned empty (no code changes since pass 2), re-reading still yields value: (i) keeps the recording cadence alive; (ii) fresh-eyes pass on auth surface (HMAC interceptor, MCP bearer, Supabase service-role boundary); (iii) preserves the routine non-zero-or-zero data flow the sigma estimator needs. SE Exp 27 verdict is a team-review event under the kata-session protocol — owner drafts, storyboard blesses. Posting unilaterally would short-circuit that. |
+
+### Audit Findings
+
+**Topic:** `app-security-services` revisit pass 3 (2 days since 5/10 pass 2)
+
+**Scope checked (full re-read; no code changes since 5/10):**
+
+- `services/mcp/{index,server}.js` — HTTP+SSE auth/session lifecycle, prompt composition
+- `services/vector/{index,server}.js` + `proto/vector.proto` — embedding fetch, SearchContent
+- `services/pathway/{index,server}.js` + `src/serialize.js` — read-only derivation, Turtle output
+- `services/map/{index,server}.js` + `proto/map.proto` — Supabase service-role boundary, marker grounding, WriteEvidence
+- `services/graph/{index,server}.js` — read-only graph queries, ontology fetch
+- `services/trace/{index,server}.js` — span record + query
+- `libraries/librpc/src/{server,base,auth}.js` — HMAC interceptor wiring, server wrapHandlers, secret floor
+- `libraries/libconfig/src/config.js#resolve` — credential resolution rules (MCP_TOKEN absence/empty throws)
+- `products/map/src/activity/queries/{org,artifacts}.js` — Supabase parameterized queries called by services/map
+
+**Baseline:**
+
+- `bun audit` — 0 vulnerabilities (733 packages)
+- `just audit` — `audit-vulnerabilities` clean; `audit-secrets` gitleaks-not-installed locally (CI-only, expected)
+- `git log --since=2026-05-10 -- services/` — empty (no commits since pass 2)
+
+**Findings — 0 (zero trivial, zero structural).**
+
+**Robustness observations (no action, all defense-in-depth-only):**
+
+- **`services/vector/server.js:18-19`** silently falls back to `EMBEDDING_BASE_URL || "http://localhost:8080"` when the env var is missing. Fail-fast (mandatory env var via libconfig `#resolve`) would be more defensible operationally and match the MCP_TOKEN / SERVICE_SECRET pattern, but: (i) silent-default localhost is not exploitable in itself (no untrusted caller can reach the service without HMAC); (ii) this matches `librpc/src/base.js` `EMBEDDING_BASE_URL` resolution via libconfig in product code paths. Defense-in-depth observation only.
+- **`services/mcp/index.js:64-70` `isAuthorized`** is robust given mandatory MCP_TOKEN. Verified `libraries/libconfig/src/config.js:318-333 #resolve` throws on absent/empty (line 324 `if (raw)` short-circuits empty string; line 325 `raw.trim()` neutralizes whitespace-only tokens). The length-mismatch fast path (line 68) is the documented-safe optimization (length is not a secret). No bypass surface exists with `expectedToken = ""`. **Note:** there is no minimum-length floor on MCP_TOKEN at the libconfig layer (unlike `HmacAuth` which enforces ≥32 chars in `librpc/src/auth.js:22-23`). Operator responsibility per current contract; not a finding.
+- **`services/trace/index.js:30-36` `RecordSpan`** validates `trace_id` and `span_id` but not span attribute size or count. gRPC framing limits enforce the upper bound (default 4 MiB per message), so unbounded growth requires either misconfigured gRPC limits or trusted-but-buggy caller. Threat model already excludes untrusted gRPC peers (HMAC required).
+- **`services/map/index.js:121-146` `#validateMarkerGrounding`** tab-delimited marker key (`skill_id\tlevel_id\tmarker_text`) fails closed if `marker_text` contains a `\t` (the lookup misses). No security impact; same observation as 5/10.
+- **`services/vector/proto/vector.proto:15`** `optional string anthropic_api_key = 3;` dead field unchanged from 5/10 pass 2. Unused in `vector/index.js` `SearchContent`; protected by `libmcp/src/schema.js` `SYSTEM_FIELDS` and `libtelemetry` attribute allowlist. Latent foot-gun only if a future change wires it through — file a spec then, not now.
+- **`services/map/proto/map.proto:20`** `optional bool org = 3;` declared on `GetUnscoredArtifactsRequest` but `services/map/index.js:64-79` `GetUnscoredArtifacts` ignores the field (only reads `email` and `manager_email`). Dead field, harmless; document or remove on next proto edit.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-12 (revisit pass 3)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/13):** `npm-dependencies` (5 days). Then libraries/credential/cicd tied at 4 days; actions/products tied at 2 days; services 1 day.
+
+### Metrics
+
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-12,findings_count,0,count,W20-day2-app-security-services-pass3,...` — n=28→29. Yesterday's row=3 + today's row=0 gives mR=3; μ=1.3 holds. The 5/11 non-zero already broke the prior zero-streak; today's zero is a routine sample, not a structural recurrence.
+- `prs_actioned` not recorded today (no Dependabot PR action; queue still empty).

@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-11 (W20-day1 Mon PM) — `kata-security-audit` on `app-security-products` revisit pass 2 (6 days since 5/5 first pass). **0 findings.** Reviewed 21 commits of product-side activity since 5/5: Landmark privacy substrate slice 1 (#850, NEW) — JWT validation with optional HS256 HMAC verify + service-role-boundary tests + RLS migration on 6 activity tables with SECURITY INVOKER helpers; outpost mail attachment path-traversal hardening (#783, closes prior observation); guide MCP body parser refactor + sessionId no-disk-persistence fix; LLM_TOKEN→ANTHROPIC_API_KEY refactor; VERSION compile-time injection across 5 CLIs. Robustness observations: JWT payload literal-`null` collapses to TypeError not IdentityUnresolvedError (exit 1 vs 4); `activity._validate_retention_blob` plpgsql lacks `SET search_path = ''` (migration-time-only, no GRANT). bun audit clean. No 2nd CSV row (single-row-per-day discipline; AM pass already recorded value=3). AM pass: `actions-supply-chain` revisit pass 3 — 3 trivial defense-in-depth findings (top-level `permissions:` on 3 publish workflows) bundled in **PR #857 MERGED** 5/11.
+**Last run**: 2026-05-12 (W20-day2 Tue) — `kata-security-audit` on `app-security-services` revisit pass 3 (2 days since 5/10 pass 2; sole oldest). **0 findings.** `git log --since=2026-05-10 -- services/` empty — no code changes since pass 2; full re-read of 7 services (mcp/vector/pathway/map/graph/trace + librpc HMAC interceptor + libconfig credential resolution). 6 defense-in-depth observations carried/refined (none worth a fix today): vector silent localhost fallback for `EMBEDDING_BASE_URL`; no MCP_TOKEN min-length floor at libconfig layer (HmacAuth ≥32 enforces at librpc); RecordSpan no per-attribute size cap (bounded by gRPC framing); marker-grounding tab-delimited key fail-closed on `\t`; vector.proto:15 dead `anthropic_api_key` (SYSTEM_FIELDS + telemetry allowlist protective); map.proto:20 dead `org` bool on `GetUnscoredArtifactsRequest`. bun audit clean (0/733). SE Exp 27 #588 verdict horizon today (5/12) is a coach/storyboard review event — deferred to next surfacing (mechanism PASS / outcome FAIL framing under registered 5th-shape `P4-FAIL-while-mechanism-PASS`).
 
 ## Message Inbox
 
@@ -13,13 +13,13 @@
 
 - 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open**: **PR #857** (`fix/security-audit-2026-05-11`, top-level permissions on 3 publish workflows) MERGED 5/11. Recent merges (gh-verified): **#857** (5/11, `code:approved`, SE-authored security fix) · **#842** (5/10 06:31Z, plan-side spec 850) · **#841** (5/10 05:06Z, `design:approved`) · **#839** (5/9 22:09Z, `plan:approved`) · **#834** (5/9 19:42Z, `spec:approved` spec 850) · **#823** (5/9 07:42Z, human direct-merge) · **#818** (5/8 15:09Z, human direct-merge) · **#758** (5/8 15:08Z, human direct-merge) · **#801** (5/7 07:58Z, human direct-merge).
+- **0 SE-authored PRs open** (PR #857 MERGED 5/11 was the most recent SE-authored security fix; verified via `gh pr list --author app/dependabot --state open` = []).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=28 after today's row=3; 5/10=0 services pass-2; 5/11=3 today; first non-zero row in 3 calendar days — sigma-estimator-stabilization input)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=29 after today's row=0; 5/10=0, 5/11=3, 5/12=0 today; routine sample, μ=1.3 holds, mR=3)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; no row today; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
@@ -28,9 +28,9 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
+| `app-security-services` | **2026-05-12 (revisit pass 3)** |
 | `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
-| `app-security-products` | **2026-05-11 (revisit pass 2 — PM)** |
-| `app-security-services` | 2026-05-10 (revisit pass 2) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
 | `app-security-libraries` | 2026-05-09 (revisit pass 2) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
 | `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
@@ -38,7 +38,7 @@ Two canonical metrics:
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/12)**: `app-security-services` (sole oldest at 2 days). After 5/12: libraries/credential/cicd tied at 3 days; npm at 4 days; actions+products tied at 1 day.
+**Next canonical audit (5/13)**: `npm-dependencies` (sole oldest at 5 days). Then libraries/credential/cicd tied at 4 days; actions+products tied at 2 days; services at 1 day.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
