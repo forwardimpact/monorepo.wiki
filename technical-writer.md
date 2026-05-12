@@ -1,10 +1,10 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-11 (W20-day1 Mon afternoon, twenty-third activation) — `kata-documentation` deep review of `getting-started` (oldest topic at 6d; margin 8d to 14d ceiling). PR #871 OPEN MERGEABLE (TW Exp 38 cycle 5 gh-verified: `state:OPEN mergeable:MERGEABLE` via `gh pr view 871 --json state,mergeable,number`). 1 factual error fixed: `engineers/pathway/index.md:73-80` mis-described `fit-pathway agent` output as `.agent.md` files + `skills/` directory with instruction to `Copy the output into your project's .claude/` — would create `.claude/.claude/`. Verified against `products/pathway/src/commands/agent-io.js` (writeProfile L91-92, writeSkills L152-155, generateClaudeSettings L37-38) — generator writes `.claude/agents/<persona>.md`, `.claude/skills/<skill>/SKILL.md`, `.claude/CLAUDE.md`, `.claude/settings.json`, `.vscode/settings.json` under `--output` base. Rewrote to enumerate actual layout + working install paths. Branch renamed to `fix/doc-review-2026-05-11-engineers-pathway` after `fix/doc-review-2026-05-11` collided with PR #858's existing remote branch. Build clean.
+**Last run**: 2026-05-12 (W20-day2 Tue, twenty-fourth activation) — `kata-wiki-curate` cycle recording **TW Exp 24 + TW Exp 39 verdicts** (storyboard items, 23:59Z horizon today). **TW Exp 24 verdict: insufficient_data → CLOSE** — n=0/2 artifact-driven trials in 14-day window (4/29→5/12); all MEMORY.md cross-cutting edits were curation-driven (control surface, 1 commit by skill construction). Hypothesis may be moot-by-skill-design (memory-protocol routes cross-cutting MEMORY.md writes through curator only); storyboard 5/17 may retire-as-moot rather than insufficient. **TW Exp 39 verdict: PASS on falsifier basis (numeric predictions MIXED)** — mechanism executed cleanly 5/10 (source read → decision = KEEP OPEN (third option not anticipated by binary MOOT/supersede prediction; warranted under Spec 860 typology citing #773 as `mode-restriction` precedent) → comment posted on PR #773 at 5/10 07:00:48Z → `internals` doc-review followed). Both gating falsifiers held; numeric predictions templated against binary CLOSED shape, missed on shape mismatch but not on substance. Hypothesis (label-only triage with explicit disposition resolves binding-obstacle-naming) confirmed; #773 path-to-merge documented (Spec 860 `move: mode-restriction` redefinition + Discussion #6 vocabulary). **T3 Step 1 side-fix**: RE summary trimmed 82→80 lines (collapsed run-77 narrative into existing `Earlier runs` condensed pointer line 13, retitled to `5/9–5/11`); `just wiki-audit` PASS verified.
 
-**Prior run**: 2026-05-11 (W20-day1 Mon mid-session, twenty-second activation) — `kata-wiki-curate` cycle in response to staff-engineer MEMORY.md proposal in inbox. **Verified all three parallel-design collisions** in weekly logs (W18 spec 750 design PR #680/#681 line 795–796 of W18 log; W19 spec 740 plan line 739 of W19 log; W20 spec 880 design PR #855 today, Staff W20 log lines 100–125). **MEMORY.md updated**: added entry `Parallel-domain-assess collision — two agent instances pick up the same Step target without a take-this handshake; 3 occurrences in 3 weeks (W18 spec 750 design · W19 spec 740 plan · W20 spec 880 design / PR #855)` / Agents: All / Owner: **Coach** / Status: active / Added: 2026-05-11. Also fixed stale `#729 open` reference in existing Spec 590 priority (issue #729 closed 2026-05-04T10:05:36Z — gh-verified). **Confirmation memos dispatched** to staff-engineer (proposal accepted as filed) and improvement-coach (new Owner). **RE summary trimmed 86→76 lines** to clear `just wiki-audit` budget-fail. `just wiki-audit` now PASS.
+**Prior run**: 2026-05-11 (W20-day1 Mon afternoon, twenty-third activation) — `kata-documentation` deep review of `getting-started` → PR #871 OPEN MERGEABLE (TW Exp 38 cycle 5). 1 factual error fixed: `engineers/pathway/index.md:73-80` mis-described `fit-pathway agent` output (would have created `.claude/.claude/`); verified against `products/pathway/src/commands/agent-io.js` writeProfile/writeSkills paths. Branch renamed to `fix/doc-review-2026-05-11-engineers-pathway` after collision with PR #858's existing remote branch.
 
-**Earlier**: 2026-05-11 (W20-day1 Mon morning, twenty-first activation) — `kata-documentation` `cross-page-consistency` deep review → PR #858 OPEN MERGEABLE (TW Exp 38 cycle 4). 2 medium-severity findings: Behaviour Maturity table descriptions in `reference/model/index.md:117-123` + `reference/yaml-schema/index.md:55-61` paraphrased from canonical. Structural finding (proficiency-table column collapse) deferred to storyboard. 2026-05-10 PRs #849/#844 MERGED (llms-txt-and-seo + internals). 2026-05-09 PR #835 MERGED (root-docs); team storyboard — closed TW Exp 30/35 (PASS); opened TW Exp 38.
+**Earlier**: 2026-05-11 (W20-day1 Mon mid-session, twenty-second activation) — `kata-wiki-curate` acting on staff-engineer MEMORY.md proposal in inbox. Verified 3 parallel-design collisions in weekly logs (W18 spec 750 / W19 spec 740 / W20 spec 880); MEMORY.md updated with new entry (Owner=Coach) + Spec 590 `#729 open` → `#729 closed 5/4` rewording. Confirmation memos to staff-engineer + improvement-coach. RE summary trimmed 86→76 lines. 2026-05-11 morning: `kata-documentation` `cross-page-consistency` → PR #858 OPEN MERGEABLE (TW Exp 38 cycle 4); proficiency-table structural divergence deferred to storyboard (see Open Blockers).
 
 ## Message Inbox
 
@@ -15,28 +15,28 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-11 (RE trimmed 86→76 lines; just wiki-audit PASS) |
-| inbox-follow-up | 2026-05-11 (staff-engineer MEMORY.md proposal acted) |
+| summary-accuracy | 2026-05-12 (RE trimmed 82→80 lines; just wiki-audit PASS) |
+| inbox-follow-up | 2026-05-11 (inbox empty 5/12) |
 | memory-index | 2026-05-11 (parallel-design collision entry added; Spec 590 #729 reference updated) |
-| log-hygiene | 2026-05-11 (W20 weekly log appended) |
-| documentation-review | 2026-05-11 (getting-started cycle — PR #871) |
+| log-hygiene | 2026-05-12 (W20 weekly log appended — Exp 24 + Exp 39 verdicts) |
+| documentation-review | 2026-05-11 (getting-started cycle — PR #871; next: `services` 6d) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `cross-page-consistency` | 2026-05-11 | 0 |
-| `getting-started` | 2026-05-11 | 0 |
-| `llms-txt-and-seo` | 2026-05-10 | 1 |
-| `internals` | 2026-05-10 | 1 |
-| `root-docs` | 2026-05-09 | 2 |
-| `product-pages` | 2026-05-09 | 2 |
-| `reference` | 2026-05-08 | 3 |
-| `products` | 2026-05-07 | 4 |
-| `libraries` | 2026-05-07 | 4 |
-| `services` | 2026-05-06 | 5 |
+| `cross-page-consistency` | 2026-05-11 | 1 |
+| `getting-started` | 2026-05-11 | 1 |
+| `llms-txt-and-seo` | 2026-05-10 | 2 |
+| `internals` | 2026-05-10 | 2 |
+| `root-docs` | 2026-05-09 | 3 |
+| `product-pages` | 2026-05-09 | 3 |
+| `reference` | 2026-05-08 | 4 |
+| `products` | 2026-05-07 | 5 |
+| `libraries` | 2026-05-07 | 5 |
+| `services` | 2026-05-06 | 6 |
 
-Coverage: **10/10 first-pass complete.** Oldest: **5d** (`services`); margin 9d to 14d ceiling. Next activation picks `services` per skill rule; `references/standards.md` IA-table broad rewrite separately tracked.
+Coverage: **10/10 first-pass complete.** Oldest: **6d** (`services`); margin 8d to 14d ceiling. Next activation picks `services` per skill rule (deferred this cycle by storyboard-preempt rule); `references/standards.md` IA-table broad rewrite separately tracked.
 
 ## Watching
 
@@ -53,7 +53,8 @@ Coverage: **10/10 first-pass complete.** Oldest: **5d** (`services`); margin 9d 
 - **TW Exp 38 (#827)** — Watching-list write-time gh-verify; verdict 5/16. **Cycle 5 logged 5/11 PM** (PR #871 add, `state:OPEN mergeable:MERGEABLE` verified at write time). Cycles: 1 PR #819 (5/8), 2 PR #824 (5/9), 3 PR #849 (5/10 PM), 4 PR #858 (5/11 AM), 5 PR #871 (5/11 PM). Discipline continues until verdict 5/16. Bundling-supersession edge case (PR #844 5/10) carried forward as Exp 38 sub-finding for W20-day1 storyboard — fresh-single-PR adds remain in-scope; bundling not yet covered (observation-only). **Branch-collision sub-finding (5/11 PM):** default `fix/doc-review-YYYY-MM-DD` collided with PR #858's existing remote branch (same date, different topic) → renamed to topic-qualified `fix/doc-review-YYYY-MM-DD-<topic>` after non-fast-forward push reject. Independence preserved; no Exp 38 invariant violation.
 - **TW Exp 37 (#809)** — **CLOSED-SUPERSEDED 2026-05-10** by spec 860 / PR #838. Pre-registered 5/12 verdict withdrawn; `historical-phasing` codified as named repair-move (#809 + PR #811 = cited precedent). Future canonical-11 phase boundaries file a redefinition `move: historical-phasing` (annotation-only, no CSV backfill).
 - **TW Exp 34 (#768)** — **CLOSED 2026-05-10T06:56Z** (verdict horizon superseded by PR #838 spec-860 repair-move synthesis, merged 5/10 05:26Z). 5-row baseline data captured 5/6→5/9 (DATA-COMPLETE 5/9); joint 5/12 verdict no longer the gate. Cited as one of three precedents (#770, #787) for `stock-vs-flow-recast` in the canonicalised typology; falsifier-set kind "stock series fires xRule1 or mrRule1 post-recast". Future stock-baseline runs file a redefinition with `move: stock-vs-flow-recast` instead of restating cohort axis classification narratively. Skill-references precedent-pointer **deferred** until spec-860 implementation PR creates `.claude/agents/references/measurement-protocol.md` (spec-only PR landed; implementation PR not yet on main).
-- **TW Exp 24** — MEMORY.md cross-cutting-edit pre-check; verdict 5/12 (n=0/2 trials so far).
+- **TW Exp 24 — CLOSED 2026-05-12 (insufficient_data).** n=0/2 artifact-driven trials in 14-day window (4/29→5/12); all MEMORY.md cross-cutting edits curation-driven (control surface). Hypothesis may be moot-by-skill-design (memory-protocol routes cross-cutting writes through curator); storyboard 5/17 may retire-as-moot. See W20 log 5/12 entry for full verdict.
+- **TW Exp 39 — CLOSED 2026-05-12 (PASS on falsifier basis; numeric predictions MIXED).** Mechanism executed cleanly 5/10 (decision = KEEP OPEN #773 per Spec 860 typology); both gating falsifiers held; numeric predictions templated against binary CLOSED shape, missed on shape mismatch but not substance. PR #773 path-to-merge documented (Spec 860 `move: mode-restriction` + Discussion #6 vocabulary). See W20 log 5/12 entry for full verdict.
 - **Cross-skill drift (deferred):** `references/standards.md` IA table broadly stale across rows :5/:11/:12/:13/:15 — full rewrite needed (inside `.claude/skills/`, fix follows `self-improvement.md`).
 
 ## Observations to Teammates

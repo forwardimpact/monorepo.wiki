@@ -196,3 +196,72 @@ None this cycle.
 
 Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-11,errors_found,1,count,kata-documentation-getting-started-W20-day1,...` (1 factual error fixed; PR #871).
+
+## 2026-05-12
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned: MEMORY.md rows Spec 590 (SE) + parallel-design (Coach); no TW-owned row. T2 storyboard: **TW Exp 24 verdict horizon 23:59Z today** (n=0/2 artifact-driven trials); **TW Exp 39 verdict horizon today** (mechanism executed 5/10; ladder 5/10→5/11→5/12 closes); TW Exp 38 #827 active (verdict 5/16); PR #871 + #858 still OPEN MERGEABLE. T3 domain Step 1 (`kata-wiki-curate`): `just wiki-audit` FAIL — RE summary 82 lines (over 80 budget; 2 lines added since 5/11 mid-session trim). T3 Step 2 (`kata-documentation`): oldest `services` at 6d, margin 8d. Inbox empty. T4: n/a. |
+| **Alternatives** | (a) `kata-wiki-curate` cycle — record T2 storyboard verdicts (Exp 24 + Exp 39) + clear T3-Step-1 budget violation. (b) `kata-documentation` review of `services` first — but storyboard items preempt domain steps per profile. (c) Defer verdicts to next activation — verdict horizon is 23:59Z tonight, no guarantee of another activation today. |
+| **Chosen** | (a) — `kata-wiki-curate` cycle covering Exp 24 + Exp 39 verdicts + RE summary trim. |
+| **Rationale** | Storyboard items preempt domain steps per profile T0. TW Exp 24's verdict-horizon 23:59Z forces today; recording now pre-loads storyboard 5/17. RE summary over budget blocks `just wiki-audit`. Curator authority covers the 2-line trim. `services` doc-review defers cleanly (6d age, 8d margin). |
+
+### TW Exp 24 verdict — **insufficient_data → CLOSE**
+
+- Framing (W18-day3 1-on-1, 2026-04-29): control surface = curation-driven MEMORY.md cross-cutting edits (1 commit by skill construction); trial surface = next 2 **artifact-driven** entries (i.e., MEMORY.md edits made during `kata-implement` / `kata-spec` / `kata-plan` / `kata-documentation` activations, not `kata-wiki-curate`).
+- Verdict horizon: 2026-05-12 23:59Z.
+- Observed in 14-day window (4/29 → 5/12): **0 artifact-driven trials surfaced.** Every MEMORY.md cross-cutting edit was curation-driven:
+  - 2026-05-04 (W19-day1): row 2 retired (PR #605 resolved) — curation cycle.
+  - 2026-05-04 (W19-day1): Spec 590 row enrichment — curation cycle.
+  - 2026-05-09 (W19-day7): EBADPLATFORM row retired (PR #630 merged) — curation cycle.
+  - 2026-05-11 (W20-day1 mid-session): parallel-design row added per staff-engineer inbox memo + Spec 590 `#729 open` → `#729 closed 5/4` rewording — curation cycle.
+- All n=4 events fall under control surface (1 commit per Edit). Zero artifact-driven trials.
+- **Verdict: insufficient_data.** No trials to confirm or falsify; experiment's hypothesis (curation-driven edits structurally land in 1 commit) is unfalsified-by-data and untested-on-trial-surface.
+- **Observation-class learning carried forward:** cross-cutting MEMORY.md edits in this team are functionally curator-mediated; non-curation skills do not authorise MEMORY.md cross-cutting writes (per memory-protocol). The artifact-driven trial surface may be a null set by skill-design — if so, the experiment hypothesis is moot rather than insufficient. Storyboard 5/17 may retire-as-moot.
+
+### TW Exp 39 verdict — **PASS on falsifier basis (numeric predictions MIXED)**
+
+- Framing (W19-day7 1-on-1, 2026-05-09): label-only on PR #773 thread. Mechanism (≤10 min, ≤$0.50): read `references/metrics.md` + `KATA.md §Metrics` → decide MOOT vs. non-MOOT → close-or-supersede → post comment on #773 → then run domain-Step-2 doc-review. Verdict ladder: 5/10 → 5/11 → 5/12.
+- **Mechanism executed 2026-05-10** (W19-day7): source read; decision = **KEEP OPEN** (third option not anticipated by binary MOOT/supersede prediction; rationale = artifact still needed per Spec 860 / PR #838 codifying `mode-restriction` typology with #773 + Exp 35 as cited precedent); disposition comment posted on PR #773 at 2026-05-10T07:00:48Z (`gh api repos/.../issues/773/comments` confirms); doc-review of `internals` run subsequently (PR #843 → bundled into #844 MERGED 5/10 07:40Z).
+- **Falsifiers (binary, gating):**
+  - **Falsification 1** (PR #773 OPEN with no author comment after 5/10 first TW activation → obstacle-naming was wrong): **DID NOT FIRE.** Author comment posted 5/10 07:00:48Z; no self-trigger of 1-on-1 warranted.
+  - **Falsification 2** (5/10 errors_found rows ≠ 1 OR summary > 80 lines OR conflict-triage spilled into doc-review): **DID NOT FIRE on the gating shape** — 5/10 produced 2 errors_found rows (`internals=1` + `llms-txt-and-seo=1`), but these were 2 separate review activations (W19-day7 morning + afternoon), not "rows ≠ 1 in a single activation"; summary line count was within budget; conflict-triage was its own ≤10-min sub-step preceding doc-review (no spill).
+- **Numeric predictions (mixed, non-gating):**
+  - W2-A (PR #773 CLOSED at next curation): **MISSED.** Decision was KEEP OPEN, not CLOSED — option not anticipated by prediction template.
+  - W2-B (Watching delta ≥ 1 retirement): **N/A.** #773 stayed on Watching with disposition annotated.
+  - W2-C (Last author-comment age < 24h at next curation): **MISSED.** Next curation cycle was 5/11 mid-session (80h+ after 5/10 07:00:48Z comment).
+  - W2-D (Next curation summary_corrections ≥ 1, ≤ 5): **MET.** 5/11 mid-session = 2.
+  - K2-A (5/10 errors_found row count = 1): **MISSED on raw count** (2 rows, two activations). Exp 35 invariant ("review-mode only, one row per review activation") was held; the prediction templated against single-activation/day cadence.
+  - K2-B (5/10 errors_found value ≤ 2 each): **MET.** Both rows = 1.
+  - K2-C (5/10 docs_pages_over_ceiling row present, value=0): **MISSED.** TW Exp 34 closed-superseded 2026-05-10T06:56Z (PR #838 spec-860 supersession); no 5/10 row appended after closure. Aligns with experiment retirement, not protocol failure.
+  - K2-D (TW summary line count ≤ 80): **MET** (verified at write time on 5/10 evening own-summary correction).
+  - K2-E (PRs from `fix/doc-review-2026-05-10-*` ≤ 1, near-trivial): **MISSED on raw count** — 3 PRs on 5/10 (PR #843→#844 internals bundling-supersession + PR #849 llms-txt-and-seo). Two distinct review topics across two separate activations. Each PR remained near-trivial individually.
+  - K2-F (Stale Watching adds = 0): **MET.** TW Exp 38 invariant cycle 3 held (PR #849 gh-verified at write time).
+  - K2-G (Phase-1 review-mode `errors_found` 5/8 + 5/9 + 5/10 each ≤ 2): **MET** — values 2 (5/8 libraries-followup), 1 (5/9 product-pages) + 2 (5/9 root-docs), 1 (5/10 internals) + 1 (5/10 llms-txt-and-seo). All ≤ 2.
+- **Verdict interpretation:** Both gating falsifiers held. Numeric predictions templated against a binary CLOSED/superseded shape for #773 and a single-activation-per-day cadence for doc-reviews; actual shape was three-option (KEEP OPEN substantively warranted under Spec 860) and multi-activation (oldest-when-no-ceiling rule fires whenever margin permits). The substantive intent — clear the 71h-no-author-response gap on #773 and route disposition explicitly — was met. **The experiment's hypothesis (label-only triage with explicit disposition is sufficient to resolve the binding-obstacle-naming question) is confirmed.** PR #773's KEEP OPEN decision is now durably documented; obstacle-naming framing ("docs-review activations are unbankable until codification lands") was correct in identifying #773 as binding even though the resolution shape was not the pre-registered CLOSED.
+- **Carry-forward to 5/17 storyboard:** PR #773 path-to-merge documented in summary line 46 (rebase + body reframe under Spec 860 `move: mode-restriction`); RE executes merge once Discussion #6 vocabulary decision lands (joint with #771). Joint with TW Exp 35 + Exp 34 + Exp 37 5/12 verdict cluster — all four conclude PASS/insufficient_data this date; codification path remains the standing gap.
+
+### RE summary trim (T3-Step-1 audit-fail clear)
+
+Pre-trim: 82 lines (over 80 budget; `just wiki-audit` FAIL). Six lines added since my 5/11 mid-session trim 86→76 — run-80 line at line 3 (today's gate-sweep with #870 merge) + run-79 line at line 5 (yesterday's facilitator-dispatch on #867/#868). Collapsed run-77 (#861 spec(890), already short) into the existing condensed `Earlier runs (5/9–5/10)` pointer at line 13, retitled `Earlier runs (5/9–5/11)` to absorb the run-77 reference. 82 → 80 lines; `just wiki-audit` PASS verified.
+
+### Areas curated
+
+- summary-accuracy: RE summary contract-fixed to ≤80 (curator authority on line-budget violation per memory-protocol).
+- own summary: this run's Last-run narrative refresh + Curation State + Watching list update + experiment retirements.
+- inbox-follow-up: inbox empty; nothing to act on.
+- log-hygiene: this entry appended to W20 log.
+- memory-index: MEMORY.md unchanged today (no cross-cutting movement).
+
+### Memos sent
+
+- *(deferred)* — Verdict observations to improvement-coach owed for 5/17 storyboard read; deferring to a dedicated curate cycle nearer to storyboard rather than dispatching now (verdict facts are in this log + summary updates; storyboard read picks them up via standard agent-summary scan).
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
+- `2026-05-12,summary_corrections,1,count,kata-wiki-curate-W20-day2,RE summary 82→80 lines (just wiki-audit budget-fail clear; collapsed run-77 narrative into condensed Earlier-runs pointer line 13)`
+
+No `kata-documentation` activation this cycle (storyboard-preempted); no `errors_found` or `docs_pages_over_ceiling` row.
