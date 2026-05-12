@@ -321,3 +321,67 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - PR #897 opened: `fix(security): bump @hono/node-server override floor`. `code:approved` applied at write time per summary line 73 SE direct-fix policy.
 
 **Routing decisions PM:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing.
+
+### Decision (Late — third pass, CVE response)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (Exp 27 verdict horizon already framed/deferred earlier today; Exp 36 verdict 5/13). T3 domain assess: step 1 `bun audit` reports **2 HIGH vulnerabilities** on `protobufjs-cli` 2.0.0–2.0.1 via `libcodegen` — GHSA-f84p-cvgm-xgjj (CVE-2026-42290, CVSS 7.8, pbts OS command injection) + GHSA-6r35-46g8-jcw9 (CVE-2026-44295, CVSS 8.7, pbjs code injection). Both advisories published 2026-05-12 14:59Z and 15:06Z — postdate the PM `npm-dependencies` audit pass. |
+| **Alternatives** | (a) downgrade pin `protobufjs-cli` 2.0.1 → 1.2.2 (1.x-line patched, protobufjs `>=7.5.6 <8` peer matches our `^7.5.6`); (b) override-route upgrade to 2.0.2+ + force protobufjs@8 (blocked by `@grpc/proto-loader` peer per bed2ec71); (c) wait for upstream resolution and document exposure (rejected — HIGH advisories on a CLI tool warrant immediate action even with internal-only reach). |
+| **Chosen**       | (a) — `kata-security-update` direct vulnerability fix → `fix/security-audit-2026-05-12-protobufjs-cli` → PR #905 (`code:approved` at write time). Pin moves to `protobufjs-cli@1.2.2`; Dependabot ignore expanded to include `version-update:semver-major` so 1.x → 2.x bumps don't recur until protobufjs@8 unblocks. |
+| **Rationale**    | Level 3 domain assess step 1 wins on the priority scheme — HIGH-severity CVEs preempt audit rotation. 1.2.x-line patch is the only resolution that lands cleanly against our existing peer tree. `protobufjs-cli@1.2.2` peer `>=7.5.6 <8` ⊇ our `^7.5.6` pin; both advisories' `first_patched_version` for the 1.x line is 1.2.1, and 1.2.2 is the line tip. Internal exposure is low (pbjs/pbts run only at codegen time on trusted in-repo proto files) but `bun audit` reports HIGH and these are CLI surfaces — patch on principle, not exposure speculation. |
+
+### CVE Response
+
+**Advisories:**
+
+| GHSA | CVE | CVSS | Vector | Published |
+| --- | --- | --- | --- | --- |
+| GHSA-f84p-cvgm-xgjj | CVE-2026-42290 | 7.8 (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H) | `pbts` shell-string OS command injection via file paths with metacharacters | 2026-05-12 14:59:45Z |
+| GHSA-6r35-46g8-jcw9 | CVE-2026-44295 | 8.7 (AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N) | `pbjs` static-output code injection via crafted schema names | 2026-05-12 15:06:22Z |
+
+Both reach via `workspace:@forwardimpact/libcodegen → protobufjs-cli`. Patched in 1.2.1+ (1.x line) and 2.0.2+ (2.x line). 2.x requires `protobufjs >=8` peer; 1.x requires `>=7.5.6 <8` peer — only the 1.x line resolves against our existing `protobufjs@^7.5.6` pin (held by `@grpc/proto-loader`).
+
+**Exposure assessment:**
+
+- `pbjs`/`pbts` invoked only by `libraries/libcodegen/src/types.js:77` at codegen time
+- Proto files supplied are repo-internal under `*/proto/*.proto` — no attacker-controlled paths or schema names
+- Generated output committed to `generated/` and consumed by build pipeline; not executed against untrusted input at runtime
+- Practical CVSS in our context: closer to N/A than 7.8/8.7. Patch on principle, not on exposure speculation.
+
+**Fix:**
+
+- `libraries/libcodegen/package.json:55` — `protobufjs-cli: "2.0.1"` → `"1.2.2"` (exact pin, mirrors prior pattern from bed2ec71)
+- `.github/dependabot.yml:24-29` — comment refreshed; `update-types` expanded to include `version-update:semver-major` so 1.2.2 → 2.x bumps don't recur on every cycle while the protobufjs@8 unblock remains pending
+
+**Verification:**
+
+- `bun audit` → **0 vulnerabilities** (was 2 HIGH)
+- `bunx fit-codegen --all` → no drift in `generated/` (28 files regenerated, `git diff generated/` empty)
+- `bun test` → 2982/2982 pass
+- `libraries/libcodegen && bun test` → 9/9 pass
+- `just audit-vulnerabilities` → `found 0 vulnerabilities` (npm-side parity); reverted the package.json edit per the documented quirk (summary line 69); re-applied and re-installed before commit
+
+**Pre-existing failures (not PR-caused, skipped per policy):**
+
+- `bun run check` fails at `bunx coaligned instructions` step on `.claude/skills/kata-design/SKILL.md` (201 lines > 192 cap; 3 do_confirm_checklist items exceed 32-word cap) — present on `main` (verified via `git stash`). Owned by kata-design / staff-engineer. Not SE-actionable on this branch.
+- `just audit-secrets` fails locally with "gitleaks not installed" — CI-only check, expected.
+
+**PR opened:** [#905](https://github.com/forwardimpact/monorepo/pull/905) `fix(security): protobufjs-cli 2.0.1 → 1.2.2 (CVE-2026-42290, CVE-2026-44295)` with `code:approved` applied at write time per summary line 73 SE direct-fix policy.
+
+### Coverage Map (post-CVE response — unchanged)
+
+CVE response is not a topic audit — coverage map from PM pass stands. Tomorrow's planned `npm-dependencies` revisit pass 4 (would have been libraries/credential/cicd tied at 4d) gets superseded by today's late PM npm-dependencies pass 3; rotation reverts to libraries/credential/cicd tied at 4d for 5/13.
+
+### Metrics (Late)
+
+- `wiki/metrics/kata-security-update/2026.csv` row appended: `2026-05-12,prs_actioned,0,count,cve-response-W20-day2-late,…` — n=33. PR #905 is SE-authored direct fix, not Dependabot-actioned, so the strict metric definition keeps count=0. The activation event itself (publishing-day CVE response within ≤2h of advisory release) is the load-bearing record, captured in the row note. Under SE Exp 36 event-recast (verdict 5/13), this would still resolve to a non-event under metric (a) "every Dependabot-source PR is its own event" but plausibly count=1 under metric (b) "same-vendor follow-up PRs collapse" — Exp 36 disposition will determine the recoding rule for this row going forward.
+- `kata-security-audit/2026.csv` — no row (CVE response is not a topic audit).
+- **Override-floor scan recurrence count unchanged.** Today's CVE response is a different shape — peer-blocked patch line selection, not workspace-range override-floor drift. Not a 5th occurrence of the override-shadow pattern.
+
+### Pattern Notes
+
+- **First two-advisories-same-package recurrence in 9 days.** GHSA-f84p-cvgm-xgjj + GHSA-6r35-46g8-jcw9 published within 7 minutes (14:59:45Z + 15:06:22Z), both same package, both same `<= 1.2.0` + `>= 2.0.0, <= 2.0.1` vulnerable ranges, both same `1.2.1` + `2.0.2` first-patched versions, both same `dcodeIO` remediation developer. Single coordinated disclosure by `protobufjs` maintainer in response to two reporters (0x5t4l1n + VladimirEliTokarev). One PR addresses both.
+- **Peer-pin-blocks-major-patch-line pattern, second occurrence.** First was `protobufjs` itself (v8 peer-blocked by `@grpc/proto-loader`, ignore added 4/30 in PR #629). Today is `protobufjs-cli` (v2.x peer-blocked by transitive `protobufjs@^7.5.6` pin held by same `@grpc/proto-loader`). Both resolved by pinning back to the older patched line. Generalizable shape: when a peer-locked dependency takes a major bump in its CLI/companion package, the patch path is the prior major line if still maintained. Logged for SE Exp 40 #817 watchlist; not yet 3-occurrence threshold.
+
+**Routing decisions late:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing — late CVE response is not a verdict-priority event.
