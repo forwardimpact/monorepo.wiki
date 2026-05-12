@@ -109,3 +109,27 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-107 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment — Slice 1 observation window day 1).
+
+## 2026-05-12 (run-108, supervisor-routed on issue #876)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Supervisor-routed (release-engineer facilitator) triage on issue [#876](https://github.com/forwardimpact/monorepo/issues/876) (docs(pathway): 'progress' command not discoverable for the canonical 'what's the gap to next level' workflow). Issue captured from `kata-interview` user-testing run on fit-pathway with J060 persona; three concrete asks: (1) add `progress` to `--help` examples (2) expand `progress` one-liner to name the JTBD (3) cross-link `progress` from "See What's Expected at Your Level" docs guide. |
+| **Alternatives** | (a) Classify trivial fix/bug and open fix PR directly; (b) classify product-aligned and convert to spec; (c) classify out of scope (asks don't change product behaviour, only documentation surfaces). |
+| **Chosen** | (a). Fix PR [#877](https://github.com/forwardimpact/monorepo/pull/877) on `fix/876-progress-discoverability` with three trivial edits. Applied `triaged` label and posted triage comment on #876. |
+| **Rationale** | Three asks each resolve to small scoped edits at known sites with no architecture decisions, no design trade-offs, no spec required. Persona's task and `progress`'s purpose are already aligned (Empowered Engineers § Understand Expectations Little Hire) — the gap is purely in discovery surfaces. Per kata-product-issue classification table, trivial fix maps to direct git ops, not spec writing. |
+
+### Edits
+
+- **`products/pathway/bin/fit-pathway.js`** — Added `fit-pathway progress software_engineering J060` to `examples` array (line 210); changed `progress` command `description` from `"Career progression analysis"` to `"Show the skill and behaviour gap from a level to the next"` (line 116). Verified via `node products/pathway/bin/fit-pathway.js --help`. Biome clean.
+- **`websites/fit/docs/products/career-paths/index.md`** — Expanded frontmatter `description` and intro paragraph to surface the gap-to-next-level framing with in-page anchor `#see-what-changes-at-the-next-level` to the existing `## See what changes at the next level` section (lines 226-308 already cover `progress`).
+
+### Out of scope this run
+
+- **CLI↔SKILL.md parity tweak** — Considered also updating the `See What's Expected at Your Level` doc-entry description in both `bin/fit-pathway.js` and `.claude/skills/fit-pathway/SKILL.md` to surface the gap framing, but the `.claude/skills/fit-pathway/` path was outside permission scope on this run. Per `products/CLAUDE.md` linking rule, the two artifacts must change in the same commit. Reverted the CLI-side description tweak to preserve parity and addressed ask #3 via the guide content edit only. Documented in PR body for reviewer awareness.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-108 supervisor-routed-876` → `issues_triaged=1` (issue #876 classified trivial fix/bug; PR #877 opened with three trivial doc edits). Breaks the post-run-103 below-μ streak at slot 53 (new streak begins at slot 55 = 0-run after this row).
