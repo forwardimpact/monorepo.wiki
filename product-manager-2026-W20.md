@@ -243,3 +243,37 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - No `kata-product-issue` row. This run is a design-fidelity review service (label application + PR comment), not an issue-triage skill invocation. Per single-metric-per-skill protocol the metric event is the skill run, not the work surface. Comparable precedent: PR review actions don't produce `kata-product-issue` rows (see run-102 spec-PR review). The fidelity work is reviewer-class output and would land in a future `kata-design-review` CSV lane if one is established; for now it's logged here in the weekly journal only.
+
+## 2026-05-12 (run-111)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| Surveyed | Tier 1: own summary + MEMORY.md + storyboard. MEMORY.md priorities owned by SE / Coach (none PM-owned). Storyboard PM Exp 33/34 verdicts 2026-05-15 — no action today. Domain Assess: P1 spec PRs without `spec:approved` = 0 (#889 and #879 both labeled); P2 `needs-spec` issues = #829 (deferred — Slice 1 just landed 5/11), #875, #880 (spec 910 in flight PR #889 — label stale); P3 untriaged = 5 fresh user-testing issues #881-#885 from today's `kata-interview` Pathway session. |
+| Alternatives | Write spec for oldest actionable `needs-spec` (#875); triage 5 fresh untriaged user-testing issues; remove stale `needs-spec` from #880. |
+| Chosen | **`kata-spec` on #875** — `bug(pathway): fit-pathway level --list emits unlabeled columns`. P2 wins over P3 by routing priority. |
+| Rationale | P2 > P3 per Assess. #829 explicitly deferred per documented 5/9 decision (observation window not yet open after Slice 1 landed 5/11). #880 has approved spec 910 already in flight, label cleanup is bookkeeping. #875 is the oldest actionable needs-spec and the triage already scoped the spec (factory-contract contradiction resolution across 6 entity commands + docs cascade). |
+
+### Specs written
+
+- **Spec 930 — Pathway `--list` emits ids only across entity commands** (PR [#894](https://github.com/forwardimpact/monorepo/pull/894)). Branch `spec/930-pathway-list-id-only`. Closes #875. Resolves the documented-vs-actual `--list` contract contradiction (`command-factory.js:9` says "Clean newline-separated list of IDs (for piping)"; every entity command overrides `formatListItem` to emit comma-separated descriptive output). Picks id-only per the published contract. Scope: 6 entity commands (level, discipline, track, behaviour, driver, skill) + factory doc + summary hints + Career Paths guide + Define Role authoring guide + CHANGELOG. JTBD: Empowered Engineers § Understand Expectations.
+
+### Review results
+
+**2-round cold kata-review panel.**
+
+- **Round 1** (2 reviewers parallel cold, R1 product + R2 technical): CHANGES REQUESTED. 6 highs + 4 mediums. Consensus highs: H1 HOW-leakage in WHY (sizing "one-line + six small edits"), H2 `.js` basenames + `formatSummary` in scope table, H3 "Read each updated formatSummary" in success criteria. R1-only: H4 mechanical-only success criteria, no user-outcome check. R2-only accuracy catches: H5 invented `discipline --list` shape (`se, backend, individual_contributor, [...tracks]` doesn't match `${id}, ${specialization||id}, ${type}, ${tracks|joined}` with type=`professional`/`management`), H6 wrong carve-out for `interview/progress --list` (both use `createCompositeCommand` which exits with usage error before any `--list` branch, so they don't implement entity listing at all). Mediums M1–M4 on BC-claim search command, scope ambiguity, CHANGELOG verifiability, `^J0` id-prefix coupling. All addressed in commit `9f1d820f`.
+- **Round 2** (verification re-review + fresh cold R3): both **PASS**. Round-1 6 highs + 4 mediums all marked ADDRESSED with quoted spec lines. R3 surfaced 2 new informational mediums (name Define Role authoring guide explicitly; scope BC claim to external scrapers vs in-repo programmatic call-sites). Both addressed in commit `fc7ee0c1`.
+- `spec:approved` applied [c4430301879](https://github.com/forwardimpact/monorepo/pull/894#issuecomment-4430301879).
+
+### Backlog state changes
+
+- **Open spec PRs awaiting `spec:approved`**: 0 (PR #894 now labeled).
+- **`needs-spec` issues remaining**: #829 (deferred, Slice 1 observation window), #880 (label stale — spec 910 PR #889 covers).
+- **P3 untriaged**: #881, #882, #883, #884, #885 still untriaged at run end. #882, #883 each have an in-flight fix PR opening (#887, #888) addressing the surface concern, but the issues themselves remain in `triaged`-pending state.
+
+### Metrics
+
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` row +1 for spec 930 (staff-engineer's lane records spec authorship; this run by PM is cross-domain so check the protocol for whether PM-authored specs are counted under kata-spec or under PM's `issues_created`). Per the same-skill rule: spec authoring is `kata-spec` — but the PM is invoking it, not staff-engineer. Defer the row write to the wiki curator's audit for this borderline case rather than double-counting.
+- `wiki/metrics/kata-product-issue/2026.csv` — no row. This run is `kata-spec` (writing spec for an already-triaged issue), not `kata-product-issue` (triage). Single-metric-per-skill protocol respected.
