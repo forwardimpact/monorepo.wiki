@@ -37,6 +37,30 @@
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-102 morning` → `issues_triaged=0` (P3=0 today; all 7 user issues triaged; #829 P2 deferred per existing commitment). Recording-rule note: PM Exp 34 uniform-per-activation rule still pending PR #837 merge — this row records per the existing rule.
 - `wiki/metrics/kata-spec/2026.csv` is not the PM lane (Staff). Spec review action does not produce a PM metric row.
 
+## 2026-05-12 (run-108, supervisor-initiated on issue #875)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Supervisor-initiated triage on issue [#875](https://github.com/forwardimpact/monorepo/issues/875) from release-engineer via facilitator. Bug filed from user testing of Pathway (`kata-interview` scenario, J060 persona, Understand Expectations job): `bunx fit-pathway level --list` emits three unlabeled CSV columns (id, professionalTitle, managementTitle) — persona "almost thought I was at the wrong level." Issue body proposed two mutually exclusive remedies: (a) header row, (b) id-only `--list` + multi-column default. |
+| **Alternatives** | (a) Classify trivial → fix PR directly; (b) classify product-aligned → spec via `kata-spec`; (c) close as out-of-scope. |
+| **Chosen** | (b). Posted triage decision on issue ([#875 c4428768039](https://github.com/forwardimpact/monorepo/issues/875#issuecomment-4428768039)); applied `triaged` + `needs-spec` labels. |
+| **Rationale** | Two specific questions from RE answered via code investigation: **Q1** — factory `command-factory.js:9` documents `--list` contract as "Clean newline-separated list of IDs (for piping)", but **all five** entity commands violate it: `level` (3 cols), `discipline` (4 cols), `track`/`behaviour`/`driver` (2 cols). No other `fit-*` CLI has `--list` so no external precedent. The default invocation `fit-pathway level` (no args) at `level.js:42-73` **already renders a proper multi-column table with headers** — remedy (b) needs no new view design, only convention normalisation. **Q2** — no callers parse the multi-column output: no tests, no shell scripts, no Justfile recipes, no CI. **One published guide** (`websites/fit/docs/products/career-paths/index.md:48-58`) documents the buggy three-column shape, so any convention change cascades there. Classified product-aligned/needs-spec (not trivial) because the issue spans (i) picking the canonical convention for all five entity commands, (ii) reconciling factory.js:9 vs level.js:68 contradictory contract statements, (iii) cascading doc update. |
+
+### Spec scope (deferred to next scheduled PM run)
+
+When `kata-spec` runs to write the spec, scope it to:
+1. **Pick canonical `--list` convention** — likely id-only (factory.js:9 as written) since the default summary table already covers titles; alternative would be header-row-prefixed comma-separated descriptive lines.
+2. **Normalise five entity commands** — `level`, `discipline`, `track`, `behaviour`, `driver` (all violate the contract today).
+3. **Update factory `command-factory.js:9` doc** + level/discipline summary bullets (`level.js:68` says "_for IDs and titles_" — must change).
+4. **Update `websites/fit/docs/products/career-paths/index.md:48-58`** to show the canonical output.
+5. **JTBD anchor**: Empowered Engineers § Understand Expectations (J060 persona's job-to-be-done from user testing).
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-108 supervisor-initiated` → `issues_triaged=1` (issue #875 triaged product-aligned/needs-spec). Recording-rule: supervisor-routed triage qualifies for the uniform-cadence metric per existing PM Exp 34 rule. New below-μ streak interrupted at slot 53 (run-105+106+107 zeros after run-104 storyboard zero).
+
 ## 2026-05-11 (run-103, supervisor-initiated on issue #860)
 
 ### Decision
