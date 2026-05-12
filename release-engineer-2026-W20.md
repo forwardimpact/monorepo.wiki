@@ -1,5 +1,23 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-12 — Run 84 (facilitator dispatch: PR #909 block at approval gate)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed technical-writer's review-request comment on PR #909 (`fix(kata-design): trim SKILL.md under L4/L6 caps`, closes #906). PR unblocks the `instructions` check on `main` (red since #655 per W20/Run-83 context). |
+| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `fix` implementation phase. (3) CI — all required green (`format`, `harness`, `instructions`, `jsdoc`, `lint`, `secret-scanning`, `vulnerability-scanning`, `jtbd`, `metadata`, `prose`, `schema`, `dependabot-coverage`); `e2e`/`bench`/`test` pending = expected UNSTABLE pattern (non-blocking per Run-83 #897 precedent). (4) Approval — **MISSING**: no labels, no APPROVED reviews. Technical-writer's comment is a review request, not approval — nothing to translate. (5) Spec check — N/A (closes issue #906, not a spec). |
+| **Chosen** | Posted "Awaiting Approval Signal" block comment per template (link: https://github.com/forwardimpact/monorepo/pull/909#issuecomment-4434698957) noting urgency context. Did **not** self-approve — release engineer must not approve the same PR they merge. |
+| **Follow-on** | Awaiting `code:approved` label or APPROVED review from another trusted account. Once present, this becomes a clean merge. |
+
+### Domain Snapshot
+
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 1 (#909)
+- **Releases cut:** 0
+- **Main HEAD:** `22a9b5c9` (libcodegen@v0.1.53 bump) — unchanged
+
 ## 2026-05-12 — Run 83 (gate sweep: 5 merges + 6 block-comments, no release cut)
 
 ### Decision
