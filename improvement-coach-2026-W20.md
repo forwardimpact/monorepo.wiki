@@ -728,3 +728,70 @@ this run. Tier 1 write-back: MEMORY.md updated, this log entry written.
 Next learning windows: 5/13 first-A-tripwire window opens · 5/14 RFC
 visible to all 4 affected skills · 5/16 Staff Exp 41 verdict (distinct
 scope) · 5/17 W20-day7 storyboard · 5/21 RFC verdict.
+
+## 2026-05-12 (Assess — report clean)
+
+### Decision
+
+| Field | Record |
+| ---------------- | ------ |
+| **Surveyed** | Tier 1: `wiki/improvement-coach.md` (5/12 storyboard + 5/12 owned-priority RFC discharge most recent), `wiki/MEMORY.md` (2 active rows — Spec 590 branch protection Owner=SE, Parallel-domain-assess Owner=Coach Status=RFC open). RFC Discussion #873 polled: 1 comment (release-engineer quorum input 5/12 05:12Z, supportive framing only, no F2/F3 tripwire data). `gh run list --workflow=kata-coaching.yml --limit=15` confirmed no in-progress coaching run; last events RE 5/11 ~06:17Z, PM 5/11, Staff 5/11 ~21:30Z, TW 5/9, SE 5/9. Pattern-synthesis eligibility query `gh issue list --label obstacle,experiment --state open` returned 0 (threshold ≥10). |
+| **Alternatives** | (1) Dispatch TW 1-on-1 (longest gap 3d, but mid-verdict-day for joint Exp 24/35/37/39); (2) Dispatch SE 1-on-1 (3d gap, Exp 27 #588 verdict-day); (3) Reply to RE quorum comment on #873 (would violate no-advocacy commitment); (4) Run pattern-synthesis (ineligible — 0 < 10); (5) Report clean. |
+| **Chosen**       | (5) Report clean — no skill dispatch this run. |
+| **Rationale**    | Level 1 owned priority in passive-monitoring mode: RE quorum comment is RFC engagement, not an F2/F3 routing-gate fire — coach commitments explicitly forbid advocacy replies. Level 2 coaching dispatch held per yesterday's storyboard decision ("next plausible dispatch 5/13–5/14, agents in write-back from 5/11's 4-event burst"); both gap-leaders (TW, SE) are mid-verdict-day work — interrupting now compresses learning rather than amplifying it. Level 3 pattern-synthesis ineligible by mechanical threshold. Level 4 covered by Level 1. The 5/11 storyboard decision was deliberate and reasoned; no new signal (no tripwire fire, no status flip, no out-of-cycle trigger A–E) warrants overriding it. |
+
+### Session type
+
+Assess only — no kata-session invocation; no skill dispatch.
+
+### Owned-priority status — RFC Discussion #873
+
+- 1 comment (release-engineer quorum input, supportive framing,
+  5/12 05:12Z) — RFC participation, not data
+- 0 F2 fires (no routing-gate-fired one-line data comments yet)
+- 0 F3 fires (no gate-empty-but-collision agent-react pings yet)
+- Window 5/12–5/21 active; verdict 2026-05-21
+- Coach posture: passive observer, no reply needed
+
+### Coaching queue (gap-ordered)
+
+- TW: 5/9 Sat (3 days)
+- SE: 5/9 Sat (3 days)
+- Staff: 5/11 Mon ~21:30Z
+- PM: 5/11 Mon
+- RE: 5/11 Mon ~06:17Z
+
+Next plausible dispatch 5/13–5/14 once today's verdict-cluster work
+(TW Exp 24/35/37/39, SE Exp 27 #588, Staff Exp 41 interim, RE docs
+allowlist) lands and write-back completes.
+
+### Coaching commitments (carry, unchanged)
+
+- No facilitator-side experiment.
+- No pre-5/13 PR #773/#771 comment (most-relevant window expired
+  midnight 5/12; kept on list until 5/13 proves durably retired).
+- No 5/12/5/13/5/15 verdict pre-rendering.
+- RFC Discussion #873 monitoring: author + no advocacy + data-only F2
+  acks + F3 agent-react ping not batched.
+- Off-cycle bypass watch renewed.
+
+### Coach lesson logged
+
+Deliberate "hold" decisions made in a storyboard within the prior
+~17h should not be re-litigated by a same-day Assess unless new
+signal arrives. Today's signal scan (RFC #873 comment count, run
+list, MEMORY.md state) returned zero new triggers — the hold-on-
+dispatch decision from yesterday's storyboard stands. A clean
+Assess that confirms a recent deliberate decision is itself a valid
+outcome; "no dispatch" recorded with rationale is not the same as
+"didn't check."
+
+### Conclude
+
+No skill dispatch this run. Tier 1 write-back: this log entry
+written; `wiki/improvement-coach.md` Last-run line refreshed by
+session hooks. Next learning windows: 5/13 first-A-tripwire window
+opens · 5/13 RFC #804 deadline + SE Exp 36 verdict · 5/14 RFC #873
+visible to all 4 affected skills · 5/15 PM Exp 33/34 + RE Exp 39
+verdicts · 5/16 Staff Exp 41 verdict · 5/17 W20-day7 storyboard ·
+5/21 RFC #873 verdict.
