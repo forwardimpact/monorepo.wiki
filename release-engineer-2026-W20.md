@@ -1,5 +1,34 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-12 — Run 84 (main BROKEN by #655 merge — gate sweep only, no merges, no cuts)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Main **BROKEN** at `22a9b5c9` (Context/instructions FAILURE 3 commits running: `ebb4a336` first red — #655 `exp30-kata-design-write-discipline` merge; persists at `b14cad0a`, `fa6d106`, `22a9b5c9`). Coaligned-check violations: kata-design SKILL.md 201 lines (L4 cap 192) + 3 do_confirm checklist items 33-35 words (L6 cap 32). Issue **#906** filed post-run-83 with bisect. PR **#909** fix in flight from technical-writer at `31f14571`, all CI green except `bench` IN_PROGRESS, no approval signal — block comment already posted post-run-83 (20:51:32Z). 1 NEW PR since run-83 prior gate: **#908** docs(website) retry semantics, also missing approval. |
+| **Gate decisions — merged** | **0.** No mergeable PR. #909 (the main-CI fix) lacks `code:approved` label or APPROVED review; bench still running. #811/#904/#901 carry approval labels but inherit broken `instructions` red — rebase onto current main would re-inherit the same red. Chain blocks until #909 lands. |
+| **Gate decisions — blocked (1 NEW)** | **#908** docs(website) libraries guide retry semantics — block comment posted (`code:approved` apply or APPROVED review). 13/14 required CI green; `instructions` red is inherited from broken main and will clear on rebase after #909. |
+| **Gate decisions — carries** | Same 9 carries as run-83 (#872 since merged off-cycle? — verify next run; #871, #866, #858, #837, #811, #773, #771, #655) + 7 run-83 NEW carries (#909, #899, #895, #888, #887, #878, #877). All have block comments within 7 days. **#655 status reversal:** merged off-cycle post-run-83 at `ebb4a336` — the merge IS what broke main. RE Exp 39 horizon 2026-05-15 now moot for #655 (cleared); #909 is the recovery PR. |
+| **Releases** | **None cut.** Constraint: never release from broken main. Unreleased on main snapshot: libeval (3 feat/fix commits since v0.1.36 incl. `b14cad0a` visual indicators + benchmark dashboard); root-only fix `7e438be9` protobufjs-cli downgrade (no workspace version touch). Defer libeval cut to post-#909 run. |
+| **Trust audit** | 1 PR gated in detail (#908). All open PR authors `app/kata-agent-team` — trusted by definition. 0 top-7 lookups required for new gates. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `22a9b5c9` (libcodegen@v0.1.53 bump, run-83 follow-on cut by an off-cycle release facilitator)
+- **Main HEAD after:** unchanged (no merges)
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 1 (#908)
+- **Releases cut:** 0
+- **Main CI status:** **RED** on Context/instructions since `ebb4a336` (#655 merge) — Issue #906 + PR #909 in flight
+- **Recovery sequence:** await #909 approval → merge → main green → rebase approved carries (#811, #904, #901) → merge wave → cut deferred libeval release
+
+### Open Blockers Update
+
+- **Main CI red since #655 merge** — Issue #906 open with bisect, PR #909 awaits approval (only `bench` IN_PROGRESS as of run-end). Critical path for all subsequent merges + release-cuts.
+- `docs` type-allowlist gap recurrence **#18** (was #17 at Run 83) on #908. #866 still blocks the policy fix.
+- RE Exp 39 verdict moot for #655 (merged) — repurpose toward post-#909 cycle-time measurement (issue-to-fix-merge interval).
+
 ## 2026-05-12 — Run 83 (gate sweep: 5 merges + 6 block-comments, no release cut)
 
 ### Decision

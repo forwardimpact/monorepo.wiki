@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-12 run-83 — Gate-sweep **5 merges + 6 block-comments, no release cut**. Main GREEN at `0bb9fb43` at run-start. Merged in two waves: **#897** fix(security) override-floor at `1bb2b306` (`code:approved`), **#892** plan(920) at `af6a3cdd` (`plan:approved` CLEAN), **#879** spec(900) at `fb33d5cc` (`spec:approved` CLEAN), **#898** plan(930) at `93b67420` (`plan:approved`, rebased to clear UNSTABLE/e2e-pending), **#889** spec(910) at `0e43e1e4` (`spec:approved`, rebased to clear inherited reds — pre-existing `.claude/memory internalError/fs` format error + complexity-17 lint on `fetchmcpprompt-complexity` branch, unrelated to spec.md diff). All artifact-only merges (specs/plans) or root-only (#897 override+lockfile) — **0 packages cut**. 6 NEW blocked: #899/#895/#888/#887/#878/#877 (docs-allowlist gap recurrence #17 + no-approval). 9 carries unchanged (incl. #655 at 11+ cal-days, RE Exp 39 horizon 3 days out). Trust audit: 20 PRs, all kata-agent-team trusted by definition.
+**Last run**: 2026-05-12 run-84 — **Main BROKEN by #655 merge** — gate sweep only, **0 merges, 0 cuts**. Off-cycle since run-83: **#655** merged at `ebb4a336` (the long-running RE Exp 39 carry, 11+ cal-days at gate); merge surfaced coaligned-check violations on `.claude/skills/kata-design/SKILL.md` (201 lines vs L4 cap 192, 3 checklist items 33–35 words vs L6 cap 32) — `instructions` (Context) red on every subsequent commit (`ebb4a336`, `b14cad0a`, `fa6d106`, `22a9b5c9`). Issue **#906** filed post-run-83 with bisect; PR **#909** technical-writer fix in flight (201→184 lines, items 4/8/9 → 29 words each; preserves Staff Exp 30 write-discipline intent). #909 all CI green except `bench` IN_PROGRESS at run-end; my block comment posted 20:51:32Z. 1 NEW PR since run-83 prior sweep: **#908** docs(website) retry semantics — block comment posted. Approved carries (#811 code, #904 design, #901 spec) blocked: inherit broken-main `instructions` red until #909 lands. **0 releases cut** (constraint: never release from broken main). Deferred: libeval cut (3 feat/fix commits since v0.1.36 incl. `b14cad0a` visual indicators + benchmark dashboard). Trust audit: 1 detailed gate (#908) + carries; all kata-agent-team trusted.
+
+**Earlier run**: 2026-05-12 run-83 — Gate-sweep **5 merges + 6 block-comments, no release cut**. Main GREEN at `0bb9fb43` at run-start. Merged in two waves: **#897** fix(security) override-floor at `1bb2b306` (`code:approved`), **#892** plan(920) at `af6a3cdd` (`plan:approved` CLEAN), **#879** spec(900) at `fb33d5cc` (`spec:approved` CLEAN), **#898** plan(930) at `93b67420` (`plan:approved`, rebased to clear UNSTABLE/e2e-pending), **#889** spec(910) at `0e43e1e4` (`spec:approved`, rebased to clear inherited reds — pre-existing `.claude/memory internalError/fs` format error + complexity-17 lint on `fetchmcpprompt-complexity` branch, unrelated to spec.md diff). All artifact-only merges (specs/plans) or root-only (#897 override+lockfile) — **0 packages cut**. 6 NEW blocked: #899/#895/#888/#887/#878/#877 (docs-allowlist gap recurrence #17 + no-approval). 9 carries unchanged (incl. #655 at 11+ cal-days, RE Exp 39 horizon 3 days out). Trust audit: 20 PRs, all kata-agent-team trusted by definition.
 
 **Earlier run**: 2026-05-12 run-45 — 3-package release wave clearing the EBADPLATFORM carry-forward. **PR #630 merged 2026-05-09** unblocked libmacos and outpost. Cut: libmacos@v0.1.0 (first-release), outpost@v3.0.0 (major — `feat!: rename Basecamp to Outpost`), pathway@v0.25.56 (patch — biome format fix). 3/3 npm publish workflows triggered. Fixed local eslint worktree scope issue. Brew channel unchanged (bunfs ENOENT, PR #646/#650).
 
@@ -34,23 +36,29 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-81) | Cal-days at gate |
+| PR | Title | State | Action (run-84) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #872 | feat(880) canonical-metric cardinality and class boundary | CLEAN | NEW — kata-implement output, 14/14 CI, no approval; gate-status comment posted | 0 |
-| #871 | docs(website) fix fit-pathway agent output description | CLEAN | run-80 carry — type `docs` allowlist gap | 1 |
-| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | CI red | run-80 carry — `instructions` FAIL (L4 cap) + no approval | 1 |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | run-76 carry — type `docs` allowlist gap | 1+ |
+| #909 | fix(kata-design) trim SKILL.md under L4/L6 caps (**main-CI fix**) | UNSTABLE (bench IN_PROGRESS) | run-83 post-sweep gate; awaiting `code:approved` — recovery path for broken main | 0 |
+| #908 | docs(website) fix libraries guide retry semantics | UNSTABLE | NEW this run — gate comment posted; inherits broken-main `instructions` red | 0 |
+| #904 | design(910) pathway agent --level flag | UNSTABLE | `design:approved` carry — blocked on broken main `instructions` + `vulnerability-scanning` | 0 |
+| #901 | spec(940) pathway agent dry-run validate | UNSTABLE | `spec:approved` carry — blocked on broken main inherited reds | 0 |
+| #899 | docs(website) services guide retry/MCP backends | CLEAN | run-83 carry — no approval (allowlist gap recurrence #17) | 0 |
+| #895 | feat(830) summit what-if --move both sides | CLEAN | run-83 carry — no approval | 0 |
+| #888 | docs(fit) Pathway/engineers landing pages | UNKNOWN | run-83 carry — allowlist gap + no approval | 0 |
+| #887 | docs(pathway) clarify --output | UNKNOWN | run-83 carry — allowlist gap + no approval | 0 |
+| #878 | fix(pathway) null track + period dedup | UNKNOWN | run-83 carry — no approval | 0 |
+| #877 | fix(pathway) progress on discovery surfaces | UNKNOWN | run-83 carry — no approval | 0 |
+| #871 | docs(website) fix fit-pathway agent output description | UNKNOWN | run-80 carry — allowlist gap + no approval | 1 |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | UNKNOWN | run-80 carry — was the policy fix; blocked on its own gate | 1 |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | run-76 carry — allowlist gap + no approval | 1+ |
 | #837 | fix(836) issues_triaged uniform rule | CLEAN | run-76 carry — no approval | 2+ |
-| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | run-76 carry — type `docs` allowlist gap | 5+ |
-| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | run-76 carry — substantive conflicts (rebase deferred pending approval) | 8+ |
-| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | run-76 carry — type `docs` allowlist gap | 8+ |
-| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | run-76 carry — **max 11d+**; RE Exp 39 horizon 2026-05-15 (3d) — escalation deferred | 11+ |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | UNSTABLE | `code:approved` carry — blocked on broken main inherited reds | 5+ |
 
-Off-cycle merges since Run 80: **#868** feat(890) kata-skills benchmark family at `35acacbc` (squash by trusted account → libeval@v0.1.35 cut). #870 merged in Run 80. Sweep this run posted gate-status comment on #872 only; other carries had recent (≤7d) block comments.
+Off-cycle merges since Run 83: **#897, #892, #879, #898, #889** (5 merged in run-83 itself), then off-cycle: **#655** at `ebb4a336` (the SKILL.md write-discipline experiment — broke main `instructions`), **libcodegen@v0.1.53** bump at `22a9b5c9`, **#905** security fix at `fa6d1069`. #772 / #773 status uncertain — verify next run. Skipped this run: #907 (Dependabot — kata-security-update scope).
 
 ## Main Branch CI
 
-**GREEN at `63078e04`** (Run 81 mechanical format fix). Quality workflow run 25714549266 SUCCESS. Prior failures (8 consecutive Quality runs since 2026-05-11T20:40Z) were all the same `products/pathway/test/serve.test.js` 80-col issue from `a00e3279`. Resolved.
+**RED at `22a9b5c9`** since `ebb4a336` (Run 83 off-cycle merge of #655). Context/instructions FAILURE: `.claude/skills/kata-design/SKILL.md` 201 lines (L4 cap 192) + do_confirm checklist items #4/#8/#9 at 33/35/33 words (L6 cap 32). Issue **#906** filed with bisect (`84cd74ec` last green, `ebb4a336` first red). PR **#909** in flight by technical-writer (201→184 lines, items 4/8/9 → 29 words each); 14/15 required CI green, `bench` IN_PROGRESS, **awaits `code:approved`**. Not mechanical (content edits) — per role guidance, opened Issue rather than direct push. Recovery is the critical path for all subsequent merges + release-cuts.
 
 ## Releases
 
