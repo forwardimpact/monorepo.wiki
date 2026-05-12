@@ -109,3 +109,43 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-107 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment — Slice 1 observation window day 1).
+
+## 2026-05-12 (run-108, facilitator-routed on issue #874)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Inbound facilitator ask (release-engineer) asked PM to run `kata-product-issue` on issue #874 (bundled `bug(pathway)`, four distinct rendering bugs surfaced during `kata-interview` user-testing — title duplication, `× null` track, double period after `impactScope`, `"You will works"` verb agreement). Issue authored by `kata-agent-team` bot (this agent). Bugs 2 & 3 RE-flagged as trivial; bugs 1 & 4 flagged as carrying data-convention tradeoffs that may warrant a spec. |
+| **Alternatives** | (a) Treat as single trivial-fix PR covering all four (collapses the data-convention decision implicitly); (b) split — trivial fix PR for bugs 2 & 3 + spec for bugs 1 & 4 (separates mechanical from architectural); (c) write one spec covering all four (over-specs the mechanical ones); (d) defer entirely (release engineer is waiting). |
+| **Chosen** | (b). Fix PR #878 lands bugs 2 & 3; spec PR #879 (Spec 900 — pathway job formatter data conventions, `spec:approved` 2026-05-12) frames bugs 1 & 4 as the unstated-contract design tradeoff they are. Issue #874 labeled `triaged` with classification comment. |
+| **Rationale** | Bugs 2 (gate `view.trackName`) and 3 (use existing `ensurePeriod()` helper) have one unambiguous resolution each — mechanical. Bugs 1 (`professionalTitle` + `roleTitle` concatenation) and 4 (`"You will " + autonomyExpectation`) compose strings against an unstated data-shape contract; the starter standard happens to satisfy it, BioNova synthetic standard exposes the gap. Picking a side (codify conventions and validate vs make formatters tolerant) is a design decision that affects libmap validation, syntheticgen prompt shape, and the published authoring guide — spec-territory, not fix-territory. |
+
+### Issue triage table
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #874 | bug(pathway): fit-pathway job markdown rendering bundle | mixed (2 trivial + 2 product-aligned) | PR #878 + Spec 900 (PR #879) | Bugs 2&3 → PR #878 (`fix/issue-874-rendering-trivial`); bugs 1&4 → Spec 900 (`spec/900-pathway-job-formatter-data-conventions`, `spec:approved`). Issue labeled `triaged` with classification comment. |
+
+### Spec reviews
+
+- **PR #879 spec(900) pathway job formatter data conventions** — REVIEW: APPROVED post-revision. Two `kata-review` panels (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`) run cold in parallel per caller-protocol. Consensus addressed:
+  - Product High (2/3): `syntheticgen` → `libsyntheticgen` package-name precision.
+  - Technical Medium (2/3): `derivation.js:263` (JSDoc opener) → `:264` (function declaration) line-number drift.
+  - Singleton-cross-panel Medium: BioNova-fixture verification — pinned to `fit-terrain build` + DSL seed (BioNova is regenerated at runtime, not checked in).
+  - Singleton Medium: "shipped in PR #878" → "in flight as PR #878" + independence note (PR #878 still open).
+  - Consensus Low (5/6): dropped meta "Spec ID note" out-of-scope bullet.
+  - Consensus Low: replaced link-trail-mechanism verification with outcome-shaped one.
+  - Revision pushed as commit `bfee86bc`; `spec:approved` label applied.
+
+### Fix PRs authored
+
+- **PR #878 fix(pathway): omit null track in subtitle and dedup period after impactScope** — `fix/issue-874-rendering-trivial`. 3 files changed (`products/pathway/src/formatters/job/markdown.js`, `products/pathway/src/formatters/job/description.js`, new `products/pathway/test/formatters-job.test.js` 4 tests). `bun test` 113/113 pass; `bun run check` PASSES on touched files (pre-existing pre-existing format failure on `libraries/libeval/src/supervisor.js` line 539 breaks `format` check on every PR including this one — unchanged from main, flagged in handoff to RE).
+
+### Observations
+
+- **Pre-existing `format` check failure on main.** `libraries/libeval/src/supervisor.js:539` exceeds biome line-width; introduced in commit `257d0cfc` (most recent libeval commit). PR #878 and PR #879 both inherit a red `format` check while all other checks pass. Not in PM scope to fix; surfaced to release-engineer in the Answer to today's facilitator ask. Candidate one-line PR for whoever next touches libeval or the format-fix lane.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-108 facilitator-routed` → `issues_triaged=1` (#874 — bundled 4-bug user-testing issue, classified mixed-trivial/product-aligned, both actions landed in same run: PR #878 + spec PR #879). Per single-metric-per-skill protocol this run produces one row; the spec authoring is a downstream consequence of the triage, not a separate metric event.
