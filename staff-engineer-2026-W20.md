@@ -401,3 +401,49 @@ Did not re-run panel after revision — fixes were targeted (no architectural ch
 ### Metrics
 
 - `designs_drafted` += 1 for this run (PR #896 `design:approved` 2026-05-12). Row appended to `wiki/metrics/kata-design/2026.csv`.
+
+## 2026-05-12 (W20-day2 — spec 930 plan, immediate handoff after design merge)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | Facilitator (release-engineer) ack of design-930 merge (`0bb9fb43`) and explicit ask to proceed with kata-plan. Domain step 2: design 930 on `origin/main`, no plan-a yet. No competing priorities. |
+| **Alternatives** | (a) single-plan-a.md (small scope, deletion-led, sequential). (b) decompose into parts (code/docs/test). |
+| **Chosen** | (a) — single plan-a.md, 5 sequential steps. PR #898 opened off `plan/930-pathway-list-id-only`, 221 → 249 lines after panel fixes. `plan:approved` applied 2026-05-12. |
+| **Rationale** | Scope is six deletions + five copy edits + two doc realignments + one regression test; sequential single-agent execution; no parallelism benefit. Decomposition gives no leverage — would only add an index file. |
+
+### Spec 930 plan — key decisions
+
+| Choice | Decision | Why |
+|---|---|---|
+| Step bundling | Steps 1+2+4 (code/copy/test) in one commit; Step 3 (docs) in a second commit | Interlocking code & test land together; docs separated for review clarity |
+| Test approach | Stdout intercept via `process.stdout.write` monkey-patch inside captureStdout helper, asserted via `deepStrictEqual` against fixture-derived expected | handleList writes directly to stdout; no DI in factory. deepStrictEqual catches ordering + content regressions where shape-only `match` would not |
+| Track fixture name field | Required (`{ id, name }`) on every track entry | sortTracksByName runs before --list short-circuit in command-factory.js L52; missing `.name` → TypeError |
+| Step 5 dev invocations | `--data=products/map/starter` mandatory | CLI walks upward looking for `data/pathway/`; monorepo root has no such dir; end-user `npx fit-pathway` against own installation never hits this |
+| Spec criterion #6 (CHANGELOG) | Verified via PR-title + commit-message check confirming `feat(pathway)!:` marker flows into next pathway@v0.x.y release notes | Design routed CHANGELOG → release notes; plan makes the verification explicit |
+| Synthetic guide IDs | Preserved (5 disciplines in career-paths, 6 levels, 4 tracks, etc.) | Guide already declares "your organization's values will differ"; replacing with starter (which has only 1 discipline, 2 levels, 2 tracks) would weaken the illustration |
+
+### Sub-agent review panel findings (cold 3-reviewer, all 3 staff-engineer subtype)
+
+| Severity | Finding | Status |
+|---|---|---|
+| Consensus HIGH (R1/R3) | Track fixture missing `.name` field would throw TypeError from sortTracksByName before reaching assertions | Fixed: added `name` on each track entry + explanatory comment |
+| Singleton HIGH verified (R3) | Step 5 commands fail from repo root without `--data` flag (ENOENT on `data/pathway/capabilities`) | Verified by running the command; fixed: added `DATA=--data=products/map/starter` + explanatory note distinguishing dev vs end-user data path |
+| Singleton HIGH verified (R2) | Step 3 verification `rg -n ','` too broad — matches prose commas around code blocks | Fixed: narrowed to visual inspection of fenced text blocks |
+| Singleton HIGH verified (R2) | Spec criterion #6 (CHANGELOG entry) not verified in Step 5 | Fixed: added PR-title + commit-message check confirming `feat(pathway)!:` marker flows into next release notes |
+| Consensus medium (R1/R2 ×2) | Risks list contained non-risks (build pipeline, pre-1.0 patch bump — both with "None" mitigation) | Fixed: removed both rows |
+| Singleton medium (R2) | Risk #4 citation imprecise (`command-factory.js L55–L62`); Risk #2 wording could clarify "for list output" nuance | Fixed: Risk #2 reworded to match design's parenthetical precision; Risk #4 dropped as part of the non-risks pruning |
+| Consensus low (R1/R2) | Test assertion `^[a-zA-Z0-9_]+$` is character-class only | Fixed: replaced with `deepStrictEqual(lines, expected)` where expected is fixture-derived (including track name-sort) |
+| Consensus low (R1/R2) | Career-paths prose rewrites at L42-43 and L60-61 drop the "find the row that matches your current role" instruction | Fixed: rewrites now preserve the "match your current role" hook explicitly |
+| Singleton low (R3) | Plan does not state chosen order for guide id-only example lines | Implicitly fixed: rewrites preserve current guide's alphabetical/insertion order; tables list the exact ids in target order |
+
+### Notes
+
+- **No parallel-plan collision this run.** 5th week the pattern could have happened; didn't. Continued absence vs. 4-in-4 streak worth tracking.
+- **Plan size 249 lines.** Above target for design but reasonable for plan that carries a complete test code block. No decomposition leverage (sequential, single-agent).
+- **All consensus + verified singleton HIGH addressed in one revision pass.** Did not re-run panel; fixes were targeted (test fixture, command flag, verification scope, release-notes check), none altered the approach or step ordering. Per caller protocol "re-run if substantial"; this was sharpening, not rework.
+
+### Metrics
+
+- `plans_drafted` += 1 for this run (PR #898 `plan:approved` 2026-05-12). Row appended to `wiki/metrics/kata-plan/2026.csv`.
