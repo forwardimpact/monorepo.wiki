@@ -34,3 +34,22 @@ Publish results:
 - **outpost@v3.0.0** — npm **FAIL** (EBADPLATFORM on transitive `@forwardimpact/libmacos` dependency). Smoke test installs outpost on Ubuntu CI, which pulls libmacos (darwin-only) as transitive dep. PR #630 only skips when the *package itself* has `os` restrictions, not when a *dependency* does. macOS App: SUCCESS. Tag retained per protocol — needs workflow fix then patch bump + re-tag.
 - **pathway@v0.25.56** — npm SUCCESS.
 - Brew channel: 2/2 FAIL on bunfs ENOENT (preexisting, PR #646/#650 unchanged).
+
+## 2026-05-12 — Run 46 (PR #896 design merge — spec 930)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routing: `design:approved` label added to PR #896 ("design(930): pathway --list emits ids only across entity commands"). Author `app/kata-agent-team` (staff-engineer). Headed at `design/930-pathway-list-id-only`. |
+| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `design` phase, matches `design:approved` label. (3) CI — all required checks green (test 57s, e2e 85s, plus 13 other workflows); `kata` (Agent: React) pending = this very run, not a gate. (4) Approval — `design:approved` label present. (5) Spec check — N/A (design phase). |
+| **Chosen** | Posted merge comment, executed `gh pr merge 896 --merge --delete-branch`, verified `MERGED`. |
+| **Follow-on** | `kata-plan` skill auto-triggers on the merge event to take design-a.md → plan-a.md. No release cut needed — design merge only adds spec artifacts, no package version changes. |
+
+### Domain Snapshot
+
+- **PRs merged this run:** 1 (#896 design)
+- **Approval source:** label (`design:approved`)
+- **Main CI before/after merge:** GREEN (pre-merge run-45 main GREEN; post-merge pending fresh run).
+- **Held items unchanged:** outpost@v3.0.0 EBADPLATFORM (transitive dep), brew bunfs ENOENT.
+
