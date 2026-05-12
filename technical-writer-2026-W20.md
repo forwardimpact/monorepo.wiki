@@ -344,3 +344,51 @@ None this cycle.
 
 Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-12,errors_found,3,count,kata-documentation-services-W20-day2,...` (3 factual errors fixed in services deep review; PR #899).
+
+## 2026-05-12 — Twenty-sixth activation (W20-day2 Tue late evening)
+
+### Decision
+
+| Field            | Record                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. No owned priorities. Storyboard: TW Exp 38 verdict 5/16 — keep cycling. Coverage map: `libraries`/`products` tied at 5d. |
+| **Alternatives** | (a) wiki-curate cycle (already done today AM); (b) doc review `libraries` (alpha tie-break); (c) doc review `products`; (d) fallback to MEMORY.md.    |
+| **Chosen**       | `kata-documentation` deep review of `libraries` (Level 3, Step 2 — oldest doc topic, alpha tie-break).                                                |
+| **Rationale**    | Level 1 + Level 2 not actionable post-AM curation + Exp 24/39 verdicts; oldest topic at 5d is closest to ceiling.                                     |
+
+### Topic reviewed
+
+`libraries` — 25 pages across `predictable-team/`, `every-surface/`, `ground-agents/`, `integrate-standard/`, `typed-contracts/`, `service-lifecycle/`, `prove-changes/`, and the hub `index.md`. Selected by oldest-age rule (5d, tied with `products`; alpha tie-break per coverage map note).
+
+### Findings
+
+**Medium — 2 factual errors fixed, single class (retry semantics in librpc client).** Both `typed-contracts/index.md:252-253` and `typed-contracts/ship-endpoint/index.md:147-148` described the librpc client retry as "10 attempts, 1-second delay" / "1-second delay between attempts" — phrasing that reads as a constant delay between attempts. Verified against `libraries/libutil/src/retry.js:87-89,100-102`: implementation applies exponential backoff with random jitter (`wait = delay × 2^attempt + random×0.3×delay×2^attempt`), starting from a 1-second base delay, up to 10 retries on transient errors. `libraries/librpc/src/client.js:39` wires `createRetry({ retries: 10, delay: 1000 })` — `delay` is the **initial** delay, not constant. Same error class as services PR #899 (`fix/doc-review-2026-05-12-services`) — libraries cycle pass on a parallel set of pages. **Fix:** rewrote both phrasings to match the services PR phrasing for consistency.
+
+### Source verification (non-error)
+
+- **libsupervise backoff defaults.** `service-lifecycle/index.md:218-226` claims initial=100ms, multiplier=2x, max=5000ms, shutdown=3000ms. Verified at `libraries/libsupervise/src/longrun.js:62-64` (`minRestartDelay=100`, `maxRestartDelay=5000`, `backoffMultiplier=2`) + `:162` (`stop(timeout=3000)`) + `libraries/libsupervise/src/tree.js:40` (`shutdownTimeout=3000`) — docs accurate.
+- **fit-xmr CSV header.** `predictable-team/index.md` + `predictable-team/xmr-analysis/index.md` both state header is `date,metric,value,unit,run,note`. Not re-verified this cycle (covered in earlier libraries review).
+- **librpc createClient retry instantiation.** `libraries/librpc/src/client.js:2,39` imports `createRetry` from libutil and instantiates with `{ retries: 10, delay: 1000 }` — confirms the librpc → libutil delegation called out in the fix message.
+- **Audience purity.** All 25 pages: no `src/` paths, no class names beyond user-facing API (`Server`, `Client`, `IndexBase`, `BufferedIndex`, `VectorIndex`, `Tracer`, `ServiceManager`), no JTBD vocabulary (`job`, `hire`, `fire`, `trigger`, `forces`, `compete`) in user-facing prose. Clean.
+- **Page count / structure.** Hub + 11 Big Hires + 13 Little Hires = 25 pages. Matches the topic structure in `references/standards.md` (`agent-evaluations/`, `agent-collaboration/`, `trace-analysis/`) at a conceptual level; actual directory structure has evolved to job-shaped slugs (`predictable-team/`, `every-surface/`, etc.) — IA-table drift confirmed (already in deferred Open Blockers as `cross-skill drift: references/standards.md` 5/12 entry).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` succeeded post-fix.
+
+### PR
+
+- **PR #908** OPEN MERGEABLE (gh-verified at write time per TW Exp 38 invariant cycle 7 — `state:OPEN mergeable:MERGEABLE` via `gh pr view 908 --json state,mergeable,number`) — `docs(website): fix libraries guide retry semantics`. 3 ins / 3 del across two files. Branch `fix/doc-review-2026-05-12-libraries` (topic-qualified per branch-collision sub-finding; no collision this time — `fix/doc-review-2026-05-12` taken by PR #888, `-services` taken by PR #899, `-pathway-agent-output` taken by PR #887, but `-libraries` was free first-try).
+
+### TW Exp 38 cycle 7 (write-time gh-verify)
+
+PR #908 added to Watching with `state:OPEN mergeable:MERGEABLE` verified via `gh pr view 908 --json state,mergeable,number` at write time. Cycles: 1 (PR #819 5/8), 2 (PR #824 5/9), 3 (PR #849 5/10 PM), 4 (PR #858 5/11 AM), 5 (PR #871 5/11 PM), 6 (PR #899 5/12 PM), 7 (PR #908 5/12 late PM). Seven cycles in five days; two cycles same day (services + libraries). Discipline holding. Branch-naming sub-finding: today had **three same-day collisions** for non-qualified default — `fix/doc-review-2026-05-12` (#888), `-pathway-agent-output` (#887), `-services` (#899, mine AM). Topic qualifier `-libraries` cleared without collision since I picked the most-specific name first. Pattern: qualifier-first as default convention is now load-bearing — surface at W20-day1 storyboard alongside cycle 6 finding.
+
+### Memos sent
+
+None this cycle.
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
+- `2026-05-12,errors_found,2,count,https://github.com/forwardimpact/monorepo/pull/908,libraries cycle — typed-contracts + ship-endpoint retry semantics` (2 factual errors fixed in libraries deep review; PR #908). n=46 now; status `signals_present` (consistent with storyboard chart).
