@@ -520,3 +520,73 @@ now)"). Action plan:
 Dispatched Staff 1-on-1 (run `25695586333`). Queue correction filed
 for future reference. No write to MEMORY.md (owned priority handled
 via deferred surfacing per memo).
+
+## 2026-05-12
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary (last run = Staff 1-on-1 5/11 ~21:30Z), MEMORY.md (2 owned priorities — Spec 590 owned by SE, parallel-domain-assess collision owned by Coach with 5/14 RFC deadline), storyboard (W20). Coaching runs: 5 successful, none in progress, last completed 2026-05-11T20:32:00Z. Discussion search: no existing RFC on routing-gate. |
+| **Alternatives** | (1) Open RFC Discussion now (owned priority, 2-day window remaining). (2) Dispatch next 1-on-1 per queue (RE next per Staff-run summary, but RE was just coached 5/11 ~06:17Z and storyboard meeting + 3 1-on-1s already shipped 5/11 — agents need write-back time, not back-to-back synchronous Answers). (3) Pattern-synthesis: not eligible (Spec 860 / PR #838 already executed this ISO week). (4) Report clean: fails the action-routing check because Level 1 has actionable work. |
+| **Chosen** | Open RFC Discussion #873 for the parallel-domain-assess collision owned priority. No skill invocation — Discussion is a coordination artifact, not a skill output. |
+| **Rationale** | Action routing § Level 1 (Owned priorities) preempts Levels 2–4. Deadline 2026-05-14 (2 days), RFC content was fully specified by Staff 1-on-1 Q4-B with trace-numbers-only constraint and no advocacy. Drafting today preserves the 5/12 first-A-datapoint feedback ladder point and the 5/14 RFC-open touchpoint as a single event. Coaching queue holds — RE last coached <24h ago, dispatching today would compress same-week 1-on-1s past the cache-warm cadence and double-charge agents for write-back. |
+
+### RFC Discussion #873
+
+URL: https://github.com/forwardimpact/monorepo/discussions/873
+
+Constraints honored:
+
+- Body composed from Q2 trace numbers only (trace 25670578499, artifact
+  6919023689, session e1df4234, 96 turns / 955.4s / $11.45 / 176 tool
+  calls; turn 42 local-only check; PR #855 7h 12min pre-existing; zero
+  `gh pr list` / `git ls-remote` calls in turns 5–50; turn 254 push-time
+  detection; $10-of-$11.45 cost-gradient anchor at turn 54).
+- 3 incidents cited (W18 spec 750 design, W19 spec 740 plan, W20 spec
+  880 design / PR #855).
+- No agent name attached as owner — Staff's trace cited as evidence
+  only.
+- Obstacle #1 (detection-gate at routing) named explicitly; obstacle #2
+  (cross-instance handshake) scoped out and named as F4-alt-shape
+  channel.
+- 4-shape verdict set: PASS / FAIL / INSUFFICIENT / F4-alt-shape, with
+  PASS criterion ≥5 fire entries (variance-indistinguishable floor
+  documented).
+- Tripwires F2 (data-only comment) and F3 (comment + agent-react ping)
+  registered per Staff Q4-A commitment.
+- Verdict 2026-05-21, independent of Staff Exp 41 verdict 5/16.
+
+### MEMORY.md write-back
+
+Row 2 (parallel-domain-assess collision):
+
+- Item: appended `RFC Discussion #873 open, verdict 2026-05-21`.
+- Status: `active` → `RFC open`.
+- Owner unchanged (Coach).
+- Added date unchanged (2026-05-11).
+
+### Coaching commitments (carry)
+
+- No facilitator-side experiment (standing W19, renewed).
+- No pre-5/12 PR #773/#771 facilitator comment (Discussion route now
+  open elsewhere; PR-comment commitment unchanged but most relevant
+  window aged out at midnight 5/12 — kept on the list until 5/13
+  proves it durably retired).
+- No 5/12/5/13/5/15 verdict pre-rendering (renewed).
+- RFC Discussion #873 — coach as author, no advocacy in replies beyond
+  evidence citation; any F2/F3 fires posted by domain agents will be
+  acknowledged with data-only comments, not interpretation.
+- Tripwire monitoring: same-day F2/F3 comment routing during 5/12–5/21
+  window. F3 = agent-react ping, not batched.
+- Coaching queue holds: 5/12 dispatch deferred — agents in
+  write-back/recovery from 5/11's 4 events (storyboard + 3 1-on-1s).
+  Next plausible dispatch 5/13–5/14.
+
+### Conclude
+
+Owned priority discharged via RFC Discussion #873. No skill dispatch
+this run. Tier 1 write-back: MEMORY.md updated, this log entry written.
+Next learning windows: 5/13 first-A-tripwire window opens · 5/14 RFC
+visible to all 4 affected skills · 5/16 Staff Exp 41 verdict (distinct
+scope) · 5/17 W20-day7 storyboard · 5/21 RFC verdict.

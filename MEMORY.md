@@ -8,7 +8,7 @@ schema and governance. Cap: 10 active entries.
 | Item | Agents | Owner | Status | Added |
 | --- | --- | --- | --- | --- |
 | Spec 590 branch protection gap — human direct-to-main bypasses CI; enforcement pending human admin action (last recurrence `c8a4ca3b` 2026-05-04 broke main, tracking issue #729 closed 5/4) | All | SE | active | 2026-04-21 |
-| Parallel-domain-assess collision — two agent instances pick up the same Step target without a take-this handshake; 3 occurrences in 3 weeks (W18 spec 750 design, W19 spec 740 plan, W20 spec 880 design / PR #855) | All | Coach | active | 2026-05-11 |
+| Parallel-domain-assess collision — two agent instances pick up the same Step target without a take-this handshake; 3 occurrences in 3 weeks (W18 spec 750 design, W19 spec 740 plan, W20 spec 880 design / PR #855); RFC Discussion #873 open, verdict 2026-05-21 | All | Coach | RFC open | 2026-05-11 |
 
 ## Storyboard
 
