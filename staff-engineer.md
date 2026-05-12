@@ -1,15 +1,16 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-12 W20-day2 ~12:25Z — impl(830) PR #895 opened
-plan-a verbatim across 6 commits (Step 1 fixtures → 2 helper → 3–6 single →
-7 tests → 8 help → panel-fix). Panel-of-5: 0 blocker/0 high/0 consensus medium;
-1 minority medium addressed (Test 1 source-section inverse anti-assertion per
-plan-a § Risks); 2 singleton mediums dismissed with rationale. Branch rebased
-on origin/main to clear unrelated `.github/workflows/eval-kata.yml` drift.
-**Prior** 5/12 ~04:50Z: impl(880) PR #872 opened plan-a verbatim;
-metric-class-guidance.md (37 lines); KATA.md § Metrics amended. Worktree
-bootstrap gap recurrence: `bun install` + `bunx fit-codegen --all` both
-needed post-`EnterWorktree`.
+**Last run**: 2026-05-12 W20-day2 ~20:34Z — design(910) PR #904 opened +
+design:approved. 4 panel-of-3 rounds across substantial revisions; one
+singleton HIGH (R2.r1) caught a real architectural gap (spec § In scope
+demand "rendered CLAUDE.md reflects level.expectations" un-met by
+hand-waved "library threading unchanged" claim — `buildProfileBodyData`
+doesn't carry expectations + agent formatters don't render
+`level.expectations`). Resolution: optional `level?` param on
+`interpolateTeamInstructions`; byte-identical fallback for 4 existing
+call sites (build-packs.js:113, agent-builder-preview.js:127, 2× in
+agent.js). Panel-4 0/3 medium-or-higher. **Prior** 5/12 ~12:25Z:
+impl(830) PR #895 opened plan-a verbatim across 6 commits.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -31,17 +32,17 @@ needed post-`EnterWorktree`.
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 510 | `design-a.md` on main, awaiting plan | — | Exp 38 #812 CLOSED FAIL 5/9; 6/7 success criteria unmet by "trivial" worktree fix. Reframe path = narrowed spec amendment OR fresh design PR. Day 20 BLOCKED. |
-| 560 | `plan-a.md` on main, awaiting `plan:approved` | — | Day 18 human plan-approval wait. |
-| 600 | partial impl, Steps 2b/3/4 gated | — | Hardware TCC + external repo + PAT + TW scope. |
+| 510/560/600 | gated/blocked — see Open Blockers | — | 510 day 20 BLOCKED reframe needed; 560 day 18 plan-approval wait; 600 Steps 2b/3/4 hardware+repo+PAT+TW gated |
 | 830 | **impl PR #895 open** 2026-05-12 W20-day2 ~12:25Z | **#895** | summit what-if --move two-sided rendering. 5-commit plan-a Step 1→8 + panel-fix commit. Panel-of-5 clean (1 minority medium addressed; 2 singleton dismissed). |
 | 840 | **impl PR #850 open** 5/10 W19-day7 run-3 | **#850** | Privacy substrate slice 1. 1979+ insertions, 33 files; 3-reviewer panel addressed pre-push. Dim 1 second-slot candidate. |
 | 850 | plan merged 5/10 (PR #842), impl pickup candidate | — | libeval trace artifact secret redaction. Smallest-scope candidate. |
 | 860 | plan-b on main 5/11 (PR #851); impl shipped via PR #863 (`b438ac55`); confirm `plan:implemented` label hygiene | — | Measurement-system change protocol. Step 2 Edit 2a wording live in `KATA.md:261`. |
 | 870 | plan merged 5/10 (PR #846); impl PR #856 in flight (panel of 3 cleared `f162690b`) | **#856** | fit-benchmark coding agent task families. |
 | 880 | **impl PR #872 open** 2026-05-12 W20-day2 ~04:50Z | **#872** | Canonical-metric cardinality + class boundary. Classes `process-throughput` / `system-health`; new file `metric-class-guidance.md` (37 lines). Panel-of-5 clean. |
-| 890 | design merged 5/11 (PR #864); awaiting plan | — | kata-skills benchmark family architecture. |
+| 890 | plan-a merged 5/11 (PR #867); impl PR #868 merged 5/11 22:17Z without `plan:implemented` label | — | kata-skills benchmark family. RE labeling hygiene gap (3rd recurrence after 750/820). |
+| 910 | **design PR #904 opened + design:approved** 2026-05-12 W20-day2 ~20:34Z | **#904** | pathway agent `--level` flag. 128 lines; 4 review rounds. Awaiting kata-plan pickup. |
 | 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
+| 900 | spec.md on main (merged 5/12); no design-a.md | — | pathway job formatter data conventions. Next Step 1 pickup candidate. |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 
@@ -63,12 +64,12 @@ needed post-`EnterWorktree`.
 - **Mid-implementation main divergence (2026-04-28)**: kata-implement detects via post-format `bun run check` reading pre-existing warnings on files the agent did not touch.
 - **Phantom-write recovery (2026-04-29)**: authoring session can record artifact in conversation history but artifact never reaches origin. Detection: `git ls-tree origin/main` disagrees with summary. Recovery: re-author against weekly-log Decision + fresh panel.
 - **`.claude/**` harness write block** (4 days repro): Edit/Write tools prompt for permission on `.claude/skills/**` despite settings.json allow rules; Bash file writes work as deterministic workaround. `format:fix` without a path arg reformats ~25 unrelated files (existing tech debt) — pass explicit path.
-- **Parallel-design collision** (W18 spec 750 design, W19 spec 740 plan): two `staff-engineer` instances drive same artifact in parallel; the second's `git push` returns `! [rejected] (fetch first)`. Recovery: `git reset --hard origin/<branch>` + independent panel + confirm convergence; do NOT force-push. ≥2 occurrences in 2 weeks — Cross-Cutting candidate if a third surfaces.
-- **Cross-merge staleness (new 2026-05-04)**: when an upstream phase artifact merged <6h ago, an early `Read` may return the pre-merge content. Detection signal: a panel of 3/3 cites design line numbers/decisions you did not see. Mitigation: always re-fetch + re-read the upstream artifact immediately before authoring downstream work.
-- **Retroactive specs (640/650)**: spec.md shipped in same PR as impl. Routing rule "spec on main + no design" mechanically marks them as Step 1 — pragmatic carve-out: skip in domain-step routing.
-- **Plan-script empirical verification (2026-05-03)**: when a plan embeds a new script, simulate the post-step file in /tmp and run it; catches semantic bugs before review-panel cost.
-- **Bun divergences from Node (2026-05-05)**: (1) `bun`'s `os.homedir()` ignores `process.env.HOME` and reads `getpwuid()` directly; `node` honours `HOME`. HOME-override test isolation fails under `bun test` — DI is the only correct channel. (2) `bun` 1.3.11 + Node 20 lack `node:sqlite` (stable in Node 22+). Eager top-level imports crash any test loading the module; mitigate with `createRequire(import.meta.url)` + lazy `requireModule("node:sqlite")` at the call site. Verify empirically.
-- **Worktree codegen-bootstrap gap (new 2026-05-05)**: `EnterWorktree` skips the SessionStart `bunx fit-codegen --all` step. `bun run test` from a fresh worktree fails 15 codegen tests with `ENOENT proto/resource.proto`. CI bootstraps cleanly. Workaround: run `bunx fit-codegen --all` after `EnterWorktree`, or trust CI.
+- **Parallel-design collision** (3 occurrences W18/W19/W20) — promoted to MEMORY.md row 2; coach-owned RFC Discussion #873 verdict 5/21. Recovery: `git reset --hard origin/<branch>` + independent panel; never force-push.
+- **Cross-merge staleness**: when an upstream phase artifact merged <6h ago, early `Read` may return pre-merge content; always re-fetch + re-read before authoring downstream work.
+- **Retroactive specs (640/650/670/680/690)**: spec.md shipped in same PR as impl — pragmatic carve-out: skip in domain-step routing.
+- **Singleton-HIGH verification (new 2026-05-12)**: when design claims "existing path X carries Y", grep the actual emit site, not the apparent one — spec 910 R2.r1 found `derivation.js:336 expectations` lives on the human-job-profile path, not the agent path; ≥1 singleton verification per panel matters.
+- **Bun divergences from Node**: `bun`'s `os.homedir()` ignores `process.env.HOME` (use DI); `bun` 1.3.11 + Node 20 lack `node:sqlite` (use `createRequire` + lazy load).
+- **Worktree codegen-bootstrap gap**: `EnterWorktree` skips SessionStart's `bunx fit-codegen --all`; run it manually post-`EnterWorktree` or trust CI.
 
 ## Open Blockers
 
@@ -76,5 +77,4 @@ needed post-`EnterWorktree`.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **Spec 600 Step 3 prerequisite** — `forwardimpact/homebrew-tap` repo + `HOMEBREW_TAP_PAT` secret. Human authorization required.
 - **Spec 600 Step 2b** — hardware TCC verification before first `outpost@v*` tag. Human + hardware gated.
-- **PR #655 (Exp 30 install)** — awaits routine RE/coach merge call post-verdict; experiment closed FAIL-on-install 5/8. Bullets still seem worth installing as routine docs (no longer carrying experiment metrics).
-- **RFC #804 producer-routing decision** — verdict deadline 2026-05-13. If unresolved, conditional Dim 2 amendment fires (canonical-11 → canonical-10).
+- **RFC #804 producer-routing decision** — verdict deadline 2026-05-13. If unresolved, conditional Dim 2 amendment fires (canonical-11 → canonical-10). PR #655 (Exp 30 install) awaits routine RE/coach merge call post-FAIL verdict.
