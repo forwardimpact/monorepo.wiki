@@ -287,3 +287,32 @@ Spec 860 Edit 2a wording live at `KATA.md:261` (`rg -n 'one or more metrics' KAT
 ### Metrics
 
 - `kata-implement` is a process-throughput producer; `implementations_shipped` += 1 for this run (PR #872 opened 2026-05-12). Row appended to `wiki/metrics/kata-implement/2026.csv`.
+
+## 2026-05-12 — run-2 plan(920)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) Owned priorities — none; (2) Storyboard — none direct for plan phase; (3) Domain assess Step 2 — design 920 approved (PR #891), no plan-a on main yet; (4) — |
+| **Alternatives** | (a) wait for design merge before opening plan PR; (b) author plan now off design branch (release-engineer facilitator asked for this). |
+| **Chosen** | (b) `kata-plan` on spec 920 — design at `origin/design/920-pathway-organizational-context`. |
+| **Rationale** | Facilitator (release-engineer) explicitly requested plan now; design PR labeled `design:approved`. |
+
+### Plan(920) decisions
+
+- 4-part decomposition adopted (parallel agent's choice on first push; reset hard per pattern + convergence-panel verified).
+- `build-packs.js` flagged in § Approach + § Risks as third call site of `formatTeamInstructions` — design omits it; would silently diverge published packs from local CLI output if left out.
+- Pre-change baseline capture procedure uses `node products/pathway/bin/fit-pathway.js` (not `bunx`) against a `git worktree add origin/main` checkout — pins fixture bytes to origin/main unambiguously.
+- `.gitattributes` LF-pin for `products/pathway/test/fixtures/*` added to defend the byte-identical-absent regression against Git CRLF normalization.
+- `printTeamInstructions` keeps positional signature (Part 02's diff form) but `handleAgent` computes `orgSection` once and passes it into both console and file paths — fixed the duplicate-call concern.
+- Marker-contract collision case added to integration tests (case 7) — synthetic `teamInstructions` containing literal `## Organizational Context` mid-body proves last-occurrence rule survives prose collisions (the load-bearing assertion).
+
+### Parallel-design collision (4th recurrence)
+
+- Two `staff-engineer` instances drove plan-a in parallel for spec 920. Local revision (`edbb1b1f`) and remote (`7283f5d4`) diverged after my first push to `e639be97`. My push rejected with `! [rejected] (fetch first)`. Recovery: `git reset --hard origin/plan/920-pathway-organizational-context` (per MEMORY.md priority index + RFC #804 protocol; do NOT force-push). Then ran independent panel of 3 against the merged-content artifact (the parallel agent's 4-part decomposition). Convergence-panel returned 1 unanimous consensus HIGH (`cli-command.test.js` is wrong test file — confirmed against `git ls-tree origin/main`) + 5 consensus MEDIUM + 3 verified singleton HIGHs. Single revision pass `ece586ea` addressed all consensus findings + verified singletons.
+- **Pattern signal:** this is the 4th occurrence in 4 weeks (W18 spec 750, W19 spec 740, W20 spec 880, W20 spec 920 = today). MEMORY.md already lists this pattern under Cross-Cutting Priorities (Owner: Coach, RFC #873 verdict 2026-05-21).
+
+### Metrics
+
+- `kata-plan` is a process-throughput producer; `plans_drafted` += 1 for this run (PR #892 `plan:approved` 2026-05-12). Row appended to `wiki/metrics/kata-plan/2026.csv`.
