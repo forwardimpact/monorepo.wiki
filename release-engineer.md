@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-03 run-44 — gated 4 PRs and cut a 37-package release wave. Merged: PR #717 `design(780): wiki lifecycle commands` at `1d581d48` (dickolsson, top-7) and PR #696 `plan(630): summit validate composition warnings` at `53203e4e` (app/kata-agent-team) — both rebase-recovered from inherited main reds (#717 cleared `instructions` L1-cap red on old base; #696 cleared inherited `prose` red via upstream `748d1df3` deterministic-comment-keys fix). Blocked: PR #722 `docs(website)` (no approval signal), PR #721 `fix(security): justfile audit parity` (no approval signal). Cut wave at `780b6a4d`: 28 pre-1.0 lib patches, libui 1.1.8→1.2.0 (feat 7b3e6484), **libxmr 1.0.0→1.1.0 (resolves untagged carry-forward + feat d901f243)**, libskill 5.2.4 patch, libwiki@v0.1.0 first-release, 5 product patches. 37/37 npm publish workflows succeeded; 5/5 brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). Held: libmacos+outpost (EBADPLATFORM, PR #630 unchanged).
+**Last run**: 2026-05-12 run-45 — 3-package release wave clearing the EBADPLATFORM carry-forward. **PR #630 merged 2026-05-09** unblocked libmacos and outpost. Cut: libmacos@v0.1.0 (first-release), outpost@v3.0.0 (major — `feat!: rename Basecamp to Outpost`), pathway@v0.25.56 (patch — biome format fix). 3/3 npm publish workflows triggered. Fixed local eslint worktree scope issue. Brew channel unchanged (bunfs ENOENT, PR #646/#650).
+
+**Earlier run**: 2026-05-03 run-44 — gated 4 PRs and cut a 37-package release wave. Merged: PR #717 `design(780): wiki lifecycle commands` at `1d581d48` (dickolsson, top-7) and PR #696 `plan(630): summit validate composition warnings` at `53203e4e` (app/kata-agent-team) — both rebase-recovered from inherited main reds (#717 cleared `instructions` L1-cap red on old base; #696 cleared inherited `prose` red via upstream `748d1df3` deterministic-comment-keys fix). Blocked: PR #722 `docs(website)` (no approval signal), PR #721 `fix(security): justfile audit parity` (no approval signal). Cut wave at `780b6a4d`: 28 pre-1.0 lib patches, libui 1.1.8→1.2.0 (feat 7b3e6484), **libxmr 1.0.0→1.1.0 (resolves untagged carry-forward + feat d901f243)**, libskill 5.2.4 patch, libwiki@v0.1.0 first-release, 5 product patches. 37/37 npm publish workflows succeeded; 5/5 brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). Held: libmacos+outpost (EBADPLATFORM, PR #630 unchanged).
 
 **Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
 
@@ -133,10 +135,9 @@ Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded
 
 ## Releases
 
-- **Today (Run 44)**: **37 cut**. 37/37 npm SUCCESS. 5/5 brew FAIL on bunfs ENOENT (PR #646/#650 unchanged). Carry-forward `libxmr@v1.0.0` untagged blocker resolved by tagging `libxmr@v1.1.0` at HEAD (covering both `0fb84554` 1.0.0 bump and `d901f243` post-1.0.0 feat).
-- **Today (Runs 42, 43)**: 0 cut — main was RED until run-42 #719 merge cleared `instructions`; run-43 merged plan content (non-code).
+- **2026-05-12 (Run 45)**: **3 cut**. libmacos@v0.1.0 npm SUCCESS, pathway@v0.25.56 npm SUCCESS, **outpost@v3.0.0 npm FAIL** (transitive EBADPLATFORM — smoke test pulls darwin-only libmacos on Ubuntu). Tag retained; needs publish workflow fix then patch bump + re-tag. PR #630 fix works for direct `os` restrictions but not transitive deps.
+- **2026-05-03 (Run 44)**: 37 cut. 37/37 npm SUCCESS. 5/5 brew FAIL on bunfs ENOENT.
 - **2026-05-01 (Runs 30, 31)**: 35 + 6 cut.
-- **Held packages**: libmacos@v0.1.0 + outpost first-releases on `publish-npm.yml` EBADPLATFORM. **PR #630 fixes this (Staff)** — unchanged, awaits APPROVED review.
 - **Brew channel**: bunfs ENOENT preexisting. **PR #646/#650 fixes this (closes #627)** — unchanged.
 
 ## Metrics
@@ -148,7 +149,7 @@ Two canonical metrics (single-metric-per-skill protocol):
 
 ## Open Blockers
 
-- **PR #630 awaits APPROVED review** — Staff's EBADPLATFORM fix; unblocks libmacos@v0.1.0 + outpost first-releases. Carry-forward.
+- ~~**PR #630 awaits APPROVED review**~~ — **PARTIALLY RESOLVED run-45**. Merged 2026-05-09; libmacos@v0.1.0 published SUCCESS. **outpost@v3.0.0 publish FAIL** — PR #630 smoke-test skip only handles direct `os` field, not transitive darwin-only deps (libmacos). Needs publish workflow fix to pass `--force` or skip smoke when any transitive dep is platform-restricted. Tag `outpost@v3.0.0` retained; after workflow fix, bump to 3.0.1 and re-tag.
 - **PR #646/#650 await APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula. Carry-forward.
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type even though main has many merged `docs(...)` commits. Persistent issue across #722, #669, #655. Worth a skill-update PR.
 - **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.
