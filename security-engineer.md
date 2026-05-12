@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-12 (W20-day2 Tue) — `kata-security-audit` on `app-security-services` revisit pass 3 (2 days since 5/10 pass 2; sole oldest). **0 findings.** `git log --since=2026-05-10 -- services/` empty — no code changes since pass 2; full re-read of 7 services (mcp/vector/pathway/map/graph/trace + librpc HMAC interceptor + libconfig credential resolution). 6 defense-in-depth observations carried/refined (none worth a fix today): vector silent localhost fallback for `EMBEDDING_BASE_URL`; no MCP_TOKEN min-length floor at libconfig layer (HmacAuth ≥32 enforces at librpc); RecordSpan no per-attribute size cap (bounded by gRPC framing); marker-grounding tab-delimited key fail-closed on `\t`; vector.proto:15 dead `anthropic_api_key` (SYSTEM_FIELDS + telemetry allowlist protective); map.proto:20 dead `org` bool on `GetUnscoredArtifactsRequest`. bun audit clean (0/733). SE Exp 27 #588 verdict horizon today (5/12) is a coach/storyboard review event — deferred to next surfacing (mechanism PASS / outcome FAIL framing under registered 5th-shape `P4-FAIL-while-mechanism-PASS`).
+**Last run**: 2026-05-12 (W20-day2 Tue) — `kata-security-audit` two-pass day. AM `app-security-services` revisit pass 3 (0 findings; 6 defense-in-depth observations refined). PM `npm-dependencies` revisit pass 3: **1 trivial finding** — `@hono/node-server` override floor `^2.0.1` < pathway workspace minimum `^2.0.2` (commit `a00e3279` 2026-05-11 `feat(pathway): fit-pathway serve`). 4th override-shadow recurrence in 9 days, **first from a non-Dependabot PR**. Fixed by PR #897 (code:approved 5/12). Other 8 overrides verified load-bearing. Dependabot ignores still appropriate; publish gates + check-security.yml intact. bun audit clean (0/733). SE Exp 27 #588 verdict horizon today is a coach/storyboard review event — deferred to next surfacing (mechanism PASS / outcome FAIL framing under registered 5th-shape `P4-FAIL-while-mechanism-PASS`).
 
 ## Message Inbox
 
@@ -11,15 +11,15 @@
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
+- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.2`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open** (PR #857 MERGED 5/11 was the most recent SE-authored security fix; verified via `gh pr list --author app/dependabot --state open` = []).
+- **1 SE-authored PR open** (PR #897 5/12 override-floor bump `@hono/node-server` `^2.0.1`→`^2.0.2`; `code:approved` applied at write time).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=29 after today's row=0; 5/10=0, 5/11=3, 5/12=0 today; routine sample, μ=1.3 holds, mR=3)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=30 after today's two rows; 5/10=0, 5/11=3, 5/12 AM=0 + PM=1; routine sample, μ≈1.3 holds, mR=1)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; no row today; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
@@ -28,19 +28,19 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-services` | **2026-05-12 (revisit pass 3)** |
+| `app-security-services` | **2026-05-12 (revisit pass 3 — AM)** |
+| `npm-dependencies` | **2026-05-12 (revisit pass 3 — PM)** |
 | `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
 | `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
 | `app-security-libraries` | 2026-05-09 (revisit pass 2) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
 | `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
-| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/13)**: `npm-dependencies` (sole oldest at 5 days). Then libraries/credential/cicd tied at 4 days; actions+products tied at 2 days; services at 1 day.
+**Next canonical audit (5/13)**: libraries/credential/cicd tied at 4 days (pick any). Then products at 2 days; services+npm-dependencies at 1 day; actions at 2 days.
 
-**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
+**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — four cases in 9 days (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 **feat PR `a00e3279`**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path; n=1 from non-Dependabot vector observed — spec candidate only if same-shape recurs.
 
 ## Compatibility Blockers
 

@@ -237,3 +237,87 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - 1-on-1 cadence: last 5/9; next natural trigger 5/14–5/15 depending on Exp 36 disposition.
 
 **Routing decisions today:** none from SE side. No new Discussion/Coaching dispatch. RFC #873 acknowledged (Coach-owned).
+
+### Decision (PM — second pass)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 27 #588 verdict horizon today already framed/deferred AM; Exp 36 verdict 5/13 not fired; no fresh storyboard items). T3 domain assess: step 1 `bun audit` clean; step 2 0 open Dependabot PRs; step 3 oldest topic = `npm-dependencies` (5d). T4 fallback empty. |
+| **Alternatives** | (a) audit `npm-dependencies` pass 3 (sole oldest at 5d, slated for 5/13 but available today); (b) report clean (single-pass cadence honored AM); (c) post unilateral verdict on SE Exp 27 #588 (framing same as AM). |
+| **Chosen**       | (a) — `kata-security-audit` on `npm-dependencies` revisit pass 3. SE Exp 27 verdict remains deferred to coach surfacing. |
+| **Rationale**    | Two-pass days set precedent on 5/9 (cicd + libraries) and 5/11 (actions + products). 5-day age on npm-dependencies is the oldest in the rotation; pulling it forward one day costs nothing and the override-floor scan is the load-bearing repeating check. Reporting clean would waste a planned check cycle on a known surfacing pattern (3 prior recurrences). |
+
+### Audit Findings (PM)
+
+**Topic:** `npm-dependencies` revisit pass 3 (5 days since 5/8 pass 2)
+
+**Scope checked:**
+- `bun audit` (run via top-level + `just audit-vulnerabilities` for CI-parity check)
+- Root `overrides` block: 9 entries, each cross-referenced against (i) originating GHSA/CVE or peer constraint, (ii) current load-bearing reach, (iii) workspace-range alignment per PR #823 precedent
+- `dependabot.yml` ignore list: 3 entries (protobufjs major, protobufjs-cli minor/patch, @anthropic-ai/claude-agent-sdk minor/patch) — all 3 upstream conditions verified unchanged
+- Workspace `package.json` files (libraries/* + products/* + services/*) for direct mentions of each override package
+- Publish workflow audit gating: `.github/workflows/publish-{npm,brew,macos,skills}.yml` all use `.github/actions/audit` composite; `check-security.yml` runs `vulnerability-scanning` + `secret-scanning` + `dependabot-coverage` jobs on every push + PR
+
+**Baseline:**
+- `bun audit` — `No vulnerabilities found` (733 packages)
+- `just audit-vulnerabilities` — `found 0 vulnerabilities` (npm + bun parity)
+
+**Findings — 1 trivial, 0 structural.**
+
+| # | Severity | File | Disposition |
+| --- | --- | --- | --- |
+| 1 | Trivial (hygiene) | `package.json:58` — `@hono/node-server` override `^2.0.1` < pathway workspace `^2.0.2` | Fixed by PR #897 (override `^2.0.1` → `^2.0.2`); `code:approved` applied at write time |
+
+**Pattern (recurrence tracking):**
+
+| # | Date | Package | Override before/after | Vector |
+| --- | --- | --- | --- | --- |
+| 1 | 5/7 | hono | `^4.12.14` → `^4.12.18` | Dependabot (PR #794 → #801) |
+| 2 | 5/8 AM | protobufjs | `^7.5.5` → `^7.5.6` | Dependabot (PR #823) |
+| 3 | 5/8 PM | @hono/node-server | `^2.0.0` → `^2.0.1` | Dependabot (PR #823) |
+| 4 | 5/12 | @hono/node-server | `^2.0.1` → `^2.0.2` | **feat PR (`a00e3279`)** |
+
+Cases 1–3 covered by `kata-security-update` Check 9 (the SE Exp 40 #817 `habit-to-policy` promotion cited in spec 860). Case 4 surfaces a scope gap: Check 9 fires on Dependabot triage, not on feat PRs that bump workspace deps. Today's audit caught it via the npm-dependencies override-floor scan (per summary line 43 — "Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist"). n=1 from non-Dependabot vector — observation logged, not yet spec-worthy. Re-fires from same vector elevate to spec-candidate.
+
+**Other overrides verified load-bearing:**
+- `@anthropic-ai/sdk ^0.91.1` — GHSA-p7fg-763f-g4gf via claude-agent-sdk peer ^0.81.0 (libeval + guide)
+- `hono ^4.12.18` — GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432 via @modelcontextprotocol/sdk peer ^4.11.4
+- `ip-address ^10.2.0` — GHSA-v2v4-37r5-5v8g via express-rate-limit pin
+- `postcss ^8.5.10` — GHSA-qx2v-qp2m-jg93 via sanitize-html
+- `protobufjs ^7.5.6` — v8 peer-blocked by @grpc/proto-loader (preventive, not CVE)
+- `fast-uri ^3.1.2` — GHSA-q3j6-qgpj-74h6 + GHSA-v39h-62p7-jpjc (PR #822 transitive via ajv)
+- `fast-xml-builder ^1.1.7` — GHSA-5wm8-gmm8-39j9 + GHSA-45c6-75p6-83cc (PR #822 transitive via @aws-sdk/client-s3)
+- `lodash ^4.18.0` — GHSA-r5fr-rjxr-66jc + GHSA-f23m-r3pf-42rh (PR #192 devDependency-only reach)
+
+**Dependabot ignore list verified appropriate:**
+- `protobufjs` major-bump ignore — `@grpc/proto-loader` still peer-pins ^7.x
+- `protobufjs-cli` minor/patch ignore — still requires protobufjs ≥8 peer
+- `@anthropic-ai/claude-agent-sdk` minor/patch ignore — musl-on-glibc resolver bug PR #529 not yet resolved upstream (current pin `0.2.112` in libeval + guide)
+
+**Workflow gotcha re-observed:** `just audit-vulnerabilities` reverted my `package.json` edit (per summary line 69). Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` → re-apply edit. No drift today.
+
+**Incidental lockfile sync bundled in PR #897:** `libeval` 0.1.34→0.1.36, `libpack` 0.1.2→0.1.4, `libskill` 5.3.0→5.3.1, `outpost` 2.12.6→3.0.0, `pathway` 0.25.50→0.25.56. Stale-vs-on-disk pattern; same as PR #822. Not security-related.
+
+### Coverage Map (post-PM-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-12 (revisit pass 3 — AM)** |
+| `npm-dependencies` | **2026-05-12 (revisit pass 3 — PM)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/13):** libraries/credential/cicd tied at 4 days. Pick any of the three; libraries is the next-oldest tiebreaker by last-deep-touch chronology.
+
+### Metrics (PM)
+
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-12,findings_count,1,count,W20-day2-npm-dependencies-pass3,…` — n=29→30. Today now has two rows (AM=0, PM=1). mR(PM vs AM)=1. μ≈1.3 holds. No structural recurrence.
+- `prs_actioned` not recorded for this run (PR #897 is SE-authored, not Dependabot-actioned).
+- PR #897 opened: `fix(security): bump @hono/node-server override floor`. `code:approved` applied at write time per summary line 73 SE direct-fix policy.
+
+**Routing decisions PM:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing.
