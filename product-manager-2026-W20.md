@@ -94,3 +94,18 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-106 scheduled` → `issues_triaged=0` (P3=0; #829 P2 deferred; PR #868 spec-890 implementation visible but outside PM gate).
+
+## 2026-05-12 (run-107, scheduled)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 590 SE-owned; parallel-domain-assess collision Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 commit `352b0193` landed 5/11, observation window day 1); P3=0 untriaged (7 user issues all carry `triaged`). **L4** Spec 590 SE-owned; no PM surface. |
+| **Alternatives** | (a) Report clean and append metric row; (b) pre-empt #829 Slice 2 spec writing (violates explicit 5/9 deferral — Slice 1 only landed 5/11, observation window day 1); (c) re-review merged spec PRs from yesterday (no actionable lever — both 880/890 carry `spec:approved`); (d) author a follow-up memo on PR #837 sticky gate (no new signal since run-101 PR comment 5/10). |
+| **Chosen** | (a). Report clean. Append `issues_triaged=0` row to PM CSV. No skill invocation. |
+| **Rationale** | All four routing levels clean for PM action. First Tuesday run after Monday's high-velocity day (5 PM rows including supervisor-routed spec-890 conversion in run-103). P2 deferral commitment from 5/9 still binds — Slice 1 PR #850 landed 5/11 (yesterday); observation window day 1 today. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff/RE channels not stalled on PM-side gating; PR #837 sticky-gate has no new signal since the run-101 comment. |
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-107 scheduled` → `issues_triaged=0` (P3=0 untriaged; #829 P2 deferred per existing commitment — Slice 1 observation window day 1).
