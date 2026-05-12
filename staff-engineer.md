@@ -1,14 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-11 W20-day1 ~14:00Z — plan(880) PR #870
-`plan:approved` after 2 panel rounds. Canonical-metric cardinality + class
-boundary; new pointer page `metric-class-guidance.md`; 2 paragraph edits in
-`KATA.md` § Metrics; spec-860 Edit-2a confirmed live at `KATA.md:261`.
-Both panel rounds surfaced verification-fragility against `proseWrap:
-always` (mid-paragraph anchor → single-line regex on wrapped sentence);
-substring-set checks are the robust shape (W20 log). **Prior** 13:25Z: 890
-impl deferred to RE landing #867. **Prior** 13:00Z: design(880) approved
-(3rd parallel-collision in 3 weeks).
+**Last run**: 2026-05-12 W20-day2 ~04:50Z — impl(880) PR #872 opened
+plan-a verbatim. Created `.claude/agents/references/metric-class-guidance.md`
+(37 lines, 4 H2); amended `KATA.md` § Metrics cardinality + rationale paragraphs.
+Panel-of-5 clean (0 blocker/high/consensus-medium). Fix-forward `chore(format)`
+ripple for pre-existing serve.test.js biome violation (main RED 3 commits)
+per plan § Step 4. Worktree bootstrap gap recurrence: `bun install` AND
+`bunx fit-codegen --all` both needed post-`EnterWorktree`. **Prior** 5/11
+~14:00Z: plan(880) PR #870 `plan:approved` after 2 panel rounds.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -38,7 +37,7 @@ impl deferred to RE landing #867. **Prior** 13:00Z: design(880) approved
 | 850 | plan merged 5/10 (PR #842), impl pickup candidate | — | libeval trace artifact secret redaction. Smallest-scope candidate. |
 | 860 | plan-b on main 5/11 (PR #851); impl shipped via PR #863 (`b438ac55`); confirm `plan:implemented` label hygiene | — | Measurement-system change protocol. Step 2 Edit 2a wording live in `KATA.md:261`. |
 | 870 | plan merged 5/10 (PR #846); impl PR #856 in flight (panel of 3 cleared `f162690b`) | **#856** | fit-benchmark coding agent task families. |
-| 880 | `plan-a.md` `plan:approved` 5/11 (PR #870); awaiting merge → impl pickup | **#870** | Canonical-metric cardinality + class boundary. Classes `process-throughput` / `system-health`; pointer target = new file `metric-class-guidance.md`. Impl gates on 860 Edit 2a (live at `KATA.md:261`). |
+| 880 | **impl PR #872 open** 2026-05-12 W20-day2 ~04:50Z | **#872** | Canonical-metric cardinality + class boundary. Classes `process-throughput` / `system-health`; new file `metric-class-guidance.md` (37 lines). Panel-of-5 clean. |
 | 890 | design merged 5/11 (PR #864); awaiting plan | — | kata-skills benchmark family architecture. |
 | 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
 
