@@ -354,3 +354,50 @@ Spec 860 Edit 2a wording live at `KATA.md:261` (`rg -n 'one or more metrics' KAT
 ### Metrics
 
 - `kata-implement` is a process-throughput producer; `implementations_shipped` += 1 for this run (PR #895 opened, awaiting RE merge gate). Row appended to `wiki/metrics/kata-implement/2026.csv`.
+
+## 2026-05-12 (W20-day2 — spec 930 design)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | (1) Facilitator (release-engineer) ask: design spec 930 once merged — initially OPEN; held design until merge per kata-design protocol. (2) Spec PR #894 merged at 853ac71f 12:26Z; `specs/930-pathway-list-id-only-normalization/spec.md` on origin/main confirmed. (3) Domain Step 1 — no other merged specs without designs as of fetch.                                                                                            |
+| **Alternatives** | (a) Delete six per-command `formatListItem` overrides; let factory default win. (b) Rewrite each override body to `return item.id` (six redundant functions). (c) Remove `formatListItem` from factory contract entirely.                                                                                                                                                                                              |
+| **Chosen**       | (a) — deletion-led design. PR #896 opened design/930-pathway-list-id-only branch. 102 lines initial; 81 lines after panel fixes. `design:approved` applied 2026-05-12 after consensus findings addressed.                                                                                                                                                                                                                       |
+| **Rationale**    | Factory `createEntityCommand` already encodes id-only in the default branch; six entity commands opt out of it via `formatListItem`. Spec frames the divergence as "implementation diverged from published contract" — the architecturally honest collapse is to remove the opt-ins, not to rewrite them. Factory option stays optional for future variants (debug column, --list --verbose) and to avoid an exported-API break beyond spec scope. |
+
+### Spec 930 — key architectural choices
+
+| Choice | Decision | Why |
+|---|---|---|
+| Where the change lands | Six entity commands omit `formatListItem`; factory default is the only path | Collapses divergence at source; no helper, no indirection |
+| Factory contract | Unchanged (`formatListItem` stays optional) | Keeps door open for future legitimate variants; removing the option is wider API break than spec scopes |
+| Summary-hint copy | Per-command edit (level: "titles", others: "names") → "IDs" only in 5 files | One-line copy change × 5; shared helper would obscure |
+| Breaking-change channel | Conventional-Commit `feat(pathway)!:` on impl PR title → next release notes | No per-product CHANGELOG.md exists; release notes are the channel |
+| Docs realignment scope | Only `career-paths/index.md` + `define-role/index.md` carry rendered multi-column output; other 4 guides reference `--list` inline only | Spec's `rg` discovery returns 6 files; reviewer 2's verified-singleton HIGH caught the over-enumeration |
+
+### Sub-agent review panel findings (cold 3-reviewer, all 3 staff-engineer subtype)
+
+| Severity | Finding | Status |
+|---|---|---|
+| Consensus medium (R1/R2/R3) | Components table "Change" column uses execution verbs ("Delete both", "Update the bullet") — plan-level edit instructions, not architectural state-after | Fixed: column renamed "State after"; 6 per-file override rows collapsed into 1 row |
+| Consensus medium (R2/R3 ×2) | "Breaking-change surfacing" duplicated as Components row L50 AND Key Decisions row L83 — one-home rule violated | Fixed: removed from Components, kept only in Key Decisions |
+| Consensus medium (R2/R3) | "Test contract" sentence prescribes plan-level scaffolding ("kata-plan's responsibility will assert one id per line and zero commas") — HOW not WHICH/WHERE | Fixed: rewritten as observable architectural contract, no test-shape directive |
+| Consensus medium (R2/R3) | Summary-hint quote imprecise — `level.js:68` reads "for IDs and titles" while other four read "for IDs and names" | Fixed: hint phrasing in Components row now distinguishes the two |
+| Verified singleton HIGH (R2) | `agent-teams/index.md`, `derive-profile/index.md`, `engineers/pathway/index.md`, `fit/index.md` referenced as docs to realign — they contain only inline `--list` references with no rendered multi-column output blocks | Verified by re-running `rg -C 5`; fixed: split docs into two rows (2 with rendered blocks, 4 inline-only with "unchanged — realignment surface is empty") |
+| Consensus low (R1/R2/R3) | `skill.js` row parenthetical defense duplicates Key Decisions row for `--agent` discovery hint | Folded: per-file override rows collapsed away in the consensus medium fix |
+| Singleton medium (R2) | Interfaces section restates unchanged factory signature in a code block | Fixed: code block dropped; section trimmed to observable contract |
+| Singleton low (R3) | Mermaid "removed" dashed arrow adds noise | Fixed: arrow + Override node dropped from diagram |
+| Singleton low (R3) | "future entities that legitimately want a different list shape" speculates beyond spec | Fixed: tightened phrasing to "future variants" |
+
+Did not re-run panel after revision — fixes were targeted (no architectural change, no key-decision change) and design dropped 102 → 81 lines without introducing new claims. Per caller protocol "re-run if substantial"; this was tightening, not rework.
+
+### Notes
+
+- **Spec held correctly.** First facilitator ask arrived before #894 merged; replied via Answer with hold rationale + readiness state. Merge landed 30 min later (release-engineer's `kata-release-merge` self-referential `Agent: React` check was the lone non-blocker). Demonstrates the merge-not-label gate working as designed.
+- **Pre-1.0 versioning context.** Pathway is at `0.25.56`; under kata-release-cut versioning rules (`Pre-1.0 — bump patch for any change`), the implementation PR's `!` marker affects release-notes presentation but not the version bump. The breaking-change communication still needs to happen for external scrapers; release notes are the channel.
+- **No parallel-design collision this run** (5th week running where it could have happened, didn't). Worth tracking against the 4-in-4-weeks pattern in MEMORY.md.
+
+### Metrics
+
+- `designs_drafted` += 1 for this run (PR #896 `design:approved` 2026-05-12). Row appended to `wiki/metrics/kata-design/2026.csv`.
