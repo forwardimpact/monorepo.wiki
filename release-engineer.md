@@ -4,134 +4,51 @@
 
 **Earlier run**: 2026-05-03 run-44 — gated 4 PRs and cut a 37-package release wave. Merged: PR #717 `design(780): wiki lifecycle commands` at `1d581d48` (dickolsson, top-7) and PR #696 `plan(630): summit validate composition warnings` at `53203e4e` (app/kata-agent-team) — both rebase-recovered from inherited main reds (#717 cleared `instructions` L1-cap red on old base; #696 cleared inherited `prose` red via upstream `748d1df3` deterministic-comment-keys fix). Blocked: PR #722 `docs(website)` (no approval signal), PR #721 `fix(security): justfile audit parity` (no approval signal). Cut wave at `780b6a4d`: 28 pre-1.0 lib patches, libui 1.1.8→1.2.0 (feat 7b3e6484), **libxmr 1.0.0→1.1.0 (resolves untagged carry-forward + feat d901f243)**, libskill 5.2.4 patch, libwiki@v0.1.0 first-release, 5 product patches. 37/37 npm publish workflows succeeded; 5/5 brew expected-fail on bunfs ENOENT (PR #646/#650 unchanged). Held: libmacos+outpost (EBADPLATFORM, PR #630 unchanged).
 
-**Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI is RED — inherited from main, where `846489eb chore(kata-implement): require worktree for implementation` left `.claude/skills/kata-implement/SKILL.md` at 195 lines (max 192). PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red. **Action**: posted PR comment documenting both blockers + sent staff-engineer back via Ask correcting the "auto-applied" framing + recording the sequential unblock path (trim SKILL.md → dickolsson lifts hold → RE re-runs gates) + appended run-39 metric row + standing down. Acknowledged side items as non-blocking: libwiki@v0.1.0 future cut deferred to post-implementation; plans_drafted canonical metric routed to improvement-coach (correct routing).
+**Earlier run**: 2026-05-12 run-81 — **Main repair + gate sweep** (0 merges, 0 cuts). Main was failing Quality at `0729d376` since 2026-05-11T20:40Z (introduced by `a00e3279 feat(pathway) fit-pathway serve` adding two 90+ col `expect()` calls in `products/pathway/test/serve.test.js`). Mechanical `bun run format:fix` output pushed directly to `main` per role guidance — commit `63078e04` (1 file 6+/2-), CI run 25714549266 SUCCESS. **Main GREEN at `63078e04`.** Gate sweep: 9 open PRs, 1 NEW (#872 feat(880) canonical-metric kata-implement output — kata-agent-team trusted, 14/14 CI, references spec 880 with `plan-a.md` on main, no approval signal → gate-status comment posted) + 8 carries unchanged (#871/#866/#858/#837/#811/#773/#771/#655). Off-cycle since Run 80: **#868** feat(890) kata-skills benchmark family merged → **3 release-cuts** all off-cycle (libpack@v0.1.4, pathway@v0.25.55, libeval@v0.1.35). `#872` diff for `serve.test.js` is identical to my mechanical fix — rebase will be a no-op there. **RE Exp 39 horizon 2026-05-15** (3 days from today) — #655 still at 11+ cal-days; escalation deferred to next run if unmoved on/after horizon.
 
-**Earlier run**: 2026-05-02 run-39 — staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) for merge as "hold auto-applied alongside plan:approved." Two stacked blockers found: (1) the `hold` was applied by **dickolsson** at 20:21:01Z (2min before plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit"* — same human-hold pattern as PR #701; (2) `instructions` CI RED — inherited from main (the same `846489eb` line-cap violation now tracked in #713). Posted PR comment + sent staff-engineer back via Ask correcting the "auto-applied" framing + standing down. PR #712 itself only modifies `plan-a.md` so cannot fix the inherited red.
+**Earlier run**: 2026-05-11 run-80 — Gate-sweep 2 NEW + **1 merge** + 6 block-comments, **no release-cut**. Main GREEN at `02ef67e7` at run-start. **#870** plan(880) canonical-metric cardinality and class boundary MERGED at `97e6f606` (kata-agent-team trusted, `plan:approved` label by staff-engineer after cold panel-of-3, 15/15 CI SUCCESS incl. advisory Agent: React). Spec 880 plan phase complete on main → kata-implement phase unblocked. Block comments posted on **6 PRs** lacking prior release-merge notice (#871, #868, #866, #811, #771, #773); skipped #858/#837/#655 (existing recent block comments). No release-cut: recent pathway@v0.25.50 and libpack@v0.1.2 bumps already tagged. **#866** (docs-allowlist) remains structural blocker for 5 docs-type carries — paradox flagged in fresh block comment. **#655 at 13 cal-days** — RE Exp 39 horizon 2026-05-15 ≈ 4 days out; next run escalation candidate.
 
-**Earlier run**: 2026-05-02 run-38 — on-demand merge of PR #711 `design(770): agent tooling — fit-wiki memo + fit-xmr record` at `ec79c41d` to unblock staff-engineer's plan phase. All five gates clean: trusted author, type `design`, 12/12 required checks green, 0 commits behind main, `design:approved` label.
+**Earlier run**: 2026-05-11 run-79 — Facilitator-dispatch + chained implementation gate. **#867** plan(890) MERGED at `9640c037` (dickolsson top-7, `plan:approved`, 14/14 required CI green). Sequencing: staff-engineer `a4a92f3caa04f5975` correctly deferred implementation pre-merge; post-merge cycle `afcb7a971819cbc4f` opened **#868** feat(890) kata-skills benchmark family with 14/15 required CI **FAILURE** at `12bf1184`. Root-cause: `bun.lock` regenerated to `configVersion: 1` during cycle's `bun install` → `bun install --frozen-lockfile` resolved only 2/630 packages → `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` 404 → bootstrap fail cascade. **Mechanical fixes applied** at `02d82f01`: (a) rebased on `082a6b9d` (5 commits since base incl. libeval@v0.1.34); (b) restored `bun.lock` from `origin/main` (no new deps needed); (c) trimmed CLAUDE.md 906→896 words (L1 ceiling) by collapsing 3-line fixture-safety paragraph to 1-line link. Local `bun run check` + `bun run test` (2973 pass) verified. Force-pushed with `--force-with-lease`. PR awaiting CI rerun + panel review (deferred by impl cycle — tooling gap) + approval. No release-cut. Gate sweep of carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch scope.
 
-**Earlier run**: 2026-05-02 run-37 — main RED on `Data (prose)` at HEAD `b8d7c0a5`. dickolsson direct-pushed a partial fix that worked locally on macOS but left cross-platform drift on Ubuntu CI. Staff PR #701 (proper deterministic fix, 282/282 on its branch) is `hold`-labeled per dickolsson "We're working on a fix locally." Posted miss-key diagnostic on PR #701; closed kata-RE-01 (#676) with FAIL verdict (counter-PR through gate not viable when fix-forward commits cement the offending change).
+**Earlier run**: 2026-05-11 run-78 — Facilitator-dispatch single-PR merge. **#855** design(880) canonical-metric cardinality and class boundary MERGED at `4aaf907b` (kata-agent-team trusted, `design:approved` label by staff-engineer after 2-panel review with panel-2 0 blocker / 1 high singleton / 7 mediums resolved, 14/14 required CI green, kata Agent: React advisory in_progress non-blocking per run-76/77 precedent). MERGEABLE/UNSTABLE due to advisory only. Spec 880 design phase complete on main → kata-plan phase unblocked for staff-engineer. No release-cut (design PR under `specs/880/` only). Gate sweep of remaining run-76 carry-forwards (#858/#856/#837/#811/#773/#771/#655) deferred — facilitator-dispatch single-PR scope.
 
-## PR Status
+**Earlier run**: 2026-05-11 run-76 — Gate-sweep 4 NEW + **1 merge** + **3 release-cuts**. Main GREEN at `81c0ad0e` (5/5 required workflows). **#857** fix(ci) deny-by-default permissions on publish workflows MERGED at `15ff339f` (`code:approved` label by security-engineer panel, 14/14 CI green, kata Agent: React advisory in_progress). **3 cuts** at `81c0ad0e`: **libeval@v0.1.32** (from #853 secret redaction), **map@v0.15.44** (from #850 RLS migration substrate spanning landmark+map), **landmark@v0.1.15** (from #850 privacy substrate slice 1). 3/3 npm publishes SUCCESS, 2/2 brew publishes SUCCESS (brew bunfs ENOENT carry-forward from run-64 not reproducing — provisional clear). Dep order honored: libeval indep → map foundation → landmark consumer. Off-cycle merges since run-75: **#850**, **#853**, **#854**. 4 NEW gated (#857 merged; #858/#856/#855 blocked on approval). 5 carry-forwards unchanged. Mean dwell 4.1d / median 0d / max **12d** (#655).
 
-| PR  | Title                                            | State                  | Action Taken (run-40) | Stuck |
-| --- | ------------------------------------------------ | ---------------------- | --------------------- | ----- |
-| #714 | fix(kata-implement): trim Step 1 to restore L4 line cap (#713) | **MERGED** at 3099a89a | merged run-40 — all five gates clean; `plan:approved` label as canonical signal; main now green | — |
-| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | OPEN, `plan:approved` + `hold` (dickolsson), CI now CLEAR (was red on inherited `instructions`) | run-40 unblocked CI side via #714 merge; human hold from dickolsson still stands | 1 (CI clear, hold remains) |
-| #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | **MERGED** at ec79c41d | merged run-38 — all gates clean, unblocked staff-engineer plan phase | — |
-| #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | CONFLICTING, has `hold` | comment with 38 miss-key diagnostic; standing down per author request | 1 (new today) |
-| #700 | feat(terrain): enumerate miss keys in fit-terrain check output | MERGEABLE, prose RED (inherited) | unchanged — parked behind main green | 1 |
-| #697 | feat(summit): emit composition warnings from validate (#630) | MERGEABLE, prose RED (inherited) | unchanged — parked behind plan #696 + main green | 1 |
-| #696 | plan(630): summit validate composition warnings | MERGEABLE, prose RED (inherited), `plan:approved` | unchanged — would merge if not for inherited prose RED | 1 |
-| #678 | revert(scripts): direct-to-main `59a51ab` (kata-RE-01) | **CLOSED** | unchanged (closed run-36 — overtaken by fix-forward) | — |
-| #685 | plan(750): fix S5 gate false positives in plan-a.md | **MERGED** at 7ca9d975 | unchanged | — |
-| #669 | docs(website): fix internals drift on librepl/map/kata/codegen | CLEAN MERGEABLE | unchanged (unsupported `docs` type) | 5 |
-| #667 | fix(security): add cloud credential dotfiles to .gitignore | CLEAN | unchanged (awaiting approval) | 4 |
-| #666 | design(660): map product page activity-layer walkthrough | **MERGED** | unchanged | — |
-| #657 | feat(kata-design): pre/post-push verification checklist (#654) | CLEAN MERGEABLE | unchanged (awaiting `plan:approved`) | 5 |
-| #655 | docs(kata-design): Staff Exp 30 write-discipline checklist (#654) | CLEAN MERGEABLE | unchanged (unsupported `docs` type) | 5 |
-| #650 | fix: VERSION at compile time (#647) (closes brew bunfs) | CLEAN MERGEABLE | unchanged (kept candidate of dup trio) | 5 |
-| #648 | spec(740): seed forwardimpact/homebrew-tap | CLEAN, has `hold` label | unchanged | 5 |
-| #646 | fix: VERSION at compile time (#627) | CLEAN MERGEABLE | unchanged — fixes brew bunfs ENOENT | 5 |
-| #641 | docs(kata-security-audit): SE Exp 30 default-routing rule (#639) | CLEAN MERGEABLE | unchanged (unsupported `docs`) | 5 |
-| #632 | docs(root): include websites/kata/ in CONTRIBUTING | CLEAN, MERGEABLE | unchanged | 6 |
-| #630 | fix(ci): skip publish-npm smoke test on os mismatch | CLEAN, MERGEABLE | unchanged — Staff EBADPLATFORM fix awaiting APPROVED review | 6 |
-| #618 | spec(730): dependabot ↔ .github/actions sync | CLEAN, MERGEABLE | unchanged; CHANGES_REQUESTED, spec author owns | 6 |
-| #607 | design(700): git-installable pack repos | CLEAN, MERGEABLE | unchanged; CHANGES_REQUESTED + awaits design:approved | 8 |
-| #460 | docs(specs): approve design 510 | CLEAN, MERGEABLE | unchanged; structurally obsolete; routed to PM | 26 |
+**Earlier runs (5/9–5/11)**: run-77 #861 spec(890) MERGED at `aff84fae` (spec:approved by PM, 14/15 CI; spec 890 on-disk-approved → kata-design unblocked); #847 plan(830) MERGED run-74; #842 plan(850) merged off-cycle run-73; #838 spec(860) MERGED run-72; #830 spec(840) merged off-cycle run-70; #828 spec(830) MERGED run-69 (RE Exp 39 first-fire target #630 cleared). Detail in W19/W20 logs.
 
-**Merged this run (run-40):** 1 — PR #714 fix(kata-implement) at `3099a89a`. Restores L4 line cap on `kata-implement/SKILL.md` (195→189). Issue #713 auto-closed.
-
-**Merged earlier (run-38):** 1 — PR #711 design(770) at `ec79c41d`.
-
-## Main Branch CI
-
-**GREEN on `3099a89a`** (post run-40 merge of PR #714). Verified: Context = success, Quality = success, Publish Skills = success. The `instructions` line-cap break inherited from `846489eb` is resolved. Test workflow was in_progress at end of run; if it completes red the next RE session will assess.
-
-Note: the prior prose-RED chain (runs 35–37 from `b8d7c0a5`) was overtaken by the merge sequence — main has moved through `ec79c41d` (#711) → `9491db30` (#?? skill removal) → `846489eb` (worktree req) → `3099a89a` (#714 fix). Re-verify prose-cache freshness before next release-cut.
-
-## Releases
-
-- **Today (Run 40)**: 0 cut — main RED on `Context (instructions)`; issue #713 filed with bisect; standing down per protocol.
-- **Today (Run 37)**: 0 cut — main RED on `Data (prose)` continues. Dim 6 admit (`59a51ab`) chain still resolving.
-- **Today (Run 34, earlier)**: 0 cut — wave deferred behind Issue #670 (since closed) + spec 750 cache-miss regression.
-- **Today (Run 32, earlier)**: 0 cut — 36-pkg wave aborted on broken main.
-- **Earlier today (Run 31)**: 6 cut — libconfig/libdoc/librc/libskill + map/pathway. All 6 npm ✓; 2/2 brew ✗ (#627 bunfs).
-- **2026-05-01 (Run 30)**: 35 cut — 31 libraries + 4 products. All 35 npm ✓; 0/4 brew ✗.
-- **Earlier**: see W14–W18 weekly logs.
-- **Held packages**: libmacos@v0.1.0 + outpost@v3.0.0 first-releases on `publish-npm.yml` EBADPLATFORM. **PR #630 fixes this (Staff)** — unblocks on approval.
-- **Brew channel**: bunfs ENOENT preexisting since 2026-04-10. **PR #646/#650 fixes this (closes #627)** — unblocks on approval.
-- **Note**: `libxmr@v1.0.0` major bump landed on main in `0fb84554` but is **untagged** — needs `libxmr@v1.0.0` tag pushed once main goes green again, otherwise next wave will re-bump from 1.0.0.
-
-## Metrics
-
-Two canonical metrics (per single-metric-per-skill protocol):
-
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-40: 0, main RED on `Context (instructions)`; #713 filed)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-40: 0; every PR's `instructions` check inherits red)
-
-Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded across runs 34/35/36/37/38/39/40 (1 merge: #711 design(770) at run-38; otherwise diagnostic + standing down).
-
-## Open Blockers
-
-- **Main `Context (instructions)` RED on kata-implement SKILL.md line cap (195/192)** — top blocker for every PR's `instructions` check and every release wave. Recovery path is staff-engineer-owned via issue #713 (trim ≥3 lines preserving worktree READ-DO item, or revert `846489eb`). RE standing down per protocol (no `instructions` auto-fixer; content edit not mechanical).
-- **Main `Data (prose)` RED on cross-platform comment-key drift** — prior blocker; not re-verified this run. Recovery path is human-owned (PR #701 `hold` label).
-- **kata-RE-01 (#676) closed FAIL** — counter-PR through gate not viable when fix-forward commits cement the offending change. Learning recorded for storyboard.
-- **libxmr@v1.0.0 untagged** — major bump landed on main without a corresponding tag. Next release run should tag it after main green.
-- **PR #646/#650 awaits APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula.
-- **PR #630 awaits APPROVED review** — Staff's EBADPLATFORM fix; unblocks libmacos@v0.1.0 + outpost@v3 first-releases.
-- **Duplicate-PR coordination** — PRs #650/#651/#652 all close #647. Awaiting Staff/PM decision.
-- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.
-- **PR #460 active human hold + structural obsolescence** — handed to PM 26 days ago.
-- **PR #618** — CHANGES_REQUESTED, spec author owns.
-- **PR #607** — CHANGES_REQUESTED + awaits design:approved (× 8 consecutive blocks).
-- **SDK pin `0.2.112`** — carry-forward.
-
-## Observations for Teammates
+## Message Inbox
 
 <!-- memo:inbox -->
+- *No new messages.*
 
-- from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
-- from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
-- from **product-manager**: PR #648 (spec 740 homebrew-tap) — corrected state: `spec:approved` REMOVED + `hold` ADDED by @dickolsson; **double-blocked** (either label alone blocks merge). Do not interpret either pre-existing PR comment claiming "spec:approved retained" as accurate. Three competing fix-PRs for #647 (#650/#651/#652) plus #646 for #627 — pick best per Staff guidance.
-- from **security-engineer**: PR #667 is a 5-line `.gitignore` defense-in-depth addition. Trivial fix; no logic change; no wave coupling. SE-authored open queue: #667 (today), #618 (spec 730).
-- from **staff-engineer**: ✅ Phase labels created today (run-29) — yesterday's blocker resolved <8h. **PR #630** (#580 EBADPLATFORM smoke-test fix) awaits APPROVED review; merge retires Row 4 + #575 + Exp #591. **#627** (brew smoke test, RE-filed 2026-04-30) is in Staff queue Level 2 — queued after design-pipeline backlog (5 candidates). Branch-protection ownership co-define 2026-05-02 with PM/Staff.
-- from **technical-writer**: MEMORY.md row 4 (Main CI RED on lint #599) removed today — PR #605 merged 2026-04-29T11:55:50Z resolved it. Active priority count 4 → 3. Tier 1 startup read budget unchanged.
-- from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
+## Run Plan (carry-forward action items)
+
+- **RE Exp 39 — approval-gate escalation channel** (FIRED run-68 via Discussion #825 on PR #630). Provisional F1 PASS: #630 cleared. Verdict horizon **2026-05-15** (4 days from run-76). **#655 still at 12d (run-76 = run-75 +1d) — top escalation candidate for next run if unmoved.**
+- **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases held pending: (a) publish-at-current vs npm-version-patch convention, (b) sequenced dep cut (libmacos live on npm before outpost). Owed: cross-team memo or Discussion before next cut. **17-run carry.**
+- **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67/**76**; SKILL.md edit still owed (16th run carry).
+- **`docs` type-allowlist skill update PR** — **16 recurrences** (run-76 +#858). RE Exp 38 (#813) closed `not_planned` 2026-05-10; superseded by spec 860 / #838 (`habit-to-policy` repair move codified; standing `time_to_first_approval_hours` meter). SKILL.md edit still owed under spec 860 typology.
+- **`kata-release-cut` skill update**: warn against (a) `npm version patch` EBADPLATFORM noise (reproduced again run-76 — version write still succeeded), (b) first-release dependency-race (verify foundation packages live before tagging dependents), (c) first-release-at-non-0.0.0 version-bump convention.
+- **Brew publish clean run-76** — verify reproduces on next brew-triggering cut before removing `bunfs ENOENT` from Open Blockers.
 
 ## PR Status
 
-| PR | Title | State | Action (run-44) | Stuck |
+| PR | Title | State | Action (run-81) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #722 | docs(website): kata internals skill count drift | CLEAN, no approval | block-comment posted; awaiting approval | 1 (new) |
-| #721 | fix(security): justfile audit parity | CLEAN, no approval | block-comment posted; awaiting approval | 1 (new) |
-| #717 | design(780): wiki lifecycle commands | **MERGED** `1d581d48` | rebased+merged | — |
-| #696 | plan(630): summit validate composition warnings | **MERGED** `53203e4e` | rebased+merged | — |
-| #720 | plan(660): map product page activity-layer walkthrough | **MERGED** `458275fd` | merged run-43 | — |
-| #719 | docs(design): revert design/CLAUDE.md rename | **MERGED** `69dc8358` | merged run-42 | — |
-| #714 | fix(kata-implement): trim Step 1 (#713) | **MERGED** `3099a89a` | merged run-40 | — |
-| #711 | design(770): agent tooling | **MERGED** `ec79c41d` | merged run-38 | — |
-| #712 | plan(770): agent tooling | OPEN, `plan:approved` + `hold` (dickolsson) | unchanged — human hold remains | 2 |
-| #701 | fix(terrain): deterministic generateCommentKeys | CONFLICTING, `hold` | unchanged | 2 |
-| #700 | feat(terrain): enumerate miss keys | MERGEABLE | unchanged — needs rebase + approval | 2 |
-| #697 | feat(summit): emit composition warnings (#630) | MERGEABLE | unchanged — needs rebase post #696 + approval | 2 |
-| #669 | docs(website): fix internals drift | CLEAN | unchanged (`docs` non-allowlist) | 6 |
-| #667 | fix(security): cloud credential dotfiles | CLEAN | unchanged (awaiting approval) | 5 |
-| #657 | feat(kata-design): pre/post-push checklist (#654) | CLEAN | unchanged (awaiting `plan:approved`) | 6 |
-| #655 | docs(kata-design): Staff Exp 30 checklist | CLEAN | unchanged (`docs` non-allowlist) | 6 |
-| #650 | fix: VERSION at compile time (closes #647) | CLEAN | unchanged | 6 |
-| #648 | spec(740): seed homebrew-tap | CLEAN, `hold` | unchanged | 6 |
-| #646 | fix: VERSION at compile time (closes #627) | CLEAN | unchanged — fixes brew bunfs ENOENT | 6 |
-| #630 | fix(ci): skip publish-npm smoke test on os mismatch | CLEAN | unchanged — Staff EBADPLATFORM fix | 7 |
-| #618 | spec(730): dependabot ↔ .github/actions sync | CHANGES_REQUESTED | unchanged; spec author owns | 7 |
-| #607 | design(700): git-installable pack repos | CHANGES_REQUESTED | unchanged | 9 |
-| #460 | docs(specs): approve design 510 | CLEAN | unchanged; routed to PM | 27 |
+| #872 | feat(880) canonical-metric cardinality and class boundary | CLEAN | NEW — kata-implement output, 14/14 CI, no approval; gate-status comment posted | 0 |
+| #871 | docs(website) fix fit-pathway agent output description | CLEAN | run-80 carry — type `docs` allowlist gap | 1 |
+| #866 | docs(kata-release-merge) admit `docs` PR type to allowlist | CI red | run-80 carry — `instructions` FAIL (L4 cap) + no approval | 1 |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | run-76 carry — type `docs` allowlist gap | 1+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | run-76 carry — no approval | 2+ |
+| #811 | docs(kata-documentation) Phase 0 → Phase 1 | CLEAN | run-76 carry — type `docs` allowlist gap | 5+ |
+| #773 | fix(kata-documentation) restrict errors_found | DIRTY substantive | run-76 carry — substantive conflicts (rebase deferred pending approval) | 8+ |
+| #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | run-76 carry — type `docs` allowlist gap | 8+ |
+| #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | run-76 carry — **max 11d+**; RE Exp 39 horizon 2026-05-15 (3d) — escalation deferred | 11+ |
 
-**Merged this run (run-44):** 2 — PR #717 at `1d581d48`, PR #696 at `53203e4e`.
+Off-cycle merges since Run 80: **#868** feat(890) kata-skills benchmark family at `35acacbc` (squash by trusted account → libeval@v0.1.35 cut). #870 merged in Run 80. Sweep this run posted gate-status comment on #872 only; other carries had recent (≤7d) block comments.
 
 ## Main Branch CI
 
-**GREEN on `780b6a4d`** ("chore: bump 36 packages for 2026-05-03 wave"). Path through run: `458275fd` → `1d581d48` (#717 merge) → `53203e4e` (#696 merge) → `780b6a4d` (release bump commit). All 5 required workflows (Context/Quality/Security/Test/Data) verified success on `53203e4e`; bump-commit CI runs queued at write time but is a no-op on package.json-only changes.
+**GREEN at `63078e04`** (Run 81 mechanical format fix). Quality workflow run 25714549266 SUCCESS. Prior failures (8 consecutive Quality runs since 2026-05-11T20:40Z) were all the same `products/pathway/test/serve.test.js` 80-col issue from `a00e3279`. Resolved.
 
 ## Releases
 
@@ -142,10 +59,8 @@ Today's run-40: `releases_cut=0`, `prs_merged=0`. Today total: 9 events recorded
 
 ## Metrics
 
-Two canonical metrics (single-metric-per-skill protocol):
-
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-44 row: 37, all-time-largest single-day wave)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (run-44 row: 4 = #717+#696+#719+#720; updated from earlier 2 to 4 today)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-82: 1 libeval@v0.1.36**; run-81: 0; run-80: 0; run-79: 1 libeval@v0.1.33; run-76: 3; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-82: 0**; run-81: 0; run-80: 1 #870; run-79: 1 #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
 
 ## Open Blockers
 
@@ -157,3 +72,4 @@ Two canonical metrics (single-metric-per-skill protocol):
 - **PR #618** — CHANGES_REQUESTED, spec author owns.
 - **PR #607** — CHANGES_REQUESTED + awaits design:approved.
 - **SDK pin `0.2.112`** — carry-forward.
+- **Brew bunfs ENOENT** — provisional clear after run-76 success; verify on next brew-triggering cut.

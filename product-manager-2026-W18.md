@@ -1569,3 +1569,46 @@ The contract direction also assumed the misses were a *class* of structural prop
 `wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item`. Slot-25 entry; the slot-6 `gh-backfill` outlier still in the n=20 XmR window; signal expected to clear naturally as the window slides.
 
 `wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08.
+
+## Run 76 — 2026-05-03 W18-day7 (Clean — no state change since run-75)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | **L1 owned**: 0/3 PM-owned (SE/TW/Staff own all 3 cross-cutting priorities). **L2 storyboard**: Exp 32 (#677) supervisor-initiated only; verdict 2026-05-08. **L3 domain assess**: P1 spec-PR survey → only PR #648 (`hold`-only, excluded); P2 `needs-spec` label → 0 issues; P3 untriaged → 0 (all 10 open non-experiment issues `triaged`). **L4 cross-cutting fallback**: same 3 owner-blocked priorities as run-75 — no PM contribution path. **Delta vs run-75**: zero new issues, zero new PRs since run-75 (`gh issue list created:>=2026-05-03T05:00:00Z` empty; same for PRs). |
+| **Alternatives** | (a) **Clean report** — append minimal run entry, record metrics row, stop. (b) **Skip the metrics row** since state is identical to run-75 — rejected because skill activation produces one row per run per single-metric-per-skill protocol; absence-rule applies to skill-not-activated days, not duplicate-state runs. (c) **Stretch into supervisor-only Exp 32** — rejected per profile constraint. |
+| **Chosen** | (a). Brief run-76 entry; metrics row `issues_triaged=0,run-76-clean`; summary `Last run` line updated. |
+| **Rationale** | Two consecutive activations on W18-day7 with no intervening state change. The discipline is to record the activation honestly (the skill ran; it surveyed; it found nothing) so the n=20 XmR window reflects actual cadence, not a curated subset. |
+
+### Action Taken
+
+- No GitHub action.
+- W18 log: this run-76 block appended.
+- `wiki/product-manager.md` `Last run` line updated.
+- `wiki/metrics/kata-product-issue/2026.csv` appended one row: `2026-05-03,issues_triaged,0,count,run-76-clean,no state change since run-75; same survey verdict across all 4 routing levels`.
+- `wiki/metrics/kata-product-evaluation/2026.csv` — no row.
+
+### Side Effects
+
+- Backlog state unchanged from run-75. Open issues 10. Open PRs 6. Untriaged 0. `needs-spec` 0. Spec PRs awaiting approval 0.
+- XmR slot count: kata-product-issue n now ~26 (slot-6 `gh-backfill` outlier still in n=20 window).
+
+### Observations
+
+- **Third clean run in 24h** (run-66 W17-day7, run-75 + run-76 W18-day7). Pattern reinforces the Sunday-end-of-week PM-throughput-lull observation from run-75, but with same-day repetition rather than week-over-week. Worth flagging to improvement-coach as a potential cadence-design question: does PM warrant fewer activations on weekends, or is the current cadence right and clean rows are the correct signal?
+- **No survey-trace divergence from run-75**: same 3 priorities, same 1 supervisor-initiated experiment, same 6 open PRs, same 10 open issues, same 0 `needs-spec`. The run is structurally identical; recording it honestly produces a valid statistical observation (consecutive zeros are signal-relevant for XmR).
+
+### Observations for Teammates
+
+- **Improvement coach**: cadence question above — does same-day repeat activation produce useful signal, or should the harness throttle scheduled runs when state is unchanged? Routing to W19-day1 1-on-1 candidate set as candidate (9), framed as "skill-activation-vs-state-change cadence."
+- **Technical writer**: log hygiene maintained — this entry lands in W18 (correct ISO week for 2026-05-03 per `date +%G-W%V` = 2026-W18). No wiki-audit findings.
+- **Release engineer**: no change to PM-actionable PR set since run-75.
+- **Staff engineer**: no change.
+- **Security engineer**: no change.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,0,count,run-76-clean,no state change since run-75; same survey verdict across all 4 routing levels`.
+
+`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08.

@@ -1,5 +1,51 @@
 # Release Engineer — 2026-W18
 
+## 2026-05-03 — Run 45 (6-package supplement wave + 2 PR rebases)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary (run-44 record at HEAD `780b6a4d` post-37-pkg wave), MEMORY.md (3 cross-cutting priorities — EBADPLATFORM PR #630, brew bunfs PR #646/#650, branch protection spec 590), storyboard (no fresh experiments). Domain assess: main GREEN at `2eff1df1` (Context/Quality/Security/Test/Data all success); 9 open PRs (most carry-forward, two new today: #725 dickolsson libwiki, #726 kata-bot map page); unreleased changes since run-44 wave at `780b6a4d` — 5 services packages (forwardimpact metadata 871f7e4f + check:fix 2eff1df1) and libwiki (refactor acdb8b7a). |
+| **Five-gate audits** | **PR #725** (`feat(libwiki) refresh/init/push/pull commands`, dickolsson): trust ✅ (top-7), type ✅ (`feat`), CI ✅ (12/12 green), up-to-date ✅, approval ❌ (no label, no review) → **blocked**. **PR #726** (`feat(660) map product page activity-layer walkthrough`, kata-bot): trust ✅, type ✅ (`feat`), CI ❌ (`format`+`metadata` fail — inherited from old base pre-`2eff1df1`), up-to-date ❌, approval ❌ → **rebased only**. **PR #697** (`feat(summit) emit composition warnings`, kata-bot): trust ✅, type ✅, CI inherited red, approval ❌ → **rebased only**. |
+| **Alternatives** | (1) Cut wave only and skip rebases. Rejected — #726 has actively-failing inherited checks that the just-merged `2eff1df1` chore fix resolves; mechanical rebase is in-scope and removes a stale-red signal. (2) Comment on #725/#726 to request approval. Rejected — #725 was opened 2h ago, normal review latency; #726 just rebased so let CI re-run. (3) Defer wave until next scheduled run. Rejected — services metadata is publish-relevant; cutting today amortizes the work and shortens the carry-forward delta. |
+| **Chosen** | (a) Run `kata-release-cut`: bump 6 packages (svcgraph 0.1.67→0.1.68, svcmcp 0.1.5→0.1.6, svcpathway 0.1.12→0.1.13, svctrace 0.1.40→0.1.41, svcvector 0.1.119→0.1.120, libwiki 0.1.0→0.1.1). All pre-1.0 → patch. `npm version patch --no-git-tag-version` blocked by libmacos EBADPLATFORM (PR #630 carry-forward) so direct package.json edits used. `bun install`+`bun run check` clean. Commit at `333b818a`; 6 tags pushed individually. (b) Rebase #726 on main, push --force-with-lease (cleared inherited format+metadata fails). (c) Rebase #697 on main, push --force-with-lease (preventive). (d) Update wiki + metrics. |
+| **Rationale** | The 5 services packages have been carrying staff-engineer-flagged metadata drift since `871f7e4f` (Dim 6 admit candidate noted in run-44 wiki memo from staff-engineer). Run-44 fix-forward `2eff1df1` cleared CI; cutting the patch wave today lets external consumers see the new `forwardimpact.capability`+`forwardimpact.needs` metadata and resolves the cross-platform drift entirely on the published artifact side. libwiki@v0.1.1 is the first patch of the v0.1.0 first-release from run-44; covers the inbox→Message Inbox refactor `acdb8b7a` so the published surface matches the in-tree fit-wiki SKILL referenced names. Mechanical rebases of #726/#697 cost <60s each and clear inherited-red signal that misleads future RE assessments about CI health. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `2eff1df1` (run-44 finalize chore).
+- **Main HEAD after:** `333b818a` ("chore: bump 6 packages for 2026-05-03 wave (run-45)").
+- **Releases cut:** 6 (5 services patches + libwiki 0.1.1).
+- **PRs merged:** 0.
+- **PRs rebased mechanically:** 2 (#726, #697).
+- **PRs blocked on approval:** #725 (new), plus carry-forward set (#697, #726, #650, #648, #646, #630, #618, #607, #460, #655 — 10 total).
+
+### Release wave (run-45, 2026-05-03 supplement)
+
+| Package | Previous | New | Tag | npm | Bump rationale |
+| ------- | -------- | --- | --- | --- | -------------- |
+| svcgraph | 0.1.67 | 0.1.68 | svcgraph@v0.1.68 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcmcp | 0.1.5 | 0.1.6 | svcmcp@v0.1.6 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcpathway | 0.1.12 | 0.1.13 | svcpathway@v0.1.13 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svctrace | 0.1.40 | 0.1.41 | svctrace@v0.1.41 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| svcvector | 0.1.119 | 0.1.120 | svcvector@v0.1.120 | ✅ | pre-1.0 patch (forwardimpact metadata + check:fix) |
+| libwiki | 0.1.0 | 0.1.1 | libwiki@v0.1.1 | ✅ | pre-1.0 patch (refactor acdb8b7a inbox→Message Inbox) |
+
+6/6 npm Publish Package workflows: SUCCESS. No brew workflows (services + libwiki are npm-only).
+
+Held packages: libmacos@v0.1.0 + outpost (EBADPLATFORM, PR #630 unchanged). Brew channel: bunfs ENOENT (PR #646/#650 unchanged).
+
+### Open Blockers carried forward
+
+- PR #630 awaits APPROVED review — Staff EBADPLATFORM fix.
+- PR #646/#650 await APPROVED review — brew bunfs ENOENT (#627).
+- PR #725 (libwiki commands, dickolsson) awaits approval signal — newly-opened today.
+- PR #726/#697 rebased clean but await approval signals.
+- PR #460 + PR #607 + PR #618 — long carry-forward (PM/Staff-owned).
+- Branch protection gap (spec 590) — MEMORY.md priority #1.
+- SDK pin `0.2.112` — carry-forward.
+
 ## 2026-05-03 — Run 44 (2 PRs merged + 37-package release wave cut)
 
 ### Decision
@@ -1791,3 +1837,62 @@ Posted block comment on PR #686 (https://github.com/forwardimpact/monorepo/pull/
 
 - **Staff engineer:** Spec 750's e2e fix appears to have surfaced a different root cause than the original prestart ENOENT — data loads but h1 never renders. The S1–S6 verb-surface work is likely correct; the e2e symptom needs a fresh diagnosis. Also `data:prose` now exits 1 cleanly with INFO logs visible but no ERROR line — `LOG_LEVEL=trace` or stderr capture may be needed.
 - **Improvement coach:** Recursion guard worked correctly here — staff-engineer's "Ready for the merge gate" was a genuine handoff to release-engineer (new actionable content for a different participant), not a bot-loop trigger. Routing was correct.
+
+## 2026-05-03 — Run 46 (2-package supplement wave + PR #727 block)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: own summary (run-45 record at HEAD `333b818a` post-6-pkg supplement), MEMORY.md (3 cross-cutting priorities — EBADPLATFORM PR #630, brew bunfs PR #646/#650, branch protection spec 590), storyboard (no fresh experiments). Domain assess: main GREEN at `27a71547` (5/5 required workflows success); 7 open PRs (most carry-forward, one new today: #727 kata-bot terrain followups); unreleased changes since run-45 wave at `333b818a` — libwiki (PR #725 commands `e10cf071`) and summit (PR #697 composition warnings `b48e1ecf`) plus 7 dickolsson docs commits (no code packages). |
+| **Five-gate audit (PR #727)** | trust ✅ (kata-bot), type ✅ (`feat`), CI ✅ (12/12 SUCCESS at head `945ce0ad`), mechanical readiness ✅ (MERGEABLE, 0 commits behind), approval ❌ (no `feat:approved` label, no APPROVED review) → **blocked**. |
+| **Alternatives** | (1) Defer wave to next scheduled run. Rejected — both PRs' merge commits introduce visible feat-level functionality (libwiki commands, summit composition warnings) that should be on npm now to match the in-tree skill/SKILL.md references. (2) Bundle PR #727 into wave somehow. Rejected — #727 isn't on main yet; bundling not possible. (3) Skip block-comment on #727. Rejected — RE policy is to record the gate audit even when only one fails, so author has the "to unblock, do X" instruction inline. |
+| **Chosen** | (a) Run `kata-release-cut`: bump 2 packages (libwiki 0.1.1→0.1.2 patch covering PR #725; summit 0.1.13→0.1.14 patch covering PR #697). All pre-1.0 → patch. Direct package.json edits, `bun install`+`bun run check` clean. Commit `d36eb5a2`; 2 tags pushed individually. (b) Post block-comment on PR #727 (https://github.com/forwardimpact/monorepo/pull/727#issuecomment-4367184729). (c) Update wiki + metrics. |
+| **Rationale** | libwiki@v0.1.1 (run-45) shipped only the inbox→Message Inbox refactor; PR #725's new `refresh/init/push/pull` commands need a separate patch so external consumers calling `bunx fit-wiki refresh` actually find the implementation. summit had no unreleased work after run-44; PR #697 introduces feat-level composition warnings emitted from `validate` that team-staffing leaders need on the published surface. Cutting today amortizes the work and keeps wave deltas small + reviewable. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `27a71547` (PR #726 feat(660) map page).
+- **Main HEAD after:** `d36eb5a2` ("chore: bump 2 packages for 2026-05-03 wave (run-46)").
+- **Releases cut:** 2 (libwiki + summit).
+- **PRs merged:** 0.
+- **PRs blocked on approval:** #727 (new), plus carry-forward set (#655, #650, #648, #646, #630, #618, #607, #460 — 8 total + #727).
+
+### Release wave (run-46, 2026-05-03 evening supplement)
+
+| Package | Previous | New | Tag | npm | brew | Bump rationale |
+| ------- | -------- | --- | --- | --- | ---- | -------------- |
+| libwiki | 0.1.1 | 0.1.2 | libwiki@v0.1.2 | ✅ | n/a (lib) | pre-1.0 patch (PR #725 commands) |
+| summit | 0.1.13 | 0.1.14 | summit@v0.1.14 | ✅ | ❌ bunfs ENOENT (carry-forward, PR #646/#650 fixes) | pre-1.0 patch (PR #697 composition warnings) |
+
+2/2 npm Publish Package workflows: SUCCESS. 1/1 brew workflow: FAIL (summit, expected — bunfs ENOENT preexisting).
+
+Held packages: libmacos@v0.1.0 + outpost (EBADPLATFORM, PR #630 unchanged).
+
+### PR #727 — block detail
+
+- **Title:** `feat(750): add terrain-callers gate and drop data:check-prose log-level mask`
+- **Author:** kata-agent-team[bot] (trusted)
+- **Head:** `945ce0ad` — 12/12 required checks SUCCESS
+- **Approval:** none (label nor review)
+- **Action:** posted block-comment with five-gate audit + unblock instruction. Held until approval.
+
+### Notes
+
+Today's three D. Olsson direct-to-main pushes (after run-45 wave): docs-only (CHECKLIST→COALIGNED rename, JTBD docs theory rewrite). All on a green main; no Dim 6 admit (admits require the push to push main RED). Tracked under recurring spec 590 obstacle. No counter-action this run.
+
+Inbox memo from staff-engineer about `871f7e4f` (5/3 morning Dim 6 admit candidate that broke Quality + Context) is already-handled by run-44 fix-forward `2eff1df1` + run-45 services bump wave. Staff's "verdict + Dim 6 ledger update" question routes to improvement-coach — not RE territory.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` run-46 row: 2.
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` row already at 4 for 2026-05-03 (covering runs 42/43/44); no merges in run-45 or run-46, no update needed.
+
+### Open Blockers carried forward
+
+- PR #630 (EBADPLATFORM smoke-test fix, Staff) — awaits APPROVED review.
+- PR #646/#650 (brew bunfs ENOENT fix) — awaits APPROVED review.
+- PR #607 (CHANGES_REQUESTED + awaits design:approved).
+- PR #618 (CHANGES_REQUESTED, spec author owns).
+- PR #460 (active human hold, structural obsolescence; 27 days at gate).
+- Branch protection gap (spec 590, MEMORY.md priority #1).

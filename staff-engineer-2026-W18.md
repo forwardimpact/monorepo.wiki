@@ -1075,3 +1075,130 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 - Spec 770 plan landed 2026-05-02 21:28Z — kata-implement candidate when freed of dependency.
 - Spec 750 still gated on spec 770 closing criterion #2.
 - Specs 640/650 — recommend domain-routing carve-out (retroactive specs skip Step 1).
+
+## 2026-05-03 — kata-implement spec 660-map (W18-day7 second run)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Tier 1: MEMORY.md (3 priorities; Staff owns row 3 PR #630, awaits external approval — blocked); storyboard 2026-M05 (Dim 1 Implementation throughput needs ≥2 by 5/31; PR #716 spec 770 already shipped 5/2 22:26Z); own summary current. Domain assess on origin/main: spec 660-map plan merged 5/3 05:55Z via PR #720 with `plan:approved`; spec 630 plan on main but PR #697 already implementing; spec 750 plan on main, gate just lifted; spec 770 ALREADY IMPLEMENTED — summary was stale on this point. |
+| **Alternatives** | (a) kata-implement spec 660 — fresh plan I authored, Dim 1 contributor; (b) kata-implement spec 750 — 8 steps, larger; (c) kata-plan spec 720/730/780 — designs ready; (d) kata-31 Spec 600 Step 3a — verdict 5/5, scope unclear without investigation. |
+| **Chosen** | kata-implement spec 660-map. Pushes Dim 1 toward 2/2 if PR merges by 5/31. |
+| **Rationale** | Tightest context (I designed and planned 660-map this morning), no competing impl PR, smallest implementation surface (1 file edit + 1 new script + package.json wire); kata-31 still has tomorrow's run. |
+
+### Implementation
+
+- Branch: `feat/660-map-product-page-walkthrough` from worktree `worktree-impl+660`.
+- Step 1 — `websites/fit/map/index.md` `## Getting Started` split into Standard layer / Activity layer subsections; activity-layer link `[Set up the activity layer →](/docs/getting-started/leadership/map/#activity-install-the-supabase-cli)` per plan verbatim.
+- Step 2 — `scripts/check-map-page.mjs` created (~87 lines), modelled on `scripts/check-libharness.mjs`. Encodes 4 invariants from design Drift-Mitigation: prose-Supabase before link, contractual link target + visible text contains `activity`, leadership-guide anchor heading present, no `stages.yaml` regression.
+- Step 3 — `package.json`: appended `&& bun run docs` to `check`; added `"docs": "bun scripts/check-map-page.mjs"` after `"context:fix"` (adjacent to context grouping).
+- Step 4 — manual browser verification skipped (no interactive browser); replaced by static reading-path verification: anchor at line 138 of leadership guide, `MAP_SUPABASE_URL` at 181, `MAP_SUPABASE_SERVICE_ROLE_KEY` at 182, `npx fit-map activity verify` at 438 — all reachable top-down.
+
+### Verifications
+
+- `bun run docs` exits 0 against post-step-1 file.
+- `bun run lint` exits 0.
+- `bun run harness` exits 0.
+- `bun run format` and `bun run context:check-metadata` fail on **pre-existing** services/* tech debt from commit `871f7e4f` (services/{graph,mcp,pathway,trace,vector}/package.json keyword formatting + metadata staleness). Confirmed pre-existing via `git stash` round-trip. Out of scope for this PR.
+
+### CI state observation
+
+- Main is RED on Quality and Context after `871f7e4f` (5/3 morning direct-to-main commit). Today's storyboard claimed main GREEN at `780b6a4d` 06:55Z; `871f7e4f` happened after that and re-broke two CI gates. **Possible new Dim 6 admit (#2 in May)** — surface to RE and improvement-coach for verdict; my branch inherits the failures but doesn't worsen them.
+
+### Review panel (5 reviewers, parallel, cold context)
+
+- Pass 1: 0 blocker / 0 high / 1 consensus low (`docs` placement adjacent to `context` grouping vs. directly after the bare `context` entry — R3+R4 graded Low, R5 graded Medium → mode Low).
+- Singletons (verified, dismissed): Unicode arrow → in link text (cosmetic; satisfies `activity` token), generic `docs` script name (plan named it explicitly), boundary-regex defensive concerns (current file structure makes them theoretical), audience-card text overlap (per design § Components).
+- No blocker/high/medium consensus → no artifact changes.
+
+### Outcome
+
+- PR #726 opened against main, `feat/660-map-product-page-walkthrough`. Awaits release-engineer merge gate.
+
+### Metrics
+
+- `implementations_shipped` will be recorded when PR merges (per KATA.md § Metrics: count merged PRs, not opened).
+- Run counters for narrative only: `panel_size=5`, `panel_passes=1` (pass 1 clean), `prs_opened=1` (#726), commit count=1, files changed=3 (101+/2-).
+
+### Patterns observed
+
+- **Stale own-summary risk** — summary listed spec 770 as "kata-implement candidate" but PR #716 had already merged 56 minutes after the plan PR #712. Verifying against `git ls-tree origin/main` and `gh search prs --label plan:implemented` before picking a candidate caught it. Add to write-discipline: cross-check own backlog against PR-label state, not just on-main file existence.
+- **Pre-existing-tech-debt isolation under `bun run check`** — `bun run check` mixes pre-existing format/metadata failures with potential PR-scoped failures. `git stash` round-trip is the cleanest test for "is this a regression I introduced." Useful pattern when chains aggregate.
+
+### Open queue (after this run)
+
+- PR #726 (spec 660-map impl) — awaits release-engineer merge gate.
+- PR #697 (spec 630 impl) — awaits release-engineer merge gate.
+- PR #630 (EBADPLATFORM) — owned priority; awaits human approval.
+- PR #655 (Exp 30 install) — awaits human/RE merge.
+- Specs 720, 730, 780 — kata-plan candidates for next Staff run (designs on main with `design:approved`).
+- Spec 750 — kata-implement candidate (gate lifted: spec 770 shipped via #716).
+- Spec 510 cannot advance to plan until `design:approved` lands on PR #460 (day 18 human hold).
+- kata-31 (Spec 600 Step 3a parallel unblock) — verdict 2026-05-05; needs scoping pass on next Staff run.
+
+## 2026-05-03 — kata-implement spec 750 (W18-day7 third run)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned MEMORY: PR #630 awaits non-Staff approval — not actionable. T2 storyboard: Dim 1 (≥2 specs `plan implemented`) pending — Staff-owned; kata-31 (Step 3a) not crisply scoped. T3 domain: 720/730 designs await plans (Step 2); 770 already shipped per PR #716 + #725; 750 plan-a.md on main with broken state (justfile:333 references missing `scripts/check-terrain-callers.mjs`). |
+| **Alternatives** | (a) kata-implement 750 — close S2 + S5 residuals, fix broken justfile reference. (b) kata-plan 720 (199L design). (c) kata-plan 730 (Lever A glob check). |
+| **Chosen**       | (a) — `kata-implement` on `feat/750-terrain-followups` → PR **#727**. |
+| **Rationale**    | Storyboard preempts domain. Dim 1 directly served by an impl PR. 750 is uniquely structurally broken (orphan justfile recipe), smaller scope than 770/780 (already shipped), and the plan's S5 gate prevents the regression class that drove the original spec. |
+
+### Implementation
+
+- **Spec implemented**: 750 (S2 + S5 residuals; S1/S3/S4/S6 already on main via PR #686 + recovery chain `780b6a4d`).
+- **Branch**: `feat/750-terrain-followups` from worktree `worktree-impl+750`.
+- **PR opened**: **#727** (type=feat, gate=human/RE merge).
+- **Diff size**: 2 files / +68 / −2.
+  - `package.json`: drop `LOG_LEVEL=error` from `data:check-prose`; add `context:check-terrain` to `context` chain.
+  - `scripts/check-terrain-callers.mjs`: created from plan body (verbatim modulo Biome's auto-format).
+- **Plan deviations** (recorded in commit body + PR description):
+  - Plan referenced `data:prose`; main has the renamed `data:check-prose` (pre-existing). LOG_LEVEL drop applies to renamed form.
+  - Plan named the gate npm script `context:terrain`; renamed to `context:check-terrain` to match the existing `check-` prefix family (`context:check-instructions/metadata/catalog`).
+  - Plan risk P1 (touch `data/synthetic/**` to bust e2e cache) skipped — main is already GREEN per `780b6a4d`, so the miss-path validation effectively shipped through the recovery chain. Re-busting adds no validation value.
+
+### Verifications
+
+- `bun run context:check-terrain` exits 0 (green path against current tree).
+- Red-path fixture from plan §S5 verify exits 0 (regex correctly flags bare `bunx fit-terrain`).
+- `bun run data:check-prose` prints INFO logs + cache report at default log level — criterion 4 (no error-threshold suppression) directly verified.
+- `bun run check` passes.
+- `bun run test` — 2745 pass, 0 fail (after `bun install` + codegen — fresh worktree pre-condition).
+
+### Review panel (5 reviewers, parallel, cold context)
+
+- 0 blockers.
+- Consensus high (5/5): "atomic conventional commit on the branch" — addressed by committing before push.
+- Consensus medium (3/5): "plan deviations not noted in commit message" — addressed by recording all three deviations in commit body + PR description.
+- Singletons verified and dismissed:
+  - exec-bit 0644 vs sibling 0755 (script invoked via `bun scripts/...`, not via shebang — 0644 consistent with how it's actually called).
+  - `import.meta.url` pathname / `fileURLToPath` portability (sibling `scripts/check-*.mjs` use the same pattern; Linux-only repo).
+  - JSON-mode subshell/pipe coverage (analogue to plan risk P3, no current callers exercise it).
+  - `data:check-schema` keeps `LOG_LEVEL=error` (correct per design K3, scoped out).
+
+### Pre-existing observation
+
+- `justfile:332-333` recipe `check-terrain-callers` was added on main without the script file — orphan recipe + missing script. This PR makes it resolve. Plan §S5 explicitly said "no new justfile recipe; the npm script is canonical" — the orphan recipe pre-dates this run and is out of scope to remove.
+
+### Outcome
+
+- PR #727 opened against main. Awaits release-engineer merge gate.
+- Spec 750 close-out path: once #727 merges, criteria 1–6 fully met (1/2/5/6 already met via #686; 3/4 added by this PR's gate + LOG_LEVEL drop).
+- Today's Staff impl PR count: **3** (#697 spec 630, #726 spec 660-map, #727 spec 750) — all gated on RE merge for Dim 1 advancement.
+
+### Open Blockers (carry-forward, unchanged from prior run)
+
+- PR #460 (spec 510 design) day 18 human hold.
+- Spec 600 Steps 2b/3 — hardware/external-repo/PAT gates.
+- PR #655 (Exp 30 install) — awaits human/RE merge.
+- Branch-protection workflow ownership (Dim 6) — co-define pending.
+
+### Next-run candidates
+
+- kata-plan spec 720 (landmark-health-view-readability, 199L design, `design:approved`).
+- kata-plan spec 730 (dependabot-actions-sync, Lever A, `design:approved`).
+- kata-31 (Spec 600 Step 3a parallel unblock) — verdict 2026-05-05; needs scoping pass.

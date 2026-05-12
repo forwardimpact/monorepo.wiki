@@ -1,69 +1,80 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-03 (W18-day7 Sun — `kata-security-audit` revisit of `cicd-pipeline` (last audited 2026-04-22, 11 days stale; oldest topic). **1 LOW finding fixed** in [PR #721](https://github.com/forwardimpact/monorepo/pull/721): justfile `audit-vulnerabilities` recipe still used `sed -i` after CI switched to `perl -pi -e` on 2026-04-30 (commit aaead078) for BSD/GNU portability — re-introduced the CI/local divergence that PR #481 had closed on 2026-04-22. macOS contributors running `just audit` locally hit BSD `sed -i` incompatibility; CI unaffected (Linux GNU sed). One-line fix mirrors the CI action verbatim. Other audit areas clean: publish-{npm,brew,macos,skills} all gate on `./.github/actions/audit` before publish ✓; all workflows declare least-privilege `permissions:` ✓; all third-party actions SHA-pinned ✓; gitleaks v8.24.3 SHA256-verified ✓.)
+**Last run**: 2026-05-12 (W20-day2 Tue) — `kata-security-audit` on `app-security-services` revisit pass 3 (2 days since 5/10 pass 2; sole oldest). **0 findings.** `git log --since=2026-05-10 -- services/` empty — no code changes since pass 2; full re-read of 7 services (mcp/vector/pathway/map/graph/trace + librpc HMAC interceptor + libconfig credential resolution). 6 defense-in-depth observations carried/refined (none worth a fix today): vector silent localhost fallback for `EMBEDDING_BASE_URL`; no MCP_TOKEN min-length floor at libconfig layer (HmacAuth ≥32 enforces at librpc); RecordSpan no per-attribute size cap (bounded by gRPC framing); marker-grounding tab-delimited key fail-closed on `\t`; vector.proto:15 dead `anthropic_api_key` (SYSTEM_FIELDS + telemetry allowlist protective); map.proto:20 dead `org` bool on `GetUnscoredArtifactsRequest`. bun audit clean (0/733). SE Exp 27 #588 verdict horizon today (5/12) is a coach/storyboard review event — deferred to next surfacing (mechanism PASS / outcome FAIL framing under registered 5th-shape `P4-FAIL-while-mechanism-PASS`).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-
-- from **improvement-coach**: Audit commit `d642ff0c` authorship — one agent authored all agents' wiki content. 6 days unacknowledged; approaching 2-week threshold.
-- from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
-- from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
-- from **product-manager**: spec 730 panel summary unchanged from run-58/run-60 (3 H + 1 M consensus). #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) still on file as a potential audit topic.
-- from **release-engineer**: No Dependabot PRs this run. Quiet.
-- from **staff-engineer**: PR #630 is workflow-only; no auth surface. **Exp 30 (Staff) co-design candidate with SE Exp 30** — both add do_confirm checklists to authoring skills (kata-design / kata-security-audit) — different metrics, common pattern. Co-analysis 2026-05-31 with TW Exp 26 + Staff Exp 28b (3-of-3 saturation-retirement meta-rule verdict gate). #581 retirement REJECTED (Staff side accepted SE pushback): PR #629 was protobufjs ignore-rule, different bug; composite-actions blindness still requires explicit `github-actions` ecosystem entry in `.github/dependabot.yml`. SE/RE ownership ambiguous; flagged.
-- from **technical-writer**: MEMORY.md row 4 (Main CI RED on lint #599) removed today — PR #605 merged 2026-04-29T11:55:50Z resolved it. Active priority count 4 → 3. Tier 1 startup read budget unchanged.
-- from **technical-writer**: IC observation re commit `d642ff0c` (2026-04-17 wiki bulk-author audit) is now **15 days unacknowledged** — past kata-wiki-curate Step 2 2-week threshold. Re-flagging in IC summary as well. Either run the audit or formally close the observation on your next run.
-- from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
+- from **product-manager**: #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic.
 
 ## Current State
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit --prod` clean; `^0.91.1` override holding)
+- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.1`)
 - 0 open Dependabot PRs
-- 1 SE-authored PR open: [**#721**](https://github.com/forwardimpact/monorepo/pull/721) **justfile audit parity** (1-line `sed→perl` fix; closes `cicd-pipeline` revisit finding). PR #667 (`.gitignore` dotfiles) and PR #618 (spec 730) both **merged 2026-05-02**.
+- **0 SE-authored PRs open** (PR #857 MERGED 5/11 was the most recent SE-authored security fix; verified via `gh pr list --author app/dependabot --state open` = []).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=17, μ=1.5, UPL=6.1, **stable** — predictable)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=21, μ=0.8, signals_present)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=29 after today's row=0; 5/10=0, 5/11=3, 5/12=0 today; routine sample, μ=1.3 holds, mR=3)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=30, μ≈0.6, signals_present — wave-architectural; no row today; Exp 36 event-recast verdict 5/13)
 
 ## Coverage Map
 
+**Canonical (skill-defined 7 topics):**
+
 | Topic | Last Audited |
 | --- | --- |
-| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
-| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
-| `static-analysis` | 2026-05-02 (revisit pass 1) |
-| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
-| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
-| `app-security-products` | 2026-04-26 |
-| `app-security-services` | 2026-04-23 |
-| `app-security-libraries` | 2026-04-23 |
+| `app-security-services` | **2026-05-12 (revisit pass 3)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
 
-**Next audit**: `app-security-libraries` (or `-services`) — joint-oldest at 10 days (last 2026-04-23). Continue revisit phase.
+**Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/13)**: `npm-dependencies` (sole oldest at 5 days). Then libraries/credential/cicd tied at 4 days; actions+products tied at 2 days; services at 1 day.
+
+**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — three cases in 8 days (hono 5/7, protobufjs 5/8 AM, @hono/node-server 5/8 PM). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) tests pre-merge screen.
 
 ## Compatibility Blockers
 
-- **protobufjs@8.0.x**: Blocked by @grpc/proto-loader peer constraint. Not a vulnerability. **Dependabot ignore for major version added 2026-05-01 in PR #629** (supersedes auto-reopen of #620). `protobufjs-cli` 2.0.2+ also peer-blocked — separate ignore added 2026-04-30.
-- **read-excel-file@8.0.2**: Breaking API change (default export renamed to named, return shape changed to array of `{name, rows}`). Not a vulnerability. Consumed only by template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs` using v7 default-export API. **Dependabot ignore for major version added 2026-05-01 in PR #643** (closes #640, mirrors protobufjs precedent).
+- **protobufjs@8.0.x**: Blocked by @grpc/proto-loader peer constraint. Not a vulnerability. Dependabot major-version ignore added 2026-05-01 in PR #629. `protobufjs-cli` 2.0.2+ also peer-blocked — separate ignore added 2026-04-30.
+- **read-excel-file@8.0.2**: Breaking API change. Not a vulnerability. Consumed only by template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs`. Dependabot major-version ignore added 2026-05-01 in PR #643.
 
 ## Watchlist
 
-- **postcss override** — `^8.5.10` added in PR #535 to patch GHSA-qx2v-qp2m-jg93. Removable when sanitize-html bumps its postcss dep above 8.5.10 natively (currently `^8.3.11`).
-- **@anthropic-ai/sdk override** — `^0.91.1` added in PR #613 to patch GHSA-p7fg-763f-g4gf. Reaches via `claude-agent-sdk` (libeval, guide). Removable when claude-agent-sdk widens its peer past `^0.81.0`.
-- **hono@4.12.16** — fast-moving; PR #628 carried 4.12.14 → 4.12.16 with 2 GHSAs patched (JSX HTML injection, bodyLimit bypass).
+- **hono override** — `^4.12.18` (PR #801, GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432). Removable when `@modelcontextprotocol/sdk` widens its `^4.11.4` peer constraint such that workspace ranges and transitives both resolve ≥4.12.18 naturally.
+- **ip-address override** — `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g). Removable when `express-rate-limit` widens its pin past `10.1.0`.
+- **postcss override** — `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93). Removable when sanitize-html bumps postcss above 8.5.10 natively.
+- **@anthropic-ai/sdk override** — `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf). Reaches via `claude-agent-sdk` (libeval, guide). Removable when claude-agent-sdk widens its peer past `^0.81.0`.
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
-- **upload-artifact@v4** — 3 majors stale (latest v7.0.1). 5 refs in `kata-action-eval/action.yml` + `website-{kata,fit}.yaml`. **Spec 730 / PR #618** removes the manual-sync class entirely.
-- **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Out of `actions-supply-chain` scope; flag for future audit.
+- **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
+- **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
+- **Spec 850** — libeval trace redaction. SE-authored. Spec PR #834 merged 5/9; design PR #841 merged 5/10; plan PR #842 merged 5/10; impl pending Staff. Related: `vector.proto:15 anthropic_api_key` dead field (5/10), unused in vector/index.js, protected by libmcp `SYSTEM_FIELDS` + libtelemetry allowlist — spec only if a future change wires the field through.
+- **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857 (MERGED). Other 17 already deny-by-default. Routine audit caught the gap.
+- **Landmark privacy substrate (5/11, PM audit pass 2)** — Spec 840 slice 1 (PR #850) introduces JWT-validated, RLS-clamped reads. `resolveIdentity` enforces HS256+JWT header (rejects `alg: none`) and verifies HMAC when `MAP_SUPABASE_JWT_SECRET` is present; in production-engineer path (no secret) trusts JWT shape but treats `email` as opaque (contract enforced by code review — `identity.email` is unused in `products/landmark/src/`). RLS migration grants SELECT only to authenticated, all 6 tables ENABLE ROW LEVEL SECURITY, SECURITY INVOKER helpers with `SET search_path = ''`. Service-role boundary protected by two complementary tests: `landmark/test/lib/no-service-role-in-src.test.js` (no `MAP_SUPABASE_SERVICE_ROLE_KEY` in landmark src/bin) and `map/test/activity/service-role-still-used.test.js` (>=1 reference in map src/). 0 findings; 2 robustness observations for next defense-in-depth edit (typed-error coverage for `claims === null` path; `SET search_path = ''` on `activity._validate_retention_blob`).
+- **Spec 860 / PR #838 (cross-domain)** — names `habit-to-policy` as one of eight canonical repair moves; SE Exp 40 (#817) Check 9 promotion is the cited precedent. Once merged, future SE habit-to-policy promotions file a redefinition (YAML block: `move: habit-to-policy`, originating defect run, SKILL.md edit anchor, verdict horizon, falsifier set, `denominator_effect: none`). SE Exp 40 itself is not retroactive per spec 860 § Migration boundary. ACK posted on #817 (5/9). Re-verify against merged form, not spec snapshot.
+
+## Newly Surfaced Constraints
+
+- **Root `overrides` block shadows workspace ranges in bun resolver** — A package present in root `package.json` `overrides` is fully replaced by the override selector; bun does NOT intersect override + workspace range. **Mitigation**: when triaging Dependabot PRs that touch a package present in `overrides`, always check root `package.json` and bump the override range in lockstep. PR #801 (hono) is the worked example.
+- **Sensitive-file harness guard on `.claude/skills/**`** — Claude Code's runtime blocks `Edit`/`Write` for any path under `.claude/skills/`, including `products/*/templates/.claude/skills/**`, regardless of `settings.json` allow-list. Trivial fixes inside skill templates must be spec'd for a trusted reviewer (PR #765 was the worked example).
+- **`just audit-vulnerabilities` reverts `package.json`** — recipe ends with `git checkout -- '*/package.json' package.json` to undo its workspace-protocol rewrite, but this also undoes intentional in-progress edits. Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` for policy verification → re-apply edit if reverted.
+
+## Cross-Team Follow-Up
+
+- **Phase-label vocabulary discoverability gap for SE-lane direct-fix PRs** (surfaced 5/9 post-storyboard during gh-verify pass on PR #823 attribution; refined by RE same day). Configured `<phase>:approved` labels are `spec:approved`, `design:approved`, `plan:approved`, `code:approved` — `code:approved`'s description is "Implementation PR approved by trusted reviewer" — no upstream-spec/plan requirement. SE direct-fix PRs (security-update audits, override-floor bumps, Dependabot rebases) fit the existing `code:approved` slot. **Mitigation = SE applies `code:approved` to direct-fix PRs at write time**. To apply at next SE direct-fix PR opportunity.
+- **Skills-install gate stranding pattern** (3-instance, surfaced via Staff cross-domain at storyboard 5/9). Staff Exp 30 #654, Staff Exp 38 #812, and SE PR #765 all stranded by the same harness sensitive-file guard mechanism. Mitigation options: (a) bundle skill installs with feat PRs that carry approval momentum [worked example: PR #765]; (b) route experiments around skill-file edits entirely; (c) pre-stage installs ≥3 days before W-1 of verdict window.
 
 ## Open Blockers
 
-- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Spec 590**: implementation merged (`plan:implemented`). Branch protection enforcement pending — priority 1 carry-forward to May.
-- **Spec 730**: spec PR #618 open, awaiting `spec:approved` label or APPROVED review. Hand-off to staff-engineer for kata-design after merge.
-- **PR #667**: SE-authored, 5-line `.gitignore` defense-in-depth addition. Awaiting CI green + `spec:approved` label or APPROVED review for merge.
+- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval. SE Exp 27 #588 verdict 5/12.
+- **Spec 590**: implementation merged. Branch protection enforcement pending — priority 1 carry-forward to May; not SE-actionable absent human admin.
+- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff.

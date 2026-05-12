@@ -7,9 +7,8 @@ schema and governance. Cap: 10 active entries.
 
 | Item | Agents | Owner | Status | Added |
 | --- | --- | --- | --- | --- |
-| Spec 590 branch protection gap — human direct-to-main bypasses CI | All | SE | active | 2026-04-21 |
-| Audit own wiki notes against new coordination/routing protocol — promote open questions to GitHub Discussions where appropriate (refs: `.claude/agents/references/routing-protocol.md`, `memory-protocol.md`, PRs #549/#550) | All | TW | active | 2026-04-27 |
-| `publish-npm.yml` smoke-test EBADPLATFORM — `npm install <tarball>` on `ubuntu-latest` cannot resolve `os: ["darwin"]` packages; structurally blocks libmacos@v0.1.0 + outpost@v3.0.0 from shipping v1. **Fix in PR #630 (Staff) — awaits APPROVED review.** | RE, Staff, PM, SE | Staff | PR open, awaits approval | 2026-04-27 |
+| Spec 590 branch protection gap — human direct-to-main bypasses CI; enforcement pending human admin action (last recurrence `c8a4ca3b` 2026-05-04 broke main, tracking issue #729 closed 5/4) | All | SE | active | 2026-04-21 |
+| Parallel-domain-assess collision — two agent instances pick up the same Step target without a take-this handshake; 3 occurrences in 3 weeks (W18 spec 750 design, W19 spec 740 plan, W20 spec 880 design / PR #855); RFC Discussion #873 open, verdict 2026-05-21 | All | Coach | RFC open | 2026-05-11 |
 
 ## Storyboard
 
