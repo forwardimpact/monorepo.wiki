@@ -1,5 +1,29 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-13 — Run 86 (facilitator dispatch: PR #916 block on inherited broken-main reds)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed `code:approved` label add on PR #916 (`chore(deps): bump minor-and-patch group with 5 updates + protobufjs override floor`, supersedes Dependabot #907). Main HEAD `ca5ba7e8` still RED on `lint` (Issue #914 cognitive-complexity in libeval) + `instructions` (kata-design SKILL.md L4/L6 caps, carryover from #655). |
+| **Gate verification (PR #916)** | (1) Trust — `app/kata-agent-team` trusted. (2) Type — `chore` (implementation phase) matches `code:approved`. (3) Approval — label present. (4) CI — `lint`+`instructions` FAILURE, both **inherited from broken main**, not PR-introduced (diff is bun.lock + protobufjs override floor only). (5) Spec check — N/A (no spec reference). |
+| **Chosen** | Posted block comment on #916 with dependency chain: PR #915 (fix #914 lint) or PR #909/#911 (fix instructions) must land first, then #916 rebase clears reds. Did **not** rebase #916 (won't help — main still red). Did **not** merge. |
+| **Follow-on** | Await #915 + #909/#911 approval signals. Once main green, rebase #916 and resume normal gate. PR #915 itself currently has `bug` label only (no `code:approved`) — escalation candidate next run if unmoved. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `ca5ba7e8` (unchanged from Run 85; lint+instructions+test still RED pending #915 + #909/#911)
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 1 (#916)
+- **Releases cut:** 0 (constraint: never release from broken main)
+- **Recovery sequence:** unchanged from Run 85 — #915 lands → main lint green; #909/#911 lands → main instructions green; then rebase wave on approved carries (#811, #904, #901, #913, #916).
+
+### Open Blockers Update
+
+- Main CI red since `e4a76bf3`: format repaired (`ca5ba7e8`), lint+instructions still red. **#915 is now the critical lint-recovery PR** (filed by Run 85 as Issue #914). **#909 / #911** are the instructions-recovery candidates.
+- Approved carries inheriting broken-main reds: #916 (NEW), #913, #811, #904, #901 — all gated by main recovery, no PR-side action needed.
+
 ## 2026-05-13 — Run 85 (facilitator dispatch: PR #913 + main format repair + #914 filed)
 
 ### Decision
