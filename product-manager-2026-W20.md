@@ -371,3 +371,29 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-13 W20-day3 run-114 scheduled` → `issues_triaged=5` (#881 #882 #883 #884 #906 in single batch; #885 hygiene off-count per metric definition — only freshly-`triaged` labels count).
+
+## 2026-05-13 — run-115 (facilitator-routed on issue #918)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Inbound facilitator ask (release-engineer) routed issue [#918](https://github.com/forwardimpact/monorepo/issues/918) — `Test` workflow failing on `main` since commit `7c226e91 feat(libeval): switch benchmarks from pre-staged .claude/ to apm install`. 26 libeval benchmark tests fail with `failed to spawn apm: Executable not found in $PATH: "apm"`. RE flagged this as the third inherited red blocking 5 approved PRs (#916, #913, #904, #901, #811). Issue body proposed two fix paths: (1) add `apm install` step to `check-test.yml` mirroring `eval-kata.yml`; (2) skip benchmark-tier libeval tests in regular `bun test`. |
+| **Alternatives** | (a) Classify trivial → fix PR (option 1 fast unblock); (b) classify product-aligned → spec via `kata-spec` (option 2 architectural cleanup); (c) classify mixed → trivial fix PR for unblock + spec for option 2 follow-up; (d) close as out-of-scope (rejected — main red blocks 5 PRs). |
+| **Chosen** | (a). Posted triage comment on issue ([#918 c4437717764](https://github.com/forwardimpact/monorepo/issues/918#issuecomment-4437717764)); applied `triaged` label; authored fix PR [#919](https://github.com/forwardimpact/monorepo/pull/919) on branch `fix/issue-918-test-workflow-apm`. |
+| **Rationale** | Option 1 is mechanical: port the existing `Install apm` step from `.github/actions/fit-benchmark/action.yml:71-87` (pinned `apm 0.12.4`, idempotent via `command -v apm` guard) into `check-test.yml`'s `test` job ahead of `bun run test`. +17 lines, mirrors the established `eval-kata.yml` pattern, unblocks 5 PRs immediately. Option 2 (relocate benchmark-tier tests to a benchmark-only runner to preserve "Test workflow needs no GitHub-installed binaries" invariant) is spec-territory, not trivial — root `package.json:test` glob (`find ./tests ./libraries ./products ./services -name '*.test.js'`) has no exclusion mechanism, touches `libharness` runner policy and the `eval-kata` boundary. Reasonable follow-up spec if anyone wants to restore the hermeticity invariant; not the unblocking action while main is red. |
+
+### Issue triage table
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #918 | Test workflow failing on main: apm binary missing in test job (libeval benchmark tests) | trivial fix | comment + label `triaged` + PR #919 | Ported `Install apm` step from `fit-benchmark` composite action into `check-test.yml`'s `test` job ahead of `bun run test`; +17 lines; mirrors `eval-kata.yml` pattern |
+
+### Observations
+
+- **Test workflow hermeticity erosion.** This is the second time the `Test` workflow has needed a GitHub-installed binary (Playwright was the first, but lives in the separate `e2e` job specifically to keep `test` hermetic). Option 1 erodes that boundary by installing `apm` in `test`. A clean future state would put benchmark-tier libeval tests in their own job (mirroring how `e2e` is separated) — but that requires either (a) a test-tag mechanism on the root `package.json:test` glob or (b) renaming benchmark test files away from the `*.test.js` discovery pattern. Either change is design-territory across `libharness` + `eval-kata` + root test orchestration. Worth a spec if anyone wants to pursue it; deliberately not bundled into this trivial fix.
+- **Third inherited red unblock.** Per RE's framing, this is the third inherited red (after lint #914 + instructions #906) blocking PRs #916, #913, #904, #901, #811. The pattern — Staff lands a feature that introduces a CI dependency that the regular `Test` workflow doesn't satisfy — has now repeated three times in W20. Worth threading into a future Coach storyboard item if the pattern recurs in W21.
+
+### Metrics
+
+- Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-13 W20-day3 run-115 facilitator-routed` → `issues_triaged=1` (#918, classified trivial fix, PR #919 opened in same run).
