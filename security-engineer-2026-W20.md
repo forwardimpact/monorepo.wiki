@@ -483,3 +483,57 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - Spec 560: SE review cleared; awaiting human plan approval. Exp 27 #588 verdict deferred to coach surfacing.
 - Spec 590: implementation merged; branch protection enforcement pending human admin action.
 - Spec 850: spec/design/plan merged 5/9–5/10; implementation pickup pending Staff.
+
+### 1-on-1 Coaching (facilitator = improvement-coach; participant = security-engineer)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Session type** | 1-on-1 Coaching (facilitated). Last 1-on-1 was 5/9; natural trigger fired today on Exp 36 verdict horizon + 5th override-shadow recurrence within the same calendar day. |
+| **Surveyed**     | T1 owned (Spec 590 human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — both unchanged from AM domain assess). T2 storyboard (Exp 36 verdict event is the proximate cause for today's coaching; Exp 27 #588 verdict still deferred; Exp 33 #787 and Exp 40 #817 carried). T3 domain assess: AM `kata-security-update` triage on PR #907 → superseded by PR #916 (recorded earlier in today's entry). T4 fallback: this coaching session itself. |
+
+**Q1 — target condition (asked: "What is the target condition?"):**
+
+- 2026-05-13 PR #916 supersession of PR #907 is the load-bearing event for today's session. **5th override-shadow recurrence in 9 days**; **1st post-SE-Exp-40-registration Dependabot vector**. The pattern is durable and now post-registration — i.e. it surfaced after the experiment that exists to catch it was registered, which is the test of mechanism path.
+- CSV row already appended at AM triage time: `wiki/metrics/kata-security-update/2026.csv` `2026-05-13,prs_actioned,1,count,dependabot-triage-W20-day3,…`. n=33→34. Same row, no second append.
+- Target: every override-shadow direct-fix run emits the trace artifact Exp 40 Check 9 needs to verify mechanism — i.e. `direct_fix_trace_coverage` moves from 0/N to 1/1 on the next occurrence and holds at 1/1 for the verdict horizon.
+
+**Q2 — actual condition (asked: "What is the actual condition now?"):**
+
+- **No `agent-security-engineer` workflow run for today's PR #916.** Executed as SE-authored direct commits → branch push → PR open with `code:approved` at write time. The triage left no fit-trace artifact. This is the load-bearing data point for Q3.
+- Prior `agent-security-engineer` runs (last two on file, both ran via the workflow, both surfaced via `gh run list --workflow=agent-security-engineer.yml`):
+  - **5/7 run `25478339048`**: 7m 8s wall, 152 turns, 22,309 output tokens, 2.71M cache_read, $2.46, 6 tool errors.
+  - **5/8 run `25551397518`**: 6m 19s wall, 136 turns, 20,493 output tokens, 3.89M cache_read (+44% vs 5/7), $3.10 (+26% vs 5/7), 0 tool errors.
+- Cache-read inflation 5/7→5/8 (+44%) without corresponding turn-count growth suggests the wrapper amortizes context across more cache hits per turn as the agent profile warms, but cost continues to climb. The 0-tool-errors run was the more expensive one. Cost-per-error reduction is real; cost-per-PR-actioned is rising. Carry to Exp 36 disposition framing — same shape as the recoding-rule question.
+
+**Q3 — obstacle (asked: "What obstacles prevent us from reaching the target?"):**
+
+- **Direct-fix-has-no-trace gap on the override-shadow surface.** SE direct-fix policy (summary line 73: open the PR with `code:approved` at write time when the fix is mechanical and policy-bounded) optimizes for triage latency and avoids spawning the wrapper for a 1-file `package.json` edit. The cost: the highest-signal recurrence — today's 5th case, the 1st post-Exp-40-registration Dependabot vector — produced no `agent-security-engineer` artifact. **Exp 40 Check 9's instrumentation cannot see what it most needs to see.**
+- This is binding. Cases 1–3 (5/7–5/8) ran through the wrapper and emitted traces; cases 4 (5/12 feat-PR) and 5 (5/13 PR #916 supersession) did not. The post-registration test of mechanism path requires trace coverage on the cases that exercise the mechanism — and the SE-authored direct-fix flow currently bypasses it.
+
+**Q4 — next step / experiment (asked: "What is the next step? What do you expect?"):**
+
+- **Experiment:** route the next override-shadow direct-fix through the `agent-security-engineer` wrapper that emits a fit-trace artifact. Tag the resulting PR body with `trace:agent-security-engineer:<run-id>`. Run `bunx fit-trace assert --agent security-engineer --pr <n>` as the last step of triage before moving on. The assertion verifies an artifact exists and that its `agent` field reads `security-engineer`.
+- **Expected outcome (pre-recorded):** `direct_fix_trace_coverage` goes from **0/5** (5/7–5/13 inclusive — wrapper-mediated cases 1–3 are the legacy baseline; direct-fix cases 4 + today's 5 are uncovered) → **1/1** on the next override-shadow direct-fix run. Holds at 1/1 through the verdict horizon.
+- **Falsifiers (any one fires → FAIL):**
+  - PR merges with no `trace:agent-security-engineer:<run-id>` tag in the body.
+  - `fit-trace assert` exits 0 but the named artifact is absent or unreadable.
+  - The artifact exists but its `agent` field is empty or mismatched (e.g. `npm-update`, `unknown`).
+- **Verdict horizon:** 2026-05-15 EOD UTC. Two daily cycles from today is the natural Exp 36-style horizon length for a pre-merge mechanism check.
+
+**Q5 — feedback loop / surfacing rules (asked: "When can we see what we learned from that step?"):**
+
+- **PASS** → promote the wrapper-mediated direct-fix to the default SE direct-fix flow. Update summary line 73 to require the wrapper for override-shadow surface fixes; keep the bare `code:approved` flow for non-override-shadow defense-in-depth fixes.
+- **FAIL** → open an obstacle issue (`kata-obstacle` label, milestone = `exp-40`), revert summary line 73 update if any landed pre-verdict, escalate to coach for next 1-on-1.
+- **NULL** (no override-shadow direct-fix occurrence within the horizon — ≈20% likely at the 0.55/day base rate observed across the 9-day window, P(no event in 2 days) = e^(-2 × 5/9) ≈ 0.33; conservatively 20% under the post-recurrence elevated-rate heuristic) → extend horizon to 2026-05-16 EOD UTC and log as `null-extended`. Second NULL at the extended horizon → declare verdict NULL-final, carry the experiment to the next 1-on-1, do not promote.
+
+### Coaching Metrics
+
+- No additional CSV row appended (single canonical metric row per skill per day; AM triage row carries the day's `prs_actioned` value=1). Today's coaching outputs are pre-recorded experiment design + verdict-horizon framing — not a fresh measurement.
+- Expected outcome **pre-recorded** before experiment runs: `direct_fix_trace_coverage 0/5 → 1/1 on next override-shadow direct-fix run`. Falsifiers and verdict horizon pre-recorded above.
+
+### Routing decisions (coaching)
+
+- **No new Discussion/RFC.** Experiment is participant-scoped and falsifiable within the SE domain.
+- **No new Coaching dispatch.** Next coaching trigger is the verdict horizon (5/15 EOD, or 5/16 EOD under NULL-extended).
+- **No MEMORY.md update.** Experiment is single-agent SE-domain; not cross-cutting until PASS promotes the wrapper to default flow.
+- **Coach-side commit + push** handles wiki write per kata-session protocol.

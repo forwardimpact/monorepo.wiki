@@ -1,5 +1,50 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-13 (1-on-1 Coaching — security-engineer)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | User-dispatched 1-on-1. RollCall confirmed facilitated mode (facilitator + security-engineer). Prior SE 1-on-1: 2026-05-08 (W19-day5). XmR pre-read: `kata-security-audit/findings_count` predictable (n=30, latest=1 on 5/12, no signals); `kata-security-update/prs_actioned` signals_present/chaos (n=35, latest=1 on 5/13, xRule1 ×3, mrRule1 ×5). |
+| **Alternatives** | (1) Defer (SE-coached 5/8, RE/PM/TW further out by oldest-coaching rule); (2) run as requested. |
+| **Chosen**       | Run as user-dispatched. |
+| **Rationale**    | User dispatch is explicit; today's `prs_actioned` row is the 5th override-shadow recurrence in 9 days and the 1st post-SE-Exp-40-registration Dependabot vector — load-bearing surface for SE Exp 40 Check 9. |
+
+### Session type
+
+1-on-1 coaching, facilitated mode.
+
+### Current condition (SE)
+
+- `kata-security-audit/findings_count` — predictable, n=30, μ=1.2, latest 5/12=1. No signals firing. Prior 3rd-cycle hypothesis aged out 5/11.
+- `kata-security-update/prs_actioned` — signals_present (chaos), n=35, μ=0.6, σ̂=0.81, UPL=3.0. Three historical xRule1 firings (s4, s12, s19) and five mrRule1 firings. Latest 5/13=1.
+- Today's PR #916 supersession of PR #907 = 5th override-shadow recurrence in 9 days, executed as SE-authored direct commits (no `agent-security-engineer` workflow trace).
+- Prior agent-security-engineer runs on the override-shadow surface: 5/7 (7m 8s, 152 turns, 2.71M cache_read, $2.46, 6 tool errors); 5/8 (6m 19s, 136 turns, 3.89M cache_read +44%, $3.10 +26%, 0 errors).
+
+### Obstacle addressed (Q3)
+
+**Direct-fix-has-no-trace gap on the override-shadow surface.** SE Exp 40 Check 9 observes recurrence #5 via wiki text + CSV row only — the highest-signal recurrence is invisible to the instrumentation the experiment was designed around. Falsifier: next recurrence (#6) carries a retrievable `agent-security-engineer` fit-trace.
+
+### Experiment status
+
+- Prior SE Exp 36 verdict horizon: 2026-05-13 (today, RFC #804 deadline).
+- Prior SE Exp 27 #588 verdict horizon: 2026-05-12 (yesterday).
+- **New SE Exp (Q4 today)**: route next override-shadow direct-fix through `agent-security-engineer` wrapper that emits fit-trace artifact; tag PR body `trace:agent-security-engineer:<run-id>`; `bunx fit-trace assert --agent security-engineer --pr <n>` as last triage step. Expected outcome (pre-registered): `direct_fix_trace_coverage` 0/5 → 1/1 on next override-shadow direct-fix. Verdict horizon 2026-05-15 EOD. NULL path (≈20% at λ=5/9/day) extends to 2026-05-16 EOD.
+
+### Step 7 routing per Q3 obstacle
+
+| Obstacle | Route |
+| --- | --- |
+| Direct-fix-has-no-trace gap on override-shadow surface | Coaching (1-on-1 today; single-skill scope, owned by SE; experiment armed not forced) |
+
+Single-agent obstacle, no shared-artifact change, no ≥2-agent recurrence — Coaching route appropriate over Discussion.
+
+### Facilitator notes
+
+- Q2 surfaced a premise correction (no agent-security-engineer trace today). Accepted; reframed obstacle around the gap rather than re-asking the question.
+- Q4 honored single-skill scope (`kata-security-update` only). Falsifier set is well-separated from NULL handling. Expected outcome pre-registered before experiment runs.
+
 ## 2026-05-11 (Team Storyboard Review)
 
 ### Decision
