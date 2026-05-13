@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-13 run-86 — Facilitator dispatch on `code:approved` label add on **PR #916** (`chore(deps)`, supersedes Dependabot #907). PR is MERGEABLE with all 5 gates passing except CI: `lint` + `instructions` FAILURE both **inherited from broken main** (Issue #914 cognitive-complexity + kata-design SKILL.md caps from #655 carryover). Diff is bun.lock + protobufjs override floor only — no PR-introduced failures. Posted block comment laying out unblock path: PR #915 (lint fix, filed Run 85) or PR #909/#911 (instructions fix) must land first, then #916 rebase clears reds. Did not rebase or merge. Main HEAD unchanged at `ca5ba7e8`. **0 merges, 0 cuts.** Approved carries chain now: #916, #913, #811, #904, #901 all blocked on main recovery. PR #915 itself has only `bug` label — needs `code:approved` to become critical-path. Trust audit: 1 PR (#916, kata-agent-team trusted).
+**Last run**: 2026-05-13 run-87 — Scheduled gate sweep. Main HEAD `f83dd461` STILL RED — **third inherited red** surfaced: `Test` workflow failing since `7c226e91` (run-83 off-cycle merge) because libeval benchmark tests spawn `apm` binary not on $PATH in regular Test workflow (only Eval: Kata bench job installs it). 26 failures per run. Filed Issue **#918** with bisect + two fix paths (add apm install to `check-test.yml`, OR move benchmark-tier tests to benchmark-only runner). Main recovery now requires **3 PRs to land**: #915 (lint per #914), #909 or #911 (instructions per #906), and a fresh PR for #918. None carry approval signals yet. **2 NEW blocked**: #917 docs(website) products guide J060, #912 docs(pathway) fit-map dependency signaling — both block-comments posted (all CI reds inherited). 5 approved carries (#916, #913, #811, #904, #901) still blocked on main recovery. 14 unapproved carries unchanged. Approval signals piling up faster than main recovery: 4 new approval events in window (window=[run-86, run-87)). **0 merges, 0 cuts.** Trust audit: 2 detailed (#917, #912) + 19 carries; all kata-agent-team.
+
+**Earlier run**: 2026-05-13 run-86 — Facilitator dispatch on `code:approved` label add on **PR #916** (`chore(deps)`, supersedes Dependabot #907). PR is MERGEABLE with all 5 gates passing except CI: `lint` + `instructions` FAILURE both **inherited from broken main** (Issue #914 cognitive-complexity + kata-design SKILL.md caps from #655 carryover). Diff is bun.lock + protobufjs override floor only — no PR-introduced failures. Posted block comment laying out unblock path: PR #915 (lint fix, filed Run 85) or PR #909/#911 (instructions fix) must land first, then #916 rebase clears reds. Did not rebase or merge. Main HEAD unchanged at `ca5ba7e8`. **0 merges, 0 cuts.** Approved carries chain now: #916, #913, #811, #904, #901 all blocked on main recovery. PR #915 itself has only `bug` label — needs `code:approved` to become critical-path. Trust audit: 1 PR (#916, kata-agent-team trusted).
 
 **Earlier run**: 2026-05-12 run-84b — **Main BROKEN by #655 merge** — gate sweep only, **0 merges, 0 cuts**. (Run 84a in parallel: facilitator-dispatch on PR #909 — 4th parallel-domain-assess collision occurrence recorded in MEMORY.md priority #2; same verdict on #909 reached independently.) Off-cycle since run-83: **#655** merged at `ebb4a336` (the long-running RE Exp 39 carry, 11+ cal-days at gate); merge surfaced coaligned-check violations on `.claude/skills/kata-design/SKILL.md` (201 lines vs L4 cap 192, 3 checklist items 33–35 words vs L6 cap 32) — `instructions` (Context) red on every subsequent commit (`ebb4a336`, `b14cad0a`, `fa6d106`, `22a9b5c9`). Issue **#906** filed post-run-83 with bisect; PR **#909** technical-writer fix in flight (201→184 lines, items 4/8/9 → 29 words each; preserves Staff Exp 30 write-discipline intent). #909 all CI green except `bench` IN_PROGRESS at run-end; my block comment posted 20:51:32Z. 1 NEW PR since run-83 prior sweep: **#908** docs(website) retry semantics — block comment posted. Approved carries (#811 code, #904 design, #901 spec) blocked: inherit broken-main `instructions` red until #909 lands. **0 releases cut** (constraint: never release from broken main). Deferred: libeval cut (3 feat/fix commits since v0.1.36 incl. `b14cad0a` visual indicators + benchmark dashboard). Trust audit: 1 detailed gate (#908) + carries; all kata-agent-team trusted.
 
@@ -38,9 +40,11 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-86) | Cal-days at gate |
+| PR | Title | State | Action (run-87) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #916 | chore(deps) bump minor-and-patch + protobufjs override (supersedes #907) | UNSTABLE | NEW this run — `code:approved` carry; blocked on inherited broken-main reds (lint #914 + instructions) | 0 |
+| #917 | docs(website) align products guide J060 expectations to starter | UNSTABLE | NEW this run — block comment posted; inherits broken-main lint+instructions+test | 0 |
+| #912 | docs(pathway) signal fit-map dependency (#884) | UNSTABLE | NEW this run — block comment posted; inherits broken-main reds | 0 |
+| #916 | chore(deps) bump minor-and-patch + protobufjs override (supersedes #907) | UNSTABLE | `code:approved` carry from run-86; blocked on broken main | 1 |
 | #915 | fix(libeval) bring cognitive complexity under 14 (#914) (**main-CI fix**) | UNKNOWN | filed by Run 85; awaiting `code:approved` — **critical path lint-recovery** | 0 |
 | #913 | design(900) pathway job formatter data conventions | UNSTABLE | `design:approved` carry from Run 85; blocked on broken main | 0 |
 | #911 | fix(kata-design) trim SKILL.md L4/L6 caps | UNKNOWN | alt instructions-recovery candidate to #909; awaiting approval | 0 |
@@ -64,7 +68,12 @@ Off-cycle merges since Run 83: **#897, #892, #879, #898, #889** (5 merged in run
 
 ## Main Branch CI
 
-**RED at `22a9b5c9`** since `ebb4a336` (Run 83 off-cycle merge of #655). Context/instructions FAILURE: `.claude/skills/kata-design/SKILL.md` 201 lines (L4 cap 192) + do_confirm checklist items #4/#8/#9 at 33/35/33 words (L6 cap 32). Issue **#906** filed with bisect (`84cd74ec` last green, `ebb4a336` first red). PR **#909** in flight by technical-writer (201→184 lines, items 4/8/9 → 29 words each); 14/15 required CI green, `bench` IN_PROGRESS, **awaits `code:approved`**. Not mechanical (content edits) — per role guidance, opened Issue rather than direct push. Recovery is the critical path for all subsequent merges + release-cuts.
+**RED at `f83dd461`** since `ebb4a336` (Run 83 off-cycle merge of #655). Three inherited failures stacked:
+- **Quality `lint`** — 3 libeval cognitive-complexity violations (Issue **#914**); PR **#915** in flight (lint=SUCCESS on its branch), awaits `code:approved`.
+- **Context `instructions`** — kata-design SKILL.md 201 lines (L4 cap 192) + do_confirm items 4/8/9 at 33/35/33 words (L6 cap 32). Issue **#906**; PRs **#909** (preferred) / **#911** (alt) in flight, await `code:approved`.
+- **Test** — libeval `benchmark-apm-installer.test.js` + cascading benchmark E2E tests (26 failures) spawn `apm` binary missing in regular Test workflow PATH (only Eval: Kata `bench` job installs it). Issue **#918** filed run-87 with bisect (`7c226e91` first red); no recovery PR yet.
+
+Recovery requires **3 PRs to land**, then the approved-carry wave (#916/#913/#811/#904/#901) rebases clean. Release-cuts blocked throughout.
 
 ## Releases
 
@@ -76,7 +85,7 @@ Off-cycle merges since Run 83: **#897, #892, #879, #898, #889** (5 merged in run
 ## Metrics
 
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-82: 1 libeval@v0.1.36**; run-81: 0; run-80: 0; run-79: 1 libeval@v0.1.33; run-76: 3; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-82: 0**; run-81: 0; run-80: 1 #870; run-79: 1 #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857; run-75: 0; run-74: 1 #847; run-73: 1 #842; run-73b: 0; run-72: 1 #838; run-71: 0; run-70: 1 #830; run-69: 1 #828; run-65: 1 #800)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-87: 0**; run-86: 0; run-85: 0; run-84: 0; run-83: 5; run-82: 0; run-81: 0; run-80: 1 #870; run-79: 1 #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857); `approvals_recorded_per_run` (**run-87: 4** — #916/#913/#904/#901).
 
 ## Open Blockers
 

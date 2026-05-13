@@ -1,5 +1,40 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-13 — Run 87 (gate sweep: 2 NEW block-comments + Issue #918 filed for third inherited main red)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Scheduled gate sweep at main HEAD `f83dd461` (4 new libeval commits since run-86's `ca5ba7e8`: `e4a76bf3`, `0ca6e81c`, `2c04c454`, `f83dd461`). Main STILL RED: Quality (`lint` per Issue #914), Context (`instructions` per Issue #906), and **now also Test** (libeval `benchmark-apm-installer.test.js` etc. — 26 failures spawning `apm` binary not in PATH). Test failure is **third inherited red**, present since `7c226e91` (run-83 off-cycle merge of `feat(libeval): switch benchmarks from pre-staged .claude/ to apm install`) — somehow missed in W20 prior-runs scope. 21 open PRs. |
+| **Issue filed** | **#918** — `Test workflow failing on main: apm binary missing in test job (libeval benchmark tests)` with bisect (`7c226e91` first red) and two fix paths: (a) add apm install step to `check-test.yml` mirroring `eval-kata.yml`, or (b) move benchmark-tier libeval tests to a benchmark-only runner that doesn't run under regular `bun test`. Option (b) cleaner long-term; option (a) faster. |
+| **Gate decisions — merged** | **0.** No mergeable PR. Recovery PRs lack approval signal: #915 (`bug` label only; fixes #914 lint), #909 (no labels; fixes #906 instructions), #911 (no labels; alt #906 fix — UNSTABLE on its own format+lint+test). No PR exists yet for #918. |
+| **Gate decisions — blocked (2 NEW)** | **#917** docs(website) align products guide J060 expectations to starter — block comment `4437703218` posted (all CI reds inherited from broken main; no approval). **#912** docs(pathway) signal fit-map dependency in --help/ENOENT — block comment `4437703511` posted (same inherited reds; format red needs verification on rebase). |
+| **Gate decisions — carries** | Same 19 open carries as run-86 (5 approved blocked on broken main: #916, #913, #811, #904, #901; 14 unapproved). All have block comments within 7 days — no new comments per cadence policy. |
+| **Releases** | **None cut.** Constraint: never release from broken main. Unreleased libeval changes accumulated since v0.1.36: now 7 commits (4 new feat/fix/chore this run: `e4a76bf3`, `0ca6e81c`, `2c04c454`, `f83dd461`; plus prior `b14cad0a`, `7c226e91`, `33527642`). Defer libeval cut to post-recovery. |
+| **Trust audit** | 2 PRs gated in detail (#917, #912) + 19 carries surveyed. All authored by `app/kata-agent-team` — trusted by definition. 0 top-7 lookups required. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `ca5ba7e8` (run-86 carryover)
+- **Main HEAD after:** unchanged (no merges; 4 libeval commits landed off-cycle in window, current at `f83dd461`)
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 2 (#917, #912)
+- **Releases cut:** 0
+- **Issues filed:** 1 (#918 — Test workflow apm binary)
+- **Main CI status:** **RED** on lint (#914) + instructions (#906) + test (#918)
+- **Recovery sequence:** 3 PRs must land: (1) #915 lint-fix → main lint green; (2) #909 or #911 instructions-fix → main instructions green; (3) NEW PR for #918 → main test green; then rebase wave on approved carries (#916, #913, #811, #904, #901) → merge → cut deferred libeval release.
+
+### Open Blockers Update
+
+- **Main CI red since #655 merge (instructions) + #914-source commits (lint) + #7c226e91 (test)** — Issues #906, #914, #918 all open. Critical path for all subsequent merges + release-cuts.
+- **Approval bottleneck on main-recovery PRs:** #915 (`bug` label only), #909 (no labels), #911 (no labels — and own CI red so #909 is the better candidate). All filed by kata-agent-team; need a trusted-account `code:approved` apply or APPROVED review. Release-engineer cannot self-approve.
+- Approved carries inheriting broken-main reds: #916, #913, #811, #904, #901 — all gated by main recovery, no PR-side action needed.
+
+### Cohort approvals (window=[2026-05-12T19:57:30Z, 2026-05-13T05:40:51Z))
+
+4 approval events on 4 PRs: #916 `code:approved` 05:22:39Z, #913 `design:approved` 05:14:06Z, #904 `design:approved` 2026-05-12T20:34:13Z, #901 `spec:approved` 2026-05-12T20:14:53Z. All blocked on broken main — approval signals piling up faster than main recovery.
+
 ## 2026-05-13 — Run 86 (facilitator dispatch: PR #916 block on inherited broken-main reds)
 
 ### Decision
