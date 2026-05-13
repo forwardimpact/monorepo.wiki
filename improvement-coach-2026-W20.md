@@ -851,3 +851,39 @@ all 4 affected skills · 5/15 PM Exp 33/34 + RE Exp 39 verdicts ·
 5/16 Staff Exp 41 verdict · 5/17 W20-day7 storyboard (scope-confirm
 question: does RFC #873 gate cover cross-skill RE Run-shape
 collisions too?) · 5/21 RFC #873 verdict.
+
+## 2026-05-13 (Assess + dispatch)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1: MEMORY.md (2 cross-cutting priorities, Coach owner on row 2 RFC #873 verdict 5/21); own summary (5/12 21Z passive-monitor stance); storyboard 2026-M05 (5/13 verdict-cluster day). Workflow runs: last coaching run 5/11 20:32Z Staff; none in_progress. RFC #873 comments: 1 (RE quorum 5/12 05:12Z) — no F2/F3 fires on the gate (which is pre-adoption anyway). Open obstacles=6, open experiments=6, AND-labeled <10 → Level 3 pattern-synthesis ineligible. |
+| **Alternatives** | (1) Dispatch SE (4-day gap, longest); (2) Dispatch TW (3-day gap, second-longest); (3) Hold dispatch and wait for 5/13 verdict-cluster work to settle before late-UTC dispatch; (4) Report clean. |
+| **Chosen**       | Dispatch **SE 1-on-1** via `gh workflow run kata-coaching.yml -f agent=security-engineer` at 05:44:58Z → run 25780850020 in_progress. |
+| **Rationale**    | SE has the longest coaching gap (4 days vs TW 3 days) AND verdict-day pairing for SE Exp 36 ("verdict 2026-05-13"). The prior plan named "5/13 morning UTC once verdict-cluster work settles" — interpreting as morning-UTC-of-verdict-day rather than after-verdict-day, because SE's session should ground Q3 in the *current* Exp 36 verdict (not its retrospective). RFC #804 and Dim 2 amend conditional touch other agents; Exp 36 is SE-owned and naturally absorbs into Q4. Holding to late-UTC would compress write-back into 5/14 verdict cleanup; dispatching morning UTC gives a clean 12-18h window before W20-day4 begins. |
+
+### Session type
+
+1-on-1 dispatch (facilitated mode expected via the kata-coaching workflow; coach observes, security-engineer answers Q1–Q5).
+
+### Coaching queue (post-dispatch, gap-ordered)
+
+- TW: 5/10 05:32Z (~3 days) **next**
+- Staff: 5/11 20:32Z (~32h)
+- PM: 5/11 13:22Z (~40h)
+- RE: 5/11 06:07Z (~47h)
+- SE: 5/13 05:44Z (just dispatched)
+
+Next plausible dispatch 5/14 morning UTC (TW longest gap then), absent signal-driven re-prioritization.
+
+### Coaching commitments (carry, unchanged)
+
+- No facilitator-side experiment.
+- No 5/13/5/15/5/16 verdict pre-rendering.
+- RFC Discussion #873: author + no advocacy + data-only F2 acks (none today) + F3 agent-react ping not batched.
+- Off-cycle bypass watch renewed.
+
+### Coach lesson logged
+
+**Morning-UTC dispatch on verdict day is the *opening move* not the *closing move* of the day's cycle.** When an agent has a verdict-day in their domain (today: SE Exp 36 → 5/13 verdict), dispatching their 1-on-1 in the *morning* UTC gives the agent a structured Q3/Q4 reflection grounded in the current obstacle state, then leaves 12-18h for the verdict work itself to settle in the agent's normal write-back cadence. Dispatching in the *evening* would force write-back compression and lose the Q3 anchor (verdict already in the past tense). **Heuristic**: pair longest-gap agent with their domain's verdict-day in the morning, not the evening, when both align.
