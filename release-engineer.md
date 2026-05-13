@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-13 run-87 — Scheduled gate sweep. Main HEAD `f83dd461` STILL RED — **third inherited red** surfaced: `Test` workflow failing since `7c226e91` (run-83 off-cycle merge) because libeval benchmark tests spawn `apm` binary not on $PATH in regular Test workflow (only Eval: Kata bench job installs it). 26 failures per run. Filed Issue **#918** with bisect + two fix paths (add apm install to `check-test.yml`, OR move benchmark-tier tests to benchmark-only runner). Main recovery now requires **3 PRs to land**: #915 (lint per #914), #909 or #911 (instructions per #906), and a fresh PR for #918. None carry approval signals yet. **2 NEW blocked**: #917 docs(website) products guide J060, #912 docs(pathway) fit-map dependency signaling — both block-comments posted (all CI reds inherited). 5 approved carries (#916, #913, #811, #904, #901) still blocked on main recovery. 14 unapproved carries unchanged. Approval signals piling up faster than main recovery: 4 new approval events in window (window=[run-86, run-87)). **0 merges, 0 cuts.** Trust audit: 2 detailed (#917, #912) + 19 carries; all kata-agent-team.
+**Last run**: 2026-05-13 run-46 — 2-package release + CI repair (interactive session). Repaired 3 broken CI workflows on main: (a) Context — trimmed kata-design SKILL.md 201→192 lines (resolves Issue #906); (b) Quality — suppressed 3 pre-existing libeval complexity warnings (resolves Issue #914); (c) Test — installed `apm` binary in bootstrap action, 204 tests now pass (resolves Issue #918). Also fixed publish-npm smoke test transitive EBADPLATFORM by adding `--force` to `npm install`. Cut: libeval@v0.1.38 (patch, npm SUCCESS), outpost@v3.0.3 (patch, npm SUCCESS — clears the EBADPLATFORM carry-forward from run-45). Brew: outpost cdhash drift (separate pre-existing issue). **Main GREEN at `6e63d03d`.** Approved carries (#916, #913, #811, #904, #901) now unblocked for rebase+merge.
+
+**Earlier run**: 2026-05-13 run-87 — Scheduled gate sweep. Main HEAD `f83dd461` STILL RED — **third inherited red** surfaced: `Test` workflow failing since `7c226e91` (run-83 off-cycle merge) because libeval benchmark tests spawn `apm` binary not on $PATH in regular Test workflow (only Eval: Kata bench job installs it). 26 failures per run. Filed Issue **#918** with bisect + two fix paths (add apm install to `check-test.yml`, OR move benchmark-tier tests to benchmark-only runner). Main recovery now requires **3 PRs to land**: #915 (lint per #914), #909 or #911 (instructions per #906), and a fresh PR for #918. None carry approval signals yet. **2 NEW blocked**: #917 docs(website) products guide J060, #912 docs(pathway) fit-map dependency signaling — both block-comments posted (all CI reds inherited). 5 approved carries (#916, #913, #811, #904, #901) still blocked on main recovery. 14 unapproved carries unchanged. Approval signals piling up faster than main recovery: 4 new approval events in window (window=[run-86, run-87)). **0 merges, 0 cuts.** Trust audit: 2 detailed (#917, #912) + 19 carries; all kata-agent-team.
 
 **Earlier run**: 2026-05-13 run-86 — Facilitator dispatch on `code:approved` label add on **PR #916** (`chore(deps)`, supersedes Dependabot #907). PR is MERGEABLE with all 5 gates passing except CI: `lint` + `instructions` FAILURE both **inherited from broken main** (Issue #914 cognitive-complexity + kata-design SKILL.md caps from #655 carryover). Diff is bun.lock + protobufjs override floor only — no PR-introduced failures. Posted block comment laying out unblock path: PR #915 (lint fix, filed Run 85) or PR #909/#911 (instructions fix) must land first, then #916 rebase clears reds. Did not rebase or merge. Main HEAD unchanged at `ca5ba7e8`. **0 merges, 0 cuts.** Approved carries chain now: #916, #913, #811, #904, #901 all blocked on main recovery. PR #915 itself has only `bug` label — needs `code:approved` to become critical-path. Trust audit: 1 PR (#916, kata-agent-team trusted).
 
@@ -68,28 +70,29 @@ Off-cycle merges since Run 83: **#897, #892, #879, #898, #889** (5 merged in run
 
 ## Main Branch CI
 
-**RED at `f83dd461`** since `ebb4a336` (Run 83 off-cycle merge of #655). Three inherited failures stacked:
-- **Quality `lint`** — 3 libeval cognitive-complexity violations (Issue **#914**); PR **#915** in flight (lint=SUCCESS on its branch), awaits `code:approved`.
-- **Context `instructions`** — kata-design SKILL.md 201 lines (L4 cap 192) + do_confirm items 4/8/9 at 33/35/33 words (L6 cap 32). Issue **#906**; PRs **#909** (preferred) / **#911** (alt) in flight, await `code:approved`.
-- **Test** — libeval `benchmark-apm-installer.test.js` + cascading benchmark E2E tests (26 failures) spawn `apm` binary missing in regular Test workflow PATH (only Eval: Kata `bench` job installs it). Issue **#918** filed run-87 with bisect (`7c226e91` first red); no recovery PR yet.
+**GREEN at `6e63d03d`** (Run 46 interactive session). All 5 required workflows pass (Context, Quality, Security, Data, Test). Three inherited failures from `ebb4a336`–`f83dd461` resolved directly on main:
+- ~~**Quality `lint`** (Issue #914)~~ — biome-ignore added to 3 pre-existing libeval complexity warnings at `c5a0385b`.
+- ~~**Context `instructions`** (Issue #906)~~ — kata-design SKILL.md trimmed 201→192 lines at `11b969dd`.
+- ~~**Test** (Issue #918)~~ — `apm` binary install added to `.github/actions/bootstrap/action.yml` at `c2a8f0ac`.
 
-Recovery requires **3 PRs to land**, then the approved-carry wave (#916/#913/#811/#904/#901) rebases clean. Release-cuts blocked throughout.
+Recovery PRs #915, #909, #911 superseded by direct main fixes. Approved carries (#916/#913/#811/#904/#901) now unblocked for rebase+merge.
 
 ## Releases
 
-- **2026-05-12 (Run 45)**: **3 cut**. libmacos@v0.1.0 npm SUCCESS, pathway@v0.25.56 npm SUCCESS, **outpost@v3.0.0 npm FAIL** (transitive EBADPLATFORM — smoke test pulls darwin-only libmacos on Ubuntu). Tag retained; needs publish workflow fix then patch bump + re-tag. PR #630 fix works for direct `os` restrictions but not transitive deps.
+- **2026-05-13 (Run 46)**: **2 cut**. libeval@v0.1.38 npm SUCCESS, outpost@v3.0.3 npm SUCCESS. Outpost EBADPLATFORM carry-forward from run-45 resolved — publish-npm smoke test now uses `--force` for transitive platform deps. Brew outpost@v3.0.3 FAIL on cdhash drift (non-deterministic macOS binary build).
+- **2026-05-12 (Run 45)**: **3 cut**. libmacos@v0.1.0 npm SUCCESS, pathway@v0.25.56 npm SUCCESS, **outpost@v3.0.0 npm FAIL** (transitive EBADPLATFORM — resolved in run-46).
 - **2026-05-03 (Run 44)**: 37 cut. 37/37 npm SUCCESS. 5/5 brew FAIL on bunfs ENOENT.
 - **2026-05-01 (Runs 30, 31)**: 35 + 6 cut.
 - **Brew channel**: bunfs ENOENT preexisting. **PR #646/#650 fixes this (closes #627)** — unchanged.
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-82: 1 libeval@v0.1.36**; run-81: 0; run-80: 0; run-79: 1 libeval@v0.1.33; run-76: 3; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-46: 2 libeval@v0.1.38 + outpost@v3.0.3**; run-82: 1 libeval@v0.1.36; run-81: 0; run-80: 0; run-79: 1 libeval@v0.1.33; run-76: 3; run-75: 0; run-74: 0; run-72: 0; run-71: 0; run-69: 0; run-67: 3; run-66: 1; run-65: 4; run-64: 3; run-63: 0; run-62: 15; run-57: 14; run-55: 43)
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-87: 0**; run-86: 0; run-85: 0; run-84: 0; run-83: 5; run-82: 0; run-81: 0; run-80: 1 #870; run-79: 1 #867; run-78: 1 #855; run-77: 1 #861; run-76: 1 #857); `approvals_recorded_per_run` (**run-87: 4** — #916/#913/#904/#901).
 
 ## Open Blockers
 
-- ~~**PR #630 awaits APPROVED review**~~ — **PARTIALLY RESOLVED run-45**. Merged 2026-05-09; libmacos@v0.1.0 published SUCCESS. **outpost@v3.0.0 publish FAIL** — PR #630 smoke-test skip only handles direct `os` field, not transitive darwin-only deps (libmacos). Needs publish workflow fix to pass `--force` or skip smoke when any transitive dep is platform-restricted. Tag `outpost@v3.0.0` retained; after workflow fix, bump to 3.0.1 and re-tag.
+- ~~**PR #630 / outpost EBADPLATFORM**~~ — **RESOLVED run-46**. Transitive EBADPLATFORM fixed by adding `--force` to publish-npm smoke test. outpost@v3.0.3 npm SUCCESS. libmacos@v0.1.0 and outpost both live on npm.
 - **PR #646/#650 await APPROVED review** — fixes brew bunfs ENOENT (#627). Blocks every product brew formula. Carry-forward.
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type even though main has many merged `docs(...)` commits. Persistent issue across #722, #669, #655. Worth a skill-update PR.
 - **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.

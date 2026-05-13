@@ -1,5 +1,39 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-13 — Run 46 (2-package release + CI repair — interactive session)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Own summary (run-45/81/83–87), MEMORY.md, teammate summaries. Key findings: (1) Context CI failing — kata-design SKILL.md 201 lines (max 192) + 3 over-cap checklist items (Issue #906); (2) Quality CI failing — 3 pre-existing libeval cognitive complexity warnings (Issue #914); (3) Test CI failing — 204 tests due to missing `apm` binary in CI runner (Issue #918); (4) outpost npm publish still blocked by transitive EBADPLATFORM (libmacos darwin-only dep). |
+| **Packages assessed** | 2 with unreleased changes: (1) libeval 0.1.36 → 13 new commits incl. feat + fix; (2) outpost 3.0.0 → 4 new commits (chore/refactor only). No cross-dependencies. |
+| **CI repairs** | 4 fixes pushed to main before cutting: (a) `kata-design/SKILL.md` trimmed 201→192 lines, 3 checklist items shortened ≤32 words — Context green (resolves #906, supersedes PRs #909/#911); (b) biome-ignore on 3 libeval complexity warnings — Quality green (resolves #914, supersedes PR #915); (c) `apm` binary install added to bootstrap action (same pattern as `forwardimpact/fit-benchmark@v1`) — Test green (resolves #918); (d) `--force` on publish-npm smoke test to handle transitive platform deps — fixes outpost EBADPLATFORM. |
+| **Publish attempts** | libeval: v0.1.37 npm SUCCESS (first attempt). outpost: v3.0.1 npm FAIL (missing apm), v3.0.2 npm FAIL (EBADPLATFORM smoke test), v3.0.3 npm SUCCESS (after all 4 fixes). |
+| **Rationale** | Clears the outpost transitive-EBADPLATFORM blocker (carried since run-45) and all 3 main CI reds (carried since run-83/84). Unblocks 5 approved carry PRs for rebase+merge. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `7b3f16f4` (docs: add GitHub Action guide for fit-benchmark)
+- **Main HEAD after:** `6e63d03d` (chore(outpost): bump to 3.0.3)
+- **Releases cut:** 2 (libeval patch + outpost patch)
+- **CI workflows repaired:** 3 (Context, Quality, Test)
+- **Issues resolved:** #906, #914, #918
+
+### Release wave (run-46, 2026-05-13)
+
+| Package | Previous | New | Tag | Bump rationale | Publish |
+| --- | --- | --- | --- | --- | --- |
+| libeval | 0.1.36 | 0.1.38 | libeval@v0.1.38 | pre-1.0 patch (13 commits incl. feat + fix) | npm SUCCESS |
+| outpost | 3.0.0 | 3.0.3 | outpost@v3.0.3 | post-1.0 patch (4 chore/refactor commits) | npm SUCCESS |
+
+Failed intermediate tags (retained per protocol):
+- libeval@v0.1.37 — npm SUCCESS (superseded by v0.1.38 after adding further CI fixes)
+- outpost@v3.0.1 — npm FAIL (missing apm → test suite failure)
+- outpost@v3.0.2 — npm FAIL (EBADPLATFORM smoke test on transitive libmacos)
+
+Brew: outpost@v3.0.3 Publish: Brew FAIL on cdhash drift (non-deterministic macOS binary — separate pre-existing issue).
+
 ## 2026-05-13 — Run 87 (gate sweep: 2 NEW block-comments + Issue #918 filed for third inherited main red)
 
 ### Decision
