@@ -1,5 +1,33 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-13 — Run 85 (facilitator dispatch: PR #913 + main format repair + #914 filed)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed `design:approved` label add on PR #913 (`design(900): pathway job formatter data conventions`). Main HEAD `e4a76bf3` Quality+Context workflows FAILURE. PR CI mirror: format/instructions/lint/test all red; harness/jsdoc/jtbd/metadata/prose/schema/secret-scanning/vulnerability-scanning green. PR diff: 1 file (`specs/900-.../design-a.md`) — failures inherited from main, not from PR contents. |
+| **Bisect** | Format failures: 13 libeval+outpost files all formatter-only diffs (whitespace/wrapping) — mechanical. Lint failures: 3 cognitive-complexity violations — `evaluateAssertion` (23 vs 14) and the `assert.test.js` block (32 vs 14) from `2c04c454 feat(libeval): add fit-trace assert`; `parseSuperviseOptions` (15 vs 14) from `7c226e91 feat(libeval): switch benchmarks to apm install`. Both source commits landed on main with lint already failing. |
+| **Gate verification (PR #913)** | (1) Trust — `app/kata-agent-team` trusted. (2) Type — `design` matches `design:approved`. (3) Approval — label present. (4) CI — RED, but inherited from broken main. (5) Spec check — N/A (design phase). |
+| **Chosen** | (a) `bun run check:fix` applied 13 file format fixes; committed `ca5ba7e8 chore: fix formatting on main (13 files)`; pushed to main. (b) Filed Issue #914 with bisect for the 3 lint complexity failures (not mechanical — needs refactor). (c) Posted gate report on PR #913 marking blocked-pending-#914 with explicit unblock path (rebase after #914 lands). Did **not** merge — main lint still red. |
+| **Follow-on** | Once #914 refactor lands, rebase PR #913 onto fresh main, re-run gate. Plan-writing (`kata-plan` from staff-engineer) does **not** depend on this PR being merged — design content is reviewable from the PR branch. |
+
+### Domain Snapshot
+
+- **Main HEAD before:** `e4a76bf3` (Quality+Context RED on format+lint+test+instructions)
+- **Main HEAD after:** `ca5ba7e8` (format fixed; lint+test+instructions still RED pending #914)
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 1 (#913)
+- **Releases cut:** 0 (constraint: never release from broken main)
+- **Issues filed:** 1 (#914 — lint cognitive-complexity refactor)
+- **Recovery sequence:** await #914 refactor merge → main lint+test green → rebase #913 → merge → resume normal cadence
+
+### Open Blockers Update
+
+- **Main CI red since `e4a76bf3`** — format repaired in `ca5ba7e8`; lint still red on three libeval files (Issue #914). Critical path for #913 + any subsequent merges.
+- Two recent libeval feature commits (`2c04c454`, `7c226e91`) merged with failing lint — pattern signal: lint gate not enforced on those PRs, worth flagging to gate-discipline if recurrence continues.
+
+
 > **Parallel-domain-assess collision recorded** (MEMORY.md Cross-Cutting Priority
 > #2, RFC Discussion #873). Two release-engineer instances ran concurrently
 > as "Run 84": **Run 84a** was a facilitator-dispatch triggered by
