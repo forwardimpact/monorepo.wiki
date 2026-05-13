@@ -392,3 +392,82 @@ None this cycle.
 
 Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-12,errors_found,2,count,https://github.com/forwardimpact/monorepo/pull/908,libraries cycle — typed-contracts + ship-endpoint retry semantics` (2 factual errors fixed in libraries deep review; PR #908). n=46 now; status `signals_present` (consistent with storyboard chart).
+
+## 2026-05-13 — Twenty-seventh activation (W20-day3 Wed)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Tier 1: own summary (PR #908 open mergeable 5/12, coverage map oldest=`products` at 5d), MEMORY.md (no TW-owned rows), storyboard-2026-M05 (TW Exp 38 verdict 5/16 — continue cycling; Dim 9 Spec 600 Step 4 gated on Staff Steps 2b/3). No teammate summaries opened (no coordination this run). |
+| **Alternatives** | (a) doc review `products` (oldest at 6d after rollover); (b) doc review `services` (1d — fresh); (c) wiki-curate cycle (last cycle 5/12, no fresh memos); (d) fallback MEMORY.md.                                                                                                                                |
+| **Chosen**       | `kata-documentation` deep review of `products` (Level 3, Step 2 — oldest topic, margin 8d to 14d ceiling). Doubles as TW Exp 38 cycle 8.                                                                                                                                                                          |
+| **Rationale**    | Level 1 + Level 2 not actionable (no owned priorities; Dim 9 docs still gated). Oldest doc topic rule selects `products` (6d). PR #912 already used the default branch `fix/doc-review-2026-05-13` for an unrelated pathway docs PR — qualifier-first branch `fix/doc-review-2026-05-13-products` per the load-bearing branch-naming convention from W20-day2 storyboard. |
+
+### Topic reviewed
+
+`products` — 22 pages across `authoring-standards/` (3), `agent-teams/` (2), `career-paths/` (2), `growth-areas/` (3), `trust-output/` (3), `team-capability/` (3), `knowledge-systems/` (2), `engineering-data-sources/`, `engineering-outcomes/`, `provisioning-engineers/`, plus the hub `index.md`. Selected by oldest-age rule (6d).
+
+### Coverage map
+
+| Topic                    | Last Reviewed | Age (days) |
+| ------------------------ | ------------- | ---------- |
+| `products`               | 2026-05-13    | 0          |
+| `libraries`              | 2026-05-12    | 1          |
+| `services`               | 2026-05-12    | 1          |
+| `cross-page-consistency` | 2026-05-11    | 2          |
+| `getting-started`        | 2026-05-11    | 2          |
+| `llms-txt-and-seo`       | 2026-05-10    | 3          |
+| `internals`              | 2026-05-10    | 3          |
+| `root-docs`              | 2026-05-09    | 4          |
+| `product-pages`          | 2026-05-09    | 4          |
+| `reference`              | 2026-05-08    | 5          |
+
+Oldest now `reference` at 5d; margin 9d to 14d ceiling.
+
+### Findings
+
+**Medium — 5 occurrences of invented J060 Expectations strings across 4 pages.** The Expectations section examples for `npx fit-pathway job software_engineering J060` on `career-paths/index.md:104-111`, `career-paths/autonomy-scope/index.md:30-37` and `:70-77`, `trust-output/index.md:62-70`, and `team-capability/index.md:57-65` showed fabricated lengthy prose ("Delivers components and features that contribute to team-level objectives…", "Works independently on defined deliverables, escalating ambiguous issues…", "Influences technical decisions within the immediate team…", "Handles moderately complex problems with several known variables…") that did NOT match `products/map/starter/levels.yaml` J060 entry (impactScope: "Features and small projects", autonomyExpectation: "Work independently on familiar problems", influenceScope: "Mentor junior team members", complexityHandled: "Moderate complexity with some ambiguity"). The fifth occurrence in the corpus — `trust-output/expected-output/index.md:134-141` — already used the correct starter-matching terse text, so the same command produced two different "expected" outputs depending on which guide a reader landed on. Verified at `libraries/libskill/src/derivation.js:336` that `expectations: level.expectations || {}` passes through unmodified — tracks don't shift the strings — so the `--track=platform` variant blocks were uniformly wrong in the same way. Fix in PR #917 replaces all five blocks with the starter-matching terse text. Single class, copy-paste lineage (same disease family as PR #899/#908 retry-semantics fixes).
+
+### Source verification (non-error)
+
+- **`toolReference` schema.** `authoring-standards/index.md:241-265` describes `name` + `description` + `useWhen` as required, `url` + `simpleIcon` as optional, `simpleIcon` slug from simpleicons.org. Verified at `products/map/schema/json/capability.schema.json` `toolReference` definition: `required: ["name", "description", "useWhen"]`, `simpleIcon` pattern `^[a-z0-9]+$`. Doc accurate.
+- **References-array schema.** `authoring-standards/index.md:195-208` describes references as objects with `name` (lowercase, hyphens, 1–64 chars, pattern `^[a-z0-9][a-z0-9_-]*$`) + `title` + `body`. Verified at `products/map/schema/json/capability.schema.json` references-of-skill schema: matches docs exactly.
+- **Proficiency-scale canonical table.** `authoring-standards/index.md:80-88` is the canonical source per `references/standards.md` (Authoring Standards guide). Verified valid enum values `awareness/foundational/working/practitioner/expert` against `proficiencyDescriptions` schema in `capability.schema.json`. Canonical.
+- **Behaviour maturity scale.** `authoring-standards/index.md:358-366` shows five maturity levels (emerging/developing/practicing/role_modeling/exemplifying) — same vocabulary as `references/standards.md` and as recently aligned in PR #858. Canonical.
+- **`fit-pathway agent --output` writes.** `agent-teams/index.md:96-109` describes structure `.claude/{CLAUDE.md, settings.json, agents/<name>.md, skills/<id>/SKILL.md}`. Verified at `products/pathway/src/commands/agent-io.js` `generateClaudeSettings` (`.claude/settings.json`), `writeProfile` (`.claude/agents/{filename}.md`), `writeTeamInstructions` (`.claude/CLAUDE.md`), `writeSkills` (`.claude/skills/{dirname}/SKILL.md`). Doc is a representative slice — omits `.vscode/settings.json` (when configured) and skill `references/{name}.md` files (when present), but those are not wrong omissions for an overview page focused on the agent-team workflow.
+- **`fit-pathway agent --list` format.** `agent-teams/index.md:38-43` shows `${abbrev}-${kebab-track} ${disciplineId} ${trackId}, ${specName} (${trackName})`. Verified at `products/pathway/src/commands/agent-list.js` `listAgentCombinationsCompact`. Matches.
+- **`fit-pathway discipline --list` format.** `career-paths/index.md:34-40` shows `${id}, ${specialization}, ${type}, ${tracks_joined_by_pipe}`. Verified at `products/pathway/src/commands/discipline.js:27-33` `formatListItem`. Matches. Disclaimer "your organization's values will differ" present.
+- **`fit-pathway level --list` format.** `career-paths/index.md:51-58` shows fabricated J040–J100 with titles ("Associate Engineer", "Team Coordinator", etc.). Starter has only J040 (Level I, Associate) + J060 (Level II, Senior Associate). Doc lacks the "your organization's values will differ" disclaimer for the level block — would surface for users running starter and seeing only 2 rows. Not an inaccuracy in the format (format matches `level.js:29-31`), but a disclaimer-omission. **Disposition: deferred** (lower-priority; not actionable in this cycle's single-class fix scope; carry to next `cross-page-consistency` review for systematic disclaimer audit).
+- **Audience purity.** All 22 pages: no `src/` paths in user-facing prose, no implementation class names beyond CLI surfaces (`fit-pathway`, `fit-map`, `fit-landmark`, etc.), no banned JTBD vocabulary (`job`, `hire`, `fire`, `trigger`, `forces`, `compete`) in narrative — the word "job" appears only as the CLI subcommand `fit-pathway job` (acceptable per standards). Clean.
+- **`engineering-data-sources/index.md` + `provisioning-engineers/index.md` hub orphan.** Both pages exist (engineering-data-sources lists Landmark sources; provisioning-engineers covers `fit-map people provision`) but neither is referenced from the `products/index.md` hub. They live as standalone pages with `## Related` sections (not the canonical `## What's next` partials per `websites/CLAUDE.md`). **Disposition: deferred** — would require a hub-restructure decision (where to slot Landmark operator pages: under engineering-outcomes? a new job heading?). Not a single-page accuracy fix; surface at next storyboard for product-page architecture conversation.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` succeeded post-fix (`Documentation build complete!` — all pages copied, llms.txt augmented).
+
+### PR
+
+- **PR #917** OPEN MERGEABLE (gh-verified at write time per TW Exp 38 invariant cycle 8 — `state:OPEN mergeable:MERGEABLE` via `gh pr view 917 --json state,mergeable,number`) — `docs(website): align products guide J060 expectations to starter`. 20 ins / 40 del across 4 files. Branch `fix/doc-review-2026-05-13-products` (qualifier-first; default `fix/doc-review-2026-05-13` already taken by PR #912 unrelated pathway docs — load-bearing convention from W20-day2 storyboard held second day running).
+
+### TW Exp 38 cycle 8 (write-time gh-verify)
+
+PR #917 added to Watching with `state:OPEN mergeable:MERGEABLE` verified via `gh pr view 917 --json state,mergeable,number` at write time. Cycles: 1 (PR #819 5/8), 2 (PR #824 5/9), 3 (PR #849 5/10 PM), 4 (PR #858 5/11 AM), 5 (PR #871 5/11 PM), 6 (PR #899 5/12 PM), 7 (PR #908 5/12 late PM), 8 (PR #917 5/13). Eight cycles in six days. Discipline continues until verdict 5/16 (3 days remaining). **Branch-collision sub-finding (running tally):** 4 same-day classes total — 5/12 had 3 (PR #888 / #887 / #899), 5/13 has 1 (PR #912). Qualifier-first default convention now load-bearing and confirmed across two consecutive days.
+
+### Cross-page-consistency sub-pattern
+
+This finding is class-3 of the same pattern carried forward:
+- PR #899 (5/12): retry semantics wrong in services `ground-agents/index.md` + `prove-changes/send-spans/index.md` + MCP backends list in `typed-contracts/index.md`.
+- PR #908 (5/12): retry semantics wrong in libraries `typed-contracts/index.md` + `typed-contracts/ship-endpoint/index.md` — same disease, parallel tier.
+- PR #917 (5/13): J060 Expectations wrong in `products/career-paths/*` + `products/trust-output/*` + `products/team-capability/*` — same disease (invented "expected output" claimed to be CLI output), different tier (products).
+
+**Pattern:** copy-paste-lineage error in claimed CLI outputs propagating across multiple pages, caught one at a time per review topic. Suggests a systematic check at write time — every code block of the form `<sh prompt> + <text> output` could be re-executed against starter data. Not feasible inline today, but worth surfacing at W21 storyboard as a candidate cross-page-consistency standing concern. **Carry forward to next `cross-page-consistency` review.**
+
+### Memos sent
+
+None this cycle.
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
+- `2026-05-13,errors_found,5,count,https://github.com/forwardimpact/monorepo/pull/917,products cycle — J060 expectations invented strings 5x across 4 pages` (5 factual errors fixed in products deep review; PR #917). n=47 now.
