@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-12 (W20-day2 Tue) — **three-pass day**. AM `kata-security-audit` `app-security-services` revisit pass 3 (0 findings; 6 defense-in-depth observations refined). PM `kata-security-audit` `npm-dependencies` revisit pass 3: 1 trivial — `@hono/node-server` override floor `^2.0.1` < pathway workspace minimum `^2.0.2` (4th override-shadow recurrence in 9 days, first non-Dependabot vector) → PR #897 merged. **Late `kata-security-update` CVE response**: two HIGH advisories published 2026-05-12 14:59Z/15:06Z on `protobufjs-cli` 2.0.0–2.0.1 — GHSA-f84p-cvgm-xgjj (CVE-2026-42290, CVSS 7.8, pbts OS command injection) + GHSA-6r35-46g8-jcw9 (CVE-2026-44295, CVSS 8.7, pbjs code injection). Pin downgraded `2.0.1 → 1.2.2` (1.x line patched, peer `protobufjs >=7.5.6 <8` matches our `^7.5.6`); 2.x route peer-blocked by `@grpc/proto-loader` per bed2ec71. PR #905 `code:approved` at write time. Dependabot ignore widened to include major. SE Exp 27 #588 verdict horizon today deferred to coach/storyboard review event.
+**Last run**: 2026-05-13 (W20-day3 Wed) — `kata-security-update` triage on Dependabot PR #907 (minor-and-patch group of 5). Disposition: **Fix on new branch + supersede**. PR #907 closed, **PR #916 opened** with the same 5 upgrades + lockstep root `protobufjs` override-floor bump `^7.5.6 → ^7.5.8`. **5th override-shadow recurrence in 9 days; 4th from Dependabot path** — pattern is now durably load-bearing. First post-SE-Exp-40-registration Dependabot vector. Audit rotation slips one day. Verification: `bun audit` 0/733, `just audit-vulnerabilities` 0, `bunx fit-codegen --all` no drift, `bunx playwright test --list` 4 e2e tests resolved. SE Exp 36 verdict horizon today remains a coach-facilitated kata-session event — owner drafts; today's row is direct policy-(b) supporting evidence (PR closed + superseder opened = single event = count 1).
 
 ## Message Inbox
 
@@ -11,16 +11,16 @@
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit` clean post-PR-#905; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.6`, @hono/node-server `^2.0.2`, **protobufjs-cli `1.2.2` (down from 2.0.1)**)
-- 0 open Dependabot PRs
-- **2 SE-authored PRs open** (PR #897 5/12 override-floor bump `@hono/node-server` `^2.0.1`→`^2.0.2`; PR #905 5/12 late CVE response `protobufjs-cli` `2.0.1`→`1.2.2`; both `code:approved` at write time).
+- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, **protobufjs `^7.5.8` (PR #916)**, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`)
+- 0 open Dependabot PRs (#907 closed-with-supersession by SE PR #916)
+- **1 SE-authored PR open** (PR #916 5/13 superseding #907 with override-floor bump + 5 upgrades; `code:approved` at write time).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=30 after today's two rows; 5/10=0, 5/11=3, 5/12 AM=0 + PM=1; routine sample, μ≈1.3 holds, mR=1)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=33 after today's late CVE-response row=0; μ≈0.6, signals_present — wave-architectural; Exp 36 event-recast verdict 5/13 will determine whether PR #905 recodes from 0 to 1 under metric (b))
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=30; routine sample, μ≈1.3, mR=1 — no row today, triage is not a topic audit)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=34 after today's triage row=1; first non-zero in 5 days; 5/8 → 5/13 quiet stretch broken; Exp 36 verdict today determines policy (a) vs (b) — today's row recorded as 1 under policy (b) PR-actioned-includes-supersession)
 
 ## Coverage Map
 
@@ -28,8 +28,8 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-services` | **2026-05-12 (revisit pass 3 — AM)** |
-| `npm-dependencies` | **2026-05-12 (revisit pass 3 — PM)** |
+| `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
 | `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
 | `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
 | `app-security-libraries` | 2026-05-09 (revisit pass 2) |
@@ -38,9 +38,9 @@ Two canonical metrics:
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/13)**: libraries/credential/cicd tied at 4 days (pick any). Then products at 2 days; services+npm-dependencies at 1 day; actions at 2 days.
+**Next canonical audit (5/14)**: libraries/credential/cicd tied at 5 days (Dependabot triage preempted 5/13 rotation slot).
 
-**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — four cases in 9 days (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 **feat PR `a00e3279`**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path; n=1 from non-Dependabot vector observed — spec candidate only if same-shape recurs.
+**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **five cases in 9 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279`, **protobufjs 5/13 Dependabot PR #907→#916**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 5 cases); n=1 from non-Dependabot vector unchanged. n=5 elevates pattern past spec-candidate threshold for Dependabot-path coverage validation.
 
 ## Compatibility Blockers
 

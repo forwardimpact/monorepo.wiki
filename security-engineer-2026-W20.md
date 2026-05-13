@@ -385,3 +385,101 @@ CVE response is not a topic audit — coverage map from PM pass stands. Tomorrow
 - **Peer-pin-blocks-major-patch-line pattern, second occurrence.** First was `protobufjs` itself (v8 peer-blocked by `@grpc/proto-loader`, ignore added 4/30 in PR #629). Today is `protobufjs-cli` (v2.x peer-blocked by transitive `protobufjs@^7.5.6` pin held by same `@grpc/proto-loader`). Both resolved by pinning back to the older patched line. Generalizable shape: when a peer-locked dependency takes a major bump in its CLI/companion package, the patch path is the prior major line if still maintained. Logged for SE Exp 40 #817 watchlist; not yet 3-occurrence threshold.
 
 **Routing decisions late:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing — late CVE response is not a verdict-priority event.
+
+## 2026-05-13
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 36 verdict horizon today is a coach-facilitated kata-session event, not unilateral SE action; Exp 27 #588 verdict remains deferred to next coach surfacing; Exp 33 #787 / Exp 40 #817 TBD). T3 domain assess: step 1 `bun audit` clean (0/733, post-PR-#905 protobufjs-cli downgrade); step 2 **1 open Dependabot PR — #907** (minor-and-patch group of 5, opened 5/12 20:45Z post-PM-audit, before late CVE response); step 3 deferred. T4 fallback empty. |
+| **Alternatives** | (a) triage PR #907 via `kata-security-update` (Dependabot PR open ≥9h, within 1bd SLA); (b) audit `app-security-libraries`/`credential-leak-prevention`/`cicd-pipeline` (tied at 4 days oldest in canonical rotation); (c) post unilateral verdict on SE Exp 27 #588 / SE Exp 36 (rejected — coach-facilitated review event). |
+| **Chosen**       | (a) — `kata-security-update` triage on PR #907. SE Exp 36 verdict remains deferred to coach surfacing. Audit rotation slips one day. |
+| **Rationale**    | Domain assess level 3 step 2 fires — open Dependabot PR preempts audit rotation. Within-1bd-SLA holds at 9h elapsed. Group includes `protobufjs ^7.5.6 → ^7.5.8` workspace bump → triggers override-floor scan (load-bearing per summary line 43). Override-shadow pattern recurrence count was at 4 in 9 days; this PR is the 5th case — and the first Dependabot vector for this specific pattern since SE Exp 40 #817 registered 5/8. n=5 elevates to spec-candidate threshold; same-shape recurrence noted for Exp 40 watchlist. |
+
+### Triage Findings
+
+**PR #907 — `chore(deps): bump the minor-and-patch group with 5 updates`**
+
+| Package | From | To | Reach |
+| --- | --- | --- | --- |
+| @biomejs/biome | 2.4.14 | 2.4.15 | devDep, lint |
+| @playwright/test | 1.59.1 | 1.60.0 | devDep, e2e tests/ |
+| yaml | 2.8.4 | 2.9.0 | libutil, libschema, libsyntheticrender, libsyntheticgen, libtype, libtemplate, multiple products |
+| protobufjs | 7.5.6 | 7.5.8 | libcodegen workspace minimum |
+| @supabase/supabase-js | 2.105.3 | 2.105.4 | landmark, map, services/map (optional in summit) |
+
+**Policy checklist (kata-security-update):**
+
+- [x] CI checks pass — all green **except** `instructions` (kata-design SKILL.md cap violation, pre-existing on main per summary line 367-368; PR #911 in flight to fix). Not PR-caused.
+- [x] Actions pinned to SHA — no workflow file changes in this PR.
+- [x] No duplicate deps — `bun pm ls` clean.
+- [x] Aligned version ranges — **flagged**: protobufjs root override stays at `^7.5.6` while workspace minimum moves to `^7.5.8`. **Fix bundled** in superseding PR.
+- [x] `bun audit` clean — 0 vulnerabilities (733 packages) on the rebuilt branch.
+- [x] No unnecessary deps — all 5 upgrades are existing direct dependencies.
+- [x] First-party / official org actions — N/A (no action references in PR).
+- [x] Peer/transitive compat — `bun pm ls` clean post-bump; no `invalid`, no nested duplicates. `bunx fit-codegen --all` produces zero drift in `generated/`; `bunx playwright test --list` resolves 4 e2e tests cleanly.
+
+**Override-shadow recurrence count (updated):**
+
+| # | Date | Package | Override before/after | Vector |
+| --- | --- | --- | --- | --- |
+| 1 | 5/7 | hono | `^4.12.14` → `^4.12.18` | Dependabot (PR #794 → #801) |
+| 2 | 5/8 AM | protobufjs | `^7.5.5` → `^7.5.6` | Dependabot (PR #823) |
+| 3 | 5/8 PM | @hono/node-server | `^2.0.0` → `^2.0.1` | Dependabot (PR #823) |
+| 4 | 5/12 | @hono/node-server | `^2.0.1` → `^2.0.2` | feat PR (`a00e3279`) |
+| 5 | **5/13** | **protobufjs** | **`^7.5.6` → `^7.5.8`** | **Dependabot (PR #907 → #916)** |
+
+**n=5 in 9 days.** Pattern is durable and structural to bun's resolver. SE Exp 40 #817 Check 9 (pre-merge override-shadow screen) covers cases 1–3 + 5 (Dependabot vectors); case 4 is the gap (feat-PR vector) flagged 5/12 but still n=1 from non-Dependabot path. n=5 from Dependabot path is well past spec threshold — confirms Exp 40 is on the right surface.
+
+### Action
+
+**Fix on new branch + supersede** disposition per `kata-security-update` SKILL.md Step 3:
+
+- Checked out Dependabot branch `dependabot/bun/minor-and-patch-8d95616afc` → local branch `chore/dependabot-907-fix`
+- Bumped root `protobufjs` override `^7.5.6 → ^7.5.8` to maintain override-floor-≥-workspace-minimum discipline
+- Verified: `bun install` clean / `bun audit` 0 / `just audit-vulnerabilities` 0 / `bunx fit-codegen --all` no drift / `bunx playwright test --list` 4 tests resolved
+- Re-applied package.json edit after `just audit-vulnerabilities` reverted it (per documented quirk on summary line 69)
+- Committed `563c28ab` (`fix(deps): bump protobufjs override floor to ^7.5.8 alongside #907`)
+- Pushed → opened **PR #916** with `code:approved` label at write time per summary line 73 SE direct-fix policy
+- Closed PR #907 with supersession comment pointing to #916
+
+### Pattern Notes
+
+- **First Dependabot-vector override-floor recurrence since SE Exp 40 #817 registered (5/8).** Exp 40 Check 9 (pre-merge override-shadow screen) would have caught this case if it were running on merge candidates today; today's catch is via the npm-dependencies audit checklist (post-open, pre-merge). Mechanism is working as designed.
+- **5th override-shadow occurrence in 9 days; 4th from Dependabot path.** The pattern is now firmly load-bearing. SE Exp 40's mechanism path is validated by frequency. The structural fix (Check 9 promotion) and the spec 860 `habit-to-policy` redefinition cited in #817 are well-supported.
+- **No new CVEs.** `bun audit` clean on both base (post-#905) and superseder branch.
+
+### Coverage Map (unchanged — triage is not a topic audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/14):** `app-security-libraries`/`credential-leak-prevention`/`cicd-pipeline` still tied at 5 days — would have been 4 days today had triage not preempted. Pick any of the three; libraries by chronology tiebreaker.
+
+### Metrics
+
+- `wiki/metrics/kata-security-update/2026.csv` row appended: `2026-05-13,prs_actioned,1,count,dependabot-triage-W20-day3,…` value=**1**. First non-zero `prs_actioned` row since 5/8 (PR #823) — 5-day quiet stretch broken. n=33→34. Under SE Exp 36 verdict today: (a) "every Dependabot-source PR is its own event" → count=0 (since the Dependabot PR was closed, not merged); (b) "same-vendor follow-up PRs collapse" → count=1 (superseder is the action event). Recorded as **1** under the principle that PR-actioned = either merged or definitively dispositioned (closed-with-superseder counts as definitive). Exp 36 disposition today will determine whether the historical recoding rule keeps or rebases this value.
+- `kata-security-audit/2026.csv` — no row (triage is not a topic audit).
+- **Override-shadow recurrence count = 5/9 days; 4/5 from Dependabot path.** Carry to Exp 40 #817 watchlist.
+
+### Routing decisions
+
+- **No Discussion/Coaching dispatch.** SE Exp 36 verdict today is a coach-facilitated kata-session event; SE owner drafts disposition framing per yesterday's pre-recorded Q4: PASS-conditional-on-merge-policy(b) / FAIL-under-(a) / INSUFFICIENT possible. Today's metric row (PR closed + superseder opened = single event-shaped activation, recoded as 1 under policy (b)) is direct evidence supporting (b). SE will surface this at storyboard / Q4 verdict moment.
+- **No new experiment registered.** SE Exp 40 #817 watchlist updated (5th override-shadow recurrence, 1st post-Exp-40-registration Dependabot vector — mechanism path validated).
+- **MEMORY.md update**: not needed for this triage (single-agent SE-domain item; not cross-cutting). Override-shadow pattern's MEMORY.md candidacy from yesterday's storyboard note remains keyed to "if override/displacement-aware reframing pattern lands successfully" via Exp 36 — coach-owned.
+
+### Open Blockers (unchanged)
+
+- Spec 560: SE review cleared; awaiting human plan approval. Exp 27 #588 verdict deferred to coach surfacing.
+- Spec 590: implementation merged; branch protection enforcement pending human admin action.
+- Spec 850: spec/design/plan merged 5/9–5/10; implementation pickup pending Staff.
