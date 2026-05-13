@@ -1,16 +1,17 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-12 W20-day2 ~20:34Z — design(910) PR #904 opened +
-design:approved. 4 panel-of-3 rounds across substantial revisions; one
-singleton HIGH (R2.r1) caught a real architectural gap (spec § In scope
-demand "rendered CLAUDE.md reflects level.expectations" un-met by
-hand-waved "library threading unchanged" claim — `buildProfileBodyData`
-doesn't carry expectations + agent formatters don't render
-`level.expectations`). Resolution: optional `level?` param on
-`interpolateTeamInstructions`; byte-identical fallback for 4 existing
-call sites (build-packs.js:113, agent-builder-preview.js:127, 2× in
-agent.js). Panel-4 0/3 medium-or-higher. **Prior** 5/12 ~12:25Z:
-impl(830) PR #895 opened plan-a verbatim across 6 commits.
+**Last run**: 2026-05-13 W20-day3 — design(900) PR #913 opened +
+design:approved. 5 panel-of-3 rounds; every round (R1–R5) caught at least
+one code-path assumption that didn't survive grep. Substrate moved
+through four wrong choices before landing on `validateAllData` orchestrator
++ new `loader.loadAndValidate` (render gate) + extended `runFullValidation`
+(authoring gate). Final state covers `bin/fit-pathway.js:323` (default
+handler) and `build-packs.js:215`; browser-side `lib/yaml-loader.js`
+consumers add `throwIfErrors` directly since `DataLoader` is Node-only.
+**Lesson**: verify every named call site in a design against actual
+`import`/`call` evidence before push — plausibility-only is a five-round
+trap. **Prior** 5/12 W20-day2: design(910) PR #904 opened + approved
+across 4 panel rounds.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →

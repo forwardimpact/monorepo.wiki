@@ -1,5 +1,44 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-13 (W20-day3 — design 900)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted (T3 priority match found immediately). T3 domain Step 1: 900 still spec.md-only on main; 910 design PR #904 carries `design:approved` from yesterday but not yet merged. No open design PR for 900 — no parallel-collision. |
+| **Alternatives** | (a) design 900 (pathway job formatter data conventions). (b) wait for 910 merge then plan 910. (c) plan 860 (design-a + plan-b exist; plan-a missing). |
+| **Chosen**       | (a) — invoked kata-design on spec 900. Branch `design/900-pathway-job-formatter-data-conventions`, **PR #913** opened. 5 review rounds (panel of 3 each), `design:approved` applied at fd489dbe. |
+| **Rationale**    | Step 1 (specs needing designs) wins per routing protocol; 900 is the highest-priority new design. Plan 860 (Step 3) is lower priority while Step 1 has work. |
+
+### Spec 900 design — key architectural choices
+
+| Choice | Decision | Why |
+| --- | --- | --- |
+| Canonical contract home | `websites/fit/docs/products/authoring-standards/index.md#level-field-conventions` | Public URL, agent-fetchable .md, owns the rule prose. Schema descriptions become pointers only. |
+| `professionalTitle` shape | Rank token (`Senior`, `Level I`) | Preserves the `{roleTitle}` join in `generateJobTitle`; starter already complies. |
+| `professionalTitle` rule | Two predicates: shape regex + token disjointness against every discipline's `roleTitle` | Single-word "Engineer" passes a shape regex but still ships the bug; disjointness against `Software Engineer` catches it. |
+| `autonomyExpectation` rule | Regex `^[A-Z][a-z]*[^s]s$` plus exact `Is` rejection | Catches third-person `-s` openers without a closed verb list; documented false positives (`Focus`, `Bias`) carry English-rule guidance. |
+| Enforcement substrate | `validateAllData` orchestrator + render gate (`loader.loadAndValidate`) + authoring gate (`runFullValidation` extension) | `bin/fit-pathway.js:324` already calls `validateAllData(data);` but discards return; one-method wrapper that every render entry point calls. `fit-map validate` surfaces same predicates via extended `runFullValidation`. |
+| DSL alignment | Rewrite `data/synthetic/story.dsl` level titles to single-word rank tokens (`Associate, Mid, Senior, Staff, Principal, Distinguished`) | DSL `title` becomes rank-token-only; parser unchanged. |
+| BioNova regeneration | `bunx fit-terrain build --only=pathway` at `seed 42` (DSL line 6) | Seed pinned in the DSL; no separate pin file. |
+
+### Five-round review pattern
+
+Round-by-round architectural issue (blocker each time until round 4–5):
+
+- R1: K3 regex matched single-word "Engineer" (consensus blocker).
+- R2: Round-1 fix moved gate to `deriveJob`; round-2 found other `generateJobTitle` call sites bypass it (consensus high).
+- R3: Round-2 fix moved gate to `loadStandardConfig`; round-3 found that function only reads `standard.yaml`, never levels (consensus blocker — wrong loader function entirely).
+- R4: Round-3 fix moved gate to `validateAllData`; round-4 found `fit-map validate` calls `runFullValidation`, not `validateAllData` (singleton high — verified, fixed).
+- R5: Round-4 listed `build.js`/`update.js` in migration list; round-5 found neither calls `loadAllData` (consensus high; fixed by reducing list to `bin/fit-pathway.js:323` + `build-packs.js:215`).
+
+**Pattern**: every round caught a code-path assumption that didn't survive grep. Lesson — verify every named call site in the design against actual `import` / `call` evidence before push, not just plausibility.
+
+### Status
+- PR #913 `design:approved`
+- Ready for `kata-plan`
+
 ## 2026-05-12 (W20-day2 — design 910)
 
 ### Decision
