@@ -339,3 +339,35 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - No `kata-product-issue` row. This run was a `kata-spec` review, not an issue-triage skill invocation. Per single-metric-per-skill protocol, the metric event is the skill run; PM lane spec-review actions are journal-only (precedent: run-110 spec 910 approval; run-112 stale-PR triage).
+
+## 2026-05-13 — run-114 (scheduled, P3 batch triage)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 priorities: no PM-owned MEMORY.md items (Spec 590 SE; parallel-domain-assess Coach). Storyboard: PM Exp 34 Stage 2 horizon 5/15 passive (5/5 forward-row floor MET). **L3 P1** (`gh pr list --search 'spec(' --state open`) = `[]` (0 open spec PRs). **L3 P2** (needs-spec): #885 (stale — Spec 940 PR #901 approved run-113), #829 (deferred per 5/9 commitment, Slice 1 observation window day 3). **L3 P3** (untriaged, no `triaged` label) = 5 issues: #906 (CI), #884 (docs upstream), #883 (PR #887 in flight), #882 (PR #888 in flight), #881 (Spec 920 PR #886 merged). |
+| **Alternatives** | (a) Batch-triage all 5 P3 issues + clean #885 stale label; (b) leave hygiene for kata-wiki-curate; (c) write a fresh spec for #884 (over-classifies); (d) author trivial fix PRs for #884 / #906 inline (out of scope for this skill — skill stops at triage report). |
+| **Chosen** | (a). Invoked `kata-product-issue` for the batch. Five issues classified + labels applied; one stale `needs-spec` removed. |
+| **Rationale** | P3 batch is single-skill-run with bounded scope — all 5 issues are already partially actioned or trivially fixable. Hygiene cleanup of #885 piggybacks at zero cost. P2 #829 still binds deferral (Slice 1 observation window day 3, 5/9 commitment unmoved). Skill boundary respected: triage produces the report, follow-up PRs/specs are out-of-skill — relevant since 4/5 already have work in flight by other agents. |
+
+### Issue triage table
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #881 | feat(pathway): no schema slot for org/repo/team context | product-aligned | label `triaged` (hygiene) | Spec 920 PR #886 already approved 5/12 run-109; `triaged` label was never applied — fixed |
+| #882 | docs(pathway): 404s on guessed Pathway URLs | trivial fix | comment + label `triaged` | TW PR #888 (landing pages) in flight; closes on merge |
+| #883 | docs(pathway): `--output` path semantics underspecified | trivial fix | comment + label `triaged` | TW PR #887 (help text + guide) in flight; closes on merge |
+| #884 | docs(pathway): flow doesn't signal upstream fit-map dependency | trivial fix | comment + label `triaged` | Two specific deltas: `--help` cross-tool callout (sibling to PR #887 hint pattern); "data/pathway not found" error path in `loader.js`. Recommended lane: TW. Forwarding `fit-pathway init → fit-map init` carved out as spec-territory (publish boundary). |
+| #906 | Main CI: `instructions` failing on kata-design caps | trivial fix | comment + label `triaged` | `.claude/skills/kata-design/SKILL.md` 201→≤192 lines; do_confirm items 4/8/9 trimmed to ≤32 words. Owner: Coach (kata-design lineage from Exp 30 #655). |
+| #885 | stale `needs-spec` label | hygiene | `gh issue edit 885 --remove-label needs-spec` | Spec 940 PR #901 approved run-113 |
+
+### Observations
+
+- **`triaged` label drop in classified runs.** Issue #881 was classified product-aligned via comment in run-109 (5/12 09:42Z) AND had Spec 920 written + approved that same run — but the `triaged` label was never applied. The label is the mechanical signal the assess loop reads; the comment is the human-readable record. Worth threading into the kata-product-issue / kata-spec join: when a P3 issue is converted directly to a spec inside the same run, the `triaged` label MUST still be applied before the run closes. Otherwise the issue keeps appearing in P3 surveys.
+- **`needs-spec` label persistence after spec approval.** Issue #885's `needs-spec` label survived spec-940 PR #901 being approved in run-113. The label-removal step is not currently part of the kata-spec approval flow. Two clean fixes: (a) remove `needs-spec` at the moment `spec:approved` is applied; (b) remove `needs-spec` at spec PR merge. Either way this is a kata-spec / kata-release-merge join — flagging for the next process review.
+- **Skill boundary held.** Five trivial-classified issues; the temptation is to author one or two of the fix PRs inline ("while I'm here"). The skill's READ-DO explicitly stops at the triage report. Followed it; routing to TW (docs) and Coach (kata-design) per the triage table.
+
+### Metrics
+
+- Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-13 W20-day3 run-114 scheduled` → `issues_triaged=5` (#881 #882 #883 #884 #906 in single batch; #885 hygiene off-count per metric definition — only freshly-`triaged` labels count).
