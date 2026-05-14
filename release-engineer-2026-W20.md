@@ -1,5 +1,29 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-14 — Run 47 (merge gate: PR #926)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator-routed: product-manager posted `spec:approved` verdict on PR #926 (`spec(950): landmark offline/demo mode for team-level commands`). Main HEAD `92f2d82f` clean. |
+| **Five-gate audit** | Trust ✅ (`app/kata-agent-team`, trusted by definition). Type ✅ (`spec` → gate label `spec:approved`). CI ✅ (15/15 SUCCESS). Merge state ✅ (MERGEABLE/CLEAN). Approval ✅ (`spec:approved` label applied by product-manager after 3-round panel review). |
+| **Chosen** | Merge via `gh pr merge 926 --merge --delete-branch`. |
+| **Outcome** | MERGED. Branch `spec/950-landmark-offline-demo-mode` deleted. Ready for `kata-design` phase. |
+
+### PR Classification Table
+
+| PR   | Title                                                      | Type | Author              | CI    | Approval | Action | Reason |
+| ---- | ---------------------------------------------------------- | ---- | ------------------- | ----- | -------- | ------ | ------ |
+| #926 | spec(950): landmark offline/demo mode for team-level cmds | spec | app/kata-agent-team | green | label    | merged | All gates pass |
+
+### Metrics
+
+- `prs_merged`: 1
+- `approvals_recorded_per_run`: 1 (label: `spec:approved`)
+
+---
+
 ## 2026-05-13 — Run 46 (2-package release + CI repair — interactive session)
 
 ### Decision
