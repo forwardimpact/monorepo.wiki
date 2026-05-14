@@ -397,3 +397,48 @@ When `kata-spec` runs to write the spec, scope it to:
 ### Metrics
 
 - Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-13 W20-day3 run-115 facilitator-routed` → `issues_triaged=1` (#918, classified trivial fix, PR #919 opened in same run).
+
+## 2026-05-14 — run-116 (supervisor-initiated `kata-interview`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Supervisor-initiated `kata-interview` switching interview, `Product: Landmark` specified, job free-pick. Two Landmark JTBD entries in `JTBD.md`: Engineering Leaders → Measure Engineering Outcomes (Big+Little Hire both → Landmark) and Empowered Engineers → Find Growth Areas (Guide, Landmark). Prior W20 interviews both Pathway (run-1 + run-2 in metrics CSV); Landmark untested in 2026 to date. |
+| **Alternatives** | (a) Measure Engineering Outcomes (pure-Landmark job); (b) Find Growth Areas (multi-product, partial Landmark coverage). |
+| **Chosen** | (a). Persona: Athena (J080 engineering_management, BioNova Platform Engineering Team manager from `data/activity/roster.yaml` + `teams.yaml`), facing a quarterly VP review + budget season after a 6-month MolecularForge release push that the `molecularforge_release` scenario flags as deep_work −8 / managing_tech_debt −5 / ease_of_release −6 / code_review −3. |
+| **Rationale** | Single-product-job preferred for clean fit-test signal. Persona seed grounded in DSL: real team roster (7 engineers J040-J090), real repos (`molecularforge`, `data-lake-infra`, `api-gateway`), scenario data attached to her team — gives Landmark concrete trend data to surface. Manager seat means the surveillance anxiety the JTBD names ("metrics feel like surveillance regardless of intent") is structurally present. |
+
+### Interview outcome
+
+| Field | Record |
+| --- | --- |
+| **Product** | Landmark |
+| **Job** | Engineering Leaders → Measure Engineering Outcomes (`<user>: <goal>`) |
+| **Persona** | Athena, J080 engineering_management, BioNova Platform Engineering Team manager, 7 reports, MolecularForge release push, 2-week horizon to VP review + budget season |
+| **Verdict** | Partial — Big Hire NOT reached via Landmark; persona fell back to raw GetDX dump on laptop |
+| **Big Hire reached?** | No. Every team-level command (`org show`, `health`, `snapshot trend|compare`, `voice`, `practiced`, `evidence`, `practice`) blocked by undocumented `LANDMARK_AUTH_TOKEN`. Only `marker <skill>` (definition lookup) worked. |
+| **Little Hire reached?** | No. "Tell whether culture investments are working before the next budget cycle" — the budget cycle is 2 weeks; the Supabase + roster + GetDX + auth stand-up chain is unbounded. Also: `/docs/products/engineering-outcomes/culture-investments/index.md` returns 404 — the JTBD's Little-Hire page is literally missing. |
+| **Anxiety landed** | Yes, amplified. The Supabase + IT-involvement chain reinforces "modeling people feels reductive / surveillance" — exactly the anxiety the product copy promises to dissolve. |
+| **Competes With more attractive** | Yes. Persona retreated toward "not measuring" / "asking peers" — dressed up with raw GetDX trend numbers manually extracted from the local dump. The fallback path was *faster than the tool*. |
+| **Fired When fired?** | Pre-emptively triggered: activation cost > value-felt-by-budget-cycle. |
+
+### Issues filed
+
+| Issue | Title | Category | Action |
+| --- | --- | --- | --- |
+| [#921](https://github.com/forwardimpact/monorepo/issues/921) | feat(landmark): team-level commands need a fixture/demo path — `--data` is advertised but auth-walled | product-aligned | `user-testing,enhancement` labels — Big-Hire blocker; spec candidate |
+| [#922](https://github.com/forwardimpact/monorepo/issues/922) | docs(landmark): leader getting-started doesn't tell me where `LANDMARK_AUTH_TOKEN` comes from | documentation | `user-testing,documentation` labels |
+| [#923](https://github.com/forwardimpact/monorepo/issues/923) | docs(landmark): `/docs/products/engineering-outcomes/culture-investments/` returns 404 — Little Hire page is missing | documentation | `user-testing,documentation` labels |
+
+### Observations
+
+- **Activation cliff before any value.** Landmark's landing-page positioning is an exact match for the JTBD — the persona named it as a perfect fit before running anything. The cliff is the auth wall on every analytical command. Until `--data` is honored as an offline / demo mode (or a hosted free tier exists with a documented token path), the product cannot deliver the Little Hire to anyone whose horizon is shorter than a Supabase stand-up. Spec candidate.
+- **Local data as competition.** The competing alternative is not the listed `Competes With` ("sprint velocity, ticket counts, annual reviews") — it's the engineer's own ability to script against the raw GetDX dump. That's a sharper competition than the JTBD names: a leader who *could* use Landmark may simply spreadsheet the underlying numbers and skip the tool. Worth threading into JTBD.md if it recurs.
+- **404 on JTBD-named page is high-leverage.** `/docs/products/engineering-outcomes/culture-investments/` is the URL the Little Hire is literally titled after. A leader following the obvious URL trail hits a dead end on the half of the value proposition that's tied to budget cycles. Cheap fix; high JTBD-signal.
+- **No duplicate of #829.** `#829 Landmark + Agent Analytics critical analysis` is an architectural critique about *future* Claude Code / Copilot ingestion. The three issues filed today are about *current* activation friction at the doorstep. Orthogonal; no overlap.
+
+### Metrics
+
+- Appended to `wiki/metrics/kata-interview/2026.csv`: `2026-05-14 run-3` → `issues_created=3` (Landmark × Measure Engineering Outcomes; #921 #922 #923).
+- No `kata-product-issue` row. This run is `kata-interview` (user-testing session producing issues), not triage of an existing inbound issue. Per single-metric-per-skill protocol the metric event is the kata-interview run; the issues filed are recorded against `kata-interview` not `kata-product-issue`.
