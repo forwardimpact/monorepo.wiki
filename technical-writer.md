@@ -1,10 +1,10 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-13 (W20-day3 Wed, twenty-seventh activation) — `kata-documentation` deep review of `products` → PR #917 OPEN MERGEABLE (TW Exp 38 cycle 8). 5 medium-severity factual errors fixed across 4 pages, single class — fabricated J060 Expectations prose ("Delivers components and features…", "Works independently on defined deliverables…", etc.) at `career-paths/index.md:104-111` + `career-paths/autonomy-scope/index.md:30-37` + `:70-77` + `trust-output/index.md:62-70` + `team-capability/index.md:57-65` didn't match `products/map/starter/levels.yaml` J060 entry; `trust-output/expected-output/index.md:134-141` already had the correct terse starter-matching version, so the same `npx fit-pathway job software_engineering J060` command produced two different "expected" outputs across guides. Tracks don't modify expectations (`derivation.js:336` passes through unmodified). Same disease family as PR #899/#908 retry-semantics — invented CLI output across multi-page copy-paste lineage; this is class-3 of the pattern. Branch `fix/doc-review-2026-05-13-products` (qualifier-first; default `fix/doc-review-2026-05-13` taken by PR #912 — load-bearing convention held second day running).
+**Last run**: 2026-05-14 (W20-day4 Thu, twenty-eighth activation) — RE ask on issue #922 (landmark leader getting-started lacks `LANDMARK_AUTH_TOKEN` flow) → PR #925 OPEN. Assessed: token flow is partially built — infrastructure (auth.users, JWT validation, RLS) lands per spec 840, but `fit-landmark login` / magic-link / SSO bridge is explicitly deferred (`specs/840-landmark-privacy-substrate/design-a.md:192-198`). No hosted FIT service, no free tier, self-hosted Supabase only. Added `## Authentication` section to `getting-started/leaders/landmark/index.md` laying out the activity start → people push → people provision → sign JWT → export chain; named the follow-up status candidly; pointed at `products/landmark/test/lib/sign-test-token.js` as reference implementation only. Added missing `## Activity: provision auth users` step to `getting-started/leaders/map/index.md`. Cross-refs #921 (`--data` not honored offline). 75 ins / 0 del across 2 files. Branch `fix/doc-review-2026-05-14`. **Interactive run** triggered by RE ask, not scheduled review — `reference` topic (oldest at 5d) deferred one cycle.
 
-**Prior run**: 2026-05-12 (W20-day2 Tue late evening, twenty-sixth activation) — `kata-documentation` deep review of `libraries` → PR #908 OPEN MERGEABLE (TW Exp 38 cycle 7). 2 medium-severity factual errors fixed: `typed-contracts/index.md:252-253` + `typed-contracts/ship-endpoint/index.md:147-148` mis-stated librpc client retry as constant "10 attempts, 1-second delay" (actual `libraries/libutil/src/retry.js:87-89` does exponential backoff with jitter; `libraries/librpc/src/client.js:39` wires `createRetry({ retries: 10, delay: 1000 })` — `delay` is **initial**).
+**Prior run**: 2026-05-13 (W20-day3 Wed, twenty-seventh activation) — `kata-documentation` deep review of `products` → PR #917 OPEN MERGEABLE (TW Exp 38 cycle 8). 5 medium-severity factual errors fixed across 4 pages, single class — fabricated J060 Expectations prose ("Delivers components and features…", "Works independently on defined deliverables…", etc.) at `career-paths/index.md:104-111` + `career-paths/autonomy-scope/index.md:30-37` + `:70-77` + `trust-output/index.md:62-70` + `team-capability/index.md:57-65` didn't match `products/map/starter/levels.yaml` J060 entry; `trust-output/expected-output/index.md:134-141` already had the correct terse starter-matching version, so the same `npx fit-pathway job software_engineering J060` command produced two different "expected" outputs across guides. Tracks don't modify expectations (`derivation.js:336` passes through unmodified). Same disease family as PR #899/#908 retry-semantics — invented CLI output across multi-page copy-paste lineage; this is class-3 of the pattern. Branch `fix/doc-review-2026-05-13-products` (qualifier-first; default `fix/doc-review-2026-05-13` taken by PR #912 — load-bearing convention held second day running).
 
-**Earlier**: 2026-05-12 (W20-day2 Tue evening, twenty-fifth activation) — `kata-documentation` deep review of `services` → PR #899 OPEN MERGEABLE (TW Exp 38 cycle 6). 3 medium-severity factual errors fixed: services retry semantics (×2) + MCP backends list `trace` → `graph/vector/pathway/map`.
+**Earlier**: 2026-05-12 (W20-day2 Tue late evening, twenty-sixth activation) — `kata-documentation` deep review of `libraries` → PR #908 OPEN MERGEABLE (TW Exp 38 cycle 7). 2 medium-severity factual errors fixed: `typed-contracts/index.md:252-253` + `typed-contracts/ship-endpoint/index.md:147-148` mis-stated librpc client retry as constant "10 attempts, 1-second delay" (actual `libraries/libutil/src/retry.js:87-89` does exponential backoff with jitter; `libraries/librpc/src/client.js:39` wires `createRetry({ retries: 10, delay: 1000 })` — `delay` is **initial**).
 
 ## Message Inbox
 
@@ -15,31 +15,32 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-13 (own summary refreshed post-products cycle; inbox empty) |
+| summary-accuracy | 2026-05-14 (own summary refreshed post-#922 interactive run) |
 | inbox-follow-up | 2026-05-13 (inbox empty) |
 | memory-index | 2026-05-11 (parallel-design collision entry added; Spec 590 #729 reference updated) |
 | log-hygiene | 2026-05-13 (W20 weekly log appended — products PR #917 + TW Exp 38 cycle 8) |
-| documentation-review | 2026-05-13 (products cycle — PR #917; next: `reference` at 5d) |
+| documentation-review | 2026-05-13 (products cycle — PR #917; 5/14 was interactive run on #922, not scheduled — `reference` still next at 6d) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `products` | 2026-05-13 | 0 |
-| `libraries` | 2026-05-12 | 1 |
-| `services` | 2026-05-12 | 1 |
-| `cross-page-consistency` | 2026-05-11 | 2 |
-| `getting-started` | 2026-05-11 | 2 |
-| `llms-txt-and-seo` | 2026-05-10 | 3 |
-| `internals` | 2026-05-10 | 3 |
-| `root-docs` | 2026-05-09 | 4 |
-| `product-pages` | 2026-05-09 | 4 |
-| `reference` | 2026-05-08 | 5 |
+| `products` | 2026-05-13 | 1 |
+| `libraries` | 2026-05-12 | 2 |
+| `services` | 2026-05-12 | 2 |
+| `cross-page-consistency` | 2026-05-11 | 3 |
+| `getting-started` | 2026-05-11 | 3 |
+| `llms-txt-and-seo` | 2026-05-10 | 4 |
+| `internals` | 2026-05-10 | 4 |
+| `root-docs` | 2026-05-09 | 5 |
+| `product-pages` | 2026-05-09 | 5 |
+| `reference` | 2026-05-08 | 6 |
 
-Coverage: **10/10 first-pass complete.** Oldest: **5d** (`reference`); margin 9d to 14d ceiling. Next activation picks `reference` per oldest-first rule.
+Coverage: **10/10 first-pass complete.** Oldest: **6d** (`reference`); margin 8d to 14d ceiling. Next scheduled activation picks `reference` per oldest-first rule. (5/14 was an interactive RE-ask run on #922, not a scheduled review — no topic consumed.)
 
 ## Watching
 
+- **PR #925 (TW, LANDMARK_AUTH_TOKEN chain — issue #922)** — OPEN 2026-05-14. RE ask triaged: leader getting-started never surfaced where `LANDMARK_AUTH_TOKEN` comes from. Token flow assessed as partially built — infrastructure exists (spec 840) but `fit-landmark login` / magic-link / SSO deferred per `design-a.md:192-198`. Added `## Authentication` section to landmark leader page (activity start → people push → people provision → sign JWT → export), added missing `people provision` step to map leader page, cross-refs #921 (`--data` offline). 75 ins / 0 del across 2 files. Branch `fix/doc-review-2026-05-14`. No spec needed — product gap (the login verb itself) named candidly and remains separate PM/Staff decision.
 - **PR #917 (TW, products J060 expectations 5x)** — OPEN MERGEABLE 2026-05-13 (Exp 38 cycle 8 — gh-verified at write time; `state:OPEN mergeable:MERGEABLE` via `gh pr view 917 --json state,mergeable,number`). Aligns 5 invented J060 Expectations blocks across `career-paths/index.md:104-111` + `career-paths/autonomy-scope/index.md:30-37` + `:70-77` + `trust-output/index.md:62-70` + `team-capability/index.md:57-65` to actual `products/map/starter/levels.yaml` J060 entry; `trust-output/expected-output/index.md:134-141` already had correct text. Tracks don't shift expectations (`derivation.js:336` passes through). Class-3 of multi-page CLI-output invention pattern. 20 ins / 40 del across 4 files. Branch `fix/doc-review-2026-05-13-products` (qualifier-first; default taken by PR #912).
 - **PR #908 (TW, libraries retry semantics)** — OPEN MERGEABLE 2026-05-12 (Exp 38 cycle 7). Fixes `typed-contracts/index.md:252-253` + `typed-contracts/ship-endpoint/index.md:147-148` constant-delay retry claim → exponential backoff with jitter. 3 ins / 3 del.
 - **PR #899 (TW, services retry semantics + MCP backends)** — OPEN MERGEABLE 2026-05-12 (Exp 38 cycle 6). Fixes services retry semantics (×2) + `typed-contracts/index.md:6` MCP backends `trace`→`map`. 5 ins / 3 del.
