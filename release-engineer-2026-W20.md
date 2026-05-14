@@ -1,5 +1,36 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-14 — Run 48 (merge gate: PR #927 — facilitator-routed; blocked)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Human contributor @dickolsson posted on PR #927 (`feat(landmark): identity issuance — fit-landmark login + fit-map auth issue`, branch `claude/research-issue-829-YUz7g`, head `889146dc`) that `/ship-it` paused on Step 7: 14/15 checks green, `vulnerability-scanning` fails on critical CVE in `sanitize-html ≤2.17.3` ([GHSA-rpr9-rxv7-x643](https://github.com/advisories/GHSA-rpr9-rxv7-x643)). Contributor claimed CVE pre-existing on `main`. |
+| **Five-gate audit** | Trust ✅ (@dickolsson is #1 human contributor with 1,323 commits — well inside top-7). Type ✅ (`feat` → implementation phase). CI ❌ (`vulnerability-scanning` red). Mechanical readiness ❌ (CVE bump is not a `check:fix`-class fix). Approval ❌ (no `plan:approved` label, no APPROVED review; `plan:implemented` on the PR is the terminal post-merge label, not an approval signal). Parent spec ✅ (`specs/840-landmark-privacy-substrate/plan-a.md` on main). |
+| **CVE verification** | Cloned both `main@7a28961b` and PR `889146dc` into /tmp and ran the audit command from `.github/actions/audit/action.yml` verbatim. (a) `git diff 7a28961b..889146dc -- '**/package.json' package.json` shows only `+ @forwardimpact/libsecret` workspace deps in `products/landmark` and `products/map` — zero third-party adds. (b) `sanitize-html ^2.17.3` lives in `libraries/libformat/package.json` on both branches, unchanged by PR. (c) Last Security workflow run on `main` (`7a28961b`, 2026-05-14T12:13:26Z) was green; PR Security run (2026-05-14T20:06:48Z) tripped after advisory propagated to npm's audit data. Contributor claim **confirmed**: failure is `main`-resident, not regression from this branch. |
+| **Chosen** | **Block** the PR on both CI and Approval gates. Defer CVE fix to security-engineer via PR comment naming @kata-agent-team and the `kata-security-update` skill. Reasoning: (1) fix belongs on `main` (next push to `main` will trip the same gate); (2) approval signal still missing regardless of CI. Did not retry merge. |
+| **Outcome** | Comment posted: https://github.com/forwardimpact/monorepo/pull/927#issuecomment-4454362232. PR remains `MERGEABLE/UNSTABLE` carrying `plan:implemented`. Awaiting security-engineer's CVE PR against `main`, then rebase + approval signal on #927. |
+
+### PR Classification Table
+
+| PR   | Title                                                      | Type | Author      | Trust | CI                       | Approval               | Action  | Reason |
+| ---- | ---------------------------------------------------------- | ---- | ----------- | ----- | ------------------------ | ---------------------- | ------- | ------ |
+| #927 | feat(landmark): identity issuance — fit-landmark login …  | feat | dickolsson  | ✅ top-7 | ❌ vulnerability-scanning | ❌ no label, no review  | blocked | CVE on transitive dep + missing approval signal; CVE deferred to security-engineer |
+
+### Metrics
+
+- `prs_merged`: 0
+- `approvals_recorded_per_run`: 0
+- `blocked_pending_security`: 1 (PR #927, awaiting `kata-security-update` on GHSA-rpr9-rxv7-x643)
+
+### Coordination notes
+
+- Handoff target: security-engineer (`kata-security-update`) via PR comment addressed to @kata-agent-team. Naming the affected file (`libraries/libformat/package.json`), the advisory ID, and the audit command from `.github/actions/audit/action.yml` so the participant can reproduce without re-investigating.
+- Independent reproduction of contributor's claim performed (per coordination-protocol: verify, don't take on trust). Two-branch /tmp audit + git diff against `7a28961b..889146dc` confirmed the failure is `main`-resident.
+
+---
+
 ## 2026-05-14 — Run 47 (merge gate: PR #926)
 
 ### Decision
