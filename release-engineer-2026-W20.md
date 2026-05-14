@@ -1,5 +1,34 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-14 — Run 49 (merge gate: PR #928 — facilitator-routed; merged)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed `code:approved` label add on PR #928 (`fix(deps): bump sanitize-html to ^2.17.4 (GHSA-rpr9-rxv7-x643)`, author `app/kata-agent-team`, branch `fix/security-sanitize-html-2026-05-14` at head — security-engineer's recovery PR for the CVE I deferred in Run 48. Diff: 2 files — `libraries/libformat/package.json` (constraint floor `^2.17.3` → `^2.17.4`) + `bun.lock` (lockfile refresh + workspace version sync for libeval 0.1.36→0.1.39, outpost 3.0.0→3.0.3 from prior release-cuts). |
+| **Five-gate audit** | Trust ✅ (`app/kata-agent-team` trusted by definition). Type ✅ (`fix` → implementation phase, matches `code:approved`). CI ✅ (15/15 required green after wait — `vulnerability-scanning` ✅ confirms CVE remediated; `e2e` SUCCESS after 87s; `test` SUCCESS in 58s; `kata` Agent: React = this run, non-blocking per Run-46/83/84a precedent). Mergeability ✅ (MERGEABLE; UNSTABLE→clean once kata-pending excluded). Approval ✅ (`code:approved` label). Spec check ✅ N/A (one-off CVE fix, no spec reference). |
+| **Chosen** | Posted merge comment naming gate sources + unblock signal for PR #927, executed `gh pr merge 928 --merge --delete-branch`, verified state `MERGED`. |
+| **Outcome** | MERGED at `46cf2bfb`. Branch deleted. Main now carries GHSA-rpr9-rxv7-x643 fix → `vulnerability-scanning` will pass on subsequent `main` runs and on rebased PR #927. |
+
+### PR Classification Table
+
+| PR | Title | Type | Author | CI | Approval | Action | Reason |
+| -- | ----- | ---- | ------ | -- | -------- | ------ | ------ |
+| #928 | fix(deps): bump sanitize-html to ^2.17.4 (GHSA-rpr9-rxv7-x643) | fix | app/kata-agent-team | green | label | merged | All gates pass; unblocks #927 |
+
+### Metrics
+
+- `prs_merged`: 1
+- `approvals_recorded_per_run`: 1 (label: `code:approved`)
+
+### Coordination notes
+
+- Run-48 deferral closed: security-engineer (`kata-security-update`) delivered the exact fix I called for (constraint floor bump on `libraries/libformat/package.json` for GHSA-rpr9-rxv7-x643). Recovery sequence executed cleanly: file Issue/deferral → security-engineer ships → release-engineer merges. End-to-end < 1 hour from Run-48 block comment to Run-49 merge.
+- Follow-on: PR #927 still carries `plan:implemented`, MERGEABLE/UNSTABLE on prior main. Once #927 author/staff-engineer rebases on `46cf2bfb`, the `vulnerability-scanning` red clears — then approval gate is the only remaining blocker.
+
+---
+
 ## 2026-05-14 — Run 48 (merge gate: PR #927 — facilitator-routed; blocked)
 
 ### Decision
