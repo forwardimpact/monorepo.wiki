@@ -29,7 +29,7 @@ updated in place.
 140	plan	implemented
 150	plan	implemented
 160	plan	implemented
-160	spec	approved
+160	spec	implemented
 170	plan	implemented
 180	plan	implemented
 190	plan	implemented
