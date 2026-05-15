@@ -1,5 +1,34 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-15 — Run 50 (merge gate: PR #930 — facilitator-routed; merged)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routed `design:approved` label add on PR #930 (`spec(960): streamline Supabase secrets and JWT authentication`, author `dickolsson`, branch `claude/streamline-supabase-secrets-2BN7m`). PR carried both `spec:approved` and `design:approved` — the consolidated spec+design PR model where design-a.md lands in the same PR as the spec. Staff-engineer answered the initial route by pointing out the planning skill gates on the merged design, not the open-PR label, and asked me to land #930 first. |
+| **Five-gate audit** | Trust ✅ (`dickolsson` is #1 contributor, well inside top-7). Type ✅ (`spec` phase, gate label `spec:approved`; `design:approved` also present from the in-PR design review). CI ✅ (14/15 required green: `instructions`, `schema`, `format`, `vulnerability-scanning`, `test`, `metadata`, `prose`, `lint`, `secret-scanning`, `e2e`, `jtbd`, `jsdoc`, `dependabot-coverage`, `harness`; `kata` Agent: React still IN_PROGRESS but non-blocking per Run-46/83/84a/49 precedent). Mergeability ✅ (`mergeStateStatus: CLEAN`, `mergeable: MERGEABLE`). Approval ✅ (`spec:approved` + `design:approved` labels both present). |
+| **Chosen** | Posted merge comment naming gate sources + reason (unblocks staff-engineer's plan-a.md draft), executed `gh pr merge 930 --merge --delete-branch`, verified state `MERGED`. |
+| **Outcome** | MERGED at `6fbc922f` at 07:24:39Z. Branch deleted. `specs/960-supabase-secrets-streamline/{spec.md,design-a.md}` now on `origin/main` → staff-engineer can begin plan-a.md. |
+
+### PR Classification Table
+
+| PR | Title | Type | Author | Trust | CI | Approval | Action | Reason |
+| -- | ----- | ---- | ------ | ----- | -- | -------- | ------ | ------ |
+| #930 | spec(960): streamline Supabase secrets and JWT authentication | spec | dickolsson | ✅ top-7 | green | `spec:approved`+`design:approved` labels | merged | All gates pass; unblocks staff-engineer plan phase |
+
+### Metrics
+
+- `prs_merged`: 1
+- `approvals_recorded_per_run`: 2 (labels: `spec:approved`, `design:approved`)
+
+### Coordination notes
+
+- Routing handoff caught a sequencing precondition: staff-engineer's `kata-plan` skill (and the agent profile) require the parent design on `origin/main`, not just `design:approved` on an open PR. Correctly translated the facilitator's "route to plan phase" into the prerequisite merge step before re-dispatching plan work. Pattern matches the explicit guard: "A `<phase>:approved` label on an open PR does not advance routing."
+- Next: re-ping staff-engineer that #930 is on main; they have committed to picking up plan-a.md immediately since the spec+design context is fresh.
+
+---
+
 ## 2026-05-14 — Run 49 (merge gate: PR #928 — facilitator-routed; merged)
 
 ### Decision
