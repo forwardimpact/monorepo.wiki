@@ -39,7 +39,7 @@ updated in place.
 230	plan	implemented
 240	plan	implemented
 250	plan	implemented
-260	design	approved
+260	design	cancelled
 270	plan	implemented
 280	plan	implemented
 290	plan	implemented
