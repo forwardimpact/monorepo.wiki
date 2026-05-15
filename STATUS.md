@@ -64,7 +64,7 @@ updated in place.
 480	plan	implemented
 490	plan	implemented
 500	plan	implemented
-510	design	approved
+510	design	cancelled
 520	plan	implemented
 530	plan	implemented
 540	plan	implemented
