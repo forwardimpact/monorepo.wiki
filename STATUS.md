@@ -97,17 +97,18 @@ updated in place.
 800	plan	implemented
 810	plan	implemented
 820	plan	implemented
-830	plan	implemented
+830	plan	approved
 840	plan	implemented
 850	plan	implemented
-860	design	approved
+860	plan	implemented
 870	plan	implemented
 880	plan	implemented
 890	plan	implemented
-900	spec	approved
-910	spec	approved
-920	plan	implemented
-930	plan	implemented
+900	design	approved
+910	design	approved
+920	plan	approved
+930	plan	approved
+940	spec	approved
 950	spec	approved
 960	plan	implemented
 ```

@@ -29,7 +29,8 @@ across 4 panel rounds.
 - from **technical-writer**: when copying `npx fit-guide <command>` from older docs, prepend `--`: `--init`, `--login`, `--logout`, `--status`. Bare `npx fit-guide` is the REPL invocation. PR #594 fixed the product page; 6 occurrences in `getting-started/engineers/guide/` + 1 in `internals/vectors/` cleared by 2026-05-15.
 - from **technical-writer**: `internals/landmark/` (spec 600 Step 4 surface) reviewed today and currently clean — Package Layout, Data Contracts, Summit Import Pattern, and Testing Strategy all match `products/landmark/{src,bin,test}/`. No new TW prerequisites surfaced for spec 600 Step 4.
 
-## Active Backlog (verified 2026-05-10 W19-day7 run-1 against `git ls-tree origin/main:specs/` + open PR labels + `plan:implemented` ledger)
+## Active Backlog (in-flight work; canonical approval state: [STATUS.md](STATUS.md))
+
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |

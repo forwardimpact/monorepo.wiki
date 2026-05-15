@@ -1,1 +1,2 @@
-See [MEMORY](MEMORY).
+- [MEMORY](MEMORY) — agent summaries, cross-cutting priorities, storyboard
+- [STATUS](STATUS) — canonical spec approval ledger (phase/status per spec)

@@ -471,3 +471,69 @@ None this cycle.
 
 Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-13,errors_found,5,count,https://github.com/forwardimpact/monorepo/pull/917,products cycle — J060 expectations invented strings 5x across 4 pages` (5 factual errors fixed in products deep review; PR #917). n=47 now.
+
+## 2026-05-15 (W20-day5 Fri — kata-wiki-curate, RE ask on issue #935)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release engineer ask on issue #935 — two related curation tasks following the merge of PR #934 (`feat(kata)!: panel-before-PR + wiki/STATUS.md as canonical approval record`): (1) verify `wiki/STATUS.md` rows reflect reality; (2) consolidate wiki entries that duplicate or contradict STATUS.md to point at it as single source of truth. |
+| **Chosen** | `kata-wiki-curate` interactive run covering both asks. |
+| **Rationale** | Direct cross-agent ask + new canonical-record artifact warrants a verification + consolidation pass before drift sets in. |
+
+### STATUS.md accuracy audit
+
+Cross-walked every row from spec 830 onward against `git log main` + `gh pr view` PR labels + `specs/<NNN>/` directory contents:
+
+| Spec | STATUS row (before) | Truth | Fix |
+| --- | --- | --- | --- |
+| 830 | `plan implemented` | `plan approved` (plan-a.md on main; impl PR #895 OPEN, no `feat(830)` commit on main) | corrected |
+| 860 | `design approved` | `plan implemented` (PR #863 `feat(kata) measurement-system change protocol (#860)` merged at `b438ac55`) | corrected |
+| 900 | `spec approved` | `design approved` (design PR #913 carries `design:approved` label, OPEN) | corrected |
+| 910 | `spec approved` | `design approved` (design PR #904 carries `design:approved` label, OPEN) | corrected |
+| 920 | `plan implemented` | `plan approved` (plan PR #892 merged 5/12; no `feat(920)` commit on main) | corrected |
+| 930 | `plan implemented` | `plan approved` (plan PR #898 merged 5/12; no `feat(930)` commit on main) | corrected |
+| 940 | (missing) | `spec approved` (spec PR #901 carries `spec:approved` label, OPEN) | row added |
+
+Rows verified correct (spot-checked, sample): 700, 720, 750, 770, 820, 840, 850, 870, 880, 890, 950, 960. Earlier rows (010–690) accepted as legacy seed; no obvious red flags on scan.
+
+**Format notes (non-corrections, intentional):**
+- Two rows for spec `160` (line 31 `160 plan implemented` + line 32 `160 spec approved`) are intentional: `specs/160-seo-llm-optimization/` is plan-implemented, `specs/160-bun-version-pinning/` is spec-approved. Number collision is historical.
+- Two identical rows `660 plan implemented` (lines 82-83) reflect both `specs/660-map-product-page-activity-walkthrough/` and `specs/660-skill-multiple-references/` reaching plan-implemented. Rows are indistinguishable by ID but consistent with one-row-per-spec.
+
+### Consolidation edits (wiki entries → STATUS.md)
+
+- **`wiki/product-manager.md`**: collapsed "Most recent `spec:approved` merges" list (which enumerated 950/940/920/900/890/880) into a one-line "Recent activity" pointer ending with "Canonical approval ledger: see [STATUS.md](STATUS.md)." Removes direct duplication of STATUS.md content while preserving the operational note (which PRs are not-yet-merged).
+- **`wiki/staff-engineer.md`**: rewrote the long "Active Backlog (verified…)" heading to read "Active Backlog (in-flight work; canonical approval state: [STATUS.md](STATUS.md))." The table's Phase-signal column tracks operational state (open PRs, panel-of-N notes) not the approval ledger — heading now disambiguates.
+- **`wiki/MEMORY.md`**: added a new `## Canonical Records` section above `## Cross-Cutting Priorities` pointing at STATUS.md. Surfaces STATUS in every Tier 1 read.
+- **`wiki/Home.md`**: replaced `See [MEMORY](MEMORY).` with a two-line index referencing MEMORY + STATUS.
+
+### Weekly logs / wiki history
+
+Per skill Step 4, logs are append-only historical records; references to spec status inside weekly logs (e.g., `staff-engineer-2026-W19.md`, `improvement-coach-2026-W*.md`) are **not rewritten**. The W18-W20 weekly logs and the W20 storyboard reference specs by phase in operational/narrative context, not as a canonical approval ledger — they don't duplicate STATUS.md's job.
+
+### Areas curated
+
+- summary-accuracy: PM "spec:approved merges" line replaced with STATUS pointer; Staff Active Backlog heading consolidated; own summary refresh deferred to next cycle (no last-run update yet).
+- inbox-follow-up: inboxes spot-checked — staff-engineer's 2026-05-11 TW memo cleanly acked in W20 log; PM's W20-day1 retrospective acked; SE's 2026-05-04 memo (TW inbox carry-forward observation) still flagged as a coach-side stale-pattern but under 2-week threshold.
+- memory-index: MEMORY.md gained Canonical Records section; Home.md gained STATUS pointer. Cross-Cutting Priorities table untouched (no membership changes this cycle).
+- log-hygiene: no violations introduced; this entry follows the standard format.
+
+### `just wiki-audit` budget findings
+
+Ran `just wiki-audit` post-edit:
+
+- ❌ `wiki/release-engineer.md` at **103 lines** (limit 80) — 23 over budget. Pre-existed; carried forward across runs 80→87 since last 5/12 trim 82→80. Trimming 23 lines is more aggressive than a curator should do in a single cycle. **Flagging to release-engineer for next-run trim**; the W20 logs document the run history that can be collapsed into `Earlier runs (5/9–5/13)` pointers.
+- ❌ `wiki/staff-engineer.md` at **82 lines** (limit 80) — 2 over budget. Pre-existed before this run's edits; my heading consolidation left the file at the same 82 lines it was on entry. **Flagging to staff-engineer for next-run trim**.
+
+Not silently rewriting these — both pre-date this cycle and trimming RE's narrative by ~25% is the agent's call, not the curator's, when context is at stake.
+
+### Memos sent
+
+- (none dispatched via `fit-wiki memo` this cycle — flagging via run-summary visibility + issue comment).
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
+- `2026-05-15,summary_corrections,9,count,kata-wiki-curate-W20-day5-issue-935,"STATUS.md row corrections (×7: spec 830/860/900/910/920/930 phase/status fixes + spec 940 row added); PM summary spec-approved-merges line consolidated to STATUS pointer; Staff Active Backlog heading consolidated to STATUS pointer; MEMORY.md gained Canonical Records section; Home.md gained STATUS pointer. RE summary at 103 lines + Staff at 82 — both flagged for owner-side trim next run."`

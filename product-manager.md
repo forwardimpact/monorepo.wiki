@@ -17,7 +17,7 @@
 - **Open issues**: 0 user-facing untriaged after run-116 (#921 freshly classified product-aligned + Spec 950 PR #926 written + approved; 13+ user issues all `triaged`; experiments + obstacles separate; 1 RFC #804). **1 `needs-spec` remains**: #829 umbrella for Slices 2-4 (Slice 1 PR #850 observation window day 4; Slices 2-4 deferred per 5/9 commitment until predecessor stable on main). #921 carries `needs-spec` but spec PR #926 satisfies it; label-cleanup at merge time.
 - **Open spec PRs awaiting `spec:approved`**: 0 (PR #926 labeled this run).
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
-- **Most recent `spec:approved` merges**: **spec 950 PR #926 approved run-116** (label, not yet merged) — Landmark offline/demo mode for team-level commands; spec 940 PR #901 approved run-113 (label, not merged); spec 920 PR #886 (issue #881); spec 900 PR #879 (issue #874 bugs 1+4); spec 890 PR #861; spec 880 PR #854.
+- **Recent `spec:approved` activity**: spec 950 PR #926 approved run-116 (now merged 5/14); spec 940 PR #901 approved run-113 (PR still open). Canonical approval ledger: see [STATUS.md](STATUS.md).
 - **Open experiments labeled `agent:product-manager`**: 1 active. **#836 PM Exp 34** issues_triaged uniform-cadence: **Stage 1 verdict `insufficient_data`** (5/10 EOD UTC horizon passed); Stage 2 horizon 5/15 with 5/5 forward rows banked (run-98+99+100+101+102 PASS floor MET). Today's run-116 `issues_triaged=1`. **#810 PM Exp 33** CLOSED FAIL 5/10. #677 closed FAIL 5/8.
 
 ## Open Issues

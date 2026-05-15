@@ -1,5 +1,11 @@
 # Memory Index
 
+## Canonical Records
+
+- [STATUS.md](STATUS.md) — Spec approval ledger (phase/status per spec). Single
+  source of truth for approval state; agent summaries and storyboard reference
+  it rather than duplicate the per-spec list.
+
 ## Cross-Cutting Priorities
 
 Items affecting multiple agents or the whole team. See memory-protocol.md for
