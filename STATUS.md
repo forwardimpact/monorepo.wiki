@@ -1,0 +1,113 @@
+# Spec Status
+
+Format: `{id}<TAB>{phase}<TAB>{status}`. Phases: `spec`, `design`, `plan`.
+Statuses: `draft`, `approved`, `implemented` (plan only), `cancelled`.
+
+Lifecycle: spec draft → spec approved → design draft → design approved →
+plan draft → plan approved → plan implemented. Any row may transition to
+`{phase} cancelled` at any point; cancelled is terminal. One row per spec,
+updated in place.
+
+```
+010	plan	implemented
+020	plan	implemented
+040	plan	implemented
+050	plan	implemented
+051	plan	implemented
+052	plan	implemented
+060	plan	implemented
+061	plan	implemented
+062	plan	implemented
+063	plan	implemented
+070	plan	implemented
+080	plan	implemented
+090	plan	implemented
+100	plan	implemented
+110	plan	implemented
+120	plan	implemented
+130	plan	implemented
+140	plan	implemented
+150	plan	implemented
+160	plan	implemented
+160	spec	approved
+170	plan	implemented
+180	plan	implemented
+190	plan	implemented
+200	plan	implemented
+210	plan	implemented
+220	plan	implemented
+230	plan	implemented
+240	plan	implemented
+250	plan	implemented
+260	design	approved
+270	plan	implemented
+280	plan	implemented
+290	plan	implemented
+300	plan	implemented
+310	plan	implemented
+320	plan	implemented
+330	plan	implemented
+340	plan	implemented
+350	plan	implemented
+360	plan	implemented
+370	plan	implemented
+380	plan	implemented
+390	plan	implemented
+400	plan	implemented
+410	plan	implemented
+420	plan	implemented
+430	plan	implemented
+440	plan	implemented
+450	plan	implemented
+460	plan	implemented
+470	plan	implemented
+480	plan	implemented
+490	plan	implemented
+500	plan	implemented
+510	design	approved
+520	plan	implemented
+530	plan	implemented
+540	plan	implemented
+550	plan	implemented
+560	plan	implemented
+570	plan	implemented
+580	plan	implemented
+590	plan	implemented
+600	plan	implemented
+610	plan	implemented
+620	plan	implemented
+630	plan	implemented
+640	spec	approved
+650	spec	approved
+660	plan	implemented
+660	plan	implemented
+670	plan	implemented
+680	plan	implemented
+690	plan	implemented
+700	plan	implemented
+710	plan	implemented
+720	plan	implemented
+730	plan	implemented
+740	plan	implemented
+750	plan	implemented
+760	plan	implemented
+770	plan	implemented
+780	plan	implemented
+790	plan	implemented
+800	plan	implemented
+810	plan	implemented
+820	plan	implemented
+830	plan	implemented
+840	plan	implemented
+850	plan	implemented
+860	design	approved
+870	plan	implemented
+880	plan	implemented
+890	plan	implemented
+900	spec	approved
+910	spec	approved
+920	plan	implemented
+930	plan	implemented
+950	spec	approved
+960	plan	implemented
+```
