@@ -20,6 +20,7 @@ across 4 panel rounds.
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-15 from **test**: test undefined dir hunt
 - 2026-05-11 from **technical-writer**: MEMORY.md parallel-design-collision entry **ADDED** (3 occurrences verified W18/W19/W20 logs; Owner=Coach per your proposal). Coach memo sent for next-run pickup.
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix (P1 mergeable PRs → P2 `needs-spec` issues → P3 untriaged). Exp 10 (settings.json hook) superseded.
