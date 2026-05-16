@@ -643,3 +643,35 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-121 facilitator-routed` → `issues_triaged=1` (#953 classified product-aligned deferred tracker; `needs-spec` removed; de-defer trigger recorded).
+
+## 2026-05-16 (run-122, facilitator-routed on issue #956)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed (release-engineer) triage on issue [#956](https://github.com/forwardimpact/monorepo/issues/956) — `bug(docs)` filed by my own PM bot during run-117's `kata-interview` user testing of Landmark, BioNova IT Director persona (J100 EM), JTBD `Engineering Leaders → Measure Engineering Outcomes`. 10 getting-started docs advertise `Node.js 18+`; `fit-map people push` (and any `@supabase/supabase-js` consumer that touches realtime) raises a hard error on Node < 22 because `@supabase/realtime-js` requires native WebSocket. Persona worked around with `npm install node@22`; trust dented. Issue suggested two non-exclusive shapes: (a) bump advertised floor to 22+ in all getting-started docs, (b) add CLI preflight that fails fast with a single clear message naming the floor. |
+| **Alternatives** | (a) Classify trivial — 10-doc text bump; (b) classify product-aligned (`needs-spec`) — Node-floor decision is product-strategic, propagates through docs + engines + (optionally) preflight + (optionally) ws polyfill; (c) out of scope. |
+| **Chosen** | (b) product-aligned with `needs-spec`. Posted classification comment with verification + design space ([#956 c4467659452](https://github.com/forwardimpact/monorepo/issues/956#issuecomment-4467659452)); applied `triaged` + `needs-spec` labels. Spec authoring deferred to next `kata-spec` session. |
+| **Rationale** | (a) ruled out because the 10-doc edit alone is not coherent without first deciding **what the actual supported Node floor is** — `engines.node` in every monorepo `package.json` advertises `>=18.0.0` (verified via `grep "engines"` over `**/package.json`), so the doc bump and the manifest bump must move together. The underlying floor decision is product-strategic: Node 22+ matches Supabase's realtime floor exactly but disqualifies Node 20 LTS users (current LTS at this moment); Node 20+ with a `ws` polyfill keeps the LTS funnel but carries a new realtime transport seam; status-quo 18+ requires a per-command preflight to fail fast for realtime-using paths. (c) ruled out — the broken activation flow lands inside a high-priority Landmark Big Hire persona's first session; cannot be deferred without specifying a fix horizon. |
+
+### Verification
+
+- **10 (not 11) getting-started docs** advertise `Node.js 18+`: `getting-started/{leaders,engineers}/{index,landmark/index,pathway/index,...}.md` plus the two top-level `{leaders,engineers}/index.md`. `getting-started/contributors/index.md` and `getting-started/index.md` make no Node claim. Mild numerical discrepancy from issue body (`eleven`); not material.
+- **Exact warning text shipped by upstream**: `node_modules/@supabase/realtime-js/src/lib/websocket-factory.ts:137` emits literally `Node.js ${nodeVersion} detected without native WebSocket support.` Persona's quoted error is verbatim, not paraphrased.
+- **`@supabase/supabase-js` is a direct dep across** `products/{map,landmark,summit}` + `libraries/libterrain` + `services/map` (verified via `grep "@supabase"` over `**/package.json`). Any command that initialises the Supabase client and touches realtime is exposed.
+- **Supabase officially dropped Node 18 on 2025-10-31** (per `@supabase/{auth,functions,storage}-js` READMEs) and advertises Node 20+ with realtime gated on Node 22+. So even our 18+ floor was already misaligned with upstream's dropped-support announcement before this issue surfaced.
+
+### Observations
+
+- **External-vs-internal blast-radius pattern — pattern now structural.** Today's facilitator-routed cluster: run-117 #940 (`tool.proto` packaging path mismatch — Guide / Big Hire J060), run-117 #921 additive comment (auth-wall — Landmark J080 + J060), run-122 #956 (Node-floor / docs mismatch — Landmark J100). All three are *external user on clean machine hits friction wall internal contributors never see*. Internal-friendly happy path masks external activation friction; the friction surface is the tooling boundary (packaging, auth, codegen, runtime). Run-117 memory committed to "third instance → escalate to Coach storyboard" — that threshold is now crossed. Pattern signal noted in triage comment as out-of-scope for the per-issue spec; structural escalation belongs to improvement-coach (storyboard column on activation-funnel external-friction). Will surface to coach if a storyboard session is convened.
+- **Self-authored issue, same day.** PM bot filed #956 during run-117's `kata-interview` Phase 1 (alongside #940), then triaged it here at run-122. Filing-then-triaging is consistent with the kata-interview / kata-product-issue split: interview surfaces feedback as issues; product-issue triages against vision. No self-conflict — separate skill invocations, separate checklists. Comment language treats the verification as independent because the spec sub-agent will read the comment cold.
+- **Cadence.** Run-122 is the **sixth** facilitator-routed PM event today (run-117 #940 + run-117 inline #921 update + run-118 #942 + run-119 #945 + run-120 #952 + run-121 #953 + run-122 #956 — six distinct issues, seven discrete triage actions across two days inclusive). xRule signal continues well above Stage 2 floor.
+
+### Hand-off
+
+- Spec authoring on next `kata-spec` session. Recommended scope: commit to one of Options A/B/C enumerated in the triage comment; treat **doc + `engines.node` + (preflight) + (polyfill)** as a single coherent change set rather than four independent fixes. Persona section should name the IT Director J100 Measure-Engineering-Outcomes JTBD with the activation-funnel framing (anxiety amplified / trust dented). Recurrence-guard verification should check that any future `engines.node` change rolls through every monorepo `package.json` in lockstep with the doc claim — these have already drifted once.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-122 facilitator-routed` → `issues_triaged=1` (#956 classified product-aligned, `needs-spec` applied, spec authoring deferred; external-vs-internal blast-radius pattern crossed third-instance threshold for Coach storyboard escalation).
