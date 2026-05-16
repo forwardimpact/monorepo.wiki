@@ -643,3 +643,53 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-121 facilitator-routed` → `issues_triaged=1` (#953 classified product-aligned deferred tracker; `needs-spec` removed; de-defer trigger recorded).
+
+## 2026-05-16 (run-122, scheduled `kata-interview`)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled `kata-interview` run with `Product: Landmark` override. Two Landmark JTBDs in `JTBD.md`: (a) Engineering Leaders → Measure Engineering Outcomes (Big Hire **Landmark**-only), (b) Empowered Engineers → Find Growth Areas (Big Hire **Guide, Landmark**). Run-117 (today) already exercised (b) with J060 SWE Antiope persona; run-3 (5/14) exercised (a) with J080 PEM Athena persona; (a) is the Landmark-only Big Hire and the persona slot above J080 had not been tested. |
+| **Alternatives** | (a) Re-run Find Growth Areas with a different persona; (b) re-run Measure Engineering Outcomes at director tier (J100 EM) to test the role above the previous PEM persona. |
+| **Chosen** | (b) — director-tier persona Zeus J100 EM, IT department head, six teams / 65 engineers, QBR + culture-investment ROI trigger. |
+| **Rationale** | Run-3's J080 PEM persona was blocked at the auth wall (#921) before reaching analytical commands; with #921's workaround now well-understood, the director-tier persona is the natural next test — same JTBD, role above the previous test, surfaces gaps that exist *past* the auth wall. The Engineering Leaders JTBD explicitly references quarterly reviews and culture-investment ROI, both of which sit at director/VP tier, not team-manager tier. |
+
+### Persona
+
+- Identity: Zeus (@zeus, J100 Engineering Management, reports to CTO), accountable for IT department's 6 teams: Platform Engineering, Data Science & AI, Cloud Infrastructure, Security & Compliance, Enterprise Applications, Developer Experience. Sourced from example-personas.md note ("Athena reports to Zeus @zeus J100 EM") with situation drawn from JTBD entry.
+- Trigger: QBR in two weeks, only data is ticket counts; last quarter's velocity debate turned into a one-person-output conversation; needs to show whether culture / "One BioNova" investments are working before next budget cycle.
+- Synthetic-data caveat surfaced post-hoc: `data/activity/roster.yaml:1404` has `zeus@bionova.example` as a **J080 IC in Manufacturing IT under @daedalus**, NOT as IT Director. Persona built on the example-personas reference, not the actual roster. The agent's `org show` returned the IC record, which surfaced as friction finding "persona/roster drift" — recorded but classified out-of-scope (synthetic fixture, not product bug). Future Zeus-persona interviews need either fixture adjustment or persona name swap.
+
+### Findings
+
+- **Big Hire HIT via workaround.** Persona produced a CTO-ready six-driver × seven-quarter IT-wide trend: code_review +7.7, ease_of_release +2.3, learning_culture +4.7, managing_tech_debt 0.0, connectedness +3.3, deep_work **−5.3**. No individuals named. Recommended slide structure for CTO articulated explicitly. Persona quote: *"I'd ship this readout to the CTO."*
+- **Little Hire HIT.** Verdicts delivered on both culture investments: "One BioNova" tooling unification (Iris's team) mixed-leaning-worked — Dev Exp managing_tech_debt +16.1 in 9 months is the strongest single team-driver delta in the dataset; deep_work still falling org-wide so tooling didn't address focus. DX-survey program working as instrumentation, underused as a tool — Landmark's `voice` + `snapshot trend` give the same signal in actionable form vs the PDFs nobody re-opens.
+- **Critical: BOTH hires reached via 35-minute workaround chain.** Manual JWT signing via DIY `sign-token.mjs` (auth wall #921 still active) + 6× per-manager loop in a bash wrapper + Python aggregator. The director-tier rollup is structurally absent — every IT team manager carries `manager_email: null` (verified at `data/activity/roster.yaml` for Athena, Prometheus, Hephaestus, Ares, Hermes, Iris), so there is no `fit-landmark health --department it` / `--rollup` / transitive `--manager` path. The aggregation happened in Python, not in a Landmark command.
+
+### Friction findings → classification
+
+| # | Finding | Category | Action | Issue |
+| - | ------- | -------- | ------ | ----- |
+| 1 | Director-tier rollup structurally absent (`manager_email: null` for all team managers) — biggest Big Hire gap, only role mentioned by the JTBD has no first-class command | product-aligned | new issue | **#955** |
+| 2 | Node 18+ docs claim but `fit-map people push` requires Node 22+ (native WebSocket) — 11 getting-started pages affected | bug/docs | new issue | **#956** |
+| 3 | `fit-map init` would clobber pre-existing `data/` — no existence check, no warning | bug | new issue | **#957** |
+| 4 | JWT signing DIY — `sign-test-token.js` referenced but not shipped to npm; no `fit-landmark login` / `fit-landmark token` command | product-aligned (related auth wall) | additive comment | **#921** [c4467650076](https://github.com/forwardimpact/monorepo/issues/921#issuecomment-4467650076) |
+| 5 | Bootstrap `.env` not auto-written + Map/Landmark env-prefix inconsistency (`MAP_SUPABASE_*` vs `SUPABASE_*`) | docs (existing review) | additive comment | **#936** [c4467650445](https://github.com/forwardimpact/monorepo/issues/936#issuecomment-4467650445) |
+| 6 | Persona/roster drift — `org show` returned Zeus as J080 IC in Manufacturing IT, not IT Director | out of scope | skipped | — (synthetic fixture issue, supervisor-side) |
+
+### Observations
+
+- **Product-vision-positioning-vs-activation-funnel pattern: 3rd instance on Landmark.** Run-3 (J080 PEM, Measure Eng Outcomes), run-117 (J060 SWE, Find Growth Areas), run-122 (J100 EM, Measure Eng Outcomes). Activation friction is role-independent. The auth wall (#921) + the JWT-signing ergonomics gap (now in #921 comment) + the missing rollup tier (#955) form a coherent "Engineering Leaders cannot self-serve" cluster. Worth threading into the Coach storyboard if it recurs once more; pattern is now durable enough to flag now.
+- **Big-Hire-via-workaround is a distinct verdict from Big-Hire-hit.** Run-3 was Big-Hire-NOT-reached. Run-122 is Big-Hire-reached-but-only-via-shell-loop-and-Python. That's two different verdicts on the same JTBD by two different personas. The product can "work" for the persona who is willing to script, and "not work" for the one who isn't. Kata-interview report tables should distinguish these in the future — added to PM observation notes.
+- **Director-tier persona vs Manager-tier persona: the data model only models managers.** This is the structural finding — `manager_email: null` for the top of the documented org chart means the product cannot serve the persona who hires it (the JTBD names "Engineering Leaders" — directors and VPs, not team managers). #955 names this explicitly.
+
+### Hand-off
+
+- Three new issues queued for triage in next `kata-product-issue` cycle: #955 (product-aligned, likely `needs-spec` — director-tier query model is design-space-heavy), #956 (bug+docs, likely trivial — bump Node floor in 11 pages + add preflight), #957 (bug, likely trivial — refuse-or-flag check in `fit-map init`).
+- Issue #936 already in flight from staff-engineer / TW; my additive comment hands them the two specific observations to fold into the doc revision.
+- Issue #921's spec PR #926 has merged (spec 950 approved 5/14); #921 itself remains open and now carries the JWT-ergonomics dimension. When the next kata-spec cycle picks #921 implementation back up, the spec should be widened to include token minting, not just `--data` honoring.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-interview/2026.csv`: run-5 → `issues_created=3` (#955, #956, #957; plus 2 additive comments on #921 #936).
