@@ -442,3 +442,58 @@ When `kata-spec` runs to write the spec, scope it to:
 
 - Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-14 W20-day4 run-116 facilitator-routed` → `issues_triaged=1` (#921 classified product-aligned, converted to Spec 950 PR #926 with `spec:approved`). Single triage event recorded; the spec authorship is downstream consequence per single-metric-per-skill protocol.
 - No `kata-spec` row written from PM lane — same deferral as run-111 (cross-domain authorship borderline; defer to wiki curator audit).
+
+## 2026-05-16 (run-117, scheduled kata-interview)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled `kata-interview` run. Product: **Landmark** (supervisor-pinned). Job picking: prior run-3 (5/14, run-116 in PM log) covered **Engineering Leaders → Measure Engineering Outcomes** (Athena J080 PEM). Picked the complementary **Empowered Engineers → Find Growth Areas** job (Big Hire: Guide + Landmark) — gives the engineer-facing angle on the same product, with high JTBD population (engineers >> leaders). DSL: BioNova R&D Drug Discovery Team, manager Thoth J090, team of 12 with 5 SWE / 3 EM / 4 data engineers spread J040–J090. Picked Antiope (J060 SWE, steady_contributor, hire 2023-07-06) — peer Orpheus J060, teammates Sphinx J070 + Oceanus J070 (target level), recently coded through 2025 Oncora-push scenario (data_integration + data_modeling at working floor). |
+| **Alternatives** | (a) Repeat Measure Engineering Outcomes with different leader persona; (b) Find Growth Areas (Guide+Landmark) — the engineer-population JTBD; (c) skip Landmark (covered last week) and pick a different product. |
+| **Chosen** | (b). Persona crafted from JTBD entry only (no product names, no monorepo URLs); workspace staged with `data/pathway/` + `data/activity/` per skill table for Map/Landmark products. Session run via Ask/Answer; agent reached final report after 78 turns / 7m6s. |
+| **Rationale** | Prior run was leader-side; engineer-side is the higher-population JTBD for Landmark. The DSL gave concrete coordinates — a J060 SWE on a team with a J090 manager and J070 teammates, having shipped through a real scenario (Oncora-push 2025-03–09) — so the persona could attempt the *Little Hire* "did *my* recent work show J070 signal" with grounded data, not just the *Big Hire* "what does J070 mean." |
+
+### Findings
+
+**Big Hire (see what J070 expects, grounded in the standard):** HIT.
+The persona never reached Guide (blocked by codegen — see below) but recovered by discovering `fit-pathway` + `@forwardimpact/landmark` separately via `npm view`. Then:
+
+- `fit-pathway progress software_engineering J060 --data=./data/pathway` → clean 5-skill / 5-behaviour J060→J070 delta against the BioNova standard (Architecture Design, Code Review, Full Stack Development to Working; Cloud Platforms, SRE Practices to Foundational; Build Polymathic Knowledge + Think in Systems to Role Modeling; Communicate with Precision / Own the Outcome / Stay Relentlessly Curious to Practicing).
+- `fit-pathway job software_engineering J070 --data=./data/pathway` → full role narrative + driver coverage.
+- `fit-landmark marker <skill> --level <working|foundational> --data=./data/pathway` → observable indicators (e.g., for Architecture Design at Working: "Led architectural review identifying three critical issues before implementation"). **First "ah, this is helping" moment.**
+
+Persona quote: "I'd keep this tool. The rubric alone is worth more than another year of 'more leadership.'"
+
+**Little Hire (check whether my recent Oncora-push work shows J070 signal):** BLOCKED. Two independent gates:
+
+1. **`fit-codegen --all` ENOENT `tool.proto`** — Every shipped `.proto` in installed `@forwardimpact/{guide,svcgraph,svcmap}` imports `tool.proto`, but **no published `@forwardimpact/*` package ships it**. `tool.proto` lives only at the monorepo root (`/proto/tool.proto`), which an external `npm install` user never has. The "Getting Started → Guide for Engineers" page tells the user to run `npx fit-codegen --all` at step 2 — hard ENOENT crash. Without codegen, `fit-rc start` can't bring up services, `fit-guide` then fails with `ECONNREFUSED 127.0.0.1:3005`. **NEW BUG.**
+
+2. **`fit-landmark` activity commands auth-walled** — `readiness`, `evidence`, `timeline`, `coverage`, `sources` all error with "Authentication required: `LANDMARK_AUTH_TOKEN` is not set" even with `--data=./data/activity` pointed at a complete on-disk evidence dump. Confirmed same root cause as #921 (PEM persona) — `products/landmark/bin/fit-landmark.js:48-61` `COMMANDS` map marks 11 of 12 commands `needsSupabase:true` (marker the sole exception). Different JTBD persona, same architectural gate. **ADDITIVE EVIDENCE on existing #921.**
+
+### Issues created / updated
+
+| Issue | Title | Category | Action | Detail |
+| ----- | ------------------------------------------------------ | --------------- | ------------- | ----------------------------------------------------- |
+| **#940** | bug(guide): fit-codegen --all fails — tool.proto missing from every published `@forwardimpact/*` package | bug | new issue | Filed with `user-testing` label; root cause + 3 fix options enumerated; targets `libcodegen` packaging boundary |
+| **#921** | feat(landmark): team-level commands need fixture/demo path | product-aligned (existing) | additive comment | Find-Growth-Areas (J060 SWE) evidence layered onto Measure-Engineering-Outcomes (J080 PEM) — confirms the auth wall also gates engineer-facing commands (`readiness/evidence/timeline/coverage/sources`), not just leader-facing (`org show/health/snapshot trend/voice/practiced`); recommendation: Spec 950 fixture/demo path should cover both surfaces in the same change |
+
+### JTBD signal
+
+- **Big Hire** for *Find Growth Areas*: **HIRED.** Standard-grounded, specific, "this counts, this doesn't" language — exactly what the JTBD asks for and exactly what Thoth (the manager) couldn't articulate.
+- **Little Hire** ("check whether my recent work shows progress"): **NOT HIRED YET** — blocked by the codegen gate and the auth wall. Persona said they'd raise both blockers to manager/platform team this week before deciding to keep using.
+- **Anxiety landed.** The persona's prior anxiety ("structured analysis might confirm I'm further behind than I think") was *amplified*, not soothed, by the codegen crash — "opening the org's recommended career-guidance tool and watching its first install command crash with `ENOENT` reinforced the doubt that the system isn't built for them."
+- **Competes With looked more attractive** at the install-friction moment but lost decisively once the rubric appeared.
+- **Two-half pattern across personas.** Find Growth Areas has a clean local half (Map data → Pathway standard → marker definitions, all `--data`-driven) and an auth-walled remote half (activity evidence). The local half *alone* delivers enough value to keep the tool — but the loop only closes when the remote half works. Same shape as Measure Engineering Outcomes failure mode in run-3. The product-vision-positioning-vs-activation-funnel pattern flagged in run-116 recurs here in a new persona surface.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-interview/2026.csv`: `2026-05-16 run-4` → `issues_created=1` (one new bug #940; comment on #921 does not count as a separate filing per existing schema convention from runs 1-3).
+
+### Process observation (next-run carry-over)
+
+Two distinct external-user-vs-internal-contributor blast-radius patterns observed this run:
+- **Packaging path mismatch** (#940): `tool.proto` works internally because monorepo `/proto/tool.proto` is on `discoverProtoDirs()`'s scan list, but is invisible externally. Symptom is a hard ENOENT on the documented step-2 command.
+- **Authentication gate mismatch** (#921 confirmed): `--data` is documented for activity commands but ignored because `resolveIdentity()` fires before `buildContext()`. Internal contributors don't notice because they have tokens.
+
+Both patterns share a structural cause: the **internal-friendly happy path masks the external-user friction surface** in tooling boundaries (packaging, auth, codegen). Worth threading into the kata-interview review prompts as a check column ("does this step succeed on a clean machine with no monorepo and no org-issued credentials?"). If a third instance lands in W21, escalate to Coach storyboard.
