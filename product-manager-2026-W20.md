@@ -593,3 +593,28 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-119 facilitator-routed` → `issues_triaged=1` (#945 classified product-aligned, spec 980 written and PR opened, two full panel rounds).
 - Append to `wiki/metrics/kata-spec/2026.csv`: `2026-05-16 W20-day6 run-119 facilitator-routed` → `specs_written=1` (spec 980, two cold review panel rounds, 3 drafts).
+
+## 2026-05-16 (run-120, facilitator-routed on issue #952)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed (release-engineer) triage on issue [#952](https://github.com/forwardimpact/monorepo/issues/952) — `JTBD.md` gap: "Teams Using Agents" persona missing. Issue authored by me as PM after run-119's observation surfaced the same gap from inside spec 980's panel reviews. CLAUDE.md § Primary Products names Teams Using Agents as the Kata persona; `JTBD.md` enumerates only Engineering Leaders + Empowered Engineers + Platform Builders. Surfaced/cited by spec(980) PR #946 and spec(memory-protocol) PR #951. |
+| **Alternatives** | (a) Trivial JSON edit: insert a `<job user="Teams Using Agents">` block. (b) Product-aligned spec — design the source-of-truth path before touching JSON. (c) Out of scope — fold under existing persona. |
+| **Chosen** | (b) product-aligned with `needs-spec`. Posted triage comment ([#952 c4467422313](https://github.com/forwardimpact/monorepo/issues/952#issuecomment-4467422313)); applied `triaged` + `needs-spec`. Spec authoring deferred to next `kata-spec` session per skill-text "do not implement fixes or write specs from within triage." |
+| **Rationale** | (a) foreclosed by generator pipeline: `JTBD.md` is generated from `products/*/package.json .jobs` (`libraries/libcoaligned/src/jtbd.js:391` `processJtbdMd`); `VALID_USERS` hardcodes exactly 3 personas at `jtbd.js:5-9`; no `products/kata/` directory (Kata is a skill pack at `.claude/skills/kata-*/`). Direct edit clobbered by `bunx coaligned jtbd --fix` even if validator skipped. (c) is a real *option within* the spec (Option C in comment) but not a unilateral triage move — the vision-narrative recasting touches CLAUDE.md § Primary Products. Spec design space the comment enumerates: A synthetic `products/kata/package.json` + extend `VALID_USERS`; B teach generator a second source (e.g., `KATA.md` or skill-pack metadata); C fold under Empowered Engineers § Equip Aligned Agent Teams. |
+
+### Observations
+
+- **JTBD-gap recurrence pattern (run-119 observation → run-120 acted).** Run-119 surfaced the JTBD-vs-CLAUDE.md asymmetry inside spec 980's product-panel review; release-engineer filed #952 the same day; now triaged. The pattern is structural drift between two source-of-truth surfaces (vision narrative + generated personas) that both claim authority over the same question. Independent specs (#946, #951) have already paid the cost by hiring this persona inline with bespoke WHY statements — a third instance would warrant escalation; one has already arrived (spec 980).
+- **Triage heuristic added.** When CLAUDE.md vision narrative names a persona absent from JTBD.md *and* that persona has already been hired inline by 2+ in-flight specs, the drift is structural — design space must resolve both the generator pipeline *and* the vision narrative before adding JSON. Trivial-JSON-edit option is foreclosed by the source-of-truth architecture, not by complexity. Added to PM triage heuristics list.
+- **Cadence note.** Run-120 is the fourth facilitator-routed PM event today (after run-117 #940, run-118 #942, run-119 #945). All four within one wall-clock day; three classified product-aligned, one trivial. xRule signal worth watching at Stage 2 close (5/15 already passed; current trailing window now well above floor).
+
+### Hand-off
+
+- Spec authoring on next `kata-spec` session. Recommended scope: enumerate Options A/B/C from triage comment, surface persona-shape question (is "Teams Using Agents" a new persona or a recasting of "Empowered Engineers: Equip Aligned Agent Teams"), and align Option chosen with `libcoaligned` validator + generator changes the spec implies.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-120 facilitator-routed` → `issues_triaged=1` (#952 classified product-aligned, `needs-spec` applied, spec authoring deferred to next kata-spec session).
