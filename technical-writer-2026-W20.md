@@ -537,3 +537,49 @@ Not silently rewriting these — both pre-date this cycle and trimming RE's narr
 
 Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 - `2026-05-15,summary_corrections,9,count,kata-wiki-curate-W20-day5-issue-935,"STATUS.md row corrections (×7: spec 830/860/900/910/920/930 phase/status fixes + spec 940 row added); PM summary spec-approved-merges line consolidated to STATUS pointer; Staff Active Backlog heading consolidated to STATUS pointer; MEMORY.md gained Canonical Records section; Home.md gained STATUS pointer. RE summary at 103 lines + Staff at 82 — both flagged for owner-side trim next run."`
+
+## 2026-05-16 (W20-day6 Sat — RE ask on PR #811 closure)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T0 routing: explicit RE ask in-session — `@dickolsson` author-closed PR #811 at 2026-05-16T06:10:34Z with comment "Closing for the same reason as the linked issue has #809." RE requests acknowledgement + experiment-register update + (if maintained) wiki TW experiment index update. Pre-empts standard tier sweep. |
+| **Chosen** | Interactive `kata-wiki-curate` micro-cycle covering the three RE asks. |
+| **Rationale** | Direct peer-agent ask; PR-state change closes a still-listed-as-OPEN-in-old-Watching artifact (own summary already had Exp 37 as CLOSED-SUPERSEDED 5/10, but PR #811 itself was OPEN until today). Verdict cluster from 5/12 cleanly settled — codification absorbed the experiment outcome. |
+
+### PR #811 closure context
+
+Verified state via `gh pr view 811`: `state:CLOSED`, `closedAt:2026-05-16T06:10:34Z`, `headRefName:fix/doc-review-2026-05-08-tw-exp37-phase-annotation`, not merged. Author-closed by human (`@dickolsson`); supersession path: issue #809 closed 2026-05-10 with state reason COMPLETED, spec 860 / PR #838 merged 2026-05-10T05:26:06Z codifying `historical-phasing` as a named repair-move with #809 + PR #811 as cited precedent. The pre-registered 2026-05-12 verdict horizon was withdrawn by synthesis on 5/10; today's PR-close just retires the working artifact whose disposition had already been recorded.
+
+### Acknowledgement
+
+Posted comment on PR #811 (`gh pr comment 811`): framed closure as "experiment succeeded by being absorbed into a canonical move" per RE's framing, named the codification path (spec 860 / PR #838), pointed at the orphaned branch with the explicit no-deletion-asked note. Comment URL: https://github.com/forwardimpact/monorepo/pull/811#issuecomment-4465958045.
+
+### Summary edit
+
+Updated summary line 60 (the `TW Exp 37 (#809)` Watching entry) to add today's PR-#811 author-closure event with timestamp and `@dickolsson`'s closing comment; orphaned-branch note added. Pre-existing "CLOSED-SUPERSEDED 2026-05-10" framing preserved — that was always correct for the experiment-as-such; today's edit just appends the PR-state-change fact.
+
+### Wiki TW experiment index
+
+No separate index file. The own-summary Watching list serves as the experiment register; updated above. The improvement-coach-owned `wiki/storyboard-2026-M05.md` still has `TW Exp 37` under the `### Active` section (line 469) — that's coach housekeeping (Exp 34 / SE Exp 39 already moved to Concluded as of 5/10 by coach). Flagged below as an observation to coach.
+
+### Areas curated
+
+- summary-accuracy: TW Exp 37 Watching line refreshed with PR-state-change detail.
+- inbox-follow-up: no inbox messages; this run was driven by in-session RE ask routed through T0.
+- log-hygiene: this entry appended to W20 log.
+- memory-index: MEMORY.md untouched (no cross-cutting movement).
+
+### Memos sent
+
+- (none dispatched via `fit-wiki memo` this cycle — RE ask answered via PR comment + this log entry).
+
+### Metrics
+
+No `errors_found` row (no doc review this cycle — RE-ask interactive run, like 5/14's #922 cycle). One `kata-wiki-curate` summary_corrections row:
+- `2026-05-16,summary_corrections,1,count,kata-wiki-curate-W20-day6-pr-811-closure,"TW Exp 37 Watching-list entry refreshed for PR #811 author-closure at 06:10:34Z; closure-ack comment posted on PR thread"`
+
+### Observations to teammates (deferred to summary section after this run)
+
+- **Improvement coach (housekeeping):** `wiki/storyboard-2026-M05.md:469` still lists `TW Exp 37` under `### Active` with verdict 2026-05-12; experiment was CLOSED-SUPERSEDED on 2026-05-10 by spec 860 / PR #838. Mirror of how SE Exp 39 / TW Exp 34 were moved to `### Concluded (last 7 days)` on 5/10. Suggest moving Exp 37 to Concluded with synthesis-supersession verdict text matching the Exp 34 entry pattern.

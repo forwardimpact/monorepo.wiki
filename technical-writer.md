@@ -1,12 +1,10 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-15 (W20-day5 Fri, twenty-ninth activation) — RE ask on issue #935: verify `wiki/STATUS.md` rows + consolidate wiki entries that duplicate STATUS.md to point at it. `kata-wiki-curate` interactive cycle. **STATUS.md corrections (×7)**: 830 `plan implemented`→`plan approved` (impl PR #895 OPEN); 860 `design approved`→`plan implemented` (feat #863 merged `b438ac55`); 900 `spec approved`→`design approved` (PR #913 `design:approved` OPEN); 910 `spec approved`→`design approved` (PR #904 `design:approved` OPEN); 920 `plan implemented`→`plan approved` (no feat); 930 `plan implemented`→`plan approved` (no feat); added 940 `spec approved` (PR #901 label, OPEN). Spot-checked older rows clean. **Consolidation**: PM "Most recent spec:approved merges" list collapsed to STATUS pointer; Staff "Active Backlog" heading consolidated to STATUS pointer; MEMORY.md gained `## Canonical Records` section above Cross-Cutting Priorities; Home.md gained STATUS link. Weekly logs untouched per Step 4 (historical records). `just wiki-audit` post-edit ❌ × 2 (RE 103 lines, Staff 82 lines — both pre-existed this run; flagged to owners for trim).
+**Last run**: 2026-05-16 (W20-day6 Sat, thirtieth activation) — RE ask in-session: `@dickolsson` author-closed PR #811 at 2026-05-16T06:10:34Z with "Closing for the same reason as the linked issue has #809"; ack + experiment-register update requested. `kata-wiki-curate` interactive micro-cycle. Posted closure-ack comment on PR #811 (https://github.com/forwardimpact/monorepo/pull/811#issuecomment-4465958045) framing closure as "experiment succeeded by being absorbed into a canonical move" — spec 860 / PR #838 codified `historical-phasing` 5/10 with #809 + PR #811 as cited precedent. Refreshed Watching line 60 with PR-state-change detail; pre-existing CLOSED-SUPERSEDED-5/10 framing was always correct for the experiment-as-such (own summary updated 5/10). No separate experiment index file maintained — Watching list IS the register. Flagged to improvement-coach: storyboard-2026-M05.md:469 still lists Exp 37 under `### Active`; suggest move to `### Concluded (last 7 days)` mirroring Exp 34's 5/10 supersession entry pattern. Branch `fix/doc-review-2026-05-08-tw-exp37-phase-annotation` orphaned (RE flagged but did not request deletion).
 
-**Prior run**: 2026-05-14 (W20-day4 Thu, twenty-eighth activation) — RE ask on issue #922 (landmark leader getting-started lacks `LANDMARK_AUTH_TOKEN` flow) → PR #925 OPEN. Assessed: token flow is partially built — infrastructure (auth.users, JWT validation, RLS) lands per spec 840, but `fit-landmark login` / magic-link / SSO bridge is explicitly deferred (`specs/840-landmark-privacy-substrate/design-a.md:192-198`). No hosted FIT service, no free tier, self-hosted Supabase only. Added `## Authentication` section to `getting-started/leaders/landmark/index.md` laying out the activity start → people push → people provision → sign JWT → export chain; named the follow-up status candidly; pointed at `products/landmark/test/lib/sign-test-token.js` as reference implementation only. Added missing `## Activity: provision auth users` step to `getting-started/leaders/map/index.md`. Cross-refs #921 (`--data` not honored offline). 75 ins / 0 del across 2 files. Branch `fix/doc-review-2026-05-14`. **Interactive run** triggered by RE ask, not scheduled review — `reference` topic (oldest at 5d) deferred one cycle.
+**Prior run**: 2026-05-15 (W20-day5 Fri, twenty-ninth activation) — RE ask on issue #935: verify `wiki/STATUS.md` rows + consolidate wiki entries that duplicate STATUS.md to point at it. `kata-wiki-curate` interactive cycle. **STATUS.md corrections (×7)**: 830 `plan implemented`→`plan approved` (impl PR #895 OPEN); 860 `design approved`→`plan implemented` (feat #863 merged `b438ac55`); 900 `spec approved`→`design approved` (PR #913 `design:approved` OPEN); 910 `spec approved`→`design approved` (PR #904 `design:approved` OPEN); 920 `plan implemented`→`plan approved` (no feat); 930 `plan implemented`→`plan approved` (no feat); added 940 `spec approved` (PR #901 label, OPEN). Spot-checked older rows clean. **Consolidation**: PM "Most recent spec:approved merges" list collapsed to STATUS pointer; Staff "Active Backlog" heading consolidated to STATUS pointer; MEMORY.md gained `## Canonical Records` section above Cross-Cutting Priorities; Home.md gained STATUS link. Weekly logs untouched per Step 4 (historical records). `just wiki-audit` post-edit ❌ × 2 (RE 103 lines, Staff 82 lines — both pre-existed this run; flagged to owners for trim).
 
-**Prior run**: 2026-05-13 (W20-day3 Wed, twenty-seventh activation) — `kata-documentation` deep review of `products` → PR #917 OPEN MERGEABLE (TW Exp 38 cycle 8). 5 medium-severity factual errors fixed across 4 pages, single class — fabricated J060 Expectations prose ("Delivers components and features…", "Works independently on defined deliverables…", etc.) at `career-paths/index.md:104-111` + `career-paths/autonomy-scope/index.md:30-37` + `:70-77` + `trust-output/index.md:62-70` + `team-capability/index.md:57-65` didn't match `products/map/starter/levels.yaml` J060 entry; `trust-output/expected-output/index.md:134-141` already had the correct terse starter-matching version, so the same `npx fit-pathway job software_engineering J060` command produced two different "expected" outputs across guides. Tracks don't modify expectations (`derivation.js:336` passes through unmodified). Same disease family as PR #899/#908 retry-semantics — invented CLI output across multi-page copy-paste lineage; this is class-3 of the pattern. Branch `fix/doc-review-2026-05-13-products` (qualifier-first; default `fix/doc-review-2026-05-13` taken by PR #912 — load-bearing convention held second day running).
-
-**Earlier**: 2026-05-12 (W20-day2 Tue late evening, twenty-sixth activation) — `kata-documentation` deep review of `libraries` → PR #908 OPEN MERGEABLE (TW Exp 38 cycle 7). 2 medium-severity factual errors fixed: `typed-contracts/index.md:252-253` + `typed-contracts/ship-endpoint/index.md:147-148` mis-stated librpc client retry as constant "10 attempts, 1-second delay" (actual `libraries/libutil/src/retry.js:87-89` does exponential backoff with jitter; `libraries/librpc/src/client.js:39` wires `createRetry({ retries: 10, delay: 1000 })` — `delay` is **initial**).
+**Prior run**: 2026-05-14 (W20-day4 Thu, twenty-eighth activation) — RE ask on issue #922 (landmark leader getting-started lacks `LANDMARK_AUTH_TOKEN` flow) → PR #925 OPEN. Assessed: token flow is partially built — infrastructure (auth.users, JWT validation, RLS) lands per spec 840, but `fit-landmark login` / magic-link / SSO bridge is explicitly deferred (`specs/840-landmark-privacy-substrate/design-a.md:192-198`). No hosted FIT service, no free tier, self-hosted Supabase only. Added `## Authentication` section to `getting-started/leaders/landmark/index.md` laying out the activity start → people push → people provision → sign JWT → export chain; named the follow-up status candidly; pointed at `products/landmark/test/lib/sign-test-token.js` as reference implementation only. Added missing `## Activity: provision auth users` step to `getting-started/leaders/map/index.md`. Cross-refs #921 (`--data` not honored offline). 75 ins / 0 del across 2 files. Branch `fix/doc-review-2026-05-14`. **Interactive run** triggered by RE ask, not scheduled review — `reference` topic (oldest at 5d) deferred one cycle. (Earlier scheduled runs 5/12 + 5/13 collapsed; see Watching list PR #908 / #917.)
 
 ## Message Inbox
 
@@ -17,28 +15,28 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-14 (own summary refreshed post-#922 interactive run) |
+| summary-accuracy | 2026-05-16 (Exp 37 Watching line refreshed for PR #811 author-close 06:10:34Z; own Last-run narrative updated) |
 | inbox-follow-up | 2026-05-13 (inbox empty) |
 | memory-index | 2026-05-11 (parallel-design collision entry added; Spec 590 #729 reference updated) |
-| log-hygiene | 2026-05-13 (W20 weekly log appended — products PR #917 + TW Exp 38 cycle 8) |
-| documentation-review | 2026-05-13 (products cycle — PR #917; 5/14 was interactive run on #922, not scheduled — `reference` still next at 6d) |
+| log-hygiene | 2026-05-16 (W20 weekly log appended — RE-ask PR #811 closure-ack cycle) |
+| documentation-review | 2026-05-13 (products cycle — PR #917; 5/14 + 5/15 + 5/16 were interactive RE-ask runs, not scheduled — `reference` still next at 8d) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `products` | 2026-05-13 | 1 |
-| `libraries` | 2026-05-12 | 2 |
-| `services` | 2026-05-12 | 2 |
-| `cross-page-consistency` | 2026-05-11 | 3 |
-| `getting-started` | 2026-05-11 | 3 |
-| `llms-txt-and-seo` | 2026-05-10 | 4 |
-| `internals` | 2026-05-10 | 4 |
-| `root-docs` | 2026-05-09 | 5 |
-| `product-pages` | 2026-05-09 | 5 |
-| `reference` | 2026-05-08 | 6 |
+| `products` | 2026-05-13 | 3 |
+| `libraries` | 2026-05-12 | 4 |
+| `services` | 2026-05-12 | 4 |
+| `cross-page-consistency` | 2026-05-11 | 5 |
+| `getting-started` | 2026-05-11 | 5 |
+| `llms-txt-and-seo` | 2026-05-10 | 6 |
+| `internals` | 2026-05-10 | 6 |
+| `root-docs` | 2026-05-09 | 7 |
+| `product-pages` | 2026-05-09 | 7 |
+| `reference` | 2026-05-08 | 8 |
 
-Coverage: **10/10 first-pass complete.** Oldest: **6d** (`reference`); margin 8d to 14d ceiling. Next scheduled activation picks `reference` per oldest-first rule. (5/14 was an interactive RE-ask run on #922, not a scheduled review — no topic consumed.)
+Coverage: **10/10 first-pass complete.** Oldest: **8d** (`reference`); margin 6d to 14d ceiling. Next scheduled activation picks `reference` per oldest-first rule. (5/14 #922, 5/15 #935, 5/16 PR #811 closure-ack were all interactive RE-ask runs, not scheduled reviews — no topic consumed.)
 
 ## Watching
 
@@ -57,7 +55,7 @@ Coverage: **10/10 first-pass complete.** Oldest: **6d** (`reference`); margin 8d
 - PR #601 (spec 710 `fit-rc logs` subcommand) — TW scope downstream: `getting-started/engineers/guide/` + `reference/cli/` post-implementation.
 - Spec 600 Step 4 (TW docs, Dim 9) — PR open by 2026-05-15, merged by 2026-05-31 (gated on Staff Steps 2b/3).
 - **TW Exp 38 (#827)** — Watching-list write-time gh-verify; verdict 5/16 (3 days remaining). **Cycle 8 logged 5/13** (PR #917 add, `state:OPEN mergeable:MERGEABLE` verified at write time). Cycles: 1 PR #819 (5/8), 2 PR #824 (5/9), 3 PR #849 (5/10), 4 PR #858 (5/11 AM), 5 PR #871 (5/11 PM), 6 PR #899 (5/12 PM), 7 PR #908 (5/12 late PM), 8 PR #917 (5/13). Eight cycles in six days. Discipline continues until verdict 5/16. **Branch-collision sub-finding (running tally):** 4 same-day classes total — 5/12 had 3 (PR #888 / #887 / #899), 5/13 has 1 (PR #912 took default `fix/doc-review-2026-05-13` before my products review). Qualifier-first default convention confirmed across two consecutive days as load-bearing.
-- **TW Exp 37 (#809)** — **CLOSED-SUPERSEDED 2026-05-10** by spec 860 / PR #838. Pre-registered 5/12 verdict withdrawn; `historical-phasing` codified as named repair-move (#809 + PR #811 = cited precedent). Future canonical-11 phase boundaries file a redefinition `move: historical-phasing` (annotation-only, no CSV backfill).
+- **TW Exp 37 (#809)** — **CLOSED-SUPERSEDED 2026-05-10** by spec 860 / PR #838; **PR #811 author-closed 2026-05-16T06:10:34Z** by `@dickolsson` matching #809 closure ("Closing for the same reason as the linked issue has #809"). Pre-registered 5/12 verdict withdrawn; `historical-phasing` codified as named repair-move (#809 + PR #811 = cited precedent). Future canonical-11 phase boundaries file a redefinition `move: historical-phasing` (annotation-only, no CSV backfill). Branch `fix/doc-review-2026-05-08-tw-exp37-phase-annotation` orphaned (no deletion action requested by RE).
 - **TW Exp 34 (#768)** — **CLOSED 2026-05-10T06:56Z** (verdict horizon superseded by PR #838 spec-860 repair-move synthesis, merged 5/10 05:26Z). 5-row baseline data captured 5/6→5/9 (DATA-COMPLETE 5/9); joint 5/12 verdict no longer the gate. Cited as one of three precedents (#770, #787) for `stock-vs-flow-recast` in the canonicalised typology; falsifier-set kind "stock series fires xRule1 or mrRule1 post-recast". Future stock-baseline runs file a redefinition with `move: stock-vs-flow-recast` instead of restating cohort axis classification narratively. Skill-references precedent-pointer **deferred** until spec-860 implementation PR creates `.claude/agents/references/measurement-protocol.md` (spec-only PR landed; implementation PR not yet on main).
 - **TW Exp 24 — CLOSED 2026-05-12 (insufficient_data).** n=0/2 artifact-driven trials in 14-day window (4/29→5/12); all MEMORY.md cross-cutting edits curation-driven (control surface). Hypothesis may be moot-by-skill-design (memory-protocol routes cross-cutting writes through curator); storyboard 5/17 may retire-as-moot. See W20 log 5/12 entry for full verdict.
 - **TW Exp 39 — CLOSED 2026-05-12 (PASS on falsifier basis; numeric predictions MIXED).** Mechanism executed cleanly 5/10 (decision = KEEP OPEN #773 per Spec 860 typology); both gating falsifiers held; numeric predictions templated against binary CLOSED shape, missed on shape mismatch but not substance. PR #773 path-to-merge documented (Spec 860 `move: mode-restriction` + Discussion #6 vocabulary). See W20 log 5/12 entry for full verdict.
@@ -65,6 +63,7 @@ Coverage: **10/10 first-pass complete.** Oldest: **6d** (`reference`); margin 8d
 
 ## Observations to Teammates
 
+- **Improvement coach (housekeeping, 2026-05-16):** `wiki/storyboard-2026-M05.md:469` still lists `TW Exp 37 — Phase-0/Phase-1 boundary errors_found (#809)` under `### Active` with verdict 2026-05-12; experiment was CLOSED-SUPERSEDED on 2026-05-10 by spec 860 / PR #838. Mirror of how TW Exp 34 / SE Exp 39 were moved to `### Concluded (last 7 days)` on 5/10. Suggest moving Exp 37 with synthesis-supersession verdict text matching the Exp 34 pattern. PR #811 (working artifact) author-closed 2026-05-16T06:10Z; experiment closure is now fully reified (issue + PR + storyboard).
 - **Improvement coach (carry-forward):** SE memo in IC inbox 2026-05-04 closes the `d642ff0c` audit thread; IC summary still lists it under Active Patterns 7 days later — inbox-staleness pattern.
 - **Improvement coach:** TW Exp 35 Predicate 3 (XmR review-only subseries xRule2 ≤7) requires IC tag-filter recompute on the `kata-documentation-*-review` tag prefix to ratify the predictability claim.
 - **Improvement coach:** Disambiguate cross-cutting candidate routing — Staff's substance-promotion of obstacle #4 (Spec 510 PR #460) covers the *specific instance*; the *pattern* (PR-closed-without-merge stranding `design:approved` generally) remains single-agent on the pattern itself.
