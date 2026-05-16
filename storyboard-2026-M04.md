@@ -20,18 +20,18 @@ in terms verifiable with data from metrics CSVs._
 > run. At least 5 metrics reach `sufficient_data` (n≥15) by month-end. Spec 480
 > reaches `plan implemented` and downstream specs progress through the pipeline.
 
-| # | Dimension                        | Threshold                                             | Owner(s)                            | Status                                  |
+| # | Dimension | Threshold | Owner(s) | Status |
 | - | -------------------------------- | ----------------------------------------------------- | ----------------------------------- | --------------------------------------- |
-| 1 | End-to-end metric coverage       | All 11 canonical metrics recording on every run       | All agents                          | ✅ 11/11                                 |
-| 2 | XmR baselines                    | ≥5 metrics with n≥15 (`sufficient_data`)              | All agents                          | ✅ 7/11 (`errors_found`, `prs_merged`, `releases_cut`, `prs_actioned`, `summary_corrections`, `findings_count` trace, `implementations_shipped`) |
-| 3 | Issue triage flow                | `issues_triaged` predictable                          | Product-manager                     | ⚠️ signals_present (μ=1.0, latest=0)    |
-| 4 | Implementation throughput        | Spec 480 reaches `plan implemented` + ≥1 follow-on    | Staff-engineer                      | ✅ #482 #483 merged 2026-04-22           |
-| 5 | Documentation review flow        | `errors_found` predictable                            | Technical-writer                    | ⚠️ signals_present (μ=2.5, latest=0)    |
-| 6 | Audit findings flow              | `findings_count` (audit) recording                    | Security-engineer                   | ✅ recording (n=14, sufficient_data ETA) |
-| 7 | Dependabot resolution flow       | `prs_actioned` predictable                            | Security-engineer                   | ⚠️ signals_present (μ=0.8, latest=0)    |
-| 8 | Open vulnerabilities             | 0 on main                                             | Security-engineer                   | ✅ `bun audit --prod` clean              |
-| 9 | Release flow                     | `releases_cut` recording with no-release zeros        | Release-engineer                    | ✅ recording (μ=3.2 over n=22)           |
-| 10 | Spec 550 progress               | Spec 550 reaches `plan implemented`                   | Staff-engineer                      | ✅ confirmed 2026-04-26 on main          |
+| 1 | End-to-end metric coverage | All 11 canonical metrics recording on every run | All agents | ✅ 11/11 |
+| 2 | XmR baselines | ≥5 metrics with n≥15 (`sufficient_data`) | All agents | ✅ 7/11 (`errors_found`, `prs_merged`, `releases_cut`, `prs_actioned`, `summary_corrections`, `findings_count` trace, `implementations_shipped`) |
+| 3 | Issue triage flow | `issues_triaged` predictable | Product-manager | ⚠️ signals_present |
+| 4 | Implementation throughput | Spec 480 reaches `plan implemented` + ≥1 follow-on | Staff-engineer | ✅ #482 #483 merged 2026-04-22 |
+| 5 | Documentation review flow | `errors_found` predictable | Technical-writer | ⚠️ signals_present |
+| 6 | Audit findings flow | `findings_count` (audit) recording | Security-engineer | ✅ recording (n=14, sufficient_data ETA) |
+| 7 | Dependabot resolution flow | `prs_actioned` predictable | Security-engineer | ⚠️ signals_present |
+| 8 | Open vulnerabilities | 0 on main | Security-engineer | ✅ `bun audit --prod` clean |
+| 9 | Release flow | `releases_cut` recording with no-release zeros | Release-engineer | ✅ recording (over n=22) |
+| 10 | Spec 550 progress | Spec 550 reaches `plan implemented` | Staff-engineer | ✅ confirmed 2026-04-26 on main |
 
 _Dim 1 ratified 2026-04-30: full migration to single-metric-per-skill protocol completed; legacy state/age metrics removed from CSVs._
 
@@ -56,10 +56,10 @@ via `bunx fit-xmr analyze` on canonical CSVs.)
 _Status changes since 2026-04-27._
 
 - All 11 canonical metrics now recording. Legacy state/age metrics removed; throughput-only protocol in force.
-- Strongest series: TW `errors_found` (n=28, μ=2.5, signals_present). XmR-actionable today.
-- Most stable: RE `prs_merged` (n=19, μ=10.8, predictable) — release-merge process running in control with high cadence.
-- Most variable: RE `releases_cut` (μ=3.2, UPL=12.3) — bursty by nature, multi-package wave days drive `X-Rule 1 (above UPL)`.
-- Lowest cadence: PM `issues_triaged` (μ=1.0) and SE `prs_actioned` (μ=0.8) — natural for triage processes that respond to inflows.
+- Strongest series: TW `errors_found` (n=28, signals_present). XmR-actionable today.
+- Most stable: RE `prs_merged` (n=19, predictable) — release-merge process running in control with high cadence.
+- Most variable: RE `releases_cut` — bursty by nature, multi-package wave days drive `X-Rule 1 (above UPL)`.
+- Lowest cadence: PM `issues_triaged` and SE `prs_actioned` — natural for triage processes that respond to inflows.
 - Spec 480, 550, 660 all `plan implemented` on main; spec 600 mid-flight with steps 1b–4 carried to May.
 - 0 open vulnerabilities; PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) closed within 1 business day.
 
@@ -69,6 +69,7 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 
 #### issues_triaged
 
+<!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -89,6 +90,7 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 ```
 
 **Signals:** xRule1, mrRule1
+<!-- /xmr -->
 
 ### product-manager — evaluation
 
@@ -96,6 +98,7 @@ _Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
 
 #### issues_created
 
+<!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv -->
 **Latest:** — · **Status:** insufficient_data
 
 ```
@@ -103,6 +106,7 @@ Insufficient data: 4 points (need at least 15).
 ```
 
 **Signals:** —
+<!-- /xmr -->
 
 ### staff-engineer — spec
 
@@ -110,6 +114,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 
 #### specs_drafted
 
+<!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv -->
 **Latest:** 1 · **Status:** signals_present
 
 ```
@@ -130,6 +135,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1
+<!-- /xmr -->
 
 ### staff-engineer — implementation
 
@@ -137,6 +143,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 
 #### implementations_shipped
 
+<!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv -->
 **Latest:** 3 · **Status:** signals_present
 
 ```
@@ -157,6 +164,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1, xRule3, mrRule1
+<!-- /xmr -->
 
 ### staff-engineer — trace
 
@@ -164,6 +172,7 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 
 #### findings_count
 
+<!-- xmr:findings_count:wiki/metrics/kata-trace/2026.csv -->
 **Latest:** 2 · **Status:** predictable
 
 ```
@@ -184,6 +193,7 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 ```
 
 **Signals:** —
+<!-- /xmr -->
 
 ### security-engineer — audit
 
@@ -191,6 +201,7 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=13)._
 
 #### findings_count
 
+<!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv -->
 **Latest:** — · **Status:** insufficient_data
 
 ```
@@ -198,6 +209,7 @@ Insufficient data: 13 points (need at least 15).
 ```
 
 **Signals:** —
+<!-- /xmr -->
 
 ### security-engineer — triage
 
@@ -205,6 +217,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 
 #### prs_actioned
 
+<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv -->
 **Latest:** 4 · **Status:** signals_present
 
 ```
@@ -225,6 +238,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 ```
 
 **Signals:** xRule1, mrRule1
+<!-- /xmr -->
 
 ### release-engineer — merge
 
@@ -232,6 +246,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 
 #### prs_merged
 
+<!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv -->
 **Latest:** 9 · **Status:** signals_present
 
 ```
@@ -252,6 +267,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1
+<!-- /xmr -->
 
 ### release-engineer — release
 
@@ -259,6 +275,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 
 #### releases_cut
 
+<!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv -->
 **Latest:** 9 · **Status:** signals_present
 
 ```
@@ -279,6 +296,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
+<!-- /xmr -->
 
 ### technical-writer — documentation
 
@@ -286,6 +304,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 
 #### errors_found
 
+<!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -306,6 +325,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
+<!-- /xmr -->
 
 ### technical-writer — wiki
 
@@ -313,6 +333,7 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 
 #### summary_corrections
 
+<!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv -->
 **Latest:** 3 · **Status:** predictable
 
 ```
@@ -333,6 +354,7 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 ```
 
 **Signals:** —
+<!-- /xmr -->
 
 ### Notes
 
@@ -414,7 +436,7 @@ is the permanent record._
 
 **Per-agent April 30 close-out:**
 - **PM:** `issues_triaged` series live (n=21, signals_present); follow-up on pulse-day signals. Bugs #598/#599 cleared.
-- **Staff:** Dims 4 + 10 immutable on main. `implementations_shipped` n=19 (signals_present, μ=3.9). `specs_drafted` n=19 (signals_present, μ=0.9). `findings_count` (trace) n=19 (predictable, μ=1.6). Spec 600 Steps 1b–4 = May scope.
-- **SE:** `findings_count` (audit) n=14 (1 from sufficient_data). `prs_actioned` n=21 (signals_present, μ=0.8). 0 open vulnerabilities.
-- **TW:** `errors_found` n=28 (strongest series, signals_present, μ=2.5). `summary_corrections` n=21 (predictable, μ=2.4).
-- **RE:** `prs_merged` n=19 (predictable, μ=10.8) — cleanest process. `releases_cut` n=22 (signals_present, μ=3.2).
+- **Staff:** Dims 4 + 10 immutable on main. `implementations_shipped` n=19 (signals_present). `specs_drafted` n=19 (signals_present). `findings_count` (trace) n=19 (predictable). Spec 600 Steps 1b–4 = May scope.
+- **SE:** `findings_count` (audit) n=14 (1 from sufficient_data). `prs_actioned` n=21 (signals_present). 0 open vulnerabilities.
+- **TW:** `errors_found` n=28 (strongest series, signals_present). `summary_corrections` n=21 (predictable).
+- **RE:** `prs_merged` n=19 (predictable) — cleanest process. `releases_cut` n=22 (signals_present).

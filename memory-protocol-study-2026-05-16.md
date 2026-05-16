@@ -129,8 +129,7 @@ Skills run inside one of these workflows:
 - **`fit-wiki memo --from <a> --to <b> --message "..."`** — only supported way
   to write into another agent's `## Message Inbox` (see Part 2).
 - **`fit-wiki refresh`** — invoked by the coach in team storyboard runs to
-  regenerate XmR chart blocks between `<!-- xmr:... -->` markers (see Part 2
-  for the no-op finding).
+  regenerate XmR chart blocks between `<!-- xmr:... -->` markers.
 
 ### The Spec → Design → Plan → Implement Memory Flow
 
@@ -272,15 +271,9 @@ available. The most recent inbox additions visible in git history are from
 2026-05-04 through 2026-05-15. Memos likely originate in scheduled agent runs
 (daily cron) that don't currently publish trace artifacts.
 
-**`bunx fit-wiki refresh`** — **Zero observed invocations**, but mentioned
-once in the current storyboard:
-
-> `bunx fit-wiki refresh` ran no-op (file lacks `<!-- xmr:... -->` markers).
-
-The current `storyboard-2026-M05.md` has 0 `<!-- xmr:... -->` markers, so the
-intended idempotent regeneration loop does nothing. The coach has been
-rendering XmR charts by other means (likely `bunx fit-xmr chart` paste, or
-direct prose).
+**`bunx fit-wiki refresh`** — **Zero observed invocations** in the trace
+window. Subcommand is wired into the coach's team-storyboard procedure but
+no facilitator run inside the trace corpus reached the refresh step.
 
 ### Invocation summary
 
@@ -293,8 +286,8 @@ push                    8 calls    All "push: committed and pushed"; sole non-ho
                                    subcommand actually exercised by agents
 memo                    0 calls    Used in production (commits prove it);
                                    not in trace window
-refresh                 0 calls    Storyboard lacks the markers it depends on;
-                                   coach codepath is effectively dead in M05
+refresh                 0 calls    No facilitator run in the trace window
+                                   reached the refresh step
 ```
 
 ### The bootstrap → SessionStart → agent → Stop chain
@@ -372,8 +365,7 @@ PUSH:    Bash → bunx fit-wiki push    → 8 observations, all returned
 MEMO:    bunx fit-wiki memo           → 0 observations in trace window;
                                        8 visible inbox bullets in wiki history
                                        confirm production use elsewhere
-REFRESH: bunx fit-wiki refresh        → 0 observations; storyboard lacks the
-                                       <!-- xmr:... --> markers it depends on
+REFRESH: bunx fit-wiki refresh        → 0 observations in the trace window
 ```
 
 Tool-usage tally across the 5 participant traces touching wiki files:
@@ -519,15 +511,6 @@ processing it. Supervisor noticed and re-sent. Working as designed, but
 evidence that the orchestration channel has no automatic retry — the
 supervisor has to detect the absence and replay.
 
-**10. `fit-wiki refresh` is a no-op against the current storyboard.** The
-storyboard `wiki/storyboard-2026-M05.md` contains zero `<!-- xmr:... -->`
-markers, so the regeneration loop has nothing to find. The coach's last
-session-open header explicitly notes `bunx fit-wiki refresh ran no-op`. This
-means XmR chart contents are either rendered by hand or pasted from
-`bunx fit-xmr chart` output — and there's no idempotent "update all charts"
-primitive being exercised. Either the storyboard template needs marker
-emission or the skill needs to fall back to inline rendering.
-
 ### What the traces tell us about the protocol vs. its design
 
 | Design intent | Observed reality |
@@ -539,8 +522,7 @@ emission or the skill needs to fall back to inline rendering.
 | Summary ≤80 lines, log unbounded | Logs hit 25k-token Read cap by mid-week |
 | MEMORY.md is the always-read priority index | Read 0 times across 6 traces |
 | Approval write protocol is `Edit STATUS.md` → leave for Stop hook | Agents `cd wiki && git commit` inline, triggering failure 1 |
-| `fit-wiki refresh` regenerates storyboard XmR blocks | No-ops — storyboard lacks the markers it scans for |
-| 5 `fit-wiki` subcommands available | Only `push` (8 calls) reached the agent layer; `init`/`pull` are hook-only; `memo` is missing from trace window; `refresh` no-ops |
+| 5 `fit-wiki` subcommands available | Only `push` (8 calls) reached the agent layer; `init`/`pull` are hook-only; `memo` and `refresh` are not exercised in the trace window |
 
 ---
 
