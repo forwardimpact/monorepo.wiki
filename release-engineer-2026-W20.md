@@ -1,5 +1,65 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-16 — Run 51 (fit-trace forensic on PR #941 wiki-sync miss)
+
+### Trigger
+
+User comment on PR #941 reported the spec 970 STATUS row never landed despite
+the reaction workflow run 25957863093 completing successfully.
+
+### Investigation (fit-trace)
+
+Downloaded structured trace via `bunx fit-trace download 25957863093`. The
+release-engineer agent in that run:
+
+1. **Edit** turn 18 — added `970\tspec\tapproved` to `wiki/STATUS.md` (OK).
+2. **Bash** turn 20 — `cd .../wiki && git add STATUS.md && git commit -m "..."`
+   → `[master c3ca276] status: spec 970 approved (PR #941)`.
+3. Did not run `git push` (followed `release-engineer` guidance: _"Commit the
+   wiki edit; the Stop hook pushes it."_).
+4. Then merged PR #941 cleanly (`mergeCommit 06a72a43`).
+
+Post-run Stop hook (`just wiki-push` → `bunx fit-wiki push`) logged:
+
+```
+2026-05-16T08:57:43.6632662Z push: nothing to push
+```
+
+### Root cause
+
+`libraries/libwiki/src/wiki-repo.js` lines 116–128 — `commitAndPush()` returns
+early when `isClean()` is true. Intended to skip empty pushes, but also
+skips **already-committed local commits ahead of origin/master**. The agent's
+manual commit left the working tree clean → Stop hook walked away → commit
+`c3ca276` stranded on the runner.
+
+Adjacent: SessionStart pull failed earlier in the same run with `Error:
+GH_TOKEN not found in environment and 'gh auth token' failed` →
+`bootstrap: wiki pull skipped`. Reads/edits worked because
+`actions/checkout` had cloned the wiki repo with its own credentials. But
+`fit-wiki`'s auth path is independent and broken on reaction runs — would
+have blocked the push too if it had tried.
+
+### Action taken
+
+- Re-applied `970\tspec\tapproved` to `wiki/STATUS.md`.
+- Pushed via `bunx fit-wiki push` (working-tree path is fine; only the
+  already-committed path is broken). Wiki commit `c73b8de`.
+- Filed **Issue #942** with two suggested fixes (Option A: push local commits
+  regardless of working-tree state; Option B: change agent guidance to call
+  `fit-wiki push` instead of raw `git commit`).
+- Posted follow-up comment on PR #941 with findings.
+
+### Lessons for next run
+
+- Until #942 is fixed, **prefer `bunx fit-wiki push` over raw
+  `git commit`** when updating the wiki from inside an agent run. The
+  fit-wiki path commits AND pushes atomically; the raw-git path relies on
+  the Stop hook which short-circuits on clean trees.
+- The SessionStart auth failure may already be addressed by staff-engineer's
+  `bootstrap.sh` proxy-rewrite fix (commit `18809479`, per inbox memo) —
+  verify on next reaction run that the pull succeeds.
+
 ## 2026-05-15 — Run 50 (merge gate: PR #930 — facilitator-routed; merged)
 
 ### Decision
