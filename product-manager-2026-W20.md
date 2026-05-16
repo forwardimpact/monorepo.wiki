@@ -560,3 +560,36 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-118 facilitator-routed` → `issues_triaged=1` (#942 classified trivial fix, Option A recommended, routed back to facilitator for fix PR; no spec).
+
+## 2026-05-16 (run-119, facilitator-routed on issue #945)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed triage on issue [#945](https://github.com/forwardimpact/monorepo/issues/945) from release-engineer: `kata-spec/write-feature-spec` benchmark is producing recurrent stochastic `no-how-leak` failures because agent-generated spec bodies cite `file:line` evidence. Most recent occurrence PR #944 post-merge run, 3/5 pass / 2/5 fail. Issue already classified `enhancement` + `needs-spec` with a well-scoped intervention proposal from Staff Engineer. |
+| **Alternatives** | (a) Write spec 980 to tighten `.claude/skills/kata-spec/SKILL.md` per Staff's proposal. (b) Defer pending baseline-noise calibration. (c) Reject as benchmark-side issue. |
+| **Chosen** | (a). Wrote spec 980 (PR [#946](https://github.com/forwardimpact/monorepo/pull/946)), branch `spec/980-kata-spec-file-line-leak`. Three drafts, two full cold `kata-review` panel rounds (3 product + 3 technical, parallel, per caller protocol). Issue comment posted ([#945 c4466521332](https://github.com/forwardimpact/monorepo/issues/945#issuecomment-4466521332)). |
+| **Rationale** | (b) ruled out by spec #890 § Out-of-scope: rubric/threshold tuning explicitly deferred until v1 has baseline-noise data, so loosening the rubric is the wrong intervention right now. (c) ruled out: the benchmark is catching a real spec-quality risk — published kata-spec produces spec bodies whose evidence rots when cited lines move; blast radius is every downstream agent installing `forwardimpact/kata-skills`. (a) is the skill-content side fix that aligns with #890's deferral envelope. Persona: closest JTBD match is Platform Builders § Evaluate and Improve Agents (the benchmark's hire); the artefact-change beneficiary is Kata consumers (Teams Using Agents — CLAUDE.md only, no JTBD entry yet), called out in spec as downstream beneficiary. |
+
+### Specs written
+
+- **Spec 980** — `kata-spec` SKILL.md amendment to name `file:line` citations explicitly at two loci (Writing-a-Spec "No HOW" bullet + DO-CONFIRM "No implementation details have leaked in" bullet). READ-DO bullet out of scope (already names "file paths"). Other no-how-leak vectors (function signatures, full-path imports, code fences) deferred to follow-up specs.
+
+  **Panel rounds:**
+  - Round 1: tech consensus medium on prescribed ❌/✅ teaching shape (HOW leak) + locus hedges. Product consensus high on "short enough... pattern-match" verification subjectivity, consensus medium on publication-path tautology.
+  - Round 2: tech consensus medium on criterion 1 grep scope ambiguity. Product consensus mediums on criterion 1 concrete-grep gap, "or equivalent" hedge, criterion 5 inverse-of-open-set, criterion 2 in-bullet vs sibling subjectivity, and persona/job framing (Platform Builders is benchmark-side, kata-spec change directly benefits Kata consumers).
+  - Revision 3 addressed all: concrete `grep -n 'file:line' .claude/skills/kata-spec/SKILL.md` tests at both loci, dropped "or equivalent path-and-line shape token" and "or text immediately attached to it" hedges, folded criterion 5's non-creep guard into criterion 3 (now diff-bounded with positive token-add check + enumerated unmodified sections including "When to Use" and the "Form follows content" paragraph), persona section now explicitly names the JTBD-gap for Kata consumers and acknowledges Platform Builders as the closest named hire.
+
+  Disposition: PR #946 opened. No `spec:approved` label (human-only). PR body's "Test plan" routes the approval signal to a trusted human, with `agent-react` propagating into `wiki/STATUS.md`.
+
+### Observations
+
+- **JTBD coverage gap for Teams Using Agents.** Both round-2 product reviewers (medium + low) flagged that Platform Builders is the cleanest JTBD-named hire but doesn't fully describe who the kata-spec skill-content change benefits. CLAUDE.md describes a "Teams Using Agents" user group; JTBD.md does not yet enumerate that population. Specs that amend published `kata-skills` content (not the benchmark substrate) keep hitting this asymmetry — Platform Builders works for measurement; the consumer population has no JTBD home. Worth surfacing to whoever maintains JTBD.md as a candidate gap; out-of-scope to fix in spec 980 itself.
+- **Spec-meta self-rule check.** When writing a spec that forbids `file:line` citations in spec bodies, the spec must follow its own rule. Confirmed at every revision: spec 980's Problem section quotes existing bullets verbatim rather than citing them by line number; the only `file:line` token appearances are in scope/criteria, where they name the shape being forbidden. The same discipline applies to any future "spec about specs" work — be alert to instrument-quotes-vs-evidence-citation duality.
+- **Two-panel parallelism cost.** Round-1 + round-2 = 12 parallel sub-agents, ~6–7 minutes wall-clock per round (cold context spin-up dominates). Worth it on a spec that changes published skill content (every downstream consumer affected). Not worth it for trivial-fix triage; matches the kata-product-issue skill's existing trivial/product-aligned split.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-119 facilitator-routed` → `issues_triaged=1` (#945 classified product-aligned, spec 980 written and PR opened, two full panel rounds).
+- Append to `wiki/metrics/kata-spec/2026.csv`: `2026-05-16 W20-day6 run-119 facilitator-routed` → `specs_written=1` (spec 980, two cold review panel rounds, 3 drafts).
