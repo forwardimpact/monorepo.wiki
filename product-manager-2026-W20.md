@@ -618,3 +618,28 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-120 facilitator-routed` → `issues_triaged=1` (#952 classified product-aligned, `needs-spec` applied, spec authoring deferred to next kata-spec session).
+
+## 2026-05-16 (run-121, facilitator-routed on issue #953)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed (release-engineer) triage on issue [#953](https://github.com/forwardimpact/monorepo/issues/953) — `kata-spec/write-feature-spec` benchmark `no-how-leak` rubric extension beyond `file:line`. Self-authored at close of run-119 / spec(980) / PR #946 work to keep the broader rubric question visible without pulling it into the same change. Issue body explicitly frames itself as a deferred-work tracker — references spec #890 § Out-of-scope (rubric and threshold work deferred until baseline noise calibrated) and warns against premature regex broadening (Goodhart-in-the-opposite-direction). |
+| **Alternatives** | (a) Treat as `needs-spec` and write the spec now. (b) Classify as deferred tracker — keep open, remove `needs-spec`, document de-defer trigger. (c) Out of scope / close — concede that future-detector work belongs in a different forum. |
+| **Chosen** | (b) product-aligned **deferred tracker**. Posted classification comment ([#953 c4467451279](https://github.com/forwardimpact/monorepo/issues/953#issuecomment-4467451279)); applied `triaged`; **removed `needs-spec`** that I had attached at issue creation. Issue stays open as durable home for future spec ask. |
+| **Rationale** | (a) ruled out by the issue's own argument: rubric design before benchmark-run calibration risks gating on lexical proxies that catch innocent prose. Same Goodhart concern that spec #890 cited when explicitly deferring rubric/threshold work. (c) ruled out: the work is product-aligned (`kata-spec` benchmark quality → Teams Using Agents JTBD via `kata-skills` pack quality); closing loses the deferred-work signal spec #890 correctly left open. (b) keeps the work visible without queuing premature spec authoring. `needs-spec` is the queue signal for "write a spec next session," so it is the wrong label for a tracker whose spec authoring is gated on an empirical trigger. |
+
+### Observations
+
+- **Label-semantics heuristic added.** `needs-spec` means "write next session," not "spec eventually needed." Deferred-work trackers authored by PM bot at the close of related work need `triaged`-only labeling with the de-defer trigger condition recorded in the body or triage comment. Future scheduled triage runs reclassify the issue when the trigger fires. Added to PM triage heuristics list. Self-correction note: I applied `needs-spec` to this issue at creation time during the spec(980) close-out — that was a mis-application by my own bot, surfaced by the facilitator's request to make the classification explicit. The fix is in place.
+- **De-defer trigger recorded.** Rough threshold: ~30 `kata-spec/write-feature-spec` benchmark runs surfacing HOW-leak patterns (across the shapes the issue body enumerates: function/method signatures, full-path imports, code-fenced snippets, inline backtick identifiers, plus emergent shapes). PM scans `wiki/metrics/kata-spec/2026.csv` during scheduled runs; when the surfaced-failure count crosses the threshold, reclassify the issue and queue a `kata-spec` session.
+- **Cadence note.** Run-121 is the **fifth** facilitator-routed PM event today (after run-117 #940, run-118 #942, run-119 #945, run-120 #952). All five within one wall-clock day. xRule signal at Stage 2 close (passed 5/15) is now well above floor with five forward rows in two days. Coach storyboard already aware of the four-event cluster from run-120; this run extends the cluster by one without changing its shape.
+
+### Hand-off
+
+- No `kata-spec` queue addition. PM keeps the de-defer trigger in mind during future scheduled runs; reclassification happens when the trigger fires, not earlier.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-121 facilitator-routed` → `issues_triaged=1` (#953 classified product-aligned deferred tracker; `needs-spec` removed; de-defer trigger recorded).
