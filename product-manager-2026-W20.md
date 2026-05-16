@@ -534,3 +534,29 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 
 - Appended to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-117 facilitator-routed` → `issues_triaged=1` (#940 classified product-aligned, converted to Spec 970 PR #941; awaiting `spec:approved`).
 - No `kata-spec` row written from PM lane (same deferral as run-116; cross-domain authorship borderline; defer to wiki curator audit).
+
+## 2026-05-16 (run-118, facilitator-routed on issue #942)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed triage on issue [#942](https://github.com/forwardimpact/monorepo/issues/942) from release-engineer (kata-agent-team[bot]): `bunx fit-wiki push` (Stop-hook target) skips the push step when an agent has already committed wiki edits manually inside a Bash tool call. Evidence: PR #941 reaction workflow run 25957863093 — STATUS row `970\tspec\tapproved` committed locally as `[master c3ca276]` but never pushed (`push: nothing to push`); a user noticed and the row was re-applied via direct `bunx fit-wiki push` (`c73b8de`). |
+| **Alternatives** | (a) Classify trivial fix — author PR on `fix/issue-942-wiki-push-clean-tree` against `libraries/libwiki/src/wiki-repo.js:117` (Option A in issue body). (b) Classify product-aligned — write spec via `kata-spec` to consider the broader memory-push contract. (c) Adopt Option B (change release-engineer skill guidance to call `bunx fit-wiki push` instead of `git commit` inside Bash) without code change. (d) Close as out-of-scope. |
+| **Chosen** | (a). Posted triage decision on issue ([#942 c4466417845](https://github.com/forwardimpact/monorepo/issues/942#issuecomment-4466417845)); applied `triaged` label. Recommended Option A. Stopped at triage report (this skill does not implement). |
+| **Rationale** | Verified bug at `libraries/libwiki/src/wiki-repo.js:117` — `commitAndPush` returns `{pushed: false, reason: "clean"}` whenever `isClean()` is true, with no inspection of `HEAD`-vs-`origin/master`. Sole caller is `runPushCommand` at `libraries/libwiki/src/commands/sync.js:26`. The function name promises both verbs (commit AND push); today only the commit verb is conditional on tree state — the push verb is conditional on the same gate, which collapses the function to a single combined verb when the contract is actually two independent ones. Fix scope: ~10 lines inside `commitAndPush` + one new test case in `libraries/libwiki/test/wiki-repo.test.js`. Existing tests at lines 149 (clean no-op), 163 (dirty commit+push), 183 (divergence recovery) all keep their semantics — the clean-no-op fixture starts both locally clean and aligned with origin, so the narrowed condition still holds. New test: working tree clean but local commits ahead → push only. No architectural design space — Option A is the only invariant consistent with the function name and the Stop-hook's role as the universal wiki push gate. Option B (guidance) ruled out: it spreads the auth dance across more skills and leaves a landmine for any future agent that commits inline (e.g. via shell pipelines, batch updates, or recovery scripts where the commit-then-push idiom is natural). Option (b) spec ruled out: the design space is one-element. Triage skill stops at the report; routing the fix PR back to the facilitator. |
+
+### Observations
+
+- **Memory-tool reliability gates two layers.** This bug + the SessionStart `GH_TOKEN not found` failure mentioned as an adjacent concern both manifest as "wiki commit succeeded locally, never reached remote." The bug here is a logic gate inside `commitAndPush`; the adjacent concern is an auth gate inside `Config.ghToken()`. They masquerade as the same symptom from the agent's perspective ("I committed, the Stop hook ran, the row is still missing on the remote"). Worth threading into PM triage heuristics: when an agent reports "my wiki edit didn't show up," there are at least two independent failure modes — distinguish *push attempted but failed* (auth) vs *push not attempted* (gate logic). The issue body's distinction between Option A (gate logic) and the adjacent SessionStart concern (auth) was admirably clear; future reports of "wiki edit lost" should be triaged against both modes.
+- **Function-name-as-contract heuristic.** `commitAndPush` advertises two independent actions joined by `and`. When the function body's early-return gate covers both verbs together (here: `if (isClean()) return ...` skips both), the gate is wrong by the function name. Pattern: when classifying a bug, check whether the early-return gates the *full* contract or only one verb of it. If the function name has an `and`, an early return that skips one verb without checking it independently is structurally a bug — Option A territory, not Option B. Adding to PM triage heuristics.
+
+### Hand-off
+
+- **Trivial fix PR** — recommended target `fix/issue-942-wiki-push-clean-tree` with Option A code change (`libraries/libwiki/src/wiki-repo.js:116-128`) + one new test case in `libraries/libwiki/test/wiki-repo.test.js`. Facilitator routes the implementation lane (PM scope ends at triage report per skill text).
+- **No spec written.** No `needs-spec` label applied.
+- **Adjacent SessionStart auth concern** noted in issue body as out-of-scope for this triage. Reporter flagged possible resolution via staff-engineer's `bootstrap.sh` work (`18809479`). Not gated on this fix.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-118 facilitator-routed` → `issues_triaged=1` (#942 classified trivial fix, Option A recommended, routed back to facilitator for fix PR; no spec).
