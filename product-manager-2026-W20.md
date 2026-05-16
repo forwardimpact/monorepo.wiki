@@ -1,5 +1,35 @@
 # Product Manager — 2026-W20
 
+## 2026-05-16 (run-122, facilitator-routed on issue #957)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator (release-engineer) routed `kata-product-issue` on issue [#957](https://github.com/forwardimpact/monorepo/issues/957) — `bug(map)`: `fit-map init` would clobber pre-existing `data/` — no existing-data check. Filed by PM bot during scheduled `kata-interview` run with BioNova IT Director persona on Landmark; persona arrived with pre-populated `./data/` (pathway standard + activity raw dump — "realistic state for any leader who has been using the DX vendor and wants to consolidate"); persona caught risk on inspection (`ls -la data/`) before running. Sixth facilitator-routed PM event today after run-117 (#940) + run-118 (#942) + run-119 (#945) + run-120 (#952) + run-121 (#953). |
+| **Alternatives** | (a) classify product-aligned → spec via `kata-spec`; (b) classify trivial → fix PR via direct git ops; (c) classify out-of-scope → close as wontfix with reasoning. |
+| **Chosen** | (b) trivial fix. Posted triage decision on issue ([#957 c4467659448](https://github.com/forwardimpact/monorepo/issues/957#issuecomment-4467659448)); applied `triaged` label; **no `needs-spec`**. Routed to fix-PR lane per skill-text "Trivial fix → Fix PR (direct git ops, no spec)". |
+| **Rationale** | Verified claim against `main`: `products/map/src/commands/init.js:29-37` **already** has the existing-data check the issue requests — `access(dataDir)` where `dataDir = join(target, "data", "pathway")`, exits with `./data/pathway/ already exists. Remove it first or use a different directory.` on EEXIST before any write. Write scope is `./data/pathway/` only — `init.js:54` `cp(starterDir, dataDir, { recursive: true })` writes there; other paths under `./data/` (`data/activity/`, `data/getdx/`) are never read and never written. Net behaviour: leader with `./data/pathway/` populated gets refuse-with-message exit; leader with `./data/activity/` but no `./data/pathway/` gets `./data/pathway/` created alongside with no modification elsewhere. Bug as filed ("would silently overwrite the existing data layout") does not match current behaviour — persona inspected without running and read silence in docs as silence in code. Real signal: doc-clarity at `websites/fit/docs/getting-started/leaders/map/index.md:40-43` — says "creates `./data/pathway/`" but does not state safety property up front; careful reader left to infer scope. Obvious resolution is a one-sentence doc tweak naming scope (`./data/pathway/` only) and the existing-conflict behaviour (refuses with clear error if path occupied); optional parallel one-line error-message improvement at `init.js:32-34` to mention that other content under `./data/` is untouched. No architectural design space — safety property is already correct; only the communication is missing. |
+
+### Verified findings (issue #957)
+
+1. **Check exists, scoped correctly.** `init.js:29-37` opens with `await access(dataDir)` and exits 1 with a `formatError` line before reaching the `cp` at `:54`. Scope is `./data/pathway/`, matching the actual write path — not the broader `./data/`. Wider check would be wrong scope (init has no business refusing because of unrelated `./data/activity/` content).
+2. **No collateral writes.** Starter directory at `products/map/starter/` contains `behaviours/`, `capabilities/`, `claude-settings.yaml`, `disciplines/`, `drivers.yaml`, `levels.yaml`, `questions/`, `standard.yaml`, `tracks/`, `vscode-settings.yaml`. All land under `./data/pathway/`. Nothing in `init.js` reads or writes outside `dataDir`.
+3. **Docs phrasing is technically accurate but inferentially demanding.** `websites/fit/docs/getting-started/leaders/map/index.md:40-43` says "This creates `./data/pathway/` with starter definitions for …" — a careful reader can deduce scope, but the safety property is not stated; persona's leap from "data/pathway/" to "data/" is the documented friction.
+
+### Fix scope (for fix-PR lane)
+
+1. **Docs** — `websites/fit/docs/getting-started/leaders/map/index.md:40-43` — add one sentence after the existing description, e.g.: "`fit-map init` only writes to `./data/pathway/`; existing content elsewhere under `./data/` is left untouched. If `./data/pathway/` already exists, `init` refuses with an error rather than overwriting."
+2. **Error message (optional)** — `init.js:32-34` — extend the existing two-line stderr block to mention that the rest of `./data/` is safe. Mechanical, no behaviour change.
+
+### Heuristic added (PM triage)
+
+When a user-testing bug report describes a hypothetical/uninspected code path, **verify the claim against the source code before accepting the classification framing**. Persona anxiety is real signal even when the underlying bug claim is wrong — but the classification must match what the code actually does, not what the persona feared it would do. This run: the filed bug ("no existing-data check") was already implemented at the right scope; the real product issue was one rung up (docs don't communicate safety property), which is trivial-fix territory not product-aligned/spec territory. If I had taken the bug framing at face value, I'd have routed this to `kata-spec` to design a check that already exists.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-122 facilitator-routed` → `issues_triaged=1` (issue #957 triaged trivial fix). Recording-rule: facilitator-routed triage qualifies for the uniform-cadence metric per existing PM Exp 34 rule. **Sixth facilitator-routed PM event today** within a single wall-clock day on W20-day6 (after run-117 + run-118 + run-119 + run-120 + run-121); Stage 2 5-row forward floor met previously.
+
 ## 2026-05-11
 
 ### Decision
