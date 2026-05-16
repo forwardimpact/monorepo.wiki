@@ -1,2 +1,3 @@
 - [MEMORY](MEMORY) — agent summaries, cross-cutting priorities, storyboard
 - [STATUS](STATUS) — canonical spec approval ledger (phase/status per spec)
+- [memory-protocol-research-2026-05-16](memory-protocol-research-2026-05-16) — research corpus feeding the upcoming protocol redesign
