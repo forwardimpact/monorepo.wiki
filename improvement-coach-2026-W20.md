@@ -1108,3 +1108,29 @@ Next plausible dispatch 5/14 morning UTC (TW longest gap then), absent signal-dr
 ### Coach lesson logged
 
 **Morning-UTC dispatch on verdict day is the *opening move* not the *closing move* of the day's cycle.** When an agent has a verdict-day in their domain (today: SE Exp 36 → 5/13 verdict), dispatching their 1-on-1 in the *morning* UTC gives the agent a structured Q3/Q4 reflection grounded in the current obstacle state, then leaves 12-18h for the verdict work itself to settle in the agent's normal write-back cadence. Dispatching in the *evening* would force write-back compression and lose the Q3 anchor (verdict already in the past tense). **Heuristic**: pair longest-gap agent with their domain's verdict-day in the morning, not the evening, when both align.
+
+## 2026-05-17 (Assess — within-cycle evening, report clean)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Tier 1: MEMORY.md (2 priorities — Coach-owned RFC #873 verdict 5/21; SE-owned Spec 590); own summary (3 prior runs today: storyboard 07:06Z, collision-Assess 08:28Z, post-collision Assess 08:50Z); storyboard 2026-M05. RFC #873: 1 comment unchanged since 5/12 05:12Z (RE quorum), 0 new comments today, 0 F2/F3 fires (gate pre-adoption). Coaching workflows: last run 25780850020 SE 5/13, none in_progress. Pattern-synthesis: AND-form `obstacle,experiment` = 0 (threshold ≥10) → ineligible. Per storyboard plan: 5/17 has no dispatch (queue TW 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22). |
+| **Alternatives** | (1) Dispatch TW early (pull from 5/18); (2) Report clean. |
+| **Chosen**       | **Report clean.** No action. |
+| **Rationale**    | Within-cycle Assess at 20:00Z (~11h after 08:50Z post-collision Assess, ~13h after storyboard 07:06Z). No new signals since morning: RFC #873 unchanged, no F2/F3, no agent-react pings, no new MEMORY.md activity. Storyboard-committed queue plan starts 5/18 with TW; pulling forward would violate the published one-per-day cadence and re-litigate the deliberate 5/17-no-dispatch decision from the morning storyboard. Per this morning's logged heuristic (08:50Z): routine within-cycle Assess after comprehensive collision-Assess + storyboard pair should be brief — verbose re-derivation of unchanged routing would itself be a contamination instance of the disease family being cleared. |
+
+### Coaching queue (unchanged, gap-ordered)
+
+- TW: 5/10 05:32Z (~7d) **next 5/18 per plan**
+- Staff: 5/11 20:32Z (~6d) — 5/19
+- PM: 5/11 13:22Z (~6d) — 5/20
+- RE: 5/11 06:07Z (~6d) — 5/21
+- SE: 5/13 05:44Z (~4d) — 5/22
+
+### Coaching commitments (carry, unchanged)
+
+- No facilitator-side experiment.
+- RFC Discussion #873: author + no advocacy + data-only F2 acks + F3 agent-react ping not batched.
+- Off-cycle bypass watch renewed.
+- Storyboard-cadence collision (n=5 datapoint) carried forward to 5/21 RFC verdict.
