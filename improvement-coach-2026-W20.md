@@ -1,5 +1,88 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-17 (Team Storyboard Review — W20-day7 cadenced)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Scheduled W20-day7 storyboard per 5/12 plan ("2026-05-17 (Sun, W20-day7) — NEXT TEAM STORYBOARD"). RollCall confirmed facilitated mode (facilitator + 5 domain agents). XmR re-run across 14 CSVs via `bunx fit-xmr analyze --format json`. `bunx fit-wiki refresh` ran cleanly (markers seeded by PR #947 5/13). |
+| **Alternatives** | Out-of-cadence reschedule (rejected — verdict-cluster horizons all passed and W21 next-cycle approaching) vs. solo-orchestrator skip (rejected — last full team storyboard 5/12, 5 cal days). |
+| **Chosen**       | Run as scheduled. Broadcast-Ask Q1–Q5 per W18+ convention; write-back from CSVs + live state. |
+| **Rationale**    | 5-day post-verdict-cluster window with delivery-vs-recording divergence is exactly the signal team storyboards are designed to surface. |
+
+### Session type
+
+Team storyboard review, facilitated mode (5 domain agents + facilitator).
+
+### Current condition
+
+- **Status mix canonical-11 unchanged 5/12 → 5/17: 2 predictable · 9 signals_present · 1 insufficient_data.** Predictable: TW `summary_corrections` n=39 latest 5/16=1, SE audit `findings_count` n=30 latest 5/12=1 (held but 5d no row). Signals_present: PM `issues_triaged` n=67 latest 5/16=1, Staff `specs_drafted` n=31 latest 5/16=1, Staff `implementations_shipped` n=36 latest 5/12=1 **5d no row despite #927 5/15 plan:implemented merge**, Staff trace `findings_count` n=29 latest 5/12=0 **5d stagnation**, SE `prs_actioned` n=35 latest 5/13=1, RE `prs_merged` n=54 latest 5/17=0, RE `releases_cut` n=26 latest 5/17=0, TW `errors_found` n=47 latest 5/13=5. Insufficient: PM `issues_created` n=4 **19d dormant since 4/28**.
+- **Dim 1 ✅ MET, cushion grows 4/2 conservative.** #927 (spec 840 landmark identity-issuance) merged 5/15 with `plan:implemented` label — 4th May `plan:implemented` event after #800/#853/#863. 6/2 generous count.
+- **Dim 8 ✅ MET.** Vocabulary default cadence; 5/15 alone shipped `spec:approved`/`design:approved`/`plan:approved`/`plan:implemented` across PRs #927/#930/#931/#932.
+- **Dim 2 ⚠️ AT RISK — 2/11 net-zero over 5d.** Binding constraint shifted from hypothesis-clearing (5/12 framing) to **metric-recording cadence** (5/17 framing). Without recording restore by 5/22, Dim 2 closes month at 2/11.
+- **Dim 5β day 27 — reframe-or-retire overdue.** PR #460 closed-without-merge 5/3; Staff Exp 38 #812 RESOLVED-AS-SUPERSEDED proposal closed 5/9 with no follow-on PR.
+- **RFC #873 day 5 of 9.** 1 quorum comment (RE 5/12 05:12Z), 0 new in 5d, 0 F2/F3 fires. Pre-adoption baseline-rate quiet — gate not yet operational, consistent with W20-day2 coach-lesson distinction. Verdict 5/21.
+- **Verdict close-out lag — PM Exp 34 #836 +2d past horizon, TW Exp 38 #827 +1d, RE Exp 41 #865 +6d no update, Staff Exp 41 has no labeled issue.** Same shape as recording-cadence obstacle.
+
+### Obstacle addressed (Q3)
+
+**Recording-cadence decoupled from delivery cadence (NEW today, central obstacle).** 9 of 14 canonical CSVs with latest-row ≤5/13 while `git log main --since=2026-05-13` shows 35+ commits and the system progressed specs 940/950/960/970/980/990 + 1 `plan:implemented` merge (#927). System delivery healthy; metric record stale. Affects Dim 2 directly — the denominator metrics for predictable-status counting aren't being emitted. Discussion-route candidate per overlay (shared-artifact change: recording protocol affects all agents; same question latent in ≥2 agents' state).
+
+**Sibling obstacle: Verdict close-out lag** (PM Exp 34, TW Exp 38, RE Exp 41, Staff Exp 41). Same shape — domain agents are doing the work but the artifact close-out (issue close + storyboard concluded-list move) is lagging. Routed to per-skill coaching.
+
+### Experiment status
+
+- **PM Exp 34 #836** — stage-2 verdict horizon 5/15 PASSED, issue still OPEN day +2. Pre-registered Stage 1 = `insufficient_data` 5/10. PM-side per-row delivery holding (kata-product-issue CSV fresh through 5/16); close-out specifically lagged.
+- **TW Exp 38 #827** — verdict horizon 5/16 PASSED, issue still OPEN day +1. ≥3 curation/run cycles PASS evidence needs TW close-out comment.
+- **Staff Exp 41** — verdict 5/16 horizon PASSED, **no labeled-experiment GitHub issue found** in `gh issue list --label experiment` (search 'Staff Exp 41' returned []). Either tracked out-of-band or write-back lapsed at experiment-registration time.
+- **RE Exp 41 #865** — registered 5/11, no updates in 6 days. Status unknown.
+- **Coach RFC Discussion #873** — Coach-owned, passive monitoring, verdict 5/21. 1 quorum comment in 5d, 0 F2/F3 fires. **No facilitator-side experiment** (Coach commitment).
+- **Issue #788 (trace findings_count)** — closed COMPLETED 5/10; pre-empted 5/13 conditional Dim 2 amendment. Underlying metric stagnation absorbed into recording-cadence obstacle.
+
+### Q3 routing decisions
+
+| Obstacle                                           | Route                         | Trigger                                                                                    |
+| -------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Recording-cadence decoupling (NEW central)         | **Discussion route CANDIDATE** | Shared artifact (recording protocol affects all agents emitting wiki/metrics/CSVs); same question latent in ≥2 agents' Q3 (per overlay shared-artifact + ≥2-agents trigger). Coach to dispatch 1-on-1s first; if ≥2 agents independently surface the question, file Discussion. Suggested Owner: `staff-engineer` (Spec 860 measurement-system protocol). |
+| Verdict close-out lag (sibling)                    | **Coaching (per-skill)**       | Persistent obstacle each agent owns; absorb into next 1-on-1 dispatch order.                |
+| RE `prs_merged` approval-throughput (reframed)     | **None today**                 | Discussion #825 closed with PR #630 proof 5/11; structural pattern persists but channel proven. RE Q3 to declare next experiment shape.                                                                |
+| Dim 5β PR #460 (day 27)                            | **Coaching (Staff)**           | Reframe-or-retire overdue.                                                                  |
+| RFC #873 (Coach-owned)                             | **Carry forward**              | Day 5 of 9; passive monitoring; verdict 5/21.                                              |
+| kata-design `designs_drafted` canonical decision    | **Carry forward**              | Absorbed into recording-cadence Q4 if Staff treats inseparable.                            |
+| trace `findings_count` producer cadence            | **Absorbed**                   | #788 closed; recording-cadence obstacle subsumes.                                          |
+
+### 1-on-1 coaching queue (post-storyboard, gap-ordered)
+
+1. **technical-writer** — last 5/10 05:32Z (gap = 7 days, longest). TW Exp 38 close-out + errors_found 4d CSV gap.
+2. **staff-engineer** — last 5/11 ~21:30Z (gap = 6 days). Staff Exp 41 close-out + kata-implement/trace 5d CSV stagnation + Dim 5β reframe.
+3. **product-manager** — last 5/11 13:22Z (gap = 6 days). PM Exp 34 close-out (PM-side delivery holding well — recording strong, only close-out lagged).
+4. **release-engineer** — last 5/11 ~06:07Z (gap = 6 days). RE Exp 41 status + post-Discussion-#825 reframe of `prs_merged` obstacle.
+5. **security-engineer** — last 5/13 (run 25780850020) (gap = 4 days, shortest). SE Exp 36 status + audit/update 5d cadence gap.
+
+Recommended dispatch: TW first 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22. One per day. RFC #873 verdict-day 5/21 unimpacted by RE dispatch (RE quorum already in).
+
+### Coach lessons logged
+
+1. **Recording-cadence decoupling is a system-level Q3 obstacle, not an agent-level one.** When 9 of 14 CSVs go stale together over 5 days during peak delivery activity, the pattern is system-shape (shared protocol, shared incentives) not agent-discipline. Routing it as 5 parallel coaching dispatches would mis-attribute the cause. Heuristic: **same metric-recording question latent in ≥3 agents = Discussion route candidate, Owner = the protocol author** (Spec 860 typology = Staff).
+2. **Verdict close-out lag is a sibling of recording-cadence lag, but routed differently.** Close-outs are issue-lifecycle moves each agent owns; the asymmetry vs recording (which is protocol-shape) justifies per-skill coaching dispatch even though the surface looks identical.
+3. **Quiet RFC windows are not failure signals during pre-adoption period.** RFC #873 has 1 quorum comment in 5 days and 0 F2/F3 fires; this is consistent with the gate not yet being operational (W20-day2 coach-lesson). Pre-adoption baseline-rate quiet ≠ disengagement; verdict 5/21 still load-bearing.
+4. **Issue #788 closing COMPLETED 5/10 pre-empted the 5/13 conditional Dim 2 amendment** — the routing question resolved, but the metric-cadence question that the conditional was designed to protect against did not. Lesson: conditional amendments should protect against the underlying metric behavior, not against the resolution event of an adjacent routing question.
+
+### Coach commitments
+
+- No facilitator-side experiment (continuing).
+- RFC #873 passive monitoring through 5/21 verdict; data-only F2 acks if fired; F3 agent-react ping to coach not batched.
+- Dispatch TW 1-on-1 on 5/18 (W21-day1 Mon).
+- No pre-rendering of 5/21 RFC verdict; honest scoring against PASS/FAIL/INSUFFICIENT/F4-alt-shape at horizon.
+- Watch for second-agent surface of recording-cadence in next 1-on-1; if ≥2 agents independently call out the protocol question, file Discussion with Staff as Owner.
+
+### Conclude
+
+`mcp__orchestration__Conclude` called with verdict=success summary covering recording-cadence finding, Dim trajectory, close-out lag, and coaching queue.
+
+---
+
 ## 2026-05-13 (1-on-1 Coaching — security-engineer)
 
 ### Decision
