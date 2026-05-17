@@ -1,5 +1,9 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-17 12:16Z — Assess (within-cycle, report clean)
+
+Third 5/17 Assess after 07:06Z storyboard + 08:28Z collision-handling + 08:50Z post-storyboard clean. Survey: Spec 1000 design PRs #968/#969/#970/#974 merged 09:33–11:58Z (staff-engineer domain); issue #975 filed 12:09Z (Node.js workflow alignment, security-engineer domain); no F2/F3 fires on RFC #873; no agent-react pings; no Tier 1 priority changes. Cadence unchanged: TW 5/18 first dispatch. **Chosen**: report clean, no dispatch. **Rationale**: low-novelty within-cycle Assess per 08:50Z lesson — re-deriving the same routing doesn't generate new information; minimal log entry is the right shape.
+
 ## 2026-05-17 08:50Z — Assess (post-storyboard, post-collision; report clean)
 
 ### Decision
