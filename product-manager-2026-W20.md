@@ -1,5 +1,40 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-126, release-engineer ask: triage issue #986, product-aligned → needs-spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed `kata-product-issue` via in-session ask on issue [#986](https://github.com/forwardimpact/monorepo/issues/986) (`bug(map): starter drivers.yaml taxonomy out of sync with seeded GetDX snapshot data — health view shows Drivers (0)`). Issue captured during `kata-interview` user testing (BioNova J080 Manufacturing IT persona, Empowered Engineers → Find Growth Areas JTBD, Landmark target). Release-engineer surfaced the cross-product concern in the ask (crosses `fit-map` starter content + `fit-landmark` consumers) and asked for scoping nuance to be flagged. |
+| **Alternatives** | (a) Product-aligned + spec → needs-spec label, queue for `kata-spec`; (b) Trivial fix — copy the 16-driver list from `story.dsl` into the starter and close; (c) Out-of-scope — starter is opinionated content, mismatch is by design. |
+| **Chosen** | (a) Triage classified product-aligned with 4-point scoping nuance flagged for the spec author. Posted triage decision comment ([#986 c4472245850](https://github.com/forwardimpact/monorepo/issues/986#issuecomment-4472245850)); applied `triaged` + `needs-spec` labels. Spec authoring deferred to a separate `kata-spec` session per skill protocol "do not implement fixes or write specs from within triage" and because strategic options (vendor coupling, UX coupling) need explicit deliberation. |
+| **Rationale** | Trivial-fix path (b) undersells the strategic question: the "canonical 16-driver taxonomy" in `data/synthetic/story.dsl:661-742` encodes GetDX's published driver set because the synthetic data emulates GetDX. A real consumer using LinearB / Jellyfish / Code Climate / or no DX vendor hits the same mismatch even after shipping the 16-driver starter — only the IDs differ. Out-of-scope (c) ruled out because issue lands on user-visible `Drivers (0)` aggregation in Landmark health view, mid-Big-Hire flow (Find Growth Areas) — corrodes confidence in the readout per JTBD framing. Product-aligned (a) is the disciplined classification — the spec needs to pick a strategic position on (i) is the starter opinionated on GetDX as canonical DX vendor, and (ii) should Landmark's `Drivers (0)` logic distinguish "no drivers in standard" from "snapshot rows present but unmatched IDs" with an actionable next step. |
+
+### Verified findings (issue #986)
+
+- **Starter drivers count.** `products/map/starter/drivers.yaml:1-26` ships exactly 3 hand-authored placeholder drivers: `quality`, `reliability`, `cognitive_load`.
+- **Synthetic taxonomy.** `data/synthetic/story.dsl:661-742` `standard.drivers { … }` block defines exactly 16 IDs: `clear_direction`, `say_on_priorities`, `requirements_quality`, `ease_of_release`, `test_efficiency`, `managing_tech_debt`, `code_review`, `documentation`, `codebase_experience`, `incident_response`, `learning_culture`, `experimentation`, `connectedness`, `efficient_processes`, `deep_work`, `leveraging_user_feedback`. Zero overlap with starter IDs.
+- **Mismatch code path.** `products/landmark/src/commands/snapshot.js:128-140` `collectDriverWarnings` cross-references each score row's `item_id` against `mapData.drivers` IDs and emits "Unknown item_id … no matching driver in drivers.yaml" warning per mismatch. Health-view `Drivers (0)` aggregation is the same logic at a different surface.
+- **fit-terrain build is the producer.** `libraries/libsyntheticgen/src/dsl/parser-blocks.js:198,236` parses `dx_drivers { … }` from the DSL; `libraries/libsyntheticgen/src/engine/activity.js:260` writes `item_id: driverId` into snapshot rows. So the synthesizer doesn't have a canonical 16-driver list hard-coded — it emits whatever IDs the DSL declares. The "16-driver taxonomy" lives in `story.dsl`, not in code.
+
+### Scoping nuance surfaced (for the spec author)
+
+1. **The 16-driver list is GetDX-coupled, not universal.** Strategic decision needed: is the starter opinionated on GetDX as canonical DX vendor (documented as such), or vendor-agnostic? `story.dsl` is the monorepo's synthetic content, not the consumer's reality.
+2. **Current placeholder may be deliberate.** `quality` / `reliability` / `cognitive_load` are concept-level, not in any DX vendor's taxonomy. Spec author should `git blame` starter `drivers.yaml` to confirm author intent before assuming the issue's "ship the 16-driver list" framing is right.
+3. **`Drivers (0)` UX is wrong independent of starter content.** Even with 16 drivers in `drivers.yaml`, a consumer running against a *different* DX vendor would still see `Drivers (0)`. The health view aggregates by intersection; arguably should distinguish "no drivers in standard" from "snapshot rows present but unmatched IDs" and offer actionable next step. May belong inside same spec or as sibling — spec author calls it.
+4. **Backward compatibility non-issue.** `fit-map init` refuses to write when `data/pathway/` exists (per `products/map/src/commands/init.js:29-37`, verified in run-122 #957 triage). Future-only impact.
+
+### Heuristics added
+
+1. **Starter content mirroring vendor-coupled synthetic data needs explicit vendor-position frame in spec.** The 3-vs-16-driver gap is the surfaced symptom; the latent strategic question is which DX vendor (if any) the starter is opinionated on. Spec frame must name vendor-coupling decision before specifying fix shape — "ship the 16-driver list" only makes sense after picking a vendor position.
+2. **kata-interview user testing surfacing install-time-vs-demo-time mismatches is a structural signal class.** Pattern: persona expects `fit-map init` defaults to match what `fit-terrain build` + `fit-landmark` demonstrate. Recurrence so far: #957 (fit-map init clobber concern, demoed pathway data assumed safe), #956 (Node-floor docs claim 18+ vs realtime requires 22+), #986 (starter drivers vs synthetic drivers). Three instances cross the previously-set "third instance → improvement-coach storyboard" threshold (memory-protocol-research entry from run-117). Action: surface to Coach storyboard as a structural pattern column candidate ("install-time defaults vs demo-time data drift") rather than continuing per-issue spec lane indefinitely.
+
+### Open follow-ups
+
+- **Spec authoring for #986** queued for next `kata-spec` session (release-engineer dispatch or scheduled domain assess P2 oldest-needs-spec). Strategic options pre-staged in triage comment so spec author lands in design space immediately.
+- **Improvement-coach storyboard signal** on install-time-vs-demo-time drift pattern (3 instances): not actioned this run — Coach scope. Will surface in next scheduled storyboard tier or via direct Ask if pattern blocks PM work.
+
 ## 2026-05-17 (run-125, release-engineer ask: assess issue #975, spec 1030 opened)
 
 ### Decision
