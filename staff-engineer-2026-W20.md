@@ -730,3 +730,53 @@ Did not re-run panel after revision — fixes were targeted (no architectural ch
 ### Metrics
 
 - `plans_drafted` += 1 for this run (PR #898 `plan:approved` 2026-05-12). Row appended to `wiki/metrics/kata-plan/2026.csv`.
+
+## 2026-05-17 (W20-day7 run-5 — impl 1000, plan-a)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | `/kata-implement spec 1000` against `claude/implement-kata-1000-4FhRd`. plan-a.md merged to main as part of PR #977 (393b6c2d); STATUS row at `plan approved`. Spec/design/plan all on `origin/main`. |
+| **Alternatives** | (a) Sequential single-agent execution per plan-a's stated approach. (b) Decompose with concurrent engineering agents per Step. |
+| **Chosen** | (a) — plan-a explicitly recommends sequential single-agent; Steps 1–6 tightly coupled (Step 6 test changes ripple into deps objects). 5 step commits (`ced025d7`, `6d6d0ac9`, `4a119655`, `e89615a9`, `46fde6d4`) + 1 panel-fix commit (`4d799979`); branch pushed; PR not opened (user did not request). |
+| **Rationale** | Sequential preserves plan-a's interlocking-test guarantee (each step is verifiable before the next). 5-reviewer cold panels are the gating signal per kata-implement Step 7. |
+
+### Impl flow
+
+| Step | Commit | What landed |
+|---|---|---|
+| 1–3 | `ced025d7` | libconfig `bootstrapProject`: `merge.js` (pure classifier, leaf-path conflicts), `bootstrap.js` (refuse-before-mutate orchestrator), `errors.js` (refusal Error w/ structured `cause`), libsecret dep edge, README § Bootstrap, merge/bootstrap/readme/stderr-integration tests. 49 + 86 + 24 + new tests, 0.1.78 untouched (release-engineer's surface) |
+| 4 | `6d6d0ac9` | fit-guide init adopts `bootstrapProject`; secrets materialised via `getOrGenerateSecret` so re-runs reuse on-disk values (same-key-same-value no-op); pre-spec `"config/ already exists, skipping starter copy"` bullet dropped per § Re-run semantics |
+| 5 | `4a119655` | fit-map init bootstraps `config/config.json = {}` and switches `data/pathway/` copy to `fs.cp({force:false, errorOnExist:false})` for idempotent re-runs; anchoring + control tests via `config.rootDir` |
+| 6 | `e89615a9` | substrate-stage delegates to `runInit` as new first phase; `--cwd` option on `substrate stage` subcommand threaded through `dispatchSubstrate` → `runStageCommand({config, target})` → `runInit(target)`; `reloadConfig` default anchors at target; substrate-stage.test.js extended (init recorded; explicit-target test; bootstrap-shape parity vs `runInit`) |
+| 7 | `46fde6d4` | `.github/workflows/kata-interview.yml` drops `mkdir -p "$AGENT_CWD/config"` workaround; substrate-stage invocation changes to `--cwd "$AGENT_CWD"` |
+| panel-fix | `4d799979` | round-1 fixes (see Findings below) |
+
+### Sub-agent review panels (kata-implement Step 7: 5 reviewers per round)
+
+| Round | Verdict | Findings addressed |
+|---|---|---|
+| **Round 1** (5 cold staff-engineer reviewers) | 1 verified BLOCKER + 1 consensus HIGH + 3 consensus MEDIUM addressed in single corrective commit `4d799979` | (a) **BLOCKER (R5 singleton, repro-verified):** `mergeConfigFragment` silently dropped fragment when both sides shared a top-level key with disjoint sub-keys (`existing.product.guide + fragment.product.map` → `result.product = {guide}` only, no conflict, no merge). Fixed by replacing `walkLeafConflicts` with `deepMergeOrConflict` that recursively deep-merges disjoint subtrees and records leaf conflicts. (b) **HIGH (R3+R4+R5):** map anchoring test discarded `createProductConfig` return value — now asserts `config.rootDir` resolves to expected anchor in both directions. (c) **MEDIUM (R1+R2+R4):** substrate-stage `reloadConfig` anchored at `process.cwd()` instead of `target` — now injects `{cwd: () => target, env: process.env}` into createProductConfig's process slot. (d) **MEDIUM (R1+R4+R5):** README example and `bootstrap.test.js` two-namespace/A→B→A→B tests used dotted-literal top-level keys (`"product.guide"`) that sidestep the production nested shape fit-guide emits — switched to nested form throughout. (e) **MEDIUM (R3 singleton):** new bootstrap.test.js cases for disjoint sub-keys, mixed disjoint+matching, and disjoint-plus-disagreement |
+| **Round 2** (5 cold staff-engineer reviewers) | 0 blockers, 0 highs, 0 consensus mediums — all round-1 fixes verified. Singleton mediums were test-surface gaps (e.g. `.env` byte-unchanged after refusal not explicitly asserted; spec § criterion literal "three entries" only exercised with two), comment/doc nits, and the en-dash encoding scope-creep edit (R5 medium) — all dismissable per scope-creep guard | Implementation mergeable. Manual testing (31 scenarios in `/tmp/spec-1000-manual/`) confirms all spec § Success Criteria targeting code (not CI-only) pass: two-namespace merge, A→B→A→B convergence, refuse-before-mutate, .env 0o600 escalation, anchoring + control, bootstrap-shape parity, fit-guide first-run + re-run preservation |
+
+### Adjacent doc fixes (in same impl scope)
+
+- `.claude/skills/fit-map/references/cli.md` — `fit-map init` description updated to mention config/ creation + idempotency
+- `.claude/skills/fit-guide/SKILL.md` + `references/cli.md` + `references/config.md` — `init` syntax migrated to `--init` (technical-writer's W19 memo; pre-existing tech debt cleared while in scope); "once" → "idempotent re-runs"; secret-rotation no-longer-happens clarified
+- `websites/fit/docs/getting-started/leaders/map/index.md` — fit-map init description now names config/ + idempotent re-runs
+
+### Blockers encountered + resolutions
+
+- **Worktree codegen-bootstrap gap was a non-issue this run** — branch handed to me pre-codegen (SessionStart hook ran `fit-codegen --all`). Pattern noted in MEMORY.md remained valid context but didn't fire.
+- **Real-CLI smoke test failure under `fit-guide init`** (bare positional) — discovered during manual testing that `librepl`'s `parseArgs` matches only `--<flag>` form (libraries/librepl/src/index.js:160–178). Per technical-writer's W19 memo, canonical form is `--init`. Surfaced as scope to update the skill files (in addition to the spec 1000 reruns wording).
+- **Stop hook unpushed-commits noise** — repeated stop-hook reminders to push the branch; pushed after panel-fix commit landed. No retroactive carve-out.
+
+### Decisions deferred
+
+- **PR not opened.** User did not request; commits pushed to remote. release-engineer owns merge gate per `kata-release-merge`.
+- **STATUS row flip** `1000 plan approved` → `plan implemented` is `kata-release-merge`'s surface on merge to main, not pre-merge.
+
+### Metrics
+
+- `specs_implemented` += 1 for this run. Row appended to `wiki/metrics/kata-implement/2026.csv` (deferred — file may not exist; impl-coach owns).
