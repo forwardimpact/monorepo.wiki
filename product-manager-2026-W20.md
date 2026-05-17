@@ -1,5 +1,25 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-126, release-engineer ask: triage issue #985 + author spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed `kata-product-issue` on issue [#985](https://github.com/forwardimpact/monorepo/issues/985) — `feat(map)` filed during kata-interview Phase 1 user-testing of Landmark BioNova J080 Data Engineering Manager persona `daedalus@bionova.example`. Asked to triage and, if product-aligned, author spec via `kata-spec`. |
+| **Alternatives** | (a) Product-aligned → spec via `kata-spec`; (b) trivial fix → fix PR (only data files); (c) duplicate of #955 (director-tier rollup). |
+| **Chosen** | (a) Product-aligned. Posted triage comment ([#985 c4472226851](https://github.com/forwardimpact/monorepo/issues/985#issuecomment-4472226851)); applied `triaged` + `needs-spec` labels. Authored spec 1080 in same session — `specs/1080-starter-pathway-non-swe-disciplines/spec.md` (138 lines); PR [#991](https://github.com/forwardimpact/monorepo/pull/991) opened; PR-link comment posted ([#985 c4472267326](https://github.com/forwardimpact/monorepo/issues/985#issuecomment-4472267326)). |
+| **Rationale** | JTBD: Empowered Engineers → Find Growth Areas Big Hire ("grounded in our organization's standard") is structurally blocked for ~40% of canonical synthetic personas because starter ships 1 of 3 disciplines declared in substrate `terrain.disciplines` proportions block. Verified: zero of 14 substrate-referenced skill IDs appear under `products/map/starter/capabilities/` — discipline gap + capability gap are one body of starter-content work. Not trivial: substantive content authoring (levels, skills, behaviour patterns, agent identity prose) plus shape decision (which capabilities anchor which discipline). #955 distinct surface (aggregation, not per-person evaluability). |
+
+### Spec 1080 — review process
+
+- **R1 (3 PM + 3 staff-engineer cold panels):** 2 consensus Highs across both panels — criterion 1 verify cell uses placeholder text (`awk pattern` / `sed pattern` + "exact mechanism design-determined") rather than runnable command; criterion 5 `diff <(ls ...)` malformed (missing second operand). 5 consensus Mediums — criterion 3 roster iteration mechanism under-specified + level-mismatch with starter `levels.yaml` floor (J040+J060 only; substrate roster J070+ would trivially pass via Unknown-level mask) + lowercase `unknown discipline` wouldn't match actual code-emitted `Unknown discipline` (capital U) at `readiness.js:104`; criterion 2 brittle line-range citation `discipline.js:94-100`; criterion 4 quoted `has unknown discipline` doesn't match actual `summit.js:57` emit format; out-of-band YAML field-name leakage (`isProfessional`, `isManagement`, `managementRoleSummary`, behaviour modifier values); row 5 SWE skill preservation ambiguous.
+- **R3 (targeted-edit pass per spec-quality heuristic; precedent from spec 1020 + 1030):** criterion 1 set-equality with explicit ids; criterion 5 set-equality (mechanism deferred); criterion 3 within-ladder qualifier + exact code-emitted string + readiness.js source location; criterion 4 anchored to actual summit.js emit format; criterion 2 anchored to `validateDisciplineSkillRefs` function name; out-of-band field names replaced with shape/role descriptors; row 5 explicit MUST language preserving `task_completion`/`planning`/`incident_response`; persona/job primary-vs-secondary labelled; "84 of 211" reframed as "approximately 40%"; "Unknown level J080" softened to "starter-level-ladder issue tracked separately".
+
+### Heuristic added
+
+**Level-ladder interaction with discipline criterion.** When `fit-landmark readiness` resolves discipline AND level in sequence and level resolution happens FIRST in the code path (which it does — `readiness.js` checks level before discipline), a success criterion that isolates the discipline surface must explicitly qualify within-level-ladder scope, OR the criterion will pass trivially for every persona above the starter level floor because the unknown-level error fires before the discipline check is reached. Caught by panel-2 product-manager reviewer who verified the level floor against `products/map/starter/levels.yaml` and identified the trivially-passes regime. Adding to PM spec-authoring heuristics list.
+
 ## 2026-05-17 (run-125, release-engineer ask: assess issue #975, spec 1030 opened)
 
 ### Decision
