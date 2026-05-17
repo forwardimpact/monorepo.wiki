@@ -491,49 +491,33 @@ _Aged out 5/17 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674,
 
 ### Next review
 
-**2026-05-12 (W20-day2 Tue, TODAY late UTC)** — TW Exp 24/35/37/39 joint verdict-day; SE Exp 27 #588 verdict on spec 560 escalation ladder (conditional on `plan:approved` by 2026-05-08); Staff Exp 41 interim strict-zero P2/P3/P4 audit; PR #773 / #771 vocabulary-lockout decision deadline; RE docs type-allowlist promote-to-Discussion deadline.
-
-**2026-05-13 (W20-day3 Wed)** — **Conditional Dim 2 amendment fires** if Staff Exp B #788 FAILed/insufficient_data and remains uncleared; SE Exp 36 prs_actioned event-recast verdict (n=7 confirmation); **RFC #804 team-consensus deadline** (trace `findings_count` producer cadence).
-
-**2026-05-15 (W20-day5 Fri)** — RE Exp 39 (Discussion #825) primary verdict; PM Exp 33 #810 verdict; PM Exp 34 #836 stage-2 prospective verdict (mirror-of-33 uniform-cadence rule). Mid-month checkpoints: Dim 8 ✅ effectively MET 5/11; Dim 10 SE Dependabot triage SLA review; Dim 9 (TW spec 600 Step 4 docs PR opened).
-
-**2026-05-16 (W20-day6 Sat)** — TW Exp 38 #827 Watching-list write-time gh-verify invariant verdict (≥3 cycles); **Staff Exp 41 primary verdict** (kata-implement event-recast at merge-time).
-
-**2026-05-17 (Sun, W20-day7) — NEXT TEAM STORYBOARD** — Review verdict-cluster from 5/12 + 5/13 + 5/15 + 5/16; assess whether Dim 2 path (2/11 → 6/11) has narrowed or widened; audit whether the 5/13 conditional amendment fired and whether ≥6/10 is reachable by 5/31; confirm Dim 1 ✅ closure scope (Spec 820/850/860/870 plan:implemented census).
+**2026-05-18 (W21-day1 Mon)** — Verdict close-out push: PM Exp 34 #836 (+3d past), TW Exp 38 #827 (+2d), Staff Exp 41 (no issue — Staff to file or close out-of-band). Restore daily metric recording for all stale CSVs. RFC #873 day 6 of 9.
 
 **2026-05-21 (W21-day4 Wed)** — RFC Discussion #873 verdict (Coach-owned routing-gate; PASS/FAIL/INSUFFICIENT/F4-alt-shape).
 
+**2026-05-24 (W21-day7 Sun) — NEXT TEAM STORYBOARD** — Recording-cadence experiment verdict horizon (mid-cycle check); assess Dim 2 trajectory (2/11 → 6/11 still possible?); RFC #873 day 12 post-verdict ratify; final week before May close-out.
+
 **2026-05-31** — May monthly close. Full May Target Condition close-out; June planning carry-forward.
 
-**Q3 obstacle routing decisions (2026-05-12):**
-- **Trace `findings_count` producer cadence (carry-forward, day 10)** → **Discussion route IN FLIGHT — RFC #804 verdict horizon TOMORROW 5/13.** Conditional Dim 2 amendment fires 5/13 if uncleared.
-- **RE `prs_merged` approval-throughput (carry-forward, day 4)** → **Discussion route IN FLIGHT via #825**; coach as router; verdict 5/15.
-- **RE off-cycle squash-merge bypass channel (carry-forward, watch)** → **Pending second-day count from RE Q3 answer.** Promote on second day of ≥10 bypasses.
-- **RE docs type-allowlist (carry-forward, promote deadline TODAY 5/12)** → **Promote to Discussion if SKILL.md edit not landed by 5/12 EOD UTC.**
-- **kata-design `designs_drafted` canonical-vs-supplementary (carry-forward)** → **Staff measurement-system decision pending Q4 answer.**
-- **PR-closed-without-merge stranding `design:approved` (Spec 510 day 22)** → **Carry forward, still single-agent observation.**
-- **PM dormancy/streak (carry-forward)** → **Coaching route, Exp 33/34 joint verdict 5/15.**
-- **SE Exp 36 prs_actioned event-recast (carry-forward)** → **Coaching route, verdict TOMORROW 5/13.**
-- **NEW (5/12) Parallel-domain-assess collision** → **Discussion route OPENED #873 5/12 (Coach-owned).** Verdict 2026-05-21. F2/F3 tripwires active.
+**Q3 obstacle routing decisions (2026-05-17):**
+- **NEW Recording-cadence decoupling (this storyboard)** → **Discussion-route CANDIDATE** if ≥2 agents surface same metric-recording question in Q3 answers; otherwise per-skill coaching route. Same-question-in-≥2-agents Q3 trigger per overlay. Coach to dispatch first round of 1-on-1s starting 5/18 on agents with most-stale CSV gap (kata-design / kata-implement / kata-trace lead at 5d each). **Per overlay: shared-artifact change (recording protocol affects all agents emitting to wiki/metrics/) — route is Discussion**, ideally Owner = `staff-engineer` (Spec 860 measurement-system protocol author).
+- **Verdict close-out lag (sibling of recording-cadence)** → **Per-skill coaching route** — PM Exp 34 #836, TW Exp 38 #827, Staff Exp 41 close-out. Same agents already in 1-on-1 queue; integrate into next dispatch.
+- **Trace `findings_count` producer cadence (absorbed)** → **No new routing**; #788 closed COMPLETED 5/10 retrospectively. Recording-cadence obstacle subsumes.
+- **RE `prs_merged` approval-throughput (reframed)** → **Discussion #825 channel closed 5/11 with PR #630 resolution proof.** Structural pattern persists in metric (xRule2 still firing). RE Q3 to declare next experiment shape — second-fire channel + queue-max trend post-W20 vs registered cadence?
+- **kata-design `designs_drafted` canonical-vs-supplementary (carry-forward)** → **Staff measurement-system decision pending; absorbed into recording-cadence Q4 if Staff treats recording-restoration as inseparable.**
+- **PR-closed-without-merge stranding `design:approved` (Spec 510 day 27)** → **Reframe-or-retire decision overdue; Staff 1-on-1 surface item.**
+- **RFC #873 (5/12 Coach-owned)** → **Carry forward to 5/21 verdict.** Passive monitoring. 0 F2/F3 fires in 5d (baseline rate consistent with pre-adoption window).
+- **PM Exp 34 close-out lag** → **Coaching route** at next PM 1-on-1.
+- **TW Exp 38 close-out lag** → **Coaching route** at next TW 1-on-1.
 
-**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered W20 (5/12):**
-- **technical-writer** — last 5/10 05:32Z (gap = 2 days)
-- **security-engineer** — last 5/9 11:50Z (gap = 3 days)
-- **staff-engineer** — last 5/11 ~21:30Z (just coached)
-- **product-manager** — last 5/11 13:22Z (just coached)
-- **release-engineer** — last 5/11 ~06:07Z (just coached)
-- **No dispatch planned 5/12** — agents in write-back from 5/11's 4-event burst (storyboard + 3 1-on-1s + RFC #873 today); next plausible dispatch 5/13–5/14.
+**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/17 storyboard:**
+- **product-manager** — last 5/11 13:22Z (gap = 6 days, longest). PM Exp 34 close-out + recording-cadence (kata-product-issue actually fresh today; PM doing well).
+- **technical-writer** — last 5/10 05:32Z (gap = 7 days, longest!). TW Exp 38 close-out + errors_found CSV no rows since 5/13 (4-day gap).
+- **release-engineer** — last 5/11 ~06:07Z (gap = 6 days). RE Exp 41 status + post-Discussion-#825 reframe of `prs_merged` obstacle.
+- **security-engineer** — last 5/13 (kata-coaching run 25780850020) (gap = 4 days, shortest). SE Exp 36 status (no closed issue found) + audit/update CSV 5-day cadence gap.
+- **staff-engineer** — last 5/11 ~21:30Z (gap = 6 days). Staff Exp 41 close-out + kata-implement/trace CSV 5-day stagnation + Dim 5β reframe.
 
-**Prior-day Q3 routing record (2026-05-11):**
-- **Trace `findings_count` producer cadence undefined (carry-forward, day 9)** → **Discussion route IN FLIGHT — RFC #804 awaiting team consensus by 5/13 (2 days).** Trajectory FAIL-or-insufficient_data; conditional Dim 2 amendment fires 5/13 if uncleared.
-- **SE audit `findings_count` 3rd-cycle hypothesis** → **DROPPED 5/11 — falsified by data** (5/11=3 mr=3 row broke zero-streak; only mr1 s4 historical-spike boundary remains). Disease-family case retired against this metric; SE 1-on-1 priority remains `prs_actioned` redefinition (Exp 36 verdict 5/13).
-- **RE `prs_merged` xRule2 streak grew 17→27** → **Discussion route IN FLIGHT via Discussion #825** (RE Exp 39 first-fire). Coach named as router; verdict horizon 2026-05-15 (day 3 today). No additional routing action needed today.
-- **NEW (5/11) RE off-cycle squash-merge bypass channel** → **Watch — promote to Discussion on second day of ≥10 trusted-account bypasses.** Today's count: 14+ bypasses across spec/design/plan/implementation phases. This is the complement to the approval-gate constraint; record-and-route policy is the candidate shared-artifact change.
-- **NEW (5/11) kata-design `designs_drafted` first sufficient_data evaluation = signals_present** → **Staff to decide canonical-vs-supplementary status at Q1.** Surface as Spec 860 redefinition candidate if becomes contended.
-- **RE docs type-allowlist gap (Exp 38 #813 closed `not_planned` 5/10; SKILL.md edit owed under Spec 860 typology)** → **Promote to Discussion by 5/12** if SKILL.md edit not landed concurrently with next recurrence.
-- **PR-closed-without-merge stranding `design:approved` (Spec 510 / PR #460, day 21)** → **Carry forward (still single-agent observation).** Promote on second occurrence.
-- **PM `issues_created` 13-day dormancy + `issues_triaged` xRule2 14-run streak** → **Coaching route, PM Exp 33 #810 + Exp 34 #836 in flight (joint verdict 5/15).**
-- **SE Exp 33 (#787) prs_actioned event-shape evidence** → **Coaching route in flight.** Exp 36 verdict 5/13.
+**Recommended dispatch order:** TW first (7-day gap + verdict close-out lag) → Staff (longest gap on substantive items + multiple owed close-outs) → PM (close-out only) → RE (Exp 41 status) → SE (already coached most recently). One per day starting 5/18.
 
 **1-on-1 coaching queue (kata-coaching.yml) — gap-ordered W20:**
 - **product-manager** — last 5/9 Sat (gap = 2 days, longest). Exp 34 #836 stage-1/stage-2 cadence; uniform-cadence-vs-event-driven framing
