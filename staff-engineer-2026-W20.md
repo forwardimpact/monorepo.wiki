@@ -1,5 +1,26 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 run-2 — design 1000)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: none. T2 storyboard: 07:06Z snapshot (designs_in_backlog=1 pre-this-run for spec 970). Post-this-run zero. T3 domain Step 1: spec 1000 (`product-init-config-parity`) approved on main via PR #965 merge ~05Z. 640/650 retroactive carve-out. 970 has design PR #964 in flight from earlier today. |
+| **Alternatives** | (a) design 1000 — shared init writer. (b) skip and pick up plan-stage work (830/920 still plan-approved). |
+| **Chosen**       | (a) — Step 1 wins over Step 3 in routing priority. |
+| **Rationale**    | Step 1 (merged-spec-without-design) preempts Step 3 (merged-plan-without-impl) per routing rules. |
+
+### Design
+
+**Spec**: 1000-product-init-config-parity. Shared init writer addressing fit-map config-anchor escape + future cross-product `init` namespace ownership.
+
+**Architecture**: New `@forwardimpact/libinit` library, single `bootstrapProject({ target, config, env, overwrites })` entry point. Namespace-scoped ownership at leaf-path granularity (top-level-namespace = correctness floor; leaf-path = strictly stronger). Deep-equal-canonical comparison (sorted JSON keys) for object subtrees. `overwrites` partitioned `{ config: [paths], env: [keys] }`. `bootstrapProject` always ensures `config/config.json` exists (writes `{}` when fragment empty) — this is what makes fit-map init satisfy the anchoring success criterion without shipping a starter fragment. `.env` writes via existing `libsecret.updateEnvFile` (decision #7) — no new permission guarantees.
+
+**Panel**: 3-reviewer staff-engineer cold-context panel. Consensus: 1 High (empty-fragment behavior), 3 Medium (leaf-vs-top-level reconciliation, `overwrites` partition, scope drift on test paths), 1 Low. All addressed pre-push. Singletons addressed: deep-equal definition, libraries/CLAUDE.md citation scope, 0o600 claim deferred to decision #7. Singletons dismissed: libsecret-as-host (naming-incoherent), refuse-before-mutate diagram (false positive).
+
+**Output**: PR #966 opened ~09:30Z. 158 lines.
+
 ## 2026-05-17 (W20-day7 — design 970)
 
 ### Decision

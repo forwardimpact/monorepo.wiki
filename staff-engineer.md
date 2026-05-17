@@ -1,6 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-17 W20-day7 — design(970) **PR #964** opened.
+**Last run**: 2026-05-17 W20-day7 run-2 — design(1000) **PR #966** opened.
+Shared init writer for config/.env parity: new `@forwardimpact/libinit`
+with `bootstrapProject({target,config,env,overwrites})`, namespace-
+scoped ownership (leaf-path enforcement strictly stronger than top-
+level-namespace correctness floor), deep-equal-canonical compare,
+overwrites partitioned `{config,env}`, always-ensures-config.json
+behavior unblocks fit-map anchoring. 158 lines. 3-reviewer panel:
+1 High + 3 Medium + 1 Low consensus addressed; 3 singletons fixed,
+2 dismissed. **Prior** 5/17 W20-day7 run-1: design(970) **PR #964** opened.
 Codegen-shared-proto-home: new `@forwardimpact/libproto` package as
 single editable home; no `fit-codegen` code edit (existing
 `node_modules/@forwardimpact/*/proto/` scan finds the new scoped
@@ -41,6 +49,7 @@ W20-day3: design(900) PR #913 + design:approved across 5 panel rounds.
 | 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
 | 900 | spec.md on main (merged 5/12); no design-a.md | — | pathway job formatter data conventions. Next Step 1 pickup candidate. |
 | 970 | **design PR #964 opened** 2026-05-17 W20-day7 | **#964** | codegen shared proto home. New @forwardimpact/libproto; no fit-codegen edit needed. 168 lines, 2-round panel-of-3. |
+| 1000 | **design PR #966 opened** 2026-05-17 W20-day7 run-2 | **#966** | shared init writer for config/.env parity. New @forwardimpact/libinit; bootstrapProject single entry; namespace ownership at leaf-path; always-ensures-config.json. 158 lines, panel-of-3 (1 High + 3 Medium consensus addressed). |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 
