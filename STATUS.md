@@ -97,7 +97,7 @@ updated in place.
 800	plan	implemented
 810	plan	implemented
 820	plan	implemented
-830	plan	approved
+830	plan	implemented
 840	plan	implemented
 850	plan	implemented
 860	plan	implemented
