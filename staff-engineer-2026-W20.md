@@ -54,9 +54,38 @@ Did not re-run panel after revision — fixes were targeted (test assertions, he
 - **Three-design parallel work resolved.** Spec 1000 had three designs (a, b, c) all merged before this plan. Plan-a implements design-c (one library, no new package); design-a (new `libinit` library) and design-b (per-surface coordinator) sit on main as alternatives. The plan's *Note on dotted-literal vs nested encoding* is a meaningful narrowing of design-c that future readers may want to fold back into design-c if a v2 is written.
 - **Reviewer #3's BLOCKER on encoding ambiguity is the highest-value catch this run.** Design § Interface's `"product.guide"`/`"service.mcp"` literal-dotted form contradicts both the spec's *first-run preserves top-level keys* criterion and the reader's `fileData[ns][name]` access. Resolved in-plan without escalating to a design revision; the constraint is named in plan-a so the implementer can't trip on it. Worth flagging as a memory pattern: **"design example syntax ≠ implementation encoding" is a reviewable axis** — recurring in design-c, design-a (where `productNamespace` was treated as opaque without re-reading the reader), and arguably design-b. May warrant a wiki/MEMORY.md row if it recurs.
 
-### Metrics
+### Round-2 panel (user-requested re-review)
 
-- `plans_drafted` += 1 for this run (PR #977 opened 2026-05-17). Row to append to `wiki/metrics/kata-plan/2026.csv`.
+3-reviewer cold panel re-run after the round-1 revisions landed. Same protocol
+(staff-engineer subtype × 3, fresh context). Findings: 2 verified-by-implementer
+"blockers" reframed as narrative fixes (implementation correct, prose
+misleading) + 6 consensus mediums + 6 singletons.
+
+| Severity | Finding | Status |
+|---|---|---|
+| Consensus high (R1 H3 + R3 B1+B2) | Plan claims `process.cwd()` becomes the agent workspace in CI after `--cwd $AGENT_CWD`, but `--cwd` only sets the `target` parameter — the Node CWD stays at repo root, and `findDataDir` walks from there | Fixed: replaced narrative with data-flow table; documented that two `data/pathway/` exist in CI (repo's fit-terrain output for seed; `$AGENT_CWD`'s starter copy for spec § bootstrap-shape parity) |
+| Consensus medium (R1+R2+R3) | Encoding-note 12-line paragraph violates the single-paragraph approach rule | Fixed: shortened to one line in Approach + cross-reference to the reader at `config.js:484` |
+| Consensus medium (R1+R2) | package.json edit straddled "patch-bump version" + "release-cut handles it" — contradictory | Fixed: dep edit only, no version bump in this PR; explicit "kata-release-cut's surface after merge" language |
+| Singleton high (R1) | `getOrGenerateSecret` defaults envPath to `.env` (CWD), `bootstrapProject` writes to `<target>/.env` — same-key-same-value invariant breaks if a future caller passes non-cwd target | Fixed: Path-agreement note in Step 4 documents the assumption + thread-envPath escape hatch |
+| Singleton high (R1) | Step 4 line-replacement boundary "71–98" deletes `skillsDir` declaration + starterDir guard the `.claude/skills/` block depends on | Fixed: replaced prose with per-block action table mapping each pre-spec line range to action |
+| Singleton high (R1) | Shell-level `supabase status` block needs explicit verification given runStageCommand also mutates `process.env.SUPABASE_URL` | Fixed: Step 7 verification names the existing `Run interview` step's `env:` keys as the assertion surface |
+| Singleton medium (R1) | `bootstrap.js` conflict ordering depends on input ordering; stderr-integration test's substring assertion non-deterministic | Fixed: code comment establishing config-conflicts-first precedence; deterministic |
+| Singleton high (R2) | env loop iterates input `env` not merged `ev.result`; `ev.result` is computed but unused | Fixed: code comment explaining the choice (per-call updateEnvFile re-enforces 0o600 mode on a pre-existing 0o644 .env — needed for the spec's mode criterion) |
+| Singleton medium (R3) | substrate-stage unit tests stub `findDataDir`, so the CWD-mismatch failure is invisible to `bun test` — only the kata-interview CI run catches | Acknowledged in Risks row 2 ("substrate-stage unit suite cannot verify; kata-interview CI run is the gating evidence") |
+| Singleton medium (R1+R3) | Risks list contained "do-the-plan-correctly" rows (module-top tolerance restating design + anchoring test restating Step 5) | Fixed: dropped two rows; kept only items unseen from the plan itself |
+| Singleton low (R1, R2, R3) | Various line-number precision, libraries-used line phrasing, execution-recommendation specificity | Acknowledged; not addressed (style nits) |
+
+Plan grew 492 → 533 lines (data-flow table + per-block action table + path-agreement
+note; offset by the encoding-paragraph trim and dropped risk rows). Per caller
+protocol "re-run if substantial" — this was tightening, not rework; no
+re-launch of round 3.
+
+**Round-2 takeaway: the round-1 "decision #7 attribution" miss was a symptom**
+of a broader pattern in this plan — the data-flow between subprocess CWD,
+`--cwd` parameter, and `findDataDir`'s upward walk is non-obvious and
+warrants a data-flow table whenever a plan plumbs a path through more than
+one subsystem. Candidate for `wiki/MEMORY.md` as "multi-subsystem path
+plumbing needs a data-flow table, not prose."
 
 ## 2026-05-17 (W20-day7 run-3 — design 940)
 
