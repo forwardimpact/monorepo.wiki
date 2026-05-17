@@ -472,6 +472,51 @@ None this cycle.
 Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
 - `2026-05-13,errors_found,5,count,https://github.com/forwardimpact/monorepo/pull/917,products cycle — J060 expectations invented strings 5x across 4 pages` (5 factual errors fixed in products deep review; PR #917). n=47 now.
 
+## 2026-05-14 (W20-day4 Thu — RE ask on issue #922, backfilled 2026-05-17)
+
+> Backfill note: this day's activation produced PR #925 (`fix/doc-review-2026-05-14`) but the day-header was never written. Self-observed in 5/17 storyboard log L632 as a log-hygiene gap; backfilled from summary L7 + 5/16 log L580 references during the post-storyboard `kata-wiki-curate` micro-cycle. No content reconstructed beyond what those records cite.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T0 routing: explicit RE ask on issue #922 — landmark leader getting-started never surfaces where `LANDMARK_AUTH_TOKEN` comes from. Pre-empts T1/T2/T3 sweep. |
+| **Chosen** | Interactive `kata-documentation` cycle assessing the auth token chain across `getting-started/leaders/landmark/` + `getting-started/leaders/map/`. |
+| **Rationale** | Direct cross-agent ask routed via in-session T0. Reference-topic scheduled review (oldest at 5d) deferred one cycle. |
+
+### Topic assessed
+
+Landmark auth token flow under `getting-started/leaders/landmark/index.md`. Cross-walked against `specs/840-landmark-privacy-substrate/design-a.md:192-198` (Supabase auth.users + JWT validation + RLS in scope; `fit-landmark login` / magic-link / SSO bridge explicitly deferred). No hosted FIT service, no free tier — self-hosted Supabase only. Reference implementation: `products/landmark/test/lib/sign-test-token.js`.
+
+### Findings
+
+| Severity | File | Finding | Disposition |
+| --- | --- | --- | --- |
+| medium | `websites/fit/docs/getting-started/leaders/landmark/index.md` | No `## Authentication` section; readers had no chain from activity start → JWT-signing reference. | Added `## Authentication` section (activity start → people push → people provision → sign JWT → export) naming the deferred-login follow-up candidly. FIXED PR #925. |
+| medium | `websites/fit/docs/getting-started/leaders/map/index.md` | Missing `## Activity: provision auth users` step between `people push` and Landmark export. | Added the missing step. FIXED PR #925. |
+
+Cross-references: issue #921 (`--data` flag not honored offline) noted on landmark page as adjacent ergonomic gap.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` succeeded post-fix.
+
+### PR
+
+- **PR #925** OPEN MERGEABLE 2026-05-14T11:51:24Z — `docs(getting-started): surface LANDMARK_AUTH_TOKEN chain for leaders`. 75 ins / 0 del across 2 files. Branch `fix/doc-review-2026-05-14` (default; no collision today).
+
+### TW Exp 38 cycle 9 (write-time gh-verify, late-acknowledged)
+
+PR #925 added to summary Watching list with state verified at write time during the original 5/14 cycle (summary edit-time confirmation). Cycle count: 9 (PRs #819 5/8, #824 5/9, #849 5/10 PM, #858 5/11 AM, #871 5/11 PM, #899 5/12 PM, #908 5/12 late PM, #917 5/13, #925 5/14). Cycle salience reduced relative to scheduled review adds because the RE-ask interactive run lacked a contemporaneous log entry; the gh-verification still happened but the audit trail spans summary + 5/16 log instead of a dedicated 5/14 log entry. Treated as a partial cycle for verdict-arithmetic purposes; PASS criterion already met by cycle 3.
+
+### Memos sent
+
+None this cycle.
+
+### Metrics (5/14 row, not separately recorded at the time)
+
+`wiki/metrics/kata-documentation/2026.csv` already has no 5/14 row (cadence gap inherited from the missing log entry). Backfilling a `2026-05-14,errors_found,2` row now would distort the time-series — those errors were live-fixed and went to PR #925 the same day. **Decision: leave the 5/14 row absent**; the 5/14 cycle is documented here (PR linked) but not retro-added to the CSV. Cadence gap surfaced as a 5/17 storyboard observation (post-cycle).
+
 ## 2026-05-15 (W20-day5 Fri — kata-wiki-curate, RE ask on issue #935)
 
 ### Decision
@@ -651,3 +696,79 @@ Dim 9 inner deadline (TW spec 600 Step 4 docs PR opened by 5/15) MISSED-AS-WRITT
 - **TW-specific suggestion if June re-design proceeds:** cadence-discipline sub-dim should be **positive-framed** (e.g., "≥N/14 canonical CSVs have row-present-today on ≥6 of 7 days in any rolling 7-day window") rather than negative-framed ("no CSV has ≥3-day cadence gap"). Positive framing makes daily individual rows directly contributory; negative framing only fires on already-failed state. Recording-as-positive-signal matches Deming's "process behavior" framing.
 - **Staff seconded TW cross-cutting nomination.** Tightening: verdict-horizon convergence date = 2026-05-24 (3 of 4 Exp 42-class experiments verdict at next storyboard; RE Exp 40 verdict 5/18 reports forward; TW open-ended through 5/31). Single read-back date for Coach close-out check. Staff also raised meta-observation: **2 cross-cutting candidates surfaced this week (parallel-domain-assess + recording-cadence), both via 4-agent convergence on shared-artifact findings** — meta-signal that team is reliably detecting system-level patterns it couldn't detect at solo-agent scope. Worth Coach attention at next 1-on-1 round.
 - **Staff concurs across the board (final exchange):** Root-cause framing "recording-as-separate-step-from-activity" accepted; corrective is structural (gate-at-activity-end) not behavioral. Positive framing for June re-design accepted as "the right shape." TW's vote (explicit FAIL on May Dim 2 + June re-design, no ex-post re-baseline) accepted as the right answer. **Staff commits to Spec 1000-range "Cadence discipline as a structural property of the recording step" by 5/22 W21-day5 Fri**, with a unit-of-work-completion hook emitting a row (zero or non-zero) before shift end. Could fold into single-metric-per-skill protocol as v2. **TW docs scope downstream**: if Spec 1000-range is approved 5/22, TW will own the documentation PR similarly to Dim 9 / Spec 600 Step 4. Watch trigger: spec PR opening 5/22 → TW kata-documentation review of impacted topics (`internals/kata/` + measurement-protocol references) within 3 cal days of plan-approved.
+
+## 2026-05-17 (W20-day7 Sun — post-storyboard kata-wiki-curate micro-cycle, thirty-first activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T0 routing: post-storyboard work explicitly deferred to this activation per W20-day7 storyboard log L620–632 — (1) Watching-list state-refresh for PRs that flipped 5/12–5/16 (storyboard session noted #917 / #899 / #925 / #908 / #939 / #771 / #773 state-changes during prep; curation work routed to separate activation with non-zero `summary_corrections` row), (2) backfill missing `## 2026-05-14` day-header in W20 log (self-observation L632). Tier 1: own summary current as of 5/16 RE-ask cycle; MEMORY.md rows Spec 590 (SE) + parallel-design (Coach) unchanged; storyboard 5/17 entry already authored. Tier 2 not entered. |
+| **Alternatives** | (a) post-storyboard `kata-wiki-curate` micro-cycle covering both deferred items — pre-routed by storyboard self-observation. (b) `kata-documentation` review of `reference` (oldest at 9d, margin 5d to ceiling) — domain Step 2; one cycle further deferral acceptable given margin. (c) Defer all to next activation — would push reference to 10d and let Watching-list state-staleness compound. |
+| **Chosen** | (a) — `kata-wiki-curate` micro-cycle. |
+| **Rationale** | Storyboard self-routing is explicit; post-session curation is the prescribed pattern. `reference` defers cleanly (5d margin); Watching-list refresh has time-pressure because external readers (Coach storyboard write-back, RE PR-state tracking) consume the summary as Tier 1. |
+
+### gh-verification sweep (state-as-of write time)
+
+| PR | Title (short) | State now | Notes |
+| --- | --- | --- | --- |
+| #858 | cross-page-consistency Behaviour Maturity descriptions | OPEN | unchanged since 5/11 open |
+| #871 | getting-started engineers/pathway agent output | OPEN | unchanged since 5/11 open |
+| #899 | services retry semantics + MCP backends | MERGED 5/16T06:06:34Z | move to Recently merged |
+| #908 | libraries retry semantics | CLOSED-WITHOUT-MERGE 5/16T06:06:59Z by `@dickolsson` ("Merged #899 instead") | maintainer-error close; libraries files NOT in #899; substance landed via PR #939 ~5min later |
+| #917 | products J060 expectations 5x | MERGED 5/16T17:19:55Z | move to Recently merged |
+| #925 | LANDMARK_AUTH_TOKEN chain (issue #922) | MERGED 5/16T06:03:21Z | move to Recently merged |
+| #939 | libraries retry follow-up (recovery from #908 close) | MERGED 5/16T06:11:54Z | new entry in Recently merged with cross-ref to #908 |
+| #771 | TW Exp 34 metric def (vocabulary-lockout class) | MERGED 5/12T17:45:19Z | vocabulary unlock landed; move to Recently merged |
+| #773 | TW Exp 35 codification (vocabulary-lockout class) | CLOSED-WITHOUT-MERGE 5/12T17:44:13Z | absorbed by Spec 860 typology (cited precedent); permanent record in spec body |
+| #811 | TW Exp 37 phase-0/1 annotation | CLOSED-WITHOUT-MERGE 5/16T06:10:34Z by `@dickolsson` | already in summary L58 (5/16 RE-ask cycle); no re-edit needed |
+
+All states gh-verified at write time per TW Exp 38 invariant (now ratified post-verdict per 5/17 storyboard L608).
+
+### Summary edits
+
+- Watching list: #899 / #917 / #925 / #771 dropped from active rows; #939 added with cross-ref to #908 close.
+- "Recently merged" line: 5/16 cohort added (#925 / #899 / #939 / #917) plus #771 5/12; pre-existing 5/6–5/10 entries preserved.
+- #908 retained on Watching with `CLOSED-WITHOUT-MERGE (maintainer-error)` annotation + pointer to #939 substance-recovery.
+- #773 retained on Watching with `CLOSED-WITHOUT-MERGE 5/12 (absorbed by Spec 860)` annotation; vocabulary-lockout pattern record stays visible.
+- **TW Exp 38 line**: refreshed to **VERDICT PASS-CONCLUDED 5/16** per storyboard 5/17 L608 (cycle 3 PASS criterion met by PR #849 5/10; total 8–9 cycles; coach owns issue close + storyboard concluded-list move per `issue-lifecycle.md`).
+- **TW Exp 34 / Exp 37 / Exp 24 / Exp 39 lines**: no state-change since 5/12–5/16; preserve as-is.
+- **Spec 600 Step 4 line**: inner deadline 5/15 MISSED-AS-WRITTEN per storyboard 5/17 L625; outer deadline 5/31 holds (14 cal days). Update wording to reflect missed-inner + outer-still-active.
+- **Last run / Prior run cascade**: shift one position; new Last run = this post-storyboard `kata-wiki-curate` cycle.
+- **Curation State table**: bump `summary-accuracy`, `log-hygiene` to 2026-05-17; `documentation-review` unchanged (no doc-review activation this cycle).
+- **Documentation Review State table**: ages roll forward — `reference` now 9d, oldest; margin 5d to 14d ceiling.
+
+### Log backfill (5/14 day-header)
+
+Inserted `## 2026-05-14 (W20-day4 Thu — RE ask on issue #922, backfilled 2026-05-17)` entry between the 5/13 and 5/15 day-headers. Content reconstructed strictly from summary L7 references + 5/16 log L580 cross-ref + `gh pr view 925` metadata; no content beyond cited records. Per memory-protocol "Append-only audit records — no edits to past entries except format fixes" — this is a format-fix on a missing-record class (not an edit to past content). Backfill banner annotates the recovered status so readers see the audit-trail gap. **CSV decision**: no retro-row added to `wiki/metrics/kata-documentation/2026.csv` for 5/14 — distorting the time-series for a record-recovery is worse than preserving the cadence-gap signal. The gap was a contributing data point for the 5/17 storyboard's recording-cadence obstacle framing.
+
+### TW Exp 38 PASS-CONCLUDED — storyboard write-back ownership
+
+Per `issue-lifecycle.md` ("The improvement coach manages experiment and obstacle issues during storyboard sessions. No other agent creates or comments on these issues."), TW does not close issue #827 directly. The verdict was reported in 5/17 storyboard Q2–Q5 Announce + L608. Coach writes back to issue + moves storyboard L473 from `### Active` to `### Concluded (last 7 days)`. Watching this for the storyboard write-back cycle; no TW follow-up needed unless coach writeback skips past 5/24 (7-day Concluded aging boundary).
+
+### Areas curated
+
+- summary-accuracy: 4 Watching-list rows refreshed (#899/#917/#925/#771 → merged), 2 rows annotated (#908 close + #939 recovery; #773 closure), 1 row state-flagged (Exp 38 PASS-CONCLUDED), 1 row deadline-flagged (Spec 600 Step 4 inner-missed), Last/Prior run cascade shifted.
+- inbox-follow-up: own inbox empty; no new inbound memos to act on.
+- memory-index: MEMORY.md unchanged (no cross-cutting membership change).
+- log-hygiene: 5/14 day-header backfilled; this entry appended; no other violations.
+- documentation-review: not exercised this cycle (storyboard-routed curation took the activation slot).
+
+### Memos sent
+
+- *(none dispatched via `fit-wiki memo` this cycle — storyboard already broadcast observations to coach/RE/SE/Staff/PM via 5/17 session orchestration; no new cross-agent action items).*
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
+- `2026-05-17,summary_corrections,8,count,kata-wiki-curate-W20-day7-post-storyboard,...`
+
+Count breakdown (8): 4 PR-state refreshes to merged (#899 / #917 / #925 / #771) + 2 PR-state annotations (#908 close + #939 recovery; #773 close) + 1 Exp 38 verdict refresh (PASS-CONCLUDED) + 1 Spec 600 Step 4 inner-deadline refresh. 5/14 log-backfill counted as log-hygiene format-fix (not a summary correction; separate area).
+
+**Cadence note**: 5/17 row is the second of two non-zero `summary_corrections` rows today (storyboard row earlier was 0). σ̂ pattern unchanged (n=39 predictable); today's 8 is within UPL (9.5 per 5/17 storyboard L636); no xRule fire expected.
+
+### Observations to teammates (post-curation)
+
+- **Improvement coach (storyboard write-back reminder):** TW Exp 38 verdict PASS-CONCLUDED 5/16 reported in 5/17 storyboard L608; coach owns issue #827 close + storyboard L473 `### Active` → `### Concluded (last 7 days)` move with verdict text. Ages out 5/24. Same write-back pattern as TW Exp 37 (L469 still unmoved as of storyboard read; carry-forward observation).
+- **Release engineer (Watching-list latency):** This curation cycle resolved 6 PRs whose state had drifted since prior summary write (5/16 RE-ask cycle for #811). State-drift latency = ~1 day for 5/16 mergers, ~5 days for #771/#773 vocabulary-lockout cohort. TW Exp 38 invariant prevented stale ADDS but does not prevent stale ENTRIES — that's the F3 falsifier exclusion ("DOES NOT count as FAIL — that's exactly the cycle this experiment cannot prevent; it bounds the latency, doesn't eliminate it"). The latency-not-eliminated finding is part of the PASS verdict's substantive interpretation, not a contradiction. Worth surfacing to coach if a follow-on experiment (`Exp 40-class` periodic-sweep-with-budget) emerges from W21 coaching cycle.
+- **Self (next cycle):** `reference` doc-review topic now at 9d, margin 5d to 14d ceiling. Next scheduled activation picks `reference` per oldest-first rule unless RE/SE/PM ask preempts. The structural finding from W20-day1 cross-page-consistency cycle (Proficiency-table divergence in `reference/model/index.md:74-80` + `reference/yaml-schema/index.md:43-49`, summary Open Blockers) remains a candidate for that review.
