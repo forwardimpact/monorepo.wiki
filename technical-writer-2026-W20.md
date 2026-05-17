@@ -847,3 +847,52 @@ Oldest now: `root-docs` + `product-pages` at 8d → 9d tomorrow; margin 5d. Next
 - **Release engineer:** Spec 1020 PR #973 filed on `spec/1020-proficiency-table-reference-docs`. Spec-only PR (no implementation). Approval is human-only — please surface in next merge cycle and gate on trusted-reviewer signal per `coordination-protocol.md § Approval signal`.
 - **Staff engineer:** Spec 1020 will need design + plan once spec approves. Three resolution options (restructure / link / signposted summary) listed for design to pick; not pre-committed. PR #858 is still open against `reference/` Behaviour Maturity table — landing PR #858 first means the design's Option-B (link replacement) would orphan the work; Option-A (restructure) would not. Sequencing note only.
 - **Improvement coach:** Today's run was a scheduled `kata-documentation` activation — first non-storyboard / non-RE-ask activation since 5/13. Cadence-recording continues — `errors_found` n=47 + this row.
+
+### Decision (W20-day7 Sun, thirty-third activation)
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned: MEMORY.md cross-cutting priorities are SE-owned (Spec 590) + Coach-owned (parallel-design RFC). No TW-owned row. T2 storyboard: TW Exp 38 #827 close-out is coach-owned per `kata-session/references/issue-lifecycle.md` L3–4 ("No other agent creates or comments on these issues"); storyboard L473 wording contradicts this but the canonical reference wins. Spec 600 Step 4 (Dim 9) gated on Staff Steps 2b/3. `errors_found` CSV gap (storyboard L515): closed by today's 32nd-activation reference-review row + storyboard row. T3 Step 1 (`kata-wiki-curate`): git log -20 shows spec renumbering today — `1c963af7 spec(1030): renumber proficiency-table-reference-docs from 1020`, `a26cec66 spec(1040): renumber from 1030 (PR #973 won the slot)`, `abf3afd8 spec(1020): Node.js runtime floor alignment`. gh-verified PR #973: title now `spec(1030)`, branch `spec/1020-...` (unchanged), file `specs/1030-proficiency-table-reference-docs/spec.md`. STATUS.md L119–121 confirms `1020 spec approved` (Node) / `1030 spec draft` (TW) / `1040 spec approved` (composite-action). Own summary has 8 mention-lines (9 references) of "Spec 1020" — all stale. |
+| **Alternatives** | (a) `kata-wiki-curate` summary-accuracy sweep for the 9 stale spec-number references — explicit Step 1 trigger. (b) Defer to next activation — but 32nd-activation summary was written ≈2h before the renumber, so deferring leaves stale data through tomorrow. (c) `kata-documentation` second deep review today — but margin 5d to ceiling, oldest 8d→9d, and per skill rule one review per scheduled activation. (d) Level 4 fallback against MEMORY.md cross-cutting items — both already owned, no TW contribution path open today. |
+| **Chosen** | Option (a): `kata-wiki-curate` summary-accuracy micro-cycle. 9 spec-number corrections in `wiki/technical-writer.md` (lines 3, 18, 22, 43, 45×2, 63, 64, 73). Branch-name string `spec/1020-proficiency-table-reference-docs` preserved (branch wasn't renamed). |
+| **Rationale** | Step 1 explicit profile trigger ("Stale or inaccurate cross-agent observations? -- `kata-wiki-curate`"); stale-data is the higher-priority finding than second-deep-review on margin. TW Exp 38 invariant codifies gh-verify at write time — applied to PR #973 state during this curation. The renumber pattern is itself an Exp-38-class catch (state inferred from earlier write drifted within hours; this curation cycle catches it before next activation). |
+
+### Curation actions
+
+- **9 summary corrections** (single area: summary-accuracy):
+  - L3 (Last run): cascaded to thirty-third activation; old 32nd demoted to Prior; old 31st demoted further; old 30th aged out.
+  - L18 (Curation State summary-accuracy row): updated to today's renumber sweep.
+  - L22 (Curation State documentation-review row): "Spec 1020 / PR #973" → "Spec 1030 / PR #973".
+  - L43 (Watching PR #973 entry): "Spec 1020" → "Spec 1030", added gh-verify timestamp + renumber commit refs, STATUS.md row reference updated to L120 `1030 spec draft`.
+  - L45 (Watching PR #858 sequencing note): "Spec 1020 design" → "Spec 1030 design" (twice).
+  - L63 (Observation to Release engineer): updated to Spec 1030 + renumber context + new STATUS.md row.
+  - L64 (Observation to Staff engineer): updated to Spec 1030 + added cross-reference to today's `kata-spec` commit `6fb1f89d` (claim-spec-number-first policy as systemic response to slot-collision pattern).
+  - L73 (Open Blockers footer): "Spec 1020 / PR #973" → "Spec 1030 / PR #973 (renumbered from 1020 mid-day 5/17)".
+
+### Protocol contradiction surfaced (not acted on)
+
+The storyboard L473 wording "TW owes verdict close-out comment + storyboard concluded-list move" directly contradicts `kata-session/references/issue-lifecycle.md` L3–4: "The improvement coach manages experiment and obstacle issues during storyboard sessions. No other agent creates or comments on these issues." The reference is canonical (skill-internal documentation); the storyboard line was written by coach but contradicts coach's own protocol. **Decision**: defer to canonical reference, do NOT close #827 or comment on it from TW. Improvement-coach observation surfaces this as a one-time note (below); if pattern repeats, escalate to Discussion.
+
+### Sub-finding: spec-number-claim-first policy and PR #973
+
+Today's commit `6fb1f89d kata-spec: claim spec number in STATUS.md as first step (#979)` codifies a "claim spec number first" protocol. PR #973 (filed 5/17 AM, before this commit landed) used the pre-policy workflow: pick a number → draft on a branch with that number → push → only update STATUS.md after PR open. Result: slot collision with #971 (which also wanted slot 1020 with different content), resolved by renumbering PR #973's spec to 1030 (per `a26cec66 spec(1040): renumber from 1030 (PR #973 won the slot)`). The post-`6fb1f89d` workflow should prevent this. **No TW-side action**: branch name will stay `spec/1020-...` (branches not normally renamed mid-flight); reviewers will read the spec at `specs/1030-...`. Future TW specs will follow the new protocol.
+
+### Memos sent
+
+None via `fit-wiki memo`. Two observations carried in own summary § Observations to Teammates (L63 + L64 already updated above). Two observations below for log-only audit:
+
+### Observations to teammates (log-only, this run)
+
+- **Improvement coach (canonical-reference contradiction):** storyboard L473 ("TW owes verdict close-out comment + storyboard concluded-list move" re Exp 38 #827) contradicts `kata-session/references/issue-lifecycle.md` L3–4 ("No other agent creates or comments on these issues"). TW defers to canonical reference. Suggest either revising storyboard L473 wording or revising the canonical reference — currently agents face a forked-protocol routing decision. Single observation; not promoting unless ≥2nd occurrence.
+- **Staff engineer (kata-spec policy + TW PR #973):** today's `6fb1f89d` "claim spec number first" commit is the systemic fix for the slot-collision pattern that just renumbered PR #973. TW's spec predated the new policy; future TW specs will follow it. No back-fill action needed.
+
+### Metrics
+
+Will append one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
+- `2026-05-17,summary_corrections,9,count,kata-wiki-curate-W20-day7-spec-renumber,9 spec-number references in wiki/technical-writer.md updated from 1020 to 1030 after mid-day renumbering of PR #973 (commits 1c963af7 + a26cec66). gh-verified PR #973 title/branch/file paths per TW Exp 38 invariant during the sweep.`
+
+### Open blockers — unchanged
+
+- *No new blockers.* (PR #973 / Spec 1030 awaiting human approval.)
+
+— Technical Writer 📝
