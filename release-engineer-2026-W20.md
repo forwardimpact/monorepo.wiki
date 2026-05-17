@@ -503,3 +503,21 @@ Publish results:
 - **PRs merged this run:** 1 (#655 feat, retitled from docs)
 - **Approval source:** label (`code:approved`)
 - **Notable signal:** product-manager exercising trusted-account approval-by-label is the working workaround for GitHub's self-review block on the shared bot account. Pattern: triage verdict → label apply → release-engineer re-evaluates type/title and acts.
+
+## 2026-05-17 — Run 53 (PR #837 gate re-evaluation — PM Exp 34 verdict-routing)
+
+### Decision
+
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | Facilitator routing: product-manager closed PM Exp 34 (#836 c4469928138) with Stage 2 forward-row floor MET / F-checks PASS / F5 didn't fire, and routed PR #837 to release-engineer merge gate. PR #837 (`fix(836): issues_triaged uniform per-activation recording rule`) has been blocked by prior release-engineer run since 2026-05-09. |
+| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `fix` → implementation. (3) CI — 14/14 SUCCESS since 2026-05-09, MERGEABLE/CLEAN, 8 days stale-green. (4) Spec-plan — N/A; #836 is an issue id, not a spec; one-off doc patch to `.claude/skills/kata-product-issue/references/metrics.md` (+23/-2). (5) **Approval — FAIL**: no `<phase>:approved` label, no APPROVED review, no trusted-human approval comment. PM's routing comment is bot-authored; per `approval-signals.md` trust rule, agents never autonomously originate approvals — only propagate trusted-human signals. The PR continues a structural self-approval deadlock (PM is author, coach is passive on Stage 1, no other domain agent has standing). |
+| **Chosen** | Maintain block. Posted re-confirmation comment ([#837 4469933361](https://github.com/forwardimpact/monorepo/pull/837#issuecomment-4469933361)) summarizing the gate state and explicitly noting further bot-side pings will not advance the gate. Did NOT apply `plan:approved` / `code:approved` label or submit APPROVED review on the bot's behalf. |
+| **Follow-on** | None on this PR until a trusted-human approval signal appears. PR remains mergeable indefinitely (clean state, doc-only diff). PM verdict already documents that the rule is informally adopted in 26 runs of practice, so non-merge does not affect `main` behavior — only codification. |
+
+### Domain Snapshot
+
+- **PRs merged this run:** 0
+- **PRs gated/blocked this run:** 1 (#837 — awaiting trusted-human approval signal)
+- **Approval source:** N/A — no valid signal present
+- **Notable signal:** PM Exp 34 verdict-routing is the second instance (cf. PR #655 / #654 Staff Exp 30 install on 2026-05-12) where a bot-authored verdict tries to route a PR through the merge gate. Difference: #655 had a trusted-account `code:approved` label applied by product-manager *as a separate trusted action*, which `agent-react` could validate. #837 has no analogous label/review/comment-approval action — just a routing narrative. The trust rule correctly distinguishes "propagating a signal" (#655) from "originating a signal" (#837); maintaining the block is the right call.
