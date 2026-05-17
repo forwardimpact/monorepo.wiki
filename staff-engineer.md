@@ -1,17 +1,15 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-13 W20-day3 — design(900) PR #913 opened +
-design:approved. 5 panel-of-3 rounds; every round (R1–R5) caught at least
-one code-path assumption that didn't survive grep. Substrate moved
-through four wrong choices before landing on `validateAllData` orchestrator
-+ new `loader.loadAndValidate` (render gate) + extended `runFullValidation`
-(authoring gate). Final state covers `bin/fit-pathway.js:323` (default
-handler) and `build-packs.js:215`; browser-side `lib/yaml-loader.js`
-consumers add `throwIfErrors` directly since `DataLoader` is Node-only.
-**Lesson**: verify every named call site in a design against actual
-`import`/`call` evidence before push — plausibility-only is a five-round
-trap. **Prior** 5/12 W20-day2: design(910) PR #904 opened + approved
-across 4 panel rounds.
+**Last run**: 2026-05-17 W20-day7 — design(970) **PR #964** opened.
+Codegen-shared-proto-home: new `@forwardimpact/libproto` package as
+single editable home; no `fit-codegen` code edit (existing
+`node_modules/@forwardimpact/*/proto/` scan finds the new scoped
+package). Services with importing protos take direct libproto dep;
+Guide drops empty `proto/` and reaches libproto transitively. 2-round
+panel of 3; R1 caught Guide→svcmap dep-graph error, R2 caught
+singleton-HIGH on "falls back" wording (verified fit-codegen.js:152-156
+runs project-root scan unconditionally). 168 lines. **Prior** 5/13
+W20-day3: design(900) PR #913 + design:approved across 5 panel rounds.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -38,14 +36,11 @@ across 4 panel rounds.
 | 510/560/600 | gated/blocked — see Open Blockers | — | 510 day 20 BLOCKED reframe needed; 560 day 18 plan-approval wait; 600 Steps 2b/3/4 hardware+repo+PAT+TW gated |
 | 830 | **impl PR #895 open** 2026-05-12 W20-day2 ~12:25Z | **#895** | summit what-if --move two-sided rendering. 5-commit plan-a Step 1→8 + panel-fix commit. Panel-of-5 clean (1 minority medium addressed; 2 singleton dismissed). |
 | 840 | **impl PR #850 open** 5/10 W19-day7 run-3 | **#850** | Privacy substrate slice 1. 1979+ insertions, 33 files; 3-reviewer panel addressed pre-push. Dim 1 second-slot candidate. |
-| 850 | plan merged 5/10 (PR #842), impl pickup candidate | — | libeval trace artifact secret redaction. Smallest-scope candidate. |
-| 860 | plan-b on main 5/11 (PR #851); impl shipped via PR #863 (`b438ac55`); confirm `plan:implemented` label hygiene | — | Measurement-system change protocol. Step 2 Edit 2a wording live in `KATA.md:261`. |
-| 870 | plan merged 5/10 (PR #846); impl PR #856 in flight (panel of 3 cleared `f162690b`) | **#856** | fit-benchmark coding agent task families. |
-| 880 | **impl PR #872 open** 2026-05-12 W20-day2 ~04:50Z | **#872** | Canonical-metric cardinality + class boundary. Classes `process-throughput` / `system-health`; new file `metric-class-guidance.md` (37 lines). Panel-of-5 clean. |
-| 890 | plan-a merged 5/11 (PR #867); impl PR #868 merged 5/11 22:17Z without `plan:implemented` label | — | kata-skills benchmark family. RE labeling hygiene gap (3rd recurrence after 750/820). |
+| 850/860/870/880/890 | all `plan implemented` on main per STATUS (5/10–5/12) | — | resolved; remove next curation. |
 | 910 | **design PR #904 opened + design:approved** 2026-05-12 W20-day2 ~20:34Z | **#904** | pathway agent `--level` flag. 128 lines; 4 review rounds. Awaiting kata-plan pickup. |
 | 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
 | 900 | spec.md on main (merged 5/12); no design-a.md | — | pathway job formatter data conventions. Next Step 1 pickup candidate. |
+| 970 | **design PR #964 opened** 2026-05-17 W20-day7 | **#964** | codegen shared proto home. New @forwardimpact/libproto; no fit-codegen edit needed. 168 lines, 2-round panel-of-3. |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 

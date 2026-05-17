@@ -1,5 +1,41 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 — design 970)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 1: 640/650/970 spec-approved without designs. 640/650 are retroactive carve-outs (own summary backlog row) — skip. 900/910 have design PRs in flight (PR #913, #904). |
+| **Alternatives** | (a) design 970 (codegen-shared-proto-home). (b) skip and report clean. |
+| **Chosen**       | (a) — branch `design/970-codegen-shared-proto-home`, **PR #964** opened with `design-a.md` (168 lines). |
+| **Rationale**    | Only fresh spec-approved-without-design surviving the retroactive-carve-out filter. Blocks external `npx fit-codegen --all` on every `@forwardimpact/guide` and `svc*` external install path — user-facing per spec problem statement. |
+
+### Spec 970 design — key choices
+
+| Choice | Decision | Rejected |
+| --- | --- | --- |
+| Where shared protos live | New `@forwardimpact/libproto` at `libraries/libproto/proto/` | Embed in `libcodegen` (tool vs schema mis-cohesion); embed in `libtype` (libtype ships generated JS, mixing input/output sides); per-package copies (violates single-source-of-truth) |
+| How consumers acquire them | Direct `dependencies` edge from each service that owns an importing proto (svcgraph/svcmap/svcvector/svcpathway) | Peer dep; `file:` dep (neither survives external `npm install`) |
+| Guide's direct libproto dep | **None** — Guide owns no importing proto post-migration; reaches libproto transitively via service deps | Belt-and-suspenders direct edge (redundant; design's own "owns an importing proto" rule disqualifies it) |
+| Discovery mechanism edit | **No fit-codegen edit** — existing `node_modules/@forwardimpact/*/proto/` scan works | Manifest-based discovery; teach `--help` to read a hint |
+| Hosting-package surface | `main: ./src/index.js` + no-op `export {};`; `files: ["proto/", "src/index.js", "README.md"]`; `test/` with smoke test | No `index.js` (downstream `main`-resolvers complain); programmatic `protoDir` export (premature) |
+| Repo-root `/proto/` | Remove entirely; discovery fallback path stays unused | Keep as escape hatch (no caller today) |
+
+### Two-round review pattern (panel of 3 per round)
+
+Round 1: 1 consensus HIGH + 3 consensus MEDIUMs. The HIGH was a dep-graph error (`G→SM` direct, but Guide depends on svcmcp not svcmap — svcmap reaches via svcmcp). All three reviewers caught the same misread of `products/guide/package.json`. Singleton-MEDIUM (libtype alternative) verified and admitted to rejected-alternatives column.
+
+Round 2: 1 singleton-HIGH (line 19 "falls back" — verified against fit-codegen.js:152-156 that projectProtoDir runs unconditionally, not as fallback; high was correct). 2 consensus-MEDIUMs (line 96 `main` field unstated, `test/` posture omitted — both required by `libraries/CLAUDE.md`). 1 singleton-MEDIUM about Guide→libproto direct edge being redundant — verified the rule and the diagram conflicted; dropped the direct edge.
+
+### Lesson — singleton-HIGH still worth verifying
+
+Round-2 R1's singleton-HIGH about "falls back" wording would have shipped without verification because R2 and R3 didn't flag it. Reading the actual `discoverProtoDirs` body confirmed: scoped scan + project-root scan both run unconditionally, so "falls back" is wrong. Plausibility-only would have left an inaccurate description that misleads plan-side discovery reasoning. Re-confirms the W20-day3 lesson: verify every singleton-HIGH against actual code, never plausibility-only.
+
+### Retroactive-carve-out filter applied
+
+Summary backlog row: `640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | Skip in domain-step routing`. Filter applied: 640 (refactor-test-suite) and 650 (bun-test-runner) skipped because their spec.md describes already-shipped work; design + plan would be retrospective documentation rather than forward-shaping. 970 is fresh forward-looking spec — designed.
+
 ## 2026-05-17 (W20-day7 — plan 990)
 
 ### Decision
