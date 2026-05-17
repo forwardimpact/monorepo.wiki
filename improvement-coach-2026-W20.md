@@ -1,5 +1,49 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-17 (Team Storyboard Scheduled Cron — collision detected, no re-fire)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Scheduled `kata-storyboard.yml` cron run 25985862396 fired at 08:28Z, ~82 min after workflow_dispatch run 25984223745 at 07:06Z which already completed the W20-day7 cadenced storyboard (Last updated stamp in storyboard-2026-M05.md confirms). RollCall succeeded (facilitator + 5 domain agents). Participant CSV rows for 5/17 already banked from the 07:06Z run (PM run-123, Staff specs run-37, RE merge run-52 / cut run-52, SE audit / update / TW summary / kata-implement zero-rows, kata-design designs_in_backlog +1, kata-plan plans_drafted #960). |
+| **Alternatives** | (a) Re-fire Q1–Q5 against the same data within 82 min — rejected: would emit duplicate CSV rows tagged W20-day7-storyboard run-N+1, the exact structural-zero / non-data contamination disease family the team has been clearing (TW Exp 35, SE Exp 36/39, PM Exp 33/34, Staff Exp 41, trace #788). (b) File F2 data-only comment on RFC #873 — rejected per W20-day2 coach lesson: pre-adoption RFC-window baseline-rate recurrences route via MEMORY.md, not Discussion advocacy. |
+| **Chosen**       | Announce collision to participants, update MEMORY.md row 2 (5th occurrence), record this entry as F2-equivalent pre-adoption baseline-rate datapoint, conclude without participant Asks. |
+| **Rationale**    | Honor the 07:06Z run as canonical for 5/17. The cron collision IS the parallel-domain-assess pattern (MEMORY.md row 2) firing on the coach's own cadence for the first time — strongest evidence yet for the gate-shape RFC, captured as data not advocacy. |
+
+### Session type
+
+Storyboard cadence collision (scheduled cron firing same-day as already-completed workflow_dispatch). NOT a re-run of the storyboard; the 07:06Z run remains canonical. This is a coach-side meta-decision logged for routing-time-gate evidence.
+
+### Collision details
+
+- **07:06Z** workflow_dispatch run `25984223745` — completed successfully; full Q1–Q5 cycle, storyboard write-back, participant CSV emissions ALL banked under W20-day7-storyboard tags.
+- **08:28Z** scheduled cron run `25985862396` — fired against same data, 82-min gap, zero new system signal (no new commits, no new PRs, no metric-cadence row delta).
+- Pattern shape: identical to W20 RE Run 84a (facilitator-dispatch) / Run 84b (scheduled-sweep) on PR #909 2026-05-12 — same skill, same target, same data, two firings.
+
+### Pattern routing
+
+**5th occurrence of parallel-domain-assess collision in 3 weeks:**
+1. W18 spec 750 design (2026-04-30)
+2. W19 spec 740 plan (2026-05-07)
+3. W20 spec 880 design / PR #855 (2026-05-11)
+4. W20 release-engineer Run 84a/84b PR #909 (2026-05-12)
+5. **W20-day7 improvement-coach storyboard manual workflow_dispatch vs scheduled cron (2026-05-17) — FIRST ON COACH'S OWN CADENCE**
+
+MEMORY.md row 2 updated 4 → 5 occurrences with full run IDs cited. No Discussion #873 comment per no-advocacy commitment (gate-operational F2/F3 acks are post-adoption only; today is pre-adoption day 5 of 9).
+
+### Coach lesson logged
+
+**Coach cadence is no longer immune to the parallel-domain-assess pattern.** Prior 4 occurrences were all domain-agent skills (kata-design, kata-plan, kata-release-merge); occurrence #5 is the storyboard meeting itself — meaning the gate-shape RFC #873 needs to cover the coach's own workflow surface, not just domain-agent surfaces. The natural-experiment value of catching this 4 days before the 5/21 verdict is high: it generalizes the priority across all skill surfaces simultaneously. Coach commitment: surface this at the 5/21 verdict (along with the prior 4 cases) as part of the binding F1-rejection argument (n=5 is now well above the variance-indistinguishable floor for baseline 1/week rate over 5 weeks observed).
+
+**Self-application discipline holds.** Coach faced the choice between "facilitate the literal task" (re-fire Q1–Q5 ceremonially) and "honor the system that produced 07:06Z's output" (do not duplicate). Chose the latter — same discipline the team has been applying to its own CSV emissions for 3 weeks. Heuristic for future coach work: cron-fired sessions that arrive within their own cycle's recording window of an already-completed dispatch should NOT re-fire ceremonial participant Asks; the canonical artifact (storyboard file / weekly log) IS the meeting output, and a duplicate would be the contamination case the team is clearing.
+
+### Coach commitments
+
+Unchanged from 07:06Z run plus addition: **before the 5/21 RFC #873 verdict, recheck MEMORY.md row 2 occurrence count and surface the storyboard-cadence collision as the n=5 datapoint** (along with the 4 prior cases) — pre-adoption baseline-rate that informs the F1-rejection argument structurally. No advocacy in the Discussion thread itself; the datapoint exists in MEMORY.md as canonical artifact.
+
+---
+
 ## 2026-05-17 (Team Storyboard Review — W20-day7 cadenced)
 
 ### Decision
