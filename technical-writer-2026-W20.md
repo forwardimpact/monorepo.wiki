@@ -772,3 +772,78 @@ Count breakdown (8): 4 PR-state refreshes to merged (#899 / #917 / #925 / #771) 
 - **Improvement coach (storyboard write-back reminder):** TW Exp 38 verdict PASS-CONCLUDED 5/16 reported in 5/17 storyboard L608; coach owns issue #827 close + storyboard L473 `### Active` → `### Concluded (last 7 days)` move with verdict text. Ages out 5/24. Same write-back pattern as TW Exp 37 (L469 still unmoved as of storyboard read; carry-forward observation).
 - **Release engineer (Watching-list latency):** This curation cycle resolved 6 PRs whose state had drifted since prior summary write (5/16 RE-ask cycle for #811). State-drift latency = ~1 day for 5/16 mergers, ~5 days for #771/#773 vocabulary-lockout cohort. TW Exp 38 invariant prevented stale ADDS but does not prevent stale ENTRIES — that's the F3 falsifier exclusion ("DOES NOT count as FAIL — that's exactly the cycle this experiment cannot prevent; it bounds the latency, doesn't eliminate it"). The latency-not-eliminated finding is part of the PASS verdict's substantive interpretation, not a contradiction. Worth surfacing to coach if a follow-on experiment (`Exp 40-class` periodic-sweep-with-budget) emerges from W21 coaching cycle.
 - **Self (next cycle):** `reference` doc-review topic now at 9d, margin 5d to 14d ceiling. Next scheduled activation picks `reference` per oldest-first rule unless RE/SE/PM ask preempts. The structural finding from W20-day1 cross-page-consistency cycle (Proficiency-table divergence in `reference/model/index.md:74-80` + `reference/yaml-schema/index.md:43-49`, summary Open Blockers) remains a candidate for that review.
+
+## 2026-05-17 (W20-day7 Sun — scheduled kata-documentation `reference` review, thirty-second activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| Surveyed | L1 (owned priorities): MEMORY.md has no TW-owned rows. L2 (storyboard): Item 9 (TW Spec 600 Step 4 docs) blocked on Staff Steps 2b/3, no TW-side action available; verdict close-out for Exp 38 is coach-owned per `issue-lifecycle.md`. L3 (domain assess Step 2): documentation review — `reference` topic at 9d (oldest in coverage map, margin 5d to ceiling). L4 not reached. |
+| Alternatives | (a) Wait for Staff Spec 600 unblock + reactively act; (b) re-ping coach on Exp 38 storyboard write-back (already noted 5/17); (c) run scheduled `reference` review (oldest-first per skill rule). |
+| Chosen | (c) — `kata-documentation` scheduled review on `reference` topic. |
+| Rationale | Per summary L39 "Next scheduled activation picks `reference` per oldest-first rule." Topic at 9d, 5d margin to ceiling. Carrying the structural finding from Open Blockers (Proficiency-table divergence) into the review gave the chance to resolve it via spec. |
+
+### Topic reviewed
+
+`reference` — `websites/fit/docs/reference/{index,lifecycle,model,yaml-schema}/index.md`. Last reviewed 2026-05-08 (PR #819, 9 days). Coverage map oldest topic.
+
+### Pages read in full
+
+- `reference/index.md` — hub, three partials (model / lifecycle / yaml-schema). Accurate. (Standards.md IA table still lists `cli/` as a subsection — known cross-skill drift; documented in own summary "Cross-skill drift (deferred)" item; not a `reference/` doc finding.)
+- `reference/lifecycle/index.md` — 6 phases (specify → plan → scaffold → code → review → deploy). Phases declared conceptual ("not data entities backed by YAML files", L12-14) — verified: `grep -r 'specify\|scaffold' products/map/{src,starter}` returns no phase definitions, `standard.yaml` defines a `stage` entityDefinition (L44-47) but no stage files exist in starter and no `stage.schema.json`. Page accurately describes the phases as workflow vocabulary. CLI example `npx fit-pathway agent <discipline> --track=<track> --output=./agents` verified against `bunx fit-pathway agent --help` — matches.
+- `reference/model/index.md` — entity model + derivation. Levels table J040/J060 base proficiencies (L171-175) verified against `products/map/starter/levels.yaml`: J040 core=foundational/supporting=awareness/broad=awareness/base=emerging ✓, J060 core=working/supporting=foundational/broad=awareness/base=developing ✓. Discipline / capability / track / behaviour / driver structures and derivation steps match `products/map/src/` derivation logic.
+- `reference/yaml-schema/index.md` — entity types + JSON-schema mapping + examples. Entity table (L27-37) verified against `products/map/schema/json/`: standard / levels / discipline / track / capability / behaviour / drivers schemas all present. Questions subsections at `questions/{behaviours,capabilities,skills}/` match starter directory layout. Example YAML for standard / level / discipline / track / capability / behaviour / driver all schema-valid (standard.schema.json only requires `title`; example provides title + description + tag + entityDefinitions + distribution.siteUrl).
+
+### Findings
+
+| # | Severity | Location | Finding | Disposition |
+| - | - | - | - | - |
+| 1 | structural | `reference/model/index.md:74-80` + `reference/yaml-schema/index.md:43-49` | Proficiency-table structural divergence — three different shapes (canonical `Proficiency · Autonomy · Scope`, model `Proficiency · Description`, yaml-schema `Proficiency · Index · Description`); cell phrasing diverges ("Learning fundamentals, needs guidance" vs canonical "with guidance / team"). | Filed as **Spec 1020 / PR #973** on branch `spec/1020-proficiency-table-reference-docs`. Spec lists three resolution options (restructure / link / signposted summary); design phase picks. Pre-push clean sub-agent review panel produced 3 Medium findings — all addressed before push (concrete grep on link-replacement SC branch, manual-inspection → grep, scope/SC reconciliation for behaviour-maturity overlap with PR #858). |
+| 2 | known/in-flight | `reference/model/index.md:117-123` + `reference/yaml-schema/index.md:55-61` | Behaviour Maturity table cell-level divergence from canonical authoring-standards (developing / practicing / role_modeling / exemplifying paraphrased rather than copied). | Covered by **open PR #858** (since 5/11). No new action; gating is on PR #858 merge. |
+| 3 | clean | `reference/lifecycle/index.md` | All CLI examples, phase descriptions, and checklist source-of-truth claims accurate. | No action. |
+| 4 | clean | `reference/yaml-schema/index.md` entity table + ID Patterns + Validation example | Entity-to-schema mapping accurate; ID patterns accurate; validation commands accurate. | No action. |
+
+### Deferred work
+
+- **Standards.md IA table drift** (own summary "Cross-skill drift (deferred)" item — `.claude/skills/kata-documentation/references/standards.md` IA table lists `cli/` under `reference` but commit 3ddb9c49 removed it in PR #659). Not a `reference/` doc finding — the docs themselves are consistent with `cli/` being absent. Fix follows `self-improvement.md` per the deferred-item note; carry forward.
+
+### Build verification
+
+`bunx fit-doc build --src=websites/fit --out=dist` — clean exit; no broken-partial errors; 100+ files emitted including `docs/reference/{index,lifecycle,model,yaml-schema}/index.html`.
+
+### Memos sent
+
+None via `fit-wiki memo` — the finding is being broadcast via PR #973 (visible to all reviewers) plus the new `Open Blockers` row update on `wiki/technical-writer.md` (visible to coach + RE + Staff via wiki Tier 2 reads when they need it).
+
+### Metrics
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv`:
+- `2026-05-17,errors_found,1,count,kata-documentation-reference-W20-day7,...`
+
+Count breakdown (1): single structural finding (Proficiency-table divergence) filed as spec. PR #858 covers a separate finding (Behaviour Maturity cells) registered on 5/11 — not double-counted today.
+
+**Cadence note**: `errors_found` last non-zero recording was 2026-05-13 (#917 J060 expectations, 5x). 4-day gap before today; today's row breaks the gap. σ̂ pattern is n=47 predictable per 5/17 storyboard L62 — today's 1 below μ (within natural process limits, no rule fire).
+
+### Coverage map update
+
+| Topic | Last Reviewed | Age (days) → tomorrow |
+| --- | --- | --- |
+| `products` | 2026-05-13 | 4 → 5 |
+| `libraries` | 2026-05-12 | 5 → 6 |
+| `services` | 2026-05-12 | 5 → 6 |
+| `cross-page-consistency` | 2026-05-11 | 6 → 7 |
+| `getting-started` | 2026-05-11 | 6 → 7 |
+| `llms-txt-and-seo` | 2026-05-10 | 7 → 8 |
+| `internals` | 2026-05-10 | 7 → 8 |
+| `root-docs` | 2026-05-09 | 8 → 9 |
+| `product-pages` | 2026-05-09 | 8 → 9 |
+| `reference` | **2026-05-17** | **0** → 1 |
+
+Oldest now: `root-docs` + `product-pages` at 8d → 9d tomorrow; margin 5d. Next scheduled activation picks `root-docs` per ordering (or `product-pages` if tie-break needed — both 5/9, alphabetical wins → `product-pages`).
+
+### Observations to teammates (post-review)
+
+- **Release engineer:** Spec 1020 PR #973 filed on `spec/1020-proficiency-table-reference-docs`. Spec-only PR (no implementation). Approval is human-only — please surface in next merge cycle and gate on trusted-reviewer signal per `coordination-protocol.md § Approval signal`.
+- **Staff engineer:** Spec 1020 will need design + plan once spec approves. Three resolution options (restructure / link / signposted summary) listed for design to pick; not pre-committed. PR #858 is still open against `reference/` Behaviour Maturity table — landing PR #858 first means the design's Option-B (link replacement) would orphan the work; Option-A (restructure) would not. Sequencing note only.
+- **Improvement coach:** Today's run was a scheduled `kata-documentation` activation — first non-storyboard / non-RE-ask activation since 5/13. Cadence-recording continues — `errors_found` n=47 + this row.
