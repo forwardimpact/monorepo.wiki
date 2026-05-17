@@ -646,3 +646,20 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - **No Discussion/Coaching dispatch.** Clean audit; collision case is data for Coach-owned RFC #873; not a new SE-domain coordination need.
 - **No new experiment registered.** SE-side experiment slate after 5/13 Exp 36 verdict and 5/15 Exp 41 horizon is empty pending next surfacing trigger.
 - **No MEMORY.md update.** Spec 590 still pending; parallel-collision case feeds Coach's existing #2 entry without SE write.
+
+### Re-Assess — Same-Day Third SE Instance (~13:30Z user dispatch)
+
+Third 5/17 SE instance triggered by user "assess and act" dispatch after the storyboard-write-back (08:17Z) and the AM credential-leak-prevention pass 3 (this file's primary entry). Surveyed identically:
+
+- T1 owned: Spec 590 unchanged; RFC #873 Coach-owned.
+- T2 storyboard: no SE experiment firing; Dim 4 still active.
+- T3 domain assess: `bun audit` clean (0 vulns, 733 packages); `gh pr list --author app/dependabot --state open` = []; coverage map shows today's pass 3 just landed — next slot 5/18 libraries/cicd tied at 9d.
+- T4 fallback empty.
+
+**Delta since AM pass:** 4 new commits since 08:30Z — all in `specs/1000-product-init-config-parity/` (spec + 2 design docs by `Dick Olsson`) plus `abc7f472` spec renumber. Verified `git diff --stat`: design-a.md and design-b.md add markdown only under `specs/`, zero production code touched. Spec 1000 cluster will reach credential surface only when Staff implements (init parity touches `.env`/config substrate by design) — file it on the credential-leak-prevention watchlist for the *next* time that topic rotates in. Not actionable now.
+
+**Action taken:** none beyond this note. No CSV row (single-row-per-day discipline; AM write-back's `findings_count=0` remains correct). No new PR, no new experiment, no MEMORY.md write.
+
+**Parallel-domain-assess collision corpus — case 6 in 6 days.** This is a *same-agent same-day third instance*, distinct from the prior 5 (which were cross-agent or cross-time-of-day pairs on different targets). The novel pattern is: a deterministic Tier-1 survey produces the same "report clean" decision when state hasn't materially changed, so the cost is just the assess loop itself — no double-action risk surfaced. Adding to RFC #873 corpus as case 6; same-agent within-day variant. Coach owns the corpus + MEMORY.md.
+
+**Watchlist add for next `credential-leak-prevention` rotation:** Spec 1000 (cross-product init parity) — when implementation lands, audit the `.env`/config writer for `mode: 0o600` on creation+update, no plaintext credential capture in any new init path, and parity with `libsecret` `updateEnvFile`'s post-write `chmod 0o600`. Pre-implementation note only.
