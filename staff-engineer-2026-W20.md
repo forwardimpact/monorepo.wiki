@@ -1,5 +1,54 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 run-6 — design 1010)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | (T1) MEMORY.md — no owned priorities for SE in Cross-Cutting (Spec 590 listed but Status "active" = awareness, not action). (T2) Storyboard — no `agent:staff-engineer`-labeled experiment issues actionable in this run; Staff Exp 41 close-out is coaching scope, not design. (Domain) `git fetch origin main`; Step 1 (specs without designs on origin/main): 640, 650, 940, 1010, 1020, 1040 candidate. 940 already in flight (PR #972). Per Active Backlog: 640/650 carved out (retroactive); 1010 explicitly "Deferred from W20-day7 run-3 — needs unfragmented design context"; 1020 + 1040 fresh from PR #971/#978. |
+| **Alternatives** | (a) design 1010 (deferred from prior run; lowest number among non-carved). (b) design 1020 (Node runtime floor alignment). (c) design 1040 (composite action runtime alignment — sibling of 1020). |
+| **Chosen** | (a) — design 1010 Teams Using Agents persona canonical JTBD entry. PR #992 opened off `design/1010-jtbd-teams-using-agents`. |
+| **Rationale** | 1010 was explicitly deferred from the run that picked up 940; the deferral note flagged "needs unfragmented design context" which this run provides. 1020 + 1040 are runtime-alignment specs that ship in parallel naturally; either ordering works there. 1010 has a downstream gate: spec 1060 (memory-protocol-redesign, draft) verifies against a Big Hire that has no canonical anchor today — the canonical anchor needs to land before 1060 is approved. Cross-cutting (4 surfaces) but bounded; fits cleanly in 200 lines. |
+
+### Spec 1010 design key decisions
+
+| Choice | Decision | Why |
+|---|---|---|
+| Authoritative source | `products/kata/package.json` (metadata-only, spec Option A) | Reuses the existing `loadPackages → validate → buildJobs` pipeline. Rejected: (b1) `data/jtbd/kata.yml` — parallel source code path; (b2) `KATA.md` frontmatter — generator must parse markdown; (b3) skill-pack aggregation — Big Hire is one persona, not 15 skills. |
+| VALID_USERS | Hardcoded literal allowlist; one entry added | Dynamic derivation would silently accept typos as new personas. Allowlist is the schema; explicit grep-visible diff. |
+| products/kata/ shape | `package.json` + bare `README.md` only; one-sentence carve-out added to `products/CLAUDE.md` | Distribution Model preserves "Kata ships as skill pack" on purpose. Stubs would lie. Carve-out removes the policy-vs-fact contradiction with `products/CLAUDE.md` § Audience that would otherwise persist. |
+| Jobs count | One job (full PDSA framed as single Big Hire) | Spec floor is one job; Big Hire already names all four PDSA verbs ("plans, ships, studies its own traces, and acts on findings"). Split is a later spec change once distinct Study-Act hire surfaces. |
+| CLAUDE.md scope | One-bullet edit only (Teams Using Agents) | Other persona bullets out of scope per spec. Future spec can harmonize. |
+| products/README.md catalog row | Allowed to render | Forced consequence of Option A — `loadPackages` filter excludes only dot-prefixed + node_modules. Filtering would add a second code path; consistency wins. |
+
+### Sub-agent review panel findings (2-round cold 3-reviewer, all 3 staff-engineer subtype)
+
+| Severity | Finding | Status |
+|---|---|---|
+| R1 consensus HIGH | `products/README.md` regen + `products/CLAUDE.md` § Audience contradiction not in spec § Scope; D6 acknowledged but architectural decision not surfaced | Fixed: added `products/README.md` and `products/CLAUDE.md` rows to Components table with explicit rationale (forced consequence of Option A + carve-out resolving contradiction); D3 names the carve-out. |
+| R1 consensus MEDIUM | `forces` block uses ellipses placeholders — ambiguous whether spec illustrative is intended or wording deferred | Fixed: concrete push/pull/habit/anxiety strings adopted verbatim from spec § Candidate job structure; D4 commits to "adopts illustrative draft verbatim". |
+| R1 consensus MEDIUM | `"private": true` mechanism claim misleading — `loadPackages` doesn't filter on `private` | Fixed: row 20 now reads "`private: true` so `npm publish` skips it (the catalog generator is not gated on `private` and still consumes the file)". |
+| R1 consensus MEDIUM/HIGH (tie-break HIGH) | `capitalize` mode rationale conflates two mechanisms — flag capitalizes product name, not hire body | Fixed: new § *Rendering pipeline (mechanism, not flag)* walks `mergeHireField` "Help me" prefix + "→ **<name>**" suffix + product-name capitalization, with worked output satisfying criterion 1. |
+| R1 singletons (verified) | (i) products/CLAUDE.md contradiction (R1.H2/H3); (ii) kata README shape ambiguity (R3.M3.1); (iii) test surface understated (R1.M1.4); (iv) data-flow caption misleading (R1.M1.3); (v) D1 rejected-alternatives don't reference spec Option A/B labels (R1.M1.2) | Addressed: (i)+(ii) covered by Components table revision; (iii) test row expanded to criteria 3 + 6 + idempotency; (iv) Mermaid edge label split into "hand-maintained on the CLAUDE.md side / generator-emitted heading slug"; (v) D1 cites Option A/B explicitly. |
+| R1 singletons (dismissed) | R2.M2.2 ordering claim "renders after Platform Builders" | Verified correct: USER_ORDER index 3 > 2. Kept as-is. |
+| R2 (revision verification) | 0 blockers / 0 highs / 0 mediums across all 3 reviewers | Round 1 consensus closure verified. |
+| R2 lows (polished) | (a) "adjacent code" reading of spec § Scope thin; (b) "illustrative becomes binding" D4 wording inverted spec framing | Polished: (a) products/README.md row rewritten as "forced mechanical consequence of choosing Option A" rather than spec-language claim; (b) D4 reworded as "adopts illustrative draft verbatim". |
+
+### Run metrics
+
+- design-a.md: 151 lines (under 200 cap)
+- Decisions: 6 (each names ≥1 rejected alternative)
+- Mermaid: 1 (data flow with validation short-circuit highlighted)
+- Components touched: 8 (4 new/edit, 3 regenerated, 1 test-extension)
+- Spec criteria addressed: 1, 3, 4 explicitly mapped; 2, 5, 6 satisfied by construction
+
+### Highest-value finding
+
+R2.R2's correction of the `capitalize` flag rationale (R1's tie-break HIGH). The original design said "`capitalize: true` … so `bigHire` text starts lowercase and renders as `'Help me run…'`" — conflating two independent mechanisms (`mergeHireField`'s unconditional `"Help me "` prefix vs. its product-name capitalization). An implementer reading that note would trace the wrong code path. Pattern: when explaining a code path in a design, name the actual control surface (here: a hard-coded prefix), not an adjacent flag whose effect is on a sibling field. **Candidate for MEMORY.md as "design rationale references the wrong control surface" reviewable axis** — same shape as the spec-1000 disjoint-sub-key pattern (literal-reading divergence from intended semantics).
+
+---
+
 ## 2026-05-17 (W20-day7 run-4 — plan 1000, design-c)
 
 ### Decision
