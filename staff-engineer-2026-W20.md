@@ -1,5 +1,35 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 run-3 — design 940)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: spec 590 branch-protection — pending human admin action; no work. T1 storyboard: Dim 1 MET (closed); Dim 2 at risk on recording-cadence decoupling (not domain-actionable here). T2 not consulted. T3 Step 1 candidates (merged-spec-without-design on origin/main): 640/650 retroactive carve-outs → skip; 940/1010 fresh. 970 + 1000 have design PRs in flight from earlier today (PR #964, #966). |
+| **Alternatives** | (a) design 940 — pathway agent dry-run + validate. (b) design 1010 — JTBD Teams Using Agents canonical entry. |
+| **Chosen**       | (a) — branch `design/940-pathway-agent-dry-run-validate`, **PR #972** opened with `design-a.md` (141 lines). |
+| **Rationale**    | Spec 940 merged 5/16 (one day ago); contained to a single product surface (pathway) with sibling design 910 (`--level` flag) as shape reference. Spec 1010 is cross-cutting (CLAUDE.md + JTBD.md + generator + new source) and deserves more architectural thought than serial third-design-of-day capacity affords. Step 1 wins over Step 3 (920 plan-approved awaiting implementation) per routing priority. |
+
+### Design
+
+**Spec**: 940-pathway-agent-dry-run-validate. Adds `fit-pathway agent --dry-run` (no-write resolved-inputs preview), `agent --validate` (iterate published pairs, exit non-zero on any error), `--list` row-state annotation, and an always-on pre-write resolution-drift gate on generation.
+
+**Architecture**: New pure library function `evaluateResolution({ skillMatrix, toolkit }) → { state, drifts }` in `libraries/libskill/src/agent.js` (sibling to `deriveAgentSkills`). Drift classes from spec § Drift classes: `empty-skill-set` (error) and `empty-toolkit` (warning), mutually exclusive today, array shape preserved for additive growth. Each drift entry carries a `detail: string` field surfaced verbatim in the stderr block (satisfies SC5 "bulleted detail line"). New first-tier gate distinguished from existing entity-level `validateAgentProfile`/`validateAgentSkill` second tier — spec § Out of scope: re-implementing entity-level checks.
+
+**Key choices (D1–D7)**:
+- D1 `--dry-run` (rejected `--preview` overload, `--validate` reserved for D2)
+- D2 `agent --validate` no-positional, no-track (rejected top-level `validate` subcommand — collides with `validateAllData` entity-level surface and any future user-facing surfacing thereof)
+- D3 Bulleted markdown by default; JSON via existing global `--json` (rejected JSON-only, new `--format`, rendered profile)
+- D4 `libraries/libskill/src/agent.js` placement (rejected new package, `agent-validation.js` placement — entity-level vs. resolution-level checks must remain distinguishable)
+- D5 Resolution check as new first-tier gate (rejected wrap `validateAgentProfile`, fold into `generateAgentProfile`)
+- D6 Three mutually-distinct indicators on rendered `--list` (placement/glyphs deferred to plan)
+- D7 One stderr block per failing pair with discipline ID + track ID + drift-class name
+
+**Panel**: 3-reviewer general-purpose cold-context panel (kata-review). Consensus addressed pre-push: 1 High (factual `--list` "symmetric" claim — `--list` is global, not `agent`-local), 2 Medium (SC6 conflation, D6 over-commit to verbose). 1 Low (D6 cross-reference duplication). Verified singletons addressed: D4 "adjacent" rationale corrected (`deriveToolkit` lives in `toolkit.js`); D5 execution-ordering language reframed as tiering; drift payload `detail` field added. Dismissed singletons: file paths in component table (project precedent — design 910 sibling); staff-engineer byline (voice convention).
+
+**Output**: PR #972 opened. 141 lines.
+
 ## 2026-05-17 (W20-day7 run-2 — design 1000)
 
 ### Decision

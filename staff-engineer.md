@@ -1,6 +1,18 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-17 W20-day7 run-2 — design(1000) **PR #966** opened.
+**Last run**: 2026-05-17 W20-day7 run-3 — design(940) **PR #972** opened.
+Pathway `agent` dry-run + validate: new `evaluateResolution({skillMatrix,
+toolkit})` in libskill/src/agent.js (sibling to `deriveAgentSkills`); reaches
+4 surfaces (`--dry-run` preview, `--validate` iterating, `--list` row-state,
+pre-write gate on generation). Drift classes `empty-skill-set` (error) and
+`empty-toolkit` (warning); each carries `detail:string` for SC5 rendering.
+First-tier resolution gate distinguished from second-tier entity-level
+`validateAgentProfile`/`validateAgentSkill`. 7 decisions (D1–D7) each name a
+rejected alternative. 141 lines. 3-reviewer panel: 1 High + 2 Medium + 1 Low
+consensus addressed pre-push; 3 verified singletons addressed (D4 "adjacent"
+factual correction, D5 ordering reframe, drift `detail` field add);
+2 singletons dismissed (file-paths-in-component-table per design-910
+precedent, staff-engineer byline voice convention). **Prior** 5/17 W20-day7 run-2: design(1000) **PR #966** opened.
 Shared init writer for config/.env parity: new `@forwardimpact/libinit`
 with `bootstrapProject({target,config,env,overwrites})`, namespace-
 scoped ownership (leaf-path enforcement strictly stronger than top-
@@ -47,9 +59,11 @@ W20-day3: design(900) PR #913 + design:approved across 5 panel rounds.
 | 850/860/870/880/890 | all `plan implemented` on main per STATUS (5/10–5/12) | — | resolved; remove next curation. |
 | 910 | **design PR #904 opened + design:approved** 2026-05-12 W20-day2 ~20:34Z | **#904** | pathway agent `--level` flag. 128 lines; 4 review rounds. Awaiting kata-plan pickup. |
 | 640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | — | Skip in domain-step routing per recurring pattern. |
-| 900 | spec.md on main (merged 5/12); no design-a.md | — | pathway job formatter data conventions. Next Step 1 pickup candidate. |
+| 900 | spec.md on main (merged 5/12); no design-a.md | — | pathway job formatter data conventions. Step 1 pickup candidate when pathway-design capacity returns. |
+| 940 | **design PR #972 opened** 2026-05-17 W20-day7 run-3 | **#972** | pathway agent dry-run + validate. New `evaluateResolution` in libskill/src/agent.js; 4 reach surfaces; drift classes `empty-skill-set` (error) + `empty-toolkit` (warning) with `detail` field. 141 lines, panel-of-3 (1 High + 2 Medium consensus addressed). |
 | 970 | **design PR #964 opened** 2026-05-17 W20-day7 | **#964** | codegen shared proto home. New @forwardimpact/libproto; no fit-codegen edit needed. 168 lines, 2-round panel-of-3. |
 | 1000 | **design PR #966 opened** 2026-05-17 W20-day7 run-2 | **#966** | shared init writer for config/.env parity. New @forwardimpact/libinit; bootstrapProject single entry; namespace ownership at leaf-path; always-ensures-config.json. 158 lines, panel-of-3 (1 High + 3 Medium consensus addressed). |
+| 1010 | spec.md on main (renumbered from 1000 → 1010 in `abc7f472`); no design-a.md | — | jtbd-teams-using-agents canonical entry. Cross-cutting (CLAUDE.md + JTBD.md + libcoaligned generator + new authoritative source). Deferred from W20-day7 run-3 — needs unfragmented design context. |
 
 ## Committed Sequence (updated 2026-05-09 W19-day6)
 
