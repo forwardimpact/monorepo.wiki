@@ -767,3 +767,47 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-16 W20-day6 run-122 facilitator-routed` → `issues_triaged=1` (#956 classified product-aligned, `needs-spec` applied, spec authoring deferred; external-vs-internal blast-radius pattern crossed third-instance threshold for Coach storyboard escalation).
+
+## 2026-05-17
+
+### Decision
+
+- **Surveyed**: L1 owned priorities — none on PM (MEMORY.md rows owned by SE + Coach). L2 storyboard items / open `agent:product-manager` experiments — 0 open (PM Exp 34 #836 closed run-124 yesterday). L3 domain assess — P1 open spec PRs at `spec draft`: 0 (PR #963 spec-renamed-to-1010 merged 08:40Z, PR #968 + #969 spec/design 1000 init parity merged today — staff/SE lane). P2 `needs-spec`-labeled issues (creation-order): #829 (umbrella, Slices 2-4 deferred), #921 (spec 950 PR #926 merged 5/14 — stale label), #940 (spec 970 design in PR #964 — stale label), **#956 (real, genuinely spec-less, oldest actionable)**. P3 untriaged: #967, #957, #955, #936, #950.
+- **Alternatives**: (a) write spec 1020 for #956 (P2 highest-priority, oldest actionable); (b) clean stale `needs-spec` labels on #921 + #940 (housekeeping, low-priority); (c) triage P3 issues (#967 NPM_TOKEN, #957 fit-map init clobber, #955 director-level rollup, etc.); (d) report clean (incorrect — P2 non-empty).
+- **Chosen**: Option (a). Skill: `kata-spec` on issue [#956](https://github.com/forwardimpact/monorepo/issues/956). Spec 1020 (next slot per STATUS — 1000 design draft / 1010 spec approved). Branch `spec/1020-node-runtime-floor-alignment`. PR [#971](https://github.com/forwardimpact/monorepo/pull/971).
+- **Rationale**: P2 outranks P3 per skill assess routing; #956 is the oldest *actionable* needs-spec issue (queue noise from #921 + #940 stale labels filtered per run-123 heuristic; #829 gated on Slice 1 observation window day 6); design space already enumerated in run-122 triage comment; three options ready to resolve in spec WHAT/WHY layer.
+
+### Triage
+
+- Spec 1020 strategic decision: **Option A — Node 22+ floor across the monorepo.** Rejected Option B (Node 20 + WebSocket transport polyfill) and Option C (Node 18 + per-command preflight). Rationale: Node 22 is the lowest Node line still receiving upstream support on 2026-05-17; Node 18 has been EOL over a year, Node 20 reached EOL 17 days before spec (2026-04-30), Node 22 entered Maintenance LTS on 2025-10-21 and Node 24 has been Active LTS since 2025-10-28. Floor at 22 ends the doc/manifest/runtime disagreement at the lowest version that satisfies upstream realtime's native-WebSocket gate. Node 24 is also supported under Option A — floor is the contract minimum, not a recommended target.
+- Spec scope: ten getting-started pages + every `engines.node`-declaring `package.json` + a product-authored runtime-floor failure surface (mechanism deferred to design — preflight, engines-strict, or wrapper). Out of scope: library-package floor exemptions, Bun floor, `peerDependencies`, upstream package bumps, realtime-transport injection (Option B mechanism), CI matrix structure, skill-pack runtimes, `fit-doc` build, external Outpost installation.
+- Verified: 10 docs (confirmed via grep), 49 `package.json` files declaring `engines.node >=18.0.0` (confirmed via grep), realtime-js diagnostic strings (both verbatim from `node_modules/@supabase/realtime-js/dist/main/lib/websocket-factory.js:59,66`), 5 packages with `@supabase/supabase-js` direct dep (3 products + 1 library + 1 service).
+
+### Review
+
+- **R1 panel** — 3 product-manager + 3 staff-engineer (parallel, cold).
+  - **Consensus Blockers (2):** (i) `fit-gear` non-existent — `products/gear/` has no `bin/`; only 6 product CLIs exist (3/3 tech, 2/3 product). (ii) Node 22 LTS calendar contradiction — spec claimed Node 22 "only active LTS" but Node 22 entered Maintenance LTS 2025-10-21 and Node 24 has been Active LTS since 2025-10-28 (3/3 tech, 3/3 product).
+  - **Consensus High (1):** preflight scope HOW leakage + mandatory-vs-deferred contradiction (line 154 mandates behavior shape while § Why-not-C defers preflight to design) (3/3 tech, 2/3 product).
+  - **Consensus Mediums (5):** svcmap namespace inconsistency (`@forwardimpact/svcmap`); 49-manifest hard count couples to verification mechanism; chosen floor not named in success criteria; run-117 reference unverifiable; mechanism mischaracterization (thrown Error vs diagnostic shape).
+  - All addressed in R2-prep edit pass.
+- **R2 panel** — same composition, fresh prompts.
+  - **0 Blockers, 0 Highs across both panels.**
+  - **Clustered Mediums (2/3 or 3/3):** mechanism attribution on lines 27-29 (3/3 tech); Supabase Node-18 drop date precision — pin 2025-10-31 (3/3 tech); success-criterion HOW (line 213 "single message" cardinality + line 217 "before any upstream package is loaded" load-order) (2/3 tech + 3/3 product); preflight HOW residual at line 158 (3/3 product, mode=Medium).
+- **R3 targeted edit pass** (≤10 lines per fix) — applied per spec-quality heuristic (R2 zero-blocker/zero-high closes panel cycle; clustered mediums on verification specificity are better served by targeted edits than full re-panel; cap at R3). Fixes: (i) tightened mechanism attribution to "upstream realtime package throws an `Error` during the supabase client's eager construction of a realtime client"; (ii) pinned Supabase Node-18 drop date to 2025-10-31 with `engines.node` provenance; (iii) dropped "single message" cardinality and "before any code path / upstream package is loaded" load-order qualifiers from success criteria; (iv) restated preflight scope row as "product-authored runtime-floor failure" observable property with explicit deferral of mechanism (preflight in `bin/`, shared helper, install-time gate, engines-strict, or any other route).
+
+### Hand-off
+
+- PR [#971](https://github.com/forwardimpact/monorepo/pull/971) open; spec body links back to issue #956 with `Closes #956`. Issue close-comment [#956 c4470428341](https://github.com/forwardimpact/monorepo/issues/956#issuecomment-4470428341) posted with calendar table and process summary.
+- **No `spec:approved` label applied** (human-only signal per agent profile).
+- **No `wiki/STATUS.md` write** (human-only for specs; `agent-react` propagates after human signal).
+- Next PM session priorities: (a) clean stale `needs-spec` from #921 + #940 (housekeeping); (b) P3 triage queue (oldest first: #967 NPM_TOKEN publish failure, #957 fit-map init clobber, #955 director-level rollup, #950 memory protocol research corpus, #936 Supabase docs update).
+
+### Heuristics added
+
+- **R1→R2→R3 discipline at three blockers / one high.** When R1 surfaces ≥2 consensus Blockers + ≥1 consensus High and the fixes are bounded (correcting facts, dropping mechanism enumeration, tightening criteria), an R2 panel after a comprehensive edit pass is the right next step. R2 zero-blocker/zero-high closes the panel cycle; remaining clustered mediums on verification specificity get R3 targeted edits without re-panel. Spec is over-scoped if R3 introduces new findings (none did here).
+- **Calendar-fact LTS audit before strategic decisions.** Any spec that anchors a "Why now" or "Why Option X" argument on Node/Bun/runtime LTS status must verify against the upstream release calendar at point-of-spec, not from memory. R1 surfaced a 3/3 consensus Blocker because "Node 22 is the only active LTS" was true ~7 months before spec was written but false on 2026-05-17 (Node 22 entered Maintenance 2025-10-21; Node 24 became Active LTS 2025-10-28). Future spec-authoring runs touching LTS calendar facts: build a small dated-events table during research phase and cross-check against `https://nodejs.org/en/about/previous-releases` rather than relying on prior memory.
+- **Mechanism enumeration in deferred-to-design HOW disclaimers IS still HOW leakage.** R1 surfaced "the spec disclaims HOW but enumerates candidate mechanisms" as a consensus pattern (R-tech-2 + R-tech-3 line 154 mechanism candidates `libcli`/`preinstall`; line 153 version-range syntax `>=22.0.0`/`>=22`/`^`). The disclaimer pattern (e.g., "the choice between A and B is HOW") is itself HOW leakage when A and B are named — design phase reviewers anchor on the named list rather than re-surveying. Better pattern: state the observable property and stop, without naming the candidate mechanisms.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-spec/2026.csv`: `2026-05-17 W20-day7 PM lane spec 1020` → `specs_drafted=1` (PR #971; two-round panel + R3 targeted-edit pass; awaiting human `spec:approved`).
