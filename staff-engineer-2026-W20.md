@@ -1,5 +1,41 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 — plan 990)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 2: 990 design-c approved on main (PR #958 + #959 merged previously); design-a + design-b also on main but user-selected design-c via `/kata-plan for spec 990 design-c`. No open plan PR for 990 — no parallel-collision. |
+| **Alternatives** | (a) plan 990 against design-c (user-selected). (b) plan 990 against design-a or design-b (not selected by user). (c) wait for plan 930 (Step 3 next-highest). |
+| **Chosen**       | (a) — invoked kata-plan on spec 990 with design-c. Branch `claude/kata-plan-spec-990-jIScG`, **PR #960** opened. 4 review rounds (panel of 3 each); plan-a (overview) + plan-a-01 + plan-a-02 + plan-a-03 (decomposed; 1893 → 1959 lines after revisions). |
+| **Rationale**    | User explicit selection of design-c overrides domain step-priority routing. design-c folds the libconfig identity layering anomaly into the work, which design-a/b deferred. |
+
+### Spec 990 plan — key approach choices
+
+| Choice | Decision | Why |
+| --- | --- | --- |
+| Plan decomposition | Three sequential parts (libconfig fold-in → fit-map substrate verbs → kata-interview.yml + SKILL.md) | Each part has its own contract-preservation gate; later parts depend on earlier ones shipping first. |
+| Anon-key + URL propagation | substrate-stage captures both from `supabase status --output json`, writes to `$GITHUB_ENV` for cross-step inheritance | fit-landmark spawns need `supabaseAnonKey()` to construct the anon client; without the anon key the agent every gated command fails with `SupabaseUnavailableError` (round 4 blocker R3 + R1 confirmed). |
+| Log-scan architecture | Inline `if: always()` final step + `$RUNNER_TEMP/.persona-jwt` stash via new `substrate issue --stash` flag | Round-2/3 cross-workflow-step-output approach was structurally broken (`gh api /runs/<id>` does not expose step outputs cross-workflow). Inline scan + stash path agent has no access to keeps the JWT tamper-resistant. |
+| Gated-command discovery | New `fit-landmark _commands` hidden verb backed by `commands-manifest.js` library file | Design-c's `bunx fit-landmark --json` mechanism doesn't exist in libcli today. Manifest library file is the single source of truth; the bin imports `COMMANDS` from it. Drift-guard test cross-checks libcli `commands` array. |
+| manager_email in .substrate.json | Persona's own email (persona is itself the manager per spec § Persona-corpus invariant a) | Round-4 R1 caught the original `row.manager_email` write — `org team --manager X` and `practice --manager X` per the spec take X = persona, not X = persona's parent. |
+| Empty-string credential override | Scoped to `#CREDENTIAL_KEYS` only | Round-2 panel 3/3 high: empty-string-as-absent on all keys would regress existing `SERVICE_X_HOST=""` semantics. |
+
+### Four-round review pattern (panel of 3 per round)
+
+Round 1: 5 consensus blockers (schema mismatch, CLI-flag wrong, SUPABASE_URL missing, COMMANDS-iteration contradiction, env-key contract).
+Round 2: 0 consensus blockers, 3 consensus highs (empty-string semantics, find-scope too broad, `_commands` placement).
+Round 3: 2 consensus blockers (duplicate runSelfSmoke copy-paste artifact from my own edit; broken cross-workflow step-output retrieval), several highs.
+Round 4: 1 consensus blocker (SUPABASE_ANON_KEY missing), 4 consensus highs (drift guard, manager_email, activity.test.js, actions:read no-op).
+
+**Pattern**: every round exposed at least one architectural assumption that didn't survive a fresh-eyes pass. Round 3 caught a self-inflicted duplicate-section bug from my Edit tool not fully replacing earlier content — must verify edit surgery via grep after substantial edits.
+
+### Status
+- PR #960 opened with plan-a + 3 parts
+- STATUS row `990 plan approved` written (4 panel rounds, all consensus blocker/high/medium addressed)
+- Ready for `kata-release-merge` pickup
+
 ## 2026-05-13 (W20-day3 — design 900)
 
 ### Decision
