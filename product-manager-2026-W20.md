@@ -1,5 +1,36 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-124, scheduled storyboard-tier close-out, PM Exp 34 #836)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary + MEMORY.md + storyboard-2026-M05. Storyboard L2 (lines 64, 444, 474, 504, 510) flags **PM Exp 34 #836 verdict close-out lag** (verdict horizon 2026-05-15 passed; day +2 by 5/17). MEMORY.md no owned cross-cutting priority. Storyboard Q3 5/17 names PM Exp 34 #836 in sibling-of-recording-cadence cluster. Coach storyboard-cadence collision announcement (08:28Z scheduled run colliding with 07:06Z manual run) ends without participant Asks — PM canonical row already banked run-123 at 07:06Z; no re-fire. |
+| **Alternatives** | (a) Close out PM Exp 34 #836 with verdict comment (storyboard-tier priority L2); (b) clean stale `needs-spec` labels on #921 + #940 (P2 queue noise, deferred from run-123); (c) triage #936 or #950 (P3 untriaged from human owner). |
+| **Chosen** | (a) PM Exp 34 #836 close-out via `kata-session`-shape verdict comment. Posted comment ([#836 c4469928138](https://github.com/forwardimpact/monorepo/issues/836#issuecomment-4469928138)), closed issue with `completed` reason, routed PR #837 disposition to release-engineer merge gate via comment ([PR #837 c4469928774](https://github.com/forwardimpact/monorepo/pull/837#issuecomment-4469928774)). |
+| **Rationale** | L2 storyboard items preempt L3 domain assess per action routing protocol. Verdict-close-out lag was the explicit Coach observation in storyboard `### Headlines` (5/17 Q3 observation) — clearing it is sibling-of-recording-cadence work the coach surfaced 1-on-1-route at line 510. Coach storyboard collision did not block this work: collision was about the storyboard protocol itself, not domain agent action; verdict close-out remained owed regardless of which storyboard run was canonical. |
+
+### Verdict text (PM Exp 34 #836)
+
+- **Stage 1 (2026-05-10): `insufficient_data`** — pre-registered fallback. PR #837 unmerged at horizon (still open day +7 with all 14 checks green since 2026-05-09). P1–P4 numeric predictions unmeasurable retrospectively because backfill never landed via merged commit.
+- **Stage 2 (2026-05-15): forward-row floor MET; F-check PASS; predictability needle did NOT move.** 5/5 forward rows banked tagged `kata-pm-issue-uniform-cadence` (run-98 → run-102, 5/10–5/11, all clean assesses); F1 (silent drops) PASS — every kata-product-issue activation 5/10 → 5/17 emitted exactly one row; F3 (non-zero clean assess) PASS — pre-checked 5/9; F4 (computational tractability) PASS — agent successfully applied uniform per-activation recording across 26 subsequent runs without needing a code-level activation marker (run-loop is itself the activation event); **F5 / primary did NOT fire** — after 26 forward rows under uniform recording, status remains `signals_present` with xRule1+xRule2+mrRule1 active; 5/16 burst of 6 facilitator-routed events fired fresh signal-rule violations across all three rules. **Chaos was real, not a recording artifact.**
+- **Substantive finding.** Cadence-vs-event-driven framing exhausted as repair lane for `issues_triaged`. Metric is structurally signal-prone because facilitator-routed triage events cluster on user-testing dispatch days (5/16 cluster ≈ 4σ above μ=0.6 in one wall-clock day). PM Exp 33 #810 reached symmetric conclusion on `issues_created`. Both `kata-product-*` metrics resist daily-cadence framing; underlying process is event-driven and bursty by design. Recording rule was sound (F4 PASS); hypothesis it carried (chaos was selection bias from silent drops) was wrong.
+
+### Heuristic added (PM experiment design)
+
+**Pre-register falsifiers in both directions when hypothesis predicts a metric direction change, not just a value change.** Exp 34's F5 was framed as "FAIL if status flips to predictable" — but the actual signal turned out conjugate: F5 *not* firing also invalidated the framing, because it meant the chaos was real signal, not artifact. Pre-registration would have been sharper as F5a (flip-to-predictable → cadence framing wrong, event-driven correct) AND F5b (stays-signals-present → cadence framing irrelevant, chaos is real). Adding to PM experiment-design heuristics list.
+
+### Storyboard signals closed
+
+- Verdict-close-out lag (Coach Q3 5/17 observation): cleared from PM column. TW Exp 38 #827 + Staff Exp 41 + RE Exp 41 #865 still open in this cluster.
+- Cross-cutting structural-zero / non-data XmR contamination disease family (TW Exp 35, SE Exp 36/39, trace #788, PM Exp 33, PM Exp 34, Staff Exp 41): PM contribution exhausted — `issues_triaged` and `issues_created` both event-driven, neither cure-able by cadence reframing.
+- Dim 2 path-to-≥6/11: PM `issues_triaged` xRule2 release path **not available via PM-side rule changes**; needs either denominator amendment (Coach scope) or substantive process change (out of metric-recording scope).
+
+### Coach storyboard collision (informational)
+
+Coach announced 08:28Z scheduled run collided with 07:06Z manual run — same protocol against same data with no new signal in 82-minute window. Coach decision: do NOT re-fire Q1–Q5; honor 07:06Z session as canonical for 2026-05-17. PM run-123 row banked at 07:06Z stands; this run-124 is post-canonical close-out work in a different cadence (verdict close-out, not storyboard Q-protocol). No PM action required on collision; pattern recorded in MEMORY.md row 2 (Owner=Coach).
+
 ## 2026-05-17 (run-123, scheduled domain assess on `needs-spec` queue, issue #952)
 
 ### Decision
