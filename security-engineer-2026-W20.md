@@ -537,3 +537,112 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - **No new Coaching dispatch.** Next coaching trigger is the verdict horizon (5/15 EOD, or 5/16 EOD under NULL-extended).
 - **No MEMORY.md update.** Experiment is single-agent SE-domain; not cross-cutting until PASS promotes the wrapper to default flow.
 - **Coach-side commit + push** handles wiki write per kata-session protocol.
+
+## 2026-05-17
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (`storyboard-2026-M05.md` 5/17 W20-day7 Sun review: recording-cadence-decoupled-from-delivery flagged as central Q3 obstacle, Dim 4 SE-owned `prs_actioned` still signals_present, no SE experiment firing today — 5/13 Exp 36 verdict and 5/15 Exp 41 trace-coverage horizon both behind us, no labeled-experiment issues open under `agent:security-engineer`). T3 domain assess: step 1 `bun audit` clean (0 vulns / 733 packages); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topics tied at 8 days: `app-security-libraries` / `cicd-pipeline` / `credential-leak-prevention` (all 5/9). T4 fallback empty. |
+| **Alternatives** | (a) audit `credential-leak-prevention` revisit pass 3 (tied oldest, three credential-touching merges since 5/9 baseline: PR #927 landmark identity issuance, PR #933 spec-960 Supabase JWT auth streamline, PR #938 libwiki explicit token resolver); (b) audit `app-security-libraries` revisit pass 3 (tied oldest, no major library credential-touching merges since 5/9); (c) audit `cicd-pipeline` revisit pass 3 (tied oldest, PR #948 5/16 eval-kata workflow_dispatch-only restriction); (d) report clean. |
+| **Chosen**       | (a) — `kata-security-audit` on `credential-leak-prevention` revisit pass 3. Tiebreaker: 3-vector recent-change signal density is highest on credential surface (`fit-landmark login`, `fit-map auth issue`, libwiki token resolver). Audit-rotation slip of 5 calendar days breaks today. |
+| **Rationale**    | Domain assess level 3 step 3 wins under tied-oldest. Highest leverage among the three ties: substantial new auth/credential surface from spec 960 + spec 840 slice 1 cluster requires deep credential-boundary verification. **Parallel-domain-assess collision today**: an earlier SE instance (storyboard write-back, commit `bb8bb2b` 08:17:41Z) appended a 5/17 `findings_count=0` row to `wiki/metrics/kata-security-audit/2026.csv` with run_tag `W20-day7-cadence-gap-storyboard` BEFORE this instance ran. The value=0 happens to match this pass's audit result, so no CSV row append — but the collision counts toward MEMORY.md priority #2 RFC #873 data (5th observed collision in 6 calendar days W18→W20). |
+
+### Audit Findings
+
+**Topic:** `credential-leak-prevention` revisit pass 3 (8 days since 5/9 pass 2 baseline; 5 calendar days of audit-rotation slip before today's resumption)
+
+**Scope checked (diff-focused since 5/9 + targeted re-read on new credential entry points):**
+
+- `.gitignore` (lines 1–102) — sensitive-pattern coverage (`*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.p8`, `*.jks`, `*.keystore`, `credentials.json`, `service-account.json`, `token.json`, `.npmrc`, `id_rsa`, `id_ed25519`, `id_ecdsa`, `.aws/`, `.azure/`, `.gnupg/`, `.netrc`, `.pgpass`, `**/.env`, `**/.env.*`, `!**/.env.*.example`, `**/config/config.json`, `**/config/tools.yml`, `**/config/agents/*.agent.md`, etc.)
+- `.gitleaks.toml` — allowlist of three `.env*.example` and `config/*.example.*` patterns (intended false-positive matches)
+- **NEW credential entry points (since 5/9 baseline):**
+  - `products/landmark/src/lib/identity.js` (NEW lines from PR #850 + revised by PR #927 / PR #933) — JWT validation; HS256 + JWT header check; expiry check; 32-byte digest length check; `timingSafeEqual`; contract that `email` is opaque pre-PostgREST-roundtrip; HMAC verification only when `MAP_SUPABASE_JWT_SECRET` resolves through `config.supabaseJwtSecret()`
+  - `products/landmark/src/lib/credentials.js` (NEW from PR #927) — per-platform credentials path (`$LANDMARK_CREDENTIALS_FILE` > `$XDG_CONFIG_HOME` > APPDATA / macOS Application Support / Linux .config); writes with `mode: 0o600` + post-write `chmod 0o600` to cover the update path
+  - `products/landmark/src/lib/supabase.js` (NEW from PR #850 + revised by PR #933) — JWT-keyed Supabase client; both `jwt` and `config` required; `SupabaseUnavailableError` on missing
+  - `products/landmark/src/commands/login.js` (NEW from PR #927) — magic-link + OTP flows; browser flow uses PKCE (so callback receives `?code=` not `#access_token=`); in-process `Map`-based PKCE storage; `persistSession: false` + `autoRefreshToken: false`; 5-minute timeout; `signInWithOtp` with `shouldCreateUser: false` (no auto-provision); 6-digit OTP regex `/^\d{6}$/`
+  - `products/map/src/commands/auth-issue.js` (NEW from PR #927) — operator-only verb; requires service-role client (gates on caller having admin); cross-checks `organization_people` + `auth.users` rows exist before minting; `DEFAULT_TTL = "8760h"` (1 year); JWT printed to stdout with explicit `"never commit or echo it"` warning
+  - `libraries/libwiki/src/wiki-repo.js` (revised by PR #938) — `WikiRepo` constructor now validates `wikiDir`/`parentDir`/`resolveToken` at construction (TypeError on missing); `resolveToken` callback explicit (callback owns resolution policy; libwiki never reads `process.env` directly); credential-helper body keeps `${GH_TOKEN:-$GITHUB_TOKEN}` literal so token never sits in argv; token injected into spawn env so helper expands at auth time
+  - `scripts/bootstrap.sh` (NEW lines from PR #938) — proxy-rewritten origin fallback parses owner/repo from URL path segments via bash regex `/([^/]+)/([^/]+)/?$`, exports `FIT_WIKI_URL`; values only interpolated into URL string, never into shell command
+- **NEW unified secret-bootstrap (since 5/9 baseline):**
+  - `scripts/env-setup.js` (NEW from PR #933) — unified bootstrap; replaces split `env-secrets.js`/`env-storage.js`; `getOrGenerateSecret` keeps re-runs byte-identical; `SUPABASE_JWT_SECRET` generated first, then `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` derived by HMAC-signing role JWTs; `--add-mask` flag emits `::add-mask::` per value when writing to a non-`.env` output
+  - `libraries/libsecret/src/index.js` — `updateEnvFile` writes with `mode: 0o600` + post-write `chmod 0o600` (POSIX); `mintSupabaseJwt` + `mintSupabaseAnonKey` + `mintSupabaseServiceRoleKey` enforce required `secret`; `mintSupabaseJwt` claims include `role: "authenticated"` + `aud: "authenticated"` + `email` + `sub: crypto.randomUUID()` + `iss: "supabase"` + iat/exp
+  - `libraries/libconfig/src/config.js` — `#CREDENTIAL_KEYS` = {ANTHROPIC_API_KEY, GH_TOKEN, GITHUB_TOKEN, MCP_TOKEN, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET}; credentials from `.env` land in private `#envOverrides` map (never on `process.env`); `#env()` reads `process.env` first then `#envOverrides`; getters `supabaseUrl()` / `supabaseAnonKey()` / `supabaseServiceRoleKey()` / `supabaseJwtSecret()`
+- **Workflow secrets surface:**
+  - `.github/workflows/agent-react.yml` — bot-authored content allowed by design (agent-to-agent coordination); recursion guard in task text; `pull_request_target` label-scoped to `agent:*` / `*:approved` only; `pull_request_review_comment` gated on `in_reply_to_id != null`; `ANTHROPIC_API_KEY` + `GH_TOKEN` (installation-scoped via create-github-app-token) exported per-job
+  - `.github/workflows/agent-team.yml` — scheduled (06h/15h/22h Paris); `max-parallel: 1` matrix; six agents
+  - `.github/workflows/eval-kata.yml` (revised by PR #948) — restricted to `workflow_dispatch` only (schedule removed); `concurrency: cancel-in-progress: true`; permissions:contents:read; `ANTHROPIC_API_KEY` per-job env
+  - `.github/workflows/eval-guide.yml` — workflow_dispatch only; permissions:contents:read; matrix of 5 eval cases; installation-token-scoped GH_TOKEN
+  - `.github/workflows/kata-coaching.yml` / `kata-storyboard.yml` / `kata-interview.yml` — KATA_APP_ID + KATA_APP_PRIVATE_KEY scoped; concurrency groups; permissions:contents declarative
+  - `.github/workflows/publish-brew.yml` (PR #857 holding) — top-level `permissions: contents: read`; `build` job per-job `contents: write` for release upload; `tap-pr` job per-job `contents: read`; create-github-app-token scoped via `repositories: homebrew-tap`
+  - `.github/workflows/publish-npm.yml` (PR #857 holding) — top-level `contents: read`; per-job adds `id-token: write` for npm OIDC; `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`
+  - `.github/workflows/publish-macos.yml` (PR #857 holding) — top-level `contents: read`
+  - `.github/workflows/publish-skills.yml` — installation tokens scoped per child repo (`repositories: fit-skills` / `kata-skills`)
+- `docker-compose.yml` — all sensitive container env values interpolated via `${VAR}`; no hardcoded credentials; `secrets:` block at top declares a `github_token` environment-based docker secret used by service builds
+- **Boundary-enforcement tests:**
+  - `libraries/libconfig/test/no-supabase-env-in-src.test.js` (NEW from PR #933) — forbids `process.env.SUPABASE_*`, `process.env.MAP_SUPABASE_*`, and `process.env.JWT_SECRET` across all `products/*/src` + `products/*/bin` + `libraries/*/src` + `libraries/*/bin` + `services/*`; one documented exemption (`libraries/libstorage/src/index.js` — libconfig depends on libstorage cycle); regex covers both dot-access and bracket-access idioms
+  - `products/landmark/test/lib/no-service-role-in-src.test.js` (carry-forward from spec 840) — forbids `SUPABASE_SERVICE_ROLE_KEY` and `supabaseServiceRoleKey` literals in landmark/src+bin; forbids `auth.admin.` API usage; forbids `import .../test/...` from production paths
+  - `products/map/test/activity/service-role-still-used.test.js` (carry-forward from spec 840) — positive check: ≥1 service-role reference must exist in `products/map/src/` (so spec 840 doesn't accidentally relocate the ingestion-tier service-role usage)
+
+**Baseline:**
+
+- `bun audit` — `No vulnerabilities found` (733 packages)
+- `just audit-vulnerabilities` — `found 0 vulnerabilities` (npm + bun parity)
+- `just audit-secrets` — gitleaks not installed locally (CI-only via `.github/actions/audit` composite, gitleaks 8.24.3 SHA256-pinned); CI path verified
+- `git ls-files | xargs grep -l` literal-secret patterns (`sk-`, `ghp_`, `gho_`, `AKIA`) — 0 hits outside generator/test/spec paths
+- `git log --since=2026-05-09 -- products/landmark/ products/map/ libraries/libwiki/ libraries/libconfig/ libraries/libsecret/ scripts/ .github/workflows/` — ~25 commits across the credential surface; all reviewed against the boundary tests + manual scope checklist above
+
+**Findings — 0 (zero trivial, zero structural).**
+
+**Robustness observations (no action, all defense-in-depth-only):**
+
+- **(a) `identity.js parseJwtSegment` returns raw `JSON.parse` output.** A literal `null`, `false`, or `0` payload would pass JSON.parse then TypeError on `claims.email`. Generic catch in `fit-landmark.js main()` exits 1 instead of typed exit 4. Same as 5/11 PM pass 2 observation; carry forward unchanged. Not a security finding — failure surface still rejects the token; only the exit code surface diverges.
+- **(b) `mintSupabaseJwt` puts `sub: crypto.randomUUID()` in the JWT payload.** RLS clamps purely by `auth.email()` (grep verified: 0 `auth.uid()` references across products/). The random `sub` claim is harmless given the email-based access model. Real Supabase Auth tokens would carry the auth.users.id UUID here; the mint helper does not look it up. If a future RLS policy or PostgREST function adopts `auth.uid()`-based clamping, this becomes a finding — file as spec then. Not actionable now.
+- **(c) `scripts/bootstrap.sh` proxy-URL parser** uses bash regex `[^/]+` to capture owner/repo from a non-github origin URL. Capture values flow only into an interpolated URL string (`FIT_WIKI_URL=https://github.com/${owner}/${repo}.wiki.git`); never into a shell command. Subsequent `bunx fit-wiki init` reads via Node `process.env`, not shell expansion. No injection surface.
+- **(d) `landmark/test/lib/sign-test-token.js`** defaults `secret = process.env.SUPABASE_JWT_SECRET`. Test-path only; allow-listed by spec 960 design § Per-module injection seams (libconfig `no-supabase-env-in-src.test.js` only scans `src/` + `bin/`). Production boundary intact.
+- **(e) `libstorage/src/index.js:204`** reads `process.env.SUPABASE_SERVICE_ROLE_KEY` directly. Spec-960-documented exemption (libconfig → libstorage cycle). Allow-listed explicitly in the boundary test. Comment cross-references spec 960 design. Re-verify any new libstorage edit doesn't fan out the exemption to additional keys.
+- **(f) `auth-issue.js`** prints minted JWT to stdout with a `"never commit or echo it"` warning. Operator-only verb; service-role client required (admin gate); roster + auth.users dual-existence check; defaults to 1-year TTL via `parseDuration("8760h")`. Defense-in-depth observation: a future shell wrapper that ran this could plausibly tee output to a file; the warning is the load-bearing mitigation. Not actionable now.
+- **(g) `agent-react.yml`** exports `ANTHROPIC_API_KEY` + `GH_TOKEN` into per-job env on every external-trigger run. Single layer of defense (agent prompt-injection resistance) still load-bearing; spec 850 (libeval trace redaction) remains pending Staff implementation — same finding as 5/9 carry-forward. Not a new finding.
+- **(h) `publish-brew.yml`** uses `${{ secrets.KATA_APP_ID }}` inside a `git config user.email` value. App IDs are numeric and discoverable from PR/installation metadata — secret-scoping is defense-in-depth, not load-bearing. No risk; observation only.
+- **(i) Credentials file persistence** at `0o600` covers initial write + update; on Windows the platform `chmod` is skipped (ACL model). Per-platform path resolution honors `XDG_CONFIG_HOME` on every platform so a Linux-style power user can override the macOS Application Support default. Acceptable.
+- **(j) `read-only` PKCE storage** for the browser-flow login uses an in-process `Map` that dies with the CLI process. Verifier never touches disk. `persistSession: false` + `autoRefreshToken: false` keep supabase-js from trying to write the session itself. The CLI manages persistence via `writeCredentials` once exchange succeeds. Defense intact.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `credential-leak-prevention` | **2026-05-17 (revisit pass 3)** |
+| `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/18):** `app-security-libraries` / `cicd-pipeline` tied at 9 days oldest. Pick by chronology tiebreaker (libraries by last-deep-touch precedence per 5/13 closing note).
+
+### Metrics
+
+- **No CSV row appended.** Today's `wiki/metrics/kata-security-audit/2026.csv` `findings_count=0` row was already written by an earlier SE instance (storyboard write-back commit `bb8bb2b` 08:17:41Z, run_tag `W20-day7-cadence-gap-storyboard`). The value=0 happens to match this pass's audit result; no second-append per single-canonical-row-per-day discipline (5/11 PM precedent: `Adding a second 0-valued row for the same calendar day would mask the AM signal in any daily-cadence consumer`). The XmR consumer sees a single 0 either way. Recording note (memo-only, not a CSV edit): the existing row's run_tag is now stale prose ("No audit conducted — team storyboard day") but the metric value is correct.
+- `prs_actioned` not recorded today (no Dependabot PR action; today's existing CSV row=0 from `storyboard-W20-day7` run also correct).
+
+### Pattern Notes — Parallel-Domain-Assess Collision (5th in 6 days)
+
+- **Today is parallel-collision case 5/5.** Prior 4 listed in MEMORY.md (W18 spec 750 design; W19 spec 740 plan; W20 spec 880 design / PR #855; W20 RE Run 84a vs 84b on PR #909 5/12). Today's case: SE storyboard-write-back instance (commit `bb8bb2b` 08:17:41Z) recorded `findings_count=0` for 5/17 with run_tag `cadence-gap-storyboard` BEFORE this SE user-dispatched assess instance ran. Both instances surveyed the same Tier-1 state and both picked metric-row writes against the same day. The metric value=0 matches under both interpretations (storyboard-day-no-audit AND audit-conducted-clean), so the data point is harmless — but it's the 5th observed take-target overlap.
+- **Coordination protocol note:** RFC Discussion #873 verdict horizon is 2026-05-21 (4 days). The "take-this" handshake gate is not yet operational. Adding this case to the corpus is data-only — Coach owns the RFC and the MEMORY.md update. No SE-side write to MEMORY.md.
+- **Falsifier check for SE Exp 36 / Exp 40 watchlists:** today's pass does not touch override-floor scan (no Dependabot PR), so neither Check 9 nor the override-shadow recurrence count change. n=5 in 9 days stands at the 5/13 reading. SE Exp 36 verdict (PASS-conditional-on-(b)) and Exp 41 trace-coverage horizon (5/15 EOD) both closed pre-today; no fresh experiment data from today's audit.
+
+### Open Blockers (carry-forward, unchanged from 5/13)
+
+- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval. SE Exp 27 #588 verdict deferred to next coach surfacing.
+- **Spec 590**: implementation merged. Branch protection enforcement pending human admin action.
+- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
+
+### Routing Decisions
+
+- **No Discussion/Coaching dispatch.** Clean audit; collision case is data for Coach-owned RFC #873; not a new SE-domain coordination need.
+- **No new experiment registered.** SE-side experiment slate after 5/13 Exp 36 verdict and 5/15 Exp 41 horizon is empty pending next surfacing trigger.
+- **No MEMORY.md update.** Spec 590 still pending; parallel-collision case feeds Coach's existing #2 entry without SE write.

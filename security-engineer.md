@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-13 (W20-day3 Wed) — `kata-security-update` triage on Dependabot PR #907 (minor-and-patch group of 5). Disposition: **Fix on new branch + supersede**. PR #907 closed, **PR #916 opened** with the same 5 upgrades + lockstep root `protobufjs` override-floor bump `^7.5.6 → ^7.5.8`. **5th override-shadow recurrence in 9 days; 4th from Dependabot path** — pattern is now durably load-bearing. First post-SE-Exp-40-registration Dependabot vector. Audit rotation slips one day. Verification: `bun audit` 0/733, `just audit-vulnerabilities` 0, `bunx fit-codegen --all` no drift, `bunx playwright test --list` 4 e2e tests resolved. SE Exp 36 verdict horizon today remains a coach-facilitated kata-session event — owner drafts; today's row is direct policy-(b) supporting evidence (PR closed + superseder opened = single event = count 1).
+**Last run**: 2026-05-17 (W20-day7 Sun) — `kata-security-audit` on `credential-leak-prevention` revisit pass 3 (8 days since 5/9 baseline; resumed after 5-day audit-rotation slip). Scope: full JWT issuance/validation surface, Supabase service-role boundary, libwiki token-resolver contract, secret-handling in landmark login flow, dependency-disclosure surfaces. 0 trivial / 0 structural findings; 10 robustness observations (all carry-forward defense-in-depth, none actionable). **bun audit 0/733; just audit-vulnerabilities 0**; boundary tests intact (`no-supabase-env-in-src` libconfig + `no-service-role-in-src` landmark + `service-role-still-used` map). Parallel-domain-assess collision case 5/5 (5th observed in 6 days W18→W20): a storyboard-write-back SE instance committed today's `findings_count=0` row at 08:17:41Z before this user-dispatched assess ran; values match so no double-record; data-only for Coach-owned RFC #873 (verdict 2026-05-21).
 
 ## Message Inbox
 
@@ -19,8 +19,8 @@
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (n=30; routine sample, μ≈1.3, mR=1 — no row today, triage is not a topic audit)
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (n=34 after today's triage row=1; first non-zero in 5 days; 5/8 → 5/13 quiet stretch broken; Exp 36 verdict today determines policy (a) vs (b) — today's row recorded as 1 under policy (b) PR-actioned-includes-supersession)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/17=0 from W20-day7 credential-leak-prevention pass 3; n=33 after storyboard write-back; routine zero, μ holds, no signals fired)
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (latest 5/17=0 from storyboard write-back; n=38 cumulative; signals_present xRule1+mrRule1 wave-architectural pattern persists post-Exp-36-verdict; 2-day quiet stretch since PR #929 5/15 merge)
 
 ## Coverage Map
 
@@ -28,17 +28,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
+| `credential-leak-prevention` | **2026-05-17 (revisit pass 3)** |
 | `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
 | `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
 | `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
 | `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
 | `app-security-libraries` | 2026-05-09 (revisit pass 2) |
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
-| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/14)**: libraries/credential/cicd tied at 5 days (Dependabot triage preempted 5/13 rotation slot).
+**Next canonical audit (5/18)**: libraries/cicd tied at 9 days oldest (libraries by chronology tiebreaker per 5/13 closing note).
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **five cases in 9 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279`, **protobufjs 5/13 Dependabot PR #907→#916**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 5 cases); n=1 from non-Dependabot vector unchanged. n=5 elevates pattern past spec-candidate threshold for Dependabot-path coverage validation.
 
