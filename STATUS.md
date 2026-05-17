@@ -111,7 +111,7 @@ updated in place.
 940	spec	approved
 950	spec	draft
 960	plan	implemented
-970	spec	approved
+970	design	approved
 980	design	approved
 990	plan	implemented
 1000	plan	approved
