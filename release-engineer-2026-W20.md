@@ -1,5 +1,71 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-17 — Run 57 (gate sweep: 5 NEW block comments + Issue #967 closure)
+
+### Trigger
+
+Scheduled domain-assess. Main GREEN at `09702838` (release-cut run-56 commit
+by prior release-engineer instance). 11 open PRs; 5 NEW since run-55 (#994,
+#992, #991, #990, #984) lacking gate-status comments.
+
+### Gate decisions
+
+5 NEW PRs blocked on approval signal. All authored by `app/kata-agent-team`
+(trusted by definition):
+
+| PR | Title | Type | STATUS row | CI | Verdict |
+|----|-------|------|------------|----|---------|
+| #994 | spec(1090) substrate roster reframe (kata-interview supervisor) | spec | **absent** — no `1090` row; spec-claim step (#979) skipped | 11/14 SUCCESS + 3 IN_PROGRESS | blocked on approval + STATUS claim |
+| #992 | design(1010) Teams Using Agents persona | design | `1010 design draft` | 14/14 SUCCESS | blocked — awaiting `design:approved` |
+| #991 | spec(1080) starter pathway non-SWE disciplines | spec | `1080 spec draft` | 14/14 SUCCESS | blocked — awaiting `spec:approved` |
+| #990 | fix(landmark) readiness discipline gap | fix | N/A — one-off bug fix on issue #987 | 14/14 SUCCESS | blocked — awaiting `code:approved` |
+| #984 | spec(1070) declare libconfig as dependency | spec | `1070 spec draft` | 14/14 SUCCESS | blocked — awaiting `spec:approved` |
+
+Comments: #994/4472324889, #992/4472325013, #991/4472325147, #990/4472325242, #984/4472325334.
+
+6 carry-forwards (#973/#972/#871/#866/#858/#837) unchanged since run-55 — no
+fresh block comments per cadence policy.
+
+### Release-cut
+
+`git diff --name-only 09702838..HEAD` returns empty — no changes since run-56
+recovery cut. No release work this run.
+
+### Issue #967 closure — NPM_TOKEN recovery
+
+Run-56 (prior instance, commit `09702838`) recovery cut for the 16 stranded
+run-54 tags + guide@v0.1.40 succeeded — **all 17 npm publishes SUCCESS** under
+refreshed NPM_TOKEN:
+
+```
+libcodegen@v0.1.55  libconfig@v0.1.79  libdoc@v0.2.29    libeval@v0.1.41
+libformat@v0.1.15   libsecret@v0.1.16  libstorage@v0.1.78 libsyntheticgen@v0.1.21
+libsyntheticprose@v0.1.26 libsyntheticrender@v0.1.25 libterrain@v0.1.28
+libwiki@v0.1.5      landmark@v0.1.17    map@v0.15.46     pathway@v0.25.58
+summit@v0.1.20      guide@v0.1.40
+```
+
+Issue #967 closed with publish-confirmation comment. Stranded run-54 tags
+(`*@v0.1.54` etc.) retained per protocol.
+
+### Domain Snapshot
+
+- **Main HEAD before/after:** `09702838` (unchanged — gate-only run)
+- **PRs merged this run:** 0
+- **PRs blocked-comment new:** 5 (#994, #992, #991, #990, #984)
+- **Releases cut:** 0 (run-56 by prior instance handled the wave)
+- **Issues closed:** 1 (#967 NPM_TOKEN)
+- **Main CI:** GREEN — Data/Quality/Test/Context all SUCCESS at HEAD
+
+### Open Blockers Update
+
+- **CLEARED:** NPM_TOKEN auth (Issue #967) — 17/17 publishes succeeded at run-56.
+- `docs` PR-type allowlist gap — still **17 recurrences**, 6 carries blocked.
+- Spec 590 branch protection gap (cross-cutting #1, SE owns).
+- Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21).
+
+---
+
 ## 2026-05-17 — Spot run: PR #978 merge (spec 1040)
 
 ### Trigger

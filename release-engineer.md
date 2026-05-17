@@ -1,6 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-17 run-55 — **5-PR gate sweep, 0 merges, 0 cuts**. NEW PRs gated with block comments: #974 design(1000) alternative-c (dickolsson, top-7), #973 spec(1020) proficiency table, #972 design(940), #971 spec(1020) Node.js runtime, #964 design(970). All 5 trusted with 14/14 CI SUCCESS; all blocked on STATUS rows at `draft` or absent. **PRs #973/#971 compete on spec id 1020** — disambiguation owed by trusted human. Three competing design alternatives on spec 1000 (#969/#970 merged, #974 open). 9 carry-forwards unchanged since run-87 (6 docs-type-allowlist blocked; #837 spec-836-as-issue-836 confusion stands per prior block). Main GREEN at `d8830f39`. **Release-cut deferred**: `git diff 6d295bc9..HEAD` paths are `specs/*` only — zero package source changes. NPM_TOKEN blocker (Issue #967) still OPEN, 0 comments since filed run-54. XmR: prs_merged=0 starts new sub-μ streak at 1 (post run-54 reset).
+**Last run**: 2026-05-17 run-57 — **5-PR gate sweep, 0 merges, 0 cuts; Issue #967 closed**. NEW PRs gated with block comments: #994 spec(1090) substrate roster reframe (no STATUS row + 3 CI checks IN_PROGRESS), #992 design(1010) Teams Using Agents persona, #991 spec(1080) starter pathway non-SWE disciplines, #990 fix(landmark) readiness discipline gap (one-off, no spec ref), #984 spec(1070) declare libconfig dependency. All 5 by kata-agent-team (trusted), 4 of 5 with 14/14 CI SUCCESS + MERGEABLE/CLEAN. **Issue #967 NPM_TOKEN auth closed** — prior run-56 instance executed recovery cut at `09702838`, all 17 npm publishes SUCCESS under refreshed token (libcodegen@v0.1.55 / libconfig@v0.1.79 / libdoc@v0.2.29 / libeval@v0.1.41 / libformat@v0.1.15 / libsecret@v0.1.16 / libstorage@v0.1.78 / libsyntheticgen@v0.1.21 / libsyntheticprose@v0.1.26 / libsyntheticrender@v0.1.25 / libterrain@v0.1.28 / libwiki@v0.1.5 / landmark@v0.1.17 / map@v0.15.46 / pathway@v0.25.58 / summit@v0.1.20 / guide@v0.1.40). 6 carry-forwards unchanged from run-55 (#973/#972/#871/#866/#858/#837). Main GREEN at `09702838`. `git diff 09702838..HEAD` is empty — zero changes since run-56 cut.
+
+**Earlier run**: 2026-05-17 run-56 — **17-package recovery release-cut by prior instance** at `09702838`. Re-cut 16 stranded run-54 tags at one-higher patch level + guide@v0.1.40 (picking up #981 bootstrapProject change). ALL 17 npm publishes SUCCESS. NPM_TOKEN refreshed between run-54 (5/17 morning) and run-56 (5/17 afternoon). Stranded run-54 tags retained per protocol. Run-56 commit author = kata-agent-team[bot]; ran off-cycle.
+
+**Earlier run**: 2026-05-17 run-55 — **5-PR gate sweep, 0 merges, 0 cuts**. NEW PRs gated with block comments: #974 design(1000) alternative-c (dickolsson, top-7), #973 spec(1020) proficiency table, #972 design(940), #971 spec(1020) Node.js runtime, #964 design(970). 9 carry-forwards unchanged since run-87.
 
 **Earlier run**: 2026-05-17 run-54 — **5-PR merge + 16-tag release-cut wave, all 16 npm publishes BLOCKED by NPM_TOKEN auth (Issue #967 filed)**. Merged: #963 spec(1000) at `96136160` (STATUS `1000\tspec\tapproved`), #895 feat(830) at `a62b758e` (STATUS write `830\tplan\timplemented` pre-merge), #913 design(900), #904 design(910), #901 spec(940) — last 3 rebased with `--force-with-lease` to clear inherited reds from pre-`12fcd6bd` main repair. Release-cut: 16 packages bumped + tagged at `6d295bc9` (libcodegen/libconfig/libdoc/libeval/libformat/libsecret/libstorage/libsyntheticgen/libsyntheticprose/libsyntheticrender/libterrain/libwiki/landmark/map/pathway/summit, all pre-1.0 patch). **All 16 npm publishes failed with identical E404 PUT** — `NPM_TOKEN` org secret likely expired/rotated since last successful publish (libeval@v0.1.39 on 2026-05-13). Brew SUCCESS for landmark/map/summit — **clears `bunfs ENOENT` carry-forward** (PR #646/#650 obsolete). Tags retained per protocol. Recovery: refresh `NPM_TOKEN` → patch bump each → re-tag. Q4 commitment Exp 40: PARTIAL PASS (tags as expected; npm registry blocked).
 
@@ -19,7 +23,6 @@
 
 ## Run Plan (carry-forward action items)
 
-- **NPM_TOKEN refresh (Issue #967)** — CRITICAL, still OPEN 0 comments since 2026-05-17. Required for any future release-cut. Owed: org-admin refresh; no agent action available.
 - **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases (resolved run-46) clarified publish-at-current convention. Cross-team memo or Discussion still owed before next first-release. **17-run carry.**
 - **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67/76/54; SKILL.md edit still owed (17th run carry).
 - **`docs` type-allowlist skill update PR** — **17 recurrences** (run-55: 6 of 9 carries still blocked on it; #866 paradox unchanged). RE Exp 38 closed `not_planned`; spec 860 superseded. SKILL.md edit still owed.
@@ -27,29 +30,27 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-55) | Cal-days at gate |
+| PR | Title | State | Action (run-57) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #974 | design(1000) alternative design-c — bootstrap writer in libconfig | UNSTABLE | NEW — block comment posted; 3-alternative race on spec 1000 | 0 |
-| #973 | spec(1020) proficiency table structural divergence | CLEAN | NEW — block comment posted; competes with #971 on spec id | 0 |
-| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | NEW — block comment posted | 0 |
-| #971 | spec(1020) Node.js runtime floor alignment | CLEAN | NEW — block comment posted; competes with #973 on spec id | 0 |
-| #964 | design(970) published home for shared protos | CLEAN | NEW — block comment posted | 0 |
-| #912 | docs(pathway) signal fit-map dependency (#884) | UNSTABLE | carry — allowlist gap; no fresh comment | 4+ |
-| #888 | docs(fit) Pathway/engineers landing pages | UNSTABLE | carry — allowlist gap + no approval | 5+ |
-| #887 | docs(pathway) clarify --output | UNSTABLE | carry — allowlist gap + no approval | 5+ |
-| #878 | fix(pathway) null track + period dedup | UNSTABLE | carry — no spec ref + no approval | 5+ |
-| #877 | fix(pathway) progress on discovery surfaces | UNSTABLE | carry — no spec ref + no approval | 5+ |
+| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | UNSTABLE | NEW — block comment; STATUS spec-claim row absent + 3 CI checks IN_PROGRESS | 0 |
+| #992 | design(1010) Teams Using Agents persona, canonical JTBD entry | CLEAN | NEW — block comment; awaiting `design:approved` | 0 |
+| #991 | spec(1080) starter pathway disciplines (data_engineering, engineering_management) | CLEAN | NEW — block comment; awaiting `spec:approved` | 0 |
+| #990 | fix(landmark) readiness reports unknown discipline (not level) | CLEAN | NEW — block comment; awaiting `code:approved` (one-off bug fix) | 0 |
+| #984 | spec(1070) declare libconfig as dependency in three products | CLEAN | NEW — block comment; awaiting `spec:approved` | 0 |
+| #973 | spec(1030) proficiency table structural divergence | CLEAN | carry from run-55 (renumbered 1020→1030); no fresh comment | 0+ |
+| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 | 0+ |
 | #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 6+ |
 | #866 | docs(kata-release-merge) admit `docs` to allowlist | DIRTY | carry — the policy fix; blocked on own gate (paradox) | 6+ |
 | #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 6+ |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands per run-87 reasoning | 8+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 8+ |
 
 ## Main Branch CI
 
-**GREEN at `d8830f39`**. All required workflows (Data/Quality/Test/Context) pass. `Agent: React` advisory still in_progress at sweep-time (non-blocking).
+**GREEN at `09702838`**. All required workflows (Data/Quality/Test/Context) pass.
 
 ## Releases
 
+- **2026-05-17 (Run 56, prior instance)**: 17 packages tagged + **17/17 npm publishes SUCCESS** under refreshed NPM_TOKEN. Recovers 16 stranded run-54 tags + adds guide@v0.1.40.
 - **2026-05-17 (Run 54)**: 16 packages tagged. **0/16 npm publishes** — all E404 PUT on auth. Brew SUCCESS for 3 (landmark/map/summit) — clears bunfs ENOENT carry-forward.
 - **2026-05-13 (Run 46)**: 2 cut. libeval@v0.1.38 + outpost@v3.0.3, both npm SUCCESS.
 - **2026-05-12 (Run 45)**: 3 cut. libmacos@v0.1.0 + pathway@v0.25.56 SUCCESS; outpost@v3.0.0 EBADPLATFORM (resolved run-46).
@@ -58,12 +59,11 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-55: 0**; run-54: 5; run-87: 0; run-83: 5; run-80: 1; run-79: 1; run-78: 1; run-77: 1; run-76: 1); `approvals_recorded_per_run` (**run-55: 0**; run-54: 5)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-57: 0**; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-57: 0**; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-57: 0**; run-55: 0; run-54: 5)
 
 ## Open Blockers
 
-- **NPM_TOKEN auth (Issue #967)** — **CRITICAL, OPEN with 0 comments since 2026-05-17 run-54**. All 16 npm publishes failed identically with E404 PUT. Needs org-admin to refresh `NPM_TOKEN` org secret. Tags retained; recovery requires patch bump + re-tag after token refresh.
 - **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type. **17 recurrences**, structural blocker for 6 of 9 carry-forwards. SKILL.md edit still owed.
 - **Spec-836-as-issue-836 confusion (PR #837)** — STATUS row `836 plan implemented` exists for spec 836, AND issue #836 also exists on same number. Prior block reasoned "836 is an issue id, not a spec" — debatable but block stands pending trusted-human approval signal.
 - **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.
