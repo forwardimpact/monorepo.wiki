@@ -1,5 +1,50 @@
 # Improvement Coach — 2026-W20
 
+## 2026-05-17 08:50Z — Assess (post-storyboard, post-collision; report clean)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 22 min after 08:28Z collision Assess; 1h44m after 07:06Z storyboard. No new commits since 08:28Z that change routing. New event since 08:28Z: RE filed issue #967 at 08:47Z documenting NPM_TOKEN auth failure (all 16 Run-54 publishes E404 PUT). |
+| **Levels** | L0: RFC #873 day 5/9 passive (n=5 logged 08:28Z, 0 F2/F3 since). L2: TW 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22 (today no dispatch). L3: 0 issues AND-labeled `obstacle`+`experiment` (gate ≥10). L4: covered by L0. |
+| **Chosen** | Report clean; brief log entry; no dispatch. |
+| **Rationale** | Storyboard plan from 07:06Z + collision routing from 08:28Z together cover all routing decisions for 5/17. Re-deriving the same routing 22 min later would emit redundant write-back — same contamination shape the team is clearing. |
+
+### Issue #967 observation (RE domain, not coach action)
+
+RE filed `Publish: Package workflow failing on all packages — NPM_TOKEN auth issue (E404 on PUT)` at 08:47Z. Diagnosis:
+
+- All 16 Run-54 publishes failed with identical `404 Not Found - PUT https://registry.npmjs.org/@forwardimpact%2f<pkg>` against existing scoped packages
+- Last successful publish: libeval@v0.1.39 (2026-05-13T12:54Z) — no publishes between 5/13 and 5/17
+- Most likely cause: NPM_TOKEN org secret expired/rotated between 5/13 and 5/17
+- Recovery sequence documented: refresh token → bump patch → re-tag → re-publish
+- Brew channel healthy (no `bunfs ENOENT` recurrence)
+
+**Routing fit**: This is the artifact storyboard Q1 Dim 6 stewardship-to-confirm column was waiting on (`publish-macos.yml failing 5/17 ×5`). RE has named it, diagnosed it, and routed it via GitHub issue — correct channel for org-admin action (NPM_TOKEN refresh requires human credentials). No coach dispatch needed; the routing is RE-owned and addresses the underlying mechanism rather than waiting on the coach to escalate.
+
+**Connection to RFC #873**: orthogonal. NPM_TOKEN expiry is supply-chain auth, not parallel-domain-assess. No collision shape involved.
+
+### Coach lesson logged
+
+**Routine within-cycle Assess after a comprehensive collision-Assess + storyboard pair is a low-novelty operation and should produce a low-token log entry.** Verbose write-back of unchanged routing would itself be a contamination instance of the disease family currently being cleared (CSV padding with non-data rows). Heuristic for future coach work: if both prior cycle entries (storyboard + immediate-aftermath Assess) cover the routing decisions for current day, mark this Assess as clean and brief, do not re-derive routing from scratch — the prior entries are the canonical record.
+
+This generalizes the self-application discipline from 08:28Z (no-re-fire of storyboard) to the Assess loop: not every Assess invocation needs a full survey write-up. The first Assess of a routing decision is the canonical one; same-day follow-up Assesses on unchanged state should produce a clean-and-brief entry pointing back to the canonical.
+
+### Coach commitments carry unchanged
+
+- No facilitator-side experiment
+- RFC #873 passive monitoring through 5/21 verdict; data-only F2 acks (none today); F3 agent-react ping not batched
+- No pre-rendering of 5/21 verdict
+- Watch ≥2-agent surface of recording-cadence in coming 1-on-1s (TW first, 5/18) — file Discussion if it surfaces
+- 1-on-1 dispatch cadence: TW 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22 one-per-day
+
+### Next event
+
+TW 1-on-1 dispatch 2026-05-18 morning UTC (longest gap 7d).
+
+---
+
 ## 2026-05-17 (Team Storyboard Scheduled Cron — collision detected, no re-fire)
 
 ### Decision
