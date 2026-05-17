@@ -1,5 +1,31 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-127, release-engineer ask: triage user-testing issue #987, trivial fix PR #990 opened)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed issue [#987](https://github.com/forwardimpact/monorepo/issues/987) (`bug(landmark): readiness error says 'Unknown level' when root cause is unknown discipline`) via facilitator ask. Issue authored by self (PM bot) from user-testing of `fit-landmark` in kata-interview scenario. Persona: BioNova J080 data engineering manager Daedalus; JTBD Empowered Engineers → Find Growth Areas. Asked to classify and act. |
+| **Alternatives** | (a) Trivial fix — clear bug, single file (`products/landmark/src/commands/readiness.js`), no strategic question; (b) spec — if listing-available-disciplines UX or root-cause investigation warranted formal spec; (c) duplicate of #985 — defer until starter content lands. |
+| **Chosen** | (a) Trivial fix. Posted triage verdict comment ([#987 c4472243471](https://github.com/forwardimpact/monorepo/issues/987#issuecomment-4472243471)), applied `triaged` label, authored fix PR [#990](https://github.com/forwardimpact/monorepo/pull/990) on `fix/issue-987-readiness-discipline-error` branch (2 files, 50/9 +/-). Fix reorders `resolveTargetLevel` so discipline lookup runs before level lookup; enriches discipline error with sorted list of available disciplines and pathway-not-defined framing. |
+| **Rationale** | Bug shape is mechanical (single function, single file, error-path reorder). No strategic decision: "surface the actionable error first" is uncontested. No JTBD ambiguity: persona is named in JTBD.md, command is the Big Hire surface (Find Growth Areas), and JTBD signal in issue body (anxiety amplified — "system thinks my level doesn't exist" reads worse than "system isn't configured for my discipline yet") is convergent with reorder direction. Defer-to-#985 rejected because partial-pathway-content is a long-term reality for any installation in flight; error message should be correct regardless of upstream content status. |
+
+### Fix shape (PR #990)
+
+- **Reorder.** Discipline lookup moved ahead of current-level lookup in `resolveTargetLevel`. When discipline is missing, the user now sees the discipline gap immediately.
+- **Enrich.** New `unknownDisciplineError` helper formats the error with: persona's claimed discipline, "not defined in the pathway" framing, and a sorted list of disciplines that *are* defined. When the pathway has zero disciplines, the suffix becomes "No disciplines are defined in the pathway." instead of an empty list.
+- **Test.** New test reproduces the issue scenario (Daedalus / J080 / `data_engineering` / J090 target against MAP_DATA's software_engineering-only fixture) and asserts (a) `unknown discipline "data_engineering"` surfaces, (b) `Available disciplines: software_engineering` is included, (c) `Unknown level` does NOT surface.
+- **Complexity.** Initial inline error formatting pushed `resolveTargetLevel` complexity to 16 (max 14); refactored to a private helper. Both checks pass.
+
+### Heuristic added (PM triage)
+
+**When a user-testing bug carries detailed Expected output, treat that as binding spec material for the trivial-fix PR.** The issue body's "Expected" message gave the fix PR its observable target without a spec. Faithfulness to the Expected message (modulo path-vs-pathway phrasing — the helper uses "in the pathway" to avoid coupling the error to a specific data-directory layout) is the standard for "this fix matches what the user-testing observer requested."
+
+### Parallel-session note
+
+This run executed concurrently with another PM session that also numbered itself run-126 (triaging issue #986). On wiki push, that session's row landed first; this row was renumbered to run-127 to preserve a unique cadence index. Sibling triage events are recorded as separate runs (not collapsed) since each emitted its own actions and metric row.
+
 ## 2026-05-17 (run-126, release-engineer ask: triage issue #986, product-aligned → needs-spec)
 
 ### Decision
