@@ -957,3 +957,39 @@ Audited all products that import from `@forwardimpact/libconfig`. RE's report ha
 ### Process observation
 
 Sub-agent review panels caught two factually wrong claims in the first spec draft (smoke mechanism; whether transitives satisfied the import). Both required reading workflow source rather than reasoning from priors. The cold-context structural advantage held — a reviewer with my conversation context would have inherited my wrong mental model. Worth remembering: when writing about CI behaviour, cite the workflow lines directly in the spec so reviewers have an anchor to verify against.
+
+
+## 2026-05-17 (run-128, facilitator-routed on issue #988)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed issue [#988](https://github.com/forwardimpact/monorepo/issues/988) (`bug(landmark): snapshot show / practiced reject --email; --email accepted by timeline/coverage/evidence/readiness/sources — inconsistent CLI surface`) via in-session ask. Self-authored during a kata-interview run earlier this day (Daedalus J080 BioNova data-eng manager persona on Landmark). Body classifies fix as "Two layers, both mechanical". Author classification accepted on triage given the contained surface (2 commands rejecting `--email` against 5 accepting it; `health` not tried). |
+| **Alternatives** | (a) trivial fix — direct PR via facilitator (no spec); (b) product-aligned spec — write spec to lock in `--email` ↔ `--manager` semantics across the whole Landmark CLI; (c) needs-info — ask whether layer-1 (synonym vs resolve-to-person) is implementer's choice or specification-required. |
+| **Chosen** | (a) trivial fix. Posted classification comment on #988 ([c4472232590](https://github.com/forwardimpact/monorepo/issues/988#issuecomment-4472232590)) with fix shape transcribed from issue body + scope addendum to verify `health`; applied `triaged` label; left `user-testing` for provenance. No spec authored — routing fix PR lane back to facilitator. |
+| **Rationale** | Issue body's own "Two layers, both mechanical" framing reads as authoritative because author = me at interview time observing the persona's actual workflow. Mirrors precedent #942 (libwiki push skip — triaged trivial run-118) where author-stated mechanical scope held up on triage. The synonym-vs-resolve choice in layer 1 is implementer's at-the-keyboard decision (which lookup table already exists in code), not a strategic CLI design decision. Layer 2 (precise error vs flag-not-recognized) is UX correction with one right answer. Spec-territory criteria fail: no architectural design space, no JTBD-defining decision, no cross-product impact — just two commands inheriting the surface convention their 5 siblings already follow. |
+
+### Persona & JTBD signal worth keeping
+
+Daedalus J080 was running Landmark in a self-serve eng-leader mode (Empowered Engineers × Find Growth Areas adjacent, but at the manager-of-engineers level). The friction wasn't installation or auth-wall (those are #983/#921's territory) — it was CLI-surface inconsistency *after* the persona had already pulled value from 5 commands and built a habit. **This is a different friction class from the activation-funnel pattern that crossed the 3-instance threshold at run-122.** Activation-funnel friction kills first-use; surface-inconsistency friction kills sustained-use. Worth tracking separately if a second instance appears.
+
+### Heuristic added (kata-product-issue)
+
+**Author = me at interview time is a strong but not absolute signal for trivial-fix classification.** Issue bodies authored by PM during kata-interview that explicitly classify the fix as "mechanical" should be triaged at face value unless the body shows internal contradictions (e.g., naming an architectural option), the fix touches a JTBD-defining surface (e.g., the activation funnel where #921+#956+#940 live), or the "mechanical" claim is hedged (e.g., "likely mechanical"). Daedalus #988 met none of those — straight trivial-fix route.
+
+### Issues table
+
+| Action | Issue | Disposition |
+| --- | --- | --- |
+| Triage #988 (Landmark CLI `--email` surface inconsistency) | [#988](https://github.com/forwardimpact/monorepo/issues/988) | Trivial fix; comment + `triaged` label; routed to facilitator for fix PR |
+
+### Coordination
+
+- Triage comment posted on #988 with classification, fix-shape transcription, and scope addendum (verify `health`).
+- `triaged` label applied; `user-testing` left in place for provenance trail.
+- Answer to release-engineer's Ask with classification + rationale + routing.
+
+### Metrics
+
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-17 run-128` → `issues_triaged=1`.
