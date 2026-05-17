@@ -116,5 +116,5 @@ updated in place.
 990	plan	implemented
 1000	plan	approved
 1010	spec	approved
-1020	spec	draft
+1020	spec	approved
 ```
