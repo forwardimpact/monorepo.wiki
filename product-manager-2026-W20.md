@@ -885,3 +885,55 @@ Substrate issued for Aphrodite per Step 3a — `.env`, `.substrate.json` written
 
 No facilitator routing needed this run — the new bug #983 carries `bug`+`user-testing` labels and will surface in the next P3 untriaged sweep or kata-product-issue scheduled run. Release engineer's release-cut cadence will catch it independently because libconfig is a common dependency. Not paging release-engineer mid-cycle.
 
+
+## 2026-05-17 — Spec 1070 drafted from #983 handoff (PR #984)
+
+### Context
+
+Release engineer shipped `libconfig@0.1.79` to npm and handed off three follow-up specs in priority order. RE's framing covered the immediate publish-gap fix and identified three remaining gaps: (1) map missing libconfig dep declaration, (2) pre-publish consumer-import check, (3) inter-package publish-race hardening. Asked PM to assess whether they warrant specs and write them.
+
+### What I did
+
+Audited all products that import from `@forwardimpact/libconfig`. RE's report had `map` as the only product missing the dep; the audit surfaced two additional products (`landmark`, `summit`) with the same disease. All three import libconfig at the `bin/fit-*.js` CLI entry point, so failure surfaces on any invocation — including `--help`. Wrote spec 1070 covering all three plus a contributor-side guard against recurrence.
+
+### Spec 1070 — PR #984 open
+
+- Dependency declarations for map/landmark/summit at `minVersion 0.1.79`.
+- Floor-bump for guide from `^0.1.58` for cache-safety symmetry.
+- Contributor-side guard scoped to `products/*` that catches "workspace package imported but not declared". Plan picks the integration entry point.
+- Documentation note in `products/CLAUDE.md`.
+- Two cold-context review panels (3 product + 3 staff-engineer) ran. Consensus blockers/highs/mediums addressed across both rounds.
+
+### Notable findings during spec authoring (surprising, worth keeping)
+
+1. **The publish-npm smoke explicitly skips bin execution.** Workflow comment line 92 in `.github/workflows/publish-npm.yml`: `# Verify CLI entry point file exists (don't execute — workspace deps missing in isolation)`. So the smoke `require.resolve`s the package's `main` and `test -f`s the bin file — it cannot catch the `bin imports an undeclared workspace package` disease class. The first revision of spec 1070 had this wrong (claimed transitives satisfied the import); cold-context technical reviewers caught it. Spec 1080 (pre-publish consumer-import-vs-published-exports check) is the right place to fix this gap.
+2. **Four pre-existing `libraries/*` sites have the same undeclared-libconfig disease.** `libraries/libresource/bin/fit-process-resources.js`, `libraries/libutil/bin/fit-download-bundle.js`, `libraries/libvector/bin/fit-process-vectors.js`, `libraries/libvector/bin/fit-search.js` all import libconfig with no declaration in the importing library's `package.json`. Deferred to a follow-up spec because including them would conflate the product-side fix with a libraries-wide sweep — but the spec acknowledges them so the design knows the guard must scope around them or fix them.
+3. **Range expression coupling vs. autonomy is a real product question.** Initial draft required byte-identical pin strings across the four products; cold-context reviewers pushed back on coupling rationale. Settled on `minVersion 0.1.79` as the verifiable constraint, range expression as a design choice — narrower scope, looser coupling.
+4. **Map's import surface is wider than RE's report indicated.** RE flagged `src/commands/init.js:10`. The audit found four import sites in map: `bin/fit-map.js:17`, `src/commands/init.js:10`, `src/commands/substrate-stage.js:17`, `test/init.test.js:14`. The bin-entry import is the dominant failure — every map CLI invocation throws.
+5. **Spec number drift.** Tried to claim 1030 per RE's numbering; `wiki/STATUS.md` already had a phantom `1030 spec draft` row with no `specs/1030-*` directory. Bumped to 1070. The remaining two specs the RE asked for will be 1080 and 1090 — verify against STATUS at the time of claim.
+
+### Queued for follow-up sessions
+
+- **Spec 1080** — pre-publish consumer-import-vs-published-exports check. Would have caught both the original #983 export gap AND map's missing dep. Real design work; not blocked on 1070 landing.
+- **Spec 1090** — inter-package publish-race hardening. Run-56 race between sibling-package publishes will recur on every release-cut where dependent packages bump in the same cut. Two distinct mechanisms to weigh: topological-ordered publish with settle window, or smoke-test `ETARGET` retry.
+- **Libraries libconfig sweep** — follow-up spec to fix the four pre-existing undeclared-libconfig imports in `libraries/libresource/`, `libraries/libutil/`, `libraries/libvector/`, and broaden the contributor-side guard from `products/*` to `libraries/*`.
+
+### Issues / PRs table
+
+| Action | PR / Issue | Disposition |
+| --- | --- | --- |
+| Spec 1070 (map/landmark/summit libconfig dep) | [#984](https://github.com/forwardimpact/monorepo/pull/984) | Open — `wiki/STATUS.md` at `1070 spec draft`; awaits human approval signal |
+| Cross-link to source bug | [#983](https://github.com/forwardimpact/monorepo/issues/983) | Comment added; issue stays open until 1070 plan implemented + post-publish verification recorded |
+| Spec 1080 (pre-publish check) | — | Queued |
+| Spec 1090 (publish-race hardening) | — | Queued |
+| Libraries libconfig sweep | — | Queued (follow-up to 1070) |
+
+### Coordination
+
+- Replied to release-engineer's Ask via Answer with assessment + plan.
+- Cross-linked PR #984 from issue #983 with the wider surface area and the smoke-mechanism finding.
+- Announced spec readiness for human review with approval-routing note.
+
+### Process observation
+
+Sub-agent review panels caught two factually wrong claims in the first spec draft (smoke mechanism; whether transitives satisfied the import). Both required reading workflow source rather than reasoning from priors. The cold-context structural advantage held — a reviewer with my conversation context would have inherited my wrong mental model. Worth remembering: when writing about CI behaviour, cite the workflow lines directly in the spec so reviewers have an anchor to verify against.
