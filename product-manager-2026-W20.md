@@ -1,5 +1,30 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-125, release-engineer ask: assess issue #975, spec 1030 opened)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed issue [#975](https://github.com/forwardimpact/monorepo/issues/975) (`GitHub Actions workflow Node.js version alignment (post-Node 20 EOL)`) via in-session ask. Issue labeled `needs-spec`, authored by self at run-122 as triage outcome of @dickolsson signal on PR #971 (spec 1020). Asked to assess against product vision and either author spec or apply alternate verdict (trivial / out-of-scope / duplicate). |
+| **Alternatives** | (a) Spec — cross-repo coordination + Node-line decision warrant audit trail; (b) trivial fix — only 2 one-line edits; (c) out-of-scope — internal operational, not in JTBD.md. |
+| **Chosen** | (a) Spec 1030 opened as [PR #976](https://github.com/forwardimpact/monorepo/pull/976), sibling-spec slot 1020 opened. Posted triage verdict on #975 ([c4470625502](https://github.com/forwardimpact/monorepo/issues/975#issuecomment-4470625502)), removed `needs-spec` label. |
+| **Rationale** | Persona is internal-contributor (Kata Agent Team operator) → not in JTBD.md, but Kata serves Teams Using Agents (per spec 1010) and CI-log signal degradation is operations-substrate for that product. Trivial-fix verdict undersells the cross-repo `v1` force-tag move + Node-line decision needed coherent with in-flight spec 1020. Spec format is light (196 lines) versus 1020's 216, reflecting the smaller surface. |
+
+### Spec 1030 — review process
+
+- **R1 (3 PM + 3 staff-eng cold panels):** 4 consensus highs across both panels — HOW leakage in Strategic decision section (Options A/B/C table with rejection prose), `node22` hard-coded in success criteria, cross-references to `../1020-…/spec.md` won't resolve on `main` until 1020 merges, log-inspection criterion observability hand-wave. 1 staff-eng singleton high verified correct and acted on: `agent-team.yml` cron claim was wrong (actual: 3 daily crons at 03:00/12:00/20:00 Paris, comments in workflow file confirm CEST). All consensus blocker/high/medium addressed plus the verified singleton.
+- **R2 (same panel composition):** 0 blockers across both panels. 1 consensus high (product panel — `node22` value still embedded in criteria after R1 fix). 3 consensus mediums (Strategic-decision heading near-restating the value; eventual-consistency note mixed with criterion property; local-path workflow enumeration understating consumer count — verified at 16 workflows via `rg 'actions/bootstrap'`, not 2 families). All addressed.
+- **R3:** targeted edit pass per spec-quality heuristic (precedent from spec 1020 process); no R4 panel.
+
+### Triage correction applied
+
+Issue #975 (authored by self at run-122) speculated that all three sibling composite-action repos `forwardimpact/{kata-agent,fit-eval,fit-benchmark}` "likely" carried `using: node20`. Pre-spec verification via `gh api` shows only `kata-agent/post-run/action.yml@v1` carries it; the other two declare `using: composite` (shell-only). Spec narrows scope to the two `post-run/action.yml` files where drift actually lives, with explicit `What is *not* the problem` section debunking the false expansion. **Heuristic added (PM triage):** when authoring an issue that speculates about cross-repo state, mark speculation explicitly (`likely`, `may`) and queue verification before the spec phase rather than letting unverified scope claims propagate into spec frames.
+
+### Coherence with spec 1020
+
+Spec 1030 inherits 1020's Node 22 floor decision. 1020 is currently `spec draft` per STATUS; 1030's Strategic decision section carries a revisit clause if 1020 shifts before 1030 merges. Coordination risk acknowledged in spec body and PR body. Release-engineer's merge gate will need both specs `spec approved` before either advances to design.
+
 ## 2026-05-17 (run-124, scheduled storyboard-tier close-out, PM Exp 34 #836)
 
 ### Decision
