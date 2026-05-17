@@ -1,13 +1,38 @@
-# Reflection on `fit-trace` — 2026-05-16
+# Reflection on `fit-trace` — cumulative (2026-05-16, extended 2026-05-17)
 
-A brief retrospective on how `fit-trace` was used in this session to study the
-memory protocol across kata skills, followed by a punch list of incremental
-CLI improvements that would have made the same investigation faster.
+This file accumulates reflections on `fit-trace` across multiple analysis
+sessions. The 2026-05-16 reflection (below) covers the memory protocol
+study; § Second pass (2026-05-17) adds recurrence notes and new pain
+points from the kata-interview QoL analysis.
+
+**Sessions covered:**
+
+- 2026-05-16 — memory protocol study across kata skills; companion
+  findings in
+  [`memory-protocol-study-2026-05-16.md`](memory-protocol-study-2026-05-16.md).
+- 2026-05-17 — kata-interview QoL analysis (2 runs × 2 participants);
+  companion findings in GitHub issue #993.
+
+**Cumulative synthesis.** Two analysis sessions, four traces, ~45
+fit-trace calls. The CLI optimises for "I know what I'm looking for"
+extraction (JSON output, fine-grained turn queries, regex search). The
+SKILL.md method recommends "browse to form a theory" exploration. The
+two halves don't reinforce each other — both sessions wrote Python
+wrappers to bridge the gap. Three workflow blockers recurred in both
+sessions; see top of § Priority ranking.
+
+---
+
+A brief retrospective on how `fit-trace` was used in the 2026-05-16
+session to study the memory protocol across kata skills, followed by a
+punch list of incremental CLI improvements that would have made the
+same investigation faster. § Second pass (2026-05-17) appends to that
+punch list.
 
 The companion artifact is
 [`memory-protocol-study-2026-05-16.md`](memory-protocol-study-2026-05-16.md),
-which contains the actual findings. This file is about the tool, not the
-findings.
+which contains the actual 5/16 findings. This file is about the tool,
+not the findings.
 
 ## What I used `fit-trace` for
 
@@ -139,6 +164,10 @@ boilerplate before any actual analysis.
 - **`download` succeeding even when the run errored.** The Interview run
   25958852003 errored but the supervisor side downloaded cleanly and was
   fully analyzable.
+- **`reasoning` extraction (added 5/17).** Clean indexed list of agent
+  thinking-before-action. Used in the 5/17 pass to surface the central
+  theory ("supervisor reassembles persona data the substrate already has")
+  cheaply. The standout positive of that session.
 
 ## What got in the way
 
@@ -308,19 +337,129 @@ and when" is useful for understanding the participant briefing.
 **Proposal.** `npx fit-trace tool-search <file>` emitting each ToolSearch
 call with its resolved tool names and the turn index.
 
-## Priority ranking
+## Second pass (2026-05-17)
 
-If only three of the above shipped, the marginal value would be highest
-for these:
+Re-ran the same toolchain over two kata-interview runs (25999252444 and
+25999790849) to identify QoL improvements to the substrate/roster
+tooling; companion findings in GitHub issue #993. ~20 fit-trace calls
+across 4 trace files (two participants × two runs).
 
-1. **`tool-calls` with paired result.** Half the session's Python wrappers
-   were reconstructing this view.
-2. **`commands` / `paths` aggregators.** Answer "what did the agent do
-   with Bash and Read/Edit/Write" without parsing JSON.
-3. **Variadic file arguments + filename-prefixed output.** Turn cross-
-   trace queries from "write a Python loop" into a one-liner.
+### Recurring pain points from the 5/16 list (still hit)
 
-The rest are quality-of-life polish; these three are the workflow.
+- **#3 — search results are JSON arrays.** Wrote the same Python
+  one-liner ~15 times during the session.
+- **#4 — no tool_use/tool_result pairing.** Hand-walked the same
+  index-adjacency trick to pair Bash commands with their stdout.
+- **#5 / #6 — no `paths` / `commands` aggregators.** Wrote Python to
+  extract Bash invocations and Read targets per participant.
+- **#9 — no cross-trace queries.** Wanted to diff run-1 vs run-2 timelines
+  directly; ended up running each command twice and visually diffing.
+- **#11 — no compare/diff.** Same need, more acute when the two runs are
+  specifically meant to be compared (same workflow, different outcomes).
+- **#12 — `stats` doesn't break down by tool.** Wanted cost-per-tool to
+  weight which surfaces dominate spend.
+
+Three of these (#3, #4, #9/#11) are workflow blockers, not friction —
+both sessions wrote Python around them.
+
+### New pain points the 5/16 list missed
+
+#### 15. `overview` numTurns lies on per-participant ndjson
+
+`npx fit-trace overview /tmp/trace-<id>/trace--default--supervisor.supervisor.ndjson`
+reports `numTurns: 1`. The file contains 147 actual events. The "1"
+comes from the metadata block at the top of the ndjson, which records
+the session's claimed turn count — not a count of events in the stream.
+
+I almost concluded the supervisor barely did anything. Caught only by
+running `timeline`, which scrolled past 50+ entries.
+
+**Proposal.** Reconcile metadata-numTurns with actual event count.
+Report both ("session-claimed 1 / counted 147") or synthesise the field
+from events.
+
+#### 16. `structured.json` vs participant-split ndjson — which is canonical?
+
+Both can be passed to any fit-trace command. They return different
+numbers for the same `overview` and `stats`. The relationship isn't
+documented in the skill or in CLI help. I tried `structured.json` first,
+got confused by the numbers, switched to per-participant ndjson because
+the ownership was clearer.
+
+**Proposal.** Document the layout in SKILL.md § When to Use. Or default
+to the ndjson view when both exist and warn if a query is better
+answered on one or the other.
+
+#### 17. `search` matches are stringified previews, not structured
+
+When `search` hits a tool_use block, the returned `matches` array gives
+a truncated string like `tool_input(Bash): ...command:"..."`. To get
+the full Bash command, I had to refetch the turn by index and walk
+`content[].tool_use.input.command` myself.
+
+**Proposal.** Include the matched block as structured JSON in the
+search result, or add `--show-input` / `--show-content` flags.
+
+#### 18. Output envelope inconsistency across commands
+
+- `errors` returns a flat array: `[{index, role, content, ...}]`
+- `search` returns `[{turn: {...}, matches: [...]}]`
+- `tool <name>` returns turn objects: `[{index, role, content, ...}]`
+
+Each requires its own Python shape to extract values; pipelines don't
+reuse across queries.
+
+**Proposal.** Pick one envelope and apply consistently — either always
+`[{turn: {...}, ...}]` or always `[{index, ...}]`.
+
+#### 19. `stats` per-turn breakdown crowds out totals
+
+The headline question — "what did this cost?" — is answered in the top
+three lines of `stats`. Then 40+ per-turn entries follow that crowd
+them off-screen. Useful when debugging a specific turn; noise when
+triaging.
+
+**Proposal.** `--summary` flag for totals only, or move per-turn detail
+behind `--detail`.
+
+### Synthesis observation
+
+5/16's 14 pain points are dominated by **aggregation primitives**
+(commands, paths, tool-calls, hooks). 5/17's 5 new pain points are
+about **visibility** (numTurns sanity, envelope shape, match structure,
+summary view). Both point at the same root: the tool optimises for the
+analyst who already knows what they're extracting, not the analyst
+who's browsing to form a theory. The SKILL.md method explicitly
+recommends the latter mode. The CLI defaults push you out of it.
+
+## Priority ranking (cumulative across 2026-05-16 and 2026-05-17)
+
+The 5/16 top three hold — both sessions hit them, neither got around
+them:
+
+1. **`tool-calls` with paired result.** (5/16 #4, 5/17 reconfirmed.)
+   Half the Python wrappers in both sessions were reconstructing this.
+2. **`commands` / `paths` aggregators.** (5/16 #5, #6, 5/17 reconfirmed.)
+   Answer "what did the agent do with Bash and Read/Edit/Write" without
+   parsing JSON.
+3. **Variadic file arguments + filename-prefixed output.** (5/16 #9,
+   5/17 reconfirmed via cross-run compare need.) Turn cross-trace
+   queries from "write a Python loop" into a one-liner.
+
+Promoted to next tier by 5/17 reinforcement:
+
+4. **`compare` primitive between two runs.** (5/16 #11, 5/17 explicit
+   need.) Same-workflow different-outcome diffing is the headline use
+   case for a tool pitched at "see whether a change improved outcomes".
+5. **`--format table` / pretty defaults across analysis commands.**
+   (5/16 #3, 5/17 #17, #18.) JSON becomes opt-in via `--format json`.
+   Eliminates the Python-wrapper tax both sessions paid.
+6. **`stats --by-tool` and `--summary`.** (5/16 #12, 5/17 #19.)
+   Tool-share of cost is the first question for any expensive run;
+   totals are the second.
+
+The rest are quality-of-life polish; these six are the workflow that
+two independent sessions arrived at.
 
 ## What I would not change
 
