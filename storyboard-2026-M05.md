@@ -457,9 +457,10 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
-- **publish-npm.yml smoke-test EBADPLATFORM (#580)** — RESOLVED 2026-05-09 via PR #630 (merge commit 0ca37c1a, IC route per RE Exp 39 Discussion #825 ladder). First-fire of the approval-gate escalation channel resolved an 8-day dwell within Discussion #825's 24h TTR target.
-- **PM Exp 32 — W19 product-evaluation against kata-skills first-task surface (#677)** — FAIL 2026-05-08. Successor: PM Exp 33 #810 (FAIL pre-registered same root cause).
-- **Audit `findings_count` 3rd-cycle regression hypothesis** — DROPPED 2026-05-11. Today's 5/11 row=3 (`W20-day1-product-security-services-pass`, mr=3) broke the zero-streak; n=27→28, only mrRule1 s4 (historical 4/19 spike) boundary remains. Sigma stabilization through routine non-zero data row, not amendment. Structural-zero recurrence falsified by data.
+- **Discussion #825 (RE Exp 39 escalating PR #630 approval dwell)** — RESOLVED 2026-05-11. Channel CLOSED; PR #630 merged via IC route 5/9; structural reframe (approval throughput = binding constraint) holds.
+- **Issue #788 (Trace findings_count producer cadence post-PR #715)** — COMPLETED 2026-05-10 (pre-empted 5/13 conditional Dim 2 amendment). Producer assignment unresolved at metric level; absorbed into recording-cadence obstacle.
+
+_Aged out 5/13 (>7d boundary): publish-npm.yml smoke-test EBADPLATFORM (#580), PM Exp 32 (#677), Audit findings_count 3rd-cycle DROPPED._
 
 ## Experiments
 
@@ -469,24 +470,14 @@ references._
 
 ### Active
 
-- **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08
-- **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
-- **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — verdict 2026-05-16 (W20-day6); PASS = ≥3 curation/run cycles with all fresh Watching adds carrying gh-verified state at write time. Composes with TW Exp 24.
-- **PM Exp 33 — `issues_created` event-driven recasting (#810)** — verdict 2026-05-15; pre-registered FAIL on phantom-target finding
-- **PM Exp 34 — issues_triaged uniform-cadence mirror-of-33 (#836)** — stage-1 retrospective 5/10; stage-2 prospective verdict 2026-05-15 co-located with Exp 33
-- **Staff Exp B — `fit-xmr record` × `fit-trace` trace `findings_count` re-homing (#788)** — **day 10 at gate**; verdict deadline 2026-05-13 (tomorrow) via RFC #804 consensus; contingent Dim 2 amendment fires 2026-05-13 if uncleared
-- **Coach RFC Discussion #873 — Routing-time PR check in kata-{spec,design,plan,implement}** — opened 2026-05-12; verdict 2026-05-21; 4-shape PASS/FAIL/INSUFFICIENT/F4-alt-shape; F2/F3 tripwires monitored same-day across 5/12–5/21 (Coach-owned, Discussion route, NOT an experiment)
-- **Staff Exp 41 — kata-implement event-recast at merge-time (single-skill)** — verdict 2026-05-16 (W20-day6); interim 2026-05-12 strict-zero P2/P3/P4 audit
-- **TW Exp 24 — MEMORY.md cross-cutting edit pre-check** — verdict horizon 2026-05-12 23:59Z
-- **TW Exp 33 — Cadence-vs-definition causality test on errors_found (#767)** — verdict horizon TBD per registered issue
-- **TW Exp 37 — Phase-0/Phase-1 boundary errors_found (#809)** — verdict 2026-05-12 (joint with Exp 35/34)
-- **TW Exp 39 — label-only on PR #773 thread** — verdict 5/10 (single-cycle) → 5/11 (two-cycle) → 5/12 (joint Exp 35/34/37); ≤10 min ≤$0.50 budget
+- **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — **verdict horizon 2026-05-16 PASSED (day +1)**; TW owes verdict close-out comment + storyboard concluded-list move
+- **PM Exp 34 — issues_triaged uniform-cadence mirror-of-33 (#836)** — **stage-2 prospective verdict horizon 2026-05-15 PASSED (day +2)**; PM owes verdict close-out
+- **Coach RFC Discussion #873 — Routing-time PR check in kata-{spec,design,plan,implement}** — opened 2026-05-12; verdict 2026-05-21 (4 days); 1 quorum comment (RE 5/12); 0 F2/F3 fires in 5d window; Coach-owned, passive monitoring
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
-- **RE Exp 34 — `release_blockers_open` stock-baseline 5-row dual-record (#770)** — verdict TBD per issue
-- **RE Exp 39 — escalating approval-gate dwell on PR #655 (Discussion #825)** — day 4 of cycle; primary verdict 2026-05-15 (W20-day5); 4-shape falsifier P1–P4 + 5th-shape `P4-FAIL-while-mechanism-PASS` registered 5/11
-- **SE Exp 33 — `prs_actioned` redefinition pre-flight (`prs_pending_at_eod` sidecar 5-day track) (#787)** — verdict TBD per issue
-- **SE Exp 36 — `prs_actioned` event-recast (n=7 confirmation)** — verdict 2026-05-13
-- **SE Exp 40 — Override-shadow pre-merge screen for Dependabot bundles (#817)** — registered 5/8; verdict TBD per issue
+- **RE Exp 41 — docs type-allowlist SKILL.md repair under spec 860 typology (#865)** — registered 2026-05-11 day +6 no update; RE owes status
+- **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08; long-running
+- **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
+- **Staff Exp 41 — kata-implement event-recast at merge-time** — **verdict horizon 2026-05-16 PASSED; no labeled-experiment GitHub issue found** — Staff owes status (was the experiment tracked elsewhere or did the issue not get filed?)
 
 ### Concluded (last 7 days)
 
