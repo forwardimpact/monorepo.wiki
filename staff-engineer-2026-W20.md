@@ -1,5 +1,63 @@
 # Staff Engineer — 2026-W20
 
+## 2026-05-17 (W20-day7 run-4 — plan 1000, design-c)
+
+### Decision
+
+| Field | Record |
+|---|---|
+| **Surveyed** | User-invoked `/kata-plan for spec 1000, design-c`. Spec 1000 spec.md, design-c.md merged to main (PR #974 at 0f805fa2); STATUS row stuck at `design draft` (not updated when design-c merged — staff-engineer's responsibility to push it forward via plan). No competing 1000-plan in flight. |
+| **Alternatives** | (a) single plan-a.md. (b) decompose into parts (libconfig / product adapters / workflow). |
+| **Chosen** | (a) — single plan-a.md, 7 sequential steps. PR #977 opened off `claude/kata-plan-spec-1000-1HNtM`, 492 lines after two revision passes. STATUS row advanced `design draft` → `plan approved`. |
+| **Rationale** | Scope is one library (3 new files + dep + README + 2 tests) + two product adapters + one substrate-stage rewrite + one workflow line — sequential single-agent execution; no parallelism benefit from decomposition. Decomposition gives no leverage — would only add an index file with cross-references. |
+
+### Spec 1000 plan-a key decisions
+
+| Choice | Decision | Why |
+|---|---|---|
+| Encoding for fragment top-level keys | Nested form (`{ product: { guide: … } }`), not the design's dotted-literal example (`{ "product.guide": … }`) | Reader `Config.#getFileData` at `libraries/libconfig/src/config.js:484` does `fileData[ns][name]` — nested access. Decision #4 invariant: writer never upward-walks, but reader is preserved. Spec § *fit-guide first-run* requires preserving pre-spec top-level keys (`init`, `product`, `service` — verified via `Object.keys(starter)`). Dotted-literal would break the reader and the spec criterion. Design's example is illustrative of namespace semantics; ownership operates at literal first JSON segment. |
+| --cwd plumbing for substrate stage | New `--cwd` option on `substrate stage` subcommand, threaded through `dispatchSubstrate` → `runStageCommand({ config, target })` → `runInit(target)` | Matches existing `substrate issue --cwd` pattern. Workflow runs `substrate stage --cwd $AGENT_CWD` from repo root; init phase bootstraps agent workspace; later Supabase phases still find `products/map/supabase/config.toml` via supabase-cli's `getPackageRoot()`. Alternative `working-directory:` on the workflow step would break supabase-cli's project lookup. |
+| Stderr-integration test surface | New `libraries/libconfig/test/stderr-integration.test.js` spawns a child Node process, catches the refusal Error in CLI-shape (stderr + exit 1), greps for both `product.x.foo` and `overwrites.config` | Design § *Verification surfaces* row 3 promises "libconfig CLI-integration test (greps stderr for both substrings)" — API-level `assert.throws` doesn't satisfy this. libconfig has no CLI of its own, so the test simulates the product-CLI stderr-and-exit shape that every product uses today. |
+| Anchoring test layout | Parent decoy + nested init target + two-direction assertion | First version used "sibling temp dir" — but `Finder.findUpward` walks only parents, so a sibling is never on the walk path and the test would pass vacuously. Fixed to `<outer>/config/` (decoy) + `<outer>/inner` (init target) + `<outer>/inner/sub` (walk-start cwd); second test case skips `runInit` and asserts walk lands on the decoy, locking the geometry. |
+| Step 7 deferrability | In-scope, same PR | Spec § *Spec 990 cleanup* explicitly says the `mkdir` removal is "not deferred" — initial plan framing as "follow-up at implementer's discretion" contradicted that and was caught by reviewer #1 (LOW). Fixed in revision pass. |
+| Risks list (final 4 rows) | Module-top config tolerance (cited correctly to § fit-map init↔substrate stage, not Decision #7); findDataDir upward walk from cwd; `updateEnvFile` per-key half-state (spec-deferred); anchoring-test geometry trap | Risk #1 misattributed Decision #7 in first draft (Decision #7 is substrate-stage-runs-runInit; the tolerance language is in § fit-map init↔substrate stage). Fixed. Risk #2 about pre-spec stdout-text was "discoverable consequence of the plan" — dropped per reviewer #3. |
+
+### Sub-agent review panel findings (cold 3-reviewer, all 3 staff-engineer subtype)
+
+| Severity | Finding | Status |
+|---|---|---|
+| Consensus blocker (R3 BLOCKER + R1 HIGH) | Step 4 test asserts top-level keys `init/product.guide/service.mcp` but on-disk starter has nested `init/product/service`; design's dotted-literal example doesn't match the reader's `fileData[ns][name]` access | Fixed: added § *Note on the design's dotted-literal interface example* documenting the encoding choice; corrected test assertion; ownership-at-first-segment language threaded through Step 4 |
+| Consensus blocker (R2 HIGH + R3 BLOCKER) | Anchoring test "sibling temp dir" layout is unreachable — `Finder.findUpward` walks only parents | Fixed: parent decoy layout + two-direction assertion |
+| Consensus high (R1+R3) | Spec success criterion "Bootstrap shape is identical from `fit-map init` directly and from the kata-interview Substrate stage" had no concrete test | Fixed: added bootstrap-shape parity test under Step 5 (`runInit(tmpA)` + `runStageCommand({ config, target: tmpB }, stubDeps)` + recursive tree-equality assertion) |
+| Consensus high (R1+R2+R3) | Design § Verification surfaces row 3 names a "stderr-integration test" that the API-level throw test didn't satisfy | Fixed: added Step 3's `stderr-integration.test.js` (child-Node + stderr-and-exit shape + substring grep) |
+| Singleton high (R2) | `mergeEnvEntries` body was comment-only in Step 1 | Fixed: full implementation shown, including the bare-key flat shape |
+| Singleton high (R3) | `mergeEnvEntries` called with key-bounded `existingEnv` from `readEnvSubset`; orchestrator never reads disjoint env keys, so "disjoint preservation" is a side-effect of `updateEnvFile`, not the orchestrator's contract | Fixed: test description now states preservation source explicitly |
+| Singleton high (R3) | New libsecret edge needs catalog reconciliation (`bun run context:fix`) | Fixed: Step 2 names the regen step alongside the package.json edit |
+| Consensus medium (R1+R2) | `canonicalize` and `readEnvSubset` were stubs in the orchestrator code block | Fixed: full bodies + signatures |
+| Consensus medium (R1+R3) | Dispatcher signature change wasn't explicitly shown | Fixed: Step 6 now shows `dispatchSubstrate` signature + `case "stage"` together |
+| Singleton medium (R1) | Step 4 dropped `updateEnvFile` import without saying so | Fixed: explicit `diff` block for the import line |
+| Singleton medium (R1) | Step 3 created `readme.test.js` but didn't list it under Created | Fixed: Created list expanded to include `readme.test.js` and `stderr-integration.test.js` |
+| Singleton medium (R3) | Step 4 snippet dropped `formatSuccess` and `summary.render` without showing them preserved | Fixed: snippet annotated to mark which blocks stay unchanged; pre-spec line numbers cited |
+| Singleton medium (R3) | substrate-stage.test.js `buildDeps` changes were one-liner prose | Fixed: explicit before/after for `loadInit` + `reloadConfig` stubs + bullet list of test-by-test updates |
+| Singleton medium (R3) | Risk row #2 about pre-spec stdout text was discoverable from the plan | Fixed: row dropped |
+| Singleton medium (R1) | libconfig version bump unaddressed | Fixed: patch-bump per pre-1.0 policy noted alongside the package.json edit |
+| Consensus low (R1+R2) | Step 1 test coverage list didn't split `mergeConfigFragment` vs `mergeEnvEntries` | Tightened: env coverage row now names "via the orchestrator" + per-row split implicit in the table-row coverage language |
+| Singleton low (R1) | Step 7 framed as deferrable | Fixed: Execution section now states Step 7 ships same PR per spec § 990 cleanup "not deferred" |
+| Singleton low (R3) | `env` parameter name shadows `process.env` | Dismissed: matches design Interface; implementer rename would diverge from design |
+| Singleton low (R3) | `err.cause` assigned post-construction vs Error options-arg form | Dismissed: pure style; in-tree `new Error(msg)` + `err.cause` assignment is the more common pattern |
+
+Did not re-run panel after revision — fixes were targeted (test assertions, helper bodies, manifest entries, one new test step, one new clarification note). No Decision change, no Component table change, no architectural rework. Plan grew 421 → 492 lines (sharpening, not new scope). Per caller protocol "re-run if substantial".
+
+### Notes
+
+- **STATUS row was stuck at `design draft` after design-c merge.** design-c PR #974 merged 2026-05-17 W20-day7 run-2 morning, but `wiki/STATUS.md` wasn't advanced — the design author (prior run) didn't push the row forward. This run's plan advances 1000 directly to `plan approved`, skipping the intermediate `design approved` write. The skip is observable but harmless — STATUS records the highest approved phase, not phase history.
+- **Three-design parallel work resolved.** Spec 1000 had three designs (a, b, c) all merged before this plan. Plan-a implements design-c (one library, no new package); design-a (new `libinit` library) and design-b (per-surface coordinator) sit on main as alternatives. The plan's *Note on dotted-literal vs nested encoding* is a meaningful narrowing of design-c that future readers may want to fold back into design-c if a v2 is written.
+- **Reviewer #3's BLOCKER on encoding ambiguity is the highest-value catch this run.** Design § Interface's `"product.guide"`/`"service.mcp"` literal-dotted form contradicts both the spec's *first-run preserves top-level keys* criterion and the reader's `fileData[ns][name]` access. Resolved in-plan without escalating to a design revision; the constraint is named in plan-a so the implementer can't trip on it. Worth flagging as a memory pattern: **"design example syntax ≠ implementation encoding" is a reviewable axis** — recurring in design-c, design-a (where `productNamespace` was treated as opaque without re-reading the reader), and arguably design-b. May warrant a wiki/MEMORY.md row if it recurs.
+
+### Metrics
+
+- `plans_drafted` += 1 for this run (PR #977 opened 2026-05-17). Row to append to `wiki/metrics/kata-plan/2026.csv`.
+
 ## 2026-05-17 (W20-day7 run-3 — design 940)
 
 ### Decision

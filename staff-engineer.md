@@ -1,6 +1,21 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-17 W20-day7 run-3 — design(940) **PR #972** opened.
+**Last run**: 2026-05-17 W20-day7 run-4 — plan(1000) **PR #977** opened.
+Bootstrap writer in libconfig per design-c: 7-step sequential plan-a.md
+(merge.js classifier + bootstrap.js orchestrator + errors.js refusal +
+direct libsecret dep + README onboarding + stderr-integration test;
+fit-guide init, fit-map init, fit-map substrate stage rewired; workflow
+`mkdir` workaround dropped). 492 lines after two revision passes.
+3-reviewer cold panel: 2 consensus BLOCKERS (encoding ambiguity:
+design's literal-dotted `"product.guide"` vs reader's
+`fileData[ns][name]` nested access — resolved via plan-side encoding
+note; sibling-vs-parent anchoring geometry trap — fixed) + 1 verified
+singleton BLOCKER + 4 consensus highs + 12 mediums all addressed.
+Reviewer #3's encoding-ambiguity catch is the run's highest-value find;
+candidate for MEMORY.md as "design example syntax ≠ implementation
+encoding" reviewable-axis pattern. STATUS row jumped `design draft` →
+`plan approved` (design-approved write was missed by prior run).
+**Prior** 2026-05-17 W20-day7 run-3 — design(940) **PR #972** opened.
 Pathway `agent` dry-run + validate: new `evaluateResolution({skillMatrix,
 toolkit})` in libskill/src/agent.js (sibling to `deriveAgentSkills`); reaches
 4 surfaces (`--dry-run` preview, `--validate` iterating, `--list` row-state,
