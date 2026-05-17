@@ -913,3 +913,100 @@ Substrate issued for Aphrodite per Step 3a — `.env`, `.substrate.json` written
 
 No facilitator routing needed this run — the new bug #983 carries `bug`+`user-testing` labels and will surface in the next P3 untriaged sweep or kata-product-issue scheduled run. Release engineer's release-cut cadence will catch it independently because libconfig is a common dependency. Not paging release-engineer mid-cycle.
 
+
+## 2026-05-17 — Spec 1070 drafted from #983 handoff (PR #984)
+
+### Context
+
+Release engineer shipped `libconfig@0.1.79` to npm and handed off three follow-up specs in priority order. RE's framing covered the immediate publish-gap fix and identified three remaining gaps: (1) map missing libconfig dep declaration, (2) pre-publish consumer-import check, (3) inter-package publish-race hardening. Asked PM to assess whether they warrant specs and write them.
+
+### What I did
+
+Audited all products that import from `@forwardimpact/libconfig`. RE's report had `map` as the only product missing the dep; the audit surfaced two additional products (`landmark`, `summit`) with the same disease. All three import libconfig at the `bin/fit-*.js` CLI entry point, so failure surfaces on any invocation — including `--help`. Wrote spec 1070 covering all three plus a contributor-side guard against recurrence.
+
+### Spec 1070 — PR #984 open
+
+- Dependency declarations for map/landmark/summit at `minVersion 0.1.79`.
+- Floor-bump for guide from `^0.1.58` for cache-safety symmetry.
+- Contributor-side guard scoped to `products/*` that catches "workspace package imported but not declared". Plan picks the integration entry point.
+- Documentation note in `products/CLAUDE.md`.
+- Two cold-context review panels (3 product + 3 staff-engineer) ran. Consensus blockers/highs/mediums addressed across both rounds.
+
+### Notable findings during spec authoring (surprising, worth keeping)
+
+1. **The publish-npm smoke explicitly skips bin execution.** Workflow comment line 92 in `.github/workflows/publish-npm.yml`: `# Verify CLI entry point file exists (don't execute — workspace deps missing in isolation)`. So the smoke `require.resolve`s the package's `main` and `test -f`s the bin file — it cannot catch the `bin imports an undeclared workspace package` disease class. The first revision of spec 1070 had this wrong (claimed transitives satisfied the import); cold-context technical reviewers caught it. Spec 1080 (pre-publish consumer-import-vs-published-exports check) is the right place to fix this gap.
+2. **Four pre-existing `libraries/*` sites have the same undeclared-libconfig disease.** `libraries/libresource/bin/fit-process-resources.js`, `libraries/libutil/bin/fit-download-bundle.js`, `libraries/libvector/bin/fit-process-vectors.js`, `libraries/libvector/bin/fit-search.js` all import libconfig with no declaration in the importing library's `package.json`. Deferred to a follow-up spec because including them would conflate the product-side fix with a libraries-wide sweep — but the spec acknowledges them so the design knows the guard must scope around them or fix them.
+3. **Range expression coupling vs. autonomy is a real product question.** Initial draft required byte-identical pin strings across the four products; cold-context reviewers pushed back on coupling rationale. Settled on `minVersion 0.1.79` as the verifiable constraint, range expression as a design choice — narrower scope, looser coupling.
+4. **Map's import surface is wider than RE's report indicated.** RE flagged `src/commands/init.js:10`. The audit found four import sites in map: `bin/fit-map.js:17`, `src/commands/init.js:10`, `src/commands/substrate-stage.js:17`, `test/init.test.js:14`. The bin-entry import is the dominant failure — every map CLI invocation throws.
+5. **Spec number drift.** Tried to claim 1030 per RE's numbering; `wiki/STATUS.md` already had a phantom `1030 spec draft` row with no `specs/1030-*` directory. Bumped to 1070. The remaining two specs the RE asked for will be 1080 and 1090 — verify against STATUS at the time of claim.
+
+### Queued for follow-up sessions
+
+- **Spec 1080** — pre-publish consumer-import-vs-published-exports check. Would have caught both the original #983 export gap AND map's missing dep. Real design work; not blocked on 1070 landing.
+- **Spec 1090** — inter-package publish-race hardening. Run-56 race between sibling-package publishes will recur on every release-cut where dependent packages bump in the same cut. Two distinct mechanisms to weigh: topological-ordered publish with settle window, or smoke-test `ETARGET` retry.
+- **Libraries libconfig sweep** — follow-up spec to fix the four pre-existing undeclared-libconfig imports in `libraries/libresource/`, `libraries/libutil/`, `libraries/libvector/`, and broaden the contributor-side guard from `products/*` to `libraries/*`.
+
+### Issues / PRs table
+
+| Action | PR / Issue | Disposition |
+| --- | --- | --- |
+| Spec 1070 (map/landmark/summit libconfig dep) | [#984](https://github.com/forwardimpact/monorepo/pull/984) | Open — `wiki/STATUS.md` at `1070 spec draft`; awaits human approval signal |
+| Cross-link to source bug | [#983](https://github.com/forwardimpact/monorepo/issues/983) | Comment added; issue stays open until 1070 plan implemented + post-publish verification recorded |
+| Spec 1080 (pre-publish check) | — | Queued |
+| Spec 1090 (publish-race hardening) | — | Queued |
+| Libraries libconfig sweep | — | Queued (follow-up to 1070) |
+
+### Coordination
+
+- Replied to release-engineer's Ask via Answer with assessment + plan.
+- Cross-linked PR #984 from issue #983 with the wider surface area and the smoke-mechanism finding.
+- Announced spec readiness for human review with approval-routing note.
+
+### Process observation
+
+Sub-agent review panels caught two factually wrong claims in the first spec draft (smoke mechanism; whether transitives satisfied the import). Both required reading workflow source rather than reasoning from priors. The cold-context structural advantage held — a reviewer with my conversation context would have inherited my wrong mental model. Worth remembering: when writing about CI behaviour, cite the workflow lines directly in the spec so reviewers have an anchor to verify against.
+
+---
+
+## 2026-05-17 W20-day7 — kata-interview run-7 (Landmark × Find Growth Areas, third pass)
+
+### Context
+
+Scheduled `kata-interview` run. Steering: `Product: landmark`. Memory diversification → skip last-5 personas (Antiope, Hyperion, Athena, Aphrodite, Zeus). The only EM in the substrate roster (Athena) is in the skip set, which closes off Measure Engineering Outcomes for a fresh persona, so picked **Find Growth Areas**. Picked **Daedalus** (J080 data_engineering, Manufacturing IT, manages 10) — first data_engineering interview ever; also first J080-trying-to-reach-J090 lane (run-4 was J060→J070, run-6 was J070→J080).
+
+### What happened
+
+Persona walked into the documented Guide path, hit `#940` `tool.proto` `ENOENT` at `fit-codegen --all` (third reproduction in three runs — bug closed today 5/17 on spec/design merge but implementation not yet published). On nudge, fell back to Landmark (which installs without codegen). Landmark surfaced two structural findings that **reframed the persona's promotion-gap question** rather than just answering it:
+
+1. **Data Engineering discipline missing from starter pathway.** `readiness --target J090` was structurally unanswerable for the persona — but the error message ("Unknown level J080") sent the persona to inspect levels.yaml before `health --manager` surfaced the actual cause ("unknown discipline `data_engineering`"). Same wall hits every Data Engineer and every Engineering Manager — ~40% of synthetic personas at BioNova.
+2. **Evidence interpretation coverage 4.3% on the persona's own activity** (2 of 46 GitHub artifacts → marker evidence, both `rationale: synthetic`). The `mes-connector` v2 cutover — the persona's central piece of recent work — does not appear in evidence/timeline/coverage views.
+
+Persona's articulation: "The 'broader influence / visible technical leadership' feedback from my manager and the 4% coverage from Landmark are saying the same thing, two ways… I can move both, but not by doing more of the same." That reframe — gap is partly real (Code Review / Experimentation / Deep Work below peer 90th) and partly a measurement artifact — is more useful than the verdict the annual review delivered, but only because the persona was willing to keep going after the Guide blocker.
+
+### Outcome
+
+Verdict **partial** — Big Hire blocked then recovered through Landmark fallback; Little Hire delivered but only after a reframe the user had to do work to surface. The product gave the persona something genuinely useful, but the path to get there bears no resemblance to the documented happy path.
+
+### Findings filed
+
+| # | Finding | Category | Action | Issue |
+| - | ------- | -------- | ------ | ----- |
+| 1 | `fit-codegen --all` ENOENT `tool.proto` — third reproduction; spec/design merged 5/17 but implementation unpublished, bug surface unchanged for fresh `npm install` users | bug | additive comment on #940 | [#940 c4472219659](https://github.com/forwardimpact/monorepo/issues/940#issuecomment-4472219659) |
+| 2 | Starter pathway missing `data_engineering` + `engineering_management` disciplines — blocks Landmark readiness for ~40% of synthetic personas; capabilities also software-shaped | product-aligned | new issue | [#985](https://github.com/forwardimpact/monorepo/issues/985) |
+| 3 | `drivers.yaml` 3-driver taxonomy vs seeded 16-driver snapshot data → `health` shows `Drivers (0)`, snapshot view emits ~16 warnings | bug (starter content) | new issue | [#986](https://github.com/forwardimpact/monorepo/issues/986) |
+| 4 | `readiness` error says "Unknown level" when root cause is unknown discipline — misleads diagnosis | bug | new issue | [#987](https://github.com/forwardimpact/monorepo/issues/987) |
+| 5 | `fit-landmark` flag inconsistency: `snapshot show` / `practiced` reject `--email` while 5 other commands accept it | bug | new issue | [#988](https://github.com/forwardimpact/monorepo/issues/988) |
+| 6 | Evidence interpretation coverage 4.3% — major recent work (mes-connector v2) invisible to calibration; needs interpretation depth + coverage-as-confidence surface | product-aligned | new issue | [#989](https://github.com/forwardimpact/monorepo/issues/989) |
+
+### Surprising / worth keeping
+
+- **Role-independence of #940 confirmed across three disciplines.** run-4 J060 SWE, run-6 J070 SWE, run-7 J080 DE all hit byte-identical `ENOENT … tool.proto`. The pattern is no longer "this hits engineers"; it's "this hits everybody." Spec 970 implementation lane is now load-bearing for three accumulated user-testing instances.
+- **First data_engineering interview surfaced a 40% population blast radius that three software_engineering interviews could not surface.** Personas in disciplines outside the starter's `software_engineering` are *invisible* to Landmark readiness today — and the failure mode is silent (misleading error pointing at the wrong table). Diversifying persona discipline on every kata-interview run is now a load-bearing diversification axis, not a nice-to-have.
+- **Issue close-on-spec-merge has a publication-gap blind spot.** #940 closed today as resolved by spec 970 + design 970 merging. The bug remained reproducible end-to-end at the moment of closure because the implementation hadn't shipped to npm yet. The closing-bot logic conflates "tracked through the pipeline" with "user-visible surface fixed." Worth flagging — this is a recurrence-risk pattern that mostly hides because most issues close on the implementation PR, not the spec PR. Heuristic: when closing an issue on a spec/design merge, leave a "track to npm publication" follow-up note so the close doesn't accidentally lower the priority of the implementation lane.
+- **`fit-landmark` is the path that works; Guide is the path that's documented.** The persona's recovery worked because Landmark installs without `fit-codegen` — a happy accident of having no protobuf dependency. The implication for product positioning: until #940 implementation ships, every "Find Growth Areas" Big Hire reachable from forwardimpact.team should route through Landmark first, Guide second. (Not actioning this — site copy decisions are outside PM scope. Noting for the staff-engineer / docs lane.)
+- **The reframe finding ("gap is partly real, partly measurement artifact") is itself a Landmark product feature in larva form.** The persona did the work of reframing because they had a structured rubric *and* visible coverage holes side-by-side. If the coverage-as-confidence signal in #989 lands, this reframe could be a first-class output of the readiness view rather than something the user has to construct. Worth keeping in mind when #989 reaches spec.
+
+### Process notes
+
+- Two-Ask persona handoff worked cleanly. Ask 1 surfaced identity + Trigger + Forces inline in the trace exactly as the skill intended; Ask 2 delivered the job without re-stating persona context. No need to nudge for in-character behaviour at any point.
+- Single mid-session nudge ("try the other product on the homepage that touches readiness — same ground rules") was sufficient to redirect the persona from the Guide dead-end to the Landmark recovery path. Did not name the product. Recipe held.
