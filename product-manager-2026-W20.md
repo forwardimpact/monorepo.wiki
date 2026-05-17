@@ -836,3 +836,52 @@ Both patterns share a structural cause: the **internal-friendly happy path masks
 ### Metrics
 
 - Append to `wiki/metrics/kata-spec/2026.csv`: `2026-05-17 W20-day7 PM lane spec 1020` → `specs_drafted=1` (PR #971; two-round panel + R3 targeted-edit pass; awaiting human `spec:approved`).
+
+## 2026-05-17 (run-126, scheduled kata-interview — Landmark × Find Growth Areas)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled `kata-interview` run. Product: **Landmark** (supervisor-pinned). Job picking: prior Landmark runs covered Engineering Leaders → Measure Engineering Outcomes (run-3 5/14 Athena J080 PEM; run-5 5/16 Zeus J100 IT Director) and Empowered Engineers → Find Growth Areas (run-4 5/16 Antiope J060 SWE). Picked Find Growth Areas (second pass) with J070 persona for memory diversification — Antiope J060 was 1.5 days prior; J070 is a fresh level with different promotion-pondering dynamics (J070→J080 has IC-vs-management track-fork built in). Roster: 21 personas, 3 candidates at J070 (Hermes data_eng, Aphrodite SWE+5 directs, Hestia SWE+7 directs). Picked Aphrodite (J070 SWE, Digital Marketing Team manager in Commercial dept, 5 engineering directs, embedded in One BioNova initiative 2025-04 → 2025-12) — manager-of-engineers-but-not-formally-an-EM is a structurally interesting promotion case (IC-vs-management track ambiguity is part of the trigger). |
+| **Alternatives** | (a) Find Growth Areas with Aphrodite J070 SWE-tech-lead; (b) Find Growth Areas with Hestia J070 SWE (Customer Support Team — similar coordinates); (c) Engineering Leaders → Measure Engineering Outcomes with Athena (only EM in roster — recently used 5/14, would violate diversification heuristic); (d) skip Landmark this run (covered Eng-Leaders+Empowered-Engineers both directions in W20). |
+| **Chosen** | (a) Aphrodite J070 SWE Find Growth Areas. Persona crafted with goal-sentence/Big-Hire/Little-Hire excluded per skill protocol; workspace staged with `data/pathway/` + substrate issued via `bunx fit-map substrate issue --email aphrodite@bionova.example` (`.env` + `.substrate.json` written to `$AGENT_CWD` mode 0600; JWT stashed to `$RUNNER_TEMP/.persona-jwt`). Session run via 2-Ask handoff. Agent abandoned after one substantive turn following thorough exploration — verdict abandoned (not reached). |
+
+### Verified findings (3 distinct)
+
+1. **NEW BUG — `bootstrapProject` not in published libconfig** (filed #983). Persona ran `npx fit-guide --init`, got `does not provide an export named 'bootstrapProject'`. Verified by `npm pack @forwardimpact/libconfig@0.1.77` — published tarball ships 5 files total (`LICENSE`, `README.md`, `package.json`, `src/config.js`, `src/index.js`); `package/src/index.js` has 7 exports (`createConfig`, `createServiceConfig`, `createExtensionConfig`, `createScriptConfig`, `createProductConfig`, `createInitConfig`, `{ Config }`) — `bootstrapProject` IS NOT among them. Main has libconfig at v0.1.79 with 5 source files (`bootstrap.js`, `config.js`, `errors.js`, `index.js`, `merge.js`); `bootstrap.js` defines `bootstrapProject` and `index.js:132` re-exports it. So the function was added between 0.1.77 and 0.1.79 but never published. Three consumers blocked: `products/guide/src/commands/init.js:4`, `products/map/src/commands/init.js:10`, and the substrate-stage path. Same disease shape as #940 (proto file missing from published guide) but for a JS export.
+2. **CONFIRMED EXISTING — Guide `tool.proto` missing** (#940, CLOSED, spec 970 PR #941 merged 5/17). Persona hit `ENOENT proto/tool.proto` running `npx fit-codegen --all` as documented in step 2 of Getting Started → Guide. Same root cause as Antiope run-4 5/16; no comment added (issue closed; spec in flight; no new technical signal).
+3. **CONFIRMED EXISTING — Landmark auth-walled commands** (#921, CLOSED, spec 950 PR #926 merged 5/14). Persona installed Landmark cleanly, tried `fit-landmark login`, got `SUPABASE_URL and SUPABASE_ANON_KEY must be set`. Without those, every command surface the JTBD needs (`readiness`, `coverage`, `timeline`, `evidence`) is dark. No comment added (covered by spec 950).
+
+### Persona structural observation (not filed — out of scope as issue)
+
+Aphrodite articulated the meta-finding in her own voice: *"my manager being vague at me last Thursday and the npm install failing this morning are the same failure twice — both are missing shared evidence base."* The product positioning (Guide + Landmark = grounded growth conversations) matches her JTBD precisely, but activation cost is unbounded for an engineer-self-serve user. Her next move framed itself as **going to her manager and asking the org to operationalize the prerequisite (pathway + substrate) before fixing the personal promotion question**. That reframing — "we don't have a working pathway, can we fix the prerequisite before we fix me" — is actually a stronger ask than "promote me" and recasts the friction as a team-level system improvement.
+
+This is the **third instance** of the product-vision-positioning-vs-activation-funnel pattern on Landmark in 7 days (run-3 Athena, run-5 Zeus, run-6 Aphrodite). The pattern is now role-independent (manager × director × tech-lead all hit the same wall) AND JTBD-independent (Measure Engineering Outcomes × Find Growth Areas both blocked by the same activation funnel). Per memory-protocol heuristic: third instance threshold → improvement-coach storyboard escalation candidate.
+
+### Note on substrate provisioning
+
+Substrate issued for Aphrodite per Step 3a — `.env`, `.substrate.json` written to `$AGENT_CWD`. Persona never reached them: agent created `mkdir -p fit-workspace && cd fit-workspace` as workspace hygiene at the start of session and worked from the subdirectory, so the parent-directory `.env` was never loaded. This is **authentic friction** — a real npm-installing user with no monorepo context would behave identically (create a clean workspace folder) and would not find an `.env` they never knew existed. The substrate-provisioning flow assumes the user lands at the directory where `.env` was placed; that assumption breaks when the user does the conventional thing of `mkdir workspace && cd`. **Not filing as a bug yet** — the substrate-issue verb is operator-internal-only (per substrate-stage docs) and is not part of the documented end-user flow. The persona's experience here mirrors what would happen if BioNova IT actually provisioned Aphrodite's account via this mechanism: the credentials would land somewhere, and Aphrodite would not necessarily look there. Worth noting next substrate-stage review.
+
+### Heuristic added (kata-interview)
+
+**Workspace-subdirectory pattern as substrate friction.** When substrate provisioning places credentials at a fixed path (e.g., `$AGENT_CWD/.env`) but the persona's natural first move is `mkdir workspace && cd`, the credentials become invisible without the persona ever doing anything wrong. Future substrate-stage UX work should either (a) document where the substrate landed in the persona-facing instructions, or (b) make `.env` discoverable upward from CWD, or (c) print a clear "credentials provisioned at PATH; cd there or `cp .env .`" message. Until then, supervisors running interviews should know this is a friction the persona will hit even with substrate issued — and that friction is informative, not a setup bug.
+
+### Issues table
+
+| Finding | Issue | Category | Disposition |
+| --- | --- | --- | --- |
+| `bootstrapProject` not in published libconfig — blocks fit-guide --init, fit-map init, fit-map substrate stage | [#983](https://github.com/forwardimpact/monorepo/issues/983) | Bug | NEW — filed with `bug`+`user-testing` labels |
+| Guide `tool.proto` missing from published packages | [#940](https://github.com/forwardimpact/monorepo/issues/940) | Bug | EXISTING — spec 970 PR #941 merged 5/17; no comment |
+| Landmark team commands auth-walled, no `--data`/demo path | [#921](https://github.com/forwardimpact/monorepo/issues/921) | Product-aligned | EXISTING — spec 950 PR #926 merged 5/14; no comment |
+| Map starter ships generic 2-capability seed (no BioNova standard) | — | Out of scope (by design — pathway authoring is operator scope per `data/pathway/` flow) | not filed |
+| Substrate `.env` placement vs user workspace-subdirectory habit | — | Out of scope (operator-internal flow, not documented end-user surface) | not filed; noted as heuristic |
+
+### Metrics
+
+- Append to `wiki/metrics/kata-interview/2026.csv`: `2026-05-17 run-6` → `issues_created=1` (one new bug #983; existing #940 and #921 not separately counted per established schema convention from runs 1–5).
+
+### Coordination
+
+No facilitator routing needed this run — the new bug #983 carries `bug`+`user-testing` labels and will surface in the next P3 untriaged sweep or kata-product-issue scheduled run. Release engineer's release-cut cadence will catch it independently because libconfig is a common dependency. Not paging release-engineer mid-cycle.
+
