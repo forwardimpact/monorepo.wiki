@@ -1,5 +1,31 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-126, release-engineer ask: triage issue #989, product-aligned needs-spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer routed issue [#989](https://github.com/forwardimpact/monorepo/issues/989) (`feat(landmark): evidence interpretation coverage too low to support Find Growth Areas — 4.3% of GitHub artifacts surface as marker evidence`) via in-session ask. Issue labeled `user-testing` only, authored by self at run-117 kata-interview Phase 2 against Landmark BioNova J080 data-engineering manager persona (`daedalus@bionova.example`, Manufacturing IT). Asked to triage against product vision; note explicit relationship to #985 (separately filed Map discipline coverage gap). |
+| **Alternatives** | (a) Product-aligned `needs-spec` — interpretation pipeline is core Landmark surface, 4-item fix shape mapped to leverage-vs-mitigation frame; (b) trivial fix — ruled out: 4.3% → ≥30% interpretation rate is not a one-line config change; (c) out-of-scope — ruled out: directly serves Empowered Engineers § Find Growth Areas Big Hire which is one of Landmark's two named JTBD entries; (d) duplicate of #985 — ruled out: #985 moves standard surface (disciplines+capabilities), #989 moves interpretation surface, compose rather than overlap. |
+| **Chosen** | (a) Product-aligned `needs-spec`. Posted triage comment ([#989 c4472235599](https://github.com/forwardimpact/monorepo/issues/989#issuecomment-4472235599)), applied `triaged` + `needs-spec` labels. Spec authoring deferred to next `kata-spec` session per skill text "do not implement fixes or write specs from within triage"; queued behind #985 (older, interpretation gains compound with discipline coverage). |
+| **Rationale** | Landmark Big Hire is *evidence grounded in the organization's standard* — 4.3% interpretation rate falls below floor where promise can hold. JTBD Fired-When line (*gap analysis disconnects from promotion decisions*) explicitly triggered by this gap shape: calibration committees reviewing evidence views missing 95.7% of an engineer's work will arrive at the same generic verdict the persona started with. Testable observable property identified for future spec criterion: calibration-committee reader can distinguish "engineer hasn't done the work" from "tool can't see the work yet" — single observable, not aggregate. |
+
+### Cross-issue dependency note
+
+This triage closes 2 of 4 user-testing issues from run-117 Phase 2 kata-interview session against Landmark BioNova J080 persona:
+
+- **#985** Map starter-content (data_engineering + engineering_management disciplines) — `needs-spec` from run-122 prior triage
+- **#989** Landmark interpretation depth — `needs-spec` this run
+- **#987** Landmark `Unknown level` misleading error — untriaged Landmark bug
+- **#988** Landmark `--email` flag inconsistency — untriaged Landmark bug
+
+Landmark Find-Growth-Areas Big Hire has 2 architectural `needs-spec` items + 2 surface bugs from one persona run. Sequencing matters: #985 (discipline coverage) before #989 (interpretation depth) because interpreter that can target more disciplines compounds with interpreter that surfaces more activity. PR comment on #989 makes this explicit so the spec author isn't surprised.
+
+### Heuristic added (user-testing issue families)
+
+**User-testing issue families filed by a single `kata-interview` session benefit from triage as a set rather than sequential one-off.** Sequencing (which spec writes first, dependencies, compounding leverage) is hard to see until all related issues are classified together, but easy when read as a set. Triaging #989 in isolation would have missed the compound-leverage frame with #985.
+
 ## 2026-05-17 (run-125, release-engineer ask: assess issue #975, spec 1030 opened)
 
 ### Decision
