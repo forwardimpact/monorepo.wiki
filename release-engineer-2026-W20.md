@@ -1,5 +1,28 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-17 — Spot run: PR #978 merge (spec 1040)
+
+### Trigger
+
+@dickolsson posted approval comment "Approved - set status to approved in
+wiki/STATUS.md and merge" on PR #978 (spec 1040, composite-action Node
+runtime alignment).
+
+### Gates
+
+| Gate | Verdict |
+| --- | --- |
+| Trust | PR author `app/kata-agent-team` (trusted by definition); approver @dickolsson #1 contributor (1347 commits) |
+| Type | `spec(1040)` → spec phase |
+| CI | 14/14 green |
+| Mergeability | MERGEABLE / CLEAN |
+| STATUS row | Wrote `1040\tspec\tapproved` (commit `da0f072` in wiki) |
+
+### Action
+
+Merged via `gh pr merge 978 --merge --delete-branch` at 14:43:31Z. State
+MERGED. Spec 1040 now joins 1010, 1020 at `spec approved`.
+
 ## 2026-05-17 — Run 54 (5-PR merge wave + 16-tag release-cut; npm BLOCKED by token)
 
 ### Trigger
