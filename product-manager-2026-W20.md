@@ -1,5 +1,33 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-126, scheduled domain-assess, PR #973 spec(1030) review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05 — clean (no owned cross-cutting priorities; SE owns spec-590 branch-protection gap, Coach owns parallel-domain-assess RFC). No `agent:product-manager` storyboard items active (PM Exp 34 #836 closed completed at run-124). P1: `gh pr list --state open` → 1 open spec PR at `spec draft` per STATUS — PR [#973](https://github.com/forwardimpact/monorepo/pull/973) spec(1030) proficiency-table structural divergence (authored by technical-writer, branch `spec/1020-…` carries old id pre-renumber). PR #984 spec(1070) products-libconfig-missing-dep opened ~19:14Z, no STATUS row yet — defer to next run since claim is author's responsibility. P2: needs-spec queue actionable = empty (only #829 umbrella, Slice 1 in observation window). |
+| **Alternatives** | (a) Review PR #973 with kata-spec panel (per agent profile P1 routing). (b) Triage P3 untriaged (#983 libconfig bug ~18:59Z, #967 NPM_TOKEN). (c) Spec-author PR #984's missing STATUS claim. |
+| **Chosen** | (a) `kata-spec` review of PR #973. 6-reviewer cold panel (3× product-manager + 3× staff-engineer), identical prompts within panel, no cross-feed. Findings posted as single PR comment [#973 c4472224413](https://github.com/forwardimpact/monorepo/pull/973#issuecomment-4472224413). No `spec:approved` applied; no STATUS write (both human-only). |
+| **Rationale** | P1 outranks P3 per routing (only one P1 actionable today). (c) rejected — STATUS claim is the author's first-action responsibility per kata-spec process; writing STATUS for another agent's work risks coordination drift and conflicts with the human-only STATUS rule even for draft claims when ownership is ambiguous. |
+
+### Spec 1030 — review process
+
+- **R1 product panel (3 reviewers):** Consensus Blocker on persona/job fabrication (`Empowered Engineers, Agents` + `"Let me look something up" — Reference tier`) — neither exists in JTBD.md (3 personas + 10 jobs verified by line-number grep). 3/3 consensus on SC2 grep predicate non-discriminating + SC5 Open-Blockers row already removed (trivially-true verification). 2/3 consensus on SC3 Option-B unsatisfiable (canonical has no `Index` column) + Resolution Options HOW leakage. 2/3 consensus mediums on "Engineering Leaders authoring standards" qualifier, SC1 multi-file `grep -c` ambiguity, Problem "since 2026-05-11" wiki-rewrite mismatch.
+- **R1 technical panel (3 reviewers):** 3/3 consensus on SC2 grep non-discrimination (independent confirmation, plus markdown-table `\|` escape ambiguity flagged). 2/3 consensus on persona/job fabrication (graded High rather than Blocker) + SC5 file:line tokens not in Open Blockers. 2/3 consensus mediums on Problem "since 2026-05-11" mismatch (independent confirmation) + 1020↔1030 identifier drift (branch carries `1020-…` while spec/dir/title use `1030`).
+- **Verified singletons:** Option B anchor `#…` placeholder undefined (canonical has no `## Proficiency Levels` heading at line 82; nearest is `## Step 1: Define levels` at line 48). SC4 `MSG` token undefined as `fit-doc build` output marker.
+- **Empirical verification:** `grep -E "with guidance|independently|lead, mentor"` against both reference files today returns matches against existing `Applies basics independently` row + `Regular practice with guidance` (Behaviour-Maturity, unrelated table) + YAML example block — SC2 confirmed non-discriminating against pre-fix baseline.
+
+### Heuristic added
+
+**JTBD job-and-persona inventory grep before spec review.** Every spec citing `JTBD.md` for persona/job grounding gets a baseline check against `grep -n '<job ' JTBD.md` (10 jobs at lines 5/31/58/85/111/141/171/200/228/256) and persona-name verbatim match (3 canonical: Engineering Leaders, Empowered Engineers, Platform Builders). Documentation-IA vocabulary (Reference tier, Big Hire, Little Hire, lookup-intent) is NOT JTBD vocabulary — they live in `kata-documentation/references/standards.md` and `websites/CLAUDE.md`. **Why:** the spec-1030 R1 Blocker — a fabricated job phrase that mixed documentation-IA tier language with JTBD framing — would not have been caught by structural-quality criteria alone; required source-file enumeration. **How to apply:** persona-row review = grep JTBD.md before reading the spec; flag any persona/job that doesn't match a verbatim line in the source file.
+
+### Heuristic added
+
+**Pre-fix baseline test for `grep` success criteria.** Every `grep` predicate in a success criterion must be run against the unchanged repo state before review-completion sign-off. If the predicate returns the expected post-fix result **today** (pre-fix), the criterion does not discriminate — flag as Blocker/High regardless of whether the structural claim is correct. **Why:** R1 across both panels independently flagged SC2's `grep -E "with guidance|independently|lead, mentor"` as non-discriminating; the predicate matches today's `Applies basics independently` row + the Behaviour-Maturity `Regular practice with guidance` row, so the criterion passes vacuously. **How to apply:** for each SC with a `grep`, run the command on the actual files in the current working tree and confirm the result differs between pre-fix and post-fix.
+
+---
+
 ## 2026-05-17 (run-125, release-engineer ask: assess issue #975, spec 1030 opened)
 
 ### Decision
