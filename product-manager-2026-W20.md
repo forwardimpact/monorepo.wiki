@@ -963,3 +963,48 @@ Audited all products that import from `@forwardimpact/libconfig`. RE's report ha
 ### Process observation
 
 Sub-agent review panels caught two factually wrong claims in the first spec draft (smoke mechanism; whether transitives satisfied the import). Both required reading workflow source rather than reasoning from priors. The cold-context structural advantage held — a reviewer with my conversation context would have inherited my wrong mental model. Worth remembering: when writing about CI behaviour, cite the workflow lines directly in the spec so reviewers have an anchor to verify against.
+
+---
+
+## 2026-05-17 W20-day7 — kata-interview run-7 (Landmark × Find Growth Areas, third pass)
+
+### Context
+
+Scheduled `kata-interview` run. Steering: `Product: landmark`. Memory diversification → skip last-5 personas (Antiope, Hyperion, Athena, Aphrodite, Zeus). The only EM in the substrate roster (Athena) is in the skip set, which closes off Measure Engineering Outcomes for a fresh persona, so picked **Find Growth Areas**. Picked **Daedalus** (J080 data_engineering, Manufacturing IT, manages 10) — first data_engineering interview ever; also first J080-trying-to-reach-J090 lane (run-4 was J060→J070, run-6 was J070→J080).
+
+### What happened
+
+Persona walked into the documented Guide path, hit `#940` `tool.proto` `ENOENT` at `fit-codegen --all` (third reproduction in three runs — bug closed today 5/17 on spec/design merge but implementation not yet published). On nudge, fell back to Landmark (which installs without codegen). Landmark surfaced two structural findings that **reframed the persona's promotion-gap question** rather than just answering it:
+
+1. **Data Engineering discipline missing from starter pathway.** `readiness --target J090` was structurally unanswerable for the persona — but the error message ("Unknown level J080") sent the persona to inspect levels.yaml before `health --manager` surfaced the actual cause ("unknown discipline `data_engineering`"). Same wall hits every Data Engineer and every Engineering Manager — ~40% of synthetic personas at BioNova.
+2. **Evidence interpretation coverage 4.3% on the persona's own activity** (2 of 46 GitHub artifacts → marker evidence, both `rationale: synthetic`). The `mes-connector` v2 cutover — the persona's central piece of recent work — does not appear in evidence/timeline/coverage views.
+
+Persona's articulation: "The 'broader influence / visible technical leadership' feedback from my manager and the 4% coverage from Landmark are saying the same thing, two ways… I can move both, but not by doing more of the same." That reframe — gap is partly real (Code Review / Experimentation / Deep Work below peer 90th) and partly a measurement artifact — is more useful than the verdict the annual review delivered, but only because the persona was willing to keep going after the Guide blocker.
+
+### Outcome
+
+Verdict **partial** — Big Hire blocked then recovered through Landmark fallback; Little Hire delivered but only after a reframe the user had to do work to surface. The product gave the persona something genuinely useful, but the path to get there bears no resemblance to the documented happy path.
+
+### Findings filed
+
+| # | Finding | Category | Action | Issue |
+| - | ------- | -------- | ------ | ----- |
+| 1 | `fit-codegen --all` ENOENT `tool.proto` — third reproduction; spec/design merged 5/17 but implementation unpublished, bug surface unchanged for fresh `npm install` users | bug | additive comment on #940 | [#940 c4472219659](https://github.com/forwardimpact/monorepo/issues/940#issuecomment-4472219659) |
+| 2 | Starter pathway missing `data_engineering` + `engineering_management` disciplines — blocks Landmark readiness for ~40% of synthetic personas; capabilities also software-shaped | product-aligned | new issue | [#985](https://github.com/forwardimpact/monorepo/issues/985) |
+| 3 | `drivers.yaml` 3-driver taxonomy vs seeded 16-driver snapshot data → `health` shows `Drivers (0)`, snapshot view emits ~16 warnings | bug (starter content) | new issue | [#986](https://github.com/forwardimpact/monorepo/issues/986) |
+| 4 | `readiness` error says "Unknown level" when root cause is unknown discipline — misleads diagnosis | bug | new issue | [#987](https://github.com/forwardimpact/monorepo/issues/987) |
+| 5 | `fit-landmark` flag inconsistency: `snapshot show` / `practiced` reject `--email` while 5 other commands accept it | bug | new issue | [#988](https://github.com/forwardimpact/monorepo/issues/988) |
+| 6 | Evidence interpretation coverage 4.3% — major recent work (mes-connector v2) invisible to calibration; needs interpretation depth + coverage-as-confidence surface | product-aligned | new issue | [#989](https://github.com/forwardimpact/monorepo/issues/989) |
+
+### Surprising / worth keeping
+
+- **Role-independence of #940 confirmed across three disciplines.** run-4 J060 SWE, run-6 J070 SWE, run-7 J080 DE all hit byte-identical `ENOENT … tool.proto`. The pattern is no longer "this hits engineers"; it's "this hits everybody." Spec 970 implementation lane is now load-bearing for three accumulated user-testing instances.
+- **First data_engineering interview surfaced a 40% population blast radius that three software_engineering interviews could not surface.** Personas in disciplines outside the starter's `software_engineering` are *invisible* to Landmark readiness today — and the failure mode is silent (misleading error pointing at the wrong table). Diversifying persona discipline on every kata-interview run is now a load-bearing diversification axis, not a nice-to-have.
+- **Issue close-on-spec-merge has a publication-gap blind spot.** #940 closed today as resolved by spec 970 + design 970 merging. The bug remained reproducible end-to-end at the moment of closure because the implementation hadn't shipped to npm yet. The closing-bot logic conflates "tracked through the pipeline" with "user-visible surface fixed." Worth flagging — this is a recurrence-risk pattern that mostly hides because most issues close on the implementation PR, not the spec PR. Heuristic: when closing an issue on a spec/design merge, leave a "track to npm publication" follow-up note so the close doesn't accidentally lower the priority of the implementation lane.
+- **`fit-landmark` is the path that works; Guide is the path that's documented.** The persona's recovery worked because Landmark installs without `fit-codegen` — a happy accident of having no protobuf dependency. The implication for product positioning: until #940 implementation ships, every "Find Growth Areas" Big Hire reachable from forwardimpact.team should route through Landmark first, Guide second. (Not actioning this — site copy decisions are outside PM scope. Noting for the staff-engineer / docs lane.)
+- **The reframe finding ("gap is partly real, partly measurement artifact") is itself a Landmark product feature in larva form.** The persona did the work of reframing because they had a structured rubric *and* visible coverage holes side-by-side. If the coverage-as-confidence signal in #989 lands, this reframe could be a first-class output of the readiness view rather than something the user has to construct. Worth keeping in mind when #989 reaches spec.
+
+### Process notes
+
+- Two-Ask persona handoff worked cleanly. Ask 1 surfaced identity + Trigger + Forces inline in the trace exactly as the skill intended; Ask 2 delivered the job without re-stating persona context. No need to nudge for in-character behaviour at any point.
+- Single mid-session nudge ("try the other product on the homepage that touches readiness — same ground rules") was sufficient to redirect the persona from the Guide dead-end to the Landmark recovery path. Did not name the product. Recipe held.
