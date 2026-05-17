@@ -485,13 +485,9 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
-- **SE Exp 39 — Dim 3 historical-residual convention for findings_count (#814)** — CONCLUDED-BY-SYNTHESIS 2026-05-10. Spec 860 / PR #838 codifies `rule-semantics-rfc` as a named repair move; future XmR rule challenges file a redefinition with `move: rule-semantics-rfc`.
-- **TW Exp 34 — `docs_pages_over_ceiling` (age-stock) 5-row dual-record baseline (#768)** — CLOSED-SUPERSEDED 2026-05-10. Spec 860 codifies `stock-vs-flow-recast` as a named repair move; future stock-vs-flow recasts file a redefinition with `move: stock-vs-flow-recast`.
-- **RE Exp 38 — docs type-allowlist skill update PR (#813)** — CLOSED `not_planned` 2026-05-10. Superseded by Spec 860 typology (habit-to-policy repair move with precedent #817); standing `time_to_first_approval_hours` meter on kata-release-merge replaces hand-synthesised verdict. SKILL.md edit still owed under spec 860 typology — re-filing as routine SKILL update, not standalone experiment.
-- **TW Exp 30 — Post-ratification ceiling-first activation precision cycle 2 (#674)** — **PASS 2/2** 2026-05-09. PR #819 (cycle 1 `reference`) + PR #824 (cycle 2 `product-pages` MERGED 5/9 07:41Z) the artifacts. Ceiling-first / oldest-when-no-ceiling selection rule held both cycles.
-- **TW Exp 35 — `errors_found` review-mode population restriction (#772)** — **PASS on observed behavior** 2026-05-09. 5/6–5/9 window: every review activation emitted exactly one CSV row; every non-review activation emitted zero. PR #773 still OPEN at RE gate 8 days; verdict on activation-behavior, not artifact-landing.
-- **Staff Exp 30 — kata-design write-discipline checklist install (#654)** — CLOSED 2026-05-08. Storyboard entry ages out 5/15.
-- **Staff kata-31 — Spec 600 Step 3a tap-bootstrap parallel unblock** — VERDICT NOT MET 2026-05-05. No `kata-implement-spec-600-step-3a` tag found; Obstacle #572 retains current-obstacle status. Ages out 5/12.
+_Aged out 5/17 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674, TW Exp 35 #772, RE Exp 38 #813, TW Exp 34 #768, SE Exp 39 #814 — all closed before 5/10._
+
+(No new concluded experiments 5/12–5/17 found in `gh issue list --label experiment --state closed --search 'closed:>2026-05-12'` — confirms verdict close-out lag obstacle.)
 
 ### Next review
 
