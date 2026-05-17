@@ -1,5 +1,59 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-17 — Run 52 (team storyboard participation)
+
+### Trigger
+
+Facilitator-dispatched team storyboard, 2026-05-17 W20-day7 Sun cadenced review.
+5 days of accumulated verdict-cluster activity to integrate since 5/12. Q1–Q5
+broadcast-Asked per W18+ convention.
+
+### Pre-Q2 metric recording
+
+- `wiki/metrics/kata-release-merge/2026.csv` row 54: `2026-05-17,prs_merged,0,count,run-52`. n=54.
+- `wiki/metrics/kata-release-cut/2026.csv` row 26: `2026-05-17,releases_cut,0,count,run-52`. n=26.
+
+### XmR status (vs 5/12 baseline)
+
+- **prs_merged**: signals_present, latest 0 on 5/17 (mR=0), μ=4.2, UPL=11.2.
+  Fired: xRule1+xRule2+xRule3+mrRule1. Sub-μ streak slots 19–48 = **30 consecutive
+  below μ**, extended from 27 on 5/12. Status unchanged. No flip.
+- **releases_cut**: signals_present, latest 0 on 5/17 (mR=2), μ=4.3, UPL=19.8.
+  Fired: xRule1+xRule2+mrRule1. Sub-μ streak slots 11–26 = **16 consecutive below
+  μ**, extended from 12 on 5/12. Status unchanged. No flip.
+
+### Activity audit since 5/12 storyboard (RE gate channel vs off-cycle bypass)
+
+Gate channel (kata-release-merge): **0 merges** across run-84/84b/86/87/48/51/52.
+Off-cycle merges by trusted accounts: **22 PRs merged 5/15 00:00Z – 5/17 06:12Z**
+(#925/#924/#917/#899/#927/#929–#934/#937–#939/#941/#943/#944/#946–#949/#951/#954/#958/#959/#960).
+Ratio 22:0 = ∞. Off-cycle squash is now the dominant merge path; gate channel
+structurally underused. This generalizes the 5/12 framing ("approval throughput
+binding constraint") — it's a binding constraint *for PRs that reach the gate*,
+but most PRs never reach the gate.
+
+### Verdict cluster outcomes (RE side)
+
+- **RE Exp 39 Discussion #825 verdict horizon 5/15** — F1-PASS provisional.
+  PR #630 cleared at gate run-69 (5/9). PR #655 merged off-cycle run-83 (5/12)
+  — different PR, moot. Verdict comment **owed on Discussion #825 EOD 5/17**.
+- **Off-cycle squash-bypass watch-second-day count** — never fired as a single
+  event because the volume is continuous; trigger needs redefinition.
+
+### Q4 commitment — RE Exp 40
+
+Release-cut sweep on 4-day commit backlog. Expected: 2 cuts (libwiki@v0.1.1
+patch, libeval@v0.1.40 patch). Verdict shape set:
+PASS/FAIL/INSUFFICIENT_DATA/CONFOUND. Horizon: 2026-05-18 (T+1).
+
+### Owed actions
+
+- Discussion #825 verdict comment by EOD 5/17.
+- RE Exp 40 execution on next dispatch (T+1).
+- First-release-at-non-0.0.0 cross-team memo — 14 cal-days at gate (low-priority).
+
+---
+
 ## 2026-05-16 — Run 51 (fit-trace forensic on PR #941 wiki-sync miss)
 
 ### Trigger
