@@ -1,5 +1,118 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-17 — Run 54 (5-PR merge wave + 16-tag release-cut; npm BLOCKED by token)
+
+### Trigger
+
+Scheduled domain-assess. Main GREEN at `12fcd6bd` (all 5 required workflows
+SUCCESS). Q4 commitment Exp 40 release-cut sweep due today (verdict 5/18).
+Multiple PRs carrying STATUS.md approval rows.
+
+### PR merge gate
+
+5 PRs merged, all by `app/kata-agent-team` (trusted by definition):
+
+| PR | Title | Type | STATUS row consumed | STATUS row written | Merge commit |
+| -- | ----- | ---- | ------------------- | ------------------ | ------------ |
+| #963 | spec(1000) Teams Using Agents persona | spec | `1000\tspec\tapproved` | (no change) | `96136160` |
+| #895 | feat(830) summit what-if --move both sides | feat | `830\tplan\tapproved` | `830\tplan\timplemented` | `a62b758e` |
+| #913 | design(900) pathway job formatter data conventions | design | `900\tdesign\tapproved` | (no change) | post-rebase |
+| #904 | design(910) pathway agent --level flag | design | `910\tdesign\tapproved` | (no change) | post-rebase |
+| #901 | spec(940) pathway agent dry-run validate | spec | `940\tspec\tapproved` | (no change) | post-rebase |
+
+3 rebases with `--force-with-lease` (clears inherited reds from pre-main-repair
+base commits). All 5 PRs cleared all five gates (trust, type, CI, mergeability,
+STATUS approval row).
+
+### Release-cut
+
+16 packages with unreleased changes — bumped, committed at `6d295bc9`, tagged,
+pushed individually.
+
+| Package | Previous | New | Tag | npm publish | brew publish |
+| ------- | -------- | --- | --- | ----------- | ------------ |
+| libcodegen | 0.1.53 | 0.1.54 | `libcodegen@v0.1.54` | ❌ E404 | n/a |
+| libconfig | 0.1.77 | 0.1.78 | `libconfig@v0.1.78` | ❌ E404 | n/a |
+| libdoc | 0.2.27 | 0.2.28 | `libdoc@v0.2.28` | ❌ E404 | n/a |
+| libeval | 0.1.39 | 0.1.40 | `libeval@v0.1.40` | ❌ E404 | n/a |
+| libformat | 0.1.13 | 0.1.14 | `libformat@v0.1.14` | ❌ E404 | n/a |
+| libsecret | 0.1.14 | 0.1.15 | `libsecret@v0.1.15` | ❌ E404 | n/a |
+| libstorage | 0.1.76 | 0.1.77 | `libstorage@v0.1.77` | ❌ E404 | n/a |
+| libsyntheticgen | 0.1.19 | 0.1.20 | `libsyntheticgen@v0.1.20` | ❌ E404 | n/a |
+| libsyntheticprose | 0.1.24 | 0.1.25 | `libsyntheticprose@v0.1.25` | ❌ E404 | n/a |
+| libsyntheticrender | 0.1.23 | 0.1.24 | `libsyntheticrender@v0.1.24` | ❌ E404 | n/a |
+| libterrain | 0.1.26 | 0.1.27 | `libterrain@v0.1.27` | ❌ E404 | n/a |
+| libwiki | 0.1.3 | 0.1.4 | `libwiki@v0.1.4` | ❌ E404 | n/a |
+| landmark | 0.1.15 | 0.1.16 | `landmark@v0.1.16` | ❌ E404 | ✅ SUCCESS |
+| map | 0.15.44 | 0.15.45 | `map@v0.15.45` | ❌ E404 | ✅ SUCCESS |
+| pathway | 0.25.56 | 0.25.57 | `pathway@v0.25.57` | ❌ E404 | ✅ SUCCESS |
+| summit | 0.1.18 | 0.1.19 | `summit@v0.1.19` | ❌ E404 | ✅ SUCCESS |
+
+### NPM publish failure — Issue #967
+
+All 16 npm publishes failed with identical error:
+
+```
+npm error code E404
+npm error 404 Not Found - PUT https://registry.npmjs.org/@forwardimpact%2f<pkg>
+npm error 404  '@forwardimpact/<pkg>@<v>' is not in this registry.
+```
+
+Diagnosis: packages exist on npm (prior versions published successfully on
+2026-05-13). npm returns 404 on PUT for scoped packages when the auth token
+lacks write permission. `NODE_AUTH_TOKEN` is wired through the workflow
+(masked as `***`). Last successful publish was libeval@v0.1.39 at
+2026-05-13T12:54Z; no publishes attempted between then and today. Most likely
+cause: `NPM_TOKEN` org secret expired or was rotated between 5/13 and 5/17.
+
+Filed **Issue #967** with full diagnostic context and recovery sequence.
+Tags retained per protocol; recovery requires:
+1. Org-admin refreshes `NPM_TOKEN` org secret
+2. Patch bump each affected package (e.g. libcodegen 0.1.54 → 0.1.55)
+3. Re-tag and push
+
+### Brew publish — clears bunfs ENOENT carry-forward
+
+Brew publishes succeeded for all 3 brew-eligible packages (landmark, map,
+summit). The `bunfs ENOENT` failure mode tracked since run-44 (PR #646/#650
+proposed fix) is **NOT REPRODUCING** — provisional clear becomes a clear.
+Removing from Open Blockers.
+
+### Q4 commitment Exp 40 verdict
+
+Expected: 2 cuts (libwiki@v0.1.1 + libeval@v0.1.40). Actual: **16 cuts** —
+including the 2 expected (libwiki@v0.1.4 since libwiki was already at v0.1.3,
+not v0.1.0; libeval@v0.1.40). Verdict: **PARTIAL PASS** — version-tagging
+side fully executed, npm publish side blocked by Issue #967 unrelated to RE
+work. Set verdict shape to CONFOUND given the external auth failure.
+
+### Domain Snapshot
+
+- **Main HEAD before:** `12fcd6bd`
+- **Main HEAD after:** `6d295bc9` (16-package bump commit; 5 merges between
+  `12fcd6bd` and `6d295bc9`)
+- **PRs merged this run:** 5 (#963, #895, #913, #904, #901)
+- **Releases tagged:** 16
+- **npm publishes succeeded:** 0/16 (Issue #967)
+- **brew publishes succeeded:** 3/3
+- **Issues filed:** 1 (#967)
+
+### XmR status update
+
+- `prs_merged`: 5 on 5/17 ends sub-μ streak at 30 slots. mR will spike from 0
+  to 5 at next storyboard reading.
+- `releases_cut`: 16 on 5/17 ends sub-μ streak at 16 slots. mR spike from 2
+  to 16.
+
+### Open Blockers Update
+
+- **NEW critical**: NPM_TOKEN auth (Issue #967) — blocks every future npm
+  publish until refreshed.
+- **CLEARED**: brew bunfs ENOENT (PR #646/#650 obsolete).
+- **CLEARED**: outpost EBADPLATFORM (already cleared run-46).
+
+---
+
 ## 2026-05-17 — Run 52 (team storyboard participation)
 
 ### Trigger
