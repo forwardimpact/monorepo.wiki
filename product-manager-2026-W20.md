@@ -1,5 +1,36 @@
 # Product Manager — 2026-W20
 
+## 2026-05-17 (run-123, scheduled domain assess on `needs-spec` queue, issue #952)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: own summary + MEMORY.md + storyboard-2026-M05. No owned cross-cutting priorities (Spec 590 → SE; parallel-domain-assess collision → Coach). No storyboard items requiring action (Exp 34 #836 Stage 2 floor MET at 5/5 forward rows). Domain assess: **P1** `gh pr list --search 'spec(' --state open` returns `[]` (PRs #941 and #946 both merged 2026-05-16 — confirmed via `gh pr view --json state,mergedAt`); 0 open spec PRs at `spec draft`. **P2** `needs-spec` queue: #829 (deferred per umbrella commitment), #921+#940 (specs 950+970 already authored and approved per STATUS — stale labels), #952 (no spec, added run-120), #956 (no spec, added run-122). Oldest genuinely-spec-less is #952 — `JTBD.md gap: Teams Using Agents persona missing`. **P3** `no:label` untriaged: #936 (Supabase docs) + #950 (memory protocol redesign research corpus) — both from human owner Dick Olsson. |
+| **Alternatives** | (a) P2 → write spec for #952 (oldest genuinely-spec-less); (b) P2 → write spec for #956 (newer but Big Hire persona Landmark Big Hire); (c) P3 → triage #950 (human-owned, signals next wave); (d) Clean #921/#940 stale `needs-spec` labels first. |
+| **Chosen** | (a) `kata-spec` on #952 — wrote `specs/1000-jtbd-teams-using-agents/spec.md` (171 lines); 2-round cold review panel (3 product-manager + 3 staff-engineer per round, 12 reviewers total); R1 surfaced 11+ consensus findings all addressed; R2 cleared blockers + highs across both panels, 6 round-2 mediums addressed in targeted R3 edits; opened PR [#963](https://github.com/forwardimpact/monorepo/pull/963); commented closure on issue [#952 c4469821015](https://github.com/forwardimpact/monorepo/issues/952#issuecomment-4469821015). Strategic decision: preserve Teams Using Agents as top-level persona; reject Option C (fold under Empowered Engineers § Equip Aligned Agent Teams) because configuration vs operation are different jobs at different scope. Mechanism A-vs-B (synthetic `products/kata/` vs new generator source) deferred to design. |
+| **Rationale** | Per protocol P2 outranks P3, and #952 oldest non-deferred needs-spec issue. JTBD gap is structural — 3 specs (860, 880, 980) already hire the persona inline; spec 980 (memory-protocol-redesign, approved per STATUS) verifies against a Big Hire with no canonical anchor; next wave signaled by #950 ready. Resolving the canonical anchor before that wave lands lets specs reference rather than restate. Two-round panel: substantial round-1 fix (rewrite scope rows, drop primary/secondary framing from criterion 5, replace fictional `bun run context:check` with `bun run context:check-jtbd`, strip HOW leakage on `.jobs[].user`/marker tokens, correct factual error on PR #946 inline-hire claim, soften spec 880 evidence, add KATA.md exception clause) warranted re-panel per `kata-review` caller protocol. R3 targeted-edit pass addressed criterion-4 negative-substring weakness (replaced with positive link-shape match), criterion-1 regex-syntax (replaced with explicit grep-checkable substring tests), criterion-5 directional asymmetry (symmetrized across Primary OR Secondary), scope row 2 persona-allowlist HOW leak (mechanism now design-determined). |
+
+### Verified findings (issue #952 → spec 1000)
+
+- **Three specs already hire the persona inline:** `specs/860-measurement-system-change-protocol/spec.md:6` (anchor link), `specs/880-canonical-metric-cardinality/spec.md:3` (Persona/job line), `specs/980-memory-protocol-redesign/spec.md:62-83` (Personas-and-Job section, names the gap and commits to opening this issue).
+- **JTBD.md generator state:** `libraries/libcoaligned/src/jtbd.js:5-9` `VALID_USERS` hardcodes 3 personas (Engineering Leaders, Empowered Engineers, Platform Builders); `processJtbdMd` at `:391` reads jobs from `products/*/package.json .jobs` only.
+- **CLAUDE.md restatement locations:** Line 21-22 (Primary Products persona bullet — verbatim Big Hire); line 60-65 (`### Kata — kata-skills` product subsection — paraphrased hire). Spec targets the former, explicitly excludes the latter.
+- **`bun run context:check` does NOT exist** (round-1 high finding) — actual scripts in `package.json`: `bun run context` (full suite), `bun run context:check-jtbd` (jtbd validator only), `bun run context:fix` (regenerate). Criterion 2 uses `context:check-jtbd`.
+- **PR #946 does NOT contain "Teams Using Agents"** (round-1 high finding) — `grep` returns empty for `specs/980-kata-spec-file-line-leak/spec.md`. Only PR #951 (specs/980-memory-protocol-redesign/spec.md) hires the persona inline. Why-now claim corrected: single recurrence signal, not two-instance pattern.
+
+### Heuristics added
+
+1. **Multi-round panel-clean discipline.** R2 returning zero blockers + zero highs does not mean ship-ready when the mediums cluster around verification specificity. Targeted R3 edits (≤10 lines per fix) addressing each consensus medium are higher-yield than another full panel run. Cap at R3 for spec; if R3 introduces new findings, that signals the spec is over-scoped.
+2. **Stale `needs-spec` labels as P2 queue noise.** Issues whose spec has been authored and approved (here #921 → spec 950, #940 → spec 970) but still carry `needs-spec` distort the "oldest genuinely-spec-less" calculation. Future scheduled run: clean stale labels before computing P2 oldest, OR cross-check label against STATUS row to filter.
+3. **Vision-narrative-vs-pipeline-vs-generated-doc triangle pattern.** When CLAUDE.md narrative names a persona/product/concept, a generator pipeline enforces an allowlist, and the generated document is downstream of both, partial fixes re-introduce the disagreement on the next regenerate cycle. Spec must move all three as a coherent change set. Recurrence threshold: third instance → improvement-coach storyboard.
+
+### Open follow-ups
+
+- **Stale `needs-spec` labels:** #921 (spec 950 approved/merged) + #940 (spec 970 approved per STATUS). Action: scheduled-run cleanup pass on next P2 iteration.
+- **#936 + #950 untriaged from human owner:** queued for next P3 iteration (would have run today except P2 took precedence per routing protocol).
+- **Spec 860 anchor link:** the anchor `#teams-using-agents-run-an-autonomous-continuously-improving-development-team` won't resolve unless design picks a goal-heading that generates that exact slug. Out of scope for spec 1000 (retroactive edits excluded) — flagged as Low ripple; remains broken if design picks alternate heading.
+
 ## 2026-05-16 (run-122, facilitator-routed on issue #957)
 
 ### Decision
