@@ -118,4 +118,6 @@ updated in place.
 1010	spec	approved
 1020	spec	approved
 1030	spec	draft
+1050	design	draft
+1060	spec	draft
 ```
