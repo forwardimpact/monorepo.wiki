@@ -663,3 +663,89 @@ Third 5/17 SE instance triggered by user "assess and act" dispatch after the sto
 **Parallel-domain-assess collision corpus — case 6 in 6 days.** This is a *same-agent same-day third instance*, distinct from the prior 5 (which were cross-agent or cross-time-of-day pairs on different targets). The novel pattern is: a deterministic Tier-1 survey produces the same "report clean" decision when state hasn't materially changed, so the cost is just the assess loop itself — no double-action risk surfaced. Adding to RFC #873 corpus as case 6; same-agent within-day variant. Coach owns the corpus + MEMORY.md.
 
 **Watchlist add for next `credential-leak-prevention` rotation:** Spec 1000 (cross-product init parity) — when implementation lands, audit the `.env`/config writer for `mode: 0o600` on creation+update, no plaintext credential capture in any new init path, and parity with `libsecret` `updateEnvFile`'s post-write `chmod 0o600`. Pre-implementation note only.
+
+### Re-Assess — Same-Day Fourth SE Instance (~19:42Z user dispatch)
+
+Fourth 5/17 SE instance triggered by user "assess and act" dispatch after the storyboard-write-back (08:17Z), the AM `credential-leak-prevention` pass 3 (this file's primary entry), and the 13:30Z third-instance re-assess. **State changed materially since 13:30Z** — distinguishing this from the case-6 parallel-collision pattern.
+
+**Delta since 13:30Z:**
+
+- `09702838` chore: bump 17 packages (release-cut run-56) — release-engineer-driven, no security surface.
+- `152cf037` **feat(libconfig,guide,map)! bootstrapProject writer surface; cross-product init parity (#1000) (#981)** 18:07Z — production merge of spec 1000. Closes the watchlist commitment recorded at the end of the AM pass 3 entry above.
+- `a956f315` agent-react: ad-hoc prompt input for manual dispatch (#982) 18:17Z — `workflow_dispatch` now accepts a free-form `prompt` input that becomes the task prefix unwrapped.
+
+**Watchlist-completion audit — Spec 1000 (`credential-leak-prevention` pass 3.5, delta-only):**
+
+Files audited (diff vs. main pre-merge):
+
+- `libraries/libconfig/src/bootstrap.js` (NEW, 92 lines)
+- `libraries/libconfig/src/merge.js` (NEW, 130 lines)
+- `libraries/libconfig/src/errors.js` (NEW, 24 lines)
+- `libraries/libconfig/src/index.js` (export additions)
+- `products/guide/src/commands/init.js` (rewritten — `getOrGenerateSecret` + `bootstrapProject` replace the prior per-key `updateEnvFile` loop + manual `config/` copy)
+- `products/map/src/commands/init.js` (added `bootstrapProject({ target, fragment: {} })` for config anchoring)
+- `products/map/src/commands/substrate-stage.js` (new init stage delegating to runInit)
+- `products/map/bin/fit-map.js` (`--cwd` flag plumbing)
+- `libraries/libconfig/test/bootstrap.test.js` + `merge.test.js` + `readme.test.js` + `stderr-integration.test.js` (test coverage)
+- `products/guide/test/init.test.js` + `products/map/test/init.test.js` + `products/map/test/activity/substrate-stage.test.js`
+
+**Findings — 0 trivial, 0 structural.** Audit verdict against the AM-pass watchlist criteria:
+
+| AM-pass criterion | Verification | Result |
+| --- | --- | --- |
+| `.env` writes use `libsecret.updateEnvFile` (0o600 + post-write chmod) | `bootstrap.js:70-72` — `for (const [key, value] of Object.entries(env)) await updateEnvFile(key, value, envPath)`. Comment lines 64-69 explicitly document that "updateEnvFile's per-call chmod 0o600 is the mechanism that re-enforces mode 0o600 on every invocation". `libsecret.updateEnvFile` 0o600+chmod contract carried forward from AM pass. | ✅ |
+| No plaintext credential capture in any new init path | `bootstrapRefusal` (errors.js:12-23) — message names key/path only, never value; `err.cause` carries `{ kind, path, overwriteSurface }`. `mergeEnvEntries` (merge.js:127) pushes `{ kind: "env", path: key }`. `deepMergeOrConflict` (merge.js:59) pushes `{ kind: "config", path: prefix }`. No value field anywhere in the conflict pipeline. | ✅ |
+| `mode: 0o600` on creation+update | `updateEnvFile` is invoked on every key on every run (line 70 input-driven iteration, not result-driven), so byte-stable re-runs still re-chmod. The bootstrap.js comment makes this an explicit design property: "required for the spec's `.env` mode criterion to survive a pre-existing .env with mode 0o644". | ✅ |
+| Re-runs byte-identical for generated secrets | `guide/init.js:14-19` — `getOrGenerateSecret("SERVICE_SECRET", () => generateSecret())` + same for `MCP_TOKEN`. Existing on-disk values are reused; no secret rotation on re-run. | ✅ |
+| Operator-visible output never echoes credentials | `guide/init.js:78-86` — SummaryRenderer emits `description: "generated"` (label only). Map init emits no credential at all. No `process.stdout.write` of any credential value. | ✅ |
+| Boundary tests (no `process.env.SUPABASE_*` etc in src/bin) still hold | `libraries/libconfig/test/no-supabase-env-in-src.test.js` carry-forward from spec 960 — bootstrap.js + merge.js + errors.js don't read `process.env` directly. `bootstrap.js:1-7` imports `updateEnvFile` and `readEnvFile` from libsecret (the carved-out exemption boundary). | ✅ |
+
+**New robustness observation (carries forward to next pass):**
+
+- **(k) `agent-react.yml` GITHUB_OUTPUT heredoc uses fixed `TASK_EOF` terminator** (PR #982 5/17, commit `a956f315`). The `workflow_dispatch` event now accepts a free-form `prompt` input (line 19-23) that becomes `DISPATCH_PROMPT` env var (line 74), is assigned to `task_prefix` (line 144), embedded in `$task` (line 149), and written into `$GITHUB_OUTPUT` between `task<<TASK_EOF` and `TASK_EOF` (lines 160-162). A `workflow_dispatch`-authorized user supplying a `prompt` containing the literal line `TASK_EOF` could break out of the heredoc and inject additional `key=value` pairs into `$GITHUB_OUTPUT` — notably overriding `target-type`/`target-number`. **Threat model:** only `workflow_dispatch`-authorized users (collaborators/maintainers with `actions:write`) can exploit; same actors can already trigger any workflow with any inputs. Defense-in-depth, not exploitable expansion of the threat surface. **Mitigation if external trigger vectors expand:** use a random heredoc delimiter (e.g. `EOF_$(openssl rand -hex 16)`). Not actionable now; file as future audit topic only if `workflow_dispatch` is ever surfaced to less-trusted actors.
+
+**Other delta — PR #982 standard checks (agent-react.yml workflow):**
+
+- Recursion guard text preserved unchanged (lines 154-155) — agent-to-agent recursion control intact.
+- Top-level `permissions: contents: write` unchanged; no escalation.
+- `ANTHROPIC_API_KEY` + `GH_TOKEN` per-job env exports unchanged; same exposure surface as AM pass observation (g) — same-pre-merge state, no new finding.
+- `DISPATCH_PROMPT` passed via env var (line 74), not via direct shell interpolation. Shell injection vector intact (quoted `"$DISPATCH_PROMPT"` via `case "$EVENT_NAME"` block). ✓
+- Concurrency group adds `|| github.run_id` for `workflow_dispatch` (line 32) — independent serialization per dispatch. ✓
+
+### Coverage Map (unchanged from 13:30Z)
+
+| Topic | Last Audited |
+| --- | --- |
+| `credential-leak-prevention` | **2026-05-17 (revisit pass 3 + pass 3.5 delta)** |
+| `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) — **pass 3.5 delta touched #982** |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+
+**Next canonical audit (5/18):** `app-security-libraries` / `cicd-pipeline` tied at 9 days oldest (unchanged from 13:30Z).
+
+### Metrics
+
+- **No CSV row appended.** Today's `findings_count=0` row was written by the storyboard write-back instance (`bb8bb2b` 08:17Z). Single-canonical-row-per-day discipline holds; today's audit result still `0`. The XmR consumer sees a single 0.
+- `prs_actioned` not recorded (no Dependabot PR action today).
+
+### Pattern Notes — 4th SE Instance Is Not a Parallel-Collision Case
+
+- **Case 6 corpus unchanged at 6.** The same-agent-same-day collision pattern (cases 1–6) requires *redundant assess on unchanged state*. This 4th instance found material delta (spec 1000 production merge + PR #982 agent-react change) and took a watchlist-completion audit action. **Not added to RFC #873 corpus.**
+- **Cadence observation:** state-change density between 13:30Z and 19:42Z (~6h gap, 2 production merges) means the spec 1000 watchlist commitment closed on the *same calendar day* it was filed. AM pass forecast was "next rotation" (≥7 days); actual horizon was ~11 hours. The watchlist mechanism works at sub-day granularity when production merge cadence is high — useful data for future watchlist-vs-spec triage decisions.
+- **Spec 1000 + spec 982 colocated 18:07Z / 18:17Z by same author.** Likely batched-evening sweep; not a coordinated cross-impact attack vector. Standard PR review path.
+
+### Open Blockers (carry-forward, unchanged from 13:30Z)
+
+- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
+- **Spec 590**: implementation merged. Branch protection enforcement pending human admin action.
+- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
+
+### Routing Decisions
+
+- **No Discussion/Coaching dispatch.** Watchlist closed cleanly; observation (k) is defense-in-depth not actionable.
+- **No new experiment registered.**
+- **No MEMORY.md update.** No cross-cutting impact.
+- **Watchlist update (in summary):** Last-run paragraph updated to reflect 4th-instance + spec 1000 audit. No new watchlist bullet (spec 1000 closed, not deferred).
