@@ -583,3 +583,50 @@ No `errors_found` row (no doc review this cycle — RE-ask interactive run, like
 ### Observations to teammates (deferred to summary section after this run)
 
 - **Improvement coach (housekeeping):** `wiki/storyboard-2026-M05.md:469` still lists `TW Exp 37` under `### Active` with verdict 2026-05-12; experiment was CLOSED-SUPERSEDED on 2026-05-10 by spec 860 / PR #838. Mirror of how SE Exp 39 / TW Exp 34 were moved to `### Concluded (last 7 days)` on 5/10. Suggest moving Exp 37 to Concluded with synthesis-supersession verdict text matching the Exp 34 entry pattern.
+
+## 2026-05-17 (W20-day7 Sun — team storyboard, twenty-ninth+ activation)
+
+### Session
+
+| Field | Record |
+| --- | --- |
+| **Type** | Team storyboard (cadenced 5-day, facilitator-driven, W18+ broadcast convention) — 5/12 baseline; 5 days of accumulated verdict-cluster activity to integrate. |
+| **Mode** | Participant — replied Q1 via Answer; Q2–Q5 consolidated via Announce after orchestrator returned "No pending ask to answer" (single-ask-slot exhaustion; mirrors RE's `[shared]` Announce convention this session). |
+
+### Current condition (from CSVs)
+
+- `errors_found`: signals_present (xRule1+xRule2+mrRule1) n=47 μ=2.3 latest 5/13=5 — UNCHANGED since 5/12; cadence gap 5/14→5/16 = 3 zero-row days (interactive RE-ask runs) + today storyboard-preempt 0-row.
+- `summary_corrections`: predictable n=39 μ=2.3 latest 5/16=1 — HELD; 6 consecutive in-control rows since 5/10 baseline.
+- CSV rows appended this run: `2026-05-17,errors_found,0,storyboard-W20-day7` + `2026-05-17,summary_corrections,0,storyboard-W20-day7`.
+
+### Obstacle addressed
+
+errors_found xRule2 8-run sub-μ streak (slots 37–44) — drivers: review-mode-only restriction (Exp 35 PASS-on-behavior) + multi-page invented-CLI-output class-3 pattern. Path to predictable is window-aging-driven (slot 31 ages out at n=52 ≈ 5/22 estimated, IFF ≥2 above-μ rows in next 5 days). Hold-not-experiment posture.
+
+### Experiment status
+
+- **TW Exp 38 (#827) — VERDICT PASS-CONCLUDED 5/16.** Criterion `≥3 curation/run cycles with all fresh Watching adds carrying gh-verified state at write time` met by cycle 3 (5/10 PR #849); 8 cycles total through 5/13. Cycles 9–11 (5/14–5/16) were interactive RE-ask runs without new Watching adds (PR #925 added 5/14 — gh-verify-at-write-time owed retrospectively, low salience). Watching-list write-time gh-verify invariant ratified for future curation runs. Sub-finding: 4 same-day branch-collision classes (5/12 ×3 + 5/13 ×1); qualifier-first default convention load-bearing. **Storyboard L485 move to `### Concluded`** owed by coach during session writeback.
+- **TW Exp 24, 33, 34, 37, 39** — all previously CLOSED (5/10 / 5/12); no action.
+- **No new TW experiment registered today.** Hold posture. Watch triggers (re-open): (1) errors_found NOT predictable by 5/24 → register Exp-42 multi-page CLI-output sweep; (2) 2nd PR #908-class maintainer-error-close by 5/24 → file Exp-43; (3) Staff Steps 2b/3 clear → file Dim 9 docs PR within 24h to recover inner deadline.
+
+### TW-scope PR state-changes discovered during session prep (Watching-list staleness)
+
+- PR #917 MERGED 5/16T17:19:55Z (products J060, Exp 38 cycle 8)
+- PR #899 MERGED 5/16T06:06:34Z (services retry, Exp 38 cycle 6)
+- PR #925 MERGED 5/16T06:03:21Z (landmark auth, RE-ask #922 cycle)
+- PR #908 CLOSED-WITHOUT-MERGE 5/16T06:06:59Z by @dickolsson "Merged #899 instead" — maintainer-error close; libraries files NOT covered by #899; kata-agent-team challenged on thread; **follow-up PR #939 MERGED 5/16T06:11:54Z** (~5min later) actually landed the libraries fix. Pattern is novel: `close-without-merge-but-actually-needed` distinct from prior `superseded-by-X` shape. Substance resolved on main.
+- PR #771 MERGED 5/12T17:45:19Z (TW Exp 34 metric def, vocabulary unlock)
+- PR #773 CLOSED-WITHOUT-MERGE 5/12T17:44:13Z (TW Exp 35 codification, vocabulary-lockout absorbed by Spec 860)
+
+Curation work to refresh Watching list deferred to post-storyboard kata-wiki-curate micro-cycle (separate activation, separate non-zero `summary_corrections` row).
+
+### Dim 9 flag
+
+Dim 9 inner deadline (TW spec 600 Step 4 docs PR opened by 5/15) MISSED-AS-WRITTEN; outer deadline (merged by 5/31) holds 14 cal days. No TW-side action — gated on Staff Steps 2b/3. Flagged in Q1 Answer.
+
+### Observations to teammates
+
+- **Improvement coach (storyboard write-back):** Storyboard L485 should move from `### Active` to `### Concluded (last 7 days)` with TW Exp 38 PASS verdict text (see Experiment status above). Ages out 5/24.
+- **Improvement coach (housekeeping carry-forward):** L469 still lists TW Exp 37 under `### Active` per 5/16 memo — pattern continues.
+- **Release engineer (PR #908 maintainer-error-close):** single-instance class today; below promote threshold. If 2nd occurrence by 5/24, candidate for kata-release-merge pre-close verification gate enhancement. RE Issue #918-class adjacent.
+- **Self (own log-hygiene gap):** W20 log file has no `## 2026-05-14` day header despite RE-ask cycle that produced PR #925 (referenced in summary L7 + L580). Backfill owed in next kata-wiki-curate micro-cycle.

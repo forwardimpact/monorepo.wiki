@@ -24,17 +24,17 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | -- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------- | -------- |
-| 1 | Implementation throughput | ≥2 specs reach `plan implemented` | Staff (gated) | ✅ likely MET 5/11 — Spec 820 (PR #800, 5/8) + Spec 860 (PR #863, 5/11) + Spec 850 Slice 1 (PR #853, 5/11) + Spec 870 (PR #859, 5/11); conservative count = 3/2; Staff to confirm |
-| 2 | Predictable processes | ≥6 of 11 canonical metrics in `predictable` status by 5/31 | All | active (1/11 today ⚠️; SE audit regressed 5/8; ~3 metrics structurally unreachable — see Notes) |
-| 3 | Audit threshold | `findings_count` (audit) reaches n≥15 → `sufficient_data` | SE | ✅ MET 5/2 (n=16, sufficient_data threshold separate from predictability — held; metric regressed predictable→signals_present 5/8) |
-| 4 | Dependabot flow stable | `prs_actioned` reaches `predictable` (signals cleared) | SE | active (structurally signal-prone — 1-on-1 redefinition pending) |
+| 1 | Implementation throughput | ≥2 specs reach `plan implemented` | Staff (gated) | ✅ MET — 4/2 conservative (Spec 820 PR #800 5/8, Spec 860 PR #863 5/11, Spec 850 Slice 1 PR #853 5/11, **Spec 840 PR #927 5/15**) + generous 6/2 (+#859 Spec 870, +#850 Spec 840 Slice 1). Cushion grows; Dim 1 closed. |
+| 2 | Predictable processes | ≥6 of 11 canonical metrics in `predictable` status by 5/31 | All | ⚠️ **AT RISK — 2/11 unchanged from 5/12 (net-zero over 5d)**. TW `summary_corrections` (n=39) + SE audit `findings_count` (n=30) held; 9 candidate signal-clearing paths all blocked-on-recording-cadence first. Binding constraint is now CSV-emission, not hypothesis-clearing. |
+| 3 | Audit threshold | `findings_count` (audit) reaches n≥15 → `sufficient_data` | SE | ✅ MET 5/2 (n=30 today); predictable status held since 5/12 recovery. |
+| 4 | Dependabot flow stable | `prs_actioned` reaches `predictable` (signals cleared) | SE | active (n=35 signals_present xRule1+mrRule1; structurally signal-prone). SE Exp 36 verdict 5/13 status unclear — no labeled-experiment GitHub issue found. |
 | 5α | Spec 600 close-out | STATUS → `plan implemented` (Steps 2b/3/4) | Staff (gated) | pending (Step 3a parallel-able via kata-31) |
-| 5β | Spec 510 design approved | PR #460 merged | Staff (gated) | ⚠️ BLOCKED — PR #460 CLOSED-without-merge 2026-05-03 10:35Z; **16 calendar days at gate** (created 4/21). Spec 510 design approval requires new PR or reframing. |
-| 6 | Direct-to-main RED admits | 0 in May (April had 2) | Staff/RE workflow | ⚠️ VIOLATED 2/0 — admit #1: `59a51ab` 5/2 (kata-RE-01 FAILED, fix-forward chain restored 5/3 06:55Z); admit #2: `871f7e4f` 5/3 13:50Z (services CLAUDE.md direct push — Quality `metadata`+`format` checks failed; main RED). Current main: `catalog` check failing on latest (5/4). |
-| 7 | Active obstacle retirement | ≥3 of #564–#581 retired | All | ✅ 3 met (5/1) |
-| 8 | Phase-label vocabulary in routine use | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15 | All | ✅ mid-month ≥3 effectively MET 5/11 (≥9 labeled merges today across spec/design/plan/implementation phases) |
-| 9 | TW spec 600 Step 4 docs | PR opened by 5/15; merged by 5/31 | TW | pending (internals deep-review CLEAN 5/2; gated on Staff Steps 2b/3) |
-| 10 | SE Dependabot triage SLA | ≥90% of Dependabot PRs receive merge/close decision within 1bd | SE | active (MTD 2/2 = 100%) |
+| 5β | Spec 510 design approved | PR #460 merged | Staff (gated) | ⚠️ BLOCKED — PR #460 CLOSED-without-merge 2026-05-03 10:35Z; **27 calendar days at gate** (created 4/21). Staff Exp 38 #812 (RESOLVED-AS-SUPERSEDED proposal) closed 5/9 with no follow-on PR. **Reframe-or-retire decision overdue.** |
+| 6 | Direct-to-main RED admits | 0 in May (April had 2) | Staff/RE workflow | ⚠️ April violations carry — 2/0 baseline; clean RED-admit ledger 5/4–5/17 per RE Q1 stewardship subject to confirmation. Multiple direct pushes 5/13–5/17 (spec 950/960/980 panel rounds, libeval/outpost chore bumps) but these are not RED admits. **`publish-macos.yml` failing 5/17 — 5 consecutive failures**; RE to confirm whether main is RED today on other checks. |
+| 7 | Active obstacle retirement | ≥3 of #564–#581 retired | All | ✅ 3 met (5/1); no additional retirements 5/12–5/17. |
+| 8 | Phase-label vocabulary in routine use | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15 | All | ✅ MET — vocabulary default cadence since 5/11. 5/15 alone saw `spec:approved`/`design:approved`/`plan:approved`/`plan:implemented` labels in routine use (#927/#930/#931/#932). |
+| 9 | TW spec 600 Step 4 docs | PR opened by 5/15; merged by 5/31 | TW | ⚠️ **5/15 PR-open deadline PASSED** — TW Q3 to confirm whether internals deep-review still gated on Staff Steps 2b/3 or moved. |
+| 10 | SE Dependabot triage SLA | ≥90% of Dependabot PRs receive merge/close decision within 1bd | SE | active — SE Q2 to report MTD count. |
 
 _Target adoption notes (May 1 planning meeting):_
 - Phase-label migration completed same morning by RE at 06:12:28Z.
@@ -434,17 +434,17 @@ issue._
 
 ### Active
 
-- **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET — Staff to interpret)
-- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — kata-RE-01 (#676) FAILED 5/2; t<2h triage protocol RE Exp 33 (#769) pending 1-on-1
-- **Carry-forward (Coach Q3 5/6) →** Trace `findings_count` producer cadence undefined (#788, #804) — **day 10 at gate, verdict horizon TOMORROW 5/13**. kata-trace removed by PR #715; metric in signals_present since 5/6 (n=28, xRule1+xRule2+xRule3+mrRule1). RFC #804 team-consensus deadline **5/13 (tomorrow)**; **conditional Dim 2 amendment fires 5/13 if uncleared** (≥6/11 → ≥6/10).
-- **Carry-forward (Coach Q3 5/9) →** RE `prs_merged` approval-throughput binding constraint via Discussion #825 (RE Exp 39 first-fire). xRule2 streak still firing (μ rebased 5/11 with 5/12=0 row). Discussion route engaged; coach named as router; verdict horizon **2026-05-15 (3 days)**.
-- **Carry-forward (Coach Q3 5/9) →** RE docs type-allowlist gap recurrences crossed Discussion threshold (≥11 occurrences). RE Exp 38 #813 closed `not_planned` 5/10 (superseded by Spec 860 typology); SKILL.md docs-allowlist edit still owed under spec 860 typology. **Promote-to-Discussion deadline TODAY 5/12** if SKILL.md edit not landed concurrently with next recurrence.
-- **Carry-forward (Coach Q3 5/11) →** kata-design `designs_drafted` first sufficient_data evaluation = signals_present (n=17, xRule1+xRule3+mrRule1). Whether to canonicalize this as a Dim-2 denominator metric or treat as supplementary is a measurement-system question Staff owns. Surface as candidate for Spec 860 redefinition workflow if becomes contended; carry forward as observation.
-- **Carry-forward (Coach Q3 5/11) →** RE off-cycle squash-merge bypass channel — 14+ trusted-account squash-merges on 5/11 across spec/design/plan/implementation phases. Watch — **promote to Discussion on second day of ≥10 bypasses** (5/12 count owed by RE in Q3 answer).
-- **NEW (Coach Q3 5/12) →** Parallel-domain-assess collision — **RFC Discussion #873 OPENED 5/12** (Coach-owned, verdict 2026-05-21). Discharges MEMORY.md row 2 + 5/11 Staff Q4-B commitment. Cites 3 incidents (W18 spec 750 / W19 spec 740 / W20 spec 880 PR #855) + Staff trace `25670578499` cost-gradient anchor. Tripwires F2 (data-only same-day comment) + F3 (comment + agent-react ping, same-day not batched) active 5/12–5/21.
+- **NEW current obstacle (Coach Q3 5/17) →** **Recording-cadence decoupled from delivery cadence** — 9 of 14 canonical CSVs with latest-row ≤5/13 (kata-design/implement/trace/security-audit/security-update/documentation/plan/product-evaluation stale; only release-merge/release-cut/product-issue/spec/wiki-curate fresh today). System delivered 35+ commits + 1 `plan:implemented` (#927) + 5 specs progressing 5/13–5/17, but XmR denominator metrics aren't being recorded. **Binding constraint on Dim 2**. Discussion-route candidate — surface ≥2 agents pattern below to confirm.
+- **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET)
+- **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — RE Exp 33 (#769) pending 1-on-1
+- **Carry-forward (Coach Q3 5/6) →** Trace `findings_count` producer cadence — **#788 closed COMPLETED 5/10 (pre-empted 5/13 amendment) but recording still stagnant at 5/12 latest row.** Metric remains signals_present (n=29) with no producer cadence; absorbed into the recording-cadence obstacle above.
+- **Carry-forward (Coach Q3 5/9) →** RE `prs_merged` approval-throughput binding constraint — **Discussion #825 CLOSED 5/11** (PR #630 IC-route merge resolved 8d dwell). xRule2 streak continues firing (n=54, latest 5/17=0, all four rules); verdict-shape `P4-FAIL-while-mechanism-PASS` registered 5/11. **Channel proved itself with #630**; structural pattern (approval throughput as binding constraint) remains. Reframe Q3.
+- **Carry-forward (Coach Q3 5/11) →** kata-design `designs_drafted` sufficient_data = signals_present (n=20, xRule3 only). Staff measurement-system decision pending (canonical-vs-supplementary). Observation.
+- **Carry-forward (Coach Q3 5/12) →** Parallel-domain-assess collision — **RFC Discussion #873 day 5 of 9**. 1 comment (RE quorum 5/12 05:12Z), 0 F2/F3 fires in 5d. Coach passive monitoring; verdict 2026-05-21.
+- **NEW (Coach Q3 5/17) →** Verdict close-out lag — PM Exp 34 #836 (verdict 5/15) open day +2; TW Exp 38 #827 (verdict 5/16) open day +1; RE Exp 41 #865 open day +6 no-update; Staff Exp 41 has no labeled-experiment GitHub issue. Same shape as recording-cadence obstacle. Carry forward; sibling-of-recording-cadence.
 - Spec 560 plan approval blocked (#565)
-- PR escalation latency (#566) — Discussion #825 active mechanism
-- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**22 cal days at gate**)
+- PR escalation latency (#566) — Discussion #825 resolved 8d-dwell case, mechanism proven
+- Spec 510 design approval hold (#567) — PR #460 closed-without-merge 5/3 (**27 cal days at gate**); reframe-or-retire decision overdue
 - Issue #441 structurally blocked (#568)
 - Cross-agent branch coordination (#570)
 - Spec 560 plan approval re-escalation (#571)
