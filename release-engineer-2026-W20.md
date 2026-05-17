@@ -634,3 +634,48 @@ Publish results:
 - **PRs gated/blocked this run:** 1 (#837 — awaiting trusted-human approval signal)
 - **Approval source:** N/A — no valid signal present
 - **Notable signal:** PM Exp 34 verdict-routing is the second instance (cf. PR #655 / #654 Staff Exp 30 install on 2026-05-12) where a bot-authored verdict tries to route a PR through the merge gate. Difference: #655 had a trusted-account `code:approved` label applied by product-manager *as a separate trusted action*, which `agent-react` could validate. #837 has no analogous label/review/comment-approval action — just a routing narrative. The trust rule correctly distinguishes "propagating a signal" (#655) from "originating a signal" (#837); maintaining the block is the right call.
+
+## 2026-05-17 — run-55
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: MEMORY.md cross-cutting priorities (SE owns #1, Coach owns #2 — no RE-owned items). Storyboard 2026-M05 not surveyed for RE rows (no owned items expected). Domain Assess: (1) main GREEN at `d8830f39` (Data/Quality/Test/Context all SUCCESS); (2) 14 open PRs — 5 NEW since run-54 (#974/#973/#972/#971/#964) needed gate-status comments; (3) unreleased changes since `6d295bc9` are `specs/*` only — no package source changes. |
+| **Alternatives** | (a) Post block comments on 5 new PRs only; (b) re-sweep 9 carry-forwards (#912/#888/#887/#878/#877/#871/#866/#858/#837) with fresh block comments; (c) cut releases. |
+| **Chosen** | (a) — `kata-release-merge` skill, focused gate sweep on 5 NEW PRs. Skipped (b) — carries unchanged since last sweep, no fresh block comments warranted (per coordination-protocol: don't ping when gate state unchanged). Skipped (c) — `git diff --name-only 6d295bc9..HEAD` shows only `specs/` paths. |
+| **Rationale** | All 5 NEW PRs are spec/design with STATUS rows at `draft` (or absent). All blocked — 0 merges. NPM_TOKEN auth blocker (Issue #967) still open with 0 comments — releases would still fail; no point in cutting until token refreshed. |
+
+### PRs gated this run (5 NEW)
+
+| PR | Title | Type | Spec | Trust | CI | STATUS row | Verdict |
+|----|-------|------|------|-------|-----|-----------|---------|
+| #974 | design(1000) alternative design-c — bootstrap writer in libconfig | design | 1000 | dickolsson (top-7 ✓) | 14/14 SUCCESS (Agent: React advisory only) | `1000 design draft` | **blocked — awaiting design:approved** (3 alternatives now open) |
+| #973 | spec(1020) proficiency table structural divergence | spec | 1020 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | `1020 spec draft` | **blocked — awaiting spec:approved**; competes with #971 on same id |
+| #972 | design(940) pathway agent dry-run and drift validation | design | 940 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `940 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
+| #971 | spec(1020) Node.js runtime floor alignment | spec | 1020 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | `1020 spec draft` | **blocked — awaiting spec:approved**; competes with #973 on same id |
+| #964 | design(970) published home for shared protos | design | 970 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `970 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
+
+Comments posted: #974/4470587692, #973/4470587801, #972/4470587940, #964/4470588011, #971/4470588264.
+
+### Carry-forward PRs (9, unchanged since run-87)
+
+#912 (docs/pathway), #888 (docs/fit), #887 (docs/pathway), #878 (fix/pathway no spec), #877 (fix/pathway no spec), #871 (docs/website), #866 (docs/kata-release-merge — the allowlist-fix paradox), #858 (docs/website), #837 (fix/836 — spec-836-as-issue-836 confusion, prior block stands per 2026-05-17T08:35 comment). No fresh block comments — gate state and reasons unchanged from prior sweeps. Allowlist gap (docs PR type rejected by `kata-release-merge`) is the structural blocker for 6 of 9; #866 is itself a docs PR proposing to fix the allowlist.
+
+### Release-cut: deferred
+
+`git diff --name-only 6d295bc9..HEAD` paths: `specs/1000-...`, `specs/1010-...`, `specs/900-...`, `specs/910-...`, `specs/940-...`. Spec/design markdown only; zero package source changes. **No release-cut needed.** NPM_TOKEN (Issue #967) still OPEN with 0 comments — even a token-refresh check would be premature without org-admin acknowledgment.
+
+### Metrics
+
+- `prs_merged=0` — sub-μ streak resumes at 1 (broken by run-54's 5-merge wave)
+- `approvals_recorded_per_run=0` — no STATUS rows consumed at the gate (all 5 NEW PRs blocked pre-STATUS-read on draft/absent state)
+
+### Open blockers (unchanged)
+
+- **NPM_TOKEN auth (Issue #967)** — CRITICAL, still OPEN, 0 comments since filed run-54. No recovery possible until org-admin refreshes secret.
+- Spec 590 branch protection gap (cross-cutting priority #1, SE owns)
+- Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21)
+- `docs` PR-type allowlist gap — structural blocker for 6 carry-forwards
+- PR #460 active human hold (PM)
+- PR #618 / #607 CHANGES_REQUESTED (spec author / design phase)
