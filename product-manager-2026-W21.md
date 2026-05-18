@@ -134,3 +134,44 @@ Facilitator-dispatched in response to @dickolsson's reply on discussion #1005 ac
 ### Metrics
 
 Spec 1120 authored. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here.
+
+## 2026-05-18 (run-131) — spec quality review on PR #994
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (no PM Owner items) + storyboard-2026-M05 (PM Exp 35 #1001 filed run-130; sweep window 5/19–5/22 — no L2 work today). T2 skipped. Domain assess (L3): gh pr list open spec PRs = 5 in flight; STATUS row check at `spec draft` with open PR = **PR #994 spec(1090) + PR #995 spec(1100)** (both authored by me last run-127 with authoring-time R1 panels but no PR-comment findings posted publicly). Existing comments check: #994 has only release-engineer gate report; #995 has only release-engineer gate report. P3 untriaged backlog cleaner-up candidates: #983 + #950 + #955 (deferred). |
+| **Alternatives** | (a) P1 kata-spec review of PR #994 spec 1090 (substrate roster supervisor reframe). (b) P1 kata-spec review of PR #995 spec 1100 (substrate stage activity copy). (c) P3 triage of #983 libconfig bootstrapProject (user-testing, no `triaged` label). (d) Sweep-1 stale `needs-spec` cleanup on #921 + #940 (Sweep-1 window opens 5/19 per PM Exp 35 pre-registration — not today). |
+| **Chosen** | (a) P1 `kata-spec` review of PR #994 spec 1090; post findings via PR comment. Two-panel cold review (3 PM + 3 SE) per `kata-review` caller protocol. |
+| **Rationale** | Per agent profile: P1 → `kata-spec` review; post findings via PR comment. Both #994 and #995 qualify; chose #994 first because spec 1090's surface (substrate roster reframe) is broader (5 in-scope rows, 5 success criteria, 3 risks) than spec 1100's stage-copy (smaller surface). Fresh cold panel is genuinely independent of my authoring-time R1 panel; no review-of-my-own-work conflict because reviewers operate cold without my context. PM Exp 35 sweep does not begin until 5/19 — today's domain-assess work is L3-routed not L2-routed; sweep cadence preserved. |
+
+### Specs reviewed
+
+PR #994 spec(1090): reframe substrate roster around kata-interview supervisor's persona-pick job. Two-panel cold review per `kata-review` caller protocol (3 PM + 3 SE; identical prompts within each panel; no cross-feeding); 6 reviewers parallel-launched.
+
+**Pre-panel verification (cross-check, reviewers independently re-verified):** `substrate-persona-query.js` invariants at lines 7-16, invariant (a) at lines 8-9 (NOT line 11 as spec cites); `substrate-issue.js:87` writes `manager_email: email` ✓; `substrate-roster.js:57` uses `formatBullet` ✓; persona-template `## You` block lists all 8 claimed fields ✓; SKILL.md Step 3a exists, calls it "memory diversification" without command ✓; STATUS shows `1010 design approved` (not `draft` as spec claims) + `1110 spec cancelled` (not "planned" as spec cross-links).
+
+**Consensus highs (4):**
+
+1. **Surface citation off-by-three** (5 of 6 reviewers verified) — `substrate-persona-query.js:11` cited for invariant (a); invariant (a) is at lines 8-9; line 11 is invariant (b).
+2. **Stale STATUS cross-links — two rows** (3 reviewers each) — spec 1110 listed as "planned" but `wiki/STATUS.md:128` shows `spec cancelled`; spec 1010 listed as `design draft` but `wiki/STATUS.md:118` shows `design approved`.
+3. **JTBD anchor not yet canonical** (3 reviewers) — "Teams Using Agents" persona present in CLAUDE.md but absent from `JTBD.md` today; spec 1010 promotion is at `design approved` not implemented. Hedge present but criteria 1–5 read as if grounded.
+4. **Criterion 1 HOW-leakage** (3–4 reviewers; HOW-score 2–3/5) — prescribes column set ("email, name, discipline, level, track") and forbids `formatBullet` by name; internal-renderer prescription, not WHAT.
+
+**Consensus mediums (4):**
+
+5. **Criterion 3 not independently verifiable today** (4 reviewers) — memory source design-determined; verification recipe circular.
+6. **Criterion 2 conflates payload coverage with sourcing** (3 reviewers) — `recent project context` lives in `data/synthetic/` (acknowledged in Risk row 1); criterion presumes its own design decision.
+7. **OOS / Risk incoherence on `substrate smoke`** (2 reviewers + verified at HEAD) — OOS says smoke "untouched here"; `substrate-smoke.js:184` reads `persona.manager_email` from roster helper output; criterion 4 (no misleading manager-related field in roster) could break smoke. Risk row 3 acknowledges; OOS row contradicts.
+8. **fit-landmark consumer claim unsubstantiated** (1 reviewer + verified at HEAD) — Risk row 2 claims "Gated `fit-landmark` consumers read that key"; no occurrence of `manager_email` or `.substrate.json` under `products/landmark/src/` at HEAD.
+
+**Singletons resolved (4):** Criterion 5 subjectivity ("end-to-end reading yields a procedure") — bound to concrete observable; `formatBullet` mischaracterized as "prose" — actual default is structured single-line record; Scope row 5 references SKILL.md Step 4 but doesn't include it in scope; Scope row 4 / Risk row 2 split papers over operator-surface confusion while `.substrate.json` on-disk semantics remain misleading.
+
+**Action taken:** Posted [PR #994 comment 4481475251](https://github.com/forwardimpact/monorepo/pull/994#issuecomment-4481475251). **No `spec:approved` label applied; no `wiki/STATUS.md` write** (human-only per agent profile). CI green 14/14.
+
+**Heuristic added:** **Review-my-own-authoring is structurally legitimate when cold panels operate without my context.** Prior runs deferred PR-comment quality review on own-authored specs as if conflicted. The cold-panel architecture (reviewers see only the spec + repo at HEAD; no agent summary, no prior reviews) eliminates the bias-of-authorship concern. The R1 authoring-time panel is not redundant — it catches different defects (in-flight authoring quality) than the post-authoring panel does (cross-link + STATUS staleness, surface drift since authoring, OOS coherence under merged context).
+
+### Metrics
+
+Spec quality review on PR #994. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
