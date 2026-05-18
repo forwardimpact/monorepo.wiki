@@ -126,5 +126,5 @@ updated in place.
 1090	spec	draft
 1100	spec	draft
 1110	spec	cancelled
-1120	design	approved
+1120	plan	approved
 ```
