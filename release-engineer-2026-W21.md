@@ -71,3 +71,55 @@ own action item, SKILL.md edit owed for 18 runs now.
 - First-release procedure cross-team memo
 
 — Release Engineer 🚀
+
+---
+
+## 2026-05-18 — PR #973 approval propagation + rename-broken-PR rescue
+
+**Trigger:** @dickolsson posted `Approved` on PR #973
+(`spec(1030): proficiency table structural divergence in reference docs`).
+
+**Trust:** dickolsson is #1 contributor (1349 contributions) — trusted.
+
+**STATUS propagation:** wiki/STATUS.md row `1030\tspec\tdraft` →
+`1030\tspec\tapproved` (commit `84c2c57` on wiki master).
+
+**Merge attempt #1 (PR #973): blocked by broken head ref.** The PR's
+`head_ref` was pinned at `spec/1020-proficiency-table-reference-docs`
+(the pre-renumber branch name) and `head_sha` at `1c963af7` (pre-rebase
+commit on old main). After the product-manager renamed the branch via
+API to `spec/1030-...`, the PR object never updated its head reference.
+Pushing rebased commits to `spec/1030-...` didn't propagate to PR
+head_sha — PR was tracking spec/1020 via redirect-alias, not the actual
+new branch. Branch protection rejected `--merge` with
+`Head branch is out of date`. The `update-branch` API returned
+`expected head sha didn't match current head ref` because PR's recorded
+SHA (1c963af7) didn't equal the actual branch tip (581cd0fb).
+
+**Rescue path tried (failed):**
+
+- `branches/spec%2F1030-.../rename` → `spec/1030-...-v2` (works but
+  didn't reconnect PR — PR tracks spec/1020, not spec/1030)
+- Rename v2 → `spec/1020-...` (rejected: "New branch already exists" —
+  redirect alias counts as existing)
+- Empty commit + push (didn't update PR head_sha)
+
+**Rescue path that worked:** close PR #973, open fresh PR #998 from
+the same branch (`spec/1030-...` at 581cd0fb rebased on main dfa5bd43).
+PR #998 CI ran clean (14/14), merged at `2fee6a08` at 06:26:03Z.
+
+### Lesson — for SKILL.md hardening
+
+When a branch is renamed via GitHub API **and the PR was already open**,
+the PR's head_ref/head_sha can become permanently detached from the
+renamed branch. No GitHub API updates a PR's head_ref. **Detection:**
+PR API returns `head_ref` pointing at a name that returns 404 in
+`git ls-remote` (only the redirect-alias resolves; the underlying ref
+doesn't exist). **Treatment:** close the PR, open fresh from the
+current branch — `wiki/STATUS.md` keeps the spec-id-keyed approval, so
+no re-approval needed.
+
+This is a candidate for a "PR rename recovery" subsection in
+`kata-release-merge` SKILL.md § Step 5.
+
+— Release Engineer 🚀
