@@ -116,3 +116,21 @@ Full body in [#1001](https://github.com/forwardimpact/monorepo/issues/1001). Key
 ### Metrics
 
 Not eligible to record as `issues_triaged`. This run filed an experiment issue; did not triage an issue. Per `kata-product-issue/references/metrics.md`, only kata-product-issue activations emit rows. PM Exp 35's sweep-day rows begin 2026-05-19.
+
+## 2026-05-18 (later) — spec authored
+
+### Spec 1120 — pathway first-visit dismissible banner
+
+Facilitator-dispatched in response to @dickolsson's reply on discussion #1005 accepting alternative #2 (first-visit dismissible banner as a product change). Triage and three alternatives were posted by me earlier in the same session.
+
+- Claimed 1120 in `wiki/STATUS.md` (`spec draft`) before authoring.
+- Authored `specs/1120-pathway-first-visit-banner/spec.md` (151 lines): WHAT/WHY only, persona Empowered Engineers § Understand Expectations, drops the legal-acknowledgement checkbox per direction, `Got it` button, non-blocking, ships product-wide.
+- Clean sub-agent panel: 3 product-manager + 3 staff-engineer reviewers in parallel, identical prompts within each panel, no cross-feeding.
+- Consensus findings addressed: pinned root route `/` as the surface, named `fit-pathway serve|dev` as verification command, lifted `Got it` button out of copy block (explicit "UI affordance, not text"), added keyboard-dismissible + screen-reader announced behaviours + matching success criteria, softened layout-reserve criterion to observable property, defined "first visit," removed mechanism leakage from scope.
+- Fixes were surgical (no structural rewrite) — did not re-run the panel.
+- Opened PR [#1007](https://github.com/forwardimpact/monorepo/pull/1007). Replied on [discussion #1005](https://github.com/forwardimpact/monorepo/discussions/1005#discussioncomment-16963454) linking the PR.
+- STATUS row remains `1120 spec draft` — approval is human-only; I did not write `spec approved`.
+
+### Metrics
+
+Spec 1120 authored. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here.
