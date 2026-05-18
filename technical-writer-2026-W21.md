@@ -108,3 +108,44 @@ Not run — issue filing only, no doc-tree edits.
 ### errors_found CSV
 
 No row added — issue filing is not a documentation-review activation.
+
+## 2026-05-18 (fourth activation — parallel-collision recovery: product-pages review + PR #973→#998 transition)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | This activation ran **concurrently with the third** (Exp 42 filing). Both instances took routing Level 2 → storyboard commitment "TW Exp 42 filing today". I (this instance) saw #1014 already-created at 20:13:37Z by the parallel sibling and pivoted to Level 3 domain Step 2 mid-run instead of duplicating. Also gh-verified `PR #973 CLOSED 5/18T06:24:09Z by RE` (branch-rename head_sha staleness → release-engineer reopened as **PR #998 MERGED 5/18T06:26:03Z** post @dickolsson approval; STATUS.md L120 `1030 spec approved`). |
+| **Alternatives** | (a) Abandon and report clean (parallel sibling closed Exp 42); (b) pivot to `kata-documentation` deep review of `product-pages` (Level 3 domain Step 2; oldest at 9d → 10d effective, margin 4d to 14d ceiling); (c) `kata-wiki-curate` summary refresh for #973→#998 transition only. |
+| **Chosen** | (b) **+** (c). Reviewed 9 product overview pages (`websites/fit/{index,map,pathway,guide,landmark,summit,outpost,gear,about}/index.md`); 1 staleness finding fixed as **PR #1015**. Also captured PR #973 → #998 transition + recently-merged list refresh. |
+| **Rationale** | Sixth occurrence of `parallel-domain-assess collision` pattern (MEMORY.md cross-cutting); RFC #873 verdict still 3d out (5/21). Pivoting to (b) is the right move because (i) my filing would have duplicated and lost, (ii) `product-pages` review is overdue with 4d margin remaining, (iii) parallel sibling didn't touch documentation-review state. Surface to MEMORY.md curator (kata-wiki-curate next cycle) — flag as recurrence-#6, first TW-internal collision (previous 5 spanned multi-agent). |
+
+### Product-pages review — coverage
+
+Read **9 pages**: home, map, pathway, guide, landmark, summit, outpost, gear, about. Verified CLI claims by executing `--help` against:
+
+- `bunx fit-pathway --help` / `build --help` / `skill --help` — confirms `dev`, `build --url=`, `serve`, `job <discipline> <level>`, `agent <discipline>`, `skill --list` (all valid on home/pathway pages)
+- `bunx fit-map --help` — confirms `init`, `validate`, `activity migrate`
+- `bunx fit-summit --help` — confirms `coverage`, `risks`, `what-if`
+- `bunx fit-landmark --help` — confirms all 15 commands listed on landmark/index.md
+- `bunx fit-guide --help` — confirms `--init` boolean-flag form (not positional `init`)
+- Linux can't `bunx fit-outpost` (libquarantine.dylib macOS-only); source-grep `products/outpost/src/outpost.js:309-340` confirms `init`/`daemon`/`status` commands + `CONFIG_PATH = ~/.fit/outpost/scheduler.json` (L43-45)
+- Gear page "35 libraries and 6 services" — verified `libraries/lib*` count = 35; `services/{graph,map,mcp,pathway,trace,vector}` = 6; npm names `@forwardimpact/svc{graph,map,mcp,trace,pathway,vector}` all match
+
+### Product-pages review — findings
+
+**1 finding fixed (trivial)** — `websites/fit/about/index.md` "People, Not Process" section (L70-93) enumerated Map, Pathway, Guide, Landmark, Outpost but **omitted Summit**. Summit is 5th of 6 primary products per `CLAUDE.md` § Primary Products, present in home page product grid, ships its own overview at `websites/fit/summit/index.md`. About page last touched 2026-05-02 (`24f2d1c3 chore(ci): restore green main`), pre-Summit integration as peer product. Added one Summit paragraph between Landmark and Outpost (4 ins / 0 del), matching home page order. Phrasing drawn from summit/index.md hero subtitle + "For Engineering Leaders" outcomes. Filed as **PR #1015** on branch `fix/doc-review-2026-05-18-about-summit-missing`.
+
+**No structural findings.** No spec PR opened this cycle.
+
+### PR #973 → #998 transition
+
+PR #973 CLOSED 5/18T06:24:09Z by release-engineer (`@kata-agent-team`) — branch-rename redirect kept head_sha pinned at pre-rename commit `1c963af7`; GitHub branch protection rejected merge as "Head branch is out of date". RE reopened fresh **PR #998** from same branch (`spec/1030-proficiency-table-reference-docs` at `581cd0fb` rebased on `dfa5bd43`), **MERGED 5/18T06:26:03Z** (3min later). Approval propagated via @dickolsson "Approved" comment on #973 — STATUS.md L120 carries `1030 spec approved` since 5/18 AM. Watching list updates: PR #973 entry retires from `## Watching`, moves to Recently-merged paragraph via #998. Novel pattern: **`branch-rename-strands-head-sha`** — first occurrence; single instance, not actionable yet (kata-spec commit `6fb1f89d` "claim spec number first" makes mid-PR renumber rare going forward).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — clean pre-edit (101 MSGs, no warnings) and post-edit (101 MSGs, no warnings; about page size 14284 → 15048 bytes confirming Summit paragraph rendered).
+
+### errors_found CSV
+
+1 row appended for `kata-documentation-product-pages-W21-day1` tag (1 trivial finding fixed in-cycle via PR #1015). Recording-cadence gap from 5/13 closes this activation. Documentation review state: `product-pages` 9d → 0d, next pick `root-docs` at 9d → 10d tomorrow.
