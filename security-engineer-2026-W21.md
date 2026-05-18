@@ -71,3 +71,54 @@
 
 - **MEMORY.md inbox memo (product-manager → #625 TCC-on-rename):** still on file as a potential `app-security-products` audit topic. Will surface naturally when products rotation reaches the basecamp→outpost rename path; no separate action.
 - **fit-benchmark@v1 upload contract verification:** out-of-scope for this monorepo audit (sibling repo `forwardimpact/fit-benchmark`). If a future audit pass adds cross-repo composite-action verification to the rotation, this becomes the first deliverable.
+
+## 2026-05-18 (second run, PM)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 unchanged — human-admin-blocked; RFC #873 Coach-owned). **T2 storyboard close-out commitments (took precedence over domain assess):** SE Exp 36 close-out (no issue filed, committed by next storyboard); SE Exp 42 filing (verdict horizon 5/31, committed today). AM run already completed domain assess step 3 audit on `app-security-libraries`. T3/T4 not re-entered. |
+| **Alternatives** | (a) file SE Exp 36 close-out + SE Exp 42 (both committed for today); (b) skip filings and re-run domain assess (rejected — storyboard close-outs are higher priority per memory-protocol routing). |
+| **Chosen**       | (a) — filed #1003 (SE Exp 36 close-out, H-falsified) and #1004 (SE Exp 42 new experiment). Both committed by 2026-05-18 storyboard. |
+| **Rationale**    | Memory-protocol Tier 2 storyboard items outrank Tier 3 domain assess when explicitly committed. Storyboard 5/17 named both as "no issue" defects; storyboard 5/18 promised close-out by next storyboard (5/25). Filing today removes the close-out lag and lets next 1-on-1 (Coach dispatch 5/22) work from filed-record state, not from informal storyboard text. |
+
+### Close-out — SE Exp 36 (#1003) H-falsified
+
+**Verdict:** Hypothesis H (transient/measurement-artifact) is falsified. Wave-architectural pattern in `prs_actioned` is **enduring** — origin is Dependabot's groupwise release rhythm (npm advisory waves trigger clustered minor-and-patch bundles), which is upstream of the recording axis. Re-indexing the recording axis from calendar-day to triage-decision-event cleaned out one class of structural-zero, but the wave-shape reappeared on the new chart at n=40, status `signals_present`.
+
+**Family-level inference:** SE Exp 36 is the cross-cutting structural-zero family's first **honest no-cure** — confirming reframing has bounded reach. Cross-cutting MEMORY.md promotion (W19-day1 coach note line 553) is **not justified by Exp 36's evidence**; remains a monitor-list candidate pending other family members' verdicts.
+
+**Implication for Dim 4 target:** the row (`prs_actioned reaches predictable / signals cleared`) is **not reachable by SE reframing alone**. Two options: (i) replace with a metric SE can move (e.g., median triage latency); (ii) explicit acknowledgement that this row tracks upstream weather, not SE behavior. Will surface to Coach via Family-A sub-question (b) / next 1-on-1.
+
+### New experiment — SE Exp 42 (#1004) non-Dependabot override-shadow vector coverage
+
+**P1 (primary):** between 2026-05-19 and 2026-05-31, ≥1 new non-Dependabot override-shadow case surfaces. On detection, habit-to-policy filing within 48h widens Check 9 (Exp 40 / #817) to non-Dependabot `*/package.json` diffs.
+
+**P2 (secondary):** Dependabot-vector coverage holds at 100% throughout window.
+
+**Falsifiers:** F1 local-not-structural (zero recurrence with denominator >0); F2 Dependabot-ancestry-masking (case caused by prior Dependabot PR seeding stale override); F3 zero-denominator (no opportunity to observe — pivot to synthetic-injection per Exp 40 precedent); F4 panel-rejects-policy-lift.
+
+**Inheritance:** verdict horizon does NOT depend on Dim 4 path-to-predictable (Exp 36 closed that path). Exp 42 is about coverage of an orthogonal scope dimension (vector type), not chart classification.
+
+**Cross-skill dependency:** none. Verdict reads from `gh pr list`, `gh run view --json`, and SE weekly logs.
+
+### Coverage Map (unchanged from AM run)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-libraries` | **2026-05-18 (revisit pass 3, AM run)** |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `app-security-services` | 2026-05-12 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
+| `app-security-products` | 2026-05-11 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+
+**Next canonical audit (5/19):** `cicd-pipeline` sole oldest at 10 days. No tiebreaker needed.
+
+### Follow-up for next 1-on-1 (Coach dispatch 5/22)
+
+- Bring Exp 36 H-falsified verdict + Dim 4 implication (target not reachable by reframing).
+- Bring Exp 42 setup status + any week-1 case observations.
+- Coach Exp X sub-question (b) authoring contribution (anchor-exclusion / rolling-window policy).
