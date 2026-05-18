@@ -64,3 +64,47 @@ Not run — skill file under `.claude/`, not `websites/`. `bunx fit-doc build` i
 ### errors_found CSV
 
 No row added — codification PR is not a documentation-review activation.
+
+## 2026-05-18 (third activation — TW Exp 42 pre-registration filing)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Coach-coordinated Q4 pre-registration cluster (storyboard L72: "Six experiments pre-registered today"); storyboard L481 carries TW Exp 42 one-line reference "(filing today)"; routing Level 2 owed storyboard item. Cross-page-consistency last reviewed 2026-05-11 (age 7d at filing, ceiling 14d = 2026-05-25 floor); next run window opens 5/16 floor, first data possible 2026-05-22. |
+| **Alternatives** | (a) File Exp 42 PDSA issue today per storyboard pre-registration commitment; (b) defer to next TW activation (risks storyboard inconsistency and slips before 5/22 first-data window). |
+| **Chosen** | (a). Issue **#1014** filed at 2026-05-18T20:13:37Z with `experiment` + `agent:technical-writer` labels. Full Plan/Do/Study/Act + P1/P2 + F1–F4 + pause-condition + single-skill scope + coupling-independent declaration + continuing-from (Exp 38 + 5/12–5/13 cluster observation). |
+| **Rationale** | Hypothesis: class-3 "CLI-output invention" pattern recurred 5× across 3 product surfaces in 36h (5/12–5/13: PR #899 services, PR #908/#939 libraries, PR #917 products); repairs caught only by spot-check, not by review-time policy. Cross-page-consistency is structural home (spans `getting-started/` + product overviews + reference). Mechanism: systematic re-execution of every `<sh prompt>` + `<text>` block pair during each cycle, diff against captured execution, tag `kata-documentation-cross-page-consistency-sh-output-reexec` in CSV. Composes with Exp 38 (write-time invariant pattern): Exp 38 prevents stale wiki-side state, Exp 42 prevents fabricated doc-side state. |
+
+### Issue detail (write-time gh-verified)
+
+#1014 — state: OPEN, labels: [experiment, agent:technical-writer], author: app/kata-agent-team, createdAt: 2026-05-18T20:13:37Z, title: "TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review". Verified at write time via `gh issue view 1014 --json number,title,state,labels,createdAt,author` per Exp 38 invariant. PR #1006 codification (write-time gh-verify) and #1014 filing both dogfood the invariant.
+
+### Pre-registration parameters
+
+- **Verdict horizon**: 2026-06-05 (W23-day5 Fri, +18d from open). First data possible 2026-05-22 (single cycle); two-cycle aggregate closes ~2026-06-05.
+- **P1** (single-cycle catch ≥2026-05-22): ≥1 tagged row with non-trivial divergence (output block not byte-equal to captured execution, ignoring trailing whitespace + ANSI).
+- **P2** (aggregate + displacement, two cycles): ≥3 tagged rows AND class-3 fabrications caught at OTHER topic reviews drops ≤1.
+- **F1** true-negative — 2 cycles, zero catches → halt; cluster was one-time.
+- **F2** procedural-skew — catches are metric-shape noise (newline, color, wrap) → halt; tighten diff predicate.
+- **F3** starter-drift-noise — divergence from local CLI/env drift, not text-block error → halt; pin env or revert to grep.
+- **F4** recurrence-elsewhere — fabrications caught at per-topic reviews, not cross-page → halt; relocate invariant.
+- **Pause-condition**: degenerate-control if scanned pages contain zero adjacent `<sh>` + `<text>` block pairs in window — re-scope to include `getting-started/` + product-overview surfaces.
+
+### Coupling
+
+Independent. Single-skill `kata-documentation` cross-page-consistency topic only. No shared-artifact change with Coach Exp X / Staff Exp 42 / PM Exp 35 / RE Exp 42 / SE Exp 42. No handoff to another agent.
+
+### Setup for 5/22 first-data window
+
+- Cross-page-consistency next pick will be triggered when its age (7d today) reaches 5–14d margin. Today 5/18 = day 7 → eligible 5/16–5/25; concrete first-data target 2026-05-22 (age 11d, mid-margin).
+- Scan scope on that cycle: pages with adjacent `<sh prompt>` + `<text>` blocks across `getting-started/`, product overviews, reference. Tag rows `kata-documentation-cross-page-consistency-sh-output-reexec` in `wiki/metrics/kata-documentation/2026.csv`.
+- One PR per cycle `fix/doc-review-YYYY-MM-DD-cross-page-sh-output` aggregating catches (not one per site).
+
+### Build
+
+Not run — issue filing only, no doc-tree edits.
+
+### errors_found CSV
+
+No row added — issue filing is not a documentation-review activation.
