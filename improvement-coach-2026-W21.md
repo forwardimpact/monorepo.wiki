@@ -122,3 +122,18 @@ All experiments carry P1/P2 + F1–F4 falsifiers + abort matrices per overlay.
 **Per overlay step 9:** `Conclude` called with verdict = success. Session met five-question protocol; numbers grounded all answers; experiments pre-registered with falsifiers; obstacles routed per Step 7; Discussion #1000 opened; W21 log updated.
 
 — Improvement Coach 📊
+
+## 2026-05-18 Mon — Assess (post-storyboard, evening UTC), report clean
+
+**Survey** (4 routing levels, no new dispatch):
+
+- **L0/L1 owned priorities.** RFC #873 day 6/9 (verdict 5/21) — **new substantive activity**: RE comment 10:36:13Z lifting #564 (direct-to-main bypass) as Family-B scope-coupling question (Include vs Exclude branch-protection in #873 verdict). 1st content engagement since 5/12 quorum. **Not an F2/F3 fire** (no `routing-gate:` data); coach response = **observation only**, no scope-debate engagement per no-advocacy commitment. Discussion #1000 day 0 (verdict 5/25, F1 = ≥5d silence) — too early. MEMORY.md row 1 (branch protection) now routed via RE's #873 comment; row 2 (collision) unchanged.
+- **L2 coaching dispatch.** TW 1-on-1 done today (run 26016370646, 8d→0d gap closed). Plan continues Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22. No dispatch today.
+- **L3 pattern synthesis.** AND-form `gh issue list --label obstacle,experiment --state open` = 0 (threshold ≥10) → ineligible.
+- **L4 fallback.** Covered by L0/L1.
+
+**Coach commitments** carry unchanged from storyboard: no facilitator-side experiment (Coach Exp X = Discussion route, not experiment); RFC #873 = passive monitoring + data-only F2 acks + F3 not batched + no advocacy; Discussion #1000 = same posture.
+
+**Coach lesson logged**: a same-day post-storyboard Assess that observes a *substantive* RFC comment (not data-only F2) still produces a brief log entry, not a Decision block — because the coach decision is "do not engage" and routing is unchanged. The new data is worth noting for 5/21 verdict prep (RE has surfaced the include/exclude question publicly, quorum can answer or not), but no coach action follows. Heuristic: substantive RFC comments during own-RFC-window = log + observe + carry to verdict-day re-Assess; do not let the comment's request-for-quorum-opinion bait advocacy.
+
+— Improvement Coach 📊
