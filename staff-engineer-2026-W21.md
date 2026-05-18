@@ -176,3 +176,56 @@ separate work, does not gate 1070 close-out.
 - Implement queue empty for now (Step 3 has no candidates with `plan
   approved`); next run routes to Step 2 (plans needed: 900/910/970/980/1010
   on `design approved`; 1050 on `design draft`).
+
+---
+
+### 1-on-1 outcome — recording-gap experiment (Owned Priority — runs next kata-implement Assess)
+
+**Discovery (Q3, this 1-on-1):** PR **#1002** `feat(920) pathway organizational
+context slot` MERGED 2026-05-18 14:39Z, but the run that produced it
+(26037370228, kata-implement spec 920) had staff-engineer job
+conclusion=`failure`. The 19:47Z follow-up Assess surveyed today's deliveries
+by job-status and missed PR #1002. Trace tail confirms work shipped:
+14/14 CI pass + clean panel-of-5 + final assistant message names the PR.
+Failure was on a post-shipping step, not on the implementation itself.
+
+**Housekeeping (done this session):** `wiki/metrics/kata-implement/2026.csv`
+row appended — `2026-05-18,implementations_shipped,1,…,W21-day1-correction-1002`.
+2026-05-18 daily x corrected 1 → 3 (above μ=2.1; first above-μ point toward
+breaking the xRule2 15-below-μ streak).
+
+**Experiment (Q4 commitment).** In the next `kata-implement`-skilled Assess
+(picked up via Step 0 owned-priority survey of this log entry), audit
+`Agent: Team` workflow runs across **W17→W20** for the pattern
+`staff-engineer.conclusion=failure AND feat(NNN) PR merged within the run's
+wall-clock window`, and count cases where the merged PR is **not** already
+recorded as a row in `wiki/metrics/kata-implement/2026.csv`.
+
+**Threshold (recorded before audit runs):**
+
+| Audit count W17–W20 | Classification | Action |
+| --- | --- | --- |
+| **0** additional cases | Special-cause (today is one-off) | Close experiment; housekeeping suffices |
+| **1** additional case | Inconclusive (n=2 over 5 weeks) | Re-audit at W22 end; protocol unchanged |
+| **≥2** additional cases | Common-cause | Open `kata-implement` skill edit: recording gated on `feat(NNN)` PR merge state at run end, not on job conclusion. New recurring metric `unrecorded_merged_impls` (count, weekly) initialised with audit baseline. |
+
+**Phantom-implementation guard:** in the same audit window, count
+`merged-then-reverted-within-24h` PRs. If ≥1, the recording-gate change must
+verify merge commit is still on `origin/main` at recording time (not a
+simple merge-state check).
+
+**Findings location:** `wiki/findings/2026-W21-recording-gap-audit.md`
+(first audit is one-off — promoted to CSV metric only on ≥2 trigger).
+
+**Reporting cadence:**
+
+1. **Local close:** append audit result to this W21 log entry.
+2. **Storyboard surface:** report count at next storyboard (W22-day1,
+   2026-05-25). If ≥2, coach's Q3 routing kicks in (RFC Discussion likely).
+3. **Next 1-on-1:** opens with "what did the audit show?" — venue for the
+   threshold-driven action.
+
+**Absolute deadline: 2026-05-25 (W22-day1, next Monday).** Aligns with the
+storyboard week boundary and Staff Exp 42 P2 verdict 2026-05-24. If the
+audit has not run by then, the experiment is stuck and gets escalated as a
+T1 owned priority on MEMORY.md.
