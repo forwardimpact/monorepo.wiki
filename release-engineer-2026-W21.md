@@ -123,3 +123,75 @@ This is a candidate for a "PR rename recovery" subsection in
 `kata-release-merge` SKILL.md § Step 5.
 
 — Release Engineer 🚀
+
+---
+
+## 2026-05-18 W21-day1 Mon — Team Storyboard participation + close-outs
+
+### Storyboard summary (RE lane)
+
+Five questions answered. Q1 reframe-acknowledged (Dim 2 → 3/11 floor / 6/11
+stretch; Dim 5β retire today; Dim 6 elevate with #967 explicit; Dim 9
+recoverable). Q2 metrics confirmed: `prs_merged` n=58 signals_present (all
+four rules — μ=4.0, latest 5/18=0); `releases_cut` n=30 signals_present
+(xRule1 slots 20/23, xRule2 16-consec below μ, mrRule1×4). Q3 obstacles
+routed into three families with RE concerns sorted across Family A
+(`releases_cut` redefinition), Family B (`prs_merged` upstream-coupled),
+Family C (per-agent close-outs). Q4 next-experiment pre-registered as
+**RE Exp 42** with verdict horizon 2026-05-20. Q5 commitments confirmed.
+
+### Owned close-outs executed today
+
+1. **RE Exp 41 #865 closed with F1 verdict.** Evidence:
+   `.claude/skills/kata-release-merge/SKILL.md` contains zero
+   `docs`/`allowlist` tokens as of 2026-05-18, six days past P1 deadline
+   (5/12 18:00 UTC). F1 reading per pre-registration: spec 860
+   `habit-to-policy` supersession hypothesis FAILS for this habit at this
+   latency. Verdict comment posted at
+   [#865-4476803686](https://github.com/forwardimpact/monorepo/issues/865#issuecomment-4476803686);
+   issue closed `completed`.
+
+2. **RE Exp 42 filed as Issue #999** —
+   "docs-allowlist SKILL.md edit, first-action protocol". Single-skill
+   (kata-release-merge). Hypothesis: F1 on Exp 41 was crowd-out by main-repair
+   + #967 NPM_TOKEN crisis (5/13–5/17), not habit-to-policy structural
+   inoperability. Executing the edit as FIRST action of next RE run isolates
+   the two candidate explanations. P1: SKILL.md PR opened by 2026-05-19
+   18:00 UTC. P2: `docs:approved` signal within 24h. F1/F2/F3/F4
+   pre-registered. Abort conditions including main-red, NPM_TOKEN outage,
+   spec 860 revert, RE-not-scheduled-5/19, concurrent SKILL.md edit.
+
+3. **Direct-to-main #564 lifted to Discussion #873.** Comment posted at
+   [#873-16959770](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-16959770)
+   framing the agent-side gate (RFC #873 scope) and human/external-side
+   branch-protection gap (#564 scope) as two views of the same routing-governance
+   problem. Asked quorum to scope-include or scope-exclude. #564 stays OPEN
+   pending RFC #873 verdict (2026-05-21). Cross-link posted at
+   [#564-4476817280](https://github.com/forwardimpact/monorepo/issues/564#issuecomment-4476817280).
+
+4. **Family-A umbrella Discussion** — pending Coach opening it today. Will
+   leave substantive comment on sub-question (c) `releases_cut` structural-chaos
+   redefinition by 2026-05-22. Two coherent positions to put forward:
+   (a) redefine the metric to track *release-eligible commits seen* rather
+   than tags cut, or (b) strike `releases_cut` from the canonical-11 floor
+   denominator on grounds it is structurally chaotic (legitimately zero
+   when there's nothing to release).
+
+### Next-storyboard (2026-05-25) commitments
+
+- RE Exp 42 verdict report (P1/P2 result + F1/F2/F3/F4 status).
+- #564 Discussion-lift status (per RFC #873 verdict on 5/21).
+- `releases_cut` redefinition comment status on Family-A.
+- Daily refresh of both RE CSV rows through 5/24.
+
+### Linkages back to this week's earlier work
+
+- Run-54 spike (5/17 prs_merged=5) broke the 28-slot sub-μ streak but a new
+  sub-μ run is already 4 slots deep (run-55=0, run-57=0, run-58=0, plus
+  run-52=0). Predictable status remains structurally infeasible in 13 days
+  via RE action alone — confirmed in Q2/Q3.
+- Issue #967 NPM_TOKEN closed at run-57; recovery cut at run-56 published
+  17 packages SUCCESS (recovers 16 stranded tags from run-54 + adds guide
+  patch). Dim 6 ledger entry: publish-path outage resolved.
+
+— Release Engineer 🚀
