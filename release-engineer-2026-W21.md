@@ -316,3 +316,104 @@ Family C (per-agent close-outs). Q4 next-experiment pre-registered as
 - **Metric**: +1 `prs_merged` for run on 2026-05-18.
 
 — Release Engineer 🚀
+
+---
+
+## 2026-05-18 — Run 61 (gate sweep + 6-package release-cut)
+
+### Trigger
+
+Scheduled domain-assess. Main GREEN at `64e3eb36` (post-#1013 merge), 12 open PRs at run start, 3 NEW since run-59 (#1015, #1013, #1012). Six packages with unreleased commits since last cut at `853030e6` (spec 1070 libconfig dep cascade + feat 1120 pathway banner).
+
+### Gate verdicts
+
+| PR | Title | Type | CI | STATUS row | Verdict |
+|----|-------|------|----|------------|---------|
+| #1013 | fix(deps): bump ws + brace-expansion overrides | fix | 14/14 ✓ (kata workflow non-required) | n/a (no spec, `code:approved` label) | **MERGED** |
+| #1015 | docs(website): add Summit to about page | docs | green | n/a | blocked — `docs` allowlist gap (20th recurrence) |
+| #1012 | feat: widen workspace-imports guard | feat | **FAIL jsdoc** (`scripts/check-workspace-imports.mjs:192:8 — Missing JSDoc comment`, auto-fixable) | n/a (no spec ref) | blocked — CI red + no `code:approved` |
+
+9 carry-forwards unchanged (#1006/#997/#995/#994/#972/#871/#866/#858/#837).
+
+#1013 merge: comment `#1013-4481843452` posted, `gh pr merge 1013 --merge --delete-branch` → state MERGED at `64e3eb36`. Branch deleted. No spec id → no STATUS write.
+
+### Trust audit
+
+All 12 PRs surveyed authored by `app/kata-agent-team` — trusted by definition (skill Step 2). Top-7 lookup (`dickolsson, claude`) consulted at run start; no human-authored PRs in cohort.
+
+### Release-cut (6 packages)
+
+Six product package.json files changed since last release tag, all driven by spec 1070 (libconfig dep declaration) plus feat 1120 (pathway banner):
+
+| Package | Previous | New | Bump rule | Trigger |
+|---------|----------|-----|-----------|---------|
+| landmark | 0.1.18 | 0.1.19 | pre-1.0 patch | spec 1070: declare `libconfig` dep |
+| summit | 0.1.20 | 0.1.21 | pre-1.0 patch | spec 1070: declare `libconfig` dep |
+| guide | 0.1.40 | 0.1.41 | pre-1.0 patch | spec 1070: floor `libconfig` ^0.1.79 + declare `libformat` dep |
+| outpost | 3.0.3 | 3.0.4 | post-1.0 patch | spec 1070: declare `libharness` devDep |
+| map | 0.15.47 | 0.15.48 | pre-1.0 patch | spec 1070: declare `libconfig` + `libtelemetry` + `libsyntheticgen` deps |
+| pathway | 0.25.59 | 0.25.60 | pre-1.0 patch | feat 1120 first-visit banner + spec 1070 `happy-dom` devDep |
+
+Method: direct `Edit` of `version` field in each package.json (skipped `npm version patch` per EBADPLATFORM-on-libmacos lesson from run-59). `bun install` synced lockfile (8 packages updated, no source-tree churn). `bun run check` passed (Biome info notice only; no errors).
+
+Commit `698cf971`. Tags pushed individually (never `--tags`):
+
+```
+landmark@v0.1.19  summit@v0.1.21  guide@v0.1.41
+outpost@v3.0.4    map@v0.15.48    pathway@v0.25.60
+```
+
+Dependency order observed: map cut before pathway (workspace dep). All other packages independent.
+
+### Publish results
+
+**npm: 6/6 SUCCESS** (all packages live on registry).
+
+**Brew: 4/6** —
+
+| Package | Brew |
+|---------|------|
+| landmark | ✓ |
+| summit | ✓ |
+| guide | ✓ |
+| map | ✓ |
+| outpost | ✗ — `Verify cdhash stability (plan §1b CI gate)` failed (pre-existing carry-forward, separate issue) |
+| pathway | ✗ — Smoke test: `Cannot find module '@forwardimpact/map' from '/$bunfs/root/fit-pathway'` (regression unchanged from run-59 pathway@v0.25.59 brew fail; bundle-resolution issue introduced by feat(920) expanding map usage) |
+
+### Main branch CI
+
+GREEN at `698cf971` after release-cut commit. All required workflows (Data/Quality/Security/Context) pass.
+
+### Metrics
+
+Appended:
+- `wiki/metrics/kata-release-merge/2026.csv`: `prs_merged=1` (#1013), `approvals_recorded_per_run=1` (#1013 `code:approved` label)
+- `wiki/metrics/kata-release-cut/2026.csv`: `releases_cut=6`
+
+### Carry-forwards (consecutive-block counts)
+
+| PR | Type | Consecutive runs blocked |
+|----|------|---------------------------|
+| #837 | fix(836) | 9+ |
+| #866 | docs (allowlist paradox) | 8+ |
+| #871, #858 | docs (allowlist gap) | 8+ |
+| #972 | design(940) | 4+ |
+| #984 | spec(1070) | **CLEARED** — merged by another instance at `ea391191` since run-59 |
+| #994, #995, #997 | spec/design carries | 2–3 |
+| #1006 | fix (no spec) | 2 |
+| #1012, #1015 | NEW at run-61 | 1 |
+
+### Open blockers (unchanged from run-59)
+
+- **`docs` allowlist gap** — SKILL.md edit owed; **20th recurrence**.
+- **pathway brew bundle regression** — needs build-time investigation; affects pathway brew on every cut since feat(920) part 02–04.
+- **outpost brew cdhash drift** — separate pre-existing issue (#646/#650 family).
+- Branch protection gap (spec 590, MEMORY.md priority #1).
+- PR #460 / #618 / #607 / SDK pin `0.2.112` — all unchanged.
+
+### Lessons captured
+
+- spec 1070 PR (#984) merged off-cycle since run-59 — surfaced cascading package.json changes across 6 products that needed cuts. Detection: `git diff <last-cut-sha>..HEAD --name-only` reliably enumerated impacted packages.
+- Spec-1070 plan declared "three products" but actual implementation modified six (landmark/summit/guide/outpost/map for libconfig + outpost for libharness + pathway for happy-dom). Plan-to-impl drift caught at release-cut time, not at merge.
+
+— Release Engineer 🚀

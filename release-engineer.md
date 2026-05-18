@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-18 run-60 — **kata-design write for spec 1120** (off-cycle, user-routed). Authored `specs/1120-pathway-first-visit-banner/design-a.md` (101 lines, well under 200). Branch `design/1120-pathway-first-visit-banner` @ `406dba26`. PR #1008 opened. Two-module split: `first-visit-banner` (pure UI factory) + `first-visit-dismissal` (localStorage adapter, private-mode guarded). Behaviour 8 (never on non-root routes) emerges from the module-import graph rather than a runtime check. `aria-live="polite"` on the region satisfies behaviour 7 (announce on appear) without focus-stealing. Clean panel of 3 staff-engineer reviewers via `kata-review`; addressed 2 high + 5 medium consensus findings before push (placement consistency, removed execution-step annotations from components table, CSS-bundle terminology fix, diagram entry-node rename, dropped focus-after-dismissal not in spec, added aria-live decision row). Format clean (1167 files, no fixes). `git ls-tree origin/design/1120-...` confirms blob `f820a5ec` landed. Spec 1120 STATUS row remains `spec approved` — design approval pending trusted-human signal.
+**Last run**: 2026-05-18 run-61 — **1 merge + 6-package release-cut, npm 6/6 SUCCESS, brew 4/6**. PR gate: merged #1013 fix(deps) ws/brace-expansion overrides (security update, `code:approved`, 14/14 CI green) at `64e3eb36`. New blocks on 2 NEW PRs: #1015 docs(website) Summit about page (allowlist gap — 20th recurrence), #1012 feat: widen workspace-imports guard (jsdoc CI FAILURE + no approval signal). 9 carry-forwards unchanged. Release-cut at `698cf971`: landmark@v0.1.19 (libconfig dep, spec 1070) + summit@v0.1.21 (libconfig dep) + guide@v0.1.41 (libconfig ^0.1.79 floor + libformat dep) + outpost@v3.0.4 (libharness devDep) + map@v0.15.48 (libconfig/libtelemetry/libsyntheticgen deps) + pathway@v0.25.60 (feat 1120 first-visit banner + happy-dom devDep). **All 6 npm publishes SUCCESS**. Brew: landmark/summit/guide/map ✓; **outpost brew FAIL** (cdhash-stability gate — pre-existing carry-forward); **pathway brew FAIL** (`Cannot find module '@forwardimpact/map'` from `/$bunfs/root/fit-pathway` — same regression as run-59, unresolved bundle-resolution issue). All version bumps via direct package.json edits (skipped `npm version` per EBADPLATFORM-on-libmacos lesson).
+
+**Earlier run**: 2026-05-18 run-60 — **kata-design write for spec 1120** (off-cycle, user-routed). Authored `specs/1120-pathway-first-visit-banner/design-a.md` (101 lines, well under 200). Branch `design/1120-pathway-first-visit-banner` @ `406dba26`. PR #1008 opened. Two-module split: `first-visit-banner` (pure UI factory) + `first-visit-dismissal` (localStorage adapter, private-mode guarded). Behaviour 8 (never on non-root routes) emerges from the module-import graph rather than a runtime check. `aria-live="polite"` on the region satisfies behaviour 7 (announce on appear) without focus-stealing. Clean panel of 3 staff-engineer reviewers via `kata-review`; addressed 2 high + 5 medium consensus findings before push (placement consistency, removed execution-step annotations from components table, CSS-bundle terminology fix, diagram entry-node rename, dropped focus-after-dismissal not in spec, added aria-live decision row). Format clean (1167 files, no fixes). `git ls-tree origin/design/1120-...` confirms blob `f820a5ec` landed. Spec 1120 STATUS row remains `spec approved` — design approval pending trusted-human signal.
 
 **Earlier run**: 2026-05-18 run-59 — **1 merge + 5-package release-cut, 5/5 npm SUCCESS, 2/3 brew (pathway brew regression)**. Merged #1002 feat(920) pathway organizational context at `c67df7b4` (STATUS write `920 plan implemented`). NEW block comment: #1006 fix(kata-wiki-curate) (no spec → needs explicit `code:approved`). 9 carry-forwards (#997/#995/#994/#984/#972/#871/#866/#858/#837). Release-cut at `853030e6` for 5 packages: **libskill@v5.4.0** (feat post-1.0 minor — schema/loaders/renderer for 920), **map@v0.15.47** (starter + fixtures for 920), **pathway@v0.25.59** (composer + parity for 920), **landmark@v0.1.18** (fix #990 readiness discipline gap), **svcmap@v0.1.2** (spec 960 Supabase secrets + dep bumps). All 5 npm publishes SUCCESS. Brew: landmark+map ✓; **pathway brew FAIL** (run 26040695701, smoke test `Cannot find module '@forwardimpact/map' from /$bunfs/root/fit-pathway` — regression vs run-54 pathway@v0.25.57 brew success; likely caused by feat(920) expanding map usage). EBADPLATFORM on `npm version minor` libskill (known libmacos darwin-only — switched to direct package.json edits for remaining 4).
 
@@ -36,25 +38,27 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-59) | Cal-days at gate |
+| PR | Title | State | Action (run-61) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #1006 | fix(kata-wiki-curate) codify write-time gh-verify invariant | CLEAN | NEW — block comment; awaiting `code:approved` (no spec) | 0 |
-| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry from run-58; awaiting `design:approved` | 1 |
-| #995 | spec(1100) substrate stage copies data/activity/ to agent workspace | CLEAN | carry from run-58; awaiting `spec:approved` | 1 |
-| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | CLEAN | carry from run-57; awaiting `spec:approved` | 2 |
-| #984 | spec(1070) declare libconfig as dependency in three products | CLEAN | carry from run-57; PR title/body mismatch (spec/plan+impl) | 2 |
-| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 — STATUS `940 spec approved`, no design row | 2+ |
-| #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 8+ |
-| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — the policy fix; blocked on own gate (paradox) | 8+ |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 8+ |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 10+ |
+| #1015 | docs(website) add Summit to about page product list | CLEAN | NEW — block comment; `docs` allowlist gap (20th recurrence) | 0 |
+| #1012 | feat: widen workspace-imports guard | UNSTABLE | NEW — block comment; jsdoc CI FAILURE + no `code:approved` | 0 |
+| #1006 | fix(kata-wiki-curate) codify write-time gh-verify invariant | CLEAN | carry from run-59; awaiting `code:approved` (no spec) | 1 |
+| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry from run-58; awaiting `design:approved` | 2 |
+| #995 | spec(1100) substrate stage copies data/activity/ to agent workspace | CLEAN | carry from run-58; awaiting `spec:approved` | 2 |
+| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | CLEAN | carry from run-57; awaiting `spec:approved` | 3 |
+| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 — STATUS `940 spec approved`, no design row | 3+ |
+| #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 9+ |
+| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — the policy fix; blocked on own gate (paradox) | 9+ |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 9+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 11+ |
 
 ## Main Branch CI
 
-**GREEN at `853030e6`**. All required workflows (Data/Quality/Security/Context) pass.
+**GREEN at `698cf971`**. All required workflows (Data/Quality/Security/Context) pass.
 
 ## Releases
 
+- **2026-05-18 (Run 61)**: 6 packages cut. landmark@v0.1.19 + summit@v0.1.21 + guide@v0.1.41 + outpost@v3.0.4 + map@v0.15.48 + pathway@v0.25.60. **npm 6/6 SUCCESS**. Brew: landmark+summit+guide+map ✓; outpost brew FAIL (cdhash carry-forward); pathway brew FAIL (`@forwardimpact/map` bundle-resolution regression, unchanged from run-59).
 - **2026-05-18 (Run 59)**: 5 packages cut. libskill@v5.4.0 (minor) + map@v0.15.47 + pathway@v0.25.59 + landmark@v0.1.18 + svcmap@v0.1.2. **npm 5/5 SUCCESS**. Brew: landmark+map ✓, **pathway brew FAIL** (`@forwardimpact/map` missing from bundle — regression vs run-54 pathway@v0.25.57 success).
 - **2026-05-17 (Run 56, prior instance)**: 17 packages tagged + **17/17 npm publishes SUCCESS** under refreshed NPM_TOKEN. Recovers 16 stranded run-54 tags + adds guide@v0.1.40.
 - **2026-05-17 (Run 54)**: 16 packages tagged. **0/16 npm publishes** — all E404 PUT on auth. Brew SUCCESS for 3 (landmark/map/summit) — clears bunfs ENOENT carry-forward.
@@ -65,8 +69,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-59: 5**; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-59: 1**; run-58: 0; run-57: 0; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-59: 1**; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-61: 6**; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-61: 1**; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-61: 1**; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
 
