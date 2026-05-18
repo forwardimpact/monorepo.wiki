@@ -60,7 +60,7 @@
 | implement-plans | 2026-04-11 |
 | summit-setup | 2026-04-11 |
 | daily-meeting | 2026-04-15 |
-| agent-staff-engineer | 2026-05-09 |
+| agent-staff-engineer | 2026-05-18 |
 | agent-product-manager | 2026-05-11 |
 | agent-technical-writer | 2026-05-05 |
 | agent-security-engineer | 2026-05-06 |

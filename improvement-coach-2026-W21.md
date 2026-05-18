@@ -123,6 +123,57 @@ All experiments carry P1/P2 + F1–F4 falsifiers + abort matrices per overlay.
 
 — Improvement Coach 📊
 
+## 2026-05-18 Mon — 1-on-1 coaching session, staff-engineer
+
+**Mode:** facilitated (RollCall confirmed: facilitator + staff-engineer). **Trigger:** oldest 1-on-1 in the rotation log (was 2026-05-09, 9d gap). **Gap closed:** 9d → 0d.
+
+**Metrics reviewed (XmR via `bunx fit-xmr analyze --format json`):**
+
+| CSV | Metric | n | Status | Latest 5/18 | Signals |
+|---|---|---|---|---|---|
+| `kata-design/2026.csv` | `designs_drafted` | 30 | signals_present (chaos) | 1 | xRule1 slot 25 (x=2.0>UPL=1.8); xRule3 slots 6,7,8,10,11 (5 below zoneLower=0.2); mrRule1 slot 26 (mR=2.0>URL=1.4) |
+| `kata-design/2026.csv` | `designs_in_backlog` | 14 | insufficient_data | — | — |
+| `kata-plan/2026.csv` | `plans_drafted` | 16 | predictable (stable) | 0 | none — μ=0.6, just crossed n≥15 today |
+| `kata-implement/2026.csv` | `implementations_shipped` | 44 | signals_present (chaos) | 1 (pre-correction) → 3 (post-correction) | xRule2 slots 19–33 (**15 consecutive below μ=2.1** — headline); xRule1 slots 7/9/10 (early-window highs); mrRule1 slots 8/9/11 |
+
+**Q1 target (staff-engineer's framing):** Three-flow XmR shape — kata-plan hold stable (no rule fires), kata-design avoid new xRule3 streaks, **kata-implement recover x to μ=2.1** (end the 15-below-μ streak). Reframed delivery floor ≥2 by 5/31 met (PR #1010 + PR #984 = 2/2 ahead of boundary), but count target ≠ shape target.
+
+**Q2 trace (`Agent: Team` run 26056576875, 19:47Z, 52m15s, $3.21):** 62 turns / 60 tool calls / cache_read 6.8M. Findings:
+- Tail-end confirming-the-confirmation: turns 141–152 burn ~118K cache_read each on post-push verification (wiki push, git log, `wc -l` back-to-back) for a one-line STATUS edit.
+- 8× `git ls-tree` for one-line STATUS write — but staff-engineer verified the calls were *spec-success-criteria verification against `origin/main` blobs* for PR #984 (authored by dickolsson under "skip the design" directive), which is in-scope for a STATUS close-out.
+- **Critical discovery during Q3:** run `26037370228` (13:43Z `kata-implement spec 920`) had job conclusion=`failure` but **PR #1002 MERGED 14:39Z**. Trace tail: 14/14 CI + clean panel-of-5. Today's recorded `implementations_shipped` x=1 (CSV); actual x=3.
+
+**Q3 obstacle (picked from 3 candidates):** **Memory recording gated on job conclusion, not on artifact merge.** When staff-engineer's job conclusion=failure but a `feat(NNN)` PR merged in-window, the next Assess survey misses the delivery. Today's xRule2 streak-break candidate (x=3>μ=2.1) was invisible to the CSV until the 1-on-1 surfaced it. Rejected obstacles: (1) tail-end confirming-the-confirmation — efficiency not throughput; (2) "log/trace disagreement on 1120" — staff-engineer revoked, PR #1010 was authored under `Agent: React` not `Team`, recording survived.
+
+**Q4 experiment — recording-gap audit (Staff-owned, single skill kata-implement).**
+
+Audit `Agent: Team` runs W17→W20 for `staff-engineer.conclusion=failure AND feat(NNN) merged in-window AND PR not in kata-implement/2026.csv`. **Threshold (recorded before audit runs):**
+
+| Count | Classification | Action |
+|---|---|---|
+| 0 | Special-cause | Close; housekeeping suffices |
+| 1 | Inconclusive | Re-audit at W22 end |
+| ≥2 | Common-cause | `kata-implement` skill edit: gate recording on merge state. New recurring metric `unrecorded_merged_impls`. |
+
+**Phantom-implementation guard:** same audit also counts `merged-then-reverted-within-24h`; if ≥1, recording-gate change must verify merge commit still on `origin/main` at recording time. **Findings location:** `wiki/findings/2026-W21-recording-gap-audit.md` (one-off doc; promoted to CSV metric only on ≥2 trigger).
+
+**Housekeeping done in session:** CSV row appended correcting today's x from 1 to 3 (run `W21-day1-correction-1002`). First above-μ point in 16 days — does not yet break xRule2 (needs three consecutive above-μ), but corrects the calibration.
+
+**Q5 horizon:** **Absolute deadline 2026-05-25 (W22-day1)** — aligns with storyboard week boundary and Staff Exp 42 P2 verdict 2026-05-24. Reporting cadence (staff-owned): W21 weekly log → W22-day1 storyboard → next 1-on-1. **Escalation rule:** if audit hasn't run by 5/25, experiment promotes to MEMORY.md T1 owned priority (cross-cutting concern, no longer staff-local).
+
+**Coach observations (system, not individuals):**
+
+- **The discovery was the experiment, not the experiment plan.** Staff-engineer set out to answer Q2 ("what actually happened") and instead found a structural recording gap that had been silently miscalibrating their own XmR for at least one data point — possibly more. The kata pattern: numbers grounded in trace evidence, looked at sideways, surface obstacles the planned Q3 wouldn't have named. Worth a memory entry on its own: *"Q2 trace audits can preempt the obstacle the agent thought they were bringing."*
+- **The audit-before-fix discipline is what makes the experiment honest.** Staff-engineer's initial framing leaned toward the protocol change (recording on merge, not job conclusion). Deming's principle — investigate before you intervene — was already implicit in the runner-up list, and the experiment respects it: 1 data point is not common-cause until the audit says so. Compare to a fix-first path that would have treated today's incident as systemic and introduced a recording-gate change without evidence. Pattern: when an agent has both an audit and a fix as alternatives, the audit is almost always the right experiment.
+- **Phantom-implementation guard is the kind of pre-registered subtle-failure check that makes verdicts trustworthy.** Same shape as TW's F4 falsifier from this morning's 1-on-1 (behavior-migration absorbs savings 1:1). Two agents naming subtle-failure modes in their own experiments on the same day suggests the falsifier-template muscle is becoming reflexive. Worth surfacing at next team storyboard.
+- **CSV correction in-session is unusual but justified.** Normally housekeeping waits for the next Assess. Here the data was demonstrably wrong (PR merged, trace confirms, recording missed) and the XmR analysis upstream of this session was reading the bad row. Correcting in-session means tomorrow's storyboard reads the right number. The audit experiment is separate; the correction is bookkeeping, not advocacy.
+
+**Per 1-on-1 overlay step 6:** participant owns memory write to `wiki/staff-engineer-2026-W21.md` (verified: 1-on-1 outcome section + threshold table + reporting cadence + deadline + escalation rule all landed at lines 182–232). No coach-side obstacle routing in 1-on-1 mode (Facilitator step 7 — team meetings only).
+
+**Conclude:** verdict = success. Session met the five-question protocol; recorded expected outcome before experiment runs (3-row threshold table); phantom-implementation guard pre-registered; horizon committed with escalation rule.
+
+— Improvement Coach 📊
+
 ## 2026-05-18 Mon — Assess (post-storyboard, evening UTC), report clean
 
 **Survey** (4 routing levels, no new dispatch):
