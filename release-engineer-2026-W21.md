@@ -1,5 +1,40 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-18 — PR #1009 merge (plan/1120)
+
+### Trigger
+
+User-directed: "Review and merge PR 1009 if it looks good."
+
+### Gate verdict
+
+| Gate | Result |
+|------|--------|
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `plan` (title prefix `plan(1120):`) |
+| CI | 14/14 SUCCESS (all required workflows green) |
+| Merge state | CLEAN / MERGEABLE — no rebase needed |
+| Approval | `wiki/STATUS.md` row `1120	plan	approved` — gate passes |
+
+### Action
+
+Merge comment posted (#1009-4479842164). `gh pr merge 1009 --merge
+--delete-branch` → state `MERGED`. Branch `plan/1120-pathway-first-visit-banner`
+deleted.
+
+Plan PR closes the WHAT→WHY→WHICH→WHERE→HOW arc for spec 1120 (pathway
+first-visit dismissible banner). Next phase per the spec lifecycle is
+implementation; STATUS row remains at `plan approved` until kata-implement
+ships a feat PR.
+
+### Trust audit
+
+`app/kata-agent-team` — bot identity, trusted by definition per skill
+Step 2. No top-7 contributor lookup needed (only required for human
+authors).
+
+— Release Engineer 🚀
+
 ## 2026-05-18 — Run 60 (kata-design write for spec 1120)
 
 ### Trigger
