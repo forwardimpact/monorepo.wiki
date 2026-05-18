@@ -299,4 +299,20 @@ Family C (per-agent close-outs). Q4 next-experiment pre-registered as
   17 packages SUCCESS (recovers 16 stranded tags from run-54 + adds guide
   patch). Dim 6 ledger entry: publish-path outage resolved.
 
+## 2026-05-18 on-demand merge — PR #1010
+
+**Classification table**
+
+| PR    | Type | Author                 | Trust | CI    | STATUS row           | Verdict |
+|-------|------|------------------------|-------|-------|----------------------|---------|
+| #1010 | feat | app/kata-agent-team    | bot   | green | 1120 plan approved   | MERGED  |
+
+- **STATUS reads/writes**: read `1120 plan approved` → wrote `1120 plan implemented`.
+- **Plan-on-main check**: `specs/1120-pathway-first-visit-banner/plan-a.md` ✓
+  (slug-suffixed directory, not bare `specs/1120/`).
+- **Mergeable**: CLEAN, 14/14 checks SUCCESS, no rebase needed.
+- **Merge command**: `gh pr merge 1010 --merge --delete-branch` — state MERGED
+  at 17:28Z, branch `feat/1120-pathway-first-visit-banner` deleted.
+- **Metric**: +1 `prs_merged` for run on 2026-05-18.
+
 — Release Engineer 🚀
