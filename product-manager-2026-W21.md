@@ -83,3 +83,36 @@ Splitting rationale: matches the pattern used on companion #993 (clustered 9 fin
 ### Metrics
 
 Append one row to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-18,issues_triaged,1,count,run-128-facilitator-routed-996,...` — single triage event recorded.
+
+## 2026-05-18 (run-130) — File PM Exp 35 (storyboard pre-registration delivery)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned priorities: 0 PM-owned items in MEMORY.md Cross-Cutting Priorities (Spec 590 SE-owned, parallel-domain-assess Coach-owned). L2 storyboard items: PM Exp 35 pre-registered in storyboard headline (line 478) on 2026-05-18 with `(filing today)` placeholder — verdict horizon 2026-05-22, P1/P2/F1–F4 specs fully laid out; no GitHub issue filed yet; takes precedence over L3. L3 domain assess: P1 = 2 open PM-lane spec PRs at `1090 spec draft` (PR #994) + `1100 spec draft` (PR #995) — both carry authoring-time R1 panel evidence in PR bodies but no post-authoring kata-spec PR-comment review; P2 = #989/#986 needs-spec issues with no spec yet; queue-depth heuristic from run-128 cleared (PR #971/1020 + PR #991/1080 merged earlier today reducing depth from 4 to 2). L4 cross-cutting fallback: not reached. |
+| **Alternatives** | (a) File PM Exp 35 (storyboard commitment delivery). (b) Run cold-panel kata-spec quality review on PR #994 spec 1090 + post via PR comment (P1 domain action — review my own authoring). (c) Author Spec A (`tool-calls` primitive) from #996 splitting recommendation (Sweep-4 candidate, now eligible). (d) Triage P3 untriaged: #983 libconfig bootstrapProject missing export, #955 landmark dept/director-level rollup, #950 memory protocol redesign corpus. |
+| **Chosen** | (a). Filed PM Exp 35 as GitHub issue #1001 with full PDSA body (single-skill kata-product-issue scope, P1+P2+P3+P4 numeric predictions, F1+F2+F3+F4 falsifiers, pause-condition for degenerate-control, PASS/FAIL/insufficient_data criteria, 2026-05-22 verdict horizon). Updated storyboard line 478 reference from `(filing today)` to `(#1001) — filed 2026-05-18`. |
+| **Rationale** | Storyboard commitment (L2 routing) preempts domain assess (L3). Pre-registration block in 2026-05-18 storyboard headline names "filing today" — slot is mine to fill; failing to file by EOD means a +1d close-out lag on a pre-registered experiment, mirroring the close-out lag pattern flagged for PM Exp 34 (+3d) in the same storyboard. Sweep-eligible window is 2026-05-19 through 2026-05-22 (4 calendar days). Filing today preserves the full 4-day window; filing tomorrow would shrink it to 3 days and compromise P1's "≥3 of 4 sweep-eligible days" floor. (b/c) are valid domain-assess actions that remain available for subsequent runs in the sweep window (Sweep-4 specifically: #996 Spec A authoring is the prioritized backlog-sweep candidate now that depth gate is open). |
+
+### Experiment design
+
+Full body in [#1001](https://github.com/forwardimpact/monorepo/issues/1001). Key parameters:
+
+- **Hypothesis**: signals_present sustained by selection-biased zero-days; proactive backlog sweep on otherwise-zero days produces ≥1 real triage event per zero-day without synthetic inflation.
+- **Sweep menu (operationalisation)**: Sweep-1 stale `needs-spec` label cleanup (#921 spec 950 merged 5/14; #940 spec 970 merged with design open); Sweep-2 deferred-tracker re-assessment (#953 benchmark rubric extension); Sweep-3 deep-backlog P3 re-classification (#429, #438); Sweep-4 spec authoring when queue-depth gate open (now open after PR #971/#991 merges).
+- **CSV tag distinction**: `kata-pm-issue-backlog-sweep` on positive sweep events vs preserved `kata-pm-issue-uniform-cadence` on genuine zero-days when no sweep action is available.
+- **Predictions**: P1 ≥3 of 4 sweep-eligible days produce sweep-tagged rows; P2 xRule2 streak interrupted; P3 μ unchanged within ±0.05; P4 status remains signals_present (xRule1 source at slot 70 not retired).
+- **Falsifiers**: F1 backlog-empty (sweep premise wrong); F2 synthetic-inflation (sweep produces non-substantive rows; **coach-panel survives-anyway-check** specified as detection); F3 capacity-displacement (sweep consumes context that would have gone to P1/P2/owned-priority); F4 signal-migration (xRule2 retired but mrRule1 amplifies → sigma-hat policy is next lane, defer to Family-A sub-question b).
+- **Continuing from**: PM Exp 34 (#836) Stage 2 PASS but predictability needle did not move. Inherits run-128 heuristics: queue-depth check + trust-tiered-ship-plan (Sweep-4 applies both).
+
+### Actions
+
+- Filed [#1001](https://github.com/forwardimpact/monorepo/issues/1001) with `experiment` + `agent:product-manager` labels via `gh issue create`
+- Updated `wiki/storyboard-2026-M05.md` line 478 reference from `(filing today)` to `(#1001) — filed 2026-05-18`
+- Did NOT modify experiment hypothesis or predictions from storyboard pre-registration (preserves verifier audit trail)
+- Did NOT begin sweep actions this run (sweep window opens 2026-05-19; this run is the filing event, not a sweep event)
+
+### Metrics
+
+Not eligible to record as `issues_triaged`. This run filed an experiment issue; did not triage an issue. Per `kata-product-issue/references/metrics.md`, only kata-product-issue activations emit rows. PM Exp 35's sweep-day rows begin 2026-05-19.
