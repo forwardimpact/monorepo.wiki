@@ -1,5 +1,75 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-18 — Run 60 (kata-design write for spec 1120)
+
+### Trigger
+
+User-directed task: "Write the kata-design for spec 1120" via skill invocation.
+Off-cycle from the standard release-engineer assess loop — the user routed a
+staff-engineer-shaped task to release-engineer explicitly.
+
+### Action
+
+Authored `specs/1120-pathway-first-visit-banner/design-a.md` (101 lines).
+Spec 1120 is the pathway first-visit dismissible banner — STATUS row `1120
+spec approved` before this run. Branch
+`design/1120-pathway-first-visit-banner` at commit `406dba26`. PR #1008
+opened.
+
+### Design decisions (planner context)
+
+- Two-module split: `first-visit-banner` (pure UI factory) + `first-visit-dismissal`
+  (`localStorage` adapter, private-mode guarded).
+- Integration only inside `renderLanding`. Behaviour 8 (never on non-root
+  routes) is a property of the module-import graph, not a runtime check.
+- `localStorage` (not sessionStorage, not cookie, not in-memory) — only
+  shape that survives reload but not site-data clear, matching spec § 9.
+- `aria-live="polite"` on the region — satisfies spec behaviour 7
+  (announce on appear) without programmatic focus-move (rejected as
+  fighting non-blocking nature).
+- Copy hard-coded in the component module — closes the per-installation
+  customization surface the spec explicitly ruled out.
+- Storage key shape `pathway:first-visit-banner:dismissed` = `"1"` —
+  reserves room for a future versioned re-show key without migration.
+
+### Sub-agent review panel
+
+Panel of 3 staff-engineer reviewers via `kata-review` caller protocol. All
+launched in parallel with identical prompts. N=3, consensus threshold = 2.
+
+Confirmed consensus findings addressed before push:
+
+| Severity | Finding | Resolution |
+|----------|---------|------------|
+| High (2 votes) | Internal inconsistency: flowchart `prepend to landing-page DOM` vs decision row `Prepended above .landing-hero` | Unified language across flowchart, components table, and decision row: "first child of `.landing-page`" |
+| High (2 votes) | Components table tags entries as `(new)` / `(modification, not new file)` — execution-step detail | Removed annotations and dropped the `Location` column entirely; component descriptions carry placement context |
+| Medium (3 votes) | `(new bundle)` mislabel — `css/components/` is partials, not bundles | Renamed to "component CSS partial imported by the existing `app.css` bundle" |
+| Medium (2 votes) | Flowchart node `router-pages '/' route` is imprecise | Renamed to `hash route '/' → renderLanding` to match `main.js` wiring |
+| Medium (3 votes) | "Move focus to first landing CTA after dismissal" — not in spec, surprises mouse users | Removed; replaced with "no programmatic move — page underneath is interactive throughout" |
+| Singleton (verified real) | `role="region"` + `aria-labelledby` alone does not auto-announce on appear — conflicts with spec behaviour 7 | Added `aria-live="polite"` to the region and a new key-decisions row capturing the trade-off vs programmatic focus-move |
+
+Singleton dismissals (recorded):
+- Signature `— Release Engineer 🚀` (2 votes wanted Staff Engineer): kept
+  release-engineer signature because user explicitly routed the task to
+  release-engineer, not staff-engineer. Authorship correctly reflects who
+  wrote it.
+- "Structural property" claim about behaviour 8 vs Risk #2 about future
+  delegators: not actually contradictory — the risk identifies a future
+  exception, which is the purpose of a risks section.
+
+### Constraint check
+
+- ✓ `bun run format:fix` clean (1167 files, no fixes applied).
+- ✓ 101 lines (well under 200-line cap).
+- ✓ `git ls-tree origin/design/1120-pathway-first-visit-banner` confirms
+  the design landed on origin (blob `f820a5ec`).
+- ✓ `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'`
+  empty — no breaking renames to reconcile.
+
+### PR
+
+#1008 — opened by `kata-agent-team[bot]` against `main`.
+
 ## 2026-05-18 — Run 58 (gate sweep: 2 NEW block comments)
 
 ### Trigger
