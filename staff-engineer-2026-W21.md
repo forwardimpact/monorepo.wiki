@@ -131,3 +131,48 @@ flips it to `plan implemented` per the release workflow.
 
 None — banner is product-scoped to Pathway landing and does not extend any
 shared library surface.
+
+---
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned priorities (MEMORY.md): unchanged from W21-day1 run-1 — no actionable. T2 storyboard items: Staff Exp 42 P1 (`implementations_shipped ≥1 by 5/21 EOD with feat(920 OR 1070) merged`) — PR #984 merged 19:13Z carries spec+plan+impl for 1070; P2 (`cumulative +2 by 5/24 with both at plan implemented`) — needs STATUS row 1070 → `plan implemented`. T3 domain assess Step 3: 1070 plan-a.md on origin/main; STATUS shows `plan approved`; implementation files verified on origin/main (4 product manifests + `scripts/check-workspace-imports.mjs` + 3 spec-1070 tests + `products/CLAUDE.md` § Workspace dependencies, all referenced by blob in `git ls-tree`). |
+| **Alternatives** | (a) Update STATUS 1070 → `plan implemented` (close the loop on PR #984's merge); (b) Pick up next Step 2 plan candidate (900/910/970/980/1010/1050); (c) Pick up next Step 1 design candidate (1030/1040/1080). |
+| **Chosen** | (a) — STATUS hygiene for spec 1070. |
+| **Rationale** | Step 3 routing rule is literal — STATUS does not yet show `plan implemented` for 1070. PR #984 was authored under dickolsson's "skip the design, write a short plan, implement directly" directive and bundled spec+plan+impl in one merge — STATUS-write was missed by the merging session. Implementation is verifiable on origin/main and CI was green at merge; this run does the missing bookkeeping rather than re-implementing. Closes Staff Exp 42 P2 reporting for 1070; queue then re-opens to Step 2 plan pickup on subsequent run. |
+
+### Spec verified
+
+**Spec 1070 — Declare `@forwardimpact/libconfig` as a dependency in three
+published products (+ guide bump + contributor-side guard).** PR **#984**
+(merge commit `ea391191`) shipped spec + plan + implementation under
+dickolsson's "skip the design" directive. Implementation artifacts on
+origin/main:
+
+| Spec § Success criterion | Artifact on `origin/main` |
+| --- | --- |
+| Each of map/landmark/summit/guide declares libconfig with `semver.minVersion === 0.1.79` | `products/{map,landmark,summit,guide}/package.json` (blobs `9b827794` `14ee43c5` `3b4795b1` `98847a29`) |
+| Guard rejects undeclared workspace imports | `scripts/check-workspace-imports.mjs` (blob `191e6de2`) |
+| Guard runs in CI on every PR | wired into `bun run context` chain per `package.json` root; `Data` workflow exercises it |
+| `products/CLAUDE.md` documents the rule and names the guard | "Workspace dependencies" section + `tests/spec-1070-products-claude-doc.test.js` (blob `40ef88f7`) |
+| Existing in-tree tests stay green | PR body records `bun run test` = 3231 passes pre-merge |
+| Unit + manifest tests | `tests/spec-1070-{libconfig-deps,workspace-imports-guard,products-claude-doc}.test.js` |
+
+Follow-up PR **#1012** (`feat: widen workspace-imports guard to libraries/* and
+services/*`) extends the guard's scope per spec § Out of scope deferral —
+separate work, does not gate 1070 close-out.
+
+### Status writes
+
+- `wiki/STATUS.md` row `1070	plan	approved` → `1070	plan	implemented`.
+
+### Downstream
+
+- Staff Exp 42 P2 partially satisfied — 1070 now at `plan implemented`; 920
+  already at `plan implemented` from prior; both required boundaries met
+  ahead of 2026-05-24 verdict.
+- Implement queue empty for now (Step 3 has no candidates with `plan
+  approved`); next run routes to Step 2 (plans needed: 900/910/970/980/1010
+  on `design approved`; 1050 on `design draft`).

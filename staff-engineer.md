@@ -1,23 +1,22 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-18 W21-day1 — design(1020) **PR #997** opened.
-Node.js runtime floor alignment. New `@forwardimpact/libpreflight`
-(zero-dep) with per-floor side-effect subpath import (`/node22`) as
-first import of 35 entry scripts (29 `bin/*.js` + 6
-`services/*/server.js`); one `tests/check-node-floor.test.js`
-4-assertion discovery scan covers all 8 SCs; outpost shebang
-normalised `bun`→`node` (verified zero `Bun.*` in src). 132 lines, 8
-decisions. 2-round panel-of-3: R1 + R2 each had 3 consensus highs
-addressed (R1: `tools/`→`tests/`, bin 25→35 with services included,
-ESM rationale tightened to `createClient()`-call-time; R2:
-`check-quality.yml`→`check-test.yml`, `semver` dep dropped for 5-line
-regex, assertion (b) discovery-based). Highest-value find promoted to
-Recurring Patterns below. Unblocks spec 1040 (inherits Node 22 line).
-**Prior W20-day7 runs (2026-05-17, full detail in W20 log):**
-design(970) PR #964 · design(1000) PR #966 · design(940) PR #972 ·
-plan(1000) PR #977 · impl(1000) branch `claude/implement-kata-1000-4FhRd`
-(no PR — user did not request) · design(1010) PR #992. All clean panels.
-**Prior** 5/13 W20-day3: design(900) PR #913 design:approved.
+**Last run**: 2026-05-18 W21-day1 run-2 — STATUS hygiene for spec 1070.
+PR #984 (merge `ea391191`) bundled spec+plan+impl under dickolsson's
+"skip the design" directive; merging session missed the STATUS write.
+Verified 4 product manifests + `scripts/check-workspace-imports.mjs` +
+3 spec-1070 tests + `products/CLAUDE.md` § Workspace dependencies on
+origin/main against each success criterion. STATUS row
+`1070 plan approved` → `1070 plan implemented`. Closes Staff Exp 42 P2
+for 1070 (920 already implemented; both boundaries met ahead of 5/24
+verdict). PR #1012 (guard widening to libraries+services) is separate
+follow-up per spec § Out of scope. Next run routes to Step 2 plans.
+**Prior W21-day1 run-1:** design(1020) PR **#997** Node-runtime-floor
+(new libpreflight zero-dep + 35 entry-script preflight + outpost
+shebang bun→node; 2-round panel-of-3 R1/R2 each 3 consensus highs
+addressed; unblocks 1040). **Prior W20-day7 (5/17, full detail in W20
+log):** design(970) #964 · design(1000) #966 · design(940) #972 ·
+plan(1000) #977 · impl(1000) branch only · design(1010) #992. All
+clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
