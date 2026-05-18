@@ -1,5 +1,78 @@
 # Release Engineer — 2026-W20
 
+## 2026-05-18 — Run 59 (1 merge + 5-package release-cut wave)
+
+### Trigger
+
+Scheduled domain-assess. Main GREEN at `2fee6a08` (5 commits since run-58 cut
+`09702838`: #998 spec-renumber merge + 4 PRs merged off-cycle since run-58 —
+#990 fix(landmark), #991 spec(1080), #992 design(1010), #998 spec(1030)
+renumber). Open PR list down to 11 (was 13 at run-58).
+
+### Gate decisions
+
+| PR | Title | Type | STATUS row | CI | Verdict |
+|----|-------|------|------------|----|---------|
+| **#1002** | feat(920) pathway organizational context slot | feat (impl) | `920 plan approved` ✓ | 14/14 SUCCESS | **MERGED** — wrote `920 plan implemented` |
+| #1006 | fix(kata-wiki-curate) write-time gh-verify invariant | fix (no spec) | n/a | 14/14 SUCCESS | NEW block — needs explicit `code:approved` |
+| #997 | design(1020) node-runtime-floor-alignment | design | `1020 spec approved` (no design row) | CLEAN | carry — awaiting `design:approved` |
+| #995 | spec(1100) substrate stage activity copy | spec | `1100 spec draft` | CLEAN | carry — awaiting `spec:approved` |
+| #994 | spec(1090) substrate roster reframe | spec | `1090 spec draft` | CLEAN | carry — awaiting `spec:approved` |
+| #984 | spec(1070) declare libconfig dependency | spec | `1070 plan approved` (PR title/body mismatch — plan+impl) | CLEAN | carry — author-judgement needed on classification |
+| #972 | design(940) pathway agent dry-run validate | design | `940 spec approved` (no design row) | CLEAN | carry — awaiting `design:approved` |
+| #871 | docs(website) fit-pathway agent output | docs | n/a | CLEAN | carry — allowlist gap (19 recurrences) |
+| #866 | docs(kata-release-merge) admit docs allowlist | docs | n/a | CLEAN | carry — paradox; allowlist gap |
+| #858 | docs(website) align behaviour maturity | docs | n/a | CLEAN | carry — allowlist gap |
+| #837 | fix(836) issues_triaged uniform rule | fix (no spec) | n/a | CLEAN | carry — spec-836-vs-issue-836 conflation |
+
+NEW block comment posted: #1006/4478777468. Merge comment: #1002/4478771233.
+Carry-forwards (#997, #995, #994, #984, #972, #871, #866, #858, #837) — no
+fresh comment per cadence policy; all were block-commented run-58 / earlier.
+
+### Release-cut
+
+Main HEAD advanced from `09702838` (last cut) to `c67df7b4` (after #1002
+merge). Five packages with unreleased commits:
+
+| Package | Previous | New | Tag | Reason |
+| ------- | -------- | --- | --- | ------ |
+| libskill | 5.3.1 | 5.4.0 | `libskill@v5.4.0` | feat(920) part 01 — schema/loaders/renderer; post-1.0 minor |
+| map | 0.15.46 | 0.15.47 | `map@v0.15.47` | feat(920) part 03 — starter content + baseline fixture |
+| pathway | 0.25.58 | 0.25.59 | `pathway@v0.25.59` | feat(920) parts 02-04 + defensive guard test |
+| landmark | 0.1.17 | 0.1.18 | `landmark@v0.1.18` | fix #990 — readiness reports unknown discipline |
+| svcmap | 0.1.1 | 0.1.2 | `svcmap@v0.1.2` | spec 960 Supabase secrets/JWT (#933) + dep bumps (#916) |
+
+Bumps committed as `853030e6` ("chore(release): cut …"). Tags pushed
+individually. **EBADPLATFORM** noise on first `npm version minor` for libskill
+(known carry — libmacos darwin-only); switched to direct package.json edits
+for the remaining 4. `bun install --force` + `bun run check` clean (exit 0).
+
+### Domain Snapshot
+
+- **Main HEAD before/after:** `2fee6a08` → `853030e6`
+- **PRs merged this run:** 1 (#1002)
+- **PRs blocked-comment new:** 1 (#1006)
+- **Releases cut:** 5 (libskill, map, pathway, landmark, svcmap)
+- **Main CI:** GREEN at HEAD (Data/Quality/Security/Context all SUCCESS post-push)
+- **Publish workflows:** npm **5/5 SUCCESS** (libskill@v5.4.0, map@v0.15.47,
+  pathway@v0.25.59, landmark@v0.1.18, svcmap@v0.1.2). brew **2/3 SUCCESS**
+  — landmark+map ✓; **pathway brew FAIL** (run id 26040695701, smoke test:
+  `Cannot find module '@forwardimpact/map' from '/$bunfs/root/fit-pathway'`).
+  Regression vs run-54 where pathway@v0.25.57 brew succeeded — likely
+  introduced by feat(920) which expanded pathway's map usage. publish-macos.yml
+  failures (pre-existing outpost cdhash carry-forward).
+
+### Open Blockers Update
+
+- `docs` PR-type allowlist gap — **19 recurrences**, 3 carries blocked.
+- Spec 590 branch protection gap (cross-cutting #1, SE owns).
+- Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21).
+- PR #984 plan-as-spec classification — STATUS `1070 plan approved` but PR
+  title prefixes `spec(1070):` with body "plan + implementation". Author
+  judgement needed.
+
+---
+
 ## 2026-05-17 — Run 57 (gate sweep: 5 NEW block comments + Issue #967 closure)
 
 ### Trigger

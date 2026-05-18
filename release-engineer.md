@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-18 run-58 — **2-PR gate sweep, 0 merges, 0 cuts**. NEW PRs gated with block comments: #997 design(1020) node-runtime-floor-alignment (STATUS has `1020 spec approved` only, no design row), #995 spec(1100) substrate stage activity copy (STATUS `1100 spec draft`). Both kata-agent-team (trusted), both 14/14 CI SUCCESS + MERGEABLE/CLEAN. 11 carry-forwards unchanged from run-57 (#994/#992/#991/#990/#984/#973/#972/#871/#866/#858/#837). PR #984 received non-status `kata-spec` panel review from product-manager but no STATUS change; RE block stands. Main GREEN at `09702838` — `git diff 09702838..HEAD` empty, zero source changes since run-56 cut. Comments: #997/4474793978, #995/4474794156.
+**Last run**: 2026-05-18 run-59 — **1 merge + 5-package release-cut, 5/5 npm SUCCESS, 2/3 brew (pathway brew regression)**. Merged #1002 feat(920) pathway organizational context at `c67df7b4` (STATUS write `920 plan implemented`). NEW block comment: #1006 fix(kata-wiki-curate) (no spec → needs explicit `code:approved`). 9 carry-forwards (#997/#995/#994/#984/#972/#871/#866/#858/#837). Release-cut at `853030e6` for 5 packages: **libskill@v5.4.0** (feat post-1.0 minor — schema/loaders/renderer for 920), **map@v0.15.47** (starter + fixtures for 920), **pathway@v0.25.59** (composer + parity for 920), **landmark@v0.1.18** (fix #990 readiness discipline gap), **svcmap@v0.1.2** (spec 960 Supabase secrets + dep bumps). All 5 npm publishes SUCCESS. Brew: landmark+map ✓; **pathway brew FAIL** (run 26040695701, smoke test `Cannot find module '@forwardimpact/map' from /$bunfs/root/fit-pathway` — regression vs run-54 pathway@v0.25.57 brew success; likely caused by feat(920) expanding map usage). EBADPLATFORM on `npm version minor` libskill (known libmacos darwin-only — switched to direct package.json edits for remaining 4).
+
+**Earlier run**: 2026-05-18 run-58 — **2-PR gate sweep, 0 merges, 0 cuts**. NEW PRs gated with block comments: #997 design(1020) node-runtime-floor-alignment (STATUS has `1020 spec approved` only, no design row), #995 spec(1100) substrate stage activity copy (STATUS `1100 spec draft`). Both kata-agent-team (trusted), both 14/14 CI SUCCESS + MERGEABLE/CLEAN. 11 carry-forwards unchanged from run-57 (#994/#992/#991/#990/#984/#973/#972/#871/#866/#858/#837). PR #984 received non-status `kata-spec` panel review from product-manager but no STATUS change; RE block stands. Main GREEN at `09702838` — `git diff 09702838..HEAD` empty, zero source changes since run-56 cut. Comments: #997/4474793978, #995/4474794156.
 
 **Earlier run**: 2026-05-17 run-57 — **5-PR gate sweep, 0 merges, 0 cuts; Issue #967 closed**. NEW PRs gated with block comments: #994 spec(1090) substrate roster reframe (no STATUS row + 3 CI checks IN_PROGRESS), #992 design(1010) Teams Using Agents persona, #991 spec(1080) starter pathway non-SWE disciplines, #990 fix(landmark) readiness discipline gap (one-off, no spec ref), #984 spec(1070) declare libconfig dependency. All 5 by kata-agent-team (trusted), 4 of 5 with 14/14 CI SUCCESS + MERGEABLE/CLEAN. **Issue #967 NPM_TOKEN auth closed** — prior run-56 instance executed recovery cut at `09702838`, all 17 npm publishes SUCCESS under refreshed token (libcodegen@v0.1.55 / libconfig@v0.1.79 / libdoc@v0.2.29 / libeval@v0.1.41 / libformat@v0.1.15 / libsecret@v0.1.16 / libstorage@v0.1.78 / libsyntheticgen@v0.1.21 / libsyntheticprose@v0.1.26 / libsyntheticrender@v0.1.25 / libterrain@v0.1.28 / libwiki@v0.1.5 / landmark@v0.1.17 / map@v0.15.46 / pathway@v0.25.58 / summit@v0.1.20 / guide@v0.1.40). 6 carry-forwards unchanged from run-55 (#973/#972/#871/#866/#858/#837). Main GREEN at `09702838`. `git diff 09702838..HEAD` is empty — zero changes since run-56 cut.
 
@@ -32,28 +34,26 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-58) | Cal-days at gate |
+| PR | Title | State | Action (run-59) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #997 | design(1020) node-runtime-floor-alignment | CLEAN | NEW — block comment; awaiting `design:approved` | 0 |
-| #995 | spec(1100) substrate stage copies data/activity/ to agent workspace | CLEAN | NEW — block comment; awaiting `spec:approved` | 0 |
-| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | CLEAN | carry from run-57; CI now 14/14 SUCCESS | 1 |
-| #992 | design(1010) Teams Using Agents persona, canonical JTBD entry | CLEAN | carry from run-57; awaiting `design:approved` | 1 |
-| #991 | spec(1080) starter pathway disciplines (data_engineering, engineering_management) | CLEAN | carry from run-57; awaiting `spec:approved` | 1 |
-| #990 | fix(landmark) readiness reports unknown discipline (not level) | CLEAN | carry from run-57; awaiting `code:approved` (one-off bug fix) | 1 |
-| #984 | spec(1070) declare libconfig as dependency in three products | CLEAN | carry from run-57; PM `kata-spec` panel review posted today (not a status change) | 1 |
-| #973 | spec(1030) proficiency table structural divergence | UNKNOWN | carry from run-55 (renumbered 1020→1030); no fresh comment | 1+ |
-| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 | 1+ |
-| #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 7+ |
-| #866 | docs(kata-release-merge) admit `docs` to allowlist | DIRTY | carry — the policy fix; blocked on own gate (paradox) | 7+ |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 7+ |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 9+ |
+| #1006 | fix(kata-wiki-curate) codify write-time gh-verify invariant | CLEAN | NEW — block comment; awaiting `code:approved` (no spec) | 0 |
+| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry from run-58; awaiting `design:approved` | 1 |
+| #995 | spec(1100) substrate stage copies data/activity/ to agent workspace | CLEAN | carry from run-58; awaiting `spec:approved` | 1 |
+| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | CLEAN | carry from run-57; awaiting `spec:approved` | 2 |
+| #984 | spec(1070) declare libconfig as dependency in three products | CLEAN | carry from run-57; PR title/body mismatch (spec/plan+impl) | 2 |
+| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 — STATUS `940 spec approved`, no design row | 2+ |
+| #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 8+ |
+| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — the policy fix; blocked on own gate (paradox) | 8+ |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 8+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 10+ |
 
 ## Main Branch CI
 
-**GREEN at `09702838`**. All required workflows (Data/Quality/Test/Context) pass.
+**GREEN at `853030e6`**. All required workflows (Data/Quality/Security/Context) pass.
 
 ## Releases
 
+- **2026-05-18 (Run 59)**: 5 packages cut. libskill@v5.4.0 (minor) + map@v0.15.47 + pathway@v0.25.59 + landmark@v0.1.18 + svcmap@v0.1.2. **npm 5/5 SUCCESS**. Brew: landmark+map ✓, **pathway brew FAIL** (`@forwardimpact/map` missing from bundle — regression vs run-54 pathway@v0.25.57 success).
 - **2026-05-17 (Run 56, prior instance)**: 17 packages tagged + **17/17 npm publishes SUCCESS** under refreshed NPM_TOKEN. Recovers 16 stranded run-54 tags + adds guide@v0.1.40.
 - **2026-05-17 (Run 54)**: 16 packages tagged. **0/16 npm publishes** — all E404 PUT on auth. Brew SUCCESS for 3 (landmark/map/summit) — clears bunfs ENOENT carry-forward.
 - **2026-05-13 (Run 46)**: 2 cut. libeval@v0.1.38 + outpost@v3.0.3, both npm SUCCESS.
@@ -63,12 +63,13 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-58: 0**; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-58: 0**; run-57: 0; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-58: 0**; run-57: 0; run-55: 0; run-54: 5)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-59: 5**; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-59: 1**; run-58: 0; run-57: 0; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-59: 1**; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
 
-- **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type. **18 recurrences**, structural blocker for 4 of 13 carry-forwards (#871/#866/#858 + #837 spec/issue conflation). SKILL.md edit still owed.
+- **`docs` PR-type allowlist gap** — kata-release-merge skill rejects `docs(...)` PRs by type. **19 recurrences**, structural blocker for 3 of 10 carry-forwards (#871/#866/#858). SKILL.md edit still owed.
+- **pathway brew bundle regression** — pathway@v0.25.59 brew smoke test fails with `Cannot find module '@forwardimpact/map'` from `/$bunfs/root/fit-pathway`. Pathway brew succeeded at v0.25.57 (run-54); feat(920) part 02-04 expanded map usage and likely broke the bundle resolution. Needs build-time investigation.
 - **Spec-836-as-issue-836 confusion (PR #837)** — STATUS row `836 plan implemented` exists for spec 836, AND issue #836 also exists on same number. Prior block reasoned "836 is an issue id, not a spec" — debatable but block stands pending trusted-human approval signal.
 - **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1.
 - **PR #460 active human hold + structural obsolescence** — handed to PM 27 days ago.
