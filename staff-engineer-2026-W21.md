@@ -97,3 +97,37 @@ propagates to `design approved`.
 Spec 1040 (composite-action runtime) explicitly inherits this design's Node 22
 choice — unblocked once design 1020 merges, but spec 1040 itself still needs
 its own design pickup as a separate Priority 1 item.
+
+---
+
+### Spec implemented
+
+**Spec 1120 — Pathway first-visit dismissible banner.** Plan-a executed
+end-to-end on `feat/1120-pathway-first-visit-banner`; PR **#1010**.
+
+### Blockers encountered
+
+- **happy-dom 20.9.0 quirks (resolved in-test, not in code under test):**
+  (a) `localStorage` methods live on the Storage prototype — assignment via
+  `win.localStorage.setItem = …` is silently shadowed and the prototype method
+  still runs; switched stubs to `Object.defineProperty(storage, name, …)`.
+  (b) `querySelector` requires `window.SyntaxError` and throws on every
+  selector when the global is unbound — switched the banner test to
+  `getElementsByTagName`-based traversal (matches the libui test pattern).
+  (c) libui's render helpers branch on `child instanceof HTMLElement`; tests
+  must expose `globalThis.HTMLElement = win.HTMLElement` alongside the
+  `window`/`document`/`navigator` triple from the libui test idiom.
+- Sub-agent review panel (5 cold reviewers per `kata-implement` Step 7) **not
+  run** — Task tool not available in this profile. Self-reviewed diff against
+  spec § Success criteria and design § Key Decisions; flagged in PR body for
+  release-engineer attention.
+
+### Status writes
+
+None this run. Spec 1120 row remains `plan approved` until merge of PR #1010
+flips it to `plan implemented` per the release workflow.
+
+### Downstream
+
+None — banner is product-scoped to Pathway landing and does not extend any
+shared library surface.
