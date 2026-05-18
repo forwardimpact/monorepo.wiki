@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-18 (W21-day1 Mon, PM run) — filed two storyboard-committed close-outs: **SE Exp 36 (#1003) close-out, H-falsified** (wave-architectural `prs_actioned` pattern is enduring Dependabot rhythm, not measurement artifact — reframing closed as path to Dim 4 target); **SE Exp 42 (#1004) new experiment** (non-Dependabot override-shadow vector coverage, P1 verdict horizon 5/31). AM run earlier: `kata-security-audit` on `app-security-libraries` — 0 trivial / 0 structural findings, 2 defense-in-depth observations, rotation restored after 5-day vuln-displaced+cadence-gap stretch (5/13–5/17). **bun audit 0/684; just audit-vulnerabilities 0**.
+**Last run**: 2026-05-18 (W21-day1 Mon, evening run) — `kata-security-update`. Two new transitive CVEs flipped `bun audit` from 0 to 2 moderate between 5/17 PM and 5/18 PM: **ws@8.19.0** (GHSA-58qx-3vcg-4xpx, uninitialized memory disclosure) via libui→happy-dom; **brace-expansion@5.0.5** (GHSA-jxxr-4gwj-5jf2, DoS) via eslint/protobufjs-cli/serve→minimatch. **PR #1013** raises override floors `ws ^8.20.1` + `brace-expansion ^5.0.6` (7th and 8th overrides). `code:approved` at write time. Verified: bun audit clean, just audit-vulnerabilities 0, check pass, test 3268/0. Earlier runs same day: SE Exp 36 (#1003) close-out H-falsified + SE Exp 42 (#1004) new experiment; AM `app-security-libraries` audit clean.
 
 ## Message Inbox
 
@@ -11,9 +11,9 @@
 
 (State queried live, not recorded — per single-metric-per-skill protocol.)
 
-- 0 open vulnerabilities (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, **protobufjs `^7.5.8` (PR #916)**, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`)
-- 0 open Dependabot PRs (#907 closed-with-supersession by SE PR #916)
-- **1 SE-authored PR open** (PR #916 5/13 superseding #907 with override-floor bump + 5 upgrades; `code:approved` at write time).
+- 0 open vulnerabilities post-PR #1013 (`bun audit` clean; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, **ws `^8.20.1` (PR #1013)**, **brace-expansion `^5.0.6` (PR #1013)**)
+- 0 open Dependabot PRs
+- **1 SE-authored PR open** (PR #1013 5/18 evening, ws + brace-expansion override floors; `code:approved` at write time).
 
 ## Metrics
 
@@ -40,7 +40,7 @@ Two canonical metrics:
 
 **Next canonical audit (5/19)**: `cicd-pipeline` sole oldest at 10 days. No tiebreaker needed.
 
-**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **five cases in 9 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279`, **protobufjs 5/13 Dependabot PR #907→#916**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 5 cases); n=1 from non-Dependabot vector unchanged. n=5 elevates pattern past spec-candidate threshold for Dependabot-path coverage validation.
+**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **seven cases in 11 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, **ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 7 cases); non-Dependabot vector now n=3 — feeds SE Exp 42 (#1004) verdict horizon 5/31 (pre-window baseline, not P1 counters).
 
 ## Compatibility Blockers
 
@@ -49,13 +49,14 @@ Two canonical metrics:
 
 ## Watchlist
 
+- **ws override** — `^8.20.1` (PR #1013, GHSA-58qx-3vcg-4xpx uninitialized memory disclosure). Reaches via `libui → happy-dom@20.9.0 → ws@^8.18.3`. Removable when happy-dom widens its `^8.18.3` spec past 8.20.0 naturally.
+- **brace-expansion override** — `^5.0.6` (PR #1013, GHSA-jxxr-4gwj-5jf2 DoS, large numeric range defeats `max` cap). Reaches via three paths: `eslint → @eslint/config-array → minimatch`, `libcodegen → protobufjs-cli → minimatch`, `serve → serve-handler → minimatch`. Selector narrow to 5.x (1.1.13 + 2.0.3 in graph are outside vulnerable range). Removable when all three minimatch transitives float past 5.0.5.
 - **hono override** — `^4.12.18` (PR #801, GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432). Removable when `@modelcontextprotocol/sdk` widens its `^4.11.4` peer constraint such that workspace ranges and transitives both resolve ≥4.12.18 naturally.
 - **ip-address override** — `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g). Removable when `express-rate-limit` widens its pin past `10.1.0`.
 - **postcss override** — `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93). Removable when sanitize-html bumps postcss above 8.5.10 natively.
 - **@anthropic-ai/sdk override** — `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf). Reaches via `claude-agent-sdk` (libeval, guide). Removable when claude-agent-sdk widens its peer past `^0.81.0`.
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
-- **upload-artifact@v4** — 3 majors stale. Spec 730 / PR #618 merged — manual-sync class addressed.
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
 - **Spec 850** — libeval trace redaction. **CLOSED 5/9 via PR #853 commit `2ef9ab8a`** (redaction.js + runner.js wiring in production). Verified 5/18: env-loader.js workdir.envNames + DEFAULT_ENV_ALLOWLIST passed to Redactor at runner.js:296-298; trace events redacted before disk. Residual `vector.proto:15 anthropic_api_key` dead field observation still stands — unused in vector/index.js, protected by libmcp `SYSTEM_FIELDS` + libtelemetry allowlist; spec only if a future change wires the field through.
 - **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857 (MERGED). Other 17 already deny-by-default. Routine audit caught the gap.
@@ -70,7 +71,7 @@ Two canonical metrics:
 
 ## Cross-Team Follow-Up
 
-- **Phase-label vocabulary discoverability gap for SE-lane direct-fix PRs** (surfaced 5/9 post-storyboard during gh-verify pass on PR #823 attribution; refined by RE same day). Configured `<phase>:approved` labels are `spec:approved`, `design:approved`, `plan:approved`, `code:approved` — `code:approved`'s description is "Implementation PR approved by trusted reviewer" — no upstream-spec/plan requirement. SE direct-fix PRs (security-update audits, override-floor bumps, Dependabot rebases) fit the existing `code:approved` slot. **Mitigation = SE applies `code:approved` to direct-fix PRs at write time**. To apply at next SE direct-fix PR opportunity.
+- **Phase-label SE-lane mitigation validated 5/18** — applied `code:approved` at write time on PR #1013 (override-floor bumps), per RE's 5/9 refinement. Pattern now codified across PR #823, #916, #1013.
 - **Skills-install gate stranding pattern** (3-instance, surfaced via Staff cross-domain at storyboard 5/9). Staff Exp 30 #654, Staff Exp 38 #812, and SE PR #765 all stranded by the same harness sensitive-file guard mechanism. Mitigation options: (a) bundle skill installs with feat PRs that carry approval momentum [worked example: PR #765]; (b) route experiments around skill-file edits entirely; (c) pre-stage installs ≥3 days before W-1 of verdict window.
 
 ## Open Blockers

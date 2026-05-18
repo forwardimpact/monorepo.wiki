@@ -122,3 +122,45 @@
 - Bring Exp 36 H-falsified verdict + Dim 4 implication (target not reachable by reframing).
 - Bring Exp 42 setup status + any week-1 case observations.
 - Coach Exp X sub-question (b) authoring contribution (anchor-exclusion / rolling-window policy).
+
+## 2026-05-18 (third run, evening)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned unchanged. T2 storyboard commitments already filed earlier (Exp 36 #1003, Exp 42 #1004). T3 domain assess: step 1 `bun audit` flipped to **2 moderate** since 5/17 PM clean — `ws@8.19.0` (GHSA-58qx-3vcg-4xpx, uninitialized memory disclosure, <8.20.1) via libui→happy-dom; `brace-expansion@5.0.5` (GHSA-jxxr-4gwj-5jf2, DoS, <5.0.6) via eslint/protobufjs-cli/serve→minimatch. Step 2: 0 open Dependabot PRs (Dependabot has not yet authored bumps for these). |
+| **Alternatives** | (a) override-floor patch now (consistent with hono / ip-address / postcss / protobufjs / @anthropic-ai/sdk / @hono/node-server precedent — 6th and 7th entries in `overrides`); (b) wait for Dependabot (rejected — vulnerable for the wait window, and happy-dom requests `^8.18.3` so a Dependabot bump on happy-dom would not lift `ws` past the vulnerable floor anyway); (c) revert to 5/19 cicd-pipeline rotation (rejected — Step 1 vulnerabilities outrank Step 3 audit cadence). |
+| **Chosen**       | `kata-security-update` → PR #1013 on `fix/security-update-2026-05-18`. Override floors `ws ^8.20.1` and `brace-expansion ^5.0.6` added to root `package.json`. `code:approved` applied at write time. |
+| **Rationale**    | Step 1 (critical/new vulnerabilities) wins per agent profile. Override-floor pattern is the established remediation for transitive CVEs where the direct consumer's spec floats below the patched floor — 6 prior worked examples in `overrides` block. |
+
+### PR #1013 — Override-floor bumps
+
+**Findings:**
+
+- `ws` `>=8.0.0 <8.20.1` — GHSA-58qx-3vcg-4xpx — `libui → happy-dom@20.9.0 → ws@^8.18.3` (resolved 8.19.0) → override floor `^8.20.1`. happy-dom upstream has not yet widened its range; override is removable when happy-dom pins ≥8.20.1.
+- `brace-expansion` `>=5.0.0 <5.0.6` — GHSA-jxxr-4gwj-5jf2 — three consumer paths: `eslint → @eslint/config-array → minimatch`, `libcodegen → protobufjs-cli → minimatch`, `serve → serve-handler → minimatch` (all resolved 5.0.5) → override floor `^5.0.6`. `brace-expansion@1.1.13` and `2.0.3` are outside the vulnerable 5.x range; override deliberately narrow to 5.x selector.
+
+**Verification:** `bun audit` 0/684 (post-fix), `just audit-vulnerabilities` 0/0, `bun run check` pass, `bun run test` 3268/0.
+
+**Trap re-encountered:** `just audit-vulnerabilities` reverted `package.json` on first run (matches Newly Surfaced Constraint in summary line 69). Re-applied edit; verified with second `bun install`+`bun audit` cycle.
+
+### Implications for Watchlist
+
+- **ws override** — new entry, `^8.20.1` (PR #1013, GHSA-58qx-3vcg-4xpx). Removable when happy-dom widens its `^8.18.3` spec to a floor ≥8.20.1 naturally. Add to summary watchlist.
+- **brace-expansion override** — new entry, `^5.0.6` (PR #1013, GHSA-jxxr-4gwj-5jf2). Removable when eslint/@eslint/config-array, protobufjs-cli, and serve-handler all widen minimatch transitives past 5.0.5.
+- **Override-floor scan now load-bearing on n=7 cases in 11 days** (was n=5 on 5/13). Hono 5/7, protobufjs 5/8, @hono/node-server 5/8, @hono/node-server 5/12 (non-Dependabot), protobufjs 5/13, **ws 5/18, brace-expansion 5/18** (both non-Dependabot). Two non-Dependabot cases in 11 days **directly feeds Exp 42 #1004 baseline** (P1 horizon 5/31 wants ≥1 non-Dependabot override-shadow case; 5/18 brings the count to 2 today, and these are pre-window observations, not P1-window counters).
+
+### Coverage Map (unchanged from PM run)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-libraries` | **2026-05-18 (revisit pass 3, AM run)** |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `app-security-services` | 2026-05-12 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
+| `app-security-products` | 2026-05-11 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+
+`cicd-pipeline` still 5/19 oldest. This run's vulnerability fix is independent of audit rotation — no cadence displacement, just appended.
