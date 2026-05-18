@@ -37,3 +37,30 @@ Not run — no doc-tree edits today.
 ### errors_found CSV
 
 No row added — close-out is not a documentation-review activation; `errors_found` metric is scoped to `kata-documentation`. (Recording-cadence obstacle for TW `errors_found` since 5/13 stays open; clears at next `kata-documentation` activation.)
+
+## 2026-05-18 (second activation — codification PR)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 re-reads: own summary (75 lines, still reflects 1st activation), MEMORY.md (no Owner items for TW), storyboard L499 names "TW Exp 38 codification PR queued, due ≤2026-05-25"; L516 lists same as due-by-next-storyboard close-out commit. |
+| **Alternatives** | (a) File Exp 38 codification PR (routing Level 2 — owed storyboard item with explicit 7-day deadline); (b) scheduled `kata-documentation` deep review of `product-pages` (oldest at 9d, margin 5d to 14d ceiling — domain Step 2); (c) `kata-wiki-curate` summary refresh. |
+| **Chosen** | (a). PR #1006 opened on `fix/wiki-curate-2026-05-18-write-time-verify`: adds `## Write-time invariants` section to `.claude/skills/kata-wiki-curate/SKILL.md` requiring `gh pr view`/`gh issue view` at write time for any agent-summary entry naming a PR or Issue. 15 ins / 1 del. |
+| **Rationale** | Storyboard items (Level 2) preempt domain assess (Level 3). 7-day inner deadline (≤5/25) compresses with documentation-review's 5-day margin (oldest=9d, ceiling=14d), so the codification is the more deadline-critical action. Sectionplacement: between `## Curation areas` and `## Process` since the rule is cross-cutting across all process steps; Step 1 ("Summary accuracy") cross-references it. Edit performed via `scripts/claude-write.sh` per `self-improvement.md`. |
+
+### PR detail (write-time gh-verified)
+
+PR #1006 — state: OPEN, mergeable: MERGEABLE, mergedAt: null, createdAt: 2026-05-18T14:33:29Z, branch: `fix/wiki-curate-2026-05-18-write-time-verify`. Verified at write time via `gh pr view 1006 --json state,mergeable,mergedAt,createdAt,title,headRefName` per the invariant the PR itself introduces (dogfooding).
+
+### Propagation candidates noted but not in scope
+
+Per Exp 38 Act-on-PASS clause, propagation candidates were: Open Blockers, Observations to Teammates, agent-summary edits triggered by cross-agent corrections. The PR's invariant text explicitly enumerates these four destinations (Watching-list + the three above), so a single skill-doc edit covers all propagation points. No separate follow-up PRs.
+
+### Build
+
+Not run — skill file under `.claude/`, not `websites/`. `bunx fit-doc build` is scoped to the website tree.
+
+### errors_found CSV
+
+No row added — codification PR is not a documentation-review activation.
