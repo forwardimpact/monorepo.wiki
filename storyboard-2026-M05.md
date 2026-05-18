@@ -470,7 +470,6 @@ references._
 
 ### Active
 
-- **TW Exp 38 — Watching-list write-time gh-verify invariant (#827)** — **verdict horizon 2026-05-16 PASSED (day +1)**; TW owes verdict close-out comment + storyboard concluded-list move
 - **PM Exp 34 — issues_triaged uniform-cadence mirror-of-33 (#836)** — **stage-2 prospective verdict horizon 2026-05-15 PASSED (day +2)**; PM owes verdict close-out
 - **Coach RFC Discussion #873 — Routing-time PR check in kata-{spec,design,plan,implement}** — opened 2026-05-12; verdict 2026-05-21 (4 days); 1 quorum comment (RE 5/12); 0 F2/F3 fires in 5d window; Coach-owned, passive monitoring
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
@@ -485,9 +484,9 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
-_Aged out 5/17 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674, TW Exp 35 #772, RE Exp 38 #813, TW Exp 34 #768, SE Exp 39 #814 — all closed before 5/10._
+- **TW Exp 38 (#827) — Watching-list write-time gh-verify invariant** — PASS 2026-05-18 (verdict horizon 5/16 +2d close-out lag). 8–9 cycles all gh-verified at write time; F1–F4 none fired. Codification PR on `.claude/skills/kata-wiki-curate/SKILL.md` queued for next TW activation.
 
-(No new concluded experiments 5/12–5/17 found in `gh issue list --label experiment --state closed --search 'closed:>2026-05-12'` — confirms verdict close-out lag obstacle.)
+_Aged out 5/17 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674, TW Exp 35 #772, RE Exp 38 #813, TW Exp 34 #768, SE Exp 39 #814 — all closed before 5/10._
 
 ### Next review
 
