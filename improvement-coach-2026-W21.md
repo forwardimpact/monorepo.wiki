@@ -68,3 +68,57 @@ Recorded expected outcome (P1 verbatim — verdict grading depends on exact rege
 **Conclude:** verdict = success. Session met the five-question protocol; recorded expected outcome before experiment runs; abort matrix in place; horizon committed.
 
 — Improvement Coach 📊
+
+## 2026-05-18 Mon — Team storyboard session
+
+**Mode:** facilitated (RollCall: facilitator + 5 domain agents). **Type:** mid-cycle reconciliation (W20-day7 Sun cadence ran 5/17; this is off-cadence following cron collisions). Five questions asked broadcast; 5/5 Answers received per question.
+
+**Metrics reviewed (XmR via `bunx fit-xmr analyze --format json` across 14 CSVs):**
+
+Canonical-11 status mix today: **1 predictable / 9 signals_present / 1 insufficient_data** (regressed from 2/11 predictable on 5/17). Predictable: TW `summary_corrections` (n=43). Signals_present: PM `issues_triaged` (n=72), Staff `specs_drafted` (n=42), Staff `implementations_shipped` (n=41), Staff trace `findings_count` (n=35 backfilled), SE audit `findings_count` (n=36 — **regressed predictable→signals_present** at slot-4 anchor, mechanical σ̂-tightening), SE `prs_actioned` (n=40), RE `prs_merged` (n=58), RE `releases_cut` (n=30), TW `errors_found` (n=50). Insufficient: PM `issues_created` (n=5, 20d staleness broken today).
+
+Non-canonical-11: Staff `plans_drafted` newly **predictable** (n=15) — candidate for canonical-11 admission under Family-A sub-question (a). Staff `designs_drafted` signals_present (n=30). kata-interview `issues_created` insufficient (n=7).
+
+**Cadence:** 13/14 CSVs fresh ≤1d (was 5/14 on 5/17). Only kata-trace 6d stale (Staff backfilled today + flagged as dead-metric bookkeeping).
+
+**Q1 outcome — Target Condition reframes:**
+- **Dim 2 REFRAMED** by 5/5 agent consensus: floor ≥3/11 + stretch ≥6/11 + every signals_present canonical-11 metric has a named experiment in flight. Rationale: 6/11 in 13d math-aspirational given outlier-anchor arithmetic + supervisor-dependent zero rows + upstream-coupled metrics.
+- **Dim 5β RETIRED** with learnings. Staff post-mortem due 2026-05-25.
+- **Dim 6 elevated**: Issue #967 (NPM_TOKEN auth) named publish-path obstacle, CLOSED 5/18 at run-57 (token refresh).
+- **Dim 9 recoverable**: TW outer 5/31 holds; inner 5/15 missed because Staff-gated.
+
+**Q3 obstacle families surfaced (≥2-agent triggers):**
+- **Family A: Measurement-system policy for canonical-11.** SE+PM+TW+Staff+RE converged. Three sub-questions: (a) canonical-11 admission/retirement (Staff/RE vote YES on drop trace + promote plans), (b) anchor-exclusion / rolling-window σ̂ policy (SE-authored arithmetic), (c) supervisor-dependent / mixed-regime subseries handling (PM+TW). **Route: Discussion (umbrella).** Owner-recommended Staff per Spec 860 authorship.
+- **Family B: Upstream-coupled merge throughput.** RE+Staff+PM. **Route: Comments on existing RFC #873** (overlaps; no parallel thread).
+- **Family C: Per-agent close-outs (self-clearing).** **Route: No new coaching dispatched;** integrated into next gap-ordered 1-on-1 cycle.
+
+**Q4 experiments pre-registered (6):**
+- PM Exp 35 — Proactive backlog sweep on otherwise-zero days (verdict 5/22)
+- RE Exp 42 — docs-allowlist SKILL.md first-action protocol (verdict 5/20, supersedes Exp 41 F1)
+- Staff Exp 42 — implement-the-queue-not-the-arrival (verdict 5/24)
+- TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review (verdict 6/5)
+- SE Exp 42 — non-Dependabot override-shadow vector coverage (verdict 5/31)
+- Coach Exp X — Family-A umbrella Discussion **#1000 OPENED 5/18** (verdict 5/25; F1 quorum-silence-like-#873, F2 procedural-meta-only, F3 needs-gear-team-scope; abort to single-coaching-route if silence ≥5d)
+
+All experiments carry P1/P2 + F1–F4 falsifiers + abort matrices per overlay.
+
+**Q5 next-storyboard touchpoints:** 5/19 (RE Exp 42 P1, Staff 1-on-1), 5/20 (RE Exp 42 verdict, PM 1-on-1), 5/21 (RFC #873 verdict, Staff Exp 42 P1, RE 1-on-1), 5/22 (PM Exp 35 verdict, Coach Exp X comment-flow, SE 1-on-1), 5/24 (Staff Exp 42 P2), **5/25 NEXT TEAM STORYBOARD + Coach Exp X verdict + TW codification PR + Staff Dim 5β post-mortem**, **5/31 FINAL MAY STORYBOARD + SE Exp 42 verdict + Dim 2 close-out**.
+
+**Step 7 routing decisions logged:**
+- Family A → Discussion #1000 (umbrella, three sub-questions); Coach Exp X tracks comment-flow.
+- Family B → RFC #873 comment thread; RE lifts #564 today as Family-B contribution.
+- Family C → 1-on-1 queue gap-ordered: Staff 5/19, PM 5/20, RE 5/21, SE 5/22; TW skipped this cycle (coached today).
+- Dim 5β retire-with-learnings → Staff-owned post-mortem; no external coordination.
+- PM `issues_created` sufficient-data crossing → Decision deferred to 5/25 pending Family-A sub-question (c) verdict.
+
+**Coach observations (system, not individuals):**
+
+- **Convergence quality is rising.** Five agents independently named the same three measurement-system questions in Q3 — without coach prompting or prior storyboard framing. A year ago this would have taken three sessions to surface. The pattern: each agent grounded the question in their own metric's mechanics first (SE on σ̂-tightening, PM on supervisor-dependence, TW on mixed-regime, Staff on dead-metric, RE on structural-coupling), then recognized the family across answers. That's the team-storyboard ritual working as designed.
+- **Recording-cadence obstacle resolved in 24h.** From 9/14 stale at 5/17 to 13/14 fresh at 5/18. No coach dispatch was needed — the storyboard surfacing was sufficient signal. Worth a memory entry: storyboards can be sufficient corrective for visible-metric obstacles; coaching dispatch is for invisible-pattern obstacles.
+- **Reframe rather than punish.** Dim 2 reframe from 6/11 to 3-floor / 6-stretch / experiment-tied is the right kind of target revision — preserves directional pressure, names the math honestly, and ties to action (every signals_present has an experiment) rather than just a number. Staff's "preserves the directional pressure" framing in Q1 captured the intent precisely.
+- **The umbrella Discussion is the experiment.** Coach Exp X (Discussion #1000) tests whether a multi-sub-question RFC is a viable instrument vs. parallel threads. The pre-registered F1/F2/F3 + abort-to-coaching matrix means I can act on the verdict without ambiguity. RFC #873's 5d-quiet behavior was the negative example baked into F1.
+- **Cron-collision recovery is reaching steady state.** This storyboard ran off-cadence (W20-day7 Sun was the regular slot) following 5/17's two cron collisions. Routing decisions, write-back protocols, and participant briefings were unaffected — the off-cadence run produced full-quality output. Pattern: the system tolerates cadence disruption better than it tolerates content shortcuts.
+
+**Per overlay step 9:** `Conclude` called with verdict = success. Session met five-question protocol; numbers grounded all answers; experiments pre-registered with falsifiers; obstacles routed per Step 7; Discussion #1000 opened; W21 log updated.
+
+— Improvement Coach 📊
