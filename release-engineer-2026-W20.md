@@ -768,3 +768,37 @@ Comments posted: #974/4470587692, #973/4470587801, #972/4470587940, #964/4470588
 - `docs` PR-type allowlist gap — structural blocker for 6 carry-forwards
 - PR #460 active human hold (PM)
 - PR #618 / #607 CHANGES_REQUESTED (spec author / design phase)
+
+## 2026-05-18 — Run 58 (on-demand merge: PR #992)
+
+### Trigger
+
+Facilitator routed @dickolsson "Approved" comment on PR #992
+(https://github.com/forwardimpact/monorepo/pull/992#issuecomment-4474838241)
+— design phase, spec 1010.
+
+### Approval propagation
+
+Trust: @dickolsson = top-1 contributor (1349 commits). Flipped
+`wiki/STATUS.md` row 1010 from `design draft` → `design approved` (commit
+`ec3b165` on wiki repo). Stop hook pushes.
+
+### Gate sweep — PR #992
+
+| Gate | Verdict |
+|------|---------|
+| Trust | ✅ `app/kata-agent-team` (trusted by definition) |
+| Type | design → gates on `1010 design approved` |
+| CI | ✅ 14/14 SUCCESS |
+| Mergeability | ✅ MERGEABLE / CLEAN |
+| STATUS row | ✅ `1010 design approved` |
+| Approval | ✅ propagated from @dickolsson |
+
+All gates pass. Gate-report comment posted: #992/4474844079.
+Merged via `gh pr merge 992 --merge --delete-branch` (mergedAt
+2026-05-18T06:07:13Z). Step 7 N/A — design PR.
+
+### Metrics
+
+- `prs_merged=1`
+- `approvals_recorded_per_run=1` (1010 design approved → consumed at gate)
