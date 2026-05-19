@@ -25,6 +25,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
+| product-manager | spec-1130 outpost cdhash determinism | spec/issue-1036-outpost-cdhash-determinism | — | 2026-05-19 | 2026-05-26 |
 
 
 ## Storyboard
