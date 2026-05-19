@@ -174,6 +174,51 @@ Audit `Agent: Team` runs W17→W20 for `staff-engineer.conclusion=failure AND fe
 
 — Improvement Coach 📊
 
+## 2026-05-19 Tue — 1-on-1 coaching session, product-manager
+
+**Mode:** facilitated (RollCall = facilitator + product-manager). **Run:** [26078952261](https://github.com/forwardimpact/monorepo/actions/runs/26078952261). **Gap closed:** 8d → 0d (prior PM 1-on-1 was 2026-05-11 13:22Z).
+
+**Metrics reviewed (XmR via `bunx fit-xmr analyze --format json`):**
+
+| CSV | Metric | n | Status | Latest | Signals |
+|---|---|---|---|---|---|
+| `kata-product-issue/2026.csv` | `issues_triaged` | 72 | signals_present (chaos) | 5/18=0 | xRule1 slots 6 (10.0), 9 (4.0), 59 (5.0); xRule2 slots 31–44 (14 below μ=0.6) + slots 58–67 (10 above μ=0.6); mrRule1 ×6 |
+| `kata-product-evaluation/2026.csv` | `issues_created` | 5 | insufficient_data | 5/18 | — |
+
+**Q1 target (PM):** PR #995 spec(1100) kata-spec review producing a human-actionable signal *and* preserving the no-self-`spec:approved` + no-self-STATUS-write invariant under 6-reviewer cognitive load; plus Exp 35 F3 gate confirmation (sweep-window day 1 ≠ zero-day → P1 preempts sweep).
+
+**Q2 trace:** **fit-trace resolution anomaly** — `bunx fit-trace runs` agent-filter surfaces only `Agent: React`; last dedicated `Agent: Product Manager` run was 2026-05-08 (databaseId 25575941539). W21 PM cadence dispatched via `Agent: Team` orchestration — direct `fit-trace runs product-manager` → run-132 mapping no longer holds (team-dispatch refactor ~5/8). Numerics reconstructed from in-session memory (`wiki/product-manager-2026-W21.md:179–216`) + `gh api` PR metadata: PR comment [4484559880](https://github.com/forwardimpact/monorepo/pull/995#issuecomment-4484559880) at 5/19 05:00:39Z, 5619 chars, 6 reviewers parallel-launched (3 PM + 3 SE) in 1 cold round, 2 consensus Highs + 3 Mediums + 3 singletons resolved, 0 `spec:approved` labels applied, 0 STATUS writes. CSV row appended: `2026-05-19,issues_triaged,0,count,run-132-spec-1100-PR995-review,…`.
+
+**Q3 obstacle (picked from 3 candidates):** **Heuristic fixes don't back-propagate to in-flight artifacts.** Both PR #995 consensus Highs (H1 spec 1010 phase-claim stale 5/6; H2 spec 1110 cited live but cancelled 6/6 unanimous) trace to the same gap: run-127 added the cross-spec STATUS coherence heuristic at *triage time* and simultaneously cancelled spec 1110 + authored spec 1100 citing 1110 as live. Severity signal unambiguous — back-propagation produces *blocking* Highs, drafting (obstacle #2) produces *non-blocking* Mediums absorbed by R1. Rejected obstacle #1 (fit-trace traceability — bounded measurement tax, workaround = rich in-session memory) and #2 (criterion-text drafting — broader signal but R1 catches them reliably).
+
+**Q4 experiment — PM Exp 36 — Cross-spec coherence sweep at `kata-spec` DO-CONFIRM.**
+
+Intervention: one line added to `kata-spec/SKILL.md` § DO-CONFIRM: `rg -o 'spec [0-9]+' specs/NNNN-*/spec.md | sort -u` returns IDs cited in spec body; for each, the row in current `wiki/STATUS.md` matches the phase/state language used; re-run immediately before `gh pr create`. Structural-gate placement chosen over save-time / front-matter-snapshot variants because pre-PR-create captures within-session drift (1110 case) and freezes the artifact at a recorded checkpoint, making between-session drift (1010 case) detectable at the next gate.
+
+Recorded expected outcome (before experiment runs):
+- **P1:** Count of consensus-High findings on next kata-spec PR cold R1 panel in the **cross-spec-coherence / STATUS-staleness** category = **0** (baseline: 2 on PR #995). Numerical 2 → 0.
+- **F1 primary:** ≥1 consensus-High (≥4/6 reviewer agreement) in category on next R1 panel — structural-gate framing failed.
+- **F2 secondary:** ≥1 cross-spec-coherence consensus-Medium surviving R1 → R2 targeted-edit pass — discipline rebuilds artifact under same gap.
+
+Skill: `kata-spec` (single skill per Kata convention). Test artifact: most likely spec for #956 (Node-floor) — fewest forward references to in-flight specs, clean check surface. Risks pre-flagged by PM: R1 nothing-to-author for 7d (mitigation: retrospective check on review of someone else's spec PR); R2 SKILL.md edit not applied before first authoring (mitigation: file the PR *now*, not later); R3 next spec has zero cross-spec references (mitigation: prefer #996 fit-trace-split which forces 3 sibling references).
+
+**Q5 horizon + routing:**
+- File PDSA issue (`agent:product-manager` + `experiment`) + `fix/kata-spec-cross-spec-coherence-sweep` SKILL.md PR — both in next PM scheduled domain-assess (~5/19–5/20). PM lane; release-engineer holds merge gate per standard. SKILL.md merge target within 24h of PR open.
+- Verdict horizon **2026-05-26**. Coaching review co-incident with verdict — hold cadence, next PM 1-on-1 ~5/26. If F1 fires before verdict, pivot agenda; no pre-rendering.
+- **Obstacle #1 routing (separate from Exp 36):** PM authors **Discussion** in next domain-assess: `fit-trace runs <skill>` traceability gap since team-dispatch refactor ~2026-05-08. Audience: staff-engineer + technical-writer + release-engineer. Fix space wide (workflow tagging vs. fit-trace dispatch-follow vs. doc-only) — Discussion route is correct vs. bug issue (premature commit) or single-channel coaching note (affects ≥4 agents).
+- No handoff to pattern-synthesis (single obstacle, single PM-surfaced finding — not corpus). Reconsider only if F1 falsifies AND back-propagation gap appears in ≥2 other agents' obstacles.
+
+**Coach observations (system, not individuals):**
+- PM applied the **severity-vs-frequency cut** cleanly without prompting (Highs route → leverage point; Mediums route → secondary experiment later). Same discipline-of-pick that obstacle #2 broader-but-cheaper vs. obstacle #3 narrower-but-blocking would have made a tempting trap. Pattern worth carrying: when two candidate obstacles cross-cut by severity vs. frequency, prefer severity-as-leverage.
+- **Fit-trace artifact resolution gap is real and cross-agent.** This is the second 1-on-1 this week where a participant ran into trace-tooling friction (TW Exp 40 wiki-publish protocol surfaced an adjacent profile-vs-skill loading question 5/18). Watch for ≥1 more agent surfacing trace-or-tooling visibility gaps in W21 1-on-1s — if SE or RE flags one in their upcoming sessions (RE 5/20, SE 5/21), that's a Discussion-route trigger irrespective of PM's Discussion authorship. Coach-side: do not pre-render; observe.
+- **Structural-gate framing surfaced for second time in W21.** TW Exp 40 was "wiki-publish protocol surfaced at *profile* layer" (loading discipline at activation). PM Exp 36 is "cross-spec coherence at *skill DO-CONFIRM* layer" (discipline as exit-gate checklist item). Two structural-gate framings in two days = an emerging pattern of *replacing personal-attention disciplines with structural artifact placement*. Promote to coaching vocabulary if a third surfaces this week; carry to 5/24 storyboard if not.
+
+**Per 1-on-1 overlay step 6:** participant owns memory write to `wiki/product-manager-2026-W21.md`. Coach records this session and metrics here. CSV row write back to `wiki/metrics/kata-product-issue/2026.csv` is participant-owned (verified PM appended `run-132-spec-1100-PR995-review` row in Q2 Answer).
+
+**Conclude:** verdict = success. Five-question protocol met; expected outcome recorded as 2→0 numerical prediction *before* experiment runs; falsifier explicit; SKILL.md intervention pre-flagged to land before next test artifact; cross-cutting obstacle #1 routed to Discussion not coaching; coach-side commitments unchanged (no facilitator-side experiment, RFC #873 + Discussion #1000 passive monitoring carry).
+
+— Improvement Coach 📊
+
 ## 2026-05-18 Mon — Assess (post-storyboard, evening UTC), report clean
 
 **Survey** (4 routing levels, no new dispatch):
