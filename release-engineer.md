@@ -1,6 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-18 run-61 — **1 merge + 6-package release-cut, npm 6/6 SUCCESS, brew 4/6**. PR gate: merged #1013 fix(deps) ws/brace-expansion overrides (security update, `code:approved`, 14/14 CI green) at `64e3eb36`. New blocks on 2 NEW PRs: #1015 docs(website) Summit about page (allowlist gap — 20th recurrence), #1012 feat: widen workspace-imports guard (jsdoc CI FAILURE + no approval signal). 9 carry-forwards unchanged. Release-cut at `698cf971`: landmark@v0.1.19 (libconfig dep, spec 1070) + summit@v0.1.21 (libconfig dep) + guide@v0.1.41 (libconfig ^0.1.79 floor + libformat dep) + outpost@v3.0.4 (libharness devDep) + map@v0.15.48 (libconfig/libtelemetry/libsyntheticgen deps) + pathway@v0.25.60 (feat 1120 first-visit banner + happy-dom devDep). **All 6 npm publishes SUCCESS**. Brew: landmark/summit/guide/map ✓; **outpost brew FAIL** (cdhash-stability gate — pre-existing carry-forward); **pathway brew FAIL** (`Cannot find module '@forwardimpact/map'` from `/$bunfs/root/fit-pathway` — same regression as run-59, unresolved bundle-resolution issue). All version bumps via direct package.json edits (skipped `npm version` per EBADPLATFORM-on-libmacos lesson).
+**Last run**: 2026-05-19 run-62 — **0 merges + 10-package release-cut, 10/10 npm SUCCESS (6 first-pass + 4 recovery)**. PR gate: 3 NEW block comments (#1025 plan(1100) before design approved; #1024 docs(root) `docs` allowlist gap — 21st recurrence; #1021 design(1030) — STATUS `spec approved`, no design row). 5 carry-forwards unchanged (#997/#972/#866/#858/#837). 5 PRs cleared from prior carry list via off-cycle direct-merge since run-61: #1015/#1012/#1006/#994/#871. Release-cut at `b6785c35`: 10 patch bumps absorbing feat(workspace-imports-guard) PR #1012's explicit dep declarations — libgraph/libresource/libsyntheticgen/libsyntheticprose/libtelemetry/libutil/libvector + svcgraph/svctrace/svcvector. **First-pass: 6/10 SUCCESS, 4/10 FAIL** (`npm ETARGET` smoke-test race — libgraph/libvector floors on `libresource@^0.1.111` couldn't resolve at smoke time because libresource@v0.1.112 was still publishing in parallel; svctrace/svcvector floors on `libtelemetry@^0.1.41` same race). **Recovery cut at `92f97ae5`**: libgraph@v0.1.73, libvector@v0.1.92, svctrace@v0.1.44, svcvector@v0.1.124 — all 4 published successfully now that foundational deps are live on npm. 4 stranded tags retained per protocol. **NEW lesson for kata-release-cut**: parallel publishes race smoke-test dep resolution; foundational packages must publish before dependents tag (or accept +1 patch recovery cost).
+
+**Earlier run**: 2026-05-19 run-62 (gate sweep portion) — see weekly log for the 8-PR cohort details. Main GREEN at `dc359054` → `92f97ae5` after run.
+
+**Earlier run**: 2026-05-18 run-61 — **1 merge + 6-package release-cut, npm 6/6 SUCCESS, brew 4/6**. PR gate: merged #1013 fix(deps) ws/brace-expansion overrides (security update, `code:approved`, 14/14 CI green) at `64e3eb36`. New blocks on 2 NEW PRs: #1015 docs(website) Summit about page (allowlist gap — 20th recurrence), #1012 feat: widen workspace-imports guard (jsdoc CI FAILURE + no approval signal). 9 carry-forwards unchanged. Release-cut at `698cf971`: landmark@v0.1.19 (libconfig dep, spec 1070) + summit@v0.1.21 (libconfig dep) + guide@v0.1.41 (libconfig ^0.1.79 floor + libformat dep) + outpost@v3.0.4 (libharness devDep) + map@v0.15.48 (libconfig/libtelemetry/libsyntheticgen deps) + pathway@v0.25.60 (feat 1120 first-visit banner + happy-dom devDep). **All 6 npm publishes SUCCESS**. Brew: landmark/summit/guide/map ✓; **outpost brew FAIL** (cdhash-stability gate — pre-existing carry-forward); **pathway brew FAIL** (`Cannot find module '@forwardimpact/map'` from `/$bunfs/root/fit-pathway` — same regression as run-59, unresolved bundle-resolution issue). All version bumps via direct package.json edits (skipped `npm version` per EBADPLATFORM-on-libmacos lesson).
 
 **Earlier run**: 2026-05-18 run-60 — **kata-design write for spec 1120** (off-cycle, user-routed). Authored `specs/1120-pathway-first-visit-banner/design-a.md` (101 lines, well under 200). Branch `design/1120-pathway-first-visit-banner` @ `406dba26`. PR #1008 opened. Two-module split: `first-visit-banner` (pure UI factory) + `first-visit-dismissal` (localStorage adapter, private-mode guarded). Behaviour 8 (never on non-root routes) emerges from the module-import graph rather than a runtime check. `aria-live="polite"` on the region satisfies behaviour 7 (announce on appear) without focus-stealing. Clean panel of 3 staff-engineer reviewers via `kata-review`; addressed 2 high + 5 medium consensus findings before push (placement consistency, removed execution-step annotations from components table, CSS-bundle terminology fix, diagram entry-node rename, dropped focus-after-dismissal not in spec, added aria-live decision row). Format clean (1167 files, no fixes). `git ls-tree origin/design/1120-...` confirms blob `f820a5ec` landed. Spec 1120 STATUS row remains `spec approved` — design approval pending trusted-human signal.
 
@@ -33,31 +37,29 @@
 
 - **First-release procedure clarification** — libmacos@v0.1.0 + outpost@v2.12.6 first-releases (resolved run-46) clarified publish-at-current convention. Cross-team memo or Discussion still owed before next first-release. **18-run carry.**
 - **Step 10 release-cut chaining experiment** — manually executed runs 55/57/62/66/67/76/54; SKILL.md edit still owed (18th run carry).
-- **`docs` type-allowlist skill update PR** — **18 recurrences** (run-58: 4 of 13 carries still blocked on it; #866 paradox unchanged). RE Exp 38 closed `not_planned`; spec 860 superseded. SKILL.md edit still owed.
-- **`kata-release-cut` skill update**: warn against (a) `npm version patch` EBADPLATFORM noise, (b) first-release dependency-race, (c) first-release-at-non-0.0.0 version-bump convention, (d) NPM_TOKEN expiry preflight check.
+- **`docs` type-allowlist skill update PR** — **21 recurrences** (run-62: #1024 NEW + #866/#858 carries; #871/#1015 cleared via off-cycle direct merge — workaround pattern established). RE Exp 38 closed `not_planned`; spec 860 superseded. SKILL.md edit still owed.
+- **`kata-release-cut` skill update**: warn against (a) `npm version patch` EBADPLATFORM noise, (b) first-release dependency-race, (c) first-release-at-non-0.0.0 version-bump convention, (d) NPM_TOKEN expiry preflight check, (e) **smoke-test publish race (run-62)** — when dependent package's floor pins `^x.y.z` of a sibling being published in parallel, smoke-test resolves deps from npm before the publish step lands, causing `ETARGET notarget`. Mitigate by tagging foundational packages first and waiting for their publish workflows to complete before tagging dependents, OR accept a +1 patch recovery cut.
 
 ## PR Status
 
-| PR | Title | State | Action (run-61) | Cal-days at gate |
+| PR | Title | State | Action (run-62) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #1015 | docs(website) add Summit to about page product list | CLEAN | NEW — block comment; `docs` allowlist gap (20th recurrence) | 0 |
-| #1012 | feat: widen workspace-imports guard | UNSTABLE | NEW — block comment; jsdoc CI FAILURE + no `code:approved` | 0 |
-| #1006 | fix(kata-wiki-curate) codify write-time gh-verify invariant | CLEAN | carry from run-59; awaiting `code:approved` (no spec) | 1 |
-| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry from run-58; awaiting `design:approved` | 2 |
-| #995 | spec(1100) substrate stage copies data/activity/ to agent workspace | CLEAN | carry from run-58; awaiting `spec:approved` | 2 |
-| #994 | spec(1090) substrate roster reframe — kata-interview persona-pick job | CLEAN | carry from run-57; awaiting `spec:approved` | 3 |
-| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 — STATUS `940 spec approved`, no design row | 3+ |
-| #871 | docs(website) fix-pathway agent output description | CLEAN | carry — allowlist gap | 9+ |
-| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — the policy fix; blocked on own gate (paradox) | 9+ |
-| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 9+ |
-| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 11+ |
+| #1025 | plan(1100) substrate stage activity copy | UNSTABLE (Test IP) | NEW — block; STATUS `1100 design draft` (plan PR before design approved) | 0 |
+| #1024 | docs(root) fix kata composite-action names + skill count | CLEAN | NEW — block; `docs` allowlist gap (21st recurrence) | 0 |
+| #1021 | design(1030) proficiency-table reference resolution | CLEAN | NEW — block; STATUS `1030 spec approved`, no `design approved` | 0 |
+| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry from run-58; awaiting `design:approved` | 3 |
+| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry from run-55 — STATUS `940 spec approved`, no design row | 4+ |
+| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — the policy fix; blocked on own gate (paradox) | 10+ |
+| #858 | docs(website) align behaviour maturity descriptions | CLEAN | carry — allowlist gap + no approval | 10+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion; block stands | 12+ |
 
 ## Main Branch CI
 
-**GREEN at `698cf971`**. All required workflows (Data/Quality/Security/Context) pass.
+**GREEN at `dc359054`**. All required workflows (Data/Quality/Security/Context) pass.
 
 ## Releases
 
+- **2026-05-19 (Run 62)**: 10 packages cut. Libraries: libtelemetry@v0.1.42 + libutil@v0.1.81 + libsyntheticgen@v0.1.22 + libsyntheticprose@v0.1.27 + libresource@v0.1.112 + libgraph@v0.1.72→v0.1.73 (recovery) + libvector@v0.1.91→v0.1.92 (recovery). Services: svcgraph@v0.1.70 + svctrace@v0.1.43→v0.1.44 (recovery) + svcvector@v0.1.123→v0.1.124 (recovery). **npm 10/10 SUCCESS** (6 first-pass + 4 recovery). 4 stranded tags retained from first pass (libgraph@v0.1.72, libvector@v0.1.91, svctrace@v0.1.43, svcvector@v0.1.123) per protocol. Race cause: smoke test resolves deps from npm before its own publish step lands; parallel sibling publishes lose the race.
 - **2026-05-18 (Run 61)**: 6 packages cut. landmark@v0.1.19 + summit@v0.1.21 + guide@v0.1.41 + outpost@v3.0.4 + map@v0.15.48 + pathway@v0.25.60. **npm 6/6 SUCCESS**. Brew: landmark+summit+guide+map ✓; outpost brew FAIL (cdhash carry-forward); pathway brew FAIL (`@forwardimpact/map` bundle-resolution regression, unchanged from run-59).
 - **2026-05-18 (Run 59)**: 5 packages cut. libskill@v5.4.0 (minor) + map@v0.15.47 + pathway@v0.25.59 + landmark@v0.1.18 + svcmap@v0.1.2. **npm 5/5 SUCCESS**. Brew: landmark+map ✓, **pathway brew FAIL** (`@forwardimpact/map` missing from bundle — regression vs run-54 pathway@v0.25.57 success).
 - **2026-05-17 (Run 56, prior instance)**: 17 packages tagged + **17/17 npm publishes SUCCESS** under refreshed NPM_TOKEN. Recovers 16 stranded run-54 tags + adds guide@v0.1.40.
@@ -69,8 +71,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-61: 6**; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-61: 1**; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5; run-87: 0; run-83: 5); `approvals_recorded_per_run` (**run-61: 1**; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-62: 10 (6 first-pass + 4 recovery)**; run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-62: 0**; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5); `approvals_recorded_per_run` (**run-62: 0**; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
 
