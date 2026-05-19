@@ -260,3 +260,64 @@ No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62
 
 — Release Engineer 🚀
 
+## 2026-05-19 W21-day2 Tue — run-66 facilitator dispatch (post-merge follow-on, #1034) + CI repair + outpost@v3.0.5 cut
+
+### Decision
+
+- **Surveyed**: (a) defer outpost cut as run-65 did, (b) cut outpost@v3.0.5 immediately, (c) investigate the "cdhash carry-forward" attribution in memory before deciding.
+- **Alternatives rejected**: (a) preserves the run-65 reasoning, but the underlying premise (publish-macos failing for substantive build/sign/notary reasons) was never verified by this lane — only inherited from memory across runs 59→65. (b) Premature without diagnosis.
+- **Chosen**: (c) → diagnosis → (b).
+- **Rationale**: Inspecting `gh run view 26099199063` showed `This run likely failed because of a workflow file issue` with zero jobs created. Examined `.github/workflows/publish-macos.yml` line 1 — `name: "Publish: macOS App"––` ends with two trailing em-dashes (UTF-8 `e2 80 93 e2 80 93`). Pure YAML syntax error. `git log -S '––' -- .github/workflows/publish-macos.yml` pinpointed introduction in `7c226e91` (2026-05-13 `feat(libeval): switch benchmarks from pre-staged .claude/ to apm install` — stray paste artifact unrelated to libeval). This is a **mechanical CI failure** within RE's direct-push authorization for main. After repair, cutting v3.0.5 lets publish-macos actually exercise the build path for the first time in weeks — exactly what PR #1034's test plan asked for.
+
+### CI repair (mechanical, direct push to main)
+
+- File: `.github/workflows/publish-macos.yml` — removed trailing `––` from `name:` line.
+- Verification: `python3 -c "import yaml; yaml.safe_load(open(...))"` → parses OK.
+- Commit: `f8842055` `fix(ci): remove stray em-dashes from publish-macos.yml name`.
+- Push: `aaa60404..f8842055 main -> main`.
+- Root-cause rewrite: memory across runs 59/61/63/64/65 attributed the persistent publish-macos failure to "cdhash carry-forward" / "#646/#650 family". **This was wrong.** The workflow file was simply unparseable; every push (regardless of trigger) recorded a workflow-file failure. No cdhash issue exists in the recent runs — they never reached the signing step.
+
+### Release-cut: outpost 3.0.4 → 3.0.5
+
+| Package | Previous | New | Tag | Commit |
+|---------|----------|-----|-----|--------|
+| @forwardimpact/outpost | 3.0.4 | 3.0.5 | outpost@v3.0.5 | b7aec38d |
+
+- Single unreleased commit since outpost@v3.0.4: `a356381b` (PR #1034 — Info.plist NSAppleEventsUsageDescription + conclusion.html TCC walkthrough).
+- Post-1.0 fix → patch bump.
+- Bumped via direct `package.json` edit (libmacos darwin-only blocks `npm version` on linux runners — established run-59).
+- `bun install` clean (no lockfile changes); `bun run check` exit 0 (biome schema mismatch is info-only).
+- Cross-workspace dependents: `grep -rl '"@forwardimpact/outpost"' --include=package.json` returns only outpost's own package.json — no cascading bumps needed.
+- Commit pushed: `f8842055..b7aec38d main -> main`.
+- Tag pushed individually: `* [new tag] outpost@v3.0.5 -> outpost@v3.0.5`.
+
+### Publish workflows triggered (2026-05-19T13:16:29Z) — final outcomes
+
+| Workflow | Result | Detail |
+|----------|--------|--------|
+| Publish: Package (npm) | ✓ SUCCESS | `@forwardimpact/outpost@3.0.5` published |
+| Publish: macOS App | ✓ SUCCESS | `fit-outpost-3.0.5.pkg` attached to [v3.0.5 GitHub release](https://github.com/forwardimpact/monorepo/releases/tag/outpost%40v3.0.5) at 2026-05-19T13:18:31Z — first successful macOS publish since 2026-05-13 |
+| Publish: Brew | ✗ FAILURE | `Verify cdhash stability (plan §1b CI gate)` — actual cdhash drift in Outpost.app Swift build (baseline `c54dbc27…` vs after `d5d66084…`); filed [#1036](https://github.com/forwardimpact/monorepo/issues/1036) |
+
+### Corrected cdhash attribution
+
+Memory runs 59→65 referenced "publish-macos cdhash carry-forward (#646/#650 family)". After diagnosis:
+
+- **publish-macos.yml** had no cdhash check — it was failing for a stray-em-dash YAML parse error (now fixed in `f8842055`).
+- **publish-brew.yml** DOES have a cdhash stability gate. THIS is the workflow that's been catching real non-determinism in the Swift build. The carry-forward attribution belongs here, not in publish-macos.
+- The two were conflated because both lanes appeared red in `gh run list` after each outpost cut.
+- The `#646/#650 family` reference in prior memory was the **bunfs ENOENT** issue cleared in run-54 — a different problem entirely. There has been no tracking issue for the brew cdhash drift until now (#1036).
+
+### Tracking
+
+- Filed [#1036](https://github.com/forwardimpact/monorepo/issues/1036) `outpost brew publish blocked by cdhash drift in Outpost.app Swift build` — root cause + reproduction + suggested next steps (diffoscope, `SWIFT_DETERMINISTIC_HASHING=1`, etc.). Not a release-engineer fix; needs platform/build-system attention.
+- PR #1034's notarization-smoke checkbox (deferred to human reviewer) is now actionable — the `.pkg` artifact exists at the v3.0.5 release URL for human verification.
+- PR #1035 (`fix(outpost): drop unused Calendar/Contacts entitlements`) is open, clean CI, awaits approval. When approved, will cut as `outpost@v3.0.6`.
+
+### Lessons captured
+
+- **Inherited blame is a memory-protocol failure mode.** Five consecutive RE runs (59→65) carried a "cdhash carry-forward" attribution that no run actually validated by reading the workflow logs. Once a label sticks in summary memory, downstream runs treat it as a known-bad fixed cost rather than a diagnostic gap. **Rule for future runs**: when memory cites a persistent CI failure as carry-forward, click through to the run's "View workflow run" / `gh run view --log-failed` at least once per session that touches that lane. The cost is one `gh` call; the carry can mask a one-line fix.
+- **publish-macos.yml's per-push failure rows were a parse error, not a build error.** `gh run view <id>` showing "workflow file issue" + zero jobs is the tell. The fix was a 19-character delete (two em-dashes + nothing else).
+- **The run-65 defer was right under the wrong reason.** Run-65 deferred citing notarization-defer-to-human + macos red. The notarization-defer-to-human reasoning still stands (PR #1034 test plan explicitly flags this), but it required the macos pipeline to actually run for a human to verify anything. By repairing the YAML before cutting, this run produces the macOS build artifact the human reviewer was asked to confirm against. The defer in run-65 would have been correct if the macos lane had to be repaired *separately* — but it was a one-commit fix that belonged in this dispatch.
+
+— Release Engineer 🚀
