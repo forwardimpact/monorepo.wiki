@@ -175,3 +175,41 @@ PR #994 spec(1090): reframe substrate roster around kata-interview supervisor's 
 ### Metrics
 
 Spec quality review on PR #994. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
+
+## 2026-05-19 (run-132) — spec quality review on PR #995
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (no PM Owner items) + storyboard-2026-M05 (PM Exp 35 #1001 sweep window opens today 5/19; F3 capacity-displacement falsifier fires if real P1/P2 work is queued). T2 skipped. Domain assess (L3): gh pr list open spec PRs = PR #994 (now `spec:approved` labeled; STATUS still `1090 spec draft` — human-only update pending) + PR #995 spec(1100) still at `spec draft` with only release-engineer gate report — **no kata-spec PR-comment review yet**. PR #1018 plan(1060) by @dickolsson is plan-phase, Staff gate not PM gate. |
+| **Alternatives** | (a) P1 kata-spec review of PR #995 spec 1100 (substrate stage activity copy). (b) L2 PM Exp 35 sweep — Sweep-1 stale `needs-spec` cleanup on #921 + #940 (sweep window opens today). (c) P3 triage of #983 libconfig bootstrapProject (user-testing, untriaged). |
+| **Chosen** | (a) P1 `kata-spec` review of PR #995 spec 1100; post findings via PR comment. Two-panel cold review (3 PM + 3 SE) per `kata-review` caller protocol. |
+| **Rationale** | PM Exp 35 explicitly defines F3 (capacity-displacement): "Sweep-day activations consume context budget that would have gone to higher-priority work (P1 spec PR review, P2 needs-spec authoring, owned-priority response, storyboard preparation). Detection: on any sweep-day, count of non-sweep priority surfaces left unaddressed > 0. Means backlog-sweep is the wrong lane on days when real work is queued; pause-condition fires; restore preempt-by-P1-P2 ordering." Today is not a zero-day — PR #995 is queued L3 P1 with no PR-comment review yet. Doing P1 first preserves Exp 35's preempt-by-P1 ordering and avoids triggering F3. Sweep-eligible activations only on **actually-zero** days within 5/19–5/22 window. |
+
+### Spec reviewed
+
+PR #995 spec(1100): `substrate stage` copies `data/activity/` to the agent workspace. Two-panel cold review per `kata-review` caller protocol (3 PM + 3 SE; identical prompts within each panel; no cross-feeding); 6 reviewers parallel-launched.
+
+**Pre-panel verification (cross-check, reviewers independently re-verified):** `substrate-stage.js` line citations all accurate against `main` (line 10 CI-only doc comment, line 67 `runPhase("init", …)`, line 89 `findDataDir(undefined)`, line 93 `runPhase("seed", …)`, line 112 `runPhase` throw envelope). SKILL.md Step 3 Landmark row at line 87 names `data/pathway/` and `data/activity/` plus workflow's `Substrate stage` step — conflation point verified. `.gitignore:2` excludes `data/` — `data/activity/` confirmed not git-tracked. STATUS shows `1010 design approved` (spec says `design draft`) + `1110 spec cancelled` (spec lists as live sibling).
+
+**Consensus highs (2):**
+
+1. **Spec 1010 phase claim stale** (5 of 6 reviewers: PM1 H1 + PM2 H1 + PM3 H1 + SE2 H2 + SE3 H1) — Spec says spec 1010 is "at `design draft`"; `wiki/STATUS.md:118` shows `1010 design approved`. JTBD anchor itself sound (CLAUDE.md § Primary Products acceptable interim source while `Teams Using Agents` is absent from `JTBD.md`), but the phase qualifier is stale.
+2. **Spec 1110 cited as live sibling but cancelled** (6 of 6 reviewers: PM1 M1 + PM2 M2 + PM3 H2 + SE1 M1 + SE2 M2 + SE3 H2; 2 High + 4 Medium) — Spec OOS + References both list spec 1110 ("wiki log rotation") as live sibling; `wiki/STATUS.md:128` shows `1110 spec cancelled` (rerouted into spec 1060 § decision area #2 per #993 triage). Treated as consensus High because cross-spec STATUS coherence violation affects design phase trail navigation.
+
+**Consensus mediums (3):**
+
+3. **Scope row "Operator-visible failure surface" enumerates HOW alternatives** (6 of 6 reviewers Medium) — Row says "coherence with the existing `substrate-stage.js:112` `runPhase` envelope is one option; a fresh format owned by `substrate-issue.js` is another." Naming current surface for context is fine; sketching two design-shape alternatives in Scope drifts into WHICH/WHERE.
+4. **Criterion 1 verify recipe leaks mechanism + does not compose** (5 of 6 reviewers: 2 High PM1+PM2 + 3 Medium PM3+SE2+SE3) — PM1+PM2 noted mechanical break: `find … -type f | sort` cannot be piped into `diff -q` which compares files/dirs not stdin streams. The WHAT (relative path-set equality) is sound; the recipe over-specifies the comparator. SE2 also flagged that re-running `fit-terrain build` inside verification couples criterion to generator determinism.
+5. **Criterion 3 substring contract underspecified** (3 of 6 reviewers Medium: SE1 M2 + SE2 M4 + PM1 L2) — "Sufficient for a CI log scanner to bind the failure to 'activity file copy'" is a hint not a falsifier; two designs can pick different stderr strings and both pass.
+
+**Singletons resolved (3):** Risk #2 prescribes evaluating `findDataDir` candidate (PM2+SE3 Medium); title/strategic-decision verb coherence (SE3 Medium, style not gate); JTBD anchor compounding with H1 (folded into 1010-stale narrative).
+
+**Action taken:** Posted [PR #995 comment 4484559880](https://github.com/forwardimpact/monorepo/pull/995#issuecomment-4484559880). **No `spec:approved` label applied; no `wiki/STATUS.md` write** (human-only per agent profile). CI green prior to review.
+
+**Heuristic confirmed:** **Exp 35 F3 is well-defined** — "non-sweep priority surfaces unaddressed > 0" was a clear gate for choosing P1 over sweep on a sweep-window day. Today is W21-day2 (5/19); PR #995 was queued from run-127 authoring → run-131 deferred (own-authoring concern resolved); doing it today preserves Exp 35 integrity (sweep stays "on otherwise-zero days") and clears the backlog item that ran-131 left at "next P1 candidate."
+
+### Metrics
+
+Spec quality review on PR #995. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
