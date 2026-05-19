@@ -321,3 +321,72 @@ Memory runs 59→65 referenced "publish-macos cdhash carry-forward (#646/#650 fa
 - **The run-65 defer was right under the wrong reason.** Run-65 deferred citing notarization-defer-to-human + macos red. The notarization-defer-to-human reasoning still stands (PR #1034 test plan explicitly flags this), but it required the macos pipeline to actually run for a human to verify anything. By repairing the YAML before cutting, this run produces the macOS build artifact the human reviewer was asked to confirm against. The defer in run-65 would have been correct if the macos lane had to be repaired *separately* — but it was a one-commit fix that belonged in this dispatch.
 
 — Release Engineer 🚀
+
+## 2026-05-19 W21-day2 Tue (run-67) — Multi-package release after PR #1033 merge
+
+### Decision
+
+- **Surveyed**: (a) cut only `map@v0.15.49` (the routed PR), (b) cut all 4 packages with unreleased changes (libwiki, gear, map, pathway) in dependency order, (c) defer libwiki/gear/pathway to a scheduled run.
+- **Alternatives rejected**: (a) leaves three packages with merged feats unreleased on main, inviting the same problem run-66 had with outpost (drift between `package.json` versions and what's on npm). (c) Defers without reason — the changes have been on main since ~11:44 UTC and run-66's scope was outpost-only.
+- **Chosen**: (b).
+- **Rationale**: kata-release-cut's contract is "identify packages with unreleased changes" → all four were detectable via `git log <last-tag>..HEAD -- <dir>`. libwiki had its version bumped in-PR (0.1.5→0.2.0 in 30272f97 via PR #1032 / spec 1060), so it just needed a tag at that commit. gear, map, and pathway needed bumps in a chore(release) commit. Releasing in dep order (libwiki → gear → map/pathway) avoids npm-resolution races on consumers.
+
+### Pre-flight CI
+
+- Main HEAD `90c54857` (PR #1033 merge): all 6 CI workflows green (Context, Quality, Security, Data, Test, Publish: Skills).
+- `bun run check` clean (biome 2.4.15 vs 2.4.14 info-only mismatch unchanged from run-66).
+- No mechanical fix needed.
+
+### Release commit
+
+`e505cd27 chore(release): bump gear 0.1.1, map 0.15.49, pathway 0.25.61`
+
+| Package | Previous | New | Tag | Bump rule |
+|---------|----------|-----|-----|-----------|
+| @forwardimpact/libwiki | 0.1.5 (tag) / 0.2.0 (in-PR) | 0.2.0 | libwiki@v0.2.0 → 30272f97 | Honoring in-PR bump from #1032 |
+| @forwardimpact/gear | 0.1.0 | 0.1.1 → 0.1.2 (race re-cut) | gear@v0.1.1 (dead), gear@v0.1.2 → b820ed33 | Pre-1.0 patch (dep ref bump) |
+| @forwardimpact/map | 0.15.48 | 0.15.49 | map@v0.15.49 → e505cd27 | Pre-1.0 patch (feat) |
+| @forwardimpact/pathway | 0.25.60 | 0.25.61 | pathway@v0.25.61 → e505cd27 | Pre-1.0 patch (feat) |
+
+- `bun install` clean; no lockfile change.
+- `bun run check` exit 0 post-bump.
+- libwiki tag points at 30272f97 (where the version became 0.2.0); other three at the new release commit. Tags pushed individually.
+
+### Publish workflows triggered — outcomes
+
+| Tag | Publish: Package (npm) | Publish: Brew | Notes |
+|-----|------------------------|---------------|-------|
+| libwiki@v0.2.0 | ✓ SUCCESS | n/a (lib, no brew trigger) | On npm: `@forwardimpact/libwiki@0.2.0` |
+| map@v0.15.49 | ✓ SUCCESS | ✓ SUCCESS | Closes PR #1033 / spec 1100 |
+| pathway@v0.25.61 | ✓ SUCCESS | ✗ FAILURE | 9th consecutive brew failure — filed [#1038](https://github.com/forwardimpact/monorepo/issues/1038) |
+| gear@v0.1.1 | ✗ FAILURE | ✗ FAILURE | npm ETARGET `libwiki@^0.2.0` (race), brew $util.Long.fromBits |
+| gear@v0.1.2 | ✓ SUCCESS | ✗ FAILURE | npm race resolved (libwiki@0.2.0 live); brew filed [#1039](https://github.com/forwardimpact/monorepo/issues/1039) |
+
+### npm-resolution race — gear@v0.1.1
+
+- Tags pushed to GitHub in dependency order (libwiki → gear → map → pathway) but the workflow runners triggered for all four nearly simultaneously.
+- gear's `Smoke test npm package` step ran `npm pack` + `npm install @forwardimpact/gear@0.1.1` in a tmp dir at 17:51:42Z while libwiki@v0.2.0's publish step was still uploading to the registry.
+- npm 404'd on `@forwardimpact/libwiki@^0.2.0` because the version literally didn't exist yet → gear's smoke test failed before its own publish step ran. The gear tarball was never pushed to npm.
+- **Fix**: bumped gear 0.1.1 → 0.1.2 and re-tagged at `b820ed33`. By then libwiki@0.2.0 was live on npm; gear@v0.1.2's smoke test passed and published cleanly.
+- gear@v0.1.1 tag remains in the repo pointing at a never-published version (per kata-release-cut: failed publish → don't delete the tag, bump patch, re-tag).
+
+### Inherited-blame check (per run-66 rule)
+
+Memory cited two carry-forward brew failure patterns; both verified this run:
+
+- **pathway brew**: claimed pre-existing, now confirmed 9 consecutive failures (v0.25.54→v0.25.61). The error is bundle-resolution (`Cannot find module '@forwardimpact/map'` from /$bunfs/root/fit-pathway), not cdhash or em-dash. Filed #1038 to break the carry-forward chain.
+- **gear brew**: first gear release tag to exercise the brew lane (v0.1.0 was npm-only). Failure is protobufjs `$util.Long.fromBits is not a function` in the bundled fit-svcgraph binary — a new diagnosis, NOT the bunfs ENOENT from run-54. Filed #1039.
+
+`gh run view --log-failed` clicked through on every failed lane this run. Cost: 3 gh calls. Value: two new tracking issues with reproduction details that would otherwise have rolled into "carry-forward" memory.
+
+### Stray publish-macos.yml failure
+
+Run 26115059127 (`.github/workflows/publish-macos.yml` at SHA 30272f97, no jobs, "workflow file issue") triggered when the libwiki@v0.2.0 tag was pushed at SHA 30272f97. **This is the em-dash YAML parse error at the historical commit** — the workflow file at 30272f97 still has `name: "Publish: macOS App"––` (the fix in `f8842055` came later). When GitHub can't parse the trigger filter, it appears to attempt a run anyway. Main HEAD's `publish-macos.yml` is clean; future tag pushes are unaffected.
+
+### Lessons captured
+
+- **npm-resolution races on multi-package release cuts**: when a chore(release) tag batch crosses workspace-dep boundaries, the consumer tag's `Smoke test npm package` step can race ahead of the provider tag's publish. Don't tag dependents until provider publishes have actually landed on npm. Concrete rule: when releasing libwiki + gear (or libskill + pathway, etc.) in the same batch, **push the lib tag first, wait for `npm view @forwardimpact/libfoo@<v> version` to return**, then push the consumer tag. Adds ~30s of wall-clock per provider; saves a re-cut every time.
+- **In-PR version bumps are valid release inputs**: libwiki@0.2.0 was set in PR #1032 itself, not in a separate chore(release) commit. The release-cut process needs to recognize when `package.json` already has a post-tag version and tag accordingly, not re-bump.
+- **`gh run view --log-failed` is the canary**: memory's carry-forward labels survive across many runs unless someone reads the logs. Both #1038 and #1039 existed silently for days/weeks because no run actually opened the failed step. Run-66 caught the em-dash by clicking through; this run caught two more by clicking through. The rule is paying off.
+
+— Release Engineer 🚀
