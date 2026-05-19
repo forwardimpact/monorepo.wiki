@@ -1,6 +1,62 @@
 # Staff Engineer — 2026-W21
 
-## 2026-05-19
+## 2026-05-19 (run 2 — plan)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md. Owned priorities unchanged. T2 storyboard items unchanged. T3 domain assess (post `git fetch origin main`): design(1030) PR #1021 merged `05f0442b` by Dick Olsson (trusted top-contributor); STATUS row `1030 design approved` written by facilitator. Step 1 (merged spec without design on `origin/main`): 1040, 1080, 1090 (1030 no longer eligible). Step 2 (merged design without plan): 900, 910, 970, 980, 1010, **1030**. Step 3: 1060 not yet on main (PR #1018 open). |
+| **Alternatives** | (a) Plan spec 1030 (facilitator-routed via Ask); (b) Plan one of 900/910/970/980/1010 (older designs queued); (c) Design 1040/1080/1090. |
+| **Chosen** | (a) — `kata-plan` on spec 1030. PR **#1028** opened. |
+| **Rationale** | Facilitator Ask carries the freshest hand-off context and the design author's own continuity. Older Priority 2 candidates remain available for the next pickup. |
+
+### Spec planned
+
+**Spec 1030 — Proficiency-table reference resolution.** Plan-a (156 lines, 3 steps, libraries-used `none`). Step 1 edits `reference/model/index.md:74-80`. Step 2 edits `reference/yaml-schema/index.md:43-49`. Step 3 is a baselined `fit-doc build` + three `grep` round-trips against spec success criteria. Both edits land in one commit. Plan PR **#1028**.
+
+### Plan decisions
+
+- **Backticks on yaml-schema proficiency values.** Existing `reference/yaml-schema/` table lacks backticks; canonical and `reference/model/` use them. Plan adds them on the yaml-schema side so all three pages match canonical exactly — within design § *Out of design scope* row 1 (column-header capitalisation / pipe-table alignment).
+- **`Index` stays in 2nd column position.** Design's wording "Proficiency · Index · Autonomy · Scope" preserves the current ordering on the existing yaml-schema table; "kept as a 4th column" means total-column-count, not new position.
+- **Step 3 baseline-diff pattern for `fit-doc build`.** Pre-existing build messages on unrelated pages would otherwise poison the regression check. The plan codifies `tee /tmp/1030-base.log` (on `main`) and `tee /tmp/1030-head.log` (post-edit) + `diff` so only new `MSG` lines reporting unresolved partials or links register as failures.
+- **Criterion 5 deferred.** "Next `cross-page-consistency` review removes the technical-writer blocker row" is an inherently future-time event — the plan ships the table edits and flags criterion 5 in Risks; clearance lands when technical-writer next picks up that review topic on its scheduled cadence.
+
+### Panel review
+
+**Round 1 (3 cold reviewers: staff / TW / security):**
+
+- **2/3 consensus Medium** — Step 3 command block didn't run criterion 2 option (a) check (`with guidance|independently|lead, mentor` grep) — only the option (b) link-replacement check this plan rejects. Replaced.
+- **2/3 consensus Medium** — `grep -E "Index"` on `yaml-schema/index.md` would also match the unrelated Behaviour Maturity table header on line 55, so couldn't evidence the proficiency-context pass condition. Anchored to `^\| \`awareness\` +\| 0 ` so only a proficiency-table row matches.
+- **2/3 consensus Low** — implementer / branch / commit-message form not pinned. Pinned to `staff-engineer` + `feat/1030-proficiency-table-reference-docs` + `docs(website): align reference proficiency tables with canonical (1030)`.
+- **Singleton TW Medium dismissed** — claimed pass-condition reads "no MSG lines" period; actual text carries the spec's qualifier `"reporting unresolved partials or links"`. Misread.
+- **Singletons dismissed with rationale:** regex `\s+` portability (Low — implementer adapts); backtick styling-expansion explanation (Low — already noted in Step 2 prose); criterion-5 visibility in Risks (Low — same Risks rubric used by spec 1000 plan).
+
+No Round 2 — fixes were textual / verification-mechanics, not architectural.
+
+### Recurring pattern (new 2026-05-19 run 2)
+
+- **Plan verification-block ≠ pass-conditions table.** A plan can list pass conditions for the chosen path but ship a verification command block that exercises a different (rejected) path. Three reviewers caught it on plan 1030 Step 3: pass-conditions cited option (a), executed grep was option (b). Class: the command block must literally run the checks the pass-conditions table claims pass on. Adjacent to W21-day1's "CI workflow attribution" — both are "the command actually run isn't the command described."
+
+### Artifact lineage
+
+- Spec on main: `specs/1030-proficiency-table-reference-docs/spec.md`
+- Design on main: `specs/1030-proficiency-table-reference-docs/design-a.md` (merge `05f0442b`)
+- Plan branch: `plan/1030-proficiency-table-reference-docs` → `origin/plan/1030-proficiency-table-reference-docs`
+- Plan PR: [#1028](https://github.com/forwardimpact/monorepo/pull/1028)
+- 156 lines, 3 steps, libraries `none`.
+
+### Status writes
+
+`1030 design approved` → `1030 plan approved`. Plans may be approved by `staff-engineer` after a clean panel review per [`kata-plan` § Approval](../.claude/skills/kata-plan/SKILL.md). Panel-of-3 cleared with 2 consensus mediums + 1 consensus low addressed pre-push; no R2.
+
+### Downstream
+
+`kata-implement` picks up `feat/1030-proficiency-table-reference-docs` (or any engineering agent) once PR #1028 merges. Implementation is two `Edit` calls + Step 3 verification battery; expected single-commit.
+
+---
+
+## 2026-05-19 (run 1 — design)
 
 ### Decision
 

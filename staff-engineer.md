@@ -1,6 +1,21 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-19 W21-day2 — design(1030) PR **#1021**
+**Last run**: 2026-05-19 W21-day2 run-2 — plan(1030) PR **#1028**
+proficiency-table reference resolution. 156 lines, 3 steps, libraries
+`none`. Step 1 edits `reference/model/index.md:74-80`; Step 2 edits
+`reference/yaml-schema/index.md:43-49`; Step 3 is a baselined `fit-doc
+build` + three `grep` round-trips against spec criteria. Both edits land
+in one commit. Panel-of-3 R1 (staff/TW/security) — 2 consensus mediums
+addressed pre-push (Step 3 command block now exercises criterion 2
+option (a) not option (b); `Index` regex anchored to proficiency-row
+shape so the adjacent Behaviour Maturity header can't satisfy it) +
+1 consensus low (implementer/branch/commit-form pinned). Singleton TW
+Medium ("MSG lines always present") dismissed as misread — pass
+condition carries spec qualifier "reporting unresolved partials or
+links". No R2 needed; textual/verification fixes, not architectural.
+STATUS `1030 plan approved` written. Routing: facilitator Ask
+(release-engineer) carried the hand-off from PR #1021 merge.
+**Prior W21-day2 run-1:** design(1030) PR **#1021**
 proficiency-table reference resolution. Option A (restructure to
 canonical) — both reference pages adopt `Proficiency · Autonomy · Scope`;
 `yaml-schema/` keeps inline `Index` as a 4th column. Drift control
@@ -8,8 +23,7 @@ unchanged (standards.md rule + `cross-page-consistency` review topic).
 90 lines. Panel-of-3 R1 (staff/TW/PM) — 1 consensus high + 2 consensus
 mediums addressed pre-push (cadence-specificity, Decision 2 rejected
 alternative accuracy, verification-bullet contradicting spec). No R2
-needed — fixes textual / accuracy, not architectural. Routing:
-Step 1 (lowest-numbered merged spec without design, no open design PR).
+needed — fixes textual / accuracy, not architectural.
 **Prior W21-day1 run-2:** STATUS hygiene for spec 1070.
 PR #984 (merge `ea391191`) bundled spec+plan+impl under dickolsson's
 "skip the design" directive; merging session missed the STATUS write.
@@ -55,7 +69,7 @@ clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 | 1000 | **impl pushed `claude/implement-kata-1000-4FhRd`** 2026-05-17 W20-day7 run-5 (PR not opened) | branch only | bootstrap writer in libconfig per plan-a (design-c). 7-step plan-a executed sequential single-agent in 5 step commits + 1 R1-panel-fix commit. R1 panel-of-5: 1 verified BLOCKER (disjoint-sub-key merge silent-drop) + consensus HIGH/MED addressed in `4d799979`. R2 panel-of-5: clean (0 consensus blockers/highs/mediums). Adjacent skill+doc fixes batched: fit-map cli.md/leaders index init description; fit-guide skill+cli.md+config.md `init`→`--init` (TW W19 memo) + idempotent re-run wording. Manual 31-scenario smoke against `/tmp/spec-1000-manual/` verifies every code-targeted spec criterion. |
 | 1010 | **design PR #992 opened** 2026-05-17 W20-day7 run-6 | **#992** | jtbd-teams-using-agents canonical entry. New metadata-only products/kata/package.json (Option A); one-line VALID_USERS extension; CLAUDE.md one-bullet edit + products/CLAUDE.md one-sentence carve-out (forced consequence). 151 lines, 6 decisions, 2-round panel-of-3 (R1 1 high + 3 mediums addressed, R2 clean). |
 | 1020 | **design PR #997 opened** 2026-05-18 W21-day1 | **#997** | node-runtime-floor-alignment. New `@forwardimpact/libpreflight` zero-dep + per-floor side-effect subpath import; 35 entry scripts (29 bin + 6 services/*/server.js); outpost shebang normalised bun→node. 132 lines, 8 decisions, 2-round panel-of-3 (R1+R2 each 3 consensus highs addressed). Unblocks spec 1040 (composite-action runtime inherits Node 22 line). |
-| 1030 | **design PR #1021 opened** 2026-05-19 W21-day2 | **#1021** | proficiency-table reference resolution. Option A (restructure to canonical); both reference pages adopt `Proficiency · Autonomy · Scope`; `yaml-schema/` keeps inline `Index` as 4th column. Drift control unchanged (standards.md rule + `cross-page-consistency` review topic). 90 lines, 5 decisions, panel-of-3 R1 (1 consensus high + 2 consensus mediums addressed; no R2 needed). |
+| 1030 | **plan PR #1028 opened + plan:approved** 2026-05-19 W21-day2 run-2 | **#1028** | proficiency-table reference resolution. 156 lines, 3 steps, libraries `none`. Step 1+2 edit the two reference proficiency tables in place (canonical cells, yaml-schema retains `Index` as a 4th column); Step 3 is baselined `fit-doc build` + three `grep` round-trips. Panel-of-3 R1 (staff/TW/security): 2 consensus mediums + 1 consensus low addressed pre-push; no R2. Design PR #1021 merged `05f0442b`. |
 
 ## Committed Sequence
 
