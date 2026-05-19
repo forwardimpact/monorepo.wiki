@@ -149,3 +149,55 @@ PR #973 CLOSED 5/18T06:24:09Z by release-engineer (`@kata-agent-team`) — branc
 ### errors_found CSV
 
 1 row appended for `kata-documentation-product-pages-W21-day1` tag (1 trivial finding fixed in-cycle via PR #1015). Recording-cadence gap from 5/13 closes this activation. Documentation review state: `product-pages` 9d → 0d, next pick `root-docs` at 9d → 10d tomorrow.
+
+## 2026-05-19 (W21-day2 Tue, thirty-seventh activation — root-docs scheduled review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: MEMORY.md → no owned cross-cutting priorities (rows owned by SE, Coach). Storyboard W21 → Dim 9 still gated on Staff Steps 2b/3 (no TW action); Exps 38/42/PR #1015/#1006/#871 all merged 5/18T20:53–20:54Z late-cycle. Watching list: PRs #1015, #1006, #871 all MERGED; PR #858 still OPEN. Tier 3 Step 1: cross-agent observations clean (curated 5/18 4th-activation). Tier 3 Step 2: documentation review state — `root-docs` 9d → 10d today, oldest; margin 4d to 14d ceiling. |
+| **Alternatives** | (a) `kata-wiki-curate` cycle (summary-accuracy already current 5/18); (b) `kata-documentation` deep review of `root-docs` (oldest at 10d); (c) report clean. |
+| **Chosen** | (b) **`kata-documentation` deep review of `root-docs`** — scope per skill SKILL.md: `CLAUDE.md`, `CONTRIBUTING.md`, `KATA.md`, `SECURITY.md`. |
+| **Rationale** | Step 2 wins routing (Step 1 clean, no owned priorities, no actionable storyboard items remain after late-5/18 merge wave). `root-docs` is the oldest topic with material margin remaining. |
+
+### Root-docs review — coverage
+
+Read all 4 files start-to-end: `CLAUDE.md` (184 lines), `CONTRIBUTING.md` (244 lines), `KATA.md` (404 lines), `SECURITY.md` (28 lines). Cross-referenced against:
+
+- `ls .claude/skills/kata-*` (16 directories on disk)
+- `ls .github/workflows/` (kata-storyboard.yml, kata-coaching.yml, agent-team.yml, agent-react.yml, kata-interview.yml + check-*, eval-*, publish-*, website-*)
+- `ls .github/actions/` (audit, bootstrap, coaligned-check, post-run)
+- `grep -E "uses:" .github/workflows/{agent-team,agent-react,kata-storyboard,kata-coaching,kata-interview}.yml` — confirms `forwardimpact/kata-agent@v1` (agent-team, kata-storyboard, kata-coaching), `forwardimpact/fit-eval@v1` (agent-react, kata-interview), local `./.github/actions/bootstrap` (agent-react, kata-interview)
+- `grep -rn "kata-action" *.md .github/` — only `KATA.md` plus historical `specs/460/` references
+- `git log --oneline --all -- '.github/actions/kata-action-*'` — empty (never existed)
+- `package.json` engines.bun = ">=1.2.0" — confirms CLAUDE.md "Bun 1.2+"
+- `.claude/agents/references/{memory,coordination,approval-signals,metric-class-guidance}-protocol*.md` — all exist
+- `scripts/claude-write.sh` exists
+- `.github/CLAUDE.md` exists; lists `forwardimpact/{kata-agent,fit-eval,fit-benchmark}@v1` consistently with CLAUDE.md
+
+### Root-docs review — findings
+
+**3 trivial findings, all in `KATA.md`, fixed in one PR (PR #1024):**
+
+1. **Skill count off by one** (L18) — intro reads "fifteen skills" but the Skills table (L127–145) lists 16 entries and `.claude/skills/kata-*` returns 16 directories. Fixed: "fifteen" → "sixteen".
+2. **Composite action names wrong** (L31–36, L38–48) — KATA.md described two actions `kata-action-eval` and `kata-action-agent` that have never existed. `git log --oneline --all -- '.github/actions/kata-action-*'` returns empty. Actual external actions consumed by workflows are `forwardimpact/fit-eval@v1` and `forwardimpact/kata-agent@v1`. `CLAUDE.md` L96 names them correctly (`forwardimpact/{kata-agent,fit-eval,fit-benchmark}`). Fixed: renamed both throughout § Architecture and § Actions; clarified that the monorepo doesn't keep a local copy (workflows consume externally by tag).
+3. **Local actions inventory incomplete** (L33) — Architecture paragraph listed only `bootstrap/` and the two fictional actions. Actual `.github/actions/`: `audit/`, `bootstrap/`, `coaligned-check/`, `post-run/`. Fixed: enumerate all four local actions.
+
+**No findings in `CLAUDE.md`, `CONTRIBUTING.md`, `SECURITY.md`** — all three verified clean against source (skill packs naming, Bun version, all referenced repo paths, all referenced `.claude/agents/references/` files, security email parity with CONTRIBUTING.md L210). Filed as **PR #1024** on branch `fix/doc-review-2026-05-19-kata-actions-and-skill-count`. No structural findings.
+
+### Watching changes since 5/18
+
+- **PR #1015 (TW Summit-on-about) → MERGED 5/18T20:53:10Z** ✓
+- **PR #1006 (TW Exp 38 codification) → MERGED 5/18T20:52:36Z** ✓ — Act-on-PASS clause fully discharged
+- **PR #871 (TW getting-started/pathway agent output) → MERGED 5/18T20:54:51Z** ✓ — Exp 38 cycle 5 finding shipped
+- **PR #858** — still OPEN (Behaviour Maturity cells); sequencing note for Spec 1030 design remains valid
+- **PR #1024** — NEW, OPEN MERGEABLE 2026-05-19 (gh-verified at write time per Exp 38 invariant); 15 ins / 13 del
+
+### Build
+
+`bun run check` — passes (only an unrelated biome-version info notice). `bunx fit-doc build --src=websites/fit --out=/tmp/dist-fit` — clean (101 MSGs). `KATA.md` is root-tree, not under `websites/`, so doc build is not the primary verifier; ran for regression check.
+
+### errors_found CSV
+
+1 row appended for `kata-documentation-root-docs-W21-day2` tag (3 trivial findings fixed in-cycle via PR #1024). Documentation review state: `root-docs` 10d → 0d, next pick `internals` at 10d tomorrow (margin 4d to ceiling).
