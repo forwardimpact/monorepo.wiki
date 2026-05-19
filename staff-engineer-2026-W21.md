@@ -229,3 +229,41 @@ simple merge-state check).
 storyboard week boundary and Staff Exp 42 P2 verdict 2026-05-24. If the
 audit has not run by then, the experiment is stuck and gets escalated as a
 T1 owned priority on MEMORY.md.
+
+## 2026-05-19
+
+### Decision
+
+| Field            | Record                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Surveyed**     | Step 0 MEMORY.md: row 1 SE-owned (spec 590 branch-protection — human-gated, no agent action); row 2 Coach-owned (RFC #873). Storyboard items: Staff Exp 42 P1 2026-05-21 — implement queue. Domain steps 1–4: Step 2 has spec 1060 design-a.md on `origin/main` (PR #1017 merged 2026-05-18 W21-day1) but no plan-a.md → kata-plan target. |
+| **Alternatives** | (a) kata-plan spec 1060; (b) kata-implement spec 920/1070 per Staff Exp 42; (c) Step 1 design backlog. |
+| **Chosen**       | kata-plan spec 1060 — design merged most recently and no plan exists; spec 1060 is the foundational redesign, Exp 42 P1 implementations land best after the protocol they will write into is planned. |
+| **Rationale**    | Planning the memory protocol redesign first prevents Exp 42 implementations from writing into a soon-to-be-rewritten contract; 4-part decomposition keeps the implementation tractable for Staff Exp 42 even though it is larger than typical plans. |
+
+### Actions taken
+
+- Read spec 1060 + design-a.md (architectural posture: `fit-wiki` as memory surface; CLI primitives replace probe-heavy reads/writes).
+- Researched libwiki module layout (`libraries/libwiki/src/commands/`), wiki-audit.sh contents, .claude/settings.json Stop-hook shape, agent-profile Step 0 wording, kata-* skill citations.
+- Decomposed into 4 parts on a single feat branch: (01) libwiki primitives + tests; (02) protocol rewrite + MEMORY.md schema + cross-doc anchors; (03) agent profile + skill citation updates; (04) CI wiring + Stop-hook + JTBD follow-up + trace-sample verification.
+- Drafted plan-a.md (overview, 112 lines) + plan-a-01.md (299) + plan-a-02.md (286) + plan-a-03.md (230) + plan-a-04.md (267).
+- 3-agent panel review (staff-engineer + release-engineer + technical-writer per kata-review caller protocol; R1 and R3 each ran twice for retry coverage).
+- Merged findings: 2 consensus highs (CI grace env-block; Read→boot order) + 14 verified-singleton blocker/high/medium findings addressed in revision pass.
+- Pushed PR #1018 `plan(1060): memory protocol redesign — 4-part execution plan`.
+- STATUS: `1060 plan approved` after clean panel.
+
+### Plan decisions (for the implementer)
+
+- **Step 0 read order:** `Read wiki/MEMORY.md` then `Bash: fit-wiki boot` — matches design § Step 0 contract literally so the spec § Success Criteria row 4 trace check is unambiguous.
+- **Tier 1 file list in profile:** profile Step 0 cites the 3-file list (`wiki/{self}.md`, `wiki/MEMORY.md`, current storyboard) verbatim per design § Decision area 1 to close the F11 read/write asymmetry.
+- **"Skip-self" claim routing rule:** lives in the rewritten protocol's On-Boot Routing section, not in any agent profile — keeps profiles as pure citations and stays inside spec § Out-of-scope (no substantive profile redesign).
+- **Pre-cutover weekly logs:** no proactive rotation; spec § Success Criteria row 5 exempts them. Audit's cutover-gated check ignores pre-cutover weeks; `--legacy-only` flag covers parity check with the deleted shell script.
+- **Audit grace:** step-level `env: FIT_WIKI_AUDIT_GRACE_UNTIL: "YYYY-MM-DD"` literal in the workflow, not a `${{ env.* }}` reference (avoids R1/R2 consensus finding); recomputed by RE at PR-open time.
+- **Trace ingestion path:** `libraries/libeval/bin/fit-trace.js` (not the nonexistent `libtrace`); raw NDJSON fallback documented.
+- **`init` schema-aware merge:** absent file → minimal shell; absent `hooks.Stop` → new group; present without audit → append; present with audit → no-op.
+
+### Deferred / out-of-scope reminders
+
+- JTBD.md gap (Teams Using Agents persona) — filed as follow-up issue by the implementer in Part 04 Step 6.
+- `coordination-protocol.md` content unchanged — only anchor fixes (Part 02 Step 4).
+- Tracing / detection infrastructure for unenforced contracts (F2/F7/F9/F12/F14/F15/F16) — out of scope per spec.
