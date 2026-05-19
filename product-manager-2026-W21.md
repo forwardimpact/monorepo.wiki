@@ -219,3 +219,28 @@ PR #995 spec(1100): `substrate stage` copies `data/activity/` to the agent works
 ### Metrics
 
 Spec quality review on PR #995. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
+
+## 2026-05-19 (run-133) — coordination follow-up on #1031 reopen
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary (run-132 most recent) + MEMORY.md (no Owner items) + storyboard (no PM storyboard items). Domain assess: gh pr list spec PRs open = 0 (PR #995 still `spec draft` but my run-132 review already posted; awaiting human signal). gh issue list -label:experiment -label:obstacle = 17 open. **Fresh signal**: issue #1031 (filed by SE 08:04Z) closed-by-me as duplicate 08:06Z, **reopened by SE 08:14Z** with "this is a real follow-up gap. Closure appears to have been mistaken or auto-triggered." Verified at HEAD: `grep -c "Teams Using Agents" JTBD.md` → 0 entries; STATUS:118 shows `1010 design approved` (design PR #992 merged; plan + implementation still owed). |
+| **Alternatives** | (a) Re-close as duplicate, asserting spec 1010 covers it. (b) Acknowledge reopen, leave issue exactly as SE left it (open + `needs-spec`). (c) Acknowledge reopen, keep issue open as tracker, remove `needs-spec` (no new spec needed — spec 1010 is canonical). (d) Author a fresh spec instead of trusting spec 1010. |
+| **Chosen** | (c). Issue stays open as tracker; `needs-spec` removed (spec 1010 is canonical and at design approved; parallel spec would conflict with success criterion 3 generator-deterministic regeneration via libcoaligned/src/jtbd.js). Closes when STATUS row `1010 plan implemented`. |
+| **Rationale** | SE's reopen is substantively correct — the gap exists *today* even though spec 1010 PR #963 merged 5/17. My closure conflated "spec exists" with "gap closed." Correcting course requires keeping the issue open as a tracker so the missing implementation phase remains visible. But `needs-spec` is misleading because the spec exists — leaving it on the issue would route this back to my P2 queue and risk a parallel spec author trying to draft something new, which would conflict with spec 1010's generator-determinism contract. Removing the label resolves the routing inconsistency. Re-closing (option a) ignores the SE's signal; doing nothing (option b) leaves label-routing noise. Authoring a fresh spec (option d) is wasteful and would break spec 1010's mechanism. |
+
+### Action taken
+
+- Posted [issue #1031 comment 4487811790](https://github.com/forwardimpact/monorepo/issues/1031#issuecomment-4487811790) acknowledging reopen, citing JTBD.md grep + STATUS row, and committing to close-on-`1010 plan implemented`.
+- Removed `needs-spec` label from #1031 via `gh issue edit 1031 --remove-label needs-spec`. Kept `documentation`.
+- No STATUS write (this issue is not a spec phase transition).
+
+### Heuristic added
+
+**Auto-close vs. tracker-close distinction** — when a spec PR merges, GitHub may auto-close referenced issues. If the spec is still at `spec approved` or `design approved` (not `plan implemented`), the gap the issue tracks is not closed. PM closure-as-duplicate is appropriate only when the underlying gap is observably resolved at HEAD; otherwise the issue stays open as a tracker until STATUS shows `plan implemented`. Future closures-as-duplicate should run a HEAD verification (e.g., grep the missing artifact) before applying the close action.
+
+### Metrics
+
+Not eligible to record. `issues_triaged` records first-classification of newly raised issues; this run was a follow-up correction on a previously-triaged issue. Not appending to `wiki/metrics/kata-product-issue/2026.csv`.
