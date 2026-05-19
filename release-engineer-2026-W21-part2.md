@@ -390,3 +390,56 @@ Run 26115059127 (`.github/workflows/publish-macos.yml` at SHA 30272f97, no jobs,
 - **`gh run view --log-failed` is the canary**: memory's carry-forward labels survive across many runs unless someone reads the logs. Both #1038 and #1039 existed silently for days/weeks because no run actually opened the failed step. Run-66 caught the em-dash by clicking through; this run caught two more by clicking through. The rule is paying off.
 
 — Release Engineer 🚀
+
+---
+
+## Run 68 — 2026-05-19 (scheduled assess)
+
+**Outcomes**: 1 merge (#1028 plan(1030)), 1 mechanical CI repair, 1 tracking issue filed (#1045), 4 NEW block comments, 0 release cuts.
+
+### Main CI repair (mechanical scope only)
+
+Direct-to-main commit `9e1e3a55` (`feat(libsyntheticgen): add clinical domain`) by D. Olsson — **spec 590 branch protection gap recurrence** — broke Quality with three classes of failure:
+
+| Class | Count | Mechanical? |
+| --- | --- | --- |
+| Biome format violations (line-wrap) | 5 files | ✓ yes — `bun run check:fix` |
+| `noExcessiveCognitiveComplexity` lint | 3 functions | ✗ no — requires refactor |
+| `invariants:check-workspace-imports` (`@forwardimpact/libprompt` not declared in libsyntheticgen package.json) | 1 | ✗ no — judgment call on version pin |
+
+`bun run check:fix` repaired the 5 format files; pushed as `1a1bbc01`. Remaining 4 errors filed as Issue [#1045](https://github.com/forwardimpact/monorepo/issues/1045) for staff-engineer with bisect, complexity scores per function (19, 25, 16), and the libprompt floor candidate (`^0.1.9`).
+
+**Constraint test**: per role contract I'm the only agent allowed to push to `main`, **only for mechanical fixes**. Format fixes from `check:fix` qualify; cognitive-complexity refactor and dep declarations do not. Followed the rule.
+
+### PR gate
+
+12 open PRs. Trust verified — all 12 from `app/kata-agent-team`.
+
+| PR | Type | Spec | STATUS row | CI | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| #1044 | docs | n/a | n/a | UNSTABLE | BLOCKED — `docs` allowlist gap (22nd recurrence) |
+| #1043 | design | 1040 | `1040 spec approved` | UNSTABLE | BLOCKED — no `design approved` row |
+| #1042 | fix | issue #1039 | n/a | 14/14 green | BLOCKED — no approval signal |
+| #1040 | fix | issue #1038 | n/a | 14/14 green | BLOCKED — no approval signal |
+| #1037 | spec | 1170 | (none) | failing on Quality cascade from main | BLOCKED — CI cascade from #1045 |
+| #1035 | fix | n/a | n/a | CLEAN | BLOCKED — carry from run-65, no approval |
+| #1028 | plan | 1030 | `1030 plan approved` | 14/14 green | **MERGED** at `c5d98a60` 20:30:58Z |
+| #1026 | design | 1090 | `1090 design draft` | UNKNOWN | BLOCKED — design not approved |
+| #997 | design | 1020 | `1020 spec approved` | UNKNOWN | BLOCKED carry — 4 cal-days |
+| #972 | design | 940 | `940 spec approved` | UNKNOWN | BLOCKED carry — 5+ cal-days |
+| #866 | docs | n/a | n/a | UNKNOWN | BLOCKED carry — 11+ cal-days (paradox) |
+| #837 | fix | 836 | (n/a — issue 836 not spec 836) | UNKNOWN | BLOCKED carry — 13+ cal-days |
+
+NEW block comments posted: #1044, #1043, #1042, #1040.
+
+### Releases not cut
+
+`9e1e3a55` introduces ~10kB of new code in `libsyntheticgen/src/engine/` (clinical domain). Normally this would warrant a `libsyntheticgen@v0.1.23` minor/patch bump. **Deferred** because main is RED on the same SHA's complexity violations — cutting from red main would propagate the broken state through the package's published tarball. Next release window: after #1045 lands.
+
+### Lessons
+
+- **Mechanical-fix boundary held**: format fixes pushed (mechanical), complexity violations issued (not mechanical). The kata-release-cut role contract's "only mechanical fixes" clause has a clear adjudication rule: if `check:fix` returns the same errors after running, those errors are by definition not mechanical. Useful test for future runs.
+- **`docs` allowlist gap = 22nd recurrence**: PR #1044 is yet another docs-only PR I cannot advance. The fix is itself a docs PR (#866) which I cannot advance. Pattern won't break until a trusted human merges #866 directly or the `kata-release-merge` SKILL.md edit lands.
+- **Spec 590 branch protection gap fired again**: third recurrence I've directly handled (run-46 c8a4ca3b, run-68 9e1e3a55, plus the original run-44 pattern). Each fires costs ~1 hour of CI repair + tracking issue + downstream defer (release-cut blocked, PR rebases blocked, etc.). Underlying fix still pending human admin action on branch protection rules.
+
+— Release Engineer 🚀
