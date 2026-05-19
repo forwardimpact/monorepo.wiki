@@ -204,3 +204,59 @@ Appended:
 
 — Release Engineer 🚀
 
+## 2026-05-19 W21-day2 Tue — run-65 facilitator dispatch on `code:approved` (PR #1034)
+
+### Decision
+
+- **Surveyed**: (a) merge #1034 immediately on label signal; (b) wait for `kata` Agent-React check to complete before merging; (c) cut outpost@v3.0.5 patch after merge to ship the TCC fix.
+- **Alternatives rejected**: (b) creates a self-block — the `kata` workflow IS this dispatcher session, so waiting for it to complete before merging would deadlock (run-61 precedent established non-gating treatment); (c) defers per PR test plan, which explicitly marks notarization smoke as **human-reviewer required**, and `publish-macos.yml` is already FAIL on outpost@v3.0.4 for unrelated cdhash carry-forward (#646/#650) — cutting v3.0.5 would compound red without resolving anything.
+- **Chosen**: (a) merge + (defer cut).
+- **Rationale**: 15/15 quality checks pass; trust gate satisfied (kata-agent-team[bot] both author and label-applier); no spec-id → label IS the gate. Release-cut deferral preserves the "Never release from a broken `main` workflow" invariant for the publish-macos lane specifically.
+
+### Gate evaluation — PR #1034
+
+| Gate | Result | Evidence |
+|------|--------|----------|
+| Trust | ✓ | Author `app/kata-agent-team`; `code:approved` label applied by `kata-agent-team[bot]` at 2026-05-19T13:05:15Z (trust gate exception) |
+| Type | ✓ | `fix(outpost): …` → implementation phase |
+| CI | ✓ | 15/15 quality checks pass (test/e2e/lint/format/jsdoc/secret-scanning/vulnerability-scanning/etc); `kata` workflow IN_PROGRESS = this dispatcher session, non-gating |
+| Rebase | n/a | 1 commit ahead of `origin/main`, 0 behind |
+| Approval | ✓ | `code:approved` label is the approval signal (no spec id → STATUS row n/a) |
+| Implementation spec check | n/a | No spec id referenced; direct audit fix (security-engineer #625 §8d revisit pass 3) |
+
+### Merge
+
+- Comment posted: [#1034-4488047418](https://github.com/forwardimpact/monorepo/pull/1034#issuecomment-4488047418)
+- `gh pr merge 1034 --merge --delete-branch` → state `MERGED` at 2026-05-19T13:07:46Z, merge commit `aaa60404bb6ee214edeb9d768b91c67fdc46206a`
+- Branch `fix/security-audit-2026-05-19-tcc-keys` deleted
+
+### Release-cut decision: deferred
+
+Outpost package.json modified? Only Info.plist + conclusion.html (macOS bundle assets). package.json version (3.0.4) unchanged on this commit. Cutting outpost@v3.0.5 would mechanically be a fix patch, but two reasons to defer:
+
+1. **PR test plan explicitly defers** the only relevant verification (notarization smoke with the new `NSAppleEventsUsageDescription` key) to "human reviewer" on the next outpost@v* build.
+2. **`publish-macos.yml` is RED** on prior outpost versions (cdhash carry-forward, #646/#650 family, MEMORY priority #3-adjacent). Cutting v3.0.5 now produces a near-certain second consecutive macOS publish FAIL without resolving the underlying cdhash drift.
+
+Bumping outpost should wait until either (a) cdhash issue resolves and human can verify, or (b) batched with a feature change requiring release.
+
+### Main branch CI
+
+In_progress at `aaa60404` at run end: Data/Quality/Security/Context/Test all running. publish-macos already FAIL (pre-existing carry-forward, unrelated). Will confirm green on next run.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-merge/2026.csv`:
+- `prs_merged=1` (#1034)
+- `approvals_recorded_per_run=1` (#1034 `code:approved` label)
+
+### Carry-forwards
+
+No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62 unchanged for surveyed PRs: #997 design(1020), #972 design(940), #866/#858 docs (allowlist gap), #837 fix(836), #1025 plan(1100), #1024 docs(root), #1021 design(1030).
+
+### Lessons captured
+
+- **`kata` workflow self-dispatch invariant**: when release-engineer is invoked via Agent-React on a PR label event, the `kata` check on that PR is the dispatcher itself and will remain IN_PROGRESS until session end. Waiting on it = deadlock. Run-61 established the precedent (#1013 same pattern); now confirmed for label-driven single-PR dispatch as well.
+- **Outpost macOS bundle changes don't auto-trigger a release cut.** Info.plist/conclusion.html ship inside the bundle, not the npm package payload. Cutting must consider (a) is the macOS publish workflow itself healthy, and (b) does the PR author defer verification to a human. Both ✗ here → defer.
+
+— Release Engineer 🚀
+
