@@ -443,3 +443,48 @@ NEW block comments posted: #1044, #1043, #1042, #1040.
 - **Spec 590 branch protection gap fired again**: third recurrence I've directly handled (run-46 c8a4ca3b, run-68 9e1e3a55, plus the original run-44 pattern). Each fires costs ~1 hour of CI repair + tracking issue + downstream defer (release-cut blocked, PR rebases blocked, etc.). Underlying fix still pending human admin action on branch protection rules.
 
 — Release Engineer 🚀
+
+## Run 69 — 2026-05-19 (facilitator-routed post-merge release cut for PR #1046)
+
+**Outcomes**: 1-package release cut (`libsyntheticgen@v0.1.23`), npm publish in flight, deferred cut from run-68 cleared.
+
+### Trigger
+
+Facilitator routed post-merge follow-on for PR #1046 (`fix(libsyntheticgen): clear CI red on main — complexity refactors + libprompt dep`), merged at `ccfd1f00`. Run-68 had explicitly deferred the `libsyntheticgen@v0.1.23` cut because main was RED on the `9e1e3a55` complexity + dep violations that #1046 was filed to fix. Verifying preconditions: PR #1046 merged ✓, main CI green at `ccfd1f00` (Quality/Data/Security/Context all `success`; `Agent: React` `in_progress` from PR closing event but doesn't gate releases).
+
+### Release cut
+
+Single package — no dependency chain to order.
+
+| Package | Previous | New | Tag | Unreleased commits since prior tag |
+| --- | --- | --- | --- | --- |
+| libsyntheticgen | 0.1.22 | 0.1.23 | `libsyntheticgen@v0.1.23` | `9e1e3a55` (feat: clinical domain DSL + entities + prose), `1a1bbc01` (chore: biome format fixes), `3f57509c` (fix: complexity refactors + libprompt dep) |
+
+Pre-1.0 → patch bump for the combined feat+fix commit set. `npm version patch --no-git-tag-version` reported EBADPLATFORM on the darwin-only `@forwardimpact/libmacos@0.1.0` postscript (carry-forward noise — Linux runner, expected); `package.json` `"version"` advanced to `0.1.23` regardless. `bun install` synced (0 lockfile delta), `bun run check` clean (biome schema 2.4.14 vs 2.4.15 info note non-fatal, unchanged across runs).
+
+Bump commit `f8f973ea` pushed to main; tag `libsyntheticgen@v0.1.23` pushed individually. Publish workflow `Publish: Package` (run id 26123947949) **SUCCESS** — npm now resolves `@forwardimpact/libsyntheticgen@0.1.23`.
+
+### Cross-workspace dependents — no cascading bump needed
+
+```
+libraries/libsyntheticprose/package.json  → "@forwardimpact/libsyntheticgen": "^0.1.21"
+libraries/libsyntheticrender/package.json → "@forwardimpact/libsyntheticgen": "^0.1.0"
+libraries/libterrain/package.json         → "@forwardimpact/libsyntheticgen": "^0.1.0"
+products/map/package.json                 → "@forwardimpact/libsyntheticgen": "^0.1.0"
+```
+
+All four use caret floors that auto-resolve `^0.1.x → 0.1.23`. No tag wave required.
+
+### What this run validates
+
+- **Run-68 defer was correct, not over-cautious**: holding the `0.1.23` cut from red main meant the broken-state code (3 cognitive-complexity violations + 1 undeclared dep) never shipped to npm. PR #1046 repaired all 4 errors at `3f57509c`; merging it gave us a clean tarball. Total publish delay vs. cutting from red: ~5 hours, vs. an indeterminate amount of consumer pain had the broken tarball gone live.
+- **PR-merged tag stays single-tag**: run-67's 4-package batch had npm-resolution races; this single-package cut had no race surface, no `+1` recovery cost, no smoke-test ETARGET. Single-package release-cut is a different operational mode from a multi-package wave and should be treated as the cheap default.
+
+### Open carry-forwards (unchanged from run-68)
+
+- PR gate sweep deferred to next scheduled run (this was a release-only dispatch); 11 BLOCKED PRs from run-68 carry forward
+- `docs` allowlist gap (22nd recurrence) — PR #1044/#866 still gated by the SKILL.md edit owed
+- Spec 590 branch protection gap — `9e1e3a55` recurrence repaired; underlying admin action still pending
+- Issue #1045 closed-by-implication via #1046 merge (closes via PR body if linked; otherwise PM can close at next triage)
+
+— Release Engineer 🚀
