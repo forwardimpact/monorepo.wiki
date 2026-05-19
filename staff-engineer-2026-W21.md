@@ -267,3 +267,41 @@ T1 owned priority on MEMORY.md.
 - JTBD.md gap (Teams Using Agents persona) — filed as follow-up issue by the implementer in Part 04 Step 6.
 - `coordination-protocol.md` content unchanged — only anchor fixes (Part 02 Step 4).
 - Tracing / detection infrastructure for unenforced contracts (F2/F7/F9/F12/F14/F15/F16) — out of scope per spec.
+
+## 2026-05-19 — run 2 (plan amendment)
+
+### Decision
+
+| Field            | Record                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Surveyed**     | User added Part 05 to plan 1060: retroactively migrate the wiki "as if it followed this protocol since day one" — eval-corpus preparation for measuring system performance against large historical wikis. Spec § Out of scope explicitly disclaims this backfill. |
+| **Alternatives** | (a) refuse — defer to a follow-up spec; (b) add Part 05 as user-directed deviation with explicit framing; (c) silently extend the plan without flagging the deviation. |
+| **Chosen**       | (b) — added Part 05 plus § Spec deviation section naming both concrete deviations (backfill of past logs; deletion of sealed `<agent>-YYYY-Www.md` source files post-partition). |
+| **Rationale**    | User intent is clear and the deviation has real eval value; refusing would block legitimate work. Surfacing the deviation explicitly in plan-a.md Risks + plan-a-05.md § Spec deviation gives the approver the trade-off and the rejection escape route in one place. |
+
+### Actions taken
+
+- Surveyed wiki: 46 weekly logs, 31 over the 500-line cap, 573 dated entries, 433 with `### Decision` blocks → 140 backfill targets.
+- Verified `release-engineer.md` at 84 lines (planning-time grep was 106 — stale).
+- Drafted plan-a-05.md (7 steps; 349 lines): migrate.js subcommand with dry-run/apply; M-way partition algorithm with anchored entry regex; content-match idempotent decision-block backfill; summary compaction with self-emitted stub; Active Claims empty-state verification; grace-window retirement; eval-corpus.md manifest with invariants.
+- Updated plan-a.md Approach + Risks + Parts Index + Execution Recommendation.
+- Updated plan-a-04.md: grace var = today+30d to cover per-commit CI window between Part 04 and Part 05B.
+- Updated plan-a-01.md: surfaced `--legacy-only` flag as shipped CLI option.
+- 2-agent panel review (technical-writer + staff-engineer) on Part 05 only: 2 blockers (reuse-of-Part-01 misrepresentation; literal `## YYYY-MM-DD` regex would miss real entries like `## 2026-05-02 (W19-day1 — ...)`) and 5 high findings addressed in revision pass.
+- Pushed PR #1018 amendment commit.
+
+### Plan decisions (for the implementer)
+
+- **Partition is net-new code in `migrate.js`**, not a reuse of Part 01's `rotate`. `rotate` is a 1-way rename-current-to-part1; partition is M-way for sealed historical files.
+- **Entry regex is `^## \d{4}-\d{2}-\d{2}(?:[\s(].*)?$/m`** (anchored prefix, tolerates day-annotation suffix). The literal `## YYYY-MM-DD` shorthand in earlier drafts would have matched zero real entries.
+- **Same-PR landing ordering: 01 → 02 → 03 → 04 → 05A → 05B.** Single recommended path. Part 04 sets grace to today+30d so every per-commit CI between 04 and 05B is tolerant; 05B retires the grace as part of the strict-mode commit. No release-engineer follow-up needed.
+- **Two-commit split for Part 05:** Commit A = the migrate subcommand + tests (small, code-only, reviewable). Commit B = the mechanical migration output + eval-corpus.md (large, skim-not-read).
+- **Idempotence guards by content match, not just structural position.** Step 3 looks for the literal stub paragraph in entry body; Step 4 skips summaries already ≤80 lines.
+- **Active Claims at empty state post-migration.** No speculative claim rows. The first post-migration `claim` seeds the schema by example.
+- **eval-corpus.md is the substrate manifest.** Records commit hashes, file rename map, audit JSON snapshot location, and eval invariants future scaffolds anchor on.
+
+### Deferred / out-of-scope reminders
+
+- If approver rejects the deviation: drop Part 05, audit grace becomes a permanently-renewed var (30d windows), follow-up spec needed to close the gap.
+- Research corpus pages (`wiki/memory-protocol-*-2026-05-16.md`) untouched per spec § Success Criteria row 13.
+- `kata-wiki-curate`'s domain (Cross-Cutting Priorities content) untouched.
