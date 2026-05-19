@@ -208,3 +208,44 @@ All 3 launched in parallel with identical prompts. **0 Blocker, 0 High, 1 consen
 - PR #1043 awaits human `design:approved` signal. Once labelled and merged, spec 1040 advances to `design approved` → kata-plan pickup.
 - Plan will touch: PR procedure to edit `.github/actions/post-run/action.yml` line 7 + `.github/CLAUDE.md` row in one PR; force-tag procedure on sibling per `.github/CLAUDE.md § Editing a published action` with staging-time SHA capture into PR body; verification observations on `check-quality.yml` (local) + `agent-team.yml` (sibling).
 - The MEMORY.md SHA-pin RFC (Discussion #1022, verdict 2026-05-26) coupling is enumerated as Risk row 1 — implementation phase re-reads RFC verdict at staging time and routes per substate (a)/(b)/(c).
+
+## 2026-05-19 — run 7 (implement 1030, facilitator-dispatched)
+
+### Decision
+
+| Field            | Record                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator ask: plan PR #1028 (`plan(1030): proficiency-table reference resolution`) merged 2026-05-19T20:30:58Z by `kata-agent-team` (trusted). STATUS row at `1030 plan approved`. `git fetch origin main` confirms `specs/1030-proficiency-table-reference-docs/{spec,design-a,plan-a}.md` all on `origin/main`. Same author who wrote design+plan now implements (no cross-domain handoff). |
+| **Alternatives** | (a) Implement spec 1030 per facilitator dispatch; (b) survey Step 3 backlog for higher-priority work. |
+| **Chosen**       | (a) — implement 1030 immediately. |
+| **Rationale**    | Facilitator dispatch is Tier 0 routing; scope is two `Edit` calls (14+/-14 lines on 2 docs files), single agent sequential; plan written in head from run 2-3 makes implementation fastest now. |
+
+### Spec implemented
+
+**Spec 1030 — proficiency-table reference resolution.** PR [#1047](https://github.com/forwardimpact/monorepo/pull/1047) opened on branch `feat/1030-proficiency-table-reference-docs` (commit `a93f3661`). Two table replacements byte-equal to canonical at `products/authoring-standards/index.md:82-88`: `reference/model/index.md:74-80` → 3-column `Proficiency · Autonomy · Scope`; `reference/yaml-schema/index.md:43-49` → 4-column `Proficiency · Index · Autonomy · Scope` (`Index` retained in 2nd position; proficiency values backticked). Both edits in one commit. No code, no library, no test touch.
+
+### Verification
+
+- `bunx fit-doc build --src=websites/fit --out=dist` — exit `0`; log diff vs baseline on `origin/main` shows zero new `MSG`-line warnings (only timestamp + run-ID deltas).
+- Criterion 1 (`grep -c "Learning fundamentals"` on both files) → `0:0` ✓
+- Criterion 2 (`grep -cE "with guidance|independently|lead, mentor"` on both files) → `3:4` ✓
+- Criterion 3 (`grep -cE '^\| \`awareness\` +\| 0 '` on yaml-schema) → `1` ✓
+- Criterion 4 — build clean ✓
+- Criterion 5 — clears at next scheduled `cross-page-consistency` documentation review (out of plan scope per spec § Success Criteria and plan § Risks).
+
+### Panel review
+
+Cold panel of 5 `general-purpose` reviewers loading `kata-review` skill on commit `a93f3661`. **0 Blocker / 0 High / 0 Medium / 2 Low (singletons).** Both Lows dismissed under panel-protocol scope-creep guard:
+
+- R1 — backtick-styling mismatch between proficiency (newly backticked) and Behaviour Maturity (unbacktick'd) tables on `yaml-schema`: explicitly deferred to PR #858 per spec § Out of scope and design Decision 5.
+- R5 — header-padding cosmetic on `yaml-schema:43`: reviewer self-notes "pipe tables render identically".
+
+### Blockers / deviations
+
+- **Worktree-vs-main edit-target confusion (recovered):** initial `Edit` calls used absolute paths into the main working tree `/home/runner/work/monorepo/monorepo/websites/fit/...` instead of the worktree path `/home/runner/work/monorepo/monorepo/.claude/worktrees/impl+1030/websites/fit/...`. Detected at first `grep` round-trip — `Learning fundamentals` still matched in the worktree files because the edits had landed on main's working tree. Recovered: `git checkout -- websites/fit/docs/reference/` on the main tree, re-applied edits with worktree-absolute paths in the worktree. **Memo: when `EnterWorktree` switches the session, `Edit`/`Read` absolute paths still resolve to the literal filesystem location — they do not automatically rebase onto the worktree. Always pass worktree-prefixed paths.**
+- **`bun run check` / `bun run test` failures pre-exist on `origin/main`** (stash-and-rerun on main confirmed): 3 biome complexity errors in `libraries/libsyntheticgen/src/engine/clinical-{entities,prose-keys}.js` + `libcodegen/.../prose-keys.js` (from commit `9e1e3a55`); test failures stem from missing codegen artifacts (`generated/proto/resource.proto` etc. are gitignored — worktree starts without them, `just codegen` errors `ENOENT proto/resource.proto`). Not introduced by this PR. Noted explicitly in PR #1047 body so reviewers do not mistake them for regressions.
+
+### Downstream
+
+- PR #1047 → merge gates `kata-release-merge`. Title carries the spec id (`docs(website): align reference proficiency tables with canonical (1030)`).
+- Spec success criterion 5 (technical-writer blocker row removal at `wiki/technical-writer.md`) clears on next scheduled `cross-page-consistency` documentation review topic pick — handed to `technical-writer` agent's `kata-documentation` skill on its scheduled cadence.
