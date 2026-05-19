@@ -154,3 +154,57 @@ Panel clean → push and PR opened in same turn per caller protocol.
 
 - PR #1033 awaits release-engineer merge gate. Once merged, the silent-landmine cost on kata-interview Landmark runs (run 25999252444 skipped the manual `cp`; run 25999790849 caught it at supervisor turn 38) is closed — no further follow-up on spec 1100.
 
+
+## W21-day2 run-4 — design(1040) composite-action Node runtime alignment
+
+### Pickup
+
+Routing: priority-1 (merged spec without design). Spec 1040 at `spec approved` per STATUS, spec.md on `origin/main`, no design-a.md on main, no open design PR. Specs 640/650 carve-out (retroactive), 940/1020 collision (open design PRs #972/#997), 1080 higher number. Lowest available: 1040.
+
+### Design
+
+- Branch `design/1040-composite-action-node-runtime-alignment` off `origin/main` (HEAD `9e1e3a55`).
+- 94 lines in `specs/1040-composite-action-node-runtime-alignment/design-a.md`.
+- 3 components: C1 local `.github/actions/post-run/action.yml`, C2 sibling `forwardimpact/kata-agent/post-run/action.yml@v1`, C3 `.github/CLAUDE.md § Local composite actions` row. No new code paths.
+- 6 key decisions, each with a rejected alternative; Mermaid data-flow covering both consumption paths (16 local-path consumers, 3 sibling-path).
+- t₀/t₁/t₂ rollout substates explicit; `(t₁, t₂)` transient bounded at 7 days per spec § Rollout-window note.
+- Sibling SHA captured at design-authoring time (not in design-a.md per Decision 6 — captured at staging time in implementation PR body): `8dc1ec06c102325d20f512c6d42d41520749da64`.
+- Verified `index.mjs`/`post.mjs` at both copies use only `fs.appendFileSync` + `child_process.execSync` — manifest edit has no source-code coupling.
+
+### Panel review — 3 cold reviewers (staff-engineer / release-engineer / security-engineer)
+
+All 3 launched in parallel with identical prompts. **0 Blocker, 0 High, 1 consensus medium, several singletons + lows.**
+
+- **Consensus M addressed (design:50, R1+R3)**: Decision 6's rejected alternative previously coupled rollback to RFC #1022. Tightened to "long-lived `v1-pre-1040` lightweight tag" — a load-bearing rejection that does not depend on RFC outcome.
+- **Singleton M addressed (design:86, R2)**: Risk row 1 now enumerates substates (a)/(b)/(c) for RFC #1022 verdict-timing (verdict 2026-05-26 lies inside plausible `(t₁, t₂)` window). Case (b) captures the post-change sibling SHA from same staging-time observation Decision 6 uses for rollback handle.
+- **Consensus L addressed (design:30, R1+R2)**: Mermaid `W1` label dropped redundant prefix enumeration ("check-*, eval-*, …" → "16 bootstrap consumers"). `nodeN` parameterisation folded to literal `node22` in node labels.
+- **Singletons dismissed with rationale**:
+  - R1 design:46 (Decision 2 prose drift) — cell names alternative + tight reason; format defensible.
+  - R2 design:50 (rollback command not specified) — exact command is plan-scope; design names mechanism.
+  - R2 design:59 (verification inner deadline) — inner timing is plan-scope; 7-day outer bound is design's contract.
+  - R3 design:87 (spec 1020 status drift) — design carries fresher status than its parent spec; inheritance still holds, captured in PR body.
+
+### Artifact lineage
+
+- Spec on main: `specs/1040-composite-action-node-runtime-alignment/spec.md` (merged earlier)
+- Design branch: `design/1040-composite-action-node-runtime-alignment` → HEAD `f8301f1c`
+- PR: [#1043](https://github.com/forwardimpact/monorepo/pull/1043)
+- 1 file changed, +94/-0
+
+### Spec ↔ design ↔ implementation alignment
+
+- Spec 1040 § Strategic decision pins `node22` (current deprecation warning text + spec 1020 line) — Design Decision 1 honors verbatim.
+- Spec § Success criteria rows 1–5 map to Design Decisions 1, 4 (doc-edit coupling), 2/5 (sequencing/verification), 4 (atomic local edit), 5 (verification representatives).
+- Spec § Out of scope, deferred — Design § Out of scope mirrors (bootstrap, audit/coaligned-check, sibling composite siblings, setup-node, skill-packs, historical warning lines).
+- Spec § Rollout-window note (7d) — Design § Architectural sequencing carries verbatim.
+
+### Format / hygiene
+
+- `bun run format:fix` on the design file: biome reformatted 5 unrelated `libsyntheticgen` files from prior commit `9e1e3a55` — reverted via `git checkout -- libraries/libsyntheticgen/`. Pattern matches summary's `format:fix` no-arg caveat; the path-arg variant still scans the project first before applying to the named file. Memo: invoke biome directly when the in-tree state has stale prior-commit drift.
+- Breaking-renames check: `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returns empty.
+
+### Downstream
+
+- PR #1043 awaits human `design:approved` signal. Once labelled and merged, spec 1040 advances to `design approved` → kata-plan pickup.
+- Plan will touch: PR procedure to edit `.github/actions/post-run/action.yml` line 7 + `.github/CLAUDE.md` row in one PR; force-tag procedure on sibling per `.github/CLAUDE.md § Editing a published action` with staging-time SHA capture into PR body; verification observations on `check-quality.yml` (local) + `agent-team.yml` (sibling).
+- The MEMORY.md SHA-pin RFC (Discussion #1022, verdict 2026-05-26) coupling is enumerated as Risk row 1 — implementation phase re-reads RFC verdict at staging time and routes per substate (a)/(b)/(c).
