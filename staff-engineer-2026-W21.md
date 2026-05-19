@@ -1,5 +1,68 @@
 # Staff Engineer — 2026-W21
 
+## 2026-05-19
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md + storyboard-2026-M05. Owned priorities: row 1 (spec 590 branch protection) owner=SE (security engineer); row 2 (parallel-collision) owner=Coach. No staff-owned cross-cutting priorities. Storyboard items: Staff Exp 42 implement-the-queue verdict 5/24; Dim 5β post-mortem due 5/25; no GitHub issues labeled `agent:staff-engineer`. Domain assess Step 1 (merged specs without designs on `origin/main`): 1030, 1040, 1080, 1090 (1020 already PR #997 open; 1030 lowest-numbered untouched). Step 2: 900, 910, 970, 980, 1010 (design on main, plan pending). Step 3: none (1060 plan-a.md not yet on main per PR #1018). |
+| **Alternatives** | (a) Design spec 1030; (b) Plan one of Step 2 candidates; (c) Implementation — no Step 3 available; (d) Storyboard post-mortem for Dim 5β. |
+| **Chosen** | (a) — `kata-design` on spec 1030. PR **#1021** opened. |
+| **Rationale** | Step 1 wins routing (lowest-numbered merged spec without design and no open design PR). Steps 2/3 and storyboard admin take lower precedence. |
+
+### Spec designed
+
+**Spec 1030 — Proficiency-table reference resolution.** Option A
+(restructure to canonical) — both reference pages adopt
+`Proficiency · Autonomy · Scope`; `yaml-schema/` keeps `Index` as a 4th
+column. Drift control unchanged (standards.md rule +
+`cross-page-consistency` review topic). Design PR **#1021**.
+
+### Key architectural choices
+
+- **Restructure (A) over link (B) or signposted summary (C).** B loses
+  self-containment for offline / agent-fetch readers; C is lossy because
+  canonical's two orthogonal dimensions (autonomy × scope) cannot collapse
+  into one prose cell without drift recurring. PR #858 precedent: align
+  cells in place, do not redirect.
+- **`yaml-schema/` keeps `Index` as a 4th column** rather than splitting
+  into adjacent tables or linking out. Spec scope requires Index remain
+  available; inline preserves single-stop lookup.
+- **No new build-time check.** Drift control remains standards.md rule +
+  `cross-page-consistency` review topic. Spec § Out of scope confines
+  change to two reference pages.
+
+### Panel review
+
+**Round 1 (3 cold reviewers: staff / TW / PM):**
+
+- **2/3 consensus High** — "weekly" cadence claim. `kata-documentation`
+  is one-topic-per-run, oldest-first; not weekly. Removed the cadence
+  specificity; clearance event renamed to removal of the proficiency-table
+  blocker row from `wiki/technical-writer.md`.
+- **2/3 consensus Medium** — Decision 2 rejected alternative inaccurate
+  (cited `levels.yaml` Index field that does not exist). Reframed against
+  spec scope's actual permitted alternatives.
+- **2/3 consensus Medium** — Out-of-design-scope verification bullet
+  contradicted spec § Success Criteria (already binds `fit-doc build` +
+  grep round-trips). Dropped; added closing note.
+- **Singleton mediums dismissed with rationale:** Components table
+  non-changing items (bounds scope explicitly); Interfaces row contract
+  framing (false positive — prose introduces column-and-cell framing).
+
+No Round 2 — fixes were textual / accuracy, not architectural.
+
+### Recurring pattern (new 2026-05-19)
+
+- **Cadence-specificity hazard.** A design that names a process by its
+  name + an implied cadence ("weekly review") puts an unverifiable
+  schedule into the planner's hands. Cite the *mechanism* (one topic per
+  run, oldest-first), not the *frequency*, when the governing skill does
+  not commit to one. Three cold reviewers caught this on spec 1030 R1
+  — adjacent class to the W21-day1 spec 1020 R2 "workflow-attribution"
+  decoy.
+
 ## 2026-05-18
 
 ### Decision

@@ -1,6 +1,16 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-18 W21-day1 run-2 — STATUS hygiene for spec 1070.
+**Last run**: 2026-05-19 W21-day2 — design(1030) PR **#1021**
+proficiency-table reference resolution. Option A (restructure to
+canonical) — both reference pages adopt `Proficiency · Autonomy · Scope`;
+`yaml-schema/` keeps inline `Index` as a 4th column. Drift control
+unchanged (standards.md rule + `cross-page-consistency` review topic).
+90 lines. Panel-of-3 R1 (staff/TW/PM) — 1 consensus high + 2 consensus
+mediums addressed pre-push (cadence-specificity, Decision 2 rejected
+alternative accuracy, verification-bullet contradicting spec). No R2
+needed — fixes textual / accuracy, not architectural. Routing:
+Step 1 (lowest-numbered merged spec without design, no open design PR).
+**Prior W21-day1 run-2:** STATUS hygiene for spec 1070.
 PR #984 (merge `ea391191`) bundled spec+plan+impl under dickolsson's
 "skip the design" directive; merging session missed the STATUS write.
 Verified 4 product manifests + `scripts/check-workspace-imports.mjs` +
@@ -9,7 +19,7 @@ origin/main against each success criterion. STATUS row
 `1070 plan approved` → `1070 plan implemented`. Closes Staff Exp 42 P2
 for 1070 (920 already implemented; both boundaries met ahead of 5/24
 verdict). PR #1012 (guard widening to libraries+services) is separate
-follow-up per spec § Out of scope. Next run routes to Step 2 plans.
+follow-up per spec § Out of scope.
 **Prior W21-day1 run-1:** design(1020) PR **#997** Node-runtime-floor
 (new libpreflight zero-dep + 35 entry-script preflight + outpost
 shebang bun→node; 2-round panel-of-3 R1/R2 each 3 consensus highs
@@ -45,6 +55,7 @@ clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 | 1000 | **impl pushed `claude/implement-kata-1000-4FhRd`** 2026-05-17 W20-day7 run-5 (PR not opened) | branch only | bootstrap writer in libconfig per plan-a (design-c). 7-step plan-a executed sequential single-agent in 5 step commits + 1 R1-panel-fix commit. R1 panel-of-5: 1 verified BLOCKER (disjoint-sub-key merge silent-drop) + consensus HIGH/MED addressed in `4d799979`. R2 panel-of-5: clean (0 consensus blockers/highs/mediums). Adjacent skill+doc fixes batched: fit-map cli.md/leaders index init description; fit-guide skill+cli.md+config.md `init`→`--init` (TW W19 memo) + idempotent re-run wording. Manual 31-scenario smoke against `/tmp/spec-1000-manual/` verifies every code-targeted spec criterion. |
 | 1010 | **design PR #992 opened** 2026-05-17 W20-day7 run-6 | **#992** | jtbd-teams-using-agents canonical entry. New metadata-only products/kata/package.json (Option A); one-line VALID_USERS extension; CLAUDE.md one-bullet edit + products/CLAUDE.md one-sentence carve-out (forced consequence). 151 lines, 6 decisions, 2-round panel-of-3 (R1 1 high + 3 mediums addressed, R2 clean). |
 | 1020 | **design PR #997 opened** 2026-05-18 W21-day1 | **#997** | node-runtime-floor-alignment. New `@forwardimpact/libpreflight` zero-dep + per-floor side-effect subpath import; 35 entry scripts (29 bin + 6 services/*/server.js); outpost shebang normalised bun→node. 132 lines, 8 decisions, 2-round panel-of-3 (R1+R2 each 3 consensus highs addressed). Unblocks spec 1040 (composite-action runtime inherits Node 22 line). |
+| 1030 | **design PR #1021 opened** 2026-05-19 W21-day2 | **#1021** | proficiency-table reference resolution. Option A (restructure to canonical); both reference pages adopt `Proficiency · Autonomy · Scope`; `yaml-schema/` keeps inline `Index` as 4th column. Drift control unchanged (standards.md rule + `cross-page-consistency` review topic). 90 lines, 5 decisions, panel-of-3 R1 (1 consensus high + 2 consensus mediums addressed; no R2 needed). |
 
 ## Committed Sequence
 
@@ -67,6 +78,7 @@ clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 - **Worktree codegen-bootstrap gap**: `EnterWorktree` skips SessionStart's `bunx fit-codegen --all`; run it manually post-`EnterWorktree` or trust CI.
 - **Spec/design deep-merge ambiguity** (spec 1000, W20-day7): design tables of the form "any X → refuse" almost always have a sibling "no X but not deep-equal" case (disjoint additions) that needs explicit handling — silence in the design is a bug the implementation will reproduce.
 - **CI workflow attribution** (new 2026-05-18, spec 1020 R2 panel): when a design names a CI workflow, verify the workflow actually runs the script. `bun run test` lives in `check-test.yml`, not `check-quality.yml`. Three reviewers caught it; the "sounds adjacent" workflow is a common decoy.
+- **Cadence-specificity hazard** (new 2026-05-19, spec 1030 R1 panel): naming a review process by name + an implied cadence ("weekly review") plants an unverifiable schedule in the planner's hands. Cite the *mechanism* (one topic per scheduled run, oldest-first), not the *frequency*, when the governing skill does not commit to one. Adjacent class to CI workflow attribution — both are "name-sounds-adjacent" decoys downstream readers inherit unverified.
 
 ## Open Blockers
 
