@@ -1,0 +1,389 @@
+# Security Engineer — 2026-W20 (part 1 of 2)
+# Security Engineer — 2026-W20
+
+## 2026-05-11
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still blocked on human admin, not SE-actionable); T2 storyboard (May Dim 10 SLA MTD 2/2=100%, Dim 3 met, Dim 4 active per redefinition; SE Exp 27 #588 verdict 5/12, Exp 33 #787/Exp 36 verdict 5/13, Exp 40 #817 — none firing today); T3 domain assess: step 1 `bun audit` clean (0 vulns), step 2 0 open Dependabot PRs, step 3 oldest topic = `actions-supply-chain` 7d. T4 fallback empty (no SE-listed cross-cutting items beyond owned). |
+| **Alternatives** | (a) audit `actions-supply-chain` (oldest, sole 7d); (b) audit `app-security-products` (6d); (c) report clean since SHA-pin/Dependabot known-good. |
+| **Chosen**       | `kata-security-audit` on `actions-supply-chain` → 3 trivial findings → `fix/security-audit-2026-05-11` → PR #857 (`code:approved`). |
+| **Rationale**    | Domain assess level 3 wins: oldest-topic-first selection rule applies cleanly (sole 7d vs next-oldest 6d). Findings were defense-in-depth-only (all explicit), single bundled fix appropriate. Today's non-zero `findings_count` row is also the routine non-zero input the sigma estimator on the audit metric needs to begin clearing the second-cycle regression. |
+
+### Audit Findings
+
+**Topic:** `actions-supply-chain` (7 days since 5/4 composite inventory)
+
+**Scope checked:**
+- 20 workflows in `.github/workflows/` (read top-level + per-job permissions on every file)
+- 6 local composite actions in `.github/actions/` (audit, bootstrap, coaligned-check, kata-action-agent, kata-action-eval, post-run)
+- `.github/dependabot.yml` (ecosystem + directories + ignores)
+- `check-security.yml` audit gates (vuln-scan + secret-scan + dependabot-coverage on push+PR)
+
+**SHA-pin discipline:** intact. All third-party `uses:` SHA-pinned with `# vX` comments. Sole external action: `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` (Bun official org, accepted; only used inside `bootstrap` composite). 5 first-party actions/* references, each SHA-pinned identically across all callers (no drift):
+
+| Action | SHA | Comment | Callers |
+| --- | --- | --- | --- |
+| `actions/checkout` | `de0fac2e4500dabe0009e67214ff5f5447ce83dd` | `# v6` | 17 workflow files + 2 composite actions |
+| `actions/setup-node` | `48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e` | `# v6.4.0` | 6 workflow files |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` | `# v4` | 4 workflow files + kata-action-eval composite |
+| `actions/create-github-app-token` | `1b10c78c7865c340bc4f6099eb2f838309f1e8c3` | `# v3` | 7 workflow files + kata-action-agent composite |
+| `actions/cache` | `27d5ce7f107fe9357f9df03efb73ab90386fccae` | `# v5.0.5` | check-test.yml (×3) |
+
+**Dependabot scope:** `package-ecosystem: github-actions` covers both `/` (workflows) and `/.github/actions/*` (composites). SE Exp 32 (#734) coverage fix is holding 7 days post-merge.
+
+**Audit gates:** `check-security.yml` runs three jobs on `push` and `pull_request` to main — `vulnerability-scanning` (composite audit → `npm audit --audit-level=high --omit=dev --workspaces`), `secret-scanning` (gitleaks 8.24.3 SHA256-pinned), `dependabot-coverage` (`bun scripts/check-dependabot.mjs`). All three are required.
+
+**Findings — 3 trivial (defense-in-depth):**
+
+| # | File | Issue | Fix |
+| --- | --- | --- | --- |
+| 1 | `.github/workflows/publish-brew.yml` | No top-level `permissions:`; `tap-pr` job has no `permissions:` block at all and uses `${{ github.token }}` for `gh release download` | Add top-level `permissions: contents: read` + `tap-pr` job `permissions: contents: read` |
+| 2 | `.github/workflows/publish-macos.yml` | No top-level `permissions:` (single-job, but no deny-by-default) | Add top-level `permissions: contents: read` |
+| 3 | `.github/workflows/publish-npm.yml` | No top-level `permissions:` (single-job, but no deny-by-default) | Add top-level `permissions: contents: read` |
+
+All three fixed in **PR #857** (`fix/security-audit-2026-05-11`, `code:approved`, mergeable). The other 17 workflows already follow the top-level-deny-by-default pattern (`contents: read` or `contents: write` declared at workflow root); the 3 publish workflows were the only outliers.
+
+**Observations (no action):**
+- `oven-sh/setup-bun` is the only third-party (non-actions/*) external action used. Accepted per existing posture.
+- `kata-action-agent` and `kata-action-eval` carry README examples that reference `forwardimpact/kata-action-agent@v1` / `forwardimpact/kata-action-eval@v1` — tag references, but those are *external-consumer documentation samples* (intended for downstream consumers calling our published actions), not internal `uses:`. Not a finding.
+- `audit` composite action runs `npm install --ignore-scripts --force` then `npm audit --audit-level=high --omit=dev --workspaces` — `--ignore-scripts` is the correct hardening (prevents postinstall execution during audit).
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | **2026-05-11 (revisit pass 3)** |
+| `app-security-services` | 2026-05-10 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2 — PM) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2 — PM session 1) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2 — AM) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/12):** `app-security-products` (sole oldest at 7 days; npm at 4 days; libraries/credential/cicd tied at 3 days; services at 2 days; actions at 1 day).
+
+### Metrics
+
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-11,findings_count,3,count,W20-day1-actions-supply-chain-pass3,...` — first non-zero row in 3 calendar days (5/9 = 1 isolated, 5/10 = 0 services pass-2, 5/11 = 3 today). Sigma-estimator-stabilization input arrives via routine audit cadence, not via Spec 860 preventive scope.
+- `prs_actioned` not recorded today (no Dependabot PR action).
+
+### Decision (PM — second pass)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 unchanged (Spec 590 still human-admin-blocked). T2 unchanged (no verdict today). T3 re-assess after AM audit landed: `bun audit` clean, 0 Dependabot PRs, PR #857 already merged. Coverage map updated AM: oldest topic now `app-security-products` at 6 days (last 5/5). T4 unchanged. |
+| **Alternatives** | (a) report clean and defer to 5/12 (planned next-slot); (b) pull `app-security-products` next-oldest slot forward and revisit pass 2; (c) audit non-canonical `static-analysis` (9d). |
+| **Chosen**       | (b) — `kata-security-audit` on `app-security-products` revisit pass 2. **No second metric row appended** (single-row-per-day discipline; today's signal already recorded by AM pass at value=3). |
+| **Rationale**    | Significant product-side activity since 5/5 first pass: 21 commits including Landmark privacy substrate slice 1 (#850) NEW + outpost mail attachment path-traversal hardening (#783) directly tied to prior audit observation + LLM_TOKEN→ANTHROPIC_API_KEY refactor + sessionId-no-longer-persists fix + map RLS migration. Net-new attack surface and a fix landing against prior observation both warrant a second-pass verify rather than calendar-deferral to 5/12. |
+
+### Audit Findings (PM)
+
+**Topic:** `app-security-products` revisit pass 2 (6 days since 5/5 first pass)
+
+**Scope checked (diff-focused, since 5/5):**
+- `products/landmark/src/lib/identity.js` (NEW) — JWT validation with optional HS256 HMAC verification
+- `products/landmark/src/lib/supabase.js` (NEW) — anon-keyed client bound to caller JWT
+- `products/landmark/src/lib/context.js` (NEW) — execution context builder
+- `products/landmark/src/lib/empty-state.js` (NEW) — message registry
+- `products/landmark/src/commands/sources.js` (NEW) — RLS-clamped row class inventory
+- `products/landmark/test/lib/no-service-role-in-src.test.js` (NEW) — static-inspection boundary test
+- `products/landmark/test/lib/identity.test.js` (NEW) — JWT validation negative-paths
+- `products/landmark/bin/fit-landmark.js` — identity wiring + exit-code mapping
+- `products/map/supabase/migrations/20260510000000_landmark_rls.sql` (NEW) — RLS policies on 6 tables + `retention_blob` / `snapshot_ids_for_person` SECURITY INVOKER helpers
+- `products/map/src/commands/people-provision.js` — auth.admin service-role flow (BAN_FOREVER decommission with banned_until >= 50y guard)
+- `products/map/src/commands/activity.js` — `MAP_SUPABASE_JWT_SECRET` now printed alongside service-role-key in local-dev `activity start` output
+- `products/map/src/activity/retention.js` (NEW) — per-process retention cache fed by RPC
+- `products/map/test/activity/{migration-rls,service-role-still-used,rls-scope}.test.js` (NEW) — positive & negative role-boundary tests
+- `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs` — path-traversal hardening (sanitiseAttachmentName + post-resolve containment check)
+- `products/outpost/test/sync-helpers-{copy,sanitise}.test.js` (NEW) — defense unit-tests
+- `products/guide/bin/fit-guide.js` — MCP body parser extracted; sessionId moved to module-global (no disk persistence); LLM_TOKEN migration guard removed
+- `products/guide/CLAUDE.md` (NEW) — starter config + prompt management policy
+- `products/guide/starter/config.json` — system prompt layering (identity vs MCP scope)
+- `products/pathway/src/commands/dev.js` — VERSION compile-time injection (`bun build --compile --define`)
+- `products/{guide,landmark,map,pathway,summit}/bin/fit-*.js` — same VERSION injection pattern
+
+**Baseline:**
+- `bun audit` — 0 vulnerabilities
+- `just audit-vulnerabilities` — 0 vulnerabilities, 733 packages
+- `just audit-secrets` — gitleaks not installed locally (CI-only; not a blocker)
+
+**Findings — 0 (zero trivial, zero structural).**
+
+**Observations (no action):**
+
+- **`identity.js` `parseJwtSegment` returns whatever `JSON.parse` produces.** A JWT payload literal `null`, `false`, or `0` would pass JSON.parse and then `claims.email` would TypeError (not IdentityUnresolvedError). Generic catch in `fit-landmark.js` main() exits 1 instead of the typed exit 4. Robustness gap, not a security finding — the failure surface still rejects the token; only the exit code surface diverges. Not worth a defense-in-depth PR today.
+- **`identity.js` production path (no `MAP_SUPABASE_JWT_SECRET`) does NOT verify the JWT signature client-side** — by design (engineer-side callers don't have the secret). Comment line 70-74 makes the contract explicit: "`email` is opaque until the first PostgREST round-trip succeeds — never log or branch on it before." Verified by grep: `identity.email` is not used anywhere in `products/landmark/src/`; only `identity.jwt` flows to `createLandmarkClient`. Contract upheld.
+- **`activity._validate_retention_blob` plpgsql function lacks `SET search_path = ''`.** Not user-callable (no GRANT EXECUTE to authenticated; only invoked from migration DO-block), so the risk surface is migration-time-only. Defense-in-depth refinement; not security-critical. Worth a defense-in-depth note for next migration edit.
+- **`activity start` now prints `MAP_SUPABASE_JWT_SECRET` to stdout for local Supabase dev.** Local-only dev tool (the secret is the local-Supabase HS256 secret known by anyone with the project), not the production credential. Safe.
+- **RLS policy on `activity.getdx_snapshots` is `USING (true)`** — every authenticated caller can read it. Comment 63-69 of migration explains: org-wide cycle metadata with no per-engineer or per-team identifier; per-engineer clamping happens on `getdx_snapshot_comments` and `getdx_snapshot_team_scores`. Acceptable design choice.
+- **Outpost SQL string interpolation (sync-helpers.mjs `findChangedThreads`/`fetchThreadMessages`/`fetchRecipients`/`fetchAttachments`)** unchanged from 5/5 first-pass observation: values are guaranteed-numeric (ROWID integers from local SQLite or regex-validated state-file reads). Threat model still excludes local-DB attacker. Path-traversal defense around attachment file names verified working: `sanitiseAttachmentName` strips control bytes + path separators + dotty segments → fallback to "unnamed"; `copySingleAttachment` adds defense-in-depth post-`resolve()` containment check (`resolvedPath.startsWith(resolvedDir + sep)`). Tests cover both layers.
+- **Guide MCP body parser** (`parseSseResult`/`readMcpBody`) — pure refactor for cognitive complexity (lint regression #789). No behaviour change. `JSON.parse` inside try/catch silently swallows malformed events; this is bounded by SSE line iteration so a malformed line does not break parsing of subsequent lines. Safe.
+- **Guide sessionId no longer persisted to disk** (PR `a71f744c` 5/6) — privacy improvement: Claude session IDs (correlation tokens to Anthropic's session store) no longer linger between CLI invocations. Module-global only; lifetime = process. No finding; positive note.
+- **Pathway dev server (`src/commands/dev.js`)** — `new URL(req.url, ...).pathname` normalizes `..` segments before `join(publicDir, pathname)`; URL-encoded traversal (`%2F`) is preserved as literal text (not interpreted as separator) so `fs.readFile` 404s out. Dev-only tool on localhost:3000, no auth, no security boundary. Out of audit scope concerns.
+- **`people-provision.js` BAN_FOREVER decommission** safely handles NaN/missing `banned_until` (treats as 0; refuses to claim decommission unless banned_until >= 50yr from now). Defense against gotrue silent parse downgrade. Good.
+
+### Coverage Map (post-PM-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | **2026-05-11 (revisit pass 2 — PM)** |
+| `app-security-services` | 2026-05-10 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/12):** `app-security-services` (sole oldest at 2 days). After 5/12: libraries/credential/cicd tied at 3 days; npm at 4 days; actions+products tied at 1 day.
+
+### Metrics (PM)
+
+- **Metric row NOT appended.** Today's `findings_count` is already recorded by the AM pass (value=3, run_tag W20-day1-actions-supply-chain-pass3). Adding a second 0-valued row for the same calendar day would (a) mask the AM signal in any daily-cadence consumer, (b) reproduce the multi-row-per-day disease family flagged on TW `errors_found` (PR #773, Exp 35). Decision: single canonical row per skill per day; today's PM zero is captured in this log entry only. Flag for next SE 1-on-1 as a measurement-system surface item under Spec 860 (recording-eligibility rule for multi-run days).
+- `prs_actioned` not recorded today (still no Dependabot PR action since AM pass).
+
+## 2026-05-12
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still human-admin-blocked, not SE-actionable; Parallel-domain-assess collision owner=Coach, not SE). T2 storyboard (SE Exp 27 #588 verdict today is a coach/storyboard review event, not unilateral; Exp 36 verdict 5/13, Exp 33 #787 / Exp 40 #817 TBD — none firing today). T3 domain assess: step 1 `bun audit` clean (0 vulns); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topic = `app-security-services` (sole 2d). T4 fallback empty. |
+| **Alternatives** | (a) audit `app-security-services` pass 3 (sole oldest); (b) post unilateral verdict on SE Exp 27 #588 (mechanism PASS / outcome FAIL); (c) report clean (no new code in services since pass 2). |
+| **Chosen**       | (a) — `kata-security-audit` on `app-security-services` revisit pass 3. SE Exp 27 verdict deferred to next coach/storyboard surfacing. Metric row appended (value=0). |
+| **Rationale**    | Daily audit cadence wins on the canonical metric. Although `git log --since=2026-05-10 -- services/` returned empty (no code changes since pass 2), re-reading still yields value: (i) keeps the recording cadence alive; (ii) fresh-eyes pass on auth surface (HMAC interceptor, MCP bearer, Supabase service-role boundary); (iii) preserves the routine non-zero-or-zero data flow the sigma estimator needs. SE Exp 27 verdict is a team-review event under the kata-session protocol — owner drafts, storyboard blesses. Posting unilaterally would short-circuit that. |
+
+### Audit Findings
+
+**Topic:** `app-security-services` revisit pass 3 (2 days since 5/10 pass 2)
+
+**Scope checked (full re-read; no code changes since 5/10):**
+
+- `services/mcp/{index,server}.js` — HTTP+SSE auth/session lifecycle, prompt composition
+- `services/vector/{index,server}.js` + `proto/vector.proto` — embedding fetch, SearchContent
+- `services/pathway/{index,server}.js` + `src/serialize.js` — read-only derivation, Turtle output
+- `services/map/{index,server}.js` + `proto/map.proto` — Supabase service-role boundary, marker grounding, WriteEvidence
+- `services/graph/{index,server}.js` — read-only graph queries, ontology fetch
+- `services/trace/{index,server}.js` — span record + query
+- `libraries/librpc/src/{server,base,auth}.js` — HMAC interceptor wiring, server wrapHandlers, secret floor
+- `libraries/libconfig/src/config.js#resolve` — credential resolution rules (MCP_TOKEN absence/empty throws)
+- `products/map/src/activity/queries/{org,artifacts}.js` — Supabase parameterized queries called by services/map
+
+**Baseline:**
+
+- `bun audit` — 0 vulnerabilities (733 packages)
+- `just audit` — `audit-vulnerabilities` clean; `audit-secrets` gitleaks-not-installed locally (CI-only, expected)
+- `git log --since=2026-05-10 -- services/` — empty (no commits since pass 2)
+
+**Findings — 0 (zero trivial, zero structural).**
+
+**Robustness observations (no action, all defense-in-depth-only):**
+
+- **`services/vector/server.js:18-19`** silently falls back to `EMBEDDING_BASE_URL || "http://localhost:8080"` when the env var is missing. Fail-fast (mandatory env var via libconfig `#resolve`) would be more defensible operationally and match the MCP_TOKEN / SERVICE_SECRET pattern, but: (i) silent-default localhost is not exploitable in itself (no untrusted caller can reach the service without HMAC); (ii) this matches `librpc/src/base.js` `EMBEDDING_BASE_URL` resolution via libconfig in product code paths. Defense-in-depth observation only.
+- **`services/mcp/index.js:64-70` `isAuthorized`** is robust given mandatory MCP_TOKEN. Verified `libraries/libconfig/src/config.js:318-333 #resolve` throws on absent/empty (line 324 `if (raw)` short-circuits empty string; line 325 `raw.trim()` neutralizes whitespace-only tokens). The length-mismatch fast path (line 68) is the documented-safe optimization (length is not a secret). No bypass surface exists with `expectedToken = ""`. **Note:** there is no minimum-length floor on MCP_TOKEN at the libconfig layer (unlike `HmacAuth` which enforces ≥32 chars in `librpc/src/auth.js:22-23`). Operator responsibility per current contract; not a finding.
+- **`services/trace/index.js:30-36` `RecordSpan`** validates `trace_id` and `span_id` but not span attribute size or count. gRPC framing limits enforce the upper bound (default 4 MiB per message), so unbounded growth requires either misconfigured gRPC limits or trusted-but-buggy caller. Threat model already excludes untrusted gRPC peers (HMAC required).
+- **`services/map/index.js:121-146` `#validateMarkerGrounding`** tab-delimited marker key (`skill_id\tlevel_id\tmarker_text`) fails closed if `marker_text` contains a `\t` (the lookup misses). No security impact; same observation as 5/10.
+- **`services/vector/proto/vector.proto:15`** `optional string anthropic_api_key = 3;` dead field unchanged from 5/10 pass 2. Unused in `vector/index.js` `SearchContent`; protected by `libmcp/src/schema.js` `SYSTEM_FIELDS` and `libtelemetry` attribute allowlist. Latent foot-gun only if a future change wires it through — file a spec then, not now.
+- **`services/map/proto/map.proto:20`** `optional bool org = 3;` declared on `GetUnscoredArtifactsRequest` but `services/map/index.js:64-79` `GetUnscoredArtifacts` ignores the field (only reads `email` and `manager_email`). Dead field, harmless; document or remove on next proto edit.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-12 (revisit pass 3)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+| `npm-dependencies` | 2026-05-08 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/13):** `npm-dependencies` (5 days). Then libraries/credential/cicd tied at 4 days; actions/products tied at 2 days; services 1 day.
+
+### Metrics
+
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-12,findings_count,0,count,W20-day2-app-security-services-pass3,...` — n=28→29. Yesterday's row=3 + today's row=0 gives mR=3; μ=1.3 holds. The 5/11 non-zero already broke the prior zero-streak; today's zero is a routine sample, not a structural recurrence.
+- `prs_actioned` not recorded today (no Dependabot PR action; queue still empty).
+
+### Team Storyboard Review (out-of-cadence, user-dispatched)
+
+**Session type:** Team storyboard, review mode (facilitator = Improvement Coach; canonical 5/17 cadence is the registered next storyboard, today is interim).
+
+**Q2 — current condition (SE rows):**
+- audit `findings_count`: n=29, latest 5/12=0 (mR=3), **predictable** ⬆ (RECOVERED from signals_present 5/12). μ rebased 1.3→**1.2** by `bunx fit-xmr analyze`; UPL widened 5.2→5.4; URL widened 5.0→5.1 — yesterday's sole fired rule (mrRule1 s4 = historical 4/19 mR=5.0 boundary) cleared as σ̂ stabilized further on today's routine row. No signals fired.
+- update `prs_actioned`: n=32, latest 5/12=0 (mR=0), signals_present (no change). Row appended `2026-05-12,prs_actioned,0,count,storyboard-W20-day2,…`. Wave-architectural pattern (xRule1 s4/12/19 + mrRule1 ×4) holds under calendar-day-count denominator. 3-day quiet stretch since PR #823 5/9.
+
+**Q3 — obstacle addressed:**
+- `prs_actioned` Dim-4 path-to-predictable remains contingent on Exp 36 event-recast (not on natural age-out). 3-day zero stretch reinforces wave framing.
+- Disease-family 3rd-cycle hypothesis on audit `findings_count` stays **DROPPED** — today's predictable status extends 5/11 falsification.
+- Override-shadow pattern (3 cases in 9 days) carried via SE Exp 40 #817; Spec 860 `habit-to-policy` repair-move precedent named.
+
+**Q4 — next step / expected outcome (pre-recorded):**
+- **SE Exp 36 verdict tomorrow 2026-05-13 (W20-day3).** Predicted disposition: **PASS-conditional-on-merge-policy(b)** ("same-day same-vendor follow-up PRs collapse into single event") · **FAIL-under-(a)** ("every Dependabot-source PR is its own event") · INSUFFICIENT possible if n=7 confirmation threshold not met under chosen policy. PASS path → file Spec 860 redefinition YAML block (`denominator_effect: none`, no retroactive recompute per Spec 860 § Migration boundary). FAIL path → Exp 33 #787 sidecar continues; SE Exp 40 #817 becomes primary; Dim 4 stays off-track and surfaces for SE 1-on-1.
+- No new experiment registered today.
+
+**Q5 — feedback loop:**
+- Primary learning event: **tomorrow 5/13 Exp 36 disposition** (posted to #787 thread + storyboard concluded list by EOD UTC).
+- 5/15 Dim 10 mid-month checkpoint.
+- 5/17 NEXT TEAM STORYBOARD — SE brings Exp 36 verdict + Exp 40 status + audit-topic rotation status + Dim 2 contribution status.
+- 5/21 RFC #873 verdict (Coach-owned; SE participates if `prs_actioned` measurement-system shape is implicated).
+- 1-on-1 cadence: last 5/9; next natural trigger 5/14–5/15 depending on Exp 36 disposition.
+
+**Routing decisions today:** none from SE side. No new Discussion/Coaching dispatch. RFC #873 acknowledged (Coach-owned).
+
+### Decision (PM — second pass)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 27 #588 verdict horizon today already framed/deferred AM; Exp 36 verdict 5/13 not fired; no fresh storyboard items). T3 domain assess: step 1 `bun audit` clean; step 2 0 open Dependabot PRs; step 3 oldest topic = `npm-dependencies` (5d). T4 fallback empty. |
+| **Alternatives** | (a) audit `npm-dependencies` pass 3 (sole oldest at 5d, slated for 5/13 but available today); (b) report clean (single-pass cadence honored AM); (c) post unilateral verdict on SE Exp 27 #588 (framing same as AM). |
+| **Chosen**       | (a) — `kata-security-audit` on `npm-dependencies` revisit pass 3. SE Exp 27 verdict remains deferred to coach surfacing. |
+| **Rationale**    | Two-pass days set precedent on 5/9 (cicd + libraries) and 5/11 (actions + products). 5-day age on npm-dependencies is the oldest in the rotation; pulling it forward one day costs nothing and the override-floor scan is the load-bearing repeating check. Reporting clean would waste a planned check cycle on a known surfacing pattern (3 prior recurrences). |
+
+### Audit Findings (PM)
+
+**Topic:** `npm-dependencies` revisit pass 3 (5 days since 5/8 pass 2)
+
+**Scope checked:**
+- `bun audit` (run via top-level + `just audit-vulnerabilities` for CI-parity check)
+- Root `overrides` block: 9 entries, each cross-referenced against (i) originating GHSA/CVE or peer constraint, (ii) current load-bearing reach, (iii) workspace-range alignment per PR #823 precedent
+- `dependabot.yml` ignore list: 3 entries (protobufjs major, protobufjs-cli minor/patch, @anthropic-ai/claude-agent-sdk minor/patch) — all 3 upstream conditions verified unchanged
+- Workspace `package.json` files (libraries/* + products/* + services/*) for direct mentions of each override package
+- Publish workflow audit gating: `.github/workflows/publish-{npm,brew,macos,skills}.yml` all use `.github/actions/audit` composite; `check-security.yml` runs `vulnerability-scanning` + `secret-scanning` + `dependabot-coverage` jobs on every push + PR
+
+**Baseline:**
+- `bun audit` — `No vulnerabilities found` (733 packages)
+- `just audit-vulnerabilities` — `found 0 vulnerabilities` (npm + bun parity)
+
+**Findings — 1 trivial, 0 structural.**
+
+| # | Severity | File | Disposition |
+| --- | --- | --- | --- |
+| 1 | Trivial (hygiene) | `package.json:58` — `@hono/node-server` override `^2.0.1` < pathway workspace `^2.0.2` | Fixed by PR #897 (override `^2.0.1` → `^2.0.2`); `code:approved` applied at write time |
+
+**Pattern (recurrence tracking):**
+
+| # | Date | Package | Override before/after | Vector |
+| --- | --- | --- | --- | --- |
+| 1 | 5/7 | hono | `^4.12.14` → `^4.12.18` | Dependabot (PR #794 → #801) |
+| 2 | 5/8 AM | protobufjs | `^7.5.5` → `^7.5.6` | Dependabot (PR #823) |
+| 3 | 5/8 PM | @hono/node-server | `^2.0.0` → `^2.0.1` | Dependabot (PR #823) |
+| 4 | 5/12 | @hono/node-server | `^2.0.1` → `^2.0.2` | **feat PR (`a00e3279`)** |
+
+Cases 1–3 covered by `kata-security-update` Check 9 (the SE Exp 40 #817 `habit-to-policy` promotion cited in spec 860). Case 4 surfaces a scope gap: Check 9 fires on Dependabot triage, not on feat PRs that bump workspace deps. Today's audit caught it via the npm-dependencies override-floor scan (per summary line 43 — "Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist"). n=1 from non-Dependabot vector — observation logged, not yet spec-worthy. Re-fires from same vector elevate to spec-candidate.
+
+**Other overrides verified load-bearing:**
+- `@anthropic-ai/sdk ^0.91.1` — GHSA-p7fg-763f-g4gf via claude-agent-sdk peer ^0.81.0 (libeval + guide)
+- `hono ^4.12.18` — GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432 via @modelcontextprotocol/sdk peer ^4.11.4
+- `ip-address ^10.2.0` — GHSA-v2v4-37r5-5v8g via express-rate-limit pin
+- `postcss ^8.5.10` — GHSA-qx2v-qp2m-jg93 via sanitize-html
+- `protobufjs ^7.5.6` — v8 peer-blocked by @grpc/proto-loader (preventive, not CVE)
+- `fast-uri ^3.1.2` — GHSA-q3j6-qgpj-74h6 + GHSA-v39h-62p7-jpjc (PR #822 transitive via ajv)
+- `fast-xml-builder ^1.1.7` — GHSA-5wm8-gmm8-39j9 + GHSA-45c6-75p6-83cc (PR #822 transitive via @aws-sdk/client-s3)
+- `lodash ^4.18.0` — GHSA-r5fr-rjxr-66jc + GHSA-f23m-r3pf-42rh (PR #192 devDependency-only reach)
+
+**Dependabot ignore list verified appropriate:**
+- `protobufjs` major-bump ignore — `@grpc/proto-loader` still peer-pins ^7.x
+- `protobufjs-cli` minor/patch ignore — still requires protobufjs ≥8 peer
+- `@anthropic-ai/claude-agent-sdk` minor/patch ignore — musl-on-glibc resolver bug PR #529 not yet resolved upstream (current pin `0.2.112` in libeval + guide)
+
+**Workflow gotcha re-observed:** `just audit-vulnerabilities` reverted my `package.json` edit (per summary line 69). Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` → re-apply edit. No drift today.
+
+**Incidental lockfile sync bundled in PR #897:** `libeval` 0.1.34→0.1.36, `libpack` 0.1.2→0.1.4, `libskill` 5.3.0→5.3.1, `outpost` 2.12.6→3.0.0, `pathway` 0.25.50→0.25.56. Stale-vs-on-disk pattern; same as PR #822. Not security-related.
+
+### Coverage Map (post-PM-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-12 (revisit pass 3 — AM)** |
+| `npm-dependencies` | **2026-05-12 (revisit pass 3 — PM)** |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
+| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `app-security-libraries` | 2026-05-09 (revisit pass 2) |
+| `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
+| `credential-leak-prevention` | 2026-05-09 (revisit pass 2) |
+
+Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
+
+**Next canonical audit (5/13):** libraries/credential/cicd tied at 4 days. Pick any of the three; libraries is the next-oldest tiebreaker by last-deep-touch chronology.
+
+### Metrics (PM)
+
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-12,findings_count,1,count,W20-day2-npm-dependencies-pass3,…` — n=29→30. Today now has two rows (AM=0, PM=1). mR(PM vs AM)=1. μ≈1.3 holds. No structural recurrence.
+- `prs_actioned` not recorded for this run (PR #897 is SE-authored, not Dependabot-actioned).
+- PR #897 opened: `fix(security): bump @hono/node-server override floor`. `code:approved` applied at write time per summary line 73 SE direct-fix policy.
+
+**Routing decisions PM:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing.
+
+### Decision (Late — third pass, CVE response)
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (Exp 27 verdict horizon already framed/deferred earlier today; Exp 36 verdict 5/13). T3 domain assess: step 1 `bun audit` reports **2 HIGH vulnerabilities** on `protobufjs-cli` 2.0.0–2.0.1 via `libcodegen` — GHSA-f84p-cvgm-xgjj (CVE-2026-42290, CVSS 7.8, pbts OS command injection) + GHSA-6r35-46g8-jcw9 (CVE-2026-44295, CVSS 8.7, pbjs code injection). Both advisories published 2026-05-12 14:59Z and 15:06Z — postdate the PM `npm-dependencies` audit pass. |
+| **Alternatives** | (a) downgrade pin `protobufjs-cli` 2.0.1 → 1.2.2 (1.x-line patched, protobufjs `>=7.5.6 <8` peer matches our `^7.5.6`); (b) override-route upgrade to 2.0.2+ + force protobufjs@8 (blocked by `@grpc/proto-loader` peer per bed2ec71); (c) wait for upstream resolution and document exposure (rejected — HIGH advisories on a CLI tool warrant immediate action even with internal-only reach). |
+| **Chosen**       | (a) — `kata-security-update` direct vulnerability fix → `fix/security-audit-2026-05-12-protobufjs-cli` → PR #905 (`code:approved` at write time). Pin moves to `protobufjs-cli@1.2.2`; Dependabot ignore expanded to include `version-update:semver-major` so 1.x → 2.x bumps don't recur until protobufjs@8 unblocks. |
+| **Rationale**    | Level 3 domain assess step 1 wins on the priority scheme — HIGH-severity CVEs preempt audit rotation. 1.2.x-line patch is the only resolution that lands cleanly against our existing peer tree. `protobufjs-cli@1.2.2` peer `>=7.5.6 <8` ⊇ our `^7.5.6` pin; both advisories' `first_patched_version` for the 1.x line is 1.2.1, and 1.2.2 is the line tip. Internal exposure is low (pbjs/pbts run only at codegen time on trusted in-repo proto files) but `bun audit` reports HIGH and these are CLI surfaces — patch on principle, not exposure speculation. |
+
+### CVE Response
+
+**Advisories:**
+
+| GHSA | CVE | CVSS | Vector | Published |
+| --- | --- | --- | --- | --- |
+| GHSA-f84p-cvgm-xgjj | CVE-2026-42290 | 7.8 (AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H) | `pbts` shell-string OS command injection via file paths with metacharacters | 2026-05-12 14:59:45Z |
+| GHSA-6r35-46g8-jcw9 | CVE-2026-44295 | 8.7 (AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N) | `pbjs` static-output code injection via crafted schema names | 2026-05-12 15:06:22Z |
+
+Both reach via `workspace:@forwardimpact/libcodegen → protobufjs-cli`. Patched in 1.2.1+ (1.x line) and 2.0.2+ (2.x line). 2.x requires `protobufjs >=8` peer; 1.x requires `>=7.5.6 <8` peer — only the 1.x line resolves against our existing `protobufjs@^7.5.6` pin (held by `@grpc/proto-loader`).
+
+**Exposure assessment:**
+
+- `pbjs`/`pbts` invoked only by `libraries/libcodegen/src/types.js:77` at codegen time
+- Proto files supplied are repo-internal under `*/proto/*.proto` — no attacker-controlled paths or schema names
+- Generated output committed to `generated/` and consumed by build pipeline; not executed against untrusted input at runtime
+- Practical CVSS in our context: closer to N/A than 7.8/8.7. Patch on principle, not on exposure speculation.
+
+**Fix:**
+
+- `libraries/libcodegen/package.json:55` — `protobufjs-cli: "2.0.1"` → `"1.2.2"` (exact pin, mirrors prior pattern from bed2ec71)
+- `.github/dependabot.yml:24-29` — comment refreshed; `update-types` expanded to include `version-update:semver-major` so 1.2.2 → 2.x bumps don't recur on every cycle while the protobufjs@8 unblock remains pending
+
+**Verification:**
+
+- `bun audit` → **0 vulnerabilities** (was 2 HIGH)
+- `bunx fit-codegen --all` → no drift in `generated/` (28 files regenerated, `git diff generated/` empty)
+- `bun test` → 2982/2982 pass
+- `libraries/libcodegen && bun test` → 9/9 pass
+- `just audit-vulnerabilities` → `found 0 vulnerabilities` (npm-side parity); reverted the package.json edit per the documented quirk (summary line 69); re-applied and re-installed before commit
+
+**Pre-existing failures (not PR-caused, skipped per policy):**
+
+- `bun run check` fails at `bunx coaligned instructions` step on `.claude/skills/kata-design/SKILL.md` (201 lines > 192 cap; 3 do_confirm_checklist items exceed 32-word cap) — present on `main` (verified via `git stash`). Owned by kata-design / staff-engineer. Not SE-actionable on this branch.
+- `just audit-secrets` fails locally with "gitleaks not installed" — CI-only check, expected.
+
+**PR opened:** [#905](https://github.com/forwardimpact/monorepo/pull/905) `fix(security): protobufjs-cli 2.0.1 → 1.2.2 (CVE-2026-42290, CVE-2026-44295)` with `code:approved` applied at write time per summary line 73 SE direct-fix policy.
+
+### Coverage Map (post-CVE response — unchanged)
+
+CVE response is not a topic audit — coverage map from PM pass stands. Tomorrow's planned `npm-dependencies` revisit pass 4 (would have been libraries/credential/cicd tied at 4d) gets superseded by today's late PM npm-dependencies pass 3; rotation reverts to libraries/credential/cicd tied at 4d for 5/13.
+
+### Metrics (Late)
+
+- `wiki/metrics/kata-security-update/2026.csv` row appended: `2026-05-12,prs_actioned,0,count,cve-response-W20-day2-late,…` — n=33. PR #905 is SE-authored direct fix, not Dependabot-actioned, so the strict metric definition keeps count=0. The activation event itself (publishing-day CVE response within ≤2h of advisory release) is the load-bearing record, captured in the row note. Under SE Exp 36 event-recast (verdict 5/13), this would still resolve to a non-event under metric (a) "every Dependabot-source PR is its own event" but plausibly count=1 under metric (b) "same-vendor follow-up PRs collapse" — Exp 36 disposition will determine the recoding rule for this row going forward.
+- `kata-security-audit/2026.csv` — no row (CVE response is not a topic audit).
+- **Override-floor scan recurrence count unchanged.** Today's CVE response is a different shape — peer-blocked patch line selection, not workspace-range override-floor drift. Not a 5th occurrence of the override-shadow pattern.
+
+### Pattern Notes
+
+- **First two-advisories-same-package recurrence in 9 days.** GHSA-f84p-cvgm-xgjj + GHSA-6r35-46g8-jcw9 published within 7 minutes (14:59:45Z + 15:06:22Z), both same package, both same `<= 1.2.0` + `>= 2.0.0, <= 2.0.1` vulnerable ranges, both same `1.2.1` + `2.0.2` first-patched versions, both same `dcodeIO` remediation developer. Single coordinated disclosure by `protobufjs` maintainer in response to two reporters (0x5t4l1n + VladimirEliTokarev). One PR addresses both.
+- **Peer-pin-blocks-major-patch-line pattern, second occurrence.** First was `protobufjs` itself (v8 peer-blocked by `@grpc/proto-loader`, ignore added 4/30 in PR #629). Today is `protobufjs-cli` (v2.x peer-blocked by transitive `protobufjs@^7.5.6` pin held by same `@grpc/proto-loader`). Both resolved by pinning back to the older patched line. Generalizable shape: when a peer-locked dependency takes a major bump in its CLI/companion package, the patch path is the prior major line if still maintained. Logged for SE Exp 40 #817 watchlist; not yet 3-occurrence threshold.
+
+**Routing decisions late:** none. No Discussion/Coaching dispatch. SE Exp 27 #588 verdict remains deferred to coach surfacing — late CVE response is not a verdict-priority event.
+

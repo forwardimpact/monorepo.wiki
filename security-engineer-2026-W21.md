@@ -249,3 +249,126 @@
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 1 | `cicd-pipeline` revisit pass 3: 1 HIGH structural finding (forwardimpact `@v1` tag-pin contradiction, 7 workflow files); Discussion #1022 opened. Publish-gate audit composite, gitleaks SHA pin, non-sibling action SHA pins, top-level permissions, CI/local audit parity, Dependabot scope — all clean. |
+
+## 2026-05-19 (second run, PM)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md) unchanged from AM. T2 storyboard: Discussion #1022 verdict horizon 5/26 (no quorum yet — RE comment 5/19 05:22Z votes (a)); SE 1-on-1 5/22; SE Exp 42 operational accrual. T3 domain assess: step 1 `bun audit` clean (0/679); step 2 zero open Dependabot PRs; step 3 oldest topics tied — `app-security-products` and `actions-supply-chain` both 5/11 (8d). T4 inbox: product-manager memo `#625 TCC-on-rename` filed as `app-security-products` audit topic. |
+| **Alternatives** | (a) audit `app-security-products` pass 3 (consume inbox memo); (b) audit `actions-supply-chain` pass 4 (rejected — would re-surface the open Discussion #1022 finding without new evidence; SE-rotation hygiene says don't re-walk a topic that has an open RFC); (c) revisit `cicd-pipeline` (rejected — done 5h ago); (d) report clean (rejected — sole-oldest tied topic has explicit inbox prompt). |
+| **Chosen**       | (a) — `kata-security-audit` on `app-security-products` with focus from inbox memo. 1 HIGH trivial-fix finding (Info.plist missing `NSAppleEventsUsageDescription` post-rename) + 1 MEDIUM trivial (`conclusion.html` post-install TCC walkthrough incomplete) + 1 MEDIUM structural observation (dead Calendar/Contacts entitlements). |
+| **Rationale**    | Inbox-routed audit on tied-oldest topic resolves both the rotation gap and the PM's memo in one pass. Trivial fixes ship today on `fix/security-audit-2026-05-19-tcc-keys`; structural observation cross-posted to issue #625 for product/staff disposition (kept proportional — no new spec branch). |
+
+### Audit Findings
+
+**Topic:** `app-security-products` (revisit pass 3; baseline 5/3, pass 1 5/3, pass 2 5/11, pass 3 5/19)
+
+**Inbox memo:** product-manager → "#625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic." Acted on this run.
+
+**Scope checked (deep read):**
+
+- `products/outpost/macos/Info.plist` (33 lines)
+- `products/outpost/macos/Outpost.entitlements` (38 lines)
+- `products/outpost/macos/Outpost/Package.swift`, `Sources/main.swift`, `Sources/AppDelegate.swift`, `Sources/ProcessManager.swift` (TCC-responsibility chain)
+- `products/outpost/pkg/macos/postinstall` (111 lines — bundle-ID-aware cleanup, bootout ordering)
+- `products/outpost/pkg/macos/uninstall.sh` (99 lines)
+- `products/outpost/pkg/macos/build-pkg.sh` (113 lines)
+- `products/outpost/pkg/macos/conclusion.html` (116 lines — user-facing post-install TCC walkthrough)
+- `products/outpost/pkg/macos/welcome.html`
+- `products/outpost/src/socket-server.js` (~340 lines, Unix-domain IPC)
+- `products/outpost/src/kb-manager.js` (KB init/update/copy paths)
+- `products/outpost/templates/.claude/settings.json` (agent permissions allow/deny)
+- `products/outpost/templates/.claude/skills/draft-emails/scripts/send-email.mjs` (osascript→Mail.app via Apple Events)
+- `products/outpost/templates/.claude/skills/sync-apple-calendar/SKILL.md` (FDA-gated SQLite read)
+- `products/outpost/templates/CLAUDE.md` (KB agent ethics + scope)
+- `specs/600-native-binary-distribution/plan-a.md:660-690` (TCC responsibility-chain rationale)
+
+**Findings — 2 trivial, 0 structural-spec, 1 structural-observation.**
+
+#### Finding 1 (HIGH severity, trivial fix) — `Info.plist` missing `NSAppleEventsUsageDescription`
+
+**Location:** `products/outpost/macos/Info.plist` (33 lines, no TCC usage descriptions at all).
+
+**Impact.** The `draft-emails` skill at `products/outpost/templates/.claude/skills/draft-emails/scripts/send-email.mjs:13-21,42-110` invokes `osascript` to drive Apple Mail via Apple Events (`tell application "Mail"` + `make new outgoing message`). `ProcessManager.swift:6-8,86-88` sets `responsibility_spawnattrs_setdisclaim(&attr, 1)` so the spawned `fit-outpost` daemon inherits Outpost.app as TCC responsible process. By inheritance default (no further disclaim), claude → bun → node → osascript descendants all resolve responsibility to Outpost.app. macOS TCC checks Outpost.app's Info.plist for `NSAppleEventsUsageDescription` when osascript issues the first Apple Event to Mail.app. Apple's hardened-runtime + TCC contract (TN3127, Notarization): if the responsible process declares no `NSAppleEventsUsageDescription`, the Apple Event is rejected (errAEEventNotPermitted -1743) or the responsible process is killed depending on macOS version.
+
+The bundle-ID rename (`team.forwardimpact.basecamp` → `team.forwardimpact.outpost`, issue #625 §8d) invalidates the user's prior Automation grant — the next osascript run will trigger a fresh TCC prompt. Without the Info.plist key, the prompt either presents generic text (degrading user trust) or the call fails before any prompt is shown. First-run agents that try to send mail will silently fail.
+
+**Disposition.** Trivial fix — add `NSAppleEventsUsageDescription` with user-facing copy aligned to issue #625 §8d's release-notes language. Same fix branch as Finding 2.
+
+#### Finding 2 (MEDIUM severity, trivial fix) — `conclusion.html` post-install walkthrough omits Full Disk Access + Automation
+
+**Location:** `products/outpost/pkg/macos/conclusion.html:55-85` (user-facing screen rendered at end of pkg install).
+
+**Impact.** Issue #625 §8d names "Calendar / Mail / Contacts / Full Disk Access" as the grants invalidated by the rename. The current conclusion screen only walks the user through **Files & Folders** access (kTCCServiceSystemPolicy{Documents}) — listing three processes to grant (Outpost.app, node, the Claude Code CLI shown as a version number). It does NOT mention:
+
+1. **Full Disk Access** (kTCCServiceSystemPolicyAllFiles) — required by `sync-apple-mail` and `sync-apple-calendar` skills to read `~/Library/Group Containers/group.com.apple.calendar/Calendar.sqlitedb` and the Mail SQLite store. Both skills' SKILL.md preambles state "Full Disk Access granted" as a prerequisite. On a fresh post-rename install, the user has no FDA grant for the new Outpost.app; first sync cycle fails silently in agent logs.
+2. **Automation / Apple Events** (kTCCServiceAppleEvents) — required by `draft-emails` (osascript→Mail.app) and `send-chat` (browser automation in some paths). Without onboarding to System Settings → Privacy & Security → Automation, the user has no path to re-grant.
+
+The conclusion text does say "if upgrading from a previous version and a process stops working, toggle it off then on" — but that targets Files & Folders specifically, not the four TCC subsystems #625 §8d enumerates.
+
+**Disposition.** Trivial fix — extend the conclusion-screen bullets with FDA + Automation sections. Same fix branch as Finding 1.
+
+#### Finding 3 (MEDIUM severity, structural observation — no spec today)
+
+**Title.** Dead TCC entitlements claim Calendar + Contacts API capability never exercised in code.
+
+**Location:** `products/outpost/macos/Outpost.entitlements:22-28`.
+
+```xml
+<!-- Calendar access (EventKit / direct SQLite) -->
+<key>com.apple.security.personal-information.calendars</key>
+<true/>
+
+<!-- Contacts (for entity extraction) -->
+<key>com.apple.security.personal-information.addressbook</key>
+<true/>
+```
+
+**Impact.** These entitlements have meaning for **sandboxed** apps calling EventKit (`EKEventStore`) or Contacts (`CNContactStore`). Outpost is unsandboxed (`com.apple.security.app-sandbox` set false on line 7-8) and accesses Calendar/Contacts data via Full Disk Access reads of the underlying SQLite databases — never calls EventKit or Contacts framework. Verified by `Grep` across `products/outpost/`: zero references to `EventKit|EKEventStore|CNContactStore|EKEvent|EKCalendar|requestAccess|CNContact`. The only Apple-Events / Apple-app integration is `draft-emails` (osascript→Mail.app), which is unrelated to these entitlements.
+
+Dead entitlements compound two risks:
+
+- **Trust drift.** macOS Privacy & Security shows Outpost as a Calendar/Contacts-capable app even though no API surface is exercised. A user reading the per-app privacy summary cannot validate "does Outpost actually use Calendar?" — the entitlement says yes, the code says no.
+- **Attack surface inflation.** A code-execution compromise inside Outpost.app inherits the entitlements declared by its signed binary. Removing the dead entitlements eliminates an "if attacker gains foothold, can they trivially `EKEventStore.requestAccess(...)` to bypass our SQLite-via-FDA model?" path.
+
+**Disposition.** Structural observation — needs product/staff input on direction: (a) drop the entitlements and tighten the bundle's declared capability, or (b) migrate sync skills from FDA SQLite reads to EventKit/Contacts framework (more robust, no FDA needed, but a real reimplementation across `sync-apple-calendar` + entity-extraction code). Cross-posted to issue #625 — keeps decision with the rename narrative's owner (PM) and the spec 600 author (Staff). No new spec branch today; revisit at the next `app-security-products` rotation if no decision lands.
+
+**Verified clean (no findings):**
+
+- **postinstall `bootout` ordering** — `pkg/macos/postinstall:21-57` follows the correct order: graceful stop (in-process `fit-outpost stop`) → killall → `bootout gui/$UID` (modern replacement for `launchctl unload`). Matches `#625 § Phase 8` panel-flag remediation already shipped via PR #624. Legacy `com.fit-basecamp.*` labels included for upgrade cleanup.
+- **postinstall symlink hygiene** — `rm -f /usr/local/bin/fit-outpost` (line 61) before `ln -sf` (line 99) prevents follow-symlink-as-root pivot. All path interpolations properly quoted.
+- **postinstall console-owner discovery** — `REAL_USER` derived from `stat -f "%Su" /dev/console`; `REAL_HOME` via `dscl . -read /Users/$REAL_USER NFSHomeDirectory`. No shell-metacharacter injection vector (real macOS usernames have constrained character set; dscl path is properly quoted).
+- **build-pkg.sh `BundleIsRelocatable=false`** — line 60 prevents macOS from auto-installing updates to user-relocated app bundle paths (defense against attacker pre-placing a malicious bundle copy outside `/Applications/`).
+- **`Outpost.entitlements:7-8` sandbox-disabled with clear rationale** — comment documents that spawning arbitrary CLI tools requires no-sandbox. Hardened runtime weakeners (`allow-unsigned-executable-memory`, `disable-library-validation`, `allow-jit`) follow spec 600 plan-a templates. Not flagged today — these are coupled to the Swift+Bun spawn model; revisiting requires the spec 600 surface.
+- **Socket-server steady-state permissions** — `socket-server.js:256-258` `chmodSync(socketPath, 0o600)` immediately after `listen()`. Socket lives at user-owned `~/.fit/outpost/outpost.sock` (default umask + user-only directory ancestor reduces TOCTOU window). `unlinkSync` (line 239) clears stale socket before bind.
+- **Socket request-type handling** — only three message types (`status`, `shutdown`, `wake`); unknown types return error. JSON parse wrapped in try/catch. No `eval` / `Function()`/ command interpolation paths. Wake requests look up agent by name from in-process config (no shell or subprocess directly here; agent-runner spawns claude separately under controlled argv).
+- **agent template `.claude/settings.json`** — explicit deny list covers `curl/wget/open/osascript/sudo/rm -rf/chmod/chown/killall/launchctl/brew` in Bash context, and read-deny for `~/.ssh ~/.aws ~/.gnupg ~/.config ~/.env`. Allow list is positive (specific bash commands + scoped Read/Edit). `additionalDirectories` matches the FDA scope claimed by sync skills. Note: `Bash(osascript *)` deny does NOT block `Bash(bun scripts/send-email.mjs ...)` → execFileSync osascript (Finding 1 path); this is intentional skill design, not a settings bypass.
+- **CLAUDE.md ethics block** — `products/outpost/templates/CLAUDE.md:9-30` enforces work-relevant scope, anti-weaponization, GDPR `req-forget` skill path, and 6-month inactive-retention review. Aligned with privacy-substrate model used in Landmark (spec 840 cross-product consistency).
+- **uninstall.sh data preservation** — confirms user data in `~/Documents/Personal/` and config in `~/.fit/outpost/` survive uninstall; only the app bundle, symlinks, LaunchAgents, and pkg receipts are removed.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | **2026-05-19 (revisit pass 3, PM run)** |
+| `cicd-pipeline` | 2026-05-19 (revisit pass 3, AM run) |
+| `app-security-libraries` | 2026-05-18 (revisit pass 3) |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `app-security-services` | 2026-05-12 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
+
+**Next canonical audit (5/20):** `actions-supply-chain` sole-oldest at 9 days. If Discussion #1022 verdict on 5/26 lands answer (a), the SHA-bump PR work surfaces in that rotation — sequencing is intentional.
+
+### Coordination outputs
+
+- **PR (this run)** — `fix/security-audit-2026-05-19-tcc-keys` carrying Finding 1 (`NSAppleEventsUsageDescription` add) + Finding 2 (`conclusion.html` FDA + Automation onboarding extension). `code:approved` applied at write time per phase-label SE-lane mitigation (5/18 validated pattern, PR #1013 worked example).
+- **Issue #625 comment** — flag Finding 3 (dead Calendar/Contacts entitlements) for product/staff disposition. Cross-link to fix PR for Findings 1+2. PM owns the rename narrative; structural decision is theirs to make.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 3 | `app-security-products` revisit pass 3: 2 trivial (Info.plist NSAppleEventsUsageDescription gap; conclusion.html FDA+Automation onboarding gap) + 1 structural-observation (dead Calendar/Contacts entitlements — cross-posted to #625, not a new spec). 11 defense-in-depth checks clean. n=36. |

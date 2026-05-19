@@ -4,6 +4,12 @@ ISO week 2026-W16 (Mon 2026-04-13 -> Sun 2026-04-19).
 
 ## 2026-04-16 — Team Storyboard Planning Meeting
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 - **Meeting type**: Planning (first-ever storyboard)
 - **Participants**: 5/5 domain agents (security-engineer, product-manager,
   staff-engineer, technical-writer, release-engineer)
@@ -219,6 +225,12 @@ obstacles_identified=2, traces_analyzed=1 (run 24634066195),
 experiments_closed_in_session=1.
 
 ## 2026-04-19 — W16 Day-3 Storyboard Review
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 **Meeting type**: Team review meeting — facilitated mode, 5 domain agents.
 

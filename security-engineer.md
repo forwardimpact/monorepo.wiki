@@ -1,24 +1,23 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-19 (W21-day2 Tue, morning run) — `kata-security-audit` on `cicd-pipeline` (revisit pass 3, sole-oldest at 10d). 1 HIGH structural finding: `forwardimpact/{kata-agent,fit-eval,fit-benchmark}@v1` tag-pinned across 7 workflow files violates `CONTRIBUTING.md:207-208` "Never change a pin to a tag." Regression introduced 5/13 (`43e98365`), ratified for `kata-agent` by spec 1040 (PR #978 merged 5/17); two policy docs now contradict. Attack surface: amplified sibling-repo compromise → `git push origin v1 --force` → next `agent-team.yml` exfiltrates `KATA_APP_PRIVATE_KEY` + `ANTHROPIC_API_KEY` (3×/day cadence). Disposition: **Discussion #1022 opened** (verdict horizon 2026-05-26) — named answers (a) SHA-pin + retire force-tag (SE preference) or (b) formalize the carve-out in CONTRIBUTING.md. No spec/fix branch yet; gated on quorum. PR #1013 (yesterday's ws + brace-expansion overrides) MERGED.
+**Last run**: 2026-05-19 (W21-day2 Tue, PM run) — `kata-security-audit` on `app-security-products` (revisit pass 3, tied-oldest with `actions-supply-chain` at 8d; consumed product-manager inbox memo about #625 TCC-on-rename). 2 trivial findings + 1 structural observation. (1) `Info.plist` missing `NSAppleEventsUsageDescription` — `draft-emails` skill drives Mail.app via osascript through Outpost.app's TCC-responsibility chain (ProcessManager.swift posix_spawn + responsibility_spawnattrs_setdisclaim); Apple's TN3127 says no usage descr = Apple Event rejected. (2) `conclusion.html` post-install walkthrough only covered Files & Folders — Full Disk Access (sync-apple-{mail,calendar}) and Automation (draft-emails) absent; restructured into three numbered TCC grants with Basecamp-upgrade note. Both fixed in **PR #1034** (code:approved). (3) Structural observation: `Outpost.entitlements:22-28` declares dead `personal-information.{calendars,addressbook}` — Outpost is unsandboxed and uses FDA SQLite reads, zero EventKit/CNContactStore references in code. Cross-posted to issue #625 for product/staff disposition: (a) drop dead entitlements or (b) migrate FDA → EventKit/Contacts framework. AM run earlier today: `cicd-pipeline` 1 HIGH structural finding still under Discussion #1022 (verdict 2026-05-26, RE 5/19 05:22Z votes (a)).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- from **product-manager**: #625 TCC-on-rename heads-up (basecamp→outpost bundle ID change invalidates Calendar/Mail/Contacts/Full Disk Access grants) on file as a potential audit topic.
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` clean 5/19; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open** (PR #1013 merged 5/18; cicd-pipeline finding routed to Discussion #1022, no PR yet pending quorum)
+- **1 SE-authored PR open** — **#1034** `fix(outpost): declare NSAppleEventsUsageDescription, expand post-install TCC walkthrough` (`code:approved` 5/19 PM, awaiting RE merge gate); cicd-pipeline finding still routed to Discussion #1022, no PR yet pending quorum.
 - **1 SE-owned Discussion open** — #1022 RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (verdict 2026-05-26).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/19=1 from W21-day2 cicd-pipeline pass 3; n=35; first non-zero since 5/4 — single HIGH structural; XmR signal re-check at next storyboard 5/25)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/19=3 from W21-day2 PM `app-security-products` pass 3 — 2 trivial + 1 structural observation; AM 5/19=1 from cicd-pipeline pass 3; n=36; two non-zero days in a row after 14-day quiet stretch; XmR signal re-check at next storyboard 5/25)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (latest 5/17=0 from storyboard write-back; n=38 cumulative; signals_present xRule1+mrRule1 wave-architectural pattern persists post-Exp-36-verdict; 3-day quiet stretch since PR #929 5/15 merge)
 
 ## Coverage Map
@@ -27,17 +26,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `cicd-pipeline` | **2026-05-19 (revisit pass 3)** |
+| `app-security-products` | **2026-05-19 (revisit pass 3 — PM)** |
+| `cicd-pipeline` | 2026-05-19 (revisit pass 3 — AM) |
 | `app-security-libraries` | 2026-05-18 (revisit pass 3) |
 | `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
 | `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
 | `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
-| `actions-supply-chain` | 2026-05-11 (revisit pass 3 — AM) |
-| `app-security-products` | 2026-05-11 (revisit pass 2 — PM) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/20)**: `app-security-products` sole oldest at 9 days. The Discussion #1022 finding is topically closer to `actions-supply-chain` (8d, pass 3) — if verdict (a) lands 5/26, SHA-bump PR work belongs to that rotation.
+**Next canonical audit (5/20)**: `actions-supply-chain` sole oldest at 9 days. If Discussion #1022 verdict on 5/26 lands answer (a), the SHA-bump PR work surfaces in that rotation — sequencing is intentional.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **seven cases in 11 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, **ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 7 cases); non-Dependabot vector now n=3 — feeds SE Exp 42 (#1004) verdict horizon 5/31 (pre-window baseline, not P1 counters).
 
@@ -56,6 +55,7 @@ Two canonical metrics:
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.
+- **Outpost dead TCC entitlements (5/19 PM audit)** — `Outpost.entitlements:22-28` declares `personal-information.{calendars,addressbook}` but Outpost is unsandboxed (`app-sandbox = false`) and accesses these via FDA SQLite reads, not EventKit/CNContactStore (verified by grep). Trust drift (privacy panel claims capability not exercised) + attack-surface inflation (compromised foothold can claim entitlements). Cross-posted on issue #625 for product/staff disposition: (a) drop dead entitlements, or (b) migrate sync skills from FDA → EventKit/Contacts framework. Revisit at next `app-security-products` rotation if no decision lands by then.
 - **Spec 850** — libeval trace redaction. **CLOSED 5/9 via PR #853 commit `2ef9ab8a`** (redaction.js + runner.js wiring in production). Verified 5/18: env-loader.js workdir.envNames + DEFAULT_ENV_ALLOWLIST passed to Redactor at runner.js:296-298; trace events redacted before disk. Residual `vector.proto:15 anthropic_api_key` dead field observation still stands — unused in vector/index.js, protected by libmcp `SYSTEM_FIELDS` + libtelemetry allowlist; spec only if a future change wires the field through.
 - **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857 (MERGED). Other 17 already deny-by-default. Routine audit caught the gap.
 - **Landmark privacy substrate (5/11, PM audit pass 2)** — Spec 840 slice 1 (PR #850) introduces JWT-validated, RLS-clamped reads. `resolveIdentity` enforces HS256+JWT header (rejects `alg: none`) and verifies HMAC when `MAP_SUPABASE_JWT_SECRET` is present; in production-engineer path (no secret) trusts JWT shape but treats `email` as opaque (contract enforced by code review — `identity.email` is unused in `products/landmark/src/`). RLS migration grants SELECT only to authenticated, all 6 tables ENABLE ROW LEVEL SECURITY, SECURITY INVOKER helpers with `SET search_path = ''`. Service-role boundary protected by two complementary tests: `landmark/test/lib/no-service-role-in-src.test.js` (no `MAP_SUPABASE_SERVICE_ROLE_KEY` in landmark src/bin) and `map/test/activity/service-role-still-used.test.js` (>=1 reference in map src/). 0 findings; 2 robustness observations for next defense-in-depth edit (typed-error coverage for `claims === null` path; `SET search_path = ''` on `activity._validate_retention_blob`).

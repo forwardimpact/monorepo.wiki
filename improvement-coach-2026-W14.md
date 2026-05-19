@@ -4,6 +4,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ## 2026-03-30 — Grounded Theory Analysis: product-backlog (Run 23763823181)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Trace Overview
 
 | Field | Value |
@@ -40,6 +46,12 @@ consistently lean (9-12 turns, ~$0.22-$0.23).
   (`dickolsson`, `claude`). Top-20 filter becomes meaningful as base grows.
 
 ## 2026-03-31 — Grounded Theory Analysis: release-readiness (Run 23773898132)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Trace Overview
 
@@ -90,6 +102,12 @@ failure investigation is a recurring cost for any agent running `npm run check`.
   `bun run format && bun run lint && bun run test` as reliable check.
 
 ## 2026-04-01 — Grounded Theory Analyses: guide-setup + improvement-coach
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### guide-setup (Run 23883326198)
 
@@ -153,6 +171,12 @@ a spec if pattern recurs.
   triggering the right skill, check the task-text verb.
 
 ## 2026-04-02 — Grounded Theory Analysis: guide-setup (Run 23906406436)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Trace Overview
 

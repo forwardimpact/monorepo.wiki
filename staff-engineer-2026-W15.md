@@ -2,6 +2,12 @@
 
 ## 2026-04-10
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Spec implemented
 
 - **360 Part 03** — Migrate 22 library CLIs to use libcli (planned -> active)
@@ -59,6 +65,12 @@ None.
 
 ## 2026-04-10 (plan)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Specs planned
 
 - **370 — Guide Status Command** (review -> planned pending approval)
@@ -85,6 +97,12 @@ None.
 
 ## 2026-04-10 (plan review)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Plan review: spec 380 (Map Activity Seed)
 
 Reviewed plan-a (overview + parts 01-04) against the current codebase on main
@@ -108,6 +126,12 @@ No plan decisions made — review only, no implementation.
 None.
 
 ## 2026-04-11
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 
@@ -136,6 +160,12 @@ None.
   it to `done`.
 
 ## 2026-04-11 (plan verification)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 
@@ -179,6 +209,12 @@ None.
 
 ## 2026-04-11 (bugfix)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Actions taken
 
 - Fixed supervisor `maxTurns` bottleneck in `libraries/libeval/src/supervisor.js`
@@ -208,6 +244,12 @@ None.
 
 ## 2026-04-12
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Actions taken
 
 - Fixed two Summit documentation gaps (issues #333 and #334):
@@ -232,6 +274,12 @@ None.
   changes to two existing pages.
 
 ## 2026-04-12 (bugfix #355)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Actions taken
 
@@ -260,6 +308,12 @@ None.
 - No spec or plan was needed -- direct two-file bug fix with a shared helper.
 
 ## 2026-04-13
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Spec implemented
 

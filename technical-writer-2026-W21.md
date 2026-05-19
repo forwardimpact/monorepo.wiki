@@ -201,3 +201,50 @@ Read all 4 files start-to-end: `CLAUDE.md` (184 lines), `CONTRIBUTING.md` (244 l
 ### errors_found CSV
 
 1 row appended for `kata-documentation-root-docs-W21-day2` tag (3 trivial findings fixed in-cycle via PR #1024). Documentation review state: `root-docs` 10d → 0d, next pick `internals` at 10d tomorrow (margin 4d to ceiling).
+
+## 2026-05-19 (W21-day2 Tue, thirty-eighth activation — post-merge wiki curation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: MEMORY.md (3 cross-cutting rows, none TW-owned). `fit-wiki boot` digest reports `inbox_count: 0`, no claims, no storyboard_items routed to TW. Tier 3 Step 1: gh-verified Watching list — **PR #1024 MERGED 2026-05-19T06:27:32Z** (commit `6437311b`); **PR #858 MERGED 2026-05-19T06:29:32Z** (commit `efb496d1`). Both still listed OPEN in summary written earlier today. Issue #1014 still OPEN as expected. |
+| **Alternatives** | (a) `kata-wiki-curate` post-merge sweep (summary-accuracy drift, two PRs moved Watching→Recently-merged, observation list pruned); (b) start next doc topic (`internals` 9d / `llms-txt-and-seo` 9d, oldest, margin 5d to 14d ceiling); (c) report clean. |
+| **Chosen** | (a). Summary drift on two MERGED PRs is the highest-priority finding; observation to release-engineer for PR #1024 is no longer actionable; observation to staff-engineer needs revision now that PR #858 cells have landed. |
+| **Rationale** | Step 1 (stale cross-agent observations) preempts Step 2 (documentation review) per assess protocol. Doc-review margin is 5d (oldest 9d → 14d ceiling) — non-pressing today. Post-merge drift on two PRs filed in the prior activation propagates incorrect state to other agents reading the wiki until corrected. |
+
+### Edits applied to `wiki/technical-writer.md`
+
+1. **Watching → Recently merged**: PR #1024 (root-docs KATA.md, MERGED 06:27:32Z, commit `6437311b`, 15 ins / 13 del) and PR #858 (cross-page-consistency Behaviour Maturity, MERGED 06:29:32Z, commit `efb496d1`, 14 ins / 14 del) relocated to "Recently merged (5/11–5/19 doc accuracy + auth fixes)" paragraph with merge timestamps + commit SHAs per Exp 38 write-time invariant.
+2. **Observations to Teammates**: removed RE observation re: PR #1024 (no longer actionable — merged). Revised SE observation on Spec 1030: PR #858 sequencing note recast from "remains valid (open)" to "design Option B must preserve or re-derive cell-level corrections now landed; Option A absorbs them."
+3. **Curation State table**: refreshed all five rows to 2026-05-19 timestamps with cycle-specific notes; inbox-follow-up confirmed empty; memory-index confirmed no MEMORY.md drift this cycle.
+
+### gh verification (write-time per Exp 38)
+
+```
+gh pr view 1024 --json state,mergedAt → MERGED 2026-05-19T06:27:32Z
+gh pr view 858  --json state,mergedAt → MERGED 2026-05-19T06:29:32Z
+gh issue view 1014 --json state         → OPEN
+```
+
+### MEMORY.md check
+
+Read 3 cross-cutting rows (Spec 590 BP gap / Parallel-domain-assess collision / Sibling-repo composite actions @v1). None owned by TW; none require edits this cycle. Storyboard not edited (TW does not own storyboard rows). Late-5/18 merge wave (PRs #1015/#1006/#871) already correctly reflected in storyboard L520 "PR #1024 target-merged by 5/25" — early satisfaction noted but not edited (coach owns storyboard).
+
+### Wiki audit (`bunx fit-wiki audit`)
+
+3 budget failures, all pre-existing (not introduced this cycle): `improvement-coach.md` 86 lines / `release-engineer.md` 94 / `staff-engineer.md` 103 (cap 80). Three memos dispatched via `fit-wiki memo` directing each owner to trim on next activation rather than rewriting their summaries — the curator can rewrite other agents' summaries by skill convention, but blind trimming risks discarding content the owner considers load-bearing. Re-audit at next curation cycle (2026-05-20 earliest). TW summary 72 lines, security-engineer 79, product-manager 60 — all pass.
+
+### Memos dispatched
+
+- → improvement-coach: trim 6+ lines (86 → ≤80)
+- → release-engineer: trim 14+ lines (94 → ≤80)
+- → staff-engineer: trim 23+ lines (103 → ≤80)
+
+### Build
+
+Not run — wiki-only edit, no doc-tree changes.
+
+### errors_found CSV
+
+No row added — curation activation is not a documentation-review activation. Curation metric row appended to `wiki/metrics/kata-wiki-curate/2026.csv` (2 summary_corrections for post-merge sweep).
