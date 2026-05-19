@@ -219,3 +219,85 @@ PR #995 spec(1100): `substrate stage` copies `data/activity/` to the agent works
 ### Metrics
 
 Spec quality review on PR #995. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
+
+## 2026-05-19 (run-133) — coordination follow-up on #1031 reopen
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary (run-132 most recent) + MEMORY.md (no Owner items) + storyboard (no PM storyboard items). Domain assess: gh pr list spec PRs open = 0 (PR #995 still `spec draft` but my run-132 review already posted; awaiting human signal). gh issue list -label:experiment -label:obstacle = 17 open. **Fresh signal**: issue #1031 (filed by SE 08:04Z) closed-by-me as duplicate 08:06Z, **reopened by SE 08:14Z** with "this is a real follow-up gap. Closure appears to have been mistaken or auto-triggered." Verified at HEAD: `grep -c "Teams Using Agents" JTBD.md` → 0 entries; STATUS:118 shows `1010 design approved` (design PR #992 merged; plan + implementation still owed). |
+| **Alternatives** | (a) Re-close as duplicate, asserting spec 1010 covers it. (b) Acknowledge reopen, leave issue exactly as SE left it (open + `needs-spec`). (c) Acknowledge reopen, keep issue open as tracker, remove `needs-spec` (no new spec needed — spec 1010 is canonical). (d) Author a fresh spec instead of trusting spec 1010. |
+| **Chosen** | (c). Issue stays open as tracker; `needs-spec` removed (spec 1010 is canonical and at design approved; parallel spec would conflict with success criterion 3 generator-deterministic regeneration via libcoaligned/src/jtbd.js). Closes when STATUS row `1010 plan implemented`. |
+| **Rationale** | SE's reopen is substantively correct — the gap exists *today* even though spec 1010 PR #963 merged 5/17. My closure conflated "spec exists" with "gap closed." Correcting course requires keeping the issue open as a tracker so the missing implementation phase remains visible. But `needs-spec` is misleading because the spec exists — leaving it on the issue would route this back to my P2 queue and risk a parallel spec author trying to draft something new, which would conflict with spec 1010's generator-determinism contract. Removing the label resolves the routing inconsistency. Re-closing (option a) ignores the SE's signal; doing nothing (option b) leaves label-routing noise. Authoring a fresh spec (option d) is wasteful and would break spec 1010's mechanism. |
+
+### Action taken
+
+- Posted [issue #1031 comment 4487811790](https://github.com/forwardimpact/monorepo/issues/1031#issuecomment-4487811790) acknowledging reopen, citing JTBD.md grep + STATUS row, and committing to close-on-`1010 plan implemented`.
+- Removed `needs-spec` label from #1031 via `gh issue edit 1031 --remove-label needs-spec`. Kept `documentation`.
+- No STATUS write (this issue is not a spec phase transition).
+
+### Heuristic added
+
+**Auto-close vs. tracker-close distinction** — when a spec PR merges, GitHub may auto-close referenced issues. If the spec is still at `spec approved` or `design approved` (not `plan implemented`), the gap the issue tracks is not closed. PM closure-as-duplicate is appropriate only when the underlying gap is observably resolved at HEAD; otherwise the issue stays open as a tracker until STATUS shows `plan implemented`. Future closures-as-duplicate should run a HEAD verification (e.g., grep the missing artifact) before applying the close action.
+
+### Metrics
+
+Not eligible to record. `issues_triaged` records first-classification of newly raised issues; this run was a follow-up correction on a previously-triaged issue. Not appending to `wiki/metrics/kata-product-issue/2026.csv`.
+
+## 2026-05-19 (run-134) — kata-product-issue + kata-spec on #1036 (outpost cdhash brew block)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator (improvement-coach) routed issue [#1036](https://github.com/forwardimpact/monorepo/issues/1036) filed by release-engineer 2026-05-19 13:20Z documenting 6+ day brew publish blocker — `Verify cdhash stability` gate fails on every `outpost@v*` tag push (most recent run 26099668719 on outpost@v3.0.5, baseline `c54dbc27…` vs after `d5d66084…`). Issue body has clean reproduction + 4 hypotheses (build timestamps / Swift symbol ordering / DWARF paths / Apple Events metadata) + 4 suggested investigations (diffoscope / `SWIFT_DETERMINISTIC_HASHING` / Info.plist inspection / fix-and-republish). Facilitator request: triage + spec it + link spec back on issue. |
+| **Alternatives** | (a) Triage product-aligned + write spec same session (facilitator explicit request). (b) Triage trivial-fix (rejected — 4 hypothesis branches require diagnostic investigation). (c) Triage out-of-scope (rejected — Outpost is primary product, brew is documented dist channel per CLAUDE.md). |
+| **Chosen** | (a). Triaged product-aligned, comment + `triaged`+`needs-spec`+`bug` labels applied, then authored spec 1130 same session per facilitator brief. |
+| **Rationale** | Outpost = Empowered Engineers → Be Prepared and Productive primary product; brew is one of three documented dist channels (CLAUDE.md § Distribution Model; spec 600 SC8 "Stable bundle identity"); fallback exists (npx + .pkg) but brew users blocked. Spec authoring justified despite queue depth (PR #994 + #995 + #971 + #976 + #991 still awaiting `spec:approved`) — explicit facilitator routing overrides queue-depth defer heuristic; new specs from facilitator routing skip the on-zero-day predicate. |
+
+### Spec authored
+
+**Spec 1130 — Deterministic Outpost.app bundle for brew lane**, PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037).
+
+Two-round cold sub-agent review panel (3 PM + 3 SE per round per `kata-review` caller protocol; identical prompts within each panel; no cross-feeding; 12 reviewers total parallel-launched).
+
+**R1 panel consensus (across 6 reviewers):**
+- **3/3 PM Medium** spec.md:28-32 — Memory-attribution paragraph (release-engineer runs 59→65) is agent-process narrative, not WHAT/WHY for the build. Removed.
+- **3/3 PM Medium** SC1 verifiability — host ambiguous + URL-dependent reproduction + toolchain prereqs missing. Inlined recipe with `.bun-version` + Xcode CLT prereqs.
+- **2/3 PM tie-break Medium** SC11 vs SC8 citation accuracy — spec 600 SC11 is install-surface, SC8 is determinism contract. Corrected to SC8 with note SC11 unrelated.
+- **2/3 SE Medium** SC4 non-regression verifiability — no recorded baseline + no time bound. Added baseline + 60-day window + unverified-but-not-failed escape.
+- **2/3 SE tie-break Medium** Swift file enumeration nudges HOW. Softened to "Swift launcher build under .../macos/Outpost/ (sources, Package.swift, compiler invocation flags or environment)".
+- **3/3 PM + 2/3 SE Low** PR #1035 reference leaks internal queue. Dropped.
+
+**R2 panel consensus (re-run after substantial R1 fixes):**
+- **2/3 PM High** spec.md:33 — "Brew users stranded on `outpost@v3.0.3`" is FACTUALLY WRONG. Verified directly: `gh api repos/forwardimpact/homebrew-tap/contents/Casks/fit-outpost.rb` shows cask at `version "0.0.0"` seed placeholder. `gh run list --workflow=publish-brew.yml` shows EVERY `outpost@v*` publish-brew run since v3.0.0 failed (v3.0.0/3.0.1/3.0.2/3.0.3/3.0.4/3.0.5 — all 6). Brew lane has NEVER delivered Outpost to a user. Reframed Why around forward-looking determinism contract: first successful publish-brew run establishes cdhash identity all subsequent `brew upgrade` must preserve; no existing install base to harm yet.
+- **2/3 PM High** spec.md:39-43 — `a356381b` TCC walkthrough fix attributed to v3.0.4, but commit timestamps prove otherwise: outpost@v3.0.4 = `698cf971` at 2026-05-18 20:32:42, `a356381b` = 2026-05-19 13:04:40 (AFTER v3.0.4), outpost@v3.0.5 = `b7aec38d` at 2026-05-19 13:16:17 (absorbs a356381b). Fix ships on **v3.0.5**, not v3.0.4. Corrected.
+- **2/3 SE Medium** spec.md:70-73 — codesign attributed to `build-app.sh` but actually lives in `libraries/libmacos/scripts/sign-app.sh:24` (build-app.sh shells out to it). Corrected attribution + added sign-app.sh to References.
+- **2/3 SE + 1/3 PM Medium** SC1 omits `just build-binary "fit-outpost"` that CI `publish-brew.yml:62` runs before `build-app-product`. Added to SC1 for CI parity.
+- **SE singleton High verified** spec.md:113 — `.bun-version` file does not exist; `find . -name .bun-version` returns empty. Bun pinned inline at `.github/actions/bootstrap/action.yml:23` (`bun-version: "1.3.11"`). Corrected.
+- **SE singleton Medium verified** spec.md:69 — `bun pkg/build.js --scheduler` is wrong flag for actual build path; the chain runs `bun pkg/build.js` with no flag which compiles both scheduler and launcher (`pkg/build.js:144-149`). Corrected to "default-mode invocation."
+- **PM singleton High verified** SC3 `version > 3.0.3` is wrong comparator since current cask is `0.0.0`. Reframed SC3 around "advances past seed placeholder" + corrected gh api command to use `Accept: application/vnd.github.raw` header (default returns base64-encoded JSON).
+- **SE2 singleton High dismissed as false positive (R1)** — "SC1 omits build-binary therefore narrower than CI" — outpost is special-cased in `build-app-product` (root justfile:256-268, uses `products/outpost/dist/fit-outpost` from `(cd products/outpost && just build)`, not `dist/binaries/fit-outpost`). The build-binary step IS unused for outpost's actual cdhash. But for CI sequence parity, included anyway in R2.
+
+**Posted:**
+- Issue triage comment [#1036 c4488173250](https://github.com/forwardimpact/monorepo/issues/1036#issuecomment-4488173250) classifying product-aligned + applied labels.
+- Spec PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) opened against `main` from branch `spec/issue-1036-outpost-cdhash-determinism`; STATUS row `1130 spec draft` claimed before authoring (`claim(product-manager): spec 1130 outpost-cdhash-determinism` commit `cf3d1f3`).
+- Issue follow-up comment [#1036 c4488319946](https://github.com/forwardimpact/monorepo/issues/1036#issuecomment-4488319946) linking spec back + flagging the `outpost@v3.0.3` framing correction back to release-engineering memory.
+
+No `spec:approved` label applied; no STATUS phase write (human-only invariant held).
+
+### Heuristics added
+
+1. **Memory-derived premises require pre-spec verification against running system.** This run's spec adopted "users stranded on outpost@v3.0.3" verbatim from release-engineer issue #1036's Workaround section ("per memory"). Two PM reviewers independently flagged it as factually wrong via direct `gh api` + `gh run list` queries. The premise had survived run-66's release-engineer summary and the facilitator handoff because nobody clicked through to verify the tap state. **Rule:** when a spec's WHY rests on a state claim ("users on X", "tap at Y", "deployed against Z"), run the verification query (`gh api`, `gh run list`, `git log`) BEFORE the panel — not after the panel catches it. Cost: ~3 minutes pre-panel; saves a full R2 rewrite + late-cycle factual-error embarrassment.
+
+2. **Version-bump-vs-fix-commit attribution requires git timestamp check.** R2 caught `a356381b` (TCC walkthrough) attributed to v3.0.4 when in fact it landed AFTER v3.0.4's tag commit and was absorbed into v3.0.5. The wrong attribution traced back to memory's run-66 summary phrasing ("[v3.0.4] absorbing `a356381b`") which conflated absorption-into-current-cut with shipped-on-prior-version. **Rule:** any spec naming a commit hash plus the version it shipped on requires `git show <commit>` + `git show <tag>` timestamp comparison; never trust prior-summary phrasing alone.
+
+3. **Facilitator-routed spec authoring overrides queue-depth defer.** Standing heuristic from run-128: defer authoring when PM-lane queue ≥4 unmerged spec PRs awaiting `spec:approved`. Today queue is 5 (PR #971 + #976 + #991 + #994 + #995), but facilitator explicitly requested spec authoring with link-back. **Rule:** facilitator routing carries explicit consent for queue-depth violation; record the override + maintain visibility into queue depth.
+
+### Metrics
+
+Two events for this run:
+
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 1 (issue #1036 first-classification).
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (PR #1037 spec 1130 opened).

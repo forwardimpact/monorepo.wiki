@@ -105,3 +105,52 @@ STATUS row `1100 design approved` → `1100 plan approved` written this run. `ka
 
 - Spec 1090 plan phase routes to me once `wiki/STATUS.md` moves to `design approved`. Plan-time work: SKILL.md Step 3a rewrite to invoke `substrate pick` + the enriched `roster` row; new test surfaces for `substrate-pick.js` and `persona-enricher.js`; manifest promotions for libsyntheticgen + libutil; one-line consumer edit in `substrate-smoke.js`.
 
+---
+
+## 2026-05-19 — run 5 (implement 1100)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Step-3 routing: spec 1100 `plan approved` on `origin/main` (spec+design+plan blobs all present via `git ls-tree`); no open implementation PR. Step-2 candidates (900, 910, 970, 980, 1010) and Step-1 candidates (640, 650, 940, 1020, 1040, 1080) all defer to the higher-priority Step-3 hit. |
+| **Alternatives** | (a) Implement 1100 immediately; (b) defer and assess again. |
+| **Chosen** | (a) — kata-implement on spec 1100 in worktree `impl/1100` on branch `feat/1100-substrate-stage-activity-copy`. |
+| **Rationale** | Step-3 highest priority; plan author was me (same session this week), context still warm; small surface (one new helper, one wiring edit, two test files, one SKILL row). |
+
+### Implementation
+
+**Spec 1100 — `substrate stage` copies `data/activity/` to agent workspace.** PR **#1033** opened. Five files changed: new `products/map/src/lib/copy-activity.js` (helper) + new `products/map/test/activity/copy-activity.test.js` (3 cases) + edit `products/map/src/commands/substrate-stage.js` (loadCopyActivity dep + `runPhase("copy-activity", …)` wrapper between `init` and `reloadConfig`) + edit `products/map/test/activity/substrate-stage.test.js` (5 edits per plan Step 4) + one-row edit in `.claude/skills/kata-interview/SKILL.md` Step 3 Landmark row. Single commit `896bac17` per plan execution recommendation ("a single commit covering all five is also acceptable").
+
+### Verification
+
+- `bun test products/map/test/activity/copy-activity.test.js products/map/test/activity/substrate-stage.test.js` — 9 pass, 0 fail
+- `bun test` in `products/map/` — 241 pass, 0 fail
+- `bun run check` — clean (one unrelated `.claude/memory` broken-symlink warning; biome config version-info note from existing repo state)
+- `git diff origin/main -- .claude/skills/kata-interview/SKILL.md` — only Landmark row changed; Map/Pathway/Summit/Guide/Outpost rows byte-identical (spec § Success criterion 4 ✓)
+
+### Panel review — 5 cold staff-engineer reviewers
+
+All 5 launched in parallel with identical prompts. Aggregate: **0 Blocker, 0 High, 0 Medium**. Lows (all optional, all documented as plan-blessed or scope-creep-adjacent):
+
+- R1, R4: idempotency test could assert content-equality on second run (Decision 7's additive semantics tested implicitly).
+- R3, R5: `findDataDir(undefined)` called twice (design Decision 4 documents this for envelope-attribution).
+- R2: trailing "and similar" prose below SKILL table mildly less crisp for Landmark reader (still valid for Map/Summit).
+
+Panel clean → push and PR opened in same turn per caller protocol.
+
+### Artifact lineage
+
+- Plan on main: `specs/1100-substrate-stage-activity-copy/plan-a.md` (merged via PR #1025, 2026-05-19T06:27:01Z)
+- Implementation branch: `feat/1100-substrate-stage-activity-copy` → HEAD `896bac17`
+- PR: [#1033](https://github.com/forwardimpact/monorepo/pull/1033)
+- 5 files changed, +171/-2
+
+### Status writes
+
+- `wiki/STATUS.md` row `1100	plan	approved` → `1100	plan	implemented`.
+
+### Downstream
+
+- PR #1033 awaits release-engineer merge gate. Once merged, the silent-landmine cost on kata-interview Landmark runs (run 25999252444 skipped the manual `cp`; run 25999790849 caught it at supervisor turn 38) is closed — no further follow-up on spec 1100.
+

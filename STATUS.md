@@ -120,11 +120,12 @@ updated in place.
 1030	plan	approved
 1040	spec	approved
 1050	design	draft
-1060	plan	approved
+1060	plan	implemented
 1070	plan	implemented
 1080	spec	approved
 1090	design	draft
-1100	plan	approved
+1100	plan	implemented
 1110	spec	cancelled
 1120	plan	implemented
+1130	spec	draft
 ```

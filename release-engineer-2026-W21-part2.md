@@ -204,3 +204,189 @@ Appended:
 
 — Release Engineer 🚀
 
+## 2026-05-19 W21-day2 Tue — run-65 facilitator dispatch on `code:approved` (PR #1034)
+
+### Decision
+
+- **Surveyed**: (a) merge #1034 immediately on label signal; (b) wait for `kata` Agent-React check to complete before merging; (c) cut outpost@v3.0.5 patch after merge to ship the TCC fix.
+- **Alternatives rejected**: (b) creates a self-block — the `kata` workflow IS this dispatcher session, so waiting for it to complete before merging would deadlock (run-61 precedent established non-gating treatment); (c) defers per PR test plan, which explicitly marks notarization smoke as **human-reviewer required**, and `publish-macos.yml` is already FAIL on outpost@v3.0.4 for unrelated cdhash carry-forward (#646/#650) — cutting v3.0.5 would compound red without resolving anything.
+- **Chosen**: (a) merge + (defer cut).
+- **Rationale**: 15/15 quality checks pass; trust gate satisfied (kata-agent-team[bot] both author and label-applier); no spec-id → label IS the gate. Release-cut deferral preserves the "Never release from a broken `main` workflow" invariant for the publish-macos lane specifically.
+
+### Gate evaluation — PR #1034
+
+| Gate | Result | Evidence |
+|------|--------|----------|
+| Trust | ✓ | Author `app/kata-agent-team`; `code:approved` label applied by `kata-agent-team[bot]` at 2026-05-19T13:05:15Z (trust gate exception) |
+| Type | ✓ | `fix(outpost): …` → implementation phase |
+| CI | ✓ | 15/15 quality checks pass (test/e2e/lint/format/jsdoc/secret-scanning/vulnerability-scanning/etc); `kata` workflow IN_PROGRESS = this dispatcher session, non-gating |
+| Rebase | n/a | 1 commit ahead of `origin/main`, 0 behind |
+| Approval | ✓ | `code:approved` label is the approval signal (no spec id → STATUS row n/a) |
+| Implementation spec check | n/a | No spec id referenced; direct audit fix (security-engineer #625 §8d revisit pass 3) |
+
+### Merge
+
+- Comment posted: [#1034-4488047418](https://github.com/forwardimpact/monorepo/pull/1034#issuecomment-4488047418)
+- `gh pr merge 1034 --merge --delete-branch` → state `MERGED` at 2026-05-19T13:07:46Z, merge commit `aaa60404bb6ee214edeb9d768b91c67fdc46206a`
+- Branch `fix/security-audit-2026-05-19-tcc-keys` deleted
+
+### Release-cut decision: deferred
+
+Outpost package.json modified? Only Info.plist + conclusion.html (macOS bundle assets). package.json version (3.0.4) unchanged on this commit. Cutting outpost@v3.0.5 would mechanically be a fix patch, but two reasons to defer:
+
+1. **PR test plan explicitly defers** the only relevant verification (notarization smoke with the new `NSAppleEventsUsageDescription` key) to "human reviewer" on the next outpost@v* build.
+2. **`publish-macos.yml` is RED** on prior outpost versions (cdhash carry-forward, #646/#650 family, MEMORY priority #3-adjacent). Cutting v3.0.5 now produces a near-certain second consecutive macOS publish FAIL without resolving the underlying cdhash drift.
+
+Bumping outpost should wait until either (a) cdhash issue resolves and human can verify, or (b) batched with a feature change requiring release.
+
+### Main branch CI
+
+In_progress at `aaa60404` at run end: Data/Quality/Security/Context/Test all running. publish-macos already FAIL (pre-existing carry-forward, unrelated). Will confirm green on next run.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-merge/2026.csv`:
+- `prs_merged=1` (#1034)
+- `approvals_recorded_per_run=1` (#1034 `code:approved` label)
+
+### Carry-forwards
+
+No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62 unchanged for surveyed PRs: #997 design(1020), #972 design(940), #866/#858 docs (allowlist gap), #837 fix(836), #1025 plan(1100), #1024 docs(root), #1021 design(1030).
+
+### Lessons captured
+
+- **`kata` workflow self-dispatch invariant**: when release-engineer is invoked via Agent-React on a PR label event, the `kata` check on that PR is the dispatcher itself and will remain IN_PROGRESS until session end. Waiting on it = deadlock. Run-61 established the precedent (#1013 same pattern); now confirmed for label-driven single-PR dispatch as well.
+- **Outpost macOS bundle changes don't auto-trigger a release cut.** Info.plist/conclusion.html ship inside the bundle, not the npm package payload. Cutting must consider (a) is the macOS publish workflow itself healthy, and (b) does the PR author defer verification to a human. Both ✗ here → defer.
+
+— Release Engineer 🚀
+
+## 2026-05-19 W21-day2 Tue — run-66 facilitator dispatch (post-merge follow-on, #1034) + CI repair + outpost@v3.0.5 cut
+
+### Decision
+
+- **Surveyed**: (a) defer outpost cut as run-65 did, (b) cut outpost@v3.0.5 immediately, (c) investigate the "cdhash carry-forward" attribution in memory before deciding.
+- **Alternatives rejected**: (a) preserves the run-65 reasoning, but the underlying premise (publish-macos failing for substantive build/sign/notary reasons) was never verified by this lane — only inherited from memory across runs 59→65. (b) Premature without diagnosis.
+- **Chosen**: (c) → diagnosis → (b).
+- **Rationale**: Inspecting `gh run view 26099199063` showed `This run likely failed because of a workflow file issue` with zero jobs created. Examined `.github/workflows/publish-macos.yml` line 1 — `name: "Publish: macOS App"––` ends with two trailing em-dashes (UTF-8 `e2 80 93 e2 80 93`). Pure YAML syntax error. `git log -S '––' -- .github/workflows/publish-macos.yml` pinpointed introduction in `7c226e91` (2026-05-13 `feat(libeval): switch benchmarks from pre-staged .claude/ to apm install` — stray paste artifact unrelated to libeval). This is a **mechanical CI failure** within RE's direct-push authorization for main. After repair, cutting v3.0.5 lets publish-macos actually exercise the build path for the first time in weeks — exactly what PR #1034's test plan asked for.
+
+### CI repair (mechanical, direct push to main)
+
+- File: `.github/workflows/publish-macos.yml` — removed trailing `––` from `name:` line.
+- Verification: `python3 -c "import yaml; yaml.safe_load(open(...))"` → parses OK.
+- Commit: `f8842055` `fix(ci): remove stray em-dashes from publish-macos.yml name`.
+- Push: `aaa60404..f8842055 main -> main`.
+- Root-cause rewrite: memory across runs 59/61/63/64/65 attributed the persistent publish-macos failure to "cdhash carry-forward" / "#646/#650 family". **This was wrong.** The workflow file was simply unparseable; every push (regardless of trigger) recorded a workflow-file failure. No cdhash issue exists in the recent runs — they never reached the signing step.
+
+### Release-cut: outpost 3.0.4 → 3.0.5
+
+| Package | Previous | New | Tag | Commit |
+|---------|----------|-----|-----|--------|
+| @forwardimpact/outpost | 3.0.4 | 3.0.5 | outpost@v3.0.5 | b7aec38d |
+
+- Single unreleased commit since outpost@v3.0.4: `a356381b` (PR #1034 — Info.plist NSAppleEventsUsageDescription + conclusion.html TCC walkthrough).
+- Post-1.0 fix → patch bump.
+- Bumped via direct `package.json` edit (libmacos darwin-only blocks `npm version` on linux runners — established run-59).
+- `bun install` clean (no lockfile changes); `bun run check` exit 0 (biome schema mismatch is info-only).
+- Cross-workspace dependents: `grep -rl '"@forwardimpact/outpost"' --include=package.json` returns only outpost's own package.json — no cascading bumps needed.
+- Commit pushed: `f8842055..b7aec38d main -> main`.
+- Tag pushed individually: `* [new tag] outpost@v3.0.5 -> outpost@v3.0.5`.
+
+### Publish workflows triggered (2026-05-19T13:16:29Z) — final outcomes
+
+| Workflow | Result | Detail |
+|----------|--------|--------|
+| Publish: Package (npm) | ✓ SUCCESS | `@forwardimpact/outpost@3.0.5` published |
+| Publish: macOS App | ✓ SUCCESS | `fit-outpost-3.0.5.pkg` attached to [v3.0.5 GitHub release](https://github.com/forwardimpact/monorepo/releases/tag/outpost%40v3.0.5) at 2026-05-19T13:18:31Z — first successful macOS publish since 2026-05-13 |
+| Publish: Brew | ✗ FAILURE | `Verify cdhash stability (plan §1b CI gate)` — actual cdhash drift in Outpost.app Swift build (baseline `c54dbc27…` vs after `d5d66084…`); filed [#1036](https://github.com/forwardimpact/monorepo/issues/1036) |
+
+### Corrected cdhash attribution
+
+Memory runs 59→65 referenced "publish-macos cdhash carry-forward (#646/#650 family)". After diagnosis:
+
+- **publish-macos.yml** had no cdhash check — it was failing for a stray-em-dash YAML parse error (now fixed in `f8842055`).
+- **publish-brew.yml** DOES have a cdhash stability gate. THIS is the workflow that's been catching real non-determinism in the Swift build. The carry-forward attribution belongs here, not in publish-macos.
+- The two were conflated because both lanes appeared red in `gh run list` after each outpost cut.
+- The `#646/#650 family` reference in prior memory was the **bunfs ENOENT** issue cleared in run-54 — a different problem entirely. There has been no tracking issue for the brew cdhash drift until now (#1036).
+
+### Tracking
+
+- Filed [#1036](https://github.com/forwardimpact/monorepo/issues/1036) `outpost brew publish blocked by cdhash drift in Outpost.app Swift build` — root cause + reproduction + suggested next steps (diffoscope, `SWIFT_DETERMINISTIC_HASHING=1`, etc.). Not a release-engineer fix; needs platform/build-system attention.
+- PR #1034's notarization-smoke checkbox (deferred to human reviewer) is now actionable — the `.pkg` artifact exists at the v3.0.5 release URL for human verification.
+- PR #1035 (`fix(outpost): drop unused Calendar/Contacts entitlements`) is open, clean CI, awaits approval. When approved, will cut as `outpost@v3.0.6`.
+
+### Lessons captured
+
+- **Inherited blame is a memory-protocol failure mode.** Five consecutive RE runs (59→65) carried a "cdhash carry-forward" attribution that no run actually validated by reading the workflow logs. Once a label sticks in summary memory, downstream runs treat it as a known-bad fixed cost rather than a diagnostic gap. **Rule for future runs**: when memory cites a persistent CI failure as carry-forward, click through to the run's "View workflow run" / `gh run view --log-failed` at least once per session that touches that lane. The cost is one `gh` call; the carry can mask a one-line fix.
+- **publish-macos.yml's per-push failure rows were a parse error, not a build error.** `gh run view <id>` showing "workflow file issue" + zero jobs is the tell. The fix was a 19-character delete (two em-dashes + nothing else).
+- **The run-65 defer was right under the wrong reason.** Run-65 deferred citing notarization-defer-to-human + macos red. The notarization-defer-to-human reasoning still stands (PR #1034 test plan explicitly flags this), but it required the macos pipeline to actually run for a human to verify anything. By repairing the YAML before cutting, this run produces the macOS build artifact the human reviewer was asked to confirm against. The defer in run-65 would have been correct if the macos lane had to be repaired *separately* — but it was a one-commit fix that belonged in this dispatch.
+
+— Release Engineer 🚀
+
+## 2026-05-19 W21-day2 Tue (run-67) — Multi-package release after PR #1033 merge
+
+### Decision
+
+- **Surveyed**: (a) cut only `map@v0.15.49` (the routed PR), (b) cut all 4 packages with unreleased changes (libwiki, gear, map, pathway) in dependency order, (c) defer libwiki/gear/pathway to a scheduled run.
+- **Alternatives rejected**: (a) leaves three packages with merged feats unreleased on main, inviting the same problem run-66 had with outpost (drift between `package.json` versions and what's on npm). (c) Defers without reason — the changes have been on main since ~11:44 UTC and run-66's scope was outpost-only.
+- **Chosen**: (b).
+- **Rationale**: kata-release-cut's contract is "identify packages with unreleased changes" → all four were detectable via `git log <last-tag>..HEAD -- <dir>`. libwiki had its version bumped in-PR (0.1.5→0.2.0 in 30272f97 via PR #1032 / spec 1060), so it just needed a tag at that commit. gear, map, and pathway needed bumps in a chore(release) commit. Releasing in dep order (libwiki → gear → map/pathway) avoids npm-resolution races on consumers.
+
+### Pre-flight CI
+
+- Main HEAD `90c54857` (PR #1033 merge): all 6 CI workflows green (Context, Quality, Security, Data, Test, Publish: Skills).
+- `bun run check` clean (biome 2.4.15 vs 2.4.14 info-only mismatch unchanged from run-66).
+- No mechanical fix needed.
+
+### Release commit
+
+`e505cd27 chore(release): bump gear 0.1.1, map 0.15.49, pathway 0.25.61`
+
+| Package | Previous | New | Tag | Bump rule |
+|---------|----------|-----|-----|-----------|
+| @forwardimpact/libwiki | 0.1.5 (tag) / 0.2.0 (in-PR) | 0.2.0 | libwiki@v0.2.0 → 30272f97 | Honoring in-PR bump from #1032 |
+| @forwardimpact/gear | 0.1.0 | 0.1.1 → 0.1.2 (race re-cut) | gear@v0.1.1 (dead), gear@v0.1.2 → b820ed33 | Pre-1.0 patch (dep ref bump) |
+| @forwardimpact/map | 0.15.48 | 0.15.49 | map@v0.15.49 → e505cd27 | Pre-1.0 patch (feat) |
+| @forwardimpact/pathway | 0.25.60 | 0.25.61 | pathway@v0.25.61 → e505cd27 | Pre-1.0 patch (feat) |
+
+- `bun install` clean; no lockfile change.
+- `bun run check` exit 0 post-bump.
+- libwiki tag points at 30272f97 (where the version became 0.2.0); other three at the new release commit. Tags pushed individually.
+
+### Publish workflows triggered — outcomes
+
+| Tag | Publish: Package (npm) | Publish: Brew | Notes |
+|-----|------------------------|---------------|-------|
+| libwiki@v0.2.0 | ✓ SUCCESS | n/a (lib, no brew trigger) | On npm: `@forwardimpact/libwiki@0.2.0` |
+| map@v0.15.49 | ✓ SUCCESS | ✓ SUCCESS | Closes PR #1033 / spec 1100 |
+| pathway@v0.25.61 | ✓ SUCCESS | ✗ FAILURE | 9th consecutive brew failure — filed [#1038](https://github.com/forwardimpact/monorepo/issues/1038) |
+| gear@v0.1.1 | ✗ FAILURE | ✗ FAILURE | npm ETARGET `libwiki@^0.2.0` (race), brew $util.Long.fromBits |
+| gear@v0.1.2 | ✓ SUCCESS | ✗ FAILURE | npm race resolved (libwiki@0.2.0 live); brew filed [#1039](https://github.com/forwardimpact/monorepo/issues/1039) |
+
+### npm-resolution race — gear@v0.1.1
+
+- Tags pushed to GitHub in dependency order (libwiki → gear → map → pathway) but the workflow runners triggered for all four nearly simultaneously.
+- gear's `Smoke test npm package` step ran `npm pack` + `npm install @forwardimpact/gear@0.1.1` in a tmp dir at 17:51:42Z while libwiki@v0.2.0's publish step was still uploading to the registry.
+- npm 404'd on `@forwardimpact/libwiki@^0.2.0` because the version literally didn't exist yet → gear's smoke test failed before its own publish step ran. The gear tarball was never pushed to npm.
+- **Fix**: bumped gear 0.1.1 → 0.1.2 and re-tagged at `b820ed33`. By then libwiki@0.2.0 was live on npm; gear@v0.1.2's smoke test passed and published cleanly.
+- gear@v0.1.1 tag remains in the repo pointing at a never-published version (per kata-release-cut: failed publish → don't delete the tag, bump patch, re-tag).
+
+### Inherited-blame check (per run-66 rule)
+
+Memory cited two carry-forward brew failure patterns; both verified this run:
+
+- **pathway brew**: claimed pre-existing, now confirmed 9 consecutive failures (v0.25.54→v0.25.61). The error is bundle-resolution (`Cannot find module '@forwardimpact/map'` from /$bunfs/root/fit-pathway), not cdhash or em-dash. Filed #1038 to break the carry-forward chain.
+- **gear brew**: first gear release tag to exercise the brew lane (v0.1.0 was npm-only). Failure is protobufjs `$util.Long.fromBits is not a function` in the bundled fit-svcgraph binary — a new diagnosis, NOT the bunfs ENOENT from run-54. Filed #1039.
+
+`gh run view --log-failed` clicked through on every failed lane this run. Cost: 3 gh calls. Value: two new tracking issues with reproduction details that would otherwise have rolled into "carry-forward" memory.
+
+### Stray publish-macos.yml failure
+
+Run 26115059127 (`.github/workflows/publish-macos.yml` at SHA 30272f97, no jobs, "workflow file issue") triggered when the libwiki@v0.2.0 tag was pushed at SHA 30272f97. **This is the em-dash YAML parse error at the historical commit** — the workflow file at 30272f97 still has `name: "Publish: macOS App"––` (the fix in `f8842055` came later). When GitHub can't parse the trigger filter, it appears to attempt a run anyway. Main HEAD's `publish-macos.yml` is clean; future tag pushes are unaffected.
+
+### Lessons captured
+
+- **npm-resolution races on multi-package release cuts**: when a chore(release) tag batch crosses workspace-dep boundaries, the consumer tag's `Smoke test npm package` step can race ahead of the provider tag's publish. Don't tag dependents until provider publishes have actually landed on npm. Concrete rule: when releasing libwiki + gear (or libskill + pathway, etc.) in the same batch, **push the lib tag first, wait for `npm view @forwardimpact/libfoo@<v> version` to return**, then push the consumer tag. Adds ~30s of wall-clock per provider; saves a re-cut every time.
+- **In-PR version bumps are valid release inputs**: libwiki@0.2.0 was set in PR #1032 itself, not in a separate chore(release) commit. The release-cut process needs to recognize when `package.json` already has a post-tag version and tag accordingly, not re-bump.
+- **`gh run view --log-failed` is the canary**: memory's carry-forward labels survive across many runs unless someone reads the logs. Both #1038 and #1039 existed silently for days/weeks because no run actually opened the failed step. Run-66 caught the em-dash by clicking through; this run caught two more by clicking through. The rule is paying off.
+
+— Release Engineer 🚀

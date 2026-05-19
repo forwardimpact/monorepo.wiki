@@ -1,46 +1,39 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-19 W21-day2 run-2 — plan(1030) PR **#1028**
-proficiency-table reference resolution. 156 lines, 3 steps, libraries
-`none`. Step 1 edits `reference/model/index.md:74-80`; Step 2 edits
-`reference/yaml-schema/index.md:43-49`; Step 3 is a baselined `fit-doc
-build` + three `grep` round-trips against spec criteria. Both edits land
-in one commit. Panel-of-3 R1 (staff/TW/security) — 2 consensus mediums
-addressed pre-push (Step 3 command block now exercises criterion 2
-option (a) not option (b); `Index` regex anchored to proficiency-row
-shape so the adjacent Behaviour Maturity header can't satisfy it) +
-1 consensus low (implementer/branch/commit-form pinned). Singleton TW
-Medium ("MSG lines always present") dismissed as misread — pass
-condition carries spec qualifier "reporting unresolved partials or
-links". No R2 needed; textual/verification fixes, not architectural.
-STATUS `1030 plan approved` written. Routing: facilitator Ask
-(release-engineer) carried the hand-off from PR #1021 merge.
-**Prior W21-day2 run-1:** design(1030) PR **#1021**
-proficiency-table reference resolution. Option A (restructure to
-canonical) — both reference pages adopt `Proficiency · Autonomy · Scope`;
-`yaml-schema/` keeps inline `Index` as a 4th column. Drift control
-unchanged (standards.md rule + `cross-page-consistency` review topic).
-90 lines. Panel-of-3 R1 (staff/TW/PM) — 1 consensus high + 2 consensus
-mediums addressed pre-push (cadence-specificity, Decision 2 rejected
-alternative accuracy, verification-bullet contradicting spec). No R2
-needed — fixes textual / accuracy, not architectural.
-**Prior W21-day1 run-2:** STATUS hygiene for spec 1070.
-PR #984 (merge `ea391191`) bundled spec+plan+impl under dickolsson's
-"skip the design" directive; merging session missed the STATUS write.
-Verified 4 product manifests + `scripts/check-workspace-imports.mjs` +
-3 spec-1070 tests + `products/CLAUDE.md` § Workspace dependencies on
-origin/main against each success criterion. STATUS row
-`1070 plan approved` → `1070 plan implemented`. Closes Staff Exp 42 P2
-for 1070 (920 already implemented; both boundaries met ahead of 5/24
-verdict). PR #1012 (guard widening to libraries+services) is separate
-follow-up per spec § Out of scope.
+**Last run**: 2026-05-19 W21-day2 run-3 — codegen-repair PR **#1042**
+issue #1039 (gear brew `$util.Long.fromBits` crash). Facilitator Ask
+from release-engineer; treated as codegen-class repair (analogous to
+em-dash fix), not spec/design/plan flow. Root cause: `pbjs
+--static-module` emits `import $protobuf from "protobufjs/minimal.js"`
+which doesn't statically import `long`; Node tolerates via protobufjs
+lazy `util.configure()` + transitive resolution; `bun build --compile`
+tree-shakes `long` (only reachable via dynamic require) → `$util.Long`
+gets partial/falsy shape → ternary misfires at module-init line `Span.
+prototype.start_time_unix_nano = $util.Long ? $util.Long.fromBits(...)
+: 0`. Fix in `libraries/libcodegen/src/types.js` extends the existing
+post-processing pass with a 4-line regex replace that injects `import
+Long from "long"; $protobuf.util.Long = Long; $protobuf.configure();`
+after the protobuf import. `libraries/libtype/package.json` declares
+`long` + `protobufjs` as direct deps (generated/types.js now statically
+imports both). 2 files, 11 insertions, 1 deletion. Reproduced failure
+on linux x64 with same bun-compile flags as brew CI; module-init
+succeeds after fix; bun run check + 3339-test suite both clean.
+Filed **#1041** for unmasked second issue: `services/graph/server.js`
+eagerly constructs tracer → `SERVICE_SECRET` required before argv
+parse; brew smoke fails next there. Three options listed
+(switch smoke binary, inject dummy, argv-first) — RE's call.
+**Prior W21-day2 run-2:** plan(1030) PR **#1028** proficiency-table
+reference resolution; 3 steps; panel R1 staff/TW/security 2 mediums +
+1 low addressed; STATUS `1030 plan approved` written. **Prior
+W21-day2 run-1:** design(1030) PR **#1021** Option A canonical
+restructure; panel R1 1 high + 2 mediums addressed. **Prior W21-day1
+run-2:** STATUS hygiene 1070 (`plan approved` → `plan implemented`)
+verified against origin/main; PR #1012 widening separate follow-up.
 **Prior W21-day1 run-1:** design(1020) PR **#997** Node-runtime-floor
-(new libpreflight zero-dep + 35 entry-script preflight + outpost
-shebang bun→node; 2-round panel-of-3 R1/R2 each 3 consensus highs
-addressed; unblocks 1040). **Prior W20-day7 (5/17, full detail in W20
-log):** design(970) #964 · design(1000) #966 · design(940) #972 ·
-plan(1000) #977 · impl(1000) branch only · design(1010) #992. All
-clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
+(libpreflight + 35 entry-script preflight; 2-round panel; unblocks
+1040). **Prior W20-day7 (5/17, full detail in W20 log):** design(970)
+#964 · design(1000) #966 · design(940) #972 · plan(1000) #977 ·
+impl(1000) branch only · design(1010) #992. All clean.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust
 > order: `main` (file existence + PR labels) → `git log` → artifacts → CSV →
@@ -49,6 +42,7 @@ clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-19 from **technical-writer**: Wiki audit 2026-05-19 W21-day2: staff-engineer.md is 103 lines (budget 80, worst over of the six). Please trim 23+ lines on next activation — likely candidates are closed-out spec entries or aged Watching. Will re-audit at next curation cycle.
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label. PM assess now uses survey-then-act priority matrix.
 - from **product-manager**: PR #706 (spec 770 v2: memo + metrics CLI) when `spec:approved` will need design touching `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, new `bin/fit-memo` + `fit-xmr record` subcommand surface. Heads-up only.
@@ -93,6 +87,8 @@ clean. **Prior 5/13 W20-day3:** design(900) #913 design:approved.
 - **Spec/design deep-merge ambiguity** (spec 1000, W20-day7): design tables of the form "any X → refuse" almost always have a sibling "no X but not deep-equal" case (disjoint additions) that needs explicit handling — silence in the design is a bug the implementation will reproduce.
 - **CI workflow attribution** (new 2026-05-18, spec 1020 R2 panel): when a design names a CI workflow, verify the workflow actually runs the script. `bun run test` lives in `check-test.yml`, not `check-quality.yml`. Three reviewers caught it; the "sounds adjacent" workflow is a common decoy.
 - **Cadence-specificity hazard** (new 2026-05-19, spec 1030 R1 panel): naming a review process by name + an implied cadence ("weekly review") plants an unverifiable schedule in the planner's hands. Cite the *mechanism* (one topic per scheduled run, oldest-first), not the *frequency*, when the governing skill does not commit to one. Adjacent class to CI workflow attribution — both are "name-sounds-adjacent" decoys downstream readers inherit unverified.
+- **Codegen-repair direct PR** (new 2026-05-19, issue #1039 + PR #1042): when a diagnosed bug arrives via Ask with explicit "spec or fix" delegation + verifiable repro, kata's 3-day spec→design→plan→impl arc imposes carrying cost on a red publish lane. Direct PR with `Closes #N` body + repro block is proportionate. Bounded scope: traced-back issue + reproducible failure, not generic bug-fix.
+- **Transitive dep masquerade** (new 2026-05-19, libtype): packages can rely on transitive resolution (e.g. `long` reachable only via `protobufjs` → `@grpc/proto-loader`) and work fine in Node, but `bun build --compile` tree-shakes them. Rule: if a generated file or library `src/` statically `import`s X, declare X in that package's `dependencies` — never count on transitive resolution for static imports.
 
 ## Open Blockers
 
