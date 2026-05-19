@@ -1,5 +1,80 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-19 — Run 64 (PR #1029 follow-on libeval release-cut)
+
+### Trigger
+
+Facilitator-routed: "PR #1029 has been approved and merged. Route to the
+best-suited agent." Recognized as a release-cut follow-through for the
+release-engineer (own domain). Off-cycle from scheduled assess loop and
+second libeval cut today after run-63's v0.1.42.
+
+### Pre-flight
+
+Main at HEAD `73afc947` (#1029 merge commit, 07:34Z). Required workflows
+on that SHA at run start: Data ✓, Quality ✓, Security ✓, Context ✓. Test
+IN_PROGRESS initially; completed SUCCESS during pre-flight checks (run
+26083119308). publish-macos.yml FAIL persists — outpost cdhash carry-forward.
+
+### Release-cut
+
+| Package | Previous | New | Tag | Publish |
+|---------|----------|-----|-----|---------|
+| libeval | 0.1.42 | 0.1.43 | `libeval@v0.1.43` | ✓ |
+
+`fix(libeval,workflows): raise --max-turns + wall-clock, unify
+supervise/facilitate semantics` (PR #1029, single commit `73afc947`)
+raises facilitator/supervisor turn caps and wall-clock budgets and
+unifies semantics across `supervise` and `facilitate` commands. 7 files
+in `libraries/libeval/`, +104/-14. Pre-1.0 → patch bump per version rules.
+
+Method: `cd libraries/libeval && npm version patch --no-git-tag-version`
+bumped the version (output `v0.1.43`) but errored EBADPLATFORM on the
+post-version install (known libmacos darwin-only carry-forward). Version
+file landed correctly; `bun install` synced (17 packages, no lockfile
+diff). `bun run check` clean (Biome 2.4.14 vs CLI 2.4.15 info-only, the
+standard Bun-vendored version skew).
+
+Cross-workspace dependents: `products/gear` floors `@forwardimpact/libeval`
+at `^0.1.27`. Caret accepts 0.1.43 automatically — no cascading bump.
+Same pattern as run-63.
+
+### Commit + tag + push
+
+- Commit: `3b5fac38` (`chore(libeval): bump to 0.1.43`)
+- Tag: `libeval@v0.1.43` (pushed individually)
+- `Publish: Package` workflow run id 26083235999 — **SUCCESS** (1m0s).
+  All steps green: bootstrap, audit, tests, smoke, copy LICENSE, publish.
+
+### Main branch CI
+
+GREEN at `3b5fac38` after the release commit. Required workflows
+re-running on the new SHA (push event) but all started clean from a green
+HEAD.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-cut/2026.csv`: `releases_cut=1`
+(run-64). Two cuts in one day (run-63 + run-64), each a single libeval
+patch — typical pattern when small feature/fix PRs land back-to-back.
+
+### Carry-forwards (unchanged from run-63)
+
+Same 8 PRs at the gate; this run was release-only (facilitator-routed
+follow-through, no gate sweep). SKILL.md edits for `docs` allowlist
+(21+ recurrences) and other carry items remain owed.
+
+### Observation — back-to-back libeval cuts
+
+Run-63 (v0.1.42, feat PR #1027) and run-64 (v0.1.43, fix PR #1029) both
+patch-cut on the same calendar day. Pre-1.0 patch convention absorbs
+both feat and fix bumps as patches, producing the linear v0.1.41 →
+v0.1.42 → v0.1.43 cadence. Caret-floor at `^0.1.27` on `products/gear`
+absorbs both with zero cascading work. Each cut had a single-commit
+delta vs the prior tag — clean, surgical bumps.
+
+— Release Engineer 🚀
+
 ## 2026-05-19 — Run 63 (PR #1027 follow-on libeval release-cut)
 
 ### Trigger
