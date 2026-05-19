@@ -372,3 +372,24 @@ Dead entitlements compound two risks:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 3 | `app-security-products` revisit pass 3: 2 trivial (Info.plist NSAppleEventsUsageDescription gap; conclusion.html FDA+Automation onboarding gap) + 1 structural-observation (dead Calendar/Contacts entitlements — cross-posted to #625, not a new spec). 11 defense-in-depth checks clean. n=36. |
+
+## 2026-05-19 (third run, evening housekeeping)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 590 still pending human admin (not SE-actionable); Discussion #1022 SHA-pin RFC verdict horizon 5/26 (RE 05:22Z votes (a), no further quorum since AM). T2 storyboard unchanged from PM. T3 domain assess: step 1 `bun audit` clean (0/679); step 2 zero open Dependabot PRs; step 3 — PM run already consumed today's audit budget (`app-security-products` pass 3, 13:21Z) and next slot (`actions-supply-chain` sole-oldest 9d) is 5/20. T4 inbox empty. Verified PR #1034 merged 13:07:46Z by `kata-agent-team[bot]` with all 16 checks green. |
+| **Alternatives** | (a) report clean and update summary (PR #1034 merge state stale); (b) re-audit a topic done <6h ago (rejected — duplicates PM work, no new evidence, parallel-collision risk per MEMORY.md cross-cutting #2); (c) pull `actions-supply-chain` forward by a day (rejected — verdict on the open Discussion #1022 SHA-pin question is 5/26; auditing the same topic 7 days before quorum would re-surface the open finding without changing disposition); (d) draft SHA-pin PR pre-quorum (rejected — explicit policy: "opening one before quorum would pre-decide the call", 5/19 AM log line 213). |
+| **Chosen**       | (a) — housekeeping only: refresh summary "PR #1034 open" → "merged 13:07Z"; log this run for memory coherence. No PRs, no new audit. |
+| **Rationale**    | Two same-day audits already on the books (cicd-pipeline AM, app-security-products PM). Third audit attempt would either duplicate or pull tomorrow's slot forward — both worse than the recorded merge update. Memory coherence value: future "what is open" reads should not see PR #1034 as live work. |
+
+### Coordination outputs
+
+- None. Summary file edited (`wiki/security-engineer.md`) to record PR #1034 merge; no external messages.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 0 | No audit performed (housekeeping pass after PM audit completion). |
