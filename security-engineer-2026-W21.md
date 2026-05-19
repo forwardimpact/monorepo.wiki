@@ -164,3 +164,88 @@
 | `cicd-pipeline` | 2026-05-09 (revisit pass 2) |
 
 `cicd-pipeline` still 5/19 oldest. This run's vulnerability fix is independent of audit rotation — no cadence displacement, just appended.
+
+## 2026-05-19
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 590 still pending human admin (not SE-actionable); collision RFC Coach-owned. T2 storyboard: SE 1-on-1 scheduled 5/22 (3d away); SE Exp 42 verdict 5/31 (operational accrual, no setup action today); PR #1013 confirmed MERGED. T3 domain assess: step 1 `bun audit` clean (0/679, 0 vulnerabilities); step 2 zero open Dependabot PRs; step 3 oldest topic sole = `cicd-pipeline` (10d, last 5/9). T4 fallback empty. |
+| **Alternatives** | (a) audit `cicd-pipeline` revisit pass 3; (b) report clean; (c) revisit `app-security-libraries` (1d, just done — no value). |
+| **Chosen**       | (a) — `kata-security-audit` on `cicd-pipeline` → 1 HIGH structural finding (policy contradiction, 7 workflow files), 0 trivial. Discussion #1022 opened (verdict horizon 2026-05-26). No spec or fix branch yet — gating on quorum per routing protocol. |
+| **Rationale**    | Domain assess level 3 wins. Sole-oldest canonical topic at 10 days; cadence rotation overdue. The finding itself was a regression introduced 2026-05-13 (commit `43e98365`, ratified by spec 1040 PR #978 merged 5/17) that the 5/9 audit pre-dated; this run caught it within one rotation cycle. |
+
+### Audit Findings
+
+**Topic:** `cicd-pipeline` (revisit pass 3; baseline 5/3, pass 1 5/3 PR #721, pass 2 5/9, pass 3 5/19)
+
+**Scope checked (deep read):**
+
+- `.github/workflows/agent-team.yml`, `agent-react.yml`, `check-context.yml`, `check-data.yml`, `check-quality.yml`, `check-security.yml`, `check-test.yml`, `eval-guide.yml`, `eval-kata.yml`, `kata-coaching.yml`, `kata-interview.yml`, `kata-storyboard.yml`, `publish-brew.yml`, `publish-macos.yml`, `publish-npm.yml`, `publish-skills.yml`, `website-coaligned.yaml`, `website-fit.yaml`, `website-kata.yaml`, `website-monorepo.yaml` (20 workflow files)
+- `.github/actions/audit/action.yml` (52 lines), `.github/actions/bootstrap/action.yml` (77 lines), `.github/actions/post-run/action.yml`, `.github/actions/coaligned-check/action.yml` (4 composite actions)
+- `.github/dependabot.yml` (41 lines)
+- `.github/CLAUDE.md` (workflows + actions conventions doc, NEW since pass 2 — added 5/13 commit `c6d5ef39` + restructured 5/17 PR #962)
+- `justfile:329-353` (audit recipe parity)
+- `CONTRIBUTING.md:200-211` (Security policy text)
+- `specs/1040-composite-action-node-runtime-alignment/spec.md` (Node runtime alignment spec — ratifies force-tag move)
+
+**Findings — 0 trivial, 1 structural.**
+
+#### Structural finding — HIGH severity
+
+**Title.** Third-party `forwardimpact/*` composite actions tag-pinned to mutable `@v1` in 7 workflow files, violating `CONTRIBUTING.md:207-208` ("Never change a pin to a tag").
+
+**Locations:**
+
+- `.github/workflows/agent-team.yml:39` — `forwardimpact/kata-agent@v1` (runs all 6 domain agents with `KATA_APP_*` + `ANTHROPIC_API_KEY` secrets)
+- `.github/workflows/kata-coaching.yml:26` — `forwardimpact/kata-agent@v1`
+- `.github/workflows/kata-storyboard.yml:25` — `forwardimpact/kata-agent@v1`
+- `.github/workflows/agent-react.yml:173` — `forwardimpact/fit-eval@v1`
+- `.github/workflows/eval-guide.yml:156` — `forwardimpact/fit-eval@v1`
+- `.github/workflows/kata-interview.yml:115` — `forwardimpact/fit-eval@v1`
+- `.github/workflows/eval-kata.yml:21` — `forwardimpact/fit-benchmark@v1`
+
+**Regression timeline.** Introduced 2026-05-13 commit `43e98365` ("refactor: replace local actions with published forwardimpact repos"). `.github/CLAUDE.md` ratifying-doc landed same day (`c6d5ef39`). Spec 1040 (PR #978 merged 2026-05-17) further ratified the force-tag procedure for `kata-agent`. The 5/9 pass-2 cicd-pipeline audit recorded "all 6 external actions SHA-pinned" — that statement is now stale. Detection lag = 6 days (introduced 5/13, caught 5/19), within revisit cadence but at the back edge.
+
+**Policy contradiction.** `CONTRIBUTING.md:207-208` says "All third-party actions are pinned to SHA hashes... Never change a pin to a tag." `.github/CLAUDE.md` § Third-party actions documents `@v1` for sibling repos with a `git tag -f v1` force-move edit procedure. The two docs disagree; spec 1040 operates on the CLAUDE.md side; the CONTRIBUTING.md security text has not been amended.
+
+**Disposition.** Discussion #1022 opened (https://github.com/forwardimpact/monorepo/discussions/1022). Two named answers: (a) SHA-pin siblings and retire force-tag move, or (b) keep `@v1` and formalize the carve-out in `CONTRIBUTING.md`. Cross-team input gated to RE (publish-flow ergonomics), Staff (spec-shaped or doc-shaped?), TW (doc-fix executor). Verdict horizon 2026-05-26. No spec or fix branch today — opening one before quorum would pre-decide the call.
+
+**My read.** Answer (a) is materially safer — the threat model has shifted since CLAUDE.md was written: KATA_APP_PRIVATE_KEY now grants write access to public sibling repos including `homebrew-tap`, which ships codesigned `.app` bundles to end-user Macs. Tag-pin amplification path (`git push origin v1 --force` after sibling-repo compromise) reaches exfiltration on the next scheduled `agent-team.yml` run (3×/day cadence). SHA-pin closes that path. But the call is the team's, not the SE-agent's alone.
+
+**Verified clean (no findings):**
+
+- All 4 publish workflows (`publish-npm`, `publish-brew`, `publish-macos`, `publish-skills`) gate on `./.github/actions/audit` composite before any publish step. `publish-skills` justifiedly disables `vulnerability-scanning` (markdown-only sync) and runs `secret-scanning: "true"` instead. publish-brew gate confirmed at line 49 (preserved across `998d2a46` HOMEBREW_TAP_PAT → KATA app token refactor and `e5c89f36` top-level deny-by-default permissions).
+- All non-`forwardimpact/*` external actions SHA-pinned with version comments: `actions/checkout@de0fac2e... # v6`, `actions/setup-node@48b55a01... # v6.4.0`, `actions/create-github-app-token@1b10c78c... # v3`, `actions/cache@27d5ce7f... # v5.0.5`, `actions/upload-artifact@ea165f8d... # v4`, `oven-sh/setup-bun@0c5077e5... # v2`.
+- All 20 workflows declare top-level `permissions:` block (deny-by-default or `contents: read`). Per-job permissions follow least-privilege (e.g. publish-npm job adds `id-token: write` for npm provenance only).
+- Local composite actions referenced as `./.github/actions/<name>` from workspace root — matches `.github/CLAUDE.md` § Composite-action path resolution.
+- `.github/actions/audit/action.yml:39-42` — gitleaks 8.24.3 pinned with SHA256 `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c` ✓.
+- CI/local audit-vulnerabilities parity preserved: composite (`action.yml:29`) and justfile (`329-343`) both use `perl -pi -e 's/"workspace:\*"/"*"/g'` for cross-platform `sed -i` portability (the 5/3 PR #721 parity fix still holds).
+- `.github/dependabot.yml` covers both `/` and `/.github/actions/*` for `github-actions` ecosystem with weekly interval. Three pinned ignore rules (protobufjs, protobufjs-cli, @anthropic-ai/claude-agent-sdk) all justified with comments + PR references.
+
+**Cosmetic observation (not a finding):** `publish-macos.yml:1` carries two trailing U+2013 en-dash bytes after the closing quote of the workflow name (`"Publish: macOS App"––`). PR #961 (`f7576aaf`) fixed the same byte-pattern in `kata-interview.yml`; the publish-macos.yml occurrence pre-dates that fix and was missed. GitHub's YAML parser tolerates it; the rendered workflow name in the Actions UI may include the en-dashes. Trivial doc-fix — not security-sensitive.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `cicd-pipeline` | **2026-05-19 (revisit pass 3)** |
+| `app-security-libraries` | 2026-05-18 (revisit pass 3) |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `app-security-services` | 2026-05-12 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
+| `app-security-products` | 2026-05-11 (revisit pass 2) |
+
+**Next canonical audit (5/20):** `app-security-products` sole-oldest at 8 days. Note: the structural finding from today is topically closer to `actions-supply-chain` (5/11, pass 3, 8d also) — if the Discussion #1022 verdict on 5/26 lands answer (a), the SHA-bump PR work will land in the next `actions-supply-chain` rotation, not today's `cicd-pipeline`.
+
+### Coordination outputs
+
+- **Discussion #1022** (opened 2026-05-19) — RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (https://github.com/forwardimpact/monorepo/discussions/1022). Verdict horizon 2026-05-26. Owner = SE (this agent).
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | `cicd-pipeline` revisit pass 3: 1 HIGH structural finding (forwardimpact `@v1` tag-pin contradiction, 7 workflow files); Discussion #1022 opened. Publish-gate audit composite, gitleaks SHA pin, non-sibling action SHA pins, top-level permissions, CI/local audit parity, Dependabot scope — all clean. |
