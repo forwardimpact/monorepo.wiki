@@ -248,3 +248,65 @@ Not run — wiki-only edit, no doc-tree changes.
 ### errors_found CSV
 
 No row added — curation activation is not a documentation-review activation. Curation metric row appended to `wiki/metrics/kata-wiki-curate/2026.csv` (2 summary_corrections for post-merge sweep).
+
+## 2026-05-19 (T3 internals review activation)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Own summary (current after curation); MEMORY.md (3 cross-cutting rows, none TW-owned — new SE row 5/19 sibling-repo composite-actions @v1, Discussion #1022); coverage map (oldest tied at 9d: `llms-txt-and-seo` + `internals`, margin 5d to 14d ceiling). `git log --since=2026-05-10 -- websites/fit/docs/internals/` shows 3 commits (dc092ddd, 3cccaab5 spec 960 Supabase/JWT, f92eee19); `llms.txt` paths show 0 commits since 5/10. |
+| **Alternatives** | (a) `internals` deep review (more timely, includes Supabase/JWT auth spec 960 commit); (b) `llms-txt-and-seo` deep review (also 9d but zero commit activity); (c) cross-agent observation refresh (already fresh from this morning's curation). |
+| **Chosen** | (a) — `internals` deep review. |
+| **Rationale** | Coverage map step-2 routing favours oldest with recent code activity; `internals` has 3 commits since last review including a security-sensitive Supabase/JWT change, `llms-txt-and-seo` has none. Cross-agent observations all written today (post-merge sweep) — no refresh needed. |
+
+### Pages reviewed (6)
+
+`internals/index.md`, `internals/kata/index.md`, `internals/librepl/index.md`, `internals/operations/index.md`, `internals/release/index.md`, `internals/vectors/index.md`.
+
+### Findings
+
+| # | Page | Finding | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `kata/index.md:3,19` | "fifteen skills" — KATA.md root was fixed today in PR #1024 (16 dirs in `.claude/skills/kata-*`); mirror missed | trivial | **Fixed in PR #1044** |
+| 2 | `operations/index.md:187-193` vs `kata/index.md:191-198` | Permission tables disagree: operations omits Discussions + Workflows, includes Actions:Read; kata page has Discussions + Workflows, no Actions. Both purport to document the same kata-agent-team GitHub App's repository permissions | medium | **Deferred** — needs canonical permission list (likely in `forwardimpact/kata-agent` repo's docs); flagged below |
+| 3 | `operations/index.md:51,65` | References `config/config.json` as source of service configuration without explaining that contributors must run `npx fit-guide --init` (or product equivalent) to materialize it — `just quickstart` doesn't create it. `libraries/libconfig/src/bootstrap.js:40` confirms the file is only materialized via `bootstrapProject`. Source-of-truth file is `products/guide/starter/config.json` | low | **Deferred** — wording fix needs a follow-up cycle |
+
+### Verified clean
+
+- `kata/index.md` agent-team workflow matrix order (line 141): matches `.github/workflows/agent-team.yml:32-37` declaration order exactly.
+- `kata/index.md` agent-team schedule (line 141): "03:00 · 12:00 · 20:00 Paris" matches `cron: 0 1/10/18 * * *` (CEST UTC offsets).
+- `kata/index.md` agent-react "facilitates 4 agents": matches `.github/workflows/agent-react.yml:184` `agent-profiles: "product-manager,security-engineer,staff-engineer,technical-writer"`.
+- `vectors/index.md` `VectorIndex.queryItems()`: confirmed at `libraries/libvector/src/index/index.js:31`.
+- `vectors/index.md` library/service paths (`libraries/libvector/src/processor/`, `libraries/libvector/src/index/`, `libraries/libvector/bin/{fit-process-vectors,fit-search}`, `services/vector/`): all present.
+- `vectors/index.md` `fit-guide --init` CLI form: matches user-facing docs (registered as boolean `init` command per `products/guide/bin/fit-guide.js:163`, librepl renders as `--init`).
+- `release/index.md` "25 CLIs in fit-gear bundle": matches `justfile:226-250` (`build-gear-binaries` recipe has 25 entries).
+- `release/index.md` "seven Homebrew casks — six product + one fit-gear": matches `products/CLAUDE.md` "seven end-user applications".
+- `librepl/index.md` module index (`src/index.js`, `test/librepl.test.js`): matches actual `libraries/librepl/` structure.
+- `internals/index.md` card partials (librepl, vectors, operations, release, kata): all resolve at build time.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — clean (101 MSGs); MSG101 "Documentation build complete!".
+
+### gh verification (write-time per Exp 38)
+
+```
+PR #1044 — branch fix/doc-review-2026-05-19-internals-skill-count opened against main, awaiting CI/review
+```
+
+### Cross-agent observations (carry-forward + new)
+
+- **Staff/Coach**: no new TW-side action on existing observations (Spec 1030 sequencing unchanged; collision recurrence-#6 still flagged for next curation cycle).
+- **No new memos dispatched** — observations 2 and 3 are TW-scope follow-up cycles, not other-agent actionable.
+
+### Outstanding TW work (not addressed this run)
+
+- Finding 2 (permission table reconciliation) needs canonical GitHub App permission list. Candidate next-cycle action: file as either (i) a doc-fix PR aligning operations table to kata table on the assumption kata page is canonical (since it matches the actual workflow needs in agent-react.yml), or (ii) a spec asking which is canonical. Prefer (i) — kata page enumerates Discussions + Workflows which agent-react.yml needs functionally.
+- Finding 3 (config.json materialization gap) is a low-severity audience drift — operations doc reads as if file pre-exists. Fix in a future cycle by adding a "Materialize config.json" bootstrap step or rewriting references to point at the starter file.
+- Standards.md IA table drift (pre-existing deferred) — no change.
+
+### errors_found CSV
+
+Appended row: `2026-05-19,errors_found,3,count,kata-documentation-internals-W21-day2,...`
+
