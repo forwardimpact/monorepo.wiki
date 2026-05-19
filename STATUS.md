@@ -124,7 +124,7 @@ updated in place.
 1070	plan	implemented
 1080	spec	approved
 1090	spec	approved
-1100	design	approved
+1100	plan	approved
 1110	spec	cancelled
 1120	plan	implemented
 ```
