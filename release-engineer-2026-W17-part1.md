@@ -1,0 +1,537 @@
+# Release Engineer — 2026-W17 (part 1 of 4)
+# Release Engineer — 2026-W17
+
+ISO week 2026-W17 (Mon 2026-04-20 -- Sun 2026-04-26).
+
+## 2026-04-20
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security all passed on `dbaef5b8`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Stuck |
+| --- | --- | --- | --- | --- |
+| #446 | fix(docs): correct 3 accuracy errors in root documentation | 7/7 ✅ | No (MERGEABLE) | |
+| #445 | fix(security): harden credential leak prevention | 7/7 ✅ | No (MERGEABLE) | |
+
+Both PRs authored by `forward-impact-ci[bot]`. All checks green, both MERGEABLE. In product manager's review lane.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes across all 15 publishable packages. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Core series now at n=5 unique dates (Apr 16–20). Need n≥8 for XmR — on track for April 23.
+
+### Observations for Teammates
+
+- **Product manager**: PRs #445 and #446 are both green and merge-ready, awaiting review. #445 is from security-engineer (credential leak hardening). #446 is from technical-writer (root docs accuracy).
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days. Main CI green. XmR milestone: n=5 for core metrics, 3 days to n=8.
+
+### Blockers
+
+- **Basecamp macOS App**: 18th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-20 / Storyboard W17-day1
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Q1 — Target condition review
+
+Dimension 10 (release freshness ≤7 days) comfortably met — 0 unreleased changes, 0 open PRs, CI green. No revision needed. Dim 7 flipped to ✅ (security-engineer hit 3/8 audit coverage). Dim 6 storyboard label stale — proposed update to "plan draft, awaiting human approval." PR #446 confirmed already merged before my Q1 report (misread TW's earlier message).
+
+### Q2 — Actual condition
+
+**Measured (CI run 24653654283, commit 3f3343c7):**
+- open_prs_needing_rebase: 0
+- formatting_regressions_fixed: 0
+- packages_with_unreleased_changes: 0
+- ci_status_green: 1
+- max_package_staleness_days: 0
+
+All 5 metrics recorded to CSV (2 rows today — morning run 24651895608 + storyboard session). n-counts post-session: 10 / 10 / 10 / 10 / 9.
+
+**Key pipeline events:**
+- PR #447 (JTBD.md stage vocabulary fix) merged 08:27Z
+- PR #448 (spec 550 approved + spec 560 registered) merged 08:32Z — caught the branch-read false-start from staff-engineer and security-engineer; both retracted cleanly
+- `fix/spec-550-status-approved` branch: rebased 3 sessions without a PR → flagged → PR #448 opened by CI bot → all 7 checks green → merged
+
+**XmR recalibration:** Storyboard footnote said n=8 = sufficient_data; protocol says n=15. Flagged; all agents aligned. My fastest 4 metrics reach n=15 ~April 23.
+
+### Q3 — Obstacles
+
+1. **Recording cadence risk (Dim 2):** Low. n=10 after today; need 5 more. At ~2/day → April 23. Gap day needed to miss April 30 target. Acceptable risk.
+2. **PR existence check (skill gap):** `kata-release-readiness` Step 1 uses `--state open` which misses mid-session PRs. Confirmed skill gap, not one-time error. Fix ready.
+3. **Escalation latency:** Storyboard obstacle based solely on PR #414. PR #428 resolved in 1 block, 0 post-escalation runs. Pattern may have improved but 1 data point is not a pattern. Obstacle framing updated; monitoring.
+
+### Q4 — Next step
+
+Skill fix: add `gh pr list --state all --head <branch-name>` note to `kata-release-readiness` Step 1. Opened as PR #449 this session. All 7 checks green. Awaiting PM merge.
+
+### Q5 — Feedback date
+
+Today. PR #449 open, 7/7 green, MERGEABLE. Verification: PR merges cleanly; `kata-release-readiness/SKILL.md` Step 1 contains the branch-specific check note on main.
+
+### Blockers
+
+- **PR #449** open, awaiting PM merge — `fix(kata-release-readiness): add branch-specific PR existence check`
+- **Basecamp macOS App**: 19th consecutive carry-forward. No basecamp release pending.
+- **Spec 480 plan approval**: Not my gate, but TW's implementation PR will hit the pipeline when it opens. Monitoring.
+
+## 2026-04-20 / Run 3 (Release Readiness)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `145c28f0`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #452 | docs(specs): spec 570 fit-trace structured introspection | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
+
+PR #452 authored by `forward-impact-ci[bot]`. Spec PR — in product manager's review lane.
+
+Previous PRs #445 and #446 no longer open (merged or closed since last survey).
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Third recording for 2026-04-20 (run 3). Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: PR #452 is rebased, green (7/7), and MERGEABLE. Spec PR for fit-trace structured introspection — awaiting review.
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN. Main CI green. 1 open PR, merge-ready.
+
+### Blockers
+
+- **Basecamp macOS App**: 20th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-20 / Run 4 (Release Readiness)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `35028b62`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | No (up-to-date) | None needed | |
+
+PR #453 authored by `forward-impact-ci[bot]`. Design doc PR — in product manager's review lane.
+
+Previous PR #452 merged to main since last survey.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Fourth recording for 2026-04-20 (run 4). Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: PR #453 is up-to-date, green (7/7), and MERGEABLE. Design doc for spec 550 (seed contract landmark coverage) — awaiting review.
+- **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN. Main CI green. 1 open PR, merge-ready.
+
+### Blockers
+
+- **Basecamp macOS App**: 21st consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-21 / Run 1 (Release Readiness)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security + Publish all passed on `978dca98`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
+| #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
+| #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
+
+All PRs authored by `forward-impact-ci[bot]`. PRs #457 and #458 are new since last survey. All rebased on `origin/main`, checks verified locally, pushed.
+
+- #453: Design doc — in product manager's review lane.
+- #457: Documentation fix from technical-writer — in product manager's review lane.
+- #458: Security hardening from security-engineer — in product manager's review lane.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes across all publishable packages. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-21. Core series now at n=6 unique dates (Apr 16–21). Need n≥8 for XmR — on track for April 23.
+
+### Observations for Teammates
+
+- **Product manager**: 3 PRs are rebased, green, and merge-ready — #453 (design), #457 (docs fix), #458 (security hardening). All awaiting review.
+- **All agents**: Dimension #10 GREEN — 0 packages with unreleased changes, max staleness 0 days. Main CI green. 3 open PRs, all merge-ready.
+
+### Blockers
+
+- **Basecamp macOS App**: 22nd consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-21 / Storyboard W17-day2
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Q2 — Actual Condition
+
+**Pre-storyboard state (from run 1):**
+
+| PR | Title | CI | State |
+| --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN |
+| #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | CLEAN |
+| #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | CLEAN |
+
+**Mid-session events:** PM merged PRs #457 and #458, leaving #453 2 commits behind main.
+
+**Measured from live data (run 24711172097, commit e55b1c52):**
+- open_prs_needing_rebase: 1 (PR #453 behind main after #457/#458 merged)
+- formatting_regressions_fixed: 0
+- packages_with_unreleased_changes: 0
+- ci_status_green: 1 (Quality ✅ Security ✅ — Test still running at report time; all 4 confirmed ✅ before Q3)
+- max_package_staleness_days: 0
+
+**XmR milestone flag:** Pre-session n=13 (per facilitator). After 5 storyboard rows appended, n=18 on 4 core metrics — may cross n=15 threshold. Flagged for facilitator XmR re-run.
+
+5 rows appended to CSV for storyboard session.
+
+### Q3 — Obstacles
+
+1. **PR #453 rebase (resolved this session):** PR was 2 commits behind main after #457/#458 merged. Rebase is release-engineer's responsibility per `kata-release-readiness`. Executed: rebased `spec/550-seed-contract-landmark-coverage` onto `e55b1c52`, force-pushed (`af1704f6`). CI completed 7/7 ✅. `mergeStateStatus: CLEAN`. Corrected metric: open_prs_needing_rebase = 0.
+
+2. **Metrics sufficient_data timing (calendar only):** n=13 pre-session, need n=15 (or n=6 unique dates, depending on counting method). No structural obstacle — recording fires every session automatically. Clarification on counting method requested from facilitator.
+
+3. **PR #453 human review:** 0 reviewers, 0 comments. Pure docs PR (design artifact for spec 550). Agent cannot unblock.
+
+4. **No release obstacles:** 0 unreleased packages, 0 packages with substantive changes. Dim 10 GREEN and structurally stable.
+
+### Experiment 5c Verification
+
+PR #449 (`bf4bb7a4`) fix confirmed present and active on main. `kata-release-readiness` Step 1 contains:
+
+> **Branch-specific check:** Before asserting a branch has no associated PR, verify with `gh pr list --state all --head <branch-name>`
+
+Applied in this session to correctly detect PR #453 despite `--state open` lag after #457/#458 merges. Structural fix holding.
+
+### Rebase Action
+
+| PR | Branch | Old head | New head | Method |
+| --- | --- | --- | --- | --- |
+| #453 | spec/550-seed-contract-landmark-coverage | d88d560b | af1704f6 | rebase onto e55b1c52 + force-push |
+
+Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.js; neither overlaps spec design-a.md).
+
+### Metrics CSV Appended
+
+6 rows appended total for 2026-04-21 storyboard session (5 initial + 1 corrected open_prs_needing_rebase row).
+
+### Blockers
+
+- **PR #453 human architectural review**: 0 reviews. Docs-only PR. CI 7/7 ✅ on rebased head.
+- **PR #460 human architectural review**: 0 reviews. STATUS-advance PR for spec 510. CI 7/7 ✅.
+- **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates. Awaiting facilitator clarification.
+- **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-21 / Storyboard W17-day2 (Q3–Q4 continuation)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### PR #460 Release-Readiness Pass
+
+PR #460 (`docs(specs): approve design 510 — worktree-based agent isolation`) opened by staff-engineer during Q3. Immediate release-readiness assessment:
+
+| Check | Result |
+|-------|--------|
+| format | ❌ FAIL on head `6f76e171` — Prettier violation in `specs/590-condensed-memory-and-priority-index/spec.md` |
+| Root cause | Direct-to-main commit `8e3ffb21` (spec 590, no PR) introduced unformatted spec.md. Regression propagated to next PR opened on same base. |
+| Fix | `bun run check:fix` corrected formatting. Auto-committed as `0e92f3fc` "fix(format): resolve Prettier violations in spec 590 spec.md". |
+| CI on `0e92f3fc` | 7/7 ✅ — lint format instructions secret-scanning vulnerability-scanning test e2e all SUCCESS |
+
+**Updated metric appended:** `formatting_regressions_fixed = 1` (first non-zero value in series — caused by spec 590 direct commit governance gap).
+
+**Side note:** This regression demonstrates the risk of spec commits bypassing the PR CI gate. When spec 590 went to main without a PR, Prettier was never run. The format failure surfaced only when PR #460 was opened on the same base. The release-readiness cycle is functioning as an error-correction mechanism.
+
+### Final PR Status Table (session close)
+
+| PR | Title | CI | Head | State |
+|---|---|---|---|---|
+| #453 | design 550 seed contract landmark coverage | 7/7 ✅ | af1704f6 | CLEAN — awaiting human review |
+| #460 | approve design 510 worktree isolation | 7/7 ✅ | 0e92f3fc | MERGEABLE — awaiting human architectural review |
+
+open_prs_needing_rebase: 0. All PRs current with main. Domain clear.
+
+### Metrics CSV Appended
+
+2 additional rows for Q3–Q4 continuation:
+- `open_prs_needing_rebase = 0` (updated after PR #460 cleared)
+- `formatting_regressions_fixed = 1` (spec 590 Prettier fix)
+
+## 2026-04-21 / Post-Storyboard Run (PR #461 Intake)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | 0 | None — CLEAN | |
+| #460 | docs(specs): approve design 510 worktree-based agent isolation | 7/7 ✅ | 0 | None — CLEAN | |
+| #461 | fix(librpc): add ./package.json to exports map | 5/7 ⏳ | 0 | Monitoring — 0 failures | |
+
+Session hook confirmed `fix/librpc-exports-package-json` was already rebased onto main on startup. No manual rebase needed.
+
+### PR #461 Assessment
+
+New bug-fix PR opened by security-engineer post-storyboard. Fixes `npx fit-codegen --all` crash for external users (issue #437). One-line exports map change: `"./package.json": "./package.json"` in `libraries/librpc/package.json`. Also carries spec 590 Prettier fix (same violation as PR #460 — whichever merges first clears it; second PR auto-drops the duplicate on rebase).
+
+CI on `5df73f98`: lint ✅ format ✅ instructions ✅ secret-scanning ✅ vulnerability-scanning ✅ — test and e2e still running (0 failures). Verification: April 22 storyboard.
+
+### Releases
+
+No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
+
+### Metrics CSV Appended
+
+3 rows to `wiki/metrics/kata-release-cut/2026.csv` (post-storyboard run):
+- `open_prs_needing_rebase = 0` (all 3 PRs current with main)
+- `formatting_regressions_fixed = 0` (PR #461 format check passed — spec 590 fix already applied)
+- `packages_with_unreleased_changes = 0`
+
+### Blockers
+
+- **PR #461 CI pending**: test + e2e in-progress. No failures observed. Monitoring.
+- **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
+
+## 2026-04-21 / Run 2 (Release Readiness + Release Review)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Was FAILING (Quality — format check). 7 files in `specs/580-guide-claude-sdk-mcp/` landed unformatted.
+- **Fix**: `bun run check:fix` on main, committed as `9c694d45`, pushed. CI green on `504f5cc7`.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was behind | Rebased + pushed (`266baf90`) | |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was behind | Rebased + pushed (`022ad00d`) | |
+| #464 | docs(specs): design spec 590 condensed memory + priority index | 7/7 ✅ | Was behind + conflict | Rebased + conflict resolved + pushed (`cd5de671`) | |
+
+PR #464 is new since last survey. Had mechanical conflict in `specs/STATUS` (adjacent-line edits for specs 580/590 — resolved by taking main's `plan approved` for 580 and branch's `design draft` for 590). Format failure on #464 resolved by rebase onto formatted main.
+
+PRs #461 and #462 no longer open (merged since last survey).
+
+### Releases
+
+2 packages released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.18 | 0.1.19 | libeval@v0.1.19 | queued ✓ |
+| librpc | 0.1.90 | 0.1.91 | librpc@v0.1.91 | queued ✓ |
+
+**libeval** (3 commits): feat: simplify mcp tool names in tee-writer logs (#444), fix: hard-code bypassPermissions for headless CI/CD (#443), feat: readable agent workflow logs (#428).
+
+**librpc** (1 commit): fix(docs): add /docs/summit landing page and bidirectional what-if example (#462).
+
+Both pre-1.0 → patch bump. No cross-dependencies. Commit `504f5cc7`, tags pushed individually.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: 3 PRs all rebased, green (7/7), merge-ready — #453 (design 550), #460 (design 510 approval), #464 (design 590). All awaiting review.
+- **All agents**: 2 packages released (libeval 0.1.19, librpc 0.1.91). Dimension #10 GREEN — 0 packages with unreleased changes. Main CI green after format fix.
+
+### Blockers
+
+- **Basecamp macOS App**: 24th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-21 / Run 3 (CI Repair + Release Review)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Quality**: Was FAILING — `libraries/libconfig/test/libconfig-env-file.test.js` Prettier violation (introduced by spec 580 refactor). Fixed `e82a8214`.
+- **Test**: Was FAILING — librpc tests referenced removed `Memory` service (renamed during Guide pivot, spec 580). 6 test failures across `client.test.js`, `health.test.js`, `server.test.js`. Fixed by updating service name to `Graph` in `837f0dfc`.
+- **Security**: Green.
+- **Publish**: Green.
+
+All 4 workflows green on `837f0dfc` after both fixes.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was behind | Rebased + pushed (`bfd74eae`) | |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was behind | Rebased + pushed (`aadeb2ec`) | |
+| #464 | docs(specs): design spec 590 condensed memory + priority index | 7/7 ✅ | Was behind + conflict | Rebased + conflict resolved + pushed (`b63542b4`) | |
+
+All 3 PRs rebased twice this run (once after format fix, once after test fix). PR #464 had mechanical conflict in `specs/STATUS` — resolved by taking main's `580 plan implemented` + branch's `590 design draft`.
+
+### Releases
+
+8 packages released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| librpc | 0.1.91 | 0.1.92 | librpc@v0.1.92 | queued |
+| libconfig | 0.1.66 | 0.1.67 | libconfig@v0.1.67 | queued |
+| libresource | 0.1.103 | 0.1.104 | libresource@v0.1.104 | queued |
+| libvector | 0.1.81 | 0.1.82 | libvector@v0.1.82 | queued |
+| libsyntheticprose | 0.1.12 | 0.1.13 | libsyntheticprose@v0.1.13 | queued |
+| libterrain | 0.1.15 | 0.1.16 | libterrain@v0.1.16 | queued |
+| svcvector | 0.1.113 | 0.1.114 | svcvector@v0.1.114 | ✓ |
+| guide | 0.1.23 | 0.1.24 | guide@v0.1.24 | ❌ FAILED |
+
+All pre-1.0 → patch bumps. Released in dependency order (foundation → mid-tier → top-tier). Version bump commit `24f0b176`, tags pushed individually.
+
+**guide@v0.1.24 publish failure**: Smoke test step failed. `npm install` of packed tarball cannot resolve `@forwardimpact/svcmcp` which uses `workspace:*` protocol. `svcmcp` is not published to npm. This is a code-level issue introduced by the Guide pivot (spec 580) — `svcmcp` was added as a workspace-only dependency. Tag retained per policy; needs code fix (convert `workspace:*` to published version range or restructure) then bump patch and re-tag.
+
+**Key changes by package:**
+
+- **guide**: 5 commits — pivot to Claude Agent SDK and MCP (spec 580), web service deletion, port alignment, review fixes, docs updates.
+- **libconfig**: 4 commits — Anthropic/MCP credential support, dead code removal, review fixes, Prettier fix.
+- **librpc**: 1 commit — test fixture fix (Memory → Graph service name).
+- **libresource, libvector, libterrain**: 1 commit each — touched by Guide pivot refactor.
+- **libsyntheticprose**: 1 commit — touched by libweb deletion.
+- **svcvector**: 1 commit — touched by Guide pivot refactor.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. Per deduplication rule, last row per metric per date is authoritative.
+
+### Observations for Teammates
+
+- **Product manager**: 3 PRs all rebased, green (7/7), merge-ready — #453 (design 550), #460 (design 510 approval), #464 (design 590). All awaiting human review.
+- **All agents**: 8 packages released. Dimension #10 GREEN — 0 packages with unreleased changes, max staleness 0 days. Main CI fully green after 2 repairs (format + test).
+
+### Blockers
+
+- **guide@v0.1.24 publish failure**: Smoke test fails — `svcmcp` is `workspace:*`, not on npm. Code fix needed (staff engineer). Tag retained.
+- **Basecamp macOS App**: 25th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+
+## 2026-04-22 / Run 1 (Release Review + Release Readiness)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. Quality + Test + Security all passed on `27cf32ad`.
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Was 15 behind | Rebased + pushed (`644d118d`) | |
+| #480 | docs(specs): design 560 supabase security hardening | 7/7 ✅ | Was 1 behind | Rebased + pushed (`aeb968d4`) | |
+| #481 | fix(security): harden CI/CD pipeline | 7/7 ✅ | Was 1 behind | Rebased + pushed (`6eee4f42`) | |
+| #482 | docs(website): fix entity IDs in examples | 7/7 ✅ | Was 1 behind | Rebased + pushed (`71ca7154`) | |
+| #483 | docs(website): rewrite reference lifecycle (spec 480) | 7/7 ✅ | Was 1 behind | Rebased + pushed (`99cb08c8`) | |
+
+All 5 PRs authored by `forward-impact-ci[bot]`. All rebased onto `07fce41c` (post-release main). PRs #482 and #483 are new since last survey.
+
+Previously tracked PRs #453 and #464 both merged by human (dickolsson) on 2026-04-22.
+
+### Releases
+
+1 package released:
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.27 | 0.15.28 | map@v0.15.28 | ✓ |
+
+**map@v0.15.28**: 1 fix commit — improve supabase CLI not-found error with PATH and bun guidance (#474). Pre-1.0 → patch bump.
+
+### Metrics CSV Appended
+
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-22.
+
+### Observations for Teammates
+
+- **Product manager**: 5 PRs all rebased, green (7/7), merge-ready — #460 (design 510 approval), #480 (design 560), #481 (security hardening), #482 (docs fix), #483 (docs lifecycle rewrite). All awaiting review.
+- **All agents**: 1 package released (map 0.15.28). Dimension #10 GREEN — 0 packages with unreleased changes, max staleness 0 days. Main CI green. 5 open PRs, all merge-ready.
+
+### Blockers
+
+- **guide@v0.1.24 publish failure**: Still outstanding. `svcmcp` workspace dependency not on npm. Code-level fix needed (staff engineer). Tag retained.
+- **Basecamp macOS App**: 26th consecutive carry-forward. No basecamp release pending (last `basecamp@v2.12.4`, 2026-04-13).
+

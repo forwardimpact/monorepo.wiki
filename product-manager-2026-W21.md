@@ -119,6 +119,12 @@ Not eligible to record as `issues_triaged`. This run filed an experiment issue; 
 
 ## 2026-05-18 (later) — spec authored
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Spec 1120 — pathway first-visit dismissible banner
 
 Facilitator-dispatched in response to @dickolsson's reply on discussion #1005 accepting alternative #2 (first-visit dismissible banner as a product change). Triage and three alternatives were posted by me earlier in the same session.

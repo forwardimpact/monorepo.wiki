@@ -4,6 +4,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ## 2026-04-03
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### PR Status Table
 
 | PR | Title | Status | Action Taken | Stuck |
@@ -38,6 +44,12 @@ None this run.
   obsolete, or manual rebase if changes should be preserved.
 
 ## 2026-04-04
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### PR Status Table
 

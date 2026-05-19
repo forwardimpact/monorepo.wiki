@@ -4,6 +4,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ## 2026-03-31
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Issue Triage Table
 
 | Issue | Title | Category | Action | Detail |
@@ -63,6 +69,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ## 2026-04-02
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Issue Triage Table
 
 | Issue | Title | Category | Action | Detail |
@@ -105,6 +117,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 - **Specs 230 and 240** (from 2026-03-31) still waiting for plans
 
 ## 2026-04-03
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### PR Triage Table
 

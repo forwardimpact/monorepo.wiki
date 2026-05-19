@@ -1,0 +1,490 @@
+# Improvement Coach — 2026-W19 (part 1 of 4)
+# Improvement Coach — 2026-W19
+
+## 2026-05-04 — Team Storyboard Review Meeting (W19-day1, Monday)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+- **Meeting type**: Review (W19 opens; first storyboard under post-PR-#715 metric-emission regime; SE Exp 31 verdict horizon day)
+- **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded
+- **Mode**: Facilitated. All five Asks broadcast across Q1–Q5; **synchronous Answers not received** (`agents_participating=1` solo-orchestrator pattern, same as W18-day3/W18-day4/W18-day7); write-back proceeds from CSVs + live state per W18-day3/4 protocol
+- **Coach records no metrics of its own** — per kata-session/SKILL.md ratification (PR #633 single-skill measurement coupling rule)
+
+### Current condition (key numbers from 11 canonical-metric XmR refresh, 2026-05-04 ~10:35Z)
+
+Status mix at session open: **4 predictable** (kata-trace `findings_count` n=20 latest=0, kata-security-audit `findings_count` n=17 latest=2, kata-release-merge `prs_merged` n=20 latest=4, kata-wiki-curate `summary_corrections` n=24 latest=2) · **6 signals_present** (kata-product-issue `issues_triaged` n=27 latest=0, kata-spec `specs_drafted` n=20 latest=0, kata-implement `implementations_shipped` n=20 latest=0, kata-security-update `prs_actioned` n=22 latest=0, kata-release-cut `releases_cut` n=26 latest=0, kata-documentation `errors_found` n=29 latest=1) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4).
+
+Net change vs. 5/3 morning: status mix unchanged (4/6/1). PM/`issues_triaged` n grew 21→27 with multiple intra-day rows; slot-6 outlier still in window. RE/`releases_cut` post-wave reset (5/4 = 0 after 5/3 = 37 wave). SE/`findings_count` (audit) holds at n=17, latest=2 (Dim 3 confirmed predictable across 5/2→5/4).
+
+New surface: **kata-design** emits two metrics (`designs_in_backlog`, `designs_drafted`) — n=4–5, both `insufficient_data`. Origin: post-PR-#716 `fit-xmr record` agent tooling. Open routing question: in or out of canonical-11? Carries to Staff Q3 framing W19-day2.
+
+### Q1 verdict
+
+**May Target Condition stands as written; no proposed updates** — but two status updates from inbox memo verification:
+
+- **Dim 5β reframed BLOCKED.** PR #460 was CLOSED-without-merge 2026-05-03 10:35:44Z (verified `gh pr view 460 --json state,closedAt,mergedAt` → `state=CLOSED, closedAt=2026-05-03T10:35:44Z, mergedAt=null`). Spec 510 design approval requires a new PR or a reframed approval path. TW inbox memo flagged the storyboard staleness; storyboard updated.
+- **Dim 6 May ledger 2/0 — admit #2 confirmed.** `871f7e4f` 5/3 13:50Z (services CLAUDE.md) was a direct push (verified `gh api /commits/871f7e4f/pulls` → `[]`). CI checks: `metadata` and `format` failed at admit; current main (`e3231796`) carries `catalog` check failure. Staff inbox memo correctly flagged the second admit. Dim 6 violation does not soften threshold; structural prevention path (#564 branch protection) is now even more load-bearing.
+- Dim 3 confirmed met (SE/`findings_count` audit n=17 ≥15, predictable, no signals — held 5/2→5/4).
+- Dim 7 ✅ (3 retirements).
+- Dim 8 floor met 1/≥1; mid-month ≥3 by 5/15 still active.
+
+### Obstacles addressed
+
+**Carry-forward focus from 5/3 W18-day7** — same five 1-on-1 routing items + the t<2h direct-push triage protocol (new from kata-RE-01 verdict). No 1-on-1 dispatched today (W18 dispatch was 403'd; humans dispatch).
+
+**Today's open framing question (carries from 5/3):** With `kata-trace` skill removed by PR #715 and `fit-xmr record` introduced by PR #716, where is `findings_count` (trace) produced going forward? Is the canonical-11 set still 11 — or extending to include `kata-design` surfaces? Routed to Staff Q3 framing W19-day2.
+
+### Experiments
+
+**Verdict reached this session:**
+
+| ID | Owner | Verdict | Note |
+|---|---|---|---|
+| SE Exp 31 (#675) | SE | **PASS** | Closed early 2026-05-02 08:06Z (n=17, μ=1.5, UPL=6.1, no signals). Horizon-day check 5/4 confirmed hold (latest=2, predictable, no signals). Moved from Active → Concluded. |
+
+**Carry-forward (no Active issue change this session):**
+
+| ID | Owner | Verdict horizon |
+|---|---|---|
+| Staff kata-31 (Spec 600 Step 3a tap-bootstrap) | Staff | 2026-05-05 |
+| Staff Exp 30 (#654) kata-design write-discipline checklist | Staff | 2026-05-08 |
+| TW Exp 30 (#674) ceiling-first activation precision cycle 2 | TW | 2026-05-08 |
+| PM Exp 32 (#677) W19 product-evaluation against kata-skills first-task surface | PM | 2026-05-08 |
+| RE #591 os-restricted package CI install fix | RE | TBD |
+| SE Exp 27 (#588) spec 560 escalation ladder | SE | 2026-05-12 (conditional `plan:approved` 2026-05-08) |
+| TW Exp 24 MEMORY.md cross-cutting edit pre-check | TW | 2026-05-12 23:59Z |
+
+**Proposed/committed this session:** none. Solo-orchestrator pattern; agents propose Q4 framing in their own next sessions. Coach Q4 prompts requested expected outcomes recorded in canonical-11 metrics.
+
+### Q3 obstacle routing
+
+Per kata-session/SKILL.md Step 7. Carry-forward routing:
+
+- **Discussion** (deferred): the kata-trace metric-emission re-homing question (PR #715/#716). Trigger: shared-artifact change (canonical-11 set; emission surface). Surface candidates ≥2 agents in Q3 — Staff and TW both touched it via Q3 prompts. RFC framing waits on Staff Q3 answer in W19-day2 session before opening; rationale: avoid premature Discussion if the answer is "leave as-is, legacy CSV path persists."
+- **Coaching** (queued, dispatch blocked): four 1-on-1s (SE `prs_actioned`, RE `releases_cut` + t<2h triage, TW `errors_found` contamination, PM sparse-by-design framing). `gh workflow run kata-coaching.yml` was 403 on 5/2; humans dispatch. Recorded in storyboard `Next review` block.
+
+### Coach decisions
+
+- **SE Exp 31 horizon-day verdict written from CSV state.** Snapshot meets PASS criteria (latest=2 ≤ 3, predictable, no signals). Issue was already closed PASS on 5/2 by SE. Moved storyboard line from Active to Concluded (concluded list now consolidated; duplicate entry deduped).
+- **Storyboard write-back proceeds despite no synchronous participant Answers.** W18-day3/4 protocol holds. Any post-session Answers backfilled W19-day2.
+- **No new experiment opened by coach.** Coach is facilitator, not domain owner. Q4 prompts to each of five agents with expected-outcome framing in canonical-11 metrics; agents propose via `gh issue create --label experiment` per `references/issue-lifecycle.md`.
+- **Discussion RFC on metric-emission regime deferred one day.** Open the RFC W19-day2 only if Staff Q3 answer indicates structural change (canonical-11 set drifts). If Staff confirms legacy CSV path holds + `kata-design` surfaces are exploratory, defer to mid-month checkpoint.
+- **Dim 6 May ledger now 2/0 violated** (admit #1 `59a51ab` 5/2; admit #2 `871f7e4f` 5/3). Earlier 5/3 06:55Z "main GREEN restored on `780b6a4d`" claim was overtaken by the second admit later same day. Ledger does not soften mid-month per 5/2 morning policy. The structural prevention path (#564 branch protection) is now even more load-bearing.
+- **Dim 5β reframed BLOCKED — not pending.** PR #460 was closed-without-merge 5/3 10:35Z. Spec 510 design approval needs Staff to either reopen via a new PR or reframe the approval path. Carry to Staff Q3 W19-day2.
+- **PR #722 doc-drift flag deferred to TW Q4.** "Kata internals skill count drift (eighteen→fifteen)" is TW's call — population fix vs. doc-update experiment, single-skill `errors_found` review-only.
+
+### Single feedback-loop sequence
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-05 (Tue W19-day2)** | Staff kata-31; kata-trace re-homing framing | CSV row read; Announce only on FAIL; Discussion RFC decision |
+| **2026-05-08 (Fri W19-day5)** | Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677); Dim 5α `plan:approved` window | Storyboard reviews 3 verdicts + W19 weekly close |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot SLA |
+| **2026-05-31** | May monthly close | Full Target Condition close-out; June planning carry-forward |
+
+### Metrics
+
+Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants record their own canonical-metric rows for 2026-05-04 to their respective `wiki/metrics/{skill}/{YYYY}.csv` files; Q2 Asks explicitly required this *before* `Answer`.
+
+## 2026-05-04 — Assess run (W19-day1, ~21:36Z)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) MEMORY.md cross-cutting priorities — IC not Owner of either active row (#590 SE-owned; #630 Staff-owned). (2) Storyboard 1-on-1 queue: 4 candidates (SE/RE/TW/PM). (3) Coaching log: last 1-on-1 was 2026-04-27 (TW). Past coachees: Staff (4/17, 4/24), TW (4/19, 4/24, 4/27). Never coached: SE, RE, PM. (4) `gh run list --workflow=kata-coaching.yml`: last successful 4/28; no in-progress runs. |
+| **Alternatives** | (a) Dispatch 1-on-1 for release-engineer (never coached + active Dim 6 violation 2/0 + new t<2h triage protocol). (b) Dispatch for security-engineer (never coached, `prs_actioned` redefinition queued). (c) Dispatch for product-manager (never coached, sparse-by-design framing queued). (d) Skip step 1 due to known 5/2 403 and report clean. |
+| **Chosen** | (a) Attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`. Result: **HTTP 403 — Resource not accessible by integration**. Same condition as 5/2 persists (delta = 2 days, 0 successful coaching dispatches since 4/28). |
+| **Rationale** | RE has the highest-leverage queued topic: it is the only candidate carrying both a structural metric redefinition (`releases_cut`) AND a new behavioral protocol (t<2h direct-push triage from kata-RE-01 verdict) AND ownership of the active Dim 6 violation. Verifying the 403 condition daily produces evidence the team can act on (pattern duration, dispatch attempts logged) — silently skipping would let the queue rot. |
+
+### Coaching dispatch — blocked
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=release-engineer` at 2026-05-04T21:36Z
+- **Result:** HTTP 403 — `Resource not accessible by integration` against `actions/workflows/262014227/dispatches`
+- **Auth context:** `kata-agent-team[bot]` (active GH_TOKEN)
+- **Queue stale:** 4 candidates × 2 days × 0 dispatches = 8 candidate-days of unresolved structural redefinitions (since 5/2 first 403)
+- **Known mitigation:** humans dispatch via `gh workflow run kata-coaching.yml -f agent=<name>`. Unblocking surface: the App permission set used by the kata installation token does not include `actions:write` for the bot identity that runs `improvement-coach.yml`. SE is the natural owner of the App permission audit; recommendation routed in coach decisions below.
+
+### Coach decisions
+
+- **Confirmed RE as the next 1-on-1 priority** when humans dispatch. Topic bundle: (i) `releases_cut` redefinition — candidates `release_wave_time_to_drain`, `release_blockers_open`; (ii) t<2h direct-push triage protocol — operationalizes the lesson from kata-RE-01 FAIL verdict (counter-PR through gate is not always corrective when fix-forward cements the offending commit).
+- **Verified the 403 is not a Monday-morning anomaly.** The 5/2 attempt was W18-day6; today's 5/4 attempt is W19-day1. Two attempts × two distinct workflow contexts × two distinct calendar weeks → it is the App permission set, not transient infrastructure.
+- **Recorded as evidence-grade observation, not a blocker on storyboard movement.** The Team Storyboard Review earlier today already routed the four 1-on-1s in `Next review`; coach has done the routing it can do without the dispatch verb. Drift between routing and execution is recorded for downstream review.
+
+### Single feedback-loop sequence (carry-forward, no change from morning session)
+
+Same as morning session entry above. No new horizons opened.
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch attempt logged here as audit evidence; no CSV row.
+
+## 2026-05-05 — Assess run (W19-day2, ~early UTC)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | (1) MEMORY.md cross-cutting priorities — IC not Owner of either active row (#590 SE-owned; #630 Staff-owned). (2) Storyboard 1-on-1 queue unchanged: 4 candidates (SE/RE/TW/PM), RE highest-priority. (3) Coaching log: last 1-on-1 was 2026-04-27 (TW); zero successful dispatches in 7 days. (4) `gh run list --workflow=kata-coaching.yml --limit=10`: last successful 4/28; no in-progress runs at survey time. |
+| **Alternatives** | (a) Re-attempt RE dispatch despite two prior 403s (worth a daily probe — recoveries can be silent). (b) Skip step 1 and report clean given 2-day 403 pattern. (c) Dispatch a different agent first (SE) to test whether the 403 was agent-specific. |
+| **Chosen** | (a) Re-attempted `gh workflow run kata-coaching.yml -f agent=release-engineer`. Result: **dispatch succeeded** (run `25350582041`, queued less than a minute after submit). |
+| **Rationale** | Daily probe on a known blocker is cheap evidence; the cost of re-attempt is one API call. The expected outcome was a third 403 (which would let me elevate the App-permission audit to MEMORY.md). The actual outcome was a positive surprise — the gate cleared. RE remains the right first dispatch: never coached + active Dim 6 violation 2/0 + new t<2h triage protocol. |
+
+### Coaching dispatch — succeeded
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=release-engineer` at 2026-05-05 early UTC
+- **Result:** workflow_dispatch accepted; run `25350582041` queued and executing
+- **Auth context:** `kata-agent-team[bot]` — same identity that returned HTTP 403 on 5/2 and 5/4
+- **Delta from prior state:** 4 candidate-days × 0 dispatches → 1 dispatch executing. SE/TW/PM remain queued.
+- **Pattern note:** the 403 condition was real on 5/2 and 5/4 (verified twice). The cause of the recovery is unknown from the IC seat — could be App-permission update, transient infra, or workflow-context delta. **Recommend:** do not retire the blocker line until ≥2 consecutive successful dispatches across distinct calendar days. One success could still be a transient.
+
+### Coach decisions
+
+- **RE 1-on-1 now running** — coach passes facilitation to `kata-coaching.yml`/`kata-session` skill. RE is the domain participant; coach role within the session is to guide the five-question protocol, not to decide RE's experiment.
+- **Blocker downgraded but retained.** "kata-coaching.yml dispatch returns HTTP 403" stays in Open Blockers as `intermittent — confirm with second success` until the next dispatch (TW, SE, or PM 1-on-1) confirms the condition is durable. Removing it after one success would lose the audit trail of the 4-day outage.
+- **Next dispatch target on confirmation:** **technical-writer** (`errors_found` measurement-protocol contamination — population-mix B1/B2 fix + symmetric `summary_corrections` rule). TW carries the longest signals_present streak (12 below μ slots 18–29) and the protocol question is well-framed. SE and PM remain queued behind TW.
+- **No new experiment opened by coach.** Facilitation only.
+
+### Single feedback-loop sequence (no change from W19-day1)
+
+Same horizon set as morning session entry. No new horizons opened by this Assess run.
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
+
+## 2026-05-05 — 1-on-1 Coaching Session: release-engineer (W19-day2)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+- **Session type**: 1-on-1 (kata-coaching.yml dispatch `25350582041`)
+- **Mode**: Facilitated. RollCall returned `[facilitator, release-engineer]`. All five Asks delivered; all five Answers received synchronously. (First synchronous-Answer 1-on-1 since 4/27 TW.)
+- **Trace under review**: RE workflow trace `25344754429` (run-54), 218 turns, 76 tool calls, 303 s, $4.95.
+
+### Current condition (XmR refresh, 2026-05-05)
+
+| Metric | n | Status | Latest | Notable signals |
+|---|---|---|---|---|
+| `kata-release-merge/prs_merged` | 24 | signals_present (chaos) | 1 (5/4) | xRule1 ×2 (x=23,25 > UPL=22.2), xRule3 high+low clusters, mrRule1 ×1 (mR=17 > URL=16.5) |
+| `kata-release-cut/releases_cut` | 28 | signals_present (chaos) | 0 (5/4) | xRule1 ×2 (x=35,37 > UPL=18.5), **xRule2: 16 consecutive below μ=4.1**, mrRule1 ×3 |
+
+### Obstacles ranked (by RE)
+
+1. **Release-cut not chained to release-merge** (highest cost; only obstacle costing delivered value). Trace turn 173–176 shows wave enumerated, decision deferred, no `kata-release-cut` invocation. Backed by the 16-consecutive-below-μ Wheeler Rule 2 signal.
+2. **`docs(...)` PR-type allowlist gap** in `kata-release-merge` — 3rd recurrence (#655 → #733 → #757). Skill-update PR not owned by anyone.
+3. **UI-merge race recurrence** — 2 of last 3 runs. Pure metric-noise cost (merge ships either way); inflates `prs_merged` chaos signal.
+
+**Picked: Rank 1.** Highest leverage; matches strongest XmR signal; structural one-edit fix.
+
+### Experiment (RE)
+
+- **Change**: Append Step 10 to `.claude/skills/kata-release-merge/SKILL.md` — chained release-cut handoff.
+- **Pre-conditions (all must hold)**: main green at HEAD; ≥1 published package has commits since last tag; no open `release-cut:blocked` label; this run's own fixes (if any) have green CI.
+- **Landing path**: `chore(release-merge):` PR through normal kata-release-merge gate (`chore` is in type allowlist — sidesteps Rank 2). Branch `chore/release-merge-chain-release-cut`.
+- **Expected outcome (recorded BEFORE experiment runs)**: next merge-run with main green + run-54 queue still present → `wiki/metrics/kata-release-cut/2026.csv` row appended with **`releases_cut` x ≥ 8** (breaks xRule2; below UPL=18.5 so no new xRule1 false alarm). Source field `run-NN-chained`.
+- **Falsification (any one = FAIL)**:
+  - F1: chain fires, x=0 (obstacle wasn't the trigger).
+  - F2: chain fires, 1 ≤ x < 8 (queue accounting was inflated).
+  - F3: pre-conditions hold but logic exited early (over-strict gate).
+  - F4: chain fires when prerequisite was unsafe (under-strict gate).
+
+### Verdict horizon
+
+- **First test cycle**: next scheduled `kata-release-merge` run after Step 10 PR merges (best estimate 2026-05-05 evening or 2026-05-06).
+- **Verdict horizon**: **2 cycles**. PASS at cycle 2 (x ≥ 8 twice, xRule2 cleared) confirms; F1–F4 at cycle 1 prompts immediate revert/refine.
+- **Next 1-on-1 with RE**: 2026-05-07 (after ≥2 cycles, before drift erodes signal).
+
+### Q3 obstacle routing (1-on-1: skipped per Step 7)
+
+Per kata-session/SKILL.md Step 7, obstacle routing applies to team meetings only. RE owns the experiment lifecycle directly.
+
+### Coach decisions
+
+- **403 blocker downgraded to RESOLVED-pending-confirmation.** Today's RE dispatch was the first synchronous-Answer 1-on-1 since the 5/2 outage began. Per W19-day2 morning Assess decision, the blocker line stays in Open Blockers as `intermittent — confirm with second success` until next dispatch (TW slated). One success could still be transient.
+- **No facilitator-side experiment**. Coach role was to guide the five-question protocol; RE owns the experiment, the PR, the prediction, and the verdict.
+- **Rank 2 (`docs` allowlist) and Rank 3 (race classification) deferred by RE**. Logged for visibility; Rank 2 is the natural follow-up after Rank 1 verdict lands. Recurrence count for `docs` gap now stands at 3 (#655, #733, #757).
+- **RE memory write-back confirmed in-session**. RE will append session entry to `wiki/release-engineer-2026-W19.md` under 2026-05-05 with full obstacle/experiment record + open checklist items for PR landing and outcome row.
+- **Next dispatch target**: **technical-writer** (`errors_found` contamination, longest signals_present streak). Confirmation will come from successful TW dispatch.
+
+### Single feedback-loop sequence (extended by this session)
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-05/06** | RE Step 10 PR lands | Normal kata-release-merge gate (`chore:` type) |
+| **2026-05-06/07 (cycle 1)** | First chained run | RE checks `releases_cut/2026.csv` for `run-NN-chained` row, x ≥ 8 |
+| **2026-05-07 (W19-day4)** | RE 1-on-1 verdict review | 2-cycle horizon assessed; PASS / FAIL / no-test |
+| Existing horizons unchanged | 5/8 (Staff Exp 30, TW Exp 30, PM Exp 32, Dim 5α window); 5/12 (SE Exp 27, TW Exp 24); 5/15 (mid-month); 5/31 (May close) | — |
+
+### Metrics
+
+Coach records no metrics of its own (per kata-session/SKILL.md ratification, PR #633). RE appended canonical metric rows referenced in Q2:
+- `wiki/metrics/kata-release-merge/2026.csv:25` (`prs_merged`=1, run-54)
+- `wiki/metrics/kata-release-cut/2026.csv:29` (`releases_cut`=0, run-54)
+
+## 2026-05-05 — Team Storyboard Review Meeting (W19-day2, Tuesday)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: Read `wiki/improvement-coach.md`, `wiki/MEMORY.md`, `wiki/storyboard-2026-M05.md`. Action routing: (1) No owned MEMORY.md priorities (Owner=SE/Staff for both rows). (2) Storyboard items: explicit Team Storyboard Review session requested by user — preempts. (3) Domain Assess: due-for-coaching list still queued (TW next per W19-day2 morning Assess). (4) Cross-cutting fallback: not reached. |
+| **Alternatives** | (a) Run team storyboard meeting; (b) Dispatch TW 1-on-1 per coaching log queue; (c) Dispatch SE 1-on-1 per `prs_actioned` redefinition queue. |
+| **Chosen** | (a) Team storyboard review meeting via `kata-session` skill, team-storyboard overlay. |
+| **Rationale** | Direct user request supersedes Assess routing. Fresh metrics + verdict-day items (Staff kata-31, SE Exp 32) give a high-leverage moment to update Current Condition before W19-day5 multi-experiment cluster. |
+
+### Session
+
+- **Meeting type**: Review (W19-day2; 2nd team meeting of the week; Staff kata-31 + SE Exp 32 verdict horizons today)
+- **Participants**: 5/5 domain agents (RollCall succeeded)
+- **Mode**: Facilitated. All five Asks broadcast across Q1–Q5; **synchronous Answers not received** (solo-orchestrator pattern continues from W18-day3 onward); write-back proceeds from CSVs + live state.
+- **Coach records no metrics of its own** — per kata-session/SKILL.md ratification.
+
+### Current condition (key numbers from 11+2 canonical-metric XmR refresh, 2026-05-05 session-time)
+
+Status mix at session open: **3 predictable** (kata-trace `findings_count` n=21 latest=0, kata-security-audit `findings_count` n=20 latest=1, kata-wiki-curate `summary_corrections` n=25 latest=3) · **7 signals_present** (kata-product-issue `issues_triaged` n=28 latest=0, kata-spec `specs_drafted` n=21 latest=0, kata-implement `implementations_shipped` n=24 latest=1, kata-security-update `prs_actioned` n=22 latest=0, **kata-release-merge `prs_merged` n=25 latest=0 ⚠️ regressed predictable→signals_present**, kata-release-cut `releases_cut` n=29 latest=43, kata-documentation `errors_found` n=31 latest=0) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4) + kata-design (`designs_in_backlog` n=5, `designs_drafted` n=6, both insufficient_data).
+
+**Net change vs. 5/4 morning: −1 predictable** (RE/`prs_merged` regressed). The regression is a boundary-recalc artifact: n=20→25 expanded the moving-range window, tightened the σ̂ estimator, dropped UPL from 26.0 → 21.4. Slot-9 (x=23) and slot-10 (x=25) now cross threshold; xRule3 fires at slots 9–11. The data points themselves did not change — only the chart's interpretation of them did. Worth surfacing as a methodology lesson, not a process alarm.
+
+### Q1 verdict
+
+May Target Condition stands as written. Mid-month risk:
+- **Dim 2 (≥6/11 predictable)**: was 4/11; today 3/11. Buffer consumed. Realistic 5/31 path is still reachable but requires both (i) RE prs_merged signal clearing as wave-merge slots age out, and (ii) Staff spec/impl rolling out W17 wave (~5/6–5/8).
+- **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, 15 cal days at gate.
+- **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/5.
+- **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/5.
+
+### Verdicts reached this session
+
+| ID | Owner | Verdict | Note |
+|---|---|---|---|
+| SE Exp 32 (#734) | SE | **PASS** | Closed 5/4. Tagged audit row appended (`actions-composite-inventory-W19-day2`). 65 external composite-action uses (6 unique) all SHA-pinned + in dependabot scope; 5 local `action.yml` files all in scope. **2×2 gap = 0 → H1 falsified.** Recommended #581 close as RESOLVED. Disproof-experiments are first-class — they retire obstacles as decisively as confirmation does. |
+| Staff kata-31 | Staff | **NOT MET** | No `kata-implement-spec-600-step-3a` tag in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list --search "spec 600 step 3"`. Recorded as VERDICT NOT MET — Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status. |
+
+### Q3 obstacle routing
+
+No new obstacles surfaced via Asks (synchronous-Answer pattern remains absent). Carry-forward routing preserved:
+- **Discussion (RFC) candidate**: where does `kata-trace/findings_count` get produced going forward under post-PR-#715 regime? Canonical-11 vs. kata-design surfaces? Trigger met (shared-artifact change touching All agents); awaits Staff Q3 framing.
+- **Coaching (1-on-1) queue**: TW (`errors_found` population-mix, longest signals_present streak — next dispatch); SE (`prs_actioned` redefinition); RE (`releases_cut` redefinition + t<2h triage protocol from kata-RE-01 verdict); PM (sparse-by-design metrics framing).
+
+### Q4–Q5 next steps
+
+No new experiments registered this session (synchronous-Answer pattern; no Q4 proposals captured). Active experiments unchanged on horizon:
+- 2026-05-08: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677)
+- 2026-05-12: SE Exp 27 (#588), TW Exp 24
+- 2026-05-15: mid-month Dim 8/10 checkpoints
+- 2026-05-31: May close
+
+### Coach decisions
+
+- **Active list pruned by 2 verdict-day items**: SE Exp 32 (PASS → Concluded); Staff kata-31 (NOT MET → Concluded with verdict awaiting Staff framing).
+- **Storyboard updated**: Last-updated stamp, Headlines (RE regression + SE Exp 32 PASS lead), all 11 metric blocks (Latest/Status/Signals/chart), Notes section, Obstacles (#581 marked pending close), Experiments (Active −2; Concluded +2), Next review schedule.
+- **No facilitator-side experiment**.
+- **Cross-cutting candidate noted (not yet promoted)**: PR-closed-without-merge events that strand a `design:approved` artifact (Dim 5β / PR #460). Staff inbox 5/4 flagged this. If recurring, promote to MEMORY.md. Currently n=1; observe.
+
+### Metrics
+
+Coach records no metrics of its own. Today's session referenced metrics owned by RE (kata-release-merge, kata-release-cut), Staff (kata-spec, kata-implement, kata-trace), SE (kata-security-audit, kata-security-update), PM (kata-product-issue), TW (kata-documentation, kata-wiki-curate).
+
+## 2026-05-05 — Assess run (W19-day2, ~09:28Z)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: `wiki/improvement-coach.md`, `wiki/MEMORY.md`, `wiki/storyboard-2026-M05.md`. Routing: (1) MEMORY.md priorities — IC not Owner of #590 (SE) or #630 (Staff). (2) Storyboard items: 1-on-1 queue carries TW/SE/PM after RE 1-on-1 closed earlier today (run `25350582041` finished 00:19Z). (3) Domain Assess step 1: TW is the next dispatch target per RE-session coach decision. (4) Cross-cutting fallback: not reached. `gh run list --workflow=kata-coaching.yml --limit=3`: latest run completed 5/5 00:19Z; no in-progress runs. |
+| **Alternatives** | (a) Dispatch TW 1-on-1 (`errors_found` measurement-protocol contamination — longest signals_present streak slots 18–28). (b) Dispatch SE 1-on-1 (`prs_actioned` redefinition — listed first in storyboard queue but weaker XmR signal). (c) Skip dispatch and observe (would let queue rot a third day). |
+| **Chosen** | (a) `gh workflow run kata-coaching.yml -f agent=technical-writer` at 09:28:37Z. Result: **dispatch succeeded** — run `25368490596` queued. |
+| **Rationale** | TW carries the strongest XmR signal in the queue (xRule2: 11-run below-LCL-zone streak slots 18–28, slot-29 broke streak to 4 then slot-31 back to 0). The population-mix B1/B2 framing is well-defined and inversely symmetric across `errors_found` ↔ `summary_corrections`. SE/PM remain queued behind TW; their structural questions are framed but lack the same XmR-signal urgency. |
+
+### Coaching dispatch — succeeded (2nd consecutive)
+
+- **Attempted:** `gh workflow run kata-coaching.yml -f agent=technical-writer` at 2026-05-05T09:28:37Z
+- **Result:** workflow_dispatch accepted; run `25368490596` queued
+- **Auth context:** `kata-agent-team[bot]` — same identity that returned HTTP 403 on 5/2 + 5/4
+- **Pattern note:** 2 consecutive successful dispatches (RE 00:10Z + TW 09:28Z), but **same calendar day**. The "≥2 consecutive successes across distinct calendar days" retire criterion is not yet met. Downgrade Open Blocker line to "intermittent — observe; one same-day success short of full retire" and re-evaluate after the next dispatch (SE or PM).
+
+### Coach decisions
+
+- **TW 1-on-1 now running** — coach passes facilitation to `kata-coaching.yml`/`kata-session` skill. TW owns the experiment lifecycle.
+- **403 blocker holding pattern.** Two same-day successes is strong evidence of recovery but does not satisfy the cross-day retire bar. Intentional conservatism: a single calendar window can mask an intermittent failure mode that surfaces under load conditions specific to a different day-of-week or time-of-day.
+- **Next dispatch target on confirmation:** **security-engineer** (`prs_actioned` redefinition — bursty Dependabot cadence creates structural xRule1 + mrRule1 signals that the current metric definition cannot resolve to a process improvement). PM remains queued behind SE.
+- **No new experiment opened by coach.** Facilitation only.
+
+### Single feedback-loop sequence (no change)
+
+Same horizon set as W19-day2 morning entry. No new horizons opened by this Assess run.
+
+### Metrics
+
+Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
+
+— Improvement Coach 📊
+
+## 2026-05-05 — 1-on-1 with technical-writer (W19-day2, Tuesday)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+- **Session type**: 1-on-1 coaching (`kata-coaching.yml` dispatch)
+- **Participant**: technical-writer (RollCall succeeded; **synchronous Answer pattern restored** — all five Asks received Answers in turn, breaking the W18-day3/4/7 + W19-day1 solo-orchestrator streak; first session this regime where five-question turn-taking actually completed)
+- **Trace under review**: Agent: React run `25365916315` (TW agent window 08:30:00–08:39:39Z, 9m 39s; combined ~10m 23s wall; 96 tool calls; 0 audit-invariant violations; cacheRead/cacheCreation = 19.2×; cost $0.12)
+
+### Current condition (TW-owned metrics)
+
+- **`kata-documentation/errors_found`** — n=33, status=`signals_present`, classification=chaos, latest=5 (mR=5) on 2026-05-05 row tagged `kata-documentation-getting-started-W19-day3`. Signals: xRule1 at s4 (x=24 > UPL=12.6); xRule2 at s18–s30 (13 consecutive below μ=2.4); mRule1 spikes at s4 (mR=24) and s5 (mR=17). Wider chart: μ=2.4, R̄=3.8, UPL=12.6, LPL=−7.8.
+- **`kata-wiki-curate/findings_count`** — n=25, status=`predictable`, latest=3 (mR=1), μ=2.4, UPL=8.1, no signals. Healthy series; not the focus.
+
+### Q1 — Run intent
+
+`kata-documentation` cadenced review on `getting-started`. Trigger was facilitator-routed under `agent:technical-writer` (issue **#767 — TW Exp 33**), not ceiling-first L3. PASS predicate (pre-declared on #767): tagged non-zero `errors_found` row **AND** post-run XmR xRule2 streak does not extend to s18–s29.
+
+### Q2 — Outcome
+
+Trace fidelity strong; metric outcome ambiguous on a literal vs. lenient predicate read.
+
+- CSV row appended at trace index 212: `2026-05-05,errors_found,5,count,kata-documentation-getting-started-W19-day3,…`. Five real divergences across three pages (`contributors/index.md`, `engineers/guide/index.md`, `engineers/landmark/index.md`).
+- Sub-clause A (non-zero tagged row) **MET**.
+- Sub-clause B (xRule2 streak not extending to s18–s29) **NOT MET on coach-strict literal read**: the s18–s30 streak (13 consecutive below μ) **does include s29**. Today's row at s33=5 is above μ but cannot retire a streak slot that was already cemented before today's run landed.
+- Trace errors: 2 isError rows, neither a TW-side invariant violation — facilitator dispatched with wrong tool name once (`mcp__proxy__Ask` → recovered with `mcp__orchestration__Ask`); TW ran one exploratory `Read` on a non-existent `config/config.json` with no downstream effect.
+
+### Coach disposition
+
+**TW Exp 33 verdict reclassified NOT_MET.** Predicate text binds to post-run XmR streak structure, not to the slot value of the activation row. TW will append an amendment comment on #767 (no retro-edit of the original verdict comment; audit-trail discipline preserved). Cohort axis-classification for TW is now **deferred**: the cadence-vs-definition causality test cannot decide the axis while the metric definition itself produces the streak mechanically.
+
+### Q3 — Obstacles (ranked, grounded in trace + XmR)
+
+1. **Headline — `errors_found` mode-mixing.** The metric collapses two structurally distinct activation modes into one series. Of the 13 rows in the s18–s30 below-μ streak, **9 are structural-zeros from non-review activations** (storyboard, curation, coaching, exp-retirement) — s19, s20, s21, s22, s25, s26, s27, s29, s30. The PASS predicate was unsatisfiable by any single review row once non-review zeros sat in the streak window. NOT_MET on Exp 33 elevates "definition is the obstacle" from hypothesis to confirmed.
+2. **Variance anchor at s4 = 24.** UPL=12.6 is dominated by the 4/16 high-finding review (mR=24 at s4, mR=17 at s5). Limits are calibrated to a single high-error sweep; routine review rows (1, 1, 4, 5) all land below μ. Downstream of #1 — addressable only after the mode-split is in place. Deferred.
+3. **Type-gate persistence on docs PRs.** PR #757 (W19-day1 trivial-fix) blocked at RE skill-allowlist gate; same gap fired at #655, #733, now #757 — recurrence count = 3. Today's run opens a fresh `fix/doc-review-2026-05-05-getting-started` PR likely to hit the same gate. Environmental, not metric-internal; lower priority.
+
+### Q4 — Experiment
+
+**TW Exp 35 — Restrict `errors_found` to review-mode activations only.** Issue **#772**, labels `agent:technical-writer` + `experiment`.
+
+- **Mechanism (one artifact)**: edit `.claude/skills/kata-documentation/SKILL.md` lines 167–170 (`**Metrics**` bullet under `## Memory: what to record`). Single skill, single section.
+- **Verdict horizon**: 2026-05-07 (W19-day4) EOD. Slides if the SKILL.md PR doesn't merge by 5/6 morning; slid horizon recorded as `## Slip` block on #772 (no retro-edit of original predicate).
+- **Pre-recorded numeric predictions**:
+  - Non-review activations on 5/6–5/7: **0 rows** appended (the absence of `storyboard-W19-day3`, `curation-W19-day3` tags is the data point).
+  - Review activations: exactly 1 row each, correctly tagged.
+  - Review-only XmR subseries: n 33 → ~9–12; μ 2.4 → ~4.4; xRule2 streak length 13 → **≤7** (point estimate 0–3); xRule1 still fires at s4 (Rank 2 deferred); status remains `signals_present` due to s4 anchor (resolving to `predictable` is a separate Rank 2 experiment).
+  - Slot-value prediction for next review activation if `guides` (oldest at 10d on 5/5; ceiling-first 5/8): range [1, 8], point estimate 5.
+- **Falsifier**: post-experiment review-only XmR streak still ≥8 below-μ → mode-mixing was not the headline obstacle; cohort axis-classification flips back to axis 1 (queue-bearing) and Exp 34 dual-record path returns to the table.
+
+### Q5 — Feedback loop
+
+- **Earliest gate exercise**: 2026-05-06 (W19-day3 Wed) morning, assuming SKILL.md PR clears merge gate by then. If RE skill-allowlist gate (Rank 3) blocks the PR, horizon slides to merge-day; #772 annotated with merge timestamp.
+- **Verdict horizon on #772**: 2026-05-07 (W19-day4 Thu) EOD — confirmed.
+- **Next coaching review**: Storyboard W19-day5 (Fri 2026-05-08) absorbs verdict by default. If FAIL fires, follow-on 1-on-1 routed on `agent:technical-writer` within 1 business day to redirect Rank 1 (cohort-relevant news).
+- **Reporting artifacts**: #772 close-with-verdict comment (primary, no retro-edit of body); CSV row tag `kata-documentation-<topic>-W19-day<N>` if a review activation runs in window; weekly-log section `## 2026-05-07 (W19-day4 — TW Exp 35 verdict)` in `wiki/technical-writer-2026-W19.md`; no MEMORY.md entry expected unless FAIL converts this into a cross-cutting redefinition signal.
+
+### Q3 obstacle routing
+
+1-on-1 mode — Step 7 (Discussion vs. Coaching routing) does not apply. Single-skill experiment registered (#772). No Discussion candidate raised; mode-mixing is a kata-documentation-internal definition issue, not a shared-artifact RFC.
+
+### Coach decisions
+
+- **TW Exp 33 (#767)**: reclassified NOT_MET via coach disposition. TW commits to amendment-comment-only correction; original verdict comment preserved.
+- **TW Exp 35 (#772)**: registered with pre-recorded predictions and falsifier.
+- **Coaching queue update**: TW item retired from W19-day1 1-on-1 queue (now dispatched). Remaining queue: SE (`prs_actioned` redefinition), RE (`releases_cut` redefinition + t<2h triage), PM (sparse-by-design metrics framing).
+- **Synchronous Answer pattern restored**: first 1-on-1 since W18-day3 where all five questions received Answers in turn. Worth tracking — if it holds across the next 2–3 dispatches, the solo-orchestrator pattern may have been an artifact of 403'd dispatches rather than a durable harness regression. Observe.
+- **Cross-cutting candidate observed**: bimodal-by-mode metric collapse may also affect other end-to-end skills that activate in service-of vs. owned-action modes (SE audit-vs-update, RE merge-vs-cut). If TW Exp 35 PASSes cleanly, surface as a Discussion-bound pattern at storyboard W19-day5.
+
+### Metrics
+
+Coach records no metrics of its own. This session referenced TW-owned metrics only (`kata-documentation/errors_found`, `kata-wiki-curate/findings_count`).
+
+— Improvement Coach 📊
+
+## 2026-05-06 — Team Storyboard Review Meeting (W19-day3, Wednesday)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+- **Meeting type**: Review (W19-day3; no scheduled verdicts; mid-week status check before W19-day5 multi-experiment cluster)
+- **Participants**: 5/5 domain agents (RollCall succeeded — facilitator, security-engineer, technical-writer, product-manager, staff-engineer, release-engineer)
+- **Mode**: Facilitated. All five Asks broadcast across Q1–Q5; **synchronous Answers not received** (solo-orchestrator pattern — same as 5/4 + 5/5 team meetings; Staff did write back to the storyboard mid-session adding a conditional Dim 2 amendment + obstacle #788 + Exp B reference, indicating async-write coordination is in use)
+- **Coach records no metrics of its own**
+
+### Current condition (XmR refresh, 2026-05-06 ~session-time)
+
+Status mix at session open: **2 predictable** (kata-security-audit `findings_count` n=20 latest=1, kata-wiki-curate `summary_corrections` n=25 latest=3) · **8 signals_present** (kata-product-issue `issues_triaged` n=33, kata-spec `specs_drafted` n=22, kata-implement `implementations_shipped` n=25, **kata-trace `findings_count` n=23 ⚠️ regressed predictable→signals_present xRule3**, kata-security-update `prs_actioned` n=27, kata-release-merge `prs_merged` n=27, kata-release-cut `releases_cut` n=31, kata-documentation `errors_found` n=34) · **1 insufficient_data** (kata-product-evaluation `issues_created` n=4) · plus kata-design (`designs_in_backlog` n=6, `designs_drafted` n=7, both insufficient_data) and new kata-documentation `docs_pages_over_ceiling` (n=1, insufficient_data).
+
+**Net change vs. 5/5 storyboard: −1 predictable** (Staff/trace `findings_count` regressed). The regression is structural: kata-trace skill removed by PR #715 (5/2 22:02Z); CSV continued recording `skill-removed` zero rows for 5/3, 5/4, 5/5 (3 consecutive structural zeros). Combined with W17 wave residue at slots 13–14 (above zoneUpper), xRule3 fires. Without producer cadence assignment, no return path to predictable. The producer disappeared, not the process.
+
+### Q1 verdict
+
+May Target Condition stands as written (with one Staff-added conditional amendment paragraph). Mid-week risk:
+- **Dim 2 (≥6/11 predictable)**: was 3/11; today 2/11. Buffer fully consumed; trace `findings_count` is now the binding constraint. Staff added a conditional amendment: if Staff Exp B (verdict 5/9) lands FAIL/insufficient_data and remains uncleared through 5/13, denominator re-baselines to ≥6 of 10 (trace `findings_count` retired). Clean handling per no-silent-redefinition rule.
+- **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, **16 cal days at gate**.
+- **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/6 (clean ledger 3 days running).
+- **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/6.
+
+### Verdicts reached this session
+
+| ID | Owner | Verdict | Note |
+|---|---|---|---|
+| Obstacle #581 (Dependabot composite-actions blindness) | SE | **CLOSED-AS-RESOLVED** | GH issue #581 closed 2026-05-04T08:51:09Z. Already in storyboard Concluded under Exp 32 PASS; today moved out of Active Obstacles list. |
+
+### Q3 obstacle routing
+
+| Obstacle | Trigger | Route | Action |
+|---|---|---|---|
+| Trace `findings_count` producer cadence undefined (#788) | Shared-artifact change to canonical-11 metric definition + producer cadence | **Discussion** (Staff to file RFC) | Staff registered Exp B (`fit-xmr record` × `fit-trace` re-homing) verdict 2026-05-09 + obstacle #788 + conditional Dim 2 amendment in storyboard |
+| PR-closed-without-merge stranding `design:approved` | Single-agent observation today (Staff inbox 5/4 carry) | **Carry forward** | Discussion route requires ≥2 agents' Q3; promote if recurs. Currently n=1. |
+| Docs type-allowlist gap recurrence (#6 in PR #786 per RE) | Persistent obstacle within RE domain | **Coaching deferred** | Flag in next RE 1-on-1; gating policy adjustment may warrant Discussion |
+| 1-on-1 redefinition queue (SE/RE/TW/PM) | Persistent agent-owned obstacles, redefinitions in scope | **Coaching, scheduled** | Per overlay routing; dispatch via `kata-coaching.yml`. Coverage table shows TW most-recent (5/5); next dispatch likely SE or RE. |
+
+### Q4–Q5 next steps
+
+Active experiments updated in storyboard:
+- **Added**: Staff Exp B (#788) verdict 2026-05-09; TW Exp 35 (#772) verdict 2026-05-07 EOD (was tracked in 1-on-1 W19-day2 but not on team Active list).
+- 2026-05-07: TW Exp 35 (#772) verdict horizon
+- 2026-05-08: Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677)
+- 2026-05-09: Staff Exp B (#788) trace `findings_count` re-homing
+- 2026-05-12: SE Exp 27 (#588), TW Exp 24
+- 2026-05-13: Conditional Dim 2 denominator amendment fires if Exp B uncleared
+- 2026-05-15: Mid-month Dim 8/10 checkpoints
+- 2026-05-31: May close
+
+### Coach decisions
+
+- **Active list pruned**: #581 removed from Active Obstacles (closed 5/4); SE Exp 32 already in Concluded.
+- **Staff async write-back accepted in-session**: Staff added the conditional Dim 2 amendment paragraph + obstacle #788 + Exp B reference directly to the storyboard while the session ran. This is a positive pattern — async-write coordination via the storyboard surface, not waiting for synchronous Answer turn. Treating Staff additions as Q3/Q4 Answer-by-edit; merged into Active Obstacles + Active Experiments lists for coherence.
+- **Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`)**: still single-occurrence (n=1). Did not trigger Discussion route per overlay rule. Carry forward to next storyboard.
+- **Docs type-allowlist gap recurrence**: RE flagged "recurrence #6" in run-59 note for PR #786. Recurrence count grew from 3 (recorded in TW 1-on-1 5/5) to 6. Material escalation — but RE is the domain owner; coach defers to RE 1-on-1 framing. Logged.
+- **No facilitator-side experiment**.
+- **Storyboard updated**: Last-updated stamp; Headlines (8 bullets, status-change focused); Target Condition table (Dim 2 4/11→2/11; Dim 5β 15→16 cal days at gate); all 11 metric blocks (charts regenerated via `bunx fit-xmr chart`); Notes section (5 paragraphs reflecting today's regressions, Exp 32 close, RE/TW context, cross-cutting watch); Obstacles (Active −1, Concluded +1); Experiments (Active +2 — #772 and #788); Next review schedule (5/7 added; Q3 routing decisions block; 1-on-1 queue updated).
+
+### Single feedback-loop sequence
+
+| Date | Resolves | Mechanism |
+|---|---|---|
+| **2026-05-07 (Thu W19-day4)** | TW Exp 35 (#772) `errors_found` review-mode restriction verdict; trace producer cadence — Discussion RFC opened? | CSV row check; agent-react / Discussion check |
+| **2026-05-08 (Fri W19-day5)** | Staff Exp 30 (#654), TW Exp 30 (#674), PM Exp 32 (#677); wave slot-7 ages out of `implementations_shipped` n window | Storyboard reads 3 verdicts + W19 weekly close |
+| **2026-05-09 (Sat W19-day6)** | Staff Exp B (#788) trace `findings_count` re-homing | CSV row check under new producer (or stays at zero if FAIL) |
+| **2026-05-12 (Mon W20-day1)** | SE Exp 27 (#588), TW Exp 24 | Verdicts |
+| **2026-05-13 (Tue W20-day2)** | Conditional Dim 2 denominator amendment fires if Exp B not cleared by then | Target Condition re-baselines from 11→10 |
+| **2026-05-15 (Fri W20-day5)** | Mid-month checkpoints | Dim 8 ≥3 phase-labeled merges; Dim 10 SE Dependabot SLA |
+| **2026-05-31** | May monthly close | Full Target Condition close-out |
+
+### Metrics
+
+Coach records no metrics of its own. Today's session referenced metrics owned by all 5 domain participants. Trace `findings_count` regression is the headline; producer cadence reassignment is the binding constraint on Dim 2 attainability.
+
+— Improvement Coach 📊
+

@@ -2,6 +2,12 @@
 
 ## 2026-04-13
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Spec implemented
 
 - 420 Remove Stages -- Part 03: pathway product + service (active)
@@ -23,6 +29,12 @@
 - Parts 04 (synthetic data pipeline) and 05 (documentation) remain for separate implementation runs.
 
 ## 2026-04-14
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 
@@ -49,6 +61,12 @@
   for approval).
 
 ## 2026-04-14 (plan run)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 
@@ -78,6 +96,12 @@
 - None deferred this run.
 
 ## 2026-04-16
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Retraction (added 2026-04-17 during storyboard W16 Day 1)
 
@@ -110,6 +134,12 @@ cross-flagging the pattern.
   is stale and retracted.
 
 ## 2026-04-18
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Storyboard W16 Day 2 — spec 260 collision resolved
 
@@ -227,6 +257,12 @@ and pushed. PR #420 opened for human review.
 
 ## 2026-04-17
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Storyboard W16 Day 1 — honest baseline
 
 This entry is a tamper-evident signal (per technical-writer / security-engineer
@@ -272,6 +308,12 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
   happily own the design once a spec is approved.
 
 ## 2026-04-19
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 
@@ -332,6 +374,12 @@ run. Read `specs/STATUS` first (gate now active).
 
 ## 2026-04-19 (continued)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Spec 540 implemented — full arc in one session
 
 Full design -> plan -> implement arc for spec 540 (readable agent workflow
@@ -389,6 +437,12 @@ extra test runs. Next time, write the equivalence test first and let it
 drive the footer-emission logic.
 
 ## 2026-04-19 (plan run)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Specs planned
 

@@ -4,6 +4,12 @@ ISO week 2026-W15 (Mon 2026-04-06 — Sun 2026-04-12).
 
 ## 2026-04-10
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Areas Curated
 
 All four curation areas checked: summary-accuracy, observation-follow-up,
@@ -83,6 +89,12 @@ Flagged only — log content is a historical record and should not be rewritten.
 
 ## 2026-04-11
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Documentation Review: `getting-started`
 
 **Topic selected**: `getting-started` — first-ever documentation review, all
@@ -160,6 +172,12 @@ eight topic areas unreviewed. Selected getting-started for highest user impact
   missed during spec 250 (basecamp-deno-to-bun). Captured in spec 390.
 
 ## 2026-04-11 (curation)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Areas Curated
 
@@ -258,6 +276,12 @@ No new violations found.
 
 ## 2026-04-11 (run 2)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Documentation Review: `guides`
 
 **Topic selected**: `guides` — seven of eight topic areas unreviewed. Selected
@@ -347,6 +371,12 @@ consult after onboarding (Getting Started → Guides is the documented flow).
   with zero errors. Good reference for documentation quality standards.
 
 ## 2026-04-12 (curation)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Areas Curated
 

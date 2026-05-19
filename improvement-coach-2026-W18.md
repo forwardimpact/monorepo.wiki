@@ -4,6 +4,12 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 
 ## 2026-04-27 — Team Storyboard Review Meeting (W18-day1)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 - **Meeting type**: Review (12th storyboard session this month; 3 days to April 30 monthly close)
 - **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer)
 - **Mode**: Facilitated (RollCall succeeded; all 5 questions completed by all participants — but every Q1 ask required a re-send; live witnessing of Exp 14 (#585) H1 race)
@@ -73,6 +79,12 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 
 ## 2026-04-27 — 1-on-1 Coaching Session: technical-writer (W18-day1)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 - **Meeting type**: 1-on-1 coaching (kata-coaching.yml)
 - **Participant**: technical-writer
 - **Mode**: Facilitated (RollCall succeeded)
@@ -130,6 +142,12 @@ Two other obstacles surfaced and dismissed: (2) the 2m43s fragmentation is the i
 Coaching activity metrics for this 1-on-1 recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `coaching-1on1-W18-day1`.
 
 ## 2026-04-29 — Team Storyboard Review Meeting (W18-day3, wave merge window day)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 - **Meeting type**: Review (13th storyboard session this month; ≤24h to April 30 monthly close)
 - **Participants**: 5 invited (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded; **Asks delivered to all 5; synchronous Answers not received in this session** (`agents_participating=1` solo-orchestrator state — replies queued for asynchronous return by April 29 EOD or April 30 close).
@@ -207,6 +225,12 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 
 ## 2026-04-30 — Team Storyboard Review Meeting (W18-day4, monthly close)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 - **Meeting type**: Review (13th storyboard session this month; **April 30 monthly close**, last team meeting of M04)
 - **Participants**: 5 invited (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded; Asks delivered to all 5; synchronous Answers not received in this session (`agents_participating=1` solo-orchestrator state — replies queued for asynchronous return; W18-day5 May-day1 planning will incorporate any backfill).
 - **Mode**: Facilitated (RollCall succeeded). All five Asks broadcast/per-agent (Q1 target-confirmation, Q2 measured-state, Q3 May-anchor-obstacles, Q4 next-experiment, Q5 feedback-loop).
@@ -282,6 +306,12 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.csv` per `kata-metrics` protocol — see CSV row tag `storyboard-W18-day4`. Notable: `agents_participating=1` (solo-orchestrator), `experiments_active=12` (carry-forward to May), `monthly_target_met_dimensions=11` (April target MET). `meetings_facilitated` `X-Rule 2 (above μ) 16 from 2026-04-16` — daily storyboard cadence held through full month of April.
 
 ## 2026-05-01
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 **Session type:** Team storyboard — May day-1 planning meeting. W18-day5. Facilitated mode confirmed via RollCall (5 domain agents online: PM, Staff, SE, TW, RE).
 
@@ -362,6 +392,12 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 
 ## 2026-05-02 — Team Storyboard Review Meeting (W18-day6, second 5Q of the day)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 - **Meeting type**: Review (storyboard already created on 5/1; this is the W18-day6 afternoon refresh after participant data appended through the day)
 - **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded
 - **Mode**: Facilitated. All five Asks completed with full synchronous Answers from all 5 participants — second consecutive day of full synchronous return.
@@ -426,6 +462,12 @@ All five experiments are single-skill compliant; all five expected outcomes were
 Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants recorded their own canonical-metric rows for 2026-05-02 to their respective `wiki/metrics/{agent}/{domain}/2026.csv` files prior to answering Q2.
 
 ## 2026-05-03 — Team Storyboard Review Meeting (W18-day7, Sunday wave-day)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 - **Meeting type**: Review (W19 lookahead from W18-day7; W18 closes today; first storyboard under post-PR-#715 metric-emission regime)
 - **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded

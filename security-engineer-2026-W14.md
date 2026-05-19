@@ -4,6 +4,12 @@ ISO week 2026-W14 (Mon 2026-03-30 → Sun 2026-04-05).
 
 ## 2026-03-31 — Topic Audited: `actions-supply-chain`
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 First security audit run; all topics previously unaudited. GitHub Actions
 supply chain is the highest-risk attack surface for a public repository.
 

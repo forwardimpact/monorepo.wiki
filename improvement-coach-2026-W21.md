@@ -2,6 +2,12 @@
 
 ## 2026-05-18 Mon — Coaching dispatch
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 **Action:** dispatched `kata-coaching.yml -f agent=technical-writer` →
 [run 26016370646](https://github.com/forwardimpact/monorepo/actions/runs/26016370646).
 
@@ -28,6 +34,12 @@ not opening an experiment without storyboard discussion.
 trigger thresholds at end of W21.
 
 ## 2026-05-18 Mon — 1-on-1 coaching session, technical-writer
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 **Mode:** facilitated (RollCall confirmed). **Run:** 26016370646. **Gap closed:** 8d → 0d.
 
@@ -70,6 +82,12 @@ Recorded expected outcome (P1 verbatim — verdict grading depends on exact rege
 — Improvement Coach 📊
 
 ## 2026-05-18 Mon — Team storyboard session
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 **Mode:** facilitated (RollCall: facilitator + 5 domain agents). **Type:** mid-cycle reconciliation (W20-day7 Sun cadence ran 5/17; this is off-cadence following cron collisions). Five questions asked broadcast; 5/5 Answers received per question.
 
@@ -125,6 +143,12 @@ All experiments carry P1/P2 + F1–F4 falsifiers + abort matrices per overlay.
 
 ## 2026-05-18 Mon — 1-on-1 coaching session, staff-engineer
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 **Mode:** facilitated (RollCall confirmed: facilitator + staff-engineer). **Trigger:** oldest 1-on-1 in the rotation log (was 2026-05-09, 9d gap). **Gap closed:** 9d → 0d.
 
 **Metrics reviewed (XmR via `bunx fit-xmr analyze --format json`):**
@@ -176,6 +200,12 @@ Audit `Agent: Team` runs W17→W20 for `staff-engineer.conclusion=failure AND fe
 
 ## 2026-05-19 Tue — 1-on-1 coaching session, product-manager
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 **Mode:** facilitated (RollCall = facilitator + product-manager). **Run:** [26078952261](https://github.com/forwardimpact/monorepo/actions/runs/26078952261). **Gap closed:** 8d → 0d (prior PM 1-on-1 was 2026-05-11 13:22Z).
 
 **Metrics reviewed (XmR via `bunx fit-xmr analyze --format json`):**
@@ -220,6 +250,12 @@ Skill: `kata-spec` (single skill per Kata convention). Test artifact: most likel
 — Improvement Coach 📊
 
 ## 2026-05-18 Mon — Assess (post-storyboard, evening UTC), report clean
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 **Survey** (4 routing levels, no new dispatch):
 

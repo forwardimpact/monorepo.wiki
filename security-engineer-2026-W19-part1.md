@@ -1,0 +1,435 @@
+# Security Engineer — 2026-W19 (part 1 of 4)
+# Security Engineer — 2026-W19
+
+ISO week 2026-W19 (Mon 2026-05-04 → Sun 2026-05-10).
+
+## 2026-05-04
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | L1 owned (Spec 590 branch protection) — pending human admin, not SE-actionable. L2 storyboard — Exp 31 closed PASS 5/2; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit --prod` 0 vulns, 0 open Dependabot PRs. Coverage map joint-oldest at 11 days: `app-security-libraries` and `app-security-services` (last 2026-04-23). |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic — `app-security-libraries` (larger surface than `-services`; PRs #715/#716 added libwiki/libxmr since prior pass). (d) Report clean. |
+| **Chosen**       | Audit `app-security-libraries` via `kata-security-audit` (revisit pass 1). |
+| **Rationale**    | L3 domain wins per routing protocol — L1/L2 not actionable today. Larger lib surface and recent additions (libwiki, libxmr) warranted before `-services`. |
+
+### Topic Audited: `app-security-libraries`
+
+Second pass since 2026-04-23. OWASP Top 10 sweep across 34 libraries, with deep
+read of highest-risk: libsupervise, librc, libsecret, libwiki (NEW), libxmr
+(NEW), libtemplate, librpc, libmacos, libterrain, libeval, libtelemetry.
+
+### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 667 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `libraries/libsecret/src/index.js:91` — `updateEnvFile()` writes `.env` (which holds service secrets) via `fs.writeFile()` without an explicit `mode`. New files inherit umask (commonly 0o644); existing files keep prior mode. On a multi-tenant host, secrets are world-readable. | low | **Fixed** — added `{ mode: 0o600 }` to `writeFile` and `chmod(0o600)` after write to cover both create and update paths. Test added. |
+| 2 | `libraries/libwiki/src/commands/memo.js:53` — `--to <target>` is joined to `wikiRoot` without a containment check (`path.join(wikiRoot, values.to + ".md")`). A caller passing `--to ../../some-other-summary` could prepend a memo bullet to any `.md` file outside the wiki that happens to carry the `<!-- memo:inbox -->` marker. The marker check narrows blast radius but does not eliminate the traversal. | low | **Fixed** — added `path.relative(resolvedRoot, resolvedTarget)` containment check; rejects with usage error when target escapes `wikiRoot`. Test added. Helper extraction also reduced cognitive complexity to keep `noExcessiveCognitiveComplexity` rule satisfied. |
+
+### Observations (not findings)
+
+- `libsupervise/src/longrun.js:97` and `librc/src/manager.js:186` execute shell
+  commands (`spawn("bash", ["-c", cmd])`, `execSync(cmd, { shell: true })`).
+  Sub-agent flagged these as command injection. **Rejected.** These libraries
+  are the service supervisor; running shell commands from service config is
+  their contract (analogous to systemd `ExecStart=`). Threat model excludes the
+  config author, who is the trusted operator.
+- `libtelemetry/src/span.js:121` uses `Math.random()` for trace/span IDs.
+  Sub-agent flagged as weak RNG. **Rejected.** W3C trace context does not
+  require crypto-strong randomness; trace IDs are correlation tokens, not
+  security tokens.
+- `libeval/src/agent-runner.js:306` writes `LIBEVAL_SKILL` to `process.env`.
+  Mutation across runs in a long-lived process. Out-of-scope here (process
+  hygiene, not a security boundary). Flag for libeval refactor backlog.
+- `libtemplate`, `librpc`, `libmacos`, `libxmr`, `libterrain`: read; clean. No
+  `eval`/`new Function`, no untrusted deserialization, no SSTI sinks. `libxmr`
+  CSV writer escapes via `csvField()` (no formula injection). `libmacos`
+  shell-outs use array argv into `posix_spawn`, not shell interpolation.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+| `actions-supply-chain` | 2026-04-27 (revisit pass 1) |
+| `app-security-products` | 2026-04-26 |
+| `app-security-services` | 2026-04-23 |
+
+### Disposition
+
+Both findings combined into single PR on `fix/security-audit-2026-05-04` branch
+(LOW severity, two-line fix each plus tests). No structural specs needed.
+
+### Storyboard — W19-day1 team meeting
+
+**Session type:** Team storyboard meeting (5/4 ~08:35Z), facilitated by
+Improvement Coach. Solo-orchestrator pattern — Q3 reply landed via
+`Announce`-fallback after pending-ask queue cleared.
+
+**Current condition (SE):**
+
+| Metric | Series | Status | Latest | Notes |
+| --- | --- | --- | --- | --- |
+| `kata-security-audit/findings_count` | n=17 | **predictable** | 2 (5/4 W19-day1-libraries) | Dim 3 ✅ held since 5/2; no signals |
+| `kata-security-update/prs_actioned` | n=22 | signals_present | 0 (5/3) | xRule1 slot-4, mrRule1 slots 4–5 — historical bursty batches; structurally signal-prone |
+| Dim 10 SE SLA | MTD May | 2/2 = **100%** | — | PR #628 ~2h08m, PR #631 ~2h11m |
+
+**Obstacle addressed:** #581 Dependabot composite-actions blindness. PR #551
+merged 4/27; 7 days post-merge with **0 composite-action update PRs** flowed
+— two interpretations possible (config working OR sub-graph still blind),
+unmeasured.
+
+**Experiment status:**
+
+- **Exp 31 (#675)** — PASS at verdict horizon (5/4). Issue was already closed
+  PASS 5/2 (early); horizon confirmation comment posted; storyboard moved
+  Active → Concluded. H1 supported: predictable classification is genuine,
+  not n≥15-crossing artefact.
+- **Exp 32 (#734)** — opened today. Composite-action SHA-pin coverage
+  inventory. Verdict horizon **2026-05-05 (W19-day2)**. PASS = inventory
+  committed AND `findings_count` row appended with run tag
+  `actions-composite-inventory-W19-day2`. H1: gap count ≥ 1.
+
+**Routing decisions surfaced for IC:**
+
+- `prs_actioned` redefinition (Dim 4) — flagged as **Discussion-shape**, not
+  SE-alone. Will open RFC by W19-day2 if no one else has.
+- RE's t<2h triage window — declined for Dependabot domain; cadence is
+  asymmetric (continuous merges vs. batched supply-chain diffs). SE retains
+  ≥90% within 1bd SLA.
+
+**Verdict horizons on SE calendar:**
+- 2026-05-05 — Exp 32 (#734)
+- 2026-05-12 — Exp 27 (#588) (conditional on `plan:approved` 5/8)
+- 2026-05-15 — Dim 10 mid-month SLA review
+- 2026-05-31 — May monthly close (Dim 3 hold, Dim 4 status, Dim 10 final)
+
+### Topic Audited: `actions-supply-chain` (revisit pass 2 — composite-action inventory)
+
+Run tag: `actions-composite-inventory-W19-day2`. Driven by Issue #734 (Exp 32);
+obstacle frame: #581 "Dependabot composite-actions blindness". Verdict horizon:
+2026-05-05 EOD.
+
+#### Local composite actions
+
+Walked every `action.yml` under `.github/actions/**` and recorded `using:` plus
+nested `uses:`:
+
+| File | `using:` | Nested `uses:` | Refs |
+| --- | --- | --- | --- |
+| `.github/actions/audit/action.yml` | composite | none | shell-only (npm audit + gitleaks) |
+| `.github/actions/bootstrap/action.yml` | composite | 3 | `oven-sh/setup-bun`, `actions/checkout`, `./.github/actions/post-run` |
+| `.github/actions/kata-action-agent/action.yml` | composite | 4 | `actions/create-github-app-token`, `actions/checkout`, `./.github/actions/bootstrap`, `./.github/actions/kata-action-eval` |
+| `.github/actions/kata-action-eval/action.yml` | composite | 5 | `actions/upload-artifact` ×5 |
+| `.github/actions/post-run/action.yml` | node20 | none | not composite (JS post-run hook) |
+
+#### External actions referenced
+
+Six unique upstream actions, every reference SHA-pinned (40-char hex). Each
+upstream `action.yml` declares `using: node20` (JS action, not composite), so
+the recursive walk terminates — no nested `uses:` inside.
+
+| Action | SHA | Tag | Host files | Occurrences |
+| --- | --- | --- | --- | --- |
+| `actions/checkout` | `de0fac2e4500dabe0009e67214ff5f5447ce83dd` | v6 | workflows, bootstrap, kata-action-agent | 36 |
+| `actions/setup-node` | `48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e` | v6.4.0 | workflows | 4 |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` | v4 | kata-action-eval, workflows | 7 |
+| `actions/create-github-app-token` | `1b10c78c7865c340bc4f6099eb2f838309f1e8c3` | v3 | kata-action-agent, workflows | 14 |
+| `actions/cache` | `27d5ce7f107fe9357f9df03efb73ab90386fccae` | v5.0.5 | workflows | 3 |
+| `oven-sh/setup-bun` | `0c5077e51419868618aeaa5fe8019c62421857d6` | v2 | bootstrap | 1 |
+| **Total external `uses:` occurrences** | | | | **65** |
+
+#### Dependabot scope check
+
+`dependabot.yml` (post-PR #551) declares six `directories` for the
+`github-actions` ecosystem:
+
+| Directory | Files scanned | Hosts `uses:` refs |
+| --- | --- | --- |
+| `/` | `.github/workflows/**` | yes (51 occurrences across 21 workflow files) |
+| `/.github/actions/audit` | `audit/action.yml` | no (shell-only) |
+| `/.github/actions/bootstrap` | `bootstrap/action.yml` | yes (3) |
+| `/.github/actions/kata-action-agent` | `kata-action-agent/action.yml` | yes (4) |
+| `/.github/actions/kata-action-eval` | `kata-action-eval/action.yml` | yes (5) |
+| `/.github/actions/post-run` | `post-run/action.yml` | no (no `uses:`) |
+
+Every file containing a `uses:` reference is covered by a directory entry. No
+file with external `uses:` lies outside scope.
+
+#### 2×2 gap table — external `uses:` occurrences
+
+|                  | Pinned (SHA) | Not pinned (tag/branch) |
+| ---------------- | -----------: | ----------------------: |
+| **In scope**     |       **65** |                       0 |
+| **Out of scope** |            0 |                       0 |
+
+**Gap count: 0.**
+
+Local path references (`./.github/actions/...`) are intrinsically pinned at the
+host repo's commit and not Dependabot dependencies — excluded from the 2×2.
+
+#### Verdict on H1
+
+**H1 falsified.** No composite-action `uses:` reference is either unpinned or
+out of Dependabot scope. The 7-day quiet on composite-action update PRs since
+PR #551 (merged 2026-04-27) is benign — Interpretation (a) holds: all six
+external actions and all four `uses:`-bearing composite action.yml files are
+tracked, and SHAs already match the latest releases. No upstream drift has
+accumulated since the wave merge.
+
+**Recommend closing #581 as RESOLVED.** Filed comment on the issue with the
+counts.
+
+#### Coverage Map update
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2 — composite-action inventory) |
+
+#### Disposition
+
+Inventory only — no findings to fix. Wiki + metrics committed direct to wiki
+`master`.
+
+### Topic Audited: `app-security-services` (revisit pass 1)
+
+Run tag: `W19-day1-services`. Sole oldest at 11+ days (last 2026-04-23). OWASP
+Top 10 sweep across all five services: graph (66+21 LOC), mcp (181+27 LOC),
+pathway (278+43+386 LOC), trace (61+19 LOC), vector (45+38 LOC) — 1165 LOC
+total, read in full.
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit` (npm-side) | 0 vulnerabilities, 730 packages audited |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `services/mcp/index.js:40` — `isAuthorized()` compares `req.headers.authorization` to `\`Bearer ${expectedToken}\`` with `===`. JS string `===` short-circuits at the first byte mismatch, so an attacker on the same network as the MCP HTTP listener (default `0.0.0.0:3005`) can extract the token byte-by-byte via timing oracle. Service-level Bearer is the only auth gate. | low | **Fixed** — replaced with `crypto.timingSafeEqual` after `length` check; rejects non-string `authorization` values (defensive against array-shaped headers from a malicious proxy). Function exported and existing tests rewritten to call the real function instead of inlining the comparison (5 tests now cover: missing, wrong, length-mismatch, non-string, valid). |
+
+#### Observations (not findings)
+
+- `services/mcp/index.js:70` — `sessions` Map is unbounded for authenticated
+  callers. Idle sweep at 30 minutes. A token-holding attacker could OOM the
+  server. **Out of threat model** — assumes token compromise. Defence-in-depth
+  cap could be added later if the trust boundary tightens.
+- `services/vector/server.js:18-19` — `EMBEDDING_BASE_URL` env var defaults to
+  `http://localhost:8080`. SSRF surface only if attacker controls env, which
+  implies they already have process access. **Process hygiene, not security.**
+- `services/pathway/index.js:139,234,265,83,89` — error messages echo back
+  request IDs (`discipline=…`, `level=…`). The IDs are user input being
+  reflected; not sensitive data. Standard validation-error pattern. **No
+  finding.**
+- `services/pathway/src/serialize.js` — all string content flows through
+  `n3.literal()`/`namedNode()` which handle Turtle escaping. IDs are validated
+  via `#findDiscipline`/`#findLevel`/`#findTrack` lookups before use.
+- `services/graph/index.js:51,29,63` — read-only RPCs over gRPC. No size limit
+  on results, but gRPC's default 4MB message cap bounds blast radius. Threat
+  model excludes the gRPC peer.
+- `services/trace/index.js:34` — `RecordSpan` accepts arbitrary span size,
+  bounded by gRPC message cap. `QuerySpans` requires at least one filter
+  (line 46-48) — good.
+
+#### Coverage Map update
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+
+#### Disposition
+
+Single LOW fix on `fix/security-audit-2026-05-04-mcp-timing-safe` — independent
+branch from `main` per skill protocol.
+
+## 2026-05-05
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: PR #758 still awaiting approval (checks green). L2 storyboard: nothing due today. L3 domain: `just audit-vulnerabilities` clean (0 vulns); 0 open Dependabot PRs; coverage map sole-oldest is `app-security-products` at 9 days (last 2026-04-26). |
+| **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit `app-security-products` (oldest, and the topic that gained the most new surface since first pass: outpost templates landed 2026-04-26 with PR #624). (d) Report clean. |
+| **Chosen** | Audit `app-security-products` revisit pass 1 via `kata-security-audit`. |
+| **Rationale** | L3 wins per routing protocol (L1/L2 not actionable). Outpost templates were never end-to-end audited — basecamp→outpost rename (#624) merged the same day as the first pass, and template skills (sync-apple-mail, sync-apple-calendar, draft-emails, hyprnote-*, sync-teams, req-*) are net-new attack surface. |
+
+### Topic Audited: `app-security-products` (revisit pass 1)
+
+OWASP Top 10 sweep across all 6 products: outpost (deep, new), guide,
+landmark, map, pathway, summit (revisit). Deep-read 14 files in outpost
+templates; spot-checked changed files in pathway/map/summit since
+2026-04-26 (mostly Biome migration, JSDoc tightening, line-limit
+refactors — no new sinks).
+
+#### Baseline
+
+| Check | Result |
+| --- | --- |
+| `bun audit --prod` | 0 vulnerabilities |
+| `just audit-vulnerabilities` (npm path) | 0 vulnerabilities, 730 packages audited |
+| `just audit-secrets` | gitleaks not installed locally (CI-only path); not an audit blocker |
+
+#### Findings
+
+| # | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| 1 | `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs:276-304` — `copySingleAttachment` writes to `path.join(destDir, att.name)` without sanitisation. `att.name` originates from Apple Mail's `attachments.name` SQL column, which preserves the email sender's `Content-Disposition: filename=` header verbatim. A filename like `../../../Library/LaunchAgents/com.evil.plist` resolves outside `~/.cache/fit/outpost/apple_mail/attachments/<tid>/`. Postman agent runs sync every 5 min by default → arbitrary file write under `$HOME` → LPE/persistence at next login. | **HIGH** | **Spec'd** as spec 810 / PR #765 — harness's sensitive-file guard on `.claude/skills/**` blocks SE from applying the trivial-fix branch directly. Trusted reviewer carries through design → plan → implement. |
+
+#### Observations (not findings)
+
+- `socket-server.js:256-258` — Unix-domain socket created via `listen()` then
+  `chmodSync(0o600)`. TOCTOU window between bind and chmod; `~/.fit/outpost/`
+  is user-owned so practical exposure is microseconds. Defence-in-depth via
+  `process.umask(0o077)` before listen. Logged for future revisit.
+- `sync-helpers.mjs` and `sync-apple-calendar/sync.mjs` — SQL queries built
+  via string interpolation (`${tid}`, `${idList}`, `${sinceTs}`). All values
+  originate from local SQLite reads of the user's own DB or numeric Date
+  math. Not parameterised, but threat model excludes the local DB attacker.
+  Defence-in-depth refactor candidate; not security-critical.
+- `req-scan/scripts/state.mjs` — TSV writes via tab-joined string; agent-
+  supplied `name`/`source`/`id` containing literal `\t` or `\n` corrupt
+  format. Agent is the trusted writer here. Robustness, not security.
+- `update.js` (pathway) — `execFileSync("npm", ["install", "-g",
+  ` + "`@forwardimpact/pathway@${newVersion}`" + `])`. `newVersion` from bundle's
+  `package.json`. Array-form, no shell. Trust model: user already trusts
+  `siteUrl` configured in `~/.fit/data/pathway/standard.yaml`.
+- `extract-pptx.mjs` — custom ZIP central-directory parser; reads only,
+  never extracts to disk. No ZIP-slip surface.
+- `parse-emlx.mjs` — read-only MIME walker. No FS writes from parsed data.
+- `login.js` (guide) — OAuth PKCE with `randomBytes(32)` verifier, S256
+  challenge, `randomBytes(16)` state; `127.0.0.1` localhost callback only;
+  `execFile("open", [url])` array form. Clean.
+- `cors.ts` (map) — wildcard `Access-Control-Allow-Origin: "*"` with
+  `authorization` in allowed headers. **Already tracked in spec 560**;
+  status quo since 2026-04-26 first pass. No new finding.
+
+#### Coverage Map (post-audit)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | **2026-05-05 (revisit pass 1)** |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+
+**Result: 8/8 topics now covered in revisit pass 1.** Next oldest is
+`npm-dependencies` at 6 days.
+
+#### Disposition
+
+- **Spec'd (1):** PR #765 — outpost mail-sync attachment path traversal
+  (HIGH). Spec 810 on `spec/810-outpost-mail-attachment-traversal`. Sub-
+  agent review panel run; 1 high + 2 medium addressed in second commit
+  (`deca28a0`).
+- **Observations (8):** logged above; no SE action required this cycle.
+
+#### Newly surfaced operational constraint
+
+The sensitive-file harness guard on `.claude/skills/**` means the SE's
+`fix/security-audit-…` trivial-fix path is unavailable for findings inside
+skill templates — including `products/*/templates/.claude/skills/**`,
+which is where outpost's mail-sync, calendar-sync, draft-emails, and
+hyprnote skills all live. Today's HIGH would normally have been a 10-line
+patch plus unit test on a fix branch. Instead it had to round-trip
+through spec → design → plan → implement. Recording in the summary's
+"Newly Surfaced Constraints" section so the rest of the team sees the
+amplification factor: any future SE finding inside a skill template
+incurs ~3× the lead time. If this recurs more than once a week, file a
+meta-spec to relax the guard for SE-authored security-grade patches.
+
+#### Outputs
+
+- Spec branch + PR: https://github.com/forwardimpact/monorepo/pull/765
+- Spec file: `specs/810-outpost-mail-attachment-traversal/spec.md`
+- Branch independence: branched from `main`, no dependency on PR #758.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | HIGH path traversal in outpost mail-sync (spec'd, PR #765) |
+
+## 2026-05-06
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 590 branch protection / #729) — **#729 already CLOSED 2026-05-04**; broader spec-590 enforcement still pending human admin (not SE-actionable). L2 storyboard — Exp 32 (#734) closed PASS; Exp 27 horizon 5/12; nothing due today. **Obstacle #581 already CLOSED 2026-05-04** (summary said "pending"; stale). L3 domain: `bun audit` reports **NEW moderate finding** — `ip-address` GHSA-v2v4-37r5-5v8g (CWE-79 XSS in Address6 HTML-emitting methods, vulnerable ≤10.1.0). Yesterday's audit was clean — advisory landed in the past 24h. 0 open Dependabot PRs. |
+| **Alternatives** | (a) Patch `ip-address` vuln via override — direct, fix exists at `^10.2.0`. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic (`npm-dependencies`, 7 days old). (d) Report clean. |
+| **Chosen** | (a) Patch `ip-address` GHSA-v2v4-37r5-5v8g via root-package override `^10.2.0`. PR #785 opened on `fix/security-audit-2026-05-06-ip-address-override`. |
+| **Rationale** | L3 domain step 1 (critical/new vuln) wins per assess order — moderate severity but newly surfaced and an immediate, complete remediation is available. Override is the right tool (matches `postcss` / `@anthropic-ai/sdk` precedent): `express-rate-limit@8.5.0` (latest) still pins `ip-address: 10.1.0` exactly, so an upstream bump would not help. Owned-priority Spec 590 branch protection is not SE-actionable absent human admin. |
+
+### Topic Patched: `ip-address` GHSA-v2v4-37r5-5v8g
+
+**Advisory:** [GHSA-v2v4-37r5-5v8g](https://github.com/advisories/GHSA-v2v4-37r5-5v8g) — XSS in `Address6` HTML-emitting methods, CWE-79, moderate severity, vulnerable ≤10.1.0.
+
+**Reach path:** `ip-address@10.1.0` ← `express-rate-limit@8.3.2` (pinned exact) ← `@modelcontextprotocol/sdk@1.29.0` ← `@anthropic-ai/claude-agent-sdk@0.2.112` + `@forwardimpact/svcmcp` workspace.
+
+**Exposure analysis:** Functional exposure bounded — `express-rate-limit` uses `ip-address` for IP parsing/normalization, not for HTML rendering. Vulnerable Address6 HTML-emitting methods are not invoked by any consumer. No direct `import 'ip-address'` in the codebase (`rg` clean). Patch is defense-in-depth.
+
+**Why upstream bump won't help:** `npm view express-rate-limit@latest dependencies` shows `ip-address: 10.1.0` exactly — even at `8.5.0`. Override is the appropriate tool.
+
+**Verification:**
+
+| Check | Result |
+| --- | --- |
+| `bun audit` (pre-fix) | `ip-address` GHSA-v2v4-37r5-5v8g (moderate) |
+| `bun audit` (post-fix) | `No vulnerabilities found` |
+| `just audit-vulnerabilities` | `found 0 vulnerabilities` |
+| `bun run check` | Clean (format, lint, jsdoc, harness, context) |
+| `bun run test` | `2779 pass / 0 fail` |
+| `bun pm ls --all \| grep ip-address` | `ip-address@10.2.0` |
+
+**Operational note:** `just audit-vulnerabilities` ends with `git checkout -- '*/package.json' package.json` to undo its workspace-protocol rewrite. This also reverts intentional `package.json` changes if you run it during fix-development. Workflow: edit → `bun install` → `bun audit` → run `just audit-vulnerabilities` for policy verification → re-apply your edit if reverted. Mild trap; logging here so future SE runs catch it on the first pass.
+
+#### Coverage Map (post-patch)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | 2026-05-05 (revisit pass 1) |
+| `actions-supply-chain` | 2026-05-04 (revisit pass 2) |
+| `app-security-libraries` | 2026-05-04 (revisit pass 1) |
+| `app-security-services` | 2026-05-04 (revisit pass 1) |
+| `cicd-pipeline` | 2026-05-03 (revisit pass 1) |
+| `credential-leak-prevention` | 2026-05-02 (revisit pass 1) |
+| `static-analysis` | 2026-05-02 (revisit pass 1) |
+| `npm-dependencies` | 2026-04-29 (revisit pass 1) |
+
+No topic re-audited today — vulnerability remediation displaced the rotation. `npm-dependencies` remains oldest at 7 days.
+
+#### Disposition
+
+- **PR #785** opened: `fix(security): override ip-address to ^10.2.0 (GHSA-v2v4-37r5-5v8g)`. Branched independently from `main` per skill protocol.
+- Watchlist updated: `ip-address` override `^10.2.0` is removable when `express-rate-limit` widens its pin past `10.1.0`.
+
+#### Metrics
+
+Recorded to `wiki/metrics/kata-security-update/2026.csv`:
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` | 0 | No Dependabot PRs; direct vulnerability fix via override (PR #785, ip-address GHSA-v2v4-37r5-5v8g) — mirrors 2026-04-23 row precedent |
+

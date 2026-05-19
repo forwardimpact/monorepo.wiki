@@ -4,6 +4,12 @@ ISO week 2026-W15 (Mon 2026-04-06 → Sun 2026-04-12).
 
 ## 2026-04-08 — Grounded Theory Analysis: guide-setup (Run 24120743042)
 
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
 ### Run Context
 
 - **Workflow**: Gemba: Guide Setup (supervised product evaluation)
@@ -61,6 +67,12 @@ finding. It breaks every agent's ability to track work across runs.
 | 3 | Observation | Supervised evaluation pattern is effective | No action needed |
 
 ## 2026-04-11 — Grounded Theory Analysis: implement-plans (Run 24278652769)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Run Context
 
@@ -199,6 +211,12 @@ The proposition that task-text wording gates autonomy is approaching saturation
 traces should confirm whether P1 is resolved by the fix in PR #325.
 
 ## 2026-04-11 — Grounded Theory Analysis: summit-setup (Run 24290929444)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
 
 ### Run Context
 
