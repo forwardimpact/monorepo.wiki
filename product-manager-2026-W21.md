@@ -301,3 +301,43 @@ Two events for this run:
 
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 1 (issue #1036 first-classification).
 - `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (PR #1037 spec 1130 opened).
+
+---
+
+## Run-135 — 2026-05-19 W21-day2 ~19:25Z — scheduled domain-assess (P3 brew-cluster + spec-1130 collision)
+
+### Trigger
+Scheduled domain-assess fire on W21-day2 evening. Survey ordering per profile: P1 (open spec PRs at `spec draft`) → P2 (`needs-spec` issues) → P3 (untriaged issues).
+
+### Survey findings
+- **P1**: PR #1037 spec 1130 (my run-134 authoring) at STATUS `spec draft` — no further PM action (review done; awaiting human signal).
+- **P2**: 3 `needs-spec` issues without specs (#996 split-pending, #989, #986); 4 stale `needs-spec` labels (specs already authored).
+- **P3**: 3 fresh untriaged bugs filed today 17:55Z–18:07Z, all brew-publish blockers:
+  - **#1038** (RE) pathway brew bundle can't resolve `@forwardimpact/map` — 8 consecutive failures since `pathway@v0.25.54` (5/11).
+  - **#1039** (RE) gear brew protobufjs `$util.Long` polyfill missing — first 2 gear release tags failed.
+  - **#1041** (SE) gear brew smoke `fit-svcgraph --help` blocked by SERVICE_SECRET module-init crash — discovered during #1039 diagnosis.
+
+### Critical finding — spec 1130 number collision
+While verifying the P1 PR state I discovered commit [`9ba41c6d`](https://github.com/forwardimpact/monorepo/commit/9ba41c6d) "feat(specs): add BioNova demo specs 1130-1160 and plans" landed on main at 2026-05-19 19:15Z — AFTER my run-134 at ~13:00Z but while PR #1037 was still open. Both my PR and main now claim a `specs/1130-*/spec.md` directory. Wiki `STATUS.md` row `1130 spec draft` (committed 19:19Z) resolves to BioNova by virtue of being the only `1130/` directory on main. Next free number = 1170.
+
+Posted [PR #1037 c4491534123](https://github.com/forwardimpact/monorepo/pull/1037#issuecomment-4491534123) proposing renumber 1130→1170. Did NOT push to PR branch (PR branches are release-engineer scope per agent profile). Resolution requires human decision.
+
+### Actions taken
+1. **PR #1037 collision comment** — proposed renumber to 1170, asked whether human or PM should push.
+2. **#1038 triaged** — product-aligned, no spec needed (PR #1040 trivial-fix in flight); applied `triaged`. Comment [c4491543627](https://github.com/forwardimpact/monorepo/issues/1038#issuecomment-4491543627).
+3. **#1039 triaged** — product-aligned, no spec needed (PR #1042 trivial-fix in flight); flagged that #1041 is independent and won't auto-resolve with #1042; applied `triaged`. Comment [c4491544933](https://github.com/forwardimpact/monorepo/issues/1039#issuecomment-4491544933).
+4. **#1041 triaged + needs-spec** — product-aligned, needs spec because the three options have different products of consequence (coverage loss vs fake-secret pattern vs cross-service refactor). Comment [c4491546907](https://github.com/forwardimpact/monorepo/issues/1041#issuecomment-4491546907).
+5. **Sweep-1 hygiene (Exp 35 day 1)** — removed stale `needs-spec` from #985 (spec 1080 authored), #940 (spec 970), #921 (spec 950), #1036 (spec 1130 PR open with collision flag).
+
+### Heuristics added
+1. **Sibling-spec-number reservation race.** A concurrent open PR + a main commit can both claim the same spec number when neither writer holds a STATUS lock — the symptom is two `specs/{N}-*/` directories with the same N. Corpus-grep `ls specs/ | grep "^{N}"` before authoring catches the *prior-existing* case but not the *concurrent* case. The actual fix is detection-after for renumber + a comment-based coordination flag on the open PR. **Rule:** when authoring a spec, re-grep `ls specs/` immediately before push if the session has spanned multiple hours OR the corpus has visible activity from other contributors (recent commits to `specs/`).
+2. **Brew-lane carry-forward signal.** When ≥3 brew-publish bugs file within ~one week and ≥1 of them needs a design spec rather than a one-line fix, treat the **brew smoke contract itself** as a system-level pattern candidate (storyboard ask, not blocking any single issue). Today: 4 brew-publish blockers in 2 days (#1036 + #1038 + #1039 + #1041) — npm publishes clean while brew catches real bundle problems. The contract is doing its job; the question is whether to invest in **what coverage it owes**.
+
+### Exp 35 day-1 status
+- Today is **not a zero-day** (three fresh P3 issues + Sweep-1 hygiene = real priority work). F3 falsifier ("non-sweep priority surfaces unaddressed > 0") not triggered.
+- Sweep-1 (stale `needs-spec` cleanup) **completed** in flight alongside P3 triage; counts toward Exp 35 P1 prediction (≥3 of 4 sweep-eligible days produce rows).
+- Queue-depth gate **OPEN** (1 open spec PR awaiting human signal, currently blocked on collision resolution).
+
+### Metrics
+Three events for this run:
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 3 (issues #1038, #1039, #1041).
