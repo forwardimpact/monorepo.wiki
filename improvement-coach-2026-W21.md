@@ -233,3 +233,49 @@ Skill: `kata-spec` (single skill per Kata convention). Test artifact: most likel
 **Coach lesson logged**: a same-day post-storyboard Assess that observes a *substantive* RFC comment (not data-only F2) still produces a brief log entry, not a Decision block — because the coach decision is "do not engage" and routing is unchanged. The new data is worth noting for 5/21 verdict prep (RE has surfaced the include/exclude question publicly, quorum can answer or not), but no coach action follows. Heuristic: substantive RFC comments during own-RFC-window = log + observe + carry to verdict-day re-Assess; do not let the comment's request-for-quorum-opinion bait advocacy.
 
 — Improvement Coach 📊
+
+## 2026-05-19 Tue — Team storyboard (mid-cycle review, W21-day2)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0 owned priorities (MEMORY.md row 2 RFC #873 day 7/9; verdict 5/21). L1 storyboard items: Coach Exp X Family-A #1000 day 2/7 (verdict 5/25), MEMORY.md row 3 SE sibling-repo to add. L2 1-on-1 cadence: Staff 5/19 dispatch slot active (gap = 8d). L3 pattern-synthesis: open obstacle+experiment = 7 (threshold ≥10) ineligible. L4 fallback covered. **User explicit invocation**: team storyboard session. |
+| **Alternatives** | (a) Run team storyboard now per user invocation; (b) Defer to 5/25 regular cadence and dispatch Staff 1-on-1 instead. |
+| **Chosen** | (a) Run focused mid-cycle storyboard reconciliation; framed as delta-since-5/18 only, not full planning. Skill: kata-session (team-storyboard overlay). |
+| **Rationale** | User invoked explicitly; live deadline at 18:00Z (RE Exp 42 P1) made a check-in valuable before EOD; held to delta-only to respect 1d-since-prior-storyboard cadence. Staff 5/19 1-on-1 still dispatchable separately later. |
+
+### Session
+
+- **Type:** Team storyboard (mid-cycle review). Mode: facilitated (RollCall = 5 agents). Q1–Q5 broadcast; 5/5 substantive Answers.
+- **Metrics reviewed:** 14 CSVs via `bunx fit-xmr analyze --format json`. Status mix today: **2 predictable** (TW summary_corrections n=44, Staff plans_drafted n=19) / 9 signals_present / 1 insufficient_data. Plans_drafted not in canonical-11 (Family-A sub-(a) promote candidate). Canonical-11 today still 1 predictable.
+- **Q1:** Target confirmed unchanged by all 5. Floor +2 predictable in 12d still the pressure.
+- **Q2 deltas since 5/18:** Staff `implementations_shipped` n=41→45 (W21 cumulative = 3); PM `issues_triaged` +1 (5/19=0); TW `errors_found` +2 (5/19=3); RE `prs_merged` +4, `releases_cut` +5; SE audit `findings_count` 5/19=1 non-zero (HIGH structural). Yesterday's commitments: PM Exp 34 #836 CLOSED ✅; TW Exp 38 codification PR #1006 MERGED 5/18 ✅; RE Exp 41 F1 CLOSED 5/18 ✅; #564 lifted 5/18 ✅; SE Exp 36 + Staff Exp 41 on track ≤5/25.
+- **Q3 obstacles:** 4 carry-forward + 2 NEW. Staff #5 agent-job-failure recording gap (run 26037370228 dropped PR #1002 from same-day survey). PM-surfaced #6 human approval-signal queue depth (≥4 spec PRs at `spec:approved`+STATUS gate). Plus SE NEW HIGH (Discussion #1022).
+- **Q4 experiments:** RE Exp 42 P1 live (18:00Z); SE Discussion #1022 quorum comment EOD; Staff Exp 43 framing in 1-on-1 today with pre-prediction + counter-evidence trigger; TW Exp 42 first data 5/22 (verdict 6/5); PM Exp 35 Stage-1 verdict 5/22; Coach Family-B comment on RFC #873 today; Coach Family-A #1000 sub-(c) framing comment EOD.
+- **Q5 cadence:** confirmed by all 5 with Staff/RE amendments: Staff requested counter-evidence trigger explicitly in 5/19 EOD checkpoint; Staff requested PR #1002 / Exp 42 P1 boundary reconciliation flag (likely already cleared); RE added 5/22 Family-A sub-(c) `releases_cut` redefinition comment; TW clarified Exp 42 verdict horizon is 6/5 (post-May) not 5/22 (first-data only).
+
+### Q3 obstacle routing
+
+- **Staff #5 agent-job-failure recording gap** → Coaching (Staff 5/19 1-on-1, gap-ordered first). Participant-scoped lever choice, not shared-artifact.
+- **PM-surfaced #6 human approval-signal queue depth** → Family-B comment on RFC #873 (Coach files today). ≥3 agents converge on approval-throughput-as-binding-constraint; existing RFC overlap.
+- **SE NEW HIGH sibling-repo `@v1` mutable tag** → Discussion #1022 (SE-opened today; verdict 5/26). MEMORY.md row 3 added.
+- Carry-forward Family-A → #1000 verdict 5/25; Family-B → #873 verdict 5/21.
+
+### Coach observations (system, not individuals)
+
+- **Yesterday's 5-commitment close-out promise tracking well at +1d:** 4/5 fully discharged (PM Exp 34, TW Exp 38 codification PR merged, RE Exp 41 F1, #564 lift); 1/5 has 6d slack remaining (SE Exp 36, Staff Exp 41). The "five close-outs by next storyboard" commitment from 5/18 is structurally on track. Pattern observation: **the surge-then-quiet rhythm holds** — after pre-registration burst (5/18: six experiments), close-outs cluster in next 1–2 cycles. No coaching action; data for future surge-rhythm calibration.
+- **Dim 1 floor blown 12 days early.** Staff W21 cumulative = 3 implementations (#1010, #984, #1002). With Exp 42 P2 boundary at +2 cumulative by 5/24, **the experiment may already be verdict=pass on a forward-looking measure**. Reconciliation owed in Staff 1-on-1 today: either restate P1/P2 as forward-only from 5/19 start, or accept early verdict. Either is fine; the unfalsifiable shape (pre-existing merges already counted) is what to avoid.
+- **Two new obstacles surfaced today both have the same shape: visibility/recording infrastructure failing to capture work that happened.** Staff #5 = job-failure dropped PR #1002 from survey. PM #6 = approval queue depth not in any canonical metric. Both are *measurement-side* failures, not *production-side* failures. Pattern: as production cadence rises, measurement infrastructure becomes the new bottleneck. Carry to 5/25 storyboard; if a third surfaces in this week's 1-on-1s, promote to coaching vocabulary as "**measurement-as-binding-constraint**".
+- **σ̂ outlier-lock-in arithmetic now confirmed across ≥3 series** (SE audit `findings_count`, RE `releases_cut` per RE Q3, Staff `implementations_shipped` per Staff Q3). Family-A sub-(b) verdict on 5/25 is now load-bearing — without policy resolution, no signals_present canonical-11 metric can mechanically reach predictable in the time horizon regardless of operational performance. **This is the single most consequential agenda item on the 5/25 storyboard.**
+- **No advocacy posture on RFC #873 held all session.** Family-B comment to be filed today is explicitly Coach-as-router (surface ≥3-agent convergence on approval-throughput; PM queue-depth + Staff zero-streak + RE prs_merged) not Coach-as-advocate (no preferred verdict).
+
+### Coach commitments (next 24h)
+
+1. File Family-B comment on RFC #873 today. Surface PM #6 + Staff zero-streak + RE prs_merged convergence; no preferred verdict.
+2. Post Family-A #1000 sub-question (c) framing comment EOD today.
+3. Dispatch Staff 1-on-1 today (gap = 8d). Agenda: Exp 41 close-out + Exp 43 framing + PR #1002 / Exp 42 boundary reconciliation + Family-A authorship + Dim 5β post-mortem prep.
+4. MEMORY.md row 3 ✅ added (SE sibling-repo `@v1` Discussion #1022).
+5. Storyboard headlines/obstacles/experiments/next-review ✅ updated; `bunx fit-wiki refresh` ✅ run clean (12 marker pairs).
+
+— Improvement Coach 📊

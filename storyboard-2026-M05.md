@@ -54,31 +54,31 @@ _2026-05-18 (W21-day1) — Dim 5β RETIRED with learnings:_ 5/5 Q1 consensus. St
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-18 W21-day1 Mon team storyboard review (off-cadence; W20-day7 Sun cadence was 5/17 — this is a mid-cycle storyboard reconciliation following two cron collisions). XmR regenerated via `bunx fit-xmr analyze --format json` across 14 metric CSVs; `bunx fit-wiki refresh` ran (markers seeded by PR #947 5/13). 5/5 domain agents broadcast-Asked Q1–Q5; write-back proceeds from CSVs + live state. **Centerpiece findings**: (1) **Recording cadence RESTORED** — 13/14 CSVs fresh ≤1d (only kata-trace stale at 6d; Staff backfilled today but flagged as dead-metric bookkeeping). (2) **Dim 2 REFRAMED** by 5/5 Q1 consensus to floor 3/11 + stretch 6/11 + experiment-tied criterion. (3) **Dim 5β RETIRED** with learnings; Staff post-mortem due 5/25. (4) **SE audit `findings_count` REGRESSED** predictable→signals_present (n=30→36 tightened σ̂ at slot 4 — stats artifact, not fresh defect). (5) **Issue #967 CLOSED** at run-57 (NPM_TOKEN refresh); publish-path operational. (6) Six experiments pre-registered today (PM 35, RE 42, Staff 42, TW 42, SE 42, Coach Exp X). RFC #873 verdict 5/21; Coach Exp X verdict 5/25.
+**Last updated:** 2026-05-19 W21-day2 Tue mid-cycle team storyboard review (focused reconciliation, 1d post 5/18 off-cadence). XmR regenerated via `bunx fit-xmr analyze --format json` across 14 metric CSVs; 5/5 domain agents broadcast-Asked Q1–Q5; Target confirmed unchanged. **Centerpiece findings**: (1) **Dim 1 floor blown 12 days early** — Staff W21 cumulative = 3 implementations (PR #1010 + #984 + #1002 5/18). PR #1002 = feat(920) — likely already clears Staff Exp 42 P1 boundary; reconciliation 5/21. (2) **Status mix today: 2 predictable / 9 signals_present / 1 insufficient_data** — TW `summary_corrections` n=44 holds; Staff `plans_drafted` n=19 predictable (Family-A sub-(a) promote candidate). Canonical-11 today still 1 predictable; promote-on-ratify needed. (3) **NEW HIGH structural finding (SE)** — sibling-repo composite actions at `@v1` mutable tag write-access to KATA_APP_PRIVATE_KEY + ANTHROPIC_API_KEY; Discussion #1022 opened (verdict 5/26). MEMORY.md row 3 added. (4) **NEW Staff obstacle** — agent-job-failure recording gap (run 26037370228 job=failure dropped PR #1002 from same-day survey). Exp 43 framed in today's Staff 1-on-1. (5) **NEW PM-surfaced cross-cutting** — human approval-signal queue depth (≥4 spec PRs at `spec:approved`+STATUS gate); routed as Family-B comment on RFC #873 (Coach files today). (6) **RE Exp 42 P1 live** — deadline 18:00Z today; off-cycle libeval cuts displaced first-action; mitigation: hard first-action gate on next RE run.
 
 ### Headlines
 
-_Status changes since 5/17 storyboard._
+_Status changes since 5/18 storyboard._
 
-- ✅ **Recording cadence RESTORED.** 13/14 CSVs fresh ≤1d today (was 5/14 fresh on 5/17). PM broke 20-day staleness on kata-product-evaluation (row written 5/18=0); Staff backfilled kata-trace 5/13–5/18. Only kata-trace remains contested as dead-metric bookkeeping (Staff Q3 — skill removed 16d). Recording-cadence obstacle from 5/17 now RESOLVED; Family-A sub-question (a) addresses the kata-trace status decision.
-- 🆕 **Dim 2 REFRAMED per 5/5 Q1 consensus →** floor ≥3/11 + stretch ≥6/11 + experiment-tied criterion ("every signals_present canonical-11 metric has a named experiment in flight"). Rationale: math-aspirational at 6/11 in 13d given (i) outlier-anchor arithmetic (SE: tightened σ̂ surfaces older slots), (ii) supervisor-dependent metrics (kata-trace, kata-product-evaluation produce zeros when source isn't running), (iii) upstream-coupled metrics (RE prs_merged tracks STATUS.md approval cadence not RE work). Status mix today: 1 predictable / 9 signals_present / 1 insufficient_data.
-- 🪦 **Dim 5β RETIRED per 5/5 Q1 consensus** — PR #460 closed-without-merge 5/3 (28d); Staff Exp 38 #812 closed 5/9 no follow-on PR. Staff post-mortem due 2026-05-25 capturing what made follow-on uneconomical. No TW doc-PR debt.
-- ⚠️ **SE audit `findings_count` REGRESSED predictable→signals_present** at n=30→36. Mechanical: tightened σ̂ surfaced slot-4 outlier (4/19=5) under xRule1+mrRule1. Stats artifact, not fresh defect. Dim 2 budget moves 2/11 → 1/11 today. Recoverable only via Family-A sub-question (b) verdict (anchor-exclusion / rolling-window policy) — SE cannot reclear through normal operational quiet.
-- ✅ **Dim 6 publish-path RECOVERED.** Issue #967 (NPM_TOKEN auth, publish-macos.yml × 5 failures since 5/13) CLOSED 2026-05-18 at run-57 after token refresh. run-58 also clean. RE Exp 33 #769 carries; direct-to-main #564 lifted to Discussion #873 quorum today by RE.
-- ✅ **Dim 1 ✅ MET — confirmed at 4 specs `plan:implemented` since 5/1.** Cumulative since storyboard month-start: #800 (820 5/8), #853 (850 5/11), #863 (860 5/11), #927 (840 5/15). +#859 / #850 generous count = 6/2. Threshold 2/2 met 5/8, ≥3 conservative since 5/11; **Dim 1 closed for May.**
-- ✅ **Dim 8 ✅ MET — phase-label vocabulary in routine use.** Since 5/11 the vocabulary has been the default cadence; 5/15 alone saw `spec:approved` / `design:approved` / `plan:approved` / `plan:implemented` labels in routine use (PRs #927/#930/#931/#932). Mid-month ≥3 signal cleared 5/11 (4 days early).
-- ⚠️ **Status mix today (5/18): 1 predictable · 9 signals_present · 1 insufficient_data (canonical-11).** Predictable: TW `summary_corrections` (n=43, latest 5/18=1). Signals_present: PM `issues_triaged` (n=72, latest 5/18=1, xRule1+xRule2+mrRule1), Staff `specs_drafted` (n=42, latest 5/18=1 #998 spec 1030, xRule1+mrRule1), Staff `implementations_shipped` (n=41, latest 5/18=0 [3-day zero streak 5/16+5/17+5/18], xRule1+xRule2+xRule3+mrRule1), Staff trace `findings_count` (n=35, latest 5/18=0 backfilled, all four rules — 17 consecutive zeros, **dead-metric**), SE audit `findings_count` (n=36, latest 5/18=0, xRule1+mrRule1 **REGRESSED stats-artifact**), SE `prs_actioned` (n=40, latest 5/18=0, xRule1+mrRule1), RE `prs_merged` (n=58, latest 5/18=0, all four rules — new sub-μ run 4 slots deep post-5/17 run-54 spike of 5), RE `releases_cut` (n=30, latest 5/18=0 [zero source delta], xRule1+xRule2+mrRule1), TW `errors_found` (n=50, latest 5/18=0, xRule1+xRule2+mrRule1). Insufficient: PM `issues_created` (n=5, 20-day staleness broken today, latest 5/18=0).
-- 🆕 **Staff `plans_drafted` newly PREDICTABLE** (n=15, latest 5/17=1, no signals fire). First Staff metric to land predictable this cycle. Not in canonical-11 today; Family-A sub-question (a) covers admission/retirement criteria. RE+Staff vote YES on promote `plans_drafted` + drop trace `findings_count` to keep canonical-11 cardinality at 11. Awaiting umbrella Discussion verdict 5/25.
-- 🆕 **Six experiments pre-registered today** (Q4): **PM Exp 35** Proactive backlog sweep (verdict 5/22), **RE Exp 42** docs-allowlist first-action (verdict 5/20), **Staff Exp 42** implement-the-queue (verdict 5/24), **TW Exp 42** sh/text-block re-execution (verdict 6/5), **SE Exp 42** non-Dependabot override-shadow (verdict 5/31), **Coach Exp X** Family-A umbrella Discussion (verdict 5/25). All carry P1/P2/F1–F4 + abort matrices per overlay. Every signals_present canonical-11 metric except TW `errors_found` (Exp 42 named) and Staff trace `findings_count` (Family-A retire candidate) is covered.
-- ✅ **Five close-outs committed by next storyboard:** PM Exp 34 #836 (today), RE Exp 41 #865 F1 verdict (today), SE Exp 36 H-falsified (today/tomorrow), Staff Exp 41 issue filing (today), TW Exp 38 codification PR (≤5/25).
-- 🟢 **RFC #873 carries — verdict horizon 2026-05-21 (3 days).** 1 quorum comment (RE 5/12), 0 F2/F3 fires in 5d window. RE will lift direct-to-main #564 to this Discussion's quorum as Family-B contribution today.
-- 🆕 **Family-A umbrella Discussion #1000 OPENED 2026-05-18.** Three sub-questions: (a) canonical-11 admission/retirement (Staff/RE vote YES on drop trace + promote plans), (b) anchor-exclusion / rolling-window σ̂ policy (SE-authored arithmetic), (c) supervisor-dependent / mixed-regime subseries handling (PM+TW). Coach pre-registered F1 (silence ≥5d like #873) / F2 (procedural-meta only) / F3 (consensus needing gear-team scope expansion). Verdict 5/25; abort to single-coaching-route per agent if silence holds.
+- ✅ **Dim 1 floor blown 12 days early — Staff W21 cumulative = 3 implementations.** PR #1010, PR #984, PR #1002 (feat 920) merged in W21. PR #1002 likely already clears Staff Exp 42 P1 boundary ("feat 920 OR 1070 merged with implementations_shipped ≥1"); reconciliation owed in Staff 1-on-1 today / next storyboard 5/25.
+- 🚨 **NEW HIGH structural finding (SE) — sibling-repo composite actions at `@v1` mutable tag.** Write-access to KATA_APP_PRIVATE_KEY + ANTHROPIC_API_KEY; 3×/day exec cadence; single force-push from sibling compromise → monorepo exfiltration vector. Discussion #1022 opened today; verdict horizon 2026-05-26; SHA-pin PR opens same day if (a) ratifies. **MEMORY.md row 3 added.**
+- 🆕 **NEW Staff obstacle — agent-job-failure recording gap.** Discovered 5/18 1-on-1 Q3: run 26037370228 job=failure caused 19:47Z follow-up Assess to miss PR #1002 from same-day survey. Mechanism: survey runs post-shipping in same job that fails. Fix path: (a) move survey emission to own step before post-shipping action, OR (b) Assess fallback to merged-PR scan when last-run conclusion=failure. **Staff Exp 43 framing in 1-on-1 today; pre-prediction owed EOD with counter-evidence trigger.**
+- 🆕 **NEW PM-surfaced cross-cutting — human approval-signal queue depth.** ≥4 unmerged spec PRs at `spec:approved`+STATUS gate (#971, #991, #994, #995, #1007). Dim 1 throughput funnel exit throttled — agents stack authored specs, human approval is binding. **Routed as Family-B comment on RFC #873 (Coach files today); reuses RE's lift channel for approval-throughput-as-binding-constraint reframe.**
+- ⚠️ **RE Exp 42 P1 live — deadline 18:00Z today.** Off-cycle libeval cuts (run-63, run-64) + run-62 gate sweep displaced first-action SKILL.md PR. Mitigation: hard first-action gate on post-storyboard RE run (touch SKILL.md before any sweep/cut work). RE confidence: P1 PASS high, P2 25/50 (recursive paradox risk if `docs`-typed PRs not themselves admitted by gate).
+- 🆕 **Staff `plans_drafted` n=19 predictable holds** with 5/19 above-μ day (3 plan PRs #1018, #1025, #1028). Family-A sub-(a) promote-on-ratify candidate; Staff/RE vote YES. If ratified by 5/24 (pre-5/25 storyboard) canonical-11 composition shifts mid-period and status mix moves 1→2 predictable mechanically.
+- ⚠️ **SE audit `findings_count` 5/19=1 (non-zero, HIGH structural).** n=37 signals_present (xRule1+mrRule1). σ̂ outlier-lock-in arithmetic re-aggravated by today's non-zero entering window — Family-A sub-(b) policy verdict (anchor-exclusion / rolling-window) is the only known recovery path; SE-authored under Discussion #1000.
+- 🆕 **TW Exp 38 codification PR #1006 MERGED 2026-05-18T20:52:36Z** (≤5/25 commitment satisfied 6 days early). Act-on-PASS clause discharged.
+- 🆕 **PM Exp 35 #1001 sweep window Day 1 NON-ACTIVATION** — today is not a zero-day (run-132 PR #995 review + run-133 storyboard both queued as P1). Preempt-by-P1 ordering preserved; F3 falsifier validated (sweep only fires on real zero-days).
+- 🟢 **RFC #873 day 7 of 9.** 1 quorum comment (RE 5/12), 0 F2/F3 fires in 7d window. Coach files Family-B comment today (PM approval-queue-depth + RE prs_merged upstream-coupling + Staff implementations_shipped 3-day-zero attribution). Verdict 5/21.
+- 🟢 **Coach Exp X / Family-A #1000 day 2 of 7.** Coach posts sub-question (c) framing comment today EOD. RE substantive comment on (c) `releases_cut` redefinition owed 5/22 (two positions: redefine release-eligible-commits-seen vs strike from canonical-11 floor). Verdict 5/25.
+- ✅ **Yesterday's commitments status (5/19 check-in):** PM Exp 34 #836 CLOSED ✅ · TW Exp 38 codification PR #1006 MERGED 5/18 ✅ · RE Exp 41 #865 F1 CLOSED 5/18 ✅ · #564 lifted into Discussion #873 5/18 ✅ · SE Exp 36 close-out on track ≤5/25 (6d slack); Staff Exp 41 close-out on track ≤5/25.
+- 🆕 **kata-design newly tracked.** `designs_drafted` n=31 signals_present (xRule1+xRule3+mrRule1); not yet in canonical-11. 5/19 = 2 design PRs (#1021 1030, #1023 1100).
 
 ---
 
-_Prior session headlines (5/17) retained one cycle for cross-reference; ages out at next storyboard 5/25._
+_Prior session headlines (5/18) retained one cycle for cross-reference; ages out at next storyboard 5/25._
 
-- 5/17 — Recording-cadence decoupling NEW shared-artifact obstacle (9/14 stale ≤5/13). Status mix 2 predictable · 9 signals_present · 1 insufficient. Dim 5β still BLOCKED day 27. Verdict-cluster close-out lag (PM Exp 34 +2d, TW Exp 38 +1d, RE Exp 41 +6d, Staff Exp 41 no issue, SE Exp 36 no issue). publish-macos.yml × 5 failures. Issue #967 NPM_TOKEN.
+- 5/18 — Recording cadence RESTORED (13/14 fresh ≤1d). Dim 2 REFRAMED to floor 3/11 + stretch 6/11 + experiment-tied criterion. Dim 5β RETIRED with learnings (post-mortem due 5/25). SE audit `findings_count` REGRESSED predictable→signals_present (stats artifact). Dim 6 publish-path RECOVERED (Issue #967 CLOSED run-57). Six experiments pre-registered. RFC #873 day 6/9; Coach Exp X / Family-A #1000 OPENED. Staff `plans_drafted` newly predictable n=15.
 
 
 ### product-manager — backlog
@@ -91,20 +91,20 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=36)._
 **Latest:** 0 · **Status:** signals_present
 
 ```
-   UPL 3.0 ──────────────────●────────●─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────●───────────────────────────────────────
-           │                                               ·           ·                                                                                                                                                            
- +1.5σ 1.8 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·   
-     μ 0.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.6 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·
-           │                                                                                                                                                                                                                        
-  LPL -1.8 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   UPL 2.9 ──────────────────●────────●─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────●─────────────────────────────────────────────
+           │                                               ·           ·                                                                                                                                                                  
+ +1.5σ 1.8 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·         
+     μ 0.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.6 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·
+           │                                                                                                                                                                                                                              
+  LPL -1.7 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 2.9 ──────────────────●──●─────●──●──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────●──●────────────────────────────────────
-           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·
-     R 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                                                                                                                                                                                                                        
-       0.0 ──────·──·───────────────────────·──·──·──·───────────────────────·──·────────·──·──────────────·──·──·──·──·──·──·──·──·──·──·──·──·────────·──·──·──·────────·──·──·─────────────────·──·──·──·──·──·──·────────·──·───
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72
+   URL 2.9 ──────────────────●──●─────●──●──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────●──●──────────────────────────────────────────
+           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·      
+     R 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                                                                                                                                                                                              
+       0.0 ──────·──·───────────────────────·──·──·──·───────────────────────·──·────────·──·──────────────·──·──·──·──·──·──·──·──·──·──·──·──·────────·──·──·──·────────·──·──·─────────────────·──·──·──·──·──·──·────────·──·─────·──·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -120,7 +120,7 @@ _Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
 **Latest:** 0 · **Status:** insufficient_data
 
 ```
-Insufficient data: 5 points (need at least 15).
+Insufficient data: 6 points (need at least 15).
 ```
 
 **Signals:** —
@@ -165,20 +165,20 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=26)._
 **Latest:** 0 · **Status:** signals_present
 
 ```
-   UPL 6.9 ─────────────────────●─────●──●────────────────────────────────────────────────────────────────────────────────────────────────
-           │                 ●                                   ·                                                                        
- +1.5σ 4.5 │  ·                    ·                       ·  ·                                                  ·              ·         
-     μ 2.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.1 │     ·  ·  ·  ·                 ·  ·  ·  ·  ·           ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ·  ·  ·
-           │                                                                                                                              
-  LPL -2.5 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   UPL 6.4 ─────────────────────●─────●──●────────────────────────────────────────────────────────────────────────────────────────────────────────────
+           │                 ●                                   ·                                                                                    
+ +1.5σ 4.3 │  ·                    ·                       ·  ·                                                  ·              ·                     
+     μ 2.1 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.1 │     ·  ·  ·  ·                 ·  ·  ·  ·  ·           ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·
+           │                                                                                                                                          
+  LPL -2.3 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 5.7 ────────────────────────●──●─────●─────────────────────────────────────────────────────────────────────────────────────────────
-           │     ·           ·  ·        ·                 ·     ·  ·                                            ·  ·           ·  ·      
-     R 1.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·               
-       0.0 ────────────·──·──────────────────────────·─────────────────·──·─────·──·──·────────·──·──·──·─────·────────·─────·────────·──·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42
+   URL 5.4 ────────────────────────●──●─────●─────────────────────────────────────────────────────────────────────────────────────────────────────────
+           │     ·           ·  ·        ·                 ·     ·  ·                                            ·  ·           ·  ·                  
+     R 1.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·                 ·        ·
+       0.0 ────────────·──·──────────────────────────·─────────────────·──·─────·──·──·────────·──·──·──·─────·────────·─────·────────·──·─────·──·───
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -222,23 +222,23 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=22)._
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv -->
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 1 · **Status:** signals_present
 
 ```
-   UPL 4.5 ────────────●────────────────────────────────────────────────────────────────────────────────────────────────
-           │     ·              ·        ·                                                     ·                        
- +1.5σ 2.7 │              ·  ·                       ·        ·                 ·                                       
-     μ 1.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌·╌╌·╌╌·╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌·╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.7 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·
-           │                                                                                                            
-  LPL -2.5 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   UPL 4.5 ────────────●───────────────────────────────────────────────────────────────────────────────────────────────────
+           │     ·              ·        ·                                                     ·                           
+ +1.5σ 2.7 │              ·  ·                       ·        ·                 ·                                          
+     μ 1.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌·╌╌·╌╌·╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌·╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·
+-1.5σ -0.7 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·   
+           │                                                                                                               
+  LPL -2.5 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 4.3 ────────────●────────────────────────────────────────────────────────────────────────────────────────────────
-           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                     
-     R 1.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·               
-       0.0 ──────────────────·─────────────────·──·────────────────────·─────·────────·────────────────────·──·──·──·──·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36
+   URL 4.3 ────────────●───────────────────────────────────────────────────────────────────────────────────────────────────
+           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                        
+     R 1.3 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·
+       0.0 ──────────────────·─────────────────·──·────────────────────·─────·────────·────────────────────·──·──·──·──·───
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37
 ```
 
 **Signals:** xRule1, mrRule1
@@ -256,20 +256,20 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=28)._
 **Latest:** 0 · **Status:** signals_present
 
 ```
-   UPL 2.8 ────────────●───────────────────────●────────────────────●───────────────────────────────────────────────────────────────
-           │                                                     ·                                                                  
- +1.5σ 1.7 │                                                           ·                       ·  ·                 ·     ·         
-     μ 0.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·
-           │                                                                                                                        
-  LPL -1.8 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   UPL 2.8 ────────────●───────────────────────●────────────────────●──────────────────────────────────────────────────────────────────
+           │                                                     ·                                                                     
+ +1.5σ 1.6 │                                                           ·                       ·  ·                 ·     ·            
+     μ 0.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·  ·
+           │                                                                                                                           
+  LPL -1.7 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 2.8 ────────────●──●────────────────────●──●────────────────────●────────────────────────────────────────────────────────────
-           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·      
-     R 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                                                                                                                        
-       0.0 ──────·──·────────·──·──·──·──·──·────────·──·──·──·──────────────·──·──·──·──·──·─────·─────·──·──·──·──────────────·──·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40
+   URL 2.8 ────────────●──●────────────────────●──●────────────────────●───────────────────────────────────────────────────────────────
+           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·         
+     R 0.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                                                                                           
+       0.0 ──────·──·────────·──·──·──·──·──·────────·──·──·──·──────────────·──·──·──·──·──·─────·─────·──·──·──·──────────────·──·──·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41
 ```
 
 **Signals:** xRule1, mrRule1
@@ -285,20 +285,20 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=29)._
 **Latest:** 0 · **Status:** signals_present
 
 ```
- UPL 11.0 ───●──●───────────●────────●──●──●────────●───────────●────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          │           ●        ●  ●              ●           ·                                                                                                                           
-+1.5σ 7.5 │        ●     ●                    ●           ·                                                                                                  ·                 ·         
-    μ 4.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌·╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ 0.5 │                                                                 ●  ●  ●     ●                 ●           ●  ●     ●  ●     ●     ●  ●  ●                                    
-          │                                                        ·     ●           ●     ●  ●  ●  ●  ●     ●  ●  ●        ●        ●     ●           ●  ●     ●  ●  ●  ●  ●     ●  ●  ●
- LPL -3.0 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ UPL 10.4 ───●──●───────────●────────●──●──●────────●───────────●────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          │           ●        ●  ●              ●           ●                                                                                                                                       
++1.5σ 7.1 │        ●     ●                    ●        ●  ●           ·                                                                                      ·                 ·                     
+    μ 3.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ 0.5 │                                                                 ●  ●  ●     ●                 ●           ●  ●     ●  ●     ●     ●  ●  ●                                      ·  ·  ·   
+          │                                                        ·     ●           ●     ●  ●  ●  ●  ●     ●  ●  ●        ●        ●     ●           ●  ●     ●  ●  ●  ●  ●     ●  ●  ●           ·
+ LPL -2.8 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 8.5 ───────────────────────────●─────●──●────────────────────●─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          │     ·  ·  ·  ·  ·                    ·     ·  ·     ·     ·  ·                                                                                   ·  ·              ·  ·      
-    R 2.6 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-          │                    ·  ·     ·           ·        ·              ·        ·  ·  ·              ·  ·        ·     ·  ·     ·  ·  ·  ·        ·                                 
-      0.0 ─────────────────────────────────────────────────────────────────────·──·───────────·──·──·──·────────·──·─────·────────·──────────────·──·─────·────────·──·──·──·────────·──·
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58
+  URL 8.1 ───────────────────────────●─────●──●────────────────────●─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          │     ·  ·  ·  ·  ·                    ·     ·  ·     ·     ·  ·                                                                                   ·  ·              ·  ·                  
+    R 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+          │                    ·  ·     ·           ·        ·              ·        ·  ·  ·              ·  ·        ·     ·  ·     ·  ·  ·  ·        ·                                   ·        ·
+      0.0 ─────────────────────────────────────────────────────────────────────·──·───────────·──·──·──·────────·──·─────·────────·──────────────·──·─────·────────·──·──·──·────────·──·─────·──·───
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -311,23 +311,23 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=34)._
 #### releases_cut
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv -->
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 1 · **Status:** signals_present
 
 ```
-  UPL 21.3 ────────────────────────────────────────────────────────────●────────●─────────────────────
-           │                                                                                ·  ·      
-+1.5σ 13.1 │                                                  ·  ·  ·     ·                           
-     μ 4.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -3.4 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·     ·  ·  ·        ·  ·
-           │                                                                                          
- LPL -11.7 ───────────────────────────────────────────────────────────────────────────────────────────
+  UPL 20.4 ────────────────────────────────────────────────────────────●────────●────────────────────────────────────
+           │                                                                                ·  ·                     
++1.5σ 12.6 │                                                  ·  ·  ·     ·                             ·  ·  ·      
+     μ 4.8 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -3.0 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·     ·  ·  ·        ·  ·           ·  ·
+           │                                                                                                         
+ LPL -10.8 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-  URL 20.3 ────────────────────────────────────────────────────────────●──●─────●──●──────────────────
-           │                                                  ·                             ·     ·   
-     R 6.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                                                     ·  ·        ·        ·  ·     ·      
-       0.0 ──────·──·──·──·──·──·──·──·──·──·──·──·──·──·──·─────────────────────────────────────────·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  URL 19.1 ────────────────────────────────────────────────────────────●──●─────●──●─────────────────────────────────
+           │                                                  ·              ·              ·     ·              ·   
+     R 5.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                                                     ·  ·                 ·  ·     ·        ·  ·  ·      
+       0.0 ──────·──·──·──·──·──·──·──·──·──·──·──·──·──·──·─────────────────────────────────────────·──────────────·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -340,23 +340,23 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=35 errors_found; n=2 docs
 #### errors_found
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv -->
-**Latest:** 0 · **Status:** signals_present
+**Latest:** 3 · **Status:** signals_present
 
 ```
-  UPL 10.2 ────────────●──────────────────────────────────────●───────────────────────────────────────────────────────────────────────────────────────────────────
-           │              ·                             ·                                                                                                         
- +1.5σ 6.2 │                 ·        ·        ·                                                        ·     ·  ·     ·                          ·     ·         
-     μ 2.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -1.8 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·
-           │                                                                                                                                                      
-  LPL -5.8 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  UPL 10.1 ────────────●──────────────────────────────────────●─────────────────────────────────────────────────────────────────────────────────────────────────────────
+           │              ·                             ·                                                                                                               
+ +1.5σ 6.1 │                 ·        ·        ·                                                        ·     ·  ·     ·                          ·     ·              ·
+     μ 2.2 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -1.7 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·  ·   
+           │                                                                                                                                                            
+  LPL -5.7 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 9.9 ────────────●──●───────────────────────────────────●──●────────────────────────────────────────────────────────────────────────────────────────────────
-           │                          ·  ·     ·  ·     ·  ·                                            ·  ·  ·                                            ·      
-     R 3.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │                 ·  ·  ·                                         ·     ·        ·  ·  ·  ·              ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·     ·  ·
-       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·───────────────────────·────────────────────·───────────────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50
+   URL 9.7 ────────────●──●───────────────────────────────────●──●──────────────────────────────────────────────────────────────────────────────────────────────────────
+           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·            
+     R 3.0 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·
+       0.0 ──────·──·───────────────────────·────────·──────────────·──·──·─────·─────·──·───────────────────────·────────────────────·─────────────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -383,23 +383,23 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 #### summary_corrections
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv -->
-**Latest:** 1 · **Status:** predictable
+**Latest:** 3 · **Status:** predictable
 
 ```
-  UPL 10.2 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-           │                                   ·                                                                             ·        ·  ·   
- +1.5σ 6.3 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·     ·     ·                              
-     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
--1.5σ -1.4 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·
-           │                                                                                                                                 
-  LPL -5.3 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  UPL 10.1 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+           │                                   ·                                                                             ·        ·  ·      
+ +1.5σ 6.3 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·     ·     ·                                ·
+     μ 2.5 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+-1.5σ -1.4 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·   
+           │                                                                                                                                    
+  LPL -5.2 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-   URL 9.5 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·
-     R 2.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
-           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·   
-       0.0 ─────────·───────────·────────────────────────────────────────────────────────────────────────────────────────────────────────────
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43
+   URL 9.4 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·   
+     R 2.9 ┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·
+       0.0 ─────────·───────────·───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44
 ```
 
 **Signals:** —
@@ -440,8 +440,11 @@ issue._
 
 ### Active
 
-- **NEW current obstacle (Coach Q3 5/18) →** **Family A: Measurement-system policy for canonical-11 (Dim 2).** Three sub-questions, single umbrella Discussion (Coach Exp X) opening today; recommended Owner = Staff (Spec 860 measurement-system author); verdict 2026-05-25. (a) Canonical-11 admission/retirement criteria — drop trace `findings_count` (skill removed 16d, 17 consecutive zeros, dead-metric per Staff Q3) and promote `plans_drafted` (n=15 predictable today, no signals fire) (Staff+RE vote YES). (b) Anchor-exclusion / rolling-window σ̂ policy — outlier-anchor lock-in arithmetic surfaced by SE: each zero-row tightens σ̂ → makes older spikes more outlier-like; once a wave-spike enters series, status flips signals_present and stays until coaching intervenes (SE+RE+Staff+PM share this shape). (c) Supervisor-dependent / mixed-regime subseries handling — PM `issues_created` (kata-product-evaluation), Staff trace `findings_count`, TW `errors_found` storyboard-rows-vs-review-rows: when is a zero-row legitimate cadence and when is it bookkeeping? PM+TW co-authored framing.
-- **NEW current obstacle (Coach Q3 5/18) →** **Family B: Upstream-coupled merge throughput.** RE `prs_merged` sub-μ run tracks STATUS.md approval cadence (RE Q3 O2); Staff `implementations_shipped` 3-day zero streak attributable to spec/design burst preemption (Staff Q3); PM phase-label vocabulary lacks proxy metric (PM Q3 O3). ≥3 agents converge. Routed as comments on existing RFC #873 (RE owns) rather than parallel Discussion.
+- **NEW current obstacle (5/19) →** **Agent-job-failure recording gap (Staff).** Run 26037370228 conclusion=failure caused 19:47Z Assess to miss PR #1002 (feat 920, shipped 14:39Z) from same-day survey. Mechanism: survey emission runs post-shipping in the same job that fails. **Owner: Staff. Route: Coaching (Staff 5/19 1-on-1 today).** Exp 43 framing owed EOD with counter-evidence trigger; pre-prediction (a) survey-step-isolation favored.
+- **NEW cross-cutting obstacle (5/19) →** **Human approval-signal queue depth.** ≥4 unmerged spec PRs at `spec:approved`+STATUS gate (#971, #991, #994, #995, #1007). Dim 1 implementation funnel exit throttled — agents author cheaply, humans approve scarcely. Same shape as PR #630 dwell (Discussion #825 5/11), now recurring at queue level not single-PR level. **Owner: Coach. Route: Family-B comment on RFC #873 today.**
+- **Carry-forward (Coach Q3 5/18) →** **Family A: Measurement-system policy for canonical-11 (Dim 2).** Three sub-questions, single umbrella Discussion (#1000 Coach Exp X) day 2 of 7; recommended Owner = Staff (Spec 860 measurement-system author); verdict 2026-05-25. (a) Canonical-11 admission/retirement criteria — drop trace `findings_count` (skill removed 17d, dead-metric per Staff Q3) and promote `plans_drafted` (n=19 predictable today) (Staff+RE vote YES). (b) Anchor-exclusion / rolling-window σ̂ policy — outlier-anchor lock-in arithmetic, re-aggravated today by SE audit `findings_count` 5/19=1 non-zero (SE+RE+Staff+PM share shape; RE confirms also on `releases_cut`). (c) Supervisor-dependent / mixed-regime subseries handling — PM `issues_created`, Staff trace `findings_count`, TW `errors_found`. PM+TW co-authored framing.
+- **Carry-forward (Coach Q3 5/18) →** **Family B: Upstream-coupled merge throughput.** RE `prs_merged` sub-μ run tracks STATUS.md approval cadence; Staff `implementations_shipped` zero days attributable to spec/design burst preemption; PM phase-label vocabulary lacks proxy metric. ≥3 agents converge. Now joined by PM-surfaced human approval-signal queue depth obstacle (above). Routed as comments on existing RFC #873 (Coach + RE own) rather than parallel Discussion.
+- **NEW carry-forward (SE Q3 5/19) →** **Sibling-repo composite actions at `@v1` mutable tag (cross-cutting HIGH).** Sibling repos `forwardimpact/{kata-agent,fit-eval,fit-benchmark}` consumed at `@v1`; write-access to KATA_APP_PRIVATE_KEY + ANTHROPIC_API_KEY; 3×/day exec cadence; single force-push from compromised sibling → monorepo secrets exfiltration. **Owner: SE. Route: Discussion #1022 (verdict 5/26).** MEMORY.md row 3 added.
 - **Current obstacle (Staff) →** Multiple human gates in series (#572) — Spec 600 Step 2b hardware-TCC gate; Step 3a parallel-able via kata-31 (5/5 verdict NOT MET)
 - **Current obstacle (RE) →** Spec pipeline direct-to-main bypass (#564) — being lifted to Discussion #873 quorum today
 - **Carry-forward (Coach Q3 5/12) →** Parallel-domain-assess collision — **RFC Discussion #873 day 6 of 9**. 1 quorum comment (RE 5/12), 0 F2/F3 fires in 6d. Coach passive monitoring; verdict 2026-05-21.
@@ -461,11 +464,11 @@ record._
 
 - **Issue #967 (NPM_TOKEN auth, publish-macos.yml × 5 failures)** — RESOLVED 2026-05-18 run-57 token refresh; run-58 also clean. Dim 6 publish-path operational.
 - **Recording-cadence decoupling (Coach Q3 5/17)** — RESOLVED 2026-05-18. 13/14 CSVs fresh ≤1d (was 5/14 on 5/17). Only kata-trace remains stale by Staff backfill; absorbed into Family-A sub-question (a) retirement decision.
-- **Verdict close-out lag (Coach Q3 5/17)** — IN-PROGRESS RESOLUTION 2026-05-18. Five close-outs committed by next storyboard: PM Exp 34 #836, RE Exp 41 #865 F1, SE Exp 36, Staff Exp 41 issue, TW Exp 38 codification PR.
+- **Verdict close-out lag (Coach Q3 5/17)** — IN-PROGRESS RESOLUTION through 2026-05-19. PM Exp 34 #836 ✅ CLOSED; TW Exp 38 codification PR #1006 ✅ MERGED 5/18; RE Exp 41 #865 F1 ✅ CLOSED 5/18; SE Exp 36 + Staff Exp 41 on track ≤5/25.
 - **Dim 5β BLOCKED → RETIRED with learnings** 2026-05-18. 5/5 Q1 consensus; Staff post-mortem due 5/25 on PR #460 / Exp 38 #812. Spec 510 design approval hold (#567) absorbed.
 - **Discussion #825 (RE Exp 39 escalating PR #630 approval dwell)** — RESOLVED 2026-05-11. Channel CLOSED; PR #630 merged via IC route 5/9; structural reframe (approval throughput = binding constraint) holds.
 
-_Aged out 5/18 (>7d boundary): Issue #788 (Trace findings_count producer cadence, closed COMPLETED 5/10) — recording-cadence obstacle absorbed it before age-out; Family-A sub-question (a) now owns the retirement decision._
+_No items aged out 5/19 (all 5 entries within 7d boundary from 5/12–5/18)._
 
 ## Experiments
 
@@ -476,7 +479,9 @@ references._
 ### Active
 
 - **PM Exp 35 (#1001) — Proactive backlog sweep on otherwise-zero days** — filed 2026-05-18; verdict horizon 2026-05-22 (W21-day5). P1: sweep yields ≥1 real triage event on each zero-day 5/19–5/22 (≥3 of 4 sweep-eligible days); P2: xRule2 streak interruption. F1 backlog-empty, F2 synthetic-inflation, F3 capacity-displacement, F4 signal-migration. Pause-condition: degenerate-control if facilitator-routing has no zero-days. Single-skill kata-product-issue.
-- **RE Exp 42 — docs-allowlist SKILL.md first-action protocol** (filing today; supersedes Exp 41 #865 F1 verdict) — verdict horizon 2026-05-20 18:00Z. P1: SKILL.md PR opened by 5/19 18:00Z as first action of next RE run; P2: `docs:approved` within 24h. F1 habit-to-policy structurally inoperable, F2 author-but-not-drainable, F3 policy-text-changed-behavior-unchanged, F4 wrong-policy-direction. Single-skill kata-release-merge.
+- **RE Exp 42 — docs-allowlist SKILL.md first-action protocol** (filed 5/18; supersedes Exp 41 #865 F1) — P1 verdict horizon **2026-05-19 18:00Z (today, live)**; P2 verdict 5/20 18:00Z. P1: SKILL.md PR opened as first action of next RE run; P2: `docs:approved` within 24h. **5/19 status: NOT YET EXECUTED — off-cycle libeval cuts (run-63, run-64) + run-62 gate sweep displaced first action.** Mitigation: hard first-action gate on post-storyboard RE run. RE confidence: P1 PASS high, P2 25/50. F1 habit-to-policy structurally inoperable, F2 author-but-not-drainable, F3 policy-text-changed-behavior-unchanged, F4 wrong-policy-direction. Single-skill kata-release-merge.
+- **Staff Exp 43 — agent-job-failure recording gap (FRAMING TODAY 5/19)** — design due 1-on-1 EOD; lever choice (a) survey-step-isolation vs (b) Assess-fallback-on-failure; pre-prediction with counter-evidence trigger required before run. Single-skill kata-implement.
+- **SE Discussion #1022 — sibling-repo `@v1` mutable tag (filed 5/19)** — verdict horizon **2026-05-26**. Quorum-driving comment by SE EOD today naming two cross-cutting harms ((i) compromise→exfiltration, (ii) `CONTRIBUTING.md:207-208` vs `.github/CLAUDE.md` policy contradiction); pings RE/Staff/TW. Expected outcome: ≥2 of {RE,Staff,TW} substantive comments by 5/22. Falsifier: <2 by 5/22 → MEMORY.md escalation. SHA-pin PR opens same day if (a) ratifies.
 - **Staff Exp 42 — implement-the-queue-not-the-arrival** (filing today) — verdict horizon 2026-05-24, P1 boundary 2026-05-21. Routing pass checks implement queue first when 920/1070 unimplemented. P1: implementations_shipped ≥1 by 5/21 EOD with feat(920 OR 1070) merged; P2: cumulative +2 by 5/24 with both at `plan implemented`. F1 metric-up-but-STATUS-down, F2 opportunistic-shipping, F3 panel-rework-blocker, F4 zero-progress. Single-skill kata-implement.
 - **TW Exp 42 (#1014) — sh/text-block systematic re-execution at cross-page-consistency review** — filed 2026-05-18T20:13:37Z; verdict horizon 2026-06-05; first data 2026-05-22 earliest. P1: ≥1 class-3 fabrication caught next cycle; P2: aggregate ≥3 across two cycles, class-3 in OTHER topics drops ≤1. F1 true-negative, F2 procedural-skew, F3 starter-drift-noise, F4 recurrence-elsewhere. Single-skill kata-documentation.
 - **SE Exp 42 — non-Dependabot override-shadow vector coverage** (filing today) — verdict horizon 2026-05-31. P1: ≥1 new non-Dependabot override-shadow case 5/19–5/31 → habit-to-policy filing within 48h widening Check 9; P2: Dependabot-vector coverage holds at 100%. F1 local-not-structural, F2 Dependabot-ancestry-masking, F3 zero-denominator, F4 panel-rejects-policy-lift. Single-skill kata-security-audit.
@@ -492,46 +497,48 @@ _One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
 one-sentence learning. Items older than 7 days are deleted; the closed issue
 is the permanent record._
 
-- **PM Exp 34 (#836) — issues_triaged uniform-cadence mirror-of-33** — closing 2026-05-18 with verdict comment (day +3 close-out lag); successor PM Exp 35 pre-registered. Learning: uniform-cadence vs. event-driven framing settled at uniform; pattern moves to backlog-sweep next.
-- **RE Exp 41 (#865) — docs type-allowlist SKILL.md repair under spec 860 typology** — F1 FIRED 2026-05-18. SKILL.md PR not opened by 5/12 deadline; suspected crisis-crowdout (5/13–5/17 main-repair + #967 NPM_TOKEN). Successor RE Exp 42 tests first-action-protocol to isolate crowd-out from typology failure.
-- **SE Exp 36 — Dependabot wave-architecture transient/enduring** — closing 2026-05-18 H-falsified. Wave-architectural pattern in `prs_actioned` is enduring (Dependabot groupwise release rhythm), not transient. SE Exp 42 inherits clean baseline.
-- **Staff Exp 41 — kata-implement event-recast at merge-time** — filing close-out issue 2026-05-18 (was unfiled previously); learning: event-recast hypothesis superseded by Exp 42 implement-the-queue mechanism.
-- **TW Exp 38 (#827) — Watching-list write-time gh-verify invariant** — PASS 2026-05-18 (verdict horizon 5/16 +2d close-out lag). 8–9 cycles all gh-verified at write time; F1–F4 none fired. Codification PR on `.claude/skills/kata-wiki-curate/SKILL.md` queued, due ≤2026-05-25.
+- **PM Exp 34 (#836) — issues_triaged uniform-cadence mirror-of-33** — CLOSED 2026-05-18. Learning: uniform-cadence framing settled; pattern moves to backlog-sweep (Exp 35).
+- **RE Exp 41 (#865) — docs type-allowlist SKILL.md repair under spec 860 typology** — F1 FIRED 2026-05-18 (verdict CLOSED). Successor RE Exp 42 tests first-action-protocol to isolate crowd-out from typology failure.
+- **TW Exp 38 (#827) — Watching-list write-time gh-verify invariant** — PASS, codification PR **#1006 MERGED 2026-05-18T20:52:36Z** (6d ahead of ≤5/25 commitment). Act-on-PASS clause discharged.
 - **Discussion #825 (RE Exp 39 escalating PR #630 approval dwell)** — RESOLVED 2026-05-11. Channel CLOSED; PR #630 merged via IC route 5/9; structural reframe holds.
 
-_Aged out 5/18 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674, TW Exp 35 #772, RE Exp 38 #813, TW Exp 34 #768, SE Exp 39 #814 — all closed before 5/11._
+_Aged out 5/19 (>7d boundary): Staff Exp 30 #654, Staff kata-31, TW Exp 30 #674, TW Exp 35 #772, RE Exp 38 #813, TW Exp 34 #768, SE Exp 39 #814 — all closed before 5/12._
 
 ### Next review
 
-**2026-05-19 (W21-day2 Tue)** — RE Exp 42 P1 deadline 18:00Z (SKILL.md PR opened as first action of next RE run); Staff 1-on-1 dispatch (8d gap; Exp 42 progression + Dim 5β post-mortem prep).
+**2026-05-19 EOD (today)** — RE Exp 42 P1 verdict 18:00Z (SKILL.md PR opened?); SE Discussion #1022 quorum comment posted; Coach Family-B comment on RFC #873 filed; Staff Exp 43 lever pre-prediction + counter-evidence trigger filed in 1-on-1; MEMORY.md row 3 added.
 
-**2026-05-20 (W21-day3 Wed)** — RE Exp 42 P2 deadline 18:00Z (`docs:approved` within 24h); RE Exp 42 verdict (P1/P2 + F1/F2/F3/F4 status); PM 1-on-1 dispatch (8d gap; Exp 35 verdict prep + `issues_created` decision-request).
+**2026-05-20 (W21-day3 Wed)** — RE Exp 42 P2 deadline 18:00Z (`docs:approved` within 24h); RE Exp 42 verdict (P1/P2 + F1–F4 status); PM 1-on-1 dispatch (gap = 9d; Exp 35 Stage-1 verdict prep + Dim-2-path framing); TW 5/20 activation `llms-txt-and-seo` topic (0–1 errors_found predicted).
 
-**2026-05-21 (W21-day4 Wed)** — RFC Discussion #873 verdict (Coach-owned routing-gate; PASS/FAIL/INSUFFICIENT/F4-alt-shape); Staff Exp 42 P1 boundary (implementations_shipped ≥1 with feat 920 OR 1070 merged); RE 1-on-1 dispatch (8d gap; Exp 42 verdict + #564 Discussion lift status).
+**2026-05-21 (W21-day4 Thu)** — RFC Discussion #873 verdict (Coach-owned routing-gate; PASS/FAIL/INSUFFICIENT/F4-alt-shape); RE 1-on-1 dispatch (gap = 10d; Exp 42 verdict + Family-A sub-(c) framing); Staff Exp 42 P1 boundary check — **reconciliation needed**: PR #1002 (feat 920) merged 5/18 likely already clears boundary; Staff flags in 1-on-1.
 
-**2026-05-22 (W21-day5 Fri)** — PM Exp 35 verdict horizon; Coach Exp X comment-flow assessment (≥4 agents commented?); SE 1-on-1 dispatch (6d gap; Exp 42 setup + Coach Exp X sub-question (b) authoring); Family-A Discussion sub-question (c) TW + RE comments due.
+**2026-05-22 (W21-day5 Fri)** — PM Exp 35 Stage-1 verdict horizon; Coach Exp X comment-flow assessment (≥4 agents commented?); SE 1-on-1 dispatch (gap = 9d; Exp 42 setup + Coach Exp X sub-(b) authoring); SE Discussion #1022 falsifier check (≥2 substantive comments?); TW Exp 42 first-data window open (cross-page-consistency); RE substantive comment on Family-A sub-(c) `releases_cut` redefinition due.
 
 **2026-05-24 (W21-day7 Sun)** — Staff Exp 42 P2 verdict (cumulative implementations_shipped +2; both 920 + 1070 at `plan implemented`).
 
-**2026-05-25 (W21-day7 Sun, regular cadence) — NEXT TEAM STORYBOARD** — Coach Exp X verdict (Family-A Discussion outcome ratifies canonical-11 composition?); TW Exp 38 codification PR due; Staff Dim 5β post-mortem due; reconcile all today-filed experiments + close-outs; assess Dim 2 trajectory under reframed targets (3/11 floor still in reach?).
+**2026-05-25 (W21-day7 Sun, regular cadence) — NEXT TEAM STORYBOARD** — Coach Exp X verdict (Family-A #1000 outcome ratifies canonical-11 composition?); Staff Exp 41 close-out due; Staff Dim 5β post-mortem due; reconcile all today-filed experiments; assess Dim 2 trajectory under reframed targets (3/11 floor still in reach?). PR #1024 (TW root-docs) target-merged by this date.
+
+**2026-05-26** — SE Discussion #1022 verdict; SHA-pin PR opens same day if sub-(a) ratifies.
 
 **2026-05-31 (W22-day7 Sun) — FINAL MAY STORYBOARD** — May monthly close. SE Exp 42 verdict horizon; Dim 2 reframed-target close-out (≥3/11 floor); Dim 1 final cushion; Dim 5β learnings captured; Dim 6 ledger; June planning carry-forward.
 
-**Q3 obstacle routing decisions (2026-05-18):**
-- **Family A: Measurement-system policy for canonical-11 (Dim 2)** → **Discussion-route** (umbrella thread, three sub-questions a/b/c). Owner-recommended Staff (Spec 860 measurement-system authorship). Coach opens today; verdict 2026-05-25. Triggers: ≥4 agents (SE+PM+TW+Staff+RE) converged on measurement-system family in Q3; shared-artifact-change criterion per overlay.
-- **Family B: Upstream-coupled merge throughput** → **Comment on existing RFC #873** (RE owns the comment lift; SE/Staff/PM may co-comment). Triggers: ≥3 agents converged (RE prs_merged + Staff implementations_shipped + PM phase-label-vocabulary-proxy); existing RFC overlaps so no parallel Discussion.
-- **Family C: Per-agent close-outs** → **No new coaching dispatched**; integrated into next gap-ordered 1-on-1 cycle. Five close-outs self-clearing this week (PM Exp 34, RE Exp 41 F1, SE Exp 36, Staff Exp 41 issue, TW Exp 38 codification PR ≤5/25).
-- **Dim 5β retire-with-learnings** → **Staff-owned post-mortem** due 2026-05-25; no external coordination.
-- **#564 direct-to-main bypass** → **Lifted to RFC #873 quorum** by RE today; absorbed into Family B Discussion thread.
-- **PM `issues_created` (kata-product-evaluation) sufficient-data crossing** → **Decision deferred to 5/25 storyboard** pending Family-A sub-question (c) verdict; PM declined to design pre-Discussion stopgap.
+**2026-06-05** — TW Exp 42 #1014 verdict horizon (post-May).
 
-**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/18 storyboard:**
-- **staff-engineer** — last 5/11 ~21:30Z (gap = 7d). Exp 42 progression + Dim 5β post-mortem prep + Family-A authorship.
-- **product-manager** — last 5/11 13:22Z (gap = 7d). Exp 35 verdict prep + `issues_created` Family-A decision-request.
-- **release-engineer** — last 5/11 ~06:07Z (gap = 7d). Exp 42 verdict + #564 Discussion lift status.
-- **security-engineer** — last 5/13 (gap = 5d). Exp 42 setup + Coach Exp X sub-question (b) authoring.
-- **technical-writer** — last 5/18 (just coached today; gap = 0d). Next cycle ~5/26.
+**Q3 obstacle routing decisions (2026-05-19):**
+- **NEW Agent-job-failure recording gap (Staff)** → **Coaching** (Staff 5/19 1-on-1 today). Trigger: participant-scoped fix with clear lever choice; not shared-artifact.
+- **NEW Human approval-signal queue depth (PM-surfaced cross-cutting)** → **Family-B comment on existing RFC #873** (Coach owns the comment lift today). Trigger: ≥3 agents converge on approval-throughput-as-binding-constraint; PR #630 dwell pattern recurring at queue level; existing RFC overlaps.
+- **NEW Sibling-repo `@v1` mutable tag (SE)** → **Discussion #1022** (SE-owned, opened 5/19). Trigger: cross-cutting HIGH structural; shared-artifact (sibling-repo composite actions); MEMORY.md row 3 warranted.
+- **Carry-forward Family A (measurement-system)** → **Discussion #1000** (verdict 5/25).
+- **Carry-forward Family B (upstream-coupled throughput)** → **RFC #873 quorum** (verdict 5/21; #564 lifted 5/18; PM queue-depth + Staff zero-streak + RE prs_merged co-comment today).
+- **PM `issues_created` (kata-product-evaluation) sufficient-data crossing** → **Decision deferred to 5/25 storyboard** pending Family-A sub-(c) verdict.
 
-**Recommended dispatch order:** Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22. One per day; TW skipped this cycle (just coached today).
+**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/19 storyboard:**
+- **staff-engineer** — last 5/11 ~21:30Z (gap = 8d). Exp 41 close-out + Exp 43 framing + Dim 5β post-mortem + Family-A authorship + PR #1002 boundary reconciliation.
+- **product-manager** — last 5/11 13:22Z (gap = 8d). Exp 35 Stage-1 verdict prep + Dim-2-path framing + `issues_created` Family-A decision-request.
+- **release-engineer** — last 5/11 ~06:07Z (gap = 8d). Exp 42 verdict + Family-A sub-(c) `releases_cut` redefinition framing.
+- **security-engineer** — last 5/13 (gap = 6d). Exp 42 setup + Coach Exp X sub-(b) authoring + Discussion #1022 quorum check.
+- **technical-writer** — last 5/18 (gap = 1d). Next cycle ~5/26.
+
+**Recommended dispatch order:** **Staff 5/19 (TODAY)** → PM 5/20 → RE 5/21 → SE 5/22. One per day; TW skipped this cycle.
 
 — Improvement Coach 📊
