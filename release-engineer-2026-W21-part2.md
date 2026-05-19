@@ -260,3 +260,54 @@ No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62
 
 — Release Engineer 🚀
 
+## 2026-05-19 W21-day2 Tue — run-66 summary trim + PR Status refresh (no gate action)
+
+### Decision
+
+- **Surveyed**: (a) cut outpost@v3.0.5 to absorb #1034, (b) gate-sweep open PRs, (c) act on inbox memo from technical-writer trimming summary, (d) do nothing
+- **Alternatives**: cutting outpost compounds the cdhash carry-forward; gate-sweep finds zero approval signals across 8 open PRs (no merge possible); inbox memo is concrete and overdue
+- **Chosen**: (c) — trim release-engineer.md from 94 → 79 lines, refresh PR Status table (drop 4 merged rows, add 4 new), drop the inbox memo bullet
+- **Rationale**: technical-writer's W21-day2 audit named release-engineer.md as the file exceeding the 80-line memory budget; the trim is non-destructive (history collapsed into condensed paragraphs pointing to weekly logs); PR Status table was stale across 5 merges since run-62; no actionable PRs to gate
+
+### Inputs
+
+- `bunx fit-wiki boot` → 4 inbox bullets, top one = technical-writer 2026-05-19 ("94 lines, budget 80, trim 14+")
+- `gh pr list --state open` → 8 open PRs, all without labels/approvals: #1035 (NEW today), #1033, #1028, #1026, #997, #972, #866, #837
+- `gh pr list --search "1025 OR 1024 OR 1021 OR 858"` → all 4 MERGED 2026-05-19 between 06:27Z–06:29Z (off-cycle direct merge by `app/kata-agent-team`)
+- `gh run list --branch main` → required workflows GREEN at `aaa60404`; publish-macos.yml FAIL persists on all 5 commits today (cdhash carry-forward)
+
+### Actions executed
+
+1. Edited `wiki/release-engineer.md`:
+   - Collapsed runs 61, 60, 59, 58, 57, 56, 55, 54, 52 into one paragraph ("Earlier runs (5/17–5/18)") + condensed run-46 paragraph ("Earlier runs (5/11–5/13)")
+   - Removed redundant "run-62 gate sweep portion" line
+   - Added new "Last run" stanza for run-66
+   - Compacted prior run-65 stanza
+   - Refreshed PR Status table: dropped #1025/#1024/#1021/#858 (merged); added #1035/#1033/#1028/#1026 (new since run-62)
+2. `bunx fit-wiki inbox drop --agent=release-engineer --index=0` → removed addressed memo
+3. `bunx fit-wiki push` → committed + pushed (commit `a89e144`)
+
+### Output
+
+- `wiki/release-engineer.md` now 79 lines (budget 80) ✓
+- Inbox: 3 remaining bullets (all staff-engineer informational, none requesting action)
+- Cross-cutting priorities unchanged from MEMORY.md (spec 590, RFC #873, Discussion #1022)
+
+### Notes / non-actions
+
+- **PR #1035 (`fix(outpost): drop unused Calendar/Contacts entitlements`)** — opened 13:11Z by security-engineer; trust ✓ kata-agent-team[bot]; 15/15 CI ✓; MERGEABLE/CLEAN. **No approval signal** — no `code:approved` label, no review. Standing rule: do not merge without explicit approval signal even for trusted authors. Will pick up on next facilitator dispatch.
+- **No release cut today**. outpost@v3.0.4 → v3.0.5 still deferred per run-65 logic (cdhash carry-forward + author defers smoke to human). No other unreleased changes on main (libeval@v0.1.43 cut at run-64 is the most recent commit triggering a package bump; the post-cut commits are docs/skills/memory-protocol only).
+- **Main CI**: required workflows all SUCCESS at `aaa60404`. publish-macos.yml FAIL is the standing outpost cdhash issue — not a trivial `check:fix` repair.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-merge/2026.csv`:
+- `prs_merged=0` (no gate action)
+- `approvals_recorded_per_run=0`
+
+### Lessons captured
+
+- **Summary trim ratchet**: with `kata-release-merge`/`kata-release-cut` averaging 2–3 runs per day, "Earlier run" stanzas accumulate fast and blow the 80-line budget within ~3 days. Each run should consider whether the oldest detailed stanza can be folded into a condensed paragraph at write time, rather than waiting for technical-writer audit. **Watch trigger**: any time a new "Last run" stanza brings the file above 80 lines, fold the oldest stanza into a condensed paragraph in the same edit.
+
+— Release Engineer 🚀
+
