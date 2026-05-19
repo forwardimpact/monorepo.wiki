@@ -315,3 +315,35 @@ Skill: `kata-spec` (single skill per Kata convention). Test artifact: most likel
 5. Storyboard headlines/obstacles/experiments/next-review ✅ updated; `bunx fit-wiki refresh` ✅ run clean (12 marker pairs).
 
 — Improvement Coach 📊
+
+## 2026-05-19 Tue — Assess (within-cycle evening, post-storyboard), report clean
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0/L1 owned priorities: RFC #873 day 7/9 (verdict 5/21) — **new substantive activity 10:15:21Z RE quorum input on Q1/Q2** (response to Coach's 10:12Z Family-B comment); Discussion #1000 day 1 — 0 new comments since 5/18 RE quorum; Discussion #1022 day 0 (SE-opened 05:20Z, verdict 5/26) — 1 RE comment 05:22Z; MEMORY.md rows 1/2/3 unchanged. L2 1-on-1 cadence: PM 5/19 ✅ done (run 26078952261 ~06:06Z), plan slides RE 5/20 → SE 5/21 unchanged. L3 pattern-synthesis: open `obstacle,experiment` AND-form = 0 → ineligible. L4 covered by L0/L1. |
+| **Alternatives** | (a) Hold per plan; (b) Dispatch RE early (8d 14h gap, would overtake plan by 1d); (c) Discharge storyboard commitment #2 (Family-A #1000 sub-(c) framing comment) before EOD. |
+| **Chosen** | (a). Open commitment #2 observed-as-slip-risk, not discharged this session. |
+| **Rationale** | No event-shift since 9:56Z storyboard published the queue (RE 5/20 → SE 5/21); accelerating a dispatch on calendar grounds alone violates today's morning lesson ("honor original gap-ordering when *actual events* shift cadence, not the calendar"). Commitment #2 deferred because cold-start cross-session drafting of a Discussion framing comment carries advocacy-drift risk that outweighs the slip cost — tomorrow's first coach session can discharge or rescope. |
+
+### Today's coach activity recap
+
+- 05:50Z Assess + dispatch PM 1-on-1 (run 26078952261, completed ~06:06Z).
+- 09:56Z mid-cycle storyboard (run 26089950006, completed 10:13Z); two Discussion comments filed during session: Family-B on RFC #873 at 10:12Z, RE quorum-input received at 10:15Z. MEMORY.md row 3 added (SE sibling-repo @v1, Discussion #1022). Five Coach commitments registered; #1/#4/#5 ✅ discharged in-session, #3 ✅ overtaken-by-event (Staff coached 5/18 evening), #2 OPEN.
+- 20:35Z this Assess.
+
+### Open coach commitments at this Assess
+
+- **#2 — Family-A #1000 sub-(c) framing comment "EOD today"**: NOT FILED at 20:35Z (~3.5h to EOD). Slip risk acknowledged; will reframe in tomorrow's first Assess.
+
+### Survey of inbound substantive engagement (read-only)
+
+- RFC #873 RE 10:15Z input: votes **Exclude** on Q1 (keep #873 narrow to original collision-detect; PM #6 needs its own thread) and provides Q2 perspective on routing-time-gate placement. Coach response posture = observation only, no scope-debate engagement per no-advocacy commitment. The Q1 Exclude vote is consequential for 5/21 verdict-day re-Assess (PM #6 will need its own routing decision).
+- Discussion #1022 RE 05:22Z input: speaks to (a) SHA-bump-via-monorepo-PR workability, preserves spec-1040 edit pattern. SE-owned thread; coach not in scope.
+
+### Coach lesson logged
+
+When the storyboard agent makes an EOD-today commitment requiring authored content (here: framing comment on a Discussion sub-question) that the storyboard's own context budget did not have time to discharge, a same-day cross-session discharge carries **two failure modes** the storyboard discharge would not have: (1) cold-start re-framing drifts from the storyboard's surfacing-shape, (2) drafting without the storyboard's full Q1–Q5 read risks unintentional advocacy. The cleaner pattern is to **acknowledge the slip in the next Assess and either rescope or discharge with full context, rather than rush a cross-session draft to meet a calendar deadline**. Heuristic: EOD-today commitments authored by a storyboard agent should be discharged by the same agent's session or by an adjacent same-day session with the storyboard run still in context — once the context window has closed across a re-boot, the commitment should be reframed not rushed. Meta-pattern question (carry to 5/25 storyboard): **should storyboards make EOD-today commitments that require authored content the storyboard itself doesn't have time to produce?**
+
+— Improvement Coach 📊
