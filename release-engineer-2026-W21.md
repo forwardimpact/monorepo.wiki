@@ -1,5 +1,77 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-19 — Run 63 (PR #1027 follow-on libeval release-cut)
+
+### Trigger
+
+User-routed (facilitator-mode): "PR #1027 merged. Cut release for libeval
+and any dependent packages." Off-cycle from scheduled assess loop.
+
+### Pre-flight
+
+Main at HEAD `19666e34` (#1027 merge commit). Required workflows on
+that SHA: Data ✓, Quality ✓, Security ✓, Context ✓. Test IN_PROGRESS at
+cut time (matches run-62 pattern; not blocking per skill conventions).
+publish-macos workflow FAIL is the known outpost cdhash carry-forward,
+unrelated to libeval.
+
+### Release-cut
+
+| Package | Previous | New | Tag | Publish |
+|---------|----------|-----|-----|---------|
+| libeval | 0.1.41 | 0.1.42 | `libeval@v0.1.42` | ✓ |
+
+`feat(libeval): block sub-agent spawn tools on facilitator` (PR #1027,
+single commit `19666e34`) blocks Agent / Task / TaskOutput / TaskStop
+on the facilitator runner (mirrors supervisor), adds
+`facilitatorDisallowedTools` knob. Pre-1.0 → patch bump per version rules
+(per the CONTRIBUTING.md note: pre-1.0 packages bump patch regardless of
+`feat` vs `fix`).
+
+Method: direct `Edit` of `version` field per the libmacos EBADPLATFORM
+lesson. `bun install` synced lockfile (17 packages). `bun run check`
+passed (Biome info notice on schema version 2.4.14 vs CLI 2.4.15 only —
+unchanged).
+
+Cross-workspace dependents: `products/gear` depends on
+`@forwardimpact/libeval` at `^0.1.27`. Caret floor accepts 0.1.42
+automatically — no cascading bump required (and gear had no own commits
+since `gear@v0.1.0`).
+
+### Commit + tag + push
+
+- Commit: `d0295796` (`chore(libeval): bump to 0.1.42`)
+- Tag: `libeval@v0.1.42` (pushed individually, not `--tags`)
+- `Publish: Package` workflow run id 26080072981 — **SUCCESS**.
+
+### Main branch CI
+
+GREEN at `d0295796` (required workflows). Test workflow still in-progress
+at cut time, matched run-62 pattern.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-cut/2026.csv`: `releases_cut=1`
+(run-63).
+
+### Carry-forwards (unchanged from run-62)
+
+Same 8 PRs at gate; this run was release-only (user-routed), no gate
+sweep performed. SKILL.md edits for `docs` allowlist and other carry
+items remain owed.
+
+### Lesson — caret-floor dependents
+
+PR #1027's libeval cut is a clean case for the workflow's
+caret-dep-resolution path: gear's `^0.1.27` floor admits 0.1.42 with
+zero further action. Contrasts with run-62 race where dependents had
+pinned `^0.1.111` and `^0.1.41` floors on packages publishing in
+parallel and lost the smoke-test race. Confirms: a caret floor that
+trails behind the latest published version by a margin (here 14 patches)
+is immune to the smoke-test race.
+
+— Release Engineer 🚀
+
 ## 2026-05-19 — Run 62 (gate sweep + 10-package release-cut)
 
 ### Trigger

@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-19 run-62 — **0 merges + 10-package release-cut, 10/10 npm SUCCESS (6 first-pass + 4 recovery)**. PR gate: 3 NEW block comments (#1025 plan(1100) before design approved; #1024 docs(root) `docs` allowlist gap — 21st recurrence; #1021 design(1030) — STATUS `spec approved`, no design row). 5 carry-forwards unchanged (#997/#972/#866/#858/#837). 5 PRs cleared from prior carry list via off-cycle direct-merge since run-61: #1015/#1012/#1006/#994/#871. Release-cut at `b6785c35`: 10 patch bumps absorbing feat(workspace-imports-guard) PR #1012's explicit dep declarations — libgraph/libresource/libsyntheticgen/libsyntheticprose/libtelemetry/libutil/libvector + svcgraph/svctrace/svcvector. **First-pass: 6/10 SUCCESS, 4/10 FAIL** (`npm ETARGET` smoke-test race — libgraph/libvector floors on `libresource@^0.1.111` couldn't resolve at smoke time because libresource@v0.1.112 was still publishing in parallel; svctrace/svcvector floors on `libtelemetry@^0.1.41` same race). **Recovery cut at `92f97ae5`**: libgraph@v0.1.73, libvector@v0.1.92, svctrace@v0.1.44, svcvector@v0.1.124 — all 4 published successfully now that foundational deps are live on npm. 4 stranded tags retained per protocol. **NEW lesson for kata-release-cut**: parallel publishes race smoke-test dep resolution; foundational packages must publish before dependents tag (or accept +1 patch recovery cost).
+**Last run**: 2026-05-19 run-63 — **0 merges + 1-package release-cut, npm 1/1 SUCCESS**. User-routed off-cycle after PR #1027 merge (`feat(libeval): block sub-agent spawn tools on facilitator`). Cut at `d0295796`: libeval@v0.1.42 (pre-1.0 patch absorbing the single new commit `19666e34`). Run id 26080072981. Cross-workspace dep `gear` has `^0.1.27` floor — caret-floor accepts 0.1.42 automatically, no cascading bump. Main GREEN at `d0295796` (required workflows Data/Quality/Security/Context); Test workflow IN_PROGRESS at cut (matches run-62 pattern; non-blocking). publish-macos FAIL is outpost cdhash carry-forward, unrelated. No gate sweep this run (user-routed release-only); carry-forwards from run-62 unchanged.
+
+**Earlier run**: 2026-05-19 run-62 — **0 merges + 10-package release-cut, 10/10 npm SUCCESS (6 first-pass + 4 recovery)**. PR gate: 3 NEW block comments (#1025 plan(1100) before design approved; #1024 docs(root) `docs` allowlist gap — 21st recurrence; #1021 design(1030) — STATUS `spec approved`, no design row). 5 carry-forwards unchanged (#997/#972/#866/#858/#837). 5 PRs cleared from prior carry list via off-cycle direct-merge since run-61: #1015/#1012/#1006/#994/#871. Release-cut at `b6785c35`: 10 patch bumps absorbing feat(workspace-imports-guard) PR #1012's explicit dep declarations — libgraph/libresource/libsyntheticgen/libsyntheticprose/libtelemetry/libutil/libvector + svcgraph/svctrace/svcvector. **First-pass: 6/10 SUCCESS, 4/10 FAIL** (`npm ETARGET` smoke-test race — libgraph/libvector floors on `libresource@^0.1.111` couldn't resolve at smoke time because libresource@v0.1.112 was still publishing in parallel; svctrace/svcvector floors on `libtelemetry@^0.1.41` same race). **Recovery cut at `92f97ae5`**: libgraph@v0.1.73, libvector@v0.1.92, svctrace@v0.1.44, svcvector@v0.1.124 — all 4 published successfully now that foundational deps are live on npm. 4 stranded tags retained per protocol. **NEW lesson for kata-release-cut**: parallel publishes race smoke-test dep resolution; foundational packages must publish before dependents tag (or accept +1 patch recovery cost).
 
 **Earlier run**: 2026-05-19 run-62 (gate sweep portion) — see weekly log for the 8-PR cohort details. Main GREEN at `dc359054` → `92f97ae5` after run.
 
@@ -55,10 +57,13 @@
 
 ## Main Branch CI
 
-**GREEN at `dc359054`**. All required workflows (Data/Quality/Security/Context) pass.
+**GREEN at `d0295796`** (required workflows Data/Quality/Security/Context). Test workflow IN_PROGRESS at run-63 cut time, non-blocking per run-62 pattern. publish-macos.yml FAILURE is the known outpost cdhash carry-forward.
+
+**Earlier**: GREEN at `dc359054`. All required workflows (Data/Quality/Security/Context) pass.
 
 ## Releases
 
+- **2026-05-19 (Run 63)**: 1 package cut. libeval@v0.1.42 (pre-1.0 patch absorbing PR #1027 feat). **npm 1/1 SUCCESS** (run 26080072981). User-routed off-cycle after PR #1027 merge. Cross-workspace dep gear ^0.1.27 floor accepts 0.1.42 with no cascading bump.
 - **2026-05-19 (Run 62)**: 10 packages cut. Libraries: libtelemetry@v0.1.42 + libutil@v0.1.81 + libsyntheticgen@v0.1.22 + libsyntheticprose@v0.1.27 + libresource@v0.1.112 + libgraph@v0.1.72→v0.1.73 (recovery) + libvector@v0.1.91→v0.1.92 (recovery). Services: svcgraph@v0.1.70 + svctrace@v0.1.43→v0.1.44 (recovery) + svcvector@v0.1.123→v0.1.124 (recovery). **npm 10/10 SUCCESS** (6 first-pass + 4 recovery). 4 stranded tags retained from first pass (libgraph@v0.1.72, libvector@v0.1.91, svctrace@v0.1.43, svcvector@v0.1.123) per protocol. Race cause: smoke test resolves deps from npm before its own publish step lands; parallel sibling publishes lose the race.
 - **2026-05-18 (Run 61)**: 6 packages cut. landmark@v0.1.19 + summit@v0.1.21 + guide@v0.1.41 + outpost@v3.0.4 + map@v0.15.48 + pathway@v0.25.60. **npm 6/6 SUCCESS**. Brew: landmark+summit+guide+map ✓; outpost brew FAIL (cdhash carry-forward); pathway brew FAIL (`@forwardimpact/map` bundle-resolution regression, unchanged from run-59).
 - **2026-05-18 (Run 59)**: 5 packages cut. libskill@v5.4.0 (minor) + map@v0.15.47 + pathway@v0.25.59 + landmark@v0.1.18 + svcmap@v0.1.2. **npm 5/5 SUCCESS**. Brew: landmark+map ✓, **pathway brew FAIL** (`@forwardimpact/map` missing from bundle — regression vs run-54 pathway@v0.25.57 success).
@@ -71,7 +76,7 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-62: 10 (6 first-pass + 4 recovery)**; run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-63: 1**; run-62: 10 (6 first-pass + 4 recovery); run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-62: 0**; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5); `approvals_recorded_per_run` (**run-62: 0**; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
