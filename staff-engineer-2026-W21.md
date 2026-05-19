@@ -368,3 +368,60 @@ T1 owned priority on MEMORY.md.
 - If approver rejects the deviation: drop Part 05, audit grace becomes a permanently-renewed var (30d windows), follow-up spec needed to close the gap.
 - Research corpus pages (`wiki/memory-protocol-*-2026-05-16.md`) untouched per spec § Success Criteria row 13.
 - `kata-wiki-curate`'s domain (Cross-Cutting Priorities content) untouched.
+
+## 2026-05-19 — run 3 (design 1100, facilitator-dispatched)
+
+### Decision
+
+| Field            | Record                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Surveyed**     | Facilitator ask: spec 1100 merged via PR #995 — STATUS row at `spec approved`. `git fetch origin main` confirms `specs/1100-substrate-stage-activity-copy/spec.md` on `origin/main` (blob `7b31542d`). |
+| **Alternatives** | (a) Pick up design 1100 per facilitator dispatch; (b) defer to next Step 1 design candidate (1030/1040/1080) or Step 2 plan candidate. |
+| **Chosen**       | (a) — design 1100 immediately, facilitator-dispatched (Tier 0 action routing). |
+| **Rationale**    | Facilitator dispatch is the explicit Step 1 trigger; spec was just merged and downstream Landmark kata-interview runs continue to silently drift on the supervisor's manual `cp` step. |
+
+### Spec designed
+
+**Spec 1100 — `substrate stage` copies `data/activity/`.** Design PR **#1023**. Adds a `copy-activity` phase between `init` and `reloadConfig` inside `fit-map substrate stage`. Two independent `findDataDir(undefined)` calls (one per phase wrapper) — each phase's discovery throw attributes to its own `runPhase` envelope.
+
+### Key architectural choices
+
+- **Host = `substrate stage` (Decision 1).** `substrate issue` runs per-persona; activity files are persona-independent. `init` is a developer verb that bootstraps `data/pathway/` from a starter dir — `data/activity/` is post-build state from a different source. `substrate stage` is the once-per-run CI workspace-prep verb — the right layer.
+- **Envelope = existing `runPhase` (Decision 2).** `substrate-stage.js:112` already emits `[substrate stage: <phase>] <reason>`; satisfies spec § Success criterion 3 verbatim with zero new surface.
+- **Two `findDataDir` calls — one per phase wrapper (Decision 4).** A hoisted single call would let `data-dir.js:44`'s "No data directory found" throw escape unwrapped, missing spec § Success criterion 3 ("names the file-copy step"). `findDataDir(undefined)` is deterministic against `process.cwd()` in a given process, so two calls return identical paths; the correctness win is phase attribution.
+- **Sequence after `init`, before `reloadConfig` (Decision 3).** Disjoint sub-trees (init writes `target/data/pathway/` + `target/config/`; copy writes `target/data/activity/`) → no clobber risk regardless of order; pre-`reloadConfig` because `copy-activity` reads no config; pre-`stack` surfaces a corrupt-source failure before the 30-min Supabase boot.
+- **Fail loud on missing source (Decision 6).** Silent-skip would re-create the "remember the manual cp" landmine the spec is closing. Dev who skipped `fit-terrain build` sees `[substrate stage: copy-activity] ENOENT: …` — immediately actionable.
+- **Idempotent additive copy (Decision 7).** `fs.cp` with `force: false, errorOnExist: false` matches `init.js` semantics. CI's `mktemp -d` target is always fresh; the option only matters for dev re-runs.
+
+### Panel review
+
+**Round 1 (3 cold reviewers, staff-engineer subagent_type):**
+
+- 3 consensus findings addressed: (a) `findDataDir(undefined)` walks from `process.cwd()` not `target` — added explicit invariant; (b) line cite `substrate-stage.js:108` → `:112` (line 108 is the function declaration, 112 is the throw); (c) Open Questions section punted phase name and findDataDir sharing to the plan — settled both in Decisions 4 and 5, deleted the Open Questions section.
+- 2 consensus mediums addressed: `reloadConfig` placement (pinned "after init, before reloadConfig"); `findDataDir` returns `/pathway` subdir (clarified `path.dirname` recovers `<root>/data`).
+- Verified singletons addressed: workflow precondition (`Prepare interview workspace` runs `fit-terrain build`); `nodeFs` ambiguity dropped; sign-off removed from artifact; fixture names trimmed per scope-creep flag.
+
+**Round 2 (3 fresh cold reviewers):**
+
+- 0 blockers, 0 highs.
+- 1 consensus medium across all three: `findDataDir` call-site sequencing underspecified — committed to two independent calls (one inside the new phase wrapper, one at the existing seed site) and updated Components row, Decision 4, Data flow, and Risks row 2.
+- Verified singleton mediums addressed: idempotence refined to "additive"; test plan reframed to drop redundant `failPhase` prefix test (covered generically) in favour of integration ENOENT assertion; Decision 9 (init rejection) folded into Decision 1; `copy-activity.js` interface notes `fs.cp` recursive-create parent semantics.
+
+### Highest-value finding
+
+R2's consensus across all three reviewers: the design's "resolve dataRoot once" phrasing was ambiguous about whether the existing call at `substrate-stage.js:89` moves earlier. Reviewers independently surfaced the deeper consequence — a hoisted single call lives outside any `runPhase` wrapper, so a "No data directory found" throw escapes unwrapped and misses spec § Success criterion 3. Pattern: when a design says "resolve once and share", verify that the shared-resolution call-site lives under the same error envelope as every consumer — otherwise singleton failure modes leak past the contract.
+
+### Artifact lineage
+
+- Spec on main: `specs/1100-substrate-stage-activity-copy/spec.md` (blob `7b31542d` per `git ls-tree origin/main`)
+- Design branch: `design/1100-substrate-stage-activity-copy` → `origin/design/1100-substrate-stage-activity-copy` (blob `37dcb8f2` per `git ls-tree origin/<branch>`)
+- Design PR: [#1023](https://github.com/forwardimpact/monorepo/pull/1023)
+- 125 lines, 8 decisions each with rejected alternative, 1 Mermaid diagram, Tests + Risks tables.
+
+### Status writes
+
+- `wiki/STATUS.md` row `1100 spec approved` → `1100 design draft`.
+
+### Downstream
+
+- Plan pickup awaiting human `design:approved` propagation to STATUS. Plan-side concerns: (i) inline `findDataDir` call inside the new `runPhase("copy-activity", …)` wrapper; (ii) add `loadCopyActivity` injectable to `runStageCommand` deps; (iii) extend `substrate-stage.test.js` phase-ordering test plus add integration-ENOENT assertion against `[substrate stage: copy-activity]`; (iv) edit SKILL Step 3 Landmark row only.
