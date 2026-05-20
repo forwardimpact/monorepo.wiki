@@ -128,9 +128,9 @@ updated in place.
 1110	spec	cancelled
 1120	plan	implemented
 1130	spec	draft
-1140	plan	approved
+1140	plan	implemented
 1150	plan	draft
 1160	spec	draft
 1180	spec	draft
-1190	spec	draft
+1190	spec	approved
 ```
