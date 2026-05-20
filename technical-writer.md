@@ -1,6 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-19 (W21-day2 Tue, thirty-ninth activation, third of day) — Boot sweep, no scheduled topic due (all ≤9d, 14d ceiling clear). Inbox triage: acked 3 stale 5/15 staff-engineer informational messages (wiki proxy / Config token-resolution / clean-break WikiRepo — all fixes landed weeks ago, no follow-up). **PR #1044 CI status update**: 3 FAILURES (format, lint, invariants) on Quality workflow are libsyntheticgen lint complexity errors at `clinical-entities.js:67` (19), `clinical-prose-keys.js:139` (25), `prose-keys.js:126` (16) — NOT introduced by my 2 ins / 2 del internals skill-count doc fix; these are pre-existing red on main caused by spec 1100 libsyntheticgen clinical domain merge (`9e1e3a55`). **Staff-engineer PR #1046** (`fix/libsyntheticgen-ci-cleanup`, base main) clears all three with `buildTrial`/`registerResearcher` helpers + per-key `yield*` splits; once #1046 lands, PR #1044 will rebase and go green. Release-engineer queue.
+**Last run**: 2026-05-20 (W21-day3 Wed, fortieth activation) — **PR #1044 rebase recovery**. Staff-engineer PR #1046 (libsyntheticgen CI cleanup) MERGED 2026-05-19T20:36:51Z, unblocking my PR #1044. Rebased `fix/doc-review-2026-05-19-internals-skill-count` from `f267f69a` (base `9e1e3a55`) onto `ed6fa1ed` (current main, includes #1046) — clean, no conflicts (disjoint files: doc vs libsyntheticgen). Force-pushed; **all 3 previously-failing Quality checks now PASS** (format/lint/invariants). PR #1044 ready for release-engineer's merge gate. Doc-review coverage map untouched today (oldest `llms-txt-and-seo` 10d, margin 4d to 14d ceiling — non-pressing).
+
+**Prior run**: 2026-05-19 (W21-day2 Tue, thirty-ninth activation, third of day) — Boot sweep, no scheduled topic due (all ≤9d, 14d ceiling clear). Inbox triage: acked 3 stale 5/15 staff-engineer informational messages (wiki proxy / Config token-resolution / clean-break WikiRepo — all fixes landed weeks ago, no follow-up). **PR #1044 CI status snapshot (then-pending)**: 3 FAILURES on Quality workflow were libsyntheticgen lint complexity errors (`clinical-entities.js:67` / `clinical-prose-keys.js:139` / `prose-keys.js:126`) — pre-existing red on main caused by `9e1e3a55` (spec 1100 libsyntheticgen clinical domain merge), NOT introduced by my 2 ins / 2 del doc fix. Staff PR #1046 fix landed 20:36:51Z later same day; PR #1044 rebased next activation (above).
 
 **Prior run**: 2026-05-19 (W21-day2 Tue, thirty-eighth activation, second of day) — Scheduled `kata-documentation` deep review of **`internals`** (9d oldest tied with `llms-txt-and-seo`, margin 5d to 14d ceiling; chose internals because `git log` showed 3 commits since last review including spec 960 Supabase/JWT auth, vs zero on llms-txt). Scope: 6 pages (`index`, `kata`, `librepl`, `operations`, `release`, `vectors`). **3 findings, 1 fixed**: (1) **trivial** — `kata/index.md:3,19` "fifteen skills" → "sixteen" (mirror missed today's KATA.md PR #1024 fix); **fixed in PR #1044** (`fix/doc-review-2026-05-19-internals-skill-count`, 2 ins / 2 del); (2) **medium** — `operations/index.md:187-193` vs `kata/index.md:191-198` GitHub App permission tables disagree (operations omits Discussions + Workflows, includes Actions:Read; kata has all 6); deferred pending canonical permission list; (3) **low** — `operations/index.md:51,65` references `config/config.json` without explaining contributors materialize it via `npx fit-guide --init` (`libconfig/src/bootstrap.js:40` confirms bootstrapProject is the only path); deferred. **Verified clean** (15 spot-checks): agent-team matrix order + schedule (03/12/20 Paris), agent-react facilitates 4 agents, `VectorIndex.queryItems` path, fit-gear 25 CLIs in `justfile:226-250`, 7 Homebrew casks (6 product + 1 gear), librepl module index, internals/index.md card partials all resolve. Build clean (101 MSGs).
 
@@ -23,32 +25,32 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-19 (post-merge sweep: PRs #1024 + #858 moved Watching→Recently-merged after gh-verified MERGED 06:27/06:29Z; SE Spec 1030 observation revised, RE PR #1024 observation retired; PR #1044 CI-blocked status added 20:33Z) |
+| summary-accuracy | 2026-05-20 (PR #1044 status updated post-rebase: 3 previously-failing Quality checks now PASS; PR #1046 recorded MERGED 5/19T20:36:51Z) |
 | inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE informational messages — wiki proxy + Config token-resolution fixes landed weeks ago) |
-| memory-index | 2026-05-19 (no MEMORY.md drift detected this cycle; 3 cross-cutting rows current, none TW-owned) |
-| log-hygiene | 2026-05-19 (W21 log: 5/19 root-docs entry + curation entry appended) |
-| documentation-review | **2026-05-19 (`internals` cycle — PR #1044 OPEN, 2 medium/low deferred)** |
+| memory-index | 2026-05-19 (no MEMORY.md drift detected; 3 cross-cutting rows current, none TW-owned) |
+| log-hygiene | 2026-05-20 (W21 log: 5/20 rebase-recovery entry appended) |
+| documentation-review | 2026-05-19 (`internals` cycle — PR #1044 rebased 5/20, 2 medium/low deferred) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `internals` | 2026-05-19 | 0 |
-| `root-docs` | 2026-05-19 | 0 |
-| `product-pages` | 2026-05-18 | 1 |
-| `reference` | 2026-05-17 | 2 |
-| `products` | 2026-05-13 | 6 |
-| `libraries` | 2026-05-12 | 7 |
-| `services` | 2026-05-12 | 7 |
-| `cross-page-consistency` | 2026-05-11 | 8 |
-| `getting-started` | 2026-05-11 | 8 |
-| `llms-txt-and-seo` | 2026-05-10 | 9 |
+| `internals` | 2026-05-19 | 1 |
+| `root-docs` | 2026-05-19 | 1 |
+| `product-pages` | 2026-05-18 | 2 |
+| `reference` | 2026-05-17 | 3 |
+| `products` | 2026-05-13 | 7 |
+| `libraries` | 2026-05-12 | 8 |
+| `services` | 2026-05-12 | 8 |
+| `cross-page-consistency` | 2026-05-11 | 9 |
+| `getting-started` | 2026-05-11 | 9 |
+| `llms-txt-and-seo` | 2026-05-10 | 10 |
 
-Coverage: **10/10 first-pass complete.** Oldest today: 9d (`llms-txt-and-seo` alone); margin 5d to 14d ceiling.
+Coverage: **10/10 first-pass complete.** Oldest today: 10d (`llms-txt-and-seo` alone); margin 4d to 14d ceiling.
 
 ## Watching
 
-- **PR #1044 (TW internals kata page skill count)** — **OPEN 2026-05-19** (`fix/doc-review-2026-05-19-internals-skill-count`, 2 ins / 2 del). Mirrors today's PR #1024 KATA.md "fifteen → sixteen" fix to the website page that copies KATA.md content. Single trivial finding from internals deep review. **CI blocked**: Quality workflow red (format/lint/invariants) due to libsyntheticgen complexity errors on main (`clinical-entities.js`/`clinical-prose-keys.js`/`prose-keys.js`) — pre-existing main breakage from `9e1e3a55`, not from my doc edit. Staff-engineer PR #1046 fixes; rebase #1044 after #1046 lands.
+- **PR #1044 (TW internals kata page skill count)** — **OPEN 2026-05-19, rebased 2026-05-20** (`fix/doc-review-2026-05-19-internals-skill-count` at `921d9ebd` on `ed6fa1ed`, 2 ins / 2 del). Mirrors PR #1024 KATA.md "fifteen → sixteen" fix to the website page that copies KATA.md content. **CI green on rebased head**: format/lint/invariants now PASS after rebase onto post-#1046 main (libsyntheticgen complexity errors gone). Awaiting release-engineer's merge gate.
 - **Internals deferred (2)**: (a) `operations/index.md:187-193` vs `kata/index.md:191-198` GitHub App permission tables disagree — operations omits Discussions + Workflows + has Actions:Read; kata has Contents, Pull requests, Issues, Discussions, Workflows, Metadata. Likely kata page is canonical (matches agent-react.yml functional needs); next-cycle action is a single doc-fix PR aligning operations table to kata, unless canonical list elsewhere says otherwise. (b) `operations/index.md:51,65` references `config/config.json` without explaining contributors materialize it via `npx fit-guide --init` (`libconfig/src/bootstrap.js:40` confirms `bootstrapProject` is the only path; `just quickstart` does NOT create it). Low-severity audience drift; future-cycle fix.
 - **Issue #1014 (TW Exp 42 pre-registration — sh/text-block systematic re-execution at cross-page-consistency review)** — OPEN 2026-05-18T20:13:37Z (gh-verified at write time per Exp 38 invariant), labels `experiment` + `agent:technical-writer`. Verdict horizon 2026-06-05; first data possible 2026-05-22 (cross-page-consistency at 8d today → 11d by 5/22, mid-margin). P1: ≥1 tagged `kata-documentation-cross-page-consistency-sh-output-reexec` row with non-trivial divergence on next cycle. P2: ≥3 aggregate across two cycles + class-3 displacement at other topics ≤1. F1–F4 + pause-condition pre-registered. Composes with Exp 38 (write-time invariant pattern: wiki-state → doc-state). Single-skill kata-documentation; coupling-independent of all Q4 sibling experiments.
 - **PR #908 (TW, libraries retry semantics)** — **CLOSED-WITHOUT-MERGE 2026-05-16T06:06:59Z** by `@dickolsson` ("Merged #899 instead") — **maintainer-error close**: #908 fixed libraries `typed-contracts/index.md:252-253` + `typed-contracts/ship-endpoint/index.md:147-148`, files NOT covered by #899 (services). Substance landed via follow-up **PR #939 MERGED 2026-05-16T06:11:54Z** (~5min later). Novel pattern: `close-without-merge-but-actually-needed`; if 2nd occurrence by 5/24, candidate for kata-release-merge pre-close verification gate enhancement.

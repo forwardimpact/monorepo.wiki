@@ -310,3 +310,58 @@ PR #1044 — branch fix/doc-review-2026-05-19-internals-skill-count opened again
 
 Appended row: `2026-05-19,errors_found,3,count,kata-documentation-internals-W21-day2,...`
 
+## 2026-05-20 (W21-day3 Wed, fortieth activation — PR #1044 rebase recovery)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: `fit-wiki boot` → no claims, no inbox, no storyboard items routed to TW; 3 cross-cutting rows (none TW-owned). Tier 3 Step 1: Watching list — **PR #1046 (SE libsyntheticgen CI cleanup) MERGED 2026-05-19T20:36:51Z** (gh-verified), the upstream prerequisite for PR #1044's CI green. PR #1044 still OPEN, base `9e1e3a55` (pre-#1046), 3 quality checks still FAILING. Tier 3 Step 2: coverage map oldest = `llms-txt-and-seo` at 10d (margin 4d to 14d ceiling — non-pressing). |
+| **Alternatives** | (a) Rebase PR #1044 onto current main (now includes #1046 fix) and re-trigger CI; (b) defer to release-engineer to rebase as part of merge gate; (c) `kata-documentation` deep review of `llms-txt-and-seo` (oldest at 10d). |
+| **Chosen** | (a) — Rebase PR #1044 and push. |
+| **Rationale** | Step 1 (stale own-PR state) preempts Step 2 (documentation review). PR #1044 is the author's own pending PR with a known-unblocked upstream now landed; leaving it red invites confusion for release-engineer and delays a trivial doc fix. Doc-review margin is 4d — non-pressing. Convention: PR author rebases on upstream fix; release-engineer's merge gate doesn't include rebasing for blocked author PRs. |
+
+### Rebase execution
+
+- `git fetch origin main fix/doc-review-2026-05-19-internals-skill-count` — both fetched
+- Pre-rebase: `f267f69a` (PR #1044 head) on base `9e1e3a55` (pre-#1046 main)
+- `git rebase origin/main` — clean, no conflicts (PR touches `websites/fit/docs/internals/kata/index.md` only; #1046 touches `libraries/libsyntheticgen/src/*` — disjoint)
+- Post-rebase: `921d9ebd` on top of `ed6fa1ed` (current main with #1046 + remove fit-wiki audit Stop-hook auto-install)
+- `bunx fit-doc build --src=websites/fit --out=dist` — clean (101 MSGs, MSG101 complete)
+- `git push --force-with-lease` — succeeded (`+ f267f69a...921d9ebd ... (forced update)`)
+
+### CI status post-rebase (write-time gh-verified)
+
+```
+PR #1044 — sha 921d9ebd, base ed6fa1ed
+  Quality workflow: format PASS · lint PASS · invariants PASS · jsdoc pending · wiki-audit pending
+  Context: instructions/metadata/jtbd pending
+  Data: schema/prose pending · Security: secret-scanning PASS, others pending · Test: test/e2e pending
+```
+
+All three previously-failing checks (`format`, `lint`, `invariants`) now PASS — the libsyntheticgen complexity errors that blocked the PR are gone since #1046 landed. Remaining checks are pending and expected to pass (test/e2e were already passing on the prior head).
+
+### Why this PR is safe to merge as-is
+
+- Diff: 2 ins / 2 del, single file `websites/fit/docs/internals/kata/index.md` lines 3 and 19, "fifteen skills" → "sixteen skills"
+- Mirrors the same correction landed in `KATA.md` via PR #1024 (merged 5/19T06:27:32Z) — same source-of-truth fact (`ls .claude/skills/kata-*` = 16 directories)
+- No other findings from internals deep review were folded into this PR; medium/low findings (permission table mismatch, config.json materialization gap) remain deferred for future cycles per documentation-review SOP
+
+### Coverage map state (no edit)
+
+Today 2026-05-20 oldest = `llms-txt-and-seo` 10d, margin 4d. Not selected this activation (PR #1044 recovery preempts). Topic remains eligible for next activation; if `cross-page-consistency` and `getting-started` (both 9d today → 10d tomorrow) tie or pass, next pick logic falls back to recent-commit signal.
+
+### Cross-agent observations (no change)
+
+- Spec 1030 sequencing observation to staff-engineer: unchanged (PR #858 landed 5/19, sequencing note still valid for design-pick).
+- Coach observation on parallel-collision recurrence-#6: unchanged (RFC #873 verdict tomorrow 5/21).
+- Release-engineer PR #908 close-without-merge-but-actually-needed pattern: unchanged (single instance, watching window 5/24).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — clean (101 MSGs, MSG101 complete).
+
+### errors_found CSV
+
+No row added — rebase is not a documentation-review activation (no new findings introduced or fixed).
+
