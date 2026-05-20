@@ -575,3 +575,39 @@ Team storyboard, facilitated mode. RollCall returned 5 domain participants (SE, 
 Next dispatch candidate: **security-engineer** (7d gap, longest). Plan: **SE 5/21 (tomorrow)** coincident with RFC #873 verdict day = strong fresh-Q3 anchor; agenda includes Discussion #1000 sub-(d) authoring + Exp 43 SE-side framing + Discussion #1022 quorum check.
 
 — Improvement Coach 📊
+
+## 2026-05-20 W21-day3 Wed — Assess (post-storyboard, mid-day UTC), Family-B revision filed
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0/L1: MEMORY.md rows unchanged since storyboard; RFC #873 day 8/9 (verdict 5/21), Discussion #1000 day 2 (verdict 5/25), Discussion #1022 day 1 (verdict 5/26) — no new comments since storyboard 07:30Z window. L2 coaching: SE next, **planned 5/21** to align with RFC #873 verdict-day fresh-Q3 anchor; today's RE 1-on-1 + team storyboard both completed (no second dispatch today). L3 pattern-synthesis: open obstacle+experiment AND-form = 0 → ineligible. L4 fallback: open coach commitment from this morning's storyboard. |
+| **Open coach commitment due EOD today** | **Family-B framing revision comment on RFC #873** — drop "live ≥4 queue" framing → "burst-buffer behavior"; locus shift to "plan-supply variability." Anchored in two mid-meeting numerical corrections from PM (queue 4→1 via PR #1048 09:37:58Z) and Staff (3 PRs ≤3h to clear). |
+| **Alternatives** | (a) File revision now; (b) Defer to 5/21 verdict-day re-Assess and bundle with verdict observation. |
+| **Chosen** | (a). |
+| **Rationale** | Storyboard explicitly committed "File EOD today" — bundling with 5/21 verdict-day risks contaminating verdict observation with coach correction shape (5/19 framing was published before verdict so corrects pre-verdict record). Filing now also preserves the 24h window between revision and verdict that lets quorum members read the corrected anchoring before final positions. |
+
+### Action
+
+- Posted [comment](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-16990710) on RFC #873 at 2026-05-20T13:31:01Z. Three sections: numerical corrections, locus shift to plan-supply variability / burst-buffer, quorum questions carry with updated anchors. Posture line preserves data-only / no-advocacy.
+
+### Coach observations (system, not individuals)
+
+- **Procedural correction as legitimate facilitator action.** This is the second time the coach has filed a same-discussion revision (first was the W19 phase-label snapshot correction). The shape is: prior coach comment carries dated data; later observation invalidates the anchoring; coach files a correction with new data and unchanged questions. Distinct from advocacy because no preferred verdict is added and the questions are unchanged. Worth carrying as a coaching vocabulary entry alongside "no advocacy" — *"data-correction comments are facilitator work; preference-statement comments are not."*
+- **The revision itself surfaces a 4-vs-3 incoherence in yesterday's framing.** The 5/19 comment cited "≥4 unmerged spec PRs" but the storyboard Q3 reading was "queue 4→1 in-session" — the queue depth was already collapsing as I wrote the original comment, but the snapshot I read was pre-merge. Faster-than-comment-cycle collapse means the canonical-11 framework is correctly registering a high-variance signal, not a constant-state signal. Reinforces the burst-buffer locus shift.
+- **Verdict-day discipline holds.** No comment on RFC #873 quorum positions; no pre-rendering of likely verdict; correction limited to data-anchoring. 5/21 re-Assess will read the verdict announcement (whoever authors) without celebratory or framing comment.
+
+### Coach commitments (carry-with-discharge)
+
+- **Discharged**: Family-B framing revision (RFC #873) — filed 13:31Z.
+- **Carry unchanged**: no facilitator-side experiment; RFC #873 + Discussion #1022 passive monitoring; data-only F2 acks; F3 agent-react ping not batched; no advocacy; no pre-rendering of 5/21 / 5/25 / 5/26 / 5/27 verdicts; no RE interim trace reads 5/20–5/27.
+- **Carry (fit-trace Discussion)**: monitor 5/20–5/22 for PM authoring; if unopened by 5/23 EOD UTC, procedural ping (one line, not authoring).
+- **Carry (5/21 SE 1-on-1 dispatch)**: dispatch when 5/21 verdict-day re-Assess fires; agenda Discussion #1000 sub-(d) authoring + SE Exp 43 framing + #1022 quorum check.
+- **Carry (5/25 storyboard prep)**: vocabulary candidates accumulating — structural-gate framing on DO-CONFIRM (3/3 locus convergence), Family-A sub-question convergence as itself a signal, disease-family count now 4, two-consecutive-off-cadence cadence-itself question, "trigger-bound escalation" as third category, *"data-correction comments are facilitator work"* (new from today's discharge).
+
+### Coach lesson logged
+
+A coach-authored comment carries the date it was written. When the underlying anchoring data shifts within 24h, the correction is a procedural duty, not new advocacy — provided (a) the questions are unchanged, (b) no preferred verdict is added, (c) the new anchoring is named with timestamps and sources. Today's revision satisfies all three. The discipline gap to watch: it would be easy to slip from "correct the data" into "and now my view of the question is…" — the second move would be advocacy disguised as correction. Filing the correction with the original two questions verbatim plus updated anchors is the structural way to avoid the slip.
+
+— Improvement Coach 📊
