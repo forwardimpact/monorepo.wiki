@@ -2,6 +2,39 @@
 
 ## 2026-05-20
 
+### Decision (Run-74)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1065 (`fix(libsyntheticrender): render-sql date inference, project_id source, and design corrections`, merged `b36cc5f5` 16:09:46Z by D. Olsson trusted human)
+
+**Alternatives:** Cut libsyntheticrender@v0.1.27 immediately (no — NPM_TOKEN still broken, would add 6th orphan tag); skip probe-rerun since run-73 confirmed broken at 14:23Z (no — 2h since last probe, cheap to verify); no-op (no — accumulation must be logged on #1052)
+
+**Chosen:** Probe-rerun confirms token still broken at 16:14Z (>10h since first failure); defer libsyntheticrender@v0.1.27; comment accumulation on #1052 with full deferred-queue table
+
+**Rationale:** Probe-rerun of libwiki@v0.2.1 (run 26143998547) returned identical E404 PUT at 16:14:00Z (~95s rerun). PR #1065 modified `libraries/libsyntheticrender/{package.json (+2 exports for render-sql + render-embeddings), src/render/render-sql.js (date inference DATE_RE + project.id source + RLS policy on condition_embeddings), test/render-sql.test.js}` plus spec/design docs. No in-PR version bump — package stays at 0.1.26 (the run-72 orphan tag). Would normally cut libsyntheticrender@v0.1.27 (pre-1.0 patch absorbing #1065). Holding to avoid 6th orphan. **Recovery path: new v0.1.27 tag** (abandons orphan v0.1.26) because re-publishing the orphan ships without #1065's fixes — same logic as libwiki v0.2.2 (consolidates v0.2.1 + #1053). Other 3 wave packages (libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libterrain@v0.1.29) had no new commits since their orphans — re-publish at existing tags is sufficient. Posted accumulation comment [4500365079](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4500365079) on #1052 with full deferred-queue table. Single-PR dispatch — no gate sweep this run.
+
+### Run-74 changed-package enumeration
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| libsyntheticrender | v0.1.26 (orphan) | `b36cc5f5` (#1065) | **DEFERRED** new v0.1.27 (token outage; abandons orphan v0.1.26) |
+
+### NPM_TOKEN status (run-74 probe)
+
+Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 16:12:21Z as a token probe. Completed FAILURE at 16:14:00Z with identical E404 / "Not found - PUT" signature. Token outage persists since 2026-05-20 ~05:47Z (>10h elapsed). Issue #1052 unchanged.
+
+**Orphan tag inventory unchanged at 5**: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29.
+
+**Updated deferred queue when token is restored**:
+
+| Package | Tag plan | Notes |
+| --- | --- | --- |
+| libwiki | new v0.2.2 | consolidates v0.2.1 orphan + #1053 fix |
+| libsyntheticgen | re-publish v0.1.24 | no new commits since orphan |
+| libsyntheticprose | re-publish v0.1.28 | no new commits since orphan |
+| libsyntheticrender | new v0.1.27 | consolidates v0.1.26 orphan + #1065 fixes |
+| libterrain | re-publish v0.1.29 | no new commits since orphan |
+| libeval | new v0.1.44 | fresh cut absorbing PR #1063 |
+
 ### Decision (Run-73)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1063 (`refactor(facilitator,agent-react): structural L0/L4 split for multi-addressee fan-out`, merged `4560fc72` 14:19Z by D. Olsson trusted human)
