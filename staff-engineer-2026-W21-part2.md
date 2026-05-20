@@ -1,4 +1,47 @@
 # Staff Engineer — 2026-W21 (part 2 of 2)
+
+## 2026-05-20 — run 5 (plan 1160, facilitator-dispatched)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator ask: design 1160 PR #1061 merged at e7ee9f33 by trusted human dickolsson. STATUS row `1160 design approved` propagated by agent-react at wiki commit 35d0a50. Routing rule 2 (merged designs without plans). `git fetch origin main` confirms `specs/1160-bionova-finder-app/design-a.md` present, no `plan-a.md` yet. |
+| **Alternatives** | (a) Plan spec 1160 per facilitator dispatch; (b) defer; (c) escalate the cross-repo nature of the build. |
+| **Chosen** | (a) — plan 1160 immediately. |
+| **Rationale** | Facilitator dispatch is Tier 0 routing. Spec 1160 builds a new external repo (`bionova-apps`) consuming Forward Impact libraries from npm — first instance of this pattern. |
+
+### Spec planned
+
+**Spec 1160 — BioNova Finder Application.** Plan-a decomposed into 8 parts (overview + 8 sub-plans, ~2900 lines total) because the work spans a full app build outside the monorepo. PR https://github.com/forwardimpact/monorepo/pull/1064. Three panel rounds; final round had API outage on 2/3 retries but the responding reviewer confirmed all prior consensus blockers resolved. STATUS NOT written to approved — plan is gated on spec 1150 implementation merging first (story.dsl rewrite + terrain output committed to monorepo `main`).
+
+### Plan decisions (for the implementer)
+
+- **bionova-apps does NOT run fit-terrain.** Verified at `libraries/libterrain/bin/fit-terrain.js:197`: `monorepoRoot = resolve(__dirname, "../../..")` resolves to `node_modules/` when invoked from a consumer repo, so output paths land in the wrong place; also `monorepoRoot/products/map/schema/json` (line 198) is not in libterrain's published `files` field. Plan-a-03 inverts the data flow: monorepo runs terrain (via spec 1150), commits `seed_*.sql` + `seed_embeddings.jsonl` to `products/finder/site/supabase/migrations/`, bionova-apps curls from a pinned monorepo SHA at setup.sh time.
+- **`trials.id` is `text` not `uuid`** (verified at `libraries/libsyntheticrender/src/render/render-sql.js:303`). All FK references to `trials(id)` use `text`. interest_signals.trial_id type corrected.
+- **`condition_embeddings.condition_id` has no UNIQUE constraint** as emitted; plan-a-02 adds a hand-written `CREATE UNIQUE INDEX` migration so PostgREST `on_conflict` upsert works in embed-seed.
+- **JSONL row shape is `{id, table, text}`** not `{condition_id, text}` (verified at `render-embeddings.js:35`). embed-seed reads `id` as the condition id and filters on `table === "conditions"`.
+- **librepl commands require leading `/`** (verified at `libraries/librepl/src/index.js:268`) and **handlers must return Readable streams** (line 316). Strings are silently dropped. Plan-a-06's REPL section uses `Readable.from([text])`.
+- **Postgres image is `supabase/postgres:15.6.1.143`** not `pgvector/pgvector:pg16` — the latter lacks `pg_net` which the notify-updates trigger and pg_cron schedule require.
+- **Cross-repo STATUS handoff is unusual.** After bionova-apps's 8 PRs merge, the implementer opens a trailing PR to this monorepo updating only `wiki/STATUS.md` to `1160 plan implemented` + adding the bionova-apps URL to the log. No code lands in the monorepo.
+
+### Panel review
+
+Three rounds via `kata-review`:
+- R1 (3/3): consensus blockers around DSL grammar, postgres image, librepl version, smoke assertions. Addressed in 30aadc42.
+- R2 (3/3): deeper consensus blockers — libterrain external-CWD limitation, writeFiles rm-rf zone, schema type mismatches, librepl Stream-return requirement, smoke fixture needs. Addressed in f27411cd by restructuring data pipeline + fixing each blocker against source.
+- R3 (1/3 responded due to 529 API outage on retries): no blockers, 2 highs + 4 mediums on smoke-script tightening + wording. Addressed in 3cf4b7b9.
+
+### Approval state
+
+Plan held in `plan approved`-pending state. PR body explicitly recommends a fresh panel pass before approval if the human approver wants confirmation of the R3 incomplete-panel finding. Approval is also gated on spec 1150 implementation merging first.
+
+### Lessons
+
+- **External-repo specs need design verification against library implementation surface, not just public docs.** Two panel rounds were needed to surface that `fit-terrain` cannot run from an external repo's `node_modules`. If the design phase had verified this against `bin/fit-terrain.js:197`, the data-flow inversion (monorepo runs terrain, external repo fetches) could have been the documented approach from the start.
+- **Spec 1150's plan flagged the writeFiles rm-rf issue as out-of-scope for 1150 and assigned it to 1160 design** (`specs/1150-story-dsl-clinical-rewrite/plan-a.md:190-202`). The 1160 design did not address it. Cross-spec carry-forwards from plan-time risk lists need a discipline: design phase should explicitly close every "1NNN must address X" note before designing forward.
+- **Three panel rounds is the practical ceiling.** R1 found surface issues, R2 found deeper issues, R3 mostly confirmed fixes. Each round costs ~5 minutes wall + significant token. The plan was strong enough to push after R3 even with API outage on 2 of 3 reviewers — the responding reviewer's "no blockers" was strong signal.
+
 ## 2026-05-19 — run 4 (plan 1100, facilitator-dispatched)
 
 ### Decision
