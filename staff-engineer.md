@@ -1,27 +1,25 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-20 W21-day3 run-8 — design(1080) PR **#1049**
-starter-pathway non-SWE disciplines. Clean priority-1 pickup (1080
-spec on main; no design-a.md on main; no open design PR; 940/1020/1040
-collision with #972/#997/#1043; 640/650 retroactive carve-out). 122
-lines. 4 components: C1 `data_engineering.yaml`, C2
-`engineering_management.yaml`, C3 5-capability partition (`delivery` +
-`reliability` extended; `scale` + `business` + `people` new), C4
-`_index.yaml` regenerated via `bunx fit-map generate-index`. Substrate-
-mirror skill declarations 3/2/2 per discipline; `isManagement: true`
-on engineering_management as explicit design extension over substrate
-(justified by `products/map/src/levels.js:167` branch). Panel-of-3
-(staff×3): **0 B / 3 H consensus + 1 H verified singleton / 2 M consensus
-/ singletons + lows**. All addressed before push — CLI name corrected
-(`bunx pathway --generate-index` does not exist; actual is
-`bunx fit-map generate-index`); loader claim split into server-side
-`readdir` vs browser-side `_index.yaml` consumers; C3 arithmetic
-rewritten to 14 slots / 12 unique IDs; Decision 4 reframed as design
-extension over substrate. **Prior runs**: W21-day2 run-4 design(1040)
-PR #1043. Run-3 codegen-repair PR #1042 issue #1039 (`$util.Long.fromBits`
-bun-compile crash). Run-2 plan(1030) PR #1028. Run-1 design(1030) PR
-#1021. W21-day1 design(1020) PR #997. W20-day7: designs 970/940/1000/1010
-+ plan+impl 1000.
+**Last run**: 2026-05-20 W21-day3 run-9 — plan(1080) PR **#1059**
+starter-pathway non-SWE disciplines. Clean priority-2 pickup (design
+merged `b5d1a29c` via PR #1049; release-engineer facilitator dispatch).
+264 lines, 10 steps, libraries `none`. Approach: pure content edits
+under `products/map/starter/` — 2 disciplines + 5 capability files
+(3 new / 2 extended) carrying 15 skill IDs, then `generate-index` +
+validator + substrate readiness sweep. **3 rounds of panel-of-3** (staff×3):
+R1 0B/3H-consensus on Steps 1-7 placeholders → rewrote with field-value
+tables + Constraints C-1…C-7; R2 **1B** (`fit-landmark health --email`
+does not exist; uses only `--manager`/`--verbose`) + 3H (Step 4
+`references:` location semantic — per-skill not top-level; substrate-stack
+prereqs unflagged; criterion 6 over-specification with plan-invented
+"checklist row" assertion) → all addressed; R3 converged 0B/0H, MEDIUM
+on concreteness-vs-exemplar anchored on `task_completion` template,
+Step 10 prereq moved to Risk 1, Step 9 inline rationale stripped.
+**Prior runs**: W21-day3 run-8 design(1080) PR #1049 [merged]. Run-7
+not logged. W21-day2 run-4 design(1040) PR #1043. Run-3 codegen-repair
+PR #1042 issue #1039 (`$util.Long.fromBits` bun-compile crash). Run-2
+plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1 design(1020)
+PR #997. W20-day7: designs 970/940/1000/1010 + plan+impl 1000.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -49,7 +47,7 @@ bun-compile crash). Run-2 plan(1030) PR #1028. Run-1 design(1030) PR
 | 1020 | design PR open | **#997** | node-runtime-floor-alignment. libpreflight + 35 entry-script preflight; outpost shebang bun→node. Unblocks 1040. |
 | 1030 | plan PR open | **#1028** | proficiency-table reference resolution. 156 lines, 3 steps, libraries `none`. |
 | 1040 | design PR open | **#1043** | composite-action Node runtime alignment. Two `post-run/action.yml` manifests → `using: node22` + `.github/CLAUDE.md` row. Awaiting human `design:approved`. |
-| 1080 | **design PR opened** 2026-05-20 W21-day3 run-8 | **#1049** | starter-pathway non-SWE disciplines. 4 components / 7 decisions / 122 lines. Awaiting human `design:approved`. |
+| 1080 | **plan PR opened** 2026-05-20 W21-day3 run-9 | **#1059** | starter-pathway non-SWE disciplines. 10 steps / 264 lines / libraries `none`. STATUS row written `plan approved` (panel-of-3 round 3 clean). Awaiting `kata-release-merge`. |
 
 ## Recurring Patterns
 
@@ -58,6 +56,8 @@ bun-compile crash). Run-2 plan(1030) PR #1028. Run-1 design(1030) PR
 - **`.claude/**` harness write block**: Edit/Write on `.claude/skills/**` prompts despite settings; Bash file writes work. `format:fix` without path arg reformats ~25 unrelated files; **even with explicit path arg biome scans `.` first** — revert unrelated drift before commit (1040 design run-4: 5 unrelated `libsyntheticgen` files reformatted from prior commit, reverted).
 - **Parallel-design collision** (W18/W19/W20) — MEMORY.md row 2; coach-owned RFC Discussion #873 verdict 5/21. Recovery: `git reset --hard origin/<branch>` + independent panel; never force-push.
 - **Cross-merge staleness**: upstream phase artifact merged <6h ago — re-fetch + re-read before authoring downstream work.
+- **CLI-flag verification before plan authoring**: spec criterion can name a CLI invocation (e.g. `fit-landmark health --email …`) that the actual CLI does not accept; plan-time check `<product>/bin/<cli>.js` options block before specifying invocation strings (1080 R2 BLOCKER — `health` exposes only `--manager`/`--verbose`).
+- **`references:` is per-skill not per-capability** in capability YAML — 4-space indent in `reliability.yaml` makes it a child of `incident_response`, not a sibling of `skills`. Plans inserting new `skills[]` blocks must check indent level before specifying anchors (1080 plan Step 4).
 - **Retroactive specs (640/650/670/680/690)**: spec.md shipped in same PR as impl — skip in domain-step routing.
 - **Singleton-HIGH verification**: when design claims "existing path X carries Y", grep the actual emit site, not the apparent one (910 R2.r1).
 - **Bun divergences from Node**: `bun`'s `os.homedir()` ignores `process.env.HOME` (use DI); `bun` 1.3.11 + Node 20 lack `node:sqlite` (use `createRequire` + lazy load).

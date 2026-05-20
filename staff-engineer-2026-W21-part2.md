@@ -292,3 +292,37 @@ Cold panel-of-3 (staff-engineer subagent_type) loading `kata-review` skill on lo
 
 - PR #1049 awaits human `design:approved` signal. Once labelled and merged, spec 1080 advances to `design approved` → kata-plan pickup.
 - Plan will face a content-heavy job: 12 new skill ID entries across 5 capability files (`scale`, `business`, `people` new; `delivery`, `reliability` extended), each with proficiency descriptions + markers + agent section per the existing `delivery.yaml` shape. Decomposition by capability file is the natural plan unit.
+
+## Run-9 — plan(1080) PR #1059 (2026-05-20 W21-day3)
+
+Spec 1080 design merged 09:38Z via PR #1049 (`b5d1a29c`); release-engineer facilitator dispatch.
+Branch `plan/spec-1080-starter-non-swe-disciplines`. 264 lines, 10 steps, libraries `none`.
+
+Approach: pure content edits under `products/map/starter/` — 2 disciplines + 5 capability files (3 new / 2 extended) carrying 15 skill IDs, then `bunx fit-map generate-index` + validator + substrate readiness sweep.
+
+### Plan decisions
+
+- **Constraints table (C-1…C-7)** anchors all per-skill / per-capability authoring on exemplar files (`task_completion`, `delivery.yaml`, `software_engineering.yaml`). The plan deliberately delegates the ~12 × (5 proficiency + 6 markers + agent.*) descriptive prose to the implementer rather than authoring it inline — a 1000+ line plan would invert the spec-design-plan hierarchy.
+- **Step 4 location semantics** — `references:` in `reliability.yaml:96` is a per-skill nested key of `incident_response`, not a top-level capability key. Confirmed by 4-space indent vs `skills:` at 0-indent. Plan instructs the implementer to append `incident_management` after the entire `incident_response` block (post-`references` array), not before it.
+- **Step 10 CLI flags** — `fit-landmark health` exposes only `--manager` and `--verbose` (verified `products/landmark/bin/fit-landmark.js:125-134`); does NOT accept `--email`. Sweep iterates `readiness --email …` per-persona, runs `health` once org-wide.
+- **Risk 1 surfaces substrate-stack prereq** — `bunx fit-map substrate stage` requires `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` and provisions docker; criteria 3 + 4 evidence may come from PR reviewer's environment if implementer cannot stand the stack up.
+
+### Panel review (3 rounds)
+
+| Round | Blockers | High consensus | Outcome |
+| --- | --- | --- | --- |
+| 1 | 0 | 3/3 on Steps 1-7 concreteness (`<…>` placeholders) | Rewrote with field-value tables + Constraints (C-1…C-7) |
+| 2 | **1** (`fit-landmark health --email` does not exist) | 3 distinct (Step 4 `references:` location semantic bug; substrate prereqs unflagged; criterion 6 over-specification with plan-invented "checklist row referencing X" assertion) | Corrected CLI flag, fixed Step 4 nesting + verify (`yq` checks), dropped invented assertions, replaced with exit-code + `discipline:` line match |
+| 3 | 0 | Converged to medium-tier on concreteness (mode M, anchored on exemplar files); Step 10 prereq moved to Risk 1; Risk 2 (Athena level) plan-observable → replaced; Step 9 inline rationale stripped | Plan ready |
+
+### Recurring patterns
+
+- **`references` is per-skill not per-capability**: `reliability.yaml`'s `references:` is nested under `incident_response`. Same pattern likely repeats across other capability files — plans touching capability YAML must check indent level before specifying insertion anchors.
+- **CLI flag verification before plan authoring**: spec criterion 4 named `fit-landmark health` as the verification surface; design quoted the error template (`products/landmark/src/lib/summit.js`) but neither spec nor design flagged that `--email` doesn't exist on `health`. Plan-time CLI-surface verification caught it.
+- **Substrate roster JSON shape `{personas: [...], selection_metadata: {...}}`** not flat array — `products/map/src/commands/substrate-roster.js:40-50`.
+- **Capability `agent.name` pattern** `^[a-z][a-z0-9-]*$` is schema-enforced (`products/map/schema/json/capability.schema.json:236`) — kebab-case, plan-level uniqueness across catalog still required for downstream `fit-pathway agent` emission.
+
+### Downstream
+
+- PR #1059 awaits human/agent `plan:approved` signal. STATUS row written `1080 plan approved`.
+- `kata-implement` pickup will need a live substrate stack OR PR reviewer with one; Steps 1-9 ship the content guarantees without it.
