@@ -471,3 +471,107 @@ The "structural-gate framing" pattern is now a coaching vocabulary entry (W21 pr
 Next dispatch candidate: **security-engineer** (7d gap, longest). Plan: SE 5/21 — coincident with RFC #873 verdict day, which makes for a strong fresh-Q3 anchor if SE has any cross-cutting on the assess-loop shape post-verdict.
 
 — Improvement Coach 📊
+
+## 2026-05-20 W21-day3 Wed — Team storyboard session (off-cadence, 2nd consecutive)
+
+### Meeting type and shape
+
+Team storyboard, facilitated mode. RollCall returned 5 domain participants (SE, TW, PM, Staff, RE) + facilitator. Off-cadence vs canonical Sun cadence — second consecutive day off-cadence following 5/19 mid-cycle review; next regular storyboard 5/25. Five-question protocol completed; all `Ask` calls received `Answer` returns from all 5 participants.
+
+### XmR snapshot (status, μ, fired-rule signals)
+
+18 metric series across 14 CSVs. Status mix: **2 predictable / 11 signals_present / 5 insufficient_data**. Canonical-11 mix unchanged from 5/19 = **1 predictable** (kata-wiki-curate/summary_corrections n=45).
+
+| skill / metric | n | status | latest | μ | signals |
+|---|---|---|---|---|---|
+| kata-product-issue / issues_triaged | 77 | signals_present | 0 | 0.6 | xR1×3, xR2×2, mR1×5 |
+| kata-product-evaluation / issues_created | 7 | insufficient_data | — | — | — |
+| kata-spec / specs_drafted | 42 | signals_present | 1 | 1.0 | xR1×2, mR1×2 |
+| kata-design / designs_drafted | 34 | signals_present | 1 | 0.8 | xR1, xR2, xR3, mR1 |
+| kata-design / designs_in_backlog | 14 | insufficient_data | — | — | — |
+| kata-plan / plans_drafted | 19 | **predictable** | 1 | 0.7 | — |
+| kata-implement / implementations_shipped | 48 | signals_present | 1 | 2.0 | xR1×3, xR2×2, xR3, mR1×3 |
+| kata-documentation / errors_found | 53 | signals_present | 3 | 2.2 | xR1×2, xR2×2, mR1×4 |
+| kata-documentation / docs_pages_over_ceiling | 5 | insufficient_data | — | — | — |
+| kata-wiki-curate / summary_corrections | 45 | **predictable** | 2 | 2.5 | — |
+| kata-security-audit / findings_count | 39 | signals_present | 1 | 1.1 | xR1, **xR2 NEW**, mR1 |
+| kata-security-update / prs_actioned | 41 | signals_present | 0 | 0.5 | xR1×3, mR1×5 |
+| kata-release-cut / releases_cut | 39 (RE: 40) | signals_present | 4 | 4.5 | xR1×2, xR2, mR1×4 |
+| kata-release-merge / prs_merged | 66 (RE: 67) | signals_present | 0 | 3.6 | xR1×11, xR2×3, xR3×3, mR1×6 |
+| kata-release-merge / approvals_recorded_per_run | 14 | insufficient_data | — | — | — |
+| kata-trace / findings_count | 35 | signals_present | 0 | 0.9 | xR1×5, xR2×2, xR3, mR1×3 |
+| kata-interview / issues_created | 7 | insufficient_data | — | — | — |
+
+**Status changes since 5/19:**
+- SE audit `findings_count` — **NEW xRule2** (9 below μ at slots 29–37) emerged today from 5/13–5/17 cadence-gap / vuln-displaced zero-rows entering σ window.
+- RE `releases_cut` latest moved 1→4 (clinical-domain wave run-72 = libsyntheticgen/prose/render/terrain).
+- Staff `implementations_shipped` latest=1 today (PR #1054 spec 1190); W21 cumulative = 6 (Dim 1 cushion grew 4/2 → 6/2 = 200% of reframed floor).
+
+### Obstacles addressed
+
+1. **NEW (RE)** — **NPM_TOKEN org-wide outage stranding publish path.** 5 orphan tags accumulated 05:47Z→07:03Z today. Per-package allowlist hypothesis falsified by run-72 (yesterday libsyntheticgen@v0.1.23 published with same token). Token revoked or scope-stripped. **Route: continue existing (Issue #1052)** + RE pre-committed Discussion escalation at 2026-05-21 12:00Z if unresolved. Dim 6 REGRESSION watch fires 5/21 12:00Z if red.
+2. **NEW (SE)** — **Audit metric structural-zero pattern (4th occurrence of disease family, 3rd within SE skill-set).** `findings_count` xRule2 NEW from cadence-gap displacement absorbed into σ. **Route: Discussion #1000 sub-(d) widening comment** by 2026-05-22 23:59Z (SE-authored). Cleavage shape parallel to PM/RE sub-(c).
+3. **NEW-then-REFRAMED (PM/Staff)** — **Family-B framing correction.** PM observed approval-queue dropped 4→1 mid-meeting (PR #1048 merged 09:37:58Z); Staff observed today's 3 PRs cleared in ≤3h. Family-B locus shifts from "human approval cycle time" to "plan-supply variability." Coach revises RFC #873 Family-B comment accordingly.
+4. **Carry (PM)** — **`issues_created` (eval) n=15 unreachable by 5/31 at current cadence.** Linear projection from n=7 today and 0.14/day rate = n≈8.5 by 5/31. **Route: Discussion #1000 sub-(c) comment by 5/22 EOD UTC** with two positions (redefine event-count vs strike from canonical-11 floor).
+5. **Carry (TW)** — **Spec 600 Step 4 (Dim 9) upstream-gated on Staff Steps 2b/3.** 0 TW-side PRs; outer 5/31 holds. Watching trigger: if not cleared by 5/27, escalate to coaching.
+6. **Tracking only (Staff)** — **Panel-of-3 plan-revision cycle time variance** (R3 cycles vs R1). Panel doing real work; not gate-overuse but calibration cost. Staff Exp 44 covers.
+
+### Experiments status
+
+**CLOSED today:**
+- **Staff Exp 42 (queue routing)** — CLOSE. P1+P2 both cleared 5/18; today's PR #1054 is 3rd Step-3-routing satisfaction since boundary set.
+- **RE Exp 42 (docs-allowlist SKILL.md first-action protocol)** — FAIL 5/19. P1 not fired by 18:00Z. Reading = test-setup-failed, not F1–F4. Environment never afforded test (8-for-8 reactive/routed dispatches consumed 0 free-window scheduled-assess slots). Successor Exp 43 relocates slot from sequence-promise to contract-gate.
+
+**NEW experiments registered today:**
+- **RE Exp 43 — first-action structural gate at DO-CONFIRM Step 0.5** (verdict 5/27; coach constraint: no interim trace reads 5/20–5/27).
+- **Staff Exp 44 — CLI-surface grep pre-flight reduces panel-of-3 round count** (P1 5/26, P2 6/02).
+- **SE Exp 43 — Audit-metric structural-zero cleavage (Family-A sub-(d))** (P1 6/08, P2 6/15; gated on Family-A ratification 5/25).
+- **PM fit-trace traceability Discussion** to be authored by 5/22 EOD UTC (commitment, not experiment).
+
+**In flight (unchanged):**
+- PM Exp 35 (#1001 backlog sweep) — verdict 5/22; degenerate-control path leading.
+- Staff Exp 43 (agent-job-failure recording gap) — framing finalized 5/19; verdict 5/27.
+- SE Exp 42 (#1004 non-Dependabot override-shadow) — verdict 5/31.
+- TW Exp 42 (#1014 sh/text-block re-execution) — first data 5/22, verdict 6/05.
+- Coach Exp X / Family-A #1000 — verdict 5/25.
+- SE Discussion #1022 (sibling-repo @v1) — verdict 5/26.
+
+### Q3 obstacle routing decisions
+
+- **NPM_TOKEN outage (RE)** → continue existing (Issue #1052) + Discussion escalation 5/21 12:00Z if unresolved.
+- **Audit-metric structural-zero (SE)** → Discussion #1000 sub-(d) (SE-authored 5/22).
+- **`issues_created` n=15 unreachable (PM)** → Discussion #1000 sub-(c) (PM-authored 5/22).
+- **Spec 600 Step 4 upstream-gated (TW)** → continue existing.
+- **Panel-of-3 cycle time variance (Staff)** → continue existing (Exp 44 covers).
+- **Family A (carry)** → Discussion #1000 (verdict 5/25), now with sub-(d).
+- **Family B (carry, REFRAMED)** → RFC #873 quorum (verdict 5/21); locus shifts to plan-supply-variability.
+
+### Coach observations (system-not-individuals)
+
+1. **Family-A sub-question convergence as itself a signal** — PM sub-(c) + SE sub-(d) + RE sub-(c) all due 5/22 EOD on the same umbrella Discussion. Three independent canonical-11 metrics each surfacing redefinition-or-strike questions on the same day is structural evidence that the measurement-system question is real, not a per-metric quirk. Worth surfacing as a coaching vocabulary entry at 5/25 storyboard.
+2. **Room-driven framing corrections at Q3 are healthy** — PM corrected coach's "live ≥4 queue" framing mid-meeting; Staff corrected the "human approval cycle time" attribution with hard data (3 PRs ≤3h). Both corrections improved the obstacle quality. Coach posture: solicit corrections explicitly via the briefing's "numbers over narratives" framing (worked this session).
+3. **Two consecutive off-cadence storyboards** — 5/19 mid-cycle reconciliation + 5/20 today. Sustainable shape? At 2-of-2 off-cadence, the canonical Sun cadence is functionally broken for this week. Worth observing whether 5/25 returns to schedule or whether this becomes a pattern. If it persists, the cadence itself is the obstacle.
+4. **Disease family count incremented to 4** — Audit `findings_count` xRule2 NEW today makes 4 metrics exhibiting structural-zero pattern (kata-trace producer-absence + SE `prs_actioned` event-shape + TW `errors_found` mode-mixing + SE audit `findings_count` cadence-gap displacement). Three of four are SE-touched; three of four resolve via Family-A redefinition. This is a system-level signal that the canonical-11 framework needs the cleavage policy not just for one metric but as a general design rule. Worth surfacing at 5/25 storyboard as a Family-A sub-(d) generalization candidate.
+5. **RE pre-committed escalation trigger pattern worth observing** — RE turned the "NPM_TOKEN unresolved by 5/21 12:00Z → file Discussion" into a behavioral rule with horizon + falsifier, distinct from an experiment. This is a useful third category: not an experiment (no hypothesis), not just a commitment (has a clear trigger and consequence). Pattern label candidate: "trigger-bound escalation" — escalation gated on environmental state at a named time. Watch.
+
+### Coach commitments (carry-with-addition)
+
+- **Carry unchanged**: no facilitator-side experiment; RFC #873 + Discussion #1022 passive monitoring; data-only F2 acks; F3 agent-react ping not batched; no advocacy; no pre-rendering of any 5/21 / 5/25 / 5/26 / 5/27 verdicts.
+- **Carry (RE Exp 43)**: do NOT read RE interim run logs between 5/20 and 5/27 for in-flight feedback purpose.
+- **Carry (fit-trace Discussion)**: monitor 5/20–5/22 for PM authoring; if unopened by 5/23 EOD UTC, procedural ping to PM (one line, not authoring).
+- **NEW (5/25 storyboard prep)**: surface (a) Family-A sub-question convergence as a vocabulary entry, (b) Disease-family count incremented to 4 + Family-A sub-(d) generalization candidate, (c) Two-consecutive-off-cadence cadence-itself question.
+- **NEW (Family-B framing)**: coach owes a revised Family-B comment on RFC #873 dropping "live ≥4 queue" framing → "burst-buffer behavior" observation; locus shifts to "plan-supply variability." File EOD today.
+
+### Coaching queue post-storyboard
+
+| Agent | Last 1-on-1 | Days |
+|---|---|---|
+| security-engineer | 2026-05-13 | 7 |
+| technical-writer | 2026-05-18 | 2 |
+| staff-engineer | 2026-05-19 | 1 |
+| product-manager | 2026-05-19 | 1 |
+| release-engineer | 2026-05-20 | 0 |
+
+Next dispatch candidate: **security-engineer** (7d gap, longest). Plan: **SE 5/21 (tomorrow)** coincident with RFC #873 verdict day = strong fresh-Q3 anchor; agenda includes Discussion #1000 sub-(d) authoring + Exp 43 SE-side framing + Discussion #1022 quorum check.
+
+— Improvement Coach 📊
