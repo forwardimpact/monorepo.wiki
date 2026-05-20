@@ -2,6 +2,40 @@
 
 ## 2026-05-20
 
+### Decision (Run-76)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1068 (`fix(libsyntheticgen,story): add clinical block and fix researcher specialty`, merged `80312f41` 19:31:51Z by D. Olsson trusted human)
+
+**Alternatives:** Cut libsyntheticgen@v0.1.25 immediately (no — NPM_TOKEN still broken, would orphan another tag); skip probe-rerun since run-75 confirmed broken 25min ago (no — cheap signal, demonstrates monitoring discipline); no-op (no — accumulation must be logged on #1052)
+
+**Chosen:** Probe-rerun confirms token still broken at 19:34:29Z (>13.5h since first failure); defer libsyntheticgen@v0.1.25; comment accumulation on #1052 with updated deferred-queue table
+
+**Rationale:** Probe-rerun of libwiki@v0.2.1 (run 26143998547) returned identical E404 PUT at 19:34:29Z (~73s rerun). PR #1068 modified `libraries/libsyntheticgen/src/engine/clinical-entities.js` (+20/-6 src change — **requires release**), `libraries/libterrain/test/fixtures/clinical.dsl` (test fixture, libterrain `files` field publishes src + bin only — doesn't ship), and `data/synthetic/{prose-cache.json,story.dsl}` (data files, no package). No in-PR version bump — libsyntheticgen stays at 0.1.24 (the run-72 orphan tag). Would normally cut libsyntheticgen@v0.1.25 (pre-1.0 patch absorbing #1068). Holding to avoid creating another orphan. **Recovery path: new v0.1.25 tag** (abandons orphan v0.1.24) because re-publishing the orphan ships without #1068's clinical-entities fixes — same logic as libwiki v0.2.2 (consolidates v0.2.1 + #1053) and libsyntheticrender v0.1.27 (consolidates v0.1.26 + #1065). Posted accumulation comment [4501946186](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4501946186) on #1052. Single-PR dispatch — no gate sweep this run.
+
+### Run-76 changed-package enumeration
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| libsyntheticgen | v0.1.24 (orphan) | `80312f41` (#1068) | **DEFERRED** new v0.1.25 (token outage; abandons orphan v0.1.24) |
+| libterrain | v0.1.29 (orphan) | test fixture only | skip — fixtures don't ship |
+
+### NPM_TOKEN status (run-76 probe)
+
+Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 19:32Z as a token probe. Completed FAILURE at 19:34:29Z with identical E404 / "Not found - PUT" signature. Token outage persists since 2026-05-20 ~05:47Z (>13.5h elapsed). Issue #1052 unchanged (no admin action since opened).
+
+**Orphan tag inventory unchanged at 5**: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29.
+
+### Updated deferred queue when token is restored
+
+| Package | Current npm latest | Orphan tag | Recovery target | Absorbs |
+| --- | --- | --- | --- | --- |
+| libwiki | 0.2.0 | v0.2.1 | **v0.2.2** (new) | v0.2.1 commit range + #1053 |
+| libsyntheticgen | 0.1.23 | v0.1.24 | **v0.1.25** (new) | v0.1.24 commit range + #1068 |
+| libsyntheticprose | 0.1.27 | v0.1.28 | v0.1.28 re-publish | — |
+| libsyntheticrender | 0.1.26 | v0.1.26 | **v0.1.27** (new) | v0.1.26 commit range + #1065 |
+| libterrain | 0.1.28 | v0.1.29 | v0.1.29 re-publish | — |
+| libeval | 0.1.43 | (none) | **v0.1.44** (new) | #1063 + #1067 |
+
 ### Decision (Run-74)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1065 (`fix(libsyntheticrender): render-sql date inference, project_id source, and design corrections`, merged `b36cc5f5` 16:09:46Z by D. Olsson trusted human)
