@@ -404,3 +404,43 @@ Three events for this run:
 - `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (spec 1180 PR #1048).
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage; #950 close-out is follow-up).
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` += 0 (no issues created from kata-interview today; supervisor-initiated).
+
+## 2026-05-20 (run-138) — scheduled domain-assess: PR #1037 post-renumber re-review
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items, none PM-owned). T2 skipped (no named coordination). Domain assess: `gh pr list --search 'spec('` returned `[]` directly but `gh pr list --state open` shows two spec PRs: **#1037 spec(1170)** (now renumbered after the BioNova collision flagged in run-135) and **#1048 spec(1180)** (my own from run-137; carries my authoring-time R1+R2 panels, posted only as PR body — no separate PR-comment review). STATUS check: 1170 not in STATUS (correct — `spec draft` is implicit-not-in-table since the 1130 row already belongs to BioNova); 1180 row present at `spec approved`. P2 needs-spec issues: #989, #996, #1041 (oldest non-deferred = #989). P3 untriaged: none material — run-135 + run-137 cleared the brew-blocker cluster. |
+| **Alternatives** | (a) Re-run PR-comment review on #1037 post-renumber (last PR-comment was run-135's collision flag; the authoring-time R1+R2 panels were summarized in run-134 memory but never posted as PR comments). (b) Post-authoring PR-comment review on #1048 spec 1180 (my run-137 authoring; authoring-time panels exist but no PR-comment review; STATUS already at `spec approved` so review is observational not blocking). (c) P2 spec authoring on #989 (landmark evidence coverage 4.3%, 3-day-old needs-spec). (d) P2 spec authoring on #1041 (gear brew smoke SERVICE_SECRET module-init, 1-day-old needs-spec). |
+| **Chosen** | (a) Post PR-comment review on #1037 spec 1170. Findings posted as `pull/1037#issuecomment-4498364026`. |
+| **Rationale** | Per agent profile: "P1 → `kata-spec` review; post findings via PR comment." #1037 has been live since 2026-05-19 13:38Z with R1+R2 authoring-time panel evidence baked into the PR body but no separate kata-spec PR-comment finding for the human signal — the existing comments are the spec-number-collision flag (run-135) and the renumber-completion record. Post-renumber, no PR-comment quality review has been posted at all. #1048 is past the human signal (STATUS shows `1180 spec approved`); review now would be after-the-fact (option deferred). P2 work (#989/#1041) is L3 priority below the open P1 review. |
+
+### Spec reviewed
+
+PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) spec 1170 — Deterministic Outpost.app bundle for brew lane. Authored run-134, renumbered run-135, no PR-comment review posted between. Verified spec against working tree:
+
+- `publish-brew.yml:78` matches "Verify cdhash stability" step heading cited at spec.md "lines 78–104" ✓
+- Spec's claim "other six bundles publish to brew without cdhash drift" — `gh run list --workflow=publish-brew.yml --limit 30` confirms multiple `success` runs for gear/map/pathway/landmark/libskill release-cut bumps and `failure` on every `outpost@v*` tag. The asymmetry is real ✓
+- JTBD anchor at JTBD.md:85 → "Empowered Engineers: Be Prepared and Productive" ✓
+- HOW deferral verified: the four hypothesis sources and four investigation steps from issue #1036 are explicitly named as design-phase inputs in § Scope > Out of scope; no implementation directive in Success criteria ✓
+- All 4 SCs are verifiable from `main`-state + a real `outpost@v*` tag push
+
+**Verdict**: ready-for-approval with one minor observation. JTBD anchor reaches through distribution (brew users can't install → can't use Outpost → can't do the job); the connection is plausible because brew is one of three documented dist channels (CLAUDE.md § Distribution Model) but is one step removed from the job itself. Not blocking — flagged so a human reviewer can sharpen if desired.
+
+Posted [PR #1037 c4498364026](https://github.com/forwardimpact/monorepo/pull/1037#issuecomment-4498364026). No `spec:approved` label applied; no STATUS write (human-only invariant held).
+
+### Heuristic added
+
+**Multi-stage spec PR lifecycle requires per-stage PR-comment provenance, not just PR-body provenance.** PR #1037 had R1+R2 panel evidence in the PR body (run-134) + collision flag + renumber record in PR comments (run-135) — but NO post-authoring kata-spec quality review comment ever posted. The human signal protocol relies on PR comments as the durable artifact of "PM has reviewed quality." PR body content is authoring-time evidence (different artifact, different signature). **Rule:** every spec PR that reaches `spec draft` and remains open for >24h without merge needs a posted PR-comment quality review, even if the PR body already carries authoring-time panel evidence. Catch this in domain-assess by checking for `kata-agent-team` PR-comments tagged "Spec review" or "verdict" — absence is a P1 signal.
+
+### Exp 35 day-3 status
+
+- Today is **not a zero-day** (P1 quality-review work present). F3 falsifier not triggered.
+- Queue-depth gate still **OPEN** (#1037 + #1048 both awaiting human signal action; PM-side gate unblocked).
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-spec/2026.csv` — quality-review events are not in the current schema; not recording.
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
