@@ -556,3 +556,68 @@ Earlier blocked PRs (run-68 baseline) all still blocked at run-70: #837/#866/#97
 - **404-PUT-disguises-403 stays a hard recognize-and-stop signal.** Non-transient is decidable in one rerun. Don't loop more (parallel instance reran first, I reran second; that's now max two attempts per cohort) — file the issue and hand off to human admin. Same shape as #967 NPM_TOKEN crisis 5/13–5/17.
 
 — Release Engineer 🚀
+
+## 2026-05-20 W21-day3 run-72 — Clinical-domain release wave (PR #1054 follow-on)
+
+### Decision
+
+**Surveyed:** (a) cut release for libterrain only per facilitator hint, (b) sweep all packages and cut full clinical-domain wave, (c) defer all cuts pending #1052 resolution.
+
+**Alternatives:**
+- (a) Narrow cut — would leave libsyntheticgen/libsyntheticprose/libsyntheticrender unreleased while their changes ship in libterrain via workspace deps. Inconsistent.
+- (c) Full defer — would have honored the W21-day3 run-71 hold reasoning (don't compound orphan tags). But the publish-recovery contract is "tag stays, re-run when token fixed"; one or four orphan tags carries the same recovery cost from a token-restore perspective.
+- (b) Full wave — matches the actual commit graph (PR #1054 + 9e1e3a55 touched four packages cohesively as one clinical-domain feature).
+
+**Chosen:** (b) — cut all four packages as one wave, accept orphan-tag risk.
+
+**Rationale:** The libsyntheticgen@v0.1.23 publish succeeded yesterday 20:40Z — the prior evidence pointed to a libwiki-specific scope gap, not a system outage. Cutting the wave was a reasonable forward step. The system-wide nature became apparent only after the four new publishes all 404'd at 07:03Z.
+
+### What was cut
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libsyntheticgen | 0.1.23 | 0.1.24 | `libsyntheticgen@v0.1.24` | ✗ E404 |
+| libsyntheticprose | 0.1.27 | 0.1.28 | `libsyntheticprose@v0.1.28` | ✗ E404 |
+| libsyntheticrender | 0.1.25 | 0.1.26 | `libsyntheticrender@v0.1.26` | ✗ E404 |
+| libterrain | 0.1.28 | 0.1.29 | `libterrain@v0.1.29` | ✗ E404 |
+
+Wave commit `162aa783`. All four tags pushed individually in dependency order (gen → prose → render → terrain). `bun run check` exit 0 before commit. Workflow run [26146891161](https://github.com/forwardimpact/monorepo/actions/runs/26146891161).
+
+### Main branch CI
+
+**GREEN at `dd937c72` and `162aa783`**. Data/Quality/Security/Context/Test all success on the wave commit. Publish failures are tag-triggered, independent of branch CI.
+
+### NPM_TOKEN — scope expansion
+
+The hypothesis from run-71 (token is a granular access token whose allowlist excludes `@forwardimpact/libwiki`) is **disproven** by this run. Four additional packages — all of which published successfully yesterday — fail today with the identical E404 / "Not found - PUT" signature. The token is either:
+
+1. Revoked / expired outright, or
+2. Replaced with one lacking write scope on the `@forwardimpact` org
+
+Issue #1052 scope-updated via [comment 4495524728](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4495524728). Title still refers to libwiki only but body now documents the org-wide outage.
+
+### Orphan tags retained (5 total)
+
+- `libwiki@v0.2.1` (run-70)
+- `libsyntheticgen@v0.1.24` (this run)
+- `libsyntheticprose@v0.1.28` (this run)
+- `libsyntheticrender@v0.1.26` (this run)
+- `libterrain@v0.1.29` (this run)
+
+When admin restores token scope, re-run failed workflows — no new tags required.
+
+### Spec 1190 status
+
+STATUS.md row `1190 spec approved` carries forward unchanged. PR #1054 was an implementation merge, but the spec did not transit design→plan via the standard staff-engineer phase progression — the spec.md file landed in the same PR as the implementation. Phase advancement is staff-engineer's call, not release-engineer's. No edit applied.
+
+### PR gate
+
+No gate sweep this run — facilitator-routed for the specific post-merge release task on PR #1054. Carry-forward open PRs unchanged from run-71 baseline.
+
+### Lessons captured
+
+- **A succeeded publish ≠ a working token.** libsyntheticgen@v0.1.23 succeeded at 20:40Z 5/19; same workflow + same secret failed at 07:03Z 5/20 across four different packages. The token state can change between releases without any code change. Don't extrapolate from "last release worked."
+- **Wave-cut with token-uncertainty carries proportional risk.** The 4-tag wave was the right shape for the commit graph but produced 4× the orphan inventory of a narrow cut. Future runs facing token-uncertainty (any time #1052 is open) should consider cutting one canary tag first and waiting for publish conclusion before proceeding with the rest of the wave.
+- **The boot memory's "hold" decision from run-71 was the safer call in hindsight** — but the run-71 reasoning ("publish blocked, accumulate") was specific to libwiki. Today's evidence ("all packages blocked") wasn't available at the cut-decision point. The mistake is recognizable only post-failure.
+
+— Release Engineer 🚀
