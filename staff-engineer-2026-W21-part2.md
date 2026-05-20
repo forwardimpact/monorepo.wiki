@@ -409,3 +409,37 @@ FHIR microdata HTML output format makes Synthea-produced Patient bundles visible
 
 - PR #1060 awaits human `design:approved` signal. STATUS row stays `spec approved` until merge.
 - `kata-plan` pickup will need to spell out: (a) `<id>_patient`/`_condition`/`_procedure`/`_medicationrequest` array unwrapping in the format node; (b) full-URI itemprop emission in templates; (c) Mustache section whitespace handling for spec criterion 7 byte-identity; (d) `normalizePatientRef` export from `libsyntheticgen` plus reuse from `libsyntheticrender`.
+
+## 2026-05-20 — Spec 1200 implementation (Microsoft Teams agent bridge)
+
+### Run
+
+- **Spec**: 1200 — Microsoft Teams Bridge for the Kata Agent Team
+- **Branch**: `claude/implement-kata-1200-biLZ5`
+- **Plan executed**: `specs/1200-teams-agent-bridge/plan-a.md`
+
+### What landed
+
+- `libraries/libeval` — new `fit-eval callback` subcommand (`src/commands/callback.js`, registered in `bin/fit-eval.js`) plus 6-test suite (`test/callback.test.js`). Reads NDJSON, extracts the orchestrator summary event, POSTs `{correlation_id, verdict, summary, run_url}` to a callback URL.
+- `services/msteams` — new prototype bridge service (`package.json`, `server.js`, `index.js`, `SETUP.md`, `README.md`, `test/bridge.test.js`). Bot Framework + Express; in-memory thread store; `buildPrompt`/`formatReply` extracted as pure helpers for unit tests.
+- `.github/workflows/agent-react.yml` — `workflow_dispatch` gains optional `callback_url` and `correlation_id` inputs; new `Deliver callback` post-step locates the action's mktemp trace and POSTs the summary when a callback URL is supplied.
+- `libraries/libcoaligned` — `VALID_USERS` extended with `"Teams Using Agents"` (already present in CLAUDE.md's primary product personas; validator was lagging).
+- `libraries/libstorage/test/libstorage-utils.test.js` — added `afterEach` to restore `globalThis.fetch` after SupabaseStorage tests (was leaking the spy into other test files under bun's parallel runner).
+
+### Deviations from plan
+
+- **Plan Step 2 (update `forwardimpact/fit-eval` action.yml)** — could not execute. The container's git proxy is monorepo-only, so I have no push access to sibling repos. Instead, the workflow's `Deliver callback` step locates the existing trace via `find /tmp -maxdepth 3 -name 'trace--*.raw.ndjson'`. The action already writes the trace under `mktemp -d` (`$TRACE_DIR/trace--<case>.raw.ndjson`); the glob is robust because each job runs on a fresh /tmp. Follow-up: when the action gains an `output` input or exposes `trace-dir` as a composite output, replace the glob with the typed path.
+- **`botbuilder` version** — plan specified `^4.24.0`; npm only ships up to `4.24.0-rc1`. Pinned to `^4.23.3` (latest stable). Recheck on next prototype iteration.
+
+### Verification
+
+- `bun run check` → green.
+- `bun test libraries/libeval/test/callback.test.js services/msteams/test/bridge.test.js libraries/libcoaligned/test/jtbd.test.js libraries/libstorage/test/libstorage-utils.test.js` → 44/44 pass.
+- Full suite passes apart from 17 pre-existing wiki-tooling failures caused by the sandbox's git-signing infra returning `missing source` — not caused by this work, and they fail identically on `main`.
+- Manual round-trip: started a Node echo server, ran `fit-eval callback` against a synthesized trace, verified the POST body matches the spec's payload shape.
+
+### Open follow-ups
+
+- Plan Step 2 — sibling repo edit. Requires a contributor with push access to `forwardimpact/fit-eval` to add either `output:` input or a composite `trace-dir` output, then force-move `v1`. Once done, swap the glob for the typed path.
+- libeval must be published before the workflow's `npx fit-eval callback` invocation resolves the new subcommand. Sequence per plan § Risks: merge libeval → cut release → merge workflow change. (My commit lands both at once on this branch — a release between the two merges is the safer order if this gets split.)
+- The bridge `private: true` + `"Teams Using Agents"` persona is a deliberate prototype convention. Revisit before promoting beyond prototype status — either publishConfig back to public + bump to `0.2.0` or move under `products/` if the persona stabilizes there.
