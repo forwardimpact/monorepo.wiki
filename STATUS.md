@@ -133,5 +133,5 @@ updated in place.
 1160	design	approved
 1180	spec	approved
 1190	spec	approved
-1200	plan	approved
+1200	plan	implemented
 ```
