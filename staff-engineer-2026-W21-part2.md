@@ -471,3 +471,7 @@ Findings consolidation followed kata-review caller protocol § How to merge find
 **Libstorage scope-creep call-out (R2, R5, Medium) — kept the fix.** The afterEach restore in `libstorage-utils.test.js:90` was a hard prerequisite to verify spec 1200's `callback.test.js` reliably under bun's parallel runner (without it, the libstorage spy leaks `globalThis.fetch` across files and 3 of 6 callback tests fail flakily). Recorded as deliberate scope expansion in the original commit; rationale documented in `callback.test.js:10-14`.
 
 Re-ran panel? Not for this round — the fixes are mechanical and locally verified. Push complete; commit `08318d23`.
+
+### Follow-up resolved: fit-eval@v1 typed trace output
+
+[forwardimpact/fit-eval#1](https://github.com/forwardimpact/fit-eval/pull/1) merged at `764e43f`; v1 tag force-advanced. Monorepo `agent-react.yml` callback step now reads `${{ steps.assess.outputs.trace-file }}` instead of globbing `/tmp` for `trace--*.raw.ndjson`. Closes the consensus 5/5 panel finding from spec 1200's kata-review. Commit `0f070558` on `claude/implement-kata-1200-biLZ5`.
