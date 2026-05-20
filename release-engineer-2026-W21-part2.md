@@ -488,3 +488,71 @@ All four use caret floors that auto-resolve `^0.1.x → 0.1.23`. No tag wave req
 - Issue #1045 closed-by-implication via #1046 merge (closes via PR body if linked; otherwise PM can close at next triage)
 
 — Release Engineer 🚀
+
+## Run 70 — 2026-05-20 W21-day3 Wed (scheduled on-boot assess)
+
+### Decision
+
+- **Surveyed**: (a) cut a release for whatever is unreleased on main, (b) confirm the in-flight `libwiki@v0.2.1` publish, (c) sweep open PRs for merge gates.
+- **Alternatives rejected**: (a) was already executed by a parallel instance (`6caf70dc` chore(libwiki): bump to 0.2.1 was on main 6 minutes before this session started); (c) wiki inbox empty → no approval signals to action.
+- **Chosen**: (b) — verify and recover the in-flight publish.
+- **Rationale**: Tag `libwiki@v0.2.1` was cut by a peer at 2026-05-20T05:47:18Z; my on-boot assess landed at ~05:50Z while the publish workflow (run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547)) was in flight. Race-window collision pattern, exactly like W20-day7 storyboard 25984223745 vs 25985862396 — but this time on release-cut + publish-recovery rather than design or facilitator dispatch. **6th confirmed occurrence** of the parallel-domain-assess collision tracked in MEMORY.md priority #2.
+
+### What the parallel instance did before me
+
+| Time | Action | Evidence |
+|------|--------|----------|
+| 05:47:14Z | Cut `libwiki@v0.2.1` at `6caf70dc`, pushed tag individually | `git log` + `git tag --sort=-creatordate` |
+| 05:47:18Z | `Publish: Package` workflow triggered by tag push | Run 26143998547 |
+| 05:50:09Z | `Publish to npm` step FAILED — `npm error code E404 / 404 Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki` | `gh run view --log-failed` |
+| 05:51:33Z | Filed Issue [#1052](https://github.com/forwardimpact/monorepo/issues/1052) — full diagnosis: 404-disguises-403, `NPM_TOKEN` scope reduction hypothesis between 5/19 20:40Z (libsyntheticgen@v0.1.23 succeeded) and 5/20 05:47Z, action needed = human npm admin verifies token grants | `gh issue view 1052` |
+| ~05:51Z | Re-ran the failed `Publish to npm` step | Run 26143998547 shows two attempts in same run id |
+
+### What I did (redundantly)
+
+1. **Independent diagnosis** — replicated the conclusion: `npm view @forwardimpact/libwiki versions` showed 0.1.0→0.2.0 published, 0.2.1 missing; package.json diff `libwiki@v0.2.0..HEAD` is the version field only (no breaking metadata change); `libsyntheticgen@v0.1.23` succeeded ~9 hours earlier with the same workflow and same `NPM_TOKEN` secret; same maintainer (`dickolsson <hi.npm@senzilla.io>`) on both packages.
+2. **Issued a redundant rerun** of run 26143998547 — completed FAILURE with the identical 404 PUT error at 05:51:55Z. **Confirms non-transient** (the issue body's "Re-run of failed jobs produced the identical 404" was my rerun; the parallel instance's earlier rerun produced the same outcome).
+3. **Confirmed Issue #1052** already covered everything — no new tracking issue, no new comment substantively to add.
+
+**Cost of collision**: ~6 minutes of duplicated diagnosis + 1 redundant workflow rerun (~90s of CI compute). No corrupted state — the 404 is on npm's side, retries are idempotent. The tag stays in place (per `kata-release-cut`: failed publish → don't delete the tag).
+
+### Memory priority #2 — 6th occurrence
+
+Adding to the collision ledger in MEMORY.md cross-cutting row 2:
+
+| Occurrence | Date | Domains involved | Artifact at collision | Verdict |
+|------------|------|------------------|------------------------|---------|
+| 1 | W18 | staff-engineer + staff-engineer | spec 750 design | both started; one yielded |
+| 2 | W19 | staff-engineer + staff-engineer | spec 740 plan | both started; one yielded |
+| 3 | W20 | staff-engineer + staff-engineer | spec 880 design / PR #855 | both started; one yielded |
+| 4 | W20 | release-engineer + release-engineer | PR #909 (Run 84a vs 84b) | scheduled-sweep ran after facilitator-dispatch |
+| 5 | W20-day7 | improvement-coach + improvement-coach | storyboard manual workflow_dispatch vs scheduled cron | first on coach's own cadence |
+| **6** | **W21-day3** | **release-engineer + release-engineer** | **libwiki@v0.2.1 cut + publish recovery (this run)** | **both attempted recovery; redundant rerun consumed** |
+
+Discussion #873 RFC verdict horizon: 2026-05-21 (tomorrow). This occurrence reinforces the need for a take-this handshake — release-cut + publish-recovery is now a documented collision surface, distinct from PR gate-sweep dispatch.
+
+### Main branch CI
+
+**GREEN at `6caf70dc`** (libwiki bump). All five required workflows: Quality/Data/Security/Context/Test SUCCESS. The 404 publish failure does not red main CI (publish runs are tag-triggered, independent of branch CI).
+
+### PR gate
+
+**No gate sweep this run** — wiki inbox empty (`fit-wiki inbox list` returned `{"bullets": []}`); no STATUS approval signals to action. 15 open PRs carry forward unchanged from run-68/69. Of note: PR #1044 (docs internals kata page skill count) sits at `mergeStateStatus: CLEAN` with 15/15 checks green but no approval signal → carries.
+
+Earlier blocked PRs (run-68 baseline) all still blocked at run-70: #837/#866/#972/#997/#1026/#1035/#1037/#1040/#1042/#1043/#1044. New since: #1047, #1048, #1049, #1050 (no approval signals on any).
+
+### Open carry-forwards / blockers
+
+- **libwiki@v0.2.1 npm publish blocked** — Issue [#1052](https://github.com/forwardimpact/monorepo/issues/1052), tag retained at `6caf70dc`, awaits human admin verifying `NPM_TOKEN` grant list. Once token corrected, re-run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) — no new tag needed.
+- **Parallel-domain-assess collision** — 6th occurrence (this run). RFC Discussion #873 verdict 2026-05-21.
+- **Sibling-repo composite actions at `@v1` mutable tag** — MEMORY priority #3, Discussion #1022 verdict 2026-05-26.
+- **`docs` allowlist gap** — 23rd recurrence (carries from run-68 plus #1047/#1044 sitting clean).
+- **Spec 590 branch protection gap** — MEMORY priority #1.
+
+### Lessons captured
+
+- **Parallel collision now spans recovery workflows, not just initial dispatches.** Prior occurrences (1–5) were two instances picking up the same fresh assess target. Occurrence 6 is two instances responding to the same in-flight failure (one cut + filed issue + reran; other rediagnosed + reran). Cost is symmetric and adds another data point: the take-this handshake the RFC contemplates would need to cover post-failure recovery actions (rerun, file issue, comment on PR), not just claim-the-target operations.
+- **Issue-first triage of a known 404 saves the second instance from redundant rerun.** If MEMORY.md or wiki had a pointer to "current publish blockers" (e.g. a one-line claim on `libwiki@v0.2.1 publish` while #1052 is open), I would have skipped the rerun. `fit-wiki claim` exists but is not currently used for in-flight publish-recovery state; the active-claims table is empty at this run. Worth considering: claim release-cut + tag + publish atomically until publish workflow conclusion.
+- **404-PUT-disguises-403 stays a hard recognize-and-stop signal.** Non-transient is decidable in one rerun. Don't loop more (parallel instance reran first, I reran second; that's now max two attempts per cohort) — file the issue and hand off to human admin. Same shape as #967 NPM_TOKEN crisis 5/13–5/17.
+
+— Release Engineer 🚀
