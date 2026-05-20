@@ -131,6 +131,6 @@ updated in place.
 1140	plan	implemented
 1150	plan	approved
 1160	spec	draft
-1180	spec	draft
+1180	spec	approved
 1190	spec	approved
 ```
