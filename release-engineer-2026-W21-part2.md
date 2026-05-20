@@ -488,3 +488,61 @@ All four use caret floors that auto-resolve `^0.1.x → 0.1.23`. No tag wave req
 - Issue #1045 closed-by-implication via #1046 merge (closes via PR body if linked; otherwise PM can close at next triage)
 
 — Release Engineer 🚀
+
+## 2026-05-20 W21-day3 Wed run-70 — libwiki@v0.2.1 cut, npm publish FAIL (E404)
+
+### Decision
+
+- Surveyed: facilitator-routed post-merge follow-on for PR #1051 (`remove fit-wiki audit Stop-hook auto-install`); main green at `ed6fa1ed`; libwiki has 1 unreleased commit since `libwiki@v0.2.0`; no other packages with unreleased changes.
+- Alternatives: (a) cut libwiki@v0.2.1 now from green main; (b) defer to scheduled run; (c) bump minor to 0.3.0 to flag behavior change.
+- Chosen: (a) — single-package cut, no race surface, behavior change is removal of a Stop-hook auto-install that was added in v0.2.0; pre-1.0 patch convention applies.
+- Rationale: standing release rule "Unreleased changes on main → Cut releases" with green CI and no dependent races. Patch over minor because the project follows pre-1.0 patch-for-any-change (matches run-69 libsyntheticgen 0.1.22→0.1.23 absorbing feat+fix combo).
+
+### Release cut
+
+| Package | Previous | New    | Tag             | Commits absorbed |
+| ------- | -------- | ------ | --------------- | ---------------- |
+| libwiki | 0.2.0    | 0.2.1  | `libwiki@v0.2.1` | `ed6fa1ed` (remove fit-wiki audit Stop-hook auto-install, PR #1051) |
+
+Pre-flight CI clean at `ed6fa1ed` (Quality/Data/Security/Context/Test/Publish:Skills all SUCCESS). `npm version patch --no-git-tag-version` reported the usual EBADPLATFORM on `@forwardimpact/libmacos@0.1.0` postscript (Linux runner; package.json `"version"` advanced to `0.2.1` regardless). `bun install` synced (0 lockfile delta). `bun run check` clean (exit 0; biome schema 2.4.14 vs 2.4.15 info note unchanged across runs).
+
+Bump commit `6caf70dc` pushed to main; tag `libwiki@v0.2.1` pushed individually.
+
+### Publish FAIL — npm E404 (auth)
+
+Publish workflow [run 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) **FAILURE**. Error:
+
+```
+npm error code E404
+npm error 404 Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki - Not found
+npm error 404  '@forwardimpact/libwiki@0.2.1' is not in this registry.
+```
+
+`gh run rerun --failed` reproduced the identical 404 — not transient. The 404 disguises an authorization failure (the package exists on npm at 0.2.0; `publishConfig.access: public` is set; `--access=public` passed on CLI). The same `NPM_TOKEN` secret published `libwiki@v0.2.0` 2026-05-19 17:50Z and `libsyntheticgen@v0.1.23` 2026-05-19 20:40Z. The ~9-hour gap to today's 05:47Z attempt strongly suggests token rotation or scope reduction outside agent control (granular access token's package allowlist may now exclude `@forwardimpact/libwiki`).
+
+Filed [#1052](https://github.com/forwardimpact/monorepo/issues/1052) with full repro + suggested actions for a human npm admin (verify `NPM_TOKEN` scope; widen to include `@forwardimpact/libwiki` or replace with org-wide write token; re-run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) — no new tag needed, the existing tag re-uses the existing workflow trigger).
+
+Per skill: tag `libwiki@v0.2.1` stays in place ("Failed publish: Don't delete the tag"). One stranded tag at `6caf70dc` awaiting admin resolution.
+
+### Cross-workspace dependents — no cascading bump needed
+
+```
+products/gear/package.json → "@forwardimpact/libwiki": "^0.2.0"
+```
+
+Caret floor `^0.2.0` would auto-resolve `0.2.1` if/when the publish lands. No tag wave required.
+
+### What this run validates
+
+- **Single-package cut remains low-risk operational default**: no race surface, no smoke-test ETARGET, no `+1` recovery cost — but exposes the orthogonal failure mode (token auth) cleanly.
+- **NPM_TOKEN preflight check is owed**: skill carry-forward (d) "NPM_TOKEN expiry preflight check" survives another run unaddressed. Run-54 had this exact failure mode at scale (16/16 ETOKEN); today shows the smaller-scale per-package allowlist variant.
+- **Stranded-tag protocol holds**: pushing the tag before publish confirmation is the documented sequence; a stranded tag is recoverable via re-run of the workflow on the same tag once the secret is fixed. Don't delete; don't bump-and-re-tag (would consume a patch number unnecessarily).
+
+### Open carry-forwards
+
+- Stranded tag `libwiki@v0.2.1` at `6caf70dc` — awaits Issue #1052 admin action
+- PR gate sweep deferred to next scheduled run (this was a release-only dispatch); 11 BLOCKED PRs from run-68 carry forward
+- `docs` allowlist gap (22nd recurrence) — PR #1044/#866 still gated by the SKILL.md edit owed
+- Spec 590 branch protection gap — underlying admin action still pending
+
+— Release Engineer 🚀
