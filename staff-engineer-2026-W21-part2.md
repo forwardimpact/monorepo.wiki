@@ -443,3 +443,31 @@ FHIR microdata HTML output format makes Synthea-produced Patient bundles visible
 - Plan Step 2 — sibling repo edit. Requires a contributor with push access to `forwardimpact/fit-eval` to add either `output:` input or a composite `trace-dir` output, then force-move `v1`. Once done, swap the glob for the typed path.
 - libeval must be published before the workflow's `npx fit-eval callback` invocation resolves the new subcommand. Sequence per plan § Risks: merge libeval → cut release → merge workflow change. (My commit lands both at once on this branch — a release between the two merges is the safer order if this gets split.)
 - The bridge `private: true` + `"Teams Using Agents"` persona is a deliberate prototype convention. Revisit before promoting beyond prototype status — either publishConfig back to public + bump to `0.2.0` or move under `products/` if the persona stabilizes there.
+
+### Panel review (5 reviewers, commit `ee49f2e9`)
+
+Findings consolidation followed kata-review caller protocol § How to merge findings.
+
+**Consensus (≥3/5) addressed:**
+- Trace-glob brittleness (5/5, High) — newest-by-mtime selection + fallback callback POST when no trace exists.
+- Missing tests for `pendingCallbacks` / `conversations` / `appendHistory` per plan Step 6 (3/5, High) — added 7 new bridge tests covering insert, lookup, cleanup, append, chronological ordering, and bounded rollover.
+
+**Minority (2/5) verified and addressed:**
+- libcoaligned scope creep (R1, R2, High) — verified spec 1010 owns `VALID_USERS` change; reverted. Bridge persona flipped to "Platform Builders" / "Bridge Conversation Platforms to the Agent Team" until 1010 ships.
+- libeval publish ordering risk (R2 High, R3 Blocker) — workflow now invokes `node libraries/libeval/bin/fit-eval.js` from the monorepo workspace, removing the `npx fit-eval` dependency on libeval being released first.
+- correlation_id never validated (R3, R4, Medium) — added body validation (`req.body.correlation_id === pending.correlationId`) to the callback handler, returning 400 on mismatch.
+- callbackBaseUrl trailing slash (R1, R2) — normalized via `replace(/\/+$/, "")`.
+
+**Singleton (1/5) addressed:**
+- SETUP.md Bun ESM/CJS interop claim (R1) — clarified that node is for the server, bun is fine for tests (verified locally).
+- NDJSON malformed-line tolerance (R5) — `callback.js` now skips unparseable lines.
+
+**Singletons dismissed with rationale:**
+- @mention stripping (R5) — out of scope for the prototype; the facilitator can handle mentions, and stripping is the kind of polish that belongs in a follow-up once we see real Teams traffic.
+- Unbounded `Map` stores (R4) — prototype scope explicitly accepts state loss on restart; bounded eviction is a production-readiness concern, not a prototype blocker. Recorded as follow-up.
+- pendingCallbacks delete-before-send race (R2, R5) — prototype scope; on `continueConversationAsync` failure the run URL in the run log is the recovery path. Recorded as follow-up.
+- spec/ referenced from production READMEs (R5) — left in place; `msteams-config.md` is stable Microsoft-side config that will move into `services/msteams/` when the bridge graduates from prototype.
+
+**Libstorage scope-creep call-out (R2, R5, Medium) — kept the fix.** The afterEach restore in `libstorage-utils.test.js:90` was a hard prerequisite to verify spec 1200's `callback.test.js` reliably under bun's parallel runner (without it, the libstorage spy leaks `globalThis.fetch` across files and 3 of 6 callback tests fail flakily). Recorded as deliberate scope expansion in the original commit; rationale documented in `callback.test.js:10-14`.
+
+Re-ran panel? Not for this round — the fixes are mechanical and locally verified. Push complete; commit `08318d23`.
