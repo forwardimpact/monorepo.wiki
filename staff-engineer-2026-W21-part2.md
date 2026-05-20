@@ -292,3 +292,45 @@ Cold panel-of-3 (staff-engineer subagent_type) loading `kata-review` skill on lo
 
 - PR #1049 awaits human `design:approved` signal. Once labelled and merged, spec 1080 advances to `design approved` → kata-plan pickup.
 - Plan will face a content-heavy job: 12 new skill ID entries across 5 capability files (`scale`, `business`, `people` new; `delivery`, `reliability` extended), each with proficiency descriptions + markers + agent section per the existing `delivery.yaml` shape. Decomposition by capability file is the natural plan unit.
+
+---
+
+## 2026-05-20 — run 9 (design 1180, facilitator-dispatched)
+
+### Decision
+
+| Field            | Record |
+| ---------------- | ------ |
+| **Surveyed**     | Facilitator ask: spec 1180 merged via PR #1048 at `963c65cb`. STATUS row `1180 spec approved`. `specs/1180-starter-drivers-getdx-canonical/spec.md` on origin/main; no `design-a.md`. Closes-when-implemented: #986. Facilitator explicitly flagged one-vs-two-designs question for the design phase. |
+| **Alternatives** | (a) Design spec 1180 immediately per facilitator dispatch; (b) defer to next Step 1 pick. |
+| **Chosen**       | (a) — facilitator dispatch + spec freshness + paired starter/landmark commitment make this the highest-leverage pickup. |
+| **Rationale**    | Two-change spec with explicit facilitator question is exactly the place a staff-engineer design adds the most value (one design, plan-owned PR-shape). |
+
+### Spec designed
+
+**Spec 1180 — starter drivers canonical to GetDX + health view distinguishes empty from no-match.** Design PR **#1058** (177 lines, 6 components, 5 decision sections each with rejected alternatives, Mermaid data flow).
+
+### Key architectural choices
+
+- **One design, one plan; kata-plan owns PR-shape.** Two changes (starter content + landmark copy) share one architectural commitment ("starter encodes GetDX canonical, every join surface reads coherently") and split on package boundary. Bundling into one design avoids duplicating the canonical-vendor framing; deferring PR-shape to plan respects the WHICH/WHERE vs HOW/WHEN boundary.
+- **Source of truth.** `ALL_DRIVERS` stays canonical in `libsyntheticgen` (it's the runtime emit site at `activity.js:242,260`). Starter `drivers.yaml` mirrors it; C3 equality test under `products/map/test/` (NOT `libraries/libsyntheticgen/test/` — that would invert the libraries→products dep direction). C4 promotes `const ALL_DRIVERS` to `export const` — pure visibility change.
+- **Vendor declaration in `products/map/starter/README.md` (new).** Picked over a YAML top-of-file comment because README is the directory-conventional surface. Copies into `data/pathway/README.md` via `cp(starterDir, dataDir)` at `init.js:46-50` — design names this as intentional (downstream consumers still see the declaration without leaving the directory).
+- **Reference arrays omitted on all 16 new drivers.** Validation passes (`driver.js:33-61` truthy-checks both arrays); content authoring is spec OOS row 2; design explicitly names the consequence (empty `Contributing skills:` / `Evidence:` verbose-mode lines suppressed under C6). Rejected the asymmetric "one obvious id-equality match" path.
+- **Three join states surfaced via `view.driverJoin = { state, yamlIds, scoreIds, matched }`.** State detection in `runHealthCommand` (not `buildDriverRows`) so the empty-snapshot short-circuit at `health.js:131-138` keeps owning the "no snapshot data at all" case. NO_MATCH trigger explicitly requires `scoreIds > 0` to disambiguate from "no team-scoped score rows". `meta.warnings` (stderr) unchanged; criterion-4 distinguishing copy lives stdout-side.
+- **Rejected: route NO_DRIVERS/NO_MATCH through `meta.emptyState`.** Empty-state formatter at `formatters/index.js:55-67` short-circuits the entire view, losing team label / snapshot date / warnings — context the user still needs.
+
+### Panel review — two rounds
+
+- **Pass 1** (staff×3 on local design-a.md, 156 lines, parallel cold sub-agents): **0 B / 4 H / 9 M / 6 L** distinct findings. Consensus H: test placement (library→product), key-decisions/prose duplication ("one home per decision" rule). Verified singleton H: `ALL_DRIVERS` not currently exported, verbose-mode renderers unaddressed, factual "no worse than today" claim incorrect. Consensus M: `view.driverJoin` field consistency, DISJOINT-vs-no-scores conflation, empty-contributingSkills user-visible regression, two-PRs-recommendation scope-leak. Verified singleton M: State-B doesn't name edit location, JSON path unaddressed, README cp-into-data consequence, decision-6 wrong file reference.
+- **Revision** (156 → 177 lines): added C4 (ALL_DRIVERS export); moved C3 to `products/map/test/`; removed Key Decisions table (consolidated into prose sections each with rejected alternative); added verbose-mode coverage in C6; rewrote reference-array section with explicit consequence + formatter trim decision; added `scoreIds > 0` clause to NO_MATCH trigger; named edit location in NO_MATCH copy; covered JSON in formatter dispatch; named README cp consequence; trimmed two-PRs recommendation to a single Out-of-design ordering note; tightened factual claim; renamed states `EMPTY_YAML`/`DISJOINT`/`MATCHED` → `NO_DRIVERS`/`NO_MATCH`/`MATCHED` (symmetric abstraction).
+- **Pass 2** (staff×3 re-review): **0 B / 0 H / 0 M / 2 L** distinct. Lows (Mermaid label parens, `attachComments` line-range nit) declined per protocol.
+
+### Artifact lineage
+
+- Spec on main: `specs/1180-starter-drivers-getdx-canonical/spec.md` (merged via PR #1048 `963c65cb`)
+- Design branch: `design/1180-starter-drivers-getdx`
+- Design PR: **#1058** opened 2026-05-20 awaiting human `design:approved`
+
+### Downstream
+
+- Plan pickup blocked on `design:approved` signal. When the plan runs, the staff-engineer (likely same agent) decides whether to write one `plan-a.md` covering both phases or two — design Out-of-design explicitly delegates this.

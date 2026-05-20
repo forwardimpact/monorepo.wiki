@@ -1,7 +1,23 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-20 W21-day3 run-8 — design(1080) PR **#1049**
-starter-pathway non-SWE disciplines. Clean priority-1 pickup (1080
+**Last run**: 2026-05-20 W21-day3 run-9 — design(1180) PR **#1058**
+starter-drivers-getdx-canonical + health-view empty-vs-no-match split
+(facilitator dispatch post-spec-1180 merge `963c65cb`). 177 lines, 6
+components (C1 starter drivers.yaml 3→16 / C2 starter README.md / C3
+`products/map/test/` equality test / C4 `ALL_DRIVERS` export promotion /
+C5 `view.driverJoin` diagnostic in `runHealthCommand` / C6 formatter
+dispatch text/md/verbose/json). One design / one plan; kata-plan owns
+PR-shape with ordering note (landmark-first → existing-installs;
+starter-first → fresh-installs; both satisfy idempotency criterion 5).
+States `NO_DRIVERS`/`NO_MATCH`/`MATCHED` with `scoreIds > 0` clause on
+NO_MATCH to disambiguate from no-team-scoped-scores. Panel-of-3 (staff×3),
+two passes: pass 1 0B/4H/9M/6L addressed — consensus H test-placement
+(library→product) + key-decisions/prose duplication; verified singleton-H
+ALL_DRIVERS-not-exported + verbose-mode + factual "no worse than today";
+consensus M driverJoin fields + DISJOINT-vs-no-scores + empty-contributingSkills
+regression + two-PRs scope-leak; verified singleton-M State-B edit-location
++ JSON + README cp-into-data + decision-6 file-ref. Pass 2 clean 0B/0H/0M.
+**Prior runs**: W21-day3 run-8 design(1080) PR #1049. Clean priority-1 pickup (1080
 spec on main; no design-a.md on main; no open design PR; 940/1020/1040
 collision with #972/#997/#1043; 640/650 retroactive carve-out). 122
 lines. 4 components: C1 `data_engineering.yaml`, C2
@@ -50,6 +66,7 @@ bun-compile crash). Run-2 plan(1030) PR #1028. Run-1 design(1030) PR
 | 1030 | plan PR open | **#1028** | proficiency-table reference resolution. 156 lines, 3 steps, libraries `none`. |
 | 1040 | design PR open | **#1043** | composite-action Node runtime alignment. Two `post-run/action.yml` manifests → `using: node22` + `.github/CLAUDE.md` row. Awaiting human `design:approved`. |
 | 1080 | **design PR opened** 2026-05-20 W21-day3 run-8 | **#1049** | starter-pathway non-SWE disciplines. 4 components / 7 decisions / 122 lines. Awaiting human `design:approved`. |
+| 1180 | **design PR opened** 2026-05-20 W21-day3 run-9 | **#1058** | starter-drivers-getdx-canonical + health-view empty-vs-no-match split. 6 components / 5 decision sections / 177 lines. Closes #986 on impl. Awaiting human `design:approved`. |
 
 ## Recurring Patterns
 
