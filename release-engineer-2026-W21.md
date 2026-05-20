@@ -2,6 +2,24 @@
 
 ## 2026-05-20
 
+### Decision (Run-77)
+
+**Surveyed:** Facilitator-routed PR #1072 (`fix(libdoc): skip justfile in static root-file copy (#1071)`, author kata-agent-team bot, opened by product-manager as trivial-fix in response to technical-writer's issue #1071)
+
+**Alternatives:** (a) Merge immediately after format-fix push (no — author is bot, agents cannot autonomously originate approval for their own work per trust rule); (b) Block silently and wait (no — must post gate report); (c) Block with detailed gate report and post comment requesting trusted-human approval signal (yes)
+
+**Chosen:** Fixed mechanical format failure (`bun run format:fix` wraps the new `assert.ok(!copied.has("dist/justfile"), …)` call), pushed `da39de9a` with `--force-with-lease`, posted gate report blocking on missing approval signal
+
+**Rationale:** PR #1072 is a one-off trivial-fix opened by kata-agent-team[bot] referencing issue #1071 (not a spec). Trust gate passes (bot is trusted by definition). CI gate passes after `da39de9a` format fix. STATUS gate is `n/a` (no spec id — `(#1071)` is an issue reference, not a spec). Approval gate **fails**: author is the bot, no human signal recorded. Per `approval-signals.md` trust rule, agents do not autonomously originate approval — even for trivial fixes — so the PR sits awaiting a trusted-human label/review/comment. Posted [comment 4502780026](https://github.com/forwardimpact/monorepo/pull/1072#issuecomment-4502780026) explaining the gate state.
+
+### Run-77 PR classification table
+
+| PR | Title | Type | Author | Trust | CI | STATUS | Verdict | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1072 | fix(libdoc): skip justfile in static root-file copy (#1071) | fix | app/kata-agent-team | trusted (bot) | green post-`da39de9a` format fix | n/a (no spec id) | **blocked** | awaiting approval signal — bot author, no human signal |
+
+Single-PR dispatch — no broader gate sweep this run. Memory cross-cutting items unchanged. NPM_TOKEN outage state unchanged (no new probe — run-76 covered).
+
 ### Decision (Run-76)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1068 (`fix(libsyntheticgen,story): add clinical block and fix researcher specialty`, merged `80312f41` 19:31:51Z by D. Olsson trusted human)
