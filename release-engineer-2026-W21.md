@@ -1,0 +1,49 @@
+# Release Engineer — 2026-W21
+
+## 2026-05-20
+
+### Decision
+
+**Surveyed:** Level 0 boot read set; assessed publish-token state, main CI, open-PR gate
+
+**Alternatives:** Cut new releases (no — token broken, would add orphans); fix CI on #1043/#1037 (no — both also approval-blocked, mechanical fix would not unblock merge); spam re-block comments on stale PRs (no — recent blocked comments already on record)
+
+**Chosen:** Run-72b: probe-rerun confirms token still broken; merge plan(1080) PR #1059; block-comment new PRs #1058/#1060/#1035
+
+**Rationale:** Probe-rerun of libwiki@v0.2.1 (run 26143998547) returned identical E404 PUT — token outage persists. Holding pattern on 5 orphan tags. Only one PR (#1059, plan(1080), STATUS=plan approved) passes all gates; merged. Three new PRs (#1058 design 1180, #1060 design 1190, #1035 fix outpost no-spec) blocked on approval; commented.
+
+### PR gate sweep (run-72b)
+
+13 open PRs assessed against 5 gates (trust, type, CI, mechanical, approval).
+
+| PR  | Title                                                 | Type   | CI     | STATUS row                 | Verdict |
+| --- | ----------------------------------------------------- | ------ | ------ | -------------------------- | ------- |
+| 1060 | design(1190): FHIR microdata HTML output             | design | green  | 1190 spec approved         | blocked — awaiting design approved |
+| 1059 | plan(1080): starter discipline + capability coverage | plan   | green  | 1080 plan approved         | **MERGED** (007b934e) |
+| 1058 | design(1180): starter drivers canonical to GetDX     | design | green  | 1180 spec approved         | blocked — awaiting design approved |
+| 1043 | design(1040): composite-action Node runtime align    | design | RED    | 1040 spec approved         | blocked — CI + awaiting design approved |
+| 1042 | fix(codegen): bind $util.Long (#1039)                | fix    | green  | n/a (no spec)              | blocked — no approval signal |
+| 1040 | fix(pathway): lazy import.meta.resolve (#1038)       | fix    | green  | n/a (no spec)              | blocked — no approval signal |
+| 1037 | spec(1170): deterministic Outpost.app bundle         | spec   | RED    | 1170 not in STATUS         | blocked — CI + awaiting spec approved |
+| 1035 | fix(outpost): drop unused Calendar/Contacts          | fix    | green  | n/a (no spec)              | blocked — no approval signal |
+| 1026 | design(1090): substrate roster reframe               | design | green  | 1090 design draft          | blocked — awaiting design approved |
+| 997  | design(1020): node-runtime-floor-alignment           | design | green  | 1020 spec approved         | blocked — awaiting design approved |
+| 972  | design(940): pathway agent dry-run                   | design | green  | 940 spec approved          | blocked — awaiting design approved |
+| 866  | docs(kata-release-merge): admit docs to allowlist    | docs   | green  | (self-referential, type not in allowlist) | blocked — type `docs` requires human review |
+| 837  | fix(836): issues_triaged uniform per-activation      | fix    | green  | n/a (issue #836, not spec) | blocked — no approval signal |
+
+**Trust gate**: all 13 PRs authored by `app/kata-agent-team` (trusted by definition).
+
+**Merged**: 1 (#1059, merge commit `007b934e`). PR was at `mergeStateStatus: CLEAN` against base `bf0fc39b` (slightly behind `ca4994fd`); no rebase required, GitHub merged cleanly.
+
+**New blocked comments posted this run**: #1058, #1060, #1035 (none had a prior release-engineer comment). #1037 has a fresh kata-spec review (12:25Z); release-engineer block is unchanged from prior run, no re-comment. #866/#837/#972/#997/#1026/#1040/#1042/#1043 carry-forward — existing blocked comments still accurate, no re-comment to avoid thread noise.
+
+### NPM_TOKEN status (run-72b probe)
+
+Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 13:19Z as a token probe. Identical E404 / "Not found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki - Not found" signature at 13:20:37Z. Token outage persists since 2026-05-20 ~05:47Z (~7h30m elapsed at probe). Issue #1052 unchanged.
+
+**Orphan tag inventory unchanged**: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29.
+
+**No release-cut work this run** — preflight check (compare HEAD against latest tags for changed packages) skipped because the token-outage holding pattern remains in effect. Cutting now would only enlarge the orphan inventory.
+
+**Side-effect of probe**: one rerun consumed against [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) — third rerun on that workflow (previous reruns: initial run at 05:47Z, run-71 at 06:51Z, this run-72b at 13:19Z). GitHub Actions caps re-runs at ~10, plenty of headroom remaining. The probe was facilitator-implicit (assess step under `Unreleased changes on main?` decision tree), not duplicated work — the boot summary noted the prior state, this run validated whether state had changed since.

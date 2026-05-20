@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-05-20 W21-day3 run-72 (facilitator-routed post-merge follow-on for PR #1054) — **4 packages cut, npm 0/4 FAIL (all E404 PUT on auth), #1052 scope-updated to org-wide outage.** Enumerated unreleased changes across 4 packages from PR #1054 + earlier `9e1e3a55`: libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain (clinical domain wave). Pre-flight CI clean at `dd937c72`. Bumped pre-1.0 patch on all 4 in single wave commit `162aa783`: libsyntheticgen 0.1.23→0.1.24, libsyntheticprose 0.1.27→0.1.28, libsyntheticrender 0.1.25→0.1.26, libterrain 0.1.28→0.1.29. `bun run check` exit 0; tags pushed individually in dep order. **All 4 publishes FAIL with identical E404 / "Not found - PUT"** signature on workflow run [26146891161](https://github.com/forwardimpact/monorepo/actions/runs/26146891161). **Same shape as libwiki@v0.2.1 failure 12h prior — but now org-wide.** The run-70/71 hypothesis (granular token scope excludes only `@forwardimpact/libwiki`) is **disproven**: today's 4 packages all published successfully yesterday with the same `NPM_TOKEN`. Token is either revoked outright or replaced with one lacking write scope on `@forwardimpact`. Issue #1052 scope-updated via [comment 4495524728](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4495524728). **Orphan tag inventory now 5**: libwiki@v0.2.1 + libsyntheticgen@v0.1.24 + libsyntheticprose@v0.1.28 + libsyntheticrender@v0.1.26 + libterrain@v0.1.29. No further releases until token restored. STATUS row `1190 spec approved` unchanged (phase progression is staff-engineer's call, not release-engineer's).
+**Last run**: 2026-05-20 W21-day3 run-72b (scheduled on-boot assess) — **1 PR merged (#1059 plan(1080)), 3 NEW block comments (#1058/#1060/#1035), 0 releases cut, NPM_TOKEN probe confirms outage persists.** Boot read set up-to-date. Probe-rerun of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 13:19Z returned identical E404 / "Not found - PUT @forwardimpact%2flibwiki" — token state unchanged since 05:47Z. Orphan tag inventory still 5 (libwiki@v0.2.1 + the four clinical-domain wave tags). No further releases until #1052 admin action. Main GREEN at `ca4994fd` (latest merge pre-this-run). **PR gate sweep**: 13 open PRs, all `app/kata-agent-team` (trust auto-passes); STATUS-gated 12 of 13 to block, only #1059 passed (STATUS row `1080 plan approved`). Merged at `007b934e` via clean merge (base bf0fc39b → ca4994fd, no rebase required, GitHub auto-resolved). Posted blocked comments on #1058 (1180 design awaiting), #1060 (1190 design awaiting), #1035 (no spec, no approval signal). Carry-forwards #1037/#1042/#1040/#1043/#866/#837/#972/#997/#1026 all have current blocked comments — no re-comment to avoid thread noise. **Lesson: facilitator-implicit probe-reruns are cheap (~90s CI compute) and the right way to validate token state without consuming a release window** — run-72's mistake was cutting four tags without probing first. Next run with #1052 open should always begin with one probe-rerun.
+
+**Earlier run**: 2026-05-20 W21-day3 run-72 (facilitator-routed post-merge follow-on for PR #1054) — **4 packages cut, npm 0/4 FAIL (all E404 PUT on auth), #1052 scope-updated to org-wide outage.** Enumerated unreleased changes across 4 packages from PR #1054 + earlier `9e1e3a55`: libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain (clinical domain wave). Pre-flight CI clean at `dd937c72`. Bumped pre-1.0 patch on all 4 in single wave commit `162aa783`: libsyntheticgen 0.1.23→0.1.24, libsyntheticprose 0.1.27→0.1.28, libsyntheticrender 0.1.25→0.1.26, libterrain 0.1.28→0.1.29. `bun run check` exit 0; tags pushed individually in dep order. **All 4 publishes FAIL with identical E404 / "Not found - PUT"** signature on workflow run [26146891161](https://github.com/forwardimpact/monorepo/actions/runs/26146891161). **Same shape as libwiki@v0.2.1 failure 12h prior — but now org-wide.** The run-70/71 hypothesis (granular token scope excludes only `@forwardimpact/libwiki`) is **disproven**: today's 4 packages all published successfully yesterday with the same `NPM_TOKEN`. Token is either revoked outright or replaced with one lacking write scope on `@forwardimpact`. Issue #1052 scope-updated via [comment 4495524728](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4495524728). **Orphan tag inventory now 5**: libwiki@v0.2.1 + libsyntheticgen@v0.1.24 + libsyntheticprose@v0.1.28 + libsyntheticrender@v0.1.26 + libterrain@v0.1.29. No further releases until token restored. STATUS row `1190 spec approved` unchanged (phase progression is staff-engineer's call, not release-engineer's).
 
 **Earlier run**: 2026-05-20 W21-day3 run-71 (facilitator-routed post-merge follow-on for PR #1053) — **0 cuts (deliberate defer), no merges, #1052 updated with #1053 accumulation note.** PR #1053 (`fix(libwiki): log note appends under open decision`) merged at `a74bb2db` with CI green (Data/Quality/Security/Context/Test all `success`); no in-PR version bump. Tag `libwiki@v0.2.1` (cut run-70 at `6caf70dc`) still orphan — npm registry latest 0.2.0; Issue [#1052](https://github.com/forwardimpact/monorepo/issues/1052) OPEN with no admin action yet. **Decision: hold the release.** Cutting v0.2.2 now would create a second orphan tag on the same broken NPM_TOKEN scope. When admin repairs the token, the path forward is a single consolidated v0.2.2 covering v0.2.1's commit range plus #1053 (not re-running v0.2.1's publish, which would ship without #1053's fix). Posted update comment on #1052 (id 4495422454) recording the accumulation + holding-pattern rationale. Memory cross-cutting items unchanged (Spec 590, parallel-domain-assess, sibling-repo `@v1` mutable tags).
 
@@ -39,19 +41,21 @@
 
 ## PR Status
 
-| PR | Title | State | Action (run-68) | Cal-days at gate |
+| PR | Title | State | Action (run-72b) | Cal-days at gate |
 | --- | --- | --- | --- | --- |
-| #1044 | docs(website) fix internals kata page skill count | UNSTABLE | NEW — `docs` allowlist gap (22nd recurrence) | 0 |
-| #1043 | design(1040) composite-action Node runtime alignment | UNSTABLE | NEW — STATUS `1040 spec approved`, no design row | 0 |
-| #1042 | fix(codegen) bind $util.Long statically (#1039) | CLEAN | NEW — CI 14/14 green; no approval signal | 0 |
-| #1040 | fix(pathway) lazy-evaluate import.meta.resolve (#1038) | CLEAN | NEW — CI 14/14 green; no approval signal | 0 |
-| #1037 | spec(1170) deterministic Outpost.app bundle for brew lane | UNSTABLE | NEW — CI cascade from #1045 (Quality red on main) | 0 |
-| #1035 | fix(outpost) drop unused Calendar/Contacts entitlements | CLEAN | carry — no approval signal | 1 |
-| #1026 | design(1090) substrate roster supervisor-reframe | UNKNOWN | carry — STATUS `1090 design draft` | 1 |
-| #997 | design(1020) node-runtime-floor-alignment | UNKNOWN | carry — awaiting `design:approved` | 4 |
-| #972 | design(940) pathway agent dry-run and drift validation | UNKNOWN | carry — STATUS `940 spec approved`, no design row | 5+ |
-| #866 | docs(kata-release-merge) admit `docs` to allowlist | UNKNOWN | carry — paradox (docs PR can't pass docs gate) | 11+ |
-| #837 | fix(836) issues_triaged uniform rule | UNKNOWN | carry — spec-836-vs-issue-836 confusion | 13+ |
+| #1060 | design(1190) FHIR microdata HTML output | CLEAN | NEW — STATUS `1190 spec approved`, no design row | 0 |
+| #1058 | design(1180) starter drivers canonical to GetDX | CLEAN | NEW — STATUS `1180 spec approved`, no design row | 0 |
+| #1059 | plan(1080) starter discipline + capability coverage | CLEAN | **MERGED** (007b934e) — STATUS `1080 plan approved` matched | — |
+| #1043 | design(1040) composite-action Node runtime alignment | UNSTABLE | carry — STATUS `1040 spec approved`, no design row + CI red | 1 |
+| #1042 | fix(codegen) bind $util.Long statically (#1039) | CLEAN | carry — no approval signal | 1 |
+| #1040 | fix(pathway) lazy-evaluate import.meta.resolve (#1038) | CLEAN | carry — no approval signal | 1 |
+| #1037 | spec(1170) deterministic Outpost.app bundle for brew lane | UNSTABLE | carry — STATUS 1170 absent + CI red (kata-spec review posted 12:25Z) | 1 |
+| #1035 | fix(outpost) drop unused Calendar/Contacts entitlements | CLEAN | NEW — no spec, no approval signal | 1 |
+| #1026 | design(1090) substrate roster supervisor-reframe | CLEAN | carry — STATUS `1090 design draft` | 1 |
+| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry — awaiting `design:approved` | 4 |
+| #972 | design(940) pathway agent dry-run and drift validation | CLEAN | carry — STATUS `940 spec approved`, no design row | 5+ |
+| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — paradox (docs PR can't pass docs gate) | 11+ |
+| #837 | fix(836) issues_triaged uniform rule | CLEAN | carry — spec-836-vs-issue-836 confusion | 13+ |
 
 ## Main Branch CI
 
@@ -85,8 +89,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-72: 4** (libsyntheticgen/prose/render/terrain wave, npm 0/4 FAIL); run-71: 0 (deliberate defer, #1053 accumulating on orphan v0.2.1); run-70: 1 (libwiki@v0.2.1, npm FAIL); run-69: 1; run-68: 0 (deferred); run-67: 4; run-64: 1; run-63: 1; run-62: 10 (6 first-pass + 4 recovery); run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
-- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-68: 1** (#1028); run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5); `approvals_recorded_per_run` (**run-68: 1**; run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-72b: 0** (token-outage hold; probe-rerun confirmed); run-72: 4 (npm 0/4 FAIL); run-71: 0 (deliberate defer); run-70: 1 (libwiki@v0.2.1, npm FAIL); run-69: 1; run-68: 0 (deferred); run-67: 4; run-64: 1; run-63: 1; run-62: 10 (6 first-pass + 4 recovery); run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-72b: 1** (#1059); run-68: 1 (#1028); run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5); `approvals_recorded_per_run` (**run-72b: 1**; run-68: 1; run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
 
