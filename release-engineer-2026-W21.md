@@ -2,7 +2,23 @@
 
 ## 2026-05-20
 
-### Decision
+### Decision (Run-73)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1063 (`refactor(facilitator,agent-react): structural L0/L4 split for multi-addressee fan-out`, merged `4560fc72` 14:19Z by D. Olsson trusted human)
+
+**Alternatives:** Cut libeval@v0.1.44 immediately (no — NPM_TOKEN still broken, would add 6th orphan); skip probe-rerun and rely on run-72b's 13:19Z signal (no — token state can change at any time and probes are cheap per run-72b lesson); no-op (no — accumulation needs to be logged on #1052)
+
+**Chosen:** Run-73: probe-rerun confirms token still broken at 14:23Z (>8h since first failure); defer libeval@v0.1.44; comment accumulation on #1052
+
+**Rationale:** Probe-rerun of libwiki@v0.2.1 (run 26143998547) returned identical E404 PUT at 14:23:05Z. PR #1063 modified `libraries/libeval/src/facilitator.js` (7 additions/7 deletions) — would normally cut libeval@v0.1.44 (pre-1.0 patch absorbing the single new commit on top of v0.1.43). Holding to avoid creating a 6th orphan tag. Posted accumulation comment 4499362727 on #1052. Single-PR dispatch — no gate sweep this run.
+
+### Run-73 changed-package enumeration
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| libeval | v0.1.43 | `4560fc72` (#1063) | **DEFERRED** v0.1.44 (token outage) |
+
+### Decision (Run-72b)
 
 **Surveyed:** Level 0 boot read set; assessed publish-token state, main CI, open-PR gate
 
