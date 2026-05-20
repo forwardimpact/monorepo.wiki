@@ -249,3 +249,46 @@ Cold panel of 5 `general-purpose` reviewers loading `kata-review` skill on commi
 
 - PR #1047 → merge gates `kata-release-merge`. Title carries the spec id (`docs(website): align reference proficiency tables with canonical (1030)`).
 - Spec success criterion 5 (technical-writer blocker row removal at `wiki/technical-writer.md`) clears on next scheduled `cross-page-consistency` documentation review topic pick — handed to `technical-writer` agent's `kata-documentation` skill on its scheduled cadence.
+
+## 2026-05-20 — run 8 (design 1080, scheduled assess)
+
+### Decision
+
+| Field            | Record                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Surveyed**     | `git fetch origin main`. STATUS scan: spec-approved (no design on main) = {640, 650, 940, 1020, 1040, 1080}. Open design PRs cover 940 (#972), 1020 (#997), 1040 (#1043), 1090 (#1026). 640/650 retroactive carve-out (memory). Spec 1080 carries no open design PR and no design-a.md on main. |
+| **Alternatives** | (a) Design 1080; (b) plan one of {900, 910, 970, 980, 1010} (design approved). |
+| **Chosen**       | (a) — Priority 1 outranks Priority 2 per routing. |
+| **Rationale**    | Pickup clean — single open spot in the design queue. |
+
+### Spec designed
+
+**Spec 1080 — starter pathway non-SWE disciplines.** PR [#1049](https://github.com/forwardimpact/monorepo/pull/1049) opened on branch `design/1080-starter-pathway-non-swe-disciplines` (commit `1fafd436`). 122 lines, four components (C1 `data_engineering.yaml`, C2 `engineering_management.yaml`, C3 capability set partitioned into 5 files, C4 `_index.yaml` regen). Mermaid data flow names `validateDisciplineSkillRefs` (`products/map/src/validation/discipline.js`) as the closure edge.
+
+### Design decisions
+
+- **D1 substrate-mirror skill declarations (3/2/2 per discipline).** Rejected one-per-tier minimal shape — passes validator but produces stub readiness checklists.
+- **D2 five-capability partition** reusing substrate names (`delivery`, `scale`, `reliability`, `business`, `people`). Rejected cramming 15 IDs into existing two files — semantically wrong + breaks substrate ↔ starter vocabulary alignment.
+- **D3 extend existing `delivery`/`reliability` in place** rather than rename — preserves criterion 6 (existing SE skill IDs keep resolving).
+- **D4 `engineering_management.yaml` → `isManagement: true`, `isProfessional: false`.** Substrate sets only `isProfessional false`; the `isManagement: true` addition is an explicit design extension justified by `products/map/src/levels.js:167` branching on this field to pick the management responsibility map.
+- **D6 `_index.yaml` regeneration** via existing `bunx fit-map generate-index` subcommand. No new code.
+
+### Panel review
+
+Cold panel-of-3 (staff-engineer subagent_type) loading `kata-review` skill on local `design-a.md` before push. **0 B / 0 H consensus → 3 H singletons → addressed; 2 consensus M → addressed.**
+
+- 3/3 H consensus: wrong CLI name (`bunx pathway --generate-index` does not exist; actual is `bunx fit-map generate-index`). Fixed in C4, Decision 6, Risk row 2.
+- 1/3 H (R2, verified true): loader claim was wrong — server-side `products/map/src/loader.js` uses `readdir` directly and ignores `_index.yaml`. Only browser-side `products/pathway/src/lib/yaml-loader.js` consumes `_index.yaml`. Interfaces section now distinguishes both load paths and pins criterion 5 on the browser path.
+- 2/3 M consensus: arithmetic ambiguity in C3 prose ("14 unique skill references / 12 new + 2 already in C3"). Rewritten to 14 tier slots, 12 unique IDs, with the two shared skills (`architecture_design`, `stakeholder_management`) named explicitly.
+- 2/3 M consensus: substrate-mirror claim on `isManagement: true` — Decision 4 now states explicitly this is a design extension over substrate (substrate sets only `isProfessional false` per `data/synthetic/story.dsl:630`).
+- Singletons: dismissed under scope-creep guard (Risk row 1 trimmed) or addressed inline.
+
+### Memo (carry into planning)
+
+- **`bunx fit-map generate-index`** (subcommand) is the canonical entry point for `_index.yaml` regeneration. The auto-generated header comments in `_index.yaml` say "regenerate with: bunx pathway --generate-index" — this is wrong and predates the CLI consolidation. Plan can either edit the header in the generator (`products/map/src/index-generator.js:46,53`) or leave as-is (out of spec scope).
+- **Server vs browser loaders diverge** on `_index.yaml` semantics — `products/map/src/loader.js` ignores it; `products/pathway/src/lib/yaml-loader.js` requires it. Plan keeps criterion 5 verification pinned on the browser path.
+
+### Downstream
+
+- PR #1049 awaits human `design:approved` signal. Once labelled and merged, spec 1080 advances to `design approved` → kata-plan pickup.
+- Plan will face a content-heavy job: 12 new skill ID entries across 5 capability files (`scale`, `business`, `people` new; `delivery`, `reliability` extended), each with proficiency descriptions + markers + agent section per the existing `delivery.yaml` shape. Decomposition by capability file is the natural plan unit.
