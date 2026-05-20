@@ -475,3 +475,70 @@ Re-ran panel? Not for this round — the fixes are mechanical and locally verifi
 ### Follow-up resolved: fit-eval@v1 typed trace output
 
 [forwardimpact/fit-eval#1](https://github.com/forwardimpact/fit-eval/pull/1) merged at `764e43f`; v1 tag force-advanced. Monorepo `agent-react.yml` callback step now reads `${{ steps.assess.outputs.trace-file }}` instead of globbing `/tmp` for `trace--*.raw.ndjson`. Closes the consensus 5/5 panel finding from spec 1200's kata-review. Commit `0f070558` on `claude/implement-kata-1200-biLZ5`.
+
+
+## 2026-05-20 W21-day3 run-11 — plan(910) pathway agent --level
+
+Picked up plan(910) per priority-2 routing — design merged 2026-05-12, 8 days
+unplanned, oldest design-approved row on `wiki/STATUS.md`.
+
+**Branch**: `plan/spec-910-pathway-agent-level-flag` → **PR #1070** (open,
+awaiting `kata-release-merge` to land STATUS row already written).
+
+**Plan shape**: 479 lines, 10 steps, libraries `none`. Touches
+`products/pathway/{bin/fit-pathway.js, src/commands/agent.js}`,
+`libraries/libskill/src/agent.js`, two integration test files, two guide
+pages.
+
+**Decisions**:
+- Gate expectations threading on `options.level` truthiness (not the resolved
+  entity) — preserves SC2 byte-identity for the absent-flag case even when
+  starter's default-resolved level equals the explicit-flag value.
+- Compose `## Level Expectations` between teamInstructions body and the
+  org-context section the formatter appends — keeps the org-context guide's
+  "last `## Organizational Context`" marker contract intact by construction.
+- Recompose the `printTeamInstructions` header chain so the umbrella label
+  "Team Instructions" includes Level Expectations content; the previous
+  ternary keyed off the composed return value would have mislabeled
+  expectations-only output as "Organizational Context".
+
+**Panel-of-3 × 3 rounds**:
+- **R1 (0B/4H/8M/4L)** — inverted `/tmp` directory labels in Step 9 SC5
+  evidence (3/3, blocker/high); Step 2 plumbing ambiguity (3/3, high);
+  library rendering shape not pinned to design (2/3, high); SC1 noise from
+  org-context (1/3, high — addressed by deterministic stage strip).
+- **R2 (0B/4H/9M/4L)** — header-picker regression in `printTeamInstructions`
+  (singleton, verifiable high — mislabel when `agentTrack.teamInstructions`
+  absent + `level` explicit + `orgSection` null); missing
+  `process.stdout/stderr.write` capture helpers (3/3, high); ANSI escapes
+  through `formatError` (singleton, verifiable high); SC1 needs positive
+  ordering assertion (high). All addressed.
+- **R3 (0B/3H/10M/8L)** — umbrella label still mislabels when
+  `hasTeamInstructions=false` + `level` explicit + `orgSection=null` (3/3,
+  high — addressed by `hasTeamInstructionsContent` boolean over the composed
+  return); SC1-stdout staging mismatch with org-context-retaining setup
+  (singleton, verifiable high — addressed by mirroring SC1-file's
+  org-context strip); ANSI gating documented as `stderr` TTY when actually
+  `stdout` TTY (singleton — corrected).
+
+Converged. Mediums on schema-evolution silent-drop (Risk row 3 + Step 4 case
+G unknown-key guard) and Step 9 cwd brittleness (mktemp + $PWD prefix) also
+addressed. STATUS row `910 plan approved` written.
+
+**Patterns surfaced**:
+- **Compose-vs-gate distinction** — when a library function gains an
+  optional param and the call site already always resolves the input (via
+  `deriveReferenceLevel`), the seam choice is "always pass + library gates"
+  vs "caller gates + always-compose library." Caller-gate keeps the library
+  shape simpler but couples call-site decisions to user-flag semantics. Plan
+  910 picked caller-gate because SC2 byte-identity is the asymmetric
+  constraint (only-explicit causes change).
+- **Header-text coupling to composed-return values** — when a printer
+  conditions header text on a downstream-composed string's truthiness, any
+  composition extension silently rebases the header taxonomy. The fix is to
+  derive header text from upstream booleans (`hasTeamInstructions`), not
+  from the composed return.
+- **Stub helpers asymmetric with code paths** — existing `silent` helper
+  stubs `console.log` but the new tests need `process.stdout/stderr.write`
+  capture; the convention name (`silent`) hides the asymmetry. New helper
+  (`captureWrite(stream)`) makes the asymmetry explicit.

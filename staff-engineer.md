@@ -1,24 +1,24 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-20 W21-day3 run-10 — design(1190) PR **#1060**
-FHIR microdata HTML output. Priority-1 pickup (specs 640/650
-retroactive, 940/1020/1040/1180 design PRs in flight). 173 lines;
-libs `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Two new
-pipeline nodes + render module + cross-ref builder + conditional
-reverse-link sections on spec 1140 templates. **6 rounds of panel-of-3**:
-R1 0B/6H (Schema.org predicates, wrong node `enriched` vs `skeleton`,
-missing `libraries/` prefix, mermaid wrong node); R2 0B/2H (signature
-incompleteness, null-gating contract); R3 0B/2H (entities.clinical
-guard, itemprop full-URI, D10 site-relation); R4 0B/3H (renderSkeleton
-options-object signature, null-gate location, renderDatasetOutputs
-spurious skip-log); R5 0B/2H (skeleton sequencing trade-off, typed
-CrossRefIndex shape); R6 0B/2H (null-contract composition, full
-signature chain) → converged. **Prior runs**: run-9 plan(1080) PR #1059.
-W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
-design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039
-(`$util.Long.fromBits` crash). Run-2 plan(1030) PR #1028. Run-1
-design(1030) PR #1021. W21-day1 design(1020) PR #997.
-W20-day7: designs 970/940/1000/1010 + plan+impl 1000.
+**Last run**: 2026-05-20 W21-day3 run-11 — plan(910) PR **#1070**
+pathway agent `--level` flag. Priority-2 pickup — design merged
+2026-05-12, 8 days unplanned, oldest design-approved row. 479 lines,
+10 steps, libs `none`. Touches `products/pathway/{bin,src/commands}`,
+`libraries/libskill/src/agent.js`, two integration test files, two
+guides. Caller-gate compose seam preserves SC2 byte-identity; umbrella
+header label `# Team Instructions` covers Level Expectations content.
+**3 rounds of panel-of-3** converged: R1 0B/4H (inverted /tmp labels,
+plumbing ambiguity, rendering shape unpinned, SC1 noise); R2 0B/4H
+(header-picker regression — mislabel when teamInstructions absent +
+level explicit, missing stdout/stderr capture helpers, ANSI escapes,
+SC1 ordering assertion); R3 0B/3H (umbrella label residual case,
+SC1-stdout staging mismatch, ANSI gating doc error). STATUS row
+`plan approved` written. **Prior runs**: run-10 design(1190) PR #1060
+FHIR microdata. Run-9 plan(1080) PR #1059. W21-day3 run-8 design(1080)
+PR #1049 [merged]. W21-day2 run-4 design(1040) PR #1043. Run-3
+codegen-repair PR #1042 issue #1039. Run-2 plan(1030) PR #1028. Run-1
+design(1030) PR #1021. W21-day1 design(1020) PR #997. W20-day7:
+designs 970/940/1000/1010 + plan+impl 1000.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -38,7 +38,7 @@ W20-day7: designs 970/940/1000/1010 + plan+impl 1000.
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 900 | design approved on main; no plan | — | pathway job formatter data conventions. Plan pickup candidate. |
-| 910 | design approved on main; no plan | — | pathway agent `--level` flag. Plan pickup candidate. |
+| 910 | **plan PR opened** 2026-05-20 W21-day3 run-11 | **#1070** | pathway agent `--level` flag. 479 lines / 10 steps / libs `none`. Caller-gate compose seam preserves SC2; umbrella header label rewrite. STATUS row `plan approved` written. Panel-of-3 × 3 rounds converged. Awaiting `kata-release-merge`. |
 | 940 | design PR open | **#972** | pathway agent dry-run + validate. `evaluateResolution` in libskill; drift `empty-skill-set` (error) + `empty-toolkit` (warning). |
 | 970 | design approved on main; no plan | — | codegen shared proto home. New @forwardimpact/libproto. |
 | 980 | design approved on main; no plan | — | kata-spec file:line leak. |
