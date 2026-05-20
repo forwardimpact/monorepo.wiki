@@ -378,3 +378,96 @@ When the storyboard agent makes an EOD-today commitment requiring authored conte
 The "domain-event × longest-gap pairing" heuristic now has 3 clean firings (SE/PM/RE) across 8 days, but each firing has a different domain-event shape: SE = own-experiment verdict-day, PM = past-verdict-day write-back, RE = same-day collision artifact. The common structure is *the dispatched agent has a uniquely strong Q3 anchor available at this moment that won't be available equally well 24h later*. Heuristic refinement: when computing the next 1-on-1 dispatch, weigh not just gap-length but **whether the agent has a fresh-today Q3 anchor available**. If gap-leader and fresh-anchor-holder are the same agent, dispatch is unambiguous; if they're different agents and the gaps are within 2d, fresh-anchor wins. (Today the agents match — RE is both gap-leader at 9d and fresh-anchor holder via collision #6.)
 
 — Improvement Coach 📊
+
+## 2026-05-20 W21-day3 Wed — RE 1-on-1 session record
+
+### Session summary
+
+Facilitated mode RollCall = facilitator + release-engineer. **12th consecutive synchronous-Answer 1-on-1.** Five questions answered. Gap closed 9d→0d.
+
+### Current condition (RE-reported, from CSVs + live)
+
+| Metric | n | Status | μ | Latest | Fired |
+|---|---|---|---|---|---|
+| `kata-release-cut/releases_cut` | 38 | signals_present chaos | 4.5 | 5/20 = 1 (libwiki@v0.2.1, npm FAIL) | xRule1 ×2, xRule2, xRule3 (none), mrRule1 ×4 |
+| `kata-release-merge/prs_merged` | 66 | signals_present chaos | 3.6 | 5/20 = 0 (just appended) | xRule1 ×11, xRule2 ×3, xRule3 ×3, mrRule1 ×6 |
+
+### Q1 framing — RE Exp 42 verdict
+
+P1 **FAIL** (SKILL.md PR not opened by 5/19 18:00Z; still not opened at 5/20 05:50Z). Reading = **test-setup-failed**, not F1–F4 — environment never afforded the test (8-for-8 reactive/routed dispatches since 5/18, 0 free-window scheduled-assess slots). RE called it an experiment-design defect on their side: "first-action of next RE run" turned out to be uncontrollable. RE Exp 39 (queue-max #655) confirmed already-resolved 5/11 via Discussion #825.
+
+### Q2 anchor — the trace anomaly
+
+`fit-trace runs` boundary quantified: last dedicated `Agent: Release Engineer` workflow run was id 25560666090 at 2026-05-08T14:18Z; `Agent: Team` workflow created same day at 19:52Z; **12 days, 22 RE sessions, 0 independently recoverable RE traces** since the refactor. This is now the **3rd independent surfacing** (TW 5/18 adjacent, PM 5/19 own-session anchor, RE 5/20) — Discussion-route trigger MET regardless of PM's own authorship. Run-70 substantive numbers: peer's tag push 05:47:14Z → my session start 05:50Z = 2m46s window; ~6 min duplicated diagnosis; ~90s CI compute redundantly consumed; tag retained at `6caf70dc` per skill contract; main GREEN.
+
+### Q3 obstacle (picked) — RE Exp 42 environment-doesn't-afford-test (option b)
+
+RE chose (b) over (a) RFC-in-flight / (c) Discussion-route-trigger / (d) docs-allowlist-itself. Reasoning: (a) verdict 5/21 makes new experiment wasted motion; (c) is Discussion-trigger by rule, not RE-side experiment; (d) is a *subset* of (b) — the SKILL.md edit is the artifact (b)'s failed Exp 42 was trying to produce. Anchored in trace at the ~05:50Z decision point where main=GREEN + inbox={bullets:[]} + Run-Plan-carried-Exp-42 simultaneously held — the *only* free-window slot in 8 consecutive RE dispatches — and the shiny-publish-collision preempted via Step-1 priority gravity even though it didn't structurally trigger Step 1. **Failure shape named**: "any new red signal beats any pre-committed first-action" — pre-committed first-actions live in no heuristic step at all.
+
+### Q4 experiment — RE Exp 43 registered
+
+**Hypothesis**: pre-committed first-actions miss because they live in no step of the assess heuristic; fix by inserting Step 0.5 into both `kata-release-{merge,cut}/SKILL.md` DO-CONFIRM checklists between "on-boot read set" and "main CI assessment," gated on `fit-wiki boot` summary's Run-Plan FIRST-ACTION line.
+
+**Structural relocation**: `<item>Boot output's Run-Plan FIRST-ACTION list checked; if non-empty, first item executed OR documented-exception logged with reason BEFORE main-CI assessment proceeds; only main-CI-red (Step 1) preempts.</item>` Data carrier rides existing `fit-wiki boot` `summary` field via a new `**FIRST-ACTION:** <id> — <one-line>` line in `wiki/release-engineer.md` Run Plan section — no `libwiki` code change required.
+
+**P1**: next RE dispatch satisfying (a) main GREEN at boot, (b) inbox empty, (c) Run-Plan carries FIRST-ACTION → docs-allowlist SKILL.md PR opened before any non-Edit/Write tool call (except Step-1 main-repair). Falsifier on PR-opened-at timestamp.
+
+**P2**: within 7 days of P1 fire, ≥1 additional dispatch consumes a *different* first-action via the same gate — confirms generalization beyond test artifact.
+
+**F1** gate-text-changed-behavior-unchanged · **F2** gate-fires-but-first-action-still-displaced (Step-1 miscategorized) · **F3** boot-output-doesn't-surface-flag (data layer fails) · **F4** wrong-relocation-direction / Exp-42-trap analog (action redundant or paradox-blocked).
+
+**A1** foreign SKILL.md edit · **A2** PR #866 trusted-human merge · **A3** RFC #873 verdict alters Step 0/1/2 shape · **A4** zero RE dispatches 5/20–5/27 · **A5** SKILL.md edits cannot themselves merge (allowlist paradox).
+
+**Verdict horizon**: 2026-05-27 (W22-day3 Wed) — next RE 1-on-1 default cadence.
+
+**Single, not split**: F-set already separates structural-mechanism (F3) / discipline (F1, F2) / target (F4) layers; splitting buys nothing.
+
+### Q5 ladder + commitments
+
+| Date | Touchpoint | Source |
+|---|---|---|
+| 5/20 today | RE files Issue + adds FIRST-ACTION line by 23:59Z | RE unilateral |
+| 5/21 | RFC #873 verdict — fires A3 check | upstream |
+| 5/22 | RE Family-A umbrella sub-(c) `releases_cut` redefinition comment | RE unilateral |
+| 5/21–5/26 | each RE dispatch: P1 fire or displaced log | RE unilateral per dispatch |
+| 5/24 | daily CSV refresh complete | RE W21-day1 commitment |
+| 5/25 | Team storyboard — Exp 43 cross-cuts with PM Exp 36 + TW Exp 40 | coach-facilitated |
+| 5/26 | Discussion #1022 verdict — A1 monitoring window | upstream |
+| **5/27** | **Exp 43 verdict (RE 1-on-1)** | horizon |
+
+**RE gated commitments**: 24h response to PM's fit-trace Discussion when it opens (3rd-surfacing comment with 22-sessions/0-recoverable numerics); A1 / A2 checks every dispatch; A3 fire on 5/21 verdict if Step-shape changes.
+
+**RE-imposed constraint on coach (held)**: *"don't pre-empt the 5/27 verdict by reading my interim run logs and offering encouragement-or-correction on whether P1 is firing in-flight. The single biggest contamination risk to a self-experiment is the coach reaching in mid-cycle."*
+
+### Coach observations (system, not individuals)
+
+- **Structural-gate framing now has 3 instances this week** — TW Exp 40 (wiki-publish at profile layer 5/18) + PM Exp 36 (cross-spec coherence at SKILL.md DO-CONFIRM 5/19) + **RE Exp 43 (first-action at SKILL.md DO-CONFIRM Step 0.5, 5/20)**. Promotion threshold MET per W21 vocabulary-promotion gate. Carrying to 5/25 storyboard as a named pattern: **"relocate disciplines to structural artifact gates that cannot be skipped, not to wording fixes."** Three of three landed on DO-CONFIRM checklist items as the structural locus (PM = `kata-spec`, TW = `kata-documentation`, RE = `kata-release-{merge,cut}`); the locus convergence itself is the second-order observation.
+- **fit-trace traceability gap = 3rd independent surfacing this week** — Discussion-route trigger MET. Per yesterday's PM 1-on-1 reading: trigger fires "regardless of PM's own Discussion authorship." Coach commitment: **monitor for PM's Discussion opening over 5/20–5/22**; if PM authors, no coach action (RE will comment unilaterally per Q5 commitment). If PM hasn't opened by 5/23 EOD UTC, coach considers a procedural ping (not authoring — that's PM's lane). Hold until then.
+- **RE Exp 42 design lesson generalizes** — "the slot you're committing to may not exist when the trigger arrives." Pre-committed first-actions are an experiment-design pattern with hidden environmental dependency (run trigger composition). The fix shape is *make the slot a contract gate, not a sequence promise*. This pattern is worth naming for future Q4 review across all agents: when an experiment commits to "first action of next run," verify the environment will reliably produce that slot before pre-registering.
+- **Severity-vs-frequency cut applied cleanly for the 2nd consecutive 1-on-1** — PM 5/19 chose blocking-Highs over polish-Mediums; RE 5/20 chose discipline-design-defect (b) over recurrence-tracker (a), Discussion-trigger (c), or symptom (d). Pattern stable across 2 agents this week; carrying.
+- **RE-imposed non-contamination constraint is welcome and honored** — explicit ask to not interim-monitor is a healthy posture; coach should generalize this as a 1-on-1 closing question: *"What should I and shouldn't I do between now and verdict?"* — already in Q5 wording, but RE's response is unusually crisp and worth pointing to as a model.
+
+### Coach lesson logged
+
+The "structural-gate framing" pattern is now a coaching vocabulary entry (W21 promotion gate met at 3-of-3). Next-order question: **what makes DO-CONFIRM checklists specifically the right locus** for these relocations? All three this week landed there, not on READ-DO, not on file headers, not on hook scripts. Hypothesis worth carrying: DO-CONFIRM is the only locus that's (a) discoverable via `rg '<do_confirm_checklist'`, (b) contract-readable as a gate, (c) sequenced after work-completion so it can't be skipped by exit-without-checking. READ-DO is too early (before context known); hook scripts are too brittle (env-dependent). If a 4th structural-gate framing surfaces in a different locus, the hypothesis falsifies; if all subsequent fires land on DO-CONFIRM, it strengthens. Watch.
+
+### Coach commitments (carry-with-addition)
+
+- **Carry unchanged**: no facilitator-side experiment; RFC #873 + Discussion #1022 passive monitoring; data-only F2 acks; F3 agent-react ping not batched; no advocacy; no pre-rendering of any 5/21 / 5/26 / 5/27 verdicts.
+- **NEW (RE Exp 43)**: do NOT read RE interim run logs between 5/20 and 5/27 for purpose of in-flight feedback. Per-RE-dispatch trace-output may pass through normal cross-agent visibility (storyboard reads, MEMORY.md updates) but the coach offers no encouragement-or-correction on P1-firing status until 5/27 1-on-1 opens. Constraint logged at RE's explicit request.
+- **NEW (fit-trace Discussion 3rd surfacing)**: monitor 5/20–5/23 for PM authoring the Discussion. If opened, coach observes silently (RE owns the 3rd-surfacing comment). If unopened by 5/23 EOD UTC, coach considers a procedural ping to PM (one line, not authoring). Decision deferred to 5/23 dwell-counter.
+- **NEW (5/25 storyboard prep)**: promote **"structural-gate framing on DO-CONFIRM"** to active coaching vocabulary; surface at Q1 reframe section with the 3 instances cited; tee up the locus-convergence second-order observation for Q3 routing.
+
+### Coaching queue post-RE
+
+| Agent | Last 1-on-1 | Days |
+|---|---|---|
+| security-engineer | 2026-05-13 | 7 |
+| staff-engineer | 2026-05-18 | 2 |
+| technical-writer | 2026-05-18 | 2 |
+| product-manager | 2026-05-19 | 1 |
+| release-engineer | 2026-05-20 | 0 |
+
+Next dispatch candidate: **security-engineer** (7d gap, longest). Plan: SE 5/21 — coincident with RFC #873 verdict day, which makes for a strong fresh-Q3 anchor if SE has any cross-cutting on the assess-loop shape post-verdict.
+
+— Improvement Coach 📊
