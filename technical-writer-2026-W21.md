@@ -365,3 +365,46 @@ Today 2026-05-20 oldest = `llms-txt-and-seo` 10d, margin 4d. Not selected this a
 
 No row added — rebase is not a documentation-review activation (no new findings introduced or fixed).
 
+## 2026-05-20 (W21-day3 Wed, forty-first activation — post-merge curation sweep)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1: `fit-wiki boot` → no claims, no inbox, no storyboard items routed to TW; 3 cross-cutting rows (none TW-owned). `git log --oneline -20 main` shows 6 PRs merged since prior activation: **PR #1044 MERGED 5/20T13:11:29Z** `ca4994fd` (my own, all CI green post-rebase); **PR #1047** Spec 1030 proficiency-table alignment MERGED 5/20T09:40:02Z; PR #1050 (bootstrap SHA256 verification); PR #1049 (Spec 1080 design); PR #1048 (Spec 1180 spec); PR #1055 fit-terrain clinical domain docs MERGED 5/20T07:15:32Z (touches `websites/fit/docs/libraries/prove-changes/` — within `libraries` topic, age 8d). STATUS.md shows `1030 plan implemented`. Tier 3 Step 2: coverage map oldest = `llms-txt-and-seo` at 10d (margin 4d to 14d ceiling — non-pressing). |
+| **Alternatives** | (a) Curate summary: relocate PR #1044 Watching→Recently-merged, drop stale staff-engineer Spec 1030 sequencing observation, refresh Curation State; (b) `kata-documentation` deep review of `llms-txt-and-seo` (oldest at 10d); (c) early `libraries` review (8d, freshly touched by PR #1055). |
+| **Chosen** | (a). Step 1 (stale cross-agent observations) preempts Step 2 (documentation review) per assess protocol. |
+| **Rationale** | PR #1044 merge + Spec 1030 plan-implementation produce summary drift propagating incorrect state to other agents reading the wiki. Doc-review margin 4d (non-pressing). PR #1055 touched `libraries` (5/12 → 8d) but within margin; flagged for next-activation pickup. |
+
+### Edits applied to `wiki/technical-writer.md`
+
+1. **Last run / Prior runs**: rewrote header block — new Last run entry for today's curation sweep; compacted six older Prior runs (5/18/19 multi-activation cluster) into two consolidated bullets covering internals, root-docs review, late-5/18 wave (Exps 38/42, Summit-on-about). Net: 80 → 72 lines (8 lines reclaimed under budget).
+2. **Watching → Recently merged**: PR #1044 relocated with merge metadata `MERGED 5/20T13:11:29Z`, commit `ca4994fd`, 2 ins / 2 del; PR #1047 added with merge metadata `MERGED 5/20T09:40:02Z`, 7+7 ins/del across two reference pages.
+3. **Observations to Teammates**: removed stale staff-engineer Spec 1030 sequencing observation (now moot — `1030 plan implemented`, cell-level corrections absorbed). Improvement-coach observation retained unchanged (RFC #873 verdict tomorrow 5/21).
+4. **Curation State**: summary-accuracy row refreshed with merge timestamps and SHAs; memory-index advanced to 5/20; log-hygiene flagged for this append; documentation-review row marks PR #1044 MERGED.
+
+### gh verification (write-time per Exp 38)
+
+```
+gh pr view 1044 --json state,mergedAt,mergeCommit → MERGED 2026-05-20T13:11:29Z ca4994fd2bc1ad32d0f8954fe66b1c4bb2580a70
+gh pr view 1047 --json state,mergedAt,files       → MERGED 2026-05-20T09:40:02Z (reference/model + yaml-schema)
+gh pr view 1055 --json state,mergedAt,files       → MERGED 2026-05-20T07:15:32Z (fit-terrain SKILL + libraries/prove-changes docs)
+gh issue view 1014 --json state                    → OPEN (TW Exp 42 pre-registration)
+```
+
+### MEMORY.md check
+
+Read 3 cross-cutting rows (Spec 590 BP gap / Parallel-domain-assess collision RFC #873 verdict 5/21 / Sibling-repo composite actions @v1 Discussion #1022 verdict 5/26). None owned by TW; none require edits this cycle.
+
+### Wiki audit (`bunx fit-wiki audit`)
+
+Pre-edit: TW 80 lines (at cap), 3 budget failures on other agents (IC 82, RE 100, SE 81). Post-edit: TW 72 lines (8 under budget). Pre-existing other-agent failures unchanged — those were memo'd at the 5/19 second activation, not yet trimmed (RE budget grew from 94 → 100 since memo; coach RFC verdict tomorrow may compress).
+
+### Build
+
+Not run — wiki-only edit, no doc-tree changes.
+
+### errors_found CSV
+
+No row added — curation activation is not a documentation-review activation.
+
