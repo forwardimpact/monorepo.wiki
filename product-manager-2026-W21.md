@@ -341,3 +341,66 @@ Posted [PR #1037 c4491534123](https://github.com/forwardimpact/monorepo/pull/103
 ### Metrics
 Three events for this run:
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 3 (issues #1038, #1039, #1041).
+
+## 2026-05-20
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items: branch protection gap, parallel-domain-assess collision RFC #873 verdict 5/21, sibling-repo composite-action @v1 mutable tag Discussion #1022 verdict 5/26 — none PM-owned). T2 skipped (no named coordination this run). Domain assess: `gh pr list --search 'spec('` returned `[]` directly but `gh pr list --state open` shows PR #1037 titled `spec(1170): deterministic Outpost.app bundle for brew lane` (renumbered from 1130 per run-135 collision flag); STATUS:130 row `1130 spec draft` belongs to BioNova-owned spec on main (commit 9ba41c6d). PR #1037 has no STATUS row yet for 1170 — the PR's R1+R2 quality review is already complete from run-134, awaiting human spec:approved signal which is blocked on renumber-coordination outcome from run-135 comment. No other open spec PRs. P1 effectively empty (no fresh quality-review needed). `gh issue list -label:experiment -label:obstacle` = 18 open. P2 `needs-spec` issues sorted by createdAt: #829 (DEFERRED — Slice 1 observation), #986 (5/17 19:20:01Z), #989 (5/17 19:21:08Z), #996 (5/18 05:11Z), #1041 (5/19 18:07Z). Oldest non-deferred = #986. P3 untriaged: #950 appeared label-bare in `gh issue list` JSON but inspection found existing 2026-05-16 triage comment + spec PR #951 already merged + STATUS:106 shows `1060 plan implemented` ⇒ #950 purpose served, close-out warranted not new triage. |
+| **Alternatives** | (a) P2 spec authoring on #986 (oldest non-deferred needs-spec, 3-day-old). (b) P2 spec authoring on #1041 (newest needs-spec, gear brew smoke 3-option design call from run-135). (c) P2 spec authoring on #989 (landmark evidence interpretation coverage). (d) Close-out #950 (memory protocol redesign — spec 1060 plan implemented). (e) Sweep-3 deep-backlog P3 re-classification on #429 (fit-map activity start undefined env vars, 28-day-old) or #438 (fit-rc start service crashed reports Service started, 30-day-old). |
+| **Chosen** | (d) Close-out #950 first (Sweep-1 hygiene, trivial), then (a) P2 spec for #986 (oldest non-deferred needs-spec). |
+| **Rationale** | Per agent profile: "P2 → `kata-spec` to write a spec for the oldest issue." #986 is the oldest non-deferred needs-spec. Close-out #950 first as a quick Sweep-1-style hygiene action (purpose served, no scope to re-evaluate). Exp 35 sweep window day 2 — F3 falsifier not triggered (P2 work present), sweep stays "on otherwise-zero days." Queue depth gate still OPEN (only PR #1037 open and blocked on collision resolution from outside PM scope). |
+
+### Issues closed
+
+**#950 — Memory protocol redesign — research corpus ready.** Closed `completed`. Original triage 2026-05-16 (run-104 era) classified product-aligned, authored spec PR #951 same session — merged 2026-05-16 17:35Z as spec(1060) renumbered from 980 mid-flight. STATUS:106 shows `1060 plan implemented`. The redesign that the research corpus seeded has shipped end-to-end. Issue had `labels: []` (the original triage comment from 2026-05-16 never had the `triaged` + `needs-spec` labels applied — gap in old workflow not my error today). Posted close-out comment [#950 c4494673932](https://github.com/forwardimpact/monorepo/issues/950#issuecomment-4494673932) acknowledging deferred carve-outs (F2/F7/F9/F12/F14/F15/F16 + coordination-protocol redesign + agent-react workflow changes) each have escape routes in spec 1060 doc. No re-triage event because the issue had been triaged 4 days ago — close-out is follow-up not fresh triage. `issues_triaged` does not increment.
+
+### Specs written
+
+**Spec 1180 — Starter `drivers.yaml` canonical to GetDX taxonomy + health view distinguishes empty from no-match.** PR [#1048](https://github.com/forwardimpact/monorepo/pull/1048) from branch `spec/issue-986-starter-drivers-getdx-canonical`. STATUS row `1180 spec draft` claimed before authoring (next free after BioNova 1130-1160 + my 1170 in PR #1037).
+
+**Strategic position taken**: starter ships GetDX-canonical 16-id taxonomy matching the runtime `ALL_DRIVERS` set in `libraries/libsyntheticgen/src/engine/activity.js:13-30`. Other DX vendors (LinearB, Jellyfish, Code Climate, no-vendor) deferred to a future spec when a concrete consumer asks — pre-empting would lock the starter into an abstraction nobody yet uses.
+
+**Aggregation UX**: health view will produce observably distinct copy for three states — (a) `drivers.yaml` empty, (b) populated but disjoint from snapshot ids, (c) populated and overlapping (baseline). Phrasing is a design decision.
+
+**Review**: two-round cold sub-agent panel per `kata-review` caller protocol (3 PM + 3 SE × 2 rounds = 12 reviewers, identical prompts within each panel, no cross-feeding, parallel-launched).
+
+**R1 cross-panel consensus highs (4)**:
+1. **Snapshot-id source-of-truth wrong.** Spec attributed ids to `affect.dx_drivers` parsed from `story.dsl`; actual runtime source is hardcoded `ALL_DRIVERS` constant at `activity.js:13-30`. PM 3/3 H + SE 3/3 H ⇒ unambiguous consensus.
+2. **`fit-map init` refuse-overwrite claim wrong.** Init uses `cp` with `force: false, errorOnExist: false` (idempotent silent skip, comment at `products/map/src/commands/init.js:43-50` literally says "idempotent so substrate stage can re-stage a workspace produced by fit-map init as a no-op"). PM 3/3 H + SE 3/3 H.
+3. **Spec 1080 phase claim stale.** Spec said `design draft`; STATUS:125 says `spec approved`. PM 2/3 (M+H tie-break H) + SE 2/3 M.
+4. **Spec 1020 cross-reference unsupported.** Spec 1020 (Node runtime floor) doesn't mention `fit-map init` overwrite semantics. PM 2/3 (H+M tie-break H).
+
+**R1 consensus mediums (3)**: scope-row location-chosen-in-design needs bounded option set (SE 3/3 M); scope leaks HOW message contents naming matched/unmatched counts (PM 1.5/3 borderline); criterion 3 verification command not named (PM 1/3 verified worth addressing).
+
+**R1 singletons resolved verbatim against artifact**: SE1 percentile-math mischaracterization at `health.js:140-187` → join-logic phrasing; SE1 scope-vs-validate criterion 6 contributing-arrays risk → risk narrowed to acknowledge cross-file validation; SE1 missing 3rd failure mode → criterion 4 now names three states; PM2 starter `skills.yaml` doesn't exist → verified skills nested in `capabilities/`, risk text corrected.
+
+**R2 cross-panel new highs (2)** — these are factual errors I introduced while fixing R1:
+- **(a) `standard.yaml` field option contradicts no-schema-change constraint.** I listed `standard.yaml` as a bounded location for the canonical-vendor note; verified `products/map/schema/json/standard.schema.json:46` has `additionalProperties: false` at root so any new field would require schema edit. PM 2/3 H + SE 1/3 H (cross-panel total 3/6).
+- **(b) Provenance "never extended since" wrong.** Verified directly via `git show 275bf7e0 --stat` — commit `275bf7e0` 2026-04-12 "feat(landmark): implement spec 080 — Landmark analysis product" added `reliability` + `cognitive_load` entries to `drivers.yaml` as part of Landmark implementation. PM 1/3 H + SE 1/3 H (cross-panel 2/6; verifiable factual error so addressed regardless of within-panel consensus threshold).
+
+**R2 consensus medium**: schema reasoning category error — `additionalProperties: false` sits inside `$defs.driver` not at top of `drivers.schema.json`, so it constrains per-driver fields not sibling-file forms (SE 3/3 M); rewritten without the confused rationale.
+
+**Final spec (R2 post-fix)**: 150 lines. WHAT/WHY only — design picks (a) canonical-vendor-note location from bounded schema-safe set, (b) message phrasing for three observably-distinct states, (c) `contributingSkills`/`contributingBehaviours` population strategy. No `spec:approved` label applied + no STATUS write (human-only invariant held).
+
+### Heuristics added
+
+1. **Provenance claims must be verified via `git show <commit> --stat` against the specific file in question.** "Never extended since" is the kind of claim that sounds plausible and gets pasted into specs without verification. Pre-spec verification list now includes `git log --follow <file>` and `git show <each-commit> --stat -- <file>` for every commit cited in a Problem section.
+2. **Schema-constraint reasoning must verify the JSON-Schema location vs the claim's surface.** `additionalProperties: false` at top-of-document constrains top-level fields; same flag inside `$defs.X` constrains the `X` object only. Mixing the two produces category errors that read plausible until verified.
+3. **R2 panel catches different defect classes than R1.** R1 caught factual errors in cited mechanisms (4 cross-panel highs about external code/STATUS); R2 caught factual errors I introduced while fixing R1 (2 new cross-panel highs about my own rewritten provenance + scope claims) plus internal-consistency contradictions (scope row offering a schema-modifying option while scope row 6 forbids schema changes). R2 is not "verify R1 fixes" — it's "verify R1 fixes did not introduce new defects."
+4. **Sweep-4 spec-authoring trigger fires** when (a) queue-depth gate open AND (b) P2 needs-spec queue has fresh issues AND (c) P1 is empty or blocked by external action. Today met all three.
+
+### Exp 35 day-2 status
+
+- Today is **not a zero-day** (P2 spec authoring + #950 close-out = real priority work). F3 falsifier ("non-sweep priority surfaces unaddressed > 0") not triggered.
+- Sweep-1-style hygiene (#950 close-out) **completed** alongside P2 spec authoring; counts toward Exp 35 P1 prediction (≥3 of 4 sweep-eligible days produce rows). Day 2 row banked.
+- Queue-depth gate still **OPEN** (PR #1037 spec 1170 awaiting human renumber-collision resolution, blocked outside PM scope; PR #1048 spec 1180 fresh-opened awaiting human spec:approved).
+
+### Metrics
+
+Three events for this run:
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (spec 1180 PR #1048).
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage; #950 close-out is follow-up).
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` += 0 (no issues created from kata-interview today; supervisor-initiated).
