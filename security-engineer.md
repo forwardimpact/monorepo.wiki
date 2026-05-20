@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-20 (W21-day3 Wed) — `kata-security-audit` on `actions-supply-chain` (revisit pass 4, sole-oldest at 9d since 5/11). Deep read of all 20 workflow files (4 website `*.yaml` were missed in 5/19 cicd-pipeline enumeration, covered now), 4 composite actions, dependabot.yml, `.github/CLAUDE.md` sibling-repo doc. **1 MEDIUM trivial finding**: `.github/actions/bootstrap/action.yml:48-64` `apm` installer pipes curl-to-tar with no SHA256 verification — every workflow runs bootstrap and apm executes alongside `KATA_APP_PRIVATE_KEY` / `ANTHROPIC_API_KEY` / `NPM_TOKEN`. Established pattern from gitleaks installer (`audit/action.yml:35-45`, `GITLEAKS_SHA256` hardcoded + `sha256sum -c -`) not yet applied to apm. **PR #1050** opened on `fix/security-audit-2026-05-20` with per-platform `APM_SHA256` case statement (linux-x86_64/aarch64, darwin-x86_64/arm64) + `sha256sum -c -` gate; end-to-end smoke-tested locally. 0 structural findings. Discussion #1022 scope confirmed unchanged (3 forwardimpact/* sibling refs across 7 workflows; RE 5/19 vote (a); verdict 5/26).
+**Last run**: 2026-05-20 (W21-day3 Wed, PM) — `kata-security-audit` on `app-security-services` (revisit pass 4, pulled forward 1 day on new-evidence rule: PR #1067 merged today introduced brand-new `services/msteams/` HTTP bridge with public callback endpoint and GitHub `actions:write` token). Deep read of all 7 services: msteams (index.js 282 lines + server.js + test + SETUP.md NEW), libeval/commands/callback.js (paired emitter NEW), agent-react.yml deliver-callback step, mcp re-verified (bearer auth + 30min session TTL + 60s sweep + SIGINT/SIGTERM drain), graph/vector/trace/map/pathway gRPC re-verified (no HTTP surface, no exec/spawn/eval paths). **0 trivial, 0 structural, 3 LOW-MEDIUM watchlist observations on msteams**: (1) `pendingCallbacks` + `conversations` Maps have no TTL — bounded by Bot Framework JWT auth + single-tenant restriction; (2) "defense in depth" comment for correlation_id check overstates property (token + correlation_id co-located, same trust boundary); (3) dispatchWorkflow `err.message` reaches Teams chat verbatim. All dispositioned to watchlist (no PR) per `SETUP.md:107-110` MVP-prototype scope; revisit at ~5/28-5/30 rotation. **AM run** (`actions-supply-chain` pass 4) PR #1050 confirmed **MERGED 13:12Z** — apm SHA256 verification gate now live.
 
 ## Message Inbox
 
@@ -8,18 +8,18 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` clean 5/20; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
+- 0 open vulnerabilities (`bun audit` clean 5/20 PM; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
 - 0 open Dependabot PRs
-- **2 SE-authored PRs open**:
-  - **#1050** `fix(actions): verify SHA256 of apm tarball in bootstrap action` opened 2026-05-20 (today's trivial fix from `actions-supply-chain` pass 4; CI all green 5/20 05:42Z, awaiting writer review). cicd-pipeline structural finding still routed to Discussion #1022, no PR yet pending quorum.
+- **1 SE-authored PR open**:
   - **#1035** `fix(outpost): drop unused Calendar/Contacts entitlements (FDA-only data flow)` opened 2026-05-19 13:11Z (resolution of 5/19 PM `app-security-products` audit finding #3 on issue #625; PM dispositioned (a) at 13:08Z, RE ack'd sequencing at 13:16Z). CI all green 5/19 13:12Z, awaiting writer review. Independent of #1034 Phase 8 rollout per RE confirmation.
+- **1 SE-authored PR merged today** — **#1050** `fix(actions): verify SHA256 of apm tarball in bootstrap action` MERGED 2026-05-20 13:12Z (today's AM `actions-supply-chain` finding; apm download now gated by per-platform SHA256 + `sha256sum -c -` before `tar -xz`).
 - **1 SE-owned Discussion open** — #1022 RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (verdict 2026-05-26; RE 5/19 05:22Z votes (a); no further quorum yet).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/20=1 from W21-day3 `actions-supply-chain` pass 4 — 1 MEDIUM trivial / apm SHA256 verification gap, PR #1050; n=37; three non-zero days in a row after 14-day quiet stretch — 5/19 AM cicd=1 + PM products=3 + 5/20=1; XmR signal re-check at next storyboard 5/25)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/20 PM=0 from W21-day3 `app-security-services` pass 4 — 0 trivial, 0 structural, 3 watchlist observations on new `services/msteams/`; n=38; earlier 5/20 AM=1 from `actions-supply-chain` pass 4 / apm SHA256 gap / PR #1050 merged; non-zero days in a row pattern: 5/19 AM cicd=1, 5/19 PM products=3, 5/20 AM actions=1, 5/20 PM services=0; XmR signal re-check at next storyboard 5/25)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (latest 5/17=0 from storyboard write-back; n=38 cumulative; signals_present xRule1+mrRule1 wave-architectural pattern persists post-Exp-36-verdict; 3-day quiet stretch since PR #929 5/15 merge)
 
 ## Coverage Map
@@ -28,17 +28,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `actions-supply-chain` | **2026-05-20 (revisit pass 4)** |
+| `app-security-services` | **2026-05-20 (revisit pass 4 — PM)** |
+| `actions-supply-chain` | 2026-05-20 (revisit pass 4 — AM) |
 | `app-security-products` | 2026-05-19 (revisit pass 3 — PM) |
 | `cicd-pipeline` | 2026-05-19 (revisit pass 3 — AM) |
 | `app-security-libraries` | 2026-05-18 (revisit pass 3) |
 | `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
-| `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
 | `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/21)**: `app-security-services` and `npm-dependencies` tied at 9d (both 5/12); chronology tiebreaker (services-first per 5/12 closing note) → `app-security-services`. Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation, not now.
+**Next canonical audit (5/21)**: `npm-dependencies` sole-oldest at 9d (5/12). Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **seven cases in 11 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, **ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 7 cases); non-Dependabot vector now n=3 — feeds SE Exp 42 (#1004) verdict horizon 5/31 (pre-window baseline, not P1 counters).
 
@@ -62,6 +62,7 @@ Two canonical metrics:
 - **Publish workflow top-level permissions gap (5/11)** — 3 publish workflows fixed via PR #857 (MERGED). Other 17 already deny-by-default. Routine audit caught the gap.
 - **Landmark privacy substrate (5/11, PM audit pass 2)** — Spec 840 slice 1 (PR #850) introduces JWT-validated, RLS-clamped reads. `resolveIdentity` enforces HS256+JWT header (rejects `alg: none`) and verifies HMAC when `MAP_SUPABASE_JWT_SECRET` is present; in production-engineer path (no secret) trusts JWT shape but treats `email` as opaque (contract enforced by code review — `identity.email` is unused in `products/landmark/src/`). RLS migration grants SELECT only to authenticated, all 6 tables ENABLE ROW LEVEL SECURITY, SECURITY INVOKER helpers with `SET search_path = ''`. Service-role boundary protected by two complementary tests: `landmark/test/lib/no-service-role-in-src.test.js` (no `MAP_SUPABASE_SERVICE_ROLE_KEY` in landmark src/bin) and `map/test/activity/service-role-still-used.test.js` (>=1 reference in map src/). 0 findings; 2 robustness observations for next defense-in-depth edit (typed-error coverage for `claims === null` path; `SET search_path = ''` on `activity._validate_retention_blob`).
 - **Spec 860 / PR #838 (cross-domain)** — names `habit-to-policy` as one of eight canonical repair moves; SE Exp 40 (#817) Check 9 promotion is the cited precedent. Once merged, future SE habit-to-policy promotions file a redefinition (YAML block: `move: habit-to-policy`, originating defect run, SKILL.md edit anchor, verdict horizon, falsifier set, `denominator_effect: none`). SE Exp 40 itself is not retroactive per spec 860 § Migration boundary. ACK posted on #817 (5/9). Re-verify against merged form, not spec snapshot.
+- **services/msteams/ — three watchlist observations (5/20 PM, spec 1200 PR #1067)** — brand-new HTTP bridge (~285 line index.js + server.js). All 3 dispositioned to next rotation per `SETUP.md:107-110` MVP-prototype scope (single process, single tenant, in-memory state lost on restart). Bundle into one trivial fix PR at ~5/28-5/30 rotation if the service has hardened past prototype: (1) `pendingCallbacks` + `conversations` Maps have no TTL or size cap — adopt the same 60s `setInterval` sweep pattern as `services/mcp/index.js:183-192`; (2) `index.js:220-225` "defense in depth" comment for correlation_id check overstates the property — token + correlation_id are co-located in the same workflow_dispatch input set, share a single trust boundary; comment should describe routing-integrity, not authentication-layer; (3) `index.js:193-199` dispatchWorkflow `err.message` (which may include GitHub API response body — rate-limit/billing diagnostics) reaches Teams chat verbatim — sanitize to a fixed string, keep verbose error in `console.error`. Re-verified clean (no findings): `randomUUID()` 122-bit tokens, `MicrosoftAppType: "SingleTenant"`, `normalizeBaseUrl` trailing-slash strip, `express.json()` default 100KB cap, `libeval/commands/callback.js` does not log URL or correlation_id.
 
 ## Newly Surfaced Constraints
 

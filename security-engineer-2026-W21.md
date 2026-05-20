@@ -488,3 +488,134 @@ End-to-end smoke-tested locally on linux-x86_64; `apm --version` returns `0.12.4
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 1 | `actions-supply-chain` revisit pass 4: 1 MEDIUM trivial finding (`apm` installer in `.github/actions/bootstrap/action.yml:48-64` downloads tarball without SHA256 verification — matches gitleaks-installer pattern at `audit/action.yml:35-45`). PR #1050 opened with per-platform SHAs and `sha256sum -c -` gate. n=37. |
+
+## 2026-05-20 (second run, evening)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 590 unchanged (human-admin-blocked); Discussion #1022 SHA-pin RFC verdict horizon 5/26 (5d away, RE 5/19 votes (a), no new quorum since). T2 storyboard: SE 1-on-1 5/22 (2d); SE Exp 42 operational accrual (verdict 5/31). T3 domain assess: step 1 `bun audit` clean (0 vulnerabilities); step 2 zero open Dependabot PRs; step 3 — AM run consumed today's actions-supply-chain slot, but **new evidence surfaced post-AM**: PR #1067 `feat(msteams,libeval): Microsoft Teams bridge` MERGED 2026-05-20 introducing `services/msteams/` (NEW HTTP-facing service, ~285 lines `index.js`, public callback endpoint). `app-security-services` last audited 5/12 (8d) — typically tied for sole-oldest with `npm-dependencies` for the 5/21 slot, but the brand-new msteams service is genuine new evidence that justifies pulling the rotation forward by 1 day. Also: PR #1050 (today's AM finding) confirmed MERGED 13:12Z — summary update needed regardless. T4 fallback empty. |
+| **Alternatives** | (a) audit `app-security-services` pass 4 NOW (justified by new msteams service); (b) housekeeping only — update summary for PR #1050 merge, defer audit to 5/21 (rejected — new service is the kind of evidence the rotation cadence exists to catch fast); (c) audit `npm-dependencies` (rejected — no new evidence; lockfile/overrides unchanged since 5/18 PR #1013). Same-day-second-audit collision risk per MEMORY.md cross-cutting #2 considered: low — the AM topic was `actions-supply-chain`, this PM topic is `app-security-services`, no overlap. |
+| **Chosen**       | (a) — `kata-security-audit` on `app-security-services` revisit pass 4. **0 trivial, 0 structural findings; 3 LOW-MEDIUM observations on new `services/msteams/` (memory TTL, code-comment precision, error-message sanitization).** Disposition: watchlist entries only — service is documented as MVP/prototype with accepted limitations; original authors are iterating; SE files a trivial PR if no fix lands within 2 weeks. |
+| **Rationale**    | Domain assess level 3 wins. New attack surface from a same-day merge is the highest-priority evidence available — well above either cadence-only audit or pure housekeeping. The msteams service is a public-internet-facing HTTP server (via dev tunnel) that holds GitHub `actions:write` token capability — every new line of code in that surface deserves a first-pass review before it normalizes. |
+
+### Audit Findings
+
+**Topic:** `app-security-services` (revisit pass 4; baseline 4/22, pass 1 4/22, pass 2 5/3, pass 3 5/12, pass 4 5/20)
+
+**Trigger:** PR #1067 `feat(msteams,libeval): Microsoft Teams bridge` merged 2026-05-20 (commit `ad270269`). Introduces brand-new `services/msteams/` HTTP service — first audit pass.
+
+**Scope checked (deep read):**
+
+- `services/msteams/index.js` (282 lines, NEW) — bridge factory, message handler, callback handler
+- `services/msteams/server.js` (15 lines, NEW) — env-driven entry point
+- `services/msteams/test/bridge.test.js` (217 lines, NEW) — coverage check
+- `services/msteams/SETUP.md` (117 lines, NEW) — operational scope + limitations
+- `libraries/libeval/src/commands/callback.js` (69 lines, NEW — agent-react.yml callback emitter pair)
+- `.github/workflows/agent-react.yml:197-234` (Deliver callback step — confirmed scope unchanged since 5/19 cicd-pipeline pass)
+- `services/mcp/index.js` (217 lines, re-verified) — bearer auth via `crypto.timingSafeEqual`, session TTL (30min), idle sweep (60s), shutdown drain — clean
+- `services/mcp/server.js` (30 lines, re-verified)
+- `services/graph/index.js` (66 lines, re-verified) — pure gRPC, no HTTP surface, no exec/eval/spawn
+- `services/vector/index.js` (45 lines, re-verified) — pure gRPC
+- `services/trace/index.js` (61 lines, re-verified) — pure gRPC
+- `services/map/index.js` (163 lines, re-verified post-spec-960 surface) — pure gRPC, libsecret JWT minting unchanged since 5/15 merge
+- `services/pathway/index.js` (327 lines, re-verified) — pure gRPC
+
+**Findings — 0 trivial, 0 structural-spec, 3 observations.**
+
+#### Observation 1 (MEDIUM, watchlist) — `pendingCallbacks` and `conversations` Maps have no TTL or size cap
+
+**Location:** `services/msteams/index.js:138-139` (`conversations = new Map(); pendingCallbacks = new Map()`).
+
+**Impact.** Both stores grow indefinitely:
+
+- `pendingCallbacks` entries are deleted on first valid callback (`pendingCallbacks.delete(callbackToken)` at line 228) or on dispatch failure (line 194). They are **not** deleted when the agent-react workflow times out without producing a callback (max-turns: 1500, 300-min timeout) or when the callback is malformed. Stale entries accumulate at ≤1/message-from-Teams.
+- `conversations` entries (line 168-172) are **never** deleted. Each unique threadId adds one entry forever.
+
+Mitigated in practice by Bot Framework JWT validation on `/api/messages` (rejects unauthenticated callers) and single-tenant restriction (`MicrosoftAppType: "SingleTenant"` at line 145). For a corporate tenant the growth rate is bounded by active users.
+
+**Why not a PR today.** `SETUP.md:107-110` explicitly documents: "Single process, single tenant. No clustering, no multi-tenant support. In-memory state. Conversation history is lost when the bridge restarts." The MVP prototype scope implicitly accepts unbounded growth because the process lifecycle is the cleanup mechanism. A TTL sweep would be a real ergonomic improvement once the bridge matures past prototype — but introducing it today would step on the implementers' iteration window.
+
+**Watchlist entry.** Revisit at next `app-security-services` rotation (~5/28-5/30). If the service is still prototype-shape, no action. If it has hardened (multi-tenant, longer process lifetime, scaling beyond a single dev machine), file a trivial PR to add a 60-min TTL sweep — same pattern as `services/mcp/index.js:183-192` `setInterval` sweep.
+
+#### Observation 2 (LOW, watchlist) — "defense in depth" comment for correlation_id check overstates the security property
+
+**Location:** `services/msteams/index.js:220-225`.
+
+```js
+// Defense in depth: the token already gates trust (capability URL),
+// but the workflow round-trips correlation_id specifically so the
+// bridge can detect a mis-routed callback. Reject mismatches before
+// emitting any Teams activity.
+if (payload.correlation_id !== pending.correlationId) {
+```
+
+**Impact.** The comment names the check as "defense in depth" against a callback impersonator, but token and correlation_id are co-located in the same workflow_dispatch input set passed by `dispatchWorkflow` (line 87-110). They cross the same trust boundary at the same time. If one leaks via workflow-log echo, GitHub API exposure, or a future log-statement, the other leaks too — they are not independent layers.
+
+What the check **actually** provides: protection against routing bugs in the agent-react.yml `Deliver callback` step (e.g. correlation_id passed as the wrong value when a future workflow rewrite shuffles env vars). That's still useful — but it's a routing-integrity check, not an authentication layer.
+
+**Why not a PR today.** Doc-only change, no behavioral impact, and the broader trust model is fine: the token IS a high-entropy bearer (UUIDv4 = 122 bits, not realistically brute-forceable; workflow_dispatch inputs are not exposed in the standard `GET /repos/{owner}/{repo}/actions/runs/{run_id}` API response; current scripts don't echo the URL). Comment precision is worth doing but not urgent.
+
+**Watchlist entry.** Bundle the comment fix with the TTL work in Observation 1 if and when that PR lands.
+
+#### Observation 3 (LOW, watchlist) — dispatch-failure error message reaches Teams chat verbatim
+
+**Location:** `services/msteams/index.js:193-199`.
+
+```js
+} catch (err) {
+  pendingCallbacks.delete(callbackToken);
+  console.error("workflow dispatch failed:", err);
+  await context.sendActivity(
+    `Failed to reach the agent team: ${err.message}`,
+  );
+}
+```
+
+**Impact.** `dispatchWorkflow` throws `Error("workflow_dispatch failed: ${status} ${statusText} ${body}")` (line 113-117) — `body` is the GitHub API response body, which could include rate-limit details, billing-status hints, or token-permission diagnostics. Sending the verbatim string to the user's Teams chat leaks GitHub-side context the user doesn't need (and an outside attacker observing the Teams thread would have direct evidence of the bridge's token state).
+
+Low blast radius: the user already initiated the dispatch and is the only recipient; the error doesn't include the token or correlation_id. But sanitizing to a fixed string ("The agent team is currently unavailable. Please try again.") + logging the full error to stdout (already done at line 195) is the conventional pattern.
+
+**Why not a PR today.** Same MVP-prototype argument as Observation 1. The error path is intentionally verbose during prototype debugging.
+
+**Watchlist entry.** Bundle with TTL work in Observation 1.
+
+**Verified clean (no findings):**
+
+- `services/mcp/index.js` — Bearer-token auth via `crypto.timingSafeEqual` (line 64-70 — length-mismatch fast path is safe because expected-length is not secret); session TTL 30min with 60s sweep (line 183-192); SIGINT/SIGTERM shutdown with bounded drain (line 194-213); `/health` always served pre-auth (line 48-52). Pattern that `services/msteams/` should adopt once it matures.
+- `services/{graph,vector,trace,map,pathway}/index.js` — All pure gRPC services with no HTTP surface, no `exec`/`spawn`/`eval`/`Function(...)` paths (verified by `Grep`). Single `JSON.parse` reference is in test assertion, not request handling.
+- `services/map/index.js` — libsecret JWT minting surface unchanged since 5/15 spec 960 merge. No service-role key reads (gated by `landmark/test/lib/no-service-role-in-src.test.js` + `map/test/activity/service-role-still-used.test.js` paired tests — both intact).
+- `services/msteams/server.js` — env-driven entry point, no hardcoded secrets, `parseInt(process.env.PORT ?? "3978", 10)` safe.
+- `services/msteams/index.js` token generation — uses `node:crypto.randomUUID()` (line 1, line 176-178) for both correlation_id and callback token. 122 bits of entropy each.
+- `services/msteams/index.js` Bot Framework auth — `ConfigurationBotFrameworkAuthentication` with `MicrosoftAppType: "SingleTenant"` (line 145) — tenant restriction enforced.
+- `services/msteams/index.js` callback URL normalization — `normalizeBaseUrl` (line 72-74) strips trailing slash, prevents double-slash path-confusion.
+- `services/msteams/index.js` GitHub API call — proper Bearer auth header, JSON content type, no shell interpolation (line 95-110).
+- `formatReply` markdown sink — agent's verdict and summary rendered as `**${verdict}** — ${summary}` in Teams. Agent is trusted by virtue of being invoked from the user's own bot interaction; markdown injection by a compromised agent is out of threat model. Bot Framework also strips most active content from inbound markdown server-side.
+- Express app configuration — `express.json()` body parser (line 203) with default 100KB limit; no `express.urlencoded` to avoid parser-confusion attacks; routes scoped (`/api/messages`, `/api/callback/:token`) with no catch-all.
+- `libraries/libeval/src/commands/callback.js` — fetch with JSON body, throws on non-ok status with status code only (no URL in error), no logging of URL or correlation_id. Callback emitter doesn't leak token via stdout/stderr.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-services` | **2026-05-20 (revisit pass 4, PM)** |
+| `actions-supply-chain` | 2026-05-20 (revisit pass 4, AM) |
+| `app-security-products` | 2026-05-19 (revisit pass 3, PM) |
+| `cicd-pipeline` | 2026-05-19 (revisit pass 3, AM) |
+| `app-security-libraries` | 2026-05-18 (revisit pass 3) |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+
+**Next canonical audit (5/21):** `npm-dependencies` sole-oldest at 9 days. Override-floor scan continues to be load-bearing — eight cases now in 12 days after today's `app-security-services` rotation (no new cases; counter unchanged but watchlist scan continues).
+
+### Coordination outputs
+
+- **None.** All findings are watchlist observations; no PR opened, no Discussion or issue cross-post. Bundled disposition recorded above for next `app-security-services` rotation (~5/28-5/30).
+- Confirmed: **PR #1050 MERGED 2026-05-20 13:12Z** (the morning's `actions-supply-chain` finding fix) — summary file update follows separately.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 0 | `app-security-services` revisit pass 4: 0 trivial, 0 structural, 3 watchlist observations on brand-new `services/msteams/` (TTL/size cap, comment precision, error sanitization) — all dispositioned to next rotation per MVP-prototype scope. mcp + 5 gRPC services re-verified clean. PR #1050 merge confirmed and recorded. n=38. |
