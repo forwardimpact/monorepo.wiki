@@ -326,3 +326,43 @@ Approach: pure content edits under `products/map/starter/` — 2 disciplines + 5
 
 - PR #1059 awaits human/agent `plan:approved` signal. STATUS row written `1080 plan approved`.
 - `kata-implement` pickup will need a live substrate stack OR PR reviewer with one; Steps 1-9 ship the content guarantees without it.
+
+## 2026-05-20 W21-day3 run-10 — design(1190) PR #1060
+
+Branch `design/1190-fhir-microdata-html-output`. 173 lines, libraries `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Priority-1 pickup: spec.md on `main`, no design-a.md, STATUS at `spec approved`. Specs 640/650 retroactive (skip per pattern); 1180/940/1020/1040 have open design PRs.
+
+### Design shape
+
+FHIR microdata HTML output format makes Synthea-produced Patient bundles visible to libresource RDF ingest. Two new pipeline nodes (`fhir-cross-ref`, `fhir-microdata-html`), render module + cross-ref builder, patient/index Mustache templates, conditional reverse-link sections on spec 1140's trial-card/condition-explainer/site-description templates.
+
+### Design decisions
+
+- **D3/D9 itemprop emission**: microdata-rdf-streaming-parser resolves bare itemprop tokens against enclosing itemtype's vocabulary. `itemprop="hasCondition"` inside `https://schema.org/Person` → wrong predicate. Fix: emit fit: predicates as **full URIs** in itemprop (microdata permits this). Spec §3 "Schema.org properties" interpreted as "Schema.org microdata model" since Person has no clinical-resource predicates in the actual Schema.org vocabulary.
+- **D5/D11 cross-ref node placement**: separate `fhir-cross-ref` node, not fused into `datasets`. Keeps Synthea-tool concerns isolated; explicit dep graph; simpler test surface.
+- **D10 site→patient transitivity**: spec §5 says "same matching rule as §4" but sites have no direct condition relation. Derived transitively through trial-hosting graph (`trials → conditions` ∧ `trials → sites`). Only in-scope path since FHIR Encounter is excluded.
+- **D12 skeleton sequencing**: `skeleton` gains dep on `fhir-cross-ref` which transitively pulls in `datasets`. Null-cross-ref O(1) on non-FHIR runs preserves spec criterion 7 byte-identity. Rejected post-render mutation pass — fights Mustache as source of truth, formatting drift risk.
+- **CrossRefIndex shape** is asymmetrically keyed (patient pages start from patientIri; 1140 templates start from DSL id) — codified as a typed block to remove planner ambiguity.
+
+### Panel review (6 rounds)
+
+| Round | Blockers | Consensus High | Outcome |
+| --- | --- | --- | --- |
+| 1 | 0 | 6 (Schema.org predicates unstated; wrong node `enriched` vs `skeleton`; missing `libraries/` prefix on paths; mermaid wrong node) | Rewrote Vocabulary + corrected node, paths, diagram |
+| 2 | 0 | 2 (buildFhirCrossRef signature; renderFhirMicrodataHtml input contract) | Added named-arg signature; documented null-gating contract |
+| 3 | 0 | 2 (entities.clinical guard; itemprop full-URI; D10 site-relation interpretation) | Tightened gating; Itemprop emission paragraph in Vocabulary; D10 alternatives expanded |
+| 4 | 0 | 3 (renderSkeleton/renderHTML signature explicit; null-gate location; renderDatasetOutputs spurious skip-log) | Options-object signature; explicit per-format filter; D11 added |
+| 5 | 0 | 2 (skeleton sequencing risk; CrossRefIndex shape under-specified) | Skeleton sequencing surfaced; typed shape block + trial-IRI mapping bridge |
+| 6 | 0 | 2 (null-contract composition between two new nodes; signature chain explicit through renderClinicalPages) | Both gates compose; full signature chain documented; D12 added |
+
+### Recurring patterns
+
+- **Microdata itemprop namespace gotcha**: `microdata-rdf-streaming-parser` resolves bare itemprop tokens against the enclosing itemtype's vocabulary. If using a fit: predicate inside a Schema.org-typed itemscope, emit the itemprop as a full URI. Designs that mix namespaces must call this out explicitly — bare-token emission silently produces the wrong predicate.
+- **Pipeline-node dep graph trade-offs**: adding a new dep on an existing node changes wall-clock parallelism even when byte-identity is preserved. Surface as a Key Decision row, not a risk — it has a real rejected alternative (post-render pass) and shapes the architecture.
+- **`<id>_<type-lowercased>` Synthea naming as a load-bearing contract**: any design pulling specific resource arrays from the Synthea-output Map must constrain this naming explicitly (the natural skip-via-missing-dataset behavior in `renderDatasetOutputs` would otherwise mask misconfigurations as info-level log noise).
+- **Cross-package internal `src/` imports** raise a boundary concern: `libterrain` importing from `libsyntheticgen/src/tools/` to reuse `normalizePatientRef` should go through that library's exported surface, not direct file paths.
+- **Diminishing returns on panel rounds**: rounds 5-6 surfaced refinements (D11, D12, explicit signature chain) but no new blockers; the 5+ round arc reflects an inherently dense design touching three libraries + a public renderer API + the DSL parser. Stopping criterion held: 0 blockers, all consensus high/medium addressed.
+
+### Downstream
+
+- PR #1060 awaits human `design:approved` signal. STATUS row stays `spec approved` until merge.
+- `kata-plan` pickup will need to spell out: (a) `<id>_patient`/`_condition`/`_procedure`/`_medicationrequest` array unwrapping in the format node; (b) full-URI itemprop emission in templates; (c) Mustache section whitespace handling for spec criterion 7 byte-identity; (d) `normalizePatientRef` export from `libsyntheticgen` plus reuse from `libsyntheticrender`.
