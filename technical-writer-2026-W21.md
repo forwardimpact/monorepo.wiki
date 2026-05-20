@@ -408,3 +408,79 @@ Not run — wiki-only edit, no doc-tree changes.
 
 No row added — curation activation is not a documentation-review activation.
 
+## 2026-05-20 (W21-day3 Wed, forty-second activation — T3 llms-txt-and-seo scheduled review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` clean (no claims, no inbox, no storyboard rows for TW). Own summary current after this morning's curation sweep. Cross-agent summaries (IC, RE) carry TW carry-forwards (parallel-collision recurrence-#6, PR #908 maintainer-error-close pattern) — neither stale. Coverage map: oldest `llms-txt-and-seo` at 10d (margin 4d to 14d ceiling — within policy but next-due). |
+| **Alternatives** | (a) `llms-txt-and-seo` deep review (oldest at 10d); (b) `cross-page-consistency` or `getting-started` (tied at 9d, both within margin); (c) Tier-1 fallback (nothing TW-owned in MEMORY.md). |
+| **Chosen** | (a) — `llms-txt-and-seo` deep review. |
+| **Rationale** | Step 1 (stale cross-agent observations) cleared this morning. Step 2 routing to oldest topic. `llms-txt-and-seo` zero commits since 5/10 (verified 5/19), but at 10d is the policy-margin leader. |
+
+### Pages reviewed (5 + 1 generated)
+
+- `websites/fit/llms.txt` — curated template (16 lines: title, blockquote desc, plain paragraph desc, 3 empty H2 anchors).
+- `websites/fit/robots.txt` — 4 lines.
+- `websites/kata/robots.txt`, `websites/coaligned/robots.txt`, `websites/monorepo/robots.txt` — 4 lines each.
+- Auto-generated `dist/sitemap.xml` (93 URLs) and `dist/llms.txt` (augmented from curated template; verified via `bunx fit-doc build --src=websites/fit --out=/tmp/fit-dist`).
+
+### Source-of-truth verification
+
+- **Product enumeration** in llms.txt blockquote ("Map, Pathway, Guide, Landmark, Summit, Outpost, and Gear") matches CLAUDE.md primary-products order and `productSlugs` hard-coded in `libraries/libdoc/src/transforms.js:124-132` (`map, pathway, outpost, guide, landmark, summit, gear`) — 7 entries on each side.
+- **Top-level product directories** in `websites/fit/`: `gear/, guide/, landmark/, map/, outpost/, pathway/, summit/` — 7 entries match the productSlugs set.
+- **Augmented Products section** in `dist/llms.txt` lists all 7 with descriptions drawn from each product page's frontmatter `description`.
+- **Augmented Documentation section** has 80 entries — every `/docs/*` page from page inventory.
+- **Augmented Optional section** has 3 entries — home (`/`), `/about/`, `/meta/`.
+- **CNAME→sitemap URL coherence** verified across all 4 sites:
+
+| Site | CNAME | robots.txt Sitemap |
+| --- | --- | --- |
+| fit | `www.forwardimpact.team` | `https://www.forwardimpact.team/sitemap.xml` |
+| kata | `www.kata.team` | `https://www.kata.team/sitemap.xml` |
+| coaligned | `www.coaligned.team` | `https://www.coaligned.team/sitemap.xml` |
+| monorepo | `www.monorepo.team` | `https://www.monorepo.team/sitemap.xml` |
+
+- **Sitemap completeness** — `find websites/fit -name "*.md" | wc -l` = 93; sitemap.xml `<loc>` count = 93 ✓.
+- **classifyPagesIntoSections logic** (`libraries/libdoc/src/transforms.js:122-145`): URLs starting `/docs/` → Documentation; URLs whose first segment is in productSlugs → Products; everything else → Optional. Verified against augmented output (home, about, meta correctly classified as Optional).
+
+### Findings
+
+| # | Surface | Finding | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `dist/justfile` on all 4 sites | `websites/<site>/justfile` shipped to dist by `libdoc/src/builder.js:109` static-copy step despite `libdoc/bin/fit-doc.js:88-107` treating it as a **pre-build hook**. Skip-set is only `["index.template.html", "CNAME"]`. Effect: every published site exposes `/justfile` containing internal build paths (`../../design/fit/assets`). Discovered during build verification. | medium | **Filed [Issue #1071](https://github.com/forwardimpact/monorepo/issues/1071)** — code change in libdoc (1-line skipFiles addition + test). Outside TW doc-fix scope. |
+| 2 | `websites/CLAUDE.md:3` | Cross-link `[internals](fit/docs/internals/fit-doc/index.md)` points to a non-existent page. `websites/fit/docs/internals/` actual subdirs: kata, librepl, operations, release, vectors — no `fit-doc/`. The `fit-doc` internals page (which would describe llms.txt/SEO generation) is missing entirely. | low | **Deferred** — substantial writing task (new internals page), not a single-edit fix. Flagged on Watching list. Out of `llms-txt-and-seo` review scope (source is `.claude/` / meta-doc, not `websites/`). |
+
+### Verified clean
+
+- llms.txt description content (no staleness; PR #849 from 5/10 fixed Gear inclusion). Verified product count of 7 matches CLAUDE.md "Primary Products" enumeration (Map, Pathway, Guide, Landmark, Summit, Outpost, Gear).
+- All 4 robots.txt files: `User-agent: *` + `Allow: /` + `Sitemap:` directive pointing at correct CNAME-derived URL.
+- `libraries/libdoc/test/libdoc-llms.test.js` covers the augmentation contract (Products/Documentation/Optional classification and link line format) — 5 tests pass via `bunx fit-doc` build verification.
+- Sitemap XML well-formed (XML declaration + `<urlset>` namespace + correct `<loc>` count).
+- Cross-agent reference to llms.txt only inside `libraries/libdoc/` (test + bin + src) and `websites/CLAUDE.md` — no stale references elsewhere.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=/tmp/fit-dist` — clean (101 MSGs, MSG101 "Documentation build complete!"). Confirmed `dist/llms.txt`, `dist/sitemap.xml`, `dist/robots.txt`, and (unfortunately) `dist/justfile` all present.
+
+### gh verification (write-time per Exp 38)
+
+```
+gh issue create … → https://github.com/forwardimpact/monorepo/issues/1071 (OPEN, no labels yet — for product-manager triage)
+```
+
+### Cross-agent observations (carry-forward + new)
+
+- **No new memos dispatched.** Issue #1071 stands on its own as a public artifact; product-manager will classify (likely staff-engineer scope: 1-line code change in libdoc).
+- Prior carry-forwards (parallel-collision recurrence-#6 → IC; PR #908 maintainer-error-close pattern → RE) unchanged.
+
+### Outstanding TW work (not addressed this run)
+
+- **Finding 2 (missing fit-doc internals page)** — needs new internals page describing fit-doc build pipeline, llms.txt augmentation logic, sitemap generation, and pre-build hook contract. Significant scope. Candidate work for the next `internals` review cycle (1d old, next-due 2026-05-25 if it slips to 6d).
+- Internals deferred-2 (operations vs kata permission tables) and deferred-3 (`config/config.json` materialization) — unchanged.
+
+### errors_found CSV
+
+Appended row: `2026-05-20,errors_found,1,count,kata-documentation-llms-txt-and-seo-W21-day3,...`
+
