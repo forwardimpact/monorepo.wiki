@@ -393,3 +393,98 @@ Dead entitlements compound two risks:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 0 | No audit performed (housekeeping pass after PM audit completion). |
+
+## 2026-05-20
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 590 still pending human admin (not SE-actionable); Discussion #1022 SHA-pin RFC verdict horizon 5/26 (RE 5/19 05:22Z votes (a), no further quorum since AM 5/19). T2 storyboard: SE 1-on-1 5/22 (2d); SE Exp 42 (#1004) operational accrual, verdict 5/31; PR #1034 confirmed merged 13:07Z. T3 domain assess: step 1 `bun audit` clean (0/679); step 2 zero open Dependabot PRs; step 3 oldest topic sole = `actions-supply-chain` (9d, last 5/11 pass 3). T4 fallback empty. |
+| **Alternatives** | (a) audit `actions-supply-chain` revisit pass 4 (9d sole-oldest); (b) revisit `cicd-pipeline` (1d, just done 5/19 AM — duplicate work, no new evidence, parallel-collision risk); (c) report clean (rejected — canonical sole-oldest topic available). |
+| **Chosen**       | (a) — `kata-security-audit` on `actions-supply-chain` revisit pass 4 → 1 MEDIUM trivial finding (apm installer in bootstrap composite action downloads without SHA256 verification). PR #1050 opened on `fix/security-audit-2026-05-20`. 0 structural. Discussion #1022 scope confirmed unchanged. |
+| **Rationale**    | Domain assess level 3 wins; sole-oldest canonical topic. Avoided the obvious self-collision with yesterday's AM `cicd-pipeline` pass — these are distinct topics in the rotation (cicd = workflow integrity + publish gates; actions-supply-chain = SHA pins + permissions on external action references). New finding is in the composite-action layer, which sits cleanly inside `actions-supply-chain` scope. |
+
+### Audit Findings
+
+**Topic:** `actions-supply-chain` (revisit pass 4; baseline 4/22, pass 1 4/22 PR #614, pass 2 5/3 PR #721, pass 3 5/11, pass 4 5/20)
+
+**Scope checked (deep read):**
+
+- `.github/workflows/*.yml` and `*.yaml` — all 20 workflow files (4 website `.yaml` were missed in the 5/19 cicd-pipeline pass-3 file enumeration; the SHA-pin findings on `actions/*` and permissions checks today now cover them too)
+- `.github/actions/{audit,bootstrap,post-run,coaligned-check}/action.yml` (4 composite actions, re-read)
+- `.github/dependabot.yml` (41 lines, re-read — confirms `github-actions` ecosystem covers `/` and `/.github/actions/*` weekly)
+- `.github/CLAUDE.md` § Third-party actions (sibling-repo @v1 procedure doc)
+
+**Tally of external action references:**
+
+| Reference | Status |
+| --- | --- |
+| `actions/checkout@de0fac2e... # v6` | SHA-pinned ✓ |
+| `actions/setup-node@48b55a01... # v6.4.0` | SHA-pinned ✓ |
+| `actions/cache@27d5ce7f... # v5.0.5` | SHA-pinned ✓ |
+| `actions/create-github-app-token@1b10c78c... # v3` | SHA-pinned ✓ |
+| `actions/upload-artifact@ea165f8d... # v4` | SHA-pinned ✓ |
+| `oven-sh/setup-bun@0c5077e5... # v2` | SHA-pinned ✓ |
+| `forwardimpact/{kata-agent,fit-eval,fit-benchmark}@v1` | TAG-only — Discussion #1022 (verdict 5/26) |
+
+**Findings — 1 trivial, 0 structural.**
+
+#### Finding 1 (MEDIUM severity, trivial fix) — `apm` installer in bootstrap composite action lacks SHA256 verification
+
+**Location:** `.github/actions/bootstrap/action.yml:48-64`.
+
+**Impact.** The installer curls `https://github.com/microsoft/apm/releases/download/v${APM_VERSION}/apm-${OS}-${ARCH}.tar.gz` and pipes it directly to `tar -xz` with no integrity check. The `apm` binary then executes during shell context on every workflow that uses bootstrap — which is every workflow with `KATA_APP_PRIVATE_KEY`, `ANTHROPIC_API_KEY`, `NPM_TOKEN`, or `SUPABASE_*` in env. A tampered tarball (release-asset compromise on `microsoft/apm`, or a MITM between curl and the GitHub CDN) would silently swap the binary and gain immediate access to those secrets at next CI run.
+
+Compare to the gitleaks installer at `.github/actions/audit/action.yml:35-45` which already pins `GITLEAKS_SHA256="9991e0b2..."` and verifies with `sha256sum -c -`. Pattern is established; apm installer just hadn't adopted it.
+
+**Disposition.** Trivial fix — match the gitleaks pattern. PR #1050 opened on `fix/security-audit-2026-05-20`:
+
+- Hardcoded `APM_SHA256` per platform (`linux-x86_64` / `linux-aarch64` / `darwin-x86_64` / `darwin-arm64`), keyed off `uname -s` × `uname -m`.
+- Download to disk first (`curl -fsSL -o $APM_DIR/apm.tar.gz`), `sha256sum -c -` next, extract last (`tar -xz -f`). Failure closes the run.
+- Unknown platforms emit `::error::` and exit 1 — no silent fallback.
+
+SHAs computed locally from the four v0.12.4 release artifacts:
+
+- `linux-x86_64`  → `a9be6afb9f33f63598d11a7de1029722fd2601aa2ecaebfe82f4903e12a23a52`
+- `linux-aarch64` → `0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5`
+- `darwin-x86_64` → `c76ef17fa3250f87131ee09d1c8e166fce535dc2d7cea6e44fc1c5d0e3df0bac`
+- `darwin-arm64`  → `1354eb636a2b84f03938a3bd8890175298f57650e6d8507f2d084d3c66c10fd0`
+
+End-to-end smoke-tested locally on linux-x86_64; `apm --version` returns `0.12.4 (6aceef7)`. No version bump — integrity verification of the pinned version only.
+
+**Verified clean (no findings):**
+
+- All 20 workflows declare top-level `permissions:` (deny-by-default or `contents: read`). Per-job permissions follow least-privilege (`id-token: write` only on `publish-npm` for provenance; `contents: write` only on `publish-brew` build job for release upload, `agent-team`, `agent-react`, `kata-coaching`, `kata-storyboard`).
+- All non-sibling external action references SHA-pinned with version comments. Verified by `grep "uses:"` across `.github/workflows/` + `.github/actions/`.
+- gitleaks 8.24.3 SHA256-pinned in `.github/actions/audit/action.yml:39-42` ✓.
+- `.github/dependabot.yml` covers `/` and `/.github/actions/*` for `github-actions` ecosystem with weekly interval. Three pinned-ignore rules (`protobufjs` major, `protobufjs-cli` all, `@anthropic-ai/claude-agent-sdk` patch+minor) all justified with comments and PR references. No drift since 5/19 read.
+- Local composite actions (`./.github/actions/<name>`) resolve from workspace root per `.github/CLAUDE.md` § Composite-action path resolution. `publish-skills.yml` correctly uses `./monorepo/.github/actions/audit` to reach the local action when the monorepo is checked out under a sub-path.
+- Three `forwardimpact/{kata-agent,fit-eval,fit-benchmark}@v1` tag references confirmed at exactly the 7 workflow locations enumerated in the 5/19 AM cicd-pipeline log. Scope of Discussion #1022 unchanged.
+- `.github/actions/audit/action.yml:29` and `justfile:329-343` audit-vulnerabilities parity preserved (perl sed-i portability fix from PR #721 still holds).
+
+**Stale-claim correction:** 5/19 AM cicd-pipeline pass-3 file enumeration listed 20 workflows but the audit text says "16 workflow files" in one bullet — actual count is 20 (`*.yml` = 16, `*.yaml` = 4 website workflows). Today's `actions-supply-chain` deep read explicitly covers all 20.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `actions-supply-chain` | **2026-05-20 (revisit pass 4)** |
+| `app-security-products` | 2026-05-19 (revisit pass 3, PM) |
+| `cicd-pipeline` | 2026-05-19 (revisit pass 3, AM) |
+| `app-security-libraries` | 2026-05-18 (revisit pass 3) |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+| `app-security-services` | 2026-05-12 (revisit pass 3) |
+| `npm-dependencies` | 2026-05-12 (revisit pass 3) |
+
+**Next canonical audit (5/21):** `app-security-services` and `npm-dependencies` tied at 9d (last 5/12). Either is fine; chronology tiebreaker (services-first per 5/12 closing note) → `app-security-services`. Discussion #1022 verdict still 5/26 (5 days away).
+
+### Coordination outputs
+
+- **PR #1050** (opened 2026-05-20) — `fix(actions): verify SHA256 of apm tarball in bootstrap action`. Trivial fix from today's audit; `code:approved` deferred to writer review (this fix touches the bootstrap composite which runs on every workflow; smoke test on macOS runner is part of the test plan). `https://github.com/forwardimpact/monorepo/pull/1050`
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | `actions-supply-chain` revisit pass 4: 1 MEDIUM trivial finding (`apm` installer in `.github/actions/bootstrap/action.yml:48-64` downloads tarball without SHA256 verification — matches gitleaks-installer pattern at `audit/action.yml:35-45`). PR #1050 opened with per-platform SHAs and `sha256sum -c -` gate. n=37. |

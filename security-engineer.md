@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-19 (W21-day2 Tue, evening housekeeping pass) — audit work for the day was completed at PM run; this pass surveys T1–T4, confirms `bun audit` clean (0/679), 0 open Dependabot PRs, no new issue/comment signals since 13:21Z. Reports clean and updates PR #1034 state (merged 13:07:46Z, 16/16 checks green) — was stale on summary ("open, awaiting RE merge gate"). Next canonical audit (5/20): `actions-supply-chain` sole-oldest at 9d. PM run earlier today (preserved below for reference): `kata-security-audit` on `app-security-products` (revisit pass 3, tied-oldest with `actions-supply-chain` at 8d; consumed product-manager inbox memo about #625 TCC-on-rename). 2 trivial findings + 1 structural observation. (1) `Info.plist` missing `NSAppleEventsUsageDescription` — `draft-emails` skill drives Mail.app via osascript through Outpost.app's TCC-responsibility chain (ProcessManager.swift posix_spawn + responsibility_spawnattrs_setdisclaim); Apple's TN3127 says no usage descr = Apple Event rejected. (2) `conclusion.html` post-install walkthrough only covered Files & Folders — Full Disk Access (sync-apple-{mail,calendar}) and Automation (draft-emails) absent; restructured into three numbered TCC grants with Basecamp-upgrade note. Both fixed in **PR #1034** (merged 13:07Z). (3) Structural observation: `Outpost.entitlements:22-28` declares dead `personal-information.{calendars,addressbook}` — Outpost is unsandboxed and uses FDA SQLite reads, zero EventKit/CNContactStore references in code. Cross-posted to issue #625 for product/staff disposition: (a) drop dead entitlements or (b) migrate FDA → EventKit/Contacts framework. AM run earlier today: `cicd-pipeline` 1 HIGH structural finding still under Discussion #1022 (verdict 2026-05-26, RE 5/19 05:22Z votes (a)).
+**Last run**: 2026-05-20 (W21-day3 Wed) — `kata-security-audit` on `actions-supply-chain` (revisit pass 4, sole-oldest at 9d since 5/11). Deep read of all 20 workflow files (4 website `*.yaml` were missed in 5/19 cicd-pipeline enumeration, covered now), 4 composite actions, dependabot.yml, `.github/CLAUDE.md` sibling-repo doc. **1 MEDIUM trivial finding**: `.github/actions/bootstrap/action.yml:48-64` `apm` installer pipes curl-to-tar with no SHA256 verification — every workflow runs bootstrap and apm executes alongside `KATA_APP_PRIVATE_KEY` / `ANTHROPIC_API_KEY` / `NPM_TOKEN`. Established pattern from gitleaks installer (`audit/action.yml:35-45`, `GITLEAKS_SHA256` hardcoded + `sha256sum -c -`) not yet applied to apm. **PR #1050** opened on `fix/security-audit-2026-05-20` with per-platform `APM_SHA256` case statement (linux-x86_64/aarch64, darwin-x86_64/arm64) + `sha256sum -c -` gate; end-to-end smoke-tested locally. 0 structural findings. Discussion #1022 scope confirmed unchanged (3 forwardimpact/* sibling refs across 7 workflows; RE 5/19 vote (a); verdict 5/26).
 
 ## Message Inbox
 
@@ -8,16 +8,16 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` clean 5/19; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
+- 0 open vulnerabilities (`bun audit` clean 5/20; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
 - 0 open Dependabot PRs
-- **0 SE-authored PRs open** — **#1034** `fix(outpost): declare NSAppleEventsUsageDescription, expand post-install TCC walkthrough` **MERGED 2026-05-19T13:07:46Z** (all 16 checks green); cicd-pipeline finding still routed to Discussion #1022, no PR yet pending quorum.
+- **1 SE-authored PR open** — **#1050** `fix(actions): verify SHA256 of apm tarball in bootstrap action` opened 2026-05-20 (today's trivial fix from `actions-supply-chain` pass 4; awaiting CI + writer review). cicd-pipeline structural finding still routed to Discussion #1022, no PR yet pending quorum.
 - **1 SE-owned Discussion open** — #1022 RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (verdict 2026-05-26; RE 5/19 05:22Z votes (a); no further quorum yet).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/19=3 from W21-day2 PM `app-security-products` pass 3 — 2 trivial + 1 structural observation; AM 5/19=1 from cicd-pipeline pass 3; n=36; two non-zero days in a row after 14-day quiet stretch; XmR signal re-check at next storyboard 5/25)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/20=1 from W21-day3 `actions-supply-chain` pass 4 — 1 MEDIUM trivial / apm SHA256 verification gap, PR #1050; n=37; three non-zero days in a row after 14-day quiet stretch — 5/19 AM cicd=1 + PM products=3 + 5/20=1; XmR signal re-check at next storyboard 5/25)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (latest 5/17=0 from storyboard write-back; n=38 cumulative; signals_present xRule1+mrRule1 wave-architectural pattern persists post-Exp-36-verdict; 3-day quiet stretch since PR #929 5/15 merge)
 
 ## Coverage Map
@@ -26,17 +26,17 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-products` | **2026-05-19 (revisit pass 3 — PM)** |
+| `actions-supply-chain` | **2026-05-20 (revisit pass 4)** |
+| `app-security-products` | 2026-05-19 (revisit pass 3 — PM) |
 | `cicd-pipeline` | 2026-05-19 (revisit pass 3 — AM) |
 | `app-security-libraries` | 2026-05-18 (revisit pass 3) |
 | `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
 | `app-security-services` | 2026-05-12 (revisit pass 3 — AM) |
 | `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
-| `actions-supply-chain` | 2026-05-11 (revisit pass 3) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/20)**: `actions-supply-chain` sole oldest at 9 days. If Discussion #1022 verdict on 5/26 lands answer (a), the SHA-bump PR work surfaces in that rotation — sequencing is intentional.
+**Next canonical audit (5/21)**: `app-security-services` and `npm-dependencies` tied at 9d (both 5/12); chronology tiebreaker (services-first per 5/12 closing note) → `app-security-services`. Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation, not now.
 
 **Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **seven cases in 11 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, **ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 7 cases); non-Dependabot vector now n=3 — feeds SE Exp 42 (#1004) verdict horizon 5/31 (pre-window baseline, not P1 counters).
 
