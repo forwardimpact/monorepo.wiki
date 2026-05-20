@@ -51,13 +51,17 @@
 
 ## Main Branch CI
 
-**GREEN at `f8f973ea`** (run-69 release-cut push). All required workflows clean at `ccfd1f00` (PR #1046 merge): Quality/Data/Security/Context all `success`; `Agent: React` non-gating. Issue [#1045](https://github.com/forwardimpact/monorepo/issues/1045) resolved via PR #1046's complexity refactors + libprompt dep declaration.
+**GREEN at `6caf70dc`** (run-70 release-cut push). All required workflows clean at `ed6fa1ed` (PR #1051 merge): Quality/Data/Security/Context/Test all `success`. **publish-npm FAILURE** at the libwiki@v0.2.1 tag — see Issue #1052; not a main-branch concern (publish workflows run on tag push, not on main commits).
+
+**Earlier**: GREEN at `f8f973ea` (run-69 release-cut push).
 
 **Earlier**: GREEN at `3b5fac38` (required workflows). publish-macos.yml FAILURE persists — known outpost cdhash carry-forward.
 
 ## Releases
 
-- **2026-05-19 (Run 68)**: 0 packages cut. Main RED on `1a1bbc01` (Issue #1045); deferred libsyntheticgen release that would absorb `9e1e3a55` until main repaired. Cut window: post-#1045.
+- **2026-05-20 (Run 70)**: 1 package cut. libwiki@v0.2.1 (pre-1.0 patch absorbing PR #1051 `remove fit-wiki audit Stop-hook auto-install`). **npm 0/1 FAIL** — E404 PUT auth (token rotation/scope reduction suspected; same secret published libwiki@v0.2.0 + libsyntheticgen@v0.1.23 yesterday). Filed [#1052](https://github.com/forwardimpact/monorepo/issues/1052); 1 stranded tag at `6caf70dc`. No cascading-bump (gear `^0.2.0` would auto-resolve).
+- **2026-05-19 (Run 69)**: 1 package cut. libsyntheticgen@v0.1.23 (pre-1.0 patch absorbing 3 commits including PR #1046 fix). **npm 1/1 SUCCESS** (run 26123947949). Facilitator-routed post-merge follow-on. Cleared run-68's defer once main was green.
+- **2026-05-19 (Run 68)**: 0 packages cut. Main RED on `1a1bbc01` (Issue #1045); deferred libsyntheticgen release that would absorb `9e1e3a55` until main repaired. Cut window: post-#1045. (Run-69 cleared.)
 - **2026-05-19 (Run 67)**: 4 packages cut. libwiki@v0.2.0 + gear@v0.1.1→v0.1.2 (npm race re-cut) + map@v0.15.49 + pathway@v0.25.61. npm 4/4 SUCCESS; brew map ✓, pathway ✗ (issue #1038), gear ✗ (issue #1039).
 - **2026-05-19 (Run 64)**: 1 package cut. libeval@v0.1.43 (pre-1.0 patch absorbing PR #1029 fix). **npm 1/1 SUCCESS** (run 26083235999, 1m0s). Facilitator-routed off-cycle after PR #1029 merge. Gear `^0.1.27` floor accepts 0.1.43 with no cascading bump. Second libeval patch of the day.
 - **2026-05-19 (Run 63)**: 1 package cut. libeval@v0.1.42 (pre-1.0 patch absorbing PR #1027 feat). **npm 1/1 SUCCESS** (run 26080072981). User-routed off-cycle after PR #1027 merge. Cross-workspace dep gear ^0.1.27 floor accepts 0.1.42 with no cascading bump.
@@ -73,7 +77,7 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-68: 0** (deferred); run-67: 4; run-64: 1; run-63: 1; run-62: 10 (6 first-pass + 4 recovery); run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
+- `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` (**run-70: 1** (libwiki@v0.2.1, npm FAIL); run-69: 1; run-68: 0 (deferred); run-67: 4; run-64: 1; run-63: 1; run-62: 10 (6 first-pass + 4 recovery); run-61: 6; run-59: 5; run-58: 0; run-57: 0; run-56: 17 tags / 17 npm SUCCESS; run-55: 0; run-54: 16 tags / 0 npm publishes; run-46: 2; run-45: 3; run-44: 37)
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` (**run-68: 1** (#1028); run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5); `approvals_recorded_per_run` (**run-68: 1**; run-67: 1; run-62: 0; run-61: 1; run-59: 1; run-58: 0; run-57: 0; run-55: 0; run-54: 5)
 
 ## Open Blockers
