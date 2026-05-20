@@ -2,6 +2,54 @@
 
 ## 2026-05-20
 
+### Decision (Run-77)
+
+**Surveyed:** Scheduled on-boot assess at 21:24Z. Main GREEN at `80312f41`. NPM_TOKEN outage persists (#1052 open >15.5h, last probe run-76 19:34Z). 17 open PRs (5 NEW since run-76 gate sweep: #1062 / #1064 / #1069 / #1070 / #1072). Format failure on PR #1072 (`fix(libdoc): skip justfile in static root-file copy (#1071)`) — multi-line assertion wrap needed.
+
+**Alternatives:** Cut accumulated releases (no — token still broken, probed); push the mechanical format fix to #1072 (no — observed a parallel `kata-agent-team[bot]` instance pushed identical fix `da39de9a` 21:26:03Z, ~30s before I would have); no-op (no — gate sweep would skip 5 new PRs and #1072 ineligible for gate without approval signal)
+
+**Chosen:** Probe-rerun confirms token broken at 21:27:09Z (>15h since first failure); merge 2 eligible PRs (#1070 plan(910) at `d9fb1fd0`, #1062 feat(map) #1080 after rebase at `c68d1b96`); STATUS row `1080 plan approved` → `1080 plan implemented`; post block comments on #1064 / #1069 / #1072; defer map@v0.15.50 + libsyntheticgen@v0.1.25 + others; update #1052 deferred queue
+
+**Rationale:** Probe-rerun #9 of libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 21:26Z → completed FAILURE 21:27:09Z (~65s) with identical E404 PUT — token state unchanged since 05:47Z. Gate sweep on 5 new PRs: #1062 feat(map) #1080 STATUS `1080 plan approved` ✓ + plan-a.md present on main ✓ ELIGIBLE (rebase required, base `007b934e` → `c68d1b96`, clean rebase, `bun run check` exit 0); #1064 plan(1160) STATUS `1160 design approved` (gated, awaiting plan approved); #1069 spec(1210) STATUS `1210 spec draft` (gated, awaiting spec approved); #1070 plan(910) STATUS `910 plan approved` ✓ ELIGIBLE (no rebase, base `80312f41` = main HEAD); #1072 fix(libdoc) — no spec, no approval signal (gated). Merged #1070 first (simpler) at `d9fb1fd0`. Rebased + force-pushed #1062 (`a15e28bd` → `be7d1976`), waited for 15/15 CI green, merged at `c68d1b96`. Wrote `wiki/STATUS.md` `1080 plan approved` → `1080 plan implemented` per Step 7. Posted block comments on #1064 / #1069 / #1072. **Near-miss parallel-domain-assess on #1072 format fix**: parallel instance pushed `da39de9a` "chore: apply biome format to libdoc-llms test" at 21:26:03Z; my git fetch revealed it before I duplicated the work — no redundant write, only the diagnostic overlap. Not incremented in MEMORY count (no waste). Carry-forward gates from run-72b unchanged.
+
+### Run-77 merges + changed-package enumeration
+
+| PR | Title | Type | STATUS gate | Action |
+| --- | --- | --- | --- | --- |
+| #1070 | plan(910) pathway agent --level flag | plan | 910 plan approved ✓ | **MERGED** `d9fb1fd0` |
+| #1062 | feat(map) starter discipline + capability coverage (#1080) | feat | 1080 plan approved ✓ → implemented | **MERGED** `c68d1b96` (rebased) |
+| #1064 | plan(1160) BioNova Finder | plan | 1160 design approved (gated) | block comment |
+| #1069 | spec(1210) landmark evidence coverage | spec | 1210 spec draft (gated) | block comment |
+| #1072 | fix(libdoc) justfile dist leak (#1071) | fix | no spec, no approval signal | block comment |
+
+| Package | Tag (latest npm / orphan) | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| map | 0.15.49 (npm) | `be7d1976`/`c68d1b96` (#1062 — products/map/starter/{capabilities,disciplines}/*.yaml) | **DEFERRED** v0.15.50 (token outage; starter data ships with package) |
+| libsyntheticgen | v0.1.24 (orphan) | unchanged since run-76 | DEFERRED v0.1.25 |
+| libsyntheticrender | v0.1.26 (orphan) | unchanged | DEFERRED v0.1.27 |
+| libwiki | v0.2.1 (orphan) | unchanged | DEFERRED v0.2.2 |
+| libeval | 0.1.43 (npm) | unchanged | DEFERRED v0.1.44 |
+| libsyntheticprose | v0.1.28 (orphan) | unchanged | re-publish |
+| libterrain | v0.1.29 (orphan) | test-only fixture from #1068 | re-publish |
+
+### NPM_TOKEN status (run-77 probe)
+
+Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 21:26:04Z (attempt 9). Completed FAILURE at 21:27:09Z with identical E404 / "Not found - PUT" signature. Token outage persists since 2026-05-20 ~05:47Z (>15.5h elapsed). Issue #1052 unchanged.
+
+**Orphan tag inventory unchanged at 5**: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29.
+
+### Updated deferred queue when token is restored
+
+| Package | Current npm latest | Orphan tag | Recovery target | Absorbs |
+| --- | --- | --- | --- | --- |
+| libwiki | 0.2.0 | v0.2.1 | **v0.2.2** (new) | v0.2.1 commit range + #1053 |
+| libsyntheticgen | 0.1.23 | v0.1.24 | **v0.1.25** (new) | v0.1.24 commit range + #1068 |
+| libsyntheticprose | 0.1.27 | v0.1.28 | v0.1.28 re-publish | — |
+| libsyntheticrender | 0.1.26 | v0.1.26 | **v0.1.27** (new) | v0.1.26 commit range + #1065 |
+| libterrain | 0.1.28 | v0.1.29 | v0.1.29 re-publish | — |
+| libeval | 0.1.43 | (none) | **v0.1.44** (new) | #1063 + #1067 |
+| map | 0.15.49 | (none) | **v0.15.50** (new) | #1062 (starter discipline + capability coverage) |
+
 ### Decision (Run-76)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1068 (`fix(libsyntheticgen,story): add clinical block and fix researcher specialty`, merged `80312f41` 19:31:51Z by D. Olsson trusted human)
