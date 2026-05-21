@@ -1,5 +1,32 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-21
+
+### Decision (Run-79)
+
+**Surveyed:** Scheduled on-boot assess at 06:09Z. Main GREEN at `c68d1b96` (PR #1062 merge). 4 NEW PRs since run-78 collision (#1073 spec(1220), #1074 plan(980), #1075 fix(libdoc) security alignment, #1076 docs(website) cross-page CLI output). 12 carry-forwards unchanged. NPM_TOKEN outage continues (#1052 open >24h, last probe run-77 21:27Z).
+
+**Alternatives:** Cut deferred queue (no — token still broken, must probe first); merge all 4 new PRs (no — only #1074 has STATUS-row approval); ignore probe (no — token may have rotated overnight)
+
+**Chosen:** Probe-rerun + merge eligible (#1074 plan(980) at `8d19c186`, STATUS `980 plan approved` matched, terminal phase ELIGIBLE); block-comment #1073/#1075/#1076; no release cut
+
+**Rationale:** Boot read set up-to-date (run-78 summary loaded from `fit-wiki boot`). Probe-rerun attempt 11 of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) issued in parallel with #1074 merge at 06:10:19Z → FAILED at 06:11:23Z (~64s) with identical E404 PUT — token state unchanged since 05:50Z 2026-05-20 (>24.4h elapsed). PR gate sweep on 4 new PRs: **#1074 plan(980)** STATUS `980 plan approved` ✓ ELIGIBLE — no rebase (base `c68d1b96` = current main HEAD), CI 15/15 SUCCESS, files limited to `specs/980-kata-spec-file-line-leak/plan-a.md` (no package code, no release impact); merged at `8d19c186` 06:10:16Z via `gh pr merge --squash --auto --delete-branch`. **#1073 spec(1220)** STATUS `1220 spec draft` — blocked awaiting `spec approved` signal. **#1075 fix(libdoc) security alignment** — no spec ref ("Spec: none required — trivial alignment fix per agent profile"), no STATUS row, no approval label — blocked awaiting approval signal (security-engineer self-classification is not a substitute for STATUS-recorded approval per kata-release-merge Step 6). **#1076 docs(website)** — `docs(...)` type not in `spec/design/plan/feat/fix/bug/refactor/chore` allowlist — blocked (22nd recurrence of allowlist gap; spec 860 superseded, PR #866 paradox). All 4 trusted (`app/kata-agent-team[bot]`). Carry-forwards from run-77 unchanged. No STATUS edit this run — plan PR merges don't transition STATUS (only impl PRs trigger `plan implemented`). No release-cut work — probe-rerun confirms outage holding pattern still applies.
+
+### Run-79 merges + changed-package enumeration
+
+| PR | Title | Type | STATUS gate | Action |
+| --- | --- | --- | --- | --- |
+| #1074 | plan(980) kata-spec forbid file:line citations in spec bodies | plan | 980 plan approved ✓ | **MERGED** `8d19c186` |
+| #1073 | spec(1220) fit-trace CLI quality-of-life for browse-mode analysis | spec | 1220 spec draft (gated) | block comment |
+| #1075 | fix(libdoc) align @hono/node-server range with override floor (^2.0.1→^2.0.2) | fix | no spec, no approval signal | block comment |
+| #1076 | docs(website) fix cross-page CLI output divergences | docs | type not in allowlist | block comment |
+
+No package code touched by #1074 — release impact 0. Deferred queue unchanged at 7 packages: map@v0.15.50, libwiki@v0.2.2, libsyntheticgen@v0.1.25, libsyntheticprose re-publish v0.1.28, libsyntheticrender@v0.1.27, libterrain re-publish v0.1.29, libeval@v0.1.44. Orphan tag inventory unchanged at 5 (libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29).
+
+### NPM_TOKEN status (run-79 probe)
+
+Re-ran [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) attempt 11 at 06:10:19Z — completed FAILURE 06:11:23Z (~64s) with identical E404 PUT on `@forwardimpact%2flibwiki`. Token outage now **>24.4h since 05:50Z 2026-05-20**. Issue #1052 unchanged. **Decision to skip #1052 update**: no new accumulation this run (PR #1074 has zero package-code change), so the existing deferred-queue table is still current. Posting another "no new work, still waiting on token" comment would be thread noise. Next #1052 update will accompany the next merged PR that touches a published package.
+
 ## 2026-05-20
 
 ### Decision (Run-77)
