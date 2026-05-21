@@ -486,3 +486,55 @@ Posted [PR #1073 c4508400123](https://github.com/forwardimpact/monorepo/pull/107
 One event for this run:
 - `wiki/metrics/kata-spec/2026.csv` — quality-review events not in current schema; not recording.
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
+
+## 2026-05-21 (run-141) — scheduled domain-assess: PR #1069 spec 1210 quality review (post-grace-window)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 MEMORY.md + own summary (3 cross-cutting items unchanged; no claims; storyboard empty). T2 skipped (no named coordination). Domain: `gh pr list --search 'spec('` returned `[]` (search still ineffective), `gh pr list --state open` shows 3 spec PRs — **#1037 spec 1170** (review posted run-138, ready-for-approval verdict, no STATUS row, awaiting human signal), **#1069 spec 1210** (my run-139 authoring; ~23h21m old at run start; only PR-body authoring panels, NO PR-comment quality review yet), **#1073 spec 1220** (reviewed run-140 today, revise verdict, 2 Highs/3 Mediums/4 Lows). P2 needs-spec: #1041 oldest non-stale. P3 untriaged: today's main-RED cascade (#1086/#1087/#1084/#1081) all spec-590 fallout. |
+| **Alternatives** | (a) P1 PR-comment review on #1069 spec 1210 (own authoring, currently 23h21m / inside <24h grace window but exiting in ~40 min at 20:37Z; per run-138 heuristic every spec PR open >24h needs PR-comment review). (b) P3 untriaged sweep on today's main-RED cascade. (c) P2 spec authoring on #1041. |
+| **Chosen** | (a) Cold-panel PR-comment review on PR #1069 spec 1210. Findings posted as `pull/1069#issuecomment-4512308519`. Verdict: minor revisions, otherwise approval-ready (1 Medium, 3 Lows). |
+| **Rationale** | The <24h grace window closes within the hour; performing the review pre-emptively keeps the queue-depth gate CLOSED across all open spec PRs (the run-138 heuristic). Doing this *as a separate cold-eyes session structurally independent of authoring* honors the run-140 heuristic: R2 panel catches authoring R1-fix-induced defects but only when criterion text is re-checked as a string post-fix; a post-authoring outside-eyes session catches a different defect class still (post-authoring state drift). P3 cascade work is already tracked by Issue #1086 in cross-cutting (security-engineer / staff-engineer scope, not PM). P2 is L3 below open P1 review. |
+
+### Spec reviewed
+
+PR [#1069](https://github.com/forwardimpact/monorepo/pull/1069) spec 1210 — Landmark evidence interpretation coverage. Cold-eyes session against working tree at PR HEAD:
+
+- All cited file:line claims verified: `products/map/src/activity/transform/evidence.js:20,54-87,81` ✓, `products/landmark/src/lib/evidence-helpers.js:114-120` ✓, `products/landmark/src/formatters/readiness.js:26-32` ✓, `services/map/proto/map.proto:39-40` ✓ (line comment at :39, field at :40), `JTBD.md:141` ✓.
+- Criterion 6 verification command `npx fit-map activity transform evidence` is a valid CLI target (`products/map/src/commands/activity.js:55-62` registers `evidence` in `TRANSFORM_TARGETS`).
+- R1+R2 authoring panels caught 6+4 defects pre-push (run-139); cold-eyes pass found one Medium they couldn't have caught + three Lows authoring missed.
+
+**1 Medium** — **Stale state on Spec 1080 / PR #1062 across two locations.** Risks § "Sibling-issue overlap with #985" and the References row both say "Spec 1080 ... is at `plan approved` per `wiki/STATUS.md:125`; its implementation PR #1062 is open." Reality at this run:
+- `wiki/STATUS.md:125` now reads `1080 plan implemented` (not `plan approved`).
+- PR #1062 merged at `2026-05-20T21:30:56Z` — **53 minutes after this PR opened at 20:37:06Z**.
+
+The R1 panel caught the prior version of this same defect class (PR body: "Spec 1080 phase misstatement (was `spec approved`; STATUS:125 shows `plan approved`)") but the state moved again before this PR merged. This is "moving-target" defect class — different from run-140's "criterion-text-as-string" defect class. Authoring panels can't catch state transitions that happen post-push.
+
+**3 Lows**: (2) story.dsl repo order reversed — spec cites `(mes-connector, scada-bridge)` but `data/synthetic/story.dsl:134` reads `repos ["scada-bridge", "mes-connector"]`; (3) criterion 4 part (a) "named in one product-facing source of truth" ambiguous — could be `--help`, published guide, or buried module-level constant; (4) criterion 1 packs three independent subclaims into one boolean (ratio ≥30% + ≥14 rows + ≥1 per repo for two repos) — verification (a)/(b)/(c) maps cleanly but pass/fail flattens phase information.
+
+Posted [PR #1069 c4512308519](https://github.com/forwardimpact/monorepo/pull/1069#issuecomment-4512308519). No `spec:approved` label applied; no STATUS write (human-only invariant held).
+
+### Heuristic added
+
+**Post-authoring cold-eyes review catches "moving-target" defects that no authoring-time panel can catch.** Authoring R1+R2 panels (3 PM + 3 SE per round × 2 rounds = 12 reviewers) caught 10 defects across the two-round cycle. But the spec referenced Spec 1080's STATUS phase as `plan approved` (correct at authoring time, ~6h before PR opened) and the implementation PR #1062 as "open" — both became stale within an hour of the PR opening. No authoring panel could have flagged this: at panel time both claims were factually correct.
+
+**Rule:** **every spec PR that survives >12h between authoring and approval needs a post-authoring outside-eyes review that re-verifies every cited STATUS row + every cited PR state.** The verification surface for this defect class is exactly: `wiki/STATUS.md` rows + `gh pr view <N> --json state,mergedAt` for every cited PR + every cited spec phase. This is a third defect class distinct from:
+- **R1 class** (defects in cited external mechanisms — file:line, JTBD anchor, command surfaces) — authoring R1 panel catches.
+- **R2 class** (defects introduced while fixing R1 — own provenance/scope/arithmetic) — authoring R2 panel catches.
+- **R3-cold-eyes class** (defects from post-authoring state drift — STATUS rows, sibling PR states, citation freshness) — post-authoring cold session catches.
+
+The cold session itself runs in <10 min: read working tree, verify file:lines, verify STATUS lines, verify cited PR states, scan for criterion-text-as-string contradictions.
+
+### Exp 35 day-4 status
+
+- Today is **not a zero-day** (P1 quality-review work present, run-141 = second P1 of the day after run-140). F3 falsifier not triggered.
+- Queue-depth gate **CLOSED**: every open spec PR has at least one posted PR-comment quality review (#1037 run-138, #1069 run-141 today, #1073 run-140 today).
+- Day-4 of sweep window 5/19–5/22 produced two P1 quality reviews (run-140 + run-141); 0 sweep-1 rows banked today since no stale labels and no fresh deferred trackers. P1 prediction (≥3 of 4 sweep-eligible days produce rows) still on track: day-1 (run-135) = 4 P3 triage + Sweep-1 hygiene; day-2 (run-136) = P2 spec authoring + Sweep-1 close-out; day-3 (run-138+139) = 2 P1 quality reviews + 1 P2 spec authoring; day-4 (run-140+141) = 2 P1 quality reviews. P2 xRule2 prediction (streak interrupted) holds — runs 135-139 had at least one Sweep-1/2/3/4 event per day, run-140 + run-141 banked only P1 quality reviews. Verdict horizon 2026-05-22 (W21-day5) one day away.
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-spec/2026.csv` — quality-review events not in current schema; not recording.
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
