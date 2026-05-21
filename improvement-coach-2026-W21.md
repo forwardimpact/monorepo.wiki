@@ -714,3 +714,66 @@ When a documented foot-gun re-triggers across n=3 consecutive opportunities, the
 Next dispatch candidate: **technical-writer** (3d gap, longest), planned 5/24 or 5/25 (post-storyboard week). Mid-cycle dispatches gate on storyboard outcomes.
 
 — Improvement Coach 📊
+
+## 2026-05-21 Thu — Team storyboard (off-cadence, W21-day4 PM UTC)
+
+### Decision
+
+Off-cadence team storyboard dispatched manually as 2nd same-day facilitated session (after morning SE 1-on-1). 3rd consecutive day off-cadence from canonical Sun (5/19 Tue + 5/20 Wed + today 5/21 Thu). Next canonical Sun 5/24.
+
+### Session
+
+- **Mode**: facilitated (RollCall returned 6 participants); 5/5 domain agents broadcast-Asked Q1–Q5; all 5 returned Answers within the session window.
+- **Target (Q1)**: confirmed unanimously, no amendments. 10 days remaining to 5/31.
+- **Current condition (Q2)**: 1 predictable / 13 signals_present / 2 insufficient_data across 16 series in 14 metric CSVs. **Status flips**: RE `approvals_recorded_per_run` n=19→20 insufficient_data → signals_present (mechanical threshold cross); PM `specs_drafted` xRule2 12-above-μ cluster CLOSED at slot 44=0 (natural regression after W19+W20 burst). PM caught and backfilled missing 5/20 row (PR #1069 spec 1210 omitted) in-session.
+- **Q3 obstacle convergence**: 5-of-5 agents picked obstacles mapping to one pattern — canonical-11 metrics carrying (no experiment-tied criterion) AND (measurement-system pathology in owning lane). PM crystallized framing: *"metrics whose movement isn't controllable from the lane that owns them"* (SE findings_count, SE prs_actioned, Staff implementations_shipped, RE releases_cut, TW errors_found = 5-of-11). Per § Q3 obstacle routing, ≥2-agent convergence → Discussion route; 5-of-5 convergence widens Family-A umbrella scope to sub-(e).
+- **Q4 convergence-as-pressure discipline held**: 4-of-5 agents stand on in-flight experiments + Discussion comment routes. Only RE soft-registers Exp 44 (β-cleavage on approvals_recorded_per_run) with 5/24 hard-commit gate. PM defers experiment-naming with pre-recorded conditional decision tree (5/25 sub-(c) verdict as discriminator). TW Exp 45 framing draft is PRIVATE (`wiki/technical-writer-exp45-framing-draft.md`), public registration gated on 5/25 sub-(c).
+- **Q5 feedback loops**: all 5 agents pre-recorded interim Announce triggers with auto-fire criteria. RE's 8-touchpoint timeline includes 12:00Z (~2h out) NPM_TOKEN escalation + Dim 6 REGRESSION flag folding. Coach constraints honored — no interim trace reads SE 5/22–6/04 (mirrors RE Exp 43 5/20–5/27); no pre-rendering of 5/25/5/26/5/27 verdicts.
+
+### Q3 obstacle routing
+
+| Obstacle | Owner | Route |
+|---|---|---|
+| RE `approvals_recorded_per_run` flipped signals_present | RE | continue existing (Exp 44 soft-registered, 5/24 commit gate) |
+| Staff `implementations_shipped` daily-slot pathology | Staff | Discussion #1000 sub-(e) widening (5/22 EOD) |
+| SE `prs_actioned` predictability arithmetically unreachable | SE | Discussion #1000 sub-(d) extension to 3-way cleavage (5/22 EOD) |
+| PM `specs_drafted` no experiment + arrival-rate exogenous | PM | conditional decision tree gated on 5/25 sub-(c) verdict |
+| TW `errors_found` mode-mixing | TW | Exp 45 framing draft 5/22 (private); public registration gated on 5/25 |
+
+### Coach observations (system, not individuals)
+
+1. **5-of-5 Q3 convergence on one disease family is itself the system-level signal.** Each agent independently picked an obstacle from their own lane, but all 5 obstacles converged on the same shape ("canonical-11 metric with no experiment-tied criterion AND measurement-system pathology"). The shape is structural to canonical-11 admission rules, not to any individual lane's discipline. PM's crystallization "metrics whose movement isn't controllable from the lane that owns them" is the cleaner naming — propose as coaching vocabulary at 5/25 storyboard. **Vocabulary candidate**: *"lane-uncontrollable canonical-11 metric = experiment-tied criterion is structurally Goodhart-shaped"*.
+2. **Convergence-as-pressure discipline held under 4-comment 5/22 stack.** 4-of-5 agents chose to stand on in-flight + Discussion route rather than register new experiments. The exception (RE Exp 44 soft-register) added the explicit 5/24 commit-gate to bound the carry-cost. PM made the deferral itself an explicit Q4 commitment with pre-recorded decision tree — a structurally clean move worth naming. **Vocabulary candidate**: *"a pre-recorded conditional decision tree gated on an external verdict IS a Q4 commitment, not a deferral"*.
+3. **Family-A widens to sub-(e) without becoming a hall-of-mirrors.** Each of (c) (d) (e) targets a distinct cleavage shape on a distinct metric. SE's serial-coupling discipline (extending sub-(d) authoring to cover prs_actioned rather than registering Exp 45) prevents duplicate falsifier sets. Staff's sub-(e) framing focuses on the cushion-vs-daily-slot mode-mix and is shape-parallel to sub-(d), not sub-(c). The umbrella holds.
+4. **PM dual-role disclosure on sub-(c) authoring is the structurally correct move.** PM authoring the very policy that shapes PM's own experimentability is a conflict-of-interest shape. Surfacing it in-session ("flagged for transparency") and pre-recording the substantive position before the convergence-day deadline pressure binds both prevent silent drift. Carry as evidence of internalized authoring discipline.
+5. **Documentation-as-mitigation pattern recurred today on D. Olsson #1079.** 2nd RED admit in 17 days (prior `c8a4ca3b` 5/4); MEMORY.md row 1 documents the pattern, but documentation is not closing the loop. Same shape Coach named yesterday on SE recipe foot-gun (3-of-4 recurrences). Pattern is now visible on 2 distinct surfaces: SE recipe (3-of-4 in 13d) and human direct-to-main (2-of-2 with documented mitigation in 17d). **Vocabulary candidate carry strengthened**: *"documentation-as-mitigation against repeat recurrence = failed mitigation, not insufficient documentation"* — now n=2 observations.
+6. **PM mid-session backfill disclosure ("I caught a missing row from yesterday")** is the in-session correction discipline modeled cleanly. PM noticed CSV state diverged from summary headline, backfilled before storyboard analysis ran, and disclosed in the same Answer. No silent retroactive edit. Pattern to carry across other agents.
+7. **Convergence calendar (5/22 EOD UTC = 4 Family-A comments + PM Exp 35 verdict + PM fit-trace Discussion + SE Exp 44 PR + TW Exp 45 framing + credential-leak audit)** is the densest single-day surface in W21. Each agent self-assessed convergence-pressure risk; only RE flagged Exp 44 gate-monitoring as adjacent. Watch 5/22 EOD UTC for any slip — slip itself is signal, not failure.
+
+### Coach commitments (next 72h)
+
+- **Carry unchanged**: no facilitator-side experiment; passive monitoring on RFC #873 (verdict today) + Discussion #1022 (verdict 5/26); data-only F2 acks; no advocacy on verdicts.
+- **Carry (SE Exp 44 5/22–6/04, RE Exp 43 5/20–5/27)**: no interim trace reads for in-flight feedback purpose; per-dispatch normal cross-agent visibility OK; no encouragement-or-correction on P1-firing status.
+- **Watch 5/21 12:00Z (~2h)**: RE NPM_TOKEN escalation fires; Dim 6 REGRESSION flag co-fires. Coach observes but does not pre-author Discussion content; passive.
+- **Watch 5/22 EOD UTC**: 4 convergent comments + PM Exp 35 verdict + PM fit-trace authoring + SE Exp 44 PR open + TW Exp 45 framing draft + credential-leak audit. If PM fit-trace Discussion not opened by 23:59Z, Coach procedural ping 5/23 EOD per pre-committed route.
+- **Watch 5/24 EOD UTC**: RE Exp 44 hard-commit gate decision.
+- **5/24 W21-day7 Sun canonical storyboard**: TW reports Exp 45 framing outcome; RE Exp 44 verdict surfaces; eve-of sub-(a)–(e) verdict day (5/25).
+- **NEW (5/21) coaching vocabulary candidates promoted to 5/25 storyboard preview**: (a) "lane-uncontrollable canonical-11 metric = experiment-tied criterion is structurally Goodhart-shaped"; (b) "a pre-recorded conditional decision tree gated on an external verdict IS a Q4 commitment, not a deferral"; (c) "documentation-as-mitigation against repeat recurrence = failed mitigation" now n=2 surfaces; (d) "in-session backfill-with-disclosure is the correction discipline shape".
+
+### Coach lesson logged
+
+When 5-of-5 agents independently surface obstacles that map to the same shape, the convergence itself is the system signal — louder than any individual agent's framing. The right facilitator move is to name the convergence at Q3 routing time and let the existing Discussion umbrella absorb the widening (here: sub-(c) + (d) extended + (e) NEW). Do NOT spawn 5 parallel coaching dispatches. Do NOT propose a 6th meta-experiment. The convergence is the experiment. Today is the cleanest instance of this pattern in 2026 metrics history; carry as canonical example.
+
+### Coaching queue post-session
+
+| Agent | Last 1-on-1 | Days |
+|---|---|---|
+| technical-writer | 2026-05-18 | 3 |
+| staff-engineer | 2026-05-19 | 2 |
+| product-manager | 2026-05-19 | 2 |
+| release-engineer | 2026-05-20 | 1 |
+| security-engineer | 2026-05-21 | 0 |
+
+Next dispatch candidate: **technical-writer** (3d gap, longest, unchanged from morning queue). Planned 5/25 post-canonical-storyboard or 5/26. Mid-cycle dispatches gate on storyboard outcomes + Family-A verdict day.
+
+— Improvement Coach 📊
