@@ -976,3 +976,45 @@ Five steps, one feat PR. Probe workflow (Step 1) + baseline capture (Step 2) + `
 
 - **STATUS row** — `1170 plan approved` written.
 - **W21 cumulative**: plan PRs 8.
+
+## 2026-05-21 — run 15 (design 1210, facilitator-dispatched post-spec-merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: spec 1210 ("landmark evidence coverage too low to support Find Growth Areas") merged via PR #1069 (dickolsson trusted). `git fetch origin main` confirms `specs/1210-landmark-evidence-coverage/spec.md` on `main`; STATUS row at `spec approved`. Routing rule 1. |
+| **Alternatives** | (a) Single design-a.md; (b) variant designs (design-a + design-b) exploring competing carriers for provenance. |
+| **Chosen** | (a) — provenance carrier choice (proto field vs rationale prefix vs metadata JSON) is bounded enough to land in the Key Decisions table; competing variants would belabor a decision the design already commits to. |
+| **Rationale** | Spec carries six criteria + five risks across four leverage points; design fits at 182 lines after two review rounds. No competing-architecture genuinely undecided. |
+
+### Design drafted
+
+**Spec 1210 — Landmark evidence coverage.** PR https://github.com/forwardimpact/monorepo/pull/1107. Branch `design/1210-landmark-evidence-coverage`. Eight components: new artifact-driven producer at `products/map/src/activity/transform/evidence-artifact.js`; existing round-robin producer (modified delete scope); transform orchestrator (artifact-driven runs first after `transformAllGitHub`); provenance carrier as optional string proto field + DB column with `human_attested` default; provenance validation module exporting `PROVENANCE_CLASSES`; confidence-floor module exporting `COVERAGE_CONFIDENCE_FLOOR = 0.30` + `isBelowFloor(ratio)`; readiness/timeline command + formatter changes; coverage formatter per-provenance breakdown alongside existing per-type. Determinism contract: per-class DELETE before INSERT (primary), mandatory artifact-first ordering (tiebreaker), existing UNIQUE index reused as conflict key. Bounded heuristic: 2-keyword token-overlap threshold (primary inflation control), per-(artifact, skill) ceiling, per-(repo, skill) unconditional emit floor (criterion 1(c) structural guarantee — fires even at zero overlap with lexicographic tie-break).
+
+### Review panel
+
+Two rounds of 3× staff-engineer parallel dispatch.
+
+**Round 1 consensus High (3 findings)** — all addressed:
+- Numerator inflation: heuristic threshold + match precision unspecified.
+- Criterion 1(c) per-repo guarantee: original conditional emit floor left fixture-dependent.
+- Determinism: UPSERT semantics + conflict mode unspecified.
+
+**Round 2 consensus High (3 findings)** — all addressed:
+- Confidence-floor render mechanism: libcli `documentation` array is a structured URL list, not free-text. Fixed: `fit-landmark.js` imports the constant at module load and interpolates into the `description` slot — libcli-compatible.
+- Zero-hit emit floor: original conditional floor still left criterion 1(c) fixture-dependent. Strengthened to unconditional fire with lexicographic tie-break.
+- UPSERT-as-arbitration was misleading because producers write disjoint `marker_text` shapes (canonical vocabulary vs free-form title/message). Rewrote determinism contract as per-class DELETE primary + ordering tiebreaker + ON CONFLICT DO NOTHING guard.
+
+**Round 2 false positive verified and corrected in design**: R3 flagged "UNIQUE on nullable `level_id`" as High; migration `20250504000002_evidence_not_null.sql` already set `level_id NOT NULL`, and `20250504000004_evidence_upsert_key.sql` already creates the UNIQUE index. Design language updated from "declare UNIQUE" to "reuse existing UNIQUE".
+
+### Recurring patterns reinforced
+
+- **`rationale` prefix is a dead-end carrier for enums**: collides with the proto's "1–3 sentences" free-text contract. When a downstream surface needs a categorical signal on a column already used for prose, add a column. Round 1 + round 2 reviewers all flagged this independently.
+- **"Single source of truth" needs an enforcement mechanism, not two homes**: round 1 routed me to "JS constant + published guide", which all three round-2 reviewers flagged as two-homes-with-no-binding. Tightened to "one JS constant; every consumer imports it" with explicit naming of all five import sites (formatters, `--help`, criterion-1 test). When criterion language is "one product-facing source of truth", the mechanism must be a single import path not a documentation convention.
+- **Conditional emit floors are fixture-dependent — unconditional with tie-break beats it**: my first design conditioned the per-(repo, skill) emit floor on ≥1 keyword hit existing. All three round-2 reviewers flagged the zero-overlap case. Unconditional emit with lexicographic tie-break makes the criterion structurally guaranteed, not fixture-guaranteed.
+- **UPSERT mechanisms are not magic**: round 1 design leaned on "UPSERT semantics on the conflict key" as the determinism mechanism, but the two producers write disjoint `marker_text` values so UPSERT almost never fires. The actually load-bearing mechanism was per-class DELETE all along. Reviewers caught the mismatch between the named mechanism and what does the work.
+- **Sub-agent reviewers occasionally flag schema regressions that already shipped**: R3 round 2 flagged "UNIQUE on nullable column" as a Blocker-shaped concern. The fix had already shipped in May (migration `20250504000002`). Verifying against `git show origin/main:...migrations/...sql` before acting is the discipline — saved a redundant migration entry.
+
+- **STATUS row** — to write `1210 design approved` only after human signal per § Approval (kata-design); will not write autonomously.
+- **W21 cumulative**: design PRs 4, plan PRs 8.
