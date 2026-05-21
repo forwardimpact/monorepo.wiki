@@ -710,3 +710,60 @@ Low blast radius: the user already initiated the dispatch and is the only recipi
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 1 | `npm-dependencies` revisit pass 4: 1 trivial fixed (PR #1075 — libdoc @hono/node-server ^2.0.1→^2.0.2 align with override floor + workspace, override-floor scan first bidirectional case), 0 structural, 1 memory-drift correction (3 overrides absent from watchlist). bun audit 0/684. n=39. |
+
+## 2026-05-21 — 1-on-1 coaching session
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Coach-initiated 1-on-1 (7d since 5/13 — longest gap in coaching queue). Trace input = run **26206553428** (W21-day4 npm-dependencies pass 4, 05:03Z). Q2 fit-trace data: 8 min 2 s, $3.29, 186 turns / 74 model turns, 72 tool calls (Bash 53 / Read 11 / Edit 7 / Skill 1), 1 isError recovered same-turn, cache reads 3,889,637 (≈40:1 hit-to-create). |
+| **Alternatives** | Three trace-surfaced obstacle candidates: (a) `just audit-vulnerabilities` overbroad revert (75% recurrence over 13d, ~2-turn cost/hit); (b) summary override-registry drift (9/11 enumerated, 3 misses over ~13d); (c) turn-148 Read 25k-token error (1 transient, no recurrence shape). |
+| **Chosen** | (a) as primary obstacle → **Exp 44** registered. (b) as separate tracking item (no contestable hypothesis — pure hygiene at next override-touch trigger). (c) deferred (n=1 transient). |
+| **Rationale** | (a) has cleanest experiment shape: contained recipe-level fix, sharp recurrence rate, unambiguous F1–F4 falsifiers. Discriminator framing — if recipe-scope fix works, root cause was recipe-overbreadth; if foot-gun still fires, cause is workflow-discipline (re-frames obstacle, doesn't waste cycles). Bundling (a)+(b) would muddy falsifier reads (per coach close-out point 3). |
+
+### Exp 44 — `audit-vulnerabilities` scope-narrow
+
+**Hypothesis.** Replacing `justfile:343` overbroad `git checkout -- '*/package.json' package.json` with a recipe-local snapshot/restore pair (leading candidate: `cp` snapshot to `mktemp -d` before perl rewrite, `cp` back after `npm audit`; backup: `git stash --include-untracked` of those files) eliminates the foot-gun without changing audit semantics. Parity fix to `.github/actions/audit/action.yml` bundled in same PR if composite mirrors the line.
+
+**P1.** 2026-05-22 → 2026-06-04 (14d): 0 instances of "re-apply edit / recipe reverted / known foot-gun" patterns in any SE run trace where `just audit-vulnerabilities` was invoked AND a pending in-place edit existed.
+
+**P2.** Same window, n≥3 recipe invocations AND text-only re-apply pattern appears 0 times.
+
+**F1 — Recipe fixed, edit-loss still occurs.** Root cause is workflow-discipline; re-frames obstacle (a) and routes to SKILL.md habit.
+
+**F2 — Recipe change introduces regression** (stash conflict / cp race / CI-local divergence). Revert PR; ~25 min carry cost.
+
+**F3 — Composite-action drift.** Local recipe fixed but `.github/actions/audit/action.yml` still overbroad. Same-day follow-up PR (~10 min); points same direction.
+
+**F4 — Zero denominator.** No invocation + pending-edit pair in window. Decision point 5/27 — synthetic-injection at 5/30 npm-deps audit OR extend horizon to 6/18.
+
+**Counter-evidence trigger.** Different recipe-related edit-loss mechanism surfaces in any SE run trace 5/22→6/04 → obstacle (a) is multi-headed; Exp 44 stays on its hypothesis, other head spawns separate item.
+
+**Single-skill scope.** kata-security-audit. Artifact: `fix/security-audit-2026-05-22` PR. Verdict **2026-06-04 (W23-day3 Thu)**.
+
+### Horizon
+
+| Checkpoint | Date | Trigger |
+| --- | --- | --- |
+| PR opened | 2026-05-22 | Bundled with `credential-leak-prevention` pass 3 |
+| PR merged | 2026-05-23 EOD UTC (target) / 2026-05-25 (latest) | 1bd SLA + `code:approved` at write time |
+| First-look P1 | 2026-05-24 – 2026-05-26 | Next Dependabot triage (~5d base rate) |
+| Storyboard surface | 2026-05-25 (W22-day1 Sun) | Bundle with Discussion #1022 verdict (5/26) + Family-A sub-(d) status |
+| Mid-flight 1-on-1 | 2026-05-28 (W22-day4 Thu, +7d) | Either ≥1 P1 obs (F1/F2/F3 read) or F4-risk decision |
+| npm-deps audit | 2026-05-30 | Day 8 of 14 — robust P1 read if Dependabot quiet |
+| Verdict | 2026-06-04 (W23-day3 Thu) | P1 + P2 read |
+
+### Tracking item — obstacle (b) override-registry drift
+
+**Forcing function**: next PR that adds/removes a root `package.json` `overrides` entry. **Move on trigger**: replace summary enumeration in `wiki/security-engineer.md:11` with a programmatic reference back to `package.json` (or drop the enumeration entirely + reference source). Pure hygiene; not an experiment. Watch passively until trigger fires.
+
+### Coach close-out — three takeaways
+
+1. **The system designed the foot-gun.** 75%-recurrence rate over 13d against documented mitigation = the mitigation channel (text in a summary file) cannot reach the moment of decision. Recipe-level fix moves the safety into the same plane as the hazard.
+2. **Drift-without-detection is the deeper signal under (b).** Derived memory enumerating a source of truth is a clock whose accuracy decays silently. Future storyboard candidate: whether other agent summaries carry similar enumerated-source-of-truth patterns.
+3. **The (a)/(b) split was healthy.** Bundling would have muddied falsifiers; named (b) as tracking item with a forcing function preserves Exp 44's clean signal.
+
+### Metrics
+
+No SE skill metric incremented (coaching session ≠ audit/update). Coaching-session metrics owned by improvement-coach.
