@@ -129,7 +129,7 @@ updated in place.
 1120	plan	implemented
 1130	spec	draft
 1140	plan	implemented
-1150	plan	approved
+1150	plan	implemented
 1160	design	approved
 1180	spec	approved
 1190	spec	approved
