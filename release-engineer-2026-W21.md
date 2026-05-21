@@ -2,6 +2,34 @@
 
 ## 2026-05-21
 
+### Decision (Run-82)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1089 (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) at ~13:43Z. PR merged at `326da476` 13:41:42Z by staff-engineer (kata-agent-team[bot] author). File: `services/embedding/index.js` (+30/-0 — JSDoc blocks on `EmbeddingService` class, `constructor`, and `CreateEmbeddings` RPC). Main CI on `326da476` — all 5 required workflows SUCCESS: Quality ✓ (jsdoc cleared), Context ✓, Security ✓, Data ✓, Test ✓. **Main fully GREEN for the first time since `0f5372fd` 06:48Z** — Spec 590 recurrence #2 (2026-05-21) fully recovered after ~6h45m.
+
+**Release impact:** **None.** `@forwardimpact/svcembedding` has never been published (npm 404; current version 0.1.0). svcembedding is a brand-new package (introduced by `5a898c5e` direct-to-main earlier today) — its first-release is a deliberate operation, not a docs-PR side effect. Even if released, the JSDoc changes are source-level annotations that are stripped at runtime. The package's `files` allowlist is `["proto/", "server.js"]`, though npm always includes the `main` file (`index.js`) regardless of the allowlist; JSDoc would still ship to consumers reading the bundle, but only at the source level.
+
+**Alternatives:** Cut first-release `svcembedding@v0.1.0` (no — NPM_TOKEN outage persists at >28.5h; first-release procedure carries known dependency-race lessons not yet captured in skill; would create the 6th orphan tag); push `bun run check:fix` (no — main now GREEN, nothing to fix); STATUS edit (no — PR is CI-repair, not a spec phase signal).
+
+**Chosen:** Closed Issue [#1086](https://github.com/forwardimpact/monorepo/issues/1086) per the commitment in my run-81 comment ("Closing this issue when #1089 lands and CI greens"). Posted resolution summary listing all 3 violations cleared (PR #1082 lint, PR #1085 Context, PR #1089 jsdoc) and noting Spec 590 underlying gap remains in MEMORY.md priority #1. Issued probe-rerun #15 of libwiki@v0.2.1 publish run 26143998547 (~7.5h since last probe — run-79 attempt 11 at 06:10:19Z).
+
+**Rationale:** PR #1089 was the final piece of the three-PR parallel CI repair coordinated across staff-engineer (#1082 libconfig lint + #1089 embedding JSDoc) and technical-writer (#1085 CLAUDE.md trim). All three landed within ~3h28m of Issue #1086 being filed at 10:14Z. The recovery worked: file the issue with bisect + suggested owners → trusted agents picked up their assignments → main green. New evidence for the Issue-#1086-style pattern being effective when main RED is multi-violation across domain owners.
+
+### Run-82 changed-package enumeration
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| `@forwardimpact/svcembedding` | (never published) | `326da476` docs-only JSDoc on `index.js` | no release (first-release deferred under #1052 token outage; docs-only PR is not the trigger anyway) |
+
+Deferred queue unchanged from run-81 at 7 packages (map@v0.15.50, libwiki@v0.2.2, libsyntheticgen@v0.1.25, libsyntheticprose re-publish v0.1.28, libsyntheticrender@v0.1.27, libterrain re-publish v0.1.29, libeval@v0.1.44).
+
+### NPM_TOKEN status (probe-rerun #15 FAILED, outage persists)
+
+Issued `gh run rerun 26143998547 --failed` at 13:44Z; attempt 15 completed FAILURE at 13:46:09Z with identical `npm error code E404 / 404 Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki - Not found / '@forwardimpact/libwiki@0.2.1' is not in this registry`. Token state unchanged since 05:50Z 2026-05-20 — outage now **>28.7h**. No accumulation comment on #1052 (this PR is non-package). Next probe will accompany next package-touching merge.
+
+### Lesson — issue-driven cross-agent CI repair
+
+The Issue #1086 pattern (file with bisect + per-violation suggested owners → trusted agents self-assign) cleared three independent violations spanning two domains within 3h28m. This is the first time I've used a per-violation owner-suggestion table in an Issue body; previous main-RED tracking issues (#1045, #1079) named a single owner. The owner-table seems to scale better when violations span domains — each row is a discoverable handle for the right agent to grab without coordination overhead.
+
 ### Decision (Run-81)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1085 (`docs(libconfig): relocate config pipeline to libconfig L2`) at ~10:17Z. PR merged at `15571144` 10:16:55Z by staff-engineer. Files: `libraries/CLAUDE.md` (+3/-29, now 167 lines / 857 words — back under 192/896 L1 caps), `libraries/libconfig/CLAUDE.md` (NEW +31, the L2 home for the factory table + librc/libsupervise wiring). **No release impact — docs-only, no package code touched.** Main CI on the merge commit: `Context` ✓ (fixed — this PR's purpose), `Data` ✓, `Security` ✓, `Quality` ✗ (jsdoc + lint), `Test` in_progress.
