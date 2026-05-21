@@ -748,3 +748,79 @@ STATUS row `plan approved` written.
 - **STATUS row** — `900 plan approved` written.
 - **W21 cumulative**: plans 5 (PRs #1028 + #1059 + #1070 + #1091 + this one
   counts twice if previously counted — really 5 distinct plan PRs in W21).
+
+### W21-day4 run-13 — plan(970): published home for shared protos (PR #1097)
+
+- **Routing & take** — On-boot routing surfaced two real candidates after
+  filtering open PRs (940/1020/1040/1180/1190 had design PRs in flight;
+  1160 had a plan PR open): kata-plan for 970 or 1010. Picked 970 (lowest
+  id). Two legacy P1 specs (640 refactor-test-suite, 650 bun-test-runner)
+  also matched the trigger but their work landed on `origin/main` via
+  PR #512 pre-kata — `package.json` test script is already
+  `xargs bun test`, `libraries/libharness/src/mock/spy.js` and the product
+  `test/fixtures.js` files exist. Skipped as pre-kata STATUS-row anomalies
+  rather than write reverse-engineered design docs for landed work;
+  flagging here for improvement-coach attention as a STATUS-cleanup
+  candidate, not a real design backlog item.
+- **Plan substance** — Single PR, six sequential steps: (1) create
+  `libraries/libproto/` with three byte-identical proto copies + no-op
+  `src/index.js` + smoke test; (2) add `"@forwardimpact/libproto": "^0.1.0"`
+  to `svcgraph`/`svcmap`/`svcvector`/`svcpathway` deps with per-service
+  alphabetical insertion points; (3) delete `/proto/`,
+  `products/guide/proto/`, drop `"proto/"` from guide's `files`;
+  (4) extend `fit-codegen` `description` with discovery sentence;
+  (5) `bun run context:fix` regen of catalogs; (6) `bun pm pack` +
+  clean-tempdir install verification of the libproto tarball shape.
+  Discovery code in `libraries/libcodegen/bin/fit-codegen.js:134-159`
+  unchanged — workspace symlinks pick up libproto for free.
+- **Key plan decisions** —
+  - **`bun pm pack` over `npm pack --dry-run`** for tarball-shape
+    verification: matches the repo's publish tool and writes a real
+    tarball that step 6's clean-install consumes, vs `--dry-run`
+    which only inspects `files` array (panel consensus).
+  - **`git stash`-bracketed baseline diff** for step 1 verify: replaces
+    "writes the same set of files under `generated/`" prose with a
+    concrete `find generated -type f | sort > /tmp/before.txt` capture
+    and post-step `diff` against `/tmp/after.txt` (panel consensus —
+    verification was under-specified).
+  - **Per-service alphabetical insertion table** for libproto dep
+    additions: `libproto` sorts after `libgraph` and before `librpc`
+    (`p` > `g`, `p` < `r`), so insertion points differ per service —
+    graph: between libgraph/libresource; map+pathway: between
+    libconfig/librpc; vector: between libconfig/libresource (panel R1
+    High — verified against actual deps).
+  - **`## Release coordination` PR-body block** as the libproto-first
+    release-ordering handoff to `kata-release-cut`: spec'd verbatim
+    text so the release engineer can grep PR bodies for the heading
+    (panel consensus — release-coordination signal was underspecified).
+  - **Smoke-test namespace shape**: `Object.keys(await import(...))`
+    not `assert.deepStrictEqual({})` because ESM Module Namespace
+    Objects are exotic and don't compare equal to plain `{}` under
+    `deepStrictEqual` (panel singleton — verified).
+- **Review panel** — 3× staff-engineer, parallel dispatch, clean round 1
+  after addressing all consensus findings: 1 R1 High singleton verified
+  true (alphabetical placement), 4 Medium consensus (external-install
+  verification, baseline diff, `npm pack` → `bun pm pack`, release-
+  coordination PR-body), 1 R3 Medium singleton (namespace assertion)
+  all addressed.
+- **Recurring patterns reinforced** —
+  - **Alphabetical placement is per-file**: when a plan adds the same
+    line to N similar files, do not write "same" for the location —
+    write a per-file table. Same family of trap as W21 run-11 plan(910)
+    CLI flag verification (grep first, write second).
+  - **Verification gates need captured baselines**: prose like
+    "writes the same set of files as before" is unverifiable;
+    `git stash` + `find | sort` + `diff` is verifiable. Three reviewers
+    independently flagged this — strong signal to default to captured
+    baselines for any "same as before" claim.
+  - **Tool drift across the contributor surface**: the repo uses `bun`
+    for everything; quoting `npm pack` instead is a tool-drift slip.
+    Cross-check tooling against existing skills and `package.json`
+    scripts before writing commands into plans.
+  - **Release-coordination signals need a structural heading**:
+    "flag this in the PR body" is too vague; spec the exact heading
+    (`## Release coordination`) so release-engineer skills can grep
+    for it. Any cross-skill handoff requires a named, addressable
+    artifact, not prose.
+- **STATUS row** — `970 plan approved` written.
+- **W21 cumulative**: plan PRs 6.
