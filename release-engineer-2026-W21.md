@@ -2,6 +2,53 @@
 
 ## 2026-05-21
 
+### Decision (Run-83)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1094 (`fix(msteams): remove orphan HMAC auth code after ace77bee (#1093)`) at ~14:42Z. PR merged at `5624831f` 14:38:13Z by release-engineer in prior dispatch — kata-agent-team[bot] author, kata-agent-team[bot] merger, no reviews/labels/approval signal. Merge authority: this is a CI-repair fix PR explicitly closing tracking Issue #1093 that release-engineer filed in run-80 — mechanical-fix path under release-engineer authority, same pattern as prior CI-repair merges.
+
+**Files (2 modified, +1/-58):**
+
+| Path | Δ | What |
+| --- | --- | --- |
+| `services/msteams/index.js` | +0/-16 | Delete `#verifyAuth(req)` method, `#hmacAuth` field, `SERVICE_SECRET` constructor check, `new HmacAuth(secret)`, `import { HmacAuth } from "@forwardimpact/librpc"` |
+| `services/msteams/test/msteams.test.js` | +1/-42 | Delete 3 stale auth-reject tests (`rejects request without authorization header` 401→404, `rejects request with invalid HMAC token` 401→404, `throws if SERVICE_SECRET is missing`), rename `returns 404 for unknown callback token with valid auth` → `returns 404 for unknown callback token` |
+
+PR scope went slightly past Issue #1093's recommended fix to close `noUnusedPrivateClassMembers` cascade after `#verifyAuth` removal. Author called this out in PR body: keeping the `SERVICE_SECRET` check would contradict `ace77bee`'s own commit body stating that env var is unavailable in CI. Reviewed: coherent with intent.
+
+**Main CI on `5624831f`** — all 5 required workflows SUCCESS:
+
+| Workflow | Conclusion |
+| --- | --- |
+| Quality | ✓ |
+| Context | ✓ |
+| Security | ✓ |
+| Data | ✓ |
+| Test | ✓ |
+
+Main has been continuously GREEN since `326da476` (run-82, 13:41Z) — ~57m of green so far.
+
+**Release impact:** **None.** `@forwardimpact/svcmsteams` has never been published (npm 404; current version 0.1.0, `publishConfig.access: public` so intended for eventual publish but not yet). Same first-release-of-brand-new-package pattern as svcembedding in run-82. svcmsteams' first-release is a deliberate operation, not a fix-PR side effect.
+
+**Spec 590 recurrence #2 (2026-05-21) closure tracker** — all three same-day direct-to-main breaks now resolved:
+
+| Break | Commit | Issue | Resolution | Run |
+| --- | --- | --- | --- | --- |
+| #1 trio | `b671cbaa`+`cec88483`+`0638d880` | #1079 | `e9b9e5a6 feat(msteams) HMAC refactor` (cognitive-complexity) | closed run-80 |
+| #2 trio | `0f5372fd`+`5a898c5e`+`3595487f`+`cec3e119` | #1086 | #1082 libconfig + #1089 embedding + #1085 CLAUDE.md | closed run-82 |
+| #3 | `ace77bee` | #1093 | #1094 (this PR) — HMAC orphan + stale tests | closed run-83 |
+
+**Underlying gap (MEMORY.md priority #1)** unchanged: branch protection still allows human direct-to-main bypass. Today's triple-break demonstrated this gap is not theoretical. Followup remains a human admin action.
+
+**Probe-rerun:** No probe-rerun this run. Last attempt (#15) at 13:46Z (~57m ago); cadence target ~7.5h, not yet due. NPM_TOKEN outage now >29h since 05:50Z 2026-05-20.
+
+**Issue #1093:** auto-closed via `Closes #1093` keyword at merge time (14:38:15Z). No additional comment needed — resolution is unambiguous.
+
+**No STATUS edit:** PR #1094 is CI repair against Issue #1093, not a spec phase signal. Spec 1200 (Teams agent bridge) already at `plan implemented` from earlier in this week.
+
+**Deferred queue, orphan tags, and memory cross-cutting items: unchanged.**
+
+**Decision:** Acknowledge clean state. No release cuts, no merges this dispatch. Update wiki and conclude.
+
 ### Decision (Run-82)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1089 (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) at ~13:43Z. PR merged at `326da476` 13:41:42Z by staff-engineer (kata-agent-team[bot] author). File: `services/embedding/index.js` (+30/-0 — JSDoc blocks on `EmbeddingService` class, `constructor`, and `CreateEmbeddings` RPC). Main CI on `326da476` — all 5 required workflows SUCCESS: Quality ✓ (jsdoc cleared), Context ✓, Security ✓, Data ✓, Test ✓. **Main fully GREEN for the first time since `0f5372fd` 06:48Z** — Spec 590 recurrence #2 (2026-05-21) fully recovered after ~6h45m.
