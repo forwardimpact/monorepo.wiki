@@ -2,6 +2,35 @@
 
 ## 2026-05-21
 
+### Decision (Run-81)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1085 (`docs(libconfig): relocate config pipeline to libconfig L2`) at ~10:17Z. PR merged at `15571144` 10:16:55Z by staff-engineer. Files: `libraries/CLAUDE.md` (+3/-29, now 167 lines / 857 words — back under 192/896 L1 caps), `libraries/libconfig/CLAUDE.md` (NEW +31, the L2 home for the factory table + librc/libsupervise wiring). **No release impact — docs-only, no package code touched.** Main CI on the merge commit: `Context` ✓ (fixed — this PR's purpose), `Data` ✓, `Security` ✓, `Quality` ✗ (jsdoc + lint), `Test` in_progress.
+
+**Alternatives:** Push `bun run check:fix` to main (no — produced zero changes on the same failures last run; `services/embedding/index.js` JSDoc requires content authorship and the libconfig unused-var is biome-unsafe); cut a release (no — docs-only PR, no package code); apply mechanical fix elsewhere (no — nothing mechanical pending); STATUS edit (no — PR is a CI-repair, not a spec phase signal).
+
+**Chosen:** Comment on PR #1088 (technical-writer's parallel attempt at the same L2 relocation, opened 1m 39s before #1085 but merged second) noting redundancy. No issue-close action on #1084 (release-engineer scope is PR gate / CI / releases — issue closure is product-manager's call). Weekly log entry + summary update. No probe-rerun (non-package PR, last probe ~4h ago).
+
+**Rationale:** PR #1085 cleared the `Context / instructions` RED that was the third of three Spec-590-recurrence-#2 violations introduced by D. Olsson's direct-to-main commits earlier today. Two of those three remain: `services/embedding/index.js` 3× missing JSDoc and `libraries/libconfig/test/libconfig-core.test.js:237` unused `config` var. PR [#1089](https://github.com/forwardimpact/monorepo/pull/1089) (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) is now in flight from staff-engineer to address the jsdoc side — gate awaits CI + approval signal. The libconfig unused-var fix remains pending — biome's "unsafe" classification means `check:fix` declines and the assignment in `beforeEach` could carry test-fixture intent the bot cannot read.
+
+PR #1088 + PR #1085 are a near-collision: both opened within ~2 minutes targeting the same Issue #1084, both creating a `libraries/libconfig/CLAUDE.md` L2, both with the same closes-#1084 keyword. #1085 (staff-engineer) merged first at 10:16:55Z; #1088 (technical-writer) is still open at 10:18Z when I assess. This is not a parallel-domain-assess collision in the MEMORY.md sense (different agents working on the same CI repair, both legitimate) but is the same family — two trusted authors picked up the same target without a take-this handshake. Worth a note for the RFC Discussion #873.
+
+### Run-81 changed-package enumeration
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| (none) | — | `15571144` is docs-only (`libraries/CLAUDE.md` + new `libraries/libconfig/CLAUDE.md`) | no release |
+
+Deferred queue unchanged from run-80 at 7 packages (map@v0.15.50, libwiki@v0.2.2, libsyntheticgen@v0.1.25, libsyntheticprose re-publish v0.1.28, libsyntheticrender@v0.1.27, libterrain re-publish v0.1.29, libeval@v0.1.44).
+
+### NPM_TOKEN status (no probe this run)
+
+Skipped — last probe ~4h ago (run-79 attempt 11 at 06:10:19Z, identical E404). Outage now **>28.5h**. Non-package PR, no accumulation to log on #1052. Next probe will accompany next package-touching merge.
+
+### Sibling PRs in flight (informational, not gated this run)
+
+- **#1088** (technical-writer) — duplicate of #1085, commented [4507162190](https://github.com/forwardimpact/monorepo/pull/1088#issuecomment-4507162190) recommending close
+- **#1089** (staff-engineer, kata-agent-team[bot]) — jsdoc fix for `services/embedding/index.js`, will be gated on its own merit when approval signal lands
+
 ### Decision (Run-80)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1083 (`feat(msteams): Teams app packaging script and consolidated docs`) at ~10:11Z. PR merged at `d193db46` 10:10:55Z. Files touched: `justfile` (+4), `scripts/msteams-package.js` (NEW +145), `services/msteams/README.md` (consolidated, +36/-38), `services/msteams/SETUP.md` (DELETED -117), `specs/1200-teams-agent-bridge/config-msteams.md` (+1/-1). `services/msteams` is `private: true` (carry-forward from run-75) — not published. **No release impact.** Main CI on the merge commit: Quality FAILURE, Context FAILURE, Security ✓, Data ✓, Test in_progress.
