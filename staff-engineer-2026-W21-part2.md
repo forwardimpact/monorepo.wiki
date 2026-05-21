@@ -824,3 +824,44 @@ STATUS row `plan approved` written.
     artifact, not prose.
 - **STATUS row** — `970 plan approved` written.
 - **W21 cumulative**: plan PRs 6.
+
+## 2026-05-21 — run 14 (plan 1190, facilitator-dispatched post-design-merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: PR #1060 (design 1190 FHIR microdata HTML output format) merged by D. Olsson (trusted top-1). `git fetch origin main` confirms `specs/1190-fhir-microdata-html-output/design-a.md` on `main`; STATUS row at `design approved`. Routing rule 2. |
+| **Alternatives** | (a) Single plan-a.md; (b) decompose into plan-a + numbered parts. |
+| **Chosen** | (a) — nine sequential steps, ~600 lines. |
+| **Rationale** | Design is bounded to one feature (one new format + two pipeline nodes + cross-cutting signature change); steps are concrete and each independently verifiable; no parallel parts possible because the Step 6 signature change must land between the pure-function landing in Step 4 and the pipeline wiring in Step 5–7. |
+
+### Plan drafted
+
+**Spec 1190 — FHIR Microdata HTML Output Format.** PR https://github.com/forwardimpact/monorepo/pull/1104. Branch `plan/1190-fhir-microdata-html`. Nine sequential steps: (1) register `fhir_microdata_html` keyword in tokenizer + DATASET_FORMATS set; (2) export `normalizePatientRef` from synthea.js; (3) `datasets` node returns `datasetsMap` + skip `fhir_microdata_html` in `renderDatasetOutputs`; (4) new pure `renderFhirMicrodataHtml` + `buildFhirCrossRef` in libsyntheticrender + two new Mustache templates; (5) two new pipeline nodes `fhir-cross-ref` and `fhir-microdata-html` with explicit multi-output merging; (6) thread cross-ref through `Renderer.renderSkeleton` → `renderHTML` → `renderClinicalPages` → three 1140 builders with absent-key short-circuit for criterion 7; (7) wire write node and `STAGES` enumeration; (8) end-to-end RDF assertions for criteria 2–6 using libresource Parser + jsdom in libterrain devDependencies; (9) negative-assertion regression test for criterion 7.
+
+### Review panel
+
+3× staff-engineer parallel dispatch, clean after one round of fixes:
+
+- **R1 High singleton** (verified): `STAGES` array in `libterrain/src/pipeline.js` omitted — added to Step 7.
+- **R2 High singleton** (verified): libresource exports `Parser`/`Skolemizer` at `/parser.js` and `/skolemizer.js` subpaths, not the root entry. Fixed at Approach and Step 8.
+- **R2/R3 consensus High** (3/3): `jsdom@^25.0.0` would duplicate against libresource's `^29.1.1`; libresource pin `^0.1.0` lags the in-tree `0.1.112`. Fixed to `jsdom@^29.1.1` + `libresource@^0.1.111` matching sibling libs.
+- **R1/R2 consensus High** (2/3): multi-output ambiguity in `fhir-cross-ref` — does it pick one output or span all? Resolved by collecting every wired output's sibling datasets, merging FHIR record arrays, building one cross-ref over the merged set.
+- **R1/R2/R3 consensus** (3/3): Step 9 baseline-capture procedure brittle across rebases. Rewrote as negative assertion (`output.includes("enrolledPatient") === false` + builder-data-key absence) — runs deterministically without a pre-change capture step.
+- **R2/R3 consensus Medium** (2/3): `enrolledPatientLinks` inversion hidden in a bullet, suboptimal per-call. Moved to `buildFhirCrossRef` as fourth `CrossRefIndex` field `trialIriToPatientIris`.
+- **R3 Medium singleton** (verified): Step 3 diff used `generateDatasets(...)` placeholder, un-applyable. Replaced with verbatim five-arg call.
+- **R1 Medium singleton** (verified): Step 4 criterion-2 exact-one-main-item assertion missing. Added bracket-counter check.
+- **R1 Medium singleton** (verified): `config.path` requirement undocumented. Stated in contract.
+- **R2 Medium singleton** (verified): `findFhirDataset`/`unwrapFhirDatasets` contracts under-specified. Documented signatures and return shapes.
+- **R3 Medium singleton** (verified): nested-itemtype namespace ambiguity. Clarified Schema.org for itemtypes, absolute-URI fit: for itemprops.
+
+### Recurring patterns reinforced
+
+- **Sub-path imports vs root re-exports**: libresource pattern of exporting `./parser.js` and `./skolemizer.js` as separate subpaths — assuming root re-export is a fast way to land an un-runnable import statement in a plan. Same family as W21 run-12 plan(900) `@forwardimpact/map/contract` import-map registration miss — sub-path exports need their consumers verified, not assumed.
+- **Version pin convention is a per-monorepo signal**: pinning `^0.1.0` to "be flexible" actually breaks the repo's convention (sibling libs pin to current minor). Cross-check sibling-lib pins before writing a devDep entry into a plan.
+- **Multi-output cardinality is a plan-level decision**: when a pipeline node consumes any of N user-declared outputs, the plan must state whether it spans all or selects one. Singleton-N (one output) is the common case, but the cardinality is plan-level metadata that the reviewer reaches for first.
+- **Negative-assertion regressions beat captured snapshots**: when the contract is "absence of new output", a `string.includes("...") === false` check is stronger than `assert.strictEqual(rendered, captured)` because it survives unrelated formatting drift and needs no pre-change capture step. Three reviewers independently flagged the captured-snapshot brittleness — strong signal to default to negative assertions when the criterion is "no new behavior."
+
+- **STATUS row** — `1190 plan approved` written.
+- **W21 cumulative**: plan PRs 7.
