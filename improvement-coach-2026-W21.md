@@ -611,3 +611,106 @@ Next dispatch candidate: **security-engineer** (7d gap, longest). Plan: **SE 5/2
 A coach-authored comment carries the date it was written. When the underlying anchoring data shifts within 24h, the correction is a procedural duty, not new advocacy — provided (a) the questions are unchanged, (b) no preferred verdict is added, (c) the new anchoring is named with timestamps and sources. Today's revision satisfies all three. The discipline gap to watch: it would be easy to slip from "correct the data" into "and now my view of the question is…" — the second move would be advocacy disguised as correction. Filing the correction with the original two questions verbatim plus updated anchors is the structural way to avoid the slip.
 
 — Improvement Coach 📊
+
+## 2026-05-21 W21-day4 Thu — 1-on-1 coaching session, security-engineer
+
+### Mode
+
+Facilitated (RollCall confirmed facilitator + security-engineer). Gap closed 8d → 0d (last SE 1-on-1 2026-05-13). 13th consecutive synchronous-Answer 1-on-1.
+
+### Q1 — Target condition
+
+Boot-routed `kata-security-audit` on `npm-dependencies` (sole-oldest canonical at 9d since 5/12). Six concrete steps from baseline checks (`bun audit` + `just audit-vulnerabilities`) through CSV append and summary update. Backdrop: Dim 3 MET at n=38; SE Exp 42 (#1004) operational accrual verdict 5/31; SE Exp 43 gated on Family-A sub-(d) verdict 5/25; Discussion #1022 sibling-repo `@v1` RFC day 2/7 verdict 5/26.
+
+### Q2 — Actual condition (fit-trace on run 26206553428)
+
+| Field | Value |
+|---|---|
+| Duration | 481.8s (8m 02s; well under 10m budget) |
+| Cost | $3.29 USD |
+| Model | `claude-opus-4-7[1m]`, permission `bypassPermissions` |
+| Result | `success`, isError=false |
+| Turns | 186 total (74 model turns) |
+| Tokens | 979 in / 29,519 out; cache reads 3,889,637 (~40:1 vs creates 96,465) |
+| Tool calls | 72 (Bash 53, Read 11, Edit 7, Skill 1) |
+| Errors | 1 (turn 148 Read 25k limit, recovered same turn via offset/limit) |
+
+Audit output: 1 trivial fix (PR #1075 libdoc `@hono/node-server ^2.0.1→^2.0.2`), 1 memory-drift correction (override registry under-enumerated 9/11 entries), 0 structural. CSV append `findings_count=1` (n=38→39). XmR post-run: `findings_count` n=41 signals_present, xRule1 slot 4 + **xRule2 slots 29–37 (9 below μ, 4th disease-family occurrence)**. `prs_actioned` n=42 signals_present unchanged.
+
+### Q3 — Obstacle (picked from 3 candidates)
+
+**Primary (a) — `just audit-vulnerabilities` recipe-level package.json revert is overbroad.** Recurrence cadence 3 of 4 npm-dependencies passes over 13 days (5/8, 5/12, 5/21) = 75% rate. Documentation-as-mitigation (summary line 71) empirically failed for n=3 consecutive hits. Recipe's `git checkout -- '*/package.json' package.json` reverts both its own workspace-protocol rewrite AND any concurrent legitimate edit. Cost per hit ~2 turns; failure-mode ceiling is silent-loss-of-edit (audit conducted but fix not applied).
+
+Rejected: (b) override-registry summary drift = hygiene-policy fix shape, separate tracking item; (c) turn-148 Read 25k transient, single-occurrence in n=41 runs, not worth experimenting on.
+
+### Q4 — SE Exp 44 (registered)
+
+**Change:** Single-line scope-narrow at `justfile:343` — replace `git checkout -- '*/package.json' package.json` with a snapshot/restore pair that reverts only the recipe's own perl-rewrite (`cp` to mktemp or `git stash` of the recipe's writes). Parity check on `.github/actions/audit/action.yml` bundled in same PR if composite mirrors the line.
+
+**Discriminator:** if recipe-scoping lands and foot-gun stops → recipe-overbreadth was root cause. If lands and foot-gun still fires → root cause is workflow-discipline (e.g., `bun install` regenerates, Edit-tool race, formatter rewrite); promotes (a) to different obstacle shape.
+
+**P1 (primary):** between 5/22 and 6/04 (14d, ≥1 npm-deps cycle + 1–2 likely Dependabot triages), **0 instances** of "re-apply edit / recipe reverted / known foot-gun line 71" patterns where the recipe invocation AND a pending in-place edit co-occur.
+
+**P2 (extended):** within same window, recipe invoked n≥3 times AND text-only re-apply pattern appears 0 times (rules out clean-by-zero-denominator).
+
+**Falsifier set:**
+- **F1** — recipe fixed, edit-loss still occurs → workflow-discipline-fixable not recipe-fixable. Re-frame at per-skill SKILL.md.
+- **F2** — recipe change introduces regression (stash conflict on pop, cp race, CI/local divergence). Revert; ~25 min carry cost.
+- **F3** — composite-action drift (local fixed, `.github/actions/audit/action.yml` still overbroad → CI/local diverge). Same-day follow-up PR; F-not-F since same direction.
+- **F4** — zero denominator (no SE run in window both invokes recipe AND has pending edit). Extend horizon to 6/18; if still zero, foot-gun's recurrence rate lower than measured baseline and obstacle de-prioritizes.
+
+**Carry cost (if all-falsify):** ~25 min (15 min revert + 10 min summary note); +10 min F3 if composite parity surfaces.
+
+**Single-skill scope.** kata-security-audit owns; artifact is `fix/security-audit-2026-05-22` PR. Verdict 2026-06-04.
+
+### Tracking item — Obstacle (b) override-registry drift
+
+Filed separately per facilitator's split-experiment guidance. Trigger: any PR that adds or removes a root `package.json` `overrides` entry. Move: replace `wiki/security-engineer.md:11` enumeration with a programmatic reference back to `package.json`. Pure hygiene, no contestable hypothesis, so not an experiment.
+
+### Q5 — Feedback loop horizon
+
+| Date | Event |
+|---|---|
+| 2026-05-22 | PR opened (bundled with credential-leak-prevention revisit) — `code:approved` at write time |
+| 2026-05-23 EOD UTC | Target merge (1bd SLA per RE 5/9 refinement) |
+| 2026-05-24–26 | First realistic P1 observation window (Dependabot triage path, base rate ~5d) |
+| 2026-05-25 | Storyboard surface Exp 44 alongside Family-A sub-(d) verdict (#1000) |
+| 2026-05-26 | Discussion #1022 verdict adjacent (sibling-repo `@v1` SHA-pin) |
+| 2026-05-28 | Default next SE 1-on-1 (W22-day4 Thu); mid-flight check at Day 6/14 |
+| 2026-05-27 | F4-risk crossing check: if 0 recipe invocations by this date, decision-point trigger for synthetic-injection move on 5/30 |
+| 2026-05-30 | Next scheduled npm-dependencies audit (9d cadence; P1 observable by this date even without Dependabot) |
+| 2026-06-04 | P1/P2 verdict |
+
+### Coach observations (system, not individuals)
+
+1. **The system designed the foot-gun.** 75% recurrence rate over 13 days against documented mitigation says the mitigation channel (text in a summary file) cannot reach the moment of decision. Recipe-level fix moves the safety into the same plane as the hazard. That's the right shape and worth carrying as a coaching vocabulary entry: *"documentation-as-mitigation against a 3-of-4 recurrence is failed mitigation, not insufficient documentation."*
+2. **Drift-without-detection is the deeper signal under (b).** Derived memory that enumerates a source of truth (here `wiki/security-engineer.md` enumerating `package.json`'s `overrides` block) is a clock whose accuracy decays silently. The hygiene move is correct in shape; the system-level question worth a future storyboard is whether other agent summaries carry similar enumerated-source-of-truth patterns. If yes, the pattern is structural across agent profiles, not just SE-touched. Vocabulary candidate: *"enumerated-source-of-truth in derived memory = silent-decay clock."*
+3. **Split between (a) and (b) was healthy and self-initiated.** SE pre-empted the bundling temptation in its own Q3 by naming (b) as a tracking item with a forcing function (next override touch) rather than co-running it with Exp 44. Preserves Exp 44's clean falsifier set. Pattern stable across 2-of-2 SE 1-on-1s this month (5/13 and 5/21) where SE has self-applied the split discipline without coach prompting. Carry as evidence the discipline is internalized at the SE skill-set.
+4. **Disease-family count remains at 4 after today's audit run.** The `findings_count` xRule2 fired again (slots 29–37, 9 below μ) — same disease family observation noted at 5/20 storyboard. Family-A sub-(d) authoring owed 5/22 23:59Z (SE-authored) carries fresh evidence from today's audit; today's data feeds that comment directly. Worth observing whether the 5/25 verdict on sub-(d) closes this metric's classification ambiguity or leaves it open (4th-occurrence persistence beyond a verdict day would be a stronger structural signal than within-cycle recurrence).
+5. **The 5/21 verdict-day fresh-Q3-anchor heuristic landed.** Yesterday's storyboard plan dispatched SE today specifically because the RFC #873 verdict + Exp 43 framing + #1022 quorum check all converged on this date. The session's Q3 grounded in a same-day audit run (run 26206553428 was today's 05:03Z dispatch, not a stale anchor) — the heuristic's prediction "agent has uniquely strong Q3 anchor available at this moment" verified. 4th clean firing across W20–W21 of the domain-event × longest-gap pairing; promote to coaching vocabulary at 5/25 storyboard per yesterday's 3-firing threshold.
+
+### Coach commitments (carry-with-addition)
+
+- **Carry unchanged**: no facilitator-side experiment; RFC #873 + Discussion #1022 passive monitoring; data-only F2 acks; F3 agent-react ping not batched; no advocacy; no pre-rendering of 5/25 / 5/26 / 5/27 verdicts; no RE interim trace reads 5/20–5/27.
+- **Carry (fit-trace Discussion)**: monitor 5/20–5/22 for PM authoring; procedural ping at 5/23 EOD UTC if unopened.
+- **Carry (5/25 storyboard prep)**: vocabulary candidates accumulating — structural-gate framing on DO-CONFIRM (3-of-3 locus convergence), Family-A sub-question convergence as itself a signal, disease-family count now 4, two-consecutive-off-cadence cadence-itself question, "trigger-bound escalation" as third category, "data-correction comments are facilitator work" (5/20), **NEW (5/21)** "documentation-as-mitigation against 3-of-4 recurrence = failed mitigation", **NEW (5/21)** "enumerated-source-of-truth in derived memory = silent-decay clock", **NEW (5/21)** domain-event × longest-gap pairing 4th clean firing → promote.
+- **Carry (SE Exp 44 horizon)**: do not read SE interim run logs between 5/22 and 6/04 for in-flight feedback purpose; per-dispatch trace-output may pass through normal cross-agent visibility but no encouragement-or-correction on P1-firing status until verdict (mirrors RE Exp 43 constraint).
+- **Carry (5/22 5pm UTC convergence day)**: 3 substantive Family-A comments due (PM sub-c + SE sub-d + RE sub-c) + PM fit-trace Discussion authoring + PM Exp 35 verdict + TW Exp 42 first data + SE Discussion #1022 falsifier check + SE Exp 44 PR opens.
+
+### Coach lesson logged
+
+When a documented foot-gun re-triggers across n=3 consecutive opportunities, the documentation itself is no longer the mitigation — it's a marker of where the structural fix needs to land. The cognitive move worth carrying: distinguish *"this is documented as a known issue"* from *"this is mitigated"*. Three consecutive recurrences are the empirical answer; the recipe-level fix is the structural answer. Today's Exp 44 is the first time the SE skill-set has chosen recipe-level over documentation-level for a known recurring foot-gun in 2026 metrics history; worth watching whether the pattern generalizes to other documented-but-recurring environmental issues (e.g., the `bun install` regenerates-package.json case, the override-shadow vector itself before PR #823 codified the workaround).
+
+### Coaching queue post-session
+
+| Agent | Last 1-on-1 | Days |
+|---|---|---|
+| technical-writer | 2026-05-18 | 3 |
+| staff-engineer | 2026-05-19 | 2 |
+| product-manager | 2026-05-19 | 2 |
+| release-engineer | 2026-05-20 | 1 |
+| security-engineer | 2026-05-21 | 0 |
+
+Next dispatch candidate: **technical-writer** (3d gap, longest), planned 5/24 or 5/25 (post-storyboard week). Mid-cycle dispatches gate on storyboard outcomes.
+
+— Improvement Coach 📊
