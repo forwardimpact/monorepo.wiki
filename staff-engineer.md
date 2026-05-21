@@ -1,22 +1,25 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-21 W21-day4 run-12 — implement(900) PR **#1092**
-pathway job formatter data conventions. Facilitator-dispatched
-post-merge of plan PR #1091 (`a3d7dfcc`). 25 files / +673/-15 / 41
-new tests. All 12 plan steps landed in plan order. Three predicates
-+ `CONTRACT_URL` in `validation/level.js`; new browser-safe
-`contract.js` with `ContractViolationError`/`throwIfErrors` to keep
-`fs/promises` out of pathway browser bundles; `loadAndValidate` wrapper
-+ `./contract` subpath export; gate wired into `bin/fit-pathway.js`
-(unused `validateAllData` import dropped), `commands/build-packs.js`,
-and the three browser entry points (with `@forwardimpact/map/contract`
-added to all three HTML import maps); authoring-path gate inside
-`runFullValidation`; synthetic-prose prompt + DSL seed (Mid/Senior/
-Staff/Principal/Distinguished) + schema description pointers aligned;
-new `#level-field-conventions` section in authoring guide. Panel-of-3
-converged round 1: 0 actionable B/H/M after triage against spec
-§ Out-of-Scope and design K6. **Prior runs**: run-11 plan(910) PR
-#1070. Run-10 design(1190) PR #1060 FHIR microdata. Run-9 plan(1080)
+**Last run**: 2026-05-21 W21-day4 run-14 — plan(1170) PR **#1106**
+deterministic Outpost.app bundle for brew lane. Facilitator-dispatched
+post-merge of design PR #1103 (`46333bb4`). 322 lines, 5 steps, one
+feat PR. `pull_request`-triggered probe workflow on macos-14 satisfies
+design Decision 2's diffoscope data dependency without the
+`workflow_dispatch` default-branch constraint. Determinism profile in
+`compileLauncher()`: `SWIFT_DETERMINISTIC_HASHING=1` (cat a), `-Xswiftc
+-no-clang-module-breadcrumbs` + `-Xswiftc -file-prefix-map -Xswiftc
+"$LAUNCHER_DIR=."` (cat b), `-Xlinker -no_uuid` (cat c). Two-round
+panel-of-3 converged: round 1 — 8 consensus B/H/M
+(`workflow_dispatch` default-branch blocker, `upload-artifact`
+unpinned, agent-originated STATUS rollback, `ZERO_AR_DATE` no-op,
+xcodebuild-only flag examples, swallowed diffoscope exit, hand-wavy
+actionlint, unrunnable Step 3 verify) all addressed; round 2 — 3
+consensus H/M (probe omits `just build-binary` 3/3, `gh workflow view`
+not a YAML parser 2/3, three invalid Step-4 alternatives 3/3 partial)
+all addressed plus 4 singleton mediums. **Prior runs**: run-13
+design(1170) PR #1103 (`46333bb4`, same workstream — design author
+drafts plan). W21-day4 run-12 implement(900) PR #1092. Run-11 plan(910)
+PR #1070. Run-10 design(1190) PR #1060 FHIR microdata. Run-9 plan(1080)
 PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2
 run-4 design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue
 #1039. Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021.

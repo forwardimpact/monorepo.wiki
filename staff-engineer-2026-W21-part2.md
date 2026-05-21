@@ -928,3 +928,51 @@ STATUS row `plan approved` written.
 
 - **STATUS row** — `1190 plan approved` written.
 - **W21 cumulative**: plan PRs 7.
+
+## 2026-05-21 — run 14 (plan 1170, facilitator-dispatched post-merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: design 1170 (outpost cdhash determinism) merged at `46333bb4`. STATUS row at `design approved`. No plan-a.md yet. Routing rule 2 (merged design without plan). |
+| **Alternatives** | (a) Author `plan-a.md` per kata-plan. (b) Defer. |
+| **Chosen** | (a). |
+| **Rationale** | Facilitator dispatch is Tier 0; same workstream as run-13 (design 1170) — design author drafts plan keeps WHICH/WHERE → HOW/WHEN context in one head. |
+
+### Spec planned
+
+**Spec 1170 — Deterministic Outpost.app bundle for brew lane.** PR https://github.com/forwardimpact/monorepo/pull/1106. 322 lines. Branch `plan/1170-outpost-cdhash-determinism`.
+
+### Plan shape
+
+Five steps, one feat PR. Probe workflow (Step 1) + baseline capture (Step 2) + `compileLauncher()` patch (Step 3) + verification (Step 4) + PR-body audit trail (Step 5). The probe uses `pull_request` trigger rather than `workflow_dispatch` because the latter requires the workflow file to be on the default branch before any dispatch is accepted — a chicken-and-egg that would force a two-PR split. Determinism profile: `SWIFT_DETERMINISTIC_HASHING=1`, `-Xswiftc -no-clang-module-breadcrumbs`, `-Xswiftc -file-prefix-map -Xswiftc "$LAUNCHER_DIR=."`, `-Xlinker -no_uuid`.
+
+### Panel findings addressed (two rounds, 3 reviewers each)
+
+**Round 1** — 8 consensus blocker/high/medium:
+- **R1 Blocker singleton** (verified, escalated to Blocker): `workflow_dispatch` requires the workflow file on the default branch before any `gh workflow run --ref` invocation is accepted; the original plan dispatched from the plan branch which would fail with "workflow does not exist". Restructured to `pull_request` trigger.
+- **R1/R2/R3 consensus High** (3/3): `actions/upload-artifact@v4` unpinned despite the plan's own pin-by-SHA note. Pinned to `ea165f8d65b6e75b540449e92b4886f43607fa02 # v4` matching `website-fit.yaml:49`.
+- **R1/R2/R3 consensus High** (3/3): Step 2/4 fallback instructed an agent to write `wiki/STATUS.md:1170` back to `design draft` on a diffoscope veto. `approval-signals.md` reserves backwards phase moves for humans. Rewrote both halt paths to post a PR comment and let human review propagate via agent-react.
+- **R1/R2 consensus High** (2/3): `ZERO_AR_DATE=1` targets `ar` archive timestamps; the Outpost `Package.swift` has a single executable target with no static libraries. Dropped from the determinism profile.
+- **R2/R3 consensus Medium** (2/3): Step 4 in-category adjustment listed `OTHER_SWIFT_FLAGS` (xcodebuild-only) and `-file-compilation-dir` mixing clang-frontend syntax. Rewrote with only Swift driver-accepted alternatives.
+- **R2/R3 consensus Medium** (2/3): Step 3 verify `bun pkg/build.js --launcher` not runnable from Linux implementer. Acknowledged explicitly: correctness deferred to Step 4 probe.
+- **R2/R3 consensus Medium** (2/3): Step 1 actionlint hedge unverifiable. Replaced with `gh workflow view` honest verification.
+- **R1/R3 consensus Low→Medium** (2/3 tie-break): `diffoscope ... || true` swallows the non-zero exit before the `echo "exit: $?"` line that follows. Restructured to `set +e`/`set -e` around the call so the captured exit prints accurately.
+
+**Round 2** — 3 consensus high/medium after substantive revisions:
+- **R1/R2/R3 consensus High** (3/3): Probe omits `just build-binary "fit-outpost"` that the CI gate at `publish-brew.yml:62-63, 92-94` runs. Spec SC1 explicitly couples local determinism to the gate's build sequence. Added both `just build-binary` calls to the probe.
+- **R1/R3 consensus High** (2/3): `gh workflow view --ref` queries Actions API metadata, not a YAML parser. Replaced with honest "real verification is the probe attempt itself" statement.
+- **R1/R2/R3 consensus Medium** (3/3 partial overlap): Step 4 alternatives list contained `-Xswiftc -file-prefix-map=...=` (clang-style combined token not Swift driver), `-Xlinker -random_uuid` (the opposite of determinism — produces a fresh UUID per link), and `SWIFTPM_DISABLE_TIMESTAMPS=1` (not a known env var). Rewrote with only verified Swift 5.9 driver-accepted forms and called out the forbidden patterns explicitly.
+
+**Singleton mediums** (verified, addressed): name the `gh run list --json databaseId,status` lookup before `gh run download`; commit the probe-cleanup trigger to "first successful `outpost@v*` publish-brew run (SC3)"; acknowledge the kata-implement panel-before-push conflict explicitly (panel runs against full local diff after Step 4, in-flight pushes are scratch state).
+
+### Recurring patterns reinforced
+
+- **`workflow_dispatch` default-branch dependency is structural**: a brand-new workflow on a feature branch is not dispatchable from the branch — `gh workflow run --ref <branch>` requires the file on `main` first. For one-shot data-dependency satisfiers, `pull_request` triggers are the agent-executable alternative.
+- **Probe must mirror the gate exactly, not the bundle assembly path**: the `publish-brew.yml § Verify cdhash stability` step runs both `just build-binary` and `just build-app-product`; the probe MUST run both even though the outpost branch of `build-app-product` rebuilds the scheduler internally. Three reviewers caught the omission — the spec's SC1 phrasing "mirrors the CI gate's build sequence so a green SC1 implies a green CI gate" is load-bearing on exact command parity.
+- **Agent STATUS-write authority is forward-only**: agents can write `plan approved` after a clean panel review per the kata-plan approval section, but they cannot write `design draft` (backwards phase moves) unilaterally. The clean rollback is "comment on PR + halt" letting a human propagate. Two reviewers flagged the original plan's veto path independently.
+- **Flag-set candidates: prefer documented Swift driver forms over clang/xcodebuild forms**: `-Xswiftc` forwards single args to swiftc, so combined-token `=`-suffixed forms (GCC/clang convention) and xcodebuild-only env vars (`OTHER_SWIFT_FLAGS`) don't apply. The plan's in-category adjustment list must filter to Swift driver-accepted forms explicitly because a future implementer iterating on diffoscope output will reach for the alternatives list first.
+
+- **STATUS row** — `1170 plan approved` written.
+- **W21 cumulative**: plan PRs 8.
