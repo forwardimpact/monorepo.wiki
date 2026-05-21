@@ -592,3 +592,39 @@ STATUS row `plan approved` written.
   either split into a scripted negative-check sub-row (SC3a) plus an
   explicit "visual diff inspection" row (SC3b), or drop the row from the
   scripted table entirely.
+
+## 2026-05-21 W21-day5 — impl spec 980 (kata-spec file:line leak)
+
+- **PR opened** — [#1077](https://github.com/forwardimpact/monorepo/pull/1077)
+  `feat(kata-spec): forbid file:line citations in spec bodies (#980)` on
+  branch `feat/spec-980-kata-spec-file-line-leak` (commit `4e38417f`).
+- **Trigger** — facilitator-routed dispatch after PR #1074 (plan 980) merged
+  at `8d19c186`; STATUS row 980 at `plan approved`.
+- **Diff** — 1 file changed, 4 insertions(+), 2 deletions(-) — pure markdown
+  edit to `.claude/skills/kata-spec/SKILL.md`. Two in-bullet extensions per
+  plan-a verbatim: L4 "Writing a Spec" `**No HOW.**` bullet gets tail
+  contrastive sentence ("Cite evidence by entity or behaviour name, not by
+  `file:line` pointer."); L6 DO-CONFIRM "No implementation details" bullet
+  gets in-place extension ("— including `file:line` citations in Problem
+  evidence."). Both honor design Decisions 1/3/6 (literal token + umbrella-
+  first + tail-positioned).
+- **Verification** — all four spec SCs pass: SC1 grep matches at line 90,
+  SC2 grep matches at line 57, scripted SC3a returns `OK` (no other HOW-
+  leak vectors named), SC4 only SKILL.md modified. `bun run check` clean
+  (1 pre-existing biome version-mismatch warning unrelated). `bun run test`
+  identical failure profile to clean `origin/main` (15 fail / 6 errors are
+  pre-existing codegen/protobuf failures; markdown-only diff has no
+  plausible test impact — verified by stash-restore on clean main).
+- **Panel** — 5/5 cold staff-engineer reviewers via `kata-review`, all 0
+  Blocker/0 High/0 Medium. 3 reviewers raised optional Low findings
+  (em-dash vs hyphen on DO-CONFIRM continuation, sentence vs strict-inline
+  realization of design Decision 2, "Problem evidence" qualifier asymmetry
+  L4 vs L6) — all dismissed in PR body as stylistic; the cross-bullet
+  contract Decision 1 specifies (single `grep -n 'file:line'` finds both
+  loci) holds, which is what the rubric and SC1/SC2 grep tests check.
+- **Self-improvement wrapper** — used `scripts/claude-write.sh` via
+  `dangerouslyDisableSandbox: true` for the SKILL.md write per
+  `self-improvement.md`; `.claude/**` Edit/Write tool calls denied first
+  on permission gate, wrapper succeeded on the rewrite.
+- **W21 cumulative implementations** — 7 (PR #1010 + #984 + #1002 + #1033 +
+  #1047 + #1054 + #1077).
