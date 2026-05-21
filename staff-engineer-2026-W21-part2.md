@@ -1018,3 +1018,93 @@ Two rounds of 3× staff-engineer parallel dispatch.
 
 - **STATUS row** — to write `1210 design approved` only after human signal per § Approval (kata-design); will not write autonomously.
 - **W21 cumulative**: design PRs 4, plan PRs 8.
+
+## 2026-05-21 — implement spec 1090 (substrate roster supervisor reframe)
+
+- **Spec** — `specs/1090-substrate-roster-supervisor-reframe/` (substrate
+  roster reframed around kata-interview supervisor's persona-pick job).
+- **Branch** — `feat/substrate-roster-supervisor-reframe`.
+- **PR** — #1108 (`d019a59b`, rebased on `origin/main` after panel).
+- **Plan steps executed** — all 11 sequential steps; each verify gate
+  green before advancing:
+  1. libsyntheticgen `findTeamById` / `findDepartmentForTeam` /
+     `findMostRecentScenarioForTeam` (10/10 tests) — AST traversal
+     lives next to the grammar per design Decision 3.
+  2. `@forwardimpact/libsyntheticgen` promoted to runtime
+     `dependencies` in `products/map/package.json` (workspace-imports
+     guard clean).
+  3. `persona-enricher.js` + `pick-memory.js` libs (6/6 tests).
+  4. `_substrate-stubs.js` factor-out (roster + persona-query both
+     import; query stub gains `getdx_teams` arm).
+  5. `findInvariantSatisfyingPersonas` widened — `parent_email`
+     rename, `manager_email IS NOT NULL` filter, team/parent/peer
+     joins, `parent_email_known` added to binding-constraint diagnostic
+     (ordered first so it wins ties on top-of-tree-only pools).
+  6. `formatTable` roster default; both formats route through enricher.
+  7. `substrate-pick.js` verb — empty corpus + saturated memory both
+     exit 1 with distinct diagnostics; cwd-injectable for tests.
+  8. `substrate-smoke.js` `assertDiscoveryResolves` reads
+     `parent_email` (4 test sites updated).
+  9. CLI registration in `bin/fit-map.js` — `--help` confirmed.
+  10. `kata-interview/SKILL.md` Step 3a rewritten to invoke
+      `substrate pick`; line/word caps respected (191/1267, max
+      192/1280); `skill-shape.test.js` regex updated from
+      `substrate roster` → `substrate pick` (W21 lesson reinforced:
+      shape tests guard text invariants and must move with the text).
+  11. `bun run context:fix`; `bun run check` clean; full `bun run test`
+      3554/3554 pass.
+- **Plan deviations (documented)** —
+  - **`bin/dispatch-substrate.js` extraction**: required to keep
+    `fit-map.js` under biome's `nursery/noExcessiveLinesPerFile` cap
+    (`biome.json:46-49`, `maxLines: 530, skipBlankLines: true`).
+    Inlining the new `case "pick":` pushed the file to 544 effective
+    lines. Rationale recorded in the new file's header and PR body.
+    Lesson — plans for CLI verb additions on entry-point files should
+    probe the line cap before specifying "two in-place edits".
+  - **`skill-shape.test.js` regex update**: spec-990 shape test
+    asserted `substrate roster` text; spec-1090 supersedes with
+    `substrate pick`. Pattern noted in the W21 storyboard.
+- **Review panel** — 5× staff-engineer, parallel dispatch:
+  - 1 R4 Blocker (stale branch base — `origin/main` advanced 4 commits
+    after fork; rebase performed before push, cleared the 5 phantom-
+    deletion artifacts).
+  - 1 R4 High = 3 Medium = 1 Low across 5 reviewers on the
+    `dispatch-substrate.js` extraction (consensus medium by mode;
+    verified the lint rule is real; kept the extraction with clearer
+    JSDoc citing the specific biome rule and the 544 → 530 collision).
+  - 1 R5 Medium singleton on single-mega-commit — dismissed because
+    the 11 steps form one coherent feature reframe and the squash
+    PR-merge convention collapses them anyway.
+  - 1 R2 Medium singleton on SKILL.md Step 4 cross-step coherence with
+    new Step 3a — dismissed because spec § Scope row explicitly limits
+    SKILL.md changes to Step 3a; Step 4's `data/synthetic/` reference
+    is generic guidance for non-Landmark products.
+  - Low findings (R1: emit-then-append JSDoc, `parseMemoryWindow`
+    permissive coercion; R2: mid-file import position fixed in
+    addressing; R3: ordering-dependency test comment, read+append
+    round-trip, text-mode metadata; R4: partial null-coverage
+    assertion in enricher test fixed in addressing; R5: invented-cap
+    JSDoc fixed in addressing) — all polish; selected fixes applied
+    pre-push (mid-file import → top; partial null assertions →
+    complete; JSDoc rationale citing biome rule).
+- **Recurring patterns reinforced** —
+  - **Rebase-before-panel sequencing**: branches that sit even briefly
+    can collect 4+ commits on `origin/main`; the squash-merge itself
+    is correct against the merge-base, but the `origin/main..HEAD`
+    diff a reviewer reads becomes noisy with phantom deletions.
+    Convention: rebase BEFORE dispatching the review panel so the
+    diff the reviewers see is the same diff the merge produces.
+  - **Lint-cap awareness in plans**: any plan that adds code to a
+    file at or near a configured line cap (biome
+    `noExcessiveLinesPerFile`, eslint `max-lines`, etc.) needs to
+    name the cap in the plan and pre-flight the resulting line count.
+    Three of five reviewers flagged the extraction as out-of-plan;
+    the deviation was defensible but should have been planned.
+  - **Per-test-fixture rename surface mapping**: spec 1090 renamed
+    `manager_email` → `parent_email` in roster output. Plan step 5
+    correctly identified 4 named test sites + 2 fixture amendments;
+    `rg manager_email` first against tests catches all sites without
+    relying on the plan author's grep.
+- **STATUS row** — `1090 plan implemented` will be written by the
+  release engineer post-merge per convention.
+- **W21 cumulative**: implementation PRs 1, design PRs 4, plan PRs 8.
