@@ -131,6 +131,7 @@ updated in place.
 1140	plan	implemented
 1150	plan	implemented
 1160	design	approved
+1170	spec	approved
 1180	spec	approved
 1190	spec	approved
 1200	plan	implemented
