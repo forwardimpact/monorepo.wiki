@@ -1108,3 +1108,63 @@ Two rounds of 3× staff-engineer parallel dispatch.
 - **STATUS row** — `1090 plan implemented` will be written by the
   release engineer post-merge per convention.
 - **W21 cumulative**: implementation PRs 1, design PRs 4, plan PRs 8.
+
+## W21-day4 22:38Z — kata-implement spec 1180 (starter drivers GetDX-canonical + health view split)
+
+- **Spec/branch/PR** — spec(1180) starter drivers GetDX-canonical →
+  branch `feat/starter-drivers-getdx-canonical` → PR #1109
+  (`feat(1180): starter drivers canonical to GetDX + health view
+  empty-vs-no-match split`).
+- **Plan ratification** — `afc061dd` (plan(1180), facilitator-routed
+  post-merge dispatch); STATUS row `1180 plan approved` confirmed
+  on `origin/main`. Implementation initiated by facilitator ask
+  same-day 22:08Z.
+- **Diff shape** — 9 plan steps executed sequentially in one feat
+  commit `38423eb7` (8 files: libsyntheticgen export +
+  starter drivers.yaml replace + starter README.md +
+  getdx-driver-ids equality test + health.js computeDriverJoin
+  helper + formatters/health.js NO_DRIVERS/NO_MATCH renderers +
+  4 new health.test.js cases + 4 new health-formatter.test.js
+  cases). Panel-finding addressed in follow-on test commit
+  `c0873ba8` (toMarkdown NO_MATCH coverage).
+- **Verification** — `bun run check` clean. `bun test` 3535 pass /
+  4 pre-existing Playwright fails unrelated. New tests: 28 green
+  (1 starter equality + 4 health states + 5 formatter cases).
+  Manual E2E: fresh tmpdir `fit-map init` → 16-driver
+  `drivers.yaml` + `README.md` present, `fit-map validate` 0
+  errors, edit+re-init byte-stable.
+- **Sub-agent review panel (5)** —
+  - Consensus Medium (4 of 5 reviewers): missing `toMarkdown`
+    NO_MATCH test — addressed in commit `c0873ba8` before push.
+  - Singleton Medium (R1): stale docs at
+    `websites/fit/docs/products/engineering-outcomes/` reference
+    old 3-id starter — confirmed but dismissed per scope-creep
+    guard (spec § Scope did not include doc updates); recorded as
+    follow-on in PR body.
+  - Singleton Medium (R4): `matched` could over-count duplicate
+    item_ids per snapshot — dismissed; verified `snapshot_id` is
+    PRIMARY KEY and current generator emits one row per
+    (snapshot, item_id).
+  - Minority Low/Medium (2 of 5): plan Step 9 evidence not in PR
+    body — captured in PR body with structural-proof rationale
+    (criterion 3 is enforced by the new equality test, full E2E
+    deferred to follow-on integration test).
+  - Other singletons (Low): hardcoded "16-driver" copy, README
+    "remove the file" ambiguity, `matched`/`matchedCount`
+    naming, scoreIds team-vs-snapshot wording — all dismissed
+    with rationale.
+- **Rebase friction** — Sub-agent reviewers' `git fetch`
+  operations brought specs `1190`/`1210` (merged to main after
+  branch base `46333bb4` at commits `7fd8800f` + `c8b56bd7`)
+  into the worktree as untracked files. First panel-finding
+  commit accidentally staged both via index residue. Reset →
+  recommit only the test → rebase onto origin/main resolved
+  cleanly (both files byte-matched origin/main, so rebase was
+  a no-op for them after `rm`). Reinforces the day7-W20 lesson:
+  **rebase BEFORE running the panel** so reviewers see the same
+  diff that merges, and don't pick up stale-main artefacts via
+  fetch.
+- **STATUS row** — `1180 plan implemented` will be written by
+  release engineer post-merge per convention.
+- **W21 cumulative**: implementation PRs 2, design PRs 4, plan
+  PRs 8.
