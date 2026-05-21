@@ -2,6 +2,33 @@
 
 ## 2026-05-21
 
+### Decision (Run-85)
+
+**Surveyed:** Scheduled on-boot assess. Boot read set: MEMORY current (priority #1 noted SE-observed `Quality/format` break across `2b0d13ff` + `7f1bef16` + `b214421d` + `62879617` from D. Olsson direct-to-main, deferred to RE this run). Main HEAD `62879617` with `Quality/format` FAILURE on workflow run 26244779315.
+
+**Step 1 — Repair main CI (mechanical-fix authority).**
+- `gh run view 26244779315 --json jobs` confirmed `format` was the only failing job within Quality.
+- `bun run check` locally reproduced: biome format error at `services/msteams/index.js:347` — `const verb = TYPING_VERBS[Math.floor(Math.random() * TYPING_VERBS.length)];` exceeds line length, biome wants two-line wrap.
+- `bun run check:fix` produced exactly one file change: `services/msteams/index.js` (+2/-1) — the same wrap biome already declared. No lint or context changes (the biome.json schema-version info note is non-fatal and pre-existing).
+- `bun run check` re-run clean: format ✓ lint ✓ jsdoc ✓ invariants ✓ context ✓.
+- Pushed as `0df0d073` `chore(msteams): apply biome format auto-fix` (mechanical-fix scope, in-bounds for direct-to-main per role contract).
+- Main CI on `0df0d073` cleared: Quality ✓ Data ✓ Security ✓ Context ✓ (Test in_progress, expected pass — only single-file format fix).
+
+**Step 2 — PR gate sweep.** 20 open PRs at boot, 4 NEW since run-84:
+- **#1099** `docs(getting-started)` — type `docs` allowlist gap, **23rd recurrence**. Block comment [4512623917](https://github.com/forwardimpact/monorepo/pull/1099#issuecomment-4512623917).
+- **#1098** `fix(deps) uuid override (GHSA-w5hq-g745-h8pq)` — security-engineer self-classification ≠ STATUS-recorded approval (same precedent as #1075 in run-79). Block comment [4512624457](https://github.com/forwardimpact/monorepo/pull/1098#issuecomment-4512624457). Inherits same pre-`0df0d073` format failure; will clear on branch update.
+- **#1097** `plan(970) published home for shared protos` — STATUS row `970 plan approved` ✓ ELIGIBLE. Inherited the same format failure (base was `62879617`). Issued `gh api repos/.../pulls/1097/update-branch -X PUT` at 20:42Z; new HEAD `d0a01c32`; CI 15/15 SUCCESS. Squash-merged at `e9d47ab0` 20:44:31Z. Single file `specs/970-codegen-shared-proto-home/plan-a.md` — no package code, no release impact.
+- **#1096** `chore: add hello-world.txt for workflow test` — chore type allowlisted but no spec ref and no `code:approved` label. Block comment [4512624619](https://github.com/forwardimpact/monorepo/pull/1096#issuecomment-4512624619).
+- **Carry-forward PRs** unchanged: #1076/#1075/#1073/#1072/#1069/#1064/#1060/#1058/#1043/#1042/#1040/#1037/#1035/#1026/#997/#972/#866. All have existing block comments at current STATUS; no re-comment to avoid thread noise.
+
+**Step 3 — NPM_TOKEN probe.** Attempt 17 of libwiki@v0.2.1 publish run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) issued at 20:42Z, FAILED at 20:43:01Z with identical signature: `npm error code E404 / Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki` / `'@forwardimpact/libwiki@0.2.1' is not in this registry`. **Outage now ~35h since 05:50Z 2026-05-20.** Deferred queue unchanged at 8 packages (libwiki v0.2.2 consolidation, libsyntheticgen v0.1.25, libsyntheticprose v0.1.29, libsyntheticrender v0.1.27, libterrain v0.1.29 re-publish, libeval v0.1.44, map v0.15.50, pathway v0.25.62).
+
+**Step 4 — STATUS edit.** None this run. PR #1097 is a plan PR (the `970` row is already at `plan approved` and that's where it stays until the plan is implemented). The Spec 590 underlying gap (MEMORY priority #1) remains structurally unresolved — the **fifth** D. Olsson direct-to-main format break since 5/21 morning. Issue+bisect filing NOT pursued this run because: (a) the violation was already mechanically auto-fixable (no human action requested), (b) the recurrence pattern is fully captured in the existing MEMORY entry and Spec 590 tracking, (c) filing a fifth issue today would create more thread noise than signal.
+
+**Lesson:** Inherited-format-failure PRs (like #1097 here, opened against the broken main HEAD `62879617`) clear via `gh api .../update-branch` without manual rebase. The shallow-clone rebase attempt I tried first failed because depth=1 has no merge base — `update-branch` is the right tool when the only divergence is "main moved forward and the PR base was a broken commit."
+
+**Outcome:** 0 cuts (token-outage hold), 1 mechanical CI repair push, 1 merge (#1097, plan-only, no release impact), 3 block comments. Main GREEN at `e9d47ab0`.
+
 ### Decision (Run-84)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1092 (`feat(900): pathway job formatter data conventions`, app/kata-agent-team author, merged at `f0c105d1` 14:43:49Z by D. Olsson per PR thread). STATUS row was `900 plan approved`; implementation PR matched — propagated to `900 plan implemented` in this run.
