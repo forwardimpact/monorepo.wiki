@@ -1,5 +1,68 @@
 # Staff Engineer — 2026-W21 (part 2 of 2)
 
+## 2026-05-21 — run 13 (design 1170, facilitator-dispatched post-merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: spec 1170 (outpost cdhash determinism) merged at `f51401ff`. `git fetch origin main` confirms `specs/1170-outpost-cdhash-determinism/spec.md` on `main`; STATUS row at `spec approved`; no `design-a.md` yet. Routing rule 1 (merged spec without design). |
+| **Alternatives** | (a) Author `design-a.md` per kata-design. (b) Defer pending Tier-0 design pickup elsewhere. |
+| **Chosen** | (a). |
+| **Rationale** | Facilitator dispatch is Tier 0; spec explicitly defers four hypotheses + four investigations from issue #1036 to design, so design is load-bearing on plan progress for an unblocked product distribution channel (brew lane has never delivered Outpost). |
+
+### Spec designed
+
+**Spec 1170 — Deterministic Outpost.app bundle for brew lane.** PR https://github.com/forwardimpact/monorepo/pull/1103. 119 lines (200 cap). Branch `design/outpost-cdhash-determinism-1170`.
+
+### Architectural argument
+
+The design hinges on a single asymmetry: six other brew-shipped bundles (five products + gear meta-bundle) all pass `Verify cdhash stability` today; Outpost is the only one with a `swift build -c release` step. The libmacos `build-app.sh` + `sign-app.sh` shared bundle-assembly path is structurally proven deterministic by the six green bundles, so the variance must live in the Swift compile path that only Outpost runs. The design commits to that hypothesis, scopes a single new architectural element (a "determinism profile" of three orthogonal hardening categories) to the existing `compileLauncher()` invocation in `products/outpost/pkg/build.js`, and stages a diffoscope localisation **as a data dependency** on the flag set — a non-Swift drift finding vetoes Decision 1 and reroutes the plan to design-b.
+
+### Key decisions (8)
+
+1. Commit hypothesis 1–3 (Swift compile non-determinism) over hypothesis 4 (captured runtime metadata in bundle assembly) — asymmetry rules out non-Swift sources a-priori; diffoscope is the falsifier.
+2. **Data dependency, not execution ordering**: flag set depends on a diffoscope finding; how and when the plan satisfies the dependency is plan scope (round-1 panel reframed this from "the plan's first step runs …").
+3. Determinism profile lives in `pkg/build.js`, not as a libmacos wrapper — premature abstraction with one Swift-launcher product in the tree.
+4. Three orthogonal categories at design level, flag literals at plan level — (a) symbol-order determinism (hypothesis 2), (b) debug-info absolute-path scrubbing (hypothesis 3), (c) compiler-captured timestamp suppression (hypothesis 1).
+5. No `swift-tools-version` bump (stays 5.9) — toolchain migration is its own design.
+6. No publish-brew gate changes — gate is the alarm; the fix is the next plan against a renamed flag.
+7. Scope stops at Outpost — generalising to the six green bundles couples six working build paths to a one-bundle fix's refactor risk.
+8. Single design variant (design-a only) — Decision 2's falsifier makes a pre-committed design-b redundant; if diffoscope vetoes hypothesis 1, design-b is authored against the actual finding.
+
+### Panel review (sub-agents, 3 × 2 rounds)
+
+**Round 1 consensus** (3/3, addressed):
+- "Determinism marker comment" component prescribed a literal one-line source comment — removed (plan-scope file-level prescription).
+- Decision 2 prescribed "the plan's first step runs …" — reframed as data dependency on the plan's flag set.
+- `SWIFT_DETERMINISTIC_HASHING=1` literal appeared in both the sequence diagram and Decision 4 — removed from both; Decision 4 now ties categories to issue #1036 hypothesis numbers.
+
+**Round 2 cleanups** (addressed in same revision):
+- Decision 2 "before the flag set is finalised" wording — rephrased as dependency.
+- Decision 4 category (b) and (c) overlap on absolute paths — split into "debug-info absolute-path scrubbing" vs "compiler-captured timestamp suppression".
+- Decision 5 dangling "env var + frontend flags" reference (round-1 cleanup removed the env-var literal) — re-anchored to "the three category-(a)/(b)/(c) hardenings".
+- "a-b" vs "design-b" naming inconsistency — global rename.
+
+Each cleanup landed in the same revision; no third round needed since the changes are local rewordings, not new architectural commitments.
+
+### Lessons / patterns
+
+- **Asymmetry as design-level evidence**: when N sibling components pass and 1 fails, the structural difference between them is a stronger a-priori signal than enumerating the failing component's internal hypothesis space. The design promotes this from intuition to Decision 1.
+- **Investigation as data dependency, not execution step**: round-1 review flagged "the plan's first step runs diffoscope" as plan-scope. Reframing as "the flag set depends on a diffoscope finding" preserves the architectural commitment (no flags without localisation) while handing sequencing to the plan. Pattern worth applying to future designs that gate on a one-shot investigation.
+- **Issue-hypothesis traceability via numbering**: tying Decision 4's category list to issue #1036's hypothesis numbers (h1/h2/h3 → categories c/a/b; h4 → rejected category-d) makes the design's coverage map auditable against the source bug report without prose restatement.
+- **One-bundle-of-many drift discipline**: Decision 7 actively rejects generalising the fix to the six green bundles. Spec § Out of scope ¶1 sets the boundary; the design holds it. Pattern: when a fix is asymmetric, keep the fix asymmetric — symmetry is a refactor question for a later spec.
+
+### Backlog impact
+
+| Spec | Before | After |
+| --- | --- | --- |
+| 1170 | spec approved | design PR open (`#1103`) |
+
+### Metrics
+*deferred — captured in next assess if route stays.*
+
+---
+
 ## 2026-05-21 — run 12 (implement 900, facilitator-dispatched post-merge)
 
 ### Decision
