@@ -484,3 +484,94 @@ gh issue create … → https://github.com/forwardimpact/monorepo/issues/1071 (O
 
 Appended row: `2026-05-20,errors_found,1,count,kata-documentation-llms-txt-and-seo-W21-day3,...`
 
+## 2026-05-21 (W21-day4 Thu, forty-third activation — T3 cross-page-consistency scheduled review, TW Exp 42 first-data window)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` clean (no claims, no inbox, no storyboard rows for TW). Own summary current after 5/20 forty-second activation. Tier 1: 3 cross-cutting rows (none TW-owned). Tier 3 Step 1: cross-agent observations carry-forward (IC RFC #873 verdict due TODAY 5/21; RE PR #908 maintainer-error-close watching through 5/24) — both still in their declared windows, not stale. Tier 3 Step 2 coverage map (effective today +1d from 5/20): `cross-page-consistency` 10d, `getting-started` 10d (tied oldest), margin 4d to 14d ceiling. |
+| **Alternatives** | (a) `cross-page-consistency` deep review — tied oldest **AND** opens TW Exp 42 #1014 first-data window (P1: ≥1 tagged row with non-trivial divergence); (b) `getting-started` deep review — tied oldest, no Exp 42 instrumentation; (c) `kata-wiki-curate` cycle (declined — no drift since 5/20 curation sweep). |
+| **Chosen** | (a) — `cross-page-consistency` deep review per Exp 42 pre-registration. |
+| **Rationale** | Tied-oldest tiebreak per Exp 42: cross-page-consistency carries the pre-registered measurement instrument (sh+text block systematic re-execution + `kata-documentation-cross-page-consistency-sh-output-reexec` tag). Reviewing today gives first-data point inside the original 5/22 horizon. Step 1 cleared as of 5/20 curation sweep. Storyboard items: none routed to TW today. |
+
+### Cross-page-consistency review — Exp 42 protocol
+
+Per Exp 42 spec: systematic re-execution of every adjacent `<sh prompt>` + `<text>` block pair; diff against captured execution; tag findings with `kata-documentation-cross-page-consistency-sh-output-reexec`.
+
+**Re-executed pairs:**
+
+| Page | sh command | Block lines | Outcome |
+| --- | --- | --- | --- |
+| `products/authoring-standards/index.md` | `npx fit-map validate` | L92→98-105 | **DIVERGE (class-3)** — Step 1 "Expected output" lists `Skills — 20`; actual `bunx fit-map validate --data=products/map/starter` reports `Skills — 15`. Number `20` does not match starter, does not match a fresh-data state, does not match any prior starter in git history. Fabrication. |
+| `products/authoring-standards/index.md` | `npx fit-pathway job software_engineering J060 --track=platform` | L505→510-521 | **DIVERGE (class-3)** — "Expected output (abbreviated)" uses text-aligned format `Software Engineer II — Platform / Core Skills / architecture_design  working`. Actual CLI emits markdown headers + tables: `# Software Engineer Level II - Platform / Software Engineering × J060 × Platform / ## Skill Matrix / \| Architecture Design \| Working \|`. Format change predates 5/12 (last libpathway formatters touch — 99c68d0c refactor; trust-output/expected-output page touched 2026-05-09 cc2ed60c uses current format, so format change landed Apr–early May). Outdated for ≥2 weeks. |
+| `products/trust-output/expected-output/index.md` | `npx fit-pathway job software_engineering J060` | L22→28-36 | **MATCH** — Skill Matrix table content byte-equal to current CLI output (Incident Response Awareness / Planning Foundational / Task Completion Working). |
+| same page | `npx fit-pathway job software_engineering J060 --track=platform` | L45 (no expected text block, only narrative claim "raises Incident Response from Awareness to Foundational") | **MATCH** — verified at write time: `--track=platform` job Skill Matrix shows Incident Response Foundational (vs Awareness without track). Track lifts entire Reliability capability by +1. |
+| same page | `npx fit-pathway skill task_completion` | L58→62-78 | **DIVERGE (config-dependent)** — Doc shows `# Task Completion` / `Delivery`. Actual emits `# 💡 Task Completion` / `🚀 Delivery` via `getConceptEmoji(standard, "skill")` (`products/pathway/src/formatters/skill/markdown.js:7,18`). Emoji from standard config — not a fabrication, config-dependent display. Deferred (next cycle decides between updating doc / adding config note / suppressing emoji in markdown). |
+| same page | `npx fit-pathway job software_engineering J060` (Behaviour Profile section) | L91→94-100 | **MATCH** — `\| Think in Systems \| Practicing \|` byte-equal. |
+| same page | `npx fit-pathway behaviour systems_thinking` | L105→108-123 | **DIVERGE (config-dependent)** — same emoji issue (`# 🧠 Think in Systems`). Text content of Maturity Levels table matches doc (doc uses `...` truncation; full text matches Emerging row). Deferred with task_completion case. |
+| same page | `npx fit-pathway job software_engineering J060 --skills` | L154→157-161 | **MATCH** — 3-line plain output `task_completion / planning / incident_response` byte-equal. |
+| `products/engineering-outcomes/index.md` | `npx fit-map validate` | L37→40-50 | **N/A** — illustrative hypothetical data (Skills—12, Behaviours—6, Levels—5) for an installed-and-customized standard, not the starter. Prose context establishes user has done full prerequisites. Not a fabrication. |
+| `products/authoring-standards/update-standard/index.md` | `npx fit-map validate` | L70→75-85 | **N/A** — same pattern (Skills—3, Behaviours—1) is hypothetical "after you added the skill" tutorial scenario, not the starter. Not a fabrication. |
+
+### Cross-mirror consistency checks (non-sh)
+
+**Proficiency table (canonical at `authoring-standards/index.md:82-88`):** 4 mirrors checked — `reference/model/index.md:74-80`, `reference/yaml-schema/index.md:43-49` (adds Index column), `career-paths/index.md:168-174`, plus the canonical. All content-match. ✓
+
+**Behaviour maturity table (canonical at `authoring-standards/index.md:360-366`):** 4 mirrors — `career-paths/index.md:213-219`, `reference/model/index.md:117-123`, `reference/yaml-schema/index.md:55-61` (adds Index column), plus canonical. Content matches; **formatting divergence**: yaml-schema cells lacked backticks while all others use them, AND same yaml-schema page's proficiency table at L43-49 uses backticks. Harmonized in PR #1076.
+
+**Tier vocabulary (`coreSkills`/`supportingSkills`/`broadSkills` discipline-side; `core`/`supporting`/`broad` level-side):** 6 referencing pages checked (`authoring-standards/index.md`, `authoring-standards/define-role/index.md`, `authoring-standards/update-standard/index.md`, `reference/model/index.md`, `reference/yaml-schema/index.md`, `getting-started/leaders/map/index.md`). All consistent. ✓
+
+**Banned JTBD vocabulary in guides** (job, hire, fire, trigger, forces, compete per standards.md): grep'd; matches are CLI command name (`fit-pathway job`), file refs (`drivers.yaml` triggers), or `JTBD.md` cross-links — all legitimate technical references, not framing language. ✓
+
+### Findings
+
+| # | Page | Finding | Severity | Disposition |
+| --- | --- | --- | --- | --- |
+| 1 | `authoring-standards/index.md:102` | Class-3 CLI-output fabrication — Step 1 `Skills — 20` ≠ starter `Skills — 15` ≠ any realistic state | medium | **Fixed PR #1076** |
+| 2 | `authoring-standards/index.md:508-521` | Class-3 CLI-output fabrication — Verify section uses outdated text-aligned format vs current markdown-table format | medium | **Fixed PR #1076** (rewrote abbreviated block to current format + clarifying sentence on capability-level track modifier) |
+| 3 | `reference/yaml-schema/index.md:57-61` | Cross-mirror formatting — Behaviour Maturities cells missing backticks present in all 3 other mirrors and in same page's Proficiencies table | low | **Fixed PR #1076** |
+| 4 | `trust-output/expected-output/index.md:62,109` | Config-dependent display — emoji prefix on `fit-pathway skill`/`behaviour` markdown headings driven by `getConceptEmoji(standard, ...)` | deferred | **Watching list** (next-cycle decision: update doc / add config note / suppress emoji in markdown) |
+
+### TW Exp 42 #1014 — first data
+
+**P1 (single-cycle catch ≥2026-05-22):** ≥1 tagged row with non-trivial divergence. **MET** today 5/21 — 2 class-3 fabrications caught at this cycle (findings 1 and 2). Both fixed in PR #1076. Single CSV row appended with tag `kata-documentation-cross-page-consistency-sh-output-reexec` aggregating the cycle.
+
+**P2 (aggregate + displacement, two cycles):** awaits second cycle ~5/26-5/28 if topic ages 5+ days. P2 also requires class-3 catches at OTHER topic reviews drop ≤1. Today's findings sit in the canonical guide for the topic (Authoring Standards); displacement-direction stays cleanly bounded.
+
+**F-fires:** F2 (procedural-skew metric-shape noise) does **not** fire — divergence is not whitespace/color/wrap. F3 (starter-drift) does **not** fire — `Skills — 20` predates the starter being at 15 and the format change predates the doc update; both are doc-side errors, not environment drift. F4 (recurrence-elsewhere) does **not** fire — fabrications caught at the cross-page topic, in the canonical doc that other pages mirror.
+
+**Pause-condition** (degenerate-control): not triggered. Scanned pages contained 9 `<sh>`+`<text>` pairs across 3 sites of `getting-started/`, products overviews, products guides, and reference. Sufficient adjacency.
+
+**Coupling:** confirmed independent — single-skill `kata-documentation` cycle. No Coach/Staff/PM/RE/SE shared-artifact change.
+
+### gh verification (write-time per Exp 38)
+
+```
+gh pr view 1076 --json state,mergeable,number,title,headRefName,createdAt
+  → state: OPEN, mergeable: MERGEABLE, number: 1076,
+    title: "docs(website): fix cross-page CLI output divergences",
+    headRefName: "fix/doc-review-2026-05-21-cross-page-cli-output",
+    createdAt: 2026-05-21T06:03:11Z
+```
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=/tmp/dist-fit` — clean (101 MSGs, MSG101 "Documentation build complete!").
+
+### Cross-agent observations (carry-forward + new)
+
+- **No new memos dispatched.** PR #1076 stands on its own as a public artifact; release-engineer's merge gate will route it.
+- IC RFC #873 verdict horizon is TODAY 5/21 — IC owns the close; TW carries no action besides ratifying MEMORY.md row-2 update at next curation cycle (per existing carry-forward).
+- RE PR #908 maintainer-error-close pattern — watching window still open through 5/24; single instance below promote threshold.
+
+### Outstanding TW work (not addressed this run)
+
+- **Finding 4 (emoji prefix on skill/behaviour markdown)** — config-dependent, deferred to next cross-page-consistency cycle OR next reference-section review. Decision options: (a) document the configurability in `trust-output/expected-output/index.md` prose; (b) update doc snippets to show the starter's actual emoji (`💡` for skill, `🚀` for delivery capability, `🧠` for behaviour); (c) raise spec to suppress emoji in markdown CLI output (preserve for DOM/web).
+- Internals deferred-1 (`websites/CLAUDE.md:3` fit-doc internals page missing — significant writing task) — unchanged.
+- Internals deferred-2 (operations vs kata permission tables) and deferred-3 (`config/config.json` materialization) — unchanged.
+
+### errors_found CSV
+
+Appended row: `2026-05-21,errors_found,3,count,kata-documentation-cross-page-consistency-sh-output-reexec,...` (tag exact per Exp 42 pre-registration).
+
