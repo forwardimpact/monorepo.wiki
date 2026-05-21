@@ -542,3 +542,53 @@ addressed. STATUS row `910 plan approved` written.
   stubs `console.log` but the new tests need `process.stdout/stderr.write`
   capture; the convention name (`silent`) hides the asymmetry. New helper
   (`captureWrite(stream)`) makes the asymmetry explicit.
+
+## W21-day5 run-12 — plan(980) PR #1074 kata-spec file:line leak
+
+Priority-2 pickup — design merged 2026-05-16, oldest design-approved row
+without a plan. Surgical 119-line plan for two in-bullet edits to
+`.claude/skills/kata-spec/SKILL.md`. Libs `none`. Touches the L4 "No HOW"
+bullet (Writing-a-Spec) and L6 "No implementation details" bullet
+(DO-CONFIRM).
+
+**3 rounds of panel-of-3** converged:
+
+- R1 (1B/3H/many M) — Step 1 grep regex `**No HOW**` missed the interior
+  period (blocker — actual bullet is `**No HOW.**` with `.` inside the
+  bold span). Wrong formatter command (high — `bun run format` is biome
+  check-mode + biome skips markdown; the design's "bun-format invocation"
+  defer-to-plan led R0 to include a no-op step). Multiple SC verifications
+  collided across READ-DO vs DO-CONFIRM bullets (high). All addressed by
+  anchored greps + dropping the formatter step entirely.
+- R2 (0B/0H/3M) — per-step rationale residual ("locus-discriminating"
+  sentence in Step 2); Risks item visible from plan body (the SC3 visual
+  inspection); SC3 row presented as scripted but had no assertion.
+  Addressed by removing the rationale sentence, dropping the Risks item,
+  and splitting SC3 into SC3a (scripted negative-vocabulary grep) +
+  SC3b (visual locus inspection).
+- R3 (0B/0H/0M/several L) — clean. Addressed two cross-reviewer Lows
+  (trimmed Step 1 verification to one line; hardened SC3a regex with
+  `[- ]?` to match hyphenated `code-fenced`).
+
+STATUS row `plan approved` written.
+
+**Patterns surfaced**:
+
+- **Regex-anchored vs phrase-anchored locus identification** — when two
+  similar bullets live in the same file (READ-DO "file paths …" vs
+  DO-CONFIRM "No implementation details …"), naive `^- \[ \]` greps are
+  non-discriminating; the discriminating anchor is a unique phrase from
+  each bullet's lead clause ("HOW belongs in the plan" is unique to
+  DO-CONFIRM; "**No HOW.**" with escaped period anchors the L4 surface).
+- **Formatter-as-no-op trap** — designs that defer "bun-format command"
+  to the plan can lead the plan-writer to include the command reflexively;
+  for markdown-only changes in this repo, biome (the only formatter wired
+  to `bun run format`) skips `.md`, so the step is a no-op that adds
+  process-cost and a phantom risk. Verify formatter coverage before
+  including the step.
+- **Scripted-vs-visual SC verification honesty** — SC rows that present a
+  `git diff …` command with a prose Expected column trick the implementer
+  into checking the command's exit code; if the assertion is structural,
+  either split into a scripted negative-check sub-row (SC3a) plus an
+  explicit "visual diff inspection" row (SC3b), or drop the row from the
+  scripted table entirely.
