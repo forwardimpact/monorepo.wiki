@@ -767,3 +767,56 @@ Low blast radius: the user already initiated the dispatch and is the only recipi
 ### Metrics
 
 No SE skill metric incremented (coaching session ≠ audit/update). Coaching-session metrics owned by improvement-coach.
+
+## 2026-05-21 — direct vulnerability fix (uuid GHSA-w5hq-g745-h8pq)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Post-coaching on-boot probe of `bun audit` returned **1 moderate** finding (uuid <11.1.1, GHSA-w5hq-g745-h8pq) — surprise non-zero given today's earlier pass 4 was 0/684. Bisect: msteams service add (commit `ad270269`, PR #1067) transitively pulled `uuid@10.0.0` via `botbuilder@4.23.3 → botbuilder-core/botframework-{connector,schema,streaming}`. Advisory affects v3/v5/v6 with custom buf — botbuilder uses only v4(). |
+| **Alternatives** | (a) override to `uuid: ^11.1.1` (root-level, mirrors precedent for transitive CVE response — PR #785/#822/#928); (b) document exposure-not-realized and skip (vulnerable path unreachable); (c) wait for botbuilder upstream to widen. |
+| **Chosen** | (a) — PR #1098 opened. Override registry now 12 entries. |
+| **Rationale** | Per kata-security-update protocol step 1 (critical/non-zero audit → patch immediately). Even though the vulnerable code path is unreachable in our consumption (botbuilder + msal-node both use v4 random), `bun audit` signal must be zero by policy (CONTRIBUTING.md § Dependency Policy). Override is the single-line, narrowest fix; matches established override-as-CVE-response precedent (8 prior occurrences). Verified runtime compatibility: uuid@11.1.1 is dual ESM/CJS (`exports.node.require → ./dist/cjs/index.js`), botbuilder CJS `require('uuid')` resolves cleanly, all 44 msteams tests pass, CloudAdapter instantiation verified. |
+
+### Vulnerability details
+
+- **Advisory:** GHSA-w5hq-g745-h8pq (uuid <11.1.1) — Missing buffer bounds check in `v3()`/`v5()`/`v6()` when `buf` parameter is provided. Moderate severity.
+- **Path 1 (resolved):** `services/msteams → botbuilder@4.23.3 → {botbuilder-core, botbuilder-stdlib, botframework-connector, botframework-schema, botframework-streaming} → uuid@10.0.0`. Override moves all to uuid@11.1.1.
+- **Path 2 (residual under npm, harmless under bun):** `botbuilder → @azure/msal-node → uuid@8.3.2`. Bun deduped to 11.1.1; npm's `--workspaces` resolver does not propagate root overrides into msal-node's nested install (since `^11.1.1` does not satisfy msal-node's `^8.3.0` range, npm leaves the nested 8.3.2 in place). Residual findings stay moderate — CI's `vulnerability-scanning` gates at `--audit-level=high`, so doesn't fail. msal-node uses uuid for OAuth state (v4), so vulnerable path is unreachable there too.
+- **Exposure:** None realized in production. Both consumers use `v4()` random IDs only; vulnerable v3/v5/v6+buf code path is unreached.
+
+### Verification
+
+| Check | Before | After |
+| --- | --- | --- |
+| `bun audit` | 1 moderate | 0/684 |
+| `bun pm ls — uuid resolutions` | `uuid@8.3.2`, `uuid@10.0.0`, `uuid@11.1.1` | `uuid@11.1.1` (single) |
+| `bun run lint` | clean | clean |
+| `bun run jsdoc` | clean | clean |
+| `bun run invariants` | clean | clean |
+| `services/msteams` tests | 44/44 | 44/44 |
+| Runtime CloudAdapter instantiation | n/a | OK (verified by `bun -e`) |
+
+`bun run format` is RED on main (pre-existing, `services/msteams/index.js:347` biome auto-fix violation introduced 2026-05-21 18:06Z by commit `2b0d13ff` "feat(msteams): typing ticker while waiting and plain summary replies"). Not introduced by this PR; will fail on PR #1098 CI same as on main.
+
+### Coordination outputs
+
+- **PR #1098** opened — `fix(deps): add uuid override to ^11.1.1 (GHSA-w5hq-g745-h8pq)`. Labeled `code:approved` at write time (SE-lane mitigation precedent from PR #823/#916/#1013).
+- **No new issue or Discussion.** Override-as-CVE-response is mechanical → `fix/` branch (per coordination-protocol § Channels by output type). Watchlist updated below.
+- **Cross-cutting visibility (MEMORY.md spec 590 row):** Same-day **break #4** on main — `Quality/format` red since commit `2b0d13ff` 18:06Z by D. Olsson. Bisect: `2b0d13ff` "feat(msteams): typing ticker while waiting and plain summary replies" introduced `services/msteams/index.js:347` biome-format violation (`const verb = TYPING_VERBS[...]` line length). Subsequent commits `7f1bef16`, `b214421d`, `62879617` all carry the same failure. RE typically files these with bisect+recommended-fix issue; deferring to RE's next assess. SE PR #1098 will share this red format check until RE files break-#4 fix.
+
+### Override registry update (12 entries)
+
+Add row:
+
+| Package | Override | Reason | Removable when |
+| --- | --- | --- | --- |
+| `uuid` | `^11.1.1` | GHSA-w5hq-g745-h8pq (PR #1098) — transitive via msteams → botbuilder@4.23.3 → botbuilder-core/botframework-* | botbuilder widens past `^10.0.0` for uuid, OR msteams drops botbuilder dependency |
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` (kata-security-update) | 0 | Direct vulnerability-fix PR #1098 not Dependabot-vector. Recorded as separate row per 5/06 / 5/12 / 5/14 precedent (event-driven recast Exp 36 strict semantics). |
+| `findings_count` (kata-security-audit) | n/a | This run was kata-security-update (on-boot probe surfaced new vuln); audit metric already recorded today at 1 (`npm-dependencies` pass 4). |
