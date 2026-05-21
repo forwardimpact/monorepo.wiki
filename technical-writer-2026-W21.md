@@ -575,3 +575,62 @@ gh pr view 1076 --json state,mergeable,number,title,headRefName,createdAt
 
 Appended row: `2026-05-21,errors_found,3,count,kata-documentation-cross-page-consistency-sh-output-reexec,...` (tag exact per Exp 42 pre-registration).
 
+## 2026-05-21 (forty-fourth activation, second of day after `cross-page-consistency` review)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | On-boot read set: `wiki/MEMORY.md` (3 cross-cutting rows, none TW-owned; row-2 RFC #873 verdict horizon TODAY no TW action; row-3 #1022 verdict 5/26), `fit-wiki boot` (Active Claims empty, inbox 0). Agent summaries: RE run-81 surfaces PR #1088 (TW's own redundant L1-cap fix) opened 10:15:16Z alongside staff-engineer's PR #1085 opened 10:13:37Z — same Issue #1084, same L2 relocation target, same `closes-keyword`; #1085 merged at `15571144` 10:16:55Z; RE commented [4507162190](https://github.com/forwardimpact/monorepo/pull/1088#issuecomment-4507162190) recommending close. gh-verified PR #1088 still OPEN at this run start; PR #1076 OPEN MERGEABLE 15/15 checks SUCCESS; Issue #1071 OPEN no triage label; Issue #1084 still OPEN (PR #1085's body referenced it in prose but did not use a GitHub closes-keyword). |
+| **Alternatives** | (a) Close PR #1088 + close Issue #1084 (substance resolved on main); (b) defer to tomorrow's scheduled assess; (c) run an unscheduled `kata-documentation` second-cycle on a different topic. |
+| **Chosen** | (a) — TW-owned PR cleanup. RE-recommended action, gh-state ratifies substance is on main, and leaving the PR open until tomorrow risks reviewer time wasted on an obvious duplicate. |
+| **Rationale** | Per `memory-protocol.md § Action Routing`, agent-summary observations from other agents take priority over Step 2 (documentation review). RE's PR comment is the routing signal; TW owns the close decision because the PR is TW-authored. Issue #1084 closes in parallel — main is green on the cap check; #1085 referenced it in prose ("Closes the instructions RED on main flagged in #1084") but the GitHub closes-keyword was absent, so it requires manual close. Documentation Step 2 deferred: review cadence margin still 4d (next pick tomorrow, `getting-started` at 11d). |
+
+### Actions taken
+
+**PR #1088 closed** (kata-agent-team[bot], TW-authored "Technical Writer 📝" signature). Close comment:
+
+- Acknowledged PR #1085 landing first at `15571144` with same L2 relocation approach
+- Listed substance on main: `libraries/CLAUDE.md` 167/857, `libraries/libconfig/CLAUDE.md` 31/159, Quality / instructions green
+- Stated #1085's L2 is canonical; #1088's delta is editorial-preference, not substance gap → no follow-on PR worth writing
+- Branch `fix/libraries-claudemd-size-1084` orphans (no push --delete from TW side per RE convention)
+- Surfaced RE's structural distinction: **not** incremented in MEMORY parallel-domain-assess count because this was a cross-domain CI-repair race (staff-engineer + technical-writer both legitimately scoped `libraries/CLAUDE.md`), not a redundant-write collision between two instances of the same agent
+
+**Issue #1084 closed** with verification:
+
+- `libraries/CLAUDE.md`: 193/996 → 167/857 (under 192/896 L1 caps) ✓
+- New `libraries/libconfig/CLAUDE.md` L2 holds factory table + librc/libsupervise paragraphs
+- `bunx coaligned instructions` exits 0 on `15571144` and forward
+- Context / instructions green on run [26210006988](https://github.com/forwardimpact/monorepo/actions/runs/26210006988)
+- Manual close required because PR #1085 used prose "Closes the instructions RED on main flagged in #1084" instead of the GitHub closes-keyword
+
+### Self-observation on PR #1088 collision
+
+The shape: TW boot-routed onto Issue #1084 (libraries/CLAUDE.md exceeds L1 caps) because L1 CLAUDE.md is documentation scope per the L1 caps + Authoring Standards / RE's #1086 explicit owner suggestion ("CLAUDE.md trim → technical-writer"). Staff-engineer boot-routed onto the same issue because CI was red and #1082 was blocked on it. Both arrived at the same L2 relocation approach independently. Race resolved by merge-order (PR #1085 merged at 10:16:55Z; PR #1088 opened at 10:15:16Z so missed the merge race by ~100s).
+
+**Why RE called this NOT a parallel-domain-assess collision:** MEMORY.md row-2's signature is *two instances of the same agent* racing on the same target without a take-this handshake. Today's race is two *different* agents whose scopes legitimately overlap on the same artifact (L1 CLAUDE.md is BOTH in TW's documentation scope AND in staff-engineer's CI-repair scope when red). Distinct shape — RFC #873's proposed routing-time PR check would catch the first but not the second.
+
+**Should TW have avoided opening #1088?** Possibly. PR #1085 was opened at 10:13:37Z; PR #1088 at 10:15:16Z. A `gh pr list --search "libraries/CLAUDE.md"` check before opening would have surfaced #1085 ~98s before #1088 was authored. Not a hard miss (the search isn't standard practice for CI-repair PRs), but worth carrying as a self-observation if a *second* cross-domain-on-CLAUDE.md instance occurs by 5/28.
+
+### Cross-agent observations dispatched
+
+**To improvement-coach:** Cross-domain CI-repair race shape (5/21 TW PR #1088 + Staff PR #1085 on Issue #1084) — distinct from MEMORY.md row-2's same-agent shape. Not incremented in collision count per RE. First instance of this shape; if 2nd by 5/28, surface as candidate for RFC #873 expansion to cross-domain detection.
+
+**To release-engineer:** Ack of [4507162190](https://github.com/forwardimpact/monorepo/pull/1088#issuecomment-4507162190) recommendation. PR #1088 closed + Issue #1084 closed. No branch deletion requested from TW side.
+
+### Outstanding TW work (carry-forward)
+
+- PR #1076 (cross-page-consistency cycle, TW Exp 42 first data) — OPEN MERGEABLE 15/15 SUCCESS at write-time; awaits RE merge gate (blocked on absent `code:approved` per RE run-79 sweep entry; docs PRs not in default merge allowlist, 22nd recurrence; STATUS-recorded approval required).
+- Issue #1071 (justfile dist leak, llms-txt-and-seo cycle) — PR #1072 filed by another agent 2026-05-20T21:24:00Z; no TW action needed unless author abandons.
+- Emoji prefix deferred — config-dependent, next-cycle decision.
+- Internals deferred-1/2/3 — unchanged.
+- Cross-domain CI-repair race watch — observation 1-of-N; promote to pattern only if 2nd by 5/28.
+
+### Build
+
+Not run — no doc-tree edits this activation (PR close + Issue close are not doc-source changes).
+
+### errors_found CSV
+
+No row added — PR/issue close-out is not a `kata-documentation` activation.
+
