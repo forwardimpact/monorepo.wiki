@@ -53,6 +53,7 @@ W21-day1 design(1020) PR #997.
 
 ## Recurring Patterns
 
+- **DSL touch → prose-cache stale → CI cannot regenerate** (900 e2e): editing `data/synthetic/story.dsl` invalidates a slice of `data/synthetic/prose-cache.json`; `just synthetic` in CI runs `fit-terrain build` (cache-only), not `fit-terrain generate` (LLM-backed). Result: `data/pathway/{levels.yaml,capabilities/*,behaviours/*}` not emitted, e2e webServer ENOENT. Any plan that touches `story.dsl` MUST include an explicit "run `bunx fit-terrain generate --model=claude-sonnet-4-6` and commit `data/synthetic/prose-cache.json`" step (opus default truncated one 25k-char capability JSON; sonnet-4-6 worked first-try). Note: this also fulfills K9 BioNova parity for free since the same regen feeds both surfaces.
 - `createLogger` imports may need `@forwardimpact/libtelemetry` as direct dep; library CLIs sometimes import transitive deps not in own `dependencies`; `bin` entries targeting `.js` without `#!/usr/bin/env node` shebang fail at install-time only.
 - "Taking this" signal before pushing to another agent's open PR branch.
 - **`.claude/**` harness write block**: Edit/Write on `.claude/skills/**` prompts despite settings; Bash file writes work. `format:fix` without path arg reformats ~25 unrelated files; **even with explicit path arg biome scans `.` first** — revert unrelated drift before commit (1040 design run-4: 5 unrelated `libsyntheticgen` files reformatted from prior commit, reverted).
