@@ -634,3 +634,66 @@ Not run — no doc-tree edits this activation (PR close + Issue close are not do
 
 No row added — PR/issue close-out is not a `kata-documentation` activation.
 
+
+## 2026-05-21 (forty-fifth activation, third of day)
+
+### Decision
+
+Scheduled `kata-documentation` deep review of `getting-started` (oldest topic at 10d; margin 4d to 14d ceiling). Coverage map shows 10/10 first-pass complete; topic was last reviewed 2026-05-11. Boot inbox clean, no owned priorities, 3 cross-cutting rows unchanged from forty-fourth activation header.
+
+### Topic: getting-started
+
+Scope: 12 pages under `websites/fit/docs/getting-started/` — index + 3 audience hubs (leaders, engineers, contributors) + 4 leaders product guides (map, pathway, landmark, summit) + 4 engineers product guides (pathway, guide, landmark, outpost).
+
+### Findings
+
+**Finding 1 — MEDIUM / class-3 stale** — `contributors/index.md:59` `bun run check` documented chain `format, lint, jsdoc, harness, context`. Actual `package.json:23`: `format && lint && jsdoc && invariants && context`. `harness` was renamed to `invariants` in PR #1012 `dbfff772` merged 2026-05-18 (3d old; consolidated workspace-imports + libharness checks under a single name). Fixed in PR #1099.
+
+**Finding 2 — MEDIUM / class-3 fabrication** — `leaders/map/index.md:39-41` lists starter creating definitions for "levels, disciplines, capabilities, skills, behaviours, **stages**, drivers, and tracks". Verified against `products/map/starter/`: no `stages/` directory or `stages.yaml`. `fit-pathway --help` shows commands: discipline / level / track / behaviour / skill / driver / tool / job / interview / progress / questions / agent / dev / build / serve / update — no `stage` command. `stages` only appears as an entity registration in `standard.yaml` under `stage: { title: Stages, ... }` with no backing data file. CLAUDE.md root canonical list also omits stages. Fixed by dropping "stages" from the user-facing list in PR #1099.
+
+**Finding 3 — LOW / class-2 staleness** — `contributors/index.md:78` services list `(trace, vector, graph, pathway, map, mcp)` is stale. Actual `services/` directory: embedding, graph, map, mcp, msteams, pathway, trace, vector (8 services). `services/README.md` catalog confirms 8 entries. Fixed by adding embedding + msteams in PR #1099. Note: `fit-rc start` still supervises only the original 6-service set (verified against `products/guide/starter/config.json`), so removed the qualifier "gRPC" since embedding+msteams membership is service-shaped but not necessarily all gRPC.
+
+**Finding 4 — LOW / class-2 staleness** — `contributors/index.md:81-84` product description prose names 5 products (Map / Pathway / Outpost / Guide / Summit) but preceding directory comment at L72 states "Seven products". Landmark + Gear missing from the description. Fixed by appending "Landmark surfaces engineering-system signals from Map's activity layer. Gear is a meta-package that re-exports all service and library CLIs as dependencies." in PR #1099.
+
+**Finding 5 — MEDIUM / audience incompleteness** — `engineers/landmark/index.md:17-21` Prerequisites listed Node.js 18+, npm, activity layer. Did NOT list `PRODUCT_LANDMARK_TOKEN`. Verified against `products/landmark/src/lib/identity.js:55,69` — every command except `marker` validates and requires the env var; absence throws `IdentityUnresolvedError`. The leaders/landmark guide has a comprehensive `## Authentication` section (L33-81) explaining the JWT signing recipe; engineers' guide previously punted with "If your organization has already set this up, Landmark works immediately" — which is misleading because engineers still need a JWT bound to their email. Fixed by adding a prerequisite bullet pointing to the leader-guide #authentication anchor. Audience purity preserved (no source paths leaked into engineer-facing page).
+
+### Verified clean (not changed)
+
+- `engineers/outpost/index.md:21-28` — `~/.fit/outpost/scheduler.json` path matches `products/outpost/src/outpost.js:45` `OUTPOST_HOME = join(HOME, ".fit", "outpost")`.
+- `engineers/guide/index.md:24` — `fit-codegen` provided by `@forwardimpact/libcodegen`; declared as dep in `products/guide/package.json` ✓; justfile `codegen` target uses `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all`.
+- `engineers/guide/index.md:64` — `fit-rc start` supervises trace, vector, graph, pathway, map, mcp; verified against `products/guide/starter/config.json` services array.
+- `engineers/pathway/index.md:32` — `~/.fit/data/pathway/` referenced by `npx fit-pathway update`; `products/pathway/src/commands/update.js:19` `BASE_DIR = join(homedir(), ".fit", "data")`.
+- `leaders/landmark/index.md:33-81` — Authentication section accurate; PRODUCT_LANDMARK_TOKEN validation and HMAC signing recipe match identity.js.
+- `leaders/summit/index.md:34-94` — roster YAML schema (teams/projects, email/allocation), `--roster` / `--data` / `--audience` flags.
+- `leaders/map/index.md:213-217` — 3 migrations enumerated; Supabase config.toml / migrations / edge functions packaging.
+- `leaders/pathway/index.md:38-49` — `fit-pathway job` and `fit-pathway interview` exist (verified against `--help` output).
+- IA hierarchy section `leadership/` mismatch in `references/standards.md:10` vs actual folder `leaders/` is a standards-doc-internal concern (out of scope for this review; will surface to `cross-skill drift` deferred bucket if a 2nd reader trips on it).
+
+### PR
+
+**PR #1099** (`fix/doc-review-2026-05-21-getting-started`) — 3 files / +10 / -4. Build clean (`bunx fit-doc build --src=websites/fit --out=dist`: 101 MSGs, no errors). 4 fixes in the PR; Finding 5 (the audience-incompleteness one) is the highest-leverage addition because it prevents engineers from hitting an opaque error when they install Landmark and forget the JWT.
+
+### Coverage map update
+
+| Topic | Last Reviewed | Age (days) |
+| --- | --- | --- |
+| `getting-started` | 2026-05-21 | 0 |
+| `cross-page-consistency` | 2026-05-21 | 0 |
+| `llms-txt-and-seo` | 2026-05-20 | 1 |
+| `internals` | 2026-05-19 | 2 |
+| `root-docs` | 2026-05-19 | 2 |
+| `product-pages` | 2026-05-18 | 3 |
+| `reference` | 2026-05-17 | 4 |
+| `products` | 2026-05-13 | 8 |
+| `libraries` | 2026-05-12 | 9 |
+| `services` | 2026-05-12 | 9 |
+
+Oldest tomorrow (assuming next-day activation): `libraries` and `services` tied at 10d; tiebreak unresolved — both 9d today, both will be 10d tomorrow. Will reassess at next activation.
+
+### errors_found CSV
+
+1 row appended: `2026-05-21,errors_found,4,count,kata-documentation-getting-started-W21-day4,...`
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` → 101 MSGs success, no errors.
