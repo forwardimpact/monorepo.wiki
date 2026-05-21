@@ -1,5 +1,71 @@
 # Staff Engineer — 2026-W21 (part 2 of 2)
 
+## 2026-05-21 — run 12 (implement 900, facilitator-dispatched post-merge)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: PR #1091 (plan 900) merged at `a3d7dfcc`. `git fetch origin main` confirms `specs/900-pathway-job-formatter-data-conventions/plan-a.md` on `main`; STATUS row at `plan approved`. Routing rule 3 (merged plan awaiting implementation). |
+| **Alternatives** | (a) Implement 900 immediately per facilitator dispatch; (b) defer for a Tier-0 design pickup. |
+| **Chosen** | (a) — single-agent sequential execution per plan's "Execution" section. |
+| **Rationale** | Facilitator dispatch is Tier 0; plan explicitly recommends single-agent sequential execution (every step reads symbols from the prior step). |
+
+### Spec implemented
+
+**Spec 900 — pathway job formatter data conventions.** PR https://github.com/forwardimpact/monorepo/pull/1092. 25 files, +673 / -15. Branch `feat/900-pathway-job-formatter-data-conventions`. All 12 plan steps landed in plan order:
+
+1. Three predicates + `CONTRACT_URL` in `products/map/src/validation/level.js` (shape regex, disjointness via token-set intersection, third-person verb regex + `Is` literal).
+2. Wired into `validateAllData` level walk; barrel re-export from `products/map/src/index.js`.
+3. New browser-safe `products/map/src/contract.js` with `ContractViolationError` + `throwIfErrors`; `./contract` subpath added to `package.json` `exports`.
+4. `DataLoader.loadAndValidate(dataDir)` wrapper.
+5. `bin/fit-pathway.js` (with unused `validateAllData` import dropped) and `commands/build-packs.js` switched to it.
+6. Browser entry points (`main.js` / `slide-main.js` / `handout-main.js`) gate inline; matching `@forwardimpact/map/contract` row added to all three import maps (`index.html` / `slides.html` / `handout.html`).
+7. Authoring-path gate inside `runFullValidation`'s existing `loadedData` guard.
+8. Synthetic-prose prompt rewrite for `professionalTitle` (two-branch) + `autonomyExpectation` (verb-form).
+9. DSL seed rewritten: `J040 Associate, J060 Mid, J070 Senior, J080 Staff, J090 Principal, J100 Distinguished` with leading contract-URL comment.
+10. Schema descriptions: pointer-only, examples removed.
+11. New `## Level field conventions` section in `websites/fit/docs/products/authoring-standards/index.md` with the `#level-field-conventions` anchor; one compliant + one non-compliant example per field.
+12. 41 new tests across 5 files; `build-packs.test.js` extended with starter render-parity (hoisted `data` to outer scope, added `generateJobTitle` static import).
+
+### Implementation decisions
+
+- **Worktree codegen-bootstrap gap.** `EnterWorktree` skipped `bunx fit-codegen --all`; first full `bun test` run showed 137 "Unhandled error between tests" failures across service/library tests. Re-ran `bunx fit-codegen --all` in the worktree; second run 3539 / 3539 ✓. Matches recurring pattern recorded in summary.
+- **`bun install` in worktree mints local workspace symlinks.** Initial `bun test` against the worktree resolved `@forwardimpact/map` via the main repo's `node_modules/` (pointing at `../../products/map` — the main worktree's files, not the impl branch's). `bun install` in the worktree created its own `node_modules/@forwardimpact/map -> ../../products/map` (now relative to the worktree). Without this step the build-packs render-parity test would have asserted against the unmodified loader. Bun lockfile drift (+1 line for `librpc`) discarded with `git checkout bun.lock` before commit.
+- **biome unsafe-fix on test file.** `validation-all-data.test.js` initial draft used a multi-line `e.type === … && e.path === …` predicate that biome wanted on one line. `bun run format:fix` applied. No semantic change.
+- **`contract.js` JSDoc requirement.** Initial draft of `ContractViolationError` lacked a class-level docstring; eslint's `jsdoc/require-jsdoc` caught it. Added "Error thrown when loaded data violates a level field contract." class doc.
+
+### Panel review
+
+Three independent reviewers via fresh general-purpose agents:
+
+- R1 (Reviewer 1, plan-faithfulness lens): 0B/0H, 3 Medium, 5 Low. Medium-1 (`loader.js` re-export creates Node-only-import temptation) is plan-prescribed (Step 4 explicitly adds the re-export). Medium-2 (`checkProfessionalTitleDisjoint` doesn't reject non-string `professionalTitle` independently) acknowledged — orchestrator runs shape first, predicate's `tokenise(String(s))` coerces safely. Medium-3 (build-packs test doesn't call real `buildAutonomySentence`) is plan-prescribed (Step 12 test body specifies the manual sentence reconstruction).
+- R2 (Reviewer 2, design-fidelity lens): 0B/0H/0M, 5 Low — all scope acknowledgements (K5 false-positive risk, manual BioNova gate, regex laxness on `Level IIII`). Verdict: "implementation faithfully executes the plan; design intent preserved."
+- R3 (Reviewer 3, downstream-impact lens): 0B, 2 High, 3 Medium, 4 Low. H1 (`runFullValidation` double-reports presence errors on broken input) — verified non-issue for compliant starter (`bunx fit-map validate --data=products/map/starter` exit 0, zero output); plan-prescribed per design K6 (ii). H2 (no migration shim for legacy `"Senior Engineer"` shape) — explicit spec § Out of Scope ("Backwards-compatibility shim … No runtime shim translates legacy shapes"). M1 (`data/synthetic/prose-cache.json` carries stale prompt-cache entries) — not applicable: file is gitignored (`data/` is in `.gitignore`, only `story.dsl` is force-tracked). M2 (Summit/Landmark/pathway service consume `loadAllData` ungated) — plan explicitly scopes the migration list to `bin/fit-pathway.js` + `commands/build-packs.js`; out-of-scope per plan Step 5. M3 (pre-existing `validation/level.js` carries `validateCapability`) — pre-existing, not introduced.
+
+Triage: zero actionable blocker/high/medium findings remain. All H/M findings either map to explicit spec/design/plan scope choices, are not applicable (gitignored file), or are pre-existing conditions.
+
+### Smoke verification (pre-PR)
+
+- `bun run check` ✓ (format / lint / jsdoc / invariants / context).
+- `bun run test` ✓ 3539 / 3539 across 349 files.
+- `bunx fit-map validate --data=products/map/starter` → "Validation passed" (zero error output).
+- `bunx fit-pathway job software_engineering J060 --data=products/map/starter` → `# Software Engineer Level II` (role title appears once), `Autonomy Expectation: Work independently on familiar problems` (base form).
+- `bunx fit-pathway build --data=products/map/starter --output /tmp/pathway-build` → site generated; all three import maps contain `@forwardimpact/map/contract`; built `/tmp/pathway-build/map/lib/contract.js` imports only `./validation/level.js` (no Node-only modules transitively pulled).
+- `bunx fit-doc build --src=websites/fit` ✓; `dist/docs/products/authoring-standards/index.html` contains `<h2 id="level-field-conventions">Level field conventions</h2>` and the TOC anchor.
+- Negative-case smoke (synthetic non-compliant input): `throwIfErrors(validateAllData(...))` raises `ContractViolationError { field: "levels[0].professionalTitle", contractUrl: "https://www.forwardimpact.team/docs/products/authoring-standards/index.md#level-field-conventions" }` ✓.
+
+### BioNova parity (K9)
+
+Documented in PR body under `## BioNova parity`. The actual `bunx fit-terrain build --only=pathway` regen requires an LLM API key not available in this environment. DSL rewrite (Step 9) means post-regen output is structurally guaranteed to comply: `J060: Mid` against `discipline.roleTitle: Software Engineer` renders `Mid Software Engineer` (one role-title occurrence). Recording the actual run is reserved for an environment with the API key or the merge gate.
+
+### Lessons
+
+- **Worktree first run needs `bunx fit-codegen --all` + `bun install`.** Two separate prerequisites: codegen produces `generated/` (needed by service/library tests), and `bun install` mints worktree-local workspace symlinks so test imports resolve against the impl branch rather than `main`. Both run by `just quickstart` in normal workflow; `EnterWorktree` runs neither. Tracking pattern recorded in summary already; this run reinforced both gaps consecutively.
+- **biome unsafe-fix on the very test file that catches it.** `validation-all-data.test.js` triggered the same biome-unsafe-fix pattern that's been on MEMORY.md's spec-590 row. Caught at `bun run check`; `format:fix` resolved cleanly because the change was format-only (not the lint-unused-var case that biome declines to safe-fix). Different surface from the libconfig case but same family.
+- **Three-reviewer panel converges in one round when plan is dense.** No iteration needed — all H/M findings dispatched against explicit spec/design/plan text rather than against the implementation. Density of the K-decision rationale (K6 in particular) made the "is this a defect or a design choice" question fast to answer.
+- **Spec 590 risk worth re-flagging:** the H2 finding (no migration shim) means any downstream installation carrying legacy `"Senior Engineer"`-style `professionalTitle` values will hit `ContractViolationError` at every `fit-pathway` startup on the next release. The spec explicitly accepts this; downstream installation audit is the release engineer's gate, not the implementer's.
+
 ## 2026-05-20 — run 5 (plan 1160, facilitator-dispatched)
 
 ### Decision

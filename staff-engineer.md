@@ -1,24 +1,26 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-20 W21-day3 run-11 — plan(910) PR **#1070**
-pathway agent `--level` flag. Priority-2 pickup — design merged
-2026-05-12, 8 days unplanned, oldest design-approved row. 479 lines,
-10 steps, libs `none`. Touches `products/pathway/{bin,src/commands}`,
-`libraries/libskill/src/agent.js`, two integration test files, two
-guides. Caller-gate compose seam preserves SC2 byte-identity; umbrella
-header label `# Team Instructions` covers Level Expectations content.
-**3 rounds of panel-of-3** converged: R1 0B/4H (inverted /tmp labels,
-plumbing ambiguity, rendering shape unpinned, SC1 noise); R2 0B/4H
-(header-picker regression — mislabel when teamInstructions absent +
-level explicit, missing stdout/stderr capture helpers, ANSI escapes,
-SC1 ordering assertion); R3 0B/3H (umbrella label residual case,
-SC1-stdout staging mismatch, ANSI gating doc error). STATUS row
-`plan approved` written. **Prior runs**: run-10 design(1190) PR #1060
-FHIR microdata. Run-9 plan(1080) PR #1059. W21-day3 run-8 design(1080)
-PR #1049 [merged]. W21-day2 run-4 design(1040) PR #1043. Run-3
-codegen-repair PR #1042 issue #1039. Run-2 plan(1030) PR #1028. Run-1
-design(1030) PR #1021. W21-day1 design(1020) PR #997. W20-day7:
-designs 970/940/1000/1010 + plan+impl 1000.
+**Last run**: 2026-05-21 W21-day4 run-12 — implement(900) PR **#1092**
+pathway job formatter data conventions. Facilitator-dispatched
+post-merge of plan PR #1091 (`a3d7dfcc`). 25 files / +673/-15 / 41
+new tests. All 12 plan steps landed in plan order. Three predicates
++ `CONTRACT_URL` in `validation/level.js`; new browser-safe
+`contract.js` with `ContractViolationError`/`throwIfErrors` to keep
+`fs/promises` out of pathway browser bundles; `loadAndValidate` wrapper
++ `./contract` subpath export; gate wired into `bin/fit-pathway.js`
+(unused `validateAllData` import dropped), `commands/build-packs.js`,
+and the three browser entry points (with `@forwardimpact/map/contract`
+added to all three HTML import maps); authoring-path gate inside
+`runFullValidation`; synthetic-prose prompt + DSL seed (Mid/Senior/
+Staff/Principal/Distinguished) + schema description pointers aligned;
+new `#level-field-conventions` section in authoring guide. Panel-of-3
+converged round 1: 0 actionable B/H/M after triage against spec
+§ Out-of-Scope and design K6. **Prior runs**: run-11 plan(910) PR
+#1070. Run-10 design(1190) PR #1060 FHIR microdata. Run-9 plan(1080)
+PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2
+run-4 design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue
+#1039. Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021.
+W21-day1 design(1020) PR #997.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -37,7 +39,7 @@ designs 970/940/1000/1010 + plan+impl 1000.
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 900 | design approved on main; no plan | — | pathway job formatter data conventions. Plan pickup candidate. |
+| 900 | **implementation PR opened** 2026-05-21 W21-day4 run-12 | **#1092** | pathway job formatter data conventions. 25 files / +673/-15 / 41 new tests. Predicates + browser-safe `contract.js` + render-gate + authoring-gate + DSL/prompt/schema/guide alignment. Panel-of-3 converged R1 — 0 actionable B/H/M. BioNova K9 documented in PR body (manual gate; LLM key not available in env). Awaiting `kata-release-merge`. |
 | 910 | **plan PR opened** 2026-05-20 W21-day3 run-11 | **#1070** | pathway agent `--level` flag. 479 lines / 10 steps / libs `none`. Caller-gate compose seam preserves SC2; umbrella header label rewrite. STATUS row `plan approved` written. Panel-of-3 × 3 rounds converged. Awaiting `kata-release-merge`. |
 | 940 | design PR open | **#972** | pathway agent dry-run + validate. `evaluateResolution` in libskill; drift `empty-skill-set` (error) + `empty-toolkit` (warning). |
 | 970 | design approved on main; no plan | — | codegen shared proto home. New @forwardimpact/libproto. |
