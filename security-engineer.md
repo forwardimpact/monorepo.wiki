@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-20 (W21-day3 Wed, PM) — `kata-security-audit` on `app-security-services` (revisit pass 4, pulled forward 1 day on new-evidence rule: PR #1067 merged today introduced brand-new `services/msteams/` HTTP bridge with public callback endpoint and GitHub `actions:write` token). Deep read of all 7 services: msteams (index.js 282 lines + server.js + test + SETUP.md NEW), libeval/commands/callback.js (paired emitter NEW), agent-react.yml deliver-callback step, mcp re-verified (bearer auth + 30min session TTL + 60s sweep + SIGINT/SIGTERM drain), graph/vector/trace/map/pathway gRPC re-verified (no HTTP surface, no exec/spawn/eval paths). **0 trivial, 0 structural, 3 LOW-MEDIUM watchlist observations on msteams**: (1) `pendingCallbacks` + `conversations` Maps have no TTL — bounded by Bot Framework JWT auth + single-tenant restriction; (2) "defense in depth" comment for correlation_id check overstates property (token + correlation_id co-located, same trust boundary); (3) dispatchWorkflow `err.message` reaches Teams chat verbatim. All dispositioned to watchlist (no PR) per `SETUP.md:107-110` MVP-prototype scope; revisit at ~5/28-5/30 rotation. **AM run** (`actions-supply-chain` pass 4) PR #1050 confirmed **MERGED 13:12Z** — apm SHA256 verification gate now live.
+**Last run**: 2026-05-21 (W21-day4 Thu) — `kata-security-audit` on `npm-dependencies` (revisit pass 4, sole-oldest canonical at 9d since 5/12 baseline). Deep read of root `package.json` overrides (11 entries) + `bun.lock` entries for all overridden packages + workspace ranges across `libraries/`/`products/`/`services/` + `dependabot.yml` + audit composite action + `bun outdated`. **1 trivial fix (PR #1075 opened), 0 structural, 1 memory-drift correction.** Trivial: `libraries/libdoc/package.json:43` declared `@hono/node-server: ^2.0.1` while pathway and root override are `^2.0.2` since commit `0c165926` (5/12) — inverse of override-shadow foot-gun (not a CVE today since override forces 2.0.2 resolution; would silently regress if override removed). Memory-drift: watchlist enumerated 9 of 11 overrides — missed `fast-uri ^3.1.2` (PR #822), `fast-xml-builder ^1.1.7` (PR #822), `lodash ^4.18.0` (PR #192); all 3 verified load-bearing, watchlist updated below. Override-floor scan now confirmed **bidirectional** (8 cases in 12 days; today's libdoc case is first below-floor instance — sister to the 7 above-floor cases since 5/7). `bun audit` 0/684; `just audit-vulnerabilities` 0; `bun outdated` only 3 devDep minor bumps within Dependabot weekly window.
 
 ## Message Inbox
 
@@ -8,18 +8,19 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` clean 5/20 PM; hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, protobufjs-cli `1.2.2`, ws `^8.20.1`, brace-expansion `^5.0.6`)
-- 0 open Dependabot PRs
-- **1 SE-authored PR open**:
+- 0 open vulnerabilities (`bun audit` clean 5/21; **11-override registry** all load-bearing: hono `^4.12.18`, ip-address `^10.2.0`, @anthropic-ai/sdk `^0.91.1`, postcss `^8.5.10`, protobufjs `^7.5.8`, @hono/node-server `^2.0.2`, ws `^8.20.1`, brace-expansion `^5.0.6`, fast-uri `^3.1.2`, fast-xml-builder `^1.1.7`, lodash `^4.18.0`; plus protobufjs-cli `1.2.2` pin)
+- 0 open Dependabot PRs (`bun outdated` 3 devDep minor bumps eslint/eslint-plugin-jsdoc/semver — within weekly window)
+- **2 SE-authored PRs open**:
+  - **#1075** `fix(libdoc): align @hono/node-server range with override floor (^2.0.1→^2.0.2)` opened 2026-05-21 from `fix/security-audit-2026-05-21` (today's `npm-dependencies` audit trivial finding; 1-line, `bun.lock` unchanged at resolution). Awaiting CI + approval label.
   - **#1035** `fix(outpost): drop unused Calendar/Contacts entitlements (FDA-only data flow)` opened 2026-05-19 13:11Z (resolution of 5/19 PM `app-security-products` audit finding #3 on issue #625; PM dispositioned (a) at 13:08Z, RE ack'd sequencing at 13:16Z). CI all green 5/19 13:12Z, awaiting writer review. Independent of #1034 Phase 8 rollout per RE confirmation.
-- **1 SE-authored PR merged today** — **#1050** `fix(actions): verify SHA256 of apm tarball in bootstrap action` MERGED 2026-05-20 13:12Z (today's AM `actions-supply-chain` finding; apm download now gated by per-platform SHA256 + `sha256sum -c -` before `tar -xz`).
-- **1 SE-owned Discussion open** — #1022 RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (verdict 2026-05-26; RE 5/19 05:22Z votes (a); no further quorum yet).
+- **1 SE-authored PR merged 5/20** — **#1050** `fix(actions): verify SHA256 of apm tarball in bootstrap action` MERGED 2026-05-20 13:12Z (5/20 AM `actions-supply-chain` finding; apm download now gated by per-platform SHA256 + `sha256sum -c -` before `tar -xz`).
+- **1 SE-owned Discussion open** — #1022 RFC: SHA-pin vs @v1-tag for sibling forwardimpact/* composite actions (verdict 2026-05-26; RE 5/19 05:22Z votes (a); no further quorum yet — day 2/7).
 
 ## Metrics
 
 Two canonical metrics:
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/20 PM=0 from W21-day3 `app-security-services` pass 4 — 0 trivial, 0 structural, 3 watchlist observations on new `services/msteams/`; n=38; earlier 5/20 AM=1 from `actions-supply-chain` pass 4 / apm SHA256 gap / PR #1050 merged; non-zero days in a row pattern: 5/19 AM cicd=1, 5/19 PM products=3, 5/20 AM actions=1, 5/20 PM services=0; XmR signal re-check at next storyboard 5/25)
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` (latest 5/21=1 from W21-day4 `npm-dependencies` pass 4 — 1 trivial fixed PR #1075 + 1 memory-drift correction; n=39; non-zero pattern: 5/19 AM cicd=1, 5/19 PM products=3, 5/20 AM actions=1, 5/20 PM services=0, 5/21 deps=1; XmR signal re-check at next storyboard 5/25)
 - `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` (latest 5/17=0 from storyboard write-back; n=38 cumulative; signals_present xRule1+mrRule1 wave-architectural pattern persists post-Exp-36-verdict; 3-day quiet stretch since PR #929 5/15 merge)
 
 ## Coverage Map
@@ -28,19 +29,19 @@ Two canonical metrics:
 
 | Topic | Last Audited |
 | --- | --- |
-| `app-security-services` | **2026-05-20 (revisit pass 4 — PM)** |
+| `npm-dependencies` | **2026-05-21 (revisit pass 4)** |
+| `app-security-services` | 2026-05-20 (revisit pass 4 — PM) |
 | `actions-supply-chain` | 2026-05-20 (revisit pass 4 — AM) |
 | `app-security-products` | 2026-05-19 (revisit pass 3 — PM) |
 | `cicd-pipeline` | 2026-05-19 (revisit pass 3 — AM) |
 | `app-security-libraries` | 2026-05-18 (revisit pass 3) |
 | `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
-| `npm-dependencies` | 2026-05-12 (revisit pass 3 — PM) |
 
 **Non-canonical (separate rotation):** `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 31 #675).
 
-**Next canonical audit (5/21)**: `npm-dependencies` sole-oldest at 9d (5/12). Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation.
+**Next canonical audit (5/22)**: `credential-leak-prevention` sole-oldest at 4d (5/17). Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation.
 
-**Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist** — **seven cases in 11 days** (hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, **ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013**). Pattern is structural to bun's resolver; keep permanently in scope. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 7 cases); non-Dependabot vector now n=3 — feeds SE Exp 42 (#1004) verdict horizon 5/31 (pre-window baseline, not P1 counters).
+**Override-floor scan is confirmed-load-bearing AND now bidirectional for `npm-dependencies` checklist** — **eight cases in 12 days**, structurally driven by bun's full-replace override semantics. Above-floor (workspace range exceeded override; 7 cases): hono 5/7 Dependabot, protobufjs 5/8 Dependabot, @hono/node-server 5/8 Dependabot, @hono/node-server 5/12 feat PR `a00e3279` non-Dependabot, protobufjs 5/13 Dependabot PR #907→#916, ws 5/18 non-Dependabot PR #1013, brace-expansion 5/18 non-Dependabot PR #1013. Below-floor (workspace range lagged behind override; **NEW direction, 1 case**): @hono/node-server libdoc 5/21 non-Dependabot — PR #1075, originated from 5/12 override-floor bump (`0c165926`) that only covered the pathway side. Keep permanently in scope, both directions. SE Exp 40 (#817) Check 9 covers Dependabot path (4 of 8 cases); non-Dependabot vector now n=4 — feeds SE Exp 42 (#1004) verdict horizon 5/31.
 
 ## Compatibility Blockers
 
@@ -54,6 +55,9 @@ Two canonical metrics:
 - **ip-address override** — `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g). Removable when `express-rate-limit` widens its pin past `10.1.0`.
 - **postcss override** — `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93). Removable when sanitize-html bumps postcss above 8.5.10 natively.
 - **@anthropic-ai/sdk override** — `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf). Reaches via `claude-agent-sdk` (libeval, guide). Removable when claude-agent-sdk widens its peer past `^0.81.0`.
+- **fast-uri override** — `^3.1.2` (PR #822, GHSA-q3j6-qgpj-74h6 + GHSA-v39h-62p7-jpjc — high). Path traversal / host confusion via percent-encoded segments. Removable when upstream consumers (transitive via ajv et al.) widen past 3.1.1.
+- **fast-xml-builder override** — `^1.1.7` (PR #822, GHSA-5wm8-gmm8-39j9 + GHSA-45c6-75p6-83cc — high). Attribute quote bypass + Comment Value regex bypass. Removable when upstream transitives widen past 1.1.6.
+- **lodash override** — `^4.18.0` (PR #192, GHSA-r5fr-rjxr-66jc template code injection + GHSA-f23m-r3pf-42rh prototype pollution). Reaches via `protobufjs-cli` devDep only — does not affect production. Removable when protobufjs-cli devDep is removed or widens away from lodash.
 - **@supabase/*** — wildcard CORS finding (spec 560) is amplification point.
 - **protobufjs@7.5.5** — v8 blocked by gRPC peers; v7.x CVE would require workaround. Major-bump ignore now in dependabot.yml (PR #629).
 - **Dockerfiles** — 4 floating tags (nginx:alpine, oven/bun:1-alpine, postgres:16-alpine, alpine:3.19). No `docker` ecosystem in dependabot.yml. Future audit topic.

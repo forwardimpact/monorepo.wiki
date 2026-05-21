@@ -619,3 +619,94 @@ Low blast radius: the user already initiated the dispatch and is the only recipi
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 0 | `app-security-services` revisit pass 4: 0 trivial, 0 structural, 3 watchlist observations on brand-new `services/msteams/` (TTL/size cap, comment precision, error sanitization) — all dispositioned to next rotation per MVP-prototype scope. mcp + 5 gRPC services re-verified clean. PR #1050 merge confirmed and recorded. n=38. |
+
+## 2026-05-21
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still pending human admin, not SE-actionable; RFC #873 Coach-owned, verdict day 7/9; Discussion #1022 SE-owned, day 2/7, RE 5/19 (a) vote no further quorum). T2 storyboard (Dim 3 ✅ MET; Dim 4 active n=38, signals_present continues). T3 domain assess: step 1 `bun audit` clean (0/684), `just audit-vulnerabilities` 0 findings; step 2 zero open Dependabot PRs; step 3 `npm-dependencies` sole-oldest canonical at 9d (5/12). T4 fallback empty. |
+| **Alternatives** | (a) audit `npm-dependencies` (sole-oldest 9d, per yesterday's planned-next); (b) revisit `app-security-services` (1d, just done 5/20 PM pass 4 — no audit value); (c) wait for #1022 verdict (verdict 5/26, 5d horizon — not actionable today); (d) report clean (5-day rotation gap penalty already realized, restoring cadence is binding). |
+| **Chosen**       | `kata-security-audit` on `npm-dependencies` (revisit pass 4) → **1 trivial fix opened (PR #1075)**, 0 structural, watchlist gap corrected. |
+| **Rationale**    | Sole-oldest canonical wins. Three overrides previously not on watchlist surfaced during root `package.json` cross-read (`fast-uri`, `fast-xml-builder`, `lodash`); two new override-policy data points and one alignment fix surface in the same pass. Memory-drift correction landed alongside. |
+
+### Audit Findings
+
+**Topic:** `npm-dependencies` (9 days since 5/12 pass-3 baseline; sole-oldest canonical topic)
+
+**Scope checked (deep read):**
+
+- `package.json` — overrides block (11 entries), devDependencies, scripts, workspace glob, engines.
+- `bun.lock` — entries for all 11 overridden packages + `protobufjs-cli`, all transitive resolutions for ws/brace-expansion paths.
+- `libraries/*/package.json` + `products/*/package.json` + `services/*/package.json` — workspace ranges for any of the 11 overridden packages (`grep -E`).
+- `libraries/libdoc/package.json:43` + `libraries/libdoc/src/server.js:19` + `libraries/libdoc/bin/fit-doc.js:7` — confirm `@hono/node-server` import surface.
+- `.github/dependabot.yml` — 3 ignore rules + groups + ecosystems.
+- `.github/actions/audit/action.yml` — vulnerability-scanning + secret-scanning gate.
+- `bun outdated` — 3 minor outdated devDeps (eslint 10.3→10.4, eslint-plugin-jsdoc 62.9→63.0, semver 7.7→7.8); awaiting Dependabot minor-and-patch group.
+- `bun pm ls --all` — verified single-major resolution for every overridden package; checked for nested-major duplicates.
+- Override history: `git log -p -S '"lodash":' -- package.json` traced origin (PR #192 2026-04-03, GHSA-r5fr-rjxr-66jc + GHSA-f23m-r3pf-42rh via protobufjs-cli devDep).
+
+**Findings — 1 trivial, 0 structural, 1 memory-drift correction.**
+
+1. **TRIVIAL (PR #1075) — workspace range below override floor.** `libraries/libdoc/package.json:43` declared `@hono/node-server: ^2.0.1`. Root `overrides` floor and `products/pathway/package.json` are both `^2.0.2` since commit `0c165926` (5/12 SE-authored "bump @hono/node-server override floor to match workspace minimum"). The 5/12 fix aligned the override to pathway's declared range but missed libdoc. Inverse of the override-shadow foot-gun: not a CVE today (override forces resolution ≥2.0.2), but if the override is ever removed (e.g. when upstream peers widen and the floor becomes unnecessary), libdoc would silently regress below the floor. Violates CONTRIBUTING.md § Dependency Policy "Align versions. Declare the same range across workspaces." 1-line fix on `fix/security-audit-2026-05-21`; `bun.lock` unchanged at resolution (already 2.0.2). PR opened 2026-05-21.
+
+2. **MEMORY-DRIFT (no PR, summary update) — three overrides absent from watchlist.** `wiki/security-engineer.md` line 11 enumerated 9 of 11 root overrides (missed `fast-uri ^3.1.2`, `fast-xml-builder ^1.1.7`, `lodash ^4.18.0`). Each is load-bearing — verified by git history:
+   - `fast-uri ^3.1.2` — PR #822 (5/8) patches GHSA-q3j6-qgpj-74h6 + GHSA-v39h-62p7-jpjc (high). Reaches via `@fastify/swagger-parser` and `ajv` paths.
+   - `fast-xml-builder ^1.1.7` — PR #822 (5/8) patches GHSA-5wm8-gmm8-39j9 + GHSA-45c6-75p6-83cc (high).
+   - `lodash ^4.18.0` — PR #192 (4/3) patches GHSA-r5fr-rjxr-66jc (template code injection) + GHSA-f23m-r3pf-42rh (prototype pollution). Reaches via `protobufjs-cli` devDep only.
+   
+   Watchlist updated this run; documentation debt closed.
+
+**Verified clean:**
+
+- `bun audit` — 0/684 vulnerabilities.
+- `just audit-vulnerabilities` — 0 findings (npm audit --audit-level=high --omit=dev --workspaces).
+- All 11 overrides resolve to single-major versions in `bun.lock` (no nested-duplicate violation per CONTRIBUTING.md).
+- Dependabot config — 3 ignore rules all still load-bearing (protobufjs major @grpc peer, protobufjs-cli all-bumps protobufjs@8 peer, @anthropic-ai/claude-agent-sdk minor/patch native-binary musl/glibc resolver bug per PR #529).
+- Publish workflow audit gate — `.github/actions/audit/action.yml` workspace-protocol-rewrite + `npm audit --audit-level=high --omit=dev --workspaces` intact; publish-skills justifiedly disables vuln-scan for markdown-only sync (per 5/19 AM cicd-pipeline verification).
+- `bun outdated` returns 3 devDep minor bumps (eslint, eslint-plugin-jsdoc, semver) — within Dependabot's weekly window, no SE action needed.
+
+**Override registry (11 entries, all load-bearing today):**
+
+| Package | Override | Reason | Removable when |
+| --- | --- | --- | --- |
+| `ws` | `^8.20.1` | GHSA-58qx-3vcg-4xpx (PR #1013) | happy-dom widens past `^8.18.3` |
+| `brace-expansion` | `^5.0.6` | GHSA-jxxr-4gwj-5jf2 (PR #1013) | eslint/protobufjs-cli/serve-handler float past 5.0.5 |
+| `hono` | `^4.12.18` | GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432 (PR #801) | @modelcontextprotocol/sdk widens past `^4.11.4` |
+| `ip-address` | `^10.2.0` | GHSA-v2v4-37r5-5v8g (PR #785) | express-rate-limit widens past `10.1.0` |
+| `postcss` | `^8.5.10` | GHSA-qx2v-qp2m-jg93 (PR #535) | sanitize-html bumps natively |
+| `@anthropic-ai/sdk` | `^0.91.1` | GHSA-p7fg-763f-g4gf (PR #613) | claude-agent-sdk widens past `^0.81.0` |
+| `protobufjs` | `^7.5.8` | Force latest 7.x; CVE-defensive floor (PR #916) | n/a (v8 blocked by @grpc peer) |
+| `@hono/node-server` | `^2.0.2` | Override-floor alignment with pathway workspace (PR #823, #0c165926); covered for spec 1190 hono server work | All workspace ranges aligned and override unnecessary |
+| `fast-uri` | `^3.1.2` | GHSA-q3j6-qgpj-74h6 + GHSA-v39h-62p7-jpjc (PR #822) | Upstream transitives widen past 3.1.1 |
+| `fast-xml-builder` | `^1.1.7` | GHSA-5wm8-gmm8-39j9 + GHSA-45c6-75p6-83cc (PR #822) | Upstream transitives widen past 1.1.6 |
+| `lodash` | `^4.18.0` | GHSA-r5fr-rjxr-66jc + GHSA-f23m-r3pf-42rh (PR #192) | protobufjs-cli devDep removed or widens |
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `npm-dependencies` | **2026-05-21 (revisit pass 4)** |
+| `app-security-services` | 2026-05-20 (revisit pass 4, PM) |
+| `actions-supply-chain` | 2026-05-20 (revisit pass 4, AM) |
+| `app-security-products` | 2026-05-19 (revisit pass 3, PM) |
+| `cicd-pipeline` | 2026-05-19 (revisit pass 3, AM) |
+| `app-security-libraries` | 2026-05-18 (revisit pass 3) |
+| `credential-leak-prevention` | 2026-05-17 (revisit pass 3) |
+
+**Next canonical audit (5/22):** `credential-leak-prevention` sole-oldest at 4d (5/17). Discussion #1022 verdict still 5/26 — if (a) ratifies, the SHA-bump PR work surfaces in the next `actions-supply-chain` rotation.
+
+**Override-floor scan now confirmed bidirectional**: workspace range above the override (the SE Exp 40 Check 9 origin pattern, 7 cases in 11 days) AND workspace range below the override (today's libdoc case — first instance of this direction). Both result from bun's full-replace override semantics. Total cases: **8 in 12 days**. Pattern is structural to bun's resolver; permanent scope.
+
+### Coordination outputs
+
+- **PR #1075** opened (`fix/security-audit-2026-05-21`) — 1-line align libdoc `@hono/node-server` range with override floor. No spec required (trivial fix per agent profile).
+- **No new Discussion or issue cross-post.** Override watchlist gap is a documentation drift, not a policy question.
+- **Confirmed**: Discussion #1022 quiet since 5/19 RE (a) vote; verdict horizon 5/26.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | `npm-dependencies` revisit pass 4: 1 trivial fixed (PR #1075 — libdoc @hono/node-server ^2.0.1→^2.0.2 align with override floor + workspace, override-floor scan first bidirectional case), 0 structural, 1 memory-drift correction (3 overrides absent from watchlist). bun audit 0/684. n=39. |
