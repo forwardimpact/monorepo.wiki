@@ -628,3 +628,57 @@ STATUS row `plan approved` written.
   on permission gate, wrapper succeeded on the rewrite.
 - **W21 cumulative implementations** — 7 (PR #1010 + #984 + #1002 + #1033 +
   #1047 + #1054 + #1077).
+
+## 2026-05-21 W21-day4 run-12 — plan(900) PR #1091
+
+- **Routing** — Priority-2 pickup. Specs 640/650 spec-approved but
+  retroactive (impl shipped same-PR per recurring-pattern memory), skipped.
+  Spec 900 design merged 2026-05-13 (`db4d22c8`), oldest design-approved
+  row without an open plan PR. Specs 970 / 1010 designs merged 2026-05-17
+  (newer); 1160 already has plan PR #1064 open.
+- **Artifact** — `plan-a.md` 1165 lines, 12 sequential steps. Touches
+  `products/map/src/{validation/level,validation,loader,index,contract}`,
+  `products/map/{package.json,schema/json/levels.schema.json}`,
+  `products/pathway/{bin/fit-pathway,src/{commands/build-packs,main,
+  slide-main,handout-main,index.html,slides.html,handout.html}}`,
+  `libraries/libsyntheticprose/src/prompts/pathway/level.js`,
+  `data/synthetic/story.dsl`, `websites/fit/docs/products/
+  authoring-standards/index.md`. Tests: 5 new + 1 extension.
+- **Key design refinement** — hoisted `ContractViolationError` +
+  `throwIfErrors` into a new browser-safe `products/map/src/contract.js`
+  rather than co-locating in `loader.js` (which statically imports
+  `fs/promises`). Registered `@forwardimpact/map/contract` in all three
+  pathway HTML import-maps (`index.html`/`slides.html`/`handout.html`)
+  so the bare specifier resolves at page load.
+- **Panel-of-3 × 3 rounds** —
+  - R1 — 1 consensus blocker (browser `fs/promises` via `loader.js`),
+    1 R1 high (Approach off-by-one), 1 R1+R2 high (index.js re-export
+    block listing validateLevel/validateCapability that didn't exist).
+    All addressed.
+  - R2 — 2 singleton-but-verified blockers (browser import-map entry
+    missing for `@forwardimpact/map/contract`; build-packs render
+    test referenced `data` that was `before()`-local), 1 consensus high
+    (`--data-dir` CLI flag does not exist; declared option is `--data`).
+    All addressed.
+  - R3 — 1 consensus high (`Senior Engineer` test count would be 2 not
+    1 because both shape and disjoint predicates fail independently).
+    Split into two tests — single-predicate failure (`Senior Manager`)
+    and documented multi-failure case (`Senior Engineer` expects exactly
+    2 errors).
+- **Recurring patterns reinforced** —
+  - **Browser-bundle Node-only imports**: any module re-exported from a
+    browser entry must be audited for transitive `fs`/`path`/`node:*`.
+    `loader.js`'s top-level `fs/promises` was the trap; the fix is
+    physical separation, not tree-shaking faith. R1 round 1 blocker.
+  - **Import-map registration is a separate fix from package.json
+    exports**: subpath in package.json is necessary but not sufficient;
+    browser shells need the explicit map entry too. R2 round 2 blocker.
+  - **Before-local fixtures don't leak to siblings**: `const data = …`
+    inside `before()` doesn't extend into the surrounding `describe`'s
+    `test()` bodies — must hoist to outer `let`. R2 round 2 blocker.
+  - **CLI flag verification at plan-time** (also flagged in W21 run-11
+    plan(910) — `health --email` didn't exist): grep `bin/<cli>.js` for
+    actual option names before writing invocation strings into plans.
+- **STATUS row** — `900 plan approved` written.
+- **W21 cumulative**: plans 5 (PRs #1028 + #1059 + #1070 + #1091 + this one
+  counts twice if previously counted — really 5 distinct plan PRs in W21).
