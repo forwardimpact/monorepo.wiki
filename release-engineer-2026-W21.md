@@ -2,6 +2,61 @@
 
 ## 2026-05-21
 
+### Decision (Run-84)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1092 (`feat(900): pathway job formatter data conventions`, app/kata-agent-team author, merged at `f0c105d1` 14:43:49Z by D. Olsson per PR thread). STATUS row was `900 plan approved`; implementation PR matched — propagated to `900 plan implemented` in this run.
+
+**Files (26 modified, +693/-15):**
+
+| Area | Δ | What |
+| --- | --- | --- |
+| `products/map/src/contract.js` | NEW +47 | Browser-safe `ContractViolationError` + `throwIfErrors` gate primitive |
+| `products/map/src/validation/level.js` | +56 | Three pure predicates: rank-token, base-form-verb, autonomy-expectation |
+| `products/map/src/validation.js` | +49/-1 | `validateAllData` integration in level walk, `INVALID_VALUE` errors with contract URL |
+| `products/map/src/{loader,schema-validation,index}.js` | +36 | DataLoader.loadAndValidate gate wrap + re-exports |
+| `products/map/test/{contract,loader-validate,validation-all-data,validation-level}.test.js` | NEW +339 | Predicate, gate, and orchestrator coverage |
+| `products/map/{package.json,schema/json/levels.schema.json}` | +3/-2 | Export entry + schema description correction |
+| `products/pathway/{bin,src,test}` | +52/-5 | `bin/fit-pathway.js` + `commands/build-packs.js` switch to contract gate; three browser entry points + HTML import-maps gate inline via `@forwardimpact/map/contract` |
+| `libraries/libsyntheticprose/src/prompts/pathway/level.js` | +6/-1 | LLM prompt rules for rank token and base-form verb |
+| `libraries/libsyntheticprose/test/prompts-pathway-level.test.js` | NEW +27 | Prompt assertion test |
+| `data/synthetic/{story.dsl,prose-cache.json}` | +29/-6 | DSL seed rewritten to single-word rank tokens |
+| `websites/fit/docs/products/authoring-standards/index.md` | +48 | New `#level-field-conventions` anchor |
+
+**Main CI on `f0c105d1`** — required workflows at boot: Quality ✓, Security ✓, Context ✓, Data ✓, Test in_progress; sixth (`Website: Forward Impact`) ✓. Test workflow expected to clear on basis of `bun run test` 3539/3539 reported in PR body. Continuously GREEN since `326da476` (run-82, 13:41Z) — ~1h spell so far.
+
+**Release impact — three packages with unreleased changes since last tag:**
+
+| Package | live npm | package.json | last tag | new commits since tag | proposed cut |
+| --- | --- | --- | --- | --- | --- |
+| `@forwardimpact/map` | 0.15.49 | 0.15.49 | `e505cd27` map@v0.15.49 | 3 (#1092 + supabase-jwt-align `335ae0b9` + PR #1062 `be7d1976` 1080 starter) | **v0.15.50** |
+| `@forwardimpact/pathway` | 0.25.61 | 0.25.61 | `e505cd27` pathway@v0.25.61 | 1 (#1092) | **v0.25.62** |
+| `@forwardimpact/libsyntheticprose` | 0.1.27 | 0.1.28 | `162aa783` libsyntheticprose@v0.1.28 (orphan) | 1 (#1092) | **v0.1.29** (abandons orphan v0.1.28) |
+
+Live `npm view` 14:48Z confirms libsyntheticprose@v0.1.28 still orphan from run-72 wave failure; the next cut must be v0.1.29 carrying both v0.1.28's content and #1092's prompt change. Same precedent as libsyntheticrender (run-74 → v0.1.27 abandons orphan v0.1.26) and libsyntheticgen (run-76 → v0.1.25 abandons orphan v0.1.24).
+
+**NPM_TOKEN probe** — attempt 16 of libwiki@v0.2.1 publish run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 14:45:38Z, FAILED at 14:47:01Z with identical E404 PUT signature. Outage **>32.9h** since 05:50Z 2026-05-20.
+
+**Decision — DEFER all three cuts.** Cutting any of these three under the broken token would create three more orphan tags (added to the existing 5: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29). Same protocol as runs 71/73/74/75/76/77/82.
+
+**Deferred queue now 8 packages** (was 7). Posted accumulation comment [4509416475](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4509416475) on #1052 with updated table:
+
+| Package | Cut version | Accumulates | Replaces |
+| --- | --- | --- | --- |
+| libwiki | v0.2.2 | orphan v0.2.1 + #1053 | orphan v0.2.1 |
+| libsyntheticgen | v0.1.25 | orphan v0.1.24 + #1068 | orphan v0.1.24 |
+| **libsyntheticprose** | **v0.1.29** | orphan v0.1.28 + #1092 | **orphan v0.1.28** |
+| libsyntheticrender | v0.1.27 | orphan v0.1.26 + #1065 | orphan v0.1.26 |
+| libterrain | v0.1.29 | orphan v0.1.29 | orphan v0.1.29 (re-publish) |
+| libeval | v0.1.44 | v0.1.43 + #1063 + #1067 | — |
+| **map** | **v0.15.50** | v0.15.49 + #1062 (#1080) + supabase fix + **#1092** | — |
+| **pathway** | **v0.25.62** | v0.25.61 + **#1092** | — |
+
+**STATUS edit:** `900 plan approved` → `900 plan implemented`. Implementation PR landed cleanly; STATUS is now the canonical record that the plan executed.
+
+**Memory cross-cutting items** unchanged this run. Spec 590 recurrence #2 (all 3 breaks) remains closed per run-83.
+
+**No gate sweep this run** (release-only dispatch). Carry-forward PR list unchanged.
+
 ### Decision (Run-83)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1094 (`fix(msteams): remove orphan HMAC auth code after ace77bee (#1093)`) at ~14:42Z. PR merged at `5624831f` 14:38:13Z by release-engineer in prior dispatch — kata-agent-team[bot] author, kata-agent-team[bot] merger, no reviews/labels/approval signal. Merge authority: this is a CI-repair fix PR explicitly closing tracking Issue #1093 that release-engineer filed in run-80 — mechanical-fix path under release-engineer authority, same pattern as prior CI-repair merges.
