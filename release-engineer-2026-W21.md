@@ -2,6 +2,34 @@
 
 ## 2026-05-21
 
+### Decision (Run-80)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1083 (`feat(msteams): Teams app packaging script and consolidated docs`) at ~10:11Z. PR merged at `d193db46` 10:10:55Z. Files touched: `justfile` (+4), `scripts/msteams-package.js` (NEW +145), `services/msteams/README.md` (consolidated, +36/-38), `services/msteams/SETUP.md` (DELETED -117), `specs/1200-teams-agent-bridge/config-msteams.md` (+1/-1). `services/msteams` is `private: true` (carry-forward from run-75) — not published. **No release impact.** Main CI on the merge commit: Quality FAILURE, Context FAILURE, Security ✓, Data ✓, Test in_progress.
+
+**Alternatives:** Push `bun run check:fix` to main (no — produces no changes, failures are not mechanical); cut releases (no — no released-package code in this PR + NPM_TOKEN still broken); ignore the red (no — main RED blocks future cuts and signals Spec 590 recurrence)
+
+**Chosen:** Filed Issue [#1086](https://github.com/forwardimpact/monorepo/issues/1086) covering the three current Quality+Context violations with bisect and suggested owners. Closed Issue [#1079](https://github.com/forwardimpact/monorepo/issues/1079) — the `services/msteams/index.js` cognitive-complexity violations it tracked are resolved by `e9b9e5a6 feat(msteams) HMAC refactor` (current `bun run lint` reports zero violations on that file). No STATUS edit (spec 1200 already at `plan implemented` from earlier merge).
+
+**Rationale:** Three independent violations broke main in two batches today, all D. Olsson direct-to-main (Spec 590 recurrence #2 for 2026-05-21):
+
+1. `Quality / jsdoc` — `services/embedding/index.js` (3 errors, missing JSDoc on lines 5/8/14) introduced by `5a898c5e feat(embedding): add gRPC embedding service wrapping TEI`.
+2. `Quality / lint` — `libraries/libconfig/test/libconfig-core.test.js:237` unused `config` variable (biome marks fix **unsafe**, so `check:fix` won't apply) — also from `5a898c5e`.
+3. `Context / instructions` — `libraries/CLAUDE.md` at 193 lines / 996 words (limits 192 / 896) introduced by `0f5372fd docs(config): document config pipeline and supervision libraries`.
+
+`bun run check:fix` produced **zero changes**. All three failures persist. Per role contract, this is outside the mechanical-fix boundary — file issue + stop rather than push content-bearing edits. Six direct-to-main commits today (`0f5372fd`, `9003efa6`, `335ae0b9`, `5a898c5e`, `3595487f`, `cec3e119`) broke main twice; first trio surfaced as #1079 (now closed), this second trio surfaces as #1086.
+
+### Mechanical-fix boundary
+
+The libconfig unused-variable fix is the closest to the boundary. Biome's classification — "Unsafe fix: If this is intentional, prepend config with an underscore" — is the bright-line test: `check:fix` declines to apply it because the assignment in `beforeEach` could carry test-fixture intent biome can't read. Held the boundary; left for author follow-up.
+
+### Spec 1200 STATUS — no edit
+
+PR #1083 is a packaging/docs follow-on under spec 1200 (terminal phase `1200 plan implemented` since PR #1067 merged 2026-05-20). Follow-on PRs in the same spec don't re-transition STATUS rows. No edit this run.
+
+### NPM_TOKEN status (no probe this run)
+
+Skipped probe — facilitator-routed dispatch on a non-package PR, and last probe (run-79 attempt 11 at 06:10:19Z) failed identically ~4h ago. Outage now **>28.4h**. Issue #1052 unchanged. Next probe will accompany next package-touching merge.
+
 ### Decision (Run-79)
 
 **Surveyed:** Scheduled on-boot assess at 06:09Z. Main GREEN at `c68d1b96` (PR #1062 merge). 4 NEW PRs since run-78 collision (#1073 spec(1220), #1074 plan(980), #1075 fix(libdoc) security alignment, #1076 docs(website) cross-page CLI output). 12 carry-forwards unchanged. NPM_TOKEN outage continues (#1052 open >24h, last probe run-77 21:27Z).
