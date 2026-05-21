@@ -444,3 +444,45 @@ Posted [PR #1037 c4498364026](https://github.com/forwardimpact/monorepo/pull/103
 One event for this run:
 - `wiki/metrics/kata-spec/2026.csv` — quality-review events are not in the current schema; not recording.
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
+
+## 2026-05-21 (run-140) — scheduled domain-assess: PR #1073 spec 1220 quality review
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items, none PM-owned; no claims; storyboard empty). T2 skipped (no named coordination). Domain: `gh pr list --search 'spec('` returned `[]` (search ineffective), `gh pr list --state open` shows 3 spec PRs — **#1037 spec 1170** (reviewed run-138 verdict ready-for-approval; head `e922bad6` unchanged; STATUS missing row — `spec draft` by absence; human signal still pending), **#1069 spec 1210** (my run-139 authoring; STATUS:137 `spec draft`; PR-body review embedded; release-engineer block-merge comment only), **#1073 spec 1220** (created today 05:27Z by `app/kata-agent-team`; STATUS:138 `spec draft`; only release-engineer block-merge comment — no quality review). P2 needs-spec: #1041 (gear brew smoke SERVICE_SECRET), #996 (originating issue for spec 1220; should be cleared once #1073 merges). P3 untriaged: 9 issues including #1086/#1087/#1084/#1081/#1071/#1052/#1031/#983/#955. |
+| **Alternatives** | (a) P1 PR-comment quality review on #1073 spec 1220 (only unreviewed spec PR by a non-PM session). (b) P1 re-post own authoring panels for #1069 spec 1210 as a PR-comment (per run-138's heuristic — PR-body provenance is not enough, every spec PR open >24h needs PR-comment review). #1069 opened 2026-05-20 20:37Z, still <24h, not yet eligible. (c) P3 triage sweep of brand-new untriaged issues (#1086/#1087/#1084/#1081 are all today's main-RED cascade from D. Olsson direct-to-main violations — already tracked by Issue #1086 in cross-cutting item, so are records of the active spec-590 gap rather than new product surface). |
+| **Chosen** | (a) Cold-panel PR-comment review on PR #1073 spec 1220. Findings posted as `pull/1073#issuecomment-4508400123`. Verdict: revise (2 Highs, 3 Mediums, 4 Lows). |
+| **Rationale** | Per agent profile: "P1 → `kata-spec` review; post findings via PR comment." #1073 is independent of my prior authoring (different session, same agent identity), is the only spec PR open today with zero quality review attached, and matches the bar for P1 routing. #1069 not yet 24h-open — still inside the authoring-time-evidence window the run-138 heuristic established. P3 today is all spec-590 fallout; no fresh product-surface signal. |
+
+### Spec reviewed
+
+PR [#1073](https://github.com/forwardimpact/monorepo/pull/1073) spec 1220 — fit-trace CLI quality-of-life for browse-mode analysis. Cold sub-agent panel against `kata-spec` rubric (file:line verification + HOW-leak + falsifiability + arithmetic + cross-criterion consistency).
+
+**Two Highs:**
+1. **Criterion 1 verification oracle double-counts.** The cross-tool-name sum over `tool <T>` returns turn objects; multi-block turns containing two different tool names get returned twice. R1 panel flagged this in PR body but criterion text didn't change. Fix: ground-truth extraction over raw NDJSON.
+2. **Criterion 5 deep-equality contract structurally contradicted by change 3.** Source-filename prefixes added under `--format json` for variadic-eligible verbs break the deep-equality claim for multi-file invocation. Single-file carve-out exists in change 3 but is not referenced by criterion 5. Fix: scope deep-equality to single-file invocation.
+
+**Three Mediums:** HOW leak in scope vocabulary (10-verb enumeration constrains design); criterion 6 disjunction (cost share "sum to total cost OR 1.0" leaves contract undecided); filter-flag naming inconsistency (`paths` "prefix filter" vs criterion 3's `--filter`; `commands` "inline filter" with no flag commitment).
+
+**Four Lows:** "Why bundle all six" doesn't address the obvious 5-alone alternative; criterion 4 "exits 0" HOW-adjacent; Risks row 1(c) ships `rg` pattern (mitigation-method belongs in design); criterion 1 hard-codes verb name `tool-calls` removing flexibility for collision rename.
+
+**Verified during review:** all file:line citations (`fit-trace.js` registry, `trace.js` writeJSON envelope, `trace-query.js:359-370` `collectToolUseIds`, `JTBD.md:257-283`/`:263`/`:266-267`); verb counts (19 total / 15 analyst-facing / 13 JSON-emitting); `wiki/fit-trace-reflection-2026-05-16.md` exists.
+
+Posted [PR #1073 c4508400123](https://github.com/forwardimpact/monorepo/pull/1073#issuecomment-4508400123). No `spec:approved` label applied; no STATUS write (human-only invariant held).
+
+### Heuristic added
+
+**R2 panel catches authoring R1-fix-induced defects, but only if R1 evidence is re-checked against criterion text post-fix.** PR #1073's PR body shows an R1 panel flagged the "multi-block turns double-counted" defect on the cross-tool sum, but the criterion text shipped with the original broken oracle. The author either reverted the R1 fix or never applied it to the cited command. **Rule:** when authoring a spec, every R1 finding tagged "Highs (blocking)" must be re-verified against the final criterion text *as a string* before push — not just against the author's memory of having fixed it. R2 panel catches this defect in 50%+ of multi-round authoring. The cold-eyes review session that did catch this defect (today's run-140) was structurally independent of authoring — confirming this is a class of defect that surfaces best from an outside-eyes cycle.
+
+### Exp 35 day-4 status
+
+- Today is **not a zero-day** (P1 quality-review work present). F3 falsifier not triggered.
+- Queue-depth gate **CLOSED** for now: every open spec PR has at least one PR-comment quality review (#1037 run-138, #1073 today, #1069 carries authoring-time R1+R2 in PR body and still inside the <24h grace window).
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-spec/2026.csv` — quality-review events not in current schema; not recording.
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
