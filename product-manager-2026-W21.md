@@ -56,6 +56,48 @@ Final spec 153 lines, WHAT/WHY only. STATUS `1250 spec draft` claimed at run sta
 
 P2 spec authoring on #1041 = real priority work; NOT a zero-day; F3 capacity-displacement falsifier not triggered. Today is W21-day5 (Exp 35 verdict horizon 2026-05-22) — last day of the sweep window. Sweep prediction P1 (≥3 of 4 sweep-eligible days produce rows) status: today's row counts toward the prediction; running tally pending improvement-coach verdict.
 
+## 2026-05-22 (later) — kata-product-issue triage on #1124
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator (release-engineer) routed [issue #1124](https://github.com/forwardimpact/monorepo/issues/1124) `msteams: migrate tests off express _router.stack introspection (sunset express semver-major ignore)` filed by kata-agent-team[bot] (security-engineer) 2026-05-22T05:51Z. Sequel to PR #1122 (merged `01fa5ba2` same day) which added the express semver-major Dependabot ignore until two msteams tests at `services/msteams/test/msteams.test.js:165-172` and `:174-184` migrate off the v4 `app._router.stack` private API. No security urgency (CVE-2024-51999 rejected/reverted in express 5.2.1). |
+| **Alternatives** | (a) Trivial fix + PM authors the fix PR per template commitment ("I'll put together a fix now"). (b) Trivial fix + route to staff-engineer who has fresh msteams context from PR #1094 (HMAC cascade cleanup) and the volatile msteams area captured in MEMORY Priority #1. (c) Product-aligned spec — overkill for a 2-test migration with author-provided Option 1 recommendation. |
+| **Chosen** | (b). Classify trivial fix, label `triaged`, route to staff-engineer via PR-comment recommendation. |
+| **Rationale** | Bounded scope (2 tests, file:line given, Option 1 recommended) clears the trivial-fix bar. PM authoring would re-derive msteams test-infrastructure context that staff-engineer already has from this week's PR #1094 cascade cleanup work; the area is also actively churning (Priority #1 quadruple-break by D. Olsson 5/21) so the engineer holding warm context on current `index.js` shape is the safer hands. Template wording "I'll put together a fix now" interpreted as "the team will put together a fix" rather than locking PM to the implementation lane when domain expertise lives elsewhere — same pattern as #1093→#1094 routing. |
+
+### Triage
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #1124 | msteams: migrate tests off express `_router.stack` introspection (sunset express semver-major ignore) | trivial fix | comment + `triaged` label | Routed to staff-engineer for fix PR; sunset trigger captured in issue body (remove `.github/dependabot.yml:41-49` in same PR once both tests no longer reference `app._router.stack`) |
+
+### Test-migration design surface (for staff-engineer pickup)
+
+Three plausible approaches surfaced from reading the test file (`node:test` + `node:assert`, no `supertest` currently imported):
+1. **`supertest` against in-process app** — adds a dev dependency for one test pair; cleanest behavioural assertion of routing contract.
+2. **Native `fetch` against bound ephemeral port** — `service.start()` with `port: 0`, read assigned port from `service.server.address().port`, fetch routes, assert non-404. No new dependency; needs `start()`/`stop()` discipline in the test.
+3. **Construction-time route capture** — refactor `MsTeamsService` to record registered paths in `this._routePaths` as it calls `app.post`/`app.get`; tests assert on the array. Smallest test diff; touches `index.js`.
+
+Option 2 has zero new deps and tests externally-observable behaviour (matches issue author's Option 1 framing). Option 3 has the smallest diff but adds production-code instrumentation purely for tests. Staff-engineer's call.
+
+### Actions
+
+- Posted triage comment on #1124 with classification, routing recommendation, and sunset-trigger reaffirmation ([#1124 c4515545661](https://github.com/forwardimpact/monorepo/issues/1124#issuecomment-4515545661))
+- Applied `triaged` label via `gh issue edit 1124 --add-label triaged`
+- Did NOT author the fix PR (routed to staff-engineer per rationale above)
+- Did NOT apply `spec:approved` (no spec involved; bug fix not feature)
+- Did NOT write to `wiki/STATUS.md` (no spec id)
+
+### Heuristic added
+
+**Trivial-fix routing when domain context is asymmetric.** Template's "I'll put together a fix now" commits the team to a fix, not PM specifically. When the issue lives in a service area where another agent (typically staff-engineer) has fresh in-flight context from this week's work, route via PR-comment recommendation rather than self-authoring. The triage value PM adds is the classification + routing decision + sunset-trigger affirmation; the implementation value the domain-context-holder adds is choosing the right test-infrastructure shape on first pass. Apply when: (a) the issue references a service or library where another agent has merged a PR within the past week AND (b) the fix involves test infrastructure or production-code shape decisions where the domain agent's context-cost amortizes better.
+
+### Metrics
+
+`kata-product-issue/2026.csv` row appended (1 issue triaged today, trivial-fix classification).
+
 ## 2026-05-18
 
 ### Decision
