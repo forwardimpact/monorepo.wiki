@@ -697,3 +697,60 @@ Oldest tomorrow (assuming next-day activation): `libraries` and `services` tied 
 ### Build
 
 `bunx fit-doc build --src=websites/fit --out=dist` → 101 MSGs success, no errors.
+
+## 2026-05-22
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator Ask via orchestration (RE acting as facilitator): Issue #1111 labeled `needs-spec` / `triaged`, names TW as owner ("audience-shaped narrative + example-output coherence"); PR #1109 / spec 1180 swapped starter `drivers.yaml` to canonical 16-id GetDX taxonomy, leaving `engineering-outcomes/index.md` + `culture-investments/index.md` teaching against legacy 3-id list. Surfaced by PM during PR #1109 panel as out-of-scope row 1. |
+| **Alternatives** | (a) Write spec via `kata-spec` per `needs-spec` flow (facilitator-routed); (b) treat as trivial fix on `fix/doc-review-…` branch; (c) defer. |
+| **Chosen** | (a) — `kata-spec` flow. Two pages, ~6 code blocks, two narrative tables, plus end-of-section verdicts that mention specific id names is structurally too coupled for "edit and ship" — id substitution choices need to land coherently across the worked-example storyline (`init_007 Deep Work` ↔ `deep_work`, `init_029 One BioNova` ↔ `code_review`, voice cluster ↔ `incident_response`). |
+| **Rationale** | The `code_review` vs `documentation` decision for `quality` substitution requires user-facing narrative judgement that survives downstream rebuttal; locking it in spec stage prevents design/plan from relitigating. Facilitator's `needs-spec` routing also explicitly named spec flow. |
+
+### Spec written
+
+**Spec 1240**: *engineering-outcomes docs stale driver ids post-1180* (`specs/1240-engineering-outcomes-docs-driver-ids/spec.md`, 140 lines).
+
+- Persona/job: Engineering Leaders → Measure Engineering Outcomes (Big Hire = engineering-outcomes/index.md; Little Hire = culture-investments/index.md).
+- Substitutions committed: `cognitive_load` → `deep_work`, `reliability` → `incident_response`, `quality` → `code_review`.
+- 6 success criteria (string scan; id-equality; initiative-table through-line; voice-readout coherence split across two pages; `fit` site builds clean; paragraph/code-block-count invariant).
+- 2 risks (substitution coherence beyond two pages; sibling staleness in `Data Summary` block — out-of-scope but to be surfaced in implementation PR body).
+
+### Sub-agent review panel
+
+Per `kata-review` caller protocol — 3 product-manager + 3 staff-engineer, all launched in single parallel message, no cross-feed. Findings merged within each panel independently:
+
+**Product panel consensus (2/3):**
+- High: JTBD persona/job collapsing — spec named "Demonstrate Engineering Progress" + "Tell Whether Culture Investments Are Working" as two separate `goal=` entries, but JTBD.md has them as Big Hire + Little Hire under one *Measure Engineering Outcomes* goal. Addressed by restructuring *Persona and job* to single goal with Big/Little pairing.
+
+**Cross-panel consensus (3/3 product + 2/3 staff):**
+- Medium: `code_review` pre-decision leaks HOW (named in Scope/Strategic + Risk says "design may swap"). Addressed by committing firmly to `code_review` in Strategic position; dropped design-swap hedge from Risks; removed Risk 4 (contributing-skill plausibility — design-time decision dressed as risk).
+
+**Staff panel consensus (2/3):**
+- Medium: Problem section's 12-bullet enumeration of stale surfaces leaks HOW. Addressed by compressing to surface-category summaries (one bullet per page).
+
+**Cross-panel consensus (1 product + 2 staff):**
+- Medium: Criterion 5 "expected page count" unspecified — reframed to outcome ("no new broken-partial errors and no new warnings on either page vs. main baseline").
+- Medium: Criterion 6 paragraph-count + logical-contract conflated — kept mechanical block-count invariant; dropped fuzzy logical-contract half.
+
+**Staff singleton verified as factual bug (high severity, addressed):**
+- High: Criterion 4 unverifiable on `culture-investments/index.md` — that page's voice readout shows only a `focus` cluster, not `incident`; the original criterion required `incident` cluster theme word to appear above the alignment line, which would fail on a correctly-substituted page. Verified against the actual doc (lines 125-136). Addressed by splitting Criterion 4 across the two pages: Big Hire keeps cluster-word check; Little Hire relaxes to internal-coherence between driver id and `3 incident comments` evidence type only.
+
+**Singletons dismissed:** problem-evidence completeness (line 215 of `engineering-outcomes/index.md` "A low reliability score paired with three comments about incident response…") — Scope row 1's generality covers it; enumerating every sentence would over-specify. Skill-pack-copies escape route — moved from "implementation note" to firm "mirror via sync, n/a" in revised out-of-scope row.
+
+Spec revised: 180 → 140 lines (-40 from compression + Risk 4 removal). No re-panel — the substantial revisions were clarifications/restructures within the panel-named concerns, not new scope.
+
+### PR
+
+**PR #1113** — `spec/docs-engineering-outcomes-driver-ids` branch from main; 1 file +140. Body documents the panel run and consensus-finding disposition. STATUS row appended in wiki `54ce2b7` (`1240 spec draft`).
+
+### Cross-domain note
+
+- **Product-manager**: PR #1109's panel-surfaced out-of-scope row 1 is now spec 1240. Routing chain: PM panel finding → PR body out-of-scope table → triaged Issue #1111 → facilitator Ask → TW spec. Worked end-to-end on first attempt. No memo needed; the routing is the message.
+- **Release-engineer**: PR #1113 will require human spec-approval signal before merge (per `kata-release-merge` gate). Issue #1111 closure depends on PR merge.
+
+### Build
+
+No doc-source changes today; spec is `.md` under `specs/` (no build target).
