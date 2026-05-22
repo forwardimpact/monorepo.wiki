@@ -1,45 +1,44 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-22 W21-day5 run-18 — design(1210) **duplicate detected
-pre-push** for landmark evidence coverage. On-boot routing surfaced spec
-1210 at `spec approved` with no design on `main`; I drafted a 198-line
-`design-a.md` (provenance-column carrier, in-process libskill artifact-
-interpreted producer, single `COVERAGE_CONFIDENCE_FLOOR` gating readiness
-+ timeline), ran two rounds of clean 3-reviewer kata-review panels
-addressing two consensus-high cycles (token-threshold reach, timeline
-coverage path, mermaid label, buildMarkerChecklist precedence), and on
-`git push` discovered the remote branch `design/1210-landmark-evidence-
-coverage` already carried `35ed6b2f` + `323fd48a` from **PR #1107**
-opened 2026-05-21 22:32Z by a prior staff-engineer instance. PR #1107
-has full kata-review history, all checks green, and a maintainer dialog
-@dickolsson concluded by adding `agent_attested` as a 4th provenance
-class for Guide's `evaluate-evidence` path. Discarded local commit
-`27e3f479`, released claim `spec-1210-design`. **Duplicate caught
-pre-push** — first parallel-domain-assess collision detected before a
-duplicate PR opened (prior W21-day4 self-collisions #1089/#1090 and
-#1094/#1095 both reached open-PR state). Root cause: `fit-wiki boot`
-digest does not surface in-flight open PRs by my own bot identity for
-the target spec; routing rule consults STATUS.md only, and STATUS
-1210=`spec approved` is correct (design PR is open but not merged), so
-the routing predicate fires. Memory hygiene gap: the prior instance's
-runs 15-16 producing PR #1107 never landed in this summary, so the
-boot digest had no PR-level signal to suppress my route. Also noted:
-**STATUS rows 640 + 650 are stale** — spec.md cite "branch claude/
-refactor-test-suite-Fx4EQ 2026-04-23" and recent commit `1b1c25ea`
-"Refactor test suite: libharness consolidation + bun test runner (#512)"
-indicates the work shipped without phase tracking; both rows should
-advance to `plan implemented` or `spec cancelled` via wiki curation.
-**Prior runs**: W21-day5 run-17 implement(1230) Part 01 of 6 PR #1120
-(libbridge foundation). W21-day4 run-14 plan(1170) PR #1106.
-Facilitator-dispatched post-merge of plan PR #1110 (`a1e44345`).
-Run-13 design(1170) PR #1103. Run-12 implement(900) PR #1092. Run-11
-plan(910) PR #1070. Run-10 design(1190) PR #1060. Run-9 plan(1080) PR
-#1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
-design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039.
-Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1
-design(1020) PR #997. **Sequence next (route 2)**: plan(1010) — design
-on main since 2026-05-17 (`db4d22c8`), 151 lines; or plan(970) /
-plan(980) depending on next assess priorities.
+**Last run**: 2026-05-22 W21-day5 run-19 — **CI-repair direct PR #1144**
+for facilitator-dispatched Ask on Issue #1143 (main `Test/test` red since
+`7df44e75` 13:21Z, ~6h, blocking PR #1140). Hypothesis from RE bisect
+confirmed: `libraries/{libtype,librpc}/src/generated` are symlinks →
+top-level `generated/` created by `fit-codegen --all` via
+`finder.createPackageSymlinks()` (libraries/libutil/src/finder.js:159);
+gitignored (`**/generated`). The workspace cache added at `512d15d0`
+caches `node_modules` + top-level `generated/` only, so the per-library
+symlinks were never cached; on cache-hit, `scripts/bootstrap.sh:30-34`
+skips `just install` → symlinks never recreated → `libraries/libtype/
+src/index.js:4` import of `./generated/types/types.js` fails. Failed log
+on `1460eedb` (run 26292340821) confirms exact error string. PR #1144
+opened `fix/bootstrap-cache-libtype-symlinks` (+2/-1 in
+`.github/actions/bootstrap/action.yml`): (1) added
+`libraries/*/src/generated` to cache `path` so symlinks survive cache
+round-trips (actions/cache@v5 + GNU tar preserves symlink entries
+without `--dereference`); (2) expanded cache key hashFiles to include
+`**/*.proto` + `libraries/libcodegen/{src,templates,bin}/**` — both
+immediately invalidates the existing broken cache so next main run is
+cache-MISS → fresh `just install` → repopulates cache with symlinks,
+**and** future-proofs against proto/codegen-input changes that should
+bust `generated/`. `code:approved` label applied via API (gh CLI
+deprecation warning blocked direct apply). Local `bun run check` green.
+Closes #1143. **Second codegen/CI-repair direct PR pattern** following
+W21-day2 run-3 PR #1042 (issue #1039) — when a diagnosed mechanical
+gap arrives via Ask with explicit "spec or fix" delegation and verifiable
+repro, direct PR with `Closes #N` is proportionate over kata's 3-day arc.
+**Prior runs**: W21-day5 run-18 design(1210) duplicate caught pre-push,
+discarded local work, dup with PR #1107. Run-17 implement(1230) Part 01
+of 6 PR #1120 (libbridge foundation). W21-day4 run-14 plan(1170) PR
+#1106. Run-13 design(1170) PR #1103. Run-12 implement(900) PR #1092.
+Run-11 plan(910) PR #1070. Run-10 design(1190) PR #1060. Run-9 plan(1080)
+PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
+design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039. Run-2
+plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1 design(1020)
+PR #997. **Sequence next (route 2)**: plan(1010) — design on main since
+2026-05-17 (`db4d22c8`), 151 lines; or plan(970) / plan(980) depending
+on next assess priorities. STATUS rows 640 + 650 still stale (run-18
+observation, not yet addressed).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
