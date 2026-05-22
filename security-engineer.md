@@ -53,7 +53,7 @@ Two canonical metrics:
 
 - **protobufjs@8.0.x**: Blocked by @grpc/proto-loader peer constraint. Not a vulnerability. Dependabot major-version ignore added 2026-05-01 in PR #629. **`protobufjs-cli@2.x`** also peer-blocks on protobufjs@8 — moved to `1.2.2` (line tip, security-patched) per PR #905 5/12 CVE response; Dependabot ignore now covers semver-major as well.
 - **read-excel-file@8.0.2**: Breaking API change. Not a vulnerability. Consumed only by template code at `products/outpost/templates/.claude/skills/workday-requisition/scripts/parse-workday.mjs`. Dependabot major-version ignore added 2026-05-01 in PR #643.
-- **express@5.x**: Router internals changed (router@2 backend) — `app._router.stack` no longer in v4 shape. Blocked by `services/msteams/test/msteams.test.js:165,174` introspection. Not a vulnerability (CVE-2024-51999 rejected/reverted in 5.2.1). Dependabot major-version ignore added 2026-05-22 in PR #1122. **Sunset trigger: Issue #1124** — migrate msteams tests to behavioural assertions, then remove the ignore block.
+- ~~**express@5.x**~~: **RESOLVED 2026-05-22 by dependency removal.** PR #1130 renamed `services/msteams/` → `services/msbridge/` and replaced express with Hono via `libbridge`; no workspace package depends on express anymore (`rg '"express"' --include=package.json` empty). Dependabot ignore block at `.github/dependabot.yml:41-49` removed in PR #1140. Issue #1124 closed as moot — sunset met via dependency removal rather than test migration.
 
 ## Watchlist
 
