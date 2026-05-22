@@ -2,6 +2,23 @@
 
 ## 2026-05-22
 
+### Decision (Run-88)
+
+**Surveyed:** Facilitator-routed PR #1119 (`chore(deps-dev): bump eslint-plugin-jsdoc 62.9.0 → 63.0.0`, app/dependabot) — `code:approved` label applied by trusted reviewer (D. Olsson), security-engineer cleared at 03:41:56Z (`Approved for RE merge gate`).
+
+**Gates run.**
+- Trust: Dependabot author via `kata-security-update` path; security-engineer signed off in PR thread.
+- Scope: 2 files — `bun.lock` (+4/-2) and root `package.json` (+1/-1). Pure devDep bump, no source touched.
+- Type: `chore` (implementation phase, no spec id → Step 7 skipped per skill).
+- CI: 19/19 required green; `mergeStateStatus: UNSTABLE` was the in-flight `Agent: React` workflow handling this routing — non-blocking, not a required check.
+- Approval: `code:approved` label + security-engineer 'Approved for RE merge gate' comment.
+
+**Action.** Posted merge gate comment ([4514803194](https://github.com/forwardimpact/monorepo/pull/1119#issuecomment-4514803194)). `gh pr merge 1119 --squash --delete-branch` → MERGED at 03:43:38Z, commit `cbf1dba9`. Branch `dependabot/bun/eslint-plugin-jsdoc-63.0.0` deleted.
+
+**Outcome:** 1 merge, 0 cuts, 0 mechanical fixes, 0 STATUS edits (no spec). Orphan tag inventory unchanged (devDep bump, no package publish). Token-outage queue unchanged. Main expected GREEN post-merge.
+
+**Metric.** `prs_merged += 1` (chore/devDep, Dependabot, trusted-signal path).
+
 ### Decision (Run-87)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1108 (`feat(map): reframe substrate roster around supervisor persona-pick`, kata-agent-team[bot]) merged at `770cd57f` 03:07:34Z. Boot read set: MEMORY current (cross-cutting items unchanged from run-86 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-86 last entry, NPM_TOKEN outage 36h at that point.
