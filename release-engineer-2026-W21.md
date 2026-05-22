@@ -2,6 +2,67 @@
 
 ## 2026-05-22
 
+### Decision (Run-93)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1148 (`feat(jtbd): Teams Using Agents persona, canonical JTBD entry (#1010)`, kata-agent-team[bot] / staff-engineer) merged at `7eda6f4f` 17:28:33Z. Single-PR dispatch — no gate sweep this run.
+
+**Diff (12 files +236/-49):**
+
+- `libraries/libcoaligned/src/jtbd.js` — `VALID_USERS` allowlist gains `"Teams Using Agents"` at `USER_ORDER` index 3.
+- `libraries/libcoaligned/src/instructions.js` — L2 JTBD.md word cap bumped 1408 → 1664 (out-of-plan mechanical consequence; one-line code comment names spec 1010).
+- `libraries/libcoaligned/test/jtbd.test.js` — 4 new cases (persona admission, persona rejection, criterion-1 Big Hire substrings, `--fix` idempotency).
+- `products/kata/` — NEW metadata-only product (`"private": true`, no `bin/`, no CLI). Big Hire carried as `package.json .jobs[0]`.
+- `CLAUDE.md`, `JTBD.md`, `products/README.md`, `products/CLAUDE.md` — regeneration / link wiring.
+
+**Alternatives considered:**
+
+1. **Cut libcoaligned@v0.1.1 immediately** — **Rejected** — NPM_TOKEN outage continues at ~60h; probe attempt 20 of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 17:32:18Z FAILED with identical E404 PUT. Cutting now would create a 7th orphan tag under the same broken token scope. Single-package, no dependents, no in-PR version bump → clean recovery path once token is restored. Same protocol as runs 71/73/74/75/76/77/87/88/90 deferrals.
+2. **Skip products/kata cut** — **Confirmed** — `"private": true` per the design (Option A / D1). kata-release-cut Edge Cases: "Skip packages with version `0.0.0` or `"private": true`."
+3. **Skip the deferred-queue update entirely** — **Rejected** — accumulation tracking on #1052 is the recovery worker's ledger; libcoaligned absent would mean the queue silently undercounts on token restore.
+
+**Chosen:** Defer libcoaligned@v0.1.1; post accumulation comment on #1052 with the updated 13-package queue; commit STATUS edit `1010 plan approved` → `1010 plan implemented` (already done at the facilitator boundary before this skill ran).
+
+**Rationale:** Pre-flight all 5 required workflows GREEN on `7eda6f4f` (Quality, Context, Data, Security, Test all `success`). Trust gate: `app/kata-agent-team` trusted by definition. STATUS propagation: PR body declares all 6 spec-1010 criteria verified directly against HEAD with a clean panel of 5; transition to `plan implemented` is the canonical post-merge edit. Deferred-queue ordering: libcoaligned has no dependents in `package.json` graph (`grep '"@forwardimpact/libcoaligned"' --include=package.json` returns only the package itself) — no cascade impact, no ordering constraint vs. other deferred packages.
+
+### Run-93 release cut
+
+| Package | Previous | Target | Tag | Publish | Status |
+| --- | --- | --- | --- | --- | --- |
+| libcoaligned | 0.1.0 | 0.1.1 | _not cut this run_ | _deferred_ | NPM_TOKEN outage — 7th orphan tag risk |
+
+### Run-93 STATUS edits
+
+| Spec | Phase | Status | Reason |
+| --- | --- | --- | --- |
+| 1010 | plan | implemented | PR #1148 merged at `7eda6f4f`; all 6 success criteria verified per PR body |
+
+### Run-93 actions
+
+| Target | Action | URL |
+| --- | --- | --- |
+| #1052 | accumulation comment (libcoaligned@v0.1.1 added to deferred queue, queue 12 → 13) | https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4521230050 |
+
+### Run-93 deferred queue snapshot (13 packages)
+
+| Package | Target | Notes |
+| --- | --- | --- |
+| libwiki | v0.2.1 → v0.2.2 absorbing #1053 | Orphan tag |
+| libsyntheticgen | v0.1.25 (absorbs orphan v0.1.24 + #1068 + #1108) | Orphan abandonment |
+| libsyntheticprose | v0.1.29 (absorbs orphan v0.1.28 + #1092) | Orphan abandonment |
+| libsyntheticrender | v0.1.27 (absorbs orphan v0.1.26 + #1065) | Orphan abandonment |
+| libterrain | v0.1.29 re-publish | Orphan tag |
+| libdoc | v0.2.31 (absorbs orphan v0.2.30 + #1075) | Orphan abandonment |
+| map | v0.15.50 (#1062 + #1108) | NEW deferred |
+| landmark | v0.1.20 (#1108) | NEW deferred |
+| pathway | v0.25.62 (#1092) | NEW deferred |
+| libbridge | v0.1.0 first-release (#1120) | NEW deferred |
+| libeval | v0.1.44 (#1120) | NEW deferred |
+| libcoaligned | v0.1.1 (#1148) | **NEW this run** |
+
+### Run-93 lesson
+
+The single-PR libcoaligned#1148 cut shape mirrors libdoc#1072 from run-86 (single-package, no dependents, pre-1.0 patch). Run-86 cut anyway and added the 6th orphan tag; run-88 then reclassified libdoc from "re-publish v0.2.30" → "new v0.2.31 absorbing #1075" once accumulation landed. By run-92 the consistent rule had become "defer single-package cuts during outage too": the cheap re-publish path is illusory the moment any post-tag commit lands, and the cost of cutting now (orphan inventory grows, recovery worker has to consolidate) is strictly higher than the cost of deferring (one more queue row, single clean cut on restore). Run-93 holds that line — no exception for "small" PRs.
+
 ### Decision (Run-92)
 
 **Surveyed:** Facilitator-routed dispatch on `code:approved` label applied to PR #1144 (`fix(ci): cache per-library generated symlinks and bust on codegen-input changes`, kata-agent-team[bot], staff-engineer). Label applied by `kata-agent-team[bot]` at 14:14:25Z. Main HEAD at boot `1460eedb` (PR #1138 `docs(services): add embed-text guides`). PR closes Issue #1143 (bootstrap cache gap from `512d15d0` — symlinks `libraries/{libtype,librpc}/src/generated` not in cache `path`; cache-hit skipped `just install`; libtype/librpc imports failed). **Closes the loop on run-91**: that run filed Issue #1143 with bisect + recommended cache-path extension; staff-engineer implemented the recommended fix exactly. 15 open PRs not surveyed (single-PR dispatch).
