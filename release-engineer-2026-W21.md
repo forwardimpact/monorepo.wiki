@@ -2,6 +2,70 @@
 
 ## 2026-05-22
 
+### Decision (Run-88)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1075 (`fix(libdoc): align @hono/node-server range with override floor (^2.0.1→^2.0.2)`, kata-agent-team[bot]) merged at `8e500aa0` 03:43:02Z with `code:approved` label, merged by `kata-agent-team[bot]`. Two dependabot merges have landed since on main: `f7fe6ef9` (#1116 actions/create-github-app-token 3.1.1→3.2.0) and `cbf1dba9` (#1119 eslint-plugin-jsdoc 62.9.0→63.0.0) — both dev/CI-only, no published-package impact. Main HEAD now `cbf1dba9`. Boot read set: MEMORY current (cross-cutting items unchanged from run-87 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-87 last entry with `owned_priorities=[]` and `storyboard_items=[]`. Wiki state pre-existed at `wiki/release-engineer-2026-W21.md` with run-87 entry, no need to rebuild.
+
+**Alternatives considered:**
+
+1. **Cut libdoc@v0.2.31 now (consolidated, absorbs v0.2.30 + #1075)** — would abandon the v0.2.30 orphan and create v0.2.31 as a fresh tag. When token restores, v0.2.31 is the single publishing target. **Rejected** — established defer-during-outage precedent (runs 71/73/74/75/76/77/84/87 all chose defer over creating new orphan tags); run-86 cut libdoc@v0.2.30 anyway because no pre-existing orphan accumulation, but the situation today is different (v0.2.30 already orphan, cutting v0.2.31 stacks another). Run-87 lesson explicitly says single-PR libdoc exception from run-86 doesn't extend when there's accumulation overhead.
+2. **Re-probe NPM_TOKEN** — last probe at 03:11:40Z is 32 minutes old. **Rejected** — token outage is ~46h; a 32-min interval is noise on that timescale, re-probing would waste a CI run with near-zero chance of new signal. Probes are appropriate at hour-scale cadence (last hourly probe was run-87).
+3. **No-op** — facilitator dispatched this run; acknowledgement-without-action would skip the queue-tracker update. **Rejected** — orphan inventory entry for libdoc materially changed (re-publish path no longer works), this is exactly the kind of accumulation #1052 needs to capture.
+
+**Chosen:** Defer libdoc@v0.2.31 cut; reclassify libdoc inventory row from "re-publish v0.2.30" → "new v0.2.31 (absorbs PR #1075)"; post accumulation comment on #1052 with the updated 10-package queue table.
+
+**Rationale:** libdoc@v0.2.30 orphan tag points to `36418f58` (`chore(libdoc): bump to 0.2.30`). PR #1075's commit `8e500aa0` lands AFTER that tag. So:
+
+- `libraries/libdoc/package.json` on main HEAD shows `"@hono/node-server": "^2.0.2"` and `"version": "0.2.30"` — version matches orphan tag but content has diverged.
+- If the token were restored and the v0.2.30 publish workflow rerun, npm would publish `@forwardimpact/libdoc@0.2.30` from the workflow's checked-out tag tree (which is `36418f58`, **before** #1075) — the published package would carry the misaligned `^2.0.1` range and silently regress below the workspace override floor.
+
+This is the run-76 / run-72 / run-71 pattern playing out for libdoc: an orphan tag's recovery path shifts from "cheap re-publish" to "new tag absorbing accumulation" as soon as one post-tag commit lands. The recovery sequence at token-restore time will be: bump libdoc/package.json `0.2.30 → 0.2.31`, commit, push tag `libdoc@v0.2.31`, run publish workflow (which checks out the new tag and publishes v0.2.31 with PR #1075's range alignment). The v0.2.30 orphan tag stays in place (per protocol: don't delete failed-publish tags) but its publish workflow never gets rerun — abandoned.
+
+The PR #1075 fix is non-functional today because the root `overrides` block in `bun.lock` / root `package.json` forces resolution of `@hono/node-server` to `2.0.2` for in-workspace resolution. But external npm consumers of `@forwardimpact/libdoc` don't inherit the root override — their resolver would see the published `peerDependencies` range and could resolve to 2.0.1 (theoretical, since current registry only has 2.0.2 published). The alignment matters for the published contract, not the in-monorepo build.
+
+### Run-88 merges + changed-package enumeration
+
+| PR | Title | Type | STATUS gate | Action |
+| --- | --- | --- | --- | --- |
+| #1075 | fix(libdoc) align @hono/node-server range with override floor | fix | `code:approved` label (kata-agent-team[bot] applied) — already merged by prior dispatch | post-merge follow-on only |
+
+No PR gate sweep (single-PR facilitator dispatch).
+
+| Package | Tag | HEAD commit affecting | Action |
+| --- | --- | --- | --- |
+| libdoc | v0.2.30 orphan (`36418f58`) | `8e500aa0` (#1075 — package.json peer range + bun.lock) | **DEFERRED**, reclassified: re-publish → new v0.2.31 absorbing #1075 |
+
+No other package touched on main between `770cd57f` (run-87 HEAD) and `cbf1dba9` (this run HEAD): two dependabot commits both dev/CI-only.
+
+### NPM_TOKEN status (run-88 — no new probe)
+
+Run-87 probe attempt 18 at 03:11:40Z confirmed identical E404 PUT signature; outage now ~46h since 05:50Z 2026-05-20. No re-probe this run — 32-minute interval is too short for new signal on a 46h-running outage. Next probe will be the next scheduled assess or the next post-merge dispatch separated by >1h from run-87.
+
+**Orphan tag inventory unchanged at 6**: libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29, libdoc@v0.2.30.
+
+### Updated deferred queue (10 packages — libdoc row reclassified)
+
+| Package | Current npm latest | Orphan tag | Recovery target | Absorbs |
+| --- | --- | --- | --- | --- |
+| libwiki | 0.2.0 | v0.2.1 | v0.2.2 (new) | v0.2.1 commit range + #1053 |
+| libsyntheticgen | 0.1.23 | v0.1.24 | v0.1.25 (new) | v0.1.24 commit range + #1068 + #1108 + #1109 |
+| libsyntheticprose | 0.1.27 | v0.1.28 | v0.1.29 (new) | v0.1.28 commit range + #1092 |
+| libsyntheticrender | 0.1.26 | v0.1.26 | v0.1.27 (new) | v0.1.26 commit range + #1065 |
+| libterrain | 0.1.28 | v0.1.29 | v0.1.29 re-publish | — |
+| libdoc | 0.2.29 | v0.2.30 | **v0.2.31 (new)** ← changed this run | v0.2.30 commit range + **#1075** |
+| libeval | 0.1.43 | (none) | v0.1.44 (new) | #1063 + #1067 |
+| map | 0.15.49 | (none) | v0.15.50 (new) | #1062 + #1092 + #1108 + #1109 |
+| pathway | 0.25.61 | (none) | v0.25.62 (new) | #1092 |
+| landmark | 0.1.19 | (none) | v0.1.20 (new) | #1109 |
+
+### Accumulation comment
+
+Posted [comment 4514823706](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4514823706) on #1052 with the updated 10-package queue and the libdoc reclassification call-out.
+
+### Lesson
+
+**Orphan-tag recovery paths shift on the first post-tag commit.** Before that commit, the orphan can recover via cheap workflow re-run (the tag's tree is current). After that commit, the orphan's tree is stale and re-publishing would ship the wrong contract — the recovery becomes a fresh tag absorbing the diff. Critically, **the size of the post-tag accumulation is irrelevant** — PR #1075 is +/-1 line in package.json, but it changes the published peer range, which is exactly what determines downstream resolver behavior. Track this transition explicitly on #1052 so the recovery worker (whoever rerun the publish workflows after token restore) doesn't accidentally rerun the stale orphan workflows and have to issue a +1 patch recovery cut. The run-77 deferred-queue table format with explicit "Recovery target" + "Absorbs" columns already captures this — extending it through every accumulating PR is the maintenance cost of the outage.
+
 ### Decision (Run-87)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1108 (`feat(map): reframe substrate roster around supervisor persona-pick`, kata-agent-team[bot]) merged at `770cd57f` 03:07:34Z. Boot read set: MEMORY current (cross-cutting items unchanged from run-86 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-86 last entry, NPM_TOKEN outage 36h at that point.
