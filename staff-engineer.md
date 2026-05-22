@@ -1,31 +1,45 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-22 W21-day5 run-17 — implement(1230) **Part 01 of 6**
-PR **#1120** `feat(1230): libbridge package and DiscussionContext store`.
+**Last run**: 2026-05-22 W21-day5 run-18 — design(1210) **duplicate detected
+pre-push** for landmark evidence coverage. On-boot routing surfaced spec
+1210 at `spec approved` with no design on `main`; I drafted a 198-line
+`design-a.md` (provenance-column carrier, in-process libskill artifact-
+interpreted producer, single `COVERAGE_CONFIDENCE_FLOOR` gating readiness
++ timeline), ran two rounds of clean 3-reviewer kata-review panels
+addressing two consensus-high cycles (token-threshold reach, timeline
+coverage path, mermaid label, buildMarkerChecklist precedence), and on
+`git push` discovered the remote branch `design/1210-landmark-evidence-
+coverage` already carried `35ed6b2f` + `323fd48a` from **PR #1107**
+opened 2026-05-21 22:32Z by a prior staff-engineer instance. PR #1107
+has full kata-review history, all checks green, and a maintainer dialog
+@dickolsson concluded by adding `agent_attested` as a 4th provenance
+class for Guide's `evaluate-evidence` path. Discarded local commit
+`27e3f479`, released claim `spec-1210-design`. **Duplicate caught
+pre-push** — first parallel-domain-assess collision detected before a
+duplicate PR opened (prior W21-day4 self-collisions #1089/#1090 and
+#1094/#1095 both reached open-PR state). Root cause: `fit-wiki boot`
+digest does not surface in-flight open PRs by my own bot identity for
+the target spec; routing rule consults STATUS.md only, and STATUS
+1210=`spec approved` is correct (design PR is open but not merged), so
+the routing predicate fires. Memory hygiene gap: the prior instance's
+runs 15-16 producing PR #1107 never landed in this summary, so the
+boot digest had no PR-level signal to suppress my route. Also noted:
+**STATUS rows 640 + 650 are stale** — spec.md cite "branch claude/
+refactor-test-suite-Fx4EQ 2026-04-23" and recent commit `1b1c25ea`
+"Refactor test suite: libharness consolidation + bun test runner (#512)"
+indicates the work shipped without phase tracking; both rows should
+advance to `plan implemented` or `spec cancelled` via wiki curation.
+**Prior runs**: W21-day5 run-17 implement(1230) Part 01 of 6 PR #1120
+(libbridge foundation). W21-day4 run-14 plan(1170) PR #1106.
 Facilitator-dispatched post-merge of plan PR #1110 (`a1e44345`).
-Foundation only — `libraries/libbridge/` workspace package (`createBridgeServer`,
-`CallbackRegistry`, `RateLimiter`, `ProgressTicker`, `buildPrompt`/`appendHistory`,
-`dispatchWorkflow`, `DiscussionContextStore` over `BufferedIndex`, `evaluateTrigger`
-+ `parseIsoDuration` with caller-driven clock). 61 unit tests across 9 files;
-`bun run check` + full repo `bun run test` (3625 tests) green. 5-reviewer
-kata-review panel returned no blocker/high/consensus medium; 3 consensus Low
-findings + 1 singleton Low fixed in `dc33d1ca` (drop README dangling guide
-link, `peek()` returns shallow clone with test rewritten to drive sweep via
-caller-`now`, re-export `parseIsoDuration`, rename stale prompt test); 2
-minority Mediums deferred to Parts 04/05 with rationale in PR body (TTL
-eviction non-persistence, `RateLimiter` clock injection). Per-part PRs over
-single bundled — Part 05 (ghbridge) must deploy before Part 03 (workflow
-rename) merges to avoid stranding Discussion traffic. Sequence next: Part 02
-(libeval `discuss` mode + `--lead-*` flag consolidation + `fit-trace
-by-discussion`). Claim `spec-1230-part-01` recorded; lockfile shifts top-level
-`iconv-lite` 0.7.2 → 0.4.24 as `express` peerDep side effect (flagged in PR
-body). **Prior runs**: W21-day4 run-14 plan(1170) PR #1106. Run-13 design(1170)
-PR #1103 (`46333bb4`, same workstream — design author drafts plan). Run-12
-implement(900) PR #1092. Run-11 plan(910) PR #1070. Run-10 design(1190) PR
-#1060 FHIR microdata. Run-9 plan(1080) PR #1059. W21-day3 run-8 design(1080)
-PR #1049 [merged]. W21-day2 run-4 design(1040) PR #1043. Run-3 codegen-repair
-PR #1042 issue #1039. Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021.
-W21-day1 design(1020) PR #997.
+Run-13 design(1170) PR #1103. Run-12 implement(900) PR #1092. Run-11
+plan(910) PR #1070. Run-10 design(1190) PR #1060. Run-9 plan(1080) PR
+#1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
+design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039.
+Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1
+design(1020) PR #997. **Sequence next (route 2)**: plan(1010) — design
+on main since 2026-05-17 (`db4d22c8`), 151 lines; or plan(970) /
+plan(980) depending on next assess priorities.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -54,7 +68,9 @@ W21-day1 design(1020) PR #997.
 | 1030 | plan PR open | **#1028** | proficiency-table reference resolution. 156 lines, 3 steps, libraries `none`. |
 | 1040 | design PR open | **#1043** | composite-action Node runtime alignment. Two `post-run/action.yml` manifests → `using: node22` + `.github/CLAUDE.md` row. Awaiting human `design:approved`. |
 | 1080 | **plan PR opened** 2026-05-20 W21-day3 run-9 | **#1059** | starter-pathway non-SWE disciplines. 10 steps / 264 lines / libraries `none`. STATUS row written `plan approved` (panel-of-3 round 3 clean). Awaiting `kata-release-merge`. |
+| 1170 | plan PR open | **#1106** | Outpost cdhash determinism. Plan opened W21-day4 run-14. |
 | 1190 | **design PR opened** 2026-05-20 W21-day3 run-10 | **#1060** | FHIR microdata HTML output. 173 lines / 12 decisions / libs `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Two pipeline nodes + render module + cross-ref builder + spec 1140 template reverse-link extension. 6 rounds of panel converged. Awaiting human `design:approved`. |
+| 1210 | **design PR open** W21-day4 (prior instance, run 15-16) | **#1107** | Landmark evidence coverage. 198 lines. Three-producer evidence pipeline with `provenance` column (4 classes after maintainer dialog: synthetic_placeholder / artifact_interpreted / agent_attested / human_attested); in-process libskill artifact producer; `COVERAGE_CONFIDENCE_FLOOR=0.30` gating readiness+timeline. Two clean panel rounds + maintainer dialog concluded. Awaiting human `design:approved`. W21-day5 run-18 detected duplicate route pre-push and dropped local work. |
 | 1230 | **implementation PR opened** 2026-05-22 W21-day5 run-17 (Part 01 of 6) | **#1120** | Threaded discussion bridges. `libraries/libbridge` foundation: server, callback registry, rate limiter, progress ticker, prompt/history helpers, dispatch helper, DiscussionContextStore, evaluateTrigger. 61 tests / `bun run check` + 3625-test sweep green. 5-reviewer panel clean (no blocker/high/consensus medium). Sequence next: Part 02 (libeval `discuss` mode); Part 05 (ghbridge) must deploy before Part 03 (workflow rename) merges. Awaiting `kata-release-merge`. |
 
 ## Recurring Patterns
