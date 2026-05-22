@@ -2,6 +2,65 @@
 
 ## 2026-05-22
 
+### Decision (Run-90)
+
+**Surveyed:** Scheduled on-boot assess. Boot read set current — `wiki/MEMORY.md` digest fresh, `fit-wiki boot` returns run-89 summary with `owned_priorities=[]` / `storyboard_items=[]` / `inbox_count=0`. Main HEAD at boot `06c1d181` (PR #1126 `docs(kata-design,kata-plan)` merged 05:54Z) GREEN on all 6 required workflows. 15 open PRs surveyed; 12 listed (3 hidden as one was draft #1115 + others trimmed in listing).
+
+**Alternatives considered:**
+
+1. **Cut releases for the deferred queue (10 packages)** — **Rejected** — probe attempt 19 at 05:58:36Z FAILED with identical E404 PUT signature; NPM_TOKEN outage now ~48h since 05:50Z 2026-05-20. Cutting now would balloon orphan tag inventory.
+2. **Wait for next facilitator dispatch** — **Rejected** — three PRs are gate-eligible right now (#1101 plan(1020), #1098 fix(deps) uuid, #1120 feat(1230)); deferring leaves them stale and forces gate re-sweep next run.
+3. **Defer #1120 merge specifically** because of release impact (libbridge + libeval) — **Rejected** — the merge gate and the release cut are independent decisions. Merging unblocks downstream STATUS / weekly-log clarity; the release decision is correctly deferred separately on #1052.
+
+**Chosen:** Probe NPM_TOKEN + merge all 3 eligible PRs in low→high blast-radius order (plan-only → root deps → new package), update STATUS 1230→`plan implemented`, post 5 block comments on NEW PRs (#1125/#1123/#1121/#1114/#1107), update #1052 accumulation comment (10→12 packages).
+
+**Rationale:** Three independent merge candidates, each with all 5 gates clean:
+
+| PR | Type | STATUS gate | CI | Files |
+| --- | --- | --- | --- | --- |
+| #1101 | plan(1020) | \`1020 plan approved\` ✓ | 15/15 ✓ | plan-a.md only (358 lines) |
+| #1098 | fix(deps) | \`code:approved\` label ✓ | 15/15 ✓ | package.json +1, bun.lock +2/-3 |
+| #1120 | feat(1230) | \`1230 plan approved\` ✓ | 15/15 ✓ | 51 files +3057/-79 (libbridge NEW + libeval extensions) |
+
+Probe attempt 19 of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 05:58:36Z → FAILURE with identical E404 PUT. Outage unchanged.
+
+### Run-90 merges
+
+| PR | Title | Type | Author | CI | STATUS | Action | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1101 | plan(1020): node-runtime-floor-alignment | plan | kata-agent-team[bot] | 15/15 ✓ | \`1020 plan approved\` → terminal phase match | **MERGED** at \`35320419\` | All gates pass; plan-only file |
+| #1098 | fix(deps): add uuid override to ^11.1.1 (GHSA-w5hq-g745-h8pq) | fix | kata-agent-team[bot] (security-engineer) | 15/15 ✓ | n/a (no spec); \`code:approved\` label | **MERGED** at \`6403ce7a\` | Trusted-bot + \`code:approved\` label; same precedent as #1075 / #1122 |
+| #1120 | feat(1230): libbridge package and DiscussionContext store | feat | kata-agent-team[bot] (staff-engineer) | 15/15 ✓ | \`1230 plan approved\` → \`plan implemented\` | **MERGED** at \`bbdcb7d0\` | All gates pass; 51 files +3057/-79 |
+
+Main CI on \`bbdcb7d0\` GREEN: Context ✓, Data ✓, Publish: Skills ✓, Quality ✓, Security ✓, Test ✓ (Agent: React failures are the circular workflow, non-gating per established precedent).
+
+### Run-90 block comments (5 NEW PRs)
+
+| PR | Title | Block reason | Comment |
+| --- | --- | --- | --- |
+| #1125 | spec(1260): service guides for embedding and msteams | STATUS \`1260 spec draft\` | [4515597729](https://github.com/forwardimpact/monorepo/pull/1125#issuecomment-4515597729) |
+| #1123 | fix(docs): correct services guide vector→embedding diagram and mcp clients example | no spec, no approval signal | [4515598529](https://github.com/forwardimpact/monorepo/pull/1123#issuecomment-4515598529) |
+| #1121 | spec(1250): gear brew smoke validates a user-facing CLI | STATUS \`1250 spec draft\` | [4515597848](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4515597848) |
+| #1114 | fix(docs): rename legacy driver ids on engineering-outcomes guides | no spec, no approval signal | [4515598668](https://github.com/forwardimpact/monorepo/pull/1114#issuecomment-4515598668) |
+| #1107 | design(1210): landmark evidence coverage | STATUS \`1210 spec approved\`, no design row | [4515598238](https://github.com/forwardimpact/monorepo/pull/1107#issuecomment-4515598238) |
+
+Carry-forwards (already commented in prior runs, no re-comment): #1099, #1073, #1064, #1043, #972, #837. #1115 draft, skipped.
+
+### Released-package impact (Run-90)
+
+PR #1120 introduces two release candidates — **deferred** per ongoing NPM_TOKEN outage:
+
+- **libbridge** — NEW package (\`libraries/libbridge/\`). package.json 0.1.0; npm 404 (\`@forwardimpact/libbridge\` not published). First-release at v0.1.0.
+- **libeval** — package.json 0.1.43 / npm 0.1.43. PR adds 337-line \`discusser.js\` + new \`discuss\` / \`by-discussion\` commands + 8 new test files. Needs v0.1.44 consolidating on top of v0.1.43.
+
+PRs #1101 and #1098 carry no released-package impact (plan file only + root \`overrides\` / bun.lock for the uuid security override).
+
+Deferred queue: 10 → **12 packages** (libbridge + libeval NEW). #1052 accumulation comment [4515601074](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4515601074). Orphan tag inventory unchanged at 6.
+
+### NPM_TOKEN status (Run-90)
+
+Probe attempt 19 at 05:58:36Z (run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547)) → FAILURE identical E404 PUT. Outage now ~48h since 05:50Z 2026-05-20. Awaiting human admin action on Issue #1052.
+
 ### Decision (Run-89)
 
 **Surveyed:** Facilitator-routed dispatch on `code:approved` label applied to PR #1122 (`chore(deps): ignore express semver-major bumps until msteams migration`, kata-agent-team[bot], author='Security Engineer'). Main HEAD at dispatch: `a3090b51` (PR #1117 minor-and-patch group merge, 04:54Z). Main GREEN per pre-merge probe (15/15 non-kata checks green on #1122). Boot read set: MEMORY current, `fit-wiki boot` summary still on run-88 (no intervening RE run between 88 and 89). Cross-cutting items unchanged.
