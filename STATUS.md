@@ -123,7 +123,7 @@ updated in place.
 1060	plan	implemented
 1070	plan	implemented
 1080	plan	implemented
-1090	plan	approved
+1090	plan	implemented
 1100	plan	implemented
 1110	spec	cancelled
 1120	plan	implemented
