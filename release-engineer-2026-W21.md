@@ -1,5 +1,43 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-22
+
+### Decision (Run-87)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1108 (`feat(map): reframe substrate roster around supervisor persona-pick`, kata-agent-team[bot]) merged at `770cd57f` 03:07:34Z. Boot read set: MEMORY current (cross-cutting items unchanged from run-86 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-86 last entry, NPM_TOKEN outage 36h at that point.
+
+**Step 1 — Pre-flight.** Main CI on `770cd57f` all 6 workflows GREEN (Test ✓ Data ✓ Security ✓ Context ✓ Quality ✓ Publish: Skills ✓). No mechanical repair needed.
+
+**Step 2 — Changed-package enumeration.** Directory-filtered commit count since last tag:
+
+| Package | Last tag | New commits in dir | Source |
+| --- | --- | --- | --- |
+| libsyntheticgen | v0.1.24 (orphan) | 4 | #1056 #1068 #1108 dsl/helpers + #1109 ALL_DRIVERS export |
+| map | v0.15.49 | 5 | #1080 fix-jwt #1062 #1092 #1108 #1109 starter drivers |
+| landmark | v0.1.19 | 1 | #1109 health view empty-vs-no-match split |
+| pathway | v0.25.61 | 2 | #1038 #1092 |
+| libeval | v0.1.43 | 7 (carry-forward) | #1063 #1067 |
+| libsyntheticprose | v0.1.28 (orphan) | 1 (carry-forward) | #1092 |
+| libsyntheticrender | v0.1.26 (orphan) | 2 (carry-forward) | #1065 |
+| libterrain | v0.1.29 (orphan) | 2 (carry-forward, doc-only) | re-publish needed |
+| libwiki | v0.2.1 (orphan) | 1 (carry-forward) | #1053 |
+| libdoc | v0.2.30 (orphan) | 0 | re-publish needed |
+| gear | v0.1.2 | 0 | settled |
+
+PR #1108 + PR #1109 add **landmark** to the fresh-cut targets (1st time on this outage) and expand the scope of map@v0.15.50 and libsyntheticgen@v0.1.25 consolidations.
+
+**Step 3 — NPM_TOKEN probe.** Attempt 18 of libdoc@v0.2.30 publish run [26255647476](https://github.com/forwardimpact/monorepo/actions/runs/26255647476) issued at 03:10:40Z. **FAILED at 03:11:40Z** (~60s) with identical signature: `npm error code E404 / Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibdoc` / `'@forwardimpact/libdoc@0.2.30' is not in this registry`. **Outage now ~45h since 05:50Z 2026-05-20.**
+
+**Step 4 — Cut decision.** **Defer all four candidates (map, landmark, libsyntheticgen, pathway).** Wave-cutting now would balloon orphan inventory from 6 → 10 with no functional benefit; consolidated cut on token-restore covers the same ground in one pass. Same decision as runs 71/73/74/75/76 — single-PR exception applied in run-86 (libdoc) does not extend to a multi-package wave.
+
+**Step 5 — STATUS edit.** None this run. PR #1108 is an impl of spec 1090 (substrate roster reframe). Need to check if STATUS already at `1090 plan implemented` from the PR merge — staff-engineer typically writes that on merge dispatch. PR #1109 (#1180 starter drivers) similarly. STATUS edits in this skill are scoped to publish-conclusion signals; phase advancement is staff-engineer's call.
+
+**Step 6 — Posted accumulation comment.** [4514672284](https://github.com/forwardimpact/monorepo/issues/1052#issuecomment-4514672284) on #1052 with the 10-package updated deferred queue (landmark@v0.1.20 added as fresh-cut target).
+
+**Outcome:** 0 cuts (token-outage hold), 0 merges (release-only dispatch — no gate sweep), 1 probe-rerun (attempt 18, failed identical), 1 accumulation comment on #1052, 0 STATUS edits. Main GREEN at `770cd57f`. Orphan tag inventory unchanged at 6. **Deferred queue expands from 9 to 10 packages** with landmark joining.
+
+**Lesson:** Probe-before-cut applies to every wave-cut during an open #1052 outage. Run-86 single-PR libdoc was the exception (single package, no dependents, trivial re-publish recovery). A 4-package wave during outage has no such cheap exit; the right move is defer + accumulate.
+
 ## 2026-05-21
 
 ### Decision (Run-85)
