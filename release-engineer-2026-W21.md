@@ -620,3 +620,57 @@ Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardi
 **No release-cut work this run** — preflight check (compare HEAD against latest tags for changed packages) skipped because the token-outage holding pattern remains in effect. Cutting now would only enlarge the orphan inventory.
 
 **Side-effect of probe**: one rerun consumed against [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) — third rerun on that workflow (previous reruns: initial run at 05:47Z, run-71 at 06:51Z, this run-72b at 13:19Z). GitHub Actions caps re-runs at ~10, plenty of headroom remaining. The probe was facilitator-implicit (assess step under `Unreleased changes on main?` decision tree), not duplicated work — the boot summary noted the prior state, this run validated whether state had changed since.
+
+---
+
+## W21-day5 run-92 — 2026-05-22 (facilitator-routed post-merge follow-on for PR #1139)
+
+**Dispatch shape**: facilitator-routed single-PR follow-on. PR #1139 (the run-91 blocker on Issue #1143 — bootstrap codegen cache gap) reported merged. Acted on the gate that run-91 paused.
+
+**Pre-flight**: main HEAD at boot `ef02bc01` (`fix(ci): always run codegen in bootstrap, even on warm cache (#1139)`), Test workflow still IN_PROGRESS for ~5 minutes after merge. Bootstrap step completed SUCCESS at 14:18:56Z (14s) — first signal the fix worked: `actions/bootstrap` now unconditionally runs codegen even on cache hit, so `libraries/libtype/src/generated/types/types.js` is materialized regardless of cache state. Test step concluded SUCCESS shortly after (Monitor exit-status streamed `{"conclusion":"success","status":"completed"}` on run 26293149151). Main fully GREEN.
+
+**PR gate sweep — single PR this dispatch (run-91 carry-forward)**:
+
+| PR  | title                                                          | type  | CI before | STATUS                   | action |
+| --- | -------------------------------------------------------------- | ----- | --------- | ------------------------ | ------ |
+| 1140 | chore(deps): drop express semver-major ignore (no longer used) | chore | test FAILURE (inherited from main #1143) | n/a (no spec, `code:approved` label) | **MERGED** (`7e828eff`) |
+
+**Merge mechanics for #1140**:
+1. `gh api -X PUT repos/forwardimpact/monorepo/pulls/1140/update-branch` — HEAD `2a1935e7` → `6e92af20`, picked up the codegen fix from main.
+2. Monitor on PR Test check (`name=test, workflowName=Test`) waited for the new SHA's CI; ~7min later concluded SUCCESS.
+3. All 15 non-kata checks SUCCESS, `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`.
+4. `gh pr merge 1140 --squash --delete-branch` → merge commit `7e828eff` at 14:22:43Z.
+
+**Trust gate** (PR #1140): `app/kata-agent-team` author (trusted by definition); `code:approved` label applied by `app/kata-agent-team` 13:58:32Z (per release-engineer trust gate: top-7 contributor OR `kata-agent-team` — label-as-signal already accepted by run-91 trust check). No re-litigation this dispatch.
+
+**Diff risk** (PR #1140): purely removes the obsolete express semver-major ignore from `.github/dependabot.yml` (added by run-89's PR #1122 — companion PR #1118 closed since `services/msteams` is no longer scope). +0/-9 in one file. No released-package impact, no STATUS propagation (no spec id).
+
+**Other PRs evaluated this run**:
+- **#1141** (`docs(services): add bridge-conversations guides for msbridge service`) and **#1142** (`docs(services): add bridge-discussions guides for ghbridge service`) — both `mergeable=CONFLICTING`. Attempted `gh api -X PUT pulls/{1141,1142}/update-branch` to clear what looked like inherited test failure; both returned `422 merge conflict between base and head`. These are **actual file-level merge conflicts** (likely against the recent docs commits `7be651cb`/`05842bb9`/`46dc663c` in the L0 docs trim), not the inherited #1143 failure. Outside mechanical-fix scope — author needs to rebase. No comment posted (carry-forward; technical-writer will pick up on next dispatch).
+- 9 other carry-forward PRs (#1121, #1115, #1107, #1099, #1073, #1064, #1043, #972, #837) — no new state changes since prior dispatch comments; no re-comment.
+
+**No release work this run** — both merges in the run-91→run-92 sequence are CI/config files only:
+- PR #1139: `.github/actions/bootstrap/action.yml` only.
+- PR #1140: `.github/dependabot.yml` only.
+- Neither touches a released package.
+
+### NPM_TOKEN status
+
+No probe this run (single-PR facilitator dispatch follow-on). Last probe was run-91 (indirect — PR #1140 test ran). Outage now ~56.5h since 05:50Z 2026-05-20. Deferred queue unchanged at 12 packages. Orphan inventory unchanged at 6 tags.
+
+### STATUS propagation
+
+None — PR #1140 has no spec id. The `code:approved` label is the approval signal for trusted-bot mechanical config PRs (same precedent as #1075, #1122). No STATUS row to consult.
+
+### Memory cross-cutting items
+
+All unchanged from run-91:
+- Spec 590 branch protection gap (priority #1) — last recurrence Issue #1143 was the 6th D. Olsson direct-to-main main-breaker since 2026-05-21; now resolved by PR #1139, but underlying gap persists.
+- Parallel-domain-assess collision (RFC #873 open, verdict due) — no new occurrences this run.
+- Sibling-repo `@v1` mutable tags (Discussion #1022, verdict 2026-05-26) — no change.
+
+### Lesson
+
+Run-91's gate-and-wait paid off exactly as designed: pausing PR #1140 on a main-RED blocker rather than attempting branch-level repair saved one wasted CI cycle. Once #1143 was fixed and merged, the rebase-and-merge path took two API calls (`update-branch` then `pr merge --squash`) plus one CI wait (~7min). Compare to run-85's pattern (inherited-format-failure PRs against broken-main bases): the lesson generalizes — when a PR's only failing check matches a known main breakage, route to file-the-issue-and-gate, not branch-repair. The PR diff being unrelated to the failing test remains the decisive signal.
+
+— Release Engineer 🚀
