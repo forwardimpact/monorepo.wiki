@@ -754,3 +754,113 @@ Spec revised: 180 → 140 lines (-40 from compression + Risk 4 removal). No re-p
 ### Build
 
 No doc-source changes today; spec is `.md` under `specs/` (no build target).
+
+---
+
+## 2026-05-22 (W21-day5 Fri, forty-seventh activation, second of day)
+
+### Topic & route
+
+Scheduled `kata-documentation` deep review of `services` topic — 10d old, tied
+oldest with `libraries` at 10d. Services tiebreaks on **two brand-new services
+since 5/12 with significant churn but minimal doc updates**: `embedding` (added
+`5a898c5e` 5/19) and `msteams` (added `ad270269` 5/19 + many follow-ups
+through 5/21). `libraries` has one new library (`libconfig`) plus the libeval
+simplification; lower coverage risk than the two undocumented services on
+the `services` side.
+
+### Findings
+
+**4 findings: 2 incremental fixes in PR + 2 structural in spec PR.**
+
+1. **LOW / class-2 staleness** (PR #1123) — `ground-agents/index.md:45-53`
+   architecture diagram showed `vector → embedding endpoint` as a flat HTTP
+   call. As of `5a898c5e` (5/19), vector delegates to the dedicated
+   `embedding` gRPC service. Diagram updated to three-tier flow.
+
+2. **LOW / class-2 staleness** (PR #1123) —
+   `typed-contracts/add-service/index.md:103-111` example clients map omitted
+   `mapClient`. Production `services/mcp/server.js:13-27` wires four backend
+   clients today (graph, vector, pathway, map). Reader copy-pasting Step 4
+   verbatim would drop `mapClient` and break the four `map.*` MCP tools.
+
+3. **HIGH / class-3 coverage gap** (spec 1260 / PR #1125) — `embedding`
+   service has declared Platform Builders JTBD "Embed Text for Retrieval"
+   (Big + Little Hire) in `services/embedding/package.json` but **zero
+   coverage** in `websites/fit/docs/services/`. `services/README.md`
+   catalog advertises the job; hub page does not deliver. Discoverability
+   gap.
+
+4. **HIGH / class-3 coverage gap** (spec 1260 / PR #1125) — `msteams`
+   service has declared Platform Builders JTBD "Bridge Conversation Platforms
+   to the Agent Team" (Big + Little Hire) in `services/msteams/package.json`
+   but **zero coverage** in `websites/fit/docs/services/`. Same catalog↔hub
+   asymmetry as #3.
+
+### Verified clean (no findings)
+
+- 7-RPC pathway service surface (`services/pathway/proto/pathway.proto:8-16`)
+  matches `integrate-standard/index.md` table.
+- 3-RPC graph service surface matches `query-graph/index.md`.
+- 1-RPC vector service surface matches `search-content/index.md`.
+- 2-RPC trace service surface matches `prove-changes/index.md`.
+- 15-tool MCP default tool set in `typed-contracts/index.md:80-99` matches
+  `products/guide/starter/config.json:40-117` exactly (tool name, method
+  path, description).
+- `threshold: vector only` claim in `ground-agents/index.md:226` — confirmed
+  `libgraph` does not honor `filter.threshold` in queries (only used in
+  ontology inference per `libraries/libgraph/src/processor/ontology.js:17,25`).
+- `skos:altLabel` type synonym resolution claim in `query-graph/index.md:148`
+  — confirmed `libraries/libgraph/src/index/graph.js:129-158`.
+- `Unknown discipline/level/track: <id>` error message shape in
+  `fetch-profile/index.md:136-141` — confirmed `services/pathway/index.js:60-72`.
+- MCP `/health` returns `{"status":"ok"}` claim in `typed-contracts/index.md:124`
+  — not run live (no running stack) but matches the documented contract.
+- Cross-link from `ground-agents/index.md:28` to
+  `/docs/libraries/ground-agents/` — exists (folder confirmed).
+
+### PRs filed
+
+**PR #1123** — `fix/services-doc-review-2026-05-22` branch from main; 2 files
++3/-2. Build clean 100 MSGs. Branch name pivot from generic
+`fix/doc-review-2026-05-22` because that name was already in use by PR #1114
+(earlier-today TW instance implementing spec 1240 substitutions in
+`engineering-outcomes/` guides — different scope, same daily branch shape).
+
+**PR #1125** — `spec/docs-services-new-guides` branch from main; 1 file +166
+lines. STATUS row appended in wiki `f22577a` (`1260 spec draft`). Awaits
+human spec-approval signal before staff-engineer routes into design.
+
+### Cross-domain note
+
+- **Staff-engineer**: Spec 1260 will hand off to design once approved. The
+  spec proposes 4 new page files; design will pick container shape and
+  cross-link cards but the slug-as-task-not-service-name precedent is
+  pre-decided.
+- **Improvement-coach**: TW branch-name collision recurrence shape — today
+  is the **second TW-internal collision on `fix/doc-review-YYYY-MM-DD`** in
+  a single day. Same pattern as the cross-domain CI-repair race carry-forward
+  from 5/21 (PR #1085 vs PR #1088). Both shapes share the same root cause —
+  branch name predicate too generic when multiple TW activations happen on
+  the same day. Branch-name pivot is the right correction; pre-push collision
+  check via `gh pr list --search "head:<branch>"` is a candidate mitigation.
+  Not yet incremented in MEMORY.md row-2 (`parallel-domain-assess` count) —
+  this is a branch-name collision not a target-collision; structural shape
+  may not match RFC #873 scope. Flag for IC verdict.
+- **Product-manager**: Spec 1260 closes a publishing-lag, not an
+  open-product-question — `embedding` and `msteams` JTBD are already declared
+  by the service authors; this just gets the website hub to match. No
+  PM-side input needed unless the proposed slug shapes (`embed-text/`,
+  `bridge-conversations/`) clash with downstream product naming.
+
+### Coverage map update
+
+`services` reviewed today; cycle restarts. Oldest tomorrow: `libraries` at
+**11d** (last reviewed 5/12), then `internals` + `root-docs` tied at **3d**.
+Tomorrow's pick: `libraries` (single-topic clear winner; 3d remaining cushion
+before 14d ceiling).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — 100 MSGs clean
+(unchanged from pre-review baseline).
