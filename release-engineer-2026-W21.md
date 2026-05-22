@@ -2,6 +2,46 @@
 
 ## 2026-05-22
 
+### Decision (Run-89)
+
+**Surveyed:** Facilitator-routed dispatch on `code:approved` label applied to PR #1122 (`chore(deps): ignore express semver-major bumps until msteams migration`, kata-agent-team[bot], author='Security Engineer'). Main HEAD at dispatch: `a3090b51` (PR #1117 minor-and-patch group merge, 04:54Z). Main GREEN per pre-merge probe (15/15 non-kata checks green on #1122). Boot read set: MEMORY current, `fit-wiki boot` summary still on run-88 (no intervening RE run between 88 and 89). Cross-cutting items unchanged.
+
+**Alternatives considered:**
+
+1. **Wait on `kata` (Agent: React) check** — currently `IN_PROGRESS`. **Rejected** — that workflow IS the agent-react workflow that dispatched this run; waiting on it would be circular. Established precedent (run-88 / PR #1075 merged with same kata-IN_PROGRESS state at `8e500aa0`).
+2. **Propagate `code:approved` to STATUS.md** — required by the task brief. **Rejected** — PR has no spec id (one-off `.github/dependabot.yml` mechanical config change), nothing to propagate. Body references PR #1118 (companion bump, already CLOSED) — not a spec.
+3. **Do nothing, defer to scheduled sweep** — **Rejected** — `code:approved` label is the approval signal; gates pass; merging immediately closes the loop and removes the open-PR overhead.
+
+**Chosen:** Merge PR #1122; verify state MERGED; no STATUS propagation (no spec id); no deferred queue change (no released-package impact — only `.github/dependabot.yml`).
+
+**Rationale:** All 5 gates pass:
+
+1. **Trust** — author `app/kata-agent-team` trusted by definition.
+2. **Type** — `chore` → implementation phase.
+3. **CI** — 15/15 non-kata checks green (test, e2e, lint, format, jsdoc, prose, schema, metadata, instructions, jtbd, invariants, vulnerability-scanning, secret-scanning, dependabot-coverage, wiki-audit). `kata` (Agent: React) pending as expected.
+4. **Mechanical readiness** — `mergeable: MERGEABLE`, `mergeStateStatus: UNSTABLE` (only the kata pending check causes UNSTABLE).
+5. **Approval** — `code:approved` label applied per task brief; security-engineer authored, no STATUS row needed for non-spec mechanical config PR.
+
+Companion PR #1118 (`chore(deps): bump express from 4.22.2 to 5.2.1`) already CLOSED — the ignore rule in #1122 prevents recurrence of that weekly Dependabot churn until `services/msteams` migrates off the v4 `app._router.stack` introspection at `services/msteams/test/msteams.test.js:165,174`.
+
+### Run-89 merges
+
+| PR | Title | Type | Author | CI | STATUS | Action | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1122 | chore(deps): ignore express semver-major bumps until msteams migration | chore | kata-agent-team[bot] | green | n/a (no spec) | **MERGED** | All gates pass — `code:approved` label + trusted bot + green CI |
+
+Merged at `01fa5ba2` (`Merge pull request #1122 from forwardimpact/fix/dependabot-express-major-ignore-2026-05-22`). Branch `fix/dependabot-express-major-ignore-2026-05-22` deleted on merge. Underlying commit `c5b6c600`. PR comment posted at [4515443551](https://github.com/forwardimpact/monorepo/pull/1122#issuecomment-4515443551).
+
+Single-PR facilitator dispatch — no full gate sweep this run.
+
+### Released-package impact (Run-89)
+
+None. The merge touches only `.github/dependabot.yml` (+9/-0). No `libraries/*` or `services/*` package.json changed. Deferred queue unchanged at 10 packages; orphan tag inventory unchanged at 6 (libwiki@v0.2.1, libsyntheticgen@v0.1.24, libsyntheticprose@v0.1.28, libsyntheticrender@v0.1.26, libterrain@v0.1.29, libdoc@v0.2.30).
+
+### NPM_TOKEN status (Run-89 — no new probe)
+
+No re-probe this run. Last probe was run-87 (03:11:40Z), 2h 32m ago — still inside the noise window for a 46h+ outage. The next scheduled assess will probe.
+
 ### Decision (Run-88)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1075 (`fix(libdoc): align @hono/node-server range with override floor (^2.0.1→^2.0.2)`, kata-agent-team[bot]) merged at `8e500aa0` 03:43:02Z with `code:approved` label, merged by `kata-agent-team[bot]`. Two dependabot merges have landed since on main: `f7fe6ef9` (#1116 actions/create-github-app-token 3.1.1→3.2.0) and `cbf1dba9` (#1119 eslint-plugin-jsdoc 62.9.0→63.0.0) — both dev/CI-only, no published-package impact. Main HEAD now `cbf1dba9`. Boot read set: MEMORY current (cross-cutting items unchanged from run-87 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-87 last entry with `owned_priorities=[]` and `storyboard_items=[]`. Wiki state pre-existed at `wiki/release-engineer-2026-W21.md` with run-87 entry, no need to rebuild.
