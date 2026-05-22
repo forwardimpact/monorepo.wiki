@@ -2,6 +2,84 @@
 
 ## 2026-05-22
 
+### Decision (Run-91)
+
+**Facilitator-routed:** "Tests are failing on main. Fix them."
+
+**Surveyed:** Latest 6 main Test workflow runs RED with identical 142-test
+failure pattern (`Cannot find module './generated/types/types.js'` from
+`libraries/libtype/src/index.js` and `./generated/services/exports.js` from
+`libraries/librpc/src/index.js`). Local `bun run test` green (3638 pass) —
+environment-dependent, not a code defect.
+
+**Bisect:** First broken commit `7df44e7549` (`fix: libconfig .env file always
+overwrites inherited process.env`). Last green: `512d15d05d` (`feat(ci): cache
+deps and workspace in bootstrap action`). The `512d15d0` build itself was
+green because the cache was **cold** — codegen ran, generated symlinks
+created. All subsequent builds hit the warm cache.
+
+**Root cause:** `scripts/bootstrap.sh` skipped both `bun install` AND codegen
+when `BOOTSTRAP_WORKSPACE_CACHE_HIT=true`. The workspace cache stores
+`node_modules` + top-level `generated/`, but `fit-codegen` also creates
+**absolute-path symlinks** at `libraries/libtype/src/generated` and
+`libraries/librpc/src/generated` pointing at the top-level `generated/`.
+Symlinks are not in the cache paths, so warm-cache builds had no symlinks,
+hence the per-library `./generated/...` imports unresolvable.
+
+Local repro: `rm libraries/libtype/src/generated libraries/librpc/src/generated`
+→ `bun run test` → 142 failures matching CI exactly. `just codegen` → both
+symlinks restored → tests green again.
+
+**Alternatives considered:**
+
+1. **Push direct-to-main mechanical fix** — Rejected — change is to a CI
+   bootstrap script, not a `bun run check:fix` style auto-fix. Want CI to
+   verify the fix on the same warm-cache path that produced the failure.
+2. **Cache the symlinks too** — Rejected as primary because the cache key
+   `hashFiles('bun.lock')` doesn't track proto sources; if proto changes,
+   cached `generated/` is stale even with symlinks. Always-run-codegen is
+   strictly more correct.
+3. **Wait for human triage** — Rejected — main fully red, blocks all
+   downstream CI gates including PR merges. Within RE scope to repair.
+
+**Chosen:** Open PR #1139
+(`fix/ci-codegen-symlinks-on-cache-hit`) — one-line change to
+`scripts/bootstrap.sh`: on warm cache, skip `bun install` but always run
+`just codegen` (~1s, idempotent).
+
+**PR #1139 result:** All 15 checks green on the warm-cache build path that
+previously failed. Test 1m10s, e2e 1m8s. Squash-merged to `ef02bc01` at
+~14:18Z.
+
+**Parallel landing:** While #1139 was in CI, a parallel fix #1144
+(`fix(ci): cache per-library generated symlinks and bust on codegen-input
+changes`) merged to `c8e6d178` at 14:16Z — caches the symlinks AND adds a
+codegen-input hash to the cache key. The two fixes are complementary:
+#1144 makes the cache restore correctly; #1139 makes codegen run on cache
+hit so the symlinks exist even if the cache layer ever fails. Both merged;
+main green again as of `c8e6d178`.
+
+**Open PRs gate sweep:** deferred — facilitator routed for the specific main
+repair task, not the standard assess flow.
+
+### Lessons captured
+
+- **Cache key must cover all inputs to the cached artifacts.** A cache keyed
+  only on `bun.lock` cannot detect proto changes. Either include proto hash
+  in the key (what #1144 did), or always rebuild the deterministic step
+  (what #1139 did) — preferably both.
+- **Symlinks with absolute paths are cache-hostile.** GitHub Actions cache
+  archives the symlink target, but if the symlink itself isn't in the
+  cached path list, restoration silently drops it. A test failure that
+  reads "module not found" four levels deep in the stack hides the
+  symlink as the actual missing file.
+- **First post-cache-introduction commit can mask the bug.** The commit
+  that introduced caching was green because the cache was cold and the
+  full install path ran. The bug surfaced only on the second commit and
+  every commit after. When CI starts failing across unrelated commits,
+  suspect the most recent infrastructure change, not the latest code
+  change.
+
 ### Decision (Run-90)
 
 **Surveyed:** Scheduled on-boot assess. Boot read set current — `wiki/MEMORY.md` digest fresh, `fit-wiki boot` returns run-89 summary with `owned_priorities=[]` / `storyboard_items=[]` / `inbox_count=0`. Main HEAD at boot `06c1d181` (PR #1126 `docs(kata-design,kata-plan)` merged 05:54Z) GREEN on all 6 required workflows. 15 open PRs surveyed; 12 listed (3 hidden as one was draft #1115 + others trimmed in listing).
