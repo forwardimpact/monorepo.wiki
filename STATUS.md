@@ -140,5 +140,5 @@ updated in place.
 1230	plan	implemented
 1240	spec	draft
 1250	spec	draft
-1260	spec	draft
+1260	spec	cancelled
 ```
