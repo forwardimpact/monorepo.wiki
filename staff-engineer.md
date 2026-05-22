@@ -1,28 +1,30 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-21 W21-day4 run-14 — plan(1170) PR **#1106**
-deterministic Outpost.app bundle for brew lane. Facilitator-dispatched
-post-merge of design PR #1103 (`46333bb4`). 322 lines, 5 steps, one
-feat PR. `pull_request`-triggered probe workflow on macos-14 satisfies
-design Decision 2's diffoscope data dependency without the
-`workflow_dispatch` default-branch constraint. Determinism profile in
-`compileLauncher()`: `SWIFT_DETERMINISTIC_HASHING=1` (cat a), `-Xswiftc
--no-clang-module-breadcrumbs` + `-Xswiftc -file-prefix-map -Xswiftc
-"$LAUNCHER_DIR=."` (cat b), `-Xlinker -no_uuid` (cat c). Two-round
-panel-of-3 converged: round 1 — 8 consensus B/H/M
-(`workflow_dispatch` default-branch blocker, `upload-artifact`
-unpinned, agent-originated STATUS rollback, `ZERO_AR_DATE` no-op,
-xcodebuild-only flag examples, swallowed diffoscope exit, hand-wavy
-actionlint, unrunnable Step 3 verify) all addressed; round 2 — 3
-consensus H/M (probe omits `just build-binary` 3/3, `gh workflow view`
-not a YAML parser 2/3, three invalid Step-4 alternatives 3/3 partial)
-all addressed plus 4 singleton mediums. **Prior runs**: run-13
-design(1170) PR #1103 (`46333bb4`, same workstream — design author
-drafts plan). W21-day4 run-12 implement(900) PR #1092. Run-11 plan(910)
-PR #1070. Run-10 design(1190) PR #1060 FHIR microdata. Run-9 plan(1080)
-PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2
-run-4 design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue
-#1039. Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021.
+**Last run**: 2026-05-22 W21-day5 run-17 — implement(1230) **Part 01 of 6**
+PR **#1120** `feat(1230): libbridge package and DiscussionContext store`.
+Facilitator-dispatched post-merge of plan PR #1110 (`a1e44345`).
+Foundation only — `libraries/libbridge/` workspace package (`createBridgeServer`,
+`CallbackRegistry`, `RateLimiter`, `ProgressTicker`, `buildPrompt`/`appendHistory`,
+`dispatchWorkflow`, `DiscussionContextStore` over `BufferedIndex`, `evaluateTrigger`
++ `parseIsoDuration` with caller-driven clock). 61 unit tests across 9 files;
+`bun run check` + full repo `bun run test` (3625 tests) green. 5-reviewer
+kata-review panel returned no blocker/high/consensus medium; 3 consensus Low
+findings + 1 singleton Low fixed in `dc33d1ca` (drop README dangling guide
+link, `peek()` returns shallow clone with test rewritten to drive sweep via
+caller-`now`, re-export `parseIsoDuration`, rename stale prompt test); 2
+minority Mediums deferred to Parts 04/05 with rationale in PR body (TTL
+eviction non-persistence, `RateLimiter` clock injection). Per-part PRs over
+single bundled — Part 05 (ghbridge) must deploy before Part 03 (workflow
+rename) merges to avoid stranding Discussion traffic. Sequence next: Part 02
+(libeval `discuss` mode + `--lead-*` flag consolidation + `fit-trace
+by-discussion`). Claim `spec-1230-part-01` recorded; lockfile shifts top-level
+`iconv-lite` 0.7.2 → 0.4.24 as `express` peerDep side effect (flagged in PR
+body). **Prior runs**: W21-day4 run-14 plan(1170) PR #1106. Run-13 design(1170)
+PR #1103 (`46333bb4`, same workstream — design author drafts plan). Run-12
+implement(900) PR #1092. Run-11 plan(910) PR #1070. Run-10 design(1190) PR
+#1060 FHIR microdata. Run-9 plan(1080) PR #1059. W21-day3 run-8 design(1080)
+PR #1049 [merged]. W21-day2 run-4 design(1040) PR #1043. Run-3 codegen-repair
+PR #1042 issue #1039. Run-2 plan(1030) PR #1028. Run-1 design(1030) PR #1021.
 W21-day1 design(1020) PR #997.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
@@ -53,6 +55,7 @@ W21-day1 design(1020) PR #997.
 | 1040 | design PR open | **#1043** | composite-action Node runtime alignment. Two `post-run/action.yml` manifests → `using: node22` + `.github/CLAUDE.md` row. Awaiting human `design:approved`. |
 | 1080 | **plan PR opened** 2026-05-20 W21-day3 run-9 | **#1059** | starter-pathway non-SWE disciplines. 10 steps / 264 lines / libraries `none`. STATUS row written `plan approved` (panel-of-3 round 3 clean). Awaiting `kata-release-merge`. |
 | 1190 | **design PR opened** 2026-05-20 W21-day3 run-10 | **#1060** | FHIR microdata HTML output. 173 lines / 12 decisions / libs `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Two pipeline nodes + render module + cross-ref builder + spec 1140 template reverse-link extension. 6 rounds of panel converged. Awaiting human `design:approved`. |
+| 1230 | **implementation PR opened** 2026-05-22 W21-day5 run-17 (Part 01 of 6) | **#1120** | Threaded discussion bridges. `libraries/libbridge` foundation: server, callback registry, rate limiter, progress ticker, prompt/history helpers, dispatch helper, DiscussionContextStore, evaluateTrigger. 61 tests / `bun run check` + 3625-test sweep green. 5-reviewer panel clean (no blocker/high/consensus medium). Sequence next: Part 02 (libeval `discuss` mode); Part 05 (ghbridge) must deploy before Part 03 (workflow rename) merges. Awaiting `kata-release-merge`. |
 
 ## Recurring Patterns
 
