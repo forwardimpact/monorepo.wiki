@@ -137,7 +137,7 @@ updated in place.
 1200	plan	implemented
 1210	spec	approved
 1220	spec	draft
-1230	plan	approved
+1230	plan	implemented
 1240	spec	draft
 1250	spec	draft
 1260	spec	draft
