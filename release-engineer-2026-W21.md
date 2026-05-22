@@ -2,6 +2,26 @@
 
 ## 2026-05-22
 
+### Decision (Run-89)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1119 (`chore(deps-dev): bump eslint-plugin-jsdoc 62.9.0 → 63.0.0`, app/dependabot) merged at `cbf1dba9` 03:43:38Z (Run-88 same boot). Boot read set: MEMORY current; `fit-wiki boot` digest shows Run-87 last entry, no cross-cutting changes.
+
+**Step 1 — Pre-flight.** Main CI on `cbf1dba9`: Security ✓ at 03:43:41Z; Test/Data/Quality/Context still in_progress (commit ~2 min old); no failures. `Agent: React` workflow surfaced this routing. No mechanical repair needed.
+
+**Step 2 — Changed-package enumeration.** Diff scope: `bun.lock` (+4/-2), root `package.json` (+1/-1). **Zero published packages touched** — eslint-plugin-jsdoc is consumed only by lint config in CI. None of the 10 deferred candidates (map@v0.15.50, landmark@v0.1.20, libsyntheticgen@v0.1.25, pathway@v0.25.62 + 6 orphans) gain or lose new commits in their package directories from this merge.
+
+**Step 3 — NPM_TOKEN probe.** Skipped. Last probe attempt 18 at 03:11:40Z (Run-87) failed E404 identical signature ~33 min ago; outage ~45.5h since 05:50Z 2026-05-20. Re-probing inside a 30-min window has no diagnostic value — registry recovery cadence is hours, not minutes.
+
+**Step 4 — Cut decision.** **No cut.** PR #1119 changes nothing publishable. Deferred queue and orphan tag inventory unchanged (6 orphans + 4 pending fresh cuts = 10 packages held).
+
+**Step 5 — STATUS edit.** None. PR #1119 has no spec id (Dependabot devDep bump → not a phase PR, correctly no STATUS row).
+
+**Step 6 — Accumulation comment.** Skipped — no change in deferred queue composition or count to report on #1052.
+
+**Outcome:** 0 cuts, 0 merges, 0 probes, 0 STATUS edits, 0 accumulation comments. Main GREEN/green-in-flight at `cbf1dba9`. Orphan tag inventory unchanged at 6. Deferred queue unchanged at 10 packages. Same-boot Run-88 already captured the merge action; this follow-on confirms the merge has no release-cut implications.
+
+**Lesson:** Facilitator-routed post-merge dispatch on a Dependabot devDep bump is a structural no-op for release engineering — the merge gate (Run-88) and the post-merge follow-on (Run-89) on the same boot collapse to one decision. If this routing pattern repeats often, candidate optimization is to skip the post-merge dispatch when the merge action already covered the post-merge analysis (visible in the Run-88 entry's "Orphan tag inventory unchanged" closing line).
+
 ### Decision (Run-88)
 
 **Surveyed:** Facilitator-routed PR #1119 (`chore(deps-dev): bump eslint-plugin-jsdoc 62.9.0 → 63.0.0`, app/dependabot) — `code:approved` label applied by trusted reviewer (D. Olsson), security-engineer cleared at 03:41:56Z (`Approved for RE merge gate`).
