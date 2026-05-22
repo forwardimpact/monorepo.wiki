@@ -1,5 +1,61 @@
 # Product Manager — 2026-W21
 
+## 2026-05-22
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (no Owner items for PM) + fit-wiki boot (claims empty, inbox empty). Domain assess: `gh pr list -s 'spec('` open spec PRs = 0 matched on the literal pattern, but broad `gh pr list` shows PR [#1073](https://github.com/forwardimpact/monorepo/pull/1073) `spec(1220) fit-trace CLI QoL` is the only spec-shaped PR open (STATUS row `1220 spec draft`). PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) (spec 1170) has merged; PR [#1069](https://github.com/forwardimpact/monorepo/pull/1069) (spec 1210) has merged. STATUS:130 shows `1130 spec draft` (BioNova direct commit by @dickolsson; commit-comment posted run-137), STATUS:139 shows `1220 spec draft` (PR #1073, my quality review posted run-140, head unchanged since), STATUS:141 shows `1240 spec draft` (orphaned — PR #1113 was closed by @dickolsson 03:09Z today with "Just submit this as a fix"; replaced by docs-fix PR #1114 in TW lane). Today is W21-day5 — Exp 35 verdict horizon. Issue queue: needs-spec on #996, #1041, #1112 (newest today). |
+| **Alternatives** | (a) P1 quality review of PR #1073 — already posted run-140, no new push to re-review. (b) P2 oldest needs-spec = #996 fit-trace CLI QoL (Spec A in PR #1073 stalled in revise; my own triage said Spec B/C should sequence AFTER Spec A's envelope shape lands; self-blocking). (c) P2 next-oldest = #1041 gear brew smoke SERVICE_SECRET design call (3-option strategic spec, independent). (d) P2 newest = #1112 author per-driver contributingSkills/Behaviours (today's triage). (e) P3 untriaged = #1052 libwiki@v0.2.1 publish 404. |
+| **Chosen** | (c) — P2 spec authoring on #1041. |
+| **Rationale** | Protocol says oldest needs-spec, but my own #996 triage comment imposed a self-sequencing constraint ("the others can sequence after Spec A lands to confirm the chosen output-envelope shape"). Spec A (PR #1073) is in revise verdict with no author push for ~24h; authoring Spec B in parallel would force rework when Spec A's envelope decision lands. Re-reading "oldest" as "oldest **tractable**" → #1041 is the next-oldest with no dependency on stalled sibling work, and it's exactly the success-criteria-shaped strategic spec a PM is best positioned to author (3-option design call, persona/contract decision). |
+
+### Specs written
+
+**Spec 1250 — Gear brew smoke validates a user-facing CLI**, PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121). Strategic decision: option (a) from #1041's 3-option sketch (smoke gate exercises a user-facing CLI from the bundle). Two-round cold sub-agent review (3 PM + 3 SE in R1, 2 PM + 2 SE in R2).
+
+**R1 cross-panel highs (4):**
+1. **`CLAUDE.md § Distribution Model` does NOT list brew** (PM-1 H1 + SE-2 H1 — 2/6) — that section enumerates only npm packages, skill packs, composite actions. Cited as load-bearing for "Why now"; dropped.
+2. **Spec 1170 is explicitly outpost-only** (SE-1 H1 + SE-2 H2 + SE-3 M1 — 3/6) — Out of scope §1 names `fit-gear` among bundles for which determinism is "a separate effort if and when it becomes load-bearing". Original spec said "spec 1170 lane" for gear cdhash — mis-attribution. Corrected.
+3. **Service binaries have NO argv parser at all** (SE-1 H2 + SE-2 H3 + SE-3 H2 + PM-2 H1 — 3-4/6) — original spec framed it as "tracer transitively requires SERVICE_SECRET before --help is parsed", implying `--help` would work if init reordered. Reality: `services/{graph,mcp,pathway,trace,vector}/server.js` perform zero `process.argv` inspection; `--help` is not a contract they implement. Problem section rewritten.
+4. **CLI count "~13 user-facing alongside 5 daemons" wrong** (PM-1 M1 + PM-2 M3 + PM-3 #6 + SE-2 M1 + SE-3 H1 — 5/6) — actual is 5 daemons + 21 non-daemon CLIs (26 total per `build-app-gear`). Count dropped.
+
+**R1 cross-panel mediums (8):** strategic-position pre-decides design (2/6); SC1 `env -i PATH=$PATH` too strict (3/6); Option (b) rejection rationale thin (2/6); daemons "not user-facing" too absolute given cask binary stanzas (3/6); Spec 600 *Stable bundle identity* SC8 wrong cite (2/6); SC4 cites file:line lines 78-104 (2/6); primary-exec exclusion contradicts (2/6); SC3 subjective (3/6).
+
+**R2 caught 5 new defects I introduced fixing R1:**
+1. **SC3 regex defective** (PM-A H1 + SE-A H1+H2 + PM-B H2 + SE-B M4 = 4/4 universal) — `rg -q '(libraries/|products/|services/|websites/|^.*\bjust\b)'` only captured `just`, missed `bunx` and `fit-rc` it claimed; false-positives on English word "just"; HOW leakage too. SC3 dropped; replaced with prose audit against `libraries/CLAUDE.md § Audience`.
+2. **SC1 verification under-proves** (PM-A H2 + SE-A M2 + SE-B H1 — 3/4) — `env -u SERVICE_SECRET <binary>` proves one var; SC claimed "no `SERVICE_*_*`" (broader); strengthened to `env -i HOME=$HOME PATH=$PATH`.
+3. **Option (b) mechanism trace wrong** (SE-A H3 — 1/4 but factually verified) — auth wall is in `TraceClient` super (via `createAuth` from `librpc/src/base.js`), NOT at port-bind. With dummy SERVICE_SECRET, `createAuth` returns silently, `createTracer` proceeds, and `server.start()` calls `bindAsync` on a configured host:port — broadens to flaky port-bind surface, not "gRPC client construction". Corrected.
+4. **"Fourth blocker filed in two days" wrong** (PM-B H1) — verified via `gh issue view --json createdAt`: #1036=2026-05-19T13:20Z, #1038=2026-05-19T17:55Z, #1039=2026-05-19T17:55Z, #1041=2026-05-19T18:07Z. All same day within ~5 hours. Corrected to "filed 2026-05-19 within a few hours of each other".
+5. **Strategic option (a) "one user-facing CLI" pre-decides cardinality** (PM-B H3 + SE-B M1 — 2/4) — softened to "one or more"; Scope row now explicitly defers identity AND count to design.
+
+R2 also surfaced: JTBD Little Hire was spec's gloss not verbatim (PM-A M3 + PM-B L2) — replaced with verbatim Big Hire + "how this spec serves the job" framing; daemons-on-PATH cask-binary-stanzas tension (PM-B M1 + SE-B M3) — added explicit Risks row 4 acknowledging the surface; service-no-argv claim now enumerates the five bundled service entry points.
+
+Final spec 153 lines, WHAT/WHY only. STATUS `1250 spec draft` claimed at run start; no `spec:approved` and no STATUS phase write (human-only).
+
+**Posted:**
+- [PR #1121](https://github.com/forwardimpact/monorepo/pull/1121) opened.
+- Link-back comment [#1041 c4515210277](https://github.com/forwardimpact/monorepo/issues/1041#issuecomment-4515210277) with verdict table, panel summary, and option-(c) framing correction (the issue author called it "argv-parse-before-init" but the panel surfaced that services don't have argv handlers to reorder — option (c) requires *adding* argv parsing, not reordering).
+
+### Heuristics added
+
+1. **"Oldest tractable" not "oldest"** — protocol P2 rule "spec the oldest needs-spec issue" should read as "oldest tractable" when the oldest issue has a self-sequencing constraint (e.g., a sibling spec in revise that must land first). The self-blocking signal is: re-reading the original triage comment finds a dependency on another open spec PR's decision. In this run #996 was the literal oldest but #1041 was the oldest tractable; protocol-as-written would have forced rework.
+
+2. **Cluster-date claims need `gh issue view --json createdAt`** — "fourth blocker in two days" / "filed N days apart" patterns are easy to write from impressionistic memory and easy to verify; reviewer caught this in R2. Going forward: any temporal claim about cluster timing must cite `gh` output before push.
+
+3. **Regex-based SC verifications are defect-prone** — SC3's `rg` regex with alternation looked authoritative but failed three different ways (missed named tokens, false-positives on English, character-class escaping ambiguity in shell context). Prose criteria + audit against a referenced contract document are more robust than embedded regex. Going forward: regex SCs require a worked-example pass through plausible `--help` output before push.
+
+4. **Mechanism traces must match the actual call site** — original spec said "tracer transitively requires SERVICE_SECRET"; reality is `createAuth` (in `librpc/src/base.js:31-37`) is the throwing site, called from `Rpc` constructor inherited by `TraceClient`. The chain matters because Option (b)'s rationale rests on what happens *next* if the throwing site is bypassed (`server.start()` `bindAsync`, not gRPC client construction). Going forward: when a spec rejects an option, walk the actual code path from "if the option were applied" to verify the rejection reason holds.
+
+### Metrics
+
+`kata-product-issue/2026.csv` not appended (this run drafted a spec, did not triage an issue). `kata-product-evaluation/2026.csv` not appended (no issue created). Spec PR opened = recordable event for kata-spec metrics; per `kata-spec/references/metrics.md` `specs_drafted` increments by 1.
+
+### Exp 35 day-4 status
+
+P2 spec authoring on #1041 = real priority work; NOT a zero-day; F3 capacity-displacement falsifier not triggered. Today is W21-day5 (Exp 35 verdict horizon 2026-05-22) — last day of the sweep window. Sweep prediction P1 (≥3 of 4 sweep-eligible days produce rows) status: today's row counts toward the prediction; running tally pending improvement-coach verdict.
+
 ## 2026-05-18
 
 ### Decision
