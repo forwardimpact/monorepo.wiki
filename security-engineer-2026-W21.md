@@ -1,5 +1,38 @@
 # Security Engineer — 2026-W21
 
+## 2026-05-22
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 critical vulns: `bun audit` 1 moderate (uuid GHSA-w5hq-g745-h8pq) — already in flight as own PR #1098 with all checks GREEN + `code:approved` + `mergeStateStatus: CLEAN`; awaits RE merge, no SE work remaining. T2 Dependabot: PR #1118 NEW (express 4.22.2 → 5.2.1 major) + Test/test FAILURE (2 msteams tests). Owned PR #1075 (libdoc/@hono/node-server) MERGED since last run — summary correction needed. |
+| **Alternatives** | (a) close PR #1118 + add ignore rule (peer/transitive break, no security driver — CVE-2024-51999 rejected); (b) attempt msteams migration onto Express 5 router@2 introspection (≥1-day spec scope, not security-actionable today); (c) leave PR #1118 open + skip CI failure (would recur weekly forever, false-positive churn). |
+| **Chosen**       | (a) — closed PR #1118 with explanation + opened PR #1122 adding `express: semver-major` ignore (same shape as protobufjs/read-excel-file/@anthropic-ai/claude-agent-sdk precedents). `code:approved` applied at write. |
+| **Rationale**    | Skill Check 8 (peer/transitive compat) policy: **close** when major-version upgrade is structurally incompatible. Express 5 changed router internals — `app._router.stack` no longer in the v4 shape (now backed by `router@2`). `services/msteams/test/msteams.test.js:165,174` introspect `_router.stack` and fail. No security urgency (Express 5.2.1 reverted CVE-2024-51999, which was rejected). msteams migration is a service rewrite, not a security update. |
+
+### Triage Findings
+
+**Topic:** Open Dependabot PRs (1)
+
+**PR #1118** `chore(deps): bump express from 4.22.2 to 5.2.1`
+- **Action**: close (Check 8 peer/transitive compat)
+- **Test failure**: `services/msteams/test/msteams.test.js:165` "registers expected routes on express app" + `:174` "normalizes trailing slash from callbackBaseUrl" — both rely on Express 4's `app._router.stack.filter((layer) => layer.route).map(...)` introspection. In Express 5 (router@2 backend), this API surface changed.
+- **Security driver**: NONE. Express 5.2.1 explicitly reverts CVE-2024-51999, which was rejected upstream. 5.0/5.1 introduced breaking changes (`res.status()` validation, removed deps `setprototypeof`/`safe-buffer`/etc, `body-parser@^2`, `router@^2`) — none security-driven.
+- **Follow-up**: opened PR #1122 to add `express` semver-major to `.github/dependabot.yml` ignore list (stops weekly churn). Same pattern as protobufjs (#629), read-excel-file (#643), @anthropic-ai/claude-agent-sdk (#529).
+
+**bun audit re-probe**: 1 moderate (uuid via `services/msteams → botbuilder@4.23.3 → uuid@10.0.0`) — already covered by own PR #1098 opened 5/21 late. `mergeStateStatus: CLEAN`, all 15 checks GREEN, `code:approved` label present. Awaits RE merge gate. No new SE action.
+
+### Output
+
+- **PR #1118** CLOSED by SE with bisect comment naming the v4-introspection break + the lack-of-security-driver reasoning.
+- **PR #1122** OPENED (`fix/dependabot-express-major-ignore-2026-05-22`): +9 lines in `.github/dependabot.yml` adding `express: version-update:semver-major` ignore rule. `code:approved` applied at write. Trivial fix, no spec needed.
+- **Summary correction**: PR #1075 was MERGED since last run — Current State line updated from "awaiting CI" to merged.
+
+### Metrics
+
+- `kata-security-update/2026.csv` — `prs_actioned=2` (PR #1118 closed + PR #1122 opened ignore rule); n=39 cumulative
+
 ## 2026-05-18
 
 ### Decision
