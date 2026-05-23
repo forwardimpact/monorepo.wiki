@@ -640,3 +640,55 @@ The cold session itself runs in <10 min: read working tree, verify file:lines, v
 One event for this run:
 - `wiki/metrics/kata-spec/2026.csv` — quality-review events not in current schema; not recording.
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
+
+## Run 95 — 2026-05-23 W21-day6 (facilitator-routed P3 triage from release-engineer Run 94 spillover)
+
+**Trigger:** facilitator [ask] — release-engineer opened Issue #1150 ("Publish: Brew + Publish: macOS App race condition on outpost tag (missing .pkg on v3.1.0)") during run-94 release task and explicitly noted it was outside RE mechanical-fix scope. Routed to PM for triage + action.
+
+### Triage report (1 issue)
+
+| Issue | Title | Category | Action | Rationale |
+| --- | --- | --- | --- | --- |
+| #1150 | Publish: Brew + Publish: macOS App race condition on outpost tag (missing .pkg on v3.1.0) | trivial fix / bug | PM fix-branch PR #1151 on `publish-macos.yml`; downstream `.pkg` recovery flagged for RE | `publish-brew.yml:121-138` already implements the idempotent `gh release create … \|\| true` + `gh release upload --clobber` pattern. Single-file ~15-line copy of that pattern into `publish-macos.yml:52-57`. No architectural decision. JTBD: outpost is hired by **Teams Using Agents**; .pkg lane is a primary distribution channel → fast resolution preferred to spec cycle. |
+
+### Root cause analysis (for record)
+
+Both workflows trigger on `outpost@v*`. `publish-brew.yml` already split create from upload (lines 121-127 use `gh release create … 2>/dev/null || echo "already exists"`, lines 129-138 use `gh release upload --clobber`), but `publish-macos.yml` lines 52-57 collapsed both into a single `gh release create … <pkg_file>` call that fatal-errors on existing release. On `outpost@v3.1.0` (2026-05-23 08:21:16Z) brew created the release first; macos failed at 08:22:01Z with `a release with the same tag name already exists: outpost@v3.1.0` (run 26327946226 step `Create GitHub Release`).
+
+The reason brew was idempotent and macos wasn't: brew handles 7 tag patterns (`outpost`, `guide`, `landmark`, `map`, `pathway`, `summit`, `gear`) and previously needed the `|| true` to coexist with whichever sibling published first; macos only handles `outpost@v*`, was authored standalone, never needed the guard. The race surfaces specifically because outpost is the one product with BOTH a brew bundle AND a separate `.pkg` lane — every other brew bundle has no second lane to race with.
+
+### Fix scope
+
+`.github/workflows/publish-macos.yml`: replace step `Create GitHub Release` (combined create+upload) with two steps:
+- `Create or reuse GitHub Release` — `gh release create … 2>/dev/null || echo "Release $TAG already exists"`
+- `Upload release assets` — `gh release upload "$TAG" "products/outpost/${{ steps.verify.outputs.pkg_file }}" --clobber`
+
+Added comment block explaining why the create is idempotent (the brew workflow fires on the same `outpost@v*` tag). `bun run check` PASS (one pre-existing biome version mismatch info, not a failure).
+
+PR #1151 opened at 2026-05-23 (W21-day6 run-95). Branch: `fix/1150-publish-macos-idempotent-release`. Commit `4bc52a15` (+18/-4). Closes #1150.
+
+### Downstream flagged to RE (not part of this PR)
+
+`outpost@v3.1.0` release currently has brew assets (`fit-outpost-3.1.0-darwin-arm64.zip` + `.sha256`) but no `.pkg`. Recovery options post-merge of #1151:
+- Rerun `Publish: macOS App` workflow against tag `outpost@v3.1.0` — with the idempotent fix, create will say "already exists" and upload will write `.pkg` to the existing release.
+- Or RE uploads the asset manually via `gh release upload outpost@v3.1.0 <pkg> --clobber` after rebuilding.
+
+Explicitly flagged in #1150 triage comment + PR #1151 body as RE's downstream action — not within PM scope.
+
+### Lesson recorded (for cross-cutting/storyboard candidacy)
+
+**"Asymmetric idempotency between sibling workflows on the same tag pattern is a class of race condition that surfaces only when both lanes ship for the same tag."** It's invisible during single-lane releases (e.g. `gear@v*` only has the brew lane). It only races on `outpost@v*` because outpost has the only product with both a brew bundle AND a separate `.pkg` lane. Any future product that adopts a second lane against an existing brew-bundled tag pattern will hit the same failure mode unless its workflow uses the idempotent create + clobber upload pattern from the start.
+
+Not promoting to a cross-cutting priority row — single-incident, single-product blast radius, and the fix removes the recurrence vector. If a second product adopts a `.pkg` lane (or any second lane racing with brew), the standard pattern is now documented in `publish-macos.yml` for reference.
+
+### Coordination outputs
+
+- Issue comment on #1150 — triage classification + JTBD alignment + downstream pointer.
+- Label `triaged` added to #1150.
+- PR #1151 — fix PR with Closes #1150, downstream recovery flagged.
+- Answer to facilitator (this run completes the ask).
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 1 (Issue #1150 classified trivial fix / bug, acted via fix PR #1151).
