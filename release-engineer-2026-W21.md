@@ -787,3 +787,99 @@ All unchanged from run-91:
 Run-91's gate-and-wait paid off exactly as designed: pausing PR #1140 on a main-RED blocker rather than attempting branch-level repair saved one wasted CI cycle. Once #1143 was fixed and merged, the rebase-and-merge path took two API calls (`update-branch` then `pr merge --squash`) plus one CI wait (~7min). Compare to run-85's pattern (inherited-format-failure PRs against broken-main bases): the lesson generalizes — when a PR's only failing check matches a known main breakage, route to file-the-issue-and-gate, not branch-repair. The PR diff being unrelated to the failing test remains the decisive signal.
 
 — Release Engineer 🚀
+
+## 2026-05-23
+
+### Run-94: NPM_TOKEN restore + 13-package consolidated cut (W21-day6 facilitator-routed)
+
+**Dispatch shape**: facilitator-routed task from human (`Cut releases across the board. The NPM registry issue has been fixed, a new NPM_TOKEN was generated`). Direct authorization to resume publishing after ~74h outage (since 05:50Z 2026-05-20).
+
+**Pre-flight**:
+- Main HEAD at boot `5d87f300` (`feat(1170): deterministic Outpost.app bundle for brew lane (#1115)`). Quality workflow showed `failure` on this commit — investigation revealed transient checkout auth failures in `wiki-audit` + `invariants` sub-jobs (`fatal: could not read Username for 'https://github.com': terminal prompts disabled`). Re-ran failed jobs (`gh run rerun 26327684034 --failed`) — Quality now SUCCESS.
+- All 5 required workflows GREEN on `5d87f300`.
+
+**Phase 1: Verify NPM_TOKEN via 6 orphan re-publishes**
+
+Triggered `gh run rerun --failed` on the 6 orphan publish runs:
+
+| Tag | Run | Result | npm verification |
+| --- | --- | --- | --- |
+| libwiki@v0.2.1 | 26143998547 | publish step SUCCESS (Post-bootstrap cleanup "Index out of range" non-fatal) | `npm view @forwardimpact/libwiki version` = 0.2.1 ✓ |
+| libsyntheticprose@v0.1.28 | 26146889805 | publish step SUCCESS (same Post-bootstrap pattern) | 0.1.28 ✓ |
+| libsyntheticrender@v0.1.26 | 26146890294 | publish step SUCCESS | 0.1.26 ✓ |
+| libterrain@v0.1.29 | 26146891161 | publish step SUCCESS | 0.1.29 ✓ |
+| libsyntheticgen@v0.1.24 | 26146886234 | first retry FAILED on checkout — second rerun SUCCESS | 0.1.24 ✓ |
+| libdoc@v0.2.30 | 26255647476 | first retry FAILED on checkout — second rerun SUCCESS | 0.2.30 ✓ |
+
+All 6 orphan tags now have matching npm artifacts. The "failure" status on the runs is misleading — the post-job `actions/bootstrap` cleanup step throws "Index was out of range" but the publish itself completes BEFORE that cleanup runs. **NPM_TOKEN confirmed working.**
+
+**Phase 2: Fresh-cut consolidated bumps (12 bumps + 1 first-release)**
+
+Single commit `8b70d4ed` bumping 12 package.json files. `libbridge` first-release: package.json already at 0.1.0 (set when added in PR #1120), no bump — tag-only.
+
+| Package | Previous | New | Type | PRs absorbed |
+| --- | --- | --- | --- | --- |
+| libwiki | 0.2.1 | 0.2.2 | pre-1.0 patch | #1053 |
+| libsyntheticgen | 0.1.24 | 0.1.25 | pre-1.0 patch | #1056 + #1068 + #1108 + #1109 |
+| libsyntheticprose | 0.1.28 | 0.1.29 | pre-1.0 patch | #1092 |
+| libsyntheticrender | 0.1.26 | 0.1.27 | pre-1.0 patch | #1056 + #1065 |
+| libterrain | 0.1.29 | 0.1.30 | pre-1.0 patch | #1056 + #1068 + #1117 |
+| libdoc | 0.2.30 | 0.2.31 | pre-1.0 patch | #1075 + #1117 + #1145 |
+| libeval | 0.1.43 | 0.1.44 | pre-1.0 patch | #1063 + #1067 + #1120 + #1128 + #1130 + 3 others |
+| libcoaligned | 0.1.0 | 0.1.1 | pre-1.0 patch | #1148 |
+| libbridge | — | 0.1.0 | first-release | #1120 + #1128 + #1130 + #1149 + others |
+| map | 0.15.49 | 0.15.50 | pre-1.0 patch | #1062/#1080 + #1092 + #1108 + #1109 + #1117 |
+| pathway | 0.25.61 | 0.25.62 | pre-1.0 patch | #1038/#1040 + #1092 + #1117 + #1145 |
+| landmark | 0.1.19 | 0.1.20 | pre-1.0 patch | #1109 + #1117 |
+| outpost | 3.0.5 | 3.1.0 | **post-1.0 minor** | #1115 (`feat(1170)` Swift deterministic flags) |
+
+`bun install` confirmed no lock changes (pre-1.0 caret semantics absorb patches naturally). `bun run check` passed (biome schema info-level warning unrelated).
+
+`npm version` couldn't be used because of pre-existing `EBADPLATFORM` block on `@forwardimpact/libmacos` (darwin-only) — bumped via direct `package.json` JSON edits instead.
+
+**Phase 3: Push and verify (Publish: Package)**
+
+13 tags pushed individually (never `--tags`). All 13 npm publish workflows ran and completed:
+
+| Package | Tag | npm view result |
+| --- | --- | --- |
+| libwiki | libwiki@v0.2.2 | 0.2.2 ✓ |
+| libsyntheticgen | libsyntheticgen@v0.1.25 | 0.1.25 ✓ |
+| libsyntheticprose | libsyntheticprose@v0.1.29 | 0.1.29 ✓ |
+| libsyntheticrender | libsyntheticrender@v0.1.27 | 0.1.27 ✓ |
+| libterrain | libterrain@v0.1.30 | 0.1.30 ✓ |
+| libdoc | libdoc@v0.2.31 | 0.2.31 ✓ |
+| libeval | libeval@v0.1.44 | 0.1.44 ✓ |
+| libcoaligned | libcoaligned@v0.1.1 | 0.1.1 ✓ |
+| libbridge | libbridge@v0.1.0 | 0.1.0 ✓ (first-release) |
+| map | map@v0.15.50 | 0.15.50 ✓ (after one checkout-failure rerun) |
+| pathway | pathway@v0.25.62 | 0.25.62 ✓ |
+| landmark | landmark@v0.1.20 | 0.1.20 ✓ |
+| outpost | outpost@v3.1.0 | 3.1.0 ✓ |
+
+**Brew/macOS publish lanes** (outpost, map, pathway, landmark):
+- Brew: 3/4 SUCCESS — `pathway@v0.25.62` Brew failed in `tap-pr` step with `401 Unauthorized` on `gh release download` — rerun in flight (likely transient credential refresh).
+- Outpost macOS App workflow FAILED: `a release with the same tag name already exists: outpost@v3.1.0` — Brew workflow already created the GitHub release with brew assets before macOS workflow could upload the .pkg. **Pre-existing workflow ordering issue** between `Publish: Brew` and `Publish: macOS App` for outpost — not in mechanical-fix scope; should be reported as Issue for staff-engineer to address.
+
+**Token outage resolved.** Deferred queue at 0 packages. Orphan tag inventory at 0 — all 6 orphans now have matching npm artifacts.
+
+**Trust gate**: human-authorized facilitator-routed task. No PR trust checks needed for cut work (no external PRs merged this run).
+
+**STATUS propagation**: none — release cuts don't touch spec rows.
+
+### Memory cross-cutting items
+
+All unchanged from run-93:
+- Spec 590 branch protection gap (priority #1)
+- Parallel-domain-assess collision (RFC #873 open, verdict due 2026-05-21 — past due)
+- Sibling-repo `@v1` mutable tags (Discussion #1022, verdict 2026-05-26)
+
+### Lesson
+
+Long outages are best closed by **republishing all orphans first**, then doing one consolidated bump-everything commit. Re-publishing the orphans isolates "token works" from "new version works" and gives a clean recovery surface. The 13-tag bulk cut took one commit (`8b70d4ed`) + 13 sequential tag pushes — under 90 seconds of git activity. The bottleneck was workflow queue time, not release engineering.
+
+The "Post-Run bootstrap Index out of range" pattern on re-runs of historical publish workflows is **not a failure** — `gh run rerun` triggers the publish step (which succeeds) but the bootstrap cleanup step assumes a particular context that's missing on rerun. Read the actual `+ @forwardimpact/<pkg>@<version>` line in the publish job log, not the workflow conclusion field, when verifying re-runs.
+
+`npm version` is incompatible with this workspace because of darwin-only `libmacos`. Direct JSON edits via `fs.writeFileSync` are the canonical bumping mechanism here — record in skill memory so future runs skip the failed `npm version` attempt.
+
+— Release Engineer 🚀
