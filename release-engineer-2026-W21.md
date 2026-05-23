@@ -1,5 +1,49 @@
 # Release Engineer — 2026-W21
 
+## 2026-05-23
+
+### Decision (Run-95)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1155 (`docs(prove-changes): rename to lead-profile / lead-model in published guides`, kata-agent-team[bot] / technical-writer) merged at `6e929ecb` 14:53:40Z. Single-PR dispatch — no gate sweep.
+
+**Diff (3 files +5/-5, docs-only):** `websites/fit/docs/libraries/prove-changes/{index.md,run-eval/index.md,run-benchmark/ci-workflow/index.md}` — renamed `--supervisor-profile`/`--supervisor-model`/`--facilitator-profile` → `--lead-profile`/`--lead-model` in published guides to match the libeval unified `lead-*` role flags. Companion in `forwardimpact/kata-agent#1` (sibling repo, out of monorepo scope).
+
+**Pre-flight:** Main HEAD `6e929ecb` check-runs at boot: 3 FAILURE, 14 SUCCESS. Failures:
+- `lint` (Quality run 26335824932): bootstrap `fatal: could not read Username for 'https://github.com'` — same transient git-auth pattern as run-94 boot.
+- `publish` (Website: Forward Impact run 26335824931): identical git-auth transient.
+- `kata` (Kata: Storyboard run 26335832493): `./scripts/bootstrap.sh: line 37: just: command not found` inside `forwardimpact/kata-agent@v1` composite — pre-existing intermittent (also present on commits `5d87f300`, `8b70d4ed`); composite skips `.github/actions/bootstrap` so `just` is never installed before `just install` runs. Improvement-coach storyboard workflow, NOT release-gating.
+
+**Rerun attempt 2 outcomes:**
+| Run | Workflow | Attempt 2 |
+| --- | --- | --- |
+| 26335824932 | Quality (lint) | SUCCESS |
+| 26335824931 | Website: Forward Impact (publish) | SUCCESS |
+| 26335832493 | Kata: Storyboard (kata) | FAILURE — same `just: command not found` |
+
+**Release decision:** **No release cut.** Last release on main was `8b70d4ed chore(release): bump 12 packages` (run-94 bulk cut); subsequent commits are `05d1a42b refactor(kata-dispatch)` (workflow refactor — no package code) and `6e929ecb docs(prove-changes)` (websites/ only — no package code). All 13 packages bumped in run-94 remain at their latest tags vs HEAD.
+
+**STATUS decision:** **No propagation.** PR #1155 has no spec id (title `docs(prove-changes):` is a docs fix, not a phase PR). The "approval signal" here is the squash-merge itself by trusted bot, not a `<phase>:approved` label.
+
+**Trust gate:** Author `kata-agent-team[bot]` — trusted by definition.
+
+**Kata: Storyboard failure handling:** Pre-existing intermittent in improvement-coach domain — recurring across prior main commits (`5d87f300` had 1 kata failure + 5 success; `8b70d4ed` had 1 cancelled + 5 success). Not gating any release-relevant workflow. Not check:fix-able (bootstrap-script PATH issue in sibling composite, not code style). Filing as a tracked issue would duplicate the sibling-repo `@v1` mutable-tag Discussion #1022 already covering the broader kata-agent composite hardening (verdict 2026-05-26 — 3 days away). No new issue this run; noted in memory.
+
+**Memory cross-cutting items unchanged**: Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26.
+
+### Run-95 actions
+
+| Target | Action | URL |
+| --- | --- | --- |
+| Quality lint on `6e929ecb` | `gh run rerun --failed 26335824932` | https://github.com/forwardimpact/monorepo/actions/runs/26335824932 |
+| Website publish on `6e929ecb` | `gh run rerun --failed 26335824931` | https://github.com/forwardimpact/monorepo/actions/runs/26335824931 |
+| Kata Storyboard on `6e929ecb` | `gh run rerun --failed 26335832493` | https://github.com/forwardimpact/monorepo/actions/runs/26335832493 |
+
+### Run-95 lesson
+
+When the same main-HEAD failure pattern recurs across consecutive boots (transient bootstrap git-auth on Quality/Website + storyboard `just` PATH on kata-agent@v1 composite), distinguish gating-workflow transients (rerun + recover) from cross-domain composite-action issues (note in memory, do not file duplicate issue while parent Discussion #1022 is open). The kata storyboard failure is the same failure as prior runs — filing a new issue per recurrence would fragment the @v1 hardening conversation.
+
+---
+
 ## 2026-05-22
 
 ### Decision (Run-93)
