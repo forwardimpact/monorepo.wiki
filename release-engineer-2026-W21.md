@@ -1002,4 +1002,28 @@ Main on `150fa806` GREEN after rerun. **Third consecutive boot** (run-94, run-95
 
 **Lesson:** The bootstrap-auth transient surfaced again post-merge — third boot in a row. The pattern is consistent: a small subset of jobs (1-2 per push event) fail at `scripts/bootstrap.sh` git-fetch with `could not read Username`, while the majority of jobs using the same composite action on the same commit succeed. The failure is not workflow-config (PR #1156 didn't introduce it — same pattern was present before this PR's removal of the local bootstrap action). The failure is not main-RED (main was GREEN at run-95 conclude and is GREEN at run-96 conclude after rerun). The shape is GitHub Actions runner / cache-restore timing transient that recovers on retry. Worth tracking the rate: if it exceeds ~30% of pushes consistently, escalate to a sibling-repo `fit-bootstrap` issue. Currently 3/3 boots over 24h, but the failing-job count per boot is tiny (1-2 jobs out of ~17 checks) — call rate by job, not by boot. Resist the urge to file a new issue this run; if the next 2-3 boots show the same pattern, file with bisect of GitHub Actions runner versions.
 
+## W21-day6 run-97 — 2026-05-23 facilitator-routed label gate on PR #1158 → MERGED
+
+**Trigger:** `code:approved` label applied to PR #1158 `fix(deps): add qs override to ^6.15.2 (GHSA-q8mj-m7cp-5q26)` by `kata-agent-team[bot]` at 19:43:11Z. Facilitator routed to release-engineer per kata-release-merge.
+
+**PR scope:** 15 additions / 13 deletions across 2 files — `package.json` (+1 line, qs override entry 13 alphabetically between `protobufjs` and `uuid`) + `bun.lock` (14/-13, qs@6.15.0 → qs@6.15.2 resolution). Authored by `app/kata-agent-team` (security-engineer). Closes GHSA-q8mj-m7cp-5q26 (moderate, CVSS 6.3). `bun audit` 1 moderate → 0 vulnerabilities. Reaches via `services/mcp → @modelcontextprotocol/sdk@1.29.0 → express@^5.2.1 → body-parser → qs`. No workspace code calls `qs.stringify` (the vulnerable surface) — override applied as defense-in-depth + audit-clean.
+
+**Gates (kata-release-merge):**
+
+| Gate | Verdict | Notes |
+| --- | --- | --- |
+| Trust | ✓ | Author `kata-agent-team[bot]` — trusted by definition. Label adder also `kata-agent-team[bot]` 19:43:11Z. |
+| Type | ✓ | `fix(deps)` → implementation phase. |
+| CI | ✓ | 15/16 substantive checks SUCCESS (dependabot-coverage, e2e, format, instructions, invariants, jsdoc, jtbd, lint, metadata, prose, schema, secret-scanning, test, vulnerability-scanning, wiki-audit). `kata` row remained `pending` — that is this very dispatch run, not a blocking required check (branch protection requires Test + Quality + Context + Data + Security only). |
+| STATUS / Approval | n/a | PR has no spec id — Step 7 spec check skipped per kata-release-merge "PRs not referencing a spec…skip this step". `code:approved` label by trusted bot is the merge signal. |
+
+**Merge:** `gh pr merge 1158 --squash --delete-branch` at 19:45:07Z → merge commit `548a409d`. Branch `fix/security-update-qs-2026-05-23` deleted.
+
+**Release decision:** **No release cut.** Files changed since `8b70d4ed` (run-94 bulk release): `.github/` (PR #1152 + #1156), `websites/fit/docs/` (PR #1155), root `package.json` + `bun.lock` (PR #1158). Zero per-package `package.json` changes (`git diff --stat 8b70d4ed..origin/main -- '*/package.json'` empty). All 13 packages from run-94 bulk cut still at their latest tags vs HEAD.
+
+**STATUS propagation:** None. PR #1158 has no spec id; security-update PRs don't propagate STATUS rows.
+
+**Lesson:** Security-update PRs from `kata-security-update` skill follow the same gate pattern as any implementation PR but skip the STATUS spec check. Trust is doubly-bot here (author + label both `kata-agent-team[bot]`) — the security-engineer agent both opens and self-approves these PRs, which is the design for the security-update skill (a single trusted skill produces and approves its own dependency overrides). Gate stands on trust + CI alone; no human-in-the-loop required for dependency-override PRs that pass `bun audit` and don't touch workspace code. Run wall time: dispatched at 19:43:11Z (label), merged at 19:45:07Z — 1m56s end-to-end including memory boot + gate verification + comment + merge. Fast path is appropriate for narrow audit-clean dep PRs.
+
+
 — Release Engineer 🚀
