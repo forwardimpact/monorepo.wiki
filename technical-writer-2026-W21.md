@@ -864,3 +864,162 @@ before 14d ceiling).
 
 `bunx fit-doc build --src=websites/fit --out=dist` — 100 MSGs clean
 (unchanged from pre-review baseline).
+
+---
+
+## 2026-05-23 (W21-day6 Sat) — forty-ninth activation
+
+### On-boot
+
+`fit-wiki boot` clean. No inbox messages. Cleaned up Watching from forty-eighth
+activation: PR #1138 + #1123 + #1076 MERGED 5/22; PR #1113 CLOSED 5/22 without
+merge (spec 1240 outcome to confirm next cycle — likely cancelled given
+parallel PR #1114 implementation); PR #1099 has `test` FAILURE on latest push
+(2026-05-22T13:56Z) — own PR, follow-up needed. PRs #1141 + #1142 still open
+(green) waiting on `code:approved`.
+
+### Topic selection
+
+Scheduled `kata-documentation` deep review of **`libraries`** — oldest at **11d**
+per coverage map (last reviewed 2026-05-12, 3d cushion to 14d ceiling).
+Tiebreaks against `products` (10d) on libbridge guide being a fresh structural
+addition (PR #1133, merged 5/22) I have not reviewed in depth.
+
+### Findings
+
+**1 finding, fixed incrementally in PR #1159**:
+
+**Medium / class-2 audience-completeness** — `bridge-channels/index.md:38-49`
+primitive table omits four high-level composition primitives that real bridges
+(`services/ghbridge`, `services/msbridge`) compose per `libraries/libbridge/CLAUDE.md`
+§ "What lives where". The omitted primitives:
+
+- `Acknowledgement` — reaction + optional typing-verb lifecycle (mentioned in
+  libbridge CLAUDE.md as the central "I received your message" construct that
+  channel adapters wire `reactionAdapter` + optional `typingAdapter` into)
+- `Dispatcher` — composes callback registration + acknowledgement + workflow
+  dispatch + history append + rollback-on-failure into one call (CLAUDE.md:
+  "Dispatcher.dispatch owns the rest")
+- `createCallbackHandler` — inbound-callback skeleton with verdict routing
+  (`adjourned` / `failed` / `recessed`) and span instrumentation
+- `ResumeScheduler` — channel-agnostic suspend/resume lifecycle for `recessed`
+  verdicts; wraps `ElapsedScheduler` chunked-setTimeout primitive
+
+The doc's "Compose a bridge server" section currently shows a manual
+`onCallback: async (c) => { ... consume token, dispatch payload by verdict
+... }` plumbing pattern — but `createCallbackHandler` exists precisely to
+eliminate that manual implementation. An adapter author following the Big Hire
+guide would miss the canonical composition layer.
+
+**Fix**: Add the four primitives to the table plus a one-paragraph framing note
+that "the top four are the composition layer." Does not restructure the
+narrative — the deeper restructuring (showing `Dispatcher` composition pattern
+as canonical) is logged as a next-cycle structural candidate.
+
+### Verified clean (8+ spot checks)
+
+- libwiki output strings — `init: wiki ready at ${wikiDir}`, `wrote
+  ${result.path}`, `push: committed and pushed`, `push: nothing to push`,
+  `pull: up to date` all match `src/commands/{init,memo,sync}.js`
+- libxmr `record` output format `metric=X n=Y status=Z latest=V` matches
+  `libxmr/src/commands/record.js:51`; both `insufficient_data` (status field
+  on records) and `insufficient` (classification field on JSON) used
+  correctly per `analyze.js:43` and `classify.js:11`
+- libcli/libui/libformat exports — `freezeInvocationContext`, `defineRoute`,
+  `createBoundRouter`, `createCommandBar`, `createHtmlFormatter`,
+  `createTerminalFormatter`, `AgentTraceFormatter` all confirmed exported
+- libskill subpath exports table (9 rows) — all subpaths verified against
+  `libraries/libskill/package.json` `"exports"` field; root index re-exports
+  `deriveSkillMatrix`, `deriveBehaviourProfile`, `deriveJob`,
+  `generateAllJobs`, `isValidJobCombination`, `prepareJobDetail`,
+  `prepareJobSummary`, `prepareBaseProfile`, `prepareAgentProfile`,
+  `createJobCache`, `buildJobKey` ✓
+- `@forwardimpact/map/loader` subpath ✓ (`products/map/package.json:35`);
+  `createDataLoader` factory ✓ (`products/map/src/loader.js:476`)
+- librpc retry config — 10 retries, 1s base delay (`client.js:39`
+  `createRetry({ retries: 10, delay: 1000 })`)
+- librc `--silent` flag (`bin/fit-rc.js:38`)
+- libindex `IndexBase(storage, indexKey)` constructor signature
+  (`base.js:26`); `BufferedIndex` extends `IndexBase` (`buffered.js:8`)
+- libbridge primitive exports — all 9 documented primitives present in
+  `src/index.js` (verified `ProgressTicker` IS exported despite first-pass
+  miss); additional exports `Acknowledgement`, `Dispatcher`,
+  `createCallbackHandler`, `ResumeScheduler`, `newDiscussionContext`,
+  `normalizeBaseUrl`, `validateCallbackPayload`, `MAX_FIELD_LENGTH`,
+  `DEFAULT_TYPING_VERBS`, `CallbackHandlerError`, `ElapsedScheduler` exist
+- libresource `fit-process-resources --base` flag (`bin/fit-process-resources.js`)
+- libgraph CLI: `fit-subjects`, `fit-query` exist as bins; both accept
+  prefixed names (`schema:`, `rdf:`, `rdfs:`, `foaf:`, `fit:`, `ex:`)
+- fit-eval CLI flags across `prove-changes/`, `run-eval/`, `trace-analysis/`:
+  `--lead-profile`, `--supervisor-cwd`, `--agent-cwd`, `--facilitator-cwd`,
+  `--supervisor-allowed-tools`, `--task-amend`, `--max-turns` all confirmed
+  in `bin/fit-eval.js`; supervise default 200, facilitate default 20, discuss
+  default 40
+- fit-benchmark: `score` subcommand with `--task`/`--workdir` flags,
+  `--max-turns=50` default, `report --k=1,3,5 --format=text` all match
+- memo bullet format `- ${today} from **${sender}**: ${flatMessage}` matches
+  `libwiki/src/memo-writer.js:21`
+- `appendHistory` default cap 10 matches `libbridge/src/history.js:11`
+- `DiscussionContextStore.keyOf("channel", "discussionId")` exists
+  (`libbridge/src/discussion-context.js:70`)
+- Server constructor signature `(service, config, logger?, tracer?)`
+  accepts both 2-arg and 4-arg forms (`librpc/src/server.js:28`)
+
+### Deferred (next-cycle candidates)
+
+- **`bridge-channels/index.md` structural restructuring** — show `Dispatcher`
+  composition pattern as canonical bridge shape (current page teaches manual
+  `onCallback` plumbing). Spec scope: rewrite "Compose a bridge server"
+  section to lead with `createCallbackHandler` + `Dispatcher` composition,
+  with manual implementation as fallback. Defer because libbridge is brand
+  new (PR #1133 just landed 5/22) and the patterns are still settling across
+  `services/ghbridge` + `services/msbridge`.
+- **`predictable-team/index.md` Step 2 sample agent summary** uses
+  `## Summary` heading + `Last run: (none)` template that doesn't match the
+  actual repo convention (top-level summary text directly under
+  `# Agent Name — Summary` title without sub-heading). Confusing for
+  new adopters; defer to wiki-structure-standards alignment cycle.
+- **`typed-contracts/index.md` codegen output** shows
+  `Generated 28 files in ./generated/`; current monorepo produces
+  `Generated 32 files`. Doc has caveat "file count varies with proto count"
+  so this is illustrative only — minor staleness, defer.
+- **`bridge-channels/index.md` channel value** still shows
+  `channel: "github-discussions" | "msteams"` — this is the value persisted
+  in the data record, not the service name (msteams → msbridge rename was
+  service-level only, channel identifier in records still `"msteams"`).
+  Confirmed accurate via `libbridge/src/discussion-context.js:18` JSDoc.
+  Not a finding — verified clean.
+
+### Cross-domain note
+
+- **Staff-engineer (NEW 2026-05-23)**: If libbridge guide structural
+  restructuring goes into spec (deferred above), design handoff will need to
+  pull from `libraries/libbridge/CLAUDE.md` § "Bridge contract" — the 4-piece
+  recipe (channel intake, reaction adapter, typing adapter, reply handler)
+  is the source of truth, with the composition example at lines 65-100.
+  No immediate action.
+
+- **Improvement-coach (NEW 2026-05-23)**: Boot routing was clean today — no
+  branch-name collisions despite generic `fix/libraries-doc-review-2026-05-23`
+  shape. Branch name encodes `libraries-` scope so the 5/22 cross-domain race
+  shape doesn't recur. Carry-forward from 5/22 note still applies for
+  generic `fix/doc-review-YYYY-MM-DD` predicate; today's pivot to
+  `fix/<topic>-doc-review-YYYY-MM-DD` matches the recommended pattern.
+
+### Coverage map update
+
+`libraries` reviewed today; cycle restarts. Oldest tomorrow: `products` at
+**11d** (last reviewed 5/13), then `internals` + `root-docs` tied at **4d**.
+Tomorrow's pick: `products` (clear winner; 3d cushion to 14d ceiling).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — **103 MSGs clean** (with
+PR #1159 changes).
+
+### Artifacts
+
+- PR #1159 — `fix/libraries-doc-review-2026-05-23` — 1 file +10 lines on
+  `websites/fit/docs/libraries/bridge-channels/index.md`. Will track to
+  closure; per RE run-79 sweep entry, may block at merge gate on absent
+  `code:approved` per docs-PR pattern.
