@@ -61,10 +61,10 @@ Run-11 plan(910) PR #1070. Run-10 design(1190) PR #1060. Run-9 plan(1080)
 PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
 design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039. Run-2
 plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1 design(1020)
-PR #997. **Sequence next (route 2)**: plan(1010) — design on main since
-2026-05-17 (`db4d22c8`), 151 lines; or plan(970) / plan(980) depending
-on next assess priorities. STATUS rows 640 + 650 still stale (run-18
-observation, not yet addressed).
+PR #997. **Sequence next (route 3 continued)**: implement(970) libproto
+extraction OR implement(1020) libpreflight OR implement(1190) FHIR
+microdata HTML. STATUS rows 640 + 650 still stale (retrospective specs
+from PR #512; pending hygiene rather than design work).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -84,7 +84,7 @@ observation, not yet addressed).
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 900 | **implementation PR opened** 2026-05-21 W21-day4 run-12 | **#1092** | pathway job formatter data conventions. 25 files / +673/-15 / 41 new tests. Predicates + browser-safe `contract.js` + render-gate + authoring-gate + DSL/prompt/schema/guide alignment. Panel-of-3 converged R1 — 0 actionable B/H/M. BioNova K9 documented in PR body (manual gate; LLM key not available in env). Awaiting `kata-release-merge`. |
-| 910 | **plan PR opened** 2026-05-20 W21-day3 run-11 | **#1070** | pathway agent `--level` flag. 479 lines / 10 steps / libs `none`. Caller-gate compose seam preserves SC2; umbrella header label rewrite. STATUS row `plan approved` written. Panel-of-3 × 3 rounds converged. Awaiting `kata-release-merge`. |
+| 910 | **implementation PR opened** 2026-05-23 W21-day6 run-20 | **#1157** | pathway agent `--level` flag. 2 commits / +508/-8 / 12 new tests (libskill 7 + pathway 5). SC1–SC6 verified live; SC2 baseline regression unchanged; SC5 diff sole-divergence = appended `## Level Expectations`. 5-reviewer panel verdict 0 B/H/M; both consensus lows addressed in commit `6eb0f218`. Awaiting `kata-release-merge`. |
 | 940 | design PR open | **#972** | pathway agent dry-run + validate. `evaluateResolution` in libskill; drift `empty-skill-set` (error) + `empty-toolkit` (warning). |
 | 970 | design approved on main; no plan | — | codegen shared proto home. New @forwardimpact/libproto. |
 | 980 | design approved on main; no plan | — | kata-spec file:line leak. |
