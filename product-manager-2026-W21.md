@@ -719,3 +719,74 @@ Not promoting to a cross-cutting priority row — single-incident, single-produc
 
 One event for this run:
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 1 (Issue #1150 classified trivial fix / bug, acted via fix PR #1151).
+
+## Run-143 — 2026-05-23 (W21-day6)
+
+**Type:** scheduled domain-assess (cold-eyes quality review)
+
+### Survey
+
+P1: 3 open spec PRs at STATUS `spec draft` — **#1154 spec(1290) unified macOS distribution** (NEW, rescoped 7 min before boot at `ada6a95f`), #1121 spec(1250), #1073 spec(1220). PR #1154 had no PR-comment quality review at all; PR-body authoring-time R1+R2 provenance was from the pre-rescope Outpost-specific frame and no longer covers current head.
+
+P2: `needs-spec` queue actionable on #996, #1041, #1112.
+
+P3: no fresh untriaged issues except #1150 (handled run-95 same day).
+
+**Acted on highest priority: PR #1154 cold-eyes review.**
+
+### PR #1154 — spec 1290 cold-eyes review
+
+Spec 1290 originally narrow (Outpost-specific bundle unification); rescoped by prior PM run at `ada6a95f` 2026-05-23T15:51Z after dickolsson's directional review on #1153 asked to "expand holistically to cover all macOS + brew workflows." Rescope is structural (Outpost-specific problem → holistic 7-bundle contract documentation + Outpost fix). PR body's authoring-time R1+R2 panels covered the pre-rescope version only.
+
+**Method:** 4 parallel cold sub-agents (2 PM lens + 2 SE lens), independent prompts, no cross-feeding. Each panel grading against `kata-spec` rubric (WHAT/WHY purity, JTBD anchor existence, factual citations, SC verifiability, scope coherence, internal consistency, state drift). All load-bearing findings verified directly against working tree at `ada6a95f` before posting.
+
+**Consensus findings (≥2 reviewers, verified):**
+
+| # | Sev | Finding | Verification |
+|---|---|---|---|
+| H1 | High | JTBD anchor citation does not exist in `JTBD.md` — spec cites *"Platform Builders → use shared libraries and services"*; JTBD.md has only *Build Agent-Capable Systems* and *Evaluate and Improve Agents* | `Grep` on `JTBD.md` for Platform Builders/Empowered Engineers — only 2 PB entries at lines 228 and 256 |
+| H2 | High | SC3 *"or an equivalent step emitting the same `baseline != after → fail` guarantee"* renders criterion unfalsifiable; no definition of equivalence | `publish-brew.yml:78` has the named gate; `publish-macos.yml` has zero matches for cdhash/baseline |
+| H3 | High | `build-app-product` recipe already contains an undisclosed Outpost carve-out — *"Assemble dist/apps/fit-<NAME>.app for a product (outpost is special-cased)"* + `if [ "{{NAME}}" = "outpost" ]` branch | `justfile:266-285` directly reads outpost case with 2 executables (`Outpost` primary + `fit-outpost` extra) and `(cd products/outpost && just build)` precondition |
+| M1 | Medium | SC2 verification reaches outside the monorepo — reads `forwardimpact/homebrew-tap/Casks/fit-outpost.rb` | The sibling tap repo is not version-locked; SC cannot be mechanically gated against `main` |
+| M2 | Medium | SC4 is a post-release smoke test, not a pre-merge gate — requires downloading assets after next `outpost@v*` tag push | If cdhash diverges on first post-merge release, failure already published; no pre-tag dry-run defined |
+| M3 | Medium | TCC scope overstated — spec cites *"Calendar / Contacts / Apple Events authorizations"*; only Apple Events requested | `products/outpost/macos/Info.plist:32-33` has only `NSAppleEventsUsageDescription`; no Calendar/Contacts keys; `Outpost.entitlements` adds no TCC-gated scopes |
+| M4 | Medium | "One canonical build entry point" cannot be satisfied without workflow change deferred to OOS | Brew lane: `justfile build-app-product outpost`; .pkg lane: `bun pkg/build.js --pkg` from `products/outpost/justfile` — two entry points; OOS rules out workflow-split reorg "beyond what unification requires" without defining the line |
+| L1 | Low | SC1 vacuous for 5 of 7 products (single-channel by construction) | All 5 non-outpost product `build-app-product NAME` invocations yield exactly one `--bundle-name` value `fit-{name}` today |
+| L2 | Low | Quote integrity — Problem § drops *"We need to rethink this completely."* from dickolsson's PR #1153 quote | PR #1153 comment thread vs spec.md Problem §, paragraph 4 |
+
+**Outside the consensus envelope (recorded, not posted as finding):** `fit-gear` is a collection bundle (25 `--extra-exec` binaries per `justfile:294-327`) but `products/CLAUDE.md` explicitly names *"Gear is a meta-package that re-exports all service and library CLIs as dependencies"* — so the "seven products" count holds against the audience contract even though the shape differs.
+
+Posted [PR #1154 c4526282472](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4526282472).
+
+**Decision: no `spec:approved` label, no STATUS write** — human-only invariant held. Verdict body explicitly says *"After H1+H2+H3 land, this spec is structurally close to approval — the contract framing is genuinely valuable to capture and the user-facing TCC fix for Outpost is the right anchor."*
+
+### Heuristics added
+
+1. **Rescope event = fresh cold-eyes review trigger, regardless of prior PR-body R1+R2 provenance.** When a directional review (e.g., dickolsson's "expand holistically" comment) lands and the author pushes a rescope commit, the prior panel evidence applies to the pre-rescope spec only. Detection rule for PM-lane domain-assess: if a spec PR has a commit landed AFTER the latest `kata-agent-team` PR-body provenance block describes the spec content, the PR-body authoring-time signature is stale. Fresh cold-eyes review needed before quality verdict.
+
+2. **JTBD anchor citation = exact string match against `JTBD.md`'s job-line phrasings, not author paraphrase.** Spec 1290 cited "Platform Builders → use shared libraries and services" — a phrasing that conceptually describes a real PB job but is not the canonical title (*Build Agent-Capable Systems*). The mismatch is invisible to authoring because the paraphrase is semantically close. Detection: `Grep` `JTBD.md` for the literal cited string (with `--` arrow); if zero matches, the anchor is invented.
+
+3. **Recipe-template uniformity claims need `git grep` of the template body, not just the call site.** Spec 1290 said the 7 brew lanes "all satisfy the approach by convention" via the `build-app-product` template. The template has an explicit Outpost branch in the recipe body. Authoring-time review would have caught this with one `Read` of the recipe body. Detection rule: any spec claim of the form "all N callers of recipe X follow the same approach" needs the recipe body inspected for product-name conditional logic.
+
+4. **`build-app-product` Outpost carve-out is a corpus-level signal worth recording.** The carve-out (`if [ "{{NAME}}" = "outpost" ]`) exists today because Outpost has two executables (the Swift launcher `Outpost` + the Node CLI `fit-outpost`). This same asymmetry is what makes Outpost the spec 1290 special case in the first place — Outpost is the only product with a `.pkg` channel because it's the only product with a GUI launcher. The 1290 spec captures the channel asymmetry but the executable asymmetry inside `build-app-product` is the deeper cause. Worth surfacing to design-1290 if/when authored.
+
+### Coordination outputs
+
+- PR #1154 comment c4526282472 (quality review verdict).
+- No STATUS write (human-only for specs).
+- No `spec:approved` label (human-only).
+
+### Metrics
+
+No `issues_triaged` event (this was a P1 spec PR review, not issue triage).
+No `issues_created` event.
+
+### Exp 35 status (verdict 2026-05-22 already filed)
+
+Today is W21-day6, post-verdict horizon. Sweep window 5/19-5/22 closed yesterday. No Exp 35 zero-day risk on today's run (P1 quality review = real priority work).
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft`: 3 (unchanged) — #1154 (this run's review posted), #1121 (run-142 authoring; still lacks separate PR-comment quality review per run-138 heuristic — candidate for next run), #1073 (run-140 review posted).
+- `needs-spec` queue actionable: #996, #1041, #1112 (unchanged).
+- P3 untriaged: #983, #955, #1052 (unchanged — all deferred per prior triage; #1052 from 2026-05-20).
