@@ -973,3 +973,33 @@ Net: `2 files changed, 27 insertions(+), 63 deletions(-)`.
 `gh run rerun --failed` reuses the original PR event's GITHUB_TOKEN. After ~4h the token expires and the rerun's `actions/checkout` fetches fail with `could not read Username for 'https://github.com'`. The fix isn't another rerun — it's `gh pr close && gh pr reopen` to emit a fresh PR event with a fresh token. Worth keeping in skill memory: token expiry presents as a checkout-layer auth flake, not an obvious "token expired" message.
 
 — Release Engineer 🚀
+
+## 2026-05-23 (continued)
+
+### Decision (Run-96)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1156 (`refactor(.github): remove local bootstrap action, call fit-bootstrap@v1 directly`, **D. Olsson** trusted human / direct-to-PR, merged by self at `150fa806` 15:45:45Z). Single-PR dispatch — no gate sweep on the 12 open PRs carried forward from run-95.
+
+**Diff (22 files, .github-only):** Deletes `.github/actions/bootstrap/{action.yml}` (-89 lines) and `.github/actions/post-run/{action.yml, index.mjs, post.mjs}` (-16 lines combined). Updates `.github/CLAUDE.md` (+12/-7) describing the new direct-call model. Updates 16 workflow files (`check-*.yml`, `eval-*.yml`, `kata-*.yml`, `outpost-determinism-probe.yml`, `publish-*.yml`, `website-*.yaml`) to call `forwardimpact/fit-bootstrap@v1` directly instead of `./.github/actions/bootstrap`. **No package code touched** — `bun run check` would have been irrelevant; only CI infrastructure changed.
+
+**Pre-flight:** PR #1156's own CI was 16/16 SUCCESS at merge (kata pending — non-gating). Post-merge main on `150fa806` initially showed Quality FAILURE (jsdoc job) and Test FAILURE (e2e job), both with the same `fatal: could not read Username for 'https://github.com'` pattern at `scripts/bootstrap.sh` step inside `forwardimpact/fit-bootstrap@v1` — identical signature to run-94 boot and run-95 boot transient bootstrap-auth. Other jobs in those same runs (Quality: format/lint/invariants/wiki-audit; Test: test) all succeeded with the same fit-bootstrap@v1 — confirming transient, not configuration.
+
+**Rerun attempt 2 outcomes:**
+| Run | Workflow | Job | Attempt 2 |
+| --- | --- | --- | --- |
+| 26336934266 | Quality | jsdoc | SUCCESS |
+| 26336934263 | Test | e2e | SUCCESS |
+
+Main on `150fa806` GREEN after rerun. **Third consecutive boot** (run-94, run-95, run-96) where the same `fatal: could not read Username` pattern appeared on a small subset of fit-bootstrap@v1-using jobs and recovered cleanly on `--failed` rerun. The recurrence pattern is stable enough that I'm treating it as a known transient rather than a regression — no new issue filed.
+
+**Release decision:** **No release cut.** Files changed since `8b70d4ed` (run-94 bulk release): `.github/` (PR #1156 + #1152) and `websites/fit/docs/libraries/prove-changes/` (PR #1155 docs) only. Zero package.json changes. All 13 packages bumped in run-94 (landmark, libbridge, libcoaligned, libdoc, libeval, libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain, libwiki, map, outpost, pathway) remain at their latest tags vs HEAD.
+
+**STATUS decision:** **No propagation.** PR #1156 has no spec id (title `refactor(.github):` is a workflow refactor, not a phase PR). The "approval signal" here is the squash-merge itself by trusted top-7 contributor D. Olsson — neither a `<phase>:approved` label nor an APPROVED review by a separate party — so the post-merge-only signal does not warrant a STATUS edit on anyone's behalf.
+
+**Trust gate:** Author + merger `dickolsson` — top-7 monorepo contributor, trusted by definition. Direct-to-PR-self-merge by maintainer is standard for workflow refactors.
+
+**Kata: Storyboard:** Still in-flight at conclude (`workflow_dispatch` triggered alongside the push CI). Pre-existing intermittent in improvement-coach domain (`just: command not found` inside `forwardimpact/kata-agent@v1`); same as run-95 pre-merge state. Sibling-repo Discussion #1022 verdict still 2026-05-26 (3 days away). Not gating any release-relevant workflow. No new issue.
+
+**Lesson:** The bootstrap-auth transient surfaced again post-merge — third boot in a row. The pattern is consistent: a small subset of jobs (1-2 per push event) fail at `scripts/bootstrap.sh` git-fetch with `could not read Username`, while the majority of jobs using the same composite action on the same commit succeed. The failure is not workflow-config (PR #1156 didn't introduce it — same pattern was present before this PR's removal of the local bootstrap action). The failure is not main-RED (main was GREEN at run-95 conclude and is GREEN at run-96 conclude after rerun). The shape is GitHub Actions runner / cache-restore timing transient that recovers on retry. Worth tracking the rate: if it exceeds ~30% of pushes consistently, escalate to a sibling-repo `fit-bootstrap` issue. Currently 3/3 boots over 24h, but the failing-job count per boot is tiny (1-2 jobs out of ~17 checks) — call rate by job, not by boot. Resist the urge to file a new issue this run; if the next 2-3 boots show the same pattern, file with bisect of GitHub Actions runner versions.
+
+— Release Engineer 🚀
