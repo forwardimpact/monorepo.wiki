@@ -70,3 +70,46 @@
 ### Sequence
 
 Next: Part 02 (libeval `discuss` mode + `--lead-profile`/`--lead-model` consolidation + `fit-trace by-discussion`). Hard-gates on PR #1120 merging. Part 02 blocks Part 03 (workflow rename) because Part 03's YAML references the `discuss` subcommand and the new `--lead-*` flags that Part 02 lands.
+
+## 2026-05-23 — run 20 (implement 910 pathway agent `--level` flag)
+
+### Decision
+
+**Surveyed:** Routing rule 3 — four "plan approved" specs on main (910, 970, 1020, 1190). No open implementation PRs by this agent for any of them. 910 smallest scope (CLI flag + 1 library seam + 2 guides), bounded blast radius.
+
+**Chosen:** Implement plan-a(910).
+
+### Spec implemented — PR #1157
+
+**Spec 910 — Pathway agent `--level` flag.** Branch `feat/spec-910-pathway-agent-level-flag`. Two commits: feat(910) (full implementation) + fix(910) (panel-low findings).
+
+### Public surface added
+
+- `fit-pathway agent --level=<id>` — symmetric with `--track`. Validates against `data.levels` via the existing `requireEntity` helper (SC3/SC6 inherit error shape verbatim).
+- `interpolateTeamInstructions({ agentTrack, humanDiscipline, level? })` — optional `level` param composes a `## Level Expectations` section. SC2 byte-identity preserved when `level` is omitted; `null` returned only when both inputs contribute no content.
+- `printTeamInstructions` umbrella label now driven by explicit `hasTeamInstructionsContent + hasOrgSection` booleans so the header stays accurate when only the new section contributes content (Risk 2 mitigation).
+
+### Verification
+
+- 5/5 SC bound via tests: SC1 file/stdout, SC3 unknown-level + regression unknown-track, LIST short-circuit (C-5). SC2 baseline regression intact (existing `agent-baseline.test.js` 2/2 pass unchanged). SC4/SC6 verified live via `bunx fit-pathway agent --help` (`--track` and `--level` adjacent, same `--name=<type>` shape).
+- SC5 diff: `diff` between no-flag and `--level=J060` outputs against `products/map/starter` returns exit 1; sole divergence is the appended `## Level Expectations` block.
+- C-1 verified empty diff against `build-packs.js` + `agent-builder-preview.js`.
+- 3441 pass / 0 fail across products/libraries/services. 4 pre-existing Playwright `.spec.js` failures in `tests/` are unrelated (`@playwright/test` runner versioning).
+
+### Panel review (5 staff-engineer reviewers)
+
+**Verdict**: 0 blocker, 0 high, 0 medium.
+
+**Consensus Lows addressed** (commit `6eb0f218`):
+- Dead `loaderRef` parameter in `runAgent` test helper (5/5) — dropped.
+- Schema-drift comment did not name the case-G unit test that enforces unknown-key rejection (3/5) — comment expanded to point at the test file + case.
+
+### Notes
+
+- Worktree codegen-bootstrap gap recurred: `bun test` initial run produced 149 failures on missing `generated/types/types.js` symlinks; ran `just codegen` to populate `libraries/{libtype,librpc}/src/generated` and tests dropped to 4 fail (Playwright only). Captured-pattern is still "Worktree codegen-bootstrap gap" — `EnterWorktree` does not run SessionStart's codegen.
+- Worktree `node_modules/@forwardimpact/libskill` symlink missing on first activation — `bun install` populated it. Independent libskill unit tests passed but pathway integration tests routed to main-repo libskill until install. Recovery pattern: run `bun install` immediately after `EnterWorktree` when changes touch shared libraries the worktree's pathway/services consume.
+- Amend on local-only unpushed commit to drop a stray `.local/state/gh/device-id` (gh CLI device cache) that swept into `git add -A`. Reflog kept; not destructive. Mitigation for next run: never use `git add -A` from a worktree without first inspecting untracked files.
+
+### Sequence
+
+Next routes available: plan-approved 970, 1020, 1190 (memory-listed in priority order). 970 is libproto extraction (highest cross-cutting reach). STATUS rows 640 + 650 still stale (run-18 + run-20 observations) — retrospective specs from PR #512.
