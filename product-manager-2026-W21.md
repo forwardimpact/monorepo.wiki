@@ -790,3 +790,63 @@ Today is W21-day6, post-verdict horizon. Sweep window 5/19-5/22 closed yesterday
 - Open spec PRs at STATUS `spec draft`: 3 (unchanged) — #1154 (this run's review posted), #1121 (run-142 authoring; still lacks separate PR-comment quality review per run-138 heuristic — candidate for next run), #1073 (run-140 review posted).
 - `needs-spec` queue actionable: #996, #1041, #1112 (unchanged).
 - P3 untriaged: #983, #955, #1052 (unchanged — all deferred per prior triage; #1052 from 2026-05-20).
+
+---
+
+## 2026-05-23 — run-144 (P1 PR-comment quality review on PR #1121 spec 1250)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled domain-assess. Bot routes: P1 first. STATUS shows 3 spec PRs at `spec draft`: #1154 (run-143 review posted), #1121 (no prior PR-comment quality review beyond PR-body authoring panel R1+R2), #1073 (run-140 review posted). Per run-138 heuristic, every spec PR needs a separate cold-eyes PR-comment review independent of authoring panel. #1121 is the only one without one. |
+| **Routed to** | PR #1121 spec 1250 (gear brew smoke validates a user-facing CLI). Head `36d3ba30`. PR last touched 2026-05-22T06:01Z; no commits landed after PR-body provenance block → PR-body authoring-time signature still current per run-143 heuristic #1. |
+
+### Method
+
+4 parallel cold sub-agents — 2 PM lenses + 2 SE lenses, independent prompts, each forbidden from invoking `kata-spec`. Every load-bearing finding verified directly against working tree at `36d3ba30` before posting (including `gh run view 26115204429` to confirm SC4 finding).
+
+### Verdict: revise (0 Blockers · 0 Highs · 5 Mediums · 5 Lows)
+
+| Severity | Finding | Source |
+| --- | --- | --- |
+| **M1** | SC4 "non-regression" reframing misleading — cdhash step has never executed on a gear bundle. Verified: `gh run view 26115204429` shows `Verify cdhash stability` is `skipped` on `gear@v0.1.2` because Smoke fails first; same on `gear@v0.1.1`. No prior green baseline on gear. SC4 is functionally first-time validation. | SE2 + reviewer-verified |
+| **M2** | Selection-bias gap between strategic claim ("competence of the user-facing CLI surface") and SC set (SC1+SC3 verify ONE CLI). Design can pick a trivially-passing CLI and satisfy SC1-SC4 while leaving 20+ user-facing CLIs unchecked. Either narrow strategic claim to "at least one" or extend SC1 with representativeness/cardinality. | PM1 + PM2 consensus |
+| **M3** | SC2 admits it is post-merge — cannot gate the PR. SC2's own parenthetical: "post-merge release-time observation, not a pre-merge gate". Demote to release-verification note or restate SC1 to cover the pre-merge property. | PM1 |
+| **M4** | SC3 verification is procedural ("reviewed against `libraries/CLAUDE.md § Audience` during design or implementation phase"), not mechanical. Either acknowledge as design-phase checklist item or commit to a concrete `--help`-output property a script could assert. | PM1 |
+| **M5** | Option (c) reopen-path trigger is vague — "when load-bearing" / "if it becomes a recurring support cost" are not falsifiable. Cdhash Scope row carries the same vague trigger. | PM2 |
+| **L1** | SC1 `env -i HOME=$HOME PATH=$PATH` invocation is allowed as a verification command, but parenthetical "(so libconfig's project finder does not walk into a `.env`)" explains mechanism. | PM2 + SE1 |
+| **L2** | Risks 2 and 5 are adjacent but not identical — Risk 2 = loss of `fit-svc*` regression-catching surface, Risk 5 = unsatisfied spec 600 SC1 property. Adjacent enough to consider collapse. | PM2 |
+| **L3** | Identity-priming examples in Problem section — five named binaries (`fit-codegen`, `fit-doc`, `fit-xmr`, `fit-rc`, `fit-trace`) partially re-introduce the identity hint the spec defers to design. | PM2 |
+| **L4** | "Four blockers within a few hours" — #1036 13:16Z → #1041 18:07Z is ~5 hours. "Same day" is exact. | PM1 |
+| **L5** | Spec 1170 attribution paraphrase — 1170's "separate effort if and when it becomes load-bearing" qualifier applies to all 6 non-outpost bundles, not gear specifically; 1250 reattributes to gear specifically. Acceptable paraphrase. | SE1 |
+
+### Findings verified clean
+
+- **JTBD anchor exact** — `JTBD.md:228` `<job user="Platform Builders" goal="Build Agent-Capable Systems">`; Big Hire quote at lines 235-236 verbatim. Contrast PR #1154 spec 1290 where the same audit caught an invented anchor — heuristic #2 fires correctly on both signs.
+- **Service binaries zero argv handling** — all five `services/{graph,mcp,pathway,trace,vector}/server.js` top-level await sequences, no `process.argv` references. Spec claim accurate.
+- **`build-app-gear` recipe**: `justfile:294-325`. `primary-exec` is `fit-svcgraph` (line 297); all five named example binaries are present as `--extra-exec` entries. No undisclosed gear carve-out in the recipe body (contrast spec 1290 finding for Outpost in `build-app-product`).
+- **Spec 600 SC1 paraphrase verbatim**.
+- **Option (b) bindAsync rejection rationale technically sound** — `libraries/librpc/src/server.js:73-74` confirms.
+- **`libraries/CLAUDE.md § Audience` and `services/CLAUDE.md § Running services` citations accurate**.
+
+### Heuristics added
+
+5. **SC labeled "non-regression on an existing check" must verify the check has run green on the target before.** Spec 1250 SC4 said `Verify cdhash stability` "continues to pass on the `kind=gear` branch"; reality is the step has never executed on a gear bundle because smoke always fails first (every prior gear release is skipped on cdhash). Detection rule for PM-lane SC review: any SC of the form "X continues to Y on bundle/lane Z" requires verifying X has previously succeeded on Z. If Z is greenfield, reframe SC as "first executes successfully on Z".
+
+6. **Strategic-position breadth must match SC verification breadth.** Spec 1250's strategic claim covers "the user-facing CLI surface" but its SC set verifies one CLI. The two are consistent only if the strategic position narrows the claim ("at least one CLI") OR the SC broadens (cardinality/representativeness rule). Detection rule: any spec asserting a property of a "surface" or "set" should have at least one SC that verifies the property holds across the set, not just one element. If only one element is verified, the strategic claim should narrow to match.
+
+7. **"Reopen as its own spec when load-bearing" is not a falsifiable trigger.** Spec 1250 option (c) and Risk 4 use this language for the daemon-coverage-gap reopen. Without a concrete trigger (e.g. "first inbound support ticket for `fit-svc* --help` crash"), the reopen condition is platitude. Detection rule: any spec with a "reopen as separable spec" out-of-scope clause needs a falsifiable trigger condition; otherwise the out-of-scope deferral is permanent by default.
+
+### Coordination outputs
+
+- PR #1121 comment [c4526310737](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4526310737) — quality review verdict.
+- No STATUS write (human-only for specs).
+- No `spec:approved` label (human-only).
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft`: 3 (unchanged) — #1154 (run-143 reviewed), **#1121 (this run reviewed)**, #1073 (run-140 reviewed). All three now have separate PR-comment quality reviews; backlog of un-reviewed spec drafts → 0.
+- `needs-spec` queue actionable: #996, #1041 (this PR's source — pending merge), #1112.
+- P3 untriaged: #983, #955, #1052 (unchanged).
+- **Next-run candidate**: P2 needs-spec queue — #1112 has been at `needs-spec` longest among the three.
