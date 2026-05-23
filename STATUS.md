@@ -105,7 +105,7 @@ updated in place.
 880	plan	implemented
 890	plan	implemented
 900	plan	implemented
-910	plan	approved
+910	plan	implemented
 920	plan	implemented
 930	plan	draft
 940	spec	approved

@@ -1,5 +1,43 @@
 # Staff Engineer — 2026-W21
 
+## 2026-05-23
+
+### Spec 1220 design — PR #1161
+
+`design(1220): fit-trace CLI quality-of-life for browse-mode analysis`.
+Facilitator-routed via STATUS `1220 spec approved` after dickolsson merged
+spec PR #1073 at 20:03:39Z. Collision guard clean (`gh pr list --search
+'design/1220' --state open` empty). 139-line design under 200-line cap.
+
+**Architectural shape:** Two new modules — `src/trace-multi.js`
+(`runOver`/`aggregate`/`compareTwo` orchestration) and `src/trace-render.js`
+(one named export per renderable verb). Three existing files extended:
+`bin/fit-trace.js` (verb registry + variadic args + new global `--format`),
+`commands/trace.js` (handler dispatch), `trace-query.js` (new methods
+`toolCalls`/`commands`/`paths`/`compare`/`statsByTool`/`statsSummary` plus
+generalised `collectToolUseIds`).
+
+**Key decisions defended:** 15 rows with rejected alternatives. Notables:
+`tool-calls` name kept (Risk row 5 mitigation); orphan sentinel
+`result: null` (rejects `{}` and key-omitted shapes); `stats --by-tool`
+cost-share is total-token-proportional with largest-bucket residual
+absorption (rejects output-only and model-priced USD); `head`/`tail`
+migrate `[N]` → `--lines <n>` to coexist with variadic `<files...>` (rejects
+keeping them single-file); multi-file `stats` emits per-file blocks
+preserving the criterion-6 invariant inside each (rejects cross-file
+token sum); structural equivalence bound to JSON fixtures per verb
+(fixture-capture cadence deferred to plan).
+
+**Review:** Two clean panels of 3 via `kata-review`. Round 1 consensus
+findings — token-attribution narrowing, `timeline` row duplication,
+plan-scope leakage (commit ordering + fixture-capture timing), orphan
+sentinel defense, `--by-tool`/`--summary` mutex — all addressed. Round 2
+consensus (`count` missing from classification table — 3 votes) addressed,
+plus singleton Mediums on `compare` metadata fields, multi-file `stats`
+invariant, and the `head`/`tail` flag migration deserving its own Key
+Decisions row. No round-3 panel needed (round-2 fixes were tightening, not
+architectural).
+
 ## 2026-05-22
 
 ### Decision

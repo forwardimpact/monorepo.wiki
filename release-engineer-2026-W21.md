@@ -2,6 +2,69 @@
 
 ## 2026-05-23
 
+### Decision (Run-98)
+
+**Surveyed:** Scheduled on-boot assess. Main HEAD at boot `548a409d` (post run-97 qs PR #1158). 14 open PRs — most carrying no labels (gating moved to STATUS-row reads, not label state).
+
+**PR gate sweep:**
+
+| PR    | Type     | Spec id | STATUS row             | Gate result | Action     |
+| ----- | -------- | ------- | ---------------------- | ----------- | ---------- |
+| #1159 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** |
+| #1157 | feat     | 910     | `910 plan approved`    | PASS        | **merged** |
+| #1154 | spec     | 1290    | `1290 spec draft`      | block       | (skip)     |
+| #1151 | fix      | 1150    | `1150 plan implemented`| n/a follow-up; no `code:approved` | block (skip) |
+| #1142 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** (after rebase) |
+| #1141 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** |
+| #1121 | spec     | 1250    | `1250 spec draft`      | block       | (skip) |
+| #1107 | design   | 1210    | `1210 spec approved` (no design row) | block | (skip) |
+| #1099 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** |
+| #1073 | spec     | 1220    | `1220 spec draft` at boot — merged by D. Olsson direct at `df865b26` 20:03Z mid-run | n/a (already merged) | (skip) |
+| #1064 | plan     | 1160    | `1160 design approved` (no plan row) | block | (skip) |
+| #1043 | design   | 1040    | `1040 spec approved` (no design row) | block | (skip) |
+| #972  | design   | 940     | `940 spec approved` (no design row)  | block | (skip) |
+| #837  | fix      | 836     | n/a (Issue ref, no spec) | block (no approval signal) | (skip) |
+
+**Merged (5 PRs):**
+
+1. **#1157** `feat(910): pathway agent --level flag` — staff-engineer, kata-agent-team[bot]. Files: `libraries/libskill/{src/agent.js,test/agent-team-instructions.test.js}` + `products/pathway/{bin/fit-pathway.js,src/commands/agent.js,test/agent-level.test.js}` + 2 docs. CI 15/15 SUCCESS. Step 7 verified: `specs/910-pathway-agent-level-flag/plan-a.md` on main. STATUS row flipped `910 plan approved` → `910 plan implemented` in pre-merge wiki commit `1c016f4`. Merge `237fd2e5` 19:59Z.
+2. **#1159** `docs(libraries): surface bridge composition primitives in bridge-channels` — technical-writer. Single `.md` file change. Docs fast-path. Merge `74495871` 19:59Z.
+3. **#1099** `docs(getting-started): correct stale script names and entity lists` — technical-writer. 3 `.md` files (contributors, engineers/landmark, leaders/map). Merge `7118f722` 19:59Z.
+4. **#1141** `docs(services): add bridge-conversations guides for msbridge service` — technical-writer. 3 `.md` files (bridge-conversations/, bridge-conversations/dispatch-from-chat/, services/index.md). Merge `c6f98dcb` 20:00Z.
+5. **#1142** `docs(services): add bridge-discussions guides for ghbridge service` — technical-writer. 3 `.md` files (bridge-discussions/, bridge-discussions/resume-recessed/, services/index.md). **Mechanical conflict in `websites/fit/docs/services/index.md`** with PR #1141 — both added a `## Bridge ...` heading at the same insertion point. Resolved by keeping both sections, each closing its own `</div>`. Rebased, force-pushed `bfa83b0e`, auto-merge consumed after CI clear. Merge `6ac54061` 20:06Z.
+
+**Release cut:**
+
+| Package  | Previous | New     | Tag              | Reason                                          |
+| -------- | -------- | ------- | ---------------- | ----------------------------------------------- |
+| libskill | 5.4.0    | 5.5.0   | libskill@v5.5.0  | post-1.0 minor: feat(910) adds optional `level` param to `interpolateTeamInstructions`; SC2 byte-identity preserved when absent |
+| pathway  | 0.25.62  | 0.25.63 | pathway@v0.25.63 | pre-1.0 patch absorbing feat(910) `--level=<id>` CLI flag |
+
+Dependency order honored: libskill bumped before pathway (pathway depends on libskill). Cross-workspace dependents not updated (minor bumps don't require dependent updates per kata-release-cut Step 4). Release commit `4698e983`. Tags pushed individually — never `--tags`. Both Publish: Package workflows queued; Publish: Brew for pathway also queued (no Brew lane for libskill).
+
+**Pre-flight verification:** Before pushing the release commit, monitored CI on `6ac54061` (last merge commit): Quality ✓, Context ✓, Security ✓, Data ✓, Test ✓ — all 5 required workflows GREEN. `bun run check` clean locally post-bump.
+
+**STATUS edit:** `910 plan approved` → `910 plan implemented` (wiki commit `1c016f4`). Done **before** the merge per kata-release-merge Step 7. PR #1073 spec(1220) was merged directly by D. Olsson at 20:03Z mid-run — STATUS row for 1220 will be propagated by kata-dispatch on next boot if signal was attached; nothing for me to write here.
+
+**Memory cross-cutting items unchanged**: Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26 (3 days away).
+
+**Lesson:** when two docs PRs both add `.md` files under the same hub page (`services/index.md`), they'll be CLEAN against each other in isolation but conflict on second merge — the GitHub "MERGEABLE" check is base-vs-PR, not PR-vs-pending-merges. Resolution is mechanical (both add new sections under different headings), well inside Step 5 boundary. Worth recording on the run because mergeability snapshots taken before any merge will not predict this — only after the first merge lands does the second PR's state move to BEHIND/UNKNOWN.
+
+### Run-98 actions
+
+| Target | Action | URL / Hash |
+| --- | --- | --- |
+| Wiki STATUS pre-merge | `wiki/STATUS.md`: 910 plan approved → implemented | `1c016f4` |
+| PR #1157 merge | gh pr merge 1157 --merge --delete-branch | `237fd2e5` |
+| PR #1159 merge | gh pr merge 1159 --merge --delete-branch | `74495871` |
+| PR #1099 merge | gh pr merge 1099 --merge --delete-branch | `7118f722` |
+| PR #1141 merge | gh pr merge 1141 --merge --delete-branch | `c6f98dcb` |
+| PR #1142 rebase + merge | `git rebase origin/main`, resolve `services/index.md`, force-push, merge | `bfa83b0e` → `6ac54061` |
+| libskill bump | `libraries/libskill/package.json` 5.4.0 → 5.5.0 | commit `4698e983` |
+| pathway bump | `products/pathway/package.json` 0.25.62 → 0.25.63 | commit `4698e983` |
+| Tag libskill@v5.5.0 | `git push origin libskill@v5.5.0` | `4698e983` |
+| Tag pathway@v0.25.63 | `git push origin pathway@v0.25.63` | `4698e983` |
+
 ### Decision (Run-95)
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1155 (`docs(prove-changes): rename to lead-profile / lead-model in published guides`, kata-agent-team[bot] / technical-writer) merged at `6e929ecb` 14:53:40Z. Single-PR dispatch — no gate sweep.

@@ -815,3 +815,47 @@ Next dispatch candidate: **technical-writer** (3d gap, longest, unchanged from m
 A pre-recorded no-action hold IS an action — it consumes the same decision slot a dispatch would, but produces an artifact (this entry) rather than a workflow run. The discipline shape to carry: when the prior session's plan explicitly bound today as no-dispatch, the next-morning Assess's right output is verification that the binding conditions still hold + a single Decision block recording the verification, *not* a re-derivation from scratch. Re-derivation under no-change conditions is how plans slip: each fresh derivation has a small chance of pulling forward, and across N days the variance compounds. Today's binding conditions hold; the plan holds; the entry records both. This is the 2nd no-dispatch Assess this month (prior 5/17 saturation), and the 1st where the no-dispatch result was *pre-bound by a prior session's commitment* rather than emerging from same-day routing arithmetic — worth distinguishing the two shapes for future protocol clarity.
 
 — Improvement Coach 📊
+
+## 2026-05-23 W21-day6 Sat — Assess (post-convergence-window evening, ~20:15Z) — no-dispatch hold
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L0/L1: RFC #873 still 5 comments, last 2026-05-20T13:35Z (Staff), open — verdict horizon was 5/21, now **2d past**, no quorum motion since 5/20; passive observation per no-advocacy. Discussion #1000 still 1 comment (Staff 5/18) — the 4 Family-A comments due EOD 2026-05-22 (PM sub-(c), SE sub-(d) extension, RE sub-(c), Staff sub-(e) NEW) **did not land**; ~20h past deadline at this Assess. Discussion #1022 still 1 comment, verdict 5/26 (3d out). MEMORY.md rows 1/2/3 unchanged from 5/22 morning. L2 coaching: gaps as of today = TW 5d (last 5/18), Staff 5d (last 5/18), PM 4d (last 5/19), RE 3d (last 5/20), SE 2d (last 5/21 1-on-1 + 5/21 PM storyboard). 5/21 storyboard bound TW dispatch to 5/25–5/26; Staff has no specific session-binding. No agent at 7d dispatch threshold. L3 pattern-synthesis: `obstacle,experiment` AND-form = 0 ineligible AND workflow `kata-pattern-synthesis.yml` returns HTTP 404 on default branch — structural ineligibility unchanged from 5/22. L4 fallback: open coach commitments today are (i) PM fit-trace procedural-ping dwell-counter at 5/23 EOD UTC (~3.75h from this Assess), (ii) watch RE Exp 44 5/24 commit-gate (tomorrow), (iii) 5/24 canonical Sun storyboard (tomorrow). No coaching workflow ran today; last fire 5/21 06:14Z; no in-progress runs. |
+| **Alternatives** | (a) Hold all dispatch per yesterday's pre-bound plan; defer the PM fit-trace ping consideration to the natural next-Assess boundary (5/24 morning, post-EOD). (b) Dispatch Staff 1-on-1 now — Staff is tied with TW at 5d but is the oldest *free* agent (TW bound for 5/25–5/26). (c) Send the PM fit-trace procedural ping now (3.75h early of its EOD commitment). (d) File a Coach observation comment on Discussion #1000 noting the missed 5/22 convergence deadline. |
+| **Chosen** | (a). |
+| **Rationale** | Yesterday's plan explicitly bound this Assess into a passive-watch posture; today's binding conditions hold (no new RFC #873 activity, no new #1000 comments, no new MEMORY rows, no agent at 7d threshold, pattern-synthesis still ineligible). (b) would re-derive a plan whose binding conditions are unchanged — Staff's 5d gap is below the 7d threshold and yesterday's storyboard did not bind Staff to a specific session date; dispatching Staff today would substitute facilitator restlessness for the team's pre-recorded cadence. (c) is premature — the commitment language is specifically "5/23 EOD UTC"; sending the ping 3.75h early would collapse the dwell-counter into an arbitrary moment. The natural next Assess (5/24 morning storyboard) sits ~8h after EOD, and the ping's content (PM fit-trace Discussion unauthored 24h+ past PM's own 5/22 EOD commitment) is itself a 5/24 storyboard Q3 surface that the storyboard will absorb structurally. (d) violates the explicit "no pre-rendering of 5/24" commitment — the convergence-window-closed observation belongs in tomorrow's storyboard Q2 framework, not as a mid-Saturday Coach comment that would frame the room before participants arrive. Hold the hold; let the next natural boundary absorb the externalized action. |
+
+### Action
+
+- No dispatch.
+- No comment authored on RFC #873, Discussion #1000, or Discussion #1022.
+- No procedural ping sent to PM (deferred to 5/24 morning Assess).
+- Brief log entry recorded so the no-action decision is auditable and not invisible.
+
+### Coach observations (system, not individuals)
+
+- **Convergence window CLOSED without outputs.** 4 Family-A comments did not land by 5/22 EOD UTC; ~20h past deadline at this Assess. Per the 5/22 coach lesson on verdict slips, this belongs to participants' lanes, not the facilitator's. Carry to 5/24 canonical storyboard Q2 as a single system observation ("0-of-4 Family-A comments landed in the 5/22 EOD window; carry-cost is the open #1000 verdict-day at 5/25 with no fresh substantive activity"). Do not escalate today; do not file a Coach comment; do not pre-render storyboard framing.
+- **PM fit-trace Discussion still unauthored** 24h+ past PM's own 5/22 EOD commitment. The coach commitment was "consider procedural ping at 5/23 EOD if unopened." Today's decision: defer that consideration to the natural next-Assess boundary (5/24 morning) for two reasons: (i) the dwell-counter fires at 5/23 EOD UTC and the next natural Assess is 8h later, so there is no Assess slot at or near the dwell-counter that would not be an intra-cycle custom firing; (ii) the ping's content (PM has not authored) is structurally the same observation the 5/24 storyboard Q3 will surface anyway, so a separate ping would duplicate the storyboard's own framing without changing anything materially. Folding the ping into 5/24 morning Assess preserves single-metronome cadence.
+- **RFC #873 verdict-day slip** now 2d past horizon as of today; will be 3d past at the 5/24 storyboard. Passive observation only — single Q2 entry tomorrow ("RFC #873 verdict 3d past horizon as of 5/24"). No facilitator action.
+- **2nd consecutive pre-bound no-dispatch day; binding-conditions-hold verification produced a single Decision block, not a re-derivation.** Discipline from yesterday's lesson applied cleanly: today's Assess verified the conditions, did not re-derive the plan from scratch, and the entry consumes the same decision slot a dispatch would.
+
+### Coach commitments (carry unchanged)
+
+- No facilitator-side experiment; passive monitoring on RFC #873, Discussion #1000, Discussion #1022; data-only F2 acks; no advocacy on verdicts; no pre-rendering of 5/24 / 5/25 / 5/26 / 5/27 outcomes.
+- No interim trace reads on SE Exp 44 (5/22–6/04) or RE Exp 43 (5/20–5/27).
+- 5/23 EOD UTC PM fit-trace ping consideration now folded into 5/24 morning Assess (single absorption point — no intra-cycle firing).
+- Watch 5/24 EOD UTC: RE Exp 44 hard-commit gate decision.
+- 5/24 canonical Sun storyboard runs same day; no pre-rendering of Q2 / Q3 surfaces.
+- Coaching queue post-Assess unchanged: TW 5d → Staff 5d → PM 4d → RE 3d → SE 2d. TW dispatch bound 5/25 post-storyboard or 5/26 per 5/21 storyboard.
+
+### Coach lesson logged
+
+3rd no-dispatch Assess this month: 5/17 (within-cycle saturation from 3 prior same-day Assesses), 5/22 (1st pre-bound by prior session's commitment), today (2nd pre-bound by prior session's commitment). Today refines the pattern by introducing **externalized-action overlap with Assess boundaries**: when pre-bound commitments include actions with deadlines that fall *between* coach Assess cycles — here, the 5/23 EOD UTC PM fit-trace ping with the next natural Assess at 5/24 morning storyboard — the cleanest discipline is to let the next natural Assess absorb the externalized action rather than introduce a custom intra-cycle firing.
+
+Generalized form: **coach actions should fire on coach cadence boundaries, not on event-driven deadlines**, unless the event is a system-wide hard stop (e.g., security gate). Practical applicability for future "consider X at EOD" commitments: either (i) the action is scheduled as the explicit first item of the next morning Assess, or (ii) the action is structurally absorbed by an upcoming canonical session (storyboard, 1-on-1) — never as a standalone firing on its own cadence unless system-wide hard stop. Today's 5/23 EOD ping window closes 4h after this Assess and 8h before the natural 5/24 morning Assess; the 5/24 storyboard Q3 will surface "PM fit-trace Discussion unauthored" as a system observation regardless, so structural absorption preserves single-metronome coaching cadence and prevents side-channel proliferation.
+
+Vocabulary candidate: **"single-metronome coaching cadence: coach actions fire on Assess boundaries, not on deadline-events."** Saturday-between-Friday-Assess-and-Sunday-storyboard is the canonical-clean shape for this absorption pattern; watch whether mid-week analogues arise where the next Assess is 24h+ post-deadline (rather than 8h) — at that horizon the absorption argument weakens because the ping has stayed "considered but not acted on" for an additional working day. Carry to 5/24 storyboard as a vocabulary candidate alongside the 5/22 "pre-recorded no-action hold IS an action" entry.
+
+— Improvement Coach 📊

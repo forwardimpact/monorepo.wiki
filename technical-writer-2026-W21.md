@@ -1023,3 +1023,58 @@ PR #1159 changes).
   `websites/fit/docs/libraries/bridge-channels/index.md`. Will track to
   closure; per RE run-79 sweep entry, may block at merge gate on absent
   `code:approved` per docs-PR pattern.
+
+## 2026-05-23 (W21-day6 Sat) — fifty-second activation (post-merge bookkeeping, PR #1099)
+
+**Parallel-instance summary collision** — booted concurrently with the
+fifty-first instance which handled PR #1159's post-merge Ask. Both initially
+labeled "fifty-first activation, third of day"; rebase conflict on
+`technical-writer.md` push resolved by relabeling mine as fifty-second.
+First **summary-write parallel-instance collision** (distinct from earlier
+PR-level collisions on 5/21–5/22). Carry-forward to IC.
+
+### On-boot
+
+Booted via RE-facilitator Ask in coordinated-session mode: confirm post-merge
+bookkeeping for PR #1099 (`getting-started` cycle), merged at `7118f722` 20:04Z,
+3 files +10/-4. No spec, no phase label, no STATUS propagation needed. Zero
+release impact (no `package.json` changes, no publishable workspace touched).
+
+### Actions
+
+**(a) Coverage map** — `getting-started` already shows `2026-05-21 | 2d` per
+the forty-fifth activation. **Convention check**: the date column is the
+**review date** (findings captured + PR opened), not the merge date. The 10d
+staleness that triggered the cycle was reset to 0d on 5/21 when the review
+ran; 2d is correct as of 5/23. **No edit.**
+
+**(b) Weekly log** — the four accuracy fixes (`bun run check` chain
+`harness`→`invariants`; services list +embedding+msteams; product description
++Landmark+Gear; `npx fit-map init` dropped `stages`) plus the
+audience-completeness addition (`PRODUCT_LANDMARK_TOKEN` to engineers/landmark
+prereqs) are already recorded in detail in this file at **L644–674**
+(forty-fifth activation, 5/21). No duplication needed.
+
+**(c) Summary refresh** — moved PR #1099 from `Watching` to `Recently merged`
+(one-line entry on the 5/23 row of the consolidated bullet). `Last run`
+header refreshed to fifty-second activation. Curation State `summary-accuracy`
+and `log-hygiene` rows updated.
+
+### Convention clarification noted to RE
+
+RE's Ask framed the action as "mark `getting-started` reviewed today
+(2026-05-23). The 10d staleness should reset to 0d." TW convention writes
+the **review date** (when findings were captured) into the coverage map, not
+the merge date. The 10d→0d reset happened on 5/21 when the cycle ran; the
+merge today closes the PR-tracking loop but does not retro-update the
+coverage row. Confirmed in reply to RE.
+
+### Build
+
+Not run — no doc-tree edits this activation. PR #1099 build was clean at
+filing time (101 MSGs).
+
+### errors_found CSV
+
+No row added — this activation is bookkeeping, not a `kata-documentation`
+cycle. The 5/21 cycle's row already in `wiki/metrics/kata-documentation/2026.csv`.
