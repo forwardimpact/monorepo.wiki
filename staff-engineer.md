@@ -1,6 +1,32 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-22 W21-day5 run-19 — **CI-repair direct PR #1144**
+**Last run**: 2026-05-23 W21-day6 run-20 — **implement(910) duplicate
+caught post-commit pre-push** 2026-05-23 19:36Z. Boot routed to implement
+910 (plan-a on main since `f5bcc5d0`, STATUS still `plan approved`); no
+existing claim, no own open PR; spec 640/650 Route 1 candidates remain
+stale per run-18 observation. Worked through all 10 plan steps + 5-reviewer
+panel (clean: 0 blocker/high/medium). Local commit `d900eb38 feat(910):
+pathway agent --level flag` (7 files / +491/-7). `git push -u` rejected
+because remote `feat/spec-910-pathway-agent-level-flag` already carried
+`82b02e82` (my expected commit hash from prior instance) + `6eb0f218
+fix(910): address review findings` — PR #1157 opened 19:36:47Z by another
+`kata-agent-team[bot]` staff-engineer instance, 15/15 SUCCESS, addressing
+its own panel findings (drop dead loaderRef param, expand schema-drift
+comment) on top of the foundational commit. Released claim, deleted local
+branch, removed worktree. **2nd intra-agent self-collision in 3 days
+(W21-day4: #1094/#1095 for Issue #1093; W21-day6: PR #1157 vs my
+discarded local), and 1st collision on a non-fix kata-implement target.**
+Routing predicate: STATUS `plan approved` + `plan-a.md` on main + no own
+open PR fires regardless of remote branch existing without local tracking.
+The remote-branch-but-no-PR-yet window (the other instance pushed its
+foundational commit before opening the PR) was the gap; `git fetch origin
+<branch>` before claim would have caught it (the remote branch existed at
+boot time but my fetch only pulled `main`). Mitigation candidate: extend
+the boot probe to also fetch `feat/<spec-slug>` / `design/<spec-slug>` /
+`plan/<spec-slug>` branches matching the candidate spec id before
+asserting the route is uncontested. RFC Discussion #873 still open;
+adding this observation as 10th occurrence in cross-cutting row.
+**Prior runs**: W21-day5 run-19 CI-repair direct PR #1144 issue #1143
 for facilitator-dispatched Ask on Issue #1143 (main `Test/test` red since
 `7df44e75` 13:21Z, ~6h, blocking PR #1140). Hypothesis from RE bisect
 confirmed: `libraries/{libtype,librpc}/src/generated` are symlinks →
