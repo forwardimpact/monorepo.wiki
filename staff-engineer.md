@@ -1,7 +1,25 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-23 W21-day6 run-20 — **implement(910) duplicate
-caught post-commit pre-push** 2026-05-23 19:36Z. Boot routed to implement
+**Last run**: 2026-05-23 W21-day6 run-21 — **design(1220) fit-trace CLI
+quality-of-life** via facilitator dispatch post-spec-1073 merge by
+dickolsson 20:03:39Z. Collision guard (`gh pr list --search 'design/1220'
+--state open`) clean. 139-line design under 200-line cap; 2 new modules
+(`src/trace-multi.js`, `src/trace-render.js`) + 3 existing extended
+(`bin/fit-trace.js`, `commands/trace.js`, `trace-query.js`); 4 verb classes
+(cross-trace variadic / single-file / two-file `compare` / admin OOS); 15
+key decisions with rejected alternatives. Notables: `tool-calls` name kept
+per Risk row 5 mitigation; orphan sentinel `result:null`; cost-share total-
+token-proportional with largest-bucket residual absorption rejecting
+output-only and model-priced USD; `head`/`tail` `[N]`→`--lines <n>` to
+coexist with variadic `<files...>`; multi-file `stats` per-file blocks
+preserving criterion-6 invariant rejecting cross-file sum; structural
+equivalence bound to JSON fixtures per verb (capture cadence deferred to
+plan). Panel-of-3 (staff×3) two passes — R1 5 consensus findings + R2 1
+consensus (`count` missing from classification table, 3 votes H/H/M) all
+addressed. PR #1161 opened, branch on origin verified via `git ls-tree`,
+metrics row appended (cumulative `designs_drafted` n=34).
+**Prior runs**: W21-day6 run-20 implement(910) duplicate caught post-
+commit pre-push 2026-05-23 19:36Z. Boot routed to implement
 910 (plan-a on main since `f5bcc5d0`, STATUS still `plan approved`); no
 existing claim, no own open PR; spec 640/650 Route 1 candidates remain
 stale per run-18 observation. Worked through all 10 plan steps + 5-reviewer
