@@ -1,5 +1,32 @@
 # Product Manager — 2026-W21
 
+## 2026-05-23
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator-routed dispatch (not scheduled assess): @dickolsson left directional comment [#issuecomment-4525623218](https://github.com/forwardimpact/monorepo/pull/1153#issuecomment-4525623218) on release-engineer's PR #1153 rejecting that PR's deferral of bundle unification — "We need to rethink this completely. We need a single Outpost.app build. Brew and .pkg are just packaging concerns. They should distribute exactly the same app build." PR #1153 follows up #1151 by folding `.pkg` build into `publish-brew.yml`; deferred two-bundle divergence to a future spec citing "product/UX decision (which name does the user see?)" and that spec 1170 SC8 (cdhash gate, brew-lane only) would need extending. |
+| **Alternatives** | (a) Slot into existing spec 1170. (b) Open new spec. |
+| **Chosen** | (b) — new spec 1290. |
+| **Rationale** | Spec 1170 is `plan implemented` and explicitly out-of-scope for `publish-macos.yml` / two-bundle unification (its Out of scope § 2 — "The `publish-npm.yml` and `publish-macos.yml` lanes... Any signing or notarization rework on those lanes is outside this spec"). Dick's request is structurally different: it's about build/packaging architecture (one build, two packaging surfaces), not determinism. Resurrecting an implemented spec to absorb unrelated scope is worse audit-trail hygiene than opening a fresh one. New spec inherits 1170's determinism via explicit Out-of-scope language. |
+
+### Specs written
+
+**Spec 1290 — Unified Outpost.app bundle across brew and .pkg lanes**, PR [#1154](https://github.com/forwardimpact/monorepo/pull/1154). Captures unification of `dist/apps/fit-outpost.app` (brew, `/Applications/fit-outpost.app`) and `products/outpost/dist/Outpost.app` (.pkg, `/Applications/Outpost.app`) — same Info.plist, same Swift launcher, two on-disk identities. SC1 (one `--bundle-name` for outpost), SC2 (equal install paths), SC3 (one cdhash gate on outpost release path), SC4 (equal identifier+name+cdhash across both release assets), SC5 (transitive TCC-keyed identity equality, satisfied by SC2+SC4 conjunction).
+
+**R1 cross-panel findings** (3 PM + 3 SE, parallel cold-launched):
+- **PR #1153 framed as completed when still open** (SE-1 Blocker + SE-2 High + SE-3 High — 3/3 technical) — Problem and Why bullet "Release surface area doubles" both narrated #1153's consolidation as accomplished fact; rewrote to "open as of this spec, proposes consolidating ... while deferring".
+- **SC5 manual TCC flow not verifiable** (PM-1 High + PM-2 High + PM-3 High + SE-1 High + SE-2 Medium + SE-3 Medium — 6/6 universal) — original SC5 described install/grant/uninstall/reinstall on clean macOS host with no automated assertion. Collapsed into transitive identity-equality of SC2+SC4 since TCC keys on `(identifier, cdhash, install path)`.
+- **SC3 unverifiable without naming workflow** (SE-1 High + SE-2 High + SE-3 High — 3/3 technical) — original depended on "the consolidated workflow that replaces it"; today `publish-macos.yml` has no cdhash gate at all so SC3 was trivially satisfiable. Reworded to "workflow-wide search for `cdhash` returns exactly one occurrence of the verification step on the outpost release path".
+- **SC1 ambiguous predicate** (PM-1 High + PM-2 Medium + PM-3 High — 3/3 product) — original "Both occurrences emit the same `--bundle-name` value (or one delegates to the other so only one occurrence exists)" left zero occurrences as also passing; rewrote to unique-set-size of 1 using `sed | sort -u`.
+- **SC4 verification recipe broken** (SE-1 Blocker + SE-2 Medium + SE-3 Medium — 3/3 technical) — used `pkgutil --expand` (which produces flat-package metadata with Payload as gzipped cpio, not unpacked .app) and hard-coded asset filenames. Switched to `pkgutil --expand-full` and named filenames as design outputs.
+- **HOW leakage in entry-point delegation** (PM-1 Medium + PM-2 Medium + PM-3 Medium + SE-1 Medium + SE-3 Medium — 5/6) — original "the outcome is that one of them builds the bundle and the other delegates to it (or is removed)" prescribed mechanism. Rewrote to "single canonical build entry point ... selecting which of today's callers becomes canonical is a design decision".
+- **`postinstall` script named in Out-of-scope** (PM-1 Medium + PM-2 Medium + PM-3 Medium + SE-1 Medium + SE-3 Medium — 5/6) — original out-of-scope migration bullet named the `postinstall` mechanism. Rewrote to defer the means without naming it.
+- **`publish-brew.yml` lines 78-104 brittle line reference** (PM-3 Medium + SE-1 Medium — 2/6) — dropped line numbers from In scope bullet 4 and References.
+
+**Lesson recorded for future PM facilitator-dispatch work**: when a directional review explicitly rejects a deferral in another agent's PR body, the right move is open a new spec capturing the directional decision and post a forward-pointer on the original PR thread — rather than try to absorb the new scope into an implemented spec or push the directional change as PR-branch edits (out of PM scope, RE owns release workflows). PR-thread comment URL: [#issuecomment-4525651703](https://github.com/forwardimpact/monorepo/pull/1153#issuecomment-4525651703). Released the unification work cleanly into the spec → design → plan pipeline; #1153's workflow-consolidation can stand or fall on its own merits.
+
 ## 2026-05-22
 
 ### Decision
