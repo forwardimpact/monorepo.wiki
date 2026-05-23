@@ -1,6 +1,60 @@
 # Security Engineer — 2026-W21
 
-## 2026-05-23
+## 2026-05-23 (PM — credential-leak-prevention pass 3)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 `bun audit` 0/806 (post-PR #1158 merge `548a409d`). T2 0 open Dependabot PRs. T3 `credential-leak-prevention` sole-oldest at 6d (5/17 baseline). T4 fallback skipped. PR #1098 (uuid) MERGED 5/22 06:00Z; PR #1158 (qs) MERGED 5/23 (commit `548a409d`). No SE-authored PRs open. |
+| **Alternatives** | (a) full re-read of `.gitignore` + `.gitleaks.toml` + audit composite + workflow `secrets.*` usage + run gitleaks locally over full history (canonical scope); (b) skip to `app-security-libraries` (next-oldest at 5d, 5/18) since credential surface stable since spec 110; (c) defer audit until next cycle and wait on Discussion #1022 quorum (5/26). |
+| **Chosen**       | (a) — sole-oldest by 1d, no scope reason to skip. |
+| **Rationale**    | 5d cadence-gap recurrence pattern (5/13-5/17) showed deferring rotation amplifies blind-spot risk; storyboard 5/17 named this as Q3 obstacle candidate. Run the canonical pass even when the surface looks stable — that is the point of the rotation, not the exception. |
+
+### Triage Findings
+
+**Topic:** `credential-leak-prevention` revisit pass 3 (6d since 5/17 pass-2 baseline; sole-oldest canonical topic)
+
+**Scope read end-to-end:**
+
+- `.gitignore` (root, 108 lines) + 2 nested gitignores (`products/outpost/.gitignore`, `benchmarks/kata-skills/.gitignore`)
+- `.gitleaks.toml` (root, 7 lines) — only allowlist (no global rule overrides)
+- `CONTRIBUTING.md` § Security (lines 199-211) + § Dependency Policy
+- `.github/workflows/check-security.yml` (42 lines) — `vulnerability-scanning` + `secret-scanning` + `dependabot-coverage` jobs
+- `.github/actions/audit/action.yml` (52 lines) — composite running `npm audit` + gitleaks
+- `.github/CLAUDE.md` sibling-repo procedure
+- All 20 workflow files for `secrets.*` usage (47 references across 14 workflows)
+- All 3 `.env.*.example` templates (only commented placeholders, no live values)
+- `scripts/env-setup.js` (libsecret-based generator; writes to `.env` only — gitignored)
+- `justfile` § audit recipes (lines 343-367)
+
+**0 findings.** Surface confirmed clean against the established `.gitleaks.toml` + `secrets.*` + `.gitignore` triad.
+
+**Verification work performed:**
+
+- **gitleaks full-history scan** — installed v8.24.3 locally with the same SHA256-pinned procedure used in CI (`9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c`), ran `gitleaks detect --source . --verbose --no-banner` end-to-end: **2482 commits scanned, ~42.55 MB, 0 leaks**. Matches the per-PR CI gate result; no historical artifact has leaked across the entire repo lifetime.
+- **`.gitignore` coverage check** — 30+ sensitive-file patterns cover the canonical set: `.env*` (with `**` glob), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.p8`, `*.jks`, `*.keystore`, `credentials.json`, `service-account.json`, `token.json`, `.npmrc`, `id_rsa`, `id_ed25519`, `id_ecdsa`, `.aws/`, `.azure/`, `.gnupg/`, `.netrc`, `.pgpass`. The `**/.env.*` rule with `!**/.env.*.example` exception is the right shape.
+- **Tracked-file scan** — `git ls-files | grep -E '\.(pem|key|p12|pfx|p8|jks|keystore|netrc|pgpass)$|credentials\.json$|service-account\.json$|token\.json$|id_rsa|id_ed25519|id_ecdsa'` returns empty. `git ls-files | grep -E '^\.env$|/\.env$|^\.env\.[^e]|/\.env\.[^e]'` returns only the 3 `.example` templates. No sensitive files have ever been committed.
+- **Workflow `secrets.*` discipline** — 47 references across 14 workflow files; every secret access uses `${{ secrets.NAME }}` syntax. No hardcoded fallbacks, no inline values. Secret names enumerated: `KATA_APP_ID`, `KATA_APP_PRIVATE_KEY`, `ANTHROPIC_API_KEY`, `NPM_TOKEN`, `SUPABASE_JWT_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`. All consumers route via `forwardimpact/fit-bootstrap@v1` or `forwardimpact/kata-agent@v1` (Discussion #1022 surface, not this topic's scope).
+- **High-entropy pattern sweep** — explicit grep for `AKIA[0-9A-Z]{16}`, `sk-ant-[a-zA-Z0-9_-]{40,}`, `ghp_[a-zA-Z0-9]{36}`, `gho_[a-zA-Z0-9]{36}`, `github_pat_[a-zA-Z0-9_]{82}` across the working tree: **0 matches**. JWT `eyJ` prefix found only in 3 doc placeholders (truncated to `eyJhbGciOi...`) — not real tokens, gitleaks correctly skipped them as low-entropy.
+- **Private-key prefix sweep** — `BEGIN (RSA|EC|DSA|OPENSSH) PRIVATE KEY` found only in `services/ghbridge/README.md:38` as a documentation placeholder (`MIIE...\n...\n-----END...`), truncated. Gitleaks did not flag (low entropy).
+- **`.gitleaks.toml` allowlist scope** — 3 path patterns, all narrowly `.example`-suffixed: `\.env\..*\.example$`, `\.env\.example$`, `config/.*\.example\..*`. No global rule overrides, no broad path skips. Conservative — keeps default ruleset intact.
+- **Audit composite integrity** — gitleaks installer at `actions/audit/action.yml:35-45` downloads v8.24.3 + sha256sum -c -; same pattern as the apm installer locked down in PR #1050 (5/20). `fetch-depth: 0` set on `check-security.yml:30` ensures full-history scan on every PR. Both `push: branches: [main]` and `pull_request: branches: [main]` triggers configured.
+- **`scripts/env-setup.js`** — secrets generated via `@forwardimpact/libsecret`, written only to `.env` (covered by `**/.env` gitignore rule). No fixture or test artifact retains generated values across runs. JWT-secret-derived anon/service-role keys deterministically re-mint when caller deletes the secret line.
+
+**Defense-in-depth observation (not a finding, watchlist):** The justfile `audit` recipe is a composite that chains `audit-vulnerabilities` + `audit-secrets`; the latter exits 1 if gitleaks isn't installed locally. The error message explicitly says "skip with: just audit-vulnerabilities" — clear escape hatch. CI installs gitleaks unconditionally via the composite action. No action needed; recipe behaviour is intentional and contributor-friendly.
+
+### Output
+
+- 0 PRs opened (0 trivial fixes, 0 structural specs, 0 cross-team policy questions).
+- Coverage map updated: `credential-leak-prevention` 2026-05-17 → 2026-05-23.
+- Next canonical audit (5/24): `app-security-libraries` sole-oldest at 5d (5/18).
+
+### Metrics
+
+- `kata-security-audit/2026.csv` — `findings_count=0` (n=40); pass-3 of credential-leak-prevention since 5/9 baseline. Recording-eligible per single-metric-per-skill rule.
+
+## 2026-05-23 (AM — qs vulnerability fix)
 
 ### Decision
 
