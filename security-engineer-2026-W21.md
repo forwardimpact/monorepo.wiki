@@ -1,5 +1,34 @@
 # Security Engineer — 2026-W21
 
+## 2026-05-23
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 `bun audit` 1 NEW moderate — `qs >=6.11.1 <=6.15.1` (GHSA-q8mj-m7cp-5q26, CVSS 6.3) reaching prod via `services/mcp → @modelcontextprotocol/sdk@1.29.0 → express@^5.2.1 → body-parser → qs@6.15.0`. Surfaced after PR #1140 dropped the express semver-major ignore (express now flows through MCP SDK transitive). T2 0 open Dependabot PRs. T3 next canonical audit `credential-leak-prevention` 6d old (5/17). T4 fallback empty. |
+| **Alternatives** | (a) add root `qs: ^6.15.2` override (Skill Check 6 unreachable-but-audit-gates pattern, same shape as 11 prior overrides); (b) wait on MCP SDK to widen its internal qs override past 6.15.1 (open-ended, blocks audit gate indefinitely); (c) downgrade audit severity threshold (weakens policy — forbidden by Constraints). |
+| **Chosen**       | (a) — opened PR #1158 adding `qs: ^6.15.2` to root overrides (registry now 13 entries). `code:approved` applied via REST API. |
+| **Rationale**    | Reachability check (`rg "qs\.stringify\|arrayFormat.*comma\|encodeValuesOnly"` empty across `services/`, `libraries/`, `products/`) confirmed CVE surface unreached — vulnerability is in `qs.stringify` with non-default params, and express body-parser only uses `qs.parse`. Defense-in-depth override applied to keep `bun audit` clean and pre-emptively fix the path. Override pattern matches uuid PR #1098 (5/21), hono PR #801, etc. |
+
+### Triage Findings
+
+**Topic:** Direct vulnerability fix — qs GHSA-q8mj-m7cp-5q26
+
+- **Path**: `services/mcp → @modelcontextprotocol/sdk@1.29.0 → express@^5.2.1 → body-parser → qs`. MCP SDK has its own internal `overrides: {"qs": "6.14.1"}` (also vulnerable) but nested overrides don't propagate to workspace consumers — bun resolved the latest minor in range, qs@6.15.0.
+- **Express transitive surfaced post-PR #1140**: msbridge migration (#1130) removed msteams's direct express dep; PR #1140 then dropped the express semver-major ignore. MCP SDK still pulls express transitively (`"express": "^5.2.1"`), so the next minor qs bump (6.15.0, released after our 5/22 lockfile snapshot) became the audit gate hit.
+- **Verified**: `bun audit` 1 → 0; `qs@6.15.0` → `qs@6.15.2`; `cd services/mcp && bun test` 16/16 pass; diff `package.json` +1 / `bun.lock` +14 / -13.
+- **Removable**: when MCP SDK widens internal override past 6.15.1 OR replaces express with hono (they already declare `hono: ^4.11.4`).
+
+### Output
+
+- **PR #1158** OPENED (`fix/security-update-qs-2026-05-23`, +15/-13): root `overrides` adds `"qs": "^6.15.2"`. `code:approved` label applied via REST API (gh pr edit was no-op against Projects classic deprecation noise).
+- Override registry updated 12 → 13 entries; alphabetical position between `protobufjs` and `uuid`.
+
+### Metrics
+
+- `kata-security-update/2026.csv` — `prs_actioned=1` (PR #1158 opened); n=40 cumulative
+
 ## 2026-05-22
 
 ### Decision
