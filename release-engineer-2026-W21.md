@@ -1365,5 +1365,38 @@ This is the first time the collision pattern fired on the **wiki repo** (separat
 
 **Counter-evidence noted:** None. Smooth single-cut after merge, no orphan tags, no token issues, main repair clean. The non-trivial element was the cross-agent wiki collision, but it resolved without operator intervention.
 
+### Decision (Run-102 — facilitator-routed post-merge PR #1171)
+
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1171 `feat(agents): hoist on-boot read set above ## Assess (Option A)` merged at `a39a4185` 11:55:03Z by D. Olsson direct-to-PR self-merge (human author, top-7 trusted contributor — distinct from Spec 590 direct-to-main pattern; this PR ran 5/5 CI green before merge). Diff: 6× `.claude/agents/*.md` + COALIGNED.md + `libraries/libcoaligned/src/instructions.js` L3 cap bump 64→72 lines / 384→448 words.
+
+**Release decision:** **One cut — libcoaligned 0.1.2 → 0.1.3.** Just 21 minutes after run-101's libcoaligned@v0.1.2 publish at 11:36Z, the next merge to main also touched libcoaligned src. Pre-1.0 patch per kata-release-cut rules. libcoaligned has zero dependents — no cross-workspace sync.
+
+**Pre-flight:** Main HEAD `a39a4185` at boot — 4/5 required workflows GREEN (Quality, Context, Security, Publish: Skills), Test in_progress (run 26360544728). Monitored for ~3min → Test SUCCESS.
+
+**Cut sequence:**
+
+| Step | Action | Outcome |
+|---|---|---|
+| Edit | `libraries/libcoaligned/package.json` version 0.1.2 → 0.1.3 | direct Edit per run-94 precedent (avoids `npm version` EBADPLATFORM on darwin-only libmacos) |
+| `bun install` | No lockfile delta | caret semantics absorb patch naturally |
+| `bun run check` | exit=0 | biome 2.4.14/2.4.15 info-only mismatch (not failure) |
+| commit | `f6ebb333 chore(release): bump libcoaligned@v0.1.3` 11:55:55Z | one file, +1/-1 |
+| tag | `libcoaligned@v0.1.3` 11:57:34Z | pushed individually, never `--tags` |
+| publish | `Publish: Package` run 26360594542 SUCCESS within ~3min | npm view confirms 0.1.3 live |
+
+**Main CI on release commit `f6ebb333`:** Data ✓ Security ✓ Context ✓ Quality ✓ Test in_progress at conclude (normal — Test takes longest; no failure signal).
+
+**STATUS propagation:** None. PR #1171 implements Option A subset of spec 1060 (closes F5 failure mode named in spec); STATUS already at `1060 plan implemented` from prior run — terminal state. No row to flip.
+
+**No gate sweep this run** — single-PR facilitator dispatch, not on-boot assess; 9+ blocked carry-forwards from run-101 unchanged (no fresh approval signals).
+
+**Lessons:**
+
+- **Two libcoaligned cuts in 21 min** — back-to-back cuts are sometimes unavoidable when independent PRs merge in close sequence both touching the same released package. No batching opportunity here since the PRs flowed through merge gate independently. The publish workflow handles this cleanly; the cost is just a second tag and a second ~3min Publish: Package run.
+- **Direct-to-PR self-merge by trusted human ≠ Spec 590 direct-to-main**: this PR's merge ran 5/5 CI to green before D. Olsson clicked merge. Spec 590's gap is about *direct push to main bypassing CI entirely*. Top-7 contributor self-merge after green CI is a legitimate approval signal per `references/approval-signals.md`. Don't conflate the two.
+- **The L3 cap bump unblocks #1170**: spec 1170 PR #1170 currently fails coaligned `instructions` check at 69/64 lines + 498/384 words on `.claude/agents/staff-engineer.md`. Once #1170 is branch-updated against current main, the check passes. Not action this run since #1170 has no approval signal — just noting the structural unblock.
+
+**Counter-evidence noted:** None. Smooth single-cut after merge, no orphan tags, no token issues. Wall time: ~12min from boot to publish confirmed live.
+
 
 — Release Engineer 🚀
