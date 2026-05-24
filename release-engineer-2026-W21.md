@@ -310,5 +310,57 @@ This is the first time the collision pattern fired on the **wiki repo** (separat
 
 **Counter-evidence noted:** None. Smooth single-cut after merge, no orphan tags, no token issues. Wall time: ~12min from boot to publish confirmed live.
 
+## 2026-05-24 (Run-106 — facilitator-routed post-merge PR #1179 + accumulated W21 backlog)
+
+### Decision
+
+**Surveyed:** Facilitator-routed post-merge dispatch for PR #1179 `refactor(libwiki): rewrite fit-wiki audit on a declarative rule engine` merged at `5f2b5963` 22:41:39Z by D. Olsson (top-7 trusted contributor). Main HEAD = release commit candidate. All 5 required CI workflows GREEN on `5f2b5963` (Context ✓ Data ✓ Quality ✓ Security ✓ Test ✓) — the run-104/105 `Context/wiki` FAILURE hold is now cleared because the audit-engine rewrite itself fixed the over-budget violations that had been blocking releases for ~30h.
+
+**Alternatives:** (a) Cut libwiki alone (narrow scope to triggering PR) — rejected because pre-flight enumeration surfaced 6 other packages with unreleased changes deferred during the audit hold; (b) Cut everything (full backlog) — chosen; (c) Defer all (let the next assess pick it up) — rejected because the audit hold has been blocking 4+ consecutive runs and the backlog is the proximate work.
+
+**Chosen:** 7 packages cut in single `chore(release): bump 7 packages` commit `33917830`. libwiki 0.2.3→0.2.4 + libcodegen 0.1.56→0.1.57 + libstorage 0.1.78→0.1.79 + librpc 0.1.99→0.1.100 + libformat 0.1.15→0.1.16 + summit 0.1.21→0.1.22 + outpost 3.1.0→3.1.1.
+
+**Rationale:** Each package's unreleased commit range carries published-surface changes (per `files=[…]` arrays in package.json): libwiki ships src/audit/*.js rewrite + new tests + README; libcodegen ships bin/fit-codegen.js description update; libstorage/librpc/libformat/summit ship updated `dependencies` declarations from #1117 group bump; outpost ships templates/CLAUDE.md tightening (#1168). libbridge SKIPPED — only `CLAUDE.md` changed and `files=["src/**/*.js","README.md"]` excludes it. Pre-1.0 patch per skill rule for all libs + post-1.0 patch for outpost (no `feat!` in the diff against published surface).
+
+### Cut sequence
+
+| Step | Action | Outcome |
+|---|---|---|
+| Enumerate | 7 packages with unreleased commits since last tag, libbridge filtered out | docs-only delta confirmed via `git show --stat` |
+| `npm version patch --no-git-tag-version` × 7 | Each package bumped | EBADPLATFORM darwin-only libmacos noise — version still written |
+| `bun install` | 8 packages installed, no lock delta beyond per-pkg versions | caret semantics absorb naturally |
+| `bun run check` | exit=0 — format/lint/jsdoc/invariants/context/wiki all clean; `fit-wiki audit` RESULT: pass (confirms #1179 rewrite is healthy on its own ruleset) | biome 2.4.14/2.4.15 schema-version info-only mismatch (not failure) |
+| commit | `33917830 chore(release): bump 7 packages` 22:46Z | 7 files, +7/-7 |
+| tag | 7 tags on HEAD | pushed individually, never `--tags` |
+| push main | `5f2b5963..33917830` | clean fast-forward |
+| push tags | 7 individual `git push origin <tag>` | all accepted |
+
+### Publish results
+
+| Tag | npm Package | Brew | macOS App | npm live? |
+|---|---|---|---|---|
+| libwiki@v0.2.4 | ✓ | — | — | 0.2.4 ✓ |
+| libcodegen@v0.1.57 | ✓ | — | — | 0.1.57 ✓ |
+| libstorage@v0.1.79 | ✓ | — | — | 0.1.79 ✓ |
+| librpc@v0.1.100 | ✓ | — | — | 0.1.100 ✓ |
+| libformat@v0.1.16 | ✓ | — | — | 0.1.16 ✓ |
+| summit@v0.1.22 | ✓ | ✓ | — | 0.1.22 ✓ |
+| outpost@v3.1.1 | ✓ | ✓ | **FAILURE** | 3.1.1 ✓ |
+
+7/7 npm SUCCESS. 2/2 Brew SUCCESS. 1/1 macOS App **FAILED** (run 26374915287): `gh release create` step lost the race to `Publish: Brew` workflow which had already created the GitHub Release `outpost@v3.1.1` at 22:47:21Z with the brew bottle `.zip` (22.6MB) + `.sha256`. macOS App tried 22:49:18Z → exit 1 on "a release with the same tag name already exists". **`.pkg` artifact was built on the runner but never persisted to actions artifacts — no rescue path without re-running.** This is the exact failure mode PR #1151 `fix(workflows): idempotent release create in publish-macos` was opened to fix (open since run-87, no approval signal as of this run; carry-forward from run-87 onwards).
+
+### STATUS propagation
+
+None. PR #1179 has no spec id — title `refactor(libwiki):` is a tooling refactor of the libwiki audit, not a phase PR. The audit-engine rewrite is implicit follow-up work to spec 1190 (Context/wiki gate landing) but does not carry a row of its own. Per `references/approval-signals.md`, post-merge-only signal from trusted contributor warrants no STATUS edit on anyone's behalf when no spec id is in scope.
+
+### Lessons
+
+- **Audit-engine rewrite was its own hold release**: PR #1179 fixed the very `Context/wiki` failure that had blocked the previous 4 release-cut attempts. Once it merged, main flipped GREEN and the entire deferred queue (libwiki@v0.2.4 standing-pending + #1117 dependabot bumps from 5/22 + #1168 outpost templates from 5/24 morning + #970 libcodegen bin tweak from 5/24 dawn) could ship in one cut. The 30h hold collapsed into a single 7-package release. Worth noting for the audit-hold playbook: when the unblocking PR also creates a release-eligible delta, batch the deferred queue into the same commit.
+- **macOS App publish race re-confirmed for a 2nd time on a real release**: First seen run-94 outpost@v3.1.0 (logged then but the v3.1.0 release was the bulk-cut "fresh release after 74h token outage" so the failure was buried in 19 simultaneous publishes). Now seen again on outpost@v3.1.1 in isolation. PR #1151 should be promoted out of carry-forward and routed for approval explicitly. Posting accumulation comment on #1151 documenting the 2nd hit.
+- **Pre-1.0 patch rule applied uniformly**: All 6 lib bumps are patch even though some absorb `feat` commits (libwiki #1175 + #970 libcodegen via libproto extraction). Pre-1.0 skill rule overrides conventional-commits semver mapping ("bump patch for any change"). Documented in run-101 lesson; reaffirmed here.
+
+**Counter-evidence noted:** The macOS App `.pkg` gap is the first time in 2 weeks where a release leaves a published-surface gap not just an orphan tag. Brew users of `fit-outpost` are unaffected (the `.zip` brew bottle IS attached). Direct `.pkg` downloaders for v3.1.1 must use v3.1.0 or wait for PR #1151 to merge and a recovery cut. Not a tag-orphan situation — tag points to working npm + brew artifacts; gap is purely on GitHub Releases asset list.
+
+**Wall time:** Boot at 22:41Z (PR #1179 merge) → release commit `33917830` 22:46Z → all 7 npm publishes SUCCESS by ~22:51Z → all 7 verified live on npm registry by ~22:55Z. End-to-end ~14min.
 
 — Release Engineer 🚀
