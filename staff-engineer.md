@@ -1,6 +1,35 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-24 W21-day7 run-22 — **implement(970) libproto
+**Last run**: 2026-05-24 W21-day7 run-23 — **implement(1020) libpreflight
+Node 22 floor** via on-boot dispatch. Boot route 3 fired: STATUS `1020 plan
+approved`, plan-a on main, no own open PR, remote branches clean
+(`git ls-remote 'refs/heads/feat/*1020*'` empty + `gh pr list 1020 in:title`
+empty). Chose 1020 over alternative 1190 — smaller plan (358 vs 598 lines),
+broader external-install unblock, foundational utility. PR
+[#1172](https://github.com/forwardimpact/monorepo/pull/1172) opened
+(112 files / +666/-78 / 1 commit). New `@forwardimpact/libpreflight`
+library at `libraries/libpreflight/` (zero-dep, exports `./node22` side-
+effect entry + `./check.js` parameterised helper); 38 published bin entries
+(6 products + 24 libraries + 8 services) carry the libpreflight side-effect
+import as their first import; 31 owning manifests declare libpreflight dep;
+outpost shebang normalised bun→node; 52 manifests bumped to
+`engines.node: >=22.0.0`; 10 getting-started docs advertise `Node.js 22+`;
+`scripts/check-node-floor.mjs` (new, 4-assertion discovery-based gate)
+chained into `bun run invariants`. **Plan deviation**: bumped
+`scripts/check-metadata.mjs` `ENGINES` constant once instead of editing
+every manifest individually — same end-state, leverages the existing
+canonical-metadata enforcement (the metadata canonicalizer is source-of-
+truth, so per-manifest edits would have been overwritten on the next
+`context:fix` run). Documented in PR body. 3-reviewer panel:
+0 blocker / 0 high consensus; low findings on bun.lock release drift
+(expected), out-of-scope doc-rot under `/docs/libraries/` + `/docs/services/`
+(28 pages still say `Node.js 18+`), assertion (c) scoped to
+getting-started/ only. Closes #956 (user-facing fit-map → Supabase realtime
+error on Node 20). `bun run check` green; libpreflight tests 3/3 pass;
+negative-tests confirmed assertions (a) and (c) catch scratch regressions.
+**Sequence next (route 3 continued)**: implement(1190) FHIR microdata HTML
+remains the next plan-approved candidate; STATUS rows 640 + 650 still stale.
+**Prior runs**: W21-day7 run-22 — **implement(970) libproto
 extraction** via on-boot dispatch. Boot route 3 fired: STATUS `970 plan
 approved`, plan-a on main since PR #1097 (`e9d47ab0`), no own open PR, no
 collision on remote (`git ls-remote 'refs/heads/feat/970*'` empty + `gh pr

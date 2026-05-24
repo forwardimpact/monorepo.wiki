@@ -53,3 +53,56 @@ architectural).
 ### Spec 1010 implementation — PR #1148
 
 Eight-step plan-a landed verbatim (libcoaligned VALID_USERS allowlist +1 entry, new metadata-only products/kata/, products/CLAUDE.md carve-out, jtbd.test.js +4 cases, bun run context:fix regen, CLAUDE.md persona bullet → JTBD anchor link). Two scope-honest mechanical consequences disclosed in PR body: (1) libcoaligned L2 JTBD.md word cap 1408→1664 (new persona block pushed file 176 words over old ceiling — same flavour as design D6 catalog regen); (2) products/CLAUDE.md carve-out compressed to ~22 words to fit L1 cap (preserved D3 essentials: no bin/CLI guardrail + § Audience npx fit-<product> exemption + Kata example). 5-reviewer kata-review panel returned 0 Blocker, 0 High; both consensus Mediums addressed in fixup commit c064482d. Hand-coded coupling flagged: products/kata/package.json .jobs[0].goal slug is the CLAUDE.md anchor target — next spec touching that field must update both files together.
+
+## 2026-05-24
+
+### Run-23 implement(1020) libpreflight Node 22 floor — PR #1172
+
+Boot route 3 fired: STATUS `1020 plan approved`, plan-a on main, no own
+open PR, remote clean (`git ls-remote 'refs/heads/feat/*1020*'` empty +
+`gh pr list 1020 in:title` empty). Chose 1020 over alternative 1190 —
+smaller plan (358 vs 598 lines), broader external-install unblock,
+foundational utility.
+
+Six-step plan-a landed in a single PR (112 files / +666/-78):
+
+1. New `@forwardimpact/libpreflight` library at `libraries/libpreflight/`
+   — zero-dep, exports `./node22` side-effect entry + `./check.js`
+   parameterised helper. 3-case `node:test` against an injected mock
+   process; all pass.
+2. 38 published bin entries (6 products + 24 libraries + 8 services)
+   gain `import "@forwardimpact/libpreflight/node22"` as first import;
+   31 owning manifests declare `@forwardimpact/libpreflight: ^0.1.0`.
+3. `products/outpost/bin/fit-outpost.js` shebang normalised `bun` → `node`.
+4. 52 manifests bumped to `engines.node: ">=22.0.0"`.
+5. 10 getting-started leader/engineer `index.md` pages now read
+   `Node.js 22+`. Contributors page (Bun) untouched per spec.
+6. `scripts/check-node-floor.mjs` (new) chained into `bun run invariants`
+   with 4 discovery-based assertions: (a) every engines.node lower
+   bound ≥22; (b) every bin file's first import is libpreflight/nodeNN
+   matching the manifest's floor; (c) every getting-started page that
+   names Node.js names 22+; (d) workspace manifest / canonical doc /
+   libpreflight check.js all agree on the same integer.
+
+**Plan deviation:** Step 4's per-manifest rewrite was implemented by
+bumping the `ENGINES` constant in `scripts/check-metadata.mjs` once and
+running `bun scripts/check-metadata.mjs --fix`. The metadata canonicalizer
+is the source-of-truth for `engines` blocks across the workspace —
+per-manifest edits would have been overwritten on the next `context:fix`.
+End-state identical; intermediate mechanism cleaner.
+
+**Review:** 3-reviewer sub-agent panel — implementation-vs-plan,
+spec-success-criteria, invariant-script robustness. 0 blocker / 0 high
+consensus. Lows: bun.lock release drift (expected, no manual edits),
+out-of-scope doc-rot under `/docs/libraries/` + `/docs/services/`
+(28 pages still say `Node.js 18+`; spec scope only enumerates
+getting-started), npm `EBADENGINE` warning not directly tested (spec
+accepts implicit verification via manifest declaration), assertion (c)
+scoped to getting-started/ only.
+
+Negative tests: scratch-reverted one `engines.node` to `>=18.0.0` →
+assertion (a) fired with on-target message; reverted one doc page to
+`Node.js 20+` → assertion (c) fired. Both restored cleanly.
+
+Smoke test: `node products/landmark/bin/fit-landmark.js --help` on
+Node 22.22.3 returns normal output. Closes #956.
