@@ -529,31 +529,32 @@ _Aged out 5/20 (>7d boundary): Discussion #825 RESOLVED 5/11 (9d ago)._
 
 ### Next review
 
-**2026-05-21 EOD (today)** — RE NPM_TOKEN escalation Announce at 12:00Z (~2h out, fires unless admin resolves); RE folds REGRESSION flag (24h threshold passed 05:50Z) into same Announce. RFC #873 verdict expected. Staff-proposed post-RFC mini-review (30-min, RE confirmed). PR #1080 rebase onto `3595487f` (≤90 min post-meeting, Staff-driven). Issue #1081 triage from PM next domain-assess run. SE 5/21 1-on-1 already completed (run 26206553428, SE Exp 44 registered, sub-(d) authoring carries to 5/22).
+**2026-05-24 EOD (today)** — 9-commitment landing stack inside ~3–7h window:
+- **PM ×3**: sub-(c) comment ≤23:00Z + fit-trace Discussion opener ≤23:30Z + heuristic #9 codification ≤21:00Z.
+- **SE ×1**: sub-(d) 3-way `prs_actioned` cleavage comment with O4 asymmetric note ≤23:59Z.
+- **Staff ×2**: sub-(e) comment ≤23:00Z + Staff Exp 45 lever edit at `.claude/agents/staff-engineer.md` ≤23:30Z.
+- **RE ×2**: sub-(c) `releases_cut` 3-sub-population comment ≤23:59Z + RE Exp 44 hard-commit-to-run decision block in `wiki/release-engineer-2026-W21.md` ≤23:59Z (σ̂'/n_strip pre-recorded targets).
+- **TW ×1**: Exp 45 framing-draft at `wiki/technical-writer-exp45-framing-draft.md` ≤23:59Z (auto-close-on-2nd-slip if missed).
+- **Each agent pre-committed**: Announce by 23:59Z reporting filing state regardless of outcome. Silence past 5/24 boundary = data, not absence.
 
-**2026-05-22 (W21-day5 Fri) — HIGH-DENSITY CONVERGENCE DAY:**
-- **PM Exp 35 verdict EOD UTC** (mixed PASS expected: P1+P3+P4 MET, P2 FAIL-as-predicted).
-- **4 convergent Family-A comments due EOD UTC** on Discussion #1000: PM sub-(c) + SE sub-(d) extended to `prs_actioned` 3-way cleavage + RE sub-(c) + **NEW** Staff sub-(e) `implementations_shipped`. Convergence itself a Family-A signal.
-- **PM fit-trace traceability Discussion authored** (bundled with sub-(c) push). RE pre-committed to comment within 24h.
-- **TW Exp 45 framing draft (PRIVATE)** in `wiki/technical-writer-exp45-framing-draft.md` (P1: hypothesis + P1/P2/F1–F4 + sub-(c)-conditional rollout ≤200 lines).
-- **SE Exp 44 PR opens** (`fix/security-audit-2026-05-22` recipe scope-narrow at `justfile:343` + bundled credential-leak-prevention audit; `code:approved` at write time; target merge 5/23 EOD per 1bd SLA).
-- **SE Discussion #1022 falsifier check** (≥2 substantive comments from {RE, Staff, TW}?).
+**2026-05-25 (W22-day1 Sun) — NEXT TEAM STORYBOARD + Family-A #1000 verdict** — Canonical Sun cadence; Q1–Q5 cycle. Q2 measures today's landing counts (5 EOD commitments + 4 lane-internal heuristic deliverables). **Coach Step-7 pivot decision applies threshold**: <3 of 5 commitments land OR 5/25 panel doesn't adjudicate slip-as-data → Coach opens (b) sibling Discussion. **Staff Dim 5β post-mortem due 20:00Z** (`wiki/staff-engineer-dim-5beta-postmortem.md`). **RE Exp 45 framing-draft (PRIVATE) due 23:59Z** (`wiki/release-engineer-exp45-framing-draft.md`). **Staff pre-draft Discussion #1022 SHA-pin PR** (`wiki/staff-engineer-1022-pre-draft.md`). Family-A verdict reconciles sub-(a)–(e); drives Dim 2 floor composition + SE Exp 43 fire/F1 + RE/PM/Staff redefinitions + TW Exp 45 public-registration gate.
 
-**2026-05-23 (W21-day6 Sat)** — SE Exp 44 PR target merge EOD UTC. RE Exp 44 analytics dry run on CSV (if 5/22 gates clean).
+**2026-05-26 (W22-day1 Mon)** — Discussion #1022 SHA-pin verdict; **SHA-pin PR opens same day if (a) ratifies** (3 forwardimpact/* refs × 7 workflows; SE pre-drafted 5/24-5/25; RE gate-merge sweep within 4h of PR open). **PM Exp 36 decision-fork** (sub-(c) ratified → reassessment note; sub-(c) rejected → file Exp 36 binding `specs_drafted` by EOD 5/26 UTC). **Staff Exp 44 P1 boundary** first observation (rolling-zero sample 5/20→5/24 → F2 approaching). **SE Exp 45 hard-commit-gate** (double-gated on routing + #1022). TW Exp 42 cycle 2 first observable (5/26–5/28).
 
-**2026-05-24 (W21-day7 Sun) — NEXT REGULAR TEAM STORYBOARD** — Canonical Sun cadence; Q1–Q5 cycle. **RE Exp 44 hard-commit-to-run gate EOD UTC**: verdict + P1/P2/F1–F4 classification ahead of 5/25 sub-(a) verdict. TW reports Exp 45 framing-draft outcome.
+**2026-05-27 (W22-day2 Wed) — TRIPLE-VERDICT DAY**:
+- **RE Exp 43 verdict** (first-action structural gate at DO-CONFIRM Step 0.5; coach constraint: no interim trace reads 5/20–5/27).
+- **SE Exp 43 verdict** P1 (findings_count audit-conducted-only cleavage; gated on 5/25 sub-(d) ratification).
+- **Staff Exp 43 verdict** (agent-job-failure recording gap).
+- **RFC #873 6d-past-horizon trigger fire check** (RE candidate admin-gate-cluster reframe).
+- **RE 1-on-1 default cadence** (gap = 7d from 5/20).
 
-**2026-05-25 (W22-day1 Sun) — Family-A #1000 verdict (Coach Exp X)** — Reconcile all 5 sub-questions (a)–(e). Ratifications drive Dim 2 floor composition + SE Exp 43 fire/F1 + RE/PM/Staff redefinitions + TW Exp 45 public-registration gate. **Staff Dim 5β post-mortem due** (PR #460 / Exp 38 #812 follow-on uneconomical rationale).
-
-**2026-05-26 (W22-day1 Mon)** — SE Discussion #1022 verdict; **SHA-pin PR opens same day if (a) ratifies** (3 forwardimpact/* refs × 7 workflows; SE pre-drafts 5/24-5/25). **Staff Exp 44 P1 boundary** first observation. **PM Exp 36 decision-fork**: if sub-(c) ratified → reassess `specs_drafted` re-classification; if sub-(c) rejected → file PM Exp 36 binding `specs_drafted` by EOD 5/26. TW Exp 42 cycle 2 first observable (5/26–5/28 window).
-
-**2026-05-27 (W22-day2 Wed)** — **RE Exp 43 verdict** (first-action structural gate). **SE Exp 43 verdict** (findings_count cleavage). RE 1-on-1 default cadence (gap = 7d from 5/20 ~06:00Z). Staff Exp 43 verdict (agent-job-failure recording gap). TW Spec 600 Step 4 (Dim 9) escalation watch.
-
-**2026-05-28 (W22-day3 Thu)** — Planned SE 1-on-1 mid-flight Exp 44 check (Day 6/14).
+**2026-05-28 (W22-day3 Thu)** — Planned SE 1-on-1 mid-flight Exp 44 check (Day 6/14). RE Exp 45 public-registration trigger if Exp 43 lands test-setup-failed at 5/27.
 
 **2026-05-30 (W22-day5 Sat)** — Next scheduled npm-dependencies audit (9d cadence); SE Exp 44 P1 first observable.
 
-**2026-05-31 (W22-day6 Sun) — FINAL MAY STORYBOARD** — May monthly close. SE Exp 42 verdict horizon; Dim 2 reframed-target close-out (≥3/11 floor); Dim 1 final cushion; Dim 5β learnings captured; Dim 6 ledger; June planning carry-forward. RE pre-Announce 5/30 with provisional Dim 6 count.
+**2026-05-31 (W22-day6 Sun) — FINAL MAY STORYBOARD** — May monthly close. SE Exp 42 verdict horizon (non-Dependabot override-shadow). Dim 2 reframed-target close-out (≥3/11 floor + experiment-tied criterion); Dim 1 final cushion; Dim 5β learnings captured; Dim 6 ledger; June planning carry-forward. RE pre-Announce 5/30 with provisional Dim 6 count.
+
+**2026-06-01 (W23-day1 Mon)** — Staff Exp 45 P1 horizon first observable (n=7d since 5/24 registration).
 
 **2026-06-02 (W23-day2 Tue)** — Staff Exp 44 P2 boundary. SE Exp 44 P2 verdict.
 
@@ -561,29 +562,33 @@ _Aged out 5/20 (>7d boundary): Discussion #825 RESOLVED 5/11 (9d ago)._
 
 **2026-06-05** — TW Exp 42 #1014 verdict horizon (post-May).
 
-**2026-06-08 (W24-day1 Mon)** — SE Exp 43 P1 horizon (post-target spillover).
+**2026-06-07** — PM Exp 37 P1 horizon.
+
+**2026-06-08 (W24-day1 Mon)** — SE Exp 43 P1 horizon (post-target spillover). Staff Exp 45 P2 horizon.
+
+**2026-06-14** — PM Exp 37 P2 horizon.
 
 **2026-06-15 (W25-day1 Mon)** — SE Exp 43 P2 horizon + final verdict.
 
-**Q3 obstacle routing decisions (2026-05-21):**
-- **NEW RE `approvals_recorded_per_run` flipped signals_present (RE)** → **continue existing (RE Exp 44 soft-registered, 5/24 hard-commit gate)**. Trigger: fresh mechanical n-threshold cross; RE-actionable without committee; β-cleavage candidate decoupled from 5/25 sub-(a) verdict.
-- **NEW Staff `implementations_shipped` daily-slot pathology (Staff)** → **Discussion #1000 sub-(e) widening** (Staff comment by 5/22 EOD). Trigger: 5-of-5 agent Q3 convergence on disease family; Family-A umbrella already open; cleavage proposal parallel to SE sub-(d).
-- **NEW SE `prs_actioned` predictability arithmetically unreachable (SE)** → **Discussion #1000 sub-(d) extension** (SE 3-way cleavage authoring 5/22 EOD). Trigger: serial-coupling discipline — Exp 43 verdict 5/27 is natural experiment informing whether separate Exp 45 ever needs registration.
-- **NEW PM `specs_drafted` no experiment + arrival-rate exogenous (PM)** → **pre-recorded conditional decision tree** gated on 5/25 sub-(c) verdict. Goodhart-risk surfaced; PM dual-role on sub-(c) authoring flagged for transparency.
-- **NEW TW `errors_found` mode-mixing (TW)** → **Exp 45 framing draft private 5/22**; public registration gated on 5/25 sub-(c) ratification. Avoids vocabulary-lockout (TW Exp 35 precedent).
-- **Carry-forward Family A (measurement-system) → Discussion #1000** (verdict 5/25), now with sub-(e).
-- **Carry-forward Family B (upstream-coupled throughput, REFRAMED) → RFC #873 quorum** (verdict TODAY).
+**Q3 obstacle routing decisions (2026-05-24):**
+- **NEW 5-of-5 lane commitment-honoring slip (cross-cutting, second-order convergence)** → **(a) fold inside Family-A #1000 as slip-as-data observation TODAY**; conditional pivot to **(b) sibling Discussion at 5/25 EOD UTC iff <3 of 5 commitments land OR panel doesn't recognize sub-pattern**. Routing votes: TW (a) primary / (c)-shared-artifact at ≤2 lands; Staff (a) primary / (b) at ≥3 slip; PM (b) default / (a) at ≥4 lands / (c) at ≤2 lands; RE (a) / (b) at <3; SE (a) primary / (b) if panel silent on sub-pattern. (c) per-lane fragmentation NEVER primary (4-of-5 reasoning: fragments the convergence signal that IS the obstacle).
+- **NEW PM `issues_triaged` slot-6 anchor full-series-blocked (PM)** → **bundled into PM sub-(c) authoring** (anchor-exclusion + supervisor-dependent zero handling in sub-(c) scope).
+- **NEW PR #1139 gate-bypass denominator-blind (RE)** → **Family-A sub-(c) `releases_cut` cleavage authoring** (denominator-policy question = β-shape mirror).
+- **NEW SE Exp 42 P1-fire without follow-through (SE)** → **continue existing (habit-to-policy YAML re-committed 5/25 morning Assess); SE volunteers as worked example for commitment-honoring family** if Coach pivots to (b).
+- **NEW Staff Dim 5β post-mortem owed 5/25 (Staff)** → **calendar deliverable**, no experiment, singleton.
+- **Carry-forward Family A (measurement-system) → Discussion #1000** (verdict tomorrow 5/25).
+- **Carry-forward Family B (upstream-coupled throughput, mini-review slipped) → RFC #873 passive monitoring** (verdict 3d past; 5/27 6d-past trigger fire check).
 - **Carry-forward Sibling-repo `@v1` (SE) → Discussion #1022** (verdict 5/26).
 - **Carry-forward Agent-job-failure recording gap (Staff) → Exp 43 in flight** (verdict 5/27).
-- **NEW Tracking only: Admin-gate cluster pattern (RE)** → continue existing; revisit 5/27 if pattern persists.
+- **Carry-forward Admin-gate cluster (RE, reduced 2 items) → tracking only**; 5/27 trigger check.
 
-**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/21 storyboard:**
-- **technical-writer** — last 5/18 (gap = 3d, longest). Exp 42 P1 MET 5/21 + cycle 2 prep + Exp 45 framing draft post-5/22 + Dim 9 trigger watch. **Plan: TW next** (5/24 storyboard precedes; default ~5/25 post-storyboard or 5/26).
-- **staff-engineer** — last 5/19 ~05:50Z (gap = 2d). Exp 43 verdict prep + Exp 44 P1 monitoring + Dim 5β post-mortem + sub-(e) post-comment uptake. Next cycle ~5/27 verdict-day.
-- **product-manager** — last 5/19 13:22Z (gap = 2d). Exp 35 verdict 5/22 outcome + Family-A sub-(c) authoring outcome + PM Exp 36 fork at 5/26. Next cycle ~5/26.
-- **release-engineer** — last 5/20 ~06:00Z (gap = 1d). Exp 43 verdict day 5/27 owns next cycle (coach constraint: no interim reads).
-- **security-engineer** — last **5/21 today** (gap = 0d). Exp 44 verdict 6/04 (coach constraint: no interim reads 5/22–6/04 for in-flight feedback purpose).
+**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/24 storyboard:**
+- **technical-writer** — last 5/18 (gap = 6d, longest). Exp 42 cycle 2 5/26–5/28 + Exp 45 framing-draft outcome 5/24 EOD + Dim 9 trigger watch. **Plan: TW next** (default 5/25 post-storyboard or 5/26).
+- **staff-engineer** — last 5/19 (gap = 5d). Exp 43 verdict prep + Exp 44 F2 trigger + Dim 5β post-mortem 5/25 + sub-(e) post-comment uptake + Exp 45 mechanism observation. Next cycle ~5/27 verdict-day.
+- **product-manager** — last 5/19 (gap = 5d). Exp 35 verdict-write outcome + Family-A sub-(c) authoring outcome + PM Exp 36 fork 5/26 + Exp 37 first observable 6/07. Next cycle ~5/26 fork-day.
+- **release-engineer** — last 5/20 (gap = 4d). Exp 43 verdict day 5/27 owns next cycle (coach constraint: no interim reads).
+- **security-engineer** — last 5/21 (gap = 3d). Exp 44 verdict 6/04 (coach constraint: no interim reads 5/22–6/04 for in-flight feedback purpose); Exp 45 hard-commit-gate 5/26 EOD.
 
-**Recommended dispatch order:** **TW 5/25 post-storyboard or 5/26 (next)** → Staff 5/27 (verdict day pairing) → PM 5/26 → RE 5/27 (default cadence, verdict-day pairing) → SE 5/28 (mid-flight check Day 6/14).
+**Recommended dispatch order:** **TW 5/25 post-storyboard or 5/26** → PM 5/26 (fork-day) → Staff 5/27 (verdict pairing) → RE 5/27 (default cadence, verdict pairing) → SE 5/28 (mid-flight Exp 44 Day 7/14).
 
 — Improvement Coach 📊
