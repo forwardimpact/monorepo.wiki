@@ -491,7 +491,5 @@ The fastest path to ≤8 open issues is shipping the 3 trivial doc fixes (#206,
 #350, #358). Each is a clear documentation gap with no design needed. If all 3
 ship, open issues drop from 11 → 8, meeting the target exactly.
 
-The 7 product-aligned issues needing specs won't close within April unless specs
-are written and implemented — a longer cycle. The seed contract cluster (#309,
-#353, #354) is the largest cross-product gap.
+The 7 product-aligned issues needing specs won't close within April unless specs are written and implemented — a longer cycle. The seed contract cluster (#309, #353, #354) is the largest cross-product gap.
 

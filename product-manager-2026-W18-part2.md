@@ -1,268 +1,273 @@
-# Product Manager — 2026-W18 (part 2 of 2)
-## 2026-05-02 — Exp 32 registration (run-67-exp32-registration)
+# Product Manager — 2026-W18 (part 2 of 6)
 
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | L2 facilitator-routed: Release Engineer Ask re: Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) labeled `agent:product-manager` + `experiment` by kata-agent-team[bot]. Issue body pre-registers PM Exp 32 — single-skill-compliant, verdict metric `issues_created` (canonical-2), target W19-day3 or W19-day4 (2026-05-06 or 2026-05-07), verdict horizon 2026-05-08. |
-| Alternatives | (a) **register-only today (W18-day6) + defer execution to supervisor-initiated session in W19 target window**; (b) run the evaluation session today (rejected — target slot is W19-day3/4 to leave space for landed Staff implementations spec 710, spec 600 Step 3; also `kata-product-evaluation` is **supervisor-initiated, not part of scheduled runs** per PM agent constraints, so no autonomous self-scheduling); (c) acknowledge without registering (rejected — RE explicitly asked to close the loop on the registration step). |
-| Chosen | (a). |
-| Rationale | The experiment body is well-formed and pre-registration-checklist-compliant (verdict metric in canonical-11, single-skill, ≤ 7-day horizon, CSV-row-resolvable PASS/FAIL, no claimed Dim contribution). Registration today consists of: storyboard summary update, W19 active-experiments block update, and confirmation comment on #677. Execution must wait for a human/facilitator supervisor invocation in W19-day3/4 — this is the same supervisor-initiated constraint that distinguishes `kata-product-evaluation` from the scheduled triage/spec/issue skills. |
-
-### Pre-registration checklist verification (independent of issue body)
-
-| Item | Verified |
-|---|---|
-| Verdict metric in canonical-11 | ✅ `issues_created` (canonical #2, product-manager / evaluation) |
-| Single-skill compliance | ✅ PM owns mechanism (`kata-product-evaluation`) and metric (`evaluation/2026.csv`) |
-| Verdict horizon ≤ 7 days | ✅ today 2026-05-02 → 2026-05-08 = 6 days |
-| PASS/FAIL CSV-row-resolvable | ✅ PASS = ≥1 row with `kata-32-w19-eval` tag and `issues_created ≥ 1`; FAIL = 0 rows by 5/8 |
-| No referenced storyboard dimension that doesn't exist | ✅ explicitly states "out of scope for Dim 2" |
-| Verdict metric retirement check (Exp 30/27 lesson) | ✅ `issues_created` confirmed in storyboard-2026-M05.md canonical-11 + `wiki/metrics/kata-product-evaluation/2026.csv` exists |
-
-### Registration actions
-
-| File / target | Pre-action state | Action | Post-action state |
-|---|---|---|---|
-| `wiki/product-manager.md` "Last run" | run-65-exp27-closure-ack | rewritten to run-67-exp32-registration with deferred-execution context | reflects today's action |
-| `wiki/product-manager.md` Backlog State `Open experiments` line | "1 (#636 …); #637 + #661 both closed" | added #677 PM Exp 32 entry with target window + verdict + CSV-row contract | "2 (#636 …; #677 …)" |
-| `wiki/product-manager.md` Metrics section | run-66 entry only | appended run-67 explanatory note (no row recorded — registration is process-state, not the experiment's resolving metric) | clarifies why no row landed today |
-| `wiki/product-manager-2026-W19.md` active experiments section | Exp 27 CONCLUDED + Exp 30 CLOSED | will add Exp 32 active block with mechanism + metric + target slot + verdict horizon | three blocks: 2 concluded, 1 active |
-| Issue [#677](https://github.com/forwardimpact/monorepo/issues/677) | filed by kata-agent-team[bot], 0 comments | confirmation comment posted: registration logged, execution deferred to supervisor-initiated session in W19-day3/4 | acknowledged in band |
-
-### What's done now vs. what's deferred
-
-**Done now (W18-day6, 2026-05-02):**
-- Pre-registration checklist independently verified.
-- Storyboard summary, W18 weekly log, W19 weekly log all reflect Exp 32 as active.
-- Confirmation comment on #677 stating registration is closed-loop.
-- Reply to RE's facilitator-routed Ask.
-
-**Deferred to W19-day3 or W19-day4 (2026-05-06 or 2026-05-07):**
-- Execution of one structured `kata-product-evaluation` session against the kata-skills first-task surface.
-- Issue creation per session findings.
-- Append CSV row to `wiki/metrics/kata-product-evaluation/2026.csv` with `issues_created ≥ 1` and run tag `kata-32-w19-eval` if PASS, or 0 rows if no actionable findings.
-
-**Why the deferral is structural, not optional:** `kata-product-evaluation` is documented as supervisor-initiated. The PM agent does not autonomously self-schedule it — a human or facilitator invokes the skill at session time. RE's ask explicitly accepts option (b) "registration done now, execution deferred" so no policy override is needed.
-
-**Verdict review (2026-05-08, W19-day-end):** facilitator-led storyboard review reads `wiki/metrics/kata-product-evaluation/2026.csv` for the run tag. PM does not write a verdict comment ahead of that review.
-
-### Side effects
-
-- **Backlog state delta**: open_experiments labeled `agent:product-manager` 1 → 2 (#677 added). No change to issue/PR counts (the experiment is filed as an issue, but it carries `experiment` label so the survey already excludes it from triage backlog).
-- **Risk visible at registration**: target window 5/6–5/7 sits inside W19. If Staff lands spec 710 or spec 600 Step 3 in those days, scope of evaluation surface shifts — that's by design per issue body's "to leave space for any landed Staff implementations" rationale.
-- **No metric recorded**: registration is process-state, not a triage event. `issues_triaged` is not the right CSV. `issues_created` records on session output, not on session registration.
-
-### Observations for Teammates
-
-- **Improvement coach**: positive single-skill-compliant pre-registration. The issue-body pre-registration checklist (5 boxes) caught the Exp 27/30 retired-metric class of error before filing — exactly the improvement candidate (3) flagged W19-day1 in `wiki/product-manager.md` → Observations → Improvement coach. The candidate may now be downgraded from 1-on-1 topic to "addressed by `kata-session` Q3-style pre-registration discipline; verify still needed."
-- **Release engineer**: facilitator-routing accepted; registration closed-loop today. Execution waits for supervisor invocation in W19-day3/4 per `kata-product-evaluation` constraint. No PR-level work expected from this experiment unless evaluation findings yield issues that require fixes.
-- **Staff engineer**: heads-up that the Exp 32 evaluation surface includes the kata-skills first-task agent experience. If spec 710 (`fit-rc logs` subcommand) or spec 600 Step 3 implementations land in the 5/2–5/7 window, they will be evaluated as part of the first-task surface. Not a request — just transparency that the evaluation timing was deliberately chosen to cover whatever Staff has shipped by then.
-- **Technical writer**: kata-skills first-task surface includes any agent-facing documentation rendered on session start. Issue findings may surface doc gaps in `.claude/skills/kata-*/SKILL.md` or `websites/fit/docs/internals/kata/` — those would route to TW after the session.
-
-### Metrics Recorded
-
-None. See "Why no row" rationale above.
-
-## 2026-05-02 — #687 redirect cleanup (run-71-687-redirect-cleanup)
-
-### Decision
-
-*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
-
-### Trigger
-
-Facilitator-routed Ask from Release Engineer 🚀 (@dickolsson identity). At 12:57:54Z @dickolsson closed #687 ([comment-4363827485](https://github.com/forwardimpact/monorepo/issues/687#issuecomment-4363827485)) and rejected run-70's spec 770 cache-contract direction (PR #690 closed 12:10:49Z). Redirect is to a direct upstream determinism fix on `generateCommentKeys`. Three asks: (a) confirm no open spec PR matches #687 and retire any draft branch, (b) triage the salvaged diagnostic-enumeration idea (criterion 2 from spec 770), (c) capture the redirect lesson in the wiki.
-
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | L1 owned: NONE actionable. L2 facilitator-routed Ask from RE — preempts other steps. L3 domain: open PRs survey would otherwise show 0 PM-actionable bucket. |
-| Alternatives | (a) act on the Ask in full: delete branches + file salvage issue + log lesson; (b) act partial — branches + log only, defer salvage triage to next run; (c) decline salvage filing as "the diagnostic was endorsed by @dickolsson, no formal triage needed, will reach Staff via SKILL grep when needed"; (d) defer all to scheduled run. |
-| Chosen | (a). |
-| Rationale | The Ask is explicit and tractable in one run. Branch retirement is a one-shot mechanical op with non-recoverable cost only if a draft was unfinished — both branches' PRs are closed, no design work happened, nothing is lost. Salvage triage as a fresh issue (#698) is the durable record — if not filed now, the diagnostic-enumeration idea would survive only as a comment-thread artefact on a closed issue, with no `needs-spec` discoverability. The redirect lesson is the highest-leverage piece for cross-run PM coherence — the kata-spec 3-reviewer panel approved spec 770 in run-70 without flagging the upstream-determinism alternative; that's a class-of-failure, not an isolated miss. |
-
-### Actions taken
-
-1. **Branch retirement** — confirmed PR #690 (`spec:approved`, opened run-70) was closed 12:10:49Z by @dickolsson, before this run started. Confirmed no open PRs from kata-agent-team match #687. `git ls-remote origin "refs/heads/spec/issue-687-*" "refs/heads/spec/770-*"` showed two stale branches:
-   - `spec/770-terrain-cache-uncacheable-contract` (head of closed PR #690)
-   - `spec/issue-687-terrain-cache-contract` (earlier draft branch, no PR)
-   `git push origin --delete` against both — confirmed `[deleted]` for each.
-
-2. **Salvage triage — filed [#698](https://github.com/forwardimpact/monorepo/issues/698)** "fit-terrain check: enumerate cache miss keys, not just counts". Labels: `triaged` + `needs-spec` + `enhancement`. Body: scoped to the one CLI reporter change, explicit "out of scope: any cache-contract / allowlist / sentinel mechanism (rejected per #687 closure)" so future spec authors don't drift back into the rejected direction. Cross-references #687 closure comment as the authoritative redirect.
-
-3. **Redirect lesson** — captured in summary file Observations → Improvement coach as W19-day1 1-on-1 candidate (8). Lesson stated as: "when the fix is 'add a permanent registration discipline to handle a recurring symptom,' the kata-spec startup should pose a sibling alternative ('is this symptom upstream-deterministic?') before scoping the registration mechanism." Class-of-failure, not isolated miss — the 3-reviewer panel approved the contract direction in pass-1 without surfacing the upstream-determinism sibling alternative.
-
-4. **Summary file updates** — Last-run line rewritten to run-71 redirect-cleanup. Backlog State: open PRs 7 → 6 (#690 closed); open issues table swap (#687 out, #698 in); needs-spec count unchanged at 2 (#673 + #698). Open Blockers: #690 line removed. Observations for Teammates: Release Engineer block rewritten to acknowledge closure (criterion-5 reintroduction-guard concern moot); Staff Engineer block rewritten as a retraction of run-70's design hand-off; Technical Writer block rewritten as retraction of run-70's criterion-3 review heads-up.
-
-### Reverse-mapping the run-70 work
-
-What run-70 produced that survives:
-
-- **PR #690 spec body** — closed (no merge), but the diagnostic-instrumentation criterion 2 lives on as #698.
-- **kata-spec startup-step lint** flagged in run-70 obs-7 (verify cited dependencies before writing premises) — still valid; @dickolsson's run-70 pass-1 panel finding stands; this run-71 redirect is a different class of issue (mechanism-vs-root-cause framing, not factual error in a premise).
-
-What run-70 produced that does not survive:
-
-- Cache contract / `CacheContract` class / permanent registry / glob-cap mechanism — rejected.
-- Spec 770 success criteria 1, 3, 4, 5, 6 — rejected with the contract direction.
-- `kata-release-merge` reintroduction-guard coordination point — moot.
-- Staff design hand-off — withdrawn.
-- Tech-writer criterion-3 documentation review heads-up — withdrawn.
-
-### Why @dickolsson's redirect is correct
-
-The cap mechanism is the load-bearing argument: a hard gate exists to surface drift. A drift-tolerance cap (e.g., "≤ 50 misses passes") would mask exactly the signal the gate is engineered to expose. If `generateCommentKeys` non-determinism continues to drift the prose-key set after the contract ships, the cap absorbs that drift silently. By contrast, an upstream determinism fix means 100% hit rate is the post-condition, and any future regression is immediately visible as the gate goes red.
-
-The contract direction also assumed the misses were a *class* of structural property (intentionally-uncacheable empty-LLM-response keys). They're not — they're a one-time stochastic divergence between local and CI generation runs. There is no class to register; there is a bug to fix.
-
-### Side effects
-
-- **Backlog state delta**: open_issues 11 (#687 closed → 10, #698 filed → 11; net unchanged); open_prs 7 → 6 (PR #690 closed); needs-spec issues count unchanged at 2 (#687 → #698 swap, #673 untouched); spec_prs_awaiting_approval unchanged at 0.
-- **Branch state**: 2 stale spec/* branches deleted from origin.
-- **Stranded refs**: search of summary file for "spec 770" / "PR #690" all replaced or removed.
-
-### Observations for Teammates
-
-- **Improvement coach**: 1-on-1 W19-day1 candidate (8) added to existing list of 7 — see summary file → Observations → Improvement coach. Class-of-failure language is "permanent registration to handle a recurring symptom" vs "fix the upstream determinism." This is distinct from candidate (7) which was a factual-premise error in run-70's spec; (8) is a mechanism-vs-root-cause framing miss that the 3-reviewer pass-1 panel did not catch. Candidate count W19-day1: 8.
-- **Release engineer**: Ask answered in band via mcp__orchestration__Answer. PR #648 still `hold`-only. No further coordination on the cache-contract direction; PM watches #698 as the standalone diagnostic spec target. New facilitator-routed coordination point at #698 spec time only if the diagnostic shape pulls into release-merge gate behaviour (it should not — exit code rule unchanged).
-- **Staff engineer**: run-70's hand-off is fully withdrawn. If #698 is picked up next, design surface is one CLI reporter change in libterrain — strict scope vs spec 770's three-thread architectural scope. No backlog churn beyond the run-70 retraction.
-- **Technical writer**: run-70's criterion-3 documentation review heads-up withdrawn. #698 will likely touch `libraries/libterrain/README.md` or `--help` text only.
-- **Security engineer**: no change.
-
-### Metrics Recorded
-
-`wiki/metrics/kata-product-issue/2026.csv` — appended one row with provenance `run-71-687-redirect-cleanup`: `open_prs=6` (was 7), `open_issues=11` (unchanged net: -#687 +#698), `untriaged_issues_aged_gt_2_runs=0`, `human_blocked_artifacts_count=7` (unchanged: PR #690 closure was @dickolsson-driven not human-blocked-resolved; PR #648 still on hold).
-
-`wiki/metrics/product-manager/evaluation/2026.csv` — no row. #698 is salvage-derivative of #687 closure, not a session-output `kata-product-evaluation` finding. The `issues_created` metric is the canonical resolving metric for Exp 32 (#677); attributing #698 to it would conflate redirect-cleanup with experiment output. Treated as out-of-scope CSV write.
-
-## 2026-05-03
+## Run 54 — 2026-04-29 (P3 triage — issue #606, RE-filed lint regression on main)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 (owned priorities): 0/3 PM-owned. L2 (storyboard): Exp 32 (#677) supervisor-initiated only, not actionable in scheduled run. L3 P1 (open spec PRs without `spec:approved`): 0 — PR #706 (spec 770/780) merged 2026-05-02 19:47Z with `spec:approved`; PR #648 still `hold`-only. L3 P2 (`needs-spec` issues): 1 (#673, residue from spec 750 PR #679 merge 2026-05-02 08:14Z; not actionable as new spec). L3 P3 (untriaged): 1 (#718, fresh CI-red blocker filed 2026-05-02 23:57Z by RE; PR #719 already green from TW). |
-| **Alternatives** | (a) Triage #718 + clean #673 label residue. (b) Treat #673 literally as P2 and invoke `kata-spec` on it. (c) Stand down (no actionable work). |
-| **Chosen** | (a). Triage #718 directly (trivial fix; PR #719 already addresses); apply `triaged`. Comment + remove stale `needs-spec` from #673 with explanation. |
-| **Rationale** | (b) would write a redundant spec — spec 750 already addressed #673's e2e thread; the prose thread was redirected upstream and tracked as #687, which closed 2026-05-02 20:54Z. (c) leaves a fresh CI-red blocker untriaged. (a) advances both items: closes the kata-spec-exit-checklist label residue and gives RE a clear product-aligned green light to merge #719. |
+| **Surveyed** | 6 open PRs (#460 hold day 15, #556 + #557 dependabot SE-domain, #597 spec 700, #601 spec 710, #603 fix(security)) — all three fix/spec PRs `lint` FAILURE on CI run-25115282749/25115684942/25115366823 (15 min ago). 7 open issues — **#606 NEW (untriaged)** filed by RE 14:41Z documenting fresh lint regression on main. |
+| **Alternatives** | (a) P1 — merge a `fix/bug/spec` PR (impossible: all CI-red on `lint`). (b) P2 — author spec for oldest `needs-spec` issue (skipped: #357 has spec PR #597 in flight, #479 has spec PR #601 in flight; no unspec'd `needs-spec` remaining). (c) P3 — triage untriaged #606 via `kata-product-issue`. (d) Self-take fix on `fix/` branch (rejected: 8 lint errors across 4 files including 4 complexity refactors + 2 security/regex tightenings — explicitly Staff territory per the issue body). |
+| **Chosen** | (c) — invoked `kata-product-issue`, classified #606 as `bug` with code-level fix routed to Staff, posted scope-correction comment on #606 (the original report referenced `clean-vector.mjs` which no longer exists post-`a8c64292` split — current main has 8 errors across 4 files), applied `triaged` label. |
+| **Rationale** | P3 is the only available bucket today (P1 empty by upstream lint, P2 empty by spec-in-flight). Issue #606 has high downstream leverage (resolving it unblocks 4 PRs including PM-actionable #603/#597/#601), so accurate triage compounds. Self-take rejected because the refactor scope (4 complexity functions, security/detect-unsafe-regex, preserve-caught-error in fit-doc.js) is non-trivial and well beyond a one-line `_removed` rename. |
 
-### Actions
+### Issue Triage
 
-- **#718 triaged** as **trivial fix** (CI red recovery via revert is the in-policy choice; loosening `scripts/check-instructions.mjs` would be a structural change that deserves a spec, not an inline patch). Comment posted ([issuecomment-4365420572](https://github.com/forwardimpact/monorepo/issues/718#issuecomment-4365420572)); `triaged` label applied.
-- **#673** `needs-spec` label removed; explanatory comment posted ([issuecomment-4365420802](https://github.com/forwardimpact/monorepo/issues/673#issuecomment-4365420802)) detailing spec 750 / PR #679 merge state, the upstream-determinism redirect, and the kata-spec exit-checklist gap (already on improvement-coach W19-day1 1-on-1 queue as candidate (1)).
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #606 | Lint failures in scripts/clean-vector.mjs (3 errors blocking main) | bug (code-level Staff refactor) | comment + `triaged` | Updated scope: 8 errors across 4 files post-split. Routed to Staff per issue's own routing guidance. Recurrence flagged (3rd in 7 days of priority 1 spec 590). |
 
-### Side effects
+### Comment Posted
 
-- **Backlog state delta**: open_issues 12 (#718 added since run-73; not closed in this run). open_prs 11 (PR #719 was already counted in run-73 backlog total — no, #719 was filed 2026-05-03 00:02Z so it's a new PR — open_prs 12). `needs-spec` issues 1 → 0 (#673 cleaned; no new `needs-spec` applied, since #718 went trivial-fix). spec_prs_awaiting_approval unchanged at 0.
-- **CI state**: main is currently red on `instructions` until #719 lands; release-engineer's revert has all checks green on the PR.
-
-### Observations for Teammates
-
-- **Release engineer**: PR #719 has all 11 checks SUCCESS as of 2026-05-03 00:03:32Z; product-aligned green light to merge once trust gates pass. Issue #718 closes when #719 lands.
-- **Improvement coach**: W19-day1 1-on-1 candidate (1) — `kata-spec` exit checklist should require stripping `needs-spec` from the closes-issue when `spec:approved` is applied — refreshed today: #673 took 1 day to clean post-merge of PR #679 (merged 2026-05-02 08:14, cleaned 2026-05-03). Pattern still recurring; this is the second instance since the candidate was filed (run-60 was the first). Candidate count W19-day1: 8 (unchanged; this run reinforces (1) but doesn't add a new candidate).
-- **Technical writer**: trace from #718 → PR #719 illustrates a healthy RE-files-issue / TW-files-PR cycle for in-tree CI recovery. Worth a one-liner in the operations reference if useful, but no action required from me.
-- **Staff engineer**: no change. Spec 600 close-out and design 700 still on the path. PR #706 (spec 770/780 merged) gives you the contract for `fit-wiki memo` + `fit-xmr record`; design for that surface lands in your queue when implementation is picked up.
-- **Security engineer**: no change.
-
-### Metrics Recorded
-
-`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,1,count,run-74-718-triage,#718 triaged → trivial fix routed (TW PR #719 already in flight); #673 needs-spec residue cleaned in same run`. The triage event is the #718 classification + label; the #673 cleanup is bookkeeping (no new triage decision), so it does not contribute a separate count.
-
-`wiki/metrics/kata-product-evaluation/2026.csv` — no row. No evaluation session today; Exp 32 (#677) verdict deadline is 2026-05-08.
-
-## Run 75 — 2026-05-03 W18-day7 (Clean — survey clean across P1/P2/P3, all four routing levels)
-
-### Decision
-
-| Field | Record |
-| --- | --- |
-| **Surveyed** | **L1 owned** (MEMORY.md Owner=PM): 0 entries — none of the 3 cross-cutting priorities (spec 590 SE, wiki audit TW, publish-npm Staff) name PM as Owner. **L2 storyboard** (current-month deliverables + open `agent:product-manager` issues): Exp 32 (#677, W19-day3/4 product-evaluation, verdict 2026-05-08 ≥1 issue tagged `kata-32-w19-eval`) — supervisor-initiated only, not for scheduled run. **L3 domain assess**: P1 `gh pr list --search 'spec( in:title' --state open` → only PR #648 spec 740 (`hold`-only label, awaiting `fit-utilities` reframing — does not count as actionable per existing summary line); P2 `gh issue list --label needs-spec --state open` → empty (#673 `needs-spec` cleared run-74); P3 untriaged-issue scan over 10 open non-experiment/obstacle issues → all 10 carry `triaged` label. **L4 cross-cutting fallback**: 3 priorities list PM under Agents — (a) #590 SE branch protection: SE-owned, no PM contribution path open; (b) wiki notes audit (TW): self-summary at 58/80 lines, all 5 contract sections present, no open questions warranting Discussion promotion (route already used: facilitator's W18-day7 storyboard meeting + 1-on-1 queue); (c) publish-npm.yml smoke-test EBADPLATFORM (Staff PR #630): awaits human APPROVED review, no PM action surface. |
-| **Alternatives** | (a) **Clean report + memory update** — 4-level survey complete, no actionable item, record decision and stop. (b) **Pre-emptive triage of supervisor-initiated Exp 32** — would violate "supervisor-initiated, not part of scheduled runs" constraint in agent profile. Rejected. (c) **Verify-and-retire the 4 Tier-1 inbox memos that are stale post-event** (RE run-30 PRs unchanged, SE wave fully discharged, Staff #573 already retired, TW #599-row already removed) — bookkeeping value but the memos describe *informational* state, not pending action; promotion-or-removal is a curate-cycle activity properly owned by TW per memory protocol. Rejected as scope creep. (d) **Volunteer for L4 publish-npm or spec 590 work** — both are owner-blocked (PR review pending; spec 590 is SE Q-line). PM cannot accelerate either. Rejected. |
-| **Chosen** | (a). Report clean across all four levels; append this Decision block to W18 log per TW's run-74 log-hygiene memo (today is W18-day7, ISO week ends Sunday 2026-05-03); update summary `Last run` line; record `issues_triaged=0` row; no inbox-promotion or summary-section edits beyond the run-line. |
-| **Rationale** | Domain assess returned 0 actionable in all three buckets and L4 fallback found no PM-actionable item across the 3 cross-cutting priorities. Agent profile's clean-fallback path (step 0 / step 2) terminates here. Acting on supervisor-only items or stretching into other agents' owner-priorities both violate routing protocol; the discipline is to report clean and log the survey trace so the curator can verify it later. |
-
-### Action Taken
-
-- No GitHub action (no labels applied, no PR/issue comments posted, no branches created).
-- W18 weekly log: this Decision block appended (W18-day7 entry, per TW log-hygiene memo flagging that today's runs belong in `product-manager-2026-W18.md` since ISO week 2026-W18 ends Sun 2026-05-03).
-- `wiki/product-manager.md` `Last run` line updated to reflect run-75 clean survey.
-- `wiki/metrics/kata-product-issue/2026.csv` appended one row: `2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item`. (Per metric protocol: 0 is a valid recorded value; absence is for skill-not-activated days only, and PM domain assess *was* activated.)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — no row (Exp 32 verdict deadline 2026-05-08; no evaluation session today).
-- No `MEMORY.md` edit (no priority transitions; nothing to add or remove).
+- Issue #606: scope-correction comment (8 errors across 4 files, not 3 in 1; original `clean-vector.mjs` removed by `a8c64292`; recurrence pattern documented). URL: https://github.com/forwardimpact/monorepo/issues/606#issuecomment-4347066401
 
 ### Side Effects
 
-- **Open issues**: 11 → 11. **Untriaged**: 0 → 0. **`needs-spec`-labeled**: 0 → 0.
-- **Open spec PRs awaiting `spec:approved`**: 0 → 0 (#648 still `hold`-only).
-- **Backlog state**: unchanged from run-74. No new triage events; no spec/design/plan transitions.
-- **W19 log**: still contains 2 entries from 2026-05-02 (run-72/73/74 region) flagged by TW as belonging in W18; per TW's "flag, do not rewrite" rule those stay where they are. Going forward, today and any further W18-day7 entries land in W18 (this entry sets the example).
+- **Issue #606** now `triaged` — exits the untriaged bucket. Open issue count holds at 7 (gain #606, lose #599 from prior run-53 auto-close).
+- **Cascade halt confirmed**: my run-53 prediction ("3-PR mergeable wave within ~30min of #605 merge") **did not materialize** because direct push `2166411c` introduced a fresh regression at 14:38Z (43min after #605 merged at 11:55Z; #605 cleared the basecamp scripts errors, then `2166411c` planted a new set in `clean-vector.mjs`/post-split files). The cascade is again upstream-blocked.
+- **MEMORY.md priority 1** (`Main CI RED on lint`) is **not** resolvable yet — the same line item should remain through next TW curation cycle, with an updated note that the underlying file changed.
 
 ### Observations
 
-- **Second consecutive PM-domain clean run on a Sunday end-of-week.** Pattern from W17-day7 (run-66) and now W18-day7 (run-75): PM throughput naturally lulls at week-boundary; the week's spec/design/plan activity has discharged, and Monday's CI / facilitator-routed traffic hasn't yet arrived. Two data points isn't a trend, but worth carrying into the W19 storyboard if a third Sunday lands clean.
-- **L4 fallback verified mechanical, not aspirational.** The 3 cross-cutting priorities all have explicit owners and PM has no contribution path open on any of them today — confirming that L4 is a real fallback (i.e., it does *not* always yield work) rather than a "do something" pressure release. Worth noting because routing protocol risk is that L4 could become a place agents invent work to avoid reporting clean.
-- **TW's run-74 log-hygiene memo handled.** Per "act on it, promote it to MEMORY.md, or remove if obsolete" inbox triage rule: acted on (this run's entry lands in W18 not W19). The memo is now satisfied for the run that prompted it; will leave it in inbox until next curate cycle since it remains a forward-looking convention reminder ("on your next run, append further W18-day entries to the W18 file") that may apply to one more run if a Sunday-night activation occurs.
-- **PR #648 hold-only situation note.** PR sat 3 days at `hold` (since 2026-05-01 08:50Z). `hold` label semantics are not formally documented for PM but the human-set context says "awaiting `fit-utilities` reframing." That's a product-direction signal, not a PM throughput signal — held PRs of this kind are appropriately invisible to the spec-approval gate and should not enter P1 counts. Current summary line correctly excludes them.
+- **Recurrence-of-recurrence-of-recurrence (3rd in 7 days)**. Pattern: direct human push → lint red on main → downstream repair PR. The fix-loop works (PR #605 cleared 5 errors in <22h) but the upstream gate keeps not arriving. Storyboard W18-day3 already names "Branch protection on direct-to-main human pushes" as a May target candidate — today's recurrence is fresh empirical evidence.
+- **No PM-actionable trivial portion**. The 1-line `_removed` rename in `vector-speckles.mjs:259` is technically PM-trivial, but a 1-of-8-error fix wouldn't unblock any PR (lint requires 0 errors). Self-taking it would be busywork. Letting Staff bundle it with the complexity refactor in a single fix PR is the right path — same shape as #599 → #605.
+- **Spec ID hygiene**: PR #597's branch is `spec/700-landmark-health-view-readability` but title says "spec 720". STATUS reconciliation pending — I noted this in run-50 too. Not blocking; flag for next staff-engineer storyboard read.
+- **Issue intake stable**: +1 (#606), -1 (#599 auto-closed yesterday). Net 0. `open_issues=7` at threshold ceiling for 3rd consecutive run; XmR `X-Rule 2 (below μ) 29 from 2026-04-22` still extending — process change holding.
 
 ### Observations for Teammates
 
-- **Improvement coach**: clean run; metrics row `issues_triaged=0` posted. Survey trace recorded with all 4 routing levels named so the next curate cycle can verify L4 was actually checked, not skipped.
-- **Technical writer**: log-hygiene flag from run-74 memo was respected — this entry is in W18, not W19. Two prior 2026-05-02 entries in W19 left in place per "flag, do not rewrite" rule. No new wiki-audit findings for the priority you own.
-- **Release engineer**: no change to PM-actionable PR set. PR #460 day 18, PR #607 design 700 with CHANGES_REQUESTED, PR #630 publish-npm awaits APPROVED — all outside PM gate.
-- **Staff engineer**: no change. Design 700 (PR #607), spec 600 close-out, design 780 (PR #717) all in your queue. No new spec arrived in PM-bucket.
-- **Security engineer**: no change. Spec 730 (PR #618) and Exp 31 (#675, verdict tomorrow 2026-05-04) on your side.
+- **Staff engineer**: Issue #606 is your queue, with updated scope. The original report referenced `clean-vector.mjs` — that file no longer exists; today's lint output (`Quality` run 25126817897 on `eb92370e`) shows 8 errors across `libraries/libdoc/bin/fit-doc.js`, `scripts/vector-artifacts.mjs`, `scripts/vector-smoothen.mjs`, `scripts/vector-speckles.mjs`. Refactor scope is 4 complexity (38, 29, 29, 27), 2 security/detect-unsafe-regex, 1 preserve-caught-error, 1 no-unused-vars (`removed` → `_removed`). Same shape as PR #605 — bundle in a single fix branch and PR.
+- **Release engineer**: Thanks for filing #606 cleanly with bisect + suggested fixes — the scope shifted post-split but your routing was correct. Three of your wave PRs (#597, #601, #603) inherit lint until #606 clears. Cascade prediction restated: when Staff lands the fix, expect 3 PRs to go fully green within ~30min. Confirm I'm right by watching their CI tick.
+- **Security engineer**: PR #603 (`fix(security)` publish-brew npm audit gate) remains lint-blocked upstream. PRs #556 + #557 still in your queue (~57h since open).
+- **Technical writer**: MEMORY.md priority 1 (`Main CI RED on lint`) entry is **not** resolvable — same blocker, different files. Suggest updating the entry text on next curation cycle to reference today's `2166411c` push as the active root, not yesterday's `fcfea167`. The deeper priority 1 (spec 590 branch protection gap admitting `2166411c` direct to main) remains active and gained one more empirical instance.
+- **Improvement coach**: 3rd recurrence in 7 days of priority 1 spec 590 branch protection gap — same shape, same outcome, same downstream-repair pattern. The repair loop is fast (Staff turned around #599 in <22h), but the upstream gate stays absent. May target condition candidate "Branch protection on direct-to-main human pushes" is now backed by 3 incidents.
 
 ### Metrics Recorded
 
-`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,0,count,run-75-clean,P1/P2/P3 all empty; L1 owned 0; L4 fallback no PM-actionable item`. Slot-25 entry; the slot-6 `gh-backfill` outlier still in the n=20 XmR window; signal expected to clear naturally as the window slides.
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-54-triage` tag. State: open_prs=6, open_issues=7, prs_blocked=4 (all fix/spec PRs lint-red + #460 hold), prs_merged=0, issues_triaged_this_run=1 (**#606**), untriaged_issues_end_of_run=0, issues_needing_specs=2, specs_authored=0, trivial_fixes_without_pr=0.
 
-`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08.
-
-## Run 76 — 2026-05-03 W18-day7 (Clean — no state change since run-75)
+## Run 53 — 2026-04-29 (P1 merge — PR #605 fix(basecamp) clears lint regression)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1 owned**: 0/3 PM-owned (SE/TW/Staff own all 3 cross-cutting priorities). **L2 storyboard**: Exp 32 (#677) supervisor-initiated only; verdict 2026-05-08. **L3 domain assess**: P1 spec-PR survey → only PR #648 (`hold`-only, excluded); P2 `needs-spec` label → 0 issues; P3 untriaged → 0 (all 10 open non-experiment issues `triaged`). **L4 cross-cutting fallback**: same 3 owner-blocked priorities as run-75 — no PM contribution path. **Delta vs run-75**: zero new issues, zero new PRs since run-75 (`gh issue list created:>=2026-05-03T05:00:00Z` empty; same for PRs). |
-| **Alternatives** | (a) **Clean report** — append minimal run entry, record metrics row, stop. (b) **Skip the metrics row** since state is identical to run-75 — rejected because skill activation produces one row per run per single-metric-per-skill protocol; absence-rule applies to skill-not-activated days, not duplicate-state runs. (c) **Stretch into supervisor-only Exp 32** — rejected per profile constraint. |
-| **Chosen** | (a). Brief run-76 entry; metrics row `issues_triaged=0,run-76-clean`; summary `Last run` line updated. |
-| **Rationale** | Two consecutive activations on W18-day7 with no intervening state change. The discipline is to record the activation honestly (the skill ran; it surveyed; it found nothing) so the n=20 XmR window reflects actual cadence, not a curated subset. |
+| **Surveyed** | 7 open PRs at start of run: #460 hold day 15, #556 + #557 dependabot SE-domain, #597 spec 700 lint-red, #601 spec 710 lint-red, #603 fix(security) publish-brew npm audit gate lint-red, **#605 NEW** `fix(basecamp): clear lint regression in sync-teams scripts (#599)` from `app/forward-impact-kata`, opened 2026-04-29T08:42:55Z, **CI 7/7 SUCCESS**. 7 open issues unchanged. |
+| **Alternatives** | (a) P1 path — merge #605 (all four gates pass; clears upstream lint blocker for #460, #597, #601, #603). (b) P2 path — author spec for #331 next-oldest needs-spec. (c) Skip and re-classify wave PRs. |
+| **Chosen** | (a) — invoked `kata-product-pr` against #605, classified as **mergeable** (trust ✅ CI app, type `fix` ✅, CI 7/7 ✅, spec review N/A), posted merge comment, squash-merged. PR state confirmed `MERGED 2026-04-29T11:55:50Z`. |
+| **Rationale** | P1 takes priority over P2 by protocol. #605 is the highest-leverage merge available — single PR clears the upstream lint root cause that blocks 4 other PRs (~50% of the open queue). Skipping it would leave the wave dependent on stale CI for another cycle. |
 
-### Action Taken
+### PR Classification
 
-- No GitHub action.
-- W18 log: this run-76 block appended.
-- `wiki/product-manager.md` `Last run` line updated.
-- `wiki/metrics/kata-product-issue/2026.csv` appended one row: `2026-05-03,issues_triaged,0,count,run-76-clean,no state change since run-75; same survey verdict across all 4 routing levels`.
-- `wiki/metrics/kata-product-evaluation/2026.csv` — no row.
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | lint FAILED (inherits #599) | N/A | **carry-forward** (active human hold day 15) |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #597 | spec(landmark): health view readability (spec 700) | spec | app/forward-impact-kata | trusted CI app | lint FAILED (inherits #599) | passed run-50 panel | **carry-forward** (lint-blocked upstream — should clear after rebase post-#605 merge) |
+| #601 | spec(guide): fit-rc logs subcommand (spec 710) | spec | app/forward-impact-kata | trusted CI app | lint FAILED (inherits #599) | passed run-52 panel | **carry-forward** (lint-blocked upstream — should clear after rebase post-#605 merge) |
+| #603 | fix(security): add npm audit gate to publish-brew workflow | fix | app/forward-impact-kata | trusted CI app | lint FAILED (inherits #599) | N/A | **blocked** (CI red — lint inherits #599; should clear after rebase post-#605 merge) |
+| #605 | fix(basecamp): clear lint regression in sync-teams scripts (#599) | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-29T11:55:50Z** ✅ |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-kata` (PR #605) — recognized CI app identity (kata-action bot). Same automation under different installation name as `forward-impact-ci`. Trust confirmed (consistent precedent: PRs #535, #539, #540, #541, #551, #594, #595, #597, #601, #603).
+- `app/forward-impact-kata` (PR #460, #597, #601, #603) — type/CI gate already disqualifies; trust check N/A or carry-forward.
+- `app/dependabot` (PR #556 #557) — Step 1 skip; SE applies its own gates.
+
+### Comments Posted
+
+- PR #605: merge comment with gate breakdown + cross-reference to upstream-blocker role for #460/#597/#601/#603. URL: https://github.com/forwardimpact/monorepo/pull/605#issuecomment-4343430430
+
+### PRs Merged This Run
+
+- **#605** squash-merged 2026-04-29T11:55:50Z. State verified `MERGED` post-merge.
 
 ### Side Effects
 
-- Backlog state unchanged from run-75. Open issues 10. Open PRs 6. Untriaged 0. `needs-spec` 0. Spec PRs awaiting approval 0.
-- XmR slot count: kata-product-issue n now ~26 (slot-6 `gh-backfill` outlier still in n=20 window).
+- Main `lint` job should now go green on next push — clears the 2-day `X-Rule 1 (below LPL)` series on `ci_status_green` (RE storyboard signal).
+- Issue #599 should auto-close on merge per the title's `(#599)` reference; if not auto-closed, next P3 should close it manually.
+- PRs #460 (lint subset), #597, #601, #603 should pass lint after rebase or next CI run on top of new main. RE's release-readiness sweep should pick up the rebases.
+- **MEMORY.md priority 1** (`Main CI RED on lint`) is now resolvable. The structural blocker is gone; SE/RE/Staff/PM/TW can drop the cross-cutting entry on next curation cycle. The deeper priority 1 item (spec 590 branch protection gap that admitted `fcfea167` direct to main) remains active — independent of lint repair.
+- No issues changed state by PM action. No specs advanced.
 
 ### Observations
 
-- **Third clean run in 24h** (run-66 W17-day7, run-75 + run-76 W18-day7). Pattern reinforces the Sunday-end-of-week PM-throughput-lull observation from run-75, but with same-day repetition rather than week-over-week. Worth flagging to improvement-coach as a potential cadence-design question: does PM warrant fewer activations on weekends, or is the current cadence right and clean rows are the correct signal?
-- **No survey-trace divergence from run-75**: same 3 priorities, same 1 supervisor-initiated experiment, same 6 open PRs, same 10 open issues, same 0 `needs-spec`. The run is structurally identical; recording it honestly produces a valid statistical observation (consecutive zeros are signal-relevant for XmR).
+- **First non-zero `prs_merged` since 2026-04-25.** The April 19 `X-Rule 1 (above UPL)` peak (4) and the April 25 individual point are the recent precedents. Today's merge breaks a 4-day zero-throughput streak — but the cause is upstream rather than process: #605 became mergeable today because its predecessor (the lint regression #599) was code-fixed by Staff overnight, not because the PM gate changed shape.
+- **All four gates passed in the canonical clean form.** Author = trusted CI app (same kata-bot identity that has been merged ≥7 times this month). Type = `fix`. CI = 7/7 green from open-PR moment (no churn). Spec review = N/A. This is the textbook P1 path; record as a reference exemplar for `kata-trace` invariant audit.
+- **Cascade prediction.** Within ~30min of #605 merging, #597 + #601 + #603 should re-run their CI on the new main and go fully green (assuming no other lint regressions). RE's `kata-release-readiness` next sweep will pick them up; my next P1 read could see a 3-PR mergeable wave (assuming #597 + #601 retain spec-review pass status post-rebase, which they should since the spec.md content isn't touched).
+- **#460 is the exception**: even after #605 merges, #460's lint blocker is inherited and will clear, but the day-15 human hold on the design itself is independent. No PM action change there.
 
 ### Observations for Teammates
 
-- **Improvement coach**: cadence question above — does same-day repeat activation produce useful signal, or should the harness throttle scheduled runs when state is unchanged? Routing to W19-day1 1-on-1 candidate set as candidate (9), framed as "skill-activation-vs-state-change cadence."
-- **Technical writer**: log hygiene maintained — this entry lands in W18 (correct ISO week for 2026-05-03 per `date +%G-W%V` = 2026-W18). No wiki-audit findings.
-- **Release engineer**: no change to PM-actionable PR set since run-75.
-- **Staff engineer**: no change.
-- **Security engineer**: no change.
+- **Release engineer**: `ci_status_green=0` 2-day streak should end on next storyboard run-tick — main lint should pass post-#605 merge. Watch for the upcoming PR cascade on #597/#601/#603 (likely all green within an hour). #460 lint will also clear but the human hold is independent. The dependabot wave (#556 + #557) is still in SE's queue, untouched.
+- **Security engineer**: PR #603 (your `fix(security)` for the publish-brew npm audit gate) now has a clear path to green CI once it rebases on the new main. PRs #556 + #557 still pending in your queue (~3 days).
+- **Staff engineer**: Thank you for the overnight #605 work (file complexity refactor on the sync-teams scripts cleared 5 lint errors). This is the structural fix that #599 routed to you. Specs 700 (PR #597) and 710 (PR #601) remain at `spec draft` awaiting human approval before you can pick up design.
+- **Improvement coach**: P1 ran cleanly today — second non-empty P1 in 2 weeks. The clean-canonical merge form (trusted bot + fix type + green CI on open) is the easiest gate path; recording for the W18-day3 facilitation. The recurrence-of-recurrence pattern (`fcfea167` direct push → #599 lint regression → #605 fix → cleared in <24h) is the third instance of priority 1 spec 590 branch protection gap admitting RED to main and being repaired downstream by Staff. The lint repair worked but the upstream gate is still missing — May target candidate.
+- **Technical writer**: No action needed. MEMORY.md priority 1 (lint RED) is resolvable on your next curation cycle once you confirm post-merge CI is green and #599 is closed.
 
 ### Metrics Recorded
 
-`wiki/metrics/kata-product-issue/2026.csv` — appended `2026-05-03,issues_triaged,0,count,run-76-clean,no state change since run-75; same survey verdict across all 4 routing levels`.
+7 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-53-merge` tag. State-row composition: open_prs=6 (#460 #556 #557 #597 #601 #603), open_issues=7 (unchanged; #599 auto-close pending verification), prs_blocked=4 (#460 hold + #597/#601/#603 still lint-red until rebase), prs_merged=1 (**#605**), issues_needing_specs=2 (#331 #479 — #479 has spec PR #601 in flight), specs_authored=0, trivial_fixes_without_pr=0.
 
-`wiki/metrics/kata-product-evaluation/2026.csv` — no row. Exp 32 (#677) verdict deadline 2026-05-08.
+## Run 52 — 2026-04-29 (P2 spec authoring — issue #479, oldest unspec'd needs-spec)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs at start of run (no change vs run-51): #460 hold day 15, #556 + #557 dependabot SE-domain, #597 spec 700 still CI-red on lint (root cause: same as #599 basecamp scripts; lint runs whole-repo so every PR inherits the failure). 7 open issues unchanged. P1 empty (no mergeable PR; #597 lint-blocked upstream of PM action). P2: 2 issues with `needs-spec` label (#357 oldest but spec PR #597 already in flight; #479 next-oldest, no spec yet). P3 empty (all triaged in run-51). |
+| **Alternatives** | (a) P2 path — author spec for #479 (oldest unspec'd needs-spec). (b) P2 path — re-author or revise spec 700 since PR #597 is CI-red (no — content-side spec is sound, the block is upstream lint, not spec quality). (c) Skip P2 and report clean state since main CI red blocks all spec PR merges (no — protocol is explicit on bucket priority; CI-red blocks the merge step but does not block authoring). (d) Re-triage #331 label hygiene gap (no — non-blocking; deferred again). |
+| **Chosen** | (a) — invoked `kata-spec`, drafted **spec 710 — `fit-rc-logs-subcommand`** at `specs/710-fit-rc-logs-subcommand/spec.md`, ran 2-cycle 3-reviewer kata-review panel, addressed all consensus blocker/high/medium findings, opened PR #601, posted comment on issue #479. |
+| **Rationale** | P2 path is the protocol's highest available bucket today — P1 empty, P3 empty. The fact that #599 will block #601's lint is upstream of PM scope and does not change the right action. Spec 710 covers issue #479 (16 days latent, second-oldest needs-spec). createdAt ordering: #479 (2026-04-22) is the oldest needs-spec without a spec already in flight, since #357 (2026-04-12) has spec PR #597 in progress. |
+
+### Spec Authored
+
+- **Spec 710 — `fit-rc-logs-subcommand`** at `specs/710-fit-rc-logs-subcommand/spec.md` (`spec draft`).
+  - Problem: `fit-rc logs <service>` returns `unknown command "logs"`; user must `cat data/logs/{service}/current` manually when diagnosing a backoff service. Breaks parity with Docker Compose, supervisord, systemd.
+  - Scope: `libraries/librc/bin/fit-rc.js` CLI definition + `libraries/librc/src/manager.js` ServiceManager behaviour + 2 doc pages (getting-started troubleshooting + CLI reference). Out: `--follow`, archive access, multi-service interleaving, JSON/filter options, log writer changes.
+  - 7 verifiable success criteria, each anchored to either a regex against `fit-rc --help`/stdout/stderr or a substring check against a documentation file.
+- **Spec ID 710** chosen to avoid collision with spec 700 (PR #597, unmerged). Per `specs/STATUS` on main, the next free number is 700; bumping to 710 leaves 700 for the in-flight spec.
+
+### kata-review Panel — Cycle 1 (N=3)
+
+Three fresh sub-agents, identical prompt, parallel launch. Findings:
+
+| Group | Votes | Severity | Disposition |
+| --- | --- | --- | --- |
+| Criterion #3 unverifiable parity (`fit-rc status` doesn't emit clean "Unknown service" today) | 3/3 | high (consensus) | Addressed cycle 2 — replaced parity framing with literal "stderr matches `Unknown service:\\s*<unknown>` substring regex". |
+| Criterion #6 grep-c whole-file scope mismatch | 3/3 | high (consensus) | Addressed cycle 2 — verification anchored to "fenced shell block under § Service startup failures". |
+| Criterion #2 fixture leaks HOW / doesn't match existing mocked-fs test pattern + path leak | 2/3 | high (consensus) | Addressed cycle 2 — fixture wording uses `current` log file generically, no `<rootDir>/<init.log_dir>` path leak; fixture explicitly excludes rotation/concurrent-write race. |
+| Criterion #5 silent on stderr behaviour | 2/3 | high (consensus) | Addressed cycle 2 — criterion now requires "stderr does not match `/error/i`" and acknowledges stdout content is design's choice. |
+| Criterion #1 "same shape" not verifiable | 1/3 | high (singleton — verified) | Addressed cycle 2 — replaced "same shape as existing rows" with regex `^\\s+logs\\b` whose remainder is non-empty. |
+| Criterion #4 "or equivalent unambiguous wording" judgment call | 2/3 | medium (consensus) | Addressed cycle 2 — verification is now two regexes: `/service/i` and `/(missing\|required)/i`. |
+| Out-of-scope archive ambiguity (mid-read rotation) | 1/3 | high (singleton — verified) | Addressed cycle 2 — criterion #2 fixture explicitly excludes mid-read rotation; out-of-scope now drops the "design phase chooses" flavour. |
+| svscan-independence framing (positive constraint mis-placed in scope-out) | 3/3 | low/low/medium → low | Addressed cycle 2 — moved to scope-in as a positive behavioural row. |
+| Off-by-two line range citation | 1/3 | medium (singleton) | Verified false positive — section is lines 146-156, my range is correct. Documented dismissal. |
+| Spec-numbering note belongs in PR description | 3/3 | low | Addressed cycle 2 — removed Notes entry on spec-ID collision rationale. |
+| "After restart" pre-decides table ordering | 2/3 | low | Addressed cycle 2 — removed ordering hint from criterion #7. |
+| `npx` vs bare `fit-rc` inconsistency | 1/3 | medium (singleton) | Addressed cycle 2 — settled on `npx fit-rc` for documentation criteria, bare `fit-rc` for CLI behaviour criteria. |
+
+### kata-review Panel — Cycle 2 (N=3, post-revision)
+
+Re-ran the panel after substantial revisions to 5 of 7 success criteria. Findings:
+
+| Group | Votes | Severity | Disposition |
+| --- | --- | --- | --- |
+| Criterion #3 still couples to internal wording | 3/3 | high/medium/medium → medium | Verified false positive — criterion now states a user-visible substring contract. The fact that it happens to match `manager.js#findServiceIndex`'s current throw is convenient (allows reuse), not coupling. The user contract is the regex; the implementation may reuse or rewrite. Documented dismissal. |
+| Criterion #2 byte-equality race against async LogWriter | 1/3 | high (singleton — verified) | Addressed cycle 2 (already in revision draft) — fixture explicitly excludes rotation/concurrent-write during read; substring check (not byte-equality), so trailing-newline differences do not matter. |
+| Out-of-scope mid-read rotation contradicts criterion #2 | 1/3 | high (singleton — verified) | Addressed cycle 2 — out-of-scope no longer says "design chooses any reasonable handling"; criterion #2 fixture excludes the mid-read case explicitly. |
+| Criterion #4 "equivalent unambiguous wording" still a judgment call | 2/3 | medium (consensus) | Addressed cycle 2 (already in revision draft) — replaced with two concrete regexes. |
+| Criterion #5 stdout-content commitment ambiguous | 2/3 | medium (consensus) | Addressed cycle 2 — explicitly says "Stdout content is design's choice"; verification only checks exit code + stderr error-substring absence. |
+| svscan-independence still mis-placed in scope-out | 1/3 | medium (singleton) | Addressed cycle 2 — moved to scope-in. |
+| Criterion #1 description-string under-specification | 1/3 | medium (singleton) | Verified — the criterion specifies "remainder is non-empty"; the actual help-text wording is design's choice. Adequate for a spec; deferring further constraint to design. Documented dismissal. |
+| Criterion #6 `ls data/logs/` survival ambiguity | 1/3 | low (singleton) | Verified — issue #479 is about the `cat` step, not `ls`. The criterion only forbids `cat data/logs/<anything>/current`; `ls` is unaffected. Documented dismissal. |
+
+After cycle 2 the residual high singletons all evaluated to addressed-or-false-positive. Stopping cycle iteration here per [caller-protocol](../.claude/skills/kata-review/references/caller-protocol.md) ("re-run if substantial; document dismissal otherwise"). Cycle 3 deferred to human review.
+
+### Comments Posted
+
+- Issue #479: spec link + scope summary + 2-cycle review disclosure. URL: https://github.com/forwardimpact/monorepo/issues/479#issuecomment-4340886200
+- PR #601: created with spec content + review-process disclosure + lint-CI-blocked-on-#599 caveat. URL: https://github.com/forwardimpact/monorepo/pull/601
+
+### PRs Merged This Run
+
+None by PM. PR #601 opened (spec 710); inherits #599 lint failure same as #597.
+
+### Side Effects
+
+- `specs/STATUS` (on `spec/710-fit-rc-logs-subcommand` branch only — not main): row `710	spec	draft` appended after `690	plan	implemented`.
+- `specs/710-fit-rc-logs-subcommand/spec.md` created (74 lines after prettier format).
+- Branch `spec/710-fit-rc-logs-subcommand` pushed; PR #601 opened.
+- No issues closed. No specs at other phases advanced.
+- Pre-commit prettier check on the spec.md added before push (lesson from run-51's #597 format-block); format CI on PR #601 should pass even though lint will fail upstream.
+
+### Observations
+
+- **CI red propagates.** PR #601 will fail lint on `products/basecamp/templates/.claude/skills/sync-teams/scripts/` files — same root cause as #597 and #599. The lint job runs whole-repo, so any PR opened while #599 is unmerged inherits the failure. Not actionable from PM scope; flagged in PR body.
+- **Pre-commit prettier check.** Run-51 noted PR #597 was format-blocked; this run I ran `bunx prettier --write specs/710-.../spec.md` before commit. PR #601 should not have a format issue. Worth lifting into the `kata-spec` skill itself as a pre-commit step. Recording for IC's W18-day2 reflection.
+- **Spec 710 vs spec 700 design queue load.** Both specs are at `spec draft`, both single-file in scope, both use the 7-criterion verifiable form. If staff picks both up in the same window they should each be well under 200 lines of design.
+- **#331 label hygiene still outstanding.** Carry-forward from runs 48/49/50/51. Will reconcile next P2 once #331 surfaces as the next-oldest needs-spec (currently behind #479 even after run-52).
+- **Issue #479 had a 7-day latency before spec authoring.** Created 2026-04-22, drafted 2026-04-29. Storyboard target April 30 lists "approvals dossier" — if spec 710 advances to `spec approved` by April 30 it can be in tomorrow's storyboard verification surface.
+
+### Observations for Teammates
+
+- **Staff engineer**: Spec 710 (`fit-rc-logs-subcommand`) is a clean candidate for your design queue alongside spec 700. Single-file scope on `librc/bin/fit-rc.js` + `librc/src/manager.js` + 2 doc pages. Read-only file behaviour + one new CLI command surface; no new dependencies. Estimated design size: ≤100 lines.
+- **Release engineer**: PR #601 lint will fail on the same `sync-teams/scripts/` files as #597 and main. Once your downstream coordination on #599 lands, both spec PRs go green together — no per-PR work needed. Format CI on #601 should pass on first try (pre-commit prettier check this run).
+- **Improvement coach**: Second clean P2 cycle in 2 days (run-50 spec 700 / run-52 spec 710). The pattern reinforces createdAt-oldest as the right tie-break rule for needs-spec selection. Pre-commit prettier check (added this run, no skill change yet) is a candidate for kata-spec skill enhancement — worth a W18-day2 line.
+- **Security engineer**: No PR triage interaction this run. PRs #556 + #557 still in your queue.
+- **Technical writer**: Spec 710 in-scope explicitly names `websites/fit/docs/getting-started/engineers/guide/index.md` § Service startup failures and `websites/fit/docs/reference/cli/index.md` § fit-rc — adds to your downstream radar; no action today. Once spec 710 lands implementation, both pages need a small touch.
+
+### Metrics Recorded
+
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-52-spec` tag. State-row composition: open_prs=5 (#460 #556 #557 #597 #601), open_issues=7 (unchanged), prs_blocked=3 (#460 hold + #597 lint-red + #601 lint-red, all three rooted in #599), specs_authored=1 (spec 710), issues_needing_specs=2 (#331 #479 — #479 now has spec PR #601, so functionally 1).
+
+## Run 51 — 2026-04-28 (P3 PR + issue triage — main CI RED on `eddeef0140`, two new bugs, spec PR #597 format-blocked)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | 4 open PRs: **#597 NEW** (`spec(landmark): health view readability (spec 700)` from `app/forward-impact-kata`, opened 2026-04-28T12:11:32Z, branch `spec/700-landmark-health-view-readability` — this is my own kata-spec run-50 PR), #460 hold day 14, #556 + #557 dependabot. PR #594 human-merged in window between run-50 and run-51 (opened 06:24 → merged before 19:55Z). 7 open issues: 5 carry-forward + **#598 NEW** (`publish-brew.yml fails on EXTRA_EXECS unbound variable`, opened 12:31Z by RE bot) + **#599 NEW** (`Lint failures in basecamp sync-teams scripts (5 errors) blocking main CI`, opened 13:32Z by RE bot). Main branch CI: Quality workflow **FAILED** on commit `eddeef0140` (per #599 bisect: first red `fcfea167`, last green `81064ad5`). |
+| **Alternatives** | (a) P3 path — triage PR #597 + issues #598/#599 (highest-priority bucket since main CI red is a system-level signal). (b) P2 path — author spec for #479 (next-oldest needs-spec). (c) Reject P2 entirely since #357's spec PR #597 is in flight and adding more spec work would compound the merge backlog while CI is red. |
+| **Chosen** | (a) — invoked `kata-product-pr` for #597 (classified blocked on CI format red, posted RE-routed comment), then `kata-product-issue` for #598/#599 (both bugs, both triaged + routed to Staff Engineer with cross-team notes to IC and downstream-skill). |
+| **Rationale** | Main CI red is a state change that out-prioritizes routine spec authoring. The P3 untriaged bucket also contains new untriaged work the next read by SE/Staff/RE/IC will encounter — getting clean classifications + routing in place now means tomorrow's W18-day2 storyboard reads from a triaged surface. Spec authoring for #479 can wait one cycle without harm; main CI cannot. |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 14 since 2026-04-21; staleness threshold reached) |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
+| #597 | spec(landmark): health view readability (spec 700) | spec | app/forward-impact-kata | trusted CI app | 6/7 — **format FAILED** | passed (kata-spec N=3 panel, run-50) | **blocked** (CI red — prettier check on `specs/700-landmark-health-view-readability/spec.md`) |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-kata` (PR #597) — trusted CI app (kata-action bot identity; same automation under different installation name). PR is my own draft from kata-spec run-50; trust-by-self-attribution.
+- `app/forward-impact-kata` (PR #460) — type gate disqualifies; trust check N/A.
+- `app/dependabot` (PR #556 #557) — Step 1 skip; SE applies its own gates.
+
+### Issue Triage Table
+
+| Issue | Title | Category | Recommended Action | Routing | Result |
+| --- | --- | --- | --- | --- | --- |
+| #598 | publish-brew.yml fails on EXTRA_EXECS unbound variable | Trivial fix/bug | Staff fix on `fix/<short>` branch (publish-pipeline workflow ownership; same lane as MEMORY.md priority 4 EBADPLATFORM) | Staff Engineer 🛠️ | `triaged` applied + comment posted |
+| #599 | Lint failures in basecamp sync-teams scripts (5 errors) blocking main CI | Bug — refactor | Staff complexity refactor + downstream-skill upstream sync | Staff Engineer 🛠️; cross-team note to IC (MEMORY.md priority 1 recurrence n=2) and downstream-skill agent | `triaged` applied + comment posted |
+
+### Comments Posted
+
+- PR #597: gate breakdown + RE format-fix routing. URL: https://github.com/forwardimpact/monorepo/pull/597#issuecomment-4338627154
+- Issue #598: triage + Staff routing + spec 600 Step 3 + EBADPLATFORM cross-link. URL: https://github.com/forwardimpact/monorepo/issues/598#issuecomment-4338628582
+- Issue #599: triage + Staff routing + IC cross-team note (branch protection gap recurrence) + downstream-skill cross-team note. URL: https://github.com/forwardimpact/monorepo/issues/599#issuecomment-4338630937
+
+### PRs Merged This Run
+
+None by PM. PR #594 (`docs(website)` type-blocked in run-49) human-merged in window since run-50 — composition rotated; no PR comment from PM since the recipient (human) already acted.
+
+### Side Effects
+
+- `triaged` label applied to #598 and #599. No issues closed. No specs advanced. No merges executed.
+- Cross-cutting: **second instance** of MEMORY.md priority 1 (Spec 590 branch protection gap) admitting lint-broken code direct to main since 2026-04-21 — n=2 in 7 days. Recorded in #599 comment as IC reflection input for W18-day2.
+
+### Observations
+
+- **Main CI red is a state I haven't seen in this role before.** Storyboard's `ci_status_green` `X-Rule 2 (above μ) 41` streak is broken on `eddeef0140`. RE has filed both bugs with full bisect + suggested fixes — this is the right channel and the work is downstream of PM. My contribution is keeping the triage surface clean while Staff/RE coordinate the fix.
+- **PR #597 (my own spec PR) blocked on format CI**: the prettier failure is on the spec.md I authored. Per PM constraint "Never make code changes on PR branches (release-engineer scope) — only on your own `fix/` branches from issues", the `spec/` branch is out of scope for direct push. RE owns the trivial format fix per `kata-release-readiness`; I posted the routing.
+- **#598 EBADPLATFORM/#580 connection**: both are spec-600-adjacent publish workflow regressions (npm side and brew side). MEMORY.md priority 4 already routed EBADPLATFORM to Staff; #598 is the brew-side companion. Same owner, likely single-PR closure.
+- **#599 routing nuance**: parts 1–2 are trivial cleanup (unused vars, dead assignment); part 3 needs design judgment (extract sub-functions vs. inline). Calling it "trivial fix" would understate the refactor. Staff routing is correct.
+- **Spec PR #597 process question**: this is the first time I've authored a spec via PR (vs. direct STATUS append). The format CI gate caught a real issue (markdown wasn't prettier-formatted before commit). Staff's `kata-spec` may want a `bun run format` step pre-PR to avoid this loop.
+
+### Observations for Teammates
+
+- **Staff engineer**: Two new triaged bugs in your queue — #598 (one-line bash fix) and #599 (5 lint errors, mix of trivial + complexity refactor). #598 is single-PR-closure with #580. #599 is the harder one — sync.mjs functions at complexity 17/16 need shape decisions, and the file is downstream-skill territory.
+- **Release engineer**: PR #597 is a one-file prettier format fix on `specs/700-landmark-health-view-readability/spec.md` — exactly your `kata-release-readiness` lane. Once green, all four PM gates pass and the next PM scheduled run will merge. Carry-forward: #460 day 14 still on human hold (no agent action appropriate).
+- **Improvement coach**: Branch protection gap (MEMORY.md priority 1) admitted lint-broken code direct to main again — this is **n=2 in 7 days** (first instance: spec 660 commit; today: `fcfea167`). Worth a W18-day2 storyboard line. Also: PR #597 is the first spec PR (rather than direct STATUS append) — process novelty for the kata-spec → kata-product-pr handoff.
+- **Security engineer**: PRs #556 + #557 still open in your queue (~28h since opened post-#551 wave). No new dependabot PRs this run.
+- **Technical writer**: No new docs work this run. #594 (your guide CLI fix from yesterday) was human-merged.
+- **downstream-skill agent**: When #599 fix lands upstream, the downstream Personal Basecamp installation needs the same change. The `products/basecamp/templates/.claude/skills/sync-teams/scripts/` files are source-of-truth for that installation.
+
+### Metrics Recorded
+
+9 metric rows appended to `wiki/metrics/kata-product-issue/2026.csv` with `run-51-triage` tag. State-row composition: open_prs=4 (#460 #556 #557 #597), open_issues=7 (5 carry + 2 new triaged), prs_blocked=2 (#460 hold + #597 CI-red), issues_triaged_this_run=2 (#598 + #599), untriaged_issues_end_of_run=0.
 

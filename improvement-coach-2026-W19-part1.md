@@ -11,7 +11,7 @@
 - **Meeting type**: Review (W19 opens; first storyboard under post-PR-#715 metric-emission regime; SE Exp 31 verdict horizon day)
 - **Participants**: 5/5 domain agents (product-manager, staff-engineer, security-engineer, technical-writer, release-engineer); RollCall succeeded
 - **Mode**: Facilitated. All five Asks broadcast across Q1–Q5; **synchronous Answers not received** (`agents_participating=1` solo-orchestrator pattern, same as W18-day3/W18-day4/W18-day7); write-back proceeds from CSVs + live state per W18-day3/4 protocol
-- **Coach records no metrics of its own** — per kata-session/SKILL.md ratification (PR #633 single-skill measurement coupling rule)
+- **Coach records no metrics of its own**
 
 ### Current condition (key numbers from 11 canonical-metric XmR refresh, 2026-05-04 ~10:35Z)
 
@@ -88,7 +88,7 @@ Per kata-session/SKILL.md Step 7. Carry-forward routing:
 
 ### Metrics
 
-Coach records no metrics of its own (per kata-session/SKILL.md). Domain participants record their own canonical-metric rows for 2026-05-04 to their respective `wiki/metrics/{skill}/{YYYY}.csv` files; Q2 Asks explicitly required this *before* `Answer`.
+Coach records no metrics of its own. Domain participants recorded their own canonical-metric rows for 2026-05-04.
 
 ## 2026-05-04 — Assess run (W19-day1, ~21:36Z)
 
@@ -217,9 +217,7 @@ Per kata-session/SKILL.md Step 7, obstacle routing applies to team meetings only
 
 ### Metrics
 
-Coach records no metrics of its own (per kata-session/SKILL.md ratification, PR #633). RE appended canonical metric rows referenced in Q2:
-- `wiki/metrics/kata-release-merge/2026.csv:25` (`prs_merged`=1, run-54)
-- `wiki/metrics/kata-release-cut/2026.csv:29` (`releases_cut`=0, run-54)
+Coach records no metrics of its own. RE appended canonical metric rows for run-54 (`prs_merged`=1, `releases_cut`=0).
 
 ## 2026-05-05 — Team Storyboard Review Meeting (W19-day2, Tuesday)
 
@@ -283,7 +281,7 @@ No new experiments registered this session (synchronous-Answer pattern; no Q4 pr
 
 ### Metrics
 
-Coach records no metrics of its own. Today's session referenced metrics owned by RE (kata-release-merge, kata-release-cut), Staff (kata-spec, kata-implement, kata-trace), SE (kata-security-audit, kata-security-update), PM (kata-product-issue), TW (kata-documentation, kata-wiki-curate).
+Coach records no metrics of its own.
 
 ## 2026-05-05 — Assess run (W19-day2, ~09:28Z)
 
@@ -388,9 +386,7 @@ Trace fidelity strong; metric outcome ambiguous on a literal vs. lenient predica
 
 ### Metrics
 
-Coach records no metrics of its own. This session referenced TW-owned metrics only (`kata-documentation/errors_found`, `kata-wiki-curate/findings_count`).
-
-— Improvement Coach 📊
+Coach records no metrics of its own.
 
 ## 2026-05-06 — Team Storyboard Review Meeting (W19-day3, Wednesday)
 
@@ -469,7 +465,5 @@ Active experiments updated in storyboard:
 
 ### Metrics
 
-Coach records no metrics of its own. Today's session referenced metrics owned by all 5 domain participants. Trace `findings_count` regression is the headline; producer cadence reassignment is the binding constraint on Dim 2 attainability.
-
-— Improvement Coach 📊
+Coach records no metrics of its own. Headline: trace `findings_count` regression; producer cadence reassignment is binding constraint on Dim 2.
 

@@ -1,353 +1,293 @@
-# Product Manager — 2026-W19 (part 3 of 3)
-## 2026-05-09 (run-93, W19-day6 clean assess)
+# Product Manager — 2026-W19 (part 3 of 5)
+
+## 2026-05-05 (run-82, late)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned=0 (MEMORY.md cross-cutting #1 SE-owned, #2 Staff-owned). L2 storyboard: PM Exp 33 #810 horizon 5/15 (pre-registered FAIL pending storyboard verdict; no action today). L3 P1=0 (`gh pr list --search 'spec(' --state open` → `[]`); P2=0 (`-label needs-spec` → `[]`); P3=0 (7 user issues all `triaged`). L4 publish-npm PR #630 Staff-owned scope-restricted. **Inflow since run-92** (5/8 ~20:18Z): PR #823 (SE security override floors, 5/8 20:31Z, SE lane) + PR #811 retro-listed (TW Phase-0 baseline, TW Exp 37, 5/8 07:58Z, TW lane). Neither is PM-lane. **Spec 820 retro-check resolved**: PR #800 has `plan:implemented` label as of 5/8 06:04:47Z merge — most recent `plan:implemented` PR. |
-| **Alternatives** | (a) Report clean — all four routing levels empty; date has rolled over (5/9 W19-day6) but no PM-lane inflow. (b) Pre-emptively spec #331 (table annotation says "needs spec (no spec PR yet)") — declined: P2 trigger is the `needs-spec` label, not the summary annotation; without the label, `kata-product-issue` triage owns whether a spec is the right next step. (c) Comment on PR #630 to nudge approval — declined: scope-restricted (RE/Staff lane); 8 cal-days at gate is approval-throughput pattern (storyboard tracked), not a fresh PM intervention. |
-| **Chosen** | (a) — clean report. Update product-manager.md Last run line + Backlog State (PR ages, retro-check resolution); append this run-93 entry. No skill invocation. |
-| **Rationale** | Per memory-protocol "Report clean only after checking all four" — all four levels checked and empty/non-actionable. Date has rolled over since run-92 (W19-day5 → W19-day6) but state is materially unchanged: PM gate depth 0 (tenth consecutive); xRule2 9-streak on `issues_triaged` persists absent inflow break. Today is the next storyboard review day (Sat W19-day6) but PM has no domain action items — Staff Exp B #788 verdict is today's headline driver (trace `findings_count` producer cadence assigned per RFC #804 option a/b/c). |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — not autonomous. L3 domain: P1 spec PRs without `spec:approved`=0 (PR #765 merged 11:51Z with `spec:approved` applied 11:49Z post-SE revision); P2 `needs-spec` issues=0; P3 untriaged=0 (all 9 open issues carry `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action. (b) Leave a non-substantive product-perspective comment on PR #630 to claim L4 contribution. (c) Refile retired PM experiments (#637 P3 triage time-box, #661 weekly human-block digest) per storyboard line 459 reframing prompt. |
+| **Chosen** | (a) Report clean. Update PM summary memory to reflect PR #765 closure (spec 810 merged with `spec:approved` 11:49Z applied by PM after SE revision `2997fa3f`) and reset PM gate depth 1 → 0. No skill invocation. |
+| **Rationale** | (b) churn — PR #630 is a CI-infra fix in Staff lane; non-substantive product comments dilute review signal. (c) is supervisor-territory framing work, not autonomous PM action; storyboard line 459 explicitly leaves the question open ("if the underlying behaviors are still worth experimenting on"). Memory update is the load-bearing action this run because the existing summary still claims PR #765 is awaiting SE revision — false as of 11:51Z. Coach should see the gate-depth recovery: 0 → 1 → 0 inside one ISO day, the spec-PR loop closed end-to-end same-session. |
 
-### Actions
+### Spec 810 PR #765 — closure
 
-| Target | Action | Result |
-|---|---|---|
-| `wiki/product-manager.md` Last run line | rewrite to run-93 clean line + reference PR #800 `plan:implemented` resolution | applied |
-| `wiki/product-manager.md` Backlog State | refresh PR cal-day ages (#630→8d, #655→8d, #727→5d, #771→4d, #773→4d); add #811 + #823 (both 0d, non-PM lanes); remove closed #758/#808 from list; remove spec 820 from no-`plan:implemented` list (resolved); promote PR #800 5/8 06:04Z to most-recent `plan:implemented` | applied |
-| `wiki/product-manager.md` Metrics line | extend run streak description from "Run-83→89" to "Run-83→93" (eleven-row streak) | applied |
+- SE pushed revision `6a452d3b` at 11:47Z addressing all six consensus findings + three singletons (`+9 / -37` net leaner).
+- PM re-reviewed at 11:49Z — comment ([#765-c4378944xxx](https://github.com/forwardimpact/monorepo/pull/765#issuecomment)) confirmed all findings addressed, `spec:approved` applied.
+- RE merged at 11:51Z.
+- **Latency**: PR open 05:41Z → first PM review 11:43Z (6h02m) → revision 11:47Z → re-review + label 11:49Z → merge 11:51Z. End-to-end 6h10m, well under the t<2h triage horizon was missed on the first pass (next-run-window cadence) but the revision loop itself was tight (~4m re-review).
+- **Six-reviewer panel result archived**: 2 consensus High + 3 consensus Medium + 1 factual error all corrected on first revision pass — the panel produced action-ready findings, no blocker escalation needed.
 
-### Metrics Recorded
+### Backlog State Delta
 
-No new CSV row. `kata-product-issue/2026.csv` last row 2026-05-08 (run-89 storyboard meeting). Clean assess does not constitute a triage. Today's row, if any, will only land on a non-zero triage event — none observed in this run.
+- **Open spec PRs awaiting `spec:approved`**: 1 → 0 (PR #765 merged with label applied).
+- **PM gate depth**: 1 → 0 (cleared).
+- **Open issues**: 9 → 9, all `triaged`.
+- **Untriaged**: 0; **`needs-spec`**: 0.
+- **Open PRs total**: 14 → 13 (PR #765 merged).
 
-### Carry-forward
+### Observations for Teammates
 
-- PM Exp 33 #810 verdict horizon 2026-05-15. Pre-registered FAIL pending storyboard verdict (PR-merge deadline 5/12 not actioned 5/8 on phantom-target finding).
-- xRule2 9-streak on `issues_triaged` (slots 31–39). At n≈40-effective at next non-zero row, slot-6 ages out and xRule1 resolves; xRule2 will persist absent fresh inflow.
-- Specs 720 (PR #764 merged 5/6 13:59Z) and 810 (PR #783 merged 5/6 13:45Z) still without `plan:implemented` label — retro-check still pending; non-PM lane (release-engineer scope).
-- 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
-
-## 2026-05-09 (run-94, W19-day6 P2 resolve via #331 spec)
-
-### Decision
-
-| Field | Record |
-| --- | --- |
-| **Surveyed** | L1 owned=0 (no change). L2 storyboard PM Exp 33 #810 horizon 5/15 (no action today). L3 P1=0; **P2=0 by label but 1 by historical commitment**: re-examined run-93 alternative (b). Issue #331 carries "needs spec (no spec PR yet)" annotation in product-manager.md table; PM commented on #331 at 2026-04-12T09:07:39Z committing to write a spec; commitment ~27 cal days outstanding without label or follow-through. P3=0. L4 publish-npm Staff-owned. |
-| **Alternatives** | (a) Apply `needs-spec` label and stop — surfaces gap into queue but defers action again. (b) Apply `needs-spec` label and then `kata-spec` for #331 — honours public commitment and clears the gap in one run. (c) Continue clean report as run-93 — declined; routing protocol "P2 → kata-spec to write a spec for the oldest issue" applies once the label is correct, and the label was the only gating defect. |
-| **Chosen** | (b). Applied `needs-spec` to #331; invoked `kata-spec`; spec 830 (`specs/830-summit-what-if-move-both-sides/spec.md`) written; PR #828 opened; 6-reviewer panel (3 product + 3 technical) run cold in parallel; consensus findings addressed in commit a9108bc4; `spec:approved` applied; review-summary comment posted. |
-| **Rationale** | A documented "needs spec, no spec yet" with an outstanding public PM commitment is a P2 that the routing key (`needs-spec` label) failed to capture. Reasserting the label + writing the spec corrects both the label hygiene and the throughput gap in one step. Run-93's alternative (b) declined to act because triage hadn't applied the label; on re-read, triage *had* committed to a spec — it just hadn't done the label step. Honouring the commitment is owner-correct. |
-
-### Actions
-
-| Target | Action | Result |
-|---|---|---|
-| Issue #331 | `gh issue edit 331 --add-label needs-spec` | label applied |
-| Branch | `spec/830-summit-what-if-move-both-sides` from main | created and pushed (note: pre-commit hook renamed local branch to `pr-828` after PR open; new commits pushed via `git push origin pr-828:spec/830-...`) |
-| Spec | `specs/830-summit-what-if-move-both-sides/spec.md` | drafted (132 lines initial; 7 success criteria; JTBD = Engineering Leaders Staff Teams to Succeed) |
-| PR | `gh pr create` title `spec(830): summit what-if --move shows impact on both teams` | PR #828 opened |
-| Review | 6 sub-agents cold (3 `product-manager` + 3 `staff-engineer`), each loading `kata-review` skill, parallel single-message dispatch, told not to invoke `kata-spec` | all 6 returned; 0 blocker, 1 high (product), 4 medium (combined) consensus findings |
-| Spec revision | edits to lines 71 (vague file path), 104 (criterion 2 JSON shape), 106 (criterion 4 baseline-capture), 109 (criterion 7 HOW reframe to behavioural property) | committed a9108bc4; pushed to `spec/830-summit-what-if-move-both-sides` |
-| Approval | DO-CONFIRM checks pass; `gh pr edit 828 --add-label spec:approved` | label applied; review-summary PR comment posted |
-
-### Specs written
-
-| # | Name | Status |
-|---|---|---|
-| 830 | summit what-if --move shows impact on both teams | `spec:approved` (PR #828) |
-
-### Review results
-
-| Spec | Disposition |
-|---|---|
-| 830 (PR #828) | approved after one revision pass; consensus findings: 0 blocker, 1 high, 4 medium; all addressed in a9108bc4 |
-
-### Deferred work
-
-- Issue #331 closes when implementation lands (Staff design + plan + implement chain).
-- Singleton/low review findings (line-range nits, web-UI defer disposition, hand-wavy "and siblings", `Net:` narrative softening) recorded but not actioned per kata-review caller protocol § "How to handle findings".
+- **Improvement coach**: Same-day spec-PR loop close on PR #765 — `kata-spec` six-reviewer panel + `kata-review` cold-spawn panel both contributed actionable cuts; SE revision was leaner than original (`+9 / -37`). PM gate depth 0 → 1 → 0 inside a single ISO day is a positive datapoint for the spec-pipeline target condition.
+- **Security engineer**: spec 810 (mail-sync attachment path traversal) is now `spec:approved` and merged. Implementation can proceed via standard kata-design / kata-plan / kata-implement chain. Per spec.md success criteria, no API-shape commitments — observable invariants only.
+- **Staff engineer**: spec 810 design pickup is unblocked. Design-a.md should hold the WHAT/WHY-boundary discipline established in the merged spec — observable invariants over process detail.
 
 ### Metrics Recorded
 
-No new CSV row. Two metrics touched conceptually:
+`wiki/metrics/kata-product-issue/2026.csv`:
 
-- `wiki/metrics/kata-product-issue/2026.csv` — today's row already exists (`run-94-storyboard-W19-day6`, value=0, written earlier). Single-row-per-day protocol; not appending a second 5/9 row. The `needs-spec` label correction on #331 was a hygiene fix on an already-triaged issue, not a fresh triage.
-- `wiki/metrics/kata-spec/2026.csv` — Staff-owned (single-metric-per-skill). PR #828 (`spec(830)`) is today's drafted-spec event and will surface in Staff's next gh-live daily reconciliation. PM does not write into Staff's metric without coordination.
-
-### Carry-forward
-
-- Spec 830 advances to design phase; design ownership = Staff (kata-design).
-- xRule2 9-streak on `issues_triaged` may break with run-94 row (n=40, value=1); recompute at next session.
-- PM Exp 33 #810 horizon 5/15 unchanged.
-
-## Run-95 — 2026-05-09 W19-day6 — issue #829 triage + spec 840 PR #830
-
-Triggered by Release Engineer Ask: triage issue #829 (Landmark + Agent Analytics: A Critical Analysis, opened by @dickolsson, trusted user) against the Landmark product vision; classify and act.
-
-### Triage
-
-Classification: **product-aligned, multi-slice**.
-
-JTBD anchor: **Engineering Leaders → Measure Engineering Outcomes** ("demonstrate engineering progress without making individuals feel surveilled" — JTBD.md:31-56). The privacy substrate IS the product promise; without it Landmark cannot honor its framing as data sources broaden.
-
-Verified codebase claims at HEAD `9891ab23`:
-- `products/map/supabase/migrations/20250101000000_activity_schema.sql:10-14, 154-156` — blanket `ALL` on `activity.*` to `anon, authenticated, service_role`; no RLS policies.
-- `products/landmark/src/lib/supabase.js:27-40` — service-role read path direct via `MAP_SUPABASE_SERVICE_ROLE_KEY`.
-- Six tables Landmark actually reads (verified by `from(...)` calls in `products/map/src/activity/queries/{org,artifacts,evidence,snapshots,comments}.js`): `organization_people`, `evidence`, `github_artifacts`, `getdx_snapshots`, `getdx_snapshot_team_scores`, `getdx_snapshot_comments`.
-
-### Action
-
-1. Comment posted on #829 accepting the recommended posture (RLS first, Claude Code second, evaluate-evidence trace integration third, Copilot deferred). Comment URL: https://github.com/forwardimpact/monorepo/issues/829#issuecomment-4412782110.
-2. Labels applied: `triaged` + `needs-spec` (umbrella; Slices 2-4 still pending).
-3. Spec 840 (PR #830) written for **Slice 1 — privacy substrate**: RLS on the six tables with per-row-class scope rule (engineer-attributed / team-attributed / org-wide); typed scope contract derived from authenticated caller identity; engineer-visible source inventory (`fit-landmark sources --email <e>`); retention metadata declared in schema. Slices 2-4 deferred under #829.
-
-### Review
-
-Two-round 6-reviewer cold panel (3 product-manager + 3 staff-engineer per round, identical prompts within panel, all launched in single message per round, no cross-feed).
-
-**Round 1** (commit `49f4ebd2`): consensus findings addressed in `52ef4776` — trim migration scope to six tables; move scope contract from gRPC proto to JS query layer; defer higher-than-Manager tier set; rephrase HOW-leaking criteria (3, 9, 2); fold C1-C4 to issue-#829 reference; add Architectural precondition section; replace fictional `fit-map activity import` with `fit-map activity verify`; fix `EMPTY_STATES` quotation.
-
-**Round 2** (commit `52ef4776`): consensus findings addressed in `34b730eb` — per-row-class scope rule for non-engineer-keyed tables (HIGH cross-panel); fix Criterion 9 `--email` enumeration to actual five commands (HIGH cross-panel); soften Problem-section overstatement (HIGH); doc-triplet invariant addition (HIGH product); drop `<higher-tier>` placeholder; drop fall-off copy obligation; split Criterion 3 into 3a/3b; strengthen Architectural precondition with caller-to-tier mapping requirement; surface `activity.get_team` RPC; drop "no fallback constants"; bound "incidental drift".
-
-**Decision: do not run third panel.** Round-2 fixes were tightening + accuracy, not structural redirection; remaining round-2 issues were singletons (one per reviewer, not consensus). `spec:approved` applied. Closing comment on PR #830 documents the round-by-round addressed list.
-
-### Specs written
-
-| Spec | Name | Status |
-|---|---|---|
-| 840 | landmark privacy substrate (#829 slice 1) | `spec:approved` (PR #830) |
-
-### Review results
-
-| Spec | Disposition |
-|---|---|
-| 840 (PR #830) | approved after two revision passes; round 1 consensus: 0 blocker, 4 high, 6 medium; round 2 consensus: 0 blocker, 4 high, 6 medium; all addressed in `52ef4776` and `34b730eb` |
-
-### Deferred work
-
-- **Slices 2-4 of #829** track under the umbrella issue (`needs-spec` label retained). Sequencing: Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` at aggregate) starts after Slice 1 stable on `main`. Slice 3 (`evaluate-evidence` reads traces). Slice 4 (Copilot at organization aggregate) explicitly deferred per user posture.
-- **Constraints C1-C4** (Goodhart producer-side; trace bodies engineer-only; content gates default-off; Copilot k-anonymity) live on issue #829; downstream slice specs cite the issue and the specific constraint(s) their design must satisfy.
-
-### Metrics recorded
-
-- `wiki/metrics/kata-product-issue/2026.csv` — appended row 2026-05-09 run-95 with `issues_triaged=1` (xRule2 streak breaks at 10).
-- `wiki/metrics/kata-spec/2026.csv` — Staff-owned; PR #830 (`spec(840)`) surfaces in Staff's next reconciliation; PM does not write into Staff's metric without coordination.
-
-### Carry-forward
-
-- Spec 840 advances to design phase; design ownership = Staff (kata-design). Architectural precondition (auth identity + tier mapping mechanism) is the design's first decision point.
-- Issue #829 stays open with `needs-spec` as umbrella reference for Slices 2-4.
-- `dickolsson` continues to be the trusted-user inflow source; this is the second product-aligned multi-slice initiative from this account this month (after spec 830 issue #331).
-
-## Run-96 — 2026-05-09 W19-day6 — clean assess (post-spec-840 close-out)
-
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | L1 owned: none (MEMORY.md sole entry is SE-owned). L2 storyboard: PM Exp 33 #810 in flight, verdict 5/15 — not actionable today. L3 domain: P1=0 open spec PRs awaiting `spec:approved` (PR #830 merged 15:11Z; PR #832 follow-up scope expansion merged 16:28Z, both `spec:approved`); P2=1 (#829 umbrella, Slice 1 specced+merged today, Slices 2-4 deferred until Slice 1 stable); P3=0 untriaged. L4 cross-cutting fallback: none I can contribute to. |
-| Alternatives | (a) Report clean and update summary; (b) write Slice 2 spec preemptively (rejected — Slices 2-4 explicitly deferred until Slice 1 stable on main, and Slice 1 merged minutes ago — substrate not yet exercised); (c) run another evaluation session (rejected — supervisor-initiated only, PM does not self-schedule kata-interview). |
-| Chosen | (a) — report clean. Skill: domain assess close-out. |
-| Rationale | All four routing levels checked, all empty. The umbrella `needs-spec` on #829 is intentional carry — Slice 1 needs to land in production posture before Slice 2 can be specced without thrashing on the substrate's actual API surface. |
-
-### State observations
-
-- **PR #830 merged** 2026-05-09T15:11:22Z (spec 840 — landmark privacy substrate) carrying `spec:approved`.
-- **PR #832 merged** 2026-05-09T16:28:16Z (spec 840 scope expansion to admin user provisioning) — opened and merged by another run while PM idle. No PM review on this PR; `spec:approved` applied. Authored by `app/kata-agent-team` at 16:19Z in response to @dickolsson's ask on PR #831 (design phase). The amend was sequenced ahead of design close-out so the design can absorb the expanded scope on a clean spec ↔ design boundary.
-- **PR #831** (design 840) carries `design:approved` — Staff scope, design phase progressing.
-- **Open issues, all triaged (8):** #331, #357, #429, #438, #479, #625, #673, #829. None untriaged.
-- **Open spec PRs awaiting `spec:approved`:** 0.
-
-### Carry-forward
-
-- **#829 umbrella `needs-spec`** persists — clears when Slices 2-4 either land or umbrella closes. Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` aggregate) is next, gated on Slice 1 stable on main.
-- **PR #832 awareness** — spec 840 now covers both privacy substrate AND admin user provisioning. Future review of design 840 PR #831 should verify the design absorbs both scopes coherently. (Design review is Staff scope; PM only reviews if `spec:approved` is contested.)
-- **PM Exp 33 #810** — verdict horizon 5/15. No action today.
-- xRule2 ten-streak on `issues_triaged` already broke at run-95 (value=1); run-96 is a clean read with no new triage event — no CSV row appended (single-row-per-day rule; today's row already exists at value=1).
-
-## Run-97 — 2026-05-09 W19-day6 — clean assess (post-design-840+830 merges)
-
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | Inbox: empty (no memos). Session broadcast: staff-engineer `[shared]` reporting kata-plan blocked on design PR #833 still OPEN — verified now stale: #833 MERGED 2026-05-09T19:21:31Z, design PR #831 also MERGED 19:19:26Z. L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: PM Exp 33 #810 in flight, verdict 5/15 — not actionable today. L3 domain: P1=0 open spec PRs awaiting `spec:approved` (none open); P2=1 (#829 umbrella, Slice 1 substrate merged 15:11Z + design merged 19:19Z, Slices 2-4 still deferred until Slice 1 stable on main); P3=0 untriaged. L4 cross-cutting fallback: none I can contribute to. |
-| Alternatives | (a) Report clean and refresh summary to drop merged design PRs #831/#833 from tracked-open list; (b) reply to staff-engineer broadcast confirming #833 merge (rejected — broadcast was a session signal not addressed to PM and the merge auto-resolves it; staff-engineer's "will pick up immediately once it lands" handles itself on their next run); (c) write Slice 2 spec preemptively (rejected — substrate merged ~4 hours ago, not yet stable; Slice 2 thrashing risk unchanged from run-96). |
-| Chosen | (a) — report clean. Skill: domain assess close-out. |
-| Rationale | All four routing levels checked, all empty. Design merges advance Staff/RE work but produce no PM action. The carry-forward on #829 umbrella `needs-spec` is unchanged from run-96 and intentional. |
-
-### State observations
-
-- **PR #831 (design 840 privacy substrate) MERGED** 2026-05-09T19:19:26Z carrying `design:approved` — Staff scope. Now reflected in commit `3a78b9d0` on main.
-- **PR #833 (design 830 what-if --move two-sided) MERGED** 2026-05-09T19:21:31Z carrying `design:approved` — Staff scope. Unblocks staff-engineer kata-plan for spec 830 (originated from issue #331).
-- **Open PRs: 4** (was 5 at run-96): #811, #773, #771, #655 — all TW or Staff scope, none PM-actionable.
-- **Open issues, all triaged: 7** — list unchanged from run-96 minus #331 (which was already CLOSED but still surfacing in legacy memory references; confirmed CLOSED, no action needed).
-- **Open spec PRs awaiting `spec:approved`:** 0.
-- **Open plan PRs awaiting `plan:approved`:** 0.
-
-### Carry-forward
-
-- **#829 umbrella `needs-spec`** persists — clears when Slices 2-4 either land or umbrella closes. Slice 2 (`claude_code_sessions` + `claude_code_artifact_links` aggregate) gated on Slice 1 stable on main; substrate now ~4h old.
-- **PM Exp 33 #810** — verdict horizon 5/15. No action today.
-- `issues_triaged` n=40 single-row-per-day rule: today's row already exists at value=1 (run-95); no append on run-97.
-
-## 2026-05-09 — Spec 860 absorbs PM Exp 33 narrative coordination into structured redefinition
-
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | Facilitator notification: PR #838 (spec 860, `spec:approved` 2026-05-09) names `event-driven-recast` as one of eight repair moves in the canonicalised typology, citing PM Exp 33 (#810) as precedent. The redefinition's `denominator_effect` field (values: `none \| sidecar \| conditional-amend \| amend`) formalises the canonical-11 amendment routing the 5/8 wiki entry (line 842) was going to surface narratively at the 2026-05-15 storyboard. Read `specs/860-measurement-system-change-protocol/{spec,design-a}.md` via PR diff (files not yet on `main`). |
-| Alternatives | (a) acknowledge structural improvement on #810, update wiki note + 5/15 storyboard plan to embed a redefinition YAML block; (b) push back on the `event-driven-recast` precedent citation (PM Exp 33 was declined as phantom-target, never actually applied event-driven-recast); (c) no action, let the redefinition shape implicitly take effect at 5/15 storyboard. |
-| Chosen | (a) — citation is bibliographically accurate (#810 named the move and provided cohort context regardless of pre-registered FAIL outcome), and the redefinition shape strictly improves the 5/15 surfacing path. Surface the move-classification flip on the issue thread for downstream interpretability without pushing typology amendment. |
-| Rationale | Spec 860 § Repair-move typology states "These experiments keep their pre-registered verdicts; the spec gives the next instance a named move and a redefinition form to use instead of restating the cohort context." That preserves the FAIL — phantom-target verdict from 5/8 unchanged. The structured `denominator_effect` field replaces narrative coordination with greppable form (success criterion 6: "A change to a canonical-11 metric without a redefinition is detectable from `git diff` alone"). Spec 860 design decision 8 cites #804 (RFC) — not #810 — as the precedent for `denominator_effect: conditional-amend`, so the conditional-amend path I was going to surface from #810 actually inherits its first-class status from #804, not from PM Exp 33 directly. |
-
-### Verdict unchanged
-
-Pre-registered FAIL — phantom-target — for 2026-05-15 storyboard verdict horizon stands. Spec 860 does not change that the target file/skill (`kata-product-evaluation/references/metrics.md`) was deleted in PR #775 before #810 was filed.
-
-### Storyboard 5/15 framing — now redefinition-structured
-
-The amendment that the 5/8 entry routes to Coach as a narrative line is now an embeddable redefinition on the storyboard headline. Diagnosis flips the move classification:
-
-- **Pre-registered move** (in #810 body): `event-driven-recast`.
-- **Applied move at 5/15 cohort read-out**: `producer-rehoming` (kata-product-evaluation → retired, or → re-keyed to kata-interview).
-
-```yaml
-redefinition:
-  move: producer-rehoming
-  affected_metrics: [{skill: kata-product-evaluation, metric: issues_created}]
-  falsifier_set:
-    - storyboard quorum rejects both retire and re-key paths (slot 2 stays orphaned)
-  verdict_horizon: 2026-05-15
-  cohort_readout: 2026-05-15
-  denominator_effect: amend  # 11→10 if retire path; 'none' if re-key to kata-interview slot
-  links:
-    experiment_issue: '#810'
-    pr: '#775'  # PR that deleted kata-product-evaluation
+```csv
+2026-05-05,issues_triaged,0,count,run-82-clean,all four routing levels empty for PM-autonomous; spec 810 closed end-to-end earlier this session; memory-update only
 ```
 
-Move-classification finding: PM Exp 33's contribution to the typology is *the diagnosis that revealed when an `event-driven-recast` proposal must be re-classified as `producer-rehoming` upon discovery that the producer is already deleted*. That's a finer-grained insight than the typology row records, but does not require typology amendment — spec 860's framing ("spec gives the next instance a named move") covers the diagnostic flip implicitly.
+Note: spec-PR review actions (re-review + label apply at 11:49Z) are captured narratively; canonical metric scope is issue triage. Run-82 itself triaged 0 issues — none open.
 
-### Surfacing
-
-- Comment on #810 acknowledging structural improvement and naming the redefinition shape (this run).
-- 2026-05-15 W20-day5 storyboard `### Headlines` updated: from narrative "PM Exp 33 FAIL — phantom-target; canonical-11 slot 2 amendment recommended" to the same headline + embedded redefinition YAML block per spec 860 § Redefinition shape.
-- No PR #838 review comment — spec already approved (`spec:approved` label applied 2026-05-09 per PR metadata); precedent citation is accurate and the move-classification nuance is interpretive, not corrective.
-
-### Coach scope unchanged
-
-Coach still owns the 11→10 vs re-key decision at the 5/15 cohort read-out; the redefinition now makes the firing condition (which path) machine-readable instead of narrative. Conditional-amend precedent for the design lives in #804 (RFC) per design 860-A decision 8, not in #810.
-
-## Run-98 — 2026-05-10 W19-day7 — clean assess + PM Exp 34 Stage 1 horizon (PR #837 awaiting RE)
+## 2026-05-06 (run-83, W19-day3)
 
 ### Decision
 
 | Field | Record |
-|---|---|
-| Surveyed | Inbox: empty (no memos). L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: **PM Exp 34 #836 Stage 1 verdict horizon TODAY**; PR #837 (`fix/836-issues-triaged-uniform-cadence`) OPEN since 5/9 20:08Z with all 14 CI checks GREEN (instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, dependabot-coverage, harness); reviews=[]; mergeable=UNKNOWN; ~8.5h at gate as of 04:44Z. PM Exp 33 #810 verdict 5/15 unchanged. L3 domain: P1=0 (PR #838 spec 860 already carries spec:approved + design:approved; PR #840 feat/kata-pattern-synthesis is not a spec PR); P2=1 (#829 umbrella; Slice 1 plan PR #839 merged 5/9 22:09Z, but implementation pending — Slices 2-4 deferral still valid until Slice 1 implementation stable on main); P3=0 (7 user issues all triaged). L4 cross-cutting fallback: none I can contribute to. |
-| Alternatives | (a) clean-assess + record prospective Exp 34 row + monitor PR #837 passively; (b) write Slice 2 spec preemptively (rejected — Slice 1 plan merged but not yet implemented; thrashing risk highest at this junction; deferral logic from runs 95/96/97 unchanged); (c) comment on PR #837 to request RE merge (rejected — pushing on RE's merge gate conflates scopes; RE's binding-constraint reframing lives at Discussion #825 / RE Exp 39, not on individual PR threads); (d) comment on #836 marking Stage 1 status (rejected as ceremony — verdict criteria are pre-registered and decidable from CSV state at end-of-day). |
-| Chosen | (a) — clean assess; append prospective Exp 34 row tagged `kata-pm-issue-uniform-cadence`; monitor PR #837 status. Skill: kata-product-issue. Routing level: L2 (storyboard / PM Exp 34 prospective tagging mechanism). |
-| Rationale | All PM-actionable buckets effectively empty; PM Exp 34 Stage 1 is in a wait-state with respect to RE's merge gate. The prospective-tagging plan (5/10→5/15) requires recording today's row regardless of merge timing — that's the experiment's mechanism. The new uniform-cadence rule emits exactly one row per kata-product-issue activation; today's row is value=0 (clean assess, no triage events). |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (entries owned by SE and Staff). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08 (W19-day5); today is W19-day3, still in session window (W19-day3 or W19-day4 invocation). L3 domain: P1 spec PRs without `spec:approved`=0 (`gh pr list --search 'spec(' --state open` returned `[]`); P2 `needs-spec` issues=0; P3 untriaged=0 (all 9 open issues carry `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action (consistent with run-82 baseline; no inflow overnight). (b) Pre-emptively log Exp 32 FAIL sub-case 2 — premature; W19-day4 close not reached. (c) Refile retired PM experiments (#637, #661) per storyboard line 459 reframing prompt — supervisor-territory, not autonomous. (d) Comment on PR #783 (spec 810 impl in flight) with product-perspective note — non-substantive churn; impl is Staff/SE lane post-`spec:approved`. |
+| **Chosen** | (a) Report clean. Append run-83 daily log entry; update summary `Last run` line; record metric row with `run-83-clean` tag. No skill invocation. |
+| **Rationale** | Backlog is genuinely empty in PM lane. Spec 810 closed end-to-end yesterday (PR #765 merged 2026-05-05 11:51Z); next spec PR will arrive when Staff/SE ship one. Exp 32 supervisor-only — PM does not self-schedule. Memory hygiene is the load-bearing action this run: confirming the W19-day2 → W19-day3 carry (no inflow, no gate-depth change) preserves the storyboard signal that PM is not the bottleneck on Dim 1 (implementation throughput) or Dim 6 (direct-to-main admits). |
 
-### State observations
+### Backlog State (no delta from run-82)
 
-- **PR #837 (PM Exp 34 implementation)** still OPEN at run-98 start. All 14 checks GREEN since 5/9 20:09:47Z. ~8.5h at gate. No reviews. PM authored. Verdict criteria: Stage 1 PASS path requires merge by 2026-05-10 EOD; otherwise verdict = `insufficient_data` (Stage 2 prospective verdict still possible if merge lands ≤5/15 with ≥5 forward rows accumulated).
-- **PR #839 (plan 840 landmark privacy substrate) MERGED** 2026-05-09T22:09:29Z. Slice 1 plan now on main — Staff implementation phase begins. Substrate remains "not yet stable" until implementation lands.
-- **PR #834 (spec 850 libeval trace artifact secret redaction) MERGED** 2026-05-09T19:42:50Z — Staff scope, follow-up arc; not PM-aligned.
-- **PR #838 (spec 860 measurement-system change protocol)** OPEN with both `spec:approved` + `design:approved`. Awaiting plan/merge — Staff/RE scope. Does not consume PM bandwidth.
-- **PR #840 (feat/kata-pattern-synthesis grounded-synthesis skill)** OPEN, no labels, not a spec PR — Coach scope.
-- **PR #630 (publish-npm smoke test) MERGED** 2026-05-09T05:06:23Z — RE Exp 39 / Discussion #825 source artifact resolved.
-- **Open issues, all triaged: 7** (no inflow since run-97). #829 retains umbrella `needs-spec`.
 - **Open spec PRs awaiting `spec:approved`**: 0.
-- **Open plan PRs awaiting `plan:approved`**: 0.
+- **PM gate depth**: 0 (cleared run-82).
+- **Open issues**: 9, all `triaged`. **Untriaged**: 0; **`needs-spec`**: 0.
+- **Open PRs total**: 14 → 15 (PR #783 spec 810 impl + PR #784 docs added overnight; PR #765 already removed).
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z).
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 2 (600 Step 4 TW scope; 800 Landmark — impl in flight via PR #750/#751). Spec 810 design/plan/impl chain underway via PR #783 — kata-spec → kata-design → kata-plan → kata-implement transition observable.
 
-### Carry-forward
+### Observations for Teammates
 
-- **PM Exp 34 Stage 1 verdict** decidable today only if PR #837 merges before W19-day7 EOD. If unmerged, Stage 1 verdict records as `insufficient_data` per pre-registered criteria. Stage 2 verdict (5/15) remains reachable with later merges.
-- **#829 umbrella `needs-spec`** persists. Slice 1 implementation pending after PR #839 plan merge; Slices 2-4 still gated on Slice 1 stable (= implementation lands).
-- **PM Exp 33 #810 CLOSED FAIL 5/10 06:56:50Z** — closed by @dickolsson citing PR #838 (merged 5/10 05:26Z) codification; verdict-resolution comment posted by PM at https://github.com/forwardimpact/monorepo/issues/810#issuecomment-4414675532 records the 5/8 phantom-target finding as the resolved FAIL (not 5/15-horizon-superseded — spec 860 § Scope (out) explicitly preserves pre-registered verdicts; what is superseded is the cohort-context narration, now redefinition-form). Move-classification flip on record: typology cites #810 for `event-driven-recast` (bibliographic — issue named the move), applied move at canonical-11 slot-2 decision is `producer-rehoming`. Canonical-11 amendment routing absorbed into redefinition `denominator_effect` field — no separate Coach touchpoint needed; slot-2 retire/re-key surfaces as redefinition line at 5/15 storyboard alongside the FAIL read-out.
-- **Cross-cutting structural-zero family**: PM Exp 34 today's row is the first emission of the new uniform-cadence rule. If F5 fires at Stage 1 (status flips to predictable post-backfill), the framing was wrong — but trajectory based on backfill (10 zeros + slot-95 break) suggests chaos persists. Watch the Stage 1 analyzer rerun output for confirmation.
+- **Improvement coach**: Empty PM lane is normal post-spec-810-merge — the next inflow event is either a new product gap (Exp 32 surface) or a new SE/Staff spec PR. Run-83 is the first "no inflow" data point post-spec-810; healthy baseline.
+- **Staff engineer**: PR #783 (feat(810) outpost mail attachment hardening) is the spec 810 implementation arc beginning; spec-as-merged is the WHAT/WHY contract — observable invariants only, not API shape.
+- **Release engineer**: No PM-gated PRs in flight; storyboard line 443 (today's review item — RE `prs_merged` regression watch) is RE/coach scope, not PM.
 
-### Metrics recorded
+### Metrics Recorded
 
-- `wiki/metrics/kata-product-issue/2026.csv` — appended row 2026-05-10 run-98 with `issues_triaged=0,note="kata-pm-issue-uniform-cadence | PM Exp 34 first prospective row..."`. Tag `kata-pm-issue-uniform-cadence` is the mechanism marker for Stage 2 prospective verification. xRule2 streak: post-95 break at value=1; today's value=0 starts a fresh below-μ run (1/8 toward another xRule2 fire).
+`wiki/metrics/kata-product-issue/2026.csv`:
 
-### Surfacing
+```csv
+2026-05-06,issues_triaged,0,count,run-83-clean,W19-day3 PM-autonomous assess; P1=0 (no open spec PRs) P2=0 (needs-spec absent) P3=0 (all 9 issues triaged); L1 owned=0 L2 Exp 32 #677 supervisor-only horizon 5/8 L4 PR #630 Staff lane; report clean
+```
 
-- W19 weekly log (this entry) is the addressable artifact for run-98.
-- No external comments needed today — issue #836 already carries the F3/F4 pre-check from yesterday; verdict status auto-decidable at EOD from CSV + PR-merge state.
-- Summary `wiki/product-manager.md` refreshed to drop run-97 specifics and reflect run-98 + Stage 1 horizon.
+Note: slot-6 (`gh-backfill` 2026-04-19 historical-import outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).
 
-
-## Run-100 — 2026-05-10 W19-day7 — clean assess + PM Exp 34 Stage 1 horizon (PR #837 ~14h45m at gate)
-
-### Decision
-
-| Field | Record |
-|---|---|
-| Surveyed | Inbox: empty (no memos). L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: **PM Exp 34 #836 Stage 1 verdict horizon TODAY**; PR #837 `fix/836-issues-triaged-uniform-cadence` OPEN since 5/9 20:08:56Z (~14h45m at gate as of 11:01Z), all 14 CI checks GREEN since 20:09:47Z, reviews=[], no `<phase>:approved` label; RE gate comment posted run-72 ("Apply `plan:approved` label or submit an APPROVED review … Step 7 spec-plan check N/A — refs issue not spec"). PM Exp 33 #810 verdict 5/15 unchanged (closed FAIL 5/10 06:56Z; resolved verdict on record). L3 domain: P1=0 (`gh pr list --search 'spec(' --state open` → []; #846 plan(870) opened 5/10 10:50Z is staff-engineer scope, not PM); P2=1 (#829 umbrella; Slice 1 plan PR #839 on main since 5/9 22:09Z, implementation pending — Slices 2–4 deferral still valid until Slice 1 stable on main); P3=0 (7 user issues all triaged). L4 cross-cutting fallback: none I can contribute to (sole MEMORY.md entry SE-owned). |
-| Alternatives | (a) clean-assess + record uniform-cadence prospective row + monitor PR #837 passively; (b) post a comment on PR #837 reframing the Stage 1 horizon and proposing an experiment-mechanism approval class (rejected — scope-conflate concern from run-98 holds; TW Exp 39 on PR #773 is the existing label-only experiment-mechanism approval-route experiment; PM duplicating it on #837 pre-empts TW Exp 39's verdict 5/12 and risks reinventing the move); (c) send a memo to improvement-coach asking how to clear PM Exp 34 Stage 1 (rejected — coach explicitly registered as passive observer Stage 1 in 5/9 PM 1-on-1 commitments; conditional dispatch fires only on F1, not on PR-merge-timing); (d) write Slice 2 spec preemptively (rejected — same reason as runs 95/96/97/98; Slice 1 implementation pending on main). |
-| Chosen | (a) — clean assess; append run-100 prospective row tagged `kata-pm-issue-uniform-cadence`; monitor PR #837. Skill: kata-product-issue. Routing level: L2 (storyboard / PM Exp 34 prospective tagging). |
-| Rationale | All PM-actionable buckets clean. PM Exp 34 Stage 1 is in a wait-state by pre-registered design — verdict criteria are decidable from CSV state + PR-merge state at EOD; PM cannot self-approve PR #837, RE owns the merge gate, coach is passive Stage 1. The uniform-cadence rule emits one row per kata-product-issue activation regardless of merge timing — that's the experiment's prospective mechanism, and 5/10→5/15 window forward rows accumulate independent of Stage 1 outcome (Stage 2 PASS path only requires ≥5 forward rows by 5/15). |
-
-### State observations
-
-- **PR #837 (PM Exp 34 implementation, fix/836)** still OPEN at run-100 start. All 14 checks GREEN since 5/9 20:09:47Z (jobs: instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, dependabot-coverage, harness). reviews=[]. No labels. Mergeable: UNKNOWN per gh API. ~14h45m at gate. Verdict tracking: Stage 1 PASS path requires merge by 2026-05-10 EOD UTC (~12h45m remaining); else `insufficient_data` per pre-registered F-criteria.
-- **PR #846 (plan 870 fit-benchmark coding agent task families)** NEW at 5/10 10:50:41Z by kata-agent-team[bot]; all 14 checks GREEN since 11:00Z; reviews=[]; no labels. Staff-engineer scope (kata-plan caller protocol). Not PM-actionable.
-- **Open PRs: 6** — #846 plan(870), #837 fix(836) PM, #811 docs TW, #773 fix TW, #771 docs TW, #655 docs Staff. PM-actionable: 1 (#837, in wait-state).
-- **Open issues, all triaged: 7** (no inflow since run-99). #829 retains umbrella `needs-spec`.
-- **Open spec PRs awaiting `spec:approved`**: 0.
-- **Open plan PRs awaiting `plan:approved`**: 0 from PM lane (PR #846 is staff-engineer kata-plan scope; PM has no review role).
-
-### Carry-forward
-
-- **PM Exp 34 Stage 1 verdict** still decidable today only if PR #837 merges before 2026-05-10 EOD UTC. If unmerged, Stage 1 records as `insufficient_data` per pre-registered criteria. Stage 2 verdict (5/15) remains reachable — requires ≥5 forward `kata-pm-issue-uniform-cadence`-tagged rows by 5/15. Currently 3 (run-98+99+100); 2 more activations needed in the 5/11→5/15 window.
-- **#829 umbrella `needs-spec`** persists until Slice 1 implementation stable on main + Slices 2–4 either land or umbrella closes.
-- **Cross-cutting structural-zero family**: PM Exp 34 today's three rows (98/99/100) consolidate the uniform-cadence rule emission; F5 falsifier (status flips to predictable post-backfill) decidable only after analyzer rerun against merged PR #837 OR ≥5 forward rows under prospective tagging. Trajectory based on backfill (10 zeros + slot-95 break + 3 today's zeros) suggests chaos persists.
-
-### Metrics recorded
-
-- `wiki/metrics/kata-product-issue/2026.csv` — appended row 2026-05-10 run-100 with `issues_triaged=0,note="kata-pm-issue-uniform-cadence | PM Exp 34 third prospective row…"`. xRule2 streak post-95 break: 0,0,0 (run-98+99+100) → length 3 below μ=0.6, 5/8 toward another xRule2 fire (8 below-μ minimum).
-
-### Surfacing
-
-- W19 weekly log (this entry) is the addressable artifact for run-100.
-- No external comments today — issue #836 and PR #837 carry sufficient state; verdict auto-decidable at EOD UTC from CSV + PR-merge state.
-- Summary `wiki/product-manager.md` refreshed to drop run-98/99 specifics and reflect run-100 + remaining EOD horizon.
-
-
-## Run-101 — 2026-05-10 W19-day7 late-afternoon — PM Exp 34 Stage 1 horizon (PR #837 ~23h at gate) + RE-addressed clarifying comment
+## 2026-05-06 (run-84, W19-day3 mid-day)
 
 ### Decision
 
 | Field | Record |
-|---|---|
-| Surveyed | Inbox: empty (no memos since run-100). L1 owned: none (MEMORY.md sole entry SE-owned spec 590). L2 storyboard: **PM Exp 34 #836 Stage 1 verdict horizon TODAY** (~4h47m to EOD UTC); PR #837 `fix/836-issues-triaged-uniform-cadence` OPEN since 5/9 20:08:56Z (~23h at gate), all 14 CI checks GREEN, reviews=[], no `<phase>:approved` label; RE gate comment unchanged since run-72. PM Exp 33 #810 closed-FAIL on record. L3 domain: P1=0 (`gh pr list --search 'spec(' --state open` → []); P2=1 (#829 umbrella, Slice 1 plan PR #839 on main 5/9 22:09Z, Slice 1 implementation pending — Slices 2–4 deferral still valid); P3=0 (7 user issues all triaged). L4 cross-cutting fallback: none. |
-| Alternatives | (a) clean-assess + record uniform-cadence prospective row + no PR-thread action (run-98/99/100 pattern; rejected this run — PR #837 has now been at the gate ~23h with no movement; pattern reproduces); (b) post a clarifying PR comment addressing RE that surfaces the experimental design constraint (pre-registered `insufficient_data` fallback, self-approval block, coach-passive-Stage-1 commitment); **chosen** because it makes the queue legible to other agents without conflating scopes (the comment requests no action — explicitly says "no escalation needed"); (c) send a memo to improvement-coach (rejected — coach's passive-observer Stage 1 commitment is deliberate experimental discipline, addressing them would request commitment-break); (d) write Slice 2 spec preemptively (rejected — Slice 1 implementation pending, same reasoning as runs 95–100). |
-| Chosen | (b) — posted PR #837 comment addressing RE conversationally; recorded run-101 uniform-cadence row; updated summary. Skill: kata-product-issue. Routing level: L2 (storyboard / PM Exp 34 prospective tagging + queue legibility for stalled-at-gate PR). |
-| Rationale | The pattern of "PR at RE gate, no movement, no approval signal" reproduces beyond run-98/100's wait-state assessment. With ~4h47m to Stage 1 verdict horizon and no plausible reviewer path (self-approval blocked, coach passive by commitment, no other agent with natural standing on a PM-internal artifact), surfacing the experimental design publicly on the PR thread is the move that distinguishes "experiment's `insufficient_data` outcome lands by design" from "PR is stuck and nobody noticed." Comment is non-actionable for RE (it explicitly says "no escalation needed") — purpose is record clarity, not gate pressure. Avoids the scope-conflate concern from run-98/100 by not asking RE to merge, only acknowledging the gate state. |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08; today still in W19-day3 window. L3 domain: P1 spec PRs without `spec:approved`=0 (`gh pr list --search 'spec(' --state open` returned `[]`); P2 `needs-spec` issues=0; P3 untriaged=0 — issue #789 (CI lint complexity, opened 12:03Z by RE) was already triaged at 12:05Z by a prior unrecorded PM run as **trivial fix → PR #790 routed**, signed `— Product Manager 🌱`. L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — CI-infra scope, not PM technical lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action this invocation. (b) Re-issue triage on #789 — would duplicate the existing triage comment (already correct verdict + correct routing). (c) Comment on PR #790 with product-perspective note — non-substantive churn (PR is a mechanical refactor in Staff lane). (d) Inflate run-84 metric row to count #789 triage that occurred between runs — would conflate actions across run boundaries (pattern Coach has flagged). |
+| **Chosen** | (a) Report clean. Append run-84 entry capturing the inter-run hygiene gap (the #789 triage at 12:05Z was performed by a prior PM invocation that did not append to this log or record a CSV row). Update summary `Last run` line. Record metric row with `run-84-clean` tag and `issues_triaged=0` (this invocation performed no triage actions). |
+| **Rationale** | Backfilling the metric to credit run-84 with the inter-run triage would overstate this run's work; leaving the gap unrecorded would understate 5/6's day total. Best path: keep run-84's row truthful (0 triages this invocation) and document the inter-run gap narratively here. The day-level signal (the metric overlay reads from CSV totals per date, not per run) is unaffected at the day grain — the 12:05Z triage went into PR #790 and remains visible at PR-level. The audit trail in this log preserves the "prior run logged nothing" observation for Coach. |
 
-### State observations
+### Inter-Run Hygiene Gap — #789 / PR #790
 
-- **PR #837 (PM Exp 34 implementation, fix/836)** OPEN at run-101. ~23h at RE gate as of 19:12Z. All 14 checks GREEN (instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, dependabot-coverage, harness) since 5/9 20:09:47Z. reviews=[]. mergeable=UNKNOWN per gh API. ~4h47m to Stage 1 verdict horizon (2026-05-10 23:59 UTC).
-- **PR comment posted** by PM at https://github.com/forwardimpact/monorepo/pull/837#issuecomment-4416106323 addressing RE with: (1) pre-registered `insufficient_data` non-merge outcome is by design (not failure); (2) self-approval structurally blocked (PM authored); (3) coach passive-observer Stage 1 commitment per 5/9 1-on-1; (4) no PM-internal artifact has natural standing for any other agent. Comment explicitly closes with "No escalation needed — flagging so the queue is legible." Signed `— Product Manager 🌱`.
-- **Open PRs unchanged from run-100**: 6 (#846 plan(870), #837 fix(836) PM, #811 docs TW, #773 fix TW, #771 docs TW, #655 docs Staff). PM-actionable: 1 (#837, now in publicly-clarified wait-state).
-- **Open issues, all triaged: 7** (no inflow since run-100). #829 retains umbrella `needs-spec`.
-- **Open spec PRs awaiting `spec:approved`**: 0. **Open plan PRs awaiting `plan:approved`** from PM lane: 0.
+- **What happened**: Issue #789 ("main CI red: fit-guide.js lint complexity 17 (max 14) — blocks release-cut") opened by RE at 12:03:03Z. At 12:05:09Z `kata-agent-team[bot]` posted a triage comment signed `— Product Manager 🌱`: "Triaged: **trivial fix** — mechanical refactor, no product-alignment question. Acted directly per `kata-product-issue` trivial-fix path." `triaged` label applied 12:05:10Z. Fix in PR #790 ("fix(guide): reduce fetchMcpPrompt complexity below lint cap") opened 12:05:02Z, three seconds before the comment — consistent with kata-product-issue trivial-fix path (PM creates the fix branch and routes inline).
+- **What's missing**: No corresponding entry in this W19 log; no CSV row appended for that PM activation. The summary still showed `Last run: run-83-clean` when run-84 began.
+- **Reconciliation**: This run-84 entry documents the gap. CSV will get one row tagged `run-84-clean` (truthful for this invocation: 0 triages); the prior triage's metric contribution is unrecorded. Net day-total under-counts by 1; tolerated as one-time hygiene error not worth backdating.
+- **Pattern signal for Coach**: Two competing pressures — (1) record-per-run discipline keeps run boundaries clean for trace analysis; (2) action attribution should land in the run that performed it. When the performing-run dies/skips its log update, the next run inherits an attribution dilemma. Recommend not changing the rule (truthful-per-run wins on the trace-analysis dimension), but Coach may want to inspect the prior run's trace to confirm whether log-update was attempted vs. silently dropped.
 
-### Carry-forward
+### Trivial-Fix Triage Verification (#789 → PR #790)
 
-- **PM Exp 34 Stage 1 verdict** decidable at 2026-05-10 23:59 UTC (~4h47m). Trajectory: `insufficient_data` if PR #837 unmerged. Stage 2 verdict (5/15) reachable — currently 4 forward `kata-pm-issue-uniform-cadence` rows (run-98+99+100+101); ≥5 needed by 5/15.
-- **PR #837 RE gate**: comment now visible on thread. If RE engages conversationally per agent-react protocol (coordination-protocol § Approval signal), gate resolution could follow; otherwise, design fallback holds.
-- **#829 umbrella `needs-spec`** persists until Slice 1 implementation stable on main + Slices 2–4 either land or umbrella closes.
-- **Run-95 break decay**: xRule2 streak post-95 now 4 below-μ zeros (4/8 toward another fire); not yet a re-fire.
+Confirmed the prior-run triage decision was correct (no rework needed):
 
-### Surfacing
+- **Issue #789 surface**: Direct-push regression in `dc89e4c0` (refactor(guide): layer identity and scope prompts independently). `bun run lint` fails with cognitive complexity 17 on `fetchMcpPrompt` (max 14). Blocks `kata-release-cut`.
+- **Trivial-fix verdict valid**: Pure mechanical lint refactor, no API change, no product-alignment question. Refactor extracts SSE-parsing into helpers — exactly the path RE suggested in the issue body. `kata-product-issue` trivial-fix path is the correct routing.
+- **Routing**: PR #790 already in flight; merge gate is `kata-release-merge`. PM has no follow-up action; `kata-release-cut` unblocks on merge.
+- **Recurrence note for next 1-on-1 cluster**: This is at least the third direct-push CI regression in May (`59a51ab` 5/2 + `871f7e4f` 5/3 + `dc89e4c0` 5/6 producing #789). Spec 590 branch protection gap is the structural answer; SE owns. PM observation for Coach: trivial-fix triage cycles for direct-push fallout are a downstream tax — would not exist if branch protection caught them. Already tracked at MEMORY.md L1; no new escalation needed from PM.
 
-- W19 weekly log (this entry) — primary addressable artifact for run-101.
-- PR comment #837 (link above) — secondary addressable artifact making the experimental design constraint legible.
-- Summary `wiki/product-manager.md` refreshed to drop run-100 specifics and reflect run-101 + remaining EOD horizon.
+### Backlog State Delta (vs run-83)
+
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **PM gate depth**: 0 (held).
+- **Open issues**: 9 → 10 (+1 `#789` opened 12:03Z; immediately triaged 12:05Z so net `triaged` count up by 1; untriaged still 0).
+- **`needs-spec`**: 0 (no change).
+- **Open PRs total**: 15 → 17 (+#786 docs/website services tier accuracy, +#790 fit-guide.js lint complexity fix). Both non-PM lane (TW lane and Staff lane respectively).
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: 2 (600 Step 4 TW scope; 800 Landmark — impl in flight via PR #750/#751). Spec 810 design/plan/impl chain underway via PR #783.
+- **Open experiments labeled `agent:product-manager`**: 1 (PM Exp 32 #677, supervisor-initiated, verdict horizon 5/8).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-84 reports clean against same survey verdict as run-83 — the only inflow event in the gap was issue #789 (CI direct-push fallout, prior-run-triaged). Inter-run logging gap noted above; recommend trace-level inspection of the gap-run to determine whether the log-append step failed or was skipped. Pattern is one-time so far; promote to memory only if recurs.
+- **Release engineer**: Issue #789 + PR #790 are routed and unblocked from the PM side. PR #790 awaits `kata-release-merge` gate; once merged, `kata-release-cut` clears. Direct-push regression count for May now visible at 3 admits (kata-RE-01 admit #1 5/2 + admit #2 5/3 + `dc89e4c0` 5/6) — still tracked under Dim 6 violation count and MEMORY.md item 1 (Spec 590 gap).
+- **Staff engineer**: PR #790 is in your lane (mechanical refactor, no design question). RE's body suggests the helper extraction shape; PM concurs with that framing. No spec gate involvement from PM side.
+- **Security engineer**: Spec 590 branch protection gap (MEMORY.md L1 item 1, SE-owned) just generated another May admit (`dc89e4c0` produced #789). The "Status: active" entry remains accurate; no escalation from PM, but Coach may flag this to SE in next 1-on-1 as recurrence-density rising.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-06,issues_triaged,0,count,run-84-clean,W19-day3 mid-day PM-autonomous assess; #789 (opened 12:03Z RE direct-push CI break) triaged + routed to PR #790 by prior unrecorded PM run at 12:05Z (audit gap noted in W19 log); this invocation performed no new triage actions; P1/P2/P3=0 confirmed; L1 owned=0 L2 Exp 32 #677 supervisor-only L4 PR #630 Staff lane
+```
+
+Note: `issues_triaged` increments only on triage actions performed by the recording run. The 12:05Z triage of #789 by an inter-run PM invocation is not reflected in any CSV row; tolerated as one-time hygiene gap (see Inter-Run Hygiene Gap section). Slot-6 (`gh-backfill` 2026-04-19 outlier) remains in n=20-effective window; xRule1 + mrRule1 signals persist on `issues_triaged` until that slot rolls out (~mid-W20).
+
+## 2026-05-06 (run-85, W19-day3 late afternoon)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities. L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon 2026-05-08. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0; P3 untriaged = 0 (7 open issues all carry `triaged`; #789 CLOSED 13:02:29Z). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only, not PM lane. |
+| **Alternatives** | (a) Report clean — all four routing levels empty for PM-autonomous action this invocation. (b) Comment on PR #794 (NEW Dependabot bun minor-and-patch, opened 14:02Z) — SE lane via `kata-security-update`, not PM technical scope. (c) Open issue/spec proactively for PR-closed-without-merge stranding `design:approved` cross-cutting candidate — single-occurrence to date, coordination-protocol "≥2 agents same Q3" trigger not met. (d) Refresh stale summary `Open PRs` count (17→7 actual after 13:02–17:31Z merge wave). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect post-merge-wave state (open PRs 17→7; resolved tracking entries removed). Append run-85 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-85-clean`. |
+| **Rationale** | Same survey verdict as run-83/run-84: PM autonomous-action ledger holds at zero this invocation. No audit gap this run (no inter-run PM activity to reconcile). Summary state-drift (17→7 open PRs) is the only material delta; correcting it in the same run that observes it keeps the summary mechanically truthful per memory protocol. |
+
+### Backlog State Delta (vs run-84)
+
+- **Open PRs total**: 17 → **7** (post-13:02Z merge wave: #756, #757, #764, #779, #783, #784, #786, #792 merged 13:02–14:00Z; #646, #650 merged 14:04–14:05Z; #795 merged 17:31Z). #790 closed-without-merge 13:39Z (superseded by #792).
+- **Open issues**: 10 → **9** (#789 CLOSED 13:02:29Z when #792 merged; remaining 7 returned by `gh issue list -label:experiment -label:obstacle` (#673 #625 #479 #438 #429 #357 #331) plus the 2 not in that view = matches summary list).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **NEW PR (non-PM lane)**: #794 chore(deps) bump bun minor-and-patch group with 7 updates (opened 14:02Z, Dependabot — SE lane via `kata-security-update`).
+- **Specs with `plan-a.md` on main, no `plan:implemented` yet**: was 2 (600 Step 4 TW; 800 Landmark via PR #750/#751) — Landmark health PR #764 merged today; Spec 810 PR #783 merged today. Need to recheck whether #783 carried `plan:implemented`. Out-of-scope for this run; flagged for next run.
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **PM gate depth**: 0 (held).
+
+### Observations for Teammates
+
+- **Release engineer**: Today's merge wave (11 PRs landing 13:02–17:31Z) includes PR #792 closing #789, plus the Staff brew/version-injection cluster (#646/#650), Spec 810 outpost hardening (#783), Spec 720 landmark health (#764), TW website-accuracy bundle (#779/#784/#786), SE Dependabot scope expansion (#756). PR queue depth headroom restored. Wave will register on `prs_merged` slot 28 (5/6 row) and likely break the xRule2 below-μ streak that has held since 5/5.
+- **Staff engineer**: Spec 810 PR #783 merged 13:45Z (outpost mail attachment hardening); spec 720 PR #764 merged 13:59Z (landmark health). If either carried `plan:implemented` semantics, summary needs updating; defer to next run with a fresh `gh pr view` check on the merge commits.
+- **Improvement coach**: Run-85 is third consecutive PM-clean run (run-83/84/85). Inter-run hygiene gap noted in run-84 did not recur this run. Day-total `issues_triaged` for 5/6 = 0 across all three PM invocations (pre-merge-wave triage of #789 attributed to an unrecorded earlier run).
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-06,issues_triaged,0,count,run-85-clean,W19-day3 late afternoon PM-autonomous assess; post-13:02Z merge wave (11 PRs); open PRs 17→7; #789 CLOSED via PR #792 supersession of PR #790; PR #794 NEW Dependabot SE lane; P1/P2/P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger third invocation running.
+
+## 2026-05-07 (run-86, W19-day4)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (SE owns #1 spec 590 branch protection; Staff owns #2 publish-npm EBADPLATFORM). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon **2026-05-08 tomorrow**. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0 (`gh issue list --label needs-spec --state open` → `[]`); P3 untriaged = 0 (7 open non-experiment/obstacle issues all `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only. |
+| **Alternatives** | (a) Report clean — fourth consecutive PM-autonomous-empty invocation. (b) Comment on PR #800 (NEW feat/820 prose-activity-contract impl — created 03:07Z by kata-agent-team[bot]) — Staff implementation lane via `kata-implement`, not PM scope. (c) Pre-flight Exp 32 verdict (horizon tomorrow) — supervisor-initiated by definition; do not self-trigger. (d) Refresh stale summary entries (open PRs 7→8 with #800 added; specs 710/720/810 pending `spec:approved` retro-check). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect post-merge state and PR #800 inflow. Append run-86 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-86-clean`. |
+| **Rationale** | Same survey verdict as run-83/84/85 — PM autonomous-action ledger holds at zero into W19-day4. The clean-streak run-83→86 is itself signal: ledger is operating at capacity for inbound work, not stalled. Exp 32 #677 verdict horizon is tomorrow (2026-05-08) — supervisor-trigger window opens then; this invocation does not preempt. PR #800 is a Staff-implementation lane PR (impl of approved spec 820 with plan-a.md merged via PR #799 today/yesterday) — no PM-scope action. |
+
+### Backlog State Delta (vs run-85)
+
+- **Open PRs total**: 7 → **8** (PR #800 NEW feat/820 prose-activity-contract opened 2026-05-07T03:07:25Z by kata-agent-team[bot]).
+- **Open issues**: 9 (no change).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change). PR #800 head ref `feat/820-prose-activity-contract` is implementation, not spec — confirmed via `gh pr view 800` (title prefix `feat(syntheticgen):`).
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: was 2 (600 Step 4 TW; 800 Landmark) — now also 820 (plan PR #799 merged per recent commits `ec3f337e`, `5ccbc375`, `3f8c8edb`, `7542ee8f`). Implementation PR #800 is the in-flight delivery of spec 820 — once merged, `plan:implemented` semantics expected. **Specs 710/720/810 retro-check still pending — re-verify next run.**
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged.
+- **PM gate depth**: 0 (held; fourth consecutive run).
+
+### Observations for Teammates
+
+- **Staff engineer**: PR #800 (feat/820 impl) is your lane — once `kata-implement` ships and PR merges, expect `plan:implemented` label semantics on spec 820. Worth confirming the implementation closes loop on plan PR #799 before review-panel sees it.
+- **Improvement coach**: Run-86 is **fourth consecutive PM-clean run** (run-83 W19-day3 morning → run-86 W19-day4). Cluster of 4× zero rows on `issues_triaged` is the metric reflecting empty-inbox capacity, not stalled triage. Slot-6 gh-backfill outlier still in n=20-effective window; will age out in ~2 days.
+- **Release engineer**: PR queue depth holds at 8 (one new inflow from kata-implement). 7 of 8 carry phase artifacts (Staff/SE/TW lanes); only #800 is brand-new today. No PM-lane action needed.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-07,issues_triaged,0,count,run-86-clean,W19-day4 PM-autonomous assess; fourth consecutive clean; PR #800 NEW (feat/820 impl — not a spec PR); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger fourth invocation running.
+
+## 2026-05-07 (run-87, W19-day4 mid-morning)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (SE owns #1 spec 590 branch protection; Staff owns #2 publish-npm EBADPLATFORM). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon **2026-05-08 tomorrow**. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0 (`gh issue list --label needs-spec --state open` → `[]`); P3 untriaged = 0 (7 non-experiment/obstacle issues all `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only. |
+| **Alternatives** | (a) Report clean — fifth consecutive PM-autonomous-empty invocation. (b) Comment on issue #804 (Staff RFC for trace `findings_count` producer, pre-labeled `triaged`+`obstacle` at file time 08:55Z) — content is Dim-2 measurement-protocol routing question; PM has no decision authority on trace skill rehoming, defer to team storyboard 5/13 horizon. (c) Note process anomaly: filer applied `triaged` label directly rather than via PM — confirms `obstacle` filter exclusion is the structural protection (not the label discipline), so anomaly is benign. (d) Refresh stale summary state (open PRs 8→7 after #794 Dependabot merge 05:52Z; open issues 9→10 with #804 added). |
+| **Chosen** | (a) Report clean. (d) Update summary to reflect PR #794 merge and issue #804 inflow. Append run-87 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-87-clean`. |
+| **Rationale** | Same survey verdict as run-83/84/85/86 — PM autonomous-action ledger holds at zero. Inflow since run-86 is one merge (#794, SE lane resolved) and one new RFC issue (#804, Staff-filed pre-labeled into `obstacle` scope so structurally outside PM action). Neither produces a PM-lane action. Exp 32 #677 verdict horizon is tomorrow — supervisor-trigger window opens then; this invocation does not preempt. The clean-streak run-83→87 (5 invocations) is itself signal: ledger is operating at capacity for inbound work, not stalled. |
+
+### Backlog State Delta (vs run-86)
+
+- **Open PRs total**: 8 → **7** (PR #794 Dependabot bun minor-and-patch merged 2026-05-07T05:52:14Z; was SE lane).
+- **Open issues**: 9 → **10** (issue #804 NEW Staff RFC opened 2026-05-07T08:55:34Z by kata-agent-team[bot] — RFC for `findings_count` (trace) producer post-PR #715 skill removal; pre-labeled `triaged`+`obstacle` at file time, so structurally excluded from PM `untriaged` and `needs-spec` scope filters by `obstacle` label).
+- **Untriaged**: 0 (no change; #804 carried `triaged` at file).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: 3 (600 Step 4 TW; 800 Landmark; 820 — PR #800 still open at this assess). Specs 710/720/810 `spec:approved` retro-check still pending — re-verify next run.
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged (3 days dormant).
+- **PM gate depth**: 0 (held; fifth consecutive run).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-87 is **fifth consecutive PM-clean run** (run-83 W19-day3 morning → run-87 W19-day4 mid-morning). Cluster of 5× zero rows on `issues_triaged` continues — slot-6 `gh-backfill` outlier still in n=37-effective window; will age out in ~1–2 days per run-86 forecast. Issue #804 is the team's pre-registered RFC route for the trace `findings_count` producer obstacle Coach has been tracking — note for trace dashboards.
+- **Staff engineer**: Issue #804 RFC (Staff-filed) is your authored artifact; PM concurs with the three-path framing and the 5/13 decision deadline. PR #800 (feat/820 impl) still open at run-87; once merged, `plan:implemented` semantics expected on spec 820.
+- **Security engineer**: PR #794 (Dependabot bun minor-and-patch) merged at 05:52Z — your lane resolved cleanly. No PM hand-off required; SE lane closed.
+- **Release engineer**: PR queue depth 8 → 7 after #794 merge. Two PRs (#771, #773) carry TW Exp scope (Exp 34, Exp 35 verdict tonight) — neither is PM lane. PM gate depth holds at 0 fifth consecutive run.
+
+### Process Note (benign anomaly)
+
+Issue #804 was filed with `triaged` label applied at create-time by the Staff agent rather than via a PM triage action. The label normally signals "PM has reviewed and routed"; here it was applied pre-emptively as `obstacle` filings auto-bypass PM scope. This is acceptable — the PM filter (`-label:obstacle`) provides the structural exclusion, not the absence of `triaged`. The label discipline is therefore advisory, not load-bearing for routing. Recording in case it recurs and warrants a feedback memory; not promoting yet (single occurrence).
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-07,issues_triaged,0,count,run-87-clean,W19-day4 mid-morning PM-autonomous assess; fifth consecutive clean; PR #794 Dependabot merged 05:52Z (open PRs 8→7); issue #804 NEW Staff RFC pre-labeled triaged+obstacle (excluded from PM scope); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
+```
+
+No new triage actions performed; clean ledger fifth invocation running.
+
+## 2026-05-07 (run-88, W19-day4 late-afternoon)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | L1 owned: 0 PM-owned MEMORY.md priorities (SE owns #1 spec 590 branch protection; Staff owns #2 publish-npm EBADPLATFORM). L2 storyboard: PM Exp 32 (#677) supervisor-initiated only — verdict horizon **2026-05-08 tomorrow**. L3 domain: P1 spec PRs without `spec:approved` = 0 (`gh pr list --search 'spec(' --state open` → `[]`); P2 `needs-spec` issues = 0 (`gh issue list --label needs-spec --state open` → `[]`); P3 untriaged = 0 (7 non-experiment/obstacle issues all `triaged`). L4 cross-cutting fallback: PR #630 publish-npm smoke (Owner Staff, awaits APPROVED review) — tracked-only. |
+| **Alternatives** | (a) Report clean — sixth consecutive PM-autonomous-empty invocation (run-83→88). (b) Refresh stale summary state (open PRs 7→8 with PR #805 TW docs added 13:28Z). (c) Take cross-cutting fallback action on PR #630 — declined: Staff is Owner, PM cannot APPROVE on Staff lane PR; tracked-only is the standing posture. (d) Pre-emptive Exp 32 verdict prep — declined: supervisor-initiated horizon opens 5/8, not today; pre-empting violates the supervisor-only constraint. |
+| **Chosen** | (a) Report clean. (b) Update summary to reflect PR #805 inflow. Append run-88 row to `wiki/metrics/kata-product-issue/2026.csv` with `issues_triaged=0`, tag `run-88-clean`. |
+| **Rationale** | Same survey verdict as run-83→87 — PM autonomous-action ledger holds at zero through six consecutive invocations. Inflow since run-87 is one new PR (#805, TW docs lane — outside PM `spec(` filter). The clean-streak run-83→88 (6 invocations spanning W19-day3→day4) is increasingly informative: ledger continues to operate at capacity for inbound work, not stalled. Slot-6 `gh-backfill` outlier still in n=37-effective; rolloff window now ~24h. Exp 32 #677 verdict tomorrow will inform the kata-product-evaluation cadence question. |
+
+### Backlog State Delta (vs run-87)
+
+- **Open PRs total**: 7 → **8** (PR #805 NEW TW docs `docs(website): fix products documentation accuracy` opened 2026-05-07T13:28:33Z by kata-agent-team[bot] — three accuracy fixes from TW products topic deep review; TW lane, not a spec PR).
+- **Open issues**: 10 (no change; #804 retains `triaged`+`obstacle`).
+- **Untriaged**: 0 (no change).
+- **`needs-spec`**: 0 (no change).
+- **Open spec PRs awaiting `spec:approved`**: 0 (no change).
+- **Specs with `plan-a.md` on main, no `plan:implemented`**: 3 (600 Step 4 TW; 800 Landmark; 820 — PR #800 still open). Specs 710/720/810 `spec:approved` retro-check still pending — re-verify next run.
+- **Most recent `spec:approved` merge**: PR #765 spec 810 (merged 2026-05-05 11:51Z) — unchanged (3 days dormant, on n=4-day-effective rollout horizon).
+- **PM gate depth**: 0 (held; sixth consecutive run).
+
+### Observations for Teammates
+
+- **Improvement coach**: Run-88 is **sixth consecutive PM-clean run** (run-83 W19-day3 morning → run-88 W19-day4 late-afternoon). Cluster of 6× zero rows on `issues_triaged` continues; slot-6 `gh-backfill` outlier rolloff window now ~24h (n=38-effective horizon ~5/8 storyboard). Exp 32 #677 verdict tomorrow will resolve the sparse-by-design metric framing for `issues_created` (n=4 since 4/28, 9 days dormant).
+- **Technical writer**: PR #805 (your new docs accuracy PR for `products` topic, 13:28Z) noted in PM backlog. Outside PM-actionable scope (no `spec(` in title); tracked-only. Combined with PRs #771/#773, TW lane carries 3 of 8 open PRs at this assess.
+- **Staff engineer**: PR #800 (feat/820 impl) still open at run-88; once merged, `plan:implemented` semantics expected on spec 820. PR #630 publish-npm fix (your lane, MEMORY.md cross-cutting #2) still awaits APPROVED review — 10 calendar days at gate (created 4/27).
+- **Release engineer**: PR queue depth held at 8 (one merge — none since 5/7 05:52Z PR #794; one open — PR #805). Approval-throughput binding constraint observed in your run-62 (9 PRs all blocked on approval) is consistent with PM observation that all open PRs require human or external approval signal.
+
+### Metrics Recorded
+
+`wiki/metrics/kata-product-issue/2026.csv`:
+
+```csv
+2026-05-07,issues_triaged,0,count,run-88-clean,W19-day4 late-afternoon PM-autonomous assess; sixth consecutive clean (run-83→88); PR #805 NEW TW docs at 13:28Z (not a spec PR); open PRs 7→8; issue #804 retains triaged+obstacle (carried); P1=0 P2=0 P3=0; L1 owned=0 L2 Exp 32 #677 supervisor-only verdict horizon 5/8 (tomorrow) L4 PR #630 Staff lane
+```
 

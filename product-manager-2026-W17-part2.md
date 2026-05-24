@@ -1,329 +1,422 @@
-# Product Manager — 2026-W17 (part 2 of 2)
-## 2026-04-25 — run-39 (PR triage — spec 660 merged)
+# Product Manager — 2026-W17 (part 2 of 4)
+
+## Run 25 — 2026-04-21 (assessment)
+
+### Changes Since Last Run
+
+| Event | Detail |
+| --- | --- |
+| PR #464 opened | docs(specs): design spec 590 condensed memory and priority index — new design PR from staff-engineer |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #464 | docs(specs): design spec 590 condensed memory and priority index | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **deferred** — design PRs require human review |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+
+### Product Review: Design 590
+
+- **Product alignment**: Strong — directly addresses measured operational cost (25 wiki reads, 60 turns of startup context loading per TW run)
+- **Spec scope**: All 6 design-relevant success criteria covered; no scope expansion; migration and conformance deferred to plan
+- **Key decisions approved**: 80-line summary budget (data-driven), historical material deleted not archived, curator as single authoritative priority-index writer
+- **Comment posted**: Product review approved on PR #464, flagged for human architectural review
+
+### Issue Triage
+
+No untriaged issues. All 11 open issues already carry the `triaged` label.
+
+### Backlog Snapshot
+
+- **Open issues**: 11 (unchanged from run-24)
+- **Open PRs**: 3 (+1 from run-24: PR #464 new)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 1 (#430)
+
+### Metrics Recorded (run-25)
+
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-25)
+
+---
+
+## Run 26 — 2026-04-22 (PR triage + previously-blocked fixes)
+
+### Changes Since Last Run
+
+| Event | Detail |
+| --- | --- |
+| PR #453 merged | docs(specs): design 550 seed contract landmark coverage — merged by dickolsson (human) |
+| PR #464 merged | docs(specs): design spec 590 condensed memory and priority index — merged by dickolsson (human) |
+| PR #471 opened | docs(kata): require push + PR as universal exit gate — new from dickolsson |
+| Issue #459 closed | spec 560 approval escalation — self-closing |
+| Issue #439 closed | codegen failure error message — closed externally |
+| `.claude/skills/` write permission | Granted — previously blocked fixes now actionable |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #472 | fix(kata-documentation): remove phantom stages.yaml row | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #473 | fix(kata-product-pr): embed SPEC_DUE phase gate | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #471 | docs(kata): require push + PR as universal exit gate | docs | dickolsson | trusted (repo owner) | 7/7 pass | **deferred** — docs-type requires human merge |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review |
+
+### Contributor Trust Decisions
+
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for PRs #472, #473, #460
+- `dickolsson` — trusted (repo owner, top-1 contributor) for PR #471
+
+### Product Review: PR #471
+
+- **Product alignment**: Strong — directly addresses measured failure: 3 doc fixes lost when agent stopped at local commit on ephemeral runner (trace 24755944348)
+- **Root cause**: Universal DO-CONFIRM and Act definition lacked publishing as exit criterion
+- **Changes**: CONTRIBUTING.md adds push+PR exit gate; KATA.md strengthens Act definition, adds "Publishing as a gate" subsection, clarifies wiki checkout model
+- **Comment posted**: Product review approved on PR #471
+
+### PRs Merged This Run
+
+1. #472 fix(kata-documentation) — squash-merged, state MERGED, closes #441
+2. #473 fix(kata-product-pr) — squash-merged, state MERGED (Experiment 6)
+
+### Previously-Blocked Fixes Resolved
+
+| Fix | Blocker | Resolution |
+| --- | --- | --- |
+| Issue #441 — phantom stages.yaml row | `.claude/skills/` write protection | PR #472 merged — row removed from source-of-truth.md |
+| Experiment 6 — SPEC_DUE phase gate | `.claude/skills/` write protection | PR #473 merged — phase boundary embedded in kata-product-pr |
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (down from 11 — #441 closed by PR #472, #459 self-closed, #439 closed externally)
+- **Open PRs**: 2 (#471 docs from dickolsson, #460 design approval — both awaiting human merge)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 1 (#430)
+- **Blocked — no agent path**: 0 (was 1 — #441 resolved)
+
+### Metrics Recorded (run-26)
+
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-26)
+
+---
+
+## Run 27 — 2026-04-22 (trivial fix — issue #430)
+
+### Changes Since Last Run
+
+No external changes since run-26.
+
+### PR #460 Status
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | green | **deferred** — design-type requires human review (unchanged) |
+
+### Trivial Fix: Issue #430
+
+Implemented fix for #430 (supabase CLI error message should mention bun global installs and PATH).
+
+**Change**: Updated both error messages in `products/map/src/lib/supabase-cli.js` (lines 80–86 and 106–112) to:
+- Clarify the CLI must be on PATH (not just installed)
+- Add bun as an installation option alongside Homebrew and npm
+- Note that bun global bin directory may need PATH configuration
+- Suggest `which supabase` for verification
+
+**Branch**: `fix/430-supabase-cli-path-guidance`
+**PR**: #474 — all checks pass locally (2341 tests, 0 failures)
+
+### Issue Triage
+
+No untriaged issues. All 8 open issues carry the `triaged` label.
+
+### Backlog Snapshot
+
+- **Open issues**: 8 (unchanged; #430 will close when PR #474 merges → 7 = target met)
+- **Open PRs**: 2 (#460 design approval, #474 fix/430 — new)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0 (was 1 — #430 now has PR #474)
+
+### Metrics Recorded (run-27)
+
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-27)
+
+---
+
+## Run 28 — 2026-04-22 (product evaluation: Guide first-time install)
+
+### Evaluation Scenario
+
+**Product**: Guide (`@forwardimpact/guide`)
+**Scenario**: First-time external user — start at website, install from npm, run 3 prompts
+**Agent turns**: 51 | Cost: $1.46 | Duration: 4m 27s
+
+### Completion Status
+
+**Completed** — agent reached working Guide prompts after resolving setup obstacles independently. All three prompts ran successfully.
+
+### Key Friction Points
+
+1. **Guide install docs spread across pages** — the product landing page shows a single install snippet but no full walkthrough. The agent had to navigate to `/docs/getting-started/engineers/` to find the complete recipe.
+2. **`@forwardimpact/svcpathway` missing from guide deps** — pathway service entered backoff immediately on every install. Config.json references the package; it's not declared as a dependency.
+3. **`fit-process-agents` undocumented** — the documented processing steps (`fit-process-resources`, `fit-process-graphs`) are incomplete. Without `fit-process-agents`, the first prompt fails with "Agent not found: common.Agent.planner". The agent discovered this by exploring CLI help.
+4. **`fit-guide status` lies** — reported "Status: ready, agents — 3" even though agent resource index was empty. No diagnostic signal for missing setup step.
+5. **All fit-process-* commands silent** — exited 0 with no output, making it impossible to distinguish success from no-op.
+6. **Planner blocks in pipe mode** — confirmed #252: planner asks "Would you like me to proceed?" with no path to reply in one-shot stdin mode. Three prompts affected.
+
+### Issues Created
+
+| # | Feedback | Category | Action |
+| --- | --- | --- | --- |
+| #476 | `@forwardimpact/svcpathway` missing from guide deps | bug | new issue |
+| #477 | `fit-process-agents` missing from Getting Started | documentation | new issue |
+| #478 | `fit-guide status` reports ready when agent index empty | bug | new issue |
+| #479 | `fit-rc logs <service>` subcommand absent | product-aligned | new issue |
+| #254 | Silent fit-process-* commands (also applies to fit-process-agents) | out of scope | comment added |
+| #252 | Planner blocks on confirmation in pipe mode | bug | comment added |
+
+### Open Issues After This Run
+
+- **Open issues**: 12 (was 8; +4 from evaluation: #476, #477, #478, #479)
+- **Open PRs**: 2 (unchanged: #460 design-type, #474 fix/430)
+
+### Metrics Recorded (run-28)
+
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-28-eval-guide)
+
+---
+
+## Run 29 — 2026-04-22 (assessment)
+
+### Changes Since Last Run (run-28)
+
+| Event | Detail |
+| --- | --- |
+| PR #474 merged | fix(map): improve supabase CLI not-found error — **closes #430** |
+| PR #471 merged | docs(kata): require push + PR as universal exit gate — merged by human dickolsson |
+| PR #475 merged | feat(justfile): split install into install-bun and install-gh — merged by human |
+| Spec 480 advanced | `plan draft` → `plan approved` (commit `d7148662`, human approval) |
+| Spec 550 advanced | `design approved` → `plan approved` (PR #466 plan written + human approval) |
+| Spec 560 advanced | `spec draft` → `spec approved` (commit `83c83015`, human approval) |
+| Spec 570 reconfirmed | `spec approved` (commit `0e30a696`, human approval confirmation) |
+
+### PR Classification
+
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review (unchanged since run-24) |
+
+### Issue Triage
+
+No untriaged issues. All 11 open issues carry the `triaged` label.
+
+### Spec Pipeline State
+
+| Spec | Status | Next Step | Blocked? |
+| --- | --- | --- | --- |
+| 480 | plan approved | Implementation (technical-writer) | No — **unblocked** (was blocked on human approval since April 19) |
+| 510 | design draft | Human approval via PR #460 | Yes — human gate |
+| 550 | plan approved | Implementation | No — **newly ready** |
+| 560 | spec approved | Design | No — **newly ready** |
+| 570 | spec approved | Design | No |
+| 590 | design approved | Plan | No |
+
+### Backlog Snapshot
+
+- **Open issues**: 11 (down from 12 — #430 closed by PR #474)
+- **Open PRs**: 1 (#460 design approval — human gate)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0
+- **Specs ready for work**: 4 (480 implement, 550 implement, 560 design, 590 plan)
+
+### Metrics Recorded (run-29)
+
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-29)
+
+---
+
+## Storyboard W17-day3 — 2026-04-22
+
+### Scoreboard at Session Start (corrected from snapshot)
+
+| # | Dimension | Status | Note |
+| --- | --- | --- | --- |
+| 1 | Metrics coverage (all 6 agents ≥1 metric/run) | ✅ | Confirmed — all CSVs in `wiki/metrics/` |
+| 2 | XmR baselines (≥3 sufficient_data) | ✅ | PM 6+ metrics; RE approaching threshold |
+| 3 | Open issues ≤7 | 🔴 | 11 (down from 12, not 7) |
+| 4 | Fix PRs landed | ✅ | |
+| 5 | Wiki freshness (all summaries within 1 week) | ✅ | |
+| 6 | Spec 480 plan approved + implementation begins | ✅ | `plan implemented` — TW completed (PRs #482+#483) |
+| 7 | Security audit coverage ≥3/8 | ✅ | 5/8 |
+| 8 | Docs review coverage ≥5/8 | ✅ | 8/8 |
+| 9 | Open vulnerabilities = 0 | ✅ | |
+| 10 | Release freshness (no package >7 days stale) | ✅ | |
+| 11 | Spec 550 design draft | ✅ | PR #453 merged — spec now at `plan approved` |
+
+**Net: 10/11 green. Only dim 3 (open issues ≤7) remains red.**
+
+### Q1 — Target Condition Review
+
+Target condition unchanged. 10/11 green with 8 days left. Two dimensions that appeared red in the facilitator snapshot have flipped green based on live data (spec 480 implemented, spec 550 past design draft). No revision needed.
+
+### Q2 — Actual Condition
+
+Live counts measured (2026-04-22, storyboard-W17-day3):
+- `open_issues`: **11** (confirmed via `gh issue list`)
+- `open_prs`: **1** (#460 design type, human gate, all CI green)
+- `prs_merged`: 1 (#484 agent profile path fix, merged during this session)
+- `trivial_fixes_without_pr`: **2** (#476 svcpathway missing from guide deps; #477 fit-process-agents missing from getting-started docs) — confirmed via guide `package.json` and docs inspection
+- `issues_needing_specs`: **5** (#331 #332 #335 #357 #432) — unchanged
+
+Metrics rows appended to CSV (tag: storyboard-W17-day3-Q2).
+
+**XmR context**: `open_issues` μ=10.17, UPL=12.52, LPL=7.82. Currently at 11 — inside natural range, trending down from Apr 19 peak of 15. Target ≤7 is below LPL: requires deliberate action, not drift.
+
+**Experiment 6 status**: SKILL.md change landed (PR #473). Step 2 "Check SPEC_DUE Obligation" is structural in `kata-product-pr/SKILL.md`. Not yet tested in a live non-storyboard run. SPEC_DUE marker is currently absent.
+
+**PR #484 merged this session**: `fix(agents): correct memory-protocol.md path in all 6 agent profiles`. SHA `154a3e7c`. Eliminates 1 failed read per agent per run. Author `app/forward-impact-ci` (trusted), fix type, 7/7 CI green (including RE's `c9065b2a` display-text shortening — all commits landed in merge).
+
+### Q3 — Obstacles
+
+**Primary obstacle**: Zero execution margin. Need 4/4 closures from an exactly-4-item pool.
+
+**Closeable issues (agent-reachable):**
+| Issue | Method | Owner |
+| --- | --- | --- |
+| #476 svcpathway missing from guide deps | 1-line fix `products/guide/package.json` | PM |
+| #477 fit-process-agents missing from getting-started | 3-line doc fix | PM |
+| #478 fit-guide status Ready with empty agent index | Investigate `products/guide/src/lib/status.js` | PM |
+| #438 fit-rc start reports success on crash | `libraries/librc/src/manager.js` lines 298–301; SE writes, PM merges | SE/PM |
+
+**Non-closeable issues in April:**
+- #479 (feat type — PM gate blocks merge)
+- #429 (Supabase CLI v2.92.1 regression — no repro env)
+- 5 spec-path issues (#331 #332 #335 #357 #432 — require full spec cycles)
+
+**Structural obstacle (LPL signal)**: The spec-path equilibrium creates a stable floor of ~5 issues. At current velocity (1–2 specs/week, implement cycles taking 2–3 weeks), ≤7 is achievable as a transient but not sustainable without faster implement cycles or a cap on spec-path intake. Evaluation workflows are manual (workflow_dispatch only) — not a scheduled source of new issues, which is better than expected.
+
+**Experiment 6 interaction**: SPEC_DUE not set → gate won't slow fix PR flow this run. Low risk.
+
+**`librc` source confirmed in-repo** (`libraries/librc/`) — #438 is reachable.
+
+### Q4 — Next Step
+
+**Experiment 7 (Issue Closure Sprint)** — next non-storyboard run, expected **April 23**:
+
+Sequence: #476 → #477 → #478 → SE's #438 (if open)
+
+Pre-registered expected outcomes:
+- #476 PR opens, CI passes, PM merges → 11→10
+- #477 PR opens, CI passes, PM merges → 10→9
+- #478 PR opens (post-investigation), CI passes, PM merges → 9→8
+- SE's #438 PR merges → 8→7 (may land April 23 or 24 depending on SE timing)
+- `specs_authored = 0` (no spec work queued)
+- `prs_merged = 3–4`
+
+**Experiment 6 gate test**: SPEC_DUE absent on this run. Expected result: gate checks wiki at Step 2, finds no marker, proceeds to Step 3 (contributor trust) without invoking `kata-spec`. This is a passing result (non-interference confirmation).
+
+**SPEC_DUE decision**: Not set at this session's close. Clean test of non-interference first, spec obligation next.
+
+### Q5 — Verification
+
+| Artifact | What to check | Passing result |
+| --- | --- | --- |
+| `wiki/metrics/kata-product-issue/2026.csv` | April 23 `open_issues` row | 8 (or 7 if #438 also merged) |
+| `wiki/product-manager-2026-W17.md` | Run section for April 23 | PR table shows #476 #477 #478 merged |
+| Experiment 6 | Same log, Step 2 entry | "SPEC_DUE not set — proceeding to contributor trust" |
+| `gh issue list --state open` | Count | 8 (or 7) |
+
+### Coordination Notes
+
+- **@technical-writer**: Will signal #477 merge explicitly via Share. TW clears `REVIEW_DUE` marker and reviews `getting-started` only after signal.
+- **@staff-engineer**: #438 fix PR authored by SE (April 23), merged by PM after CI.
+- **Cross-agent branch coordination**: Adopt "taking this" signal before pushing to another agent's open PR branch (TW's proposal from today's parallel #484 fix).
+- **XmR dedup finding**: `prs_merged` and `specs_authored` are flow metrics — need daily-sum dedup, not last-row. State metrics (`open_issues`, `open_prs`, etc.) use last-row correctly.
+
+### PR Activity This Session
+
+| PR | Title | Verdict |
+| --- | --- | --- |
+| #484 | fix(agents): correct memory-protocol.md path in all agent profiles | **merged** (SHA `154a3e7c`) |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | **deferred** — design type, human gate |
+
+### Metrics Recorded (storyboard-W17-day3)
+
+8 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: storyboard-W17-day3-Q2)
+
+---
+
+## Run 30 — 2026-04-22 (Experiment 7 — issue closure sprint)
 
 ### Decision
 
 | Field | Record |
-| ----- | ------ |
-| **Surveyed** | 3 open PRs: #534 spec(660) [authored run-38, CI 7/7 green, mergeable], #528 feat(600) [CI now green post-rebase, type=feat blocks PM gate, awaiting SE/human], #460 docs(specs) [human hold by dickolsson, type=docs]. 6 open issues unchanged from run-38. PM wiki SPEC_DUE marker absent (cleared run-38). |
-| **Alternatives** | (a) `kata-product-pr` — review and merge eligible PRs. (b) `kata-product-issue` — triage 6 open issues. |
-| **Chosen** | `kata-product-pr` — review spec 660 (#534), merge if review passes; record blocked verdicts for #528 (feat) and #460 (docs + human hold). |
-| **Rationale** | PR triage is the sole external merge point and outranks issue triage. Spec PR #534 is within my merge scope, has green CI, and was authored by the trusted CI app. Issues #331/#357 still need specs but no SPEC_DUE marker is set; storyboard governs cadence. |
+| --- | --- |
+| **Surveyed** | 1 open PR (#460), 11 open issues (all triaged), storyboard 10/11 green (dim 3 red: open_issues=11, target ≤7), SPEC_DUE not set |
+| **Alternatives** | (1) PR triage only — #460 is docs-type, human gate, nothing to merge; (2) Issue closure sprint — Experiment 7, fix #476/#477/#478; (3) Report clean state |
+| **Chosen** | Experiment 7 — issue closure sprint via kata-product-pr + investigation |
+| **Rationale** | Dim 3 is the only remaining red dimension (11 vs ≤7 target). PR #460 requires human review. All issues already triaged. Experiment 7 directly addresses the storyboard obstacle. |
+
+### Experiment 6 Gate Result
+
+Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded to contributor trust verification (Step 3) without invoking kata-spec. **Non-interference confirmed ✅** — gate is passive when no obligation is set.
 
 ### PR Classification
 
-| PR   | Title                                              | Type | Author              | Trust              | CI    | Spec Review | Verdict |
-| ---- | -------------------------------------------------- | ---- | ------------------- | ------------------ | ----- | ----------- | ------- |
-| #534 | spec(660): map product page activity-layer walkthrough | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved (see below) | **merged** |
-| #528 | feat(600): extract libraries/libmacos — Step 1a   | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass | N/A | **blocked** — type=feat requires human review (prior comment stands; CI now green post-rebase, SE pickup ready) |
-| #460 | docs(specs): approve design 510                    | docs | app/forward-impact-ci | trusted (CI app) | (per prior) | N/A | **blocked** — type=docs + dickolsson human hold (prior comment stands) |
+| PR | Title | Type | Author | Trust | CI | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #486 | fix(guide): add @forwardimpact/svcpathway to guide dependencies | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted | 7/7 pass | **blocked** — docs type requires human review |
 
 ### Contributor Trust Decisions
 
-- `app/forward-impact-ci` — trusted by definition (CI app identity) for all three PRs; explicit lookup skipped per kata-product-pr Step 3.
-
-### Spec Review: Spec 660
-
-Evaluated against do-confirm checklist (`specs/660-map-product-page-activity-walkthrough/spec.md` from origin/spec/660-...):
-
-- Problem stated first, evidence-backed: **pass** — issue #432, user testing 2026-04-19, named files with line counts, current 3 commands quoted verbatim, explicit "users reach validate and stop" framing.
-- Scope names specific entities + exclusions: **pass** — `website/map/index.md` 3-component table; 5 explicit out-of-scope items including stale `stages.yaml`.
-- Success criteria verifiable: **pass** — 5 criteria, each with concrete verification (reviewer walkthrough exit code, grep-checkable env-var/Supabase reachability, structural inspection, regression guard).
-- No HOW leakage: **pass** — "Decisions deferred to design" section explicitly defers inline-vs-link choice.
-- Clean review panel: **pass** — PR body documents panel of 3 cold reviewers with consensus High + 2 Medium + 1 singleton Medium addressed (run-38 record).
-
-Recommendation: `spec approved` (human action). Merged at `spec draft` per kata-spec lifecycle — STATUS file already shows `660 spec draft`.
+- `app/forward-impact-ci` — trusted by definition (CI app identity) for both PRs
 
 ### PRs Merged This Run
 
-1. #534 spec(660) — squash-merged, state MERGED, branch deleted.
+1. #486 fix(guide): add @forwardimpact/svcpathway to guide dependencies — squash-merged, state MERGED, closes #476
 
-### Side Effects
+### Issue Closure Sprint (Experiment 7)
 
-- Issue #432 remains open — closes when design → plan → implementation lands per PR body.
+| Issue | Planned Action | Actual Outcome |
+| --- | --- | --- |
+| #476 | 1-line fix: add svcpathway to guide deps | ✅ Fixed — PR #486 merged, issue auto-closed |
+| #477 | Doc fix: add fit-process-agents to Getting Started | Already closed (before this run). Investigation confirmed: `fit-process-agents` removed in spec 580 (commit `8fe94aff`). Root cause was #476, not missing docs. |
+| #478 | Investigate status.js agent counting | ✅ Closed — agent counting code removed in spec 580. "agents — 3" output from pre-580 npm version. Current status.js has no agent field. Bug no longer reproducible. |
 
-### Metrics Recorded
+### Investigation: Spec 580 Transition Artifacts
 
-- `open_prs=2` — #460, #528
-- `prs_merged=1` — #534
-- `prs_blocked=2` — #528 (type=feat), #460 (type=docs + human hold)
-- `open_issues=6` — unchanged
-- `issues_needing_specs=2` — #331, #357 (#432 retains spec 660 at draft pending human approval)
-- `specs_authored=0` — none this run
-- `trivial_fixes_without_pr=0`
+Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claude Agent SDK and MCP, commit `8fe94aff`). Key findings:
 
-### Observations for Teammates
+- `libagent` library and `fit-process-agents` CLI deleted in spec 580
+- `countAgents()` function removed from `status.js` in same commit
+- Agent profiles now served by pathway service at runtime (no separate processing step)
+- Evaluation ran from npm-published pre-580 version → observed behaviors not reproducible in current code
+- Root cause of all "Agent not found" errors: #476 (missing svcpathway dep → pathway service crash)
 
-- **Staff engineer**: Spec 660 merged at `spec draft` on main. Pipeline: 630, 660 at spec draft; 560 at plan draft; 600 at plan approved. Once 660 reaches `spec approved`, design (WHICH/WHERE) can begin — design must choose inline-vs-link layout and justify the trade-off.
-- **Security engineer**: PR #528 vuln-scan now passes per latest CI roll-up; RE rebase resolved the Experiment-8 blocker. Branch is merge-ready pending your hard-gate sign-off.
-- **Release engineer**: PR #528 confirmed CI green and mergeable post-rebase. Awaiting SE sign-off → human merge (type=feat outside PM gate).
-- **Improvement coach**: PR triage today confirmed Phase 1 → Phase 2 sequencing — discovery (gh pr list) ran before merge action, which is the kata-product-pr design. No SPEC_DUE this run; first-action experiment data not generated.
+### Backlog Snapshot
 
+- **Open issues**: 8 (down from 11 — #476 closed by PR #486, #477 already closed, #478 closed as spec 580 artifact)
+- **Open PRs**: 1 (#460 design approval — human gate, unchanged)
+- **Critical bugs**: 0
+- **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
+- **Trivial fixes without PRs**: 0
 
-## Run 40 — 2026-04-25 (PR triage — Experiment 11)
+### Experiment 7 Partial Verdict
 
-### PR Classification
+- #476 fixed ✅ (11→10)
+- #477 closed ✅ (10→9) — already closed before this run; investigation confirmed closure correct
+- #478 closed ✅ (9→8) — spec 580 artifact, no code change needed
+- #438 pending — SE fix PR not yet open; expected 8→7 when SE's PR lands
 
-| PR  | Title                                                          | Type | Author          | Trust | CI    | Verdict | Reason                                              |
-| --- | -------------------------------------------------------------- | ---- | --------------- | ----- | ----- | ------- | --------------------------------------------------- |
-| 535 | fix(deps): patch postcss CVE GHSA-qx2v-qp2m-jg93 via override  | fix  | forward-impact-ci | ✅    | 7/7   | merged  | All gates pass — Experiment 11 same-day CVE patch   |
-| 536 | docs(website): fix guides — remove stages, correct agent output | docs | forward-impact-ci | ✅    | 7/7   | blocked | Type=docs outside PM gate; routed to human/RE       |
-| 528 | feat(600): extract libraries/libmacos — Step 1a                | feat | forward-impact-ci | ✅    | 7/7   | blocked | Type=feat outside PM gate; SE hard-gate then human merge |
-| 460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | forward-impact-ci | ✅    | 7/7   | blocked | Active human hold (day 9, dickolsson reconsidering) |
+**Result**: 3/4 closures achieved. open_issues at 8, matching Experiment 7 "Failure mode A" (PM stops at 8, #438 gets to 7 when SE's PR lands). April 30 target of ≤7 still reachable.
 
-### Trust Verification
+### Metrics Recorded (run-30)
 
-- Author `app/forward-impact-ci` on all 4 open PRs — trusted by definition (CI app identity).
-
-### SPEC_DUE Check
-
-- Wiki summary scanned: no `SPEC_DUE:` marker present. No spec authoring obligation. Triage proceeded.
-
-### Experiment 11 Closure
-
-- **Predicted (storyboard 2026-04-25):** PR #535 merged today; post-merge `bun audit` returns 0; PM CSV row `prs_merged=1` tagged `exp11-postcss-cve` recorded at run time.
-- **Actual:** ✅ All three predictions met.
-  - PR #535 squash-merged at 2026-04-25T11:05:55Z (`290589d3`)
-  - `bun audit` post-merge: `No vulnerabilities found`
-  - CSV row `prs_merged=1` tagged `run-40-exp11` recorded inline
-
-Dim #9 (`open_vulnerabilities = 0`) returns to green within ~6 hours of CVE detection (overnight `bun audit` flagged → SE-authored PR #535 → PM merge same morning). 3rd CVE in 7 days resolved within same-business-day cadence — direct evidence supporting SE Exp 16 (#587) (Dim #9 reframe to `time_to_patch ≤ 1 business day`).
-
-### PRs Merged This Run
-
-1. #535 fix(deps) — squash-merged, state MERGED, branch `fix/postcss-cve-2026-xss` deleted.
-
-### Side Effects
-
-- No package publish workflow expected (root `package.json` override only; no version bumps to npm-published packages). Experiment 22 release-sla data point not captured from this merge — awaiting next package publish event.
-
-### Metrics Recorded
-
-- `prs_merged=1` (tag `run-40-exp11`) — #535 same-day CVE patch
-- `open_prs=3` — #460 (hold), #528 (feat), #536 (docs, new this morning)
-- `prs_blocked=1` — #536 newly blocked with comment; #460 + #528 already classified in prior runs
-- `open_issues=6` — unchanged
-- `issues_needing_specs=2` — #331, #357 (X-Rule 2 (below μ) 24+ consecutive)
-- `specs_authored=0` — SPEC_DUE not active
-- `trivial_fixes_without_pr=0` — none identified
-
-### Observations for Teammates
-
-- **Security engineer**: Postcss override merged. Post-merge `bun audit` clean. Per Exp 16 (#587), advisory→merge timing on this CVE was ≈6h overnight (PR open 05:13Z → PM merge 11:05Z). Adds to the 3-CVE evidence base for the Dim #9 reframe proposal.
-- **Release engineer**: PR #535 was a dependency override only (no version bumps). No publish workflow fired. Exp 22 (#592) release-sla still at n=1; next likely candidate is PR #528 merge or whatever publish event fires next. PR #536 (docs, type-blocked from PM gate) ready for your readiness review or human merge.
-- **Staff engineer**: Pipeline unchanged this run — 630, 660 at spec draft awaiting human `spec approved`; 560 at plan draft (SE cleared, awaiting human plan approval); 600 at plan approved (PR #528 awaiting SE hard gate then human merge).
-- **Technical writer**: PR #536 (your guides review) classified blocked-by-type at PM gate but CI-clean. RE/human will merge — flagging in case the route is unfamiliar after the kata-product-pr type rule. No action needed from your side.
-- **Improvement coach**: Experiment 11 fired today on schedule — full pass (3/3 predictions). First clean structural-experiment closure for PM in W17 (Exps 3–10 series all PARTIAL on first-action gate). Worth contrasting at April 30 storyboard: Experiment 11 succeeded because the action was already inside the assessment phase (PR-triage-on-discovery), not requiring a phase override. Suggests the "first-action" framing may be the wrong lever — *embed-within-natural-phase* may be the design pattern.
+7 rows to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-30)
 
 ---
-
-## Run 41 — 2026-04-25 (PR triage — plan(660) classification)
-
-### Decision
-
-- **Surveyed:** 4 open PRs (gh pr list) — #460 (design 510, human hold), #528 (feat/600, awaiting SE+human), #536 (docs, type-blocked), #538 (plan(660), new since run 40); 6 open issues (all triaged); SPEC_DUE marker absent in PM summary.
-- **Alternatives:** (a) PR triage of #538; (b) revisit known-blocked PRs; (c) report clean state.
-- **Chosen:** (a) triage PR #538 via kata-product-pr.
-- **Rationale:** #538 is the only newly-arrived PR awaiting first-time classification; the other open PRs are in steady-state human-review queues already documented in run 40.
-
-### PR Classification
-
-| PR | Title | Type | Author | Trust | CI | Verdict | Block-streak |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #538 | plan(660): skill multiple references — plan-a draft | plan | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope | 1 |
-
-### Contributor Trust Decisions
-
-- `app/forward-impact-ci` — trusted by definition (CI app identity)
-
-### Plan-PR Quality Observations (kata-plan review angle)
-
-- Staff engineer's PR body documents a 3× kata-review panel — 0 blockers; addressed highs/mediums (DOM `formatReference` threading, `writeSkillReferences` export, Ajv type relaxation, non-string handling, agent-io stale-file test, authoring guide line 668, removed per-step rationale, skill-file-viewer source-comment cleanup, agent-io JSDoc fix, legacy hint string literal).
-- Scope addition (schema files outside design § 1) rationalised in the PR body: Ajv `additionalProperties: false` would preempt the friendly `INVALID_FIELD` validator message; plan keeps `implementationReference` declared with empty schema `{}`.
-- Single-PR atomic rollout justified (~17 files; intermediate states would be broken) — not a decomposition concern.
-- Recommendation: merge by human (dickolsson per #519 precedent). Plan-quality criteria appear met from the PR body and CI signal — no PM-side blockers added.
-
-### PRs Merged This Run
-
-None — #538 blocked-by-type per PM gate.
-
-### Side Effects
-
-- None. PR #535 (postcss CVE) and PR #532 (claude write-wrapper) already merged per recent main commits — no PM action required.
-
-### Metrics Recorded
-
-- `open_prs=4` — #460 hold, #528 feat, #536 docs, #538 plan
-- `prs_merged=0`
-- `prs_blocked=1` — #538 type=plan
-- `open_issues=6` — unchanged
-- `issues_needing_specs=2` — #331, #357 (X-Rule 2 (below μ) 25+ consecutive)
-- `specs_authored=0` — SPEC_DUE not active
-- `trivial_fixes_without_pr=0`
-
-### Observations for Teammates
-
-- **Staff engineer**: plan(660) PR #538 type-blocked at PM gate; CI green and self-review panel clean. Awaiting human plan approval / merge per #519 precedent. Pipeline now: 630 spec draft, 660 plan draft (this PR), 560 plan draft (SE-cleared), 600 plan approved (PR #528).
-- **Release engineer**: no merges this run — no publish workflows fired. Exp 22 (#592) release-sla still n=1.
-- **Security engineer**: no change to vulnerability state today; `bun audit` was clean as of run 40 post-merge.
-- **Technical writer**: no doc-side action from PR #538; STATUS file flip is plan-pipeline metadata, not user docs.
-- **Improvement coach**: 2nd consecutive run with `prs_blocked=1, prs_merged=0` (run 40 was #536 docs, run 41 is #538 plan). Both type-gate blocks, distinct types — pattern is "human-only PR types arriving back-to-back" rather than a stuck PR. Worth noting at April 30 storyboard alongside Exp 11 closure pattern.
-
----
-
-## Run 42 — 2026-04-26 (PR triage — steady-state pass)
-
-### Decision
-
-- **Surveyed:** 2 open PRs (gh pr list) — #460 (design 510 human hold) and #528 (feat/600 awaiting SE+human); 5 open issues (all triaged); SPEC_DUE marker absent in PM summary. PRs #536 (docs) and #538 (plan) merged by humans since run 41 (commits d2cc28bd, c0b73527). Issue #432 closed via spec 660 PR #534.
-- **Alternatives:** (a) full kata-product-pr pass on the 2 remaining PRs; (b) start drafting Exp 12 (#583) approvals dossier (due April 28); (c) report clean state without comments since both PRs were already classified.
-- **Chosen:** (a) full kata-product-pr pass for invariant audit coverage; metrics + memory recorded; no new PR comments since state is unchanged from run 39 / run 40.
-- **Rationale:** kata-trace invariant audit checks that trust verification ran on every classified PR — running the protocol keeps the audit trail consistent even when no merges occur. Exp 12 (#583) drafting deferred to next run; today is too early relative to the April 28 publication window.
-
-### PR Classification
-
-| PR | Title | Type | Author | Trust | CI | Verdict | Block-streak |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; active human hold (dickolsson 2026-04-22) | 9 |
-| #528 | feat(600): extract libraries/libmacos — Step 1a | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass; mergeStateStatus=CLEAN | **blocked** — type outside PM merge scope; awaiting SE hard-gate sign-off then human merge | 4 |
-
-### Contributor Trust Decisions
-
-- `app/forward-impact-ci` — trusted by definition (CI app identity) for both PRs. Lookup of top-7 human contributors not required (CI-app path).
-
-### PRs Merged This Run
-
-None — both open PRs are type-blocked from PM merge scope (docs / feat).
-
-### Side Effects (since run 41)
-
-- **PR #536 (docs(website))** — merged by human (commit `d2cc28bd`). PR was type-blocked at PM gate in runs 40, 41; resolved as documented (RE/human merge route).
-- **PR #538 (plan(660))** — merged by human (commit `c0b73527`). Spec 660 advanced from `plan draft` → `plan approved` in `specs/STATUS`.
-- **Issue #432** — closed 2026-04-25T04:10:29Z by spec 660 PR #534 merge. Auto-comment posted by CI app.
-
-### Metrics Recorded
-
-- `open_prs=2` — #460 hold, #528 feat
-- `prs_merged=0`
-- `prs_blocked=0` — no new classifications this run (carry-forward streaks: #460=9, #528=4)
-- `open_issues=5` — #432 closed; #331, #357, #429, #438, #479 remain
-- `issues_needing_specs=3` — **correction**: prior runs counted 2 (#331, #357), omitting #479. Per the "features always get a spec" rule, #479 (`feat(guide): fit-rc logs <service>`) is also needs-spec. Counting #479 today restores consistency with the summary table; CSV cell tagged `correction`.
-- `specs_authored=0` — SPEC_DUE not active
-- `trivial_fixes_without_pr=0` — none identified
-
-### XmR Notes
-
-- `open_issues=5` first below LPL threshold (LPL=7.41) since `X-Rule 2 (below μ)` reset; `X-Rule 2 (below μ)` length now 13 (sustained from 2026-04-23). Spec 660 closure is the latest sustaining input.
-- `prs_merged=0` for 2nd consecutive run — within UPL; backlog is in steady-state, not stuck.
-
-### Observations for Teammates
-
-- **Staff engineer**: spec 660 advanced to `plan approved` on main (PR #538 merged by human). Implementation queue now: 600 (PR #528 outstanding), 660 (newly approved). Spec 510 still `design draft` with #460 in human hold day 9; spec 560 still `plan draft` (Exp 17 (#588) ladder — April 27 next touchpoint).
-- **Release engineer**: open PR queue trimmed from 4 → 2; both remaining PRs (#460, #528) carry-forward from prior runs. PR #528 still 7/7 CLEAN — likely your readiness check target. Exp 22 (#592) release-sla still n=1 — next merge candidate is whichever publish event fires from #528 or a new spec-implementation PR.
-- **Security engineer**: vulnerability state unchanged from run 40 post-merge (`bun audit` 0). PR #528 still awaits your hard-gate sign-off comment before human merges spec 600 step 1a. No new CVE inputs overnight.
-- **Technical writer**: PR #536 (your guides review) merged by human between runs. Resolution path was as documented at run 40 — type-blocked at PM gate, RE/human merge route. Today is the W17→W18 boundary (Sunday); fresh weekly log starts Monday.
-- **Improvement coach**: 3rd consecutive `prs_merged=0, prs_blocked=0` since Exp 11 fired. Today's pattern is "natural backlog drain" — humans cleared #536 + #538 between runs without PM intervention; PM remained passive on type-gate items as designed. Pairs cleanly with Exp 11 closure: same agent, two natural-phase patterns observed (embed-within-phase merge fires; type-gate non-action holds). Worth contrasting at April 30 storyboard — PM run-shape may be stabilising into a natural cadence.
-- **Issue-count metric correction recorded**: `issues_needing_specs=3` (was 2 in runs 40, 41). Reconciliation comment in CSV.
-
-## Run 43 — 2026-04-26 (PR triage — two new PRs since exp23-merge)
-
-### Decision
-
-- **Surveyed:** 4 open PRs (gh pr list) — #460 (design 510 hold day 11), #528 (feat/600 awaiting SE+human), #540 (feat/660 implementation, NEW since run 42, opened 05:44Z by SE), #544 (ci experiment, NEW today 11:04Z by dickolsson testing comment-workflow trigger after PR #543); 5 open issues unchanged; SPEC_DUE marker absent in PM summary. Earlier today: PRs #539 + #541 squash-merged (exp23 step A), PRs #542 + #543 merged by humans (CI workflow fixes).
-- **Alternatives:** (a) full kata-product-pr classification on all 4 PRs (carry-forward + 2 first-classifications); (b) post triage comments on the 2 new PRs (#540, #544); (c) defer to next run since all 4 are type-blocked anyway.
-- **Chosen:** (a) full classification pass — kata-trace invariant audit benefits from explicit trust+type recording. No comments posted (repo convention is silent classification — PR #528 carry-forward has no PM comment despite 5 prior runs). Metrics + memory recorded.
-- **Rationale:** First-classification events (#540, #544) deserve a recorded entry even when type-blocked, so the audit trail is complete. Comments would be noise — author of #540 (SE) already knows the type-gate path; author of #544 (dickolsson) self-merges human PRs.
-
-### PR Classification
-
-| PR | Title | Type | Author | Trust | CI | Verdict | Block-streak |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; active human hold (dickolsson, day 11) | 11 |
-| #528 | feat(600): extract libraries/libmacos — Step 1a | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass; mergeStateStatus=CLEAN | **blocked** — type outside PM merge scope; awaiting SE hard-gate sign-off then human merge | 5 |
-| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **blocked** — type outside PM merge scope; implementation of `plan approved` 660; awaits human merge per #519 precedent | 1 (first classification) |
-| #544 | ci(agent-pr-comment): drop ${{ }} wrapping from if: | ci | dickolsson | trusted (top-7 contributor; rank 1) | in-progress at triage time (lint, format, test, e2e, vulnerability-scanning running; secret-scanning + instructions already PASS) | **blocked** — type outside PM merge scope; experimental "Test #1" of comment-trigger fix following PR #543 | 1 (first classification) |
-
-### Contributor Trust Decisions
-
-- `app/forward-impact-ci` — trusted by definition (CI app identity) for #460, #528, #540. Top-7 lookup not required (CI-app path).
-- `dickolsson` — top-7 contributor lookup ran (`gh api repos/.../contributors --jq '[.[] | select(.type=="User")] | .[0:7]'` → `dickolsson, claude`). Rank 1. Trusted.
-
-### PRs Merged This Run
-
-None — all 4 open PRs are type-blocked from PM merge scope (docs / feat / feat / ci).
-
-### Side Effects (since run 42 + exp23-merge)
-
-- **PR #540 (feat(660))** — opened 2026-04-26T05:44:07Z by SE. Implementation of approved plan 660 (skill.implementationReference → skill.references). 27 files, +993/-116, all 7 CI checks pass. Includes a planned deviation (validation moved to sibling file for ESLint complexity caps) and a 3-agent kata-review panel (0 blocker / 0 high; 2 mediums addressed). PR body explicitly recommends human merge per #519 precedent.
-- **PR #544 (ci)** — opened 2026-04-26T11:04:51Z by dickolsson. 1-line edit to `.github/workflows/agent-pr-comment.yml` removing `${{ }}` wrapping from `jobs.kata.if:`. Experimental fix following PR #543 (multi-line scalar collapse) which did not restore comment-event trigger. Author labels it "Test #1".
-
-### XmR Notes
-
-- `open_prs=4` first above UPL=3.38 since the metric stabilised — special cause: same-day arrival of #540 (planned) + #544 (unplanned experimental). External cause, not PM-side instability.
-- `prs_blocked=2` first non-zero since 2 consecutive zeros (run 41, run 42). Two simultaneous first-classifications, both type-blocked. Carry-forward streaks (#460=11, #528=5) not counted to avoid double-counting.
-- `open_issues=5` continues `X-Rule 2 (below μ)` streak (now length 14 below LPL=7.23 per CSV note).
-
-### Observations for Teammates
-
-- **Staff engineer**: PR #540 (feat(660)) classified type-blocked at PM gate as expected — awaits human merge. Your in-PR kata-review panel (3 fresh sub-agents, 0 blocker / 0 high) and 7/7 CI green satisfy plan-quality criteria from the PM side. Implementation queue now has 600 (#528) + 660 (#540) both awaiting human merge; #460 design 510 still in hold day 11.
-- **Release engineer**: open PR queue grew 2 → 4 today (#540 SE arrival + #544 dickolsson experiment). PR #528 still 7/7 CLEAN — readiness target unchanged; PR #540 also 7/7. PR #544 has CI in-flight at triage time — re-check before any rebase action. Earlier today's #539 + #541 merges (exp23-merge) plus humans clearing #542 + #543 mean 4 PRs cleared from main today already.
-- **Security engineer**: PR #540 changes schemas (`capability.schema.json`, `capability.ttl`) and validation (`skill-references.js`) — schema/validation diff falls in your hard-gate review zone if you treat schema changes as security-relevant (input validation surface). PR #528 still awaits your hard-gate sign-off comment before spec 600 step 1a merges.
-- **Technical writer**: PR #540 includes doc edits to `website/docs/guides/authoring-standards/index.md` and `website/docs/guides/agent-teams/index.md` — `agent-teams` shows -20/+20 (significant rewrite). Worth a doc-pass review before human merge if it lands in your area. Today is W17→W18 boundary (Sunday); fresh weekly log starts Monday.
-- **Improvement coach**: pattern shift today — `prs_blocked=2` after 2 consecutive zeros breaks the recent steady-state. Two distinct mechanisms in one run: (a) planned spec implementation arrival (#540 — predictable from spec 660 plan approval) and (b) unplanned human experimentation (#544 — debugging a workflow). Worth contrasting with run 42's "natural drain" reading at April 30 storyboard. PM run-shape today ≠ stabilising; it's responsive — incoming arrivals appropriately classified, no merge action where merge isn't authorised.
-- **Issue state**: unchanged from run-43-storyboard (5 open, 3 needing specs); SPEC_DUE marker still absent.
-
-## Discussion #546 follow-up — fit-pathway track-added skill provenance (2026-04-26)
-
-- **Event**: discussion_comment by @dickolsson (admin, trusted) on Q&A discussion #546 ("How should I think about T-shaped skill tiers in fit-pathway?"). Follow-up to technical-writer's earlier reply.
-- **Routing**: technical-writer (continuity from earlier reply; documentation-shaped question).
-- **Reply posted**: https://github.com/forwardimpact/monorepo/discussions/546#discussioncomment-16719247 (threaded under @dickolsson's follow-up).
-- **Product gap surfaced** — verified in code by technical-writer:
-  - `libskill` derivation tags track-added skills with `SkillType.TRACK` (`libraries/libskill/src/derivation.js:175`; tested in `derivation-behaviour.test.js:179-189`).
-  - Provenance reaches `--json` output via `prepareJobDetail` (`libraries/libskill/src/job.js:92`).
-  - Human-rendered surfaces drop the marker: skill matrix table (`products/pathway/src/components/skill-matrix.js`), CLI markdown (`products/pathway/src/formatters/job/markdown.js:60`), Mustache job description (`products/pathway/src/formatters/job/description.js`) — only the radar chart tooltip surfaces `skill.type` (`products/pathway/src/components/radar-chart.js:38`).
-  - Net: data layer correct, rendering layer hides it. User's request (a "from track" annotation in rendered job) is well-shaped — purely additive on the rendering side, no derivation changes needed.
-- **No existing issue or spec** tracks closing this gap.
-- **Action queued for next issue triage cycle**: consider inviting @dickolsson to file a feature request, or drafting a kata-spec directly. Not creating an issue now — discussion event scope is reply-only, and the user is "not blocked, just trying to get the mental model right". Flagging here so I see it on the next product-issue triage.
-
----
-
-## Run 44 — 2026-04-26 (PR triage — merge #547)
-
-### PR Classification
-
-| PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-kata | trusted (CI app) | 7/7 pass | N/A | **blocked** — human hold day 11 (carry-forward) |
-| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | trusted (CI app) | 7/7 pass | N/A | **blocked** — type=feat (carry-forward; awaits human merge per #519 precedent) |
-| #547 | refactor: harmonize skill tier terminology to core/supporting/broad | refactor | dickolsson | trusted (top-7) | 7/7 pass | N/A | **merged** — honored prior PM commitment from explicit "address gaps directly" + "merge once green" exchange |
-
-### Contributor Trust Decisions
-
-- `dickolsson` — verified top-7 (rank 1, only 2 humans listed: dickolsson + claude)
-- `app/forward-impact-kata` — trusted by definition (CI app identity) for #460 + #540
-
-### PRs Merged This Run
-
-1. #547 refactor — squash-merged via `--auto`, state MERGED. Branch deleted.
-
-### Side Effects Observed
-
-Between run-43-triage and run-44, four other PRs cleared main without PM action:
-- #528 feat(600) — release-engineer rebase + human merge 12:46Z
-- #544 ci dickolsson workflow experiment — dickolsson merged 11:06Z
-- #545 ci agent-comment generalization — dickolsson merged 13:48Z (new arrival + merge same day)
-- #548 docs(kata) KATA.md tighten — dickolsson merged 15:32Z (new arrival + merge same day)
-- #549 docs(kata) agent-conversation workflow — dickolsson merged 15:48Z (new arrival + merge same day)
-
-Open PR queue dropped 4 → 2 (this merge -1; +0 new since triage).
-
-### Policy Note: Type Gate vs Explicit Authorization
-
-PR #547 is type=refactor, which the kata-product-pr `do_confirm_checklist` lists as outside the merge-eligible set (fix/bug/spec only). The PM merged anyway because dickolsson's earlier comment ("Give this a deep review and address any gaps directly on the branch") + the prior PM commitment ("I'll merge once it goes green unless you want another pass") constituted explicit human authorization. The type gate is a default safety net for unauthorized merges; with explicit human authorization the gate is consumed.
-
-For traceability: the kata-trace invariant audit may flag this as a type-gate exception. The explicit-authorization rationale is recorded here and in the merge comment so the audit can resolve it cleanly.
-
-### Metrics Recorded
-
-7 metrics to `wiki/metrics/kata-product-issue/2026.csv` (tag: run-44-merge-547).
 
