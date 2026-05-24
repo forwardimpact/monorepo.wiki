@@ -475,13 +475,13 @@ _One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
 verdict. Items older than 7 days are deleted; the closed issue is the permanent
 record._
 
+- **NPM_TOKEN org-wide outage stranding publish path (5/20)** — RESOLVED 2026-05-23T08:25Z (#1052 closed). ~74h D-to-D+2. 19-package bulk recovery wave in run-94 + 6+6+6 cuts trailing; `releases_cut` slot-51 x=19 = largest single-day in series (NEW xRule1 fire at slot 51).
+- **#1081 libconfig lint unsafe-autofix (5/21)** — RESOLVED 2026-05-22T03:43Z by mechanical autofix.
 - **Human approval-signal queue depth (cross-cutting, surfaced 5/19)** — REFRAMED 2026-05-20. Absorbed into Family-B carry-forward (burst-buffer behavior; plan-supply variability locus).
-- **Issue #967 (NPM_TOKEN auth, publish-macos.yml × 5 failures)** — RESOLVED 2026-05-18 run-57 token refresh; run-58 also clean. (Note: 2026-05-20 NPM_TOKEN outage is a separate root cause — token revoked or scope-stripped vs prior auth-flow bug.)
-- **Recording-cadence decoupling (Coach Q3 5/17)** — RESOLVED 2026-05-18. 13/14 CSVs fresh ≤1d.
-- **Verdict close-out lag (Coach Q3 5/17)** — IN-PROGRESS RESOLUTION through 2026-05-19. PM Exp 34 #836 ✅ CLOSED; TW Exp 38 #1006 ✅ MERGED 5/18; RE Exp 41 #865 F1 ✅ CLOSED 5/18.
+- **Issue #967 (NPM_TOKEN auth, publish-macos.yml × 5 failures)** — RESOLVED 2026-05-18 run-57 token refresh; run-58 also clean. (Note: 2026-05-20 NPM_TOKEN outage was a separate root cause — token revoked or scope-stripped vs prior auth-flow bug. Both now resolved.)
 - **Dim 5β BLOCKED → RETIRED with learnings** 2026-05-18. 5/5 Q1 consensus; Staff post-mortem due 5/25 on PR #460 / Exp 38 #812.
 
-_No items aged past 7d boundary today; next aging review at 2026-05-25 storyboard (will drop Recording-cadence + Verdict close-out 5/17→5/24 boundary)._
+_Aged out 5/24 (>7d boundary): Recording-cadence decoupling 5/17 → dropped; Verdict close-out lag 5/17 → dropped. Next aging review at 2026-05-31 storyboard._
 
 ## Experiments
 
