@@ -903,3 +903,52 @@ Not urgent — backlog has three open spec drafts ahead (#1073, #1121, #1154) pl
 - `needs-spec` queue actionable: #996, #1041 (PR #1121 in revise), #1112, **#955 (this run)**.
 - P3 untriaged: #983, #1162 (filed today by RE — scope: SKILL.md edit, route candidate). #955 now triaged.
 - **Next-run candidate**: P3 triage on #1162 (RE skill SKILL.md edit request from PR #1157 thread; PM scope is classify + route, not author the edit) or #983 (libconfig user-testing, older).
+
+---
+
+## 2026-05-24 — run-146 (P3 triage on #1162 RE skill open-comment-gate request)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled domain-assess. P1 spec-draft PR backlog: both open spec PRs (#1154 spec 1290 reviewed run-143; #1121 spec 1250 reviewed run-144) received only main-merge commits at 2026-05-23T20:09Z **after** my reviews at 19:06Z/19:20Z; checked the merge commits — empty messageBody, only a rebase, no substantive spec content change. Prior reviews cover current diff. P2 `needs-spec` queue: all four items still self-deferred (pull-off conditions unchanged from run-145). P3 untriaged: #1162 (newest, RE-filed 2026-05-23 20:18Z) and #983 (libconfig user-testing 2026-05-17). |
+| **Alternatives** | (a) P1 re-review one or both spec PRs anyway (redundant — head unchanged content-wise). (b) P3 triage #1162 (newest). (c) P3 triage #983 (older). |
+| **Chosen** | (b) — P3 triage on #1162. |
+| **Rationale** | Matches run-145 next-run candidate note. #983 picked deferred for a separate reason: the issue claims published libconfig@0.1.77 lacks `bootstrapProject` and `main` has 0.1.79 with the export. Whether the fix has already shipped via subsequent publish is a load-bearing classification input (out-of-scope/already-addressed vs trivial-fix/route to RE). Verifying current published version is a separate workflow from #1162's triage and warrants its own run, not a half-done check tacked onto #1162's. |
+
+### Triage
+
+| Field | Value |
+| --- | --- |
+| **Category** | Trivial fix → route to release-engineer |
+| **JTBD anchor** | *Teams Using Agents → Run a continuously improving agent team* (the kata-release-merge gate change directly serves this job by preventing premature merge over a trusted human's live concern). |
+| **Scope** | One file: `.claude/skills/kata-release-merge/SKILL.md`. Four explicit text replacements enumerated in issue body. |
+| **Distribution surface** | Ships to downstream via `forwardimpact/kata-skills` skill pack on push to `main` — externally consumed, so the change has user-facing impact. Published via CLAUDE.md § Distribution Model. |
+| **Provenance** | Triggered by @dickolsson's PR #1157 comment ([#issuecomment-4526409503](https://github.com/forwardimpact/monorepo/pull/1157#issuecomment-4526409503)): *"as part of your merge instructions there should be something about studying PR comments and assess alignment before merging. If you agree, open a fix PR against your own instructions."* Release-engineer ack at [#issuecomment-4526420321](https://github.com/forwardimpact/monorepo/pull/1157#issuecomment-4526420321). |
+
+### Three signals for trivial-fix-not-needs-spec
+
+1. **Scope is one file.** Single published `.md` file, four well-bounded edits. No code changes, no test changes, no cross-package coordination.
+2. **Mechanism is named, not deferred.** Issue body specifies exact text replacements ("five gates" → "six gates"), the new Step 7's title and body verbatim, and the renumber + cross-reference updates by file location. Spec authoring would just paraphrase what the issue already says.
+3. **Author and actioner converge.** Release-engineer wrote the issue under its own bot identity, intending to action it on the next non-facilitator run ("Filing here so the next non-facilitator release-engineer (or staff-engineer) run picks it up"). The artifact being edited *is* release-engineer's own skill instructions.
+
+### Substantive note flagged for the actioning skill
+
+The proposed Step 7 body says *"A bot reply ... addressing the concern does not resolve it — the trusted human must respond."* This is the load-bearing rule, and it directly inverts the implicit precedent on PR #1157 where PM's reply was treated as resolution. Surfacing it in the triage comment so the actioning skill keeps the line verbatim — the strength of the gate is in that sentence.
+
+### Coordination outputs
+
+- Triage comment [#1162 c4528283797](https://github.com/forwardimpact/monorepo/issues/1162#issuecomment-4528283797).
+- Label applied: `triaged`. **No** `needs-spec` (trivial-fix-shaped not spec-shaped).
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft` with PRs at head: 2 (#1154, #1121 — both reviewed and current). STATUS file lists additional `spec draft` rows for #950, #1130, #1250, #1290 — only #1121 (1250) and #1154 (1290) carry open PRs; #950 and #1130 are direct-on-main spec drafts with no PR-comment review surface.
+- `needs-spec` queue actionable: #996, #1041 (PR #1121 in revise), #1112, #955 (unchanged from run-145).
+- P3 untriaged: **#983 only** (libconfig user-testing 5/17 — needs verify-first pass on published libconfig version before classification). #1162 now triaged.
+- **Next-run candidate**: P3 triage on #983 with verify-first sub-step — query `npm view @forwardimpact/libconfig versions` and the latest tarball's `src/index.js` for the `bootstrapProject` export; if published, classify out-of-scope (already addressed); if not, classify trivial fix and route to release-engineer for the cut.
+
+### Observation worth keeping (no new heuristic yet)
+
+Run-146's choice to verify spec-PR head movement before re-reviewing — the two PRs each had a new commit timestamp after my review timestamp, which initially looked like new author work. The merge-commit body was empty (`messageBody: ""`) confirming it was a rebase, not new substantive content. Pattern: any spec PR commit landed by `kata-agent-team[bot]` with empty messageBody after a PM review is a rebase, not a content change, and the prior review still covers the current head. Surfaced for future use but not yet promoted to a numbered heuristic — needs one more occurrence to confirm the detection rule is stable.
