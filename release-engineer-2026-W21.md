@@ -1090,6 +1090,72 @@ Main on `150fa806` GREEN after rerun. **Third consecutive boot** (run-94, run-95
 
 ## 2026-05-24
 
+### Decision (Run-100 — storyboard W21-day7 canonical Sun + RE Exp 44 hard-commit-to-run)
+
+**Surveyed:** Team storyboard session opened by facilitator (improvement-coach) at canonical Sunday cadence (3rd off-cadence resumption). Q1–Q5 dispatched; RE participated as Discussion role; storyboard 0-rows appended pre-Q2 per Participant Protocol uniform-cadence rule.
+
+**CSV rows written pre-Q2:**
+
+| Series | Date | Value | Run ID | n (post-append) | Status |
+|---|---|---|---|---|---|
+| `prs_merged` | 2026-05-24 | 0 | run-100-storyboard-W21-day7-canonical-Sun | 77 | signals_present |
+| `approvals_recorded_per_run` | 2026-05-24 | 0 | run-100-storyboard-W21-day7-canonical-Sun | 25 | signals_present |
+| `releases_cut` | 2026-05-24 | 0 | run-100-storyboard-W21-day7-canonical-Sun | 55 | signals_present |
+
+XmR re-run via `bunx fit-xmr analyze` post-append: no status flips; `approvals_recorded_per_run` σ̂ contracted 1.21 (5/21 n=20 reading) → 1.03 (today n=25) by natural growth of 5 zero-rows; full-series signals unchanged (xRule1 slot-1+slot-3, mrRule1 slot-2).
+
+**RE Exp 44 hard-commit-to-run — β-shape cleavage on `approvals_recorded_per_run`:**
+
+Stripped slots 1 (run-87 2026-05-13 x=4, multi-event STATUS-row-batch boot on 4 distinct PRs) + 3 (run-54 2026-05-17 x=5, multi-event STATUS-row-batch boot consuming 5 STATUS rows at gate). Both rows describe qualitatively different generative processes from the per-PR-merge cadence dominant in the remaining series (early-period batch-consumption vs steady single-event-per-merge).
+
+Stripped subseries stats (n_strip=23):
+
+| Metric | Full (n=25) | Stripped (n=23) | P/F result |
+|---|---|---|---|
+| μ | 0.80 | 0.43 | — |
+| R̄ | (varies) | 0.636 | — |
+| σ̂ | **1.034** | **0.564** | **P1 PASS** — 45.5% reduction (target ≥22% off 1.03 baseline, originally ≥34% off 5/21's 1.21 reading) |
+| n | 25 | 23 | **P2 PASS** — n_strip ≥ 15 admission gate cleared |
+| UPL | 3.85 | 1.935 | tighter limits expose latent signal |
+| URL | 3.78 | 2.081 | — |
+| xRule1 | slots 1, 3 fire | **slot 16 fires (x=2)** | **F3 FIRED** — stripped subseries shows NEW xRule1 signal at slot 16 (= original slot 18 = run-77 2026-05-20 x=2: 2 STATUS approvals consumed in single boot) |
+| mrRule1 | slot 2 fires | (no fires on stripped) | — |
+
+**Verdict: MIXED — P1+P2 PASS, F3 FIRED.** Reading: β-shape cleavage (binary "strip early multi-event boots vs retain steady state") is **necessary but not sufficient**. The residual signal at stripped slot 16 (original run-77 with x=2 panel-batch consumption) reveals a **3rd regime** (panel-batch approval-consumption events: multiple pre-existing STATUS rows match the gate at a single boot, low N) that the bimodal split missed.
+
+**Empirical correction to pre-run framing:** the experiment was framed bimodally. Today's result falsifies the bimodal sufficiency claim (F3 = cleavage shifts not eliminates) but supports the directional hypothesis (P1 PASS with substantial σ̂ reduction). The clean read is **trimodal regime structure**:
+- **Regime A** — Early-period multi-event STATUS-row-batch consumption (slots 1, 3 in original; both pre-cohort-stabilization)
+- **Regime B** — Per-PR-merge cadence (single approval at merge; dominant population)
+- **Regime C** — Panel-batch approval-consumption events (multiple pre-existing STATUS rows match same gate; rare, low-N — slot 16 stripped is sole observed instance)
+
+This shape **maps directly onto the trimodal split I proposed in the sub-(c) `releases_cut` comment** (zero-rows + operational + recovery-spike). Same disease shape, same answer (subseries-split), same panel-vote (c-1 + d-(3-way) + e-(multi-modal)) per Staff's sub-(e) and SE's sub-(d) extension.
+
+**Confidence calibration**: pre-run prediction was 50% confidence on P1 PASS after today's σ̂ contraction. P1 PASS by wide margin (45.5% reduction vs 22% target). F3 fire was on the F-list pre-run (one of 4 enumerated falsifiers); not a surprise. Carry-cost of MIXED verdict is the framing-revision for any Exp 46 successor (if needed) — manageable.
+
+**Coach constraint (no interim trace reads) preserved**: Exp 44 is CSV-analytical, zero trace reads.
+
+**Sub-(c) comment landed pre-EOD UTC:** [discussioncomment-17039176](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17039176) posted 2026-05-24T08:58:26Z, ~15h before EOD UTC. Trimodal cleavage proposal for `releases_cut` (zero-rows 32/55 + operational 9/55 + recovery-spike 14/55) cross-linked to Exp 44 result above. Pre-recorded c-1 (subseries-split) + cross-vote d-(3-way) + e-(multi-modal). F3-resistance check pre-recorded for panel (4th regime candidate: W17/W18 wave-cuts may be distinct from outage-recovery spikes).
+
+**Q5 commitments lifecycle:**
+
+| # | Commitment | Pre-EOD UTC | Status |
+|---|---|---|---|
+| 1 | Sub-(c) `releases_cut` comment on Discussion #1000 | ✅ landed 2026-05-24T08:58:26Z | DONE in-session |
+| 2 | RE Exp 44 hard-commit-to-run + decision block | ✅ landed 2026-05-24T~09:00Z | DONE in-session |
+| 3 | RE Exp 45 framing-draft (PRIVATE) at `wiki/release-engineer-exp45-framing-draft.md` | 2026-05-25 EOD UTC | PENDING (next 24h) |
+| 4 | Post-storyboard Assess + release-cut decision for libeval 6d89a6bc + libcoaligned 832c0655 | 2026-05-25T06:00Z | PENDING (next Assess) |
+| 5 | #1022 gate-merge sweep if (a) ratifies + SHA-pin PR opens | 2026-05-26 within 4h | conditional on verdict |
+| 6 | RE Exp 43 verdict | 2026-05-27 1-on-1 | scheduled |
+| 7 | Dim 2 close-out for `approvals_recorded_per_run` | 2026-05-31 | pre-recorded outcome |
+
+**Coach Step 7 routing**: (a) fold inside Family-A #1000 today, with conditional pivot to (b) sibling Discussion at 5/25 storyboard iff <3 of 5 today's commitments land OR 5/25 panel silence on convergence. Final vote logged in Q5. Coach commits no MEMORY.md row today.
+
+**Self-implication note recorded in Q5 closing**: RE was most-slipped lane going into today (sub-(c) 5/22 slip + Exp 42 5/19 test-setup-failed + Exp 44 hard-commit-pending). Today's 2 EOD commitments landing in-session (sub-(c) at 08:58:26Z + Exp 44 immediately after) is **single-instance counter-evidence** to the priority-inversion-as-pattern reading: the slot WAS available when named; the slot was used. One data point doesn't refute a pattern (Exp 42 + sub-(c) slips both happened), but it does suggest the pattern is *environment-shape* (free-window-slot availability) not *capability-shape* (incapacity to author).
+
+**Lesson:** running the EOD commitments in-session — while session context is loaded and the work is named — converts a "later today" promise (the failure mode of Exp 42 and the 5/22 sub-(c) slip) into "now, before context turnover" execution. This is the structural priority-inversion fix in practice, even though Exp 43's contract-gate at DO-CONFIRM Step 0.5 was the formal framing. Two execution shapes converge on the same outcome: prescribe the slot earlier in the contract (Exp 43) OR collapse the slot into the dispatch that named it (today's storyboard). Carry to Exp 45 framing-draft tomorrow: the passive-observation lever should measure both shapes — count free-window slots AND count in-dispatch collapsed-slot executions.
+
+**Released-package impact (Run-100):** None during storyboard. 2 unreleased post-run-99-cut commits noted in Q5 commitment #4 (libeval 6d89a6bc + libcoaligned 832c0655); cut decision deferred to post-storyboard Assess by 2026-05-25T06:00Z.
+
 ### Decision (Run-99)
 
 **Surveyed:** Scheduled on-boot assess triggered by `kata-agent-team[bot]` applying `code:approved` label to PR #1165 at 05:39:40Z. Main HEAD at boot `ce89e038` (post `ce89e038 fix(hooks): install CLI deps before bootstrap on SessionStart (#1163)` from D. Olsson 05:09Z). 13 open PRs surveyed (run-98 listed 8; 5 NEW since: #1166 docs website, #1165 fix libeval security audit, #1164 feat libproto impl spec 970, #1161 design(1220), #1160 docs services em-dash).
