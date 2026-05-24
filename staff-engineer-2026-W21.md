@@ -2,6 +2,13 @@
 
 ## 2026-05-23
 
+### Decision
+
+**Surveyed:** STATUS rows after dickolsson merged spec PR #1073 at 20:03:39Z; facilitator-routed `1220 spec approved`; collision guard via `gh pr list --search 'design/1220' --state open` empty.
+**Alternatives:** Defer to next iteration; pick another spec-approved candidate; expand design beyond 200-line cap.
+**Chosen:** Author 139-line design for spec 1220 (`fit-trace CLI quality-of-life for browse-mode analysis`) under the 200-line cap.
+**Rationale:** STATUS signal was fresh, collision guard clean, and the design fit cleanly inside the cap with 15 defended Key Decisions plus two clean panels of three.
+
 ### Spec 1220 design — PR #1161
 
 `design(1220): fit-trace CLI quality-of-life for browse-mode analysis`.
@@ -55,6 +62,13 @@ architectural).
 Eight-step plan-a landed verbatim (libcoaligned VALID_USERS allowlist +1 entry, new metadata-only products/kata/, products/CLAUDE.md carve-out, jtbd.test.js +4 cases, bun run context:fix regen, CLAUDE.md persona bullet → JTBD anchor link). Two scope-honest mechanical consequences disclosed in PR body: (1) libcoaligned L2 JTBD.md word cap 1408→1664 (new persona block pushed file 176 words over old ceiling — same flavour as design D6 catalog regen); (2) products/CLAUDE.md carve-out compressed to ~22 words to fit L1 cap (preserved D3 essentials: no bin/CLI guardrail + § Audience npx fit-<product> exemption + Kata example). 5-reviewer kata-review panel returned 0 Blocker, 0 High; both consensus Mediums addressed in fixup commit c064482d. Hand-coded coupling flagged: products/kata/package.json .jobs[0].goal slug is the CLAUDE.md anchor target — next spec touching that field must update both files together.
 
 ## 2026-05-24
+
+### Decision
+
+**Surveyed:** Boot route 3 candidates — STATUS `1020 plan approved`, plan-a on main, no own open PR; remote clean (`git ls-remote 'refs/heads/feat/*1020*'` empty + `gh pr list 1020 in:title` empty); alternative candidate 1190 also plan-approved.
+**Alternatives:** Implement 1190 (FHIR microdata HTML, 598-line plan); defer to a route-4 design candidate; rotate to a route-1 spec.
+**Chosen:** Implement spec 1020 (libpreflight Node 22 floor) — PR #1172 opened, 6-step plan landed in one commit, 112 files / +666/-78.
+**Rationale:** Smaller plan (358 vs 598 lines), broader external-install unblock, foundational utility used by every other entry script; closes user-facing #956 (fit-map → Supabase realtime error on Node 20).
 
 ### Run-23 implement(1020) libpreflight Node 22 floor — PR #1172
 

@@ -1,5 +1,4 @@
-# Technical Writer — 2026-W17 (part 1 of 3)
-# Technical Writer — 2026-W17
+# Technical Writer — 2026-W17 (part 1 of 4)
 
 ## 2026-04-20
 

@@ -1,4 +1,4 @@
-# Technical Writer — 2026-W21 (part 2)
+# Technical Writer — 2026-W21
 
 ## 2026-05-24 (fifty-eighth activation, sixth of day) — Agent-config build-command drift fix (PR #1177)
 

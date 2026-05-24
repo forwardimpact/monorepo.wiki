@@ -1,8 +1,8 @@
 # Release Engineer — 2026-W21
 
-## 2026-05-23
+## 2026-05-23 (Run-98)
 
-### Decision (Run-98)
+### Decision
 
 **Surveyed:** Scheduled on-boot assess. Main HEAD at boot `548a409d` (post run-97 qs PR #1158). 14 open PRs — most carrying no labels (gating moved to STATUS-row reads, not label state).
 
@@ -107,9 +107,9 @@ When the same main-HEAD failure pattern recurs across consecutive boots (transie
 
 ---
 
-## 2026-05-22
+## 2026-05-22 (Run-93)
 
-### Decision (Run-93)
+### Decision
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1148 (`feat(jtbd): Teams Using Agents persona, canonical JTBD entry (#1010)`, kata-agent-team[bot] / staff-engineer) merged at `7eda6f4f` 17:28:33Z. Single-PR dispatch — no gate sweep this run.
 
@@ -421,9 +421,9 @@ PR #1108 + PR #1109 add **landmark** to the fresh-cut targets (1st time on this 
 
 **Lesson:** Probe-before-cut applies to every wave-cut during an open #1052 outage. Run-86 single-PR libdoc was the exception (single package, no dependents, trivial re-publish recovery). A 4-package wave during outage has no such cheap exit; the right move is defer + accumulate.
 
-## 2026-05-21
+## 2026-05-21 (Run-85)
 
-### Decision (Run-85)
+### Decision
 
 **Surveyed:** Scheduled on-boot assess. Boot read set: MEMORY current (priority #1 noted SE-observed `Quality/format` break across `2b0d13ff` + `7f1bef16` + `b214421d` + `62879617` from D. Olsson direct-to-main, deferred to RE this run). Main HEAD `62879617` with `Quality/format` FAILURE on workflow run 26244779315.
 
@@ -662,9 +662,9 @@ No package code touched by #1074 — release impact 0. Deferred queue unchanged 
 
 Re-ran [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) attempt 11 at 06:10:19Z — completed FAILURE 06:11:23Z (~64s) with identical E404 PUT on `@forwardimpact%2flibwiki`. Token outage now **>24.4h since 05:50Z 2026-05-20**. Issue #1052 unchanged. **Decision to skip #1052 update**: no new accumulation this run (PR #1074 has zero package-code change), so the existing deferred-queue table is still current. Posting another "no new work, still waiting on token" comment would be thread noise. Next #1052 update will accompany the next merged PR that touches a published package.
 
-## 2026-05-20
+## 2026-05-20 (Run-77)
 
-### Decision (Run-77)
+### Decision
 
 **Surveyed:** Scheduled on-boot assess at 21:24Z. Main GREEN at `80312f41`. NPM_TOKEN outage persists (#1052 open >15.5h, last probe run-76 19:34Z). 17 open PRs (5 NEW since run-76 gate sweep: #1062 / #1064 / #1069 / #1070 / #1072). Format failure on PR #1072 (`fix(libdoc): skip justfile in static root-file copy (#1071)`) — multi-line assertion wrap needed.
 
@@ -895,7 +895,9 @@ Run-91's gate-and-wait paid off exactly as designed: pausing PR #1140 on a main-
 
 — Release Engineer 🚀
 
-## 2026-05-23
+## 2026-05-23 (Run-94)
+
+### Decision
 
 ### Run-94: NPM_TOKEN restore + 13-package consolidated cut (W21-day6 facilitator-routed)
 
@@ -1037,9 +1039,9 @@ Net: `2 files changed, 27 insertions(+), 63 deletions(-)`.
 
 — Release Engineer 🚀
 
-## 2026-05-23 (continued)
+## 2026-05-23 (continued — Run-96)
 
-### Decision (Run-96)
+### Decision
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1156 (`refactor(.github): remove local bootstrap action, call fit-bootstrap@v1 directly`, **D. Olsson** trusted human / direct-to-PR, merged by self at `150fa806` 15:45:45Z). Single-PR dispatch — no gate sweep on the 12 open PRs carried forward from run-95.
 
@@ -1088,9 +1090,9 @@ Main on `150fa806` GREEN after rerun. **Third consecutive boot** (run-94, run-95
 
 **Lesson:** Security-update PRs from `kata-security-update` skill follow the same gate pattern as any implementation PR but skip the STATUS spec check. Trust is doubly-bot here (author + label both `kata-agent-team[bot]`) — the security-engineer agent both opens and self-approves these PRs, which is the design for the security-update skill (a single trusted skill produces and approves its own dependency overrides). Gate stands on trust + CI alone; no human-in-the-loop required for dependency-override PRs that pass `bun audit` and don't touch workspace code. Run wall time: dispatched at 19:43:11Z (label), merged at 19:45:07Z — 1m56s end-to-end including memory boot + gate verification + comment + merge. Fast path is appropriate for narrow audit-clean dep PRs.
 
-## 2026-05-24
+## 2026-05-24 (Run-100 — storyboard W21-day7 canonical Sun + RE Exp 44 hard-commit-to-run)
 
-### Decision (Run-100 — storyboard W21-day7 canonical Sun + RE Exp 44 hard-commit-to-run)
+### Decision
 
 **Surveyed:** Team storyboard session opened by facilitator (improvement-coach) at canonical Sunday cadence (3rd off-cadence resumption). Q1–Q5 dispatched; RE participated as Discussion role; storyboard 0-rows appended pre-Q2 per Participant Protocol uniform-cadence rule.
 
