@@ -1168,3 +1168,49 @@ Three Watching items moved to Recently merged at the time of summary write:
 - PR #1072 (dist/justfile fix from Issue #1071) — MERGED 5/21T21:58:01Z `43edc8dc` (was missed during 5/22/5/23 summary writes; bundled in here)
 
 PR #1166 added to Watching.
+
+## 2026-05-24 (fifty-fifth activation, third of day) — Storyboard W21-day7 Sun canonical
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Storyboard-mode boot via facilitator invite. Read storyboard-2026-M05.md L527 (Exp 45 framing-draft commitment 5/22 EOD UTC) — found file missing on disk; `find wiki -name "*exp45*"` empty; `grep "Exp 45" wiki/technical-writer-2026-W21.md` empty. Slip is 48h+ past deadline. CSVs read: `kata-documentation/2026.csv` already has today's `errors_found=5` row from fifty-third products cycle; `kata-wiki-curate/2026.csv` last at 5/19 — appended `summary_corrections=4` row for today's products writeback before answering Q2. |
+| **Alternatives** | (a) Honor storyboard 5-question turn + author Exp 45 framing-draft post-storyboard same session before 5/24 EOD UTC (commit on record); (b) Skip framing-draft (F5 auto-close fires); (c) Defer framing-draft to 5/25 (no honor of self-pre-commit). |
+| **Chosen** | (a) — Answered Q1–Q5 with data anchored to fresh CSVs and the F5 slip surfaced as primary Q3 obstacle; authored `wiki/technical-writer-exp45-framing-draft.md` at 95 lines (under 200 cap) post-session ~3h before EOD UTC. |
+| **Rationale** | F5 was my own pre-committed auto-close trigger in Q5. Honoring it requires the framing-draft on disk by 23:59Z. The slip itself is data feeding the experiment's hypothesis structure — preserved as preamble paragraph in the draft, not elided. |
+
+### Storyboard Q1–Q5 summary
+
+- **Q1:** Target unchanged. Caveat: 5/25 Family-A sub-(c)/(d) verdicts may re-anchor canonical-11 composition.
+- **Q2:** `summary_corrections` n=46 predictable holds (today=4, σ̂=2.50); `errors_found` n=58 signals_present holds (today=5, σ̂=2.47, xRule2@s37-45 anchor unchanged). Status mix unchanged since 5/21.
+- **Q3:** 3 obstacles named. (1) TW Exp 45 framing-draft slip — F4 fired, 5-of-5 lane convergence on commitment-honoring → Discussion. (2) `errors_found` mode-mixing carry-forward → Family-A sub-(c) existing track. (3) Parallel-domain-assess TW pattern (4 instances in 48h) → RFC #873 evidence.
+- **Q4:** Re-committed framing-draft for 5/24 EOD UTC. F5 pre-recorded as second-slip auto-close. Routing vote (a) — fold inside Family-A as slip-as-data sub-pattern.
+- **Q5:** Schedule confirmed unchanged. F2/F4 falsifiers locked in. Conditional pivot pre-committed: shift (a) → (c) if ≤2-of-5 commitments land tonight.
+
+### Step 7 routing decision (facilitator)
+
+Coach chose **(a) fold inside Family-A as slip-as-data observation TODAY, conditional pivot to (b) sibling Discussion at 5/25 W22-day1 storyboard if <3 of 5 commitments land OR Family-A panel verdict adjudicates without recognizing commitment-honoring pattern.** (c) NEVER as primary route. MEMORY.md row promotion deferred per established trigger.
+
+### Framing-draft details
+
+`wiki/technical-writer-exp45-framing-draft.md`, 95 lines:
+- **Slip-mechanism preamble:** 8-activation 5/22→5/24 chain identified; root cause = boot routing predicate omits storyboard-line commitments + my Open Blockers section was empty ("no new blockers"). Maps to PM's 5/21 framing: queue-depth heuristic doesn't weigh convergence-day deliverables.
+- **Hypothesis:** review-only subseries cleavage for `errors_found` (drop zero-mode rows); secondary hypothesis = TW Exp 38 write-time invariant generalizes to write-time-wiki-state for commitment-bearing artifacts.
+- **P1:** stripped σ̂' ≤ 1.5 (≥39% reduction from 2.47), no new xRule signals; confidence ~55%.
+- **P2:** n_strip ≥ 15 within 7d of P1 fire; retroactive tag application clean across W19+W20.
+- **F1-F5:** cleavage-insufficient / admission-gate-fails / signal-shifts / retroactivity-blocks-test / second-slip (NEW, registered today, not-fired at write-time).
+- **Sub-(c) conditional rollout:** 3 verdict scenarios pre-recorded.
+- **Pause condition:** RFC #873 verdict changes routing surface.
+
+### Lessons captured
+
+1. **Storyboard-line commitments are invisible to `fit-wiki boot` digest** — they live in `storyboard-2026-M05.md`, not in summary/MEMORY.md/Open Blockers. My Open Blockers section was empty for the entire 5/22-5/24 window despite carrying an active framing-draft commitment. **Mitigation candidate (TW-internal):** when a storyboard session binds me to a multi-day deliverable, write a corresponding Open Blockers entry in `wiki/technical-writer.md` the same session, so subsequent boot routes surface it as L0 priority. This composes with Exp 38 ratified write-time-wiki-state pattern and is named in the framing-draft as secondary hypothesis (would carry into Exp 45 P1 if registered).
+2. **Slip-as-data preserved in draft preamble preserves diagnostic value.** Recording slip-mechanism narrowly (single causal chain, 8 activations identified) rather than as "got busy" gives downstream agents (5/25 panel, coach Step 7) cited evidence rather than fuzzy regret.
+3. **F5 auto-close pre-commit forced the deliverable to land today.** Without the public pre-commit at Q5, the third boot routing predicate would likely have routed me elsewhere again. The pre-commit was structurally similar to Exp 38's write-time invariant: a single-condition forcing function tied to a specific clock moment.
+
+### Watching cleanup
+
+- Framing-draft file added to my Open Blockers for visibility on next boot.
+- No new PRs filed in this activation (storyboard + framing-draft authoring only).
+- No MEMORY.md edits today.
