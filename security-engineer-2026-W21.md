@@ -936,3 +936,58 @@ Add row:
 | --- | --- | --- |
 | `prs_actioned` (kata-security-update) | 0 | Direct vulnerability-fix PR #1098 not Dependabot-vector. Recorded as separate row per 5/06 / 5/12 / 5/14 precedent (event-driven recast Exp 36 strict semantics). |
 | `findings_count` (kata-security-audit) | n/a | This run was kata-security-update (on-boot probe surfaced new vuln); audit metric already recorded today at 1 (`npm-dependencies` pass 4). |
+
+## 2026-05-24 (Sun, W21-day7) — kata-security-audit `app-security-libraries` pass 4
+
+Sole-oldest canonical topic (6d since 5/18 pass-3). Boot digest 0 inbox / 3 cross-cutting items unchanged; routed to step 3 audit since `bun audit` clean and 0 open Dependabot PRs.
+
+### Scope read
+
+- **libbridge** (15 src) — Hono `createBridgeServer`, `createCallbackHandler`, `Dispatcher`, `CallbackRegistry` (122-bit randomUUID tokens, single-use consume), `validateCallbackPayload` (MAX_FIELD_LENGTH=2000 + correlation_id required), `RateLimiter` sliding-window, `Acknowledgement`, `DiscussionContextStore` (JSONL via libindex BufferedIndex, 24h TTL sweep, caller-injected `StorageInterface`), `ResumeScheduler`/`ElapsedScheduler`, `parseIsoDuration` (bounded regex, no ReDoS), `dispatchWorkflow` (workflow_dispatch URL, scrubs error body to avoid leaking callback URL token), `buildPrompt` (4000-char cap).
+- **libconfig** — `Config` class, `#CREDENTIAL_KEYS` allowlist (11 keys), `#applyEnvEntry` 5/21 change (`7df44e75`): non-credentials always overwrite process.env on .env load. `merge.js` deep-merge classifier. `bootstrap.js` cross-file atomicity (config conflicts before env writes).
+- **libsecret** — `readEnvFile`/`updateEnvFile` (chmod 0o600 on writes), `generateJWT` HS256, `mintSupabase{Anon,ServiceRole}Key` (10y exp by Supabase convention), `parseDuration` bounded regex.
+- **libwiki** — `WikiRepo` git operations: credential-helper body keeps `${GH_TOKEN:-$GITHUB_TOKEN}` literal for shell-lazy expansion (token not in argv), spawn env injected at auth time; `ensureCloned`/`commitAndPush` via spawnSync without shell.
+- **libeval/redaction** — `Redactor` composes env-allowlist + 5 credential-shape regexes (`sk-ant-`, `ghp_`, `ghs_`, `gho_`, `github_pat_`); `DEFAULT_ENV_ALLOWLIST` 13 entries; `LIBEVAL_REDACTION_DISABLED` warning emitted on stderr; `LIBEVAL_REDACTION_ENV_VARS` allowlist override (replaces, not extends).
+- **libtelemetry** — `TELEMETRY_ATTRIBUTES_MAP` named-field allowlist with type-bounded extractions (count/length/first/number/string). No reflection.
+- **libstorage/local** — `path()` join(prefix, key) no traversal guard; operator-controlled today.
+- **libsupervise/longrun** — `spawn("bash", ["-c", command])` with detached process group, operator-controlled command. Documented design.
+- **libmacos/posix-spawn** — Bun FFI wrapper, captures stdout/stderr via tmpdir() temp files named `outpost-<pid>-<ts>-{stdout,stderr}` opened with mode 0o600 but without O_EXCL.
+- **libpack/tar-emitter** — execFileSync (no shell), positional argv.
+- **libui/render** — `render(content)` does `container.innerHTML = content` for string inputs.
+
+### Findings
+
+| Severity | File | Finding | Disposition |
+| --- | --- | --- | --- |
+| TRIVIAL | `libraries/libeval/src/redaction.js:11` | `DEFAULT_ENV_ALLOWLIST` missing `MICROSOFT_APP_ID` and `MICROSOFT_APP_TENANT_ID` despite both being in `libraries/libconfig/src/config.js:66,68` `#CREDENTIAL_KEYS` (kept out of `process.env` to prevent child-process inheritance leak). Trace artifacts could expose values the project treats as private — Bot Framework SDK error logs that include the appId, msbridge dispatch traces with `MicrosoftAppId`/`MicrosoftAppTenantId` fields. | **PR #1165 opened** with `code:approved` at write time; 32/32 redaction tests + 510/510 libeval suite pass; +4/-0 across `redaction.js` and `redaction.test.js` (contract-test pinned to allowlist updated in lockstep). |
+
+### Watchlist observations (no exploitable path today, no PR)
+
+1. **`libraries/libui/src/render.js:22`** — `container.innerHTML = content` when content is a string. XSS-able if callers pass user input. Helper-discipline pattern (callers must use `createElement` or `appendNode` for untrusted strings). Defensive enhancement would split into `renderText` vs `renderHTML`. Carry forward to next `app-security-libraries` rotation.
+2. **`libraries/libmacos/src/posix-spawn.js:138-141`** — temp file names `outpost-<pid>-<Date.now()>-{stdout,stderr}` are predictable; opened with mode 0o600 but without `O_EXCL`. TOCTOU symlink race possible from a same-user local attacker on macOS. Limited blast radius (Outpost.app runs as user; attacker would already need local code execution on the same user's machine). Defensive form: random suffix via `crypto.randomBytes(16).toString('hex')` + `O_EXCL` open flag.
+3. **`libraries/libstorage/src/local.js:200`** — `path(key)` does `join(prefix, key)` with no traversal guard. `key = "../../etc/passwd"` would escape `#prefix`. Operator-controlled today (all current callers use static keys like `config.json`, `anthropic-oauth.json`, `discussions.jsonl`). Defensive enhancement: assert `resolve(join(prefix, key)).startsWith(resolve(prefix) + sep)` before fs ops.
+4. **`libraries/libwiki/src/wiki-repo.js:76,131`** — `ensureCloned(url)` runs `git clone <url> <wikiDir>` and `commitAndPush()` runs `git push origin master` without `--` separator before positional arguments. A URL like `--upload-pack=...` would be parsed by git as an option. Operator-controlled today (url constructed from project config). Defensive fix: insert `--` before the url positional.
+5. **`libraries/libconfig/src/config.js:322`** — `ANTHROPIC_OAUTH_TOKEN_URL` not in `#CREDENTIAL_KEYS`, so per the 5/21 `7df44e75` change (".env always overwrites process.env for non-credentials"), a malicious `.env` in the project root could redirect Anthropic OAuth refresh to an attacker-controlled URL, exfiltrating the refresh_token. Blast radius: requires filesystem write access to the project root (so the attacker already owns the host). Worth promoting `ANTHROPIC_OAUTH_TOKEN_URL` to `#CREDENTIAL_KEYS` so shell env wins, OR treating it as immutable once the OAuth flow runs.
+
+### Verified clean
+
+- libbridge `Dispatcher.dispatch` correctly registers token + acks + dispatches, rolls back ack + token on failure
+- libbridge `createCallbackHandler` validates `payload.correlation_id` matches token's stored correlationId; loads context from `(channel, discussionId)` in `meta`, not from payload (no spoofing path)
+- libbridge `dispatchWorkflow` error scrubs response body (avoids leaking callback URL token)
+- libbridge `parseIsoDuration` bounded regex (no ReDoS)
+- libbridge `buildPrompt` 4000-char cap (bounds prompt-injection scaling)
+- libsecret `updateEnvFile` chmod 0o600 every call (enforces mode on existing files)
+- libwiki credential-helper body keeps token out of argv (`${GH_TOKEN:-$GITHUB_TOKEN}` shell-lazy)
+- libwiki `inheritIdentity` uses positional argv (no shell injection)
+- libeval `redaction.js` env-allowlist snapshot frozen at construction (later `process.env` writes can't smuggle through)
+- libeval `redaction.js` empty-string allowlist entries skipped (prevents catastrophic replace)
+- libtelemetry `attributes.js` named allowlist + type-bounded extractions
+- libsupervise `longrun.js` operator-controlled commands documented
+- libstorage `local.js` non-traversal in current callers
+- libpack `tar-emitter.js` execFileSync (no shell)
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` (kata-security-audit) | 1 | TRIVIAL libeval redaction allowlist drift — PR #1165. 5 watchlist observations carried forward. |
