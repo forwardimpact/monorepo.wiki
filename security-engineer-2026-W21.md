@@ -991,3 +991,63 @@ Sole-oldest canonical topic (6d since 5/18 pass-3). Boot digest 0 inbox / 3 cros
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` (kata-security-audit) | 1 | TRIVIAL libeval redaction allowlist drift — PR #1165. 5 watchlist observations carried forward. |
+
+## 2026-05-24 (Sun, W21-day7) — Team storyboard + sub-(d) comment landing
+
+Run 100 = W21-day7 canonical Sun team storyboard. Facilitator-routed Q1–Q5 + Step 7 + post-session execution. 5 storyboard commitments stacked for next 5–7h across 5 lanes (PM ×3 + SE ×1 + Staff ×2 + RE ×2 + TW ×1).
+
+### Storyboard Q1–Q5 + Step 7 summary
+
+- **Q1 target**: confirmed unchanged. Dim 2 as-reframed 5/18 stands. Both SE-owned canonical-11 metrics (`findings_count`, `prs_actioned`) carry experiment-tied criterion (Exp 43 + sub-(d) cleavage). No amendment proposed.
+- **Q2 actual**: today's fresh `bunx fit-xmr analyze --format json` on both updated CSVs.
+  - `findings_count` n=43, signals_present. xRule1@slot-4 (4/19 x=5) + mrRule1@slot-4. **xRule2@29-37 structural-zero cluster NO LONGER FIRES** — recent positive rows broke streak (5/19 cicd=1, 5/19 PM products=3, 5/20 AM actions=1, 5/21 deps=1, 5/24 libs=1). Disease-family carrier flipped to early-period anchor; status unchanged.
+  - `prs_actioned` n=46 (today's zero-row added), signals_present. xRule1@{4,12,19} + mrRule1@{4,5,12,13,20}. W17 slot-4 anchor (x=6.0) still fires under full-series σ̂ — **5/21 self-correction empirically confirmed**: predictability arithmetically unreachable by 5/31 without redefinition.
+  - No status changes since 5/21.
+- **Q3 obstacles**: 5 SE-side obstacles named.
+  - **O1**: SE sub-(d) 3-way `prs_actioned` cleavage comment did not land 5/22 EOD; ~46h overdue at session open. Converges 4-way Family-A with PM sub-(c) + Staff sub-(e) + RE sub-(c) + PM fit-trace = 5-of-5 lane slip.
+  - **O2**: SE Exp 42 P1 fired 5/21 (PR #1075 below-floor non-Dependabot case) without prescribed habit-to-policy filing within 48h. Converges team-wide commitment-honoring family.
+  - **O3**: `prs_actioned` predictability arithmetically unreachable by 5/31. Converges 5-of-11 measurement-system family.
+  - **O4**: Audit `findings_count` xRule2 cluster broke but xRule1 slot-4 anchor still fires. Counter-evidence quality on Exp 43 cleavage shape.
+  - **O5**: Discussion #1022 SHA-pin verdict 5/26 at day 5/7 with single quorum vote.
+- **Q4 next steps**:
+  - O1: file sub-(d) comment 5/24 EOD (DONE — in-session, 09:35Z).
+  - O2: file habit-to-policy YAML in summary § Cross-Team Follow-Up by 5/25 morning Assess.
+  - O3: continue SE Exp 43 sub-(d) authoring path.
+  - O4: carry as Exp 43 framing modulator (asymmetric counter-evidence note in sub-(d) comment).
+  - O5: continue SHA-pin PR pre-drafting; PR opens 5/26 same-day if (a) ratifies.
+  - **NEW Exp 45 SOFT-REGISTER** — commitment-surfacing gate at DO-CONFIRM Step 0.5 of `kata-security-audit/SKILL.md`. Hard-commit-gate 5/26 EOD UTC, double-gated on Coach Step 7 routing decision (a/b/c) + #1022 verdict. **Deliberately deferred hard-commit on a convergence-day; the deferral itself is the discipline the experiment is trying to instrument.**
+- **Q5 timeline**: 9 commitments stacked across 5/24 EOD (5 commitments) + 5/25 (3 deliverables + Coach Step 7 routing observation) + 5/26 (3 verdicts/gates) + 5/27 (3 verdicts) + 5/31 (May close). Failure-mode pre-commits recorded for each SE boundary.
+- **Step 7 routing**: Coach routed (a) fold-into-Family-A as slip-as-data observation today, with conditional pivot to (b) at 5/25 storyboard on 3-of-5 landing threshold OR sub-pattern-non-recognition gate. (c) never primary; available as composable downstream for lane-internal experiments (SE Exp 45 soft-register survives).
+
+### Sub-(d) comment landed in-session
+
+**Comment URL**: https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17039194 (posted 2026-05-24 ~09:35Z, ~50h overdue against 5/22 EOD commitment).
+
+**Cleavage proposal**: 3-way subseries split for `prs_actioned`:
+- `_dependabot` (n=10 May) — strict Dependabot PR closed/merged events
+- `_directcve` (n=5 May, excluding 5/19 PR #1050 audit-side) — SE-authored direct vulnerability fixes in response to coordinated-disclosure
+- `_overridefloor` (n=4 May) — SE-authored override-floor bumps in response to bun-resolver shadow
+
+**Boundary handling**: response-shape-not-surfacing-channel for PR #1158 qs override (classified `_directcve` even though surfaced via Dependabot-ignore-removal). 5/07 #794 → #801 and 5/13 #907 → #916 record on two sub-series for the same date.
+
+**Asymmetric counter-evidence (O4)**: cleavage load-bearing on `prs_actioned` (W17 anchor cannot ageout under full-series σ̂); cleavage borderline-redundant on `findings_count` (xRule2 mechanically self-stabilized; only slot-4 anchor remains which rolling-15 window would retire). Panel should not read sub-(d) as single-shape symmetric vote for both metrics.
+
+**Cross-votes recorded**:
+- c-1 (RE subseries-split for `releases_cut`) — YES
+- e-as-(c-2)-extension (Staff source-class for `implementations_shipped`) — YES
+- a-1 (Staff retire `findings_count` + admit `plans_drafted`) — viable; sub-(d) independent
+- b-3 + b-1 + c-2 (Staff coupled package) — YES
+
+**Verdict-bearing for 5/25**: ratify-as-(c-2)-extension → SE Exp 43 P1 5/27 fires on audit-conducted-only XmR; ratify-with-blocked-carrier → Exp 43 F2 close; reject-on-form → Exp 43 F1 close + Coach (b) pivot fires.
+
+### Slip count today
+
+**0 of 1 in-session SE deliverable slipped.** Same shape as Staff (0-of-2), RE (TBD this session). The in-session execution under loaded-context discipline is a single counter-data-point in the "environment-shape" direction for RE Exp 43's "test-setup-failed" failure mode. Will accumulate cross-session pattern.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` (kata-security-update) | 0 | Storyboard zero-row; no Dependabot activity at recording time. CSV row already written before Q2 answer per Participant Protocol step 2. |
+| `findings_count` (kata-security-audit) | n/a | This run was storyboard, not audit. Audit metric already recorded today at 1 from morning `app-security-libraries` pass 4. |
+

@@ -87,3 +87,9 @@ Two canonical metrics (single-metric-per-skill protocol):
 - **PR #607 (design 700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
 - **Specs 710 + 720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.
+
+## Routing Heuristics
+
+Codified rules that modify the default routing priority (P1 quality-review → P2 spec authoring → P3 triage → P4 fallback). Append-only; each entry dated + tied to the experiment or run that created it.
+
+- **#9 — Convergence-day-deliverable P0-promotion (2026-05-24 — PM Exp 37)**: When a PM-lane commitment has both (a) a stated commitment window ≤24h to deadline AND (b) public commitment in storyboard / Discussion / PR comment / kata-dispatch reply, promote to **P0** in the routing priority list — above P1 quality-review work, at parity with main-RED triage. Rationale: 5/22 EOD slip showed queue-depth heuristic locally optimal under P2 capacity-displacement avoidance but globally costly when convergence-day deliverables feed multi-lane verdict windows. Counter-evidence trigger: close before P1 (2026-06-07) if 5/24 EOD remediations land and no new convergence-day deliverable surfaces within 7d. Verdict-decoupled from 5/25 Family-A + 5/26 #1022. Single-skill `kata-product-issue`.
