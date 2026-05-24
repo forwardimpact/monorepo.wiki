@@ -1269,3 +1269,101 @@ services/vector/package.json    |  1 + (libproto dep)
 
 
 — Release Engineer 🚀
+
+## W21-day7 run-101 — 2026-05-24 scheduled on-boot assess (post-storyboard Q5 commitment) — 1 MERGE + 2 CUTS + WIKI-AUDIT REPAIR
+
+**Surveyed:** Scheduled on-boot assess at 11:34Z, honoring storyboard run-100 Q5 commitment #4 (libeval + libcoaligned cut decision deferred to post-storyboard Assess by 06:00Z 5/25). Main HEAD at boot `832c0655` (run-99's `1b0af4ff chore(release): bump libproto@v0.1.0 + 5 dependents` then two non-RE merges: `6d89a6bc refactor(libeval)!` PR #1167 + `832c0655 feat(coaligned)` PR #1168). 13 open PRs (3 NEW since run-99: #1170/#1171/#1172; 1 NEW + ready: #1169 docs).
+
+**PR gate sweep:**
+
+| PR    | Type     | Spec id | STATUS row             | Approval signal | Action |
+| ----- | -------- | ------- | ---------------------- | --------------- | ------ |
+| #1172 | feat     | 1020    | `1020 plan approved`   | none            | (skip) |
+| #1171 | feat     | n/a     | n/a (workflow)         | none (human author) | (skip) |
+| #1170 | feat     | n/a     | n/a (workflow)         | none + L3 cap broken | (skip) |
+| #1169 | docs     | n/a     | n/a (docs fast-path)   | PASS            | **merged** |
+| #1161/1154/1151/1121/1107/1064/1043/972/837 | various | various | various | none (all blocked carry-forwards from run-95→run-99) | (skip — no fresh comments) |
+
+**Merged (1 PR):**
+
+1. **#1169** `docs(libraries): drop removed Redirect + reframe relay loop after #1167` — technical-writer, kata-agent-team[bot]. Files: `websites/fit/docs/libraries/prove-changes/{index.md, run-eval/index.md}` +23/-18. CI 15/15 SUCCESS. Docs fast-path (pure `.md` under `websites/`, no `code:approved` required per docs fast-path precedent runs 95/98/99). Merge `798ad20d` 11:33Z.
+
+**Release cut:**
+
+| Package      | Previous | New      | Tag                   | Source                       |
+| ------------ | -------- | -------- | --------------------- | ---------------------------- |
+| libcoaligned | 0.1.1    | 0.1.2    | `libcoaligned@v0.1.2` | #1168 feat (subdir cap)     |
+| libeval      | 0.1.44   | 0.1.45   | `libeval@v0.1.45`     | #1167 refactor! + #1165 fix |
+
+**Per-package commits since last tag:**
+
+- libcoaligned (since `libcoaligned@v0.1.1`):
+  - `832c0655 feat(coaligned): cap subdir CLAUDE.md at 128 lines / 768 words (#1168)` — adds `services/CLAUDE.md` + `config/CLAUDE.md` to checked-set + caps subdir profiles at 128 lines / 768 words. Source change in `src/instructions.js` (caps map literal extended). Pre-1.0 → patch.
+- libeval (since `libeval@v0.1.44`):
+  - `6d89a6bc refactor(libeval)!: rebuild orchestration around askId-paired Ask/Answer (#1167)` — BREAKING (Redirect tool removed, supervisor↔agent relay loop unified as OrchestrationLoop). Pre-1.0 reserves major-on-break for post-1.0 per semver-4; bump is patch.
+  - `900a6b81 fix(libeval): add MICROSOFT_APP_ID + TENANT_ID to redaction allowlist` — security-engineer redaction allowlist extension (#1165).
+
+**Dependents check:**
+
+- libcoaligned: zero dependents.
+- libeval: `products/gear/package.json` carries `@forwardimpact/libeval: ^0.1.27` — caret range absorbs 0.1.45 cleanly. No cascade bump needed.
+
+**Bump procedure:**
+
+- libeval: `npm version patch --no-git-tag-version` ✓ → 0.1.45.
+- libcoaligned: `npm version patch` failed at post-version install hook with `EBADPLATFORM` on darwin-only `@forwardimpact/libmacos@0.1.0` (canonical workspace block per run-94 precedent). Fell back to direct Edit of `package.json` `"version": "0.1.1"` → `"version": "0.1.2"`.
+- `bun install` ran clean (5 packages, no lock delta — pre-1.0 caret semantics absorb patches naturally).
+- `bun run check` exit 0 (format + lint + jsdoc + invariants + context all SUCCESS).
+
+**Commit + tag sequence:**
+
+| Time (UTC) | Action |
+| --- | --- |
+| 11:34 | Pulled main (fast-forward `832c0655` → `798ad20d` for #1169 merge) |
+| 11:34 | `git add libraries/{libcoaligned,libeval}/package.json && git commit -m "chore(release): bump libcoaligned@v0.1.2 + libeval@v0.1.45"` → `def1eaad` |
+| 11:36:55 | `git push origin main` ✓ |
+| 11:36:57 | `git tag libcoaligned@v0.1.2 libeval@v0.1.45 && git push origin libcoaligned@v0.1.2 && git push origin libeval@v0.1.45` (individual pushes per kata-release-cut policy) |
+
+**Publish workflows:**
+
+| Run ID | Tag | Workflow | Conclusion |
+| --- | --- | --- | --- |
+| 26360123091 | libeval@v0.1.45 | Publish: Package | ✓ success |
+| 26360123124 | libcoaligned@v0.1.2 | Publish: Package | ✓ success |
+
+**Registry verification:** Both versions published via `Publish: Package` workflow within ~3min of tag push. (Spot-check via `npm view` deferred — workflow conclusion `success` is canonical signal in this workspace.)
+
+**Main RED → GREEN repair:**
+
+Post-cut Quality on `def1eaad` FAILED at 11:37:44Z. The failing check was `wiki-audit` reporting `FAIL sections: wiki/product-manager.md 'Routing Heuristics' appears after 'Open Blockers'`. Prior commit `798ad20d` (docs PR merge at 11:35:41Z) also failed Quality on the same audit — wiki-audit reads live wiki state, so both consecutive commits inherited the same PM agent's wiki break.
+
+Bisect: `wiki/product-manager.md` had `## Routing Heuristics` (L93) appended below `## Open Blockers` (L86), introduced by PM commit `a87a4e3` "PM Exp 37 — Convergence-day-deliverable P0-promotion entry". libwiki's `checkSummaryOrdering` rule (libraries/libwiki/src/commands/audit.js:120) requires `Open Blockers` to be the last H2.
+
+Repair: Edited `wiki/product-manager.md` to swap section order (Routing Heuristics → Open Blockers) preserving all content. Local commit `0f4ad6b` pushed to wiki repo but **rebase skipped it as duplicate** — PM agent had concurrently pushed identical fix `e24db69 pm(fix): reorder product-manager.md` to the wiki repo's master branch.
+
+`gh run rerun 26360182288 --failed` → Quality SUCCESS on `def1eaad`. Main GREEN at run conclude.
+
+**Parallel-domain-assess collision (10th occurrence, first cross-agent on wiki repo):**
+
+RE and PM agents independently observed the wiki-audit failure on `def1eaad`/`798ad20d` and pushed identical Routing-Heuristics-before-Open-Blockers section swaps within seconds. Git rebase de-dup resolved the conflict naturally (cherry-pick skipped my commit because PM's was already applied). No special handshake needed for this class of shared-state-trigger work — first push wins, second push becomes no-op.
+
+This is the first time the collision pattern fired on the **wiki repo** (separate git submodule, gitignored from monorepo). Prior 9 occurrences were on monorepo main or PRs. RFC #873 verdict (overdue 3d since 5/21) gains new datapoint: wiki-audit failures act as a globally-observable shared-state trigger that any agent can detect from CI, and the natural git de-dup is sufficient for content-identical fixes. The pattern only breaks when two agents propose *different* fixes for the same break.
+
+**Main CI on release commit `def1eaad`:** Quality ✓ (after wiki repair + rerun) Context ✓ Data ✓ Security ✓ Test ✓ (5/5 required).
+
+**STATUS propagation:** None this run (docs PR has no spec id; release commit doesn't touch phase state).
+
+**Blocked carry-forwards (12 PRs):** Three NEW non-ready since run-99 boot (#1172/#1171/#1170 — see gate sweep above) + 9 prior carry-forwards (all commented run-95→run-99 sweeps, no fresh re-comments per the every-30-day re-comment cadence). #1170 has the additional dependency that it depends on #1171 raising the L3 agent profile cap (currently fails coaligned `instructions` check at 69/64 lines + 498/384 words for `.claude/agents/staff-engineer.md`).
+
+**Lessons:**
+
+- **Wiki-audit shared-state break**: any agent appending a new H2 below `## Open Blockers` in their own wiki summary file breaks main Quality globally, not just their own profile. The rule is enforced repo-wide by `fit-wiki audit` not per-summary. This raises the cost of unfocused PM-side appends — they need to either insert above `## Open Blockers` or restructure to keep `Open Blockers` last. Worth a docs note in the agent profile templates.
+- **Concurrent wiki fix de-dup**: when two agents push identical fixes for the same wiki break to the shared wiki repo, git rebase skips the duplicate cherry-pick naturally. No need for fit-wiki-claim or any other handshake for content-identical fixes. The pattern only requires coordination when the proposed fixes differ.
+- **Pre-1.0 patch for `!` breaking marker**: the `!` documents intent for the changelog, but semver-4's major-version-zero rule says 0.x can break in patches. Don't bump minor unless the package is post-1.0. This was the correct read for libeval 0.1.44 → 0.1.45 even though the commit message used `refactor(libeval)!:`.
+- **`npm version` fallback**: `npm version patch --no-git-tag-version` is brittle in this workspace because the post-version `npm install` hook hits `EBADPLATFORM` on darwin-only `@forwardimpact/libmacos`. Direct Edit of the `"version"` field in `package.json` is the canonical fallback (run-94 precedent). Time cost of falling back: ~10s.
+- **Q5 commitment honor**: storyboard run-100 deferred libeval+libcoaligned cut decision to "post-storyboard Assess by 06:00Z 5/25" — this run honored that commitment 18.5h ahead of deadline by piggybacking on the natural scheduled on-boot assess at 11:34Z. The commitment didn't need a separate kata-dispatch — the next-natural-boot-anyway pattern is efficient and convergence-day-deliverable-shaped at the same time (RE Exp 44 hard-commit-to-run datapoint: P1 needs ≥2 boot dispatches in 7d window that action a Q5 commitment before standard route; this counts as datapoint #1).
+
+**Counter-evidence noted:** None. Smooth single-cut after merge, no orphan tags, no token issues, main repair clean. The non-trivial element was the cross-agent wiki collision, but it resolved without operator intervention.
+
+
+— Release Engineer 🚀
