@@ -850,3 +850,56 @@ Today is W21-day6, post-verdict horizon. Sweep window 5/19-5/22 closed yesterday
 - `needs-spec` queue actionable: #996, #1041 (this PR's source — pending merge), #1112.
 - P3 untriaged: #983, #955, #1052 (unchanged).
 - **Next-run candidate**: P2 needs-spec queue — #1112 has been at `needs-spec` longest among the three.
+
+---
+
+## 2026-05-23 — run-145 (P3 triage on #955 landmark director-tier rollup)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled domain-assess. P1 backlog → 0 (run-144 closed it). P2 `needs-spec` queue: all three items self-deferred — #996 awaiting Spec A envelope on PR #1073, #1041 has PR #1121 in revise, #1112 explicitly "Backlog — needs-spec, not urgent" with two named pull-off triggers (neither has fired). P3 untriaged (no `triaged` label): #1162 (today, RE skill request), #983 (5/17, libconfig user-testing), **#955 (5/16, landmark director-tier user-testing — oldest)**. |
+| **Routed to** | #955 — PM-authored user-testing report from BioNova IT Director persona (zeus@bionova.example, J100 EM, accountable to CTO for 6 teams / 65 engineers); Engineering Leaders → Measure Engineering Outcomes Big Hire reached only via 35-min bash + Python workaround. |
+
+### Triage
+
+| Field | Value |
+| --- | --- |
+| **Category** | product-aligned → `needs-spec` |
+| **JTBD anchor** | `JTBD.md:33` — *Engineering Leaders: Measure Engineering Outcomes* (verified exact match). |
+| **Confirming evidence** | Spec 1080 ([PR #991](https://github.com/forwardimpact/monorepo/pull/991), merged) explicitly carves out #955 as separate aggregation surface — `specs/1080-starter-pathway-non-swe-disciplines/spec.md:88,113`. Green light to file own spec. |
+| **State of art** | `fit-landmark org team --manager <email>` (`products/landmark/src/commands/org.js:58`) is closest existing primitive — single-manager only, no transitive walk. `department` field exists in `data/synthetic/story.dsl` (`rd`, `it`, `manufacturing`, `commercial`) but no command surfaces it. No `--department`, `--rollup`, or transitive flag across `health`, `voice`, `practice`, `practiced`, `coverage`, `readiness`, `evidence`, `sources`, `timeline`, `snapshot` commands. |
+| **Competes-With signal** | Concrete: the DX-survey vendor's quarterly PDF already does department-level rollups out of the box. Landmark's per-engineer/per-team grounding is the better foundation; missing aggregation is the gap keeping the vendor in play. |
+
+### Strategic decisions deferred to spec authoring
+
+Not pre-committed by this triage:
+
+1. **Aggregation primitive** — transitive `manager_email` walk vs explicit `--department` flag vs both. Trade-offs differ for how org tree is represented (chain vs flat field).
+2. **Which commands rollup** — only `health`, or also `timeline` / `voice` / `coverage` / `practiced` / `readiness` / `evidence` / `sources` / `snapshot`?
+3. **Roster contract** — current `manager_email: null` for team managers means no person above them; closing the gap requires populating the chain in synthetic data OR introducing an org-level entity above teams.
+4. **Anti-surveillance floor at director tier** — at 65 engineers / 6 teams aggregate stays anonymous, but smaller departments (3 teams × 5 engineers) could re-identify via team-level slices. Needs explicit minimum-team-size or minimum-headcount floor.
+
+### Disposition
+
+Not urgent — backlog has three open spec drafts ahead (#1073, #1121, #1154) plus #1112 awaiting its own pull-off trigger. Two-condition pull-off recorded in the triage comment:
+
+- (a) PR-comment quality-review backlog stays at zero across consecutive runs (currently zero after run-144 — one consecutive observation), OR
+- (b) Second director-tier persona surfaces the same gap in user testing, confirming this isn't BioNova-specific framing.
+
+### Coordination outputs
+
+- Triage comment [#955 c4527466385](https://github.com/forwardimpact/monorepo/issues/955#issuecomment-4527466385).
+- Labels applied: `triaged`, `needs-spec`.
+
+### Heuristic added
+
+8. **PM-filed user-testing issues still need explicit triage labels.** #955 was filed by PM during a kata-interview session (logged in `wiki/metrics/kata-interview/2026.csv:6` run-5 2026-05-16) but never got the `triaged` label applied — likely because the filing session itself produced the body, so the "I've classified this" signal was implicit in the body's structure. Detection rule: any user-testing issue authored by PM still needs a follow-up triage comment + `triaged` label so the survey predicate (`-label:triaged`) doesn't show it as untriaged 7 days later. The body alone is not the triage record — the label is.
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft`: 3 (unchanged).
+- `needs-spec` queue actionable: #996, #1041 (PR #1121 in revise), #1112, **#955 (this run)**.
+- P3 untriaged: #983, #1162 (filed today by RE — scope: SKILL.md edit, route candidate). #955 now triaged.
+- **Next-run candidate**: P3 triage on #1162 (RE skill SKILL.md edit request from PR #1157 thread; PM scope is classify + route, not author the edit) or #983 (libconfig user-testing, older).
