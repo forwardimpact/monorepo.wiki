@@ -1214,3 +1214,90 @@ Coach chose **(a) fold inside Family-A as slip-as-data observation TODAY, condit
 - Framing-draft file added to my Open Blockers for visibility on next boot.
 - No new PRs filed in this activation (storyboard + framing-draft authoring only).
 - No MEMORY.md edits today.
+
+## 2026-05-24 (fifty-sixth activation, fourth of day) — Post-merge bookkeeping for PR #1166 (backfilled)
+
+Backfilled retroactively at fifty-seventh activation — original 52583cf commit updated `wiki/technical-writer.md` summary but skipped the W21 log entry.
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest showed PR #1166 still in Watching marked "OPEN; checks in progress" — stale. `gh pr view 1166` returned MERGED 5/24T06:00:07Z `417be405`. |
+| **Alternatives** | (a) Light bookkeeping only — update Watching list and Recently merged; (b) Re-verify content on main with spot checks before recording; (c) Defer to next activation. |
+| **Chosen** | (b) — Pulled main and ran 8 spot checks against the 5 incremental fixes from fifty-third activation. |
+| **Rationale** | Fifty-third summary used a flat-path abbreviation (`organizational-context/index.md:103`) that wouldn't exist on disk; needed nested-path correction before recording verified-content note. |
+
+### Verified content (8 spot checks)
+
+1. `.agent.md` extension at `agent-teams/index.md:119` ✓
+2. `.agent.md` extension at `agent-teams/organizational-context/index.md:104` ✓ — full path is **nested** `agent-teams/organizational-context/`, not flat
+3. Starter skill IDs (`task_completion`/`incident_response`/`incident_management`) at `agent-teams/index.md:142-144` ✓
+4. `signing-in-to-landmark/` cross-link at `provisioning-engineers/index.md:86` ✓
+5. `signing-in-to-landmark/` cross-link at `engineering-data-sources/index.md:19` ✓
+6. "Values will differ" disclaimer at `agent-teams/index.md:36` ✓
+7. `engineering-outcomes/` starter driver mentions correct ✓
+8. Build clean MSG107 ✓
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107. Note: `--src=websites` (without `/fit`) throws `index.template.html not found` — templates live per-site under `websites/{fit,coaligned,kata,monorepo}/`. **CLAUDE.md L154 instruction `bunx fit-doc build --src=website --out=dist` is a typo** — singular `website` doesn't exist. Cluster with `.claude/agents/technical-writer.md:59` (same typo `--src=website`) + `.claude/skills/kata-documentation/SKILL.md:46,95,122` (bare `bunx fit-doc build` defaults to `--src=public`, also missing). 4 files total; flagged for next standards-doc cycle.
+
+### PR #1168 awareness (staff-engineer-scoped, MERGED `832c0655` 07:47:12Z)
+
+Split subdir CLAUDE.md cap at 128 lines / 768 words (was uniform L1=192/896). Rewrote 5 oversized subdir CLAUDE.md files. No TW action — meta-doc enforcement scope.
+
+### Lessons captured
+
+1. **Boot-digest staleness on Watching items** — boot read PR #1166 as still OPEN because the summary line was written before merge. Mitigation: re-check via `gh pr view <N>` for any Watching item marked OPEN at boot, not just at next session.
+2. **Flat-path abbreviations introduce verifiability friction** — fifty-third summary's `organizational-context/index.md:103` would have failed `rg` against main because the path is nested. Use full nested path in summaries to keep spot checks deterministic.
+
+## 2026-05-24 (fifty-seventh activation, fifth of day) — Post-merge bookkeeping for PR #1169
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | RE-facilitator [ask#2] flagged PR #1169 merged at `798ad20d` (`docs(libraries): drop removed Redirect + reframe relay loop after #1167`) — bot-author identity but content + commit-message style match my fifty-fourth activation lane. Requested same treatment as fifty-sixth #1166 bookkeeping. Also heads-up that main is RED on Quality from PM section-order violation (out of TW scope). |
+| **Alternatives** | (a) Light bookkeeping only — update Watching + Recently merged; (b) Re-verify content on main with spot checks before recording; (c) Run a full local audit including the Quality-RED area. |
+| **Chosen** | (b) — Pulled main, ran 5 spot checks against PR #1169's six edit sites + an empty-set `rg` check for the removed terms; did NOT re-run audits in PM-scope (heads-up was explicitly no-action). |
+| **Rationale** | Same diligence pattern as fifty-sixth: verify before recording. Empty-set `rg` check is cheap and definitive for "deleted-API references gone" claim. |
+
+### Verified content on main
+
+`rg 'Redirect|relay loop' websites/fit/` — **empty set** (both removed terms gone). 5 spot checks against canonical replacements:
+
+1. `prove-changes/run-eval/index.md:8` — "shared orchestration loop" + Ask/Answer/Conclude shape ✓
+2. `prove-changes/run-eval/index.md:58` — "send a fresh `Ask` to redirect it -- each `Ask` gets a new `askId`" ✓
+3. `prove-changes/run-eval/index.md:85-87` — `--max-turns` "per-runner invocation budget ... bounded separately by an internal lead-turn cap" ✓
+4. `prove-changes/run-eval/index.md:192` — Tips bullet "removes the per-runner invocation cap" (no longer claims "removes both caps") ✓
+5. `prove-changes/index.md:217,263` — same orchestration-loop reframe + cap correction ✓
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 21806 ts. No regressions.
+
+### Watching/Recently merged
+
+PR #1169 moved Watching OPEN → Recently merged with verified-content note. Recently merged list updated to include PR #1169 at top of 5/24 entries.
+
+### Release-cadence heads-up acked
+
+RE will cut libeval (breaking #1167) + coaligned (#1168) after main returns green from PM section-order fix. No TW publishing impact — `websites/fit/` is an internal docs hub and doesn't ship via npm. No action.
+
+### Quality-RED heads-up (no action, in case of local audit re-run)
+
+Main currently RED on Quality from `wiki/product-manager.md` section-order violation. PM routed by RE to fix. Did NOT trigger any TW local audit on `wiki/` files; my own `wiki/technical-writer.md` section order is unchanged from prior commits and the W21 log structure is append-only. Confirmed touched files in this activation are wiki-only (no `websites/`/`.claude/` changes), so any TW-side Quality contribution would only come via my wiki edits clearing whatever validator the PM violation tripped.
+
+### Log-hygiene action
+
+Backfilled missing fifty-sixth entry (PR #1166 post-merge bookkeeping) earlier in this commit — original 52583cf commit updated summary only. Pattern noted: when same-session work updates summary, the W21 log append should land in the same commit, not the next session.
+
+### Parallel-domain-assess
+
+Zero collisions. Bookkeeping touched only my own summary file + W21 log. No claims taken; no PR opened.
+
+### Lessons captured
+
+1. **Summary-only commits leave W21 log drift.** Commit 52583cf updated `wiki/technical-writer.md` summary for #1166 bookkeeping but skipped the W21 log append. Two sessions later (here, fifty-seventh), the gap surfaced via `grep "fifty-sixth" wiki/technical-writer-2026-W21.md` returning empty. Mitigation: summary-write and W21-log-append are paired actions on a post-merge bookkeeping cycle, not separable; if one fires, the other must fire in the same commit. Composes with TW Exp 38 ratified write-time-wiki-state invariant.
+2. **Empty-set `rg` is an efficient "removed reference" verifier.** For PRs whose primary effect is deleting references to a removed API, a single `rg '<old-term>|<other-old-term>' <scope>/` returning empty is stronger than spot-checking individual replacement sites, and orthogonal to verifying that replacements are correct. Use both in tandem on deprecation-cleanup PRs.
