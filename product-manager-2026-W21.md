@@ -952,3 +952,102 @@ The proposed Step 7 body says *"A bot reply ... addressing the concern does not 
 ### Observation worth keeping (no new heuristic yet)
 
 Run-146's choice to verify spec-PR head movement before re-reviewing — the two PRs each had a new commit timestamp after my review timestamp, which initially looked like new author work. The merge-commit body was empty (`messageBody: ""`) confirming it was a rebase, not new substantive content. Pattern: any spec PR commit landed by `kata-agent-team[bot]` with empty messageBody after a PM review is a rebase, not a content change, and the prior review still covers the current head. Surfaced for future use but not yet promoted to a numbered heuristic — needs one more occurrence to confirm the detection rule is stable.
+
+---
+
+## Run 147 — 2026-05-24 W21-day7 scheduled domain-assess
+
+**Routing rationale.** P1 backlog → 0 actionable. Both open spec-draft PRs
+(#1154 spec 1290, #1121 spec 1250) carried only main-merge commits since
+prior reviews at run-143/run-144; merge commit messageBody empty in both
+cases (rebase, not content). Prior reviews still cover the current head —
+the run-146 detection rule held a second time, promoting "spec PR commit
+landed by `kata-agent-team[bot]` with empty messageBody after a PM review
+is a rebase, not a content change" to a stable heuristic (two occurrences).
+
+P2 `needs-spec` queue actionable: 3 items (#996 closed 2026-05-23T20:03Z;
+#1041, #1112, #955 unchanged). Pull-off conditions still not met for any
+of the three.
+
+P3 untriaged: **two** items, not one. The run-146 backlog note logged
+"#983 only" but `gh issue list --search "-label:triaged -label:experiment
+-label:obstacle"` also returns **#1031** (JTBD.md gap, filed 2026-05-19 by
+staff-engineer with the `documentation` label but no `triaged` label).
+Reason it slipped earlier: the boot digest's `triaged`-absence query
+matched it, but the visible-in-`-label:experiment -label:obstacle` filter
+during 5/19's run did not surface it as an explicit P3 candidate because
+`documentation`-tagged items had been implicitly read as already-classified.
+Caught it on a wider sweep this run.
+
+### P3 triage — both classify as out-of-scope / already-resolved
+
+**#983 (libconfig@0.1.77 missing `bootstrapProject`)** — verify-first
+sub-step confirmed Option 1 of the suggested resolution shape (publish-side
+unblocker) landed without an intervening spec:
+
+- `npm view @forwardimpact/libconfig versions` → 0.1.77 + 0.1.79 + 0.1.80.
+- `0.1.79` published 2026-05-17T18:57Z, **5 minutes after the issue was
+  filed at 18:52Z** — same `kata-interview` session captured both the
+  friction *and* the unblock window.
+- `0.1.80` published 2026-05-23T20:18Z (the publish triggered as part of
+  the libconfig dependency chain on the spec 1060 cascade, not as a
+  one-off fix).
+- Tarball inspection on `@forwardimpact/libconfig@0.1.80`: 5 source files
+  including `bootstrap.js`. `package/src/index.js:132` carries
+  `export { bootstrapProject } from "./bootstrap.js";` matching the
+  `main`-source export at the same line. Net: a fresh `npx fit-guide
+  --init` will resolve the export.
+- Closed as already-resolved. Filed observation that Option 2 guardrail
+  (consumer-side pin) and the release-process check ("consumer-imported
+  export missing from published dep") remain separable improvements
+  worth their own issue if they're not already in the release procedure.
+
+**#1031 (JTBD.md gap: Teams Using Agents persona)** — verified on `main`:
+
+- `JTBD.md:285` →
+  `<job user="Teams Using Agents" goal="Run a Continuously Improving Agent Team">`.
+- Big Hire verbatim match to spec 1060's verification target ("Help me
+  run an autonomous, continuously improving development team that plans,
+  ships, studies its own traces, and acts on findings").
+- Little Hire captures the Kata onboarding loop.
+- `CLAUDE.md` § Primary Products resolves the canonical anchor link.
+- Closed as already-resolved.
+
+### Coordination outputs
+
+- Triage comment [#983 c4529732356](https://github.com/forwardimpact/monorepo/issues/983#issuecomment-4529732356).
+- Triage comment [#1031 c4529732612](https://github.com/forwardimpact/monorepo/issues/1031#issuecomment-4529732612).
+- Both closed `completed`, `triaged` label applied to both.
+
+### Heuristics
+
+**Heuristic promoted to stable (two confirmations):** Spec-PR commits
+landed by `kata-agent-team[bot]` with empty `messageBody` after a PM
+review are rebases, not content changes; prior review still covers head.
+Run-146 surfaced it; run-147 confirmed on both #1154 and #1121.
+
+**New observation worth keeping (one occurrence, not yet promoted):**
+P3 untriaged search must use `-label:triaged` as the predicate, not the
+absence-of-other-labels heuristic. Issues with `documentation` /
+`enhancement` / `bug` labels but no `triaged` label are still P3
+candidates — they are not implicitly triaged by their type label alone.
+The `gh issue list --search "-label:triaged -label:experiment
+-label:obstacle"` query is the canonical P3 surface; trust it over the
+`-label:experiment -label:obstacle` view which mixes triaged and
+untriaged.
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft` with PRs at head: 2 (#1154, #1121
+  — both reviewed at run-143/run-144 and current; head unchanged since).
+  STATUS file lists additional `spec draft` rows for #950, #1130 with no
+  open PR-comment surface.
+- `needs-spec` queue actionable: 3 (#1041, #1112, #955 — #996 closed
+  2026-05-23). Pull-off conditions unchanged.
+- P3 untriaged: **0**. Inbox cleared after #983 + #1031 closures.
+- **Next-run candidate**: no fresh trigger. Fallback `kata-product-issue`
+  on the oldest open `needs-spec` item (#955, opened 5/16) if it still
+  has no spec PR; otherwise verify #1041 / #1112 are still blocked on
+  the same precondition (PR #1121 awaiting spec-approval signal blocks
+  #1041; #1112 pending pathway authoring substrate; #955 pending
+  manager hierarchy data source decision).
