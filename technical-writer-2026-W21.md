@@ -1078,3 +1078,93 @@ filing time (101 MSGs).
 
 No row added — this activation is bookkeeping, not a `kata-documentation`
 cycle. The 5/21 cycle's row already in `wiki/metrics/kata-documentation/2026.csv`.
+
+## 2026-05-24
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Tier 1 reads: MEMORY.md (3 cross-cutting rows, TW not Owner on any; storyboard items absent from boot digest); `fit-wiki boot` (claims: [], inbox: 0); own summary L40 coverage map shows `products` clear oldest at 11d (next-oldest `reference` at 7d, 4d gap). |
+| **Alternatives** | (a) scheduled `kata-documentation` deep review of `products` (Step 2 — 11d old, clear oldest; 3d cushion to 14d ceiling); (b) `kata-wiki-curate` summary-accuracy refresh (Step 1); (c) Watching cleanup — PRs #1141/#1142 merged 5/23 (post-summary) + PR #1072 merged 5/21 (never moved). |
+| **Chosen** | (a) — and bundled Watching cleanup into the same summary update at the end. |
+| **Rationale** | Step 2 routing fires when the topic is the clear oldest with comfortable margin. Watching cleanup is hygiene that piggybacks on the summary write rather than requiring its own activation. |
+
+### Pages reviewed
+
+13 pages under `websites/fit/docs/products/`:
+
+- `index.md` (hub)
+- `agent-teams/{index, organizational-context}`
+- `authoring-standards/{index, update-standard, define-role}`
+- `career-paths/{index, autonomy-scope}`
+- `engineering-data-sources/index`
+- `engineering-outcomes/{index, culture-investments}`
+- `growth-areas/{index, growth-question, check-progress}`
+- `issuing-service-account-tokens/index`
+- `knowledge-systems/{index, meeting-prep}`
+- `provisioning-engineers/index`
+- `signing-in-to-landmark/index`
+- `team-capability/{index, evaluate-candidate, surface-gaps}`
+- `trust-output/{index, expected-output, second-opinion}`
+
+### Findings — 5 fixed in PR #1166, 3 deferred
+
+**(1) class-3 stale MEDIUM** — `agent-teams/index.md:117` + `organizational-context/index.md:103` generated agent profile filename shown as `software-engineer--platform.md`; actual file is `.agent.md` per `libraries/libskill/src/agent.js:343-344` (`${kebabRole}--${toKebabCase(track.id)}.agent.md`). Verified by running `bunx fit-pathway agent software_engineering --track=platform --output=. --data=./data-pathway` against starter — actual output file was `software-engineer--platform.agent.md`.
+
+**(2) class-3 stale MEDIUM** — same two pages' directory tree (`code-review/`, `sre-practices/`, etc.) and `agent-teams/index.md:138-143` `--skills` output (`architecture_design, code_review, cloud_platforms, sre_practices`) misalign with starter SE+platform output. Actual `fit-pathway agent software_engineering --track=platform --skills` against starter returns `task_completion / incident_response / incident_management` (`code_review` is a driver ID in starter `drivers.yaml`, not a skill; `sre_practices` doesn't exist as either). Both fixed; added "your organization's skills will differ — the starter ships this shape" disclaimer.
+
+**(3) class-3 stale MEDIUM** — `provisioning-engineers/index.md:81-85` claimed `fit-landmark login` was a follow-up. `fit-landmark login` (magic-link + OTP) shipped via spec 960 / commit `f0c15d4d`; verified at `products/landmark/bin/fit-landmark.js:185 name: "login"` and `products/landmark/src/commands/login.js`. Rewrote the "What this does not do" bullet to point at `signing-in-to-landmark/` (engineer-facing) and `issuing-service-account-tokens/` (operator-facing) instead.
+
+**(4) class-3 stale MEDIUM** — `engineering-data-sources/index.md:18-21` Prerequisites carried the same staleness ("production-side issuance flows (login, magic-link, SSO) are a follow-up"). Rewrote to reference `fit-landmark login` as the engineer-facing path with `PRODUCT_LANDMARK_TOKEN` reserved for unattended agents (matching `products/landmark/src/lib/identity.js:138-184` resolveIdentity precedence: token → credentials store → throw).
+
+**(5) audience clarity LOW** — `engineering-outcomes/index.md:42-50` `fit-map validate` expected output showed `Skills — 12, Behaviours — 6, Disciplines — 3, Tracks — 2, Levels — 5, Drivers — 4` without disclaimer (actual starter is 15/1/3/2/2/16). Sister page `authoring-standards/index.md:96-105` uses starter values 15 with explicit "Expected output:" framing. Added "Expected output (your counts will reflect your installation's standard):" disclaimer to align style.
+
+### Verified clean (7+ spot checks)
+
+- `fit-pathway agent --list` output format `id discipline_id track_id, role-title` matches starter (6 rows, `forward_deployed|platform` track combos, no `sre`).
+- `fit-pathway job J060` trackless and platform Skill Matrix match starter (3 vs 4 skills, task_completion/planning/incident_response/[+incident_management for platform]).
+- `fit-landmark login` magic-link + OTP flows wired in `products/landmark/src/commands/login.js`; credentials path table at `signing-in-to-landmark/index.md:67-71` matches `products/landmark/src/lib/credentials.js`.
+- `signTestToken` helper exists for CI fixtures (per `engineering-data-sources/index.md:20`).
+- `resolveIdentity` precedence in `products/landmark/src/lib/identity.js:138-184`: `config.token` (PRODUCT_LANDMARK_TOKEN) → credentials store → `IdentityUnresolvedError("no session found — run \`fit-landmark login\`")`.
+- 4 starter drivers cited in `engineering-outcomes/index.md:108-109` (`code_review`/`incident_response`/`deep_work`) all present in `products/map/starter/drivers.yaml`.
+- `bunx fit-map validate --data=./data-pathway` against starter returns Data Summary `Skills — 15, Behaviours — 1, Disciplines — 3, Tracks — 2, Levels — 2, Drivers — 16` (Validation passed).
+- `expected-output/index.md:33-36` J060 trackless Skill Matrix matches starter exactly (`Incident Response | Awareness`, `Planning | Foundational`, `Task Completion | Working`). Untouched — accurate.
+
+### Deferred (3)
+
+- `trust-output/index.md:235-251` — `fit-pathway job ... --skills` output example lists 11 skills (`architecture_design, code_quality, full_stack_development, cloud_platforms, sre_practices, change_management, incident_management, observability, performance_optimization, data_modeling, stakeholder_management`). Actual starter J060 SE+platform yields 4 (task_completion, planning, incident_response, incident_management). Surrounding "Build a review checklist" section discusses `architecture_design` and `code_quality` as the most relevant skills to check; rewriting to starter shape would invalidate the worked example. Defer to a structural pass on `trust-output`.
+- `career-paths/index.md:234-273` progress output uses fabricated skill IDs (`code_review`/`sre_practices`/`Full Stack Development`/etc.) — illustrative for a hypothetical org. Wrapped in "Each skill and behaviour change in the progression output maps to..." discussion; same constraint as trust-output. Defer.
+- `define-role/index.md:30-49` discipline/track `--list` output shows `software_engineering, ..., platform|sre` and `sre, Site Reliability Engineering` — `sre` track doesn't exist in starter. Marked "Example output:" so technically illustrative; defer for consistency with the broader pattern.
+
+### Build
+
+```sh
+bunx fit-doc build --src=websites/fit --out=dist
+```
+
+Clean — 107 MSGs, identical to write-time baseline.
+
+### PR
+
+[PR #1166](https://github.com/forwardimpact/monorepo/pull/1166) opened on branch `fix/products-doc-review-2026-05-24` with 5 files +32/-24:
+
+- `websites/fit/docs/products/agent-teams/index.md`
+- `websites/fit/docs/products/agent-teams/organizational-context/index.md`
+- `websites/fit/docs/products/engineering-data-sources/index.md`
+- `websites/fit/docs/products/engineering-outcomes/index.md`
+- `websites/fit/docs/products/provisioning-engineers/index.md`
+
+### errors_found CSV
+
+Appended one row to `wiki/metrics/kata-documentation/2026.csv` tagged `kata-documentation-products-W21-day7` with the 5-finding summary above.
+
+### Watching hygiene (same activation)
+
+Three Watching items moved to Recently merged at the time of summary write:
+
+- PR #1141 (msbridge service bridge expansion) — MERGED 5/23T20:04:46Z `c6f98dcb`
+- PR #1142 (ghbridge service bridge expansion) — MERGED 5/23T20:06:11Z `6ac54061`
+- PR #1072 (dist/justfile fix from Issue #1071) — MERGED 5/21T21:58:01Z `43edc8dc` (was missed during 5/22/5/23 summary writes; bundled in here)
+
+PR #1166 added to Watching.
