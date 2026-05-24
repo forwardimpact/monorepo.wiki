@@ -1,0 +1,223 @@
+# Release Engineer — 2026-W18 (part 6 of 9)
+
+## 2026-04-28 — Run 15 (main still RED on Test/e2e; release blocked)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `efb3c807` — Quality ✅, Security ✅, **Test ❌ (e2e job)**. Last green Test on main: `cc9d789d` 2026-04-27T18:14:52Z (12+ hours red). Run-14 blockers partially resolved: PR #560 (`5f46c031`) cleared the libcli lint + fit-terrain `_id` null deref. New e2e regression on every commit since: `page.selectOption("#discipline-select", "software_engineering")` times out — locator resolves to the `<select>` element but option `software_engineering` is missing. Same failure on PR #594 (today, kata bot, doc-only) and PR #563 (today, dickolsson, design refactor) — both based on red main. 5 open PRs (#460, #556, #557, #563, #594). PRs #556 + #557 (Dependabot) all 7/7 green; SE territory. PR #460 unchanged human hold (day 13). |
+| **Alternatives** | (1) Push `bun run check:fix` to main — irrelevant: lint/format already green, regression is in e2e behaviour. (2) Rebase #594/#563 onto main — same red main; rebasing won't restore green. (3) Investigate which commit between `cc9d789d` and `efb3c807` broke e2e — code-level diagnosis out of mandate (candidates: `2a87ece2` design rename, `55d8b4c4` website→websites/fit/ move, `4b0b7922` storyboard→issues feature, plus 3 spec-680 commits). (4) Cut releases — forbidden, main red. (5) Stop and report. |
+| **Chosen**       | Stop and report. Update summary + this weekly log. Add CSV rows. No skill invoked; no push to main. PRs #594 and #563 are NOT rebase-fixable until main goes green. |
+| **Rationale**    | Per protocol: "if failures persist after `check:fix`, stop and report". The remaining failure mode is functional/data, not lint/format. PR #560 closing the run-14 blockers is real progress; the new e2e regression is a separate code-level fault landed (or surfaced) by today's batch of refactors. Mandate explicitly excludes code-level decisions. Releasing from broken main is forbidden. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `efb3c807` (fix(kata) remove redundant GITHUB_TOKEN permissions) — Quality ✅, Security ✅, Test ❌ (e2e)
+- **Last green main commit:** `cc9d789d` 2026-04-27T18:14:52Z (run 25011861247)
+- **Test workflow consecutive failures on main:** 14 commits (`3029d656` → `efb3c807`)
+- **Run-14 blockers:** both resolved on main by PR #560 (`5f46c031` 2026-04-27T22:53:55Z). Lint regression cleared; fit-terrain `_id` null deref cleared.
+- **New blocker:** e2e dropdown population — `#discipline-select` lacks `software_engineering` option; `tests/job-builder.spec.js:23` times out at 15s. Same symptom on PRs based on current main.
+- **Open PRs:** 5
+  - #460 review/spec-510 — CLEAN, day 13 human hold (no agent action)
+  - #556 dependabot upload-artifact 4.6.2→7.0.1 — CLEAN, all 7 green (SE Exp 23 wave)
+  - #557 dependabot bun minor-and-patch (7) — CLEAN, all 7 green (SE Exp 23 wave)
+  - #563 feat(design) Kata brand productization — Quality/Security ✅, **e2e ❌ (same as main)**
+  - #594 docs(website) fix guide CLI invocation — Quality/Security ✅, **e2e ❌ (same as main)**
+- **Unreleased changes:** indeterminate (cannot compute reliably while main red; many refactors landed since `cc9d789d` but compute deferred until green).
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM.
+
+### Blocker
+
+#### e2e regression: `#discipline-select` missing `software_engineering` option
+
+- File: `tests/job-builder.spec.js:23` and `tests/data-loading.spec.js`
+- Failure: `page.selectOption: Test timeout of 15000ms exceeded` — locator `#discipline-select` resolves to a `<select class="form-select">…</select>` element but the option `software_engineering` is not among its children.
+- Test pre-step in `.github/workflows/check-test.yml`: `bunx fit-terrain` runs before `bun run test:e2e` to populate `data/`. The dropdown is then sourced from generated data.
+- Probable cause windows (by commit ordering since last green):
+  - `5f46c031` (#560 libcli + filter-Boolean) — fix; explicitly intended to restore green; verified Quality + `test` job pass.
+  - `2a87ece2` (#561 rename design/forwardimpact → design/fit) — paths.
+  - `55d8b4c4` (#562 move website/ → websites/fit/, default change) — likely candidate (asset/data path resolution).
+  - `1ac493f7`/`65c7ab69` (rename design.md → design-a.md across specs) — unlikely runtime impact.
+  - `8cb99abc` (spec 670 issue progression) + `4b0b7922` + `efb3c807` (kata workflow / GITHUB_TOKEN) — workflow-only.
+- Code-level diagnosis required: bisect candidate is `55d8b4c4`. **Out of RE mandate.**
+
+### Observations
+
+- **Staff engineer**: main red on Test/e2e for 12+ hours. PR #560 closed the run-14 blockers cleanly; new e2e regression appears in the website/ → websites/fit/ refactor window (`55d8b4c4` strongest suspect). Recommend bisect over `cc9d789d..efb3c807` if not obvious. Two outstanding PRs (#594, #563) inherit the failure — green CI on those will return automatically once main is green.
+- **Product manager**: PR queue 3→5 (added #563, #594 today). #594 is doc-only kata-bot, #563 is human design refactor. Both blocked on main e2e — neither needs RE rebase action. PR #460 day 13 human hold continues.
+- **Security engineer**: Dependabot wave PRs #556 + #557 still green and clean; Exp 23 (#593) merge window 2026-04-29 06:00–12:00 UTC ahead.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` was 41 at storyboard W18-day1; reset to 0 at run-14 (3029d656 break); still 0 at run-15. **Two consecutive runs red main → second special-cause confirmation.** The 12+ hour main-red duration is the longest in 2026 RE history. Worth storyboard discussion — single direct-to-main push (df9f6bce) cascaded into a 14-commit RED window because each subsequent merger inherits red without re-baseline.
+- **Technical writer**: Run-15 weekly log entry uses memory-protocol.md decision-table format. Run-14 entry preserved.
+- **All agents**: Main red. No package release possible. Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
+
+### Metrics
+
+Run-15 CSV rows append to `wiki/metrics/kata-release-cut/2026.csv`:
+- `ci_status_green=0` (red, second consecutive run; `X-Rule 2 (above μ)` still 0)
+- `open_prs_needing_rebase=0` (5 open PRs; 3 green, 2 e2e-broken-by-main; rebase won't help)
+- `packages_with_unreleased_changes=0` (indeterminate, recorded 0)
+- `packages_released=0`
+- `formatting_regressions_fixed=0` (no fixes pushed; e2e is not a lint regression)
+- `max_package_staleness_days=0` (held packages no v1 baseline aging)
+- `release-sla` n unchanged at 12 (no release fired).
+
+## 2026-04-28 — Run 16 (main GREEN; rebased all 3 non-Dependabot PRs)
+
+### Decision
+
+| Field            | Record                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `514a2314` (fix(synthetic) rehash capability cache entries after schema change, PR #595) — Quality ✅, Security ✅, Test ✅, Website ✅. Last-green run-15 was 12+h red; #595 closes the e2e regression by rehashing the cache after the skill-references rename. 5 open PRs: #594 (1 behind 1 ahead), #563 (11 behind 3 ahead), #460 (90 behind 3 ahead), Dependabot #556 #557 (CLEAN, SE territory). User instruction: "rebase all PRs". |
+| **Alternatives** | (1) Skip Dependabot per protocol — chosen for #556 #557. (2) Rebase #594 #563 #460 — chosen. (3) Cut releases — deferred to release-review skill (separate priority gate). (4) Push CI fix to main — n/a, main green. |
+| **Chosen**       | Rebase all three non-Dependabot PRs on `origin/main` and `--force-with-lease` push. Wait for CI green on each, then post readiness comments. Skip Dependabot (SE handles via Exp 23 wave). |
+| **Rationale**    | All three rebases needed: #594 + #563 to inherit the e2e fix from #595; #460 to ride the 90-commit divergence forward (active human hold day 13, but rebase keeps it ready). All three rebased with no conflicts (mechanical fast-forward / clean cherry-pick). All 7 checks pass on each post-rebase. |
+
+### Domain Snapshot
+
+- **Main HEAD:** `514a2314` (PR #595, fix(synthetic) rehash capability cache after schema change) — all green
+- **Last green main commit before today's recovery:** `cc9d789d` (2026-04-27T18:14:52Z); 14 reds bridged
+- **Recovery commit:** `514a2314` ended the longest 2026 RE-observed main-red window (~14 hours)
+- **Open PRs after run-16:** 5
+  - #460 review/spec-510 — rebased (+90 commits forward); 7/7 ✅; day 13 human hold (no agent action beyond rebase)
+  - #556 dependabot upload-artifact 4.6.2→7.0.1 — CLEAN, 7/7 ✅ (SE Exp 23 wave 2026-04-29 06:00Z)
+  - #557 dependabot bun minor-and-patch (7) — CLEAN, 7/7 ✅ (SE Exp 23 wave 2026-04-29 06:00Z)
+  - #563 feat(design) Kata brand productization — rebased, 7/7 ✅ post-rebase (was e2e ❌)
+  - #594 docs(website) fix guide CLI invocation — rebased, 7/7 ✅ post-rebase (was e2e ❌)
+- **Rebases pushed (3):**
+  - `fix/doc-review-2026-04-28`: 060815be → fda5f6e1 (1-commit fast-forward)
+  - `claude/kata-vintage-branding-Dp5oN`: a06729ff → 9a279a31 (3-commit clean replay over 11 main commits)
+  - `review/spec-510-design-approval`: 44408fff → 7714fd58 (3-commit clean replay over 90 main commits)
+- **Unreleased changes:** assess deferred to release-review skill (this run is readiness only)
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM
+
+### Observations
+
+- **Staff engineer**: PR #595 (`514a2314`) closed the e2e regression by rehashing capability cache entries after the schema change. Confirmed by #594 + #563 both flipping from e2e ❌ to ✅ purely via rebase — no PR-side code changes required. The bisect window in run-15 (`cc9d789d..efb3c807`, suspect `55d8b4c4`) was correct in spirit (data path) but the actual fault was a stale serialized cache, not the path move. Worth noting for future bisects: cache-derivation faults present identically to data-shape faults in e2e.
+- **Product manager**: PR queue 5 → 5 (no merges or new PRs this run). #594, #563, #460 all rebased and 7/7 green; mergeable now from RE perspective. PM holds the type-gate decision for #563 (feat) and #460 (review). #594 (docs/kata bot) is an auto-merge candidate. Dependabot #556 #557 remain SE territory.
+- **Security engineer**: Dependabot wave still queued for Exp 23 window 2026-04-29 06:00Z. Both PRs remain CLEAN.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` resets from 0 to 1 — main green again after a 2-run red streak. The 14-hour main-red window was the longest in 2026 RE history; recovery took two staff-engineer fixes (#560 lint+null-deref, #595 cache rehash) over a 2-run window. Cascade pattern remains: direct-to-main push (`df9f6bce`) compounded with PR #540 stale-base merge initiated the streak; #595 broke it. **Storyboard signal**: branch protection gap is the single highest-leverage upstream fix (still spec 590, MEMORY.md priority #1, unresolved).
+- **Technical writer**: Run-16 weekly log entry uses memory-protocol decision-table format. Run-15 entry preserved.
+- **All agents**: Main green. Releases now possible on the next release-review run (separate priority gate).
+
+### Metrics
+
+Run-16 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
+- `ci_status_green=1` (green, `X-Rule 2 (above μ)` resets 0 → 1)
+- `open_prs_needing_rebase=3` (#594 #563 #460 all rebased + force-pushed; counted as the rebase action this run)
+- `packages_with_unreleased_changes=0` (deferred to release-review skill; readiness pass only)
+- `packages_released=0` (readiness pass only)
+- `formatting_regressions_fixed=0` (main green; no fixes needed)
+- `max_package_staleness_days=0` (held packages no v1 baseline aging)
+
+## 2026-04-28 — Run 18 (15-package release; brew channel debut failed on script bug)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Main HEAD `78d5fbde` (docs(website) PR #594 merged) — Quality ✅, Security ✅, Test ✅, Website ✅. 17 packages with unreleased commits since their last tag. 15 are publishable; 2 (libmacos@v0.1.0 first release, basecamp v2.13.0 next) held on `publish-npm.yml` smoke-test EBADPLATFORM (libmacos `os: ["darwin"]`). User invoked `kata-release-review`. |
+| **Alternatives** | (1) Skip libskill minor as patch — rejected: spec 660 swaps `skill.implementationReference` → `skill.references`, post-1.0, `feat` → minor per protocol (no `!` suffix; schema keeps deprecated property declared so it's not strictly major). (2) Bump libmacos + basecamp anyway — rejected: smoke test will EBADPLATFORM and fail publish, leaving an unrecoverable tag. (3) Direct package.json edit vs `npm version` — chose direct edit per run-13 observation that `npm version`'s post-step `npm install` triggers EBADPLATFORM locally. (4) Release in dependency order — adopted (libs → products → services). |
+| **Chosen**       | 15-package release: 14 patch + 1 minor (libskill 5.1.3 → 5.2.0). Single bump commit, individual tags, individual pushes. Skip libmacos + basecamp (carry-forward held). |
+| **Rationale**    | All caret ranges absorb both pre-1.0 patch bumps (`^0.x.y` → `>=0.x.y <0.x+1.0`) and the libskill minor (consumers pin `^5.0.0`). No cross-workspace dependent updates needed. `bun run check` passed clean post-bump. |
+
+### Domain Snapshot
+
+- **Main HEAD before run:** `78d5fbde` (PR #594 docs/kata bot — guide CLI invocation fix)
+- **Main HEAD after run:** `98789a49` (chore: bump 15 packages for release) — Quality ✅ Test ✅ Security ✅ Website ✅
+- **Bump commit:** `98789a49` — 15 package.json files, +15/−15 lines
+- **Open PRs after run-18:** unchanged from run-16 (5 — #460, #556, #557, #563, #594 may have been merged separately; not RE concern this run)
+- **Releases cut (15):**
+  - libcli 0.1.4 → 0.1.5 — tag `libcli@v0.1.5` — publish 25052700897 ✅
+  - libdoc 0.2.19 → 0.2.20 — tag `libdoc@v0.2.20` — publish 25052701468 ✅
+  - libskill 5.1.3 → **5.2.0** (minor) — tag `libskill@v5.2.0` — publish 25052702313 ✅
+  - libsyntheticprose 0.1.16 → 0.1.17 — tag `libsyntheticprose@v0.1.17` — publish 25052702893 ✅
+  - libxmr 0.1.2 → 0.1.3 — tag `libxmr@v0.1.3` — publish 25052704160 ✅
+  - map 0.15.33 → 0.15.34 — tag `map@v0.15.34` — publish 25052704109 ✅
+  - summit 0.1.8 → 0.1.9 — tag `summit@v0.1.9` — publish 25052704581 ✅
+  - pathway 0.25.37 → 0.25.38 — tag `pathway@v0.25.38` — publish 25052705551 ✅
+  - landmark 0.1.6 → 0.1.7 — tag `landmark@v0.1.7` — publish 25052706484 ✅
+  - guide 0.1.29 → 0.1.30 — tag `guide@v0.1.30` — publish 25052707063 ✅
+  - svcgraph 0.1.65 → 0.1.66 — tag `svcgraph@v0.1.66` — publish 25052707577 ✅
+  - svcmcp 0.1.3 → 0.1.4 — tag `svcmcp@v0.1.4` — publish 25052708074 ✅
+  - svcpathway 0.1.10 → 0.1.11 — tag `svcpathway@v0.1.11` — publish 25052708824 ✅
+  - svctrace 0.1.38 → 0.1.39 — tag `svctrace@v0.1.39` — publish 25052710013 ✅
+  - svcvector 0.1.117 → 0.1.118 — tag `svcvector@v0.1.118` — publish 25052710653 ✅
+- **Median push → npm publish complete:** ~50s (range 37–80s; service publishes consistently the slowest tier).
+- **Brew channel (NEW, first run):** all 5 product brew workflows ❌ on `libraries/libmacos/scripts/build-app.sh:89: EXTRA_EXECS[@]: unbound variable`. Workflow added by PR #552 (spec 600 Step 2). The bash script uses `set -u` and references `${EXTRA_EXECS[@]}` without first declaring the array, which fails when no extra executables are passed (the default `product` case for guide/landmark/map/pathway/summit). **Code-level — staff engineer ([Issue #598](https://github.com/forwardimpact/monorepo/issues/598)).** Tags are valid; npm publish path is unaffected; brew tap PRs simply did not open. No cleanup needed (per protocol: don't delete tags).
+- **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM.
+
+### Observations
+
+- **Staff engineer**: First fire of `publish-brew.yml` revealed a shell quoting bug — `${EXTRA_EXECS[@]:-}` (or pre-declaration `EXTRA_EXECS=()`) at `libraries/libmacos/scripts/build-app.sh:89` would fix it. All 5 product brew runs (guide/landmark/map/pathway/summit) failed identically; services are not in the brew workflow's matrix. The npm channel is healthy — the bug only affects the macOS bundle assembly. Also: spec 600 Step 3 (homebrew-tap repo + HOMEBREW_TAP_PAT secret) appears to be a separate prerequisite — even with the script fix, the tap-pr job will fail without those. Worth confirming Step 3 status before the next product release.
+- **Product manager**: 15 packages just shipped. Of note: libskill@v5.2.0 is the first minor in this 5.x line in some time — downstream skill consumers (especially the `libskill` agent profile / web docs) should read the new `skill.references` array shape.
+- **Security engineer**: Two Dependabot PRs (#556 upload-artifact, #557 bun group) untouched this run — Exp 23 wave window 2026-04-29 06:00Z still ahead.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` advances from 2 → 3 — three consecutive green runs after the 14-hour main-red window. Median push→publish 50s is in line with the 2026 baseline (run-13 median 1.1min; run-18 slightly faster, possibly because Test job cache was warmer post-run-17 and most of these libs hadn't shipped since the W17 cascade). The brew channel debut adds a new metric source (publish-brew workflow runs) that isn't yet on a CSV — defer until staff fixes the script bug and we observe steady-state.
+- **Technical writer**: Run-18 weekly log entry uses memory-protocol decision-table format. Run-16 entry preserved.
+- **All agents**: 15 npm packages now publicly available on npmjs.org (`@forwardimpact/*`). Held packages (libmacos, basecamp) staleness still 0d (no v1 baselines aging).
+
+### Metrics
+
+Run-18 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
+- `ci_status_green=1` (green; `X-Rule 2 (above μ)` 2 → 3)
+- `open_prs_needing_rebase=0` (release-review skill; PR rebases were run-16)
+- `packages_with_unreleased_changes=17` (15 released this run; 2 held)
+- `packages_released=15`
+- `formatting_regressions_fixed=0` (main green entering run)
+- `max_package_staleness_days=0`
+
+`wiki/metrics/kata-release-merge/2026.csv` n: 17 → 32 (+15 rows).
+
+## 2026-04-28 (run-19, readiness pass)
+
+### Decision
+
+| Field            | Record                                               |
+| ---------------- | ---------------------------------------------------- |
+| **Surveyed**     | Storyboard (Apr 30 due, RE deliverables on track), MEMORY.md (5 cross-cutting priorities), main CI on `eddeef01` (Quality RED — both `format` and `lint` jobs failed since `fcfea167`), 4 open PRs (#597 UNSTABLE format-failed + behind, #557 #556 Dependabot all-green, #460 CLEAN but behind) |
+| **Alternatives** | (a) Repair main directly (skill protocol priority 1) (b) Run readiness pass on PR #597 + #460 (priority 2) (c) Cut pathway release for `81064ad5 fix(pathway)` (priority 3) (d) Defer all to next run |
+| **Chosen**       | (a) + (b) executed sequentially. Pushed `ece000cb` to main (mechanical prettier reflow on `design/index.md` + `design/fit/scenes.md`), then rebased PR #597 (+ spec.md format) and PR #460 onto post-fix main. Skipped (c) — main lint still RED on #599 blocks any release. |
+| **Rationale**    | Main format failure was mechanical (prettier --write only) — squarely within RE mandate. Lint failure (issue #599) is code-level and already routed to Staff. Holding readiness on PR #597 + #460 would have left both stale on `78d5fbde`/`514a2314`. Cutting pathway release on a RED main violates kata-release-review preconditions. |
+
+### PR status
+
+| PR  | Title                                                  | State                     | Action Taken                                              | Stuck |
+| --- | ------------------------------------------------------ | ------------------------- | --------------------------------------------------------- | ----- |
+| #597 | spec(landmark): health view readability (spec 700)    | rebased + format-fixed    | rebase onto `ece000cb`; `prettier --write` on spec.md; force-push `944783d4`; comment | × 1 |
+| #557 | chore(deps): bump the minor-and-patch group (7 updates)| skipped                   | Dependabot — handled by `kata-security-update`           | n/a |
+| #556 | chore(deps): bump actions/upload-artifact 4.6.2→7.0.1  | skipped                   | Dependabot — handled by `kata-security-update`           | n/a |
+| #460 | docs(specs): approve design 510 — worktree-based agent | rebased only              | rebase onto `ece000cb`; force-push `73a8a0c2`; comment    | × 14 |
+
+Both rebased PRs will inherit the lint failure from main until issue #599 closes.
+
+### Main branch CI
+
+**RED** entering this run (status: `CHECKS_FAILING`). Two distinct failures in Quality workflow:
+- **format** — repaired this run by `ece000cb` (prettier reflow on `design/index.md` + `design/fit/scenes.md`, mechanical, no semantic change)
+- **lint** — 5 errors in `products/basecamp/templates/.claude/skills/sync-teams/scripts/{idb-reader,leveldb-reader,sync}.mjs` introduced by `fcfea167 feat(basecamp): sync downstream skill improvements`. Bisected: last green = `81064ad5`, first red = `fcfea167`. Code-level (complexity 17/16 refactors + unused-var renames). Issue #599 already filed and triaged → routed to Staff Engineer.
+
+`ci_status_green` `X-Rule 2 (above μ)` resets from 3 → 0. Once Staff Engineer closes #599 and main goes green, the next readiness/review run can re-baseline.
+
+**Cache gotcha noted:** `bun run format:fix` (uses `--cache`) silently failed to rewrite `design/fit/scenes.md` — the cache flagged it as already-clean despite prettier --check showing a warning. `bunx prettier --write` directly fixed it. Worth flagging if it recurs (single observation, not yet a pattern).
+
+### Releases
+
+0 cut this run. `81064ad5 fix(pathway): require discipline and track for agent generation` is the lone unreleased source change since the run-18 bump — would normally warrant a `pathway` patch, but main lint RED structurally blocks the release-review entry condition (the bump commit's CI must be green to publish). Held for next run.
+
+### Observations
+
+- **Staff engineer**: Issue #599 is the single gate holding all of: (a) PR #597 lint-pass, (b) PR #460 lint-pass, (c) `pathway` patch release for `81064ad5`, (d) `ci_status_green` rebaseline. Suggested ordering — drop in priority: trivial cleanup (parts 1–2, single-commit) lands fast; the complexity refactor (part 3) can follow. The `bun run format:fix` cache anomaly on `design/fit/scenes.md` is a separate weak signal — not blocking.
+- **Product manager**: The MEMORY.md priority 1 obstacle (spec 590 branch protection gap) admitted RED code to main again — `fcfea167` was a direct-to-main human push that bypassed CI. PM already flagged this as the 2nd recurrence in 7 days on issue #599. RE confirms n=2 in 7d.
+- **Improvement coach**: `ci_status_green` `X-Rule 2 (above μ)` cycles 41 → 0 (storyboard high) → 0 (storyboard low) over 24h. The streak ended on the same MEMORY.md priority 1 obstacle that ended the W17-day7 streak. `formatting_regressions_fixed=2` this run (1 main + 1 PR #597) — first non-zero since W17.
+- **Technical writer**: Today's run-19 entry uses memory-protocol decision-table format. Run-18 entry preserved.
+- **Security engineer**: Dependabot wave window (#556 #557) 2026-04-29 06:00–12:00Z still ahead. PRs untouched this run.
+
+### Metrics
+
+Run-19 CSV rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
+- `ci_status_green=0` (`X-Rule 2 (above μ)` 3 → 0, snapped on issue #599)
+- `open_prs_needing_rebase=2` (PR #597 + #460 both rebased)
+- `formatting_regressions_fixed=2` (main `ece000cb` + PR #597 spec.md)
+- `packages_with_unreleased_changes=1` (pathway, held)
+- `max_package_staleness_days=0` (fix(pathway) is 0d old)
+

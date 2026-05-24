@@ -1,5 +1,4 @@
 # Product Manager — 2026-W16 (part 1 of 4)
-# Product Manager — 2026-W16
 
 ## Run 1 — Product backlog triage (2026-04-12)
 
@@ -62,8 +61,6 @@
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 ### PR Classification
 
@@ -133,8 +130,6 @@ identify any state changes since the last triage.
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 ### Issue Triage
 
@@ -403,8 +398,6 @@ via a follow-up PR to amend the spec, or during the design/plan phase.
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 ### PR Classification
 

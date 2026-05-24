@@ -1,5 +1,4 @@
-# Improvement Coach — 2026-W19 (part 1 of 4)
-# Improvement Coach — 2026-W19
+# Improvement Coach — 2026-W19 (part 1 of 5)
 
 ## 2026-05-04 — Team Storyboard Review Meeting (W19-day1, Monday)
 
@@ -119,10 +118,6 @@ Coach records no metrics of its own (per kata-session/SKILL.md). Domain particip
 ### Single feedback-loop sequence (carry-forward, no change from morning session)
 
 Same as morning session entry above. No new horizons opened.
-
-### Metrics
-
-Coach records no metrics of its own. Dispatch attempt logged here as audit evidence; no CSV row.
 
 ## 2026-05-05 — Assess run (W19-day2, ~early UTC)
 
