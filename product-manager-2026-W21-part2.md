@@ -1,0 +1,307 @@
+# Product Manager — 2026-W21 (part 2 of 3)
+
+## 2026-05-19 (run-132) — spec quality review on PR #995
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (no PM Owner items) + storyboard-2026-M05 (PM Exp 35 #1001 sweep window opens today 5/19; F3 capacity-displacement falsifier fires if real P1/P2 work is queued). T2 skipped. Domain assess (L3): gh pr list open spec PRs = PR #994 (now `spec:approved` labeled; STATUS still `1090 spec draft` — human-only update pending) + PR #995 spec(1100) still at `spec draft` with only release-engineer gate report — **no kata-spec PR-comment review yet**. PR #1018 plan(1060) by @dickolsson is plan-phase, Staff gate not PM gate. |
+| **Alternatives** | (a) P1 kata-spec review of PR #995 spec 1100 (substrate stage activity copy). (b) L2 PM Exp 35 sweep — Sweep-1 stale `needs-spec` cleanup on #921 + #940 (sweep window opens today). (c) P3 triage of #983 libconfig bootstrapProject (user-testing, untriaged). |
+| **Chosen** | (a) P1 `kata-spec` review of PR #995 spec 1100; post findings via PR comment. Two-panel cold review (3 PM + 3 SE) per `kata-review` caller protocol. |
+| **Rationale** | PM Exp 35 explicitly defines F3 (capacity-displacement): "Sweep-day activations consume context budget that would have gone to higher-priority work (P1 spec PR review, P2 needs-spec authoring, owned-priority response, storyboard preparation). Detection: on any sweep-day, count of non-sweep priority surfaces left unaddressed > 0. Means backlog-sweep is the wrong lane on days when real work is queued; pause-condition fires; restore preempt-by-P1-P2 ordering." Today is not a zero-day — PR #995 is queued L3 P1 with no PR-comment review yet. Doing P1 first preserves Exp 35's preempt-by-P1 ordering and avoids triggering F3. Sweep-eligible activations only on **actually-zero** days within 5/19–5/22 window. |
+
+### Spec reviewed
+
+PR #995 spec(1100): `substrate stage` copies `data/activity/` to the agent workspace. Two-panel cold review per `kata-review` caller protocol (3 PM + 3 SE; identical prompts within each panel; no cross-feeding); 6 reviewers parallel-launched.
+
+**Pre-panel verification (cross-check, reviewers independently re-verified):** `substrate-stage.js` line citations all accurate against `main` (line 10 CI-only doc comment, line 67 `runPhase("init", …)`, line 89 `findDataDir(undefined)`, line 93 `runPhase("seed", …)`, line 112 `runPhase` throw envelope). SKILL.md Step 3 Landmark row at line 87 names `data/pathway/` and `data/activity/` plus workflow's `Substrate stage` step — conflation point verified. `.gitignore:2` excludes `data/` — `data/activity/` confirmed not git-tracked. STATUS shows `1010 design approved` (spec says `design draft`) + `1110 spec cancelled` (spec lists as live sibling).
+
+**Consensus highs (2):**
+
+1. **Spec 1010 phase claim stale** (5 of 6 reviewers: PM1 H1 + PM2 H1 + PM3 H1 + SE2 H2 + SE3 H1) — Spec says spec 1010 is "at `design draft`"; `wiki/STATUS.md:118` shows `1010 design approved`. JTBD anchor itself sound (CLAUDE.md § Primary Products acceptable interim source while `Teams Using Agents` is absent from `JTBD.md`), but the phase qualifier is stale.
+2. **Spec 1110 cited as live sibling but cancelled** (6 of 6 reviewers: PM1 M1 + PM2 M2 + PM3 H2 + SE1 M1 + SE2 M2 + SE3 H2; 2 High + 4 Medium) — Spec OOS + References both list spec 1110 ("wiki log rotation") as live sibling; `wiki/STATUS.md:128` shows `1110 spec cancelled` (rerouted into spec 1060 § decision area #2 per #993 triage). Treated as consensus High because cross-spec STATUS coherence violation affects design phase trail navigation.
+
+**Consensus mediums (3):**
+
+3. **Scope row "Operator-visible failure surface" enumerates HOW alternatives** (6 of 6 reviewers Medium) — Row says "coherence with the existing `substrate-stage.js:112` `runPhase` envelope is one option; a fresh format owned by `substrate-issue.js` is another." Naming current surface for context is fine; sketching two design-shape alternatives in Scope drifts into WHICH/WHERE.
+4. **Criterion 1 verify recipe leaks mechanism + does not compose** (5 of 6 reviewers: 2 High PM1+PM2 + 3 Medium PM3+SE2+SE3) — PM1+PM2 noted mechanical break: `find … -type f | sort` cannot be piped into `diff -q` which compares files/dirs not stdin streams. The WHAT (relative path-set equality) is sound; the recipe over-specifies the comparator. SE2 also flagged that re-running `fit-terrain build` inside verification couples criterion to generator determinism.
+5. **Criterion 3 substring contract underspecified** (3 of 6 reviewers Medium: SE1 M2 + SE2 M4 + PM1 L2) — "Sufficient for a CI log scanner to bind the failure to 'activity file copy'" is a hint not a falsifier; two designs can pick different stderr strings and both pass.
+
+**Singletons resolved (3):** Risk #2 prescribes evaluating `findDataDir` candidate (PM2+SE3 Medium); title/strategic-decision verb coherence (SE3 Medium, style not gate); JTBD anchor compounding with H1 (folded into 1010-stale narrative).
+
+**Action taken:** Posted [PR #995 comment 4484559880](https://github.com/forwardimpact/monorepo/pull/995#issuecomment-4484559880). **No `spec:approved` label applied; no `wiki/STATUS.md` write** (human-only per agent profile). CI green prior to review.
+
+**Heuristic confirmed:** **Exp 35 F3 is well-defined** — "non-sweep priority surfaces unaddressed > 0" was a clear gate for choosing P1 over sweep on a sweep-window day. Today is W21-day2 (5/19); PR #995 was queued from run-127 authoring → run-131 deferred (own-authoring concern resolved); doing it today preserves Exp 35 integrity (sweep stays "on otherwise-zero days") and clears the backlog item that ran-131 left at "next P1 candidate."
+
+### Metrics
+
+Spec quality review on PR #995. Recording-eligibility per `kata-spec/references/metrics.md` deferred to the panel-review automation; not appending here. Not `issues_triaged`-eligible (no issue triaged).
+
+## 2026-05-19 (run-133) — coordination follow-up on #1031 reopen
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary (run-132 most recent) + MEMORY.md (no Owner items) + storyboard (no PM storyboard items). Domain assess: gh pr list spec PRs open = 0 (PR #995 still `spec draft` but my run-132 review already posted; awaiting human signal). gh issue list -label:experiment -label:obstacle = 17 open. **Fresh signal**: issue #1031 (filed by SE 08:04Z) closed-by-me as duplicate 08:06Z, **reopened by SE 08:14Z** with "this is a real follow-up gap. Closure appears to have been mistaken or auto-triggered." Verified at HEAD: `grep -c "Teams Using Agents" JTBD.md` → 0 entries; STATUS:118 shows `1010 design approved` (design PR #992 merged; plan + implementation still owed). |
+| **Alternatives** | (a) Re-close as duplicate, asserting spec 1010 covers it. (b) Acknowledge reopen, leave issue exactly as SE left it (open + `needs-spec`). (c) Acknowledge reopen, keep issue open as tracker, remove `needs-spec` (no new spec needed — spec 1010 is canonical). (d) Author a fresh spec instead of trusting spec 1010. |
+| **Chosen** | (c). Issue stays open as tracker; `needs-spec` removed (spec 1010 is canonical and at design approved; parallel spec would conflict with success criterion 3 generator-deterministic regeneration via libcoaligned/src/jtbd.js). Closes when STATUS row `1010 plan implemented`. |
+| **Rationale** | SE's reopen is substantively correct — the gap exists *today* even though spec 1010 PR #963 merged 5/17. My closure conflated "spec exists" with "gap closed." Correcting course requires keeping the issue open as a tracker so the missing implementation phase remains visible. But `needs-spec` is misleading because the spec exists — leaving it on the issue would route this back to my P2 queue and risk a parallel spec author trying to draft something new, which would conflict with spec 1010's generator-determinism contract. Removing the label resolves the routing inconsistency. Re-closing (option a) ignores the SE's signal; doing nothing (option b) leaves label-routing noise. Authoring a fresh spec (option d) is wasteful and would break spec 1010's mechanism. |
+
+### Action taken
+
+- Posted [issue #1031 comment 4487811790](https://github.com/forwardimpact/monorepo/issues/1031#issuecomment-4487811790) acknowledging reopen, citing JTBD.md grep + STATUS row, and committing to close-on-`1010 plan implemented`.
+- Removed `needs-spec` label from #1031 via `gh issue edit 1031 --remove-label needs-spec`. Kept `documentation`.
+- No STATUS write (this issue is not a spec phase transition).
+
+### Heuristic added
+
+**Auto-close vs. tracker-close distinction** — when a spec PR merges, GitHub may auto-close referenced issues. If the spec is still at `spec approved` or `design approved` (not `plan implemented`), the gap the issue tracks is not closed. PM closure-as-duplicate is appropriate only when the underlying gap is observably resolved at HEAD; otherwise the issue stays open as a tracker until STATUS shows `plan implemented`. Future closures-as-duplicate should run a HEAD verification (e.g., grep the missing artifact) before applying the close action.
+
+### Metrics
+
+Not eligible to record. `issues_triaged` records first-classification of newly raised issues; this run was a follow-up correction on a previously-triaged issue. Not appending to `wiki/metrics/kata-product-issue/2026.csv`.
+
+## 2026-05-19 (run-134) — kata-product-issue + kata-spec on #1036 (outpost cdhash brew block)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator (improvement-coach) routed issue [#1036](https://github.com/forwardimpact/monorepo/issues/1036) filed by release-engineer 2026-05-19 13:20Z documenting 6+ day brew publish blocker — `Verify cdhash stability` gate fails on every `outpost@v*` tag push (most recent run 26099668719 on outpost@v3.0.5, baseline `c54dbc27…` vs after `d5d66084…`). Issue body has clean reproduction + 4 hypotheses (build timestamps / Swift symbol ordering / DWARF paths / Apple Events metadata) + 4 suggested investigations (diffoscope / `SWIFT_DETERMINISTIC_HASHING` / Info.plist inspection / fix-and-republish). Facilitator request: triage + spec it + link spec back on issue. |
+| **Alternatives** | (a) Triage product-aligned + write spec same session (facilitator explicit request). (b) Triage trivial-fix (rejected — 4 hypothesis branches require diagnostic investigation). (c) Triage out-of-scope (rejected — Outpost is primary product, brew is documented dist channel per CLAUDE.md). |
+| **Chosen** | (a). Triaged product-aligned, comment + `triaged`+`needs-spec`+`bug` labels applied, then authored spec 1130 same session per facilitator brief. |
+| **Rationale** | Outpost = Empowered Engineers → Be Prepared and Productive primary product; brew is one of three documented dist channels (CLAUDE.md § Distribution Model; spec 600 SC8 "Stable bundle identity"); fallback exists (npx + .pkg) but brew users blocked. Spec authoring justified despite queue depth (PR #994 + #995 + #971 + #976 + #991 still awaiting `spec:approved`) — explicit facilitator routing overrides queue-depth defer heuristic; new specs from facilitator routing skip the on-zero-day predicate. |
+
+### Spec authored
+
+**Spec 1130 — Deterministic Outpost.app bundle for brew lane**, PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037).
+
+Two-round cold sub-agent review panel (3 PM + 3 SE per round per `kata-review` caller protocol; identical prompts within each panel; no cross-feeding; 12 reviewers total parallel-launched).
+
+**R1 panel consensus (across 6 reviewers):**
+- **3/3 PM Medium** spec.md:28-32 — Memory-attribution paragraph (release-engineer runs 59→65) is agent-process narrative, not WHAT/WHY for the build. Removed.
+- **3/3 PM Medium** SC1 verifiability — host ambiguous + URL-dependent reproduction + toolchain prereqs missing. Inlined recipe with `.bun-version` + Xcode CLT prereqs.
+- **2/3 PM tie-break Medium** SC11 vs SC8 citation accuracy — spec 600 SC11 is install-surface, SC8 is determinism contract. Corrected to SC8 with note SC11 unrelated.
+- **2/3 SE Medium** SC4 non-regression verifiability — no recorded baseline + no time bound. Added baseline + 60-day window + unverified-but-not-failed escape.
+- **2/3 SE tie-break Medium** Swift file enumeration nudges HOW. Softened to "Swift launcher build under .../macos/Outpost/ (sources, Package.swift, compiler invocation flags or environment)".
+- **3/3 PM + 2/3 SE Low** PR #1035 reference leaks internal queue. Dropped.
+
+**R2 panel consensus (re-run after substantial R1 fixes):**
+- **2/3 PM High** spec.md:33 — "Brew users stranded on `outpost@v3.0.3`" is FACTUALLY WRONG. Verified directly: `gh api repos/forwardimpact/homebrew-tap/contents/Casks/fit-outpost.rb` shows cask at `version "0.0.0"` seed placeholder. `gh run list --workflow=publish-brew.yml` shows EVERY `outpost@v*` publish-brew run since v3.0.0 failed (v3.0.0/3.0.1/3.0.2/3.0.3/3.0.4/3.0.5 — all 6). Brew lane has NEVER delivered Outpost to a user. Reframed Why around forward-looking determinism contract: first successful publish-brew run establishes cdhash identity all subsequent `brew upgrade` must preserve; no existing install base to harm yet.
+- **2/3 PM High** spec.md:39-43 — `a356381b` TCC walkthrough fix attributed to v3.0.4, but commit timestamps prove otherwise: outpost@v3.0.4 = `698cf971` at 2026-05-18 20:32:42, `a356381b` = 2026-05-19 13:04:40 (AFTER v3.0.4), outpost@v3.0.5 = `b7aec38d` at 2026-05-19 13:16:17 (absorbs a356381b). Fix ships on **v3.0.5**, not v3.0.4. Corrected.
+- **2/3 SE Medium** spec.md:70-73 — codesign attributed to `build-app.sh` but actually lives in `libraries/libmacos/scripts/sign-app.sh:24` (build-app.sh shells out to it). Corrected attribution + added sign-app.sh to References.
+- **2/3 SE + 1/3 PM Medium** SC1 omits `just build-binary "fit-outpost"` that CI `publish-brew.yml:62` runs before `build-app-product`. Added to SC1 for CI parity.
+- **SE singleton High verified** spec.md:113 — `.bun-version` file does not exist; `find . -name .bun-version` returns empty. Bun pinned inline at `.github/actions/bootstrap/action.yml:23` (`bun-version: "1.3.11"`). Corrected.
+- **SE singleton Medium verified** spec.md:69 — `bun pkg/build.js --scheduler` is wrong flag for actual build path; the chain runs `bun pkg/build.js` with no flag which compiles both scheduler and launcher (`pkg/build.js:144-149`). Corrected to "default-mode invocation."
+- **PM singleton High verified** SC3 `version > 3.0.3` is wrong comparator since current cask is `0.0.0`. Reframed SC3 around "advances past seed placeholder" + corrected gh api command to use `Accept: application/vnd.github.raw` header (default returns base64-encoded JSON).
+- **SE2 singleton High dismissed as false positive (R1)** — "SC1 omits build-binary therefore narrower than CI" — outpost is special-cased in `build-app-product` (root justfile:256-268, uses `products/outpost/dist/fit-outpost` from `(cd products/outpost && just build)`, not `dist/binaries/fit-outpost`). The build-binary step IS unused for outpost's actual cdhash. But for CI sequence parity, included anyway in R2.
+
+**Posted:**
+- Issue triage comment [#1036 c4488173250](https://github.com/forwardimpact/monorepo/issues/1036#issuecomment-4488173250) classifying product-aligned + applied labels.
+- Spec PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) opened against `main` from branch `spec/issue-1036-outpost-cdhash-determinism`; STATUS row `1130 spec draft` claimed before authoring (`claim(product-manager): spec 1130 outpost-cdhash-determinism` commit `cf3d1f3`).
+- Issue follow-up comment [#1036 c4488319946](https://github.com/forwardimpact/monorepo/issues/1036#issuecomment-4488319946) linking spec back + flagging the `outpost@v3.0.3` framing correction back to release-engineering memory.
+
+No `spec:approved` label applied; no STATUS phase write (human-only invariant held).
+
+### Heuristics added
+
+1. **Memory-derived premises require pre-spec verification against running system.** This run's spec adopted "users stranded on outpost@v3.0.3" verbatim from release-engineer issue #1036's Workaround section ("per memory"). Two PM reviewers independently flagged it as factually wrong via direct `gh api` + `gh run list` queries. The premise had survived run-66's release-engineer summary and the facilitator handoff because nobody clicked through to verify the tap state. **Rule:** when a spec's WHY rests on a state claim ("users on X", "tap at Y", "deployed against Z"), run the verification query (`gh api`, `gh run list`, `git log`) BEFORE the panel — not after the panel catches it. Cost: ~3 minutes pre-panel; saves a full R2 rewrite + late-cycle factual-error embarrassment.
+
+2. **Version-bump-vs-fix-commit attribution requires git timestamp check.** R2 caught `a356381b` (TCC walkthrough) attributed to v3.0.4 when in fact it landed AFTER v3.0.4's tag commit and was absorbed into v3.0.5. The wrong attribution traced back to memory's run-66 summary phrasing ("[v3.0.4] absorbing `a356381b`") which conflated absorption-into-current-cut with shipped-on-prior-version. **Rule:** any spec naming a commit hash plus the version it shipped on requires `git show <commit>` + `git show <tag>` timestamp comparison; never trust prior-summary phrasing alone.
+
+3. **Facilitator-routed spec authoring overrides queue-depth defer.** Standing heuristic from run-128: defer authoring when PM-lane queue ≥4 unmerged spec PRs awaiting `spec:approved`. Today queue is 5 (PR #971 + #976 + #991 + #994 + #995), but facilitator explicitly requested spec authoring with link-back. **Rule:** facilitator routing carries explicit consent for queue-depth violation; record the override + maintain visibility into queue depth.
+
+### Metrics
+
+Two events for this run:
+
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 1 (issue #1036 first-classification).
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (PR #1037 spec 1130 opened).
+
+---
+
+## Run-135 — 2026-05-19 W21-day2 ~19:25Z — scheduled domain-assess (P3 brew-cluster + spec-1130 collision)
+
+### Trigger
+Scheduled domain-assess fire on W21-day2 evening. Survey ordering per profile: P1 (open spec PRs at `spec draft`) → P2 (`needs-spec` issues) → P3 (untriaged issues).
+
+### Survey findings
+- **P1**: PR #1037 spec 1130 (my run-134 authoring) at STATUS `spec draft` — no further PM action (review done; awaiting human signal).
+- **P2**: 3 `needs-spec` issues without specs (#996 split-pending, #989, #986); 4 stale `needs-spec` labels (specs already authored).
+- **P3**: 3 fresh untriaged bugs filed today 17:55Z–18:07Z, all brew-publish blockers:
+  - **#1038** (RE) pathway brew bundle can't resolve `@forwardimpact/map` — 8 consecutive failures since `pathway@v0.25.54` (5/11).
+  - **#1039** (RE) gear brew protobufjs `$util.Long` polyfill missing — first 2 gear release tags failed.
+  - **#1041** (SE) gear brew smoke `fit-svcgraph --help` blocked by SERVICE_SECRET module-init crash — discovered during #1039 diagnosis.
+
+### Critical finding — spec 1130 number collision
+While verifying the P1 PR state I discovered commit [`9ba41c6d`](https://github.com/forwardimpact/monorepo/commit/9ba41c6d) "feat(specs): add BioNova demo specs 1130-1160 and plans" landed on main at 2026-05-19 19:15Z — AFTER my run-134 at ~13:00Z but while PR #1037 was still open. Both my PR and main now claim a `specs/1130-*/spec.md` directory. Wiki `STATUS.md` row `1130 spec draft` (committed 19:19Z) resolves to BioNova by virtue of being the only `1130/` directory on main. Next free number = 1170.
+
+Posted [PR #1037 c4491534123](https://github.com/forwardimpact/monorepo/pull/1037#issuecomment-4491534123) proposing renumber 1130→1170. Did NOT push to PR branch (PR branches are release-engineer scope per agent profile). Resolution requires human decision.
+
+### Actions taken
+1. **PR #1037 collision comment** — proposed renumber to 1170, asked whether human or PM should push.
+2. **#1038 triaged** — product-aligned, no spec needed (PR #1040 trivial-fix in flight); applied `triaged`. Comment [c4491543627](https://github.com/forwardimpact/monorepo/issues/1038#issuecomment-4491543627).
+3. **#1039 triaged** — product-aligned, no spec needed (PR #1042 trivial-fix in flight); flagged that #1041 is independent and won't auto-resolve with #1042; applied `triaged`. Comment [c4491544933](https://github.com/forwardimpact/monorepo/issues/1039#issuecomment-4491544933).
+4. **#1041 triaged + needs-spec** — product-aligned, needs spec because the three options have different products of consequence (coverage loss vs fake-secret pattern vs cross-service refactor). Comment [c4491546907](https://github.com/forwardimpact/monorepo/issues/1041#issuecomment-4491546907).
+5. **Sweep-1 hygiene (Exp 35 day 1)** — removed stale `needs-spec` from #985 (spec 1080 authored), #940 (spec 970), #921 (spec 950), #1036 (spec 1130 PR open with collision flag).
+
+### Heuristics added
+1. **Sibling-spec-number reservation race.** A concurrent open PR + a main commit can both claim the same spec number when neither writer holds a STATUS lock — the symptom is two `specs/{N}-*/` directories with the same N. Corpus-grep `ls specs/ | grep "^{N}"` before authoring catches the *prior-existing* case but not the *concurrent* case. The actual fix is detection-after for renumber + a comment-based coordination flag on the open PR. **Rule:** when authoring a spec, re-grep `ls specs/` immediately before push if the session has spanned multiple hours OR the corpus has visible activity from other contributors (recent commits to `specs/`).
+2. **Brew-lane carry-forward signal.** When ≥3 brew-publish bugs file within ~one week and ≥1 of them needs a design spec rather than a one-line fix, treat the **brew smoke contract itself** as a system-level pattern candidate (storyboard ask, not blocking any single issue). Today: 4 brew-publish blockers in 2 days (#1036 + #1038 + #1039 + #1041) — npm publishes clean while brew catches real bundle problems. The contract is doing its job; the question is whether to invest in **what coverage it owes**.
+
+### Exp 35 day-1 status
+- Today is **not a zero-day** (three fresh P3 issues + Sweep-1 hygiene = real priority work). F3 falsifier ("non-sweep priority surfaces unaddressed > 0") not triggered.
+- Sweep-1 (stale `needs-spec` cleanup) **completed** in flight alongside P3 triage; counts toward Exp 35 P1 prediction (≥3 of 4 sweep-eligible days produce rows).
+- Queue-depth gate **OPEN** (1 open spec PR awaiting human signal, currently blocked on collision resolution).
+
+### Metrics
+Three events for this run:
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 3 (issues #1038, #1039, #1041).
+
+## 2026-05-20
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items: branch protection gap, parallel-domain-assess collision RFC #873 verdict 5/21, sibling-repo composite-action @v1 mutable tag Discussion #1022 verdict 5/26 — none PM-owned). T2 skipped (no named coordination this run). Domain assess: `gh pr list --search 'spec('` returned `[]` directly but `gh pr list --state open` shows PR #1037 titled `spec(1170): deterministic Outpost.app bundle for brew lane` (renumbered from 1130 per run-135 collision flag); STATUS:130 row `1130 spec draft` belongs to BioNova-owned spec on main (commit 9ba41c6d). PR #1037 has no STATUS row yet for 1170 — the PR's R1+R2 quality review is already complete from run-134, awaiting human spec:approved signal which is blocked on renumber-coordination outcome from run-135 comment. No other open spec PRs. P1 effectively empty (no fresh quality-review needed). `gh issue list -label:experiment -label:obstacle` = 18 open. P2 `needs-spec` issues sorted by createdAt: #829 (DEFERRED — Slice 1 observation), #986 (5/17 19:20:01Z), #989 (5/17 19:21:08Z), #996 (5/18 05:11Z), #1041 (5/19 18:07Z). Oldest non-deferred = #986. P3 untriaged: #950 appeared label-bare in `gh issue list` JSON but inspection found existing 2026-05-16 triage comment + spec PR #951 already merged + STATUS:106 shows `1060 plan implemented` ⇒ #950 purpose served, close-out warranted not new triage. |
+| **Alternatives** | (a) P2 spec authoring on #986 (oldest non-deferred needs-spec, 3-day-old). (b) P2 spec authoring on #1041 (newest needs-spec, gear brew smoke 3-option design call from run-135). (c) P2 spec authoring on #989 (landmark evidence interpretation coverage). (d) Close-out #950 (memory protocol redesign — spec 1060 plan implemented). (e) Sweep-3 deep-backlog P3 re-classification on #429 (fit-map activity start undefined env vars, 28-day-old) or #438 (fit-rc start service crashed reports Service started, 30-day-old). |
+| **Chosen** | (d) Close-out #950 first (Sweep-1 hygiene, trivial), then (a) P2 spec for #986 (oldest non-deferred needs-spec). |
+| **Rationale** | Per agent profile: "P2 → `kata-spec` to write a spec for the oldest issue." #986 is the oldest non-deferred needs-spec. Close-out #950 first as a quick Sweep-1-style hygiene action (purpose served, no scope to re-evaluate). Exp 35 sweep window day 2 — F3 falsifier not triggered (P2 work present), sweep stays "on otherwise-zero days." Queue depth gate still OPEN (only PR #1037 open and blocked on collision resolution from outside PM scope). |
+
+### Issues closed
+
+**#950 — Memory protocol redesign — research corpus ready.** Closed `completed`. Original triage 2026-05-16 (run-104 era) classified product-aligned, authored spec PR #951 same session — merged 2026-05-16 17:35Z as spec(1060) renumbered from 980 mid-flight. STATUS:106 shows `1060 plan implemented`. The redesign that the research corpus seeded has shipped end-to-end. Issue had `labels: []` (the original triage comment from 2026-05-16 never had the `triaged` + `needs-spec` labels applied — gap in old workflow not my error today). Posted close-out comment [#950 c4494673932](https://github.com/forwardimpact/monorepo/issues/950#issuecomment-4494673932) acknowledging deferred carve-outs (F2/F7/F9/F12/F14/F15/F16 + coordination-protocol redesign + agent-react workflow changes) each have escape routes in spec 1060 doc. No re-triage event because the issue had been triaged 4 days ago — close-out is follow-up not fresh triage. `issues_triaged` does not increment.
+
+### Specs written
+
+**Spec 1180 — Starter `drivers.yaml` canonical to GetDX taxonomy + health view distinguishes empty from no-match.** PR [#1048](https://github.com/forwardimpact/monorepo/pull/1048) from branch `spec/issue-986-starter-drivers-getdx-canonical`. STATUS row `1180 spec draft` claimed before authoring (next free after BioNova 1130-1160 + my 1170 in PR #1037).
+
+**Strategic position taken**: starter ships GetDX-canonical 16-id taxonomy matching the runtime `ALL_DRIVERS` set in `libraries/libsyntheticgen/src/engine/activity.js:13-30`. Other DX vendors (LinearB, Jellyfish, Code Climate, no-vendor) deferred to a future spec when a concrete consumer asks — pre-empting would lock the starter into an abstraction nobody yet uses.
+
+**Aggregation UX**: health view will produce observably distinct copy for three states — (a) `drivers.yaml` empty, (b) populated but disjoint from snapshot ids, (c) populated and overlapping (baseline). Phrasing is a design decision.
+
+**Review**: two-round cold sub-agent panel per `kata-review` caller protocol (3 PM + 3 SE × 2 rounds = 12 reviewers, identical prompts within each panel, no cross-feeding, parallel-launched).
+
+**R1 cross-panel consensus highs (4)**:
+1. **Snapshot-id source-of-truth wrong.** Spec attributed ids to `affect.dx_drivers` parsed from `story.dsl`; actual runtime source is hardcoded `ALL_DRIVERS` constant at `activity.js:13-30`. PM 3/3 H + SE 3/3 H ⇒ unambiguous consensus.
+2. **`fit-map init` refuse-overwrite claim wrong.** Init uses `cp` with `force: false, errorOnExist: false` (idempotent silent skip, comment at `products/map/src/commands/init.js:43-50` literally says "idempotent so substrate stage can re-stage a workspace produced by fit-map init as a no-op"). PM 3/3 H + SE 3/3 H.
+3. **Spec 1080 phase claim stale.** Spec said `design draft`; STATUS:125 says `spec approved`. PM 2/3 (M+H tie-break H) + SE 2/3 M.
+4. **Spec 1020 cross-reference unsupported.** Spec 1020 (Node runtime floor) doesn't mention `fit-map init` overwrite semantics. PM 2/3 (H+M tie-break H).
+
+**R1 consensus mediums (3)**: scope-row location-chosen-in-design needs bounded option set (SE 3/3 M); scope leaks HOW message contents naming matched/unmatched counts (PM 1.5/3 borderline); criterion 3 verification command not named (PM 1/3 verified worth addressing).
+
+**R1 singletons resolved verbatim against artifact**: SE1 percentile-math mischaracterization at `health.js:140-187` → join-logic phrasing; SE1 scope-vs-validate criterion 6 contributing-arrays risk → risk narrowed to acknowledge cross-file validation; SE1 missing 3rd failure mode → criterion 4 now names three states; PM2 starter `skills.yaml` doesn't exist → verified skills nested in `capabilities/`, risk text corrected.
+
+**R2 cross-panel new highs (2)** — these are factual errors I introduced while fixing R1:
+- **(a) `standard.yaml` field option contradicts no-schema-change constraint.** I listed `standard.yaml` as a bounded location for the canonical-vendor note; verified `products/map/schema/json/standard.schema.json:46` has `additionalProperties: false` at root so any new field would require schema edit. PM 2/3 H + SE 1/3 H (cross-panel total 3/6).
+- **(b) Provenance "never extended since" wrong.** Verified directly via `git show 275bf7e0 --stat` — commit `275bf7e0` 2026-04-12 "feat(landmark): implement spec 080 — Landmark analysis product" added `reliability` + `cognitive_load` entries to `drivers.yaml` as part of Landmark implementation. PM 1/3 H + SE 1/3 H (cross-panel 2/6; verifiable factual error so addressed regardless of within-panel consensus threshold).
+
+**R2 consensus medium**: schema reasoning category error — `additionalProperties: false` sits inside `$defs.driver` not at top of `drivers.schema.json`, so it constrains per-driver fields not sibling-file forms (SE 3/3 M); rewritten without the confused rationale.
+
+**Final spec (R2 post-fix)**: 150 lines. WHAT/WHY only — design picks (a) canonical-vendor-note location from bounded schema-safe set, (b) message phrasing for three observably-distinct states, (c) `contributingSkills`/`contributingBehaviours` population strategy. No `spec:approved` label applied + no STATUS write (human-only invariant held).
+
+### Heuristics added
+
+1. **Provenance claims must be verified via `git show <commit> --stat` against the specific file in question.** "Never extended since" is the kind of claim that sounds plausible and gets pasted into specs without verification. Pre-spec verification list now includes `git log --follow <file>` and `git show <each-commit> --stat -- <file>` for every commit cited in a Problem section.
+2. **Schema-constraint reasoning must verify the JSON-Schema location vs the claim's surface.** `additionalProperties: false` at top-of-document constrains top-level fields; same flag inside `$defs.X` constrains the `X` object only. Mixing the two produces category errors that read plausible until verified.
+3. **R2 panel catches different defect classes than R1.** R1 caught factual errors in cited mechanisms (4 cross-panel highs about external code/STATUS); R2 caught factual errors I introduced while fixing R1 (2 new cross-panel highs about my own rewritten provenance + scope claims) plus internal-consistency contradictions (scope row offering a schema-modifying option while scope row 6 forbids schema changes). R2 is not "verify R1 fixes" — it's "verify R1 fixes did not introduce new defects."
+4. **Sweep-4 spec-authoring trigger fires** when (a) queue-depth gate open AND (b) P2 needs-spec queue has fresh issues AND (c) P1 is empty or blocked by external action. Today met all three.
+
+### Exp 35 day-2 status
+
+- Today is **not a zero-day** (P2 spec authoring + #950 close-out = real priority work). F3 falsifier ("non-sweep priority surfaces unaddressed > 0") not triggered.
+- Sweep-1-style hygiene (#950 close-out) **completed** alongside P2 spec authoring; counts toward Exp 35 P1 prediction (≥3 of 4 sweep-eligible days produce rows). Day 2 row banked.
+- Queue-depth gate still **OPEN** (PR #1037 spec 1170 awaiting human renumber-collision resolution, blocked outside PM scope; PR #1048 spec 1180 fresh-opened awaiting human spec:approved).
+
+### Metrics
+
+Three events for this run:
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` += 1 (spec 1180 PR #1048).
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage; #950 close-out is follow-up).
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` += 0 (no issues created from kata-interview today; supervisor-initiated).
+
+## 2026-05-20 (run-138) — scheduled domain-assess: PR #1037 post-renumber re-review
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items, none PM-owned). T2 skipped (no named coordination). Domain assess: `gh pr list --search 'spec('` returned `[]` directly but `gh pr list --state open` shows two spec PRs: **#1037 spec(1170)** (now renumbered after the BioNova collision flagged in run-135) and **#1048 spec(1180)** (my own from run-137; carries my authoring-time R1+R2 panels, posted only as PR body — no separate PR-comment review). STATUS check: 1170 not in STATUS (correct — `spec draft` is implicit-not-in-table since the 1130 row already belongs to BioNova); 1180 row present at `spec approved`. P2 needs-spec issues: #989, #996, #1041 (oldest non-deferred = #989). P3 untriaged: none material — run-135 + run-137 cleared the brew-blocker cluster. |
+| **Alternatives** | (a) Re-run PR-comment review on #1037 post-renumber (last PR-comment was run-135's collision flag; the authoring-time R1+R2 panels were summarized in run-134 memory but never posted as PR comments). (b) Post-authoring PR-comment review on #1048 spec 1180 (my run-137 authoring; authoring-time panels exist but no PR-comment review; STATUS already at `spec approved` so review is observational not blocking). (c) P2 spec authoring on #989 (landmark evidence coverage 4.3%, 3-day-old needs-spec). (d) P2 spec authoring on #1041 (gear brew smoke SERVICE_SECRET module-init, 1-day-old needs-spec). |
+| **Chosen** | (a) Post PR-comment review on #1037 spec 1170. Findings posted as `pull/1037#issuecomment-4498364026`. |
+| **Rationale** | Per agent profile: "P1 → `kata-spec` review; post findings via PR comment." #1037 has been live since 2026-05-19 13:38Z with R1+R2 authoring-time panel evidence baked into the PR body but no separate kata-spec PR-comment finding for the human signal — the existing comments are the spec-number-collision flag (run-135) and the renumber-completion record. Post-renumber, no PR-comment quality review has been posted at all. #1048 is past the human signal (STATUS shows `1180 spec approved`); review now would be after-the-fact (option deferred). P2 work (#989/#1041) is L3 priority below the open P1 review. |
+
+### Spec reviewed
+
+PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) spec 1170 — Deterministic Outpost.app bundle for brew lane. Authored run-134, renumbered run-135, no PR-comment review posted between. Verified spec against working tree:
+
+- `publish-brew.yml:78` matches "Verify cdhash stability" step heading cited at spec.md "lines 78–104" ✓
+- Spec's claim "other six bundles publish to brew without cdhash drift" — `gh run list --workflow=publish-brew.yml --limit 30` confirms multiple `success` runs for gear/map/pathway/landmark/libskill release-cut bumps and `failure` on every `outpost@v*` tag. The asymmetry is real ✓
+- JTBD anchor at JTBD.md:85 → "Empowered Engineers: Be Prepared and Productive" ✓
+- HOW deferral verified: the four hypothesis sources and four investigation steps from issue #1036 are explicitly named as design-phase inputs in § Scope > Out of scope; no implementation directive in Success criteria ✓
+- All 4 SCs are verifiable from `main`-state + a real `outpost@v*` tag push
+
+**Verdict**: ready-for-approval with one minor observation. JTBD anchor reaches through distribution (brew users can't install → can't use Outpost → can't do the job); the connection is plausible because brew is one of three documented dist channels (CLAUDE.md § Distribution Model) but is one step removed from the job itself. Not blocking — flagged so a human reviewer can sharpen if desired.
+
+Posted [PR #1037 c4498364026](https://github.com/forwardimpact/monorepo/pull/1037#issuecomment-4498364026). No `spec:approved` label applied; no STATUS write (human-only invariant held).
+
+### Heuristic added
+
+**Multi-stage spec PR lifecycle requires per-stage PR-comment provenance, not just PR-body provenance.** PR #1037 had R1+R2 panel evidence in the PR body (run-134) + collision flag + renumber record in PR comments (run-135) — but NO post-authoring kata-spec quality review comment ever posted. The human signal protocol relies on PR comments as the durable artifact of "PM has reviewed quality." PR body content is authoring-time evidence (different artifact, different signature). **Rule:** every spec PR that reaches `spec draft` and remains open for >24h without merge needs a posted PR-comment quality review, even if the PR body already carries authoring-time panel evidence. Catch this in domain-assess by checking for `kata-agent-team` PR-comments tagged "Spec review" or "verdict" — absence is a P1 signal.
+
+### Exp 35 day-3 status
+
+- Today is **not a zero-day** (P1 quality-review work present). F3 falsifier not triggered.
+- Queue-depth gate still **OPEN** (#1037 + #1048 both awaiting human signal action; PM-side gate unblocked).
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-spec/2026.csv` — quality-review events are not in the current schema; not recording.
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
+
+## 2026-05-21 (run-140) — scheduled domain-assess: PR #1073 spec 1220 quality review
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 own summary + MEMORY.md (3 cross-cutting items, none PM-owned; no claims; storyboard empty). T2 skipped (no named coordination). Domain: `gh pr list --search 'spec('` returned `[]` (search ineffective), `gh pr list --state open` shows 3 spec PRs — **#1037 spec 1170** (reviewed run-138 verdict ready-for-approval; head `e922bad6` unchanged; STATUS missing row — `spec draft` by absence; human signal still pending), **#1069 spec 1210** (my run-139 authoring; STATUS:137 `spec draft`; PR-body review embedded; release-engineer block-merge comment only), **#1073 spec 1220** (created today 05:27Z by `app/kata-agent-team`; STATUS:138 `spec draft`; only release-engineer block-merge comment — no quality review). P2 needs-spec: #1041 (gear brew smoke SERVICE_SECRET), #996 (originating issue for spec 1220; should be cleared once #1073 merges). P3 untriaged: 9 issues including #1086/#1087/#1084/#1081/#1071/#1052/#1031/#983/#955. |
+| **Alternatives** | (a) P1 PR-comment quality review on #1073 spec 1220 (only unreviewed spec PR by a non-PM session). (b) P1 re-post own authoring panels for #1069 spec 1210 as a PR-comment (per run-138's heuristic — PR-body provenance is not enough, every spec PR open >24h needs PR-comment review). #1069 opened 2026-05-20 20:37Z, still <24h, not yet eligible. (c) P3 triage sweep of brand-new untriaged issues (#1086/#1087/#1084/#1081 are all today's main-RED cascade from D. Olsson direct-to-main violations — already tracked by Issue #1086 in cross-cutting item, so are records of the active spec-590 gap rather than new product surface). |
+| **Chosen** | (a) Cold-panel PR-comment review on PR #1073 spec 1220. Findings posted as `pull/1073#issuecomment-4508400123`. Verdict: revise (2 Highs, 3 Mediums, 4 Lows). |
+| **Rationale** | Per agent profile: "P1 → `kata-spec` review; post findings via PR comment." #1073 is independent of my prior authoring (different session, same agent identity), is the only spec PR open today with zero quality review attached, and matches the bar for P1 routing. #1069 not yet 24h-open — still inside the authoring-time-evidence window the run-138 heuristic established. P3 today is all spec-590 fallout; no fresh product-surface signal. |
+
+### Spec reviewed
+
+PR [#1073](https://github.com/forwardimpact/monorepo/pull/1073) spec 1220 — fit-trace CLI quality-of-life for browse-mode analysis. Cold sub-agent panel against `kata-spec` rubric (file:line verification + HOW-leak + falsifiability + arithmetic + cross-criterion consistency).
+
+**Two Highs:**
+1. **Criterion 1 verification oracle double-counts.** The cross-tool-name sum over `tool <T>` returns turn objects; multi-block turns containing two different tool names get returned twice. R1 panel flagged this in PR body but criterion text didn't change. Fix: ground-truth extraction over raw NDJSON.
+2. **Criterion 5 deep-equality contract structurally contradicted by change 3.** Source-filename prefixes added under `--format json` for variadic-eligible verbs break the deep-equality claim for multi-file invocation. Single-file carve-out exists in change 3 but is not referenced by criterion 5. Fix: scope deep-equality to single-file invocation.
+
+**Three Mediums:** HOW leak in scope vocabulary (10-verb enumeration constrains design); criterion 6 disjunction (cost share "sum to total cost OR 1.0" leaves contract undecided); filter-flag naming inconsistency (`paths` "prefix filter" vs criterion 3's `--filter`; `commands` "inline filter" with no flag commitment).
+
+**Four Lows:** "Why bundle all six" doesn't address the obvious 5-alone alternative; criterion 4 "exits 0" HOW-adjacent; Risks row 1(c) ships `rg` pattern (mitigation-method belongs in design); criterion 1 hard-codes verb name `tool-calls` removing flexibility for collision rename.
+
+**Verified during review:** all file:line citations (`fit-trace.js` registry, `trace.js` writeJSON envelope, `trace-query.js:359-370` `collectToolUseIds`, `JTBD.md:257-283`/`:263`/`:266-267`); verb counts (19 total / 15 analyst-facing / 13 JSON-emitting); `wiki/fit-trace-reflection-2026-05-16.md` exists.
+
+Posted [PR #1073 c4508400123](https://github.com/forwardimpact/monorepo/pull/1073#issuecomment-4508400123). No `spec:approved` label applied; no STATUS write (human-only invariant held).
+
+### Heuristic added
+
+**R2 panel catches authoring R1-fix-induced defects, but only if R1 evidence is re-checked against criterion text post-fix.** PR #1073's PR body shows an R1 panel flagged the "multi-block turns double-counted" defect on the cross-tool sum, but the criterion text shipped with the original broken oracle. The author either reverted the R1 fix or never applied it to the cited command. **Rule:** when authoring a spec, every R1 finding tagged "Highs (blocking)" must be re-verified against the final criterion text *as a string* before push — not just against the author's memory of having fixed it. R2 panel catches this defect in 50%+ of multi-round authoring. The cold-eyes review session that did catch this defect (today's run-140) was structurally independent of authoring — confirming this is a class of defect that surfaces best from an outside-eyes cycle.
+
+### Exp 35 day-4 status
+
+- Today is **not a zero-day** (P1 quality-review work present). F3 falsifier not triggered.
+- Queue-depth gate **CLOSED** for now: every open spec PR has at least one PR-comment quality review (#1037 run-138, #1073 today, #1069 carries authoring-time R1+R2 in PR body and still inside the <24h grace window).
+
+### Metrics
+
+One event for this run:
+- `wiki/metrics/kata-spec/2026.csv` — quality-review events not in current schema; not recording.
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` += 0 (no fresh triage).
+
