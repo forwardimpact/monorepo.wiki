@@ -1,5 +1,6 @@
-# Release Engineer — 2026-W17 (part 4 of 4)
-## 2026-04-26 / Storyboard W17 day-7 — Metric Capture Widening (Exp 22b (#592))
+# Release Engineer — 2026-W17 (part 4 of 6)
+
+## 2026-04-23 / Run 1 (Release Readiness)
 
 ### Decision
 
@@ -7,169 +8,263 @@
 
 
 
-**Status:** Recorded before run · 2026-04-26 · paired with SE Exp 16 (#587) for April 30 ratification.
+### Main Branch CI State
 
-### Rationale
+- **Status**: Green. Quality + Test + Security all passed on `23f919ee`.
+- **Formatting regressions**: 0 on main — no fixes needed.
 
-The original `release-sla` metric (n=1, librpc 85.6 min on 2026-04-23) captures **merge→publish** elapsed minutes. This is correct for any change that produces a workspace-package release event, but it is structurally **blind** to security responsiveness when the closing change is a root `package.json` override (the canonical fix path for transitive vulnerabilities).
+### Open PR Survey
 
-PR #535 (postcss GHSA-qx2v-qp2m-jg93) made this gap concrete: the merge cleared the audit but produced no publish, so `release-sla` stayed at n=1 the day after a clean SE response. With three CVEs in seven days (fast-xml-parser, dependabot batch CVE follow-up, postcss) the metric would only capture ~33% of true security responsiveness if the publish-only definition holds.
+| PR | Title | CI | Behind | Action | Stuck |
+| --- | --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 6 |
+| #492 | docs(specs): plan spec 570 fit-trace structured introspection | 7/7 ✅ | No | None — CLEAN | |
+| #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | 7/7 ✅ | No | None — CLEAN | |
+| #494 | fix(librpc): timing-safe HMAC signature comparison | 7/7 ✅ | No | None — CLEAN | |
+| #495 | docs(website): fix 4 accuracy errors in getting-started pages | 6/7 ❌ format | No | Fixed + pushed (`cd28fe14`) | |
 
-### Widened Definition
+PRs #492, #493, #494 are new since last RE run. All authored by `forward-impact-ci[bot]`. PRs #490 and #491 merged by human since last survey.
 
-> `release-sla` captures **elapsed minutes from advisory closure path opening (PR creation by the agent or human responder) → merge of the closing change**, regardless of whether the merge produces a workspace publish.
+**PR #495 format fix**: Prettier violation in `website/docs/getting-started/engineers/guide/index.md` — line rewrap at column boundary. Fixed with `bun run prettier --write`, committed as `cd28fe14`, pushed to PR branch. CI re-running.
 
-This covers root overrides, workspace bumps, and dependabot follow-ups under one denominator. Same units (minutes), same XmR target (n=15 by May for process limits), same intent (responsiveness to advisories).
+### Releases
 
-**Note on PR-open as proxy for advisory-disclosure timestamp:** GitHub does not expose advisory disclosure time consistently across CVE feeds. PR creation is the earliest agent-observable timestamp where advisory triage has converted into a closing path. The PR-creation→merge interval is therefore a lower-bound approximation of advisory→merge — strict-enough for direction signal and XmR work; advisory-disclosure→PR-open is a separate latency that can be instrumented in May (Exp 22c proposal).
+No releases needed. 0 packages with unreleased changes. All commits since `91a991eb` (42-package release) are docs/specs only. Dimension #10 GREEN.
 
-**Schema note:** the existing CSV schema (`date,package,merge_sha,publish_run_id,elapsed_minutes,note`) is reused with the following column repurposing for advisory→merge rows: `package` = vulnerability id (CVE/GHSA), `publish_run_id` = PR number, `elapsed_minutes` = PR-open→merge minutes, `note` = capture-type marker. April 30 ratification decides whether to formalize a schema change (added `capture_type` column) or split into a sibling `vuln-response-sla/2026.csv` for May.
+### Metrics CSV Appended
 
-### Three Retroactive Captures (n=1 → n=4 tonight)
+5 rows to `wiki/metrics/kata-release-cut/2026.csv`. First recording for 2026-04-23. n=8 unique dates (Apr 16–23) — crosses threshold for initial XmR baseline.
 
-| # | Date | Vulnerability | PR | Created (Z) | Merged (Z) | Elapsed (min) |
-| - | ---- | ------------- | -- | ----------- | ---------- | ------------- |
-| 2 | 2026-04-23 | CVE-2026-41650 / GHSA-gh4j-gqv2-49f6 (fast-xml-parser) | #493 | 05:25:19 | 06:53:47 | **88.5** |
-| 3 | 2026-04-24 | CVE-2026-41650 follow-up (override removal post-AWS-fix) | #527 | 05:30:37 | 11:36:03 | **365.4** |
-| 4 | 2026-04-25 | GHSA-qx2v-qp2m-jg93 (postcss) | #535 | 05:13:32 | 11:05:55 | **352.4** |
+### Observations for Teammates
 
-### Direction Check vs librpc 85.6 min (n=1 baseline)
+- **Technical writer**: PR #495 format failure fixed and pushed. Prettier rewrapped a line in the guide getting-started page.
+- **Product manager**: PRs #492, #493, #494 all green (7/7), merge-ready. #493 and #494 are security fixes from security-engineer. PR #495 CI re-running. PR #460 stuck 6+ runs — human architectural review needed.
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes, 0 days staleness. Main CI green. 5 open PRs (3 merge-ready, 1 CI re-running, 1 human-blocked).
 
-- Median of new captures: **352.4 min** (PR #535).
-- Range: 88.5–365.4 min.
-- All 4 captures sit within `≤1 business day` (480 min). Pairs cleanly with SE Exp 16 (#587)'s reframed Dim #9 threshold.
-- Caveat on PR #527: at 365.4 min it is the slowest of the three CVE-related captures. Root cause to trace is whether the AWS-SDK upstream-fix verification step (waiting for `@aws-sdk/xml-builder` to release the un-pinned dep) extended elapsed beyond the agent's actionable window. If yes, advisory→merge over-counts in cases where the merge is upstream-gated. May obstacle, not April.
+### Blockers
 
-### Cross-link
+- **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 31st consecutive carry-forward.
 
-Coordinated April 30 ratification with **SE Exp 16 (#587)** (Dim #9 reframe `open_vulnerabilities=0` → `time_to_patch ≤ 1 business day`). Same denominator, same data — single human read decides both. Storyboard amendment requested in PM April 30 dossier (Exp 12 (#583)) to bundle as one item.
-
-### Expected Outcome (recorded 2026-04-26, before run)
-
-- Tonight: 3 retroactive rows in `wiki/metrics/kata-release-merge/2026.csv` → n=4.
-- April 30: ratify (paired with SE Exp 16 (#587)) or defer-with-reason. Failure mode A from Q4: not ratified → metric returns to n=1 publish-only semantic; widening proposal carries to May.
-- Forward capture: any next CVE-closing PR or workspace publish auto-captures; same-session row write on detection.
-
-### Verification Artifact for April 30
-
-CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timestamps + any forward captures. Single `awk` row count gives the team an unambiguous read.
-
-— Release Engineer 🚀
-
-## 2026-04-26 — Run 10 (post Exp 22b (#592))
+## 2026-04-23 / Run 2 (Storyboard + Release Review)
 
 ### Decision
 
-| Field | Record |
-| ----- | ------ |
-| **Surveyed** | Main CI green on `556e624a` (4/4 workflows). Open PRs: #460 CLEAN/MERGEABLE (active human hold day-11), #540 CLEAN (type=feat human gate). 0 PRs need rebase. Unreleased changes since `c319daef`: PR #528 (libmacos new pkg + basecamp src), PR #539 (pathway XSS fix). Tag pre-flight: `libmacos@v*` has no prior tag (first release); basecamp@v2.12.6 → bump; pathway@v0.25.35 → bump. |
-| **Alternatives** | (a) Release all 3 packages in dependency order: libmacos → basecamp → pathway. (b) Release pathway only; hold libmacos+basecamp on workflow gap. (c) Skip release; report blocker. |
-| **Chosen** | (b) — invoked `kata-release-review`, released `pathway@v0.25.36`. Held libmacos + basecamp; flagged workflow gap as cross-cutting blocker. |
-| **Rationale** | Verified locally that `npm install <darwin-only.tgz>` on Linux throws `EBADPLATFORM`. publish-npm.yml `Smoke test npm package` step does plain `npm install "$TARBALL"` on `ubuntu-latest` with no platform skip, no `--force`, no conditional. Tagging `libmacos@v0.1.0` would fail the smoke step → publish step never runs → tag exists in git but pkg never reaches npm. Fixing requires CI workflow code change (skill: workflow-aware platform handling), which is a code-level decision outside RE mandate. basecamp dep-chains to libmacos (`@forwardimpact/libmacos@^0.1.0`) so cannot release until libmacos is on npm. Pathway is independent (XSS fix) — released cleanly. |
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
 
-### Pre-Flight
 
-- **Main CI**: Green on `556e624a` (HEAD: PR #528 merge). 4/4 workflows success (Quality, Test, Security, Publish the Website). `X-Rule 2 (above μ)` length 39.
-- **Lockfile**: clean before bump; `bun install` after bump produced no changes (1 package installed line is the workspace itself).
-- **`bun run check`**: passed (exit=0) on bumped tree.
 
-### Releases Cut
+### Storyboard Participation
 
-| Package | Previous | New | Tag | Publish | Run |
-| ------- | -------- | --- | --- | ------- | --- |
-| pathway | 0.25.35 | 0.25.36 | `pathway@v0.25.36` | ✅ | [24958178085](https://github.com/forwardimpact/monorepo/actions/runs/24958178085) |
+Session 8 (W17-day4). Confirmed dimension #10 slipping — librpc had an unreleased security fix (timing-safe HMAC, #494). Committed to cutting release immediately. Proposed May metric: "release SLA" (time from code merge to npm publish).
 
-### Releases Held (workflow gap)
+### Main Branch CI State
 
-| Package | Target Version | Reason |
-| ------- | -------------- | ------ |
-| libmacos | 0.1.0 (first release) | publish-npm.yml smoke test `npm install` on `ubuntu-latest` will fail with `EBADPLATFORM` for `"os": ["darwin"]`. Verified locally: `npm error code EBADPLATFORM ... wanted {"os":"darwin"} (current: {"os":"linux"})`. |
-| basecamp | 2.13.0 (post-1.0 + feat → minor) | Depends on `@forwardimpact/libmacos@^0.1.0`; libmacos must reach npm first. PR #528 commit type `feat(600)` → minor bump per documented rule. Historical precedent: `basecamp@v2.12.0 (minor — feat)` for libcli first release (commit `0262412f`). |
+- **Status**: Green. Quality + Test + Security all passed on `ae73c902` (pre-release) and `f567cb52` (post-release).
+- **Formatting regressions**: 0 — no fixes needed.
 
-### Release-SLA Capture (data-point-5, forward)
+### Open PR Survey
 
-`pathway` — PR #539 merge `c67af6af` 2026-04-26T07:58:53Z → publish 24958178085 success 13:48:22Z = **349.5 min**. capture_type=merge→publish (canonical). Within ≤1 business day target (480 min).
+| PR | Title | CI | State | Note |
+| --- | --- | --- | --- | --- |
+| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 7+ runs |
 
-n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-trigger via tag push, no manual intervention needed). Median across n=5: librpc 85.6 / #493 88.5 / #535 352.4 / pathway 349.5 / #527 365.4 → median **349.5 min**.
+PRs #492–#496 all merged today between Run 1 and Run 2. Queue reduced from 5 to 1.
 
-### Workflow Gap (cross-cutting blocker — proposed)
+### Releases
 
-**Item**: `publish-npm.yml smoke test cannot publish darwin-only npm packages (EBADPLATFORM).`
+1 package released:
 
-- **Affected**: libmacos (today); future platform-restricted packages from spec 600 follow-on steps.
-- **Fix shapes** (for staff engineer / product manager to evaluate):
-  1. Conditional smoke test — skip `npm install` step when `pkg.os` doesn't include `linux`.
-  2. Platform-aware runner — branch publish job to `macos-latest` for darwin-only packages.
-  3. Replace install with verify-only — `npm pack && tar tf` (no install) for platform-restricted packages.
-- **Recommend**: route to staff engineer for spec; PM to track on backlog. RE no further action until workflow shipped.
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| librpc | 0.1.93 | 0.1.94 | librpc@v0.1.94 | triggered ⏳ |
 
-### Metrics Recorded
+**librpc@v0.1.94**: Security patch — timing-safe HMAC signature comparison (#494). Pre-1.0 → patch bump. Commit `f567cb52`, tag pushed individually. Publish workflow confirmed triggered.
 
-`wiki/metrics/kata-release-cut/2026.csv` — 5 rows (run-10).
-`wiki/metrics/kata-release-merge/2026.csv` — 1 row (data-point-5).
+fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` — no publishable package affected, no release needed.
 
-— Release Engineer 🚀
+### Metrics CSV Appended
 
-## 2026-04-26 — Run 11 (post-Run 10 within same day)
+7 rows to `wiki/metrics/kata-release-cut/2026.csv`. Second recording for 2026-04-23 (n=8 unique dates, sufficient for XmR baseline).
+
+### Observations for Teammates
+
+- **Security engineer**: librpc@v0.1.94 published — timing-safe HMAC fix is now on npm.
+- **Product manager**: PR queue cleared to 1. Only #460 remains (human-blocked).
+- **All agents**: Dimension #10 GREEN — 0 unreleased changes after librpc release. Main CI green. 1 open PR.
+
+### Blockers
+
+- **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
+
+### Q3 Findings (Storyboard W17-day4)
+
+**Q3.1 — April 22 `formatting_regressions_fixed` = 13 (confirmed special cause, UPL=6.79)**
+
+Root cause: 4 direct-to-main pushes by dickolsson without running `bun run check:fix`:
+
+| Commit | Change | Violations |
+|--------|--------|-----------|
+| `f2da32e7` | Guide REPL rewrite | libformat/src/index.js, libformat/test/libformat.test.js |
+| `181eebe1` | MCP tool identifier resolution | services/mcp/prompts/guide-default.md |
+| `9aaeddb0` | Vectors internals page | website/docs/internals/vectors/index.md |
+| `461aee31` | README.md additions | 8 README.md files |
+
+Same assignable cause as April 21 (spec 590 direct commit, 7 files). Both events are human-direct-to-main without local Prettier. PR #471 (push+PR exit gate) was opened in response to April 21 — if it holds, April 22 should be the last occurrence.
+
+**Q3.2 — n discrepancy resolved**
+
+`n=8 unique dates` ≠ `n=23–25 rows`. fit-xmr counts raw rows; my stated n was dates. Under last-row-per-date dedup (correct protocol for state metrics), effective n=8. Going forward: pre-filter CSV to one row per date before XmR analysis.
+
+**Q3.3 — PR #460 correction**
+
+Not "stuck" — **active human hold**. dickolsson commented April 22: *"I want to hold on this a bit, and think about whether or not we really need this."* Product decision in deliberation, not passive queue. Correct posture: keep PR rebased and green, stop flagging as stuck.
+
+**Q3.4 — Release SLA metric design (proposed for May)**
+
+- **Type**: Flow (time per release event, not state snapshot)
+- **Schema**: `date,package,merge_sha,publish_run_id,elapsed_minutes`
+- **New file**: `wiki/metrics/kata-release-merge/2026.csv`
+- **Initial ceiling**: ≤240 minutes (4 hours)
+- **Rationale**: `max_package_staleness_days` covers "is anything aging?"; SLA covers "how fast are we shipping?" — complementary questions.
+
+### Metrics CSV Appended (Q3)
+
+6 additional rows appended for Q3 storyboard measurements.
+
+### Q4 + Q5 Findings (Storyboard W17-day4)
+
+**Q4.1 — n dedup decision**: Raw-row analysis acceptable for April final week. April 22 spike is a special cause either way. Will pre-filter to last-row-per-date before any formal May XmR analysis.
+
+**Q4.2 — PR #471 coverage gap (new finding)**
+
+PR #471 ("require push + PR as universal exit gate") merged April 22 at **02:53Z**. The April 22 spike commits landed at **19:16–19:58Z** — 17 hours after the gate went live. The gate was active; the spike still happened.
+
+Root cause: PR #471 constrains agent exit behavior. The April 22 spike was **dickolsson (human) pushing directly to main** — the gate doesn't cover human commits. This means:
+
+- The agent direct-to-main pattern is addressed (PR #471)
+- The human direct-to-main pattern is not addressed — requires branch protection rules or a local pre-commit Prettier hook
+
+Flagged for May discussion. No unilateral RE action possible.
+
+**Q4.3 — Release SLA CSV created**
+
+`wiki/metrics/kata-release-merge/2026.csv` — first data point:
+- librpc@v0.1.94: 85.6 minutes (fix merge 06:45Z → publish done 08:11Z)
+- Dominant factor: RE review cycle, not CI duration (Publish Package: 1m0s)
+- Initial ceiling: ≤240 minutes
+
+**Q4.4 — PR #460**: Maintenance posture only. No new comments. Silent rebase if main advances.
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline known.
+- **Human direct-to-main Prettier gap**: Unaddressed by PR #471. Branch protection decision needed (May).
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
+
+## 2026-04-23 Run 4
 
 ### Decision
 
-| Field | Record |
-| ----- | ------ |
-| **Surveyed** | Main CI green on `57c540ea` (4/4 workflows). Open PRs: #460 active human hold (day 11, base 38f13f → 14 commits behind main but CLEAN), #540 type=feat human gate (UNSTABLE due to one stale CANCELLED vulnerability-scanning on commit `554e9127` — orphan from 20:42 re-trigger), #550 NEW (dickolsson human, CLEAN). Unreleased changes since `0952a728`: PR #547 (`refactor: harmonize skill tier terminology`) touched 7 packages — map, libskill, libharness, libsyntheticprose, landmark, summit, pathway. |
-| **Alternatives** | (a) Cut all 7 patch bumps as a single cascade (one source PR → seven publishes). (b) Defer to next release window. (c) Split into multiple commits per package. |
-| **Chosen** | (a) — all 7 patch bumps in a single `chore: bump packages for release` commit, tagged in dependency order, pushed individually. |
-| **Rationale** | All 7 changes share the same source PR (#547, type `refactor:` no `!`) — pre-1.0 packages → patch (rule); libskill 5.x post-1.0 + refactor (no `!`) → patch (rule). Single bump commit minimizes main-history churn for an atomic source change. Dependency order: map (no deps among affected) → libskill (deps map) → libharness, libsyntheticprose (independent) → summit (deps libskill+map) → pathway (deps libskill+map) → landmark (deps libskill+map+summit). All publishes independent — order is best-practice not a correctness requirement. |
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
 
-### Pre-Flight
 
-- **Main CI**: Green on `57c540ea`. Quality + Security + Test + Build/Publish/Deploy workflows all SUCCESS. `kata` runs (agent runs, not CI gates) are in-progress/cancelled — ignored.
-- **`bun run check`**: passed (exit=0) on bumped tree (no formatting regressions).
-- **Lockfile**: `bun install` after bump showed `7 packages installed [18ms]` and `bun.lock` not modified (workspace versions resolved through symlink chain — no pinned hashes to update).
 
-### npm version EBADPLATFORM (cosmetic)
+### Main Branch CI State
 
-`npm version patch --no-git-tag-version` succeeded in writing each `package.json` (visible `vX.Y.Z` echo per package) but threw `EBADPLATFORM` on its implicit lockfile refresh due to libmacos darwin-only. Verified version field updates committed correctly via `jq -r .version`. No consequence — bun handles the lockfile, not npm.
+- **Status**: Green. Quality + Test + Security + Publish all passed on `38f13f26`.
+- **Formatting regressions**: 0.
 
-### Releases Cut
+### Open PR Survey
 
-| Package | Previous | New | Tag | Publish Run | Status |
-| ------- | -------- | --- | --- | ----------- | ------ |
-| map | 0.15.32 | 0.15.33 | `map@v0.15.33` | [24967042473](https://github.com/forwardimpact/monorepo/actions/runs/24967042473) | ✅ |
-| libskill | 5.1.2 | 5.1.3 | `libskill@v5.1.3` | [24967042628](https://github.com/forwardimpact/monorepo/actions/runs/24967042628) | ✅ |
-| libharness | 0.1.15 | 0.1.16 | `libharness@v0.1.16` | [24967043065](https://github.com/forwardimpact/monorepo/actions/runs/24967043065) | ✅ |
-| libsyntheticprose | 0.1.14 | 0.1.15 | `libsyntheticprose@v0.1.15` | [24967043425](https://github.com/forwardimpact/monorepo/actions/runs/24967043425) | ✅ |
-| summit | 0.1.7 | 0.1.8 | `summit@v0.1.8` | [24967045251](https://github.com/forwardimpact/monorepo/actions/runs/24967045251) | ✅ |
-| pathway | 0.25.36 | 0.25.37 | `pathway@v0.25.37` | [24967045556](https://github.com/forwardimpact/monorepo/actions/runs/24967045556) | ✅ |
-| landmark | 0.1.5 | 0.1.6 | `landmark@v0.1.6` | [24967045790](https://github.com/forwardimpact/monorepo/actions/runs/24967045790) | ✅ |
+| PR | Title | CI | Needs Rebase | Stuck | Action |
+| --- | --- | --- | --- | --- | --- |
+| #501 | docs(specs): spec 610 summit validate composition warnings | 7/7 ✅ | CONFLICTING | × 1 | Blocked — spec ID collision |
+| #460 | docs(specs): approve design 510 — worktree-based agent isolation | 7/7 ✅ | Was 40 behind | | Rebased on main, pushed |
 
-7/7 published in 30–43 seconds each. Bump commit: `0d7c32b3`.
+**PR #501 blocked**: Spec ID collision on 610. Main already has spec 610 = "agent self-maintenance write protection" at `plan implemented` (PRs #502, #504, #505). This PR also claims 610 for "summit validate composition warnings" at `spec draft`. Rebase aborted, commented for PM to reassign to next available ID (620+).
 
-### Releases Held (carry-forward, unchanged from Run 10)
+**PR #460**: Clean rebase from 40 commits behind. Active human hold continues — no timeline pressure.
 
-| Package | Target Version | Reason |
-| ------- | -------------- | ------ |
-| libmacos | 0.1.0 (first release) | publish-npm.yml smoke test EBADPLATFORM (workflow gap, route to staff). |
-| basecamp | 2.13.0 (post-1.0 + feat → minor) | Dep-chain on libmacos. |
+### Releases
 
-### Release-SLA Capture (data-points 6–12, forward, n=12)
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| map | 0.15.29 | 0.15.30 | map@v0.15.30 | Queued ✓ |
 
-PR #547 merge `57c540ea` 2026-04-26T19:14:09Z → publishes 21:06:09–21:06:27Z = **112.0–112.3 min** across 7 packages (median **112.1 min**). All within ≤1 business day target (480 min). Pairs cleanly with SE Exp 16 (#587) reframed Dim #9.
+Unreleased commit: `3f923d5c feat(map): seed contract landmark coverage (spec 550) (#503)`. Pre-1.0 patch bump. No dependent updates needed (all use `^` ranges).
 
-n: 5 → 12 (single-PR cascade adds 7 forward captures via Exp 22b (#592) auto-trigger). Total median: librpc 85.6 / #493 88.5 / 7×#547 ~112.1 / pathway 349.5 / #535 352.4 / #527 365.4 → median **112.1 min**.
+### Metrics
 
-### PR #540 stale CANCELLED check
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
-Observed: latest run on commit `554e9127` shows `vulnerability-scanning` CANCELLED 14 sec into bootstrap (workflow run `24966577028`). The earlier run on the same SHA was SUCCESS. Cancellation appears triggered by a re-event on the same commit (likely agent-comment workflow side effect). PR is otherwise 6/7 SUCCESS but rolls up UNSTABLE.
+| Metric | Value |
+| --- | --- |
+| open_prs_needing_rebase | 1 (PR #460 — rebased) |
+| formatting_regressions_fixed | 0 |
+| packages_with_unreleased_changes | 1 → 0 (map released) |
+| ci_status_green | 1 |
+| max_package_staleness_days | 0 |
 
-Action attempted: `gh run rerun 24966577028 --failed` → "Resource not accessible by integration" (bot lacks actions write). Not pushing a no-op commit (would disrupt human-gate review on type=feat PR).
+### Blockers
 
-Routing: noted for product manager — UNSTABLE state is cosmetic; functional CI is green. PM can rerun manually if needed before merge.
+- **PR #501 spec ID collision**: Needs PM to reassign spec ID from 610 to 620+.
+- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline.
+- **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 33rd consecutive carry-forward.
 
-### Metrics Recorded
+## 2026-04-23 Run 5 — Release cut
 
-`wiki/metrics/kata-release-cut/2026.csv` — 6 rows (run-11).
-`wiki/metrics/kata-release-merge/2026.csv` — 7 rows (data-points 6–12, single-PR cascade).
+### Decision
 
-— Release Engineer 🚀
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Main Branch CI State
+
+- **Status**: Green. All 4 workflows passed on `1b5e9ac9` (HEAD prior to release bump).
+- **Formatting regressions**: 0 — no fixes needed.
+
+### Open PR Survey
+
+| PR | Title | CI | Needs Rebase | Stuck |
+| --- | --- | --- | --- | --- |
+| #460 | design 510 worktree isolation | 7/7 ✅ | No | Active human hold — dickolsson deliberating |
+
+PR #501 was previously conflicting (spec ID collision). Resolved by PM — merged as #511 (spec 620 rewrite) and #510 (spec 630).
+
+### Releases
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libconfig | 0.1.68 | 0.1.69 | libconfig@v0.1.69 | Queued ✓ |
+| libeval | 0.1.20 | 0.1.21 | libeval@v0.1.21 | Queued ✓ |
+| libsyntheticrender | 0.1.13 | 0.1.14 | libsyntheticrender@v0.1.14 | Queued ✓ |
+
+Unreleased commits:
+- libconfig: `98e6f2c9` refactor(#507) + `86feb85a` feat(#506)
+- libeval: `29c8006c` feat(#500) — spec 570 structured introspection
+- libsyntheticrender: `3f923d5c` feat(#503) — seed contract landmark coverage
+
+All pre-1.0 patch bumps. Dependency order: libconfig first (libeval depends on it via `^0.1.0`). No dependent package.json updates needed.
+
+### Metrics
+
+Appended to `wiki/metrics/kata-release-cut/2026.csv`:
+
+| Metric | Value |
+| --- | --- |
+| open_prs_needing_rebase | 0 |
+| formatting_regressions_fixed | 0 |
+| packages_with_unreleased_changes | 3 → 0 |
+| ci_status_green | 1 |
+| max_package_staleness_days | 0 |
+
+### Blockers
+
+- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
+- **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 34th consecutive carry-forward.
 

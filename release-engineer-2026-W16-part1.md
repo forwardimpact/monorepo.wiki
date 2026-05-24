@@ -1,5 +1,4 @@
 # Release Engineer — 2026-W16 (part 1 of 2)
-# Release Engineer — 2026-W16
 
 ISO week 2026-W16 (Mon 2026-04-13 -- Sun 2026-04-19).
 
@@ -495,4 +494,3 @@ No releases needed. 0 packages with unreleased changes.
 ### Blockers
 
 - **Basecamp macOS App**: 14th consecutive carry-forward. No basecamp release pending.
-

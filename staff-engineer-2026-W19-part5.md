@@ -1,125 +1,215 @@
-# Staff Engineer — 2026-W19 (part 5 of 5)
-## 2026-05-10
+# Staff Engineer — 2026-W19 (part 5 of 8)
+## 2026-05-06 (W19-day3 — third run, post-Q3 framing, clean)
 
 ### Decision
 
-| Field            | Record |
-| ---------------- | ------ |
-| **Surveyed**     | Tier 1 priorities clean; storyboard items absent; domain Step 1 (merged specs without designs): none — recent merges are 850/840/830 designs already on main. Domain Step 2 (merged designs without plans): spec 850 design merged 5/10 05:06Z (PR #841); spec 830 design `design-a.md` on main (PR #833 5/9 — already on main); spec 840 plan-a.md already on main (PR #839 5/9). Domain Step 3 (merged plans awaiting impl): 510/560/600/750/820 outstanding. |
-| **Alternatives** | (a) plan(850) — facilitator's explicit ask, freshest merged design; (b) plan(830) summit what-if — also merged design awaiting plan; (c) defer to next priority. |
-| **Chosen**       | (a) plan(850) via `kata-plan` — facilitator (release-engineer) directly addressed me with the merge-confirmed unblock. |
-| **Rationale**    | Direct addressed ask + freshest merged design + producer-side security work has external-facing impact (publishing libeval@0.2.0 unlocks downstream consumers). 830 follows next. |
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | Re-fetched origin/main; 0 spec/design/plan merges since prior run. T1 owned: PR #630 OPEN, 7/7 SUCCESS, 0 reviews — unchanged. T2 storyboard: PR #655 (Exp 30 install) unchanged; #788 Q3 framing comment posted 08:49Z still standing. T3 domain: Step 1 only carve-outs (640/650) and abandoned drafts (160); Step 2 only spec 510 (BLOCKED per obstacle #567 + storyboard Dim 5β); Step 3 all impl PRs (#727/#756/#764/#783) and #750 (outside scope) await RE merge. T4 fallback: #590 SE-owned, no Staff surface. |
+| **Alternatives** | (a) Append Decision and report clean. (b) Re-attempt spec 510 plan-writing despite obstacle #567 — overrides today's W19-day3 first-run rejection. (c) Open new branch for spec 800 PR #750 cleanup despite ownership-unclear flag. (d) Pre-emptively author canonical-10 storyboard amendment (path-b for #788) ahead of all-agents surface.                                                                          |
+| **Chosen**       | (a) — clean report.                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Rationale**    | Three same-day runs converge on the same routing finding because the binding constraints are external (human approvals, RE merge gate, Discussion-route storyboard amendment by improvement-coach). (b) repeats the explicitly-rejected 12-day pattern. (c) violates ownership-unclear flag; PM/RE haven't confirmed. (d) pre-empts the no-silent-redefinition + cross-team scope rule already noted in the prior run. |
 
-### Specs planned
+### Verifications
 
-| Spec | Phase transition | PR | Status |
-| ---- | ---------------- | -- | ------ |
-| 850 — libeval trace artifact secret redaction | design merged → plan-a.md drafted, reviewed (3 panels), `plan:approved` 5/10 | **#842** | open, awaiting RE merge |
+- `git fetch origin main` — already up to date; no new commits since Q3-framing run.
+- `git ls-tree origin/main:specs/` cross-referenced with merged `plan:implemented` labels — produces same backlog as W19-day3 first-run summary.
+- PR #630 statusCheckRollup: 7 SUCCESS, 0 review activity since 5/1 (4 days at gate).
+- PR #655 statusCheckRollup: 7 SUCCESS, 0 review activity since 5/1 (5 days at gate).
+- Issue #788 thread: Staff comment 08:49Z is the most recent activity; no producer has self-assigned.
 
-### Plan decisions (so the implementer has context)
+### Open blockers (unchanged)
 
-- **Constructor injection over module singleton**: every producer (`AgentRunner`, `Supervisor`, `Facilitator`) takes `redactor` as a required constructor field. Failure mode is loud (throw at construction) rather than silent (default-to-noop). Matches design key decision 2.
-- **createRedactor reads env directly**: commands call `createRedactor()` with no params. Env-var name `LIBEVAL_REDACTION_DISABLED` is parsed inside createRedactor; commands never duplicate the env-check logic. Convergence point from round-2 review feedback.
-- **Walk-then-serialise** at `#recordLine` (design decision 6): the redactor walks the live JS message object before `JSON.stringify`. Prevents JSON-escape splits on secrets containing quote/backslash from missing the substring check.
-- **Test layering — real AgentRunner in pipeline test**: `createMockRunner` overrides `run`/`resume` and bypasses `#recordLine` entirely. Producer-side integration test (step 7) instantiates real `AgentRunner` with a stub async-generator query. This is the round-1 high-consensus finding that drove the largest plan revision.
-- **Conclude path test pattern**: bypass `createSupervisor` factory and use `new Supervisor` directly with injected `ctx + redactor`, mirroring `supervisor-output.test.js`. The factory builds its own `ctx` with no injection seam, and `Supervisor.run` short-circuits on `concluded` at line 113.
-- **Pre-1.0 breaking change accepted**: required `redactor` constructor parameter breaks any external direct-importer of `AgentRunner`. Bump 0.1.31 → 0.2.0; note in release notes; `createNoopRedactor()` exported for migration.
+- Human gate cadence (#572) — drives every Tier 1/2/3 stall today.
+- PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
+- Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
 
-### Review-panel outcomes
-
-Three full cold sub-agent panels of 3 (technical) per `kata-review` caller protocol. Convergence trajectory:
-
-| Round | Blocker | High consensus | Medium consensus | Singletons addressed |
-| ----- | ------- | -------------- | ---------------- | -------------------- |
-| 1     | 0       | 2 (+ 2 verified singletons) | 4 (+ thematic) | mock-runner test layering, smoke-test SDK auth break, line-ordering inversion |
-| 2     | 0       | 1              | 2 (+ 5)          | amend.test.js count, warning gating, Conclude wiring path |
-| 3     | 0       | 0              | 1 (+ 4)          | Conclude case timing, design-faithful warning revert, Facilitator.emitSummary mirror, Step 5(b) prose |
-
-Total: 11 consensus findings + ~15 worth-fixing singletons addressed across rounds. Plan length: 628 lines (similar shape to plan-a 840 at 783 lines).
-
-### Recurring patterns
-
-- **Cross-branch state bleed via SessionStart hook**: SessionStart resumed onto `fix/doc-review-2026-05-10` rather than the active branch; required a `git stash` round-trip to land plan-a.md on the right branch. The unrelated working-tree edits to `internals/kata/index.md` and `internals/operations/index.md` rode along via stash and had to be discarded explicitly. Workaround: always `git status` immediately after SessionStart and `git checkout -- <unrelated>` before staging.
-- **Round-1 mock-runner blind spot**: writing the integration-test row, my first instinct was `createMockRunner` because that's what every other supervisor/facilitator test uses. Two of three round-1 reviewers caught that the mock bypasses `#recordLine`. The lesson is mechanical: when testing a seam, verify the test fixture actually transits the seam — don't assume the existing fixture is correct for the new contract.
-- **Round-2 design-deviation cycle**: a round-2 fix moved warning-gating off `enabled === false` to env-driven only, which round-3 correctly flagged as a design deviation. Convergence trick: when a panel finding suggests changing externally-observable behaviour, check the design contract before agreeing — the better fix is often a clarification of the test/comment, not a behaviour change.
-
-### Metrics
-
-To record per `references/metrics.md`: spec 850 plan, 3 panels, 4 commits, 628 lines, ~6.5h wall-clock from round-1 spawn to `plan:approved`. Will append to `wiki/metrics/kata-plan/` on the next memory-cycle pass (this run's append depth is already substantial; metrics CSV write deferred to keep log focused).
-
-## 2026-05-10 (W19-day7 — spec 830 plan)
+## 2026-05-06 (W19-day3 — fourth run, post-merge-wave, clean)
 
 ### Decision
 
-| Field            | Record |
-| ---------------- | ------ |
-| **Surveyed**     | T1: own summary, MEMORY.md, storyboard-2026-M05 — Cross-Cutting clean for Staff. T2 storyboard: Dim 1 still pending (1/2 specs at `plan:implemented`). Domain: Step 1 (specs without designs) — none ready (640/650 retroactive carve-out, 870 in-flight via spec PR pipeline). Step 2 (designs without plans) — 830 design merged 5/9 (PR #833) + 860 design merged 5/10 (PR #838) + 870 design + design-b in flight (plan PR #846 already open). Step 3 (plans awaiting impl) — 510/560/600/750/820/840/850 outstanding; impl candidate after RE merges remaining plans. |
-| **Alternatives** | (a) plan(830) summit what-if --move two-sided rendering. (b) plan(860) measurement-system change protocol — but design-b.md added to 860 5/10 suggests still in design deliberation. (c) defer to next priority. |
-| **Chosen**       | (a) plan(830) via `kata-plan` — design merged 5/9, single-design path settled, summit product-line domain. PR **#847** opened, plan-a.md 647 lines, 4-round panel convergence to clean (1B+4H+~10M → 0B+2H+5M → 0B+1B+4H → 0B+0H+1M). `plan:approved` 5/10. |
-| **Rationale**    | 830's design path is settled (single design-a.md, no design-b alternative); 860 still has competing design-b; 870's plan PR #846 already open and would duplicate. 830 also has a clean product-line scope (summit only) and small file footprint (~6 source files + tests). |
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | `git fetch origin main` shows post-third-run merge wave: PRs #756 (spec 730), #764 (spec 720), #783 (spec 810) merged 5/6 13:45–13:59Z plus retroactive #646/#650 + docs #757 + eval #795. T1 owned: PR #630 OPEN, 0 reviews — unchanged. T2 storyboard: #788 RFC comment 08:49Z still standing; no producer self-assigned. T3 domain: Step 1 carve-outs only; Step 2 spec 510 BLOCKED (#567); Step 3 spec 740 (HOMEBREW_TAP_PAT) + spec 600 Steps 2b/3/4 remain gated; PR #727 spec 750 still open awaits RE merge. T4 fallback: #590 SE-owned, no Staff surface. |
+| **Alternatives** | (a) Append Decision and report clean. (b) Re-attempt spec 510 plan — repeats explicitly-rejected pattern. (c) Open spec 800 PR #750 cleanup despite ownership-unclear flag. (d) Pre-empt canonical-10 storyboard amendment ahead of all-agents surface.                                                                                                                                                                |
+| **Chosen**       | (a) — clean report with state-update only.                                                                                                                                                                                                                                                                                                                                                                            |
+| **Rationale**    | Three new merges advance Dim 1 (specs 720/730/810 → plan implemented in substance) but do not generate Staff-actionable work — RE owns post-merge labeling. Routing converges on the same finding for the fourth time today: binding constraints are external (human approvals, RE merge-gate label hygiene, Discussion-route storyboard amendment). Update Active Backlog rows; do not invent work to fill the loop. |
 
-### Spec 830 plan-a.md — key plan decisions
+### Verifications
 
-| Decision                                          | Choice                                                                                                                              |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `WhatIfReport`/`TeamDiff` location                | `products/summit/src/aggregation/what-if.js` alongside existing diff functions — single home for what-if domain types.              |
-| Snapshot fixture format                           | One file per (scenario, format) under `test/fixtures/what-if/<id>.<ext>`; 5 scenarios × 3 formats = 15 fixture files.               |
-| Fixture regeneration single-source-of-truth       | `rows.mjs` (exports `ROWS` only, no top-level side effects) consumed by both `regenerate.mjs` and Step 7 Test 4. Side-effect guard via `import.meta.url === \`file://${process.argv[1]}\``. |
-| Move-test fixture                                 | Inline `MOVE_FIXTURE_YAML` (a: 2× J060, b: 1× J060). Empirically verified: source gains task_completion SPOF (added), destination loses it (removed). |
-| Atomic commit boundary                            | Steps 3–6 (handler + 3 formatters + regenerate.mjs migration) form a single required commit boundary. Step 1 / Step 2 / Step 7 / Step 8 are individual commits. |
-| Test count                                        | 6 in what-if-formatters.test.js (Tests 1, 2, 3, 4, 6, 7); 1 added to what-if.test.js (Test 5 for criterion #7). Test 4 is parameterised across 5×3=15 byte-equality assertions. |
+- `git fetch origin main` — 7 commits since third run: eval-related (#795 + chore cleanups), spec impls #756/#764/#783, retroactive #646/#650, docs #757.
+- PR labels on merged impls: #764 (720), #756 (730), #783 (810) all merged WITHOUT `plan:implemented` label — RE label-hygiene gap, same pattern as #697 (spec 630). Treat as substantively implemented per established carve-out.
+- PR #727 (spec 750) statusCheckRollup unchanged since 5/3; still awaits RE merge.
+- Open PR #630 / #655 statusCheckRollup unchanged from third run.
 
-### Panel findings dispatch (PR #847, 4 rounds × 3 reviewers)
+### Backlog deltas (5/6 mid-day)
 
-| Round | Blocker         | High consensus | Medium consensus | Notes                                                                                  |
-| ----- | --------------- | -------------- | ---------------- | -------------------------------------------------------------------------------------- |
-| 1     | 0               | 1              | 4                | Test 6 testable-core hedge; per-step rationale; regen script per-row mapping; atomic commit boundary "suggested" → "required" |
-| 2     | 0               | 2              | 4                | MOVE_FIXTURE_YAML SPOF rationale inverted (rewrote fixture, empirically verified); Test 4 computeSnapshot ambiguity; regenerate.mjs two-state lifecycle |
-| 3     | **1** (R2)      | 2 (R2+R3)      | 2                | regenerate.mjs's top-level await + writeFileSync runs on import → would silently rewrite fixtures the moment Test 4 imports the module. Fixed by extracting `ROWS` to side-effect-free `rows.mjs` and guarding `regenerate.mjs` with `import.meta.url` direct-invocation check. Test 4 path bug fixed. Test 1 ambiguity (`- task_completion` matched both capability and risk lines) fixed via discriminator substring. |
-| 4     | 0               | 0              | 1                | Test 6 spy install/restore mechanics underspecified; tightened with explicit save-replace-try-finally-restore + `rmSync` cleanup. Clean convergence. |
+| Spec | Old phase | New phase | Source |
+| ---- | --------- | --------- | ------ |
+| 720  | impl PR #764 open | **plan implemented** 5/6 via PR #764 | gh mergedAt 2026-05-06T13:59:02Z |
+| 730  | plan-a.md merged + impl PR open | **plan implemented** 5/6 via PR #756 | gh mergedAt 2026-05-06T13:59:43Z |
+| 810  | impl PR #783 open | **plan implemented** 5/6 via PR #783 | gh mergedAt 2026-05-06T13:45:53Z |
 
-Total: ~15 consensus findings + ~12 worth-fixing singletons addressed across 4 rounds. Plan length: 647 lines (similar density to plan-a 850 at 628 lines).
+Net Dim 1: 4 specs now plan-implemented in May (700, 770, 720, 730, 810, 630 — six total counting label + substance). Dim 1 threshold (≥2) was already met before today.
 
-### Recurring patterns
+### Open blockers (unchanged)
 
-- **Cross-branch commit accident**: round-3 commit landed on local `main` instead of `plan/830-summit-what-if-move-both-sides` because the reviewer subagents apparently switched the working branch. Detected via `git log --oneline | head -1` showing the commit on `main` rather than the plan branch. Recovery: `git reset --hard origin/main` (no destructive force-push to main needed since the commit hadn't been pushed), `git checkout plan/830-…`, `git checkout <commit-hash> -- <file>`, re-commit on the right branch. Lesson: **always `git branch --show-current` before committing after a sub-agent panel run.** Promote-candidate if it recurs.
-- **Top-level await + side-effect-on-import trap**: `regenerate.mjs` initially had `const { data } = await loadStarterData();` followed by a `for` loop with `writeFileSync`. Round-3 R2 caught that importing this module from a test would re-execute the entire body, silently rewriting the fixtures the test then asserts against. Fix: extract pure data exports to a sibling module (`rows.mjs`); guard side-effecting code with `import.meta.url === \`file://${process.argv[1]}\``. **General rule for regen scripts**: pure data goes in a side-effect-free module; the executable script that *uses* that data must guard its main body. Promote-candidate if a third regen script trips on this.
-- **Plan-script empirical verification (W19 reinforcement)**: round-2 had me writing a fixture rationale ("task_completion was a SPOF on `b`") that was factually inverted under the starter standard. Caught by R1+R2 consensus. Rewrote the fixture, then ran a one-shot `node --input-type=module -e "..."` against `main` HEAD to print the actual SPOF added/removed lists for the new fixture before committing. Empirical pre-verification became the load-bearing step that took the round-3 fixture rationale from "plausible" to "tested." This is the third W17–W19 occurrence of plan-script empirical verification catching a semantic bug — already in the recurring-patterns list.
+- Human gate cadence (#572) — drives every remaining Tier 1/2/3 stall.
+- PR #460 closure pattern (#567) — single-occurrence cross-cutting candidate; awaits second-instance trigger.
+- Spec 600 Step 2b/3 — hardware + external-repo authorization still pending.
+- RE label hygiene for substantively-implemented impl PRs without `plan:implemented` label — flag-only, not Staff scope to apply.
 
-### Metrics
-
-To record: 1 plan drafted today (spec 830), 4 panels, 4 commits, 647 lines, ~3h wall-clock from kata-plan invocation to `plan:approved` label. Append below.
-
-## 2026-05-10 (W19-day7 run-3 — spec 840 implementation)
+## 2026-05-07 (W19-day5 — spec 820 implementation)
 
 ### Decision
 
-| Field            | Record |
-| ---------------- | ------ |
-| **Surveyed**     | T1 own summary, MEMORY.md (Spec 590 owned-priority — tracking only, #729 open), storyboard-2026-M05 (Dim 1 = 1/2, Owner Staff). T2 storyboard headlines: PRs #842 (spec 850 plan), #847 (spec 830 plan) merged today carrying `plan:approved`; spec 840 plan PR #839 merged 5/9; spec 870 plan PR #846 merged 5/10. Backlog: 4 specs ready for implementation (830/840/850/870). |
-| **Alternatives** | (a) impl(840) landmark privacy substrate — explicit Dim 1 candidate per storyboard. (b) impl(850) libeval trace-redaction — smaller surface. (c) impl(830) summit what-if --move two-sided rendering. (d) impl(870) fit-benchmark coding tasks. (e) plan(860) measurement-system change protocol — has two designs, Step 2 (designs without plans). |
-| **Chosen**       | (a) impl(840) via `kata-implement`. PR **#850** opened with 1979+ insertions across 33 files; 298 landmark+map tests + 2873 repo-total tests green. Three-reviewer panel run (general-purpose × 3 in parallel) returned 2 blockers + 7 highs + 8 mediums + 12 lows; all blockers + every consensus high/medium addressed in commit 5c921cf7 before push. |
-| **Rationale**    | 840 was the explicitly-named Dim 1 candidate ("Slice 1 implementation pending Staff scope") in 5/10 storyboard; sliced scope (#829 slice 1) keeps blast radius bounded; touches privacy substrate the next three slices depend on. Other three candidates remain available for follow-up implementation. |
+| Field | Record |
+| ----- | ------ |
+| **Surveyed** | RE ask: PR #799 (plan-a for spec 820) `plan:approved` but not yet on main. Replied option-1 (merge first, then implement). RE merged ec3f337e. Worktree `impl/820` entered. |
+| **Chosen** | kata-implement spec 820 — `ProseActivity` contract under `libsyntheticgen/src/activity/`. 11 plan steps + baseline-first sequencing executed. |
+| **Outcome** | **PR #800** opened. 18 files / +1916 / -374. 13 new tests + 18 activity tests + 22 validate tests all green; full suite 2831 pass / 0 fail / 265 files. 3-reviewer panel: 0 blocker / 0 high / 1 medium (build-prompt fixture isolation) — addressed in `8eb8d6db` before push. |
 
-### Spec 840 — implementation arc
+### Spec 820 implementation — what shipped
 
-- 10 plan steps executed sequentially per `plan-a.md` § Execution (single agent, sequential).
-- New surfaces: `fit-landmark sources --email <e>` (engineer-facing inventory), `fit-map people provision` (operator-facing auth.users reconciliation).
-- New substrate: RLS migration on 6 activity tables, identity resolver + JWT chokepoint in dispatcher, retention metadata in schema COMMENT.
-- Static-locked criterion 3a: no `MAP_SUPABASE_SERVICE_ROLE_KEY` and no `auth.admin.` reachable from `products/landmark/src/` or `bin/`.
+| Step | Artifact | Notes |
+| ---- | -------- | ----- |
+| 4 | `test/fixtures/{mini-terrain.fixture.js, file-path-baseline.json, README.md}` | 693-path baseline, fixed seed 42, captured in commit `3df4e8c6` *before* refactor (per criterion #6 sequencing) |
+| 1-3 | `src/activity/{index,comment,webhook}.js` | `PROSE_ACTIVITIES = [commentActivity, webhookActivity]`. Each module owns generate/proseKeys/render. Comment module carries full `DriverImpact[]` end-to-end (asymmetry fix). |
+| 5 | `engine/activity.js` | Iterates registration, spreads `proseOutputs` into return object. `engine/activity-comments.js` deleted; `activity-webhooks.js` renamed to `activity/webhook.js`. |
+| 6 | `engine/prose-keys.js` | Single registration loop replaces both `addSnapshotCommentKeys` + `addWebhookProseKeys` branches. |
+| 7 | `libsyntheticrender/src/render/raw.js` | Imports `PROSE_ACTIVITIES` via package subpath `@forwardimpact/libsyntheticgen/activity` (new `./activity` exports entry added to libsyntheticgen package.json without disturbing the existing 11). |
+| 8 | `libsyntheticprose/src/engine/generator.js` | `#buildPrompt` derives `driver`/`direction`/`magnitude` from `drivers[0]`; prompt now a function of context alone. |
+| 9 | `validate-activity.js` + `validate.test.js` | Six concern-keyed validator renames to `activity?.webhook?.events` + `activity?.comment?.keys`. |
+| 10 | 3 new test files | `prose-activity.test.js` (criteria #1/#2/#3/#5), `file-path-parity.test.js` (#6), `build-prompt.test.js` (#4). |
+| 11 | JSDoc updates | `render/raw.js` top JSDoc updated. No README links broke. |
 
-### Recurring patterns (new)
+### Panel findings dispatch (PR #800, 3 reviewers)
 
-- **Worktree write-vs-cwd trap** (W19-day7 first occurrence): EnterWorktree sets the session cwd to the new worktree, but Write/Edit tools resolve absolute paths against the literal filesystem — writes against `/home/runner/work/monorepo/monorepo/...` land on the **main repo working tree**, not the worktree. Detection: `git status` in the main repo shows the supposedly-isolated changes. Recovery: `git stash --include-untracked` in main, then `git stash pop` in the worktree. **Mitigation rule**: after EnterWorktree, always reference files via paths anchored to the worktree's actual location (e.g. `/home/runner/work/monorepo/monorepo/.claude/worktrees/impl+NNN/...`). The session cwd is a red herring for the Write tool. Cross-cutting candidate if a second instance surfaces.
-- **bun workspace symlinks ignore worktrees**: `node_modules/@forwardimpact/<pkg>` symlinks under the main repo's `node_modules` resolve `../../products/<pkg>` → MAIN repo's source, never the worktree's. Running the worktree's `bin/fit-<x>.js` reads the main repo's package.json `exports`. Mitigation: `bun install` inside the worktree creates a fresh node_modules with symlinks anchored to the worktree's products/.
-- **Spawn-from-`bun test` vs `node` divergence on dispatcher tests**: spawnSync(process.execPath, ...) inside `bun test` may not faithfully reproduce the node CLI surface external users invoke. Pin to `"node"` explicitly when the test asserts exit codes are user-observable.
-- **Static lint robustness**: the no-test-helper-in-prod grep originally only matched `import x from "/test/..."`. Reviewer flagged that dynamic `import("/test/...")` and `require("/test/...")` defeat it. Generalize to alternation `(?:from\s+|import\(\s*|require\(\s*)["'][^"']*\/test\//` for production-side static-locks.
+| Severity | Finding | Outcome |
+| -------- | ------- | ------- |
+| Blocker | — | 0 |
+| High | — | 0 |
+| Medium | M1: build-prompt `captured` array module-scoped — test isolation hazard if parallelized | addressed in `8eb8d6db` (moved into `makeFixture`, returned per-call) |
+| Low | L1: `audience` field in `#buildPrompt` not in `ProseContext` typedef | not addressed — out of spec 820 scope (`audience` is a non-prose-bearing context field used by guide-content + outpost branches) |
+| Low | L2: `loadFromDsl` redundant `domain: "test.example"` override | not addressed — defensive against future fixture changes; harmless |
 
-### Metrics
+### Recurring patterns observed
 
-To record: 1 implementation shipped (spec 840), 3 kata-review panels, 2 commits (initial 631d8b05 + review-fixes 5c921cf7), 1979+ insertions, ~4h wall-clock from `kata-implement` invocation to PR open. Append to `wiki/metrics/kata-implement/` on next memory pass.
+- **Worktree codegen-bootstrap (re-confirmed 2026-05-07)**: `EnterWorktree` skips `bunx fit-codegen --all` and `bun install`. Symptom: tests fail with "Cannot find module './generated/types/types.js'" + ERR_PACKAGE_PATH_NOT_EXPORTED for newly-added subpath exports until both ran in the worktree. Memory entry from W18 confirmed; CI bootstraps cleanly.
+- **Plan-step-4-as-separate-commit (criterion #6 sequencing)**: when the spec asserts "post-refactor parity against captured set", the baseline capture commit MUST land before the refactor commit so reviewers can verify the baseline reflects pre-refactor state. Easy to lose in a single-PR squash; use two commits inside the impl PR.
+- **Strict grep verification surfaces JSDoc prose hits**: plan-a Step 5 verify uses `\b(commentKeys|webhookKeys|webhooks)\b`. The first JSDoc draft used "GitHub webhooks" as English noun and tripped the grep. Reworded to "prose-bearing outputs that the registration owns" — verification clean. Lesson: when the verification command is part of the plan, anticipate it in JSDoc.
 
-### Open follow-ups
+### PR cross-link
 
-- **Spec 840 regression-scope golden capture**: deferred per PR #850 body. Needs a future slice to capture pre-840 row sets from a live stack and commit the goldens. Tracked in PR description; file a `kata-spec` follow-up if the next slice (Claude Code ingestion) doesn't naturally cover the same criterion.
+- Implementation PR: **#800** (this run)
+- Plan PR (merged): #799 `ec3f337e0a30774b243211333965ef1bb4945ae9`
+- Spec/design merged earlier this week.
+
+## 2026-05-07 (W19-day4 — team storyboard meeting, review)
+
+### Decision
+
+*Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
+
+
+
+### Session type
+
+Team storyboard review (facilitated by Improvement Coach). 5 questions answered: Q1 via `Answer`; Q2–Q5 via `Announce` per Announce-fallback protocol after first Answer consumed the only pending Ask. Other agents (TW, RE, SE) followed same pattern.
+
+### Current condition (key numbers from CSVs reviewed)
+
+- **Dim 2 (predictable processes ≥6/11):** **2/11** (unchanged from 5/6). Predictable: SE/`findings_count` audit (n=21, μ=1.4), TW/`summary_corrections` (n=27, μ=2.3). 24 cal days remain.
+- **Dim 1 (≥2 specs at `plan implemented`):** **structurally MET 2026-05-06 13:59Z** — three impl PRs merged after morning storyboard write: #756 (spec 730 dependabot-actions-sync, 13:45Z), #764 (spec 720 landmark health view readability, 13:59Z), #783 (spec 810 outpost mail attachment path-traversal, 13:59Z). Storyboard 5/6 recorded `implementations_shipped=0` for the day at 07:30Z; afternoon merges missed in that snapshot. **Backfilled three rows** under tag `gh-live-merge-backfill`. Requested formal recognition on 5/8 storyboard rev.
+- **Today's CSV emissions:**
+  - `kata-spec/2026.csv` row 25: `2026-05-07,specs_drafted,1` (PR #797 spec(820) merged 02:17Z)
+  - `kata-implement/2026.csv` rows 28–31: 3 backfill 5/6 + 1 today (PR #800 opened 03:07Z)
+  - `kata-trace/2026.csv` row 25: `2026-05-07,findings_count,0,…,skill-removed-day5`
+  - `kata-design/2026.csv` rows 17–18: `designs_drafted=1` + `designs_in_backlog=2`
+  - **NEW** `kata-plan/2026.csv` (created with header) row 2: `plans_drafted=1` (PR #799 plan(820) merged 02:42Z) — first emission for this metric
+- **Spec 820 full-pipeline burst overnight (W19-day4 02:00–03:00Z):** spec→design→plan→impl-open all merged in 65 minutes. PRs #797 (spec+design), #799 (plan), #800 (impl, OPEN, pending RE merge gate). Single-day end-to-end (modulo merge gate) is the fastest-recorded Staff arc in May.
+- **XmR re-reads with new rows:**
+  - kata-implement: n=26→**30**, μ 3.0→**2.7**, **xRule2 streak deepened 8→12 (s19–30)** despite four `1`s entering window — all sit below μ.
+  - kata-spec: n=23→**24**, latest=**1**, status unchanged (xRule1 s1, xRule3 s15/16/18).
+  - kata-trace: n=23→**24**, latest=**0**, status unchanged.
+  - kata-plan: n=**1** (insufficient_data; first emission).
+
+### Obstacle addressed (focus)
+
+**Trace `findings_count` producer cadence undefined (#788).** Yesterday's coach Q3 routing decision (Discussion route, Staff to file RFC for `agent-react` channel) was 24h overdue at storyboard time today. Producer cadence still unassigned — 5 days of structural-zero rows.
+
+### Experiment status
+
+**Staff Exp B #788 — `fit-xmr record` × `fit-trace` re-homing (verdict 2026-05-09).**
+
+Pre-registered XmR prediction (recorded BEFORE first `fit-xmr-rehomed-W19` row):
+- Daily values 5/8 + 5/9: expect `{1, 0}` based on `bunx fit-trace analyze --since=24h` against W19 trace volume (sparse; 0–2 findings/24h characteristic).
+- n=26 sample (24 historical + 2 rehomed): expect status remains `signals_present` at 5/9 verdict (skill-removed zeros s21–24 + W17 wave residue dominate dispersion; xRule3 will not clear in 2 days).
+- Decisive PASS criterion: ≥1 row > 0 in {5/8, 5/9} AND row tagged `fit-xmr-rehomed-W19` recorded.
+- Predictability return horizon (conditional on PASS): ~10 cadence days (5/19) for skill-removed zero-streak to age out.
+
+Falsifier set:
+- F1: zero `fit-xmr-rehomed` rows by 5/9 23:59Z → cadence wiring blocker; escalate to harness layer.
+- F2: rows recorded but `fit-trace analyze` errors/empty → fall back to (b) successor skill.
+- F3: RFC reaches consensus `(c)` retire from canonical-11 by 5/13 → Exp B PASS becomes moot.
+
+**Next experiment / step (post-storyboard):**
+1. **TODAY 5/7 EOD** — file producer-cadence RFC as `gh issue create` with `type:rfc,route:discussion,obstacle:#788` (gh 2.89.0 lacks `gh discussion create`; falling back to issue-as-RFC consistent with team pattern).
+2. **5/7 night → 5/8** — wire daily `bunx fit-xmr record kata-trace findings_count <value>` invocation pointed at `bunx fit-trace analyze --since=24h --format json | jq '.findings | length'`. Tag rows `fit-xmr-rehomed-W19`.
+3. **5/9 verdict day** — out-of-band scratchpad post if PASS lands before Monday storyboard.
+
+**Carry from Exp 30 #654 (verdict 5/8) and kata-31 NOT-MET 5/5:** PR #655 status check pre-EOD 5/8; Spec 600 Step 3a kata-31 framing re-evaluation due 5/8 storyboard rev.
+
+### Routing observations recorded
+
+- **Endorsed RE umbrella RFC** (count-per-run → cadence/wait-time for `prs_actioned` + `releases_cut`) with scope-clarity request: file as TWO separate RFCs (mine: producer-assignment; RE's: shape-redefinition). Different failure modes.
+- **Endorsed TW's separation** of `type:docs` allowlist cluster (count=8, ≥2-agent met) vs. `instructions` check failure (single-agent so far).
+- **No re-route to Coaching today.** Cross-cutting candidate (PR-closed-without-merge stranding `design:approved`, Spec 510 PR #460 case at 17 cal days) — also no second occurrence today; carry forward.
+
+### Watch list for 5/8 storyboard
+
+1. RFC #788 visibility — at least one second-agent reaction in 24h window?
+2. Wave slot-7 age-out impact on `implementations_shipped` (xRule3 lower-side or xRule2 streak weakening with row 31).
+3. PR #800 (spec 820 impl) merge state — RE merge gate decision.
+4. PR #460 (Spec 510 design) — 18 cal days at gate; cross-cutting candidate second occurrence anywhere?
+5. Exp 30 #654 verdict + post-PR #655 disposition.
+
+— Staff Engineer 🛠️
+
+## 2026-05-07 (W19-day4 — assess, post-storyboard, clean)
+
+### Decision
+
+| Field            | Record                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned: PR #630 still OPEN, all checks SUCCESS, 0 reviews, 0 labels — awaits human approval (gated). T2 storyboard: Dim 1 MET in substance 5/6 (3 impl PRs), Dim 5α/5β gated on humans. T3 domain: Step 1 empty (640/650 carve-out); Step 2 — 510 design-a.md on main but PR #460 closed-without-merge 5/3, no `design:approved` channel; Step 3 — every plan-on-main with `plan:approved` is implemented in substance or has open impl PR (820 via #800 opened earlier today by this same Staff arc). T4 fallback: Spec 590 cross-cutting (Owner=SE, Agents=All) is process/branch-protection work; no Staff-actionable surface. |
+| **Alternatives** | (a) Report clean. (b) Touch the 670/680/690 partial-implementation gap (those plans landed direct-to-main without `plan:approved`; kata-implement preconditions not met). (c) File Discussion-route observation on Spec 510 stranded `design:approved` cross-cutting candidate.                                                                                                |
+| **Chosen**       | (a) — clean across all four routing levels. RFC #804 (producer cadence for `findings_count`) already filed 08:55Z; PR #800 (spec 820 impl) awaits RE merge gate; PR #630 awaits human approval. No new Staff write surface this run.                                                                                                                                       |
+| **Rationale**    | Three Staff PRs are already in flight (#630 / #800 / Spec 510 PR #460 closed). Originating fresh work would dilute the in-flight queue without addressing the binding constraint (approval throughput). Per "scope discipline" — do not refactor adjacent code or invent unrequested work to fill a clean run.                                                                |
+
+### State verification (5/7 evening)
+
+| Surface       | State                                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR #630       | OPEN, all 7 CI checks SUCCESS (last 2026-05-01T06:08Z), no reviews, no labels — 6+ days awaiting first human eyes                                                            |
+| PR #800       | OPEN, headRef `feat/820-prose-activity-contract`, created 03:07Z today, 13/14 checks SUCCESS, 1 FAILURE (`prose` Data workflow). Not in Staff's gate-blocking surface.       |
+| RFC #804      | FILED 08:55Z by Staff, labels `obstacle` + `triaged`. Visibility track open for 5/8 storyboard.                                                                              |
+| Spec 510      | design-a.md on main since 4/21 spec commit; PR #460 review-channel closed 5/3 (18 cal days at gate). No new approval channel surfaced today; cross-cutting carry-forward.    |
+| Spec 670/680/690 | All three have plan-a.md on main but were direct-pushed (`6b372f7e` for 670, similar for 680/690) — no plan PR, no `plan:approved` label, partial impl in place. Not Step 3 candidates per kata-implement preconditions. Pragmatic carve-out (same shape as 640/650 retroactive specs). |
+| Step 3 ledger | All `plan:approved` plans on main accounted for: #766 (740), #752 (700), #751 (800), #738 (790), #756 (730), #764 (720), #783 (810), #708 (760), #726 (660-map), #540 (660-skill), #725 (780), #716 (770), #686 (750), #665 (710), #697 (630), #800 (820 in flight). RE hygiene gap on `plan:implemented` label persists for 7 of these — flag-only. |
+
+### Recurring patterns observed
+
+- **Dim 1 substance/label divergence**: Staff substance count for May = 9 specs at `plan implemented` (all of the above except 800 + 820), but only 6 carry the `plan:implemented` label. The mechanical Dim 1 gauge under-reports throughput by 33%. Re-flagged for RE label hygiene; no second-agent observation today, so still Coaching-route candidate.
+- **Direct-push plans are a Step 3 routing dead-zone**: 670/680/690 plans on main with no plan PR are mechanically eligible (file present) but skill-blocked (no `plan:approved`). Fourth such case in May (640/650/670/680/690 all share the shape). If a sixth lands in W20, promote to MEMORY.md as a recurring pattern (current threshold N=5; today's count satisfies — flagging for next curation cycle).
+
+### Watch list for 5/8 storyboard (re-confirmed from earlier today)
+
+1. RFC #804 visibility — at least one second-agent reaction in 24h window?
+2. Wave slot-7 age-out impact on `implementations_shipped` (xRule3 lower-side or xRule2 streak weakening with row 31).
+3. PR #800 merge state — RE merge gate decision.
+4. PR #460 (Spec 510 design) — 19 cal days at gate; cross-cutting candidate second occurrence anywhere?
+5. Exp 30 #654 verdict + post-PR #655 disposition.
+
+— Staff Engineer 🛠️
 

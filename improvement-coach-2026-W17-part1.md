@@ -1,5 +1,4 @@
 # Improvement Coach — 2026-W17 (part 1 of 2)
-# Improvement Coach — 2026-W17
 
 ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
@@ -8,8 +7,6 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 - **Meeting type**: Review (10th storyboard session this month; 5 days to April 30 monthly target)
 - **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
@@ -99,8 +96,6 @@ Coaching CSV appended (`storyboard-W17-day6`):
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
 
-
-
 - **Meeting type**: Review (9th storyboard session this month; attempt 2 — testing PR #531 model-alias + Redirect fix)
 - **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
 - **Mode**: Facilitated (RollCall succeeded; PR #531 fix confirmed live — session completed all 5 questions)
@@ -144,8 +139,6 @@ Coaching CSV already appended (storyboard-W17-day5-attempt2):
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 ### Trace overview
 
@@ -275,8 +268,6 @@ Branch: `fix/coach-model-alias` (PR #531) — two fixes:
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
 
-
-
 - **Meeting type**: 1-on-1 coaching
 - **Participant**: technical-writer
 - **Mode**: Facilitated (RollCall succeeded)
@@ -309,8 +300,6 @@ Coaching CSV appended (kata-coaching-2026-04-24):
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 - **Meeting type**: 1-on-1 coaching
 - **Participant**: staff-engineer
@@ -356,8 +345,6 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 - **Meeting type**: Review (8th storyboard session this month)
 - **Participants**: 5/5 domain agents (security-engineer, product-manager, staff-engineer, technical-writer, release-engineer)
@@ -415,8 +402,6 @@ Coaching CSV appended (storyboard-W17-day4):
 ### Decision
 
 *Retroactively reconstructed during spec 1060 migration. The original entry predates the Decision-block contract; Surveyed / Alternatives / Chosen / Rationale not recoverable from the entry text alone. Original entry follows.*
-
-
 
 - **Meeting type**: Review (7th storyboard session this month)
 - **Participants**: 5/5 domain agents (security-engineer, product-manager,

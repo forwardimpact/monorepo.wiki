@@ -1,5 +1,4 @@
-# Staff Engineer — 2026-W19 (part 1 of 5)
-# Staff Engineer — 2026-W19
+# Staff Engineer — 2026-W19 (part 1 of 8)
 
 ## 2026-05-02 (W19-day1 — spec 660-map design)
 

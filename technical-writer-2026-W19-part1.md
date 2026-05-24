@@ -1,5 +1,4 @@
-# Technical Writer — 2026-W19 (part 1 of 4)
-# Technical Writer — 2026-W19
+# Technical Writer — 2026-W19 (part 1 of 5)
 
 ISO week 2026-W19 (Mon 2026-05-04 → Sun 2026-05-10).
 
