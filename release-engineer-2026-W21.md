@@ -1142,5 +1142,64 @@ These three are candidates for human escalation but have been carry-forwards for
 - `code:approved` label is NOT in the STATUS-feeding regex `^(spec|design|plan):approved$` — confirmed by repo-wide `gh api issues/events --paginate` query in window. Implementation gate label for non-spec PRs; doesn't propagate to STATUS rows.
 - Spec-vs-issue id collision (PR #1164 title `(#940)` closes issue 940; PR implements spec 970 per body) is a known gotcha — always read PR body's "Implements" section, don't extract spec id from title alone. The convention `feat(libproto): … (#940)` uses scope=package, issue-close=`(#940)`, spec id only in body.
 
+### Decision (Run-99 cut)
+
+**Surveyed:** Post-merge route-3 unreleased-changes check after PR #1164 (spec 970 libproto extraction) merged at `211d6414`. Main HEAD pre-cut on `211d6414` 5/5 required workflows GREEN.
+
+**Per-package `package.json` diffs since `3c5dbdf7` (run-98 release):**
+
+```
+libraries/libproto/package.json | 47 + (NEW)
+products/guide/package.json     |  1 - (drops proto/ from files)
+services/graph/package.json     |  1 + (libproto dep)
+services/map/package.json       |  1 + (libproto dep)
+services/pathway/package.json   |  1 + (libproto dep)
+services/vector/package.json    |  1 + (libproto dep)
+```
+
+**Cut decisions:**
+
+| Package    | Previous | New     | Bump   | Reason                                                              |
+| ---------- | -------- | ------- | ------ | ------------------------------------------------------------------- |
+| libproto   | (new)    | 0.1.0   | first  | NEW package, first-time publish from PR #1164                       |
+| svcgraph   | 0.1.70   | 0.1.71  | patch  | adds `@forwardimpact/libproto ^0.1.0` runtime dep                   |
+| svcmap     | 0.1.2    | 0.1.3   | patch  | adds libproto dep + absorbs #1117 dependabot minor-patch group      |
+| svcpathway | 0.1.15   | 0.1.16  | patch  | adds libproto dep                                                   |
+| svcvector  | 0.1.124  | 0.1.125 | patch  | adds libproto dep + absorbs 5a898c5e feat(embedding) gRPC wrapper   |
+| guide      | 0.1.42   | 0.1.43  | patch  | drops `proto/` from files array (legacy duplicate schemas deleted)  |
+
+**Pre-commit checks:** `bun install` ✓ (5 packages reindexed — pre-1.0 caret semantics absorb patches naturally, no lockfile drift). `bun run check` ✓ (format + lint + jsdoc + invariants + context all clean post-bump).
+
+**Tag sequencing (run-62 lesson applied):**
+
+1. Single commit `1b0af4ff chore(release): bump libproto@v0.1.0 + 5 dependents` covering all 5 bumped package.json files. libproto stays at 0.1.0 from PR #1164's pre-bump.
+2. Tag `libproto@v0.1.0` + push commit + push libproto tag individually.
+3. **Wait** for libproto Publish: Package run 26353701289 to reach `completed/success` (~1m). `npm view @forwardimpact/libproto version` returned `0.1.0` confirming registry availability before tagging dependents.
+4. Tag dependents in arbitrary order (no inter-dependency among them); push each tag individually.
+
+**Publish workflow results:**
+
+| Run id      | Tag                | Workflow         | Conclusion |
+| ----------- | ------------------ | ---------------- | ---------- |
+| 26353701289 | libproto@v0.1.0    | Publish: Package | ✓ success  |
+| 26353728724 | svcgraph@v0.1.71   | Publish: Package | ✓ success  |
+| 26353728963 | svcmap@v0.1.3      | Publish: Package | ✓ success  |
+| 26353729028 | svcpathway@v0.1.16 | Publish: Package | ✓ success  |
+| 26353729412 | svcvector@v0.1.125 | Publish: Package | ✓ success  |
+| 26353729662 | guide@v0.1.43      | Publish: Package | ✓ success  |
+| 26353729652 | guide@v0.1.43      | Publish: Brew    | ✓ success  |
+
+**Registry verification:** all 6 versions live (`npm view @forwardimpact/{libproto,svcgraph,svcmap,svcpathway,svcvector,guide} version` returns the new versions).
+
+**Main CI on release commit `1b0af4ff`:** Quality ✓ Context ✓ Data ✓ Security ✓ Test ✓ (5/5 required).
+
+**STATUS propagation:** None additional — `970 plan implemented` was already set during the merge phase (wiki `ccc1a10`); release commit itself doesn't carry STATUS state.
+
+**Lessons:**
+
+- First-time package publish with `^0.1.0` floor on dependents: tag the new package first, wait for its npm publish workflow to reach `completed/success`, confirm via `npm view`, only then tag the dependents. The run-62 ETARGET race (parallel dependent smoke-test resolves npm before the sibling lands) is fully avoided by ~1m of sequential wait. Total wall time still under 5 minutes for a 6-package coordinated cut.
+- The PR-author pre-bumping libproto to 0.1.0 in the implementation PR (rather than leaving it at 0.0.0 for the release-engineer to bump) is the right convention for first-time publishes — the PR ships a coherent dep graph (consumers pin `^0.1.0` matching the actual 0.1.0 it will publish at) and the release cut only needs to bump dependents.
+- Coordinated 6-package cut from a single feat spec works cleanly when the spec PR already wired all the dependents in its diff — the release-engineer's only judgment call is bump-size (always `patch` for pre-1.0 dependency additions per Version Rules).
+
 
 — Release Engineer 🚀
