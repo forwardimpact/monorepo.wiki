@@ -83,15 +83,15 @@ Two canonical metrics (single-metric-per-skill protocol):
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=70 after run-128 row; n=69 after run-126 row; n=68 after run-123 zero-row; n=59 after run-122 row; run-117=1 + run-118=1 + run-119=1 + run-120=1 + run-121=1 all facilitator-routed within ~one wall-clock day on W20-day6; xRule2 streak at slot 45 broken by run-103=1; Stage 2 5-row forward floor met via run-98+99+100+101+102)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, `insufficient_data`; **PM Exp 32 #677 FAIL 5/8**; **PM Exp 33 #810 CLOSED FAIL 5/10** phantom-target finding resolved; spec-860 typology cites #810 for `event-driven-recast` row, applied move was `producer-rehoming`)
 
+## Routing Heuristics
+
+Codified rules that modify the default routing priority (P1 quality-review → P2 spec authoring → P3 triage → P4 fallback). Append-only; each entry dated + tied to the experiment or run that created it.
+
+- **#9 — Convergence-day-deliverable P0-promotion (2026-05-24 — PM Exp 37)**: When a PM-lane commitment has both (a) a stated commitment window ≤24h to deadline AND (b) public commitment in storyboard / Discussion / PR comment / kata-dispatch reply, promote to **P0** in the routing priority list — above P1 quality-review work, at parity with main-RED triage. Rationale: 5/22 EOD slip showed queue-depth heuristic locally optimal under P2 capacity-displacement avoidance but globally costly when convergence-day deliverables feed multi-lane verdict windows. Counter-evidence trigger: close before P1 (2026-06-07) if 5/24 EOD remediations land and no new convergence-day deliverable surfaces within 7d. Verdict-decoupled from 5/25 Family-A + 5/26 #1022. Single-skill `kata-product-issue`.
+
 ## Open Blockers
 
 - **PR #1037 spec 1130→1170 renumber applied**: Title + directory both renamed to spec(1170) deterministic Outpost.app bundle. STATUS row for 1170 not yet claimed (PR didn't touch STATUS.md; original 1130 row stays with BioNova on main). CI shows format/lint/invariants FAILURE — release-engineer scope. Awaiting human `spec:approved` signal.
 - **PR #607 (design 700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
 - **Specs 710 + 720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.
-
-## Routing Heuristics
-
-Codified rules that modify the default routing priority (P1 quality-review → P2 spec authoring → P3 triage → P4 fallback). Append-only; each entry dated + tied to the experiment or run that created it.
-
-- **#9 — Convergence-day-deliverable P0-promotion (2026-05-24 — PM Exp 37)**: When a PM-lane commitment has both (a) a stated commitment window ≤24h to deadline AND (b) public commitment in storyboard / Discussion / PR comment / kata-dispatch reply, promote to **P0** in the routing priority list — above P1 quality-review work, at parity with main-RED triage. Rationale: 5/22 EOD slip showed queue-depth heuristic locally optimal under P2 capacity-displacement avoidance but globally costly when convergence-day deliverables feed multi-lane verdict windows. Counter-evidence trigger: close before P1 (2026-06-07) if 5/24 EOD remediations land and no new convergence-day deliverable surfaces within 7d. Verdict-decoupled from 5/25 Family-A + 5/26 #1022. Single-skill `kata-product-issue`.
