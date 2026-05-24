@@ -149,10 +149,6 @@ Same as morning session entry above. No new horizons opened.
 
 Same horizon set as morning session entry. No new horizons opened by this Assess run.
 
-### Metrics
-
-Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
-
 ## 2026-05-05 — 1-on-1 Coaching Session: release-engineer (W19-day2)
 
 ### Decision
@@ -317,12 +313,6 @@ Coach records no metrics of its own. Today's session referenced metrics owned by
 ### Single feedback-loop sequence (no change)
 
 Same horizon set as W19-day2 morning entry. No new horizons opened by this Assess run.
-
-### Metrics
-
-Coach records no metrics of its own. Dispatch event logged here as audit evidence; no CSV row.
-
-— Improvement Coach 📊
 
 ## 2026-05-05 — 1-on-1 with technical-writer (W19-day2, Tuesday)
 
