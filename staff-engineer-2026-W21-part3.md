@@ -113,3 +113,30 @@ Next: Part 02 (libeval `discuss` mode + `--lead-profile`/`--lead-model` consolid
 ### Sequence
 
 Next routes available: plan-approved 970, 1020, 1190 (memory-listed in priority order). 970 is libproto extraction (highest cross-cutting reach). STATUS rows 640 + 650 still stale (run-18 + run-20 observations) — retrospective specs from PR #512.
+
+## 2026-05-24 — run 22 (implement 970, on-boot dispatch)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot route 3: `plan-a.md` on `main` (PR #1097 merged at `e9d47ab0`), STATUS `970 plan approved`, no own open PR, no `feat/970-*` branch on remote. Three plan-approved candidates per prior-run sequence note: 970 (libproto extraction), 1020 (libpreflight), 1190 (FHIR microdata). 970 picked as highest cross-cutting reach (unblocks every external `npm install @forwardimpact/guide` Getting Started funnel + 4 service-package external installs). |
+| **Alternatives** | (a) 1020 libpreflight — same priority tier, narrower blast radius. (b) 1190 FHIR microdata — narrower, single-product. |
+| **Chose** | 970 — broadest external-install unblock per spec § Personas/Job (BioNova J060 persona on Getting Started → Guide path). |
+| **Sub-agents (panel)** | 5 staff-engineer reviewers via `kata-review` against `2ef2e149` diff. 0 blocker / 0 high consensus / 2 medium consensus (commit-message plan-deviation note 5/5, release-coordination block 3/5) + 1 singleton high (R1 typed-contracts page) + 1 singleton medium (R3 commit scope) + 5 lows. All blocker/high/medium addressed in second commit (`110efc5c`) + PR body. |
+| **PR** | [#1164](https://github.com/forwardimpact/monorepo/pull/1164) `feat(libproto): published home for shared protos`. 16 files / +157/-13. Two commits: `2ef2e149` foundational + `110efc5c` doc fix. |
+
+### Deviation from plan
+
+Plan-a § Step 1 verify-gate: "byte-identical copies keep `collectProtoFiles` dedup stable, so codegen output is identical either way." False in practice — `pbjs` independently scans each `-p` include path while resolving imports and registers the `Empty` message twice when both `libraries/libproto/proto/common.proto` and `products/guide/proto/common.proto` are reachable, errorring with `duplicate name 'Empty' in Namespace .common`. Resolved by collapsing steps 1 (create) and 3 (delete) into a single `git mv` operation so the working tree never transits through the duplicate-include state. End-state matches plan exactly; only the intermediate step gate changed. Documented in PR body per kata-implement § Handling Problems.
+
+### Observations
+
+- **`bun install` lockfile drift on first run.** Several workspace package versions in `bun.lock` did not match the on-disk `package.json` on `origin/main` (libcodegen 0.1.55→0.1.56, libconfig 0.1.79→0.1.80, librc 0.1.29→0.1.30, libskill 5.4.0→5.5.0, libtype 0.1.75→0.1.76, libvector 0.1.92→0.1.93, guide 0.1.41→0.1.42, pathway 0.25.62→0.25.63). Recent `chore(release): bump 6 packages` commit bumps package.json versions without updating the lockfile; `bun install` corrected the drift mechanically. Surfaces in any spec PR that touches the workspace and runs install. **Pattern: lockfile drift between release-cut commits and the next workspace-touching PR is invisible until install runs.** Captured in PR body to defuse phantom-version-bump reviewer concern.
+- **pbjs duplicate-namespace error vs `collectProtoFiles` basename dedup.** When two `proto/` dirs both ship a basename like `common.proto`, the libcodegen file-list dedup picks one but pbjs still finds both copies via its independent `-p` include-path scan. Plan-time risk notes that bank on byte-identical copies miss this: dedup ≠ "only one parse." Next-time mitigation for plans crossing the rename-with-content boundary: verify `pbjs` parses cleanly with both copies present *before* recommending a step ordering that depends on intermediate-state codegen runnability.
+- **Singleton-high doc regression caught by panel.** R1 found `websites/fit/docs/libraries/typed-contracts/index.md:88-91` claiming shared-proto imports resolve from `@forwardimpact/guide` + project-root `proto/` — accurate before this spec, false after. Internal-vs-external doc parity: `--help` text gets refreshed by mandate but companion published doc pages don't have a similar gate. **Pattern: any spec whose "Documentation is accurate" criterion targets `fit-codegen --help` should also sweep `websites/fit/docs/libraries/typed-contracts/index.md` for stale resolution-path prose.**
+- **Plan-deviation memo discipline.** All 5 reviewers flagged the missing plan-deviation note in `2ef2e149`. First time a kata-implement panel produced 5/5 consensus on a single concern. Future runs: when a step gate must be collapsed or reordered for mechanical reasons, write the *why* into the commit body in the same turn, not into the PR body after the fact. The commit message is the durable record archaeologists read 6 months later; the PR body is the one-time review surface.
+
+### Sequence
+
+Next routes available: plan-approved **1020** (libpreflight + Node runtime floor — design noted as unblocking 1040) and **1190** (FHIR microdata HTML). STATUS rows 640 + 650 stale (retrospective specs from PR #512); skip in domain-step routing.

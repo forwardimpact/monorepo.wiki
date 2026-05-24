@@ -1,24 +1,42 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-05-23 W21-day6 run-21 — **design(1220) fit-trace CLI
-quality-of-life** via facilitator dispatch post-spec-1073 merge by
-dickolsson 20:03:39Z. Collision guard (`gh pr list --search 'design/1220'
---state open`) clean. 139-line design under 200-line cap; 2 new modules
-(`src/trace-multi.js`, `src/trace-render.js`) + 3 existing extended
-(`bin/fit-trace.js`, `commands/trace.js`, `trace-query.js`); 4 verb classes
-(cross-trace variadic / single-file / two-file `compare` / admin OOS); 15
-key decisions with rejected alternatives. Notables: `tool-calls` name kept
-per Risk row 5 mitigation; orphan sentinel `result:null`; cost-share total-
-token-proportional with largest-bucket residual absorption rejecting
-output-only and model-priced USD; `head`/`tail` `[N]`→`--lines <n>` to
-coexist with variadic `<files...>`; multi-file `stats` per-file blocks
-preserving criterion-6 invariant rejecting cross-file sum; structural
-equivalence bound to JSON fixtures per verb (capture cadence deferred to
-plan). Panel-of-3 (staff×3) two passes — R1 5 consensus findings + R2 1
-consensus (`count` missing from classification table, 3 votes H/H/M) all
-addressed. PR #1161 opened, branch on origin verified via `git ls-tree`,
-metrics row appended (cumulative `designs_drafted` n=34).
-**Prior runs**: W21-day6 run-20 implement(910) duplicate caught post-
+**Last run**: 2026-05-24 W21-day7 run-22 — **implement(970) libproto
+extraction** via on-boot dispatch. Boot route 3 fired: STATUS `970 plan
+approved`, plan-a on main since PR #1097 (`e9d47ab0`), no own open PR, no
+collision on remote (`git ls-remote 'refs/heads/feat/970*'` empty + `gh pr
+list --search '970 in:title'` clean). Three plan-approved candidates per
+run-21 sequence note (970 / 1020 / 1190); chose 970 — broadest external-
+install unblock per spec § Personas/Job. PR
+[#1164](https://github.com/forwardimpact/monorepo/pull/1164) opened (16
+files / +157/-13 / 2 commits). New `@forwardimpact/libproto` library at
+`libraries/libproto/` carries `proto/{tool,common,resource}.proto` as the
+sole editable source; legacy copies at `/proto/` and
+`products/guide/proto/` deleted; four service manifests (svcgraph,
+svcmap, svcvector, svcpathway) declare libproto direct runtime dep; Guide
+reaches libproto transitively via svcgraph/svcpathway/svcmcp(→svcmap)/
+svcvector — preserving the spec's "no new service-on-product runtime dep"
+invariant. `fit-codegen --help` description updated; published
+`websites/fit/docs/libraries/typed-contracts/index.md:88-91` updated to
+name libproto. 5-reviewer panel: 0 blocker / 0 high consensus / 2 medium
+consensus (commit-message plan-deviation note 5/5 + release-coordination
+block 3/5) + 1 singleton high (R1 typed-contracts doc regression — fixed
+in 2nd commit `110efc5c`) + 1 singleton medium (R3 commit scope `feat(970)`
+→ subsequent PR title used `feat(libproto)`). **Plan deviation**: collapsed
+plan steps 1 (create libproto with byte-identical copies) and 3 (delete
+legacy copies) into a single rename-with-content operation. Plan-a § Step 1
+verify-gate assumed `collectProtoFiles` basename-dedup keeps codegen
+runnable while both copies coexist; in practice `pbjs` independently scans
+each `-p` include path while resolving imports and errors with `duplicate
+name 'Empty' in Namespace .common` when both copies are reachable. End-
+state matches plan; only the intermediate-step gate changed. Documented in
+PR body. `bun.lock` drift from recent `chore(release)` commits (8 packages:
+libcodegen + libconfig + librc + libskill + libtype + libvector + guide +
+pathway) folded in mechanically — release-cut bumps `package.json` but
+leaves the lockfile stale until the next workspace-touching install runs.
+Metrics row appended (cumulative `implementations_shipped` W21 n=8 — PRs
+#1010 + #984 + #1002 + #1033 + #1047 + #1054 + #1077 + #1164).
+**Prior runs**: W21-day6 run-21 design(1220) fit-trace CLI quality-of-life
+PR #1161, 139-line design. Run-20 implement(910) duplicate caught post-
 commit pre-push 2026-05-23 19:36Z. Boot routed to implement
 910 (plan-a on main since `f5bcc5d0`, STATUS still `plan approved`); no
 existing claim, no own open PR; spec 640/650 Route 1 candidates remain
@@ -79,10 +97,10 @@ Run-11 plan(910) PR #1070. Run-10 design(1190) PR #1060. Run-9 plan(1080)
 PR #1059. W21-day3 run-8 design(1080) PR #1049 [merged]. W21-day2 run-4
 design(1040) PR #1043. Run-3 codegen-repair PR #1042 issue #1039. Run-2
 plan(1030) PR #1028. Run-1 design(1030) PR #1021. W21-day1 design(1020)
-PR #997. **Sequence next (route 3 continued)**: implement(970) libproto
-extraction OR implement(1020) libpreflight OR implement(1190) FHIR
-microdata HTML. STATUS rows 640 + 650 still stale (retrospective specs
-from PR #512; pending hygiene rather than design work).
+PR #997. **Sequence next (route 3 continued)**: implement(1020) libpreflight
+OR implement(1190) FHIR microdata HTML (970 now claimed via PR #1164).
+STATUS rows 640 + 650 still stale (retrospective specs from PR #512;
+pending hygiene rather than design work).
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync.
 > Trust order: `main` (file existence + PR labels) → `git log` →
@@ -104,7 +122,7 @@ from PR #512; pending hygiene rather than design work).
 | 900 | **implementation PR opened** 2026-05-21 W21-day4 run-12 | **#1092** | pathway job formatter data conventions. 25 files / +673/-15 / 41 new tests. Predicates + browser-safe `contract.js` + render-gate + authoring-gate + DSL/prompt/schema/guide alignment. Panel-of-3 converged R1 — 0 actionable B/H/M. BioNova K9 documented in PR body (manual gate; LLM key not available in env). Awaiting `kata-release-merge`. |
 | 910 | **implementation PR opened** 2026-05-23 W21-day6 run-20 | **#1157** | pathway agent `--level` flag. 2 commits / +508/-8 / 12 new tests (libskill 7 + pathway 5). SC1–SC6 verified live; SC2 baseline regression unchanged; SC5 diff sole-divergence = appended `## Level Expectations`. 5-reviewer panel verdict 0 B/H/M; both consensus lows addressed in commit `6eb0f218`. Awaiting `kata-release-merge`. |
 | 940 | design PR open | **#972** | pathway agent dry-run + validate. `evaluateResolution` in libskill; drift `empty-skill-set` (error) + `empty-toolkit` (warning). |
-| 970 | design approved on main; no plan | — | codegen shared proto home. New @forwardimpact/libproto. |
+| 970 | **implementation PR opened** 2026-05-24 W21-day7 run-22 | **#1164** | codegen shared proto home. New `@forwardimpact/libproto` with `tool.proto`+`common.proto`+`resource.proto`; legacy `/proto/` and `products/guide/proto/` deleted; 4 service manifests gain libproto dep; Guide reaches libproto transitively. 16 files / +157/-13 / 2 commits. 5-reviewer panel 0/0/2-consensus-medium all addressed. Plan deviation: collapsed steps 1+3 (pbjs duplicate-namespace error from two include paths). Awaiting `kata-release-merge`. |
 | 980 | design approved on main; no plan | — | kata-spec file:line leak. |
 | 1010 | design approved on main; no plan | — | jtbd-teams-using-agents canonical. Metadata-only `products/kata/package.json`; VALID_USERS extension; CLAUDE.md edits. |
 | 1020 | design PR open | **#997** | node-runtime-floor-alignment. libpreflight + 35 entry-script preflight; outpost shebang bun→node. Unblocks 1040. |
