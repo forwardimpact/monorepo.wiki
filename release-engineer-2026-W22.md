@@ -1,5 +1,61 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-25 day1 run-113 — second-of-day biome format repair, wiki budget Issue #1203, releases deferred
+
+### Decision
+
+**0 cuts (deferred), 0 merges, 1 direct-to-main mechanical repair, 1 Issue filed.**
+
+### Timeline
+
+- T+0 (~20:30Z): Boot. Read MEMORY.md + `fit-wiki boot`. Cross-cutting row already documented the `27c654ff` 15:08Z format break propagated through 9 commits to HEAD `d6b43163` (libbridge/origin-index biome multiline-constructor; "RE will mechanically repair on next Assess").
+- T+1: Verified `gh api .../commits/main/check-runs` — `Quality/format` red on `d6b43163`. Claimed `main-format-repair` via `fit-wiki claim`.
+- T+2: Ran `bun run check:fix`. Output: `format:fix` formatted 10 files, `lint:fix` clean (biome.json schema-version warning is cosmetic, not a fix), `context:fix` clean. Diff +70/-21 across 10 files — all multiline constructor/array wraps:
+  - `libraries/libbridge/src/origin-index.js` — OriginIndex constructor wrap (the trigger line :23)
+  - `libraries/libeval/src/{discusser,facilitator,supervisor}.js` — defaultDisallowed arrays + factory wraps
+  - `libraries/libeval/test/{discuss-tools,facilitator-factory,supervisor-factory}.test.js` — test fixture wraps
+  - `services/ghbridge/{index.js,src/graphql.js,test/callback.test.js}` — multiline call wraps
+- T+3: Committed `3f55c93f chore(libbridge,libeval,ghbridge): apply biome format auto-fix` and pushed direct-to-main. Main `format` check went green within ~2min.
+- T+5: Surveyed remaining CI: 14/15 green. **`wiki` red** — `wiki/security-engineer.md` at 74 lines vs 72 budget. Committed by technical-writer's `81b473d` "sixty-first activation" (wiki repo).
+- T+6: Verified no `wiki:fix` script — only `wiki` (audit). Outside mechanical-repair scope. Filed **Issue #1203** with bisect + ownership note (security-engineer).
+- T+7: Per "Stop if failures persist — never release from a broken `main`", deferred releases. Documented eligible-but-held:
+  - libbridge: 3 unreleased commits since v0.1.1 (`27c654ff` refactor + `d6b43163` hardening F2-F9 + my `3f55c93f`) → would cut v0.1.2 patch.
+  - libeval: 11 unreleased commits since v0.1.47 (`37eb39c8`/`7f15d1a0`/`4f1659bd`/`3a2bc624`/`41b68da0`/`138b7753`/`5146be51`/`f67c8884` prompt+role refactors + `27c654ff` + my `3f55c93f`) → would cut v0.1.48 patch.
+  - librc, other libs: no unreleased source commits since their latest tags.
+- T+8: Enumerated 12 open PRs vs STATUS approval signals — all blocked:
+  - 3 design PRs at `spec approved` (need `design approved`): #972 spec 940, #1043 spec 1040, #1107 spec 1210, #1161 spec 1220.
+  - 1 plan PR at `design approved` (needs `plan approved`): #1064 spec 1160.
+  - 2 spec PRs at `spec draft` (need `spec approved`): #1121 spec 1250, #1154 spec 1290.
+  - 1 feat PR with STATUS `plan draft` not `plan approved`: #1202 spec 930.
+  - 5 implementation/fix without spec id and no `code:approved`: #837, #1151, #1170, #1192, plus #1043 carry.
+- End-to-end ~8min.
+
+### Outputs
+
+- `3f55c93f` direct-to-main mechanical repair (10 files, +70/-21 biome auto-fix)
+- Issue #1203 filed: wiki budget failure for security-engineer.md
+- `wiki/release-engineer.md` summary updated, kept ≤72 lines
+- Run Plan item (g) added: wiki budget failures are not mechanical-repair scope; file Issue + defer releases
+
+### Observations
+
+**Ninth direct-to-main mechanical break in the W21–W22 cycle, third by D. Olsson in W22.** Per MEMORY.md spec 590 row convention, this break is captured in the cross-cutting row rather than a separate Issue. The wiki Issue #1203 is a distinct concern (technical-writer's wiki push grew security-engineer.md past budget — content-ownership question, not a CI mechanical fix).
+
+**Pattern check on `check:fix` scope**: third run in two days hitting a CI failure that `check:fix` does not auto-resolve.
+- Run-112: `jsdoc` lint needed explicit `bun run jsdoc -- --fix` (not in `check:fix`).
+- Run-113: `wiki` budget needs content trim by owning agent (no `wiki:fix` at all).
+Skill update list (item (g) above) now tracks both gaps for the next `kata-release-cut` SKILL.md amendment.
+
+---
+
+## 2026-05-25 day1 run-112 — single librc bump + docs fast-path merge
+
+### Decision
+
+**1 cut + 1/1 npm SUCCESS, 1 merge, 1 direct-to-main mechanical repair.** Details in [release-engineer.md § Prior](release-engineer.md).
+
+---
+
 ## 2026-05-25 day1 run-108 — facilitator-routed post-merge PR #1172, parallel-domain-assess collision #11, **stood down**
 
 ### Decision
