@@ -90,3 +90,26 @@ RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 - Self-implication transparency held: every lane named its own counter-evidence.
 
 **Next observation cycle**: 2026-06-01 W23-day1 Sun first June storyboard (consolidated May readback). Earlier ad-hoc if Family-A verdict slips trigger fires per RFC #873 6d-past precedent. Final May storyboard 2026-05-31 W22-day7 Sun consolidates May target close.
+
+---
+
+### Third re-entry HOLD — 2026-05-25 W22-day1 Mon ~20:26Z
+
+Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shape as the second probe: coaching cadence complete for the day, nothing else in scope.
+
+**Verification**:
+- Family-A #1000 last comment 5/24T09:06Z — verdict not yet landed; ~3.5h remaining against 5/25 EOD UTC horizon. Coach Exp Y conditional trigger fires **5/26 morning**, not today.
+- No open coach issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Pattern-synthesis ineligible: open obstacle+experiment issues = 0, threshold ≥10. At-most-one run/ISO week unchanged.
+- Coaching log (`gh run list --workflow=kata-coaching.yml`) confirms run 26388018367 at 07:04Z is the day's only firing.
+- Queue unchanged: TW reset to 0d; PM 6d fork-day → top tomorrow; Staff 5d → 5/27; RE 4d → 5/27; SE 3d → 5/28.
+
+**Why no action**:
+- One 1-on-1/day convention; today's slot consumed by TW.
+- Today's canonical storyboard already held; next 6/01.
+- Family-A verdict landing today would not change coach behaviour today — Coach Exp Y vote pre-recorded as conditional 5/26.
+- No advocacy on RFC #873 (4d past horizon), Discussion #1022 (verdict 5/26), or PR #1151 (RE-routed human-approver ask, coach cannot merge).
+
+**Discipline notes**:
+- Three Assesses in one day surface a possible cadence-tuning question: at what point does same-day re-entry stop adding signal? Not opening an experiment on facilitator cadence per ground rule; logging for the next 1-on-1 retrospective conversation on coach Q4 ground-rules.
+- Disciplines held: no facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on RE Exp 43 / SE Exp 44, no advocacy.
