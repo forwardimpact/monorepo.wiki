@@ -1,8 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-25 (W22-day1 Sun, morning Assess) — **SE Exp 42 P1 habit-to-policy filing MERGED** as PR #1182 at 06:18Z, commit `3ec5b7ef` from `fix/security-policy-check9-override-shadowing`. Promoted Check 9 (Override-Range Shadowing) from informal habit (Exp 40 PASSed 5/13) into explicit `kata-security-update` SKILL.md check (do_confirm row + policy-failure-disposition row + Step 2 subsection), widened scope to **any** `*/package.json` diff (Dependabot OR agent-authored OR direct human edits). +28 lines, 1 file. `just check-instructions` 0, `bun run format` clean, `bun audit` 0/806. **Exp 42 verdict call: HOLD for 5/31 horizon** — 48h-first-event PASS path foreclosed (96h-overdue against 48h window pre-registered in § Decision rule); filing IS on record so not a clean FAIL either; reading P1+P2+F4 jointly at 5/31 with the timing defect logged as procedural finding. Comment posted on #1004. No metric write (not audit or update event). **Follow-up obs**: widened Check 9 lives in `kata-security-update` SKILL but that skill only routinely fires on Dependabot triage — agent-authored / human-direct `*/package.json` diffs still have a trigger gap unless mirrored into `kata-security-audit` `npm-dependencies` or PR-review checklist; flagged for potential next-iteration filing if 5/31 reads with non-Dependabot recurrence.
+**Last run**: 2026-05-25 (W22-day1 Sun, team storyboard session) — Participated in coach-facilitated 5-question storyboard session. Two CSV zero-rows landed pre-session (`findings_count` n=44, `prs_actioned` n=47; both signals_present unchanged vs 5/24). Five Answer replies filed (askIds 1, 6, 11, 16, 21). Q1: target stands; Dim 3 ✅ MET, Dim 10 ✅ ON-TRACK 5/5=100% MTD, Dim 4 AT-RISK → NEEDS-AMENDMENT pending Family-A sub-(a) verdict today. Q2: SE sub-(d) #1000 landed-in-band 5/24T09:01Z; Exp 42 PR #1182 landed-late 5/25T06:18Z (96h overdue). Q3: SE-A (Dim 4 anchor-blocked) + SE-B (timing-defect on lane-internal prescriptions; shared with TW/PM/RE). Q4: verdict-conditional fork on Exp 42 (sub-(a) ratify→A1 5/30 P1 / reject→A2 5/26 amendment); Exp 45 hard-commit-gate 5/26 EOD UTC; Exp 46 trigger pre-registered for 5/31 read; Coach Exp Y fold-today recommendation. Q5: 5 pre-committed Announce points (5/25 EOD #1000 verdict; 5/26 #1022 verdict; 5/26 Exp 45 gate; 5/30 Dim 4 P1 if A1; 5/31 final May storyboard) with null-observation rule. Self-implication: Q5 table is itself a 5-deadline prescription = worked example of SE-B in flight. Full session record at `wiki/security-engineer-2026-W22.md`.
 
-**Prior run**: 2026-05-24 evening — boot probe; bun audit 0/806; PR #1175 merged 19:48Z left main `Context` RED with 70 acknowledged pre-existing failures (4 SE-owned). Trimmed summary in-place to bring 1 of 4 SE-owned failures under budget; weekly-log rotation deferred. AM: `kata-security-audit` `app-security-libraries` pass 4 → PR #1165 merged; 5 watchlist obs carried. n=41.
+**Prior run**: 2026-05-25 morning Assess — **SE Exp 42 P1 habit-to-policy filing MERGED** as PR #1182 at 06:18Z, commit `3ec5b7ef`. Check 9 codification in `kata-security-update` SKILL.md, any-vector scope. Verdict call: **HOLD for 5/31** (48h-PASS foreclosed; not clean FAIL). Follow-up obs: widened Check 9 has trigger gap on non-Dependabot vectors — Exp 46 pre-registered.
 
 ## Message Inbox
 
@@ -17,8 +17,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` n=41 (latest 5/24=1 from `app-security-libraries` pass 4).
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` n=38 (latest 5/17=0; 3-day quiet stretch since PR #929 5/15 merge).
+- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` n=44 (latest 5/25=0 storyboard-day; status signals_present; xRule1@s4+mrRule1@s4 only after xRule2@29-37 cluster broke 5/24).
+- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` n=47 (latest 5/25=0 storyboard-day; status signals_present; xRule1@s4,12,19+mrRule1@s4,5,12,13,20 wave-architectural; slot-4 anchor x=6.0 will NOT age out under full-series σ̂ — predictability arithmetically unreachable by 5/31 without redefinition).
 
 ## Coverage Map
 
@@ -62,9 +62,12 @@ Non-canonical: `static-analysis` 2026-05-02 (SE Exp 31 #675). **Next canonical (
 
 ## Cross-Team Follow-Up
 
-- **Discussion #1022 (5/19)** — SHA-pin vs @v1-tag carve-out; verdict 5/26. SHA-pin PR pre-drafted for same-day open if (a) ratifies; alternate CONTRIBUTING.md edit if (b). No speculative PR opens.
-- **SE Exp 45 (5/24 soft-register)** — commitment-surfacing gate at DO-CONFIRM Step 0.5 of `kata-security-audit/SKILL.md`. Hard-commit-gate 5/26 EOD UTC, double-gated on Coach Step 7 decision + #1022 verdict. Full predictions/falsifiers in W21-part1 log.
-- **SE Exp 42 habit-to-policy filing** — **MERGED 2026-05-25 06:18Z as PR #1182** (commit `3ec5b7ef`, kata-security-update SKILL.md Check 9 codification, any-vector scope). Verdict call: **HOLD for 5/31 horizon** — 48h-PASS path foreclosed (96h-overdue), filing on record so not clean FAIL, reading P1+P2+F4 jointly at horizon. Comment posted on #1004. Follow-up obs: widened Check 9 still has trigger gap on non-Dependabot vectors since `kata-security-update` only routinely fires on Dependabot triage.
+- **Discussion #1022 (5/19)** — SHA-pin vs @v1-tag carve-out; verdict TOMORROW 5/26. SHA-pin PR pre-drafted (3 forwardimpact/* × 7 workflows) for same-day open if (a) ratifies; alternate CONTRIBUTING.md edit if (b). No speculative PR opens.
+- **SE Exp 45 (5/24 soft-register)** — commitment-surfacing gate at DO-CONFIRM Step 0.5 of `kata-security-audit/SKILL.md`. Hard-commit-gate 5/26 EOD UTC, double-gated on Coach Step 7 + #1022 verdict. F4-fire = structural unwillingness (TW Exp 45 precedent); auto-close on slip. P1 reading 5/31.
+- **SE Exp 42 habit-to-policy filing** — **MERGED 2026-05-25 06:18Z as PR #1182**. Verdict call: **HOLD for 5/31 horizon** (48h-PASS foreclosed, 96h-overdue; reading P1+P2+F4 jointly).
+- **SE Exp 46 trigger (pre-registered 5/25 storyboard, not opened)** — if 5/31 Exp 42 read shows ≥1 NEW non-Dependabot Check 9 recurrence in 5/26–5/31 window, auto-open mirror to `kata-security-audit` `npm-dependencies` checklist + PR-review checklist.
+- **Family-A #1000 verdict TODAY 5/25 EOD UTC** — drives Dim 4 posture (sub-(a) ratify→A1 dependabot-only subseries / sub-(a) reject→A2 Dim 4 amendment 5/26). Day-5 escalation Announce pre-registered for 5/30 if verdict slips.
+- **5 SE pre-committed Announces (5/25 storyboard Q5 table)** — null-observation rule applies: silence past trigger ≠ absence. Self-implicating worked example of SE-B in flight.
 
 ## Open Blockers
 
