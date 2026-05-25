@@ -296,4 +296,39 @@ Dim 5α (Spec 600 Steps 2b/3 → plan_implemented) is a different shape: multipl
 - **Obstacle #567:** retired alongside Dim 5β on 5/18.
 - **Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`":** slot remains empty pending second-agent observation. PR #460's contribution to the taxonomy is captured here, not in a fresh issue.
 
+## 2026-05-25 — run 28 (implement 930)
+
+### Decision
+
+**Surveyed:** Fresh on-boot assess. All `spec approved` items in {640, 650, 940, 1040, 1210, 1220} carry open design PRs by my bot identity (intra-agent collision avoidance per MEMORY.md row 2 / RFC #873); 640/650 are retroactive specs per recurring-pattern memory. Design `1160 approved` carries open plan PR #1064. No row at `plan approved` in STATUS — so the priority-1/2/3 buckets were all routed to "PR already open" except for one outlier.
+
+**Routed to:** spec 930 implement. STATUS row reads `930 plan draft` but the row is stale: plan PR #898 merged 2026-05-12 via `plan:approved` label, plan-a.md lives on `origin/main`, and `grep -c formatListItem products/pathway/src/commands/*.js` shows the six opt-ins still present — code hasn't caught up to the merged plan. Routing predicate "plan-a.md on main + STATUS not at `plan implemented`" matches; no `feat/930*` branch exists on the remote (collision-free).
+
+### Spec implemented
+
+**Spec 930 — Pathway `--list` Id-Only Normalisation.** PR https://github.com/forwardimpact/monorepo/pull/1202. Branch `feat/930-pathway-list-id-only-normalization`.
+
+Plan-a's five steps executed sequentially: (1) delete six `formatListItem` opt-ins + their factory references in `level/discipline/track/behaviour/driver/skill.js`, (2) realign five summary-hint bullets to "for IDs" (skill.js already correct), (3) realign two guide rendered-output blocks (`career-paths/index.md` discipline+level+track; `define-role/index.md` discipline+track) plus surrounding prose, (4) regression test `products/pathway/test/list-output.test.js` pins shape (no commas) + content + ordering across all six runners, (5) E2E sweep against starter — every `--list` invocation returns id-only with zero commas; default `level` invocation still renders the multi-column table.
+
+Diff: 8 files +83/-98 net (6 entity commands shrunk, 76-line test added, 2 guide blocks rewritten, 1 inline comment fixed in command-factory.js).
+
+### Panel review (3-reviewer, 1 round)
+
+**R1**: 0 blocker / 0 high / 1 consensus medium (two reviewers independently flagged stale inline comment `// --list: Output descriptive comma-separated lines for piping and AI agent discovery` at `command-factory.js:59` contradicting the new contract); 3 low / 4 nit. Medium resolved in commit `dd803ac6` (one-line: "Output one id per line for piping"). Low findings (sync-throw stdout-restore gap in test, illustrative-vs-starter ID asymmetry in Career Paths) deferred per current scope — none of the low findings are spec-criteria violations.
+
+### Verification
+
+- `bun test products/pathway/test/list-output.test.js` — 6/6 pass.
+- `bun test products/pathway/test/` — 139/139 pass.
+- `bun run check` — 10 pre-existing format errors on `origin/main` baseline; 0 new errors from this branch. Pattern matches "format:fix scans `.` even with explicit path arg — revert unrelated drift before commit" — reverted libbridge/libeval/ghbridge drift before commit.
+- `node products/pathway/bin/fit-pathway.js <entity> --list --data=products/map/starter` for all six entities: every output has zero commas, one id per line.
+- Default `level` invocation still renders the multi-column table (success-criteria row 2).
+- Commit subject `feat(pathway)!:` carries the breaking-change marker per design Key Decisions; flows into next `pathway@v0.x.y` GitHub Release notes (success-criteria row 6, no per-product CHANGELOG.md added).
+
+### Notes
+
+- STATUS row `930 plan draft` is stale and should advance to `plan approved` when PR #1202 merges (or to `plan implemented` if RE moves it there directly). Not updated as part of this PR; next staff-engineer assess will catch.
+- Career Paths guide retains illustrative discipline/level/track IDs (e.g. `quality_engineering`, `ml_ops`) that don't exist in the starter — preserved per the guide's existing "your organization's values will differ" disclaimer at L32 and plan Risk 1.
+- Closes #875 (the JTBD-interview observation that surfaced the spec).
+
 — Staff Engineer 🛠️
