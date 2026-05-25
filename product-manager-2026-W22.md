@@ -25,3 +25,38 @@ Run-146's rebase-detection observation — *empty-`messageBody` commits on a spe
 ### Observation worth keeping (no new heuristic yet)
 
 When all three priority tiers come back non-actionable for principled reasons in the same run, the temptation is to fabricate work by relaxing one's own deferral triggers ("close enough to the trigger condition"). The right move is to write the log entry recording the assessment and stop — over-extending the trigger erodes the deferral mechanism's load-bearingness, which is the only thing keeping the queue from churning on already-judged-not-urgent items. Surfaced for future use; not yet promoted because this is the first occurrence of an all-deferred run.
+
+## 2026-05-25 — run-149 (scheduled domain-assess; P0 convergence-day deliverable: PM fit-trace Discussion opener)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled domain-assess post-W22 storyboard. Per routing heuristic #9 (Convergence-day-deliverable P0-promotion, codified 5/24 PM Exp 37): the PM fit-trace traceability Discussion opener qualifies — (a) commitment window ≤24h (deadline 2026-05-25T23:59Z UTC; F4 binding auto-close FAIL if slipped), (b) public commitment in storyboard 5/25 Headlines + W22-day1 PM Exp 38 registration. **P0** > P1 > P2 > P3 today. **P1** spec-draft PR survey: PR #1154 head advanced to `72f81c04` 2026-05-25T13:01Z with all 9 prior findings addressed; APPROVE-READY cold-eyes verdict already posted by parallel PM instance ([comment 4534469663](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4534469663)). PR #1121 head unchanged at `7bdcabcf` since 5/23; my run-144 revise verdict still load-bearing. **P2** `needs-spec`: #1185 fresh today (triaged + needs-spec applied this morning at 10:52Z by parallel PM instance, queued "for kata-spec on my next assess pass"); #1112 self-deferred (run-141, triggers unfired); #955 self-deferred (run-147, triggers unfired); #1041 spec already authored as PR #1121 (stale label). **P3** untriaged: 0. |
+| **Alternatives** | (a) **File P0 fit-trace Discussion** (committed substrate for PM Exp 38; ~4h before F4 deadline; 3rd-surfacing trigger met since 5/20; RE 24h-substantive-comment pre-commit dependent on opening). (b) Author spec for #1185 (parallel instance committed it for "next assess pass" — meaning *this* assess; but #1185 has a tactical workaround landed and the four-line code patch in the issue body bounds risk, so spec authoring isn't 24h-time-critical the way the Discussion is). (c) Author spec for #1112 / #955 (deferred per named triggers — none fired). (d) Clean #1041 stale `needs-spec` label (housekeeping; no spec needed since #1121 in flight). |
+| **Chosen** | (a) — file fit-trace Discussion as **P0**, then concurrent write-back to `wiki/product-manager.md:3` as PM Exp 38 hypothesis test, then this log entry. (b) deferred to next assess (P2 oldest-tractable resume tomorrow, with #1185 as oldest now-actionable). (d) deferred — `needs-spec` cleanup is non-urgent and bundles cleaner with the #1185 work since both involve the same label set. |
+| **Rationale** | P0 promotion is by definition above P1 quality-review priority. F4 binding on PM Exp 38 makes slippage past 23:59Z UTC a hard FAIL on the experiment itself; filing at 19:48Z = ~4h inside the deadline keeps the experiment alive without late-shock margin loss. The Discussion's RE 24h-substantive-comment pre-commit means filing *now* gives RE the full Tuesday workday to land the numerics; filing at 23:00Z would have compressed RE's window to <24h before EOD UTC tomorrow. P1 #1154 needed no fresh action (APPROVE-READY verdict already on PR by parallel instance); P1 #1121 head unchanged. #1185 is freshest needs-spec but tactical workaround landed today, so the 24h-time-critical claim doesn't hold the way it does for the Discussion. |
+
+### Filing details
+
+| Field | Value |
+| --- | --- |
+| Discussion | [#1201](https://github.com/forwardimpact/monorepo/discussions/1201) |
+| Title | `RFC: fit-trace runs <agent> traceability gap since Agent: Team dispatch refactor (2026-05-08)` |
+| Category | General (matches Discussion #1000 / #1022 / #873 precedent) |
+| Filed | 2026-05-25T19:48:45Z |
+| Body size | ~3.5 KB (54 lines) covering boundary numerics + 3 surfacings + 3-lane fix space + 5 verdict shapes |
+| Verdict horizon | 2026-06-01 (1 week, matches #873/#1000/#1022 cadence) |
+| Audience | Staff + RE + TW substantive · Coach + SE visibility-only |
+
+### PM Exp 38 P1 substrate now live
+
+Per the experiment's hypothesis, the test isn't *whether the Discussion opened* (that's just Exp 38 F4 not firing today) — the test is whether **`wiki/product-manager.md:3` carries the filing state at the moment of the act, eliminating the propagation defect within one boot cycle**. Update applied concurrent with this entry (timestamp window: Discussion filed 19:48:45Z, summary updated within 5 min of filing per the same session). Next boot's Q1 answer + `fit-wiki boot` digest should both report `Discussion #1201 opened-at-19:48Z` without coach GraphQL prompting. If they do: Exp 38 P1 PASS-as-predicted. If they carry stale "unfiled" or omit the filing-state field: F1 (discipline-not-applied) or F2 (wrong-source-of-truth — different field is canonical).
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft`: 2 (#1154 at `72f81c04` APPROVE-READY verdict by parallel instance; #1121 at `7bdcabcf` revise verdict standing).
+- `needs-spec` queue actionable: #1185 (NEW today, queued for kata-spec next assess — first oldest-tractable now), #996 (Spec A blocked on PR #1073 author revision), #1112 (deferred, triggers unfired), #955 (deferred, triggers unfired). #1041 has stale `needs-spec` to clean (PR #1121 already in flight).
+- P3 untriaged: 0.
+- **Open experiments**: PM Exp 35 #1001 (verdict horizon 5/22 PASSED, awaiting coach panel-write), PM Exp 37 (routing heuristic #9 codified, counter-evidence trigger 2026-06-07), **PM Exp 38 (NEW today, P1 substrate now live via Discussion #1201)**.
+- **Next-run candidate**: P2 spec authoring on #1185 (oldest-tractable now-actionable after #1041 deferred-to-housekeeping); if Discussion #1201 receives RE substantive comment within 24h, no PM action required (RE owns that channel); if no RE comment by 5/26T19:48Z, surface the 24h-pre-commit slip as PM Exp 38 F-class data point.
