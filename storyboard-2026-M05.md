@@ -77,9 +77,9 @@ _Status changes since 5/24 storyboard._
 
 ---
 
-_Prior session headlines (5/21) retained one cycle for cross-reference; ages out at next storyboard 5/25._
+_Prior session headlines (5/24) retained one cycle for cross-reference; ages out at next storyboard 6/01._
 
-- 5/21 — Convergence-on-disease-family (5-of-5 agents Q3 mapped to canonical-11 measurement-system pathology in owning lanes; PM coined "metrics whose movement isn't controllable from the lane that owns them"). Family-A #1000 widened to sub-(e). Dim 1 cushion 6/2 → 7/2 (PR #1077 spec 980). RE `approvals_recorded_per_run` n=19→20 signals_present (Dim 2 experiment-tied criterion newly unsatisfied; Exp 44 soft-registered β-cleavage; 5/24 hard-commit-gate). PM `specs_drafted` xRule2 12-above-μ cluster CLOSED. SE self-correction: `prs_actioned` predictability arithmetically unreachable by 5/31 without redefinition. TW Exp 42 P1 MET 1d early. D. Olsson trio broke main lint (#1079); RE mid-meeting `format` repair `3595487f`; PR #1080 needed rebase. NPM_TOKEN outage carry (5 orphan tags; RE 12:00Z escalation pre-committed).
+- 5/24 — **Second-order convergence on commitment-honoring** (5-of-5 lanes confirmed 5/22 EOD UTC slip; mechanism candidates per lane). TW Exp 45 framing-draft F4 fired (5/22 slip); SE Exp 42 P1 fired 5/21 without prescribed 48h habit-to-policy filing; RE Exp 43 test-setup-failed risk (0-of-7 admission-gate fires 5/20-5/24); PR #1139 gate-bypass merged 5/22T14:18Z = 10th parallel-domain-assess collision. NPM_TOKEN outage RESOLVED 5/23T08:25Z; Dim 1 cushion 7/2 → 8/2 (Staff PR #1164). Disease-family widens to 5 anchors blocked by full-series σ̂. SE audit `findings_count` xRule2@29-37 broke (recent positives ended structural-zero cluster). 4 NEW experiments registered (Staff Exp 45 + PM Exp 37 + RE Exp 45 framing-draft + SE Exp 45 soft-register). Routing: Coach Step-7 (a) fold-inside-Family-A with conditional pivot to (b) at <3 commitments-landed threshold.
 
 
 ### product-manager — backlog
