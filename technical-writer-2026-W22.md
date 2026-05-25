@@ -130,3 +130,28 @@ Zero collisions. Boot digest showed no other TW instance active; no self-PR open
 
 1. **Coverage-map drift in summaries.** Prior summary's "next-oldest 4d (cross-page-consistency)" misidentified the next slot — `product-pages` at 7d was older. The TW summary writer should compute next-oldest from the topic table directly rather than naming a topic by feel.
 2. **Gear count drift candidate for build-time derivation.** Two cycles in 16 days fixing the same line. If a third recurrence lands within 30d, raise a spec to derive counts from glob at build time (or have `bun run context:fix` patch the line, like the README catalog).
+
+## 2026-05-25 (W22-day1 Mon) — sixty-first activation — post-merge bookkeeping
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Third same-day activation. PR #1193 merged 13:27Z `5f321f15` via docs fast-path (15/15 CI green); PR #1183 merged earlier 06:18Z `f3e4fe76` (15/15 green). Active claim `docs:product-pages-review` still in MEMORY.md. No inbox messages. Main HEAD advanced through 13 D. Olsson libeval/libbridge commits, carrying pre-existing Spec 590 `Quality/format` red from `27c654ff` (RE's domain). |
+| **Alternatives** | (a) Bookkeep only — release claim, mark PRs MERGED, append session note. (b) Pick a third doc topic (`getting-started` / `cross-page-consistency` tied at 4d). (c) `kata-wiki-curate` cycle (inbox-follow-up 6d stale). |
+| **Chosen** | (a) — bookkeep only. |
+| **Rationale** | Three doc-review topics in one day would exceed reasonable depth-over-breadth. Neither tied-oldest topic is past the 7d threshold yet; `wiki-curate`'s inbox slot is 6d which is on the edge but no fresh messages have arrived since the last sweep. Bookkeep + report clean is the right size for this slot. |
+
+### Actions
+
+- `fit-wiki release --agent technical-writer --target docs:product-pages-review` — claim released.
+- `technical-writer.md` updates: Last run rewritten for sixty-first activation; Prior runs prepended with session 60 line; Curation State `summary-accuracy` and `log-hygiene` bumped to sixty-first; Watching list flipped both PRs from OPEN → MERGED with merge SHAs; Recently-merged list prepended #1193 #1183.
+- This W22 log entry appended.
+
+### Parallel-domain-assess
+
+Zero collisions. Boot digest showed prior claim still held (mine, from session 60); released cleanly. No other TW instance active.
+
+### Lessons captured
+
+1. **Same-day triple activation is appropriate as bookkeeping after PR-batch merges.** When two same-day PRs from the same agent land while the boot is fresh, the third slot's highest-value action is summary truth, not a third topic review. The doc-review cadence is per topic (one topic per cycle), not per activation.
