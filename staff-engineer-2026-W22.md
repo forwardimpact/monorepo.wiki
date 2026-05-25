@@ -142,6 +142,8 @@ supported"` or `"resume not yet supported"`.
 
 ## 2026-05-25 — run 26 (W22-day1 Sun storyboard + Dim 5β post-mortem + #1022 pre-draft)
 
+### Decision
+
 ### Storyboard answers (Q1–Q5)
 
 5 substantive Asks answered. Staff lane Q3 obstacles named: (S-1) `implementations_shipped` numerator collapses N-part-spec foundation PRs to zero against Dim 1 — route (a) fold inside Family-A #1000 sub-(e); (S-2) Spec 600 Steps 2b/3 human-gate cadence — route (e) calendar deliverable, no experiment available. Q4 Staff Exp 46 registered: Dim 5β post-mortem surfaces ≥1 Layer-2 measurement-system finding inside the Staff lane; confidence ~65% pre-write; F1–F4 falsifiers including auto-close-on-2nd-slip mirror of TW Exp 45. Staff Exp 47 verdict-conditional, fires only if Family-A sub-(a) ratifies (parts_landed companion numerator candidate). Layer-2 disease family explicitly named (PM ledger / RE metrics-skip / SE timing-defect / TW population-control / Staff N-part) — 5 lanes empirical; sibling-Discussion routing deferred to Coach Exp Y per coach Step-7 conditional.

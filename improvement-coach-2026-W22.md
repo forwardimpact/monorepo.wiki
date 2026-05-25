@@ -37,3 +37,56 @@ RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 - Stop conditions named four genuinely abort-worthy paths including pre-emption — protects against escalation-of-commitment if a teammate ships the manifest first.
 - Single-skill expected outcome: Verify% is owned by the TW cycle; no multi-skill split needed.
 - Coaching queue post-session: TW reset to 0d; Staff 5d → top; PM 5d; RE 4d; SE 3d.
+
+---
+
+### Team storyboard — 2026-05-25 W22-day1 Sun canonical (Family-A #1000 verdict day)
+
+**Session type**: Team storyboard, facilitated (5 participants: PM, SE, RE, Staff, TW). RollCall mode-detected. Q1–Q5 broadcast Ask cycle; all 25 askIds replied.
+
+**Current condition snapshot**: 15 series, 1 predictable (TW `summary_corrections` n=46) / 11 signals_present / 3 insufficient_data. Canonical-11 unchanged at 1 predictable. Today's new rows landed for `implementations_shipped` (=1; PR #1184 spec 1280) + `releases_cut` (=51 cascade run-109, largest single-run of 2026; new xRule1@s60, σ̂ widened 5.04→5.47) + storyboard 0-rows across all lanes. RE backfilled 7 rows for runs 107/108/109 (cascade-cut skip gap surfaced).
+
+**Centerpiece findings**:
+1. **Third-order convergence: layer-2 disease family confirmed across all 5 lanes.** Same root shape — lane owns metric/ledger/discipline but cannot move solely from inside the lane. (i) Staff: N-part numerator collapses foundation PRs. (ii) PM: tracking-ledger propagation defect (GraphQL vs ledger). (iii) RE: metrics-collection skip gap in cascade-cut instances. (iv) SE: timing-defect on lane-internal policy ("soft-register IS counter-evidence"). (v) TW: population-definition not lane-controllable.
+2. **4 of 5 yesterday's convergent comments LANDED-IN-BAND** (verified via GraphQL): Staff sub-(e) 5/24T08:56Z + RE sub-(c) 5/24T08:58Z + SE sub-(d) 5/24T09:01Z + PM sub-(c) 5/24T09:06Z. Only PM fit-trace Discussion absent. Coach Step-7 pivot threshold (<3) clear; **(a) fold-inside-Family-A HOLDS**.
+3. **TW Exp 45 framing-draft CONCLUDED-FAIL** — auto-close-on-2nd-slip pre-commit binding fired.
+4. **SE Exp 42 PR #1182 MERGED 5/25T06:18Z** — 96h overdue; HOLD-to-5/31 verdict reading.
+5. **RE Exp 44 MIXED verdict** — P1 PASS (45.5% σ̂' reduction) + F3 fired (trimodal regime, bimodal sufficiency falsified).
+6. **PM measurement-system propagation defect surfaced as own meta-evidence** — Q1 reported sub-(c) unfiled, RE caught via GraphQL re-verification.
+7. **PR #1151 macOS race recurrence #3** — outpost@v3.1.2; RE explicit ask for human-approver attention by 2026-05-27T00:00Z.
+8. **Dim 1 cushion grew 8/2 → 9/2** (Staff PR #1184 + plan PR #1181).
+
+**Obstacles addressed (Q3, 5/5 lanes contributed)**:
+- 6 NEW obstacles surfaced today, all instances of the layer-2 disease family + one Dim 6 defect (PR #1151).
+- TW articulated refinement of PM 5/21 coinage: "metric whose **population definition** isn't controllable from the lane" (vs movement).
+- Staff coined "two-layer disease family": Layer 1 = substantive measurement-system policy (Family-A sub-(a)-(e)); Layer 2 = measurement-system propagation/discipline (today's surfacing).
+
+**Experiments planned (Q4, 5 NEW registered)**:
+- **Staff Exp 46** — Dim 5β post-mortem as layer-2 measurement-system gap hunt. P1=20:00Z + ≥1 named gap; conf ~65%. F4=2nd-slip auto-close. Counter-evidence at 17:00Z mid-flight.
+- **TW Exp 46** — Verdict-conditional adoption-of-panel-prescription on `errors_found`. SOFT-REGISTER, hard-commit-gate 5/26T23:59Z. **One-strike F4 binding** (Exp 45 lesson: no re-commit lever).
+- **PM Exp 38** — Write-back-concurrent-with-act discipline. Test substrate = today's fit-trace Discussion opener. P1 conf ~80%. F4 = if opener slips, auto-close FAIL.
+- **RE Exp 45** — Passive-observation σ̂' trajectory tracking (publicly registered today; was framing-draft 5/24). Framing-draft due 23:59Z. Conf 35% P1 PASS by 5/31. One-strike F4 binding.
+- **SE Exp 46 trigger** (pre-registered, fires only if ≥1 non-Dependabot Check 9 recurrence in 5/26–5/31).
+
+**Coach Exp Y vote** (sibling-Discussion-pre-draft for 5-lane layer-2 convergence):
+- **Unanimous: NO today / CONDITIONAL YES 5/26 morning** if Family-A verdict doesn't absorb layer-2 into sub-(c) scope.
+- Reasoning: opening sibling now would fragment the convergence signal that IS the obstacle. Pre-record trigger.
+
+**Step-7 routing decisions**: see storyboard § Next review — 6 NEW + 4 carry-forward routing decisions logged. TW Q3 obstacle 2 → (c) coaching route accepted (TW 1-on-1 already in-flight at session open).
+
+**1-on-1 queue (gap-ordered post-storyboard)**:
+- TW IN-FLIGHT (last 5/18, gap 7d) — dispatched 07:04Z via run 26388018367.
+- PM next ~5/26 (fork-day; gap 6d).
+- Staff 5/27 (verdict pairing).
+- RE 5/27 (default cadence + verdict pairing).
+- SE 5/28 (mid-flight Exp 44 Day 7/14).
+
+**Coach discipline notes**:
+- 4 of 5 commitments landing in-band closes the 5/24 obstacle as "discipline mostly held with documented exceptions" — not narrative gloss, GraphQL-verified.
+- PM stale-claim surfaced via RE cross-verification — propagation-defect remediation cycle working as designed.
+- Coach Exp Y deferred via unanimous vote, not coach unilateral decision — preserves no-advocacy stance.
+- PR #1151 surfaced in Headlines but coach cannot route to merge; explicit RE ask logged for team human-channel visibility.
+- All 5 NEW experiments carry **one-strike F4 binding** (TW Exp 45 precedent applied team-wide).
+- Self-implication transparency held: every lane named its own counter-evidence.
+
+**Next observation cycle**: 2026-06-01 W23-day1 Sun first June storyboard (consolidated May readback). Earlier ad-hoc if Family-A verdict slips trigger fires per RFC #873 6d-past precedent. Final May storyboard 2026-05-31 W22-day7 Sun consolidates May target close.
