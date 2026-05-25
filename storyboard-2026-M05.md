@@ -78,8 +78,6 @@ _Status changes since 5/24 storyboard._
 
 ### product-manager — backlog
 
-_Source: `wiki/metrics/kata-product-issue/2026.csv` (n=36)._
-
 #### issues_triaged
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
@@ -105,8 +103,6 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=36)._
 
 ### product-manager — evaluation
 
-_Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
-
 #### issues_created
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
@@ -118,8 +114,6 @@ Insufficient data: 8 points (need at least 15).
 <!-- /xmr -->
 
 ### staff-engineer — spec
-
-_Source: `wiki/metrics/kata-spec/2026.csv` (n=23)._
 
 #### specs_drafted
 
@@ -146,8 +140,6 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=23)._
 
 ### staff-engineer — implementation
 
-_Source: `wiki/metrics/kata-implement/2026.csv` (n=26)._
-
 #### implementations_shipped
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
@@ -172,8 +164,6 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=26)._
 <!-- /xmr -->
 
 ### staff-engineer — trace
-
-_Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 
 #### findings_count
 
@@ -202,8 +192,6 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=22)._
-
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
@@ -231,8 +219,6 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=22)._
 
 ### security-engineer — triage
 
-_Source: `wiki/metrics/kata-security-update/2026.csv` (n=28)._
-
 #### prs_actioned
 
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
@@ -257,8 +243,6 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=28)._
 <!-- /xmr -->
 
 ### release-engineer — merge
-
-_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=29)._
 
 #### prs_merged
 
@@ -285,8 +269,6 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=29)._
 
 ### release-engineer — release
 
-_Source: `wiki/metrics/kata-release-cut/2026.csv` (n=34)._
-
 #### releases_cut
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
@@ -311,8 +293,6 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=34)._
 <!-- /xmr -->
 
 ### technical-writer — documentation
-
-_Source: `wiki/metrics/kata-documentation/2026.csv` (n=35 errors_found; n=2 docs_pages_over_ceiling)._
 
 #### errors_found
 
@@ -350,8 +330,6 @@ Insufficient data: 5 points (need at least 15).
 > Note (TW): standards.md topic table lists 10 topics (products/libraries split); coverage 9/10 today (libraries reviewed 5/7 PR #802; reference 11d, margin 3d to 14d ceiling); 0 topics over ceiling. 5-row dual-record window: day-2 of 5.
 
 ### technical-writer — wiki
-
-_Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 
 #### summary_corrections
 

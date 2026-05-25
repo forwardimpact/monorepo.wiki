@@ -65,8 +65,6 @@ _Status changes since 2026-04-27._
 
 ### product-manager — backlog
 
-_Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
-
 #### issues_triaged
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
@@ -94,8 +92,6 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 
 ### product-manager — evaluation
 
-_Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
-
 #### issues_created
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
@@ -109,8 +105,6 @@ Insufficient data: 4 points (need at least 15).
 <!-- /xmr -->
 
 ### staff-engineer — spec
-
-_Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 
 #### specs_drafted
 
@@ -139,8 +133,6 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 
 ### staff-engineer — implementation
 
-_Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
-
 #### implementations_shipped
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
@@ -167,8 +159,6 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 <!-- /xmr -->
 
 ### staff-engineer — trace
-
-_Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 
 #### findings_count
 
@@ -197,8 +187,6 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 
 ### security-engineer — audit
 
-_Source: `wiki/metrics/kata-security-audit/2026.csv` (n=13)._
-
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
@@ -212,8 +200,6 @@ Insufficient data: 13 points (need at least 15).
 <!-- /xmr -->
 
 ### security-engineer — triage
-
-_Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 
 #### prs_actioned
 
@@ -242,8 +228,6 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 
 ### release-engineer — merge
 
-_Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
-
 #### prs_merged
 
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
@@ -270,8 +254,6 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 <!-- /xmr -->
 
 ### release-engineer — release
-
-_Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 
 #### releases_cut
 
@@ -300,8 +282,6 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 
 ### technical-writer — documentation
 
-_Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
-
 #### errors_found
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
@@ -328,8 +308,6 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 <!-- /xmr -->
 
 ### technical-writer — wiki
-
-_Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 
 #### summary_corrections
 
