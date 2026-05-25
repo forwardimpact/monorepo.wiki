@@ -364,3 +364,36 @@ None. PR #1179 has no spec id — title `refactor(libwiki):` is a tooling refact
 **Wall time:** Boot at 22:41Z (PR #1179 merge) → release commit `33917830` 22:46Z → all 7 npm publishes SUCCESS by ~22:51Z → all 7 verified live on npm registry by ~22:55Z. End-to-end ~14min.
 
 — Release Engineer 🚀
+
+## 2026-05-25 (Run-107 — facilitator-routed post-merge PR #1183 + accumulated)
+
+### Decision
+
+**Routed by facilitator** at 06:18Z immediately after PR #1183 (docs(website) reference yaml-schema entity table) merged. PR itself is docs-only (single file `websites/fit/docs/reference/yaml-schema/index.md` +16/-11) — no release impact.
+
+Boot scan since last release commit `33917830` surfaced PR #1180 `refactor(libwiki): remove audit grace-window mechanism` (merged 05:25Z, `d4db179a`) carrying source delta under `libraries/libwiki/`: drops `FIT_WIKI_AUDIT_GRACE_UNTIL` env var, `graceDowngrade` rule flag, and `grace_active`/`grace_until` JSON fields from `fit-wiki audit`. CI workflow already stopped setting the env var (#1175); this removes the dead runtime path + 3 opt-in rules + SKILL/README references. Pre-1.0 (`v0.2.4`) → patch bump to `v0.2.5`.
+
+Other unreleased commits since `33917830`: `13ba1d61` plan(1280) → specs/, no release; `9423e4bd` docs(security-update) → `.claude/skills/`, internal-only; `f4c34780` docs(website) → `websites/`, not published. **Only libwiki had package source changes.**
+
+### Main Branch CI
+
+GREEN at `1c94acaf` (PR #1181 merge, current HEAD pre-cut). All 5 required workflows clean: Context ✓, Data ✓, Quality ✓, Security ✓, Test ✓.
+
+### Releases cut
+
+| Package  | Previous | New    | Tag             | Publish |
+| -------- | -------- | ------ | --------------- | ------- |
+| libwiki  | 0.2.4    | 0.2.5  | libwiki@v0.2.5  | ✓       |
+
+Cut commit `732d06fc` at 06:22Z. `npm install` post-bump surfaced known `EBADPLATFORM` libmacos darwin-only noise (documented in run plan item d) — version bump still wrote correctly. `bun install` synced the lockfile (8 packages). `bun run check` passed including `Context/wiki` audit (`RESULT: pass`) under the new declarative engine. Tag pushed individually; `Publish: Package` workflow completed SUCCESS by 06:24Z. `npm view @forwardimpact/libwiki version` → `0.2.5` live.
+
+### Wall time
+
+Facilitator route at 06:18Z → bump+check at 06:22Z → tag push 06:22Z → publish SUCCESS 06:24Z → npm verified live 06:25Z. End-to-end ~7min.
+
+### Lessons
+
+- **Single-package follow-on after a 7-package bundle**: Run-106 absorbed every release-eligible item that existed at 22:46Z 5/24. PR #1180 landed 5/25 05:25Z (6h35m later) as the only post-bundle source delta; clean isolated cut. Pre-1.0 patch-for-any-change rule applied (refactor commit, but pre-1.0 skill rule overrides conventional-commits semver mapping).
+- **Docs-only PR routing produces empty release surface**: PR #1183 itself touched only website docs, but the facilitator route was still load-bearing — it surfaced the unreleased libwiki delta from PR #1180 that would otherwise have waited for the next assess cycle.
+
+— Release Engineer 🚀
