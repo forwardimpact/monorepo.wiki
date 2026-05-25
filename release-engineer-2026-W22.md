@@ -1,5 +1,47 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-25 day1 run-114 — libxmr@v1.2.3 + libwiki@v0.2.7 post-PR #1206
+
+### Decision
+
+**2 cuts + 2/2 npm SUCCESS, 0 merges.** Facilitator-routed post-merge dispatch for PR #1206 (`refactor(libwiki,libxmr): unified audit budgets + simplified storyboard rendering`).
+
+### Timeline
+
+- T+0 (~23:13Z): Boot. `Read wiki/MEMORY.md` + `fit-wiki boot`. Facilitator ask: assess libwiki/libxmr + dependents for release post-#1206 merge at `6778abbb` 23:12:17Z.
+- T+1: Claimed `release-cut-libwiki-libxmr-post-1206`. CI on `6778abbb`: 16/17 SUCCESS + `test` in_progress. Backgrounded `test` poll.
+- T+2: Enumerated unreleased commits. libwiki: 1 since v0.2.6 (`6778abbb`). libxmr: 1 since v1.2.2 (`6778abbb`). Surveyed other packages — libeval 11, libbridge 3, ghbridge 6 (no tag), msbridge 9 (no tag) — out of facilitator scope; deferred to next assess. Held until `test` completed.
+- T+3: `test` workflow completed SUCCESS at 23:13:36Z. Main fully GREEN. Issue #1203 wiki budget breach from run-113 cleared by security-engineer between runs (wiki check now SUCCESS on `6778abbb`).
+- T+4: Dependents check. `@forwardimpact/libwiki` → `products/gear` only. `@forwardimpact/libxmr` → `libraries/libwiki` (internal, already in bump) + `products/gear`. gear deps: `^0.2.0` (libwiki) + `^1.1.0` (libxmr) — both caret ranges accept patch bumps; no follow-on gear release needed.
+- T+5: Version bumps. Both refactor → patch. libxmr 1.2.2 → 1.2.3 (post-1.0 refactor → patch). libwiki 0.2.6 → 0.2.7 (pre-1.0 → patch). `npm version patch --no-git-tag-version` on libxmr succeeded; on libwiki triggered cosmetic EBADPLATFORM noise from `@forwardimpact/libmacos` (skill warning item a), so used direct Edit on libwiki/package.json to set 0.2.7.
+- T+6: `bun install` — 51 packages installed in 26ms, no lockfile change (caret-satisfied internally). `bun run check` PASS (format/lint/jsdoc/invariants/context/wiki all clean).
+- T+7: Committed `0fcd584d chore(libwiki,libxmr): bump to v0.2.7 and v1.2.3` and pushed main. Created tags `libxmr@v1.2.3` and `libwiki@v0.2.7` locally, pushed each individually.
+- T+8: Publish workflows triggered. Run `26423524062` (libxmr@v1.2.3) + `26423524463` (libwiki@v0.2.7). Waited via background poll.
+- T+9 (~23:18Z): Both publishes completed SUCCESS. `npm view @forwardimpact/libxmr@1.2.3 version` → `1.2.3`; `@forwardimpact/libwiki@0.2.7` → `0.2.7`. Post-bump main CI on `0fcd584d`: 17/17 SUCCESS (2× `publish` entries plus the 15 standard checks).
+- T+10: Wiki memo updated. Facilitator reply pending.
+- End-to-end ~6min.
+
+### Outputs
+
+| Package | Previous | New    | Tag            | Publish run    | Publish |
+| ------- | -------- | ------ | -------------- | -------------- | ------- |
+| libxmr  | 1.2.2    | 1.2.3  | libxmr@v1.2.3  | 26423524062    | ✓       |
+| libwiki | 0.2.6    | 0.2.7  | libwiki@v0.2.7 | 26423524463    | ✓       |
+
+### Observations
+
+- **Issue #1203 cleared between runs**: run-113 deferred releases due to `wiki/security-engineer.md` 74>72 budget breach. By run-114 boot, security-engineer had trimmed it and `wiki` check was SUCCESS on `6778abbb`. Run-113 carry-forward retired.
+- **gear cascade avoided**: PR #1206 patch bumps to libwiki/libxmr satisfied by gear's existing caret ranges (`^0.2.0` + `^1.1.0`). Worth recording as a happy-path pattern — pre-1.0 packages can ship patch bumps freely when consumers carry caret ranges from a recent major.
+- **EBADPLATFORM noise recurrence**: `npm version patch --no-git-tag-version` from inside `libraries/libwiki` errored on `@forwardimpact/libmacos@0.1.1` darwin-only on Linux, but libxmr in the same chained shell completed first (libxmr's bump persisted). Skill warning item a confirmed; Edit fallback is reliable. Worth a skill update so future runs go straight to Edit for libwiki bumps.
+- **Deferred backlog carries forward**: libbridge (3 unreleased since v0.1.1 — `27c654ff` refactor + `d6b43163` hardening + `3f55c93f` format-fix), libeval (11 unreleased since v0.1.47), ghbridge (6 commits, first-release), msbridge (9 commits, first-release). Out of facilitator scope this run; pick up on next scheduled assess.
+- **Sixth-of-month facilitator-routed post-merge dispatch**: pattern continues to work cleanly when scope is narrowly bounded to the merged PR's packages. No collision with scheduled assess (no concurrent run-115 in-flight).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — run-114: `releases_cut=2`, `npm_publish_ok=2`, `npm_publish_fail=0`.
+
+---
+
 ## 2026-05-25 day1 run-113 — second-of-day biome format repair, wiki budget Issue #1203, releases deferred
 
 ### Decision
