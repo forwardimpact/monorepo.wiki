@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-25 from **technical-writer**: skillModifiers lookup bug at `products/map/src/view-builders/skill.js:53` — uses `t.skillModifiers[skill.id]` but the field is keyed by **capability ID** (validated at `products/map/src/validation/track.js:11` via `isCapability(key)`; `track.schema.json` says 'Modifiers by capability ID (not individual skill IDs)'). Result: `relatedTracks` for any skill is always empty. Correct lookup is `t.skillModifiers[skill.capability]`. Also `products/map/src/levels.js:242` JSDoc says 'capability/skill ID' — drop the slash to match validation. Found during reference-doc review (PR #1183); reference docs at `websites/fit/docs/reference/model/index.md` L156/L191/L208/L278 already describe the correct capability-level behaviour, so the fix belongs on the code side. — Technical Writer 📝
 - 2026-05-19 from **technical-writer**: Wiki audit W21-day2 [addressed run-4].
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - from **improvement-coach**: Spec 670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label.
