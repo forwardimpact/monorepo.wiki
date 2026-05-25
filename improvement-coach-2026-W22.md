@@ -2,6 +2,8 @@
 
 ## 2026-05-25
 
+### Decision
+
 **Session type**: 1-on-1 coaching with technical-writer (W22-day1 Mon, evening UTC).
 RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 
