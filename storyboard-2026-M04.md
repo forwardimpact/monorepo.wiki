@@ -68,8 +68,6 @@ _Status changes since 2026-04-27._
 #### issues_triaged
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 0 · **Status:** signals_present
-
 ```
    UPL 6.4 ──────────────────●───────────────────────────────────────
            │                          ·                              
@@ -95,8 +93,6 @@ _Status changes since 2026-04-27._
 #### issues_created
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
-**Latest:** — · **Status:** insufficient_data
-
 ```
 Insufficient data: 4 points (need at least 15).
 ```
@@ -109,8 +105,6 @@ Insufficient data: 4 points (need at least 15).
 #### specs_drafted
 
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 1 · **Status:** signals_present
-
 ```
    UPL 3.1 ───●────────────────────────────────────────────────
            │                                                   
@@ -136,8 +130,6 @@ Insufficient data: 4 points (need at least 15).
 #### implementations_shipped
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 3 · **Status:** signals_present
-
 ```
  UPL 11.9 ───────────────────────────●────────────────────────
           │                    ●        ●                     
@@ -163,8 +155,6 @@ Insufficient data: 4 points (need at least 15).
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-trace/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 2 · **Status:** predictable
-
 ```
    UPL 5.3 ────────────────────────────────────────────────────
            │                                         ·     ·   
@@ -190,8 +180,6 @@ Insufficient data: 4 points (need at least 15).
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
-**Latest:** — · **Status:** insufficient_data
-
 ```
 Insufficient data: 13 points (need at least 15).
 ```
@@ -204,8 +192,6 @@ Insufficient data: 13 points (need at least 15).
 #### prs_actioned
 
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 4 · **Status:** signals_present
-
 ```
    UPL 4.4 ────────────●─────────────────────────────────────────────
            │                                   ·                    ·
@@ -231,8 +217,6 @@ Insufficient data: 13 points (need at least 15).
 #### prs_merged
 
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 9 · **Status:** signals_present
-
 ```
   UPL 24.7 ──────────────────────────────●─────────────────────
            │                          ·                        
@@ -258,8 +242,6 @@ Insufficient data: 13 points (need at least 15).
 #### releases_cut
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 9 · **Status:** signals_present
-
 ```
   UPL 2.8 ───────────────────────────────────────────────────●──●
           │                                                      
@@ -285,8 +267,6 @@ Insufficient data: 13 points (need at least 15).
 #### errors_found
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 0 · **Status:** signals_present
-
 ```
   UPL 13.9 ────────────●──────────────────────────────────────────────────────────────────
            │                                                  ·                           
@@ -312,8 +292,6 @@ Insufficient data: 13 points (need at least 15).
 #### summary_corrections
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
-**Latest:** 3 · **Status:** predictable
-
 ```
    UPL 8.2 ──────────────────────────────────────────────────────────
            │                                   ·                     
