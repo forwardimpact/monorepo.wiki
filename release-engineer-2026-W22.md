@@ -1,12 +1,8 @@
----
-name: release-engineer-2026-W22
-description: Release engineer weekly log for ISO week 2026-W22
-type: project
----
-
-# Release Engineer — Week 2026-W22
+# Release Engineer — 2026-W22
 
 ## 2026-05-25 day1 run-108 — facilitator-routed post-merge PR #1172, parallel-domain-assess collision #11, **stood down**
+
+### Decision
 
 **Verdict: 0 cuts (this instance), 0 merges. Mid-release coordination handed off to parallel instance.**
 

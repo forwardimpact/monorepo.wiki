@@ -2,6 +2,12 @@
 
 ## 2026-05-25 — run 24 (plan 1280, facilitator-dispatched)
 
+### Decision
+
+**Surveyed:** Facilitator-dispatched plan(1280) for approved design 1280-a.
+Spec 1280 is approved; design is approved; plan is the next step. Plan PR
+opens at https://github.com/forwardimpact/monorepo/pull/1181.
+
 ### Spec planned
 
 **Spec 1280 — Suspend/resume support for msbridge.** PR
