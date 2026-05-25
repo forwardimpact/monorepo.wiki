@@ -140,3 +140,50 @@ Plan-a § Step 1 verify-gate: "byte-identical copies keep `collectProtoFiles` de
 ### Sequence
 
 Next routes available: plan-approved **1020** (libpreflight + Node runtime floor — design noted as unblocking 1040) and **1190** (FHIR microdata HTML). STATUS rows 640 + 650 stale (retrospective specs from PR #512); skip in domain-step routing.
+
+## 2026-05-25 — run 24 (plan 1280, route-2 dispatch)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | fit-wiki boot inbox 5 stale items, owned priorities 0, claims 0. `origin/main`: design-a.md on main for spec 1280 (PR #1149 merged 2026-05-22, bridge-parity refactor + spec/design); plan-a.md missing. STATUS row shows `1280 plan implemented` — **incorrect**, written by f5b95d1 ("status: 1280 plan implemented (PR #1149 merged)") which misattributed the bridge-parity refactor as 1280's implementation. No open plan/1280 branch or PR. Routing rule 2 fires cleanly. |
+| **Alternatives** | (a) Fix STATUS row first via separate PR, then route to plan in a follow-up run. (b) Write plan directly; plan PR's STATUS update overwrites the stale row in one shot. (c) Defer — flag STATUS bug for someone else. |
+| **Chosen** | (b). |
+| **Rationale** | The bug and the work share a fix: writing `plan-a.md` + setting STATUS to `plan approved` is the same edit the stale `plan implemented` row blocks. Splitting into two PRs adds a merge-order dependency for zero benefit. (c) leaves the design stranded on `main` without a plan — pointless when route 2 is unblocked. |
+
+### Spec planned
+
+**Spec 1280 — Suspend/resume support for msbridge.** PR https://github.com/forwardimpact/monorepo/pull/1181. Branch `plan/1280-msbridge-suspend-resume`. Plan-a.md (261 lines) translates design 1280-a into four sequential steps: (1) six edits to `services/msbridge/index.js` — `ResumeScheduler` wiring, public `get resume()` accessor, `#handleNewMessage` rewrite honoring design key decision #3 (resume before rate-limit), `#applyVerdict` deletion + inline verdict switch in `#handleReply`; (2) new `resume.test.js` mirroring ghbridge's four cases plus a fourth restart-rearm case observing `service.resume.size` across stop/start with shared `createMockStorage()`; (3) rename + extend legacy "recessed verdict logs" test in `msbridge.test.js`; (4) two doc edits in `dispatch-from-chat/index.md` (preamble + recessed bullet).
+
+### Review panels
+
+R1 (cold-context, 3 reviewers — staff/security/release):
+- **Blocker (3/3)**: `#handleNewMessage` placed `processInbound` after rate-limit check. Contradicts design key decision #3 + ghbridge `index.js:286–310`. A rate-limited user during an open `responses` recess would silently underweight the trigger.
+- **High (R1+R2)**: `#resume` is private; case 4's `scheduler.size === 1` assertion has no accessor. Add public `get resume()` returning the scheduler.
+- **High (R3)**: case 4 shared-storage pattern not specified; `createMockStorage()` is constructed inline per `newService` call.
+- **Medium-level fixes**: doc preamble at line 104 still names `#applyVerdict` (deleted in step 1); snake_case workflow-input field names; `--test-name-pattern` regex fragility; step 1 insertion point ambiguity; case 2 rename to match ghbridge's "whole-second durations"; mirror "single describe block with four tests" not "four describe blocks"; step 3 arrange/act re-flow.
+
+All addressed in the second draft.
+
+R2 (fresh cold-context, 3 reviewers):
+- R2-A (staff): one Medium — adapter-mock plumbing: `makeAdapter` reads `overrides.activity` inside `process` on every call (not once at construction), and `MsBridgeService` binds the adapter at construction so rebuilding mid-test doesn't help. Concrete pattern: pass a shared `overrides` object and mutate `overrides.activity` between turns.
+- R2-B (security): one Medium — preserve the inner `try/catch` around `dispatcher.dispatch` with its user-facing `"Failed to reach the agent team. Please try again later."` `sendActivity` call; documented at `dispatch-from-chat/index.md:124` "Common failure shapes".
+- R2-C (release): no blocker/high/medium. Confirmed R1 resolutions clean.
+
+Both R2 mediums addressed inline in the step-1 row and step-2 fixture table. No third panel needed — the changes are narrow textual clarifications inside two existing rows.
+
+### Plan decisions worth carrying
+
+- **Public `get resume()` accessor on `MsBridgeService`.** Departs from ghbridge (which exposes no equivalent) because msbridge's spec criterion 4 ("Persisted recess deadlines survive a restart") and criterion 8 ("Service shutdown cancels every armed elapsed timer") both name "any read-only observable the host exposes on its scheduler" as the verification mechanism. The accessor surface mirrors the existing `get store()` / `get callbacks()` shape; type annotation points at the libbridge `ResumeScheduler` type.
+- **Shared-storage fixture pattern.** Hoist `let storage;` above `describe`, assign in `beforeEach`, factor `buildService(adapter)` closing over the shared `storage`. Pattern doesn't exist in ghbridge's resume test because ghbridge's resume test does not exercise the restart path. Lifted into the plan's test plumbing notes as the canonical pattern for msbridge resume restart testing.
+- **No explicit flush after `enterRecess`.** `libraries/libbridge/src/callback-handler.js:147–149` flushes after `handleReply` returns; the ctx mutation persists through the wrapper. Plan calls this out so future readers don't repeat R1-R3's "missing flush" concern.
+
+### STATUS
+
+Set `1280` row from `plan implemented` (incorrect) to `plan approved`. STATUS bug captured under run-24 audit trail; no separate issue filed — the correction lands with this plan PR's wiki commit.
+
+### Memo
+
+Inbox stale-only — no actionable memos. Sent no memos.
+
