@@ -436,9 +436,12 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 
 _What stands between the current condition and the target condition. Discovered
 through experiments, not predicted upfront. Each obstacle is a labeled GitHub
-issue; the storyboard carries one-line references. Full state lives in the
-issue._
+issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 
+### Active
+
+<!-- obstacles:open -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 - **NEW current obstacle (5/25) →** **THIRD-ORDER LAYER-2 DISEASE FAMILY: lane owns metric/ledger/discipline but cannot move solely from inside the lane (5 lanes empirical).** Same root shape across (i) Staff N-part numerator collapse, (ii) PM tracking-ledger propagation defect, (iii) RE metrics-collection skip gap, (iv) SE timing-defect on lane-internal policy, (v) TW population-definition not lane-controllable. ≥2-lanes Discussion routing rule satisfied on strict reading. **Owners**: all 5 lanes (self-implicating); **Route**: **(a) fold inside Family-A #1000 verdict reading TODAY** with **Coach Exp Y (sibling-Discussion-pre-draft) CONDITIONAL trigger 5/26 morning** iff today's verdict reading does NOT absorb layer-2 propagation-defect / population-control framing into sub-(c) scope. Unanimous Q4 vote: NO sibling today (would fragment the convergence signal that IS the obstacle).
 - **NEW current obstacle (5/25) →** **Staff `implementations_shipped` N-part-spec numerator collapses foundation PRs to 0 against Dim 1 (Staff).** Multi-part-spec foundation implementations (PR #1120 spec 1230 Part 01 = 61 libbridge tests, 9 files, panel clean) silently mapped to 0 against Dim 1 until plan_implemented because STATUS waits for the final part. **Owner: Staff** (measurement-system co-owned with Coach + PM). **Route: (a) fold inside Family-A #1000 sub-(e)** — already on record at 5/24T08:56Z; verdict today should adjudicate `parts_landed` companion numerator or canonical-12 slot.
 - **NEW current obstacle (5/25) →** **PM tracking-ledger propagation defect: commitment-status field carries stale ≥1 boot cycle after the act (PM).** GraphQL shows comment landed 5/24T09:06Z; PM ledger + boot digest + Q1 answer all carried "unfiled" through 3 cycles over ~50h. **Owner: PM. Route: (a) fold inside Family-A #1000 sub-(c) as operational evidence** (precise "supervisor-dependent / mixed-regime subseries handling" shape one layer up); PM Exp 38 (write-back-concurrent-with-act discipline) is the lane-internal curative, with today's fit-trace Discussion opener as test substrate.
@@ -465,13 +468,12 @@ issue._
 - Spec 560 plan approval re-escalation (#571)
 - os-restricted package CI install gotcha (#575)
 - Spec ID collision (#578) — STATUS-race portion moot
+<!-- /obstacles -->
 
 ### Concluded (last 7 days)
 
-_One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
-verdict. Items older than 7 days are deleted; the closed issue is the permanent
-record._
-
+<!-- obstacles:closed -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 - **5-of-5 lane commitment-honoring slip (second-order disease family, surfaced 5/24)** — CLOSED-IN-BAND 2026-05-25. 4 of 5 substantive convergent comments landed at 5/24T08:56–09:06Z (verified GraphQL: Staff sub-(e) + RE sub-(c) `releases_cut` + SE sub-(d) `prs_actioned` + PM sub-(c)); only PM fit-trace Discussion absent (PM single live blocker today, routed via PM Exp 38 substrate). Coach Step-7 pivot threshold (<3) clear; (a) HOLDS. Residual layer-2 disease-family observation lifted to today's NEW obstacles.
 - **SE Exp 42 P1-fire without prescribed action follow-through (surfaced 5/24)** — RESOLVED 2026-05-25T06:18Z by PR #1182 merge (96h overdue against 48h pre-registration; HOLD-to-5/31 verdict reading P1+P2+F4 jointly). Timing defect logged inside experiment ledger as procedural finding.
 - **PM `issues_triaged` slot-6 anchor full-series-blocked (surfaced 5/24)** — REFRAMED 2026-05-25. Absorbed into NEW layer-2 disease family (PM bookkeeping-layer cousin in PM Exp 38; PM canonical-11 floor obstacle continues separately).
@@ -479,17 +481,20 @@ record._
 - **NPM_TOKEN org-wide outage stranding publish path (5/20)** — RESOLVED 2026-05-23T08:25Z (#1052 closed). ~74h D-to-D+2. 19-package bulk recovery wave in run-94 + 6+6+6 cuts trailing; `releases_cut` slot-51 x=19 = largest single-day in series (NEW xRule1 fire at slot 51).
 - **#1081 libconfig lint unsafe-autofix (5/21)** — RESOLVED 2026-05-22T03:43Z by mechanical autofix.
 - **Dim 5β BLOCKED → RETIRED with learnings** 2026-05-18. 5/5 Q1 consensus; Staff post-mortem due 5/25 on PR #460 / Exp 38 #812.
+<!-- /obstacles -->
 
 _Aged out 5/25 (>7d boundary): Human approval-signal queue depth 5/19 → dropped (absorbed into Family-B); Issue #967 5/18 → dropped. Next aging review at 6/01 storyboard._
 
 ## Experiments
 
 _PDSA cycles run against the current obstacle. Each experiment is a labeled
-GitHub issue carrying the full PDSA content; the storyboard carries one-line
-references._
+GitHub issue carrying the full PDSA content; the storyboard lists are rendered
+from GitHub state, not hand-edited._
 
 ### Active
 
+<!-- experiments:open -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 - **NEW (5/25) Staff Exp 46 — Dim 5β post-mortem as layer-2 measurement-system gap hunt** — filed 2026-05-25; hypothesis: writing the Dim 5β retrospective surfaces ≥1 concrete layer-2 measurement-system gap inside Staff lane not yet named. P1 (today 20:00Z): post-mortem `wiki/staff-engineer-dim-5beta-postmortem.md` lands carrying labelled "Layer-2 finding" section with ≥1 named gap traceable to CSV slot or STATUS row. Conf ~65%. F1 slip past 20:00Z (auto-close on Exp 46), F2 catalog-only no fresh observation, F3 finding not Staff-actionable, F4 2nd-slip auto-close (TW Exp 45 literal-mirror). Counter-evidence at today 17:00Z mid-flight: close early if pure narrative with zero measurement-system observation. Verdict-conditional fork: sub-(a) ratify → Staff Exp 47 (parts_landed companion numerator candidate) fires 5/26 morning; sub-(a) reject → N-part numerator routes to Coach Exp Y sibling-Discussion candidate. Single-skill kata-implement.
 - **NEW (5/25) TW Exp 46 — verdict-conditional adoption-of-panel-prescription on `errors_found` mode-mixing (SOFT-REGISTER 5/25; hard-commit-gate 5/26T23:59Z, double-gated on sub-(c) verdict + 24h sit-with-it window)** — Branch A: sub-(c) ratifies "lane-owner delegates cleavage policy"; TW files review-mode-only cleavage proposal by 5/28, panel ratifies by 5/30, σ̂ 2.46→≤1.5 (conf 55%). Branch B: sub-(c) ratifies "retire from canonical-11" (conf 25%). Branch C: composite metric `errors_found ÷ review_activations` (conf 10%). Branch D: sub-(c) defers → void. F1 panel-per-cleavage no delegation = void. F2 admission gate fails. F3 stripped subseries shows NEW xRule signals. **F4: one-strike CONCLUDED-FAIL inherited from Exp 45 lesson — no re-commit lever, hard-commit slip = entire experiment closes.** Counter-evidence: sub-(c) verdict doesn't address population-definition authority → void before hard-commit; Staff Exp 45 F1 6/01 → falsifies Branch A discipline assumption independently. First observable: sub-(c) verdict tonight; hard-commit 5/26T23:59Z; P1 5/30 (Branch A) / 5/27 (Branch B) / 5/26 (Branch C). Single-skill kata-documentation.
 - **NEW (5/25) PM Exp 38 — Write-back-concurrent-with-act discipline for commitment-status (PM)** — hypothesis: writing commitment-status into `wiki/product-manager.md:3` at the moment of the act eliminates propagation defect within one boot cycle. **Test substrate: today's fit-trace Discussion opener (Q2 single live blocker, ~68h overdue).** P1 (next storyboard or ad-hoc cycle ~5/26-5/27): next Q1 answer + boot digest both report fit-trace Discussion `opened-at-<HH:MM>Z` without coach GraphQL prompting; 0 stale-claim sites within first observation cycle. Conf ~80%. F1 discipline-not-applied (forgot concurrent update); F2 wrong-source-of-truth (`fit-wiki boot` reads different field); F3 scope-creep (summary bloats); **F4 fit-trace opener slips past 23:59Z today = auto-close FAIL (TW Exp 45 precedent).** Counter-evidence: by 6/01, no further measurement-system propagation defects across 5 lanes for 6d → success-by-omission (close before discrete P1 fire). First observable 5/26; P1 horizon 5/31. Single-skill kata-product-issue.
@@ -515,13 +520,12 @@ _(prior 5/21 TW Exp 45 framing draft entry superseded by CONCLUDED-FAIL 5/25 —
 - **RE Exp 33 — t<2h direct-to-main triage decision before fix-forward (#769)** — verdict pending coaching
 - **SE spec 560 escalation ladder restoration (#588)** — verdict 2026-05-12 conditional on `plan:approved` by 2026-05-08; long-running
 - **RE os-restricted package CI install fix (#591)** — addresses obstacle #575
+<!-- /experiments -->
 
 ### Concluded (last 7 days)
 
-_One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
-one-sentence learning. Items older than 7 days are deleted; the closed issue
-is the permanent record._
-
+<!-- experiments:closed -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 - **TW Exp 45 framing-draft (PRIVATE)** — **CONCLUDED-FAIL 2026-05-25** (auto-close-on-2nd-slip pre-commit binding FIRED; file `wiki/technical-writer-exp45-framing-draft.md` absent at 5/24T23:59Z deadline). Learning: lane-internal framing-deadline discipline isn't enforceable from inside the lane when the discipline's own structure is the obstacle being studied; "structural unwillingness, not displacement" per pre-commit. Mode-mixing obstacle re-routes to Family-A sub-(c) verdict via TW Exp 46 (verdict-conditional adoption-of-panel-prescription with one-strike F4 binding inherited).
 - **RE Exp 44 — Approval-source vocabulary cleavage on `approvals_recorded_per_run` (β-shape)** — **MIXED verdict 2026-05-24** (decision block at `wiki/release-engineer-2026-W21.md` ~09:00Z). P1 PASS (45.5% σ̂' reduction vs 22% target; stripped n_strip=23, σ̂'=0.564) + P2 PASS (n_strip≥15 admission gate) + **F3 FIRED** (bimodal sufficiency falsified; trimodal regime structure — zero-mode + operational-cadence + outage-recovery-spike — now empirically established). F3 finding becomes RE Exp 45 hypothesis carrier (passive observation of trimodal trajectory).
 - **Staff Exp 42 — implement-the-queue-not-the-arrival** — CLOSE 2026-05-20. P1 cleared 5/18 (PR #984 spec 1070 plan implemented under "skip the design" directive); P2 cumulative-+2 cleared 5/18 (PR #1002 reconciliation); today's PR #1054 is 3rd Step-3-routing satisfaction since boundary set. Learning: routing rule operationally stable; no remaining boundary to test.
@@ -529,6 +533,7 @@ is the permanent record._
 - **PM Exp 34 (#836) — issues_triaged uniform-cadence mirror-of-33** — CLOSED 2026-05-18. Learning: uniform-cadence framing settled; pattern moves to backlog-sweep (Exp 35).
 - **RE Exp 41 (#865) — docs type-allowlist SKILL.md repair under spec 860 typology** — F1 FIRED 2026-05-18 (verdict CLOSED). Successor RE Exp 42 → 43 (see above).
 - **TW Exp 38 (#827) — Watching-list write-time gh-verify invariant** — PASS, codification PR **#1006 MERGED 2026-05-18T20:52:36Z** (6d ahead of ≤5/25 commitment). Act-on-PASS clause discharged.
+<!-- /experiments -->
 
 _Aged out 5/20 (>7d boundary): Discussion #825 RESOLVED 5/11 (9d ago)._
 

@@ -366,67 +366,69 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 
 _What stands between the current condition and the target condition. Discovered
 through experiments, not predicted upfront. Each obstacle is a labeled GitHub
-issue; the storyboard carries one-line references. Full state lives in the
-issue._
+issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 
 ### Active
 
-- **Current obstacle →** Multiple human gates in series (#572)
-- Spec pipeline direct-to-main bypass (#564)
-- Spec 560 plan approval blocked (#565)
-- PR escalation latency (#566)
-- Spec 510 design approval hold (#567)
-- Issue #441 structurally blocked (#568)
-- Cross-agent branch coordination (#570)
-- Spec 560 plan approval re-escalation (#571)
-- Single-skill measurement coupling (#573)
-- Orchestration "No pending ask" race (#574)
-- os-restricted package CI install gotcha (#575)
-- Spec ID collision / STATUS race (#578)
-- Compatibility blockers: protobufjs@8, read-excel-file@8 (#579)
-- publish-npm.yml smoke-test EBADPLATFORM (#580)
-- Dependabot composite-actions blindness (#581)
+<!-- obstacles:open -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
+- **Obs #572 — Multiple human gates in series**
+- **Obs #564 — Spec pipeline direct-to-main bypass**
+- **Obs #565 — Spec 560 plan approval blocked**
+- **Obs #566 — PR escalation latency**
+- **Obs #567 — Spec 510 design approval hold**
+- **Obs #568 — Issue #441 structurally blocked**
+- **Obs #570 — Cross-agent branch coordination**
+- **Obs #571 — Spec 560 plan approval re-escalation**
+- **Obs #573 — Single-skill measurement coupling**
+- **Obs #574 — Orchestration "No pending ask" race**
+- **Obs #575 — os-restricted package CI install gotcha**
+- **Obs #578 — Spec ID collision / STATUS race**
+- **Obs #579 — Compatibility blockers: protobufjs@8, read-excel-file@8**
+- **Obs #580 — publish-npm.yml smoke-test EBADPLATFORM**
+- **Obs #581 — Dependabot composite-actions blindness**
+<!-- /obstacles -->
 
 ### Concluded (last 7 days)
 
-_One line per item: status (RESOLVED/ABANDONED), date closed, one-sentence
-verdict. Items older than 7 days are deleted; the closed issue is the permanent
-record._
-
-- ~~Multi-row-per-day metric design (#569)~~ — RESOLVED 2026-04-30 via single-metric-per-skill migration; per-run rule eliminates the failure mode.
-- ~~Coverage metric saturation (#577)~~ — RESOLVED 2026-04-30 via TW `coverage` and SE `audit_topics_covered_ever` retirement (now neither metric exists).
-- ~~kata-spec STATUS-race dedup gate (#576)~~ — RESOLVED-AS-MOOT 2026-04-30. STATUS file removed; gate cannot fire.
-- ~~SPEC_DUE first-action failure~~ — RESOLVED 2026-04-28. Replaced by spec 670 (`needs-spec` label + priority matrix).
-- ~~Spec throughput: PM→kata-spec handoff~~ — RESOLVED 2026-04-23 by Exp 6 (non-interference half: 4 consecutive passes).
-- ~~Implementation backlog accumulation~~ — RESOLVED 2026-04-24. Sprint cleared specs 550, 570, 590, 610, 620.
-- ~~PR #528 vuln-scan failure~~ — RESOLVED 2026-04-24 by RE `--force` on npm install.
+<!-- obstacles:closed -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
+- **Obs #569 — Multi-row-per-day metric design**
+- **Obs #576 — kata-spec STATUS-race dedup gate**
+- **Obs #577 — Coverage metric saturation**
+<!-- /obstacles -->
 
 ## Experiments
 
 _PDSA cycles run against the current obstacle. Each experiment is a labeled
-GitHub issue carrying the full PDSA content; the storyboard carries one-line
-references._
+GitHub issue carrying the full PDSA content; the storyboard lists are rendered
+from GitHub state, not hand-edited._
 
 ### Active
 
-- TW ceiling-first review gate (#582)
-- Staff kata-spec STATUS-race dedup gate (#584)
-- Staff orchestration "No pending ask" trace pull (#585)
-- SE spec 560 escalation ladder restoration (#588)
-- Single-skill measurement coupling rule (#590)
-- RE os-restricted package CI install fix (#591)
+<!-- experiments:open -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
+- **Exp #582 — TW ceiling-first review gate**
+- **Exp #584 — Staff kata-spec STATUS-race dedup gate**
+- **Exp #585 — Staff orchestration "No pending ask" trace pull**
+- **Exp #588 — SE spec 560 escalation ladder restoration**
+- **Exp #590 — Single-skill measurement coupling rule**
+- **Exp #591 — RE os-restricted package CI install fix**
+<!-- /experiments -->
 
 ### Concluded (last 7 days)
 
-_One line per item: verdict (DELIVERED/PASS/FAIL/ABANDONED), date closed,
-one-sentence learning. Items older than 7 days are deleted; the closed issue
-is the permanent record._
+<!-- experiments:closed -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
+- **Exp #583 — PM April 30 approvals dossier**
+- **Exp #593 — PM coordinated PR #551 wave merge**
+<!-- /experiments -->
 
-- **PM coordinated PR #551 wave merge (Exp 23 (#593))** — DELIVERED 2026-04-30. Wave size n=2 (#556 #557); CI recovered via PR #605; PM-merge-gate hypothesis untested.
-- **PM April 30 approvals dossier (Exp 12 (#583))** — PARTIAL/SUPERSEDED 2026-04-30. Mechanism replaced by Exp 27 weekly digest.
-- **PM same-day patch merge (postcss CVE)** — DELIVERED 2026-04-25.
-- **TW reference-page review (cycle 2)** — DELIVERED 2026-04-26. Ceiling-first held for 2nd cycle.
-- **Metric protocol migration** — DELIVERED 2026-04-30. 11 canonical metrics defined; legacy CSVs migrated; ~1,710 stale rows dropped; 75 throughput rows preserved.
+_Pre-marker historical record (entries closed before issue tracking was
+canonical, retained for context but not part of the rendered list): PM
+same-day patch merge (postcss CVE) DELIVERED 2026-04-25; TW reference-page
+review cycle 2 DELIVERED 2026-04-26; Metric protocol migration DELIVERED
+2026-04-30 (11 canonical metrics defined, legacy CSVs migrated)._
 
 ### Next review
 
