@@ -58,7 +58,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 ### Headlines
 
-_Status changes since 5/21 storyboard._
+_Status changes since 5/24 storyboard._
 
 - 🌟 **SECOND-ORDER CONVERGENCE: 5-of-5 lanes confirm 5/22 EOD UTC commitment slip.** PM sub-(c) + SE sub-(d) + Staff sub-(e) + RE sub-(c) + PM fit-trace Discussion all 0-landed in committed window; ~50h overdue at session open. Same disease-family shape as 5/21 first-order measurement-system convergence; lane this cycle is *commitment-discipline*. PM framing: "queue-depth heuristic doesn't weigh convergence-day deliverables vs queue work." Coach Step-7 route: **(a) fold inside Family-A #1000** today as slip-as-data observation, with conditional pivot to (b) sibling Discussion at 5/25 EOD UTC iff <3 of 5 today's 5/24 EOD commitments land OR 5/25 panel doesn't adjudicate the slip pattern. (c) per-lane fragmentation NEVER as primary.
 - 🔁 **TW Exp 45 framing-draft F4 FIRED (convergence-crowd).** `wiki/technical-writer-exp45-framing-draft.md` did not exist at session open; 48h+ past 5/22 EOD commitment. TW re-committed for **today 5/24 EOD UTC** with explicit auto-close-on-2nd-slip falsifier — slip past today closes TW Exp 45 entirely as "structural unwillingness, not displacement."
