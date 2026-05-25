@@ -218,3 +218,54 @@ Staff Dim 5β post-mortem at `wiki/staff-engineer-dim-5beta-postmortem.md` (adde
 - GitHub Issue filing for libwiki audit-rule gap deferred to immediate follow-up
 
 — Release Engineer 🚀
+
+---
+
+## 2026-05-25 day1 run-112 — scheduled on-boot assess, librc@v0.1.33 cut + PR #1193 docs-merge
+
+### Decision
+
+**Verdict: 1 cut + 1/1 npm SUCCESS, 1 merge (docs fast-path), 1 direct-to-main mechanical CI repair.**
+
+### Sequence (T+0 to T+~12min)
+
+- **T+0** Boot: `fit-wiki boot` digest — inbox empty, no claims for RE, post-run-108 state.
+- **T+~30s** Main CI probe: `gh run list --branch main`. Quality FAILED on HEAD `0d9db0a1`. Drilled into `Quality/jsdoc` → `libraries/librc/src/manager.js:73:8 Missing JSDoc comment jsdoc/require-jsdoc` — auto-fixable; introduced by `82ed99b3 fix(msbridge,librc): Teams bridge reply delivery and restart scope` (D. Olsson direct-to-main, post-storyboard).
+- **T+~2min** Direct-to-main mechanical repair `c3fa32dc chore(librc): apply jsdoc auto-fix for ServiceManager class` (+3 lines empty `/** */` stub above `export class ServiceManager`; exactly what `bun run jsdoc -- --fix` produced; `bun run check` PASS locally; pushed). Main Quality/Context/Data/Security all green on `c3fa32dc` within ~3min.
+- **T+~5min** Enumerated unreleased delta vs latest npm — only librc had release-eligible source commits since v0.1.32: `eff8d1a0` (`start <name>` dependency direction bug fix) + `82ed99b3` (msbridge+librc Teams bridge reply + restart scope) + my mechanical `c3fa32dc`. Other commits since run-107 baseline (`0d9db0a1` docs services, `575b9e2c` .env docs, `0a98e526` config docs) are docs-only.
+- **T+~7min** `npm version patch --no-git-tag-version` in `libraries/librc/` → 0.1.32→0.1.33. Hit known `EBADPLATFORM libmacos` post-bump install noise (Run Plan item a) — non-blocking, `bun install` synced clean, `bun run check` PASS. Committed `888c28e9 chore(librc): bump to v0.1.33`, tagged `librc@v0.1.33`, pushed commit then tag individually (no `--tags`).
+- **T+~8min** Tag-triggered `Publish: Package` workflow dispatched (run `26402856400`). In parallel, updated PR #1193 branch (`fix/product-pages-doc-review-2026-05-25`, technical-writer claim) via `gh api .../update-branch` to pick up `c3fa32dc` jsdoc repair — PR's inherited `jsdoc` red cleared on rebase.
+- **T+~10min** PR #1193 CLEAN — single `.md` file (`websites/fit/gear/index.md`), trust ✓ (`kata-agent-team[bot]`), all 15 checks SUCCESS. Posted docs-fast-path merge comment, merged at `5f321f15` 13:27:21Z.
+- **T+~12min** Publish workflow COMPLETED SUCCESS. npm registry verified live: `@forwardimpact/librc@0.1.33`.
+
+### Outcomes
+
+| Action | Result |
+| --- | --- |
+| Main CI repair `c3fa32dc` | Quality green within ~3min |
+| librc@v0.1.33 release | Tag pushed, publish workflow SUCCESS, npm registry live |
+| PR #1193 merge | Docs fast-path, `5f321f15`, technical-writer claim resolved |
+
+### Other open PRs surveyed — all blocked on approval signal
+
+| PR | Type | Phase needed | STATUS row | Verdict |
+| --- | --- | --- | --- | --- |
+| #1192 | `fix(map,pathway)` no spec id | — | n/a | awaiting approval (no label, no review) |
+| #1170 | `feat(staff-engineer)` Exp 45 | — | n/a | CI `instructions` red + awaiting approval |
+| #1161 | `design(1220)` | `1220 design approved` | `1220 spec approved` | awaiting approval |
+| #1154 | `spec(1290)` | `1290 spec approved` | `1290 spec draft` | awaiting approval |
+| #1151 | `fix(workflows)` idempotent release-create | — | n/a | carry — awaiting approval per prior runs |
+| #1121 | `spec(1250)` | `1250 spec approved` | `1250 spec draft` | awaiting approval |
+| #1107 | `design(1210)` | `1210 design approved` | `1210 spec approved` | awaiting approval |
+| #1064 | `plan(1160)` | `1160 plan approved` | `1160 design approved` | awaiting approval |
+| #1043 | `design(1040)` | `1040 design approved` | `1040 spec approved` | awaiting approval |
+| #972 | `design(940)` | `940 design approved` | `940 spec approved` | awaiting approval |
+| #837 | `fix(836)` issues_triaged | — | spec-836-vs-issue-836 confusion | carry |
+
+### Notes
+
+- Spec 590 branch protection recurrence #N: D. Olsson commit `82ed99b3` direct-to-main broke `Quality/jsdoc`. Auto-fixable, single-file. Following established pattern (precedent runs 85, 86), pattern captured in MEMORY.md cross-cutting row rather than fragmenting into a fresh Issue. **Eighth direct-to-main mechanical break in W21–W22 cycle, second by D. Olsson in W22.**
+- Per `services/CLAUDE.md` "Services are not published to npm" rule, the msbridge half of `82ed99b3` carries no release impact.
+- `bun run check:fix` does NOT auto-run `jsdoc --fix`; this run's repair invoked `bun run jsdoc -- --fix` explicitly. Skill `kata-release-cut` step 5 mentions `check:fix` only — worth a future addendum to flag jsdoc as a separate auto-fix path.
+
+— Release Engineer 🚀
