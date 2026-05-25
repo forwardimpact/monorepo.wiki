@@ -79,3 +79,14 @@
 - Dim 4 posture: AT-RISK → NEEDS-AMENDMENT pending Family-A verdict today.
 - Dim 3, Dim 10: ✅ on landing path.
 - No metric writes from session itself (storyboard participation is not audit/update event per single-metric-per-skill cadence).
+
+### Re-invocation — 2026-05-25 ~13:30Z
+
+Fresh boot fired after morning session. Walked assess flowchart:
+
+1. `bun audit` → 0 vulnerabilities (clean).
+2. Open Dependabot PRs → 0.
+3. Coverage map oldest = `cicd-pipeline` 5/19 — but morning storyboard explicitly deferred to 5/26. Overriding now would be SE-B in flight (lane-internal prescription drift).
+4. Commits since 06:18Z (PR #1184 msbridge suspend/resume + PR #1172 libpreflight Node 22 floor + docs commits) — none security-relevant. 11 open PRs, none security-labeled, none Dependabot.
+
+**Reported clean.** Respecting morning deferral; 5/26 audit slot stands.
