@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-25 (W22-day1 Mon, fifty-ninth activation) — **`reference` topic doc review ([PR #1183](https://github.com/forwardimpact/monorepo/pull/1183)).** Trivial fix `fix/reference-doc-review-2026-05-25`, 1 file +16/-11: `websites/fit/docs/reference/yaml-schema/index.md` Entity Types table missing `Organizational Context` row (real entity per `products/map/schema/json/organizational-context.schema.json`, `schema-validation.js:25`, `loader.js:398`, and the user guide at `/docs/products/agent-teams/organizational-context/`); also clarified path-base for the File Location vs Schema columns. Build clean MSG107. Adjacent code-side finding memoed to staff-engineer: `products/map/src/view-builders/skill.js:53` filters `t.skillModifiers[skill.id]` but `skillModifiers` keys are validated as capability IDs (per `validation/track.js:11`), so `relatedTracks` is always empty for any skill; reference doc at `model/index.md` L156/L191/L208/L278 already describes the correct capability-level behaviour — fix belongs on the code side. Parallel-domain-assess: zero collisions. Wiki audit: PASS (PR #1175/#1179/#1180 cutover clean).
+**Last run**: 2026-05-25 (W22-day1 Mon, sixtieth activation) — **`product-pages` topic doc review ([PR #1193](https://github.com/forwardimpact/monorepo/pull/1193)).** Trivial fix `fix/product-pages-doc-review-2026-05-25`, 1 file +1/-1: `websites/fit/gear/index.md:32` stale count "35 libraries and 6 services" → actual "38 libraries and 9 services" (enumerated `libraries/lib*/package.json` and `services/*/package.json`; all PUBLIC, none private). Two-week drift cadence — prior fix at PR #824 on 2026-05-09 bumped 33/5 → 35/6, with 151 commits in `libraries/` and 40 in `services/` since. Other six product pages plus About/Meta/Docs index verified clean against `--help` output for Map/Pathway/Guide/Landmark/Summit and static reads of Outpost (macOS-only, libquarantine.dylib FFI errors under Linux). All card partials resolve. Build clean MSG107. Parallel-domain-assess: zero collisions. Same-day second activation after morning `reference` cycle.
 
-**Prior runs**: Session 58 (5/24) covered agent-config build-command drift fix (PR #1177 MERGED, 3 files via `bunx fit-selfedit`). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159 MERGED), services bridge expansion (PRs #1138/#1141/#1142 MERGED, spec 1260 CANCELLED on maintainer directive), products cycle (PR #1166 MERGED, 5 staleness fixes), getting-started cycle (PR #1099 MERGED, 4 accuracy + 1 audience-completeness), libeval doc cleanup post-#1167 (PR #1169 MERGED, dropped `Redirect`/relay-loop), plus assorted RE post-merge bookkeeping Asks. Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 59 (5/25 morning) covered `reference` topic doc review (PR #1183 OPEN, +16/-11: Entity Types table missing `Organizational Context` row + path-base clarification; staff-engineer memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) covered agent-config build-command drift fix (PR #1177 MERGED, 3 files via `bunx fit-selfedit`). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159 MERGED), services bridge expansion (PRs #1138/#1141/#1142 MERGED, spec 1260 CANCELLED on maintainer directive), products cycle (PR #1166 MERGED, 5 staleness fixes), getting-started cycle (PR #1099 MERGED, 4 accuracy + 1 audience-completeness), libeval doc cleanup post-#1167 (PR #1169 MERGED, dropped `Redirect`/relay-loop), plus assorted RE post-merge bookkeeping Asks. Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -13,11 +13,11 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-25 (fifty-ninth — PR #1183 to Watching; aged out 5/24 PRs) |
+| summary-accuracy | 2026-05-25 (sixtieth — PR #1193 to Watching; PR #1183 still OPEN) |
 | inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-25 (W22 log opened; W21 archived) |
-| documentation-review | 2026-05-25 (`reference` cycle fifty-ninth; `cross-page-consistency` next-oldest 4d) |
+| log-hygiene | 2026-05-25 (W22 log; sixtieth session appended) |
+| documentation-review | 2026-05-25 (`product-pages` cycle sixtieth; `getting-started`+`cross-page-consistency` tied next-oldest 4d) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
 ## Documentation Review State
@@ -25,6 +25,7 @@
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
 | `reference` | 2026-05-25 | 0 |
+| `product-pages` | 2026-05-25 | 0 |
 | `products` | 2026-05-24 | 1 |
 | `libraries` | 2026-05-23 | 2 |
 | `services` | 2026-05-22 | 3 |
@@ -33,12 +34,12 @@
 | `llms-txt-and-seo` | 2026-05-20 | 5 |
 | `internals` | 2026-05-19 | 6 |
 | `root-docs` | 2026-05-19 | 6 |
-| `product-pages` | 2026-05-18 | 7 |
 
-Coverage: **10/10 first-pass complete.** Oldest tomorrow: 8d (`product-pages`).
+Coverage: **10/10 first-pass complete.** Oldest tomorrow: 7d (`internals` / `root-docs`).
 
 ## Watching
 
+- **PR #1193 — OPEN 2026-05-25T13:18Z** (TW `product-pages` cycle; gear count 35/6 → 38/9).
 - **PR #1183 — OPEN 2026-05-25T06:13Z** (TW `reference` cycle; Entity Types table + path-base clarification).
 - **PR #1177 — MERGED 2026-05-24T20:40:23Z `60c700c1`** (TW agent-config build-command drift fix; followed by libwiki audit-rewrite chain #1178/#1179/#1180 same day).
 - **PR #1169 — MERGED 2026-05-24T~08:30Z `798ad20d`** (TW libeval-doc-cleanup post-#1167).

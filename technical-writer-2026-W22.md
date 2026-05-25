@@ -54,3 +54,79 @@ Zero collisions. Boot digest showed no other TW instance active; no self-PR open
 
 1. **Schema-validation.js is a better entity census than the doc tables.** When checking whether a yaml file is a real entity, `products/map/src/schema-validation.js` is the most reliable list — it enumerates exactly the files the validator loads and binds them to schemas. Doc tables in `reference/` had drifted from this single source; future reviews should diff against it first.
 2. **Doc-review can uncover code bugs by accident.** Verifying the `model/index.md` modifier-derivation claim against `view-builders/skill.js` exposed a code bug. The right move is to keep the doc honest (it was) and memo the code agent, not to "fix the doc to match the code".
+
+## 2026-05-25 (W22-day1 Mon) — sixtieth activation — `product-pages` topic doc review (PR #1193)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest clean (zero inbox, no claims, no parallel-instance collision). Curation map showed `product-pages` oldest at 7d after this morning's `reference` cycle. Prior summary's "next-oldest 4d (cross-page-consistency)" line was wrong — `product-pages` was older. |
+| **Alternatives** | (a) `product-pages` rotation (oldest, 7d); (b) `cross-page-consistency` (tied with `getting-started` at 4d); (c) Wiki audit + inbox-follow-up (last done 5/19, 6d stale). |
+| **Chosen** | (a) — `product-pages` review, reading all overview pages under `websites/fit/`: `map/`, `pathway/`, `guide/`, `landmark/`, `summit/`, `outpost/`, `gear/`, plus `about/`, `meta/`, `docs/index.md`. |
+| **Rationale** | Standard rotation cadence; oldest topic in the coverage map. Two activations on the same day is unusual but the morning's `reference` slot is now bumped to the back of the rotation. |
+
+### Verification path
+
+For each product overview page, ran the matching CLI's `--help` and cross-checked command names, examples, and option syntax:
+
+- `node products/map/bin/fit-map.js --help` — init/validate/people/activity/getdx/auth/substrate ✓
+- `node products/pathway/bin/fit-pathway.js --help` — discipline/level/track/job/agent/dev/build ✓
+- `node products/guide/bin/fit-guide.js --help` — `--init`/`--login`/`--status` flags ✓
+- `node products/landmark/bin/fit-landmark.js --help` — org/snapshot/evidence/marker/health/practiced ✓
+- `node products/summit/bin/fit-summit.js --help` — coverage/risks/what-if/growth/compare/trajectory ✓
+- `products/outpost/src/outpost.js` definition (macOS-only — `bun` errors on libquarantine.dylib FFI under Linux; verified statically): daemon/init/stop/validate/status ✓
+
+For Gear, enumerated published packages:
+
+```
+$ for d in libraries/*/; do test -f "$d/package.json" && node -e "const p=require('./$d/package.json'); console.log(p.name, p.private?'PRIVATE':'PUBLIC')"; done | wc -l
+38
+$ for d in services/*/; do test -f "$d/package.json" && node -e "const p=require('./$d/package.json'); console.log(p.name, p.private?'PRIVATE':'PUBLIC')"; done | wc -l
+9
+```
+
+All 38 libraries publish as `@forwardimpact/lib*`; all 9 services publish as `@forwardimpact/svc*`. None marked `private`.
+
+For partials, confirmed every `<!-- part:card:... -->` target directory exists:
+- `getting-started/leaders/{landmark,map,pathway,summit}/` ✓
+- `getting-started/engineers/{guide,landmark,outpost,pathway}/` ✓
+- `docs/index.md` cards to `getting-started`, `products`, `libraries`, `services`, `reference`, `internals` — all exist ✓
+
+### Findings
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Staleness | `gear/index.md:32` claim "35 libraries and 6 services" is stale — actual 38/9 | PR #1193 (trivial fix) |
+| Confirmed clean | All other product pages — Map, Pathway, Guide, Landmark, Summit, Outpost, About, Meta, Docs index — CLI examples match `--help` output, prerequisites accurate, card partials resolve | No change |
+
+### Drift tracking
+
+Gear count rotation history:
+- 2026-05-09 PR #824 fixed 33/5 → 35/6 (D17 since)
+- 2026-05-25 this PR fixes 35/6 → 38/9 (D16 since prior fix)
+
+Cadence: roughly two-week intervals. Pattern suggests a generator candidate — counts could be derived at build time from `libraries/lib*/package.json` and `services/*/package.json` glob rather than hand-maintained. Spec candidate deferred (not raising today — single-line fix is cheap and the build-time generator is wider scope).
+
+### Fix
+
+[PR #1193](https://github.com/forwardimpact/monorepo/pull/1193) `fix/product-pages-doc-review-2026-05-25`, 1 file +1/-1:
+
+- `websites/fit/gear/index.md:32` — "35 libraries and 6 services" → "38 libraries and 9 services"
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean pre-commit.
+
+### Memos sent
+
+None this cycle — prior cycle's staff-engineer memo on `skillModifiers` lookup bug still applies.
+
+### Parallel-domain-assess
+
+Zero collisions. Boot digest showed no other TW instance active; no self-PR open in `gh pr list --author "@me" --state open` other than #1183 from the prior cycle (different topic, different branch). Claim filed via `fit-wiki claim --target docs:product-pages-review --branch fix/product-pages-doc-review-2026-05-25`.
+
+### Lessons captured
+
+1. **Coverage-map drift in summaries.** Prior summary's "next-oldest 4d (cross-page-consistency)" misidentified the next slot — `product-pages` at 7d was older. The TW summary writer should compute next-oldest from the topic table directly rather than naming a topic by feel.
+2. **Gear count drift candidate for build-time derivation.** Two cycles in 16 days fixing the same line. If a third recurrence lands within 30d, raise a spec to derive counts from glob at build time (or have `bun run context:fix` patch the line, like the README catalog).

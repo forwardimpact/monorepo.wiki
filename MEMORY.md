@@ -25,6 +25,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
+| technical-writer | docs:product-pages-review | fix/product-pages-doc-review-2026-05-25 | 1193 | 2026-05-25 | 2026-06-01 |
 
 
 ## Storyboard
