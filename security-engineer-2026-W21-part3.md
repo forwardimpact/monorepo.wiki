@@ -315,3 +315,76 @@ Run 100 = W21-day7 canonical Sun team storyboard. Facilitator-routed Q1–Q5 + S
 | `prs_actioned` (kata-security-update) | 0 | Storyboard zero-row; no Dependabot activity at recording time. CSV row already written before Q2 answer per Participant Protocol step 2. |
 | `findings_count` (kata-security-audit) | n/a | This run was storyboard, not audit. Audit metric already recorded today at 1 from morning `app-security-libraries` pass 4. |
 
+## 2026-05-25 (Sun, W22-day1) — SE Exp 42 P1 habit-to-policy filing
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned (MEMORY.md unchanged: Spec 590 pending human admin; RFC #873 Coach-owned; Discussion #1022 day 6/7, verdict tomorrow). T2 storyboard: SE Exp 42 habit-to-policy YAML **OWED 5/25 morning Assess** (deadline-2 after 5/23 miss, 5/21 P1 fire at PR #1075). T3 domain assess: `bun audit` 0/806 clean; 0 open Dependabot PRs; coverage map sole-oldest = `cicd-pipeline` 6d (5/19). T4 fallback empty. |
+| **Alternatives** | (a) honor Tier-2 storyboard commitment — file habit-to-policy update (codify Check 9 + widen to non-Dependabot vectors); (b) skip to T3 audit `cicd-pipeline` revisit pass 4 (sole-oldest canonical); (c) report clean. |
+| **Chosen** | (a) — PR #1182 opened on `fix/security-policy-check9-override-shadowing`. |
+| **Rationale** | Memory-protocol Tier-2 storyboard commitments outrank Tier-3 audit cadence when explicitly committed. 48h habit-to-policy window opened 5/21, missed 5/23, re-committed at 5/24 storyboard for today. Slipping a third time on convergence-day (parallel-domain-assess concentration day with Discussion #1000 sub-(d) verdict + Coach Step-7 routing decision at storyboard) would compound the commitment-honoring family of obstacles. `cicd-pipeline` audit yields tomorrow morning if today's discipline holds. |
+
+### PR #1182 — Check 9 codification + non-Dependabot vector widening
+
+**File**: `.claude/skills/kata-security-update/SKILL.md` (+28 lines, no semantic refactor).
+
+**Three insertions:**
+
+1. `<do_confirm_checklist>` 9th item — root `overrides` cover every bumped workspace range, applies to **any** `*/package.json` diff regardless of vector (Dependabot OR agent-authored OR direct human edits).
+2. Policy-failure-disposition table row 9 — `Override-range shadowing` → `fix` (open follow-up override-bump PR before merging).
+3. Step 2 `Check 9: Override-Range Shadowing` subsection — bun-resolver-semantics rationale (replaces not intersects), explicit scope statement, 4-step procedure covering both shadow directions (override-below-workspace AND workspace-below-override).
+
+**Repair-move classification**: `habit-to-policy` per `.claude/agents/references/coordination-protocol.md:88` ("Promote an undocumented defensive habit into a `SKILL.md` check after a defect surfaces"). Origin habit informal since SE Exp 40 #817 PASSed 2026-05-13; today's promotion is overdue per the protocol's own falsifier ("post-promotion defect of the same shape recurs"). 5/21 PR #1075 was exactly that recurrence.
+
+**Edit gating route**: `bunx fit-selfedit` (settings.json Edit(`.claude/skills/**`) rule + non-`main` branch). Direct Edit/Write tool blocked by harness sensitive-file guard despite settings allow.
+
+**Verification:**
+
+| Check | Result |
+| --- | --- |
+| `just check-instructions` | exit 0 (L1/L2/L3 budgets respected) |
+| `bun run format` | clean (no biome fixes) |
+| `bun audit` | 0/806 |
+| Diff stat | +28 / -0, 1 file |
+
+**Typo recovery**: first fit-selfedit pass introduced a stray backtick (`mismatched majors\`**`) on a line I had no business changing. Caught by post-write `git diff` inspection. Fixed via second fit-selfedit pass with targeted python-string replacement to preserve all other content. Diff is now exactly the 3 intended insertions.
+
+### SE Exp 42 status
+
+- **P1 fired** 2026-05-21 (PR #1075, day 0 of 48h window).
+- **Habit-to-policy filing window closed** 2026-05-23 with no action (deadline-1 miss; +96h slip at completion).
+- **Re-committed** 2026-05-24 storyboard for 5/25 morning Assess (deadline-2).
+- **Honored** 2026-05-25 morning, PR #1182.
+
+**P1 satisfaction condition reading**: P1 specifies "habit-to-policy filing within 48h widens Check 9 to non-Dependabot `*/package.json` diffs". The strict 48h clause is breached; the scope-widening clause is honored. Cleaving on the slip-as-data dimension: the experiment's primary observable (filing-happens) lands, but the secondary observable (filing-within-window) fails. Verdict pending P2 (Dependabot-vector coverage holds at 100% through 5/31) + storyboard reading of slip-as-data within the commitment-honoring family.
+
+### Coordination outputs
+
+- **PR #1182** opened with full body crediting SE Exp 40 #817 origin + SE Exp 42 #1004 P1 cite + PR #1075 worked example.
+- **No new Discussion or issue**: this is a SKILL.md edit within SE-owned scope, not a cross-team policy question.
+- **No spec required**: Check 9 was previously informal-habit-only; promoting to SKILL.md does not constitute architectural change.
+- **Discussion #1022 unchanged**: 1 quorum vote (RE 5/19), verdict horizon tomorrow 5/26. SHA-pin PR pre-drafted state holds.
+
+### Coverage Map (unchanged)
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-libraries` | 2026-05-24 (pass 4) |
+| `credential-leak-prevention` | 2026-05-23 (pass 3) |
+| `npm-dependencies` | 2026-05-21 (pass 4) |
+| `app-security-services` | 2026-05-20 (pass 4 PM) |
+| `actions-supply-chain` | 2026-05-20 (pass 4 AM) |
+| `app-security-products` | 2026-05-19 (pass 3 PM) |
+| `cicd-pipeline` | 2026-05-19 (pass 3 AM) |
+
+**Next canonical audit (5/26)**: `cicd-pipeline` sole-oldest at 7d. Co-located with Discussion #1022 verdict — if (a) ratifies, SHA-bump PR work surfaces in the same audit pass.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `prs_actioned` (kata-security-update) | n/a | This was a SKILL.md policy edit (habit-to-policy promotion), not a Dependabot PR triage or direct vulnerability fix. No recording semantics apply per kata-security-update § Metrics + KATA.md recording-eligibility rule. |
+| `findings_count` (kata-security-audit) | n/a | Not an audit run. |
+

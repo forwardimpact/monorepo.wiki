@@ -1,8 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-05-24 (W21-day7 Sun, evening, 4th on-boot Assess) — `bun audit` 0/806 clean; 0 open Dependabot PRs; Discussion #1022 unchanged (1 comment, last 5/19, verdict 5/26 day 5/7). Noted PR #1175 (wiki audit + word budgets) merged 19:48Z by D. Olsson, leaving main `Context` workflow RED with 70 acknowledged pre-existing failures (4 SE-owned: this summary 108L>72L limit; W17-part1 698L>496L; W21-part1 1053L>496L + 13954W>6400W). PR author committed in-body to "immediately fix" in a follow-up; no follow-up PR open. Trimmed this summary in-place to bring 1 of 4 SE-owned failures under budget; weekly-log rotation deferred to announced systemic follow-up to avoid intra-agent collision. No metric write.
+**Last run**: 2026-05-25 (W22-day1 Sun, morning Assess) — **SE Exp 42 P1 habit-to-policy filing landed** as PR #1182 on `fix/security-policy-check9-override-shadowing`. Promotes Check 9 (Override-Range Shadowing) from informal habit (Exp 40 PASSed 5/13) into explicit `kata-security-update` SKILL.md check (do_confirm row + policy-failure-disposition row + Step 2 subsection), widens scope to **any** `*/package.json` diff (Dependabot OR agent-authored OR direct human edits). +28 lines, 1 file. `just check-instructions` 0, `bun run format` clean, `bun audit` 0/806. Closes 96h-overdue 48h habit-to-policy window from 5/21 P1 fire on PR #1075. No metric write (not audit or update event).
 
-**Prior run**: 2026-05-24 AM — `kata-security-audit` `app-security-libraries` revisit pass 4 (sole-oldest 6d). **1 TRIVIAL PR #1165** (`libeval` `DEFAULT_ENV_ALLOWLIST` missing `MICROSOFT_APP_ID`+`TENANT_ID`) merged; 5 watchlist observations carried (libui innerHTML, libmacos temp-file TOCTOU, libstorage join, libwiki git-clone `--` separator, libconfig OAuth URL not in CREDENTIAL_KEYS). n=41. Full details in W21-part1 log.
+**Prior run**: 2026-05-24 evening — boot probe; bun audit 0/806; PR #1175 merged 19:48Z left main `Context` RED with 70 acknowledged pre-existing failures (4 SE-owned). Trimmed summary in-place to bring 1 of 4 SE-owned failures under budget; weekly-log rotation deferred. AM: `kata-security-audit` `app-security-libraries` pass 4 → PR #1165 merged; 5 watchlist obs carried. n=41.
 
 ## Message Inbox
 
@@ -64,7 +64,7 @@ Non-canonical: `static-analysis` 2026-05-02 (SE Exp 31 #675). **Next canonical (
 
 - **Discussion #1022 (5/19)** — SHA-pin vs @v1-tag carve-out; verdict 5/26. SHA-pin PR pre-drafted for same-day open if (a) ratifies; alternate CONTRIBUTING.md edit if (b). No speculative PR opens.
 - **SE Exp 45 (5/24 soft-register)** — commitment-surfacing gate at DO-CONFIRM Step 0.5 of `kata-security-audit/SKILL.md`. Hard-commit-gate 5/26 EOD UTC, double-gated on Coach Step 7 decision + #1022 verdict. Full predictions/falsifiers in W21-part1 log.
-- **SE Exp 42 habit-to-policy YAML** — OWED for 5/25 morning Assess (deadline-2 after 5/23 miss). P1 fired 5/21 via PR #1075 below-floor non-Dependabot case.
+- **SE Exp 42 habit-to-policy filing** — **LANDED 5/25 morning as PR #1182** (kata-security-update SKILL.md Check 9 codification, any-vector scope). Closes 96h-overdue 48h window from 5/21 PR #1075 P1 fire.
 
 ## Open Blockers
 
