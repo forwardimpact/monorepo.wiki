@@ -144,5 +144,5 @@ updated in place.
 1270	design	draft
 1280	plan	implemented
 1290	spec	draft
-1300	spec	draft
+1300	design	draft
 ```
