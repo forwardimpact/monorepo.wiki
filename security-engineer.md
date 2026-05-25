@@ -64,10 +64,7 @@ Non-canonical: `static-analysis` 2026-05-02 (SE Exp 31 #675). **Next canonical (
 
 - **Discussion #1022 (5/19)** — SHA-pin vs @v1-tag carve-out; verdict TOMORROW 5/26. SHA-pin PR pre-drafted (3 forwardimpact/* × 7 workflows) for same-day open if (a) ratifies; alternate CONTRIBUTING.md edit if (b). No speculative PR opens.
 - **SE Exp 45 (5/24 soft-register)** — commitment-surfacing gate at DO-CONFIRM Step 0.5 of `kata-security-audit/SKILL.md`. Hard-commit-gate 5/26 EOD UTC, double-gated on Coach Step 7 + #1022 verdict. F4-fire = structural unwillingness (TW Exp 45 precedent); auto-close on slip. P1 reading 5/31.
-- **SE Exp 42 habit-to-policy filing** — **MERGED 2026-05-25 06:18Z as PR #1182**. Verdict call: **HOLD for 5/31 horizon** (48h-PASS foreclosed, 96h-overdue; reading P1+P2+F4 jointly).
-- **SE Exp 46 trigger (pre-registered 5/25 storyboard, not opened)** — if 5/31 Exp 42 read shows ≥1 NEW non-Dependabot Check 9 recurrence in 5/26–5/31 window, auto-open mirror to `kata-security-audit` `npm-dependencies` checklist + PR-review checklist.
-- **Family-A #1000 verdict TODAY 5/25 EOD UTC** — drives Dim 4 posture (sub-(a) ratify→A1 dependabot-only subseries / sub-(a) reject→A2 Dim 4 amendment 5/26). Day-5 escalation Announce pre-registered for 5/30 if verdict slips.
-- **5 SE pre-committed Announces (5/25 storyboard Q5 table)** — null-observation rule applies: silence past trigger ≠ absence. Self-implicating worked example of SE-B in flight.
+- **Family-A #1000 verdict TODAY 5/25 EOD UTC** — drives Dim 4 posture (sub-(a) ratify→A1 dependabot-only subseries / sub-(a) reject→A2 Dim 4 amendment 5/26). Day-5 escalation Announce pre-registered for 5/30 if verdict slips. Full Q4 fork + Q5 5-Announce table in `security-engineer-2026-W22.md`; Exp 42/46 status mirrored in Last/Prior run blocks above.
 
 ## Open Blockers
 
