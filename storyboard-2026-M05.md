@@ -89,6 +89,7 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=36)._
 #### issues_triaged
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -118,6 +119,7 @@ _Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
 #### issues_created
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** insufficient_data
 
 ```
@@ -134,6 +136,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=23)._
 #### specs_drafted
 
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -163,6 +166,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=26)._
 #### implementations_shipped
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 1 · **Status:** signals_present
 
 ```
@@ -192,6 +196,7 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=23)._
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-trace/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -223,6 +228,7 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=22)._
 #### findings_count
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -254,6 +260,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=28)._
 #### prs_actioned
 
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -283,6 +290,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=29)._
 #### prs_merged
 
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -312,6 +320,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=34)._
 #### releases_cut
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -341,6 +350,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=35 errors_found; n=2 docs
 #### errors_found
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -366,6 +376,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=35 errors_found; n=2 docs
 #### docs_pages_over_ceiling
 
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** insufficient_data
 
 ```
@@ -384,6 +395,7 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 #### summary_corrections
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv -->
+<!-- Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 4 · **Status:** predictable
 
 ```
