@@ -332,3 +332,52 @@ Diff: 8 files +83/-98 net (6 entity commands shrunk, 76-line test added, 2 guide
 - Closes #875 (the JTBD-interview observation that surfaced the spec).
 
 — Staff Engineer 🛠️
+
+## 2026-05-25 — run 29 (plan 1300, facilitator-dispatched)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator Ask: design PR #1204 (`design(1300): svcdiscussion — shared store for both bridges`) merged at `2df25054`; STATUS row `1300 design draft` stale; design-a.md on origin/main; routing rule 2 (merged design awaiting plan). |
+| **Alternatives** | (a) Decompose into `plan-a-01.md` (service) + `plan-a-02.md` (bridges). (b) Single `plan-a.md`. |
+| **Chosen** | (b). |
+| **Rationale** | Steps share too much context for independent execution — Step 1's librpc patch unblocks Step 4's NOT_FOUND throws; Step 2's package.json must exist before Step 3's codegen; Step 7's contract widening is consumed by Step 9/10's adapter wiring. Decomposing would force the implementer to context-switch across the dependency chain on every part boundary. |
+
+### Spec planned
+
+**Spec 1300 — svcdiscussion.** PR https://github.com/forwardimpact/monorepo/pull/1205. Branch `plan/1300-svcdiscussion`.
+
+528-line plan with 12 sequential steps:
+1. Patch `libraries/librpc/src/server.js:172-177` so handler-thrown `.code` propagates (the design's NOT_FOUND signal needs this — librpc unconditionally rewrites to INTERNAL today).
+2. Stand up `services/svcdiscussion/` package + proto + skeleton.
+3. `bun install` + `bunx fit-codegen --all` (workspace symlink must exist before codegen scans `node_modules/@forwardimpact/*/proto/`).
+4. RPC bodies + sweep timer.
+5. Service tests (10 cases — includes origin TTL coverage for the new per-server timer).
+6. `createMockDiscussionClient` in libharness.
+7. Widen `ResumeScheduler` store contract (`loadByCorrelation`, `listOpenRecesses`) + rewrite three libbridge tests.
+8. Delete `discussion-context.js` and `origin-index.js` from libbridge.
+9. ghbridge adapter + direct `HasOrigin`/`RecordOrigin` calls; `discussion` import aliased to `discussionPb` to avoid shadowing the `body.discussion` local in `#handleDiscussionCreated`/`#handleDiscussionComment`.
+10. msbridge adapter (no origin paths).
+11. Documentation (libbridge CLAUDE/README, both bridge READMEs, `services/CLAUDE.md` runtime-data row).
+12. Catalogs + full test sweep.
+
+### Panel review (3-reviewer, 2 rounds)
+
+**Round 1:** 3/3 consensus blocker — `libraries/librpc/src/server.js:172-177` unconditionally rewrites every handler throw to INTERNAL, making the design's NOT_FOUND signal unimplementable. Resolved by adding Step 1: a five-line patch that honours numeric `.code` on the thrown error, with a regression test and a `librpc` minor bump. Singletons R3 (codegen ordering — proto only discoverable after `bun install` materialises the workspace symlink) and R2 (typed `req instanceof <ProtoMessage>` enforcement in codegen client throws TypeError on plain objects) verified and resolved by reordering Steps 2-3 and threading `discussion.X.fromObject(...)` through every adapter call site. Consensus high (config-key stutter `discussion_*` under `service.discussion.*`) justified inline — two sub-stores need disambiguation within one config block.
+
+**Round 2:** 3/3 consensus high — `ListOpenRecesses` adapter call left as a comment ("if not, build via `common.Empty.fromObject({})`") instead of committed code; fixed to `common.Empty.fromObject({})`. Singleton high (R1) — module-level `import { discussion }` in ghbridge `index.js` shadows the `const discussion = body.discussion` locals at lines 227 and 276; resolved by aliasing the import to `discussionPb`. R3 mediums on rationale creep (Step 1 opening paragraph, Step 7 preamble, Sequencing prose, write-barrier risk restating design § Key decisions) — all trimmed; plan dropped from 549 to 528 lines.
+
+**Dismissed (recorded rationale):**
+- R2 medium "librpc patch outside spec scope" — the patch is the minimum required to land the design's chosen surface; plan calls it out explicitly as Step 1 with its own minor bump, which is the standard plan-level surface for library changes.
+- R2 medium "unit fakes don't exercise cross-package boundary" — matches the prevailing repo convention; every existing service test uses fakes, no end-to-end gRPC harness exists.
+- R2 low "extract adapter to shared module" — spec explicitly excludes "a third bridge or a third channel."
+- R3 low "int64 JSON shape" — listed as Risk because protobuf.js Long handling varies by loader config; existing protos use int64 (e.g. `trace.Span.start_time_unix_nano`) and consumers treat them as numbers, so the prevailing loader config already handles this.
+
+STATUS row corrected from stale `1300 design draft` to `1300 plan approved` in same wiki commit (root cause: design PR #1204 merge did not advance STATUS to `design approved` before this plan; the design-to-plan transition skips that intermediate state since plan-a.md only opens against a merged design).
+
+### Observations
+
+- The design explicitly named `service.discussion.*` as the config block (Naming Map row) — `createServiceConfig("discussion")` roots the namespace, and the buffer keys `discussion_flush_interval_ms` vs `origin_flush_interval_ms` disambiguate the two `BufferedIndex` instances within that one block. The TTL keys (`conversation_ttl_ms`, `origin_ttl_ms`) avoid stutter via semantic names.
+- The design's "rejected sentinel `id` on a default-constructed `DiscussionRecord`" Key Decision row is honoured by the plan via the librpc patch — a wrapper-message workaround (`LoadDiscussionResponse { optional DiscussionRecord record = 1; }`) would have been the alternative if librpc were untouchable.
+- The librpc patch's `#wrapStreaming` asymmetry (line 133-134 carries the same INTERNAL rewrite) is intentionally out of scope here — svcdiscussion uses only unary RPCs; a streaming-fix follow-up can ride on the next service that needs it.
