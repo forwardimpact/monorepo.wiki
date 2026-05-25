@@ -25,7 +25,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| release-engineer | release-cut-libwiki-libxmr-post-1206 | main | — | 2026-05-25 | 2026-06-01 |
 
 
 ## Storyboard
