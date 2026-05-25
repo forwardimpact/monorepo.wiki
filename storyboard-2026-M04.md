@@ -69,8 +69,7 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 
 #### issues_triaged
 
-<!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -91,7 +90,7 @@ _Source: `wiki/metrics/kata-product-issue/2026.csv` (n=19)._
 ```
 
 **Signals:** xRule1, mrRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### product-manager — evaluation
 
@@ -99,8 +98,7 @@ _Source: `wiki/metrics/kata-product-evaluation/2026.csv` (n=4)._
 
 #### issues_created
 
-<!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** — · **Status:** insufficient_data
 
 ```
@@ -108,7 +106,7 @@ Insufficient data: 4 points (need at least 15).
 ```
 
 **Signals:** —
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### staff-engineer — spec
 
@@ -116,8 +114,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 
 #### specs_drafted
 
-<!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 1 · **Status:** signals_present
 
 ```
@@ -138,7 +135,7 @@ _Source: `wiki/metrics/kata-spec/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### staff-engineer — implementation
 
@@ -146,8 +143,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 
 #### implementations_shipped
 
-<!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 3 · **Status:** signals_present
 
 ```
@@ -168,7 +164,7 @@ _Source: `wiki/metrics/kata-implement/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1, xRule3, mrRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### staff-engineer — trace
 
@@ -176,8 +172,7 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 
 #### findings_count
 
-<!-- xmr:findings_count:wiki/metrics/kata-trace/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:findings_count:wiki/metrics/kata-trace/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 2 · **Status:** predictable
 
 ```
@@ -198,7 +193,7 @@ _Source: `wiki/metrics/kata-trace/2026.csv` (n=17)._
 ```
 
 **Signals:** —
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### security-engineer — audit
 
@@ -206,8 +201,7 @@ _Source: `wiki/metrics/kata-security-audit/2026.csv` (n=13)._
 
 #### findings_count
 
-<!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** — · **Status:** insufficient_data
 
 ```
@@ -215,7 +209,7 @@ Insufficient data: 13 points (need at least 15).
 ```
 
 **Signals:** —
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### security-engineer — triage
 
@@ -223,8 +217,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 
 #### prs_actioned
 
-<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 4 · **Status:** signals_present
 
 ```
@@ -245,7 +238,7 @@ _Source: `wiki/metrics/kata-security-update/2026.csv` (n=19)._
 ```
 
 **Signals:** xRule1, mrRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### release-engineer — merge
 
@@ -253,8 +246,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 
 #### prs_merged
 
-<!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 9 · **Status:** signals_present
 
 ```
@@ -275,7 +267,7 @@ _Source: `wiki/metrics/kata-release-merge/2026.csv` (n=17)._
 ```
 
 **Signals:** xRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### release-engineer — release
 
@@ -283,8 +275,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 
 #### releases_cut
 
-<!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 9 · **Status:** signals_present
 
 ```
@@ -305,7 +296,7 @@ _Source: `wiki/metrics/kata-release-cut/2026.csv` (n=18)._
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### technical-writer — documentation
 
@@ -313,8 +304,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 
 #### errors_found
 
-<!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 0 · **Status:** signals_present
 
 ```
@@ -335,7 +325,7 @@ _Source: `wiki/metrics/kata-documentation/2026.csv` (n=26)._
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### technical-writer — wiki
 
@@ -343,8 +333,7 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 
 #### summary_corrections
 
-<!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Generated from fit-wiki refresh. -->
 **Latest:** 3 · **Status:** predictable
 
 ```
@@ -365,7 +354,7 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=19)._
 ```
 
 **Signals:** —
-<!-- /xmr -->
+<!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
 ### Notes
 
@@ -381,8 +370,7 @@ issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 
 ### Active
 
-<!-- obstacles:open -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- obstacles:open Do not edit. Generated from fit-wiki refresh. -->
 - **Obs #572 — Multiple human gates in series**
 - **Obs #564 — Spec pipeline direct-to-main bypass**
 - **Obs #565 — Spec 560 plan approval blocked**
@@ -398,16 +386,15 @@ issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 - **Obs #579 — Compatibility blockers: protobufjs@8, read-excel-file@8**
 - **Obs #580 — publish-npm.yml smoke-test EBADPLATFORM**
 - **Obs #581 — Dependabot composite-actions blindness**
-<!-- /obstacles -->
+<!-- /obstacles Do not edit. Generated from fit-wiki refresh. -->
 
 ### Concluded (last 7 days)
 
-<!-- obstacles:closed -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- obstacles:closed Do not edit. Generated from fit-wiki refresh. -->
 - **Obs #569 — Multi-row-per-day metric design**
 - **Obs #576 — kata-spec STATUS-race dedup gate**
 - **Obs #577 — Coverage metric saturation**
-<!-- /obstacles -->
+<!-- /obstacles Do not edit. Generated from fit-wiki refresh. -->
 
 ## Experiments
 
@@ -417,23 +404,21 @@ from GitHub state, not hand-edited._
 
 ### Active
 
-<!-- experiments:open -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- experiments:open Do not edit. Generated from fit-wiki refresh. -->
 - **Exp #582 — TW ceiling-first review gate**
 - **Exp #584 — Staff kata-spec STATUS-race dedup gate**
 - **Exp #585 — Staff orchestration "No pending ask" trace pull**
 - **Exp #588 — SE spec 560 escalation ladder restoration**
 - **Exp #590 — Single-skill measurement coupling rule**
 - **Exp #591 — RE os-restricted package CI install fix**
-<!-- /experiments -->
+<!-- /experiments Do not edit. Generated from fit-wiki refresh. -->
 
 ### Concluded (last 7 days)
 
-<!-- experiments:closed -->
-<!-- Do not edit. Generated from fit-wiki refresh. -->
+<!-- experiments:closed Do not edit. Generated from fit-wiki refresh. -->
 - **Exp #583 — PM April 30 approvals dossier**
 - **Exp #593 — PM coordinated PR #551 wave merge**
-<!-- /experiments -->
+<!-- /experiments Do not edit. Generated from fit-wiki refresh. -->
 
 _Pre-marker historical record (entries closed before issue tracking was
 canonical, retained for context but not part of the rendered list): PM
