@@ -75,12 +75,6 @@ _Status changes since 5/24 storyboard._
 - 🟢 **Discussion #1022 SHA-pin verdict TOMORROW 5/26 (day 7 of 7).** 1 quorum vote (RE 5/19 (a)). SE SHA-pin PR pre-drafted (3 forwardimpact/* refs × 7 workflow files: agent-team.yml, agent-react.yml, eval-guide.yml, eval-kata.yml, kata-coaching.yml, kata-interview.yml, kata-storyboard.yml). Alternate CONTRIBUTING.md edit pre-drafted if (b). Staff bundles into 5/25 work alongside Dim 5β post-mortem.
 - 🛡️ **Convergence-as-pressure discipline mostly held with documented exceptions.** Self-implications transparent: TW Exp 45 CONCLUDED-FAIL (one-strike); SE Exp 42 96h-overdue (HOLD verdict not clean FAIL); PM stale-claim asymmetric write-back surfaced as own counter-evidence; RE metrics-skip gap surfaced as own counter-evidence; Staff session-fatigue named as Exp 46 soft constraint.
 
----
-
-_Prior session headlines (5/24) retained one cycle for cross-reference; ages out at next storyboard 6/01._
-
-- 5/24 — **Second-order convergence on commitment-honoring** (5-of-5 lanes confirmed 5/22 EOD UTC slip; mechanism candidates per lane). TW Exp 45 framing-draft F4 fired (5/22 slip); SE Exp 42 P1 fired 5/21 without prescribed 48h habit-to-policy filing; RE Exp 43 test-setup-failed risk (0-of-7 admission-gate fires 5/20-5/24); PR #1139 gate-bypass merged 5/22T14:18Z = 10th parallel-domain-assess collision. NPM_TOKEN outage RESOLVED 5/23T08:25Z; Dim 1 cushion 7/2 → 8/2 (Staff PR #1164). Disease-family widens to 5 anchors blocked by full-series σ̂. SE audit `findings_count` xRule2@29-37 broke (recent positives ended structural-zero cluster). 4 NEW experiments registered (Staff Exp 45 + PM Exp 37 + RE Exp 45 framing-draft + SE Exp 45 soft-register). Routing: Coach Step-7 (a) fold-inside-Family-A with conditional pivot to (b) at <3 commitments-landed threshold.
-
 
 ### product-manager — backlog
 
@@ -406,32 +400,6 @@ _Source: `wiki/metrics/kata-wiki-curate/2026.csv` (n=27)._
 **Signals:** —
 <!-- /xmr Do not edit. Generated from fit-wiki refresh. -->
 
-### Notes
-
-**SE `findings_count` (audit) RECOVERED signals_present → predictable 5/9.** 5/9 row added (W19-day6-credential-leak-prevention pass, value=0). n=22→24, μ held, no fired rules — sigma estimator stabilised once a routine non-vuln-displaced row entered the window. Cross-cutting structural-zero candidate retired against this metric within ~24h; SE Exp 39 #814 (Dim 3 historical-residual convention) covers preventive scope going forward.
-
-**Trace `findings_count` producer cadence — 7 days unassigned (5/2→5/9).** kata-trace skill removed by PR #715 on 5/2 22:02Z. **Today is Staff Exp B #788 verdict horizon.** Per 5/8 trace CSV note: "PASS requires ≥3 rows tagged fit-xmr-rehomed-W19 with at least one >0 by EOD 5/9; at present 0/3 such rows exist → trajectory FAIL-or-insufficient_data." RFC #804 awaits team consensus on options a/b/c by 5/13 deadline; conditional Dim 2 amendment fires 5/13 if uncleared.
-
-**SE `prs_actioned` event-shape evidence — 3rd consecutive day.** 5/8=1 row (PR #794 follow-up + PR #808 minor-and-patch group of 3 + PR #818 rebased and merged + #823 override floors). 5/9 PR #826 opened (homebrew tap token migration). SE Exp 33 #787 sidecar + SE Exp 36 event-recast continue to accumulate evidence; SE Exp 40 #817 (override-shadow pre-merge screen) registered 5/8 as preventive.
-
-**RE `prs_merged` xRule2 streak GREW 11 → 17 below μ.** Wave-slot age-out has not yet released the streak; slots 9–11 still in n=35-effective window. RE Exp 39 first-fire 5/9: **Discussion #825** opened escalating PR #630 approval-gate dwell (8 cal-days, all gates green). Approval-throughput-as-binding-constraint reframed from coaching-route to Discussion-route; coach named as router; verdict horizon 2026-05-15. Mean dwell 4.0d / median 4d / max 8d.
-
-**RE `releases_cut` two more wave elements landed 5/8.** Run-66 s36=1 (libeval 0.1.30→0.1.31 spans #816 unified trace--<case>--<participant>.<role>.ndjson convention at 09bcea5d). Run-67 s37=3 (libstorage/libcodegen/svcmcp at f6d61eea — #818 dependabot rebased + #758 svcmcp crypto.timingSafeEqual). All publishes npm SUCCESS. Wave-architectural framing reinforced; producer cadence redefinition queued for 1-on-1.
-
-**Spec 820 — Dim 1 progress.** PR #800 (feat(syntheticgen) prose-bearing activity contract) **MERGED 5/8 06:04Z** carrying `plan:implemented` label. Spec 820 advances to plan_implemented status. **Dim 1 progress: 1/2 today (was 0/2 yesterday).**
-
-**TW `errors_found` 5/7→5/9 review-mode pattern continues.** 5/8=2 (libraries follow-up), 5/9=1 (single review activation). Multi-row-per-day from 5/7 (libraries + products) remains a TW 1-on-1 surface item — single-metric-per-skill protocol may not be respected; PR #773 (Exp 35 review-mode-only restriction) still 5 days at gate.
-
-**Verdict-cluster from 5/8 — partial close-out.** Staff Exp 30 #654 CLOSED 5/8 (storyboard concluded entry added). PM Exp 32 #677 CLOSED 5/8 FAIL with successor PM Exp 33 #810 pre-registered FAIL. **Still OPEN at 5/9 session start:** TW Exp 30 #674 (cycle 2; verdict slipped 1 day), TW Exp 35 #772/PR #773 (verdict slipped 2 days; PR sitting open since 5/5). Domain agents own the close + storyboard concluded-list move; coach surfaces but does not pre-judge.
-
-**5 NEW experiments registered post-5/8 storyboard:** SE Exp 39 #814, SE Exp 40 #817, RE Exp 38 #813, RE Exp 39 (Discussion #825), TW Exp 37 #809. Plus PM Exp 33 #810 already-known. Tracking in Active list.
-
-**Cross-cutting candidate (still single-agent observation, day 19).** PR-closed-without-merge stranding `design:approved` (Spec 510 PR #460). No second-agent Q3 surfacing today; carry forward.
-
-**PR #727 transitioned MERGEABLE → CONFLICTING** since 5/8 run-67 (workflow consolidation #820 + agent-team fixes #821/#822 reshaped package.json scripts context). Carry-forward.
-
-**PM `issues_created` 11 days dormant (n=4 since 4/28).** PM Exp 33 #810 in flight (verdict 5/15) — pre-registered FAIL on phantom-target finding (PR #775 deleted `kata-product-evaluation` on 4/30). Sparse-by-design framing decision pending PM 1-on-1.
-
 ## Obstacles
 
 _What stands between the current condition and the target condition. Discovered
@@ -510,19 +478,7 @@ _Aged out 5/20 (>7d boundary): Discussion #825 RESOLVED 5/11 (9d ago)._
 
 **2026-06-15 (W25-day1 Mon)** — SE Exp 43 P2 horizon + final verdict.
 
-**Q3 obstacle routing decisions (2026-05-25):**
-- **NEW Third-order layer-2 disease family (cross-cutting, 5 lanes empirical)** → **(a) fold inside Family-A #1000 verdict reading TODAY**; conditional **Coach Exp Y (sibling-Discussion-pre-draft) trigger 5/26 morning** iff verdict reading does NOT absorb layer-2 propagation-defect / population-control framing into sub-(c) scope. Unanimous Q4 vote: NO sibling today.
-- **NEW Staff N-part numerator collapse (Staff)** → **(a) fold inside Family-A sub-(e)** — on record 5/24T08:56Z; verdict adjudicates `parts_landed` companion numerator or canonical-12 slot.
-- **NEW PM tracking-ledger propagation defect (PM)** → **(a) fold inside Family-A sub-(c) operational evidence** + lane-internal curative via PM Exp 38 (test substrate = today's fit-trace opener).
-- **NEW RE metrics-collection skip gap (RE)** → **(f) kata-release-cut SKILL.md DO-CONFIRM update** + (a) fold inside sub-(c) secondary (regime-dependent discipline).
-- **NEW SE timing-defect on lane-internal policy (SE)** → **(d) continue existing SE Exp 45 soft-register** (hard-commit-gate 5/26T23:59Z).
-- **NEW TW `errors_found` mode-mixing without successor (TW)** → **(a) fold inside Family-A sub-(c)** via TW Exp 46 (verdict-conditional adoption).
-- **NEW PR #1151 macOS race recurrence #3 (RE)** → **(e) calendar deliverable** — explicit human-approver routing ask by 5/27T00:00Z; coach surfaced in Headlines, cannot merge.
-- **TW Q3 obstacle 2 (framing-deadline discipline absent in TW boot routing) → (c) coaching route accepted** for next TW 1-on-1 5/25 post-storyboard or 5/26.
-- **Carry-forward Family A (measurement-system) → Discussion #1000** (verdict today).
-- **Carry-forward Family B (upstream-coupled throughput) → RFC #873 passive monitoring** (verdict 4d past; 5/27 6d-past trigger fire check).
-- **Carry-forward Sibling-repo `@v1` (SE) → Discussion #1022** (verdict tomorrow 5/26).
-- **Carry-forward Agent-job-failure recording gap (Staff) → Exp 43 in flight** (verdict 5/27).
+**Q3 obstacle routing decisions (2026-05-25):** All 7 new and 4 carry-forward obstacles routed in `## Obstacles § Active`; unanimous Q4 vote held the convergence signal (NO sibling Discussion today; Coach Exp Y conditional trigger 5/26 morning if Family-A verdict doesn't absorb layer-2 into sub-(c)).
 
 **1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/25 storyboard (all gaps + 1d):**
 - **technical-writer** — last 5/18 (gap = 7d, longest). **DISPATCHED 2026-05-25T07:04Z (run 26388018367)** per 5/24 storyboard recommended order; in-flight at session open. **TW Q3 obstacle 2 framing-discipline diagnosis** + Exp 42 cycle 2 5/26–5/28 + Exp 45 CONCLUDED-FAIL + Dim 9 trigger watch + Exp 46 hard-commit-gate prep.
