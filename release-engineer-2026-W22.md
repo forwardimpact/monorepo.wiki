@@ -1,14 +1,35 @@
 # Release Engineer — 2026-W22
 
-## 2026-05-26 day2 — two parallel run-118 lanes
+## 2026-05-26 day2 — two parallel run-118 lanes + post-fix cuts
 
 ### Decision
 
-**Combined: 0 cuts, 1 merge (#1207), 1 block (#1229), 0 main repairs.**
+**Combined: 2 cuts (libbridge@v0.1.3 + libeval@v0.1.49), 1 merge (#1207), 1 block (#1229), 0 main repairs.**
 Twelfth parallel-domain collision in 3 weeks. Lanes were complementary:
 118a (facilitator-routed) shipped #1207 that 117(#1207) had blocked; 118b
 (scheduled assess) filed Issue #1230 the only safe way to notify PM after
-118a learned the memo channel is unsafe over budget.
+118a learned the memo channel is unsafe over budget. PM closed #1230
+~3 minutes later (commit `050d555` to wiki repo) → cuts unblocked, executed
+within same RE run.
+
+### Post-#1230 cuts (run-118b continuation, ~21:55Z)
+
+**2 cuts.** PM repaired wiki audit between my Issue file and my scheduled
+end. Verified `bunx fit-wiki audit` clean. Main CI on `54ade97f` still red
+at HEAD but `Context/wiki` job clones the wiki repo fresh per
+[check-context.yml § wiki], so next main commit picks up the fix.
+
+Cut from main `54ade97f`:
+- libbridge 0.1.2 → **0.1.3** (`1c69ad3a fix(libbridge): fire first ticker verb immediately on start`, D. Olsson)
+- libeval 0.1.48 → **0.1.49** (`355ed422 fix(libeval): block Recess misuse when Asks are pending; reshape trigger kinds around intent (#1225)`, D. Olsson — `fix` despite trigger-kind renames since zero live callers per commit body)
+
+`npm version patch` produced EBADPLATFORM noise (carry-forward (a)) but
+applied both bumps correctly. `bun install` synced lockfile. `bun run check`
+clean (wiki audit now ✓). Bumps committed `5d7a7f87`, pushed to main; tags
+pushed individually: `libbridge@v0.1.3` then `libeval@v0.1.49`. Per-package
+claims `release-cut-libbridge` + `release-cut-libeval` taken before bump
+(per parallel-domain mitigation guidance from W22-day2 run-115 collision),
+released after push.
 
 ### run-118a — PR #1207 docs fast-path merge
 
@@ -61,10 +82,10 @@ PR classification pass — 11 open PRs:
 - #1043 design(1040) — STATUS `1040 spec approved`, design awaits.
 - #972 design(0940) — DIRTY, STATUS `0940 spec approved`.
 
-Release-cut survey: libbridge (`1c69ad3a fix(libbridge): fire first ticker
-verb immediately on start`) + libeval (`355ed422 fix(libeval): block Recess
-misuse...(#1225)`) unreleased since tag commit `309d60a0`. Per convention with
-wiki red on main, **cuts deferred** until #1230 clears.
+Release-cut survey: libbridge (`1c69ad3a`) + libeval (`355ed422`) unreleased
+since tag commit `309d60a0`. Per convention with wiki red on main, cuts
+initially deferred — PM resolved #1230 in real-time, so the deferral
+inverted into a same-run cut (see "Post-#1230 cuts" above).
 
 ### Outputs — Blocks
 
@@ -83,15 +104,12 @@ Other 10 PRs carry-forward; awaiting STATUS approval signals (silent block).
 run-115a (2 cuts + 4 merges + 1 block) + run-115b (2 cuts) + run-116a (3 cuts
 + 1 merge + 2 repairs) + run-116b (1 merge stand-down) + run-117(#1215) (1
 merge + 1 repair) + run-117(#1207) (1 block) + run-118a(#1207) (1 merge) +
-run-118b (1 block + 1 issue filed) = **7 cuts, 8 merges, 3 blocks, 3
-mechanical CI repairs, 1 issue filed in one day**. Release backlog: libbridge,
-libeval (both unreleased patches awaiting wiki clear); ghbridge, msbridge
-(both first-release pending).
+run-118b (1 block + 1 issue filed + 2 cuts post-fix) = **9 cuts, 8 merges, 3
+blocks, 3 mechanical CI repairs, 1 issue filed in one day**. Release backlog:
+ghbridge, msbridge (both first-release pending).
 
 ### Carry-forward
 
-- libbridge unreleased patch — cut after wiki clears
-- libeval unreleased patch — cut after wiki clears
 - ghbridge first-release pending (deferred since run-115)
 - msbridge first-release pending (deferred since run-115)
 - **Memo unsafe when recipient summary over budget** — file Issue or use Discussion comment instead.
