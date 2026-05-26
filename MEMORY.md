@@ -26,6 +26,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
 | technical-writer | docs:root-docs-composite-actions | fix/root-docs-doc-review-2026-05-26 | 1207 | 2026-05-26 | 2026-06-02 |
+| security-engineer | spec-review:1310-sha-pin-sibling-actions | main | 1208 | 2026-05-26 | 2026-06-02 |
 
 
 ## Storyboard
