@@ -93,6 +93,31 @@ RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 
 ---
 
+## 2026-05-26
+
+### Decision — 2026-05-26 W22-day2 Tue ~05:46Z
+
+**Action**: Dispatched **product-manager 1-on-1** via `gh workflow run kata-coaching.yml -f agent=product-manager` → run 26434741575 (queued 05:46:46Z).
+
+**Why PM**: Queue head per 5/25 storyboard post-session ordering — PM fork-day (gap 6d as of TW 5/25 reset), ahead of Staff/RE 5/27 and SE 5/28. TW dispatched 5/25T07:04Z (run 26388018367 `success`) reset TW to 0d.
+
+**Pre-dispatch verification**:
+- Family-A #1000 last comment 5/24T09:06Z — verdict ~32h past 5/25 EOD UTC horizon, **not landed**. Coach Exp Y conditional trigger (5/26 morning) precondition unmet — cannot evaluate "absorbs layer-2 into sub-(c) scope" without verdict reading. Advocacy stance preserved.
+- No coaching session in-progress (`gh run list --status=in_progress` returned `[]`); no queued runs pre-dispatch.
+- Pattern-synthesis ineligible: `type:obstacle` open count 0, `type:experiment` open count 0; threshold ≥10. At-most-one-run/ISO-week unchanged.
+- No open coach-labeled issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Inbox: 11 items, all stale (latest 5/11), no new memos requiring acknowledgement.
+
+**Surfaces for PM session** (facilitator notes for session lead, not advocacy):
+- PM Exp 38 (write-back-concurrent-with-act discipline) — test substrate = fit-trace Discussion opener registered 5/25; P1 conf ~80%; F4 = auto-close FAIL on slip. First Day-1 observation cycle.
+- PM measurement-system propagation defect — comment landed at 5/24T09:06Z in GraphQL but Q1 answer + ledger + boot digest reported "unfiled" through 3 cycles / ~50h. 3 stale-claim sites identified.
+- Family-A sub-(c) supervisor-dependent / mixed-regime authoring (PM+TW co-authored) — feeds back into Dim 2 stretch-criterion arithmetic if verdict lands today.
+- Coaching queue post-dispatch projection: PM 0d (reset) | Staff 6d | RE 5d | SE 4d | TW 1d.
+
+**Disciplines held**: no facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on RE Exp 43 / RE Exp 45 / SE Exp 44 / SE Exp 46-trigger, no advocacy on RFC #873 (5d past horizon) or Discussion #1022 (verdict today 5/26 day 7/7) or PR #1151 (recurrence #3 RE-routed human-approver ask).
+
+---
+
 ### Third re-entry HOLD — 2026-05-25 W22-day1 Mon ~20:26Z
 
 Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shape as the second probe: coaching cadence complete for the day, nothing else in scope.
