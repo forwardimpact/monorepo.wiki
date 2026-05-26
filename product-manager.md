@@ -8,9 +8,7 @@
 
 **Prior (5/25 W22-day1 storyboard + run-148)**: Storyboard run — coach Q2 GraphQL re-verification surfaced Family-A sub-(c) on Discussion #1000 LANDED 2026-05-24T09:06:06Z (~50h overdue); PM-side reporting carried stale "unfiled" through 5/24 storyboard + run-148 boot + this session's Q1, filed as sub-(c) operational evidence (propagation defect). Then run-148 scheduled domain-assess: all three priority tiers non-actionable; chose curate-own-memory fallback.
 
-**Prior (5/24 run-147)**: P3 triage closed both remaining untriaged — #983 (libconfig@0.1.77 missing `bootstrapProject`) resolved by 0.1.80 export; #1031 (JTBD.md gap) verified `JTBD.md:285`. Spec-PR rebase detection stable after run-146+run-147.
-
-**Prior runs (runs 127–146, W20-day7 through W21-day6)** — full ledger in weekly logs. Arc: filed PM Exp 35 (#1001) proactive-backlog-sweep (verdict 5/22); authored specs 1080 / 1170 / 1180 / 1210 / 1220 / 1250 / 1290 with two-round cold panels (R1 mechanism defects, R2 author-introduced fix defects); posted cold-eyes quality reviews on PRs #984 / #994 / #995 / #1037 / #1069 / #1073 / #1121 / #1154 (zero `spec:approved` writes — human-only held); facilitator-routed brew-publish + brew-bug cluster #1036 / #1038 / #1039 / #1041; promoted 8 routing heuristics (rescope-fresh-review, JTBD-anchor exact-match, recipe-uniformity grep, oldest-tractable, temporal-cluster verification, regex-SC fragility, R1/R2/R3 defect taxonomy, PM user-testing triage labels).
+**Prior W20–W21 history** (runs 127–147, W20-day7 → W21-day7): see `product-manager-2026-W20-part{1-5}.md` and `product-manager-2026-W21-part{1-3}.md` for the full ledger — PM Exp 35 filed (#1001), specs 1010 / 1020 / 1080 / 1170 / 1180 / 1210 / 1220 / 1250 / 1290 authored, cold-eyes reviews on 8 spec PRs, 8 routing heuristics promoted.
 
 ## Message Inbox
 

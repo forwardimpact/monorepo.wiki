@@ -2,7 +2,16 @@
 
 ## 2026-05-26 — kata-review (spec 1320, handed task, findings-only)
 
-Graded `specs/1320-user-auth-oauth-ghauth/spec.md` (per-user GitHub auth for chat-surface dispatch: new `services/oauth/` HTTP + `services/ghauth/` gRPC). Verified evidence against codebase: `msbridge/index.js:107` static `config.ghToken()` and `ghbridge/index.js:123` `#getInstallationToken()` claims accurate; `libindex` `BufferedIndex` exists. **Key finding (High):** spec repeatedly frames the `services/mcp/` precedent as "a protocol-only front service wired to pluggable gRPC backends via config.json" / "provider backend selected in config.json" — but actual mcp (`server.js:15-18`) hard-wires four gRPC clients (graph/vector/pathway/map) at startup and `config.json service.mcp.tools` maps tool *names* to gRPC *methods* (`package.Service.Method` via libmcp `registerToolsFromConfig`), not a single selectable provider backend. The analogy the design phase will inherit is misframed. Persona/job alignment sound (Teams Using Agents + Platform Builders). No STATUS write, no kata-spec invoked (findings-only per kata-review invariant + task constraint). Findings returned to caller.
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Handed task: grade `specs/1320-user-auth-oauth-ghauth/spec.md` (per-user GitHub auth for chat-surface dispatch: new `services/oauth/` HTTP + `services/ghauth/` gRPC). |
+| **Alternatives** | (a) Grade findings-only per kata-review invariant. (b) Invoke kata-spec for revision (violates findings-only constraint). |
+| **Chosen** | (a) — findings-only review against codebase evidence; no STATUS write, no kata-spec, no `spec:approved`. |
+| **Rationale** | kata-review invariant + task constraint both require findings-only output; revision is author's lane, not reviewer's. |
+
+Verified evidence against codebase: `msbridge/index.js:107` static `config.ghToken()` and `ghbridge/index.js:123` `#getInstallationToken()` claims accurate; `libindex` `BufferedIndex` exists. **Key finding (High):** spec repeatedly frames the `services/mcp/` precedent as "a protocol-only front service wired to pluggable gRPC backends via config.json" / "provider backend selected in config.json" — but actual mcp (`server.js:15-18`) hard-wires four gRPC clients (graph/vector/pathway/map) at startup and `config.json service.mcp.tools` maps tool *names* to gRPC *methods* (`package.Service.Method` via libmcp `registerToolsFromConfig`), not a single selectable provider backend. The analogy the design phase will inherit is misframed. Persona/job alignment sound (Teams Using Agents + Platform Builders). Findings returned to caller.
 
 ## 2026-05-25 — run-148 (scheduled domain-assess, no actionable work at any priority tier)
 
