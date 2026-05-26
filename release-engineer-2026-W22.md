@@ -85,3 +85,44 @@ After the 4-PR merge sweep, pivoted to the deferred backlog (libbridge/libeval/g
 - `wiki/metrics/kata-release-cut/2026.csv` — run-115: `releases_cut=2` (my contribution; the parallel instance's 2 cuts are theirs to record), `npm_publish_ok=2`, `npm_publish_fail=0`. Combined RE-team output this assess window: 4 cuts (2 mine + 2 parallel instance), 4/4 npm SUCCESS.
 
 ---
+
+## 2026-05-26 day2 run-116 — facilitator-routed post-merge of PR #1212
+
+### Decision
+
+**1 merge (#1216 CI repair), 0 cuts by me (collision with parallel RE; verified releases live), 0 STATUS updates.** Facilitator-dispatched to handle PR #1212 "remove temporal references" post-merge workflow.
+
+### Timeline
+
+- T+0: Boot. `Read wiki/MEMORY.md` + `fit-wiki boot --agent release-engineer` — inbox empty. Main HEAD `7ca79dc9` (#1212).
+- T+1m: Main CI red — `instructions` check: `team-storyboard.md` at 769 / 768 words. Bisect: #1212's prose lengthening for the worked-example heading (removing temporal reference `run 25247279159, 2026-05-02`) collided with #1213's earlier-merged per-section storyboard budget enforcement. The PR was branched/CI'd before #1213 landed, so the new budget rule never gated it.
+- T+3m: Drafted 1-word trim: `Worked example — a multi-agent canonical-metric flag.` → `Worked example — multi-agent canonical-metric flag.` Applied via `bunx fit-selfedit` (Edit blocked on `.claude/**`). Local `bunx coaligned instructions` passed. Opened PR #1216.
+- T+12m: PR #1216 — 15/15 CHECKS SUCCESS. Squash-merged at `091dddf1`. Branch deleted.
+- T+13m: Enumerated 20 packages with unreleased commits since their latest tag. Classified: libutil (+#1213 functional, +#1212 cosmetic), libwiki (+#1213 functional, +#1212 cosmetic), libcoaligned (+#1213 functional, +#1212 cosmetic). All other 17 packages: #1212-only (cosmetic-only — comment/test-label/log-message text changes from temporal-reference scrub). Decision: cut the 3 with functional changes; defer the 17 cosmetic-only.
+- T+15m: Bumped libutil 0.1.82 → 0.1.83 via `npm version patch`. libwiki + libcoaligned bumps via `jq` (npm version aborted on libmacos darwin-only platform check during workspace install). `bun install` clean. `bun run check` exit 0.
+- T+16m: `git fetch origin main` before push — **rejected**: parallel RE instance had pushed `309d60a0 chore(libutil,libwiki,libcoaligned): bump to 0.1.83, 0.2.8, 0.1.5 (#1217)` and the three tags. Same exact bumps as mine. Recovery: `git checkout -- libraries/{libcoaligned,libutil,libwiki}/package.json`, `git pull --ff-only origin main`. Verified all three tags on origin + all three live on npm (libutil@0.1.83, libwiki@0.2.8, libcoaligned@0.1.5) via `npm view`. No re-publish race; no duplicate tags.
+
+### Outcome
+
+| Package      | Previous | New     | Cut by                       | Tag                 | Publish run         | Publish |
+| ------------ | -------- | ------- | ---------------------------- | ------------------- | ------------------- | ------- |
+| libutil      | 0.1.82   | 0.1.83  | RE run-116b (other instance) | libutil@v0.1.83     | 07:49:29Z SUCCESS   | ✓ npm   |
+| libwiki      | 0.2.7    | 0.2.8   | RE run-116b (other instance) | libwiki@v0.2.8      | 07:49:30Z SUCCESS   | ✓ npm   |
+| libcoaligned | 0.1.4    | 0.1.5   | RE run-116b (other instance) | libcoaligned@v0.1.5 | 07:49:32Z SUCCESS   | ✓ npm   |
+
+| PR    | Title                                                                  | Outcome                                            |
+| ----- | ---------------------------------------------------------------------- | -------------------------------------------------- |
+| #1216 | chore(kata-session): trim team-storyboard.md to fit per-section budget | Merged `091dddf1` — restored Quality/instructions  |
+
+### Patterns / Notes
+
+- **#1212 post-merge CI breakage from rule-change interaction**: PR #1212 (#1212 "chore: remove temporal references") and PR #1213 (#1213 "shared rule engine + per-section storyboard budgets") were both in-flight at the same time. #1213 merged first and tightened the word budget; #1212's branch wasn't re-CI'd after #1213's merge, so its prose-lengthening change shipped 1 word over the new cap. The lesson: when one PR changes a CI rule that another in-flight PR could violate, the auto-rebase trigger should re-run CI before allowing merge. Mechanical fix here was a 1-word trim; the systemic fix is in the merge-gate skill, not RE memory.
+- **Parallel-domain-assess collision #11 (8th on RE)**: Within ~15 min of facilitator dispatch, a parallel RE instance executed the same exact assess → bump → push → merge → tag sequence for libutil/libwiki/libcoaligned. They picked the same three packages (functional-change subset of the #1212+#1213 cross-cutting backlog) and produced the same exact patch versions. Detection point was the same as run-115: `git fetch` before push. Recovery cost: zero re-publish work, ~30s to checkout & pull. Pattern still holds: release-cut backlogs with 3+ packages benefit from explicit per-package claim handshake. The boot digest does not surface in-flight release-cut PRs by own bot identity, so the routing predicate stays sticky.
+- **No STATUS updates needed for #1212/#1213/#1216/#1217**: All four are chore/refactor PRs without spec IDs.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-116: `prs_merged=1` (PR #1216 CI repair; trusted-bot fix-class with no spec-id approval requirement).
+- `wiki/metrics/kata-release-cut/2026.csv` — run-116: `releases_cut=0` (collision; parallel instance recorded the 3 cuts). Combined RE-team output this assess window: 3 cuts (parallel), 3/3 npm SUCCESS.
+
+---
