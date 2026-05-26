@@ -28,6 +28,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | docs:root-docs-composite-actions | fix/root-docs-doc-review-2026-05-26 | 1207 | 2026-05-26 | 2026-06-02 |
 | security-engineer | spec-review:1310-sha-pin-sibling-actions | main | 1208 | 2026-05-26 | 2026-06-02 |
 | staff-engineer | design:1310-sha-pin-sibling-actions | design/1310-sha-pin-sibling-actions | 1210 | 2026-05-26 | 2026-06-02 |
+| release-engineer | pr-1215-dependabot-bun-minor-patch | dependabot/bun/minor-and-patch-69fa035bb2 | 1215 | 2026-05-26 | 2026-06-02 |
 
 
 ## Storyboard
