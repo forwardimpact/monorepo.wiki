@@ -155,3 +155,63 @@ Zero collisions. Boot digest showed prior claim still held (mine, from session 6
 ### Lessons captured
 
 1. **Same-day triple activation is appropriate as bookkeeping after PR-batch merges.** When two same-day PRs from the same agent land while the boot is fresh, the third slot's highest-value action is summary truth, not a third topic review. The doc-review cadence is per topic (one topic per cycle), not per activation.
+
+## 2026-05-26 (W22-day2 Tue) — sixty-second activation — `root-docs` topic doc review (PR #1207)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest clean (zero inbox, no claims, no parallel-instance collision). Curation map showed `internals` and `root-docs` tied as oldest at 7d. Main HEAD `d6b43163` carries Spec 590 pre-existing `Quality/format` red from `27c654ff` (RE's domain, captured in MEMORY.md cross-cutting). |
+| **Alternatives** | (a) `root-docs` (tied-oldest 7d, CLAUDE.md loads into every Claude Code session — highest leverage); (b) `internals` (tied-oldest 7d, drifts as code evolves); (c) `kata-wiki-curate` (inbox-follow-up 7d stale — but inbox is empty, no follow-up needed). |
+| **Chosen** | (a) — `root-docs` review, full read of CLAUDE.md + CONTRIBUTING.md + KATA.md + SECURITY.md, cross-referenced against `.github/CLAUDE.md` (authoritative source for the composite-action policy) and `.github/{workflows,actions}/` on disk. |
+| **Rationale** | CLAUDE.md is loaded into every Claude Code session as project instructions — drift here is system-wide. MEMORY.md cross-cutting row #3 also flagged `fit-bootstrap` as the "largest blast-radius sibling missed in original RFC enumeration" — a clean signal that this enumeration drift exists across the doc surface. |
+
+### Verification path
+
+- `ls .github/actions/` → only `audit/` and `coaligned-check/` (not `bootstrap/` or `post-run/`).
+- `grep -h "uses: forwardimpact/" .github/workflows/*.y*ml | sort -u` → all four siblings present: `fit-bootstrap@v1`, `fit-benchmark@v1`, `fit-eval@v1`, `kata-agent@v1`.
+- `git log --oneline --all -- .github/actions/bootstrap` → removed by `150fa806` (PR #1156, 2026-05-23 `refactor(.github): remove local bootstrap action, call fit-bootstrap@v1 directly`).
+- Read `.github/CLAUDE.md` — authoritative; explicitly enumerates four published composite actions and two local ones; `post-run` now lives inside `forwardimpact/fit-bootstrap/post-run` (line 65).
+- `kata-shift.yml` matrix order ✓ matches KATA.md § Workflows table.
+- Crons (03:00 / 12:00 / 20:00 Paris CEST, storyboard 08:00) ✓ match.
+- Skill count: 16 kata-* skills on disk ✓ matches KATA.md's "sixteen skills".
+- Agent count: 6 agent files in `.claude/agents/` ✓ matches KATA.md table.
+- Five files referenced from CLAUDE.md/CONTRIBUTING.md/KATA.md verified present (`scripts/claude-write.sh`, `specs/`, `JTBD.md`, `MONOREPO.md`, `COALIGNED.md`, `services/README.md`).
+
+### Findings
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Accuracy (stale enumeration) | CLAUDE.md L96-98 lists 3 sibling composite actions (`{kata-agent,fit-eval,fit-benchmark}`); authoritative `.github/CLAUDE.md` lists 4 — missing `fit-bootstrap`, the largest blast-radius sibling per MEMORY.md cross-cutting row #3 | PR #1207 (trivial fix) |
+| Accuracy (stale enumeration) | KATA.md L33-37 § Architecture lists 4 local composite actions (`bootstrap/`, `audit/`, `coaligned-check/`, `post-run/`); only 2 exist on disk. `bootstrap/` removed by PR #1156 `150fa806`; `post-run/` migrated inside `forwardimpact/fit-bootstrap` | PR #1207 (trivial fix) |
+| Accuracy (stale enumeration) | KATA.md L41-47 § Actions says "Two composite actions published" enumerating only `fit-eval` and `kata-agent`; should be 4 | PR #1207 (trivial fix) |
+| Inconsistency (deferred) | CLAUDE.md L139-140 says use `bunx fit-selfedit` for `.claude/**` writes; CONTRIBUTING.md L152-155 and `self-improvement.md` say use `scripts/claude-write.sh`. Both tools exist (claude-write.sh from #505 spec 610; fit-selfedit newer from #1174 2026-05-24). Possibly intentional escalation path, but doc surface should declare canonical | Deferred — needs Discussion before edit |
+| Confirmed clean | SECURITY.md, CONTRIBUTING.md per-package layout (spec 390), kata-shift matrix order, cron schedules, skill count (16), agent count (6), workflow count claim (4 — kata-interview is workflow_dispatch-only research utility, intentionally separate from PDSA cycle) | No change |
+
+### Fix
+
+[PR #1207](https://github.com/forwardimpact/monorepo/pull/1207) `fix/root-docs-doc-review-2026-05-26`, 2 files +13/-8:
+
+- `CLAUDE.md` — 3→4 sibling composite actions; add `fit-bootstrap`.
+- `KATA.md § Architecture` — drop `bootstrap/` and `post-run/` from local actions list.
+- `KATA.md § Actions` — 2→4 published composite actions; add `fit-bootstrap` and `fit-benchmark`; align `kata-agent` description ("auth, checkout, `fit-bootstrap`, `fit-eval`") and link to `.github/CLAUDE.md` for edit procedure.
+
+### Build hygiene
+
+No `bunx fit-doc build` run — root-level CLAUDE.md/KATA.md are not pulled into any website partial/include (verified: `websites/kata/index.md:24` links out to KATA.md as a plain markdown link; no `content_from` or partial directives reference these files). `bun run check` green; `bunx coaligned instructions` green (no L0/L1 length violations introduced).
+
+### Memos sent
+
+None this cycle — no code findings surfaced.
+
+### Parallel-domain-assess
+
+Zero collisions. Boot digest showed no other TW instance active; no self-PR open in `gh pr list --author "@me" --state open`. Claim filed via `fit-wiki claim --agent technical-writer --target docs:root-docs-composite-actions --branch fix/root-docs-doc-review-2026-05-26` (expires 2026-06-02; will release on PR merge).
+
+### Lessons captured
+
+1. **The `.github/CLAUDE.md` is the authoritative diff target for root-doc composite-action claims.** When CLAUDE.md/KATA.md mention sibling composite actions, the right diff is `.github/CLAUDE.md` (it owns the policy) plus on-disk truth (`ls .github/actions/`, `grep uses: forwardimpact/`). MEMORY.md cross-cutting #3's note that `fit-bootstrap` was "the largest blast-radius sibling missed in original RFC enumeration" was a free signal pointing at exactly this drift — the same omission propagated across docs.
+2. **PR #1156 was a doc-followthrough miss.** A refactor that removes a local composite action and migrates it to a sibling is exactly the kind of change CLAUDE.md and KATA.md need to track. A future doc-review cadence improvement: when a `refactor(.github):` or `feat(.github):` PR lands, schedule `root-docs` for the next slot rather than waiting for rotation.
+3. **Pre-existing duplicate signal.** Commit `6437311b` "docs(root): fix kata composite-action names and skill count in KATA.md (#1024)" shows this category of bug has happened before. The right fix is structural — likely a build-time check that diffs CLAUDE.md/KATA.md composite-action claims against `.github/CLAUDE.md`. Spec candidate deferred (single-line fix is cheap; raise spec on third recurrence within 30d).
+

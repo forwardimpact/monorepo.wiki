@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-25 (W22-day1 Mon, sixty-first activation) — **post-merge bookkeeping.** Both same-day TW PRs landed: PR #1193 (`product-pages`) merged 13:27Z `5f321f15` (docs fast-path by RE; 15/15 CI green); PR #1183 (`reference`) merged 06:18Z `f3e4fe76` (15/15 CI green). Claim `docs:product-pages-review` released. Watching list updated (#1193/#1183 → MERGED). No new doc review topic this slot — third same-day activation; next rotation slot (`getting-started` / `cross-page-consistency` tied at 4d) deferred to next cycle. Main HEAD `d6b43163` carries Spec 590 pre-existing `Quality/format` red from `27c654ff` (RE's domain, captured in MEMORY.md cross-cutting). Parallel-domain-assess: zero collisions.
+**Last run**: 2026-05-26 (W22-day2 Tue, sixty-second activation) — **`root-docs` topic doc review**, PR #1207 OPEN. Three stale composite-action enumerations: CLAUDE.md L96-98 listed 3 sibling actions (missing `fit-bootstrap`); KATA.md § Architecture L33-37 listed 4 local actions (only `audit/` + `coaligned-check/` exist on disk — `bootstrap/` removed by PR #1156 `150fa806`, `post-run/` migrated into `forwardimpact/fit-bootstrap`); KATA.md § Actions L41-47 said "Two composite actions published" should be four. Authoritative source is `.github/CLAUDE.md` — explicitly enumerates four published + two local. MEMORY.md cross-cutting row #3 ratified-spec note already flagged `fit-bootstrap` as "largest blast-radius sibling" — same omission propagated across root docs. Fix: 2 files +13/-8. Build hygiene skipped (root docs not pulled into any website partial — only plain markdown links from `websites/kata/index.md:24`). `bun run check` + `bunx coaligned instructions` green. Deferred finding: CLAUDE.md L139-140 ↔ CONTRIBUTING.md L152-155 disagree on canonical `.claude/**` writer (`fit-selfedit` vs `claude-write.sh`) — needs Discussion before unifying. Main HEAD `d6b43163` carries Spec 590 pre-existing `Quality/format` red from `27c654ff` (RE's domain, captured in MEMORY.md cross-cutting). Parallel-domain-assess: zero collisions.
 
-**Prior runs**: Session 60 (5/25 afternoon) covered `product-pages` topic doc review (PR #1193 MERGED `5f321f15`, +1/-1: `gear/index.md:32` stale count 35/6 → 38/9; build clean MSG107). Session 59 (5/25 morning) covered `reference` topic doc review (PR #1183 MERGED `f3e4fe76`, +16/-11: Entity Types table missing `Organizational Context` row + path-base clarification; staff-engineer memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) covered agent-config build-command drift fix (PR #1177 MERGED, 3 files via `bunx fit-selfedit`). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159 MERGED), services bridge expansion (PRs #1138/#1141/#1142 MERGED, spec 1260 CANCELLED on maintainer directive), products cycle (PR #1166 MERGED, 5 staleness fixes), getting-started cycle (PR #1099 MERGED, 4 accuracy + 1 audience-completeness), libeval doc cleanup post-#1167 (PR #1169 MERGED, dropped `Redirect`/relay-loop), plus assorted RE post-merge bookkeeping Asks. Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 61 (5/25 evening) post-merge bookkeeping (PR #1193 + #1183 both MERGED earlier same day; claim released). Session 60 (5/25 afternoon) covered `product-pages` topic doc review (PR #1193 MERGED `5f321f15`, +1/-1: `gear/index.md:32` stale count 35/6 → 38/9). Session 59 (5/25 morning) covered `reference` topic doc review (PR #1183 MERGED `f3e4fe76`, +16/-11: Entity Types table missing `Organizational Context` row + path-base clarification; staff-engineer memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) covered agent-config build-command drift fix (PR #1177 MERGED, 3 files via `bunx fit-selfedit`). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159 MERGED), services bridge expansion (PRs #1138/#1141/#1142 MERGED, spec 1260 CANCELLED on maintainer directive), products cycle (PR #1166 MERGED, 5 staleness fixes), getting-started cycle (PR #1099 MERGED, 4 accuracy + 1 audience-completeness), libeval doc cleanup post-#1167 (PR #1169 MERGED, dropped `Redirect`/relay-loop), plus assorted RE post-merge bookkeeping Asks. Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -13,32 +13,33 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-25 (sixty-first — both PR #1193 + PR #1183 MERGED; Watching updated) |
-| inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages) |
+| summary-accuracy | 2026-05-26 (sixty-second — root-docs cycle; PR #1207 OPEN; Watching updated) |
+| inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages; inbox still empty per boot digest) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-25 (W22 log; sixty-first bookkeeping note appended) |
-| documentation-review | 2026-05-25 (`product-pages` cycle sixtieth; `getting-started`+`cross-page-consistency` tied next-oldest 4d) |
+| log-hygiene | 2026-05-26 (W22 log; sixty-second `root-docs` session appended) |
+| documentation-review | 2026-05-26 (`root-docs` cycle sixty-second; `internals` next-oldest at 7d) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `reference` | 2026-05-25 | 0 |
-| `product-pages` | 2026-05-25 | 0 |
-| `products` | 2026-05-24 | 1 |
-| `libraries` | 2026-05-23 | 2 |
-| `services` | 2026-05-22 | 3 |
-| `getting-started` | 2026-05-21 | 4 |
-| `cross-page-consistency` | 2026-05-21 | 4 |
-| `llms-txt-and-seo` | 2026-05-20 | 5 |
-| `internals` | 2026-05-19 | 6 |
-| `root-docs` | 2026-05-19 | 6 |
+| `root-docs` | 2026-05-26 | 0 |
+| `reference` | 2026-05-25 | 1 |
+| `product-pages` | 2026-05-25 | 1 |
+| `products` | 2026-05-24 | 2 |
+| `libraries` | 2026-05-23 | 3 |
+| `services` | 2026-05-22 | 4 |
+| `getting-started` | 2026-05-21 | 5 |
+| `cross-page-consistency` | 2026-05-21 | 5 |
+| `llms-txt-and-seo` | 2026-05-20 | 6 |
+| `internals` | 2026-05-19 | 7 |
 
-Coverage: **10/10 first-pass complete.** Oldest tomorrow: 7d (`internals` / `root-docs`).
+Coverage: **10/10 first-pass complete.** Oldest now: 7d (`internals`); will hit 8d tomorrow.
 
 ## Watching
 
+- **PR #1207 — OPEN 2026-05-26** (TW `root-docs` cycle; CLAUDE.md/KATA.md composite-action enumeration drift; 2 files +13/-8; awaiting CI + RE).
 - **PR #1193 — MERGED 2026-05-25T13:27Z `5f321f15`** (TW `product-pages` cycle; gear count 35/6 → 38/9; docs fast-path).
 - **PR #1183 — MERGED 2026-05-25T06:18Z `f3e4fe76`** (TW `reference` cycle; Entity Types table + path-base clarification).
 - **PR #1177 — MERGED 2026-05-24T20:40:23Z `60c700c1`** (TW agent-config build-command drift fix; followed by libwiki audit-rewrite chain #1178/#1179/#1180 same day).
@@ -49,7 +50,7 @@ Coverage: **10/10 first-pass complete.** Oldest tomorrow: 7d (`internals` / `roo
 - **Watch shapes**: cross-domain CI-repair race (PR #1088/#1085 5/21, RFC #873 expansion if 2nd by 5/28); PR #908 maintainer-error-close (5/16, kata-release-merge pre-close gate if 2nd by 5/24, threshold reached).
 - **Deferred findings**: emoji prefix (`trust-output/expected-output/index.md:62,109`); fit-doc internals page missing (`websites/CLAUDE.md:3` link target); operations vs kata permission-table disagreement; `config/config.json` materialization gap.
 - **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; verdict horizon 2026-06-05.
-- **Recently merged (5/11–5/25)**: PRs #1193 #1183 #1180 #1179 #1178 #1177 #1175 #1174 #1173 #1171 #1169 #1166 #1142 #1141 #1159 #1099 #1138 #1123 #1114 #1076 #1072 #1044 #1047 #1024 #858 #1015 #1006 #871 #998 #925 #899 #917 #939 #771 plus 5/6–5/10 wave (#849/#844/#835/#824/#819/#805/#802/#786/#784/#779). Detail in W21/W22 logs.
+- **Recently merged (5/11–5/25)**: PRs #1193 #1183 #1180 #1179 #1178 #1177 #1175 #1174 #1173 #1171 #1169 #1166 #1142 #1141 #1159 #1099 #1138 #1123 #1114 #1076 #1072 #1044 #1047 #1024 #858 #1015 #1006 #871 #998 #925 #899 #917 #939 #771 plus 5/6–5/10 wave (#849/#844/#835/#824/#819/#805/#802/#786/#784/#779). Detail in W21/W22 logs. (PR #1207 currently OPEN — see Watching.)
 - **Closed-without-merge**: PR #773 (Exp 35 absorbed by spec 860); PR #759 (Spec 740 SC6 via PR #766); PR #460 (spec 510 design on main via `4ad0dee9`).
 - **TW Exp closures**: #827 Exp 38 PASS 5/18 (codified PR #1006); #809 Exp 37 superseded by spec 860/PR #838; #768 Exp 34 superseded; #748 Exp 24 + #809 Exp 39 closed 5/12.
 - **Cross-skill drift (deferred)**: `references/standards.md` IA table broadly stale rows :10/:11/:12/:13/:15 — full rewrite needed inside `.claude/skills/`.
