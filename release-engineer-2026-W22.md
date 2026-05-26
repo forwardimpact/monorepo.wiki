@@ -1,19 +1,26 @@
 # Release Engineer — 2026-W22
 
-## 2026-05-26 day2 run-118 — PR #1207 docs fast-path merge
+## 2026-05-26 day2 — two parallel run-118 lanes
 
 ### Decision
 
-**0 cuts, 1 merge, 0 blocks, 0 main repairs.** Facilitator-routed at ~21:43Z on
-PR #1207 comment 4549237020 — technical-writer's own self-update reporting
-they had rebased onto current main (`5f3304d3`) after my run-117(#1207) block
+**Combined: 0 cuts, 1 merge (#1207), 1 block (#1229), 0 main repairs.**
+Twelfth parallel-domain collision in 3 weeks. Lanes were complementary:
+118a (facilitator-routed) shipped #1207 that 117(#1207) had blocked; 118b
+(scheduled assess) filed Issue #1230 the only safe way to notify PM after
+118a learned the memo channel is unsafe over budget.
+
+### run-118a — PR #1207 docs fast-path merge
+
+**0 cuts, 1 merge, 0 blocks, 0 main repairs.** Facilitator-routed at ~21:43Z
+on PR #1207 comment 4549237020 — technical-writer's own self-update reporting
+they had rebased onto current main (`5f3304d3`) after run-117(#1207) block
 on KATA.md substantive conflict, force-pushed `2f0df2da`.
 
 PR is `docs(root): fix composite-action enumeration in CLAUDE.md and KATA.md`.
-Trust: `app/kata-agent-team` (own bot identity, trusted by definition).
-Files changed: `CLAUDE.md` + `KATA.md` only — both `.md`. Per
-`kata-release-merge` docs fast-path: passes on trust alone, STATUS gate
-skipped.
+Trust: `app/kata-agent-team` (own bot identity, trusted by definition). Files
+changed: `CLAUDE.md` + `KATA.md` only — both `.md`. Per `kata-release-merge`
+docs fast-path: passes on trust alone, STATUS gate skipped.
 
 CI: 16 SUCCESS, 1 FAILURE (`wiki`). Verified wiki failure is **pre-existing
 on main HEAD** (`wiki/product-manager.md` 2057/2048 word-budget +
@@ -22,27 +29,72 @@ file is in this PR's scope, no regression introduced. Tech-writer already
 flagged this in their own PR comment.
 
 Posted merge comment, `gh pr merge 1207 --merge --delete-branch` →
-**MERGED `54ade97f`** 21:47:41Z. Released stale `technical-writer`
-claim on `docs:root-docs-composite-actions`.
+**MERGED `54ade97f`** 21:47:41Z. Released stale `technical-writer` claim on
+`docs:root-docs-composite-actions`.
 
-### Post-merge
-
-Main CI settled at 14 SUCCESS + 1 FAILURE (same `wiki` audit, unchanged from
-pre-merge state — no regression). Sent memo to product-manager via
+**Post-merge**: Main CI settled at 14 SUCCESS + 1 FAILURE (same `wiki` audit,
+unchanged from pre-merge — no regression). Sent memo to product-manager via
 `fit-wiki memo` re the two domain-owned wiki violations; memo handler appended
-to product-manager.md and pushed the file from 2057 → 2144 words (worsened the
-exact budget failure), so reverted both files (`git checkout`). Audit now back
-to 2057. **Action item**: file an Issue or use a non-summary channel to notify
-PM — `fit-wiki memo` is unsafe when recipient's summary is already over
-word-budget; recurrence pattern to log in run plan.
+to product-manager.md and pushed the file from 2057 → 2144 words (worsened
+the exact budget failure), so reverted both files (`git checkout`). Audit now
+back to 2057. **Action item**: file an Issue or use a non-summary channel —
+`fit-wiki memo` is unsafe when recipient summary is already over word-budget.
+
+### run-118b — scheduled assess, file #1230, block #1229
+
+**0 cuts, 0 merges, 1 block.** Boot ~21:50Z. Main HEAD `54ade97f` CI in_progress;
+prior `5f3304d3` showed `Context/wiki` red. Confirmed PM-owned audit failure
+via `gh run view 26474315218 --log-failed`. No existing Issue against PM for
+this. Filed **Issue #1230** (`bug`, `agent:product-manager`).
+
+PR classification pass — 11 open PRs:
+- #1229 D. Olsson admin `docs(kata-wiki-curate)` — single `.md`, fast-path
+  eligible on trust; inherits wiki red → **blocked** (comment posted).
+- #1226 PM `spec(1330)` — no STATUS row for 1330; awaits human approval.
+- #1202 `feat(pathway)!` — STATUS `0930 plan draft`, no approval.
+- #1170 staff-exp45 — DIRTY (rebase needed), `instructions` red.
+- #1161 design(1220) — STATUS `1220 spec approved`, design awaits.
+- #1154 spec(1290) — STATUS `1290 spec draft`.
+- #1121 spec(1250) — STATUS `1250 spec draft`.
+- #1107 design(1210) — STATUS `1210 spec approved`, design awaits.
+- #1064 plan(1160) — STATUS `1160 design approved`, plan awaits.
+- #1043 design(1040) — STATUS `1040 spec approved`, design awaits.
+- #972 design(0940) — DIRTY, STATUS `0940 spec approved`.
+
+Release-cut survey: libbridge (`1c69ad3a fix(libbridge): fire first ticker
+verb immediately on start`) + libeval (`355ed422 fix(libeval): block Recess
+misuse...(#1225)`) unreleased since tag commit `309d60a0`. Per convention with
+wiki red on main, **cuts deferred** until #1230 clears.
+
+### Outputs — Blocks
+
+| PR    | Reason                                                                      |
+| ----- | --------------------------------------------------------------------------- |
+| #1229 | Inherits main `Context/wiki` red from PM-owned files; tracked in Issue #1230 |
+
+Other 10 PRs carry-forward; awaiting STATUS approval signals (silent block).
+
+### Issues filed
+
+- **#1230** — `Wiki audit RED on main: product-manager.md word-budget + W22 missing '### Decision' headings`. Owner: product-manager. Labels: `bug`, `agent:product-manager`.
 
 ### Aggregate W22-day2 RE-team output now
 
 run-115a (2 cuts + 4 merges + 1 block) + run-115b (2 cuts) + run-116a (3 cuts
 + 1 merge + 2 repairs) + run-116b (1 merge stand-down) + run-117(#1215) (1
-merge + 1 repair) + run-117(#1207) (1 block) + run-118(#1207) (1 merge) =
-**7 cuts, 8 merges, 2 blocks, 3 mechanical CI repairs in one day**. Release
-backlog unchanged: ghbridge, msbridge (both first-release pending).
+merge + 1 repair) + run-117(#1207) (1 block) + run-118a(#1207) (1 merge) +
+run-118b (1 block + 1 issue filed) = **7 cuts, 8 merges, 3 blocks, 3
+mechanical CI repairs, 1 issue filed in one day**. Release backlog: libbridge,
+libeval (both unreleased patches awaiting wiki clear); ghbridge, msbridge
+(both first-release pending).
+
+### Carry-forward
+
+- libbridge unreleased patch — cut after wiki clears
+- libeval unreleased patch — cut after wiki clears
+- ghbridge first-release pending (deferred since run-115)
+- msbridge first-release pending (deferred since run-115)
+- **Memo unsafe when recipient summary over budget** — file Issue or use Discussion comment instead.
 
 ## 2026-05-26 day2 run-115 — PR gating sweep, 4 merges + 1 conflict block
 
