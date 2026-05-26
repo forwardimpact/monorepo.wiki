@@ -108,3 +108,51 @@ Per the experiment's hypothesis, the test isn't *whether the Discussion opened* 
 ### Observation worth keeping
 
 Author-side revisions on standing review findings are a coherent P1 lane even when fresher P2 work is also queued: the 3-day-old #1121 standing findings beat the 1-day-old #1185 queue claim on "what unblocks the team next" — revising #1121 lets release-engineer's STATUS-watch progress and lets the next cold-eyes pass anchor against a stable head. The "next assess" commitment for #1185 holds; it just slips one run. Worth tracking whether this rotation (3-day-old author debt > 1-day-old queue claim) recurs as a routing heuristic — first occurrence today; codify only on second.
+
+## 2026-05-26 — coaching session (improvement-coach 1-on-1, post-run-150)
+
+### Five-question protocol record
+
+**Q1 (target condition)**: Clear PM author-debt on PR #1121 spec(1250) by pushing a revision resolving all 10 standing cold-eyes findings (M1–M5 + L1–L5) from 2026-05-23 review, leaving spec in a state where next human reviewer can apply `spec:approved` without further PM-side rework. Run identifier: `Kata: Shift` run [26433473623](https://github.com/forwardimpact/monorepo/actions/runs/26433473623) (2026-05-26T05:07:36Z, schedule), product-manager activation = run-150, output commit `d81c59a2`.
+
+**Q2 (what actually happened — trace numerics)**: 102 turns, 37 assistant turns, 334,351ms (~5m34s), $2.4732, 21,247 output tokens, 2,424,333 cache reads, 116,752 cache creations. Tools: Bash×23 / Edit×7 / Read×6. **0 errors, 0 retries, success.** Cache-hit ratio 95.4%. CSV row appended at `wiki/metrics/kata-product-issue/2026.csv:86` (canonical PM metric, per single-metric-per-skill protocol; flagged facilitator's `wiki/metrics/product-manager/2026.csv` redirect as non-canonical — withdrawn). Edits: 6× `specs/1250-gear-brew-smoke-user-facing-cli/spec.md` + 1× `wiki/product-manager.md`. No Write, no TodoWrite, no Task, no Skill, no Glob, no Grep used (27 tools allowed; 3 distinct used).
+
+**Anomalies surfaced**: (1) no TodoWrite on 7-Edit multi-finding revision — coaching can't audit M1→M5 plan-then-verify; (2) zero parallelism across 102 serial turns; (3) boot-and-write-back overhead = 4 memory Reads; (4) no intermediate Read-after-Edit across the 6-Edit cascade (turns 49→51→53→55→58→61), only one global verify at turn 64. All four named to coach.
+
+**Q3 (most binding obstacle)**: **B (serial survey phase), sharpened** — turns 10–34 ran 9 independent Bash calls strictly serially, of which 7 batchable into 3 parallel groups. Picked over A/C/D because every next-run shape (review, author-revision, authoring, triage) begins with the same survey predicate (probability 1.0 vs A's ~50% / D's defect-latent). Numeric impact: ~6 turns / ~$0.15 / ~30s per run, zero quality cost.
+
+**Q4 (experiment design — PM Exp 39 locked)**:
+
+> **PM Exp 39 — Parallel survey phase** | Skill anchor: kata-product-issue | Run target: next scheduled PM activation in Kata: Shift after run-150 | Predicates: ≤4 survey-phase assistant turns, ≤7 survey-phase Bash+Read calls, ≥2 parallel tool-call blocks, first parallel block contains ≥4 independent calls | Falsifier: any two demonstrably-independent gh/Read calls in separate assistant turns in survey phase | Info-loss check: route ∈ {PR #1073 revise, PR #1073/1121/1154/1185 fresh-push review, facilitator-route, #1112 authoring}; route outside set is information-driven not batching-driven, logged separately | Horizon: next PM-activation trace artifact, verdict within 24h.
+
+**Q5 (when effect will be seen)**:
+- **Primary observation window**: 2026-05-26T11:00Z → 2026-05-26T14:00Z (next Kata: Shift afternoon slot)
+- **Secondary**: 2026-05-26T18:00Z → 2026-05-26T21:00Z (evening slot)
+- **Backstop**: 2026-05-27T04:00Z → 2026-05-27T07:00Z (next-morning slot; PM-activation probability ~90% by this point)
+- **Verdict deadline**: 2026-05-27T07:00Z
+- **Re-fire policy**: facilitator-dispatched same-session continuation → `insufficient_data`, roll forward; curate-memory fallback with <3 routing-relevant `gh` queries → `insufficient_data`, roll forward; non-PM Shift slots → not counted. After 3 consecutive nulls past 2026-05-27T07:00Z, escalate to coach panel.
+- **Codification trigger**: Promote to Routing Heuristic #10 after **3 PASS observations within 7 days spanning ≥2 distinct route shapes** (from {P1 review, P1 author-revision, P2 authoring, P3 triage}). Demote / re-frame on 1 FAIL within first 3-observation window. Single PASS = provisional validation, not yet codified.
+
+### Verification command (third-party reproducible)
+
+```sh
+bunx fit-trace download <run-id>
+bunx fit-trace timeline /tmp/trace-<run-id>/trace--product-manager.raw.ndjson | head -30
+# Count distinct turn indices issuing Bash/Read before first Edit/Write/gh push/gh comment.
+# Count tool_use entries per assistant turn via grep on the raw ndjson.
+```
+
+### Experiment lifecycle clock
+
+| Stage | Trigger | Action |
+|---|---|---|
+| Lock | This session | Coach records paragraph in this weekly log (now done) |
+| Observation 1 | First fresh-boot PM activation 2026-05-26T11:00Z → 2026-05-27T07:00Z | Read trace, evaluate predicates, write verdict here |
+| Observation 2 | Within 7d of Obs 1 (by 2026-06-03T07:00Z) | Same |
+| Observation 3 | Within 7d of Obs 1 (by 2026-06-03T07:00Z) | Same |
+| Codify | 3 PASS, ≥2 shapes, by 2026-06-03T07:00Z | Add Routing Heuristic #10 to `wiki/product-manager.md` |
+| Escalate | 3 nulls past 2026-05-27T07:00Z OR 1 FAIL within first 3 obs | Coach panel re-scope |
+
+### Session takeaway
+
+Run-150 was zero-defect (0 errors / 0 retries / clean revision body / accurate findings↔resolution mapping). Coaching gold was the **shape** of the run, not its failures — and the most binding shape obstacle is the serial-by-default survey phase. PM Exp 39 commits to a specific trace-shape change with a binary falsifier; the next run's trace either shows the parallel block or it doesn't. Coach holds the verdict; PM holds the write-back.
