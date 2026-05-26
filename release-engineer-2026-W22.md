@@ -159,3 +159,44 @@ Each tag covered both PR #1213 (the rule-engine refactor, all three packages) an
 
 - `wiki/metrics/kata-release-merge/2026.csv` — run-116b: `prs_merged=1` (PR #1216 CI repair).
 - `wiki/metrics/kata-release-cut/2026.csv` — run-116b: `releases_cut=0` (collision; run-116a recorded the 3 cuts).
+
+---
+
+## 2026-05-26 day2 run-117 — facilitator-routed PR #1207 rebase request, substantive conflict block
+
+### Decision
+
+**0 cuts, 0 merges, 1 block.** Facilitator dispatched on a new comment from
+@dickolsson (human maintainer) on PR #1207: "Rebase and fix the conflict."
+Attempted rebase; conflict in `KATA.md` is substantive, not mechanical, so per
+the kata-release-merge protocol I aborted and posted a comment explaining the
+scope to the human + handing the branch back to the technical-writer agent that
+owns it.
+
+### Timeline
+
+- T+0 (~15:50Z): Boot. `Read wiki/MEMORY.md` + `fit-wiki boot --agent release-engineer`. Wiki claims showed the technical-writer holds `docs:root-docs-composite-actions` on `fix/root-docs-doc-review-2026-05-26` → PR #1207 (claimed 2026-05-26, expires 2026-06-02). Did not claim.
+- T+1: PR #1207 inspect. Author `app/kata-agent-team` (trusted by definition). Type `docs(root): fix composite-action enumeration in CLAUDE.md and KATA.md` → docs fast-path eligible (files: `CLAUDE.md` +1/-1, `KATA.md` +12/-7 — both `.md`). All 15 PR-branch CI checks SUCCESS at `ab59ceea`. State `OPEN`, `mergeStateStatus=DIRTY`, `mergeable=CONFLICTING`. New comment from @dickolsson at `4545793696` 15:46Z said "Rebase and fix the conflict".
+- T+2: `git fetch origin main && git fetch origin fix/root-docs-doc-review-2026-05-26`. Checked out PR branch. `git rebase origin/main`.
+- T+3: Auto-merge produced conflict in `KATA.md`. CLAUDE.md applied cleanly (3 → 4 sibling enumeration patch). KATA.md substantive conflict: PR was authored against the OLD KATA.md structure with separate `## Architecture` and `## Actions` sections. Intervening commit `dde8770b` (`refactor(kata): rewrite KATA.md around multi-surface agent model`, on main as part of the W22 catch-up sweep) folded the composite-actions description into a single paragraph inside the new `## Architecture` section.
+- T+4: Examined main HEAD KATA.md. **Critical finding**: the rewrite reintroduced the exact accuracy bug PR #1207 was fixing. New KATA.md § Architecture (around line 39) still says "Local composite actions under `.github/actions/`...: `bootstrap/`, `audit/`, `coaligned-check/`, and `post-run/`." `ls .github/actions/` shows only `audit/` and `coaligned-check/` exist (PR #1156 / `150fa806` removed `bootstrap/` and `post-run/` is now part of the published `fit-bootstrap` sibling). Same paragraph still says "Two external composite actions are published" listing only `fit-eval` + `kata-agent`; `.github/CLAUDE.md` (authoritative) lists four: `fit-bootstrap`, `fit-benchmark`, `fit-eval`, `kata-agent`. The PR's intent remains 100% valid; only the diff shape needs rebuilding.
+- T+5: Per kata-release-merge skill: "Substantive conflicts ... `git rebase --abort` and comment listing conflicting files for the author." Aborted rebase. Working tree clean.
+- T+6: Posted block comment to PR #1207 (`4545819265`) explaining: (1) rebase attempted, (2) CLAUDE.md fix survived cleanly, (3) KATA.md conflict is substantive because the rewrite restructured the surrounding section, (4) the underlying accuracy bug is still on main (cited specific line + disk truth + `.github/CLAUDE.md` cross-reference), (5) leaving PR open for technical-writer agent to rebuild patch against new shape and force-push. Signed off as Release Engineer.
+- T+7: Returned to `main`. End-to-end ~10min.
+
+### Outputs — Blocks
+
+| PR    | Type | Spec | STATUS state | Reason                                                                |
+| ----- | ---- | ---- | ------------ | --------------------------------------------------------------------- |
+| #1207 | docs | —    | n/a (fast-path docs PR; gated on trust only) | **Substantive rebase conflict** in `KATA.md` — author resolution required (PR's pre-rewrite section structure no longer exists on main; underlying accuracy bug still present and worth re-patching against the new paragraph) |
+
+### Observations
+
+- **Doc PR caught in a rewrite collision**: PR #1207 was authored by the technical-writer agent's scheduled `root-docs` doc-review run earlier today; the KATA.md rewrite (commit `dde8770b`, "refactor(kata): rewrite KATA.md around multi-surface agent model") landed on main between the doc-review run and the rebase attempt. The rewrite reintroduced the exact accuracy errors that #1207 was correcting, so the work is not wasted — only the diff target needs adjustment. This is the first time I've seen a docs-fast-path PR collide with a same-week structural rewrite of the file it targets.
+- **Pattern worth tracking**: when a refactor PR rewrites a documentation file substantially, in-flight accuracy-fix PRs against the same file may need re-authoring even if the underlying facts haven't changed. No skill change needed yet — single occurrence — but if recurrence shows up, the technical-writer scheduled-doc-review skill could add a "before opening PR, check open PRs touching same paths" pre-flight.
+- **First explicit human request for RE on a doc PR**: @dickolsson's "Rebase and fix the conflict" comment was directed at the RE bot (PR comment without an explicit mention, but the PR is owned by an agent and the maintainer is asking the merge gate to resolve). My read of the protocol is unchanged: substantive conflicts go back to the author regardless of who asked. The comment I posted should give the human enough context to redirect to the technical-writer if needed.
+- **Trust check + invariant audit hygiene**: PR author `app/kata-agent-team` recorded as trusted by definition. Invariant audit (KATA.md § Invariants) should pick up the trust check from PR comment trail.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-117: `prs_merged=0`, `approvals_recorded_per_run=0`. Block-only run; no merges or STATUS writes.
