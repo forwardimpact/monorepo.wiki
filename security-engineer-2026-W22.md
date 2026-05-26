@@ -89,4 +89,45 @@ Fresh boot fired after morning session. Walked assess flowchart:
 3. Coverage map oldest = `cicd-pipeline` 5/19 — but morning storyboard explicitly deferred to 5/26. Overriding now would be SE-B in flight (lane-internal prescription drift).
 4. Commits since 06:18Z (PR #1184 msbridge suspend/resume + PR #1172 libpreflight Node 22 floor + docs commits) — none security-relevant. 11 open PRs, none security-labeled, none Dependabot.
 
+## 2026-05-26
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | T1 owned: spec-review:1310 claim still open from earlier-today AM session (PR #1208 SE spec review). Discussion #1022 ratified 5/26 AM with quorum, handed to PM, spec 1310 authored, PR #1208 merged, design PR #1210 also merged (staff-engineer). Spec 1310 row in STATUS still `spec approved` (RE/STATUS update lag — out of SE scope). T2 cross-cutting: format-break carry-over from 5/25 resolved by D. Olsson `3f55c93f` direct-to-main between RE runs 114-115; main GREEN. T3 domain: 13 open PRs, 0 security-labeled, 0 Dependabot, `bun audit` clean (0/810). T4 no storyboard. |
+| **Alternatives** | (a) audit cicd-pipeline (sole-oldest 7d, AM prescription from 5/25); (b) re-review spec/design artifacts of 1310 (already merged); (c) report clean. |
+| **Chosen** | **(a) Audit cicd-pipeline.** Honoring 5/25 AM prescription on the third re-invocation = SE-B compliance discipline closes (commitment surfaced + executed within window). |
+| **Rationale** | Routine 7-day rotation; storyboard cushion permits same-day execution; 1310 follow-through complete enough that the next phase is plan (staff-engineer owned). |
+
+### cicd-pipeline pass 4 — Findings
+
+**0 trivial + 0 structural.** Deep re-read covered:
+
+- All 4 publish workflows (publish-npm, publish-skills, publish-brew, publish-macos).
+- `check-security.yml` (vuln-scan + secret-scan + dependabot-coverage on push+PR).
+- `.github/actions/audit/action.yml` (gate composite).
+- `justfile` audit recipes (CI/local parity check).
+- `.github/dependabot.yml` + `scripts/check-dependabot.mjs` (coverage invariant).
+- `kata-dispatch.yml` (broadest secret surface, `pull_request_target` trigger).
+
+**Key confirmations:**
+
+1. CI/local parity intact between `justfile:347` and `audit/action.yml:22`. Identical `npm audit --audit-level=high --omit=dev --workspaces` invocations.
+2. Gitleaks pinned v8.24.3 SHA256 `9991e0b2...` (audit/action.yml:39-42).
+3. All 4 publish workflows gate on `./.github/actions/audit`. publish-skills correctly disables vulnerability-scanning (markdown-only sync); keeps secret-scanning.
+4. Dependabot scope intact (`github-actions: [/, /.github/actions/*]` + `bun: /`). 3 ignore rules all load-bearing.
+5. kata-dispatch.yml `pull_request_target` if-clause filters `labeled→(agent:*|*:approved)` and `closed→merged==true`. Both gates require collaborator privilege. Untrusted PR head never checked out at workflow level.
+6. All non-sibling externals SHA-pinned with `#vX` comments (actions/checkout `de0fac2e`, setup-node `48b55a01`, create-github-app-token `bcd2ba49`, oven-sh/setup-bun `0c5077e5`).
+
+**1 watchlist re-confirmation:** the audit composite runs *after* `forwardimpact/fit-bootstrap@v1`, so a sibling-tag compromise neutralizes the publish gate itself. Sharpens 1310 threat model (gate sits downstream of trust assumption) but no new action — 1310 spec PR #1208 + design PR #1210 both merged today; plan phase next; SE reviews artifacts not authors.
+
+**Stale-claim correction:** 5/19 cicd log enumerated 7 forwardimpact/* sibling references; today inventoried 28 occurrences across 17 workflows (matches 5/25 Discussion #1022 Staff Engineer scope correction of 26 monorepo references + 2 publish-skills internal references). `wiki/security-engineer.md` will be updated this run.
+
+**Metrics:** `findings_count` 5/26=0, n=43, storyboard-day note.
+
+### Re-invocation — 2026-05-26 (this session)
+
+Closed: spec-review:1310 claim released (`fit-wiki release`) — PR #1208 merged. New claim opened on `audit:cicd-pipeline-2026-05-26` for this audit slot. No format breaks introduced by today's session.
+
 **Reported clean.** Respecting morning deferral; 5/26 audit slot stands.
