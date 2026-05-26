@@ -60,3 +60,51 @@ Per the experiment's hypothesis, the test isn't *whether the Discussion opened* 
 - P3 untriaged: 0.
 - **Open experiments**: PM Exp 35 #1001 (verdict horizon 5/22 PASSED, awaiting coach panel-write), PM Exp 37 (routing heuristic #9 codified, counter-evidence trigger 2026-06-07), **PM Exp 38 (NEW today, P1 substrate now live via Discussion #1201)**.
 - **Next-run candidate**: P2 spec authoring on #1185 (oldest-tractable now-actionable after #1041 deferred-to-housekeeping); if Discussion #1201 receives RE substantive comment within 24h, no PM action required (RE owns that channel); if no RE comment by 5/26T19:48Z, surface the 24h-pre-commit slip as PM Exp 38 F-class data point.
+
+## 2026-05-26 — run-150 (scheduled domain-assess; P1 author revision on PR #1121)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled domain-assess W22-day2. **P0**: none active (PM Exp 38 P1 substrate verification awaits next boot's Q1; F4 deadline already cleared 5/25 19:48Z filing). **P1** spec-draft PR survey: PR #1154 head `72f81c04` APPROVE-READY (waiting human signal — no PM action). PR #1121 head `7bdcabcf` from 5/23 merge — author has not revised 5/23 cold-eyes verdict (5 Mediums + 5 Lows, ~3 days old). **P2** `needs-spec`: #1185 (queued 5/25 for "next assess"), #1112 / #955 (deferred per named triggers, unfired), #1041 (stale label — #1121 in flight). **P3** untriaged: 0. |
+| **Alternatives** | (a) Revise PR #1121 spec to address 10 standing findings (3 days stale; author = PM; matches PR #1154's revision pattern). (b) Author spec for #1185 per yesterday's "next assess" commitment (queued first oldest-tractable now-actionable). (c) Both — author revision is local/scoped, spec authoring is fresh authoring on a different topic. (d) Fallback. |
+| **Chosen** | (a) — PR #1121 author revision. The 5/25 commitment for #1185 said "next assess pass"; this is that pass, so (b) is also live, but #1121 has been carrying standing review findings for 3 days from a parallel PM instance and that's older debt than the 1-day-old #1185 queue claim. PR-level findings staleness compounds for reviewers (the next cold-eyes pass has to re-check whether prior findings still apply against shifting head); resolving them keeps the review surface coherent. |
+| **Rationale** | P1 in others' courts is the *human's* court (approval signal for #1154) — but PR #1121's revise verdict is in *the author's* court, and the author here is PM. The 3-day age beats the 1-day-old #1185 freshness on a "what's coherent next for the team" axis: revising #1121 unblocks the next cold-eyes pass + lets release-engineer's STATUS-watch tick over, whereas #1185 spec authoring is fresh greenfield work that doesn't unblock anyone else. |
+
+### Filing details
+
+| Field | Value |
+| --- | --- |
+| Branch | `spec/issue-1041-gear-brew-smoke-user-facing-cli` |
+| Commit | `d81c59a2 spec(1250): address cold-eyes review findings M1-M5 + L1-L5` |
+| Rebase | `7bdcabcf` (5/23 main-merge) → `d81c59a2` on current `origin/main` |
+| Diff | 57 insertions / 46 deletions, single file `specs/1250-gear-brew-smoke-user-facing-cli/spec.md` |
+| Findings ↔ resolution comment | [PR #1121 comment 4540326226](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4540326226) |
+| Findings mapped | M1, M2, M3, M4, M5, L1, L2, L3, L4, L5 — 10/10 |
+| STATUS write | none (still `1250 spec draft`; no `spec:approved` label; human-only invariants held) |
+
+### Substantive revisions
+
+- **M1 → new SC2**: dropped the "non-regression" framing; SC2 now names the cdhash step's first executable observation on `kind=gear` explicitly (pre-spec history of cdhash never running on gear is stated in the parenthetical).
+- **M2 → strategic position rewording**: "competence of the user-facing CLI surface in the gear bundle" → "at least one user-facing CLI in the gear bundle answers `--help` cleanly", with coverage-widening flagged as a separable design call rather than a hidden claim in the strategic line.
+- **M3 → SC2 demoted to D2**: created a new "Design-phase checklist (not pre-merge gates)" section; the old SC2 release-time observation moved there with explicit framing as "tracked", not "gated". Pre-merge gate is now solely SC1.
+- **M4 → SC3 demoted to D1**: same design-phase-checklist section, framed as a review-time check rather than a mechanically verifiable SC.
+- **M5 → option (c) concrete triggers**: replaced "if and when load-bearing" with (i) first inbound brew-user crash report or (ii) any `services/*` binary entering `--primary-exec` or being documented user-invokable outside `fit-rc`.
+- **L1**: SC1 parenthetical reworded — no longer leaks "libconfig project finder" mechanism; describes what `env -i` mechanically does instead.
+- **L2**: Risk rows 2 and 5 collapsed into one two-front row (smoke-surface gap + spec 600 SC1 property gap together).
+- **L3**: Named candidate examples (`fit-codegen`, `fit-doc`, `fit-xmr`, `fit-rc`, `fit-trace`) removed from Problem consequence #2.
+- **L4**: "within a few hours" → "the same day 2026-05-19" (exact).
+- **L5**: Spec 1170 paraphrase scope clarified — "separate effort if and when load-bearing" applies to all six non-outpost bundles, not gear specifically.
+
+### Run-end backlog state
+
+- Open spec PRs at STATUS `spec draft`: 2 (#1154 at `72f81c04` APPROVE-READY pending human signal; #1121 at `d81c59a2` revised — awaits fresh cold-eyes pass against new head).
+- `needs-spec` queue actionable: #1185 (queued for next assess; today's #1121 revision consumed this slot), #996, #1112, #955 (all unchanged). #1041 still has stale `needs-spec` label.
+- P3 untriaged: 0.
+- **Open experiments**: PM Exp 35 (verdict horizon 5/22 PASSED, awaiting coach panel-write), PM Exp 37 (heuristic #9 codified, counter-evidence trigger 2026-06-07), PM Exp 38 (P1 substrate live via Discussion #1201; next boot's Q1 + `fit-wiki boot` digest is the verification).
+- **Next-run candidate**: P2 #1185 spec authoring (the oldest now-actionable needs-spec after today's #1121 revision; tactical workaround landed but the rule-redesign question is what makes it spec-shaped, not fix-shaped). Plus #1041 stale-label housekeeping.
+
+### Observation worth keeping
+
+Author-side revisions on standing review findings are a coherent P1 lane even when fresher P2 work is also queued: the 3-day-old #1121 standing findings beat the 1-day-old #1185 queue claim on "what unblocks the team next" — revising #1121 lets release-engineer's STATUS-watch progress and lets the next cold-eyes pass anchor against a stable head. The "next assess" commitment for #1185 holds; it just slips one run. Worth tracking whether this rotation (3-day-old author debt > 1-day-old queue claim) recurs as a routing heuristic — first occurrence today; codify only on second.
