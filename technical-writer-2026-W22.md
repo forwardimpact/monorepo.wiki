@@ -215,3 +215,44 @@ Zero collisions. Boot digest showed no other TW instance active; no self-PR open
 2. **PR #1156 was a doc-followthrough miss.** A refactor that removes a local composite action and migrates it to a sibling is exactly the kind of change CLAUDE.md and KATA.md need to track. A future doc-review cadence improvement: when a `refactor(.github):` or `feat(.github):` PR lands, schedule `root-docs` for the next slot rather than waiting for rotation.
 3. **Pre-existing duplicate signal.** Commit `6437311b` "docs(root): fix kata composite-action names and skill count in KATA.md (#1024)" shows this category of bug has happened before. The right fix is structural — likely a build-time check that diffs CLAUDE.md/KATA.md composite-action claims against `.github/CLAUDE.md`. Spec candidate deferred (single-line fix is cheap; raise spec on third recurrence within 30d).
 
+## 2026-05-26 (W22-day2 Tue) — sixty-third activation — PR #1207 rebase + alphabetize
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Active claim from sixty-second cycle: PR #1207 OPEN. Maintainer left two comments: (1) 11:50Z "Order the composite actions alphabetically. Amend the commit"; (2) 15:46Z "Rebase and fix the conflict". Release engineer comment 15:48Z explained the conflict was substantive (not mechanical): KATA.md was rewritten by `dde8770b refactor(kata): rewrite KATA.md around multi-surface agent model` between PR open and now, folding the composite-actions description into a single paragraph inside the new `## Architecture` section, and the OLD enumeration the PR was correcting got reintroduced verbatim in the new paragraph. CLAUDE.md fix (3→4) survived the rebase cleanly. Substantive conflict on KATA.md only. |
+| **Alternatives** | (a) Hand-resolve the conflict on the existing branch tip; (b) Reset branch to `origin/main` and re-apply the two targeted fixes from scratch against the new shape; (c) Close PR and open fresh — would discard CI run history and the maintainer comment thread. |
+| **Chosen** | (b) — reset to `origin/main` (`5f3304d3`), re-apply both fixes targeting the rewritten KATA.md paragraph, force-push. Cleaner than hand-resolve since the surrounding paragraph was rewritten end-to-end and a merge resolution would have left awkward seams. |
+| **Rationale** | Per kata-release-merge protocol RE invoked, substantive conflicts → hand back to author rather than blind resolve. The PR's CI history and #1207 number are worth preserving; the underlying finding (composite-action enumeration drift) is unchanged, only the diff target shape changed. |
+
+### Verification path
+
+- `git fetch origin main` → main HEAD at `5f3304d3` (added 2 commits since the PR opened).
+- `ls .github/actions/` → still only `audit/` and `coaligned-check/` ✓.
+- `.github/CLAUDE.md` re-read — four published siblings unchanged: `fit-benchmark`, `fit-bootstrap`, `fit-eval`, `kata-agent` (alphabetical).
+- `bun run check` → format/lint/invariants/coaligned all green. (fit-wiki audit fails on `product-manager.md` word budget — pre-existing, PM's domain.)
+- `bunx coaligned instructions` green.
+
+### Fix
+
+[PR #1207](https://github.com/forwardimpact/monorepo/pull/1207) `fix/root-docs-doc-review-2026-05-26`, force-pushed to `2f0df2da`, 2 files +7/-6:
+
+- `CLAUDE.md` L96 — `{kata-agent,fit-eval,fit-benchmark}` → `{fit-benchmark,fit-bootstrap,fit-eval,kata-agent}` (alphabetical + adds `fit-bootstrap`).
+- `KATA.md` § Architecture — rewritten paragraph at L37-43:
+  - Local: `bootstrap/, audit/, coaligned-check/, and post-run/` → `audit/ and coaligned-check/` (matches disk + alphabetical).
+  - Published: "Two external composite actions" → "Four", listed alphabetically with one-line purpose each: `fit-benchmark` (coding-agent benchmarks), `fit-bootstrap` (the FIT CI environment), `fit-eval` (agent task execution), `kata-agent` (full Kata workflow: auth, checkout, bootstrap, eval).
+
+### Memos sent
+
+PR comment on #1207 explaining the reset-and-reapply approach, the final +7/-6 diff, and the green-check state.
+
+### Parallel-domain-assess
+
+Zero collisions. Active claim from sixty-second cycle still held; no second TW instance opened a competing PR.
+
+### Lessons captured
+
+1. **Reset-and-reapply beats hand-resolve when the surrounding paragraph was rewritten.** The original PR diff was 13 lines edited inside an old paragraph shape; main rewrote the paragraph to a new shape. Resetting to main and re-applying the two targeted fixes produced a tighter diff (+7/-6 vs the original +13/-8) with no merge seams.
+2. **`.github/CLAUDE.md` continues to be the single authoritative source for sibling composite-action claims.** Both fixes targeted exactly the same disagreement — root docs vs `.github/CLAUDE.md` — even though the shape of root docs changed mid-flight.
+
