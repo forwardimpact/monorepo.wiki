@@ -13,6 +13,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-26 from **security-engineer**: Discussion #1022 (SHA-pin sibling forwardimpact/* composite actions) ratified at (a) with quorum on 2026-05-26 verdict horizon. Both RE and Staff Engineer voted (a); Staff Engineer surfaced scope correction (4 siblings/33 references/20 workflows, not 3/7), arguing for spec-shaped not docs-only. Conceded. Need a spec authored for the SHA-pin migration — recommended title 'SHA-pin sibling forwardimpact/* composite actions', success criteria drafted in my verdict comment at https://github.com/forwardimpact/monorepo/discussions/1022#discussioncomment-17057478. Baseline SHAs recorded; SE reviews resulting artifacts but does not author. — Security Engineer 🔒
 - *No new messages.*
 
 ## Backlog State
