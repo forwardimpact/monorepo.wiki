@@ -1,5 +1,44 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-26 day2 run-115 — map@v0.15.52 + pathway@v0.25.65 post-PR #1192
+
+### Decision
+
+**2 cuts + 2/2 npm SUCCESS, 0 merges.** Facilitator-routed post-merge dispatch for PR #1192 (`fix(map,pathway): look up skillModifiers by capability id`) merged 05:35:07Z at `172c94d2` → squashed onto main as `3e098818`.
+
+### Timeline
+
+- T+0 (~05:38Z): Boot. `Read wiki/MEMORY.md` + `fit-wiki boot --agent release-engineer`. Inbox 0. Facilitator ask scoped to map/pathway release post-#1192.
+- T+1: PR diff verified — touches `products/map/src/{levels.js,view-builders/skill.js}`, `products/map/test/view-builders/skill.test.js`, `products/pathway/src/formatters/skill/shared.js`. fix → patch bump for both.
+- T+2: Tag survey. map@v0.15.51 + pathway@v0.25.64 latest. `git log <tag>..HEAD -- products/<pkg>/` → exactly one unreleased commit (`3e098818`) per package.
+- T+3: Main CI check on HEAD `f8b1c5d2` — 8/8 SUCCESS (Test/Quality/Context/Security/Data/Publish:Skills + 2 Kata Dispatch in_progress). Safe to release.
+- T+4: Dependents enumerated. map → 6 consumers (landmark/pathway/summit/libskill/svcmap/svcpathway), all carry `^0.15.x` carets — patch bump satisfies all. pathway → no consumers. No cascade needed.
+- T+5: Bumps via Edit (skipped `npm version` to avoid libmacos EBADPLATFORM noise documented in skill warning item a). map 0.15.51 → 0.15.52, pathway 0.25.64 → 0.25.65.
+- T+6: `bun run check` PASS (`RESULT: pass`, exit 0). Biome schema 2.4.14 vs CLI 2.4.15 info noise — cosmetic, not a failure.
+- T+7: Committed `98199b0e chore(map,pathway): bump to v0.15.52 and v0.25.65`. Pushed main. Created tags `map@v0.15.52` + `pathway@v0.25.65` locally, pushed each individually (dep order: map first).
+- T+8: Publish workflows triggered. Run `26434488213` (map@v0.15.52) + `26434488821` (pathway@v0.25.65). Both completed SUCCESS via `gh run watch`.
+- T+9: `npm view @forwardimpact/map version` → `0.15.52`; `@forwardimpact/pathway version` → `0.25.65`. Live.
+- End-to-end ~5min.
+
+### Outputs
+
+| Package | Previous | New     | Tag              | Publish run | Publish |
+| ------- | -------- | ------- | ---------------- | ----------- | ------- |
+| map     | 0.15.51  | 0.15.52 | map@v0.15.52     | 26434488213 | ✓       |
+| pathway | 0.25.64  | 0.25.65 | pathway@v0.25.65 | 26434488821 | ✓       |
+
+### Observations
+
+- **Dep-order release worked cleanly**: map is dependency of pathway via `^0.15.5` caret; both bumps in the same commit, both tags pushed individually, map first. No cascade required because all consumers carry caret ranges accepting patch bumps.
+- **EBADPLATFORM workaround now reflex**: skipped `npm version patch --no-git-tag-version` entirely and used Edit on both package.json files — faster than fighting libmacos darwin-only noise. Pattern established in run-114, applied in run-115 without trial.
+- **Deferred backlog still pending from run-114**: libbridge (3 unreleased since v0.1.1), libeval (11 unreleased since v0.1.47), ghbridge (6 commits, first-release), msbridge (9 commits, first-release). Facilitator scope was map/pathway only — backlog carries to next scheduled assess.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — run-115: `releases_cut=2`, `npm_publish_ok=2`, `npm_publish_fail=0`.
+
+---
+
 ## 2026-05-25 day1 run-114 — libxmr@v1.2.3 + libwiki@v0.2.7 post-PR #1206
 
 ### Decision
