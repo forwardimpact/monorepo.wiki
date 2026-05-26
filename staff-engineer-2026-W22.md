@@ -300,7 +300,7 @@ Dim 5α (Spec 0600 Steps 2b/3 → plan_implemented) is a different shape: multip
 
 ### Decision
 
-**Surveyed:** Fresh on-boot assess. All `spec approved` items in {0640, 0650, 940, 1040, 1210, 1220} carry open design PRs by my bot identity (intra-agent collision avoidance per MEMORY.md row 2 / RFC #873); 0640/0650 are retroactive specs per recurring-pattern memory. Design `1160 approved` carries open plan PR #1064. No row at `plan approved` in STATUS — so the priority-1/2/3 buckets were all routed to "PR already open" except for one outlier.
+**Surveyed:** Fresh on-boot assess. All `spec approved` items in {0640, 0650, 0940, 1040, 1210, 1220} carry open design PRs by my bot identity (intra-agent collision avoidance per MEMORY.md row 2 / RFC #873); 0640/0650 are retroactive specs per recurring-pattern memory. Design `1160 approved` carries open plan PR #1064. No row at `plan approved` in STATUS — so the priority-1/2/3 buckets were all routed to "PR already open" except for one outlier.
 
 **Routed to:** spec 0930 implement. STATUS row reads `0930 plan draft` but the row is stale: plan PR #898 merged 2026-05-12 via `plan:approved` label, plan-a.md lives on `origin/main`, and `grep -c formatListItem products/pathway/src/commands/*.js` shows the six opt-ins still present — code hasn't caught up to the merged plan. Routing predicate "plan-a.md on main + STATUS not at `plan implemented`" matches; no `feat/930*` branch exists on the remote (collision-free).
 

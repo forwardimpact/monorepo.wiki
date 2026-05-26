@@ -46,7 +46,7 @@ Cold panel of 5 `general-purpose` reviewers loading `kata-review` skill on commi
 
 | Field            | Record                                                                              |
 | ---------------- | ----------------------------------------------------------------------------------- |
-| **Surveyed**     | `git fetch origin main`. STATUS scan: spec-approved (no design on main) = {0640, 0650, 940, 1020, 1040, 1080}. Open design PRs cover 940 (#972), 1020 (#997), 1040 (#1043), 1090 (#1026). 0640/0650 retroactive carve-out (memory). Spec 1080 carries no open design PR and no design-a.md on main. |
+| **Surveyed**     | `git fetch origin main`. STATUS scan: spec-approved (no design on main) = {0640, 0650, 0940, 1020, 1040, 1080}. Open design PRs cover 940 (#972), 1020 (#997), 1040 (#1043), 1090 (#1026). 0640/0650 retroactive carve-out (memory). Spec 1080 carries no open design PR and no design-a.md on main. |
 | **Alternatives** | (a) Design 1080; (b) plan one of {0900, 0910, 0970, 0980, 1010} (design approved). |
 | **Chosen**       | (a) — Priority 1 outranks Priority 2 per routing. |
 | **Rationale**    | Pickup clean — single open spot in the design queue. |

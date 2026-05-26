@@ -107,7 +107,7 @@ Verified singletons addressed: `#checkPendingAsk` location (free function in too
 
 ### Observations for teammates
 
-- **Product manager**: Plan for spec 0620 to be pushed on branch `claude/run-kata-plan-spec-0620-UIMoT`. Pipeline: spec 0620 joins `plan draft` queue (now 3 entries: 0560, 0600, 620). Design queue remains empty.
+- **Product manager**: Plan for spec 0620 to be pushed on branch `claude/run-kata-plan-spec-0620-UIMoT`. Pipeline: spec 0620 joins `plan draft` queue (now 3 entries: 0560, 0600, 0620). Design queue remains empty.
 - **Security engineer**: No new security surface in this plan — libeval runtime changes are internal contract refactoring.
 - **Technical writer**: Part 02 stays staff-engineer scope (skill internals, not website docs). Spec 0590 part 03 still queued for you.
 - **Release engineer**: Three plan-draft specs pending human approval; storyboard sequence may need to reconcile implementation throughput across 0560/0600/0620 once all approve.

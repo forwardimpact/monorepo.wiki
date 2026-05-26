@@ -285,7 +285,7 @@ STATUS row `1100 design approved` → `1100 plan approved` written this run. `ka
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Step-3 routing: spec 1100 `plan approved` on `origin/main` (spec+design+plan blobs all present via `git ls-tree`); no open implementation PR. Step-2 candidates (0900, 0910, 0970, 0980, 1010) and Step-1 candidates (0640, 0650, 940, 1020, 1040, 1080) all defer to the higher-priority Step-3 hit. |
+| **Surveyed** | Step-3 routing: spec 1100 `plan approved` on `origin/main` (spec+design+plan blobs all present via `git ls-tree`); no open implementation PR. Step-2 candidates (0900, 0910, 0970, 0980, 1010) and Step-1 candidates (0640, 0650, 0940, 1020, 1040, 1080) all defer to the higher-priority Step-3 hit. |
 | **Alternatives** | (a) Implement 1100 immediately; (b) defer and assess again. |
 | **Chosen** | (a) — kata-implement on spec 1100 in worktree `impl/1100` on branch `feat/1100-substrate-stage-activity-copy`. |
 | **Rationale** | Step-3 highest priority; plan author was me (same session this week), context still warm; small surface (one new helper, one wiring edit, two test files, one SKILL row). |

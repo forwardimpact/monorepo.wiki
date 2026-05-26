@@ -353,7 +353,7 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 ### Current condition (key numbers from metrics CSVs)
 
 - product-manager: open_issues=7 (**first-ever `X-Rule 1 (below LPL)`**, LPL=7.71 — process change confirmed; Experiment 7 sprint caused the shift); issues_needing_specs=4; open_prs=1 (#460 human hold)
-- staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (0550, 0570, 590 — highest ever)
+- staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (0550, 0570, 0590 — highest ever)
 - security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (app-security-libraries CLEAN, April 23); days_since_topic_audit=0; CVE-2026-41650 patched (PR #493); timing-safe HMAC fix (PR #494)
 - technical-writer: coverage=8/8 (saturated); days_since_review=0; days_since_oldest_review=12 (guides, new metric); wiki_summaries_fresh=6/6; PR #495 merged (4 accuracy errors in getting-started)
 - release-engineer: packages_with_unreleased_changes=0 (librpc@v0.1.94 released — security patch, 85.6 min SLA); open_prs_needing_rebase=1 (#460); formatting_regressions_fixed=1; April 22 spike=13 (confirmed special cause: dickolsson direct-to-main after PR #471 merged; human half unguarded)
@@ -383,7 +383,7 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 ### New flags raised
 
 1. **Human direct-to-main gap**: PR #471 (agent exit gate) was live when April 22 spike occurred. Human pushes bypass it. Branch protection required — May discussion with dickolsson.
-2. **Implementation backlog at 3**: 0550, 0570, 590 all at `plan approved`. Staff implementation sprint is the countermeasure. Highest ever.
+2. **Implementation backlog at 3**: 0550, 0570, 0590 all at `plan approved`. Staff implementation sprint is the countermeasure. Highest ever.
 3. **Spec 0560 human plan approval**: SE gate cleared; awaiting dickolsson approval of `plan draft`.
 4. **PR #460 active hold**: dickolsson reconsidering spec 0510 worktree isolation. Not a blocker; RE maintains rebase-and-green posture.
 5. **SE experiment discipline**: pre-registration before running (not retroactive) — self-corrected; noted for May.

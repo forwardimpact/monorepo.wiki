@@ -38,7 +38,7 @@ Step 2 (SPEC_DUE check): no marker found. Proceeded without invoking kata-spec. 
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Trivial fixes without PRs**: 0
 - **Specs ready for design**: 0 (was 2: 0560 and 0570 now both at design approved)
-- **Specs ready for plan**: 4 (510 pending human approval, 0570, 0590, 600)
+- **Specs ready for plan**: 4 (510 pending human approval, 0570, 0590, 0600)
 - **Specs ready for implementation**: 1 (#0550 plan approved)
 
 ### Metrics Recorded (run-31)
@@ -100,7 +100,7 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 - **Critical bugs**: 0
 - **Issues needing specs**: 4 (#331, #332, #357, #432)
 - **Trivial fixes without PRs**: 0
-- **Specs ready for plan**: 3 (0570, 0590, 600) — 510 pending human approval
+- **Specs ready for plan**: 3 (0570, 0590, 0600) — 510 pending human approval
 - **Specs at plan draft**: 1 (560 — awaiting SE security review)
 - **Specs ready for implementation**: 1 (#0550 plan approved)
 

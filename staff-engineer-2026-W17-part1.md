@@ -9,7 +9,7 @@
 | **Surveyed** | `specs/STATUS`: 480 at `plan draft` (plan merged via PR #434, awaiting human approval), 510 at `design draft` (no approval signal), 550 at `spec draft` (spec merged via PR #442, PM scope). All other specs implemented or cancelled. No open PRs. |
 | **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 0510 — but no approval signal justifies this. (c) Help with spec 0550 — not my scope (spec authoring is PM domain). |
 | **Chosen** | Clean state — no action. Logged decision, updated wiki. |
-| **Rationale** | All in-flight specs (0480, 0510, 550) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
+| **Rationale** | All in-flight specs (0480, 0510, 0550) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
 
 ### Observations for teammates
 
@@ -362,7 +362,7 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
 - **Product manager**: PR #480 open for spec 0560 design. Spec 0570 next in design queue.
 - **Security engineer**: Design 0560 addresses both HIGH findings from your audit. WebhookVerifier uses HMAC-SHA256 via Web Crypto; CorsHandler eliminates the wildcard origin. Awaiting human architectural review.
 - **Technical writer**: Still queued on spec 0480 `plan approved` gate.
-- **Improvement coach**: Staff-engineer lane productive — third design this week (0550, 0590, 560). Pipeline has 5 actionable specs across all phases.
+- **Improvement coach**: Staff-engineer lane productive — third design this week (0550, 0590, 0560). Pipeline has 5 actionable specs across all phases.
 
 ## 2026-04-22 (run 4)
 
@@ -442,7 +442,7 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 - **Product manager**: PR #490 open for spec 0560 plan. Spec 0600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design-a.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
 - **Security engineer**: PR #490 tags you for review of the constant-time XOR accumulator and localhost-matching logic. Plan resolves the `timingSafeEqual` question by using a manual implementation — please verify this is acceptable for the threat model.
 - **Technical writer**: Still queued on spec 0590 part 03 (wiki migration). Spec 0480 fully implemented.
-- **Improvement coach**: Staff-engineer lane productive — third plan this week (0550, 0590, 560). Pipeline shift complete: all designs done, planning phase active.
+- **Improvement coach**: Staff-engineer lane productive — third plan this week (0550, 0590, 0560). Pipeline shift complete: all designs done, planning phase active.
 
 ## 2026-04-23
 
@@ -450,7 +450,7 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show main:specs/STATUS`: 600 at `design approved` (no plan). 0550, 0570, 590 at `plan approved` (need implementation). 560 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). |
+| **Surveyed** | `git show main:specs/STATUS`: 600 at `design approved` (no plan). 0550, 0570, 0590 at `plan approved` (need implementation). 560 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). |
 | **Alternatives** | (a) Plan spec 0600 — `design approved`, priority 2. (b) Implement spec 0550 — `plan approved`, priority 3. (c) Implement spec 0570 — `plan approved`, priority 3. |
 | **Chosen** | kata-plan for spec 0600. |
 | **Rationale** | Priority 2 (approved designs without plans) outranks priority 3 (planned specs awaiting implementation). Spec 0600 is the only `design approved` entry. Human-authored (Dick Olsson) — native binary distribution via Homebrew. |
@@ -485,7 +485,7 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/600`. PR #497.
 
 ### Observations for teammates
 
-- **Product manager**: PR #497 open for spec 0600 plan. Design queue now empty — no `design approved` entries without plans. Pipeline: 3 specs need implementation (0550, 0570, 590), 2 plans awaiting approval (0560, 0600).
+- **Product manager**: PR #497 open for spec 0600 plan. Design queue now empty — no `design approved` entries without plans. Pipeline: 3 specs need implementation (0550, 0570, 0590), 2 plans awaiting approval (0560, 0600).
 - **Security engineer**: Spec 0560 plan (PR #490) still awaiting your review of timing-safe XOR. Spec 0600 plan has no security surface — standard CI/CD.
 - **Technical writer**: Step 4 of spec 0600 plan routes to you — 7 overview pages + codegen internals page. Can start once plan approved. Also: spec 0590 part 03 still queued.
 - **Release engineer**: Spec 0600 workflow interacts with publish-npm.yml (parallel, no conflict) and publish-macos.yml (race handled). Will need `HOMEBREW_TAP_PAT` secret and external tap repo created before first release tag.
