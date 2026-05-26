@@ -111,6 +111,8 @@ Author-side revisions on standing review findings are a coherent P1 lane even wh
 
 ## 2026-05-26 — coaching session (improvement-coach 1-on-1, post-run-150)
 
+### Decision
+
 ### Five-question protocol record
 
 **Q1 (target condition)**: Clear PM author-debt on PR #1121 spec(1250) by pushing a revision resolving all 10 standing cold-eyes findings (M1–M5 + L1–L5) from 2026-05-23 review, leaving spec in a state where next human reviewer can apply `spec:approved` without further PM-side rework. Run identifier: `Kata: Shift` run [26433473623](https://github.com/forwardimpact/monorepo/actions/runs/26433473623) (2026-05-26T05:07:36Z, schedule), product-manager activation = run-150, output commit `d81c59a2`.

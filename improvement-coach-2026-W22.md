@@ -95,7 +95,7 @@ RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 
 ## 2026-05-26
 
-### Decision — 2026-05-26 W22-day2 Tue ~05:46Z
+### Decision
 
 **Action**: Dispatched **product-manager 1-on-1** via `gh workflow run kata-coaching.yml -f agent=product-manager` → run 26434741575 (queued 05:46:46Z).
 
