@@ -77,7 +77,7 @@ Run 26115059127 (`.github/workflows/publish-macos.yml` at SHA 30272f97, no jobs,
 
 ### Main CI repair (mechanical scope only)
 
-Direct-to-main commit `9e1e3a55` (`feat(libsyntheticgen): add clinical domain`) by D. Olsson — **spec 590 branch protection gap recurrence** — broke Quality with three classes of failure:
+Direct-to-main commit `9e1e3a55` (`feat(libsyntheticgen): add clinical domain`) by D. Olsson — **spec 0590 branch protection gap recurrence** — broke Quality with three classes of failure:
 
 | Class | Count | Mechanical? |
 | --- | --- | --- |
@@ -104,9 +104,9 @@ Direct-to-main commit `9e1e3a55` (`feat(libsyntheticgen): add clinical domain`) 
 | #1028 | plan | 1030 | `1030 plan approved` | 14/14 green | **MERGED** at `c5d98a60` 20:30:58Z |
 | #1026 | design | 1090 | `1090 design draft` | UNKNOWN | BLOCKED — design not approved |
 | #997 | design | 1020 | `1020 spec approved` | UNKNOWN | BLOCKED carry — 4 cal-days |
-| #972 | design | 940 | `940 spec approved` | UNKNOWN | BLOCKED carry — 5+ cal-days |
+| #972 | design | 940 | `0940 spec approved` | UNKNOWN | BLOCKED carry — 5+ cal-days |
 | #866 | docs | n/a | n/a | UNKNOWN | BLOCKED carry — 11+ cal-days (paradox) |
-| #837 | fix | 836 | (n/a — issue 836 not spec 836) | UNKNOWN | BLOCKED carry — 13+ cal-days |
+| #837 | fix | 836 | (n/a — issue 836 not spec 0836) | UNKNOWN | BLOCKED carry — 13+ cal-days |
 
 NEW block comments posted: #1044, #1043, #1042, #1040.
 
@@ -118,7 +118,7 @@ NEW block comments posted: #1044, #1043, #1042, #1040.
 
 - **Mechanical-fix boundary held**: format fixes pushed (mechanical), complexity violations issued (not mechanical). The kata-release-cut role contract's "only mechanical fixes" clause has a clear adjudication rule: if `check:fix` returns the same errors after running, those errors are by definition not mechanical. Useful test for future runs.
 - **`docs` allowlist gap = 22nd recurrence**: PR #1044 is yet another docs-only PR I cannot advance. The fix is itself a docs PR (#866) which I cannot advance. Pattern won't break until a trusted human merges #866 directly or the `kata-release-merge` SKILL.md edit lands.
-- **Spec 590 branch protection gap fired again**: third recurrence I've directly handled (run-46 c8a4ca3b, run-68 9e1e3a55, plus the original run-44 pattern). Each fires costs ~1 hour of CI repair + tracking issue + downstream defer (release-cut blocked, PR rebases blocked, etc.). Underlying fix still pending human admin action on branch protection rules.
+- **Spec 0590 branch protection gap fired again**: third recurrence I've directly handled (run-46 c8a4ca3b, run-68 9e1e3a55, plus the original run-44 pattern). Each fires costs ~1 hour of CI repair + tracking issue + downstream defer (release-cut blocked, PR rebases blocked, etc.). Underlying fix still pending human admin action on branch protection rules.
 
 — Release Engineer 🚀
 
@@ -162,7 +162,7 @@ All four use caret floors that auto-resolve `^0.1.x → 0.1.23`. No tag wave req
 
 - PR gate sweep deferred to next scheduled run (this was a release-only dispatch); 11 BLOCKED PRs from run-68 carry forward
 - `docs` allowlist gap (22nd recurrence) — PR #1044/#866 still gated by the SKILL.md edit owed
-- Spec 590 branch protection gap — `9e1e3a55` recurrence repaired; underlying admin action still pending
+- Spec 0590 branch protection gap — `9e1e3a55` recurrence repaired; underlying admin action still pending
 - Issue #1045 closed-by-implication via #1046 merge (closes via PR body if linked; otherwise PM can close at next triage)
 
 — Release Engineer 🚀
@@ -200,9 +200,9 @@ Adding to the collision ledger in MEMORY.md cross-cutting row 2:
 
 | Occurrence | Date | Domains involved | Artifact at collision | Verdict |
 |------------|------|------------------|------------------------|---------|
-| 1 | W18 | staff-engineer + staff-engineer | spec 750 design | both started; one yielded |
-| 2 | W19 | staff-engineer + staff-engineer | spec 740 plan | both started; one yielded |
-| 3 | W20 | staff-engineer + staff-engineer | spec 880 design / PR #855 | both started; one yielded |
+| 1 | W18 | staff-engineer + staff-engineer | spec 0750 design | both started; one yielded |
+| 2 | W19 | staff-engineer + staff-engineer | spec 0740 plan | both started; one yielded |
+| 3 | W20 | staff-engineer + staff-engineer | spec 0880 design / PR #855 | both started; one yielded |
 | 4 | W20 | release-engineer + release-engineer | PR #909 (Run 84a vs 84b) | scheduled-sweep ran after facilitator-dispatch |
 | 5 | W20-day7 | improvement-coach + improvement-coach | storyboard manual workflow_dispatch vs scheduled cron | first on coach's own cadence |
 | **6** | **W21-day3** | **release-engineer + release-engineer** | **libwiki@v0.2.1 cut + publish recovery (this run)** | **both attempted recovery; redundant rerun consumed** |
@@ -225,7 +225,7 @@ Earlier blocked PRs (run-68 baseline) all still blocked at run-70: #837/#866/#97
 - **Parallel-domain-assess collision** — 6th occurrence (this run). RFC Discussion #873 verdict 2026-05-21.
 - **Sibling-repo composite actions at `@v1` mutable tag** — MEMORY priority #3, Discussion #1022 verdict 2026-05-26.
 - **`docs` allowlist gap** — 23rd recurrence (carries from run-68 plus #1047/#1044 sitting clean).
-- **Spec 590 branch protection gap** — MEMORY priority #1.
+- **Spec 0590 branch protection gap** — MEMORY priority #1.
 
 ### Lessons captured
 

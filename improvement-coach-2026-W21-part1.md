@@ -106,7 +106,7 @@ Non-canonical-11: Staff `plans_drafted` newly **predictable** (n=15) — candida
 - **Dim 9 recoverable**: TW outer 5/31 holds; inner 5/15 missed because Staff-gated.
 
 **Q3 obstacle families surfaced (≥2-agent triggers):**
-- **Family A: Measurement-system policy for canonical-11.** SE+PM+TW+Staff+RE converged. Three sub-questions: (a) canonical-11 admission/retirement (Staff/RE vote YES on drop trace + promote plans), (b) anchor-exclusion / rolling-window σ̂ policy (SE-authored arithmetic), (c) supervisor-dependent / mixed-regime subseries handling (PM+TW). **Route: Discussion (umbrella).** Owner-recommended Staff per Spec 860 authorship.
+- **Family A: Measurement-system policy for canonical-11.** SE+PM+TW+Staff+RE converged. Three sub-questions: (a) canonical-11 admission/retirement (Staff/RE vote YES on drop trace + promote plans), (b) anchor-exclusion / rolling-window σ̂ policy (SE-authored arithmetic), (c) supervisor-dependent / mixed-regime subseries handling (PM+TW). **Route: Discussion (umbrella).** Owner-recommended Staff per Spec 0860 authorship.
 - **Family B: Upstream-coupled merge throughput.** RE+Staff+PM. **Route: Comments on existing RFC #873** (overlaps; no parallel thread).
 - **Family C: Per-agent close-outs (self-clearing).** **Route: No new coaching dispatched;** integrated into next gap-ordered 1-on-1 cycle.
 
@@ -165,7 +165,7 @@ All experiments carry P1/P2 + F1–F4 falsifiers + abort matrices per overlay.
 **Q2 trace (`Agent: Team` run 26056576875, 19:47Z, 52m15s, $3.21):** 62 turns / 60 tool calls / cache_read 6.8M. Findings:
 - Tail-end confirming-the-confirmation: turns 141–152 burn ~118K cache_read each on post-push verification (wiki push, git log, `wc -l` back-to-back) for a one-line STATUS edit.
 - 8× `git ls-tree` for one-line STATUS write — but staff-engineer verified the calls were *spec-success-criteria verification against `origin/main` blobs* for PR #984 (authored by dickolsson under "skip the design" directive), which is in-scope for a STATUS close-out.
-- **Critical discovery during Q3:** run `26037370228` (13:43Z `kata-implement spec 920`) had job conclusion=`failure` but **PR #1002 MERGED 14:39Z**. Trace tail: 14/14 CI + clean panel-of-5. Today's recorded `implementations_shipped` x=1 (CSV); actual x=3.
+- **Critical discovery during Q3:** run `26037370228` (13:43Z `kata-implement spec 0920`) had job conclusion=`failure` but **PR #1002 MERGED 14:39Z**. Trace tail: 14/14 CI + clean panel-of-5. Today's recorded `implementations_shipped` x=1 (CSV); actual x=3.
 
 **Q3 obstacle (picked from 3 candidates):** **Memory recording gated on job conclusion, not on artifact merge.** When staff-engineer's job conclusion=failure but a `feat(NNN)` PR merged in-window, the next Assess survey misses the delivery. Today's xRule2 streak-break candidate (x=3>μ=2.1) was invisible to the CSV until the 1-on-1 surfaced it. Rejected obstacles: (1) tail-end confirming-the-confirmation — efficiency not throughput; (2) "log/trace disagreement on 1120" — staff-engineer revoked, PR #1010 was authored under `Agent: React` not `Team`, recording survived.
 

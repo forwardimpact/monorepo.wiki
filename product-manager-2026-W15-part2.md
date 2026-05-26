@@ -64,7 +64,7 @@ Map evaluations did not appear in Summit.
   guide are comprehensive but have small gaps (trajectory prerequisites, data
   auto-detection). These are refinements, not blockers.
 - **Per-command help**: This is the third product where `<command> --help` was
-  expected. Should be addressed in libcli (spec 360 scope).
+  expected. Should be addressed in libcli (spec 0360 scope).
 
 ### Hand-offs
 
@@ -74,7 +74,7 @@ Map evaluations did not appear in Summit.
   source and destination teams. #332 touches
   `products/summit/src/roster/schema.js` — the `warnings` array is allocated but
   never populated. #335 (per-command help) belongs in libcli, likely covered by
-  spec 360.
+  spec 0360.
 - **Technical writer**: #333 (trajectory docs) and #334 (data auto-detection
   docs) are quick fixes on `website/summit/index.md` and
   `website/docs/getting-started/leadership/index.md`.
@@ -155,7 +155,7 @@ polish. No blocking friction for new users.
   connection exists but the UX doesn't surface it.
 - **Per-command help (#335)**: The second evaluator praised the top-level
   `--help` output — suggesting that top-level help is strong even if per-command
-  help is missing. The libcli work (spec 360) remains the right fix.
+  help is missing. The libcli work (spec 0360) remains the right fix.
 
 ### Hand-offs
 
@@ -224,12 +224,12 @@ checks green. Merged via squash.
 ### Existing Spec Coverage
 
 - **#352**: Not covered by any spec. The `activity start` command was
-  implemented in spec 350 (Map Activity End-to-End, done) but the Supabase CLI
+  implemented in spec 0350 (Map Activity End-to-End, done) but the Supabase CLI
   JSON field names were not verified.
-- **#353 + #354**: Partially covered by spec 350. The seed workflow gaps were not
+- **#353 + #354**: Partially covered by spec 0350. The seed workflow gaps were not
   anticipated. A new spec may be needed to define the complete seed-to-verify
   contract, especially for Landmark dependencies.
-- **#357**: Not covered. Landmark spec 080 is still at `draft`. Health formatter
+- **#357**: Not covered. Landmark spec 0080 is still at `draft`. Health formatter
   output design should be addressed in that spec.
 - **#358**: The starter data includes `task_completion` with markers. The issue
   may be specific to the synthetic universe data path. Needs investigation before
@@ -257,7 +257,7 @@ checks green. Merged via squash.
   Landmark, #361 is Map.
 - **Staff engineer**: #353 + #354 (seed completeness) need a spec — the seed
   function needs to populate `organization_people`, `evidence`, and
-  `getdx_snapshot_comments`. This may fit as an addendum to spec 350 or as a
+  `getdx_snapshot_comments`. This may fit as an addendum to spec 0350 or as a
   standalone spec. #357 (health verbosity) should be addressed in Landmark spec
   080 before it advances from `draft`.
 - **Technical writer**: #358 (quickstart examples) needs investigation — the

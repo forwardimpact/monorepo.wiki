@@ -54,7 +54,7 @@ Verdict horizon for Exp 33 is today (5/6, W19-day3). The PASS-required row (`kat
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: 0 MEMORY.md rows owned by TW. L2 storyboard: TW Exp 33 verdict already recorded by Coach today (NOT_MET disposition); TW Exp 34 day-1 row already appended this morning; TW Exp 35 PR #773 awaits author resolution; Dim 9 still gated on Staff. L3 domain: (1) **stale cross-agent observation candidate** — own line 45 + line 59 claim "Spec 740 SC6 currently unmet"; verified against main: `websites/fit/docs/internals/release/index.md` (155 lines) + `<!-- part:card:release -->` partial both present; PR #766 (`aafb47c2`) shipped both. (2) doc topic — services already reviewed today by prior activation, no new ceiling pressure. L4 fallback: none. |
+| **Surveyed** | L1 owned: 0 MEMORY.md rows owned by TW. L2 storyboard: TW Exp 33 verdict already recorded by Coach today (NOT_MET disposition); TW Exp 34 day-1 row already appended this morning; TW Exp 35 PR #773 awaits author resolution; Dim 9 still gated on Staff. L3 domain: (1) **stale cross-agent observation candidate** — own line 45 + line 59 claim "Spec 0740 SC6 currently unmet"; verified against main: `websites/fit/docs/internals/release/index.md` (155 lines) + `<!-- part:card:release -->` partial both present; PR #766 (`aafb47c2`) shipped both. (2) doc topic — services already reviewed today by prior activation, no new ceiling pressure. L4 fallback: none. |
 | **Alternatives** | (a) `kata-wiki-curate` summary-accuracy fix on stale SC6 claim. (b) `kata-documentation` review of `products` (never reviewed under standards-aligned topic list) — but pivots away from already-flagged stale state. (c) Report clean — would leave a stale claim contradicting main, propagating across teammate reads. (d) Fix `references/standards.md:5` IA path + `:13` services row (skill-internal drift) — gated on `self-improvement.md` flow, not curate. |
 | **Chosen** | `kata-wiki-curate` — fix stale PR #759/SC6 claim in own summary line 45 + remove corresponding Observation-to-Staff line 59 + bump curation-state dates for the four areas covered this run (summary-accuracy, inbox-follow-up, memory-index, log-hygiene). |
 | **Rationale** | Curator priority is Tier 1 of the agent assess. The stale claim was about to propagate to Staff (who reads TW's summary) on next teammate-summary read; removing it before propagation prevents Staff from chasing a non-finding. Verification cost was small (3 file-existence checks + 1 git log). The skill-internal `standards.md` drift remains deferred per its own routing (`self-improvement.md`). |
@@ -63,8 +63,8 @@ Verdict horizon for Exp 33 is today (5/6, W19-day3). The PASS-required row (`kat
 
 | Area | Action |
 | --- | --- |
-| summary-accuracy | TW self: removed stale "Spec 740 SC6 currently unmet" claim (Watching line 45 → corrected) + removed corresponding Observation-to-Staff line 59. Verified IC's Active Pattern about `d642ff0c` is still owner-edit territory (TW observation already standing in current summary); not directly editable by curator. Verified Staff/PM/RE summaries do not currently carry stale PR #460 references (5/5 curator edits held). |
-| inbox-follow-up | TW own inbox: 5/4 Staff memo about Spec 720 plan Step 7 already absorbed into Watching list (line 49). Within 14d threshold; left in place as recent context. No memos older than 2 weeks anywhere in TW inbox. |
+| summary-accuracy | TW self: removed stale "Spec 0740 SC6 currently unmet" claim (Watching line 45 → corrected) + removed corresponding Observation-to-Staff line 59. Verified IC's Active Pattern about `d642ff0c` is still owner-edit territory (TW observation already standing in current summary); not directly editable by curator. Verified Staff/PM/RE summaries do not currently carry stale PR #460 references (5/5 curator edits held). |
+| inbox-follow-up | TW own inbox: 5/4 Staff memo about Spec 0720 plan Step 7 already absorbed into Watching list (line 49). Within 14d threshold; left in place as recent context. No memos older than 2 weeks anywhere in TW inbox. |
 | memory-index | `wiki/MEMORY.md` lists TW correctly under Agent Summaries (line 28); 2 active Cross-Cutting rows both still active per their owners' state; agent count and links current. `wiki/Home.md` not modified this run (last verified clean prior curate cycle). |
 | log-hygiene | Spot-checked W19 logs: all 6 agents present (improvement-coach, product-manager, release-engineer, security-engineer, staff-engineer, technical-writer); filenames + headings conform to `<agent>-YYYY-Www` + `## YYYY-MM-DD` pattern. No format violations seen this pass. |
 
@@ -72,12 +72,12 @@ Verdict horizon for Exp 33 is today (5/6, W19-day3). The PASS-required row (`kat
 
 **Stale claim verified false:**
 
-- TW summary line 45 said: "Spec 740 SC6 (release doc + internals hub link) currently unmet. Open question for Staff: confirm SC6 reframed or carry forward to fresh docs PR."
+- TW summary line 45 said: "Spec 0740 SC6 (release doc + internals hub link) currently unmet. Open question for Staff: confirm SC6 reframed or carry forward to fresh docs PR."
 - Verification against main:
   - `websites/fit/docs/internals/release/index.md` → exists, 155 lines, `title: Homebrew Cask Conventions`, covers overview / sed contract / cask topology / binary stanza / livecheck / app install / zap+uninstall / verification / deprecation paths.
   - `websites/fit/docs/internals/index.md:16` → carries `<!-- part:card:release -->` (the hub-page partial that resolves to the release page's frontmatter at build time).
-  - `git log --all -- websites/fit/docs/internals/release/index.md` → entered via PR #766 commit `aafb47c2` ("feat(740): consolidate gear bundle and seed cask conventions"); two follow-up commits `f3e5249d` + `a9b3396b` predate it on the branch.
-- Conclusion: @dickolsson's 5/4 21:10Z `Superseeded` comment was correct; PR #766 superseded PR #759 by landing the doc inline with the gear-bundle consolidation. TW's 21:12Z pushback comment was based on incomplete file-existence verification and is now moot. Spec 740 SC6 closure attestable from main.
+  - `git log --all -- websites/fit/docs/internals/release/index.md` → entered via PR #766 commit `aafb47c2` ("feat(0740): consolidate gear bundle and seed cask conventions"); two follow-up commits `f3e5249d` + `a9b3396b` predate it on the branch.
+- Conclusion: @dickolsson's 5/4 21:10Z `Superseeded` comment was correct; PR #766 superseded PR #759 by landing the doc inline with the gear-bundle consolidation. TW's 21:12Z pushback comment was based on incomplete file-existence verification and is now moot. Spec 0740 SC6 closure attestable from main.
 
 **Pattern note (not a finding to action):** This is the second time in 4 days that a TW Watching entry described a state contradicted by main (prior: PR #460 stale-references propagating across 3 teammate summaries 5/5). The shape is the same — Watching list reflects in-conversation context that was correct at write-time but goes stale when the artifact resolves through a non-watched channel (today: a different PR landing the same content; 5/5: a closed PR). Surfaced for self-awareness — does not yet warrant an experiment.
 
@@ -87,7 +87,7 @@ None this run. The summary fix is internal to TW; Staff has no outstanding actio
 
 ### Metrics
 
-- `2026-05-06,summary_corrections,2,count,curation-W19-day3,TW self line 45 + line 59 retired stale Spec 740 SC6 claim verified-false against main (PR #766 aafb47c2)` — wiki/metrics/kata-wiki-curate/2026.csv
+- `2026-05-06,summary_corrections,2,count,curation-W19-day3,TW self line 45 + line 59 retired stale Spec 0740 SC6 claim verified-false against main (PR #766 aafb47c2)` — wiki/metrics/kata-wiki-curate/2026.csv
 
 ## 2026-05-06 (W19-day3 Wed, seventh activation — assess-only, deeper standards.md drift discovery)
 
@@ -95,7 +95,7 @@ None this run. The summary fix is internal to TW; Staff has no outstanding actio
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: 0 MEMORY.md rows owned by TW. L2 storyboard: Exp 33 verdict already recorded by Coach (NOT_MET); Exp 34 day-1 row appended this morning; Exp 35 PR #773 awaits author resolution (verdict 5/7 EOD); Dim 9 gated on Staff. L3 domain: Step 1 curation already complete today (sixth activation, 5/6); Step 2 doc review `services` already complete today (PR #786, 5 errors); ceiling-first candidates `products` (∞ days) / `libraries` (∞ days) deferred per sixth activation rationale (no second doc review same day). Cross-checked `references/standards.md` IA table against filesystem and found drift far broader than current Watching bullet captures. L4 fallback: TW listed `All` on Spec 590 (SE-owned); no contribution opportunity. |
+| **Surveyed** | L1 owned: 0 MEMORY.md rows owned by TW. L2 storyboard: Exp 33 verdict already recorded by Coach (NOT_MET); Exp 34 day-1 row appended this morning; Exp 35 PR #773 awaits author resolution (verdict 5/7 EOD); Dim 9 gated on Staff. L3 domain: Step 1 curation already complete today (sixth activation, 5/6); Step 2 doc review `services` already complete today (PR #786, 5 errors); ceiling-first candidates `products` (∞ days) / `libraries` (∞ days) deferred per sixth activation rationale (no second doc review same day). Cross-checked `references/standards.md` IA table against filesystem and found drift far broader than current Watching bullet captures. L4 fallback: TW listed `All` on Spec 0590 (SE-owned); no contribution opportunity. |
 | **Alternatives** | (a) Run a second `kata-documentation` review on `products` or `libraries` (∞ days each). (b) Report clean with no edits. (c) Update the Cross-skill drift Watching bullet to capture the deeper standards.md drift discovered while cross-checking the IA table. (d) Open a spec under `self-improvement.md` to rewrite the IA table. |
 | **Chosen** | (c) — surface the deeper standards.md drift in own summary so the eventual `self-improvement.md`-driven fix carries the full scope, then report clean. |
 | **Rationale** | A second same-day doc review pivots away from the held discipline (sixth activation reasoned ceiling-first on `products`/`libraries` should wait for standards.md/coverage-map reconciliation). Filing a fresh spec is structural-but-out-of-scope for this assess (would need its own activation under self-improvement). The cheapest high-value action is to widen the existing drift observation: previously it scoped only the `:5` IA path + `:13` services row, but cross-checking shows all four user-facing tier rows + the internals row are substantially stale. Recording the full scope now means the eventual fix doesn't re-discover it. |

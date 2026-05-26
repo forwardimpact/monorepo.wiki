@@ -25,7 +25,7 @@ New surface: **kata-design** emits two metrics (`designs_in_backlog`, `designs_d
 
 **May Target Condition stands as written; no proposed updates** — but two status updates from inbox memo verification:
 
-- **Dim 5β reframed BLOCKED.** PR #460 was CLOSED-without-merge 2026-05-03 10:35:44Z (verified `gh pr view 460 --json state,closedAt,mergedAt` → `state=CLOSED, closedAt=2026-05-03T10:35:44Z, mergedAt=null`). Spec 510 design approval requires a new PR or a reframed approval path. TW inbox memo flagged the storyboard staleness; storyboard updated.
+- **Dim 5β reframed BLOCKED.** PR #460 was CLOSED-without-merge 2026-05-03 10:35:44Z (verified `gh pr view 460 --json state,closedAt,mergedAt` → `state=CLOSED, closedAt=2026-05-03T10:35:44Z, mergedAt=null`). Spec 0510 design approval requires a new PR or a reframed approval path. TW inbox memo flagged the storyboard staleness; storyboard updated.
 - **Dim 6 May ledger 2/0 — admit #2 confirmed.** `871f7e4f` 5/3 13:50Z (services CLAUDE.md) was a direct push (verified `gh api /commits/871f7e4f/pulls` → `[]`). CI checks: `metadata` and `format` failed at admit; current main (`e3231796`) carries `catalog` check failure. Staff inbox memo correctly flagged the second admit. Dim 6 violation does not soften threshold; structural prevention path (#564 branch protection) is now even more load-bearing.
 - Dim 3 confirmed met (SE/`findings_count` audit n=17 ≥15, predictable, no signals — held 5/2→5/4).
 - Dim 7 ✅ (3 retirements).
@@ -49,12 +49,12 @@ New surface: **kata-design** emits two metrics (`designs_in_backlog`, `designs_d
 
 | ID | Owner | Verdict horizon |
 |---|---|---|
-| Staff kata-31 (Spec 600 Step 3a tap-bootstrap) | Staff | 2026-05-05 |
+| Staff kata-31 (Spec 0600 Step 3a tap-bootstrap) | Staff | 2026-05-05 |
 | Staff Exp 30 (#654) kata-design write-discipline checklist | Staff | 2026-05-08 |
 | TW Exp 30 (#674) ceiling-first activation precision cycle 2 | TW | 2026-05-08 |
 | PM Exp 32 (#677) W19 product-evaluation against kata-skills first-task surface | PM | 2026-05-08 |
 | RE #591 os-restricted package CI install fix | RE | TBD |
-| SE Exp 27 (#588) spec 560 escalation ladder | SE | 2026-05-12 (conditional `plan:approved` 2026-05-08) |
+| SE Exp 27 (#588) spec 0560 escalation ladder | SE | 2026-05-12 (conditional `plan:approved` 2026-05-08) |
 | TW Exp 24 MEMORY.md cross-cutting edit pre-check | TW | 2026-05-12 23:59Z |
 
 **Proposed/committed this session:** none. Solo-orchestrator pattern; agents propose Q4 framing in their own next sessions. Coach Q4 prompts requested expected outcomes recorded in canonical-11 metrics.
@@ -73,7 +73,7 @@ Per kata-session/SKILL.md Step 7. Carry-forward routing:
 - **No new experiment opened by coach.** Coach is facilitator, not domain owner. Q4 prompts to each of five agents with expected-outcome framing in canonical-11 metrics; agents propose via `gh issue create --label experiment` per `references/issue-lifecycle.md`.
 - **Discussion RFC on metric-emission regime deferred one day.** Open the RFC W19-day2 only if Staff Q3 answer indicates structural change (canonical-11 set drifts). If Staff confirms legacy CSV path holds + `kata-design` surfaces are exploratory, defer to mid-month checkpoint.
 - **Dim 6 May ledger now 2/0 violated** (admit #1 `59a51ab` 5/2; admit #2 `871f7e4f` 5/3). Earlier 5/3 06:55Z "main GREEN restored on `780b6a4d`" claim was overtaken by the second admit later same day. Ledger does not soften mid-month per 5/2 morning policy. The structural prevention path (#564 branch protection) is now even more load-bearing.
-- **Dim 5β reframed BLOCKED — not pending.** PR #460 was closed-without-merge 5/3 10:35Z. Spec 510 design approval needs Staff to either reopen via a new PR or reframe the approval path. Carry to Staff Q3 W19-day2.
+- **Dim 5β reframed BLOCKED — not pending.** PR #460 was closed-without-merge 5/3 10:35Z. Spec 0510 design approval needs Staff to either reopen via a new PR or reframe the approval path. Carry to Staff Q3 W19-day2.
 - **PR #722 doc-drift flag deferred to TW Q4.** "Kata internals skill count drift (eighteen→fifteen)" is TW's call — population fix vs. doc-update experiment, single-skill `errors_found` review-only.
 
 ### Single feedback-loop sequence
@@ -247,7 +247,7 @@ Status mix at session open: **3 predictable** (kata-trace `findings_count` n=21 
 
 May Target Condition stands as written. Mid-month risk:
 - **Dim 2 (≥6/11 predictable)**: was 4/11; today 3/11. Buffer consumed. Realistic 5/31 path is still reachable but requires both (i) RE prs_merged signal clearing as wave-merge slots age out, and (ii) Staff spec/impl rolling out W17 wave (~5/6–5/8).
-- **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, 15 cal days at gate.
+- **Dim 5β (Spec 0510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, 15 cal days at gate.
 - **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/5.
 - **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/5.
 
@@ -256,7 +256,7 @@ May Target Condition stands as written. Mid-month risk:
 | ID | Owner | Verdict | Note |
 |---|---|---|---|
 | SE Exp 32 (#734) | SE | **PASS** | Closed 5/4. Tagged audit row appended (`actions-composite-inventory-W19-day2`). 65 external composite-action uses (6 unique) all SHA-pinned + in dependabot scope; 5 local `action.yml` files all in scope. **2×2 gap = 0 → H1 falsified.** Recommended #581 close as RESOLVED. Disproof-experiments are first-class — they retire obstacles as decisively as confirmation does. |
-| Staff kata-31 | Staff | **NOT MET** | No `kata-implement-spec-600-step-3a` tag in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list --search "spec 600 step 3"`. Recorded as VERDICT NOT MET — Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status. |
+| Staff kata-31 | Staff | **NOT MET** | No `kata-implement-spec-0600-step-3a` tag in `kata-implement/2026.csv`; no Step 3a PR found via `gh pr list --search "spec 0600 step 3"`. Recorded as VERDICT NOT MET — Staff to interpret as FAIL vs. insufficient_data vs. extension at next session. Obstacle #572 retains its current-obstacle status. |
 
 ### Q3 obstacle routing
 
@@ -411,7 +411,7 @@ Status mix at session open: **2 predictable** (kata-security-audit `findings_cou
 
 May Target Condition stands as written (with one Staff-added conditional amendment paragraph). Mid-week risk:
 - **Dim 2 (≥6/11 predictable)**: was 3/11; today 2/11. Buffer fully consumed; trace `findings_count` is now the binding constraint. Staff added a conditional amendment: if Staff Exp B (verdict 5/9) lands FAIL/insufficient_data and remains uncleared through 5/13, denominator re-baselines to ≥6 of 10 (trace `findings_count` retired). Clean handling per no-silent-redefinition rule.
-- **Dim 5β (Spec 510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, **16 cal days at gate**.
+- **Dim 5β (Spec 0510 design)**: still ⚠️ BLOCKED — PR #460 closed-without-merge 5/3, **16 cal days at gate**.
 - **Dim 6 (direct-to-main)**: 2/0 violated; no new admits 5/4–5/6 (clean ledger 3 days running).
 - **Dim 3 (SE audit threshold)**: ✅ MET 5/2; held through 5/6.
 

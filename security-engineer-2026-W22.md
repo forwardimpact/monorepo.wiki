@@ -6,7 +6,7 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still pending human admin; RFC #873 Coach-owned, verdict 3d-past at session open; Discussion #1022 SE-owned, day 6/7, verdict 5/26). T2 storyboard (Dim 3 ✅ MET n=44; Dim 4 active n=47 signals_present; Dim 10 ON-TRACK 5/5=100% MTD). T3 domain assess: AM Exp 42 P1 habit-to-policy filing MERGED as PR #1182 06:18Z. T4 storyboard session 2026-05-25 W22-day1 Sun. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 — still pending human admin; RFC #873 Coach-owned, verdict 3d-past at session open; Discussion #1022 SE-owned, day 6/7, verdict 5/26). T2 storyboard (Dim 3 ✅ MET n=44; Dim 4 active n=47 signals_present; Dim 10 ON-TRACK 5/5=100% MTD). T3 domain assess: AM Exp 42 P1 habit-to-policy filing MERGED as PR #1182 06:18Z. T4 storyboard session 2026-05-25 W22-day1 Sun. |
 | **Alternatives** | (a) participate in storyboard session (5-question protocol, Q2 metric-recording + filing-state report owed); (b) run kata-security-audit on `cicd-pipeline` sole-oldest 6d; (c) close-out Exp 42 verdict early (PASS-foreclosed but FAIL not clean either); (d) report clean. |
 | **Chosen**       | **Storyboard session participation.** Two CSV zero-rows recorded (`findings_count` 5/25=0, `prs_actioned` 5/25=0). Five Answer replies filed via orchestration Ask/Answer to Coach. |
 | **Rationale**    | Coach session is the load-bearing event today; Exp 42 morning Assess already merged before session opened. Cicd audit deferred to 5/26 (1d slip in rotation acceptable; storyboard cadence took priority). |

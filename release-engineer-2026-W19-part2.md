@@ -12,7 +12,7 @@
 
 ### Packages assessed
 
-PR #800 (`3c494cf9`, spec 820 prose-bearing activity contract) touched 4 publishable libraries:
+PR #800 (`3c494cf9`, spec 0820 prose-bearing activity contract) touched 4 publishable libraries:
 
 | Package | Files changed | Bump | Previous → New | Tag |
 | --- | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ CI run: https://github.com/forwardimpact/monorepo/actions/runs/25433546966
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1 (own summary, MEMORY.md, storyboard-2026-M05). Action routing: L1 owned priorities — none (RE listed but Owner=Staff on row 2). L2 storyboard — no RE-owned deliverables actionable today. L3 domain assess — Step 1 main GREEN at `8fe05940`; Step 2 14 open PRs (2 NEW since run-57: #784 docs, #783 feat(810) impl); Step 3 no `package.json` changes since `2c64b5d0`/`8fe05940` release wave (no cut needed); Step 4 fallback unused. |
+| **Surveyed** | Tier 1 (own summary, MEMORY.md, storyboard-2026-M05). Action routing: L1 owned priorities — none (RE listed but Owner=Staff on row 2). L2 storyboard — no RE-owned deliverables actionable today. L3 domain assess — Step 1 main GREEN at `8fe05940`; Step 2 14 open PRs (2 NEW since run-57: #784 docs, #783 feat(0810) impl); Step 3 no `package.json` changes since `2c64b5d0`/`8fe05940` release wave (no cut needed); Step 4 fallback unused. |
 | **Alternatives** | (a) Gate-comment new PRs #784/#783; (b) re-survey + comment on carry-forward backlog #779/#773/#771; (c) repair #773 DIRTY rebase + #771 `instructions` CI fix-forward; (d) skip and report clean. |
 | **Chosen** | (a) — posted `## Gate status — kata-release-merge sweep` comments on PR #783 (feat impl, all gates green except APPROVED review) and PR #784 (docs, type-gate gap recurrence + APPROVED review). |
 | **Rationale** | Newest backlog items take priority over carry-forwards already once-surveyed. Both are mechanically ready; gate comments make the merge-blocker visible to whoever flips approval. (c) deferred — fix-forwards on `instructions` failures need investigation of the failing script, not in scope for a single focused run; (b) deferred again to focused PR-survey run. |
@@ -111,7 +111,7 @@ CI run: https://github.com/forwardimpact/monorepo/actions/runs/25433546966
 | PR | Title | State | Action |
 | --- | --- | --- | --- |
 | #784 | docs(internals/kata): fix stale CO-ALIGNED.md ref | CLEAN, kata-bot, 0 reviews/labels | **gate-comment posted** (type-gap + APPROVED needed) |
-| #783 | feat(810): outpost mail attachment path-traversal | CLEAN, kata-bot, 0 reviews/labels | **gate-comment posted** (impl chain on #765+#778, APPROVED needed) |
+| #783 | feat(0810): outpost mail attachment path-traversal | CLEAN, kata-bot, 0 reviews/labels | **gate-comment posted** (impl chain on #765+#778, APPROVED needed) |
 | #779 | docs(website): fix 5 accuracy errors getting-started | CLEAN, kata-bot | unchanged (carry-forward, type-gap) |
 | #773 | fix(kata-documentation): restrict errors_found | DIRTY + `instructions` FAIL | unchanged (rebase + CI fix needed) |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling | UNSTABLE + `instructions` FAIL | unchanged (CI fix needed) |
@@ -148,10 +148,10 @@ GREEN at `8fe05940`.
 | Field | Record |
 | ----- | ------ |
 | **Trigger** | Scheduled assess on main; HEAD `274dcfb9` (refactor coaligned #780). All push-event jobs SUCCESS at HEAD; HEAD has been green for ~30 min through Data/Security/Quality/Context/Test workflow batch. |
-| **Surveyed** | 16 commits since run-55's `e786d5fc`: feat(800) #751 landmark evidence pipeline (touches 11 packages incl. NEW svcmap), feat(740) #766 gear+cask (NEW gear product, libsyntheticprose), fix JTBD `0957bb7a` (all 7 products), feat #775 kata-interview (no published-package files), refactor #780 (NEW libcoaligned). Spec/design/plan-810 commits markdown-only. |
+| **Surveyed** | 16 commits since run-55's `e786d5fc`: feat(0800) #751 landmark evidence pipeline (touches 11 packages incl. NEW svcmap), feat(0740) #766 gear+cask (NEW gear product, libsyntheticprose), fix JTBD `0957bb7a` (all 7 products), feat #775 kata-interview (no published-package files), refactor #780 (NEW libcoaligned). Spec/design/plan-0810 commits markdown-only. |
 | **Bisect** | n/a — straight enumeration via `git log <tag>..HEAD -- <pkg>` per package. |
 | **Chosen** | (a) **Patch bumps (11)**: libmcp 0.1.7→0.1.8, libsyntheticgen 0.1.17→0.1.18, libsyntheticprose 0.1.21→0.1.22, libsyntheticrender 0.1.20→0.1.21, guide 0.1.35→0.1.36, landmark 0.1.11→0.1.12, map 0.15.40→0.15.41, pathway 0.25.45→0.25.46, summit 0.1.15→0.1.16, svcmcp 0.1.7→0.1.8, svcpathway 0.1.14→0.1.15. (b) **First releases (3, no version edit, already 0.1.0)**: libcoaligned (#780), gear (#766), svcmap (feat 800). (c) **Held**: libmacos@v0.1.0 + outpost first-releases — EBADPLATFORM #630 carry-forward. (d) Switched from `npm version patch` to direct `Edit` tool on package.json files when `npm install` (run as side-effect of `npm version`) tripped EBADPLATFORM on libmacos. (e) `bun install` (no lock changes — workspace-only relink) + `bun run check` GREEN. (f) Committed `2c64b5d0 chore(release): bump 11 packages + 3 first releases (run-57 wave)`, pushed to main. (g) Tagged 14 names individually + pushed each. |
-| **Rationale** | Wave was queue-buildup since the run-55 cut at `e786d5fc` 06:39Z + 4 fresh feat/fix merges between then and HEAD. Most impactful: feat(800) Landmark evidence pipeline (#751) which spans library + service + product layers. svcmap is a NEW first-release introduced as the activity-data gateway for spec 800. libcoaligned is a NEW first-release extracted from `scripts/check-instructions.mjs` + `check-jtbd.mjs` to a libcli-based package. gear is a NEW first-release meta-package for shared CLIs. The npm version → EBADPLATFORM gotcha is a recurring pattern — using direct edits + `bun install` is the correct lane in this workspace until libmacos can be excluded from root install or PR #630 lands. |
+| **Rationale** | Wave was queue-buildup since the run-55 cut at `e786d5fc` 06:39Z + 4 fresh feat/fix merges between then and HEAD. Most impactful: feat(0800) Landmark evidence pipeline (#751) which spans library + service + product layers. svcmap is a NEW first-release introduced as the activity-data gateway for spec 0800. libcoaligned is a NEW first-release extracted from `scripts/check-instructions.mjs` + `check-jtbd.mjs` to a libcli-based package. gear is a NEW first-release meta-package for shared CLIs. The npm version → EBADPLATFORM gotcha is a recurring pattern — using direct edits + `bun install` is the correct lane in this workspace until libmacos can be excluded from root install or PR #630 lands. |
 
 ### Domain Snapshot
 
@@ -195,7 +195,7 @@ GREEN at `8fe05940`.
 
 ### Metrics (KATA.md § Metrics)
 
-- **Releases cut:** 14 (11 patch + 3 first-release). Source: queue-buildup + spec 800 wave + 2 new product packages.
+- **Releases cut:** 14 (11 patch + 3 first-release). Source: queue-buildup + spec 0800 wave + 2 new product packages.
 - **Trust gate:** n/a (no PRs gated this run; release-cut only).
 - **Direct-to-main path:** explicit release path (commit + tags); not a Dim 6 admit.
 - **Publish outcomes:** in-flight at write time. 14 npm + 6 brew (gear/guide/landmark/map/pathway/summit) workflows triggered.
@@ -224,11 +224,11 @@ GREEN at `8fe05940`.
 
 | Field | Record |
 | ----- | ------ |
-| **Trigger** | Facilitator routed: `plan:approved` label added to PR #778 (`plan(810): outpost mail attachment path-traversal hardening`, `app/kata-agent-team`). |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #778 (`plan(0810): outpost mail attachment path-traversal hardening`, `app/kata-agent-team`). |
 | **Surveyed** | Trust ✅ (kata-bot, by definition). Type `plan` ✅. Approval ✅ (`plan:approved` label). `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (only `e2e` + `kata` pending — non-blocking dispatch checks); 12/12 substantive checks green (format, harness, instructions, jsdoc, jtbd, lint, metadata, prose, schema, secret-scanning, test, vulnerability-scanning). No comments, no reviews. |
 | **Bisect** | n/a — five-gate sweep clean on first pass. |
 | **Chosen** | Posted merge-gate comment, ran `gh pr merge 778 --merge --delete-branch`, verified state `MERGED` at `348dec6f` (12:49:12Z). |
-| **Rationale** | Plan PR companion to spec 810 (outpost mail-sync attachment path traversal, HIGH severity); merging unblocks staff-engineer to start implementation phase. Same shape as run-48 (#765 spec merge) — clean trust + type + approval verdict, no rebase or mechanical fixes needed. |
+| **Rationale** | Plan PR companion to spec 0810 (outpost mail-sync attachment path traversal, HIGH severity); merging unblocks staff-engineer to start implementation phase. Same shape as run-48 (#765 spec merge) — clean trust + type + approval verdict, no rebase or mechanical fixes needed. |
 
 ### Trust gate
 
@@ -259,7 +259,7 @@ GREEN at `8fe05940`.
 
 ### Next actions
 
-- Spec 810 implementation phase unblocked — staff-engineer's territory next.
+- Spec 0810 implementation phase unblocked — staff-engineer's territory next.
 - Step 10 release-cut chaining: skipped this run (single-PR trigger, plan-only diff = no package changes to release).
 
 ## 2026-05-05 — Run 48 (PR #765 spec merge)
@@ -269,9 +269,9 @@ GREEN at `8fe05940`.
 | Field | Record |
 | ----- | ------ |
 | **Trigger** | Facilitator routed: PR #765 received `spec:approved` label after PM re-review of `2997fa3f` (consensus 6/6 + singletons 3/3 addressed). |
-| **Surveyed** | PR #765 (`spec(810): outpost mail-sync attachment path traversal (HIGH)`, kata-agent-team bot) — author trusted, type `spec`, approval signal present (`spec:approved` label, applied by product-manager 11:49 UTC), `mergeable=MERGEABLE`, all 13 CI checks green (instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, harness). |
+| **Surveyed** | PR #765 (`spec(0810): outpost mail-sync attachment path traversal (HIGH)`, kata-agent-team bot) — author trusted, type `spec`, approval signal present (`spec:approved` label, applied by product-manager 11:49 UTC), `mergeable=MERGEABLE`, all 13 CI checks green (instructions, schema, format, vulnerability-scanning, test, metadata, prose, lint, secret-scanning, e2e, jtbd, jsdoc, harness). |
 | **Chosen** | All gates pass. Posted merge-gate comment, ran `gh pr merge 765 --merge --delete-branch`, verified state `MERGED`. |
-| **Rationale** | Five-gate sweep clean on first pass — no rebase, no mechanical fixes needed. Spec phase merge unblocks staff-engineer to start design phase for spec 810 (outpost mail-sync attachment path traversal, HIGH severity). |
+| **Rationale** | Five-gate sweep clean on first pass — no rebase, no mechanical fixes needed. Spec phase merge unblocks staff-engineer to start design phase for spec 0810 (outpost mail-sync attachment path traversal, HIGH severity). |
 
 ### Trust gate
 
@@ -306,10 +306,10 @@ GREEN at `8fe05940`.
 | Field | Record |
 | ----- | ------ |
 | **Trigger** | Facilitator routed: PR #728 received `plan:approved` label. |
-| **Surveyed** | PR #728 (`plan(730): glob in dependabot.yml directories with CI invariant gate`, kata-agent-team bot) — author trusted, type `plan`, approval signal present (label), `mergeStateStatus=UNSTABLE`. CI: 11/13 pass; **format** fail (biome drift in 3 unrelated files), **catalog** fail (missing script). PR diff: only `specs/730-dependabot-actions-sync/plan-a.md`. |
+| **Surveyed** | PR #728 (`plan(0730): glob in dependabot.yml directories with CI invariant gate`, kata-agent-team bot) — author trusted, type `plan`, approval signal present (label), `mergeStateStatus=UNSTABLE`. CI: 11/13 pass; **format** fail (biome drift in 3 unrelated files), **catalog** fail (missing script). PR diff: only `specs/0730-dependabot-actions-sync/plan-a.md`. |
 | **Bisect** | (1) **format** drift in `libraries/libdoc/src/builder.js`, `libraries/libdoc/src/transforms.js`, `scripts/check-jtbd.mjs` — biome on those files outputs different formatting than the on-disk version. Cause: pre-existing on main, unrelated to PR. (2) **catalog**: `bun scripts/check-catalog.mjs` → "Module not found". Bisected to commit `c8a4ca3b refactor: rewrite JTBD definitions and align product descriptions` (May 4) which deleted `scripts/check-catalog.mjs` and added `scripts/check-jtbd.mjs` + `context:check-jtbd` script entry, but **left dangling** the `context:check-catalog` reference in `package.json`. Plan body for #728 explicitly flagged this as "out of scope, escalate if it surfaces" — surfaced. |
 | **Chosen** | (a) Ran `bun run check:fix` — only format auto-fixed; context:check-catalog persists. Committed `efe389f2 chore: apply biome format to libdoc and check-jtbd` to main. (b) Opened **issue #729** with bisect findings + suggested 2-line `package.json` fix (remove orphaned `context:check-catalog` script and chain reference). (c) Rebased PR #728 on main (`415e3fe3 → e7c31d8f`), force-with-lease pushed, picked up format fix. (d) Posted block comment on #728: gate cleared on format, blocked on #729 for catalog. (e) Did **not** apply the catalog fix to main — system prompt directs to STOP and open issue once `check:fix` insufficient. |
-| **Rationale** | Plan body's "out of scope, escalate if it surfaces" is a contract: I escalate, I do not silently fix code beyond `check:fix` boundary. Two-line package.json edit is mechanical-looking but is a code fix that another agent (likely staff-engineer for spec 730 implementation, or product-issue triage) should own and review through normal phase gates. PR #728 only modifies markdown; merging it does not depend on the catalog script — but branch protection requires green CI, so it must wait. |
+| **Rationale** | Plan body's "out of scope, escalate if it surfaces" is a contract: I escalate, I do not silently fix code beyond `check:fix` boundary. Two-line package.json edit is mechanical-looking but is a code fix that another agent (likely staff-engineer for spec 0730 implementation, or product-issue triage) should own and review through normal phase gates. PR #728 only modifies markdown; merging it does not depend on the catalog script — but branch protection requires green CI, so it must wait. |
 
 ### Domain Snapshot
 
@@ -347,7 +347,7 @@ GREEN at `8fe05940`.
 ### Next actions
 
 - Watch for #729 closure / PR resolving it. When `main` is green on `catalog`, rebase #728, re-run CI, merge with `kata-release-merge`.
-- Spec 730 implementation cannot start until #728 plan PR merges (carries `plan-a.md`).
+- Spec 0730 implementation cannot start until #728 plan PR merges (carries `plan-a.md`).
 
 ## 2026-05-04 — Run 48 (main CI: catalog still red + new instructions admit)
 

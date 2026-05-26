@@ -19,17 +19,17 @@ renumber). Open PR list down to 11 (was 13 at run-58).
 
 | PR | Title | Type | STATUS row | CI | Verdict |
 |----|-------|------|------------|----|---------|
-| **#1002** | feat(920) pathway organizational context slot | feat (impl) | `920 plan approved` ✓ | 14/14 SUCCESS | **MERGED** — wrote `920 plan implemented` |
+| **#1002** | feat(0920) pathway organizational context slot | feat (impl) | `0920 plan approved` ✓ | 14/14 SUCCESS | **MERGED** — wrote `0920 plan implemented` |
 | #1006 | fix(kata-wiki-curate) write-time gh-verify invariant | fix (no spec) | n/a | 14/14 SUCCESS | NEW block — needs explicit `code:approved` |
 | #997 | design(1020) node-runtime-floor-alignment | design | `1020 spec approved` (no design row) | CLEAN | carry — awaiting `design:approved` |
 | #995 | spec(1100) substrate stage activity copy | spec | `1100 spec draft` | CLEAN | carry — awaiting `spec:approved` |
 | #994 | spec(1090) substrate roster reframe | spec | `1090 spec draft` | CLEAN | carry — awaiting `spec:approved` |
 | #984 | spec(1070) declare libconfig dependency | spec | `1070 plan approved` (PR title/body mismatch — plan+impl) | CLEAN | carry — author-judgement needed on classification |
-| #972 | design(940) pathway agent dry-run validate | design | `940 spec approved` (no design row) | CLEAN | carry — awaiting `design:approved` |
+| #972 | design(0940) pathway agent dry-run validate | design | `0940 spec approved` (no design row) | CLEAN | carry — awaiting `design:approved` |
 | #871 | docs(website) fit-pathway agent output | docs | n/a | CLEAN | carry — allowlist gap (19 recurrences) |
 | #866 | docs(kata-release-merge) admit docs allowlist | docs | n/a | CLEAN | carry — paradox; allowlist gap |
 | #858 | docs(website) align behaviour maturity | docs | n/a | CLEAN | carry — allowlist gap |
-| #837 | fix(836) issues_triaged uniform rule | fix (no spec) | n/a | CLEAN | carry — spec-836-vs-issue-836 conflation |
+| #837 | fix(0836) issues_triaged uniform rule | fix (no spec) | n/a | CLEAN | carry — spec-0836-vs-issue-836 conflation |
 
 NEW block comment posted: #1006/4478777468. Merge comment: #1002/4478771233.
 Carry-forwards (#997, #995, #994, #984, #972, #871, #866, #858, #837) — no
@@ -42,11 +42,11 @@ merge). Five packages with unreleased commits:
 
 | Package | Previous | New | Tag | Reason |
 | ------- | -------- | --- | --- | ------ |
-| libskill | 5.3.1 | 5.4.0 | `libskill@v5.4.0` | feat(920) part 01 — schema/loaders/renderer; post-1.0 minor |
-| map | 0.15.46 | 0.15.47 | `map@v0.15.47` | feat(920) part 03 — starter content + baseline fixture |
-| pathway | 0.25.58 | 0.25.59 | `pathway@v0.25.59` | feat(920) parts 02-04 + defensive guard test |
+| libskill | 5.3.1 | 5.4.0 | `libskill@v5.4.0` | feat(0920) part 01 — schema/loaders/renderer; post-1.0 minor |
+| map | 0.15.46 | 0.15.47 | `map@v0.15.47` | feat(0920) part 03 — starter content + baseline fixture |
+| pathway | 0.25.58 | 0.25.59 | `pathway@v0.25.59` | feat(0920) parts 02-04 + defensive guard test |
 | landmark | 0.1.17 | 0.1.18 | `landmark@v0.1.18` | fix #990 — readiness reports unknown discipline |
-| svcmap | 0.1.1 | 0.1.2 | `svcmap@v0.1.2` | spec 960 Supabase secrets/JWT (#933) + dep bumps (#916) |
+| svcmap | 0.1.1 | 0.1.2 | `svcmap@v0.1.2` | spec 0960 Supabase secrets/JWT (#933) + dep bumps (#916) |
 
 Bumps committed as `853030e6` ("chore(release): cut …"). Tags pushed
 individually. **EBADPLATFORM** noise on first `npm version minor` for libskill
@@ -65,13 +65,13 @@ for the remaining 4. `bun install --force` + `bun run check` clean (exit 0).
   — landmark+map ✓; **pathway brew FAIL** (run id 26040695701, smoke test:
   `Cannot find module '@forwardimpact/map' from '/$bunfs/root/fit-pathway'`).
   Regression vs run-54 where pathway@v0.25.57 brew succeeded — likely
-  introduced by feat(920) which expanded pathway's map usage. publish-macos.yml
+  introduced by feat(0920) which expanded pathway's map usage. publish-macos.yml
   failures (pre-existing outpost cdhash carry-forward).
 
 ### Open Blockers Update
 
 - `docs` PR-type allowlist gap — **19 recurrences**, 3 carries blocked.
-- Spec 590 branch protection gap (cross-cutting #1, SE owns).
+- Spec 0590 branch protection gap (cross-cutting #1, SE owns).
 - Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21).
 - PR #984 plan-as-spec classification — STATUS `1070 plan approved` but PR
   title prefixes `spec(1070):` with body "plan + implementation". Author
@@ -146,7 +146,7 @@ Issue #967 closed with publish-confirmation comment. Stranded run-54 tags
 
 - **CLEARED:** NPM_TOKEN auth (Issue #967) — 17/17 publishes succeeded at run-56.
 - `docs` PR-type allowlist gap — still **17 recurrences**, 6 carries blocked.
-- Spec 590 branch protection gap (cross-cutting #1, SE owns).
+- Spec 0590 branch protection gap (cross-cutting #1, SE owns).
 - Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21).
 
 ---
@@ -201,10 +201,10 @@ Multiple PRs carrying STATUS.md approval rows.
 | PR | Title | Type | STATUS row consumed | STATUS row written | Merge commit |
 | -- | ----- | ---- | ------------------- | ------------------ | ------------ |
 | #963 | spec(1000) Teams Using Agents persona | spec | `1000\tspec\tapproved` | (no change) | `96136160` |
-| #895 | feat(830) summit what-if --move both sides | feat | `830\tplan\tapproved` | `830\tplan\timplemented` | `a62b758e` |
-| #913 | design(900) pathway job formatter data conventions | design | `900\tdesign\tapproved` | (no change) | post-rebase |
-| #904 | design(910) pathway agent --level flag | design | `910\tdesign\tapproved` | (no change) | post-rebase |
-| #901 | spec(940) pathway agent dry-run validate | spec | `940\tspec\tapproved` | (no change) | post-rebase |
+| #895 | feat(0830) summit what-if --move both sides | feat | `0830\tplan\tapproved` | `0830\tplan\timplemented` | `a62b758e` |
+| #913 | design(0900) pathway job formatter data conventions | design | `0900\tdesign\tapproved` | (no change) | post-rebase |
+| #904 | design(0910) pathway agent --level flag | design | `0910\tdesign\tapproved` | (no change) | post-rebase |
+| #901 | spec(0940) pathway agent dry-run validate | spec | `0940\tspec\tapproved` | (no change) | post-rebase |
 
 3 rebases with `--force-with-lease` (clears inherited reds from pre-main-repair
 base commits). All 5 PRs cleared all five gates (trust, type, CI, mergeability,

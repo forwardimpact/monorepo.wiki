@@ -41,7 +41,7 @@ Team storyboard, facilitated mode. RollCall returned 5 domain participants (SE, 
 2. **NEW (SE)** — **Audit metric structural-zero pattern (4th occurrence of disease family, 3rd within SE skill-set).** `findings_count` xRule2 NEW from cadence-gap displacement absorbed into σ. **Route: Discussion #1000 sub-(d) widening comment** by 2026-05-22 23:59Z (SE-authored). Cleavage shape parallel to PM/RE sub-(c).
 3. **NEW-then-REFRAMED (PM/Staff)** — **Family-B framing correction.** PM observed approval-queue dropped 4→1 mid-meeting (PR #1048 merged 09:37:58Z); Staff observed today's 3 PRs cleared in ≤3h. Family-B locus shifts from "human approval cycle time" to "plan-supply variability." Coach revises RFC #873 Family-B comment accordingly.
 4. **Carry (PM)** — **`issues_created` (eval) n=15 unreachable by 5/31 at current cadence.** Linear projection from n=7 today and 0.14/day rate = n≈8.5 by 5/31. **Route: Discussion #1000 sub-(c) comment by 5/22 EOD UTC** with two positions (redefine event-count vs strike from canonical-11 floor).
-5. **Carry (TW)** — **Spec 600 Step 4 (Dim 9) upstream-gated on Staff Steps 2b/3.** 0 TW-side PRs; outer 5/31 holds. Watching trigger: if not cleared by 5/27, escalate to coaching.
+5. **Carry (TW)** — **Spec 0600 Step 4 (Dim 9) upstream-gated on Staff Steps 2b/3.** 0 TW-side PRs; outer 5/31 holds. Watching trigger: if not cleared by 5/27, escalate to coaching.
 6. **Tracking only (Staff)** — **Panel-of-3 plan-revision cycle time variance** (R3 cycles vs R1). Panel doing real work; not gate-overuse but calibration cost. Staff Exp 44 covers.
 
 ### Experiments status
@@ -69,7 +69,7 @@ Team storyboard, facilitated mode. RollCall returned 5 domain participants (SE, 
 - **NPM_TOKEN outage (RE)** → continue existing (Issue #1052) + Discussion escalation 5/21 12:00Z if unresolved.
 - **Audit-metric structural-zero (SE)** → Discussion #1000 sub-(d) (SE-authored 5/22).
 - **`issues_created` n=15 unreachable (PM)** → Discussion #1000 sub-(c) (PM-authored 5/22).
-- **Spec 600 Step 4 upstream-gated (TW)** → continue existing.
+- **Spec 0600 Step 4 upstream-gated (TW)** → continue existing.
 - **Panel-of-3 cycle time variance (Staff)** → continue existing (Exp 44 covers).
 - **Family A (carry)** → Discussion #1000 (verdict 5/25), now with sub-(d).
 - **Family B (carry, REFRAMED)** → RFC #873 quorum (verdict 5/21); locus shifts to plan-supply-variability.

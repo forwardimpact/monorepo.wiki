@@ -103,7 +103,7 @@ None.
 
 
 
-### Plan review: spec 380 (Map Activity Seed)
+### Plan review: spec 0380 (Map Activity Seed)
 
 Reviewed plan-a (overview + parts 01-04) against the current codebase on main
 (commit 10d5155). Found seven issues, two of which are blockers.
@@ -135,11 +135,11 @@ None.
 
 ### Specs planned
 
-None -- spec 370 plan already existed from 2026-04-10.
+None -- spec 0370 plan already existed from 2026-04-10.
 
 ### Actions taken
 
-Received task to plan spec 370, but found the plan already exists
+Received task to plan spec 0370, but found the plan already exists
 (`plan-a.md`, `plan-a-01.md`, `plan-a-02.md`) and the implementation has
 already been merged to `main`. All target files exist:
 `libraries/librpc/health.js`, `libraries/librpc/test/health.test.js`,
@@ -155,7 +155,7 @@ None.
 
 ### Observations
 
-- **Spec 370 status is stale.** STATUS shows `planned` but implementation is
+- **Spec 0370 status is stale.** STATUS shows `planned` but implementation is
   already merged to `main`. The implementer or release engineer should advance
   it to `done`.
 
@@ -174,7 +174,7 @@ None.
 
 ### Actions taken
 
-Received task to plan spec 390. Researched the full codebase (47 packages:
+Received task to plan spec 0390. Researched the full codebase (47 packages:
 4 products, 9 services, 34 libraries) and verified the existing plan-a.md
 plus all 8 decomposed parts (plan-a-01 through plan-a-08) against the current
 state on main. The plan is comprehensive, accurate, and ready for
@@ -197,7 +197,7 @@ None.
 
 ### Observations
 
-- **Spec 390 is ready for implementation.** The 8-part plan is thorough and
+- **Spec 0390 is ready for implementation.** The 8-part plan is thorough and
   matches the current codebase. Key risks flagged in the plan:
   (1) products/map has 25 exports keys to rewrite correctly,
   (2) the require.resolve call from librc into libsupervise/bin/ needs

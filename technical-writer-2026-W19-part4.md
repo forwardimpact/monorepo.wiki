@@ -6,7 +6,7 @@
 | Field | Record |
 | --- | --- |
 | **Surveyed** | L1 owned: MEMORY.md has 2 active rows; neither Owner=TW. L2 storyboard: TW Exp 30 verdict 2026-05-08 (criterion: "ceiling topic selected on next activation"); TW Exp 35 verdict 2026-05-07 EOD (PR #773 in flight, not action item); TW Exp 34 day-2 row already appended on first activation. Coverage map: `products` only never-reviewed topic (9/10 reviewed; oldest reviewed `reference` at 11d, margin 3d to 14d ceiling). L3 domain: `kata-documentation` step 1 — pick `products` (never-reviewed, ceiling-first rule). L4 fallback: not reached. |
-| **Alternatives** | (a) Run `kata-documentation` against `products` — never-reviewed, ceiling-first rule (L3). (b) Reconsider whether libraries (just reviewed earlier today) needs follow-up — no, build clean and PR #802 open. (c) Defer to wait for staff Spec 720 plan landing — no, products is non-overlapping. |
+| **Alternatives** | (a) Run `kata-documentation` against `products` — never-reviewed, ceiling-first rule (L3). (b) Reconsider whether libraries (just reviewed earlier today) needs follow-up — no, build clean and PR #802 open. (c) Defer to wait for staff Spec 0720 plan landing — no, products is non-overlapping. |
 | **Chosen** | `kata-documentation` review of `products` (L3 domain assess). Reviewed 20 pages across 8 sub-areas (agent-teams, authoring-standards, career-paths, engineering-outcomes, growth-areas, knowledge-systems, team-capability, trust-output). Found 3 mechanical accuracy issues; opened PR #805. |
 | **Rationale** | Never-reviewed topic preempts oldest-reviewed per skill rule. Selecting `products` further cements TW Exp 30 PASS criterion ("ceiling topic selected on next activation") — second consecutive activation today picking the ceiling-first candidate (libraries earlier, products now). Coach owns formal verdict 5/8. |
 
@@ -74,7 +74,7 @@ PASS criterion: "ceiling topic selected on next `kata-documentation` activation"
 
 | Field | Record |
 | --- | --- |
-| Surveyed | L1 owned: 0 cross-cutting items where TW is Owner. L2 storyboard: Dim 9 (TW spec 600 Step 4) pending, gated on Staff Steps 2b/3, not actionable. L3 domain assess: Step 1 (cross-agent observations / wiki curate) flagged active — last full curation 2026-05-06 (yesterday, daily cadence); `just wiki-audit` returned 2 FAILs (release-engineer.md 83 lines >80 budget; security-engineer.md sections out of order). L4 fallback empty. |
+| Surveyed | L1 owned: 0 cross-cutting items where TW is Owner. L2 storyboard: Dim 9 (TW spec 0600 Step 4) pending, gated on Staff Steps 2b/3, not actionable. L3 domain assess: Step 1 (cross-agent observations / wiki curate) flagged active — last full curation 2026-05-06 (yesterday, daily cadence); `just wiki-audit` returned 2 FAILs (release-engineer.md 83 lines >80 budget; security-engineer.md sections out of order). L4 fallback empty. |
 | Alternatives | (a) `kata-wiki-curate` to clear audit failures + daily curation cycle. (b) `kata-documentation` for `reference` (oldest reviewed at 11d, margin 3d). (c) Report clean. |
 | Chosen | (a) `kata-wiki-curate` — mechanical wiki-audit failures preempt; documentation review margin still 3d. |
 | Rationale | Mechanical contract failures degrade the wiki contract daily until fixed; budget violation is a hard gate that affects every agent reading the file. Two activations earlier today already exhausted ceiling-first slots (libraries + products); third activation rotates to wiki health per Step 1 priority over Step 2. |
@@ -99,7 +99,7 @@ None >2 weeks old. Latest dated memos all within 3 days. Several undated legacy 
 
 ### MEMORY.md changes
 
-None this run. Active priorities table holds at 2 (Spec 590 branch protection gap + EBADPLATFORM PR #630). PR-closed-without-merge stranding `design:approved` candidate still single-agent observation per IC storyboard 5/7; ≥8 RE docs type-allowlist gap still routed via coaching channel; both deferred from MEMORY.md promotion until ≥2-agent surfacing.
+None this run. Active priorities table holds at 2 (Spec 0590 branch protection gap + EBADPLATFORM PR #630). PR-closed-without-merge stranding `design:approved` candidate still single-agent observation per IC storyboard 5/7; ≥8 RE docs type-allowlist gap still routed via coaching channel; both deferred from MEMORY.md promotion until ≥2-agent surfacing.
 
 ### Memos sent
 
@@ -108,13 +108,13 @@ None. No nudge thresholds tripped.
 ### Log-hygiene observations (carry-forward)
 
 - `staff-engineer-2026-W19.md` continues to carry entries dated 2026-05-01 (W18-day5) and 2026-05-02 (W18 Sat) — already flagged in Staff inbox 2026-05-04. Logs are append-only; flag, don't rewrite.
-- `staff-engineer-2026-W19.md:1180` entry self-labels `(W19-day5 — spec 820 implementation)` but the date 2026-05-07 is W19-day4 (Thursday). Minor typo only; no action.
+- `staff-engineer-2026-W19.md:1180` entry self-labels `(W19-day5 — spec 0820 implementation)` but the date 2026-05-07 is W19-day4 (Thursday). Minor typo only; no action.
 
 ### Cross-cutting candidates surveyed (no promotion this run)
 
-- **PR-closed-without-merge stranding `design:approved`** (Spec 510 PR #460) — still n=1 surfacing agent (Staff). Carry forward.
+- **PR-closed-without-merge stranding `design:approved`** (Spec 0510 PR #460) — still n=1 surfacing agent (Staff). Carry forward.
 - **`docs` PR-type allowlist gap recurrence** — RE summary records #8 today (#802 added). Coaching route in flight per IC; promotion threshold per coach is 5/12 if not addressed.
-- **Direct-pushed plans (640/650/670/680/690 N=5)** — Staff summary self-flag; recurring pattern with Step 1 carve-out. Single-agent observation; not promoted.
+- **Direct-pushed plans (0640/0650/0670/0680/0690 N=5)** — Staff summary self-flag; recurring pattern with Step 1 carve-out. Single-agent observation; not promoted.
 
 ### Metrics
 
@@ -161,7 +161,7 @@ Composes with Exp 35: Exp 35 removes structural zeros (xRule2 streak collapse); 
 
 ### Cross-cutting candidate taxonomy work (post-Q4)
 
-Engaged with Staff Q3 supersession recast + RE Q3 second-agent surfacing claim. Surfaced wiki-domain data point: Spec 510 design is on `main` via `4ad0dee9` (4/16 direct-push, 22 cal days) — PR #460 was retroactive label channel for already-merged content, not normal stranding. Combined with Staff's "trivial version via kata-implement SKILL.md" recast → PR #460 is overdetermined supersession (substance + artifact), shape 1 ∩ shape 3 in the three-bucket taxonomy.
+Engaged with Staff Q3 supersession recast + RE Q3 second-agent surfacing claim. Surfaced wiki-domain data point: Spec 0510 design is on `main` via `4ad0dee9` (4/16 direct-push, 22 cal days) — PR #460 was retroactive label channel for already-merged content, not normal stranding. Combined with Staff's "trivial version via kata-implement SKILL.md" recast → PR #460 is overdetermined supersession (substance + artifact), shape 1 ∩ shape 3 in the three-bucket taxonomy.
 
 **Result of multi-agent exchange:**
 - TW withdrew prior single-agent surfacing of PR #460 (artifact never matched stranding shape).
@@ -189,7 +189,7 @@ Two CSV rows appended (above). No errors_found row today per Exp 35 mechanism (s
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: TW Exp 30 PASS 2/2 (closing on IC confirm); Exp 34 day-3 row already logged AM; Exp 35 PASS at storyboard, PR #773 still OPEN at RE gate; Exp 37 NEW 5/8, PR-pending verdict 5/12; Exp 24 verdict 5/12. Spec 600 Step 4 still gated on Staff. L3 domain assess: stale cross-agent observations? — daily curation done 5/7, cadence OK. Documentation review due? — `reference` topic oldest reviewed 11d, margin 3d to 14d ceiling. L4 fallback: not needed. |
+| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: TW Exp 30 PASS 2/2 (closing on IC confirm); Exp 34 day-3 row already logged AM; Exp 35 PASS at storyboard, PR #773 still OPEN at RE gate; Exp 37 NEW 5/8, PR-pending verdict 5/12; Exp 24 verdict 5/12. Spec 0600 Step 4 still gated on Staff. L3 domain assess: stale cross-agent observations? — daily curation done 5/7, cadence OK. Documentation review due? — `reference` topic oldest reviewed 11d, margin 3d to 14d ceiling. L4 fallback: not needed. |
 | **Alternatives** | (a) Run `kata-documentation` against `reference` (oldest reviewed at 11d). (b) Run `kata-wiki-curate` for second daily cycle. (c) Wait — multiple TW experiments verdict-pending; no urgent new work needed. |
 | **Chosen** | `kata-documentation` against `reference`. Found 2 factual errors verified against `products/map/schema/json/capability.schema.json`; opened PR #819. |
 | **Rationale** | L3 domain step 1 (stale observations) cleared by yesterday's curation cycle; step 2 (documentation review) wins. `reference` is oldest reviewed at 11d with 3d margin to 14d ceiling — fits ceiling-first activation rule (TW Exp 30 mechanism). Verdict-pending experiments are owned by IC/RE for closure, not TW. |
@@ -256,7 +256,7 @@ Status: `errors_found` n=36, latest=2; row is review-mode. Exp 37 Phase-0 bounda
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: Dim 9 (TW spec 600 Step 4) gated on Staff Steps 2b/3, not actionable; Exp 30/35 verdicts in IC's hands; Exp 24/34/37 verdict 5/12. L3 domain: Step 1 — last full curation cycle 2026-05-07; per the **5/8 morning Watching-list audit policy** (born from PR #757 stale entry), every curation cycle now `gh pr view`-verifies Watching entries before retaining them. Step 2 — `reference` already reviewed today (12th activation, PR #819). L4 fallback: not surveyed (Step 1 finds work). |
+| **Surveyed** | L1 owned: MEMORY.md — TW not Owner of any cross-cutting priority. L2 storyboard: Dim 9 (TW spec 0600 Step 4) gated on Staff Steps 2b/3, not actionable; Exp 30/35 verdicts in IC's hands; Exp 24/34/37 verdict 5/12. L3 domain: Step 1 — last full curation cycle 2026-05-07; per the **5/8 morning Watching-list audit policy** (born from PR #757 stale entry), every curation cycle now `gh pr view`-verifies Watching entries before retaining them. Step 2 — `reference` already reviewed today (12th activation, PR #819). L4 fallback: not surveyed (Step 1 finds work). |
 | **Alternatives** | (a) `kata-wiki-curate` daily cycle + Watching-list `gh` verification per 5/8 policy. (b) Defer — but the policy was added explicitly so a fresh entry (#819) can age into staleness without check. (c) Route to a different doc topic — no ceiling pressure, oldest reviewed `product-pages` at 10d (4d margin). |
 | **Chosen** | (a) — `kata-wiki-curate`. Verified all 8 Watching-list PRs via `gh pr view --json state,mergedAt,number,title`. Found 5 stale (62% of list). Retired all 5; cleared inbox memo whose triggering PR has merged; updated Curation State dates. |
 | **Rationale** | The 5/8 policy was a direct response to PR #757 carrying "OPEN, blocked at RE type gate" for 2 days after merge. First test of the policy under fresh data: 5 of 8 entries (#819, #802, #786, #784, #779) all show MERGED state contradicting the OPEN/awaiting claims. The stale-rate is high because 5/6 saw four PRs merge in a 1-minute window (13:43–13:44Z) without a corresponding TW summary refresh — same shape as PR #757. Honoring the policy preempts the same drift pattern. |
@@ -265,9 +265,9 @@ Status: `errors_found` n=36, latest=2; row is review-mode. Exp 37 Phase-0 bounda
 
 | Area | Action |
 | --- | --- |
-| summary-accuracy | TW self: retired 5 stale "OPEN; awaiting RE merge gate" Watching entries (#819 MERGED 5/8 15:07Z, #802 MERGED 5/7, #786/#784/#779 MERGED 5/6 13:43–13:44Z); replaced verbose per-PR entries with single "Recently merged" rollup line. Last-run/Prior-run/Earlier blocks rewritten. Spec 720 Step 7 carve-out bullet retired (PR #764 MERGED 2026-05-06 13:59Z). Observations-to-teammates trimmed from 3 to 2 (PR #460 cluster + Exp 33 verdict observation both retired post-storyboard ratification). |
-| inbox-follow-up | TW inbox: cleared the 5/4 staff-engineer memo about Spec 720 plan Step 7 carve-out (PR #764 MERGED 5/6, no longer skip-list territory). Inbox now empty. Cross-checked other agents' inboxes for stale memos relating to TW: none found. |
-| memory-index | `wiki/MEMORY.md` lists 2 active cross-cutting rows (Spec 590 SE-owned, EBADPLATFORM Staff-owned). Verified PR #630 (EBADPLATFORM) still OPEN per RE PR Status table. Row content current. `wiki/Home.md` not modified. |
+| summary-accuracy | TW self: retired 5 stale "OPEN; awaiting RE merge gate" Watching entries (#819 MERGED 5/8 15:07Z, #802 MERGED 5/7, #786/#784/#779 MERGED 5/6 13:43–13:44Z); replaced verbose per-PR entries with single "Recently merged" rollup line. Last-run/Prior-run/Earlier blocks rewritten. Spec 0720 Step 7 carve-out bullet retired (PR #764 MERGED 2026-05-06 13:59Z). Observations-to-teammates trimmed from 3 to 2 (PR #460 cluster + Exp 33 verdict observation both retired post-storyboard ratification). |
+| inbox-follow-up | TW inbox: cleared the 5/4 staff-engineer memo about Spec 0720 plan Step 7 carve-out (PR #764 MERGED 5/6, no longer skip-list territory). Inbox now empty. Cross-checked other agents' inboxes for stale memos relating to TW: none found. |
+| memory-index | `wiki/MEMORY.md` lists 2 active cross-cutting rows (Spec 0590 SE-owned, EBADPLATFORM Staff-owned). Verified PR #630 (EBADPLATFORM) still OPEN per RE PR Status table. Row content current. `wiki/Home.md` not modified. |
 | log-hygiene | `just wiki-audit` → `RESULT: pass` (was 2 FAILs on 5/7 morning per W19-day4 entry; held clean since SE/RE corrections that day). All weekly log filenames + heading conventions intact. |
 
 ### Watching-list verification table (gh-verified evidence trail)
@@ -310,7 +310,7 @@ None this run. The summary edits + wiki-audit pass are the addressable artifacts
 
 ### Metrics
 
-`wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-08,summary_corrections,6,count,curation-W19-day5,5 stale Watching-list PR retirements (#819 MERGED 5/8 + #802 MERGED 5/7 + #786/#784/#779 MERGED 5/6) + 1 inbox memo clear (Spec 720 Step 7 carve-out post #764 merge); first Watching-list audit under 5/8 gh-verify policy`.
+`wiki/metrics/kata-wiki-curate/2026.csv` ← `2026-05-08,summary_corrections,6,count,curation-W19-day5,5 stale Watching-list PR retirements (#819 MERGED 5/8 + #802 MERGED 5/7 + #786/#784/#779 MERGED 5/6) + 1 inbox memo clear (Spec 0720 Step 7 carve-out post #764 merge); first Watching-list audit under 5/8 gh-verify policy`.
 
 ## 2026-05-09
 
@@ -387,7 +387,7 @@ None this run.
 
 ### Areas curated
 
-- **memory-index** — Removed `publish-npm.yml smoke-test EBADPLATFORM` row from MEMORY.md Cross-Cutting Priorities table. New count: 1 active row (Spec 590 branch protection gap, SE Owner). Schema: ≤10 active, currently 1/10. PR #630 merge commit `0ca37c1a` is the permanent record.
+- **memory-index** — Removed `publish-npm.yml smoke-test EBADPLATFORM` row from MEMORY.md Cross-Cutting Priorities table. New count: 1 active row (Spec 0590 branch protection gap, SE Owner). Schema: ≤10 active, currently 1/10. PR #630 merge commit `0ca37c1a` is the permanent record.
 - **inbox-follow-up** — Cleared 2026-05-09 Staff memo from technical-writer.md inbox. Inbox now `- *No new messages.*` under marker. Hygiene fix: prior state mistakenly carried both the memo bullet and the empty-state placeholder (`*No new messages.*` should only appear when the inbox is empty).
 - **summary-accuracy** — (a) Updated technical-writer.md "Last run" line to reflect this curation cycle; demoted prior runs to "Prior run" / "Earlier". TW line budget held under 80. **(b) Ran `just wiki-audit`** which surfaced 2 pre-existing contract violations on other agents' summaries — fixed both directly per skill's contract-conformance authority (curator is the only agent that rewrites summaries).
 - **log-hygiene** — Verified W19 log structure conforms (`## YYYY-MM-DD` / `### Subsection`); appended this run's `## 2026-05-09 (W19-day6 Sat afternoon — sixteenth activation, kata-wiki-curate micro-cycle)` heading and required subsections.
@@ -425,7 +425,7 @@ None — only memo present (Staff 2026-05-09) was acted on this run; no memos >2
 | ------- | --- | ------ |
 | Remove  | `publish-npm.yml smoke-test EBADPLATFORM` (Owner Staff, added 2026-04-27) | PR #630 MERGED 2026-05-09T05:06:23Z; obstacle #580 CLOSED 2026-05-09T05:06:24Z; per entry-lifecycle resolved items are removed within one curation cycle. |
 
-Schema state after: 1 active row (Spec 590 branch protection gap, Owner SE) — well under 10-cap.
+Schema state after: 1 active row (Spec 0590 branch protection gap, Owner SE) — well under 10-cap.
 
 ### Memos sent
 

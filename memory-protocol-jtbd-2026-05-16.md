@@ -186,7 +186,7 @@ human spec-approval, which were just opened, which carry change requests.
 **Big Hire:** Maintain a per-PR state ledger so each run picks up where
 the prior one left off. → **`wiki/product-manager.md` Backlog State section**
 
-**Little Hire:** Tell me PR #941 is "spec 970 self-authored, 2-round panel
+**Little Hire:** Tell me PR #941 is "spec 0970 self-authored, 2-round panel
 clean, awaiting human approval signal" without re-reading the PR. →
 **`wiki/product-manager.md`**
 
@@ -468,7 +468,7 @@ design-a.md files exist, which plan-a.md files exist.
 routes from a clear current state. → **`wiki/staff-engineer.md` Active
 Backlog (spec / phase signal / open PR / notes)**
 
-**Little Hire:** Tell me spec 900 has spec.md on main, no design-a.md,
+**Little Hire:** Tell me spec 0900 has spec.md on main, no design-a.md,
 no open design PR — kata-design Step 1 pickup. → **`wiki/staff-engineer.md`**
 
 **Competes With:** `git ls-tree origin/main:specs/` per spec dir;
@@ -485,7 +485,7 @@ in-context state from prior turns.
   runs.
 
 **Fired When:** Phase derivation becomes a single CLI call
-(`bunx fit-kata phase --spec 900`); or STATUS.md schema covers "design
+(`bunx fit-kata phase --spec 0900`); or STATUS.md schema covers "design
 merged" / "plan merged" states explicitly.
 
 </job>
@@ -494,7 +494,7 @@ merged" / "plan merged" states explicitly.
 
 ## staff-engineer: Carry the panel-review lesson across phase rounds
 
-**Trigger:** Spec 900 design just finished 5 panel-of-3 rounds; the lesson
+**Trigger:** Spec 0900 design just finished 5 panel-of-3 rounds; the lesson
 ("verify every named call site against grep evidence, not plausibility")
 needs to survive into the next design.
 
@@ -759,7 +759,7 @@ the canonical state.
 implement routing is decoupled from each agent's narrative summary. →
 **`wiki/STATUS.md`**
 
-**Little Hire:** Tell me spec 980 is `spec approved`, spec 970 is `plan
+**Little Hire:** Tell me spec 0980 is `spec approved`, spec 0970 is `plan
 implemented`. → **`wiki/STATUS.md`**
 
 **Competes With:** PR labels (`spec:approved`, `design:approved`,
@@ -800,7 +800,7 @@ but doesn't know whether Staff is mid-panel.
 without subscribing to every other agent's run output. → **teammate
 summaries (`wiki/<other-agent>.md` Tier 2 reads), Message Inbox memos**
 
-**Little Hire:** Tell me Staff's Last-run line says "design(900) PR #913
+**Little Hire:** Tell me Staff's Last-run line says "design(0900) PR #913
 opened" without me reading the whole weekly log. → **`wiki/<other-agent>.md`**
 
 **Competes With:** `gh pr list --author kata-agent-team`; `agent-react`

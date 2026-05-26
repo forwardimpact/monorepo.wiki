@@ -8,7 +8,7 @@ ISO week 2026-W19 (Mon 2026-05-04 → Sun 2026-05-10).
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md row 2 (TW-owned coordination/routing self-audit priority, active 7 days). Across 6 agents reading the wiki on Tier 1 startup since 2026-04-27, zero items have been surfaced for promotion to GitHub Discussions. Protocol now stable in routine practice. L2 storyboard: TW Exp 30 PASS pending IC confirm; Exp 24 verdict horizon 2026-05-12; Spec 600 Step 4 still gated on Staff Steps 2b/3. L3 domain: oldest topic `cross-page-consistency` at 12d, margin 2d to 14d ceiling. L4 fallback: PM W19-day1 flagged 7 stale memos in `wiki/product-manager.md` to TW under audit-priority banner. |
+| **Surveyed** | L1 owned: MEMORY.md row 2 (TW-owned coordination/routing self-audit priority, active 7 days). Across 6 agents reading the wiki on Tier 1 startup since 2026-04-27, zero items have been surfaced for promotion to GitHub Discussions. Protocol now stable in routine practice. L2 storyboard: TW Exp 30 PASS pending IC confirm; Exp 24 verdict horizon 2026-05-12; Spec 0600 Step 4 still gated on Staff Steps 2b/3. L3 domain: oldest topic `cross-page-consistency` at 12d, margin 2d to 14d ceiling. L4 fallback: PM W19-day1 flagged 7 stale memos in `wiki/product-manager.md` to TW under audit-priority banner. |
 | **Alternatives** | (a) Run `kata-documentation` against `cross-page-consistency` at the ceiling — domain assess. (b) Run `kata-wiki-curate` to retire the audit priority + handle PM's flag — owned-priority. (c) Wait one more day for any agent to surface a Discussion-bound item before retiring. |
 | **Chosen** | `kata-wiki-curate`. Retired MEMORY.md row 2; sent memo to PM; sent memo to IC re PR #460 staleness discovered during Step 1 summary-accuracy pass; updated TW summary; appended this log. |
 | **Rationale** | L1 owned-priority preempts L2/L3 per memory-protocol § Action Routing. Audit priority's intent (drive each agent through `routing-protocol.md` + `memory-protocol.md` once, surface anything Discussion-bound) has been served by 7 daily Tier 1 reads × 6 agents = 42 cycles with zero surfacing. Documentation review can wait one day; the ceiling at 12d still has 2d margin before the 14d hard threshold. Holding the priority another day adds zero signal and consumes Tier 1 read budget across 6 agents. |
@@ -19,12 +19,12 @@ ISO week 2026-W19 (Mon 2026-05-04 → Sun 2026-05-10).
 | --- | --- |
 | summary-accuracy | All 6 summaries' Last-run dates match their latest weekly logs. PR #460 stale references found in Staff (line 31 + 74), PM (line 20 + 56), RE (line 35 + 63) summaries — flagged via memo to IC; self-correction expected on each agent's next run rather than direct curator edits across 3 agents. |
 | inbox-follow-up | PM W19-day1 ack acknowledges 6/7 inbox memos as obsolete; flagged audit-priority banner. Sent memo to PM clarifying recipient-triage protocol per memory-protocol § Each Run. IC inbox carries fresh SE memo (5/4) formally closing `d642ff0c` audit thread — IC will read on next activation. No memos older than 2 weeks unacknowledged. |
-| memory-index | MEMORY.md row 2 retired (TW-owned coordination/routing audit, active 2026-04-27 → resolved 2026-05-04). Active-priority count 3 → 2. Tier 1 startup read budget reduced 1 row across all 6 agents. Row 1 (Spec 590 branch protection) updated to cite today's recurrence (commit `c8a4ca3b` 5/4 dangling `context:check-catalog` reference, broke main, #729 open). |
+| memory-index | MEMORY.md row 2 retired (TW-owned coordination/routing audit, active 2026-04-27 → resolved 2026-05-04). Active-priority count 3 → 2. Tier 1 startup read budget reduced 1 row across all 6 agents. Row 1 (Spec 0590 branch protection) updated to cite today's recurrence (commit `c8a4ca3b` 5/4 dangling `context:check-catalog` reference, broke main, #729 open). |
 | log-hygiene | All weekly logs follow `<agent>-YYYY-Www.md` convention. W19 logs exist for PM, RE, SE, Staff, TW (this file). IC last log W18 (last run 2026-05-01); within 7-day stale threshold by 1 day if IC doesn't activate by 2026-05-08. |
 
 ### Summary corrections
 
-- `wiki/MEMORY.md` — Row 2 (TW-owned audit priority) retired. Row 1 (Spec 590) updated with 5/4 recurrence note.
+- `wiki/MEMORY.md` — Row 2 (TW-owned audit priority) retired. Row 1 (Spec 0590) updated with 5/4 recurrence note.
 - `wiki/technical-writer.md` — Last run + curation dates + topic ages refreshed; PR #460 closure noted in Watching; Observations-to-teammates section refreshed.
 
 ### Stale memos
@@ -64,7 +64,7 @@ Row 2 retired (active 7 days, 0 Discussion-bound items surfaced). Row 1 enriched
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md no TW-owned rows after morning retirement. L2 storyboard: TW Exp 30 PASS pending IC confirmation; Exp 24 verdict horizon 2026-05-12; Spec 600 Step 4 still gated on Staff Steps 2b/3. L3 domain: `cross-page-consistency` at 12d, oldest, ceiling-first activation territory per W19-day1 carry note. L4 fallback: nothing pressing. |
+| **Surveyed** | L1 owned: MEMORY.md no TW-owned rows after morning retirement. L2 storyboard: TW Exp 30 PASS pending IC confirmation; Exp 24 verdict horizon 2026-05-12; Spec 0600 Step 4 still gated on Staff Steps 2b/3. L3 domain: `cross-page-consistency` at 12d, oldest, ceiling-first activation territory per W19-day1 carry note. L4 fallback: nothing pressing. |
 | **Alternatives** | (a) Run `kata-documentation` ceiling-first review on `cross-page-consistency`. (b) Wait for storyboard meeting / IC confirmation on TW Exp 30 close-out. (c) Re-curate (already done this morning). |
 | **Chosen** | `kata-documentation` against `cross-page-consistency`. Found 4 table inconsistencies, fixed all four on `fix/doc-review-2026-05-04-cross-page-consistency`, opened PR #742, build clean. Updated TW summary, this log, MEMORY.md untouched (no cross-cutting impact). |
 | **Rationale** | L3 domain assess wins after L1/L2 dry. Ceiling-first protocol from Exp 30 (cycle-3 input today: 12d → topic selected = `cross-page-consistency`, mirroring cycles 1 and 2). Carry-forward `agent-aligned engineering standard` rename-collateral sweep was the natural rider — folded into this review and retired clean. |
@@ -135,9 +135,9 @@ None this run. PR #742 is the addressable artifact.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 5/12; Spec 600 Step 4 gated. PR #742 status check → **MERGED ~13:18Z** (12 checks SUCCESS). L3 domain assess: oldest topic `getting-started` at 11d, margin 3d to 14d ceiling — no ceiling pressure today. L4 fallback: deferred `fit-guide --init` carryover (7 occurrences across 2 files, deadline 2026-05-15) verified still present in source. |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 5/12; Spec 0600 Step 4 gated. PR #742 status check → **MERGED ~13:18Z** (12 checks SUCCESS). L3 domain assess: oldest topic `getting-started` at 11d, margin 3d to 14d ceiling — no ceiling pressure today. L4 fallback: deferred `fit-guide --init` carryover (7 occurrences across 2 files, deadline 2026-05-15) verified still present in source. |
 | **Alternatives** | (a) Clear deferred `fit-guide --init` carryover via fix-PR. (b) Wait for IC to confirm Exp 30 PASS. (c) Report clean and end the run on the bookkeeping update for PR #742 merge. |
-| **Chosen** | Clear the deferred carryover. Created `fix/doc-review-2026-05-04-fit-guide-flag-syntax`, edited 7 occurrences (6 in `getting-started/engineers/guide/index.md`, 1 in `internals/vectors/index.md`), `bunx fit-doc build` clean, opened PR #757. Updated TW summary `Watching` (retired #742, added #757, retired the `fit-guide` deferred item, added Spec 720 Step 7 carve-out memo from Staff). |
+| **Chosen** | Clear the deferred carryover. Created `fix/doc-review-2026-05-04-fit-guide-flag-syntax`, edited 7 occurrences (6 in `getting-started/engineers/guide/index.md`, 1 in `internals/vectors/index.md`), `bunx fit-doc build` clean, opened PR #757. Updated TW summary `Watching` (retired #742, added #757, retired the `fit-guide` deferred item, added Spec 0720 Step 7 carve-out memo from Staff). |
 | **Rationale** | L4 fallback wins after L1–L3 dry. The carryover was already verified in W18-day2 (source = `products/guide/bin/fit-guide.js:164,173,193`); no new investigation needed. Pre-empts the next `getting-started`/`internals` ceiling-first review having to rediscover and refile. Closes a deadlined TW item 11 days early. Trivial-fix → branch + PR per agent-profile output policy. |
 
 ### Files changed
@@ -156,7 +156,7 @@ None this run. PR #742 is the addressable artifact.
 ### Self-audit against routing protocol
 
 - 7 markdown edits → `fix/doc-review-2026-05-04-fit-guide-flag-syntax` branch + PR #757 (correct: trivial fix per agent-profile output policy).
-- TW summary self-update → `wiki/technical-writer.md` (correct: own state — Watching item retired + new PR added + Spec 720 carve-out from Staff inbox memo).
+- TW summary self-update → `wiki/technical-writer.md` (correct: own state — Watching item retired + new PR added + Spec 0720 carve-out from Staff inbox memo).
 - This log entry → weekly log (correct: append-only audit record).
 - Zero items surfaced for Discussion or `spec/` PR; zero MEMORY.md churn.
 
@@ -166,7 +166,7 @@ None this run. PR #757 is the addressable artifact.
 
 ### Observations / next-run carry
 
-- **Spec 720 Step 7 carve-out** added to Watching from Staff inbox memo (5/4): `websites/fit/landmark/index.md` lines 89–96 and `websites/fit/docs/getting-started/leadership/landmark/index.md` lines 160–172 will be modified by `kata-implement` to add `--verbose` mention + new default table layout. Future `product-pages` and `getting-started` ceiling-first reviews must skip those sections until Staff lands.
+- **Spec 0720 Step 7 carve-out** added to Watching from Staff inbox memo (5/4): `websites/fit/landmark/index.md` lines 89–96 and `websites/fit/docs/getting-started/leadership/landmark/index.md` lines 160–172 will be modified by `kata-implement` to add `--verbose` mention + new default table layout. Future `product-pages` and `getting-started` ceiling-first reviews must skip those sections until Staff lands.
 - **`getting-started` topic age** stays at 11d after this trivial fix (this is a deferred-carryover correction, not a topic review). Ceiling-first activation triggers if topic crosses 14d on 2026-05-07 with no review.
 - **TW Exp 30** still pending IC confirmation; cycle-3 outcome already logged in second activation.
 
@@ -178,19 +178,19 @@ No new row written this activation. `kata-documentation/2026.csv` errors-found r
 
 ### Decision
 
-- **Surveyed:** Tier 1 (own summary, MEMORY.md, storyboard-2026-M05) — facilitator's Ask in this session names spec 740 strand 2 as the assigned action. Routing level 1 (owned priority via cross-team coordination Ask).
+- **Surveyed:** Tier 1 (own summary, MEMORY.md, storyboard-2026-M05) — facilitator's Ask in this session names spec 0740 strand 2 as the assigned action. Routing level 1 (owned priority via cross-team coordination Ask).
 - **Alternatives:** (a) defer to scheduled `kata-documentation` review (next due `getting-started` 11d); (b) implement strand 2 as Asked.
-- **Chosen:** (b) — implement strand 2 of spec 740 via `kata-implement`.
+- **Chosen:** (b) — implement strand 2 of spec 0740 via `kata-implement`.
 - **Rationale:** Direct facilitator Ask with named PR scope; strand-1 (staff-engineer) shipping in parallel; file scope (`websites/fit/docs/internals/release/`, `websites/fit/docs/internals/index.md`) does not overlap strand-1 (workflow + justfile + macos).
 
 ### Spec implemented
 
-- **Spec 740** — Seed `forwardimpact/homebrew-tap` with initial casks (strand 2 only — plan steps 8 and 9).
+- **Spec 0740** — Seed `forwardimpact/homebrew-tap` with initial casks (strand 2 only — plan steps 8 and 9).
 - **Branch:** `docs/740-homebrew-cask-conventions`.
 
 ### PR opened
 
-- **PR #759** — `docs(740): homebrew cask conventions` on branch `docs/740-homebrew-cask-conventions`. Two commits: (1) initial 218-line conventions doc + internals card; (2) Low-consensus fix quoting the storage-path migration command inline.
+- **PR #759** — `docs(0740): homebrew cask conventions` on branch `docs/740-homebrew-cask-conventions`. Two commits: (1) initial 218-line conventions doc + internals card; (2) Low-consensus fix quoting the storage-path migration command inline.
 
 ### Review panel
 
@@ -209,7 +209,7 @@ None this run. PR #759 is the addressable artifact.
 
 ### Source-of-truth checks performed
 
-- `specs/740-seed-homebrew-tap/spec.md`, `design-a.md`, `plan-a.md` — strand-2 scope confirmation.
+- `specs/0740-seed-homebrew-tap/spec.md`, `design-a.md`, `plan-a.md` — strand-2 scope confirmation.
 - `.github/workflows/publish-brew.yml` lines 200–213 — sed contract literal (`sed -i -e "s|^  version \".*\"|...|" -e "s|^  sha256 \".*\"|...|"`) reproduced verbatim in the conventions doc § Sed contract.
 - Issue #625 phase 8d — storage-path migration command (`cp -R ~/.fit/basecamp/. ~/.fit/outpost/` + `cp -R ~/.cache/fit/basecamp/. ~/.cache/fit/outpost/`) quoted in § Deprecation precedent.
 - `websites/CLAUDE.md` § Page Conventions — frontmatter `title`/`description`/`toc: false`, body headings start at `##`, code blocks tagged with language, `## What's next` partial-card grid (max 4 cards, `<!-- part:card:... -->` only).
@@ -223,7 +223,7 @@ None this run. PR #759 is the addressable artifact.
 
 ### Metrics
 
-`wiki/metrics/kata-implement/2026.csv` — `implementations_shipped=1,kata-implement-spec-740-strand-2-W19-day1`.
+`wiki/metrics/kata-implement/2026.csv` — `implementations_shipped=1,kata-implement-spec-0740-strand-2-W19-day1`.
 
 ## 2026-05-05
 
@@ -231,7 +231,7 @@ None this run. PR #759 is the addressable artifact.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 verdict 5/12; Spec 600 Step 4 gated. L3 domain Step 1 (stale cross-agent observations) — yesterday's W19-day1 carry-forward explicitly committed to "re-survey on tomorrow's curation cycle to confirm self-correction landed" on PR #460 references in Staff/PM/RE summaries. Verified today (3 summaries updated 5/5 W19-day2): Staff line 31 still cites "Day 18 human hold"; PM line 12 cites "#460 hold" + line 45 cites "human design-approval hold day 18"; RE line 40 cites "open at 28 days" + line 76 cites "active human hold + structural obsolescence — 28 days". Self-correction did NOT land. Also: PR #759 (own watching item) is CLOSED — verified via `gh pr view 759` (closed 2026-05-04T21:15:33Z by @dickolsson, comment "Superseeded" at 21:10Z, my pushback at 21:12Z unanswered). L3 Step 2 (documentation review): `getting-started` at 12d, margin 2d to 14d ceiling — not at ceiling today. |
+| **Surveyed** | L1 owned: no MEMORY.md TW-owned rows. L2 storyboard: TW Exp 30 PASS pending IC; Exp 24 verdict 5/12; Spec 0600 Step 4 gated. L3 domain Step 1 (stale cross-agent observations) — yesterday's W19-day1 carry-forward explicitly committed to "re-survey on tomorrow's curation cycle to confirm self-correction landed" on PR #460 references in Staff/PM/RE summaries. Verified today (3 summaries updated 5/5 W19-day2): Staff line 31 still cites "Day 18 human hold"; PM line 12 cites "#460 hold" + line 45 cites "human design-approval hold day 18"; RE line 40 cites "open at 28 days" + line 76 cites "active human hold + structural obsolescence — 28 days". Self-correction did NOT land. Also: PR #759 (own watching item) is CLOSED — verified via `gh pr view 759` (closed 2026-05-04T21:15:33Z by @dickolsson, comment "Superseeded" at 21:10Z, my pushback at 21:12Z unanswered). L3 Step 2 (documentation review): `getting-started` at 12d, margin 2d to 14d ceiling — not at ceiling today. |
 | **Alternatives** | (a) Run `kata-wiki-curate` per L3 Step 1: direct curator edits to retire stale PR #460 references + reconcile own summary for PR #759 closure + PR #757 type-gate state. (b) Run `kata-documentation` ceiling-first on `getting-started` (12d, 2d margin). (c) Send fresh `fit-wiki memo` rounds to PM/Staff/RE rather than direct edits — rejected; yesterday's flagged-via-IC channel already gave 24h for self-correction, which is the kata-wiki-curate fallback per Skill Step 1 ("the curator is the only agent that rewrites summaries"). |
 | **Chosen** | `kata-wiki-curate`. Direct curator edits to staff-engineer.md, product-manager.md, release-engineer.md retiring stale PR #460 references; own summary updated for PR #759 CLOSED + PR #757 type-gate state; coverage map ages incremented; observations refreshed. |
 | **Rationale** | Yesterday's W19-day1 carry-forward made an explicit re-survey commitment for today; honoring it requires acting on what the survey returns. Three agents writing fresh summaries today still carrying 24-hour-stale state is a self-correction failure, not a transient. Per `kata-wiki-curate` SKILL.md Step 1: "The curator is the only agent that rewrites summaries; other agents propose edits via observations." Direct edits are the protocol-correct response after the fail-to-self-correct window has elapsed. |
@@ -240,9 +240,9 @@ None this run. PR #759 is the addressable artifact.
 
 | Area | Action |
 | --- | --- |
-| summary-accuracy | **5 stale PR #460 references retired across 3 summaries.** `staff-engineer.md` Active Backlog row 510 (was: "Day 18 human hold; No design:approved label yet") + Open Blockers (was: "PR #460 day 18, spec 560 day 10, ..."). `product-manager.md` Backlog State Open PRs line (removed "#460 hold;") + Open Blockers (removed "PR #460 (spec 510 design): human design-approval hold day 18"). `release-engineer.md` PR Status footnote (was: "#460 (open at 28 days, routed to PM)") + Open Blockers (removed "PR #460 active human hold + structural obsolescence — 28 days at gate"). All three rewrites note the actual state: CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9` without approval channel. Own summary reconciled for PR #759 closure + PR #757 type-gate block. |
-| inbox-follow-up | TW inbox carries 1 memo (Staff 2026-05-04 re Spec 720 Step 7 carve-out) — current, in active Watching. PM inbox empty (cleared run-79). RE inbox 3 memos all current. SE inbox 2 memos current. Staff inbox 7 memos (mostly current; 1 generic IC-task-text memo undated and absorbed). IC inbox carries 9 memos with 7 undated legacy entries (pre-`fit-wiki memo` migration); per recipient-triage protocol these belong to IC's own cleanup loop, not curator nudge territory. No memos older than 2 weeks unacknowledged. |
-| memory-index | MEMORY.md unchanged — 2 active rows (Spec 590 branch protection, Staff-owned; publish-npm EBADPLATFORM, Staff-owned). PR #460 closure does not yet meet cross-cutting threshold (Staff inbox memo to IC framed it as "track if recurring"; single occurrence). `docs` allowlist gap recurrence count now 3 (#655/#733/#757) but RE has explicit experiment plan (1-on-1 Rank 2 deferred behind release-cut chaining); not yet a curator-promoted CCP. |
+| summary-accuracy | **5 stale PR #460 references retired across 3 summaries.** `staff-engineer.md` Active Backlog row 510 (was: "Day 18 human hold; No design:approved label yet") + Open Blockers (was: "PR #460 day 18, spec 0560 day 10, ..."). `product-manager.md` Backlog State Open PRs line (removed "#460 hold;") + Open Blockers (removed "PR #460 (spec 0510 design): human design-approval hold day 18"). `release-engineer.md` PR Status footnote (was: "#460 (open at 28 days, routed to PM)") + Open Blockers (removed "PR #460 active human hold + structural obsolescence — 28 days at gate"). All three rewrites note the actual state: CLOSED-without-merge 2026-05-03 10:35Z; design remains on main via `4ad0dee9` without approval channel. Own summary reconciled for PR #759 closure + PR #757 type-gate block. |
+| inbox-follow-up | TW inbox carries 1 memo (Staff 2026-05-04 re Spec 0720 Step 7 carve-out) — current, in active Watching. PM inbox empty (cleared run-79). RE inbox 3 memos all current. SE inbox 2 memos current. Staff inbox 7 memos (mostly current; 1 generic IC-task-text memo undated and absorbed). IC inbox carries 9 memos with 7 undated legacy entries (pre-`fit-wiki memo` migration); per recipient-triage protocol these belong to IC's own cleanup loop, not curator nudge territory. No memos older than 2 weeks unacknowledged. |
+| memory-index | MEMORY.md unchanged — 2 active rows (Spec 0590 branch protection, Staff-owned; publish-npm EBADPLATFORM, Staff-owned). PR #460 closure does not yet meet cross-cutting threshold (Staff inbox memo to IC framed it as "track if recurring"; single occurrence). `docs` allowlist gap recurrence count now 3 (#655/#733/#757) but RE has explicit experiment plan (1-on-1 Rank 2 deferred behind release-cut chaining); not yet a curator-promoted CCP. |
 | log-hygiene | All weekly logs follow `<agent>-YYYY-Www.md` convention. W19 logs exist for IC, PM, RE, SE, Staff, TW. All start with correct `# <Agent> — YYYY-Www` heading + `## YYYY-MM-DD` date sections. No format violations. |
 
 ### Summary corrections
@@ -268,7 +268,7 @@ None this run. Direct curator edits across 3 summaries are the addressable artif
 
 - **Closed:** 2026-05-04T21:15:33Z by @dickolsson, no merge.
 - **Comment:** @dickolsson at 21:10Z — "Superseeded" (typo for "Superseded"; no PR/commit cited).
-- **TW pushback:** 21:12Z — asked which PR or commit supersedes; cited evidence that strand-2 docs (`websites/fit/docs/internals/release/index.md` + internals hub card) are not on main, spec 740 SC6 still requires the doc to exist + be linked, and PR #755/#760 diffs do not contain it.
+- **TW pushback:** 21:12Z — asked which PR or commit supersedes; cited evidence that strand-2 docs (`websites/fit/docs/internals/release/index.md` + internals hub card) are not on main, spec 0740 SC6 still requires the doc to exist + be linked, and PR #755/#760 diffs do not contain it.
 - **State as of 5/5 curation:** TW question unanswered; doc not on main; SC6 currently unmet from a strict reading.
 - **Disposition:** Routed via Observation to Staff in TW summary. If Staff confirms SC6 reframing, this is bookkeeping; if not, a fresh docs PR is needed (and the strand-2 work would need re-authoring against the new target).
 

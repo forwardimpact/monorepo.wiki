@@ -6,17 +6,17 @@
 
 | Event | Detail |
 | --- | --- |
-| PR #464 opened | docs(specs): design spec 590 condensed memory and priority index — new design PR from staff-engineer |
+| PR #464 opened | docs(specs): design spec 0590 condensed memory and priority index — new design PR from staff-engineer |
 
 ### PR Classification
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #464 | docs(specs): design spec 590 condensed memory and priority index | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **deferred** — design PRs require human review |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
-| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+| #464 | docs(specs): design spec 0590 condensed memory and priority index | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **deferred** — design PRs require human review |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — unchanged from run-24 |
 
-### Product Review: Design 590
+### Product Review: Design 0590
 
 - **Product alignment**: Strong — directly addresses measured operational cost (25 wiki reads, 60 turns of startup context loading per TW run)
 - **Spec scope**: All 6 design-relevant success criteria covered; no scope expansion; migration and conformance deferred to plan
@@ -47,10 +47,10 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 
 | Event | Detail |
 | --- | --- |
-| PR #453 merged | docs(specs): design 550 seed contract landmark coverage — merged by dickolsson (human) |
-| PR #464 merged | docs(specs): design spec 590 condensed memory and priority index — merged by dickolsson (human) |
+| PR #453 merged | docs(specs): design 0550 seed contract landmark coverage — merged by dickolsson (human) |
+| PR #464 merged | docs(specs): design spec 0590 condensed memory and priority index — merged by dickolsson (human) |
 | PR #471 opened | docs(kata): require push + PR as universal exit gate — new from dickolsson |
-| Issue #459 closed | spec 560 approval escalation — self-closing |
+| Issue #459 closed | spec 0560 approval escalation — self-closing |
 | Issue #439 closed | codegen failure error message — closed externally |
 | `.claude/skills/` write permission | Granted — previously blocked fixes now actionable |
 
@@ -61,7 +61,7 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 | #472 | fix(kata-documentation): remove phantom stages.yaml row | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
 | #473 | fix(kata-product-pr): embed SPEC_DUE phase gate | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
 | #471 | docs(kata): require push + PR as universal exit gate | docs | dickolsson | trusted (repo owner) | 7/7 pass | **deferred** — docs-type requires human merge |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review |
 
 ### Contributor Trust Decisions
 
@@ -90,7 +90,7 @@ No untriaged issues. All 11 open issues already carry the `triaged` label.
 ### Backlog Snapshot
 
 - **Open issues**: 8 (down from 11 — #441 closed by PR #472, #459 self-closed, #439 closed externally)
-- **Open PRs**: 2 (#471 docs from dickolsson, #460 design approval — both awaiting human merge)
+- **Open PRs**: 2 (#471 docs from dickolsson, #0460 design approval — both awaiting human merge)
 - **Critical bugs**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Trivial fixes without PRs**: 1 (#430)
@@ -112,7 +112,7 @@ No external changes since run-26.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | green | **deferred** — design-type requires human review (unchanged) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | green | **deferred** — design-type requires human review (unchanged) |
 
 ### Trivial Fix: Issue #430
 
@@ -134,7 +134,7 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 ### Backlog Snapshot
 
 - **Open issues**: 8 (unchanged; #430 will close when PR #474 merges → 7 = target met)
-- **Open PRs**: 2 (#460 design approval, #474 fix/430 — new)
+- **Open PRs**: 2 (#0460 design approval, #474 fix/430 — new)
 - **Critical bugs**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Trivial fixes without PRs**: 0 (was 1 — #430 now has PR #474)
@@ -180,7 +180,7 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 ### Open Issues After This Run
 
 - **Open issues**: 12 (was 8; +4 from evaluation: #476, #477, #478, #479)
-- **Open PRs**: 2 (unchanged: #460 design-type, #474 fix/430)
+- **Open PRs**: 2 (unchanged: #0460 design-type, #474 fix/430)
 
 ### Metrics Recorded (run-28)
 
@@ -197,16 +197,16 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 | PR #474 merged | fix(map): improve supabase CLI not-found error — **closes #430** |
 | PR #471 merged | docs(kata): require push + PR as universal exit gate — merged by human dickolsson |
 | PR #475 merged | feat(justfile): split install into install-bun and install-gh — merged by human |
-| Spec 480 advanced | `plan draft` → `plan approved` (commit `d7148662`, human approval) |
-| Spec 550 advanced | `design approved` → `plan approved` (PR #466 plan written + human approval) |
-| Spec 560 advanced | `spec draft` → `spec approved` (commit `83c83015`, human approval) |
-| Spec 570 reconfirmed | `spec approved` (commit `0e30a696`, human approval confirmation) |
+| Spec 0480 advanced | `plan draft` → `plan approved` (commit `d7148662`, human approval) |
+| Spec 0550 advanced | `design approved` → `plan approved` (PR #466 plan written + human approval) |
+| Spec 0560 advanced | `spec draft` → `spec approved` (commit `83c83015`, human approval) |
+| Spec 0570 reconfirmed | `spec approved` (commit `0e30a696`, human approval confirmation) |
 
 ### PR Classification
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review (unchanged since run-24) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design-type requires human review (unchanged since run-24) |
 
 ### Issue Triage
 
@@ -226,11 +226,11 @@ No untriaged issues. All 11 open issues carry the `triaged` label.
 ### Backlog Snapshot
 
 - **Open issues**: 11 (down from 12 — #430 closed by PR #474)
-- **Open PRs**: 1 (#460 design approval — human gate)
+- **Open PRs**: 1 (#0460 design approval — human gate)
 - **Critical bugs**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Trivial fixes without PRs**: 0
-- **Specs ready for work**: 4 (480 implement, 550 implement, 560 design, 590 plan)
+- **Specs ready for work**: 4 (480 implement, 550 implement, 0560 design, 0590 plan)
 
 ### Metrics Recorded (run-29)
 
@@ -249,24 +249,24 @@ No untriaged issues. All 11 open issues carry the `triaged` label.
 | 3 | Open issues ≤7 | 🔴 | 11 (down from 12, not 7) |
 | 4 | Fix PRs landed | ✅ | |
 | 5 | Wiki freshness (all summaries within 1 week) | ✅ | |
-| 6 | Spec 480 plan approved + implementation begins | ✅ | `plan implemented` — TW completed (PRs #482+#483) |
+| 6 | Spec 0480 plan approved + implementation begins | ✅ | `plan implemented` — TW completed (PRs #482+#483) |
 | 7 | Security audit coverage ≥3/8 | ✅ | 5/8 |
 | 8 | Docs review coverage ≥5/8 | ✅ | 8/8 |
 | 9 | Open vulnerabilities = 0 | ✅ | |
 | 10 | Release freshness (no package >7 days stale) | ✅ | |
-| 11 | Spec 550 design draft | ✅ | PR #453 merged — spec now at `plan approved` |
+| 11 | Spec 0550 design draft | ✅ | PR #453 merged — spec now at `plan approved` |
 
 **Net: 10/11 green. Only dim 3 (open issues ≤7) remains red.**
 
 ### Q1 — Target Condition Review
 
-Target condition unchanged. 10/11 green with 8 days left. Two dimensions that appeared red in the facilitator snapshot have flipped green based on live data (spec 480 implemented, spec 550 past design draft). No revision needed.
+Target condition unchanged. 10/11 green with 8 days left. Two dimensions that appeared red in the facilitator snapshot have flipped green based on live data (spec 0480 implemented, spec 0550 past design draft). No revision needed.
 
 ### Q2 — Actual Condition
 
 Live counts measured (2026-04-22, storyboard-W17-day3):
 - `open_issues`: **11** (confirmed via `gh issue list`)
-- `open_prs`: **1** (#460 design type, human gate, all CI green)
+- `open_prs`: **1** (#0460 design type, human gate, all CI green)
 - `prs_merged`: 1 (#484 agent profile path fix, merged during this session)
 - `trivial_fixes_without_pr`: **2** (#476 svcpathway missing from guide deps; #477 fit-process-agents missing from getting-started docs) — confirmed via guide `package.json` and docs inspection
 - `issues_needing_specs`: **5** (#331 #332 #335 #357 #432) — unchanged
@@ -341,7 +341,7 @@ Pre-registered expected outcomes:
 | PR | Title | Verdict |
 | --- | --- | --- |
 | #484 | fix(agents): correct memory-protocol.md path in all agent profiles | **merged** (SHA `154a3e7c`) |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | **deferred** — design type, human gate |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | **deferred** — design type, human gate |
 
 ### Metrics Recorded (storyboard-W17-day3)
 
@@ -369,7 +369,7 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | #486 | fix(guide): add @forwardimpact/svcpathway to guide dependencies | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **merged** |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted | 7/7 pass | **blocked** — docs type requires human review |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs | app/forward-impact-ci | trusted | 7/7 pass | **blocked** — docs type requires human review |
 
 ### Contributor Trust Decisions
 
@@ -384,23 +384,23 @@ Step 2 (SPEC_DUE check): wiki summary read, no SPEC_DUE marker found. Proceeded 
 | Issue | Planned Action | Actual Outcome |
 | --- | --- | --- |
 | #476 | 1-line fix: add svcpathway to guide deps | ✅ Fixed — PR #486 merged, issue auto-closed |
-| #477 | Doc fix: add fit-process-agents to Getting Started | Already closed (before this run). Investigation confirmed: `fit-process-agents` removed in spec 580 (commit `8fe94aff`). Root cause was #476, not missing docs. |
-| #478 | Investigate status.js agent counting | ✅ Closed — agent counting code removed in spec 580. "agents — 3" output from pre-580 npm version. Current status.js has no agent field. Bug no longer reproducible. |
+| #477 | Doc fix: add fit-process-agents to Getting Started | Already closed (before this run). Investigation confirmed: `fit-process-agents` removed in spec 0580 (commit `8fe94aff`). Root cause was #476, not missing docs. |
+| #478 | Investigate status.js agent counting | ✅ Closed — agent counting code removed in spec 0580. "agents — 3" output from pre-0580 npm version. Current status.js has no agent field. Bug no longer reproducible. |
 
-### Investigation: Spec 580 Transition Artifacts
+### Investigation: Spec 0580 Transition Artifacts
 
-Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claude Agent SDK and MCP, commit `8fe94aff`). Key findings:
+Issues #477 and #478 both traced to the spec 0580 migration (Guide pivot to Claude Agent SDK and MCP, commit `8fe94aff`). Key findings:
 
-- `libagent` library and `fit-process-agents` CLI deleted in spec 580
+- `libagent` library and `fit-process-agents` CLI deleted in spec 0580
 - `countAgents()` function removed from `status.js` in same commit
 - Agent profiles now served by pathway service at runtime (no separate processing step)
-- Evaluation ran from npm-published pre-580 version → observed behaviors not reproducible in current code
+- Evaluation ran from npm-published pre-0580 version → observed behaviors not reproducible in current code
 - Root cause of all "Agent not found" errors: #476 (missing svcpathway dep → pathway service crash)
 
 ### Backlog Snapshot
 
-- **Open issues**: 8 (down from 11 — #476 closed by PR #486, #477 already closed, #478 closed as spec 580 artifact)
-- **Open PRs**: 1 (#460 design approval — human gate, unchanged)
+- **Open issues**: 8 (down from 11 — #476 closed by PR #486, #477 already closed, #478 closed as spec 0580 artifact)
+- **Open PRs**: 1 (#0460 design approval — human gate, unchanged)
 - **Critical bugs**: 0
 - **Issues needing specs**: 5 (#331, #332, #335, #357, #432)
 - **Trivial fixes without PRs**: 0
@@ -409,7 +409,7 @@ Issues #477 and #478 both traced to the spec 580 migration (Guide pivot to Claud
 
 - #476 fixed ✅ (11→10)
 - #477 closed ✅ (10→9) — already closed before this run; investigation confirmed closure correct
-- #478 closed ✅ (9→8) — spec 580 artifact, no code change needed
+- #478 closed ✅ (9→8) — spec 0580 artifact, no code change needed
 - #438 pending — SE fix PR not yet open; expected 8→7 when SE's PR lands
 
 **Result**: 3/4 closures achieved. open_issues at 8, matching Experiment 7 "Failure mode A" (PM stops at 8, #438 gets to 7 when SE's PR lands). April 30 target of ≤7 still reachable.

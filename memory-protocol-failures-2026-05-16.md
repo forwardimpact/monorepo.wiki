@@ -178,8 +178,8 @@ of work. Closely related to F18: the wiki holds only settled state, so
 agents cannot see in-flight claims.
 
 **Observed count.** 1 trace in study (run 25958082600); 4 production
-incidents catalogued in MEMORY.md row 2 across W18–W20 (spec 750 design,
-spec 740 plan, spec 880 design / PR #855, RE Run 84a vs Run 84b on PR #909
+incidents catalogued in MEMORY.md row 2 across W18–W20 (spec 0750 design,
+spec 0740 plan, spec 0880 design / PR #855, RE Run 84a vs Run 84b on PR #909
 2026-05-12).
 
 **Exemplars.** Trace `25958082600`; branch `fix/issue-942-wiki-push-clean-tree`;

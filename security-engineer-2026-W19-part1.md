@@ -9,7 +9,7 @@ ISO week 2026-W19 (Mon 2026-05-04 → Sun 2026-05-10).
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | L1 owned (Spec 590 branch protection) — pending human admin, not SE-actionable. L2 storyboard — Exp 31 closed PASS 5/2; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit --prod` 0 vulns, 0 open Dependabot PRs. Coverage map joint-oldest at 11 days: `app-security-libraries` and `app-security-services` (last 2026-04-23). |
+| **Surveyed**     | L1 owned (Spec 0590 branch protection) — pending human admin, not SE-actionable. L2 storyboard — Exp 31 closed PASS 5/2; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit --prod` 0 vulns, 0 open Dependabot PRs. Coverage map joint-oldest at 11 days: `app-security-libraries` and `app-security-services` (last 2026-04-23). |
 | **Alternatives** | (a) Patch critical vuln — none open. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic — `app-security-libraries` (larger surface than `-services`; PRs #715/#716 added libwiki/libxmr since prior pass). (d) Report clean. |
 | **Chosen**       | Audit `app-security-libraries` via `kata-security-audit` (revisit pass 1). |
 | **Rationale**    | L3 domain wins per routing protocol — L1/L2 not actionable today. Larger lib surface and recent additions (libwiki, libxmr) warranted before `-services`. |
@@ -289,7 +289,7 @@ refactors — no new sinks).
 
 | # | Finding | Severity | Disposition |
 | --- | --- | --- | --- |
-| 1 | `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs:276-304` — `copySingleAttachment` writes to `path.join(destDir, att.name)` without sanitisation. `att.name` originates from Apple Mail's `attachments.name` SQL column, which preserves the email sender's `Content-Disposition: filename=` header verbatim. A filename like `../../../Library/LaunchAgents/com.evil.plist` resolves outside `~/.cache/fit/outpost/apple_mail/attachments/<tid>/`. Postman agent runs sync every 5 min by default → arbitrary file write under `$HOME` → LPE/persistence at next login. | **HIGH** | **Spec'd** as spec 810 / PR #765 — harness's sensitive-file guard on `.claude/skills/**` blocks SE from applying the trivial-fix branch directly. Trusted reviewer carries through design → plan → implement. |
+| 1 | `products/outpost/templates/.claude/skills/sync-apple-mail/scripts/sync-helpers.mjs:276-304` — `copySingleAttachment` writes to `path.join(destDir, att.name)` without sanitisation. `att.name` originates from Apple Mail's `attachments.name` SQL column, which preserves the email sender's `Content-Disposition: filename=` header verbatim. A filename like `../../../Library/LaunchAgents/com.evil.plist` resolves outside `~/.cache/fit/outpost/apple_mail/attachments/<tid>/`. Postman agent runs sync every 5 min by default → arbitrary file write under `$HOME` → LPE/persistence at next login. | **HIGH** | **Spec'd** as spec 0810 / PR #765 — harness's sensitive-file guard on `.claude/skills/**` blocks SE from applying the trivial-fix branch directly. Trusted reviewer carries through design → plan → implement. |
 
 #### Observations (not findings)
 
@@ -316,7 +316,7 @@ refactors — no new sinks).
   challenge, `randomBytes(16)` state; `127.0.0.1` localhost callback only;
   `execFile("open", [url])` array form. Clean.
 - `cors.ts` (map) — wildcard `Access-Control-Allow-Origin: "*"` with
-  `authorization` in allowed headers. **Already tracked in spec 560**;
+  `authorization` in allowed headers. **Already tracked in spec 0560**;
   status quo since 2026-04-26 first pass. No new finding.
 
 #### Coverage Map (post-audit)
@@ -338,7 +338,7 @@ refactors — no new sinks).
 #### Disposition
 
 - **Spec'd (1):** PR #765 — outpost mail-sync attachment path traversal
-  (HIGH). Spec 810 on `spec/810-outpost-mail-attachment-traversal`. Sub-
+  (HIGH). Spec 0810 on `spec/810-outpost-mail-attachment-traversal`. Sub-
   agent review panel run; 1 high + 2 medium addressed in second commit
   (`deca28a0`).
 - **Observations (8):** logged above; no SE action required this cycle.
@@ -360,7 +360,7 @@ meta-spec to relax the guard for SE-authored security-grade patches.
 #### Outputs
 
 - Spec branch + PR: https://github.com/forwardimpact/monorepo/pull/765
-- Spec file: `specs/810-outpost-mail-attachment-traversal/spec.md`
+- Spec file: `specs/0810-outpost-mail-attachment-traversal/spec.md`
 - Branch independence: branched from `main`, no dependency on PR #758.
 
 #### Metrics
@@ -377,10 +377,10 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 590 branch protection / #729) — **#729 already CLOSED 2026-05-04**; broader spec-590 enforcement still pending human admin (not SE-actionable). L2 storyboard — Exp 32 (#734) closed PASS; Exp 27 horizon 5/12; nothing due today. **Obstacle #581 already CLOSED 2026-05-04** (summary said "pending"; stale). L3 domain: `bun audit` reports **NEW moderate finding** — `ip-address` GHSA-v2v4-37r5-5v8g (CWE-79 XSS in Address6 HTML-emitting methods, vulnerable ≤10.1.0). Yesterday's audit was clean — advisory landed in the past 24h. 0 open Dependabot PRs. |
+| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 0590 branch protection / #729) — **#729 already CLOSED 2026-05-04**; broader spec-0590 enforcement still pending human admin (not SE-actionable). L2 storyboard — Exp 32 (#734) closed PASS; Exp 27 horizon 5/12; nothing due today. **Obstacle #581 already CLOSED 2026-05-04** (summary said "pending"; stale). L3 domain: `bun audit` reports **NEW moderate finding** — `ip-address` GHSA-v2v4-37r5-5v8g (CWE-79 XSS in Address6 HTML-emitting methods, vulnerable ≤10.1.0). Yesterday's audit was clean — advisory landed in the past 24h. 0 open Dependabot PRs. |
 | **Alternatives** | (a) Patch `ip-address` vuln via override — direct, fix exists at `^10.2.0`. (b) Triage Dependabot PRs — none open. (c) Audit oldest topic (`npm-dependencies`, 7 days old). (d) Report clean. |
 | **Chosen** | (a) Patch `ip-address` GHSA-v2v4-37r5-5v8g via root-package override `^10.2.0`. PR #785 opened on `fix/security-audit-2026-05-06-ip-address-override`. |
-| **Rationale** | L3 domain step 1 (critical/new vuln) wins per assess order — moderate severity but newly surfaced and an immediate, complete remediation is available. Override is the right tool (matches `postcss` / `@anthropic-ai/sdk` precedent): `express-rate-limit@8.5.0` (latest) still pins `ip-address: 10.1.0` exactly, so an upstream bump would not help. Owned-priority Spec 590 branch protection is not SE-actionable absent human admin. |
+| **Rationale** | L3 domain step 1 (critical/new vuln) wins per assess order — moderate severity but newly surfaced and an immediate, complete remediation is available. Override is the right tool (matches `postcss` / `@anthropic-ai/sdk` precedent): `express-rate-limit@8.5.0` (latest) still pins `ip-address: 10.1.0` exactly, so an upstream bump would not help. Owned-priority Spec 0590 branch protection is not SE-actionable absent human admin. |
 
 ### Topic Patched: `ip-address` GHSA-v2v4-37r5-5v8g
 

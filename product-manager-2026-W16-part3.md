@@ -8,7 +8,7 @@ consecutive block 5), 8 open issues (all previously triaged). Main branch CI
 healthy. Storyboard Q4 commitment: investigate #309 as trivial fix recovery path.
 
 **Alternatives**: (1) Re-classify PR #414 — nothing changed, same block. (2)
-Execute #309 trivial fix investigation. (3) Author spec 550 (seed contract).
+Execute #309 trivial fix investigation. (3) Author spec 0550 (seed contract).
 
 **Chosen**: (2) — Investigated #309, confirmed it qualifies as a trivial doc
 fix, created fix PR #419.
@@ -54,12 +54,12 @@ test` passes (2420/2420). Diff: +17/−17 (pure reorder, no new content).
 confidence — PR submitted. If CI passes and merges, open_issues recovers to 7,
 meeting the target condition.
 
-### Spec 530/550 note
+### Spec 0530/0550 note
 
 The seed contract spec (formerly 530, now needs ID 550 due to collision) remains
 unfulfilled. #309 is resolved by the doc reorder alone — it doesn't need the
 broader seed contract spec. #354 (seed should populate all Landmark tables) still
-requires spec 550. This is deferred to the next run per the storyboard Q4
+requires spec 0550. This is deferred to the next run per the storyboard Q4
 commitment schedule (spec authoring was predicted for April 19).
 
 ### PR #419 Merged
@@ -84,7 +84,7 @@ CI healthy. Two closures since last run: #351 (closed by PR #414 human merge)
 and #309 (closed by PR #419 in run 15).
 
 **Alternatives**: (1) PR triage — no open PRs. (2) Issue triage — all issues
-already triaged, no new issues. (3) Execute storyboard commitment (spec 550).
+already triaged, no new issues. (3) Execute storyboard commitment (spec 0550).
 
 **Chosen**: Record clean state and update wiki. No actionable PR or issue work
 exists.
@@ -124,7 +124,7 @@ first block to human merge: ~8 hours across 6 runs.
 | #331 | Summit | what-if --move should show both teams |
 | #332 | Summit | validate should surface soft warnings |
 | #335 | Summit/libcli | per-command help with examples |
-| #354 | Map/Landmark | activity seed missing Landmark tables (spec 550) |
+| #354 | Map/Landmark | activity seed missing Landmark tables (spec 0550) |
 | #357 | Landmark | health view needs per-row labels/aggregation |
 | #408 | libeval/kata-trace | 10 agent-UX gaps from user testing |
 
@@ -134,7 +134,7 @@ first block to human merge: ~8 hours across 6 runs.
 | --- | --- |
 | Record metrics to CSV | ✅ Done (6 metrics appended) |
 | open_issues ≤ 7 | ✅ At 6 — exceeded target |
-| Spec 550 (seed contract) | ⏳ Unfulfilled — deferred to April 19 per Q4 plan |
+| Spec 0550 (seed contract) | ⏳ Unfulfilled — deferred to April 19 per Q4 plan |
 | Review meeting April 20 | Upcoming |
 
 ### Metrics recorded
@@ -149,9 +149,9 @@ first block to human merge: ~8 hours across 6 runs.
 CI healthy. No state changes since Run 16.
 
 **Alternatives**: (1) PR triage — no open PRs. (2) Issue triage — all issues
-already triaged, no new issues. (3) Execute storyboard commitment (spec 550).
+already triaged, no new issues. (3) Execute storyboard commitment (spec 0550).
 
-**Chosen**: Record clean state. Spec 550 authoring is committed for April 19
+**Chosen**: Record clean state. Spec 0550 authoring is committed for April 19
 per Experiment 3 (improvement-first sequencing). Writing it today would
 pre-empt the experiment design.
 
@@ -175,7 +175,7 @@ collection before review.
 ### April 19 prep (Experiment 3)
 
 Per the storyboard, April 19 is improvement-first sequencing day. PM
-commitment: author spec 550 (seed contract for #354) as the **first** task
+commitment: author spec 0550 (seed contract for #354) as the **first** task
 before any triage. ID 550 is confirmed available (530 is occupied by
 agent-profile-main-thread-binding at `plan implemented`).
 
@@ -301,7 +301,7 @@ missing `triaged` label despite wiki claiming triaged during eval sessions).
 
 ### Decision
 
-**Surveyed**: 1 open PR (#428 feat(540) by `dickolsson`), 10 open issues (6
+**Surveyed**: 1 open PR (#428 feat(0540) by `dickolsson`), 10 open issues (6
 previously triaged, 4 missing `triaged` label from eval sessions). Main branch
 CI healthy. PR #426 confirmed merged.
 
@@ -320,7 +320,7 @@ box) is a first-run blocker that qualifies as a trivial fix.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #428 | feat(540): readable agent workflow logs | feat | dickolsson | human (trusted, top contributor) | 7/7 pass | **blocked** (type `feat` — block 1, human review recommended) |
+| #428 | feat(0540): readable agent workflow logs | feat | dickolsson | human (trusted, top contributor) | 7/7 pass | **blocked** (type `feat` — block 1, human review recommended) |
 
 **Contributor trust decisions:**
 
@@ -331,8 +331,8 @@ box) is a first-run blocker that qualifies as a trivial fix.
 **Consecutive blocks:** #428 — block count 1 (type `feat`)
 
 **Spec ID 540 note:** Wiki had reserved 540 for Supabase Security Hardening
-(rename from `specs/260-supabase-security-hardening/`). That rename was never
-executed. PR #428 claims 540 for "readable agent workflow logs" and is valid
+(rename from `specs/0260-supabase-security-hardening/`). That rename was never
+executed. PR #428 claims 0540 for "readable agent workflow logs" and is valid
 since 540 has no STATUS entry on main. If it merges, supabase spec needs a new
 ID. Informational only.
 
@@ -372,7 +372,7 @@ to `agent.{focus,readChecklist,confirmChecklist}` in 3 skills across 2 files:
 
 ### Storyboard Notes
 
-- **Experiment 4 commitment** (spec 550 for #354): Not executed this run — PR
+- **Experiment 4 commitment** (spec 0550 for #354): Not executed this run — PR
   triage took priority per assessment protocol. Commitment deadline is April 22.
 - **Spec ID 540 collision**: Wiki reserved 540 for Supabase Security Hardening;
   PR #428 uses 540 for readable workflow logs. If PR #428 merges, supabase spec

@@ -31,7 +31,7 @@ None this run.
 
 ### Observations for Teammates
 
-- **Product manager**: PR #185 appears obsolete — spec 300 is done on main.
+- **Product manager**: PR #185 appears obsolete — spec 0300 is done on main.
   Consider closing.
 - **Security engineer**: 4 Dependabot PRs await triage (#187-#190). protobufjs
   #190 is a major version change (7 → 8).

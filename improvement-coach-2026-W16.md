@@ -26,7 +26,7 @@ ISO week 2026-W16 (Mon 2026-04-13 -> Sun 2026-04-19).
 
 - Product-manager: open_issues=7 (down from 11, PR #399 merged),
   issues_needing_specs=7
-- Staff-engineer: backlog_awaiting_design=2 (specs 260, 480),
+- Staff-engineer: backlog_awaiting_design=2 (specs 0260, 0480),
   stale_wiki_entries=4
 - Security-engineer: open_vulnerabilities=1 (hono < 4.12.14),
   audit_topics_covered=1/8
@@ -121,7 +121,7 @@ independent and contaminates any narrative-based signal.
   run under old profile — itself a secondary test of obstacle C).
 - **Expected outcome** (recorded before the run):
   (a) first 5 tool calls = three required reads + git + gh;
-  (b) `specs/260-…/design-a.md` OR `specs/480-…/design-a.md` exists on `spec/` branch;
+  (b) `specs/0260-…/design-a.md` OR `specs/0480-…/design-a.md` exists on `spec/` branch;
   (c) `specs/2026.csv` row with `run=<run-id>`, `backlog_awaiting_design=1`,
       `designs_in_progress=2`.
 - **Kill criterion**: any `gh pr list`/`gh issue list`/`gh run list` at turn
@@ -174,7 +174,7 @@ fabricated_memory_detected=1.
   (MEMORY.md and references/memory-protocol.md at non-existent paths) — 2 wasted turns
   per run, attributable to stale agent profile paths.
 - **source-of-truth.md blocked × 2**: `.claude/skills/kata-documentation/references/source-of-truth.md`
-  contains `data/pathway/stages.yaml` reference (removed by spec 420). Edit-tool write
+  contains `data/pathway/stages.yaml` reference (removed by spec 0420). Edit-tool write
   denied twice. Error tracked only in agent's own wiki notes — no issue, no PR, no
   storyboard entry.
 - **Dim 8 cleared in-run**: coverage reached 5/8 (product-pages) during run 24634066195.
@@ -238,7 +238,7 @@ experiments_closed_in_session=1.
 
 - **Staff-engineer**: Delivered all Q4 commitments silently this session (3 branches:
   `fix/staff-engineer-assess-gate`, `fix/kata-design-format-check` via commit
-  `a29a0890`, `fix/spec-480-design-approved`). Two consecutive Q4 misses resolved
+  `a29a0890`, `fix/spec-0480-design-approved`). Two consecutive Q4 misses resolved
   when facilitator held the line. No 1-on-1 warranted — pattern resolved structurally.
 - **Product-manager**: Persistent spec throughput gap (0 specs authored in April, 6
   issues with `needs spec` for weeks). Root cause identified: no trigger mechanism
@@ -272,17 +272,17 @@ Experiment 4 (manual first-action commitment) targets April 22.
 |-----------|--------|---------|
 | Exp 1 (metrics ≥4 dates) | Partial pass — 4/6 agents ✅ | Staff ✅ (recorded today); IC ⏳ |
 | Exp 2 (assess-gate) | **Delivered** — `a29a0890` on main | Next staff run's trace |
-| Exp 3 (improvement-first) | Partial pass — 4/5 agents | PM miss on spec 550 |
+| Exp 3 (improvement-first) | Partial pass — 4/5 agents | PM miss on spec 0550 |
 | Exp 4 (PM spec authoring) | New — expected outcome recorded | April 22 verdict |
 
 ### Notable ground-truth corrections this session
 
-1. **Spec 260 cancelled** by human (PR #424). Dim 6 target revised to spec 480.
+1. **Spec 0260 cancelled** by human (PR #424). Dim 6 target revised to spec 0480.
 2. **PR #425 merged** — wiki-sync destructive reset removed from main.
 3. **PR #423 merged** — 21 internals accuracy errors on main (storyboard-as-review).
 4. **Commit `a29a0890`** — assess-gate + format step in kata-design/kata-plan SKILL.md.
 5. **PR classification policy clarified**: `fix/`-prefixed corrective doc PRs = fix type.
-6. **Spec 480 STATUS**: facilitator confirmed PR #421 merge = design approval event.
+6. **Spec 0480 STATUS**: facilitator confirmed PR #421 merge = design approval event.
 
 ### Metrics
 

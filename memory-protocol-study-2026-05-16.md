@@ -259,7 +259,7 @@ only in workflow logs.
 participant traces. Every observation returned `push: committed and pushed`.
 The agents who used it: facilitator-as-RE on PR #941 (×4 during the
 investigation of issue #942), PM on issue #942 triage (×2), SE fixing issue
-#942 (×1), PM writing spec 980 (×1). Always a single-shot `bunx fit-wiki push
+#942 (×1), PM writing spec 0980 (×1). Always a single-shot `bunx fit-wiki push
 2>&1` with no flags.
 
 **`bunx fit-wiki memo`** — **Zero observed invocations across all traces.**
@@ -331,7 +331,7 @@ appear to publish trace artifacts to this monorepo). Useful runs:
 | 25958034476 | React | facilitator + PM + SE | Issue #942 triage → fix PR pipeline |
 | 25958082600 | React | facilitator + SE | SE duplicate-work collision |
 | 25958700047 | React | facilitator + SE | Flaky-benchmark routing |
-| 25958784360 | React | facilitator + PM | Spec 980 written; 12 panel sub-agents |
+| 25958784360 | React | facilitator + PM | Spec 0980 written; 12 panel sub-agents |
 | 25958852003 | Interview | supervisor (PM-cast) + agent (errored) | Kata-interview with persona |
 
 ### When the protocol fires
@@ -423,7 +423,7 @@ turn 6:  Bash    gh api .../comments/<id>   ← fetch the approval signal
 turn 10: Bash    git log --format='%an' | sort | uniq -c   ← trust check
 turn 12: Read    wiki/STATUS.md
 turn 14: Read    .claude/agents/references/approval-signals.md
-turn 18: Edit    wiki/STATUS.md ("970\tspec\tapproved" line added)
+turn 18: Edit    wiki/STATUS.md ("0970\tspec\tapproved" line added)
 turn 20: Bash    cd wiki && git add STATUS.md && git commit -m "..."   ← ⚠
 turn 26: Bash    cd monorepo && gh pr merge 941 --squash
 ```

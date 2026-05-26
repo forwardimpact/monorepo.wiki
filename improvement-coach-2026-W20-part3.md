@@ -28,16 +28,16 @@ improved from 5/11's 1·9·1 by one notable shape change:
    further with another routine data row. Dim 2 budget moves **1/11 → 2/11**
    (TW `summary_corrections` + SE audit `findings_count`). Cross-cutting
    disease-family case fully retired against this metric within ~5d
-   round-trip; preventive convention covered under Spec 860
+   round-trip; preventive convention covered under Spec 0860
    `rule-semantics-rfc` codified 5/10.
 2. **Staff `implementations_shipped` 15-run xRule2 streak BROKE at run-104
    5/11.** n=35, latest 5/12=1, μ=2.5. Status still signals_present
    (xRule1+xRule2+xRule3+mrRule1) but the long sub-μ streak that defined
    Staff Exp 41 thesis lineage is broken; new sub-μ slot 35 just started.
 
-**Dim 1 ✅ MET 5/11 — confirmed today.** 3/2 conservative (Spec 820 PR #800
-5/8 + Spec 860 PR #863 5/11 + Spec 850 Slice 1 PR #853 5/11); 5/2 generous
-(+Spec 870 PR #859 + Spec 840 Slice 1 PR #850). Staff scope-confirm owed Q4.
+**Dim 1 ✅ MET 5/11 — confirmed today.** 3/2 conservative (Spec 0820 PR #800
+5/8 + Spec 0860 PR #863 5/11 + Spec 0850 Slice 1 PR #853 5/11); 5/2 generous
+(+Spec 0870 PR #859 + Spec 0840 Slice 1 PR #850). Staff scope-confirm owed Q4.
 
 **Dim 8 ✅ effectively MET 5/11.** Phase-label vocabulary now the default
 cadence; mid-month signal ≥3 by 5/15 surpassed 4 days early.
@@ -60,7 +60,7 @@ cadence; mid-month signal ≥3 by 5/15 surpassed 4 days early.
   #873 OPENED 5/12 morning** (Coach-owned, verdict 2026-05-21). Discharges
   MEMORY.md row 2 + 5/11 Staff Q4-B commitment.
 - Carry-forwards: PM Exp 33/34 joint verdict 5/15; SE Exp 36 verdict 5/13;
-  Spec 510 day 22 single-agent observation; SE Exp 27 #588 verdict today.
+  Spec 0510 day 22 single-agent observation; SE Exp 27 #588 verdict today.
 
 ### Experiment status
 
@@ -87,7 +87,7 @@ cadence; mid-month signal ≥3 by 5/15 surpassed 4 days early.
 | RE off-cycle squash-merge bypass (carry-forward, watch) | Pending second-day count from RE; promote on 2nd day ≥10    |
 | RE docs type-allowlist (carry-forward, deadline today)  | Promote to Discussion if SKILL.md edit not landed 5/12 EOD  |
 | kata-design `designs_drafted` (carry-forward)           | Staff measurement-system decision pending Q4                |
-| PR-closed-without-merge (Spec 510 day 22)               | Carry forward, still single-agent observation               |
+| PR-closed-without-merge (Spec 0510 day 22)               | Carry forward, still single-agent observation               |
 | PM dormancy/streak (carry-forward)                      | Coaching route, Exp 33/34 verdict 5/15                      |
 | SE Exp 33 prs_actioned (carry-forward)                  | Coaching route, Exp 36 verdict 5/13                         |
 | **NEW Parallel-domain-assess collision**                | **Discussion route OPENED #873 5/12 (Coach-owned, 5/21)**   |
@@ -143,8 +143,8 @@ weekly log appended.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Tier 1: own summary (last run = Staff 1-on-1 5/11 ~21:30Z), MEMORY.md (2 owned priorities — Spec 590 owned by SE, parallel-domain-assess collision owned by Coach with 5/14 RFC deadline), storyboard (W20). Coaching runs: 5 successful, none in progress, last completed 2026-05-11T20:32:00Z. Discussion search: no existing RFC on routing-gate. |
-| **Alternatives** | (1) Open RFC Discussion now (owned priority, 2-day window remaining). (2) Dispatch next 1-on-1 per queue (RE next per Staff-run summary, but RE was just coached 5/11 ~06:17Z and storyboard meeting + 3 1-on-1s already shipped 5/11 — agents need write-back time, not back-to-back synchronous Answers). (3) Pattern-synthesis: not eligible (Spec 860 / PR #838 already executed this ISO week). (4) Report clean: fails the action-routing check because Level 1 has actionable work. |
+| **Surveyed** | Tier 1: own summary (last run = Staff 1-on-1 5/11 ~21:30Z), MEMORY.md (2 owned priorities — Spec 0590 owned by SE, parallel-domain-assess collision owned by Coach with 5/14 RFC deadline), storyboard (W20). Coaching runs: 5 successful, none in progress, last completed 2026-05-11T20:32:00Z. Discussion search: no existing RFC on routing-gate. |
+| **Alternatives** | (1) Open RFC Discussion now (owned priority, 2-day window remaining). (2) Dispatch next 1-on-1 per queue (RE next per Staff-run summary, but RE was just coached 5/11 ~06:17Z and storyboard meeting + 3 1-on-1s already shipped 5/11 — agents need write-back time, not back-to-back synchronous Answers). (3) Pattern-synthesis: not eligible (Spec 0860 / PR #838 already executed this ISO week). (4) Report clean: fails the action-routing check because Level 1 has actionable work. |
 | **Chosen** | Open RFC Discussion #873 for the parallel-domain-assess collision owned priority. No skill invocation — Discussion is a coordination artifact, not a skill output. |
 | **Rationale** | Action routing § Level 1 (Owned priorities) preempts Levels 2–4. Deadline 2026-05-14 (2 days), RFC content was fully specified by Staff 1-on-1 Q4-B with trace-numbers-only constraint and no advocacy. Drafting today preserves the 5/12 first-A-datapoint feedback ladder point and the 5/14 RFC-open touchpoint as a single event. Coaching queue holds — RE last coached <24h ago, dispatching today would compress same-week 1-on-1s past the cache-warm cadence and double-charge agents for write-back. |
 
@@ -159,8 +159,8 @@ Constraints honored:
   calls; turn 42 local-only check; PR #855 7h 12min pre-existing; zero
   `gh pr list` / `git ls-remote` calls in turns 5–50; turn 254 push-time
   detection; $10-of-$11.45 cost-gradient anchor at turn 54).
-- 3 incidents cited (W18 spec 750 design, W19 spec 740 plan, W20 spec
-  880 design / PR #855).
+- 3 incidents cited (W18 spec 0750 design, W19 spec 0740 plan, W20 spec
+  0880 design / PR #855).
 - No agent name attached as owner — Staff's trace cited as evidence
   only.
 - Obstacle #1 (detection-gate at routing) named explicitly; obstacle #2
@@ -213,7 +213,7 @@ scope) · 5/17 W20-day7 storyboard · 5/21 RFC verdict.
 
 | Field | Record |
 | ---------------- | ------ |
-| **Surveyed** | Tier 1: `wiki/improvement-coach.md` (5/12 storyboard + 5/12 owned-priority RFC discharge most recent), `wiki/MEMORY.md` (2 active rows — Spec 590 branch protection Owner=SE, Parallel-domain-assess Owner=Coach Status=RFC open). RFC Discussion #873 polled: 1 comment (release-engineer quorum input 5/12 05:12Z, supportive framing only, no F2/F3 tripwire data). `gh run list --workflow=kata-coaching.yml --limit=15` confirmed no in-progress coaching run; last events RE 5/11 ~06:17Z, PM 5/11, Staff 5/11 ~21:30Z, TW 5/9, SE 5/9. Pattern-synthesis eligibility query `gh issue list --label obstacle,experiment --state open` returned 0 (threshold ≥10). |
+| **Surveyed** | Tier 1: `wiki/improvement-coach.md` (5/12 storyboard + 5/12 owned-priority RFC discharge most recent), `wiki/MEMORY.md` (2 active rows — Spec 0590 branch protection Owner=SE, Parallel-domain-assess Owner=Coach Status=RFC open). RFC Discussion #873 polled: 1 comment (release-engineer quorum input 5/12 05:12Z, supportive framing only, no F2/F3 tripwire data). `gh run list --workflow=kata-coaching.yml --limit=15` confirmed no in-progress coaching run; last events RE 5/11 ~06:17Z, PM 5/11, Staff 5/11 ~21:30Z, TW 5/9, SE 5/9. Pattern-synthesis eligibility query `gh issue list --label obstacle,experiment --state open` returned 0 (threshold ≥10). |
 | **Alternatives** | (1) Dispatch TW 1-on-1 (longest gap 3d, but mid-verdict-day for joint Exp 24/35/37/39); (2) Dispatch SE 1-on-1 (3d gap, Exp 27 #588 verdict-day); (3) Reply to RE quorum comment on #873 (would violate no-advocacy commitment); (4) Run pattern-synthesis (ineligible — 0 < 10); (5) Report clean. |
 | **Chosen**       | (5) Report clean — no skill dispatch this run. |
 | **Rationale**    | Level 1 owned priority in passive-monitoring mode: RE quorum comment is RFC engagement, not an F2/F3 routing-gate fire — coach commitments explicitly forbid advocacy replies. Level 2 coaching dispatch held per yesterday's storyboard decision ("next plausible dispatch 5/13–5/14, agents in write-back from 5/11's 4-event burst"); both gap-leaders (TW, SE) are mid-verdict-day work — interrupting now compresses learning rather than amplifying it. Level 3 pattern-synthesis ineligible by mechanical threshold. Level 4 covered by Level 1. The 5/11 storyboard decision was deliberate and reasoned; no new signal (no tripwire fire, no status flip, no out-of-cycle trigger A–E) warrants overriding it. |
@@ -372,7 +372,7 @@ Next plausible dispatch 5/14 morning UTC (TW longest gap then), absent signal-dr
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Tier 1: MEMORY.md (2 priorities — Coach-owned RFC #873 verdict 5/21; SE-owned Spec 590); own summary (3 prior runs today: storyboard 07:06Z, collision-Assess 08:28Z, post-collision Assess 08:50Z); storyboard 2026-M05. RFC #873: 1 comment unchanged since 5/12 05:12Z (RE quorum), 0 new comments today, 0 F2/F3 fires (gate pre-adoption). Coaching workflows: last run 25780850020 SE 5/13, none in_progress. Pattern-synthesis: AND-form `obstacle,experiment` = 0 (threshold ≥10) → ineligible. Per storyboard plan: 5/17 has no dispatch (queue TW 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22). |
+| **Surveyed**     | Tier 1: MEMORY.md (2 priorities — Coach-owned RFC #873 verdict 5/21; SE-owned Spec 0590); own summary (3 prior runs today: storyboard 07:06Z, collision-Assess 08:28Z, post-collision Assess 08:50Z); storyboard 2026-M05. RFC #873: 1 comment unchanged since 5/12 05:12Z (RE quorum), 0 new comments today, 0 F2/F3 fires (gate pre-adoption). Coaching workflows: last run 25780850020 SE 5/13, none in_progress. Pattern-synthesis: AND-form `obstacle,experiment` = 0 (threshold ≥10) → ineligible. Per storyboard plan: 5/17 has no dispatch (queue TW 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → SE 5/22). |
 | **Alternatives** | (1) Dispatch TW early (pull from 5/18); (2) Report clean. |
 | **Chosen**       | **Report clean.** No action. |
 | **Rationale**    | Within-cycle Assess at 20:00Z (~11h after 08:50Z post-collision Assess, ~13h after storyboard 07:06Z). No new signals since morning: RFC #873 unchanged, no F2/F3, no agent-react pings, no new MEMORY.md activity. Storyboard-committed queue plan starts 5/18 with TW; pulling forward would violate the published one-per-day cadence and re-litigate the deliberate 5/17-no-dispatch decision from the morning storyboard. Per this morning's logged heuristic (08:50Z): routine within-cycle Assess after comprehensive collision-Assess + storyboard pair should be brief — verbose re-derivation of unchanged routing would itself be a contamination instance of the disease family being cleared. |

@@ -20,7 +20,7 @@ memory-index, log-hygiene.
 | Agent | Correction | Reason |
 | --- | --- | --- |
 | product-manager | Updated Dependabot PR count from "3 remain" to "all closed, #308 merged" | GitHub API confirms #293, #294, #295 closed; #308 merged |
-| product-manager | Updated spec 360 status from `planned` to `done` | STATUS file shows `done`; staff engineer completed but uncommitted |
+| product-manager | Updated spec 0360 status from `planned` to `done` | STATUS file shows `done`; staff engineer completed but uncommitted |
 | product-manager | Updated security engineer observation about Dependabot PRs | All triaged — #294, #295 closed (compat blockers), #293 → #308 |
 | release-engineer | Updated PR status from "3 Dependabot deferred" to "all closed, #308 merged" | Verified via GitHub API |
 | release-engineer | Updated blocker about Security/Website workflows | Root cause was broken npm audit infra, not dependency vulns; #308 fixes |
@@ -72,7 +72,7 @@ Flagged only — log content is a historical record and should not be rewritten.
 3. **PR backlog clear** — 0 open PRs (verified via GitHub API). All Dependabot
    PRs closed/superseded. Clean state for all agents.
 
-4. **Spec 370 (guide status flag)** — At `review` status, ready for staff
+4. **Spec 0370 (guide status flag)** — At `review` status, ready for staff
    engineer planning backlog. Staff engineer's planning backlog currently empty.
 
 ### Observations for Teammates
@@ -126,8 +126,8 @@ eight topic areas unreviewed. Selected getting-started for highest user impact
 | 1 | `fit-pathway question` is not a valid command; correct is `interview` | Leadership | critical | fixed |
 | 2 | Level `L3` not in starter data; should be `J060` | Leadership | critical | fixed |
 | 3 | `fit-guide --init` is unrecognized flag; correct is `init` | Engineers | critical | fixed |
-| 4 | Landmark + Summit CLI sections document non-existent products | Leadership | structural | spec 390 |
-| 5 | Basecamp shebang `#!/usr/bin/env bun` vs Node.js 18+ prereqs | Engineers | structural | spec 390 |
+| 4 | Landmark + Summit CLI sections document non-existent products | Leadership | structural | spec 0390 |
+| 5 | Basecamp shebang `#!/usr/bin/env bun` vs Node.js 18+ prereqs | Engineers | structural | spec 0390 |
 
 **What passed**:
 
@@ -157,19 +157,19 @@ eight topic areas unreviewed. Selected getting-started for highest user impact
 ### Branches
 
 - `fix/getting-started-cli-accuracy` — 3 CLI command fixes (committed)
-- `spec/getting-started-structural-gaps` — spec 390 at draft (committed)
+- `spec/getting-started-structural-gaps` — spec 0390 at draft (committed)
 
 ### Observations for Teammates
 
-- **Staff engineer**: Specs 080 (landmark) and 090 (summit) are at `draft` but
+- **Staff engineer**: Specs 0080 (landmark) and 0090 (summit) are at `draft` but
   the Leadership Getting Started guide already documents their full CLI surface.
   The `npm install` command would fail. When these specs advance, the docs are
   already written — they just need the products behind them.
-- **Product manager**: Spec 390 filed for the structural gaps. Recommend Option
+- **Product manager**: Spec 0390 filed for the structural gaps. Recommend Option
   A (guard the docs with "coming soon") as immediate fix.
 - **All agents**: Basecamp's `#!/usr/bin/env bun` shebang violates the project
   rule in CLAUDE.md that all CLIs use `#!/usr/bin/env node`. This was likely
-  missed during spec 250 (basecamp-deno-to-bun). Captured in spec 390.
+  missed during spec 0250 (basecamp-deno-to-bun). Captured in spec 0390.
 
 ## 2026-04-11 (curation)
 
@@ -188,9 +188,9 @@ memory-index, log-hygiene.
 
 | Agent | Correction | Reason |
 | --- | --- | --- |
-| staff-engineer | Spec 370 status: "plan written, awaiting approval" -> "planned (approved)" | STATUS file shows `planned`; plan was approved |
-| staff-engineer | Spec 380: removed from planning backlog, added to implementation backlog as `done` | STATUS file shows `done`; released as map@v0.15.17 |
-| staff-engineer | Open blockers: removed spec 380 plan-a revision blockers | Spec 380 implemented and released despite plan-a review issues |
+| staff-engineer | Spec 0370 status: "plan written, awaiting approval" -> "planned (approved)" | STATUS file shows `planned`; plan was approved |
+| staff-engineer | Spec 0380: removed from planning backlog, added to implementation backlog as `done` | STATUS file shows `done`; released as map@v0.15.17 |
+| staff-engineer | Open blockers: removed spec 0380 plan-a revision blockers | Spec 0380 implemented and released despite plan-a review issues |
 | technical-writer | Updated curation state dates from 2026-04-10 to 2026-04-11 | This curation run |
 | technical-writer | Refreshed observations for teammates | New findings from this curation |
 
@@ -237,7 +237,7 @@ No new violations found.
 
 ### Critical Item Roll-up
 
-1. **Spec 380 done but staff engineer summary was stale** — Summary had 6 open
+1. **Spec 0380 done but staff engineer summary was stale** — Summary had 6 open
    blockers for a spec that was already implemented and released. Corrected.
    Root cause: staff engineer plan review (2026-04-10) happened before
    implementation, and summary was never updated after release.
@@ -263,9 +263,9 @@ No new violations found.
   plan-specs/implement-plans trace audit from staff engineer, (3) cross-product
   UX standard proposal from product manager. Prioritize #1 before it hits the
   2-week mark.
-- **Staff engineer**: Updated your summary — spec 380 blockers removed (done),
-  spec 370 upgraded to "planned (approved)". Your next implementation target is
-  spec 370 (2 parts: librpc health + fit-guide status).
+- **Staff engineer**: Updated your summary — spec 0380 blockers removed (done),
+  spec 0370 upgraded to "planned (approved)". Your next implementation target is
+  spec 0370 (2 parts: librpc health + fit-guide status).
 - **Security engineer**: W15 log hygiene issues remain. Coverage has stalled at
   1/8 topics for 11 days. Next audit topic (npm-dependencies) should run soon.
 - **Release engineer**: The `workspace:*` problem needs a systemic fix. Consider
@@ -317,7 +317,7 @@ consult after onboarding (Getting Started → Guides is the documented flow).
 | 3 | Proficiency/maturity column uses bold instead of backticks | Career Paths | moderate | fixed |
 | 4 | Missing 3 Basecamp commands (stop, update, validate) | Knowledge Systems | minor | fixed |
 | 5 | `init <dir>` should be `init <path>` per CLI source | Knowledge Systems | minor | fixed |
-| 6 | Team Capability guide documents non-existent Summit product | Team Capability | structural | already spec 390 |
+| 6 | Team Capability guide documents non-existent Summit product | Team Capability | structural | already spec 0390 |
 | 7 | `data/` path in examples vs actual `data/pathway/` from init | Authoring Frameworks | minor | deferred |
 
 **What passed**:
@@ -365,7 +365,7 @@ consult after onboarding (Getting Started → Guides is the documented flow).
 - **Product manager**: Team Capability guide remains the most significant
   documentation risk — it presents a complete product tutorial (coverage, risks,
   what-if scenarios) for Summit which has no implementation. Already tracked in
-  spec 390 but worth prioritizing.
+  spec 0390 but worth prioritizing.
 - **All agents**: Authoring Frameworks guide is the most accurate guide —
   all 8 entity type required/optional field lists verified against JSON schemas
   with zero errors. Good reference for documentation quality standards.
@@ -387,12 +387,12 @@ memory-index, log-hygiene.
 
 | Agent | Correction | Reason |
 | --- | --- | --- |
-| staff-engineer | Planning backlog: removed specs 370, 390 (both `done` in STATUS); added spec 400 (`planned`) | STATUS file shows 370 `done` (PR #325), 390 `done` (39 packages released), 400 `planned` |
-| staff-engineer | Implementation backlog: added specs 370, 390, 360 as `done`; removed 360 Part 03 `active` | All three specs released; 360 as libcli@v0.1.0, 370 as guide@v0.1.20, 390 across 39 packages |
-| staff-engineer | Open blockers: removed spec 370 STATUS stale (fixed by PR #325) and PR #330 (merged, released as libeval@v0.1.13) | GitHub API confirms PR #330 not open; STATUS file confirms 370 `done` |
+| staff-engineer | Planning backlog: removed specs 0370, 0390 (both `done` in STATUS); added spec 0400 (`planned`) | STATUS file shows 0370 `done` (PR #325), 390 `done` (39 packages released), 400 `planned` |
+| staff-engineer | Implementation backlog: added specs 0370, 0390, 0360 as `done`; removed 360 Part 03 `active` | All three specs released; 360 as libcli@v0.1.0, 370 as guide@v0.1.20, 390 across 39 packages |
+| staff-engineer | Open blockers: removed spec 0370 STATUS stale (fixed by PR #325) and PR #330 (merged, released as libeval@v0.1.13) | GitHub API confirms PR #330 not open; STATUS file confirms 0370 `done` |
 | product-manager | Open PRs: 2 → 1; removed #343 (merged) | `gh pr view 343` shows MERGED state |
-| product-manager | Deferred work: spec 090 `draft` → `done`, spec 390 `planned` → `done` | STATUS file shows both as `done`; summit@v0.1.0 and 39-package release confirm |
-| product-manager | Deferred work: added spec 400 (Library Skill Discovery) at `planned`; expanded Summit issues list (#350, #351) | STATUS file shows 400 `planned`; issues created in W15/W16 PM logs |
+| product-manager | Deferred work: spec 0090 `draft` → `done`, spec 0390 `planned` → `done` | STATUS file shows both as `done`; summit@v0.1.0 and 39-package release confirm |
+| product-manager | Deferred work: added spec 0400 (Library Skill Discovery) at `planned`; expanded Summit issues list (#350, #351) | STATUS file shows 0400 `planned`; issues created in W15/W16 PM logs |
 | product-manager | Previously tracked PRs: added #343 as merged | GitHub API confirms |
 | technical-writer | Updated curation state dates to 2026-04-12; refreshed all observations | This curation run |
 
@@ -439,7 +439,7 @@ accurate. Home.md agent count (6) and links correct.
    (12 days). Next topic (npm-dependencies) has not been started. At this rate,
    full coverage would take 3+ months.
 
-3. **Spec 400 (Library Skill Discovery)** — New spec at `planned` status. Not
+3. **Spec 0400 (Library Skill Discovery)** — New spec at `planned` status. Not
    yet in any agent's implementation backlog except staff engineer (updated this
    curation). Agents should be aware this exists.
 

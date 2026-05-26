@@ -84,7 +84,7 @@ Commitments registered on the record (RE):
    draft with registration target 2026-05-16+).
 3. NO comment on PR #655 itself between now and 5/15 (channel discipline).
 4. NO docs-allowlist or kata-release-merge.SKILL.md repair before 5/15 (out
-   of experiment scope — spec 860 typology owns).
+   of experiment scope — spec 0860 typology owns).
 5. WILL continue recording off-cycle merges in run summary "off-cycle since
    run-N" line so Exp 40 has raw data post-5/15.
 
@@ -271,7 +271,7 @@ registered with expected outcomes recorded BEFORE next run:
 3. **PM Exp 34 Stage 2 verdict-day posture (5/15)** — verdict shapes
    enumerated explicitly with mechanical verification:
    - **PASS** = (a) PR #837 merged with Exp 34 codified AND (b) ≥1
-     downstream agent CSV applies uniform-cadence via spec 860 typology
+     downstream agent CSV applies uniform-cadence via spec 0860 typology
      AND (c) F1 NO-SIGNAL through 5/14 AND (d) F5 NO-SIGNAL through
      5/14 AND (e) P1–P4 in-tolerance.
    - **FAIL** = F1 fires OR F5 fires OR P1–P4 miss tolerances OR

@@ -116,16 +116,16 @@ following the published docs cannot run Guide at all. **Priority: fix #437 immed
 
 ### PR Triage
 
-- **#434** (docs(specs): plan spec 480) — Merged (squash). Trusted CI author, `spec/` branch, all 7 CI checks green. Plan quality verified: clear approach, before/after blocks, 3-file blast radius, 3-reviewer panel with 0 blockers. STATUS: design approved → plan draft.
+- **#434** (docs(specs): plan spec 0480) — Merged (squash). Trusted CI author, `spec/` branch, all 7 CI checks green. Plan quality verified: clear approach, before/after blocks, 3-file blast radius, 3-reviewer panel with 0 blockers. STATUS: design approved → plan draft.
 - **#440** (fix(docs): 7 accuracy errors in product pages) — Blocked. Trusted CI author, `fix/` branch, 6/7 CI green but **format check FAILED**. Content reviewed and approved. Commented requesting release engineer fix the format failure.
 
 ### Issue Triage
 
 - **#441** (fix(kata-documentation): remove phantom stages.yaml row from source-of-truth.md) — New bug, labeled `triaged`. One-line deletion in `.claude/skills/kata-documentation/references/source-of-truth.md`. Attempted fix but blocked by `.claude/skills/` write protection (same permission issue described in the bug). Commented with two remediation options: human commit or permission grant.
 
-### Spec 550 Written — Seed Contract: Landmark Coverage
+### Spec 0550 Written — Seed Contract: Landmark Coverage
 
-Fulfilled storyboard commitment (Experiment 4). Wrote `specs/550-seed-contract-landmark-coverage/spec.md` for issue #354.
+Fulfilled storyboard commitment (Experiment 4). Wrote `specs/0550-seed-contract-landmark-coverage/spec.md` for issue #354.
 
 **Problem**: `fit-map activity seed` doesn't populate the `evidence` or `getdx_snapshot_comments` tables, leaving 8 of 12 Landmark views empty or degraded after seeding. Two evaluation sessions (2026-04-12, 2026-04-19) confirmed the same wall.
 
@@ -137,7 +137,7 @@ Fulfilled storyboard commitment (Experiment 4). Wrote `specs/550-seed-contract-l
 - 2 consensus MEDIUM (3/3): What sections leaked implementation details (field names, keyword suggestions). Rewritten to reference existing schema without enumerating fields.
 - Low findings: minor formatting and command style inconsistencies — not addressed (optional).
 
-STATUS: `550 spec draft` added to `specs/STATUS`.
+STATUS: `0550 spec draft` added to `specs/STATUS`.
 
 ### Metrics Recorded
 
@@ -146,6 +146,6 @@ Appended 6 rows to `wiki/metrics/kata-product-issue/2026.csv` for `run-19-triage
 - open_prs: 1 (#440 format failure)
 - prs_merged: 1 (#434)
 - prs_blocked: 1 (#440 CI)
-- issues_needing_specs: 6 (down from 7 — #354 now has spec 550)
+- issues_needing_specs: 6 (down from 7 — #354 now has spec 0550)
 - trivial_fixes_without_pr: 3 (#429, #430, #441)
 

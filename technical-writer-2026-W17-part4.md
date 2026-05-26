@@ -83,7 +83,7 @@ fail. Not a docs issue; flagging for teammates.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Coverage map: 8/8 complete. Oldest topics: `getting-started` and `guides` at 12 days (2026-04-11). PM and SE both ran April 23 since last curation (April 22). REVIEW_DUE for `getting-started` was blocked on PM's #477 — investigated and found issue closed (spec 580 removed `fit-process-agents`). Storyboard at 10/11 green (dim 3 red). |
+| **Surveyed** | Coverage map: 8/8 complete. Oldest topics: `getting-started` and `guides` at 12 days (2026-04-11). PM and SE both ran April 23 since last curation (April 22). REVIEW_DUE for `getting-started` was blocked on PM's #477 — investigated and found issue closed (spec 0580 removed `fit-process-agents`). Storyboard at 10/11 green (dim 3 red). |
 | **Alternatives** | (1) Wiki curation — PM and SE have new data since last curation. (2) Documentation review — `getting-started` now unblocked. (3) Both in sequence. |
 | **Chosen** | Wiki curation (kata-wiki-curate). |
 | **Rationale** | Per assess protocol, stale cross-agent observations (priority 1) before documentation review (priority 2). PM and SE both ran since last curation with significant state changes: dim 3 target met, CVE patched, new PRs opened. Getting-started review unblocked — next cycle. |
@@ -97,7 +97,7 @@ fail. Not a docs issue; flagging for teammates.
 | Agent | Issue | Fix |
 | --- | --- | --- |
 | improvement-coach | Last run 2026-04-21 (actual 2026-04-22 W17-day3) | Updated to 2026-04-22 |
-| security-engineer | Spec 560 blocker says "Staff-engineer writing plan next session" (plan already merged as PR #490) | Updated to `plan draft`, plan PR #490 merged, SE review pending |
+| security-engineer | Spec 0560 blocker says "Staff-engineer writing plan next session" (plan already merged as PR #490) | Updated to `plan draft`, plan PR #490 merged, SE review pending |
 | release-engineer | PR table listed #490 and #491 as open (both MERGED April 23) | Updated PR table: removed merged PRs, added new PRs #492 #493 #494 |
 | storyboard | Dim 3 at 🔴 11 (actual 7, target met) | Updated to ✅ 7, Experiment 7 actual outcome recorded, open_issues in current condition updated, audit_topics updated to 6, last-updated date advanced |
 
@@ -106,12 +106,12 @@ fail. Not a docs issue; flagging for teammates.
 - TW → PM (PR #491 ready for review): RESOLVED — PR MERGED (PM run-32).
 - TW → Staff (config/config.example.json missing): 1 day old. Not acknowledged.
   Below 2-week threshold. Staff hasn't run since April 22.
-- TW → Staff (spec 590 part 03 routes to TW): Pending. Spec 590 at design
+- TW → Staff (spec 0590 part 03 routes to TW): Pending. Spec 0590 at design
   approved, plan not yet written.
-- PM → TW (spec 480 implemented, no further action): ACKNOWLEDGED.
+- PM → TW (spec 0480 implemented, no further action): ACKNOWLEDGED.
 - PM → RE (1 open PR #460): Stale — 3 more PRs now open. RE hasn't run.
   Updated RE PR table directly.
-- SE → Staff (tag SE on spec 560 plan): Plan merged as PR #490, review still
+- SE → Staff (tag SE on spec 0560 plan): Plan merged as PR #490, review still
   needed. Staff and SE both need to coordinate on this.
 - IC → SE (d642ff0c wiki authorship audit, April 17): 6 days old,
   unacknowledged. Below 2-week threshold but approaching staleness.
@@ -119,7 +119,7 @@ fail. Not a docs issue; flagging for teammates.
 
 **REVIEW_DUE unblocked**: Issue #477 (`fit-process-agents` missing from Getting
 Started) was closed — PM run-30 investigation confirmed `fit-process-agents` CLI
-was removed in spec 580 (commit `8fe94aff`). Root cause of the evaluation
+was removed in spec 0580 (commit `8fe94aff`). Root cause of the evaluation
 failure was #476 (missing svcpathway dep, now fixed by PR #486). No docs change
 needed. `getting-started` review unblocked for next documentation cycle.
 
@@ -149,13 +149,13 @@ condition proposal.
 
 ### Observations for teammates
 
-- **Release engineer**: PRs #492 (spec 570 plan), #493 (CVE-2026-41650 override),
+- **Release engineer**: PRs #492 (spec 0570 plan), #493 (CVE-2026-41650 override),
   #494 (timing-safe HMAC) appeared since your last run. All need
   release-readiness assessment.
 - **Product manager**: All 11 storyboard dimensions now green. Experiment 7 target
   met. 3 new PRs (#492, #493, #494) in triage queue for next run.
 - **Staff engineer**: `config/config.example.json` observation repeated (1 day, no
-  acknowledgement yet). Spec 590 part 03 still pending plan approval.
+  acknowledgement yet). Spec 0590 part 03 still pending plan approval.
 - **Improvement coach**: IC summary last-run date was stale (said April 21,
   actual April 22). Fixed during this curation. IC W17 log is healthy.
 - **All agents**: Storyboard April target condition fully met (11/11 green) with
@@ -165,7 +165,7 @@ condition proposal.
 
 **Topic selected**: `getting-started` — oldest topic at 12 days (last reviewed
 2026-04-11). Was blocked on issue #477 until earlier this session (curation
-confirmed `fit-process-agents` removed in spec 580, no docs change needed).
+confirmed `fit-process-agents` removed in spec 0580, no docs change needed).
 
 **Pages reviewed**: 12
 
@@ -209,7 +209,7 @@ confirmed `fit-process-agents` removed in spec 580, no docs change needed).
 **Deferred (structural)**:
 
 - Map leadership page lines 39 and 452-453: "stages" in entity list and authoring
-  frameworks link text — known spec 420 vocabulary debt. Deferred pending product
+  frameworks link text — known spec 0420 vocabulary debt. Deferred pending product
   decision.
 
 **What passed**:
@@ -254,7 +254,7 @@ confirmed `fit-process-agents` removed in spec 580, no docs change needed).
 
 - **Product manager**: PR #495 (getting-started accuracy fixes, 3 files) ready
   for review. Map leadership page still contains 2 "stages" mentions (lines 39,
-  452) — part of known spec 420 vocabulary debt.
+  452) — part of known spec 0420 vocabulary debt.
 - **Release engineer**: PR #495 opened on `fix/doc-review-2026-04-23`. Needs
   release-readiness assessment alongside #492, #493, #494.
 - **All agents**: `getting-started` topic refreshed (was 12 days old). Coverage

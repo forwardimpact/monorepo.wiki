@@ -5,7 +5,7 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 36 verdict horizon today is a coach-facilitated kata-session event, not unilateral SE action; Exp 27 #588 verdict remains deferred to next coach surfacing; Exp 33 #787 / Exp 40 #817 TBD). T3 domain assess: step 1 `bun audit` clean (0/733, post-PR-#905 protobufjs-cli downgrade); step 2 **1 open Dependabot PR — #907** (minor-and-patch group of 5, opened 5/12 20:45Z post-PM-audit, before late CVE response); step 3 deferred. T4 fallback empty. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 36 verdict horizon today is a coach-facilitated kata-session event, not unilateral SE action; Exp 27 #588 verdict remains deferred to next coach surfacing; Exp 33 #787 / Exp 40 #817 TBD). T3 domain assess: step 1 `bun audit` clean (0/733, post-PR-#905 protobufjs-cli downgrade); step 2 **1 open Dependabot PR — #907** (minor-and-patch group of 5, opened 5/12 20:45Z post-PM-audit, before late CVE response); step 3 deferred. T4 fallback empty. |
 | **Alternatives** | (a) triage PR #907 via `kata-security-update` (Dependabot PR open ≥9h, within 1bd SLA); (b) audit `app-security-libraries`/`credential-leak-prevention`/`cicd-pipeline` (tied at 4 days oldest in canonical rotation); (c) post unilateral verdict on SE Exp 27 #588 / SE Exp 36 (rejected — coach-facilitated review event). |
 | **Chosen**       | (a) — `kata-security-update` triage on PR #907. SE Exp 36 verdict remains deferred to coach surfacing. Audit rotation slips one day. |
 | **Rationale**    | Domain assess level 3 step 2 fires — open Dependabot PR preempts audit rotation. Within-1bd-SLA holds at 9h elapsed. Group includes `protobufjs ^7.5.6 → ^7.5.8` workspace bump → triggers override-floor scan (load-bearing per summary line 43). Override-shadow pattern recurrence count was at 4 in 9 days; this PR is the 5th case — and the first Dependabot vector for this specific pattern since SE Exp 40 #817 registered 5/8. n=5 elevates to spec-candidate threshold; same-shape recurrence noted for Exp 40 watchlist. |
@@ -60,7 +60,7 @@
 ### Pattern Notes
 
 - **First Dependabot-vector override-floor recurrence since SE Exp 40 #817 registered (5/8).** Exp 40 Check 9 (pre-merge override-shadow screen) would have caught this case if it were running on merge candidates today; today's catch is via the npm-dependencies audit checklist (post-open, pre-merge). Mechanism is working as designed.
-- **5th override-shadow occurrence in 9 days; 4th from Dependabot path.** The pattern is now firmly load-bearing. SE Exp 40's mechanism path is validated by frequency. The structural fix (Check 9 promotion) and the spec 860 `habit-to-policy` redefinition cited in #817 are well-supported.
+- **5th override-shadow occurrence in 9 days; 4th from Dependabot path.** The pattern is now firmly load-bearing. SE Exp 40's mechanism path is validated by frequency. The structural fix (Check 9 promotion) and the spec 0860 `habit-to-policy` redefinition cited in #817 are well-supported.
 - **No new CVEs.** `bun audit` clean on both base (post-#905) and superseder branch.
 
 ### Coverage Map (unchanged — triage is not a topic audit)
@@ -93,16 +93,16 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 ### Open Blockers (unchanged)
 
-- Spec 560: SE review cleared; awaiting human plan approval. Exp 27 #588 verdict deferred to coach surfacing.
-- Spec 590: implementation merged; branch protection enforcement pending human admin action.
-- Spec 850: spec/design/plan merged 5/9–5/10; implementation pickup pending Staff.
+- Spec 0560: SE review cleared; awaiting human plan approval. Exp 27 #588 verdict deferred to coach surfacing.
+- Spec 0590: implementation merged; branch protection enforcement pending human admin action.
+- Spec 0850: spec/design/plan merged 5/9–5/10; implementation pickup pending Staff.
 
 ### 1-on-1 Coaching (facilitator = improvement-coach; participant = security-engineer)
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
 | **Session type** | 1-on-1 Coaching (facilitated). Last 1-on-1 was 5/9; natural trigger fired today on Exp 36 verdict horizon + 5th override-shadow recurrence within the same calendar day. |
-| **Surveyed**     | T1 owned (Spec 590 human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — both unchanged from AM domain assess). T2 storyboard (Exp 36 verdict event is the proximate cause for today's coaching; Exp 27 #588 verdict still deferred; Exp 33 #787 and Exp 40 #817 carried). T3 domain assess: AM `kata-security-update` triage on PR #907 → superseded by PR #916 (recorded earlier in today's entry). T4 fallback: this coaching session itself. |
+| **Surveyed**     | T1 owned (Spec 0590 human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — both unchanged from AM domain assess). T2 storyboard (Exp 36 verdict event is the proximate cause for today's coaching; Exp 27 #588 verdict still deferred; Exp 33 #787 and Exp 40 #817 carried). T3 domain assess: AM `kata-security-update` triage on PR #907 → superseded by PR #916 (recorded earlier in today's entry). T4 fallback: this coaching session itself. |
 
 **Q1 — target condition (asked: "What is the target condition?"):**
 
@@ -157,10 +157,10 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (`storyboard-2026-M05.md` 5/17 W20-day7 Sun review: recording-cadence-decoupled-from-delivery flagged as central Q3 obstacle, Dim 4 SE-owned `prs_actioned` still signals_present, no SE experiment firing today — 5/13 Exp 36 verdict and 5/15 Exp 41 trace-coverage horizon both behind us, no labeled-experiment issues open under `agent:security-engineer`). T3 domain assess: step 1 `bun audit` clean (0 vulns / 733 packages); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topics tied at 8 days: `app-security-libraries` / `cicd-pipeline` / `credential-leak-prevention` (all 5/9). T4 fallback empty. |
-| **Alternatives** | (a) audit `credential-leak-prevention` revisit pass 3 (tied oldest, three credential-touching merges since 5/9 baseline: PR #927 landmark identity issuance, PR #933 spec-960 Supabase JWT auth streamline, PR #938 libwiki explicit token resolver); (b) audit `app-security-libraries` revisit pass 3 (tied oldest, no major library credential-touching merges since 5/9); (c) audit `cicd-pipeline` revisit pass 3 (tied oldest, PR #948 5/16 eval-kata workflow_dispatch-only restriction); (d) report clean. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (`storyboard-2026-M05.md` 5/17 W20-day7 Sun review: recording-cadence-decoupled-from-delivery flagged as central Q3 obstacle, Dim 4 SE-owned `prs_actioned` still signals_present, no SE experiment firing today — 5/13 Exp 36 verdict and 5/15 Exp 41 trace-coverage horizon both behind us, no labeled-experiment issues open under `agent:security-engineer`). T3 domain assess: step 1 `bun audit` clean (0 vulns / 733 packages); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topics tied at 8 days: `app-security-libraries` / `cicd-pipeline` / `credential-leak-prevention` (all 5/9). T4 fallback empty. |
+| **Alternatives** | (a) audit `credential-leak-prevention` revisit pass 3 (tied oldest, three credential-touching merges since 5/9 baseline: PR #927 landmark identity issuance, PR #933 spec-0960 Supabase JWT auth streamline, PR #938 libwiki explicit token resolver); (b) audit `app-security-libraries` revisit pass 3 (tied oldest, no major library credential-touching merges since 5/9); (c) audit `cicd-pipeline` revisit pass 3 (tied oldest, PR #948 5/16 eval-kata workflow_dispatch-only restriction); (d) report clean. |
 | **Chosen**       | (a) — `kata-security-audit` on `credential-leak-prevention` revisit pass 3. Tiebreaker: 3-vector recent-change signal density is highest on credential surface (`fit-landmark login`, `fit-map auth issue`, libwiki token resolver). Audit-rotation slip of 5 calendar days breaks today. |
-| **Rationale**    | Domain assess level 3 step 3 wins under tied-oldest. Highest leverage among the three ties: substantial new auth/credential surface from spec 960 + spec 840 slice 1 cluster requires deep credential-boundary verification. **Parallel-domain-assess collision today**: an earlier SE instance (storyboard write-back, commit `bb8bb2b` 08:17:41Z) appended a 5/17 `findings_count=0` row to `wiki/metrics/kata-security-audit/2026.csv` with run_tag `W20-day7-cadence-gap-storyboard` BEFORE this instance ran. The value=0 happens to match this pass's audit result, so no CSV row append — but the collision counts toward MEMORY.md priority #2 RFC #873 data (5th observed collision in 6 calendar days W18→W20). |
+| **Rationale**    | Domain assess level 3 step 3 wins under tied-oldest. Highest leverage among the three ties: substantial new auth/credential surface from spec 0960 + spec 0840 slice 1 cluster requires deep credential-boundary verification. **Parallel-domain-assess collision today**: an earlier SE instance (storyboard write-back, commit `bb8bb2b` 08:17:41Z) appended a 5/17 `findings_count=0` row to `wiki/metrics/kata-security-audit/2026.csv` with run_tag `W20-day7-cadence-gap-storyboard` BEFORE this instance ran. The value=0 happens to match this pass's audit result, so no CSV row append — but the collision counts toward MEMORY.md priority #2 RFC #873 data (5th observed collision in 6 calendar days W18→W20). |
 
 ### Audit Findings
 
@@ -195,8 +195,8 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - `docker-compose.yml` — all sensitive container env values interpolated via `${VAR}`; no hardcoded credentials; `secrets:` block at top declares a `github_token` environment-based docker secret used by service builds
 - **Boundary-enforcement tests:**
   - `libraries/libconfig/test/no-supabase-env-in-src.test.js` (NEW from PR #933) — forbids `process.env.SUPABASE_*`, `process.env.MAP_SUPABASE_*`, and `process.env.JWT_SECRET` across all `products/*/src` + `products/*/bin` + `libraries/*/src` + `libraries/*/bin` + `services/*`; one documented exemption (`libraries/libstorage/src/index.js` — libconfig depends on libstorage cycle); regex covers both dot-access and bracket-access idioms
-  - `products/landmark/test/lib/no-service-role-in-src.test.js` (carry-forward from spec 840) — forbids `SUPABASE_SERVICE_ROLE_KEY` and `supabaseServiceRoleKey` literals in landmark/src+bin; forbids `auth.admin.` API usage; forbids `import .../test/...` from production paths
-  - `products/map/test/activity/service-role-still-used.test.js` (carry-forward from spec 840) — positive check: ≥1 service-role reference must exist in `products/map/src/` (so spec 840 doesn't accidentally relocate the ingestion-tier service-role usage)
+  - `products/landmark/test/lib/no-service-role-in-src.test.js` (carry-forward from spec 0840) — forbids `SUPABASE_SERVICE_ROLE_KEY` and `supabaseServiceRoleKey` literals in landmark/src+bin; forbids `auth.admin.` API usage; forbids `import .../test/...` from production paths
+  - `products/map/test/activity/service-role-still-used.test.js` (carry-forward from spec 0840) — positive check: ≥1 service-role reference must exist in `products/map/src/` (so spec 0840 doesn't accidentally relocate the ingestion-tier service-role usage)
 
 **Baseline:**
 
@@ -213,10 +213,10 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 - **(a) `identity.js parseJwtSegment` returns raw `JSON.parse` output.** A literal `null`, `false`, or `0` payload would pass JSON.parse then TypeError on `claims.email`. Generic catch in `fit-landmark.js main()` exits 1 instead of typed exit 4. Same as 5/11 PM pass 2 observation; carry forward unchanged. Not a security finding — failure surface still rejects the token; only the exit code surface diverges.
 - **(b) `mintSupabaseJwt` puts `sub: crypto.randomUUID()` in the JWT payload.** RLS clamps purely by `auth.email()` (grep verified: 0 `auth.uid()` references across products/). The random `sub` claim is harmless given the email-based access model. Real Supabase Auth tokens would carry the auth.users.id UUID here; the mint helper does not look it up. If a future RLS policy or PostgREST function adopts `auth.uid()`-based clamping, this becomes a finding — file as spec then. Not actionable now.
 - **(c) `scripts/bootstrap.sh` proxy-URL parser** uses bash regex `[^/]+` to capture owner/repo from a non-github origin URL. Capture values flow only into an interpolated URL string (`FIT_WIKI_URL=https://github.com/${owner}/${repo}.wiki.git`); never into a shell command. Subsequent `bunx fit-wiki init` reads via Node `process.env`, not shell expansion. No injection surface.
-- **(d) `landmark/test/lib/sign-test-token.js`** defaults `secret = process.env.SUPABASE_JWT_SECRET`. Test-path only; allow-listed by spec 960 design § Per-module injection seams (libconfig `no-supabase-env-in-src.test.js` only scans `src/` + `bin/`). Production boundary intact.
-- **(e) `libstorage/src/index.js:204`** reads `process.env.SUPABASE_SERVICE_ROLE_KEY` directly. Spec-960-documented exemption (libconfig → libstorage cycle). Allow-listed explicitly in the boundary test. Comment cross-references spec 960 design. Re-verify any new libstorage edit doesn't fan out the exemption to additional keys.
+- **(d) `landmark/test/lib/sign-test-token.js`** defaults `secret = process.env.SUPABASE_JWT_SECRET`. Test-path only; allow-listed by spec 0960 design § Per-module injection seams (libconfig `no-supabase-env-in-src.test.js` only scans `src/` + `bin/`). Production boundary intact.
+- **(e) `libstorage/src/index.js:204`** reads `process.env.SUPABASE_SERVICE_ROLE_KEY` directly. Spec-0960-documented exemption (libconfig → libstorage cycle). Allow-listed explicitly in the boundary test. Comment cross-references spec 0960 design. Re-verify any new libstorage edit doesn't fan out the exemption to additional keys.
 - **(f) `auth-issue.js`** prints minted JWT to stdout with a `"never commit or echo it"` warning. Operator-only verb; service-role client required (admin gate); roster + auth.users dual-existence check; defaults to 1-year TTL via `parseDuration("8760h")`. Defense-in-depth observation: a future shell wrapper that ran this could plausibly tee output to a file; the warning is the load-bearing mitigation. Not actionable now.
-- **(g) `agent-react.yml`** exports `ANTHROPIC_API_KEY` + `GH_TOKEN` into per-job env on every external-trigger run. Single layer of defense (agent prompt-injection resistance) still load-bearing; spec 850 (libeval trace redaction) remains pending Staff implementation — same finding as 5/9 carry-forward. Not a new finding.
+- **(g) `agent-react.yml`** exports `ANTHROPIC_API_KEY` + `GH_TOKEN` into per-job env on every external-trigger run. Single layer of defense (agent prompt-injection resistance) still load-bearing; spec 0850 (libeval trace redaction) remains pending Staff implementation — same finding as 5/9 carry-forward. Not a new finding.
 - **(h) `publish-brew.yml`** uses `${{ secrets.KATA_APP_ID }}` inside a `git config user.email` value. App IDs are numeric and discoverable from PR/installation metadata — secret-scoping is defense-in-depth, not load-bearing. No risk; observation only.
 - **(i) Credentials file persistence** at `0o600` covers initial write + update; on Windows the platform `chmod` is skipped (ACL model). Per-platform path resolution honors `XDG_CONFIG_HOME` on every platform so a Linux-style power user can override the macOS Application Support default. Acceptable.
 - **(j) `read-only` PKCE storage** for the browser-flow login uses an in-process `Map` that dies with the CLI process. Verifier never touches disk. `persistSession: false` + `autoRefreshToken: false` keep supabase-js from trying to write the session itself. The CLI manages persistence via `writeCredentials` once exchange succeeds. Defense intact.
@@ -244,27 +244,27 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 ### Pattern Notes — Parallel-Domain-Assess Collision (5th in 6 days)
 
-- **Today is parallel-collision case 5/5.** Prior 4 listed in MEMORY.md (W18 spec 750 design; W19 spec 740 plan; W20 spec 880 design / PR #855; W20 RE Run 84a vs 84b on PR #909 5/12). Today's case: SE storyboard-write-back instance (commit `bb8bb2b` 08:17:41Z) recorded `findings_count=0` for 5/17 with run_tag `cadence-gap-storyboard` BEFORE this SE user-dispatched assess instance ran. Both instances surveyed the same Tier-1 state and both picked metric-row writes against the same day. The metric value=0 matches under both interpretations (storyboard-day-no-audit AND audit-conducted-clean), so the data point is harmless — but it's the 5th observed take-target overlap.
+- **Today is parallel-collision case 5/5.** Prior 4 listed in MEMORY.md (W18 spec 0750 design; W19 spec 0740 plan; W20 spec 0880 design / PR #855; W20 RE Run 84a vs 84b on PR #909 5/12). Today's case: SE storyboard-write-back instance (commit `bb8bb2b` 08:17:41Z) recorded `findings_count=0` for 5/17 with run_tag `cadence-gap-storyboard` BEFORE this SE user-dispatched assess instance ran. Both instances surveyed the same Tier-1 state and both picked metric-row writes against the same day. The metric value=0 matches under both interpretations (storyboard-day-no-audit AND audit-conducted-clean), so the data point is harmless — but it's the 5th observed take-target overlap.
 - **Coordination protocol note:** RFC Discussion #873 verdict horizon is 2026-05-21 (4 days). The "take-this" handshake gate is not yet operational. Adding this case to the corpus is data-only — Coach owns the RFC and the MEMORY.md update. No SE-side write to MEMORY.md.
 - **Falsifier check for SE Exp 36 / Exp 40 watchlists:** today's pass does not touch override-floor scan (no Dependabot PR), so neither Check 9 nor the override-shadow recurrence count change. n=5 in 9 days stands at the 5/13 reading. SE Exp 36 verdict (PASS-conditional-on-(b)) and Exp 41 trace-coverage horizon (5/15 EOD) both closed pre-today; no fresh experiment data from today's audit.
 
 ### Open Blockers (carry-forward, unchanged from 5/13)
 
-- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval. SE Exp 27 #588 verdict deferred to next coach surfacing.
-- **Spec 590**: implementation merged. Branch protection enforcement pending human admin action.
-- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
+- **Spec 0560**: SE review cleared (3 implementation requirements). Awaiting human plan approval. SE Exp 27 #588 verdict deferred to next coach surfacing.
+- **Spec 0590**: implementation merged. Branch protection enforcement pending human admin action.
+- **Spec 0850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
 
 ### Routing Decisions
 
 - **No Discussion/Coaching dispatch.** Clean audit; collision case is data for Coach-owned RFC #873; not a new SE-domain coordination need.
 - **No new experiment registered.** SE-side experiment slate after 5/13 Exp 36 verdict and 5/15 Exp 41 horizon is empty pending next surfacing trigger.
-- **No MEMORY.md update.** Spec 590 still pending; parallel-collision case feeds Coach's existing #2 entry without SE write.
+- **No MEMORY.md update.** Spec 0590 still pending; parallel-collision case feeds Coach's existing #2 entry without SE write.
 
 ### Re-Assess — Same-Day Third SE Instance (~13:30Z user dispatch)
 
 Third 5/17 SE instance triggered by user "assess and act" dispatch after the storyboard-write-back (08:17Z) and the AM credential-leak-prevention pass 3 (this file's primary entry). Surveyed identically:
 
-- T1 owned: Spec 590 unchanged; RFC #873 Coach-owned.
+- T1 owned: Spec 0590 unchanged; RFC #873 Coach-owned.
 - T2 storyboard: no SE experiment firing; Dim 4 still active.
 - T3 domain assess: `bun audit` clean (0 vulns, 733 packages); `gh pr list --author app/dependabot --state open` = []; coverage map shows today's pass 3 just landed — next slot 5/18 libraries/cicd tied at 9d.
 - T4 fallback empty.
@@ -311,7 +311,7 @@ Files audited (diff vs. main pre-merge):
 | `mode: 0o600` on creation+update | `updateEnvFile` is invoked on every key on every run (line 70 input-driven iteration, not result-driven), so byte-stable re-runs still re-chmod. The bootstrap.js comment makes this an explicit design property: "required for the spec's `.env` mode criterion to survive a pre-existing .env with mode 0o644". | ✅ |
 | Re-runs byte-identical for generated secrets | `guide/init.js:14-19` — `getOrGenerateSecret("SERVICE_SECRET", () => generateSecret())` + same for `MCP_TOKEN`. Existing on-disk values are reused; no secret rotation on re-run. | ✅ |
 | Operator-visible output never echoes credentials | `guide/init.js:78-86` — SummaryRenderer emits `description: "generated"` (label only). Map init emits no credential at all. No `process.stdout.write` of any credential value. | ✅ |
-| Boundary tests (no `process.env.SUPABASE_*` etc in src/bin) still hold | `libraries/libconfig/test/no-supabase-env-in-src.test.js` carry-forward from spec 960 — bootstrap.js + merge.js + errors.js don't read `process.env` directly. `bootstrap.js:1-7` imports `updateEnvFile` and `readEnvFile` from libsecret (the carved-out exemption boundary). | ✅ |
+| Boundary tests (no `process.env.SUPABASE_*` etc in src/bin) still hold | `libraries/libconfig/test/no-supabase-env-in-src.test.js` carry-forward from spec 0960 — bootstrap.js + merge.js + errors.js don't read `process.env` directly. `bootstrap.js:1-7` imports `updateEnvFile` and `readEnvFile` from libsecret (the carved-out exemption boundary). | ✅ |
 
 **New robustness observation (carries forward to next pass):**
 
@@ -348,13 +348,13 @@ Files audited (diff vs. main pre-merge):
 
 - **Case 6 corpus unchanged at 6.** The same-agent-same-day collision pattern (cases 1–6) requires *redundant assess on unchanged state*. This 4th instance found material delta (spec 1000 production merge + PR #982 agent-react change) and took a watchlist-completion audit action. **Not added to RFC #873 corpus.**
 - **Cadence observation:** state-change density between 13:30Z and 19:42Z (~6h gap, 2 production merges) means the spec 1000 watchlist commitment closed on the *same calendar day* it was filed. AM pass forecast was "next rotation" (≥7 days); actual horizon was ~11 hours. The watchlist mechanism works at sub-day granularity when production merge cadence is high — useful data for future watchlist-vs-spec triage decisions.
-- **Spec 1000 + spec 982 colocated 18:07Z / 18:17Z by same author.** Likely batched-evening sweep; not a coordinated cross-impact attack vector. Standard PR review path.
+- **Spec 1000 + spec 0982 colocated 18:07Z / 18:17Z by same author.** Likely batched-evening sweep; not a coordinated cross-impact attack vector. Standard PR review path.
 
 ### Open Blockers (carry-forward, unchanged from 13:30Z)
 
-- **Spec 560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
-- **Spec 590**: implementation merged. Branch protection enforcement pending human admin action.
-- **Spec 850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
+- **Spec 0560**: SE review cleared (3 implementation requirements). Awaiting human plan approval.
+- **Spec 0590**: implementation merged. Branch protection enforcement pending human admin action.
+- **Spec 0850**: spec/design/plan PRs all merged 5/9–5/10; implementation pickup pending Staff. Agent-react trace-redaction layer still load-bearing-on-prompt-injection-resistance.
 
 ### Routing Decisions
 

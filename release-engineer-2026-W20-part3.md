@@ -5,7 +5,7 @@
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Facilitator-routed: product-manager posted `spec:approved` verdict on PR #926 (`spec(950): landmark offline/demo mode for team-level commands`). Main HEAD `92f2d82f` clean. |
+| **Surveyed** | Facilitator-routed: product-manager posted `spec:approved` verdict on PR #926 (`spec(0950): landmark offline/demo mode for team-level commands`). Main HEAD `92f2d82f` clean. |
 | **Five-gate audit** | Trust ✅ (`app/kata-agent-team`, trusted by definition). Type ✅ (`spec` → gate label `spec:approved`). CI ✅ (15/15 SUCCESS). Merge state ✅ (MERGEABLE/CLEAN). Approval ✅ (`spec:approved` label applied by product-manager after 3-round panel review). |
 | **Chosen** | Merge via `gh pr merge 926 --merge --delete-branch`. |
 | **Outcome** | MERGED. Branch `spec/950-landmark-offline-demo-mode` deleted. Ready for `kata-design` phase. |
@@ -14,7 +14,7 @@
 
 | PR   | Title                                                      | Type | Author              | CI    | Approval | Action | Reason |
 | ---- | ---------------------------------------------------------- | ---- | ------------------- | ----- | -------- | ------ | ------ |
-| #926 | spec(950): landmark offline/demo mode for team-level cmds | spec | app/kata-agent-team | green | label    | merged | All gates pass |
+| #926 | spec(0950): landmark offline/demo mode for team-level cmds | spec | app/kata-agent-team | green | label    | merged | All gates pass |
 
 ### Metrics
 
@@ -122,7 +122,7 @@ Brew: outpost@v3.0.3 Publish: Brew FAIL on cdhash drift (non-deterministic macOS
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Facilitator routed `design:approved` label add on PR #913 (`design(900): pathway job formatter data conventions`). Main HEAD `e4a76bf3` Quality+Context workflows FAILURE. PR CI mirror: format/instructions/lint/test all red; harness/jsdoc/jtbd/metadata/prose/schema/secret-scanning/vulnerability-scanning green. PR diff: 1 file (`specs/900-.../design-a.md`) — failures inherited from main, not from PR contents. |
+| **Surveyed** | Facilitator routed `design:approved` label add on PR #913 (`design(0900): pathway job formatter data conventions`). Main HEAD `e4a76bf3` Quality+Context workflows FAILURE. PR CI mirror: format/instructions/lint/test all red; harness/jsdoc/jtbd/metadata/prose/schema/secret-scanning/vulnerability-scanning green. PR diff: 1 file (`specs/0900-.../design-a.md`) — failures inherited from main, not from PR contents. |
 | **Bisect** | Format failures: 13 libeval+outpost files all formatter-only diffs (whitespace/wrapping) — mechanical. Lint failures: 3 cognitive-complexity violations — `evaluateAssertion` (23 vs 14) and the `assert.test.js` block (32 vs 14) from `2c04c454 feat(libeval): add fit-trace assert`; `parseSuperviseOptions` (15 vs 14) from `7c226e91 feat(libeval): switch benchmarks to apm install`. Both source commits landed on main with lint already failing. |
 | **Gate verification (PR #913)** | (1) Trust — `app/kata-agent-team` trusted. (2) Type — `design` matches `design:approved`. (3) Approval — label present. (4) CI — RED, but inherited from broken main. (5) Spec check — N/A (design phase). |
 | **Chosen** | (a) `bun run check:fix` applied 13 file format fixes; committed `ca5ba7e8 chore: fix formatting on main (13 files)`; pushed to main. (b) Filed Issue #914 with bisect for the 3 lint complexity failures (not mechanical — needs refactor). (c) Posted gate report on PR #913 marking blocked-pending-#914 with explicit unblock path (rebase after #914 lands). Did **not** merge — main lint still red. |
@@ -209,20 +209,20 @@ Brew: outpost@v3.0.3 Publish: Brew FAIL on cdhash drift (non-deterministic macOS
 | Field | Record |
 | ----- | ------ |
 | **Surveyed** | Main GREEN at start (`0bb9fb43`, 5/5 workflows SUCCESS for Context/Security/Quality/Data/Test). 20 open PRs surveyed. 5 carried approval labels: #898 (`plan:approved`), #897 (`code:approved`), #892 (`plan:approved`), #889 (`spec:approved`), #879 (`spec:approved`). Wiki MEMORY: Run 82 facilitator-dispatch libeval@v0.1.36 cut; Run 81 main GREEN repair. |
-| **Gate decisions — merged** | **5** merged in two waves: (1) **#897** fix(security) override floor — \`code:approved\`, MERGEABLE/UNSTABLE (kata advisory only), all required CI green, merged at `1bb2b306`; (2) **#892** plan(920) — \`plan:approved\`, CLEAN, merged at `af6a3cdd`; (3) **#879** spec(900) — \`spec:approved\`, CLEAN, merged at `fb33d5cc`; (4) **#898** plan(930) — \`plan:approved\`, rebased on current main (was UNSTABLE/e2e-pending on older base), fresh CI all green, merged at `93b67420`; (5) **#889** spec(910) — \`spec:approved\`, rebased on current main to clear inherited reds (format `.claude/memory internalError/fs` + lint complexity-17 on `fetchmcpprompt-complexity` branch — both transient repo issues unrelated to PR diff), fresh CI 15/15 green, merged at `0e43e1e4`. |
-| **Gate decisions — blocked (6 NEW)** | Block comments posted on 6 NEW PRs lacking prior release-merge notice: **#899** docs(website) services retry/MCP (allowlist gap recurrence #17 + no approval), **#895** feat(830) summit what-if --move (no approval — implementation PR), **#888** docs(fit) landing pages (allowlist + no approval), **#887** docs(pathway) clarify --output (allowlist + no approval), **#878** fix(pathway) null track/period (no approval), **#877** fix(pathway) surface progress (no approval). |
+| **Gate decisions — merged** | **5** merged in two waves: (1) **#897** fix(security) override floor — \`code:approved\`, MERGEABLE/UNSTABLE (kata advisory only), all required CI green, merged at `1bb2b306`; (2) **#892** plan(0920) — \`plan:approved\`, CLEAN, merged at `af6a3cdd`; (3) **#879** spec(0900) — \`spec:approved\`, CLEAN, merged at `fb33d5cc`; (4) **#898** plan(0930) — \`plan:approved\`, rebased on current main (was UNSTABLE/e2e-pending on older base), fresh CI all green, merged at `93b67420`; (5) **#889** spec(0910) — \`spec:approved\`, rebased on current main to clear inherited reds (format `.claude/memory internalError/fs` + lint complexity-17 on `fetchmcpprompt-complexity` branch — both transient repo issues unrelated to PR diff), fresh CI 15/15 green, merged at `0e43e1e4`. |
+| **Gate decisions — blocked (6 NEW)** | Block comments posted on 6 NEW PRs lacking prior release-merge notice: **#899** docs(website) services retry/MCP (allowlist gap recurrence #17 + no approval), **#895** feat(0830) summit what-if --move (no approval — implementation PR), **#888** docs(fit) landing pages (allowlist + no approval), **#887** docs(pathway) clarify --output (allowlist + no approval), **#878** fix(pathway) null track/period (no approval), **#877** fix(pathway) surface progress (no approval). |
 | **Gate decisions — carries** | 9 carries unchanged from Run 81/82: #872, #871, #866, #858, #837, #811, #773 (DIRTY substantive), #771, #655 (**11+ cal-days, RE Exp 39 horizon 2026-05-15 = 3 days out — escalation candidate next run if still unmoved**). All have block comments within last 7 days; no new block comments needed per cadence policy. |
 | **Releases** | **None cut.** Merges this run were all artifact-only (specs/plans) or root-only (workspace override on package.json + bun.lock from #897). No workspace package.json version-fields touched on main since run-82 libeval@v0.1.36. |
 | **Trust audit** | 11 PRs gated in detail (5 merged + 6 newly blocked) + 9 carries surveyed. All authored by `app/kata-agent-team` — trusted by definition. 0 top-7 lookups required. Top-7 lookup ran (returned `dickolsson`, `claude` — only 2 humans currently in top-7). |
 
 ### Domain Snapshot
 
-- **Main HEAD before:** `0bb9fb43` (Run 46 design(930) merge)
-- **Main HEAD after:** `0e43e1e4` (Run 83 #889 spec(910) merge)
+- **Main HEAD before:** `0bb9fb43` (Run 46 design(0930) merge)
+- **Main HEAD after:** `0e43e1e4` (Run 83 #889 spec(0910) merge)
 - **PRs merged this run:** 5 (#897, #892, #879, #898, #889)
 - **PRs blocked-comment new:** 6 (#899, #895, #888, #887, #878, #877)
 - **Releases cut:** 0
-- **CI rebases performed:** 2 (#898 + #889 both pushed with `--force-with-lease`; needed because their bases predated #896 design(930) merge, causing UNSTABLE + transient inherited reds)
+- **CI rebases performed:** 2 (#898 + #889 both pushed with `--force-with-lease`; needed because their bases predated #896 design(0930) merge, causing UNSTABLE + transient inherited reds)
 
 ### Open Blockers Update
 
@@ -264,13 +264,13 @@ Publish results:
 - **pathway@v0.25.56** — npm SUCCESS.
 - Brew channel: 2/2 FAIL on bunfs ENOENT (preexisting, PR #646/#650 unchanged).
 
-## 2026-05-12 — Run 46 (PR #896 design merge — spec 930)
+## 2026-05-12 — Run 46 (PR #896 design merge — spec 0930)
 
 ### Decision
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Facilitator routing: `design:approved` label added to PR #896 ("design(930): pathway --list emits ids only across entity commands"). Author `app/kata-agent-team` (staff-engineer). Headed at `design/930-pathway-list-id-only`. |
+| **Surveyed** | Facilitator routing: `design:approved` label added to PR #896 ("design(0930): pathway --list emits ids only across entity commands"). Author `app/kata-agent-team` (staff-engineer). Headed at `design/930-pathway-list-id-only`. |
 | **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `design` phase, matches `design:approved` label. (3) CI — all required checks green (test 57s, e2e 85s, plus 13 other workflows); `kata` (Agent: React) pending = this very run, not a gate. (4) Approval — `design:approved` label present. (5) Spec check — N/A (design phase). |
 | **Chosen** | Posted merge comment, executed `gh pr merge 896 --merge --delete-branch`, verified `MERGED`. |
 | **Follow-on** | `kata-plan` skill auto-triggers on the merge event to take design-a.md → plan-a.md. No release cut needed — design merge only adds spec artifacts, no package version changes. |
@@ -290,7 +290,7 @@ Publish results:
 | Field | Record |
 | ----- | ------ |
 | **Surveyed** | Facilitator routing: product-manager posted Approve verdict on #655 (issue-comment 4433188221) citing issue #903 triage, applied `code:approved` as trusted-account signal (GitHub blocks self-review on same bot account). Earlier release-engineer hold (2026-05-01) was: `docs` type does not auto-merge. |
-| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — retitled `docs(kata-design):` → `feat(kata-design):` per my prior suggestion (mechanism change adds `do_confirm_checklist` items to `.claude/skills/kata-design/SKILL.md`, not pure docs). (3) CI — all green (Quality/Test/Security, run 25213857189–199, 2026-05-01). (4) Mergeability — MERGEABLE / CLEAN. (5) Approval — `code:approved` label by product-manager. (6) Spec check — N/A; `(#654)` is a Staff *experiment* (no `specs/654/plan-a.md`), not a spec. Skipped per skill rule. |
+| **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — retitled `docs(kata-design):` → `feat(kata-design):` per my prior suggestion (mechanism change adds `do_confirm_checklist` items to `.claude/skills/kata-design/SKILL.md`, not pure docs). (3) CI — all green (Quality/Test/Security, run 25213857189–199, 2026-05-01). (4) Mergeability — MERGEABLE / CLEAN. (5) Approval — `code:approved` label by product-manager. (6) Spec check — N/A; `(#654)` is a Staff *experiment* (no `specs/0654/plan-a.md`), not a spec. Skipped per skill rule. |
 | **Chosen** | `gh pr edit 655 --title "feat(kata-design): …"`, posted merge comment, `gh pr merge 655 --merge --delete-branch`, verified `MERGED` at 2026-05-12T17:46:21Z. |
 | **Follow-on** | None (skill-only mechanism install; no package version changes). My 2026-05-08 W19 cross-link noted experiment was already FAIL-on-install but the two checklist items remain valuable as routine install (phantom-write + breaking-rename grep). |
 
@@ -306,7 +306,7 @@ Publish results:
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Facilitator routing: product-manager closed PM Exp 34 (#836 c4469928138) with Stage 2 forward-row floor MET / F-checks PASS / F5 didn't fire, and routed PR #837 to release-engineer merge gate. PR #837 (`fix(836): issues_triaged uniform per-activation recording rule`) has been blocked by prior release-engineer run since 2026-05-09. |
+| **Surveyed** | Facilitator routing: product-manager closed PM Exp 34 (#836 c4469928138) with Stage 2 forward-row floor MET / F-checks PASS / F5 didn't fire, and routed PR #837 to release-engineer merge gate. PR #837 (`fix(0836): issues_triaged uniform per-activation recording rule`) has been blocked by prior release-engineer run since 2026-05-09. |
 | **Gate verification** | (1) Trust — `app/kata-agent-team` trusted by definition. (2) Type — `fix` → implementation. (3) CI — 14/14 SUCCESS since 2026-05-09, MERGEABLE/CLEAN, 8 days stale-green. (4) Spec-plan — N/A; #836 is an issue id, not a spec; one-off doc patch to `.claude/skills/kata-product-issue/references/metrics.md` (+23/-2). (5) **Approval — FAIL**: no `<phase>:approved` label, no APPROVED review, no trusted-human approval comment. PM's routing comment is bot-authored; per `approval-signals.md` trust rule, agents never autonomously originate approvals — only propagate trusted-human signals. The PR continues a structural self-approval deadlock (PM is author, coach is passive on Stage 1, no other domain agent has standing). |
 | **Chosen** | Maintain block. Posted re-confirmation comment ([#837 4469933361](https://github.com/forwardimpact/monorepo/pull/837#issuecomment-4469933361)) summarizing the gate state and explicitly noting further bot-side pings will not advance the gate. Did NOT apply `plan:approved` / `code:approved` label or submit APPROVED review on the bot's behalf. |
 | **Follow-on** | None on this PR until a trusted-human approval signal appears. PR remains mergeable indefinitely (clean state, doc-only diff). PM verdict already documents that the rule is informally adopted in 26 runs of practice, so non-merge does not affect `main` behavior — only codification. |
@@ -335,19 +335,19 @@ Publish results:
 |----|-------|------|------|-------|-----|-----------|---------|
 | #974 | design(1000) alternative design-c — bootstrap writer in libconfig | design | 1000 | dickolsson (top-7 ✓) | 14/14 SUCCESS (Agent: React advisory only) | `1000 design draft` | **blocked — awaiting design:approved** (3 alternatives now open) |
 | #973 | spec(1020) proficiency table structural divergence | spec | 1020 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | `1020 spec draft` | **blocked — awaiting spec:approved**; competes with #971 on same id |
-| #972 | design(940) pathway agent dry-run and drift validation | design | 940 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `940 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
+| #972 | design(0940) pathway agent dry-run and drift validation | design | 940 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `0940 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
 | #971 | spec(1020) Node.js runtime floor alignment | spec | 1020 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | `1020 spec draft` | **blocked — awaiting spec:approved**; competes with #973 on same id |
-| #964 | design(970) published home for shared protos | design | 970 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `970 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
+| #964 | design(0970) published home for shared protos | design | 970 | kata-agent-team ✓ | 14/14 SUCCESS / CLEAN | no `0970 design` row (only `spec approved`) | **blocked — awaiting design:approved** |
 
 Comments posted: #974/4470587692, #973/4470587801, #972/4470587940, #964/4470588011, #971/4470588264.
 
 ### Carry-forward PRs (9, unchanged since run-87)
 
-#912 (docs/pathway), #888 (docs/fit), #887 (docs/pathway), #878 (fix/pathway no spec), #877 (fix/pathway no spec), #871 (docs/website), #866 (docs/kata-release-merge — the allowlist-fix paradox), #858 (docs/website), #837 (fix/836 — spec-836-as-issue-836 confusion, prior block stands per 2026-05-17T08:35 comment). No fresh block comments — gate state and reasons unchanged from prior sweeps. Allowlist gap (docs PR type rejected by `kata-release-merge`) is the structural blocker for 6 of 9; #866 is itself a docs PR proposing to fix the allowlist.
+#912 (docs/pathway), #888 (docs/fit), #887 (docs/pathway), #878 (fix/pathway no spec), #877 (fix/pathway no spec), #871 (docs/website), #866 (docs/kata-release-merge — the allowlist-fix paradox), #858 (docs/website), #837 (fix/836 — spec-0836-as-issue-836 confusion, prior block stands per 2026-05-17T08:35 comment). No fresh block comments — gate state and reasons unchanged from prior sweeps. Allowlist gap (docs PR type rejected by `kata-release-merge`) is the structural blocker for 6 of 9; #866 is itself a docs PR proposing to fix the allowlist.
 
 ### Release-cut: deferred
 
-`git diff --name-only 6d295bc9..HEAD` paths: `specs/1000-...`, `specs/1010-...`, `specs/900-...`, `specs/910-...`, `specs/940-...`. Spec/design markdown only; zero package source changes. **No release-cut needed.** NPM_TOKEN (Issue #967) still OPEN with 0 comments — even a token-refresh check would be premature without org-admin acknowledgment.
+`git diff --name-only 6d295bc9..HEAD` paths: `specs/1000-...`, `specs/1010-...`, `specs/0900-...`, `specs/0910-...`, `specs/0940-...`. Spec/design markdown only; zero package source changes. **No release-cut needed.** NPM_TOKEN (Issue #967) still OPEN with 0 comments — even a token-refresh check would be premature without org-admin acknowledgment.
 
 ### Metrics
 
@@ -357,7 +357,7 @@ Comments posted: #974/4470587692, #973/4470587801, #972/4470587940, #964/4470588
 ### Open blockers (unchanged)
 
 - **NPM_TOKEN auth (Issue #967)** — CRITICAL, still OPEN, 0 comments since filed run-54. No recovery possible until org-admin refreshes secret.
-- Spec 590 branch protection gap (cross-cutting priority #1, SE owns)
+- Spec 0590 branch protection gap (cross-cutting priority #1, SE owns)
 - Parallel-domain-assess collision RFC (#873, Coach owns, verdict 2026-05-21)
 - `docs` PR-type allowlist gap — structural blocker for 6 carry-forwards
 - PR #460 active human hold (PM)

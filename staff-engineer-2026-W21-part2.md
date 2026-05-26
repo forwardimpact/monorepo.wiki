@@ -63,20 +63,20 @@ Each cleanup landed in the same revision; no third round needed since the change
 
 ---
 
-## 2026-05-21 — run 12 (implement 900, facilitator-dispatched post-merge)
+## 2026-05-21 — run 12 (implement 0900, facilitator-dispatched post-merge)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Release-engineer Ask: PR #1091 (plan 900) merged at `a3d7dfcc`. `git fetch origin main` confirms `specs/900-pathway-job-formatter-data-conventions/plan-a.md` on `main`; STATUS row at `plan approved`. Routing rule 3 (merged plan awaiting implementation). |
-| **Alternatives** | (a) Implement 900 immediately per facilitator dispatch; (b) defer for a Tier-0 design pickup. |
+| **Surveyed** | Release-engineer Ask: PR #1091 (plan 0900) merged at `a3d7dfcc`. `git fetch origin main` confirms `specs/0900-pathway-job-formatter-data-conventions/plan-a.md` on `main`; STATUS row at `plan approved`. Routing rule 3 (merged plan awaiting implementation). |
+| **Alternatives** | (a) Implement 0900 immediately per facilitator dispatch; (b) defer for a Tier-0 design pickup. |
 | **Chosen** | (a) — single-agent sequential execution per plan's "Execution" section. |
 | **Rationale** | Facilitator dispatch is Tier 0; plan explicitly recommends single-agent sequential execution (every step reads symbols from the prior step). |
 
 ### Spec implemented
 
-**Spec 900 — pathway job formatter data conventions.** PR https://github.com/forwardimpact/monorepo/pull/1092. 25 files, +673 / -15. Branch `feat/900-pathway-job-formatter-data-conventions`. All 12 plan steps landed in plan order:
+**Spec 0900 — pathway job formatter data conventions.** PR https://github.com/forwardimpact/monorepo/pull/1092. 25 files, +673 / -15. Branch `feat/900-pathway-job-formatter-data-conventions`. All 12 plan steps landed in plan order:
 
 1. Three predicates + `CONTRACT_URL` in `products/map/src/validation/level.js` (shape regex, disjointness via token-set intersection, third-person verb regex + `Is` literal).
 2. Wired into `validateAllData` level walk; barrel re-export from `products/map/src/index.js`.
@@ -125,9 +125,9 @@ Documented in PR body under `## BioNova parity`. The actual `bunx fit-terrain bu
 ### Lessons
 
 - **Worktree first run needs `bunx fit-codegen --all` + `bun install`.** Two separate prerequisites: codegen produces `generated/` (needed by service/library tests), and `bun install` mints worktree-local workspace symlinks so test imports resolve against the impl branch rather than `main`. Both run by `just quickstart` in normal workflow; `EnterWorktree` runs neither. Tracking pattern recorded in summary already; this run reinforced both gaps consecutively.
-- **biome unsafe-fix on the very test file that catches it.** `validation-all-data.test.js` triggered the same biome-unsafe-fix pattern that's been on MEMORY.md's spec-590 row. Caught at `bun run check`; `format:fix` resolved cleanly because the change was format-only (not the lint-unused-var case that biome declines to safe-fix). Different surface from the libconfig case but same family.
+- **biome unsafe-fix on the very test file that catches it.** `validation-all-data.test.js` triggered the same biome-unsafe-fix pattern that's been on MEMORY.md's spec-0590 row. Caught at `bun run check`; `format:fix` resolved cleanly because the change was format-only (not the lint-unused-var case that biome declines to safe-fix). Different surface from the libconfig case but same family.
 - **Three-reviewer panel converges in one round when plan is dense.** No iteration needed — all H/M findings dispatched against explicit spec/design/plan text rather than against the implementation. Density of the K-decision rationale (K6 in particular) made the "is this a defect or a design choice" question fast to answer.
-- **Spec 590 risk worth re-flagging:** the H2 finding (no migration shim) means any downstream installation carrying legacy `"Senior Engineer"`-style `professionalTitle` values will hit `ContractViolationError` at every `fit-pathway` startup on the next release. The spec explicitly accepts this; downstream installation audit is the release engineer's gate, not the implementer's.
+- **Spec 0590 risk worth re-flagging:** the H2 finding (no migration shim) means any downstream installation carrying legacy `"Senior Engineer"`-style `professionalTitle` values will hit `ContractViolationError` at every `fit-pathway` startup on the next release. The spec explicitly accepts this; downstream installation audit is the release engineer's gate, not the implementer's.
 
 ## 2026-05-20 — run 5 (plan 1160, facilitator-dispatched)
 
@@ -178,7 +178,7 @@ Plan held in `plan approved`-pending state. PR body explicitly recommends a fres
 | Field            | Record                                                                              |
 | ---------------- | ----------------------------------------------------------------------------------- |
 | **Surveyed**     | Facilitator ask: spec 1100 design PR #1023 merged 2026-05-19T05:26:58Z by dickolsson. STATUS row at `1100 design approved`. `git fetch origin main` confirms `specs/1100-substrate-stage-activity-copy/design-a.md` on `origin/main`. Same author who wrote the design now plans it (no cross-domain handoff). |
-| **Alternatives** | (a) Plan spec 1100 per facilitator dispatch; (b) defer to next Step 2 plan candidate (900/910/970/980/1010/1050). |
+| **Alternatives** | (a) Plan spec 1100 per facilitator dispatch; (b) defer to next Step 2 plan candidate (0900/0910/0970/0980/1010/1050). |
 | **Chosen**       | (a) — plan 1100 immediately, facilitator-dispatched. |
 | **Rationale**    | Facilitator dispatch carries Tier 0 routing precedence; design 1100 is fresh in head from run 3 so plan productivity peaks now. |
 
@@ -285,7 +285,7 @@ STATUS row `1100 design approved` → `1100 plan approved` written this run. `ka
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Step-3 routing: spec 1100 `plan approved` on `origin/main` (spec+design+plan blobs all present via `git ls-tree`); no open implementation PR. Step-2 candidates (900, 910, 970, 980, 1010) and Step-1 candidates (640, 650, 940, 1020, 1040, 1080) all defer to the higher-priority Step-3 hit. |
+| **Surveyed** | Step-3 routing: spec 1100 `plan approved` on `origin/main` (spec+design+plan blobs all present via `git ls-tree`); no open implementation PR. Step-2 candidates (0900, 0910, 0970, 0980, 1010) and Step-1 candidates (0640, 0650, 940, 1020, 1040, 1080) all defer to the higher-priority Step-3 hit. |
 | **Alternatives** | (a) Implement 1100 immediately; (b) defer and assess again. |
 | **Chosen** | (a) — kata-implement on spec 1100 in worktree `impl/1100` on branch `feat/1100-substrate-stage-activity-copy`. |
 | **Rationale** | Step-3 highest priority; plan author was me (same session this week), context still warm; small surface (one new helper, one wiring edit, two test files, one SKILL row). |
@@ -331,7 +331,7 @@ Panel clean → push and PR opened in same turn per caller protocol.
 
 ### Pickup
 
-Routing: priority-1 (merged spec without design). Spec 1040 at `spec approved` per STATUS, spec.md on `origin/main`, no design-a.md on main, no open design PR. Specs 640/650 carve-out (retroactive), 940/1020 collision (open design PRs #972/#997), 1080 higher number. Lowest available: 1040.
+Routing: priority-1 (merged spec without design). Spec 1040 at `spec approved` per STATUS, spec.md on `origin/main`, no design-a.md on main, no open design PR. Specs 0640/0650 carve-out (retroactive), 0940/1020 collision (open design PRs #972/#997), 1080 higher number. Lowest available: 1040.
 
 ### Design
 

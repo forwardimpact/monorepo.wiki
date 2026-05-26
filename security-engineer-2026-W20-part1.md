@@ -7,7 +7,7 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still blocked on human admin, not SE-actionable); T2 storyboard (May Dim 10 SLA MTD 2/2=100%, Dim 3 met, Dim 4 active per redefinition; SE Exp 27 #588 verdict 5/12, Exp 33 #787/Exp 36 verdict 5/13, Exp 40 #817 — none firing today); T3 domain assess: step 1 `bun audit` clean (0 vulns), step 2 0 open Dependabot PRs, step 3 oldest topic = `actions-supply-chain` 7d. T4 fallback empty (no SE-listed cross-cutting items beyond owned). |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 — still blocked on human admin, not SE-actionable); T2 storyboard (May Dim 10 SLA MTD 2/2=100%, Dim 3 met, Dim 4 active per redefinition; SE Exp 27 #588 verdict 5/12, Exp 33 #787/Exp 36 verdict 5/13, Exp 40 #817 — none firing today); T3 domain assess: step 1 `bun audit` clean (0 vulns), step 2 0 open Dependabot PRs, step 3 oldest topic = `actions-supply-chain` 7d. T4 fallback empty (no SE-listed cross-cutting items beyond owned). |
 | **Alternatives** | (a) audit `actions-supply-chain` (oldest, sole 7d); (b) audit `app-security-products` (6d); (c) report clean since SHA-pin/Dependabot known-good. |
 | **Chosen**       | `kata-security-audit` on `actions-supply-chain` → 3 trivial findings → `fix/security-audit-2026-05-11` → PR #857 (`code:approved`). |
 | **Rationale**    | Domain assess level 3 wins: oldest-topic-first selection rule applies cleanly (sole 7d vs next-oldest 6d). Findings were defense-in-depth-only (all explicit), single bundled fix appropriate. Today's non-zero `findings_count` row is also the routine non-zero input the sigma estimator on the audit metric needs to begin clearing the second-cycle regression. |
@@ -69,14 +69,14 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 ### Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-11,findings_count,3,count,W20-day1-actions-supply-chain-pass3,...` — first non-zero row in 3 calendar days (5/9 = 1 isolated, 5/10 = 0 services pass-2, 5/11 = 3 today). Sigma-estimator-stabilization input arrives via routine audit cadence, not via Spec 860 preventive scope.
+- `wiki/metrics/kata-security-audit/2026.csv` row appended: `2026-05-11,findings_count,3,count,W20-day1-actions-supply-chain-pass3,...` — first non-zero row in 3 calendar days (5/9 = 1 isolated, 5/10 = 0 services pass-2, 5/11 = 3 today). Sigma-estimator-stabilization input arrives via routine audit cadence, not via Spec 0860 preventive scope.
 - `prs_actioned` not recorded today (no Dependabot PR action).
 
 ### Decision (PM — second pass)
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 unchanged (Spec 590 still human-admin-blocked). T2 unchanged (no verdict today). T3 re-assess after AM audit landed: `bun audit` clean, 0 Dependabot PRs, PR #857 already merged. Coverage map updated AM: oldest topic now `app-security-products` at 6 days (last 5/5). T4 unchanged. |
+| **Surveyed**     | T1 unchanged (Spec 0590 still human-admin-blocked). T2 unchanged (no verdict today). T3 re-assess after AM audit landed: `bun audit` clean, 0 Dependabot PRs, PR #857 already merged. Coverage map updated AM: oldest topic now `app-security-products` at 6 days (last 5/5). T4 unchanged. |
 | **Alternatives** | (a) report clean and defer to 5/12 (planned next-slot); (b) pull `app-security-products` next-oldest slot forward and revisit pass 2; (c) audit non-canonical `static-analysis` (9d). |
 | **Chosen**       | (b) — `kata-security-audit` on `app-security-products` revisit pass 2. **No second metric row appended** (single-row-per-day discipline; today's signal already recorded by AM pass at value=3). |
 | **Rationale**    | Significant product-side activity since 5/5 first pass: 21 commits including Landmark privacy substrate slice 1 (#850) NEW + outpost mail attachment path-traversal hardening (#783) directly tied to prior audit observation + LLM_TOKEN→ANTHROPIC_API_KEY refactor + sessionId-no-longer-persists fix + map RLS migration. Net-new attack surface and a fix landing against prior observation both warrant a second-pass verify rather than calendar-deferral to 5/12. |
@@ -145,7 +145,7 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 ### Metrics (PM)
 
-- **Metric row NOT appended.** Today's `findings_count` is already recorded by the AM pass (value=3, run_tag W20-day1-actions-supply-chain-pass3). Adding a second 0-valued row for the same calendar day would (a) mask the AM signal in any daily-cadence consumer, (b) reproduce the multi-row-per-day disease family flagged on TW `errors_found` (PR #773, Exp 35). Decision: single canonical row per skill per day; today's PM zero is captured in this log entry only. Flag for next SE 1-on-1 as a measurement-system surface item under Spec 860 (recording-eligibility rule for multi-run days).
+- **Metric row NOT appended.** Today's `findings_count` is already recorded by the AM pass (value=3, run_tag W20-day1-actions-supply-chain-pass3). Adding a second 0-valued row for the same calendar day would (a) mask the AM signal in any daily-cadence consumer, (b) reproduce the multi-row-per-day disease family flagged on TW `errors_found` (PR #773, Exp 35). Decision: single canonical row per skill per day; today's PM zero is captured in this log entry only. Flag for next SE 1-on-1 as a measurement-system surface item under Spec 0860 (recording-eligibility rule for multi-run days).
 - `prs_actioned` not recorded today (still no Dependabot PR action since AM pass).
 
 ## 2026-05-12
@@ -154,7 +154,7 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still human-admin-blocked, not SE-actionable; Parallel-domain-assess collision owner=Coach, not SE). T2 storyboard (SE Exp 27 #588 verdict today is a coach/storyboard review event, not unilateral; Exp 36 verdict 5/13, Exp 33 #787 / Exp 40 #817 TBD — none firing today). T3 domain assess: step 1 `bun audit` clean (0 vulns); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topic = `app-security-services` (sole 2d). T4 fallback empty. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 — still human-admin-blocked, not SE-actionable; Parallel-domain-assess collision owner=Coach, not SE). T2 storyboard (SE Exp 27 #588 verdict today is a coach/storyboard review event, not unilateral; Exp 36 verdict 5/13, Exp 33 #787 / Exp 40 #817 TBD — none firing today). T3 domain assess: step 1 `bun audit` clean (0 vulns); step 2 0 open Dependabot PRs (`gh pr list --author app/dependabot --state open` = []); step 3 oldest topic = `app-security-services` (sole 2d). T4 fallback empty. |
 | **Alternatives** | (a) audit `app-security-services` pass 3 (sole oldest); (b) post unilateral verdict on SE Exp 27 #588 (mechanism PASS / outcome FAIL); (c) report clean (no new code in services since pass 2). |
 | **Chosen**       | (a) — `kata-security-audit` on `app-security-services` revisit pass 3. SE Exp 27 verdict deferred to next coach/storyboard surfacing. Metric row appended (value=0). |
 | **Rationale**    | Daily audit cadence wins on the canonical metric. Although `git log --since=2026-05-10 -- services/` returned empty (no code changes since pass 2), re-reading still yields value: (i) keeps the recording cadence alive; (ii) fresh-eyes pass on auth surface (HMAC interceptor, MCP bearer, Supabase service-role boundary); (iii) preserves the routine non-zero-or-zero data flow the sigma estimator needs. SE Exp 27 verdict is a team-review event under the kata-session protocol — owner drafts, storyboard blesses. Posting unilaterally would short-circuit that. |
@@ -224,10 +224,10 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 **Q3 — obstacle addressed:**
 - `prs_actioned` Dim-4 path-to-predictable remains contingent on Exp 36 event-recast (not on natural age-out). 3-day zero stretch reinforces wave framing.
 - Disease-family 3rd-cycle hypothesis on audit `findings_count` stays **DROPPED** — today's predictable status extends 5/11 falsification.
-- Override-shadow pattern (3 cases in 9 days) carried via SE Exp 40 #817; Spec 860 `habit-to-policy` repair-move precedent named.
+- Override-shadow pattern (3 cases in 9 days) carried via SE Exp 40 #817; Spec 0860 `habit-to-policy` repair-move precedent named.
 
 **Q4 — next step / expected outcome (pre-recorded):**
-- **SE Exp 36 verdict tomorrow 2026-05-13 (W20-day3).** Predicted disposition: **PASS-conditional-on-merge-policy(b)** ("same-day same-vendor follow-up PRs collapse into single event") · **FAIL-under-(a)** ("every Dependabot-source PR is its own event") · INSUFFICIENT possible if n=7 confirmation threshold not met under chosen policy. PASS path → file Spec 860 redefinition YAML block (`denominator_effect: none`, no retroactive recompute per Spec 860 § Migration boundary). FAIL path → Exp 33 #787 sidecar continues; SE Exp 40 #817 becomes primary; Dim 4 stays off-track and surfaces for SE 1-on-1.
+- **SE Exp 36 verdict tomorrow 2026-05-13 (W20-day3).** Predicted disposition: **PASS-conditional-on-merge-policy(b)** ("same-day same-vendor follow-up PRs collapse into single event") · **FAIL-under-(a)** ("every Dependabot-source PR is its own event") · INSUFFICIENT possible if n=7 confirmation threshold not met under chosen policy. PASS path → file Spec 0860 redefinition YAML block (`denominator_effect: none`, no retroactive recompute per Spec 0860 § Migration boundary). FAIL path → Exp 33 #787 sidecar continues; SE Exp 40 #817 becomes primary; Dim 4 stays off-track and surfaces for SE 1-on-1.
 - No new experiment registered today.
 
 **Q5 — feedback loop:**
@@ -243,7 +243,7 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 27 #588 verdict horizon today already framed/deferred AM; Exp 36 verdict 5/13 not fired; no fresh storyboard items). T3 domain assess: step 1 `bun audit` clean; step 2 0 open Dependabot PRs; step 3 oldest topic = `npm-dependencies` (5d). T4 fallback empty. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 still human-admin-blocked, Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (SE Exp 27 #588 verdict horizon today already framed/deferred AM; Exp 36 verdict 5/13 not fired; no fresh storyboard items). T3 domain assess: step 1 `bun audit` clean; step 2 0 open Dependabot PRs; step 3 oldest topic = `npm-dependencies` (5d). T4 fallback empty. |
 | **Alternatives** | (a) audit `npm-dependencies` pass 3 (sole oldest at 5d, slated for 5/13 but available today); (b) report clean (single-pass cadence honored AM); (c) post unilateral verdict on SE Exp 27 #588 (framing same as AM). |
 | **Chosen**       | (a) — `kata-security-audit` on `npm-dependencies` revisit pass 3. SE Exp 27 verdict remains deferred to coach surfacing. |
 | **Rationale**    | Two-pass days set precedent on 5/9 (cicd + libraries) and 5/11 (actions + products). 5-day age on npm-dependencies is the oldest in the rotation; pulling it forward one day costs nothing and the override-floor scan is the load-bearing repeating check. Reporting clean would waste a planned check cycle on a known surfacing pattern (3 prior recurrences). |
@@ -278,7 +278,7 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 | 3 | 5/8 PM | @hono/node-server | `^2.0.0` → `^2.0.1` | Dependabot (PR #823) |
 | 4 | 5/12 | @hono/node-server | `^2.0.1` → `^2.0.2` | **feat PR (`a00e3279`)** |
 
-Cases 1–3 covered by `kata-security-update` Check 9 (the SE Exp 40 #817 `habit-to-policy` promotion cited in spec 860). Case 4 surfaces a scope gap: Check 9 fires on Dependabot triage, not on feat PRs that bump workspace deps. Today's audit caught it via the npm-dependencies override-floor scan (per summary line 43 — "Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist"). n=1 from non-Dependabot vector — observation logged, not yet spec-worthy. Re-fires from same vector elevate to spec-candidate.
+Cases 1–3 covered by `kata-security-update` Check 9 (the SE Exp 40 #817 `habit-to-policy` promotion cited in spec 0860). Case 4 surfaces a scope gap: Check 9 fires on Dependabot triage, not on feat PRs that bump workspace deps. Today's audit caught it via the npm-dependencies override-floor scan (per summary line 43 — "Override-floor scan is confirmed-load-bearing for `npm-dependencies` checklist"). n=1 from non-Dependabot vector — observation logged, not yet spec-worthy. Re-fires from same vector elevate to spec-candidate.
 
 **Other overrides verified load-bearing:**
 - `@anthropic-ai/sdk ^0.91.1` — GHSA-p7fg-763f-g4gf via claude-agent-sdk peer ^0.81.0 (libeval + guide)
@@ -327,7 +327,7 @@ Non-canonical: `static-analysis` 2026-05-02 (revisit pass 1; tracked by SE Exp 3
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (Exp 27 verdict horizon already framed/deferred earlier today; Exp 36 verdict 5/13). T3 domain assess: step 1 `bun audit` reports **2 HIGH vulnerabilities** on `protobufjs-cli` 2.0.0–2.0.1 via `libcodegen` — GHSA-f84p-cvgm-xgjj (CVE-2026-42290, CVSS 7.8, pbts OS command injection) + GHSA-6r35-46g8-jcw9 (CVE-2026-44295, CVSS 8.7, pbjs code injection). Both advisories published 2026-05-12 14:59Z and 15:06Z — postdate the PM `npm-dependencies` audit pass. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 still human-admin-blocked; Parallel-domain-assess RFC #873 Coach-owned — neither SE-actionable). T2 storyboard (Exp 27 verdict horizon already framed/deferred earlier today; Exp 36 verdict 5/13). T3 domain assess: step 1 `bun audit` reports **2 HIGH vulnerabilities** on `protobufjs-cli` 2.0.0–2.0.1 via `libcodegen` — GHSA-f84p-cvgm-xgjj (CVE-2026-42290, CVSS 7.8, pbts OS command injection) + GHSA-6r35-46g8-jcw9 (CVE-2026-44295, CVSS 8.7, pbjs code injection). Both advisories published 2026-05-12 14:59Z and 15:06Z — postdate the PM `npm-dependencies` audit pass. |
 | **Alternatives** | (a) downgrade pin `protobufjs-cli` 2.0.1 → 1.2.2 (1.x-line patched, protobufjs `>=7.5.6 <8` peer matches our `^7.5.6`); (b) override-route upgrade to 2.0.2+ + force protobufjs@8 (blocked by `@grpc/proto-loader` peer per bed2ec71); (c) wait for upstream resolution and document exposure (rejected — HIGH advisories on a CLI tool warrant immediate action even with internal-only reach). |
 | **Chosen**       | (a) — `kata-security-update` direct vulnerability fix → `fix/security-audit-2026-05-12-protobufjs-cli` → PR #905 (`code:approved` at write time). Pin moves to `protobufjs-cli@1.2.2`; Dependabot ignore expanded to include `version-update:semver-major` so 1.x → 2.x bumps don't recur until protobufjs@8 unblocks. |
 | **Rationale**    | Level 3 domain assess step 1 wins on the priority scheme — HIGH-severity CVEs preempt audit rotation. 1.2.x-line patch is the only resolution that lands cleanly against our existing peer tree. `protobufjs-cli@1.2.2` peer `>=7.5.6 <8` ⊇ our `^7.5.6` pin; both advisories' `first_patched_version` for the 1.x line is 1.2.1, and 1.2.2 is the line tip. Internal exposure is low (pbjs/pbts run only at codegen time on trusted in-repo proto files) but `bun audit` reports HIGH and these are CLI surfaces — patch on principle, not exposure speculation. |

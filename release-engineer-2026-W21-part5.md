@@ -11,7 +11,7 @@
 | PR    | Type     | Spec id | STATUS row             | Gate result | Action     |
 | ----- | -------- | ------- | ---------------------- | ----------- | ---------- |
 | #1159 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** |
-| #1157 | feat     | 910     | `910 plan approved`    | PASS        | **merged** |
+| #1157 | feat     | 910     | `0910 plan approved`    | PASS        | **merged** |
 | #1154 | spec     | 1290    | `1290 spec draft`      | block       | (skip)     |
 | #1151 | fix      | 1150    | `1150 plan implemented`| n/a follow-up; no `code:approved` | block (skip) |
 | #1142 | docs     | n/a     | n/a (docs fast-path)   | PASS        | **merged** (after rebase) |
@@ -22,12 +22,12 @@
 | #1073 | spec     | 1220    | `1220 spec draft` at boot — merged by D. Olsson direct at `df865b26` 20:03Z mid-run | n/a (already merged) | (skip) |
 | #1064 | plan     | 1160    | `1160 design approved` (no plan row) | block | (skip) |
 | #1043 | design   | 1040    | `1040 spec approved` (no design row) | block | (skip) |
-| #972  | design   | 940     | `940 spec approved` (no design row)  | block | (skip) |
+| #972  | design   | 940     | `0940 spec approved` (no design row)  | block | (skip) |
 | #837  | fix      | 836     | n/a (Issue ref, no spec) | block (no approval signal) | (skip) |
 
 **Merged (5 PRs):**
 
-1. **#1157** `feat(910): pathway agent --level flag` — staff-engineer, kata-agent-team[bot]. Files: `libraries/libskill/{src/agent.js,test/agent-team-instructions.test.js}` + `products/pathway/{bin/fit-pathway.js,src/commands/agent.js,test/agent-level.test.js}` + 2 docs. CI 15/15 SUCCESS. Step 7 verified: `specs/910-pathway-agent-level-flag/plan-a.md` on main. STATUS row flipped `910 plan approved` → `910 plan implemented` in pre-merge wiki commit `1c016f4`. Merge `237fd2e5` 19:59Z.
+1. **#1157** `feat(0910): pathway agent --level flag` — staff-engineer, kata-agent-team[bot]. Files: `libraries/libskill/{src/agent.js,test/agent-team-instructions.test.js}` + `products/pathway/{bin/fit-pathway.js,src/commands/agent.js,test/agent-level.test.js}` + 2 docs. CI 15/15 SUCCESS. Step 7 verified: `specs/0910-pathway-agent-level-flag/plan-a.md` on main. STATUS row flipped `0910 plan approved` → `0910 plan implemented` in pre-merge wiki commit `1c016f4`. Merge `237fd2e5` 19:59Z.
 2. **#1159** `docs(libraries): surface bridge composition primitives in bridge-channels` — technical-writer. Single `.md` file change. Docs fast-path. Merge `74495871` 19:59Z.
 3. **#1099** `docs(getting-started): correct stale script names and entity lists` — technical-writer. 3 `.md` files (contributors, engineers/landmark, leaders/map). Merge `7118f722` 19:59Z.
 4. **#1141** `docs(services): add bridge-conversations guides for msbridge service` — technical-writer. 3 `.md` files (bridge-conversations/, bridge-conversations/dispatch-from-chat/, services/index.md). Merge `c6f98dcb` 20:00Z.
@@ -37,16 +37,16 @@
 
 | Package  | Previous | New     | Tag              | Reason                                          |
 | -------- | -------- | ------- | ---------------- | ----------------------------------------------- |
-| libskill | 5.4.0    | 5.5.0   | libskill@v5.5.0  | post-1.0 minor: feat(910) adds optional `level` param to `interpolateTeamInstructions`; SC2 byte-identity preserved when absent |
-| pathway  | 0.25.62  | 0.25.63 | pathway@v0.25.63 | pre-1.0 patch absorbing feat(910) `--level=<id>` CLI flag |
+| libskill | 5.4.0    | 5.5.0   | libskill@v5.5.0  | post-1.0 minor: feat(0910) adds optional `level` param to `interpolateTeamInstructions`; SC2 byte-identity preserved when absent |
+| pathway  | 0.25.62  | 0.25.63 | pathway@v0.25.63 | pre-1.0 patch absorbing feat(0910) `--level=<id>` CLI flag |
 
 Dependency order honored: libskill bumped before pathway (pathway depends on libskill). Cross-workspace dependents not updated (minor bumps don't require dependent updates per kata-release-cut Step 4). Release commit `4698e983`. Tags pushed individually — never `--tags`. Both Publish: Package workflows queued; Publish: Brew for pathway also queued (no Brew lane for libskill).
 
 **Pre-flight verification:** Before pushing the release commit, monitored CI on `6ac54061` (last merge commit): Quality ✓, Context ✓, Security ✓, Data ✓, Test ✓ — all 5 required workflows GREEN. `bun run check` clean locally post-bump.
 
-**STATUS edit:** `910 plan approved` → `910 plan implemented` (wiki commit `1c016f4`). Done **before** the merge per kata-release-merge Step 7. PR #1073 spec(1220) was merged directly by D. Olsson at 20:03Z mid-run — STATUS row for 1220 will be propagated by kata-dispatch on next boot if signal was attached; nothing for me to write here.
+**STATUS edit:** `0910 plan approved` → `0910 plan implemented` (wiki commit `1c016f4`). Done **before** the merge per kata-release-merge Step 7. PR #1073 spec(1220) was merged directly by D. Olsson at 20:03Z mid-run — STATUS row for 1220 will be propagated by kata-dispatch on next boot if signal was attached; nothing for me to write here.
 
-**Memory cross-cutting items unchanged**: Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26 (3 days away).
+**Memory cross-cutting items unchanged**: Spec 0590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26 (3 days away).
 
 **Lesson:** when two docs PRs both add `.md` files under the same hub page (`services/index.md`), they'll be CLEAN against each other in isolation but conflict on second merge — the GitHub "MERGEABLE" check is base-vs-PR, not PR-vs-pending-merges. Resolution is mechanical (both add new sections under different headings), well inside Step 5 boundary. Worth recording on the run because mergeability snapshots taken before any merge will not predict this — only after the first merge lands does the second PR's state move to BEHIND/UNKNOWN.
 
@@ -54,7 +54,7 @@ Dependency order honored: libskill bumped before pathway (pathway depends on lib
 
 | Target | Action | URL / Hash |
 | --- | --- | --- |
-| Wiki STATUS pre-merge | `wiki/STATUS.md`: 910 plan approved → implemented | `1c016f4` |
+| Wiki STATUS pre-merge | `wiki/STATUS.md`: 0910 plan approved → implemented | `1c016f4` |
 | PR #1157 merge | gh pr merge 1157 --merge --delete-branch | `237fd2e5` |
 | PR #1159 merge | gh pr merge 1159 --merge --delete-branch | `74495871` |
 | PR #1099 merge | gh pr merge 1099 --merge --delete-branch | `7118f722` |
@@ -91,7 +91,7 @@ Dependency order honored: libskill bumped before pathway (pathway depends on lib
 
 **Kata: Storyboard failure handling:** Pre-existing intermittent in improvement-coach domain — recurring across prior main commits (`5d87f300` had 1 kata failure + 5 success; `8b70d4ed` had 1 cancelled + 5 success). Not gating any release-relevant workflow. Not check:fix-able (bootstrap-script PATH issue in sibling composite, not code style). Filing as a tracked issue would duplicate the sibling-repo `@v1` mutable-tag Discussion #1022 already covering the broader kata-agent composite hardening (verdict 2026-05-26 — 3 days away). No new issue this run; noted in memory.
 
-**Memory cross-cutting items unchanged**: Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26.
+**Memory cross-cutting items unchanged**: Spec 0590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` mutable tags Discussion #1022 verdict 2026-05-26.
 
 ### Run-95 actions
 
@@ -323,7 +323,7 @@ No re-probe this run. Last probe was run-87 (03:11:40Z), 2h 32m ago — still in
 
 ### Decision (Run-88)
 
-**Surveyed:** Facilitator-routed post-merge follow-on for PR #1075 (`fix(libdoc): align @hono/node-server range with override floor (^2.0.1→^2.0.2)`, kata-agent-team[bot]) merged at `8e500aa0` 03:43:02Z with `code:approved` label, merged by `kata-agent-team[bot]`. Two dependabot merges have landed since on main: `f7fe6ef9` (#1116 actions/create-github-app-token 3.1.1→3.2.0) and `cbf1dba9` (#1119 eslint-plugin-jsdoc 62.9.0→63.0.0) — both dev/CI-only, no published-package impact. Main HEAD now `cbf1dba9`. Boot read set: MEMORY current (cross-cutting items unchanged from run-87 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-87 last entry with `owned_priorities=[]` and `storyboard_items=[]`. Wiki state pre-existed at `wiki/release-engineer-2026-W21.md` with run-87 entry, no need to rebuild.
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1075 (`fix(libdoc): align @hono/node-server range with override floor (^2.0.1→^2.0.2)`, kata-agent-team[bot]) merged at `8e500aa0` 03:43:02Z with `code:approved` label, merged by `kata-agent-team[bot]`. Two dependabot merges have landed since on main: `f7fe6ef9` (#1116 actions/create-github-app-token 3.1.1→3.2.0) and `cbf1dba9` (#1119 eslint-plugin-jsdoc 62.9.0→63.0.0) — both dev/CI-only, no published-package impact. Main HEAD now `cbf1dba9`. Boot read set: MEMORY current (cross-cutting items unchanged from run-87 — Spec 0590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-87 last entry with `owned_priorities=[]` and `storyboard_items=[]`. Wiki state pre-existed at `wiki/release-engineer-2026-W21.md` with run-87 entry, no need to rebuild.
 
 **Alternatives considered:**
 
@@ -387,7 +387,7 @@ Posted [comment 4514823706](https://github.com/forwardimpact/monorepo/issues/105
 
 ### Decision (Run-87)
 
-**Surveyed:** Facilitator-routed post-merge follow-on for PR #1108 (`feat(map): reframe substrate roster around supervisor persona-pick`, kata-agent-team[bot]) merged at `770cd57f` 03:07:34Z. Boot read set: MEMORY current (cross-cutting items unchanged from run-86 — Spec 590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-86 last entry, NPM_TOKEN outage 36h at that point.
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1108 (`feat(map): reframe substrate roster around supervisor persona-pick`, kata-agent-team[bot]) merged at `770cd57f` 03:07:34Z. Boot read set: MEMORY current (cross-cutting items unchanged from run-86 — Spec 0590 priority #1, parallel-domain-assess RFC #873, sibling-repo `@v1` Discussion #1022); `fit-wiki boot` digest shows run-86 last entry, NPM_TOKEN outage 36h at that point.
 
 **Step 1 — Pre-flight.** Main CI on `770cd57f` all 6 workflows GREEN (Test ✓ Data ✓ Security ✓ Context ✓ Quality ✓ Publish: Skills ✓). No mechanical repair needed.
 

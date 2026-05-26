@@ -17,8 +17,8 @@
 
 | PR | Title | CI | Behind | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 6 |
-| #492 | docs(specs): plan spec 570 fit-trace structured introspection | 7/7 ✅ | No | None — CLEAN | |
+| #460 | docs(specs): approve design 0510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 6 |
+| #492 | docs(specs): plan spec 0570 fit-trace structured introspection | 7/7 ✅ | No | None — CLEAN | |
 | #493 | fix(deps): override fast-xml-parser for CVE-2026-41650 | 7/7 ✅ | No | None — CLEAN | |
 | #494 | fix(librpc): timing-safe HMAC signature comparison | 7/7 ✅ | No | None — CLEAN | |
 | #495 | docs(website): fix 4 accuracy errors in getting-started pages | 6/7 ❌ format | No | Fixed + pushed (`cd28fe14`) | |
@@ -43,7 +43,7 @@ No releases needed. 0 packages with unreleased changes. All commits since `91a99
 
 ### Blockers
 
-- **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **PR #460 stuck 6+ runs**: Awaiting human architectural review for spec 0510 design approval. No agent action possible.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 31st consecutive carry-forward.
 
 ## 2026-04-23 / Run 2 (Storyboard + Release Review)
@@ -67,7 +67,7 @@ Session 8 (W17-day4). Confirmed dimension #10 slipping — librpc had an unrelea
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 7+ runs |
+| #460 | docs(specs): approve design 0510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review — stuck 7+ runs |
 
 PRs #492–#496 all merged today between Run 1 and Run 2. Queue reduced from 5 to 1.
 
@@ -95,7 +95,7 @@ fast-xml-parser CVE override (#493) only touched root `package.json`/`bun.lock` 
 
 ### Blockers
 
-- **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **PR #460 stuck 7+ runs**: Awaiting human architectural review for spec 0510 design approval. No agent action possible.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
 
 ### Q3 Findings (Storyboard W17-day4)
@@ -111,7 +111,7 @@ Root cause: 4 direct-to-main pushes by dickolsson without running `bun run check
 | `9aaeddb0` | Vectors internals page | website/docs/internals/vectors/index.md |
 | `461aee31` | README.md additions | 8 README.md files |
 
-Same assignable cause as April 21 (spec 590 direct commit, 7 files). Both events are human-direct-to-main without local Prettier. PR #471 (push+PR exit gate) was opened in response to April 21 — if it holds, April 22 should be the last occurrence.
+Same assignable cause as April 21 (spec 0590 direct commit, 7 files). Both events are human-direct-to-main without local Prettier. PR #471 (push+PR exit gate) was opened in response to April 21 — if it holds, April 22 should be the last occurrence.
 
 **Q3.2 — n discrepancy resolved**
 
@@ -159,7 +159,7 @@ Flagged for May discussion. No unilateral RE action possible.
 
 ### Blockers
 
-- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline known.
+- **PR #460 active human hold**: dickolsson deliberating on spec 0510 need. No timeline known.
 - **Human direct-to-main Prettier gap**: Unaddressed by PR #471. Branch protection decision needed (May).
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 32nd consecutive carry-forward.
 
@@ -180,10 +180,10 @@ Flagged for May discussion. No unilateral RE action possible.
 
 | PR | Title | CI | Needs Rebase | Stuck | Action |
 | --- | --- | --- | --- | --- | --- |
-| #501 | docs(specs): spec 610 summit validate composition warnings | 7/7 ✅ | CONFLICTING | × 1 | Blocked — spec ID collision |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | 7/7 ✅ | Was 40 behind | | Rebased on main, pushed |
+| #501 | docs(specs): spec 0610 summit validate composition warnings | 7/7 ✅ | CONFLICTING | × 1 | Blocked — spec ID collision |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | 7/7 ✅ | Was 40 behind | | Rebased on main, pushed |
 
-**PR #501 blocked**: Spec ID collision on 610. Main already has spec 610 = "agent self-maintenance write protection" at `plan implemented` (PRs #502, #504, #505). This PR also claims 610 for "summit validate composition warnings" at `spec draft`. Rebase aborted, commented for PM to reassign to next available ID (620+).
+**PR #501 blocked**: Spec ID collision on 0610. Main already has spec 0610 = "agent self-maintenance write protection" at `plan implemented` (PRs #502, #504, #505). This PR also claims 0610 for "summit validate composition warnings" at `spec draft`. Rebase aborted, commented for PM to reassign to next available ID (620+).
 
 **PR #460**: Clean rebase from 40 commits behind. Active human hold continues — no timeline pressure.
 
@@ -193,7 +193,7 @@ Flagged for May discussion. No unilateral RE action possible.
 | --- | --- | --- | --- | --- |
 | map | 0.15.29 | 0.15.30 | map@v0.15.30 | Queued ✓ |
 
-Unreleased commit: `3f923d5c feat(map): seed contract landmark coverage (spec 550) (#503)`. Pre-1.0 patch bump. No dependent updates needed (all use `^` ranges).
+Unreleased commit: `3f923d5c feat(map): seed contract landmark coverage (spec 0550) (#503)`. Pre-1.0 patch bump. No dependent updates needed (all use `^` ranges).
 
 ### Metrics
 
@@ -209,8 +209,8 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 ### Blockers
 
-- **PR #501 spec ID collision**: Needs PM to reassign spec ID from 610 to 620+.
-- **PR #460 active human hold**: dickolsson deliberating on spec 510 need. No timeline.
+- **PR #501 spec ID collision**: Needs PM to reassign spec ID from 0610 to 0620+.
+- **PR #460 active human hold**: dickolsson deliberating on spec 0510 need. No timeline.
 - **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 33rd consecutive carry-forward.
 
@@ -231,9 +231,9 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | PR | Title | CI | Needs Rebase | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | No | Active human hold — dickolsson deliberating |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | No | Active human hold — dickolsson deliberating |
 
-PR #501 was previously conflicting (spec ID collision). Resolved by PM — merged as #511 (spec 620 rewrite) and #510 (spec 630).
+PR #501 was previously conflicting (spec ID collision). Resolved by PM — merged as #511 (spec 0620 rewrite) and #510 (spec 0630).
 
 ### Releases
 
@@ -245,7 +245,7 @@ PR #501 was previously conflicting (spec ID collision). Resolved by PM — merge
 
 Unreleased commits:
 - libconfig: `98e6f2c9` refactor(#507) + `86feb85a` feat(#506)
-- libeval: `29c8006c` feat(#500) — spec 570 structured introspection
+- libeval: `29c8006c` feat(#500) — spec 0570 structured introspection
 - libsyntheticrender: `3f923d5c` feat(#503) — seed contract landmark coverage
 
 All pre-1.0 patch bumps. Dependency order: libconfig first (libeval depends on it via `^0.1.0`). No dependent package.json updates needed.
@@ -264,7 +264,7 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 ### Blockers
 
-- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **PR #460 active human hold**: dickolsson deliberating on spec 0510. No timeline.
 - **Human direct-to-main Prettier gap**: Unaddressed. May agenda item.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 34th consecutive carry-forward.
 

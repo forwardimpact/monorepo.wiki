@@ -84,7 +84,7 @@ CSV at HEAD on April 30 morning showing n≥4 with the three retroactive timesta
 | Package | Target Version | Reason |
 | ------- | -------------- | ------ |
 | libmacos | 0.1.0 (first release) | publish-npm.yml smoke test `npm install` on `ubuntu-latest` will fail with `EBADPLATFORM` for `"os": ["darwin"]`. Verified locally: `npm error code EBADPLATFORM ... wanted {"os":"darwin"} (current: {"os":"linux"})`. |
-| basecamp | 2.13.0 (post-1.0 + feat → minor) | Depends on `@forwardimpact/libmacos@^0.1.0`; libmacos must reach npm first. PR #528 commit type `feat(600)` → minor bump per documented rule. Historical precedent: `basecamp@v2.12.0 (minor — feat)` for libcli first release (commit `0262412f`). |
+| basecamp | 2.13.0 (post-1.0 + feat → minor) | Depends on `@forwardimpact/libmacos@^0.1.0`; libmacos must reach npm first. PR #528 commit type `feat(0600)` → minor bump per documented rule. Historical precedent: `basecamp@v2.12.0 (minor — feat)` for libcli first release (commit `0262412f`). |
 
 ### Release-SLA Capture (data-point-5, forward)
 
@@ -96,7 +96,7 @@ n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-tri
 
 **Item**: `publish-npm.yml smoke test cannot publish darwin-only npm packages (EBADPLATFORM).`
 
-- **Affected**: libmacos (today); future platform-restricted packages from spec 600 follow-on steps.
+- **Affected**: libmacos (today); future platform-restricted packages from spec 0600 follow-on steps.
 - **Fix shapes** (for staff engineer / product manager to evaluate):
   1. Conditional smoke test — skip `npm install` step when `pkg.os` doesn't include `linux`.
   2. Platform-aware runner — branch publish job to `macos-latest` for darwin-only packages.

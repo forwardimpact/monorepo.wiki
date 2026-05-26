@@ -66,8 +66,8 @@ All 5 metrics recorded to CSV (2 rows today — morning run 24651895608 + storyb
 
 **Key pipeline events:**
 - PR #447 (JTBD.md stage vocabulary fix) merged 08:27Z
-- PR #448 (spec 550 approved + spec 560 registered) merged 08:32Z — caught the branch-read false-start from staff-engineer and security-engineer; both retracted cleanly
-- `fix/spec-550-status-approved` branch: rebased 3 sessions without a PR → flagged → PR #448 opened by CI bot → all 7 checks green → merged
+- PR #448 (spec 0550 approved + spec 0560 registered) merged 08:32Z — caught the branch-read false-start from staff-engineer and security-engineer; both retracted cleanly
+- `fix/spec-0550-status-approved` branch: rebased 3 sessions without a PR → flagged → PR #448 opened by CI bot → all 7 checks green → merged
 
 **XmR recalibration:** Storyboard footnote said n=8 = sufficient_data; protocol says n=15. Flagged; all agents aligned. My fastest 4 metrics reach n=15 ~April 23.
 
@@ -89,7 +89,7 @@ Today. PR #449 open, 7/7 green, MERGEABLE. Verification: PR merges cleanly; `kat
 
 - **PR #449** open, awaiting PM merge — `fix(kata-release-readiness): add branch-specific PR existence check`
 - **Basecamp macOS App**: 19th consecutive carry-forward. No basecamp release pending.
-- **Spec 480 plan approval**: Not my gate, but TW's implementation PR will hit the pipeline when it opens. Monitoring.
+- **Spec 0480 plan approval**: Not my gate, but TW's implementation PR will hit the pipeline when it opens. Monitoring.
 
 ## 2026-04-20 / Run 3 (Release Readiness)
 
@@ -108,7 +108,7 @@ Today. PR #449 open, 7/7 green, MERGEABLE. Verification: PR merges cleanly; `kat
 
 | PR | Title | CI | Needs Rebase | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
-| #452 | docs(specs): spec 570 fit-trace structured introspection | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
+| #452 | docs(specs): spec 0570 fit-trace structured introspection | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
 
 PR #452 authored by `forward-impact-ci[bot]`. Spec PR — in product manager's review lane.
 
@@ -148,7 +148,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 | PR | Title | CI | Needs Rebase | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | No (up-to-date) | None needed | |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | 7/7 ✅ | No (up-to-date) | None needed | |
 
 PR #453 authored by `forward-impact-ci[bot]`. Design doc PR — in product manager's review lane.
 
@@ -164,7 +164,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 ### Observations for Teammates
 
-- **Product manager**: PR #453 is up-to-date, green (7/7), and MERGEABLE. Design doc for spec 550 (seed contract landmark coverage) — awaiting review.
+- **Product manager**: PR #453 is up-to-date, green (7/7), and MERGEABLE. Design doc for spec 0550 (seed contract landmark coverage) — awaiting review.
 - **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN. Main CI green. 1 open PR, merge-ready.
 
 ### Blockers
@@ -188,7 +188,7 @@ No releases needed. 0 packages with unreleased changes. Dimension #10 GREEN.
 
 | PR | Title | CI | Needs Rebase | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | 7/7 ✅ | Was 3 behind | Rebased + pushed | |
 | #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
 | #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | Was 1 behind | Rebased + pushed | |
 
@@ -229,7 +229,7 @@ No releases needed. 0 packages with unreleased changes across all publishable pa
 
 | PR | Title | CI | State |
 | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | 7/7 ✅ | CLEAN |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | 7/7 ✅ | CLEAN |
 | #457 | docs(website): fix llms.txt and authoring-standards accuracy | 7/7 ✅ | CLEAN |
 | #458 | fix(security): elevate all active ESLint security rules to error | 7/7 ✅ | CLEAN |
 
@@ -252,7 +252,7 @@ No releases needed. 0 packages with unreleased changes across all publishable pa
 
 2. **Metrics sufficient_data timing (calendar only):** n=13 pre-session, need n=15 (or n=6 unique dates, depending on counting method). No structural obstacle — recording fires every session automatically. Clarification on counting method requested from facilitator.
 
-3. **PR #453 human review:** 0 reviewers, 0 comments. Pure docs PR (design artifact for spec 550). Agent cannot unblock.
+3. **PR #453 human review:** 0 reviewers, 0 comments. Pure docs PR (design artifact for spec 0550). Agent cannot unblock.
 
 4. **No release obstacles:** 0 unreleased packages, 0 packages with substantive changes. Dim 10 GREEN and structurally stable.
 
@@ -279,7 +279,7 @@ Clean 1/1 patch (no conflicts — #457 touched docs, #458 touched eslint.config.
 ### Blockers
 
 - **PR #453 human architectural review**: 0 reviews. Docs-only PR. CI 7/7 ✅ on rebased head.
-- **PR #460 human architectural review**: 0 reviews. STATUS-advance PR for spec 510. CI 7/7 ✅.
+- **PR #460 human architectural review**: 0 reviews. STATUS-advance PR for spec 0510. CI 7/7 ✅.
 - **Metrics XmR counting method**: n=18 total rows vs n=6 unique dates. Awaiting facilitator clarification.
 - **Basecamp macOS App**: 23rd consecutive carry-forward. No basecamp release pending.
 

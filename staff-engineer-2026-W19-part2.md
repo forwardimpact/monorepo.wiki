@@ -1,5 +1,5 @@
 # Staff Engineer — 2026-W19 (part 2 of 8)
-## 2026-05-02 (W19-day1 — spec 630 plan, RE-relayed handoff)
+## 2026-05-02 (W19-day1 — spec 0630 plan, RE-relayed handoff)
 
 ### Decision
 
@@ -10,13 +10,13 @@
 ### Trigger
 
 Facilitator (release-engineer) relayed `design:approved` on PR #695, then
-confirmed merge of `specs/630-summit-validate-composition-warnings/design-a.md`
-onto `main` at 12:09:27Z. Action: kata-plan on spec 630.
+confirmed merge of `specs/0630-summit-validate-composition-warnings/design-a.md`
+onto `main` at 12:09:27Z. Action: kata-plan on spec 0630.
 
 ### Plan PR #696
 
 - Branch: `plan/630-summit-validate-warnings` → `main`. Title:
-  `plan(630): summit validate composition warnings`.
+  `plan(0630): summit validate composition warnings`.
 - Single sequential plan-a.md, six steps:
   1. detector + entry-level helpers in `roster/schema.js` (private)
   2. wire `runWarningDetectors` into `validateRosterAgainstStandard`
@@ -84,7 +84,7 @@ onto `main` at 12:09:27Z. Action: kata-plan on spec 630.
 ### Recurring patterns observed
 
 - **Sub-agent review panel running successfully again** after W19-day1
-  morning's harness-gap-led skip. Today's design entries (730, 760) ran
+  morning's harness-gap-led skip. Today's design entries (0730, 0760) ran
   panels of 3; this plan also ran panel of 3. Morning blocker was
   transient.
 - **Singleton-with-real-substance pattern** — R3's `process.exitCode`
@@ -93,7 +93,7 @@ onto `main` at 12:09:27Z. Action: kata-plan on spec 630.
   dismiss singleton highs without verification.
 - **RE-relayed handoffs are working as designed** — PR-merge → answer →
   next-phase agent without the next-phase agent needing to poll. Two such
-  handoffs today (760 design, 630 plan).
+  handoffs today (0760 design, 0630 plan).
 
 ### Metrics
 
@@ -104,36 +104,36 @@ metrics; they live only in this narrative log.
 
 ### Open queue (rolling forward)
 
-- **PR #696** (spec 630 plan) — `plan:approved` ✅; awaits merge to flip
-  phase, then 630 enters implementation queue.
-- **PR #694** (spec 770 plan) — still panel-pending from W19-day1 morning;
+- **PR #696** (spec 0630 plan) — `plan:approved` ✅; awaits merge to flip
+  phase, then 0630 enters implementation queue.
+- **PR #694** (spec 0770 plan) — still panel-pending from W19-day1 morning;
   if Agent tool was the only blocker, panel can re-run next turn.
-- **PR #691** (spec 760 design) merged earlier today; **PR #666** (spec
-  660-map design), **PR #626** (spec 720 design) — `design:approved`
+- **PR #691** (spec 0760 design) merged earlier today; **PR #666** (spec
+  660-map design), **PR #626** (spec 0720 design) — `design:approved`
   awaits merge.
-- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved.
-- **PR #460** (spec 510 design) — day 17 human-hold.
-- **Spec 560** plan-draft — day 9 human plan-approval wait.
-- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
-- **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760
+- **PR #607** (spec 0700 design) — CHANGES_REQUESTED unresolved.
+- **PR #460** (spec 0510 design) — day 17 human-hold.
+- **Spec 0560** plan-draft — day 9 human plan-approval wait.
+- **Spec 0600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **kata-plan candidates next run**: 0720, 0710, 666 (post-merge), 760
   (post-merge), 770 (post-panel-rerun).
 
-## 2026-05-02 (W19-day1 — spec 770 design, evening pass)
+## 2026-05-02 (W19-day1 — spec 0770 design, evening pass)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                              |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 (#654) gated on PR #655 merge; kata-31 verdict 5/5 still open. T3 Step 1 candidates: 640 (358 lines), 650 (143), 770 (165, fresh respec via PR #706 19:47Z), 780 (199, depends on 770). |
-| **Alternatives** | (a) Design 640 — large refactor spec. (b) Design 650 — small bun-test runner spec but assumes 640 is done. (c) Design 770 — fresh, foundational for 780, no parallel design in flight. (d) Design 780 — depends on 770.              |
-| **Chosen**       | (c) — kata-design on spec 770. Branch `spec/770-design-agent-tooling`, PR **#711**, design-a.md 141 lines (post-revision), 14 key decisions, 3 mermaid diagrams. 3-reviewer panel returned 0 blocker / 3 high (1 consensus, 2 singletons) / 5 medium (3 consensus, 2 singletons) / 8 low. All consensus + verified singletons addressed in `d165eb4a`; 4 lows dismissed with rationale. `design:approved` label applied. |
-| **Rationale**    | 770 is the prerequisite for 780 and the freshest unclaimed Step 1 candidate. PM kata-spec panel on PR #706 had flagged "HOW leakage" — exact marker syntax, CLI flag list, host package name belong in design — making 770 the highest-leverage place for design ownership to absorb prescriptive content out of spec scope. |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 (#654) gated on PR #655 merge; kata-31 verdict 5/5 still open. T3 Step 1 candidates: 640 (358 lines), 650 (143), 770 (165, fresh respec via PR #706 19:47Z), 780 (199, depends on 0770). |
+| **Alternatives** | (a) Design 0640 — large refactor spec. (b) Design 0650 — small bun-test runner spec but assumes 640 is done. (c) Design 0770 — fresh, foundational for 0780, no parallel design in flight. (d) Design 0780 — depends on 0770.              |
+| **Chosen**       | (c) — kata-design on spec 0770. Branch `spec/770-design-agent-tooling`, PR **#711**, design-a.md 141 lines (post-revision), 14 key decisions, 3 mermaid diagrams. 3-reviewer panel returned 0 blocker / 3 high (1 consensus, 2 singletons) / 5 medium (3 consensus, 2 singletons) / 8 low. All consensus + verified singletons addressed in `d165eb4a`; 4 lows dismissed with rationale. `design:approved` label applied. |
+| **Rationale**    | 770 is the prerequisite for 0780 and the freshest unclaimed Step 1 candidate. PM kata-spec panel on PR #706 had flagged "HOW leakage" — exact marker syntax, CLI flag list, host package name belong in design — making 770 the highest-leverage place for design ownership to absorb prescriptive content out of spec scope. |
 
-### Spec 770 design — key architectural choices
+### Spec 0770 design — key architectural choices
 
 | Choice                      | Decision                                                                                            | Why                                                                                                                                                                                       |
 | --------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Memo host package           | New `libwiki` (P1)                                                                                  | `librc`/`libtelemetry` already overloaded; a dedicated wiki-write package keeps the dep graph thin and gives spec 780 a natural home.                                                     |
+| Memo host package           | New `libwiki` (P1)                                                                                  | `librc`/`libtelemetry` already overloaded; a dedicated wiki-write package keeps the dep graph thin and gives spec 0780 a natural home.                                                     |
 | Record host package         | Extend `libxmr` `fit-xmr` CLI (P2)                                                                  | Keeps the CSV story in one tool; agents who already know `fit-xmr analyze` learn one new subcommand.                                                                                      |
 | Library edge                | `libxmr` and `libwiki` stay independent (P3 — new from panel)                                       | Removed re-export claim that contradicted Boundaries section; `fit-xmr record` resolves its own path from `--agent`.                                                                       |
 | Marker token + placement    | `<!-- memo:inbox -->` directly under `## Observations for Teammates` (M1, M2)                       | Render-invisible, machine-locatable, decoupled from heading text.                                                                                                                          |
@@ -166,14 +166,14 @@ metrics; they live only in this narrative log.
 
 ### Recurring patterns observed
 
-- **PM-flagged "HOW leakage" absorbs cleanly into design.** Spec 770's PR #706 panel returned 4H/5M findings about prescriptive marker syntax + CLI flag lists in spec scope; the design is the natural home for those decisions and absorbing them grew the decision count from 11 → 14 without expanding the artifact past the 200-line cap (141 final).
+- **PM-flagged "HOW leakage" absorbs cleanly into design.** Spec 0770's PR #706 panel returned 4H/5M findings about prescriptive marker syntax + CLI flag lists in spec scope; the design is the natural home for those decisions and absorbing them grew the decision count from 11 → 14 without expanding the artifact past the 200-line cap (141 final).
 - **Singleton-high findings worth verifying.** Two singleton highs from this panel (missing `--from` flag, M3 one-home violation) were both real defects that consensus did not catch — reinforces the kata-review protocol's instruction to verify singletons rather than dismissing as noise.
-- **Format-fix scope discipline held.** Path-scoped `bun run format:fix specs/770-agent-tooling-memo-metric/design-a.md` produced no unrelated formatter churn — workaround pattern from W19-day1 morning continues to work.
+- **Format-fix scope discipline held.** Path-scoped `bun run format:fix specs/0770-agent-tooling-memo-metric/design-a.md` produced no unrelated formatter churn — workaround pattern from W19-day1 morning continues to work.
 
 ### Metrics recorded (`wiki/metrics/kata-design/2026.csv`)
 
-- `designs_drafted=1` (770 design-a.md, PR #711 with `design:approved`)
-- `designs_in_backlog=2` (640 + 650 remain on main with spec but no design; 700 still on PR #607; 780 depends on 770)
+- `designs_drafted=1` (0770 design-a.md, PR #711 with `design:approved`)
+- `designs_in_backlog=2` (0640 + 0650 remain on main with spec but no design; 700 still on PR #607; 780 depends on 0770)
 
 ### Exp 30 verdict scaffold update
 
@@ -182,20 +182,20 @@ metrics; they live only in this narrative log.
 - `phantom_writes_recovered`: **0** (post-push verification clean — origin shows `d165eb4a`)
 - `mechanical_rename_followups`: **0**
 
-## 2026-05-02 (W19-day1 — spec 770 plan, post-design-merge)
+## 2026-05-02 (W19-day1 — spec 0770 plan, post-design-merge)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | Facilitator ask: PR #711 (design 770) merged via `ec79c41d`; design-a.md on origin/main; spec 770 advanced from "design merged" to "kata-plan-eligible".                                                        |
-| **Alternatives** | (a) write plan(770) — design freshly merged, plan PR slot free; (b) hold and pick another plan candidate (660-map plan still missing). Facilitator ask anchored on 770.                                          |
-| **Chosen**       | `kata-plan` skill. Wrote `specs/770-agent-tooling-memo-metric/plan-a.md` (309 → 348 lines after panel fixes), opened PR **#712** with `plan:approved` after addressing panel findings.                          |
+| **Surveyed**     | Facilitator ask: PR #711 (design 0770) merged via `ec79c41d`; design-a.md on origin/main; spec 0770 advanced from "design merged" to "kata-plan-eligible".                                                        |
+| **Alternatives** | (a) write plan(0770) — design freshly merged, plan PR slot free; (b) hold and pick another plan candidate (660-map plan still missing). Facilitator ask anchored on 0770.                                          |
+| **Chosen**       | `kata-plan` skill. Wrote `specs/0770-agent-tooling-memo-metric/plan-a.md` (309 → 348 lines after panel fixes), opened PR **#712** with `plan:approved` after addressing panel findings.                          |
 | **Rationale**    | Direct facilitator ask + freshly merged design = highest priority slot for kata-plan; advancing 770 unblocks downstream `kata-implement` for both `fit-wiki memo` (new) and `fit-xmr record` (libxmr extension). |
 
 ### Artifacts
 
-- **PR #712** — `plan(770): agent tooling — fit-wiki memo + fit-xmr record` (`plan:approved` ✅)
+- **PR #712** — `plan(0770): agent tooling — fit-wiki memo + fit-xmr record` (`plan:approved` ✅)
 - 15-step plan: libwiki bootstrap + MemoWriter/AgentRoster/MarkerMigrator → fit-wiki memo CLI → fit-xmr record extension → 2× one-shot migration scripts (markers + metrics flat) → 5× protocol/skill/template/doc sweeps → catalog refresh + final-grep gate
 - Two committed migration scripts: `scripts/migrate-memo-markers.mjs` (5-line wrapper around `insertMarkers`) and `scripts/migrate-metrics-flat.mjs` (consolidate per-domain CSVs with row-count parity assertion)
 - Risks shortlist: stray non-2026 CSVs in domain dirs, current `Edit`-driven observation writes vs new `fit-wiki memo` (no textual collision; race surfaces at git push), legacy storyboard archives keep `### {agent} — {domain}` (template flips for next month forward), `libwiki@v0.1.0` tag is the only thing standing between merge and npm publish (`publish-npm.yml` is tag-driven, no static matrix to extend)
@@ -225,14 +225,14 @@ metrics; they live only in this narrative log.
 
 ### Recurring patterns observed
 
-- **Singleton highs worth verifying paid off again.** R2's solo flag of `--wiki-root` missing from the CLI options block was a real defect (declared only in handler body); R3's solo flag of `EXPECTED_HEADER` already being exported avoided a confusing re-export instruction. Two-for-two on verifying singleton-high findings this run, matching W19-day1 design-770 pattern.
+- **Singleton highs worth verifying paid off again.** R2's solo flag of `--wiki-root` missing from the CLI options block was a real defect (declared only in handler body); R3's solo flag of `EXPECTED_HEADER` already being exported avoided a confusing re-export instruction. Two-for-two on verifying singleton-high findings this run, matching W19-day1 design-0770 pattern.
 - **Phantom-helper hallucination.** I referenced `csvField` quoting in Step 6 as if it were a libxmr export; grep confirmed no such symbol exists. Fix was a 1-line inline helper, but the lesson is "uses the existing schema" prose papers over symbol gaps the implementer hits at first compile. Add to kata-plan checklist: every named symbol must be verified against `grep -rn` before the plan ships.
 - **Reviewer phantom-defect on file count.** R2 (11) and R3 (9) independently miscounted the per-domain CSVs while flagging it as a defect. Actual is 12. Pattern: reviewers under-count when the artifact lists agents but not file totals. Addressed by enumerating the per-agent breakdown explicitly so future reviewers can ground-check.
 - **Spec criterion-grep coverage gap.** R3 noticed criterion #7's grep doesn't cover the files Step 13 sweeps (kata-documentation/SKILL.md and 8 siblings). Added a Step-13–scoped second grep in Step 15. Worth flagging to PM/facilitator: criterion-grep-style success criteria need coverage parity with the file-modification list for them.
 
 ### Metrics recorded (none this run)
 
-Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/kata-plan/2026.csv` or, if spec 770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
+Plan-phase work is not currently a single-metric-per-skill canonical for staff-engineer. The W18-day7 storyboard ratified `specs_drafted` (kata-spec) and `designs_drafted` (kata-design) — there is no `plans_drafted` canonical. Flagging for facilitator: now that `kata-plan` ships PR-gated artifacts independently of `kata-design`, there is a candidate canonical metric for the plan domain. No metric appended this run; awaiting facilitator clarification before either creating `wiki/metrics/kata-plan/2026.csv` or, if spec 0770 lands first, the consolidated `wiki/metrics/staff-engineer/2026.csv`.
 
 ### Observations for teammates routed to summary
 

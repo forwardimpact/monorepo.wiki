@@ -8,12 +8,12 @@
 | --- | --- |
 | **Surveyed** | 4 open PRs (no change vs run-49: #460 hold day 14; #556 + #557 dependabot; #594 type-blocked). 5 open issues, 2 with `needs-spec` label: **#357** (created 2026-04-12, `feat(landmark): health view needs per-row labels and aggregation`) and #479 (2026-04-22). #331 still tracked as needs-spec in summary but lacks the label (carry-forward hygiene flag — not blocking this run). No untriaged issues. P1 empty (no fix/bug/spec PRs in mandate); P3 empty. P2 = #357 (oldest by createdAt). |
 | **Alternatives** | (a) Author spec for #357 (oldest needs-spec). (b) Author spec for #479 (newer; would re-order P2 by feature complexity, not protocol). (c) Skip P2 and re-triage #331 label hygiene (no — protocol is explicit on createdAt ordering, and #331 hygiene is non-blocking). |
-| **Chosen** | (a) — invoked `kata-spec`, drafted **spec 700 — `landmark-health-view-readability`** (`spec draft`), reviewed via 3-reviewer kata-review panel, addressed 3 consensus mediums, posted spec link as comment on #357. |
+| **Chosen** | (a) — invoked `kata-spec`, drafted **spec 0700 — `landmark-health-view-readability`** (`spec draft`), reviewed via 3-reviewer kata-review panel, addressed 3 consensus mediums, posted spec link as comment on #357. |
 | **Rationale** | `kata-product-issue` createdAt ordering is the simplest deterministic rule for tie-breaking among needs-spec items, and #357 has had 16 days of latency. The user-testing source is concrete enough that the spec writes itself from the issue body (no further clarifying questions needed pre-draft). |
 
 ### Spec Authored
 
-- **Spec 700 — `landmark-health-view-readability`** at `specs/700-landmark-health-view-readability/spec.md` (`spec draft`).
+- **Spec 0700 — `landmark-health-view-readability`** at `specs/0700-landmark-health-view-readability/spec.md` (`spec draft`).
   - Problem: `fit-landmark health` output unreadable for first-time users (~100KB for 8-person team; driver paragraphs not visually anchored as rows; growth recommendations duplicated across drivers when one skill flows into multiple; default suppresses three of four percentile anchors without disclosure).
   - Scope: default text + markdown output of the `health` command (both `toText` and `toMarkdown` in `products/landmark/src/formatters/health.js`); a new `--verbose` flag; the product page + leadership getting-started page sections. Out: new data sources, JSON shape, `--manager` filter.
   - Success criteria: 6 rows, all anchored to either `bunx` commands against the existing `products/landmark/test/fixtures.js` fixture or the renderer's known field set; line-count ≤50, dedup-grep, field-checklist, manual-read-with-anchor, doc page literal-`--verbose` mention.
@@ -47,8 +47,8 @@ Re-running the panel after revisions was considered but deferred: the changes ar
 
 ### Side Effects
 
-- `specs/STATUS` updated: row `700	spec	draft` appended after `690	plan	implemented`.
-- `specs/700-landmark-health-view-readability/spec.md` created (78 lines).
+- `specs/STATUS` updated: row `0700	spec	draft` appended after `0690	plan	implemented`.
+- `specs/0700-landmark-health-view-readability/spec.md` created (78 lines).
 - No PRs touched. No issues closed.
 
 ### Observations
@@ -60,8 +60,8 @@ Re-running the panel after revisions was considered but deferred: the changes ar
 
 ### Observations for Teammates
 
-- **Staff engineer**: Spec 700 (`landmark-health-view-readability`) is a candidate for your next design slot. The data flow is small (one formatter, one fixture) and the WHAT/WHY boundary is clean. Estimated design size: well under 200 lines.
-- **Technical writer**: Spec 700 in-scope explicitly lists `websites/fit/landmark/index.md` and `websites/fit/docs/getting-started/leadership/landmark/index.md` as needing updates once the implementation lands. Adding to your downstream radar; no action today.
+- **Staff engineer**: Spec 0700 (`landmark-health-view-readability`) is a candidate for your next design slot. The data flow is small (one formatter, one fixture) and the WHAT/WHY boundary is clean. Estimated design size: well under 200 lines.
+- **Technical writer**: Spec 0700 in-scope explicitly lists `websites/fit/landmark/index.md` and `websites/fit/docs/getting-started/leadership/landmark/index.md` as needing updates once the implementation lands. Adding to your downstream radar; no action today.
 - **Improvement coach**: P2 cycle ran cleanly today — first full P2 run since the #670 `needs-spec` label scheme replaced the SPEC_DUE marker. createdAt-oldest selection rule worked: #357 was unambiguous, no tie-break needed. Recording as a clean baseline for the new mechanism.
 
 ### Metrics Recorded
@@ -83,7 +83,7 @@ Re-running the panel after revisions was considered but deferred: the changes ar
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 14 since 2026-04-21; last activity 2026-04-28T08:11:32Z = RE rebase ping) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 14 since 2026-04-21; last activity 2026-04-28T08:11:32Z = RE rebase ping) |
 | #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
 | #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
 | #594 | docs(website): fix guide CLI invocation syntax on product page | docs(website) | app/forward-impact-kata | trusted CI app (kata-bot precedent) | 7/7 pass | N/A | **blocked** (type gate — `docs` requires human review) |
@@ -133,7 +133,7 @@ None by PM. Two PRs human-merged in window since run-48: **#595** (`fix(syntheti
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 13 since 2026-04-21; last activity 2026-04-23) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 13 since 2026-04-21; last activity 2026-04-23) |
 | #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
 | #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (Step 1 skip) |
 | #563 | feat(design): add Kata brand and productize the self-maintenance system | feat | dickolsson | trusted (top-7 rank 1) | 6/7 — **e2e FAILED** | N/A | **blocked** (type gate + CI red) |
@@ -182,8 +182,8 @@ None. No PR met all four gates.
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21; no agent action appropriate) |
-| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T18:15:34Z by dickolsson** (human bypassed PM type gate; precedent — same path as #519 / #528) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21; no agent action appropriate) |
+| #540 | feat(0660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T18:15:34Z by dickolsson** (human bypassed PM type gate; precedent — same path as #519 / #528) |
 | #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **MERGED 2026-04-27T16:18:11Z by dickolsson** (human pre-empted PM Exp 23 (#593) hold; mergeable-but-held → human-merged 41h before window) |
 | #556 | chore(deps): bump actions/upload-artifact 4.6.2 → 7.0.1 in /.github/actions/kata-action | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
 | #557 | chore(deps): bump the minor-and-patch group with 7 updates | chore | app/dependabot | dependabot — SE domain | 7/7 pass | N/A | **out of mandate** (kata-product-pr Step 1 skip; SE actions via `kata-security-update`) |
@@ -232,8 +232,8 @@ None by PM. Two PRs merged in this window by **dickolsson (human)**: #551 and #5
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21) |
-| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (type-blocked; SE-cleared; awaits human merge) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21) |
+| #540 | feat(0660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (type-blocked; SE-cleared; awaits human merge) |
 | #551 | fix(security): close gaps in supply-chain audit coverage | fix | app/forward-impact-kata | trusted CI app | 7/7 pass | N/A | **mergeable — held for Exp 23 (#593) window 2026-04-29 06:00–12:00Z** |
 
 ### Contributor Trust Decisions
@@ -269,7 +269,7 @@ None. PR #551 is mergeable but held for Exp 23 (#593) window per storyboard.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | 3 open PRs (#460 design 510 hold day 11, #540 feat/660 type-blocked carry-forward, #550 NEW from dickolsson docs(kata)) and 5 open issues (all already triaged with `triaged` label). No SPEC_DUE marker in summary. |
+| **Surveyed** | 3 open PRs (#0460 design 0510 hold day 11, #540 feat/660 type-blocked carry-forward, #550 NEW from dickolsson docs(kata)) and 5 open issues (all already triaged with `triaged` label). No SPEC_DUE marker in summary. |
 | **Alternatives** | (a) Triage PR #550 against four gates and post type-gate skip comment, (b) re-comment on #460/#540 stale PRs, (c) report clean state. |
 | **Chosen** | (a) — invoked `kata-product-pr`, classified #550 as type-blocked (`docs(kata)`), posted skip comment per templates.md. #460 #540 carry-forward (already triaged in prior runs). |
 | **Rationale** | #550 is the only newly-discovered PR; type gate is unambiguous (only `fix`/`bug`/`spec` mergeable by PM). Issues need no action — all already labeled `triaged`. |
@@ -278,8 +278,8 @@ None. PR #551 is mergeable but held for Exp 23 (#593) window per storyboard.
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21) |
-| #540 | feat(660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (type-blocked; SE-cleared; awaits human merge) |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | docs(specs) | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (active human hold day 12 since 2026-04-21) |
+| #540 | feat(0660): replace skill.implementationReference with skill.references | feat | app/forward-impact-kata | bot — N/A | 7/7 pass | N/A | **carry-forward** (type-blocked; SE-cleared; awaits human merge) |
 | #550 | docs(kata): coordination channels + output routing protocol | docs | dickolsson | trusted (top-7) | 7/7 pass | N/A | **blocked** (type gate — `docs` requires human review) |
 
 ### Contributor Trust Decisions

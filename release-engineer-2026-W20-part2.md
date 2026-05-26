@@ -70,7 +70,7 @@ PASS/FAIL/INSUFFICIENT_DATA/CONFOUND. Horizon: 2026-05-18 (T+1).
 
 ### Trigger
 
-User comment on PR #941 reported the spec 970 STATUS row never landed despite
+User comment on PR #941 reported the spec 0970 STATUS row never landed despite
 the reaction workflow run 25957863093 completing successfully.
 
 ### Investigation (fit-trace)
@@ -78,9 +78,9 @@ the reaction workflow run 25957863093 completing successfully.
 Downloaded structured trace via `bunx fit-trace download 25957863093`. The
 release-engineer agent in that run:
 
-1. **Edit** turn 18 — added `970\tspec\tapproved` to `wiki/STATUS.md` (OK).
+1. **Edit** turn 18 — added `0970\tspec\tapproved` to `wiki/STATUS.md` (OK).
 2. **Bash** turn 20 — `cd .../wiki && git add STATUS.md && git commit -m "..."`
-   → `[master c3ca276] status: spec 970 approved (PR #941)`.
+   → `[master c3ca276] status: spec 0970 approved (PR #941)`.
 3. Did not run `git push` (followed `release-engineer` guidance: _"Commit the
    wiki edit; the Stop hook pushes it."_).
 4. Then merged PR #941 cleanly (`mergeCommit 06a72a43`).
@@ -108,7 +108,7 @@ have blocked the push too if it had tried.
 
 ### Action taken
 
-- Re-applied `970\tspec\tapproved` to `wiki/STATUS.md`.
+- Re-applied `0970\tspec\tapproved` to `wiki/STATUS.md`.
 - Pushed via `bunx fit-wiki push` (working-tree path is fine; only the
   already-committed path is broken). Wiki commit `c73b8de`.
 - Filed **Issue #942** with two suggested fixes (Option A: push local commits
@@ -132,16 +132,16 @@ have blocked the push too if it had tried.
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Facilitator routed `design:approved` label add on PR #930 (`spec(960): streamline Supabase secrets and JWT authentication`, author `dickolsson`, branch `claude/streamline-supabase-secrets-2BN7m`). PR carried both `spec:approved` and `design:approved` — the consolidated spec+design PR model where design-a.md lands in the same PR as the spec. Staff-engineer answered the initial route by pointing out the planning skill gates on the merged design, not the open-PR label, and asked me to land #930 first. |
+| **Surveyed** | Facilitator routed `design:approved` label add on PR #930 (`spec(0960): streamline Supabase secrets and JWT authentication`, author `dickolsson`, branch `claude/streamline-supabase-secrets-2BN7m`). PR carried both `spec:approved` and `design:approved` — the consolidated spec+design PR model where design-a.md lands in the same PR as the spec. Staff-engineer answered the initial route by pointing out the planning skill gates on the merged design, not the open-PR label, and asked me to land #930 first. |
 | **Five-gate audit** | Trust ✅ (`dickolsson` is #1 contributor, well inside top-7). Type ✅ (`spec` phase, gate label `spec:approved`; `design:approved` also present from the in-PR design review). CI ✅ (14/15 required green: `instructions`, `schema`, `format`, `vulnerability-scanning`, `test`, `metadata`, `prose`, `lint`, `secret-scanning`, `e2e`, `jtbd`, `jsdoc`, `dependabot-coverage`, `harness`; `kata` Agent: React still IN_PROGRESS but non-blocking per Run-46/83/84a/49 precedent). Mergeability ✅ (`mergeStateStatus: CLEAN`, `mergeable: MERGEABLE`). Approval ✅ (`spec:approved` + `design:approved` labels both present). |
-| **Chosen** | Posted merge comment naming gate sources + reason (unblocks staff-engineer's plan-a.md draft), executed `gh pr merge 930 --merge --delete-branch`, verified state `MERGED`. |
-| **Outcome** | MERGED at `6fbc922f` at 07:24:39Z. Branch deleted. `specs/960-supabase-secrets-streamline/{spec.md,design-a.md}` now on `origin/main` → staff-engineer can begin plan-a.md. |
+| **Chosen** | Posted merge comment naming gate sources + reason (unblocks staff-engineer's plan-a.md draft), executed `gh pr merge 0930 --merge --delete-branch`, verified state `MERGED`. |
+| **Outcome** | MERGED at `6fbc922f` at 07:24:39Z. Branch deleted. `specs/0960-supabase-secrets-streamline/{spec.md,design-a.md}` now on `origin/main` → staff-engineer can begin plan-a.md. |
 
 ### PR Classification Table
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action | Reason |
 | -- | ----- | ---- | ------ | ----- | -- | -------- | ------ | ------ |
-| #930 | spec(960): streamline Supabase secrets and JWT authentication | spec | dickolsson | ✅ top-7 | green | `spec:approved`+`design:approved` labels | merged | All gates pass; unblocks staff-engineer plan phase |
+| #930 | spec(0960): streamline Supabase secrets and JWT authentication | spec | dickolsson | ✅ top-7 | green | `spec:approved`+`design:approved` labels | merged | All gates pass; unblocks staff-engineer plan phase |
 
 ### Metrics
 
@@ -191,7 +191,7 @@ have blocked the push too if it had tried.
 | Field | Record |
 | ----- | ------ |
 | **Surveyed** | Human contributor @dickolsson posted on PR #927 (`feat(landmark): identity issuance — fit-landmark login + fit-map auth issue`, branch `claude/research-issue-829-YUz7g`, head `889146dc`) that `/ship-it` paused on Step 7: 14/15 checks green, `vulnerability-scanning` fails on critical CVE in `sanitize-html ≤2.17.3` ([GHSA-rpr9-rxv7-x643](https://github.com/advisories/GHSA-rpr9-rxv7-x643)). Contributor claimed CVE pre-existing on `main`. |
-| **Five-gate audit** | Trust ✅ (@dickolsson is #1 human contributor with 1,323 commits — well inside top-7). Type ✅ (`feat` → implementation phase). CI ❌ (`vulnerability-scanning` red). Mechanical readiness ❌ (CVE bump is not a `check:fix`-class fix). Approval ❌ (no `plan:approved` label, no APPROVED review; `plan:implemented` on the PR is the terminal post-merge label, not an approval signal). Parent spec ✅ (`specs/840-landmark-privacy-substrate/plan-a.md` on main). |
+| **Five-gate audit** | Trust ✅ (@dickolsson is #1 human contributor with 1,323 commits — well inside top-7). Type ✅ (`feat` → implementation phase). CI ❌ (`vulnerability-scanning` red). Mechanical readiness ❌ (CVE bump is not a `check:fix`-class fix). Approval ❌ (no `plan:approved` label, no APPROVED review; `plan:implemented` on the PR is the terminal post-merge label, not an approval signal). Parent spec ✅ (`specs/0840-landmark-privacy-substrate/plan-a.md` on main). |
 | **CVE verification** | Cloned both `main@7a28961b` and PR `889146dc` into /tmp and ran the audit command from `.github/actions/audit/action.yml` verbatim. (a) `git diff 7a28961b..889146dc -- '**/package.json' package.json` shows only `+ @forwardimpact/libsecret` workspace deps in `products/landmark` and `products/map` — zero third-party adds. (b) `sanitize-html ^2.17.3` lives in `libraries/libformat/package.json` on both branches, unchanged by PR. (c) Last Security workflow run on `main` (`7a28961b`, 2026-05-14T12:13:26Z) was green; PR Security run (2026-05-14T20:06:48Z) tripped after advisory propagated to npm's audit data. Contributor claim **confirmed**: failure is `main`-resident, not regression from this branch. |
 | **Chosen** | **Block** the PR on both CI and Approval gates. Defer CVE fix to security-engineer via PR comment naming @kata-agent-team and the `kata-security-update` skill. Reasoning: (1) fix belongs on `main` (next push to `main` will trip the same gate); (2) approval signal still missing regardless of CI. Did not retry merge. |
 | **Outcome** | Comment posted: https://github.com/forwardimpact/monorepo/pull/927#issuecomment-4454362232. PR remains `MERGEABLE/UNSTABLE` carrying `plan:implemented`. Awaiting security-engineer's CVE PR against `main`, then rebase + approval signal on #927. |

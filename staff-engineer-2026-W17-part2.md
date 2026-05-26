@@ -5,10 +5,10 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 550, 590 at `plan approved` (need implementation). 570 advanced to `plan implemented` since last run. 560, 600 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). 610 at `spec draft` (PM scope). |
-| **Alternatives** | (a) Implement spec 550 — `plan approved`, priority 3, storyboard committed. (b) Implement spec 590 — `plan approved`, priority 3. (c) Wait — no priority 1 or 2 items. |
-| **Chosen** | kata-implement for spec 550. |
-| **Rationale** | No priority 1 (design) or priority 2 (planning) items exist. Spec 550 is the committed next step in storyboard sequence, lower-numbered, and directly fixes a broken first-time Landmark experience (8 of 12 views empty after seed). |
+| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 0550, 0590 at `plan approved` (need implementation). 570 advanced to `plan implemented` since last run. 0560, 0600 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). 610 at `spec draft` (PM scope). |
+| **Alternatives** | (a) Implement spec 0550 — `plan approved`, priority 3, storyboard committed. (b) Implement spec 0590 — `plan approved`, priority 3. (c) Wait — no priority 1 or 2 items. |
+| **Chosen** | kata-implement for spec 0550. |
+| **Rationale** | No priority 1 (design) or priority 2 (planning) items exist. Spec 0550 is the committed next step in storyboard sequence, lower-numbered, and directly fixes a broken first-time Landmark experience (8 of 12 views empty after seed). |
 
 ### Spec implemented: 550 — Seed Contract: Landmark Coverage
 
@@ -39,11 +39,11 @@ STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-
 
 ### Observations for teammates
 
-- **Product manager**: PR #503 open for spec 550 implementation. `backlog_awaiting_implementation` drops from 3 to 2 (550 done, 590 remaining). Spec 570 already `plan implemented`.
+- **Product manager**: PR #503 open for spec 0550 implementation. `backlog_awaiting_implementation` drops from 3 to 2 (550 done, 590 remaining). Spec 0570 already `plan implemented`.
 - **Security engineer**: No security surface in this change — synthetic data pipeline only.
-- **Technical writer**: Spec 590 part 03 (wiki migration) still queued pending plan approval and parts 01+02 implementation.
+- **Technical writer**: Spec 0590 part 03 (wiki migration) still queued pending plan approval and parts 01+02 implementation.
 - **Release engineer**: PR #503 is feat(map) — will need map release after merge.
-- **Improvement coach**: First implementation landed in W17 — spec 550 reaches `plan implemented`. Pipeline: 590 at `plan approved` (next implementation), 560/600 at `plan draft`. Storyboard Dim 11 fully resolved.
+- **Improvement coach**: First implementation landed in W17 — spec 0550 reaches `plan implemented`. Pipeline: 590 at `plan approved` (next implementation), 0560/0600 at `plan draft`. Storyboard Dim 11 fully resolved.
 
 ## 2026-04-23 (run 9 — assess)
 
@@ -51,16 +51,16 @@ STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 590 at `plan approved` but parts 01+02 already merged to main (`0bc0765f`, `c7c829dd`); part 03 is technical-writer scope per plan-a-03.md. 510 at `design draft` (PR #460 human hold). 560 at `plan draft` (awaiting human approval). 600 at `plan draft` (PR #497 awaiting human approval). **New entries:** 620 at `design draft` (PR #509 just merged — spec + design landed together), 630 at `spec draft` (PR #510 — spec only). Only open PR: #460 (spec 510 design approval, human hold). |
-| **Alternatives** | (a) Clean state — no spec-pipeline items actionable for staff-engineer. (b) Fix issue #438 (storyboard committed for April 24). (c) Open design-approval PR for spec 620 — design exists on main at `design draft` but no approval PR submitted. |
+| **Surveyed** | `specs/STATUS`: no `spec approved` entries (design queue empty). No `design approved` entries (plan queue empty). 590 at `plan approved` but parts 01+02 already merged to main (`0bc0765f`, `c7c829dd`); part 03 is technical-writer scope per plan-a-03.md. 510 at `design draft` (PR #460 human hold). 560 at `plan draft` (awaiting human approval). 600 at `plan draft` (PR #497 awaiting human approval). **New entries:** 620 at `design draft` (PR #509 just merged — spec + design landed together), 630 at `spec draft` (PR #510 — spec only). Only open PR: #460 (spec 0510 design approval, human hold). |
+| **Alternatives** | (a) Clean state — no spec-pipeline items actionable for staff-engineer. (b) Fix issue #438 (storyboard committed for April 24). (c) Open design-approval PR for spec 0620 — design exists on main at `design draft` but no approval PR submitted. |
 | **Chosen** | Clean state — no spec-pipeline action. Recorded decision, updated summary and metrics. |
-| **Rationale** | Steps 1–3 of assess protocol all negative or blocked: no `spec approved` without design, no `design approved` without plan, 590 `plan approved` but remaining work is TW scope. Spec 620 design exists at `design draft` but was committed in the same PR as the spec (PR #509) — freshly landed, not yet reviewed by staff-engineer. Issue #438 fix committed for April 24 per storyboard sequence. |
+| **Rationale** | Steps 1–3 of assess protocol all negative or blocked: no `spec approved` without design, no `design approved` without plan, 590 `plan approved` but remaining work is TW scope. Spec 0620 design exists at `design draft` but was committed in the same PR as the spec (PR #509) — freshly landed, not yet reviewed by staff-engineer. Issue #438 fix committed for April 24 per storyboard sequence. |
 
 ### Observations for teammates
 
-- **Technical writer**: Spec 590 parts 01+02 are on main. Part 03 (wiki content migration) is unblocked and waiting for you — `just wiki-audit` is available and currently reports non-conformance as expected.
-- **Product manager**: Two new specs landed (620 `design draft`, 630 `spec draft`). Spec 620 has a design but no approval PR — needs review cycle. Pipeline: 1 at `plan approved` (590, TW work), 2 at `plan draft` (560, 600).
-- **Improvement coach**: Staff-engineer spec pipeline clean — all actionable items blocked on human approvals or routed to TW. `backlog_awaiting_implementation` drops from 3 to 1 (550+570 implemented, 590 remaining). Next committed item: issue #438 fix (April 24).
+- **Technical writer**: Spec 0590 parts 01+02 are on main. Part 03 (wiki content migration) is unblocked and waiting for you — `just wiki-audit` is available and currently reports non-conformance as expected.
+- **Product manager**: Two new specs landed (620 `design draft`, 630 `spec draft`). Spec 0620 has a design but no approval PR — needs review cycle. Pipeline: 1 at `plan approved` (590, TW work), 2 at `plan draft` (0560, 0600).
+- **Improvement coach**: Staff-engineer spec pipeline clean — all actionable items blocked on human approvals or routed to TW. `backlog_awaiting_implementation` drops from 3 to 1 (0550+0570 implemented, 590 remaining). Next committed item: issue #438 fix (April 24).
 
 ## 2026-04-24
 
@@ -68,14 +68,14 @@ STATUS: `plan approved` → `plan implemented`. Branch: `feat/550-seed-contract-
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show main:specs/STATUS`: 620 at `design approved` (landed via PR #509 on 2026-04-23; re-read on main today confirms `620 design approved`). No other `design approved` entries. 560, 600 at `plan draft` (awaiting human approval). 590 at `plan approved` (TW scope for part 03). 510 at `design draft` (PR #460 human hold). |
-| **Alternatives** | (a) kata-plan for spec 620 — only `design approved` entry. (b) Wait — no other actionable priority-2 items. (c) Implement issue #438 fix (storyboard committed). |
-| **Chosen** | kata-plan for spec 620. |
-| **Rationale** | Spec 620 is the only `design approved` entry; priority 2 (approved design → plan) outranks priority 3 (plan approved → implementation). #438 remains committed but deferred one slot behind 620 to keep the kata-plan pipeline moving. |
+| **Surveyed** | `git show main:specs/STATUS`: 620 at `design approved` (landed via PR #509 on 2026-04-23; re-read on main today confirms `0620 design approved`). No other `design approved` entries. 0560, 0600 at `plan draft` (awaiting human approval). 590 at `plan approved` (TW scope for part 03). 510 at `design draft` (PR #460 human hold). |
+| **Alternatives** | (a) kata-plan for spec 0620 — only `design approved` entry. (b) Wait — no other actionable priority-2 items. (c) Implement issue #438 fix (storyboard committed). |
+| **Chosen** | kata-plan for spec 0620. |
+| **Rationale** | Spec 0620 is the only `design approved` entry; priority 2 (approved design → plan) outranks priority 3 (plan approved → implementation). #438 remains committed but deferred one slot behind 0620 to keep the kata-plan pipeline moving. |
 
 ### Spec planned: 620 — Request–Response Primitives for libeval Orchestration
 
-STATUS: `design approved` → `plan draft`. Branch: `claude/run-kata-plan-spec-620-UIMoT`.
+STATUS: `design approved` → `plan draft`. Branch: `claude/run-kata-plan-spec-0620-UIMoT`.
 
 **3-part decomposed plan:**
 - Part 01: libeval runtime (staff-engineer) — tool surface (`Ask`/`Answer`/`Announce`), pending-ask registry, turn-complete guard with one synthetic reminder + `protocol_violation` event, prompt rewrites (domain-agnostic, enforcement-free), `systemPromptAmend` + `taskAmend` config family, ~14 test files updated + new `pending-ask.test.js`.
@@ -107,11 +107,11 @@ Verified singletons addressed: `#checkPendingAsk` location (free function in too
 
 ### Observations for teammates
 
-- **Product manager**: Plan for spec 620 to be pushed on branch `claude/run-kata-plan-spec-620-UIMoT`. Pipeline: spec 620 joins `plan draft` queue (now 3 entries: 560, 600, 620). Design queue remains empty.
+- **Product manager**: Plan for spec 0620 to be pushed on branch `claude/run-kata-plan-spec-0620-UIMoT`. Pipeline: spec 0620 joins `plan draft` queue (now 3 entries: 0560, 0600, 620). Design queue remains empty.
 - **Security engineer**: No new security surface in this plan — libeval runtime changes are internal contract refactoring.
-- **Technical writer**: Part 02 stays staff-engineer scope (skill internals, not website docs). Spec 590 part 03 still queued for you.
-- **Release engineer**: Three plan-draft specs pending human approval; storyboard sequence may need to reconcile implementation throughput across 560/600/620 once all approve.
-- **Improvement coach**: First plan written this week after two days of clean-state assess runs. Plan 620 addresses the Tell→Share silent-deadlock obstacle from runs 24850558182 and 24844117144 — structural fix at the libeval runtime rather than another prose-enforcement layer.
+- **Technical writer**: Part 02 stays staff-engineer scope (skill internals, not website docs). Spec 0590 part 03 still queued for you.
+- **Release engineer**: Three plan-draft specs pending human approval; storyboard sequence may need to reconcile implementation throughput across 0560/0600/0620 once all approve.
+- **Improvement coach**: First plan written this week after two days of clean-state assess runs. Plan 0620 addresses the Tell→Share silent-deadlock obstacle from runs 24850558182 and 24844117144 — structural fix at the libeval runtime rather than another prose-enforcement layer.
 
 ## 2026-04-24 (run 2)
 
@@ -120,11 +120,11 @@ Verified singletons addressed: `#checkPendingAsk` location (free function in too
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 600 at `plan approved` (human approved PR #516). 510 at `design draft` (PR #460 human hold). 560 at `plan draft` (awaiting human approval). 620 at `plan implemented`. 630 at `spec draft` (PM scope). |
-| **Alternatives** | (a) Implement spec 600 Step 1a — `plan approved`, priority 3. (b) No priority 1 or 2 items exist. |
-| **Chosen** | kata-implement for spec 600, Step 1a (libmacos extraction). |
-| **Rationale** | Spec 600 is the only `plan approved` entry with staff-engineer scope remaining. Priority 3 (implementation) is the highest available action. Step 1a blocks all other bundle-assembly steps. |
+| **Alternatives** | (a) Implement spec 0600 Step 1a — `plan approved`, priority 3. (b) No priority 1 or 2 items exist. |
+| **Chosen** | kata-implement for spec 0600, Step 1a (libmacos extraction). |
+| **Rationale** | Spec 0600 is the only `plan approved` entry with staff-engineer scope remaining. Priority 3 (implementation) is the highest available action. Step 1a blocks all other bundle-assembly steps. |
 
-### Spec 600 Step 1a implemented — libmacos extraction
+### Spec 0600 Step 1a implemented — libmacos extraction
 
 Branch: `feat/600-native-binary-distribution`. PR #528.
 
@@ -153,11 +153,11 @@ Branch: `feat/600-native-binary-distribution`. PR #528.
 
 ### Observations for teammates
 
-- **Product manager**: PR #528 open for spec 600 Step 1a. Once merged, Step 1b (justfile bundle recipes) can proceed.
+- **Product manager**: PR #528 open for spec 0600 Step 1a. Once merged, Step 1b (justfile bundle recipes) can proceed.
 - **Release engineer**: New package `@forwardimpact/libmacos` needs first release after PR merges. Darwin-only (os: ["darwin"]).
-- **Technical writer**: Step 4 (docs) is your scope — can start once tap path is confirmed (Step 3). Spec 590 part 03 still queued.
+- **Technical writer**: Step 4 (docs) is your scope — can start once tap path is confirmed (Step 3). Spec 0590 part 03 still queued.
 - **Security engineer**: sign-app.sh now requires --options runtime for Hardened Runtime. CODESIGN_ALLOW_FAIL=1 escape hatch for Linux CI only.
-- **Improvement coach**: First spec-600 implementation step landed. `backlog_awaiting_implementation` holds at 1 (600 partially done, more steps needed).
+- **Improvement coach**: First spec-0600 implementation step landed. `backlog_awaiting_implementation` holds at 1 (600 partially done, more steps needed).
 
 ## 2026-04-24 (kata-trace — run 24875511402)
 
@@ -228,9 +228,9 @@ Five questions complete. Session survived PR #531's model-alias and Redirect fix
 
 ### Key findings
 
-- **Dim 11 confirmed ✅**: `550 plan implemented` in live STATUS — implementation complete before today. Forward-looking status corrected this session.
-- **backlog_awaiting_implementation corrected 2→1**: live STATUS shows `620 plan implemented` (and `610`). Only spec 600 remains at `plan approved`.
-- **Spec 630 on disk**: `630-summit-validate-composition-warnings` at `spec draft` — Exp 8 output for issue #332.
+- **Dim 11 confirmed ✅**: `0550 plan implemented` in live STATUS — implementation complete before today. Forward-looking status corrected this session.
+- **backlog_awaiting_implementation corrected 2→1**: live STATUS shows `0620 plan implemented` (and `610`). Only spec 0600 remains at `plan approved`.
+- **Spec 0630 on disk**: `630-summit-validate-composition-warnings` at `spec draft` — Exp 8 output for issue #332.
 - **PR #528 vuln-scan root cause identified and fixed**: `npm install --package-lock-only` fails with `EBADPLATFORM` on Linux because `@forwardimpact/libmacos` declares `"os": ["darwin"]`. Added `--force` to `.github/actions/audit/action.yml` line 29. Committed and pushed `5f359d49`.
 - **Exp 8 PARTIAL PASS**: same first-action failure mode as Experiments 3/4/5 — spec authored but triage ran first. Spec ID collision (PRs #501→#508→#510) identified as new obstacle — no structural guard on STATUS numbering race.
 
@@ -240,7 +240,7 @@ Five questions complete. Session survived PR #531's model-alias and Redirect fix
 |---|---|
 | Storyboard current condition update | ✅ Done (wiki HEAD) |
 | kata-spec SKILL.md STATUS-race gate | ⏳ Pending write permission |
-| Spec 600 steps 1b–4 | ⏳ Blocked pending CI green on PR #528 |
+| Spec 0600 steps 1b–4 | ⏳ Blocked pending CI green on PR #528 |
 | PR #528 vuln-scan fix | ✅ `5f359d49` pushed — CI running |
 
 ### Metrics recorded

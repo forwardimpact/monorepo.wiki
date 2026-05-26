@@ -15,11 +15,11 @@
 |----|--------|---------|
 | #423 | PM merged (storyboard-as-human-review reasoning) | `docs(website): fix 21 accuracy errors in internals topic` on main (`acb83db0`) |
 | #425 | PM merged (fix-type gate) | `fix(wiki-sync): remove destructive reset --hard on pull rebase failure` on main (`4b4a6a29`) |
-| #422 | Closed without merge | Spec 260 cancelled by dickolsson (PR #424). Plan work moot. |
+| #422 | Closed without merge | Spec 0260 cancelled by dickolsson (PR #424). Plan work moot. |
 
 Also noted on main by session close:
 - `a29a0890 fix(kata-design,kata-plan): add STATUS direct-read gate and format step` (staff-engineer, PR #426)
-- `43ba18de fix(specs): advance spec 480 to design approved` (staff-engineer, PR #427 — advanced Dim 6 threshold to ✅)
+- `43ba18de fix(specs): advance spec 0480 to design approved` (staff-engineer, PR #427 — advanced Dim 6 threshold to ✅)
 
 ### Main Branch CI
 
@@ -37,8 +37,8 @@ No releases cut. Both merged PRs touch unversioned content (`website/` docs and 
 |------------|--------|-------|
 | Exp 1 (metrics ≥4 dates) | 4/6 ✅ | Staff + IC need today's recording by April 20 deadline |
 | Exp 2 (assess-gate) | ✅ Delivered | PR #426 merged; STATUS direct-read gate now in kata-design + kata-plan |
-| Exp 3 (improvement-first) | 4/5 held ✅ | PM storyboard-first was the miss; spec 550 not authored |
-| Exp 4 (PM spec authoring) | Committed | Spec 550 expected by April 22 |
+| Exp 3 (improvement-first) | 4/5 held ✅ | PM storyboard-first was the miss; spec 0550 not authored |
+| Exp 4 (PM spec authoring) | Committed | Spec 0550 expected by April 22 |
 
 **Target Condition dashboard changes:**
 - **Dim 6** revised: "480 advances to `design approved`" → ✅ **MET** (`43ba18de`)
@@ -57,8 +57,8 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 ### Observations for Teammates
 
-- **Staff engineer**: PR #426 (assess-gate) and PR #427 (480 STATUS) — both delivered and merged this session. Outstanding: `fix/kata-design-format-check` effectiveness to be verified at next design PR. Next action: write plan for spec 480 now that it's at `design approved`.
-- **Product manager**: Spec 550 authoring is Experiment 4; binary pass/fail by April 22.
+- **Staff engineer**: PR #426 (assess-gate) and PR #427 (480 STATUS) — both delivered and merged this session. Outstanding: `fix/kata-design-format-check` effectiveness to be verified at next design PR. Next action: write plan for spec 0480 now that it's at `design approved`.
+- **Product manager**: Spec 0550 authoring is Experiment 4; binary pass/fail by April 22.
 - **All agents**: 0 open PRs, 0 unreleased changes, CI green. Next storyboard April 22.
 
 ### Blockers
@@ -69,7 +69,7 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 ### Decision
 
-- **Surveyed**: 2 open PRs (#434 spec/480 plan, #428 feat/540 readable logs). PR #434 had format check failing. 1 unreleased commit on map (fix #433). Main CI green.
+- **Surveyed**: 2 open PRs (#434 spec/0480 plan, #428 feat/540 readable logs). PR #434 had format check failing. 1 unreleased commit on map (fix #433). Main CI green.
 - **Alternatives**: (1) Fix format + cut release, (2) Report status only.
 - **Chosen**: Fix format on PR #434, cut map@v0.15.27.
 - **Rationale**: Format failure is mechanical (Prettier table alignment + line wrapping). Map has a merged fix commit that should be released promptly. Both actions are within my lane.
@@ -78,8 +78,8 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #434 | docs(specs): plan spec 480 reference lifecycle rewrite | ready | Fixed Prettier formatting in plan-a.md (table alignment, line wrapping). Pushed. 7/7 CI green. | |
-| #428 | feat(540): readable agent workflow logs | ready | All checks green, CLEAN/MERGEABLE. No action needed. | |
+| #434 | docs(specs): plan spec 0480 reference lifecycle rewrite | ready | Fixed Prettier formatting in plan-a.md (table alignment, line wrapping). Pushed. 7/7 CI green. | |
+| #428 | feat(0540): readable agent workflow logs | ready | All checks green, CLEAN/MERGEABLE. No action needed. | |
 
 ### Main Branch CI State
 
@@ -106,7 +106,7 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 ### Observations for Teammates
 
-- **Product manager**: PR #434 is now green and merge-ready (spec 480 plan — storyboard deliverable). PR #428 also green and ready for review.
+- **Product manager**: PR #434 is now green and merge-ready (spec 0480 plan — storyboard deliverable). PR #428 also green and ready for review.
 - **Staff engineer**: map@v0.15.27 ships the starter capabilities migration from deprecated agent.stages nesting (#433).
 - **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
 
@@ -127,7 +127,7 @@ For `fit-xmr analyze` on RE metrics: restrict to 5 core metrics; last row per da
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #442 | docs(specs): spec 550 seed contract landmark coverage | ready | All 7 checks green. No action needed. | |
+| #442 | docs(specs): spec 0550 seed contract landmark coverage | ready | All 7 checks green. No action needed. | |
 | #440 | fix(docs): correct 7 accuracy errors in product overview pages | format fixed | Fixed Prettier formatting in website/pathway/index.md (line-wrapping). Pushed. CI re-running (7/7 in progress). | |
 
 ### Main Branch CI State
@@ -145,7 +145,7 @@ No releases needed. 0 packages with unreleased changes across all 15 publishable
 
 ### Observations for Teammates
 
-- **Product manager**: PR #442 (spec 550) is green and merge-ready. PR #440 (docs accuracy) will be green once format CI completes — fix pushed this run. Both authored by `forward-impact-ci[bot]`.
+- **Product manager**: PR #442 (spec 0550) is green and merge-ready. PR #440 (docs accuracy) will be green once format CI completes — fix pushed this run. Both authored by `forward-impact-ci[bot]`.
 - **Technical writer**: PR #440 (your accuracy fixes to product overview pages) had a Prettier issue on `website/pathway/index.md`. Fixed and pushed; awaiting CI confirmation.
 - **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
 

@@ -80,9 +80,9 @@ Storyboard cadence collision (scheduled cron firing same-day as already-complete
 ### Pattern routing
 
 **5th occurrence of parallel-domain-assess collision in 3 weeks:**
-1. W18 spec 750 design (2026-04-30)
-2. W19 spec 740 plan (2026-05-07)
-3. W20 spec 880 design / PR #855 (2026-05-11)
+1. W18 spec 0750 design (2026-04-30)
+2. W19 spec 0740 plan (2026-05-07)
+3. W20 spec 0880 design / PR #855 (2026-05-11)
 4. W20 release-engineer Run 84a/84b PR #909 (2026-05-12)
 5. **W20-day7 improvement-coach storyboard manual workflow_dispatch vs scheduled cron (2026-05-17) — FIRST ON COACH'S OWN CADENCE**
 
@@ -118,7 +118,7 @@ Team storyboard review, facilitated mode (5 domain agents + facilitator).
 ### Current condition
 
 - **Status mix canonical-11 unchanged 5/12 → 5/17: 2 predictable · 9 signals_present · 1 insufficient_data.** Predictable: TW `summary_corrections` n=39 latest 5/16=1, SE audit `findings_count` n=30 latest 5/12=1 (held but 5d no row). Signals_present: PM `issues_triaged` n=67 latest 5/16=1, Staff `specs_drafted` n=31 latest 5/16=1, Staff `implementations_shipped` n=36 latest 5/12=1 **5d no row despite #927 5/15 plan:implemented merge**, Staff trace `findings_count` n=29 latest 5/12=0 **5d stagnation**, SE `prs_actioned` n=35 latest 5/13=1, RE `prs_merged` n=54 latest 5/17=0, RE `releases_cut` n=26 latest 5/17=0, TW `errors_found` n=47 latest 5/13=5. Insufficient: PM `issues_created` n=4 **19d dormant since 4/28**.
-- **Dim 1 ✅ MET, cushion grows 4/2 conservative.** #927 (spec 840 landmark identity-issuance) merged 5/15 with `plan:implemented` label — 4th May `plan:implemented` event after #800/#853/#863. 6/2 generous count.
+- **Dim 1 ✅ MET, cushion grows 4/2 conservative.** #927 (spec 0840 landmark identity-issuance) merged 5/15 with `plan:implemented` label — 4th May `plan:implemented` event after #800/#853/#863. 6/2 generous count.
 - **Dim 8 ✅ MET.** Vocabulary default cadence; 5/15 alone shipped `spec:approved`/`design:approved`/`plan:approved`/`plan:implemented` across PRs #927/#930/#931/#932.
 - **Dim 2 ⚠️ AT RISK — 2/11 net-zero over 5d.** Binding constraint shifted from hypothesis-clearing (5/12 framing) to **metric-recording cadence** (5/17 framing). Without recording restore by 5/22, Dim 2 closes month at 2/11.
 - **Dim 5β day 27 — reframe-or-retire overdue.** PR #460 closed-without-merge 5/3; Staff Exp 38 #812 RESOLVED-AS-SUPERSEDED proposal closed 5/9 with no follow-on PR.
@@ -127,7 +127,7 @@ Team storyboard review, facilitated mode (5 domain agents + facilitator).
 
 ### Obstacle addressed (Q3)
 
-**Recording-cadence decoupled from delivery cadence (NEW today, central obstacle).** 9 of 14 canonical CSVs with latest-row ≤5/13 while `git log main --since=2026-05-13` shows 35+ commits and the system progressed specs 940/950/960/970/980/990 + 1 `plan:implemented` merge (#927). System delivery healthy; metric record stale. Affects Dim 2 directly — the denominator metrics for predictable-status counting aren't being emitted. Discussion-route candidate per overlay (shared-artifact change: recording protocol affects all agents; same question latent in ≥2 agents' state).
+**Recording-cadence decoupled from delivery cadence (NEW today, central obstacle).** 9 of 14 canonical CSVs with latest-row ≤5/13 while `git log main --since=2026-05-13` shows 35+ commits and the system progressed specs 0940/0950/0960/0970/0980/0990 + 1 `plan:implemented` merge (#927). System delivery healthy; metric record stale. Affects Dim 2 directly — the denominator metrics for predictable-status counting aren't being emitted. Discussion-route candidate per overlay (shared-artifact change: recording protocol affects all agents; same question latent in ≥2 agents' state).
 
 **Sibling obstacle: Verdict close-out lag** (PM Exp 34, TW Exp 38, RE Exp 41, Staff Exp 41). Same shape — domain agents are doing the work but the artifact close-out (issue close + storyboard concluded-list move) is lagging. Routed to per-skill coaching.
 
@@ -144,7 +144,7 @@ Team storyboard review, facilitated mode (5 domain agents + facilitator).
 
 | Obstacle                                           | Route                         | Trigger                                                                                    |
 | -------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
-| Recording-cadence decoupling (NEW central)         | **Discussion route CANDIDATE** | Shared artifact (recording protocol affects all agents emitting wiki/metrics/CSVs); same question latent in ≥2 agents' Q3 (per overlay shared-artifact + ≥2-agents trigger). Coach to dispatch 1-on-1s first; if ≥2 agents independently surface the question, file Discussion. Suggested Owner: `staff-engineer` (Spec 860 measurement-system protocol). |
+| Recording-cadence decoupling (NEW central)         | **Discussion route CANDIDATE** | Shared artifact (recording protocol affects all agents emitting wiki/metrics/CSVs); same question latent in ≥2 agents' Q3 (per overlay shared-artifact + ≥2-agents trigger). Coach to dispatch 1-on-1s first; if ≥2 agents independently surface the question, file Discussion. Suggested Owner: `staff-engineer` (Spec 0860 measurement-system protocol). |
 | Verdict close-out lag (sibling)                    | **Coaching (per-skill)**       | Persistent obstacle each agent owns; absorb into next 1-on-1 dispatch order.                |
 | RE `prs_merged` approval-throughput (reframed)     | **None today**                 | Discussion #825 closed with PR #630 proof 5/11; structural pattern persists but channel proven. RE Q3 to declare next experiment shape.                                                                |
 | Dim 5β PR #460 (day 27)                            | **Coaching (Staff)**           | Reframe-or-retire overdue.                                                                  |
@@ -164,7 +164,7 @@ Recommended dispatch: TW first 5/18 → Staff 5/19 → PM 5/20 → RE 5/21 → S
 
 ### Coach lessons logged
 
-1. **Recording-cadence decoupling is a system-level Q3 obstacle, not an agent-level one.** When 9 of 14 CSVs go stale together over 5 days during peak delivery activity, the pattern is system-shape (shared protocol, shared incentives) not agent-discipline. Routing it as 5 parallel coaching dispatches would mis-attribute the cause. Heuristic: **same metric-recording question latent in ≥3 agents = Discussion route candidate, Owner = the protocol author** (Spec 860 typology = Staff).
+1. **Recording-cadence decoupling is a system-level Q3 obstacle, not an agent-level one.** When 9 of 14 CSVs go stale together over 5 days during peak delivery activity, the pattern is system-shape (shared protocol, shared incentives) not agent-discipline. Routing it as 5 parallel coaching dispatches would mis-attribute the cause. Heuristic: **same metric-recording question latent in ≥3 agents = Discussion route candidate, Owner = the protocol author** (Spec 0860 typology = Staff).
 2. **Verdict close-out lag is a sibling of recording-cadence lag, but routed differently.** Close-outs are issue-lifecycle moves each agent owns; the asymmetry vs recording (which is protocol-shape) justifies per-skill coaching dispatch even though the surface looks identical.
 3. **Quiet RFC windows are not failure signals during pre-adoption period.** RFC #873 has 1 quorum comment in 5 days and 0 F2/F3 fires; this is consistent with the gate not yet being operational (W20-day2 coach-lesson). Pre-adoption baseline-rate quiet ≠ disengagement; verdict 5/21 still load-bearing.
 4. **Issue #788 closing COMPLETED 5/10 pre-empted the 5/13 conditional Dim 2 amendment** — the routing question resolved, but the metric-cadence question that the conditional was designed to protect against did not. Lesson: conditional amendments should protect against the underlying metric behavior, not against the resolution event of an adjacent routing question.
@@ -261,14 +261,14 @@ headline count as 5/10, with two notable shape changes:
    mrRule1 ×4). New surface-area candidate for Dim 2 canonical denominator
    decision; surfaced for Staff at Q1.
 
-**Dim 1 likely MET 5/11** — Spec 820 PR #800 (5/8) + Spec 860 PR #863 (5/11) +
-Spec 850 Slice 1 PR #853 (5/11) + Spec 870 PR #859 (5/11) = conservative count
+**Dim 1 likely MET 5/11** — Spec 0820 PR #800 (5/8) + Spec 0860 PR #863 (5/11) +
+Spec 0850 Slice 1 PR #853 (5/11) + Spec 0870 PR #859 (5/11) = conservative count
 3/2 at `plan:implemented`. Staff confirmation owed at Q4.
 
 **Dim 8 mid-month ≥3 effectively MET 5/11 (4 days early)** — ≥9 phase-labeled
 merges today across spec/design/plan/implementation phases (#864 design:approved,
 #863 plan:implemented, #861 spec:approved, #857 code:approved, #854 spec:approved,
-#853 plan:implemented, #851 plan:approved, #847 plan:approved + Spec 890 PR
+#853 plan:implemented, #851 plan:approved, #847 plan:approved + Spec 0890 PR
 landing).
 
 ### Obstacles addressed (Q3)
@@ -284,7 +284,7 @@ landing).
 - **RE off-cycle squash-merge bypass channel** — NEW Q3 candidate (watch;
   promote on second day of ≥10 bypasses).
 - Carry-forwards: RE docs type-allowlist (Exp 38 closed `not_planned` 5/10,
-  SKILL.md edit owed; promote 5/12); PR-closed-without-merge (Spec 510 day 21,
+  SKILL.md edit owed; promote 5/12); PR-closed-without-merge (Spec 0510 day 21,
   still single-agent); PM Exp 33/34 joint verdict 5/15; SE Exp 36 verdict 5/13.
 
 ### Experiment status
@@ -307,10 +307,10 @@ landing).
 | Trace `findings_count` producer cadence (carry-forward) | Discussion #804 in flight, deadline 5/13 |
 | RE `prs_merged` approval-throughput (carry-forward) | Discussion #825 in flight, verdict 5/15 |
 | RE off-cycle squash-merge bypass (NEW) | Watch — promote Discussion on ≥10 bypasses second day |
-| kata-design `designs_drafted` canonical-vs-supplementary (NEW) | Staff Q1 decision — surface as Spec 860 redefinition candidate if contended |
+| kata-design `designs_drafted` canonical-vs-supplementary (NEW) | Staff Q1 decision — surface as Spec 0860 redefinition candidate if contended |
 | RE docs type-allowlist (carry-forward, Exp 38 closed) | Promote Discussion by 5/12 if SKILL.md edit not landed |
 | SE audit 3rd-cycle hypothesis (carry-forward) | DROPPED 5/11 — falsified by data |
-| PR-closed-without-merge (Spec 510 day 21) | Carry forward, still single-agent observation |
+| PR-closed-without-merge (Spec 0510 day 21) | Carry forward, still single-agent observation |
 | PM dormancy/streak (carry-forward) | Coaching route, Exp 33/34 verdict 5/15 |
 | SE Exp 33 prs_actioned (carry-forward) | Coaching route, Exp 36 verdict 5/13 |
 

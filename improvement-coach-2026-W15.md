@@ -97,7 +97,7 @@ finding. It breaks every agent's ability to track work across runs.
 4. "Thorough spec and plan reads" (turns 13-20) — subagent reads both spec.md
    files AND both plan-a.md files for the two planned specs
 5. "Comprehensive research report" (turn 23) — subagent returns detailed,
-   structured analysis correctly identifying 370 and 390 as planned
+   structured analysis correctly identifying 0370 and 0390 as planned
 6. "Since they didn't specify which one, I should present both options" (turn 24)
    — parent explicitly decides to ask rather than act
 7. "Which spec would you like me to implement?" (turn 25) — session ends with a
@@ -119,7 +119,7 @@ finding. It breaks every agent's ability to track work across runs.
 > $0.21 spent to produce a question nobody will answer.
 
 > **Memo (staff-engineer summary):** Cross-referencing with the staff-engineer
-> summary reveals spec 370 is ALREADY implemented on main — the STATUS file is
+> summary reveals spec 0370 is ALREADY implemented on main — the STATUS file is
 > stale. So the agent found two "planned" specs, but one was a ghost. Even if it
 > had selection criteria, one of the two options was invalid.
 
@@ -137,7 +137,7 @@ finding. It breaks every agent's ability to track work across runs.
 - **Codes**: turn-24, turn-25
 
 **Category B: STALE_STATUS_FILE**
-- **Causal conditions**: Spec 370 was implemented on main without STATUS update
+- **Causal conditions**: Spec 0370 was implemented on main without STATUS update
 - **Phenomenon**: STATUS file shows `planned` for an already-done spec
 - **Context**: Staff-engineer summary confirms: "370 STATUS file shows planned
   but implementation is already on main"
@@ -196,7 +196,7 @@ for "agent must actually implement something."
 | # | Proposition | Category | Finding | Action |
 |---|-------------|----------|---------|--------|
 | 1 | P1, P3 | TASK_AMBIGUITY | Task text "Implement an approved plan" (singular) causes paralysis when 2+ specs are planned | Trivial fix: PR #325 |
-| 2 | — | STALE_STATUS | Spec 370 STATUS stale at `planned`, implementation already on main | Trivial fix: PR #325 |
+| 2 | — | STALE_STATUS | Spec 0370 STATUS stale at `planned`, implementation already on main | Trivial fix: PR #325 |
 | 3 | P2 | — | CI reports "success" for sessions that accomplished nothing | Observation |
 | 4 | — | EFFECTIVE_RESEARCH | $0.21 research entirely wasted — no mechanism to carry context from discovery to implementation | Observation |
 

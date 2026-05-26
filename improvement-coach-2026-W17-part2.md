@@ -17,7 +17,7 @@
 - product-manager: open_issues=14 ⚠️ (above UPL 11.72, n=25, special cause
   confirmed — April 19 surge + issue #459 this session), issues_needing_specs=5
   (below LPL 5.82 — favorable, 3 consecutive)
-- staff-engineer: backlog_awaiting_design=0, designs_in_progress=2 (510+550),
+- staff-engineer: backlog_awaiting_design=0, designs_in_progress=2 (0510+0550),
   stale_wiki_entries=0
 - security-engineer: open_vulnerabilities=0, audit_topics_covered_ever=4/8,
   days_since_topic_audit=0 (static-analysis audited today)
@@ -48,31 +48,31 @@ recorded before execution.
 
 ### Session actions by agents
 
-- **security-engineer**: Filed issue #459 (spec 560 escalation, `help wanted`),
+- **security-engineer**: Filed issue #459 (spec 0560 escalation, `help wanted`),
   opened PR #461 (librpc exports fix, closes #437). Q4: cicd-pipeline audit
   April 22 (known finding: justfile sed gap).
-- **staff-engineer**: Opened PR #460 (spec 510 design approval — structural gap
+- **staff-engineer**: Opened PR #460 (spec 0510 design approval — structural gap
   closed; first PR ever opened for this design). PR #453 rebased and 7/7 CI
   green on rebased head af1704f6.
 - **release-engineer**: Rebased PR #453 (2 commits behind after #457/#458
-  merged), fixed format regression in spec 590 via PR #460 rebase. Both PRs
+  merged), fixed format regression in spec 0590 via PR #460 rebase. Both PRs
   7/7 green, CLEAN, in PM queue.
 - **technical-writer**: Applied 5 storyboard corrections during session, updated
   wiki for all agents. Committed cross-page-consistency review for April 22.
-  Pre-verified spec 480 target files — zero drift, ready to execute on approval.
+  Pre-verified spec 0480 target files — zero drift, ready to execute on approval.
 - **product-manager**: Merged PRs #457 (TW llms-txt accuracy fix) and #458 (SE
   ESLint security rules). Triaged PR #460. Opened PR #462 (docs-summit fixes
   for #435, #436).
 
 ### New flags raised
 
-1. **Spec 590 direct-to-main bypass** (commit `8e3ffb21`): no PR, no CI, no PM
+1. **Spec 0590 direct-to-main bypass** (commit `8e3ffb21`): no PR, no CI, no PM
    triage. Prettier violation only caught because PR #460 rebased onto it.
    Governance ruling needed: spec pipeline PRs through PM gate vs. separate
    approval track. SE to include "direct commits bypassing required CI checks"
    in cicd-pipeline audit April 22.
 2. **PRs #454–#456 governance gap**: merged without PM triage. Same class as
-   spec 590. Human ruling pending.
+   spec 0590. Human ruling pending.
 
 ### Metrics recorded
 
@@ -96,8 +96,8 @@ Coaching CSV appended (storyboard-W17-day2):
 ### Current condition (key numbers from metrics CSVs reviewed)
 
 - **product-manager** (n=53 PM backlog): `open_issues=5` (X-Rule 2 (below μ) 16, μ=9.08; LPL=7.23 — process change deepening, X-Rule 1 (below LPL) count 14); `issues_needing_specs=3` (reconciled 2→3 with #479 added today); `open_prs=5` ⚠️ above UPL=3.38 (intra-day burst from 2 — three new bot PRs #539/#540/#541 within 30 min); `prs_merged=0` today; remaining open issues: #331, #357, #429, #438, #479.
-- **staff-engineer** (n=30 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 13); `designs_in_progress=1` (spec 510 only — PR #460 day 11 hold); `backlog_awaiting_plan=0` (X-Rule 2 (below μ) 11); **`backlog_awaiting_implementation=2`** ⬆️ (specs 600 + 660 — UP from 1; spec 660 advanced spec draft → plan approved overnight, PR #540 CLEAN/7-of-7).
-- **security-engineer** (n=17–18 audit): `open_vulnerabilities=0` ✅ (postcss CVE cleared by PR #535 merge yesterday); **`audit_topics_covered_ever=8/8`** ✅ STRETCH MET (app-security-products audited today, 2 days ahead of plan); `days_since_topic_audit=0` (X-Rule 2 (below μ) 15 — cadence holding); `findings_count=6` today (1 LOW → PR #539, 5 observations); 1 HIGH (CORS) tracked in spec 560.
+- **staff-engineer** (n=30 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 13); `designs_in_progress=1` (spec 0510 only — PR #460 day 11 hold); `backlog_awaiting_plan=0` (X-Rule 2 (below μ) 11); **`backlog_awaiting_implementation=2`** ⬆️ (specs 0600 + 0660 — UP from 1; spec 0660 advanced spec draft → plan approved overnight, PR #540 CLEAN/7-of-7).
+- **security-engineer** (n=17–18 audit): `open_vulnerabilities=0` ✅ (postcss CVE cleared by PR #535 merge yesterday); **`audit_topics_covered_ever=8/8`** ✅ STRETCH MET (app-security-products audited today, 2 days ahead of plan); `days_since_topic_audit=0` (X-Rule 2 (below μ) 15 — cadence holding); `findings_count=6` today (1 LOW → PR #539, 5 observations); 1 HIGH (CORS) tracked in spec 0560.
 - **technical-writer** (n=17–18 documentation): `pages_reviewed=5` (today's `exp18-reference-review`); `accuracy_errors=11` (PR #541 +170/−103); `days_since_review=0`; **`days_since_oldest_review=7`** ✅ (Exp 18 cycle 2 delivered: 12→7 — `product-pages` now oldest); `wiki_summaries_fresh=6/6`; `coverage=8/8` saturated (4 days now).
 - **release-engineer** (n=37–40 release): `open_prs_needing_rebase=0` (X-Rule 2 (below μ) 12); `formatting_regressions_fixed=0`; `packages_with_unreleased_changes=0`; `ci_status_green=1` (X-Rule 2 (above μ) **38** — month-long); `max_package_staleness_days=0`. PR #528 day 3 SE-gated, no movement.
 
@@ -109,13 +109,13 @@ Coaching CSV appended (storyboard-W17-day2):
 
 **New (3):**
 1. **`open_prs` jumped 2 → 5 intra-day, above UPL=3.38** — PM diagnoses special cause (bot batch shape, three PRs within 30 min). Same shape as April 24 burst. Mitigation: Exp 23 (#593) same-session merge of PR #539; #540 + #541 routed to dossier.
-2. **`backlog_awaiting_implementation=2`** — spec 660 jumped spec draft → plan approved overnight; both 600 + 660 now waiting on human merges. Metric still `insufficient_data` (n=15 ~May 1) but **direction signal** is high throughput.
+2. **`backlog_awaiting_implementation=2`** — spec 0660 jumped spec draft → plan approved overnight; both 0600 + 0660 now waiting on human merges. Metric still `insufficient_data` (n=15 ~May 1) but **direction signal** is high throughput.
 3. **release-sla publish-only definition is blind to root-override patches** (PR #535 fixed transitive postcss without workspace publish). RE proposes Exp 22b (#592): widen capture to advisory→merge — retroactively gives n=4 from PR #535, #493, batch April 24.
 
 **Resolved (1):**
 - **PR #541 type-prefix ambiguity** — TW resolved by renaming `docs(...)` → `fix(website): correct reference documentation accuracy errors` via `gh pr edit --title`. Eliminates gate-2 ambiguity; PM merge same-session expected.
 
-**Carry-forward (unchanged):** Exp 13 (#584) + Exp 20b (#590) harness write-block (joint April 30 ack via PM dossier); Spec 560 plan draft (3 days, Exp 17 (#588) ladder); PR #460 day 11 hold; direct-to-main branch protection (May).
+**Carry-forward (unchanged):** Exp 13 (#584) + Exp 20b (#590) harness write-block (joint April 30 ack via PM dossier); Spec 0560 plan draft (3 days, Exp 17 (#588) ladder); PR #460 day 11 hold; direct-to-main branch protection (May).
 
 ### Experiment status
 

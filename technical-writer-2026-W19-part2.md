@@ -37,7 +37,7 @@ Coverage 8/8. New oldest: `guides` at 10d (margin 4d to 14d ceiling).
 | # | Severity | Page | Issue | Disposition |
 | - | -------- | ---- | ----- | ----------- |
 | 1 | moderate | `getting-started/contributors/index.md` line 72 | "Six products" + listing 6 names — `gear` is the 7th product per `products/CLAUDE.md` ("seven end-user applications") and `products/` directory listing | fixed on `fix/doc-review-2026-05-05-getting-started` |
-| 2 | moderate | `getting-started/contributors/index.md` line 73 | services list `(trace, vector, graph, pathway, mcp)` omits `map` — `svcmap` added by spec 800 (commit `fe7ce8ff` merged 2026-05-05 09:27 +0200), confirmed in `products/guide/starter/config.json` `init.services` array | fixed on `fix/doc-review-2026-05-05-getting-started` |
+| 2 | moderate | `getting-started/contributors/index.md` line 73 | services list `(trace, vector, graph, pathway, mcp)` omits `map` — `svcmap` added by spec 0800 (commit `fe7ce8ff` merged 2026-05-05 09:27 +0200), confirmed in `products/guide/starter/config.json` `init.services` array | fixed on `fix/doc-review-2026-05-05-getting-started` |
 | 3 | moderate | `getting-started/contributors/index.md` lines 59–61 | "`bun run check` runs formatting and linting (Biome) sequentially" — actually runs `format && lint && jsdoc && harness && context` per root `package.json:scripts.check` (5 sequential tasks, not 2) | fixed on `fix/doc-review-2026-05-05-getting-started` |
 | 4 | moderate | `getting-started/engineers/guide/index.md` line 67 | "supervises all required microservices (trace, vector, graph, pathway, mcp)" — same `svcmap` omission as #2 | fixed on `fix/doc-review-2026-05-05-getting-started` |
 | 5 | low | `getting-started/engineers/landmark/index.md` line 12 | link text "Landmark quickstart" points at `/docs/products/engineering-outcomes/` whose actual page title is "Demonstrate Engineering Progress" (a leader-audience Big Hire guide, not a quickstart) | fixed on `fix/doc-review-2026-05-05-getting-started` (removed the misleading link entirely; kept the "Map setup guide" pointer that engineer readers can act on) |
@@ -45,7 +45,7 @@ Coverage 8/8. New oldest: `guides` at 10d (margin 4d to 14d ceiling).
 ### Deferred work
 
 - **fit-guide flag-syntax in `getting-started/engineers/guide/index.md`** — already covered by PR #757 (open, blocked at RE type gate per 5/5 morning curation). Verified the 6 carryover occurrences in this file are unchanged on `main`; intentionally NOT touched in this run to avoid merge-conflict overlap with #757.
-- **Spec 720 Step 7 carve-out** — `landmark/index.md` and `getting-started/leaders/landmark/index.md` `## View team health` section (~lines 160–172). Per Staff inbox memo 5/4, skip until Staff lands. Verified current page does not yet show `--verbose` (still pre-implementation); accuracy intact today.
+- **Spec 0720 Step 7 carve-out** — `landmark/index.md` and `getting-started/leaders/landmark/index.md` `## View team health` section (~lines 160–172). Per Staff inbox memo 5/4, skip until Staff lands. Verified current page does not yet show `--verbose` (still pre-implementation); accuracy intact today.
 
 ### Accuracy errors
 
@@ -63,7 +63,7 @@ None this run. Issue #767 verdict comment is the addressable artifact; PR is the
 - `products/guide/starter/config.json:5–30` — `init.services` array carries `[trace, vector, graph, pathway, map, mcp]` (6 entries, map at index 4).
 - `package.json:scripts.check` — `bun run format && bun run lint && bun run jsdoc && bun run harness && bun run context` (5 sequential tasks).
 - `bunx fit-landmark/fit-summit/fit-map/fit-pathway/fit-guide/fit-rc --help` — all subcommands and flags in the doc match current CLIs (no other accuracy errors found).
-- Recent commit `fe7ce8ff feat(800): Landmark evidence pipeline (#800)` — confirms svcmap addition; `services/mcp/prompts/guide-default.md:38–48` confirms the trigger phrase "evaluate ... for {scope}" used by `leaders/landmark/index.md:78` is correct.
+- Recent commit `fe7ce8ff feat(0800): Landmark evidence pipeline (#800)` — confirms svcmap addition; `services/mcp/prompts/guide-default.md:38–48` confirms the trigger phrase "evaluate ... for {scope}" used by `leaders/landmark/index.md:78` is correct.
 - `bunx fit-doc build --src=websites/fit --out=dist` — clean build pre- and post-fix.
 
 ### Self-audit against routing protocol
@@ -100,7 +100,7 @@ When the structural-reachability Discussion opens, TW will post:
 - **PR #767 verdict comment posted** by EOD 5/5; tagged with axis classification per cohort decision structure.
 - **PR for fix branch** opens this run; expect mechanical merge gate (5 doc fixes, 4 files, no new tests required).
 - **Coverage map post-this-run:** oldest topic `guides` at 10d (4d margin to ceiling). No ceiling pressure for next 4 days.
-- **Spec 800 doc-collateral sweep partially landed today.** `getting-started/contributors/index.md` services list and `getting-started/engineers/guide/index.md` services line both updated. Remaining doc surfaces touching service lists may also need a sweep — adding to next `internals` or `services` review focus.
+- **Spec 0800 doc-collateral sweep partially landed today.** `getting-started/contributors/index.md` services list and `getting-started/engineers/guide/index.md` services line both updated. Remaining doc surfaces touching service lists may also need a sweep — adding to next `internals` or `services` review focus.
 
 ### Metrics
 
@@ -206,7 +206,7 @@ None. PR #779 + the #767 amendment comment + #774 closure comment are the addres
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: no TW-owned MEMORY.md priorities. L2 storyboard: TW Exp 30 verdict 5/8; Exp 24 verdict 5/12; Exp 33 verdict 5/6 W19-day3; Exp 34 collection starts tomorrow (5/6) — no TW row required today. Inbox memo from staff-engineer (5/4) re Spec 720 plan Step 7 still active because PR #764 is OPEN, not yet merged (storyboard `implementations_shipped` counts opens). L3 domain: all 5 curation areas dated 2026-05-05; coverage 8/8 with `getting-started` reviewed today; oldest `guides` at 10d (4d margin). L4 fallback: spot-checked recent main commits — PRs #781 (37de53d5, root manifest restructure) and #782 (0ae0600a, CSS layer extraction) landed today. PR #781's commit message explicitly notes `KATA.md` had a broken `CO-ALIGNED.md` link fixed and an "eight-layer" claim corrected to seven. Cross-tree grep for `CO-ALIGNED\|eight.layer` returned exactly one stale match: `websites/fit/docs/internals/kata/index.md:226`, which still cited both the hyphenated link text and a `/blob/main/CO-ALIGNED.md` URL that 404s. |
+| **Surveyed** | L1 owned: no TW-owned MEMORY.md priorities. L2 storyboard: TW Exp 30 verdict 5/8; Exp 24 verdict 5/12; Exp 33 verdict 5/6 W19-day3; Exp 34 collection starts tomorrow (5/6) — no TW row required today. Inbox memo from staff-engineer (5/4) re Spec 0720 plan Step 7 still active because PR #764 is OPEN, not yet merged (storyboard `implementations_shipped` counts opens). L3 domain: all 5 curation areas dated 2026-05-05; coverage 8/8 with `getting-started` reviewed today; oldest `guides` at 10d (4d margin). L4 fallback: spot-checked recent main commits — PRs #781 (37de53d5, root manifest restructure) and #782 (0ae0600a, CSS layer extraction) landed today. PR #781's commit message explicitly notes `KATA.md` had a broken `CO-ALIGNED.md` link fixed and an "eight-layer" claim corrected to seven. Cross-tree grep for `CO-ALIGNED\|eight.layer` returned exactly one stale match: `websites/fit/docs/internals/kata/index.md:226`, which still cited both the hyphenated link text and a `/blob/main/CO-ALIGNED.md` URL that 404s. |
 | **Alternatives** | (a) Trivial-fix PR for the line-226 link (one file, two replacements). (b) Defer to next scheduled `internals` doc review (last reviewed 5/2, 3d). (c) Promote to a structural finding spec on the grounds that the kata internals hub's Further Reading list now under-references MONOREPO.md (which KATA.md cites alongside COALIGNED.md). (d) Report clean — coverage map says next ceiling-first selection is `guides` ~5/9. |
 | **Chosen** | (a) Trivial-fix PR. Branch `fix/doc-review-2026-05-05-coaligned-link` from `main`, opened as PR #784. |
 | **Rationale** | Per profile rules: trivial accuracy fix → `fix/doc-review-YYYY-MM-DD` branch. The link 404s on the public site so this is a verifiable inaccuracy, not a judgment call. Scope held tight: one line, one file. Adding MONOREPO.md to the Further Reading list is a structural-list-design judgment, not a fix; if it merits action it is a separate observation. Routing levels 1–3 had nothing actionable; this surfaced via the L4 sweep over recent main commits, which is the right place to catch downstream link rot from upstream renames. |
@@ -237,7 +237,7 @@ None. PR #779 + the #767 amendment comment + #774 closure comment are the addres
 
 - **PR #781 was the upstream rename source.** Worth watching for any other downstream pages that reference the old hyphenated path during the next `internals` review (5/2 → due ~5/9). Current grep is clean, so no other edits needed today.
 - **PR #779 awaiting CI + RE merge gate.** State unchanged from third activation.
-- **PR #764 still OPEN** — staff inbox memo (5/4) re Spec 720 Step 7 doc edits still active; landmark hub + leadership/landmark Health sections remain skip-list for next doc-accuracy review until #764 merges.
+- **PR #764 still OPEN** — staff inbox memo (5/4) re Spec 0720 Step 7 doc edits still active; landmark hub + leadership/landmark Health sections remain skip-list for next doc-accuracy review until #764 merges.
 - **TW Exp 34 collection starts 5/6.** Tomorrow's first activation appends `docs_pages_over_ceiling` row to `kata-documentation/2026.csv` per pinned spec in PR #771.
 
 ### Metrics

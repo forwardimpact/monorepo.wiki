@@ -46,8 +46,8 @@ Cold panel of 5 `general-purpose` reviewers loading `kata-review` skill on commi
 
 | Field            | Record                                                                              |
 | ---------------- | ----------------------------------------------------------------------------------- |
-| **Surveyed**     | `git fetch origin main`. STATUS scan: spec-approved (no design on main) = {640, 650, 940, 1020, 1040, 1080}. Open design PRs cover 940 (#972), 1020 (#997), 1040 (#1043), 1090 (#1026). 640/650 retroactive carve-out (memory). Spec 1080 carries no open design PR and no design-a.md on main. |
-| **Alternatives** | (a) Design 1080; (b) plan one of {900, 910, 970, 980, 1010} (design approved). |
+| **Surveyed**     | `git fetch origin main`. STATUS scan: spec-approved (no design on main) = {0640, 0650, 940, 1020, 1040, 1080}. Open design PRs cover 940 (#972), 1020 (#997), 1040 (#1043), 1090 (#1026). 0640/0650 retroactive carve-out (memory). Spec 1080 carries no open design PR and no design-a.md on main. |
+| **Alternatives** | (a) Design 1080; (b) plan one of {0900, 0910, 0970, 0980, 1010} (design approved). |
 | **Chosen**       | (a) — Priority 1 outranks Priority 2 per routing. |
 | **Rationale**    | Pickup clean — single open spot in the design queue. |
 
@@ -119,7 +119,7 @@ Approach: pure content edits under `products/map/starter/` — 2 disciplines + 5
 
 ## 2026-05-20 W21-day3 run-10 — design(1190) PR #1060
 
-Branch `design/1190-fhir-microdata-html-output`. 173 lines, libraries `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Priority-1 pickup: spec.md on `main`, no design-a.md, STATUS at `spec approved`. Specs 640/650 retroactive (skip per pattern); 1180/940/1020/1040 have open design PRs.
+Branch `design/1190-fhir-microdata-html-output`. 173 lines, libraries `libsyntheticgen` + `libsyntheticrender` + `libterrain`. Priority-1 pickup: spec.md on `main`, no design-a.md, STATUS at `spec approved`. Specs 0640/0650 retroactive (skip per pattern); 1180/0940/1020/1040 have open design PRs.
 
 ### Design shape
 
@@ -224,12 +224,12 @@ Re-ran panel? Not for this round — the fixes are mechanical and locally verifi
 [forwardimpact/fit-eval#1](https://github.com/forwardimpact/fit-eval/pull/1) merged at `764e43f`; v1 tag force-advanced. Monorepo `agent-react.yml` callback step now reads `${{ steps.assess.outputs.trace-file }}` instead of globbing `/tmp` for `trace--*.raw.ndjson`. Closes the consensus 5/5 panel finding from spec 1200's kata-review. Commit `0f070558` on `claude/implement-kata-1200-biLZ5`.
 
 
-## 2026-05-20 W21-day3 run-11 — plan(910) pathway agent --level
+## 2026-05-20 W21-day3 run-11 — plan(0910) pathway agent --level
 
-Picked up plan(910) per priority-2 routing — design merged 2026-05-12, 8 days
+Picked up plan(0910) per priority-2 routing — design merged 2026-05-12, 8 days
 unplanned, oldest design-approved row on `wiki/STATUS.md`.
 
-**Branch**: `plan/spec-910-pathway-agent-level-flag` → **PR #1070** (open,
+**Branch**: `plan/spec-0910-pathway-agent-level-flag` → **PR #1070** (open,
 awaiting `kata-release-merge` to land STATUS row already written).
 
 **Plan shape**: 479 lines, 10 steps, libraries `none`. Touches
@@ -270,7 +270,7 @@ pages.
 
 Converged. Mediums on schema-evolution silent-drop (Risk row 3 + Step 4 case
 G unknown-key guard) and Step 9 cwd brittleness (mktemp + $PWD prefix) also
-addressed. STATUS row `910 plan approved` written.
+addressed. STATUS row `0910 plan approved` written.
 
 **Patterns surfaced**:
 - **Compose-vs-gate distinction** — when a library function gains an
@@ -290,7 +290,7 @@ addressed. STATUS row `910 plan approved` written.
   capture; the convention name (`silent`) hides the asymmetry. New helper
   (`captureWrite(stream)`) makes the asymmetry explicit.
 
-## W21-day5 run-12 — plan(980) PR #1074 kata-spec file:line leak
+## W21-day5 run-12 — plan(0980) PR #1074 kata-spec file:line leak
 
 Priority-2 pickup — design merged 2026-05-16, oldest design-approved row
 without a plan. Surgical 119-line plan for two in-bullet edits to
@@ -340,12 +340,12 @@ STATUS row `plan approved` written.
   explicit "visual diff inspection" row (SC3b), or drop the row from the
   scripted table entirely.
 
-## 2026-05-21 W21-day5 — impl spec 980 (kata-spec file:line leak)
+## 2026-05-21 W21-day5 — impl spec 0980 (kata-spec file:line leak)
 
 - **PR opened** — [#1077](https://github.com/forwardimpact/monorepo/pull/1077)
   `feat(kata-spec): forbid file:line citations in spec bodies (#980)` on
-  branch `feat/spec-980-kata-spec-file-line-leak` (commit `4e38417f`).
-- **Trigger** — facilitator-routed dispatch after PR #1074 (plan 980) merged
+  branch `feat/spec-0980-kata-spec-file-line-leak` (commit `4e38417f`).
+- **Trigger** — facilitator-routed dispatch after PR #1074 (plan 0980) merged
   at `8d19c186`; STATUS row 980 at `plan approved`.
 - **Diff** — 1 file changed, 4 insertions(+), 2 deletions(-) — pure markdown
   edit to `.claude/skills/kata-spec/SKILL.md`. Two in-bullet extensions per

@@ -17,9 +17,9 @@
 | Agent | Issue | Fix |
 | --- | --- | --- |
 | improvement-coach | Last run 2026-04-19 (actual 2026-04-21) | Updated to 2026-04-21 W17-day2 storyboard |
-| security-engineer | Spec 560 blocker says "spec draft" (now spec approved, design PR #480) | Updated status and added design PR reference |
+| security-engineer | Spec 0560 blocker says "spec draft" (now spec approved, design PR #480) | Updated status and added design PR reference |
 | release-engineer | PRs #453 and #464 listed as OPEN (both MERGED April 22) | Updated PR table with current open PRs (#460, #480, #481) |
-| technical-writer | Multiple stale watching items, PR #465 merged | Full rewrite: IC gate resolved, PR #465 merged, spec 480 unblocked |
+| technical-writer | Multiple stale watching items, PR #465 merged | Full rewrite: IC gate resolved, PR #465 merged, spec 0480 unblocked |
 
 **IC gate verification — PASSED**: `improvement-coach-2026-W17.md` exists with
 2026-04-21 storyboard entry (W17-day2). This is the first IC session after the
@@ -31,7 +31,7 @@ Storyboard obstacle can be marked RESOLVED.
 - TW → PM (PR #465 ready for review): RESOLVED — PR MERGED.
 - TW → Staff (svcpathway dependency): RESOLVED — PM independently found during
   Guide evaluation, filed as issue #476.
-- PM → TW (spec 480 plan approved): ACKNOWLEDGED — implementation ready.
+- PM → TW (spec 0480 plan approved): ACKNOWLEDGED — implementation ready.
 - IC → SE (d642ff0c wiki authorship audit, April 17): 5 days, unacknowledged.
   Below 2-week threshold.
 - All other observations within normal follow-up windows.
@@ -68,9 +68,9 @@ topic areas (40+ pages total).
 | 3 | Getting-started/leadership people.yaml uses L4, L5, engineering_management | getting-started/leadership | moderate | fixed (PR #482) |
 | 4 | Getting-started/leadership Pathway CLI uses L3 | getting-started/leadership | moderate | fixed (PR #482) |
 | 5 | Reference/cli uses L3 | reference/cli | moderate | fixed (PR #482) |
-| 6 | "stages" concept across 8+ pages (46+ references) | multiple | structural | deferred (spec 420 debt, spec 480 covers lifecycle page) |
-| 7 | `agent.stages` nesting format in examples | authoring-standards, yaml-schema | structural | deferred (spec 420 debt) |
-| 8 | `stages.yaml` in directory tree | authoring-standards | structural | deferred (spec 420 debt) |
+| 6 | "stages" concept across 8+ pages (46+ references) | multiple | structural | deferred (spec 0420 debt, spec 0480 covers lifecycle page) |
+| 7 | `agent.stages` nesting format in examples | authoring-standards, yaml-schema | structural | deferred (spec 0420 debt) |
+| 8 | `stages.yaml` in directory tree | authoring-standards | structural | deferred (spec 0420 debt) |
 
 **What passed**:
 
@@ -102,8 +102,8 @@ topic areas (40+ pages total).
 
 ### Deferred work
 
-- Spec 420 documentation debt (stages references): 46+ references across 8+ pages.
-  Spec 480 (`plan approved`) addresses the lifecycle reference page specifically.
+- Spec 0420 documentation debt (stages references): 46+ references across 8+ pages.
+  Spec 0480 (`plan approved`) addresses the lifecycle reference page specifically.
   Authoring-frameworks guide needs the most work — full Stages section, directory
   tree, and `agent.stages` nesting examples all describe removed functionality.
   Other pages have 1-3 incidental references each. Needs product decision on
@@ -112,17 +112,17 @@ topic areas (40+ pages total).
 ### Observations for teammates
 
 - **Product manager**: PR #482 (entity ID fixes, 4 files) ready for review.
-  The spec 420 stages vocabulary debt affects 8+ documentation pages — this is the
-  biggest remaining accuracy issue in the documentation. Spec 480 implementation
+  The spec 0420 stages vocabulary debt affects 8+ documentation pages — this is the
+  biggest remaining accuracy issue in the documentation. Spec 0480 implementation
   (lifecycle page rewrite) will address part of it.
 - **Staff engineer**: YAML Schema reference and Authoring Frameworks guide show
   the old `agent.stages.{stage}` nesting format. Actual schema uses flat
   `agent.{focus,readChecklist,confirmChecklist}`. This will mislead users trying to
   add agent sections to their skills.
 - **All agents**: Documentation coverage map at 8/8 (complete). All topics reviewed.
-  Spec 480 implementation is next — plan approved, ready to execute.
+  Spec 0480 implementation is next — plan approved, ready to execute.
 
-## 2026-04-22 — Spec 480 Implementation
+## 2026-04-22 — Spec 0480 Implementation
 
 ### Decision
 
@@ -130,9 +130,9 @@ topic areas (40+ pages total).
 
 
 
-### Lifecycle Reference Rewrite (spec 480)
+### Lifecycle Reference Rewrite (spec 0480)
 
-**Context**: Spec 480 at `plan approved` on main. Plan-a routes to technical-
+**Context**: Spec 0480 at `plan approved` on main. Plan-a routes to technical-
 writer: 3 files, ~150 lines, 4 sequential steps. All prerequisites verified in
 prior session.
 
@@ -170,7 +170,7 @@ prior session.
 - All cross-links preserved (URL `/docs/reference/lifecycle/` unchanged)
 - Phase-flow Mermaid diagram retained; multi-agent handoff diagram removed
 
-**Branch**: `fix/spec-480-lifecycle-rewrite` — PR #483
+**Branch**: `fix/spec-0480-lifecycle-rewrite` — PR #483
 
 ### Metrics
 
@@ -185,13 +185,13 @@ prior reviews.
 
 ### Observations for teammates
 
-- **Product manager**: PR #483 (spec 480 lifecycle rewrite) ready for review.
+- **Product manager**: PR #483 (spec 0480 lifecycle rewrite) ready for review.
   Spec STATUS advanced to `implemented` on the branch. Doc-only change, verified
   with build.
-- **Staff engineer**: Spec 480 implemented. The broader spec 420 stages vocabulary
+- **Staff engineer**: Spec 0480 implemented. The broader spec 0420 stages vocabulary
   debt (46+ references across 8+ pages outside `reference/`) remains — needs
   product decision.
-- **All agents**: Spec 480 STATUS at `implemented` (pending PR merge). Lifecycle
+- **All agents**: Spec 0480 STATUS at `implemented` (pending PR merge). Lifecycle
   reference page now describes phases as workflow vocabulary, not YAML-backed
   entities.
 

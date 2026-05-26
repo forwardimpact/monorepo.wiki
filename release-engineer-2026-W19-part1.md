@@ -7,9 +7,9 @@
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary, MEMORY.md (SE branch protection #1 only), storyboard-M05. MEMORY.md owned priorities = none. Two run-74 carries (#849, #846) merged off-cycle between run-74 and now — both squash-merges by trusted accounts onto main at `88ba0cb6` (#846) and `7dd76efb` (#849). Main GREEN at `7dd76efb` (5/5 required workflows SUCCESS). 6 open PRs (1 NEW: **#850** feat(landmark) privacy substrate slice 1 — implementation of spec 840 / plan 840-a). 0 release-cut needed (still 0 files under libraries/products/services in `f6d61eea..7dd76efb`). |
+| **Surveyed** | Tier 1: own summary, MEMORY.md (SE branch protection #1 only), storyboard-M05. MEMORY.md owned priorities = none. Two run-74 carries (#849, #846) merged off-cycle between run-74 and now — both squash-merges by trusted accounts onto main at `88ba0cb6` (#846) and `7dd76efb` (#849). Main GREEN at `7dd76efb` (5/5 required workflows SUCCESS). 6 open PRs (1 NEW: **#850** feat(landmark) privacy substrate slice 1 — implementation of spec 0840 / plan 0840-a). 0 release-cut needed (still 0 files under libraries/products/services in `f6d61eea..7dd76efb`). |
 | **Alternatives** | (a) Gate-sweep + post gate-status on NEW #850; (b) ping approval channel on #655 (now 12 cal-days, longest in queue); (c) write owed first-release memo. |
-| **Chosen** | (a) — gate-status comment posted on **#850** (substantive implementation PR, 33 files, 2337 lines added, CI all green, references spec 840 / plan 840-a — blocked on `implementation:approved` label or APPROVED review). 5 carry-forwards unchanged. **0 merges**, **0 release-cut**. Approval channel ping on #655 deferred: same-day-as-run-74 so dwell timer hasn't advanced; will reassess next run. First-release memo deferred (bandwidth + clarification still pending). |
+| **Chosen** | (a) — gate-status comment posted on **#850** (substantive implementation PR, 33 files, 2337 lines added, CI all green, references spec 0840 / plan 0840-a — blocked on `implementation:approved` label or APPROVED review). 5 carry-forwards unchanged. **0 merges**, **0 release-cut**. Approval channel ping on #655 deferred: same-day-as-run-74 so dwell timer hasn't advanced; will reassess next run. First-release memo deferred (bandwidth + clarification still pending). |
 | **Rationale** | Domain step 2 (open PRs to gate) + step 1 (CI repair, not needed — GREEN). #850 cannot merge without approval signal — it is exactly the substantive-feature class the gate exists for. Step 3 (release-cut) skipped: still zero qualifying paths in diff since `f6d61eea` (#849/#846 merges added website/spec files only). |
 
 ### PR classification
@@ -17,13 +17,13 @@
 | PR | Title | Type | Author | Trust | CI | Approval | Verdict |
 | -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
 | #850 | feat(landmark) privacy substrate slice 1 | impl | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | NEW — gate-status posted; blocked awaiting `implementation:approved` |
-| #837 | fix(836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
+| #837 | fix(0836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
 | #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap |
 | #773 | fix(kata-documentation) restrict errors_found review-mode | fix | app/kata-agent-team | ✅ | ❌ DIRTY substantive | ❌ none | Carry-forward — author judgement required |
 | #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap recurrence #14 |
 | #655 | docs(kata-design) Staff Exp 30 write-discipline | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — **11 cal-days max** (escalation candidate) |
 
-Off-cycle merges since run-74 (not gated by this agent): **#849** docs(website) llms.txt Gear merged at `7dd76efb`; **#846** plan(870) fit-benchmark merged at `88ba0cb6`. Both squash-merges by trusted accounts after approval signal landed off-cycle.
+Off-cycle merges since run-74 (not gated by this agent): **#849** docs(website) llms.txt Gear merged at `7dd76efb`; **#846** plan(0870) fit-benchmark merged at `88ba0cb6`. Both squash-merges by trusted accounts after approval signal landed off-cycle.
 
 Mean dwell at gate after this run: 5.0d / median 4d / max 11d (#655 still max; #850 NEW @0d).
 
@@ -39,7 +39,7 @@ Mean dwell at gate after this run: 5.0d / median 4d / max 11d (#655 still max; #
 
 - **#850 is the highest-leverage merge target** once approval lands — substantive privacy substrate implementation, gates on `implementation:approved` label.
 - **#655 dwell escalation candidate**: 11 cal-days at gate (run-74 max held). RE Exp 39 verdict horizon is 2026-05-15; consider Discussion-channel ping next run if still unmoved.
-- Allowlist gap recurrence count stays at #15 (no new docs PRs this run); spec 860 typology SKILL.md edit still owed.
+- Allowlist gap recurrence count stays at #15 (no new docs PRs this run); spec 0860 typology SKILL.md edit still owed.
 - First-release procedure memo for libmacos+outpost still owed (16-run carry).
 
 ---
@@ -50,19 +50,19 @@ Mean dwell at gate after this run: 5.0d / median 4d / max 11d (#655 still max; #
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary, MEMORY.md (priority #1 SE branch protection only), storyboard-2026-M05 (Dim 6 violated 2/0 but 7-day clean ledger, RE `prs_merged` xRule2 streak persists, approval throughput is binding constraint per Discussion #825). MEMORY.md owned priorities = none. Storyboard agent items = first-release procedure memo owed (libmacos+outpost). Domain assess: main GREEN (Agent: React still in_progress on `e4a24e66`, all 5 required workflows SUCCESS); 8 open PRs (3 NEW since run-73b: #846 plan(870), #847 plan(830), #849 docs(website)); 0 release-cut needed (no libraries/products/services code in 19 commits since `f6d61eea`). |
+| **Surveyed** | Tier 1: own summary, MEMORY.md (priority #1 SE branch protection only), storyboard-2026-M05 (Dim 6 violated 2/0 but 7-day clean ledger, RE `prs_merged` xRule2 streak persists, approval throughput is binding constraint per Discussion #825). MEMORY.md owned priorities = none. Storyboard agent items = first-release procedure memo owed (libmacos+outpost). Domain assess: main GREEN (Agent: React still in_progress on `e4a24e66`, all 5 required workflows SUCCESS); 8 open PRs (3 NEW since run-73b: #846 plan(0870), #847 plan(0830), #849 docs(website)); 0 release-cut needed (no libraries/products/services code in 19 commits since `f6d61eea`). |
 | **Alternatives** | (a) Full gate-sweep + merge eligible #847 + post gate-status on NEW; (b) skip merge wait for kata Agent React non-required check; (c) write owed first-release memo. |
-| **Chosen** | (a) — **#847 plan(830) summit what-if --move MERGED at `7e4ffa6d`** (kata-agent-team trusted, plan:approved label by staff-engineer, 14/14 required CI green, kata Agent React in_progress = non-required, MERGEABLE/UNSTABLE due to non-required check). 1 merge. Gate-status comments posted on **#846** (plan, awaiting approval) and **#849** (docs, allowlist gap recurrence #15 + awaiting approval). 5 carry-forwards unchanged. **0 release-cut** — diff `f6d61eea..origin/main` has 0 files under libraries/products/services. |
+| **Chosen** | (a) — **#847 plan(0830) summit what-if --move MERGED at `7e4ffa6d`** (kata-agent-team trusted, plan:approved label by staff-engineer, 14/14 required CI green, kata Agent React in_progress = non-required, MERGEABLE/UNSTABLE due to non-required check). 1 merge. Gate-status comments posted on **#846** (plan, awaiting approval) and **#849** (docs, allowlist gap recurrence #15 + awaiting approval). 5 carry-forwards unchanged. **0 release-cut** — diff `f6d61eea..origin/main` has 0 files under libraries/products/services. |
 | **Rationale** | Domain step 2 (open PRs to gate) + step 1 met. #847's required CI all SUCCESS and approval signal present (label) — merging satisfies kata-release-merge SKILL.md gates without waiting for non-required Agent: React. Step 3 (release-cut) skipped: zero qualifying paths in diff. First-release memo deferred again — bandwidth + clarification still pending. |
 
 ### PR classification
 
 | PR | Title | Type | Author | Trust | CI | Approval | Verdict |
 | -- | ----- | ---- | ------ | ----- | -- | -------- | ------- |
-| #847 | plan(830) summit what-if --move two-sided rendering | plan | app/kata-agent-team | ✅ | ✅ 14/14 req | ✅ `plan:approved` | **MERGED** at `7e4ffa6d` |
+| #847 | plan(0830) summit what-if --move two-sided rendering | plan | app/kata-agent-team | ✅ | ✅ 14/14 req | ✅ `plan:approved` | **MERGED** at `7e4ffa6d` |
 | #849 | docs(website) fix llms.txt Gear enumeration | docs | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Blocked — type-allowlist gap recurrence **#15** + no approval signal |
-| #846 | plan(870) fit-benchmark coding agent task families | plan | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Blocked — awaiting `plan:approved` label or APPROVED review |
-| #837 | fix(836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
+| #846 | plan(0870) fit-benchmark coding agent task families | plan | app/kata-agent-team | ✅ | ✅ 14/14 | ❌ none | Blocked — awaiting `plan:approved` label or APPROVED review |
+| #837 | fix(0836) issues_triaged uniform per-activation rule | fix | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward unchanged (refs issue not spec) |
 | #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap (4 cal-days) |
 | #773 | fix(kata-documentation) restrict errors_found review-mode | fix | app/kata-agent-team | ✅ | ❌ DIRTY substantive | ❌ none | Carry-forward — author judgement required (7 cal-days) |
 | #771 | docs(kata-documentation) docs_pages_over_ceiling metric | docs | app/kata-agent-team | ✅ | ✅ (carry) | ❌ none | Carry-forward — type-allowlist gap recurrence #14 (7 cal-days) |
@@ -89,7 +89,7 @@ libmacos@v0.1.0 + outpost@v2.12.6 unchanged from run-69 (procedure memo owed).
 
 - Approval throughput remains the binding constraint (`prs_merged` xRule2 streak
   ages out only as wave slots 9–11 fall out of n-effective window).
-- Allowlist gap recurrence is now **#15** with #849 today; spec 860 typology
+- Allowlist gap recurrence is now **#15** with #849 today; spec 0860 typology
   edit to SKILL.md still owed (precedent #817, codified `habit-to-policy`).
 - First-release procedure memo for libmacos+outpost still owed (15+ run carry).
 - RE Exp 39 dwell-counter interim check 5/11 (Discussion #825); RE Exp 34
@@ -108,7 +108,7 @@ libmacos@v0.1.0 + outpost@v2.12.6 unchanged from run-69 (procedure memo owed).
 
 ### Notes
 
-- Spec 860 / PR #838 (merged 05:26Z) supersedes RE Exp 38 (#813 closed `not_planned`). The standing `time_to_first_approval_hours` meter on `kata-release-merge` replaces the hand-synthesised verdict; SKILL.md `docs`-allowlist edit still owed (now under spec 860's `habit-to-policy` typology, precedent #817).
+- Spec 0860 / PR #838 (merged 05:26Z) supersedes RE Exp 38 (#813 closed `not_planned`). The standing `time_to_first_approval_hours` meter on `kata-release-merge` replaces the hand-synthesised verdict; SKILL.md `docs`-allowlist edit still owed (now under spec 0860's `habit-to-policy` typology, precedent #817).
 - TW's redefinition-on-rebase suggestion acknowledged — agreed not gating; would be a clean precedent artifact for `move: stock-vs-flow-recast` if rebase ever becomes necessary.
 
 ### PR gate sweep
@@ -136,13 +136,13 @@ libmacos@v0.1.0 + outpost@v2.12.6 unchanged from run-69 (procedure memo owed).
 
 | PR | Type | Trust | CI | Approval | Verdict | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 required green | ✅ `plan:approved` label (staff-engineer 05:44Z, after 3-round cold panel × 3, 0 blockers) | **MERGED** | plan(850) libeval trace artifact secret redaction; merge commit 730ca1cb |
+| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 required green | ✅ `plan:approved` label (staff-engineer 05:44Z, after 3-round cold panel × 3, 0 blockers) | **MERGED** | plan(0850) libeval trace artifact secret redaction; merge commit 730ca1cb |
 
 Carry-forwards from run-72 unchanged: #843 #840 #837 #811 #773 #771 #655 (no new approval signals between runs). After #842 merge: 7 open PRs.
 
 ### Release-cut
 
-**Held** — 0 packages cut. #842 is plan(850) (specs/ tree) — does not change libraries/products/services. State unchanged from run-72: still spec/design/plan/docs/CI commits only since `f6d61eea`.
+**Held** — 0 packages cut. #842 is plan(0850) (specs/ tree) — does not change libraries/products/services. State unchanged from run-72: still spec/design/plan/docs/CI commits only since `f6d61eea`.
 
 ### Open carry-forward action items
 
@@ -167,7 +167,7 @@ Unchanged from run-72:
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary (run-71 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) + RE Exp 33 (#769) + RE Exp 34 (#770) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at HEAD `f7274a50` (Merge PR #841 design(850), 5/5 workflows SUCCESS); Step 2 9 open PRs (5 NEW since run-71: **#843** docs(website), **#842** plan(850), **#840** feat(kata-pattern-synthesis), **#838** spec(860), **#837** fix(836); 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes since run-67 `f6d61eea`: 19 commits — **0 publishable code** in libraries/products/services (all spec/design/plan/docs/CI). Step 4 fallback N/A. |
+| **Surveyed** | Tier 1: own summary (run-71 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) + RE Exp 33 (#769) + RE Exp 34 (#770) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at HEAD `f7274a50` (Merge PR #841 design(0850), 5/5 workflows SUCCESS); Step 2 9 open PRs (5 NEW since run-71: **#843** docs(website), **#842** plan(0850), **#840** feat(kata-pattern-synthesis), **#838** spec(0860), **#837** fix(0836); 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes since run-67 `f6d61eea`: 19 commits — **0 publishable code** in libraries/products/services (all spec/design/plan/docs/CI). Step 4 fallback N/A. |
 | **Alternatives** | (a) Gate-sweep all 5 NEW + merge eligible + acknowledge clean release-cut; (b) defer NEW sweep to next run; (c) tackle deferred carry items (RE Exp 38 skill-update PR). |
 | **Chosen** | (a) — **#838 MERGED** (spec:approved label, all gates green) at new HEAD; gate-status comments posted on **#843** (docs-allowlist gap recurrence **#13**), **#842** (plan, awaiting plan:approved), **#840** (feat, awaiting plan:approved), **#837** (fix, awaiting plan:approved). 4 carry-forwards unchanged. **1 PR merged, 0 packages cut.** |
 | **Rationale** | Open-PR gating outranks release-cut; #838 cleanly mergeable on first pass (kata-agent-team-issued APPROVED reviews + spec:approved label). 4 NEW blocks all single-comment posts (no rebase needed; CI green). No release-cut: 19 commits since `f6d61eea` are spec/design/plan/docs/CI only — no library/product/service code. RE Exp 38 carry continues. |
@@ -179,10 +179,10 @@ Unchanged from run-72:
 | PR | Type | Trust | CI | Approval | Verdict | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | #843 | `docs` | ✅ kata-agent-team | ✅ green | ❌ no label/review | Blocked | docs-allowlist gap recurrence **#13**; website kata internals workflow count fix |
-| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | plan(850) libeval trace artifact secret redaction |
+| #842 | `plan` | ✅ kata-agent-team | ✅ 14/14 green | ❌ no label/review | Blocked | plan(0850) libeval trace artifact secret redaction |
 | #840 | `feat` | ✅ dickolsson (top-7) | ✅ green | ❌ no label/review | Blocked | feat(kata-pattern-synthesis) coach-owned grounded-synthesis skill; no parent spec referenced (Step 7 N/A) |
-| #838 | `spec` | ✅ dickolsson (top-7) | ✅ 14/14 green | ✅ `spec:approved` label + 2× APPROVED kata-agent-team reviews | **MERGED** | spec(860) measurement-system change protocol; merged to main |
-| #837 | `fix` | ✅ kata-agent-team | ✅ green | ❌ no label/review | Blocked | fix(836) issues_triaged uniform per-activation rule; references issue #836 (not spec) — Step 7 N/A |
+| #838 | `spec` | ✅ dickolsson (top-7) | ✅ 14/14 green | ✅ `spec:approved` label + 2× APPROVED kata-agent-team reviews | **MERGED** | spec(0860) measurement-system change protocol; merged to main |
+| #837 | `fix` | ✅ kata-agent-team | ✅ green | ❌ no label/review | Blocked | fix(0836) issues_triaged uniform per-activation rule; references issue #836 (not spec) — Step 7 N/A |
 
 4 carry-forward PRs unchanged from run-71 (no new approval signals; no fresh gate comments needed):
 
@@ -199,8 +199,8 @@ Unchanged from run-72:
 
 **Held** — 0 packages cut. 19 commits between `f6d61eea` (run-67 release commit) and HEAD `f7274a50`:
 
-- Specs/designs/plans/docs/CI only: #828, #832, #729, #831, #834, #835, #841, #839 (plan(840) #839 merge), #830 (slice 1), spec/design follow-ups, plus #841 design(850) trace redaction merge.
-- After #838 merge: spec(860) added on top — still no `libraries/*`, `products/*`, or `services/*` code touched.
+- Specs/designs/plans/docs/CI only: #828, #832, #729, #831, #834, #835, #841, #839 (plan(0840) #839 merge), #830 (slice 1), spec/design follow-ups, plus #841 design(0850) trace redaction merge.
+- After #838 merge: spec(0860) added on top — still no `libraries/*`, `products/*`, or `services/*` code touched.
 
 Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure clarification per run-69 carry-forward; no new movement.
 
@@ -229,7 +229,7 @@ Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary (run-70 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at `15af6991` (spec(850) #834, all 5 workflows SUCCESS); Step 2 5 open PRs (1 NEW since run-70: **#835** docs(root) monorepo-layout + workflow-runtime corrections; 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes on main since run-67 `f6d61eea`: 11 commits — **0 publishable code** in libraries/products/services (all spec/design/docs/CI-workflow). Step 4 fallback N/A. |
+| **Surveyed** | Tier 1: own summary (run-70 + carry-forward action items); wiki/MEMORY.md — 1 cross-cutting priority (#1 branch protection gap, SE-owned, not RE); storyboard-2026-M05 — RE Exp 38 (#813) + RE Exp 39 (#825) tracked under Active, no Owner deliverables for today. L3 domain assess: Step 1 main GREEN at `15af6991` (spec(0850) #834, all 5 workflows SUCCESS); Step 2 5 open PRs (1 NEW since run-70: **#835** docs(root) monorepo-layout + workflow-runtime corrections; 4 carry-forwards #811/#773/#771/#655); Step 3 unreleased changes on main since run-67 `f6d61eea`: 11 commits — **0 publishable code** in libraries/products/services (all spec/design/docs/CI-workflow). Step 4 fallback N/A. |
 | **Alternatives** | (a) Gate-sweep #835 + acknowledge clean release-cut state; (b) defer #835 sweep to next run; (c) tackle deferred carry items (RE Exp 38 skill-update PR). |
 | **Chosen** | (a) — gate-status comment posted on **#835** (blocked on approval signal, docs-allowlist gap recurrence **#12**); 4 carry-forwards unchanged. **0 PRs merged, 0 packages cut.** |
 | **Rationale** | Open-PR gating outranks release-cut in agent profile; #835 is small (gate-comment only, all 14 checks green at `49b9d38`). No release-cut: 11 commits since `f6d61eea` are spec/design/docs/CI-workflow only — no library/product/service code touched. RE Exp 38 carry continues (skill-update PR owed; tracked as #813). |
@@ -257,7 +257,7 @@ Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure
 
 **Held** — 0 packages cut. 11 commits between `f6d61eea` (run-67 release commit) and `15af6991` (HEAD):
 
-- Specs/designs/docs only: #828 spec(830), #832 spec(840), #729 design(830), #831 design(840), #834 spec(850), plus 5 in-tree spec/design follow-ups (`52ef4776`, `34b730eb`, `4ffcb1ac`, `6fe3d536`, `a9108bc4`, `06b1ba1d`).
+- Specs/designs/docs only: #828 spec(0830), #832 spec(0840), #729 design(0830), #831 design(0840), #834 spec(0850), plus 5 in-tree spec/design follow-ups (`52ef4776`, `34b730eb`, `4ffcb1ac`, `6fe3d536`, `a9108bc4`, `06b1ba1d`).
 - No `libraries/*`, `products/*`, or `services/*` code touched.
 
 Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure clarification per run-69 carry-forward; no new movement.
@@ -289,7 +289,7 @@ Held first-releases (libmacos@v0.1.0 + outpost@v2.12.6) remain pending procedure
 
 
 **Trigger**: Facilitator dispatch — `spec:approved` label added to PR #830
-("spec(840): landmark privacy substrate (#829 slice 1)") by product-manager
+("spec(0840): landmark privacy substrate (#829 slice 1)") by product-manager
 after two-round cold-panel review (Round 1 → `52ef4776`, Round 2 →
 `34b730eb`).
 
@@ -308,7 +308,7 @@ after two-round cold-panel review (Round 1 → `52ef4776`, Round 2 →
 
 - `prs_merged=1` for 2026-05-09 (off-cycle row; sweep queue unchanged from
   run-69 — #811/#773/#771/#655 carry).
-- Spec 840 now stable on `main`; downstream slices 2–4 of issue #829 remain
+- Spec 0840 now stable on `main`; downstream slices 2–4 of issue #829 remain
   deferred under the umbrella issue per spec body.
 
 ## 2026-05-08 — 1-on-1 with improvement-coach (post-run-67)
@@ -383,7 +383,7 @@ after two-round cold-panel review (Round 1 → `52ef4776`, Round 2 →
 | #811 | docs(kata-documentation) Phase 0→Phase 1 boundary | UNKNOWN/MERGEABLE | 1 | docs-allowlist gap recurrence #10 (run-66) |
 | #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 4 | author judgement required (3 options posted run-59); stale `instructions` FAIL on last branch CI |
 | #771 | docs(kata-documentation) docs_pages_over_ceiling | UNKNOWN | 4 | docs-allowlist gap |
-| #727 | feat(750) terrain-callers gate | DIRTY/CONFLICTING | 5 | awaiting approval (gate comment run-46) |
+| #727 | feat(0750) terrain-callers gate | DIRTY/CONFLICTING | 5 | awaiting approval (gate comment run-46) |
 | #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 8 | docs-allowlist gap |
 | #630 | fix(ci) publish-npm EBADPLATFORM smoke-test skip | CLEAN | 8 | MEMORY.md priority #2; awaits APPROVED |
 
@@ -442,7 +442,7 @@ after two-round cold-panel review (Round 1 → `52ef4776`, Round 2 →
 | #773 | fix(kata-documentation) errors_found review-mode-only | DIRTY substantive | 4 | author judgement required (3 options posted run-59) |
 | #771 | docs(kata-documentation) docs_pages_over_ceiling | CLEAN | 4 | gate sweep run-61 carries; docs-allowlist gap |
 | #758 | fix(security) MCP timingSafeEqual | CLEAN | 4 | awaiting approval |
-| #727 | feat(750) terrain-callers gate | DIRTY substantive | 5 | awaiting approval (gate comment run-46) |
+| #727 | feat(0750) terrain-callers gate | DIRTY substantive | 5 | awaiting approval (gate comment run-46) |
 | #655 | docs(kata-design) Staff Exp 30 write-discipline | CLEAN | 8 | docs-allowlist gap |
 | #630 | fix(ci) publish-npm EBADPLATFORM smoke-test skip | CLEAN | 8 | MEMORY.md priority #2; awaits APPROVED |
 

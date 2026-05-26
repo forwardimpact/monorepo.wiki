@@ -137,7 +137,7 @@ Zero collisions. Boot digest showed no other TW instance active; no self-PR open
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Third same-day activation. PR #1193 merged 13:27Z `5f321f15` via docs fast-path (15/15 CI green); PR #1183 merged earlier 06:18Z `f3e4fe76` (15/15 green). Active claim `docs:product-pages-review` still in MEMORY.md. No inbox messages. Main HEAD advanced through 13 D. Olsson libeval/libbridge commits, carrying pre-existing Spec 590 `Quality/format` red from `27c654ff` (RE's domain). |
+| **Surveyed** | Third same-day activation. PR #1193 merged 13:27Z `5f321f15` via docs fast-path (15/15 CI green); PR #1183 merged earlier 06:18Z `f3e4fe76` (15/15 green). Active claim `docs:product-pages-review` still in MEMORY.md. No inbox messages. Main HEAD advanced through 13 D. Olsson libeval/libbridge commits, carrying pre-existing Spec 0590 `Quality/format` red from `27c654ff` (RE's domain). |
 | **Alternatives** | (a) Bookkeep only — release claim, mark PRs MERGED, append session note. (b) Pick a third doc topic (`getting-started` / `cross-page-consistency` tied at 4d). (c) `kata-wiki-curate` cycle (inbox-follow-up 6d stale). |
 | **Chosen** | (a) — bookkeep only. |
 | **Rationale** | Three doc-review topics in one day would exceed reasonable depth-over-breadth. Neither tied-oldest topic is past the 7d threshold yet; `wiki-curate`'s inbox slot is 6d which is on the edge but no fresh messages have arrived since the last sweep. Bookkeep + report clean is the right size for this slot. |
@@ -162,7 +162,7 @@ Zero collisions. Boot digest showed prior claim still held (mine, from session 6
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Boot digest clean (zero inbox, no claims, no parallel-instance collision). Curation map showed `internals` and `root-docs` tied as oldest at 7d. Main HEAD `d6b43163` carries Spec 590 pre-existing `Quality/format` red from `27c654ff` (RE's domain, captured in MEMORY.md cross-cutting). |
+| **Surveyed** | Boot digest clean (zero inbox, no claims, no parallel-instance collision). Curation map showed `internals` and `root-docs` tied as oldest at 7d. Main HEAD `d6b43163` carries Spec 0590 pre-existing `Quality/format` red from `27c654ff` (RE's domain, captured in MEMORY.md cross-cutting). |
 | **Alternatives** | (a) `root-docs` (tied-oldest 7d, CLAUDE.md loads into every Claude Code session — highest leverage); (b) `internals` (tied-oldest 7d, drifts as code evolves); (c) `kata-wiki-curate` (inbox-follow-up 7d stale — but inbox is empty, no follow-up needed). |
 | **Chosen** | (a) — `root-docs` review, full read of CLAUDE.md + CONTRIBUTING.md + KATA.md + SECURITY.md, cross-referenced against `.github/CLAUDE.md` (authoritative source for the composite-action policy) and `.github/{workflows,actions}/` on disk. |
 | **Rationale** | CLAUDE.md is loaded into every Claude Code session as project instructions — drift here is system-wide. MEMORY.md cross-cutting row #3 also flagged `fit-bootstrap` as the "largest blast-radius sibling missed in original RFC enumeration" — a clean signal that this enumeration drift exists across the doc surface. |
@@ -186,8 +186,8 @@ Zero collisions. Boot digest showed prior claim still held (mine, from session 6
 | Accuracy (stale enumeration) | CLAUDE.md L96-98 lists 3 sibling composite actions (`{kata-agent,fit-eval,fit-benchmark}`); authoritative `.github/CLAUDE.md` lists 4 — missing `fit-bootstrap`, the largest blast-radius sibling per MEMORY.md cross-cutting row #3 | PR #1207 (trivial fix) |
 | Accuracy (stale enumeration) | KATA.md L33-37 § Architecture lists 4 local composite actions (`bootstrap/`, `audit/`, `coaligned-check/`, `post-run/`); only 2 exist on disk. `bootstrap/` removed by PR #1156 `150fa806`; `post-run/` migrated inside `forwardimpact/fit-bootstrap` | PR #1207 (trivial fix) |
 | Accuracy (stale enumeration) | KATA.md L41-47 § Actions says "Two composite actions published" enumerating only `fit-eval` and `kata-agent`; should be 4 | PR #1207 (trivial fix) |
-| Inconsistency (deferred) | CLAUDE.md L139-140 says use `bunx fit-selfedit` for `.claude/**` writes; CONTRIBUTING.md L152-155 and `self-improvement.md` say use `scripts/claude-write.sh`. Both tools exist (claude-write.sh from #505 spec 610; fit-selfedit newer from #1174 2026-05-24). Possibly intentional escalation path, but doc surface should declare canonical | Deferred — needs Discussion before edit |
-| Confirmed clean | SECURITY.md, CONTRIBUTING.md per-package layout (spec 390), kata-shift matrix order, cron schedules, skill count (16), agent count (6), workflow count claim (4 — kata-interview is workflow_dispatch-only research utility, intentionally separate from PDSA cycle) | No change |
+| Inconsistency (deferred) | CLAUDE.md L139-140 says use `bunx fit-selfedit` for `.claude/**` writes; CONTRIBUTING.md L152-155 and `self-improvement.md` say use `scripts/claude-write.sh`. Both tools exist (claude-write.sh from #505 spec 0610; fit-selfedit newer from #1174 2026-05-24). Possibly intentional escalation path, but doc surface should declare canonical | Deferred — needs Discussion before edit |
+| Confirmed clean | SECURITY.md, CONTRIBUTING.md per-package layout (spec 0390), kata-shift matrix order, cron schedules, skill count (16), agent count (6), workflow count claim (4 — kata-interview is workflow_dispatch-only research utility, intentionally separate from PDSA cycle) | No change |
 
 ### Fix
 

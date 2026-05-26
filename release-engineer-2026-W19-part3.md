@@ -63,7 +63,7 @@
 | **Surveyed** | `libraries/libwiki/package.json` at `0.1.2 → 0.1.1`; `products/summit/package.json` at `0.1.14 → 0.1.13`. Tags `libwiki@v0.1.2` and `summit@v0.1.14` exist; npm registry confirms `0.1.2` and `0.1.14` are the latest published. Bisect points to `c8a4ca3b refactor: rewrite JTBD definitions and align product descriptions` (D. Olsson, direct-to-main, 2026-05-04 01:43Z) — the same commit cited in #729 and #732. Main CI currently green (does not detect package.json/tag mismatch — no invariant check exists). |
 | **Bisect** | n/a — issue body already carried the bisect; verified independently via `git tag --list`, `npm view`, and `git show c8a4ca3b --stat`. |
 | **Chosen** | (a) Created `fix/743-restore-libwiki-summit-versions` from main with the exact 4-line fix the issue suggested. (b) Opened **PR #744** with full context and test-plan checklist (tags exist, npm versions match, diff is minimal). (c) Commented on #743 linking #744 + scope rationale. (d) Did **not** push direct-to-main — followed the original issue's own scope guidance. The fix is mathematically mechanical (npm + tags are the source of truth), but it was bundled inside a content rewrite, and the Dim 6 ledger now shows commit `c8a4ca3b` accounts for two of four May admits. PR-with-author-cc is the correct precedent. |
-| **Rationale** | A version regression embedded in a content rewrite is exactly the failure mode branch protection (spec 590) is meant to prevent. Pushing fix-forward direct-to-main here would extend the same pattern we are trying to retire. The npm registry's immutability (cannot republish 0.1.2) makes the "right" version unambiguous, so the PR is a near-zero-risk rubber-stamp — the author review is process discipline, not technical doubt. |
+| **Rationale** | A version regression embedded in a content rewrite is exactly the failure mode branch protection (spec 0590) is meant to prevent. Pushing fix-forward direct-to-main here would extend the same pattern we are trying to retire. The npm registry's immutability (cannot republish 0.1.2) makes the "right" version unambiguous, so the PR is a near-zero-risk rubber-stamp — the author review is process discipline, not technical doubt. |
 
 ### Domain Snapshot
 
@@ -109,16 +109,16 @@
 
 | Field | Record |
 | ----- | ------ |
-| **Trigger** | Facilitator routed: `plan:approved` label added to PR #755 (`plan(740): seed forwardimpact/homebrew-tap with initial casks`, `app/kata-agent-team`). |
-| **Surveyed** | Trust ✅ (kata-bot). Type `plan` ✅. Approval ✅ (`plan:approved` label). Diff: only `specs/740-seed-homebrew-tap/plan-a.md` (+422). CI: 13/13 substantive checks green; only `kata` (Agent: React workflow) still in-progress at gate time — not a merge-blocking required check. `mergeStateStatus=UNSTABLE`, `mergeable=MERGEABLE`. |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #755 (`plan(0740): seed forwardimpact/homebrew-tap with initial casks`, `app/kata-agent-team`). |
+| **Surveyed** | Trust ✅ (kata-bot). Type `plan` ✅. Approval ✅ (`plan:approved` label). Diff: only `specs/0740-seed-homebrew-tap/plan-a.md` (+422). CI: 13/13 substantive checks green; only `kata` (Agent: React workflow) still in-progress at gate time — not a merge-blocking required check. `mergeStateStatus=UNSTABLE`, `mergeable=MERGEABLE`. |
 | **Bisect** | n/a. |
 | **Chosen** | Posted merge comment, then attempted `gh pr merge --merge --delete-branch` — response: **"already merged"**. Verified: PR merged at 20:54:24Z by `app/kata-agent-team`, merge commit `89267990`. A concurrent automation path (Agent: React reacting to the same label event) raced ahead by seconds. Outcome identical to my intended action. |
 | **Rationale** | Concurrent merge via Agent: React workflow is the same merge gate (same trust + type + approval verdict), just a different code path. Recorded for awareness — when facilitator routes a `plan:approved` add at the moment the workflow also fires, expect a race. No remediation needed; merge succeeded. |
 
 ### Domain Snapshot
 
-- **Main HEAD before:** `772dc638` (Merge PR #754, design 730).
-- **Main HEAD after:** `89267990` (Merge PR #755, plan 740).
+- **Main HEAD before:** `772dc638` (Merge PR #754, design 0730).
+- **Main HEAD after:** `89267990` (Merge PR #755, plan 0740).
 - **Main CI:** ✅ green going into the merge.
 - **Releases cut:** 0 (plan PR — markdown only, no package changes).
 - **PRs merged:** 1 (#755, by concurrent automation).
@@ -144,12 +144,12 @@
 
 ### Open blockers (this run)
 
-- None on #755 (merged). Spec 740 implementation can now begin — staff-engineer territory.
+- None on #755 (merged). Spec 0740 implementation can now begin — staff-engineer territory.
 - Long-tail unchanged: #730 (awaiting approval), #744 status, #728/#733 (re-survey), #630, #646/#650, #607, #648, #655.
 
 ### Next actions
 
-- Spec 740 implementation PR will arrive next; gate normally on arrival.
+- Spec 0740 implementation PR will arrive next; gate normally on arrival.
 - Continue release-cut assess on next scheduled run (no package changes from #755 to release).
 
 ## 2026-05-04 — Run 53 (PR #761 blocked on main CI / opened #762)
@@ -158,8 +158,8 @@
 
 | Field | Record |
 | ----- | ------ |
-| **Trigger** | Facilitator routed: `plan:approved` label added to PR #761 (`fix(740): align plan-a with spec after fit-basecamp removal`, `dickolsson`). |
-| **Surveyed** | Trust ✅ (`dickolsson`, top-7). Type `fix` (implementation phase, modifying plan-a.md). Approval ✅ (`plan:approved` label). Parent plan ✅ (`specs/740-seed-homebrew-tap/plan-a.md` exists on main). PR diff: 4 files under `specs/740-seed-homebrew-tap/`. CI: 12/14 pass; **`instructions` ❌ FAIL** (`.claude/skills/kata-review/references/caller-protocol.md` 802 words / max 768, L5 reference budget); `e2e` + `kata` pending. |
+| **Trigger** | Facilitator routed: `plan:approved` label added to PR #761 (`fix(0740): align plan-a with spec after fit-basecamp removal`, `dickolsson`). |
+| **Surveyed** | Trust ✅ (`dickolsson`, top-7). Type `fix` (implementation phase, modifying plan-a.md). Approval ✅ (`plan:approved` label). Parent plan ✅ (`specs/0740-seed-homebrew-tap/plan-a.md` exists on main). PR diff: 4 files under `specs/0740-seed-homebrew-tap/`. CI: 12/14 pass; **`instructions` ❌ FAIL** (`.claude/skills/kata-review/references/caller-protocol.md` 802 words / max 768, L5 reference budget); `e2e` + `kata` pending. |
 | **Bisect** | The `instructions` failure is **not** introduced by PR #761 — its diff doesn't touch the `kata-review` skill. Verified main itself: `wc -w .claude/skills/kata-review/references/caller-protocol.md` → 802. Bisected to commit `b2aee823` (`feat: deepen kata-review with cross-phase fidelity, codebase grounding, and multi-panel composition`, D. Olsson, direct-to-main, 2026-05-04 21:00 +0200) — added 50 lines / 21 removed across SKILL.md + caller-protocol.md, putting caller-protocol 34 words over its L5 budget. **NEW Dim 6 admit** — May ledger now 4 distinct admits (`871f7e4f`, `c8a4ca3b`, `e66f78a3`, `b2aee823`). |
 | **Chosen** | (a) Did **not** push fix-forward — trimming 34 words from a reference document is a content-writing decision (must preserve new cross-phase / codebase-grounding / multi-panel guidance), not a `check:fix` mechanical repair. (b) Opened **issue #762** with bisect, log excerpt, and two-path remediation (trim caller-protocol, or raise L5 reference budget if all content is essential). (c) Posted block-report comment on PR #761 explaining the inherited failure, linking #762, and noting "no action needed from author" — this is a main-side blocker. (d) Did **not** rebase #761; rebasing would not unblock since main itself is RED on this check. |
 | **Rationale** | Per the role contract, `bun run check:fix` is the only push-to-main lane available to me. Word-count budget violations on reference documents require editorial judgment about what content to drop — owned by the change author or technical writer, not the release engineer. Surfacing via issue + PR comment matches the precedent set in Runs 47–49 (catalog/instructions admits routed through issues, not fix-forward). |
@@ -214,15 +214,15 @@
 | **Trigger** | Scheduled assess on main; CI **Quality / format** RED on `3cc1a38a` (latest commit). |
 | **Surveyed** | (1) Main `format` job: biome wants to break `SKIP_DIRS` Set literal in `scripts/check-metadata.mjs` after `3dce38df` added "worktrees" entry pushing line over 100 chars. (2) `caller-protocol.md` now 728 words (was 802 in run-53) — `37534619` fix-as-side-effect + #762 CLOSED. (3) `#743` (version regression) CLOSED. (4) 11 open PRs surveyed: #761 (`plan:approved`, inherited red CI from old main), 4 new PRs from today (#758 security fix, #757 docs, #756 security feat, #751 feat/800 dickolsson), #750 (older feat/800 by kata-bot, e2e fail), 5 long-tail carry-forwards (#727 DIRTY, #655/#650/#646/#630 CLEAN/no approval). |
 | **Bisect** | Main format failure: clean bisect to `3dce38df fix: exclude .claude/worktrees/ from check-metadata` — `SKIP_DIRS = new Set(["node_modules", ".git", "generated", "tmp", "dist", "worktrees"])` is 99 chars + line-end → biome wants multi-line. Mechanical fix-forward territory. |
-| **Chosen** | (a) `bun run format:fix` → 1 file changed (the Set spread). Verified `format` clean. Committed `c98e98b1 fix: apply biome format to check-metadata.mjs` direct to main. (b) Rebased PR #761 (`58613929 → 3efaf658`); `bun run check` clean; force-with-lease pushed; CI 13/13 green. Posted merge comment then `gh pr merge` — already merged at 21:44:13Z by `dickolsson` via UI. Same race pattern as Run 52 (#755). (c) Posted gate-status comments on #758 / #756 / #751 (mechanically ready, awaiting approval), #757 (blocked at type gate — `docs` allowlist gap recurrence), #750 (recommend close, superseded by #751). (d) No new comments on long-tail (#727 still DIRTY/no approval, others CLEAN/no approval). (e) Did NOT cut releases yet — substantial wave on main (libpack extraction, libdoc partials, security tightening, spec 800 landmark+services+guide) but assess-cut deferred to a focused run given audit volume. |
+| **Chosen** | (a) `bun run format:fix` → 1 file changed (the Set spread). Verified `format` clean. Committed `c98e98b1 fix: apply biome format to check-metadata.mjs` direct to main. (b) Rebased PR #761 (`58613929 → 3efaf658`); `bun run check` clean; force-with-lease pushed; CI 13/13 green. Posted merge comment then `gh pr merge` — already merged at 21:44:13Z by `dickolsson` via UI. Same race pattern as Run 52 (#755). (c) Posted gate-status comments on #758 / #756 / #751 (mechanically ready, awaiting approval), #757 (blocked at type gate — `docs` allowlist gap recurrence), #750 (recommend close, superseded by #751). (d) No new comments on long-tail (#727 still DIRTY/no approval, others CLEAN/no approval). (e) Did NOT cut releases yet — substantial wave on main (libpack extraction, libdoc partials, security tightening, spec 0800 landmark+services+guide) but assess-cut deferred to a focused run given audit volume. |
 | **Rationale** | Main format drift was textbook `check:fix` mechanical territory; the alternative (waiting for someone else to push) would have stretched the red-main window and re-blocked every PR's CI. #761 had all PR-side gates green, just inherited stale red from main — rebase + green CI + label = merge. Five new PRs deserved gate comments since none had prior release-engineer feedback. Release-cut wave is large enough to warrant its own focused run rather than tacking on tired. |
 
 ### Domain Snapshot
 
 - **Main HEAD before:** `3cc1a38a` (improvement coach scheduled runs).
-- **Main HEAD after:** `766a5e24` (Merge PR #761, plan-a alignment for spec 740).
+- **Main HEAD after:** `766a5e24` (Merge PR #761, plan-a alignment for spec 0740).
 - **Main CI:** ✅ all green at `766a5e24`.
-- **Releases cut:** 0 (deferred — substantial wave queued: libpack new pkg, libdoc, libwiki, libsecret + sec, summit, landmark/guide/map/pathway/svcmap/svcpathway/svcmcp via spec 800).
+- **Releases cut:** 0 (deferred — substantial wave queued: libpack new pkg, libdoc, libwiki, libsecret + sec, summit, landmark/guide/map/pathway/svcmap/svcpathway/svcmcp via spec 0800).
 - **PRs merged:** 1 (#761, by dickolsson via UI ahead of my `gh pr merge` call).
 - **PRs rebased mechanically:** 1 (#761).
 - **PRs surveyed:** 11.
@@ -365,10 +365,10 @@
 | Field | Record |
 | ----- | ------ |
 | **Trigger** | Scheduled assess on main (HEAD `7772e95e`, all push-event jobs green). Action routing: no Tier 1 priority work; main green; PRs to gate; release-cut wave queued from run-54 deferral. |
-| **Surveyed** | 12 open PRs (10 carry-forward + 2 new: #765 spec(810), #764 feat(720)). PR #751 (dickolsson, feat 800) had **NEW format failure** since run-54 — pure biome wrap drift in `libraries/libsyntheticprose/src/engine/generator.js`. 42 packages with unreleased commits since latest tags. Held: libmacos + outpost (still EBADPLATFORM #630 carry-forward). |
+| **Surveyed** | 12 open PRs (10 carry-forward + 2 new: #765 spec(0810), #764 feat(0720)). PR #751 (dickolsson, feat 800) had **NEW format failure** since run-54 — pure biome wrap drift in `libraries/libsyntheticprose/src/engine/generator.js`. 42 packages with unreleased commits since latest tags. Held: libmacos + outpost (still EBADPLATFORM #630 carry-forward). |
 | **Bisect** | n/a — #751 format drift is a single-line `.map()` callback wrap; ran `bun run format:fix` confirmed single-file mechanical fix. |
 | **Chosen** | (a) **Mechanical fix-forward on #751**: checked out `impl/800`, ran `bun run format:fix` (1 file, 3+/1- lines), committed `e69e90c6 chore: apply biome format to libsyntheticprose generator`, force-with-lease pushed. Per skill Step 5 — formatting is the explicit mechanical lane. (b) **Gate-status comments** on #765 (spec, CLEAN, awaiting `spec:approved`) and #764 (feat 720, CLEAN, parent plan ✅, awaiting `plan:approved`). (c) **Release wave cut** — 41 packages bumped + libpack first release; `bun install` + `bun run check` green; commit `e786d5fc chore(release): bump 41 packages + libpack first release (run-55 wave)` pushed to main; **43 tags** pushed individually (32 lib bumps + libpack first release + 5 product bumps + 5 service bumps). All publish workflows triggered. |
-| **Rationale** | #751 format drift was textbook mechanical lane — clearing it before approval lands keeps the gate verdict crisp. Release wave was queued for two runs (run-51 blocked by #743, run-54 deferred-as-focused-run); main has been green at `7772e95e` for ~9 hours through 5 push-event job runs, well past flake noise. The wave covers libpack new package (#752), libdoc partials rearchitecture (#790), libwiki/summit post-#744 restore, libsecret+libwiki security (#730), spec 800 landmark wave, and JTBD refactor (`c8a4ca3b`) plus JSDoc tightening (`43f88d7a`) which touched every package. Held packages (libmacos, outpost) excluded — same EBADPLATFORM #630 carry-forward; cutting those would 409. |
+| **Rationale** | #751 format drift was textbook mechanical lane — clearing it before approval lands keeps the gate verdict crisp. Release wave was queued for two runs (run-51 blocked by #743, run-54 deferred-as-focused-run); main has been green at `7772e95e` for ~9 hours through 5 push-event job runs, well past flake noise. The wave covers libpack new package (#752), libdoc partials rearchitecture (#790), libwiki/summit post-#744 restore, libsecret+libwiki security (#730), spec 0800 landmark wave, and JTBD refactor (`c8a4ca3b`) plus JSDoc tightening (`43f88d7a`) which touched every package. Held packages (libmacos, outpost) excluded — same EBADPLATFORM #630 carry-forward; cutting those would 409. |
 
 ### Domain Snapshot
 
@@ -401,7 +401,7 @@
 | PR | Phase | Label | Reviews | Source | Verdict |
 | -- | ----- | ----- | ------- | ------ | ------- |
 | #765 | spec | — | 0 | none | blocked: awaiting `spec:approved` |
-| #764 | impl (plan 720) | — | 0 | none | blocked: awaiting `plan:approved` |
+| #764 | impl (plan 0720) | — | 0 | none | blocked: awaiting `plan:approved` |
 | #758, #756, #751 | impl | — | 0 | none | blocked: awaiting approval |
 | #757 | (type gate `docs`) | — | 0 | n/a | blocked: type gate |
 | #750 | impl | — | 0 | none | superseded by #751 |
@@ -423,7 +423,7 @@
 ### Metrics (KATA.md § Metrics)
 
 - **Trust-check coverage:** 12/12 PRs surveyed had trust verified.
-- **Releases cut:** 43 (largest single-day wave on record — beats run-44's 37). Source: queue-buildup + spec 800 wave + JSDoc tightening across all packages.
+- **Releases cut:** 43 (largest single-day wave on record — beats run-44's 37). Source: queue-buildup + spec 0800 wave + JSDoc tightening across all packages.
 - **Mechanical fix-forward latency:** ~3 min from #751 format-fail detection to push (single-file format:fix).
 - **Approval-gate blocks:** 9 PRs unchanged from run-54 + 2 new (#765, #764).
 - **Race observation:** none this run; mechanical changes only (no merge call).

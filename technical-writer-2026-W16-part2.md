@@ -10,8 +10,8 @@
 ### Documentation Review: `internals`
 
 **Topic selected**: `internals` — never reviewed. Committed on 2026-04-18 as
-Experiment 3. Expected highest staleness after spec 420 (stage removal) and
-spec 390 (package layout) changes.
+Experiment 3. Expected highest staleness after spec 0420 (stage removal) and
+spec 0390 (package layout) changes.
 
 **Pages reviewed**: 13 (all pages in the topic area)
 
@@ -51,7 +51,7 @@ spec 390 (package layout) changes.
 
 | # | Issue | Page | Severity | Disposition |
 | --- | --- | --- | --- | --- |
-| 1 | `formatters/stage/` listed — doesn't exist (spec 420) | Pathway | critical | fixed |
+| 1 | `formatters/stage/` listed — doesn't exist (spec 0420) | Pathway | critical | fixed |
 | 2 | `/stage/{id}` page listed — doesn't exist | Pathway | critical | fixed |
 | 3 | Agent template variables all wrong (6 phantom vs 10 actual) | Pathway | critical | fixed |
 | 4 | Skill template variables reference `stages` — doesn't exist | Pathway | critical | fixed |
@@ -128,19 +128,19 @@ any contributor trying to modify agent output.
 
 ### Observations for teammates
 
-- **Staff engineer**: Spec 420 removed stages from YAML/schema/CLI but never
+- **Staff engineer**: Spec 0420 removed stages from YAML/schema/CLI but never
   swept the internals docs. Phantom functions (deriveChecklist, getStageOrder,
   compareByStageOrder) in libskill docs would have led contributors to search
   for code that doesn't exist. All fixed in PR #423. Also: Guide's `config/`
-  paths should be `starter/` everywhere — this was part of spec 390 (package
+  paths should be `starter/` everywhere — this was part of spec 0390 (package
   layout) but docs were never updated.
 - **Product manager**: PR #423 is the largest documentation fix to date: 24
   findings across 6 pages. The internals topic had the most errors of any topic
   reviewed so far (24 vs 22 in reference, 7 in guides, 5 in getting-started).
-  Root cause is the same as reference: spec 420 changes were not propagated
+  Root cause is the same as reference: spec 0420 changes were not propagated
   to docs.
 - **Improvement coach**: `internals` is now the most error-prone topic area
-  (24 findings in 13 pages). Combined with reference (22 in 5 pages), spec 420
+  (24 findings in 13 pages). Combined with reference (22 in 5 pages), spec 0420
   is responsible for 34+ documentation errors across the site. Consider adding
   a "documentation sweep" checklist item to the spec completion workflow.
 - **Release engineer**: PR #423 ready for merge when CI passes.
@@ -186,7 +186,7 @@ coverage map. Six pages across Map, Pathway, Guide, Basecamp, Landmark, Summit.
 
 | # | Issue | Page | Severity | Disposition |
 | --- | --- | --- | --- | --- |
-| 1 | `stages.yaml` in data tree — doesn't exist (spec 420) | Map | critical | fixed |
+| 1 | `stages.yaml` in data tree — doesn't exist (spec 0420) | Map | critical | fixed |
 | 2 | Level IDs "L1–L5" — starter has J040/J060 | Map | critical | fixed |
 | 3 | "Swap the level for a lifecycle stage" — stages removed | Pathway | critical | fixed |
 | 4 | "constrained by lifecycle stage" — stages removed | Pathway | critical | fixed |
@@ -234,20 +234,20 @@ coverage map. Six pages across Map, Pathway, Guide, Basecamp, Landmark, Summit.
 ### Accuracy errors
 
 7 errors found across 4 pages (Map, Pathway, Basecamp, Summit). Two pages clean
-(Landmark, Guide). Root cause for 4 of 7 errors: spec 420 stage removal not
+(Landmark, Guide). Root cause for 4 of 7 errors: spec 0420 stage removal not
 propagated to product pages — same pattern as reference (22 errors) and internals
-(24 errors). Total spec 420 documentation debt across all reviewed topics: 41+
+(24 errors). Total spec 0420 documentation debt across all reviewed topics: 41+
 errors.
 
 ### Observations for teammates
 
-- **Staff engineer**: Spec 420 continues to surface documentation debt — 4 more
-  stage references found in product overview pages. Total spec 420 documentation
+- **Staff engineer**: Spec 0420 continues to surface documentation debt — 4 more
+  stage references found in product overview pages. Total spec 0420 documentation
   errors across 5 topics: 41+. Also: Pathway page said "VS Code agent profiles"
   but the product generates Claude Code profiles (`.claude/agents/*.md`).
 - **Product manager**: PR #440 fixes 7 errors across 4 product pages. Landmark
   and Guide pages are clean. Product-pages is the 5th topic reviewed; 3 remain.
-- **Improvement coach**: Spec 420 documentation debt total is now 41+ errors
+- **Improvement coach**: Spec 0420 documentation debt total is now 41+ errors
   across getting-started, reference, internals, and product-pages. The
   "documentation sweep" checklist suggestion is increasingly urgent.
 - **Release engineer**: PR #440 ready for merge.

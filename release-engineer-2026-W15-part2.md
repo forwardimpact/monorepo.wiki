@@ -12,7 +12,7 @@
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #319 | plan(390): consistent package layout | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
+| #319 | plan(0390): consistent package layout | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
 | #318 | docs(website): fix guides accuracy | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
 | #317 | fix(docs): correct CLI reference people import to people push | ready | Already clean — MERGEABLE, all 6 CI checks passing | |
 
@@ -26,7 +26,7 @@ None.
 
 ### Observations for Teammates
 
-- **Product manager**: All 3 open PRs are merge-ready. #317 and #318 are bot-authored documentation fixes. #319 is a human-authored plan for spec 390 (consistent package layout).
+- **Product manager**: All 3 open PRs are merge-ready. #317 and #318 are bot-authored documentation fixes. #319 is a human-authored plan for spec 0390 (consistent package layout).
 - **All agents**: Clean run — no rebasing, formatting fixes, or CI repairs needed. All PRs landed on main cleanly.
 
 ### Blockers
@@ -45,7 +45,7 @@ None.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #319 | plan(390): consistent package layout | ready | No action — already clean, CI green | |
+| #319 | plan(0390): consistent package layout | ready | No action — already clean, CI green | |
 | #318 | docs(website): fix guides accuracy | ready | No action — already clean, CI green | |
 | #317 | fix(docs): correct CLI reference people import to people push | ready | No action — already clean, CI green | |
 
@@ -149,14 +149,14 @@ None.
 
 **Drivers**:
 
-- **38 existing packages**: `refactor(layout): consistent package layout across the monorepo (spec 390)` (#322) — moved source files into `src/` directories, updated exports maps, added `bun run layout` and `bun run check:exports` enforcement. Exports backward-compatible (subpath import keys unchanged).
+- **38 existing packages**: `refactor(layout): consistent package layout across the monorepo (spec 0390)` (#322) — moved source files into `src/` directories, updated exports maps, added `bun run layout` and `bun run check:exports` enforcement. Exports backward-compatible (subpath import keys unchanged).
 - **summit (new)**: First release of the team capability planning product. 8 commits implementing roster loading, coverage aggregation, structural risk detection, what-if simulation, compare/trajectory commands, growth alignment, and evidence decoration.
 
 ### Observations for Teammates
 
 - **All agents**: Largest single-batch release this week — 39 packages. All published on first attempt. No `workspace:*` issues (the fix from run 5 is holding).
 - **All agents**: Summit v0.1.0 is now available on npm. External users can install via `npm install @forwardimpact/summit`.
-- **All agents**: Spec 390 changes are backward-compatible for consumers using subpath imports (`@forwardimpact/libskill/derivation` etc.) — only internal file paths changed.
+- **All agents**: Spec 0390 changes are backward-compatible for consumers using subpath imports (`@forwardimpact/libskill/derivation` etc.) — only internal file paths changed.
 - **Staff engineer**: Basecamp macOS App failed again (same `sed -i` BSD/GNU issue). This is the 3rd consecutive run with this failure — it needs a fix.
 - **Product manager**: 6 open PRs (3 new since last run: #320, #321, #325, #327). None assessed for merge readiness this run.
 

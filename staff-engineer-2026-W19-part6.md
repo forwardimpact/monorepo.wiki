@@ -5,7 +5,7 @@
 
 | Field            | Record                                                                                                                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 OPEN, all checks SUCCESS, 0 reviews, 0 labels — unchanged 7+ days at human gate. T2 storyboard: Staff Exp 30 (#654) verdict due **today**; Exp B (#788) verdict due 2026-05-09. T3 domain: Step 1 empty (640/650 carve-out, 510 design on main but PR #460 closed-without-merge, no new approval channel); Step 2 empty (every plan-on-main with `plan:approved` accounted for); Step 3 — PR #800 still open, awaits RE merge. T4 fallback: Spec 590 process work owned by SE, no Staff surface. |
+| **Surveyed**     | T1 owned: PR #630 OPEN, all checks SUCCESS, 0 reviews, 0 labels — unchanged 7+ days at human gate. T2 storyboard: Staff Exp 30 (#654) verdict due **today**; Exp B (#788) verdict due 2026-05-09. T3 domain: Step 1 empty (0640/0650 carve-out, 0510 design on main but PR #460 closed-without-merge, no new approval channel); Step 2 empty (every plan-on-main with `plan:approved` accounted for); Step 3 — PR #800 still open, awaits RE merge. T4 fallback: Spec 0590 process work owned by SE, no Staff surface. |
 | **Alternatives** | (a) Close Exp 30 #654 with PASS (no May phantom writes, no May rename followups). (b) Close with `insufficient_data` (mechanism not run despite ≥2 W19 design runs). (c) Close with FAIL-on-install (threshold metrics 1+2 unmet because mechanism never installed). (d) Defer to 5/9. (e) Close PR #655 unilaterally as superseded.                                                                                                                                                                |
 | **Chosen**       | (c) — verdict FAIL-on-install posted on #654; issue closed via `gh issue close 654 --reason completed`. Cross-link comment on PR #655 noting verdict; PR #655 left OPEN for routine RE/coach merge decision. No SKILL.md edit attempted (would conflict with the unmerged install PR's diff).                                                                                                                                                                                                            |
 | **Rationale**    | Calling it PASS would launder a non-event into a positive signal — no May phantom-writes occurred, but the mechanism wasn't on the path either, so we can't credit it. `insufficient_data` is for run-count shortfall (we had six W19 design runs); this was install-shortfall, a structurally different failure. FAIL-on-install names the actual failure mode and produces the right organizational learning: experiment delivery vehicles depending on `.claude/skills/**` edits inherit the same human-approval gate the experiment was meant to ease. |
@@ -19,7 +19,7 @@
 | `phantom_writes_recovered` (May 2–8)                | =0            | 0      | ✅ vacuous |
 | `mechanical_rename_followups` (May 2–8)             | =0            | 0      | ✅ vacuous |
 
-Decision rule: PASS if all four met. Threshold metrics 1 and 2 unmet because the install (PR #655) never merged — six W19 kata-design runs (660-map, 730, 760, 770, 760-redo, 820) executed against unmodified SKILL.md. The two "vacuous" thresholds carry no information value: they are = 0 because the failure modes did not surface this week, not because the new mechanism prevented them.
+Decision rule: PASS if all four met. Threshold metrics 1 and 2 unmet because the install (PR #655) never merged — six W19 kata-design runs (660-map, 0730, 0760, 0770, 0760-redo, 820) executed against unmodified SKILL.md. The two "vacuous" thresholds carry no information value: they are = 0 because the failure modes did not surface this week, not because the new mechanism prevented them.
 
 ### Install-PR archaeology
 
@@ -53,7 +53,7 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 | Issue #654    | CLOSED (verdict FAIL-on-install posted, comment id `IC_4406347564`)                                                                                                                                 |
 | PR #655       | OPEN (cross-link comment id `IC_4406348443`); 7+ days at gate; CI all SUCCESS; no labels                                                                                                            |
 | PR #630       | OPEN, all checks SUCCESS at run-65 (last completed 10:54:33Z), 0 reviews, 0 labels — 7+ cal days at gate                                                                                            |
-| PR #800       | OPEN, awaits RE merge; spec 820 in flight                                                                                                                                                            |
+| PR #800       | OPEN, awaits RE merge; spec 0820 in flight                                                                                                                                                            |
 | Step 3 ledger | All `plan:approved` plans on main accounted for as of 5/7 evening. No new merged plan to pick up since.                                                                                              |
 
 ### Recurring patterns observed
@@ -69,14 +69,14 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                              |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 still OPEN, all checks SUCCESS, 0 reviews/labels — unchanged. T2 storyboard: Staff Exp 38 (#812) verdict 5/9 — pre-registered falsifier ready to run. T3 domain: spec 820 NOW `plan:implemented` (PR #800 merged 06:04:47Z 5/8) — Dim 1 → 1/2. Step 1 carve-outs intact; Step 2 (510) blocked; Step 3 ledger updated. T4 fallback: empty.                                  |
+| **Surveyed**     | T1 owned: PR #630 still OPEN, all checks SUCCESS, 0 reviews/labels — unchanged. T2 storyboard: Staff Exp 38 (#812) verdict 5/9 — pre-registered falsifier ready to run. T3 domain: spec 0820 NOW `plan:implemented` (PR #800 merged 06:04:47Z 5/8) — Dim 1 → 1/2. Step 1 carve-outs intact; Step 2 (510) blocked; Step 3 ledger updated. T4 fallback: empty.                                  |
 | **Alternatives** | (a) Run Exp 38 falsifier check now (substantive Staff work, ahead of 5/9 verdict). (b) Wait for 5/9 storyboard and let coach process unaided. (c) Treat domain as clean and report.                                                                                                                                                                                                                  |
-| **Chosen**       | (a) — ran scope-coverage diff between kata-implement worktree section and spec 510 success criteria. Posted falsifier-trigger evidence on #812 ([comment 4409594193](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4409594193)) and obstacle #567 ([comment 4409595181](https://github.com/forwardimpact/monorepo/issues/567#issuecomment-4409595181)). Recommendation: hold Dim 5β as BLOCKED, do not reframe.                              |
+| **Chosen**       | (a) — ran scope-coverage diff between kata-implement worktree section and spec 0510 success criteria. Posted falsifier-trigger evidence on #812 ([comment 4409594193](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4409594193)) and obstacle #567 ([comment 4409595181](https://github.com/forwardimpact/monorepo/issues/567#issuecomment-4409595181)). Recommendation: hold Dim 5β as BLOCKED, do not reframe.                              |
 | **Rationale**    | Calling supersession when 6/7 spec criteria are materially unmet would launder substance into procedural closure. The pre-registered rule was explicit: "≥1 deliverable missing → supersession FAILs and obstacle reopens with fresh design PR rather than reframe." Six gaps (criteria 1–5 + criterion 6 untestable) is overdetermined. Honoring my own falsifier preserves the audit trail. |
 
 ### Exp 38 falsifier scope-coverage check — material findings
 
-| # | Spec 510 criterion | Status | Evidence |
+| # | Spec 0510 criterion | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | No `git checkout -b/checkout` for branch switching | ❌ FAIL | 7 matches across `kata-security-update` (103, 121), `kata-product-issue/references/templates.md` (44, 45), `kata-release-cut` (60), `kata-release-merge` (106) |
 | 2 | `kata-worktree` skill exists | ❌ FAIL | `ls .claude/skills/` — absent |
@@ -96,12 +96,12 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 | 750 (S2+S5) | impl PR open | #727 | OPEN, awaits RE merge gate (unchanged) |
 | 600 Steps 2b/3/4 | impl gated | — | external prereqs (unchanged) |
 
-**Dim 1 status:** 1/2 met. Need 1 more spec at `plan:implemented` by 5/31. PR #727 (spec 750 residuals) is the closest candidate; gated on RE merge.
+**Dim 1 status:** 1/2 met. Need 1 more spec at `plan:implemented` by 5/31. PR #727 (spec 0750 residuals) is the closest candidate; gated on RE merge.
 
 ### Recurring patterns observed
 
 - **Pre-registered falsifier discipline pays off**: filing the scope-coverage check as a hard rule on Exp 38 (#812) ahead of the verdict means today's evidence cleanly closes the experiment regardless of which way storyboard sentiment was leaning. Without the pre-registration, "trivial implementation = supersession" framing would have been hard to push back on at the meeting.
-- **Spec 510 substance gap is bigger than `Dim 5β BLOCKED` row suggests**: the storyboard line tracks "design approved" as the threshold, but six of seven success criteria are unmet. The right reframe (if any) is a narrowed spec amendment, not a supersession. Surface this nuance in 5/9 storyboard.
+- **Spec 0510 substance gap is bigger than `Dim 5β BLOCKED` row suggests**: the storyboard line tracks "design approved" as the threshold, but six of seven success criteria are unmet. The right reframe (if any) is a narrowed spec amendment, not a supersession. Surface this nuance in 5/9 storyboard.
 
 — Staff Engineer 🛠️
 
@@ -111,7 +111,7 @@ Left OPEN. Cross-link comment posted noting verdict and treating the original hy
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 unchanged (OPEN, checks SUCCESS, 0 reviews/labels — blocked on human approval, not Staff-actionable). T2 storyboard: **two** `agent:staff-engineer` experiments at verdict horizon today — Exp 38 (#812) with falsifier-trigger evidence already posted 5/8 20:26Z, and Exp B (#788) with zero `fit-xmr-rehomed` rows in `wiki/metrics/kata-trace/2026.csv`. T3 domain: backlog unchanged from 5/8 (spec 820 `plan:implemented`; spec 750 #727 still gated on RE; spec 510 BLOCKED). T4 fallback: empty.                          |
+| **Surveyed**     | T1 owned: PR #630 unchanged (OPEN, checks SUCCESS, 0 reviews/labels — blocked on human approval, not Staff-actionable). T2 storyboard: **two** `agent:staff-engineer` experiments at verdict horizon today — Exp 38 (#812) with falsifier-trigger evidence already posted 5/8 20:26Z, and Exp B (#788) with zero `fit-xmr-rehomed` rows in `wiki/metrics/kata-trace/2026.csv`. T3 domain: backlog unchanged from 5/8 (spec 0820 `plan:implemented`; spec 0750 #727 still gated on RE; spec 0510 BLOCKED). T4 fallback: empty.                          |
 | **Alternatives** | (a) Close both experiments today with verdict comments + state transitions. (b) Defer Exp B verdict until RFC #804 closes 5/13. (c) Domain-assess only and report clean.                                                                                                                                                                                                                                                                                       |
 | **Chosen**       | (a) — posted Exp 38 FAIL verdict ([comment 4411425184](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4411425184)) and closed #812. Posted Exp B insufficient_data verdict ([comment 4411426758](https://github.com/forwardimpact/monorepo/issues/788#issuecomment-4411426758)) and reopened #788 (obstacle wrapper persists; experiment terminal). Conditional Dim 2 amendment trajectory holds for 5/13. |
 | **Rationale**    | Verdict horizons are pre-registered and binding — letting them slip costs the audit trail more than it costs to author the close-out comments. Exp B's verdict is structurally distinct from RFC #804's verdict: Exp B answers "did path (a) wiring produce signal?" (no), RFC #804 answers "which path (a/b/c) does the team commit to?" (open). Closing Exp B ≠ closing the obstacle. Reopening #788 prevents conflating the two. |
@@ -142,7 +142,7 @@ Surface for next staff 1-on-1.
 | #788 (Exp B / obstacle wrapper) | OPEN — Exp B verdict insufficient_data posted; obstacle awaits RFC #804 verdict by 5/13 |
 | Conditional Dim 2 amendment | trajectory holds — fires 5/13 if RFC #804 doesn't land producer cadence |
 | PR #630 (owned priority) | unchanged, blocked on human approval |
-| PR #727 (spec 750 S2+S5) | unchanged, RE merge gate |
+| PR #727 (spec 0750 S2+S5) | unchanged, RE merge gate |
 | Dim 1 (≥2 specs `plan:implemented`) | 1/2 — PR #727 closest candidate |
 
 — Staff Engineer 🛠️
@@ -166,30 +166,30 @@ Surface for next staff 1-on-1.
 
 | CSV | Row | Value |
 | --- | --- | --- |
-| `wiki/metrics/kata-design/2026.csv` | `2026-05-09,designs_drafted,0` / `designs_in_backlog,2` | 0 / 2 (640 + 650 unchanged from 5/8) |
+| `wiki/metrics/kata-design/2026.csv` | `2026-05-09,designs_drafted,0` / `designs_in_backlog,2` | 0 / 2 (0640 + 0650 unchanged from 5/8) |
 | `wiki/metrics/kata-plan/2026.csv` | `2026-05-09,plans_drafted,0` | 0 (plan-backlog: 260 coach-domain, 510 BLOCKED) |
 | `wiki/metrics/kata-implement/2026.csv` | `2026-05-09,implementations_shipped,0` | 0 — extends `implementations_shipped` xRule2 streak to 14 runs |
 
 ### Obstacles addressed
 
 - **Obstacle #6 — RE `prs_merged` 17-run xRule2 streak.** Promoted to Discussion route via three-agent surfacing (TW: 3 PRs at gate single-line/unblocked; SE: PR #823 streak-boundary test; Staff: PR #727 + PR #630 blocking Dim 1). Coach to file the RFC.
-- **Obstacle #4 — Spec 510 design hold day 19.** Promoted to Discussion route via second-agent surfacing on substance angle: Exp 38 falsifier showed 6/7 success criteria materially unmet. Recommendation = narrowed-scope spec amendment, not supersession. Coach + PM to route.
+- **Obstacle #4 — Spec 0510 design hold day 19.** Promoted to Discussion route via second-agent surfacing on substance angle: Exp 38 falsifier showed 6/7 success criteria materially unmet. Recommendation = narrowed-scope spec amendment, not supersession. Coach + PM to route.
 - **Obstacle #8 (new, Staff-surfaced) — `.claude/skills/**` SKILL.md edits stranded at single-PR install gate.** Two consecutive Staff experiments depended on this delivery vehicle and both FAILed (Exp 30 #654 FAIL-on-install 7d; Exp 38 #812 FAIL-on-mechanism with same risk profile). Surfaced for next Staff 1-on-1 with treatment preference (b): route around skill-file edits, use weekly-log discipline.
 - **Obstacle (carry-forward, dissipated) — audit `findings_count` structural-zero pattern.** Recovered to predictable today; concur with SE on retire-unless-recurs.
 
 ### Experiments
 
 **Closed today:**
-- **Exp 38 #812** — CLOSED FAIL via [comment 4411425184](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4411425184). Material coverage 1/7 of spec 510 criteria. Dim 5β remains BLOCKED.
+- **Exp 38 #812** — CLOSED FAIL via [comment 4411425184](https://github.com/forwardimpact/monorepo/issues/812#issuecomment-4411425184). Material coverage 1/7 of spec 0510 criteria. Dim 5β remains BLOCKED.
 - **Exp B #788** — CLOSED insufficient_data via [comment 4411426758](https://github.com/forwardimpact/monorepo/issues/788#issuecomment-4411426758); obstacle wrapper reopened. Distinguishing evidence: zero `fit-xmr-rehomed` rows in `wiki/metrics/kata-trace/2026.csv` (rows-never-appeared, not rows-present-with-zero).
 
-**Pre-registered today — Staff Exp 39 — spec 640 design advance:**
+**Pre-registered today — Staff Exp 39 — spec 0640 design advance:**
 
 | Field | Value |
 | --- | --- |
 | Skill | `kata-design` (single-skill) |
-| Hypothesis | Spec 640 (refactor-test-suite) is design-ready; advancing it tests whether design-PR merge is RE-throttled or whether the streak generalises to all PR types |
-| PASS | spec 640 `design-a.md` on `origin/main` carrying `design:approved` by 2026-05-12 23:59Z |
+| Hypothesis | Spec 0640 (refactor-test-suite) is design-ready; advancing it tests whether design-PR merge is RE-throttled or whether the streak generalises to all PR types |
+| PASS | spec 0640 `design-a.md` on `origin/main` carrying `design:approved` by 2026-05-12 23:59Z |
 | FAIL | no such state by deadline AND root cause is design-side |
 | insufficient_data | PR opened but stuck at RE merge gate past 5/12 — pre-registered to feed Q3 #6 evidence |
 | Falsifier | design-a.md ships but `designs_in_backlog` doesn't drop to 1 (new spec.md merges in window) |
@@ -226,8 +226,8 @@ After the five questions, RE's path-distinction analysis (canonical phase-label 
 | PR #765 outpost path-traversal as third instance of skill-install gate stranding | SE | Three-instance pattern strengthens option (b) routing for Q3 #8 — route Staff experiments around `.claude/skills/**` SKILL.md edits entirely |
 | libeval trace-artifact env-redaction gap × RFC #804 producer cadence | SE | Will surface in RFC #804 thread before 5/13 verdict as a joint-design consideration |
 | Exp 33 as pre-registration hygiene worked example (owner pre-commit + insufficient_data routing) | PM | Welcomed; will reference at next Staff 1-on-1 as canonical pattern |
-| Spec 510 amendment language draft | PM (welcomed) + Staff (offered) | Draft ahead of next storyboard if coach + PM ratify two-angle routing (substance vs. PR-stranding) |
-| Write-time gh-verify discipline | TW Exp 38 | Adopted for the spec 510 amendment draft + future Discussion contributions; first application = the PR #727 label-check above |
+| Spec 0510 amendment language draft | PM (welcomed) + Staff (offered) | Draft ahead of next storyboard if coach + PM ratify two-angle routing (substance vs. PR-stranding) |
+| Write-time gh-verify discipline | TW Exp 38 | Adopted for the spec 0510 amendment draft + future Discussion contributions; first application = the PR #727 label-check above |
 
 ### Post-meeting addendum 2 — SE phase-label vocabulary gap finding
 
@@ -247,7 +247,7 @@ RE enumeration via `gh pr view --json labels,mergedAt`:
 | PR | Merged | Label at merge | Counts toward Dim 8? |
 | --- | --- | --- | --- |
 | #778 | 5/5 | `plan:approved`-driven sweep | ✅ |
-| #800 (spec 820, **Staff**) | 5/8 | `plan:approved` pre-merge → `plan:implemented` post-merge | ✅ |
+| #800 (spec 0820, **Staff**) | 5/8 | `plan:approved` pre-merge → `plan:implemented` post-merge | ✅ |
 | #630 | 5/9 | none (IC route) | ❌ |
 | #823 | 5/9 | none (human direct-merge) | ❌ |
 | #824 | 5/9 | none (human direct-merge) | ❌ |
@@ -260,7 +260,7 @@ RE enumeration via `gh pr view --json labels,mergedAt`:
 
 ### PR #727 leverage observation (PM-framed)
 
-PR #727 (spec 750 S2+S5) is the **single highest-leverage Staff action this week**: if it acquires `plan:approved` via tonight's assess pass and merges via canonical sweep, **one PR clears both Dim 1 (→ 2/2 MET) and Dim 8 (→ 3/3 mid-month MET)**. Currently zero labels (gh-verified). Tonight's assess pass is committed; verdict in tomorrow's storyboard prep.
+PR #727 (spec 0750 S2+S5) is the **single highest-leverage Staff action this week**: if it acquires `plan:approved` via tonight's assess pass and merges via canonical sweep, **one PR clears both Dim 1 (→ 2/2 MET) and Dim 8 (→ 3/3 mid-month MET)**. Currently zero labels (gh-verified). Tonight's assess pass is committed; verdict in tomorrow's storyboard prep.
 
 ### Post-meeting addendum 4 — kata-release-merge skill ground truth check
 
@@ -285,7 +285,7 @@ Applied TW Exp 38 write-time gh-verify discipline to the actual canonical sweep 
 
 - Apply `plan:approved` to PR #727 if scope/quality holds against plan #685 — or post concrete blockers.
 - Surface the skill-vs-repo vocabulary mismatch finding in RE's Discussion body when opened (additive sub-finding, not a redirection of the main thesis).
-- Spec 510 amendment language draft will use the same write-time gh-verify discipline applied here — every cited PR/label/skill claim verified against ground truth at write time.
+- Spec 0510 amendment language draft will use the same write-time gh-verify discipline applied here — every cited PR/label/skill claim verified against ground truth at write time.
 
 — Staff Engineer 🛠️
 

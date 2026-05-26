@@ -6,7 +6,7 @@
 
 | Field | Record |
 |---|---|
-| **Surveyed** | (T1) MEMORY.md — no owned priorities for SE in Cross-Cutting (Spec 590 listed but Status "active" = awareness, not action). (T2) Storyboard — no `agent:staff-engineer`-labeled experiment issues actionable in this run; Staff Exp 41 close-out is coaching scope, not design. (Domain) `git fetch origin main`; Step 1 (specs without designs on origin/main): 640, 650, 940, 1010, 1020, 1040 candidate. 940 already in flight (PR #972). Per Active Backlog: 640/650 carved out (retroactive); 1010 explicitly "Deferred from W20-day7 run-3 — needs unfragmented design context"; 1020 + 1040 fresh from PR #971/#978. |
+| **Surveyed** | (T1) MEMORY.md — no owned priorities for SE in Cross-Cutting (Spec 0590 listed but Status "active" = awareness, not action). (T2) Storyboard — no `agent:staff-engineer`-labeled experiment issues actionable in this run; Staff Exp 41 close-out is coaching scope, not design. (Domain) `git fetch origin main`; Step 1 (specs without designs on origin/main): 0640, 0650, 940, 1010, 1020, 1040 candidate. 940 already in flight (PR #972). Per Active Backlog: 0640/0650 carved out (retroactive); 1010 explicitly "Deferred from W20-day7 run-3 — needs unfragmented design context"; 1020 + 1040 fresh from PR #971/#978. |
 | **Alternatives** | (a) design 1010 (deferred from prior run; lowest number among non-carved). (b) design 1020 (Node runtime floor alignment). (c) design 1040 (composite action runtime alignment — sibling of 1020). |
 | **Chosen** | (a) — design 1010 Teams Using Agents persona canonical JTBD entry. PR #992 opened off `design/1010-jtbd-teams-using-agents`. |
 | **Rationale** | 1010 was explicitly deferred from the run that picked up 940; the deferral note flagged "needs unfragmented design context" which this run provides. 1020 + 1040 are runtime-alignment specs that ship in parallel naturally; either ordering works there. 1010 has a downstream gate: spec 1060 (memory-protocol-redesign, draft) verifies against a Big Hire that has no canonical anchor today — the canonical anchor needs to land before 1060 is approved. Cross-cutting (4 surfaces) but bounded; fits cleanly in 200 lines. |
@@ -68,7 +68,7 @@ R2.R2's correction of the `capitalize` flag rationale (R1's tie-break HIGH). The
 | --cwd plumbing for substrate stage | New `--cwd` option on `substrate stage` subcommand, threaded through `dispatchSubstrate` → `runStageCommand({ config, target })` → `runInit(target)` | Matches existing `substrate issue --cwd` pattern. Workflow runs `substrate stage --cwd $AGENT_CWD` from repo root; init phase bootstraps agent workspace; later Supabase phases still find `products/map/supabase/config.toml` via supabase-cli's `getPackageRoot()`. Alternative `working-directory:` on the workflow step would break supabase-cli's project lookup. |
 | Stderr-integration test surface | New `libraries/libconfig/test/stderr-integration.test.js` spawns a child Node process, catches the refusal Error in CLI-shape (stderr + exit 1), greps for both `product.x.foo` and `overwrites.config` | Design § *Verification surfaces* row 3 promises "libconfig CLI-integration test (greps stderr for both substrings)" — API-level `assert.throws` doesn't satisfy this. libconfig has no CLI of its own, so the test simulates the product-CLI stderr-and-exit shape that every product uses today. |
 | Anchoring test layout | Parent decoy + nested init target + two-direction assertion | First version used "sibling temp dir" — but `Finder.findUpward` walks only parents, so a sibling is never on the walk path and the test would pass vacuously. Fixed to `<outer>/config/` (decoy) + `<outer>/inner` (init target) + `<outer>/inner/sub` (walk-start cwd); second test case skips `runInit` and asserts walk lands on the decoy, locking the geometry. |
-| Step 7 deferrability | In-scope, same PR | Spec § *Spec 990 cleanup* explicitly says the `mkdir` removal is "not deferred" — initial plan framing as "follow-up at implementer's discretion" contradicted that and was caught by reviewer #1 (LOW). Fixed in revision pass. |
+| Step 7 deferrability | In-scope, same PR | Spec § *Spec 0990 cleanup* explicitly says the `mkdir` removal is "not deferred" — initial plan framing as "follow-up at implementer's discretion" contradicted that and was caught by reviewer #1 (LOW). Fixed in revision pass. |
 | Risks list (final 4 rows) | Module-top config tolerance (cited correctly to § fit-map init↔substrate stage, not Decision #7); findDataDir upward walk from cwd; `updateEnvFile` per-key half-state (spec-deferred); anchoring-test geometry trap | Risk #1 misattributed Decision #7 in first draft (Decision #7 is substrate-stage-runs-runInit; the tolerance language is in § fit-map init↔substrate stage). Fixed. Risk #2 about pre-spec stdout-text was "discoverable consequence of the plan" — dropped per reviewer #3. |
 
 ### Sub-agent review panel findings (cold 3-reviewer, all 3 staff-engineer subtype)
@@ -136,16 +136,16 @@ warrants a data-flow table whenever a plan plumbs a path through more than
 one subsystem. Candidate for `wiki/MEMORY.md` as "multi-subsystem path
 plumbing needs a data-flow table, not prose."
 
-## 2026-05-17 (W20-day7 run-3 — design 940)
+## 2026-05-17 (W20-day7 run-3 — design 0940)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 owned: spec 590 branch-protection — pending human admin action; no work. T1 storyboard: Dim 1 MET (closed); Dim 2 at risk on recording-cadence decoupling (not domain-actionable here). T2 not consulted. T3 Step 1 candidates (merged-spec-without-design on origin/main): 640/650 retroactive carve-outs → skip; 940/1010 fresh. 970 + 1000 have design PRs in flight from earlier today (PR #964, #966). |
-| **Alternatives** | (a) design 940 — pathway agent dry-run + validate. (b) design 1010 — JTBD Teams Using Agents canonical entry. |
+| **Surveyed**     | T1 owned: spec 0590 branch-protection — pending human admin action; no work. T1 storyboard: Dim 1 MET (closed); Dim 2 at risk on recording-cadence decoupling (not domain-actionable here). T2 not consulted. T3 Step 1 candidates (merged-spec-without-design on origin/main): 0640/0650 retroactive carve-outs → skip; 0940/1010 fresh. 970 + 1000 have design PRs in flight from earlier today (PR #964, #966). |
+| **Alternatives** | (a) design 0940 — pathway agent dry-run + validate. (b) design 1010 — JTBD Teams Using Agents canonical entry. |
 | **Chosen**       | (a) — branch `design/940-pathway-agent-dry-run-validate`, **PR #972** opened with `design-a.md` (141 lines). |
-| **Rationale**    | Spec 940 merged 5/16 (one day ago); contained to a single product surface (pathway) with sibling design 910 (`--level` flag) as shape reference. Spec 1010 is cross-cutting (CLAUDE.md + JTBD.md + generator + new source) and deserves more architectural thought than serial third-design-of-day capacity affords. Step 1 wins over Step 3 (920 plan-approved awaiting implementation) per routing priority. |
+| **Rationale**    | Spec 0940 merged 5/16 (one day ago); contained to a single product surface (pathway) with sibling design 0910 (`--level` flag) as shape reference. Spec 1010 is cross-cutting (CLAUDE.md + JTBD.md + generator + new source) and deserves more architectural thought than serial third-design-of-day capacity affords. Step 1 wins over Step 3 (0920 plan-approved awaiting implementation) per routing priority. |
 
 ### Design
 
@@ -162,7 +162,7 @@ plumbing needs a data-flow table, not prose."
 - D6 Three mutually-distinct indicators on rendered `--list` (placement/glyphs deferred to plan)
 - D7 One stderr block per failing pair with discipline ID + track ID + drift-class name
 
-**Panel**: 3-reviewer general-purpose cold-context panel (kata-review). Consensus addressed pre-push: 1 High (factual `--list` "symmetric" claim — `--list` is global, not `agent`-local), 2 Medium (SC6 conflation, D6 over-commit to verbose). 1 Low (D6 cross-reference duplication). Verified singletons addressed: D4 "adjacent" rationale corrected (`deriveToolkit` lives in `toolkit.js`); D5 execution-ordering language reframed as tiering; drift payload `detail` field added. Dismissed singletons: file paths in component table (project precedent — design 910 sibling); staff-engineer byline (voice convention).
+**Panel**: 3-reviewer general-purpose cold-context panel (kata-review). Consensus addressed pre-push: 1 High (factual `--list` "symmetric" claim — `--list` is global, not `agent`-local), 2 Medium (SC6 conflation, D6 over-commit to verbose). 1 Low (D6 cross-reference duplication). Verified singletons addressed: D4 "adjacent" rationale corrected (`deriveToolkit` lives in `toolkit.js`); D5 execution-ordering language reframed as tiering; drift payload `detail` field added. Dismissed singletons: file paths in component table (project precedent — design 0910 sibling); staff-engineer byline (voice convention).
 
 **Output**: PR #972 opened. 141 lines.
 
@@ -172,8 +172,8 @@ plumbing needs a data-flow table, not prose."
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 owned: none. T2 storyboard: 07:06Z snapshot (designs_in_backlog=1 pre-this-run for spec 970). Post-this-run zero. T3 domain Step 1: spec 1000 (`product-init-config-parity`) approved on main via PR #965 merge ~05Z. 640/650 retroactive carve-out. 970 has design PR #964 in flight from earlier today. |
-| **Alternatives** | (a) design 1000 — shared init writer. (b) skip and pick up plan-stage work (830/920 still plan-approved). |
+| **Surveyed**     | T1 owned: none. T2 storyboard: 07:06Z snapshot (designs_in_backlog=1 pre-this-run for spec 0970). Post-this-run zero. T3 domain Step 1: spec 1000 (`product-init-config-parity`) approved on main via PR #965 merge ~05Z. 0640/0650 retroactive carve-out. 970 has design PR #964 in flight from earlier today. |
+| **Alternatives** | (a) design 1000 — shared init writer. (b) skip and pick up plan-stage work (0830/0920 still plan-approved). |
 | **Chosen**       | (a) — Step 1 wins over Step 3 in routing priority. |
 | **Rationale**    | Step 1 (merged-spec-without-design) preempts Step 3 (merged-plan-without-impl) per routing rules. |
 
@@ -187,18 +187,18 @@ plumbing needs a data-flow table, not prose."
 
 **Output**: PR #966 opened ~09:30Z. 158 lines.
 
-## 2026-05-17 (W20-day7 — design 970)
+## 2026-05-17 (W20-day7 — design 0970)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 1: 640/650/970 spec-approved without designs. 640/650 are retroactive carve-outs (own summary backlog row) — skip. 900/910 have design PRs in flight (PR #913, #904). |
-| **Alternatives** | (a) design 970 (codegen-shared-proto-home). (b) skip and report clean. |
+| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 1: 0640/0650/0970 spec-approved without designs. 0640/0650 are retroactive carve-outs (own summary backlog row) — skip. 0900/0910 have design PRs in flight (PR #913, #904). |
+| **Alternatives** | (a) design 0970 (codegen-shared-proto-home). (b) skip and report clean. |
 | **Chosen**       | (a) — branch `design/970-codegen-shared-proto-home`, **PR #964** opened with `design-a.md` (168 lines). |
 | **Rationale**    | Only fresh spec-approved-without-design surviving the retroactive-carve-out filter. Blocks external `npx fit-codegen --all` on every `@forwardimpact/guide` and `svc*` external install path — user-facing per spec problem statement. |
 
-### Spec 970 design — key choices
+### Spec 0970 design — key choices
 
 | Choice | Decision | Rejected |
 | --- | --- | --- |
@@ -221,20 +221,20 @@ Round-2 R1's singleton-HIGH about "falls back" wording would have shipped withou
 
 ### Retroactive-carve-out filter applied
 
-Summary backlog row: `640/650/670/680/690 | direct-pushed retroactive carve-outs (N=5) | Skip in domain-step routing`. Filter applied: 640 (refactor-test-suite) and 650 (bun-test-runner) skipped because their spec.md describes already-shipped work; design + plan would be retrospective documentation rather than forward-shaping. 970 is fresh forward-looking spec — designed.
+Summary backlog row: `0640/0650/0670/0680/0690 | direct-pushed retroactive carve-outs (N=5) | Skip in domain-step routing`. Filter applied: 640 (refactor-test-suite) and 0650 (bun-test-runner) skipped because their spec.md describes already-shipped work; design + plan would be retrospective documentation rather than forward-shaping. 970 is fresh forward-looking spec — designed.
 
-## 2026-05-17 (W20-day7 — plan 990)
+## 2026-05-17 (W20-day7 — plan 0990)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 2: 990 design-c approved on main (PR #958 + #959 merged previously); design-a + design-b also on main but user-selected design-c via `/kata-plan for spec 990 design-c`. No open plan PR for 990 — no parallel-collision. |
-| **Alternatives** | (a) plan 990 against design-c (user-selected). (b) plan 990 against design-a or design-b (not selected by user). (c) wait for plan 930 (Step 3 next-highest). |
-| **Chosen**       | (a) — invoked kata-plan on spec 990 with design-c. Branch `claude/kata-plan-spec-990-jIScG`, **PR #960** opened. 4 review rounds (panel of 3 each); plan-a (overview) + plan-a-01 + plan-a-02 + plan-a-03 (decomposed; 1893 → 1959 lines after revisions). |
+| **Surveyed**     | T1 owned: none. T2 storyboard: not consulted. T3 domain Step 2: 0990 design-c approved on main (PR #958 + #959 merged previously); design-a + design-b also on main but user-selected design-c via `/kata-plan for spec 0990 design-c`. No open plan PR for 0990 — no parallel-collision. |
+| **Alternatives** | (a) plan 0990 against design-c (user-selected). (b) plan 0990 against design-a or design-b (not selected by user). (c) wait for plan 0930 (Step 3 next-highest). |
+| **Chosen**       | (a) — invoked kata-plan on spec 0990 with design-c. Branch `claude/kata-plan-spec-0990-jIScG`, **PR #960** opened. 4 review rounds (panel of 3 each); plan-a (overview) + plan-a-01 + plan-a-02 + plan-a-03 (decomposed; 1893 → 1959 lines after revisions). |
 | **Rationale**    | User explicit selection of design-c overrides domain step-priority routing. design-c folds the libconfig identity layering anomaly into the work, which design-a/b deferred. |
 
-### Spec 990 plan — key approach choices
+### Spec 0990 plan — key approach choices
 
 | Choice | Decision | Why |
 | --- | --- | --- |
@@ -256,6 +256,6 @@ Round 4: 1 consensus blocker (SUPABASE_ANON_KEY missing), 4 consensus highs (dri
 
 ### Status
 - PR #960 opened with plan-a + 3 parts
-- STATUS row `990 plan approved` written (4 panel rounds, all consensus blocker/high/medium addressed)
+- STATUS row `0990 plan approved` written (4 panel rounds, all consensus blocker/high/medium addressed)
 - Ready for `kata-release-merge` pickup
 

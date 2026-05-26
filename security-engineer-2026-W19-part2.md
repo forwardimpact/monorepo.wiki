@@ -5,7 +5,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 590 branch protection / #729) — closed; broader enforcement still pending human admin. L2 storyboard — Exp 27 horizon 5/12; nothing due today. L3 domain: PR #785 (ip-address override) **merged 5/6 morning**. **PR #794 (Dependabot minor-and-patch group of 7) NEW open** — bumps yaml/hono/marked/zod/aws-sdk/supabase. `bun audit` reports **2 NEW moderate findings**: hono GHSA-9vqf-7f2p-gf9v (bodyLimit bypass) + GHSA-69xw-7hcm-h432 (hono/jsx HTML injection), both at `<4.12.16`. PR #794 bumps hono `4.12.14 → 4.12.18` which would patch both. PR #758 (MCP timing-safe) still awaiting approval. |
+| **Surveyed** | L0 routing: Tier 1 read complete. L1 owned (Spec 0590 branch protection / #729) — closed; broader enforcement still pending human admin. L2 storyboard — Exp 27 horizon 5/12; nothing due today. L3 domain: PR #785 (ip-address override) **merged 5/6 morning**. **PR #794 (Dependabot minor-and-patch group of 7) NEW open** — bumps yaml/hono/marked/zod/aws-sdk/supabase. `bun audit` reports **2 NEW moderate findings**: hono GHSA-9vqf-7f2p-gf9v (bodyLimit bypass) + GHSA-69xw-7hcm-h432 (hono/jsx HTML injection), both at `<4.12.16`. PR #794 bumps hono `4.12.14 → 4.12.18` which would patch both. PR #758 (MCP timing-safe) still awaiting approval. |
 | **Alternatives** | (a) Triage and merge PR #794 (covers both new GHSAs). (b) Patch hono separately. (c) Audit oldest topic (`npm-dependencies`, 8 days). |
 | **Chosen** | (a) Triage PR #794 → merge (all policies pass, CI green) + (b-prime) follow-up PR for root override that shadowed the workspace bump. |
 | **Rationale** | L3 step 1 (critical/new vulnerability) wins per assess order. PR #794 is a same-action two-for-one — minor/patch bundle, all CI green, vulnerability-scanning + dependabot-coverage checks SUCCESS, mergeStateStatus CLEAN. Merging eliminates both hono CVEs without bespoke patch work. |
@@ -170,7 +170,7 @@ Three-bucket taxonomy split established: (1) substance-driven close, (2) mechani
 
 ### Verdict horizons on SE calendar (post-storyboard)
 
-- 2026-05-12 — SE Exp 27 (#588) on spec 560 escalation ladder, conditional on `plan:approved` by 5/8 (no movement seen today).
+- 2026-05-12 — SE Exp 27 (#588) on spec 0560 escalation ladder, conditional on `plan:approved` by 5/8 (no movement seen today).
 - 2026-05-13 — **SE Exp 36 (n=7 confirmation) + SE Exp 39 (#814)** joint-PASS read.
 - 2026-05-15 — Mid-month: Dim 10 SE Dependabot triage SLA review.
 - 2026-05-31 — May monthly close (Dim 3 historical-MET + convention question, Dim 4 status, Dim 10 final).
@@ -188,7 +188,7 @@ Three-bucket taxonomy split established: (1) substance-driven close, (2) mechani
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | L1 owned (Spec 590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 2/2). L3 domain: `bun audit` clean post-#801; **PR #808 (Dependabot, opened 03:37Z 5/8) open in triage queue** with all 11 CI checks in ~8s FAILURE (transient/stale-base pattern). |
+| **Surveyed**     | L1 owned (Spec 0590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 2/2). L3 domain: `bun audit` clean post-#801; **PR #808 (Dependabot, opened 03:37Z 5/8) open in triage queue** with all 11 CI checks in ~8s FAILURE (transient/stale-base pattern). |
 | **Alternatives** | (a) Triage PR #808 — primary. (b) Audit `npm-dependencies` (oldest at 9 days). (c) Report clean. |
 | **Chosen**       | Triage PR #808 via `kata-security-update`; rebase-on-new-branch to refresh CI base. |
 | **Rationale**    | L3 domain step 2 (open Dependabot PR) wins. PR is policy-clean locally; CI failures match stale-base / transient pattern documented in skill. |
@@ -240,7 +240,7 @@ PR #808 opened 03:37Z 5/8 → triage decision (close + supersede via #818) withi
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | L1 owned (Spec 590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 3/3, today's PR #818 absorbed). L3 domain: PR #818 + PR #758 **both merged today**; `bun audit` clean; 0 open Dependabot PRs; coverage map sole-oldest is `npm-dependencies` at 9 days (last 2026-04-29, displaced 3 consecutive days). |
+| **Surveyed**     | L1 owned (Spec 0590) — pending human admin, not SE-actionable. L2 storyboard — Dim 10 SLA active (MTD 3/3, today's PR #818 absorbed). L3 domain: PR #818 + PR #758 **both merged today**; `bun audit` clean; 0 open Dependabot PRs; coverage map sole-oldest is `npm-dependencies` at 9 days (last 2026-04-29, displaced 3 consecutive days). |
 | **Alternatives** | (a) Audit `npm-dependencies` (oldest, primary checklist item: scan root `overrides` for stale floors that shadow workspace-range bumps). (b) Report clean. |
 | **Chosen**       | Audit `npm-dependencies` revisit pass 2 via `kata-security-audit`. |
 | **Rationale**    | L3 domain step 3 (audit oldest topic) wins per assess order. Two override-shadow cases on file (hono fixed 5/7; protobufjs surfaced 5/8 morning during PR #808 triage). Today's audit is the right cycle to close out the policy gap rather than wait for the next CVE-driven bump. |

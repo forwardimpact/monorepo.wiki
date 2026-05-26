@@ -49,7 +49,7 @@ architectural).
 
 ### Decision
 
-**Surveyed:** Route 1 (spec→design) prioritised over routes 2-4 per assess protocol. Five spec-approved candidates (640/650/940/1040/1210); 940 and 1040 already have open design PRs (#972, #1043); 640 and 650 are stale STATUS rows (PR #512 shipped both); 1210 had no design on main.
+**Surveyed:** Route 1 (spec→design) prioritised over routes 2-4 per assess protocol. Five spec-approved candidates (0640/0650/0940/1040/1210); 940 and 1040 already have open design PRs (#972, #1043); 0640 and 0650 are stale STATUS rows (PR #512 shipped both); 1210 had no design on main.
 
 **Alternatives:** Continue to route 2 (plan 1010) — deferred to next iteration to bound this turn's scope after collision recovery.
 

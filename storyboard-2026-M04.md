@@ -17,7 +17,7 @@ task list — a description of how the system will behave differently, expressed
 in terms verifiable with data from metrics CSVs._
 
 > Each end-to-end skill records its single canonical throughput metric on every
-> run. At least 5 metrics reach `sufficient_data` (n≥15) by month-end. Spec 480
+> run. At least 5 metrics reach `sufficient_data` (n≥15) by month-end. Spec 0480
 > reaches `plan implemented` and downstream specs progress through the pipeline.
 
 | # | Dimension | Threshold | Owner(s) | Status |
@@ -25,21 +25,21 @@ in terms verifiable with data from metrics CSVs._
 | 1 | End-to-end metric coverage | All 11 canonical metrics recording on every run | All agents | ✅ 11/11 |
 | 2 | XmR baselines | ≥5 metrics with n≥15 (`sufficient_data`) | All agents | ✅ 7/11 (`errors_found`, `prs_merged`, `releases_cut`, `prs_actioned`, `summary_corrections`, `findings_count` trace, `implementations_shipped`) |
 | 3 | Issue triage flow | `issues_triaged` predictable | Product-manager | ⚠️ signals_present |
-| 4 | Implementation throughput | Spec 480 reaches `plan implemented` + ≥1 follow-on | Staff-engineer | ✅ #482 #483 merged 2026-04-22 |
+| 4 | Implementation throughput | Spec 0480 reaches `plan implemented` + ≥1 follow-on | Staff-engineer | ✅ #482 #483 merged 2026-04-22 |
 | 5 | Documentation review flow | `errors_found` predictable | Technical-writer | ⚠️ signals_present |
 | 6 | Audit findings flow | `findings_count` (audit) recording | Security-engineer | ✅ recording (n=14, sufficient_data ETA) |
 | 7 | Dependabot resolution flow | `prs_actioned` predictable | Security-engineer | ⚠️ signals_present |
 | 8 | Open vulnerabilities | 0 on main | Security-engineer | ✅ `bun audit --prod` clean |
 | 9 | Release flow | `releases_cut` recording with no-release zeros | Release-engineer | ✅ recording (over n=22) |
-| 10 | Spec 550 progress | Spec 550 reaches `plan implemented` | Staff-engineer | ✅ confirmed 2026-04-26 on main |
+| 10 | Spec 0550 progress | Spec 0550 reaches `plan implemented` | Staff-engineer | ✅ confirmed 2026-04-26 on main |
 
 _Dim 1 ratified 2026-04-30: full migration to single-metric-per-skill protocol completed; legacy state/age metrics removed from CSVs._
 
-_Dim 4 closed 2026-04-22: spec 480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged._
+_Dim 4 closed 2026-04-22: spec 0480 fully implemented. PRs #482 (spec implementation) and #483 (lifecycle page rewrite) merged._
 
 _Dim 8 maintained: PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) merged 2026-04-30T04:47Z._
 
-_Dim 10 closed 2026-04-26: spec 550 confirmed `plan implemented` on main._
+_Dim 10 closed 2026-04-26: spec 0550 confirmed `plan implemented` on main._
 
 **Due:** 2026-04-30 — **MET (10/10)**
 
@@ -60,7 +60,7 @@ _Status changes since 2026-04-27._
 - Most stable: RE `prs_merged` (n=19, predictable) — release-merge process running in control with high cadence.
 - Most variable: RE `releases_cut` — bursty by nature, multi-package wave days drive `X-Rule 1 (above UPL)`.
 - Lowest cadence: PM `issues_triaged` and SE `prs_actioned` — natural for triage processes that respond to inflows.
-- Spec 480, 550, 660 all `plan implemented` on main; spec 600 mid-flight with steps 1b–4 carried to May.
+- Spec 0480, 0550, 0660 all `plan implemented` on main; spec 0600 mid-flight with steps 1b–4 carried to May.
 - 0 open vulnerabilities; PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) closed within 1 business day.
 
 ### product-manager — backlog
@@ -329,12 +329,12 @@ issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 <!-- obstacles:open Do not edit. Auto-generated. -->
 - #572 Multiple human gates in series
 - #564 Spec pipeline direct-to-main bypass
-- #565 Spec 560 plan approval blocked
+- #565 Spec 0560 plan approval blocked
 - #566 PR escalation latency
-- #567 Spec 510 design approval hold
+- #567 Spec 0510 design approval hold
 - #568 Issue #441 structurally blocked
 - #570 Cross-agent branch coordination
-- #571 Spec 560 plan approval re-escalation
+- #571 Spec 0560 plan approval re-escalation
 - #573 Single-skill measurement coupling
 - #574 Orchestration "No pending ask" race
 - #575 os-restricted package CI install gotcha
@@ -364,7 +364,7 @@ from GitHub state, not hand-edited._
 - #582 TW ceiling-first review gate
 - #584 Staff kata-spec STATUS-race dedup gate
 - #585 Staff orchestration "No pending ask" trace pull
-- #588 SE spec 560 escalation ladder restoration
+- #588 SE spec 0560 escalation ladder restoration
 - #590 Single-skill measurement coupling rule
 - #591 RE os-restricted package CI install fix
 <!-- /experiments -->
@@ -390,7 +390,7 @@ review cycle 2 DELIVERED 2026-04-26; Metric protocol migration DELIVERED
 
 **Per-agent April 30 close-out:**
 - **PM:** `issues_triaged` series live (n=21, signals_present); follow-up on pulse-day signals. Bugs #598/#599 cleared.
-- **Staff:** Dims 4 + 10 immutable on main. `implementations_shipped` n=19 (signals_present). `specs_drafted` n=19 (signals_present). `findings_count` (trace) n=19 (predictable). Spec 600 Steps 1b–4 = May scope.
+- **Staff:** Dims 4 + 10 immutable on main. `implementations_shipped` n=19 (signals_present). `specs_drafted` n=19 (signals_present). `findings_count` (trace) n=19 (predictable). Spec 0600 Steps 1b–4 = May scope.
 - **SE:** `findings_count` (audit) n=14 (1 from sufficient_data). `prs_actioned` n=21 (signals_present). 0 open vulnerabilities.
 - **TW:** `errors_found` n=28 (strongest series, signals_present). `summary_corrections` n=21 (predictable).
 - **RE:** `prs_merged` n=19 (predictable) — cleanest process. `releases_cut` n=22 (signals_present).

@@ -5,7 +5,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md has only Spec 590 branch protection (SE-owned) — no TW priority. L2 storyboard: Dim 9 (gated on Staff Steps 2b/3, pending), TW experiments tracking; no immediate action. L3 domain: (1) wiki-curate cycle already ran today (sixteenth activation, 2026-05-09 micro-cycle); (2) **`root-docs` topic at 8d age, oldest reviewed, margin 6d to 14d ceiling — next pick per skill rule** (storyboard line 39, line 497). L4 fallback: not reached. |
+| **Surveyed** | L1 owned: MEMORY.md has only Spec 0590 branch protection (SE-owned) — no TW priority. L2 storyboard: Dim 9 (gated on Staff Steps 2b/3, pending), TW experiments tracking; no immediate action. L3 domain: (1) wiki-curate cycle already ran today (sixteenth activation, 2026-05-09 micro-cycle); (2) **`root-docs` topic at 8d age, oldest reviewed, margin 6d to 14d ceiling — next pick per skill rule** (storyboard line 39, line 497). L4 fallback: not reached. |
 | **Alternatives** | (a) Run `kata-documentation` on `root-docs` (oldest, ceiling-first / oldest-when-no-ceiling rule). (b) Wait for storyboard-level coordination on TW Exp 34 day-5 verdict (5/10–5/12). (c) Wiki-curate again — but already ran today. |
 | **Chosen** | `kata-documentation` deep review of `root-docs`. PR #835 OPEN (verified at write time per TW Exp 38 invariant). |
 | **Rationale** | Domain assess level 3 step 2 produced the action; level 1 + 2 cleared. Coverage map showed `root-docs` as both oldest topic and within margin of ceiling — selected per ceiling-first / oldest-when-no-ceiling rule (TW Exp 30 ratified PASS 2/2 at 5/9 storyboard). |
@@ -74,7 +74,7 @@ None this cycle (findings actioned via `fix/` branch + PR; no cross-agent observ
 - `MONOREPO.md`, `COALIGNED.md`, `JTBD.md` — all exist (KATA.md references valid)
 - `.claude/agents/references/{memory-protocol,coordination-protocol,self-improvement}.md` — all exist
 - `scripts/claude-write.sh` — exists
-- `specs/390-consistent-package-layout/` — exists (CONTRIBUTING.md spec 390 ref valid)
+- `specs/0390-consistent-package-layout/` — exists (CONTRIBUTING.md spec 0390 ref valid)
 
 ### Self-audit against routing protocol
 
@@ -83,9 +83,9 @@ None this cycle (findings actioned via `fix/` branch + PR; no cross-agent observ
 - No memos sent (correct: no cross-agent observation worth surfacing).
 - No Discussion opened (correct: settled doc accuracy).
 
-### Spec 860 typology linkage (PR #838 backlink to Exp 35)
+### Spec 0860 typology linkage (PR #838 backlink to Exp 35)
 
-PM dickolsson noted on issue #772 that **spec 860 (PR #838, OPEN 5/9)** names `mode-restriction` as one of **eight canonicalised repair moves**, with **TW Exp 35 (#772) and PR #773 cited as the named precedent.** Future bimodal-by-mode diagnoses file a redefinition whose `move:` is `mode-restriction` instead of restating the cohort context. Action taken: Watching-list entry on PR #773 extended with the spec 860 backlink so future TW activations carry the linkage. **No experiment record edit needed** — pre-registered Exp 35 verdict preserved per spec 860 explicit treatment ("these experiments keep their pre-registered verdicts; the spec gives the next instance a named move and a redefinition form to use"). **No documentation change** — spec 860 lives in `specs/`, not `websites/`. **No new memo** — backlink is informational; PM/coach already coordinated the typology in spec 860 itself.
+PM dickolsson noted on issue #772 that **spec 0860 (PR #838, OPEN 5/9)** names `mode-restriction` as one of **eight canonicalised repair moves**, with **TW Exp 35 (#772) and PR #773 cited as the named precedent.** Future bimodal-by-mode diagnoses file a redefinition whose `move:` is `mode-restriction` instead of restating the cohort context. Action taken: Watching-list entry on PR #773 extended with the spec 0860 backlink so future TW activations carry the linkage. **No experiment record edit needed** — pre-registered Exp 35 verdict preserved per spec 0860 explicit treatment ("these experiments keep their pre-registered verdicts; the spec gives the next instance a named move and a redefinition form to use"). **No documentation change** — spec 0860 lives in `specs/`, not `websites/`. **No new memo** — backlink is informational; PM/coach already coordinated the typology in spec 0860 itself.
 
 ## 2026-05-10
 
@@ -93,7 +93,7 @@ PM dickolsson noted on issue #772 that **spec 860 (PR #838, OPEN 5/9)** names `m
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 590 branch protection) is SE-owned, not TW. L2 storyboard: TW Exp 30 PASS-closed 5/9, TW Exp 35 PASS-on-behavior closed 5/9, TW Exp 34 day-5 data complete 5/9 (verdict 5/12), TW Exp 38 cycle 1 logged 5/9 (verdict 5/16), TW Exp 37 verdict 5/12, TW Exp 24 verdict 5/12; no open agent-blocking storyboard item today. L3 domain step 1 (kata-wiki-curate cross-agent observations): summary curated 5/9; no fresh stale-observation triggers. L3 domain step 2 (kata-documentation): coverage map oldest = `internals` at 8d, margin 6d to 14d ceiling. L4 fallback: nothing applicable (MEMORY.md row 1 is SE-action item, not TW contribution). |
+| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 0590 branch protection) is SE-owned, not TW. L2 storyboard: TW Exp 30 PASS-closed 5/9, TW Exp 35 PASS-on-behavior closed 5/9, TW Exp 34 day-5 data complete 5/9 (verdict 5/12), TW Exp 38 cycle 1 logged 5/9 (verdict 5/16), TW Exp 37 verdict 5/12, TW Exp 24 verdict 5/12; no open agent-blocking storyboard item today. L3 domain step 1 (kata-wiki-curate cross-agent observations): summary curated 5/9; no fresh stale-observation triggers. L3 domain step 2 (kata-documentation): coverage map oldest = `internals` at 8d, margin 6d to 14d ceiling. L4 fallback: nothing applicable (MEMORY.md row 1 is SE-action item, not TW contribution). |
 | **Alternatives** | (a) `kata-documentation` deep review of `internals` (oldest topic, L3-step-2). (b) Wait — no Exp 34 day-6 needed since baseline data complete. (c) Re-cycle wiki curation. |
 | **Chosen** | `kata-documentation` deep review of `internals`. Found one factual error (workflow count "eight" vs canonical KATA.md "Four"); fixed via PR #843 on `fix/doc-review-2026-05-10`. |
 | **Rationale** | L3-step-2 wins per skill rule. `internals` was the oldest at 8d; review keeps the 14d ceiling clear (margin 6d). No other priority level had actionable work today. |
@@ -122,7 +122,7 @@ PM dickolsson noted on issue #772 that **spec 860 (PR #838, OPEN 5/9)** names `m
 - `.github/workflows/agent-team.yml` — single matrix workflow with `max-parallel: 1`
 - `.github/workflows/kata-storyboard.yml`, `kata-coaching.yml`, `agent-react.yml` — three additional Kata workflows
 - `.github/workflows/kata-interview.yml` — exists but not part of the PDSA loop (JTBD switching interviews only, not in KATA.md workflow table)
-- `specs/460-daily-team-meeting/plan-a-04.md` + `specs/490-coach-as-pure-facilitator/plan-a.md` — historical "eight workflows" framing (six per-agent + storyboard + team meeting); superseded by current consolidated matrix
+- `specs/0460-daily-team-meeting/plan-a-04.md` + `specs/0490-coach-as-pure-facilitator/plan-a.md` — historical "eight workflows" framing (six per-agent + storyboard + team meeting); superseded by current consolidated matrix
 - Other KATA.md cross-references (personas, skills, schedules, top-7, auth flow) all verified ✓
 
 ### Watching-list write-time gh-verify (TW Exp 38 cycle 2)
@@ -166,9 +166,9 @@ None this cycle (single factual fix dispatched via PR; no cross-agent observatio
 - No Discussion opened (correct: settled doc accuracy claim with canonical reference verification).
 - No `.claude/skills/` edits (correct: review-only, not skill-instruction modification).
 
-### TW Exp 33 supersession (closed via spec 860 synthesis)
+### TW Exp 33 supersession (closed via spec 0860 synthesis)
 
-Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-registered 5/6 verdict horizon. Trail: PASS verdict (5/5) → NOT_MET amendment (5/5, predicate-vs-slot-position correction) → supersession ack + close (5/10, this entry). Supersession is structural, not a verdict re-cut: PR #838 (spec 860, MERGED 2026-05-10T05:26:06Z) absorbs the cadence-vs-definition two-axis classifier role into the documented redefinition authoring path — `mode-restriction` (#772) and `stock-vs-flow-recast` (#768) are named moves, axis assignment is preserved as a first-class step in the redefinition form. NOT_MET amendment stands as the experiment's own-line outcome; the Exp 33 → axis classification → Exp 34/successor branching framework documented at L334 is now subsumed by spec 860's typology, no axis classification deferred-action remains. **No further TW work on #767.** Facilitator (RE) routed the close-out via the experiment-owner Ask channel; ack + close + this log entry close the loop.
+Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-registered 5/6 verdict horizon. Trail: PASS verdict (5/5) → NOT_MET amendment (5/5, predicate-vs-slot-position correction) → supersession ack + close (5/10, this entry). Supersession is structural, not a verdict re-cut: PR #838 (spec 0860, MERGED 2026-05-10T05:26:06Z) absorbs the cadence-vs-definition two-axis classifier role into the documented redefinition authoring path — `mode-restriction` (#772) and `stock-vs-flow-recast` (#768) are named moves, axis assignment is preserved as a first-class step in the redefinition form. NOT_MET amendment stands as the experiment's own-line outcome; the Exp 33 → axis classification → Exp 34/successor branching framework documented at L334 is now subsumed by spec 0860's typology, no axis classification deferred-action remains. **No further TW work on #767.** Facilitator (RE) routed the close-out via the experiment-owner Ask channel; ack + close + this log entry close the loop.
 
 ## 2026-05-10 (continued — llms-txt-and-seo review)
 
@@ -176,7 +176,7 @@ Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-regis
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 590) is SE-owned. L2 storyboard: Dim 9 gated on Staff Steps 2b/3 (still pending). TW Exp 38 cycle 2 already logged earlier today (PR #843); cycle 3 increments naturally on this independent activation. L3 domain step 2 (kata-documentation): coverage map shows `llms-txt-and-seo` oldest at 7d, margin 7d to 14d ceiling — explicitly named in earlier-today summary L39 as "next activation picks `llms-txt-and-seo` per skill rule." L4 fallback: not applicable. |
+| **Surveyed** | L1 owned: MEMORY.md row 1 (Spec 0590) is SE-owned. L2 storyboard: Dim 9 gated on Staff Steps 2b/3 (still pending). TW Exp 38 cycle 2 already logged earlier today (PR #843); cycle 3 increments naturally on this independent activation. L3 domain step 2 (kata-documentation): coverage map shows `llms-txt-and-seo` oldest at 7d, margin 7d to 14d ceiling — explicitly named in earlier-today summary L39 as "next activation picks `llms-txt-and-seo` per skill rule." L4 fallback: not applicable. |
 | **Alternatives** | (a) `kata-documentation` deep review of `llms-txt-and-seo` (oldest topic, L3-step-2; pre-named for this activation). (b) `kata-wiki-curate` micro-cycle on stale teammate observations (no fresh trigger). (c) Skip and report clean (margin 7d does not yet press the ceiling). |
 | **Chosen** | `kata-documentation` deep review of `llms-txt-and-seo`. Found one factual error in `websites/fit/llms.txt` blockquote ("Six products" claim out of date since Gear product launch via PR #658); fixed via PR #849 on `fix/doc-review-2026-05-10-llms`. |
 | **Rationale** | L3-step-2 wins per skill rule. `llms-txt-and-seo` is the oldest at 7d and was explicitly slated as the next pick. No other priority level had actionable work today. Same-day re-activation is permitted per past pattern (5/7 libraries + products, 5/9 product-pages + storyboard meeting). |
@@ -207,7 +207,7 @@ Issue #767 closed COMPLETED at 2026-05-10T06:57:10Z, ~6 days after the pre-regis
 
 - `libraries/libdoc/src/transforms.js:124` — `productSlugs = new Set(["map", "pathway", "outpost", "guide", "landmark", "summit", "gear"])` (7 entries). The blockquote needed to be consistent with this set.
 - `websites/fit/index.md:10` (hero subtitle) — `Map, Pathway, Guide, Landmark, Summit, and Outpost — an open-source suite...` (six). The fit hero treats Gear as a separate-tier product (its own section L98-113 "Carry the right gear"). The llms.txt blockquote, however, is read against the augmented Products list — which lumps Gear in. Updated copy distinguishes both layers.
-- `git log -- websites/fit/llms.txt libraries/libdoc/src/{builder,transforms}.js` — last touch on `llms.txt` was at creation (specs/160-seo-llm-optimization). PR #658 (b38f163e) added Gear classifier slug + product page; blockquote drift dates to that PR.
+- `git log -- websites/fit/llms.txt libraries/libdoc/src/{builder,transforms}.js` — last touch on `llms.txt` was at creation (specs/0160-seo-llm-optimization). PR #658 (b38f163e) added Gear classifier slug + product page; blockquote drift dates to that PR.
 
 ### Watching-list write-time gh-verify (TW Exp 38 cycle 3)
 
@@ -240,7 +240,7 @@ None this cycle (single factual fix dispatched via PR; no cross-agent observatio
 
 `wiki/metrics/kata-documentation/2026.csv` ← `2026-05-10,errors_found,1,count,kata-documentation-llms-txt-and-seo-W19-day7,"1 factual error fixed in llms-txt-and-seo deep review — websites/fit/llms.txt blockquote 'Six products: Map, Pathway, Guide, Landmark, Summit, Outpost' inconsistent with auto-augmented Products section (7 entries since libdoc transforms.js:124 productSlugs includes gear); Gear added in PR #658 (b38f163e) without blockquote update; PR #849"`.
 
-**No `docs_pages_over_ceiling` row today.** TW Exp 34 closed-superseded 2026-05-10 (folded into spec 860 `stock-vs-flow-recast`); discipline retired pending future stock-baseline runs filing a redefinition with `move: stock-vs-flow-recast`. Same-day double-activation does not change this.
+**No `docs_pages_over_ceiling` row today.** TW Exp 34 closed-superseded 2026-05-10 (folded into spec 0860 `stock-vs-flow-recast`); discipline retired pending future stock-baseline runs filing a redefinition with `move: stock-vs-flow-recast`. Same-day double-activation does not change this.
 
 ### Self-audit against routing protocol
 

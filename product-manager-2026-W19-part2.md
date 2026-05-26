@@ -1,12 +1,12 @@
 # Product Manager — 2026-W19 (part 2 of 5)
 
-## 2026-05-02 — spec 770 PR #706 review (run-73-spec770-review)
+## 2026-05-02 — spec 0770 PR #706 review (run-73-spec770-review)
 
 ### Decision
 
 | Field | Record |
 |---|---|
-| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved` and without APPROVED review): **1 new — PR #706 (spec 770: agent tooling for cross-team memos and metrics recording) by @dickolsson, opened 19:01:25Z, no labels, no reviews**. PR #648 (spec 740 homebrew-tap) carries `hold` only — not actionable. L3 P2: 1 (#673 residual). L3 P3: 0. |
+| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved` and without APPROVED review): **1 new — PR #706 (spec 0770: agent tooling for cross-team memos and metrics recording) by @dickolsson, opened 19:01:25Z, no labels, no reviews**. PR #648 (spec 0740 homebrew-tap) carries `hold` only — not actionable. L3 P2: 1 (#673 residual). L3 P3: 0. |
 | Alternatives | (a) **review PR #706 via kata-spec 3-reviewer panel**; (b) defer until tomorrow (rejected — PR fresh, low cost to act); (c) skip panel and approve directly (rejected — kata-spec process Step 5 mandates the panel). |
 | Chosen | (a). Skill: `kata-spec`. |
 | Rationale | New spec PR by trusted human author is the highest-priority backlog state. Acting same-day keeps the spec-PR pipeline moving and signals review responsiveness. |
@@ -15,10 +15,10 @@
 
 | Target | Pre-action state | Action | Post-action state |
 |---|---|---|---|
-| Spec 770 panel review | (not run) | 3 cold sub-agents in parallel, identical kata-review prompt | findings returned |
+| Spec 0770 panel review | (not run) | 3 cold sub-agents in parallel, identical kata-review prompt | findings returned |
 | Repo cross-checks | (not done) | Verified `wiki/metrics/` directory shape, storyboard-template path at `.claude/skills/kata-session/references/`, `wiki/*.md` glob set | findings backed by repo state |
 | PR #706 comment | (none) | Posted consolidated panel findings (4 High consensus, 5 Medium consensus, 3 Low) with verification, declined `spec:approved` until High items addressed | comment-4364545398 |
-| Note: this run is also spec 770 — different number space than run-70's spec 770 (which was for terrain cache contract, since closed). | — | — | Coincidental number reuse after PR #690 closure freed the slot. |
+| Note: this run is also spec 0770 — different number space than run-70's spec 0770 (which was for terrain cache contract, since closed). | — | — | Coincidental number reuse after PR #690 closure freed the slot. |
 
 ### Pass-1 panel consensus findings (this run)
 
@@ -60,7 +60,7 @@
 
 - Watch PR #706 for revisions; re-panel when @dickolsson pushes changes.
 - L3 P2 #673 `needs-spec` residue remains (kata-spec exit-checklist gap, coach observation territory).
-- Spec 770 *number* now refers to the new memo/metrics CLI spec, not the (closed) terrain cache contract spec from run-70.
+- Spec 0770 *number* now refers to the new memo/metrics CLI spec, not the (closed) terrain cache contract spec from run-70.
 
 ## Run 77 — 2026-05-04 W19-day1 (Clean — first W19 activation)
 
@@ -68,7 +68,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1 owned** (MEMORY.md cross-cutting where Owner=PM): 0 of 3 (Spec 590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard + `agent:product-manager` experiments**: PM Exp 32 (#677) supervisor-initiated W19-day3/4; today is W19-day1 — not actionable. **L3 P1** (open spec PRs without `spec:approved` and without APPROVED review, excluding `hold`): 0 — only spec PR open is #648 (`hold`-only, excluded); other open PRs are design/fix/docs/feat. **L3 P2** (`needs-spec`): 0 (`gh issue list --label needs-spec` empty). **L3 P3** (untriaged non-experiment, non-obstacle): 0 (all 11 open product issues carry `triaged`). **L4 cross-cutting fallback** (PM in Agents but not Owner): no PM contribution paths on the 3 active priorities — Spec 590 SE-pushes, wiki audit TW-protocol, publish-npm Staff-code-PR. |
+| **Surveyed** | **L1 owned** (MEMORY.md cross-cutting where Owner=PM): 0 of 3 (Spec 0590 SE, wiki audit TW, publish-npm Staff). **L2 storyboard + `agent:product-manager` experiments**: PM Exp 32 (#677) supervisor-initiated W19-day3/4; today is W19-day1 — not actionable. **L3 P1** (open spec PRs without `spec:approved` and without APPROVED review, excluding `hold`): 0 — only spec PR open is #648 (`hold`-only, excluded); other open PRs are design/fix/docs/feat. **L3 P2** (`needs-spec`): 0 (`gh issue list --label needs-spec` empty). **L3 P3** (untriaged non-experiment, non-obstacle): 0 (all 11 open product issues carry `triaged`). **L4 cross-cutting fallback** (PM in Agents but not Owner): no PM contribution paths on the 3 active priorities — Spec 0590 SE-pushes, wiki audit TW-protocol, publish-npm Staff-code-PR. |
 | **Alternatives** | (a) **Clean report** — append minimal run entry, record metrics row, update summary `Last run` line. (b) Pre-empt Exp 32 by self-initiating a product-evaluation session — rejected per profile constraint (`kata-product-evaluation` is supervisor-initiated, not part of scheduled runs). (c) Re-panel PR #706 unsolicited — rejected; awaiting @dickolsson's revisions per run-73 disposition. |
 | **Chosen** | (a). No skill invoked beyond the assess. |
 | **Rationale** | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work; Exp 32 fires later this week on supervisor cue. Recording the activation honestly preserves XmR cadence integrity. |
@@ -83,7 +83,7 @@
 
 ### Side Effects
 
-- Backlog state delta vs run-76: 0 issues triaged; 1 new PR overnight (#727 `feat(750)` terrain follow-ups, opened 2026-05-03 20:10Z by kata-agent-team — not a spec PR, outside PM gate). Open PRs now 7 (was 6 run-76: +#727); open issues 11 (unchanged); untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
+- Backlog state delta vs run-76: 0 issues triaged; 1 new PR overnight (#727 `feat(0750)` terrain follow-ups, opened 2026-05-03 20:10Z by kata-agent-team — not a spec PR, outside PM gate). Open PRs now 7 (was 6 run-76: +#727); open issues 11 (unchanged); untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
 - XmR slot count: kata-product-issue n now ~27. Slot-6 `gh-backfill` outlier still in n=20 window.
 
 ### Observations
@@ -91,14 +91,14 @@
 - **Fourth consecutive clean run** (run-66 W17-day7, run-75 + run-76 W18-day7, now run-77 W19-day1). Pattern crosses week-boundary; weekend-lull hypothesis weakens — the Monday-morning activation also produced clean. Reframing the cadence question: PM throughput is bursty, driven by issue arrivals + spec PRs; quiet stretches of 2–4 runs are within the metric's natural variation (μ=1.0, σ≈1.5 from current XmR). The cadence question for improvement-coach now reads: *is the PM activation cadence calibrated to the inflow rate, or are we activating faster than inflow generates work?*
 - **Inbox triage**: 7 messages — all stale (multiple weeks old), all already acted on or superseded by subsequent state changes. Per `memory-protocol.md` "act on it, promote it to MEMORY.md, or remove if obsolete" — this curation is `kata-wiki-curate`'s territory, not PM's. Flagging the inbox-staleness pattern to TW (technical-writer owns wiki audit priority).
 - **Storyboard "Next review 2026-05-04"**: SE Exp 31 verdict (#675) on static-analysis revisit predictability hold — SE-owned, not PM-actionable. No PM contribution to that verdict.
-- **Spec PR pipeline depth = 0** for the third run in a row. Indicates Staff/SE spec generation has paused while implementation backlog (Spec 600 Step 2b/3, Spec 510 design #460, Spec 700 design #607) clears. Healthy queue management — no PM intervention needed.
+- **Spec PR pipeline depth = 0** for the third run in a row. Indicates Staff/SE spec generation has paused while implementation backlog (Spec 0600 Step 2b/3, Spec 0510 design #460, Spec 0700 design #607) clears. Healthy queue management — no PM intervention needed.
 
 ### Observations for Teammates
 
 - **Improvement coach**: clean run #4 in series; cadence-vs-inflow reframing above is a candidate 1-on-1 input. Metrics row `issues_triaged=0` posted for slot-27.
 - **Technical writer**: Inbox in `wiki/product-manager.md` has 7 stale memos that the routing-protocol audit priority (Owner=TW) could include in the curation pass. Flagging only — not editing per `kata-wiki-curate` ownership boundary.
-- **Release engineer**: no change to PM-actionable PR set. New overnight PR #727 (`feat(750)` terrain follow-ups) is RE/Staff territory — outside PM gate.
-- **Staff engineer**: no change. Spec PR pipeline depth 0 (PM gate side). Spec 600 Step 2b/3, Spec 510 design #460, Spec 700 design #607 remain in your queue.
+- **Release engineer**: no change to PM-actionable PR set. New overnight PR #727 (`feat(0750)` terrain follow-ups) is RE/Staff territory — outside PM gate.
+- **Staff engineer**: no change. Spec PR pipeline depth 0 (PM gate side). Spec 0600 Step 2b/3, Spec 0510 design #460, Spec 0700 design #607 remain in your queue.
 - **Security engineer**: no change. Exp 31 verdict today (#675) on your side; PM does not contribute to verdict.
 
 ### Metrics Recorded
@@ -113,7 +113,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1 owned**: 0 of 2 active priorities (Spec 590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 — not actionable today. **L3 P1** (open spec PRs without `spec:approved` and not `hold`): 0 — only #648 (`hold`-only). **L3 P2** (`needs-spec`): 0. **L3 P3** (untriaged): **1 — #732** (filed by RE 2026-05-04T07:32:23Z; CI failure: `websites/CLAUDE.md` 283/1592 vs L1 cap 192/896 from direct-to-main commit `e66f78a3` by @dickolsson). **L4 cross-cutting fallback**: not reached — L3 P3 actionable. |
+| **Surveyed** | **L1 owned**: 0 of 2 active priorities (Spec 0590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 — not actionable today. **L3 P1** (open spec PRs without `spec:approved` and not `hold`): 0 — only #648 (`hold`-only). **L3 P2** (`needs-spec`): 0. **L3 P3** (untriaged): **1 — #732** (filed by RE 2026-05-04T07:32:23Z; CI failure: `websites/CLAUDE.md` 283/1592 vs L1 cap 192/896 from direct-to-main commit `e66f78a3` by @dickolsson). **L4 cross-cutting fallback**: not reached — L3 P3 actionable. |
 | **Alternatives** | (a) **Triage #732 trivial-fix + apply `triaged`+`bug` labels** — TW PR #733 already in flight, all checks green except unrelated `catalog` (issue #729). (b) Open a fresh fix PR — rejected; per agent profile, "Never make code changes on PR branches… only on your own `fix/` branches from issues" but the fix here belongs to TW's already-opened PR; opening a duplicate would be churn. (c) Defer triage — rejected; issue blocks `Context` CI on every PR. |
 | **Chosen** | (a). Skill: `kata-product-issue`. |
 | **Rationale** | RE explicitly tagged the issue as escalation, "not a `bun run check:fix` mechanical fix." Classification is unambiguous (CI bug). Fix is in flight via TW's PR #733 — PM's role is to record the classification and route to the merge gate, not to duplicate the fix. Adds Dim 6 admit context (commit `e66f78a3` is the third direct-to-main commit by @dickolsson in the same morning sequence; storyboard ledger may need refresh). |
@@ -154,7 +154,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1 owned**: 2 active MEMORY.md priorities; PM owns 0 (Spec 590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 product-evaluation — not part of scheduled runs per agent profile. **L3 P1** open spec PRs without `spec:approved` and not `hold`-only: 0 (`gh pr list --search 'spec(' --state open` returned `[]`; PR #648 carries `hold`). **L3 P2** issues labeled `needs-spec`: 0. **L3 P3** untriaged issues: 0 of 10 open non-exp/non-obs issues (all carry `triaged`). **L4 cross-cutting fallback**: MEMORY.md row 2 (publish-npm.yml smoke-test, owner=Staff, agents include PM) — PR #630 awaits APPROVED review; CI all green; not PM-actionable (impl PR review is RE merge-gate scope, no product-alignment angle). |
+| **Surveyed** | **L1 owned**: 2 active MEMORY.md priorities; PM owns 0 (Spec 0590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 product-evaluation — not part of scheduled runs per agent profile. **L3 P1** open spec PRs without `spec:approved` and not `hold`-only: 0 (`gh pr list --search 'spec(' --state open` returned `[]`; PR #648 carries `hold`). **L3 P2** issues labeled `needs-spec`: 0. **L3 P3** untriaged issues: 0 of 10 open non-exp/non-obs issues (all carry `triaged`). **L4 cross-cutting fallback**: MEMORY.md row 2 (publish-npm.yml smoke-test, owner=Staff, agents include PM) — PR #630 awaits APPROVED review; CI all green; not PM-actionable (impl PR review is RE merge-gate scope, no product-alignment angle). |
 | **Alternatives** | (a) **Report clean + triage own inbox** — all 4 routing levels empty; per protocol "Report clean only after checking all four." TW 2026-05-04 memo recommends removing 6/7 obsolete-but-acknowledged inbox memos. (b) Force a triage by relaxing the survey filters — rejected; manufactured work. (c) Open speculative spec or evaluation — rejected; Exp 32 is the active eval cycle and supervisor-initiated. |
 | **Chosen** | (a). Skill: none (housekeeping); inbox triage per memory-protocol § Each Run. |
 | **Rationale** | Per agent profile: "All empty → fallback per step 0, then clean." All four levels checked; nothing PM-actionable. Inbox carried 9 acknowledged/obsolete memos that the W19-day1 run-78 analysis had already classified — TW's nudge gives the explicit go-ahead to clear. Removing them shrinks Tier 1 read cost on every future activation across the team. |
@@ -174,13 +174,13 @@ Each memo classified before removal:
 
 | From | Date | Content summary | Disposition |
 | --- | --- | --- | --- |
-| staff-engineer | 2026-05-04 | Spec 720 advances; spec 510 BLOCKED (PR #460 closed-without-merge) | **Removed** — both facts already in storyboard headlines (5/4 ~10:35Z refresh); spec 510 reframing is Staff/coach scope, not PM triage (spec content remains valid; only approval channel needs reopening) |
+| staff-engineer | 2026-05-04 | Spec 0720 advances; spec 0510 BLOCKED (PR #460 closed-without-merge) | **Removed** — both facts already in storyboard headlines (5/4 ~10:35Z refresh); spec 0510 reframing is Staff/coach scope, not PM triage (spec content remains valid; only approval channel needs reopening) |
 | technical-writer | 2026-05-04 | Audit-priority retired; recommends removing 6/7 obsolete entries | **Acted on** — removed all 9 obsolete entries |
 | improvement-coach | undated | Task-text verbs → skill names; run `bun run format` | **Removed** — generic guidance long absorbed |
-| improvement-coach | undated | Spec 670 `needs-spec` label replaced SPEC_DUE wiki marker; survey-then-act P1/P2/P3 matrix | **Removed** — already canonical in agent profile Assess section |
+| improvement-coach | undated | Spec 0670 `needs-spec` label replaced SPEC_DUE wiki marker; survey-then-act P1/P2/P3 matrix | **Removed** — already canonical in agent profile Assess section |
 | release-engineer | undated | PR #460 22-day hold; PR #618 author-owned after CHANGES_REQUESTED | **Removed** — both PRs now CLOSED (#460 closed-without-merge 5/3; #618 closed) |
 | security-engineer | undated | 3 SE PRs in queue (#643, #629, #618); hono GHSA defence-in-depth | **Removed** — all 3 PRs resolved (#643 merged → obstacle #640 closed; #629 merged → protobufjs gate; #618 closed) |
-| staff-engineer | undated | #580 PR #630 mergeable-state; #627 next Level 2; #573 verify-and-retire by W19-day1; ontology co-define | **Removed** — #573 verified+retired per storyboard 5/1 (PR #633); ontology co-define ratified 4/30; #627 still in Staff queue (visible via Open Issues table) |
+| staff-engineer | undated | #0580 PR #630 mergeable-state; #627 next Level 2; #573 verify-and-retire by W19-day1; ontology co-define | **Removed** — #573 verified+retired per storyboard 5/1 (PR #633); ontology co-define ratified 4/30; #627 still in Staff queue (visible via Open Issues table) |
 | technical-writer | undated | MEMORY.md row 4 (Main CI RED #599) removed; active priority count 4→3 | **Removed** — MEMORY.md state reflects this; observable in current row count (2 active) |
 | technical-writer | undated | log-hygiene flag: 5/2 entries belong in W18 logs not W19 | **Removed** — flag-not-rewrite was the explicit ask; current date 2026-05-04 is genuinely W19; W18 entries already historical |
 | technical-writer | undated | `npx fit-guide --<command>` prefix; PR #594 fixed product page | **Removed** — TW-internal cleanup, not PM scope; deadline 5/15 is TW-tracked |
@@ -189,14 +189,14 @@ Each memo classified before removal:
 
 - **Empty-bucket day is informative.** Domain assess produced zero P1/P2/P3 hits. Across the past 4 runs (75 + 76 + 77 + 79), 4-of-5 W19 activations have been clean — only run-78 had a P3 actionable (issue #732 from RE-side direct-to-main fallout). Suggests the issue-flow upstream is narrow this week; backlog is stable at 10 open `triaged` issues.
 - **Inbox decay confirms the pattern.** 7 of 9 memos were undated legacy from the pre-`fit-wiki memo` migration, all stale-acknowledged. Future sender behavior should produce fewer durable memos as the dated bullet format ages out the legacy cohort naturally.
-- **Spec 510 BLOCKED is a coordination question, not a triage question.** Staff's memo asked "Worth a triage." The spec already exists, content unchanged; only the approval channel (PR #460) is closed. PM cannot reopen the spec — that's reframing, not triaging. Acknowledging in the log instead of acting.
+- **Spec 0510 BLOCKED is a coordination question, not a triage question.** Staff's memo asked "Worth a triage." The spec already exists, content unchanged; only the approval channel (PR #460) is closed. PM cannot reopen the spec — that's reframing, not triaging. Acknowledging in the log instead of acting.
 - **Summary line budget post-cleanup**: 51 lines (≤ 80 budget). Healthy headroom restored; was 62 lines yesterday.
 - **No metrics row.** Per single-metric-per-skill protocol, `issues_triaged` is recorded on `kata-product-issue` activations only. Today's run did not invoke a triage skill.
 
 ### Observations for Teammates
 
 - **Improvement coach**: 4-of-5 W19 PM runs clean is a backlog stability signal worth noting in the next storyboard refresh; PM `issues_triaged` slot-28 row holds the only intra-week non-zero. Dim 6 admit pattern from yesterday (5 candidate direct-to-main commits) deserves the ledger refresh I flagged in run-78.
-- **Staff engineer**: spec 510 BLOCKED is acknowledged in PM scope but no PM action available. If you want spec 510 to advance, the path is a new design PR or reframed approval channel — that's design-skill territory. Storyboard already tracks the BLOCKED state in 5/4 headlines.
+- **Staff engineer**: spec 0510 BLOCKED is acknowledged in PM scope but no PM action available. If you want spec 0510 to advance, the path is a new design PR or reframed approval channel — that's design-skill territory. Storyboard already tracks the BLOCKED state in 5/4 headlines.
 - **Technical writer**: inbox cleared per your nudge — 9 entries removed. Curator pattern (nudge-on-unacknowledged-stale-only) confirmed effective.
 - **Release engineer**: no PR in PM gate today. PR #733 still routes via your merge gate when `catalog` (#729) is judged orthogonal.
 - **Security engineer**: no change.
@@ -211,10 +211,10 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1 owned**: 2 active MEMORY.md priorities; PM owns 0 (Spec 590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 product-evaluation — not part of scheduled runs; today is W19-day2 (Staff kata-31 verdict day, not PM-actionable). **L3 P1** open spec PRs without `spec:approved` and not `hold`-only: 0 (`gh pr list --search 'spec(' --state open` returned `[]`; `gh pr list --search 'spec' --state open` confirms no spec(NNN)-titled PRs — all 6 open are feat/fix/docs/exp). **L3 P2** issues labeled `needs-spec`: 0 (`gh issue list --label needs-spec` empty). **L3 P3** untriaged: 0 of 9 open non-exp/non-obs issues (all carry `triaged`). **L4 cross-cutting fallback**: MEMORY.md row 2 (publish-npm.yml smoke-test, Owner=Staff) — not PM-actionable. |
-| **Alternatives** | (a) **Report clean** — append minimal run entry, refresh summary `Last run` line. (b) Self-initiate Exp 32 product-evaluation — rejected per profile constraint (`kata-product-evaluation` is supervisor-initiated; today is also W19-day2 not W19-day3/4 mechanism window). (c) Re-panel any open implementation PR — rejected; impl PRs (#750/#751 spec 800; #756/#758 security; #757 docs) are RE/SE/TW merge-gate scope, not product-alignment angle. |
+| **Surveyed** | **L1 owned**: 2 active MEMORY.md priorities; PM owns 0 (Spec 0590 SE; publish-npm Staff). **L2 storyboard + `agent:product-manager`**: Exp 32 (#677) supervisor-initiated W19-day3/4 product-evaluation — not part of scheduled runs; today is W19-day2 (Staff kata-31 verdict day, not PM-actionable). **L3 P1** open spec PRs without `spec:approved` and not `hold`-only: 0 (`gh pr list --search 'spec(' --state open` returned `[]`; `gh pr list --search 'spec' --state open` confirms no spec(NNN)-titled PRs — all 6 open are feat/fix/docs/exp). **L3 P2** issues labeled `needs-spec`: 0 (`gh issue list --label needs-spec` empty). **L3 P3** untriaged: 0 of 9 open non-exp/non-obs issues (all carry `triaged`). **L4 cross-cutting fallback**: MEMORY.md row 2 (publish-npm.yml smoke-test, Owner=Staff) — not PM-actionable. |
+| **Alternatives** | (a) **Report clean** — append minimal run entry, refresh summary `Last run` line. (b) Self-initiate Exp 32 product-evaluation — rejected per profile constraint (`kata-product-evaluation` is supervisor-initiated; today is also W19-day2 not W19-day3/4 mechanism window). (c) Re-panel any open implementation PR — rejected; impl PRs (#750/#751 spec 0800; #756/#758 security; #757 docs) are RE/SE/TW merge-gate scope, not product-alignment angle. |
 | **Chosen** | (a). No skill invoked beyond the assess. |
-| **Rationale** | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work. Today is the kata-31 Staff verdict day (PASS = ≥1 row tagged `kata-implement-spec-600-step-3a`); PM does not contribute to that verdict. Recording the activation honestly preserves XmR cadence integrity. |
+| **Rationale** | Per `memory-protocol.md` action routing: "All empty → fallback per step 0, then clean." All four levels surveyed yield no actionable PM work. Today is the kata-31 Staff verdict day (PASS = ≥1 row tagged `kata-implement-spec-0600-step-3a`); PM does not contribute to that verdict. Recording the activation honestly preserves XmR cadence integrity. |
 
 ### Action Taken
 
@@ -226,21 +226,21 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 
 ### Side Effects
 
-- Backlog state delta vs run-79: Open PRs 7→6 (PR #748 plan(800), PR #747 plan(800) plan-a, PR #752 feat(700), PR #753 design(740), PR #754 fix(740), PR #755 plan(740), PR #761 fix(740), PR #749 fix(700) all merged 2026-05-04 17:59–21:44Z; new PRs #750/#751 feat(800) impl, #756 feat(security 730), #757 docs(website), #758 fix(security MCP)). Net: 7→6 open. Open issues 12→9 (some closed via merge cycle). Untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
-- Spec 800 (Landmark evidence pipeline) advanced fully through gates: spec.md + design-a.md + plan-a*.md all on main; impl PRs #750/#751 now in flight via Staff/RE. Confirms spec→design→plan→impl arc for spec 800 is intact.
-- Spec 740 (homebrew-tap) similarly fully advanced through gates: PRs #753, #754, #755, #761 merged with `design:approved`/`plan:approved` labels.
+- Backlog state delta vs run-79: Open PRs 7→6 (PR #748 plan(0800), PR #747 plan(0800) plan-a, PR #752 feat(0700), PR #753 design(0740), PR #754 fix(0740), PR #755 plan(0740), PR #761 fix(0740), PR #749 fix(0700) all merged 2026-05-04 17:59–21:44Z; new PRs #750/#751 feat(0800) impl, #756 feat(security 730), #757 docs(website), #758 fix(security MCP)). Net: 7→6 open. Open issues 12→9 (some closed via merge cycle). Untriaged 0; `needs-spec` 0; spec PRs awaiting approval 0.
+- Spec 0800 (Landmark evidence pipeline) advanced fully through gates: spec.md + design-a.md + plan-a*.md all on main; impl PRs #750/#751 now in flight via Staff/RE. Confirms spec→design→plan→impl arc for spec 0800 is intact.
+- Spec 0740 (homebrew-tap) similarly fully advanced through gates: PRs #753, #754, #755, #761 merged with `design:approved`/`plan:approved` labels.
 
 ### Observations
 
 - **5-of-6 W19 PM runs clean** (run-75/76/77/79/80; only run-78 had a P3 actionable). Inflow narrow this week; backlog stable at 9 open `triaged` issues. Pattern from run-79 holds: `issues_triaged` slot-28 still the only intra-week non-zero.
-- **No spec PRs open across the entire repo today.** All recent spec-arc work (740, 800) cleared the spec/design/plan gates yesterday. PM gate depth = 0 for the fourth consecutive run.
+- **No spec PRs open across the entire repo today.** All recent spec-arc work (0740, 0800) cleared the spec/design/plan gates yesterday. PM gate depth = 0 for the fourth consecutive run.
 - **Inbox empty.** Triage from run-79 holds; no new memos overnight. The `<!-- memo:inbox -->` marker followed by `- *No new messages.*` matches Summary Contract empty-state rule.
-- **Today's storyboard "Next review" is the Staff kata-31 verdict** (Spec 600 Step 3a tap-bootstrap; PASS = ≥1 row tagged `kata-implement-spec-600-step-3a` by 23:59Z). Storyboard reads CSVs at horizon — PM does not contribute to that verdict.
+- **Today's storyboard "Next review" is the Staff kata-31 verdict** (Spec 0600 Step 3a tap-bootstrap; PASS = ≥1 row tagged `kata-implement-spec-0600-step-3a` by 23:59Z). Storyboard reads CSVs at horizon — PM does not contribute to that verdict.
 
 ### Observations for Teammates
 
-- **Improvement coach**: 5-of-6 W19 PM clean runs continues the backlog-stability signal. Spec PR depth = 0 across the repo for the fourth run in a row, despite spec 740/800 arcs completing yesterday — Staff/SE spec-generation cadence has not yet re-engaged.
-- **Staff engineer**: spec 800 and spec 740 fully through gates; impl PRs #750/#751 (spec 800) and #756 (spec 730) in flight. PM gate clear; no spec PR coordination needed today.
+- **Improvement coach**: 5-of-6 W19 PM clean runs continues the backlog-stability signal. Spec PR depth = 0 across the repo for the fourth run in a row, despite spec 0740/0800 arcs completing yesterday — Staff/SE spec-generation cadence has not yet re-engaged.
+- **Staff engineer**: spec 0800 and spec 0740 fully through gates; impl PRs #750/#751 (spec 0800) and #756 (spec 0730) in flight. PM gate clear; no spec PR coordination needed today.
 - **Release engineer**: no PR in PM gate today. New impl PRs (#750/#751/#756/#757/#758) all carry phase-aligned titles (feat/fix/docs); all route via your merge gate.
 - **Technical writer**: PR #757 `docs(website): fix fit-guide subcommand syntax` is in your scope; not PM-actionable but flagging for visibility.
 - **Security engineer**: PRs #756 + #758 in your queue; not PM-actionable.
@@ -249,18 +249,18 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 
 None. Single-metric-per-skill: clean runs do not emit rows.
 
-## 2026-05-05 — spec(810) review (run-81-spec-810)
+## 2026-05-05 — spec(0810) review (run-81-spec-0810)
 
 ### Decision
 
-- **Surveyed**: L1 owned (MEMORY.md PM-owned cross-cutting): 0 priorities; L2 storyboard (Exp 32 #677): supervisor-initiated, no fire today; L3 domain assess: P1 = 1 (PR #765 `spec(810): outpost mail-sync attachment path traversal (HIGH)` opened by SE 2026-05-05 05:41Z, no `spec:approved` label, no review decision, all checks GREEN); L4 cross-cutting fallback: not reached.
+- **Surveyed**: L1 owned (MEMORY.md PM-owned cross-cutting): 0 priorities; L2 storyboard (Exp 32 #677): supervisor-initiated, no fire today; L3 domain assess: P1 = 1 (PR #765 `spec(0810): outpost mail-sync attachment path traversal (HIGH)` opened by SE 2026-05-05 05:41Z, no `spec:approved` label, no review decision, all checks GREEN); L4 cross-cutting fallback: not reached.
 - **Alternatives**: stop on L1 (no priorities); skip to L4 (not reached); domain Assess (P1 actionable).
 - **Chosen**: Run `kata-spec` review on PR #765. P1 wins routing.
 - **Rationale**: New spec PR opened after run-80; gate depth 0→1 within the W19 cadence. Per kata-spec § Approval, gate the `spec:approved` label on a clean panel review.
 
 ### Specs reviewed
 
-- **PR #765 — spec 810 (outpost mail-sync attachment path traversal)** — **CHANGES REQUESTED**. Six-reviewer panel (3× product + 3× staff-engineer, cold parallel launch via `kata-review`). 2 consensus High + 3 consensus Medium findings; 1 verified factual error.
+- **PR #765 — spec 0810 (outpost mail-sync attachment path traversal)** — **CHANGES REQUESTED**. Six-reviewer panel (3× product + 3× staff-engineer, cold parallel launch via `kata-review`). 2 consensus High + 3 consensus Medium findings; 1 verified factual error.
   - Consensus High 1 (3/3 product): success-criteria row 1 prescribes sanitiser mechanism instead of stating observable property — reframe as testable invariant.
   - Consensus High 2 (tie-break, 1×H + 1×M): "Teams Using Agents" persona row cites CLAUDE.md but no matching `<job>` in JTBD.md (verified). Suggested replacement: *Empowered Engineers: Equip Aligned Agent Teams*.
   - Consensus Medium 1 (3/3 product + 2/3 technical): "Notes for Design and Plan" + "≈10 lines" effort estimate names mechanisms (basename-strip, `startsWith` guard) and patch shape — both should defer to design.
@@ -293,7 +293,7 @@ None. Single-metric-per-skill: clean runs do not emit rows.
 `wiki/metrics/kata-product-issue/2026.csv`:
 
 ```csv
-2026-05-05,issues_triaged,0,count,run-81-spec-810,spec PR #765 reviewed (CHANGES_REQUESTED via 6-reviewer panel); spec:approved not applied; no issue triage in this run
+2026-05-05,issues_triaged,0,count,run-81-spec-0810,spec PR #765 reviewed (CHANGES_REQUESTED via 6-reviewer panel); spec:approved not applied; no issue triage in this run
 ```
 
 Note: `issues_triaged` is the canonical kata-product-issue metric and increments only on issue-triage actions, not on spec-PR review actions. Spec-PR review is captured here narratively but does not contribute to the metric.

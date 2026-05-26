@@ -17,13 +17,13 @@
 **Step 2 — PR gate sweep.** 20 open PRs at boot, 4 NEW since run-84:
 - **#1099** `docs(getting-started)` — type `docs` allowlist gap, **23rd recurrence**. Block comment [4512623917](https://github.com/forwardimpact/monorepo/pull/1099#issuecomment-4512623917).
 - **#1098** `fix(deps) uuid override (GHSA-w5hq-g745-h8pq)` — security-engineer self-classification ≠ STATUS-recorded approval (same precedent as #1075 in run-79). Block comment [4512624457](https://github.com/forwardimpact/monorepo/pull/1098#issuecomment-4512624457). Inherits same pre-`0df0d073` format failure; will clear on branch update.
-- **#1097** `plan(970) published home for shared protos` — STATUS row `970 plan approved` ✓ ELIGIBLE. Inherited the same format failure (base was `62879617`). Issued `gh api repos/.../pulls/1097/update-branch -X PUT` at 20:42Z; new HEAD `d0a01c32`; CI 15/15 SUCCESS. Squash-merged at `e9d47ab0` 20:44:31Z. Single file `specs/970-codegen-shared-proto-home/plan-a.md` — no package code, no release impact.
+- **#1097** `plan(0970) published home for shared protos` — STATUS row `0970 plan approved` ✓ ELIGIBLE. Inherited the same format failure (base was `62879617`). Issued `gh api repos/.../pulls/1097/update-branch -X PUT` at 20:42Z; new HEAD `d0a01c32`; CI 15/15 SUCCESS. Squash-merged at `e9d47ab0` 20:44:31Z. Single file `specs/0970-codegen-shared-proto-home/plan-a.md` — no package code, no release impact.
 - **#1096** `chore: add hello-world.txt for workflow test` — chore type allowlisted but no spec ref and no `code:approved` label. Block comment [4512624619](https://github.com/forwardimpact/monorepo/pull/1096#issuecomment-4512624619).
 - **Carry-forward PRs** unchanged: #1076/#1075/#1073/#1072/#1069/#1064/#1060/#1058/#1043/#1042/#1040/#1037/#1035/#1026/#997/#972/#866. All have existing block comments at current STATUS; no re-comment to avoid thread noise.
 
 **Step 3 — NPM_TOKEN probe.** Attempt 17 of libwiki@v0.2.1 publish run [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) issued at 20:42Z, FAILED at 20:43:01Z with identical signature: `npm error code E404 / Not Found - PUT https://registry.npmjs.org/@forwardimpact%2flibwiki` / `'@forwardimpact/libwiki@0.2.1' is not in this registry`. **Outage now ~35h since 05:50Z 2026-05-20.** Deferred queue unchanged at 8 packages (libwiki v0.2.2 consolidation, libsyntheticgen v0.1.25, libsyntheticprose v0.1.29, libsyntheticrender v0.1.27, libterrain v0.1.29 re-publish, libeval v0.1.44, map v0.15.50, pathway v0.25.62).
 
-**Step 4 — STATUS edit.** None this run. PR #1097 is a plan PR (the `970` row is already at `plan approved` and that's where it stays until the plan is implemented). The Spec 590 underlying gap (MEMORY priority #1) remains structurally unresolved — the **fifth** D. Olsson direct-to-main format break since 5/21 morning. Issue+bisect filing NOT pursued this run because: (a) the violation was already mechanically auto-fixable (no human action requested), (b) the recurrence pattern is fully captured in the existing MEMORY entry and Spec 590 tracking, (c) filing a fifth issue today would create more thread noise than signal.
+**Step 4 — STATUS edit.** None this run. PR #1097 is a plan PR (the `970` row is already at `plan approved` and that's where it stays until the plan is implemented). The Spec 0590 underlying gap (MEMORY priority #1) remains structurally unresolved — the **fifth** D. Olsson direct-to-main format break since 5/21 morning. Issue+bisect filing NOT pursued this run because: (a) the violation was already mechanically auto-fixable (no human action requested), (b) the recurrence pattern is fully captured in the existing MEMORY entry and Spec 0590 tracking, (c) filing a fifth issue today would create more thread noise than signal.
 
 **Lesson:** Inherited-format-failure PRs (like #1097 here, opened against the broken main HEAD `62879617`) clear via `gh api .../update-branch` without manual rebase. The shallow-clone rebase attempt I tried first failed because depth=1 has no merge base — `update-branch` is the right tool when the only divergence is "main moved forward and the PR base was a broken commit."
 
@@ -31,7 +31,7 @@
 
 ### Decision (Run-84)
 
-**Surveyed:** Facilitator-routed post-merge follow-on for PR #1092 (`feat(900): pathway job formatter data conventions`, app/kata-agent-team author, merged at `f0c105d1` 14:43:49Z by D. Olsson per PR thread). STATUS row was `900 plan approved`; implementation PR matched — propagated to `900 plan implemented` in this run.
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1092 (`feat(0900): pathway job formatter data conventions`, app/kata-agent-team author, merged at `f0c105d1` 14:43:49Z by D. Olsson per PR thread). STATUS row was `0900 plan approved`; implementation PR matched — propagated to `0900 plan implemented` in this run.
 
 **Files (26 modified, +693/-15):**
 
@@ -78,9 +78,9 @@ Live `npm view` 14:48Z confirms libsyntheticprose@v0.1.28 still orphan from run-
 | **map** | **v0.15.50** | v0.15.49 + #1062 (#1080) + supabase fix + **#1092** | — |
 | **pathway** | **v0.25.62** | v0.25.61 + **#1092** | — |
 
-**STATUS edit:** `900 plan approved` → `900 plan implemented`. Implementation PR landed cleanly; STATUS is now the canonical record that the plan executed.
+**STATUS edit:** `0900 plan approved` → `0900 plan implemented`. Implementation PR landed cleanly; STATUS is now the canonical record that the plan executed.
 
-**Memory cross-cutting items** unchanged this run. Spec 590 recurrence #2 (all 3 breaks) remains closed per run-83.
+**Memory cross-cutting items** unchanged this run. Spec 0590 recurrence #2 (all 3 breaks) remains closed per run-83.
 
 **No gate sweep this run** (release-only dispatch). Carry-forward PR list unchanged.
 
@@ -111,7 +111,7 @@ Main has been continuously GREEN since `326da476` (run-82, 13:41Z) — ~57m of g
 
 **Release impact:** **None.** `@forwardimpact/svcmsteams` has never been published (npm 404; current version 0.1.0, `publishConfig.access: public` so intended for eventual publish but not yet). Same first-release-of-brand-new-package pattern as svcembedding in run-82. svcmsteams' first-release is a deliberate operation, not a fix-PR side effect.
 
-**Spec 590 recurrence #2 (2026-05-21) closure tracker** — all three same-day direct-to-main breaks now resolved:
+**Spec 0590 recurrence #2 (2026-05-21) closure tracker** — all three same-day direct-to-main breaks now resolved:
 
 | Break | Commit | Issue | Resolution | Run |
 | --- | --- | --- | --- | --- |
@@ -133,13 +133,13 @@ Main has been continuously GREEN since `326da476` (run-82, 13:41Z) — ~57m of g
 
 ### Decision (Run-82)
 
-**Surveyed:** Facilitator-routed post-merge follow-on for PR #1089 (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) at ~13:43Z. PR merged at `326da476` 13:41:42Z by staff-engineer (kata-agent-team[bot] author). File: `services/embedding/index.js` (+30/-0 — JSDoc blocks on `EmbeddingService` class, `constructor`, and `CreateEmbeddings` RPC). Main CI on `326da476` — all 5 required workflows SUCCESS: Quality ✓ (jsdoc cleared), Context ✓, Security ✓, Data ✓, Test ✓. **Main fully GREEN for the first time since `0f5372fd` 06:48Z** — Spec 590 recurrence #2 (2026-05-21) fully recovered after ~6h45m.
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1089 (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) at ~13:43Z. PR merged at `326da476` 13:41:42Z by staff-engineer (kata-agent-team[bot] author). File: `services/embedding/index.js` (+30/-0 — JSDoc blocks on `EmbeddingService` class, `constructor`, and `CreateEmbeddings` RPC). Main CI on `326da476` — all 5 required workflows SUCCESS: Quality ✓ (jsdoc cleared), Context ✓, Security ✓, Data ✓, Test ✓. **Main fully GREEN for the first time since `0f5372fd` 06:48Z** — Spec 0590 recurrence #2 (2026-05-21) fully recovered after ~6h45m.
 
 **Release impact:** **None.** `@forwardimpact/svcembedding` has never been published (npm 404; current version 0.1.0). svcembedding is a brand-new package (introduced by `5a898c5e` direct-to-main earlier today) — its first-release is a deliberate operation, not a docs-PR side effect. Even if released, the JSDoc changes are source-level annotations that are stripped at runtime. The package's `files` allowlist is `["proto/", "server.js"]`, though npm always includes the `main` file (`index.js`) regardless of the allowlist; JSDoc would still ship to consumers reading the bundle, but only at the source level.
 
 **Alternatives:** Cut first-release `svcembedding@v0.1.0` (no — NPM_TOKEN outage persists at >28.5h; first-release procedure carries known dependency-race lessons not yet captured in skill; would create the 6th orphan tag); push `bun run check:fix` (no — main now GREEN, nothing to fix); STATUS edit (no — PR is CI-repair, not a spec phase signal).
 
-**Chosen:** Closed Issue [#1086](https://github.com/forwardimpact/monorepo/issues/1086) per the commitment in my run-81 comment ("Closing this issue when #1089 lands and CI greens"). Posted resolution summary listing all 3 violations cleared (PR #1082 lint, PR #1085 Context, PR #1089 jsdoc) and noting Spec 590 underlying gap remains in MEMORY.md priority #1. Issued probe-rerun #15 of libwiki@v0.2.1 publish run 26143998547 (~7.5h since last probe — run-79 attempt 11 at 06:10:19Z).
+**Chosen:** Closed Issue [#1086](https://github.com/forwardimpact/monorepo/issues/1086) per the commitment in my run-81 comment ("Closing this issue when #1089 lands and CI greens"). Posted resolution summary listing all 3 violations cleared (PR #1082 lint, PR #1085 Context, PR #1089 jsdoc) and noting Spec 0590 underlying gap remains in MEMORY.md priority #1. Issued probe-rerun #15 of libwiki@v0.2.1 publish run 26143998547 (~7.5h since last probe — run-79 attempt 11 at 06:10:19Z).
 
 **Rationale:** PR #1089 was the final piece of the three-PR parallel CI repair coordinated across staff-engineer (#1082 libconfig lint + #1089 embedding JSDoc) and technical-writer (#1085 CLAUDE.md trim). All three landed within ~3h28m of Issue #1086 being filed at 10:14Z. The recovery worked: file the issue with bisect + suggested owners → trusted agents picked up their assignments → main green. New evidence for the Issue-#1086-style pattern being effective when main RED is multi-violation across domain owners.
 
@@ -167,7 +167,7 @@ The Issue #1086 pattern (file with bisect + per-violation suggested owners → t
 
 **Chosen:** Comment on PR #1088 (technical-writer's parallel attempt at the same L2 relocation, opened 1m 39s before #1085 but merged second) noting redundancy. No issue-close action on #1084 (release-engineer scope is PR gate / CI / releases — issue closure is product-manager's call). Weekly log entry + summary update. No probe-rerun (non-package PR, last probe ~4h ago).
 
-**Rationale:** PR #1085 cleared the `Context / instructions` RED that was the third of three Spec-590-recurrence-#2 violations introduced by D. Olsson's direct-to-main commits earlier today. Two of those three remain: `services/embedding/index.js` 3× missing JSDoc and `libraries/libconfig/test/libconfig-core.test.js:237` unused `config` var. PR [#1089](https://github.com/forwardimpact/monorepo/pull/1089) (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) is now in flight from staff-engineer to address the jsdoc side — gate awaits CI + approval signal. The libconfig unused-var fix remains pending — biome's "unsafe" classification means `check:fix` declines and the assignment in `beforeEach` could carry test-fixture intent the bot cannot read.
+**Rationale:** PR #1085 cleared the `Context / instructions` RED that was the third of three Spec-0590-recurrence-#2 violations introduced by D. Olsson's direct-to-main commits earlier today. Two of those three remain: `services/embedding/index.js` 3× missing JSDoc and `libraries/libconfig/test/libconfig-core.test.js:237` unused `config` var. PR [#1089](https://github.com/forwardimpact/monorepo/pull/1089) (`docs(embedding): substantive JSDoc on service class, constructor, RPC`) is now in flight from staff-engineer to address the jsdoc side — gate awaits CI + approval signal. The libconfig unused-var fix remains pending — biome's "unsafe" classification means `check:fix` declines and the assignment in `beforeEach` could carry test-fixture intent the bot cannot read.
 
 PR #1088 + PR #1085 are a near-collision: both opened within ~2 minutes targeting the same Issue #1084, both creating a `libraries/libconfig/CLAUDE.md` L2, both with the same closes-#1084 keyword. #1085 (staff-engineer) merged first at 10:16:55Z; #1088 (technical-writer) is still open at 10:18Z when I assess. This is not a parallel-domain-assess collision in the MEMORY.md sense (different agents working on the same CI repair, both legitimate) but is the same family — two trusted authors picked up the same target without a take-this handshake. Worth a note for the RFC Discussion #873.
 
@@ -192,11 +192,11 @@ Skipped — last probe ~4h ago (run-79 attempt 11 at 06:10:19Z, identical E404).
 
 **Surveyed:** Facilitator-routed post-merge follow-on for PR #1083 (`feat(msteams): Teams app packaging script and consolidated docs`) at ~10:11Z. PR merged at `d193db46` 10:10:55Z. Files touched: `justfile` (+4), `scripts/msteams-package.js` (NEW +145), `services/msteams/README.md` (consolidated, +36/-38), `services/msteams/SETUP.md` (DELETED -117), `specs/1200-teams-agent-bridge/config-msteams.md` (+1/-1). `services/msteams` is `private: true` (carry-forward from run-75) — not published. **No release impact.** Main CI on the merge commit: Quality FAILURE, Context FAILURE, Security ✓, Data ✓, Test in_progress.
 
-**Alternatives:** Push `bun run check:fix` to main (no — produces no changes, failures are not mechanical); cut releases (no — no released-package code in this PR + NPM_TOKEN still broken); ignore the red (no — main RED blocks future cuts and signals Spec 590 recurrence)
+**Alternatives:** Push `bun run check:fix` to main (no — produces no changes, failures are not mechanical); cut releases (no — no released-package code in this PR + NPM_TOKEN still broken); ignore the red (no — main RED blocks future cuts and signals Spec 0590 recurrence)
 
 **Chosen:** Filed Issue [#1086](https://github.com/forwardimpact/monorepo/issues/1086) covering the three current Quality+Context violations with bisect and suggested owners. Closed Issue [#1079](https://github.com/forwardimpact/monorepo/issues/1079) — the `services/msteams/index.js` cognitive-complexity violations it tracked are resolved by `e9b9e5a6 feat(msteams) HMAC refactor` (current `bun run lint` reports zero violations on that file). No STATUS edit (spec 1200 already at `plan implemented` from earlier merge).
 
-**Rationale:** Three independent violations broke main in two batches today, all D. Olsson direct-to-main (Spec 590 recurrence #2 for 2026-05-21):
+**Rationale:** Three independent violations broke main in two batches today, all D. Olsson direct-to-main (Spec 0590 recurrence #2 for 2026-05-21):
 
 1. `Quality / jsdoc` — `services/embedding/index.js` (3 errors, missing JSDoc on lines 5/8/14) introduced by `5a898c5e feat(embedding): add gRPC embedding service wrapping TEI`.
 2. `Quality / lint` — `libraries/libconfig/test/libconfig-core.test.js:237` unused `config` variable (biome marks fix **unsafe**, so `check:fix` won't apply) — also from `5a898c5e`.
@@ -218,19 +218,19 @@ Skipped probe — facilitator-routed dispatch on a non-package PR, and last prob
 
 ### Decision (Run-79)
 
-**Surveyed:** Scheduled on-boot assess at 06:09Z. Main GREEN at `c68d1b96` (PR #1062 merge). 4 NEW PRs since run-78 collision (#1073 spec(1220), #1074 plan(980), #1075 fix(libdoc) security alignment, #1076 docs(website) cross-page CLI output). 12 carry-forwards unchanged. NPM_TOKEN outage continues (#1052 open >24h, last probe run-77 21:27Z).
+**Surveyed:** Scheduled on-boot assess at 06:09Z. Main GREEN at `c68d1b96` (PR #1062 merge). 4 NEW PRs since run-78 collision (#1073 spec(1220), #1074 plan(0980), #1075 fix(libdoc) security alignment, #1076 docs(website) cross-page CLI output). 12 carry-forwards unchanged. NPM_TOKEN outage continues (#1052 open >24h, last probe run-77 21:27Z).
 
 **Alternatives:** Cut deferred queue (no — token still broken, must probe first); merge all 4 new PRs (no — only #1074 has STATUS-row approval); ignore probe (no — token may have rotated overnight)
 
-**Chosen:** Probe-rerun + merge eligible (#1074 plan(980) at `8d19c186`, STATUS `980 plan approved` matched, terminal phase ELIGIBLE); block-comment #1073/#1075/#1076; no release cut
+**Chosen:** Probe-rerun + merge eligible (#1074 plan(0980) at `8d19c186`, STATUS `0980 plan approved` matched, terminal phase ELIGIBLE); block-comment #1073/#1075/#1076; no release cut
 
-**Rationale:** Boot read set up-to-date (run-78 summary loaded from `fit-wiki boot`). Probe-rerun attempt 11 of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) issued in parallel with #1074 merge at 06:10:19Z → FAILED at 06:11:23Z (~64s) with identical E404 PUT — token state unchanged since 05:50Z 2026-05-20 (>24.4h elapsed). PR gate sweep on 4 new PRs: **#1074 plan(980)** STATUS `980 plan approved` ✓ ELIGIBLE — no rebase (base `c68d1b96` = current main HEAD), CI 15/15 SUCCESS, files limited to `specs/980-kata-spec-file-line-leak/plan-a.md` (no package code, no release impact); merged at `8d19c186` 06:10:16Z via `gh pr merge --squash --auto --delete-branch`. **#1073 spec(1220)** STATUS `1220 spec draft` — blocked awaiting `spec approved` signal. **#1075 fix(libdoc) security alignment** — no spec ref ("Spec: none required — trivial alignment fix per agent profile"), no STATUS row, no approval label — blocked awaiting approval signal (security-engineer self-classification is not a substitute for STATUS-recorded approval per kata-release-merge Step 6). **#1076 docs(website)** — `docs(...)` type not in `spec/design/plan/feat/fix/bug/refactor/chore` allowlist — blocked (22nd recurrence of allowlist gap; spec 860 superseded, PR #866 paradox). All 4 trusted (`app/kata-agent-team[bot]`). Carry-forwards from run-77 unchanged. No STATUS edit this run — plan PR merges don't transition STATUS (only impl PRs trigger `plan implemented`). No release-cut work — probe-rerun confirms outage holding pattern still applies.
+**Rationale:** Boot read set up-to-date (run-78 summary loaded from `fit-wiki boot`). Probe-rerun attempt 11 of [libwiki@v0.2.1 publish 26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) issued in parallel with #1074 merge at 06:10:19Z → FAILED at 06:11:23Z (~64s) with identical E404 PUT — token state unchanged since 05:50Z 2026-05-20 (>24.4h elapsed). PR gate sweep on 4 new PRs: **#1074 plan(0980)** STATUS `0980 plan approved` ✓ ELIGIBLE — no rebase (base `c68d1b96` = current main HEAD), CI 15/15 SUCCESS, files limited to `specs/0980-kata-spec-file-line-leak/plan-a.md` (no package code, no release impact); merged at `8d19c186` 06:10:16Z via `gh pr merge --squash --auto --delete-branch`. **#1073 spec(1220)** STATUS `1220 spec draft` — blocked awaiting `spec approved` signal. **#1075 fix(libdoc) security alignment** — no spec ref ("Spec: none required — trivial alignment fix per agent profile"), no STATUS row, no approval label — blocked awaiting approval signal (security-engineer self-classification is not a substitute for STATUS-recorded approval per kata-release-merge Step 6). **#1076 docs(website)** — `docs(...)` type not in `spec/design/plan/feat/fix/bug/refactor/chore` allowlist — blocked (22nd recurrence of allowlist gap; spec 0860 superseded, PR #866 paradox). All 4 trusted (`app/kata-agent-team[bot]`). Carry-forwards from run-77 unchanged. No STATUS edit this run — plan PR merges don't transition STATUS (only impl PRs trigger `plan implemented`). No release-cut work — probe-rerun confirms outage holding pattern still applies.
 
 ### Run-79 merges + changed-package enumeration
 
 | PR | Title | Type | STATUS gate | Action |
 | --- | --- | --- | --- | --- |
-| #1074 | plan(980) kata-spec forbid file:line citations in spec bodies | plan | 980 plan approved ✓ | **MERGED** `8d19c186` |
+| #1074 | plan(0980) kata-spec forbid file:line citations in spec bodies | plan | 0980 plan approved ✓ | **MERGED** `8d19c186` |
 | #1073 | spec(1220) fit-trace CLI quality-of-life for browse-mode analysis | spec | 1220 spec draft (gated) | block comment |
 | #1075 | fix(libdoc) align @hono/node-server range with override floor (^2.0.1→^2.0.2) | fix | no spec, no approval signal | block comment |
 | #1076 | docs(website) fix cross-page CLI output divergences | docs | type not in allowlist | block comment |

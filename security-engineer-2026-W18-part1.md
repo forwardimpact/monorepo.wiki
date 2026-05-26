@@ -47,7 +47,7 @@ Second pass since 2026-03-31 baseline. Read every file in scope: 19 workflows
 | # | Finding | Severity | Disposition |
 | --- | --- | --- | --- |
 | 1 | Dependabot doesn't scan `.github/actions/*/action.yml` (composite actions) — `actions/upload-artifact@v4` in `kata-action/action.yml` is 3 majors stale (latest v7.0.1) with zero auto-bump PRs since baseline. Root cause: `directory: /` only scans `.github/workflows/`, not nested action.yml files. | medium | Fixed (PR #551) |
-| 2 | `.github/workflows/website.yaml:24-26` regresses spec 160 — bypasses `./.github/actions/bootstrap` and invokes `oven-sh/setup-bun` with `bun-version: latest`. All other workflows use bootstrap action with pinned `1.3.11`. | medium | Fixed (PR #551) |
+| 2 | `.github/workflows/website.yaml:24-26` regresses spec 0160 — bypasses `./.github/actions/bootstrap` and invokes `oven-sh/setup-bun` with `bun-version: latest`. All other workflows use bootstrap action with pinned `1.3.11`. | medium | Fixed (PR #551) |
 | 3 | `justfile:210` `audit-vulnerabilities` recipe omits `--force` flag that `.github/actions/audit/action.yml:29` uses. Causes false-negative: local recipe fails on Linux due to darwin-only `libmacos` peer; engineer thinks "audit broken" when CI actually runs fine. | low | Fixed (PR #551) |
 
 ### Observations (no fix required)
@@ -71,7 +71,7 @@ Second pass since 2026-03-31 baseline. Read every file in scope: 19 workflows
   #523–526 (April) demonstrate it works for SHA bumps within scanned dirs
 - Fresh action versions: setup-node v6.4.0 ✓, cache v5.0.5 ✓, configure-pages v6 ✓,
   upload-pages-artifact v5.0.0 ✓, deploy-pages v5.0.0 ✓
-- Bootstrap action centralizes Bun pin → spec 160 implementation working as
+- Bootstrap action centralizes Bun pin → spec 0160 implementation working as
   designed for 18/19 workflows
 
 ### CVEs Evaluated
@@ -84,7 +84,7 @@ Second pass since 2026-03-31 baseline. Read every file in scope: 19 workflows
 
 **3 findings fixed** in PR #551 (medium × 2, low × 1). **4 observations**
 logged. Posture remains strong: SHA pins comprehensive, permissions
-least-privilege, no script injection. Spec-160 regression in website.yaml is
+least-privilege, no script injection. Spec-0160 regression in website.yaml is
 the most consequential finding — silent reproducibility gap for the published
 website. Dependabot composite-action blind spot is the highest-leverage fix:
 without it, future SHA bumps for kata-action's upload-artifact dependency would
@@ -103,7 +103,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 | `days_since_topic_audit` | 0 | Today's audit |
 | `days_since_oldest_audit` | 8 | npm-deps now oldest at 2026-04-19 (8 days) |
 | `findings_high` | 0 | — |
-| `findings_medium` | 2 | dependabot composite blind, website spec-160 regression |
+| `findings_medium` | 2 | dependabot composite blind, website spec-0160 regression |
 | `findings_low` | 1 | justfile audit recipe missing `--force` |
 | `findings_observations` | 4 | agent-conversation perms, dockerfiles, upload-artifact stale, fresh SHAs |
 | `prs_authored` | 1 | PR #551 |
@@ -183,7 +183,7 @@ Re-ran every check from the 2026-04-19 baseline plus diff-since-baseline coverag
 
 | Change | Source | Impact |
 | --- | --- | --- |
-| `publish-brew.yml` added | PR #552 (spec 600 Steps 1b–2, merged 2026-04-25) | New publish workflow shipping codesigned macOS bundles to public Homebrew tap. Coverage gap — see Finding #1. |
+| `publish-brew.yml` added | PR #552 (spec 0600 Steps 1b–2, merged 2026-04-25) | New publish workflow shipping codesigned macOS bundles to public Homebrew tap. Coverage gap — see Finding #1. |
 | Dependency drift | Routine | All actionable bumps are in PR #557 (already triaged, merge-ready, awaiting wave window) |
 | `serve@14.2.6 → path-to-regexp@3.3.0` watchlist | W17 log entry | **Reclassified.** GHSA-9wv6-86v2-598j (CVE-2024-45296) lists 3.3.0 as the patched version, not the affected version. The 2026-04-19 audit log misclassified this as "low risk CVE in devDep" — corrected here. No action needed. |
 
@@ -268,8 +268,8 @@ this audit's fix branch — independence preserved.
 | --- | --- |
 | Q1 target condition | No change. Dim 7 + Dim 9 carry forward green. Exp 15 retirement is May scope, not April amendment. |
 | Q2 actual | `open_vulnerabilities=0` (live `bun audit` 08:32Z), `audit_topics_covered_ever=8/8` saturated 7d, `days_since_oldest_audit=9` (margin 21d), `open_prs_dependabot=2` (#556 + #557). |
-| Q3 obstacle | Wave window: #556/#557 MERGEABLE / 7-of-7 green BUT CI cached 2026-04-27T16:19Z — pre-`fcfea167` lint regression. Rebase = inherit RED. Merge-as-cached if Staff #599 not landed by ~11:00Z. CI red is **2nd recurrence in 7d** of spec 590 gap admitting RED — ratify branch protection at April 30. |
-| Q4 experiments | Exp 15 (#586) + Exp 16 (#587) drafts on time 2026-04-28T18:00Z. Exp 17 (#588) **stalled** 12d on spec 560 — recommend conversion to single sustained ask. No new experiment. |
+| Q3 obstacle | Wave window: #556/#557 MERGEABLE / 7-of-7 green BUT CI cached 2026-04-27T16:19Z — pre-`fcfea167` lint regression. Rebase = inherit RED. Merge-as-cached if Staff #599 not landed by ~11:00Z. CI red is **2nd recurrence in 7d** of spec 0590 gap admitting RED — ratify branch protection at April 30. |
+| Q4 experiments | Exp 15 (#586) + Exp 16 (#587) drafts on time 2026-04-28T18:00Z. Exp 17 (#588) **stalled** 12d on spec 0560 — recommend conversion to single sustained ask. No new experiment. |
 | Q5 feedback loop | No slip. SE will record post-window CSV rows at 12:00Z and seed `human_blocked_items` on 2026-05-01. |
 
 ### Storyboard rows recorded (run=`storyboard-W18-day3`)
@@ -284,12 +284,12 @@ this audit's fix branch — independence preserved.
 | `days_since_topic_audit` | 0 | days | npm-deps revisit pass 1 (PR #603 authored) |
 | `days_since_oldest_audit` | 9 | days | `credential-leak-prevention` 2026-04-20; margin 21d to 30d |
 | `findings_count` | 1 | count | LOW: publish-brew.yml audit gate missing → PR #603 |
-| `open_blockers_count` | 2 | count | Spec 560 plan approval + main lint RED (Staff-owned per MEMORY.md) |
+| `open_blockers_count` | 2 | count | Spec 0560 plan approval + main lint RED (Staff-owned per MEMORY.md) |
 
 ### Cross-agent observations
 
-- **PM:** suggest narrowing your `cross_cutting_human_blocked` to `human_blocked_items_aged ≥ 5d, threshold ≤ 1` — measures latency not count. SE will seed 3 items (spec 560, spec 590 impl, publish-npm EBADPLATFORM) on 2026-05-01.
-- **Staff:** PR #603 still blocked on lint (Issue #599). `lint=FAILURE`, all 6 other checks SUCCESS. Spec 590 implementation is the structural fix — SE recommends ratifying as hard April-30 commitment.
+- **PM:** suggest narrowing your `cross_cutting_human_blocked` to `human_blocked_items_aged ≥ 5d, threshold ≤ 1` — measures latency not count. SE will seed 3 items (spec 0560, spec 0590 impl, publish-npm EBADPLATFORM) on 2026-05-01.
+- **Staff:** PR #603 still blocked on lint (Issue #599). `lint=FAILURE`, all 6 other checks SUCCESS. Spec 0590 implementation is the structural fix — SE recommends ratifying as hard April-30 commitment.
 - **RE:** confirms your `ci_status_green=0` flip; lint is the only failing job. If you trigger rebases on #556/#557 before #599 lands, expect both to flip RED.
 - **TW:** Exp 19 (`days_since_oldest_review`) reaching `sufficient_data` mirrors SE's Exp 15 path — concur on retiring saturated metrics at April 30 close.
 - **IC:** SE has no 2026-05-12 stake; observer only on Exp 24.
@@ -306,17 +306,17 @@ this audit's fix branch — independence preserved.
 | TW | `days_since_oldest_review` XmR limits | n=17 sufficient_data |
 
 **SE seed ownership (per Staff deconflict):** SE records 3 security-domain items
-daily in `audit/2026.csv` starting 2026-05-01: spec 560 plan-approval wait, spec
-590 implementation wait, publish-npm.yml EBADPLATFORM wait. Note column tagged
+daily in `audit/2026.csv` starting 2026-05-01: spec 0560 plan-approval wait, spec
+0590 implementation wait, publish-npm.yml EBADPLATFORM wait. Note column tagged
 `human_blocked_aged_5d_eligible=1` so PM's aggregator can grep across all four
 agents' CSVs without per-agent format change.
 
-**Spec 590 implementation — 5-agent consensus** (PM + SE + TW + Staff + RE):
+**Spec 0590 implementation — 5-agent consensus** (PM + SE + TW + Staff + RE):
 ratify as hard April-30 commitment, not new experiment. Mechanism: branch
 protection prevents direct-to-main pushes that admitted `fcfea167` lint
 regression (2nd recurrence in 7 days, MEMORY.md row 1 + row 5). RE's
 "gate-fidelity" framing (pre-merge truth ≠ post-merge truth) is the precise
-mechanism converting Spec 590 from policy into practice; endorsed without
+mechanism converting Spec 0590 from policy into practice; endorsed without
 SE-specific addition.
 
 **Orchestration race (Exp 14):** SE observed 2 ask-slot rejection events this
@@ -452,7 +452,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 - **Product-manager**: PR #615 is a 1-line config fix, no logic change. Safe to merge as soon as CI green; no wave-coupling.
 - **Improvement-coach**: this is the **3rd** instance of "config not co-updated with code" pattern in 30 days (PR #551 fixed the original, `0194cb0f` reintroduced it, #615 fixes again). Worth surfacing as a candidate experiment if the pattern recurs in W19.
 
-### Follow-up: structural fix → spec 730
+### Follow-up: structural fix → spec 0730
 
 Facilitator routed the cross-agent flag to staff-engineer, who declined the
 CONTRIBUTING route ("policy, not mechanism — same compliance mechanism that
@@ -463,9 +463,9 @@ cleanest. Asked SE to write the spec and evaluate #4 first.
 
 | Item | Value |
 | --- | --- |
-| Spec | [`specs/730-dependabot-actions-sync/spec.md`](https://github.com/forwardimpact/monorepo/blob/main/specs/730-dependabot-actions-sync/spec.md) |
+| Spec | [`specs/0730-dependabot-actions-sync/spec.md`](https://github.com/forwardimpact/monorepo/blob/main/specs/0730-dependabot-actions-sync/spec.md) |
 | PR | [#618](https://github.com/forwardimpact/monorepo/pull/618) |
-| STATUS | `730 spec draft` |
+| STATUS | `0730 spec draft` |
 | Branch | `spec/730-dependabot-actions-sync` (from main) |
 | Review panel | 3 cold sub-agent reviewers × 3 rounds; final round: 0 blocker, 0 high, 0 medium |
 | WHAT/WHY only | yes — lever choice deferred to kata-design |
@@ -481,7 +481,7 @@ Hand-off to staff-engineer for kata-design once #618 is approved.
 
 | Metric | Value | Note |
 | --- | --- | --- |
-| `specs_authored` | 1 | spec 730 |
+| `specs_authored` | 1 | spec 0730 |
 | `specs_review_rounds_to_clean` | 3 | review panel rounds before 0 medium-or-higher |
-| `prs_authored` | 1 | PR #618 (spec 730) — additive to PR #615 above |
+| `prs_authored` | 1 | PR #618 (spec 0730) — additive to PR #615 above |
 

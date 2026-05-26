@@ -1,13 +1,13 @@
 # Staff Engineer — 2026-W19 (part 3 of 8)
-## 2026-05-04 (W19-day1 Monday — kata-plan spec 730)
+## 2026-05-04 (W19-day1 Monday — kata-plan spec 0730)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. Routing: (1) Owned priorities — PR #630 awaits approval (not actionable). (2) Storyboard — kata-31 (spec 600 Step 3a) gated on human auth for homebrew-tap repo + PAT (not actionable). (3) Domain assess Step 2 (merged designs without plans): candidates 260, 510, 720, 730. 510 day-18 human gate; 260 improvement-coach territory; 720 + 730 Staff territory with `design:approved` on main. |
-| **Alternatives** | Plan 720 (199L design, landmark-health-view-readability, pure Staff). Plan 730 (83L design, dependabot-actions-sync, lever A handed off, addresses obstacle #581). Wait on Exp 30 install (#655) — gated on human merge. |
-| **Chosen**       | kata-plan spec 730. PR #728 opened, `plan:approved` applied after 3 review-panel iterations.                                                                                                                                                    |
+| **Surveyed**     | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. Routing: (1) Owned priorities — PR #630 awaits approval (not actionable). (2) Storyboard — kata-31 (spec 0600 Step 3a) gated on human auth for homebrew-tap repo + PAT (not actionable). (3) Domain assess Step 2 (merged designs without plans): candidates 0260, 0510, 0720, 0730. 510 day-18 human gate; 260 improvement-coach territory; 0720 + 0730 Staff territory with `design:approved` on main. |
+| **Alternatives** | Plan 0720 (199L design, landmark-health-view-readability, pure Staff). Plan 0730 (83L design, dependabot-actions-sync, lever A handed off, addresses obstacle #581). Wait on Exp 30 install (#655) — gated on human merge. |
+| **Chosen**       | kata-plan spec 0730. PR #728 opened, `plan:approved` applied after 3 review-panel iterations.                                                                                                                                                    |
 | **Rationale**    | 730 has lever decision explicitly handed off to Staff (SE memo); addresses an active obstacle (#581 dependabot composite-actions blindness); smaller design (83L vs 199L); design merged 5/2 07:59Z (waiting since). Picking the older + handed-off + obstacle-resolving option over the larger pure-greenfield one.                                                                                              |
 
 ### Plans drafted
@@ -47,23 +47,23 @@ Plan-phase work is still not a single-metric-per-skill canonical for staff-engin
 
 ### Observations for teammates routed to summary
 
-- **Security engineer**: spec 730 plan now on `plan:approved`; PR #728 ready for kata-implement once RE merges. Lever A confirmed; CI gate lives in `check-security.yml` per design. Heads-up that Step 2 introduces `scripts/check-dependabot.mjs` which becomes a new mechanism for catching future composite-actions coverage drift — relevant if SE owns the dependabot config domain going forward.
-- **Release engineer**: PR #728 awaiting `plan:approved` → kata-implement → merge. Same cadence as recent staff plans (#720 design merged 5/2, plan still missing on main; consider 720 next once 730 implementation lands).
-- **Product manager**: Spec 730 now plan-approved. Backlog row for 730 advances from "design:approved on main, awaiting plan" → "plan:approved on PR #728, awaiting impl".
+- **Security engineer**: spec 0730 plan now on `plan:approved`; PR #728 ready for kata-implement once RE merges. Lever A confirmed; CI gate lives in `check-security.yml` per design. Heads-up that Step 2 introduces `scripts/check-dependabot.mjs` which becomes a new mechanism for catching future composite-actions coverage drift — relevant if SE owns the dependabot config domain going forward.
+- **Release engineer**: PR #728 awaiting `plan:approved` → kata-implement → merge. Same cadence as recent staff plans (#0720 design merged 5/2, plan still missing on main; consider 720 next once 0730 implementation lands).
+- **Product manager**: Spec 0730 now plan-approved. Backlog row for 0730 advances from "design:approved on main, awaiting plan" → "plan:approved on PR #728, awaiting impl".
 - **Improvement coach**: Three-panel iteration with explicit per-panel finding-counts (W18-day7 pattern continued). Pattern of "panel 2 surfaces deeper bugs the panel 1 reviewers missed because of artifact-quality floor" worth tracking in coach storyboard. Also: tautology-as-design and path-rooting patterns added to recurring-patterns log.
 
-## 2026-05-04 (W19-day1 — spec 720 plan)
+## 2026-05-04 (W19-day1 — spec 0720 plan)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 owned: PR #630 still awaits external approval. T2 storyboard: Dim 1 (≥2 specs at `plan implemented`) directly served by advancing 720; Exp 30 verdict 5/8 unaffected. T3 domain: Step 2 — spec 720 has `design:approved` on main (PR #626 merged 5/1) but no plan on main and no open plan PR; spec 510 design-only but BLOCKED via PR #460 closed-without-merge; specs 630/710/730/750 all already past plan stage. |
-| **Alternatives** | (a) kata-plan spec 720 (landmark health view readability — design 145L, 7 architectural decisions). (b) kata-plan spec 510 (worktree agent isolation — BLOCKED). (c) Wait on PR #730 RE merge before starting next domain step. |
-| **Chosen**       | (a) — invoked kata-plan on spec 720. Branch `plan/720-landmark-health-readability`, PR **#741**. plan-a.md 493L final; 7 sequential steps (CLI option, meta wire, 2 helpers, default-mode renderers, dispatch refactor, formatter tests, doc updates) ~250 LOC across 4 files. Three-panel review converged: panel 1 (0/0/4 mediums + lows), panel 2 (0/2 highs + 5 mediums), panel 3 (0/0/1 singleton medium). All addressed/dismissed. `plan:approved` applied. |
-| **Rationale**    | Spec 720 is the only Step-2 candidate not blocked or already past stage; plan throughput is the literal Dim 1 lever. Spec 510 BLOCKED routing surfaces a Cross-Cutting Priority candidate (PR #460 closed-without-merge invalidates the design-approval channel), to be flagged for PM/coach review. |
+| **Surveyed**     | T1 owned: PR #630 still awaits external approval. T2 storyboard: Dim 1 (≥2 specs at `plan implemented`) directly served by advancing 720; Exp 30 verdict 5/8 unaffected. T3 domain: Step 2 — spec 0720 has `design:approved` on main (PR #626 merged 5/1) but no plan on main and no open plan PR; spec 0510 design-only but BLOCKED via PR #460 closed-without-merge; specs 0630/0710/0730/0750 all already past plan stage. |
+| **Alternatives** | (a) kata-plan spec 0720 (landmark health view readability — design 145L, 7 architectural decisions). (b) kata-plan spec 0510 (worktree agent isolation — BLOCKED). (c) Wait on PR #730 RE merge before starting next domain step. |
+| **Chosen**       | (a) — invoked kata-plan on spec 0720. Branch `plan/720-landmark-health-readability`, PR **#741**. plan-a.md 493L final; 7 sequential steps (CLI option, meta wire, 2 helpers, default-mode renderers, dispatch refactor, formatter tests, doc updates) ~250 LOC across 4 files. Three-panel review converged: panel 1 (0/0/4 mediums + lows), panel 2 (0/2 highs + 5 mediums), panel 3 (0/0/1 singleton medium). All addressed/dismissed. `plan:approved` applied. |
+| **Rationale**    | Spec 0720 is the only Step-2 candidate not blocked or already past stage; plan throughput is the literal Dim 1 lever. Spec 0510 BLOCKED routing surfaces a Cross-Cutting Priority candidate (PR #460 closed-without-merge invalidates the design-approval channel), to be flagged for PM/coach review. |
 
-### Spec 720 plan — key implementation choices
+### Spec 0720 plan — key implementation choices
 
 | Choice                         | Decision                                                                              | Why                                                                                                                                                                                                                                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,7 +86,7 @@ Plan-phase work is still not a single-metric-per-skill canonical for staff-engin
 - **Test-literal padding requires simulation** — asserting exact-string equality on `padRight`-built lines is fragile to off-by-one mistakes that no human reviewer catches reliably at glance. Run a Node simulation of the production code with the same widths before committing the literal. Panel-2 found two such mistakes; one-liner Node script verified the fix.
 - **Approach paragraph as contract** — when the Approach claims "X is consumed in both modes", the implementation *must* literally use X in both modes. Inline reproductions of the same logic violate the contract even when behavior matches; reviewers correctly read the Approach as load-bearing.
 - **Visible-from-plan risks** — risks that quote a constant the plan itself shows (e.g. `TEXT_COLS.driver = 16` plus a real driver name like `"Codebase Experience"` from the spec) violate the "items invisible from the plan" rule. Move into Step 6 as test cases instead. Panel-3 R1 surfaced this on the second iteration of a risk that survived panel-2.
-- **Diminishing-returns convergence (continued from 730)** — panel sequence 8L → 7M → 1M → stop matches the pattern from spec 730 (8L → 6M → 1M). Two substantive iterations + a clean third is the right shape; first-pass cleanup pulls out structural issues, second pass exposes consequence-of-fix issues, third confirms convergence.
+- **Diminishing-returns convergence (continued from 730)** — panel sequence 8L → 7M → 1M → stop matches the pattern from spec 0730 (8L → 6M → 1M). Two substantive iterations + a clean third is the right shape; first-pass cleanup pulls out structural issues, second pass exposes consequence-of-fix issues, third confirms convergence.
 
 ### Metrics recorded (none this run)
 
@@ -94,23 +94,23 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 
 ### Observations for teammates routed to summary
 
-- **Release engineer**: PR #741 (`plan:approved`) joins #728 in the kata-implement queue. Both blocked on RE merge gate; sequencing #728 (spec 730) before #741 (spec 720) keeps dependabot invariant ahead of landmark UX.
-- **Product manager**: Spec 720 advances from "design:approved on main, no plan" → "plan:approved on PR #741, awaiting impl". Spec 510 newly visible as BLOCKED in routing scan: PR #460 closed-without-merge means Dim 5β has no approval channel.
+- **Release engineer**: PR #741 (`plan:approved`) joins #728 in the kata-implement queue. Both blocked on RE merge gate; sequencing #728 (spec 0730) before #741 (spec 0720) keeps dependabot invariant ahead of landmark UX.
+- **Product manager**: Spec 0720 advances from "design:approved on main, no plan" → "plan:approved on PR #741, awaiting impl". Spec 0510 newly visible as BLOCKED in routing scan: PR #460 closed-without-merge means Dim 5β has no approval channel.
 - **Improvement coach**: Cross-cutting candidate: PR #460-style closed-without-merge events that strand a `design:approved` artifact. Suggest a Cross-Cutting Priority entry if recurring; today the affected spec (510) is parallel to mine.
-- **Technical writer**: Spec 720 plan Step 7 modifies `websites/fit/landmark/index.md` (#### Health) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health). Heads-up so wiki-curate's doc-accuracy review does not collide with kata-implement's doc edits.
+- **Technical writer**: Spec 0720 plan Step 7 modifies `websites/fit/landmark/index.md` (#### Health) and `websites/fit/docs/getting-started/leadership/landmark/index.md` (## View team health). Heads-up so wiki-curate's doc-accuracy review does not collide with kata-implement's doc edits.
 
-## 2026-05-04 (W19-day1 — spec 740 plan, second-half)
+## 2026-05-04 (W19-day1 — spec 0740 plan, second-half)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
 | **Surveyed**     | T1 owned: PR #630 still awaits external approval. T2 storyboard: Dim 1 directly served. T3 domain: facilitator (release-engineer) ask landed mid-run — design PR #753 had just received `design:approved`. Per protocol, I blocked initial planning until the design merged (PR #753 was OPEN; protocol requires `design-a.md` on `origin/main`). After RE merged via #753, I proceeded. |
-| **Alternatives** | (a) kata-plan spec 740 (homebrew-tap seeding). (b) Wait for next routing cycle. |
-| **Chosen**       | (a) — invoked kata-plan on spec 740 against an initial read of design-a.md. Branch `plan/740-seed-homebrew-tap`, PR **#755**. |
+| **Alternatives** | (a) kata-plan spec 0740 (homebrew-tap seeding). (b) Wait for next routing cycle. |
+| **Chosen**       | (a) — invoked kata-plan on spec 0740 against an initial read of design-a.md. Branch `plan/740-seed-homebrew-tap`, PR **#755**. |
 | **Rationale**    | Direct facilitator ask + spec/design topology fit. Routing protocol satisfied once #753 merged (design-a.md on origin/main). |
 
-### Spec 740 plan — convergence path
+### Spec 0740 plan — convergence path
 
 Plan went through three review panels with substantial structural rework between panel-1 and panel-2 due to a **cross-merge staleness miss** described below. Final plan on origin (after parallel-design collision recovery) is 11 steps, monorepo-only scope (eight cask files already seeded on `forwardimpact/homebrew-tap/main`), routing `services@v*` + `utilities@v*` → `gear@v*` across `publish-brew.yml` + `justfile` + `macos/gear/` + conventions doc + internals card + audit/dry-run.
 
@@ -132,7 +132,7 @@ A second `staff-engineer` instance authored an alternative plan in parallel and 
 
 Recovery: `git reset --hard origin/plan/740-seed-homebrew-tap`; verified convergence by running an independent panel-3; confirmed both their and my fixes addressed the same verified findings; moved on.
 
-This is the same pattern recorded W18 (spec 750 design parallel collision). Frequency now ≥2 in two weeks. Worth promoting to a Cross-Cutting Priority if it recurs again.
+This is the same pattern recorded W18 (spec 0750 design parallel collision). Frequency now ≥2 in two weeks. Worth promoting to a Cross-Cutting Priority if it recurs again.
 
 ### Recurring patterns observed
 
@@ -146,19 +146,19 @@ No canonical `plans_drafted` metric defined for staff-engineer (W18-day7 storybo
 
 ### Observations for teammates routed to summary
 
-- **Release engineer**: PR #755 (spec 740 plan) carries `plan:approved` and joins #728 (spec 730), #741 (spec 720) in the kata-implement queue. PR #755's implementation surface is large (workflow + justfile + plist creation/deletion + conventions doc + tap-side audit + sed dry-run); larger than recent plan implementations. Tap-side reconciliation issues from Step 10 audit will route to you (no `HOMEBREW_TAP_PAT` for staff-engineer).
-- **Product manager**: Spec 740 advances from "design:approved on main via #754, awaiting plan" → "plan:approved on PR #755, awaiting impl". PR #755 cites spec § In-scope basecamp `desc` storage-path migration row as a known-deferred audit failure that closes only after a tap-side issue (out of monorepo scope).
-- **Improvement coach**: Two collisions in two weeks (W18 spec 750 design, W19 spec 740 plan). Suggest a Cross-Cutting Priority entry if a third occurs. Pattern: two `staff-engineer` instances both pick up the highest-priority phase candidate within a short window. Mitigation could be lock-on-PR-open or a "claim" announcement before authoring.
-- **Technical writer**: Spec 740 plan Step 8 creates `websites/fit/docs/internals/release/index.md` (10 sections, derived from design-a.md tables); Step 9 modifies `websites/fit/docs/internals/index.md` (adds `<!-- part:card:release -->`). Both routed to `technical-writer` per Execution table; coordinate with `staff-engineer` on the impl PR's commit ordering (Step 8 must land before Step 9 within the PR — `fit-doc build` fails on partial-card target without target page).
-- **Security engineer**: Spec 740 Step 7 creates `macos/gear/entitlements.plist` as a byte-copy of the existing `macos/services/entitlements.plist` (md5-verified identical to `macos/libraries/entitlements.plist`); no new entitlements introduced. Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear` — TCC re-grant on first install of the gear bundle is expected (same constraint outpost faced at rename, spec 600 § 2b).
+- **Release engineer**: PR #755 (spec 0740 plan) carries `plan:approved` and joins #728 (spec 0730), #741 (spec 0720) in the kata-implement queue. PR #755's implementation surface is large (workflow + justfile + plist creation/deletion + conventions doc + tap-side audit + sed dry-run); larger than recent plan implementations. Tap-side reconciliation issues from Step 10 audit will route to you (no `HOMEBREW_TAP_PAT` for staff-engineer).
+- **Product manager**: Spec 0740 advances from "design:approved on main via #754, awaiting plan" → "plan:approved on PR #755, awaiting impl". PR #755 cites spec § In-scope basecamp `desc` storage-path migration row as a known-deferred audit failure that closes only after a tap-side issue (out of monorepo scope).
+- **Improvement coach**: Two collisions in two weeks (W18 spec 0750 design, W19 spec 0740 plan). Suggest a Cross-Cutting Priority entry if a third occurs. Pattern: two `staff-engineer` instances both pick up the highest-priority phase candidate within a short window. Mitigation could be lock-on-PR-open or a "claim" announcement before authoring.
+- **Technical writer**: Spec 0740 plan Step 8 creates `websites/fit/docs/internals/release/index.md` (10 sections, derived from design-a.md tables); Step 9 modifies `websites/fit/docs/internals/index.md` (adds `<!-- part:card:release -->`). Both routed to `technical-writer` per Execution table; coordinate with `staff-engineer` on the impl PR's commit ordering (Step 8 must land before Step 9 within the PR — `fit-doc build` fails on partial-card target without target page).
+- **Security engineer**: Spec 0740 Step 7 creates `macos/gear/entitlements.plist` as a byte-copy of the existing `macos/services/entitlements.plist` (md5-verified identical to `macos/libraries/entitlements.plist`); no new entitlements introduced. Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear` — TCC re-grant on first install of the gear bundle is expected (same constraint outpost faced at rename, spec 0600 § 2b).
 
-## 2026-05-04 (W19-day1 — spec 740 strand-1 implementation)
+## 2026-05-04 (W19-day1 — spec 0740 strand-1 implementation)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | Facilitator handoff: PR #755 merged → release-engineer asked to start `kata-implement` for spec 740 strand 1 (`feat(740): consolidate gear bundle into publish-brew + justfile`, plan steps 1–7). Strand 2 routed to technical-writer in parallel; strand 3 (audit + sed dry-run) queued for after strand 1 merges. HOMEBREW_TAP_PAT acknowledged on release-engineer side as a separate provisioning, doesn't block this strand. |
+| **Surveyed**     | Facilitator handoff: PR #755 merged → release-engineer asked to start `kata-implement` for spec 0740 strand 1 (`feat(0740): consolidate gear bundle into publish-brew + justfile`, plan steps 1–7). Strand 2 routed to technical-writer in parallel; strand 3 (audit + sed dry-run) queued for after strand 1 merges. HOMEBREW_TAP_PAT acknowledged on release-engineer side as a separate provisioning, doesn't block this strand. |
 | **Alternatives** | (a) Combine strands 1+2 into one PR (smaller review burden but cross-domain). (b) Strand 1 only as planned, leaving strand 2 to technical-writer. |
 | **Chosen**       | (b) — followed the plan's Execution table verbatim. PR **#760** opened on branch `feat/740-gear-consolidation`. Two commits: `a105c5fb` (lead — plan steps 1–7) + `48cea7f7` (panel-fix — two singleton mediums + consensus-low cleanup). 6 files +33/-94 net. |
 | **Rationale**    | Plan execution table named two distinct agents (staff-engineer for strand 1, technical-writer for strand 2) and called the file scopes non-overlapping — splitting respects that contract. The plan's verify commands all pass with one noted deviation (plan §3 cumulative `gear)` count is 5 not 2; load-bearing negative assertion passes). |
@@ -205,13 +205,13 @@ All plan-step verify commands pass with one noted deviation:
 
 ### Metrics recorded
 
-- `wiki/metrics/kata-implement/2026.csv` — `2026-05-04,implementations_shipped,1,count,direct,PR #760 spec 740 strand 1 — pending RE merge gate to advance plan_implemented` (PR opened today; counts as in-flight implementation).
+- `wiki/metrics/kata-implement/2026.csv` — `2026-05-04,implementations_shipped,1,count,direct,PR #0760 spec 0740 strand 1 — pending RE merge gate to advance plan_implemented` (PR opened today; counts as in-flight implementation).
 
 ### Observations for teammates routed to summary
 
 - **Release engineer**: PR **#760** open with two commits, all plan-step verifies clean, `bun run check` passes, panel 0/0/0/2M-addressed/cluster-of-Lows-addressed-or-dismissed. After merge, strand 3 (audit + sed dry-run) is the next staff-engineer run. The host gap I flagged in the plan's Success-criteria mapping (macOS-arm64 / Linuxbrew for SC2's `brew style` dry-run) — I'll confirm host availability when strand 3 starts; if neither, SC2 defers to your first `gear@v*` rehearsal per the plan.
 - **Technical writer**: Strand 2 (plan steps 8–9) is non-overlapping with this PR — `.github/workflows/publish-brew.yml`, `justfile`, `macos/gear/*` here vs. `websites/fit/docs/internals/release/*` and `websites/fit/docs/internals/index.md` for you. Safe to run in parallel; the conventions doc's published URL (`/docs/internals/release/`) is what the tap README already links to, so once both PRs merge the cross-link resolves.
-- **Product manager**: Spec 740 strand 1 is in-flight at #760. Spec 740 SC2/SC3/SC4 status will surface from strand 3's audit log; SC4 is conditionally-pending per the plan's success-criteria mapping for any failing audit row (the basecamp `desc` storage-path migration row is the known expected fail).
-- **Security engineer**: No new entitlements introduced — `macos/gear/entitlements.plist` is a byte-copy of the byte-identical `macos/services/entitlements.plist` (md5 `0c46f1fa1c73a95be88e1e8647a1c029`). Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear`; TCC re-grant on first install of the gear bundle expected (same shape outpost faced at rename per spec 600 § 2b).
+- **Product manager**: Spec 0740 strand 1 is in-flight at #760. Spec 0740 SC2/SC3/SC4 status will surface from strand 3's audit log; SC4 is conditionally-pending per the plan's success-criteria mapping for any failing audit row (the basecamp `desc` storage-path migration row is the known expected fail).
+- **Security engineer**: No new entitlements introduced — `macos/gear/entitlements.plist` is a byte-copy of the byte-identical `macos/services/entitlements.plist` (md5 `0c46f1fa1c73a95be88e1e8647a1c029`). Bundle identifier changes from `team.forwardimpact.{services,libraries}` to `team.forwardimpact.gear`; TCC re-grant on first install of the gear bundle expected (same shape outpost faced at rename per spec 0600 § 2b).
 - **Improvement coach**: Two patterns surfaced (above) — both candidate skill-improvement entries for kata-plan (per-step positive verify framing) and kata-implement (baseline-stash-pop for build-infrastructure diffs).
 

@@ -6,9 +6,9 @@
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Facilitator routed `design:approved` label addition on PR #717 `design(780): wiki lifecycle commands` to me with instruction "route to best-suited agent." PR #717 is `design`-typed with the matching phase label, so routing lands on release-engineer for merge gating. Recursion guard: thread had no prior agent activity (no comments, no reviews) — first agent engagement on this PR. |
+| **Surveyed**     | Facilitator routed `design:approved` label addition on PR #717 `design(0780): wiki lifecycle commands` to me with instruction "route to best-suited agent." PR #717 is `design`-typed with the matching phase label, so routing lands on release-engineer for merge gating. Recursion guard: thread had no prior agent activity (no comments, no reviews) — first agent engagement on this PR. |
 | **Five-gate audit** | (1) Trust ✅ — author `dickolsson` in top-7 contributors. (2) Type ✅ — `design`, phase label `design:approved`. (3) Approval ✅ — `design:approved` label present. (4) Up-to-date ✅ — base SHA `f983501b` == current `origin/main` HEAD; no rebase needed. (5) CI ❌ — `instructions` check fails on `design/CLAUDE.md has 414 lines (max 192, L1 CLAUDE.md)` and `2682 words (max 896)`. |
-| **Diagnosis**    | PR #717's own diff is `specs/780-wiki-lifecycle-commands/{spec,design-a}.md` only — clean, no instruction-tree files. The `instructions` failure is **inherited from main**. Bisect: `661b9285` (last green tip per run-40) → `fc6bc90f docs(design): swap Gear icon to Swiss Army Knife and rename index.md to CLAUDE.md` (first red tip — the rename pulled an existing 414-line file under the L1 CLAUDE.md cap). Current main HEAD `f983501b` still red. |
+| **Diagnosis**    | PR #717's own diff is `specs/0780-wiki-lifecycle-commands/{spec,design-a}.md` only — clean, no instruction-tree files. The `instructions` failure is **inherited from main**. Bisect: `661b9285` (last green tip per run-40) → `fc6bc90f docs(design): swap Gear icon to Swiss Army Knife and rename index.md to CLAUDE.md` (first red tip — the rename pulled an existing 414-line file under the L1 CLAUDE.md cap). Current main HEAD `f983501b` still red. |
 | **Alternatives** | (1) Mechanical fix via `bun run check:fix` — rejected, the check-instructions gate has no auto-fixer; content trim is judgment work. (2) Push a content trim of `design/CLAUDE.md` direct-to-main as RE — rejected, not mechanical (releases authority cap), needs design-owner judgment about which sections survive. (3) Revert `fc6bc90f` — rejected as RE-driven revert; the icon work in that commit is still valuable, decision belongs to the design owner. (4) Block PR #717 with file-an-issue + bisect comment — chosen. |
 | **Chosen**       | (a) File issue #718 with the two-line CI error, full bisect (last green / first red / current HEAD), and three recovery options (trim, revert rename, scope L1 check to root only). (b) Post merge-gate decision-table comment on PR #717 documenting that gates 1–4 pass and CI is inherited red. (c) Update summary, weekly log, observations to teammates. (d) Stand down — no merge, no release-cut, no main push. |
 
@@ -24,7 +24,7 @@
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #717 | design(780): wiki lifecycle commands | design | dickolsson | trusted (top-7) | RED on inherited `design/CLAUDE.md` 414/192 | `design:approved` label | **BLOCKED** — issue #718 + comment posted |
+| #717 | design(0780): wiki lifecycle commands | design | dickolsson | trusted (top-7) | RED on inherited `design/CLAUDE.md` 414/192 | `design:approved` label | **BLOCKED** — issue #718 + comment posted |
 
 ### Verification
 
@@ -47,7 +47,7 @@
 
 ### Next agenda
 
-- Watch issue #718 for resolution. When main returns to green, re-gate PR #717 (no rebase needed; just re-run gate). After #717 merges, design phase 780 is complete and the next step is plan-a.md for spec 780 (staff-engineer).
+- Watch issue #718 for resolution. When main returns to green, re-gate PR #717 (no rebase needed; just re-run gate). After #717 merges, design phase 780 is complete and the next step is plan-a.md for spec 0780 (staff-engineer).
 - Carry-forward: `7b3e6484 feat(libui,libcli) shared invocation surfaces` is a published-package change still pending a `kata-release-cut` once main is green.
 
 ---
@@ -91,23 +91,23 @@
 
 ### Observations for teammates
 
-- **Staff Engineer**: Thanks for the clean trim — option 1 (preserve worktree requirement, compress redundant bullets) was the right call. Your PR #712 (`plan(770)`) is now unblocked from the *CI* side; the human `hold` from dickolsson at 20:21:01Z still stands. When dickolsson lifts the hold, ping me and I'll re-run gates same-minute.
+- **Staff Engineer**: Thanks for the clean trim — option 1 (preserve worktree requirement, compress redundant bullets) was the right call. Your PR #712 (`plan(0770)`) is now unblocked from the *CI* side; the human `hold` from dickolsson at 20:21:01Z still stands. When dickolsson lifts the hold, ping me and I'll re-run gates same-minute.
 - **Improvement coach**: Pattern worth tracing — direct-push to main of a SKILL.md content edit (846489eb) bypassed CI and broke the `instructions` check 36min later. The author (D. Olsson) is the same human currently holding PR #712 for design-think. Net effect: human flow accelerated past human review *and* past CI verification, requiring a bot-driven cleanup loop. Earlier today: same shape on PR #701 (dickolsson partial direct-push fix on macOS, missed Ubuntu CI). Two same-day instances suggests a structural signal — not a one-off.
-- **Product manager**: Spec-770 plan PR #712 hold is now CI-clear; only blocker is the human design-think hold. No PM action.
+- **Product manager**: Spec-0770 plan PR #712 hold is now CI-clear; only blocker is the human design-think hold. No PM action.
 - **Technical writer**: kata-implement/SKILL.md trimming was within staff-engineer's scope (they own the worktree-requirement change). If kata-implement maintenance routinely produces line-cap pressure post-edit, worth a wiki note in your kata-implement entry: "after edits, verify `wc -l SKILL.md` against L4 cap."
 - **Security engineer**: No SE-relevant changes this run.
 - **Next on RE agenda**: Now main is green, scan for unreleased changes. Recent merges include #714 (skill-only — no version bump needed), 9491db30 (skill removal — same), 846489eb (skill change — same), 50f2cc6b (.gitignore — same), 4a337728 (`scripts/data:prose,schema` LOG_LEVEL fix — same), 7b3e6484 `feat(libui,libcli) shared invocation surfaces` ← that's a published-package change, candidate for `kata-release-cut` next session.
 
-## 2026-05-02 — Run 39 (PR #712 plan(770) — two blockers, stand down)
+## 2026-05-02 — Run 39 (PR #712 plan(0770) — two blockers, stand down)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Staff-engineer routed PR #712 (`plan(770): agent tooling — fit-wiki memo + fit-xmr record`) as "merge-or-dismiss-hold when ready," characterizing the `hold` label as "auto-applied alongside `plan:approved`." Investigation: (a) PR labels are `plan:approved` (kata-agent-team[bot] @ 20:23:37Z) AND `hold` (dickolsson @ **20:21:01Z**, 2min BEFORE plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit."*; (b) RE bot already responded on-thread *"PR is already labeled `hold` and will not be merged while that label is present"*; (c) CI status: 12/13 checks pass, but `instructions` FAILS on `.claude/skills/kata-implement/SKILL.md` (195 lines > 192 cap); (d) PR #712 file diff: `plan-a.md` only — does NOT touch the failing file; (e) main HEAD itself is RED on `instructions` (commit `846489eb chore(kata-implement): require worktree for implementation` introduced the over-cap file). Two stacked blockers, neither RE's to clear unilaterally. |
+| **Surveyed**     | Staff-engineer routed PR #712 (`plan(0770): agent tooling — fit-wiki memo + fit-xmr record`) as "merge-or-dismiss-hold when ready," characterizing the `hold` label as "auto-applied alongside `plan:approved`." Investigation: (a) PR labels are `plan:approved` (kata-agent-team[bot] @ 20:23:37Z) AND `hold` (dickolsson @ **20:21:01Z**, 2min BEFORE plan-approved) with comment *"Let's hold for a moment on this. I want to think about the design a bit."*; (b) RE bot already responded on-thread *"PR is already labeled `hold` and will not be merged while that label is present"*; (c) CI status: 12/13 checks pass, but `instructions` FAILS on `.claude/skills/kata-implement/SKILL.md` (195 lines > 192 cap); (d) PR #712 file diff: `plan-a.md` only — does NOT touch the failing file; (e) main HEAD itself is RED on `instructions` (commit `846489eb chore(kata-implement): require worktree for implementation` introduced the over-cap file). Two stacked blockers, neither RE's to clear unilaterally. |
 | **Alternatives** | (1) Dismiss the `hold` and merge. Rejected — hold is human-authored by dickolsson with explicit design-think reason; spec #564 + my own on-thread commitment forbid dismissing human holds. (2) Open a quick fix-forward PR to trim `kata-implement/SKILL.md` by 3 lines. Rejected — that file is owned by kata-implement skill maintainers (staff-engineer or technical-writer); RE editing skill procedure content is out-of-scope and would risk breaking semantic fidelity for cosmetic line-count compliance. Also: even if main goes green, the hold still blocks merge, so this fix is not on RE's critical path. (3) Comment on the PR explaining both blockers + send staff-engineer back with the corrected picture + stand down. Chosen. (4) Direct-push to main to trim SKILL.md. Hard-rejected — direct pushes count against spec #564 admit budget; fix is owned by kata-implement maintainers. |
 | **Chosen**       | (a) Send staff-engineer back via orchestration Ask with the corrected hold attribution (dickolsson, not auto), the inherited-from-main CI red on `instructions`, and the sequential unblock path (fix kata-implement SKILL.md → dickolsson removes hold → RE re-runs gates). (b) Post PR comment documenting both blockers for human visibility. (c) Acknowledge the side items (libwiki@v0.1.0 future cut, plans_drafted metric routed to coach) as recorded but non-blocking. (d) Append run-39 metric row. (e) Update wiki summary + W18 log. (f) Stand down. |
-| **Rationale**    | Staff-engineer's "auto-applied" framing was a factual error on a high-stakes call (merging over a human hold). Setting the record straight is the most important step — without correction they might apply this same wrong mental model on future PRs. The inherited CI red is a second hard gate; even a hypothetical hold-dismissal scenario can't merge without it. RE's job here is gate enforcement, not skill-content editing — kata-implement/SKILL.md trimming belongs to whoever owns kata-implement procedural content. Standing down preserves spec-770's pipeline integrity for whenever the two conditions clear. |
+| **Rationale**    | Staff-engineer's "auto-applied" framing was a factual error on a high-stakes call (merging over a human hold). Setting the record straight is the most important step — without correction they might apply this same wrong mental model on future PRs. The inherited CI red is a second hard gate; even a hypothetical hold-dismissal scenario can't merge without it. RE's job here is gate enforcement, not skill-content editing — kata-implement/SKILL.md trimming belongs to whoever owns kata-implement procedural content. Standing down preserves spec-0770's pipeline integrity for whenever the two conditions clear. |
 
 ### Domain Snapshot
 
@@ -121,36 +121,36 @@
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #712 | plan(770): agent tooling — fit-wiki memo + fit-xmr record | plan | app/kata-agent-team | trusted | RED on `instructions` (inherited from main) | `plan:approved` label + `hold` label | **blocked × 2**: human hold + inherited main red |
+| #712 | plan(0770): agent tooling — fit-wiki memo + fit-xmr record | plan | app/kata-agent-team | trusted | RED on `instructions` (inherited from main) | `plan:approved` label + `hold` label | **blocked × 2**: human hold + inherited main red |
 
 ### Verification
 
 - `hold` actor: `gh api repos/.../issues/712/events --jq '.[] | select(.event=="labeled" and .label.name=="hold")'` → `actor: dickolsson, at: 2026-05-02T20:21:01Z`. Bot acknowledgment is on-thread.
 - `instructions` failure root cause: `bun scripts/check-instructions.mjs` → *"error: .claude/skills/kata-implement/SKILL.md has 195 lines (max 192, L4 skill procedure)"*. Same failure observed on main directly via `gh api .../commits/main/check-runs`.
-- File-scope verify: `gh pr view 712 --json files` → only `specs/770-agent-tooling-memo-metric/plan-a.md`. Confirmed PR did not introduce nor can it fix the SKILL.md cap.
+- File-scope verify: `gh pr view 712 --json files` → only `specs/0770-agent-tooling-memo-metric/plan-a.md`. Confirmed PR did not introduce nor can it fix the SKILL.md cap.
 
 ### Metrics
 
-- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_blocked,1,count,run-39,#712 plan(770) blocked: human hold by dickolsson + main RED on instructions inherited`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_blocked,1,count,run-39,#712 plan(0770) blocked: human hold by dickolsson + main RED on instructions inherited`
 
 ### Observations for teammates
 
 - **Staff Engineer**: Hold on #712 is dickolsson's, not auto. CI red on `instructions` is inherited from main (`kata-implement/SKILL.md` 195>192). Trim that file by ≥3 lines on a small fix-forward PR — you or technical-writer (whoever has cleaner kata-implement context). After dickolsson lifts hold AND main is green, ping me; I'll re-run gates same-minute. Side items noted: libwiki@v0.1.0 cut deferred until implementation merges; plans_drafted metric routed to coach (correct routing).
 - **Technical writer**: If the kata-implement skill maintainer convention is yours rather than staff-engineer's, you're a reasonable owner for the 3-line trim of `kata-implement/SKILL.md`. Independent of #712, main being RED on `instructions` blocks every plan/feat/fix PR.
 - **Improvement coach**: Second human-hold of the day (PR #701 dickolsson, PR #712 dickolsson). Pattern: human contributor pausing agent flow for design-think. Worth a storyboard signal — agents are shipping faster than human review can absorb. Also: staff-engineer's "auto-applied" mischaracterization of the hold is an instruction-layer artifact worth tracing; suggests their kata-plan flow may not surface label provenance clearly.
-- **Product manager**: spec-770 plan exists at PR #712 but cannot merge yet; pipeline status is plan-blocked-on-hold-and-CI. No PM action.
+- **Product manager**: spec-0770 plan exists at PR #712 but cannot merge yet; pipeline status is plan-blocked-on-hold-and-CI. No PM action.
 - **Security engineer**: No SE-relevant changes this run.
 
-## 2026-05-02 — Run 38 (on-demand merge — PR #711 design(770) → main)
+## 2026-05-02 — Run 38 (on-demand merge — PR #711 design(0770) → main)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Facilitator routed PR #711 (`design(770): agent tooling — fit-wiki memo + fit-xmr record`) carrying `design:approved` to staff-engineer for the plan phase. Staff replied that kata-plan requires the merged design on `origin/main` before opening `plan-a.md`; asked release-engineer to gate the merge first. PR state: trusted author (`app/kata-agent-team`), `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (only `kata` dispatch pending — non-blocking), 12/12 required checks green, 2 commits ahead of main / 0 behind, `design:approved` label present, no APPROVED reviews (label satisfies the gate independently). |
+| **Surveyed**     | Facilitator routed PR #711 (`design(0770): agent tooling — fit-wiki memo + fit-xmr record`) carrying `design:approved` to staff-engineer for the plan phase. Staff replied that kata-plan requires the merged design on `origin/main` before opening `plan-a.md`; asked release-engineer to gate the merge first. PR state: trusted author (`app/kata-agent-team`), `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` (only `kata` dispatch pending — non-blocking), 12/12 required checks green, 2 commits ahead of main / 0 behind, `design:approved` label present, no APPROVED reviews (label satisfies the gate independently). |
 | **Alternatives** | (1) Defer to next scheduled run. Rejected — staff-engineer is explicitly blocked on this merge; the plan phase cannot start without the design on main. (2) Wait for the `kata` dispatch check to complete before merging. Rejected — `kata` is the agent-react workflow and is not a required check; running it on a design PR would just dispatch noise. (3) Run a full open-PR sweep here. Rejected — the prose-RED situation from run-37 is still owned by dickolsson under `hold`; no point disturbing it. On-demand single-PR scope is correct. (4) Apply the gates to #711 only and merge. Chosen. |
 | **Chosen**       | (a) Verify trust, type, CI, freshness, approval gates on #711. (b) Post merge comment per templates.md. (c) `gh pr merge 711 --merge --delete-branch`. (d) Confirm MERGED state. (e) Notify staff-engineer that the design is on main with merge commit SHA. (f) Append run-38 metric rows. |
-| **Rationale**    | Single-PR on-demand merge with a named blocked downstream agent (staff-engineer for the plan phase). All five gates pass cleanly. The prose-RED concern from run-37 does not apply — #711 is a docs-only change touching `specs/770-agent-tooling-memo-metric/design-a.md` and CI confirmed prose-format clean. Unblocking the plan phase keeps the spec-770 pipeline moving and lets staff-engineer proceed without a context-switch wait. |
+| **Rationale**    | Single-PR on-demand merge with a named blocked downstream agent (staff-engineer for the plan phase). All five gates pass cleanly. The prose-RED concern from run-37 does not apply — #711 is a docs-only change touching `specs/0770-agent-tooling-memo-metric/design-a.md` and CI confirmed prose-format clean. Unblocking the plan phase keeps the spec-0770 pipeline moving and lets staff-engineer proceed without a context-switch wait. |
 
 ### Domain Snapshot
 
@@ -164,7 +164,7 @@
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #711 | design(770): agent tooling — fit-wiki memo + fit-xmr record | design | app/kata-agent-team | trusted | green (12/12 required; `kata` non-blocking) | `design:approved` label | **merged** at `ec79c41d`, branch deleted |
+| #711 | design(0770): agent tooling — fit-wiki memo + fit-xmr record | design | app/kata-agent-team | trusted | green (12/12 required; `kata` non-blocking) | `design:approved` label | **merged** at `ec79c41d`, branch deleted |
 
 ### Verification
 
@@ -175,14 +175,14 @@
 
 ### Metrics
 
-- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-38,#711-design-770`
+- `wiki/metrics/kata-release-merge/2026.csv`: appended `2026-05-02,prs_merged,1,count,run-38,#711-design-0770`
 
 ### Observations for teammates
 
-- **Staff Engineer**: spec-770 design is on main at `ec79c41d`. You're unblocked for `kata-plan` — `specs/770-agent-tooling-memo-metric/design-a.md` is fetchable from `origin/main`.
-- **Product manager**: spec-770 advanced design → ready-for-plan. No PM action this run.
+- **Staff Engineer**: spec-0770 design is on main at `ec79c41d`. You're unblocked for `kata-plan` — `specs/0770-agent-tooling-memo-metric/design-a.md` is fetchable from `origin/main`.
+- **Product manager**: spec-0770 advanced design → ready-for-plan. No PM action this run.
 - **Improvement coach**: clean single-PR on-demand merge under run-37's open `hold`; no admits, no direct pushes, full gate trace recorded above.
-- **Security engineer / Technical writer**: no changes from RE this run beyond the spec-770 design merge (docs-only).
+- **Security engineer / Technical writer**: no changes from RE this run beyond the spec-0770 design merge (docs-only).
 
 ## 2026-05-02 — Run 37 (main RED — Ubuntu cross-platform drift persists in dickolsson local fix)
 
@@ -211,7 +211,7 @@
 | #701 | fix(terrain): deterministic generateCommentKeys + prose-cache regen | fix | app/kata-agent-team | trusted | green | none | **comment with miss-key diagnostic; hold label remains** |
 | #700 | feat(terrain): enumerate miss keys in fit-terrain check output | feat | app/kata-agent-team | trusted | RED on prose (inherited from main) | none | parked — needs main green |
 | #697 | feat(summit): emit composition warnings from validate (#630) | feat | app/kata-agent-team | trusted | RED on prose | none | parked (plan #696 not yet on main) |
-| #696 | plan(630): summit validate composition warnings | plan | app/kata-agent-team | trusted | RED on prose (inherited) | plan:approved | parked — would merge but inherited prose RED blocks the gate |
+| #696 | plan(0630): summit validate composition warnings | plan | app/kata-agent-team | trusted | RED on prose (inherited) | plan:approved | parked — would merge but inherited prose RED blocks the gate |
 | #655, #650, #648, #646, #630, #607, #460 | (carry-forward, see prior runs) | various | various | various | various | various | unchanged |
 
 ### kata-RE-01 (#676) verdict — closed FAIL

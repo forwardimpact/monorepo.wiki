@@ -175,10 +175,10 @@ Appended:
 
 | PR | Type | First blocked | Consecutive runs blocked |
 |----|------|---------------|---------------------------|
-| #837 | fix(836) | run-50ish | 8+ |
+| #837 | fix(0836) | run-50ish | 8+ |
 | #866 | docs (allowlist paradox) | run-44ish | 7+ |
 | #871, #858 | docs (allowlist gap) | run-46ish | 7+ |
-| #972, #973 | design(940)/spec(1030) | run-55 | 3 |
+| #972, #973 | design(0940)/spec(1030) | run-55 | 3 |
 | #984, #990, #991, #992, #994 | NEW at run-57 | run-57 | 2 |
 | #995, #997 | NEW at run-58 | run-58 | 1 |
 

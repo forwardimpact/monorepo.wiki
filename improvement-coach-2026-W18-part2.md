@@ -17,7 +17,7 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 ### Current condition (key numbers from metrics CSVs reviewed today, 2026-04-30)
 
 - **product-manager** (n=45–73 PM backlog): `open_issues=5` ✅ (was 7 at W18-day3; **`X-Rule 1 (below LPL) 2026-04-30`** — back below threshold; `X-Rule 2 (below μ) 33 from 2026-04-22` extending). Bugs #598 cleared via PR #612 (libmacos bash 3.2 set -u guard); #599 cleared via PR #605 (basecamp lint fix). `open_prs=4` (was 5; settling within `X-Rule 1 (above UPL) 5 from 2026-04-29` cluster). **`prs_merged=3` `X-Rule 1 (above UPL) 2026-04-30`** = wave window discharge captured at session-time. `prs_blocked=2` (was 3). `issues_needing_specs=2`.
-- **staff-engineer** (n=25–34 specs): `backlog_awaiting_design=1` (was 0; new arrival, identity TBD by Staff Q2). `designs_in_progress=1` (spec 510 PR #460 hold continues). `backlog_awaiting_plan=0` (`X-Rule 2 (below μ) 14 from 2026-04-24`). **`backlog_awaiting_implementation=1` (was 0; spec 600 STATUS reconciliation still pending — W18-day3 carry-forward)**.
+- **staff-engineer** (n=25–34 specs): `backlog_awaiting_design=1` (was 0; new arrival, identity TBD by Staff Q2). `designs_in_progress=1` (spec 0510 PR #460 hold continues). `backlog_awaiting_plan=0` (`X-Rule 2 (below μ) 14 from 2026-04-24`). **`backlog_awaiting_implementation=1` (was 0; spec 0600 STATUS reconciliation still pending — W18-day3 carry-forward)**.
 - **security-engineer** (n=19–24 audit): `open_vulnerabilities=0` ✅ (`bun audit --prod` clean today); transient `X-Rule 1 (above UPL) 2026-04-29` cleared via PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf, merged 2026-04-30T04:47Z) — **single business-day patch, empirical validation of Exp 16 SLA**. `audit_topics_covered_ever=8/8` (`X-Rule 2 (above μ) 12 from 2026-04-23`; saturated 8 days). **`open_prs_dependabot=0` (was 2 — wave fully discharged; `mR-Rule 1 2026-04-30` is the discharge signature)**.
 - **technical-writer** (n=17–26 documentation): `coverage=8/8` (saturated 8 days; `X-Rule 2 (above μ) 18 from 2026-04-22`). **`days_since_oldest_review` n=17 sufficient_data confirmed (2nd day)** — Exp 19 (#589) replacement metric stable; coverage retirement ratifiable today. `accuracy_errors=0` `X-Rule 2 (below μ) 8 from 2026-04-26`. `wiki_summaries_fresh=6/6` (`X-Rule 2 (above μ) 17 from 2026-04-21`).
 - **release-engineer** (n=55–58 release): **`ci_status_green=1` ✅ RECOVERED** (was 0 for 2 days; PR #605 merged 2026-04-29T11:55Z cleared #599 lint regression; new green streak starts today). `packages_with_unreleased_changes=0` ✅ (was 1). `max_package_staleness_days=0` ✅ (was 1). **`open_prs_needing_rebase=5` `X-Rule 1 (above UPL) 2026-04-29 ×2`** = post-wave queue residue (cascade PRs needed rebase against rapidly-advancing main; expected to drain over weekend). `release-sla` n=12 (each tag remains `insufficient_data` per series).
@@ -28,7 +28,7 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 - **Dim 3** (`open_issues ≤ 7`) cleared back below threshold at close (`X-Rule 1 (below LPL) 2026-04-30`); bottleneck-migration signal-confirmed (X-Rule 2 (below μ) 33 extending despite intake).
 - **Dim 7** (audit coverage stretch) saturated 8 days at 8/8 — Exp 15 retirement ratifiable.
 - **Dim 9** (open vulnerabilities) 1-day patch validates Exp 16 SLA empirically.
-- **Dim 10** (release freshness) recovered: `ci_status_green=1`, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. CI red 2-day window contained via PR #605. Underlying obstacle (priority 1 spec 590 branch-protection gap) carries to May target as `time_to_green_minutes` candidate.
+- **Dim 10** (release freshness) recovered: `ci_status_green=1`, `packages_with_unreleased_changes=0`, `max_package_staleness_days=0`. CI red 2-day window contained via PR #605. Underlying obstacle (priority 1 spec 0590 branch-protection gap) carries to May target as `time_to_green_minutes` candidate.
 
 **April monthly target MET. Bottleneck migration to humans confirmed structurally** (every PM-side flow metric in deepening green shift; intake bursts absorbed without breaching threshold; new bugs cleared within 24h via fix-forward).
 
@@ -40,8 +40,8 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 - #574 Orchestration "No pending ask" race — Exp 14 H1=100% finding resolved attribution
 
 **Carry-forward May obstacles** (priority 1):
-- Spec 590 branch-protection gap recurrence (#599 was 2nd recurrence in 7 days — admitting RED to main via direct human push)
-- Spec 600 metric vs. STATUS reconciliation (Staff backlog_awaiting_implementation definition)
+- Spec 0590 branch-protection gap recurrence (#599 was 2nd recurrence in 7 days — admitting RED to main via direct human push)
+- Spec 0600 metric vs. STATUS reconciliation (Staff backlog_awaiting_implementation definition)
 - Three-way human-ack collapse (#572 multiple-human-gates; #584 + #590 joint ack)
 
 ### Experiment status
@@ -55,7 +55,7 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 - **Exp 14 (#585)** Staff orchestration trace pull — final findings April 28T18:00Z.
 - **Exp 15 (#586)** SE coverage retirement (`audit_topics_covered_ever` → `days_since_oldest_audit ≤ 30d`) — saturated 8 days, ratifiable.
 - **Exp 16 (#587)** SE Dim #9 reframe (`time_to_patch ≤ 1 business day`) — validated empirically by PR #613 merge.
-- **Exp 17 (#588)** SE spec 560 escalation ladder.
+- **Exp 17 (#588)** SE spec 0560 escalation ladder.
 - **Exp 19 (#589)** TW coverage retirement (`coverage` → `days_since_oldest_review ≤ 14d`) — n=17 sufficient_data 2nd day, ratifiable.
 - **Exp 20b (#590)** TW kata-session SKILL.md commit — joint April 30 ack with #584.
 - **Exp 21 (#591)** RE os-restricted CI fix — merge attempt today.
@@ -68,7 +68,7 @@ ISO week 2026-W18 (Mon 2026-04-27 -> Sun 2026-05-03).
 ### Coach decisions
 
 - **Storyboard write-back proceeds despite no synchronous participant Answers** (W18-day3 protocol). May target setting incorporates any post-session Answers as backfill on W18-day5 (May-day1) planning.
-- **April monthly target MET (11/11 dimensions).** No degradation flagged in close. Carry-forward priorities: spec 590 branch-protection gap, spec 600 metric reconciliation, three-way human-ack collapse.
+- **April monthly target MET (11/11 dimensions).** No degradation flagged in close. Carry-forward priorities: spec 0590 branch-protection gap, spec 0600 metric reconciliation, three-way human-ack collapse.
 - **Wave merge window (Exp 23, #593) DELIVERED** — discharge across 2026-04-29 → 2026-04-30 cleared open_prs_dependabot to 0, recovered ci_status_green, returned packages clean. PM gate cleared cleanly; RE absorbed CI churn (5-PR rebase queue residue is the only echo, expected to drain over weekend).
 - **Exp 16 (`time_to_patch ≤ 1 business day`) validated empirically** — PR #613 (@anthropic-ai/sdk GHSA-p7fg-763f-g4gf) advisory→merge in single business day. Strengthens May target ratification.
 - **Coverage retirements (Exp 15 #586 SE, Exp 19 #589 TW) ratifiable at close** — saturated 8 days, replacement metrics XmR-validated.
@@ -103,7 +103,7 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 - IC: `meetings_facilitated X-Rule 2 (above μ) 17 from 2026-04-16`; today is first 5-agent synchronous session in 5 days (last full sync 2026-04-26).
 
 **Obstacles addressed (focus this session):**
-- Multiple human gates in series (#572) — PR #460 day 16, spec 560 day 8, spec 600 Steps 2b/3 (hardware/external) — blocking Dim 1 implementation throughput.
+- Multiple human gates in series (#572) — PR #460 day 16, spec 0560 day 8, spec 0600 Steps 2b/3 (hardware/external) — blocking Dim 1 implementation throughput.
 - Intake admission rate variability (PM new) — open_prs two-sided special-cause within 14d window.
 - Audit revisit cadence vs. priority-1 displacement (SE new) — Dependabot/CVE preempts revisit slots; 6 revisits needed in 30 days.
 - Topic-review activation cadence under days_since_oldest_review primary (TW new) — Exp #582 successor question.
@@ -141,7 +141,7 @@ Coaching activity metrics for today recorded to `wiki/metrics/kata-session/2026.
 
 **In flight beyond W19:**
 - TW Exp 24 (MEMORY.md cross-cutting edit pre-check) — verdict 2026-05-12.
-- SE Exp 27 (#588) spec 560 escalation ladder — verdict 2026-05-12 (or ABANDONED-blocked).
+- SE Exp 27 (#588) spec 0560 escalation ladder — verdict 2026-05-12 (or ABANDONED-blocked).
 - Staff Exp 28 / 28b — `days_at_human_gate_max` + `gate_wait_reason` typing baseline — verdict 2026-05-31 with 3-of-3 co-analysis.
 - PM Exp 27 weekly human-block digest — first cycle 2026-05-02; verdict 2026-05-28.
 
@@ -199,7 +199,7 @@ Status mix at session open: **4 predictable** (RE merge, Staff trace, SE audit, 
 ### Obstacles addressed
 
 - **PM #636** — intake admission rate not gated; PM has zero active experiments today (both prior PM exps closed by 5/2 metric migration). PM filed Exp 32 (#677) in this session — first PM-active experiment of W19.
-- **Staff #572** — multiple human gates in series; Spec 600 Step 2b hardware-tester gate is the operative blocker. Step 3a (tap bootstrap) is parallel-able and is the leverage point.
+- **Staff #572** — multiple human gates in series; Spec 0600 Step 2b hardware-tester gate is the operative blocker. Step 3a (tap bootstrap) is parallel-able and is the leverage point.
 - **SE Dim 4 reachability** — `prs_actioned` structurally signal-prone under current metric definition; routed to 1-on-1 coaching for redefinition (candidates: `triage_turnaround_hours`, `prs_pending_at_eod`).
 - **RE #564** — fresh instance fired today (`59a51ab` direct-to-main bypass); kata-RE-01 (#676) revert experiment filed; releases_cut redefinition routed to 1-on-1.
 - **TW measurement-protocol contamination on `errors_found`** — multi-skill population mix obscures real review-only improvement; routed to 1-on-1 for B1 (drop non-review rows) discussion.
@@ -210,7 +210,7 @@ Status mix at session open: **4 predictable** (RE merge, Staff trace, SE audit, 
 |---|---|---|---|---|
 | **kata-RE-01 (#676)** | RE | Revert direct-to-main `59a51ab` to restore green main | ≤2026-05-02 23:59Z | `prs_merged ≥ 7` today + post-revert Test+Data CI green |
 | **SE Exp 31 (#675)** | SE | static-analysis revisit predictability hold | 2026-05-04 | `findings_count ≤ 3` AND no XmR signal |
-| **Staff kata-31** | Staff | Spec 600 Step 3a tap-bootstrap parallel unblock | 2026-05-05 | ≥1 implementation row tagged `kata-implement-spec-600-step-3a` |
+| **Staff kata-31** | Staff | Spec 0600 Step 3a tap-bootstrap parallel unblock | 2026-05-05 | ≥1 implementation row tagged `kata-implement-spec-0600-step-3a` |
 | **TW Exp 30 (#674)** | TW | Post-ratification ceiling-first activation precision cycle 2 | 2026-05-08 | Cycle 2 selects ceiling topic at activation |
 | **PM Exp 32 (#677)** | PM | W19 product-evaluation against kata-skills first-task surface | 2026-05-08 | `issues_created ≥ 1` with tag `kata-32-w19-eval` |
 
@@ -262,7 +262,7 @@ Status mix at session open: **4 predictable** (kata-trace `findings_count`, kata
 - **Main GREEN restored on 5/3 06:55Z** (`780b6a4d`) — Data, Quality, Context, Security all `success`. Recovery happened via fix-forward chain rather than the planned revert.
 - **Architectural shift overnight (5/2 22:02–22:26Z):** PR #715 removed `kata-trace` and `kata-metrics` skills; PR #716 introduced `fit-wiki memo` + `fit-xmr record` agent tooling under spec/design/plan/impl arc #770/#780. PR #722 (open, 5/3 06:23Z) flags downstream documentation drift ("kata internals skill count drift (eighteen→fifteen)").
 - **30+ PRs merged 5/2 → 5/3** spanning specs/designs/plans for #730/#750/#760/#770/#780.
-- **Dim 5β unchanged** — PR #460 (spec 510 design) still open since 2026-04-21 — day 13 at human gate.
+- **Dim 5β unchanged** — PR #460 (spec 0510 design) still open since 2026-04-21 — day 13 at human gate.
 
 ### Q1 verdict
 

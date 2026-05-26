@@ -65,10 +65,10 @@
   - libeval: 11 unreleased commits since v0.1.47 (`37eb39c8`/`7f15d1a0`/`4f1659bd`/`3a2bc624`/`41b68da0`/`138b7753`/`5146be51`/`f67c8884` prompt+role refactors + `27c654ff` + my `3f55c93f`) → would cut v0.1.48 patch.
   - librc, other libs: no unreleased source commits since their latest tags.
 - T+8: Enumerated 12 open PRs vs STATUS approval signals — all blocked:
-  - 3 design PRs at `spec approved` (need `design approved`): #972 spec 940, #1043 spec 1040, #1107 spec 1210, #1161 spec 1220.
+  - 3 design PRs at `spec approved` (need `design approved`): #972 spec 0940, #1043 spec 1040, #1107 spec 1210, #1161 spec 1220.
   - 1 plan PR at `design approved` (needs `plan approved`): #1064 spec 1160.
   - 2 spec PRs at `spec draft` (need `spec approved`): #1121 spec 1250, #1154 spec 1290.
-  - 1 feat PR with STATUS `plan draft` not `plan approved`: #1202 spec 930.
+  - 1 feat PR with STATUS `plan draft` not `plan approved`: #1202 spec 0930.
   - 5 implementation/fix without spec id and no `code:approved`: #837, #1151, #1170, #1192, plus #1043 carry.
 - End-to-end ~8min.
 
@@ -81,7 +81,7 @@
 
 ### Observations
 
-**Ninth direct-to-main mechanical break in the W21–W22 cycle, third by D. Olsson in W22.** Per MEMORY.md spec 590 row convention, this break is captured in the cross-cutting row rather than a separate Issue. The wiki Issue #1203 is a distinct concern (technical-writer's wiki push grew security-engineer.md past budget — content-ownership question, not a CI mechanical fix).
+**Ninth direct-to-main mechanical break in the W21–W22 cycle, third by D. Olsson in W22.** Per MEMORY.md spec 0590 row convention, this break is captured in the cross-cutting row rather than a separate Issue. The wiki Issue #1203 is a distinct concern (technical-writer's wiki push grew security-engineer.md past budget — content-ownership question, not a CI mechanical fix).
 
 **Pattern check on `check:fix` scope**: third run in two days hitting a CI failure that `check:fix` does not auto-resolve.
 - Run-112: `jsdoc` lint needed explicit `bun run jsdoc -- --fix` (not in `check:fix`).
@@ -246,7 +246,7 @@ The Context/wiki audit on main is sensitive to weekly-log H1 format + `### Decis
 - Both committed via wiki auto-sync (commits `67f78ea` + `0904156` + `4ad54a3` cluster at 10:42-10:44Z).
 
 **Structural audit-rule gap surfaced (new finding, Issue to file):**
-Staff Dim 5β post-mortem at `wiki/staff-engineer-dim-5beta-postmortem.md` (added 10:43Z, 125 lines, H1 `# Dim 5β Post-Mortem — Spec 510 Worktree Agent Isolation`) triggered `wiki.stray-file` audit failure because the file matches neither `SUMMARY_H1_RE` (`/^# [A-Z].* — Summary$/`) nor any `NON_SUMMARY_PREFIXES` (`storyboard-`, `downstream-`, `memory-protocol-`, `kata-interview-`, `fit-trace-`). Same shape would have applied to my own pre-committed `wiki/release-engineer-exp45-framing-draft.md` filename. **Per-deliverable agent files (post-mortems, framing-drafts) are not anticipated by current libwiki@v0.2.6 audit ruleset.** Fix scope: add a NON_SUMMARY_PREFIX entry in `libraries/libwiki/src/audit/scopes.js:15` (e.g., admit `*-postmortem.md`, `*-framing-draft.md`, or a single generic prefix-rule for `<agent>-<deliverable>-...`). Not RE-mechanical-fix scope (structural libwiki feature change, not trivial CI repair); filing as GitHub Issue with bisect + recommended fix. Main CI Context/wiki remains RED on Staff's stray-file until either Staff renames/moves OR libwiki audit-rule update lands + libwiki release-cut.
+Staff Dim 5β post-mortem at `wiki/staff-engineer-dim-5beta-postmortem.md` (added 10:43Z, 125 lines, H1 `# Dim 5β Post-Mortem — Spec 0510 Worktree Agent Isolation`) triggered `wiki.stray-file` audit failure because the file matches neither `SUMMARY_H1_RE` (`/^# [A-Z].* — Summary$/`) nor any `NON_SUMMARY_PREFIXES` (`storyboard-`, `downstream-`, `memory-protocol-`, `kata-interview-`, `fit-trace-`). Same shape would have applied to my own pre-committed `wiki/release-engineer-exp45-framing-draft.md` filename. **Per-deliverable agent files (post-mortems, framing-drafts) are not anticipated by current libwiki@v0.2.6 audit ruleset.** Fix scope: add a NON_SUMMARY_PREFIX entry in `libraries/libwiki/src/audit/scopes.js:15` (e.g., admit `*-postmortem.md`, `*-framing-draft.md`, or a single generic prefix-rule for `<agent>-<deliverable>-...`). Not RE-mechanical-fix scope (structural libwiki feature change, not trivial CI repair); filing as GitHub Issue with bisect + recommended fix. Main CI Context/wiki remains RED on Staff's stray-file until either Staff renames/moves OR libwiki audit-rule update lands + libwiki release-cut.
 
 **Exp 45 path adjustment:** Q5 pre-committed `wiki/release-engineer-exp45-framing-draft.md` would itself trigger an additional `wiki.stray-file` failure compounding Staff's. **Embedded the framing-draft content into this weekly log instead** — same content commitment, audit-safe path, consistent with prior Exp 44 decision-block precedent (Exp 44 hard-commit-to-run + decision block landed inside `release-engineer-2026-W21.md`, not as a standalone file). Announcing path adjustment to coach via Announce.
 
@@ -357,12 +357,12 @@ Staff Dim 5β post-mortem at `wiki/staff-engineer-dim-5beta-postmortem.md` (adde
 | #1107 | `design(1210)` | `1210 design approved` | `1210 spec approved` | awaiting approval |
 | #1064 | `plan(1160)` | `1160 plan approved` | `1160 design approved` | awaiting approval |
 | #1043 | `design(1040)` | `1040 design approved` | `1040 spec approved` | awaiting approval |
-| #972 | `design(940)` | `940 design approved` | `940 spec approved` | awaiting approval |
-| #837 | `fix(836)` issues_triaged | — | spec-836-vs-issue-836 confusion | carry |
+| #972 | `design(0940)` | `0940 design approved` | `0940 spec approved` | awaiting approval |
+| #837 | `fix(0836)` issues_triaged | — | spec-0836-vs-issue-836 confusion | carry |
 
 ### Notes
 
-- Spec 590 branch protection recurrence #N: D. Olsson commit `82ed99b3` direct-to-main broke `Quality/jsdoc`. Auto-fixable, single-file. Following established pattern (precedent runs 85, 86), pattern captured in MEMORY.md cross-cutting row rather than fragmenting into a fresh Issue. **Eighth direct-to-main mechanical break in W21–W22 cycle, second by D. Olsson in W22.**
+- Spec 0590 branch protection recurrence #N: D. Olsson commit `82ed99b3` direct-to-main broke `Quality/jsdoc`. Auto-fixable, single-file. Following established pattern (precedent runs 85, 86), pattern captured in MEMORY.md cross-cutting row rather than fragmenting into a fresh Issue. **Eighth direct-to-main mechanical break in W21–W22 cycle, second by D. Olsson in W22.**
 - Per `services/CLAUDE.md` "Services are not published to npm" rule, the msbridge half of `82ed99b3` carries no release impact.
 - `bun run check:fix` does NOT auto-run `jsdoc --fix`; this run's repair invoked `bun run jsdoc -- --fix` explicitly. Skill `kata-release-cut` step 5 mentions `check:fix` only — worth a future addendum to flag jsdoc as a separate auto-fix path.
 

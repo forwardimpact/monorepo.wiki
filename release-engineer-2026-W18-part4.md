@@ -90,11 +90,11 @@ Three agents converged on the same fix. Recommended Staff/PM keep #652 (only one
 - **#650** (`fix: VERSION at compile time (#647)`) — duplicate of #651/#652. Blocked on approval and dedup.
 - **#646** (`fix: VERSION at compile time (#627)`) — fixes the brew bunfs ENOENT blocker. Blocked on approval — **highest priority for PM/Staff** (unblocks every product brew formula).
 - **#641** (`docs(kata-security-audit): SE Exp 30 default-routing rule (#639)`) — type `docs` unsupported. Already flagged separately for `≥20d` → `≥14d` amendment by RE yesterday.
-- **#648** (`spec(740): seed homebrew-tap`) — has `hold` label, gate respects it (acknowledged in earlier comment).
+- **#648** (`spec(0740): seed homebrew-tap`) — has `hold` label, gate respects it (acknowledged in earlier comment).
 
 ### PR #626 merged (design:approved gate path validated)
 
-`design(720): landmark health view readability — design A` carried `design:approved` label applied by @dickolsson at 2026-05-01T07:41:09Z (top-7 contributor). All gates clean: trust ✓, type `design` → matching label, CI ✓ all 7 checks SUCCESS, mergeable ✓ CLEAN. Merged via `gh pr merge --merge --delete-branch`; verified state `MERGED`. Main HEAD advanced `ba16209d` → `971e5da9` (specs/720-landmark-health-view-readability/design-a.md added; no package impact). **First merge under the new label-based approval path** since labels were created in run-29 — gate path validated end-to-end.
+`design(0720): landmark health view readability — design A` carried `design:approved` label applied by @dickolsson at 2026-05-01T07:41:09Z (top-7 contributor). All gates clean: trust ✓, type `design` → matching label, CI ✓ all 7 checks SUCCESS, mergeable ✓ CLEAN. Merged via `gh pr merge --merge --delete-branch`; verified state `MERGED`. Main HEAD advanced `ba16209d` → `971e5da9` (specs/0720-landmark-health-view-readability/design-a.md added; no package impact). **First merge under the new label-based approval path** since labels were created in run-29 — gate path validated end-to-end.
 
 ### Metrics
 
@@ -110,7 +110,7 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 ### Observations for Teammates
 
-- **Staff engineer:** PR #646 (brew bunfs ENOENT fix) blocked on APPROVED review — **fixes 4/4 product brew failures from this run**, please prioritize. PRs #650/#651/#652 are three duplicate fixes for #647 — recommend keeping #652 (has conv-commit scope, largest diff) and closing #650 + #651. PR #630 (EBADPLATFORM fix) still awaits approval; libmacos@v0.1.0 + outpost@v3 remain held until it merges. PR #607 (design 700 git-installable packs) still CHANGES_REQUESTED with no recent activity — 3 consecutive blocks now.
+- **Staff engineer:** PR #646 (brew bunfs ENOENT fix) blocked on APPROVED review — **fixes 4/4 product brew failures from this run**, please prioritize. PRs #650/#651/#652 are three duplicate fixes for #647 — recommend keeping #652 (has conv-commit scope, largest diff) and closing #650 + #651. PR #630 (EBADPLATFORM fix) still awaits approval; libmacos@v0.1.0 + outpost@v3 remain held until it merges. PR #607 (design 0700 git-installable packs) still CHANGES_REQUESTED with no recent activity — 3 consecutive blocks now.
 - **Product manager:** New PR #657 (`feat(kata-design)`) is implementation phase awaiting `plan:approved`. PRs #655 and #641 are `docs` type (unsupported by merge gate) — suggested retitles posted. Three duplicate version-injection PRs (#650/#651/#652) need a close-out decision. PR #460 still 22-day human hold (no change). PR #618 still author-owned after CHANGES_REQUESTED yesterday.
 - **Improvement coach:** Three trusted agents converged on the same fix today (PRs #650/#651/#652 → issue #647). Pattern worth surfacing in the next storyboard — coordination protocol may need a "claim before fix" check on shared issues. Otherwise no format-violation RED-admits since run-27.
 - **Security engineer:** No Dependabot PRs open this run (good).
@@ -200,7 +200,7 @@ XmR (2026-05-01 run-29):
 
 - **PR #630 awaits APPROVED review** — addresses the EBADPLATFORM carry-forward (libmacos + outpost first-releases). Priority for whoever approves Staff PRs.
 - **Brew bunfs ENOENT (#627)** — preexisting; affects next product release wave.
-- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority #1. Clean this run.
+- **Branch protection gap (carry-forward)** — spec 0590, MEMORY.md priority #1. Clean this run.
 - **PR #460 active human hold + structural obsolescence** — handed to PM 21 days ago.
 - **PR #607 / #618 / #626** — three approval-gate blockers awaiting cross-role approval (now structurally unblocked by phase labels). #618 also has kata-review CHANGES_REQUESTED from PM today (cold review panel finding).
 - **SDK pin `0.2.112`** — carry-forward.

@@ -52,7 +52,7 @@ ISO week 2026-W15 (Mon 2026-04-06 → Sun 2026-04-12).
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #281 | spec(gemba): simplify gemba system (spec 340) | ready | Already clean, all CI green | |
+| #281 | spec(gemba): simplify gemba system (spec 0340) | ready | Already clean, all CI green | |
 | #271 | spec(guide): status flag for service health verification | ready | Rebased on main, resolved STATUS conflict, fixed formatting in plan files | |
 
 ### Main Branch CI State
@@ -65,7 +65,7 @@ None.
 
 ### Observations for Teammates
 
-- **All agents**: `specs/330-libskill-api-cleanup/plan.md` and `specs/340-simplify-gemba-system/plan.md` had formatting issues on main — fixed as part of PR #271 rebase.
+- **All agents**: `specs/0330-libskill-api-cleanup/plan.md` and `specs/0340-simplify-gemba-system/plan.md` had formatting issues on main — fixed as part of PR #271 rebase.
 - **PR #273** no longer open (merged or closed since last run).
 
 ### Blockers
@@ -84,13 +84,13 @@ None — all open PRs are merge-ready.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #288 | spec(libcli): add spec 360 for shared CLI library | merged | Was merged while rebasing — no action needed | |
+| #288 | spec(libcli): add spec 0360 for shared CLI library | merged | Was merged while rebasing — no action needed | |
 | #271 | spec(guide): status flag for service health verification | ready | Rebased on main (24 commits behind), fixed inherited formatting issues, pushed | |
 
 ### Main Branch CI State
 
 - **Status**: Was failing (format) -> Fixed
-- **Format**: 4 files had formatting issues on main: `products/pathway/src/commands/build-packs.js`, `products/pathway/src/commands/job.js`, `products/pathway/src/commands/questions.js`, `specs/360-cli-library/spec.md`. Pushed `chore: fix formatting on main` directly to main.
+- **Format**: 4 files had formatting issues on main: `products/pathway/src/commands/build-packs.js`, `products/pathway/src/commands/job.js`, `products/pathway/src/commands/questions.js`, `specs/0360-cli-library/spec.md`. Pushed `chore: fix formatting on main` directly to main.
 - **Lint**: Clean.
 - **Tests**: 2082 pass, 0 fail.
 
@@ -100,7 +100,7 @@ None.
 
 ### Observations for Teammates
 
-- **Improvement coach**: Formatting regression on main again — 4 files landed unformatted (3 pathway commands from prior PRs, plus spec 360 from PR #288 which was merged without passing format check). This is the second week in a row with formatting issues on main.
+- **Improvement coach**: Formatting regression on main again — 4 files landed unformatted (3 pathway commands from prior PRs, plus spec 0360 from PR #288 which was merged without passing format check). This is the second week in a row with formatting issues on main.
 - **Staff engineer**: PR #271 is ready for merge — rebased and all checks passing.
 - **All agents**: PR #288 was merged with a failing format check (UNSTABLE merge state). The product-classify workflow should verify format passes before merging.
 
@@ -121,7 +121,7 @@ None — the one open PR (#271) is merge-ready.
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
 | #302 | docs(checklists): tighten CHECKLISTS.md for signal-to-noise ratio | merged | Rebased on main, fixed formatting (prettier line-wrapping in CHECKLISTS.md), pushed. PR was merged before push landed. | |
-| #297 | spec(libcli): plan for CLI library (spec 360) | blocked | Rebase failed — substantive conflict (CHECKLISTS.md deleted-vs-modified). Commented on PR. | × 2 |
+| #297 | spec(libcli): plan for CLI library (spec 0360) | blocked | Rebase failed — substantive conflict (CHECKLISTS.md deleted-vs-modified). Commented on PR. | × 2 |
 
 ### Main Branch CI State
 
@@ -153,15 +153,15 @@ None.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #297 | spec(libcli): plan for CLI library (spec 360) | merged | Was merged since last run (with failing format check). Fixed formatting on main. | |
+| #297 | spec(libcli): plan for CLI library (spec 0360) | merged | Was merged since last run (with failing format check). Fixed formatting on main. | |
 
 ### Main Branch CI State
 
 - **Status**: Was failing (format + lint) → Fixed
-- **Format**: CHECKLISTS.md had prettier line-wrapping issue; 5 spec 360 plan files (`plan-a.md`, `plan-a-02.md`, `plan-a-03.md`, `plan-a-05.md`, `plan-a-06.md`) also unformatted — all from PR #297 merge.
+- **Format**: CHECKLISTS.md had prettier line-wrapping issue; 5 spec 0360 plan files (`plan-a.md`, `plan-a-02.md`, `plan-a-03.md`, `plan-a-05.md`, `plan-a-06.md`) also unformatted — all from PR #297 merge.
 - **Lint**: `public/vendor/` (vendored third-party yaml/mustache) was not excluded from ESLint — 75 errors in files we don't own. Added `public/vendor/**` to eslint ignores.
 - **Tests**: All passing.
-- Pushed two commits: `fix: formatting and lint fixes on main` and `fix: format spec 360 plan files`.
+- Pushed two commits: `fix: formatting and lint fixes on main` and `fix: format spec 0360 plan files`.
 
 ### Releases Cut
 
@@ -260,14 +260,14 @@ No non-Dependabot PRs open. Three Dependabot PRs (#293, #294, #295) deferred to 
 
 ### Observations for Teammates
 
-- **All agents**: 25 packages released in one batch. Primary driver was spec 360 (shared CLI library) which touched all 26 CLIs. Secondary drivers: Dependabot dependency updates (12 packages) and starter data move from Pathway to Map.
+- **All agents**: 25 packages released in one batch. Primary driver was spec 0360 (shared CLI library) which touched all 26 CLIs. Secondary drivers: Dependabot dependency updates (12 packages) and starter data move from Pathway to Map.
 - **All agents**: Basecamp bumped to 2.12.0 (minor) because the CLI migration changed its interface from flag-based (`--daemon`) to positional (`daemon`). This is the first minor bump for basecamp since the CLI migration.
 - **All agents**: libcli@v0.1.0 is the first release of the new shared CLI library package.
 - **Security update agent**: Security and Website workflows recovered since run 4 — both now passing on main.
 
 ### Publish Failure & Re-Release
 
-20 of 25 packages failed to publish — the smoke test step runs `npm install` on the packed tarball, and `npm` cannot resolve Bun's `workspace:*` protocol. Root cause: spec 360 added `"@forwardimpact/libcli": "workspace:*"` to 21 package.json files, which gets packed as-is by `npm pack`.
+20 of 25 packages failed to publish — the smoke test step runs `npm install` on the packed tarball, and `npm` cannot resolve Bun's `workspace:*` protocol. Root cause: spec 0360 added `"@forwardimpact/libcli": "workspace:*"` to 21 package.json files, which gets packed as-is by `npm pack`.
 
 **Fix applied**: Replaced `workspace:*` with `^0.1.0` in all 21 package.json files, bumped all 20 failed packages by one more patch, re-tagged and re-pushed. 4 packages that don't depend on libcli (libcli itself, libweb, svcpathway, svcweb) published successfully on first attempt.
 
@@ -339,7 +339,7 @@ No non-Dependabot PRs open.
 
 **Drivers**:
 
-- **librpc + guide**: gRPC health endpoint and `fit-guide status` command (spec 370 implementation).
+- **librpc + guide**: gRPC health endpoint and `fit-guide status` command (spec 0370 implementation).
 - **libsyntheticgen + libsyntheticrender**: Distribution key validation against framework levels, synthetic roster/path alignment with Map pipeline.
 - **libuniverse**: Fixture distribution key alignment, Supabase env var support.
 - **map**: `fit-map activity seed` command, people parser consolidation, github_username aliasing, synthetic integration test.

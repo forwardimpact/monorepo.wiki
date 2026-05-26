@@ -32,7 +32,7 @@ supply chain is the highest-risk attack surface for a public repository.
 | --- | --- | --- | --- |
 | 1 | `brew install just` not version-pinned in publish-macos.yml | medium | Fixed (PR #145) |
 | 2 | `deno-version: v2.x` major range in publish-macos.yml | low | Fixed (PR #145) |
-| 3 | `bun-version: latest` in all 13 workflows | low | Spec filed (PR #146, spec 160) |
+| 3 | `bun-version: latest` in all 13 workflows | low | Spec filed (PR #146, spec 0160) |
 
 ### Positive Findings
 
@@ -91,6 +91,6 @@ supply chain is the highest-risk attack surface for a public repository.
 
 ### Blockers and Deferred Work
 
-- **Bun version pinning (spec 160)**: Needs review and implementation
+- **Bun version pinning (spec 0160)**: Needs review and implementation
 - **Next audit topic**: npm-dependencies
 - **Dependabot skill SHA inventory**: setup-node listed in 5 files, only in 3

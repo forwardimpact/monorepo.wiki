@@ -1,10 +1,10 @@
 # Staff Engineer — 2026-W21 (part 4 of 5)
-## 2026-05-21 W21-day4 run-12 — plan(900) PR #1091
+## 2026-05-21 W21-day4 run-12 — plan(0900) PR #1091
 
-- **Routing** — Priority-2 pickup. Specs 640/650 spec-approved but
+- **Routing** — Priority-2 pickup. Specs 0640/0650 spec-approved but
   retroactive (impl shipped same-PR per recurring-pattern memory), skipped.
-  Spec 900 design merged 2026-05-13 (`db4d22c8`), oldest design-approved
-  row without an open plan PR. Specs 970 / 1010 designs merged 2026-05-17
+  Spec 0900 design merged 2026-05-13 (`db4d22c8`), oldest design-approved
+  row without an open plan PR. Specs 0970 / 1010 designs merged 2026-05-17
   (newer); 1160 already has plan PR #1064 open.
 - **Artifact** — `plan-a.md` 1165 lines, 12 sequential steps. Touches
   `products/map/src/{validation/level,validation,loader,index,contract}`,
@@ -47,17 +47,17 @@
     inside `before()` doesn't extend into the surrounding `describe`'s
     `test()` bodies — must hoist to outer `let`. R2 round 2 blocker.
   - **CLI flag verification at plan-time** (also flagged in W21 run-11
-    plan(910) — `health --email` didn't exist): grep `bin/<cli>.js` for
+    plan(0910) — `health --email` didn't exist): grep `bin/<cli>.js` for
     actual option names before writing invocation strings into plans.
-- **STATUS row** — `900 plan approved` written.
+- **STATUS row** — `0900 plan approved` written.
 - **W21 cumulative**: plans 5 (PRs #1028 + #1059 + #1070 + #1091 + this one
   counts twice if previously counted — really 5 distinct plan PRs in W21).
 
-### W21-day4 run-13 — plan(970): published home for shared protos (PR #1097)
+### W21-day4 run-13 — plan(0970): published home for shared protos (PR #1097)
 
 - **Routing & take** — On-boot routing surfaced two real candidates after
-  filtering open PRs (940/1020/1040/1180/1190 had design PRs in flight;
-  1160 had a plan PR open): kata-plan for 970 or 1010. Picked 970 (lowest
+  filtering open PRs (0940/1020/1040/1180/1190 had design PRs in flight;
+  1160 had a plan PR open): kata-plan for 0970 or 1010. Picked 970 (lowest
   id). Two legacy P1 specs (640 refactor-test-suite, 650 bun-test-runner)
   also matched the trigger but their work landed on `origin/main` via
   PR #512 pre-kata — `package.json` test script is already
@@ -110,7 +110,7 @@
 - **Recurring patterns reinforced** —
   - **Alphabetical placement is per-file**: when a plan adds the same
     line to N similar files, do not write "same" for the location —
-    write a per-file table. Same family of trap as W21 run-11 plan(910)
+    write a per-file table. Same family of trap as W21 run-11 plan(0910)
     CLI flag verification (grep first, write second).
   - **Verification gates need captured baselines**: prose like
     "writes the same set of files as before" is unverifiable;
@@ -126,7 +126,7 @@
     (`## Release coordination`) so release-engineer skills can grep
     for it. Any cross-skill handoff requires a named, addressable
     artifact, not prose.
-- **STATUS row** — `970 plan approved` written.
+- **STATUS row** — `0970 plan approved` written.
 - **W21 cumulative**: plan PRs 6.
 
 ## 2026-05-21 — run 14 (plan 1190, facilitator-dispatched post-design-merge)
@@ -162,7 +162,7 @@
 
 ### Recurring patterns reinforced
 
-- **Sub-path imports vs root re-exports**: libresource pattern of exporting `./parser.js` and `./skolemizer.js` as separate subpaths — assuming root re-export is a fast way to land an un-runnable import statement in a plan. Same family as W21 run-12 plan(900) `@forwardimpact/map/contract` import-map registration miss — sub-path exports need their consumers verified, not assumed.
+- **Sub-path imports vs root re-exports**: libresource pattern of exporting `./parser.js` and `./skolemizer.js` as separate subpaths — assuming root re-export is a fast way to land an un-runnable import statement in a plan. Same family as W21 run-12 plan(0900) `@forwardimpact/map/contract` import-map registration miss — sub-path exports need their consumers verified, not assumed.
 - **Version pin convention is a per-monorepo signal**: pinning `^0.1.0` to "be flexible" actually breaks the repo's convention (sibling libs pin to current minor). Cross-check sibling-lib pins before writing a devDep entry into a plan.
 - **Multi-output cardinality is a plan-level decision**: when a pipeline node consumes any of N user-declared outputs, the plan must state whether it spans all or selects one. Singleton-N (one output) is the common case, but the cardinality is plan-level metadata that the reviewer reaches for first.
 - **Negative-assertion regressions beat captured snapshots**: when the contract is "absence of new output", a `string.includes("...") === false` check is stronger than `assert.strictEqual(rendered, captured)` because it survives unrelated formatting drift and needs no pre-change capture step. Three reviewers independently flagged the captured-snapshot brittleness — strong signal to default to negative assertions when the criterion is "no new behavior."
@@ -302,7 +302,7 @@ Two rounds of 3× staff-engineer parallel dispatch.
     lines. Rationale recorded in the new file's header and PR body.
     Lesson — plans for CLI verb additions on entry-point files should
     probe the line cap before specifying "two in-place edits".
-  - **`skill-shape.test.js` regex update**: spec-990 shape test
+  - **`skill-shape.test.js` regex update**: spec-0990 shape test
     asserted `substrate roster` text; spec-1090 supersedes with
     `substrate pick`. Pattern noted in the W21 storyboard.
 - **Review panel** — 5× staff-engineer, parallel dispatch:

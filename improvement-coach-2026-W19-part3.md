@@ -24,7 +24,7 @@ Status mix: **1 predictable · 9 signals_present · 1 insufficient_data** (canon
 |-------|--------|---|--------|---|--------|---------|
 | kata-product-issue | issues_triaged | 36 | 0 | 0.7 | signals_present | xRule3 cleared 5/7; UPL 4.2 |
 | kata-product-evaluation | issues_created | 4 | — | — | insufficient_data | 10 days dormant since 4/28 |
-| kata-spec | specs_drafted | 23 | 0 | 0.8 | signals_present | spec(820) PR #797 merged 5/7; n unchanged at session time |
+| kata-spec | specs_drafted | 23 | 0 | 0.8 | signals_present | spec(0820) PR #797 merged 5/7; n unchanged at session time |
 | kata-implement | implementations_shipped | 26 | 0 | 2.7 | signals_present | PR #800 in flight; wave slot-7 ages out today |
 | kata-trace | findings_count | 23 | 0 | 1.3 | signals_present | **6 days at gate without producer cadence; RFC #804 filed 5/7** |
 | kata-security-audit | findings_count | 22 | 0 | 1.3 | ⚠️ **signals_present (REGRESSED 5/8)** | mrRule1 s4 (mR=URL=5.0); same disease family as kata-trace |
@@ -41,7 +41,7 @@ Status mix: **1 predictable · 9 signals_present · 1 insufficient_data** (canon
 2. **Trace `findings_count` producer cadence undefined (#788, #804)** — day 6 at gate. **Staff RFC #804 filed 5/7 08:55Z** (3-option decision). Discussion route now in flight (advanced from "pending Staff RFC" yesterday). Verdict deadline 5/13.
 3. **Today's verdict-cluster experiments — 4/4 OPEN.** Staff Exp 30 #654, TW Exp 30 #674, TW Exp 35 #772, PM Exp 32 #677. Domain agents own the close + storyboard concluded-list move; coach surfaces but does not pre-judge.
 4. **RE `releases_cut` third wave (s35=4 today)** — wave-architectural redefinition queue holds.
-5. **Spec 510 (Dim 5β) — 18 cal days at gate** — cross-cutting candidate still single-agent; carry forward.
+5. **Spec 0510 (Dim 5β) — 18 cal days at gate** — cross-cutting candidate still single-agent; carry forward.
 6. **PR #800 (feat 820)** at approval gate; Dim 1 in flight (1 spec at status, need ≥2 by 5/31).
 
 ### Q3 obstacle routing decisions

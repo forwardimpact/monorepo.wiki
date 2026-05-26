@@ -192,7 +192,7 @@ Distribution highlights:
 | Orphan rows (Owner empty) | 0 |
 | Agents column populated | yes (both rows say `All`) |
 
-Both rows reference active items: spec 590 branch-protection gap (Owner `SE`,
+Both rows reference active items: spec 0590 branch-protection gap (Owner `SE`,
 status `active`, added 2026-04-21) and the parallel-domain-assess collision
 (Owner `Coach`, status `RFC open`, added 2026-05-11). MEMORY.md also includes a
 Storyboard pointer block (M05 current, M04 closed) and an Agent Summaries
@@ -212,7 +212,7 @@ Phase × status counts:
 | Phase | Status | Count |
 | --- | --- | --- |
 | spec | approved | 5 |
-| spec | implemented | 1 (the duplicate row for 160) |
+| spec | implemented | 1 (the duplicate row for 0160) |
 | design | approved | 2 |
 | design | cancelled | 2 |
 | plan | approved | 3 |

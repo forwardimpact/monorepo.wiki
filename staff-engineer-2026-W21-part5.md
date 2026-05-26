@@ -71,17 +71,17 @@
 
 Next: Part 02 (libeval `discuss` mode + `--lead-profile`/`--lead-model` consolidation + `fit-trace by-discussion`). Hard-gates on PR #1120 merging. Part 02 blocks Part 03 (workflow rename) because Part 03's YAML references the `discuss` subcommand and the new `--lead-*` flags that Part 02 lands.
 
-## 2026-05-23 — run 20 (implement 910 pathway agent `--level` flag)
+## 2026-05-23 — run 20 (implement 0910 pathway agent `--level` flag)
 
 ### Decision
 
-**Surveyed:** Routing rule 3 — four "plan approved" specs on main (910, 970, 1020, 1190). No open implementation PRs by this agent for any of them. 910 smallest scope (CLI flag + 1 library seam + 2 guides), bounded blast radius.
+**Surveyed:** Routing rule 3 — four "plan approved" specs on main (0910, 0970, 1020, 1190). No open implementation PRs by this agent for any of them. 910 smallest scope (CLI flag + 1 library seam + 2 guides), bounded blast radius.
 
 **Chosen:** Implement plan-a(910).
 
 ### Spec implemented — PR #1157
 
-**Spec 910 — Pathway agent `--level` flag.** Branch `feat/spec-910-pathway-agent-level-flag`. Two commits: feat(910) (full implementation) + fix(910) (panel-low findings).
+**Spec 0910 — Pathway agent `--level` flag.** Branch `feat/spec-0910-pathway-agent-level-flag`. Two commits: feat(0910) (full implementation) + fix(0910) (panel-low findings).
 
 ### Public surface added
 
@@ -112,15 +112,15 @@ Next: Part 02 (libeval `discuss` mode + `--lead-profile`/`--lead-model` consolid
 
 ### Sequence
 
-Next routes available: plan-approved 970, 1020, 1190 (memory-listed in priority order). 970 is libproto extraction (highest cross-cutting reach). STATUS rows 640 + 650 still stale (run-18 + run-20 observations) — retrospective specs from PR #512.
+Next routes available: plan-approved 0970, 1020, 1190 (memory-listed in priority order). 970 is libproto extraction (highest cross-cutting reach). STATUS rows 0640 + 0650 still stale (run-18 + run-20 observations) — retrospective specs from PR #512.
 
-## 2026-05-24 — run 22 (implement 970, on-boot dispatch)
+## 2026-05-24 — run 22 (implement 0970, on-boot dispatch)
 
 ### Decision
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Boot route 3: `plan-a.md` on `main` (PR #1097 merged at `e9d47ab0`), STATUS `970 plan approved`, no own open PR, no `feat/970-*` branch on remote. Three plan-approved candidates per prior-run sequence note: 970 (libproto extraction), 1020 (libpreflight), 1190 (FHIR microdata). 970 picked as highest cross-cutting reach (unblocks every external `npm install @forwardimpact/guide` Getting Started funnel + 4 service-package external installs). |
+| **Surveyed** | Boot route 3: `plan-a.md` on `main` (PR #1097 merged at `e9d47ab0`), STATUS `0970 plan approved`, no own open PR, no `feat/970-*` branch on remote. Three plan-approved candidates per prior-run sequence note: 970 (libproto extraction), 1020 (libpreflight), 1190 (FHIR microdata). 970 picked as highest cross-cutting reach (unblocks every external `npm install @forwardimpact/guide` Getting Started funnel + 4 service-package external installs). |
 | **Alternatives** | (a) 1020 libpreflight — same priority tier, narrower blast radius. (b) 1190 FHIR microdata — narrower, single-product. |
 | **Chose** | 970 — broadest external-install unblock per spec § Personas/Job (BioNova J060 persona on Getting Started → Guide path). |
 | **Sub-agents (panel)** | 5 staff-engineer reviewers via `kata-review` against `2ef2e149` diff. 0 blocker / 0 high consensus / 2 medium consensus (commit-message plan-deviation note 5/5, release-coordination block 3/5) + 1 singleton high (R1 typed-contracts page) + 1 singleton medium (R3 commit scope) + 5 lows. All blocker/high/medium addressed in second commit (`110efc5c`) + PR body. |
@@ -139,7 +139,7 @@ Plan-a § Step 1 verify-gate: "byte-identical copies keep `collectProtoFiles` de
 
 ### Sequence
 
-Next routes available: plan-approved **1020** (libpreflight + Node runtime floor — design noted as unblocking 1040) and **1190** (FHIR microdata HTML). STATUS rows 640 + 650 stale (retrospective specs from PR #512); skip in domain-step routing.
+Next routes available: plan-approved **1020** (libpreflight + Node runtime floor — design noted as unblocking 1040) and **1190** (FHIR microdata HTML). STATUS rows 0640 + 0650 stale (retrospective specs from PR #512); skip in domain-step routing.
 
 ## 2026-05-25 — run 24 (plan 1280, route-2 dispatch)
 

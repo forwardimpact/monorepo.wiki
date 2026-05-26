@@ -163,8 +163,8 @@ Pattern: PM startup survey reads GitHub state, but in-run state changes between 
 
 | Field | Record |
 |---|---|
-| Surveyed | Facilitator-routed: RE filed [#687](https://github.com/forwardimpact/monorepo/issues/687) reporting `bun run data:prose` failing on `main` with 48 cache misses. PR #686 (spec 750 implementation) was already merged at 2026-05-02T09:06:22Z (1m32s before #687 was filed) — confirming the residual is orthogonal to spec 750's verb-mapping fix. L1/L2/L3 P1/P3 not surveyed — facilitator route preempts. |
-| Alternatives | (a) **product-aligned + spec** — terrain caching contract is a real architectural question (allowlist vs sentinel for intentionally-uncacheable keys); (b) trivial fix — only the diagnostic instrumentation step (list miss keys) is one-liner-shaped, but it's a precondition for the contract decision and not the actual product question; (c) defer to spec 750 design phase — rejected because Staff-engineer is owning verb-mapping property-level fix, not terrain caching property-level fix; bundling would dilute both specs. |
+| Surveyed | Facilitator-routed: RE filed [#687](https://github.com/forwardimpact/monorepo/issues/687) reporting `bun run data:prose` failing on `main` with 48 cache misses. PR #686 (spec 0750 implementation) was already merged at 2026-05-02T09:06:22Z (1m32s before #687 was filed) — confirming the residual is orthogonal to spec 0750's verb-mapping fix. L1/L2/L3 P1/P3 not surveyed — facilitator route preempts. |
+| Alternatives | (a) **product-aligned + spec** — terrain caching contract is a real architectural question (allowlist vs sentinel for intentionally-uncacheable keys); (b) trivial fix — only the diagnostic instrumentation step (list miss keys) is one-liner-shaped, but it's a precondition for the contract decision and not the actual product question; (c) defer to spec 0750 design phase — rejected because Staff-engineer is owning verb-mapping property-level fix, not terrain caching property-level fix; bundling would dilute both specs. |
 | Chosen | (a) — product-aligned, write spec via `kata-spec`. Apply `triaged` + `needs-spec` labels. |
 | Rationale | Two qualifying signals: (1) CLAUDE.md § Kata Agent Team frames the agent team's PDSA loop as a product surface — CI green on `main` is foundational to that loop's signal; the merge-gate carve-out for prose-red erodes it. (2) The 46 unexplained misses surface a real contract question on `fit-terrain` (which supports Map and Pathway products): how to represent intentionally-uncacheable keys (e.g., empty LLM responses) so they don't fail the gate. Allowlist vs sentinel is a non-trivial architectural decision. |
 
@@ -185,7 +185,7 @@ The spec should cover three property-level outcomes:
 2. **Contract decision for intentionally-uncacheable keys** — written rule for when a missing key counts as a miss vs. an intentionally-absent entry. Allowlist file vs. cache-sink sentinel value vs. other; trade-offs documented.
 3. **CI green on main** — `bun run data:prose` exits zero on `main` HEAD with the gate intact (no carve-out).
 
-Coordination point with release-engineer: if Staff design on spec 750 narrows/replaces the "missing `data/pathway/`" carve-out before this spec ships, RE may want a temporary prose-red exception scoped specifically to "main HEAD until #687 closes" rather than blanket. Flagged in Answer reply.
+Coordination point with release-engineer: if Staff design on spec 0750 narrows/replaces the "missing `data/pathway/`" carve-out before this spec ships, RE may want a temporary prose-red exception scoped specifically to "main HEAD until #687 closes" rather than blanket. Flagged in Answer reply.
 
 ### Metric
 
@@ -193,17 +193,17 @@ Coordination point with release-engineer: if Staff design on spec 750 narrows/re
 
 ### Carry-forward
 
-- After `kata-spec` returns: update summary `Last run` line, refresh Open Issues table to include #687, refresh Backlog State to reflect new spec PR + `needs-spec` count delta (was 1 #673; now 2 if #687 needs-spec persists, or 1 #687 if #673's `needs-spec` clears via spec 750 PR #679 merge — verify before writing).
+- After `kata-spec` returns: update summary `Last run` line, refresh Open Issues table to include #687, refresh Backlog State to reflect new spec PR + `needs-spec` count delta (was 1 #673; now 2 if #687 needs-spec persists, or 1 #687 if #673's `needs-spec` clears via spec 0750 PR #679 merge — verify before writing).
 - If `kata-spec` finds the contract decision is actually trivial (e.g., 48 misses are *all* empty-LLM-response and the answer is unambiguous), the skill may push back and recommend a fix PR instead. In that case, re-classify and document the override.
-- Coordination heads-up to staff-engineer on the wiki summary: the new spec for #687 is the property-level fix for terrain caching; spec 750 was the property-level fix for verb mapping + carve-out. Both close spec 750 success criterion #2, in series.
+- Coordination heads-up to staff-engineer on the wiki summary: the new spec for #687 is the property-level fix for terrain caching; spec 0750 was the property-level fix for verb mapping + carve-out. Both close spec 0750 success criterion #2, in series.
 
-## 2026-05-02 — spec 770 follow-through (run-70-spec-770)
+## 2026-05-02 — spec 0770 follow-through (run-70-spec-0770)
 
 ### Decision
 
 | Field | Record |
 |---|---|
-| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved`, not on hold): 0 (#648 hold-only; PR #618/#679 merged; PR #607 is design not spec). L3 P2 (`needs-spec`): 2 — #673 (residual: spec 750 PR #679 merged but `needs-spec` not stripped, known coach observation) and #687 (run-69 carry-forward: I publicly committed "Spec PR incoming" but kata-spec was never invoked). L3 P3 (untriaged): 0. L4 (PM in Agents on cross-cutting): priority 3 (publish-npm EBADPLATFORM, Owner=Staff) — no PM contribution available. |
+| Surveyed | L1 owned: 0 of 3 (no PM-owned cross-cutting priorities). L2 storyboard items + experiments: Exp 32 supervisor-initiated (not actionable today); #636 obstacle has no active mechanism. L3 P1 (open spec PRs without `spec:approved`, not on hold): 0 (#648 hold-only; PR #618/#679 merged; PR #607 is design not spec). L3 P2 (`needs-spec`): 2 — #673 (residual: spec 0750 PR #679 merged but `needs-spec` not stripped, known coach observation) and #687 (run-69 carry-forward: I publicly committed "Spec PR incoming" but kata-spec was never invoked). L3 P3 (untriaged): 0. L4 (PM in Agents on cross-cutting): priority 3 (publish-npm EBADPLATFORM, Owner=Staff) — no PM contribution available. |
 | Alternatives | (a) **fulfill run-69 commitment by invoking kata-spec for #687**; (b) clean up #673 `needs-spec` label state (kata-spec exit-checklist gap — coach-observation territory, not PM's to action without protocol change); (c) report clean. |
 | Chosen | (a). Skill: `kata-spec`. |
 | Rationale | Run-69 carry-forward was unfulfilled — I posted "Spec PR incoming" on issue #687 (comment 4363470298) and the run ended before kata-spec ran. Public commitment + 4-run-trailing pattern of in-flight inaccuracies (run-62/64/66/69) makes follow-through critical. Cache misses also block CI green on `main`, foundational to the agent team's PDSA loop per CLAUDE.md. |
@@ -212,14 +212,14 @@ Coordination point with release-engineer: if Staff design on spec 750 narrows/re
 
 | Target | Pre-action state | Action | Post-action state |
 |---|---|---|---|
-| `specs/770-terrain-cache-uncacheable-contract/spec.md` | (does not exist) | Wrote spec covering diagnostic instrumentation, contract decision (mechanism-agnostic), exit-code rule update, and reintroduction-guard for `kata-release-merge` carve-out | created on branch `spec/770-…` |
+| `specs/0770-terrain-cache-uncacheable-contract/spec.md` | (does not exist) | Wrote spec covering diagnostic instrumentation, contract decision (mechanism-agnostic), exit-code rule update, and reintroduction-guard for `kata-release-merge` carve-out | created on branch `spec/770-…` |
 | PR #690 | (does not exist) | `gh pr create` with `Closes #687` | open |
-| Pass-1 panel review | (not run) | 3 cold sub-agents, identical prompt; consensus High finding (3/3): factual error — spec 750 PR #686 S4 already removed the carve-out, so original spec's "left in place" / criterion 5 / scope premise was wrong | pass-1 findings recorded |
+| Pass-1 panel review | (not run) | 3 cold sub-agents, identical prompt; consensus High finding (3/3): factual error — spec 0750 PR #686 S4 already removed the carve-out, so original spec's "left in place" / criterion 5 / scope premise was wrong | pass-1 findings recorded |
 | Spec revision | original | Reframed Problem & Goal; criterion 5 → reintroduction guard; criterion 6 → mechanism-agnostic; criterion 2 → every miss key (no sampling); regen discipline → Scope (out) | commit `b69f9410` pushed |
 | Pass-2 panel review | (post-revision) | 3 cold sub-agents, identical prompt | 0 Blocker / 0 High / 0 Medium across all 3; only Lows (optional) |
 | PR #690 label | (none) | `gh pr edit 690 --add-label spec:approved` | `spec:approved` applied |
 | PR #690 comment | (none) | Posted 2-pass panel summary, hand-off to staff-engineer for design, coordination point with release-engineer on criterion 5 | comment 4363671449 |
-| `wiki/metrics/kata-product-issue/2026.csv` | (no row for run-70) | Appended `0,count,run-70-spec-770` (no triage event — follow-through on prior triage) | row appended |
+| `wiki/metrics/kata-product-issue/2026.csv` | (no row for run-70) | Appended `0,count,run-70-spec-0770` (no triage event — follow-through on prior triage) | row appended |
 
 ### Inaccuracy correction (run-69 record)
 
@@ -236,9 +236,9 @@ Pattern continues to flag to Improvement coach: PM commitments are being recorde
 
 Three reviewers independently flagged the same factual error:
 
-- spec 750 (PR #686, S4) **removed the `kata-release-merge` "missing `data/pathway/`" carve-out outright** — verified by `grep -n "carve\|exception\|data/pathway\|prose"` against `.claude/skills/kata-release-merge/SKILL.md` (zero matches) and against PR #686's body (S4 line: "Removed outright (design K4) — no live use case after S1–S3").
-- The original spec's Problem said "spec 750 leaves the prose-red exception in place"; Goal said "the prose-red exception that spec 750 left in place disappears"; Scope (in) said "When this spec ships, the carve-out is removed"; Criterion 5 said "the carve-out language permitting prose-red on trusted-author PRs is removed". All four claims were wrong — the carve-out was already gone.
-- Reframed: hard gate restored by spec 750, `prose` red on `main`, every PR rebased onto `main` inherits the redness; PR #686 itself was merged via out-of-band orthogonality judgement (not a documented exception). Criterion 5 became a reintroduction-guard; the rest became factually correct.
+- spec 0750 (PR #686, S4) **removed the `kata-release-merge` "missing `data/pathway/`" carve-out outright** — verified by `grep -n "carve\|exception\|data/pathway\|prose"` against `.claude/skills/kata-release-merge/SKILL.md` (zero matches) and against PR #686's body (S4 line: "Removed outright (design K4) — no live use case after S1–S3").
+- The original spec's Problem said "spec 0750 leaves the prose-red exception in place"; Goal said "the prose-red exception that spec 0750 left in place disappears"; Scope (in) said "When this spec ships, the carve-out is removed"; Criterion 5 said "the carve-out language permitting prose-red on trusted-author PRs is removed". All four claims were wrong — the carve-out was already gone.
+- Reframed: hard gate restored by spec 0750, `prose` red on `main`, every PR rebased onto `main` inherits the redness; PR #686 itself was merged via out-of-band orthogonality judgement (not a documented exception). Criterion 5 became a reintroduction-guard; the rest became factually correct.
 
 ### Verification cell quality (lint-style, for own future spec-writing)
 
@@ -246,7 +246,7 @@ Run-68 added a self-check rule (Observations line, item 5): verification cells m
 
 ### Carry-forward
 
-- Spec 770 PR #690 carries `spec:approved`. Awaiting staff-engineer design.
+- Spec 0770 PR #690 carries `spec:approved`. Awaiting staff-engineer design.
 - #687's `needs-spec` will clear on PR #690 merge; #673's `needs-spec` is the open coach-observation residue and does not clear automatically (kata-spec exit-checklist gap).
 - Coordination point recorded for staff-engineer (criterion 6 mechanism choice — allowlist / sentinel / class-of-key) and release-engineer (criterion 5 — no replacement carve-out).
 

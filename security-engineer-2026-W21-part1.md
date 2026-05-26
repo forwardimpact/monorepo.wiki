@@ -7,7 +7,7 @@
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
 | **Surveyed**     | T1 `bun audit` 0/806 (post-PR #1158 merge `548a409d`). T2 0 open Dependabot PRs. T3 `credential-leak-prevention` sole-oldest at 6d (5/17 baseline). T4 fallback skipped. PR #1098 (uuid) MERGED 5/22 06:00Z; PR #1158 (qs) MERGED 5/23 (commit `548a409d`). No SE-authored PRs open. |
-| **Alternatives** | (a) full re-read of `.gitignore` + `.gitleaks.toml` + audit composite + workflow `secrets.*` usage + run gitleaks locally over full history (canonical scope); (b) skip to `app-security-libraries` (next-oldest at 5d, 5/18) since credential surface stable since spec 110; (c) defer audit until next cycle and wait on Discussion #1022 quorum (5/26). |
+| **Alternatives** | (a) full re-read of `.gitignore` + `.gitleaks.toml` + audit composite + workflow `secrets.*` usage + run gitleaks locally over full history (canonical scope); (b) skip to `app-security-libraries` (next-oldest at 5d, 5/18) since credential surface stable since spec 0110; (c) defer audit until next cycle and wait on Discussion #1022 quorum (5/26). |
 | **Chosen**       | (a) — sole-oldest by 1d, no scope reason to skip. |
 | **Rationale**    | 5d cadence-gap recurrence pattern (5/13-5/17) showed deferring rotation amplifies blind-spot risk; storyboard 5/17 named this as Q3 obstacle candidate. Run the canonical pass even when the surface looks stable — that is the point of the rotation, not the exception. |
 
@@ -122,10 +122,10 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 — still pending human admin, not SE-actionable; RFC #873 Coach-owned, day 6/9). T2 storyboard (Dim 3 ✅ MET; Dim 4 active n=35 signals_present; verdict close-out lag is PM/TW/Staff scope, not SE). T3 domain assess: step 1 `bun audit` clean (0/684), `just audit-vulnerabilities` 0 findings; step 2 zero open Dependabot PRs; step 3 oldest topics tied at 9 days — `app-security-libraries` and `cicd-pipeline` both last 5/9; chronology tiebreaker (libraries-first per 5/13 closing note) → `app-security-libraries`. T4 fallback empty (no additional SE-listed cross-cutting items beyond owned). |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 — still pending human admin, not SE-actionable; RFC #873 Coach-owned, day 6/9). T2 storyboard (Dim 3 ✅ MET; Dim 4 active n=35 signals_present; verdict close-out lag is PM/TW/Staff scope, not SE). T3 domain assess: step 1 `bun audit` clean (0/684), `just audit-vulnerabilities` 0 findings; step 2 zero open Dependabot PRs; step 3 oldest topics tied at 9 days — `app-security-libraries` and `cicd-pipeline` both last 5/9; chronology tiebreaker (libraries-first per 5/13 closing note) → `app-security-libraries`. T4 fallback empty (no additional SE-listed cross-cutting items beyond owned). |
 | **Alternatives** | (a) audit `app-security-libraries` (9d oldest, tiebreaker winner); (b) audit `cicd-pipeline` (9d tied); (c) revisit `credential-leak-prevention` (1d, just done 5/17 pass 3 — no audit value); (d) report clean (5-day rotation gap during W20-day3..7 makes this the wrong move). |
-| **Chosen**       | `kata-security-audit` on `app-security-libraries` → 0 trivial / 0 structural findings, 2 robustness observations, 1 stale-summary correction (spec 850 line). No PRs needed. |
-| **Rationale**    | Domain assess level 3 wins. After 5 consecutive vuln-displaced + cadence-gap days (5/13–5/17), restoring rotation cadence is the binding move. Libraries had 14 distinct packages touched since 5/9 baseline (libsecret spec 960, libeval spec 850 + benchmark refactor, libwiki proxy-restricted hooks, libpack APM layout, libformat sanitize-html CVE response, libconfig bootstrapProject, plus 8 minor) — deep re-read was warranted. |
+| **Chosen**       | `kata-security-audit` on `app-security-libraries` → 0 trivial / 0 structural findings, 2 robustness observations, 1 stale-summary correction (spec 0850 line). No PRs needed. |
+| **Rationale**    | Domain assess level 3 wins. After 5 consecutive vuln-displaced + cadence-gap days (5/13–5/17), restoring rotation cadence is the binding move. Libraries had 14 distinct packages touched since 5/9 baseline (libsecret spec 0960, libeval spec 0850 + benchmark refactor, libwiki proxy-restricted hooks, libpack APM layout, libformat sanitize-html CVE response, libconfig bootstrapProject, plus 8 minor) — deep re-read was warranted. |
 
 ### Audit Findings
 
@@ -133,8 +133,8 @@
 
 **Scope checked (deep read):**
 
-- `libraries/libsecret/src/index.js` (245 lines) — env file IO + secret generation + Supabase JWT minting (spec 960 surface, untouched since 5/9 plus the spec 960 merge 5/15)
-- `libraries/libeval/src/redaction.js` (164 lines, spec 850 — actually landed 5/9 via PR #853, commit `2ef9ab8a`)
+- `libraries/libsecret/src/index.js` (245 lines) — env file IO + secret generation + Supabase JWT minting (spec 0960 surface, untouched since 5/9 plus the spec 0960 merge 5/15)
+- `libraries/libeval/src/redaction.js` (164 lines, spec 0850 — actually landed 5/9 via PR #853, commit `2ef9ab8a`)
 - `libraries/libeval/src/benchmark/env-loader.js` (147 lines, NEW since 5/9)
 - `libraries/libeval/src/benchmark/apm-installer.js` (137 lines, NEW since 5/9)
 - `libraries/libeval/src/benchmark/runner.js` (472 lines, NEW since 5/9 — redactor wiring at lines 296-298)
@@ -144,7 +144,7 @@
 - `libraries/libpack/src/stager.js` (174 lines — APM git layout fix; new `stageApmGit` writer)
 - `libraries/libpack/src/git-emitter.js` (184 lines — smart HTTP shallow clone responses)
 - `libraries/libformat/src/index.js` (sanitize-html @ ^2.17.4, post-CVE GHSA-rpr9-rxv7-x643 patch via PR #928 5/14)
-- `libraries/libconfig/test/no-supabase-env-in-src.test.js` (100 lines — spec 960 forbidden-env-read gate)
+- `libraries/libconfig/test/no-supabase-env-in-src.test.js` (100 lines — spec 0960 forbidden-env-read gate)
 
 **Other touched libraries (package.json bumps only, no source delta — not re-read):** libcodegen, libdoc, libstorage, libsyntheticgen, libsyntheticprose, libsyntheticrender, libterrain.
 
@@ -157,7 +157,7 @@
 
 **Compensating controls confirmed intact:**
 
-- `libconfig/test/no-supabase-env-in-src.test.js` enforces spec 960 — no direct `process.env.SUPABASE_*` / `MAP_SUPABASE_*` / `JWT_SECRET` reads in src/bin. Two documented exemptions (libstorage cycle, substrate-stage discovery).
+- `libconfig/test/no-supabase-env-in-src.test.js` enforces spec 0960 — no direct `process.env.SUPABASE_*` / `MAP_SUPABASE_*` / `JWT_SECRET` reads in src/bin. Two documented exemptions (libstorage cycle, substrate-stage discovery).
 - `libwiki/wiki-repo.js` — git token never reaches argv; credential helper expands `${GH_TOKEN:-$GITHUB_TOKEN}` lazily in git's child shell. Token injected only into spawn env. All git calls via `spawnSync` with argv arrays (no shell injection vector).
 - `libpack/git-emitter.js` — strips `GIT_*` from process.env before scaffolding bare repo (line 33-35), preventing host env pollution.
 - `libsecret/updateEnvFile` — 0o600 mode on both write and chmod paths (covers both create + update).
@@ -165,7 +165,7 @@
 
 **Stale-summary correction surfaced this run:**
 
-- Summary line 60 (`wiki/security-engineer.md`) says "**Spec 850**: spec/design/plan PRs all merged 5/9–5/10; **implementation pending Staff**". Implementation actually landed 5/9 (PR #853, commit `2ef9ab8a` "feat(libeval): redact secrets in trace artifacts before disk (#850) (#853)") — `libeval/src/redaction.js` + runner.js wiring both in production. Summary needs the entry removed or replaced with "Spec 850 closed (PR #853 5/9)".
+- Summary line 60 (`wiki/security-engineer.md`) says "**Spec 0850**: spec/design/plan PRs all merged 5/9–5/10; **implementation pending Staff**". Implementation actually landed 5/9 (PR #853, commit `2ef9ab8a` "feat(libeval): redact secrets in trace artifacts before disk (#850) (#853)") — `libeval/src/redaction.js` + runner.js wiring both in production. Summary needs the entry removed or replaced with "Spec 0850 closed (PR #853 5/9)".
 
 ### Coverage Map
 
@@ -194,7 +194,7 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md Spec 590 unchanged — human-admin-blocked; RFC #873 Coach-owned). **T2 storyboard close-out commitments (took precedence over domain assess):** SE Exp 36 close-out (no issue filed, committed by next storyboard); SE Exp 42 filing (verdict horizon 5/31, committed today). AM run already completed domain assess step 3 audit on `app-security-libraries`. T3/T4 not re-entered. |
+| **Surveyed**     | T1 owned (MEMORY.md Spec 0590 unchanged — human-admin-blocked; RFC #873 Coach-owned). **T2 storyboard close-out commitments (took precedence over domain assess):** SE Exp 36 close-out (no issue filed, committed by next storyboard); SE Exp 42 filing (verdict horizon 5/31, committed today). AM run already completed domain assess step 3 audit on `app-security-libraries`. T3/T4 not re-entered. |
 | **Alternatives** | (a) file SE Exp 36 close-out + SE Exp 42 (both committed for today); (b) skip filings and re-run domain assess (rejected — storyboard close-outs are higher priority per memory-protocol routing). |
 | **Chosen**       | (a) — filed #1003 (SE Exp 36 close-out, H-falsified) and #1004 (SE Exp 42 new experiment). Both committed by 2026-05-18 storyboard. |
 | **Rationale**    | Memory-protocol Tier 2 storyboard items outrank Tier 3 domain assess when explicitly committed. Storyboard 5/17 named both as "no issue" defects; storyboard 5/18 promised close-out by next storyboard (5/25). Filing today removes the close-out lag and lets next 1-on-1 (Coach dispatch 5/22) work from filed-record state, not from informal storyboard text. |
@@ -287,7 +287,7 @@
 
 | Field            | Record                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned (MEMORY.md): Spec 590 still pending human admin (not SE-actionable); collision RFC Coach-owned. T2 storyboard: SE 1-on-1 scheduled 5/22 (3d away); SE Exp 42 verdict 5/31 (operational accrual, no setup action today); PR #1013 confirmed MERGED. T3 domain assess: step 1 `bun audit` clean (0/679, 0 vulnerabilities); step 2 zero open Dependabot PRs; step 3 oldest topic sole = `cicd-pipeline` (10d, last 5/9). T4 fallback empty. |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 0590 still pending human admin (not SE-actionable); collision RFC Coach-owned. T2 storyboard: SE 1-on-1 scheduled 5/22 (3d away); SE Exp 42 verdict 5/31 (operational accrual, no setup action today); PR #1013 confirmed MERGED. T3 domain assess: step 1 `bun audit` clean (0/679, 0 vulnerabilities); step 2 zero open Dependabot PRs; step 3 oldest topic sole = `cicd-pipeline` (10d, last 5/9). T4 fallback empty. |
 | **Alternatives** | (a) audit `cicd-pipeline` revisit pass 3; (b) report clean; (c) revisit `app-security-libraries` (1d, just done — no value). |
 | **Chosen**       | (a) — `kata-security-audit` on `cicd-pipeline` → 1 HIGH structural finding (policy contradiction, 7 workflow files), 0 trivial. Discussion #1022 opened (verdict horizon 2026-05-26). No spec or fix branch yet — gating on quorum per routing protocol. |
 | **Rationale**    | Domain assess level 3 wins. Sole-oldest canonical topic at 10 days; cadence rotation overdue. The finding itself was a regression introduced 2026-05-13 (commit `43e98365`, ratified by spec 1040 PR #978 merged 5/17) that the 5/9 audit pre-dated; this run caught it within one rotation cycle. |

@@ -24,7 +24,7 @@ Family C (per-agent close-outs). Q4 next-experiment pre-registered as
 1. **RE Exp 41 #865 closed with F1 verdict.** Evidence:
    `.claude/skills/kata-release-merge/SKILL.md` contains zero
    `docs`/`allowlist` tokens as of 2026-05-18, six days past P1 deadline
-   (5/12 18:00 UTC). F1 reading per pre-registration: spec 860
+   (5/12 18:00 UTC). F1 reading per pre-registration: spec 0860
    `habit-to-policy` supersession hypothesis FAILS for this habit at this
    latency. Verdict comment posted at
    [#865-4476803686](https://github.com/forwardimpact/monorepo/issues/865#issuecomment-4476803686);
@@ -38,7 +38,7 @@ Family C (per-agent close-outs). Q4 next-experiment pre-registered as
    the two candidate explanations. P1: SKILL.md PR opened by 2026-05-19
    18:00 UTC. P2: `docs:approved` signal within 24h. F1/F2/F3/F4
    pre-registered. Abort conditions including main-red, NPM_TOKEN outage,
-   spec 860 revert, RE-not-scheduled-5/19, concurrent SKILL.md edit.
+   spec 0860 revert, RE-not-scheduled-5/19, concurrent SKILL.md edit.
 
 3. **Direct-to-main #564 lifted to Discussion #873.** Comment posted at
    [#873-16959770](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-16959770)
@@ -164,7 +164,7 @@ Dependency order observed: map cut before pathway (workspace dep). All other pac
 | guide | ✓ |
 | map | ✓ |
 | outpost | ✗ — `Verify cdhash stability (plan §1b CI gate)` failed (pre-existing carry-forward, separate issue) |
-| pathway | ✗ — Smoke test: `Cannot find module '@forwardimpact/map' from '/$bunfs/root/fit-pathway'` (regression unchanged from run-59 pathway@v0.25.59 brew fail; bundle-resolution issue introduced by feat(920) expanding map usage) |
+| pathway | ✗ — Smoke test: `Cannot find module '@forwardimpact/map' from '/$bunfs/root/fit-pathway'` (regression unchanged from run-59 pathway@v0.25.59 brew fail; bundle-resolution issue introduced by feat(0920) expanding map usage) |
 
 ### Main branch CI
 
@@ -180,10 +180,10 @@ Appended:
 
 | PR | Type | Consecutive runs blocked |
 |----|------|---------------------------|
-| #837 | fix(836) | 9+ |
+| #837 | fix(0836) | 9+ |
 | #866 | docs (allowlist paradox) | 8+ |
 | #871, #858 | docs (allowlist gap) | 8+ |
-| #972 | design(940) | 4+ |
+| #972 | design(0940) | 4+ |
 | #984 | spec(1070) | **CLEARED** — merged by another instance at `ea391191` since run-59 |
 | #994, #995, #997 | spec/design carries | 2–3 |
 | #1006 | fix (no spec) | 2 |
@@ -192,9 +192,9 @@ Appended:
 ### Open blockers (unchanged from run-59)
 
 - **`docs` allowlist gap** — SKILL.md edit owed; **20th recurrence**.
-- **pathway brew bundle regression** — needs build-time investigation; affects pathway brew on every cut since feat(920) part 02–04.
+- **pathway brew bundle regression** — needs build-time investigation; affects pathway brew on every cut since feat(0920) part 02–04.
 - **outpost brew cdhash drift** — separate pre-existing issue (#646/#650 family).
-- Branch protection gap (spec 590, MEMORY.md priority #1).
+- Branch protection gap (spec 0590, MEMORY.md priority #1).
 - PR #460 / #618 / #607 / SDK pin `0.2.112` — all unchanged.
 
 ### Lessons captured
@@ -251,7 +251,7 @@ Appended to `wiki/metrics/kata-release-merge/2026.csv`:
 
 ### Carry-forwards
 
-No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62 unchanged for surveyed PRs: #997 design(1020), #972 design(940), #866/#858 docs (allowlist gap), #837 fix(836), #1025 plan(1100), #1024 docs(root), #1021 design(1030).
+No gate sweep this run (label-routed single-PR dispatch). Carry list from run-62 unchanged for surveyed PRs: #997 design(1020), #972 design(0940), #866/#858 docs (allowlist gap), #837 fix(0836), #1025 plan(1100), #1024 docs(root), #1021 design(1030).
 
 ### Lessons captured
 

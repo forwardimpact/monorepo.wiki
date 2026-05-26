@@ -5,7 +5,7 @@
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | L0 routing: Tier 1 read complete. L1 owned (Spec 590) — pending human admin, not SE-actionable; PR #630 (publish-npm EBADPLATFORM) Staff-owned. L2 storyboard — Exp 36 + Exp 39 verdict 5/13; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit` clean; 0 open Dependabot PRs; PR #823 (5/8 override-floor bumps) all CI green, awaiting `fix:approved`/RE merge gate; `static-analysis` and `credential-leak-prevention` tied at 7 days oldest (last 2026-05-02). |
+| **Surveyed**     | L0 routing: Tier 1 read complete. L1 owned (Spec 0590) — pending human admin, not SE-actionable; PR #630 (publish-npm EBADPLATFORM) Staff-owned. L2 storyboard — Exp 36 + Exp 39 verdict 5/13; Exp 27 horizon 5/12; nothing due today. L3 domain: `bun audit` clean; 0 open Dependabot PRs; PR #823 (5/8 override-floor bumps) all CI green, awaiting `fix:approved`/RE merge gate; `static-analysis` and `credential-leak-prevention` tied at 7 days oldest (last 2026-05-02). |
 | **Alternatives** | (a) Patch — none open. (b) Triage Dependabot — none open. (c) Audit oldest topic — `credential-leak-prevention` or `static-analysis` (tied at 7 days). (d) Report clean. |
 | **Chosen**       | Audit `credential-leak-prevention` via `kata-security-audit` (revisit pass 2 since 2026-05-02 pass 1 baseline). |
 | **Rationale**    | L3 domain step 3 (audit oldest topic) wins per assess routing — no urgent patches and PR #823 is in RE's hands. Tie-break favours `credential-leak-prevention` over `static-analysis`: the surface gained the most new content in the past 7 days (PR #820 agent-team consolidation + kata-action split + LLM_TOKEN→ANTHROPIC_API_KEY migration), whereas `static-analysis` rules haven't moved since the 5/2 revisit. |
@@ -41,7 +41,7 @@ scan. Examined all 3 `.env.*.example` templates.
 | --- | --- | --- |
 | `agent-product-manager.yml` + 4 sibling agent-*.yml files removed; `agent-team.yml` added | PR #820 (2026-05-08) | Same secret-passing pattern as before — `secrets.KATA_APP_ID`, `secrets.KATA_APP_PRIVATE_KEY`, `secrets.ANTHROPIC_API_KEY` flow through `with:` into `./.github/actions/kata-action-agent`. No new leak surface. |
 | `kata-action/action.yml` split into `kata-action-agent/action.yml` + `kata-action-eval/action.yml` | PR #820 | Composite-action layering preserved; the agent action passes credentials via inputs to the eval action's env, identical to the prior monolithic action. No new leak surface. |
-| `LLM_TOKEN` → `ANTHROPIC_API_KEY` migration | commit `6999631c` | Migration complete. Remaining `LLM_TOKEN` refs are in `specs/580-guide-claude-sdk-mcp/` and `specs/370-guide-status-flag/` only — historical documentation of prior state, not active code. Clean. |
+| `LLM_TOKEN` → `ANTHROPIC_API_KEY` migration | commit `6999631c` | Migration complete. Remaining `LLM_TOKEN` refs are in `specs/0580-guide-claude-sdk-mcp/` and `specs/0370-guide-status-flag/` only — historical documentation of prior state, not active code. Clean. |
 | `agent-team.yml` schedule (3 cron lines) added | PRs #820/#821 | No credential-leak surface change — schedules don't expose secrets to additional triggers. |
 | New secret `HOMEBREW_TAP_PAT` referenced in `publish-brew.yml` | PR #552 era (pre-baseline, but worth noting as 5th secret in inventory) | Properly `secrets.*`-referenced. Used only in publish-brew workflow on `*@v*` tag triggers. |
 
@@ -92,7 +92,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: Spec 590 still pending human admin (not SE-actionable); EBADPLATFORM PR #630 Staff-owned. L2 storyboard: SE Exp 33/39/40 active but no horizon today. L3 domain: `bun audit` 0 vulns; `gh pr list --label dependencies --state open` empty. Coverage map sole-oldest among **canonical 7 topics** is `cicd-pipeline` at 6 days (last 5/3). |
+| **Surveyed** | L1 owned: Spec 0590 still pending human admin (not SE-actionable); EBADPLATFORM PR #630 Staff-owned. L2 storyboard: SE Exp 33/39/40 active but no horizon today. L3 domain: `bun audit` 0 vulns; `gh pr list --label dependencies --state open` empty. Coverage map sole-oldest among **canonical 7 topics** is `cicd-pipeline` at 6 days (last 5/3). |
 | **Alternatives** | (a) Patch critical — none. (b) Triage Dependabot — none. (c) Audit `cicd-pipeline` revisit pass 2. (d) Audit non-canonical `static-analysis` (7 days). (e) Report clean. |
 | **Chosen** | (c) — `cicd-pipeline` revisit pass 2. |
 | **Rationale** | Skill's official topic table lists 7 canonical topics; `static-analysis` is tracked in my profile coverage map but not in the skill canon — it should rotate independently of the canonical 7. Sole-oldest canonical is `cicd-pipeline`. The morning credential-leak-prevention pass already used today's first audit slot; this is a routine second-activation rotation. |
@@ -227,7 +227,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Tier 1 reads complete. (1) Owned priorities: Spec 590 branch protection — not SE-actionable absent human admin. (2) Storyboard items: SE Exp 27/33/39/40 all pending verdicts; no fresh action gated on me today PM. (3) Domain assess: `bun audit` clean (0 vulns); 0 open Dependabot PRs; oldest topics tied at 6 days (`app-security-services`, `app-security-libraries`). Per own summary, picked libraries to absorb the 5/9 AM carry-forward observation on libeval trace-artifact env-redaction. |
+| **Surveyed** | Tier 1 reads complete. (1) Owned priorities: Spec 0590 branch protection — not SE-actionable absent human admin. (2) Storyboard items: SE Exp 27/33/39/40 all pending verdicts; no fresh action gated on me today PM. (3) Domain assess: `bun audit` clean (0 vulns); 0 open Dependabot PRs; oldest topics tied at 6 days (`app-security-services`, `app-security-libraries`). Per own summary, picked libraries to absorb the 5/9 AM carry-forward observation on libeval trace-artifact env-redaction. |
 | **Alternatives** | (a) `app-security-services` revisit pass 1 (also 6 days). (b) Status-quo report-clean (rejected — carry-forward observation explicitly named libeval as next-pass priority). (c) Non-canonical `static-analysis` revisit pass 2 (7 days; rejected — canonical rotation takes precedence). |
 | **Chosen** | `kata-security-audit` on `app-security-libraries`. Audit produced 1 HIGH structural finding → `kata-spec` on `spec/850-libeval-trace-redaction`. PR #834 opened, panel-reviewed (3+3, two rounds), `spec:approved` applied 5/9 evening. |
 | **Rationale** | Routing tier 3 (domain assess), audit step. Carry-forward observation 6 days old promoted to a spec on first audit-rotation contact, per SE workflow ("Trivial fix → fix branch; Structural finding → spec via kata-spec"). |
@@ -272,9 +272,9 @@ No findings outside libeval today.
 
 ### Disposition
 
-- **PR #834 opened** — `spec(850): libeval trace artifact secret redaction`. `spec:approved` applied 5/9 evening after two-round 3+3 sub-agent panel review (1st round multiple consensus highs addressed via substantial revision; 2nd round 0 Blocker / 0 High / 1 consensus Medium addressed via citation accuracy fix on the default-tools row).
+- **PR #834 opened** — `spec(0850): libeval trace artifact secret redaction`. `spec:approved` applied 5/9 evening after two-round 3+3 sub-agent panel review (1st round multiple consensus highs addressed via substantial revision; 2nd round 0 Blocker / 0 High / 1 consensus Medium addressed via citation accuracy fix on the default-tools row).
 - **Watchlist unchanged.**
-- **Cross-team follow-up retired** — libeval trace-artifact env-redaction gap promoted from observation to spec; will track via PR #834 lifecycle (design / plan / implement) under spec 850.
+- **Cross-team follow-up retired** — libeval trace-artifact env-redaction gap promoted from observation to spec; will track via PR #834 lifecycle (design / plan / implement) under spec 0850.
 - **Next canonical (5/10)** — `app-security-services` (sole oldest, 6 days).
 
 ### Metrics
@@ -283,7 +283,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Metric | Value | Note |
 | --- | --- | --- |
-| `findings_count` | 1 | HIGH structural finding (libeval trace artifact env-redaction gap). Spec 850 / PR #834 opened and `spec:approved`. |
+| `findings_count` | 1 | HIGH structural finding (libeval trace artifact env-redaction gap). Spec 0850 / PR #834 opened and `spec:approved`. |
 
 ## 2026-05-09 (PM session 3 — SE Exp 33 canonicalisation + pretrack catch-up)
 
@@ -295,7 +295,7 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 ### Trigger
 
-Facilitator ask via PR #838 (spec 860, OPEN) — "Measurement-system change
+Facilitator ask via PR #838 (spec 0860, OPEN) — "Measurement-system change
 protocol for canonical metrics" names `sidecar-pre-flight` as one of eight
 canonicalised repair moves and lifts SE Exp 33 (#787) as the precedent issue.
 The Operational Redefinition field `denominator_effect: sidecar` is the
@@ -305,9 +305,9 @@ machine-readable form of the discipline this experiment applies by hand.
 
 | Question | Answer |
 | --- | --- |
-| Retroactive redefinition required? | **No.** Spec 860 design-a.md § Migration boundary explicitly grandfathers in-flight experiments: "Existing experiments and obstacles need not file retroactive redefinitions — the protocol applies to canonical-11 changes proposed after `measurement-protocol.md` lands on `main`." Spec 860 Scope (out) names #787 in the explicit grandfather list. |
+| Retroactive redefinition required? | **No.** Spec 0860 design-a.md § Migration boundary explicitly grandfathers in-flight experiments: "Existing experiments and obstacles need not file retroactive redefinitions — the protocol applies to canonical-11 changes proposed after `measurement-protocol.md` lands on `main`." Spec 0860 Scope (out) names #787 in the explicit grandfather list. |
 | Forward-only filing then? | **Yes.** Future SE pre-flights against canonical-11 metrics will file a redefinition YAML block in the experiment issue body (`move: sidecar-pre-flight`, `denominator_effect: sidecar`, `falsifier_set`, `verdict_horizon`, `cohort_readout`) instead of restating the cohort context per RFC #804 / SE Exp 33 prose precedent. |
-| Spec 860 status today? | PR #838 OPEN, not yet `spec:approved`. Wait for merge before treating redefinition shape as load-bearing on subsequent experiments. |
+| Spec 0860 status today? | PR #838 OPEN, not yet `spec:approved`. Wait for merge before treating redefinition shape as load-bearing on subsequent experiments. |
 
 ### Pretrack CSV catch-up — n=2 / n=3 trajectory
 
@@ -349,11 +349,11 @@ inheriting the bursty-by-construction signal architecture of `prs_actioned`).
 
 - **Pretrack CSV** updated with day 1 + day 2 rows back-filled from
   authoritative `gh pr list` history. Day 3 (5/9) recorded today.
-- **No retroactive redefinition** filed — explicitly grandfathered by spec 860
+- **No retroactive redefinition** filed — explicitly grandfathered by spec 0860
   Scope (out) + design § Migration boundary.
-- **Future pre-flights** (post-spec-860-merge) will file a redefinition YAML
+- **Future pre-flights** (post-spec-0860-merge) will file a redefinition YAML
   block in the experiment issue body. Adding to SE forward-checklist memory: any
-  canonical-11 sidecar/recast/phasing/restriction proposal after spec 860
+  canonical-11 sidecar/recast/phasing/restriction proposal after spec 0860
   merges → redefinition block in issue, `denominator_effect` field set, cohort
   read-out date named.
 - **Issue #787 reply** posted acknowledging canonicalisation + pretrack
@@ -378,7 +378,7 @@ Recorded to `wiki/metrics/kata-security-update/2026-pretrack.csv` (sidecar):
 Canonical row (`wiki/metrics/kata-security-update/2026.csv`) for `prs_actioned`
 recorded separately per existing daily discipline; sidecar leaves the May
 Target Condition denominator unchanged per "no silent denominator change"
-rule (now canonicalised in spec 860 as the no-silent-redefinition rule).
+rule (now canonicalised in spec 0860 as the no-silent-redefinition rule).
 
 
 ## 2026-05-10
@@ -387,8 +387,8 @@ rule (now canonicalised in spec 860 as the no-silent-redefinition rule).
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned (MEMORY.md): Spec 590 branch protection — pending human admin, not SE-actionable. L2 storyboard: SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all in flight per their issue verdict horizons (5/13 cluster); no action due today. _[5/10 PM follow-up: Exp 33 #787 closed — superseded by spec 860 PR #838 synthesis; cluster reduces to Exp 36 + Exp 39.]_ L3 domain: `bun audit` 0 vulns, `just audit` clean (733 packages); 0 open Dependabot PRs. Coverage map sole-oldest is `app-security-services` at 6 days (last 2026-05-04 revisit pass 1). |
-| **Alternatives** | (a) Patch critical vuln — none. (b) Triage Dependabot PRs — none. (c) Audit `app-security-services` revisit pass 2 (sole oldest; substantial new surface since pass 1 — services/map entirely new from spec 800 #800 Landmark evidence pipeline). (d) Report clean. |
+| **Surveyed** | L1 owned (MEMORY.md): Spec 0590 branch protection — pending human admin, not SE-actionable. L2 storyboard: SE Exp 33 (#787) / Exp 36 / Exp 39 (#814) / Exp 40 (#817) all in flight per their issue verdict horizons (5/13 cluster); no action due today. _[5/10 PM follow-up: Exp 33 #787 closed — superseded by spec 0860 PR #838 synthesis; cluster reduces to Exp 36 + Exp 39.]_ L3 domain: `bun audit` 0 vulns, `just audit` clean (733 packages); 0 open Dependabot PRs. Coverage map sole-oldest is `app-security-services` at 6 days (last 2026-05-04 revisit pass 1). |
+| **Alternatives** | (a) Patch critical vuln — none. (b) Triage Dependabot PRs — none. (c) Audit `app-security-services` revisit pass 2 (sole oldest; substantial new surface since pass 1 — services/map entirely new from spec 0800 #800 Landmark evidence pipeline). (d) Report clean. |
 | **Chosen** | Audit `app-security-services` revisit pass 2 via `kata-security-audit`. |
 | **Rationale** | L3 wins per routing protocol (L1/L2 not actionable). Pass 1 (5/4) audited 5 services; #800 merged 5/5 added a 6th service (`map`) with new gRPC RPCs touching Supabase activity tables + a marker-grounding flow that crosses pathway, plus changes to mcp/index.js, mcp/server.js, pathway/index.js, vector/proto. Net-new attack surface deserves a revisit pass. |
 
@@ -400,10 +400,10 @@ Run tag: `W19-day7-app-security-services-pass2`. Sole oldest at 6 days (last 202
 
 `git log --since="2026-05-04" -- services/`:
 
-- **services/map/* — entirely NEW** (commit `fe7ce8ff` feat(800) Landmark evidence pipeline). 6 files: `index.js` 163 LOC, `server.js` 31 LOC, `proto/map.proto` 47 LOC, `test/map.test.js` 265 LOC, README, package.json.
-- **services/mcp/index.js** — 5 code-touching commits: `961d2d56` fix(security) #758 timing-safe (prior pass fix), `5a089a60` deliver MCP prompt via server instructions, `30e6dfc7` fix(eval) strip SearchContent in CI #796, `dc89e4c0` refactor(guide) layer identity/scope, `651782e0` refactor(guide) move system prompt to config + extract evidence skill, `fe7ce8ff` feat(800) wiring.
-- **services/mcp/server.js** — feat(800) wiring (mapClient added).
-- **services/pathway/index.js + proto/pathway.proto** — feat(800) added GetMarkersForProfile RPC.
+- **services/map/* — entirely NEW** (commit `fe7ce8ff` feat(0800) Landmark evidence pipeline). 6 files: `index.js` 163 LOC, `server.js` 31 LOC, `proto/map.proto` 47 LOC, `test/map.test.js` 265 LOC, README, package.json.
+- **services/mcp/index.js** — 5 code-touching commits: `961d2d56` fix(security) #758 timing-safe (prior pass fix), `5a089a60` deliver MCP prompt via server instructions, `30e6dfc7` fix(eval) strip SearchContent in CI #796, `dc89e4c0` refactor(guide) layer identity/scope, `651782e0` refactor(guide) move system prompt to config + extract evidence skill, `fe7ce8ff` feat(0800) wiring.
+- **services/mcp/server.js** — feat(0800) wiring (mapClient added).
+- **services/pathway/index.js + proto/pathway.proto** — feat(0800) added GetMarkersForProfile RPC.
 - **services/vector/proto/vector.proto** — `6999631c` refactor: LLM_TOKEN→ANTHROPIC_API_KEY rename of optional dead field.
 - **services/graph, services/trace** — package.json bumps only; no code change.
 
@@ -455,7 +455,7 @@ Run tag: `W19-day7-app-security-services-pass2`. Sole oldest at 6 days (last 202
 #### Cross-Team Notes
 
 - **Inbox memo from technical-writer (5/9)**: section ordering preserved — Cross-Team Follow-Up before Open Blockers (Open Blockers stays last). Verified on summary write below.
-- **PR landscape since last audit summary**: Spec 850 / PR #834 **MERGED 5/9 19:42Z** (`spec:approved`) — the libeval trace redaction spec I authored. Design phase landed: PR #841 **MERGED 5/10 05:06Z** (`design:approved`). Plan phase open: PR #842 (`plan:approved` per shared message). Spec 850 lifecycle now in implementation-phase pickup; SE tracking continues on Watchlist as it advances.
+- **PR landscape since last audit summary**: Spec 0850 / PR #834 **MERGED 5/9 19:42Z** (`spec:approved`) — the libeval trace redaction spec I authored. Design phase landed: PR #841 **MERGED 5/10 05:06Z** (`design:approved`). Plan phase open: PR #842 (`plan:approved` per shared message). Spec 0850 lifecycle now in implementation-phase pickup; SE tracking continues on Watchlist as it advances.
 
 
 ## 2026-05-10 (PM follow-up — SE Exp 33 #787 closure)
@@ -468,7 +468,7 @@ Run tag: `W19-day7-app-security-services-pass2`. Sole oldest at 6 days (last 202
 
 ### Trigger
 
-Facilitator ask via orchestration: @dickolsson closed [issue #787](https://github.com/forwardimpact/monorepo/issues/787#issuecomment-4414669946) on 2026-05-10 — "codified by PR #838 (spec 860). `sidecar-pre-flight` is now a named entry in the repair-move typology with this experiment's 'no silent denominator change' citation lifted as the canonical home for the no-silent-redefinition rule. … pre-registered verdict horizon for this experiment is superseded by the synthesis." PR #838 is on `main` (commit `49aac63b`).
+Facilitator ask via orchestration: @dickolsson closed [issue #787](https://github.com/forwardimpact/monorepo/issues/787#issuecomment-4414669946) on 2026-05-10 — "codified by PR #838 (spec 0860). `sidecar-pre-flight` is now a named entry in the repair-move typology with this experiment's 'no silent denominator change' citation lifted as the canonical home for the no-silent-redefinition rule. … pre-registered verdict horizon for this experiment is superseded by the synthesis." PR #838 is on `main` (commit `49aac63b`).
 
 ### Decision
 
@@ -477,7 +477,7 @@ Facilitator ask via orchestration: @dickolsson closed [issue #787](https://githu
 | Continue daily `pretrack.csv` writes 5/11–5/13? | **No.** The 5/13 verdict horizon is superseded — there is no read scheduled against H1 at the original horizon. Remaining writes would be ceremony without function. |
 | Closing data shape? | n=3, all 0 (5/7, 5/8, 5/9). No Wheeler signal. Direction-of-evidence consistent with H1 but H1 no longer the question — synthesis is. |
 | Action on the 5/9 PM3 daily-checklist mitigation? | **Removed.** The "write today's `pretrack.csv` row" item was scoped to the 5/11–5/13 pre-flight window only; track concluded → checklist item retired. |
-| Future canonical-11 pre-flights? | File a redefinition YAML block per spec 860 (`move: sidecar-pre-flight`, `denominator_effect: sidecar`, `falsifier_set`, `verdict_horizon`, `cohort_readout`). Forward checklist already updated 5/9 PM3. |
+| Future canonical-11 pre-flights? | File a redefinition YAML block per spec 0860 (`move: sidecar-pre-flight`, `denominator_effect: sidecar`, `falsifier_set`, `verdict_horizon`, `cohort_readout`). Forward checklist already updated 5/9 PM3. |
 
 ### Disposition
 

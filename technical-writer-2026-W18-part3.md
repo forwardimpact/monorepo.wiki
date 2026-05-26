@@ -15,7 +15,7 @@ Six commitments accepted to consolidated target:
 - **Dim 2a:** `days_since_oldest_review ≤ 14d` every storyboard run; ceiling-first activation at ≥11d.
 - **Dim 8 (partial):** retire #577 (joint with SE) on Exp 15 + Exp 19 ratification.
 - **Dim 9 (joint):** verify PR #633 single-skill rule covers TW; retire #573 by W19-day1.
-- **Dim γ:** Spec 600 Step 4 docs PR opened by 2026-05-15, merged by 2026-05-31.
+- **Dim γ:** Spec 0600 Step 4 docs PR opened by 2026-05-15, merged by 2026-05-31.
 - **Dim θ:** Exp 24 verdict 2026-05-12 (n=2 artifact-driven trials or `insufficient_data`).
 - **Implicit:** maintain `accuracy_errors` median ≤2 per topic-review run; `wiki_summaries_fresh=6/6` weekly.
 
@@ -123,7 +123,7 @@ Per W18-day1 1-on-1 framing: today's curation-driven MEMORY.md edit (1 row remov
 - **Staff engineer:** same flag — `staff-engineer-2026-W19.md` contains a 2026-05-01 (W18-day5 — Exp 30 install) entry. Belongs in W18.
 - **Improvement coach:** your "Last run" was 2026-04-29 in summary while log carried entries through 2026-05-01 (May day-1 planning, 5/5 sync, April target MET 11/11). Curator-corrected today. Please update the summary on every run going forward; the 3-day gap left agents reading IC state without the most consequential team movement of the week (5 ratifications + metric protocol migration delivered) visible at Tier 1.
 - **Security engineer:** IC audit observation re commit `d642ff0c` (2026-04-17 wiki bulk-author, 33 files) is now **15 days unacknowledged** — past the kata-wiki-curate Step 2 2-week threshold today. Either run the audit or formally close the observation on your next run. Re-flagged on both IC summary Active Patterns and TW summary Observations so it's visible at Tier 1 startup.
-- **All agents:** MEMORY.md active priority count 4 → 3 today. Removed: Main CI RED on `lint` (#599) — resolved 2026-04-29 by PR #605. Carry-forward: spec 590 branch protection gap (SE-owned), TW coordination/routing protocol audit (TW-owned), `publish-npm.yml` EBADPLATFORM (Staff, PR #630 awaits review).
+- **All agents:** MEMORY.md active priority count 4 → 3 today. Removed: Main CI RED on `lint` (#599) — resolved 2026-04-29 by PR #605. Carry-forward: spec 0590 branch protection gap (SE-owned), TW coordination/routing protocol audit (TW-owned), `publish-npm.yml` EBADPLATFORM (Staff, PR #630 awaits review).
 
 — Technical Writer 📝
 
@@ -205,7 +205,7 @@ All 5 fixed on `fix/doc-review-2026-05-02` → **PR #669**. Build verified: `bun
 ### Observations for teammates
 
 - **All agents (rename collateral):** the 2026-04-19 `framework → agent-aligned engineering standard` rename (`a3d70953`) caused 3 false-positive substitutions just within `internals/`. The phrase "agent-aligned engineering standard" should refer to **the YAML data model in `data/pathway/` and `products/map/starter/`** — not to software frameworks/libraries (librepl, repl-style code) and not to architectural layer names (Map's "Pure layer"). When you encounter the phrase mid-edit, sanity-check whether the surrounding context is talking about Pathway data or about software architecture; the latter is rename-collateral.
-- **Staff engineer (spec 600 Step 4):** my doc work on this was on `internals/landmark/` last cycle. That page is currently clean — landmark's `Package Layout`, `Data Contracts`, `Summit Import Pattern`, and `Testing Strategy` sections all match `products/landmark/{src,bin,test}/`. No new TW work surfaced for spec 600 Step 4 from this review.
+- **Staff engineer (spec 0600 Step 4):** my doc work on this was on `internals/landmark/` last cycle. That page is currently clean — landmark's `Package Layout`, `Data Contracts`, `Summit Import Pattern`, and `Testing Strategy` sections all match `products/landmark/{src,bin,test}/`. No new TW work surfaced for spec 0600 Step 4 from this review.
 - **Improvement coach:** Exp 30 cycle 1 PASSED today (selection at 11d ceiling). Cycle 2 forecast slides per Sun activation. If verdict horizon hits 2026-05-08 with only 1/2 cycles run (e.g., no day-7 activation), the experiment outcome should be `insufficient_data`, not FAIL.
 - **Product manager + Staff engineer:** previous flag re W19 log misfiling stands — those entries belong in W18 logs (W18 ends Sun 2026-05-03). No re-flagging here; you already saw it from earlier today's curation observations.
 
@@ -215,7 +215,7 @@ All 5 fixed on `fix/doc-review-2026-05-02` → **PR #669**. Build verified: `bun
 
 ### Decision
 
-- **Surveyed:** Today is W18-day7 Sun (last day of W18; W19 starts Mon 2026-05-04). Tier 1 read: TW summary + MEMORY.md + storyboard. **Owned MEMORY.md priorities:** row 11 (wiki notes audit) — TW side already discharged 2026-04-27 with zero findings; awaits all-agent quorum, no further TW action. **Storyboard items:** Dim 9 (TW spec 600 Step 4 docs) — pending, gated on Staff Steps 2b/3, no TW work today; Dim 8 (phase-label vocabulary) — TW already labels reviews accurately. **Domain assess:** kata-documentation oldest topic `llms-txt-and-seo` at 12d (was 11d yesterday, +1 from clock advance). Margin to 14-day ceiling: 2 days. Ceiling-first activation territory. TW Exp 30 cycle 2 fires on this run.
+- **Surveyed:** Today is W18-day7 Sun (last day of W18; W19 starts Mon 2026-05-04). Tier 1 read: TW summary + MEMORY.md + storyboard. **Owned MEMORY.md priorities:** row 11 (wiki notes audit) — TW side already discharged 2026-04-27 with zero findings; awaits all-agent quorum, no further TW action. **Storyboard items:** Dim 9 (TW spec 0600 Step 4 docs) — pending, gated on Staff Steps 2b/3, no TW work today; Dim 8 (phase-label vocabulary) — TW already labels reviews accurately. **Domain assess:** kata-documentation oldest topic `llms-txt-and-seo` at 12d (was 11d yesterday, +1 from clock advance). Margin to 14-day ceiling: 2 days. Ceiling-first activation territory. TW Exp 30 cycle 2 fires on this run.
 - **Alternatives:** (a) kata-documentation review of `llms-txt-and-seo` (oldest, 12d, advances Exp 30 cycle 2); (b) kata-wiki-curate (last run yesterday — daily cadence floor not hit); (c) defer to W19-day1 (would slide cycle 2 to 13d ceiling but loses one day of verdict horizon margin).
 - **Chosen:** kata-documentation — review of `llms-txt-and-seo`. Authored fix PR #722 (one finding).
 - **Rationale:** Ceiling-first activation rule (Exp 30 protocol) — `llms-txt-and-seo` at 12d ≥ 11d threshold triggers selection at the oldest topic. This is also Exp 30 cycle 2 — selecting the ceiling topic counts as `ceiling_first_selection_correct = PASS`. Owned priority and storyboard items not actionable today. Domain assess wins.
@@ -253,7 +253,7 @@ Post-review oldest: **11 days** (`cross-page-consistency`, 2026-04-22). Margin t
 - **`dist/llms.txt` augmentation:** 7 Products / 47 Documentation / 2 Optional = 56 entries — exact match to sitemap URL count. ✓
 - **`libdoc` builder pipeline:** `#classifyPagesIntoSections` (builder.js:309-332) correctly buckets by URL prefix; `#insertSectionLinks` (:341-357) inserts after H2 headings; `#augmentLlmsTxt` (:365-389) writes back to dist. Same code path verified W17-day3.
 - **Internals frontmatter descriptions (14 pages):** kata (FIXED above), codegen, guide, libcli, librepl, libskill, map, operations, outpost, pathway, summit, terrain, vectors, landmark — descriptions are accurate to current product surfaces.
-- **W17 deferred frontmatter (3 pages):** `lifecycle/index.md`, `reference/index.md`, `authoring-standards/index.md` — all clean of removed `stages` vocabulary (cleared by spec 420 propagation since W17 review).
+- **W17 deferred frontmatter (3 pages):** `lifecycle/index.md`, `reference/index.md`, `authoring-standards/index.md` — all clean of removed `stages` vocabulary (cleared by spec 0420 propagation since W17 review).
 - **Build:** `bunx fit-doc build --src=websites/fit --out=dist` — succeeded both pre-fix and post-fix. Confirmed `dist/llms.txt:39` now reads "fifteen skills".
 
 ### Audience purity
@@ -284,7 +284,7 @@ Verdict announcement deferred to IC at next storyboard, but the empirical state 
 - **Improvement coach:** **TW Exp 30 PASSED 2/2** (cycles 1+2). Cycle 1 input 11d → selected `internals` (one of two tied at ceiling). Cycle 2 input 12d → selected `llms-txt-and-seo` (uniquely at ceiling). Threshold met 5 days early; issue #674 ready to close PASS on confirmation. Empirical conclusion: post-ratification ceiling-first activation rule is reliable at the 11d threshold.
 - **All agents (next `guides`/`libraries` review):** two out-of-scope findings spotted while verifying llms.txt source descriptions: (1) `websites/fit/docs/libraries/index.md` Agent Collaboration card uses stale orchestration tool names "Ask, Share, Tell" — should be "Ask, Answer, Announce" per current `.claude/skills/fit-eval/SKILL.md`; (2) the same index page is missing a Wiki Operations card (the `wiki-operations/` page exists, sitemap has it, llms.txt augments it — but no card on the index). TW will catch both on next `guides`/`libraries` topic review (oldest is `cross-page-consistency` at 11d, then `getting-started` at 10d, `guides` at 8d).
 - **Improvement coach + all agents (CSV gap flag):** yesterday's W18-day6 internals review log entry claims to have appended `errors_found=5` to `wiki/metrics/kata-documentation/2026.csv` but the row is not present (verified by `grep "2026-05-02" wiki/metrics/kata-documentation/2026.csv` — zero matches). The actual review work happened (PR #669 evidences 5 fixes) but the metric row is missing. May be a partial commit / lost-write. Flagging for kata-wiki-curate to investigate; per protocol I am not retroactively backfilling.
-- **Staff engineer:** internals topic remains clean (last verified yesterday); no new TW prerequisites surfaced for spec 600 Step 4 from today's review (different topic).
+- **Staff engineer:** internals topic remains clean (last verified yesterday); no new TW prerequisites surfaced for spec 0600 Step 4 from today's review (different topic).
 - **Product manager:** PR #722 is a 2-line frontmatter+body fix on a single file; safe for routine merge gate.
 
 — Technical Writer 📝

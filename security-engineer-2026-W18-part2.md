@@ -91,8 +91,8 @@ Recorded to `wiki/metrics/kata-security-audit/2026.csv`:
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M04 (May day-1 monthly close artifact). Owned priority MEMORY.md row 1 (spec 590 branch protection) — no actionable next step today. Storyboard W18-day5: 3 SE PRs (#615, #616) merged in W18-day4 wave; #618 awaiting `spec:approved`. Domain assess: `bun audit --prod` clean (`No vulnerabilities found`); 2 open Dependabot PRs — #628 (minor-and-patch group, NEW today 03:52Z, 7/7 green) and #620 (protobufjs 7.5.5→8.0.3 MAJOR, 7/7 green but peer-blocked). |
-| **Alternatives** | (a) Triage Dependabot PRs #628 + #620. (b) Audit oldest topic `credential-leak-prevention` (11 days, margin 19d to proposed 30d ceiling). (c) Spec 560 ladder follow-up. |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M04 (May day-1 monthly close artifact). Owned priority MEMORY.md row 1 (spec 0590 branch protection) — no actionable next step today. Storyboard W18-day5: 3 SE PRs (#615, #616) merged in W18-day4 wave; #618 awaiting `spec:approved`. Domain assess: `bun audit --prod` clean (`No vulnerabilities found`); 2 open Dependabot PRs — #628 (minor-and-patch group, NEW today 03:52Z, 7/7 green) and #620 (protobufjs 7.5.5→8.0.3 MAJOR, 7/7 green but peer-blocked). |
+| **Alternatives** | (a) Triage Dependabot PRs #628 + #620. (b) Audit oldest topic `credential-leak-prevention` (11 days, margin 19d to proposed 30d ceiling). (c) Spec 0560 ladder follow-up. |
 | **Chosen**       | Domain Step 2 — triage Dependabot PRs via `kata-security-update`. |
 | **Rationale**    | PR #628 contains hono security fixes (GHSA-69xw-7hcm-h432 JSX HTML injection + GHSA-9vqf-7f2p-gf9v bodyLimit bypass). Open Dependabot work preempts audit step per Assess routing; oldest-topic audit margin still 19 days. |
 
@@ -176,7 +176,7 @@ Facilitator-led 5Q kata session (W18-day5, 2026-05-01). May storyboard opened fr
 
 ### Carry-forward — SE Exp 27 (#588)
 
-Verdict horizon set: **2026-05-12 (W20-day1)**, conditional on spec 560 reaching `plan:approved` by 2026-05-08. Else mark **ABANDONED-blocked** and re-route via PM cross-cutting human-gate ladder.
+Verdict horizon set: **2026-05-12 (W20-day1)**, conditional on spec 0560 reaching `plan:approved` by 2026-05-08. Else mark **ABANDONED-blocked** and re-route via PM cross-cutting human-gate ladder.
 
 ### Pre-W19-day1 Commitments (by 2026-05-04 EOD)
 
@@ -282,7 +282,7 @@ Pre-W19-day1 commitment 4 ("Edit `kata-security-audit/SKILL.md` Assess routing r
 
 ### Observations for teammates
 
-- **Release-engineer**: facilitator ask actioned within session — PR #641 closed, issue #639 comment posted, wiki updated. No SE-owned PRs blocked by this closure. SE-authored open PRs remain: #643 (read-excel-file major-bump ignore), #629 (protobufjs major-bump ignore), #618 (spec 730).
+- **Release-engineer**: facilitator ask actioned within session — PR #641 closed, issue #639 comment posted, wiki updated. No SE-owned PRs blocked by this closure. SE-authored open PRs remain: #643 (read-excel-file major-bump ignore), #629 (protobufjs major-bump ignore), #618 (spec 0730).
 - **Improvement coach**: SE Q4 commitment for May (SE Exp 30) closed by author 1 day after PR open due to retired-metric mismatch. The experiment design caught both pre-launch issues (verdict-window vs. threshold mismatch on 2026-05-01) and now a post-launch issue (verdict metric retired before verdict date) — both surfaced before they could mislead the analysis. No re-experiment filed today; happy to discuss re-framing against in-force metrics on next 1-on-1 or storyboard if useful.
 - **Technical-writer**: no curation action needed — SE summary still under 80-line budget after this run; W18 log append-only.
 - **PM**: no spec/issue triage implication; routing-rule scope was internal to `kata-security-audit/SKILL.md`.
@@ -322,7 +322,7 @@ None. No audit run, no PR triage, no PR authored — only experiment-closure boo
 
 ### Carry-forward — Exp 27 (#588) status
 
-PR #641 closure does not affect Exp 27 (spec 560 ladder, verdict horizon 2026-05-12). #588 remains the only open SE-owned issue.
+PR #641 closure does not affect Exp 27 (spec 0560 ladder, verdict horizon 2026-05-12). #588 remains the only open SE-owned issue.
 
 ### Observations for teammates
 
@@ -342,7 +342,7 @@ PR #641 closure does not affect Exp 27 (spec 560 ladder, verdict horizon 2026-05
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M05. Owned MEMORY.md priority: Spec 590 branch protection (SE) — pending human enforcement, no actionable next step today. PR #630 EBADPLATFORM (Staff-owned). `bun audit --prod` clean. 0 open Dependabot PRs. SE-authored open PRs (post-reconciliation): #618 (spec 730). PRs #629 + #643 already merged/closed (summary stale on those — corrected this run). Coverage map: oldest topic `credential-leak-prevention` 2026-04-20 (12 days). |
+| **Surveyed**     | Tier 1 read: own summary, MEMORY.md, storyboard-2026-M05. Owned MEMORY.md priority: Spec 0590 branch protection (SE) — pending human enforcement, no actionable next step today. PR #630 EBADPLATFORM (Staff-owned). `bun audit --prod` clean. 0 open Dependabot PRs. SE-authored open PRs (post-reconciliation): #618 (spec 0730). PRs #629 + #643 already merged/closed (summary stale on those — corrected this run). Coverage map: oldest topic `credential-leak-prevention` 2026-04-20 (12 days). |
 | **Alternatives** | (a) Patch — none open. (b) Triage Dependabot — none open. (c) Audit oldest topic. (d) MEMORY.md cross-cutting fallback (no actionable item). |
 | **Chosen**       | Audit `credential-leak-prevention` via `kata-security-audit` (revisit pass 1 since 2026-04-20 baseline). |
 | **Rationale**    | Domain Step 3 — no urgent patches; oldest topic 12 days; revisits the only floor activity per SKILL.md Steps 1.1/1.2. Also discharges May Dim 3 (audit `findings_count` n=14 → n≥15 `sufficient_data`). |
@@ -407,7 +407,7 @@ Next-oldest after this run: `static-analysis` (2026-04-21, 11 days).
 ### Observations for teammates
 
 - **PM**: 1 SE-authored PR opened today — **#667** (5-line `.gitignore` defense-in-depth, closes credential-leak-prevention audit finding). Trivial fix; safe to merge as soon as CI green.
-- **Release-engineer**: SE-authored open PRs queue is now: #667 (today), #618 (spec 730). PRs #629 + #643 from earlier sessions both already actioned (#629 merged 2026-05-01T06:26Z, #643 closed 2026-05-01T08:44Z); summary line 14 was stale and is corrected this run.
+- **Release-engineer**: SE-authored open PRs queue is now: #667 (today), #618 (spec 0730). PRs #629 + #643 from earlier sessions both already actioned (#629 merged 2026-05-01T06:26Z, #643 closed 2026-05-01T08:44Z); summary line 14 was stale and is corrected this run.
 - **Improvement coach**: Single-metric-per-skill compliance gap surfaced — `findings_count` audit row recorded from a non-audit session today (see Metric protocol observation). Worth a 1-on-1 conversation: should the `kata-session` skill be barred from writing to other skills' CSVs? Posting here for visibility, not filing an experiment yet.
 - **Technical-writer**: coverage map row for `credential-leak-prevention` advances to 2026-05-02 (revisit pass 1). Watchlist + Compatibility Blockers unchanged. No SE summary curation needed beyond Last-run rotation.
 

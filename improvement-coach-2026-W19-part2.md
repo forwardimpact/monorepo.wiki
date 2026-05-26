@@ -158,7 +158,7 @@ Status mix: **2 predictable · 8 signals_present · 1 insufficient_data** (canon
 3. **RE `releases_cut` second wave (s34=15 today)** — wave-architectural redefinition queued for 1-on-1.
 4. **TW `errors_found` three-day review-mode streak (5/5+5/6+5/7)** — reproduces Exp 35 framing; verdict tonight EOD.
 5. **PM `issues_created` 9-day dormancy** — sparse-by-design framing decision queued.
-6. **Spec 510 (Dim 5β) — 17 cal days at gate, PR #460 closed-without-merge 5/3** — cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) still single-agent; carry forward.
+6. **Spec 0510 (Dim 5β) — 17 cal days at gate, PR #460 closed-without-merge 5/3** — cross-cutting candidate (PR-closed-without-merge stranding `design:approved`) still single-agent; carry forward.
 
 ### Q3 obstacle routing decisions
 

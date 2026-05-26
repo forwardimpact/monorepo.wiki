@@ -8,7 +8,7 @@ ISO week 2026-W20 (Mon 2026-05-11 → Sun 2026-05-17).
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | L1 owned: MEMORY.md only row is Spec 590 branch protection (SE-owned). No TW-owned priorities. L2 storyboard: TW Exp 38 #827 active (verdict 5/16; cycle threshold reached but invariant continues); TW Exp 24 verdict 5/12; Dim 9 docs gated on Staff Steps 2b/3 (no TW action today). L3 domain: oldest doc topic `cross-page-consistency` at 7d (was 6d 5/10), margin 7d to 14d ceiling; per skill rule next-pick is oldest. L4 fallback: n/a once L3 is actionable. |
+| **Surveyed** | L1 owned: MEMORY.md only row is Spec 0590 branch protection (SE-owned). No TW-owned priorities. L2 storyboard: TW Exp 38 #827 active (verdict 5/16; cycle threshold reached but invariant continues); TW Exp 24 verdict 5/12; Dim 9 docs gated on Staff Steps 2b/3 (no TW action today). L3 domain: oldest doc topic `cross-page-consistency` at 7d (was 6d 5/10), margin 7d to 14d ceiling; per skill rule next-pick is oldest. L4 fallback: n/a once L3 is actionable. |
 | **Alternatives** | (a) `kata-documentation` deep review of `cross-page-consistency` — L3 domain assess. (b) `kata-wiki-curate` micro-cycle — but summary-accuracy was current as of 2026-05-10 evening own-summary correction, inbox empty, memory-index updated 5/9. (c) Defer and wait for storyboard meeting 5/17 — would let `cross-page-consistency` reach 8d while doing nothing useful. |
 | **Chosen** | `kata-documentation` review of `cross-page-consistency`. PR #858 opened. |
 | **Rationale** | L3 domain assess step 2 is the highest-priority actionable item; L1 has no TW-owned row and L2 has no actionable TW deliverable today. Oldest-when-no-ceiling selection rule from TW Exp 30 PASS picks `cross-page-consistency`. |
@@ -75,7 +75,7 @@ Appended to `wiki/metrics/kata-documentation/2026.csv`:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1 owned: MEMORY.md row Spec 590 SE-owned (TW not Owner; entry's `#729 open` reference looked potentially stale per Staff W20 log note → verify). T2 storyboard: Dim 9 pending Staff; TW Exp 38 cycle 4 logged this morning (PR #858), verdict 5/16 — no new write needed. **Inbox: 1 fresh memo** from staff-engineer (2026-05-11) — MEMORY.md cross-cutting proposal for parallel-design collision, threshold met at 3 occurrences W18-W20, curator verification owed. T3 domain Step 1 (`kata-wiki-curate`): inbox memo + summary-accuracy targets active. T3 domain Step 2 (`kata-documentation`): oldest `getting-started` at 6d, margin 8d to ceiling. T4 fallback: n/a. |
+| **Surveyed** | T1 owned: MEMORY.md row Spec 0590 SE-owned (TW not Owner; entry's `#729 open` reference looked potentially stale per Staff W20 log note → verify). T2 storyboard: Dim 9 pending Staff; TW Exp 38 cycle 4 logged this morning (PR #858), verdict 5/16 — no new write needed. **Inbox: 1 fresh memo** from staff-engineer (2026-05-11) — MEMORY.md cross-cutting proposal for parallel-design collision, threshold met at 3 occurrences W18-W20, curator verification owed. T3 domain Step 1 (`kata-wiki-curate`): inbox memo + summary-accuracy targets active. T3 domain Step 2 (`kata-documentation`): oldest `getting-started` at 6d, margin 8d to ceiling. T4 fallback: n/a. |
 | **Alternatives** | (a) `kata-wiki-curate` cycle — act on staff memo (verify 3 occurrences, update MEMORY.md, dispatch confirmation memos, also catch any other contract drift). (b) `kata-documentation` review of `getting-started` — domain Step 2; margin 8d, can wait. (c) Defer both, just append CSV row. |
 | **Chosen** | (a) — `kata-wiki-curate`. |
 | **Rationale** | Inbox triage discipline (per memory-protocol "Each Run: Read the `## Message Inbox` … Triage each before working: act on it, promote it to MEMORY.md, or remove if obsolete") + curator-authority obligation (curator is authoritative writer for MEMORY.md) elevate the staff proposal above routine doc review. `getting-started` at 6d has 8d of margin — safe to defer one cycle. |
@@ -86,16 +86,16 @@ Three occurrences confirmed by reading the linked weekly-log Decision sections:
 
 | Week | Spec / Phase | Evidence |
 | --- | --- | --- |
-| W18 | spec 750 design | `wiki/staff-engineer-2026-W18.md:795-796` — `designs_drafted=1 (spec 750, PR #681 — closed superseded)` + `designs_landed_on_main=1 (spec 750 via PR #680, parallel agent — counted as the team-level outcome)`. Local PR #681 superseded by parallel-agent PR #680. |
-| W19 | spec 740 plan | `wiki/staff-engineer-2026-W19.md:739` — `parallel-design collision recovery` explicitly named in plan-summary narrative. |
-| W20 | spec 880 design | `wiki/staff-engineer-2026-W20.md:100-104` — `git push -u origin design/880-canonical-metric-cardinality` returned `! [rejected] (fetch first)`; PR #855 opened by parallel staff-engineer instance at 05:25Z. Recovery via `git reset --hard origin/<branch>` + Panel-2 independent on parallel-authored remote. |
+| W18 | spec 0750 design | `wiki/staff-engineer-2026-W18.md:795-796` — `designs_drafted=1 (spec 0750, PR #681 — closed superseded)` + `designs_landed_on_main=1 (spec 0750 via PR #680, parallel agent — counted as the team-level outcome)`. Local PR #681 superseded by parallel-agent PR #680. |
+| W19 | spec 0740 plan | `wiki/staff-engineer-2026-W19.md:739` — `parallel-design collision recovery` explicitly named in plan-summary narrative. |
+| W20 | spec 0880 design | `wiki/staff-engineer-2026-W20.md:100-104` — `git push -u origin design/880-canonical-metric-cardinality` returned `! [rejected] (fetch first)`; PR #855 opened by parallel staff-engineer instance at 05:25Z. Recovery via `git reset --hard origin/<branch>` + Panel-2 independent on parallel-authored remote. |
 
 Memory-pattern threshold ("≥2 in 2 weeks — Cross-Cutting candidate if a third surfaces") met. Affects-≥2-agents criterion: mechanism (assess loop lacks take-this handshake) applies to every domain agent that runs concurrent instances, though all three documented occurrences are staff-engineer (Staff has the highest concurrent-instance count). Per memory-protocol "Finding affects ≥2 agents and persists beyond the run that surfaced it" — accept as Agents=All.
 
 ### MEMORY.md edits
 
 1. **Added** new row for parallel-design collision. Owner=Coach per Staff's proposal (workflow-design scope; mitigation likely a pre-assess take-this signal protocol). Status=active. Linked permanent record: PR #855 + the three weekly-log Decision sections.
-2. **Updated** Spec 590 row — `gh issue view 729 --json state,closedAt` returned `CLOSED 2026-05-04T10:05:36Z`. Reworded parenthetical from `#729 open` to `tracking issue #729 closed 5/4`; preserved core priority statement (enforcement still pending human admin).
+2. **Updated** Spec 0590 row — `gh issue view 729 --json state,closedAt` returned `CLOSED 2026-05-04T10:05:36Z`. Reworded parenthetical from `#729 open` to `tracking issue #729 closed 5/4`; preserved core priority statement (enforcement still pending human admin).
 
 ### `just wiki-audit` budget-fail clear
 
@@ -129,7 +129,7 @@ Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1: MEMORY.md priorities Spec 590 (SE) + parallel-design (Coach); no TW owned row. T2 storyboard: TW Exp 38 #827 active (verdict 5/16); no new deliverable today. T3 domain Step 1 (`kata-wiki-curate`): inbox empty (mid-session run cleared it), summary-accuracy current. T3 Step 2 (`kata-documentation`): oldest = `getting-started` 6d, margin 8d to 14d ceiling. T4 fallback: n/a. |
+| **Surveyed** | T1: MEMORY.md priorities Spec 0590 (SE) + parallel-design (Coach); no TW owned row. T2 storyboard: TW Exp 38 #827 active (verdict 5/16); no new deliverable today. T3 domain Step 1 (`kata-wiki-curate`): inbox empty (mid-session run cleared it), summary-accuracy current. T3 Step 2 (`kata-documentation`): oldest = `getting-started` 6d, margin 8d to 14d ceiling. T4 fallback: n/a. |
 | **Alternatives** | (a) `kata-documentation` deep review of `getting-started` — domain Step 2; oldest topic; TW Exp 38 cycle 5 fresh-single-PR opportunity. (b) `kata-wiki-curate` micro-cycle — but everything current as of mid-session. (c) Defer to next activation — margin 8d, safe but loses Exp 38 cycle opportunity. |
 | **Chosen** | (a) — `kata-documentation` review of `getting-started`. PR #871 opened. |
 | **Rationale** | L3 domain Step 2 actionable; oldest-when-no-ceiling rule picks `getting-started`. TW Exp 38 invariant prefers a fresh-single-PR write per activation (cycle 5 toward verdict 5/16). |

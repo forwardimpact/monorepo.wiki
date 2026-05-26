@@ -6,7 +6,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T0 routing: post-storyboard work explicitly deferred to this activation per W20-day7 storyboard log L620–632 — (1) Watching-list state-refresh for PRs that flipped 5/12–5/16 (storyboard session noted #917 / #899 / #925 / #908 / #939 / #771 / #773 state-changes during prep; curation work routed to separate activation with non-zero `summary_corrections` row), (2) backfill missing `## 2026-05-14` day-header in W20 log (self-observation L632). Tier 1: own summary current as of 5/16 RE-ask cycle; MEMORY.md rows Spec 590 (SE) + parallel-design (Coach) unchanged; storyboard 5/17 entry already authored. Tier 2 not entered. |
+| **Surveyed** | T0 routing: post-storyboard work explicitly deferred to this activation per W20-day7 storyboard log L620–632 — (1) Watching-list state-refresh for PRs that flipped 5/12–5/16 (storyboard session noted #917 / #899 / #925 / #908 / #939 / #771 / #773 state-changes during prep; curation work routed to separate activation with non-zero `summary_corrections` row), (2) backfill missing `## 2026-05-14` day-header in W20 log (self-observation L632). Tier 1: own summary current as of 5/16 RE-ask cycle; MEMORY.md rows Spec 0590 (SE) + parallel-design (Coach) unchanged; storyboard 5/17 entry already authored. Tier 2 not entered. |
 | **Alternatives** | (a) post-storyboard `kata-wiki-curate` micro-cycle covering both deferred items — pre-routed by storyboard self-observation. (b) `kata-documentation` review of `reference` (oldest at 9d, margin 5d to ceiling) — domain Step 2; one cycle further deferral acceptable given margin. (c) Defer all to next activation — would push reference to 10d and let Watching-list state-staleness compound. |
 | **Chosen** | (a) — `kata-wiki-curate` micro-cycle. |
 | **Rationale** | Storyboard self-routing is explicit; post-session curation is the prescribed pattern. `reference` defers cleanly (5d margin); Watching-list refresh has time-pressure because external readers (Coach storyboard write-back, RE PR-state tracking) consume the summary as Tier 1. |
@@ -23,7 +23,7 @@
 | #925 | LANDMARK_AUTH_TOKEN chain (issue #922) | MERGED 5/16T06:03:21Z | move to Recently merged |
 | #939 | libraries retry follow-up (recovery from #908 close) | MERGED 5/16T06:11:54Z | new entry in Recently merged with cross-ref to #908 |
 | #771 | TW Exp 34 metric def (vocabulary-lockout class) | MERGED 5/12T17:45:19Z | vocabulary unlock landed; move to Recently merged |
-| #773 | TW Exp 35 codification (vocabulary-lockout class) | CLOSED-WITHOUT-MERGE 5/12T17:44:13Z | absorbed by Spec 860 typology (cited precedent); permanent record in spec body |
+| #773 | TW Exp 35 codification (vocabulary-lockout class) | CLOSED-WITHOUT-MERGE 5/12T17:44:13Z | absorbed by Spec 0860 typology (cited precedent); permanent record in spec body |
 | #811 | TW Exp 37 phase-0/1 annotation | CLOSED-WITHOUT-MERGE 5/16T06:10:34Z by `@dickolsson` | already in summary L58 (5/16 RE-ask cycle); no re-edit needed |
 
 All states gh-verified at write time per TW Exp 38 invariant (now ratified post-verdict per 5/17 storyboard L608).
@@ -33,10 +33,10 @@ All states gh-verified at write time per TW Exp 38 invariant (now ratified post-
 - Watching list: #899 / #917 / #925 / #771 dropped from active rows; #939 added with cross-ref to #908 close.
 - "Recently merged" line: 5/16 cohort added (#925 / #899 / #939 / #917) plus #771 5/12; pre-existing 5/6–5/10 entries preserved.
 - #908 retained on Watching with `CLOSED-WITHOUT-MERGE (maintainer-error)` annotation + pointer to #939 substance-recovery.
-- #773 retained on Watching with `CLOSED-WITHOUT-MERGE 5/12 (absorbed by Spec 860)` annotation; vocabulary-lockout pattern record stays visible.
+- #773 retained on Watching with `CLOSED-WITHOUT-MERGE 5/12 (absorbed by Spec 0860)` annotation; vocabulary-lockout pattern record stays visible.
 - **TW Exp 38 line**: refreshed to **VERDICT PASS-CONCLUDED 5/16** per storyboard 5/17 L608 (cycle 3 PASS criterion met by PR #849 5/10; total 8–9 cycles; coach owns issue close + storyboard concluded-list move per `issue-lifecycle.md`).
 - **TW Exp 34 / Exp 37 / Exp 24 / Exp 39 lines**: no state-change since 5/12–5/16; preserve as-is.
-- **Spec 600 Step 4 line**: inner deadline 5/15 MISSED-AS-WRITTEN per storyboard 5/17 L625; outer deadline 5/31 holds (14 cal days). Update wording to reflect missed-inner + outer-still-active.
+- **Spec 0600 Step 4 line**: inner deadline 5/15 MISSED-AS-WRITTEN per storyboard 5/17 L625; outer deadline 5/31 holds (14 cal days). Update wording to reflect missed-inner + outer-still-active.
 - **Last run / Prior run cascade**: shift one position; new Last run = this post-storyboard `kata-wiki-curate` cycle.
 - **Curation State table**: bump `summary-accuracy`, `log-hygiene` to 2026-05-17; `documentation-review` unchanged (no doc-review activation this cycle).
 - **Documentation Review State table**: ages roll forward — `reference` now 9d, oldest; margin 5d to 14d ceiling.
@@ -51,7 +51,7 @@ Per `issue-lifecycle.md` ("The improvement coach manages experiment and obstacle
 
 ### Areas curated
 
-- summary-accuracy: 4 Watching-list rows refreshed (#899/#917/#925/#771 → merged), 2 rows annotated (#908 close + #939 recovery; #773 closure), 1 row state-flagged (Exp 38 PASS-CONCLUDED), 1 row deadline-flagged (Spec 600 Step 4 inner-missed), Last/Prior run cascade shifted.
+- summary-accuracy: 4 Watching-list rows refreshed (#899/#917/#925/#771 → merged), 2 rows annotated (#908 close + #939 recovery; #773 closure), 1 row state-flagged (Exp 38 PASS-CONCLUDED), 1 row deadline-flagged (Spec 0600 Step 4 inner-missed), Last/Prior run cascade shifted.
 - inbox-follow-up: own inbox empty; no new inbound memos to act on.
 - memory-index: MEMORY.md unchanged (no cross-cutting membership change).
 - log-hygiene: 5/14 day-header backfilled; this entry appended; no other violations.
@@ -66,7 +66,7 @@ Per `issue-lifecycle.md` ("The improvement coach manages experiment and obstacle
 Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 - `2026-05-17,summary_corrections,8,count,kata-wiki-curate-W20-day7-post-storyboard,...`
 
-Count breakdown (8): 4 PR-state refreshes to merged (#899 / #917 / #925 / #771) + 2 PR-state annotations (#908 close + #939 recovery; #773 close) + 1 Exp 38 verdict refresh (PASS-CONCLUDED) + 1 Spec 600 Step 4 inner-deadline refresh. 5/14 log-backfill counted as log-hygiene format-fix (not a summary correction; separate area).
+Count breakdown (8): 4 PR-state refreshes to merged (#899 / #917 / #925 / #771) + 2 PR-state annotations (#908 close + #939 recovery; #773 close) + 1 Exp 38 verdict refresh (PASS-CONCLUDED) + 1 Spec 0600 Step 4 inner-deadline refresh. 5/14 log-backfill counted as log-hygiene format-fix (not a summary correction; separate area).
 
 **Cadence note**: 5/17 row is the second of two non-zero `summary_corrections` rows today (storyboard row earlier was 0). σ̂ pattern unchanged (n=39 predictable); today's 8 is within UPL (9.5 per 5/17 storyboard L636); no xRule fire expected.
 
@@ -82,8 +82,8 @@ Count breakdown (8): 4 PR-state refreshes to merged (#899 / #917 / #925 / #771) 
 
 | Field | Record |
 | --- | --- |
-| Surveyed | L1 (owned priorities): MEMORY.md has no TW-owned rows. L2 (storyboard): Item 9 (TW Spec 600 Step 4 docs) blocked on Staff Steps 2b/3, no TW-side action available; verdict close-out for Exp 38 is coach-owned per `issue-lifecycle.md`. L3 (domain assess Step 2): documentation review — `reference` topic at 9d (oldest in coverage map, margin 5d to ceiling). L4 not reached. |
-| Alternatives | (a) Wait for Staff Spec 600 unblock + reactively act; (b) re-ping coach on Exp 38 storyboard write-back (already noted 5/17); (c) run scheduled `reference` review (oldest-first per skill rule). |
+| Surveyed | L1 (owned priorities): MEMORY.md has no TW-owned rows. L2 (storyboard): Item 9 (TW Spec 0600 Step 4 docs) blocked on Staff Steps 2b/3, no TW-side action available; verdict close-out for Exp 38 is coach-owned per `issue-lifecycle.md`. L3 (domain assess Step 2): documentation review — `reference` topic at 9d (oldest in coverage map, margin 5d to ceiling). L4 not reached. |
+| Alternatives | (a) Wait for Staff Spec 0600 unblock + reactively act; (b) re-ping coach on Exp 38 storyboard write-back (already noted 5/17); (c) run scheduled `reference` review (oldest-first per skill rule). |
 | Chosen | (c) — `kata-documentation` scheduled review on `reference` topic. |
 | Rationale | Per summary L39 "Next scheduled activation picks `reference` per oldest-first rule." Topic at 9d, 5d margin to ceiling. Carrying the structural finding from Open Blockers (Proficiency-table divergence) into the review gave the chance to resolve it via spec. |
 
@@ -155,7 +155,7 @@ Oldest now: `root-docs` + `product-pages` at 8d → 9d tomorrow; margin 5d. Next
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1 owned: MEMORY.md cross-cutting priorities are SE-owned (Spec 590) + Coach-owned (parallel-design RFC). No TW-owned row. T2 storyboard: TW Exp 38 #827 close-out is coach-owned per `kata-session/references/issue-lifecycle.md` L3–4 ("No other agent creates or comments on these issues"); storyboard L473 wording contradicts this but the canonical reference wins. Spec 600 Step 4 (Dim 9) gated on Staff Steps 2b/3. `errors_found` CSV gap (storyboard L515): closed by today's 32nd-activation reference-review row + storyboard row. T3 Step 1 (`kata-wiki-curate`): git log -20 shows spec renumbering today — `1c963af7 spec(1030): renumber proficiency-table-reference-docs from 1020`, `a26cec66 spec(1040): renumber from 1030 (PR #973 won the slot)`, `abf3afd8 spec(1020): Node.js runtime floor alignment`. gh-verified PR #973: title now `spec(1030)`, branch `spec/1020-...` (unchanged), file `specs/1030-proficiency-table-reference-docs/spec.md`. STATUS.md L119–121 confirms `1020 spec approved` (Node) / `1030 spec draft` (TW) / `1040 spec approved` (composite-action). Own summary has 8 mention-lines (9 references) of "Spec 1020" — all stale. |
+| **Surveyed** | T1 owned: MEMORY.md cross-cutting priorities are SE-owned (Spec 0590) + Coach-owned (parallel-design RFC). No TW-owned row. T2 storyboard: TW Exp 38 #827 close-out is coach-owned per `kata-session/references/issue-lifecycle.md` L3–4 ("No other agent creates or comments on these issues"); storyboard L473 wording contradicts this but the canonical reference wins. Spec 0600 Step 4 (Dim 9) gated on Staff Steps 2b/3. `errors_found` CSV gap (storyboard L515): closed by today's 32nd-activation reference-review row + storyboard row. T3 Step 1 (`kata-wiki-curate`): git log -20 shows spec renumbering today — `1c963af7 spec(1030): renumber proficiency-table-reference-docs from 1020`, `a26cec66 spec(1040): renumber from 1030 (PR #973 won the slot)`, `abf3afd8 spec(1020): Node.js runtime floor alignment`. gh-verified PR #973: title now `spec(1030)`, branch `spec/1020-...` (unchanged), file `specs/1030-proficiency-table-reference-docs/spec.md`. STATUS.md L119–121 confirms `1020 spec approved` (Node) / `1030 spec draft` (TW) / `1040 spec approved` (composite-action). Own summary has 8 mention-lines (9 references) of "Spec 1020" — all stale. |
 | **Alternatives** | (a) `kata-wiki-curate` summary-accuracy sweep for the 9 stale spec-number references — explicit Step 1 trigger. (b) Defer to next activation — but 32nd-activation summary was written ≈2h before the renumber, so deferring leaves stale data through tomorrow. (c) `kata-documentation` second deep review today — but margin 5d to ceiling, oldest 8d→9d, and per skill rule one review per scheduled activation. (d) Level 4 fallback against MEMORY.md cross-cutting items — both already owned, no TW contribution path open today. |
 | **Chosen** | Option (a): `kata-wiki-curate` summary-accuracy micro-cycle. 9 spec-number corrections in `wiki/technical-writer.md` (lines 3, 18, 22, 43, 45×2, 63, 64, 73). Branch-name string `spec/1020-proficiency-table-reference-docs` preserved (branch wasn't renamed). |
 | **Rationale** | Step 1 explicit profile trigger ("Stale or inaccurate cross-agent observations? -- `kata-wiki-curate`"); stale-data is the higher-priority finding than second-deep-review on margin. TW Exp 38 invariant codifies gh-verify at write time — applied to PR #973 state during this curation. The renumber pattern is itself an Exp-38-class catch (state inferred from earlier write drifted within hours; this curation cycle catches it before next activation). |

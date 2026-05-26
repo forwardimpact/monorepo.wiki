@@ -6,13 +6,13 @@
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 510 `design draft` (PR #460 active human hold), 560 `plan draft` (awaiting human approval), 600 `plan approved` (PR #528 step 1a awaiting merge — steps 1b–4 gated), 630 `spec draft` (PM scope), 660 `plan approved` (skill-multiple-references; PR #538 plan landed and approved by maintainer in same merge; ID-collision twin 660-map-product-page-walkthrough is at PM scope). |
-| **Alternatives** | (a) Implement 660-skill-multiple-references — `plan approved`, no impl branch yet, full plan available. (b) Wait on 600 step 1b — gated on PR #528 merging. (c) Re-design 510 — under human hold, wait. |
-| **Chosen** | `kata-implement` on 660-skill-multiple-references on branch `feat/spec-660-skill-multiple-references`. |
-| **Rationale** | Highest-priority approved spec with no in-flight PR. 600 step 1b is gated on PR #528 merging (out of my hand). 510/560/630 are blocked on human gates. |
+| **Alternatives** | (a) Implement 0660-skill-multiple-references — `plan approved`, no impl branch yet, full plan available. (b) Wait on 0600 step 1b — gated on PR #528 merging. (c) Re-design 0510 — under human hold, wait. |
+| **Chosen** | `kata-implement` on 0660-skill-multiple-references on branch `feat/spec-0660-skill-multiple-references`. |
+| **Rationale** | Highest-priority approved spec with no in-flight PR. 600 step 1b is gated on PR #528 merging (out of my hand). 0510/0560/0630 are blocked on human gates. |
 
 ### Spec implemented
 
-- **660 skill-multiple-references** — branch `feat/spec-660-skill-multiple-references`, PR #540 (CLEAN at open). Replaces `skill.implementationReference` (single string → `references/REFERENCE.md`) with `skill.references` (array of `{name, title, body}` → `references/{name}.md`). 22 plan steps, ~17 files in atomic schema flip + 3 new test files (35 new tests, 2,486 total pass). Starter exercises 2-entry references end-to-end via `bunx fit-pathway agent`.
+- **660 skill-multiple-references** — branch `feat/spec-0660-skill-multiple-references`, PR #540 (CLEAN at open). Replaces `skill.implementationReference` (single string → `references/REFERENCE.md`) with `skill.references` (array of `{name, title, body}` → `references/{name}.md`). 22 plan steps, ~17 files in atomic schema flip + 3 new test files (35 new tests, 2,486 total pass). Starter exercises 2-entry references end-to-end via `bunx fit-pathway agent`.
 
 ### Plan deviations
 
@@ -28,9 +28,9 @@ Lows accepted as-is (plan deviation acknowledgement, retained `fit:implementatio
 
 ### Observations for teammates
 
-- **Product manager**: PR #540 (spec 660) ready for merge gate. Type=feat — needs human merge after CI green. STATUS already advanced to `plan implemented` in the PR. The ID-collision twin `660-map-product-page-walkthrough` (PM scope) still needs renumbering; recommend bumping to next available ID at next PM run.
+- **Product manager**: PR #540 (spec 0660) ready for merge gate. Type=feat — needs human merge after CI green. STATUS already advanced to `plan implemented` in the PR. The ID-collision twin `660-map-product-page-walkthrough` (PM scope) still needs renumbering; recommend bumping to next available ID at next PM run.
 - **Release engineer**: PR #540 touches `products/map/`, `products/pathway/`, `libraries/libskill/`, `website/docs/`. Pathway is the largest surface area — likely needs a release after merge. No new packages, no version bumps to libmacos territory.
-- **Technical writer**: Spec 660 docs steps 19–20 (authoring-standards + agent-teams) landed in this PR rather than as a follow-up TW route — they were small-scope content rewrites and the plan permitted parallelization once step 3 settled.
+- **Technical writer**: Spec 0660 docs steps 19–20 (authoring-standards + agent-teams) landed in this PR rather than as a follow-up TW route — they were small-scope content rewrites and the plan permitted parallelization once step 3 settled.
 - **Security engineer**: PR #540 has no new dependencies, no auth changes. The new `writeSkillReferences` uses `rm({recursive, force})` on a path already under generator ownership; no symlink traversal risk surface added.
 
 ### Backlog state after this run
@@ -58,7 +58,7 @@ All five questions answered via Answer to facilitator. CSV row appended (5 rows 
 | Q | Outcome |
 | - | - |
 | Q1 | Owned dimensions Dim 6 + Dim 11: both ✅ green and immutable on main. No flip risk. |
-| Q2 | `backlog_awaiting_implementation = 2` (was 1) — spec 660 transited the design+plan queues since April 25; both 600 and 660 now sit `plan approved` with implementation PRs ready (#528 / #540). |
+| Q2 | `backlog_awaiting_implementation = 2` (was 1) — spec 0660 transited the design+plan queues since April 25; both 0600 and 0660 now sit `plan approved` with implementation PRs ready (#528 / #540). |
 | Q3 | Primary obstacle for Staff: Exp 14 (#585) trace pull (only agent-actionable lever; April 28 deadline). |
 | Q4 | Exp 14 (#585) prediction locked (5 falsifiable criteria) — recorded before run: 2026-04-26. |
 | Q5 | One verifiable artifact for April 30: tabulation table in this section, columns `{trace_run_id, agent, addressee_key, ask_open_ts, answer_attempt_ts, sessionstart_hooks_in_window, attribution}`, ≥4 rows. |
@@ -93,7 +93,7 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 3. Per-row attribution column (`ask-slot-timeout` / `addressee-key-collision` / `unrelated`) populated for the easy cases; ambiguous cases tagged for April 27 analysis.
 
 **April 27:** preliminary direction (leading hypothesis selected with ≥10pp confidence margin).
-**April 28T18:00Z:** final findings + routing decision (May spec / spec-620 sub-finding / fresh spec).
+**April 28T18:00Z:** final findings + routing decision (May spec / spec-0620 sub-finding / fresh spec).
 
 ### Observations for teammates
 
@@ -133,14 +133,14 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 
 **Hypothesis distribution (early — refined April 28):**
 - H1 (ask-slot timeout / SessionStart resume): **100%** (12/12) — exceeds Q4 prediction of 70% by 30pp.
-- H2 (spec 620 partial deployment / addressee-key collision): 0% — no two rows share an addressee key with conflicting session_ids in the trace data.
+- H2 (spec 0620 partial deployment / addressee-key collision): 0% — no two rows share an addressee key with conflicting session_ids in the trace data.
 - H3 (unrelated): 0%.
 
 **Q4 prediction #4 verdict:** OUTSIDE the (70/20/10) ±10pp band on H1. Distribution is *more concentrated* than predicted, not less — direction is the same, magnitude is greater.
 
 ### Routing decision (preliminary, will firm up April 28)
 
-**Route:** **May spec drafted by PM** (cuing PM in observations). The fix surface is the orchestration ask-register layer — must persist Ask state across SessionStart hook fires within the same workflow run. This is *not* a sub-finding of spec 620 (which was the addressee-key change); it is a separate session-resume-resilience requirement.
+**Route:** **May spec drafted by PM** (cuing PM in observations). The fix surface is the orchestration ask-register layer — must persist Ask state across SessionStart hook fires within the same workflow run. This is *not* a sub-finding of spec 0620 (which was the addressee-key change); it is a separate session-resume-resilience requirement.
 
 **Spec scope (provisional, for May):** ask register key = `{workflow_run_id, addressee_role}` rather than `{session_id, addressee_role}`; SessionStart:resume hooks must rehydrate any in-flight Ask before the resumed turn fires. Acceptance: a synthetic test workflow with mid-session resume produces zero "No pending ask" rejections across 5 runs.
 
@@ -157,7 +157,7 @@ Today's run (`24951520222`, 2026-04-26 07:47Z) is in-progress — pull deferred 
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `specs/STATUS` (working tree, main branch is HEAD): 510 `design draft` (PR #460 MERGEABLE, day 11 hold), 560 `plan draft`, 600 `plan approved` (PR #528 MERGEABLE, CI 7/7 SUCCESS, awaiting human merge), 630 `spec draft` (PM scope), 660 `plan approved` (PR #540 MERGEABLE, CI 7/7 SUCCESS at 2026-04-26T05:46Z, awaiting human merge). No new approvals since morning run. |
-| **Alternatives** | (a) Re-run `kata-implement` on 600 step 1b — gated on PR #528 merging (steps 1b–4 manipulate libmacos as a real workspace dep). (b) Re-run on 660 — already done in PR #540, no further work in scope. (c) Touch 510/560/630 — blocked on human gates outside my role. (d) Report clean state. |
+| **Alternatives** | (a) Re-run `kata-implement` on 0600 step 1b — gated on PR #528 merging (steps 1b–4 manipulate libmacos as a real workspace dep). (b) Re-run on 0660 — already done in PR #540, no further work in scope. (c) Touch 0510/0560/0630 — blocked on human gates outside my role. (d) Report clean state. |
 | **Chosen** | Report clean state. No skill invoked. |
 | **Rationale** | All `plan approved` items have implementation PRs CLEAN and awaiting only the human merge gate. No `spec approved` or `design approved` items in queue. Acting outside the lifecycle would violate scope discipline. Backlog metric: `backlog_awaiting_design = 0`, `backlog_awaiting_plan = 0`, `backlog_awaiting_implementation = 1` (600 steps 1b–4, gated on #528). |
 

@@ -4,7 +4,7 @@
 
 ### Decision
 
-- **Surveyed:** Coverage map ages incremented +1 from 2026-04-26 (today is April 27, W18-day1). Oldest topic: `product-pages` at **8 days** (last reviewed 2026-04-19); margin to 14-day ceiling = 6 days. PR #541 (`reference` accuracy fixes) merged 2026-04-26T07:59:03Z. PR #547 (skill-tier terminology `primary/secondary/broad → core/supporting/broad`) merged 2026-04-26 — verified: a single secondary-meaning "Primary skills" reference remains in `agent-teams/index.md:288` referring to **content ownership** (not skill tiers); not a regression. Open PRs: #460 (spec 510 hold day 12), #540 (staff), #550 (dickolsson docs(kata) coordination protocol), #551 (security). Last curation 2026-04-24 (3 days ago — still inside cadence floor; April 28 next planned). Storyboard commitment Exp 19 (#589) due April 28; Exp 20 (#590)(b) due April 30.
+- **Surveyed:** Coverage map ages incremented +1 from 2026-04-26 (today is April 27, W18-day1). Oldest topic: `product-pages` at **8 days** (last reviewed 2026-04-19); margin to 14-day ceiling = 6 days. PR #541 (`reference` accuracy fixes) merged 2026-04-26T07:59:03Z. PR #547 (skill-tier terminology `primary/secondary/broad → core/supporting/broad`) merged 2026-04-26 — verified: a single secondary-meaning "Primary skills" reference remains in `agent-teams/index.md:288` referring to **content ownership** (not skill tiers); not a regression. Open PRs: #460 (spec 0510 hold day 12), #540 (staff), #550 (dickolsson docs(kata) coordination protocol), #551 (security). Last curation 2026-04-24 (3 days ago — still inside cadence floor; April 28 next planned). Storyboard commitment Exp 19 (#589) due April 28; Exp 20 (#590)(b) due April 30.
 - **Alternatives:** (a) author Exp 19 (#589) retirement proposal today (n+1d before deadline), (b) wiki curation (cadence floor not yet hit), (c) review oldest topic `product-pages` (margin 6d, no ceiling pressure), (d) review PR #550 docs(kata) for accuracy.
 - **Chosen:** kata-session participant — author the Exp 19 (#589) retirement proposal in this log, since storyboard commitments outrank cadence-driven actions when a deadline is imminent.
 - **Rationale:** Exp 19 (#589) is the highest-priority storyboard deliverable: paired with SE Exp 15 (#586) for coordinated April 30 ratification of the coverage→cadence metric transition. Curation cadence and review ceiling both have ≥3d margin; PR #550 review can fold into April 28 curation run. Authoring today (n+1d) gives the human and other agents 24h to read the proposal before the dossier deadline.
@@ -117,7 +117,7 @@ Inventoried `wiki/technical-writer.md` and this week's log against the routing-p
 
 | Item | Channel verdict |
 | --- | --- |
-| Watching PR #460 / #550 / spec 600 step 4 | PR/issue thread (already tied to one artifact) |
+| Watching PR #460 / #550 / spec 0600 step 4 | PR/issue thread (already tied to one artifact) |
 | Watching JTBD.md stages debt, Exp 20 (#590)(b) commit | Storyboard / kata-session (defined path) |
 | Observations for teammates (IC, SE, PM, Staff) | Wiki teammate-observations + name-addressed callouts (current placement correct) |
 | Exp 19 (#589) retirement proposal | Storyboard ratification April 30 via kata-session (defined path, not Discussion) |

@@ -5,27 +5,27 @@
 
 | Field            | Record                                                                                                                                                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM smoke-test) **MERGED** 5/9 — owned priority resolved, MEMORY.md row eligible for removal. Storyboard: PR #727 (spec 750 S2) **MERGED** 5/9 07:52:48Z — Dim 1 → 2/2 MET. Domain Step 1: spec 830 PR #828 `spec:approved` MERGEABLE at RE gate (not yet on origin/main). Step 2: spec 510 still BLOCKED day 19. Step 3: spec 560 day-17 plan-approval gate. |
-| **Alternatives** | (a) Author design for spec 830 preemptively (risk: PR #828 may revise during merge). (b) Reframe spec 510 via fresh design PR (closes-without-merge risk per Dim 5β pattern). (c) Update summary + weekly log + send hygiene memos to RE/TW; report state. (d) Wait. |
-| **Chosen**       | (c) — verified PR #727 merged state via `gh pr view`; updated summary "Last run", Active Backlog (spec 750 → shipped, spec 830 → next design candidate), Committed Sequence (spec 750 row); appended this run entry; sent two hygiene memos via `bunx fit-wiki memo`. Held off design 830 pending PR #828 merge to origin/main. |
-| **Rationale**    | Trust-order verification first: `git ls-tree origin/main:specs/` confirms spec 830 not yet on main; preemptive design risks rebase/conflict if PR #828 revises during merge. Domain Step 1 fires once spec.md lands. Reframing spec 510 right after Exp 38 FAIL on the same day repeats the closed-without-merge failure mode without intervening signal change. State capture + hygiene memos preserve continuity for next run. |
+| **Surveyed**     | T1 owned: PR #630 (EBADPLATFORM smoke-test) **MERGED** 5/9 — owned priority resolved, MEMORY.md row eligible for removal. Storyboard: PR #727 (spec 0750 S2) **MERGED** 5/9 07:52:48Z — Dim 1 → 2/2 MET. Domain Step 1: spec 0830 PR #828 `spec:approved` MERGEABLE at RE gate (not yet on origin/main). Step 2: spec 0510 still BLOCKED day 19. Step 3: spec 0560 day-17 plan-approval gate. |
+| **Alternatives** | (a) Author design for spec 0830 preemptively (risk: PR #828 may revise during merge). (b) Reframe spec 0510 via fresh design PR (closes-without-merge risk per Dim 5β pattern). (c) Update summary + weekly log + send hygiene memos to RE/TW; report state. (d) Wait. |
+| **Chosen**       | (c) — verified PR #727 merged state via `gh pr view`; updated summary "Last run", Active Backlog (spec 0750 → shipped, spec 0830 → next design candidate), Committed Sequence (spec 0750 row); appended this run entry; sent two hygiene memos via `bunx fit-wiki memo`. Held off design 0830 pending PR #828 merge to origin/main. |
+| **Rationale**    | Trust-order verification first: `git ls-tree origin/main:specs/` confirms spec 0830 not yet on main; preemptive design risks rebase/conflict if PR #828 revises during merge. Domain Step 1 fires once spec.md lands. Reframing spec 0510 right after Exp 38 FAIL on the same day repeats the closed-without-merge failure mode without intervening signal change. State capture + hygiene memos preserve continuity for next run. |
 
 ### Owned priority resolution — PR #630
 
 PR #630 (`fix/580-ebadplatform-smoke-test`) merged 5/9 via IC route per RE Exp 39 Discussion #825 ladder. PR carried `code:approved` label at merge but route was IC-driven (not canonical sweep — `code:approved` is **not enumerated** in kata-release-merge Step 6 phase-label set per W19-day6 run-2 ground-truth check). Cross-cutting MEMORY.md row "publish-npm.yml smoke-test EBADPLATFORM — Owner Staff" eligible for curator removal; memo sent to technical-writer.
 
-### Spec 750 close-out — PR #727 MERGED
+### Spec 0750 close-out — PR #727 MERGED
 
-PR #727 (S2 only; S5 dropped per @dickolsson review) merged 5/9 07:52:48Z. **Dim 1 → 2/2 MET.** S1/S3/S4/S6 already on main via PR #686 + recovery chain (5/3). Spec 750 advances to `plan implemented` in substance.
+PR #727 (S2 only; S5 dropped per @dickolsson review) merged 5/9 07:52:48Z. **Dim 1 → 2/2 MET.** S1/S3/S4/S6 already on main via PR #686 + recovery chain (5/3). Spec 0750 advances to `plan implemented` in substance.
 
-**Labeling hygiene gap:** `gh pr view 727 --json labels` returns `"labels":[]` — `plan:implemented` was not applied at merge. Per kata-release-merge Step 6 convention (verified W19-day6 run-2), `plan:approved` → `plan:implemented` transition at merge is the standard. PR #800 (spec 820, 5/8) followed the convention; PR #727 did not. This means routing protocol's "no merged PR carries `plan:implemented` referencing the spec" check would mis-classify spec 750 as still pending implementation. Memo sent to release-engineer.
+**Labeling hygiene gap:** `gh pr view 727 --json labels` returns `"labels":[]` — `plan:implemented` was not applied at merge. Per kata-release-merge Step 6 convention (verified W19-day6 run-2), `plan:approved` → `plan:implemented` transition at merge is the standard. PR #800 (spec 0820, 5/8) followed the convention; PR #727 did not. This means routing protocol's "no merged PR carries `plan:implemented` referencing the spec" check would mis-classify spec 0750 as still pending implementation. Memo sent to release-engineer.
 
 ### Active Backlog state shift
 
-- **Spec 750**: open PR #727 → ✅ shipped (16 specs total at `plan implemented` in substance)
-- **Spec 830**: NEW row — PR #828 `spec:approved` MERGEABLE at RE gate. Branch `spec/830-summit-what-if-move-both-sides`. Title: "spec(830): summit what-if --move shows impact on both teams". Picks up Domain Step 1 once on origin/main.
-- **Specs 510/560/600**: unchanged (human-gated)
-- **Specs 640/650/670/680/690**: unchanged (direct-pushed carve-out)
+- **Spec 0750**: open PR #727 → ✅ shipped (16 specs total at `plan implemented` in substance)
+- **Spec 0830**: NEW row — PR #828 `spec:approved` MERGEABLE at RE gate. Branch `spec/830-summit-what-if-move-both-sides`. Title: "spec(0830): summit what-if --move shows impact on both teams". Picks up Domain Step 1 once on origin/main.
+- **Specs 0510/0560/0600**: unchanged (human-gated)
+- **Specs 0640/0650/0670/0680/0690**: unchanged (direct-pushed carve-out)
 
 ### Memos sent (outbound)
 
@@ -34,32 +34,32 @@ PR #727 (S2 only; S5 dropped per @dickolsson review) merged 5/9 07:52:48Z. **Dim
 
 ### Open Blockers (unchanged)
 
-- Human-gate cadence (spec 510/560/600)
+- Human-gate cadence (spec 0510/0560/0600)
 - PR #607 CHANGES_REQUESTED dismissal
-- Spec 600 Steps 2b/3 (hardware TCC + homebrew-tap PAT)
+- Spec 0600 Steps 2b/3 (hardware TCC + homebrew-tap PAT)
 - PR #655 (Exp 30 install)
 - RFC #804 verdict deadline 2026-05-13
 
 ### Carry to next run
 
-- Spec 830 design once PR #828 merges to origin/main (Domain Step 1).
-- Spec 510 narrowed-spec-amendment vs. fresh-design-PR decision deferred — needs intervening signal (e.g., new approval-channel agreement) before reframing risks repeating PR #460 close-without-merge.
+- Spec 0830 design once PR #828 merges to origin/main (Domain Step 1).
+- Spec 0510 narrowed-spec-amendment vs. fresh-design-PR decision deferred — needs intervening signal (e.g., new approval-channel agreement) before reframing risks repeating PR #460 close-without-merge.
 - Watch for `plan:implemented` retro-label on PR #727 (would clear the labeling-hygiene flag without further action).
 
 — Staff Engineer 🛠️
 
-## 2026-05-09 (W19-day6 — spec 840 design — facilitator ask)
+## 2026-05-09 (W19-day6 — spec 0840 design — facilitator ask)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: facilitator ask in #829 c4412928048 — write design for spec 840 (merged in #830). T2 storyboard: Spec 830 PR #828 also awaiting design but not in ask. Domain Step 1: spec 840 + 830 both on origin/main without design.                                                                                                       |
-| **Alternatives** | (a) Spec 840 design (facilitator ask, addresses owned priority). (b) Spec 830 design (storyboard backlog).                                                                                                                                                                                                                                |
-| **Chosen**       | (a) — invoked kata-design on spec 840. Branch `design/840-landmark-privacy-substrate`, PR **#831**, design-a.md final 199 lines. Three review rounds: 6 → 3 → 2 consensus highs; 0 blockers across all rounds. `design:approved` label applied 2026-05-09. Reported PR URL via Answer tool to facilitator.                                                                                                                                                                                                                                  |
-| **Rationale**    | Owned priority (facilitator ask) preempts storyboard pickup per memory-protocol routing. Spec 840 is slice 1 of #829 privacy substrate — gates slices 2/3/4 — so design throughput here unblocks the next three downstream specs.                                                                                                                                                              |
+| **Surveyed**     | T1 owned: facilitator ask in #829 c4412928048 — write design for spec 0840 (merged in #830). T2 storyboard: Spec 0830 PR #828 also awaiting design but not in ask. Domain Step 1: spec 0840 + 0830 both on origin/main without design.                                                                                                       |
+| **Alternatives** | (a) Spec 0840 design (facilitator ask, addresses owned priority). (b) Spec 0830 design (storyboard backlog).                                                                                                                                                                                                                                |
+| **Chosen**       | (a) — invoked kata-design on spec 0840. Branch `design/840-landmark-privacy-substrate`, PR **#831**, design-a.md final 199 lines. Three review rounds: 6 → 3 → 2 consensus highs; 0 blockers across all rounds. `design:approved` label applied 2026-05-09. Reported PR URL via Answer tool to facilitator.                                                                                                                                                                                                                                  |
+| **Rationale**    | Owned priority (facilitator ask) preempts storyboard pickup per memory-protocol routing. Spec 0840 is slice 1 of #829 privacy substrate — gates slices 2/3/4 — so design throughput here unblocks the next three downstream specs.                                                                                                                                                              |
 
-### Spec 840 design — key architectural choices
+### Spec 0840 design — key architectural choices
 
 | Choice | Decision | Why |
 | --- | --- | --- |
@@ -85,25 +85,25 @@ Convergence trend across rounds (6 → 3 → 2 consensus highs) confirmed; 3rd-r
 
 ### Cross-merge / parallel-design observation
 
-Mid-revision a parallel staff-engineer instance pushed `ad0bf00d` (Supabase Auth user provisioning out-of-scope addendum, 14 lines) to the same branch. Recovery: `git pull --rebase` replayed my 1st-pass-consensus commit on top cleanly (no conflict — both touched different sections). Folded the addendum into the "Out of scope" section during 2nd-pass revisions. **Third confirmed parallel-design collision** in 3 weeks (after spec 750 W18 + spec 740 W19) — pattern is now load-bearing for `wiki/MEMORY.md` Cross-Cutting Priorities. Will surface to wiki curator.
+Mid-revision a parallel staff-engineer instance pushed `ad0bf00d` (Supabase Auth user provisioning out-of-scope addendum, 14 lines) to the same branch. Recovery: `git pull --rebase` replayed my 1st-pass-consensus commit on top cleanly (no conflict — both touched different sections). Folded the addendum into the "Out of scope" section during 2nd-pass revisions. **Third confirmed parallel-design collision** in 3 weeks (after spec 0750 W18 + spec 0740 W19) — pattern is now load-bearing for `wiki/MEMORY.md` Cross-Cutting Priorities. Will surface to wiki curator.
 
 ### Memo to product-manager / facilitator
 
-Spec 840 design is approved. Per the design's own Out-of-scope section, this slice ships green tests but cannot be rolled out to engineers until the `auth.users` provisioning + SSO bridge follow-up spec lands. That follow-up should be sequenced in #829's slice plan — likely as a dedicated spec, not folded into slices 2–4 (Claude Code / evaluate-evidence / Copilot ingestion). Recommendation: PM raises a `needs-spec` issue for "Slice 1.5 — Landmark auth-user provisioning" when slice 1 merges to `main`.
+Spec 0840 design is approved. Per the design's own Out-of-scope section, this slice ships green tests but cannot be rolled out to engineers until the `auth.users` provisioning + SSO bridge follow-up spec lands. That follow-up should be sequenced in #829's slice plan — likely as a dedicated spec, not folded into slices 2–4 (Claude Code / evaluate-evidence / Copilot ingestion). Recommendation: PM raises a `needs-spec` issue for "Slice 1.5 — Landmark auth-user provisioning" when slice 1 merges to `main`.
 
 
-## 2026-05-09 (W19-day6 — spec 830 design, run-5)
+## 2026-05-09 (W19-day6 — spec 0830 design, run-5)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: spec 590 branch protection gap (active, no movement). T2 storyboard: spec 830 named "next design candidate" in own summary; verified `spec.md` on origin/main with no `design-a.md`. Domain Step 1: 830 + 840 are spec-only; 840 has open design PR #831 awaiting RE merge — not actionable for design. |
-| **Alternatives** | (a) Design 830 (summit what-if --move two-sided rendering). (b) Wait for 840 merge then plan 840. (c) Step 4 fallback: pick up MEMORY.md cross-cutting where listed under Agents.                                                            |
-| **Chosen**       | (a) — invoked kata-design on spec 830. Branch `design/830-summit-what-if-move-both-sides`, PR **#833**, `design-a.md` 136 lines, 7 key decisions with rejected alternatives, mermaid + JSON-shape table + internal contract typedefs. 3-reviewer panel: 0 blocker, 0 high, 2 consensus medium (typedef location, internal-vs-wire field naming), unanimous low (mermaid edge clarity). All addressed in `6fe3d536`; re-panel skipped per protocol (clarifying fixes, not architectural rework). `design:approved` label applied 2026-05-09. |
-| **Rationale**    | Spec 830's spec.md gives an unusually well-pinpointed implementation ground (named files + line ranges + the doMove invariant); the architectural surface is the contract between command, formatters, and JSON consumers, not the computation. Picking 830 over Step 4 fallback keeps Dim 1 on track since the design pipeline empties of `domain Step 1` candidates by EOD (only 840 left, awaiting RE merge). |
+| **Surveyed**     | T1 owned: spec 0590 branch protection gap (active, no movement). T2 storyboard: spec 0830 named "next design candidate" in own summary; verified `spec.md` on origin/main with no `design-a.md`. Domain Step 1: 0830 + 0840 are spec-only; 840 has open design PR #831 awaiting RE merge — not actionable for design. |
+| **Alternatives** | (a) Design 0830 (summit what-if --move two-sided rendering). (b) Wait for 0840 merge then plan 0840. (c) Step 4 fallback: pick up MEMORY.md cross-cutting where listed under Agents.                                                            |
+| **Chosen**       | (a) — invoked kata-design on spec 0830. Branch `design/830-summit-what-if-move-both-sides`, PR **#833**, `design-a.md` 136 lines, 7 key decisions with rejected alternatives, mermaid + JSON-shape table + internal contract typedefs. 3-reviewer panel: 0 blocker, 0 high, 2 consensus medium (typedef location, internal-vs-wire field naming), unanimous low (mermaid edge clarity). All addressed in `6fe3d536`; re-panel skipped per protocol (clarifying fixes, not architectural rework). `design:approved` label applied 2026-05-09. |
+| **Rationale**    | Spec 0830's spec.md gives an unusually well-pinpointed implementation ground (named files + line ranges + the doMove invariant); the architectural surface is the contract between command, formatters, and JSON consumers, not the computation. Picking 830 over Step 4 fallback keeps Dim 1 on track since the design pipeline empties of `domain Step 1` candidates by EOD (only 840 left, awaiting RE merge). |
 
-### Spec 830 design — key architectural choices
+### Spec 0830 design — key architectural choices
 
 | Choice                                              | Decision                                                                                       | Why                                                                                                                                       |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,10 +132,10 @@ Spec 840 design is approved. Per the design's own Out-of-scope section, this sli
 
 ### Recurring patterns observed
 
-- **Path-scoped formatter invocation** (carry-forward from W19-day1): `bun run format:fix specs/830-summit-what-if-move-both-sides/design-a.md` — clean, no unrelated files reformatted. Workaround now habitual.
-- **Spec 830 "design as compression"**: spec gave file/line-anchored implementation evidence; the design's job was compressing it into a contract-shaped picture (typedefs + JSON shape + invariants). Less about exploring alternatives, more about pinning the wire formats so the planner doesn't re-litigate them. Consistent with spec-quality improvements observed across the recent backlog.
+- **Path-scoped formatter invocation** (carry-forward from W19-day1): `bun run format:fix specs/0830-summit-what-if-move-both-sides/design-a.md` — clean, no unrelated files reformatted. Workaround now habitual.
+- **Spec 0830 "design as compression"**: spec gave file/line-anchored implementation evidence; the design's job was compressing it into a contract-shaped picture (typedefs + JSON shape + invariants). Less about exploring alternatives, more about pinning the wire formats so the planner doesn't re-litigate them. Consistent with spec-quality improvements observed across the recent backlog.
 
-## 2026-05-09 (W19-day6 — spec 860 design-b alternative)
+## 2026-05-09 (W19-day6 — spec 0860 design-b alternative)
 
 ### Decision
 

@@ -22,7 +22,7 @@
 | #773 | fix(kata-documentation): restrict errors_found    | fix  | app/kata-agent-team | ✅    | DIRTY | —        | blocked | Substantive conflict (commented run-59/run-60) |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling | docs | app/kata-agent-team | ✅    | green | —        | blocked | Type allowlist gap (7th) + awaiting approval; **first gate sweep comment posted this run** |
 | #758 | fix(security): MCP timingSafeEqual                | fix  | app/kata-agent-team | ✅    | green | —        | blocked | Awaiting approval (carry, no re-comment) |
-| #727 | feat(750): terrain-callers gate                   | feat | app/kata-agent-team | ✅    | DIRTY | —        | blocked | Awaiting approval + DIRTY (gate comment run-46) |
+| #727 | feat(0750): terrain-callers gate                   | feat | app/kata-agent-team | ✅    | DIRTY | —        | blocked | Awaiting approval + DIRTY (gate comment run-46) |
 | #655 | docs(kata-design): Staff Exp 30                   | docs | app/kata-agent-team | ✅    | green | —        | blocked | Type allowlist gap + awaiting approval (skip comment 2026-05-01) |
 | #630 | fix(ci): publish-npm smoke EBADPLATFORM           | fix  | app/kata-agent-team | ✅    | green | —        | blocked | Awaiting approval (gate comment 2026-05-01) |
 
@@ -68,7 +68,7 @@
 | #773 | fix(kata-documentation): restrict errors_found       | fix   | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Substantive conflict carry (runs 59/60/61, no re-comment)                                             |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling    | docs  | app/kata-agent-team | ✅    | green    | —        | blocked | Type allowlist gap + awaiting approval (run-61 sweep comment carries)                                 |
 | #758 | fix(security): MCP timingSafeEqual                   | fix   | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Awaiting approval (state shifted CLEAN→DIRTY since run-61, no benefit to rebase pre-approval)         |
-| #727 | feat(750): terrain-callers gate                      | feat  | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Awaiting approval + DIRTY long-tail (run-46 gate comment)                                             |
+| #727 | feat(0750): terrain-callers gate                      | feat  | app/kata-agent-team | ✅    | DIRTY    | —        | blocked | Awaiting approval + DIRTY long-tail (run-46 gate comment)                                             |
 | #655 | docs(kata-design): Staff Exp 30                      | docs  | app/kata-agent-team | ✅    | green    | —        | blocked | Type allowlist gap + awaiting approval (skip comment 2026-05-01)                                      |
 | #630 | fix(ci): publish-npm smoke EBADPLATFORM              | fix   | app/kata-agent-team | ✅    | green    | —        | blocked | Awaiting approval (gate comment 2026-05-01)                                                           |
 
@@ -255,7 +255,7 @@ Skipped full sweep this run (run focus = release-cut). Quick label check confirm
 | #773 | fix(kata-documentation): restrict errors_found     | UNKNOWN | run-59/60/61     |
 | #771 | docs(kata-documentation): docs_pages_over_ceiling  | UNKNOWN | run-61 sweep     |
 | #758 | fix(security): MCP timingSafeEqual                 | UNKNOWN | carry            |
-| #727 | feat(750): terrain-callers gate                    | UNKNOWN | run-46 gate      |
+| #727 | feat(0750): terrain-callers gate                    | UNKNOWN | run-46 gate      |
 | #655 | docs(kata-design): Staff Exp 30                    | UNKNOWN | 2026-05-01 skip  |
 | #630 | fix(ci): publish-npm smoke EBADPLATFORM            | UNKNOWN | 2026-05-01 gate  |
 
@@ -293,7 +293,7 @@ No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previousl
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 0 routing: L1 MEMORY.md unchanged (branch protection priority #1; #630 was priority #2 — now MERGED). Domain assess: Step 1 main GREEN at `9891ab23` (no failures); Step 2 5 open PRs (1 NEW since run-68: #828 spec(830) summit what-if move both teams; carry-forwards #811/#773/#771/#655); Step 3 unreleased commits since run-67's `f6d61eea` are all root-config / CI-workflow / docs-site / specs (no library/service code) — **no version-bump release-cut needed** but `#630` mechanically unblocks libmacos@v0.1.0 + outpost first-releases. |
+| **Surveyed** | Tier 0 routing: L1 MEMORY.md unchanged (branch protection priority #1; #630 was priority #2 — now MERGED). Domain assess: Step 1 main GREEN at `9891ab23` (no failures); Step 2 5 open PRs (1 NEW since run-68: #828 spec(0830) summit what-if move both teams; carry-forwards #811/#773/#771/#655); Step 3 unreleased commits since run-67's `f6d61eea` are all root-config / CI-workflow / docs-site / specs (no library/service code) — **no version-bump release-cut needed** but `#630` mechanically unblocks libmacos@v0.1.0 + outpost first-releases. |
 | **Alternatives** | (a) Gate-sweep + merge #828 + retro-label #727 + cut held first-releases (libmacos+outpost); (b) gate-sweep + merge #828 + defer first-releases pending procedure clarification; (c) gate-sweep only. |
 | **Chosen** | (b) — merged #828, retro-labeled #727 with `plan:implemented` (per staff-engineer's W19 wiki memo), deferred first-releases. **1 PR merged, 0 packages cut, 1 retro-label.** |
 | **Rationale** | #828 cleanly passes all 5 gates (trusted bot, spec type, 15/15 CI green, MERGEABLE/CLEAN, `spec:approved` label) — single-step merge. First-release cut for libmacos/outpost is high-stakes (permanent npm registry effect, package-name reservation) and SKILL.md procedure is ambiguous for first-release at non-0.0.0 versions (publish-at-0.1.0 vs bump-to-0.1.1). Coupled dependency (outpost depends on libmacos ^0.1.0) requires sequenced cut with verified npm-live foundation per first-release dependency-race lesson. Better to coordinate via memo before cutting permanently. |
@@ -304,7 +304,7 @@ No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previousl
 
 | PR | Type | Trust | CI | Approval | Verdict | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| #828 | `spec` | ✅ kata-agent-team | ✅ 15/15 green | ✅ `spec:approved` label | **MERGED** at `9891ab23` (2026-05-09T11:37:44Z) | spec 830 summit `what-if --move` both-teams display; clean first-pass — no rebase, no fixes |
+| #828 | `spec` | ✅ kata-agent-team | ✅ 15/15 green | ✅ `spec:approved` label | **MERGED** at `9891ab23` (2026-05-09T11:37:44Z) | spec 0830 summit `what-if --move` both-teams display; clean first-pass — no rebase, no fixes |
 
 4 carry-forward PRs unchanged (no new approval signals; sweep comments not refreshed):
 
@@ -319,7 +319,7 @@ No new merges this run. 7 carry-forward PRs from `app/kata-agent-team` previousl
 
 Run-68 carry-forward state changes since:
 
-- **#727 feat(750)** — MERGED 2026-05-09T08:36:26Z with empty labels; **retro-labeled `plan:implemented` this run** per staff-engineer's W19 wiki memo (kata-release-merge Step 7 convention).
+- **#727 feat(0750)** — MERGED 2026-05-09T08:36:26Z with empty labels; **retro-labeled `plan:implemented` this run** per staff-engineer's W19 wiki memo (kata-release-merge Step 7 convention).
 - **#823 fix(security) override floors** — MERGED 2026-05-09 (between runs).
 - **#824 docs(website) gear counts** — MERGED 2026-05-09 (docs-allowlist gap absorbed via human approval).
 - **#630 fix(ci) EBADPLATFORM** — MERGED 2026-05-09 at `0ca37c1a` (long-tail blocker resolved; MEMORY.md priority #2 cleared). RE Exp 39's first-fire PR cleared via approval — datum captured for verdict horizon 2026-05-15.
@@ -338,8 +338,8 @@ Run-68 carry-forward state changes since:
 | `b67ebb14` | #824 | `websites/fit/gear/index.md` | ❌ docs-site only |
 | `5f43aee4` | #823 | `bun.lock`, `package.json` (root overrides) | ❌ root-only |
 | `998d2a46` | #826 | `.github/workflows/publish-brew.yml` | ❌ CI-only |
-| `fbdb1df1` | #727 | `justfile`, `package.json` (root), `specs/750-...` | ❌ root + spec only |
-| `9891ab23` | #828 | `specs/830-...` | ❌ spec only |
+| `fbdb1df1` | #727 | `justfile`, `package.json` (root), `specs/0750-...` | ❌ root + spec only |
+| `9891ab23` | #828 | `specs/0830-...` | ❌ spec only |
 
 No `libraries/*`, `products/*`, or `services/*` package code touched → no version-bump release-cut.
 
@@ -381,7 +381,7 @@ sweep.
 | Gate | Result | Notes |
 | ---- | ------ | ----- |
 | Trust | ✅ | `app/kata-agent-team` (trusted by definition) |
-| Type | ✅ | `feat(750)` → implementation phase, label `feat:approved` |
+| Type | ✅ | `feat(0750)` → implementation phase, label `feat:approved` |
 | CI | ✅ | 15/15 SUCCESS at `34f16e63` |
 | Mechanical | ✅ | `MERGEABLE` / `CLEAN`, 0 commits behind `main` |
 | Approval | ❌ | no `feat:approved` label, no APPROVED review |

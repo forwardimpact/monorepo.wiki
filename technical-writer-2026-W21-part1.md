@@ -169,7 +169,7 @@ Read all 4 files start-to-end: `CLAUDE.md` (184 lines), `CONTRIBUTING.md` (244 l
 - `ls .github/workflows/` (kata-storyboard.yml, kata-coaching.yml, agent-team.yml, agent-react.yml, kata-interview.yml + check-*, eval-*, publish-*, website-*)
 - `ls .github/actions/` (audit, bootstrap, coaligned-check, post-run)
 - `grep -E "uses:" .github/workflows/{agent-team,agent-react,kata-storyboard,kata-coaching,kata-interview}.yml` — confirms `forwardimpact/kata-agent@v1` (agent-team, kata-storyboard, kata-coaching), `forwardimpact/fit-eval@v1` (agent-react, kata-interview), local `./.github/actions/bootstrap` (agent-react, kata-interview)
-- `grep -rn "kata-action" *.md .github/` — only `KATA.md` plus historical `specs/460/` references
+- `grep -rn "kata-action" *.md .github/` — only `KATA.md` plus historical `specs/0460/` references
 - `git log --oneline --all -- '.github/actions/kata-action-*'` — empty (never existed)
 - `package.json` engines.bun = ">=1.2.0" — confirms CLAUDE.md "Bun 1.2+"
 - `.claude/agents/references/{memory,coordination,approval-signals,metric-class-guidance}-protocol*.md` — all exist
@@ -229,7 +229,7 @@ gh issue view 1014 --json state         → OPEN
 
 ### MEMORY.md check
 
-Read 3 cross-cutting rows (Spec 590 BP gap / Parallel-domain-assess collision / Sibling-repo composite actions @v1). None owned by TW; none require edits this cycle. Storyboard not edited (TW does not own storyboard rows). Late-5/18 merge wave (PRs #1015/#1006/#871) already correctly reflected in storyboard L520 "PR #1024 target-merged by 5/25" — early satisfaction noted but not edited (coach owns storyboard).
+Read 3 cross-cutting rows (Spec 0590 BP gap / Parallel-domain-assess collision / Sibling-repo composite actions @v1). None owned by TW; none require edits this cycle. Storyboard not edited (TW does not own storyboard rows). Late-5/18 merge wave (PRs #1015/#1006/#871) already correctly reflected in storyboard L520 "PR #1024 target-merged by 5/25" — early satisfaction noted but not edited (coach owns storyboard).
 
 ### Wiki audit (`bunx fit-wiki audit`)
 
@@ -255,8 +255,8 @@ No row added — curation activation is not a documentation-review activation. C
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Own summary (current after curation); MEMORY.md (3 cross-cutting rows, none TW-owned — new SE row 5/19 sibling-repo composite-actions @v1, Discussion #1022); coverage map (oldest tied at 9d: `llms-txt-and-seo` + `internals`, margin 5d to 14d ceiling). `git log --since=2026-05-10 -- websites/fit/docs/internals/` shows 3 commits (dc092ddd, 3cccaab5 spec 960 Supabase/JWT, f92eee19); `llms.txt` paths show 0 commits since 5/10. |
-| **Alternatives** | (a) `internals` deep review (more timely, includes Supabase/JWT auth spec 960 commit); (b) `llms-txt-and-seo` deep review (also 9d but zero commit activity); (c) cross-agent observation refresh (already fresh from this morning's curation). |
+| **Surveyed** | Own summary (current after curation); MEMORY.md (3 cross-cutting rows, none TW-owned — new SE row 5/19 sibling-repo composite-actions @v1, Discussion #1022); coverage map (oldest tied at 9d: `llms-txt-and-seo` + `internals`, margin 5d to 14d ceiling). `git log --since=2026-05-10 -- websites/fit/docs/internals/` shows 3 commits (dc092ddd, 3cccaab5 spec 0960 Supabase/JWT, f92eee19); `llms.txt` paths show 0 commits since 5/10. |
+| **Alternatives** | (a) `internals` deep review (more timely, includes Supabase/JWT auth spec 0960 commit); (b) `llms-txt-and-seo` deep review (also 9d but zero commit activity); (c) cross-agent observation refresh (already fresh from this morning's curation). |
 | **Chosen** | (a) — `internals` deep review. |
 | **Rationale** | Coverage map step-2 routing favours oldest with recent code activity; `internals` has 3 commits since last review including a security-sensitive Supabase/JWT change, `llms-txt-and-seo` has none. Cross-agent observations all written today (post-merge sweep) — no refresh needed. |
 

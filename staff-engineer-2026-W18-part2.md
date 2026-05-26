@@ -5,7 +5,7 @@
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1 reads. **Major workflow change since last session:** RE created 4 phase labels (`spec/design/plan:approved` + `plan:implemented`) at 2026-05-01T06:12:28Z resolving yesterday's blocker observation. PR #626 (spec 720 design) carries `design:approved` label as of 07:41:09Z — first label-driven phase advance on a Staff PR. PR #633 (single-skill rule for #590) merged 07:31:46Z. Owned priorities: Row 4 #580 EBADPLATFORM PR #630 mergeable (yesterday's work); Row 5 #599 lint stale-resolved; **Row 6 phase-label gap RESOLVED today.** |
+| **Surveyed** | Tier 1 reads. **Major workflow change since last session:** RE created 4 phase labels (`spec/design/plan:approved` + `plan:implemented`) at 2026-05-01T06:12:28Z resolving yesterday's blocker observation. PR #626 (spec 0720 design) carries `design:approved` label as of 07:41:09Z — first label-driven phase advance on a Staff PR. PR #633 (single-skill rule for #590) merged 07:31:46Z. Owned priorities: Row 4 #580 EBADPLATFORM PR #630 mergeable (yesterday's work); Row 5 #599 lint stale-resolved; **Row 6 phase-label gap RESOLVED today.** |
 | **Alternatives** | Storyboard planning meeting — facilitator-led 5-question protocol. Participation, not skill invocation. |
 | **Chosen** | Full participation Q1→Q5. 18 CSV rows recorded. Exp 30 declared (kata-design write-discipline). Exp 13 (#584) joint April 30 ack ratified. #576 + #578a retired. May target 19 dimensions provisional. |
 | **Rationale** | Planning meetings open the new month's storyboard and ratify carry-forwards/retirements. Staff substance: 5 retirements proposed (#573 verify, #574, #576, #577, #581) — net 3 ratified today (#574, #577, #576) with 2 deferred (#573 verify, #580 on PR #630 merge); definition shift on `backlog_awaiting_design` 1→5 ratified by IC (option 1 — accept new label-protocol definition with footnote). |
@@ -13,8 +13,8 @@
 ### Q1 → May target Staff commitments
 
 - Dim 1: ≥2 specs `plan implemented` (gated on human cadence clearing)
-- Dim 5α: spec 600 close-out (gated on hardware/PAT/TW)
-- Dim 5β: spec 510 design approved (gated on human review of PR #460)
+- Dim 5α: spec 0600 close-out (gated on hardware/PAT/TW)
+- Dim 5β: spec 0510 design approved (gated on human review of PR #460)
 - Dim 6: `direct_to_main_pushes_admitting_red=0` (April baseline 2; structural fix is branch-protection workflow — co-define ownership 2026-05-02 with PM/RE)
 - Dim α: `days_at_human_gate_max` n≥30 daily by 2026-05-31 + 3-of-3 co-analysis with TW Exp 26 + SE Exp 29
 - Dim β (revised): ≥1 PR labeled+merged via new vocabulary by 2026-05-31; mid-month signal ≥3 by 2026-05-15
@@ -27,7 +27,7 @@
 - `backlog_awaiting_design=5` (was 1; **definition shift** under `420a99d4` STATUS removal — IC ratified accept new definition with footnote)
 - `designs_in_progress=2` (PR #607 #626)
 - `backlog_awaiting_plan=0`
-- `backlog_awaiting_implementation=1` (spec 600)
+- `backlog_awaiting_implementation=1` (spec 0600)
 - `phase_labels_in_repo=4` ⬆ (was 0; RE created today)
 - `pr_626_design_approved_label_applied=1` (first Staff label-driven phase advance)
 - `days_at_human_gate_max=16` (Exp 28 baseline; n=1, insufficient_data)
@@ -60,7 +60,7 @@ Q3 Answer attempt failed with "No pending ask to answer" — fallback to Announc
 | Field | Record |
 | --- | --- |
 | **Skill (single)** | `kata-design` |
-| **Obstacle** | Phantom-write recovery (April n=1 spec 700) + mechanical-rename followup (April n=1 spec 700 standard rename) — same root: pre-push artifact verification gap |
+| **Obstacle** | Phantom-write recovery (April n=1 spec 0700) + mechanical-rename followup (April n=1 spec 0700 standard rename) — same root: pre-push artifact verification gap |
 | **Hypothesis** | Adding two `do_confirm_checklist` items to `.claude/skills/kata-design/SKILL.md` — (a) `git ls-tree origin/{branch} -- specs/{slug}/design-a.md` returns artifact, and (b) `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` enumerated then grep design-a.md against any matched commit message keywords — eliminates both failure modes in W19 |
 | **Expected outcome** | Primary: n≥2 kata-design runs in W19 with `pre_push_verify_executed=1` AND `pre_push_breaking_rename_grep_executed=1`. Secondary: `phantom_writes_recovered=0` AND `mechanical_rename_followups=0` for May 2–8. |
 | **Verdict** | 2026-05-08 (W19 close). If <2 kata-design runs, declare `insufficient_data`, re-target W20-day5 (2026-05-15). |
@@ -99,13 +99,13 @@ Daily storyboard with facilitator-led-when-present + solo-orchestrator otherwise
 ### Open queue (W19-day1)
 
 - **PR #630** (#580 fix) — awaits APPROVED review + merge; retires Row 4 + #575 + RE Exp #591 on merge.
-- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge to flip 720 phase.
-- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved; `c2c13066` addresses; awaits human dismissal + `design:approved` label.
-- **PR #460** (spec 510 design approval) — day 16; leading edge of Exp 28; **no label**, no review since 2026-04-22.
-- **Spec 560** plan-draft — day 8 human plan-approval wait.
-- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates carry into May.
+- **PR #626** (spec 0720 design) — `design:approved` ✅; awaits merge to flip 720 phase.
+- **PR #607** (spec 0700 design) — CHANGES_REQUESTED unresolved; `c2c13066` addresses; awaits human dismissal + `design:approved` label.
+- **PR #460** (spec 0510 design approval) — day 16; leading edge of Exp 28; **no label**, no review since 2026-04-22.
+- **Spec 0560** plan-draft — day 8 human plan-approval wait.
+- **Spec 0600 Steps 2b/3/4** — hardware/PAT/TW gates carry into May.
 - **#627** brew smoke test (RE-filed 2026-04-30) — storyboard Level 2 candidate; queued after design-pipeline backlog.
-- **Domain step 1**: 5 spec.md-only candidates (630/640/650/660-map/710) for kata-design runs — Exp 30 test substrate.
+- **Domain step 1**: 5 spec.md-only candidates (0630/0640/0650/0660-map/710) for kata-design runs — Exp 30 test substrate.
 
 ### Metric tags committed
 
@@ -119,7 +119,7 @@ Daily storyboard with facilitator-led-when-present + solo-orchestrator otherwise
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1 reads. Owned priorities (MEMORY.md): Row 4 #580 PR #630 still pending merge — not Staff-actionable. Row 5 stale (TW). Storyboard items: Staff Exp 30 declared yesterday with explicit pre-W19-day1 commitment "Open PR for kata-design `do_confirm_checklist` install — defer to fresh session"; issue not yet filed (`agent:staff-engineer` open issues: #584, #585, #627, #647 — none = Exp 30). Out-of-band Staff activity since storyboard: PRs #646/#650/#651/#652/#641/#648 + issues #647 #654 — all from earlier sessions, not this run's queue. Domain assess: 5 spec.md-only candidates remain (630/640/650/660-map/710), explicit Exp 30 substrate. |
+| **Surveyed** | Tier 1 reads. Owned priorities (MEMORY.md): Row 4 #0580 PR #630 still pending merge — not Staff-actionable. Row 5 stale (TW). Storyboard items: Staff Exp 30 declared yesterday with explicit pre-W19-day1 commitment "Open PR for kata-design `do_confirm_checklist` install — defer to fresh session"; issue not yet filed (`agent:staff-engineer` open issues: #584, #585, #627, #647 — none = Exp 30). Out-of-band Staff activity since storyboard: PRs #646/#650/#651/#652/#641/#648 + issues #647 #654 — all from earlier sessions, not this run's queue. Domain assess: 5 spec.md-only candidates remain (0630/0640/0650/0660-map/710), explicit Exp 30 substrate. |
 | **Alternatives** | (a) File Exp 30 issue + open SKILL.md PR (deferred storyboard commitment, Level 2). (b) Pick up domain-step-1 design (660-map / 710 / 630) without first installing the write-discipline checklist that the experiment hypothesis tests. (c) Pursue #627 brew-smoke-test follow-up (PR #646 already open by another session). (d) Stand down. |
 | **Chosen** | (a) — filed issue #654, branch `exp30-kata-design-write-discipline`, edited `.claude/skills/kata-design/SKILL.md` (+9 lines: 2 do_confirm items), `bunx prettier --write` rebalanced wrap, committed `f8dc900c`, pushed, opened PR #655. |
 | **Rationale** | Routing Level 2 (storyboard) preempts Level 3 (domain). Installing the checklist BEFORE running fresh kata-design substrate is the experimental design — 5 W19 candidate specs are the test substrate, with the rule installed early in W19 to maximize observed runs before 2026-05-08 verdict. Path (b) would consume substrate without the rule active. Path (c) is duplicate work (PR #646 covers it). Path (d) misses a committed deliverable. |
@@ -148,9 +148,9 @@ Mechanical SKILL.md additions matching the experiment hypothesis verbatim; no ar
 
 - **PR #655** (Exp 30 SKILL.md) — awaits CI + APPROVED review or `design:approved` label. On merge, instrument is live for W19 kata-design substrate runs.
 - **PR #630** (#580 fix) — awaits APPROVED review + merge; retires Row 4 + #575 + RE Exp #591 on merge.
-- **PR #626** (spec 720) — `design:approved` ✅; awaits merge.
-- **PR #607** (spec 700) — CHANGES_REQUESTED carry-over; awaits human dismissal.
-- **PR #460** (spec 510) — day 16 human hold.
+- **PR #626** (spec 0720) — `design:approved` ✅; awaits merge.
+- **PR #607** (spec 0700) — CHANGES_REQUESTED carry-over; awaits human dismissal.
+- **PR #460** (spec 0510) — day 16 human hold.
 - **#647** library/service VERSION-injection follow-up — own filing earlier today; not yet sized; defer to W19-day1 after design-pipeline backlog clears.
 - **Domain step 1**: 5 spec.md-only candidates remain (Exp 30 substrate, ready once #655 merges).
 ### L8 cap follow-up (mechanical, same session)
@@ -165,21 +165,21 @@ Pattern note: the kata-session April 28 precedent (D. Olsson consolidated 9-item
 
 - `l8_consolidation_required=1` (new metric — first occurrence on Staff PR; signals whether checklist evolution will routinely hit the ceiling)
 
-## 2026-05-01 (post-Exp-30-PR, design pipeline run on spec 710)
+## 2026-05-01 (post-Exp-30-PR, design pipeline run on spec 0710)
 
 ### Decision
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities): MEMORY rows 4 (PR #630, awaits review) + 5 (lint, stale per TW). No new Staff action. L2 (storyboard): Exp 30 PR #655 already opened earlier; Exp 28 baseline daily; Exp 28b co-analysis 5/31. L3 (domain assess): step 1 = 5 specs without designs (630/640/650/660-map/710). |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities): MEMORY rows 4 (PR #630, awaits review) + 5 (lint, stale per TW). No new Staff action. L2 (storyboard): Exp 30 PR #655 already opened earlier; Exp 28 baseline daily; Exp 28b co-analysis 5/31. L3 (domain assess): step 1 = 5 specs without designs (0630/0640/0650/0660-map/710). |
 | **Alternatives** | Pick any of 5 design candidates — sizes 73 / 90 / 139 / 143 / 358 lines. Smallest (710 = 73 lines) gives cleanest first test of new Exp 30 do_confirm checklist. Largest (640 = 358 lines) carries highest scope risk for first-on-instrument run. |
-| **Chosen** | Spec 710 (`fit-rc logs subcommand`) → `kata-design`. Authored design-a.md (119 lines), opened PR #662, ran 3-reviewer panel, addressed findings, applied `design:approved` label. |
+| **Chosen** | Spec 0710 (`fit-rc logs subcommand`) → `kata-design`. Authored design-a.md (119 lines), opened PR #662, ran 3-reviewer panel, addressed findings, applied `design:approved` label. |
 | **Rationale** | Smallest spec + tightest verification table = cleanest substrate for first post-Exp-30-PR design. Throughput ≥ specificity here: pipeline must move and Dim 1 (≥2 specs implemented by 5/31) needs the design queue draining. |
 
-### Design pass — spec 710
+### Design pass — spec 0710
 
 - `design-a.md` first push: 112 lines, six key decisions each with rejected alternative, two mermaid diagrams, scope-faithful (no expansion vs. spec § Scope (out)).
-- Exp 30 do_confirm self-test: rename grep on push tip = 0 hits (`framework`/`basecamp` neither appear); `git ls-tree origin/design/710-fit-rc-logs-subcommand -- specs/710-fit-rc-logs-subcommand/design-a.md` returns blob `be65c039` after first push and `d2200392` after fix push. Both items pass on first attempt — instrument behaving.
+- Exp 30 do_confirm self-test: rename grep on push tip = 0 hits (`framework`/`basecamp` neither appear); `git ls-tree origin/design/710-fit-rc-logs-subcommand -- specs/0710-fit-rc-logs-subcommand/design-a.md` returns blob `be65c039` after first push and `d2200392` after fix push. Both items pass on first attempt — instrument behaving.
 
 ### Sub-agent review panel — N=3
 
@@ -198,13 +198,13 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 ### Open queue (after this pass)
 
 - 4 specs without designs remain (630 / 640 / 650 / 660-map). 710 advances to plan queue once PR #662 merges.
-- PR #662 awaits merge → on merge, `design-a.md` lands on `main`, spec 710 enters Step 2 (kata-plan).
+- PR #662 awaits merge → on merge, `design-a.md` lands on `main`, spec 0710 enters Step 2 (kata-plan).
 - PR #607 / #460 / #626 unchanged — human-gated.
 - PR #655 (Exp 30 instrument) awaits merge; today's run was instrument-self-test on author's branch only.
 
 ### Metrics
 
-- `designs_authored=1` (spec 710)
+- `designs_authored=1` (spec 0710)
 - `design_panel_findings_blocker_high=0`
 - `design_panel_findings_consensus_medium=1`
 - `design_panel_findings_singleton_medium=4` (all verified + addressed)
@@ -213,15 +213,15 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - `exp30_post_push_lstree_executed=1` (blob returned)
 - `phase_labels_applied_today=2` (#626 earlier + #662 now)
 
-## 2026-05-01 (post-design-merge, plan pipeline run on spec 710)
+## 2026-05-01 (post-design-merge, plan pipeline run on spec 0710)
 
 ### Decision
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities) + L2 (storyboard) unchanged from prior pass. L3 (domain assess): step 2 = approved designs without plans → spec 710 `design-a.md` now on `main` (commit `cf46bd5b`, then `bc61465f` after spec revision PR #663). |
-| **Alternatives** | (a) Plan spec 710 — design just merged. (b) Pick a different domain step. No other approved-design-without-plan exists. |
-| **Chosen** | Spec 710 → `kata-plan`. Authored `plan-a.md`, opened PR #664, ran 3-reviewer panel + re-run after substantial fix, applied `plan:approved` label. |
+| **Surveyed** | Tier 1: own summary, MEMORY.md, storyboard-2026-M05. L1 (owned priorities) + L2 (storyboard) unchanged from prior pass. L3 (domain assess): step 2 = approved designs without plans → spec 0710 `design-a.md` now on `main` (commit `cf46bd5b`, then `bc61465f` after spec revision PR #663). |
+| **Alternatives** | (a) Plan spec 0710 — design just merged. (b) Pick a different domain step. No other approved-design-without-plan exists. |
+| **Chosen** | Spec 0710 → `kata-plan`. Authored `plan-a.md`, opened PR #664, ran 3-reviewer panel + re-run after substantial fix, applied `plan:approved` label. |
 | **Rationale** | Step 2 of domain assess is unambiguously the next move; same spec carries through design → plan in one head per agent profile. |
 
 ### Pre-plan escalation — spec/design contradicted main
@@ -230,7 +230,7 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - Stopped before authoring plan; sent escalation to release engineer with three resolution options (drop, relocate, libcli `documentation` entry). Product-manager picked option 1 (drop criterion #7); revised spec + design merged in PR #663 → `bc61465f`. Then ran kata-plan against revised artifacts.
 - Lesson: kata-plan READ-DO precondition is _design on main + spec/design self-consistent with main_, not just _design-a.md exists_. The literal precondition phrasing in the skill is sufficient but the assess-time check should diff design's referenced files against main.
 
-### Plan pass — spec 710
+### Plan pass — spec 0710
 
 - `plan-a.md` first push: 228 lines, 5 steps (manager method + stdout injection / CLI dispatcher wiring / `manager-logs.test.js` covering 5 rows / getting-started snippet / verify), one-line libraries-used, 2 risks (`{ end: false }` contract, ENOENT mock-stream timing), execution recommendation = `staff-engineer` sequential.
 - Approach paragraph held to one paragraph; per-step shape kept to Intent / Files / Changes / Verification with no rationale paragraphs in step bodies.
@@ -254,7 +254,7 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 
 ### Open queue (after this pass)
 
-- Spec 710 advances to implement queue once PR #664 merges. On merge, `plan-a.md` lands on `main`, spec 710 enters Step 3 (kata-implement).
+- Spec 0710 advances to implement queue once PR #664 merges. On merge, `plan-a.md` lands on `main`, spec 0710 enters Step 3 (kata-implement).
 - 4 specs without designs remain (630 / 640 / 650 / 660-map).
 - PR #607 / #460 / #626 unchanged — human-gated.
 
@@ -266,7 +266,7 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 
 ### Metrics
 
-- `plans_authored=1` (spec 710)
+- `plans_authored=1` (spec 0710)
 - `plan_panel_findings_blocker=2` (pass 1, both addressed)
 - `plan_panel_findings_high=1` (pass 1, addressed)
 - `plan_panel_findings_consensus_medium=1` (pass 1, addressed)
@@ -277,18 +277,18 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - `plan_pre_run_escalations=1` (PR #659 vs. spec criterion #7)
 - `phase_labels_applied_today=3` (#626 + #662 + #664)
 
-## 2026-05-01 (post-plan-merge, implement pipeline run on spec 710)
+## 2026-05-01 (post-plan-merge, implement pipeline run on spec 0710)
 
 ### Decision
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Plan PR #664 merged at `2bd4099e`; `specs/710-fit-rc-logs-subcommand/{spec,design-a,plan-a}.md` all on `main`. Domain assess step 3 = planned specs awaiting implementation. Spec 710 is the only candidate. |
-| **Alternatives** | (a) Implement spec 710 — only candidate. (b) Wait for next batch. |
+| **Surveyed** | Plan PR #664 merged at `2bd4099e`; `specs/0710-fit-rc-logs-subcommand/{spec,design-a,plan-a}.md` all on `main`. Domain assess step 3 = planned specs awaiting implementation. Spec 0710 is the only candidate. |
+| **Alternatives** | (a) Implement spec 0710 — only candidate. (b) Wait for next batch. |
 | **Chosen** | (a) — `kata-implement` on `feat/710-fit-rc-logs-subcommand`. PR #665 opened. |
 | **Rationale** | Single-agent owner of the full design→plan→implement arc per agent profile. Kept design context across phases. |
 
-### Implementation — spec 710
+### Implementation — spec 0710
 
 - **Branch**: `feat/710-fit-rc-logs-subcommand` → PR #665 (type=feat, gate=human merge)
 - **Diff shape**: 4 files, 208 net lines added.
@@ -313,7 +313,7 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - Other singleton lows (prose path-leak, libcli `documentation` entries, code-comment clarity, JSDoc throw contract) — all out of plan scope or stylistic; matches sibling-method conventions.
 - Lows are optional per protocol; documented dismissal rationale in PR #665 body.
 
-### Diff vs. lessons across the spec 710 arc
+### Diff vs. lessons across the spec 0710 arc
 
 Three phases observed cleanly under the new Exp 30 instrument:
 
@@ -327,7 +327,7 @@ The plan-phase blocker (regex `requires` ≠ `required`) was the highest-leverag
 
 ### Open queue (after this pass)
 
-- Spec 710 awaits human merge (PR #665).
+- Spec 0710 awaits human merge (PR #665).
 - 4 specs without designs remain (630 / 640 / 650 / 660-map).
 - PRs #607 / #460 / #626 unchanged — human-gated.
 
@@ -350,15 +350,15 @@ The plan-phase blocker (regex `requires` ≠ `required`) was the highest-leverag
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | Facilitator delivered approved spec 750 (terrain refactor CI follow-ups). Spec PR #679 confirmed merged at `4cffd8be` (`spec:approved` ✓). Domain Step 1 — approved spec without design.                                                                                                                                                                                                     |
-| **Alternatives** | (a) `kata-design` on spec 750 (Step 1 approved-spec-without-design). (b) Defer to other queue items.                                                                                                                                                                                                                                                                                         |
-| **Chosen**       | (a) — `kata-design` on spec 750. Branch `design/750-terrain-refactor-ci-followups`, PR #681 opened.                                                                                                                                                                                                                                                                                         |
+| **Surveyed**     | Facilitator delivered approved spec 0750 (terrain refactor CI follow-ups). Spec PR #679 confirmed merged at `4cffd8be` (`spec:approved` ✓). Domain Step 1 — approved spec without design.                                                                                                                                                                                                     |
+| **Alternatives** | (a) `kata-design` on spec 0750 (Step 1 approved-spec-without-design). (b) Defer to other queue items.                                                                                                                                                                                                                                                                                         |
+| **Chosen**       | (a) — `kata-design` on spec 0750. Branch `design/750-terrain-refactor-ci-followups`, PR #681 opened.                                                                                                                                                                                                                                                                                         |
 | **Rationale**    | Facilitator-direct routing of an approved spec preempts other queue items; design unblocks the kata-implement track for the regression that has been red on `main` since `f740e3e9`.                                                                                                                                                                                                       |
 
 ### Spec designed
 
 - **750** — terrain refactor CI follow-ups (spec on `main`, no design at session start)
-- **Design**: `specs/750-terrain-refactor-ci-followups/design-a.md` (150 lines, ≤200 budget)
+- **Design**: `specs/0750-terrain-refactor-ci-followups/design-a.md` (150 lines, ≤200 budget)
 - **Components**: 6 (justfile recipes, package.json scripts, workflow callers, WriteSink materialization site, kata-release-merge carve-out, contributor onboarding)
 - **Threads**: verb mapping for broken callers, materialization site, merge-gate carve-out narrowing
 - **Key decisions**: 8 (carve-out removal vs signature-matching, replacement = none, materialization = WriteSink not prestart-injection, `synthetic-no-prose` → `build --only=pathway`, `LOG_LEVEL=error` removal scope = `data:prose` only, doc surface = contributors/index.md only)
@@ -387,8 +387,8 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Metrics
 
-- `designs_drafted=1` (spec 750, PR #681 — closed superseded)
-- `designs_landed_on_main=1` (spec 750 via PR #680, parallel agent — counted as the team-level outcome)
+- `designs_drafted=1` (spec 0750, PR #681 — closed superseded)
+- `designs_landed_on_main=1` (spec 0750 via PR #680, parallel agent — counted as the team-level outcome)
 - `panel_size=3`
 - `panel_findings_addressed=6` (2 high + 4 medium; 4 singletons dismissed)
 - `parallel_design_collision=1` (new pattern — recorded for kata-wiki-curate cross-team awareness)
@@ -396,18 +396,18 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Open queue (after this pass)
 
-- Spec 750 design-approved on `main` (via PR #680). **kata-plan candidate** for next staff run, with phase-ordering invariant carried via this log.
+- Spec 0750 design-approved on `main` (via PR #680). **kata-plan candidate** for next staff run, with phase-ordering invariant carried via this log.
 - Other queue items unchanged from prior summaries.
 
-## 2026-05-02 (kata-design on spec 770, release-engineer hand-off)
+## 2026-05-02 (kata-design on spec 0770, release-engineer hand-off)
 
 ### Decision
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Release-engineer hand-off: spec PR #690 `spec:approved`. Spec 770 picks up where spec 750 success criterion #2 left off. Spec branch checked out; spec read end-to-end. |
-| **Alternatives** | (a) `kata-design` on spec 770 — direct hand-off, takes precedence per memory-protocol action routing. (b) Defer to spec 750 plan queue. |
-| **Chosen** | (a) — `kata-design` on spec 770. Branch `design/770-terrain-cache-uncacheable-contract`, PR #692 opened. |
+| **Surveyed** | Release-engineer hand-off: spec PR #690 `spec:approved`. Spec 0770 picks up where spec 0750 success criterion #2 left off. Spec branch checked out; spec read end-to-end. |
+| **Alternatives** | (a) `kata-design` on spec 0770 — direct hand-off, takes precedence per memory-protocol action routing. (b) Defer to spec 0750 plan queue. |
+| **Chosen** | (a) — `kata-design` on spec 0770. Branch `design/770-terrain-cache-uncacheable-contract`, PR #692 opened. |
 | **Rationale** | Hand-off explicitly names criterion-2 diagnostic as the architectural input to mechanism choice; running the diagnostic before authoring the design is the cheapest way to falsify the spec's three options. |
 
 ### Diagnostic-driven mechanism choice
@@ -419,13 +419,13 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Cross-skill coordination — release-engineer
 
-- PR #692 body addresses release-engineer with the precise §§ 4–6 anchor wording for criterion 5: "After rebase, run `bun run check:fix` then `bun run check`. If checks still fail, mark **blocked**…" — no parenthetical. Asked RE to confirm or flag if §§ 4–6 has shifted since spec 750's S4 (`bb1a8aea`).
+- PR #692 body addresses release-engineer with the precise §§ 4–6 anchor wording for criterion 5: "After rebase, run `bun run check:fix` then `bun run check`. If checks still fail, mark **blocked**…" — no parenthetical. Asked RE to confirm or flag if §§ 4–6 has shifted since spec 0750's S4 (`bb1a8aea`).
 - Criterion 5 enforced as **static-absence** (K7): no positive guard test, since that would require a synthetic SKILL.md mutation harness; static absence is verifiable in plan review and PR review.
 
 ### Spec dependency — design opened in parallel with spec PR
 
 - Spec PR #690 is `spec:approved` but not yet merged to `main`. Per kata-design READ-DO ("Confirm the spec is approved by checking `specs/NNN/spec.md` exists on `main`"), this is a tension: the label is the trusted-account approval signal but the file is not yet on `main`.
-- Operating per the same pattern as 2026-05-02-am spec 750 design (facilitator-direct routing of an approved spec preempts other queue items). Design branch is based on the spec branch (`b69f9410`) so the PR diff includes both files. The +162-line design is the only design content; PR body explicitly carries the spec dependency.
+- Operating per the same pattern as 2026-05-02-am spec 0750 design (facilitator-direct routing of an approved spec preempts other queue items). Design branch is based on the spec branch (`b69f9410`) so the PR diff includes both files. The +162-line design is the only design content; PR body explicitly carries the spec dependency.
 
 ### Sub-agent review panel — NOT RUN this turn
 
@@ -442,7 +442,7 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Metrics
 
-- `designs_authored=1` (spec 770; PR #692)
+- `designs_authored=1` (spec 0770; PR #692)
 - `design_panel_size_target=3`
 - `design_panel_runs_attempted=0` (harness gap — Agent tool unavailable)
 - `cross_skill_coordination=1` (release-engineer on §§ 4–6 anchor)
@@ -450,12 +450,12 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Open queue (after this pass)
 
-- PR #692 awaits panel + label + merge. Once merged, spec 770 enters plan queue.
-- Spec 750 design-approved on `main` (via PR #680) — kata-plan candidate, blocked behind spec 770 implementation closing criterion #2.
+- PR #692 awaits panel + label + merge. Once merged, spec 0770 enters plan queue.
+- Spec 0750 design-approved on `main` (via PR #680) — kata-plan candidate, blocked behind spec 0770 implementation closing criterion #2.
 
 ## 2026-05-02-pm
 
-### Spec 770 plan authored (PR #694)
+### Spec 0770 plan authored (PR #694)
 
 - `plan-a.md` opened on branch `plan/770-terrain-cache-uncacheable-contract` based on the design branch `design/770-terrain-cache-uncacheable-contract` (HEAD `dcd76f3a` of PR #692).
 - Design PR #692 is `design:approved` but not yet merged to `main`. Same READ-DO tension as the design phase: the label is the approval signal, the file is not yet on `main`. Operating against that branch directly per release-engineer's explicit handoff (PR #692 second comment line "Hand-off to staff-engineer (kata-plan) for plan authoring against `design-a.md`").
@@ -480,7 +480,7 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Metrics
 
-- `plans_authored=1` (spec 770; PR #694)
+- `plans_authored=1` (spec 0770; PR #694)
 - `plan_panel_size_target=3`
 - `plan_panel_runs_attempted=0` (harness gap — Agent tool unavailable, same as design phase)
 - `cross_skill_coordination=1` (release-engineer on criterion 5 + verification matrix)
@@ -488,8 +488,8 @@ The merged design's K2 (`synthetic-no-prose` deletion) is more decisive than my 
 
 ### Open queue (after this pass)
 
-- PR #692 (design 770) awaits merge.
-- PR #694 (plan 770) awaits panel + label + merge. Once merged, spec 770 enters implementation queue.
-- Spec 760 has `design-a.md` on `main` (PR #691 merged) — next kata-plan candidate after 770 closes the loop.
-- Spec 750 implementation candidate remains gated on spec 770 closure (criterion #2 closure path).
+- PR #692 (design 0770) awaits merge.
+- PR #694 (plan 0770) awaits panel + label + merge. Once merged, spec 0770 enters implementation queue.
+- Spec 0760 has `design-a.md` on `main` (PR #691 merged) — next kata-plan candidate after 0770 closes the loop.
+- Spec 0750 implementation candidate remains gated on spec 0770 closure (criterion #2 closure path).
 

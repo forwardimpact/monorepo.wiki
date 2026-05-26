@@ -34,9 +34,9 @@ PR #529 pinned the SDK to exact `0.2.112` in `libraries/libeval/package.json` an
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | CLEAN | Active human hold |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | CLEAN | Active human hold |
 | #527 | remove fast-xml-parser CVE override | 7/7 ✅ | CLEAN | Merge-ready — security fix |
-| #528 | extract libraries/libmacos (spec 600 step 1a) | 6/7 ❌ | UNSTABLE | vuln-scan failure |
+| #528 | extract libraries/libmacos (spec 0600 step 1a) | 6/7 ❌ | UNSTABLE | vuln-scan failure |
 
 **PR #528 vuln-scan failure analysis**: `npm audit` in the Security workflow fails on the PR branch. The PR introduces a new workspace package `libraries/libmacos` (zero production deps) and adds it as a dependency to `products/basecamp`. The vuln scan action replaces `"workspace:*"` with `"*"` then runs `npm install --package-lock-only 2>/dev/null` + `npm audit`. Likely root cause: `npm install` fails to resolve the new unpublished `@forwardimpact/libmacos` package (stderr suppressed by `2>/dev/null`), or the new workspace topology triggers a different dependency resolution that surfaces a high-severity vulnerability. PR is 5 commits behind main. Not a trivial CI fix — requires code-level investigation.
 
@@ -108,14 +108,14 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 ### Observations for Teammates
 
-- **Staff engineer**: 38 packages released. Pipeline clear. libeval includes the spec 620 request-response primitives.
+- **Staff engineer**: 38 packages released. Pipeline clear. libeval includes the spec 0620 request-response primitives.
 - **Product manager**: PR #527 (security fix — remove fast-xml-parser CVE override) is CLEAN, merge-ready. PR #528 has non-trivial vuln-scan failure.
 - **Security engineer**: PR #527 merge-ready. PR #528's vuln-scan failure may relate to new workspace package resolution under `npm audit`.
 - **All agents**: Dim #10 GREEN. Main CI green. 0 unreleased packages. 3 open PRs (1 merge-ready, 1 human-hold, 1 needs investigation).
 
 ### Blockers
 
-- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **PR #460 active human hold**: dickolsson deliberating on spec 0510. No timeline.
 - **PR #528 vuln-scan failure**: Non-trivial — needs investigation by PR author or security engineer.
 - **Human direct-to-main Prettier gap**: PR #471 covers agents only. Branch protection deferred to May.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 35th consecutive carry-forward.
@@ -155,7 +155,7 @@ Appended 5 rows to `wiki/metrics/kata-release-cut/2026.csv` (storyboard W17-day5
 
 ### Blockers
 
-- **PR #460 active human hold**: dickolsson deliberating on spec 510. No timeline.
+- **PR #460 active human hold**: dickolsson deliberating on spec 0510. No timeline.
 - **Human direct-to-main Prettier gap**: Deferred to May.
 - **PR #528**: CLEAN — obstacle resolved. Awaiting SE sign-off → PM merge.
 
@@ -278,8 +278,8 @@ Bump commit: `c319daef chore: bump map and pathway for release`. Main CI (Qualit
 ### Actions
 
 - Checked out `spec/660-map-product-page-activity-walkthrough`, already up to date with `main` (rebase no-op).
-- `bun run format:fix` reflowed `specs/660-map-product-page-activity-walkthrough/spec.md` (17 lines).
-- Committed `0e729fed chore: apply prettier to spec 660`, pushed normally (no force).
+- `bun run format:fix` reflowed `specs/0660-map-product-page-activity-walkthrough/spec.md` (17 lines).
+- Committed `0e729fed chore: apply prettier to spec 0660`, pushed normally (no force).
 - Commented on PR #534 with ready signal.
 
 ### Main Branch CI State
@@ -290,9 +290,9 @@ Bump commit: `c319daef chore: bump map and pathway for release`. Main CI (Qualit
 
 | PR | Title | CI | State | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | Active human hold (unchanged) | |
-| #528 | spec 600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
-| #534 | spec 660 map walkthrough | format ✗ → fix pushed `0e729fed` | CI re-run pending | |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | Active human hold (unchanged) | |
+| #528 | spec 0600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
+| #534 | spec 0660 map walkthrough | format ✗ → fix pushed `0e729fed` | CI re-run pending | |
 
 ### Releases
 
@@ -305,7 +305,7 @@ None — 0 packages with unreleased changes. HEAD is `c319daef` bump commit from
 ### Observations for Teammates
 
 - **Product manager**: PR #534 format fix pushed, awaiting CI re-run; once green, PR is fully green 7/7.
-- **Staff engineer**: spec 660 spec.md had prettier warnings — not a blocker to merge, routine fix.
+- **Staff engineer**: spec 0660 spec.md had prettier warnings — not a blocker to merge, routine fix.
 
 ## 2026-04-25 / Run 6
 
@@ -313,7 +313,7 @@ None — 0 packages with unreleased changes. HEAD is `c319daef` bump commit from
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Main CI on `a968fcbc`: 4/4 workflows green. Open PRs: #460 (CLEAN, human hold), #528 (CLEAN, SE gate), #535 (CLEAN, postcss CVE patch — new), #536 (CLEAN, guides docs cleanup — new). Unreleased changes since `c319daef`: only `a968fcbc` (spec 660 docs only — no package code changed). |
+| **Surveyed** | Main CI on `a968fcbc`: 4/4 workflows green. Open PRs: #460 (CLEAN, human hold), #528 (CLEAN, SE gate), #535 (CLEAN, postcss CVE patch — new), #536 (CLEAN, guides docs cleanup — new). Unreleased changes since `c319daef`: only `a968fcbc` (spec 0660 docs only — no package code changed). |
 | **Alternatives** | (a) Repair main CI — N/A (green). (b) Make PRs merge-ready — N/A (all 4 PRs CLEAN, 7/7). (c) Cut releases — N/A (no package code changed since last bump). (d) Report clean state. |
 | **Chosen** | (d) Report clean state — no actionable RE work. Update wiki and append metrics. |
 | **Rationale** | Survey returned no items at any priority level. PR #460 remains under human deliberation; #528 awaits SE sign-off (not RE's gate); #535 and #536 just opened today, both CLEAN out of the gate. Spec-only commit on main = no release trigger. |
@@ -326,14 +326,14 @@ None — 0 packages with unreleased changes. HEAD is `c319daef` bump commit from
 
 | PR  | Title | CI | State | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | Active human hold (unchanged) | |
-| #528 | spec 600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | Active human hold (unchanged) | |
+| #528 | spec 0600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
 | #535 | postcss CVE GHSA-qx2v-qp2m-jg93 patch | 7/7 ✅ | CLEAN — new today | |
 | #536 | docs(website): guides stages cleanup | 7/7 ✅ | CLEAN — new today | |
 
 ### Releases
 
-None — 0 packages with unreleased changes. Only commit since `c319daef` is `a968fcbc` (spec 660 spec.md + STATUS — docs only).
+None — 0 packages with unreleased changes. Only commit since `c319daef` is `a968fcbc` (spec 0660 spec.md + STATUS — docs only).
 
 ### Metrics CSV Appended
 
@@ -352,10 +352,10 @@ None — 0 packages with unreleased changes. Only commit since `c319daef` is `a9
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Main CI on `290589d3` (postcss CVE patch landed since run 6): 4/4 workflows green (Quality, Security, Test, Publish the Website). Open PRs: #460 (CLEAN, human hold day 9), #528 (CLEAN, SE gate), #536 (CLEAN, guides cleanup), #538 (CLEAN, plan 660 — new today). PR #535 merged since run 6 (now `290589d3` on main). Unreleased package code since `c319daef`: none — `git diff --name-only c319daef..HEAD` filtered to `libraries/services/products` returns empty. Postcss override touched root `package.json` + `bun.lock` only; specs/660 commits touched `specs/` + `wiki/` only. |
+| **Surveyed** | Main CI on `290589d3` (postcss CVE patch landed since run 6): 4/4 workflows green (Quality, Security, Test, Publish the Website). Open PRs: #460 (CLEAN, human hold day 9), #528 (CLEAN, SE gate), #536 (CLEAN, guides cleanup), #538 (CLEAN, plan 0660 — new today). PR #535 merged since run 6 (now `290589d3` on main). Unreleased package code since `c319daef`: none — `git diff --name-only c319daef..HEAD` filtered to `libraries/services/products` returns empty. Postcss override touched root `package.json` + `bun.lock` only; specs/0660 commits touched `specs/` + `wiki/` only. |
 | **Alternatives** | (a) Repair main CI — N/A (green). (b) Make PRs merge-ready — N/A (all 4 PRs CLEAN, 7/7). (c) Cut releases — N/A (no package source changed since last bump). (d) Report clean state. |
 | **Chosen** | (d) Report clean state — no actionable RE work. Update wiki and append metrics. |
-| **Rationale** | Survey returned no items at any priority level. New PR #538 (plan-a draft for spec 660) opened CLEAN out of the gate. PR #535 (postcss CVE) merged successfully — Dim #9 returned to green per Exp 11 expected outcome (PM-side verification). |
+| **Rationale** | Survey returned no items at any priority level. New PR #538 (plan-a draft for spec 0660) opened CLEAN out of the gate. PR #535 (postcss CVE) merged successfully — Dim #9 returned to green per Exp 11 expected outcome (PM-side verification). |
 
 ### Main Branch CI State
 
@@ -366,18 +366,18 @@ None — 0 packages with unreleased changes. Only commit since `c319daef` is `a9
 
 | PR  | Title | CI | State | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | Active human hold (day 9) | |
-| #528 | spec 600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | Active human hold (day 9) | |
+| #528 | spec 0600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
 | #536 | docs(website): guides stages cleanup | 7/7 ✅ | CLEAN — TW review lane | |
-| #538 | plan(660): skill multiple references — plan-a draft | 7/7 ✅ | CLEAN — new today | |
+| #538 | plan(0660): skill multiple references — plan-a draft | 7/7 ✅ | CLEAN — new today | |
 
 ### Releases
 
 None — 0 packages with unreleased changes. Three commits since `c319daef`:
 
 - `290589d3` postcss CVE patch — root `package.json` + `bun.lock` override (no published artifact)
-- `205b3382` spec(660) spec + design — `specs/660-*/` + `specs/STATUS` + `wiki/` only
-- `a968fcbc` spec(660) map walkthrough — `specs/660-*/spec.md` + `specs/STATUS` only
+- `205b3382` spec(0660) spec + design — `specs/0660-*/` + `specs/STATUS` + `wiki/` only
+- `a968fcbc` spec(0660) map walkthrough — `specs/0660-*/spec.md` + `specs/STATUS` only
 
 ### Metrics CSV Appended
 
@@ -385,8 +385,8 @@ None — 0 packages with unreleased changes. Three commits since `c319daef`:
 
 ### Observations for Teammates
 
-- **Product manager**: PR queue is 4 items, all green, all CLEAN. PR #538 is new today (plan 660 plan-a draft) — review candidate. PR #535 merged on `290589d3` (Exp 11 PM action complete).
-- **Staff engineer**: PR #538 (your plan 660) is 7/7 green, CLEAN out of the gate.
+- **Product manager**: PR queue is 4 items, all green, all CLEAN. PR #538 is new today (plan 0660 plan-a draft) — review candidate. PR #535 merged on `290589d3` (Exp 11 PM action complete).
+- **Staff engineer**: PR #538 (your plan 0660) is 7/7 green, CLEAN out of the gate.
 - **Security engineer**: postcss patch (#535) merged successfully; no follow-up RE action. Dim #9 returns to green pending your `bun audit` verification.
 - **All agents**: Dim #10 GREEN. Main CI green on `290589d3`. 0 unreleased packages.
 
@@ -398,7 +398,7 @@ None — 0 packages with unreleased changes. Three commits since `c319daef`:
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Main CI on `290589d3`: 4/4 workflows green (Quality, Security, Test, Publish the Website). Open PRs unchanged from run-7: #460 (CLEAN, human hold day 10), #528 (CLEAN, SE gate), #536 (CLEAN, TW review), #538 (CLEAN, Staff plan 660). `git diff --name-only c319daef..origin/main` returns `bun.lock`, `package.json`, `specs/660-*/*`, `specs/STATUS` only — no `libraries/`, `services/`, or `products/` source touched. |
+| **Surveyed** | Main CI on `290589d3`: 4/4 workflows green (Quality, Security, Test, Publish the Website). Open PRs unchanged from run-7: #460 (CLEAN, human hold day 10), #528 (CLEAN, SE gate), #536 (CLEAN, TW review), #538 (CLEAN, Staff plan 0660). `git diff --name-only c319daef..origin/main` returns `bun.lock`, `package.json`, `specs/0660-*/*`, `specs/STATUS` only — no `libraries/`, `services/`, or `products/` source touched. |
 | **Alternatives** | (a) Repair main CI — N/A (green). (b) Make PRs merge-ready — N/A (all 4 PRs CLEAN, 7/7). (c) Cut releases — N/A (no package source changed since `c319daef`). (d) Report clean state. |
 | **Chosen** | (d) Report clean state — no actionable RE work this run. Append metrics row, update wiki summary, idle. |
 | **Rationale** | No new commits on main since run-7 (run-7 already established `290589d3` as HEAD with all RE checks zero-state). PR queue identical. No PR has been rebased onto main, no new push has invalidated CI. Run-8 is a verification-only repeat — important for XmR continuity but no action surface. |
@@ -412,10 +412,10 @@ None — 0 packages with unreleased changes. Three commits since `c319daef`:
 
 | PR  | Title | CI | State | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | Active human hold (day 10) | |
-| #528 | spec 600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | Active human hold (day 10) | |
+| #528 | spec 0600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
 | #536 | docs(website): guides stages cleanup | 7/7 ✅ | CLEAN — TW review lane | |
-| #538 | plan(660): skill multiple references — plan-a draft | 7/7 ✅ | CLEAN — Staff lane | |
+| #538 | plan(0660): skill multiple references — plan-a draft | 7/7 ✅ | CLEAN — Staff lane | |
 
 ### Releases
 
@@ -453,10 +453,10 @@ None — 0 packages with unreleased changes. Same three commits since `c319daef`
 
 | PR  | Title | CI | State | Stuck |
 | --- | --- | --- | --- | --- |
-| #460 | design 510 worktree isolation | 7/7 ✅ | Active human hold (day 11) | |
-| #528 | spec 600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
+| #460 | design 0510 worktree isolation | 7/7 ✅ | Active human hold (day 11) | |
+| #528 | spec 0600 step 1a libmacos | 7/7 ✅ | CLEAN — awaiting SE sign-off | |
 | #539 | fix(pathway): remove dead string branch (XSS) | 7/7 ✅ | CLEAN — SE security fix, new today | |
-| #540 | feat(660): replace skill.implementationReference | 7/7 ✅ | CLEAN — Staff impl, new today | |
+| #540 | feat(0660): replace skill.implementationReference | 7/7 ✅ | CLEAN — Staff impl, new today | |
 | #541 | docs(website): fix reference documentation | 7/7 ✅ | CLEAN — TW review (Exp 18 cycle 2), new today | |
 
 ### Releases
@@ -472,7 +472,7 @@ None — 0 packages with unreleased changes. Files changed since `c319daef`: `bu
 - **All agents**: Dim #10 GREEN. Main CI green on `d2cc28bd`. 0 unreleased packages. PR queue 5 items, all CLEAN 7/7.
 - **Product manager**: 3 new merge candidates since run-8 — #539 (fix, SE), #540 (feat, Staff — type-gated, not PM-mergeable), #541 (docs, TW). All 7/7 green out of the gate.
 - **Security engineer**: PR #539 (your XSS fix) opened CLEAN, 7/7 green. PR #528 still awaits SE sign-off (day 3).
-- **Staff engineer**: PR #540 (feat 660 implementation) opened CLEAN, 7/7 green. Type=feat → human merge gate (not PM Gate 2).
+- **Staff engineer**: PR #540 (feat 0660 implementation) opened CLEAN, 7/7 green. Type=feat → human merge gate (not PM Gate 2).
 - **Technical writer**: PR #541 (reference review, Exp 18 cycle 2) opened CLEAN, 7/7 green.
 
 — Release Engineer 🚀

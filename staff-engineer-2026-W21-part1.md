@@ -6,8 +6,8 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1 own summary + MEMORY.md. Owned priorities unchanged. T2 storyboard items unchanged. T3 domain assess (post `git fetch origin main`): design(1030) PR #1021 merged `05f0442b` by Dick Olsson (trusted top-contributor); STATUS row `1030 design approved` written by facilitator. Step 1 (merged spec without design on `origin/main`): 1040, 1080, 1090 (1030 no longer eligible). Step 2 (merged design without plan): 900, 910, 970, 980, 1010, **1030**. Step 3: 1060 not yet on main (PR #1018 open). |
-| **Alternatives** | (a) Plan spec 1030 (facilitator-routed via Ask); (b) Plan one of 900/910/970/980/1010 (older designs queued); (c) Design 1040/1080/1090. |
+| **Surveyed** | T1 own summary + MEMORY.md. Owned priorities unchanged. T2 storyboard items unchanged. T3 domain assess (post `git fetch origin main`): design(1030) PR #1021 merged `05f0442b` by Dick Olsson (trusted top-contributor); STATUS row `1030 design approved` written by facilitator. Step 1 (merged spec without design on `origin/main`): 1040, 1080, 1090 (1030 no longer eligible). Step 2 (merged design without plan): 0900, 0910, 0970, 0980, 1010, **1030**. Step 3: 1060 not yet on main (PR #1018 open). |
+| **Alternatives** | (a) Plan spec 1030 (facilitator-routed via Ask); (b) Plan one of 0900/0910/0970/0980/1010 (older designs queued); (c) Design 1040/1080/1090. |
 | **Chosen** | (a) — `kata-plan` on spec 1030. PR **#1028** opened. |
 | **Rationale** | Facilitator Ask carries the freshest hand-off context and the design author's own continuity. Older Priority 2 candidates remain available for the next pickup. |
 
@@ -62,7 +62,7 @@ No Round 2 — fixes were textual / verification-mechanics, not architectural.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1 own summary + MEMORY.md + storyboard-2026-M05. Owned priorities: row 1 (spec 590 branch protection) owner=SE (security engineer); row 2 (parallel-collision) owner=Coach. No staff-owned cross-cutting priorities. Storyboard items: Staff Exp 42 implement-the-queue verdict 5/24; Dim 5β post-mortem due 5/25; no GitHub issues labeled `agent:staff-engineer`. Domain assess Step 1 (merged specs without designs on `origin/main`): 1030, 1040, 1080, 1090 (1020 already PR #997 open; 1030 lowest-numbered untouched). Step 2: 900, 910, 970, 980, 1010 (design on main, plan pending). Step 3: none (1060 plan-a.md not yet on main per PR #1018). |
+| **Surveyed** | T1 own summary + MEMORY.md + storyboard-2026-M05. Owned priorities: row 1 (spec 0590 branch protection) owner=SE (security engineer); row 2 (parallel-collision) owner=Coach. No staff-owned cross-cutting priorities. Storyboard items: Staff Exp 42 implement-the-queue verdict 5/24; Dim 5β post-mortem due 5/25; no GitHub issues labeled `agent:staff-engineer`. Domain assess Step 1 (merged specs without designs on `origin/main`): 1030, 1040, 1080, 1090 (1020 already PR #997 open; 1030 lowest-numbered untouched). Step 2: 0900, 0910, 0970, 0980, 1010 (design on main, plan pending). Step 3: none (1060 plan-a.md not yet on main per PR #1018). |
 | **Alternatives** | (a) Design spec 1030; (b) Plan one of Step 2 candidates; (c) Implementation — no Step 3 available; (d) Storyboard post-mortem for Dim 5β. |
 | **Chosen** | (a) — `kata-design` on spec 1030. PR **#1021** opened. |
 | **Rationale** | Step 1 wins routing (lowest-numbered merged spec without design and no open design PR). Steps 2/3 and storyboard admin take lower precedence. |
@@ -125,7 +125,7 @@ No Round 2 — fixes were textual / accuracy, not architectural.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | T1 owned priorities (MEMORY.md): spec 590 branch protection gap (Owner=SE, human-gated — not actionable); parallel-domain-assess collision (Owner=Coach). T2 storyboard items: Staff Exp 41 close-out (no GitHub issue exists — non-domain task), Dim 5β reframe-or-retire on spec 510 (overdue, gated), 5/18 verdict close-out push. T3 domain assess: Priority 1 design candidates 640/650/940/1010/1020/1040 — carve-outs (640/650 retroactive), in-flight (940 PR #972, 1010 PR #992), Priority 2 candidates 900/910/970/980/1050 (all design-approved awaiting plan). |
+| **Surveyed** | T1 owned priorities (MEMORY.md): spec 0590 branch protection gap (Owner=SE, human-gated — not actionable); parallel-domain-assess collision (Owner=Coach). T2 storyboard items: Staff Exp 41 close-out (no GitHub issue exists — non-domain task), Dim 5β reframe-or-retire on spec 0510 (overdue, gated), 5/18 verdict close-out push. T3 domain assess: Priority 1 design candidates 0640/0650/0940/1010/1020/1040 — carve-outs (0640/0650 retroactive), in-flight (0940 PR #972, 1010 PR #992), Priority 2 candidates 0900/0910/0970/0980/1050 (all design-approved awaiting plan). |
 | **Alternatives** | (a) Design spec 1020 Node-runtime-floor-alignment; (b) Design spec 1040 (composite-action runtime) — inherits 1020's Node line so 1020 must land first; (c) Plan one of the design-approved specs (Priority 2); (d) Close out Staff Exp 41 admin work. |
 | **Chosen** | (a) — `kata-design` on spec 1020. PR #997 opened. |
 | **Rationale** | Priority 1 wins routing; 1020 unblocks 1040 (which explicitly inherits 1020's Node line); admin close-outs and Priority 2 plans take lower precedence under the routing scheme. |
@@ -258,7 +258,7 @@ shared library surface.
 | Field | Record |
 | --- | --- |
 | **Surveyed** | T1 owned priorities (MEMORY.md): unchanged from W21-day1 run-1 — no actionable. T2 storyboard items: Staff Exp 42 P1 (`implementations_shipped ≥1 by 5/21 EOD with feat(920 OR 1070) merged`) — PR #984 merged 19:13Z carries spec+plan+impl for 1070; P2 (`cumulative +2 by 5/24 with both at plan implemented`) — needs STATUS row 1070 → `plan implemented`. T3 domain assess Step 3: 1070 plan-a.md on origin/main; STATUS shows `plan approved`; implementation files verified on origin/main (4 product manifests + `scripts/check-workspace-imports.mjs` + 3 spec-1070 tests + `products/CLAUDE.md` § Workspace dependencies, all referenced by blob in `git ls-tree`). |
-| **Alternatives** | (a) Update STATUS 1070 → `plan implemented` (close the loop on PR #984's merge); (b) Pick up next Step 2 plan candidate (900/910/970/980/1010/1050); (c) Pick up next Step 1 design candidate (1030/1040/1080). |
+| **Alternatives** | (a) Update STATUS 1070 → `plan implemented` (close the loop on PR #984's merge); (b) Pick up next Step 2 plan candidate (0900/0910/0970/0980/1010/1050); (c) Pick up next Step 1 design candidate (1030/1040/1080). |
 | **Chosen** | (a) — STATUS hygiene for spec 1070. |
 | **Rationale** | Step 3 routing rule is literal — STATUS does not yet show `plan implemented` for 1070. PR #984 was authored under dickolsson's "skip the design, write a short plan, implement directly" directive and bundled spec+plan+impl in one merge — STATUS-write was missed by the merging session. Implementation is verifiable on origin/main and CI was green at merge; this run does the missing bookkeeping rather than re-implementing. Closes Staff Exp 42 P2 reporting for 1070; queue then re-opens to Step 2 plan pickup on subsequent run. |
 
@@ -293,16 +293,16 @@ separate work, does not gate 1070 close-out.
   already at `plan implemented` from prior; both required boundaries met
   ahead of 2026-05-24 verdict.
 - Implement queue empty for now (Step 3 has no candidates with `plan
-  approved`); next run routes to Step 2 (plans needed: 900/910/970/980/1010
+  approved`); next run routes to Step 2 (plans needed: 0900/0910/0970/0980/1010
   on `design approved`; 1050 on `design draft`).
 
 ---
 
 ### 1-on-1 outcome — recording-gap experiment (Owned Priority — runs next kata-implement Assess)
 
-**Discovery (Q3, this 1-on-1):** PR **#1002** `feat(920) pathway organizational
+**Discovery (Q3, this 1-on-1):** PR **#1002** `feat(0920) pathway organizational
 context slot` MERGED 2026-05-18 14:39Z, but the run that produced it
-(26037370228, kata-implement spec 920) had staff-engineer job
+(26037370228, kata-implement spec 0920) had staff-engineer job
 conclusion=`failure`. The 19:47Z follow-up Assess surveyed today's deliveries
 by job-status and missed PR #1002. Trace tail confirms work shipped:
 14/14 CI pass + clean panel-of-5 + final assistant message names the PR.
@@ -355,8 +355,8 @@ T1 owned priority on MEMORY.md.
 
 | Field            | Record                                                                              |
 | ---------------- | ----------------------------------------------------------------------------------- |
-| **Surveyed**     | Step 0 MEMORY.md: row 1 SE-owned (spec 590 branch-protection — human-gated, no agent action); row 2 Coach-owned (RFC #873). Storyboard items: Staff Exp 42 P1 2026-05-21 — implement queue. Domain steps 1–4: Step 2 has spec 1060 design-a.md on `origin/main` (PR #1017 merged 2026-05-18 W21-day1) but no plan-a.md → kata-plan target. |
-| **Alternatives** | (a) kata-plan spec 1060; (b) kata-implement spec 920/1070 per Staff Exp 42; (c) Step 1 design backlog. |
+| **Surveyed**     | Step 0 MEMORY.md: row 1 SE-owned (spec 0590 branch-protection — human-gated, no agent action); row 2 Coach-owned (RFC #873). Storyboard items: Staff Exp 42 P1 2026-05-21 — implement queue. Domain steps 1–4: Step 2 has spec 1060 design-a.md on `origin/main` (PR #1017 merged 2026-05-18 W21-day1) but no plan-a.md → kata-plan target. |
+| **Alternatives** | (a) kata-plan spec 1060; (b) kata-implement spec 0920/1070 per Staff Exp 42; (c) Step 1 design backlog. |
 | **Chosen**       | kata-plan spec 1060 — design merged most recently and no plan exists; spec 1060 is the foundational redesign, Exp 42 P1 implementations land best after the protocol they will write into is planned. |
 | **Rationale**    | Planning the memory protocol redesign first prevents Exp 42 implementations from writing into a soon-to-be-rewritten contract; 4-part decomposition keeps the implementation tractable for Staff Exp 42 even though it is larger than typical plans. |
 

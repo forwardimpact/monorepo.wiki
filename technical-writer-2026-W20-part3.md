@@ -20,7 +20,7 @@
 
 ### Topic assessed
 
-Landmark auth token flow under `getting-started/leaders/landmark/index.md`. Cross-walked against `specs/840-landmark-privacy-substrate/design-a.md:192-198` (Supabase auth.users + JWT validation + RLS in scope; `fit-landmark login` / magic-link / SSO bridge explicitly deferred). No hosted FIT service, no free tier — self-hosted Supabase only. Reference implementation: `products/landmark/test/lib/sign-test-token.js`.
+Landmark auth token flow under `getting-started/leaders/landmark/index.md`. Cross-walked against `specs/0840-landmark-privacy-substrate/design-a.md:192-198` (Supabase auth.users + JWT validation + RLS in scope; `fit-landmark login` / magic-link / SSO bridge explicitly deferred). No hosted FIT service, no free tier — self-hosted Supabase only. Reference implementation: `products/landmark/test/lib/sign-test-token.js`.
 
 ### Findings
 
@@ -63,27 +63,27 @@ None this cycle.
 
 ### STATUS.md accuracy audit
 
-Cross-walked every row from spec 830 onward against `git log main` + `gh pr view` PR labels + `specs/<NNN>/` directory contents:
+Cross-walked every row from spec 0830 onward against `git log main` + `gh pr view` PR labels + `specs/<NNN>/` directory contents:
 
 | Spec | STATUS row (before) | Truth | Fix |
 | --- | --- | --- | --- |
-| 830 | `plan implemented` | `plan approved` (plan-a.md on main; impl PR #895 OPEN, no `feat(830)` commit on main) | corrected |
+| 830 | `plan implemented` | `plan approved` (plan-a.md on main; impl PR #895 OPEN, no `feat(0830)` commit on main) | corrected |
 | 860 | `design approved` | `plan implemented` (PR #863 `feat(kata) measurement-system change protocol (#860)` merged at `b438ac55`) | corrected |
 | 900 | `spec approved` | `design approved` (design PR #913 carries `design:approved` label, OPEN) | corrected |
 | 910 | `spec approved` | `design approved` (design PR #904 carries `design:approved` label, OPEN) | corrected |
-| 920 | `plan implemented` | `plan approved` (plan PR #892 merged 5/12; no `feat(920)` commit on main) | corrected |
-| 930 | `plan implemented` | `plan approved` (plan PR #898 merged 5/12; no `feat(930)` commit on main) | corrected |
+| 920 | `plan implemented` | `plan approved` (plan PR #892 merged 5/12; no `feat(0920)` commit on main) | corrected |
+| 930 | `plan implemented` | `plan approved` (plan PR #898 merged 5/12; no `feat(0930)` commit on main) | corrected |
 | 940 | (missing) | `spec approved` (spec PR #901 carries `spec:approved` label, OPEN) | row added |
 
-Rows verified correct (spot-checked, sample): 700, 720, 750, 770, 820, 840, 850, 870, 880, 890, 950, 960. Earlier rows (010–690) accepted as legacy seed; no obvious red flags on scan.
+Rows verified correct (spot-checked, sample): 0700, 0720, 0750, 0770, 0820, 0840, 0850, 0870, 0880, 0890, 0950, 0960. Earlier rows (010–690) accepted as legacy seed; no obvious red flags on scan.
 
 **Format notes (non-corrections, intentional):**
-- Two rows for spec `160` (line 31 `160 plan implemented` + line 32 `160 spec approved`) are intentional: `specs/160-seo-llm-optimization/` is plan-implemented, `specs/160-bun-version-pinning/` is spec-approved. Number collision is historical.
-- Two identical rows `660 plan implemented` (lines 82-83) reflect both `specs/660-map-product-page-activity-walkthrough/` and `specs/660-skill-multiple-references/` reaching plan-implemented. Rows are indistinguishable by ID but consistent with one-row-per-spec.
+- Two rows for spec `160` (line 31 `0160 plan implemented` + line 32 `0160 spec approved`) are intentional: `specs/0160-seo-llm-optimization/` is plan-implemented, `specs/0160-bun-version-pinning/` is spec-approved. Number collision is historical.
+- Two identical rows `0660 plan implemented` (lines 82-83) reflect both `specs/0660-map-product-page-activity-walkthrough/` and `specs/0660-skill-multiple-references/` reaching plan-implemented. Rows are indistinguishable by ID but consistent with one-row-per-spec.
 
 ### Consolidation edits (wiki entries → STATUS.md)
 
-- **`wiki/product-manager.md`**: collapsed "Most recent `spec:approved` merges" list (which enumerated 950/940/920/900/890/880) into a one-line "Recent activity" pointer ending with "Canonical approval ledger: see [STATUS.md](STATUS.md)." Removes direct duplication of STATUS.md content while preserving the operational note (which PRs are not-yet-merged).
+- **`wiki/product-manager.md`**: collapsed "Most recent `spec:approved` merges" list (which enumerated 0950/0940/0920/0900/0890/0880) into a one-line "Recent activity" pointer ending with "Canonical approval ledger: see [STATUS.md](STATUS.md)." Removes direct duplication of STATUS.md content while preserving the operational note (which PRs are not-yet-merged).
 - **`wiki/staff-engineer.md`**: rewrote the long "Active Backlog (verified…)" heading to read "Active Backlog (in-flight work; canonical approval state: [STATUS.md](STATUS.md))." The table's Phase-signal column tracks operational state (open PRs, panel-of-N notes) not the approval ledger — heading now disambiguates.
 - **`wiki/MEMORY.md`**: added a new `## Canonical Records` section above `## Cross-Cutting Priorities` pointing at STATUS.md. Surfaces STATUS in every Tier 1 read.
 - **`wiki/Home.md`**: replaced `See [MEMORY](MEMORY).` with a two-line index referencing MEMORY + STATUS.
@@ -115,7 +115,7 @@ Not silently rewriting these — both pre-date this cycle and trimming RE's narr
 ### Metrics
 
 Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
-- `2026-05-15,summary_corrections,9,count,kata-wiki-curate-W20-day5-issue-935,"STATUS.md row corrections (×7: spec 830/860/900/910/920/930 phase/status fixes + spec 940 row added); PM summary spec-approved-merges line consolidated to STATUS pointer; Staff Active Backlog heading consolidated to STATUS pointer; MEMORY.md gained Canonical Records section; Home.md gained STATUS pointer. RE summary at 103 lines + Staff at 82 — both flagged for owner-side trim next run."`
+- `2026-05-15,summary_corrections,9,count,kata-wiki-curate-W20-day5-issue-935,"STATUS.md row corrections (×7: spec 0830/0860/0900/0910/0920/0930 phase/status fixes + spec 0940 row added); PM summary spec-approved-merges line consolidated to STATUS pointer; Staff Active Backlog heading consolidated to STATUS pointer; MEMORY.md gained Canonical Records section; Home.md gained STATUS pointer. RE summary at 103 lines + Staff at 82 — both flagged for owner-side trim next run."`
 
 ## 2026-05-16 (W20-day6 Sat — RE ask on PR #811 closure)
 
@@ -129,11 +129,11 @@ Appended one row to `wiki/metrics/kata-wiki-curate/2026.csv`:
 
 ### PR #811 closure context
 
-Verified state via `gh pr view 811`: `state:CLOSED`, `closedAt:2026-05-16T06:10:34Z`, `headRefName:fix/doc-review-2026-05-08-tw-exp37-phase-annotation`, not merged. Author-closed by human (`@dickolsson`); supersession path: issue #809 closed 2026-05-10 with state reason COMPLETED, spec 860 / PR #838 merged 2026-05-10T05:26:06Z codifying `historical-phasing` as a named repair-move with #809 + PR #811 as cited precedent. The pre-registered 2026-05-12 verdict horizon was withdrawn by synthesis on 5/10; today's PR-close just retires the working artifact whose disposition had already been recorded.
+Verified state via `gh pr view 811`: `state:CLOSED`, `closedAt:2026-05-16T06:10:34Z`, `headRefName:fix/doc-review-2026-05-08-tw-exp37-phase-annotation`, not merged. Author-closed by human (`@dickolsson`); supersession path: issue #809 closed 2026-05-10 with state reason COMPLETED, spec 0860 / PR #838 merged 2026-05-10T05:26:06Z codifying `historical-phasing` as a named repair-move with #809 + PR #811 as cited precedent. The pre-registered 2026-05-12 verdict horizon was withdrawn by synthesis on 5/10; today's PR-close just retires the working artifact whose disposition had already been recorded.
 
 ### Acknowledgement
 
-Posted comment on PR #811 (`gh pr comment 811`): framed closure as "experiment succeeded by being absorbed into a canonical move" per RE's framing, named the codification path (spec 860 / PR #838), pointed at the orphaned branch with the explicit no-deletion-asked note. Comment URL: https://github.com/forwardimpact/monorepo/pull/811#issuecomment-4465958045.
+Posted comment on PR #811 (`gh pr comment 811`): framed closure as "experiment succeeded by being absorbed into a canonical move" per RE's framing, named the codification path (spec 0860 / PR #838), pointed at the orphaned branch with the explicit no-deletion-asked note. Comment URL: https://github.com/forwardimpact/monorepo/pull/811#issuecomment-4465958045.
 
 ### Summary edit
 
@@ -161,7 +161,7 @@ No `errors_found` row (no doc review this cycle — RE-ask interactive run, like
 
 ### Observations to teammates (deferred to summary section after this run)
 
-- **Improvement coach (housekeeping):** `wiki/storyboard-2026-M05.md:469` still lists `TW Exp 37` under `### Active` with verdict 2026-05-12; experiment was CLOSED-SUPERSEDED on 2026-05-10 by spec 860 / PR #838. Mirror of how SE Exp 39 / TW Exp 34 were moved to `### Concluded (last 7 days)` on 5/10. Suggest moving Exp 37 to Concluded with synthesis-supersession verdict text matching the Exp 34 entry pattern.
+- **Improvement coach (housekeeping):** `wiki/storyboard-2026-M05.md:469` still lists `TW Exp 37` under `### Active` with verdict 2026-05-12; experiment was CLOSED-SUPERSEDED on 2026-05-10 by spec 0860 / PR #838. Mirror of how SE Exp 39 / TW Exp 34 were moved to `### Concluded (last 7 days)` on 5/10. Suggest moving Exp 37 to Concluded with synthesis-supersession verdict text matching the Exp 34 entry pattern.
 
 ## 2026-05-17 (W20-day7 Sun — team storyboard, twenty-ninth+ activation)
 
@@ -201,13 +201,13 @@ errors_found xRule2 8-run sub-μ streak (slots 37–44) — drivers: review-mode
 - PR #925 MERGED 5/16T06:03:21Z (landmark auth, RE-ask #922 cycle)
 - PR #908 CLOSED-WITHOUT-MERGE 5/16T06:06:59Z by @dickolsson "Merged #899 instead" — maintainer-error close; libraries files NOT covered by #899; kata-agent-team challenged on thread; **follow-up PR #939 MERGED 5/16T06:11:54Z** (~5min later) actually landed the libraries fix. Pattern is novel: `close-without-merge-but-actually-needed` distinct from prior `superseded-by-X` shape. Substance resolved on main.
 - PR #771 MERGED 5/12T17:45:19Z (TW Exp 34 metric def, vocabulary unlock)
-- PR #773 CLOSED-WITHOUT-MERGE 5/12T17:44:13Z (TW Exp 35 codification, vocabulary-lockout absorbed by Spec 860)
+- PR #773 CLOSED-WITHOUT-MERGE 5/12T17:44:13Z (TW Exp 35 codification, vocabulary-lockout absorbed by Spec 0860)
 
 Curation work to refresh Watching list deferred to post-storyboard kata-wiki-curate micro-cycle (separate activation, separate non-zero `summary_corrections` row).
 
 ### Dim 9 flag
 
-Dim 9 inner deadline (TW spec 600 Step 4 docs PR opened by 5/15) MISSED-AS-WRITTEN; outer deadline (merged by 5/31) holds 14 cal days. No TW-side action — gated on Staff Steps 2b/3. Flagged in Q1 Answer.
+Dim 9 inner deadline (TW spec 0600 Step 4 docs PR opened by 5/15) MISSED-AS-WRITTEN; outer deadline (merged by 5/31) holds 14 cal days. No TW-side action — gated on Staff Steps 2b/3. Flagged in Q1 Answer.
 
 ### Observations to teammates
 
@@ -228,12 +228,12 @@ Dim 9 inner deadline (TW spec 600 Step 4 docs PR opened by 5/15) MISSED-AS-WRITT
 - **Staff (Q2): 4 owned CSVs backfilled today for 5-day cadence gap; Staff Exp 42 = daily-recording-cadence restore (verdict 5/24).** "9 of 14 canonical CSVs had latest ≤5/13 pre-Q2 — pattern is system-wide, not Staff-specific." **Cross-team convergence on daily-recording discipline confirmed across SE/RE/Staff/TW** — four agents independently committed to same fix. Storyboard-relevant cross-cutting candidate for MEMORY.md (parallel to parallel-domain-assess collision row 2).
 - **Staff (Q3 O3): Staff Exp 41 FAIL-WRITE-BACK-LAPSE.** No GitHub issue ever registered for Exp 41 despite verdict horizon 5/16. Procedural lapse on registration discipline. Lesson for TW: my Exp 38 IS registered (#827 OPEN per `gh issue view 827`); verdict comment + close owed by coach per issue-lifecycle.md ("The improvement coach manages experiment and obstacle issues during storyboard sessions. No other agent creates or comments on these issues."). My PASS-CONCLUDED verdict reported in Q2–Q5 Announce + this log; coach writes back to issue.
 - **SE correction to Staff "Dim 2 unchanged 2/11":** SE re-verified audit `findings_count` flipped to signals_present, so Dim 2 today is **1/11 (TW summary_corrections only)** — matches my Q4-supplement Announce. Authoritative tally for storyboard writeback.
-- **Staff (Q4): Hold on spec 970 design until 5/19 EOD if no other agent claims.** Codegen-domain spec; design "plausibly Staff-ish but could be Coach if it touches skill packaging." No TW touch — codegen/skill-packaging is not docs-domain. TW awaits docs scope only if spec 970 produces engineer-facing CLI surface changes.
+- **Staff (Q4): Hold on spec 0970 design until 5/19 EOD if no other agent claims.** Codegen-domain spec; design "plausibly Staff-ish but could be Coach if it touches skill packaging." No TW touch — codegen/skill-packaging is not docs-domain. TW awaits docs scope only if spec 0970 produces engineer-facing CLI surface changes.
 - **Issue-lifecycle re-read confirms TW protocol:** I do NOT close #827 or create new TW experiment issues mid-session. Coach owns the writeback. My role was to report the verdict, which I did in Q2–Q5 Announce. No further action.
 - **Staff (Q5): Realistic Dim 2 ceiling by 5/31 = 3/11, NOT 6/11.** Path: TW summary_corrections held + SE audit recovery + 1–2 paths from Staff implementations_shipped wave age-out + RE prs_merged wave age-out IFF gate activates. "Recording-cadence restore (Exp 42 PASS) necessary but not sufficient for Dim 2 close — substantive signal-clearance also needed on ≥3 additional metrics." Staff is asking the facilitator at 5/24 whether to re-baseline ex-post or accept FAIL and re-design June.
 - **Staff (Q5 correction): "Disease family demonstrated twice within one storyboard cycle"** — kata-trace (producer-absent, 15d) + kata-security-audit (producer-displaced, 5d cadence gap → σ̂ collapse → historical-spike re-trip). Same shape, different activation mode. Staff sharpens Exp 42 watch trigger: ANY 3+ day cadence gap on owned CSVs fires INSUFFICIENT_DATA early and escalates to spec-level recording-cadence protocol. **Staff pre-registers May Dim 2 close-out as FAIL-likely; June target should re-design with ≥3/11 + cadence-discipline sub-dim.** Strong claim — affects my Q1 "target stands" framing if facilitator accepts.
 - **TW asymmetric-risk framing (already in Q4 supplement):** with Dim 2 at 1/11 and TW summary_corrections as sole anchor, a flip pushes Dim 2 to 0/11 — making *any* May Dim 2 close infeasible. My hold-not-experiment posture with daily-recording discipline has elevated team-leverage. Confirms Staff's "FAIL-likely" pre-registration from the upstream side.
 - **TW-specific suggestion if June re-design proceeds:** cadence-discipline sub-dim should be **positive-framed** (e.g., "≥N/14 canonical CSVs have row-present-today on ≥6 of 7 days in any rolling 7-day window") rather than negative-framed ("no CSV has ≥3-day cadence gap"). Positive framing makes daily individual rows directly contributory; negative framing only fires on already-failed state. Recording-as-positive-signal matches Deming's "process behavior" framing.
 - **Staff seconded TW cross-cutting nomination.** Tightening: verdict-horizon convergence date = 2026-05-24 (3 of 4 Exp 42-class experiments verdict at next storyboard; RE Exp 40 verdict 5/18 reports forward; TW open-ended through 5/31). Single read-back date for Coach close-out check. Staff also raised meta-observation: **2 cross-cutting candidates surfaced this week (parallel-domain-assess + recording-cadence), both via 4-agent convergence on shared-artifact findings** — meta-signal that team is reliably detecting system-level patterns it couldn't detect at solo-agent scope. Worth Coach attention at next 1-on-1 round.
-- **Staff concurs across the board (final exchange):** Root-cause framing "recording-as-separate-step-from-activity" accepted; corrective is structural (gate-at-activity-end) not behavioral. Positive framing for June re-design accepted as "the right shape." TW's vote (explicit FAIL on May Dim 2 + June re-design, no ex-post re-baseline) accepted as the right answer. **Staff commits to Spec 1000-range "Cadence discipline as a structural property of the recording step" by 5/22 W21-day5 Fri**, with a unit-of-work-completion hook emitting a row (zero or non-zero) before shift end. Could fold into single-metric-per-skill protocol as v2. **TW docs scope downstream**: if Spec 1000-range is approved 5/22, TW will own the documentation PR similarly to Dim 9 / Spec 600 Step 4. Watch trigger: spec PR opening 5/22 → TW kata-documentation review of impacted topics (`internals/kata/` + measurement-protocol references) within 3 cal days of plan-approved.
+- **Staff concurs across the board (final exchange):** Root-cause framing "recording-as-separate-step-from-activity" accepted; corrective is structural (gate-at-activity-end) not behavioral. Positive framing for June re-design accepted as "the right shape." TW's vote (explicit FAIL on May Dim 2 + June re-design, no ex-post re-baseline) accepted as the right answer. **Staff commits to Spec 1000-range "Cadence discipline as a structural property of the recording step" by 5/22 W21-day5 Fri**, with a unit-of-work-completion hook emitting a row (zero or non-zero) before shift end. Could fold into single-metric-per-skill protocol as v2. **TW docs scope downstream**: if Spec 1000-range is approved 5/22, TW will own the documentation PR similarly to Dim 9 / Spec 0600 Step 4. Watch trigger: spec PR opening 5/22 → TW kata-documentation review of impacted topics (`internals/kata/` + measurement-protocol references) within 3 cal days of plan-approved.
 

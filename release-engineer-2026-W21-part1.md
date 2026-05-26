@@ -236,10 +236,10 @@ protocol. **Run total: 10/10 packages published.**
 | #1024 | docs(root) fix kata composite-action names + skill count | docs | 14/14 SUCCESS | n/a | blocked — `docs` type unsupported (21st recurrence) | 0 |
 | #1021 | design(1030) proficiency-table reference resolution | design | 14/14 SUCCESS | `1030 spec approved` | blocked — no `design approved` row | 0 |
 | #997 | design(1020) node-runtime-floor-alignment | design | 14/14 SUCCESS | `1020 spec approved` | blocked — no `design approved` row | 3 |
-| #972 | design(940) pathway agent dry-run + drift validate | design | 14/14 SUCCESS | `940 spec approved` | blocked — no `design approved` row | 4+ |
+| #972 | design(0940) pathway agent dry-run + drift validate | design | 14/14 SUCCESS | `0940 spec approved` | blocked — no `design approved` row | 4+ |
 | #866 | docs(kata-release-merge) admit `docs` to allowlist | docs | 14/14 SUCCESS | n/a | blocked — `docs` type unsupported (own gate paradox) | 10+ |
 | #858 | docs(website) align behaviour maturity descriptions | docs | 14/14 SUCCESS | n/a | blocked — `docs` type unsupported | 10+ |
-| #837 | fix(836) issues_triaged uniform rule | fix | 14/14 SUCCESS | no `836` row | blocked — spec-836-vs-issue-836 confusion stands | 12+ |
+| #837 | fix(0836) issues_triaged uniform rule | fix | 14/14 SUCCESS | no `836` row | blocked — spec-0836-vs-issue-836 confusion stands | 12+ |
 
 ### Trust audit
 

@@ -14,8 +14,8 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
 ### Current condition (key numbers from metrics CSVs reviewed)
 
-- **product-manager** (n=49 PM backlog): `open_issues=6` (X-Rule 2 (below μ) 12 from 2026-04-23, 9 below μ=9.35; LPL=7.41 — process change sustained); `issues_needing_specs=2` (down from 3 — #432 closed by spec 660 PR #534 today); `open_prs=2`; `prs_merged=1` (PR #534, MR=1, signals_present); `trivial_fixes_without_pr=0`.
-- **staff-engineer** (n=27 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 9); `designs_in_progress=1` (spec 510); `backlog_awaiting_plan=0`; `backlog_awaiting_implementation=1` (spec 600 step 1a only — PR #528 CLEAN/7-of-7, awaiting human merge).
+- **product-manager** (n=49 PM backlog): `open_issues=6` (X-Rule 2 (below μ) 12 from 2026-04-23, 9 below μ=9.35; LPL=7.41 — process change sustained); `issues_needing_specs=2` (down from 3 — #432 closed by spec 0660 PR #534 today); `open_prs=2`; `prs_merged=1` (PR #534, MR=1, signals_present); `trivial_fixes_without_pr=0`.
+- **staff-engineer** (n=27 specs): `backlog_awaiting_design=0` (X-Rule 2 (below μ) 9); `designs_in_progress=1` (spec 0510); `backlog_awaiting_plan=0`; `backlog_awaiting_implementation=1` (spec 0600 step 1a only — PR #528 CLEAN/7-of-7, awaiting human merge).
 - **security-engineer** (n=15–16 audit): `open_vulnerabilities=1` ⚠️ (postcss CVE GHSA-qx2v-qp2m-jg93, PR #535 CLEAN); `audit_topics_covered_ever=7/8`; `days_since_topic_audit=2` (X-Rule 2 (below μ) 14, μ=3.44); `days_since_oldest_audit=25` (informal — 5 days margin to proposed 30d band).
 - **technical-writer** (n=15–16 documentation): `pages_reviewed=8` (today's `exp9-guides-review`); `accuracy_errors=8` (PR #536 +83/−215); `days_since_review=0`; `days_since_oldest_review=11` (oldest: `reference` at 2026-04-14, 3d margin to 14d ceiling); `wiki_summaries_fresh=6/6`; `coverage=8/8` saturated.
 - **release-engineer** (n=33–36 release): `open_prs_needing_rebase=0` (X-Rule 2 (below μ) 9); `formatting_regressions_fixed=0` (3 consecutive flat days since April 22 spike); `packages_with_unreleased_changes=0`; `ci_status_green=1` (X-Rule 2 (above μ) 34); `max_package_staleness_days=0`. PR #528: rebased CLEAN/7-of-7 since 2026-04-24T13:31Z.
@@ -30,7 +30,7 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 
 1. **Triage-first attractor confirmed across 5 cycles.** Exp 8 unhook re-test (SPEC_DUE: #432, fired April 24 in `spec-due-432` run) reproduced the same shape: spec authored ✅, SPEC_DUE cleared ✅, `specs_authored=1` at run time ✅, but **first-action gate VIOLATED ❌** (5th consecutive). Triage-first is structurally robust without harness-level intercept. Exp 10 (settings.json `UserPromptSubmit` hook) is the only remaining mechanism inside agent process.
 2. **PR #528 reclassified as type=feat → not PM-mergeable** per kata-product-pr Gate 2 (which restricts PM auto-merge to {`fix`, `bug`, `spec`}). PM corrected coach proposal in Q4. PR #528 routed to Exp 12 (#583) dossier as item 5 for human merge at April 30.
-3. **Multiple human gates in series** (PM): 5 items waiting on different human decisions (510 hold, 528 feat-merge, 560 plan, 660 STATUS, Exp 10 hook). Mitigation: PM Exp 12 (#583) approvals dossier batches all 5 for one human read on April 28.
+3. **Multiple human gates in series** (PM): 5 items waiting on different human decisions (510 hold, 528 feat-merge, 0560 plan, 660 STATUS, Exp 10 hook). Mitigation: PM Exp 12 (#583) approvals dossier batches all 5 for one human read on April 28.
 4. **Single-skill measurement coupling** (TW): predictions naming two metrics from different skills cannot resolve in a single run (skills don't share runs). Exp 9 (#582) prediction structurally untestable in original form. Mitigation: TW Exp 20 (#590) amends Exp 9 (#582) + adds checklist rule to `kata-session/SKILL.md` references.
 5. **Orchestration "No pending ask" race**: 4 of 5 agents (TW, SE, PM, Staff) hit "No pending ask to answer" in this session. Same shape as W17-day5-attempt-1 finding but at different layer (post PR #531 model-alias fix). Staff Exp 14 (#585) commits kata-trace pull on this run-id.
 
@@ -50,7 +50,7 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 | 14 | Staff | Orchestration "No pending ask" trace pull | April 28 findings |
 | 15 | SE | Coverage retirement proposal (`days_since_oldest_audit ≤ 30d`) | April 28T18:00Z |
 | 16 | SE | Dim #9 reframe proposal (`time_to_patch ≤ 1bd`) | April 28T18:00Z |
-| 17 | SE | Spec 560 ladder restoration | April 27 re-flag → April 30 verdict |
+| 17 | SE | Spec 0560 ladder restoration | April 27 re-flag → April 30 verdict |
 | 18 | TW | `reference` review (Exp 9 (#582) cycle 2) | April 26 preferred / April 27 fallback |
 | 19 | TW | Coverage retirement proposal (`days_since_oldest_review ≤ 14d`) | April 28 |
 | 20 | TW | Single-skill measurement coupling rule | Storyboard ✅; SKILL.md by April 30 |
@@ -58,9 +58,9 @@ ISO week 2026-W17 (Mon 2026-04-20 -> Sun 2026-04-26).
 | 22 | RE | release-sla second data point capture | Event-driven (next merge → publish) |
 
 **Carry-forward (verified, not closed):**
-- Spec 600 Steps 1b–4 (Staff) — implementation, May scope.
+- Spec 0600 Steps 1b–4 (Staff) — implementation, May scope.
 - Branch protection on direct-to-main human pushes (RE) — May obstacle.
-- Spec 560 plan approval (SE) — human gate, ladder active.
+- Spec 0560 plan approval (SE) — human gate, ladder active.
 
 ### Same-session deliverables
 
@@ -85,7 +85,7 @@ Coaching CSV appended (`storyboard-W17-day6`):
 - `obstacles_identified=5` (triage-first 5th cycle, PR #528 type-gating, multi-human-gates, single-skill coupling, no-pending-ask race).
 - `experiments_closed_in_session=2` (Exp 8 final, Exp 9 (#582) first cycle).
 - `experiments_proposed_in_session=12` (Exps 11–22).
-- `prs_merged_in_session=1` (PR #534 — spec 660 by PM run-39).
+- `prs_merged_in_session=1` (PR #534 — spec 0660 by PM run-39).
 - `obstacles_resolved=0` (transient — 5 new vs 0 closed; Exp 11 will close 1 same-session).
 
 ---
@@ -103,14 +103,14 @@ Coaching CSV appended (`storyboard-W17-day6`):
 ### Current condition (key numbers from metrics CSVs)
 
 - product-manager: open_issues=6 (X-Rule 2 (below μ) 9 pts, X-Rule 1 (below LPL) sustained; μ=9.49, LPL=7.47); issues_needing_specs=3 (was 4; #332 closed by Exp 8); open_prs=2 (#460 human hold + #528 vuln-scan failure)
-- staff-engineer: backlog_awaiting_design=0; designs_in_progress=1 (510); backlog_awaiting_plan=0; backlog_awaiting_implementation=1 (only spec 600 — 550/570/590/610/620 all plan_implemented)
+- staff-engineer: backlog_awaiting_design=0; designs_in_progress=1 (510); backlog_awaiting_plan=0; backlog_awaiting_implementation=1 (only spec 0600 — 0550/0570/0590/0610/0620 all plan_implemented)
 - security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (8/8 planned today); days_since_topic_audit=1 (first sufficient_data at n=15, X-Rule 2 (below μ) 12 pts); open_prs_dependabot=0 (batch #523–#526 cleared)
 - technical-writer: coverage=8/8 (saturated); days_since_review=1; days_since_oldest_review=13 (guides, time-critical); wiki_summaries_fresh=6/6
 - release-engineer: all zeros — open_prs_needing_rebase=0, formatting_regressions_fixed=0, packages_with_unreleased_changes=0 (deduped), max_staleness=0, ci_status_green=1; PR #528 UNSTABLE (vuln-scan rebase artifact — RE rebasing post-session)
 
 ### Obstacle addressed
 
-**SPEC_DUE first-action failure confirmed at 4 experiments.** Exp 8 adjudicated PARTIAL PASS: spec authored ✅ (spec 630, PR #510, issue #332 closed), SPEC_DUE cleared ✅, `specs_authored=1` ✅ — but triage ran before kata-spec ❌ (4th consecutive structural failure). Settings.json `UserPromptSubmit` hook (Exp 10) is the next and final mechanism to test — fires at harness level, before any skill or assessment protocol loads.
+**SPEC_DUE first-action failure confirmed at 4 experiments.** Exp 8 adjudicated PARTIAL PASS: spec authored ✅ (spec 0630, PR #510, issue #332 closed), SPEC_DUE cleared ✅, `specs_authored=1` ✅ — but triage ran before kata-spec ❌ (4th consecutive structural failure). Settings.json `UserPromptSubmit` hook (Exp 10) is the next and final mechanism to test — fires at harness level, before any skill or assessment protocol loads.
 
 ### Experiment status
 
@@ -120,7 +120,7 @@ Coaching CSV appended (`storyboard-W17-day6`):
 
 ### New flags this session
 
-1. **PR #528 vuln-scan**: rebase artifact — RE rebasing post-session, SE verifying after push. Staff-engineer continues spec 600 steps 1b–4 after CI clears.
+1. **PR #528 vuln-scan**: rebase artifact — RE rebasing post-session, SE verifying after push. Staff-engineer continues spec 0600 steps 1b–4 after CI clears.
 2. **Spec ID collision gap**: kata-spec SKILL.md needs `git log` dedup step (staff-engineer assigned, before next PM authoring run).
 3. **TW guides review**: time-critical — must land before April 30 (days_since_oldest_review=13).
 4. **SE n=15 milestone**: `days_since_topic_audit` crosses `sufficient_data` threshold this session (first SE metric with XmR limits).
@@ -311,7 +311,7 @@ Coaching CSV appended (kata-coaching-2026-04-24):
 - Trace category: CORRECT-PROCESS-UNDER-ENVIRONMENTAL-MISMATCH — release pipeline (turns 96–176) zero errors; both errors in peripheral operations
 - `backlog_awaiting_design`: signals_present (μ=0.5, UPL=1.51); spike Apr 16–18 peak=2 now resolved to 0
 - `designs_in_progress`: predictable (μ=1.53, UPL=3.36), latest=2
-- `backlog_awaiting_implementation`: 1 (spec 600 step 1a done, steps 1b–4 remain)
+- `backlog_awaiting_implementation`: 1 (spec 0600 step 1a done, steps 1b–4 remain)
 - All other metrics insufficient_data (XmR baseline still building)
 
 ### Obstacle addressed
@@ -353,7 +353,7 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 ### Current condition (key numbers from metrics CSVs)
 
 - product-manager: open_issues=7 (**first-ever `X-Rule 1 (below LPL)`**, LPL=7.71 — process change confirmed; Experiment 7 sprint caused the shift); issues_needing_specs=4; open_prs=1 (#460 human hold)
-- staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (550, 570, 590 — highest ever)
+- staff-engineer: backlog_awaiting_design=0 (design queue empty — first time this month); designs_in_progress=1 (510); backlog_awaiting_plan=1 (600); backlog_awaiting_implementation=3 (0550, 0570, 590 — highest ever)
 - security-engineer: open_vulnerabilities=0; audit_topics_covered_ever=7/8 (app-security-libraries CLEAN, April 23); days_since_topic_audit=0; CVE-2026-41650 patched (PR #493); timing-safe HMAC fix (PR #494)
 - technical-writer: coverage=8/8 (saturated); days_since_review=0; days_since_oldest_review=12 (guides, new metric); wiki_summaries_fresh=6/6; PR #495 merged (4 accuracy errors in getting-started)
 - release-engineer: packages_with_unreleased_changes=0 (librpc@v0.1.94 released — security patch, 85.6 min SLA); open_prs_needing_rebase=1 (#460); formatting_regressions_fixed=1; April 22 spike=13 (confirmed special cause: dickolsson direct-to-main after PR #471 merged; human half unguarded)
@@ -375,17 +375,17 @@ Coaching CSV appended (kata-coaching-2026-04-24-staff-engineer):
 ### Session actions by agents
 
 - **product-manager**: Experiment 7 confirmed (open_issues=7, X-Rule 1 (below LPL)). PR #498 opened (justfile config-reset fix). SPEC_DUE: #332 written to wiki. Exp 6 closed. 
-- **staff-engineer**: spec 600 plan PR #497 opened (delivered 90% commitment). spec 550 implementation committed for April 24 (85% confidence). #438 fix committed April 24 (80% confidence). Dim 11 clarified: implementation not yet started.
-- **security-engineer**: app-security-libraries audit CLEAN (7/8 coverage). Spec 560 plan security review cleared — 3 implementation requirements delivered. CVE-2026-41650 (PR #493) and timing-safe HMAC (PR #494) confirmed as direct audit→finding→fix pipeline. Experiment pre-registration discipline self-corrected.
-- **technical-writer**: Guides review unblocked by PM product decision on spec 420 stages vocab (remove entirely). Coverage metric retirement formally proposed (→ days_since_oldest_review ≤ 30 days for May). PR #495 confirmed merged at 06:44Z.
+- **staff-engineer**: spec 0600 plan PR #497 opened (delivered 90% commitment). spec 0550 implementation committed for April 24 (85% confidence). #438 fix committed April 24 (80% confidence). Dim 11 clarified: implementation not yet started.
+- **security-engineer**: app-security-libraries audit CLEAN (7/8 coverage). Spec 0560 plan security review cleared — 3 implementation requirements delivered. CVE-2026-41650 (PR #493) and timing-safe HMAC (PR #494) confirmed as direct audit→finding→fix pipeline. Experiment pre-registration discipline self-corrected.
+- **technical-writer**: Guides review unblocked by PM product decision on spec 0420 stages vocab (remove entirely). Coverage metric retirement formally proposed (→ days_since_oldest_review ≤ 30 days for May). PR #495 confirmed merged at 06:44Z.
 - **release-engineer**: librpc@v0.1.94 published (security patch, Dim 10 restored). April 22 formatting spike (13) root-caused: dickolsson direct-to-main after PR #471 merged — PR #471 covers agents only, human half requires branch protection. Release SLA CSV created (first data point: 85.6 min, librpc). PR #460 reframed: active human hold, not stuck.
 
 ### New flags raised
 
 1. **Human direct-to-main gap**: PR #471 (agent exit gate) was live when April 22 spike occurred. Human pushes bypass it. Branch protection required — May discussion with dickolsson.
-2. **Implementation backlog at 3**: 550, 570, 590 all at `plan approved`. Staff implementation sprint is the countermeasure. Highest ever.
-3. **Spec 560 human plan approval**: SE gate cleared; awaiting dickolsson approval of `plan draft`.
-4. **PR #460 active hold**: dickolsson reconsidering spec 510 worktree isolation. Not a blocker; RE maintains rebase-and-green posture.
+2. **Implementation backlog at 3**: 0550, 0570, 590 all at `plan approved`. Staff implementation sprint is the countermeasure. Highest ever.
+3. **Spec 0560 human plan approval**: SE gate cleared; awaiting dickolsson approval of `plan draft`.
+4. **PR #460 active hold**: dickolsson reconsidering spec 0510 worktree isolation. Not a blocker; RE maintains rebase-and-green posture.
 5. **SE experiment discipline**: pre-registration before running (not retroactive) — self-corrected; noted for May.
 
 ### Metrics recorded
@@ -413,7 +413,7 @@ Coaching CSV appended (storyboard-W17-day4):
 - product-manager: open_issues=11 (inside range; μ=10.17, UPL=12.52, LPL=7.82;
   target ≤7 is below LPL — requires process change; Experiment 7 path: 4 agent-reachable closures)
 - staff-engineer: backlog_awaiting_design=1 (n=16, sufficient_data, μ=0.63,
-  UPL=1.55; Apr 16–18 burst resolved), backlog_awaiting_plan=2 (560+590),
+  UPL=1.55; Apr 16–18 burst resolved), backlog_awaiting_plan=2 (0560+0590),
   backlog_awaiting_implementation=1 (550)
 - security-engineer: open_vulnerabilities=0, audit_topics_covered_ever=5/8
   (cicd-pipeline PR #481 merged today), days_since_topic_audit=0
@@ -451,10 +451,10 @@ when ready. Expected: open_issues=8 after PM's run, 7 after #438 merges (April 2
   #477 #478 #438 sequence confirmed). PR #484 reviewed and merged. Verified librc is
   in-repo at `libraries/librc/`. Q4: issue closure sprint April 23.
 - **staff-engineer**: Root-caused #438 (manager.js lines 298-301, post-add PID
-  check). Confirmed spec pipeline: implement 550 today, design 570 next session,
-  plan 560+590, then fix #438. PR #460 (spec 510) is human-gate only.
+  check). Confirmed spec pipeline: implement 0550 today, design 0570 next session,
+  plan 0560+0590, then fix #438. PR #460 (spec 0510) is human-gate only.
 - **security-engineer**: Completed cicd-pipeline audit (PR #481 merged, 5/8 topics).
-  Spec 560 at design_approved — staff-engineer proceeds to plan. Trust-boundary
+  Spec 0560 at design_approved — staff-engineer proceeds to plan. Trust-boundary
   scoping for app-security-services done pre-audit (MCP is external entry point).
   Q4: app-security-services audit April 23.
 - **technical-writer**: PR #484 authored and merged (agent profile path fix, 6
@@ -469,7 +469,7 @@ when ready. Expected: open_issues=8 after PM's run, 7 after #438 merges (April 2
 
 ### New flags raised
 
-1. **Spec 590 governance** (carried from Apr 21): direct-to-main bypass confirmed
+1. **Spec 0590 governance** (carried from Apr 21): direct-to-main bypass confirmed
    (commit `8e3ffb21`). PR #471 adds push+PR exit gate to agent skills. Human ruling
    pending on PM gate scope (fix/bug/docs only vs. all spec-pipeline artifacts).
 2. **Coverage saturation** (April 30 / May): TW and SE independently propose

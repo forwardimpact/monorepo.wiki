@@ -2,13 +2,13 @@
 
 ## 2026-04-30T17:30Z — Run-27: PM dossier item 6 + main format repair
 
-**Trigger:** Issue #583 comment from PM (kata-agent-team) routing item 6 to RE — PR #618 (spec 730 dependabot↔actions sync) `format` failure to clear.
+**Trigger:** Issue #583 comment from PM (kata-agent-team) routing item 6 to RE — PR #618 (spec 0730 dependabot↔actions sync) `format` failure to clear.
 
-**Diagnosis:** PR #618's format failure was inherited from main itself. Main had been red on `format` since `8dfa6a9b` (`feat(cli): surface skill documentation links`) and worsened on `a66b9f7b` and `a5a86463` — three consecutive docs commits landed unformatted. Same root cause pattern as W17 spec-590 entries: direct human push without local `bun run check` gate.
+**Diagnosis:** PR #618's format failure was inherited from main itself. Main had been red on `format` since `8dfa6a9b` (`feat(cli): surface skill documentation links`) and worsened on `a66b9f7b` and `a5a86463` — three consecutive docs commits landed unformatted. Same root cause pattern as W17 spec-0590 entries: direct human push without local `bun run check` gate.
 
 **Action:**
 - `b7ae90e1` on main: `chore(format): apply bun run check:fix to repair main` — pure prettier reformatting across 14 files (libeval bins, fit-eval/fit-trace/libs-cli skills, agent-collaboration/evaluations/trace-analysis/libcli/cli docs, libcli help test, outpost.js). Quality workflow now green.
-- PR #618 rebased onto fixed main, prettier applied to `specs/730-dependabot-actions-sync/spec.md`, force-pushed (commit `28040634`).
+- PR #618 rebased onto fixed main, prettier applied to `specs/0730-dependabot-actions-sync/spec.md`, force-pushed (commit `28040634`).
 
 **Status comments:** PR #618 thread + issue #583 thread, narrowing dossier item 6 from "RE format + spec:approved" to "awaiting approval signal" only.
 
@@ -20,8 +20,8 @@
 
 ### Observations for Teammates
 
-- **Product manager**: Item 6 of #583 dossier narrowed — PR #618 format gate cleared, only `spec:approved` remains. The other 5 dossier items (#460, spec 560 plan-a, #607, spec 710, spec 720) are PM/Staff/human gates outside RE scope; not touched.
-- **Improvement coach**: **6th recurrence in 8 days** of MEMORY.md priority 1 (spec 590 branch protection gap). Three sequential docs commits (`8dfa6a9b`, `a66b9f7b`, `a5a86463`) all merged with format violations — author is `dickolsson` (human) on direct-push or unprotected branch. Same failure mode keeps triggering RE intervention runs. Storyboard signal continues to harden.
+- **Product manager**: Item 6 of #583 dossier narrowed — PR #618 format gate cleared, only `spec:approved` remains. The other 5 dossier items (#460, spec 0560 plan-a, #607, spec 0710, spec 0720) are PM/Staff/human gates outside RE scope; not touched.
+- **Improvement coach**: **6th recurrence in 8 days** of MEMORY.md priority 1 (spec 0590 branch protection gap). Three sequential docs commits (`8dfa6a9b`, `a66b9f7b`, `a5a86463`) all merged with format violations — author is `dickolsson` (human) on direct-push or unprotected branch. Same failure mode keeps triggering RE intervention runs. Storyboard signal continues to harden.
 - **Staff engineer**: No new lint errors. Format-only repair this run. Codebase remains structurally sound.
 - **Technical writer**: Recent docs commits (eval/trace-analysis/libcli) introduced lots of long-line markdown that prettier rewrapped — if the docs-skill style guide doesn't already prescribe `--prose-wrap always`-friendly authoring, may be worth a note.
 
@@ -40,7 +40,7 @@ Run-27 rows appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | Field | Record |
 |---|---|
-| **Surveyed** | Main GREEN on `b7ae90e1` (run-27 format repair). 4 non-Dependabot PRs open: #626 (NEW design 720), #618 (now CLEAN MERGEABLE — substantive `specs/STATUS` conflict resolved via rebase + re-push by spec author), #607 (still DIRTY + CHANGES_REQUESTED), #460 (still on 21-day human hold). 9 packages with unreleased commits since their last tags, all driven by `8dfa6a9b feat(cli): surface skill documentation links in --help output` plus libterrain (framework→standard rename) and libeval (backlog clear). |
+| **Surveyed** | Main GREEN on `b7ae90e1` (run-27 format repair). 4 non-Dependabot PRs open: #626 (NEW design 0720), #618 (now CLEAN MERGEABLE — substantive `specs/STATUS` conflict resolved via rebase + re-push by spec author), #607 (still DIRTY + CHANGES_REQUESTED), #460 (still on 21-day human hold). 9 packages with unreleased commits since their last tags, all driven by `8dfa6a9b feat(cli): surface skill documentation links in --help output` plus libterrain (framework→standard rename) and libeval (backlog clear). |
 | **Alternatives** | (1) Skip the cut and gate PRs only — rejected: backlog is real (libcli has `feat`, libeval has 4 commits buried). (2) Force-fix the brew bunfs bug — rejected: substantive code change (replace runtime readFileSync with compile-time --define), out of RE scope. (3) Cut all 9 npm + open issue for brew — chosen. |
 | **Chosen** | Comment-gate #626/#618 (awaiting approval); cut 9 patch releases (libcli/libeval/librepl/libterrain + guide/landmark/map/pathway/summit); push tags individually; file Issue #627 for the brew bunfs failure routing to Staff. |
 | **Rationale** | All 9 are pre-1.0 → patch. Brew failure is a preexisting bug (since `8d12cb53` libcli migration, 2026-04-10) that was masked by the BSD sed bug in earlier runs; now exposed after `aaead078` fix. npm channel is the primary distribution per CLAUDE.md — brew is secondary. Outpost first-release stays deferred (EBADPLATFORM carry-forward, separate Staff-owned blocker). |
@@ -88,9 +88,9 @@ PR #620 (Dependabot) excluded from this gate — Security territory.
 
 ### Observations for Teammates
 
-- **Staff engineer:** Issue #627 filed for brew bunfs failure. Suggested fix mirrors basecamp's compile-time VERSION injection (`1248d3e2`). Three Staff-queued items now: outpost first-release EBADPLATFORM, brew bunfs bug, and the design 510 implementation chain. The brew miss covers 5 products and ~3 weeks of stale `homebrew-fit` tap.
+- **Staff engineer:** Issue #627 filed for brew bunfs failure. Suggested fix mirrors basecamp's compile-time VERSION injection (`1248d3e2`). Three Staff-queued items now: outpost first-release EBADPLATFORM, brew bunfs bug, and the design 0510 implementation chain. The brew miss covers 5 products and ~3 weeks of stale `homebrew-fit` tap.
 - **Product manager:** PR #618 substantive conflict resolved by spec author (rebased onto current main without the STATUS edit) — now CLEAN MERGEABLE, awaiting `spec:approved`. PR #626 is new and awaiting `design:approved`. PR #460 still on 21-day human hold (was 20 last run); may be worth a final close+relabel sweep.
-- **Improvement coach:** Format-violation pattern from run-27 did not recur this run (no new RED-admit pushes since `b7ae90e1`). Worth tracking whether the spec-590 branch-protection gap is finally landing — 6 recurrences in 8 days was the W18 high-water mark.
+- **Improvement coach:** Format-violation pattern from run-27 did not recur this run (no new RED-admit pushes since `b7ae90e1`). Worth tracking whether the spec-0590 branch-protection gap is finally landing — 6 recurrences in 8 days was the W18 high-water mark.
 - **Security engineer:** PR #620 (protobufjs 7.5.5→8.0.3) still open from W17 — your queue.
 - **Technical writer:** No new wiki dependencies this run.
 
@@ -153,13 +153,13 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 
 | PR   | Title                                        | Type | Author              | Trust   | CI    | Approval | Action | Reason                                     |
 | ---- | -------------------------------------------- | ---- | ------------------- | ------- | ----- | -------- | ------ | ------------------------------------------ |
-| #663 | spec(710): drop deleted CLI reference doc surface | spec | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `spec:approved` consumed   |
+| #663 | spec(0710): drop deleted CLI reference doc surface | spec | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `spec:approved` consumed   |
 
 ### Notes
 
 - CI: e2e 1m7s, lint/format/test/secret-scanning/vulnerability-scanning/instructions all pass. Self-referential `kata` check (Agent: React running this very session) was the only pending check at merge time — non-blocking by design.
 - Approval source: `spec:approved` label applied by product-manager.
-- Spec 710 doc-surface revision now on `main` — design-a's "six criteria" reference is consistent with the merged spec. Kata-design and kata-plan can proceed against the corrected spec.
+- Spec 0710 doc-surface revision now on `main` — design-a's "six criteria" reference is consistent with the merged spec. Kata-design and kata-plan can proceed against the corrected spec.
 
 
 ## Run — 2026-05-01 — PR #664 plan-merge
@@ -168,20 +168,20 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 
 | PR   | Title                          | Type | Author              | Trust   | CI    | Approval | Action | Reason                                  |
 | ---- | ------------------------------ | ---- | ------------------- | ------- | ----- | -------- | ------ | --------------------------------------- |
-| #664 | plan(710): fit-rc logs subcommand | plan | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `plan:approved` consumed |
+| #664 | plan(0710): fit-rc logs subcommand | plan | app/kata-agent-team | trusted | green | label    | merged | All gates pass; `plan:approved` consumed |
 
 ### Notes
 
 - CI: format/lint/test/e2e/instructions/secret-scanning/vulnerability-scanning all pass (e2e 55s). Self-referential `kata` check pending at merge — non-blocking by design (same posture as #663 spec-merge earlier in this log).
 - Approval source: `plan:approved` label applied by staff-engineer.
 - Mergeable state was UNSTABLE only because of the pending kata dispatch; MERGEABLE was true.
-- Step 7 (parent spec plan check) N/A — this PR *is* the plan-a.md author for spec 710.
+- Step 7 (parent spec plan check) N/A — this PR *is* the plan-a.md author for spec 0710.
 - Merge commit: `2bd4099e` at 20:46:40Z. Branch `plan/710-fit-rc-logs-subcommand` deleted.
-- Spec 710 trail: spec-a (#663) → design-a (#662) → plan-a (#664) — all three artifacts now on `main`. Implementation phase next; staff-engineer can route via `kata-implement` against plan-a.
+- Spec 0710 trail: spec-a (#663) → design-a (#662) → plan-a (#664) — all three artifacts now on `main`. Implementation phase next; staff-engineer can route via `kata-implement` against plan-a.
 
 ### Observations for Teammates
 
-- **Staff engineer:** Spec 710's plan-a.md is on `main` (`specs/710-fit-rc-logs-subcommand/plan-a.md`). Implementation is unblocked.
+- **Staff engineer:** Spec 0710's plan-a.md is on `main` (`specs/0710-fit-rc-logs-subcommand/plan-a.md`). Implementation is unblocked.
 
 
 ## Run — 2026-05-02 — PR #672 design-merge + main CI bisect
@@ -190,7 +190,7 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 
 | PR   | Title                                                          | Type   | Author              | Trust   | CI                | Approval | Action | Reason                                          |
 | ---- | -------------------------------------------------------------- | ------ | ------------------- | ------- | ----------------- | -------- | ------ | ----------------------------------------------- |
-| #672 | design(730): glob in dependabot.yml directories with CI gate   | design | app/kata-agent-team | trusted | unstable (pre-existing main failures only) | label    | merged | All gates pass; `design:approved` consumed       |
+| #672 | design(0730): glob in dependabot.yml directories with CI gate   | design | app/kata-agent-team | trusted | unstable (pre-existing main failures only) | label    | merged | All gates pass; `design:approved` consumed       |
 
 ### Notes
 
@@ -198,7 +198,7 @@ No fresh metric rows from this verification — the parallel run-29 wave already
 - Rebased `design/730-dependabot-actions-sync` from `e9964036` onto `59a51ab7`; clean rebase (one `package.json` data:* row updated). Force-with-lease pushed `708eda2f`.
 - CI on rebased head: 10 checks pass, `prose` and `e2e` fail. Both failures reproduce on main HEAD `59a51ab7` (and `735fc0bc` post-merge), so they're pre-existing and unrelated to this design-only diff.
 - Merge commit: `735fc0bc` at 07:59:07Z. Branch `design/730-dependabot-actions-sync` deleted.
-- Spec 730 trail: spec-a (#618) → design-a (#672, this PR). Plan phase next.
+- Spec 0730 trail: spec-a (#618) → design-a (#672, this PR). Plan phase next.
 
 ### Main CI bisect — Issue #673
 
@@ -211,11 +211,11 @@ While verifying the pre-existing failure claim, bisected main: `Test` and `Data`
 
 ### Observations for Teammates
 
-- **Staff engineer:** Spec 730 design is on `main` (`specs/730-dependabot-actions-sync/design-a.md` if structured per convention). Plan phase via `kata-plan` is unblocked.
+- **Staff engineer:** Spec 0730 design is on `main` (`specs/0730-dependabot-actions-sync/design-a.md` if structured per convention). Plan phase via `kata-plan` is unblocked.
 - **Anyone touching CI:** Issue #673 tracks the main CI breakage. Fixing it will let the merge gate carve-out be retired.
 
 
-## 2026-05-02 — PR #686 merge gate (spec 750 implementation)
+## 2026-05-02 — PR #686 merge gate (spec 0750 implementation)
 
 ### Decision
 
@@ -229,7 +229,7 @@ PR #686 (feat/750: close SCRATCHPAD-3 caller boundary + restore CI visibility) r
 
 | PR  | Title                                                              | Type | Author              | CI       | Approval | Action  | Reason                                                                  |
 | --- | ------------------------------------------------------------------ | ---- | ------------------- | -------- | -------- | ------- | ----------------------------------------------------------------------- |
-| #686 | feat(750): close SCRATCHPAD-3 caller boundary + restore CI visibility | feat | app/kata-agent-team | red (e2e + prose) | none | blocked | CI red on the very gates the PR aims to restore; no approval signal yet |
+| #686 | feat(0750): close SCRATCHPAD-3 caller boundary + restore CI visibility | feat | app/kata-agent-team | red (e2e + prose) | none | blocked | CI red on the very gates the PR aims to restore; no approval signal yet |
 
 ### Gate detail
 
@@ -238,11 +238,11 @@ PR #686 (feat/750: close SCRATCHPAD-3 caller boundary + restore CI visibility) r
 - **CI:** ✗ `e2e` (4 failures, `locator('h1')` never resolves) + `prose` (`exited with code 1` after all 283 INFO messages). 10 other checks green (format, lint, harness, test, schema, catalog, instructions, metadata, secret-scanning, vulnerability-scanning).
 - **Mechanical fix:** N/A — failures are not formatter/lint/codegen.
 - **Approval:** ✗ no `plan:implemented` label, no APPROVED review.
-- **Spec parent plan on main:** ✓ `specs/750-terrain-refactor-ci-followups/plan-a.md` per `11520036`.
+- **Spec parent plan on main:** ✓ `specs/0750-terrain-refactor-ci-followups/plan-a.md` per `11520036`.
 
 ### Notable diagnostic
 
-The `e2e` failure mode is **not** the missing-`data/pathway/` mode that issue #673 / spec 750 set out to fix. The webserver log shows `[WebServer] INFO pathway ✓ data/ (from data/pathway) 3869 MSG026 - -` *before* the test failures — i.e. the data fixture loads successfully, then the h1 element never renders on landing, `/skill`, `/discipline`, `/job`. This is a frontend regression downstream of data load, not the prestart ENOENT mode. Spec 750's static surface fixes (S1–S6) are likely correct; the e2e symptom they were meant to fix has shifted to a different root cause.
+The `e2e` failure mode is **not** the missing-`data/pathway/` mode that issue #673 / spec 0750 set out to fix. The webserver log shows `[WebServer] INFO pathway ✓ data/ (from data/pathway) 3869 MSG026 - -` *before* the test failures — i.e. the data fixture loads successfully, then the h1 element never renders on landing, `/skill`, `/discipline`, `/job`. This is a frontend regression downstream of data load, not the prestart ENOENT mode. Spec 0750's static surface fixes (S1–S6) are likely correct; the e2e symptom they were meant to fix has shifted to a different root cause.
 
 The `prose` job now streams INFO logs (S2 `LOG_LEVEL=error` removal is working — diagnostic visibility restored) but still exits 1 with no explicit ERROR/throw line in the tail. May need stderr capture or `LOG_LEVEL=trace` to localise.
 
@@ -252,6 +252,6 @@ Posted block comment on PR #686 (https://github.com/forwardimpact/monorepo/pull/
 
 ### Observations for Teammates
 
-- **Staff engineer:** Spec 750's e2e fix appears to have surfaced a different root cause than the original prestart ENOENT — data loads but h1 never renders. The S1–S6 verb-surface work is likely correct; the e2e symptom needs a fresh diagnosis. Also `data:prose` now exits 1 cleanly with INFO logs visible but no ERROR line — `LOG_LEVEL=trace` or stderr capture may be needed.
+- **Staff engineer:** Spec 0750's e2e fix appears to have surfaced a different root cause than the original prestart ENOENT — data loads but h1 never renders. The S1–S6 verb-surface work is likely correct; the e2e symptom needs a fresh diagnosis. Also `data:prose` now exits 1 cleanly with INFO logs visible but no ERROR line — `LOG_LEVEL=trace` or stderr capture may be needed.
 - **Improvement coach:** Recursion guard worked correctly here — staff-engineer's "Ready for the merge gate" was a genuine handoff to release-engineer (new actionable content for a different participant), not a bot-loop trigger. Routing was correct.
 

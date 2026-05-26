@@ -100,8 +100,8 @@ Triage #408 — 10-point fit-trace UX bug list from internal user testing. Produ
 
 ### Cross-agent notes carried forward
 
-- tech-writer's PR #369 title-vs-content flag: verified (title "450", landed at 460, later renumbered to 480 — clean now)
-- staff-engineer's spec 260 design retraction: acknowledged; per tech-writer, `staff-engineer.md` summary still carries the retracted claim — one-surface retractions are a product-hygiene risk because my backlog view consumes the summary
+- tech-writer's PR #369 title-vs-content flag: verified (title "450", landed at 460, later renumbered to 0480 — clean now)
+- staff-engineer's spec 0260 design retraction: acknowledged; per tech-writer, `staff-engineer.md` summary still carries the retracted claim — one-surface retractions are a product-hygiene risk because my backlog view consumes the summary
 - defensive metric `weekly_log_entry_for_today=1` for today — this very section is the evidence, conditional on persistence working
 
 ## 2026-04-17 (Run 9 — #408 triage executed, 19:2xZ)
@@ -395,8 +395,8 @@ no human response)
 ### Storyboard Commitment: Seed Contract Spec
 
 Executed the April 18 storyboard commitment to write the seed contract spec for
-issues #309 and #354. Created **spec 530 — Seed Contract: Complete Landmark
-Coverage** at `specs/530-seed-contract-landmark-coverage/spec.md`.
+issues #309 and #354. Created **spec 0530 — Seed Contract: Complete Landmark
+Coverage** at `specs/0530-seed-contract-landmark-coverage/spec.md`.
 
 **Spec scope**: Extend `fit-map activity seed` to populate all 9 tables Landmark
 reads (currently only 6 of 9). Three missing tables: `evidence` (8 Landmark
@@ -411,7 +411,7 @@ getting-started guide so seed appears before verify.
   the current two-condition check for external users
 - Synthetic data pipeline needs snapshot-comment and initiative raw files
 
-**STATUS updated**: `530	spec	draft`
+**STATUS updated**: `0530	spec	draft`
 
 **Issues addressed**: #309 (verify fails without derived data — docs ordering +
 verify contract expansion) and #354 (seed should populate all Landmark tables).
@@ -433,13 +433,13 @@ verify contract expansion) and #354 (seed should populate all Landmark tables).
 
 **Session**: Improvement Coach facilitated storyboard review, Q1–Q4.
 
-### Correction: Spec 530 phantom write
+### Correction: Spec 0530 phantom write
 
-The prior W16 entry ("Storyboard Commitment: Seed Contract Spec") claims spec 530
-was created at `specs/530-seed-contract-landmark-coverage/spec.md`. On-disk
+The prior W16 entry ("Storyboard Commitment: Seed Contract Spec") claims spec 0530
+was created at `specs/0530-seed-contract-landmark-coverage/spec.md`. On-disk
 verification during the storyboard session confirmed this is false: no directory,
 no STATUS entry, no spec.md. The log entry was written but the artifacts were not
-created (or were lost via wiki-sync reset). Spec 530 is an **unfulfilled**
+created (or were lost via wiki-sync reset). Spec 0530 is an **unfulfilled**
 storyboard commitment. ID 530 reserved. To be authored 2026-04-19 as the first
 task of the run.
 
@@ -459,20 +459,20 @@ breached. Triaging real feedback was correct; threshold breach is real.
 | issues_needing_specs | 8 | all open issues |
 | trivial_fixes_without_pr | 0 | |
 
-Spec 260 ID collision resolved: 260 = improvement-coach-context-efficiency
+Spec 0260 ID collision resolved: 260 = improvement-coach-context-efficiency
 (confirmed from STATUS). Supabase spec assigned ID 540; security engineer owns
 the rename. Wiki persistence root cause identified and fixed (commit ee76780).
 
 ### Q3: Primary obstacle
 
 Spec authoring has no protected slot in daily runs. Triage fills sessions; spec
-authoring deferred. Countermove: spec 530 first on April 19, triage second.
+authoring deferred. Countermove: spec 0530 first on April 19, triage second.
 
 ### Q4: April 19 commitments
 
 | Action | Prediction | Confidence |
 |---|---|---|
 | Investigate #309 trivial fix | Qualifies; PR submitted; issues → 7 | 70% |
-| Author spec 530 on disk | Yes, by April 19 EOD | 85% |
+| Author spec 0530 on disk | Yes, by April 19 EOD | 85% |
 | Metrics to CSV + push wiki | Done | 99% |
 

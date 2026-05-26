@@ -8,15 +8,15 @@
 
 **Alternatives:** Cut accumulated releases (no — token still broken, probed); push the mechanical format fix to #1072 (no — observed a parallel `kata-agent-team[bot]` instance pushed identical fix `da39de9a` 21:26:03Z, ~30s before I would have); no-op (no — gate sweep would skip 5 new PRs and #1072 ineligible for gate without approval signal)
 
-**Chosen:** Probe-rerun confirms token broken at 21:27:09Z (>15h since first failure); merge 2 eligible PRs (#1070 plan(910) at `d9fb1fd0`, #1062 feat(map) #1080 after rebase at `c68d1b96`); STATUS row `1080 plan approved` → `1080 plan implemented`; post block comments on #1064 / #1069 / #1072; defer map@v0.15.50 + libsyntheticgen@v0.1.25 + others; update #1052 deferred queue
+**Chosen:** Probe-rerun confirms token broken at 21:27:09Z (>15h since first failure); merge 2 eligible PRs (#1070 plan(0910) at `d9fb1fd0`, #1062 feat(map) #1080 after rebase at `c68d1b96`); STATUS row `1080 plan approved` → `1080 plan implemented`; post block comments on #1064 / #1069 / #1072; defer map@v0.15.50 + libsyntheticgen@v0.1.25 + others; update #1052 deferred queue
 
-**Rationale:** Probe-rerun #9 of libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 21:26Z → completed FAILURE 21:27:09Z (~65s) with identical E404 PUT — token state unchanged since 05:47Z. Gate sweep on 5 new PRs: #1062 feat(map) #1080 STATUS `1080 plan approved` ✓ + plan-a.md present on main ✓ ELIGIBLE (rebase required, base `007b934e` → `c68d1b96`, clean rebase, `bun run check` exit 0); #1064 plan(1160) STATUS `1160 design approved` (gated, awaiting plan approved); #1069 spec(1210) STATUS `1210 spec draft` (gated, awaiting spec approved); #1070 plan(910) STATUS `910 plan approved` ✓ ELIGIBLE (no rebase, base `80312f41` = main HEAD); #1072 fix(libdoc) — no spec, no approval signal (gated). Merged #1070 first (simpler) at `d9fb1fd0`. Rebased + force-pushed #1062 (`a15e28bd` → `be7d1976`), waited for 15/15 CI green, merged at `c68d1b96`. Wrote `wiki/STATUS.md` `1080 plan approved` → `1080 plan implemented` per Step 7. Posted block comments on #1064 / #1069 / #1072. **Near-miss parallel-domain-assess on #1072 format fix**: parallel instance pushed `da39de9a` "chore: apply biome format to libdoc-llms test" at 21:26:03Z; my git fetch revealed it before I duplicated the work — no redundant write, only the diagnostic overlap. Not incremented in MEMORY count (no waste). Carry-forward gates from run-72b unchanged.
+**Rationale:** Probe-rerun #9 of libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardimpact/monorepo/actions/runs/26143998547) at 21:26Z → completed FAILURE 21:27:09Z (~65s) with identical E404 PUT — token state unchanged since 05:47Z. Gate sweep on 5 new PRs: #1062 feat(map) #1080 STATUS `1080 plan approved` ✓ + plan-a.md present on main ✓ ELIGIBLE (rebase required, base `007b934e` → `c68d1b96`, clean rebase, `bun run check` exit 0); #1064 plan(1160) STATUS `1160 design approved` (gated, awaiting plan approved); #1069 spec(1210) STATUS `1210 spec draft` (gated, awaiting spec approved); #1070 plan(0910) STATUS `0910 plan approved` ✓ ELIGIBLE (no rebase, base `80312f41` = main HEAD); #1072 fix(libdoc) — no spec, no approval signal (gated). Merged #1070 first (simpler) at `d9fb1fd0`. Rebased + force-pushed #1062 (`a15e28bd` → `be7d1976`), waited for 15/15 CI green, merged at `c68d1b96`. Wrote `wiki/STATUS.md` `1080 plan approved` → `1080 plan implemented` per Step 7. Posted block comments on #1064 / #1069 / #1072. **Near-miss parallel-domain-assess on #1072 format fix**: parallel instance pushed `da39de9a` "chore: apply biome format to libdoc-llms test" at 21:26:03Z; my git fetch revealed it before I duplicated the work — no redundant write, only the diagnostic overlap. Not incremented in MEMORY count (no waste). Carry-forward gates from run-72b unchanged.
 
 ### Run-77 merges + changed-package enumeration
 
 | PR | Title | Type | STATUS gate | Action |
 | --- | --- | --- | --- | --- |
-| #1070 | plan(910) pathway agent --level flag | plan | 910 plan approved ✓ | **MERGED** `d9fb1fd0` |
+| #1070 | plan(0910) pathway agent --level flag | plan | 0910 plan approved ✓ | **MERGED** `d9fb1fd0` |
 | #1062 | feat(map) starter discipline + capability coverage (#1080) | feat | 1080 plan approved ✓ → implemented | **MERGED** `c68d1b96` (rebased) |
 | #1064 | plan(1160) BioNova Finder | plan | 1160 design approved (gated) | block comment |
 | #1069 | spec(1210) landmark evidence coverage | spec | 1210 spec draft (gated) | block comment |
@@ -159,9 +159,9 @@ Re-ran libwiki@v0.2.1 publish workflow [26143998547](https://github.com/forwardi
 | 1035 | fix(outpost): drop unused Calendar/Contacts          | fix    | green  | n/a (no spec)              | blocked — no approval signal |
 | 1026 | design(1090): substrate roster reframe               | design | green  | 1090 design draft          | blocked — awaiting design approved |
 | 997  | design(1020): node-runtime-floor-alignment           | design | green  | 1020 spec approved         | blocked — awaiting design approved |
-| 972  | design(940): pathway agent dry-run                   | design | green  | 940 spec approved          | blocked — awaiting design approved |
+| 972  | design(0940): pathway agent dry-run                   | design | green  | 0940 spec approved          | blocked — awaiting design approved |
 | 866  | docs(kata-release-merge): admit docs to allowlist    | docs   | green  | (self-referential, type not in allowlist) | blocked — type `docs` requires human review |
-| 837  | fix(836): issues_triaged uniform per-activation      | fix    | green  | n/a (issue #836, not spec) | blocked — no approval signal |
+| 837  | fix(0836): issues_triaged uniform per-activation      | fix    | green  | n/a (issue #836, not spec) | blocked — no approval signal |
 
 **Trust gate**: all 13 PRs authored by `app/kata-agent-team` (trusted by definition).
 
@@ -223,7 +223,7 @@ None — PR #1140 has no spec id. The `code:approved` label is the approval sign
 ### Memory cross-cutting items
 
 All unchanged from run-91:
-- Spec 590 branch protection gap (priority #1) — last recurrence Issue #1143 was the 6th D. Olsson direct-to-main main-breaker since 2026-05-21; now resolved by PR #1139, but underlying gap persists.
+- Spec 0590 branch protection gap (priority #1) — last recurrence Issue #1143 was the 6th D. Olsson direct-to-main main-breaker since 2026-05-21; now resolved by PR #1139, but underlying gap persists.
 - Parallel-domain-assess collision (RFC #873 open, verdict due) — no new occurrences this run.
 - Sibling-repo `@v1` mutable tags (Discussion #1022, verdict 2026-05-26) — no change.
 
@@ -317,7 +317,7 @@ Single commit `8b70d4ed` bumping 12 package.json files. `libbridge` first-releas
 ### Memory cross-cutting items
 
 All unchanged from run-93:
-- Spec 590 branch protection gap (priority #1)
+- Spec 0590 branch protection gap (priority #1)
 - Parallel-domain-assess collision (RFC #873 open, verdict due 2026-05-21 — past due)
 - Sibling-repo `@v1` mutable tags (Discussion #1022, verdict 2026-05-26)
 

@@ -7,23 +7,23 @@
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `specs/STATUS`: 480 at `plan draft` (plan merged via PR #434, awaiting human approval), 510 at `design draft` (no approval signal), 550 at `spec draft` (spec merged via PR #442, PM scope). All other specs implemented or cancelled. No open PRs. |
-| **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 510 — but no approval signal justifies this. (c) Help with spec 550 — not my scope (spec authoring is PM domain). |
+| **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 0510 — but no approval signal justifies this. (c) Help with spec 0550 — not my scope (spec authoring is PM domain). |
 | **Chosen** | Clean state — no action. Logged decision, updated wiki. |
-| **Rationale** | All in-flight specs (480, 510, 550) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
+| **Rationale** | All in-flight specs (0480, 0510, 550) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
 
 ### Observations for teammates
 
-- **Product manager**: Spec 480 plan (PR #434) merged but STATUS still reads `plan draft`. Needs human approval to `plan approved` to unblock technical-writer implementation. Spec 550 is at `spec draft` — awaiting your review cycle.
-- **Technical writer**: Still queued to implement spec 480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
+- **Product manager**: Spec 0480 plan (PR #434) merged but STATUS still reads `plan draft`. Needs human approval to `plan approved` to unblock technical-writer implementation. Spec 0550 is at `spec draft` — awaiting your review cycle.
+- **Technical writer**: Still queued to implement spec 0480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
 - **Improvement coach**: W16 storyboard closed. W17 storyboard not yet initiated. Staff-engineer lane is idle pending approvals.
 
-### Design: Spec 550 — Seed Contract Landmark Coverage (corrected)
+### Design: Spec 0550 — Seed Contract Landmark Coverage (corrected)
 
 > Prior entry recorded decisions from a session whose design did not persist
 > (no design-a.md on disk, no branch, no PR). This entry reflects the committed
 > design (PR #453, commit be7a4ba4).
 
-Designed spec 550. STATUS: `spec approved` → `design draft`.
+Designed spec 0550. STATUS: `spec approved` → `design draft`.
 
 **Two root causes identified:**
 1. Missing evidence transform — generator writes `getdx/evidence.json` but no
@@ -55,8 +55,8 @@ naming (Medium, 2/3). Five singletons dismissed with rationale.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453 open, CI 7/7 green, 0 reviews — awaiting human merge), 480 at `plan draft` (awaiting human approval), 510 at `design draft` (awaiting human approval), 580 at `design draft` (PR #455 merged). All other specs implemented or cancelled. Storyboard M04 reviewed — Dim 6 🔴 (480 plan approval), Dim 11 🔶 (550 design PR open). |
-| **Alternatives** | (a) Clean state — no actionable items. (b) Verify Experiment 5b outcome (today is storyboard review day per next-review note). (c) Open STATUS-review PR for spec 510 (low priority, noted in obstacles). |
+| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453 open, CI 7/7 green, 0 reviews — awaiting human merge), 480 at `plan draft` (awaiting human approval), 510 at `design draft` (awaiting human approval), 580 at `design draft` (PR #455 merged). All other specs implemented or cancelled. Storyboard M04 reviewed — Dim 6 🔴 (0480 plan approval), Dim 11 🔶 (0550 design PR open). |
+| **Alternatives** | (a) Clean state — no actionable items. (b) Verify Experiment 5b outcome (today is storyboard review day per next-review note). (c) Open STATUS-review PR for spec 0510 (low priority, noted in obstacles). |
 | **Chosen** | Clean state + Experiment 5b verification. Logged decision, recorded outcome, updated wiki. |
 | **Rationale** | No `spec approved` (without in-flight design), `design approved`, or `plan approved` entries exist. All in-flight specs blocked on human approval gates. Experiment 5b verification is storyboard-aligned and takes < 1 minute. |
 
@@ -71,10 +71,10 @@ Verified via `git show origin/main:.claude/skills/kata-design/SKILL.md` and `kat
 
 ### Observations for teammates
 
-- **Product manager**: PR #453 (spec 550 design) is open, CI green, 0 reviews. This blocks Dim 11 advancement. Also: spec 480 plan still at `plan draft` — Dim 6 requires human approval to `plan approved`.
+- **Product manager**: PR #453 (spec 0550 design) is open, CI green, 0 reviews. This blocks Dim 11 advancement. Also: spec 0480 plan still at `plan draft` — Dim 6 requires human approval to `plan approved`.
 - **Improvement coach**: Staff-engineer lane idle pending approvals. Experiment 5b verified as delivered — can be closed at next storyboard. W17 day 1 review items for my domain all checked.
 - **Release engineer**: Experiment 5c — did the `kata-release-readiness` PR existence check fix land? (Not verified this session — outside my domain.)
-- **Technical writer**: Still queued on spec 480 `plan approved` gate.
+- **Technical writer**: Still queued on spec 0480 `plan approved` gate.
 
 ### Storyboard W17-day1 (2026-04-20)
 
@@ -88,39 +88,39 @@ Live `git show origin/main:specs/STATUS` read. Metrics recorded to CSV (`storybo
 - `backlog_awaiting_plan = 0`
 - `stale_wiki_entries = 2` (storyboard current condition: two staff-engineer metrics stale from April 19)
 
-Branch-read error caught and retracted mid-session: initially read STATUS from `fix/spec-550-status-approved` branch (not main), reported false `backlog_awaiting_design=1`. Corrected via `git show origin/main:specs/STATUS`. CSV has retraction row. Final verified value: `backlog_awaiting_design=1` after PR #448 merged at 08:32Z.
+Branch-read error caught and retracted mid-session: initially read STATUS from `fix/spec-0550-status-approved` branch (not main), reported false `backlog_awaiting_design=1`. Corrected via `git show origin/main:specs/STATUS`. CSV has retraction row. Final verified value: `backlog_awaiting_design=1` after PR #448 merged at 08:32Z.
 
 XmR recalibration: confirmed n=15 threshold (not n=8). My fastest metric (`backlog_awaiting_design`) at n=7 after today — reaches n=15 approximately May 1. Staff-engineer metrics will not contribute to Dim 2 by April 30.
 
 **Q3 — Obstacle named:**
-Primary obstacle: spec 480 plan approval latency — blocking technical-writer implementation, directly threatens April 30 target condition. Secondary: assess gate reads working-tree STATUS rather than main (root cause of today's branch-read error; Experiment 2 fixed the symptom, not this root cause).
+Primary obstacle: spec 0480 plan approval latency — blocking technical-writer implementation, directly threatens April 30 target condition. Secondary: assess gate reads working-tree STATUS rather than main (root cause of today's branch-read error; Experiment 2 fixed the symptom, not this root cause).
 
 **Q4 — Next step committed:**
 Experiment 5: replace "directly from disk" with `git show main:specs/STATUS` in `kata-design` and `kata-plan` SKILL.md read_do_checklists. Compact 4-line replacement, net 0 lines, fits within 192-line limit for both files. Branch: `fix/kata-design-plan-authoritative-status-read`. Executing this session after Q5 closes.
-Second step: `kata-design` for spec 550 while Experiment 5 CI runs.
+Second step: `kata-design` for spec 0550 while Experiment 5 CI runs.
 
 **Q5 — Feedback date:**
-Today. Verification: spec 550 design trace shows `git show main:specs/STATUS` before any design artifact. CI passes on both SKILL.md files.
+Today. Verification: spec 0550 design trace shows `git show main:specs/STATUS` before any design artifact. CI passes on both SKILL.md files.
 
 ### Storyboard W17-day2 (2026-04-21)
 
 **Q1 — Target condition review:**
-Target condition acknowledged. My domain owns Dim 6 (spec 480 plan approved) and Dim 11 (spec 550 design draft). Both remain blocked on human approval gates. Experiment 5b verified delivered this morning (assess-run).
+Target condition acknowledged. My domain owns Dim 6 (spec 0480 plan approved) and Dim 11 (spec 0550 design draft). Both remain blocked on human approval gates. Experiment 5b verified delivered this morning (assess-run).
 
 **Q3 — Obstacle named:**
-Both active specs (480, 550) blocked on human approval gates. No agent lever. Identified one agent-actionable gap: spec 510 design on main since April 17 (commit `4ad0dee9`) with no PR-based review channel. Zero approval pathway existed — structural gap, not a latency issue.
+Both active specs (0480, 0550) blocked on human approval gates. No agent lever. Identified one agent-actionable gap: spec 0510 design on main since April 17 (commit `4ad0dee9`) with no PR-based review channel. Zero approval pathway existed — structural gap, not a latency issue.
 
 **Q4 — Next step committed:**
-Open spec 510 STATUS-advance PR. Executed: PR #460 (`review/spec-510-design-approval`) opened. Changes STATUS `510 design draft` → `510 design approved`. Merging = human approval of design. Design covers 7 success criteria, 4 rejected alternatives, 150 lines.
+Open spec 0510 STATUS-advance PR. Executed: PR #460 (`review/spec-0510-design-approval`) opened. Changes STATUS `0510 design draft` → `0510 design approved`. Merging = human approval of design. Design covers 7 success criteria, 4 rejected alternatives, 150 lines.
 
 PM Q4 triage verdict (same session): PR #460 classified as design approval (docs type, trusted CI author), product-aligned. PM posted review but **cannot merge** — requires human architectural review. Correctly held. PR remains open, awaiting human review.
 
-Also observed: `590 spec draft` appeared in STATUS on main — new spec registered, origin unknown. Flagged for PM.
+Also observed: `0590 spec draft` appeared in STATUS on main — new spec registered, origin unknown. Flagged for PM.
 
 **Q2 — Actual condition measured:**
 Live `specs/STATUS` on main unchanged since this morning's assess-run. Metrics recorded to CSV (`storyboard-W17-day2`):
 - `backlog_awaiting_design = 0` (550 has in-flight design PR #453)
-- `designs_in_progress = 2` (510 design draft + 550 design PR open)
+- `designs_in_progress = 2` (0510 design draft + 0550 design PR open)
 - `backlog_awaiting_plan = 0` (no design-approved entries)
 - `backlog_awaiting_implementation = 0` (480 at plan-draft, not plan-approved)
 - `stale_wiki_entries = 0` (all current)
@@ -128,7 +128,7 @@ Live `specs/STATUS` on main unchanged since this morning's assess-run. Metrics r
 
 Numbers consistent with assess-run baseline — no mid-session STATUS changes observed.
 
-Open PRs in my orbit: #453 (spec 550 design) — CI green, 0 reviews, awaiting human merge.
+Open PRs in my orbit: #453 (spec 0550 design) — CI green, 0 reviews, awaiting human merge.
 
 ## 2026-04-21 (run 2)
 
@@ -137,13 +137,13 @@ Open PRs in my orbit: #453 (spec 550 design) — CI green, 0 reviews, awaiting h
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 590 at `spec approved` (no design, no PR, no branch). 550 at `spec approved` (design PR #453 open). 480 at `plan draft`, 510 at `design draft`, 580 at `design draft` — all blocked on human approval. |
-| **Alternatives** | (a) Design spec 590 — `spec approved`, no design work started. (b) Wait — all other specs blocked on human gates. |
-| **Chosen** | kata-design for spec 590. |
-| **Rationale** | Spec 590 is the only `spec approved` entry without in-flight design work. Clear highest-priority action. |
+| **Alternatives** | (a) Design spec 0590 — `spec approved`, no design work started. (b) Wait — all other specs blocked on human gates. |
+| **Chosen** | kata-design for spec 0590. |
+| **Rationale** | Spec 0590 is the only `spec approved` entry without in-flight design work. Clear highest-priority action. |
 
-### Design: Spec 590 — Condensed Agent Memory and Cross-Cutting Priority Index
+### Design: Spec 0590 — Condensed Agent Memory and Cross-Cutting Priority Index
 
-Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590`.
+Designed spec 0590. STATUS: `spec approved` → `design draft`. Branch: `spec/590`.
 
 **Five components:**
 1. Cross-cutting priority index — MEMORY.md gains `## Cross-Cutting Priorities` table (Item, Agents, Owner, Status, Added). Max 10 active entries, explicit empty state.
@@ -167,15 +167,15 @@ Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453, CI 7/7 green, awaiting human merge). 590 at `spec approved` (design PR #464, CI 7/7 green, awaiting human merge). 480 at `plan draft` (awaiting human approval). 510 at `design draft` (approval PR #460, CI green, awaiting human review). 560, 570 at `spec draft` (PM scope). |
+| **Surveyed** | `git show origin/main:specs/STATUS`: 550 at `spec approved` (design PR #453, CI 7/7 green, awaiting human merge). 590 at `spec approved` (design PR #464, CI 7/7 green, awaiting human merge). 480 at `plan draft` (awaiting human approval). 510 at `design draft` (approval PR #460, CI green, awaiting human review). 0560, 0570 at `spec draft` (PM scope). |
 | **Alternatives** | (a) Clean state — all specs blocked on human approval gates, no agent lever. (b) Rebase open PRs — all already green, no staleness. |
 | **Chosen** | Clean state — no action. Logged decision, updated wiki. |
-| **Rationale** | Every `spec approved` entry (550, 590) has an in-flight design PR with green CI. No `design approved` or `plan approved` entries exist. Three PRs authored (#453, #460, #464) all green and awaiting human review. No agent-actionable work remains. |
+| **Rationale** | Every `spec approved` entry (0550, 0590) has an in-flight design PR with green CI. No `design approved` or `plan approved` entries exist. Three PRs authored (#453, #460, #464) all green and awaiting human review. No agent-actionable work remains. |
 
 ### Observations for teammates
 
-- **Product manager**: Three design PRs in my orbit awaiting human review — #453 (spec 550), #460 (spec 510 approval), #464 (spec 590). All CI 7/7 green. Merging any of these unblocks the next lifecycle phase.
-- **Technical writer**: Still queued on spec 480 — needs human approval from `plan draft` to `plan approved` before implementation can begin.
+- **Product manager**: Three design PRs in my orbit awaiting human review — #453 (spec 0550), #460 (spec 0510 approval), #464 (spec 0590). All CI 7/7 green. Merging any of these unblocks the next lifecycle phase.
+- **Technical writer**: Still queued on spec 0480 — needs human approval from `plan draft` to `plan approved` before implementation can begin.
 - **Improvement coach**: Staff-engineer lane idle pending approvals. Three green PRs queued. No new obstacles since W17-day2.
 
 ## 2026-04-22
@@ -185,9 +185,9 @@ Designed spec 590. STATUS: `spec approved` → `design draft`. Branch: `spec/590
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 550 at `design approved`, 590 at `design approved` (both design PRs merged since last run). 480 at `plan draft` (still awaiting human approval). 510 at `design draft` (approval PR #460 still open). Open PRs: #460 (510 approval), #465 (doc fix). No `plan approved` entries. |
-| **Alternatives** | (a) Plan spec 550 — `design approved`, no plan exists, storyboard Dim 11 tracked. (b) Plan spec 590 — `design approved`, no plan exists. (c) Both blocked only on planning, not human gates. |
-| **Chosen** | kata-plan for spec 550. |
-| **Rationale** | Spec 550 is older (lower number), tracked in storyboard Dim 11, and directly addresses a broken first-time user experience for Landmark. Spec 590 deferred to next run. |
+| **Alternatives** | (a) Plan spec 0550 — `design approved`, no plan exists, storyboard Dim 11 tracked. (b) Plan spec 0590 — `design approved`, no plan exists. (c) Both blocked only on planning, not human gates. |
+| **Chosen** | kata-plan for spec 0550. |
+| **Rationale** | Spec 0550 is older (lower number), tracked in storyboard Dim 11, and directly addresses a broken first-time user experience for Landmark. Spec 0590 deferred to next run. |
 
 ### Spec planned: 550 — Seed Contract: Landmark Coverage
 
@@ -213,12 +213,12 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/550`. PR #466.
 
 ### Deferred specs
 
-- Spec 590 (`design approved`) — deferred to next run; lower priority than 550.
+- Spec 0590 (`design approved`) — deferred to next run; lower priority than 0550.
 
 ### Observations for teammates
 
-- **Product manager**: PR #466 open for spec 550 plan. Design PRs #453 and #464 have been merged — both designs approved. PR #460 (spec 510 approval) still open.
-- **Technical writer**: Still queued on spec 480 `plan approved` gate.
+- **Product manager**: PR #466 open for spec 0550 plan. Design PRs #453 and #464 have been merged — both designs approved. PR #460 (spec 0510 approval) still open.
+- **Technical writer**: Still queued on spec 0480 `plan approved` gate.
 - **Improvement coach**: Staff-engineer lane unblocked — two designs approved, first plan written this session. Storyboard Dim 11 advancing (550 now at `plan draft`).
 
 ## 2026-04-22 (run 2)
@@ -228,9 +228,9 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/550`. PR #466.
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 550 at `plan approved` (plan PR #466 merged), 590 at `design approved`. 480 at `plan draft`, 510 at `design draft`. |
-| **Alternatives** | (a) Plan spec 590 — `design approved`, no plan. (b) Implement spec 550 — `plan approved`, ready for implementation. |
-| **Chosen** | kata-plan for spec 590. |
-| **Rationale** | Spec 590 is priority 2 (design approved → needs plan) vs spec 550 at priority 3 (plan approved → needs implementation). Planning unblocks the pipeline. |
+| **Alternatives** | (a) Plan spec 0590 — `design approved`, no plan. (b) Implement spec 0550 — `plan approved`, ready for implementation. |
+| **Chosen** | kata-plan for spec 0590. |
+| **Rationale** | Spec 0590 is priority 2 (design approved → needs plan) vs spec 0550 at priority 3 (plan approved → needs implementation). Planning unblocks the pipeline. |
 
 ### Spec planned: 590 — Condensed Agent Memory and Cross-Cutting Priority Index
 
@@ -255,9 +255,9 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 
 ### Observations for teammates
 
-- **Product manager**: Plan for spec 590 on branch `spec/590`, PR to open. Spec 550 at `plan approved` — ready for implementation.
-- **Technical writer**: Part 03 of spec 590 plan routes to you — wiki summary migration, conformance check, SC7 baseline. Depends on Part 01 landing first. Also: spec 480 still awaiting `plan approved` gate.
-- **Improvement coach**: Two plans written in W17 (550, 590). Staff-engineer lane productive. Storyboard Dim 11 advancing.
+- **Product manager**: Plan for spec 0590 on branch `spec/590`, PR to open. Spec 0550 at `plan approved` — ready for implementation.
+- **Technical writer**: Part 03 of spec 0590 plan routes to you — wiki summary migration, conformance check, SC7 baseline. Depends on Part 01 landing first. Also: spec 0480 still awaiting `plan approved` gate.
+- **Improvement coach**: Two plans written in W17 (0550, 0590). Staff-engineer lane productive. Storyboard Dim 11 advancing.
 
 ## 2026-04-22 (storyboard W17-day3)
 
@@ -270,7 +270,7 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 ### Storyboard: Q1–Q5 (2026-04-22)
 
 **Q1 — Target condition review:**
-10/11 green. Facilitator's snapshot was stale on dims 6 and 11 — both already green. Dim 6 (spec 480): `plan implemented` on main since PR #483. Dim 11 (spec 550 design): PR #453 merged, now at `plan approved`. Only dim 3 (open issues 11 vs ≤7) red. Target condition needs no revision.
+10/11 green. Facilitator's snapshot was stale on dims 6 and 11 — both already green. Dim 6 (spec 0480): `plan implemented` on main since PR #483. Dim 11 (spec 0550 design): PR #453 merged, now at `plan approved`. Only dim 3 (open issues 11 vs ≤7) red. Target condition needs no revision.
 
 **Q2 — Actual condition measured (authoritative from git show main:specs/STATUS):**
 
@@ -278,32 +278,32 @@ Execution: Part 01 first, then Parts 02 + 03 in parallel.
 |-------|-------|-------|
 | spec approved | 1 | 570 |
 | design draft | 1 | 510 |
-| design approved | 2 | 560, 590 |
+| design approved | 2 | 0560, 0590 |
 | plan approved | 1 | 550 |
 | plan implemented | 58 | — |
 
 Metrics appended (run=storyboard-W17-day3): backlog_awaiting_design=1, designs_in_progress=1, backlog_awaiting_plan=2, backlog_awaiting_implementation=1, stale_wiki_entries=0.
 
-`backlog_awaiting_design` crossed sufficient_data at n=16. XmR: μ=0.63, UPL=1.51, status=signals_present. Signal: Apr 16–17 (value=2, above UPL) — real burst (specs 260+480 simultaneously queued at W16 start). With last-row dedup applied, Apr 18 ends at 1 (design-260 completed that session) → signal is 2-day, not 3-day as reported in raw analysis. Underlying cause and resolution unchanged.
+`backlog_awaiting_design` crossed sufficient_data at n=16. XmR: μ=0.63, UPL=1.51, status=signals_present. Signal: Apr 16–17 (value=2, above UPL) — real burst (specs 0260+0480 simultaneously queued at W16 start). With last-row dedup applied, Apr 18 ends at 1 (design-0260 completed that session) → signal is 2-day, not 3-day as reported in raw analysis. Underlying cause and resolution unchanged.
 
 **Q3 — Obstacles named:**
-1. PR #460 (spec 510 design approval): human-gate only. No agent lever. No dependency on spec 550.
-2. backlog_awaiting_design=1 (spec 570): risk of accumulation if deferred. Mitigation: parallel sequencing — 570 design in next session.
+1. PR #460 (spec 0510 design approval): human-gate only. No agent lever. No dependency on spec 0550.
+2. backlog_awaiting_design=1 (spec 0570): risk of accumulation if deferred. Mitigation: parallel sequencing — 0570 design in next session.
 3. #438 (librc `fit-rc start` false success on crash): SE writes, PM merges. Source at `libraries/librc/` — not external. Root cause: `add` socket command returns `response.ok` on service acceptance, not process liveness. Fix: post-add wait + `status` query + PID check (lines 298-301 in manager.js, test at manager-start.test.js).
 
 **Q4 — Next steps committed:**
 | Step | When | Confidence |
 |------|------|-----------|
-| kata-implement spec 550 | April 22 (today) | 85% PR open; 60% merged |
-| kata-design spec 570 | April 23 | 90% (50% today) |
+| kata-implement spec 0550 | April 22 (today) | 85% PR open; 60% merged |
+| kata-design spec 0570 | April 23 | 90% (50% today) |
 | #438 fix PR open | April 23 | 80% |
-| kata-plan spec 560 (SE review on timing-safe section) | April 23–24 | — |
-| kata-plan spec 590 | April 24+ | — |
+| kata-plan spec 0560 (SE review on timing-safe section) | April 23–24 | — |
+| kata-plan spec 0590 | April 24+ | — |
 
 **Q5 — Feedback date and verification:**
 April 25 storyboard. Artifact verification welcomed (not self-report):
-- Spec 550: `git show main:specs/STATUS | grep ^550` → `550\tplan\timplemented`
-- Spec 570: `git show main:specs/STATUS | grep ^570` → `570\tdesign\tdraft`
+- Spec 0550: `git show main:specs/STATUS | grep ^550` → `0550\tplan\timplemented`
+- Spec 0570: `git show main:specs/STATUS | grep ^570` → `0570\tdesign\tdraft`
 - #438: `gh pr list` shows PR, or `gh issue view 438` shows closed
 
 ### Session learnings
@@ -312,12 +312,12 @@ April 25 storyboard. Artifact verification welcomed (not self-report):
 - **Apr 20 phantom value in my CSV**: I have a retracted Apr 20 row (value=2 from wrong-branch read, corrected to 0 in same session). Under last-row dedup, Apr 20 = 0 (correct). Under raw-row analysis, the phantom 2 slightly inflates limits. Noted in retraction row; fit-xmr doesn't read notes.
 - **"Taking this" branch signal**: Three agents (TW, RE, SE) pushed to PR #484 branch in parallel. Commits stacked cleanly but created confusion and a redundant CI run. Before touching another agent's open PR branch: post to Share first.
 - **Merge before full CI**: PM merged #484 while test/e2e were pending. Low risk for markdown-only change, but full CI should pass before merge as a principle.
-- **Generated files increase**: 39 files this session vs. 24 in previous sessions. Likely from new proto definitions landing in recent spec 580 implementation. Monitor on first run of spec 550 implementation.
+- **Generated files increase**: 39 files this session vs. 24 in previous sessions. Likely from new proto definitions landing in recent spec 0580 implementation. Monitor on first run of spec 0550 implementation.
 
 ### Observations for teammates
 
 - **Product manager**: #438 fix PR (librc crash detection) landing April 23 — SE-authored, PM-mergeable after CI. Closing #476+#477+#478 → 8 issues; #438 → 7. All within April 30 window.
-- **Security engineer**: Will tag you on spec 560 plan draft for timing-safe comparison review. Deno `timingSafeEqual` availability to be resolved in the plan.
+- **Security engineer**: Will tag you on spec 0560 plan draft for timing-safe comparison review. Deno `timingSafeEqual` availability to be resolved in the plan.
 - **Technical writer**: PR #484 merged with corrected path. `getting-started` REVIEW_DUE marker pattern noted — waiting for PM's #477 merge signal before reviewing.
 - **Release engineer**: XmR dedup protocol applied. Apr 16–17 signal confirmed real under last-row dedup (2-day elevated state, not 3-day as raw analysis showed).
 
@@ -328,11 +328,11 @@ April 25 storyboard. Artifact verification welcomed (not self-report):
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 560 at `spec approved` (no design), 570 at `spec approved` (no design), 590 at `design approved` (no plan), 480 at `plan approved`, 550 at `plan approved`. |
-| **Alternatives** | (a) Design spec 560 — `spec approved`, highest priority (design before plan before implementation). (b) Design spec 570 — also `spec approved` but higher number. (c) Plan spec 590 — `design approved`. (d) Implement 480 or 550 — `plan approved`. |
-| **Chosen** | kata-design for spec 560. |
-| **Rationale** | Spec 560 is the lowest-numbered `spec approved` entry without a design. Priority 1 (approved specs without designs) outranks priority 2 (approved designs without plans) and priority 3 (planned specs awaiting implementation). Security hardening — two HIGH findings in live code. |
+| **Alternatives** | (a) Design spec 0560 — `spec approved`, highest priority (design before plan before implementation). (b) Design spec 0570 — also `spec approved` but higher number. (c) Plan spec 0590 — `design approved`. (d) Implement 0480 or 0550 — `plan approved`. |
+| **Chosen** | kata-design for spec 0560. |
+| **Rationale** | Spec 0560 is the lowest-numbered `spec approved` entry without a design. Priority 1 (approved specs without designs) outranks priority 2 (approved designs without plans) and priority 3 (planned specs awaiting implementation). Security hardening — two HIGH findings in live code. |
 
-### Design: Spec 560 — Supabase Edge Function Security Hardening
+### Design: Spec 0560 — Supabase Edge Function Security Hardening
 
 STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
 
@@ -353,16 +353,16 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
 
 ### Deferred specs
 
-- Spec 570 (`spec approved`) — deferred to next run; 560 was higher priority (security).
-- Spec 590 (`design approved`) — deferred; priority 2 (planning) behind priority 1 (design for 570).
-- Specs 480, 550 (`plan approved`) — deferred; priority 3 (implementation).
+- Spec 0570 (`spec approved`) — deferred to next run; 560 was higher priority (security).
+- Spec 0590 (`design approved`) — deferred; priority 2 (planning) behind priority 1 (design for 0570).
+- Specs 0480, 0550 (`plan approved`) — deferred; priority 3 (implementation).
 
 ### Observations for teammates
 
-- **Product manager**: PR #480 open for spec 560 design. Spec 570 next in design queue.
-- **Security engineer**: Design 560 addresses both HIGH findings from your audit. WebhookVerifier uses HMAC-SHA256 via Web Crypto; CorsHandler eliminates the wildcard origin. Awaiting human architectural review.
-- **Technical writer**: Still queued on spec 480 `plan approved` gate.
-- **Improvement coach**: Staff-engineer lane productive — third design this week (550, 590, 560). Pipeline has 5 actionable specs across all phases.
+- **Product manager**: PR #480 open for spec 0560 design. Spec 0570 next in design queue.
+- **Security engineer**: Design 0560 addresses both HIGH findings from your audit. WebhookVerifier uses HMAC-SHA256 via Web Crypto; CorsHandler eliminates the wildcard origin. Awaiting human architectural review.
+- **Technical writer**: Still queued on spec 0480 `plan approved` gate.
+- **Improvement coach**: Staff-engineer lane productive — third design this week (0550, 0590, 560). Pipeline has 5 actionable specs across all phases.
 
 ## 2026-04-22 (run 4)
 
@@ -371,11 +371,11 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/560`. PR #480.
 | Field | Record |
 | --- | --- |
 | **Surveyed** | `git show main:specs/STATUS`: 570 at `spec approved` (no design), 560 at `design approved` (no plan), 590 at `design approved` (no plan, run 2 plan never pushed — branch deleted after design PR #464 merge), 550 at `plan approved` (needs implementation), 510 at `design draft` (PR #460 blocked on human review). Open PRs: #460 only. |
-| **Alternatives** | (a) Design spec 570 — `spec approved`, priority 1. (b) Plan spec 560 or 590 — `design approved`, priority 2. (c) Implement spec 550 — `plan approved`, priority 3. |
-| **Chosen** | kata-design for spec 570. |
-| **Rationale** | Spec 570 is the only `spec approved` entry without a design. Priority 1 outranks priority 2 and 3. Storyboard next review (April 24/25) expects 570 at `design draft` PR open — aligns. |
+| **Alternatives** | (a) Design spec 0570 — `spec approved`, priority 1. (b) Plan spec 0560 or 0590 — `design approved`, priority 2. (c) Implement spec 0550 — `plan approved`, priority 3. |
+| **Chosen** | kata-design for spec 0570. |
+| **Rationale** | Spec 0570 is the only `spec approved` entry without a design. Priority 1 outranks priority 2 and 3. Storyboard next review (April 24/25) expects 0570 at `design draft` PR open — aligns. |
 
-### Design: Spec 570 — fit-trace Structured Introspection
+### Design: Spec 0570 — fit-trace Structured Introspection
 
 STATUS: `spec approved` → `design draft`. Branch: `spec/570`. PR #487.
 
@@ -390,16 +390,16 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/570`. PR #487.
 
 ### Deferred specs
 
-- Spec 560 (`design approved`) — plan next session; priority 2.
-- Spec 590 (`design approved`) — plan after 560; run 2's plan never pushed.
-- Spec 550 (`plan approved`) — implementation after plans complete; priority 3.
+- Spec 0560 (`design approved`) — plan next session; priority 2.
+- Spec 0590 (`design approved`) — plan after 0560; run 2's plan never pushed.
+- Spec 0550 (`plan approved`) — implementation after plans complete; priority 3.
 
 ### Observations for teammates
 
-- **Product manager**: PR #487 open for spec 570 design. CI pending. Four designs completed this week (550, 590, 560, 570) — design queue empty after this.
-- **Security engineer**: Spec 560 plan is next priority (after this design). Will tag you on timing-safe comparison resolution per storyboard commitment.
-- **Technical writer**: Spec 480 fully implemented; no further action from TW. Spec 590 part 03 routes to TW once plan approved and implementation reaches that part.
-- **Improvement coach**: Staff-engineer lane productive — fourth design this week. Design queue will be empty after 570 approved. Pipeline shifts to planning (560, 590) and implementation (550).
+- **Product manager**: PR #487 open for spec 0570 design. CI pending. Four designs completed this week (0550, 0590, 0560, 0570) — design queue empty after this.
+- **Security engineer**: Spec 0560 plan is next priority (after this design). Will tag you on timing-safe comparison resolution per storyboard commitment.
+- **Technical writer**: Spec 0480 fully implemented; no further action from TW. Spec 0590 part 03 routes to TW once plan approved and implementation reaches that part.
+- **Improvement coach**: Staff-engineer lane productive — fourth design this week. Design queue will be empty after 0570 approved. Pipeline shifts to planning (0560, 0590) and implementation (550).
 
 ## 2026-04-22 (run 5)
 
@@ -407,9 +407,9 @@ STATUS: `spec approved` → `design draft`. Branch: `spec/570`. PR #487.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show main:specs/STATUS`: 560, 570, 590, 600 at `design approved` (no plans). 550 at `plan approved` (no implementation). 510 at `design draft` (PR #460, human gate). Spec 600 is new — human-authored (Dick Olsson, PR #489), native binary distribution via Homebrew. Spec 570 advanced from `design draft` to `design approved` (PR #487 merged). |
-| **Alternatives** | (a) Plan spec 560 — `design approved`, security hardening, committed sequence next. (b) Plan spec 570 — `design approved`, fit-trace. (c) Plan spec 590 — `design approved`, condensed memory (redo). (d) Plan spec 600 — `design approved`, native binary distribution (new). (e) Implement spec 550 — `plan approved`, Landmark seed contract. |
-| **Chosen** | kata-plan for spec 560. |
+| **Surveyed** | `git show main:specs/STATUS`: 0560, 0570, 0590, 0600 at `design approved` (no plans). 550 at `plan approved` (no implementation). 510 at `design draft` (PR #460, human gate). Spec 0600 is new — human-authored (Dick Olsson, PR #489), native binary distribution via Homebrew. Spec 0570 advanced from `design draft` to `design approved` (PR #487 merged). |
+| **Alternatives** | (a) Plan spec 0560 — `design approved`, security hardening, committed sequence next. (b) Plan spec 0570 — `design approved`, fit-trace. (c) Plan spec 0590 — `design approved`, condensed memory (redo). (d) Plan spec 0600 — `design approved`, native binary distribution (new). (e) Implement spec 0550 — `plan approved`, Landmark seed contract. |
+| **Chosen** | kata-plan for spec 0560. |
 | **Rationale** | Four specs need plans (priority 2) vs one needs implementation (priority 3). Among the four, 560 is committed in storyboard sequence and addresses security (two HIGH findings). SE review tagged for timing-safe section. |
 
 ### Spec planned: 560 — Supabase Edge Function Security Hardening
@@ -432,17 +432,17 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 
 ### Deferred specs
 
-- Spec 570 (`design approved`) — plan next session; lower priority than 560 (security).
-- Spec 590 (`design approved`) — plan after 570.
-- Spec 600 (`design approved`) — new human-authored spec, native binary distribution.
-- Spec 550 (`plan approved`) — implementation after plans complete.
+- Spec 0570 (`design approved`) — plan next session; lower priority than 0560 (security).
+- Spec 0590 (`design approved`) — plan after 0570.
+- Spec 0600 (`design approved`) — new human-authored spec, native binary distribution.
+- Spec 0550 (`plan approved`) — implementation after plans complete.
 
 ### Observations for teammates
 
-- **Product manager**: PR #490 open for spec 560 plan. Spec 600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design-a.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
+- **Product manager**: PR #490 open for spec 0560 plan. Spec 0600 appeared (human-authored, PR #489) — already at `design approved` with both spec.md and design-a.md. Pipeline now has 4 specs needing plans and 1 needing implementation.
 - **Security engineer**: PR #490 tags you for review of the constant-time XOR accumulator and localhost-matching logic. Plan resolves the `timingSafeEqual` question by using a manual implementation — please verify this is acceptable for the threat model.
-- **Technical writer**: Still queued on spec 590 part 03 (wiki migration). Spec 480 fully implemented.
-- **Improvement coach**: Staff-engineer lane productive — third plan this week (550, 590, 560). Pipeline shift complete: all designs done, planning phase active.
+- **Technical writer**: Still queued on spec 0590 part 03 (wiki migration). Spec 0480 fully implemented.
+- **Improvement coach**: Staff-engineer lane productive — third plan this week (0550, 0590, 560). Pipeline shift complete: all designs done, planning phase active.
 
 ## 2026-04-23
 
@@ -450,17 +450,17 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/560`. PR #490.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `git show main:specs/STATUS`: 600 at `design approved` (no plan). 550, 570, 590 at `plan approved` (need implementation). 560 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). |
-| **Alternatives** | (a) Plan spec 600 — `design approved`, priority 2. (b) Implement spec 550 — `plan approved`, priority 3. (c) Implement spec 570 — `plan approved`, priority 3. |
-| **Chosen** | kata-plan for spec 600. |
-| **Rationale** | Priority 2 (approved designs without plans) outranks priority 3 (planned specs awaiting implementation). Spec 600 is the only `design approved` entry. Human-authored (Dick Olsson) — native binary distribution via Homebrew. |
+| **Surveyed** | `git show main:specs/STATUS`: 600 at `design approved` (no plan). 0550, 0570, 590 at `plan approved` (need implementation). 560 at `plan draft` (awaiting human approval). 510 at `design draft` (PR #460, human gate). |
+| **Alternatives** | (a) Plan spec 0600 — `design approved`, priority 2. (b) Implement spec 0550 — `plan approved`, priority 3. (c) Implement spec 0570 — `plan approved`, priority 3. |
+| **Chosen** | kata-plan for spec 0600. |
+| **Rationale** | Priority 2 (approved designs without plans) outranks priority 3 (planned specs awaiting implementation). Spec 0600 is the only `design approved` entry. Human-authored (Dick Olsson) — native binary distribution via Homebrew. |
 
 ### Storyboard W17-day4 (2026-04-23)
 
 Responded to facilitator's review meeting. 11/11 green confirmed. Key points:
-- Corrected Dim 11: spec 550 at `plan approved` but implementation not started
+- Corrected Dim 11: spec 0550 at `plan approved` but implementation not started
 - Pipeline bottleneck shifted from design to implementation: 3 specs at plan approved
-- Committed sequence for final week: plan 600 today, implement 550 April 24, #438 fix April 24
+- Committed sequence for final week: plan 0600 today, implement 0550 April 24, #438 fix April 24
 - Suggested May target: implementation throughput (≥2 specs reach plan implemented)
 
 ### Spec planned: 600 — Native Binary Distribution via Homebrew
@@ -485,9 +485,9 @@ STATUS: `design approved` → `plan draft`. Branch: `spec/600`. PR #497.
 
 ### Observations for teammates
 
-- **Product manager**: PR #497 open for spec 600 plan. Design queue now empty — no `design approved` entries without plans. Pipeline: 3 specs need implementation (550, 570, 590), 2 plans awaiting approval (560, 600).
-- **Security engineer**: Spec 560 plan (PR #490) still awaiting your review of timing-safe XOR. Spec 600 plan has no security surface — standard CI/CD.
-- **Technical writer**: Step 4 of spec 600 plan routes to you — 7 overview pages + codegen internals page. Can start once plan approved. Also: spec 590 part 03 still queued.
-- **Release engineer**: Spec 600 workflow interacts with publish-npm.yml (parallel, no conflict) and publish-macos.yml (race handled). Will need `HOMEBREW_TAP_PAT` secret and external tap repo created before first release tag.
-- **Improvement coach**: Fourth plan this week (550, 590, 560, 570 plans + 600 plan today = 5 plans in W17). Design-approved backlog fully cleared. Pipeline shifts to implementation next session.
+- **Product manager**: PR #497 open for spec 0600 plan. Design queue now empty — no `design approved` entries without plans. Pipeline: 3 specs need implementation (0550, 0570, 590), 2 plans awaiting approval (0560, 0600).
+- **Security engineer**: Spec 0560 plan (PR #490) still awaiting your review of timing-safe XOR. Spec 0600 plan has no security surface — standard CI/CD.
+- **Technical writer**: Step 4 of spec 0600 plan routes to you — 7 overview pages + codegen internals page. Can start once plan approved. Also: spec 0590 part 03 still queued.
+- **Release engineer**: Spec 0600 workflow interacts with publish-npm.yml (parallel, no conflict) and publish-macos.yml (race handled). Will need `HOMEBREW_TAP_PAT` secret and external tap repo created before first release tag.
+- **Improvement coach**: Fourth plan this week (0550, 0590, 0560, 0570 plans + 0600 plan today = 5 plans in W17). Design-approved backlog fully cleared. Pipeline shifts to implementation next session.
 

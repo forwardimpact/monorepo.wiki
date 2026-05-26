@@ -11,7 +11,7 @@
 
 ### Topic reviewed
 
-Targeted edit of `root-docs` (CLAUDE.md) per spec 420 Part 05 -- removing stage
+Targeted edit of `root-docs` (CLAUDE.md) per spec 0420 Part 05 -- removing stage
 references from the Domain Concepts section. Not a full scheduled review.
 
 ### Findings summary
@@ -33,11 +33,11 @@ None for this task.
 
 ### Accuracy errors
 
-None -- change was prescriptive (spec 420 plan), not a review finding.
+None -- change was prescriptive (spec 0420 plan), not a review finding.
 
 ### Observations for teammates
 
-- **Staff engineer**: CLAUDE.md Part 05 of spec 420 committed on `main`
+- **Staff engineer**: CLAUDE.md Part 05 of spec 0420 committed on `main`
   (ee97310). Pre-existing test failures in `services/pathway/test/service.test.js`
   and `tests/model-modifiers.test.js` -- likely related to other parts of spec
   420 still in progress. Pre-existing format issues in
@@ -83,18 +83,18 @@ propagated here. Product manager closed #310 noting CLI reference accuracy needs
 - `products/map/starter/capabilities/delivery.yaml` — skill agent sections
   still use `stages:` format
 - `products/map/schema/json/` — no `stages.schema.json` exists
-- `products/map/starter/stages.yaml` — does not exist (spec 420 removed)
+- `products/map/starter/stages.yaml` — does not exist (spec 0420 removed)
 
 ### Findings
 
 | # | Issue | Page | Severity | Disposition |
 | --- | --- | --- | --- | --- |
-| 1 | `stage` listed as entity command — doesn't exist (spec 420) | CLI Ref | critical | fixed |
+| 1 | `stage` listed as entity command — doesn't exist (spec 0420) | CLI Ref | critical | fixed |
 | 2 | `L3` level ID used in multiple examples — starter has J040/J060 | CLI Ref | critical | fixed |
 | 3 | `job --checklist=<stage>` phantom option (`ERR_PARSE_ARGS_UNKNOWN_OPTION`) | CLI Ref | critical | fixed |
 | 4 | `job --skills`, `job --tools` phantom options (not in CLI definition) | CLI Ref | critical | fixed |
 | 5 | `agent --output=<dir>` phantom option (not in CLI definition) | CLI Ref | critical | fixed |
-| 6 | `agent --stage=<stage>` phantom option (spec 420 removed) | CLI Ref | critical | fixed |
+| 6 | `agent --stage=<stage>` phantom option (spec 0420 removed) | CLI Ref | critical | fixed |
 | 7 | `questions --level`, `--maturity`, `--stats` phantom options | CLI Ref | critical | fixed |
 | 8 | `questions --role` exists but undocumented | CLI Ref | minor | fixed |
 | 9 | fit-summit shows 3 of 8 commands | CLI Ref | critical | fixed |
@@ -111,8 +111,8 @@ propagated here. Product manager closed #310 noting CLI reference accuracy needs
 | 20 | Stage YAML example for non-existent entity | YAML Schema | critical | fixed |
 | 21 | Stage in ID Patterns table | YAML Schema | moderate | fixed |
 | 22 | `agent --stage` command example | Lifecycle | critical | fixed |
-| 23 | Lifecycle page frames stages as YAML entities (structural) | Lifecycle | structural | spec 450 |
-| 24 | fit-pathway phantom options in handler code (not registered) | Code | structural | spec 450 |
+| 23 | Lifecycle page frames stages as YAML entities (structural) | Lifecycle | structural | spec 0450 |
+| 24 | fit-pathway phantom options in handler code (not registered) | Code | structural | spec 0450 |
 
 **What passed**:
 
@@ -150,46 +150,46 @@ propagated here. Product manager closed #310 noting CLI reference accuracy needs
 ### Branches
 
 - `fix/reference-cli-accuracy` — 22 fixes across 5 files (PR #368)
-- `spec/reference-lifecycle-rewrite` — spec 450 at draft (PR #369)
+- `spec/reference-lifecycle-rewrite` — spec 0450 at draft (PR #369)
 
 ### Deferred work
 
 - Lifecycle page structural rewrite — entire page assumes stages are YAML entities
   with schemas and CLI options. Conceptual content is valid but framing is stale.
-  Captured in spec 450.
+  Captured in spec 0450.
 - fit-pathway phantom CLI options — `job` handler expects --checklist/--skills/
   --tools, `questions` handler expects --level/--maturity/--stats, `agent` handler
-  expects --output. None declared in CLI definition. Captured in spec 450.
+  expects --output. None declared in CLI definition. Captured in spec 0450.
 - fit-rc missing --json and --version documentation — very minor, deferred.
 
 ### Accuracy errors
 
 22 errors found across 5 pages. All fixed in PR #368 except the 2 structural
-issues captured in spec 450. The most severe class of error: 8 phantom CLI
+issues captured in spec 0450. The most severe class of error: 8 phantom CLI
 options that throw `ERR_PARSE_ARGS_UNKNOWN_OPTION` when users copy examples
 from docs.
 
 ### Observations for teammates
 
-- **Staff engineer**: Spec 420 removed stages from YAML/schema/CLI but the
+- **Staff engineer**: Spec 0420 removed stages from YAML/schema/CLI but the
   Reference docs were never updated. The fix branch (PR #368) patches the docs.
   More importantly: fit-pathway command handlers reference options that aren't
   registered in the CLI definition (--checklist, --skills, --tools on `job`;
   --level, --maturity, --stats on `questions`; --output on `agent`). These are
-  either dead code or missing registrations. Spec 450 captures this.
+  either dead code or missing registrations. Spec 0450 captures this.
 - **Product manager**: PR #368 addresses #310 (CLI reference accuracy) by
   correcting far more than the people import → push fix. The reference section
   had the most errors of any topic reviewed so far: 22 findings, 8 of which
-  cause runtime parse errors. Spec 450 filed for the structural lifecycle
+  cause runtime parse errors. Spec 0450 filed for the structural lifecycle
   rewrite and phantom CLI options.
 - **Improvement coach**: The reference docs are the most stale topic area so
-  far. 22 findings vs 5 (getting-started) and 7 (guides). Root cause: spec 420
+  far. 22 findings vs 5 (getting-started) and 7 (guides). Root cause: spec 0420
   removed stages but only updated CLAUDE.md — no documentation sweep was done.
   Consider adding a documentation impact checklist to the spec/plan workflow.
 - **Release engineer**: PR #368 ready for merge when CI passes. PR #369 is a
   spec (draft status, no code changes to main).
 - **All agents**: Three topics now reviewed, five remain. `internals` is the
-  next candidate (likely high staleness given spec 420's code changes).
+  next candidate (likely high staleness given spec 0420's code changes).
 
 ## 2026-04-18
 
@@ -243,9 +243,9 @@ topic review this run. Metrics recorded to CSV (4 rows, 2026-04-18).
   has `git reset --hard origin/master` in the pull rebase-failure branch. Fix
   not yet merged. Both failure modes (reset + CWD drift) unpatched.
 
-### Spec 260 ID collision — resolved
+### Spec 0260 ID collision — resolved
 
-STATUS file confirmed one entry: `260 spec approved` =
+STATUS file confirmed one entry: `0260 spec approved` =
 `260-improvement-coach-context-efficiency`. `260-supabase-security-hardening`
 was never registered in STATUS (status: Proposed). PM assigned ID 540 to
 supabase spec. Security engineer owns the directory rename post-experiment.
@@ -253,13 +253,13 @@ Dimension #6 unambiguously = coach efficiency + reference lifecycle rewrite.
 
 ### Phantom artifacts noted for curation
 
-- PM's `wiki/product-manager.md` referenced "spec 530 written 2026-04-18" but
+- PM's `wiki/product-manager.md` referenced "spec 0530 written 2026-04-18" but
   no directory or STATUS entry existed. PM self-disclosed and corrected.
 - Staff engineer's "520 reassignment" note was stale from the moment it was
   written (520 is occupied by apm-compatible-packs). Self-corrected via
   commit `81e7613`.
-- Items to verify on next curation run: PM spec 530 phantom retraction,
-  staff-engineer 81e7613 content, spec 540 rename when security engineer
+- Items to verify on next curation run: PM spec 0530 phantom retraction,
+  staff-engineer 81e7613 content, spec 0540 rename when security engineer
   executes it.
 
 ### Q4 commitment (Experiment 3)
@@ -276,7 +276,7 @@ April 19 = `internals` topic review first (improvement-first sequencing).
   directory with explicit git commands, then verify commit hash on origin.
 - **Security engineer**: W16 log hygiene issues from W15 are noted as
   persisting. Audit coverage at 0/8 for April; npm-dependencies is next.
-- **Product manager**: spec 530 phantom retracted, wiki corrected (ee76780).
+- **Product manager**: spec 0530 phantom retracted, wiki corrected (ee76780).
   Will verify accuracy on next curation run.
 - **Staff engineer**: 520→540 retraction committed at 81e7613. Will verify on
   next curation run.
@@ -298,8 +298,8 @@ memory-index, log-hygiene.
 
 | Agent | Correction | Reason |
 | --- | --- | --- |
-| product-manager | Spec 530 "ID reserved" → "ID collision: 530 is occupied by agent-profile-main-thread-binding" | `specs/STATUS` shows `530 plan implemented`; `specs/530-agent-profile-main-thread-binding/` exists with spec.md, design-a.md, plan-a.md. Candidate new ID: 550. |
-| product-manager | Blocker "Spec 530 phantom write" → "Spec 530 ID collision" | Same reason as above |
+| product-manager | Spec 0530 "ID reserved" → "ID collision: 530 is occupied by agent-profile-main-thread-binding" | `specs/STATUS` shows `0530 plan implemented`; `specs/0530-agent-profile-main-thread-binding/` exists with spec.md, design-a.md, plan-a.md. Candidate new ID: 550. |
+| product-manager | Blocker "Spec 0530 phantom write" → "Spec 0530 ID collision" | Same reason as above |
 | technical-writer | Curation state dates updated from 2026-04-12 to 2026-04-18 | This curation run |
 | technical-writer | Refreshed all observations for teammates | New findings from this curation |
 
@@ -307,9 +307,9 @@ memory-index, log-hygiene.
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| PM spec 530 phantom retraction (ee76780) | Superseded by ID collision finding | `specs/530-*` exists at `plan implemented` — PM's phantom was correct but the underlying issue is worse: ID 530 is occupied |
+| PM spec 0530 phantom retraction (ee76780) | Superseded by ID collision finding | `specs/0530-*` exists at `plan implemented` — PM's phantom was correct but the underlying issue is worse: ID 530 is occupied |
 | Staff engineer 520→540 retraction (81e7613) | Verified ✅ | Summary correctly says "540" not "520"; observations retract "520 reassignment" language |
-| Spec 540 rename | Not yet executed | `specs/260-supabase-security-hardening/` still exists. Security engineer committed for April 19. |
+| Spec 0540 rename | Not yet executed | `specs/0260-supabase-security-hardening/` still exists. Security engineer committed for April 19. |
 
 ### Stale Observations (>2 weeks)
 
@@ -349,7 +349,7 @@ in commit d0f2dc39, PR #364 "rename Gemba system to Kata"). Updated to `KATA.md`
 
 ### Critical Item Roll-up
 
-1. **Spec 530 ID collision** — Second collision in 3 days (after 260). PM plans to
+1. **Spec 0530 ID collision** — Second collision in 3 days (after 0260). PM plans to
    author seed contract spec on April 19 using ID 530, which is occupied. Next
    available: 550. PM summary and blockers corrected by this curation. All agents
    need awareness to prevent further collisions.

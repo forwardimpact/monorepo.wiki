@@ -231,7 +231,7 @@ injection, sensitive-data logging, TOCTOU.
 | # | Finding | Severity | Disposition |
 | --- | --- | --- | --- |
 | 1 | `products/pathway/src/slide-main.js:91-102` — `renderSlide(content)` accepts `string\|HTMLElement`; the `string` branch writes `content` directly to `innerHTML`. All 16 callers pass DOM elements (`*ToDOM` formatters / `lib/render.js` helpers); the string branch is dead. Latent XSS sink: any future caller passing untrusted data as a string would silently introduce DOM injection. | low (defense in depth) | Fixed (PR #539) — narrowed contract to `HTMLElement` only, dropped the string branch, `appendChild` unconditional. |
-| 2 | `products/map/supabase/functions/_shared/cors.ts:1-5` — `Access-Control-Allow-Origin: "*"` with `authorization` in `Allow-Headers`. | high | Already tracked in **spec 560** (`supabase-security-hardening`); plan at `plan draft` awaiting human approval. SE Exp 17 (#588) ladder continues — no new spec. |
+| 2 | `products/map/supabase/functions/_shared/cors.ts:1-5` — `Access-Control-Allow-Origin: "*"` with `authorization` in `Allow-Headers`. | high | Already tracked in **spec 0560** (`supabase-security-hardening`); plan at `plan draft` awaiting human approval. SE Exp 17 (#588) ladder continues — no new spec. |
 
 ### Observations (no fix required)
 
@@ -239,7 +239,7 @@ injection, sensitive-data logging, TOCTOU.
 | --- | --- | --- | --- |
 | 1 | `products/pathway/src/lib/comparison-radar-chart.js:213,239` and `lib/radar.js:221` — tooltip `innerHTML` template literals | info | All variable interpolations wrapped in `escapeHtml(...)`; static `diffText` HTML is locally constructed (no external input). |
 | 2 | `products/pathway/src/handout-main.js:439-444` — `innerHTML` for init-error rendering | info | Only `escapeHtml(String(error.message))` interpolated; static surrounding HTML. |
-| 3 | `products/pathway/src/formatters/job/dom.js:243` — `container.innerHTML = html` from `markdownToHtml(markdown)` | info | Source markdown derives from local YAML framework data (CLAUDE.md § Domain Concepts). Not user-attacker-controlled. Track as part of spec 560 / future content-source threat model if external framework authoring lands. |
+| 3 | `products/pathway/src/formatters/job/dom.js:243` — `container.innerHTML = html` from `markdownToHtml(markdown)` | info | Source markdown derives from local YAML framework data (CLAUDE.md § Domain Concepts). Not user-attacker-controlled. Track as part of spec 0560 / future content-source threat model if external framework authoring lands. |
 | 4 | `products/basecamp/src/posix-spawn.js:126-193` — `posix_spawn` syscall wrapper with `argv` array | info | Direct `posix_spawn(2)` (no shell). `agent-runner.js:138-143` passes a fixed `spawnArgs` array with `agentName` interpolated as a single argv element — no shell metachar evaluation possible. Safe. |
 | 5 | `products/pathway/src/slide-main.js:77-83` — `renderError` template-literal `innerHTML` | info | Title and message both `escapeHtml`'d. Static surrounding HTML. |
 
@@ -279,7 +279,7 @@ storyboard plan (April 28). Dim #7 audit coverage now ✅ at 8/8.
 ### Disposition Summary
 
 - **Fixed (1):** PR #539 — `slide-main.js` dead string branch removed.
-- **Already spec'd (1):** CORS wildcard → spec 560 (existing).
+- **Already spec'd (1):** CORS wildcard → spec 0560 (existing).
 - **Observations (5):** No action needed; recorded for future audits.
 
 ### Verification

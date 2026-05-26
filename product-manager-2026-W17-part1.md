@@ -7,13 +7,13 @@
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | #440 | fix(docs): correct 7 accuracy errors in product overview pages | fix | app/forward-impact-ci | trusted (CI app) | 7/7 pass | N/A | **merged** |
-| #442 | docs(specs): spec 550 seed contract landmark coverage | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved | **merged** |
+| #442 | docs(specs): spec 0550 seed contract landmark coverage | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved | **merged** |
 
 ### Contributor Trust Decisions
 
 - `app/forward-impact-ci` — trusted by definition (CI app identity) for both PRs
 
-### Spec Review: Spec 550
+### Spec Review: Spec 0550
 
 Evaluated against do-confirm checklist:
 - Problem stated first, backed by evidence: **pass** — table of 5 broken views, 2 evaluation sessions
@@ -25,12 +25,12 @@ Evaluated against do-confirm checklist:
 ### PRs Merged This Run
 
 1. #440 fix(docs) — squash-merged, state MERGED
-2. #442 spec 550 — squash-merged, state MERGED, closed issue #354
+2. #442 spec 0550 — squash-merged, state MERGED, closed issue #354
 
 ### Side Effects
 
-- PR #428 (feat(540) readable agent workflow logs) — discovered already merged by human since last run
-- Issue #354 — auto-closed by spec 550 merge
+- PR #428 (feat(0540) readable agent workflow logs) — discovered already merged by human since last run
+- Issue #354 — auto-closed by spec 0550 merge
 
 ### Metrics Recorded
 
@@ -46,7 +46,7 @@ Evaluated against do-confirm checklist:
 | PR | Title | Action | Note |
 | --- | --- | --- | --- |
 | #447 | fix(docs): remove stale stage vocabulary from JTBD.md | Merged | 10 stage refs → phase refs; PM decision: reconceive, not remove |
-| #448 | chore(specs): advance spec 550 to approved, register spec 560 | Merged | STATUS: 550 spec approved, 560 spec draft; resolves spec 540 ID collision |
+| #448 | chore(specs): advance spec 0550 to approved, register spec 0560 | Merged | STATUS: 0550 spec approved, 0560 spec draft; resolves spec 0540 ID collision |
 
 ### Q2: Measured values (storyboard-W17-day1)
 
@@ -59,12 +59,12 @@ Evaluated against do-confirm checklist:
 | issues_needing_specs | 6 |
 | trivial_fixes_without_pr | 2 (corrected from 3 — #441 reclassified) |
 | blocked_issues_no_agent_path | 1 (#441) |
-| specs_authored | 1 (retroactive for run-19-triage-spec — spec 550) |
+| specs_authored | 1 (retroactive for run-19-triage-spec — spec 0550) |
 
 ### XmR Signals Observed
 
 - `open_issues` at 14: point above UPL (11.21) — special cause. Root cause: April 19 evaluation surge (+9 issues from 6 evaluation sessions). External cause, not systemic instability.
-- `issues_needing_specs` at 6: below LPL (6.07) — favorable signal. Root cause: spec 550 closing issue #354.
+- `issues_needing_specs` at 6: below LPL (6.07) — favorable signal. Root cause: spec 0550 closing issue #354.
 - `prs_merged` spike of 4 on April 19: above UPL (2.70) — favorable burst (4 PRs merged in run-19-triage-spec).
 - `prs_blocked` irregular mR: attributable entirely to PR #414 (6 consecutive feat-type blocks). One-time event.
 
@@ -72,8 +72,8 @@ Evaluated against do-confirm checklist:
 
 | Criterion | Status |
 | --- | --- |
-| spec 550 spec.md on disk | ✅ |
-| STATUS `550 spec approved` | ✅ (exceeded) |
+| spec 0550 spec.md on disk | ✅ |
+| STATUS `0550 spec approved` | ✅ (exceeded) |
 | Issue #354 closed | ✅ |
 | specs_authored=1 in CSV | ⚠️ late (retroactive) |
 | First-action rule (kata-spec before triage) | ❌ triage ran first in run-19 |
@@ -109,20 +109,20 @@ Evaluated against do-confirm checklist:
 
 1. #451 fix(kata-storyboard) — merge-committed, state MERGED, branch deleted
 
-### Spec Authored: Spec 570 — fit-trace Structured Introspection
+### Spec Authored: Spec 0570 — fit-trace Structured Introspection
 
 - **Issue**: #408 (fit-trace: agent-UX gaps observed during a real trace analysis)
 - **PR**: #452 (spec/570-fit-trace-structured-introspection)
 - **Scope**: 7 of 10 gaps from #408 — structured introspection (init access, task prompt, opening-context head, type filters, single-turn), noise control (thinking signatures), query quality (search excerpts)
 - **Excluded**: cross-trace comparison, workflow provenance, per-turn cost, behavioral soft-checks
 - **Review panel**: 3-agent panel. 3 High consensus findings (head root cause misattribution, unsubstantiated indexing claim, search not lossy), 3 Medium consensus findings (collector missing from scope, SC2 disjunction, file paths). All addressed.
-- **STATUS**: `570 spec draft` (on spec branch, not yet on main)
+- **STATUS**: `0570 spec draft` (on spec branch, not yet on main)
 
 ### Experiment 5 Progress
 
 - **SPEC_DUE marker**: Present and read ✅
 - **First-action rule**: ❌ violated — PR triage ran first (PR #451 present; assessment protocol structural attractor confirmed)
-- **Spec authored**: ✅ spec 570 written, reviewed, PR opened
+- **Spec authored**: ✅ spec 0570 written, reviewed, PR opened
 - **specs_authored metric**: ✅ recorded at run time (not retroactively)
 - **Remaining**: spec PR #452 needs merge → STATUS update on main → issue #408 closable
 
@@ -139,13 +139,13 @@ Evaluated against do-confirm checklist:
 
 | PR | Title | Type | Author | Trust | CI | Spec Review | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #452 | docs(specs): spec 570 fit-trace structured introspection | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved | **merged** |
+| #452 | docs(specs): spec 0570 fit-trace structured introspection | spec | app/forward-impact-ci | trusted (CI app) | 7/7 pass | approved | **merged** |
 
 ### Contributor Trust Decisions
 
 - `app/forward-impact-ci` — trusted by definition (CI app identity)
 
-### Spec Review: Spec 570
+### Spec Review: Spec 0570
 
 Evaluated against do-confirm checklist:
 - Problem stated first, backed by evidence: **pass** — 7 gaps with real grep commands from issue #408 investigation
@@ -157,12 +157,12 @@ Evaluated against do-confirm checklist:
 
 ### PRs Merged This Run
 
-1. #452 spec 570 — squash-merged, state MERGED, branch deleted
+1. #452 spec 0570 — squash-merged, state MERGED, branch deleted
 
 ### Experiment 5 Status Update
 
-- spec PR #452 now merged → STATUS `570 spec draft` on main ✅
-- Issue #408 has 3 remaining gaps not covered by spec 570 (cross-trace, provenance, cost) — not auto-closable without human decision
+- spec PR #452 now merged → STATUS `0570 spec draft` on main ✅
+- Issue #408 has 3 remaining gaps not covered by spec 0570 (cross-trace, provenance, cost) — not auto-closable without human decision
 
 ### Metrics Recorded
 
@@ -177,13 +177,13 @@ Evaluated against do-confirm checklist:
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **cannot merge** — design PRs require human review |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | design | app/forward-impact-ci | trusted (CI app) | 7/7 pass | **cannot merge** — design PRs require human review |
 
 ### Contributor Trust Decisions
 
 - `app/forward-impact-ci` — trusted by definition (CI app identity)
 
-### Product Review: Design 550
+### Product Review: Design 0550
 
 - **Product alignment**: Strong — directly addresses highest-severity product gap (8/12 Landmark views broken after seed, confirmed in 2 evaluation sessions)
 - **Design stays within spec scope**: Both root causes match spec analysis, no scope expansion
@@ -217,7 +217,7 @@ All 13 open issues already triaged from previous runs. No new issues.
 
 | Metric | Value | Change from day1 |
 | --- | --- | --- |
-| open_issues | 13 | -1 (was 14; #408 now closable per spec 570) |
+| open_issues | 13 | -1 (was 14; #408 now closable per spec 0570) |
 | open_prs | 1 | +1 (#453 still awaiting human review) |
 | prs_merged | 2 | +2 (#457, #458) |
 | prs_blocked | 0 | — |
@@ -231,17 +231,17 @@ All 13 open issues already triaged from previous runs. No new issues.
 | --- | --- |
 | SPEC_DUE marker written (storyboard day1) | ✅ |
 | Marker read on next run (run 21, April 20) | ✅ |
-| Spec 570 authored for #408 | ✅ |
+| Spec 0570 authored for #408 | ✅ |
 | specs_authored=1 recorded at run time | ✅ |
 | First-action rule (kata-spec before triage) | ❌ PR #451 present → assessment protocol ran first |
 
-**Verdict**: Experiment 5 **PARTIAL SUCCESS**. Tail trigger successfully caused spec authoring (spec 570 written, reviewed, merged). But the first-action rule was violated for the 3rd consecutive experiment. The structural attractor (assessment protocol: `gh pr list` / `gh issue list`) runs before any behavioral commitment because open PRs demand immediate classification.
+**Verdict**: Experiment 5 **PARTIAL SUCCESS**. Tail trigger successfully caused spec authoring (spec 0570 written, reviewed, merged). But the first-action rule was violated for the 3rd consecutive experiment. The structural attractor (assessment protocol: `gh pr list` / `gh issue list`) runs before any behavioral commitment because open PRs demand immediate classification.
 
 **Learning**: Behavioral markers (SPEC_DUE) cannot override structural attractors. The assessment protocol is not optional — it's how the PM discovers what to do. To enforce spec-first ordering, the spec action must be embedded *within* the assessment protocol, not before it.
 
 ### Dim 3 Update (open_issues ≤ 7)
 
-At 13 — still above UPL (11.21). Down 1 from day1 (14→13). The April 19 evaluation surge (+9 issues) is the known cause. No new issues since April 19. Closing #408 (spec 570 covers 7/10 gaps) would bring count to 12 — still above target.
+At 13 — still above UPL (11.21). Down 1 from day1 (14→13). The April 19 evaluation surge (+9 issues) is the known cause. No new issues since April 19. Closing #408 (spec 0570 covers 7/10 gaps) would bring count to 12 — still above target.
 
 ### Metrics Recorded
 
@@ -253,7 +253,7 @@ At 13 — still above UPL (11.21). Down 1 from day1 (14→13). The April 19 eval
 
 ### open_issues update: 14 (up from 13)
 
-Issue #459 created by security engineer during Q3 as a spec 560 approval escalation. Triaged immediately. Open issues now 14 — additional CSV row recorded.
+Issue #459 created by security engineer during Q3 as a spec 0560 approval escalation. Triaged immediately. Open issues now 14 — additional CSV row recorded.
 
 ### Issue Closeability Analysis
 
@@ -272,10 +272,10 @@ Issue #459 created by security engineer during Q3 as a spec 560 approval escalat
 | #438 | Bug: fit-rc false success | Partial | Needs service startup investigation; more complex |
 | #439 | Docs: error message | ✅ | TW writes fix; PM merges |
 | #441 | Blocked: write protection | No | Requires human permission change or commit |
-| #459 | Process: spec 560 approval | Self-closing | Closes when spec 560 approved; not a product issue |
+| #459 | Process: spec 0560 approval | Self-closing | Closes when spec 0560 approved; not a product issue |
 
 **Agent-closeable by April 30**: #430, #435, #436, #437, #439 = up to 5 closes → 9 remaining
-**Maximum realistic**: +#429 (if investigation succeeds), +#459 (if spec 560 approved) = up to 7 closes → 7 remaining. Exactly at target — no margin.
+**Maximum realistic**: +#429 (if investigation succeeds), +#459 (if spec 0560 approved) = up to 7 closes → 7 remaining. Exactly at target — no margin.
 **Issues that cannot close by April 30**: #331, #332, #335, #357, #432 (spec path too long), #441 (human gate)
 
 **Primary obstacle**: 5 issues (#331, #332, #335, #357, #432) have no April 30 close path regardless of agent effort. These 5 alone put a floor of 5+ on open_issues. To reach ≤7, we need every other closeable issue to close AND nothing new to arrive. This is the irreducible constraint.
@@ -300,8 +300,8 @@ Root cause confirmed: the assessment protocol *must* discover open PRs before an
 
 ### New Obstacles Since Yesterday
 
-1. **Issue #459** — SE's spec 560 escalation; open_issues now 14.
-2. **Spec 590 direct commit to main** — no PR, no PM review. `8e3ffb21` pushed directly by Claude agent. Governance gap: spec PRs are bypassing the PM merge gate. Cannot retroactively gate-check; flagging for human awareness.
+1. **Issue #459** — SE's spec 0560 escalation; open_issues now 14.
+2. **Spec 0590 direct commit to main** — no PR, no PM review. `8e3ffb21` pushed directly by Claude agent. Governance gap: spec PRs are bypassing the PM merge gate. Cannot retroactively gate-check; flagging for human awareness.
 3. **PRs #454, #455, #456 merged without PM tracking** — same governance class. TW flagged this yesterday. Three spec/kata PRs merged before this storyboard session without PM review.
 
 ---
@@ -351,7 +351,7 @@ In `kata-product-pr/SKILL.md`:
 
 PR #462 branch: `fix/docs-summit-404-and-what-if-example`. Two files changed: new `website/docs/summit/index.md`, edited `website/summit/index.md`.
 
-### Spec 590 — Added to PM Tracking
+### Spec 0590 — Added to PM Tracking
 
 | Spec | Status | Origin | PM action |
 | --- | --- | --- | --- |
@@ -379,16 +379,16 @@ Action: Add a note to the wiki summary clarifying that `prs_merged` counts PM-ga
 | Event | Detail |
 | --- | --- |
 | PR #461 merged | fix(librpc): add ./package.json to exports map — **closes #437** (critical Guide blocker) |
-| PR #463 merged | approve: mark spec 590 spec approved |
+| PR #463 merged | approve: mark spec 0590 spec approved |
 | Issue #437 closed | Guide packaging regression resolved |
-| Spec 590 advanced | `spec draft` → `spec approved` (governance gap resolved — now has PR-based approval) |
+| Spec 0590 advanced | `spec draft` → `spec approved` (governance gap resolved — now has PR-based approval) |
 
 ### PR Classification
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
-| #453 | docs(specs): design 550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
+| #460 | docs(specs): approve design 0510 — worktree-based agent isolation | design approval | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
+| #453 | docs(specs): design 0550 seed contract landmark coverage | design | app/forward-impact-ci | trusted | 7/7 pass | **deferred** — design PRs require human review |
 
 ### Issue Triage
 

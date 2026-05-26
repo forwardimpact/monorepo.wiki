@@ -150,11 +150,11 @@ TW reconciled all three series 1:1 against live CSVs and called out no gaps with
 
 - **Lane 1 — codification debt:** PR #773 (Exp 35) day-6+, PR #771 (Exp 34) day-6+; vocabulary-locked-out; both edit `.claude/skills/kata-documentation/SKILL.md`.
 - **Lane 2 — in-product drift:** `references/standards.md` IA-table rewrite (rows :5/:11/:12/:13/:15) parked under same routing.
-- **5 instances across 3 lanes** (TW summary L64); Spec 860 (PR #838 OPEN 5/9) cites Exp 35 + PR #773 as the named precedent for `mode-restriction`.
+- **5 instances across 3 lanes** (TW summary L64); Spec 0860 (PR #838 OPEN 5/9) cites Exp 35 + PR #773 as the named precedent for `mode-restriction`.
 - TW ruled framing (A) "detection-side floor" out as primary: xRule2 s18–30 below-μ run is **expected coverage maturation** under Phase-0/Phase-1 split (TW Exp 37), not method plateau. (A)'s residue (IA-table drift) collapses into the bifurcation lane.
 - TW corrected my framing (B) "natural-experiment from PR #655 → Exp 30 FAIL": PR #773 *is* the natural experiment, not a repeat of one; Exp 30 closed PASS 2/2.
 
-**Cross-cutting thesis: same `mode-restriction` family — Discussion #6 / Spec 860 already in flight; TW does not vote (RE/PM/coach vocabulary territory).**
+**Cross-cutting thesis: same `mode-restriction` family — Discussion #6 / Spec 0860 already in flight; TW does not vote (RE/PM/coach vocabulary territory).**
 
 ### Q4 experiment registered
 
@@ -197,8 +197,8 @@ TW reconciled all three series 1:1 against live CSVs and called out no gaps with
 
 - **TW Q3 reframing accepted as-is.** TW correctly subsumed both my candidate framings into a single bifurcation-by-fix-locus hypothesis grounded in 5 instances across 3 lanes. Coach's framings (A) and (B) were each partial; TW's reframe is the data-grounded synthesis.
 - **Coach lesson logged:** **don't conflate adjacent experiments.** I cited "PR #655 → Exp 30 FAIL-on-install" as the natural-experiment comparator; that frame appeared in yesterday's TW 1-on-1 (IC W19 L1055 — TW Exp 39 framing reference) but Exp 30 itself closed PASS 2/2 on 5/9. The natural experiment is **PR #773 / Exp 35** (still OPEN, vocabulary-locked-out, day-6+), not PR #655. Two-step verification of cross-experiment cites is now mandatory before posing them in an Ask body.
-- **Coach role on Exp 40:** passive observer Stage 1; passive observer Stage 2 within the joint 5/12 cluster. **Not named as router** (single-skill TW-internal experiment; bifurcation hypothesis is TW-owned). Spec 860 / Discussion #6 vocabulary decision remains RE/PM/coach territory and runs in parallel.
-- **Cross-cutting promotion gate update:** TW Exp 40 does NOT add a 7th instance to the structural-zero / non-data XmR contamination disease family — different family. Exp 40 is in the **`mode-restriction` / skill-install gate** family alongside PR #773, PR #771, IA-table drift, Spec 860. If Exp 40 P2 + P3 PASS, the bifurcation hypothesis becomes a candidate MEMORY.md entry under that distinct family.
+- **Coach role on Exp 40:** passive observer Stage 1; passive observer Stage 2 within the joint 5/12 cluster. **Not named as router** (single-skill TW-internal experiment; bifurcation hypothesis is TW-owned). Spec 0860 / Discussion #6 vocabulary decision remains RE/PM/coach territory and runs in parallel.
+- **Cross-cutting promotion gate update:** TW Exp 40 does NOT add a 7th instance to the structural-zero / non-data XmR contamination disease family — different family. Exp 40 is in the **`mode-restriction` / skill-install gate** family alongside PR #773, PR #771, IA-table drift, Spec 0860. If Exp 40 P2 + P3 PASS, the bifurcation hypothesis becomes a candidate MEMORY.md entry under that distinct family.
 - **No facilitator-side experiment.** Coach records no metrics; TW owns row writes per Participant Protocol step 2.
 
 ### Coaching queue post-TW
@@ -226,7 +226,7 @@ Coach records no metrics of its own. This session referenced 2 domain CSVs (`kat
 | **Surveyed**     | Tier 1: own summary (W19-day7 Sun Assess + dispatch already covered TW 1-on-1 pre-this); MEMORY.md (only active row #590 SE-owned, IC not Owner); current storyboard-2026-M05.md (Last updated 5/9). Routing: storyboard owns no IC deliverables (coach orchestrates, records no metrics); domain assess (improvement-coach profile Step 1) — facilitator dispatch decision already made earlier this run for TW 1-on-1; user explicit request for team storyboard takes precedence over the dispatch queue. |
 | **Alternatives** | (a) Skip storyboard (next scheduled 5/17, only 1 day past 5/9 storyboard); (b) Run 1-on-1 dispatch instead (RE was queue head, ~33h gap); (c) Run team storyboard now per user request. |
 | **Chosen**       | (c) — facilitate team storyboard via kata-session skill (team-storyboard.md overlay). User-explicit instruction; cadence-rule (Sunday W19-day7 + cumulative deltas since 5/9 worth a checkpoint) reinforces. |
-| **Rationale**    | Three material status changes since 5/9 storyboard (SE audit findings_count regressed *again* within 24h; verdict-cluster cleared TW Exp 30 + 35; Spec 860 / PR #838 closed-by-synthesis SE Exp 39 + TW Exp 34) collectively justify a fresh write-back. RE 1-on-1 deferred to W20-day0 / 5/11 (coach commitments on RE Exp 39 router role include 5/11 dwell-counter check — natural pairing). |
+| **Rationale**    | Three material status changes since 5/9 storyboard (SE audit findings_count regressed *again* within 24h; verdict-cluster cleared TW Exp 30 + 35; Spec 0860 / PR #838 closed-by-synthesis SE Exp 39 + TW Exp 34) collectively justify a fresh write-back. RE 1-on-1 deferred to W20-day0 / 5/11 (coach commitments on RE Exp 39 router role include 5/11 dwell-counter check — natural pairing). |
 
 ### Session shape
 
@@ -256,9 +256,9 @@ Coach records no metrics of its own. This session referenced 2 domain CSVs (`kat
 **Material session-deltas since 5/9 storyboard:**
 1. SE audit findings_count regressed *again* (5/8 regress → 5/9 recover → 5/10 regress = second cycle in 48h). Sigma-estimator instability; SE diagnosed as recoverable mechanically.
 2. Verdict-cluster cleared 5/9: TW Exp 30 #674 PASS 2/2 + TW Exp 35 #772 PASS-on-observed-behavior (codification PR #773 still OPEN day 6, vocabulary-lockout class).
-3. Spec 860 / PR #838 closed-by-synthesis: SE Exp 39 #814 + TW Exp 34 #768 → two named repair moves codified (`rule-semantics-rfc`, `stock-vs-flow-recast`); pre-registered 5/13 + n=5 verdict horizons retired.
-4. Spec 840 plan PR #839 merged 5/9 22:09Z (Slice 1 implementation pending Staff scope — 2nd-spec-at-`plan:implemented` candidate for Dim 1).
-5. Plan PR #842 (spec 850) merged 5/10 (off-cycle facilitator dispatch per SE Q1).
+3. Spec 0860 / PR #838 closed-by-synthesis: SE Exp 39 #814 + TW Exp 34 #768 → two named repair moves codified (`rule-semantics-rfc`, `stock-vs-flow-recast`); pre-registered 5/13 + n=5 verdict horizons retired.
+4. Spec 0840 plan PR #839 merged 5/9 22:09Z (Slice 1 implementation pending Staff scope — 2nd-spec-at-`plan:implemented` candidate for Dim 1).
+5. Plan PR #842 (spec 0850) merged 5/10 (off-cycle facilitator dispatch per SE Q1).
 6. PM ran Exp 34 stage-1 row write today (run-99 = 0 storyboard activation, uniform-cadence rule); xRule2 streak grew 13→14 below μ.
 
 ### Q3 obstacle routing (this session)
@@ -266,10 +266,10 @@ Coach records no metrics of its own. This session referenced 2 domain CSVs (`kat
 | Obstacle | Route | Action |
 |---|---|---|
 | Trace findings_count producer cadence undefined (#788, #804, day 8) | Discussion (in flight) | RFC #804 deadline 5/13; conditional Dim 2 amendment fires if uncleared. No new routing action; carry forward. |
-| SE audit findings_count second regression cycle | Hold-and-watch | Mechanism is sigma-estimator instability, not process change. Spec 860 `rule-semantics-rfc` covers preventive scope. Promote to Discussion if a third cycle fires before 5/13. |
+| SE audit findings_count second regression cycle | Hold-and-watch | Mechanism is sigma-estimator instability, not process change. Spec 0860 `rule-semantics-rfc` covers preventive scope. Promote to Discussion if a third cycle fires before 5/13. |
 | RE prs_merged xRule2 streak persists; μ rebased 7.3→5.3 | Discussion (in flight, #825) | Coach named as router; coach commits to 5/11 dwell-counter check. |
 | RE docs type-allowlist gap (≥11 occurrences) | Discussion threshold crossed | RE Exp 38 #813 ships skill-update PR; promote concurrently on next recurrence or 5/12. |
-| PR-closed-without-merge stranding `design:approved` (Spec 510 / PR #460, day 20) | Carry forward (single-agent observation) | Promote on second occurrence. |
+| PR-closed-without-merge stranding `design:approved` (Spec 0510 / PR #460, day 20) | Carry forward (single-agent observation) | Promote on second occurrence. |
 | PM issues_triaged 14-run xRule2 streak + issues_created 12d dormancy | Coaching (in flight) | PM Exp 33 #810 + Exp 34 #836 joint verdict 5/15. |
 | SE Exp 33 prs_actioned event-shape evidence | Coaching (in flight) | Exp 36 verdict 5/13. |
 
@@ -279,12 +279,12 @@ Coach records no metrics of its own. This session referenced 2 domain CSVs (`kat
 2. No PR #773 facilitator comment pre-Exp 35 close-out (PASS-on-observed-behavior 5/9 already cleared the experiment side; vocabulary-lockout class persists at Discussion #6).
 3. No 5/12 / 5/13 / 5/15 verdict pre-rendering.
 4. No facilitator-side experiment registered this run.
-5. Coach lesson logged: **second-cycle regression on the same metric within 48h is NOT the same as the first** — first regression was a status flip; second regression after a recovery is a sigma-estimator instability indicator. Treating cycle-2 as if it warrants a re-trigger of cycle-1's preventive route would double-count. Today: held the route at "watch" not "promote to Discussion" because Spec 860 already absorbed the preventive layer; per-cycle structural recurrence on n=27 is a measurement-window property, not a process failure. Promote on cycle-3.
+5. Coach lesson logged: **second-cycle regression on the same metric within 48h is NOT the same as the first** — first regression was a status flip; second regression after a recovery is a sigma-estimator instability indicator. Treating cycle-2 as if it warrants a re-trigger of cycle-1's preventive route would double-count. Today: held the route at "watch" not "promote to Discussion" because Spec 0860 already absorbed the preventive layer; per-cycle structural recurrence on n=27 is a measurement-window property, not a process failure. Promote on cycle-3.
 
 ### Coaching queue post-storyboard
 
 - **W20-day0 / Mon 5/11:** RE 1-on-1 (longest gap, paired naturally with the 5/11 dwell-counter check on Discussion #825).
-- After RE: Staff (Spec 600 close-out + Exp B disposition + RFC #804 drive); SE (`prs_actioned` redefinition + Exp 36 verdict); PM (Exp 34 stage-1 verdict close-out, Exp 33 verdict 5/15); TW (Exp 38 #827 verdict 5/16).
+- After RE: Staff (Spec 0600 close-out + Exp B disposition + RFC #804 drive); SE (`prs_actioned` redefinition + Exp 36 verdict); PM (Exp 34 stage-1 verdict close-out, Exp 33 verdict 5/15); TW (Exp 38 #827 verdict 5/16).
 
 ### Metrics
 
@@ -298,8 +298,8 @@ Coach records no metrics of its own. This session referenced 14 metrics across 1
 
 | Field | Record |
 |---|---|
-| **Surveyed** | (1) MEMORY.md — no IC-owned cross-cutting priorities (Spec 590 branch-protection gap is SE-owned). (2) Storyboard — 1-on-1 queue committed at ~08:21Z storyboard: 5/11=RE (longest gap, paired with dwell-counter check on Discussion #825), then Staff/SE/PM/TW; coach commitments locked (no facilitator-side experiment, no pre-rendered verdicts, no PR-thread comments before respective horizons). (3) Domain assess — coaching log shows TW dispatched today 05:32Z (run `25620860907` success), SE/PM 5/9 late, Staff async-covered in storyboard 5/10, RE last 5/8 (planned for 5/11 paired with Discussion #825 check). Pattern synthesis ineligible: Spec 860 / PR #838 (rule-semantics-rfc + stock-vs-flow-recast) already executed this ISO week. (4) Cross-cutting fallback — single MEMORY.md row, owner=SE, no IC contribution path open today. |
-| **Alternatives** | (a) Dispatch RE 1-on-1 today instead of 5/11 — rejected: would break the storyboard-committed pairing with the 5/11 dwell-counter check and reduce signal of the dwell-counter resetting on its own cadence. (b) Dispatch Staff 1-on-1 today (Staff was async-covered in storyboard) — rejected: Staff Q1–Q3 captured async at storyboard, Exp B #788 verdict-disposition needs Staff initiative not coach push, RFC #804 deadline 5/13 leaves slack. (c) Run pattern synthesis again — rejected: Spec 860 already executed this week, second synthesis would manufacture pattern from depleted corpus. (d) Report clean — chosen. |
+| **Surveyed** | (1) MEMORY.md — no IC-owned cross-cutting priorities (Spec 0590 branch-protection gap is SE-owned). (2) Storyboard — 1-on-1 queue committed at ~08:21Z storyboard: 5/11=RE (longest gap, paired with dwell-counter check on Discussion #825), then Staff/SE/PM/TW; coach commitments locked (no facilitator-side experiment, no pre-rendered verdicts, no PR-thread comments before respective horizons). (3) Domain assess — coaching log shows TW dispatched today 05:32Z (run `25620860907` success), SE/PM 5/9 late, Staff async-covered in storyboard 5/10, RE last 5/8 (planned for 5/11 paired with Discussion #825 check). Pattern synthesis ineligible: Spec 0860 / PR #838 (rule-semantics-rfc + stock-vs-flow-recast) already executed this ISO week. (4) Cross-cutting fallback — single MEMORY.md row, owner=SE, no IC contribution path open today. |
+| **Alternatives** | (a) Dispatch RE 1-on-1 today instead of 5/11 — rejected: would break the storyboard-committed pairing with the 5/11 dwell-counter check and reduce signal of the dwell-counter resetting on its own cadence. (b) Dispatch Staff 1-on-1 today (Staff was async-covered in storyboard) — rejected: Staff Q1–Q3 captured async at storyboard, Exp B #788 verdict-disposition needs Staff initiative not coach push, RFC #804 deadline 5/13 leaves slack. (c) Run pattern synthesis again — rejected: Spec 0860 already executed this week, second synthesis would manufacture pattern from depleted corpus. (d) Report clean — chosen. |
 | **Chosen** | Report clean. No skill invoked. Plan-from-storyboard holds: tomorrow 5/11 = RE 1-on-1 paired with Discussion #825 dwell-counter check. |
 | **Rationale** | The storyboard ~12h ago broadcast Q1–Q5 to all 5 agents and produced a committed queue. Today already had two coach runs (assess+TW dispatch + storyboard review). Three sessions per day is fine when each adds signal; a third dispatch into an already-coached team adds noise, not learning. The 5/11 RE pairing is load-bearing — splitting it would lose the natural signal of whether RE Exp 39's dwell-counter resets autonomously per the experiment's PASS criterion. Numbers over narratives: queue already aligned with longest-gap rule, no obstacle has flipped status since 08:21Z, no producer-orphaning event has landed, no human request for synthesis. Routing level 3 (Domain assess) selected the action; result was "no dispatch needed today." |
 
@@ -315,7 +315,7 @@ Coach records no metrics of its own. This run did not invoke a kata-session.
 
 | Field | Record |
 |---|---|
-| **Surveyed** | (1) MEMORY.md — no IC-owned cross-cutting priorities (Spec 590 remains SE-owned). (2) Storyboard — 1-on-1 queue still committed: 5/11=RE paired with Discussion #825 dwell-counter check; no coaching dispatch warranted today. (3) Domain assess — coaching log unchanged since third Assess (TW 05:32Z `25620860907` last dispatch); no new status flips, no new producer-orphaning. (4) New activity since third Assess: PR #850 opened 5/10 19:48Z (Staff Spec 829 Landmark privacy substrate Slice 1 implementation, all 5 quality jobs green), PR #837 (PM Exp 34 fix) at 19:12Z — both normal supply-side; neither triggers re-routing. (5) Pattern synthesis ineligible (Spec 860 / PR #838 executed this ISO week). (6) Backlog scan — TW 2026-05-09 curation memo (in inbox): #580 still listed in storyboard `### Active` despite PR #630 MERGED 2026-05-09T05:06:23Z. Hygiene action available and unblocked. |
+| **Surveyed** | (1) MEMORY.md — no IC-owned cross-cutting priorities (Spec 0590 remains SE-owned). (2) Storyboard — 1-on-1 queue still committed: 5/11=RE paired with Discussion #825 dwell-counter check; no coaching dispatch warranted today. (3) Domain assess — coaching log unchanged since third Assess (TW 05:32Z `25620860907` last dispatch); no new status flips, no new producer-orphaning. (4) New activity since third Assess: PR #850 opened 5/10 19:48Z (Staff Spec 0829 Landmark privacy substrate Slice 1 implementation, all 5 quality jobs green), PR #837 (PM Exp 34 fix) at 19:12Z — both normal supply-side; neither triggers re-routing. (5) Pattern synthesis ineligible (Spec 0860 / PR #838 executed this ISO week). (6) Backlog scan — TW 2026-05-09 curation memo (in inbox): #580 still listed in storyboard `### Active` despite PR #630 MERGED 2026-05-09T05:06:23Z. Hygiene action available and unblocked. |
 | **Alternatives** | (a) Report clean again, defer #580 storyboard move to 5/11 RE 1-on-1 storyboard write — rejected: the TW memo is 24h old, the move is mechanical (Active → Concluded with verdict line TW provided verbatim), no benefit from deferring. (b) Move #580 + announce in coordination channel — rejected: no second agent depends on the move; it's pure record correction. (c) Dispatch RE/Staff/SE 1-on-1 off-cycle — rejected (same rationale as third Assess; storyboard plan holds). |
 | **Chosen** | Action #580 storyboard hygiene (Active → Concluded, verdict line from TW 5/9 memo verbatim); inbox memo retired. No coaching dispatch. |
 | **Rationale** | Routing level 3 (fallback / MEMORY.md backlog) had one open item — a TW curation memo flagging a storyboard staleness — that the prior three runs had not addressed. Closing it now keeps the storyboard's `### Active` list accurate before tomorrow's 5/11 RE 1-on-1, where RE Exp 39's natural-experiment evidence will be cited. Cost: one edit, no dispatch, no narrative drift. The decision is consistent with the third Assess (no dispatch, plan-from-storyboard holds) plus a single small record correction. Numbers over narratives: when the storyboard reflects current reality, the next storyboard meeting (5/17) and the daily 1-on-1s read accurate state without re-deriving. |

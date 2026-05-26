@@ -36,7 +36,7 @@ passwords, private keys, connection strings, JWTs).
 | --- | --- | --- | --- |
 | 1 | `secrets.CI_APP_ID` in commit email (publish-skills.yml:100) | info | GitHub App IDs are public identifiers; standard bot email pattern |
 | 2 | Hardcoded Supabase demo JWT secret (env-secrets.js:53-54) | info | Standard Supabase CLI local-dev convention; well-documented |
-| 3 | `.gitleaks.toml` uses only default rules (no custom patterns) | low | Default ruleset covers 100+ patterns; adequate for this repo |
+| 3 | `.gitleaks.toml` uses only default rules (no custom patterns) | low | Default ruleset covers 0100+ patterns; adequate for this repo |
 | 4 | No local pre-commit hooks for gitleaks | low | CI catches on every push/PR to main; structural improvement for future |
 | 5 | Demo credentials in auth-user.js (`demo@example.com`/`demo123456`) | info | Expected local-dev defaults; clearly documented |
 
@@ -118,7 +118,7 @@ and all inline suppressions are properly justified.
 
 **Topic**: cicd-pipeline — first audit of this topic, selected per coverage map
 (never audited). Fifth topic overall (5/8). Pre-identified findings from
-static-analysis audit (justfile sed gap) and spec 590 CI bypass evidence.
+static-analysis audit (justfile sed gap) and spec 0590 CI bypass evidence.
 
 ### Scope
 
@@ -149,7 +149,7 @@ declarations, SHA pins, concurrency groups, and timeout settings.
 
 | # | Finding | Severity | Rationale |
 | --- | --- | --- | --- |
-| 1 | Branch protection rules not verifiable via API (403 on `gh api repos/.../branches/main/protection`). Spec 590 CI bypass concern remains open. | medium | Infrastructure audit gap — requires admin API access to verify whether required status checks apply to direct pushes |
+| 1 | Branch protection rules not verifiable via API (403 on `gh api repos/.../branches/main/protection`). Spec 0590 CI bypass concern remains open. | medium | Infrastructure audit gap — requires admin API access to verify whether required status checks apply to direct pushes |
 | 2 | All 3 check workflows (quality, test, security) trigger on both `push` and `pull_request` to main | info | Positive — no CI gap between push and PR paths |
 | 3 | Both publish workflows (npm, macOS) gate on composite audit action before publishing | info | Positive — defense-in-depth on the publish path |
 | 4 | All 20 third-party action references use full SHA pins with version comments | info | Positive — compliant with supply chain policy |
@@ -273,12 +273,12 @@ Board moved from 7/10 to 8/10 dimensions met.
 - days_since_topic_audit: 0
 - XmR n-counts: open_vulnerabilities=5, days_since_topic_audit=5 (n=15 threshold
   corrected from n=8; reaching n=15 ~April 30 at daily pace)
-- Spec 560 (supabase-security-hardening) registered on main (PR #448 merged);
-  corrected erroneous spec 540 reference in wiki
+- Spec 0560 (supabase-security-hardening) registered on main (PR #448 merged);
+  corrected erroneous spec 0540 reference in wiki
 
 **Q3 — Obstacles:**
 1. Next audit topic: static-analysis (April 21) — no blocking obstacle
-2. Spec 560: pure wait on human approval to advance from spec draft to spec approved
+2. Spec 0560: pure wait on human approval to advance from spec draft to spec approved
 3. Assess gate gap: working-tree STATUS read corrected — will use
    `git show main:specs/STATUS` going forward; structural fix belongs in
    storyboard/design/plan skill wording (SE's Experiment 5 covers design/plan;
@@ -310,18 +310,18 @@ Dims 7 (audit coverage ≥3/8) and 9 (open vulnerabilities = 0) both ✅. PR #45
 - 2 rows appended to triage/2026.csv (storyboard-W17-day2 run tag)
 
 **Q3 — Obstacles:**
-1. Spec 560: spec draft awaiting human approval. Two HIGH findings in live code.
+1. Spec 0560: spec draft awaiting human approval. Two HIGH findings in live code.
    → Issue #459 filed (help wanted) — escalation ladder documented.
 2. Issue #437 (librpc exports map): SE-scope fix identified; one-line change;
    write fix PR post-storyboard.
 3. Remaining audit topics (4): cicd-pipeline prioritised first — pre-identified
-   finding (justfile sed gap) and spec 590 CI bypass evidence add to scope.
+   finding (justfile sed gap) and spec 0590 CI bypass evidence add to scope.
 4. XmR data: all metrics at insufficient_data; earliest n=8 ~April 23.
 
 **Q4 — Next step:**
 cicd-pipeline audit on April 22. Pre-identified finding: just audit-vulnerabilities
 justfile recipe missing sed 's/workspace:\*/\*/g' workaround (false confidence on
-local audit). Spec 590 direct-commit CI bypass added to audit scope (branch
+local audit). Spec 0590 direct-commit CI bypass added to audit scope (branch
 protection may not require CI on direct pushes to main).
 
 Expected outcomes recorded before running:
@@ -336,7 +336,7 @@ Same-session: fix PR for issue #437 (librpc exports map) — post-storyboard tod
 with audit_topics_covered_ever=5 and days_since_topic_audit=0; #437 fix PR in PM
 queue.
 
-**Spec 560 escalation ladder:**
+**Spec 0560 escalation ladder:**
 - Today: issue #459 filed (help wanted)
 - April 23: raise explicitly in storyboard Q3 if no human signal
 - April 24: formal risk documentation if still no signal (live HIGH findings,
@@ -346,9 +346,9 @@ queue.
 
 **Q1 — Target condition review:**
 Board entered at 8/11 green (facilitator snapshot). Corrections confirmed:
-dim #6 (spec 480 implemented), dim #11 (spec 550 plan approved) both green.
+dim #6 (spec 0480 implemented), dim #11 (spec 0550 plan approved) both green.
 Dim #3 (open issues) at 11 — still 4 above ≤7 target. **10/11 green**. No
-dimension revision needed. Spec 560 escalation ladder retired — spec advanced
+dimension revision needed. Spec 0560 escalation ladder retired — spec advanced
 to `design approved` (PR #480 merged); issue #459 self-closed.
 
 **Q2 — Actual condition (live measurements):**
@@ -368,7 +368,7 @@ to `design approved` (PR #480 merged); issue #459 self-closed.
    front-load each audit with trust-boundary scoping pass.
 2. Libraries breadth (28): audit high-surface subset (libsecret, librc,
    libstorage, librpc, libsupervise, libharness), document deferred libs.
-3. Spec 560 timing-safe comparison: plan must resolve `crypto.subtle.timingSafeEqual`
+3. Spec 0560 timing-safe comparison: plan must resolve `crypto.subtle.timingSafeEqual`
    availability in Deno — not a blocker to plan start, but a gate before
    plan approved.
 4. No obstacle to daily metrics recording — wiki auto-commit working.
@@ -386,7 +386,7 @@ Expected outcomes (pre-registered):
   SSRF documentation); any HIGH → spec filed same session
 - Trust boundary map + OWASP applicability table in wiki artifact
 
-Spec 560 plan review: SE reviews plan draft before it moves to `plan approved`.
+Spec 0560 plan review: SE reviews plan draft before it moves to `plan approved`.
 Specific focus: `timingSafeEqual` resolved, no string-comparison fallback.
 
 **Q5 — Feedback date:** April 23. Verification (observable without SE report):
@@ -398,12 +398,12 @@ Specific focus: `timingSafeEqual` resolved, no string-comparison fallback.
 - If HIGH findings: new issue or spec opened April 23 (check `gh issue list`)
 - If MEDIUM: finding cited with file path and line number in wiki
 
-**Additional: Spec 590 evidence log:**
-- April 21: human direct-to-main commit (spec 580 plan, 7 files) bypassed
+**Additional: Spec 0590 evidence log:**
+- April 21: human direct-to-main commit (spec 0580 plan, 7 files) bypassed
   format gate. RE measured `formatting_regressions_fixed=7`. Corroborates
   branch protection gap identified in cicd-pipeline audit.
 - April 22: PM merged PR #484 with 2/7 CI checks pending (test + e2e).
-  Policy-level violation. Technical enforcement (spec 590) would prevent this.
-- Spec 590 currently at `design approved` — plan work next session (SE, after
-  spec 560 plan).
+  Policy-level violation. Technical enforcement (spec 0590) would prevent this.
+- Spec 0590 currently at `design approved` — plan work next session (SE, after
+  spec 0560 plan).
 

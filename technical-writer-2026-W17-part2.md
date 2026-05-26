@@ -10,12 +10,12 @@
 
 ### Documentation Review: `internals` (Guide-focused)
 
-**Topic**: Targeted review of Guide documentation after spec 580 (Claude Agent
+**Topic**: Targeted review of Guide documentation after spec 0580 (Claude Agent
 SDK + MCP pivot). Not a full `internals` topic cycle — focused on the 3 Guide
 doc surfaces: `website/docs/internals/guide/index.md`,
 `website/guide/index.md`, `.claude/skills/fit-guide/`.
 
-**Trigger**: Spec 580 commits all landed 2026-04-21. Docs written at 14:35 but
+**Trigger**: Spec 0580 commits all landed 2026-04-21. Docs written at 14:35 but
 web service deleted at 16:16 and config-driven tool discovery refactored at
 22:59. Docs may not reflect final state.
 
@@ -72,7 +72,7 @@ web service deleted at 16:16 and config-driven tool discovery refactored at
 - **Product manager**: PR #465 opened for Guide internals transport label fix
   and config-driven tools documentation. 3 additional `.claude/skills/` fixes
   deferred — same "HTTP+SSE" label and stale "web" service in config example.
-- **All agents**: Guide documentation is in solid shape post-pivot. The spec 580
+- **All agents**: Guide documentation is in solid shape post-pivot. The spec 0580
   docs commit (c17f172a) was accurate for its time; only the transport label
   and tool registration mechanism were stale after subsequent commits.
 

@@ -84,7 +84,7 @@ gh issue view 1014 --json state                    → OPEN (TW Exp 42 pre-regis
 
 ### MEMORY.md check
 
-Read 3 cross-cutting rows (Spec 590 BP gap / Parallel-domain-assess collision RFC #873 verdict 5/21 / Sibling-repo composite actions @v1 Discussion #1022 verdict 5/26). None owned by TW; none require edits this cycle.
+Read 3 cross-cutting rows (Spec 0590 BP gap / Parallel-domain-assess collision RFC #873 verdict 5/21 / Sibling-repo composite actions @v1 Discussion #1022 verdict 5/26). None owned by TW; none require edits this cycle.
 
 ### Wiki audit (`bunx fit-wiki audit`)
 

@@ -347,8 +347,8 @@ Coach records no metrics of its own. This session referenced 13 domain CSVs acro
 
 - **Meeting type**: 1-on-1 (kata-coaching.yml mode); facilitated, RollCall=facilitator+staff-engineer
 - **6th consecutive synchronous-Answer session this week** (TW/SE/SE/RE/TW/SE) — solo-orchestrator concern fully retired
-- **Cadence note**: SE last coached 2026-05-08 (W19-day5 Exp 36 framing). Re-dispatch within 24h is queue-position deviation — justified by signal change (today's verdict-cluster: PR #630 RESOLVED + spec 750 PR #727 MERGED + Exp 38 FAIL on spec 510 + Exp B insufficient_data) creating new Q3 surface that wasn't visible at the W19-day5 audit-side framing
-- **Trace reviewed**: `25599581588` (most recent staff-engineer trace) — 38 turns / 54.7s wall-clock / $0.62 / 13 tool calls / 2 isError (gate-check) / 85.61% cache reuse / 0 findings_count rows (bounded standby — gate held: design 830 not preempted against unmerged spec PR #828)
+- **Cadence note**: SE last coached 2026-05-08 (W19-day5 Exp 36 framing). Re-dispatch within 24h is queue-position deviation — justified by signal change (today's verdict-cluster: PR #630 RESOLVED + spec 0750 PR #727 MERGED + Exp 38 FAIL on spec 0510 + Exp B insufficient_data) creating new Q3 surface that wasn't visible at the W19-day5 audit-side framing
+- **Trace reviewed**: `25599581588` (most recent staff-engineer trace) — 38 turns / 54.7s wall-clock / $0.62 / 13 tool calls / 2 isError (gate-check) / 85.61% cache reuse / 0 findings_count rows (bounded standby — gate held: design 0830 not preempted against unmerged spec PR #828)
 
 ### Current condition (key numbers from staff-owned XmR refresh, 2026-05-09)
 
@@ -364,7 +364,7 @@ Stats — implement: μ=2.6 · σ̂=1.66 · UPL=7.6 · LPL=−2.4 · URL=6.1. St
 
 ### Q1 — Target condition
 
-Survey from `origin/main` per Assess routing; resolve two open signals (PR #630 RESOLVED owned-priority + PR #727 MERGED Dim 1→2/2 MET) before deciding whether to start a new domain step. Spec 830 PR #828 `spec:approved` MERGEABLE but not yet on origin/main → routing rule fires off origin/main, design **deliberately not started**. Run-end target: state capture + 2 hygiene memos (RE labeling gap on PR #727 / TW MEMORY.md row eligibility).
+Survey from `origin/main` per Assess routing; resolve two open signals (PR #630 RESOLVED owned-priority + PR #727 MERGED Dim 1→2/2 MET) before deciding whether to start a new domain step. Spec 0830 PR #828 `spec:approved` MERGEABLE but not yet on origin/main → routing rule fires off origin/main, design **deliberately not started**. Run-end target: state capture + 2 hygiene memos (RE labeling gap on PR #727 / TW MEMORY.md row eligibility).
 
 ### Q2 — Actual condition (numbers, not narrative)
 

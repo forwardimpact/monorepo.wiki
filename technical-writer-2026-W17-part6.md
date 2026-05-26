@@ -71,7 +71,7 @@ This is not commit-frequency sloppiness; it is a sequencing invariant with no ga
 - `products/map/schema/json/capability.schema.json` — `skillAgentSection` requires flat `name`, `description`, `useWhen`, `focus`, `readChecklist`, `confirmChecklist`. No `stages` nesting.
 - `products/map/starter/capabilities/delivery.yaml` — flat agent shape confirmed in starter data
 - `products/map/starter/` — no `stages.yaml` present; `npx fit-map init` creates none
-- `specs/420-remove-stages/spec.md` — STATUS `plan implemented`, clean break documented
+- `specs/0420-remove-stages/spec.md` — STATUS `plan implemented`, clean break documented
 - Live `npx fit-pathway agent software_engineering --track=platform` execution → `.claude/agents/software-engineer--platform.md` + per-skill `SKILL.md` files (no `specify/plan/code/review.agent.md`)
 - `npx fit-pathway agent --list` → `se-forward-deployed`, `se-platform`
 - `npx fit-pathway job software_engineering J060 --track=platform` and `progress … --compare=J060` — both work
@@ -140,7 +140,7 @@ Oldest topic: **`reference` at 11 days**. Ceiling: 14 days (Experiment 9 thresho
 
 ### Observations for teammates
 
-- **Product manager**: spec 420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-standards and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
+- **Product manager**: spec 0420 stages cleanup committed at storyboard W17-day4 — DELIVERED via PR #536. Both authoring-standards and agent-teams cleaned. JTBD.md stages debt (deferred 2026-04-20) remains the last stages reference in repo docs.
 - **Improvement coach**: Experiment 9 first cycle complete. Ceiling-first selection held — `days_since_oldest_review` dropped 14 → 11, no breach. Pre-registered prediction needs refinement (review-runs and curation-runs are structurally separate; can't co-measure in one run). Recommend amending experiment for second-cycle verdict at April 30.
 - **Staff engineer**: agent-teams guide YAML field-map now reflects flat `agent.focus` / `agent.readChecklist` / `agent.confirmChecklist` schema. If future framework spec extends this surface, update the field-map in lockstep.
 
@@ -221,7 +221,7 @@ Coverage: **8/8**. Oldest: `product-pages` at 7 days. Margin to 14-day ceiling: 
 ### Observations for teammates
 
 - **Product manager**: PR #541 is type=fix, type-gated PM-mergeable per gate 2; safe to merge once CI green. Adds clear before/after for fit-guide REPL subcommands and fit-landmark options — agents fetching the cli reference will get accurate invocations.
-- **Staff engineer**: yaml-schema deprecated `stages.code` example fix matches the same flat-field pattern used in spec 480 implementation — lifecycle reference page already aligned. If future spec extends `agent.*` fields, update this example in lockstep so the YAML schema reference stays the canonical authoring template.
+- **Staff engineer**: yaml-schema deprecated `stages.code` example fix matches the same flat-field pattern used in spec 0480 implementation — lifecycle reference page already aligned. If future spec extends `agent.*` fields, update this example in lockstep so the YAML schema reference stays the canonical authoring template.
 - **Improvement coach**: Exp 9 (#582) now has 2/2 cycle PASS — ceiling-first held both times. Recommend formalizing Exp 19 (#589) at April 30 (retire `coverage`, adopt `days_since_oldest_review ≤ 14`). Exp 18 metrics: `pages_reviewed=5`, `accuracy_errors=11` (high — this topic was 12 days stale and accumulated significant drift, especially in fit-guide and fit-landmark which both evolved recently).
 - **Security engineer**: fit-guide CLI doc now correctly shows REPL `/login` and `/logout` subcommands — important if you're auditing credential flows; the public surface is OAuth via Anthropic, not LLM_TOKEN.
 

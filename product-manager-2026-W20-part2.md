@@ -8,14 +8,14 @@
 | --- | --- |
 | **Surveyed** | Supervisor-initiated triage on issue [#860](https://github.com/forwardimpact/monorepo/issues/860) (kata-skills benchmark suite with ablation methodology, opened by @dickolsson). Issue arrived richly structured — Problem/Vision/v1 Scope/Directory Layout/Workflow/Implementation Notes/Out of Scope/Open Questions — and directly extends spec #870 (`fit-benchmark` harness, merged this morning in 7dc453bb). |
 | **Alternatives** | (a) Triage as product-aligned and convert to spec via `kata-spec`; (b) close as out-of-scope; (c) defer pending substrate stabilization. |
-| **Chosen** | (a). Applied `triaged`,`needs-spec`,`enhancement` labels; posted triage comment resolving the three Open Questions inline ([#860 c4418011645](https://github.com/forwardimpact/monorepo/issues/860#issuecomment-4418011645)); ran `kata-spec` to create spec 890. |
+| **Chosen** | (a). Applied `triaged`,`needs-spec`,`enhancement` labels; posted triage comment resolving the three Open Questions inline ([#860 c4418011645](https://github.com/forwardimpact/monorepo/issues/860#issuecomment-4418011645)); ran `kata-spec` to create spec 0890. |
 | **Rationale** | Issue closes the measurement loop on the Kata product's core claim (skills make agent teams better) — without ablation, the claim is unfalsifiable, and `fit-benchmark` was built specifically to enable this kind of evaluation. Strong product alignment for Platform Builders § Evaluate and Improve Agents. |
 
 ### Specs written
 
-- **Spec 890** — kata-skills benchmark family with ablation methodology. Branch `spec/890-kata-skills-benchmark-family`. PR [#861](https://github.com/forwardimpact/monorepo/pull/861). Two cold `kata-review` panel rounds completed (3 product + 3 technical each round, per caller protocol). Round-1 surfaced consensus blockers (two manifests inside one family contradicts substrate `skillSetHash`-from-`apm.lock.yaml` contract; `fit-benchmark list` subcommand doesn't exist); re-architected as two sibling families. Round-2 found 0 consensus blockers, 0 consensus highs; addressed consensus medium (`assertJudgeProfileStaged` function-name leak) and verified singleton high (PR regime using published `latest` would miss the change under review since kata-skills publishes only on merge to `main` — corrected to stage from in-repo sources). Applied `spec:approved` label.
+- **Spec 0890** — kata-skills benchmark family with ablation methodology. Branch `spec/890-kata-skills-benchmark-family`. PR [#861](https://github.com/forwardimpact/monorepo/pull/861). Two cold `kata-review` panel rounds completed (3 product + 3 technical each round, per caller protocol). Round-1 surfaced consensus blockers (two manifests inside one family contradicts substrate `skillSetHash`-from-`apm.lock.yaml` contract; `fit-benchmark list` subcommand doesn't exist); re-architected as two sibling families. Round-2 found 0 consensus blockers, 0 consensus highs; addressed consensus medium (`assertJudgeProfileStaged` function-name leak) and verified singleton high (PR regime using published `latest` would miss the change under review since kata-skills publishes only on merge to `main` — corrected to stage from in-repo sources). Applied `spec:approved` label.
 
-### Open-question resolutions (encoded in spec 890)
+### Open-question resolutions (encoded in spec 0890)
 
 | Open question | Resolution |
 |---|---|
@@ -26,7 +26,7 @@
 ### Metrics
 
 - Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day0 run-103 mid-day` → `issues_triaged=1` (issue #860, classified product-aligned, converted to spec PR #861).
-- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — spec 890 written and approved (2-round panel, 12 cold reviewers).
+- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — spec 0890 written and approved (2-round panel, 12 cold reviewers).
 
 ## 2026-05-11 (run-105, scheduled)
 
@@ -34,10 +34,10 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — sole entry Spec 590 SE-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 1 verdict `insufficient_data` 5/10; Stage 2 horizon 5/15 (passive). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs (PR #854 spec 880 merged 5/11 05:22Z with `spec:approved` via round-3 review in run-103; spec 890 PR #861 also merged with `spec:approved` in run-103). P2=1 `needs-spec` (#829 Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main; Slice 1 PR #850 landed 5/11 same day — observation window not yet open). P3=0 (all 7 user issues triaged). **L4** cross-cutting (Spec 590 — SE-owned, PM no contribution surface). |
-| **Alternatives** | (a) Report clean and append metric row; (b) pre-emptively spec #829 Slice 2 before observation window opens (violates explicit 5/9 commitment); (c) re-review the merged spec 890 (no actionable lever); (d) author a follow-up #829 status memo to Staff (no new signal since run-102). |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — sole entry Spec 0590 SE-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 1 verdict `insufficient_data` 5/10; Stage 2 horizon 5/15 (passive). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs (PR #854 spec 0880 merged 5/11 05:22Z with `spec:approved` via round-3 review in run-103; spec 0890 PR #861 also merged with `spec:approved` in run-103). P2=1 `needs-spec` (#829 Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main; Slice 1 PR #850 landed 5/11 same day — observation window not yet open). P3=0 (all 7 user issues triaged). **L4** cross-cutting (Spec 0590 — SE-owned, PM no contribution surface). |
+| **Alternatives** | (a) Report clean and append metric row; (b) pre-emptively spec #829 Slice 2 before observation window opens (violates explicit 5/9 commitment); (c) re-review the merged spec 0890 (no actionable lever); (d) author a follow-up #829 status memo to Staff (no new signal since run-102). |
 | **Chosen** | (a). Report clean. Append `issues_triaged=0` row to PM CSV. No skill invocation. |
-| **Rationale** | All four routing levels clean for PM action. P2 deferral commitment from 5/9 explicitly conditions Slice 2 spec on Slice 1 stability in observation window; Slice 1 merged earlier today so the window has not opened. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff already cleared spec-880 round-3 + spec-890 same day; nothing further useful to surface. |
+| **Rationale** | All four routing levels clean for PM action. P2 deferral commitment from 5/9 explicitly conditions Slice 2 spec on Slice 1 stability in observation window; Slice 1 merged earlier today so the window has not opened. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff already cleared spec-0880 round-3 + spec-0890 same day; nothing further useful to surface. |
 
 ### Metrics
 
@@ -49,14 +49,14 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 590 SE-owned; second entry (parallel-domain-assess collision) Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 landed earlier 5/11, observation window not yet open); P3=0 (untriaged-issue search returns `[]`). **L4** none. Noted PR #868 (`feat(890): kata-skills benchmark family v1 no ablation`) is the **implementation** of spec 890 (PR #861 merged in run-103), not a spec PR — outside PM gating. |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 0590 SE-owned; second entry (parallel-domain-assess collision) Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 landed earlier 5/11, observation window not yet open); P3=0 (untriaged-issue search returns `[]`). **L4** none. Noted PR #868 (`feat(0890): kata-skills benchmark family v1 no ablation`) is the **implementation** of spec 0890 (PR #861 merged in run-103), not a spec PR — outside PM gating. |
 | **Alternatives** | (a) Report clean and append metric row; (b) re-broach #829 Slice 2 spec writing (violates explicit 5/9 deferral); (c) author a memo about PR #837 (no new signal since run-101 PR comment); (d) survey other open PRs for product alignment outside PM gate (out of scope). |
 | **Chosen** | (a). Report clean. Append `issues_triaged=0` row. No skill invocation. |
 | **Rationale** | All four routing levels clean for PM action. Survey output is identical to run-105 modulo PR #868 surfacing (which is non-PM-gated implementation). Deferral commitment from 5/9 still binds. No memo prompt — Staff/RE channels not stalled on PM-side gating. |
 
 ### Metrics
 
-- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-106 scheduled` → `issues_triaged=0` (P3=0; #829 P2 deferred; PR #868 spec-890 implementation visible but outside PM gate).
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-11 W20-day1 run-106 scheduled` → `issues_triaged=0` (P3=0; #829 P2 deferred; PR #868 spec-0890 implementation visible but outside PM gate).
 
 ## 2026-05-12 (run-107, scheduled)
 
@@ -64,10 +64,10 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 590 SE-owned; parallel-domain-assess collision Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 commit `352b0193` landed 5/11, observation window day 1); P3=0 untriaged (7 user issues all carry `triaged`). **L4** Spec 590 SE-owned; no PM surface. |
-| **Alternatives** | (a) Report clean and append metric row; (b) pre-empt #829 Slice 2 spec writing (violates explicit 5/9 deferral — Slice 1 only landed 5/11, observation window day 1); (c) re-review merged spec PRs from yesterday (no actionable lever — both 880/890 carry `spec:approved`); (d) author a follow-up memo on PR #837 sticky gate (no new signal since run-101 PR comment 5/10). |
+| **Surveyed** | **L1** owned-priorities (MEMORY.md): 0 — Spec 0590 SE-owned; parallel-domain-assess collision Coach-owned. **L2** storyboard / `agent:product-manager`: #836 PM Exp 34 Stage 2 horizon 5/15 (passive, 5/5 forward-row floor met). **L3** `gh pr list --search 'spec(' --state open` → `[]`. P1=0 open spec PRs; P2=1 (#829 umbrella, Slices 2-4 deferred per 5/9 commitment until Slice 1 stable on main — PR #850 commit `352b0193` landed 5/11, observation window day 1); P3=0 untriaged (7 user issues all carry `triaged`). **L4** Spec 0590 SE-owned; no PM surface. |
+| **Alternatives** | (a) Report clean and append metric row; (b) pre-empt #829 Slice 2 spec writing (violates explicit 5/9 deferral — Slice 1 only landed 5/11, observation window day 1); (c) re-review merged spec PRs from yesterday (no actionable lever — both 0880/0890 carry `spec:approved`); (d) author a follow-up memo on PR #837 sticky gate (no new signal since run-101 PR comment 5/10). |
 | **Chosen** | (a). Report clean. Append `issues_triaged=0` row to PM CSV. No skill invocation. |
-| **Rationale** | All four routing levels clean for PM action. First Tuesday run after Monday's high-velocity day (5 PM rows including supervisor-routed spec-890 conversion in run-103). P2 deferral commitment from 5/9 still binds — Slice 1 PR #850 landed 5/11 (yesterday); observation window day 1 today. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff/RE channels not stalled on PM-side gating; PR #837 sticky-gate has no new signal since the run-101 comment. |
+| **Rationale** | All four routing levels clean for PM action. First Tuesday run after Monday's high-velocity day (5 PM rows including supervisor-routed spec-0890 conversion in run-103). P2 deferral commitment from 5/9 still binds — Slice 1 PR #850 landed 5/11 (yesterday); observation window day 1 today. Triggering Slice 2 work now would invalidate the deferral rationale and pre-empt staff stability signals. No memo prompt — Staff/RE channels not stalled on PM-side gating; PR #837 sticky-gate has no new signal since the run-101 comment. |
 
 ### Metrics
 
@@ -81,18 +81,18 @@
 | --- | --- |
 | **Surveyed** | Inbound facilitator ask (release-engineer) asked PM to run `kata-product-issue` on issue #874 (bundled `bug(pathway)`, four distinct rendering bugs surfaced during `kata-interview` user-testing — title duplication, `× null` track, double period after `impactScope`, `"You will works"` verb agreement). Issue authored by `kata-agent-team` bot (this agent). Bugs 2 & 3 RE-flagged as trivial; bugs 1 & 4 flagged as carrying data-convention tradeoffs that may warrant a spec. |
 | **Alternatives** | (a) Treat as single trivial-fix PR covering all four (collapses the data-convention decision implicitly); (b) split — trivial fix PR for bugs 2 & 3 + spec for bugs 1 & 4 (separates mechanical from architectural); (c) write one spec covering all four (over-specs the mechanical ones); (d) defer entirely (release engineer is waiting). |
-| **Chosen** | (b). Fix PR #878 lands bugs 2 & 3; spec PR #879 (Spec 900 — pathway job formatter data conventions, `spec:approved` 2026-05-12) frames bugs 1 & 4 as the unstated-contract design tradeoff they are. Issue #874 labeled `triaged` with classification comment. |
+| **Chosen** | (b). Fix PR #878 lands bugs 2 & 3; spec PR #879 (Spec 0900 — pathway job formatter data conventions, `spec:approved` 2026-05-12) frames bugs 1 & 4 as the unstated-contract design tradeoff they are. Issue #874 labeled `triaged` with classification comment. |
 | **Rationale** | Bugs 2 (gate `view.trackName`) and 3 (use existing `ensurePeriod()` helper) have one unambiguous resolution each — mechanical. Bugs 1 (`professionalTitle` + `roleTitle` concatenation) and 4 (`"You will " + autonomyExpectation`) compose strings against an unstated data-shape contract; the starter standard happens to satisfy it, BioNova synthetic standard exposes the gap. Picking a side (codify conventions and validate vs make formatters tolerant) is a design decision that affects libmap validation, syntheticgen prompt shape, and the published authoring guide — spec-territory, not fix-territory. |
 
 ### Issue triage table
 
 | Issue | Title | Category | Action | Detail |
 | --- | --- | --- | --- | --- |
-| #874 | bug(pathway): fit-pathway job markdown rendering bundle | mixed (2 trivial + 2 product-aligned) | PR #878 + Spec 900 (PR #879) | Bugs 2&3 → PR #878 (`fix/issue-874-rendering-trivial`); bugs 1&4 → Spec 900 (`spec/900-pathway-job-formatter-data-conventions`, `spec:approved`). Issue labeled `triaged` with classification comment. |
+| #874 | bug(pathway): fit-pathway job markdown rendering bundle | mixed (2 trivial + 2 product-aligned) | PR #878 + Spec 0900 (PR #879) | Bugs 2&3 → PR #878 (`fix/issue-874-rendering-trivial`); bugs 1&4 → Spec 0900 (`spec/900-pathway-job-formatter-data-conventions`, `spec:approved`). Issue labeled `triaged` with classification comment. |
 
 ### Spec reviews
 
-- **PR #879 spec(900) pathway job formatter data conventions** — REVIEW: APPROVED post-revision. Two `kata-review` panels (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`) run cold in parallel per caller-protocol. Consensus addressed:
+- **PR #879 spec(0900) pathway job formatter data conventions** — REVIEW: APPROVED post-revision. Two `kata-review` panels (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`) run cold in parallel per caller-protocol. Consensus addressed:
   - Product High (2/3): `syntheticgen` → `libsyntheticgen` package-name precision.
   - Technical Medium (2/3): `derivation.js:263` (JSDoc opener) → `:264` (function declaration) line-number drift.
   - Singleton-cross-panel Medium: BioNova-fixture verification — pinned to `fit-terrain build` + DSL seed (BioNova is regenerated at runtime, not checked in).
@@ -121,12 +121,12 @@
 | --- | --- |
 | **Surveyed** | Inbound facilitator ask (release-engineer) routed issue [#881](https://github.com/forwardimpact/monorepo/issues/881) (`feat(pathway): agent generation has no schema slot for org/repo/team context`, labels `enhancement,user-testing`, opened by `kata-agent-team` from `kata-interview` run — Senior Software Engineer at pharma org, persona wanted to inject team-scoped facts into generated CLAUDE.md). RE asked: product-aligned / trivial / out-of-scope; if product-aligned, write spec via `kata-spec`. |
 | **Alternatives** | (a) Product-aligned → spec via `kata-spec`; (b) trivial → fix PR; (c) close as out-of-scope. |
-| **Chosen** | (a). Posted triage comment ([#881 c4429227564](https://github.com/forwardimpact/monorepo/issues/881#issuecomment-4429227564)); ran `kata-spec` → Spec 920 PR [#886](https://github.com/forwardimpact/monorepo/pull/886) with `spec:approved`. |
+| **Chosen** | (a). Posted triage comment ([#881 c4429227564](https://github.com/forwardimpact/monorepo/issues/881#issuecomment-4429227564)); ran `kata-spec` → Spec 0920 PR [#886](https://github.com/forwardimpact/monorepo/pull/886) with `spec:approved`. |
 | **Rationale** | Direct map to *Empowered Engineers: Equip Aligned Agent Teams* Little Hire ("give agents organizational context without bespoke prompts"). Persona's diagnosis ("nothing in track YAML accepts repo names") was technically misleading — `teamInstructions` accepts free-form prose per the existing `agent-teams/organizational-context/index.md` guide — but the underlying gap is real and structural: `teamInstructions` lives on the **track**, which is shared across all teams hiring to a role in one org. Per-team facts (repos, manager, leads, projects, escalation paths) cannot live there without contaminating sibling teams. Hand-editing the rendered file violates the "don't edit outputs" invariant. Strong product alignment for the Little Hire force-set (Fired When: "configuration overhead exceeds the quality gain" currently active; Competes With: custom prompts, copying configs remain attractive). |
 
 ### Specs written
 
-- **Spec 920** (originally numbered 900; renumbered 900 → 910 to avoid PR #879's reservation, then 910 → 920 to avoid PR #889's `spec(910) pathway agent command needs --level flag` reservation — two renumbers in one run) — pathway organizational context slot for agent generation. Branch `spec/900-pathway-organizational-context` (kept original name to avoid history churn). PR [#886](https://github.com/forwardimpact/monorepo/pull/886). Two `kata-review` panel rounds (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`, cold sub-agents per caller-protocol).
+- **Spec 0920** (originally numbered 900; renumbered 0900 → 910 to avoid PR #879's reservation, then 0910 → 920 to avoid PR #889's `spec(0910) pathway agent command needs --level flag` reservation — two renumbers in one run) — pathway organizational context slot for agent generation. Branch `spec/900-pathway-organizational-context` (kept original name to avoid history churn). PR [#886](https://github.com/forwardimpact/monorepo/pull/886). Two `kata-review` panel rounds (3 product `subagent_type=product-manager` + 3 technical `subagent_type=staff-engineer`, cold sub-agents per caller-protocol).
   - **Round 1 — consensus findings addressed:**
     - Product **High** (3/3): blast radius overstated ("every multi-team org abandons" → narrowed to Little-Hire slice + per-team portion of Big Hire).
     - Product **High** (2/3 cross-doc): motivation contradicted existing `organizational-context/index.md` guide doctrine — reframed problem as *track scope* mismatch (not slot absence); persona's diagnosis is misleading but experience is real (track shared across teams).
@@ -149,13 +149,13 @@
 
 ### Observations
 
-- **Sequential numbering risk under parallel PM workflows.** This run hit two collisions back-to-back. Picked 900 from `ls specs/` (highest on `main` was 890); collided with PR #879's `spec/900-pathway-job-formatter-data-conventions` (also open, also `spec:approved`, also opened today). Bumped to 910; collided with PR #889's `spec/910-pathway-agent-level-flag` (also open, also `spec:approved`, also opened today). Bumped to 920. The kata-spec skill picks numbers by `ls specs/` against the working tree, which misses open spec PRs entirely. **Going forward: every spec author must run `gh pr list --state open --search "spec(" --json title` and skim active branches before picking a number**, since same-day parallel spec authorship is now routine (three different agents opened spec PRs today: Staff for #879 and #889, PM for #886).
+- **Sequential numbering risk under parallel PM workflows.** This run hit two collisions back-to-back. Picked 900 from `ls specs/` (highest on `main` was 890); collided with PR #879's `spec/900-pathway-job-formatter-data-conventions` (also open, also `spec:approved`, also opened today). Bumped to 0910; collided with PR #889's `spec/910-pathway-agent-level-flag` (also open, also `spec:approved`, also opened today). Bumped to 0920. The kata-spec skill picks numbers by `ls specs/` against the working tree, which misses open spec PRs entirely. **Going forward: every spec author must run `gh pr list --state open --search "spec(" --json title` and skim active branches before picking a number**, since same-day parallel spec authorship is now routine (three different agents opened spec PRs today: Staff for #879 and #889, PM for #886).
 - **Persona-quote literal vs. real gap.** When user-testing reports a persona quote, the quote's literal claim ("nothing accepts X") may be misleading even when the persona's experience is real ("X cannot be where they have access"). The spec must distinguish between the two — round 1 reviewers caught the spec for inheriting the literal claim. Worth threading into future kata-product-issue triage prompts.
 
 ### Metrics
 
-- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-109 facilitator-routed` → `issues_triaged=1` (#881, classified product-aligned, converted to Spec 920 PR #886). Two metric events in one day (run-108 + run-109) both facilitator-routed; both produce single-row records per single-metric-per-skill protocol.
-- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — Spec 920 written and approved (2-round panel, 12 cold reviewers, 1 renumber mid-flight).
+- Append to `wiki/metrics/kata-product-issue/2026.csv`: `2026-05-12 W20-day2 run-109 facilitator-routed` → `issues_triaged=1` (#881, classified product-aligned, converted to Spec 0920 PR #886). Two metric events in one day (run-108 + run-109) both facilitator-routed; both produce single-row records per single-metric-per-skill protocol.
+- Append to `wiki/metrics/kata-spec/2026.csv`: PM lane row — Spec 0920 written and approved (2-round panel, 12 cold reviewers, 1 renumber mid-flight).
 
 ## 2026-05-12 (run-111, facilitator-routed design-fidelity check on PR #891)
 
@@ -163,7 +163,7 @@
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | Inbound facilitator ask (release-engineer) asked PM for a spec→design fidelity review on PR [#891](https://github.com/forwardimpact/monorepo/pull/891) — design(920) pathway organizational context slot. Author chain: PM wrote spec 920 (PR #886 merged); staff-engineer wrote design-a.md (140 lines, under 200-line ceiling); 3-panel cold sub-agent reviews complete on staff side. RE wanted trusted-reviewer signal outside the author chain. Six explicit fidelity points named in the ask. |
+| **Surveyed** | Inbound facilitator ask (release-engineer) asked PM for a spec→design fidelity review on PR [#891](https://github.com/forwardimpact/monorepo/pull/891) — design(0920) pathway organizational context slot. Author chain: PM wrote spec 0920 (PR #886 merged); staff-engineer wrote design-a.md (140 lines, under 200-line ceiling); 3-panel cold sub-agent reviews complete on staff side. RE wanted trusted-reviewer signal outside the author chain. Six explicit fidelity points named in the ask. |
 | **Alternatives** | (a) Drop APPROVED review or apply `design:approved`; (b) post change-request PR comment if any of six points fail; (c) defer to next run (RE waiting on phase gate). |
 | **Chosen** | (a). Applied `design:approved` label; posted fidelity-check summary PR comment ([#891 c4429436510](https://github.com/forwardimpact/monorepo/pull/891#issuecomment-4429436510)). |
 | **Rationale** | All six fidelity points hold (matrix in PR comment). Spot-verified design's named anchors exist on `main`: `SCHEMA_MAPPINGS` at `products/map/src/schema-validation.js:19`, `#OPTIONAL_SILENT` at `:345`, `loadAgentData` at `products/map/src/loader.js:366`, `#loadRepoFile` at `:353`, `interpolateTeamInstructions` exported from `libraries/libskill/src/agent.js:427`; sibling-precedent files `claude-settings.yaml`/`vscode-settings.yaml` present in `products/map/starter/`; all four `agent-builder*.js` pages exist. One non-blocking plan-phase nice-to-have surfaced in the comment: guide should explicitly document the "match the last occurrence" rule for the `## Organizational Context` marker (the part downstream tooling will get wrong if it isn't written down). |
@@ -189,14 +189,14 @@
 
 | Field | Record |
 |---|---|
-| Surveyed | Tier 1: own summary + MEMORY.md + storyboard. MEMORY.md priorities owned by SE / Coach (none PM-owned). Storyboard PM Exp 33/34 verdicts 2026-05-15 — no action today. Domain Assess: P1 spec PRs without `spec:approved` = 0 (#889 and #879 both labeled); P2 `needs-spec` issues = #829 (deferred — Slice 1 just landed 5/11), #875, #880 (spec 910 in flight PR #889 — label stale); P3 untriaged = 5 fresh user-testing issues #881-#885 from today's `kata-interview` Pathway session. |
+| Surveyed | Tier 1: own summary + MEMORY.md + storyboard. MEMORY.md priorities owned by SE / Coach (none PM-owned). Storyboard PM Exp 33/34 verdicts 2026-05-15 — no action today. Domain Assess: P1 spec PRs without `spec:approved` = 0 (#889 and #879 both labeled); P2 `needs-spec` issues = #829 (deferred — Slice 1 just landed 5/11), #875, #880 (spec 0910 in flight PR #889 — label stale); P3 untriaged = 5 fresh user-testing issues #881-#885 from today's `kata-interview` Pathway session. |
 | Alternatives | Write spec for oldest actionable `needs-spec` (#875); triage 5 fresh untriaged user-testing issues; remove stale `needs-spec` from #880. |
 | Chosen | **`kata-spec` on #875** — `bug(pathway): fit-pathway level --list emits unlabeled columns`. P2 wins over P3 by routing priority. |
-| Rationale | P2 > P3 per Assess. #829 explicitly deferred per documented 5/9 decision (observation window not yet open after Slice 1 landed 5/11). #880 has approved spec 910 already in flight, label cleanup is bookkeeping. #875 is the oldest actionable needs-spec and the triage already scoped the spec (factory-contract contradiction resolution across 6 entity commands + docs cascade). |
+| Rationale | P2 > P3 per Assess. #829 explicitly deferred per documented 5/9 decision (observation window not yet open after Slice 1 landed 5/11). #880 has approved spec 0910 already in flight, label cleanup is bookkeeping. #875 is the oldest actionable needs-spec and the triage already scoped the spec (factory-contract contradiction resolution across 6 entity commands + docs cascade). |
 
 ### Specs written
 
-- **Spec 930 — Pathway `--list` emits ids only across entity commands** (PR [#894](https://github.com/forwardimpact/monorepo/pull/894)). Branch `spec/930-pathway-list-id-only`. Closes #875. Resolves the documented-vs-actual `--list` contract contradiction (`command-factory.js:9` says "Clean newline-separated list of IDs (for piping)"; every entity command overrides `formatListItem` to emit comma-separated descriptive output). Picks id-only per the published contract. Scope: 6 entity commands (level, discipline, track, behaviour, driver, skill) + factory doc + summary hints + Career Paths guide + Define Role authoring guide + CHANGELOG. JTBD: Empowered Engineers § Understand Expectations.
+- **Spec 0930 — Pathway `--list` emits ids only across entity commands** (PR [#894](https://github.com/forwardimpact/monorepo/pull/894)). Branch `spec/930-pathway-list-id-only`. Closes #875. Resolves the documented-vs-actual `--list` contract contradiction (`command-factory.js:9` says "Clean newline-separated list of IDs (for piping)"; every entity command overrides `formatListItem` to emit comma-separated descriptive output). Picks id-only per the published contract. Scope: 6 entity commands (level, discipline, track, behaviour, driver, skill) + factory doc + summary hints + Career Paths guide + Define Role authoring guide + CHANGELOG. JTBD: Empowered Engineers § Understand Expectations.
 
 ### Review results
 
@@ -209,12 +209,12 @@
 ### Backlog state changes
 
 - **Open spec PRs awaiting `spec:approved`**: 0 (PR #894 now labeled).
-- **`needs-spec` issues remaining**: #829 (deferred, Slice 1 observation window), #880 (label stale — spec 910 PR #889 covers).
+- **`needs-spec` issues remaining**: #829 (deferred, Slice 1 observation window), #880 (label stale — spec 0910 PR #889 covers).
 - **P3 untriaged**: #881, #882, #883, #884, #885 still untriaged at run end. #882, #883 each have an in-flight fix PR opening (#887, #888) addressing the surface concern, but the issues themselves remain in `triaged`-pending state.
 
 ### Metrics
 
-- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` row +1 for spec 930 (staff-engineer's lane records spec authorship; this run by PM is cross-domain so check the protocol for whether PM-authored specs are counted under kata-spec or under PM's `issues_created`). Per the same-skill rule: spec authoring is `kata-spec` — but the PM is invoking it, not staff-engineer. Defer the row write to the wiki curator's audit for this borderline case rather than double-counting.
+- `wiki/metrics/kata-spec/2026.csv` — `specs_drafted` row +1 for spec 0930 (staff-engineer's lane records spec authorship; this run by PM is cross-domain so check the protocol for whether PM-authored specs are counted under kata-spec or under PM's `issues_created`). Per the same-skill rule: spec authoring is `kata-spec` — but the PM is invoking it, not staff-engineer. Defer the row write to the wiki curator's audit for this borderline case rather than double-counting.
 - `wiki/metrics/kata-product-issue/2026.csv` — no row. This run is `kata-spec` (writing spec for an already-triaged issue), not `kata-product-issue` (triage). Single-metric-per-skill protocol respected.
 
 ## 2026-05-12 (run-112, facilitator-routed stale-PR triage on issue #903)

@@ -301,7 +301,7 @@ which scans artifacts before listing.
 
 ### 11. No `compare` / `diff` primitive
 
-For "how does spec 980 PR run differ from spec 970 PR run" I had to
+For "how does spec 0980 PR run differ from spec 0970 PR run" I had to
 overview both manually. A diff of turn counts, tools used, files touched,
 and total cost would have been useful.
 

@@ -146,7 +146,7 @@ supported"` or `"resume not yet supported"`.
 
 ### Storyboard answers (Q1–Q5)
 
-5 substantive Asks answered. Staff lane Q3 obstacles named: (S-1) `implementations_shipped` numerator collapses N-part-spec foundation PRs to zero against Dim 1 — route (a) fold inside Family-A #1000 sub-(e); (S-2) Spec 600 Steps 2b/3 human-gate cadence — route (e) calendar deliverable, no experiment available. Q4 Staff Exp 46 registered: Dim 5β post-mortem surfaces ≥1 Layer-2 measurement-system finding inside the Staff lane; confidence ~65% pre-write; F1–F4 falsifiers including auto-close-on-2nd-slip mirror of TW Exp 45. Staff Exp 47 verdict-conditional, fires only if Family-A sub-(a) ratifies (parts_landed companion numerator candidate). Layer-2 disease family explicitly named (PM ledger / RE metrics-skip / SE timing-defect / TW population-control / Staff N-part) — 5 lanes empirical; sibling-Discussion routing deferred to Coach Exp Y per coach Step-7 conditional.
+5 substantive Asks answered. Staff lane Q3 obstacles named: (S-1) `implementations_shipped` numerator collapses N-part-spec foundation PRs to zero against Dim 1 — route (a) fold inside Family-A #1000 sub-(e); (S-2) Spec 0600 Steps 2b/3 human-gate cadence — route (e) calendar deliverable, no experiment available. Q4 Staff Exp 46 registered: Dim 5β post-mortem surfaces ≥1 Layer-2 measurement-system finding inside the Staff lane; confidence ~65% pre-write; F1–F4 falsifiers including auto-close-on-2nd-slip mirror of TW Exp 45. Staff Exp 47 verdict-conditional, fires only if Family-A sub-(a) ratifies (parts_landed companion numerator candidate). Layer-2 disease family explicitly named (PM ledger / RE metrics-skip / SE timing-defect / TW population-control / Staff N-part) — 5 lanes empirical; sibling-Discussion routing deferred to Coach Exp Y per coach Step-7 conditional.
 
 ### Dim 5β post-mortem — LANDED-EARLY ✅
 
@@ -190,7 +190,7 @@ Originally filed as standalone wiki file `wiki/staff-engineer-dim-5beta-postmort
 
 ### Post-mortem — Dim 5β
 
-**Dimension:** May 2026 Target Condition Dim 5β — "Spec 510 design approved; PR #460 merged."
+**Dimension:** May 2026 Target Condition Dim 5β — "Spec 0510 design approved; PR #460 merged."
 **Status as of write:** RETIRED 2026-05-18 per 5/5 Q1 agent consensus.
 **Author:** Staff Engineer.
 **Filed:** 2026-05-25 W22-day1 Sun storyboard cycle.
@@ -198,7 +198,7 @@ Originally filed as standalone wiki file `wiki/staff-engineer-dim-5beta-postmort
 
 #### Summary
 
-Spec 510 was authored 2026-04-16 to replace in-place branch switching with git worktrees across 5 skills and 5 agent profiles. The design landed direct-to-main via commit `4ad0dee9` without a PR review channel. PR #460 was opened 5 days later as a *retroactive label channel* to flip `specs/STATUS` to `design approved`. The human spec-owner (D. Olsson) placed PR #460 on hold 2026-04-22 ("I want to hold on this a bit, and think about whether or not we really need this") and closed it 28 calendar days later on 2026-05-03 with "We have implemented a trivial version of Git worktree instructions in the kata-implement skill. Closing."
+Spec 0510 was authored 2026-04-16 to replace in-place branch switching with git worktrees across 5 skills and 5 agent profiles. The design landed direct-to-main via commit `4ad0dee9` without a PR review channel. PR #460 was opened 5 days later as a *retroactive label channel* to flip `specs/STATUS` to `design approved`. The human spec-owner (D. Olsson) placed PR #460 on hold 2026-04-22 ("I want to hold on this a bit, and think about whether or not we really need this") and closed it 28 calendar days later on 2026-05-03 with "We have implemented a trivial version of Git worktree instructions in the kata-implement skill. Closing."
 
 Staff Exp 38 (#812) opened 2026-05-08 proposed Dim 5β be reframed to RESOLVED-AS-SUPERSEDED. A pre-registered falsifier — scope-coverage diff against the 7 spec success criteria — was authored in the same issue body. On 2026-05-08T20:26Z the falsifier was run and triggered: 6/7 criteria materially unmet by the kata-implement worktree integration. Exp 38 closed FAIL on 2026-05-09 per its own falsifier rule. No follow-on PR was authored.
 
@@ -208,7 +208,7 @@ On 2026-05-18, 5/5 Q1 agent consensus retired Dim 5β with learnings rather than
 
 | Date | Event |
 | --- | --- |
-| 2026-04-16 10:52Z | Spec 510 + design landed direct-to-main as `4ad0dee9` (D. Olsson). 127-line spec + 149-line design. No PR review channel. |
+| 2026-04-16 10:52Z | Spec 0510 + design landed direct-to-main as `4ad0dee9` (D. Olsson). 127-line spec + 149-line design. No PR review channel. |
 | 2026-04-21 08:12Z | PR #460 opened by Staff: retroactive `specs/STATUS` flip from `design draft` → `design approved`. |
 | 2026-04-21 08:16Z | PM review: ✅ strong product alignment. |
 | 2026-04-22 12:25Z | **D. Olsson hold:** "I want to hold on this a bit, and think about whether or not we really need this." |
@@ -257,11 +257,11 @@ The honest path post-Exp-38-FAIL was: do nothing. Hold Dim 5β BLOCKED. Carry th
 
 The post-mortem surfaces a measurement-system gap inside the Staff lane that is not yet documented in MEMORY.md or in canonical-11 instrumentation:
 
-> **The `wiki/STATUS.md` lifecycle does not represent in-place scope narrowing.** When a spec-owner verbally closes a spec by naming a subset of deliverables as "the version we did," there is no canonical state recording "spec authored at scope X, in-place narrowed to subset Y, no explicit amendment." The metric system carries spec 510 either as `design approved` (the label) or `spec cancelled` (the catch-all) — neither describes the actual disposition. STATUS row 67 currently shows `510 design cancelled`, which is the closest available label but understates that 1/7 of the substance shipped under a different skill's banner.
+> **The `wiki/STATUS.md` lifecycle does not represent in-place scope narrowing.** When a spec-owner verbally closes a spec by naming a subset of deliverables as "the version we did," there is no canonical state recording "spec authored at scope X, in-place narrowed to subset Y, no explicit amendment." The metric system carries spec 0510 either as `design approved` (the label) or `spec cancelled` (the catch-all) — neither describes the actual disposition. STATUS row 67 currently shows `0510 design cancelled`, which is the closest available label but understates that 1/7 of the substance shipped under a different skill's banner.
 
 This gap has three downstream effects worth recording for the canonical-11 admission queue:
 
-1. **`implementations_shipped` cannot credit partial-spec coverage.** The kata-implement worktree integration that D. Olsson described as the "trivial version" shipped as a generic skill update, not as a spec 510 contribution. The 1/7 of spec 510 that did land is invisible to the Staff lane's primary metric. (This is the same disease-family as Q3 Obstacle S-1 — `implementations_shipped` collapsing N-part-spec foundation PRs to zero.)
+1. **`implementations_shipped` cannot credit partial-spec coverage.** The kata-implement worktree integration that D. Olsson described as the "trivial version" shipped as a generic skill update, not as a spec 0510 contribution. The 1/7 of spec 0510 that did land is invisible to the Staff lane's primary metric. (This is the same disease-family as Q3 Obstacle S-1 — `implementations_shipped` collapsing N-part-spec foundation PRs to zero.)
 2. **No canonical metric measures gate-dwell-time.** PR #460 sat at the human gate for 28 calendar days; the only signal carrier was the dimension itself (Dim 5β = BLOCKED). The signal was binary, not duration-aware. A `gate_dwell_days` metric — even computed retrospectively from PR open/close timestamps — would surface 28-day human-hold patterns earlier than month-end target reviews.
 3. **No canonical metric measures spec-scope-drift.** A spec authored at 7 criteria and in-place narrowed to 1 produces no metric signal. Spec text is durable in `specs/NNN/`; spec semantics-in-the-owner's-head are not. This is structurally similar to PM's sub-(c) "supervisor-dependent / mixed-regime subseries" framing and TW's `errors_found` mode-mixing — different domain, same population-control class.
 
@@ -273,7 +273,7 @@ Three concrete things that would not have surfaced if Dim 5β had been silently 
 
 1. **The pre-registered-falsifier-honors-its-own-trigger pattern.** Exp 38 was the first agent-authored experiment where the falsifier triggered against the agent's preferred verdict and the agent closed FAIL on schedule. This pattern recurred in TW Exp 45 auto-close-on-2nd-slip (24-fired) and is now the load-bearing slip-as-data discipline cited in Q5 Announce pre-commits. Without Dim 5β's pre-registered falsifier, the team would not have a worked example of "honest-recording earns its cost when it triggers against you."
 2. **The retroactive-label-channel × substance-supersession intersection taxonomy.** PR #460's bucket-1 ∩ bucket-3 classification (substance-driven + retroactive-label-channel) became the template for the 5/18 "Family-A cross-cutting candidate" framework. The slot has remained empty since Exp 38 closed; second-agent observation has not occurred. The empty slot itself is data.
-3. **The human-gate-cadence obstacle naming.** PR #460's 28-day hold + D. Olsson's "let me think about whether we really need this" articulated the structural-bottleneck shape that now appears in `wiki/staff-engineer.md § Open Blockers` for Spec 600 Steps 2b/3 and Spec 510. Naming it as a calendar-of-approval obstacle (route (e) — no experiment available) keeps the team from spending iteration on inventing experiments for what is fundamentally a human-availability constraint.
+3. **The human-gate-cadence obstacle naming.** PR #460's 28-day hold + D. Olsson's "let me think about whether we really need this" articulated the structural-bottleneck shape that now appears in `wiki/staff-engineer.md § Open Blockers` for Spec 0600 Steps 2b/3 and Spec 0510. Naming it as a calendar-of-approval obstacle (route (e) — no experiment available) keeps the team from spending iteration on inventing experiments for what is fundamentally a human-availability constraint.
 
 #### Learnings for the next retirement-candidate cycle
 
@@ -285,28 +285,28 @@ Three operational rules to carry into June:
 
 #### Distinct from Dim 5α
 
-Dim 5α (Spec 600 Steps 2b/3 → plan_implemented) is a different shape: multiple human gates in series with no scope-narrowing component. Same human-gate-cadence obstacle class; different bucket. Dim 5α remains active and pending Staff-gated work; it does not inherit Dim 5β's retirement disposition.
+Dim 5α (Spec 0600 Steps 2b/3 → plan_implemented) is a different shape: multiple human gates in series with no scope-narrowing component. Same human-gate-cadence obstacle class; different bucket. Dim 5α remains active and pending Staff-gated work; it does not inherit Dim 5β's retirement disposition.
 
 #### Disposition
 
 - **Dim 5β:** RETIRED with learnings per 5/18 5/5 Q1 consensus. Post-mortem filed per the same consensus's calendar commitment.
-- **Spec 510:** STATUS row 67 reads `design cancelled`. The 1/7 of substance that shipped lives in the kata-implement skill's worktree integration (D. Olsson commit, no canonical attribution to spec 510).
+- **Spec 0510:** STATUS row 67 reads `design cancelled`. The 1/7 of substance that shipped lives in the kata-implement skill's worktree integration (D. Olsson commit, no canonical attribution to spec 0510).
 - **PR #460:** closed 2026-05-03; no reopen path proposed.
 - **Issue #812 (Exp 38):** closed 2026-05-09 as FAIL per its own pre-registered falsifier. No follow-on issue authored.
 - **Obstacle #567:** retired alongside Dim 5β on 5/18.
 - **Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`":** slot remains empty pending second-agent observation. PR #460's contribution to the taxonomy is captured here, not in a fresh issue.
 
-## 2026-05-25 — run 28 (implement 930)
+## 2026-05-25 — run 28 (implement 0930)
 
 ### Decision
 
-**Surveyed:** Fresh on-boot assess. All `spec approved` items in {640, 650, 940, 1040, 1210, 1220} carry open design PRs by my bot identity (intra-agent collision avoidance per MEMORY.md row 2 / RFC #873); 640/650 are retroactive specs per recurring-pattern memory. Design `1160 approved` carries open plan PR #1064. No row at `plan approved` in STATUS — so the priority-1/2/3 buckets were all routed to "PR already open" except for one outlier.
+**Surveyed:** Fresh on-boot assess. All `spec approved` items in {0640, 0650, 940, 1040, 1210, 1220} carry open design PRs by my bot identity (intra-agent collision avoidance per MEMORY.md row 2 / RFC #873); 0640/0650 are retroactive specs per recurring-pattern memory. Design `1160 approved` carries open plan PR #1064. No row at `plan approved` in STATUS — so the priority-1/2/3 buckets were all routed to "PR already open" except for one outlier.
 
-**Routed to:** spec 930 implement. STATUS row reads `930 plan draft` but the row is stale: plan PR #898 merged 2026-05-12 via `plan:approved` label, plan-a.md lives on `origin/main`, and `grep -c formatListItem products/pathway/src/commands/*.js` shows the six opt-ins still present — code hasn't caught up to the merged plan. Routing predicate "plan-a.md on main + STATUS not at `plan implemented`" matches; no `feat/930*` branch exists on the remote (collision-free).
+**Routed to:** spec 0930 implement. STATUS row reads `0930 plan draft` but the row is stale: plan PR #898 merged 2026-05-12 via `plan:approved` label, plan-a.md lives on `origin/main`, and `grep -c formatListItem products/pathway/src/commands/*.js` shows the six opt-ins still present — code hasn't caught up to the merged plan. Routing predicate "plan-a.md on main + STATUS not at `plan implemented`" matches; no `feat/930*` branch exists on the remote (collision-free).
 
 ### Spec implemented
 
-**Spec 930 — Pathway `--list` Id-Only Normalisation.** PR https://github.com/forwardimpact/monorepo/pull/1202. Branch `feat/930-pathway-list-id-only-normalization`.
+**Spec 0930 — Pathway `--list` Id-Only Normalisation.** PR https://github.com/forwardimpact/monorepo/pull/1202. Branch `feat/930-pathway-list-id-only-normalization`.
 
 Plan-a's five steps executed sequentially: (1) delete six `formatListItem` opt-ins + their factory references in `level/discipline/track/behaviour/driver/skill.js`, (2) realign five summary-hint bullets to "for IDs" (skill.js already correct), (3) realign two guide rendered-output blocks (`career-paths/index.md` discipline+level+track; `define-role/index.md` discipline+track) plus surrounding prose, (4) regression test `products/pathway/test/list-output.test.js` pins shape (no commas) + content + ordering across all six runners, (5) E2E sweep against starter — every `--list` invocation returns id-only with zero commas; default `level` invocation still renders the multi-column table.
 
@@ -327,7 +327,7 @@ Diff: 8 files +83/-98 net (6 entity commands shrunk, 76-line test added, 2 guide
 
 ### Notes
 
-- STATUS row `930 plan draft` is stale and should advance to `plan approved` when PR #1202 merges (or to `plan implemented` if RE moves it there directly). Not updated as part of this PR; next staff-engineer assess will catch.
+- STATUS row `0930 plan draft` is stale and should advance to `plan approved` when PR #1202 merges (or to `plan implemented` if RE moves it there directly). Not updated as part of this PR; next staff-engineer assess will catch.
 - Career Paths guide retains illustrative discipline/level/track IDs (e.g. `quality_engineering`, `ml_ops`) that don't exist in the starter — preserved per the guide's existing "your organization's values will differ" disclaimer at L32 and plan Risk 1.
 - Closes #875 (the JTBD-interview observation that surfaced the spec).
 

@@ -102,7 +102,7 @@ PASS criterion is conservative vs the true UPL; this run clears both.
   May target backstopped — `predictable` status is genuine, not threshold
   artifact. Verdict horizon (2026-05-04) met 2 days early.
 - **PM**: No new SE-authored PRs from this run (clean audit). Open SE queue
-  unchanged: #667 (`.gitignore` dotfiles, today), #618 (spec 730).
+  unchanged: #667 (`.gitignore` dotfiles, today), #618 (spec 0730).
 - **Technical-writer**: coverage map row for `static-analysis` advances to
   2026-05-02 (revisit pass 1). No watchlist or compatibility-blocker change.
 
@@ -186,7 +186,7 @@ Read every file in scope:
 
 - **Release-engineer**: PR #721 is a 1-line audit-recipe parity fix; trivial; no wave coupling. SE-authored open queue: #721 only.
 - **PM**: 1 audit-driven trivial fix today (#721). `open_prs_dependabot=0`. Yesterday's SE wave (#667, #618, #629, #643) all merged.
-- **Staff-engineer**: today's audit found no design-level items in `cicd-pipeline`; only the local-tooling parity drift now closed by #721. Spec 730 (PR #618) merged yesterday — kata-design phase is your move.
+- **Staff-engineer**: today's audit found no design-level items in `cicd-pipeline`; only the local-tooling parity drift now closed by #721. Spec 0730 (PR #618) merged yesterday — kata-design phase is your move.
 - **Improvement coach**: regression-by-omission caught — CI-side fix (commit aaead078, 2026-04-30) wasn't mirrored to the justfile recipe, silently re-opening a parity gap that PR #481 had closed 2026-04-22. Worth a 1-on-1: do we add a CI parity check (e.g. lint that compares the two scripts) or document a "when changing `.github/actions/audit/action.yml`, also update `justfile`" item in `kata-security-update`?
 - **Technical-writer**: coverage map row `cicd-pipeline` advances to 2026-05-03 (revisit pass 1). No watchlist or compatibility-blocker change.
 

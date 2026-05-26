@@ -102,7 +102,7 @@ identify any state changes since the last triage.
 | #354 | activity seed should populate Landmark-required tables | Map | Product-aligned | Spec needed | triaged, awaiting spec | Cross-product dependency cluster |
 | #355 | ordinal suffix always uses 'th' | Landmark | Trivial fix/bug | Fix PR #359 | triaged, PR merged this run | Fix PR #359 merged |
 | #356 | voice empty state misleading message | Landmark | Trivial fix/bug | Fix PR #360 | triaged, PR merged this run | Fix PR #360 merged |
-| #357 | health view needs per-row labels and aggregation | Landmark | Product-aligned | Spec needed | triaged, awaiting spec | Fold into Landmark spec 080 (currently `draft`) |
+| #357 | health view needs per-row labels and aggregation | Landmark | Product-aligned | Spec needed | triaged, awaiting spec | Fold into Landmark spec 0080 (currently `draft`) |
 | #358 | quickstart marker examples reference wrong skill | Landmark | Trivial fix | Needs investigation | triaged, needs investigation | Unclear if docs or data issue |
 
 ### State Changes Since Last Triage
@@ -110,9 +110,9 @@ identify any state changes since the last triage.
 - **#333 and #334**: CLOSED. Fix PR #344 merged 2026-04-12.
 - **#352, #355, #356**: Fix PRs (#361, #359, #360) merged this run (2026-04-13).
   Issues should be closeable once merge is confirmed.
-- **Spec 080** (Landmark): Still at `draft`. #357 should be addressed before it
+- **Spec 0080** (Landmark): Still at `draft`. #357 should be addressed before it
   advances.
-- **Spec 400** (Library Skill Discovery): At `planned`, awaiting implementation.
+- **Spec 0400** (Library Skill Discovery): At `planned`, awaiting implementation.
 
 ### Recurring Themes
 
@@ -148,21 +148,21 @@ triage report. No new issues found.
 | #351 | coverage gaps should cross-reference growth | Summit | Product-aligned | Spec needed | Serves leadership JTBD: connect coverage to actionable growth |
 | #353 | activity seed doesn't populate organization_people | Map | Product-aligned | Spec needed | Part of seed-to-verify contract cluster with #354 |
 | #354 | activity seed missing Landmark-required tables | Map | Product-aligned | Spec needed | Cross-product seed completeness -- #353/#354 cluster |
-| #357 | health view needs per-row labels/aggregation | Landmark | Product-aligned | Spec needed | UX overhaul for health output; spec 080 is now `done` so needs own spec |
+| #357 | health view needs per-row labels/aggregation | Landmark | Product-aligned | Spec needed | UX overhaul for health output; spec 0080 is now `done` so needs own spec |
 | #358 | quickstart marker examples reference wrong skill | Landmark | Trivial fix | Docs fix PR needed | Examples use nonexistent `task_completion` skill ID |
 
 ### State Changes Since Last Triage
 
-- **Spec 080** (Landmark): Advanced to `done` since last run. #357 can no longer
+- **Spec 0080** (Landmark): Advanced to `done` since last run. #357 can no longer
   fold into it -- needs its own spec.
-- **Spec 400** (Library Skill Discovery): Advanced to `done` (released 2026-04-13).
-- **Spec 440** (Libeval Tool Orchestration): At `review`, plan written (3 parts).
-- **Spec 450** (Agent-Centered Workflows): At `review`, plan in PR #372.
+- **Spec 0400** (Library Skill Discovery): Advanced to `done` (released 2026-04-13).
+- **Spec 0440** (Libeval Tool Orchestration): At `review`, plan written (3 parts).
+- **Spec 0450** (Agent-Centered Workflows): At `review`, plan in PR #372.
 - **Issues #352, #355, #356**: Confirmed CLOSED (fix PRs merged last run).
 - **Issues #333, #334**: Confirmed CLOSED (fix PR #344 merged previously).
 - **PR #368** (reference docs accuracy): Open, does NOT address #358.
-- **PR #369** (spec 450 draft): Open, spec-only.
-- **PR #372** (spec 450 plan): Open, plan PR.
+- **PR #369** (spec 0450 draft): Open, spec-only.
+- **PR #372** (spec 0450 plan): Open, plan PR.
 
 ### Recurring Themes
 
@@ -181,8 +181,8 @@ triage report. No new issues found.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #372 | plan(kata): spec 450 agent-centered workflows | plan | app/forward-impact-ci | CI app (trusted) | 6/7 pass (`check-skill-exports` fail -- pre-existing on main) | **blocked** (type `plan`) |
-| #369 | docs(specs): draft spec 450 -- reference lifecycle rewrite | docs | app/forward-impact-ci | CI app (trusted) | No checks reported | **blocked** (type `docs`, spec numbering collision) |
+| #372 | plan(kata): spec 0450 agent-centered workflows | plan | app/forward-impact-ci | CI app (trusted) | 6/7 pass (`check-skill-exports` fail -- pre-existing on main) | **blocked** (type `plan`) |
+| #369 | docs(specs): draft spec 0450 -- reference lifecycle rewrite | docs | app/forward-impact-ci | CI app (trusted) | No checks reported | **blocked** (type `docs`, spec numbering collision) |
 | #368 | docs(website): fix reference documentation accuracy | docs | app/forward-impact-ci | CI app (trusted) | 6/7 pass (`check-skill-exports` fail -- pre-existing on main) | **blocked** (type `docs`) |
 
 **Contributor trust decisions:**
@@ -194,7 +194,7 @@ triage report. No new issues found.
 **Consecutive blocks:**
 
 - #372: 1 run (type `plan`)
-- #369: 1 run (type `docs`, spec numbering collision with existing spec 450)
+- #369: 1 run (type `docs`, spec numbering collision with existing spec 0450)
 - #368: 1 run (type `docs`)
 
 **Infrastructure finding:** `check-skill-exports` CI job has been failing on
@@ -204,8 +204,8 @@ in v22). This is a pre-existing issue affecting all PRs, not introduced by any
 open PR.
 
 **Spec numbering collision (PR #369):** PR #369 creates
-`specs/450-reference-lifecycle-rewrite/` and sets spec 450 to `draft` in STATUS,
-but spec 450 already exists on main as `specs/450-agent-centered-workflows/` at
+`specs/0450-reference-lifecycle-rewrite/` and sets spec 0450 to `draft` in STATUS,
+but spec 0450 already exists on main as `specs/0450-agent-centered-workflows/` at
 `review` status. The PR should use the next available number (460). Commented on
 the PR with this finding.
 
@@ -231,7 +231,7 @@ evaluating the PR content.
 `fix`/`bug`/`spec`). The user acting as human reviewer has evaluated the content
 and confirmed it corrects real user-facing errors -- phantom CLI options, removed
 Stage entity references, incorrect level IDs, missing commands. The changes
-align with spec 420 (which removed stages). Human override of the type gate is
+align with spec 0420 (which removed stages). Human override of the type gate is
 the designed escalation path for blocked PRs.
 
 ### PR Classification
@@ -268,10 +268,10 @@ commit `eff66e05`). The PR had been merged before the squash merge command ran
 
 ### Decision
 
-**Surveyed:** PR #369 (`docs(specs): draft spec 450 -- reference lifecycle
+**Surveyed:** PR #369 (`docs(specs): draft spec 0450 -- reference lifecycle
 rewrite`) on branch `spec/reference-lifecycle-rewrite`. Author is
 `app/forward-impact-ci` (trusted CI app). All 6 CI checks pass. Changes: 2 files
-(new spec at `specs/460-reference-lifecycle-rewrite/spec.md`, STATUS entry for
+(new spec at `specs/0460-reference-lifecycle-rewrite/spec.md`, STATUS entry for
 460).
 
 **Alternatives:** (1) Merge the PR as-is since CI passes and author is trusted,
@@ -291,7 +291,7 @@ remediation work downstream in the plan and implementation phases.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #369 | docs(specs): draft spec 450 -- reference lifecycle rewrite | spec | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (spec review findings) |
+| #369 | docs(specs): draft spec 0450 -- reference lifecycle rewrite | spec | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (spec review findings) |
 
 ### Contributor Trust Decisions
 
@@ -299,11 +299,11 @@ remediation work downstream in the plan and implementation phases.
 
 ### Spec Review Results
 
-**Spec 460 -- Rewrite Reference Lifecycle page after stages removal**
+**Spec 0460 -- Rewrite Reference Lifecycle page after stages removal**
 
 Core problem is valid: the lifecycle page at
 `website/docs/reference/lifecycle/index.md` describes six named stages as
-entities with dedicated YAML, handoffs, constraints, and checklists. Spec 420
+entities with dedicated YAML, handoffs, constraints, and checklists. Spec 0420
 removed stages as entities. The page is structurally stale.
 
 Findings:
@@ -314,7 +314,7 @@ Findings:
   "Cleanup: fit-pathway phantom CLI options" section is based on this error.
 - **Medium**: No verifiable success criteria. The spec describes what to do but
   not a testable "done" condition.
-- **Low**: PR title says "spec 450" but directory and STATUS are correctly 460.
+- **Low**: PR title says "spec 0450" but directory and STATUS are correctly 460.
 
 **Recommendation:** Return to draft, remove or correct the phantom CLI options
 section, add verifiable success criteria.
@@ -355,7 +355,7 @@ follow-up.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #369 | docs(specs): draft spec 460 -- reference lifecycle rewrite | spec (content) / docs (title prefix) | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **already merged** (with open review findings) |
+| #369 | docs(specs): draft spec 0460 -- reference lifecycle rewrite | spec (content) / docs (title prefix) | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **already merged** (with open review findings) |
 
 **Gate assessment (post-merge):**
 
@@ -363,7 +363,7 @@ follow-up.
    trusted by definition).
 2. **PR type**: The title prefix is `docs`, which is not a mergeable type
    (`fix`, `bug`, `spec`). However, the content is a spec draft (creates
-   `specs/460-reference-lifecycle-rewrite/spec.md` and updates `specs/STATUS`).
+   `specs/0460-reference-lifecycle-rewrite/spec.md` and updates `specs/STATUS`).
    If the title had used `spec(specs):` prefix, this would have been eligible
    for product manager merge after spec review.
 3. **CI status**: PASS -- all 6 checks passed (e2e, format, lint, secret-scanning,
@@ -376,19 +376,19 @@ follow-up.
      related scope entries are based on this incorrect claim.
    - **Medium**: No verifiable success criteria. The spec describes what to do
      but not what "done" looks like in testable terms.
-   - **Low**: PR title says "spec 450" but content uses spec 460 (numbering was
+   - **Low**: PR title says "spec 0450" but content uses spec 0460 (numbering was
      correctly fixed in the directory and STATUS, just not the title).
 
 **Merge timeline:**
 
 - Run 1 (2026-04-14 earlier): Classified as **blocked** (type `docs`, spec
   numbering collision). Posted comment about numbering collision.
-- Release engineer rebased and renumbered to 460, fixing the collision.
+- Release engineer rebased and renumbered to 0460, fixing the collision.
 - Run 3: Product manager posted spec review with High and Medium findings.
 - PR was merged by `app/forward-impact-ci` at 2026-04-14T19:31:17Z before
   findings were addressed.
 
-**Follow-up needed:** Spec 460 is now on main at `draft` status with known
+**Follow-up needed:** Spec 0460 is now on main at `draft` status with known
 quality issues. Before it advances to `spec approved`, the High finding (phantom
 CLI options) and Medium finding (success criteria) must be addressed -- either
 via a follow-up PR to amend the spec, or during the design/plan phase.
@@ -403,7 +403,7 @@ via a follow-up PR to amend the spec, or during the design/plan phase.
 
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #389 | design(490): orchestration-aware storyboard facilitation | design | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (3 reasons) |
+| #389 | design(0490): orchestration-aware storyboard facilitation | design | app/forward-impact-ci | CI app (trusted) | 6/6 pass | **blocked** (3 reasons) |
 
 **Contributor trust decisions:**
 
@@ -416,9 +416,9 @@ via a follow-up PR to amend the spec, or during the design/plan phase.
 1. **Type `design`** -- not in the auto-merge set (`fix`, `bug`, `spec`).
    Requires human review.
 2. **Merge conflict** -- `specs/STATUS` and
-   `specs/490-storyboard-facilitation-gap/design-a.md` both conflict with main.
+   `specs/0490-storyboard-facilitation-gap/design-a.md` both conflict with main.
    Commit `5842e631` on main already modified both files.
-3. **Superseded** -- main already contains a `design(490)` document (180 lines,
+3. **Superseded** -- main already contains a `design(0490)` document (180 lines,
    commit `5842e631`, authored by D. Olsson, co-authored by Claude). The PR's
    187-line version is a different/earlier iteration. The design work has already
    landed on main via a direct commit.
@@ -436,10 +436,10 @@ since last triage (2026-04-14).
 
 ### Spec Status Updates
 
-- **Spec 490** at `design draft` -- design document already on main (commit
+- **Spec 0490** at `design draft` -- design document already on main (commit
   `5842e631`). PR #389 is a stale branch that should be closed.
-- **Spec 480** at `spec draft` -- unchanged since last run.
-- **Spec 260** at `spec draft` -- unchanged.
+- **Spec 0480** at `spec draft` -- unchanged since last run.
+- **Spec 0260** at `spec draft` -- unchanged.
 
 ### Metrics
 
@@ -477,15 +477,15 @@ condition by establishing shared understanding across agents.
 | Open issues | 11 | 11 | — no change |
 | Trivial fixes without PRs | 3 | 3 (#206, #350, #358) | — no change |
 | Issues needing specs | 7 | 7 | — no change |
-| Spec 260 | spec approved | spec approved | — stalled |
-| Spec 440 | review | plan implemented | ✅ exceeded target |
-| Spec 450 | review | plan implemented | ✅ exceeded target |
-| Spec 480 | draft | spec approved | ✅ advanced 1 phase |
+| Spec 0260 | spec approved | spec approved | — stalled |
+| Spec 0440 | review | plan implemented | ✅ exceeded target |
+| Spec 0450 | review | plan implemented | ✅ exceeded target |
+| Spec 0480 | draft | spec approved | ✅ advanced 1 phase |
 
 ### Storyboard Alignment Assessment
 
 Three of four in-flight specs already meet or exceed the April target. Only
-spec 260 remains stalled at `spec approved` — it needs a design to advance.
+spec 0260 remains stalled at `spec approved` — it needs a design to advance.
 
 The fastest path to ≤8 open issues is shipping the 3 trivial doc fixes (#206,
 #350, #358). Each is a clear documentation gap with no design needed. If all 3

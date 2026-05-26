@@ -92,7 +92,7 @@ Per the experiment's hypothesis, the test isn't *whether the Discussion opened* 
 - **M4 → SC3 demoted to D1**: same design-phase-checklist section, framed as a review-time check rather than a mechanically verifiable SC.
 - **M5 → option (c) concrete triggers**: replaced "if and when load-bearing" with (i) first inbound brew-user crash report or (ii) any `services/*` binary entering `--primary-exec` or being documented user-invokable outside `fit-rc`.
 - **L1**: SC1 parenthetical reworded — no longer leaks "libconfig project finder" mechanism; describes what `env -i` mechanically does instead.
-- **L2**: Risk rows 2 and 5 collapsed into one two-front row (smoke-surface gap + spec 600 SC1 property gap together).
+- **L2**: Risk rows 2 and 5 collapsed into one two-front row (smoke-surface gap + spec 0600 SC1 property gap together).
 - **L3**: Named candidate examples (`fit-codegen`, `fit-doc`, `fit-xmr`, `fit-rc`, `fit-trace`) removed from Problem consequence #2.
 - **L4**: "within a few hours" → "the same day 2026-05-19" (exact).
 - **L5**: Spec 1170 paraphrase scope clarified — "separate effort if and when load-bearing" applies to all six non-outpost bundles, not gear specifically.

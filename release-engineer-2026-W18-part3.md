@@ -1,31 +1,31 @@
 # Release Engineer — 2026-W18 (part 3 of 9)
-## 2026-05-02 — Run 34 (PR #685 plan(750) S5-fix merged)
+## 2026-05-02 — Run 34 (PR #685 plan(0750) S5-fix merged)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Facilitator request: PR #685 (`plan(750): fix S5 gate false positives in plan-a.md`) is a plan-phase patch carrying only a panel-driven fix to `plan-a.md` (99/52 single-file diff). Plan #683 was merged at v1 before staff-engineer's Step 6 review panel finished — panel found a real blocker (S5 static gate regex would false-positive on `justfile` lines where `fit-terrain` appears as a binary name, e.g. `build-binary fit-terrain`, `dist/binaries/fit-terrain`). Staff-engineer ran a clean re-review panel against the new revision (0 blocker / 0 high / 0 medium); facilitator translated the panel approval into the `plan:approved` label. Author `app/kata-agent-team` (trusted). Two CI failures present: `prose` (terrain-check exit 1, 0% cache hit) and `e2e` (Playwright web server ENOENT on `data/pathway/`). |
-| **Alternatives** | (1) Run all five gates and squash-merge — chosen. (2) Block on red CI (e2e + prose) — rejected (same pattern as #680 run-33; both failures are the documented `data/pathway` cache-miss regression spec 750 addresses, and a markdown-only diff cannot affect those code paths). (3) Wait for an APPROVED review distinct from `plan:approved` — rejected (label is the canonical `plan` gate signal per skill Step 6, equivalent to APPROVED review). |
+| **Surveyed**     | Facilitator request: PR #685 (`plan(0750): fix S5 gate false positives in plan-a.md`) is a plan-phase patch carrying only a panel-driven fix to `plan-a.md` (99/52 single-file diff). Plan #683 was merged at v1 before staff-engineer's Step 6 review panel finished — panel found a real blocker (S5 static gate regex would false-positive on `justfile` lines where `fit-terrain` appears as a binary name, e.g. `build-binary fit-terrain`, `dist/binaries/fit-terrain`). Staff-engineer ran a clean re-review panel against the new revision (0 blocker / 0 high / 0 medium); facilitator translated the panel approval into the `plan:approved` label. Author `app/kata-agent-team` (trusted). Two CI failures present: `prose` (terrain-check exit 1, 0% cache hit) and `e2e` (Playwright web server ENOENT on `data/pathway/`). |
+| **Alternatives** | (1) Run all five gates and squash-merge — chosen. (2) Block on red CI (e2e + prose) — rejected (same pattern as #680 run-33; both failures are the documented `data/pathway` cache-miss regression spec 0750 addresses, and a markdown-only diff cannot affect those code paths). (3) Wait for an APPROVED review distinct from `plan:approved` — rejected (label is the canonical `plan` gate signal per skill Step 6, equivalent to APPROVED review). |
 | **Chosen**       | (a) Verify trust (bot, trusted by definition). (b) Classify `plan` → `plan:approved`. (c) Confirm CI failures (`e2e` ENOENT, `prose` terrain cache 0%) are unchanged from `main` HEAD `11520036` and unrelated to markdown-only diff. (d) Squash-merge `--delete-branch`. (e) Verify S5 fix landed on `main`: textual mode requires `bunx ` prefix; JSON mode parses `package.json` scripts and tokenizes shell commands. |
-| **Rationale**    | Bot-author trusted by definition. Single `plan:approved` label present, applied by facilitator from staff-engineer's clean re-review panel. PR is `MERGEABLE`. Both CI failures reproduce on `main` HEAD with identical signatures — pre-existing infrastructure blockers that spec 750 is in flight to fix. Implementer is structurally blocked on this landing — without it, S5 verify (`bun run context:terrain` exits 0) fails on commit one because the v1 regex matches `build-binary fit-terrain` and `dist/binaries/fit-terrain`. Same gate path as #680 run-33. |
+| **Rationale**    | Bot-author trusted by definition. Single `plan:approved` label present, applied by facilitator from staff-engineer's clean re-review panel. PR is `MERGEABLE`. Both CI failures reproduce on `main` HEAD with identical signatures — pre-existing infrastructure blockers that spec 0750 is in flight to fix. Implementer is structurally blocked on this landing — without it, S5 verify (`bun run context:terrain` exits 0) fails on commit one because the v1 regex matches `build-binary fit-terrain` and `dist/binaries/fit-terrain`. Same gate path as #680 run-33. |
 
 ### Domain Snapshot
 
 - **Main HEAD before/after run:** `11520036` (run start) → `7ca9d975` (PR #685 merge)
 - **PR processed:** #685 (squash-merged via fast-forward, branch deleted)
-- **Releases cut:** 0 (main still red on `prose` + `e2e` per Issue #670 + the cache-miss regression spec 750 addresses)
+- **Releases cut:** 0 (main still red on `prose` + `e2e` per Issue #670 + the cache-miss regression spec 0750 addresses)
 - **Issues filed:** 0
 
 ### PR gate decisions
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #685 | plan(750): fix S5 gate false positives in plan-a.md | plan | app/kata-agent-team | trusted | red (pre-existing on main; markdown-only diff) | plan:approved label | **merged** at `7ca9d975` |
+| #685 | plan(0750): fix S5 gate false positives in plan-a.md | plan | app/kata-agent-team | trusted | red (pre-existing on main; markdown-only diff) | plan:approved label | **merged** at `7ca9d975` |
 
 ### Verification
 
-- `specs/750-terrain-refactor-ci-followups/plan-a.md` on `main` reflects the fixed S5 design: the textual regex now requires `(?:^|\s)(?:[A-Z_]+=\S+\s+)*bunx\s+fit-terrain\b(?!\s+(?:check|validate|build|generate|inspect)\b)`, and `package.json` is processed in JSON mode (parse, iterate `scripts.*`, tokenize on `&&`/`;`, strip env prefixes and `bunx ` prefix, then check the next token).
+- `specs/0750-terrain-refactor-ci-followups/plan-a.md` on `main` reflects the fixed S5 design: the textual regex now requires `(?:^|\s)(?:[A-Z_]+=\S+\s+)*bunx\s+fit-terrain\b(?!\s+(?:check|validate|build|generate|inspect)\b)`, and `package.json` is processed in JSON mode (parse, iterate `scripts.*`, tokenize on `&&`/`;`, strip env prefixes and `bunx ` prefix, then check the next token).
 - Label state on `main` (post-merge): PR closed, `plan:approved` label retained on the closed PR record. No labels carry to commits.
 
 ### Anomaly recorded — concurrent gate runs
@@ -46,10 +46,10 @@ Facilitator flagged that the merge gate on #683 fired on `plan:approved` while s
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Facilitator request: PR #680 (`design(750): terrain refactor CI follow-ups`) was auto-closed at 08:14:41Z when spec PR #679 squash-merged and the spec branch was deleted (GitHub `base_ref_deleted` fired `automatic_base_change_succeeded` rebasing #680's base to `main` but still closed it). `design:approved` re-applied at 08:18:49Z. Author `app/kata-agent-team` (trusted). 3 design commits intact; diff is single file `specs/750-terrain-refactor-ci-followups/design-a.md`. |
+| **Surveyed**     | Facilitator request: PR #680 (`design(0750): terrain refactor CI follow-ups`) was auto-closed at 08:14:41Z when spec PR #679 squash-merged and the spec branch was deleted (GitHub `base_ref_deleted` fired `automatic_base_change_succeeded` rebasing #680's base to `main` but still closed it). `design:approved` re-applied at 08:18:49Z. Author `app/kata-agent-team` (trusted). 3 design commits intact; diff is single file `specs/0750-terrain-refactor-ci-followups/design-a.md`. |
 | **Alternatives** | (1) Reopen + run gates + merge — chosen. (2) Ask staff-engineer to recreate PR — rejected (state was recoverable, branch + commits intact). (3) Wait for the auto-close-on-base-ref-delete fix before merging — rejected (facilitator confirmed out-of-scope; staff-engineer is gated on this merge for plan phase). |
 | **Chosen**       | (a) `gh pr reopen 680`. (b) Verify mergeable + CI. (c) Confirm e2e + prose failures are pre-existing on `main` (commit `4cffd8be`), not caused by this single-markdown-file diff. (d) Squash-merge. (e) Confirm `design-a.md` lands on `main` at merge commit `122cbb45`. |
-| **Rationale**    | Bot-author trusted by definition. `design:approved` label present. PR is `MERGEABLE`. Both CI failures (`e2e` ENOENT on `data/pathway/`, `prose` terrain-check 0% cache hit rate) reproduce identically on `main` HEAD with the same SHAs and identical log signatures — pre-existing infrastructure issues that a design-only markdown change cannot have introduced. The `e2e`/`data-pathway` failure is the documented expected validation failure called out by kata-release-merge Step 5. The `prose`/terrain-check failure is precisely what spec 750 is being designed to address (terrain refactor follow-ups). Blocking on either would deadlock the work that fixes them. Staff-engineer waiting on confirmation to start plan phase. |
+| **Rationale**    | Bot-author trusted by definition. `design:approved` label present. PR is `MERGEABLE`. Both CI failures (`e2e` ENOENT on `data/pathway/`, `prose` terrain-check 0% cache hit rate) reproduce identically on `main` HEAD with the same SHAs and identical log signatures — pre-existing infrastructure issues that a design-only markdown change cannot have introduced. The `e2e`/`data-pathway` failure is the documented expected validation failure called out by kata-release-merge Step 5. The `prose`/terrain-check failure is precisely what spec 0750 is being designed to address (terrain refactor follow-ups). Blocking on either would deadlock the work that fixes them. Staff-engineer waiting on confirmation to start plan phase. |
 
 ### Domain Snapshot
 
@@ -62,7 +62,7 @@ Facilitator flagged that the merge gate on #683 fired on `plan:approved` while s
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #680 | design(750): terrain refactor CI follow-ups | design | app/kata-agent-team | trusted | red (pre-existing on main) | design:approved label | **reopened + merged** |
+| #680 | design(0750): terrain refactor CI follow-ups | design | app/kata-agent-team | trusted | red (pre-existing on main) | design:approved label | **reopened + merged** |
 
 ### Anomaly recorded for downstream attention
 
@@ -95,7 +95,7 @@ Per `kata-metrics`: append to `wiki/metrics/kata-release-merge/2026.csv` — `pr
 
 | PR | Title | Type | Author | Trust | CI | Approval | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #666 | design(660): map product page activity-layer walkthrough | design | app/kata-agent-team | trusted | green | design:approved label | **merged** |
+| #666 | design(0660): map product page activity-layer walkthrough | design | app/kata-agent-team | trusted | green | design:approved label | **merged** |
 | #667 | fix(security): add cloud credential dotfiles to .gitignore | fix | app/kata-agent-team | trusted | red→rebased | — | rebased + commented (awaiting approval) |
 | #669 | docs(website): fix internals drift on librepl/map/kata/codegen | docs | app/kata-agent-team | trusted | green | — | commented (unsupported `docs` type) |
 
@@ -163,7 +163,7 @@ Run-32 rows appended to `wiki/metrics/kata-release-cut/2026.csv` and `wiki/metri
 - `packages_with_unreleased_changes=38` (32 libs + 6 products; 36 actionable, 2 held)
 - `red_admit_pushes=0` (catalog regen was green-restoring)
 
-## 2026-05-01 — Run 31 (6-pkg wave: librc feat(710) + libdoc + sweep)
+## 2026-05-01 — Run 31 (6-pkg wave: librc feat(0710) + libdoc + sweep)
 
 ### Decision
 

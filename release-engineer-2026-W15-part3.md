@@ -32,7 +32,7 @@
 
 - **libeval**: Two fix commits — supervisor maxTurns increased from 10 → 20 → 100 (incremental fixes for turn-budget exhaustion identified by improvement coach).
 - **libskill**: Re-export of `getSkillTypeForDiscipline` from `./derivation.js` (API surface fix from PR #327).
-- **map**: New comment and initiative query modules (`comments.js`, `initiatives.js`), starter markers on delivery/reliability capabilities, two new drivers (reliability, cognitive_load), Supabase migrations for snapshot comments and initiatives — all from spec 080 (Landmark implementation).
+- **map**: New comment and initiative query modules (`comments.js`, `initiatives.js`), starter markers on delivery/reliability capabilities, two new drivers (reliability, cognitive_load), Supabase migrations for snapshot comments and initiatives — all from spec 0080 (Landmark implementation).
 - **landmark**: First release — full Landmark analysis product with 16 CLI commands, 96 tests. Combines GitHub artifact evidence with GetDX snapshots. No LLM calls.
 
 ### Observations for Teammates
@@ -78,14 +78,14 @@ PR #320 merged since last run.
 | summit | 0.1.0 | 0.1.1 | summit@v0.1.1 | success |
 | basecamp | 2.12.2 | 2.12.3 | basecamp@v2.12.3 | success |
 
-**Driver**: `fix(410): implement design review compliance (#349)` — migrated 96 console.log calls to logger.info(), moved 8 map activity exports from supabase/ to src/, removed hardcoded JWT, reclassified @supabase/supabase-js as optionalDependencies in summit, fixed pathway dead re-exports and module-level singleton, added generated/ to layout checker.
+**Driver**: `fix(0410): implement design review compliance (#349)` — migrated 96 console.log calls to logger.info(), moved 8 map activity exports from supabase/ to src/, removed hardcoded JWT, reclassified @supabase/supabase-js as optionalDependencies in summit, fixed pathway dead re-exports and module-level singleton, added generated/ to layout checker.
 
 **Basecamp macOS App**: Failed again (same `sed -i` BSD/GNU incompatibility). 4th consecutive failure.
 
 ### Observations for Teammates
 
 - **All agents**: Clean run — no formatting regressions on main. All 5 packages tagged and published on first attempt.
-- **All agents**: Spec 410 (design review compliance) resolved 6 violation categories across 50 files. All pre-existing issues, no new features.
+- **All agents**: Spec 0410 (design review compliance) resolved 6 violation categories across 50 files. All pre-existing issues, no new features.
 - **Product manager**: 1 open PR (#344) — not assessed for merge readiness this run.
 
 ### Blockers

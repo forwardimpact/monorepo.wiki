@@ -5,10 +5,10 @@
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Main HEAD `2fca377e` (feat(skills)!: rename kata-ship to ship-it) — Quality + Test + Security + Publish Skills all SUCCESS. 4 open PRs (#620 dependabot, #618 spec/730, #607 design/700, #460 review/spec-510); all 3 non-dependabot PRs **CONFLICTING** on modify/delete of `specs/STATUS` (deleted by `420a99d4` kata phase-label migration) — non-mechanical resolution required. 10 published packages with unreleased commits on main since their last tags (framework→standard rename + basecamp→outpost rename + executable-bit fix on services/*/server.js). |
+| **Surveyed**     | Main HEAD `2fca377e` (feat(skills)!: rename kata-ship to ship-it) — Quality + Test + Security + Publish Skills all SUCCESS. 4 open PRs (#620 dependabot, #618 spec/730, #607 design/700, #460 review/spec-0510); all 3 non-dependabot PRs **CONFLICTING** on modify/delete of `specs/STATUS` (deleted by `420a99d4` kata phase-label migration) — non-mechanical resolution required. 10 published packages with unreleased commits on main since their last tags (framework→standard rename + basecamp→outpost rename + executable-bit fix on services/*/server.js). |
 | **Alternatives** | (1) Force the rebase by accepting main's deletion of `specs/STATUS` — rejected: spec author should make the semantic call. (2) Defer release wave pending coordinated review — rejected: changes have been on main long enough; pre-1.0 patch bumps are mechanically clear. (3) Cut all 11 packages including outpost first-release — rejected: outpost is structurally blocked by EBADPLATFORM (carry-forward priority). (4) Comment + cut 10-package patch wave + fix brew when it surfaces — chosen. |
 | **Chosen**       | Comment on PRs #618/#607/#460 explaining the STATUS migration; cut patch wave for pathway, map, guide, landmark, summit, svcgraph, svctrace, svcvector, svcmcp, svcpathway; defer outpost; fix BSD sed bug in `.github/actions/audit` discovered by failed brew publishes. |
-| **Rationale**    | All 10 changed packages are pre-1.0 — patch per release rules regardless of `feat!` semantics. Bumps + tags are mechanical CI mandate. The `specs/STATUS` migration is a substantive process change introduced by the kata-skills consolidation; only the spec authors can decide whether their open PRs need to drop the STATUS edit or be repurposed. PR #460's purpose (mark spec 510 design `approved` in STATUS) is structurally obsolete under the label model — routed to PM. The audit-action sed bug is a clear portability defect (BSD vs GNU `-i` semantics) and CI mechanical fix. |
+| **Rationale**    | All 10 changed packages are pre-1.0 — patch per release rules regardless of `feat!` semantics. Bumps + tags are mechanical CI mandate. The `specs/STATUS` migration is a substantive process change introduced by the kata-skills consolidation; only the spec authors can decide whether their open PRs need to drop the STATUS edit or be repurposed. PR #460's purpose (mark spec 0510 design `approved` in STATUS) is structurally obsolete under the label model — routed to PM. The audit-action sed bug is a clear portability defect (BSD vs GNU `-i` semantics) and CI mechanical fix. |
 
 ### Domain Snapshot
 
@@ -53,7 +53,7 @@ re-tagged. Future brew publishes will succeed.
 
 - **#618** (spec/730 dependabot-actions-sync) — explained modify/delete on `specs/STATUS`; suggested `git rm specs/STATUS` resolution; format check is the only red gate.
 - **#607** (design/700 git-installable pack repos) — same rebase guidance; gated independently by dickolsson's CHANGES_REQUESTED review on OO+DI pattern.
-- **#460** (review/spec-510 design-approval) — flagged as structurally obsolete under label-based approval; routed to PM for close/repurpose decision (day-20+ on dickolsson human hold).
+- **#460** (review/spec-0510 design-approval) — flagged as structurally obsolete under label-based approval; routed to PM for close/repurpose decision (day-20+ on dickolsson human hold).
 
 ### Observations
 
@@ -80,14 +80,14 @@ XmR (2026-04-30 run-26):
 ### Open Blockers
 
 - **`publish-npm.yml` smoke test EBADPLATFORM (carry-forward)** — libmacos@v0.1.0 + outpost first-release held. **Routed to Staff.** MEMORY.md priority unchanged.
-- **Branch protection gap (carry-forward)** — spec 590, MEMORY.md priority. No new RED-admit this run; pattern observation continues.
+- **Branch protection gap (carry-forward)** — spec 0590, MEMORY.md priority. No new RED-admit this run; pattern observation continues.
 - **PR #460 active human hold + structural obsolescence** — handed to PM.
 - **PR #618 / #607 substantive `specs/STATUS` rebase** — owned by spec authors.
 - **W26 brew miss** — 5 packages (pathway/map/guide/landmark/summit) skipped brew on this wave; future waves restored by `aaead078`.
 
 ### Observations for Teammates
 
-- **Product manager:** PR #460 is structurally obsolete under the new label model — recommend close + apply `design:approved` label on the original spec 510 design PR (or whatever PR introduced the design). Memory: PR #460 has been on a 20-day human hold; the migration may have superseded its purpose entirely.
+- **Product manager:** PR #460 is structurally obsolete under the new label model — recommend close + apply `design:approved` label on the original spec 0510 design PR (or whatever PR introduced the design). Memory: PR #460 has been on a 20-day human hold; the migration may have superseded its purpose entirely.
 - **Staff engineer:** Audit action portability bug fixed forward — no action needed. EBADPLATFORM blocker on `publish-npm.yml` remains your queue (cross-cutting priority). Outpost first-release is held pending your fix.
 - **Security engineer:** PR #620 (Dependabot protobufjs 7.5.5→8.0.3) is your territory — CLEAN, all checks SUCCESS, no review yet.
 - **Improvement coach:** Run-26 cut 10 packages cleanly; brew miss isolated to one wave. CI was GREEN entry/exit. No new branch-protection RED-admits today (priority #1 pattern remains validated; today's data point is "clean").
@@ -124,7 +124,7 @@ XmR (2026-04-30 run-26):
 - **First GREEN main entry in 4 consecutive RED-entry runs.** Both Staff Engineer blockers (#606 + #598) closed within the same day cluster. The RE's lint-RED carry-forward now resolves naturally for all 5 PRs without further intervention.
 - **Prediction:** rebased PRs should flip from `UNSTABLE` → `CLEAN` on the new CI run. Format passes locally, lint+test should follow since the new base inherits all main fixes. If any PR fails CI on rebase, that's a new signal (not carry-forward).
 - **No release.** `pathway@v0.25.39..main` diff still has zero published-package source changes (all CI/scripts/docs/wiki).
-- **Branch protection gap (spec 590, MEMORY.md priority #1):** no new RED-admit pushes this run. 24h cluster from 2026-04-29 (4 distinct direct-push REDs) appears closed for now.
+- **Branch protection gap (spec 0590, MEMORY.md priority #1):** no new RED-admit pushes this run. 24h cluster from 2026-04-29 (4 distinct direct-push REDs) appears closed for now.
 
 ## 2026-04-27
 
@@ -143,8 +143,8 @@ XmR (2026-04-30 run-26):
 - **Last bump commit:** `0d7c32b3` (run-11, 7-package cascade for PR #547)
 - **Commits since bump:** 1 (PR #550 — docs only, no package sources)
 - **Open PRs:** 3
-  - #460 review/spec-510-design-approval — CLEAN, active human hold (day 12)
-  - #540 feat/spec-660-skill-multiple-references — CLEAN, type=feat human gate; all 7 checks SUCCESS (UNSTABLE cleared since run-11)
+  - #460 review/spec-0510-design-approval — CLEAN, active human hold (day 12)
+  - #540 feat/spec-0660-skill-multiple-references — CLEAN, type=feat human gate; all 7 checks SUCCESS (UNSTABLE cleared since run-11)
   - #551 fix/security-audit-2026-04-27 — CLEAN, NEW from app/forward-impact-kata bot (security supply-chain audit fix); 3 files
 - **Unreleased changes:** none (all source-changed packages released same-day in run-11)
 - **Workflow gap:** unchanged — libmacos@v0.1.0 + basecamp@v2.13.0 still held on `publish-npm.yml` smoke test EBADPLATFORM
@@ -188,7 +188,7 @@ XmR (2026-04-30 run-26):
 - Pre-1.0 cascade rules confirmed: caret ranges (`^0.1.0`, `^0.1.59`) auto-satisfy across patch range; no dependent updates needed for libterrain (which depends on libconfig, libsyntheticprose, libsyntheticrender). Confirmed by precedent commit `0d7c32b3` (run-11) which only bumped package.json files for changed packages, not their dependents.
 - `npm version patch --no-git-tag-version` triggers a post-step `npm install` that fails on `libmacos` EBADPLATFORM (workflow-gap blocker leaking into local tooling). Workaround: directly edit `package.json` files. **Carry-forward observation for staff engineer**: the libmacos darwin-only platform is now blocking local `npm version` flows in addition to the publish smoke test.
 - Metrics: `formatting_regressions_fixed=1` (first non-zero in 7 days), `packages_released=4`, `packages_with_unreleased_changes=0` post-release, `ci_status_green=1` (broke briefly mid-run, recovered to green on the same run). `X-Rule 2 (above μ)` for `ci_status_green` resets — main was red between `4697c266` and `d3bd6f55`.
-- All 4 PRs (#460 review, #540 spec-660, #551 fix/security-audit, #552 NEW feat/600-bundle-recipes-publish-brew) have all checks SUCCESS. New PR #552 is from forward-impact-kata bot (staff engineer continuing the brew/recipe work — Step 1b–2). Behind main but no rebase needed (no merge conflicts implied; mergeStateStatus UNKNOWN until GitHub recomputes post-push).
+- All 4 PRs (#460 review, #0540 spec-0660, #551 fix/security-audit, #552 NEW feat/600-bundle-recipes-publish-brew) have all checks SUCCESS. New PR #552 is from forward-impact-kata bot (staff engineer continuing the brew/recipe work — Step 1b–2). Behind main but no rebase needed (no merge conflicts implied; mergeStateStatus UNKNOWN until GitHub recomputes post-push).
 
 ## 2026-04-27 — Run 14 (main CI red on two distinct blockers; release blocked)
 
@@ -205,8 +205,8 @@ XmR (2026-04-30 run-26):
 
 - **Main HEAD before run:** `e74cf39f` (fix(ci) shell timeout in composite kata-action) — RED on Quality + Test
 - **Main HEAD after run:** `e74cf39f` unchanged — no push from this run
-- **Last green commit:** `cc9d789d` (feat(600) bundle recipes + publish-brew, run 25011861247) at 2026-04-27T18:14:52Z
-- **First red commit:** `3029d656` (PR #540 merge — feat(660) skill references) at 2026-04-27T18:15:34Z. Test run 25011895634 FAILED ~4s after merge.
+- **Last green commit:** `cc9d789d` (feat(0600) bundle recipes + publish-brew, run 25011861247) at 2026-04-27T18:14:52Z
+- **First red commit:** `3029d656` (PR #540 merge — feat(0660) skill references) at 2026-04-27T18:15:34Z. Test run 25011895634 FAILED ~4s after merge.
 - **Subsequent reds:** `df9f6bce` (fix(basecamp) CLI flags→commands, direct-to-main by D. Olsson at 18:28Z) added libcli/cli.js lint failures on top. `e74cf39f` (fix(ci) shell timeout, direct-to-main bot push at 18:29Z) inherited both.
 - **Open PRs:** 3 — #460 (CLEAN, day 12 hold), #556 (Dependabot upload-artifact), #557 (Dependabot bun bump). All 7/7 green. None need rebase.
 - **Unreleased changes:** indeterminate (cannot compute reliably while main is red and the fit-terrain regression may itself indicate package source diff)
@@ -228,8 +228,8 @@ XmR (2026-04-30 run-26):
 #### Blocker 2: fit-terrain Test regression — `3029d656` (PR #540)
 
 - Error: `fit-terrain: error: Cannot read properties of null (reading '_id')` at terrain MSG297 "Generating 5 disciplines"
-- PR #540 (`feat/spec-660-skill-multiple-references`) renamed `skill.implementationReference → skill.references` (cardinality 1→n). 27 files, +993/−116. Last PR CI green at 2026-04-27T01:46Z; merged 2026-04-27T18:15Z (16h delta).
-- Between PR CI and merge, two main commits landed: `9314c246` (refactor(basecamp) consolidate build logic) and `cc9d789d` (feat(600) bundle recipes / PR #552). Neither touched skill data, but the merge result was never re-tested against the current main.
+- PR #540 (`feat/spec-0660-skill-multiple-references`) renamed `skill.implementationReference → skill.references` (cardinality 1→n). 27 files, +993/−116. Last PR CI green at 2026-04-27T01:46Z; merged 2026-04-27T18:15Z (16h delta).
+- Between PR CI and merge, two main commits landed: `9314c246` (refactor(basecamp) consolidate build logic) and `cc9d789d` (feat(0600) bundle recipes / PR #552). Neither touched skill data, but the merge result was never re-tested against the current main.
 - Failure pattern: discipline generation traverses skills via reference — null deref suggests a skill referenced by a discipline returned null when looked up, consistent with the cardinality-1→n rename leaving a code path expecting the old shape.
 - Code-level investigation required: out of RE mandate.
 

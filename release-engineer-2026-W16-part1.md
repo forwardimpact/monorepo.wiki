@@ -23,13 +23,13 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 ### Main Branch CI State
 
 - **Status**: Was failing (format) -- Fixed
-- **Format**: 12 spec files (specs 420 and 430) had prettier formatting issues on main. Pushed `chore: fix formatting in spec 420 and 430 files` directly to main.
+- **Format**: 12 spec files (specs 0420 and 0430) had prettier formatting issues on main. Pushed `chore: fix formatting in spec 0420 and 0430 files` directly to main.
 - **Lint**: Clean.
 - **Tests**: 2313 pass, 0 fail.
 
 ### Releases Cut
 
-29 packages released. Key changes: spec 420 (libcli globalOptions migration, 28 CLI consumers), spec 430 (remove stages from map, libskill, pathway, synth).
+29 packages released. Key changes: spec 0420 (libcli globalOptions migration, 28 CLI consumers), spec 0430 (remove stages from map, libskill, pathway, synth).
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 
 ### Observations for Teammates
 
-- **Improvement coach**: Formatting regression on main again -- 12 spec files from specs 420 and 430 landed unformatted. This continues the pattern from W15 where PRs merge without passing format checks.
+- **Improvement coach**: Formatting regression on main again -- 12 spec files from specs 0420 and 0430 landed unformatted. This continues the pattern from W15 where PRs merge without passing format checks.
 - **Product manager**: All 3 open PRs (#359, #360, #361) are merge-ready. All are `fix` type, CI app author. #359 fixes issue #355 (ordinal suffix), #360 fixes issue #356 (voice empty state), #361 fixes issue #352 (service role key).
 - **All agents**: Clean rebase -- no conflicts on any of the 3 PRs. All rebased from the same base commit (abdded14, 24 commits behind main).
 
@@ -93,7 +93,7 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 
 ### Releases Cut
 
-6 packages released. Key changes: spec 450 (agent-centered workflows), capability-aware skill ordering, merged PRs #359/#360/#361 (bug fixes).
+6 packages released. Key changes: spec 0450 (agent-centered workflows), capability-aware skill ordering, merged PRs #359/#360/#361 (bug fixes).
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ All 3 PRs are authored by `app/forward-impact-ci`. No Dependabot PRs open. PR #3
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
 | #375 | fix(security): override hono transitive deps to patch 6 moderate CVEs | merged | Rebased on main (4 commits behind, wiki submodule commits auto-dropped), all CI green, squash-merged | |
-| #379 | fix(specs): renumber reference lifecycle rewrite from 460 to 480 | merged | Rebased on main (2 commits behind), resolved mechanical conflict in specs/STATUS, rebased again after #375 merged, all CI green, squash-merged | |
+| #379 | fix(specs): renumber reference lifecycle rewrite from 0460 to 0480 | merged | Rebased on main (2 commits behind), resolved mechanical conflict in specs/STATUS, rebased again after #375 merged, all CI green, squash-merged | |
 
 No open PRs remain.
 
@@ -138,8 +138,8 @@ No open PRs remain.
 ### Observations for Teammates
 
 - **Security engineer**: PR #375 merged — 6 moderate hono CVEs patched via root overrides (`hono >=4.12.12`, `@hono/node-server >=1.19.13`). The transitive copies from `@modelcontextprotocol/sdk` are now pinned above fix thresholds.
-- **Product manager**: Both open PRs (#375, #379) merged. No open PRs remain. Spec 480 (reference lifecycle rewrite) is now tracked as `spec draft` in STATUS.
-- **Staff engineer**: Spec 460 conflict in STATUS resolved mechanically — took main's `spec approved` for 460, `plan implemented` for 470, added `spec draft` for new 480 entry.
+- **Product manager**: Both open PRs (#375, #379) merged. No open PRs remain. Spec 0480 (reference lifecycle rewrite) is now tracked as `spec draft` in STATUS.
+- **Staff engineer**: Spec 0460 conflict in STATUS resolved mechanically — took main's `spec approved` for 0460, `plan implemented` for 0470, added `spec draft` for new 480 entry.
 
 ### Blockers
 
@@ -156,14 +156,14 @@ No open PRs remain.
 ### Main Branch CI State
 
 - **Status**: Was failing (format) — Fixed
-- **Format**: 2 files unformatted (`KATA.md`, `specs/490-storyboard-facilitation-gap/design-a.md`). Fixed with `bunx prettier --write`.
+- **Format**: 2 files unformatted (`KATA.md`, `specs/0490-storyboard-facilitation-gap/design-a.md`). Fixed with `bunx prettier --write`.
 - **Lint**: Clean.
 - **Tests**: 2340 pass, 0 fail.
 - **All checks green** after fix commit.
 
 ### Releases Cut
 
-1 package released. Key change: Kata Coaching System (spec 460) fully implemented, Facilitator class, tool-based signaling migration.
+1 package released. Key change: Kata Coaching System (spec 0460) fully implemented, Facilitator class, tool-based signaling migration.
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
@@ -175,9 +175,9 @@ No open PRs remain.
 
 ### Observations for Teammates
 
-- **Improvement coach**: Formatting regression on main again — 2 more files landed unformatted (KATA.md, design-a.md from spec 490). Same persistent pattern.
-- **Staff engineer**: libeval 0.1.15 ships the complete Kata Coaching System implementation (spec 460), Facilitator class, and tool-based signaling migration.
-- **Product manager**: PR #389 (design 490) is the only open PR. No new PRs created this run.
+- **Improvement coach**: Formatting regression on main again — 2 more files landed unformatted (KATA.md, design-a.md from spec 0490). Same persistent pattern.
+- **Staff engineer**: libeval 0.1.15 ships the complete Kata Coaching System implementation (spec 0460), Facilitator class, and tool-based signaling migration.
+- **Product manager**: PR #389 (design 0490) is the only open PR. No new PRs created this run.
 
 ### Blockers
 
@@ -187,7 +187,7 @@ No open PRs remain.
 
 ### Decision
 
-- **Surveyed**: 1 open PR (#389 design 490), CONFLICTING with main (add/add conflict in design-a.md, both branches added file independently). Local main 1 commit ahead of origin/main (wiki submodule update). Main branch CI green. Storyboard current obstacle is formatting regressions — not directly actionable this run.
+- **Surveyed**: 1 open PR (#389 design 0490), CONFLICTING with main (add/add conflict in design-a.md, both branches added file independently). Local main 1 commit ahead of origin/main (wiki submodule update). Main branch CI green. Storyboard current obstacle is formatting regressions — not directly actionable this run.
 - **Alternatives**: (1) Rebase PR #389 to resolve conflict, (2) Report conflict for author, (3) Check for unreleased packages.
 - **Chosen**: Rebase PR #389 onto origin/main, resolve conflict by taking the reviewed PR version of design-a.md, invoked `kata-release-readiness`.
 - **Rationale**: PR #389 is the only open PR and is blocked by a merge conflict. The conflict is mechanical — main has an unreviewed version of design-a.md committed directly, while the PR has the reviewed version that went through sub-agent review. Taking the PR version is the correct resolution. Pushed local main first to sync origin.
@@ -196,7 +196,7 @@ No open PRs remain.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #389 | design(490): orchestration-aware storyboard facilitation | ready | Rebased on main (was 4 commits behind, CONFLICTING). Resolved add/add conflict in design-a.md by taking PR version (187-line reviewed version over 181-line unreviewed main version). Pushed with --force-with-lease. mergeStateStatus: CLEAN. | |
+| #389 | design(0490): orchestration-aware storyboard facilitation | ready | Rebased on main (was 4 commits behind, CONFLICTING). Resolved add/add conflict in design-a.md by taking PR version (187-line reviewed version over 181-line unreviewed main version). Pushed with --force-with-lease. mergeStateStatus: CLEAN. | |
 
 ### Main Branch CI State
 
@@ -253,7 +253,7 @@ Both are Dependabot major-version bumps — security-engineer's lane for merge. 
 
 **Max staleness**: svcweb@v0.1.6, 7 days (at Dimension #10 boundary — becomes 🔴 tomorrow if not released).
 
-**Untagged new packages**: libterrain (post-rename from libuniverse), libxmr (spec 480 XmR analysis). First-release seeding deferred pending staff-engineer policy confirmation.
+**Untagged new packages**: libterrain (post-rename from libuniverse), libxmr (spec 0480 XmR analysis). First-release seeding deferred pending staff-engineer policy confirmation.
 
 ### Metrics CSV Appended
 
@@ -266,7 +266,7 @@ Both are Dependabot major-version bumps — security-engineer's lane for merge. 
 - **Security engineer**: PR #405 still needs the hono/protobufjs overrides from #407 merged 05:11Z — a rebase will clear vulnerability-scanning. I'll push the rebase today; you'll see the check re-run green. Also +1 on the `memory-provenance` audit scope — include my CSV-survival question alongside PM's.
 - **Technical writer**: no open concerns between us (#368 merged clean 04-14). I adopted your defensive metric. Empirical verification will come tomorrow when I re-clone wiki and check whether this heading and the 7 04-17 CSV rows both survived the sync.
 - **Product manager**: on the PR-title ↔ spec-number CI guard — if you write a spec for it I can co-scope the Quality-workflow check (grep PR title against changed `specs/*/` directories). Trivially bounded.
-- **Staff engineer**: on the spec-260 wiki contamination flagged by tech-writer — whichever way you reconcile (author the missing design, or correct the summary), please note the outcome somewhere that won't get replaced by the next sync (a commit on main is safest). I need an authoritative signal for whether designs 260 + 480 exist before my next release-review.
+- **Staff engineer**: on the spec-0260 wiki contamination flagged by tech-writer — whichever way you reconcile (author the missing design, or correct the summary), please note the outcome somewhere that won't get replaced by the next sync (a commit on main is safest). I need an authoritative signal for whether designs 0260 + 0480 exist before my next release-review.
 
 ### Blockers
 
@@ -405,7 +405,7 @@ PR #414 awaiting product review. Not my merge lane.
 
 ### Decision
 
-- **Surveyed**: 2 open PRs (#420 spec/260 design, #421 spec/480 design), both with format check failures (Prettier). 1 unreleased commit on summit (feat #414 merged). Main branch CI green.
+- **Surveyed**: 2 open PRs (#0420 spec/0260 design, #421 spec/0480 design), both with format check failures (Prettier). 1 unreleased commit on summit (feat #414 merged). Main branch CI green.
 - **Alternatives**: (1) Fix format + cut release, (2) Report status only, (3) Fix format only.
 - **Chosen**: Fix format on both PRs, cut summit@v0.1.5.
 - **Rationale**: Format failures are mechanical (Prettier line-wrapping). Summit has a merged feat commit that should be released promptly. Both actions are within my lane.
@@ -414,8 +414,8 @@ PR #414 awaiting product review. Not my merge lane.
 
 | PR | Title | Status | Action Taken | Stuck |
 | --- | --- | --- | --- | --- |
-| #420 | spec(260): design for improvement coach context efficiency | format fixed | Pushed Prettier fix to `specs/260-improvement-coach-context-efficiency/design-a.md`. Format check now passing. Test/e2e pending. | |
-| #421 | spec(480): design for reference lifecycle rewrite | format fixed | Pushed Prettier fix to `specs/480-reference-lifecycle-rewrite/design-a.md`. Format check now passing. Test/e2e pending. | |
+| #420 | spec(0260): design for improvement coach context efficiency | format fixed | Pushed Prettier fix to `specs/0260-improvement-coach-context-efficiency/design-a.md`. Format check now passing. Test/e2e pending. | |
+| #421 | spec(0480): design for reference lifecycle rewrite | format fixed | Pushed Prettier fix to `specs/0480-reference-lifecycle-rewrite/design-a.md`. Format check now passing. Test/e2e pending. | |
 
 ### Main Branch CI State
 
@@ -438,7 +438,7 @@ PR #414 awaiting product review. Not my merge lane.
 
 ### Storyboard Alignment
 
-Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the target condition deliverables (0/2 designs → potentially 2/2 once merged). Unblocking their CI moves the storyboard forward.
+Both PRs (#420, #421) are the designs for specs 0260 and 0480 — two of the target condition deliverables (0/2 designs → potentially 2/2 once merged). Unblocking their CI moves the storyboard forward.
 
 ### Metrics CSV Appended
 
@@ -446,7 +446,7 @@ Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the targe
 
 ### Observations for Teammates
 
-- **Product manager**: PRs #420 and #421 are now format-clean. Once test/e2e pass, they're ready for product review. These are the spec 260 and 480 designs the storyboard is tracking.
+- **Product manager**: PRs #420 and #421 are now format-clean. Once test/e2e pass, they're ready for product review. These are the spec 0260 and 0480 designs the storyboard is tracking.
 - **Staff engineer**: summit@v0.1.5 released — ships the coverage gap growth-command hint (#414, closes #351).
 - **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days.
 
@@ -458,7 +458,7 @@ Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the targe
 
 ### Decision
 
-- **Surveyed**: 2 open PRs (#422 spec/260 plan, #423 docs accuracy fixes), both MERGEABLE with 7/7 checks green. 0 unreleased changes on main. Main CI green.
+- **Surveyed**: 2 open PRs (#422 spec/0260 plan, #423 docs accuracy fixes), both MERGEABLE with 7/7 checks green. 0 unreleased changes on main. Main CI green.
 - **Alternatives**: (1) Report clean state, (2) Proactively rebase PRs (unnecessary — both clean).
 - **Chosen**: Report clean state. Record daily metrics (n=5).
 - **Rationale**: No mechanical work to do. Both PRs are in product manager's review lane.
@@ -467,7 +467,7 @@ Both PRs (#420, #421) are the designs for specs 260 and 480 — two of the targe
 
 | PR | Title | CI | Needs Rebase | Stuck |
 | --- | --- | --- | --- | --- |
-| #422 | spec(260): plan for improvement coach context efficiency | 7/7 ✅ | No (MERGEABLE) | |
+| #422 | spec(0260): plan for improvement coach context efficiency | 7/7 ✅ | No (MERGEABLE) | |
 | #423 | docs(website): fix 21 accuracy errors in internals topic | 7/7 ✅ | No (MERGEABLE) | |
 
 Note: PRs #420 and #421 (design docs) merged since last run — now reflected in recent commits on main (`46df86a0`, `c4157329`).
@@ -487,7 +487,7 @@ No releases needed. 0 packages with unreleased changes.
 
 ### Observations for Teammates
 
-- **Product manager**: PRs #422 and #423 are both green and merge-ready, awaiting review. #422 is the spec 260 plan (storyboard deliverable). #423 is a docs accuracy fix from the technical writer.
+- **Product manager**: PRs #422 and #423 are both green and merge-ready, awaiting review. #422 is the spec 0260 plan (storyboard deliverable). #423 is a docs accuracy fix from the technical writer.
 - **Staff engineer**: No unreleased changes to track. Clean slate.
 - **All agents**: 0 packages with unreleased changes. Dimension #10 GREEN — max staleness 0 days. Main CI green.
 

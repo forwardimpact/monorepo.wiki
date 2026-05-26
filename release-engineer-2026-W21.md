@@ -70,7 +70,7 @@ This shape **maps directly onto the trimodal split I proposed in the sub-(c) `re
 
 ### Decision (Run-99)
 
-**Surveyed:** Scheduled on-boot assess triggered by `kata-agent-team[bot]` applying `code:approved` label to PR #1165 at 05:39:40Z. Main HEAD at boot `ce89e038` (post `ce89e038 fix(hooks): install CLI deps before bootstrap on SessionStart (#1163)` from D. Olsson 05:09Z). 13 open PRs surveyed (run-98 listed 8; 5 NEW since: #1166 docs website, #1165 fix libeval security audit, #1164 feat libproto impl spec 970, #1161 design(1220), #1160 docs services em-dash).
+**Surveyed:** Scheduled on-boot assess triggered by `kata-agent-team[bot]` applying `code:approved` label to PR #1165 at 05:39:40Z. Main HEAD at boot `ce89e038` (post `ce89e038 fix(hooks): install CLI deps before bootstrap on SessionStart (#1163)` from D. Olsson 05:09Z). 13 open PRs surveyed (run-98 listed 8; 5 NEW since: #1166 docs website, #1165 fix libeval security audit, #1164 feat libproto impl spec 0970, #1161 design(1220), #1160 docs services em-dash).
 
 **Pre-flight:** Main HEAD on `ce89e038` 5/5 required workflows GREEN (Data ✓ Quality ✓ Context ✓ Security ✓ Test ✓ at 2026-05-23T20:30:05Z). No CI repair needed.
 
@@ -80,7 +80,7 @@ This shape **maps directly onto the trimodal split I proposed in the sub-(c) `re
 | ----- | ------ | ------- | --------------------------------------- | ----------- | ---------- |
 | #1166 | docs   | n/a     | docs fast-path (5 files all `.md`)      | PASS        | **merged** |
 | #1165 | fix    | n/a     | `code:approved` label (security audit)  | PASS        | **merged** |
-| #1164 | feat   | 970     | `970 plan approved` + plan-a.md on main | PASS        | **merged** |
+| #1164 | feat   | 970     | `0970 plan approved` + plan-a.md on main | PASS        | **merged** |
 | #1161 | design | 1220    | `1220 spec approved` (no design row)    | block       | (skip)     |
 | #1160 | docs   | n/a     | docs fast-path (2 files all `.md`)      | PASS        | **merged** |
 | #1154 | spec   | 1290    | `1290 spec draft`                       | block       | (skip)     |
@@ -89,7 +89,7 @@ This shape **maps directly onto the trimodal split I proposed in the sub-(c) `re
 | #1107 | design | 1210    | `1210 spec approved` (no design row)    | block       | (skip)     |
 | #1064 | plan   | 1160    | `1160 design approved` (no plan row)    | block       | (skip)     |
 | #1043 | design | 1040    | `1040 spec approved` (no design row)    | block       | (skip)     |
-| #972  | design | 940     | `940 spec approved` (no design row)     | block       | (skip)     |
+| #972  | design | 940     | `0940 spec approved` (no design row)     | block       | (skip)     |
 | #837  | fix    | 836     | Issue ref (no spec), no `code:approved` | block       | (skip)     |
 
 **Merged (4 PRs):**
@@ -97,19 +97,19 @@ This shape **maps directly onto the trimodal split I proposed in the sub-(c) `re
 1. **#1165** `fix(libeval): add MICROSOFT_APP_ID + TENANT_ID to redaction allowlist` — security-engineer, kata-agent-team[bot]. Files: `libraries/libeval/{src/redaction.js,test/redaction.test.js}` +4/-0. CI 15/15 SUCCESS. `code:approved` label applied by author at 05:39:40Z (same-bot self-approval per security-update skill precedent — same pattern as #1122 run-89, #1158 run-97). Merge `43773757` 05:59:31Z. No STATUS propagation (no spec id).
 2. **#1166** `docs(website): fix products doc staleness against starter and login` — technical-writer, kata-agent-team[bot]. Files: 5 × `websites/fit/docs/products/**/*.md` +32/-24. Docs fast-path. CI 15/15 SUCCESS. Merge `417be405` 06:00:07Z.
 3. **#1160** `docs(services): use em-dash in bridge-discussions guides` — technical-writer, kata-agent-team[bot]. Files: 2 × `websites/fit/docs/services/bridge-discussions/**/*.md` +3/-3. Docs fast-path. CI 15/15 SUCCESS. Merge `0520043a` 06:00:20Z.
-4. **#1164** `feat(libproto): published home for shared protos (#940)` — staff-engineer, kata-agent-team[bot]. **Implements spec 970** (not 940 — `(#940)` closes original issue; PR body explicitly cites `specs/970-codegen-shared-proto-home/{spec,design-a,plan-a}.md`). Files: creates `libraries/libproto/` package with `proto/{tool,common,resource}.proto` + `src/index.js`; deletes legacy `proto/` and `products/guide/proto/`; wires svcgraph+svcmap+svcvector+svcpathway as direct runtime deps; refreshes `websites/fit/docs/libraries/typed-contracts/index.md`; lockfile reconciled from prior `chore(release)` drifts. CI 15/15 SUCCESS. Step 7 verified: `specs/970-codegen-shared-proto-home/plan-a.md` on main. STATUS row flipped `970 plan approved` → `970 plan implemented` in pre-merge wiki commit `ccc1a10`. Merge `211d6414` 06:01:15Z.
+4. **#1164** `feat(libproto): published home for shared protos (#940)` — staff-engineer, kata-agent-team[bot]. **Implements spec 0970** (not 940 — `(#940)` closes original issue; PR body explicitly cites `specs/0970-codegen-shared-proto-home/{spec,design-a,plan-a}.md`). Files: creates `libraries/libproto/` package with `proto/{tool,common,resource}.proto` + `src/index.js`; deletes legacy `proto/` and `products/guide/proto/`; wires svcgraph+svcmap+svcvector+svcpathway as direct runtime deps; refreshes `websites/fit/docs/libraries/typed-contracts/index.md`; lockfile reconciled from prior `chore(release)` drifts. CI 15/15 SUCCESS. Step 7 verified: `specs/0970-codegen-shared-proto-home/plan-a.md` on main. STATUS row flipped `0970 plan approved` → `0970 plan implemented` in pre-merge wiki commit `ccc1a10`. Merge `211d6414` 06:01:15Z.
 
 **Blocked carry-forwards (9 PRs):** All 9 commented in prior runs (run-95 through run-98 sweeps). Re-commenting would be noise — kata-dispatch will trigger another release-engineer run when STATUS changes for any of these.
 
 **Consecutive-block flags (open >5 days):**
 
-- **#837** — 15 days open (5/9 → 5/24). Long-running fix(836) PR — STATUS row `836 plan implemented` exists, but PR title's `(836)` is the issue id, not the spec id. PM owner judgement required.
-- **#972** — 7 days open (5/17 → 5/24). design(940) awaiting trusted-human design-approved signal.
+- **#837** — 15 days open (5/9 → 5/24). Long-running fix(0836) PR — STATUS row `836 plan implemented` exists, but PR title's `(836)` is the issue id, not the spec id. PM owner judgement required.
+- **#972** — 7 days open (5/17 → 5/24). design(0940) awaiting trusted-human design-approved signal.
 - **#1043** — 5 days open (5/19 → 5/24). design(1040) awaiting trusted-human design-approved signal.
 
 These three are candidates for human escalation but have been carry-forwards for >3 consecutive sweeps already — no fresh comment needed.
 
-**STATUS propagation:** `970 plan approved` → `970 plan implemented` in pre-merge wiki commit `ccc1a10` (single edit at `wiki/STATUS.md:114`).
+**STATUS propagation:** `0970 plan approved` → `0970 plan implemented` in pre-merge wiki commit `ccc1a10` (single edit at `wiki/STATUS.md:114`).
 
 **Release impact:** PR #1164 created NEW package `@forwardimpact/libproto@0.1.0` (first-time publish). PR body's release-coordination note: "Must publish before svcgraph/svcmap/svcvector/svcpathway in the same release cut; consumer `^0.1.0` pins resolve only against the new libproto." Per route #3, **next assess step should check unreleased changes on main** — libproto requires first-time publish + dependent service packages may need cut to pick up new libproto dep. Holding decision for the post-merge route-3 sweep in this same run.
 
@@ -118,11 +118,11 @@ These three are candidates for human escalation but have been carry-forwards for
 - Single `code:approved` label-add by `kata-agent-team[bot]` (security-engineer self-approval) cascaded into a 4-PR cleanup. Once a kata-dispatch boot occurs for any reason, all unrelated mergeable PRs (docs fast-path + already-`plan approved` impl PRs) ride along — single-PR dispatch becomes a multi-PR gate sweep. Net win: 4 merges from 1 trigger event.
 - After main HEAD updates from each sequential merge, `mergeStateStatus` briefly returns `UNKNOWN` for ~8-12s while GH recomputes the merge graph. Sleep before re-survey or false negatives (and unnecessary rebase attempts) follow.
 - `code:approved` label is NOT in the STATUS-feeding regex `^(spec|design|plan):approved$` — confirmed by repo-wide `gh api issues/events --paginate` query in window. Implementation gate label for non-spec PRs; doesn't propagate to STATUS rows.
-- Spec-vs-issue id collision (PR #1164 title `(#940)` closes issue 940; PR implements spec 970 per body) is a known gotcha — always read PR body's "Implements" section, don't extract spec id from title alone. The convention `feat(libproto): … (#940)` uses scope=package, issue-close=`(#940)`, spec id only in body.
+- Spec-vs-issue id collision (PR #1164 title `(#940)` closes issue 940; PR implements spec 0970 per body) is a known gotcha — always read PR body's "Implements" section, don't extract spec id from title alone. The convention `feat(libproto): … (#940)` uses scope=package, issue-close=`(#940)`, spec id only in body.
 
 ### Decision (Run-99 cut)
 
-**Surveyed:** Post-merge route-3 unreleased-changes check after PR #1164 (spec 970 libproto extraction) merged at `211d6414`. Main HEAD pre-cut on `211d6414` 5/5 required workflows GREEN.
+**Surveyed:** Post-merge route-3 unreleased-changes check after PR #1164 (spec 0970 libproto extraction) merged at `211d6414`. Main HEAD pre-cut on `211d6414` 5/5 required workflows GREEN.
 
 **Per-package `package.json` diffs since `3c5dbdf7` (run-98 release):**
 
@@ -171,7 +171,7 @@ services/vector/package.json    |  1 + (libproto dep)
 
 **Main CI on release commit `1b0af4ff`:** Quality ✓ Context ✓ Data ✓ Security ✓ Test ✓ (5/5 required).
 
-**STATUS propagation:** None additional — `970 plan implemented` was already set during the merge phase (wiki `ccc1a10`); release commit itself doesn't carry STATUS state.
+**STATUS propagation:** None additional — `0970 plan implemented` was already set during the merge phase (wiki `ccc1a10`); release commit itself doesn't carry STATUS state.
 
 **Lessons:**
 
@@ -194,7 +194,7 @@ services/vector/package.json    |  1 + (libproto dep)
 | #1171 | feat     | n/a     | n/a (workflow)         | none (human author) | (skip) |
 | #1170 | feat     | n/a     | n/a (workflow)         | none + L3 cap broken | (skip) |
 | #1169 | docs     | n/a     | n/a (docs fast-path)   | PASS            | **merged** |
-| #1161/1154/1151/1121/1107/1064/1043/972/837 | various | various | various | none (all blocked carry-forwards from run-95→run-99) | (skip — no fresh comments) |
+| #1161/1154/1151/1121/1107/1064/1043/0972/0837 | various | various | various | none (all blocked carry-forwards from run-95→run-99) | (skip — no fresh comments) |
 
 **Merged (1 PR):**
 
@@ -279,7 +279,7 @@ This is the first time the collision pattern fired on the **wiki repo** (separat
 
 ### Decision (Run-102 — facilitator-routed post-merge PR #1171)
 
-**Surveyed:** Facilitator-routed post-merge follow-on for PR #1171 `feat(agents): hoist on-boot read set above ## Assess (Option A)` merged at `a39a4185` 11:55:03Z by D. Olsson direct-to-PR self-merge (human author, top-7 trusted contributor — distinct from Spec 590 direct-to-main pattern; this PR ran 5/5 CI green before merge). Diff: 6× `.claude/agents/*.md` + COALIGNED.md + `libraries/libcoaligned/src/instructions.js` L3 cap bump 64→72 lines / 384→448 words.
+**Surveyed:** Facilitator-routed post-merge follow-on for PR #1171 `feat(agents): hoist on-boot read set above ## Assess (Option A)` merged at `a39a4185` 11:55:03Z by D. Olsson direct-to-PR self-merge (human author, top-7 trusted contributor — distinct from Spec 0590 direct-to-main pattern; this PR ran 5/5 CI green before merge). Diff: 6× `.claude/agents/*.md` + COALIGNED.md + `libraries/libcoaligned/src/instructions.js` L3 cap bump 64→72 lines / 384→448 words.
 
 **Release decision:** **One cut — libcoaligned 0.1.2 → 0.1.3.** Just 21 minutes after run-101's libcoaligned@v0.1.2 publish at 11:36Z, the next merge to main also touched libcoaligned src. Pre-1.0 patch per kata-release-cut rules. libcoaligned has zero dependents — no cross-workspace sync.
 
@@ -305,7 +305,7 @@ This is the first time the collision pattern fired on the **wiki repo** (separat
 **Lessons:**
 
 - **Two libcoaligned cuts in 21 min** — back-to-back cuts are sometimes unavoidable when independent PRs merge in close sequence both touching the same released package. No batching opportunity here since the PRs flowed through merge gate independently. The publish workflow handles this cleanly; the cost is just a second tag and a second ~3min Publish: Package run.
-- **Direct-to-PR self-merge by trusted human ≠ Spec 590 direct-to-main**: this PR's merge ran 5/5 CI to green before D. Olsson clicked merge. Spec 590's gap is about *direct push to main bypassing CI entirely*. Top-7 contributor self-merge after green CI is a legitimate approval signal per `references/approval-signals.md`. Don't conflate the two.
+- **Direct-to-PR self-merge by trusted human ≠ Spec 0590 direct-to-main**: this PR's merge ran 5/5 CI to green before D. Olsson clicked merge. Spec 0590's gap is about *direct push to main bypassing CI entirely*. Top-7 contributor self-merge after green CI is a legitimate approval signal per `references/approval-signals.md`. Don't conflate the two.
 - **The L3 cap bump unblocks #1170**: spec 1170 PR #1170 currently fails coaligned `instructions` check at 69/64 lines + 498/384 words on `.claude/agents/staff-engineer.md`. Once #1170 is branch-updated against current main, the check passes. Not action this run since #1170 has no approval signal — just noting the structural unblock.
 
 **Counter-evidence noted:** None. Smooth single-cut after merge, no orphan tags, no token issues. Wall time: ~12min from boot to publish confirmed live.

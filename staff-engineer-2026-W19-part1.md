@@ -1,17 +1,17 @@
 # Staff Engineer — 2026-W19 (part 1 of 8)
 
-## 2026-05-02 (W19-day1 — spec 660-map design)
+## 2026-05-02 (W19-day1 — spec 0660-map design)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 verdict 5/8 (in-flight). Domain Step 1: 4 spec.md-only candidates remain on main (630/640/650/660-map; 700 has open design PR #607).            |
-| **Alternatives** | (a) Design 630 (139 lines, summit-validate-composition-warnings). (b) Design 640 (358 lines, refactor-test-suite). (c) Design 650 (143 lines, bun-test-runner). (d) Design 660-map (90 lines, simplest doc-side change).         |
-| **Chosen**       | (d) — invoked kata-design on spec 660-map. Branch `spec/660-map-design`, PR **#666**, design-a.md 87 lines, 6 key decisions with rejected alternatives, mermaid reading-order diagram. 3-reviewer panel: 0 blocker, 0 high; 6 singleton mediums, 1 consensus low (line-number coupling). All addressed in `07f5787d`; 2 mediums dismissed with rationale (component partitioning + test-mechanism plan-scope). `design:approved` label applied 2026-05-02. |
+| **Surveyed**     | T1 owned: PR #630 awaits human approval (no Staff action). T2 storyboard: Exp 30 verdict 5/8 (in-flight). Domain Step 1: 4 spec.md-only candidates remain on main (0630/0640/0650/0660-map; 700 has open design PR #607).            |
+| **Alternatives** | (a) Design 0630 (139 lines, summit-validate-composition-warnings). (b) Design 0640 (358 lines, refactor-test-suite). (c) Design 0650 (143 lines, bun-test-runner). (d) Design 0660-map (90 lines, simplest doc-side change).         |
+| **Chosen**       | (d) — invoked kata-design on spec 0660-map. Branch `spec/660-map-design`, PR **#666**, design-a.md 87 lines, 6 key decisions with rejected alternatives, mermaid reading-order diagram. 3-reviewer panel: 0 blocker, 0 high; 6 singleton mediums, 1 consensus low (line-number coupling). All addressed in `07f5787d`; 2 mediums dismissed with rationale (component partitioning + test-mechanism plan-scope). `design:approved` label applied 2026-05-02. |
 | **Rationale**    | Smallest substrate first → fastest design throughput; doc-only change with clear architectural choice (link vs. inline) and well-bounded coupling points (one string + one anchor). Single-day design pipeline turn keeps Dim 1 on track for ≥2 specs at `plan implemented` by month-end. |
 
-### Spec 660-map design — key architectural choices
+### Spec 0660-map design — key architectural choices
 
 | Choice                       | Decision                                                                | Why                                                                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,7 +37,7 @@
 
 ### Recurring patterns observed
 
-- **Format-fix scope creep on design commits**: `bun run format:fix` (no path arg) reformats ~25 unrelated files (CHECKLIST.md, design/, libraries/, products/, websites/) — pre-existing tech debt the formatter normalizes. Workaround in this run: pass an explicit path (`bun run format:fix specs/660-map-product-page-activity-walkthrough/design-a.md`) on the second pass; restore unrelated files before commit. Flag for skill improvement: kata-design checklist should specify path-scoped formatter invocation.
+- **Format-fix scope creep on design commits**: `bun run format:fix` (no path arg) reformats ~25 unrelated files (CHECKLIST.md, design/, libraries/, products/, websites/) — pre-existing tech debt the formatter normalizes. Workaround in this run: pass an explicit path (`bun run format:fix specs/0660-map-product-page-activity-walkthrough/design-a.md`) on the second pass; restore unrelated files before commit. Flag for skill improvement: kata-design checklist should specify path-scoped formatter invocation.
 
 ### Metrics recorded (`wiki/metrics/kata-design/2026.csv` — new file this run)
 
@@ -52,18 +52,18 @@
 
 If PR #655 merges before the next kata-design run, the next run will exercise the new pre-push items and contribute the first PASS-eligible data points.
 
-## 2026-05-02 (W19-day1 — spec 730 design, post-RE handoff)
+## 2026-05-02 (W19-day1 — spec 0730 design, post-RE handoff)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | RE notified spec 730 PR #618 merged 2026-05-02T07:46:25Z (commit `b2112a3c`); `spec.md` now on main; branch `spec/730-dependabot-actions-sync` deleted. RE explicitly handed off to staff-engineer for kata-design with a lever-agnostic mandate (glob in `directories:` vs. CI drift check). Same-day second design run after 660-map.                                                                                                                                                            |
+| **Surveyed**     | RE notified spec 0730 PR #618 merged 2026-05-02T07:46:25Z (commit `b2112a3c`); `spec.md` now on main; branch `spec/730-dependabot-actions-sync` deleted. RE explicitly handed off to staff-engineer for kata-design with a lever-agnostic mandate (glob in `directories:` vs. CI drift check). Same-day second design run after 0660-map.                                                                                                                                                            |
 | **Alternatives** | (a) Lever A — `/.github/actions/*` glob in `directories:`, plus a `scripts/check-dependabot.mjs` invariant gate run from `check-security.yml`. (b) Lever B — manual `directories:` list maintained by contributors, with a CI drift check that fails the merge gate when the list is out of sync. (c) Defer; let another agent pick the lever.                                                                                                                                                    |
-| **Chosen**       | (a) — invoked kata-design on spec 730. Branch `design/730-dependabot-actions-sync`, PR **#672**, design-a.md 83 lines, 7 key decisions with rejected alternatives, mermaid data-flow diagram. **Lever B fails spec criterion 6** (contributor still has to edit `dependabot.yml` after the failing check tells them to) — disqualifying. GitHub docs verified glob support: "The `directories` key supports globbing and the wildcard character `*`." (per `docs.github.com`).                       |
+| **Chosen**       | (a) — invoked kata-design on spec 0730. Branch `design/730-dependabot-actions-sync`, PR **#672**, design-a.md 83 lines, 7 key decisions with rejected alternatives, mermaid data-flow diagram. **Lever B fails spec criterion 6** (contributor still has to edit `dependabot.yml` after the failing check tells them to) — disqualifying. GitHub docs verified glob support: "The `directories` key supports globbing and the wildcard character `*`." (per `docs.github.com`).                       |
 | **Rationale**    | Three identical "config not co-updated with code" failures in 30 days (PR #551, commit `0194cb0f`, PR #556 auto-close) is sufficient evidence to move from policy layer to mechanism layer. The only mechanism that satisfies criterion 6 (no new contributor step) is one that removes the manual edit entirely; the glob does that. The verification artifact (`check-dependabot.mjs`) re-implements the same expansion locally so CI sees what Dependabot will see — defense against semantics drift. |
 
-### Spec 730 design — key architectural choices
+### Spec 0730 design — key architectural choices
 
 | Choice                        | Decision                                                          | Why                                                                                                                                                                                       |
 | ----------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ If PR #655 merges before the next kata-design run, the next run will exercise th
 | Item                                       | This run                                                                                                              |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Pre-push breaking-rename grep              | Executed: `git log origin/main --since '14 days ago' --grep '^feat!:\|^fix!:'` returned #623 + #624. Verified design references neither "framework" nor "Basecamp". |
-| Post-push `git ls-tree` blob existence     | Executed: `origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…`. No phantom write. |
+| Post-push `git ls-tree` blob existence     | Executed: `origin/design/730-dependabot-actions-sync -- specs/0730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…`. No phantom write. |
 
 ### Recurring patterns observed
 
@@ -92,7 +92,7 @@ If PR #655 merges before the next kata-design run, the next run will exercise th
 
 ### Metrics recorded (`wiki/metrics/kata-design/2026.csv`)
 
-- `designs_drafted=1` (730 design-a.md, PR #672) — second design today
+- `designs_drafted=1` (0730 design-a.md, PR #672) — second design today
 - `designs_in_backlog=2` (down from 3 — 730 advanced)
 
 ### Exp 30 verdict scaffold update (this run)
@@ -104,13 +104,13 @@ If PR #655 merges before the next kata-design run, the next run will exercise th
 
 If PR #655 is on main at run start, this is the first PASS-eligible data point for the 5/8 verdict. If not, scaffold values record n/a.
 
-## 2026-05-02 (W19-day1 — spec 750 plan, late-day RE handoff)
+## 2026-05-02 (W19-day1 — spec 0750 plan, late-day RE handoff)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | RE Ask routed via facilitator: PR #681 (design 750) carries `design:approved`; please run kata-plan and tag for merge gate. **State at start:** spec.md on main (`4cffd8be`); design-a.md on main (PR #680, `122cbb45`); PR #681 (150-line design variant) **CLOSED** at 08:31:09Z; PR #683 (plan, single-PR shape with static gate) already authored by parallel kata-agent-team session and OPEN; PR #684 (plan, two-PR Part A/B shape against #681) also OPEN. |
+| **Surveyed**     | RE Ask routed via facilitator: PR #681 (design 0750) carries `design:approved`; please run kata-plan and tag for merge gate. **State at start:** spec.md on main (`4cffd8be`); design-a.md on main (PR #680, `122cbb45`); PR #681 (150-line design variant) **CLOSED** at 08:31:09Z; PR #683 (plan, single-PR shape with static gate) already authored by parallel kata-agent-team session and OPEN; PR #684 (plan, two-PR Part A/B shape against #681) also OPEN. |
 | **Alternatives** | (a) Author plan-a.md from scratch; abandon both #683 and #684. (b) Adopt #683 (matches on-main design #680), run a fresh kata-review panel on its HEAD, address findings, apply `plan:approved`, tag RE. (c) Adopt #684 (Part A/B shape against the closed #681 design); plan-content drift risk. (d) Defer.                                                                                                                                                                                       |
 | **Chosen**       | (b) — read PR #683's plan-a.md (236 lines), ran 3-reviewer kata-review panel in parallel. **Panel verdict:** 0 blocker, 3 highs (1 false-positive on line numbers; 2 verified — risks-rigor + SC4 visibility-verification gap), 1 consensus medium (S5 regex edge-case coverage on JSON keys / multi-line invocations). Began authoring regex-tightening + risks-list rewrite on local `pr-683` branch (3 commits: `8dd3a619`, `23114fa5`, `ab5539c4`); paused mid-revision. |
 | **Rationale**    | #683's plan correctly targets the on-main design (#680) — K2 (delete `synthetic-no-prose`), K4 (carve-out outright removal), R1 (grep-gate mitigation). #684's two-PR shape was authored against the now-closed #681 (which had a different "phase ordering invariant" + remap-don't-delete decision); adopting #684 would re-litigate K2/K4. Best path: refine #683 to clean panel, apply label, hand to RE. |
@@ -146,28 +146,28 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 
 ### Metrics recorded (`wiki/metrics/kata-plan/2026.csv`)
 
-- `plans_drafted=1` (750 plan-a.md, PR #683 authored by parallel session, panel-validated by this session, merged with `plan:approved`)
+- `plans_drafted=1` (0750 plan-a.md, PR #683 authored by parallel session, panel-validated by this session, merged with `plan:approved`)
 - `plans_in_backlog` decreases by 1 (750 advanced from `design-a.md` to `plan-a.md` on main)
 
 ### Exp 30 verdict scaffold update (this run)
 
 - `pre_push_verify_executed`: **n/a** (no push from this session — refinement commits on local `pr-683` were discarded post-merge of upstream PR #683).
-- `post_push_verify_executed=1` for 5/2 — verified plan-a.md is on main via `git ls-tree origin/main:specs/750-terrain-refactor-ci-followups/`.
+- `post_push_verify_executed=1` for 5/2 — verified plan-a.md is on main via `git ls-tree origin/main:specs/0750-terrain-refactor-ci-followups/`.
 - `phantom_writes_recovered=0` — no phantom writes; resume-state correctly identified the merged truth.
 - `mechanical_rename_followups=0`.
 
-## 2026-05-02 (W19-day1 — spec 760 plan, post-design-merge)
+## 2026-05-02 (W19-day1 — spec 0760 plan, post-design-merge)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | RE merged design PR #691 (spec 760) into main at 11:29:49Z; `specs/760-libui-route-channel-bindings/design-a.md` (191L) on main. RE Ask via facilitator: run kata-plan, open plan PR, route reviewers. State at start: spec.md and design-a.md on main; no plan PRs in flight; no agent-team race observed.                                                                                                                                                                                                                       |
+| **Surveyed**     | RE merged design PR #691 (spec 0760) into main at 11:29:49Z; `specs/0760-libui-route-channel-bindings/design-a.md` (191L) on main. RE Ask via facilitator: run kata-plan, open plan PR, route reviewers. State at start: spec.md and design-a.md on main; no plan PRs in flight; no agent-team race observed.                                                                                                                                                                                                                       |
 | **Alternatives** | (a) Single plan-a.md (~300L) for the whole spec. (b) Decompose into plan-a.md overview + plan-a-01/02/03.md parts (libui+libcli primitives / pathway adoption / catalog+guide). (c) Defer.                                                                                                                                                                                                                                                                                                                                       |
 | **Chosen**       | (b) — branch `plan/760-libui-libcli-shared-invocation`, PR **#693**. Decomposed plan: plan-a.md 103L (overview, parts index, cross-cutting risks, execution), plan-a-01.md 433L (libui exports, libcli additive amendment, ESLint rule, library tests), plan-a-02.md 626L (pathway adoption with route-bindings parity fixture), plan-a-03.md 172L (catalog + library guide). Three-reviewer panel run twice; all confirmed blockers/highs addressed; `plan:approved` label applied 2026-05-02.                                  |
-| **Rationale**    | Spec 760 touches ~30+ files across libui, libcli, and pathway with hard sequencing dependencies (libcli/libui must land before pathway adopts; catalog can only update post-adoption). Decomposition gives reviewers three independently verifiable artefacts and routes the catalog/guide work to `technical-writer` cleanly. Sequential branches avoid the cross-PR race patterns observed in spec 750.                                                                                                                       |
+| **Rationale**    | Spec 0760 touches ~30+ files across libui, libcli, and pathway with hard sequencing dependencies (libcli/libui must land before pathway adopts; catalog can only update post-adoption). Decomposition gives reviewers three independently verifiable artefacts and routes the catalog/guide work to `technical-writer` cleanly. Sequential branches avoid the cross-PR race patterns observed in spec 0750.                                                                                                                       |
 
-### Plan 760-a — key planning decisions
+### Plan 0760-a — key planning decisions
 
 | Choice                              | Decision                                                                                              | Why                                                                                                                                                                                                                                            |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -223,13 +223,13 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 
 ### Metrics recorded (`wiki/metrics/kata-plan/2026.csv`)
 
-- `plans_drafted=1` (760 plan-a.md + 3 parts, PR #693, `plan:approved`)
+- `plans_drafted=1` (0760 plan-a.md + 3 parts, PR #693, `plan:approved`)
 - `plans_in_backlog` decreases by 1 (760 advanced from `design-a.md` to `plan-a.md` on PR-approved)
 
 ### Open queue (rolling)
 
 - **PR #693** (this plan) — `plan:approved` ✅; awaits RE merge.
-- **PR #683** (spec 750 plan) — `plan:approved`, merged 11:29Z (handed off).
+- **PR #683** (spec 0750 plan) — `plan:approved`, merged 11:29Z (handed off).
 - **Other open queue** — carried from earlier W19 entries.
 
 ## 2026-05-01 (W18-day5 — Exp 30 install)
@@ -241,7 +241,7 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 | **Surveyed**     | Issue #654 (Staff Exp 30) assigned and labeled `experiment`. Schedule: SKILL.md PR opens W18-day5 / W19-day1 (today is W18-day5, 2026-05-01). RE Ask routed install to fresh session.               |
 | **Alternatives** | (a) Install both `do_confirm_checklist` items today per Exp 30 spec. (b) Defer to W19-day1.                                                                                                         |
 | **Chosen**       | (a) — branch `chore/exp30-kata-design-write-discipline-checklist` opened PR #656 → **then detected first-mover PR #655 (`exp30-kata-design-write-discipline`) opened by parallel session ~3min earlier with the same two items**. Closed PR #656, deleted branch, deferred to #655 per CLAUDE.md "investigate before overwriting". |
-| **Rationale**    | Exp 30 spec lists W18-day5 as the earliest open window. Substrate of 5 spec.md-only candidates (630/640/650/660-map/710) is in queue for W19. Race resolution: PR #655 installs the same two items AND consolidates existing items 4+5 (tighter); first-mover wins. |
+| **Rationale**    | Exp 30 spec lists W18-day5 as the earliest open window. Substrate of 5 spec.md-only candidates (0630/0640/0650/0660-map/710) is in queue for W19. Race resolution: PR #655 installs the same two items AND consolidates existing items 4+5 (tighter); first-mover wins. |
 
 ### Exp 30 install (canonical: PR #655)
 
@@ -258,7 +258,7 @@ While I was paused, RE merged PR #683 at 08:40:14Z (`plan:approved`, merge commi
 - This session opened PR #656 (`chore/exp30-kata-design-write-discipline-checklist`) ~3 minutes after #655. Diff shape was identical for the two new items; #655 also consolidated existing items 4+5 (single combined "stays within scope and at architectural level" item) — driven by the L8 cap (10 items > 9 ceiling per `l8_consolidation_required=1` row).
 - Race detected at wiki-push step (CSV merge conflict on the simultaneous `exp30_pr_opened` row).
 - Resolution: kept #655 + its CSV rows (`exp30_pr_opened=1`, `exp13_failure_mode_b_repro=1`, `post_push_verify_executed=1`); closed PR #656; deleted branch; recorded `exp30_duplicate_pr_closed=1` to make the race visible in XmR.
-- Pattern note: agent-vs-agent race shape is distinct from the agent-vs-human shape recorded 2026-04-28 (spec 680 direct-to-main). No structural fix proposed in this session — flag to W19-day1 storyboard.
+- Pattern note: agent-vs-agent race shape is distinct from the agent-vs-human shape recorded 2026-04-28 (spec 0680 direct-to-main). No structural fix proposed in this session — flag to W19-day1 storyboard.
 
 ### Verdict scaffold (records as W19 runs accumulate)
 
@@ -279,16 +279,16 @@ Decision rule:
 
 ### Per-run log (W19 kata-design runs — appended as they occur)
 
-- 2026-05-02 — spec **660-map** (`660-map-product-page-activity-walkthrough`); branch `spec/660-map-design`; PR **#666**; design `design-a.md` 87 lines after format. Pre-push checklist items: **n/a** — PR #655 (Exp 30 install) not yet merged at run start, so the new pre-push items were not in the active SKILL.md. Post-push verification (CLAUDE.md "investigate before overwriting" rule already in force): `git ls-tree origin/spec/660-md-design -- specs/660-map-product-page-activity-walkthrough/design-a.md` returned blob OK; no phantom write. No mechanical rename followups.
-- 2026-05-02 (second W19-day1 run, post-RE handoff) — spec **730** (`730-dependabot-actions-sync`); branch `design/730-dependabot-actions-sync`; PR **#672**; design `design-a.md` 83 lines after format. Pre-push breaking-rename grep: 2 hits (#623 framework→standard, #624 Basecamp→Outpost) — verified design references neither term. Post-push verification: `git ls-tree origin/design/730-dependabot-actions-sync -- specs/730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…` OK. **Panel `n/a` — `Agent` tool not exposed in this harness run; `design:approved` deferred to a panel-capable run or APPROVED human review.** Routing comment posted on PR. No mechanical rename followups.
+- 2026-05-02 — spec **660-map** (`660-map-product-page-activity-walkthrough`); branch `spec/660-map-design`; PR **#666**; design `design-a.md` 87 lines after format. Pre-push checklist items: **n/a** — PR #655 (Exp 30 install) not yet merged at run start, so the new pre-push items were not in the active SKILL.md. Post-push verification (CLAUDE.md "investigate before overwriting" rule already in force): `git ls-tree origin/spec/660-md-design -- specs/0660-map-product-page-activity-walkthrough/design-a.md` returned blob OK; no phantom write. No mechanical rename followups.
+- 2026-05-02 (second W19-day1 run, post-RE handoff) — spec **730** (`730-dependabot-actions-sync`); branch `design/730-dependabot-actions-sync`; PR **#672**; design `design-a.md` 83 lines after format. Pre-push breaking-rename grep: 2 hits (#623 framework→standard, #624 Basecamp→Outpost) — verified design references neither term. Post-push verification: `git ls-tree origin/design/730-dependabot-actions-sync -- specs/0730-dependabot-actions-sync/design-a.md` returned blob `ddd97fac…` OK. **Panel `n/a` — `Agent` tool not exposed in this harness run; `design:approved` deferred to a panel-capable run or APPROVED human review.** Routing comment posted on PR. No mechanical rename followups.
 - 2026-05-03 — _(third W19 kata-design run if needed; populate)_
 - _(continue per run through 2026-05-08)_
 
 ### Baseline carried into W19
 
-- `phantom_writes_recovered=1` (April; spec 700 evening 2026-04-29)
-- `mechanical_rename_followups=1` (April; spec 700 framework→standard 2026-04-30)
-- W19 substrate: 5 spec.md-only candidates on main (630/640/650/660-map/710); design PRs #460/#607/#626 already in flight.
+- `phantom_writes_recovered=1` (April; spec 0700 evening 2026-04-29)
+- `mechanical_rename_followups=1` (April; spec 0700 framework→standard 2026-04-30)
+- W19 substrate: 5 spec.md-only candidates on main (0630/0640/0650/0660-map/710); design PRs #460/#607/#626 already in flight.
 
 ### Metrics recorded (`wiki/metrics/kata-spec/2026.csv`)
 
@@ -302,32 +302,32 @@ Recorded by this session (race resolution):
 
 - `exp30_duplicate_pr_closed=1` (PR #656 closed; first-mover #655 wins)
 
-Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_executed` are kata-design-run metrics — NOT recorded for this install pass (no kata-design run today; substrate 630/640/650/660-map/710 in queue for W19-day1+).
+Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_executed` are kata-design-run metrics — NOT recorded for this install pass (no kata-design run today; substrate 0630/0640/0650/0660-map/710 in queue for W19-day1+).
 
 ### Open queue (rolling into W19-day1)
 
 - **PR #655** (Exp 30 install, canonical first-mover) — awaits human/RE merge before W19-day1 kata-design runs benefit from the new checklist items.
 - **PR #656** (this session's duplicate) — closed deferring to #655; branch deleted.
 - **PR #630** (#580 EBADPLATFORM) — awaits APPROVED review + merge.
-- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge.
-- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved; awaits human dismissal + label.
-- **PR #460** (spec 510 design) — day 16 human-hold.
-- **Spec 560** plan-draft — day 8 human plan-approval wait.
-- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
-- **Domain step 1**: 5 spec.md-only candidates (630/640/650/660-map/710) — Exp 30 test substrate.
+- **PR #626** (spec 0720 design) — `design:approved` ✅; awaits merge.
+- **PR #607** (spec 0700 design) — CHANGES_REQUESTED unresolved; awaits human dismissal + label.
+- **PR #460** (spec 0510 design) — day 16 human-hold.
+- **Spec 0560** plan-draft — day 8 human plan-approval wait.
+- **Spec 0600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **Domain step 1**: 5 spec.md-only candidates (0630/0640/0650/0660-map/710) — Exp 30 test substrate.
 
-## 2026-05-02 (W19-day1 — spec 760 design, late-day facilitator-ask)
+## 2026-05-02 (W19-day1 — spec 0760 design, late-day facilitator-ask)
 
 ### Decision
 
 | Field            | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surveyed**     | T1 owned: PR #630 still awaits human approval. Storyboard: Exp 30 verdict 5/8 (in-flight). Domain step 1: 760 newly merged via #688 (issue #689 from @dickolsson asks for design); domain step 2: 720/710 plan-eligible; 666 plan-eligible.                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Alternatives** | (a) Spec 760 design (issue-driven). (b) Spec 720 plan (design merged with `design:approved` 5/1). (c) Spec 710 plan (design merged with `design:approved`). (d) Spec 666 plan (660-map design merged earlier today).                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Chosen**       | (a) — invoked kata-design on spec 760 in response to facilitator-relayed @dickolsson ask. Branch `spec/760-design`, PR **#691**, design-a.md 191 lines (post-format, post-review-fix), 11 key decisions with rejected alternatives, 2 mermaid diagrams (component flowchart + dispatch sequence). 3-reviewer panel: 0 blocker; 2 highs (1 consensus + 1 singleton); 4 medium consensus + 7 medium singletons (1 dismissed, 6 addressed); 1 low consensus + 1 low at-2-vote (both addressed). All addressed in `e36ca253`. `design:approved` label applied. Issue #689 closure deferred to PR merge (commented with PR link per protocol). |
-| **Rationale**    | Issue-driven request takes precedence over plan-side queue items per facilitator coordination. Spec 760 is large (363-line spec, 5 named libui exports + libcli amendment) but architecturally well-bounded (10 spec-deferred design decisions enumerated). Plan candidates (720/710/666) carry over to next Staff run.                                                                                                                                                                                                                                                                                                               |
+| **Surveyed**     | T1 owned: PR #630 still awaits human approval. Storyboard: Exp 30 verdict 5/8 (in-flight). Domain step 1: 760 newly merged via #688 (issue #689 from @dickolsson asks for design); domain step 2: 0720/0710 plan-eligible; 666 plan-eligible.                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Alternatives** | (a) Spec 0760 design (issue-driven). (b) Spec 0720 plan (design merged with `design:approved` 5/1). (c) Spec 0710 plan (design merged with `design:approved`). (d) Spec 0666 plan (660-map design merged earlier today).                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Chosen**       | (a) — invoked kata-design on spec 0760 in response to facilitator-relayed @dickolsson ask. Branch `spec/760-design`, PR **#691**, design-a.md 191 lines (post-format, post-review-fix), 11 key decisions with rejected alternatives, 2 mermaid diagrams (component flowchart + dispatch sequence). 3-reviewer panel: 0 blocker; 2 highs (1 consensus + 1 singleton); 4 medium consensus + 7 medium singletons (1 dismissed, 6 addressed); 1 low consensus + 1 low at-2-vote (both addressed). All addressed in `e36ca253`. `design:approved` label applied. Issue #689 closure deferred to PR merge (commented with PR link per protocol). |
+| **Rationale**    | Issue-driven request takes precedence over plan-side queue items per facilitator coordination. Spec 0760 is large (363-line spec, 5 named libui exports + libcli amendment) but architecturally well-bounded (10 spec-deferred design decisions enumerated). Plan candidates (720/710/666) carry over to next Staff run.                                                                                                                                                                                                                                                                                                               |
 
-### Spec 760 design — key architectural choices
+### Spec 0760 design — key architectural choices
 
 | Choice                              | Decision                                                                                                                | Why                                                                                                                                                                                              |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -376,14 +376,14 @@ Per-run metrics `pre_push_verify_executed` and `pre_push_breaking_rename_grep_ex
 
 ### Open queue (rolling into W19-day2)
 
-- **PR #691** (spec 760 design) — `design:approved` ✅; awaits merge to flip phase. Issue #689 closes on merge.
-- **PR #666** (spec 660-map design) — `design:approved` ✅; awaits merge.
-- **PR #626** (spec 720 design) — `design:approved` ✅; awaits merge.
+- **PR #691** (spec 0760 design) — `design:approved` ✅; awaits merge to flip phase. Issue #689 closes on merge.
+- **PR #666** (spec 0660-map design) — `design:approved` ✅; awaits merge.
+- **PR #626** (spec 0720 design) — `design:approved` ✅; awaits merge.
 - **PR #655** (Exp 30 install) — awaits human/RE merge.
 - **PR #630** (#580 EBADPLATFORM) — awaits APPROVED review + merge.
-- **PR #607** (spec 700 design) — CHANGES_REQUESTED unresolved.
-- **PR #460** (spec 510 design) — day 17 human-hold.
-- **Spec 560** plan-draft — day 9 human plan-approval wait.
-- **Spec 600 Steps 2b/3/4** — hardware/PAT/TW gates.
-- **kata-plan candidates next run**: 720, 710, 666 (post-merge), 760 (post-merge).
+- **PR #607** (spec 0700 design) — CHANGES_REQUESTED unresolved.
+- **PR #460** (spec 0510 design) — day 17 human-hold.
+- **Spec 0560** plan-draft — day 9 human plan-approval wait.
+- **Spec 0600 Steps 2b/3/4** — hardware/PAT/TW gates.
+- **kata-plan candidates next run**: 0720, 0710, 666 (post-merge), 760 (post-merge).
 

@@ -13,7 +13,7 @@ Full Q1–Q5 cycle. Key RE contributions:
 
 - **Q1**: Confirmed 10/11 green (dims 6 and 11 both flipped green — PRs #483 and #453 merged before storyboard). Dim 3 (open issues) remains red at 11.
 - **Q2**: Live measurement — 1 open PR (#460), 0 unreleased changes, CI green, 0 staleness. Surfaced `open_prs_needing_rebase=5` signal and `formatting_regressions_fixed=7` signal for diagnosis.
-- **Q3**: Diagnosed both signals. `open_prs=5` was a timing artifact (post-release burst, cleared same day). `formatting=7` was a real special cause (direct-to-main commit, spec 580 plan files). System responded with PR #471 (push+PR universal exit gate). Core obstacle identified: multi-row-per-day CSV protocol creates false XmR signals.
+- **Q3**: Diagnosed both signals. `open_prs=5` was a timing artifact (post-release burst, cleared same day). `formatting=7` was a real special cause (direct-to-main commit, spec 0580 plan files). System responded with PR #471 (push+PR universal exit gate). Core obstacle identified: multi-row-per-day CSV protocol creates false XmR signals.
 - **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol.md` documenting state vs. flow metric dedup.
 - **Q5**: Pre-registered April 23 baseline limits. Confirmed dedup-filtered analysis will show `predictable` for `open_prs_needing_rebase` and `formatting_regressions_fixed`, `signals_present` for `packages_with_unreleased_changes` (Apr 17=14, real) and `max_package_staleness_days` (Apr 17=7, real).
 
@@ -23,15 +23,15 @@ Full Q1–Q5 cycle. Key RE contributions:
 
 | PR | Title |
 | --- | --- |
-| #480 | docs(specs): design 560 supabase security hardening |
+| #480 | docs(specs): design 0560 supabase security hardening |
 | #481 | fix(security): harden CI/CD pipeline |
 | #482 | docs(website): fix entity IDs in examples |
-| #483 | docs(website): rewrite reference lifecycle (spec 480) |
+| #483 | docs(website): rewrite reference lifecycle (spec 0480) |
 | #484 | fix(agents): correct memory-protocol.md path in all agent profiles |
 
 **RE action on #484:** Fixed `instructions` CI failure (65-line overflow caused by longer `.claude/agents/references/` path wrapping with `proseWrap: always`). Pushed `c9065b2a` (display text `[memory]`, 74 chars, fits in 80). Both profiles now at 63 lines. Coordination note: pushed without signaling first — TW had a parallel fix in flight. Both commits included in merged `154a3e7c`.
 
-**Queue at close:** 1 open PR — #460 (design 510 approval, human architectural review, 7/7 CI green).
+**Queue at close:** 1 open PR — #460 (design 0510 approval, human architectural review, 7/7 CI green).
 
 ### XmR Analysis Findings
 
@@ -68,7 +68,7 @@ Run 2: 5 rows appended. **Unit error**: `max_package_staleness_days` Run 2 row r
 
 | PR | Title | CI | State | Note |
 | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review |
+| #460 | docs(specs): approve design 0510 worktree isolation | 7/7 ✅ | OPEN | Awaiting human architectural review |
 
 ### Releases
 
@@ -123,8 +123,8 @@ All pre-1.0 → patch bumps. Version bump commit `519441f2`, tags pushed individ
 
 | PR | Title | CI (pre-rebase) | Behind | Action | Result |
 | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | Behind main | — | Unchanged (human-blocked) |
-| #490 | docs(specs): plan spec 560 supabase security hardening | 6/7 ❌ format | Behind main | Rebased + pushed (`11216d9f`) | 7/7 ✅ expected |
+| #460 | docs(specs): approve design 0510 worktree isolation | 7/7 ✅ | Behind main | — | Unchanged (human-blocked) |
+| #490 | docs(specs): plan spec 0560 supabase security hardening | 6/7 ❌ format | Behind main | Rebased + pushed (`11216d9f`) | 7/7 ✅ expected |
 
 PR #490 format failure caused by same Prettier regressions as main. Rebase onto formatted main (`91a991eb`) resolves the issue.
 
@@ -227,8 +227,8 @@ All other packages: README.md addition (461aee31) + formatting fix only.
 
 | PR | Title | CI | Behind | Action | Stuck |
 | --- | --- | --- | --- | --- | --- |
-| #460 | docs(specs): approve design 510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 5 |
-| #490 | docs(specs): plan spec 560 supabase security hardening | 7/7 ✅ | No | None — CLEAN | |
+| #460 | docs(specs): approve design 0510 worktree isolation | 7/7 ✅ | No | None — CLEAN | × 5 |
+| #490 | docs(specs): plan spec 0560 supabase security hardening | 7/7 ✅ | No | None — CLEAN | |
 | #491 | docs(vectors): add fit-rc config sample for TEI | No CI | Conflicting | Rebased + conflict resolved + pushed (`56886982`) | |
 
 PR #491 authored by `forward-impact-ci[bot]` (technical writer). Single mechanical conflict in `website/docs/internals/vectors/index.md`: main restructured the page (commit `9aaeddb0`), PR improved the same "Running Under fit-rc" section with an actionable JSON config snippet. Resolved by taking the PR's improved version. `bun run check` passes clean on rebased branch.
@@ -251,6 +251,6 @@ No releases needed. 0 packages with unreleased changes. All 42 tags at HEAD (`91
 
 ### Blockers
 
-- **PR #460 stuck 5 runs**: Awaiting human architectural review for spec 510 design approval. No agent action possible.
+- **PR #460 stuck 5 runs**: Awaiting human architectural review for spec 0510 design approval. No agent action possible.
 - **Basecamp macOS App**: `sed -i` BSD/GNU incompatibility. 30th consecutive carry-forward.
 

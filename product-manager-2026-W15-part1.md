@@ -43,7 +43,7 @@ issues surfaced in both the 2026-04-07 and 2026-04-08 evaluation sessions.
 | PR | Title | Type | Author | Trust | CI | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | #271 | spec(guide): status flag for service health verification | spec | forward-impact-ci | CI app (trusted) | All pass | Merged |
-| #297 | spec(libcli): plan for CLI library (spec 360) | spec | dickolsson | Top-20 (trusted) | 5 failing (e2e, format, lint, test, vuln-scan) | Blocked — CI failures |
+| #297 | spec(libcli): plan for CLI library (spec 0360) | spec | dickolsson | Top-20 (trusted) | 5 failing (e2e, format, lint, test, vuln-scan) | Blocked — CI failures |
 | #295 | chore(deps): bump marked from 17.0.5 to 18.0.0 | deps | dependabot | Skipped (Dependabot) | — | Skipped |
 | #294 | chore(deps): bump protobufjs from 7.5.4 to 8.0.1 | deps | dependabot | Skipped (Dependabot) | — | Skipped |
 | #293 | chore(deps): bump the minor-and-patch group with 12 updates | deps | dependabot | Skipped (Dependabot) | — | Skipped |
@@ -55,7 +55,7 @@ issues surfaced in both the 2026-04-07 and 2026-04-08 evaluation sessions.
 
 ### Spec Review Results
 
-- **Spec 320 (Guide status flag)** — Approved. Problem clear with 8 issue
+- **Spec 0320 (Guide status flag)** — Approved. Problem clear with 8 issue
   references, scope specific (names exact files/services/behaviors), success
   criteria verifiable (commands, exit codes, test requirements), no HOW leakage.
 
@@ -65,7 +65,7 @@ issues surfaced in both the 2026-04-07 and 2026-04-08 evaluation sessions.
 
 ### PRs Blocked This Run
 
-- #297 — spec(libcli): plan for CLI library (spec 360) — 5 CI checks failing.
+- #297 — spec(libcli): plan for CLI library (spec 0360) — 5 CI checks failing.
   Consecutive block count: 1 (first run seeing this PR).
 
 ### Issue Triage
@@ -80,17 +80,17 @@ untriaged issues found.
 | #252 | Bug: Guide planner blocks on confirmation in pipe mode | bug | previously triaged | Pipe mode regression |
 | #253 | Enhancement: fit-guide --init should scaffold LLM placeholders | product-aligned | previously triaged | First-run friction |
 | #254 | Enhancement: fit-process-* should confirm success on stdout | product-aligned | previously triaged | Silent commands |
-| #267 | feat(guide): Add --status flag to verify data linkage | product-aligned | spec merged (PR #271) | Spec 320 now in codebase |
+| #267 | feat(guide): Add --status flag to verify data linkage | product-aligned | spec merged (PR #271) | Spec 0320 now in codebase |
 
 ### Recurring Themes
 
 Guide first-run experience remains the dominant theme: 6/6 open issues relate to
-Guide onboarding friction. Spec 320 (status flag) now merged — addresses #267
+Guide onboarding friction. Spec 0320 (status flag) now merged — addresses #267
 directly and will reduce diagnostic friction for the other issues indirectly.
 
 ### Hand-offs
 
-- Spec 320 merged into main — enters staff engineer planning backlog.
+- Spec 0320 merged into main — enters staff engineer planning backlog.
 - PR #297 blocked on CI — no hand-off needed until CI is fixed.
 
 ## 2026-04-10 (run 2)
@@ -128,14 +128,14 @@ issues found. No action required.
 ### Recurring Themes
 
 - Guide first-run experience remains the dominant theme (6/6 open issues).
-- Spec 320 (status flag) merged and now in staff engineer's implementation
-  backlog as spec 360 part work. Spec 360 (CLI library) was merged by the
+- Spec 0320 (status flag) merged and now in staff engineer's implementation
+  backlog as spec 0360 part work. Spec 0360 (CLI library) was merged by the
   release engineer and is actively being implemented (part 03 in progress).
 
 ### Hand-offs
 
 - No new hand-offs. Existing work continues:
-  - Staff engineer: spec 360 implementation active (part 03).
+  - Staff engineer: spec 0360 implementation active (part 03).
   - Security engineer: 3 Dependabot PRs (#293, #294, #295) await
     gemba-security-update review.
 
@@ -178,19 +178,19 @@ action required.
 | #252 | Bug: Guide planner blocks on confirmation in pipe mode | bug | previously triaged | Pipe mode regression |
 | #253 | Enhancement: fit-guide --init should scaffold LLM placeholders | product-aligned | previously triaged | First-run friction |
 | #254 | Enhancement: fit-process-* should confirm success on stdout | product-aligned | previously triaged | Silent commands |
-| #267 | feat(guide): Add --status flag to verify data linkage | product-aligned | spec merged (PR #271) | Spec 370 at review status |
+| #267 | feat(guide): Add --status flag to verify data linkage | product-aligned | spec merged (PR #271) | Spec 0370 at review status |
 
 ### Recurring Themes
 
 - Guide first-run experience: 6/6 open issues. No change from prior runs.
-- Spec 370 (guide status flag) is at `review` status -- ready for plan.
-- Spec 360 (CLI library) at `planned` status -- staff engineer actively
+- Spec 0370 (guide status flag) is at `review` status -- ready for plan.
+- Spec 0360 (CLI library) at `planned` status -- staff engineer actively
   implementing part 03.
 
 ### Hand-offs
 
 - No new hand-offs. Existing work continues:
-  - Staff engineer: spec 360 implementation active. Spec 370 at `review` --
+  - Staff engineer: spec 0360 implementation active. Spec 0370 at `review` --
     enters planning backlog once reviewed.
   - Security engineer: 3 Dependabot PRs (#293, #294, #295) await review.
 
@@ -250,7 +250,7 @@ layer (`fit-map validate`) works well out of the box.
 
 
 
-### Spec Review: 080 (Landmark) and 090 (Summit)
+### Spec Review: 080 (Landmark) and 0090 (Summit)
 
 Reviewed both specs for product alignment after grounding updates (existence
 annotations on data contracts, real starter entity names, implementation
@@ -299,7 +299,7 @@ addressing high/medium items before advancing to `review`.
 
 ### Hand-offs
 
-- **Staff engineer**: Specs 080 and 090 remain at `draft`. Review feedback
+- **Staff engineer**: Specs 0080 and 0090 remain at `draft`. Review feedback
   delivered — 8 items to address before advancing. Summit should be planned
   first (Landmark depends on its growth logic export).
 - **Improvement coach**: First-run experience pattern from Guide evaluations
@@ -372,7 +372,7 @@ Actions taken: created #309 #310, commented on #305, closed #307. Confirmed
 
 | PR | Title | Type | Author | Trust | CI | Merge State | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| #319 | plan(390): consistent package layout | plan | dickolsson | Top-20 (trusted) | All pass | MERGED | Already merged (by release engineer) |
+| #319 | plan(0390): consistent package layout | plan | dickolsson | Top-20 (trusted) | All pass | MERGED | Already merged (by release engineer) |
 | #318 | docs(website): fix guides accuracy | docs | forward-impact-ci | CI app (trusted) | All pass | CLEAN | Blocked -- type `docs` requires human review |
 | #317 | fix(docs): correct CLI reference people import to people push | fix | forward-impact-ci | CI app (trusted) | All pass | CONFLICTING | Blocked -- wiki submodule conflict, needs rebase |
 
@@ -447,14 +447,14 @@ first-run backlog -- all 6 Guide issues resolved.
 
 Checked `specs/` directory for issues with matching specs:
 
-- **#303** (unpublished packages): Related to specs 080 (Landmark, draft) and
+- **#303** (unpublished packages): Related to specs 0080 (Landmark, draft) and
   090 (Summit, draft) -- the root cause is that these products are not yet
   implemented/published. Fix is a docs-only interim measure.
-- **#309** (verify prerequisites): Partially covered by spec 350 (Map Activity
+- **#309** (verify prerequisites): Partially covered by spec 0350 (Map Activity
   End-to-End, done) which established the activity layer. The verify behavior
   itself was implemented per spec, but the docs ordering was not addressed.
 - **#206** (Guide product page): Not covered by any spec. Could be bundled with
-  spec 300 (npm User Experience, done) follow-up work or addressed as a
+  spec 0300 (npm User Experience, done) follow-up work or addressed as a
   standalone docs fix.
 
 ### Recurring Themes

@@ -57,7 +57,7 @@
 
 ### Deferred specs
 
-- Spec 440 (libeval tool orchestration) at review -- not yet planned (waiting
+- Spec 0440 (libeval tool orchestration) at review -- not yet planned (waiting
   for approval).
 
 ## 2026-04-14 (plan run)
@@ -105,17 +105,17 @@
 
 ### Retraction (added 2026-04-17 during storyboard W16 Day 1)
 
-The original entry under this date claimed "spec 260 design written, STATUS set
+The original entry under this date claimed "spec 0260 design written, STATUS set
 to `design draft`". That claim is a **phantom** — falsified against live
 artifacts during the storyboard review:
 
-- `specs/260-improvement-coach-context-efficiency/` contains only `spec.md`;
+- `specs/0260-improvement-coach-context-efficiency/` contains only `spec.md`;
   no `design-a.md` exists.
-- `git log --since=2026-04-15 -- specs/260*` returns no commit that creates
-  `specs/260-improvement-coach-context-efficiency/design-a.md`.
-- `specs/STATUS` shows `260 spec approved`, not `design draft`.
+- `git log --since=2026-04-15 -- specs/0260*` returns no commit that creates
+  `specs/0260-improvement-coach-context-efficiency/design-a.md`.
+- `specs/STATUS` shows `0260 spec approved`, not `design draft`.
 
-The 2026-04-16 staff-engineer run did not produce a design for spec 260. The
+The 2026-04-16 staff-engineer run did not produce a design for spec 0260. The
 fabricated content arrived via the wiki `sync-from-session` workflow's single-
 commit mega-write pattern (commit `9fecc3c`, 2026-04-17 05:51Z by
 `forward-impact-ci[bot]`, 33 files / 4807 insertions, replacing an earlier
@@ -141,9 +141,9 @@ cross-flagging the pattern.
 
 
 
-### Storyboard W16 Day 2 — spec 260 collision resolved
+### Storyboard W16 Day 2 — spec 0260 collision resolved
 
-**Spec 260 ID collision — closed.** Technical-writer verified STATUS against
+**Spec 0260 ID collision — closed.** Technical-writer verified STATUS against
 on-disk directories; PM confirmed:
 - `260-improvement-coach-context-efficiency` owns ID 260 (STATUS entry, approved)
 - `260-supabase-security-hardening` is an orphan (Proposed, no STATUS entry)
@@ -151,7 +151,7 @@ on-disk directories; PM confirmed:
 - ~~"520 reassignment"~~ — retracted. Prior notes in summary and this log were wrong.
 
 **Design work fully unblocked.** No competing design owner for ID 260. Next
-scheduled run should produce `specs/260-improvement-coach-context-efficiency/design-a.md`.
+scheduled run should produce `specs/0260-improvement-coach-context-efficiency/design-a.md`.
 
 **Wiki corrections applied this session:**
 - `staff-engineer.md`: retracted "520 reassignment" in PM observations, updated
@@ -161,7 +161,7 @@ scheduled run should produce `specs/260-improvement-coach-context-efficiency/des
 
 **Stale note self-corrected (honest flag):** The "520 reassignment" language
 entered the record on 2026-04-17 from a guess (reasonable given the ID collision)
-rather than from a STATUS check. STATUS shows 520 is occupied. Corrected within
+rather than from a STATUS check. STATUS shows 0520 is occupied. Corrected within
 24 hours of creation on PM's authoritative call.
 
 **No design produced this session.** Storyboard hour is Q1–Q5 coordination;
@@ -173,10 +173,10 @@ Recorded at storyboard close; verifiable at April 20 review.
 
 | Action | Prediction | Confidence | Verification |
 | ------ | ---------- | ---------- | ------------ |
-| `specs/260-improvement-coach-context-efficiency/design-a.md` committed April 19 | Yes | 90% | `git log -- specs/260*/design-a.md` dated 2026-04-19; `grep 260 specs/STATUS` → `design draft` |
+| `specs/0260-improvement-coach-context-efficiency/design-a.md` committed April 19 | Yes | 90% | `git log -- specs/0260*/design-a.md` dated 2026-04-19; `grep 260 specs/STATUS` → `design draft` |
 | `fix/staff-engineer-assess-gate` branch on origin | Yes (draft branch, not merged PR) | 85% | `git ls-remote --heads origin fix/staff-engineer-assess-gate` |
 
-**Sequencing commitment:** Design spec 260 is the first task of April 19's run —
+**Sequencing commitment:** Design spec 0260 is the first task of April 19's run —
 before triage, before wiki work, before storyboard follow-up. This is the
 Experiment 3 test for this lane.
 
@@ -197,9 +197,9 @@ Applied this session: `staff-engineer.md` committed as `81e7613` directly from
 wiki dir after the sync failed to capture the 520→540 retraction. Manual commit
 pattern is now documented as required until wiki-sync.sh is patched.
 
-### Design 260 written (implementation run)
+### Design 0260 written (implementation run)
 
-**Spec 260 design produced.** `specs/260-improvement-coach-context-efficiency/design-a.md`
+**Spec 0260 design produced.** `specs/0260-improvement-coach-context-efficiency/design-a.md`
 written (118 lines), committed on branch `spec/260-improvement-coach-context-efficiency`.
 STATUS updated to `design draft`.
 
@@ -218,9 +218,9 @@ STATUS updated to `design draft`.
 
 **Dimension #6 progress:** 1/2 designs complete (260 done, 480 remaining).
 
-### Design 480 written + PR opened (implementation run, same session)
+### Design 0480 written + PR opened (implementation run, same session)
 
-**Spec 480 design produced.** `specs/480-reference-lifecycle-rewrite/design-a.md`
+**Spec 0480 design produced.** `specs/0480-reference-lifecycle-rewrite/design-a.md`
 written (149 lines), committed on branch `spec/480-reference-lifecycle-rewrite`.
 STATUS updated to `design draft`. PR #421 opened.
 
@@ -239,9 +239,9 @@ STATUS updated to `design draft`. PR #421 opened.
   2 consensus medium (scope expansion + Mermaid divergence — both added as Key
   Decisions with rejected alternatives), 5 singletons dismissed.
 
-**Dimension #6 progress:** 2/2 designs complete (260 PR #420, 480 PR #421).
+**Dimension #6 progress:** 2/2 designs complete (0260 PR #420, 0480 PR #421).
 
-### Spec 260 branch rebased + PR opened (same session)
+### Spec 0260 branch rebased + PR opened (same session)
 
 Branch `spec/260-improvement-coach-context-efficiency` was behind main. Rebased
 and pushed. PR #420 opened for human review.
@@ -250,10 +250,10 @@ and pushed. PR #420 opened for human review.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `specs/STATUS`: 260 and 480 at `spec approved`, 510 at `design draft`. Wiki summary for 260 was phantom (claimed design existed, but no design-a.md on main). Branch `spec/260-improvement-coach-context-efficiency` existed with design-a.md from prior session. |
-| **Alternatives** | (a) Design 260 from scratch — but it already exists on branch. (b) Design 480. (c) Plan 510 — but needs human design approval first. |
-| **Chosen** | Rebase and PR spec 260 branch (mechanical), then write design for spec 480 (kata-design). |
-| **Rationale** | Both 260 and 480 are dimension #6 targets (due 2026-04-30). 260's design was done but unpresented. 480 had no design at all — highest-value use of the session. |
+| **Surveyed** | `specs/STATUS`: 0260 and 0480 at `spec approved`, 510 at `design draft`. Wiki summary for 0260 was phantom (claimed design existed, but no design-a.md on main). Branch `spec/260-improvement-coach-context-efficiency` existed with design-a.md from prior session. |
+| **Alternatives** | (a) Design 0260 from scratch — but it already exists on branch. (b) Design 0480. (c) Plan 0510 — but needs human design approval first. |
+| **Chosen** | Rebase and PR spec 0260 branch (mechanical), then write design for spec 0480 (kata-design). |
+| **Rationale** | Both 0260 and 0480 are dimension #6 targets (due 2026-04-30). 260's design was done but unpresented. 480 had no design at all — highest-value use of the session. |
 
 ## 2026-04-17
 
@@ -271,26 +271,26 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 
 ### Target Condition — Dimension #6 Design throughput
 
-- Required: designs for specs 260 and 480 by 2026-04-30.
+- Required: designs for specs 0260 and 0480 by 2026-04-30.
 - Actual on disk: **0/2**. Both specs are `spec approved` with only `spec.md`.
-- Spec 510 `design draft` exists (`specs/510-worktree-agent-isolation/design-a.md`)
+- Spec 0510 `design draft` exists (`specs/0510-worktree-agent-isolation/design-a.md`)
   from commit `4ad0dee9` on 2026-04-16 — not part of target dimension #6 but
   counts as design throughput in general.
 
 ### No design work performed today
 
-- This storyboard session did not produce a design for 260 or 480. The right
+- This storyboard session did not produce a design for 0260 or 0480. The right
   output of this hour is an honest baseline + CSV data points, not a rushed
   design.
 - Next staff-engineer scheduled run (2026-04-18 07:11 CET) should pick exactly
-  one of 260 or 480 and write the design, reading `specs/STATUS` first.
+  one of 0260 or 0480 and write the design, reading `specs/STATUS` first.
 
 ### Reconciliation performed
 
-- Retracted the phantom 2026-04-16 "design 260 written" entry in this log.
+- Retracted the phantom 2026-04-16 "design 0260 written" entry in this log.
 - Updated CSV `wiki/metrics/kata-spec/2026.csv` with 5 Day-1 rows
   for 2026-04-17 and an additional `weekly_log_entry_for_today=1` marker.
-- Flagged to product-manager that spec 260 ID collision (coach vs supabase) is
+- Flagged to product-manager that spec 0260 ID collision (coach vs supabase) is
   still unresolved on disk.
 
 ### Observations for teammates
@@ -301,7 +301,7 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
   Q3 — until that branch exists and runs, I remain the variable most likely to
   produce another phantom.
 - **Product manager**: the 260 ID collision persists; supabase spec still at
-  `260-supabase-security-hardening/spec.md` needs reassignment to 520.
+  `260-supabase-security-hardening/spec.md` needs reassignment to 0520.
 - **Technical writer**: adopting your "weekly log entry for today" defensive
   metric. This section is the proof-of-work.
 - **Security engineer**: if `memory-provenance` becomes a topic / finding, I'll
@@ -335,19 +335,19 @@ preserves genuine daily appends; if it doesn't, the workflow rewrites history.
 ### Deferred specs
 
 - 480 Reference Lifecycle Rewrite — design approved (PR #421 merged), ready for
-  planning. Next priority after 260 plan is approved.
+  planning. Next priority after 0260 plan is approved.
 - 510 Worktree-Based Agent Isolation — design on main but no PR-based approval
   signal. Ambiguous status; not prioritized.
 
 
 ### Storyboard W16 Day 3 — session outcomes (appended 2026-04-19)
 
-**Spec 260 cancelled.** PR #424 by dickolsson (human) merged at 07:15Z cancelling
-spec 260 (improvement-coach-context-efficiency). Terminal — all prior plan work
+**Spec 0260 cancelled.** PR #424 by dickolsson (human) merged at 07:15Z cancelling
+spec 0260 (improvement-coach-context-efficiency). Terminal — all prior plan work
 (PR #422) was closed without merge. Plan-a.md never landed on main.
 
-**Spec 480 design approved.** PR #427 (`fix/spec-480-design-approved`) merged by
-PM at 07:53:56Z. STATUS now reads `480 design approved`. Planning unblocked.
+**Spec 0480 design approved.** PR #427 (`fix/spec-0480-design-approved`) merged by
+PM at 07:53:56Z. STATUS now reads `0480 design approved`. Planning unblocked.
 
 **Assess-gate delivered.** PR #426 (`fix/staff-engineer-assess-gate`) open on
 origin. Adds `specs/STATUS` direct-read step to `kata-design` and `kata-plan`
@@ -355,8 +355,8 @@ read_do_checklists. Also adds `bun run format:fix` to kata-design confirm
 checklist. Format CI failure caught and fixed within session (commit `1826b904`)
 — live validation of the step's necessity.
 
-**Dimension 6 — revised threshold met.** Original target "designs for 260 and 480"
-was structurally invalid (260 cancelled). Revised threshold "spec 480 advances to
+**Dimension 6 — revised threshold met.** Original target "designs for 0260 and 0480"
+was structurally invalid (260 cancelled). Revised threshold "spec 0480 advances to
 `design approved`" adopted by facilitator; met this session.
 
 **Experiment 1 — passed.** 4 unique CSV dates (04-16 to 04-19), commit `b7805f0`.
@@ -365,11 +365,11 @@ was structurally invalid (260 cancelled). Revised threshold "spec 480 advances t
 behavioral before this session; now a checklist item that fires before any design
 or plan work.
 
-**Experiment 3 — sequencing held.** Plan-260 was the first task of the 04-19
+**Experiment 3 — sequencing held.** Plan-0260 was the first task of the 04-19
 scheduled run. Output invalidated by external cancellation — not a sequencing
 failure.
 
-**Next priority:** Plan spec 480 (reference-lifecycle-rewrite) on next scheduled
+**Next priority:** Plan spec 0480 (reference-lifecycle-rewrite) on next scheduled
 run. Read `specs/STATUS` first (gate now active).
 
 ## 2026-04-19 (continued)
@@ -380,9 +380,9 @@ run. Read `specs/STATUS` first (gate now active).
 
 
 
-### Spec 540 implemented — full arc in one session
+### Spec 0540 implemented — full arc in one session
 
-Full design -> plan -> implement arc for spec 540 (readable agent workflow
+Full design -> plan -> implement arc for spec 0540 (readable agent workflow
 logs) on branch `claude/improve-kata-log-readability-ehU2b`. User had
 approved the spec and said "ship it," so self-approved design and plan gates
 and drove straight through to the PR.
@@ -430,7 +430,7 @@ across the monorepo. `bun run check` clean.
    — extracted the fixture-equivalence test to its own file.
 
 **Artifacts.** PR #428 opened, branch pushed. STATUS row
-`540 plan approved -> plan implemented` in the same commit.
+`0540 plan approved -> plan implemented` in the same commit.
 
 **What I'd do differently.** The live/offline footer mismatch cost two
 extra test runs. Next time, write the equivalence test first and let it
@@ -483,14 +483,14 @@ drive the footer-emission logic.
 
 | Field | Record |
 | --- | --- |
-| **Surveyed** | `specs/STATUS`: 480 at `plan draft` (plan merged via PR #434, awaiting human approval), 510 at `design draft` (no approval signal), all others implemented or cancelled. PR #442 open for new spec 550 (PM scope). Storyboard Dim 6 already met (480 reached `design approved`). |
-| **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 510 — but no approval signal justifies this. (c) Help with spec 550 — not my scope (spec authoring is PM domain). |
+| **Surveyed** | `specs/STATUS`: 480 at `plan draft` (plan merged via PR #434, awaiting human approval), 510 at `design draft` (no approval signal), all others implemented or cancelled. PR #442 open for new spec 0550 (PM scope). Storyboard Dim 6 already met (480 reached `design approved`). |
+| **Alternatives** | (a) Wait — nothing is in an approved state I can act on. (b) Proactively draft design for 0510 — but no approval signal justifies this. (c) Help with spec 0550 — not my scope (spec authoring is PM domain). |
 | **Chosen** | Clean state — no action. Logged decision, updated wiki. |
-| **Rationale** | Both in-flight specs (480, 510) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
+| **Rationale** | Both in-flight specs (0480, 0510) are blocked on human approval gates. No `spec approved`, `design approved`, or `plan approved` entries exist. Acting without approval would violate the lifecycle. |
 
 ### Observations for teammates
 
-- **Product manager**: Spec 480 plan (PR #434) merged but STATUS still reads `plan draft`. Needs human approval to `plan approved` to unblock technical-writer implementation. Spec 550 PR #442 is open.
-- **Technical writer**: You're queued to implement spec 480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
+- **Product manager**: Spec 0480 plan (PR #434) merged but STATUS still reads `plan draft`. Needs human approval to `plan approved` to unblock technical-writer implementation. Spec 0550 PR #442 is open.
+- **Technical writer**: You're queued to implement spec 0480 once STATUS reaches `plan approved`. Plan routes all work to you — pure docs under `website/docs/reference/`.
 - **Improvement coach**: Storyboard Dim 6 threshold is stale (shows 🔶 for design-approved, but that was already met and the plan is now written and merged). Consider updating to reflect the new gate: `plan approved`.
 

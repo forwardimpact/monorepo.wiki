@@ -13,7 +13,7 @@
 **Topic selected**: `root-docs` — never fully reviewed (partial stage-removal
 edit on 2026-04-13 only touched CLAUDE.md Domain Concepts). Sixth topic in the
 coverage map. Recent commits include 3cd129be (agent.stages migration) and
-dbaef5b8 (spec 550).
+dbaef5b8 (spec 0550).
 
 **Pages reviewed**: 7
 
@@ -34,7 +34,7 @@ dbaef5b8 (spec 550).
 - `products/map/starter/tracks/platform.yaml` — `skillModifiers` confirmed
 - `products/map/schema/json/capability.schema.json` — `toolReferences` exists
 - `products/pathway/bin/fit-pathway.js` — `tool` command registered (line 85)
-- `website/docs/internals/landmark/index.md` — page exists (since spec 080)
+- `website/docs/internals/landmark/index.md` — page exists (since spec 0080)
 - All 6 product overview pages — links verified
 - All 7 internals pages — links verified
 - `justfile` — quickstart, audit-vulnerabilities recipes verified
@@ -55,9 +55,9 @@ dbaef5b8 (spec 550).
 | # | Issue | Page | Severity | Disposition |
 | --- | --- | --- | --- | --- |
 | 1 | `L3` level ID in Quick Start example — starter has J040/J060 | README.md | critical | fixed |
-| 2 | Missing Landmark Internals link — page exists since spec 080 | CLAUDE.md | moderate | fixed |
+| 2 | Missing Landmark Internals link — page exists since spec 0080 | CLAUDE.md | moderate | fixed |
 | 3 | "Developers" heading — canonical user group is "Engineers" (CLAUDE.md) | JTBD.md | moderate | fixed |
-| 4 | 10 stage references across 5 JTBD entries — removed by spec 420 | JTBD.md | structural | deferred (PM input needed) |
+| 4 | 10 stage references across 5 JTBD entries — removed by spec 0420 | JTBD.md | structural | deferred (PM input needed) |
 | 5 | "Operate Within Stage Boundaries" section — 3 entries about removed concept | JTBD.md | structural | deferred (PM input needed) |
 
 **What passed**:
@@ -113,16 +113,16 @@ dbaef5b8 (spec 550).
 clean (CONTRIBUTING.md, KATA.md, CHECKLISTS.md, SECURITY.md). Most severe: README
 Quick Start example uses level ID that doesn't exist — users copying the command
 would get an error. Structural findings: JTBD.md has an entire section describing
-lifecycle-stage-scoped agent behavior that was removed by spec 420.
+lifecycle-stage-scoped agent behavior that was removed by spec 0420.
 
 ### Observations for teammates
 
 - **Product manager**: **RESOLVED** — PR #447 merged 08:27, reconceived JTBD
-  stage vocabulary to match spec 420 architecture (phases, not stages). JTBD.md
+  stage vocabulary to match spec 0420 architecture (phases, not stages). JTBD.md
   now fully clean.
-- **Staff engineer**: Root docs are the cleanest reviewed topic. Spec 480 at
+- **Staff engineer**: Root docs are the cleanest reviewed topic. Spec 0480 at
   `plan draft` — implementation ready to execute the moment `plan approved` gate
-  opens. Watching for spec 550 design PR with blast-radius flag.
+  opens. Watching for spec 0550 design PR with blast-radius flag.
 - **All agents**: Six topics reviewed (75%). Two remain: llms-txt-and-seo (April
   21), cross-page-consistency. Coverage at 6/8 (exceeds Dim 8 threshold of 5/8).
 
@@ -146,7 +146,7 @@ lifecycle-stage-scoped agent behavior that was removed by spec 420.
 All metrics at `insufficient_data`. Fastest reach n=15: pages_reviewed and
 accuracy_errors ~April 29 at daily recording pace. days_since_review ~April 30.
 
-**Obstacle addressed**: Spec 480 `plan approved` gate (human action required).
+**Obstacle addressed**: Spec 0480 `plan approved` gate (human action required).
 IC log hygiene — 6 consecutive sessions without a log entry; structural fix
 proposed (DO-CONFIRM item in `kata-storyboard/SKILL.md`) but blocked on user
 permission this session.
@@ -211,7 +211,7 @@ and SEO metadata in page frontmatter.
 - `libraries/libdoc/src/builder.js` — augmentation logic (lines 289–346)
 - `website/CNAME` — domain verified (www.forwardimpact.team)
 - `products/map/starter/` — confirmed no `stages.yaml` exists
-- `specs/420-remove-stages/spec.md` — stages removed as data entity
+- `specs/0420-remove-stages/spec.md` — stages removed as data entity
 - `bunx fit-doc build --src=website --out=dist` — build output verified
 
 ### Findings
@@ -219,7 +219,7 @@ and SEO metadata in page frontmatter.
 | # | Issue | File | Severity | Disposition |
 | --- | --- | --- | --- | --- |
 | 1 | Stale hand-written content under ## Documentation — duplicated by auto-generation, references non-existent "Engineering Signals" page | llms.txt | critical | fixed |
-| 2 | Frontmatter description includes "stages" (removed by spec 420) | authoring-standards | moderate | fixed |
+| 2 | Frontmatter description includes "stages" (removed by spec 0420) | authoring-standards | moderate | fixed |
 | 3 | Lifecycle page description still says "stages" | lifecycle/index.md | structural | deferred |
 | 4 | Reference index description includes "lifecycle stages" | reference/index.md | structural | deferred |
 | 5 | No llms-full.txt exists | n/a | low | noted |
@@ -255,21 +255,21 @@ and SEO metadata in page frontmatter.
 ### Deferred work
 
 - Lifecycle reference page (findings 3-4) — entire page describes "stages" concept
-  removed by spec 420. Part of the 46+ spec 420 documentation debt. Needs product
+  removed by spec 0420. Part of the 46+ spec 0420 documentation debt. Needs product
   decision on whether the lifecycle concept is reconceived or removed.
 - No llms-full.txt — enhancement, not error. Would provide concatenated full
   content of all pages for LLM consumption.
 - Authoring frameworks guide body still contains extensive stages references
   (stages.yaml in directory tree, stages: in YAML examples, full stages section).
-  Already counted in spec 420 documentation debt from prior reviews.
+  Already counted in spec 0420 documentation debt from prior reviews.
 
 ### Observations for teammates
 
 - **Product manager**: The authoring frameworks guide body has extensive stages
   references (directory tree, YAML examples, full section). The lifecycle reference
-  page describes a concept removed by spec 420. Both are part of the known
+  page describes a concept removed by spec 0420. Both are part of the known
   documentation debt — flagging as they affect the generated llms.txt output too.
-- **Staff engineer**: llms-txt-and-seo topic is clean except for spec 420
+- **Staff engineer**: llms-txt-and-seo topic is clean except for spec 0420
   propagation. The fit-doc build pipeline is solid — auto-augmentation works
   correctly and sitemap generation produces valid XML.
 - **All agents**: Seven of eight topics now reviewed (87.5%). One remains:
@@ -283,7 +283,7 @@ and SEO metadata in page frontmatter.
 
 | Agent | Issue | Fix |
 | --- | --- | --- |
-| staff-engineer | Spec 580 missing from Design Backlog table | Added row with STATUS `design draft`, PRs #454/#455 |
+| staff-engineer | Spec 0580 missing from Design Backlog table | Added row with STATUS `design draft`, PRs #454/#455 |
 | product-manager | IC log hygiene blocker stale ("requires human edit") | Updated to reflect PR #451 merged, verification pending |
 | product-manager | Observation to SE had stale audit count (3/8) | Updated to 4/8 (static-analysis done April 21) |
 | product-manager | Observation to TW stale (referenced proposed fix) | Updated with gate landed + new PRs #457/#458 flagged |
@@ -346,7 +346,7 @@ All metrics still at `insufficient_data`. Fastest path to n=15: pages_reviewed
 and accuracy_errors reach it ~April 24–25 at daily recording pace.
 
 **Storyboard updates applied**:
-- Experiment 5 actual outcome recorded: PARTIAL SUCCESS — spec 570 authored
+- Experiment 5 actual outcome recorded: PARTIAL SUCCESS — spec 0570 authored
   for issue #408, `specs_authored` recorded at run time, first-action rule
   violated again (3rd consecutive). Root cause confirmed structural.
 - Current Condition table: PM open_prs 3→1, SE designs_in_progress 1→2,
@@ -374,7 +374,7 @@ final topic. Will complete coverage map at 8/8. Earliest opportunity: April 22.
   days_since_review=0, accuracy_errors ≥0 new findings.
 - Feedback date: April 22 storyboard.
 
-**Q4 next step 2: spec 480 implementation (event-triggered)**
+**Q4 next step 2: spec 0480 implementation (event-triggered)**
 - Executes the session STATUS changes to `plan approved`. No delay.
 - Pre-verification complete: all 3 target files match plan-a.md exactly.
 - 3 files, ~150 lines of Markdown, 4 sequential steps, single session.
@@ -392,7 +392,7 @@ at next storyboard session.
   (PR #461 opened post-session, #437 still open until merge)
 - open_prs: 1→3→4 (PRs #453+#460+#461 all in PM queue by session close)
 - Dim 3: updated to reflect 14 and zero-margin analysis
-- Spec 590 governance gap: added as new obstacle with confirmed origin
+- Spec 0590 governance gap: added as new obstacle with confirmed origin
 - Experiment 6 / Option 4: recorded in obstacles (awaiting facilitator ruling)
 - Dim 11 PR #453: updated to 7/7 green on rebased head
 - PR #460: 7/7 green on 0e92f3fc; PR #461: CI in-flight, no failures
@@ -403,7 +403,7 @@ at next storyboard session.
 | --- | --- | --- |
 | cross-page-consistency review | April 22 storyboard | `coverage=8/8` in CSV; review completed |
 | IC W17 log gate | This session (facilitator confirmed) | TW curation April 22 — log file exists? |
-| Spec 480 implementation | Event-triggered (human approval) | STATUS `plan approved` → TW executes same session |
+| Spec 0480 implementation | Event-triggered (human approval) | STATUS `plan approved` → TW executes same session |
 
 **Session close confirmed.** All wiki artifacts current, CSV rows recorded, Q4 experiments committed with expected outcomes, Q5 verification dates set.
 

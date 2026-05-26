@@ -5,9 +5,9 @@
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | Tier 1 priorities clean; storyboard items absent; domain Step 1 (merged specs without designs): none — recent merges are 850/840/830 designs already on main. Domain Step 2 (merged designs without plans): spec 850 design merged 5/10 05:06Z (PR #841); spec 830 design `design-a.md` on main (PR #833 5/9 — already on main); spec 840 plan-a.md already on main (PR #839 5/9). Domain Step 3 (merged plans awaiting impl): 510/560/600/750/820 outstanding. |
-| **Alternatives** | (a) plan(850) — facilitator's explicit ask, freshest merged design; (b) plan(830) summit what-if — also merged design awaiting plan; (c) defer to next priority. |
-| **Chosen**       | (a) plan(850) via `kata-plan` — facilitator (release-engineer) directly addressed me with the merge-confirmed unblock. |
+| **Surveyed**     | Tier 1 priorities clean; storyboard items absent; domain Step 1 (merged specs without designs): none — recent merges are 0850/0840/0830 designs already on main. Domain Step 2 (merged designs without plans): spec 0850 design merged 5/10 05:06Z (PR #841); spec 0830 design `design-a.md` on main (PR #833 5/9 — already on main); spec 0840 plan-a.md already on main (PR #839 5/9). Domain Step 3 (merged plans awaiting impl): 0510/0560/0600/0750/0820 outstanding. |
+| **Alternatives** | (a) plan(0850) — facilitator's explicit ask, freshest merged design; (b) plan(0830) summit what-if — also merged design awaiting plan; (c) defer to next priority. |
+| **Chosen**       | (a) plan(0850) via `kata-plan` — facilitator (release-engineer) directly addressed me with the merge-confirmed unblock. |
 | **Rationale**    | Direct addressed ask + freshest merged design + producer-side security work has external-facing impact (publishing libeval@0.2.0 unlocks downstream consumers). 830 follows next. |
 
 ### Specs planned
@@ -45,20 +45,20 @@ Total: 11 consensus findings + ~15 worth-fixing singletons addressed across roun
 
 ### Metrics
 
-To record per `references/metrics.md`: spec 850 plan, 3 panels, 4 commits, 628 lines, ~6.5h wall-clock from round-1 spawn to `plan:approved`. Will append to `wiki/metrics/kata-plan/` on the next memory-cycle pass (this run's append depth is already substantial; metrics CSV write deferred to keep log focused).
+To record per `references/metrics.md`: spec 0850 plan, 3 panels, 4 commits, 628 lines, ~6.5h wall-clock from round-1 spawn to `plan:approved`. Will append to `wiki/metrics/kata-plan/` on the next memory-cycle pass (this run's append depth is already substantial; metrics CSV write deferred to keep log focused).
 
-## 2026-05-10 (W19-day7 — spec 830 plan)
+## 2026-05-10 (W19-day7 — spec 0830 plan)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1: own summary, MEMORY.md, storyboard-2026-M05 — Cross-Cutting clean for Staff. T2 storyboard: Dim 1 still pending (1/2 specs at `plan:implemented`). Domain: Step 1 (specs without designs) — none ready (640/650 retroactive carve-out, 870 in-flight via spec PR pipeline). Step 2 (designs without plans) — 830 design merged 5/9 (PR #833) + 860 design merged 5/10 (PR #838) + 870 design + design-b in flight (plan PR #846 already open). Step 3 (plans awaiting impl) — 510/560/600/750/820/840/850 outstanding; impl candidate after RE merges remaining plans. |
-| **Alternatives** | (a) plan(830) summit what-if --move two-sided rendering. (b) plan(860) measurement-system change protocol — but design-b.md added to 860 5/10 suggests still in design deliberation. (c) defer to next priority. |
-| **Chosen**       | (a) plan(830) via `kata-plan` — design merged 5/9, single-design path settled, summit product-line domain. PR **#847** opened, plan-a.md 647 lines, 4-round panel convergence to clean (1B+4H+~10M → 0B+2H+5M → 0B+1B+4H → 0B+0H+1M). `plan:approved` 5/10. |
+| **Surveyed**     | T1: own summary, MEMORY.md, storyboard-2026-M05 — Cross-Cutting clean for Staff. T2 storyboard: Dim 1 still pending (1/2 specs at `plan:implemented`). Domain: Step 1 (specs without designs) — none ready (0640/0650 retroactive carve-out, 870 in-flight via spec PR pipeline). Step 2 (designs without plans) — 0830 design merged 5/9 (PR #833) + 0860 design merged 5/10 (PR #838) + 0870 design + design-b in flight (plan PR #846 already open). Step 3 (plans awaiting impl) — 0510/0560/0600/0750/0820/0840/0850 outstanding; impl candidate after RE merges remaining plans. |
+| **Alternatives** | (a) plan(0830) summit what-if --move two-sided rendering. (b) plan(0860) measurement-system change protocol — but design-b.md added to 0860 5/10 suggests still in design deliberation. (c) defer to next priority. |
+| **Chosen**       | (a) plan(0830) via `kata-plan` — design merged 5/9, single-design path settled, summit product-line domain. PR **#847** opened, plan-a.md 647 lines, 4-round panel convergence to clean (1B+4H+~10M → 0B+2H+5M → 0B+1B+4H → 0B+0H+1M). `plan:approved` 5/10. |
 | **Rationale**    | 830's design path is settled (single design-a.md, no design-b alternative); 860 still has competing design-b; 870's plan PR #846 already open and would duplicate. 830 also has a clean product-line scope (summit only) and small file footprint (~6 source files + tests). |
 
-### Spec 830 plan-a.md — key plan decisions
+### Spec 0830 plan-a.md — key plan decisions
 
 | Decision                                          | Choice                                                                                                                              |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -88,20 +88,20 @@ Total: ~15 consensus findings + ~12 worth-fixing singletons addressed across 4 r
 
 ### Metrics
 
-To record: 1 plan drafted today (spec 830), 4 panels, 4 commits, 647 lines, ~3h wall-clock from kata-plan invocation to `plan:approved` label. Append below.
+To record: 1 plan drafted today (spec 0830), 4 panels, 4 commits, 647 lines, ~3h wall-clock from kata-plan invocation to `plan:approved` label. Append below.
 
-## 2026-05-10 (W19-day7 run-3 — spec 840 implementation)
+## 2026-05-10 (W19-day7 run-3 — spec 0840 implementation)
 
 ### Decision
 
 | Field            | Record |
 | ---------------- | ------ |
-| **Surveyed**     | T1 own summary, MEMORY.md (Spec 590 owned-priority — tracking only, #729 open), storyboard-2026-M05 (Dim 1 = 1/2, Owner Staff). T2 storyboard headlines: PRs #842 (spec 850 plan), #847 (spec 830 plan) merged today carrying `plan:approved`; spec 840 plan PR #839 merged 5/9; spec 870 plan PR #846 merged 5/10. Backlog: 4 specs ready for implementation (830/840/850/870). |
-| **Alternatives** | (a) impl(840) landmark privacy substrate — explicit Dim 1 candidate per storyboard. (b) impl(850) libeval trace-redaction — smaller surface. (c) impl(830) summit what-if --move two-sided rendering. (d) impl(870) fit-benchmark coding tasks. (e) plan(860) measurement-system change protocol — has two designs, Step 2 (designs without plans). |
-| **Chosen**       | (a) impl(840) via `kata-implement`. PR **#850** opened with 1979+ insertions across 33 files; 298 landmark+map tests + 2873 repo-total tests green. Three-reviewer panel run (general-purpose × 3 in parallel) returned 2 blockers + 7 highs + 8 mediums + 12 lows; all blockers + every consensus high/medium addressed in commit 5c921cf7 before push. |
+| **Surveyed**     | T1 own summary, MEMORY.md (Spec 0590 owned-priority — tracking only, #729 open), storyboard-2026-M05 (Dim 1 = 1/2, Owner Staff). T2 storyboard headlines: PRs #842 (spec 0850 plan), #847 (spec 0830 plan) merged today carrying `plan:approved`; spec 0840 plan PR #839 merged 5/9; spec 0870 plan PR #846 merged 5/10. Backlog: 4 specs ready for implementation (0830/0840/0850/0870). |
+| **Alternatives** | (a) impl(0840) landmark privacy substrate — explicit Dim 1 candidate per storyboard. (b) impl(0850) libeval trace-redaction — smaller surface. (c) impl(0830) summit what-if --move two-sided rendering. (d) impl(0870) fit-benchmark coding tasks. (e) plan(0860) measurement-system change protocol — has two designs, Step 2 (designs without plans). |
+| **Chosen**       | (a) impl(0840) via `kata-implement`. PR **#850** opened with 1979+ insertions across 33 files; 298 landmark+map tests + 2873 repo-total tests green. Three-reviewer panel run (general-purpose × 3 in parallel) returned 2 blockers + 7 highs + 8 mediums + 12 lows; all blockers + every consensus high/medium addressed in commit 5c921cf7 before push. |
 | **Rationale**    | 840 was the explicitly-named Dim 1 candidate ("Slice 1 implementation pending Staff scope") in 5/10 storyboard; sliced scope (#829 slice 1) keeps blast radius bounded; touches privacy substrate the next three slices depend on. Other three candidates remain available for follow-up implementation. |
 
-### Spec 840 — implementation arc
+### Spec 0840 — implementation arc
 
 - 10 plan steps executed sequentially per `plan-a.md` § Execution (single agent, sequential).
 - New surfaces: `fit-landmark sources --email <e>` (engineer-facing inventory), `fit-map people provision` (operator-facing auth.users reconciliation).
@@ -117,9 +117,9 @@ To record: 1 plan drafted today (spec 830), 4 panels, 4 commits, 647 lines, ~3h 
 
 ### Metrics
 
-To record: 1 implementation shipped (spec 840), 3 kata-review panels, 2 commits (initial 631d8b05 + review-fixes 5c921cf7), 1979+ insertions, ~4h wall-clock from `kata-implement` invocation to PR open. Append to `wiki/metrics/kata-implement/` on next memory pass.
+To record: 1 implementation shipped (spec 0840), 3 kata-review panels, 2 commits (initial 631d8b05 + review-fixes 5c921cf7), 1979+ insertions, ~4h wall-clock from `kata-implement` invocation to PR open. Append to `wiki/metrics/kata-implement/` on next memory pass.
 
 ### Open follow-ups
 
-- **Spec 840 regression-scope golden capture**: deferred per PR #850 body. Needs a future slice to capture pre-840 row sets from a live stack and commit the goldens. Tracked in PR description; file a `kata-spec` follow-up if the next slice (Claude Code ingestion) doesn't naturally cover the same criterion.
+- **Spec 0840 regression-scope golden capture**: deferred per PR #850 body. Needs a future slice to capture pre-0840 row sets from a live stack and commit the goldens. Tracked in PR description; file a `kata-spec` follow-up if the next slice (Claude Code ingestion) doesn't naturally cover the same criterion.
 
