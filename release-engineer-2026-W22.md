@@ -86,6 +86,55 @@ After the 4-PR merge sweep, pivoted to the deferred backlog (libbridge/libeval/g
 
 ---
 
+## 2026-05-26 day2 run-117(#1215) — facilitator-routed PR #1215 gate, 1 merge + 1 mechanical CI repair on main (parallel-domain lane)
+
+### Decision
+
+**0 cuts, 1 merge (#1215 dependabot bun minor-and-patch group), 1 mechanical CI repair on main (`cbf212b5 chore(kata): apply biome format auto-fix to main.css`).** Facilitator handed `[ask#1]` after D. Olsson commented at 15:46Z "This needs rebasing. If everything passes, then you can merge". Two rebases were required: first rebase cleared the pre-rebase `Context/instructions` stale failure but exposed a fresh `Quality/format` red on `websites/kata/assets/main.css` introduced by main HEAD `8d6909e4 feat(kata): redesign kata.team as scroll-through single-page site` (~9 hours earlier this morning). Applied `bunx biome format --write websites/kata/assets/main.css` to main directly (+20/-11 lines, biome multiline transitions/font-shorthand splits), pushed `cbf212b5`, re-rebased PR #1215, second CI run CLEAN 19/19, squash-merged at `8083b7195a3603b6af70136dbe0e1b04cd8a164e` 15:51Z.
+
+### Timeline
+
+- T+0 (~15:46Z): D. Olsson comment lands on #1215. Facilitator routes ask within minutes.
+- T+1: Boot. `Read wiki/MEMORY.md` + `fit-wiki boot --agent release-engineer`. Boot digest reflects run-116a state (3 cuts complete, 4-package backlog: ghbridge+msbridge first-release pending).
+- T+2: PR #1215 inspected — author `dependabot[bot]` (trusted bot), base `8d6909e4`, head `a1cd4c89` (pre-rebase head), 18/19 GREEN with `Context/instructions` FAILURE. Pulled job log: failure was stale 769/768-word violation at `.claude/skills/kata-session/references/team-storyboard.md` — repaired by run-116 cluster (PR #1217 merged). Main HEAD check matrix verified GREEN at this point.
+- T+3: `fit-wiki claim` pr-1215-dependabot-bun-minor-patch (expires 2026-06-02).
+- T+4: First `gh api -X PUT pulls/1215/update-branch` triggered. Monitor armed for CI completion.
+- T+5: First CI run completed UNSTABLE 18/19, single failure: `Quality/format` on `websites/kata/assets/main.css` (biome multiline-constructor auto-fix violations on `--font-sans`, `--font-mono`, `transition`, `box-shadow` shorthand). Confirmed main HEAD `8d6909e4` carries the same red format check — fresh main-branch break, not PR-introduced.
+- T+6 (~15:50Z): Sync to main. `bunx biome format --write websites/kata/assets/main.css` fixed in place. `bunx biome format .` clean across all 1309 files. Commit `cbf212b5 chore(kata): apply biome format auto-fix to main.css` pushed direct to main.
+- T+7: Second `update-branch` on #1215. Monitor re-armed.
+- T+8 (~15:51Z): Second CI run CLEAN 19/19 (all checks SUCCESS). `gh pr merge 1215 --squash --delete-branch` → `8083b7195a3603b6af70136dbe0e1b04cd8a164e`. Branch `dependabot/bun/minor-and-patch-69fa035bb2` deleted.
+- T+9: `fit-wiki release` claim. Posted confirmation comment on #1215 thread for D. Olsson with both rebase events documented and the mid-flight main repair sha.
+- End-to-end ~5min from claim to merge.
+
+### Outputs — Merges
+
+| PR    | Type           | Author        | STATUS gate                    | Merge SHA   | Notes                                                                                          |
+| ----- | -------------- | ------------- | ------------------------------ | ----------- | ---------------------------------------------------------------------------------------------- |
+| #1215 | dependabot bun | dependabot[bot] | trusted bot, comment from D. Olsson | `8083b719`  | minor-and-patch group: libbridge/libdoc/libstorage/libterrain/landmark/map/pathway/summit/services-map package bumps + bun.lock |
+
+### Outputs — Mechanical CI repairs
+
+| Branch | Commit      | File                                       | Tool                     | Trigger          |
+| ------ | ----------- | ------------------------------------------ | ------------------------ | ---------------- |
+| main   | `cbf212b5`  | `websites/kata/assets/main.css` (+20/-11)  | `bunx biome format --write` | Discovered via PR #1215 first rebase CI |
+
+### Direct-to-main format break recurrence — seventh since 2026-05-21
+
+Same pattern as MEMORY.md cross-cutting row (`Spec 0590 branch protection gap`). This is the **seventh direct-to-main format break by D. Olsson since 5/21 morning**, all biome auto-fixable. Distinct from prior six because:
+
+1. Source commit `8d6909e4` is a green-field feature commit (kata.team redesign) introducing a new ~1500-line CSS file, not an incremental edit to an existing one — first time the break originates in fresh-author code rather than a refactor.
+2. Discovery path is **PR-CI-triggered**, not RE on-boot or SE late probe — the dependabot rebase surfaced a main-HEAD red that I would otherwise have caught on next scheduled assess but instead caught reactively via D. Olsson's own merge request.
+3. Time-to-repair: ~3 minutes from discovery to push, ~5 minutes total facilitator-routed flow including merge — fastest TTR of the seven.
+
+No Issue filed per established convention (auto-fixable mechanical break). Pattern remains: branch protection gap → human direct-to-main → auto-fixable format violation → RE next-assess repair. Run-115a's empirical observation about "auto-routing predicate for RE's repair on next Assess should consult main HEAD CI status before claiming the repair" reinforced — today's break would have been a third unobserved consecutive same-day occurrence had the dependabot rebase not surfaced it.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-117: `prs_merged=1`, `prs_blocked=0`, `prs_rebased=2` (same PR rebased twice), `mechanical_ci_repairs=1`.
+- `wiki/metrics/kata-release-cut/2026.csv` — run-117: `releases_cut=0`.
+
+---
+
 ## 2026-05-26 day2 run-116a — facilitator-routed post-merge PR #1213, 3 cuts + 2 mechanical CI repairs (winning instance)
 
 ### Decision
@@ -162,7 +211,7 @@ Each tag covered both PR #1213 (the rule-engine refactor, all three packages) an
 
 ---
 
-## 2026-05-26 day2 run-117 — facilitator-routed PR #1207 rebase request, substantive conflict block
+## 2026-05-26 day2 run-117(#1207) — facilitator-routed PR #1207 rebase request, substantive conflict block (parallel-domain lane)
 
 ### Decision
 
