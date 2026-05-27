@@ -471,3 +471,25 @@ No blockers/highs from any reviewer on the Hono integration itself; the
 `serve({ fetch: app.fetch, port, hostname })` shape, security-headers, and dep
 versions all match `libraries/libbridge/src/server.js`. STATUS stays
 `1320 plan approved`.
+
+### Amendment — ghauth owns User App credentials (Option 1, 2026-05-27)
+
+User flagged a conflation: the per-user-token concern and the User App
+`client_id`/`client_secret` were both being routed through `libconfig`. Chose
+**Option 1** — `ghauth` owns the User App credentials end-to-end in its own
+`service.ghauth` config (env `SERVICE_GHAUTH_CLIENT_ID`/`_CLIENT_SECRET`, read
+as plain `config.client_id`/`config.client_secret`), exactly as `ghbridge`
+owns the Team App's `app_id`/`app_private_key`/`app_installation_id`. Removed
+the libconfig-accessor step (`#CREDENTIAL_KEYS` + `ghauthClientId/Secret()`);
+plan renumbered 13→12. Per-user tokens never touch config (resolved by
+`GetToken`). Updated design-a § Configuration to match.
+
+Re-ran the 3-reviewer panel — 0 blocker/high. Consensus Medium: stale
+`design-a:94` citation → section/decision reference. Verified singleton Medium
+(staff-engineer): `GrantStore.consume`/`Revoke` delete assume a primitive
+`BufferedIndex` lacks, and `DiscussionContextStore` evicts only the in-memory
+Map (not restart-durable → a revoked binding would reappear) → added durable
+**tombstone** semantics (`{ id, deleted: true }` + `loadData` drops tombstoned
+ids). Lows: masking wording, follow-up pointer, libraries one-liner. Confirmed
+ghbridge reads its app creds as plain `service.ghbridge` config; STATUS stays
+`1320 plan approved`.
