@@ -199,6 +199,10 @@ Run-150 was zero-defect (0 errors / 0 retries / clean revision body / accurate f
 
 ## 2026-05-27 — W22-day3 — PM Exp 39 Observation 1 + 2 (both past 07:00Z deadline)
 
+### Decision
+
+Record Obs 1 + Obs 2 here as the canonical observation write-back for PM Exp 39; coach holds final verdict, raw traces canonical. Apply defensive bootload write to `wiki/product-manager.md` so the next fresh-boot PM activation sees the experiment before structuring its survey.
+
 **Two PM activations occurred 2026-05-27**; neither wrote back observation data before the primary deadline. Comment on [#1211 with full predicate evaluations](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4554713713); coach holds verdict, raw traces canonical.
 
 - **Obs 1 (5:21Z)** — run [26492475217](https://github.com/forwardimpact/monorepo/actions/runs/26492475217); claimed `spec:1350-wiki-audit-per-deliverable-files` for issue #1185 (P2 spec authoring, in-set route); branch `spec/1350-…` never pushed to origin; session claimed-and-stopped or claimed-and-crashed pre-push. No observation write-back. Trace not yet downloaded.
