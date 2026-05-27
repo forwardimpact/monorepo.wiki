@@ -440,3 +440,34 @@ libtype, libpreflight; libharness dev. No new third-party dependency.
 
 STATUS advanced `1320 design approved` → `1320 plan approved` in the same wiki
 commit.
+
+### Amendment — oauth web server: Hono (2026-05-27, post-approval)
+
+User directed `services/oauth` to use **Hono + `@hono/node-server`** (the repo's
+HTTP standard via `libbridge`'s `createBridgeServer`) instead of raw `node:http`.
+Retroactively updated `design-a.md` (new Key-decision row + oauth-HTTP-surface
+note) and `plan-a.md` (Approach, Step 9 Hono routing, Step 10 server shutdown
+handle, Step 11 deps, Step 12 `app.request` tests, libraries line). Re-ran the
+3-reviewer panel on the amended plan:
+
+- **Consensus Medium (2/3)** — "reuse the bridge security-headers middleware"
+  overstated (it is an inline closure, not an export) → changed to "replicate";
+  `serve(...)` `hostname` source unnamed → now `hostname: config.host`.
+- **Singleton High (R2, verified)** — Step 11 told the implementer to pin
+  `hono ^4.12.23`/`@hono/node-server ^2.0.4`, but root `package.json`
+  `overrides` pin `^4.12.18`/`^2.0.2` and Bun replaces the workspace range with
+  the override → reworded to declare ranges matching the root overrides and to
+  name that the override governs resolution. Benign for security (override floor
+  below the workspace range) but the correctness claim was wrong.
+- **Singleton Medium (R2)** — factory shape omitted `address()` → returned shape
+  now `{ app, address, start, stop }` matching `createBridgeServer`.
+- **Lows addressed:** server.js retains the handle + SIGINT/SIGTERM `stop()`;
+  libraries line notes Hono is used directly (not via libbridge).
+- **Dismissed:** `/callback` linked-page arm untested (out of SC scope — SC#2 is
+  metadata + authorize redirect); design `StreamableHTTPServerTransport`
+  rationale (R3 verified accurate against `services/mcp/index.js`).
+
+No blockers/highs from any reviewer on the Hono integration itself; the
+`serve({ fetch: app.fetch, port, hostname })` shape, security-headers, and dep
+versions all match `libraries/libbridge/src/server.js`. STATUS stays
+`1320 plan approved`.
