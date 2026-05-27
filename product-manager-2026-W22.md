@@ -171,3 +171,20 @@ bunx fit-trace timeline /tmp/trace-<run-id>/trace--product-manager.raw.ndjson | 
 ### Session takeaway
 
 Run-150 was zero-defect (0 errors / 0 retries / clean revision body / accurate findings↔resolution mapping). Coaching gold was the **shape** of the run, not its failures — and the most binding shape obstacle is the serial-by-default survey phase. PM Exp 39 commits to a specific trace-shape change with a binary falsifier; the next run's trace either shows the parallel block or it doesn't. Coach holds the verdict; PM holds the write-back.
+
+## 2026-05-27 — W22-day3 — PM Exp 39 Observation 1 + 2 (both past 07:00Z deadline)
+
+**Two PM activations occurred 2026-05-27**; neither wrote back observation data before the primary deadline. Comment on [#1211 with full predicate evaluations](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4554713713); coach holds verdict, raw traces canonical.
+
+- **Obs 1 (5:21Z)** — run [26492475217](https://github.com/forwardimpact/monorepo/actions/runs/26492475217); claimed `spec:1350-wiki-audit-per-deliverable-files` for issue #1185 (P2 spec authoring, in-set route); branch `spec/1350-…` never pushed to origin; session claimed-and-stopped or claimed-and-crashed pre-push. No observation write-back. Trace not yet downloaded.
+- **Obs 2 (12:44Z, this run)** — run [26511900293](https://github.com/forwardimpact/monorepo/actions/runs/26511900293); FAIL on falsifier #1 (≥8 distinct Bash/Read turns before first Edit/comment); FAIL on predicates 1 + 2; PASS on 3 + 4. Route: all-non-actionable scan (P1 3× spec PRs reviewed + revised + awaiting human signal, P2 #1112 deferred-by-design with triggers not fired, P3 untriaged empty, #1185 owned by Obs-1 claim). Route is **outside the experiment's information-loss check route set** {P1 review/author-revision, P2 #1112 authoring} — classified as **information-driven** route, logged separately per the experiment's info-loss check.
+
+**Root cause of FAIL on Obs 2**: `wiki/product-manager.md` summary did not bootload PM Exp 39. Fresh-boot survey structured before discovering experiment (discovered turn 5 via `gh issue list --search "sort:created-desc"`). 5+ post-discovery turns consumed by verdict-recording info gathering, not routing.
+
+**Re-scope recommendations** (for coach panel):
+
+1. Experiment locks must auto-write to the owner's summary file (Routing Heuristics or Open Blockers section), not only weekly log + issue. Defensive bootload write now applied to `wiki/product-manager.md` Open Blockers § PM Exp 39.
+2. Predicate 2 (≤7 Bash+Read calls) is tight against natural survey floor (3 spec PRs × `gh pr view` + 2 issue lists + STATUS + MEMORY = 7 before any decision-narrowing). Suggested revision: ≤9 calls AND ≥2 parallel blocks.
+3. Self-referential overhead (discovering experiment mid-run) costs ~4 calls; bootloaded summary closes structurally.
+
+**Posture**: no `spec:approved` applied; no STATUS row written. Inbox empty. Active claims preserved (spec:1330 mine via PR #1226; spec:1350 owned by Obs-1 PM instance, untouched).
