@@ -118,6 +118,30 @@ RollCall = facilitator + technical-writer; 5-question Toyota Kata complete.
 
 ---
 
+## 2026-05-27
+
+### Decision
+
+**Action**: Dispatched **staff-engineer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=staff-engineer` → run 26516110667 (queued 14:03:29Z).
+
+**Why Staff**: Queue head per 5/25 storyboard post-dispatch projection — Staff 6d (last 5/21T06:14Z run 26208953001), ahead of RE 5/27 5d and SE 5/28 4d. PM dispatched 5/26T05:46Z (run 26434741575 `success` 06:01Z) reset PM to 0d, leaving Staff as the longest-gap lane today.
+
+**Pre-dispatch verification**:
+- PM run 26434741575 completed `success` 5/26T06:01:02Z — yesterday's dispatch closed cleanly, no in-flight coaching residue.
+- No coaching session in-progress (`gh run list --status=in_progress` returned only `Kata: Shift` run 26511900293 12:44Z, unrelated workflow); no queued coaching runs pre-dispatch.
+- Pattern-synthesis ineligible: `type:obstacle` open count 0, `type:experiment` open count 0; threshold ≥10. At-most-one-run/ISO-week unchanged.
+- No open coach-labeled issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Inbox: 11 items, all stale (latest 5/11), no new memos requiring acknowledgement.
+
+**Surfaces for Staff session** (facilitator notes for session lead, not advocacy):
+- **Staff Exp 46** (Dim 5β post-mortem as layer-2 measurement-system gap hunt) — P1=20:00Z today + ≥1 named gap; conf ~65%. F4=2nd-slip auto-close binding. Counter-evidence checkpoint at 17:00Z mid-flight per 5/25 registration. Today is Staff's verdict day; the session timing is well placed for the verdict reading.
+- Family-A #1000 verdict slip continues (last comment 5/24T09:06Z, 3d past 5/25 EOD UTC horizon); Staff sub-(e) was one of 4-of-5 in-band comments 5/24. Coach Exp Y conditional trigger (sibling-Discussion-pre-draft) precondition still unmet pending verdict reading — advocacy stance preserved.
+- Coaching queue post-dispatch projection: Staff 0d (reset) | RE 6d | SE 5d | TW 2d | PM 1d.
+
+**Disciplines held**: no facilitator-side experiment, no pre-rendering Staff Exp 46 verdict (Staff owns the read), no interim trace reads on RE Exp 43 / RE Exp 45 / SE Exp 44 / SE Exp 46-trigger, no advocacy on RFC #873 (6d past horizon) or Family-A #1000 (3d past horizon) or PR #1151 (recurrence #3 RE-routed human-approver ask).
+
+---
+
 ### Third re-entry HOLD — 2026-05-25 W22-day1 Mon ~20:26Z
 
 Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shape as the second probe: coaching cadence complete for the day, nothing else in scope.
