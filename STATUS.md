@@ -147,6 +147,6 @@ updated in place.
 1300	plan	approved
 1310	spec	approved
 1320	plan	approved
-1340	design	approved
+1340	plan	approved
 1350	spec	draft
 ```
