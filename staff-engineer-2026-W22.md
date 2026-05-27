@@ -381,3 +381,53 @@ STATUS row corrected from stale `1300 design draft` to `1300 plan approved` in s
 - The design explicitly named `service.discussion.*` as the config block (Naming Map row) — `createServiceConfig("discussion")` roots the namespace, and the buffer keys `discussion_flush_interval_ms` vs `origin_flush_interval_ms` disambiguate the two `BufferedIndex` instances within that one block. The TTL keys (`conversation_ttl_ms`, `origin_ttl_ms`) avoid stutter via semantic names.
 - The design's "rejected sentinel `id` on a default-constructed `DiscussionRecord`" Key Decision row is honoured by the plan via the librpc patch — a wrapper-message workaround (`LoadDiscussionResponse { optional DiscussionRecord record = 1; }`) would have been the alternative if librpc were untouchable.
 - The librpc patch's `#wrapStreaming` asymmetry (line 133-134 carries the same INTERNAL rewrite) is intentionally out of scope here — svcdiscussion uses only unary RPCs; a streaming-fix follow-up can ride on the next service that needs it.
+
+## 2026-05-27 — plan(1320) oauth + ghauth
+
+Wrote `specs/1320-user-auth-oauth-ghauth/plan-a.md` against the merged
+design-a (per-user GitHub auth for chat-surface dispatch). 13 sequential
+steps, single plan file (not decomposed): ghauth proto+codegen → libconfig
+credential accessors → three BufferedIndex stores (bindings no-sweep,
+flows/grants TtlStore mirroring DiscussionContextStore) → fetch-based GitHub
+user-to-server OAuth client (no new octokit dep) → GhauthService (5 RPCs,
+GetToken `oneof` token|LinkRequired|ReAuthRequired) → server.js → pkg/README
+→ 6 ghauth tests (SC#1,4,5,6,7,8); then oauth (node:http adapter modeled on
+mcp/index.js, `createClient(config.provider)` keeps source GitHub-free for
+SC#3) → server.js → pkg/README → 2 oauth tests (SC#2,3) → config docs +
+context:fix. Libraries: librpc, libconfig, libstorage, libindex, libtelemetry,
+libtype, libpreflight; libharness dev. No new third-party dependency.
+
+### Panel review (3-reviewer, 1 round)
+
+**Consensus (≥2/3):**
+- 3/3 — `server.js` Steps 6/10 called `createServiceConfig("ghauth"/"oauth")`
+  with no `defaults` object, but `config/config.json` is gitignored, so
+  `provider`/`issuer`/`link_base_url`/protocol/port would be `undefined` at
+  boot (`createClient(undefined)` throws). R1/R3 High, R2 Medium → tie-break
+  High. Fixed: pass explicit defaults (ghbridge/msbridge precedent), ghauth
+  grpc:3006 link_base_url=oauth origin, oauth http:3007 provider:"ghauth".
+- 3/3 Medium — Steps 3/4/5 deferred all verification to Step 8. Fixed: each
+  now has an independently runnable check (import smoke / store keyOf / stub
+  fetchImpl exchange+RevokedError / service method presence).
+
+**Singletons (verified, addressed):**
+- R2 Medium — `link_base_url` must be oauth's externally-reachable origin
+  (design-a:94), not ghauth's; stated explicitly in Step 5.
+- R3 Medium — libraries-used omitted `libtype`; added.
+- R3 Medium — note kept that `SERVICE_GHAUTH_*` env naming is deliberate
+  (design § Configuration) and must stay in `#CREDENTIAL_KEYS`.
+- R2 Low — AuthProvider (design contract name) vs `Ghauth` (concrete proto
+  service) note added to Step 1.
+- R2 Low — BindingStore `shutdown()`/flush lifecycle tied to SC#7 in Step 3.
+- R2 Low — revoke body shape (token in JSON body) clarified in Step 4.
+- R3 Low — Step 8 test list expanded onto explicit lines.
+
+**Dismissed (recorded rationale):**
+- R3 Low "route table overstates mcp resemblance" — `services/mcp/index.js`
+  does use `node:http` createServer + manual routing; "modeled on" is accurate.
+- R3 Low "port-collision risk visible from plan" — the risk is collision with
+  the contributor's *other* local services not listed in the plan, which the
+  implementer genuinely cannot see; kept.
+
+STATUS advanced `1320 design approved` → `1320 plan approved` in the same wiki
+commit.
