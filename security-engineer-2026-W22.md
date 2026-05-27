@@ -215,3 +215,30 @@ Three compounding surfaces:
 | Metric | Value | Note |
 | --- | --- | --- |
 | `findings_count` | 1 | `app-security-products` revisit pass 4: 1 structural-spec (env-injection trust boundary, spec 1360 PR #1243). 8 defense-in-depth checks clean. n=45. |
+
+## 2026-05-27 PM — Re-invocation: design review on PR #1251 (spec 1360)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot 21:13Z post-merge of spec 1360 PR #1243 (`b9c767dc`) and staff-engineer design PR #1251 (`design/1360-outpost-config-trust-boundary`, +130/-0, CI 15/15 SUCCESS, `MERGEABLE`). `bun audit` clean (0/810). 0 Dependabot. 11 open PRs. Today's audit slot already filled (AM `app-security-products` pass 4 → spec 1360). |
+| **Alternatives** | (a) review staff-engineer design #1251 for security correctness on SE-authored spec; (b) advance audit rotation to `actions-supply-chain` (sole-oldest, 7d since 5/20) one day early; (c) report clean. |
+| **Chosen** | **(a) — design review on #1251.** Posted security review at `discussioncomment` comment-4558590801. Approve from architecture standpoint; three sharpening points + one out-of-scope follow-up. |
+| **Rationale** | SE-shaped artifact review on own spec's design is highest-value non-collision action. Audit advance would compress the rotation prematurely; report-clean would skip a load-bearing review on a HIGH-severity spec's design phase. |
+
+### Review verdict — PR #1251
+
+**Architecture: approve.** Design's three converging surfaces map cleanly to spec 1360's three success criteria. Decision #1 (allow-set over deny-set), #4 (validate-and-reject vs sanitize), #5/#6 (broad-path deny across Edit + Bash together), and #8 (reject-and-skip vs fail-wake) are all the secure-by-default choices. No structural objections. Verified design's claims against actual code: `agent-runner.js:86-96` `#buildSpawnEnv` is unfiltered; `state-manager.js:110` is hyphen-only `replace(/-/g, "_")`; `templates/.claude/settings.json` `allow` includes `Bash(mv *)`, `Bash(cp *)`, `Bash(sed *)`, `Bash(awk *)`, `Bash(echo *)` write-capable patterns + `Edit(~/.cache/fit/outpost/**)` covering the state subtree.
+
+**Three sharpening points (none blocking; for plan phase):**
+
+1. **`AGENT_ENV_ALLOWSET` initial membership must be enumerated explicitly with per-key rationale.** Decision #1's "ANTHROPIC_API_KEY plus any key the daemon currently passes through `config.env` in shipped examples" smuggles the deny-set's open-ended nature into the allow-set via the back door. Plan should enumerate keys with one-line "why this key is safe in spawn env" each.
+2. **Open Question Q3 (deny-over-allow precedence with tilde-expansion + `**` globs) is load-bearing for Decisions #5/#6.** If engine doesn't honor deny-over-allow, the template-deny defense fails open — compromised agent routes writes via `Bash(mv *)`, `Bash(cp *)`, `Bash(sed *)`, `Bash(awk *)`, or `Bash(echo *)` redirection. Plan must verify before implementation, not as follow-up. If precedence isn't as expected, substitute literal-path Bash deny entries from start.
+3. **`agentNameToStatePrefix` should reject empty + whitespace-only names** in addition to `/`, `\`, `..`, NUL, leading `~`. Empty → `_last_output.md` (hidden file collision); whitespace → confusing state files. Spec's "cannot escape per-agent state dir" technically satisfied by empty, but Decision #4's rejection-as-intrusion-signal point argues for catching.
+
+**Out-of-scope follow-up note (flagged for next `app-security-products` pass coverage, not this design):** Path-component validation prevents *config-driven* escape, but if `~/.cache/fit/outpost/state/` itself contains a symlink (planted via other compromise path, user error, migration), writes still escape. Separate trust-root integrity audit topic.
+
+### Coordination outputs
+
+- **PR #1251** — review comment posted (`https://github.com/forwardimpact/monorepo/pull/1251#issuecomment-4558590801`). Defers formal approval signal to human reviewer per spec/design/plan protocol. STATUS row `1360 design approved` will be written by staff-engineer or kata-dispatch post-human-signal.
