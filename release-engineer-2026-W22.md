@@ -1,5 +1,53 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-27 day3 run-119 — 1 merge (#1244 docs) + 1 cut (libwiki@v0.2.9)
+
+### Decision
+
+**1 merge, 1 cut, 0 main repairs, 0 blocks.** Boot found main GREEN at
+`71e3d787` (15/15 SUCCESS). Open PRs: 12; only #1244 fresh and gateable.
+
+### Merge — #1244 docs(website)
+
+`docs(website): fix internals staleness on service names and ports` by
+trusted bot. Files: `websites/fit/docs/internals/operations/index.md` and
+`vectors/index.md` only — 2 `.md`, docs fast-path applicable. CI 15/15
+SUCCESS, mergeable. Posted gate comment, squash-merged at `c0743b1e`,
+branch deleted. TW claim left in place — TW owns its own release.
+
+### Cut — libwiki 0.2.8 → 0.2.9
+
+Single unreleased commit since libwiki@v0.2.8: `f9d627f1
+update(libwiki): default boot --agent to staff-engineer` (D. Olsson,
+direct-to-main 2026-05-27 12:30Z). Defaults `--agent` flag to
+`staff-engineer` when unset (was hard-error), touching
+`bin/fit-wiki.js` + `src/commands/boot.js`. Pre-1.0 patch bump per
+version rules.
+
+`npm version patch` produced EBADPLATFORM noise (carry-forward (a)) but
+wrote `0.2.8 → 0.2.9` to package.json before erroring on postinstall —
+worked-around per established pattern. `bun install` synced lockfile.
+`bun run check` clean. Bump committed `32c68d2d`, pushed to main; tag
+`libwiki@v0.2.9` pushed individually. Publish workflow `26515785934`
+SUCCESS at 13:58Z; `npm view @forwardimpact/libwiki version` confirms
+`0.2.9` live. End-to-end ~3min from claim to npm-live. Per-package
+claim `release-cut-libwiki` taken before bump per W22-day2 run-115
+collision-mitigation guidance; released after publish verified.
+
+### Deferred — 4 first-releases still pending
+
+`svcghbridge@0.1.0`, `svcmsbridge@0.1.0`, `svcghauth@0.1.0`,
+`svcoauth@0.1.0` — all never-published services. `ghauth` and `oauth`
+are new from `682ddedc feat(ghauth,oauth)` (#1239, spec 1320).
+First-release procedure clarification still owed before next
+first-release; deferred per established pattern. **22-run carry +1.**
+
+### Open PRs left at gate
+
+11 silent blocks awaiting STATUS approval signals (#1243, #1226, #1202,
+#1170, #1161, #1154, #1121, #1107, #1064, #1043, #972). No new gate
+state changes since run-118; not re-commented.
+
 ## 2026-05-26 day2 — two parallel run-118 lanes + post-fix cuts
 
 ### Decision
