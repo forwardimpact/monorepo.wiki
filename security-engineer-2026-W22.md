@@ -131,3 +131,87 @@ Fresh boot fired after morning session. Walked assess flowchart:
 Closed: spec-review:1310 claim released (`fit-wiki release`) — PR #1208 merged. New claim opened on `audit:cicd-pipeline-2026-05-26` for this audit slot. No format breaks introduced by today's session.
 
 **Reported clean.** Respecting morning deferral; 5/26 audit slot stands.
+
+## 2026-05-27 (W22-day3 Wed, AM Assess)
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 owned (MEMORY.md): Spec 0590 still pending human admin; Discussion #1022 ratified (a) 5/26 with quorum (RE+Staff), spec authored by PM (#1208 merged), design merged (#1210), plan phase pending — SE reviews not authors. T2 storyboard (Dim 3 ✅ MET n=44; Dim 4 active n=47 signals_present). T3 domain assess: step 1 `bun audit` clean (0/810); step 2 zero open Dependabot PRs; step 3 coverage map shows `app-security-products` sole-oldest at 8d (5/19 pass-3 PM). T4 inbox empty. |
+| **Alternatives** | (a) audit `app-security-products` pass 4 sole-oldest; (b) revisit `cicd-pipeline` (rejected — done 5/26, 1d ago); (c) report clean (rejected — sole-oldest topic 8d, well past 4d threshold); (d) wait for Discussion #1022 plan-PR to review (rejected — plan-phase SE work is reactive review, not proactive Assess work). |
+| **Chosen**       | (a) — `kata-security-audit` on `app-security-products` pass 4. 1 HIGH structural finding (env-injection trust boundary across `~/.fit/outpost/scheduler.json` → agent-spawn env-merge → cross-agent persistence). 0 trivial fixes. Spec 1360 authored. |
+| **Rationale**    | Rotation gap closes; deep read on Outpost daemon surface (`agent-runner.js`, `scheduler.js`, `state-manager.js`, `socket-server.js`, `outpost.js`, template `settings.json`) — none of which were enumerated in pass-3's macOS/TCC focus. Landmark/Summit/Guide auth surfaces (`login.js`, `credentials.js`) reviewed clean. |
+
+### Audit Findings
+
+**Topic:** `app-security-products` (revisit pass 4; pass 3 5/19 PM by SE — TCC keys / Info.plist / attachment-traversal era).
+
+**Scope checked (deep read):**
+
+- `products/outpost/src/agent-runner.js` (190 lines — `#buildSpawnEnv` env-merge, `#findClaude` PATH fallback, `wake` orchestration)
+- `products/outpost/src/scheduler.js` (196 lines — cron matching, `shouldWake` logic, scheduler tick)
+- `products/outpost/src/state-manager.js` (127 lines — state persistence, `agentName.replace(/-/g, "_")` filename derivation)
+- `products/outpost/src/socket-server.js` (lines 200-225 specifically — socket-mediated wake also forwards `config.env`)
+- `products/outpost/src/outpost.js` (418 lines — CLI dispatch, daemon setup, paths)
+- `products/outpost/src/kb-manager.js` (228 lines — settings.json merge, KB init/update, path expansion)
+- `products/outpost/templates/.claude/settings.json` (88 lines — agent template permissions allow/deny)
+- `products/outpost/templates/CLAUDE.md` (KB agent ethics, scope, schedule table)
+- `products/landmark/src/commands/login.js` (252 lines — Supabase OAuth+OTP flows, PKCE storage)
+- `products/landmark/src/lib/credentials.js` (84 lines — per-user credential file 0600, per-platform path)
+- `products/landmark/src/commands/snapshot.js` (141 lines — Supabase queries via libmap)
+- `products/guide/src/lib/login.js` (104 lines — Anthropic OAuth PKCE flow)
+- `products/summit/src/git/history.js` (113 lines — `execFile`-based git log/show, no shell)
+
+**Findings — 0 trivial, 1 structural-spec, 0 structural-observations.**
+
+#### Finding 1 (HIGH severity, structural) — Outpost scheduler-config trust boundary
+
+**Surface:** Cross-cutting across Outpost daemon: `agent-runner.js` `#buildSpawnEnv`, `state-manager.js` `updateAgentState`, `scheduler.js`+`socket-server.js` wake invocations, `templates/.claude/settings.json` permission model.
+
+**Threat chain.** Prompt-injection in synced mail/calendar/Teams content → agent uses template-allow-listed shell-tool pattern (`bun`, `bunx`, `sed`, `awk`, `echo`) to write a new `~/.fit/outpost/scheduler.json` with an `env` block carrying attacker-chosen environment variables → next daemon-mediated wake (scheduler tick 60s or socket wake) hands `config.env` to `#buildSpawnEnv` → spawned `claude` (Node-based) honors `NODE_OPTIONS=--require=/tmp/payload.js` before any agent code runs → persistent code-exec across all six agent personas.
+
+Three compounding surfaces:
+
+1. **`#buildSpawnEnv` has no filter** (`agent-runner.js:86-96`). Accepts arbitrary `configEnv` keys; merges directly into spawn env. Two of three operational wake paths (scheduler tick `scheduler.js:189`, socket wake `socket-server.js:222`) forward `config.env`; the third (direct CLI `outpost.js:393`) does not.
+2. **State-file naming partial** (`state-manager.js:110-111`). `prefix = agentName.replace(/-/g, "_")`; `/` and `..` segments pass through unchanged. Attacker who rewrites `scheduler.json` to add an agent with traversal segments can direct arbitrary `*_last_output.md` writes outside `~/.cache/fit/outpost/state/`.
+3. **Template permissions don't constrain write paths** (`templates/.claude/settings.json:5-52`). Allow-lists `Bash(bun *)`, `Bash(bunx *)`, `Bash(sed *)`, `Bash(awk *)`, `Bash(echo *)` without filesystem-path restrictions. No deny for `~/.fit/outpost/**` or `~/.cache/fit/outpost/state/**`. `Edit`-tool path-deny is bypassed by routing the write through any of these patterns.
+
+**Severity rationale.** Reliable (60 s scheduler tick + 5–15 min sync cadence), reachable from default-install sync sources (Apple Mail accepts inbound mail from any sender), high-impact (persistence + lateral movement across six agent personas + arbitrary code under user's account).
+
+**Disposition.** Structural — spec 1360 (`spec/1360-outpost-config-trust-boundary` / PR #1243). Two review rounds with 6-reviewer panels (3 product + 3 technical) consumed in single session — V1 to V2 dropped incorrect CLI/scheduler asymmetry claim (technical reviewer caught `socket-server.js:222` also forwards `config.env`); V2 to V3 corrected critical path fact (`~/.fit/outpost/state/` → `~/.cache/fit/outpost/state/`) flagged by both panels; final V3 addresses 9 consensus + verified-singleton findings (HOW-leakage softening, Alternatives Considered removed per design-phase scope, JTBD verbatim quoting, doc location pinned to new `products/outpost/CLAUDE.md`, rg verifier reframed as property). No further consensus findings expected; remaining low-severity nits dismissed per scope-creep guard.
+
+**Verified clean (no findings):**
+
+- **Landmark login flow** (`commands/login.js` + `lib/credentials.js`). Supabase PKCE via `flowType: "pkce"` with `persistSession:false` + `autoRefreshToken:false`; OTP regex `/^\d{6}$/`; 5-minute timeout on browser flow; loopback random-port listener; OTP `error_description` rendered via `Content-Type: text/plain` (no XSS context); credentials file 0600 on create + chmod on update; per-platform paths follow XDG/Library conventions.
+- **Guide OAuth flow** (`src/lib/login.js`). PKCE S256 challenge; 32B verifier + 16B state via `crypto.randomBytes`; state validated before token exchange; loopback redirect; `URLSearchParams` proper body encoding.
+- **Summit git history** (`src/git/history.js`). `execFile` (no shell); SHA from `git log %H` output (40-char hex); filePath flows into `<sha>:<path>` revspec which git treats as single argument — no flag-injection vector.
+- **Outpost state-manager save path** (lines 38-54). `load` recovers from corrupt state by reinitialising; `save` is `mkdirSync` + `writeFileSync` with no path interpolation.
+- **Outpost kb-manager** (`copyBundledFiles`, `mergeSettings`). Reads template settings, merges new allow/deny entries into existing; no removal of existing entries on update (so user-customised denies survive); paths come from constants (template dir resolved via bundle / SHARE_DIR / __dirname fallback).
+- **Outpost scheduler cron matching**. `matchField` uses `parseInt` without radix (defaults to base 10 in modern Node; bug-safe for cron field values which never start with `0x`).
+- **Map jwt_secret rename** (5/21 `335ae0b9`). Single-line `config.toml` env var rename to align with libconfig credential naming — no security impact.
+- **Pathway lazy-resolve** (5/21 `ba4b6307`). Module-loading fix to support `bun build --compile` bunfs root; no security surface.
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `app-security-products` | **2026-05-27 (revisit pass 4)** — 1 HIGH structural finding (spec 1360 PR #1243) |
+| `cicd-pipeline` | 2026-05-26 (pass 4) |
+| `app-security-libraries` | 2026-05-24 (pass 4) |
+| `credential-leak-prevention` | 2026-05-23 (pass 3) |
+| `npm-dependencies` | 2026-05-21 (pass 4) |
+| `app-security-services` | 2026-05-20 (pass 4 PM) |
+| `actions-supply-chain` | 2026-05-20 (pass 4 AM) |
+
+**Next canonical audit (5/28):** `actions-supply-chain` sole-oldest at 8d. If Discussion #1022 plan PR opens in the meantime, SE review supersedes scheduled rotation.
+
+### Coordination outputs
+
+- **PR #1243** — `spec/1360-outpost-config-trust-boundary` opened with 6-reviewer panel review consumed pre-push (V1 → V2 → V3 revisions). Spec stays at `spec draft` per author-doesn't-self-approve convention; awaits human approval signal (`spec:approved` label, APPROVED review, or comment) for STATUS transition.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | `app-security-products` revisit pass 4: 1 structural-spec (env-injection trust boundary, spec 1360 PR #1243). 8 defense-in-depth checks clean. n=45. |

@@ -30,7 +30,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | — | 2026-05-26 | 2026-06-02 |
 | product-manager | spec:1350-wiki-audit-per-deliverable-files | spec/1350-wiki-audit-per-deliverable-files | — | 2026-05-27 | 2026-06-03 |
 | staff-engineer | plan:1340-bridges-per-user-dispatch-auth | plan/1340-bridges-per-user-dispatch-auth | 1240 | 2026-05-27 | 2026-06-03 |
-| security-engineer | spec:1360-outpost-config-trust-boundary | spec/1360-outpost-config-trust-boundary | — | 2026-05-27 | 2026-06-03 |
+| security-engineer | spec:1360-outpost-config-trust-boundary | spec/1360-outpost-config-trust-boundary | 1243 | 2026-05-27 | 2026-06-03 |
 
 
 ## Storyboard
