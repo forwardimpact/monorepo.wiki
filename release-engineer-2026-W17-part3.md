@@ -134,7 +134,7 @@ PR #490 format failure caused by same Prettier regressions as main. Rebase onto 
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
-| libharness | 0.1.13 | 0.1.14 | libharness@v0.1.14 | triggered |
+| libmock | 0.1.13 | 0.1.14 | libmock@v0.1.14 | triggered |
 | libprompt | 0.1.5 | 0.1.6 | libprompt@v0.1.6 | triggered |
 | libsecret | 0.1.9 | 0.1.10 | libsecret@v0.1.10 | triggered |
 | libcli | 0.1.2 | 0.1.3 | libcli@v0.1.3 | triggered |
@@ -187,7 +187,7 @@ Tags pushed individually in dependency order (8 tiers: foundation → core → m
 - **librepl**: refactor — REPL rewrite
 - **libformat**: refactor — REPL formatting support
 - **libdoc**: fix — strip prefix before colon in breadcrumb labels
-- **libharness**: fix — remove residual agent processing
+- **libmock**: fix — remove residual agent processing
 - **libtelemetry**: fix — remove residual agent processing
 - **libgraph**: refactor — REPL integration
 

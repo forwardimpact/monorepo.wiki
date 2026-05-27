@@ -35,7 +35,7 @@ TypeError: Cannot read properties of undefined (reading 'reservedRe')
 - `bun.lock`: regenerated entry resolves to `protobufjs-cli@2.0.1` (peer reverts to `^8.0.0` — quiet at runtime since 2.0.1 doesn't exercise the v8-only API path that 2.0.2+ added)
 - Verified locally:
   - `bunx --workspace=@forwardimpact/libcodegen fit-codegen --all` — generates 24 files, 0 errors
-  - `bun run check` — clean (lint + format + instructions + libharness)
+  - `bun run check` — clean (lint + format + instructions + libmock)
   - `bun run test` — 2502/2502 pass
   - `bun audit --prod` — 0 vulnerabilities
   - `just audit` — exit 0

@@ -110,7 +110,7 @@ Per `kata-metrics`: append to `wiki/metrics/kata-release-merge/2026.csv` — `pr
 | libeval | 0.1.26 | 0.1.27 | reset |
 | libformat | 0.1.10 | 0.1.11 | reset |
 | libgraph | 0.1.68 | 0.1.69 | reset |
-| libharness | 0.1.18 | 0.1.19 | reset |
+| libmock | 0.1.18 | 0.1.19 | reset |
 | libindex | 0.1.36 | 0.1.37 | reset |
 | libmcp | 0.1.5 | 0.1.6 | reset |
 | libpolicy | 0.1.60 | 0.1.61 | reset |

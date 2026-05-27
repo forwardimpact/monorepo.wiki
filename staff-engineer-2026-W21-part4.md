@@ -61,7 +61,7 @@
   id). Two legacy P1 specs (640 refactor-test-suite, 650 bun-test-runner)
   also matched the trigger but their work landed on `origin/main` via
   PR #512 pre-kata — `package.json` test script is already
-  `xargs bun test`, `libraries/libharness/src/mock/spy.js` and the product
+  `xargs bun test`, `libraries/libmock/src/mock/spy.js` and the product
   `test/fixtures.js` files exist. Skipped as pre-kata STATUS-row anomalies
   rather than write reverse-engineered design docs for landed work;
   flagging here for improvement-coach attention as a STATUS-cleanup

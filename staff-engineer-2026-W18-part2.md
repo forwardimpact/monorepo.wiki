@@ -294,7 +294,7 @@ Fix push not "substantial" (no architectural decision changed) → no panel re-r
 - **Diff shape**: 4 files, 208 net lines added.
   - `libraries/librc/src/manager.js` — `+pipeline` import, `Dependencies` typedef extended, `#stdout` field defaulting to `process.stdout`, new `async logs(name)` below `status()`.
   - `libraries/librc/bin/fit-rc.js` — `logs` entry in `commands`, `fit-rc logs trace` example, `case "logs"` in dispatch with explicit `if (!serviceName) cli.usageError(...) + process.exit(2)` gate.
-  - `libraries/librc/test/manager-logs.test.js` — created. 5 tests via inline `failingStream(code)` + `capturingSink()` helpers (no libharness streaming primitives exist).
+  - `libraries/librc/test/manager-logs.test.js` — created. 5 tests via inline `failingStream(code)` + `capturingSink()` helpers (no libmock streaming primitives exist).
   - `websites/fit/docs/getting-started/engineers/guide/index.md` — fenced `sh` block rewritten to `npx fit-rc status` + `npx fit-rc logs <service>`. Trailing prose left intact per plan Step 4 scope decision.
 - **Plan deviations**: none. Plan executed byte-for-byte including the regex-pinned `missing required service argument` wording and the `{ end: false }` pipeline option.
 - **Tests**: full suite `bun test` = 2524 pass / 0 fail. librc package alone = 37 pass / 0 fail (32 existing + 5 new).

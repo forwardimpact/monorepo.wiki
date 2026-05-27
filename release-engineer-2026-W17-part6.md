@@ -116,10 +116,10 @@ n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-tri
 
 | Field | Record |
 | ----- | ------ |
-| **Surveyed** | Main CI green on `57c540ea` (4/4 workflows). Open PRs: #460 active human hold (day 11, base 38f13f → 14 commits behind main but CLEAN), #540 type=feat human gate (UNSTABLE due to one stale CANCELLED vulnerability-scanning on commit `554e9127` — orphan from 20:42 re-trigger), #550 NEW (dickolsson human, CLEAN). Unreleased changes since `0952a728`: PR #547 (`refactor: harmonize skill tier terminology`) touched 7 packages — map, libskill, libharness, libsyntheticprose, landmark, summit, pathway. |
+| **Surveyed** | Main CI green on `57c540ea` (4/4 workflows). Open PRs: #460 active human hold (day 11, base 38f13f → 14 commits behind main but CLEAN), #540 type=feat human gate (UNSTABLE due to one stale CANCELLED vulnerability-scanning on commit `554e9127` — orphan from 20:42 re-trigger), #550 NEW (dickolsson human, CLEAN). Unreleased changes since `0952a728`: PR #547 (`refactor: harmonize skill tier terminology`) touched 7 packages — map, libskill, libmock, libsyntheticprose, landmark, summit, pathway. |
 | **Alternatives** | (a) Cut all 7 patch bumps as a single cascade (one source PR → seven publishes). (b) Defer to next release window. (c) Split into multiple commits per package. |
 | **Chosen** | (a) — all 7 patch bumps in a single `chore: bump packages for release` commit, tagged in dependency order, pushed individually. |
-| **Rationale** | All 7 changes share the same source PR (#547, type `refactor:` no `!`) — pre-1.0 packages → patch (rule); libskill 5.x post-1.0 + refactor (no `!`) → patch (rule). Single bump commit minimizes main-history churn for an atomic source change. Dependency order: map (no deps among affected) → libskill (deps map) → libharness, libsyntheticprose (independent) → summit (deps libskill+map) → pathway (deps libskill+map) → landmark (deps libskill+map+summit). All publishes independent — order is best-practice not a correctness requirement. |
+| **Rationale** | All 7 changes share the same source PR (#547, type `refactor:` no `!`) — pre-1.0 packages → patch (rule); libskill 5.x post-1.0 + refactor (no `!`) → patch (rule). Single bump commit minimizes main-history churn for an atomic source change. Dependency order: map (no deps among affected) → libskill (deps map) → libmock, libsyntheticprose (independent) → summit (deps libskill+map) → pathway (deps libskill+map) → landmark (deps libskill+map+summit). All publishes independent — order is best-practice not a correctness requirement. |
 
 ### Pre-Flight
 
@@ -137,7 +137,7 @@ n: 4 → 5 (Exp 22b (#592) forward capture working as designed; today's auto-tri
 | ------- | -------- | --- | --- | ----------- | ------ |
 | map | 0.15.32 | 0.15.33 | `map@v0.15.33` | [24967042473](https://github.com/forwardimpact/monorepo/actions/runs/24967042473) | ✅ |
 | libskill | 5.1.2 | 5.1.3 | `libskill@v5.1.3` | [24967042628](https://github.com/forwardimpact/monorepo/actions/runs/24967042628) | ✅ |
-| libharness | 0.1.15 | 0.1.16 | `libharness@v0.1.16` | [24967043065](https://github.com/forwardimpact/monorepo/actions/runs/24967043065) | ✅ |
+| libmock | 0.1.15 | 0.1.16 | `libmock@v0.1.16` | [24967043065](https://github.com/forwardimpact/monorepo/actions/runs/24967043065) | ✅ |
 | libsyntheticprose | 0.1.14 | 0.1.15 | `libsyntheticprose@v0.1.15` | [24967043425](https://github.com/forwardimpact/monorepo/actions/runs/24967043425) | ✅ |
 | summit | 0.1.7 | 0.1.8 | `summit@v0.1.8` | [24967045251](https://github.com/forwardimpact/monorepo/actions/runs/24967045251) | ✅ |
 | pathway | 0.25.36 | 0.25.37 | `pathway@v0.25.37` | [24967045556](https://github.com/forwardimpact/monorepo/actions/runs/24967045556) | ✅ |

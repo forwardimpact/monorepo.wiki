@@ -89,7 +89,7 @@ Held: libmacos@v0.1.0 + outpost (EBADPLATFORM). Brew channel: 5/5 expected fail 
 | libeval | 0.1.26 | 0.1.27 | libeval@v0.1.27 | pre-1.0 patch |
 | libformat | 0.1.10 | 0.1.11 | libformat@v0.1.11 | pre-1.0 patch |
 | libgraph | 0.1.68 | 0.1.69 | libgraph@v0.1.69 | pre-1.0 patch |
-| libharness | 0.1.18 | 0.1.19 | libharness@v0.1.19 | pre-1.0 patch |
+| libmock | 0.1.18 | 0.1.19 | libmock@v0.1.19 | pre-1.0 patch |
 | libindex | 0.1.36 | 0.1.37 | libindex@v0.1.37 | pre-1.0 patch |
 | libmcp | 0.1.5 | 0.1.6 | libmcp@v0.1.6 | pre-1.0 patch |
 | libpolicy | 0.1.60 | 0.1.61 | libpolicy@v0.1.61 | pre-1.0 patch |

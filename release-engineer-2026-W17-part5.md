@@ -53,7 +53,7 @@ PR #529 pinned the SDK to exact `0.2.112` in `libraries/libeval/package.json` an
 | libeval | 0.1.21 | 0.1.22 | libeval@v0.1.22 | triggered |
 | libformat | 0.1.8 | 0.1.9 | libformat@v0.1.9 | triggered |
 | libgraph | 0.1.66 | 0.1.67 | libgraph@v0.1.67 | triggered |
-| libharness | 0.1.14 | 0.1.15 | libharness@v0.1.15 | triggered |
+| libmock | 0.1.14 | 0.1.15 | libmock@v0.1.15 | triggered |
 | libindex | 0.1.34 | 0.1.35 | libindex@v0.1.35 | triggered |
 | libmcp | 0.1.2 | 0.1.3 | libmcp@v0.1.3 | triggered |
 | libpolicy | 0.1.58 | 0.1.59 | libpolicy@v0.1.59 | triggered |
@@ -92,7 +92,7 @@ All pre-1.0 → patch bumps (libskill 5.1.1→5.1.2 and basecamp 2.12.5→2.12.6
 - **Feature**: libeval (#521 request-response primitives for orchestration)
 - **Fix**: libconfig (#513 GH_TOKEN preference), guide + libeval (#529 SDK pin to 0.2.112)
 - **Dep bumps**: guide/landmark/map/summit/libeval/libstorage/libterrain (#524 minor-and-patch group), libdoc (#525 marked 18.0.2, #526 @hono/node-server 2.0.0), libformat (#525 marked)
-- **Internal**: All 38 packages (#512 libharness consolidation — test script migration `bun run node --test` → `bun test`, devDependency bump)
+- **Internal**: All 38 packages (#512 libmock consolidation — test script migration `bun run node --test` → `bun test`, devDependency bump)
 
 ### Metrics
 

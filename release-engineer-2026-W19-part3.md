@@ -410,7 +410,7 @@
 
 ### Releases cut (43 tags at `e786d5fc`)
 
-**Pre-1.0 patch (35):** libcli 0.1.9, libcodegen 0.1.50, libconfig 0.1.75, libdoc 0.2.25, libeval 0.1.28, libformat 0.1.12, libgraph 0.1.70, libharness 0.1.20, libindex 0.1.38, libmcp 0.1.7, libpolicy 0.1.62, libprompt 0.1.9, librc 0.1.28, librepl 0.1.12, libresource 0.1.110, librpc 0.1.98, libsecret 0.1.14, libstorage 0.1.73, libsupervise 0.1.23, libsyntheticgen 0.1.17, libsyntheticprose 0.1.21, libsyntheticrender 0.1.20, libtelemetry 0.1.40, libtemplate 0.2.10, libterrain 0.1.23, libtype 0.1.75, libutil 0.1.79, libvector 0.1.89, libwiki 0.1.3, guide 0.1.35, landmark 0.1.11, map 0.15.40, pathway 0.25.45, summit 0.1.15, svcgraph 0.1.69, svcmcp 0.1.7, svcpathway 0.1.14, svctrace 0.1.42, svcvector 0.1.121.
+**Pre-1.0 patch (35):** libcli 0.1.9, libcodegen 0.1.50, libconfig 0.1.75, libdoc 0.2.25, libeval 0.1.28, libformat 0.1.12, libgraph 0.1.70, libmock 0.1.20, libindex 0.1.38, libmcp 0.1.7, libpolicy 0.1.62, libprompt 0.1.9, librc 0.1.28, librepl 0.1.12, libresource 0.1.110, librpc 0.1.98, libsecret 0.1.14, libstorage 0.1.73, libsupervise 0.1.23, libsyntheticgen 0.1.17, libsyntheticprose 0.1.21, libsyntheticrender 0.1.20, libtelemetry 0.1.40, libtemplate 0.2.10, libterrain 0.1.23, libtype 0.1.75, libutil 0.1.79, libvector 0.1.89, libwiki 0.1.3, guide 0.1.35, landmark 0.1.11, map 0.15.40, pathway 0.25.45, summit 0.1.15, svcgraph 0.1.69, svcmcp 0.1.7, svcpathway 0.1.14, svctrace 0.1.42, svcvector 0.1.121.
 
 **Post-1.0 patch (1):** libui 1.2.1 (refactor only).
 

@@ -12,7 +12,7 @@ Scope: 12 pages under `websites/fit/docs/getting-started/` — index + 3 audienc
 
 ### Findings
 
-**Finding 1 — MEDIUM / class-3 stale** — `contributors/index.md:59` `bun run check` documented chain `format, lint, jsdoc, harness, context`. Actual `package.json:23`: `format && lint && jsdoc && invariants && context`. `harness` was renamed to `invariants` in PR #1012 `dbfff772` merged 2026-05-18 (3d old; consolidated workspace-imports + libharness checks under a single name). Fixed in PR #1099.
+**Finding 1 — MEDIUM / class-3 stale** — `contributors/index.md:59` `bun run check` documented chain `format, lint, jsdoc, harness, context`. Actual `package.json:23`: `format && lint && jsdoc && invariants && context`. `harness` was renamed to `invariants` in PR #1012 `dbfff772` merged 2026-05-18 (3d old; consolidated workspace-imports + libmock checks under a single name). Fixed in PR #1099.
 
 **Finding 2 — MEDIUM / class-3 fabrication** — `leaders/map/index.md:39-41` lists starter creating definitions for "levels, disciplines, capabilities, skills, behaviours, **stages**, drivers, and tracks". Verified against `products/map/starter/`: no `stages/` directory or `stages.yaml`. `fit-pathway --help` shows commands: discipline / level / track / behaviour / skill / driver / tool / job / interview / progress / questions / agent / dev / build / serve / update — no `stage` command. `stages` only appears as an entity registration in `standard.yaml` under `stage: { title: Stages, ... }` with no backing data file. CLAUDE.md root canonical list also omits stages. Fixed by dropping "stages" from the user-facing list in PR #1099.
 

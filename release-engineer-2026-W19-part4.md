@@ -11,7 +11,7 @@
 
 **Domain state**:
 - Main CI **GREEN** at `9c14b4f1` (Quality + Security both success). Issue #789 (lint complexity blocker from run-60) **CLOSED** via PR #792 `bdc98aec` extract MCP body parser.
-- 24-package release wave already cut and tagged earlier 2026-05-06 at `7e6c9340` (the prior-run release-cut by another release-engineer invocation). Tags: guide@v0.1.37, landmark@v0.1.13, libcodegen@v0.1.51, libconfig@v0.1.76, libdoc@v0.2.26, libeval@v0.1.29, libgraph@v0.1.71, libharness@v0.1.21, libmcp@v0.1.9, librc@v0.1.29, libresource@v0.1.111, librpc@v0.1.99, libstorage@v0.1.74, libsupervise@v0.1.24, libtelemetry@v0.1.41, libterrain@v0.1.24, libutil@v0.1.80, libvector@v0.1.90, libxmr@v1.2.1, map@v0.15.42, pathway@v0.25.47, summit@v0.1.17, svcmcp@v0.1.10, svcvector@v0.1.122. No new package.json deltas since `7e6c9340`.
+- 24-package release wave already cut and tagged earlier 2026-05-06 at `7e6c9340` (the prior-run release-cut by another release-engineer invocation). Tags: guide@v0.1.37, landmark@v0.1.13, libcodegen@v0.1.51, libconfig@v0.1.76, libdoc@v0.2.26, libeval@v0.1.29, libgraph@v0.1.71, libmock@v0.1.21, libmcp@v0.1.9, librc@v0.1.29, libresource@v0.1.111, librpc@v0.1.99, libstorage@v0.1.74, libsupervise@v0.1.24, libtelemetry@v0.1.41, libterrain@v0.1.24, libutil@v0.1.80, libvector@v0.1.90, libxmr@v1.2.1, map@v0.15.42, pathway@v0.25.47, summit@v0.1.17, svcmcp@v0.1.10, svcvector@v0.1.122. No new package.json deltas since `7e6c9340`.
 - 6 non-dependabot PRs open (down from 17 surveyed in run-59). 10 carry-forwards merged earlier today: #779, #783, #784, #785, #786, #757, #756, #751, #750, #764. Plus #650 / #646 cleared.
 - 1 dependabot PR (#794 minor-and-patch group, 7 updates) — out of scope, kata-security-update.
 

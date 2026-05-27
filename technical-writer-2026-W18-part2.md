@@ -185,7 +185,7 @@ Post-review oldest: tied at **10 days** (`internals` + `llms-txt-and-seo`, both 
 - **CLAUDE.md gRPC products claim** "currently Guide" — only `products/guide/proto/` exists; no other product has a `proto/` dir or `@grpc` dependency. ✓
 - **CLAUDE.md npm package conventions** `npx fit-*` for external, `bunx fit-*` for internal, `just quickstart` includes codegen — verified against root justfile + per-product CLI shapes. ✓
 - **CONTRIBUTING.md library exemptions** `libskill`, `libui`, `libsecret`, `libtype` — all 4 exist under `libraries/`. ✓
-- **CONTRIBUTING.md library helpers** `libraries/libharness/src/index.js` exists; `package.json` name is `@forwardimpact/libharness`. ✓
+- **CONTRIBUTING.md library helpers** `libraries/libmock/src/index.js` exists; `package.json` name is `@forwardimpact/libmock`. ✓
 - **CONTRIBUTING.md services list** `graph/ mcp/ pathway/ trace/ vector/` — exact match to `services/` dir. ✓
 - **CONTRIBUTING.md security** `eslint.config.js` exists; `secret-scanning` job exists in `check-security.yml`; `just audit-vulnerabilities` target exists. ✓
 - **KATA.md workflow schedule table** — all 11 cron entries (5 PM × 3 shifts collapsed to 5 entries + Staff 3 + RE 3 + SE 1 + TW 1 + storyboard 1) decoded UTC→CEST and matched line-by-line to `.github/workflows/agent-*.yml` and `kata-*.yml`. Zero drift. ✓

@@ -367,7 +367,7 @@ to `design approved` (PR #480 merged); issue #459 self-closed.
 1. App-security OWASP scope: not all Top 10 items apply to gRPC. Resolution:
    front-load each audit with trust-boundary scoping pass.
 2. Libraries breadth (28): audit high-surface subset (libsecret, librc,
-   libstorage, librpc, libsupervise, libharness), document deferred libs.
+   libstorage, librpc, libsupervise, libmock), document deferred libs.
 3. Spec 0560 timing-safe comparison: plan must resolve `crypto.subtle.timingSafeEqual`
    availability in Deno — not a blocker to plan start, but a gate before
    plan approved.

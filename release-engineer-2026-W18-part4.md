@@ -26,7 +26,7 @@
 | libeval           | 0.1.25    | 0.1.26    | libeval@v0.1.26           | ✓   | n/a  |
 | libformat         | 0.1.9     | 0.1.10    | libformat@v0.1.10         | ✓   | n/a  |
 | libgraph          | 0.1.67    | 0.1.68    | libgraph@v0.1.68          | ✓   | n/a  |
-| libharness        | 0.1.17    | 0.1.18    | libharness@v0.1.18        | ✓   | n/a  |
+| libmock        | 0.1.17    | 0.1.18    | libmock@v0.1.18        | ✓   | n/a  |
 | libindex          | 0.1.35    | 0.1.36    | libindex@v0.1.36          | ✓   | n/a  |
 | libmcp            | 0.1.4     | 0.1.5     | libmcp@v0.1.5             | ✓   | n/a  |
 | libpolicy         | 0.1.59    | 0.1.60    | libpolicy@v0.1.60         | ✓   | n/a  |
@@ -137,7 +137,7 @@ Appended to `wiki/metrics/kata-release-cut/2026.csv`:
 
 | Package           | Previous  | New       | Tag                       | npm | Brew |
 | ----------------- | --------- | --------- | ------------------------- | --- | ---- |
-| libharness        | 0.1.16    | 0.1.17    | libharness@v0.1.17        | ✓   | n/a  |
+| libmock        | 0.1.16    | 0.1.17    | libmock@v0.1.17        | ✓   | n/a  |
 | libstorage        | 0.1.69    | 0.1.70    | libstorage@v0.1.70        | ✓   | n/a  |
 | libcodegen        | 0.1.46    | 0.1.47    | libcodegen@v0.1.47        | ✓   | n/a  |
 | libresource       | 0.1.106   | 0.1.107   | libresource@v0.1.107      | ✓   | n/a  |
@@ -191,7 +191,7 @@ XmR (2026-05-01 run-29):
 - `ci_status_green`: 1 — green entry, green exit
 - `open_prs_needing_rebase`: 0 — all 8 PRs CLEAN MERGEABLE
 - `formatting_regressions_fixed`: 0
-- `packages_with_unreleased_changes`: 10 — libharness libstorage libcodegen libresource libdoc libmcp libskill libsynthetic{gen,prose,render}
+- `packages_with_unreleased_changes`: 10 — libmock libstorage libcodegen libresource libdoc libmcp libskill libsynthetic{gen,prose,render}
 - `max_package_staleness_days`: 1 — libdoc oldest unreleased commit (cc33204f 2026-04-29)
 - `releases_cut`: 10 — all npm SUCCESS
 - `brew_publish_failures`: 0 — no products in scope

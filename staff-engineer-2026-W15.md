@@ -183,7 +183,7 @@ implementation:
 - Part 01: Layout check infrastructure (permissive mode)
 - Part 02: Codegen symlinks (librpc + libtype into src/)
 - Part 03: Services verification (no-op, pathway already conforms)
-- Part 04: libharness full restructure
+- Part 04: libmock full restructure
 - Part 05: Products (map, guide, basecamp, pathway)
 - Part 06: Libraries tier A (15 libraries with subpath exports, 79 keys)
 - Part 07: Libraries tier B (16 libraries without subpath exports)

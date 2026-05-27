@@ -354,7 +354,7 @@ Diff: 8 files +83/-98 net (6 entity commands shrunk, 76-line test added, 2 guide
 3. `bun install` + `bunx fit-codegen --all` (workspace symlink must exist before codegen scans `node_modules/@forwardimpact/*/proto/`).
 4. RPC bodies + sweep timer.
 5. Service tests (10 cases — includes origin TTL coverage for the new per-server timer).
-6. `createMockDiscussionClient` in libharness.
+6. `createMockDiscussionClient` in libmock.
 7. Widen `ResumeScheduler` store contract (`loadByCorrelation`, `listOpenRecesses`) + rewrite three libbridge tests.
 8. Delete `discussion-context.js` and `origin-index.js` from libbridge.
 9. ghbridge adapter + direct `HasOrigin`/`RecordOrigin` calls; `discussion` import aliased to `discussionPb` to avoid shadowing the `body.discussion` local in `#handleDiscussionCreated`/`#handleDiscussionComment`.
@@ -404,7 +404,7 @@ GetToken `oneof` token|LinkRequired|ReAuthRequired) → server.js → pkg/README
 mcp/index.js, `createClient(config.provider)` keeps source GitHub-free for
 SC#3) → server.js → pkg/README → 2 oauth tests (SC#2,3) → config docs +
 context:fix. Libraries: librpc, libconfig, libstorage, libindex, libtelemetry,
-libtype, libpreflight; libharness dev. No new third-party dependency.
+libtype, libpreflight; libmock dev. No new third-party dependency.
 
 ### Panel review (3-reviewer, 1 round)
 
