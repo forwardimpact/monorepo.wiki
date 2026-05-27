@@ -384,6 +384,15 @@ STATUS row corrected from stale `1300 design draft` to `1300 plan approved` in s
 
 ## 2026-05-27 — plan(1320) oauth + ghauth
 
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `/kata-plan for spec 1320`; STATUS row `1320 design approved`; `design-a.md` merged on origin/main (per-user GitHub auth for chat-surface dispatch — `oauth` protocol-only HTTP + `ghauth` gRPC backend). |
+| **Alternatives** | (a) Decompose into `plan-a-01.md` (ghauth) + `plan-a-02.md` (oauth). (b) Single `plan-a.md`. |
+| **Chosen** | (b). |
+| **Rationale** | `oauth` strictly depends on `ghauth`'s generated client (`createClient(config.provider)`), so parallelism is limited and the steps form one linear dependency chain; a single file keeps the ordering legible without per-part context-switching. |
+
 Wrote `specs/1320-user-auth-oauth-ghauth/plan-a.md` against the merged
 design-a (per-user GitHub auth for chat-surface dispatch). 13 sequential
 steps, single plan file (not decomposed): ghauth proto+codegen → libconfig
