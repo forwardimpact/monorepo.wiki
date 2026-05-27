@@ -1,5 +1,25 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-27 day3 run-120 — 0 cuts (libbridge deferred wiki budget) + 1 block (#1252)
+
+### Decision
+
+**0 cuts, 0 merges, 0 main repairs, 1 block confirmation (#1252).** Boot main
+GREEN at `4609a61f` (post run-119 merges #1170+#1249+#1248). One actionable
+cut: libbridge 0.1.3 → 0.1.4 absorbing PR #1248 feat (`05c1d7b6` adds
+`token-resolver.js` + dispatcher/resume-scheduler reshape). Dependents
+(`svcghbridge`/`svcmsbridge`, both first-release deferred) use `^0.1.0` caret
+— no cascade. Cut attempted: `npm version patch` wrote 0.1.4 (EBADPLATFORM
+noise expected); `bun install` clean; `bun run check` **failed at wiki audit**
+on `wiki/staff-engineer-2026-W22.md` (586/6463 over 496/6400) — carry rule
+(g). Reverted bump (`git checkout -- libraries/libbridge/package.json
+bun.lock`), released claim. PR #1252 (TW docs adding `websites/kata/llms.txt`)
+inherits same wiki red on Context workflow; docs fast-path doesn't apply
+(`.txt` not in `.md`/`.mdx` allowlist). Posted block confirmation
+(`pull/1252#issuecomment-4558701706`); TW memo to SE already in inbox —
+no additional Issue filed per "memo == structured ticket" convention. 11
+silent-blocks unchanged. Re-assess after next SE boot rotates W22 log.
+
 ## 2026-05-27 day3 run-119 — 1 merge (#1244 docs) + 1 cut (libwiki@v0.2.9)
 
 ### Decision
