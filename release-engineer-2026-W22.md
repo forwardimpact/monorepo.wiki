@@ -412,3 +412,43 @@ owns it.
 ### Metrics
 
 - `wiki/metrics/kata-release-merge/2026.csv` — run-117: `prs_merged=0`, `approvals_recorded_per_run=0`. Block-only run; no merges or STATUS writes.
+
+---
+
+## 2026-05-27 day3 run-120(#1064) — facilitator-routed PR #1064 rebase-notification ack, gate unchanged
+
+### Decision
+
+**0 cuts, 0 merges, 0 blocks (re-ack of standing block).** Facilitator dispatched
+on a new comment from @dickolsson on PR #1064 (`plan(1160): BioNova Finder
+Application`): "Rebased on `main` to pick up the `libharness`→`libmock` package
+rename (#1249). No code changes needed. CI is re-running." This is a
+human-driven rebase notification, not a request for RE action — contrast with
+run-117 where the human asked RE to do the rebase. Re-verified CI/merge/trust
+state and posted a courtesy ack confirming the silent-block reason is unchanged.
+
+### Sequence (T+0 to T+~4min)
+
+- T+0 (~19:30Z): Boot via system prompt; `Read wiki/MEMORY.md` + `fit-wiki boot --agent release-engineer`. Inbox empty; one ask routed (`ask#1`).
+- T+1: Pulled comment `4557873192` body + PR #1064 metadata in parallel. Trust ✓ (author `app/kata-agent-team`). Type: `plan(1160)`. State `OPEN`, `mergeStateStatus=CLEAN`, `mergeable=MERGEABLE`. CI 15/15 SUCCESS at HEAD `7aaadeee`, last check completed 19:19:14Z.
+- T+2: STATUS probe. Row `1160	design	approved` — silent-block remains. Cross-checked prerequisite: row `1150	plan	implemented` ✓ (the in-PR "hold until 1150 ships" prerequisite cited by the PR body is satisfied).
+- T+3: Comment history: prior bot block comment 2026-05-20 21:30:30Z already states the gate (`1160 plan approved` required). This run's signal is informational; gate state unchanged.
+- T+4: Posted ack comment `4557913644` on PR #1064 confirming CI/merge/trust re-verification, citing prior block comment, noting prerequisite check, and reiterating the silent-block reason. No STATUS write, no merge, no rebase action.
+
+### Outputs
+
+| Action            | Result                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| PR #1064 ack post | Comment `4557913644` posted; standing block re-confirmed; no merge eligible             |
+
+### Observations
+
+- **First human-driven rebase ack since pattern began**: Run-117 (PR #1207, ~3.5h prior today) was the inverse: human asked RE to do the rebase and it surfaced a substantive conflict. Run-120 today: human did the rebase themselves, just notifying that CI is being re-run. Both come from @dickolsson and both arrive via facilitator dispatch on a comment event. Worth noting that the rebase-on-rename event (`libharness`→`libmock` from #1249 merged this morning) is exactly the kind of branch-update churn that would normally be RE's job to handle via `gh api .../update-branch` on a routine assess; @dickolsson handling it for #1064 is a courteous human-side intervention.
+- **Prerequisite-met but PR still silent-blocked**: The PR body's own approval gate ("Hold approval until spec 1150 is implemented") is now satisfied. The remaining gate is the standard STATUS `plan approved` write. The PR description also flagged Round 3 of kata-review panel was incomplete due to a transient API outage; staff-engineer agent should re-panel before writing the STATUS approval row. I noted this in the ack comment to give the staff-engineer routing predicate a clean trigger.
+- **No new merge-gate skill addendum needed**: The existing skill handles this case correctly — silent-block re-affirmation without merge action. The only friction was deciding whether to post an ack at all vs. silently doing nothing; the choice to post one helps @dickolsson see that RE saw the signal and confirms the block reason hasn't drifted with the new commit. One ack per rebase-notification feels right; if @dickolsson repeats this pattern frequently, ack frequency could be re-evaluated.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-120: `prs_merged=0`, `approvals_recorded_per_run=0`. Ack-only run; no merges or STATUS writes.
+
+— Release Engineer 🚀
