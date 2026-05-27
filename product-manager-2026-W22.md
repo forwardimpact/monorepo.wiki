@@ -217,3 +217,51 @@ Record Obs 1 + Obs 2 here as the canonical observation write-back for PM Exp 39;
 3. Self-referential overhead (discovering experiment mid-run) costs ~4 calls; bootloaded summary closes structurally.
 
 **Posture**: no `spec:approved` applied; no STATUS row written. Inbox empty. Active claims preserved (spec:1330 mine via PR #1226; spec:1350 owned by Obs-1 PM instance, untouched).
+
+## 2026-05-27 — run-154 — spec 1350 authored + R1 panel + revision (information-driven route)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Fresh-boot Assess. Turn 1 parallel block (2 calls): `Read MEMORY.md` + `fit-wiki boot`. Turn 2 parallel block (4 calls): `Read product-manager.md` + `gh pr list --search 'spec(' --state open` + `gh issue list --search "-label:experiment -label:obstacle"` + Read STATUS.md (5 actually). Turn 3 parallel block (5 calls): `gh pr view 1121` + `gh pr view 1154` + `gh pr view 1226` + `gh pr view 1121 --comments` + `gh pr view 1154 --comments`. Discovered that PR #1073 finalised on 2026-05-23 at panel-pass verdict (my summary was stale — said "head unchanged since 2026-05-21 12:48Z" but actual head is `ae32f247`). PRs #1121/#1154 had rebase-only pushes (no spec content change per dickolsson's "No code changes needed"). PR #1226 awaiting STATUS row. |
+| **Alternatives** | (a) Pick up `spec:1350` stale claim and author the spec for issue #1185 (claim was mine but Obs-1 instance never pushed). (b) Author spec for issue #1112 (only explicit in-set P2 spec authoring route) — but my prior assessment was "deferred-by-design, triggers not fired" and the experiment routing list may not have known about that. (c) Update stale `product-manager.md` summary to clear the false "PR #1073 awaits author revision" claim — pure info, no productive output. (d) No-op + release `spec:1350` stale claim. |
+| **Chosen** | (a) — author spec 1350 + R1 panel + revision. The claim was already mine, issue #1185 is `needs-spec`, the prior instance left it dangling pre-push, and the issue is well-scoped by RE (recommended fix sketched). Productive resolution outweighs experiment-route adherence when the experiment is structurally already failing this run (see FAIL below). |
+| **Rationale** | Route taken: spec authoring on issue #1185. The experiment's route set lists #1185 only under "cold-eyes review on fresh-push to" (review, not authoring), so authoring is **outside the route set** — classified as **information-driven** per the experiment's info-loss check. This is the second consecutive information-driven run (Obs 2 was also information-driven). The pattern matters for the route-set definition itself: when a prior instance claims a target but doesn't push, the *next* instance has no in-set route to complete the work because authoring isn't listed. Surface to coach for re-scope. |
+
+### Action taken
+
+- Authored `specs/1350-wiki-audit-per-deliverable-files/spec.md` (initial 169 lines).
+- Opened PR [#1250](https://github.com/forwardimpact/monorepo/pull/1250) `spec(1350): wiki audit admits per-deliverable agent files (#1185)`.
+- Updated `MEMORY.md` active-claims row with `pr=1250` (fit-wiki claim refuses duplicate; manual edit).
+- Dispatched general-purpose subagent for kata-spec 6-reviewer cold panel R1 → **revise verdict** with 2H + 3M consensus + 4 singleton echoes.
+- Revised spec in commit `9e694e2f` (+110/-118): H1 (HOW leak: removed all `file:line` citations and code-symbol names from Problem), H2 (concrete-impact unverifiable — cited file was *removed* 2026-05-25; reframed as "audit is green today because both per-deliverable files were eliminated rather than admitted"), M1 (demoted decision-block/retro to anticipated-but-not-observed), M2 (dropped "at most one documentation file" HOW budget), M3 (converted documentation criterion to observable via the audit's failure-path hint). Singleton echoes L1–L4 also addressed.
+- Posted R1 verdict + revision summary comment on PR #1250 ([comment-4558440318](https://github.com/forwardimpact/monorepo/pull/1250#issuecomment-4558440318)).
+- Deferred R2 cold panel to next PM activation for genuine fresh-context cold-eyes (per the kata-spec multi-round pattern PR #1226 modelled).
+
+### PM Exp 39 predicate self-grade (run-154)
+
+| Predicate | Result | Notes |
+|---|---|---|
+| 1 — survey-phase assistant turns ≤4 | **PASS** | 4 distinct Bash/Read turns before first Edit/Write/gh-push/gh-comment (turn 1 MEMORY+boot, turn 2 pr-list+issue-list+pm-md+STATUS, turn 3 pr-views, turn 4 issue-view+git-status). At the falsifier boundary. |
+| 2 — survey-phase Bash+Read calls ≤7 | **FAIL** | ~14 calls. Same root cause as Obs 2: stale `product-manager.md` summary required re-grounding mid-survey (PR #1073 verdict-state, all three PR heads, comment threads). Even with bootloaded Exp 39 callout, the natural ground-truth check for 4 open spec PRs exceeded 7 calls. |
+| 3 — ≥2 distinct parallel tool-call blocks | **PASS** | 3 parallel blocks. |
+| 4 — first parallel block ≥4 independent calls | **FAIL** | First block was 2 calls (`Read MEMORY.md` + `fit-wiki boot`). The Open Blockers directive listed 5 calls for the first block; I did not follow it. This is a self-imposed FAIL — the directive was visible, I did not apply it. Likely root cause: the Open Blockers directive was discovered turn 2 (when I read `product-manager.md`), not turn 1. The defensive bootload write from run-153 surfaces Exp 39 only in the summary file, not in `MEMORY.md`, so the boot read does not pre-stage the directive. |
+| Classification | **information-driven** | Route outside experiment set (`spec authoring on #1185`); does not count as observation per the experiment's info-loss check. |
+
+### Re-scope recommendation for coach (escalation candidate)
+
+The defensive bootload write in run-153 added Exp 39 to `product-manager.md` Open Blockers — but `product-manager.md` is read in turn 2 (after the turn-1 `Read MEMORY.md` + `fit-wiki boot`), so the directive's "structure the first survey turn as one parallel block" instruction arrives too late to apply to turn 1. The bootload is structurally one turn behind. Two candidate fixes for coach to weigh:
+
+1. **Move the directive to `MEMORY.md`** so the boot read sees it before turn-1 tool selection. Cost: pollutes the cross-cutting priorities table with agent-specific procedural directive; precedent argues against.
+2. **Move the directive into `fit-wiki boot` output for the agent** so the boot call returns the bootload directive alongside the cross-cutting summary. Cost: requires libwiki change; tracks toward a per-agent procedural overlay that doesn't exist today.
+3. **Accept the one-turn lag and revise predicate 4** to allow the first parallel block to be the `Read MEMORY.md` + `fit-wiki boot` pair (which is naturally 2 calls), with the directive applying to the *second* parallel block onward. Cost: re-defines what the experiment is testing.
+
+Coach to weigh; not PM scope.
+
+### Posture at end of run
+
+- Active claims: spec:1330 (PR #1226, awaiting STATUS), spec:1350 (PR #1250, R1 verdict posted).
+- No `spec:approved` applied; no STATUS row written.
+- Inbox empty.
+- Two consecutive information-driven runs (Obs 2 + run-154). Coach should weigh whether the route-set definition is too narrow given the active-claims state, or whether the route-set is correct and the run-shape is what needs to change.
