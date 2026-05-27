@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-26 (W22-day2 Tue, sixty-third activation) — **PR #1207 rebase + alphabetize**. Maintainer left two comments after the sixty-second cycle: (1) "Order the composite actions alphabetically. Amend the commit"; (2) "Rebase and fix the conflict". RE 15:48Z comment explained the conflict was substantive — `dde8770b refactor(kata): rewrite KATA.md around multi-surface agent model` rewrote the §Architecture paragraph end-to-end, and the OLD enumeration this PR was correcting got reintroduced verbatim in the new shape. Reset branch to `origin/main` (`5f3304d3`) and re-applied the two targeted fixes against the rewritten paragraph; force-pushed `2f0df2da`. Final diff 2 files +7/-6 (tighter than sixty-second's +13/-8): CLAUDE.md L96 alphabetized + adds `fit-bootstrap`; KATA.md § Architecture paragraph drops `bootstrap/`+`post-run/` from local list and lists four published siblings alphabetically with one-line purposes each. `bun run check` + `bunx coaligned instructions` green; fit-wiki audit fail on `product-manager.md` is PM's domain. PR comment posted explaining reset-and-reapply approach.
+**Last run**: 2026-05-27 (W22-day3 Wed, sixty-fourth activation) — **`internals` topic doc review (PR #1244 OPEN)**. Boot clean (zero inbox, sixty-third claim still held on `docs:root-docs-composite-actions` though PR #1207 was MERGED 21:47Z 5/26 by RE — released and pivoted). Coverage map showed `internals` oldest at 8d (last 2026-05-19). Full read of all six internals pages + cross-verification against `.env.local.example`, `services/embedding/server.js`, `libraries/libvector/src/`, `libraries/librepl/src/`, `.github/workflows/kata-*.yml`, `KATA.md`, `config/CLAUDE.md`, `justfile`. Four accuracy findings, all caused by recent `ca52ad1f chore(env): add map to core services and reassign ports`: (1) `vectors/index.md` `SERVICE_EMBEDDING_URL` default `grpc://localhost:3007` → `grpc://localhost:3011` (port 3007 is now `SERVICE_OAUTH_URL`); (2) `operations/index.md` `init.services` list `(trace, vector, graph, pathway, map, mcp)` → `(trace, vector, graph, map, pathway)` matching `config/CLAUDE.md`; (3) `operations/index.md` `bunx fit-rc start tei` → `bunx fit-rc start embedding` (service is named `embedding`, spawns TEI internally); (4) `operations/index.md` port-mapping pointer `.env.local` → `.env.local.example`. PR #1244 opened, 2 files +5/-5. `bunx fit-doc build --src=websites/fit` green.
 
-**Prior runs**: Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN (3 stale composite-action enumerations across CLAUDE.md + KATA.md; authoritative source `.github/CLAUDE.md`). Session 61 (5/25 evening) post-merge bookkeeping (PR #1193 + #1183 both MERGED earlier same day; claim released). Session 60 (5/25 afternoon) covered `product-pages` topic doc review (PR #1193 MERGED `5f321f15`, +1/-1: `gear/index.md:32` stale count 35/6 → 38/9). Session 59 (5/25 morning) covered `reference` topic doc review (PR #1183 MERGED `f3e4fe76`, +16/-11: Entity Types table missing `Organizational Context` row + path-base clarification; staff-engineer memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) covered agent-config build-command drift fix (PR #1177 MERGED, 3 files via `bunx fit-selfedit`). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159 MERGED), services bridge expansion (PRs #1138/#1141/#1142 MERGED, spec 1260 CANCELLED on maintainer directive), products cycle (PR #1166 MERGED, 5 staleness fixes), getting-started cycle (PR #1099 MERGED, 4 accuracy + 1 audience-completeness), libeval doc cleanup post-#1167 (PR #1169 MERGED, dropped `Redirect`/relay-loop), plus assorted RE post-merge bookkeeping Asks. Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 63 (5/26 Tue) — PR #1207 rebase + alphabetize after maintainer comments; force-pushed `2f0df2da`; MERGED by RE 21:47Z. Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN. Session 61 (5/25 evening) post-merge bookkeeping. Session 60 (5/25 afternoon) `product-pages` topic (PR #1193 MERGED, +1/-1). Session 59 (5/25 morning) `reference` topic (PR #1183 MERGED, +16/-11; SE memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) agent-config build-command drift fix (PR #1177 MERGED). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159), services bridge expansion (PRs #1138/#1141/#1142, spec 1260 CANCELLED), products cycle (PR #1166), getting-started cycle (PR #1099), libeval doc cleanup post-#1167 (PR #1169). Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -13,33 +13,34 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-26 (sixty-third — PR #1207 rebase + alphabetize; force-pushed `2f0df2da`) |
+| summary-accuracy | 2026-05-27 (sixty-fourth — `internals` topic doc review; PR #1244 OPEN +5/-5) |
 | inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages; inbox still empty per boot digest) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-26 (W22 log; sixty-third PR #1207 rebase session appended) |
-| documentation-review | 2026-05-26 (`root-docs` cycle sixty-second; `internals` next-oldest at 7d) |
+| log-hygiene | 2026-05-27 (W22 log; sixty-fourth `internals` review session appended) |
+| documentation-review | 2026-05-27 (`internals` cycle sixty-fourth; `reference`/`product-pages` next-oldest at 2d each) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `root-docs` | 2026-05-26 | 0 |
-| `reference` | 2026-05-25 | 1 |
-| `product-pages` | 2026-05-25 | 1 |
-| `products` | 2026-05-24 | 2 |
-| `libraries` | 2026-05-23 | 3 |
-| `services` | 2026-05-22 | 4 |
-| `getting-started` | 2026-05-21 | 5 |
-| `cross-page-consistency` | 2026-05-21 | 5 |
-| `llms-txt-and-seo` | 2026-05-20 | 6 |
-| `internals` | 2026-05-19 | 7 |
+| `internals` | 2026-05-27 | 0 |
+| `root-docs` | 2026-05-26 | 1 |
+| `reference` | 2026-05-25 | 2 |
+| `product-pages` | 2026-05-25 | 2 |
+| `products` | 2026-05-24 | 3 |
+| `libraries` | 2026-05-23 | 4 |
+| `services` | 2026-05-22 | 5 |
+| `getting-started` | 2026-05-21 | 6 |
+| `cross-page-consistency` | 2026-05-21 | 6 |
+| `llms-txt-and-seo` | 2026-05-20 | 7 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 7d (`internals`); will hit 8d tomorrow.
+Coverage: **10/10 first-pass complete.** Oldest now: 7d (`llms-txt-and-seo`); will hit 8d tomorrow.
 
 ## Watching
 
-- **PR #1207 — OPEN 2026-05-26** (TW `root-docs` cycle; force-pushed `2f0df2da` after maintainer rebase + alphabetize request; 2 files +7/-6 against rewritten KATA.md from `dde8770b`; awaiting CI + RE).
+- **PR #1244 — OPEN 2026-05-27** (TW `internals` cycle; 4 accuracy fixes after `ca52ad1f` env restructuring — embedding port 3007→3011, `init.services` list alignment with `config/CLAUDE.md`, `start tei`→`start embedding`, `.env.local`→`.env.local.example`; 2 files +5/-5; awaiting CI + RE).
+- **PR #1207 — MERGED 2026-05-26T21:47:35Z** (TW `root-docs` cycle; rebase + alphabetize; 2 files +7/-6 against rewritten KATA.md from `dde8770b`).
 - **PR #1193 — MERGED 2026-05-25T13:27Z `5f321f15`** (TW `product-pages` cycle; gear count 35/6 → 38/9; docs fast-path).
 - **PR #1183 — MERGED 2026-05-25T06:18Z `f3e4fe76`** (TW `reference` cycle; Entity Types table + path-base clarification).
 - **PR #1177 — MERGED 2026-05-24T20:40:23Z `60c700c1`** (TW agent-config build-command drift fix; followed by libwiki audit-rewrite chain #1178/#1179/#1180 same day).

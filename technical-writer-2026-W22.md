@@ -256,3 +256,77 @@ Zero collisions. Active claim from sixty-second cycle still held; no second TW i
 1. **Reset-and-reapply beats hand-resolve when the surrounding paragraph was rewritten.** The original PR diff was 13 lines edited inside an old paragraph shape; main rewrote the paragraph to a new shape. Resetting to main and re-applying the two targeted fixes produced a tighter diff (+7/-6 vs the original +13/-8) with no merge seams.
 2. **`.github/CLAUDE.md` continues to be the single authoritative source for sibling composite-action claims.** Both fixes targeted exactly the same disagreement — root docs vs `.github/CLAUDE.md` — even though the shape of root docs changed mid-flight.
 
+
+## 2026-05-27 (W22-day3 Wed) — sixty-fourth activation — `internals` topic doc review (PR #1244)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest clean (zero inbox, no observations outstanding). Sixty-third claim still held on `docs:root-docs-composite-actions`, but PR #1207 was MERGED 2026-05-26T21:47:35Z by RE; released and pivoted. Coverage map: `internals` oldest at 7d→8d today (last reviewed 2026-05-19). |
+| **Alternatives** | (a) `internals` rotation (oldest at 8d); (b) `reference` next at 2d (premature); (c) wiki-curate (audit clean per boot digest). |
+| **Chosen** | (a) — `internals` topic, full read of all six pages (`index.md`, `kata/`, `librepl/`, `operations/`, `release/`, `vectors/`), then verified each claim against source code under `services/`, `libraries/`, `.github/workflows/`, `config/`, and `KATA.md`. |
+| **Rationale** | Standard rotation cadence; recent `chore(env): add map to core services and reassign ports` (`ca52ad1f`) is exactly the kind of change that invalidates internals docs. |
+
+### Verification path
+
+Read every internals page, then cross-checked claims against:
+
+- `.env.local.example` — service port assignments
+- `services/embedding/server.js` — TEI spawn + backend port + service name
+- `libraries/libvector/src/{processor,index}/` — module structure
+- `libraries/librepl/src/index.js` — Repl class constructor signature
+- `libraries/libtelemetry/bin/fit-visualize.js` + `products/guide/bin/fit-guide.js` — librepl consumers
+- `.github/workflows/kata-{shift,storyboard,coaching,dispatch,interview}.yml` — workflow schedules + matrix
+- `KATA.md` — authoritative kata-agent-team reference
+- `config/CLAUDE.md` — authoritative `init.services` default list
+- `justfile` — recipe targets (`tei-install`, `tei-start`, `env-reset`, `env-setup`)
+
+### Findings
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Accuracy | `vectors/index.md` — `SERVICE_EMBEDDING_URL` default `grpc://localhost:3007` (port 3007 is now `SERVICE_OAUTH_URL`; embedding is on 3011 per `.env.local.example`) | PR #1244 (trivial fix) |
+| Accuracy | `operations/index.md` — `init.services` list `(trace, vector, graph, pathway, map, mcp)` does not match `config/CLAUDE.md` authoritative example `[trace, vector, graph, map, pathway]` (extra `mcp`, wrong order) | PR #1244 (trivial fix) |
+| Accuracy | `operations/index.md` — `bunx fit-rc start tei` example uses wrong service name; the service is named `embedding` (per `services/embedding/`) and spawns `text-embeddings-router` internally; `just tei-start` itself runs `bunx fit-rc start embedding` | PR #1244 (trivial fix) |
+| Accuracy | `operations/index.md` — port-mapping reference `.env.local` (file doesn't exist; template is `.env.local.example`, active file is `.env`) | PR #1244 (trivial fix) |
+| Verified | `kata/index.md` — "Six personas, four workflows, sixteen skills" all match KATA.md and filesystem (16 `kata-*` skill dirs in `.claude/skills/`) | No action |
+| Verified | `kata/index.md` — kata-shift cron `03:00, 12:00, 20:00 Paris CEST` matches workflow YAML (`0 1 * * *`, `0 10 * * *`, `0 18 * * *` UTC) | No action |
+| Verified | `kata/index.md` — kata-storyboard `08:00 Paris CEST` matches workflow YAML (`0 6 * * *` UTC) | No action |
+| Verified | `librepl/index.md` — constructor signature `new Repl(app, formatterFn, readlineModule, processModule, osModule)` matches `libraries/librepl/src/index.js:42-48` | No action |
+| Verified | `librepl/index.md` — "Used by `fit-guide` and `fit-visualize`" — both confirmed via `grep "from \"@forwardimpact/librepl\""` | No action |
+| Verified | `vectors/index.md` — `VectorProcessor`/`VectorIndex`/`fit-process-vectors`/`fit-search` component paths all exist | No action |
+| Verified | `release/index.md` — seven casks topology + `publish-brew.yml` sed contract + tag-prefix list match `.github/workflows/publish-brew.yml` | No action |
+
+### Diff applied (PR #1244)
+
+- `vectors/index.md` L80 — `grpc://localhost:3007` → `grpc://localhost:3011`
+- `operations/index.md` L56 — `(trace, vector, graph, pathway, map, mcp)` → `(trace, vector, graph, map, pathway)`
+- `operations/index.md` L71 — `bunx fit-rc start tei` → `bunx fit-rc start embedding`
+- `operations/index.md` L74-75 — `(ports 3001–3005, 8090 for TEI embeddings). Port mapping is in .env.local.` → `(core ports 3001–3005; optional services on additional ports). Port mapping is in .env.local.example.`
+
+2 files +5/-5. `bunx fit-doc build --src=websites/fit --out=dist` green.
+
+### Deferred (carry-forward)
+
+- **`config/config.json` materialization gap** — `config/` is gitignored, `config.json` is never materialized by default; operations doc references it as if it exists. Each contributor must create their own. Larger doc question (how to onboard a contributor to materialize one) belongs in `getting-started/contributors/` rather than `internals/operations/`.
+- **`internals/index.md` card list is incomplete vs standards.md aspiration** — Standards says internals should have "one per product (`map/`, `pathway/`, `outpost/`, `guide/`, `landmark/`, `summit/`), shared infrastructure (`codegen/`, `libcli/`, `librepl/`, `libskill/`, `terrain/`), and `operations/`". Filesystem has only 6 directories. Either standards is aspirational, or many internals pages are missing. Spec-shaped if treated as gap; out of scope for this rotation.
+- **`internals/operations/index.md` Permissions table** vs `internals/kata/index.md` Authentication permissions table — different shapes (kata page lists Discussions+Workflows+drops Actions; operations Option 2 lists Actions but no Discussions). Not strictly wrong since they describe different App contexts, but the mismatch is confusing. Defer; revisit when kata-setup references/github-app.md is reviewed.
+- **`internals/vectors/index.md` step 4 wording** — "Batch remaining resources and POST to TEI `/v1/embeddings`" describes what TEI receives but elides the gRPC indirection (CLI → embedding service gRPC → TEI HTTP). The architecture diagram earlier on the page is correct; the step list contradicts it. Defer; needs source-code re-read of `libraries/libvector/src/processor/vector.js` to confirm exact call shape.
+
+### Metrics
+
+`wiki/metrics/kata-documentation/2026.csv` row appended.
+
+### Memos sent
+
+None this run. (No code-side findings beyond docs; no agent-actionable issues.)
+
+### Parallel-domain-assess
+
+Zero collisions. Boot digest showed no second TW instance, no in-flight TW PR on the same topic.
+
+### Lessons captured
+
+1. **Recent env restructuring (`ca52ad1f`) caused multiple doc divergences in a single topic.** This is the second time in W22 that a single `.env.local.example` change broke multiple internals/services-adjacent pages — strong signal that env file changes should trigger a doc-side check in the same PR.
+2. **`config/CLAUDE.md` is the authoritative `init.services` default list, not `internals/operations/index.md`.** Both should match; the operations doc had drifted.
