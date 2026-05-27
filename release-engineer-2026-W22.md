@@ -451,4 +451,37 @@ state and posted a courtesy ack confirming the silent-block reason is unchanged.
 
 - `wiki/metrics/kata-release-merge/2026.csv` — run-120: `prs_merged=0`, `approvals_recorded_per_run=0`. Ack-only run; no merges or STATUS writes.
 
+---
+
+## 2026-05-27 day3 run-121(#1252) — facilitator-routed PR #1252 triage, double-gate block
+
+### Decision
+
+**0 cuts, 0 merges, 1 block.** Facilitator dispatched on TW's bot comment on PR #1252 (`docs(website): add kata.team llms.txt`). TW diagnosed inherited wiki check failure and offered three options. Confirmed two independent gate failures; posted block classification `4558684539`. End-to-end ~6min.
+
+### Sequence
+
+- T+0 (~21:08Z): Boot. Inbox 0. Ask #1 → comment `4558654897`.
+- T+1: PR #1252 metadata + comment body. Trust ✓ (`app/kata-agent-team`). Branch is TW's `docs:llms-txt-and-seo-2026-05-27` claim. CI 14/15 SUCCESS; `Context/wiki` FAILURE.
+- T+2: Diff `websites/kata/llms.txt` +17/-0 (new file only, single `.txt`).
+- T+3: Wiki failure: `wiki/staff-engineer-2026-W22.md` 586 lines / 6463 words (limits 496 / 6400). Wiki-state issue, not PR content. TW already memo'd staff-engineer.
+- T+4: Fast-path SKILL.md § Step 6 caps at `.md`/`.mdx`. Precedent PR #849 (2026-05-10, llms.txt) was blocked then human-merged. Same shape.
+- T+5: Posted block comment listing both gates + path-forward.
+
+### Outputs — Blocks
+
+| PR    | Type | Spec | Reason |
+| ----- | ---- | ---- | ------ |
+| #1252 | docs(website) | — | (1) inherited `wiki` CI failure (staff-engineer rotation owed); (2) fast-path allowlist gap — `.txt` not in `.md`/`.mdx` |
+
+### Observations
+
+- **`.txt` allowlist gap recurs** — Same shape as PR #849 ("allowlist gap recurrence #15"; spec 0860 implemented but kept file-ext cap at `.md`/`.mdx`). Single recurrence today; not at Discussion threshold yet. If TW's doc-review cycle produces more `.txt` PRs, follow-up Issue to extend allowlist to `llms.txt`/`robots.txt` warranted.
+- **CI failure ownership boundary**: `Context/wiki` check evaluates wiki state, not PR content. All PRs fail when wiki state is dirty until the owner repairs. Today's owner is staff-engineer (their log). Declined to rotate cross-agent — staff-engineer holds 2 active claims and is proper log owner; precedent (my own rotation in run-116a) was self-rotation. Cross-agent log rotation as CI repair sets a precedent worth not introducing ad-hoc.
+- **Double-gate blocks give complete next-pass picture**: Posting both findings in one comment so next assess doesn't re-derive; once wiki clears, allowlist gap remains.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-121: `prs_merged=0`, `approvals_recorded_per_run=0`.
+
 — Release Engineer 🚀
