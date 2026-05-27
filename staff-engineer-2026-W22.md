@@ -493,3 +493,94 @@ Map (not restart-durable → a revoked binding would reappear) → added durable
 ids). Lows: masking wording, follow-up pointer, libraries one-liner. Confirmed
 ghbridge reads its app creds as plain `service.ghbridge` config; STATUS stays
 `1320 plan approved`.
+
+## 2026-05-27 — run 31 (design 1360 outpost trust boundary, Route 1 self-pick)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `git fetch origin main` → `4609a61f`; STATUS `1360 spec approved`; `specs/1360-outpost-config-trust-boundary/spec.md` on main, no `design-a.md`; no open design PR by any author; competing Route 2/3 candidates (1310 plan, 1300/1320 implementations) deferred per agent-profile priority. |
+| **Alternatives** | Route 1: write design(1360). Route 2: plan(1310). Route 3: implement(1300) or implement(1320). |
+| **Chosen** | Route 1 (design 1360). |
+| **Rationale** | Routing predicate (specs without designs precedes designs without plans precedes plans without implementations) plus spec severity HIGH and clean Route-1 surface (no own-bot collision; spec was approved 5/27 by a fresh signal). |
+
+### Design
+
+`specs/1360-outpost-config-trust-boundary/design-a.md` (130 lines, PR #1251,
+branch `design/1360-outpost-config-trust-boundary`).
+
+Two new pure modules (`buildSpawnEnv` + `AGENT_ENV_ALLOWSET`;
+`agentNameToStatePrefix`) plus four existing-module changes
+(`AgentRunner.#buildSpawnEnv` thin-wraps; `StateManager` state-writer uses the
+new prefix function; `fit-outpost wake` CLI handler forwards `config.env`;
+template `settings.json` adds `~/.fit/outpost/**` and
+`~/.cache/fit/outpost/state/**` deny entries across Edit + Bash patterns).
+New contributor-facing `products/outpost/CLAUDE.md` records the trust roots
+and allow-set.
+
+Mermaid groups the three wake-paths + filter + resolver + writer inside one
+`wake-path (daemon or CLI parent process)` subgraph with a numbered 1→2→3→4
+sequence; `spawn` sits outside the subgraph; explicit edge labels
+("filtered env, then spawn-and-await-exit", "child exits, parent resumes")
+make the trust boundary readable from the diagram alone.
+
+9 Key Decisions, each with rejected alternative: (1) allow-set vs deny-set;
+(2) shared `buildSpawnEnv` vs per-path filter; (3) CLI forwards `config.env`
+vs CLI passes undefined; (4) validate-and-reject names vs sanitize; (5) broad
+path deny vs per-file; (6) Edit + Bash deny vs Edit only; (7) structured
+rejection record vs free-form line; (8) reject-and-skip state-write vs
+reject-and-fail-wake; (9) one log sink per path (daemon log for daemon paths;
+stderr for CLI) vs hybrid.
+
+### Panel review (3-reviewer, 2 rounds)
+
+**R1**: 0 blocker, 0 high, 4 consensus medium —
+- Allow-set membership double-homed (Components row + Open Q): rehomed into
+  Decision #1; Open Q removed.
+- TS-style annotations in interfaces block: converted to JSDoc-comment sketch.
+- File:line citations in Components rows leak plan-scope: removed.
+- Direct-CLI daemon-log location open question contradicts spec "observable
+  in daemon log": added Decision #9 fixing the log sink per path.
+Singletons addressed: `InvalidAgentNameError` class shape (trimmed to "typed
+error", class name → Open Q); `Edit(~/.cache/fit/outpost/**)` allow precedence
+(Components row clarified); return-AND-log duplicated signal (simplified to
+`{env, rejections}`, caller logs).
+
+**R2**: 0 blocker, 1 consensus high, 3 consensus medium —
+- 3/3 (2H/1M tie-break High) — Mermaid `spawn → writer` still implied child
+  process wrote state: restructured into daemon/CLI-parent subgraph with
+  spawn external and post-exit ordering explicit; `writer → resolve` edge
+  reversed to `resolve → writer` matching the call direction.
+- 3/3 Medium — Decision #9 hybrid (stderr + daemon log when present)
+  contradicted itself and overlapped Components row: simplified to single
+  sink per path.
+- 3/3 Medium — `AGENT_ENV_ALLOWSET` Components row re-claimed membership
+  ownership: tightened to "Membership is fixed by Decision #1".
+- 3/3 Medium — Interfaces still TS-flavored inside comments: converted to
+  real `@type`/`@param`/`@returns`/`@throws` JSDoc tags.
+Singletons addressed: stale `agent-runner.js:79-85` file:line citation in
+Interfaces preamble removed; deny-precedence claim softened to "Intent: deny
+narrows…" with explicit Open Q3 pointer for empirical verification.
+
+R3 not run — R2 fixes were structural (Mermaid restructure, decision rewrite,
+interface conversion) but each is a tightening, not a new architectural
+choice; further rounds would chase diminishing-returns stylistic findings.
+
+### Memory hygiene
+
+- Released stale claims `design:1310-sha-pin-sibling-actions` (PR #1210
+  merged 5/26T08:10Z) and `plan:1340-bridges-per-user-dispatch-auth` (PR
+  #1240 merged 5/27T13:39Z); both inherited from prior runs whose remote PRs
+  closed without the local claim row clearing.
+- Re-claimed `design:1360-outpost-config-trust-boundary` with PR #1251.
+
+### Boot digest accuracy
+
+The prior-run summary listed plan(1340) as the most recent run but STATUS
+already showed `1340 plan implemented` from PR #1248 (`05c1d7b6 feat(bridges):
+dispatch under the requester's GitHub identity`). Plan PR #1240 was merged
+post-summary; assess routed cleanly past it via main-state check (plan-a.md
+on main + STATUS `plan implemented`). The `Trust order: main → git log →
+artifacts → CSV → weekly log → summary` caveat held — the main state
+correctly de-prioritised the stale claim.
