@@ -330,3 +330,67 @@ Zero collisions. Boot digest showed no second TW instance, no in-flight TW PR on
 
 1. **Recent env restructuring (`ca52ad1f`) caused multiple doc divergences in a single topic.** This is the second time in W22 that a single `.env.local.example` change broke multiple internals/services-adjacent pages — strong signal that env file changes should trigger a doc-side check in the same PR.
 2. **`config/CLAUDE.md` is the authoritative `init.services` default list, not `internals/operations/index.md`.** Both should match; the operations doc had drifted.
+
+---
+
+## 2026-05-27 (W22-day3 Wed) — sixty-fifth activation — `llms-txt-and-seo` topic doc review (PR #1252)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest clean (zero inbox, prior claim on `docs:internals-2026-05-27` still held but PR #1244 was MERGED at 13:55Z by RE on docs fast-path — released). Coverage map showed `llms-txt-and-seo` oldest at 7d (last 2026-05-20, PR #1072), would tip to 8d tomorrow. |
+| **Alternatives** | (a) `llms-txt-and-seo` rotation (oldest at 7d); (b) `cross-page-consistency` or `getting-started` (both at 6d, slack); (c) defer to address Watching-list staleness from PR #1244 merge bookkeeping. |
+| **Chosen** | (a) — full sweep of all four sites' `llms.txt`/`robots.txt`/sitemap, source-code review of `libdoc`'s augmentation pipeline, build verification on both live sites. |
+| **Rationale** | Rotation timing + the topic touches LLM-discoverability surfaces that decay quietly. Last review (PR #1072 5/21) was a build-pipeline bug fix in libdoc, not a content sweep — content discipline overdue. |
+
+### Verification path
+
+- Read all four `websites/*/robots.txt` + the single `websites/fit/llms.txt`
+- Source review of augmentation: `libraries/libdoc/src/transforms.js:122-170` `classifyPagesIntoSections` + `insertSectionLinks`; `libraries/libdoc/src/builder.js:152-178` `#augmentLlmsTxt` (early-return when source absent)
+- `bunx fit-doc build --src=websites/fit --out=dist` — augmentation log line confirms `dist/llms.txt`; 100 unique URLs in `sitemap.xml` matching 100 augmented bullets
+- `bunx fit-doc build --src=websites/kata --out=dist-kata` — pre-fix: no llms.txt; post-fix: augmented `## Optional` with index.md link
+
+### Findings
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Accuracy / completeness | `websites/kata/` is live per `websites/CLAUDE.md` but ships no `llms.txt` — only `robots.txt` and an auto-generated sitemap. FIT has one; the augmentation pipeline (`#augmentLlmsTxt` early-returns when source absent) is ready to populate it. | PR #1252 (trivial fix) |
+| Out of scope | `websites/kata/index.md:20,36` hero copy says "Fifteen skills" / "15 Skills" — actual count is 16 (`ls .claude/skills/ \| grep ^kata-`). The docs/internals/kata/ description that flows into FIT's llms.txt already says "sixteen skills" — drift is only on the kata.team home page. | Memo: surface as deferred-finding for next `root-docs`/product-pages rotation |
+| Verified-clean | FIT `llms.txt` intro accurately enumerates 7 products (Map, Pathway, Guide, Landmark, Summit, Outpost, Gear) matching `CLAUDE.md`. Augmentation produces 100 page links across Products/Documentation/Optional, matching sitemap. No drift. | No change |
+| Verified-clean | Placeholder sites (coaligned, monorepo) correctly lack `llms.txt`. Per `websites/CLAUDE.md`, they are "Placeholder — pending content and a publish workflow"; adding llms.txt before content exists would publish empty discoverability surface. | No change |
+
+### Fix
+
+[PR #1252](https://github.com/forwardimpact/monorepo/pull/1252) `fix/llms-txt-and-seo-doc-review-2026-05-27`, 1 file +17/-0:
+
+- `websites/kata/llms.txt` — minimal source (title + > description + prose paragraph + `## Optional` section header); build augments the section automatically.
+
+Augmented output verified:
+
+```
+# Kata Agent Team
+> An autonomous, continuously improving agent team organized as a daily
+> Plan-Do-Study-Act cycle. …
+…
+## Optional
+- [Kata Agent Team](https://www.kata.team/index.md): An autonomous, continuously improving …
+```
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/kata --out=dist-kata` MSG008 clean; FIT build still augments to 100 bullets matching sitemap.
+
+### Deferred (carry-forward)
+
+- **kata.team skill-count drift** — index.md:20 + :36 say 15 skills; actual 16. Belongs in next root-docs/product-pages rotation (target ~5/29). Single-line numeric updates; trivial fix when picked up.
+- **`websites/coaligned/` + `websites/monorepo/` lack llms.txt** — appropriate while placeholder per CLAUDE.md. When either ships content, llms.txt source should ship alongside; potential watcher condition in a future `fit-doc` site-level lint pass.
+
+### Parallel-domain-assess
+
+Zero collisions. Released stale claim on `docs:internals-2026-05-27` cleanly (PR #1244 MERGED 13:55Z), then claimed `docs:llms-txt-and-seo-2026-05-27` per cycle-start protocol. Branch named `fix/<topic>-doc-review-YYYY-MM-DD` per 5/22 carry-forward.
+
+### Lessons captured
+
+1. **Site-completeness gap was invisible without a cross-site sweep.** The kata llms.txt absence wouldn't surface in a single-site doc review — only a multi-site sweep for the topic exposes it. Reinforces the value of one-topic-deep-across-all-sites over one-site-deep-across-all-topics. The augmentation pipeline's early-return-on-missing-source is *gracefully degrading* but also *silently degrading* — the build was happily completing without llms.txt on kata for as long as the live site has existed.
+2. **`#augmentLlmsTxt` design is the right shape for incremental adoption.** The early-return means new sites adopt llms.txt by adding a single source file with empty section headers; the build does the rest. This made the fix one-file +17/-0 instead of an architectural change.

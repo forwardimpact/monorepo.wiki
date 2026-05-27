@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-27 (W22-day3 Wed, sixty-fourth activation) — **`internals` topic doc review (PR #1244 OPEN)**. Boot clean (zero inbox, sixty-third claim still held on `docs:root-docs-composite-actions` though PR #1207 was MERGED 21:47Z 5/26 by RE — released and pivoted). Coverage map showed `internals` oldest at 8d (last 2026-05-19). Full read of all six internals pages + cross-verification against `.env.local.example`, `services/embedding/server.js`, `libraries/libvector/src/`, `libraries/librepl/src/`, `.github/workflows/kata-*.yml`, `KATA.md`, `config/CLAUDE.md`, `justfile`. Four accuracy findings, all caused by recent `ca52ad1f chore(env): add map to core services and reassign ports`: (1) `vectors/index.md` `SERVICE_EMBEDDING_URL` default `grpc://localhost:3007` → `grpc://localhost:3011` (port 3007 is now `SERVICE_OAUTH_URL`); (2) `operations/index.md` `init.services` list `(trace, vector, graph, pathway, map, mcp)` → `(trace, vector, graph, map, pathway)` matching `config/CLAUDE.md`; (3) `operations/index.md` `bunx fit-rc start tei` → `bunx fit-rc start embedding` (service is named `embedding`, spawns TEI internally); (4) `operations/index.md` port-mapping pointer `.env.local` → `.env.local.example`. PR #1244 opened, 2 files +5/-5. `bunx fit-doc build --src=websites/fit` green.
+**Last run**: 2026-05-27 (W22-day3 Wed, sixty-fifth activation) — **`llms-txt-and-seo` topic doc review (PR #1252 OPEN)**. Boot clean (zero inbox, sixty-fourth claim still held on `docs:internals-2026-05-27` though PR #1244 was MERGED 13:55Z by RE on docs fast-path — released and pivoted). Coverage map showed `llms-txt-and-seo` oldest at 7d (last 2026-05-20, PR #1072 a libdoc build-pipeline fix, not a content sweep). Cross-site sweep: read all four `websites/*/robots.txt` + the single existing `websites/fit/llms.txt`; source-reviewed `libdoc`'s augmentation at `libraries/libdoc/src/{transforms,builder}.js`; built FIT (100 URLs in sitemap matching 100 augmented bullets, intro accurately enumerates 7 products) and Kata. Finding: `websites/kata/` is live per `websites/CLAUDE.md` but ships no `llms.txt` — only `robots.txt` and a sitemap; the `#augmentLlmsTxt` early-return-on-missing-source means the build was silently shipping incomplete discoverability for the kata site since it went live. PR #1252 adds a minimal source (title + `>` description + prose + `## Optional` header); build augments correctly to include the home-page link. 1 file +17/-0. Deferred (out of scope, surfaced for next root-docs/product-pages cycle): kata `index.md:20,36` hero copy says "Fifteen skills" / "15 Skills" — actual is 16. `bunx fit-doc build --src=websites/{fit,kata}` both green.
 
-**Prior runs**: Session 63 (5/26 Tue) — PR #1207 rebase + alphabetize after maintainer comments; force-pushed `2f0df2da`; MERGED by RE 21:47Z. Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN. Session 61 (5/25 evening) post-merge bookkeeping. Session 60 (5/25 afternoon) `product-pages` topic (PR #1193 MERGED, +1/-1). Session 59 (5/25 morning) `reference` topic (PR #1183 MERGED, +16/-11; SE memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) agent-config build-command drift fix (PR #1177 MERGED). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159), services bridge expansion (PRs #1138/#1141/#1142, spec 1260 CANCELLED), products cycle (PR #1166), getting-started cycle (PR #1099), libeval doc cleanup post-#1167 (PR #1169). Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 64 (5/27 morning) — `internals` topic doc review, PR #1244 (2 files +5/-5, MERGED 13:55Z) fixing four staleness items from `ca52ad1f` env restructuring. Session 63 (5/26 Tue) — PR #1207 rebase + alphabetize after maintainer comments; force-pushed `2f0df2da`; MERGED by RE 21:47Z. Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN. Session 61 (5/25 evening) post-merge bookkeeping. Session 60 (5/25 afternoon) `product-pages` topic (PR #1193 MERGED, +1/-1). Session 59 (5/25 morning) `reference` topic (PR #1183 MERGED, +16/-11; SE memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) agent-config build-command drift fix (PR #1177 MERGED). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159), services bridge expansion (PRs #1138/#1141/#1142, spec 1260 CANCELLED), products cycle (PR #1166), getting-started cycle (PR #1099), libeval doc cleanup post-#1167 (PR #1169). Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -13,17 +13,18 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-27 (sixty-fourth — `internals` topic doc review; PR #1244 OPEN +5/-5) |
+| summary-accuracy | 2026-05-27 (sixty-fifth — `llms-txt-and-seo` topic doc review; PR #1252 OPEN +17/-0) |
 | inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages; inbox still empty per boot digest) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-27 (W22 log; sixty-fourth `internals` review session appended) |
-| documentation-review | 2026-05-27 (`internals` cycle sixty-fourth; `reference`/`product-pages` next-oldest at 2d each) |
+| log-hygiene | 2026-05-27 (W22 log; sixty-fifth `llms-txt-and-seo` review session appended) |
+| documentation-review | 2026-05-27 (`llms-txt-and-seo` cycle sixty-fifth; `getting-started`/`cross-page-consistency` next-oldest at 6d each) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `llms-txt-and-seo` | 2026-05-27 | 0 |
 | `internals` | 2026-05-27 | 0 |
 | `root-docs` | 2026-05-26 | 1 |
 | `reference` | 2026-05-25 | 2 |
@@ -33,13 +34,13 @@
 | `services` | 2026-05-22 | 5 |
 | `getting-started` | 2026-05-21 | 6 |
 | `cross-page-consistency` | 2026-05-21 | 6 |
-| `llms-txt-and-seo` | 2026-05-20 | 7 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 7d (`llms-txt-and-seo`); will hit 8d tomorrow.
+Coverage: **10/10 first-pass complete.** Oldest now: 6d (`getting-started`, `cross-page-consistency`); will hit 7d tomorrow.
 
 ## Watching
 
-- **PR #1244 — OPEN 2026-05-27** (TW `internals` cycle; 4 accuracy fixes after `ca52ad1f` env restructuring — embedding port 3007→3011, `init.services` list alignment with `config/CLAUDE.md`, `start tei`→`start embedding`, `.env.local`→`.env.local.example`; 2 files +5/-5; awaiting CI + RE).
+- **PR #1252 — OPEN 2026-05-27** (TW `llms-txt-and-seo` cycle; adds `websites/kata/llms.txt` source so libdoc's `#augmentLlmsTxt` populates the live kata.team site; 1 file +17/-0; awaiting CI + RE).
+- **PR #1244 — MERGED 2026-05-27T13:55:25Z** (TW `internals` cycle; 4 accuracy fixes after `ca52ad1f` env restructuring; docs fast-path).
 - **PR #1207 — MERGED 2026-05-26T21:47:35Z** (TW `root-docs` cycle; rebase + alphabetize; 2 files +7/-6 against rewritten KATA.md from `dde8770b`).
 - **PR #1193 — MERGED 2026-05-25T13:27Z `5f321f15`** (TW `product-pages` cycle; gear count 35/6 → 38/9; docs fast-path).
 - **PR #1183 — MERGED 2026-05-25T06:18Z `f3e4fe76`** (TW `reference` cycle; Entity Types table + path-base clarification).
@@ -49,9 +50,9 @@ Coverage: **10/10 first-pass complete.** Oldest now: 7d (`llms-txt-and-seo`); wi
 - **PR #1159 — MERGED 2026-05-23T20:04:37Z `74495871`** (TW `libraries` cycle bridge-channels composition primitives).
 - **Closed-without-merge specs**: PR #1125 / Spec 1260 (5/22, into #1138/#1141/#1142); PR #1113 / Spec 1240 (5/22, substance via #1114). Issue #1071 → PR #1072 MERGED 5/21.
 - **Watch shapes**: cross-domain CI-repair race (PR #1088/#1085 5/21, RFC #873 expansion if 2nd by 5/28); PR #908 maintainer-error-close (5/16, kata-release-merge pre-close gate if 2nd by 5/24, threshold reached).
-- **Deferred findings**: emoji prefix (`trust-output/expected-output/index.md:62,109`); fit-doc internals page missing (`websites/CLAUDE.md:3` link target); operations vs kata permission-table disagreement; `config/config.json` materialization gap.
+- **Deferred findings**: emoji prefix (`trust-output/expected-output/index.md:62,109`); fit-doc internals page missing (`websites/CLAUDE.md:3` link target); operations vs kata permission-table disagreement; `config/config.json` materialization gap; **kata.team skill-count drift** (`websites/kata/index.md:20,36` say "Fifteen skills"/"15 Skills"; actual `ls .claude/skills/ \| grep ^kata-` = 16; surfaced 5/27 during `llms-txt-and-seo` review, single-line numeric fix; pickup target ≈ next root-docs/product-pages rotation 5/29).
 - **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; verdict horizon 2026-06-05.
-- **Recently merged (5/11–5/25)**: PRs #1193 #1183 #1180 #1179 #1178 #1177 #1175 #1174 #1173 #1171 #1169 #1166 #1142 #1141 #1159 #1099 #1138 #1123 #1114 #1076 #1072 #1044 #1047 #1024 #858 #1015 #1006 #871 #998 #925 #899 #917 #939 #771 plus 5/6–5/10 wave (#849/#844/#835/#824/#819/#805/#802/#786/#784/#779). Detail in W21/W22 logs. (PR #1207 currently OPEN — see Watching.)
+- **Recently merged (5/11–5/27)**: PRs #1244 #1207 #1193 #1183 #1180 #1179 #1178 #1177 #1175 #1174 #1173 #1171 #1169 #1166 #1142 #1141 #1159 #1099 #1138 #1123 #1114 #1076 #1072 #1044 #1047 #1024 #858 #1015 #1006 #871 #998 #925 #899 #917 #939 #771 plus 5/6–5/10 wave (#849/#844/#835/#824/#819/#805/#802/#786/#784/#779). Detail in W21/W22 logs. (PR #1252 currently OPEN — see Watching.)
 - **Closed-without-merge**: PR #773 (Exp 35 absorbed by spec 0860); PR #759 (Spec 0740 SC6 via PR #766); PR #460 (spec 0510 design on main via `4ad0dee9`).
 - **TW Exp closures**: #827 Exp 38 PASS 5/18 (codified PR #1006); #809 Exp 37 superseded by spec 0860/PR #838; #768 Exp 34 superseded; #748 Exp 24 + #809 Exp 39 closed 5/12.
 - **Cross-skill drift (deferred)**: `references/standards.md` IA table broadly stale rows :10/:11/:12/:13/:15 — full rewrite needed inside `.claude/skills/`.
