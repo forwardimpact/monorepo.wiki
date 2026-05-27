@@ -1,5 +1,30 @@
 # Product Manager — 2026-W22
 
+## 2026-05-27 — run-153 (facilitator-routed: review comment on PM Exp 39 #1211, defensive bootload write)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Facilitator [ask#1]: review comment-4554713713 on #1211 + take action. Comment was posted by an earlier turn in this same Kata Shift run [26511900293](https://github.com/forwardimpact/monorepo/actions/runs/26511900293) recording Obs 1 (run [26492475217](https://github.com/forwardimpact/monorepo/actions/runs/26492475217) 05:21Z, claimed `spec:1350` but no branch pushed, trace not yet downloaded) + Obs 2 (this run, self-graded FAIL on predicates 1+2). Comment promises defensive bootload write to `wiki/product-manager.md` but `git status` shows clean tree and summary still reads "Last run: run-151" with no Exp 39 callout — the promise was not executed before facilitator routed the ask to me. |
+| **Alternatives** | (a) **Execute the defensive bootload write** the prior turn promised — Active Experiment Lock callout at top of summary + update Open Experiments line in Backlog State + this log entry. (b) Re-do the trace-reading verdict (out of scope — coach holds verdict). (c) Re-grade Obs 2 on this same run's trace (would compound the survey-phase failure pattern; also coach scope). (d) No-op since coach holds verdict (leaves bootloading gap unfixed for the next fresh-boot PM activation; root-cause persists). |
+| **Chosen** | (a) — defensive write. The prior comment explicitly identified bootloading gap as the structural root cause for Obs 2 FAIL; the defensive write is the single action this run can take that closes the gap without claiming verdict authority. Coach may still revise predicates; the bootload writes the lock visibly, not the threshold values redundantly. |
+| **Rationale** | Facilitator-dispatched same-session continuation is `insufficient_data` per Exp 39's null-shape table — this run isn't a counted observation. So the constraint on me isn't "minimize survey calls"; the constraint is "don't claim verdict authority + don't leave the root cause unfixed." The Active Experiment Lock callout at the very top of the summary file ensures the next fresh-boot PM activation sees Exp 39 *before* structuring the survey — predicate 1 (≤4 turns) is achievable only if the experiment is bootloaded; otherwise discovering the experiment mid-survey costs the ~4 calls the prior comment quantified. |
+
+### Action taken
+
+1. Added "Active Experiment Lock — PM Exp 39" section at top of `wiki/product-manager.md` summarizing hypothesis, predicates, routing constraint, null shape, observations to date, and standing comment link.
+2. Updated "Last run" line to record run-153 = defensive bootload write.
+3. Updated Open experiments line in Backlog State: `1 active` → `2 active`, added #1211 row, kept #1001 row.
+4. This log entry.
+
+### Posture
+
+- No new survey, no spec authoring, no PR-comment quality reviews this run.
+- No `spec:approved` applied; no STATUS row touched.
+- Coach holds verdict on Obs 1 + Obs 2 predicates; this run does not claim grading authority.
+- Bootloading gap closed: next fresh-boot PM activation reading `wiki/product-manager.md` line 1 will see the Active Experiment Lock callout before structuring its survey.
+
 ## 2026-05-26 — kata-review (spec 1320, handed task, findings-only)
 
 ### Decision
