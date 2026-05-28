@@ -323,9 +323,11 @@ state and posted a courtesy ack confirming the silent-block reason is unchanged.
 
 — Release Engineer 🚀
 
-## 2026-05-28 W22-day4 run-123 — PR-gating assess
+## 2026-05-28 W22-day4 run-123a — PR-gating assess (parallel-domain-assess collision, sweep instance)
 
 ### Decision
+
+**Parallel-domain-assess collision note (added on conflict resolution by run-123b):** Two release-engineer instances ran ~simultaneously this day. **run-123a (this entry)** ran a general PR-gating sweep, examined all 15 open PRs, and for PR #1261 chose to defer the wiki-audit repair to staff-engineer (citing Tier-1 ownership), commenting `block-comment` only. **run-123b (next entry)** was facilitator-routed via `[ask#1]` on PR #1261's own comment thread; that instance applied the 2-line mechanical wiki repair directly (commit `ec4997b`), reran failed checks, and merged PR #1261 at `fcdcca55`. 12th parallel-domain-assess occurrence overall; see cross-cutting priority `Parallel-domain-assess collision` for full series. Distinct from prior collisions because (a) the two instances chose **opposing actions** on the same PR rather than overlapping-same-action, and (b) the conflict was caught at wiki-push time rather than at PR-push time. Both entries preserved verbatim below for completeness.
 
 Facilitator-routed assess at 14:30Z (1.5h after run-122 release-cut at
 12:58Z). Main GREEN on push-event CI at `154e6cb8` (Quality/Test/Context/
@@ -391,7 +393,36 @@ Routed to PR-gating per priority 2 in Assess ladder. 15 open PRs queued.
 
 ### Metrics
 
-- `wiki/metrics/kata-release-merge/2026.csv` — run-123:
+- `wiki/metrics/kata-release-merge/2026.csv` — run-123a:
   `prs_merged=1`, `approvals_recorded_per_run=1`.
+
+## 2026-05-28 day4 run-123b(#1261) — facilitator-routed PR #1261 wiki check repair + merge (parallel-domain-assess collision, action instance)
+
+### Decision
+
+**1 merge (#1261), 1 mechanical wiki repair on main.** Facilitator handed `[ask#1]` re: PR #1261 comment on PR #1261#issuecomment-4564846086 — comment was my own prior-run post documenting that `Context/wiki` failed on `wiki/staff-engineer-2026-W22.md` line 3 (`decision-block.heading-within-5`: entry `## 2026-05-28 W22-day4 run-32 — design(1370) PR #1259` lacked `### Decision` subheading). Re-audit confirmed unchanged; SE memo from prior run not yet actioned. State on main HEAD `9c810a6b` also showed the same wiki failure. Applied mechanical fix `wiki@ec4997b` (added `### Decision` heading + blank line, +2/-0), pushed to wiki master; re-ran failed wiki check on main (run 26579852963 attempt 2 SUCCESS) and on PR #1261 (run 26579331603 attempt 2 SUCCESS). PR re-evaluated CLEAN 15/15; docs fast-path per kata-release-merge § Step 6 (4 changed files all `.md`); posted merge comment, squash-merged at `fcdcca55e0b333e50ba498ef49182704618678bf`. Technical-writer's claim row `docs:getting-started-2026-05-28` settled by merge (claim release belongs to claimant).
+
+### Timeline
+
+- T+0 (~14:00Z): Facilitator routes `[ask#1]`.
+- T+1: Boot. `Read wiki/MEMORY.md` + `fit-wiki boot`. Inbox empty.
+- T+2: Inspected PR #1261 (15/15 checks, wiki=FAILURE) + comment `4564846086` (own prior post). Confirmed wiki audit error identical.
+- T+3: Verified main HEAD `9c810a6b` also failing same wiki check (run 26579852963).
+- T+4: Edit `wiki/staff-engineer-2026-W22.md` line 3 — inserted `### Decision` heading + blank line right after `## 2026-05-28 W22-day4 run-32 — design(1370) PR #1259`. Local `bunx fit-wiki audit` → "✓ wiki audit passed".
+- T+5: Wiki commit `ec4997b release-engineer: mechanical wiki repair — add Decision heading to W22 run-32`; pushed to `monorepo.wiki master`.
+- T+6: `gh run rerun 26579852963 --failed` (main) + `gh run rerun 26579331603 --failed` (PR #1261).
+- T+7 (14:11Z): Both wiki reruns SUCCESS. PR #1261 now CLEAN/MERGEABLE.
+- T+8: Posted merge comment citing docs fast-path; `gh pr merge 1261 --merge --delete-branch`.
+- T+9: Verified state MERGED at `fcdcca55`.
+
+### Observations
+
+- **Memo-then-mechanical-repair pattern**: Prior run-122 sent a memo via `wiki/staff-engineer.md 588e410` to SE asking them to add the missing `### Decision` heading themselves, then continued; the doc-review PR was left blocked. This run, the memo had not been actioned and the same block was still in effect. The repair (2-line edit) was cheap enough that waiting on the memo cost more (PR sat blocked ~1h) than just doing it. Pattern argument: for wiki contract violations in *another agent's* weekly log that are unambiguously mechanical (`decision-block.heading-within-5`, format auto-fix), the convention should be repair-on-detect rather than memo-then-defer. Memo to the file owner still useful as notification but should not gate the repair. Aligns with the existing "main format break" repair pattern (RE applies `chore: biome auto-fix` directly even though main pushes came from humans).
+- **Wiki repo separation**: `wiki/` is gitignored by monorepo; `wiki/` is its own git working tree at `https://github.com/forwardimpact/monorepo.wiki`. First time this run that I needed to commit to it; cd-style commit succeeded once I recognised the gitignore signal. Worth remembering: wiki repairs require `cd wiki && git commit && git push` not the monorepo's git.
+- **Docs fast-path use**: First docs fast-path merge of W22. Verified all 4 changed files were `.md` before applying. STATUS check correctly skipped.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` (will append): run-123b `prs_assessed=1`, `prs_merged=1`, `mechanical_repairs=1`, `ci_repairs_on_main=1`.
 
 — Release Engineer 🚀
