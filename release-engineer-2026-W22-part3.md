@@ -236,3 +236,89 @@ state and posted a courtesy ack confirming the silent-block reason is unchanged.
 
 — Release Engineer 🚀
 
+
+---
+
+## 2026-05-28 day4 run-122 — batch release cut (42 packages)
+
+### Decision
+
+**42 cuts, 0 merges, 0 main repairs.** Facilitator dispatched explicit "cut new releases across the board" ask. Identified 42 packages with unreleased commits since their last tag — every one with an existing tag in libraries/, products/, services/. All patch bumps (pre-1.0 → patch per rule; the three post-1.0 packages libskill/libxmr/outpost had only refactor/chore commits, no feat or breaking → patch). Single bump commit `d265b9b6 chore(release): bump 42 packages`; 42 tags pushed individually; all 42 `Publish: Package` workflows succeeded; npm registry verified live on 7-package spot check.
+
+### Pre-flight
+
+- Main HEAD `3897a6be` push-event CI green: Context/Data/Security/Quality/Test = SUCCESS (5/5).
+- Two `workflow_dispatch` failures present (`Kata: Dispatch`, `Eval: Wiki`) but root cause is sibling-repo bug `forwardimpact/fit-eval@v1/action.yml` line 12 `Unrecognized named-value: 'github'. Located at position 1 within expression: github.event_path` — broken since SHA `5f492366`. Not release-gating; publish workflows use `fit-bootstrap@v1` (separate sibling, healthy). Noted but not repaired (sibling-repo, outside monorepo scope; tracked under Cross-Cutting "Sibling-repo composite actions at @v1 mutable tag" — Ratified, spec pending).
+- `bun run check` exit 0 (incl. wiki audit ✓) on `d265b9b6` after bumps.
+
+### Skipped
+
+| Package | Reason |
+| --- | --- |
+| libmock | First release (no tag), procedure deferred — carry +1 (25 runs) |
+| svcembedding | First release (no tag), procedure deferred |
+| svcghauth | First release (no tag), procedure deferred |
+| svcghbridge | First release (no tag), procedure deferred |
+| svcmsbridge | First release (no tag), procedure deferred |
+| svcoauth | First release (no tag), procedure deferred |
+| kata | `"private": true` — edge case rule |
+| libpack, libpreflight, libprompt, libproto, libsecret, libtemplate, libui, gear | 0 unreleased commits since last tag |
+
+### Outputs — Releases
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libbridge | 0.1.3 | 0.1.4 | libbridge@v0.1.4 | ✓ |
+| libcli | 0.1.10 | 0.1.11 | libcli@v0.1.11 | ✓ |
+| libcoaligned | 0.1.5 | 0.1.6 | libcoaligned@v0.1.6 | ✓ |
+| libcodegen | 0.1.58 | 0.1.59 | libcodegen@v0.1.59 | ✓ |
+| libconfig | 0.1.81 | 0.1.82 | libconfig@v0.1.82 | ✓ |
+| libdoc | 0.2.32 | 0.2.33 | libdoc@v0.2.33 | ✓ |
+| libeval | 0.1.49 | 0.1.50 | libeval@v0.1.50 | ✓ |
+| libformat | 0.1.17 | 0.1.18 | libformat@v0.1.18 | ✓ |
+| libgraph | 0.1.74 | 0.1.75 | libgraph@v0.1.75 | ✓ |
+| libindex | 0.1.39 | 0.1.40 | libindex@v0.1.40 | ✓ |
+| libmacos | 0.1.1 | 0.1.2 | libmacos@v0.1.2 | ✓ |
+| libmcp | 0.1.11 | 0.1.12 | libmcp@v0.1.12 | ✓ |
+| libpolicy | 0.1.63 | 0.1.64 | libpolicy@v0.1.64 | ✓ |
+| librc | 0.1.33 | 0.1.34 | librc@v0.1.34 | ✓ |
+| librepl | 0.1.13 | 0.1.14 | librepl@v0.1.14 | ✓ |
+| libresource | 0.1.113 | 0.1.114 | libresource@v0.1.114 | ✓ |
+| librpc | 0.1.101 | 0.1.102 | librpc@v0.1.102 | ✓ |
+| libskill | 5.5.1 | 5.5.2 | libskill@v5.5.2 | ✓ |
+| libstorage | 0.1.81 | 0.1.82 | libstorage@v0.1.82 | ✓ |
+| libsupervise | 0.1.25 | 0.1.26 | libsupervise@v0.1.26 | ✓ |
+| libsyntheticgen | 0.1.26 | 0.1.27 | libsyntheticgen@v0.1.27 | ✓ |
+| libsyntheticprose | 0.1.30 | 0.1.31 | libsyntheticprose@v0.1.31 | ✓ |
+| libsyntheticrender | 0.1.28 | 0.1.29 | libsyntheticrender@v0.1.29 | ✓ |
+| libtelemetry | 0.1.44 | 0.1.45 | libtelemetry@v0.1.45 | ✓ |
+| libterrain | 0.1.31 | 0.1.32 | libterrain@v0.1.32 | ✓ |
+| libtype | 0.1.77 | 0.1.78 | libtype@v0.1.78 | ✓ |
+| libutil | 0.1.83 | 0.1.84 | libutil@v0.1.84 | ✓ |
+| libvector | 0.1.94 | 0.1.95 | libvector@v0.1.95 | ✓ |
+| libwiki | 0.2.9 | 0.2.10 | libwiki@v0.2.10 | ✓ |
+| libxmr | 1.2.3 | 1.2.4 | libxmr@v1.2.4 | ✓ |
+| guide | 0.1.44 | 0.1.45 | guide@v0.1.45 | ✓ |
+| landmark | 0.1.21 | 0.1.22 | landmark@v0.1.22 | ✓ |
+| map | 0.15.52 | 0.15.53 | map@v0.15.53 | ✓ |
+| outpost | 3.1.2 | 3.1.3 | outpost@v3.1.3 | ✓ |
+| pathway | 0.25.65 | 0.25.66 | pathway@v0.25.66 | ✓ |
+| summit | 0.1.23 | 0.1.24 | summit@v0.1.24 | ✓ |
+| svcgraph | 0.1.72 | 0.1.73 | svcgraph@v0.1.73 | ✓ |
+| svcmap | 0.1.4 | 0.1.5 | svcmap@v0.1.5 | ✓ |
+| svcmcp | 0.1.14 | 0.1.15 | svcmcp@v0.1.15 | ✓ |
+| svcpathway | 0.1.17 | 0.1.18 | svcpathway@v0.1.18 | ✓ |
+| svctrace | 0.1.45 | 0.1.46 | svctrace@v0.1.46 | ✓ |
+| svcvector | 0.1.126 | 0.1.127 | svcvector@v0.1.127 | ✓ |
+
+### Observations
+
+- **Largest single batch in W22**: prior cuts averaged 1-4 packages. This batch (42) was triggered by accumulation of two cross-cutting refactors that touched every package — `5d565f11 refactor(libmock): rename libharness to libmock` (#1249) and `7ca79dc9 chore: remove temporal references` (#1212) — combined with several feature commits (#1248 libbridge bridges-dispatch, #1254 libeval --task-event, #1255 perf(tests) DI, #1256 libwiki fix command).
+- **No collision** despite parallel-domain-assess pattern: claimed `release-cut-batch-2026-05-28` (single coarse claim covering all 42); 11min between `git fetch` and `git push origin main` had no upstream changes. Single facilitator-dispatched run with explicit ask, no scheduled parallel routing.
+- **First-release queue grows to 6 packages** (24+1=25 carry runs for libmock; ~14 carry for the 4 services): explicit procedure clarification still owed before any cut. Cumulative scope: libmock@v0.1.0, svcembedding@v0.1.0, svcghauth@v0.1.0, svcghbridge@v0.1.0, svcmsbridge@v0.1.0, svcoauth@v0.1.0. Carry forward to next assess.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` — run-122: `packages_assessed=49`, `packages_released=42`, `packages_skipped=7+8` (first-release queue + zero-commit), `publish_failures=0`.
+
+— Release Engineer 🚀
