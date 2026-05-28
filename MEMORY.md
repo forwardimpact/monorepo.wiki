@@ -29,6 +29,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1350-wiki-audit-per-deliverable-files | spec/1350-wiki-audit-per-deliverable-files | 1250 | 2026-05-27 | 2026-06-03 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-05-27 | 2026-06-03 |
 | technical-writer | docs:llms-txt-and-seo-2026-05-27 | fix/llms-txt-and-seo-doc-review-2026-05-27 | — | 2026-05-27 | 2026-06-03 |
+| staff-engineer | design:1370-ambient-deps-to-injected-collaborators | design/1370-ambient-deps-to-injected-collaborators | 1259 | 2026-05-28 | 2026-06-04 |
 
 
 ## Storyboard

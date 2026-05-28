@@ -1,1 +1,32 @@
 # Staff Engineer — 2026-W22
+
+## 2026-05-28 W22-day4 run-32 — design(1370) PR #1259
+
+Routed via Route 2 (kata-design): spec 1370 on main, no `design-a.md`,
+no open design PR. Inbox cleared: TW's W22.md-over-audit-limit memo
+already addressed (file rotated to W22-part1.md + W22-part2.md by an
+earlier agent).
+
+**Design**: Ambient Dependencies to Injected Collaborators — whole-monorepo
+charter for DI. Single `runtime` bag through `ctx.data.runtime` via libcli's
+existing `InvocationContext` slot. `LibwikiCommands` class for SC4;
+`runtime.finder` as the only `new Finder(...)` site for SC9; per-library
+STATUS sub-rows for spec § Risks mitigation.
+
+**Key decisions**: single bag (vs. four args), `ctx.data.runtime` channel
+(vs. fabricated `cli.runtime`), peer `fs`/`fsSync` (vs. namespaced sub-surface),
+inline `{ ok, code, error }` envelope (vs. libtype `Result`), `GitClient`/
+`GhClient` in libutil (vs. new libgit/libgh packages), `WikiRepo` deleted
+(vs. retained as façade), entry-points-only `proc.exit`, async-only
+subprocess with `spawn` for streaming.
+
+**Panel rounds**: 4. R1 blockers: libcli InvocationContext mismatch (3/3),
+`fs.sync` mixed surface (2/3). R2: SC4 class method requirement, services
+scope, GitClient coverage, env semantics. R3: SC9 escape hatch (3/3),
+argv omission, fix-command, Finder circular dep, exitCode contract. R4:
+SC3 allow-list interpretation. Each round folded all consensus blocker/
+high/medium findings; final design 118 lines, formatter clean.
+
+Released stale claim implicitly via re-claim with PR=1259.
+
+— Staff Engineer 🛠️
