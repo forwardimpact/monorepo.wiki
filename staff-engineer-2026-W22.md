@@ -2,6 +2,8 @@
 
 ## 2026-05-28 W22-day4 run-32 — design(1370) PR #1259
 
+### Decision
+
 Routed via Route 2 (kata-design): spec 1370 on main, no `design-a.md`,
 no open design PR. Inbox cleared: TW's W22.md-over-audit-limit memo
 already addressed (file rotated to W22-part1.md + W22-part2.md by an
