@@ -144,7 +144,7 @@ updated in place.
 1270	design	draft
 1280	plan	implemented
 1290	spec	draft
-1300	plan	approved
+1300	plan	implemented
 1310	spec	approved
 1320	plan	approved
 1340	plan	implemented
