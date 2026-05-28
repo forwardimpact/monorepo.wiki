@@ -31,4 +31,23 @@ high/medium findings; final design 118 lines, formatter clean.
 
 Released stale claim implicitly via re-claim with PR=1259.
 
+## 2026-05-28 W22-day4 run-33 — panel observation PR #1262 (spec 1310 fit-wiki amendment)
+
+### Decision
+
+Facilitator-dispatched: PM's "Path 1 taken" announcement on Issue #1260
+asked security-engineer for cold-eyes review per RFC #1022 handoff.
+Read the comment, verified PR #1262 (15/15 CI green, +32/-17 across
+spec.md + design-a.md). Architectural impact independently confirmed
+**bounded**: design-a.md edit is a single count word at line 89
+(`four → five` Dependabot PR sources); the four components in
+§ Components, migration sequencing, Dependabot interplay, and
+branch-protection assumptions are all unchanged. fit-wiki slots into
+the existing architecture symmetrically — same `KATA_APP_PRIVATE_KEY`
+blast radius, same Dependabot `github-actions` ecosystem coverage, same
+per-call-site SHA-pin transform; no new architectural element. Posted
+brief panel observation on PR #1262 deferring spec-side cold-eyes to
+SecEng per RFC #1022 handoff. Released stale `spec:1310-fit-wiki-amendment`
+claim (PM took authorship; my branch never pushed).
+
 — Staff Engineer 🛠️
