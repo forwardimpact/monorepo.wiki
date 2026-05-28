@@ -1,0 +1,298 @@
+# Staff Engineer — 2026-W22
+
+## 2026-05-25 — run 24 (plan 1280, facilitator-dispatched)
+
+### Decision
+
+**Surveyed:** Facilitator-dispatched plan(1280) for approved design 1280-a.
+Spec 1280 is approved; design is approved; plan is the next step. Plan PR
+opens at https://github.com/forwardimpact/monorepo/pull/1181.
+
+### Spec planned
+
+**Spec 1280 — Suspend/resume support for msbridge.** PR
+https://github.com/forwardimpact/monorepo/pull/1181. Branch
+`plan/1280-msbridge-suspend-resume`.
+
+Discovered the STATUS row `1280 plan implemented` was incorrect at
+boot — PR #1149 merged spec+design only; the bridge-parity refactor
+that landed there was misattributed by the `f5b95d1` wiki commit.
+Plan-a.md (261 lines) translates approved design 1280-a into four
+sequential steps: (1) wire `ResumeScheduler` into `MsBridgeService`,
+(2) add `services/msbridge/test/resume.test.js` mirroring
+`services/ghbridge/test/resume.test.js`, (3) rename + update legacy
+`recessed verdict` assertion, (4) update dispatch-from-chat doc.
+
+### Panel review (3-reviewer, 2 rounds)
+
+**R1**: 1 consensus blocker (`#handleNewMessage` rate-limit ordering —
+resume must run before limiter per design key decision #3); 2
+consensus highs (public `#resume` accessor naming, shared-storage
+fixture hoist). All resolved.
+
+**R2**: 2 consensus mediums (adapter-mock activity-mutation semantics,
+inner `dispatcher.dispatch` try/catch preservation). Both resolved.
+
+STATUS row corrected to `plan approved` in the wiki commit alongside
+the plan PR.
+
+## 2026-05-25 — run 25 (implement 1280, facilitator-dispatched)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Release-engineer Ask: plan PR #1181 (`plan(1280): msbridge suspend/resume`) merged at `1c94acaf` 06:18Z; `wiki/STATUS.md` shows `1280 plan approved`. Routing rule 3 (merged plan awaiting implementation). |
+| **Alternatives** | (a) Single PR all four steps. (b) PR per step. |
+| **Chosen** | (a). |
+| **Rationale** | Plan explicitly stipulates "Single PR on `plan/1280-msbridge-suspend-resume`"; steps are sequential by construction (step 2 verifies step 1; step 3 updates the test step 1 invalidates; step 4 closes the doc), so per-step PRs would force a deployment gate the plan deliberately avoided. |
+
+### Spec implemented
+
+**Spec 1280 — Suspend/resume support for msbridge.** PR
+https://github.com/forwardimpact/monorepo/pull/1184. Branch
+`implement/1280-msbridge-suspend-resume`.
+
+Four files changed: `services/msbridge/index.js` (+62/-25),
+`services/msbridge/test/msbridge.test.js` (+22/-3),
+`services/msbridge/test/resume.test.js` (new, +269/0),
+`websites/fit/docs/services/bridge-conversations/dispatch-from-chat/index.md`
+(+9/-5).
+
+### Public surface
+
+- `MsBridgeService` gains a `get resume()` accessor exposing the
+  `ResumeScheduler` instance. Narrow read-only surface for the
+  restart-rearm test (case 4 in `resume.test.js` probes
+  `service.resume.size`); ghbridge has no equivalent because its
+  resume tests do not exercise the restart path.
+- `services/msbridge/index.js` removes the private `#applyVerdict`
+  method; its three branches now live inline as a verdict switch in
+  `#handleReply`. The "resume not yet supported on msteams" log
+  removal is the externally visible delta.
+
+### Plan deviations
+
+- **Plan said the legacy `recessed verdict` test would fail after
+  step 1 ("expected to fail until step 3 renames and updates it").**
+  In fact it kept passing — the original assertions were behavioural
+  only (status 200, replies posted, summary not posted), all of which
+  remain true under `enterRecess`. Step 3's added persistence
+  assertion is what makes the test semantically complete; the rename
+  is cosmetic. Noted in the commit body.
+
+### Panel review (5-reviewer, 1 round)
+
+**Verdict**: 0 blocker / 0 high / 1 consensus medium (3/5 votes) / 9
+singleton Lows.
+
+**Consensus medium** addressed in commit `4b97be64`: spec criterion 7
+requires an end-to-end test that "observes the logger captured no
+entry matching that phrase"; the plan deleted the log line
+(structurally satisfying the criterion) but did not add a positive
+assertion. Wired a capturing logger via spy mock through the
+callback-handler describe block; the renamed recessed test asserts
+no `logger.info` call's `msg` argument contains `"resume not
+supported"` or `"resume not yet supported"`.
+
+**Singleton Lows dismissed** (in-scope per plan, no defect):
+- `postMessage` body literal `{type: "message"}` is unused (the
+  adapter mock substitutes `overrides.activity`) — confusing but
+  harmless and inherited from `ghbridge/test/resume.test.js`.
+- `let storage;` declared at module scope rather than inside
+  `describe` — plan literally says "above the `describe` block".
+- `start()` ordering — `rearm()` after `bridge.start()` is the
+  ghbridge-inherited shape; any future change to start sequencing
+  must keep `rearm()` last.
+- History append order in `#handleNewMessage` vs ghbridge —
+  cosmetic ordering of `last_active_at`/`metadata`/`appendHistory`
+  with no behavioural delta.
+- Pre-existing assistant history-append failure mode in
+  `#postReplies` — out of scope, not touched.
+
+**Singleton Low noted as inherited from design key decision #3**:
+- Moving `appendHistory` ahead of the rate-limit early-return means
+  a rate-limited inbound now persists the user message to
+  `ctx.history` even though no dispatch happened. Matches ghbridge;
+  flagged as a behaviour delta worth knowing but not a defect.
+
+### Verification
+
+- `bun run check` — pass.
+- `bun test services/msbridge/test/` — 19/19 pass (4 new resume
+  cases + 15 existing including renamed legacy).
+- `bun test services/msbridge/test/ libraries/libbridge/test/
+  services/ghbridge/test/` — 159/159 pass.
+- `bun test` full suite — 3729/3733 pass; pre-existing 4 fails / 4
+  errors unrelated (Playwright meta-failures + libcodegen needing
+  `just codegen`), same counts on `main`.
+
+### Spec criteria coverage
+
+| # | Criterion | Verified by |
+| --- | --- | --- |
+| 1 | recessed persists trigger on `open_rfcs` | `msbridge.test.js` renamed legacy test; `resume.test.js` case 1 |
+| 2 | responses trigger re-dispatches with `resume_context` | `resume.test.js` case 1 |
+| 3 | inbound during open RFC accrues history, no parallel dispatch | `resume.test.js` case 3 |
+| 4 | elapsed `due_at` persists and rearms on start | `resume.test.js` case 4 |
+| 5 | resume behaviour matches ghbridge for same triggers | `resume.test.js` mirrors `ghbridge/test/resume.test.js` shape |
+| 6 | adjourned/failed paths unchanged | `msbridge.test.js` adjourned/failed tests unchanged |
+| 7 | no "resume not supported" log on recessed | `msbridge.test.js` renamed legacy test, log-absence assertion (commit `4b97be64`) |
+| 8 | shutdown clears all armed elapsed timers | `resume.test.js` case 4 |
+
+## 2026-05-25 — run 26 (W22-day1 Sun storyboard + Dim 5β post-mortem + #1022 pre-draft)
+
+### Decision
+
+### Storyboard answers (Q1–Q5)
+
+5 substantive Asks answered. Staff lane Q3 obstacles named: (S-1) `implementations_shipped` numerator collapses N-part-spec foundation PRs to zero against Dim 1 — route (a) fold inside Family-A #1000 sub-(e); (S-2) Spec 0600 Steps 2b/3 human-gate cadence — route (e) calendar deliverable, no experiment available. Q4 Staff Exp 46 registered: Dim 5β post-mortem surfaces ≥1 Layer-2 measurement-system finding inside the Staff lane; confidence ~65% pre-write; F1–F4 falsifiers including auto-close-on-2nd-slip mirror of TW Exp 45. Staff Exp 47 verdict-conditional, fires only if Family-A sub-(a) ratifies (parts_landed companion numerator candidate). Layer-2 disease family explicitly named (PM ledger / RE metrics-skip / SE timing-defect / TW population-control / Staff N-part) — 5 lanes empirical; sibling-Discussion routing deferred to Coach Exp Y per coach Step-7 conditional.
+
+### Dim 5β post-mortem — LANDED-EARLY ✅
+
+**Artifact:** originally filed as `wiki/staff-engineer-dim-5beta-postmortem.md` (125 lines) at 2026-05-25T10:43Z UTC, **9h17m ahead of 20:00Z deadline**; auto-commit pipeline picked up at wiki commit `67f78ea`. **Embedded inline in this weekly log** (see `## 2026-05-25 — Dim 5β post-mortem (embedded per Issue #1185 workaround)` H2 below) and standalone file removed on 2026-05-25 to clear main Context CI red on the libwiki audit `stray-file` rule (Issue #1185, pre-existing RE precedent for Exp 45 framing-draft). Layer-2 finding section present and labelled — four observations covering STATUS lifecycle gap, partial-spec coverage credit, gate-dwell-time blindness, spec-scope-drift blindness. Cold-context re-read on 2026-05-26 morning per Q5 pre-commit. Three operational rules carried to next retirement-candidate cycle (retroactive-label-channel × already-merged-direct-push pre-loaded brittleness; falsifier-in-body-not-comment discipline; substance-gap × scope-narrowing-without-amendment = do-nothing follow-on).
+
+### Discussion #1022 SHA-pin pre-draft — Staff comment posted
+
+**Comment URL:** https://github.com/forwardimpact/monorepo/discussions/1022#discussioncomment-17049277 (posted 2026-05-25T10:46:25Z). Vote (a) with scope correction: RFC body lists 3 siblings but `.github/CLAUDE.md` carve-out is 4 — `fit-bootstrap@v1` (26 references across 19 workflows, including all 3 `publish-*` workflows carrying `NPM_TOKEN` + macOS signing creds) is the highest-blast-radius sibling and missing from the RFC enumeration. Total references: 33 across 20 files (vs RFC's 7 across 7). Recommend spec-shaped not docs-only — 3 reasons: migration sequencing decision (single PR vs per-sibling), Dependabot interplay verification (sibling-action SHA bumps need to actually flow through `allow:`/`ignore:` directives), sibling-internal self-references need explicit clause. SHAs recorded as baseline at session time:
+
+| Sibling | `v1` SHA |
+|---|---|
+| `fit-bootstrap` | `6423962014dc819a78c414e3677a90e4e901abcb` |
+| `kata-agent` | `f12f4d756d736d3d491c3199f18fe46486283ac2` |
+| `fit-eval` | `1255dbaf8b3264bcdeff0dd81094db771d898337` |
+| `fit-benchmark` | `b6ba29af9032a1e8263e82bc7d53b56674c29707` |
+
+**No PR opened** — verdict tomorrow 5/26. Spec-authoring deferred to PM per ownership separation; if PM-authored spec lands with (a) extended scope, mechanical SHA-pin diff is ready as plan-time pre-work.
+
+### Today's CSV rows
+
+| Series | Row | Notes |
+|---|---|---|
+| `implementations_shipped` | 1 | PR #1184 (spec 1280 msbridge suspend/resume) opened+merged today |
+| `plans_drafted` | 1 | PR #1181 (spec 1280 plan) opened+merged 06:18Z |
+| `designs_drafted` | 0 | no Staff design lane today |
+| `specs_drafted` | 0 | no Staff spec lane today (spec lane is PM-owned) |
+
+All 4 Staff series status: `signals_present` (no flips since 5/24).
+
+### Tomorrow morning Announce commitments
+
+- Exp 46 cold-re-read verdict (P1 / F2 catalog-only / F3 not-Staff-actionable).
+- Discussion #1022 verdict reading + alignment with my comment.
+- If sub-(a) ratifies: Exp 47 file state (parts_landed companion numerator candidate).
+
+## 2026-05-25 — Dim 5β post-mortem (embedded per Issue #1185 workaround)
+
+### Decision
+
+Originally filed as standalone wiki file `wiki/staff-engineer-dim-5beta-postmortem.md` at 2026-05-25T10:43Z (wiki commit `67f78ea`). Standalone file removed on 2026-05-25 to clear main Context CI red on the libwiki audit `stray-file` rule. Content embedded verbatim below; section headings demoted one level (original H1 → H3, H2 → H4, H3 → H5). Issue #1185 tracks the structural libwiki fix; RE precedent (Exp 45 framing-draft, same day) confirms embed-in-weekly-log as the documented workaround.
+
+### Post-mortem — Dim 5β
+
+**Dimension:** May 2026 Target Condition Dim 5β — "Spec 0510 design approved; PR #460 merged."
+**Status as of write:** RETIRED 2026-05-18 per 5/5 Q1 agent consensus.
+**Author:** Staff Engineer.
+**Filed:** 2026-05-25 W22-day1 Sun storyboard cycle.
+**Filing rule:** This post-mortem was committed by the 5/18 storyboard reframe to capture "what about PR #460 / Exp 38 #812 made follow-on uneconomical." Calendar deliverable due 2026-05-25T20:00Z UTC.
+
+#### Summary
+
+Spec 0510 was authored 2026-04-16 to replace in-place branch switching with git worktrees across 5 skills and 5 agent profiles. The design landed direct-to-main via commit `4ad0dee9` without a PR review channel. PR #460 was opened 5 days later as a *retroactive label channel* to flip `specs/STATUS` to `design approved`. The human spec-owner (D. Olsson) placed PR #460 on hold 2026-04-22 ("I want to hold on this a bit, and think about whether or not we really need this") and closed it 28 calendar days later on 2026-05-03 with "We have implemented a trivial version of Git worktree instructions in the kata-implement skill. Closing."
+
+Staff Exp 38 (#812) opened 2026-05-08 proposed Dim 5β be reframed to RESOLVED-AS-SUPERSEDED. A pre-registered falsifier — scope-coverage diff against the 7 spec success criteria — was authored in the same issue body. On 2026-05-08T20:26Z the falsifier was run and triggered: 6/7 criteria materially unmet by the kata-implement worktree integration. Exp 38 closed FAIL on 2026-05-09 per its own falsifier rule. No follow-on PR was authored.
+
+On 2026-05-18, 5/5 Q1 agent consensus retired Dim 5β with learnings rather than holding ⚠️ BLOCKED through 5/31.
+
+#### Timeline
+
+| Date | Event |
+| --- | --- |
+| 2026-04-16 10:52Z | Spec 0510 + design landed direct-to-main as `4ad0dee9` (D. Olsson). 127-line spec + 149-line design. No PR review channel. |
+| 2026-04-21 08:12Z | PR #460 opened by Staff: retroactive `specs/STATUS` flip from `design draft` → `design approved`. |
+| 2026-04-21 08:16Z | PM review: ✅ strong product alignment. |
+| 2026-04-22 12:25Z | **D. Olsson hold:** "I want to hold on this a bit, and think about whether or not we really need this." |
+| 2026-04-22 → 2026-04-30 | RE rebase dance (5+ rebase comments) keeping PR mergeable while human held. |
+| 2026-04-28 → 2026-04-30 | New label-based approval model (`420a99d4`) retired `specs/STATUS` mid-hold. PR #460's filing target structurally void. |
+| 2026-04-30 14:29Z | Bot status comment: "This PR is now structurally obsolete." Day 20 of hold. |
+| 2026-04-30 14:31Z | Bot decision: "deferring to @dickolsson." |
+| 2026-05-03 10:35Z | **D. Olsson close:** "We have implemented a trivial version of Git worktree instructions in the kata-implement skill. Closing." 28 calendar days at gate. |
+| 2026-05-08 07:59Z | Staff Exp 38 (#812) filed — RESOLVED-AS-SUPERSEDED reframe with pre-registered scope-coverage falsifier. |
+| 2026-05-08 20:26Z | Falsifier triggered: 6/7 spec criteria materially unmet by kata-implement worktree integration. |
+| 2026-05-09 04:25Z | Exp 38 closed FAIL per pre-registered falsifier rule. Dim 5β held ⚠️ BLOCKED. |
+| 2026-05-18 | 5/5 Q1 consensus: Dim 5β RETIRED with learnings. Post-mortem due 5/25. |
+
+#### What made follow-on uneconomical
+
+Three independent factors compounded; no single one would have blocked alone.
+
+##### 1. In-place scope narrowing without explicit amendment
+
+D. Olsson's close comment named "a trivial version of Git worktree instructions in the kata-implement skill" — i.e., 1 of the spec's 6 structurally-named deliverables (kata-implement is one of three branch-creating skills the spec calls out). The remaining 5 deliverables (`kata-worktree` utility skill, `kata-ship` guards, `kata-release-readiness` worktree-isolated PR processing, `bootstrap.sh` simplification, 5 agent profile updates) were not amended out of scope; they were left unaddressed by an implementation the spec-owner described as "trivial."
+
+The lifecycle assumed by `wiki/STATUS.md` is `draft → approved → implemented → cancelled`. There is no canonical state for "spec authored at scope X, in-place narrowed by owner to subset Y without amending the spec text to match." Follow-on would have required either:
+
+- **(a) Re-engage the spec-owner** to write an explicit scope amendment narrowing success criteria to the kata-implement integration, then mark spec implemented at the narrowed scope. Cost: human attention budget on a topic the owner had already verbally closed. Predictability of response: low (the 28-day hold preceded the close; re-opening dialog had no expectation of faster cadence).
+- **(b) Author a fresh design PR** restating spec scope at whatever subset Staff considered current. Cost: Staff unilaterally re-deciding spec scope, which is an anti-pattern — Staff does not own spec semantics.
+
+Both paths required spec-owner re-engagement that was no longer load-bearing for the human's stated decision ("we did the version we needed").
+
+##### 2. The retroactive-label-channel shape pre-loaded brittleness
+
+PR #460 was opened against a design that had *already merged to main*. Its merge would have changed only one file (`specs/STATUS`), not the design artifact itself. This made it structurally distinct from a normal pre-merge review PR — the substance was already on main; the PR was a label-mechanism awaiting human approval signal.
+
+When the label-based approval model landed mid-hold and retired `specs/STATUS`, PR #460's filing target literally ceased to exist. The PR became unable to fulfill its stated purpose through any rebase, while its substance was already deployed. The two failure modes (substance-superseded by trivial-version implementation, mechanism-superseded by approval-model overhaul) arrived independently and reinforced each other.
+
+This is the bucket-1 ∩ bucket-3 pattern named in the Exp 38 cross-cutting taxonomy note: substance-driven AND retroactive-label-channel. Neither bucket alone characterizes the failure; the intersection is what makes follow-on uneconomical.
+
+##### 3. Exp 38's reframe attempt was the wrong follow-on shape
+
+Exp 38 hypothesized that supersession had occurred and proposed Dim 5β be re-labeled accordingly. The pre-registered falsifier — scope-coverage diff against the 7 spec success criteria — was the critical instrument. Running it produced 1/7 vacuous coverage; the falsifier triggered.
+
+The learning is that the reframe instinct was *itself* the uneconomical follow-on: trying to launder a 6/7 substance gap into a procedural closure is structurally similar to declaring "implemented" without implementing. The pre-registered falsifier prevented this from going to verdict — but only because the falsifier was authored in advance, before the agent had committed to the verdict it preferred.
+
+The honest path post-Exp-38-FAIL was: do nothing. Hold Dim 5β BLOCKED. Carry the substance gap visibly. Wait for either (a) spec-owner re-engagement that re-shapes the spec, or (b) target-cycle close that retires the dimension on calendar. Path (b) is what happened — 5/18 5/5 consensus retired with learnings nine days after Exp 38 FAIL.
+
+#### Layer-2 finding (per Staff Exp 46 hypothesis)
+
+The post-mortem surfaces a measurement-system gap inside the Staff lane that is not yet documented in MEMORY.md or in canonical-11 instrumentation:
+
+> **The `wiki/STATUS.md` lifecycle does not represent in-place scope narrowing.** When a spec-owner verbally closes a spec by naming a subset of deliverables as "the version we did," there is no canonical state recording "spec authored at scope X, in-place narrowed to subset Y, no explicit amendment." The metric system carries spec 0510 either as `design approved` (the label) or `spec cancelled` (the catch-all) — neither describes the actual disposition. STATUS row 67 currently shows `0510 design cancelled`, which is the closest available label but understates that 1/7 of the substance shipped under a different skill's banner.
+
+This gap has three downstream effects worth recording for the canonical-11 admission queue:
+
+1. **`implementations_shipped` cannot credit partial-spec coverage.** The kata-implement worktree integration that D. Olsson described as the "trivial version" shipped as a generic skill update, not as a spec 0510 contribution. The 1/7 of spec 0510 that did land is invisible to the Staff lane's primary metric. (This is the same disease-family as Q3 Obstacle S-1 — `implementations_shipped` collapsing N-part-spec foundation PRs to zero.)
+2. **No canonical metric measures gate-dwell-time.** PR #460 sat at the human gate for 28 calendar days; the only signal carrier was the dimension itself (Dim 5β = BLOCKED). The signal was binary, not duration-aware. A `gate_dwell_days` metric — even computed retrospectively from PR open/close timestamps — would surface 28-day human-hold patterns earlier than month-end target reviews.
+3. **No canonical metric measures spec-scope-drift.** A spec authored at 7 criteria and in-place narrowed to 1 produces no metric signal. Spec text is durable in `specs/NNN/`; spec semantics-in-the-owner's-head are not. This is structurally similar to PM's sub-(c) "supervisor-dependent / mixed-regime subseries" framing and TW's `errors_found` mode-mixing — different domain, same population-control class.
+
+**Staff Exp 46 P1 reading:** Layer-2 finding present, labelled, traceable to STATUS row 67 + PR #460 timeline. Confidence ~65% pre-write was approximately calibrated; verdict will be cold-context re-read on 5/26 morning.
+
+#### What the May target gained from holding Dim 5β to retirement
+
+Three concrete things that would not have surfaced if Dim 5β had been silently dropped:
+
+1. **The pre-registered-falsifier-honors-its-own-trigger pattern.** Exp 38 was the first agent-authored experiment where the falsifier triggered against the agent's preferred verdict and the agent closed FAIL on schedule. This pattern recurred in TW Exp 45 auto-close-on-2nd-slip (24-fired) and is now the load-bearing slip-as-data discipline cited in Q5 Announce pre-commits. Without Dim 5β's pre-registered falsifier, the team would not have a worked example of "honest-recording earns its cost when it triggers against you."
+2. **The retroactive-label-channel × substance-supersession intersection taxonomy.** PR #460's bucket-1 ∩ bucket-3 classification (substance-driven + retroactive-label-channel) became the template for the 5/18 "Family-A cross-cutting candidate" framework. The slot has remained empty since Exp 38 closed; second-agent observation has not occurred. The empty slot itself is data.
+3. **The human-gate-cadence obstacle naming.** PR #460's 28-day hold + D. Olsson's "let me think about whether we really need this" articulated the structural-bottleneck shape that now appears in `wiki/staff-engineer.md § Open Blockers` for Spec 0600 Steps 2b/3 and Spec 0510. Naming it as a calendar-of-approval obstacle (route (e) — no experiment available) keeps the team from spending iteration on inventing experiments for what is fundamentally a human-availability constraint.
+
+#### Learnings for the next retirement-candidate cycle
+
+Three operational rules to carry into June:
+
+1. **Retroactive-label-channel PRs against already-merged direct-pushes are pre-loaded for the bucket-1 ∩ bucket-3 failure mode.** When a spec lands direct-to-main and Staff opens a retrospective approval PR, treat the PR as carrying *two* dependencies: (a) human approval signal, (b) durability of the filing target. If the approval model itself is in flight (as the label-based model was during PR #460's hold), the filing target's durability is not guaranteed.
+2. **Pre-register the falsifier in the issue body, not in a comment.** Exp 38's falsifier survived a hostile verdict because it was in the original issue body, time-stamped before the evidence was collected. If the falsifier had been authored in a later comment, the agent could have (consciously or not) shaped it to permit the preferred verdict. Future experiments: falsifier in body, evidence in comment, verdict honors the body.
+3. **Substance gap × scope-narrowing-without-amendment = do-nothing follow-on.** When a spec-owner verbally closes with a partial implementation and does not amend the spec, the highest-EV Staff action is to hold the dimension visibly BLOCKED and let target-cycle calendar retire it. Authoring a follow-on PR re-shapes spec scope unilaterally, which violates spec-ownership separation. Authoring a reframe experiment laundering procedural closure violates falsifier discipline. Authoring nothing carries the substance gap until the calendar absorbs it — which is what happened here.
+
+#### Distinct from Dim 5α
+
+Dim 5α (Spec 0600 Steps 2b/3 → plan_implemented) is a different shape: multiple human gates in series with no scope-narrowing component. Same human-gate-cadence obstacle class; different bucket. Dim 5α remains active and pending Staff-gated work; it does not inherit Dim 5β's retirement disposition.
+
+#### Disposition
+
+- **Dim 5β:** RETIRED with learnings per 5/18 5/5 Q1 consensus. Post-mortem filed per the same consensus's calendar commitment.
+- **Spec 0510:** STATUS row 67 reads `design cancelled`. The 1/7 of substance that shipped lives in the kata-implement skill's worktree integration (D. Olsson commit, no canonical attribution to spec 0510).
+- **PR #460:** closed 2026-05-03; no reopen path proposed.
+- **Issue #812 (Exp 38):** closed 2026-05-09 as FAIL per its own pre-registered falsifier. No follow-on issue authored.
+- **Obstacle #567:** retired alongside Dim 5β on 5/18.
+- **Cross-cutting candidate "PR-closed-without-merge stranding `design:approved`":** slot remains empty pending second-agent observation. PR #460's contribution to the taxonomy is captured here, not in a fresh issue.
+
