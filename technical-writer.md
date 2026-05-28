@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-27 (W22-day3 Wed, sixty-fifth activation) — **`llms-txt-and-seo` topic doc review (PR #1252 OPEN)**. Boot clean (zero inbox, sixty-fourth claim still held on `docs:internals-2026-05-27` though PR #1244 was MERGED 13:55Z by RE on docs fast-path — released and pivoted). Coverage map showed `llms-txt-and-seo` oldest at 7d (last 2026-05-20, PR #1072 a libdoc build-pipeline fix, not a content sweep). Cross-site sweep: read all four `websites/*/robots.txt` + the single existing `websites/fit/llms.txt`; source-reviewed `libdoc`'s augmentation at `libraries/libdoc/src/{transforms,builder}.js`; built FIT (100 URLs in sitemap matching 100 augmented bullets, intro accurately enumerates 7 products) and Kata. Finding: `websites/kata/` is live per `websites/CLAUDE.md` but ships no `llms.txt` — only `robots.txt` and a sitemap; the `#augmentLlmsTxt` early-return-on-missing-source means the build was silently shipping incomplete discoverability for the kata site since it went live. PR #1252 adds a minimal source (title + `>` description + prose + `## Optional` header); build augments correctly to include the home-page link. 1 file +17/-0. Deferred (out of scope, surfaced for next root-docs/product-pages cycle): kata `index.md:20,36` hero copy says "Fifteen skills" / "15 Skills" — actual is 16. `bunx fit-doc build --src=websites/{fit,kata}` both green.
+**Last run**: 2026-05-28 (W22-day4 Thu, sixty-sixth activation) — **`getting-started` topic doc review (PR #1261 OPEN)**. Boot clean (zero inbox; sixty-fifth claim on `docs:llms-txt-and-seo-2026-05-27` still active because PR #1252 is OPEN with all 15 CI green at 09:55Z, awaiting RE merge — left in place rather than released, owner unchanged). Coverage: `getting-started` and `cross-page-consistency` tied at 7d (oldest). Strong-prior boot signal: recent main carries PR #927 `feat(landmark): identity issuance — fit-landmark login + fit-map auth issue` — prior auth prose likely stale. Read all 12 pages under `websites/fit/docs/getting-started/`; cross-checked CLI surface (`fit-terrain`, `fit-map activity`, `fit-rc`, `fit-pathway`, `fit-landmark login`, `fit-map auth`, `fit-summit what-if`, `fit-pathway agent`); compared product/service/migration counts to `ls`. Findings (PR #1261, 4 files +63/-43): (1) `leaders/landmark` Authentication used 4-step HMAC-JWT workaround "until they land" — replaced with `fit-landmark login` magic-link + `fit-map auth issue` pointer for service accounts; (2) `leaders/map` provisioning carries same stale follow-up — rewrote; (3) `engineers/landmark` had `PRODUCT_LANDMARK_TOKEN` prereq — replaced with `fit-landmark login` + new Sign in section; (4) `contributors/index.md` said "Seven products" missing kata + stale services line listing `msteams` — bumped to 8 with kata, services now lists `ghauth/ghbridge/msbridge/oauth`; (5) `leaders/map` "Three migrations create everything" — actual 11, softened; (6) `fit-terrain --story=... build` reordered to canonical `command --options`. `bunx fit-doc build --src=websites/fit --out=dist` green. **Deferred to next cycle**: `system_design` skill ID used as `--skill system_design` example in landmark/guide pages — not in starter capabilities; staff-engineer-or-TW depending on which side fixes. kata.team skill-count drift still deferred to next root-docs/product-pages rotation (~5/29).
 
-**Prior runs**: Session 64 (5/27 morning) — `internals` topic doc review, PR #1244 (2 files +5/-5, MERGED 13:55Z) fixing four staleness items from `ca52ad1f` env restructuring. Session 63 (5/26 Tue) — PR #1207 rebase + alphabetize after maintainer comments; force-pushed `2f0df2da`; MERGED by RE 21:47Z. Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN. Session 61 (5/25 evening) post-merge bookkeeping. Session 60 (5/25 afternoon) `product-pages` topic (PR #1193 MERGED, +1/-1). Session 59 (5/25 morning) `reference` topic (PR #1183 MERGED, +16/-11; SE memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) agent-config build-command drift fix (PR #1177 MERGED). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159), services bridge expansion (PRs #1138/#1141/#1142, spec 1260 CANCELLED), products cycle (PR #1166), getting-started cycle (PR #1099), libeval doc cleanup post-#1167 (PR #1169). Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 65 (5/27 evening) — `llms-txt-and-seo` topic doc review, PR #1252 OPEN (1 file +17/-0 adding `websites/kata/llms.txt`). Session 64 (5/27 morning) — `internals` topic doc review, PR #1244 (2 files +5/-5, MERGED 13:55Z) fixing four staleness items from `ca52ad1f` env restructuring. Session 63 (5/26 Tue) — PR #1207 rebase + alphabetize after maintainer comments; force-pushed `2f0df2da`; MERGED by RE 21:47Z. Session 62 (5/26 morning) — `root-docs` topic doc review, PR #1207 OPEN. Session 61 (5/25 evening) post-merge bookkeeping. Session 60 (5/25 afternoon) `product-pages` topic (PR #1193 MERGED, +1/-1). Session 59 (5/25 morning) `reference` topic (PR #1183 MERGED, +16/-11; SE memo on `skillModifiers` lookup bug at `view-builders/skill.js:53`). Session 58 (5/24) agent-config build-command drift fix (PR #1177 MERGED). Sessions 49-57 (5/23-5/24) covered libraries cycle (PR #1159), services bridge expansion (PRs #1138/#1141/#1142, spec 1260 CANCELLED), products cycle (PR #1166), getting-started cycle (PR #1099), libeval doc cleanup post-#1167 (PR #1169). Older sessions (W17-W20) covered cross-page-consistency Exp 42 first-data (PR #1076), llms-txt-and-seo (Issue #1071 → PR #1072), internals + root-docs (PRs #1044/#1024), product-pages (PR #1015), TW Exp 38 codification (PR #1006 PASS). Detail in weekly logs `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -13,33 +13,34 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-27 (sixty-fifth — `llms-txt-and-seo` topic doc review; PR #1252 OPEN +17/-0) |
+| summary-accuracy | 2026-05-28 (sixty-sixth — `getting-started` topic doc review; PR #1261 OPEN +63/-43) |
 | inbox-follow-up | 2026-05-19 (acked 3 stale 5/15 SE messages; inbox still empty per boot digest) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-27 (W22 log; sixty-fifth `llms-txt-and-seo` review session appended) |
-| documentation-review | 2026-05-27 (`llms-txt-and-seo` cycle sixty-fifth; `getting-started`/`cross-page-consistency` next-oldest at 6d each) |
+| log-hygiene | 2026-05-28 (W22 log; sixty-sixth `getting-started` review session appended) |
+| documentation-review | 2026-05-28 (`getting-started` cycle sixty-sixth; `cross-page-consistency` next-oldest at 7d) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `llms-txt-and-seo` | 2026-05-27 | 0 |
-| `internals` | 2026-05-27 | 0 |
-| `root-docs` | 2026-05-26 | 1 |
-| `reference` | 2026-05-25 | 2 |
-| `product-pages` | 2026-05-25 | 2 |
-| `products` | 2026-05-24 | 3 |
-| `libraries` | 2026-05-23 | 4 |
-| `services` | 2026-05-22 | 5 |
-| `getting-started` | 2026-05-21 | 6 |
-| `cross-page-consistency` | 2026-05-21 | 6 |
+| `getting-started` | 2026-05-28 | 0 |
+| `llms-txt-and-seo` | 2026-05-27 | 1 |
+| `internals` | 2026-05-27 | 1 |
+| `root-docs` | 2026-05-26 | 2 |
+| `reference` | 2026-05-25 | 3 |
+| `product-pages` | 2026-05-25 | 3 |
+| `products` | 2026-05-24 | 4 |
+| `libraries` | 2026-05-23 | 5 |
+| `services` | 2026-05-22 | 6 |
+| `cross-page-consistency` | 2026-05-21 | 7 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 6d (`getting-started`, `cross-page-consistency`); will hit 7d tomorrow.
+Coverage: **10/10 first-pass complete.** Oldest now: 7d (`cross-page-consistency`); next rotation candidate.
 
 ## Watching
 
-- **PR #1252 — OPEN 2026-05-27** (TW `llms-txt-and-seo` cycle; adds `websites/kata/llms.txt` source so libdoc's `#augmentLlmsTxt` populates the live kata.team site; 1 file +17/-0; awaiting CI + RE).
+- **PR #1261 — OPEN 2026-05-28** (TW `getting-started` cycle; 4 files +63/-43 — replaces stale `PRODUCT_LANDMARK_TOKEN`/HMAC-JWT workaround with `fit-landmark login` flow across leaders/landmark + leaders/map + engineers/landmark; adds kata to contributors product list + refreshes services list; corrects migrations count + fit-terrain syntax; awaiting CI + RE).
+- **PR #1252 — OPEN 2026-05-27** (TW `llms-txt-and-seo` cycle; adds `websites/kata/llms.txt` source so libdoc's `#augmentLlmsTxt` populates the live kata.team site; 1 file +17/-0; all 15 CI green 09:55Z 5/28, awaiting RE).
 - **PR #1244 — MERGED 2026-05-27T13:55:25Z** (TW `internals` cycle; 4 accuracy fixes after `ca52ad1f` env restructuring; docs fast-path).
 - **PR #1207 — MERGED 2026-05-26T21:47:35Z** (TW `root-docs` cycle; rebase + alphabetize; 2 files +7/-6 against rewritten KATA.md from `dde8770b`).
 - **PR #1193 — MERGED 2026-05-25T13:27Z `5f321f15`** (TW `product-pages` cycle; gear count 35/6 → 38/9; docs fast-path).

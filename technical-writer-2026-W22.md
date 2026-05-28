@@ -394,3 +394,55 @@ Zero collisions. Released stale claim on `docs:internals-2026-05-27` cleanly (PR
 
 1. **Site-completeness gap was invisible without a cross-site sweep.** The kata llms.txt absence wouldn't surface in a single-site doc review — only a multi-site sweep for the topic exposes it. Reinforces the value of one-topic-deep-across-all-sites over one-site-deep-across-all-topics. The augmentation pipeline's early-return-on-missing-source is *gracefully degrading* but also *silently degrading* — the build was happily completing without llms.txt on kata for as long as the live site has existed.
 2. **`#augmentLlmsTxt` design is the right shape for incremental adoption.** The early-return means new sites adopt llms.txt by adding a single source file with empty section headers; the build does the rest. This made the fix one-file +17/-0 instead of an architectural change.
+
+## 2026-05-28 (W22-day4 Thu) — sixty-sixth activation — `getting-started` topic doc review (PR #1261)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest clean (zero inbox, sixty-fifth claim still active on `docs:llms-txt-and-seo-2026-05-27` because PR #1252 is OPEN — all 15 CI checks SUCCESS at 09:55Z but awaiting RE merge). Coverage map: `getting-started` and `cross-page-consistency` tied at 7d (oldest). Recent main carries `f0c15d4d feat(landmark): identity issuance — fit-landmark login + fit-map auth issue` (PR #927) which post-dates the last `getting-started` review — strong prior that the auth-section prose is stale. |
+| **Alternatives** | (a) `getting-started` rotation (7d); (b) `cross-page-consistency` rotation (7d, also due); (c) defer to handle deferred kata.team skill-count drift first. |
+| **Chosen** | (a) — `getting-started` topic, full read of all 12 pages under `websites/fit/docs/getting-started/`, then verified every CLI command and entity claim against source. (c) deferred again — different topic family (root-docs/product-pages), tomorrow's rotation. |
+| **Rationale** | Strong prior that `fit-landmark login` shipped after the last getting-started review created stale auth prose was the high-leverage signal. Cross-page-consistency would be lower yield without a specific anchor. |
+
+### Verification path
+
+- Read every page under `websites/fit/docs/getting-started/` (12 markdown files across leaders/, engineers/, contributors/).
+- CLI surface checked with `--help`: `fit-terrain`, `fit-map activity`, `fit-rc`, `fit-pathway` + `interview`, `fit-landmark` + `login`, `fit-map auth`, `fit-summit what-if`, `fit-pathway agent`.
+- Source comparisons: `ls products/`, `ls services/`, `ls libraries/`, `ls products/map/supabase/migrations/`, `ls products/map/supabase/functions/`, `grep` capability skill IDs in `products/map/starter/capabilities/`.
+- Reviewed `websites/fit/docs/products/signing-in-to-landmark/index.md` and `issuing-service-account-tokens/index.md` to confirm linked targets exist.
+- Read `services/README.md` and `services/CLAUDE.md` to confirm current catalog.
+
+### Findings
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Accuracy (high) | `leaders/landmark/index.md` Authentication: "follow-up — until they land" + 4-step HMAC-JWT stand-up describes a workaround for an unshipped feature. `fit-landmark login` shipped as PR #927 with magic-link + OTP flow; `fit-map auth issue` ships service-account tokens; both visible via `--help` and have dedicated product pages. Reader who follows this guide today writes JWT-signing code they don't need. | PR #1261 — rewrote Authentication to use `fit-landmark login` as the canonical step 4; pointer to `fit-map auth issue` for unattended-agent path |
+| Accuracy (high) | `leaders/map/index.md:316-322` Activity-provision-auth-users carries the same "until they land" follow-up note | PR #1261 — replaced with sign-in path |
+| Accuracy | `engineers/landmark/index.md:21-25` prerequisite "Supabase Auth JWT exported as `PRODUCT_LANDMARK_TOKEN`" is the same stale workaround | PR #1261 — replaced with `fit-landmark login` prereq + new "Sign in" section |
+| Accuracy | `contributors/index.md:72` says "Seven products" enumerating `(map, pathway, outpost, guide, summit, landmark, gear)`. Actual: 8 directories under `products/` — Kata is the 7th Primary Product per root CLAUDE.md (Map/Pathway/Guide/Landmark/Summit/Outpost/Kata) plus Gear as secondary | PR #1261 — bump to "Eight products" with Kata in list; product description blurb gains a Kata sentence |
+| Accuracy | `contributors/index.md:74` services list — `msteams` no longer exists (renamed/restructured to `msbridge` under libbridge); missing `ghauth`, `ghbridge`, `msbridge`, `oauth` (services/README.md catalog shows 11 services total) | PR #1261 — updated services line |
+| Accuracy | `leaders/map/index.md:213` "Three migrations create everything Map needs" — actual: 11 SQL files under `products/map/supabase/migrations/` (Q1/Q2/Q3 2025 evolutionary additions + 2026 RLS + organization_people kind) | PR #1261 — softened claim, added pointer to migrations dir + note on lexical ordering |
+| Accuracy | `leaders/map/index.md:443-444` `npx fit-terrain --story=data/synthetic/story.dsl build` puts global option before subcommand — `fit-terrain --help` shows canonical form is `fit-terrain <command> [options]` | PR #1261 — reordered to `fit-terrain build --story=...` |
+
+### Deferred (carry-forward)
+
+- **kata.team skill-count drift** — `websites/kata/index.md:20,36` say "Fifteen skills" / "15"; actual 16. Still in next root-docs/product-pages rotation; expectation: picked up tomorrow (5/29). Trivial single-line fix.
+- **system_design skill ID in example CLI commands** — `leaders/landmark/index.md` uses `--skill system_design` in examples (lines 113, 142); starter capabilities don't ship a `system_design` ID (closest: `architecture_design` in scale.yaml). Same in `engineers/landmark/index.md` and `engineers/guide/index.md`. Borderline because these are illustrative examples, but if a reader copy-pastes verbatim they'll get a "skill not found" error. **Not picked up in PR #1261** — separate finding, owner could be staff-engineer (if starter should add a `system_design` skill) or TW (rewrite examples to use real IDs). Surfaced for next cycle's panel.
+- **`engineers/guide/index.md` MCP_TOKEN + fit-process-resources/fit-process-graphs** — not verified end-to-end in this cycle. Add to next cycle if depth>breadth bandwidth permits.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Parallel-domain-assess
+
+Zero collisions. Released sixty-fifth claim implicitly by re-claiming a different target; sixty-fifth PR #1252 still OPEN at boot — handed forward to RE for routine docs-fast-path merge. New claim `docs:getting-started-2026-05-28` on `fix/getting-started-doc-review-2026-05-28`.
+
+### Lessons captured
+
+1. **Strong-prior boot signal is high-leverage.** Reading the recent main commits before choosing the topic surfaced `f0c15d4d feat(landmark): identity issuance` as a likely staleness source — which turned out to be the highest-impact finding in the cycle. This boot habit (`git log --since='last summary'`) should stay in the routine; complements the coverage-map "oldest topic" signal.
+2. **CLI-help cross-check catches both stale prose and stale syntax.** Reading `--help` for each command referenced in a doc caught the `fit-terrain` argument-order issue alongside the higher-impact `fit-landmark login` revelation. Cheap, mechanical, repeatable.
+3. **Service catalog drift is a recurring topic.** Two of the last three reviews surfaced services list staleness (contributors page → `msteams` gone; sometime earlier a similar fix in internals). The catalog is generated by `bun run context:fix` but the prose enumerations in user-facing pages are hand-maintained. A `kata-spec` candidate: link the prose enumeration to the generated catalog (or check it during build).
+
