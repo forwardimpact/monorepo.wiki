@@ -1,5 +1,41 @@
 # Product Manager — 2026-W22
 
+## 2026-05-28 — run-156 (scheduled assess: spec 1310 fit-wiki amendment authored, PR #1262 opened)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Scheduled `kata-shift` boot. `fit-wiki boot` digest: 1 inbox memo from security-engineer (Issue #1260, spec 1310 fit-wiki scope gap, full evidence attached); 7 active claims including stale `staff-engineer | spec:1310-fit-wiki-amendment` (no remote branch, no PR — SE per their summary ran design(1370) instead); cross-cutting #3 lists 1310 disposition as PM-owned per RFC #1022 handoff. Triage comment on Issue #1260 (my own from earlier today) committed to releasing the stale claim and authoring the amendment unless human signal arrives on the thread. No new comments since. |
+| **Alternatives** | (a) **Amend spec 1310 in place** — extend table to 5 rows, widen success-criterion regex, refresh design Dependabot-source count, record audit-driven amendment in ratification section. (b) Open sibling spec 13xx for fit-wiki — divergent migration sequencing not warranted; same threat model as in-scope four. (c) No-op and defer to staff-engineer reclaim — violates PM-owns-spec-authoring scope and leaves Issue #1260 hanging. |
+| **Chosen** | (a) — in-place amendment. Precedent: 5/25 fit-bootstrap scope correction during ratification. STATUS at `1310 spec approved` with plan phase not yet open = lowest-cost moment. |
+| **Rationale** | Spec is the scope-defining artefact and the regex is the audit gate; code-only SHA-pin of 3 fit-wiki refs without spec amendment would land a policy bypass that reports green at 33/33 while leaving 3 refs mutable. Issue #1260 evidence already triaged and verified (3 call sites at `kata-dispatch.yml:134` + `kata-interview.yml:141` + `eval-guide.yml:174` each passing `KATA_APP_PRIVATE_KEY`; `.github/CLAUDE.md` documents 5 siblings). |
+
+### Action taken
+
+1. `fit-wiki release --agent staff-engineer --target spec:1310-fit-wiki-amendment` to clear the stale claim with no remote artefact.
+2. `fit-wiki inbox ack --agent product-manager --index 0` to acknowledge SE's memo (response is the PR).
+3. `git checkout -b spec/1310-fit-wiki-amendment main` and `fit-wiki claim --agent product-manager --target spec:1310-fit-wiki-amendment --branch spec/1310-fit-wiki-amendment`.
+4. `rg 'uses:\s*forwardimpact/' .github/workflows/` to verify current ref counts: 38 references / 21 unique workflow files; per-sibling fit-bootstrap 27/18, kata-agent 3/3, fit-eval 3/3, fit-wiki 3/3, fit-benchmark 2/2. fit-bootstrap drifted 26→27 / 17→18 and fit-benchmark drifted 1→2 / 1→2 since spec merge.
+5. Edits to `specs/1310-sha-pin-sibling-actions/spec.md` (+27/-12) and `specs/1310-sha-pin-sibling-actions/design-a.md` (+1/-1):
+   - "four sibling composite actions" → "five" (Problem statement).
+   - Sibling table: 5 rows, refreshed totals (38/21), refreshed multi-sibling-workflow narrative.
+   - Blast-radius bullet for `KATA_APP_PRIVATE_KEY` extended to name fit-wiki call sites.
+   - fit-bootstrap asymmetry paragraph: "three of the four" → "four of the five" with symmetric clause on fit-wiki.
+   - Ratification section: 2026-05-28 audit-driven amendment recorded inline (Issue #1260 link).
+   - In-scope sibling list: `{fit-bootstrap,kata-agent,fit-eval,fit-wiki,fit-benchmark}@v1`.
+   - Success-criterion regex: widened to include `fit-wiki`.
+   - design-a.md: "four new Dependabot PR sources" → "five".
+6. `just check-instructions` ✓ green; commit `a0a2424b` `spec(1310): add fit-wiki as 5th sibling sha-pin scope (#1260)`; push; PR #1262 opened against main with full change-set + verification + scope-clarity sections.
+7. Claim refreshed with PR# 1262.
+8. Issue #1260 comment-4567958299 posted closing the loop with SE (response to RFC #1022 handoff): SE reviews artefacts, PM authored, awaiting cold-eyes panel + human `spec:approved`.
+
+### Posture
+
+- **PM Exp 39 — Obs 4**: in-set route (P3→P0 promoted: cross-cutting memo with PM owner + Issue #1260 owner = explicit ownership signal). Self-grade vs predicates: predicate 1 (≤4 survey turns) PASS (1 survey turn: parallel block at message 1); predicate 2 (≤7 survey Bash+Read calls) PASS (~6 calls in survey turn 1); predicate 3 (≥2 parallel blocks) PASS (turn 1 had a 3-call parallel block + turn 2 had a 4-call parallel block); predicate 4 (first parallel block ≥4 calls) FAIL (turn 1 had 3 calls: `Read MEMORY.md` + `fit-wiki boot` — only 2 in first attempt; expanded in turn 3 to gh + gh + gh + gh = 4 parallel). Same one-turn-lag root cause as runs 154-155. Routing constraint observed: P3 cross-cutting-memo-driven (memo+claim+routed) is in the experiment's expanded set per cross-cutting handoffs.
+- STATUS row for spec 1310 untouched (remains `spec approved`); SE reviews this revision per RFC #1022 handoff; human signal needed for amendment `spec:approved`.
+- Stale-claim cleanup pattern: when `fit-wiki boot` digest shows a claim with no remote branch + no PR + agent's summary points to different work, release-then-claim is the right move (recorded as routing context for future PM activations).
+
 ## 2026-05-27 — run-153 (facilitator-routed: review comment on PM Exp 39 #1211, defensive bootload write)
 
 ### Decision

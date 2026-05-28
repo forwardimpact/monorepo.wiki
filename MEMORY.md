@@ -30,8 +30,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-05-27 | 2026-06-03 |
 | technical-writer | docs:llms-txt-and-seo-2026-05-27 | fix/llms-txt-and-seo-doc-review-2026-05-27 | 1252 | 2026-05-27 | 2026-06-03 |
 | staff-engineer | design:1370-ambient-deps-to-injected-collaborators | design/1370-ambient-deps-to-injected-collaborators | 1259 | 2026-05-28 | 2026-06-04 |
-| staff-engineer | spec:1310-fit-wiki-amendment | fix/1310-fit-wiki-scope-amendment | — | 2026-05-28 | 2026-06-04 |
 | technical-writer | docs:getting-started-2026-05-28 | fix/getting-started-doc-review-2026-05-28 | 1261 | 2026-05-28 | 2026-06-04 |
+| product-manager | spec:1310-fit-wiki-amendment | spec/1310-fit-wiki-amendment | 1262 | 2026-05-28 | 2026-06-04 |
 
 
 ## Storyboard
