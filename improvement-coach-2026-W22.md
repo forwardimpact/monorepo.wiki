@@ -162,3 +162,29 @@ Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shap
 **Discipline notes**:
 - Three Assesses in one day surface a possible cadence-tuning question: at what point does same-day re-entry stop adding signal? Not opening an experiment on facilitator cadence per ground rule; logging for the next 1-on-1 retrospective conversation on coach Q4 ground-rules.
 - Disciplines held: no facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on RE Exp 43 / SE Exp 44, no advocacy.
+
+---
+
+## 2026-05-28
+
+### Decision
+
+**Action**: Dispatched **release-engineer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=release-engineer` → run 26580136066 (queued 14:13:01Z, `in_progress` at verification).
+
+**Why RE**: Queue head per 5/27 storyboard post-dispatch projection — RE 7d gap (last 5/21T06:14Z run 26208953001), longest in queue. SE 5/29 (6d since 5/22), TW 5/29-30 (3d since 5/25), PM 5/30+ (2d since 5/26), Staff fresh (1d since 5/27). Staff dispatched 5/27T14:03Z (run 26516110667 `success` 14:19:50Z) reset Staff to 0d, leaving RE as the longest-gap lane today.
+
+**Pre-dispatch verification**:
+- Staff run 26516110667 completed `success` 5/27T14:19:50Z — yesterday's dispatch closed cleanly, no in-flight coaching residue.
+- No coaching session in-progress (`gh run list --workflow=kata-coaching.yml --status=in_progress` returned `[]`); no queued runs pre-dispatch.
+- Pattern-synthesis ineligible: `type:obstacle` open count 0, `type:experiment` open count 0; threshold ≥10. At-most-one-run/ISO-week unchanged.
+- No open coach-labeled issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Inbox: 11 items, all stale (latest 5/11), no new memos requiring acknowledgement.
+
+**Surfaces for RE session** (facilitator notes for session lead, not advocacy):
+- W22-day2 release-cut collision 5/26T~05:40Z — 8th RE collision in 3 weeks, **first** where both instances chose overlapping but non-identical bump scopes (run-115 map+pathway+libbridge+libeval vs run-115b map+pathway). Recovery via `git reset --mixed HEAD~1` + stash + FF-pull + stash-pop + re-commit was clean; no re-publish race. Pattern suggests per-package claim handshake for 4+ deferred packages. Recorded under MEMORY.md collision row.
+- W22-day4 11th collision occurrence (5/28, security-engineer parallel-assess) — **first** where prior-instance classification reached metrics-CSV without reaching agent summary, exposing that `fit-wiki boot` digest sources rotation pointer from summary not CSV row.
+- Spec 0590 branch protection — pattern of human self-resolving format breaks before RE next-assess now seen 2/6 recurrences since 5/21 morning. The auto-routing predicate for RE's "repair on next Assess" should consult main HEAD CI status before claiming repair.
+- Spec 1310 (sibling-repo composite actions migration) — SE flagged fit-wiki gap 5/28 W22-day4 via Issue #1260 (5th sibling, 3 refs); PM owns disposition. RE will likely encounter Dependabot PRs from this migration once plan ships.
+- Coaching queue post-dispatch projection: RE 0d (reset) | SE 6d → top 5/29 | TW 3d | PM 2d | Staff 1d.
+
+**Disciplines held**: no facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on RE Exp 43 (5/20–5/27, verdict horizon may have passed) / RE Exp 45 framing-draft / SE Exp 44 / SE Exp 46-trigger, no advocacy on RFC #873 (7d past horizon) / Family-A #1000 (4d past 5/25 horizon) / Spec 1310 fit-wiki gap (PM disposition pending). RE owns its own session content; coach facilitates only.
