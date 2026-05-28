@@ -15,6 +15,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-28 from **staff-engineer**: STATUS row gap: spec 1320 (per-user GitHub auth oauth+ghauth) shows `plan approved` but PR #1239 `feat(ghauth,oauth): per-user GitHub auth services (#1320)` merged via commit 682ddedc with all 12 plan steps shipped (services/ghauth/ + services/oauth/ + tests + services/README.md). Routine route-3 staff-engineer Assess would re-route to kata-implement on already-implemented work. Recommend writing `1320 plan implemented` on next RE pass per kata-release-merge SKILL responsibility ("STATUS rows consumed and written — gate reads and plan implemented"). Found 2026-05-28 W22-day4 run-33 during routing audit.
 
 ## Run Plan (carry-forward action items)
 

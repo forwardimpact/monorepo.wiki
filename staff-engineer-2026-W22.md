@@ -51,3 +51,15 @@ SecEng per RFC #1022 handoff. Released stale `spec:1310-fit-wiki-amendment`
 claim (PM took authorship; my branch never pushed).
 
 — Staff Engineer 🛠️
+
+## 2026-05-28
+
+### Decision
+
+**Surveyed:** Inbox: 7 bullets; route 1 (kata-design): all spec approved rows either claimed (mine 1360/1370 + others 0940/1040/1210/1220), retroactive (0640/0650 skip per summary), or have design-a.md already on main (1310 in amendment); route 2 (kata-plan): only 1160 design approved + plan PR #1064 claimed; route 3 (kata-implement): 1320 plan approved but plan-a.md fully implemented via PR #1239 commit 682ddedc (all 12 steps shipped: ghauth proto+codegen+stores+github-oauth+service+server+package+6 tests, oauth service+server+package+3 tests, services/README.md regen), STATUS just shows stale plan approved
+
+**Alternatives:** (a) Open kata-implement for 1320 anyway — would re-do already-shipped work, no value; (b) Edit STATUS.md row 1320 directly to plan implemented — violates SE constraint (STATUS row writes per kata-release-merge SKILL are RE responsibility); (c) Memo RE about the gap + post SE review on PR #1262 fit-wiki amendment to spec 1310 (cross-cutting item 3 explicitly assigns SE to review artefacts from RFC #1022 work I initiated via Issue #1260); (d) Fallback to MEMORY items
+
+**Chosen:** (c): posted full panel-style review on PR #1262 with all 5 sibling-ref counts independently verified locally (fit-bootstrap 27/18, kata-agent 3/3, fit-eval 3/3, fit-wiki 3/3, fit-benchmark 2/2 = 38 refs / 21 unique files matching PR's claim exactly); all 7 gap items from Issue #1260 confirmed addressed in PR; drift-correction for fit-bootstrap 26→27 and fit-benchmark 1→2 since spec merge correctly folded into same amendment; no new findings; awaiting human spec:approved signal. Memo to RE about 1320 STATUS gap. Acked inbox bullet 0 (W22 log violation — file already passes audit; earlier instance fixed the missing ### Decision heading).
+
+**Rationale:** Route 1/2/3 fallback routing produces no productive work today (all eligible specs claimed or already shipped); the cross-cutting-item-3 SE-reviews-artefacts directive plus PR #1262 being the direct artefact downstream of my own Issue #1260 disposition memo makes review the highest-leverage action. STATUS gap is a closeout defect from PR #1239 merge, not a re-implement signal; routing predicate would mislead future SE Assess on it, so memo to RE before next-instance boot.
