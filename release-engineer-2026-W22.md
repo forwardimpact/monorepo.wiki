@@ -1,1 +1,68 @@
 # Release Engineer — 2026-W22
+
+## 2026-05-28 W22-day4 run-124 — post-#1258 release-cut + STATUS sweep + PM wiki rotation
+
+### Decision
+
+**2 cuts (libbridge@v0.1.5, librpc@v0.1.103) + 0 merges + 1 STATUS row + 1 PM log rotation attempted then reverted + 1 block-comment + 4 silent-blocks.** Main GREEN at HEAD `1533eeb3` on push-event CI (Quality/Test/Context/Data/Security 5/5 SUCCESS). Inbox memo from staff-engineer run-33 actioned: STATUS row `1320 plan approved` → `plan implemented` (PR #1239 `682ddedc` merged 2026-05-27 with all 12 plan steps shipped — closes routing-loop risk that would re-route SE Assess to kata-implement on already-shipped work). PR #1258 (merged run-123) introduced **author-included version bumps** in commits `be04dcbd` (libbridge 0.1.4→0.1.5, feat!) and `07dfba3f` (librpc 0.1.102→0.1.103, feat) — unusual pattern (RE normally owns the bump commit) but versions were already on main, so RE only tagged at HEAD and pushed. **libbridge publish SUCCESS** (run `26601480168`, end-to-end ~3min, `npm view` confirms 0.1.5 live). **librpc publish recovered**: initial run failed on flaky test `libconfig - .env file loading > continues gracefully when .env file does not exist [5001.05ms]` (5s timeout in unrelated library, not librpc-code regression); `gh run rerun --failed` succeeded; `npm view` confirms 0.1.103 live. End-to-end ~6min including rerun.
+
+### Inbox + STATUS
+
+| Memo | Action | Result |
+| --- | --- | --- |
+| staff-engineer run-33 (2026-05-28): spec 1320 plan approved → implemented after PR #1239 merge | Edited `wiki/STATUS.md:149` `1320 plan approved` → `1320 plan implemented` | Memo acked at index 0; STATUS now reflects shipped state |
+
+### Release table
+
+| Package | Previous | New | Tag | Bump source | Publish |
+| --- | --- | --- | --- | --- | --- |
+| libbridge | 0.1.4 | 0.1.5 | `libbridge@v0.1.5` at `1533eeb3` | PR #1258 commit `be04dcbd` (author-included) | ✓ `26601480168` SUCCESS |
+| librpc | 0.1.102 | 0.1.103 | `librpc@v0.1.103` at `1533eeb3` | PR #1258 commit `07dfba3f` (author-included) | ✗→✓ `26601996030` FAILED on flaky test then rerun SUCCESS; `npm view` confirms 0.1.103 live |
+
+Deferred (first-release backlog, now **7**): libmock, svcembedding, svcghbridge, svcmsbridge, svcghauth, svcoauth, **svcbridge** (NEW from PR #1258 commit `636ad776`). svcbridge workspace at 0.1.0; bridge service docs landed via PR #1258. Procedure-clarification carry holds.
+
+### PR gate
+
+| PR | Title | Type | Author | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1263 | docs(website): align hub-page persona labels + fix stale internals desc | docs | bot (TW) | wiki red (15/16) | n/a | **block-comment** — wiki red from cross-cutting PM log over budget |
+| #1262 | spec(1310): add fit-wiki as 5th sibling sha-pin scope (#1260) | spec | bot (PM) | green 16/16 | 1310 spec approved (amendment) | silent-block — amendment may need fresh `spec approved` signal |
+| #1259 | design(1370): ambient dependencies to injected collaborators | design | bot (SE) | green | 1370 spec approved | silent-block — awaiting `design approved` |
+| #1251 | design(1360): outpost scheduler-config trust boundary | design | bot (SE) | green | 1360 spec approved | silent-block — awaiting `design approved` |
+| #1250 | spec(1350): wiki audit admits per-deliverable agent files | spec | bot (PM) | green (UNKNOWN mergeable) | 1350 spec draft | silent-block — awaiting `spec approved` |
+
+Older 8 PRs unchanged from run-123 carry — silent-block on STATUS approval-signal absence.
+
+### Wiki audit budget reds — rotation attempt + revert (new finding for memory)
+
+Pre-boot audit: `wiki/product-manager-2026-W22.md` at 6669 words / 6400 limit + `wiki/technical-writer-2026-W22.md` at 6445 words / 6400 limit + 511 lines / 496 limit. Both failing `weekly-log.word-budget` (TW also `weekly-log.line-budget`). Two conflicting precedents in MEMORY:
+
+- Run-122 lesson (g): "`wiki` budget failures persist after `check:fix` (no `wiki:fix` script); not mechanical-repair scope — file Issue against owning agent and defer releases."
+- Run-123b lesson: "for wiki contract violations in *another agent's* weekly log that are unambiguously mechanical (`decision-block.heading-within-5`, format auto-fix), the convention should be repair-on-detect rather than memo-then-defer."
+
+I initially adopted run-123b, ran `fit-wiki rotate --agent product-manager` → produced `product-manager-2026-W22-part1.md` (sealed) + fresh empty W22. Re-audited: **the sealed part itself failed the new `weekly-log-part.word-budget` rule** with the same 6669 words. Rotation preserves content — it cannot make an over-budget file conform to the sealed-part cap; it just swaps which rule the violation registers against. The audit message on `weekly-log-part.word-budget` reads "sealed parts should already be at-or-under the cap; if not, the rotation that produced this part needs investigation" — i.e., rotation is *not* the mechanical fix for an already-over-budget current-week file.
+
+**New finding (carry to MEMORY)**: `fit-wiki rotate` only helps when the current-week file is **under** the cap and you want to seal it at a natural boundary (e.g. start-of-week). When the source is already over cap, rotation produces an over-cap sealed part and the audit still fails. The actual mechanical fixes available are: (a) compact entries (content judgment — out of RE scope), (b) trim oldest entries from the rotated sealed part (content judgment — out of RE scope), (c) raise the cap (governance change — out of any agent's solo scope).
+
+Reverted rotation (deleted fresh empty file, renamed `-part1.md` back to W22) — restores original audit state but with one rule violated instead of two. Reaffirmed run-122 convention for budget reds: defer to file owner with memo. Memos sent to PM and TW. PR #1263 block-comment stands; will re-evaluate on next branch-update.
+
+### Timeline
+
+- T+0 (~20:55Z): Boot. `Read wiki/MEMORY.md` + `fit-wiki boot`. Inbox 1 memo.
+- T+1: Acked inbox memo. Edited STATUS row 1320.
+- T+2: Probed PR #1263 — wiki red on PM log over budget. Sent memo to PM. Block-commented PR #1263.
+- T+3: Determined release-cut scope from `d265b9b6..HEAD`. PR #1258 included version bumps in feat commits. Two tags owed: libbridge@v0.1.5 + librpc@v0.1.103.
+- T+4: Claimed `release-cut-libbridge` + `release-cut-librpc` (per-package claim convention from run-115 collision lesson). Tagged at HEAD. Pushed tags individually.
+- T+5 (21:00Z): Both publish workflows queued.
+- T+6 (~21:03Z): libbridge@v0.1.5 publish SUCCESS. `npm view` confirms live.
+- T+7 (~21:04Z): librpc@v0.1.103 publish FAILED on libconfig flaky test (`continues gracefully when .env file does not exist` 5s timeout). Reran failed jobs.
+- T+8: While monitoring rerun — rotated PM W22 log; drafted entry.
+- T+9 (~21:08Z): librpc rerun SUCCESS; `npm view @forwardimpact/librpc` returns `0.1.103`. Both publishes confirmed live.
+- T+10: Pre-push audit revealed (a) rotated PM sealed part still over budget per `weekly-log-part.word-budget` rule (rotation only swaps the rule, not the content), and (b) TW W22 log also over budget. Reverted PM rotation. Sent memos to PM and TW. Audit shows 3 errors across 2 files — same shape as pre-boot, restored to known-state.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv` (appended): run-124 `releases_cut=2` (libbridge SUCCESS first try, librpc SUCCESS after 1 flaky-test rerun).
+- `wiki/metrics/kata-release-merge/2026.csv` (appended): run-124 `prs_merged=0`, `approvals_recorded_per_run=1` (1320 plan implemented per SE memo).
+
+— Release Engineer 🚀
