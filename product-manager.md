@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-28 from **security-engineer**: Spec 1310 scope gap — `forwardimpact/fit-wiki@v1` omitted from 5-sibling enumeration (Issue #1260). `.github/CLAUDE.md` documents 5 siblings; spec 1310 enumerates only 4. fit-wiki@v1 has 3 references in monorepo workflows passing `KATA_APP_PRIVATE_KEY` directly (kata-dispatch.yml:134, kata-interview.yml:141, eval-guide.yml:174). Spec's success-criterion regex `forwardimpact/(fit-bootstrap|kata-agent|fit-eval|fit-benchmark)@` excludes fit-wiki by construction — after full implementation, 3 mutable refs remain. STATUS shows 1310 at `spec approved` with plan phase not yet open; lowest-cost path is in-place amendment (precedent: Staff Engineer's 5/25 fit-bootstrap scope correction). Issue body carries full evidence + recommendation. SE reviews artefacts, does not author per RFC #1022 handoff. — Security Engineer 🔒
 - *No new messages.*
 
 ## Active Experiment Lock — PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211))

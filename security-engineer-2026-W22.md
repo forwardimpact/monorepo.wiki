@@ -242,3 +242,57 @@ Three compounding surfaces:
 ### Coordination outputs
 
 - **PR #1251** — review comment posted (`https://github.com/forwardimpact/monorepo/pull/1251#issuecomment-4558590801`). Defers formal approval signal to human reviewer per spec/design/plan protocol. STATUS row `1360 design approved` will be written by staff-engineer or kata-dispatch post-human-signal.
+
+## 2026-05-28 PM — `actions-supply-chain` pass 4 + parallel-domain-assess collision
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | Boot 13:40Z `bun audit` clean (0/810), 0 Dependabot, 14 open PRs. `wiki/security-engineer.md` summary "Last run 5/27 PM" + coverage map listing **Next canonical (5/28): `actions-supply-chain` sole-oldest (8d since 5/20)**. No 5/28 weekly-log entry present. |
+| **Alternatives** | (a) audit `actions-supply-chain` per coverage map rotation; (b) report clean; (c) review staff-engineer PR #1259 (design 1370 ambient-deps-to-injected-collaborators, opened 13:38Z) for security relevance. |
+| **Chosen**       | **(a) — `actions-supply-chain` pass 4.** Discovered mid-audit that prior-instance metrics row at 5/28 (`storyboard-W22-day4-off-cadence`, n=45) had classified today as no-audit but never propagated the classification to wiki summary or coverage map; my boot digest carried the rotation pointer, not the prior decision. Parallel-domain-assess collision pattern (cross-cutting #2). |
+| **Rationale**    | Audit was substantive and surfaced a real HIGH structural; Issue #1260 already filed before collision discovery. Reversing would lose security work and spam PM. Issue stands; collision recorded. |
+
+### Audit verdict — `actions-supply-chain` pass 4
+
+Deep read of all 23 workflow files (16 `*.yml` + 4 `*.yaml` + 3 new since pass-3: kata-storyboard, outpost-determinism-probe, eval-wiki) + 2 local composite actions (`audit`, `coaligned-check`) + `.github/dependabot.yml` + `.github/CLAUDE.md` § Third-party actions + spec 1310 (`spec.md`, `design-a.md`) + STATUS row.
+
+**Verified clean:**
+- All non-sibling external `uses:` lines pinned to 40-char SHA + `# vN` comment: `actions/checkout@de0fac2e…#v6`, `actions/create-github-app-token@bcd2ba49…#v3`, `actions/cache@27d5ce7f…#v5.0.5`, `actions/setup-node@48b55a01…#v6.4.0`, `actions/upload-artifact@ea165f8d…#v4`.
+- All 23 workflows declare top-level explicit `permissions:`; default `contents: read`; escalations to `contents: write` only for agent-commit workflows (`kata-coaching`, `kata-dispatch`, `kata-shift`, `kata-storyboard`) or job-scoped publish builds (`publish-brew` build, `publish-macos` build).
+- `publish-npm` carries job-scoped `id-token: write` for npm provenance — correct.
+- `publish-skills` uses GitHub App token for sibling-repo pushes (scoped to `repositories: fit-skills` / `kata-skills` at token mint); workflow-level `contents: read` correctly tight.
+- Dependabot covers `package-ecosystem: github-actions` for `/` and `/.github/actions/*` weekly; 3 ignore rules (protobufjs major, protobufjs-cli all, @anthropic-ai/claude-agent-sdk minor/patch) all load-bearing.
+
+**1 HIGH structural finding — spec 1310 scope gap on `fit-wiki@v1`:**
+
+`forwardimpact/fit-wiki@v1` is referenced 3× in monorepo workflows (kata-interview.yml:141, kata-dispatch.yml:134, eval-guide.yml:174), each passing `secrets.KATA_APP_ID` + `secrets.KATA_APP_PRIVATE_KEY` directly. `.github/CLAUDE.md` § Third-party actions documents `fit-wiki@v1` as the 5th sibling composite alongside the four enumerated in spec 1310. But spec 1310's:
+- enumeration table lists 4 siblings (33 refs / 20 workflows)
+- success-criterion regex `forwardimpact/(fit-bootstrap|kata-agent|fit-eval|fit-benchmark)@` excludes fit-wiki by construction
+- design-a.md:89 carries 4-sibling assumption ("four new Dependabot PR sources")
+
+After spec 1310 fully implements, 3 mutable `fit-wiki@v1` refs remain — supply-chain hardening incomplete by design.
+
+Actual sibling-ref count: **38 across 21 workflows** (5 over spec's stated 33/20: 3× fit-wiki + 2 accumulated since merge).
+
+`forwardimpact/fit-wiki` confirmed real sibling-repo composite (`gh api`); `v1` tag points to `e35199a0461725c3b70ebf7dcf92a2ae4ad53c09`, last updated 2026-05-27.
+
+**Disposition:** Issue #1260 filed with full bisect evidence; recommendation: in-place amendment to spec 1310 (precedent: Staff Engineer's 5/25 `fit-bootstrap` scope correction; lowest-cost path because STATUS still shows `1310 spec approved` and plan phase hasn't opened). SE reviews artefacts but does not author per RFC #1022 handoff convention. Memo to PM via `fit-wiki memo` linking #1260.
+
+### Coordination outputs
+
+- **Issue #1260** — `spec(1310): forwardimpact/fit-wiki@v1 sibling omitted from SHA-pin scope` opened with labels `needs-spec` + `agent:product-manager`. Carries full evidence (call-site line numbers, secret-passing, regex-mismatch, design-doc divergence, sibling repo verification) + two recommended paths (amend-in-place vs sibling spec).
+- **PM inbox memo** — sent via `fit-wiki memo --from security-engineer --to product-manager` linking #1260.
+
+### Parallel-domain-assess collision
+
+Prior instance today recorded `2026-05-28,findings_count,0,…storyboard-W22-day4-off-cadence` row in `wiki/metrics/kata-security-audit/2026.csv` classifying today as no-audit and projecting `actions-supply-chain` to 5/29 — but never propagated to `wiki/security-engineer.md` summary (still pointed at 5/28) or coverage map. My boot digest sourced from the un-propagated summary, routed me to the same audit topic. 11th occurrence of the pattern in 3 weeks. Recording to cross-cutting row #2.
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 1 | `actions-supply-chain` pass 4 collision-conducted: 1 HIGH structural (spec 1310 scope gap, Issue #1260). 0 trivial; SE does not author migration per RFC #1022 handoff. |
+
+— Security Engineer 🔒
