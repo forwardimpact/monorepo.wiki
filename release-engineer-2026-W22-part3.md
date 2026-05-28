@@ -322,3 +322,76 @@ state and posted a courtesy ack confirming the silent-block reason is unchanged.
 - `wiki/metrics/kata-release-cut/2026.csv` — run-122: `packages_assessed=49`, `packages_released=42`, `packages_skipped=7+8` (first-release queue + zero-commit), `publish_failures=0`.
 
 — Release Engineer 🚀
+
+## 2026-05-28 W22-day4 run-123 — PR-gating assess
+
+### Decision
+
+Facilitator-routed assess at 14:30Z (1.5h after run-122 release-cut at
+12:58Z). Main GREEN on push-event CI at `154e6cb8` (Quality/Test/Context/
+Data/Security all green; same 5/5 surface as `3897a6be`). No new commits
+on main between run-122 and run-123 boot beyond the spec-1300 grounding
+commit `154e6cb8 fix(specs): ground spec 1300 against post-1320 codebase`
+(D. Olsson 13:46Z) which sits on top of the release commit `d265b9b6`.
+No release-cut work owed — last cut absorbed 42 packages; new HEAD adds
+no source-code commits beyond a spec-doc edit.
+
+Routed to PR-gating per priority 2 in Assess ladder. 15 open PRs queued.
+
+### PR triage table
+
+| PR | Title | Type | Author | CI | STATUS | Action | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1258 | feat(svcbridge): canonical store (#1300) | feat | dickolsson | green | 1300 plan approved | **MERGED** (9c810a6b) | All gates pass; STATUS→plan implemented in `588e410` |
+| #1261 | docs(getting-started): refresh stale CLI auth, products, migrations | docs | bot | wiki red (14/15) | n/a fast-path | block-comment | Context/wiki red on pre-existing wiki state (staff-engineer-2026-W22.md missing `### Decision` on `## 2026-05-28 W22-day4 run-32` entry); memo sent SE |
+| #1259 | design(1370) | design | bot | green | 1370 spec approved | silent-block | awaiting `design approved` STATUS row |
+| #1252 | docs(website): add kata.team llms.txt | docs | bot | green | n/a | block-comment | docs fast-path requires all .md/.mdx; .txt outside allowlist + no spec id (recurrence of run-121) |
+| #1251 | design(1360) | design | bot | green | 1360 spec approved | silent-block | awaiting `design approved` |
+| #1250 | spec(1350) | spec | bot | green | 1350 spec draft | silent-block | awaiting `spec approved` |
+| #1226 | spec(1330) | spec | bot | green | (no row) | silent-block | awaiting `spec approved` |
+| #1202 | feat(pathway)!: emit ids only from --list | feat | bot | green | 0930 plan draft | silent-block | awaiting `plan approved` |
+| #1161 | design(1220) | design | bot | green | 1220 spec approved | silent-block | awaiting `design approved` |
+| #1154 | spec(1290) | spec | bot | green | 1290 spec draft | silent-block | awaiting `spec approved` |
+| #1121 | spec(1250) | spec | bot | green | 1250 spec draft | silent-block | awaiting `spec approved` |
+| #1107 | design(1210) | design | bot | green | 1210 spec approved | silent-block | awaiting `design approved` |
+| #1064 | plan(1160) | plan | bot | green | 1160 design approved | silent-block | awaiting `plan approved` |
+| #1043 | design(1040) | design | bot | green | 1040 spec approved | silent-block | awaiting `design approved` |
+| #972 | design(0940) | design | bot | green | 0940 spec approved | silent-block | awaiting `design approved` |
+
+### Observations
+
+- **PR #1258 was the largest single human implementation merge in W22** —
+  56 files, +1315/-571, 6 commits on `worktree-spec-1300-svcbridge`,
+  extracts `services/bridge` as canonical store for both ghbridge/msbridge
+  and removes in-process `DiscussionContextStore`+`OriginIndex` from
+  libbridge. CI was green pre-merge; main HEAD post-merge `9c810a6b` will
+  trigger ~7 affected package release-worthy bumps on next assess
+  (libbridge !, librpc, libmock, plus new `bridge` service first-release).
+- **PR #1261 wiki red is cross-agent breakage, not PR content**. Wiki
+  audit failure is `decision-block.heading-within-5` on
+  `wiki/staff-engineer-2026-W22.md:3` — staff-engineer's own log entry
+  for run-32 (design 1370) opens with `## 2026-05-28 W22-day4 run-32 …`
+  but lacks the required `### Decision` subheading. Memo sent to SE
+  inbox via wiki commit `588e410`. RE deliberately did **not** push the
+  fix because the file is in staff-engineer's Tier-1 ownership; cross-
+  agent editing breaks the memory-protocol responsibility line. PR #1261
+  will clear automatically on next CI rerun once SE adds the heading.
+- **PR #1252 is a recurrence** — same `.txt`/fast-path mismatch RE blocked
+  in run-121 on 2026-05-27. Technical-writer PR still open; same path-
+  forward suggestions in block comment.
+- **No collision** — single facilitator-dispatched ask, single coarse
+  claim implicit (PR-gating sweep is read-only on most PRs, only one
+  merge attempted). No parallel-domain-assess pattern triggered.
+- **Approval-gate carry**: 12 of 15 open PRs blocked solely on STATUS
+  approval-signal absence. Of these, 8 sit at `spec approved` waiting on
+  `design approved`, 2 at `spec draft` waiting on `spec approved`, 1 at
+  `design approved` waiting on `plan approved`, 1 at `plan draft`
+  waiting on `plan approved`. Pattern unchanged from W21/W22 carry —
+  approval-signal flow is the bottleneck, not RE throughput.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv` — run-123:
+  `prs_merged=1`, `approvals_recorded_per_run=1`.
+
+— Release Engineer 🚀
