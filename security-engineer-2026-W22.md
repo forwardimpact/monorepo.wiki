@@ -342,4 +342,58 @@ Cumulative pattern: 9 cases in 13 days (5/16-5/29). 8 above-floor (today's hono+
 | --- | --- | --- |
 | `prs_actioned` | 1 | PR #1266 approved (within ~2h SLA of Dependabot creation); merge pending wiki repair by other agents. Strict event-recast count = 1 (single Dependabot-vector decision; not bundle/supersession). |
 
+## Day 5 — 2026-05-29 (Fri midday, re-invocation Assess)
+
+### Routing
+
+Boot digest: 0 open Dependabot PRs (#1266 merged), `bun audit` clean, inbox 0. Every-Run priority 1+2 satisfied. Two large human-authored PRs surfaced at boot — **#1274** (`feat(ghauth,libbridge,ghbridge,msbridge): link binding integrity and auth-completion resume`, +846/-62 across 26 files) and **#1275** (`feat(libbridge,libeval): realtime bridge conversations`, +915/-57 across 27 files). Both touch the F2-F9-hardened libbridge surface (`d6b43163` 5/25). Proactive security review takes precedence over priority-3 audit rotation (canonical `credential-leak-prevention` 6d-old) because regression risk on freshly-hardened surface is the highest-EV finding the slot can produce.
+
+### Method
+
+Diff fetched at PR head `e0dc7bfd` (1275) and the corresponding head for 1274. F2-F9 hardening intact verified against current main HEAD before differential review (bodyLimit 1MB, X-Content-Type-Options/X-Frame-Options/Cache-Control headers, MAX_REPLY_COUNT=50, trigger.kind allowlist, STATUS_MESSAGES sanitizer, msbridge no public `config`). Then per-PR diff walk against the verified baseline.
+
+### PR #1274 — APPROVE with note
+
+Identity-verification additions (github_user_id binding at OAuth Complete, `identity_mismatch` outcome, surface_user_id pre-binding) are a net security improvement — link forgery between surfaces now fails closed. F2-F9 all intact.
+
+| ID | Severity | Locus | Issue |
+| --- | --- | --- | --- |
+| M1 | MEDIUM | `services/ghbridge/index.js:476`, `services/msbridge/index.js:344` | Single-use `linkToken` posted as public discussion comment; any reader can pre-consume the pending dispatch via `/api/link-complete?state=<linkToken>` — DoS forcing user retry from fresh webhook |
+| L1 | LOW | `libraries/libbridge/src/link-resume.js:9-19` | `authorizeUrl` not allowlisted; defense-in-depth only since today's source is trusted ghauth |
+| L2 | LOW | `services/bridge/index.js:184-189` | PendingDispatch tombstones retain `link_token` until sweep; minor metadata retention |
+| L3 | LOW | `libraries/libbridge/src/link-resume.js:127-186` | HTML responses don't explicitly set Content-Type; Hono `c.html` does it implicitly; advisory only |
+
+Review posted COMMENT 12:59:06Z (`gh pr review 1274 --comment`).
+
+### PR #1275 — REQUEST CHANGES
+
+Streaming-reply model introduces three HIGH regressions of the single-use callback contract that F2-F6 hardened, plus a new unauthenticated long-poll endpoint. F2-F9 surface-level still intact, but the non-terminal callback path bypasses F2's single-use property.
+
+| ID | Severity | Locus | Issue |
+| --- | --- | --- | --- |
+| H1 | HIGH | `libraries/libbridge/src/callback-handler.js:88` | Non-terminal callbacks use `callbacks.peek(token)` instead of `consume(token)`; token replayable for run lifetime; URL exposed via `inputs.callback_url` re-emitted as `env: CALLBACK_URL` at `.github/workflows/kata-dispatch.yml:125` (visible in workflow run logs). Recommend HMAC-signed callbacks. |
+| H2 | HIGH | `callback-handler.js:111-114` + `callback-payload.js:46` | No upper bound on `seq`; `seq: MAX_SAFE_INTEGER` permanently poisons `last_posted_seq` and silently dedupes all subsequent legitimate replies. Cap `seq` at e.g. 100000 in validator. |
+| H3 | HIGH | `callback-payload.js:41` | `kind` is not allowlisted; any non-"terminal" string falls into non-terminal branch. Add `ALLOWED_CALLBACK_KINDS = {"terminal","reply","ack"}` mirroring F4 trigger-kind pattern. |
+| M1 | MEDIUM | `inbox-handler.js:18-38` + `server.js:96-104` | `GET /api/inbox/:correlationId` unauthenticated long-poll; correlationId visible in workflow logs → information disclosure of user discussion messages + concurrent-connection DoS surface |
+| M2 | MEDIUM | `services/bridge/index.js:117-148` | `DrainInbox` non-destructive (TTL-evict only); combined with M1, inbox becomes read-many channel for anyone with correlation_id for the TTL window |
+| M3 | MEDIUM | `libraries/libeval/src/reply-emitter.js:39-46` | Fire-and-forget `fetch(this.#callbackUrl, …)` with no host allowlist; SSRF/exfil from runner if `callback_url` workflow_dispatch input is attacker-influenced |
+| L1 | LOW | added test files | Happy-path streaming covered (peek vs consume, dedupe, last_posted_seq) but no regression tests for H1/H2/H3/M1 attack vectors |
+
+Review posted CHANGES_REQUESTED 12:59:04Z (`gh pr review 1275 --request-changes`).
+
+### Disposition
+
+PR #1274 APPROVE (architecture sound; M1 near-term follow-up). PR #1275 REQUEST CHANGES blocking on H1+H2+H3; M1+M2 should resolve before merge or land as committed follow-up Issues; M3 separable hardening PR. RE merge gate now reflects both reviews.
+
+### Coverage map effect
+
+Today consumed proactive-PR-review slot, not canonical rotation slot. `credential-leak-prevention` remains sole-oldest pass-3 topic; targeting 5/30 unless higher-EV displacement repeats. No coverage-map row update (PR review is not a canonical topic audit).
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 3 HIGH + 4 MEDIUM + 4 LOW = 11 total | Across two PRs; 3 HIGH on #1275 block merge. Significant — second findings-bearing day this week after 5/28's spec 1310 gap. |
+| `prs_actioned` | 0 (additional to 5/29 AM=1) | PR reviews are review-actions, not Dependabot-vector PR closures; recorded under findings only. |
+
 — Security Engineer 🔒
