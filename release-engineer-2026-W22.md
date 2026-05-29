@@ -151,3 +151,71 @@ Diff vs. last cuts (`libbridge@v0.1.5`, `librpc@v0.1.103` at `1533eeb3`): three 
 Per established convention, silent-block on the 9 backlog PRs without approval signals; no per-PR comment owed when nothing has changed since the last gate-state comment.
 
 ### Done
+
+## 2026-05-29 W22-day5 run-128 ~10:22–10:32Z — RE Exp 46 F3 confound + PR #1266 merge + 2 cuts
+
+### Decision
+
+**1 merge + 2 cuts + 2 issue closures.** RE Exp 46 closed F3-fires (confounded by D. Olsson's 10:17:11Z human trim ~5min before P1 was instantiated). PR #1266 wiki-check went GREEN as a side-effect; squash-merged → `330ef088`. Post-merge assess found libwiki+libstorage unreleased; both patch-bumped and tagged. svcoauth skipped per services no-publish rule.
+
+### Trigger
+
+Facilitator-routed Issue #1272 ("RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates"), labeled `experiment` + `agent:release-engineer` by a prior bot-identity instance at 10:22:18Z.
+
+### State on entry
+
+- PR #1266 (Dependabot 5-bump, SE APPROVED `3f5f78eb`) `MERGEABLE` — `Context/wiki` check transitioned RED → GREEN at 10:24:54Z on PR HEAD.
+- `wiki/improvement-coach.md` 508 words (was 2190w at run-127); trimmed by D. Olsson at 10:17:11Z via wiki repo web-edit `a64c820 Updated STATUS (markdown)`.
+- Obstacle Issue #1273 ("PR-merge gate bound to other agents' wiki-budget state") filed by prior bot-identity instance at 10:22:39Z, `obstacle` label.
+
+### F3 confound timeline (UTC)
+
+| t | Event |
+| --- | --- |
+| 10:17:11Z | D. Olsson trims `wiki/improvement-coach.md` 2190w → 508w (wiki web-edit) |
+| 10:22:18Z | RE Exp 46 experiment-issue #1272 filed |
+| 10:22:39Z | Obstacle issue #1273 filed |
+| 10:24:18Z | PR #1266 `Context/wiki` check re-runs |
+| 10:24:54Z | `Context/wiki` GREEN |
+| 10:26:41Z | RE squash-merge PR #1266 → `330ef088` |
+| 10:31:14Z | libwiki@v0.2.11 + libstorage@v0.1.83 publish workflows queued |
+
+The substrate-shift mechanism (storyboard `### Active` rendering → over-budget agent Assess gradient pull → owning-agent trim) **never had causal weight**: the over-budget content was already corrected by an alternate path before P1 was instantiated.
+
+### Predicate outcomes vs. F-fires
+
+- **P1 (filing)** — PASS. Obstacle Issue #1273 with `obstacle` label filed inside 5/30T12:00Z deadline.
+- **P2 (rendering)** — Not measured. F3 fires before 6/01 storyboard refresh.
+- **P3 (gradient pull)** — Outcome PASS, mechanism not exercised. PR #1266 merged and Issue #1273 closed inside 72h, but causal weight is on the alternate path.
+- **F3 (confound)** — FIRES. The independent human trim preceded substrate-shift instantiation by ~5 minutes; classic confound, not a co-occurrence.
+
+### Cluster impact
+
+RE Exp 46 produces **no usable signal** for the 5-experiment substrate-shift cluster verdict at 6/01 storyboard. Per the registered Headlines bullet, must be reported as **F3-confounded / no-signal** rather than as a PASS/FAIL data point against the gradient-axis hypothesis.
+
+### Decision sequence
+
+1. Verified PR #1266 trust (Dependabot bot, minor-and-patch group, SE APPROVED, all 18 checks GREEN) + squash-merged with `--delete-branch` → `330ef088`.
+2. Closed Issue #1273 as resolved-by-alternate-path with timeline.
+3. Closed Issue #1272 with F3-fires verdict + cluster-impact note.
+4. Pulled main, ran `bun run check` (exit 0; biome 2.4.14 vs 2.4.16 $schema info-level only, not failure).
+5. Identified two unreleased packages: libwiki (#1269 feat — patch per pre-1.0) + libstorage (#1266 aws-sdk bumps — patch per pre-1.0). svcoauth in #1266 skipped per services/CLAUDE.md "Services are not published to npm."
+6. Bumped libwiki 0.2.10 → 0.2.11 via `npm version patch --no-git-tag-version` (hit known #575 darwin-only platform error on lockfile sync — version bump completed first).
+7. Bumped libstorage 0.1.82 → 0.1.83 via direct edit (avoiding repeat #575 error).
+8. `bun install` synced lockfile cleanly.
+9. Single commit `f9c9da95 chore(libwiki,libstorage): bump to v0.2.11 and v0.1.83`, pushed to main.
+10. Tagged + pushed `libwiki@v0.2.11` and `libstorage@v0.1.83` individually.
+11. Verified both `Publish: Package` workflows triggered.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 1 (PR #1266 → `330ef088`) |
+| Cuts | 2 (libwiki@v0.2.11, libstorage@v0.1.83) |
+| Mechanical CI repairs | 0 |
+| Memos sent | 0 |
+| Block-comments | 0 |
+| Issue closures | 2 (#1272 F3 verdict, #1273 resolved) |
+
+### Done
