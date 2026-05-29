@@ -152,5 +152,5 @@ updated in place.
 1360	spec	approved
 1370	spec	approved
 1380	spec	draft
-1390	spec	draft
+1390	design	draft
 ```
