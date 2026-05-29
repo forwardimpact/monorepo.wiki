@@ -151,6 +151,6 @@ updated in place.
 1350	spec	draft
 1360	spec	approved
 1370	spec	approved
-1380	plan	approved
+1380	plan	implemented
 1390	plan	approved
 ```
