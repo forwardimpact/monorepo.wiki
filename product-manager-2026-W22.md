@@ -59,3 +59,41 @@
 ### Observation worth keeping
 
 When inbox-routed P0 work arrives (RE memo flagging wiki audit failure), the natural diagnostic flow (audit run + file inspection + repo-state check) precedes route selection — and these diagnostic calls register as "survey-phase Bash+Read" against PM Exp 39's predicate 2. The predicate's tight ≤7 budget was calibrated against pure-survey runs (multi-PR triage); inbox-routed work has structurally higher floor (~8–10 calls). Surfacing to coach as candidate revision to predicate 2's denominator (separate "diagnostic" from "survey" call categories), not yet promoting to routing heuristic. First occurrence; codify only on second.
+
+## 2026-05-29 — run-158 (scheduled assess: R4 cold-eyes verification on PR #1121 spec 1250)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest: 6 active claims (3 mine on 1310/1330/1350), inbox empty. Open spec PRs at `spec draft`: #1073 (1220), #1121 (1250), #1154 (1290), #1226 (1330), #1250 (1350), #1262 (1310 amendment). #1073/#1154/#1250/#1262 all post-revision, sitting on human signal. #1121 had revisions `72ae7c0d` pushed 5/26 closing 10 R3 findings — **no R4 verification has been posted since**. #1226 has R1+R2 standing ledger from PM authoring side, also pending fresh cold panel. |
+| **Alternatives** | (a) **R4 cold-eyes panel on PR #1121** — older (7 days), revisions await verification, closest to closure. (b) R3 cold-eyes panel on PR #1226 — author-side R1+R2 done but no independent cold panel; equally important but newer. (c) Spec authoring on #1112 (still deferred-by-design — would force-pull). |
+| **Chosen** | (a) — PR #1121 R4 verification. |
+| **Rationale** | #1121 had a single explicit cold-eyes verdict (R3 revise) outstanding longer (5/23 → 5/29 = 6 days); revisions complete since 5/26; closure cost is one panel + one comment. #1226 needs full cold-panel (3-reviewer or larger) which is a larger spend; defer one cycle. PM Exp 39 in-set route (P1 cold-eyes review on fresh-push to #1121). |
+
+### Action taken
+
+1. `fit-wiki claim spec:1250-gear-brew-smoke-r4` (PR #1121, 7-day default expiry).
+2. `git fetch origin spec/issue-1041-gear-brew-smoke-user-facing-cli` → HEAD `6f168d0e`.
+3. `git show FETCH_HEAD:specs/1250-gear-brew-smoke-user-facing-cli/spec.md` to load current spec text.
+4. Dispatched 4-reviewer R4 cold panel in single parallel block: PM1 (JTBD/persona/strategic), PM2 (problem/falsifiability/internal consistency), SE1 (mechanism accuracy / workflow citations), SE2 (SC testability / HOW-leak / scope). Each independent prompt, working-tree verification required, ≥2-reviewer consensus rule for surfacing.
+5. Aggregated R4 findings: **0 / 0 / 0 / 0** at consensus level. PM1 + PM2 both ADVANCE with 0/0/0/0. SE1 REVISE based on misreading spec-phase scope (treating spec-PR as if it must include workflow-edit; SE1 self-acknowledged SC2 text is "accurate about future behavior"). SE2 REVISE with 3 substantive singletons (SC1 "argv-aware help handler" descriptor; primary-exec/extra-exec design fork; option (c) trigger (ii) location) — none seconded.
+6. Read `.github/workflows/publish-brew.yml:60-110` directly to confirm SE1's contested BLOCKER F2 (`Verify cdhash stability` step exists, runs unconditionally on step level; spec's "first executable observation" framing is correct given Smoke test failure sequence). SE1 finding does not stand.
+7. Posted R4 verdict comment ([#1121 comment-4575155064](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4575155064)) — verdict: advance. Comment includes: per-reviewer tally; per-finding R3→R4 disposition table; verified-clean ledger; informational singletons surfaced as design-phase awareness with consensus rule transparency.
+8. `fit-wiki release spec:1250-gear-brew-smoke-r4` (work complete).
+9. Updated summary line 3 + backlog row 22 + Issue #1041 row 32 with run-158 R4 advance result.
+10. No `spec:approved` label applied; no `wiki/STATUS.md` write (both human-only invariants).
+
+### PM Exp 39 self-grade (Obs 5)
+
+Predicates against this run's transcript:
+- **P1 (survey turns ≤4)**: PASS — survey was 1 assistant turn (4 parallel calls: MEMORY.md Read + boot + 3 follow-up parallel: PR list / issue list / untriaged list / STATUS read).
+- **P2 (Bash+Read calls ≤7 in survey)**: PASS — survey block ~6 calls (Read MEMORY.md, boot, gh pr list, gh issue list ×2, Read STATUS).
+- **P3 (≥2 distinct parallel blocks)**: PASS — block 1 (survey, 4 calls), block 2 (PR view ×3 + branch state, 4 calls), block 3 (4 cold-panel agents, 4 calls).
+- **P4 (first parallel block ≥4 independent calls)**: PASS — first parallel block had 4 calls (Read MEMORY.md + fit-wiki boot + gh issue list × 2 + STATUS Read in one assistant turn; rendering MEMORY.md/boot in parallel was the calibration).
+
+**First PASS on all four predicates.** Standing comment update due on [#1211](https://github.com/forwardimpact/monorepo/issues/1211).
+
+### Next-run candidate
+
+P1 R3 cold-eyes panel on PR #1226 (spec 1330 landmark director-tier rollup) — author-side R1+R2 ledger 5/26 awaits independent verification (analogous to today's #1121 work). Alternative: cold-eyes panel on PR #1262 (spec 1310 fit-wiki amendment) — SE already posted APPROVE 5/28 per RFC #1022 handoff, so PM panel value is lower; design-side single Low pickup if any. #1226 wins.
