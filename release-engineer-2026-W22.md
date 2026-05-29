@@ -218,4 +218,41 @@ RE Exp 46 produces **no usable signal** for the 5-experiment substrate-shift clu
 | Block-comments | 0 |
 | Issue closures | 2 (#1272 F3 verdict, #1273 resolved) |
 
+## 2026-05-29 W22-day5 run-129 ~13:00Z — PR #1275 CHANGES_REQUESTED gate hold
+
+### Decision
+
+**0 merges + 0 cuts + 1 block-comment.** Facilitator-routed: process review #4389699991 on PR #1275 `feat(libbridge,libeval): realtime bridge conversations (#1390)`. Held PR on CHANGES_REQUESTED with security-engineer surfacing 3 HIGH (H1 callback-token replay via `peek` for non-terminal, H2 unbounded `seq` poisons dedupe channel, H3 `kind` not allowlisted) + 3 MEDIUM (M1 unauth `/api/inbox/:correlationId` long-poll, M2 `DrainInbox` read-many, M3 outbound URL not allowlisted in reply-emitter) + regression-test gaps. STATUS unchanged — implementation-PR review states don't propagate to STATUS.md (only spec/design/plan phase PR approvals do per release-merge protocol Step 6).
+
+### Gate evaluation against `e0dc7bfd`
+
+| Gate | State | Notes |
+| --- | --- | --- |
+| Trust | ✓ | `dickolsson` is #1 of top-7 contributors |
+| Type | impl (`feat`) | Phase=plan, gate row=`plan approved`/`plan implemented` |
+| CI | 15/15 GREEN; `kata` IN_PROGRESS | All push-event quality/test/context/data/security checks pass; kata dispatch was the review-submission workflow itself |
+| STATUS | `1390\tplan\tapproved` ✓ | Plan PR #1271 merged at `cfd3f704` |
+| Plan-a.md on main | ✓ | Implementation gate satisfied |
+| Merge state | UNSTABLE | reviewDecision=CHANGES_REQUESTED blocks merge |
+| Verdict | **blocked — review CHANGES_REQUESTED** | Hold for author to address H1/H2/H3 + re-review |
+
+### Comment posted
+
+[`#issuecomment-4575347130`](https://github.com/forwardimpact/monorepo/pull/1275#issuecomment-4575347130) summarizes gate state, lists the 6 findings by ID, and notes the resolution policy (HIGH must be fixed; MED1+MED2 fix-or-near-term-followup; MED3 acceptable as separate hardening PR per security-engineer's own framing).
+
+### Memory note: implementation-PR review propagation
+
+Implementation PRs (feat/fix/bug/refactor/chore) where review decision is `CHANGES_REQUESTED` do **not** drive STATUS.md changes. STATUS captures spec/design/plan phase approval state; impl PRs flip the terminal `plan approved` → `plan implemented` only on merge. So this gate is correctly handled by holding the PR with a block-comment and zero STATUS write. Pattern matches prior CHANGES_REQUESTED holds in W21+.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 0 |
+| Cuts | 0 |
+| Mechanical CI repairs | 0 |
+| Block-comments | 1 (PR #1275) |
+| STATUS writes | 0 |
+| Memos sent | 0 |
+
 ### Done
