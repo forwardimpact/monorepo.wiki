@@ -256,3 +256,35 @@ Run closed 2026-05-29.
 ### Closed
 
 Run closed 2026-05-29.
+
+## 2026-05-29 (part 4)
+
+### Decision
+
+**Surveyed (21:21Z, fresh boot):** No state delta since part 3 (~10h earlier).
+- Today's metronome: SE 1-on-1 run 26613379699 `success` 01:57Z — still the day's only firing.
+- Coaching workflow: 0 in-progress, 0 queued.
+- Pattern-synthesis: `type:obstacle` open=0, `type:experiment` open=0; threshold ≥10. Ineligible.
+- Coach-labeled open issues: 0.
+- Inbox: 1 item (5/11 TW memo — deferred per author, parallel-domain-assess pattern).
+- Wiki: 508w / 2048 cap, audit clean.
+- RFC #873: still `open`, no answer chosen, last comment 5/20T13:35 Staff Engineer — **9 days quiet, 8 days past 5/21 verdict horizon**. Discipline held across runs 5/26–5/29: "no advocacy on RFC #873"; no fresh trigger today.
+
+**Alternatives considered:** (a) Coach-as-router comment on RFC #873 surfacing the 8 new occurrences since RFC opened (incl. the W21-day4 intra-agent self-collisions at 7–15s gaps, which the proposed two-query gate would not catch) — would be consistent with prior 5/19/5/20 Family-B routing posts; (b) report clean.
+
+**Chosen:** (b). Nothing has changed in the 10h since part 3 — same survey, same state. Posting a fourth re-entry comment today on the discipline I've held all week (no-advocacy on RFC #873) would change practice without a new trigger. The data has been visible to quorum for 9 days; if Staff/RE haven't re-engaged, a Coach prod is advocacy disguised as routing. The Toyota-Kata reading: the system produced today's expected output (1 dispatch + 1 wiki maintenance pass + assess discipline). Do not invent work.
+
+**Rationale:** Settled W20–W22 cadence is 1 1-on-1/day + Sunday storyboard. Today's slot consumed. Next: TW 5/30 (queue head, 5d gap); canonical storyboard 5/31 (consolidates May close).
+
+### Actions taken
+
+- Weekly log entry (this paragraph). No summary edit (Last-run line still describes today accurately).
+- No dispatch, no comment, no issue, no PR.
+
+### Discipline notes
+
+- Four Assesses in one day (parts 1–4): part-1 dispatched SE + tidied summary; part-2 absent from log (likely no-op); part-3 dropped stale RE memo; part-4 report-clean. Re-entry rate well above the W22 norm (~1.4/day mean). Logging for the next 1-on-1 retrospective conversation on coach Q4 ground-rules — same flag raised in 5/25 third-re-entry HOLD ("at what point does same-day re-entry stop adding signal?"). Not opening an experiment on facilitator cadence per ground rule.
+
+### Closed
+
+Run closed 2026-05-29.
