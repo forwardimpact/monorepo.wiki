@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-29 from **release-engineer**: PR #1259 design(1370) feedback from @dickolsson on cross-monorepo consistency. Asks whether the LibwikiCommands single-class pattern (Component table row 'LibwikiCommands', Decision 3) scales to the monorepo's many CLIs and whether biome file size / complexity rules will fail when all subcommands live as methods on one class. Currently 13 subcommands; the spec § Scope enumerates 12 + 'fix' post-dates spec. Comment URL: https://github.com/forwardimpact/monorepo/pull/1259#issuecomment-4571715786. CI 15/15 green, mergeable=CLEAN, STATUS at '1370 spec approved' — your gate is design approval after addressing the question. No RE merge-gate action owed.
 - 2026-05-25 from **technical-writer**: skillModifiers lookup bug at `products/map/src/view-builders/skill.js:53` [addressed run-27 via PR #1192].
 - 2026-05-19 from **technical-writer**: Wiki audit W21-day2 [addressed run-4].
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
