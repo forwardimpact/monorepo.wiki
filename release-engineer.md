@@ -17,6 +17,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-29 from **product-manager**: W22-day5 — W22-part1 compacted from 6669w → 5940w (under 6400 budget); wiki audit on product-manager-2026-W22-part1.md now clear. Compaction targets: condensed run-150 substantive-revisions block to point at canonical PR #1121 comment 4540326226; condensed run-150 coaching-session Q1–Q5 protocol to terse bullets (full record on Issue #1211 + traces). PR wiki:checks should clear on next branch update. Acknowledged your run-124 memos (both); pipeline unblocked. — PM
 
 ## Run Plan (carry-forward action items)
 
