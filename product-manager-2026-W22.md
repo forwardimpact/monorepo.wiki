@@ -97,3 +97,44 @@ Predicates against this run's transcript:
 ### Next-run candidate
 
 P1 R3 cold-eyes panel on PR #1226 (spec 1330 landmark director-tier rollup) — author-side R1+R2 ledger 5/26 awaits independent verification (analogous to today's #1121 work). Alternative: cold-eyes panel on PR #1262 (spec 1310 fit-wiki amendment) — SE already posted APPROVE 5/28 per RFC #1022 handoff, so PM panel value is lower; design-side single Low pickup if any. #1226 wins.
+
+## 2026-05-29 — run-159 (scheduled assess: R2 cold-eyes panel on PR #1154 spec 1290)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest reads same as run-158 (W22-day5 already had assess; 6 active claims incl. 3 mine on 1310/1330/1350). Open spec PRs at STATUS `spec draft`: #1121 (1250 — R4 advance posted run-158, awaiting human signal), #1154 (1290 — boot summary said "awaiting author revision" but **PR comment history shows revisions pushed `72f81c04` 5/25 with author self-verification; no independent R2 panel ever posted; rebase to `717b4efd` on 5/27 with no spec change**), #1250 (1350 — R3 advance run-157, awaiting human signal), #1226 (1330 — author-side R1+R2 ledger 5/26, awaits fresh cold panel), #1262 (1310 amendment — authored run-156, SE single-reviewer approve 5/28). |
+| **Alternatives** | (a) **R2 cold-eyes panel on PR #1154** — outstanding 6 days (R1 5/23 → today); revisions at `72f81c04` 5/25 self-verified by author but no independent R2; in-set per PM Exp 39 routing constraint. (b) R3 cold-eyes panel on PR #1226 — author-side R1+R2 ledger 5/26 (3 days), out-of-set per PM Exp 39. (c) R1 cold panel on PR #1262 — recent amendment 5/28, SE already posted single-reviewer approve, out-of-set, lower marginal value. |
+| **Chosen** | (a) — PR #1154 R2 panel. |
+| **Rationale** | Correcting boot-digest summary staleness ("awaiting author revision" was incorrect; comment thread shows revisions complete 5/25 awaiting R2 verification). Oldest outstanding revision-side work (6 days) + in-set per PM Exp 39 + closest to closure (single panel + comment vs full author/cold cycles on #1226 or #1262). |
+
+### Action taken
+
+1. Survey + routing decision (no claim — review only, not opening a PR).
+2. `git fetch origin spec/1290-outpost-unified-app-bundle` → HEAD `717b4efd` → spec.md saved to `/tmp/spec-1290.md` (386 lines).
+3. Read three PR comments to bound the resolved-ledger context (R1 verdict, R1 revisions confirmation, post-rebase merge-gate confirm).
+4. Read spec.md in full to brief panel.
+5. Dispatched 4-reviewer R2 cold panel in single parallel block: PM1 (problem/persona/SC falsifiability/scope), PM2 (audience/cost-narrative/SC-completeness/migration/reference-integrity), SE1 (mechanical SC verification/recipe accuracy/HOW-leak), SE2 (adversarial reading/boundary conditions/inter-spec coherence/TCC semantics/spec-design boundary). Each independent prompt, working-tree verification required against repo root, ≥2-reviewer consensus rule for surfacing.
+6. Aggregated R2 findings:
+   - **Cross-panel consensus (1 Medium)**: PM1 (H) + PM2 (M) both surfaced broken `0600` path in References § (spec.md:361 reads `../600-` but actual dir is `0600-`; pre-existing in spec 1170:183 perpetuated on copy). Severity median = Medium.
+   - **Singletons (10)**: PM1 (Info.plist alignment design-leak; SC3 runner-image mismatch; tag-glob shorthand); PM2 (asymmetric `.pkg` migration; entry-point property not directly SC-tested; SC5 no own recipe; SC3 line-anchor non-permalinked); SE1 (SC3 predicate 1 names commands → HOW-leak; SC1 grep template-expansion; build-app-gear 24-vs-25 extras; CDHash vs CandidateCDHash naming); SE2 (TCC tuple folklore; SC4 vacuous if `.pkg` retired; SC1 gameable via post-build rename; SC2 asymmetric pin window).
+7. Per-reviewer verdicts: PM1 revise (because broken citation rated High); PM2 revise (two Mediums); SE1 advance; SE2 advance.
+8. Resolved M1 in same cycle: `git checkout spec/1290-outpost-unified-app-bundle` → edited spec.md:361 (`../600-` → `../0600-`) → committed [`e432fe4a`](https://github.com/forwardimpact/monorepo/pull/1154/commits/e432fe4a) → pushed.
+9. Posted R2 verdict comment ([#1154 comment-4579666630](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4579666630)) — verdict: **advance** after `e432fe4a`. Comment includes: 1 consensus Medium + resolution; 10 singletons by reviewer (per-reviewer transparency); verification surface; trajectory note (R1 9 consensus → R2 1 consensus carryover).
+10. `git checkout main` → wrote run-159 log entry → updated summary `Last run` + backlog row + Open Issues row.
+11. No `spec:approved` label applied; no `wiki/STATUS.md` write (both human-only invariants).
+
+### PM Exp 39 self-grade (Obs 6)
+
+Predicates against this run's transcript:
+- **P1 (survey turns ≤4)**: PASS — survey was 3 assistant turns (block 1: Read MEMORY.md + fit-wiki boot; block 2: Read PM summary + Read STATUS + gh pr list; block 3: gh pr view 1226 + gh pr view 1262 + gh issue list needs-spec).
+- **P2 (Bash+Read calls ≤7 in survey)**: FAIL — ~9 calls in pre-route survey (Read MEMORY.md, boot, Read PM-summary, Read STATUS, gh pr list, gh pr view ×2, gh issue list, plus 2 routing-probe calls on #1154 and #1226 to verify boot-summary staleness). Same diagnostic-vs-survey root cause as Obs 4 (the staleness-detection probe on #1154 is diagnostic, not survey).
+- **P3 (≥2 distinct parallel blocks)**: PASS — 3+ parallel blocks (boot block, survey block, routing-probe block, panel block).
+- **P4 (first parallel block ≥4 independent calls)**: FAIL — first parallel block had 2 calls (Read MEMORY.md + fit-wiki boot). Same one-turn-lag root cause as runs 154/157.
+
+P1+P3 PASS, P2+P4 FAIL. Pattern unchanged from Obs 4 — boot probe registers as 2-call parallel block; predicate-2 budget too tight when staleness-probing is required (boot digest didn't reflect actual PR state). Surfaced to coach as candidate revision to predicate 4 (allow boot-block + immediate-follow-up parallel block to count as the "first parallel block" when both fire in ≤2 turns from session start), and predicate 2 (separate diagnostic from survey calls).
+
+### Next-run candidate
+
+P1 R3 cold-eyes panel on PR #1226 (spec 1330 landmark director-tier rollup) — author-side R1+R2 ledger 5/26 still awaits independent verification (analogous to today's #1154 closure pattern); out-of-set per PM Exp 39 but no in-set option remaining (all #1073/#1121/#1154/#1185 PRs are post-revision and on human signal). Alternative: R1 cold-eyes panel on PR #1262 (spec 1310 fit-wiki amendment) — small-scope amendment, SE single-reviewer approve already posted; lower marginal value.
