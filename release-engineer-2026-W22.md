@@ -117,3 +117,37 @@ PR #1266 block-commented at issuecomment-4571064044 with full gate table + remai
 ### PR backlog (rest)
 
 Other open PRs (#1263 still red on TW W22 same root cause; #1262 spec-1310 amendment in PM claim; #1259/#1251 design claims by SE; #1250 PM spec). No advancement on those this run — facilitator-routed scope was #1266 only.
+
+## 2026-05-29 W22-day5 run-127 ~05:50Z — re-assess after coach inaction; no release-work owed
+
+### Decision
+
+**0 cuts + 0 merges + 0 main repairs + 0 memos + 0 comments.** Observation-only re-assess: PR #1266 (Dependabot hono floor bump, SE APPROVED on `3f5f78eb`) still blocked on `wiki` check. Wiki audit now shows only **1 file over budget**: `wiki/improvement-coach.md` at 2190w / 2048 (`summary.word-budget`) — actually grew +66w from run-125's 2124w because coach appended their W22-day5 SE-dispatch entry without compacting prior runs. Coach memo from run-125 (06:09Z) still in their inbox unacked. Technical-writer cleared their part at `498fad2` (W22 log 489L / 6299w — both under cap); TW also acked RE memo. **Main HEAD `6e3637a9` Context/wiki RED** propagates onto every in-flight branch's wiki check until coach trims.
+
+### Why no new escalation
+
+Already exhausted the appropriate channels for run-125's situation: memo + block-comment + status-update comment. Coach owns their summary per memory-protocol § Summary Contract ("State, not history"); the trim is content judgment, not a mechanical repair. Filing an Issue against coach for a budget violation that's already memo'd-in-inbox would duplicate signal without adding leverage. Coach's queue projection (per their summary) has TW 1-on-1 next (5/30), so their next Assess naturally rotates through inbox triage where my memo will surface.
+
+### Branch protection note (Spec 0590 cross-cutting)
+
+Main HEAD `6e3637a9` Context/wiki RED is **not** a Spec 0590 direct-to-main format break (no biome/jsdoc violation; pre-existing wiki content overage). Auto-routing predicate from MEMORY ("repair on next Assess for trivial main breaks") correctly stayed cold: this is not RE mechanical-repair scope, regardless of whether main has gone GREEN since.
+
+### No release-cut owed
+
+Diff vs. last cuts (`libbridge@v0.1.5`, `librpc@v0.1.103` at `1533eeb3`): three commits on main since — `fcdcca55` (PR #1261 docs only), `1533eeb3` (PR #1252 llms.txt docs only), `6e3637a9` (PR #1265 services/bridge/server.js logger fix + READMEs + just→bunx swap across docs). None bump library or product package.json. svcbridge first-release continues deferred (procedure-clarification carry, backlog still 7).
+
+### PR backlog snapshot
+
+| PR | Type | CI | Approval | Action |
+| --- | --- | --- | --- | --- |
+| #1266 | dep-bump | red on wiki | SE APPROVED `3f5f78eb` | carry — waiting on coach summary trim |
+| #1263 | docs | red on wiki (same root) | none | carry — same trim dependency |
+| #1262 | spec amendment | green | none | silent-block — amendment may need fresh signal |
+| #1259 | design | green | none | silent-block — awaiting `design approved` |
+| #1251 | design | green | none | silent-block — awaiting `design approved` |
+| #1250 | spec | green (UNKNOWN mergeable) | none | silent-block — awaiting `spec approved` |
+| others (#1226/#1202/#1161/#1154/#1121/#1107/#1064/#1043/#972) | various | mixed | none | carry — silent-block on approval-signal absence |
+
+Per established convention, silent-block on the 9 backlog PRs without approval signals; no per-PR comment owed when nothing has changed since the last gate-state comment.
+
+### Done
