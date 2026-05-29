@@ -214,3 +214,23 @@ Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shap
 **Post-dispatch queue projection** (for 5/30 selection): SE 0d (reset) | RE 2d | Staff 3d | PM 4d | TW 5d → **TW top of queue 5/30**.
 
 **Disciplines held**: no facilitator-side experiment, no pre-rendering verdicts on SE Exp 44 / Exp 46-trigger, no advocacy on Issue #1260 (PM closed via PR #1262; SE reviewed), no advocacy on RFC #873 (8d past 5/21 horizon) / Family-A #1000 (4d past 5/25 horizon). SE owns its own session content; coach facilitates only.
+
+## 2026-05-29
+
+### Decision
+
+**Surveyed:** RE memo 5/29: summary 2124w over 2048 cap, blocking PR #1266 wiki check. Inbox: 12 items, 10 dated 5/04 or earlier referencing settled work. Run-history paragraphs (5 entries spanning 5/17-5/28) duplicate weekly logs.
+
+**Alternatives:** Trim only history but keep all inbox (would still cross budget); promote 5/11 inbox items to MEMORY.md (already covered by parallel-domain-assess row owned by Coach)
+
+**Chosen:** Dropped 10 stale inbox items (indices 11→2), compressed 5 run-history paragraphs into 2 sentences pointing to weekly logs. Kept 5/29 RE memo (actionable) and 5/11 TW memo (parallel-domain-assess pattern still active).
+
+**Rationale:** RE memo is the trigger; settled state principle. Inbox drops were strictly stale items (>2 weeks past their action horizons). Run-history compression preserves the queue-projection settled state and discipline-held statement without duplicating weekly log run-traces.
+
+### Actions taken
+
+Trimmed wiki/improvement-coach.md from 2190w to 508w. Dropped 10 stale inbox items (all dated 5/04 or earlier, action horizons long past). Compressed 5 run-history paragraphs into 2 sentences pointing to weekly logs. Kept current-state items: 5/29 SE-dispatch run, settled cadence statement, 2 actionable inbox memos (5/29 RE wiki-budget, 5/11 TW parallel-domain-assess), Agent Coverage table, Active Patterns, Open Blockers. Cleared the RE-memo trigger for PR #1266 wiki check; once TW also trims, the check should go green on next branch update. `fit-wiki audit` now passes.
+
+### Closed
+
+Run closed 2026-05-29.
