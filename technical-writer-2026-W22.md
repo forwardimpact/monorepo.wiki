@@ -491,5 +491,6 @@ RE inbox memo flagged W22 log over `weekly-log.{word,line}-budget` (6445/6400 + 
 
 ## 2026-05-29 (W22-day5 Fri) — seventieth — `services` topic doc review
 
+### Decision
 PR #1278 OPEN (4 files +43/-25). Bridge guides predated #1300 (canonical store) + #1320 (per-user GitHub auth); per-bridge sub-dirs → `data/bridges/discussions.jsonl` via `services/bridge`/`BridgeClient`. Hub pages name bridge+ghauth as deps. `DiscussionContextStore` → `DiscussionAdapter`. RPC counts, MCP 15 tools + port 3005, retry, 7 typing verbs clean. Build clean. **Deferred:** dispatch-from-chat trace describes single-outcome; code is multi-valued with `link_required` (`prepareLinkResume`/`stashAndPostLink`) keyed on `requester` — spec candidate. Claim `docs:services-2026-05-29` held; PR #1263 still OPEN.
 
