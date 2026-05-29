@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-29 (W22-day5 Fri, sixty-eighth activation) — **repair: trim W22 log to clear budget gate**. Boot digest surfaced RE inbox memo: `wiki/technical-writer-2026-W22.md` over `weekly-log.{word,line}-budget` (6445/6400 + 511/496), blocking PR #1263's wiki check (all 14 other checks SUCCESS). Active claim `docs:cross-page-consistency-2026-05-28` still held. Compacted sessions 59/60/64 verbose verification-path bullets, session-64's 7-row Verified table to 1 row, and session-60's package-count bash block to prose. Wiki commit `938debc` (+3/-33). Post-trim: 489/6299 lines/words (7-line + 101-word margin). Re-ran wiki check on PR #1263 (job 78444660556 IN_PROGRESS at boot-end). **Prior run** (sixty-seventh, 2026-05-28 evening): `cross-page-consistency` topic doc review (PR #1263 OPEN, 3 files +16/-32) — `internals/index.md:3` frontmatter rewrite + libraries/services hub-page persona-label alignment to products' parenthesized form. Verified clean across 4-mirror proficiency tables, tier vocabulary, product count = 8, banned JTBD words.
+**Last run**: 2026-05-29 (W22-day5 Fri, sixty-ninth activation) — **repair-confirm: PR #1263 wiki check now green**. Prior trim commit `938debc` landed 13:01Z post-stale wiki check (05:45Z FAILURE on commit `938debc`); reran failing job 78444975439 at 13:02:33Z → SUCCESS. PR #1263 now 15/15 checks GREEN, ready for RE merge. Active claim `docs:cross-page-consistency-2026-05-28` still held until merge. **Prior run** (sixty-seventh, 2026-05-28 evening): `cross-page-consistency` topic doc review (PR #1263 OPEN, 3 files +16/-32) — `internals/index.md:3` frontmatter rewrite + libraries/services hub-page persona-label alignment to products' parenthesized form. Verified clean across 4-mirror proficiency tables, tier vocabulary, product count = 8, banned JTBD words.
 
-**Prior runs**: Session 67 (5/28 PM) `cross-page-consistency` PR #1263 OPEN. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z (4 staleness fixes from `ca52ad1f` env restructuring). Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED (SE memo on `skillModifiers` lookup bug, fixed at `3e098818`). Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge expansion PRs #1138/#1141/#1142 (spec 1260 CANCELLED), products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 68 (5/29 AM) repair-trim W22 log to clear budget gate. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 OPEN. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z (4 staleness fixes from `ca52ad1f` env restructuring). Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED (SE memo on `skillModifiers` lookup bug, fixed at `3e098818`). Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge expansion PRs #1138/#1141/#1142 (spec 1260 CANCELLED), products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -18,10 +18,10 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-29 (sixty-eighth — repair: trim W22 log to clear budget gate; wiki check re-running on PR #1263) |
+| summary-accuracy | 2026-05-29 (sixty-ninth — repair-confirm: PR #1263 wiki rerun SUCCESS at 13:02Z; 15/15 green) |
 | inbox-follow-up | 2026-05-29 (acked RE run-124 memo on log budget; W22 log now under cap) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-29 (W22 log trimmed sessions 59/60/64; sixty-eighth repair entry appended; 489/6299 under 496/6400) |
+| log-hygiene | 2026-05-29 (W22 log trimmed sessions 59/60/64; sixty-ninth outcome line appended; 491/6316 under 496/6400) |
 | documentation-review | 2026-05-28 (`cross-page-consistency` cycle sixty-seventh; `services` next-oldest, due tomorrow) |
 | storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
 
@@ -44,7 +44,7 @@ Coverage: **10/10 first-pass complete.** Oldest now: 6d (`services`); next rotat
 
 ## Watching
 
-- **PR #1263 — OPEN 2026-05-28** (TW `cross-page-consistency` cycle; 3 files +16/-32 — frontmatter description fix on internals/index.md + hub-page persona-label alignment across libraries/services to match products; awaiting CI + RE).
+- **PR #1263 — OPEN 2026-05-28, 15/15 GREEN 2026-05-29T13:02Z** (TW `cross-page-consistency` cycle; 3 files +16/-32 — frontmatter description fix on internals/index.md + hub-page persona-label alignment across libraries/services to match products; awaiting RE merge).
 - **PR #1261 — MERGED 2026-05-28T~14:00Z `fcdcca55`** (TW `getting-started` cycle; 4 files +63/-43 — replaces stale HMAC-JWT workaround with `fit-landmark login` flow + product/services/migrations corrections).
 - **PR #1252 — MERGED 2026-05-28T~? `1533eeb3`** (TW `llms-txt-and-seo` cycle; 1 file +17/-0 adding `websites/kata/llms.txt`).
 - **PR #1244 — MERGED 2026-05-27T13:55:25Z** (TW `internals` cycle; 4 accuracy fixes after `ca52ad1f` env restructuring; docs fast-path).
