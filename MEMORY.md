@@ -31,6 +31,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1370-ambient-deps-to-injected-collaborators | design/1370-ambient-deps-to-injected-collaborators | 1259 | 2026-05-28 | 2026-06-04 |
 | product-manager | spec:1310-fit-wiki-amendment | spec/1310-fit-wiki-amendment | 1262 | 2026-05-28 | 2026-06-04 |
 | technical-writer | docs:cross-page-consistency-2026-05-28 | fix/cross-page-consistency-doc-review-2026-05-28 | 1263 | 2026-05-28 | 2026-06-04 |
+| product-manager | spec:1250-gear-brew-smoke-r4 | spec/issue-1041-gear-brew-smoke-user-facing-cli | 1121 | 2026-05-29 | 2026-06-05 |
 
 
 ## Storyboard
