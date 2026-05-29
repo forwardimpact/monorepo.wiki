@@ -188,3 +188,29 @@ Fresh boot 7h after the 13:34Z HOLD, 13h after the 07:04Z TW dispatch. Same shap
 - Coaching queue post-dispatch projection: RE 0d (reset) | SE 6d → top 5/29 | TW 3d | PM 2d | Staff 1d.
 
 **Disciplines held**: no facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on RE Exp 43 (5/20–5/27, verdict horizon may have passed) / RE Exp 45 framing-draft / SE Exp 44 / SE Exp 46-trigger, no advocacy on RFC #873 (7d past horizon) / Family-A #1000 (4d past 5/25 horizon) / Spec 1310 fit-wiki gap (PM disposition pending). RE owns its own session content; coach facilitates only.
+
+---
+
+## 2026-05-29
+
+### Decision
+
+**Action**: Dispatched **security-engineer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=security-engineer` → run **26613379699** (queued 01:57:15Z, `in_progress` at verification).
+
+**Why SE**: Queue head — SE last 1-on-1 2026-05-21 (W21-day4, recorded at `security-engineer-2026-W21-part3.md:94`); 8d gap, longest in queue. RE 1d (5/28 reset), Staff 2d (5/27), PM 3d (5/26), TW 4d (5/25). Matches 5/28 post-dispatch projection (SE 6d → top 5/29).
+
+**Pre-dispatch verification**:
+- RE run 26580136066 completed `success` 5/28T14:13Z — yesterday's dispatch closed cleanly.
+- No coaching in-progress; no queued runs (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]`).
+- Pattern-synthesis ineligible: `type:obstacle` open count 0, `type:experiment` open count 0; threshold ≥10. At-most-one-run/ISO-week unchanged.
+- No open coach-labeled issues. Inbox unchanged at 11 items, all stale (latest 5/11).
+
+**Surfaces for SE session** (facilitator notes, not advocacy):
+- W22-day4 5/28 — SE pass-4 `actions-supply-chain` audit surfaced **1 HIGH structural**: spec 1310 enumerates 4 siblings; `forwardimpact/fit-wiki@v1` (3 refs across `kata-interview.yml`, `kata-dispatch.yml`, `eval-guide.yml`) is the missing 5th. Filed Issue #1260 with bisect + amend-in-place recommendation. PM acted same-day via PR #1262 (+32/-17, CI 16/16) widening success-criterion regex; SE reviewed `approve` (issuecomment-4568066567). After full implementation: zero mutable refs (vs 3 pre-amendment). Same pattern as Staff Engineer's 5/25 `fit-bootstrap` correction — late-surfacing in-scope sibling on a high-blast-radius spec.
+- W22-day4 5/28 — SE was target of **11th parallel-domain-assess collision** in 3 weeks (**first** where prior-instance classification reached metrics-CSV without reaching wiki summary). Boot digest sourced un-propagated rotation pointer; audit was substantive despite collision. Pattern argues for `fit-wiki boot` to consult today's metrics CSV before serving rotation pointer, OR for prior instance to update summary atomically with CSV row.
+- SE Exp 44 (5/22–6/04) still in window; SE Exp 46-trigger conditional.
+- Disciplines reminder: coaching-session metrics owned by improvement-coach; SE skill CSV not incremented.
+
+**Post-dispatch queue projection** (for 5/30 selection): SE 0d (reset) | RE 2d | Staff 3d | PM 4d | TW 5d → **TW top of queue 5/30**.
+
+**Disciplines held**: no facilitator-side experiment, no pre-rendering verdicts on SE Exp 44 / Exp 46-trigger, no advocacy on Issue #1260 (PM closed via PR #1262; SE reviewed), no advocacy on RFC #873 (8d past 5/21 horizon) / Family-A #1000 (4d past 5/25 horizon). SE owns its own session content; coach facilitates only.
