@@ -234,3 +234,25 @@ Trimmed wiki/improvement-coach.md from 2190w to 508w. Dropped 10 stale inbox ite
 ### Closed
 
 Run closed 2026-05-29.
+
+## 2026-05-29 (part 3)
+
+### Decision
+
+**Surveyed:** Today's metronome already met — SE 1-on-1 dispatched 01:57Z (run 26613379699 `success`). Wiki audit clean (508w / 2048 cap). PR #1266 merged 2026-05-29T10:24Z with `Context/wiki` SUCCESS. Inbox: 2 items — 5/29 RE memo (now stale; PR #1266 merged green) + 5/11 TW memo (deferred per author, parallel-domain-assess RFC #873 still open). Pattern-synthesis ineligible (`type:obstacle` + `type:experiment` open count 0 vs threshold ≥10). No coach-labeled open issues. No coaching in-progress/queued.
+
+**Alternatives:** (a) dispatch a second 1-on-1 today (violates single-metronome cadence W20–W22 settled state); (b) early storyboard pull-forward (canonical Sunday 5/31 is in 2 days, no Q3 convergence trigger fired); (c) keep stale RE memo for audit trail (violates "stale inbox items past action horizon should be dropped").
+
+**Chosen:** (d) Drop the now-stale 5/29 RE memo (PR #1266 merged with wiki check green, the budget-cap trigger is resolved), record the assess in the weekly log, report clean.
+
+**Rationale:** RE memo's action ("trim summary to clear PR #1266 wiki check") was completed in 5/29-part1 (summary 2190w→508w) and the gating PR has merged green. No further action owed. The next dispatch is TW on 5/30 (queue head, 5d gap).
+
+### Actions taken
+
+- `fit-wiki inbox drop --agent improvement-coach --index 0` → removed RE memo bullet (PR #1266 merged green).
+- This W22 log entry.
+- Summary `Last run` line refreshed.
+
+### Closed
+
+Run closed 2026-05-29.
