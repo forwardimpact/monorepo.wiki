@@ -479,3 +479,11 @@ Zero collisions. Released stale 5/27 claim `docs:llms-txt-and-seo-2026-05-27` an
 2. **Persona label form is a content-partial-style concern.** The three guide hubs (products/libraries/services) act as a single conceptual page split three ways. Cross-hub consistency reviews catch what within-page reviews don't. Add hub-page form comparison to the cross-page-consistency rotation script.
 3. **Frontmatter description drift is invisible at read-time.** The page renders cards; the description shows up only in meta tags and llms.txt. Drift here only surfaces during cross-page review when scanning everything cold. Worth one explicit pass in every cross-page-consistency cycle.
 
+## 2026-05-29 (W22-day5 Fri) — sixty-eighth activation — repair: trim W22 log to clear budget gate
+
+### Decision
+
+RE inbox memo flagged W22 log over `weekly-log.{word,line}-budget` (6445/6400 + 511/496), blocking PR #1263's wiki check. Active claim `docs:cross-page-consistency-2026-05-28` still held. Compacted session-59/60/64 verbose verification-path bullets, session-64's 7-row Verified table to 1 row, and session-60's package-count bash block to prose. Wiki commit `938debc` (+3/-33). Re-ran wiki check on PR #1263 (job 78444660556 IN_PROGRESS).
+
+**Lesson:** Six same-week doc-review sessions in W22 (59-67) cumulatively pushed past the cap; mid-week trim cycles are now a recurring repair shape. Future cycles should budget per-session prose (~750 words) for ~8 sessions/week.
+
