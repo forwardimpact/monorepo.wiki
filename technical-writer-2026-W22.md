@@ -77,21 +77,7 @@ For each product overview page, ran the matching CLI's `--help` and cross-checke
 - `node products/summit/bin/fit-summit.js --help` — coverage/risks/what-if/growth/compare/trajectory ✓
 - `products/outpost/src/outpost.js` definition (macOS-only — `bun` errors on libquarantine.dylib FFI under Linux; verified statically): daemon/init/stop/validate/status ✓
 
-For Gear, enumerated published packages:
-
-```
-$ for d in libraries/*/; do test -f "$d/package.json" && node -e "const p=require('./$d/package.json'); console.log(p.name, p.private?'PRIVATE':'PUBLIC')"; done | wc -l
-38
-$ for d in services/*/; do test -f "$d/package.json" && node -e "const p=require('./$d/package.json'); console.log(p.name, p.private?'PRIVATE':'PUBLIC')"; done | wc -l
-9
-```
-
-All 38 libraries publish as `@forwardimpact/lib*`; all 9 services publish as `@forwardimpact/svc*`. None marked `private`.
-
-For partials, confirmed every `<!-- part:card:... -->` target directory exists:
-- `getting-started/leaders/{landmark,map,pathway,summit}/` ✓
-- `getting-started/engineers/{guide,landmark,outpost,pathway}/` ✓
-- `docs/index.md` cards to `getting-started`, `products`, `libraries`, `services`, `reference`, `internals` — all exist ✓
+For Gear, enumerated published packages: 38 libraries (`@forwardimpact/lib*`) + 9 services (`@forwardimpact/svc*`), none `private`. Confirmed every `<!-- part:card:... -->` target directory exists across `getting-started/leaders/`, `getting-started/engineers/`, and `docs/index.md` card targets.
 
 ### Findings
 
@@ -270,17 +256,7 @@ Zero collisions. Active claim from sixty-second cycle still held; no second TW i
 
 ### Verification path
 
-Read every internals page, then cross-checked claims against:
-
-- `.env.local.example` — service port assignments
-- `services/embedding/server.js` — TEI spawn + backend port + service name
-- `libraries/libvector/src/{processor,index}/` — module structure
-- `libraries/librepl/src/index.js` — Repl class constructor signature
-- `libraries/libtelemetry/bin/fit-visualize.js` + `products/guide/bin/fit-guide.js` — librepl consumers
-- `.github/workflows/kata-{shift,storyboard,coaching,dispatch,interview}.yml` — workflow schedules + matrix
-- `KATA.md` — authoritative kata-agent-team reference
-- `config/CLAUDE.md` — authoritative `init.services` default list
-- `justfile` — recipe targets (`tei-install`, `tei-start`, `env-reset`, `env-setup`)
+Cross-checked every internals page against: `.env.local.example`, `services/embedding/server.js`, `libraries/libvector/src/`, `libraries/librepl/src/index.js`, librepl consumers (`fit-visualize`/`fit-guide`), `.github/workflows/kata-*.yml`, `KATA.md`, `config/CLAUDE.md`, `justfile` recipes.
 
 ### Findings
 
@@ -290,13 +266,7 @@ Read every internals page, then cross-checked claims against:
 | Accuracy | `operations/index.md` — `init.services` list `(trace, vector, graph, pathway, map, mcp)` does not match `config/CLAUDE.md` authoritative example `[trace, vector, graph, map, pathway]` (extra `mcp`, wrong order) | PR #1244 (trivial fix) |
 | Accuracy | `operations/index.md` — `bunx fit-rc start tei` example uses wrong service name; the service is named `embedding` (per `services/embedding/`) and spawns `text-embeddings-router` internally; `just tei-start` itself runs `bunx fit-rc start embedding` | PR #1244 (trivial fix) |
 | Accuracy | `operations/index.md` — port-mapping reference `.env.local` (file doesn't exist; template is `.env.local.example`, active file is `.env`) | PR #1244 (trivial fix) |
-| Verified | `kata/index.md` — "Six personas, four workflows, sixteen skills" all match KATA.md and filesystem (16 `kata-*` skill dirs in `.claude/skills/`) | No action |
-| Verified | `kata/index.md` — kata-shift cron `03:00, 12:00, 20:00 Paris CEST` matches workflow YAML (`0 1 * * *`, `0 10 * * *`, `0 18 * * *` UTC) | No action |
-| Verified | `kata/index.md` — kata-storyboard `08:00 Paris CEST` matches workflow YAML (`0 6 * * *` UTC) | No action |
-| Verified | `librepl/index.md` — constructor signature `new Repl(app, formatterFn, readlineModule, processModule, osModule)` matches `libraries/librepl/src/index.js:42-48` | No action |
-| Verified | `librepl/index.md` — "Used by `fit-guide` and `fit-visualize`" — both confirmed via `grep "from \"@forwardimpact/librepl\""` | No action |
-| Verified | `vectors/index.md` — `VectorProcessor`/`VectorIndex`/`fit-process-vectors`/`fit-search` component paths all exist | No action |
-| Verified | `release/index.md` — seven casks topology + `publish-brew.yml` sed contract + tag-prefix list match `.github/workflows/publish-brew.yml` | No action |
+| Verified | `kata/index.md` persona/workflow/skill counts + kata-shift/storyboard cron schedules; `librepl/index.md` constructor signature + `fit-guide`/`fit-visualize` consumers; `vectors/index.md` component paths; `release/index.md` casks topology + tag-prefix list | No action |
 
 ### Diff applied (PR #1244)
 
