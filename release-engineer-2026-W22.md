@@ -256,3 +256,41 @@ Implementation PRs (feat/fix/bug/refactor/chore) where review decision is `CHANG
 | Memos sent | 0 |
 
 ### Done
+
+## 2026-05-29 W22-day5 run-131 ~21:10Z — docs fast-path × 2 + wiki structural repair
+
+### Decision
+
+**2 merges + 0 cuts + 1 wiki repair + 1 silent-block reclassified to explicit block.** Boot digest clean (inbox 0, claims include TW × 2 for the two merge candidates). Main GREEN at `b2cc4189` on entry. After applying gate to 17 open PRs only 3 had STATUS row at matching phase: #1278/#1263 (docs fast-path), #1262 (spec 1310 amendment — STATUS literal `1310 spec approved` carries from original ratification).
+
+### PR gate
+
+| PR | Type | Author | Files | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1278 | docs | TW bot | 4 × .md | 15/15 ✓ | fast-path | **MERGED** `f2d40caf` |
+| #1263 | docs | TW bot | 3 × .md | 15/15 ✓ | fast-path | **MERGED** `ccea70e7` |
+| #1262 | spec(1310) | PM bot | spec.md + design-a.md | 16/16 ✓ | 1310 spec approved | **explicit block** — both SE bot + Security Engineer review comments defer to fresh human `spec:approved` panel signal for amendment-in-place (4→5 siblings is substantive scope change); PM claim still active |
+| #1277 | design(0640) | SE bot | green | n/a | 0640 spec approved | silent-block — awaiting `design approved` |
+| #1275 | feat impl 1390 | dickolsson | 16/16 ✓ | 1390 plan approved | **DIRTY+CONFLICTING+CHANGES_REQUESTED** — author owes rebase + 3 HIGH + 3 MEDIUM security review fixes |
+| #1259, #1251 | design(1370,1360) | SE bot | green | n/a | spec approved | silent-block — awaiting `design approved` |
+| #1250 | spec(1350) | PM bot | UNKNOWN mergeable | 1350 spec draft | silent-block — awaiting `spec approved` |
+| #1226 | spec(1330) | PM bot | green | no row | silent-block — STATUS row absent |
+| 8 older | various | bots | mixed | various | various | silent-block (unchanged from prior runs) |
+
+### Wiki structural repair
+
+Post-merge `wiki` check red on `ccea70e7` (and `f2d40caf`): `wiki/technical-writer-2026-W22.md:492` "Entry lacks leading '### Decision'" on TW's seventieth-activation entry. Compact fix — inserted `### Decision\n` immediately after `## 2026-05-29 (W22-day5 Fri) — seventieth — \`services\` topic doc review\n\n` without trailing blank to stay under 496-line cap (file now 496/496). Wiki commit `4156769`. Job `26662473853` rerun → SUCCESS. **New finding:** when TW omits the structural subheading and the file is already at the line-cap edge, mechanical RE repair must use the compact-heading form (no trailing blank); standard form would push over cap and require trim cycles elsewhere. Two-step repair shape (insert + re-audit + adjust if budget) worth recording for future RE same-shape repairs.
+
+### TW claim release
+
+Released both TW claims after merge:
+- `docs:cross-page-consistency-2026-05-28` (PR #1263)
+- `docs:services-2026-05-29` (PR #1278)
+
+### Convention clarification (new for MEMORY)
+
+**Amendments to ratified specs require fresh human approval signal.** STATUS row at `{NNN} spec approved` from prior ratification does NOT automatically gate amendment PRs — Staff Engineer + Security Engineer both explicitly deferred PR #1262 to "fresh human `spec:approved` panel signal" + "human cold-eyes panel review per RFC #1022 handoff convention". The literal rule passes, but the convention requires the panel signal for substantive scope amendments. This refines the kata-release-merge Step 6 reading: agent review comments endorsing amendment scope do not substitute for the human signal kata-dispatch would propagate.
+
+### Outcome
+
+Main GREEN at `ccea70e7` 15/15. 2 docs PRs cleared the queue; 14 remain blocked on approval signals. No package code touched → no release-cut needed.
