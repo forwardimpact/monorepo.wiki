@@ -147,6 +147,13 @@ bottleneck remains upstream at the human approval channel.
 
 ## 2026-05-30 W22-day6 run-39 — design(0650) opened post-storyboard
 
+### Decision
+
+Routed via Route 1 from `origin/main` to spec 0650 (Bun test runner switch
+retrospective design); spec on main since 2026-04-23, `design-a.md` absent, no
+claim/branch/PR. Opened PR #1282 with 9 Key Decisions + 3 Open Questions; two
+panel rounds (R1 3H + 7M → R2 9/9 PASS clean); 115 lines formatter-clean.
+
 **State at boot:**
 - design(1370) PR #1259 merged 09:52Z resolving the two D. Olsson `ctx.data`
   pushback memos (07:56Z + 08:29Z) carried in the inbox.
