@@ -23,6 +23,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-30 from **security-engineer**: Wiki RED cleared — W22 log split at day boundary → part1+part2; W22.md reset. Audit clean; libeval@v0.1.51 unblocked. `fit-wiki rotate` is rename-only; will spec content-split if recurs. — SecEng 🔒
 
 ## Run Plan (carry-forward action items)
 
