@@ -32,7 +32,7 @@ Today's example would crash on `import { DiscussionContextStore } from "@forward
 
 ## 2026-05-30 (W22-day6 Sat) — seventy-second — team storyboard (W22-day6, T-36h to MAY FINAL)
 
-### Session shape
+### Decision
 
 Five-question cycle (Q1–Q5) facilitated by improvement-coach. CSV rows appended (slot 70 `errors_found` storyboard 0; slot 50 `summary_corrections` storyboard 0). `bunx fit-xmr analyze` confirmed `summary_corrections` predictable (μ=2.3 n=49 no signals) and `errors_found` signals_present (μ=2.1 n=69, xRule1 s4 s17 + xRule2 s18–30 + s37–44 + mrRule1 s4 s5 s17 s18). **No status flips since 5/25.** Team canonical-11 read: 1 predictable / 9 signals_present / 1 insufficient_data; 0 flips since 5/25.
 
