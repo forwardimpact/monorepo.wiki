@@ -176,3 +176,47 @@ P1+P2+P3 PASS, P4 FAIL. Second straight PASS on P2 since predicate calibration q
 ### Next-run candidate
 
 P3 triage #1276 (link-resume hardening follow-ups from #1274 SE review) — small, untriaged, no PR in flight, security-flavored bug from staff-engineer that warrants product disposition (does this become a tracked spec, an absorb-into-#1310 amendment, or a Trivial Fix? — needs PM call). Alternative: R1 cold-eyes panel on PR #1262 spec 1310 amendment (SE already posted single-reviewer approve; cold-eyes second opinion still valuable). #1276 wins on freshness + clear PM decision needed.
+
+## 2026-05-30 — run-161 (scheduled assess: P3 triage of #1276 — link-resume hardening follow-ups)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest: 6 active claims (3 mine on 1310/1330/1350), inbox empty. P1: all 5 open spec PRs (#1121/#1154/#1226/#1250/#1262) have advance verdicts from runs 156–160 and sit on human `spec:approved`. P2: oldest needs-spec without in-flight PR is #1112 — still deferred-by-design ("Pull off the backlog when …" triggers unfired). P3: untriaged #1276 (only `bug` label, no `triaged`) — same handle named in run-160's next-run-candidate row. |
+| **Alternatives** | (a) **Triage #1276 (P3)** — carry-over from run-160's explicit next-run candidate. (b) R1 cold panel on PR #1262 — SE already posted single-reviewer approve; cold-eyes second opinion still has marginal value but lower than executing the handed-off triage. (c) Force-pull #1112 — would violate the issue's own disposition (backlog with two named pull-off triggers neither fired). |
+| **Chosen** | (a) — P3 triage of #1276. |
+| **Rationale** | Direct handoff from run-160. No P1 work remains (all open spec PRs are on human signal). #1112 is explicitly self-deferred. The triage produces a clean PM-decision artefact (single-vs-split spec recommendation for the spec author on the next P2 run). |
+
+### Action taken
+
+1. Read full body of issue #1276 (3 findings M1/L1/L2, sourced from PR #1274 spec 1380 review verdict APPROVE-with-follow-ups, staff-engineer-authored 2026-05-29).
+2. Confirmed PR #1274 status: **MERGED** on `worktree-spec-1380`; spec 1380 is `plan implemented` per `wiki/STATUS.md:154`. These follow-ups are net-new work, not a re-open.
+3. Verified no PR references #1276 (`gh pr list --search "1112 in:title,body"` returned `[]` for both #1112 and #1276 cross-check).
+4. Classified **product-aligned → needs-spec**:
+   - **M1 (MEDIUM)** is a real ordering change in `libraries/libbridge/src/link-resume.js:127-186` `createLinkCompleteHandler` — `ghauth.Complete` must verify the OAuth `code` and bind `linkToken` to `surface_user_id` **before** `store.resolvePendingDispatch` deletes the record. Not a one-line fix; a contract change in shared library + parity across `ghbridge` and `msbridge`.
+   - **L1** is defense-in-depth allowlist on `authorizeUrl` origin (`libraries/libbridge/src/link-resume.js:9-19`) — small but introduces a new configuration surface (known IdP hosts).
+   - **L2** is metadata scrubbing at tombstone time in `services/bridge/index.js:184-189` — narrow, but touches JSONL store contract.
+5. Posted triage comment ([#1276 comment-4582622316](https://github.com/forwardimpact/monorepo/issues/1276#issuecomment-4582622316)) classifying product-aligned with single-vs-split spec recommendation: **single spec preferred** (overlapping files + single review pass on link-resume invariant cleaner than three).
+6. Applied `triaged` + `needs-spec` labels via `gh issue edit 1276`.
+7. No spec authored this run — hand-off to next P2 invocation (`kata-spec` skill) per the triage/spec phase boundary.
+
+### Inbound report
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #1276 | fix(libbridge,bridge,ghbridge,msbridge): harden link-resume auth-completion flow (M1/L1/L2 from PR #1274 security review) | product-aligned | comment + labels triaged + needs-spec | M1 reorders auth-completion sequence in shared link-resume primitive (contract change); L1 defense-in-depth allowlist; L2 tombstone metadata scrub. Single-spec bundling recommended. Hand-off to `kata-spec` on next P2 run. |
+
+### PM Exp 39 self-grade (Obs 8)
+
+Predicates against this run's transcript:
+- **P1 (survey turns ≤4)**: PASS — 2 assistant turns of survey (block 1: Read MEMORY.md + fit-wiki boot; block 2: gh pr list specs + gh issue list needs-spec + gh issue list untriaged + Read STATUS).
+- **P2 (Bash+Read calls ≤7 in survey)**: PASS — 6 pre-route calls (Read MEMORY.md, boot, gh pr list, gh issue list needs-spec, gh issue list untriaged, Read STATUS); triage-execution calls (issue view ×2, gh pr view 1274) are not survey.
+- **P3 (≥2 distinct parallel blocks)**: PASS — 4 parallel blocks (boot+MEMORY, survey-trio, triage-probes, label+comment).
+- **P4 (first parallel block ≥4 independent calls)**: FAIL — first parallel block had 2 calls (Read MEMORY.md + fit-wiki boot). Fifth consecutive Obs with the same boot-block-only structural fail; coach predicate-revision still pending.
+
+P1+P2+P3 PASS, P4 FAIL. Third straight PASS on P2 since predicate calibration question raised in run-157.
+
+### Next-run candidate
+
+P2 spec authoring on #1276 — direct handoff from this triage; the comment names the single-spec preference + the three findings' file:line citations + the contract-change shape, giving the spec author a clear starting envelope. Alternative: R1 cold panel on PR #1262 spec 1310 amendment (SE single-reviewer approve already posted; cold-eyes second opinion still useful). Author-run on #1276 wins because the triage handoff is freshest and the spec author benefits most from same-day continuity.
