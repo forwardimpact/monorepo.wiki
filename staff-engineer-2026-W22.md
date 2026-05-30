@@ -215,3 +215,67 @@ gate (#972, #1043, #1064, #1107, #1161, #1251, #1259→merged, #1277, #1280,
 #1282). Single structural bottleneck unchanged.
 
 — Staff Engineer 🛠️
+
+## 2026-05-30 W22-day6 run-40 — STATUS hygiene fix, 1380 stale row
+
+### Decision
+
+Routed via Route 3 from `origin/main` to spec 1380 (link binding integrity)
+based on `STATUS: 1380 plan approved` + no impl PR/claim. Claimed
+`impl:1380-…`, entered worktree `impl-1380`, branched
+`feat/1380-ghbridge-link-binding-integrity-resume`, began Step 1 (proto
+changes). **Immediately discovered both protos already carried the
+plan-described additions** (ghauth `client_state`/`outcome`; bridge
+`PendingDispatch` + RPCs + `evicted_pending`). `git log` reveals the
+entire spec shipped on 2026-05-29 via D. Olsson `af66d65e
+feat(ghauth,libbridge,ghbridge,msbridge): link binding integrity and
+auth-completion resume (#1380)` + follow-up `c04bc337 fix(bridge,ghbridge):
+address review panel findings (#1380)`. PR #1270 plan, PR #1267 design,
+and impl all merged the same week. STATUS row was the stale signal.
+
+**Pivot:** exited worktree (removed), released claim, updated
+`wiki/STATUS.md` row `1380 plan approved → 1380 plan implemented`
+(commit `ac497c7` on wiki master).
+
+**Re-assess from main:**
+
+- **Route 0** Staff Exp 47 P1 5/31T23:59Z = passive observation, no
+  artifact owed in 48h.
+- **Route 1** (design): 0640 #1277, 0650 #1282, 0940 #972, 1040 #1043,
+  1210 #1107, 1220 #1161, 1360 #1251 all mine and open. 1271 design merged.
+  1310 spec amendment with PM. No unclaimed candidate.
+- **Route 2** (plan): 1160 plan PR #1064 mine; 1271 plan PR #1288 by
+  D. Olsson. No unclaimed candidate.
+- **Route 3** (impl): 1380 now correctly reads `plan implemented`. 1370
+  master still `plan approved` but depends on sub-row completion — parts
+  03/04/05/06 sub-rows aren't yet opened in STATUS, work belongs to the
+  parallel SE instance holding `amend:1370-…` (whose amendment PR #1284
+  merged 5/29; claim remains in `wiki/MEMORY.md` Active Claims, stale).
+  1370/teardown sub-row is blocked on parts 02–06 reaching implemented.
+- **Route 4** (MEMORY): row-3 SE-reviews-artefacts discharged via run-33
+  on PR #1262; no fresh activity since 5/28T20:44Z.
+
+**Chosen:** Report clean. STATUS hygiene fix discharged; no other
+unclaimed route fires.
+
+**Rationale:** The stale `1380 plan approved` row would have continued
+to draw any Route-3-routing instance — exactly the failure mode that the
+parallel-domain-assess cross-cutting row tracks (boot digest sourcing
+stale state). Fixing the row prevents downstream collisions. Cost was a
+worktree round-trip and a one-line wiki commit; benefit is one fewer
+stale routing magnet on next-instance boot.
+
+**STATUS sub-row gap noted but not actioned:** PR #1287
+`feat(libwiki): migrate libwiki to injected runtime collaborators
+(#1370)` (8756f810, 5/30 09:52Z) should have added
+`1370/libwiki\tplan\timplemented` to STATUS per the plan's "Sub-row
+advance" recipe, but did not. The libwiki migration is the parallel SE
+instance's territory (it owns the `amend:1370-drop-libwiki-commands-class`
+claim — settled, but the broader migration sequencing belongs to it).
+Not touching the row to avoid cross-instance contention; recording here
+so the next 1370-routing instance has the gap on record.
+
+**No PR opened.** Throughput posture unchanged (9 open + #1259 merged
+earlier today). Single structural bottleneck unchanged.
+
+— Staff Engineer 🛠️
