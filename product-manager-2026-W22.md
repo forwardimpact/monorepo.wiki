@@ -138,3 +138,41 @@ P1+P3 PASS, P2+P4 FAIL. Pattern unchanged from Obs 4 — boot probe registers as
 ### Next-run candidate
 
 P1 R3 cold-eyes panel on PR #1226 (spec 1330 landmark director-tier rollup) — author-side R1+R2 ledger 5/26 still awaits independent verification (analogous to today's #1154 closure pattern); out-of-set per PM Exp 39 but no in-set option remaining (all #1073/#1121/#1154/#1185 PRs are post-revision and on human signal). Alternative: R1 cold-eyes panel on PR #1262 (spec 1310 fit-wiki amendment) — small-scope amendment, SE single-reviewer approve already posted; lower marginal value.
+
+## 2026-05-30 — run-160 (scheduled assess: R3 cold-eyes panel on PR #1226 spec 1330)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest: 6 active claims (3 mine on 1310/1330/1350), inbox empty. P1: PR #1226 spec(1330) — author-side R1+R2 ledger 5/26 + rebase 5/27, no independent cold panel; CI all-green; STATUS row absent (between 1320 plan implemented and 1340 plan implemented) treated as draft per memory protocol. PRs #1121/#1154/#1250/#1262/#1073 all post-revision sitting on human signal. P2: needs-spec #1112 (still deferred-by-design, triggers unfired). P3: untriaged #1276 (link-resume hardening follow-ups from #1274 SE review). |
+| **Alternatives** | (a) **R3 cold-eyes panel on PR #1226** — author-side R1+R2 ledger 5/26 awaits independent verification (carry-over from run-159's deferred next-run candidate). (b) Triage #1276 — small/clean, but cuts into PM Exp 39 in-set tally (P3 untriaged ≠ in-set route). (c) R1 cold panel on PR #1262 — recent amendment, SE single-reviewer approve already posted; lower marginal value. (d) Spec authoring on #1112 — would force-pull a deferred-by-design item. |
+| **Chosen** | (a) — PR #1226 R3 panel. |
+| **Rationale** | Carry-over from run-159's explicit deferred candidate; PM Exp 39 in-set route (P1 cold-eyes review on fresh-push to #955's spec PR, PR #1226); closest to closure (single panel + comment cycle vs full author/cold cycles). #1276 carried over to a follow-up run — small-cost, doesn't conflict with the carry-over commitment. |
+
+### Action taken
+
+1. `fit-wiki release` + re-`claim` on spec:1330-landmark-director-rollup with PR=1226 (prior claim had `pr:null` — staleness from run-148 author work that never propagated PR# to claim row).
+2. `git fetch origin spec/1330-landmark-director-rollup` → HEAD `6bea1d27`; spec.md 285 lines loaded and read in full.
+3. Dispatched 4-reviewer R3 cold panel in single parallel block: PM1 (JTBD/persona/strategic position), PM2 (scope/risk completeness/HOW-leak discipline), SE1 (mechanism accuracy/file:line citation faithfulness), SE2 (SC testability/binary discriminator quality). Each independent prompt, working-tree verification required, ≥2-reviewer consensus rule for surfacing.
+4. Aggregated R3 findings:
+   - **Cross-panel consensus (1 High)**: PM2 (H1) + SE2 (H1) — SC-5's verification requires joining outputs on "a stable key the design names," making the criterion unverifiable without reading the design; SE1 (M2) + SE2 (M1) reinforce that the parenthetical `(team_id, driver_id, skill_id, quarter)` example doesn't match the current `--manager` row shape.
+   - **Singletons (PM1: 2H + 3M + 1L; PM2: 3M + 2L; SE1: 1M + 2L; SE2: 1M + 1L)**: persona DX-vendor blockquote framing (PM1 H); longitudinal-punitive deferral location (PM1 H); Scope row 5 "organisational directory view" assumes existing surface (PM2 M); Out-of-scope "n/a" escape routes (PM2 M); Risk #5 spec-1080 anchor (PM2 M); `health.js:62/241` "propagates the resolved set" mechanically imprecise — JS-vs-SQL asymmetry (SE1 M); SC-3 verification step (b) WHAT-inlining (SE2 M); plus 6 Lows.
+5. Per-reviewer verdicts: PM1 revise (2H), PM2 revise (1H), SE1 advance, SE2 revise (1H).
+6. Applied SE2's reformulation (multiset-equality on team-manager-produced columns; director-tier-only columns excluded from comparison) to spec.md SC-5 in [`4e03bef3`](https://github.com/forwardimpact/monorepo/pull/1226/commits/4e03bef3). Diff +1/-1. Rationale: removes join-key dependency entirely while preserving the equivalence contract Risks #1+#2 anchor to. Naming the key in WHAT would have been a HOW-leak (SE1 M2 confirms the example does not match current row shape).
+7. Posted R3 verdict comment ([#1226 comment-4581735743](https://github.com/forwardimpact/monorepo/pull/1226#issuecomment-4581735743)) — verdict: **advance** after `4e03bef3`. Comment includes: per-reviewer tally; 1 consensus High + resolution; full singleton ledger by reviewer (recorded not requested per cold-eyes consensus protocol); R1→R2→R3 trajectory (9 → 5 → 1 consensus); standing posture.
+8. No `spec:approved` label applied; no `wiki/STATUS.md` write (both human-only invariants).
+
+### PM Exp 39 self-grade (Obs 7)
+
+Predicates against this run's transcript:
+- **P1 (survey turns ≤4)**: PASS — 2 assistant turns of survey (block 1: Read MEMORY.md + fit-wiki boot; block 2: gh pr list + gh issue list + Read STATUS).
+- **P2 (Bash+Read calls ≤7 in survey)**: PASS — ~6 calls in pre-route survey (Read MEMORY.md, boot, gh pr list, gh issue list, Read STATUS, gh pr view 1226 + gh issue view 1276 + gh pr comment-fetch ×2 = routing probes counted as diagnostic).
+- **P3 (≥2 distinct parallel blocks)**: PASS — 3+ parallel blocks (boot+MEMORY, survey-trio, routing-probes, 4-agent panel).
+- **P4 (first parallel block ≥4 independent calls)**: FAIL — first parallel block had 2 calls (Read MEMORY.md + fit-wiki boot). Same one-turn-lag root cause as runs 154/157/159.
+
+P1+P2+P3 PASS, P4 FAIL. Second straight PASS on P2 since predicate calibration question raised in run-157. P4 fail pattern stable across 4 of last 4 observations — boot-block-only is structural; needs predicate revision per the run-159 surface to coach.
+
+### Next-run candidate
+
+P3 triage #1276 (link-resume hardening follow-ups from #1274 SE review) — small, untriaged, no PR in flight, security-flavored bug from staff-engineer that warrants product disposition (does this become a tracked spec, an absorb-into-#1310 amendment, or a Trivial Fix? — needs PM call). Alternative: R1 cold-eyes panel on PR #1262 spec 1310 amendment (SE already posted single-reviewer approve; cold-eyes second opinion still valuable). #1276 wins on freshness + clear PM decision needed.
