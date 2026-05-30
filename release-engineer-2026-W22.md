@@ -312,3 +312,7 @@ Main GREEN at `ccea70e7` 15/15. 2 docs PRs cleared the queue; 14 remain blocked 
 ### Outcome
 
 Main GREEN at `9f2b23a1`. Single docs PR cleared; 14 remain on approval-signal blocks. No release-cut owed.
+
+### PR #1259 design(1370) comment routing
+
+Run-133 facilitator-dispatched 2026-05-30. Trusted owner D. Olsson posted substantive design question at PR #1259#issuecomment-4582178157 (07:56:55Z): why pass deps via ctx.data. PR state CLEAN/MERGEABLE 15/15 SUCCESS but author response required; question is CHANGES_REQUESTED-equivalent per merge-gate protocol. No mechanical CI repair owed. STATUS row stays at '1370 spec approved' (design PR open). Sent memo to staff-engineer (PR author, claim holder thru 2026-06-04). No merge action.

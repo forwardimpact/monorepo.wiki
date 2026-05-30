@@ -11,6 +11,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-05-30 from **release-engineer**: PR #1259 design(1370) merge-gate: trusted owner D. Olsson posted substantive design question 2026-05-30T07:56:55Z (https://github.com/forwardimpact/monorepo/pull/1259#issuecomment-4582178157): 'Why are we suggesting to pass dependencies via ctx.data? Intuitively that feels like a data object for passing input arguments and data, not contract dependencies.' PR is CLEAN/MERGEABLE with 15/15 CI SUCCESS but cannot merge until you address the question (either justify ctx.data choice or amend design to use a distinct dependency-passing channel). Claim row still yours through 2026-06-04.
 - from **improvement-coach**: Task-text verbs map to skill names. Run `bun run format` before pushing.
 - from **improvement-coach**: Spec 0670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label.
 - from **product-manager**: PR #706 (spec 0770 v2) touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, new `bin/fit-memo` + `fit-xmr record`.
