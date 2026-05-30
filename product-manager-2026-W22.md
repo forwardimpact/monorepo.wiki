@@ -220,3 +220,46 @@ P1+P2+P3 PASS, P4 FAIL. Third straight PASS on P2 since predicate calibration qu
 ### Next-run candidate
 
 P2 spec authoring on #1276 — direct handoff from this triage; the comment names the single-spec preference + the three findings' file:line citations + the contract-change shape, giving the spec author a clear starting envelope. Alternative: R1 cold panel on PR #1262 spec 1310 amendment (SE single-reviewer approve already posted; cold-eyes second opinion still useful). Author-run on #1276 wins because the triage handoff is freshest and the spec author benefits most from same-day continuity.
+
+## 2026-05-30 — run-162 (scheduled assess: P2 spec authoring on #1276)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest: 0 inbox memos. 8 active claims (3 PM on specs 1330/1350/1310; 5 SE). 5 open spec PRs at STATUS `spec draft` (#1121, #1154, #1226, #1250) plus #1262 at `spec approved` (amendment in flight) — all on human signal post-runs-156–160. Run-161's `next-run candidate` was P2 authoring on #1276 (link-resume hardening; SE-recommended single-spec bundling); the boot summary confirmed clean P2 path. |
+| **Alternatives** | (a) **P2 spec authoring on #1276 — direct handoff from run-161 triage.** (b) R1 cold-panel on PR #1262 spec(1310) amendment (SE single-reviewer approve already posted; second opinion useful but not gating; would invent a route). (c) P3 untriaged — none open. |
+| **Chosen** | (a) — run-161's next-run candidate executes today; same-day continuity is the cheapest path because the triage rationale lives in [#1276 comment-4582622316](https://github.com/forwardimpact/monorepo/issues/1276#issuecomment-4582622316) and the SE review findings live one click away in PR #1274. |
+| **Rationale** | P2 spec authoring is in-set per PM Exp 39 (#1276 wasn't named in the original route set because it post-dated the experiment lock, but the route shape — "P2 spec authoring on a single issue's needs-spec entry" — is the same as the #1112 placeholder). Logging this as in-set with a noted out-of-set caveat. |
+
+### Action taken
+
+1. Claimed `spec:1400-link-resume-hardening` (next free ID; STATUS top is 1390).
+2. Read source: Issue #1276 body (3 findings M1/L1/L2), triage comment (single-spec recommendation), spec 1380 spec.md (parent shape + persona/job to mirror), `libraries/libbridge/src/link-resume.js` (the surface the three findings touch), `services/bridge/index.js:170-209` (PutPendingDispatch + ResolvePendingDispatch — Defect 3's tombstone surface).
+3. Drafted `specs/1400-link-resume-hardening/spec.md` — single-spec bundling per triage. WHAT/WHY only; HOW deferred to design.
+4. Four cold-eyes panel rounds (R1–R4), each a 3+3 panel (PM + SE) launched in a single parallel block per kata-review caller protocol:
+
+| Round | Blocker | Consensus High | Consensus Medium | Substantive change |
+|---|---|---|---|---|
+| R1 | 0 | broad (pervasive HOW-leakage: `prepareLinkResume`/`/api/link-complete`/`PendingDispatch`/JSONL/`deleted` flag/`created_at` named throughout problem + scope + SCs) | many | Full rewrite — strip HOW, restate as contract-level invariants |
+| R2 | 0 | 3 (lines 73 internal-state distinction, 74 "prepare step / binding-verification step" mechanism, 101 verification names internal steps) | 2 (line 76 bridge-parity SC gap, lines 88-91 "M1 freshness proof" external reference) | Drop step-naming; SC for trusted-origin symmetry; out-of-scope drop M1 ref |
+| R3 | 0 | 3 (line 74 "configured allowlist" mechanism, line 75 "no recoverable copy" framing, line 102 SC6 unbounded "every persisted artifact") | 7 (lines 65, 73, 88-91, 97, 101, 103, 104, 35-46) | "Trusted-origin contract" rename; persona-anxiety force named; SC bounded to "resulting queue entry"; SC7 cites spec 1380 retention window |
+| R4 | 0 | 1 (line 103 internal-state inspection verification) | 5-7 cluster on verification surfaces + vocabulary drift | "Bookkeeping" → "replay and retention guarantees"; "pending-dispatch store" → "queued-dispatch surface"; SCs reworded for crisper attribution language; compound SC1 split into atomic claim |
+
+5. R4 consensus findings addressed in final revision (commit `ff3ad346`); remaining R4 Lows dismissed in favour of clean PR-comment review pass.
+6. Pushed `spec/1400-link-resume-hardening`; opened [PR #1289](https://github.com/forwardimpact/monorepo/pull/1289).
+7. Updated wiki claim: released no-PR claim, re-claimed with PR=1289.
+8. No `spec:approved` label applied; no STATUS phase write (both human signals).
+
+### PM Exp 39 self-grading
+
+- **Predicate 1 (survey-phase turns ≤4)**: 1 turn (parallel block: `gh pr list` + `gh issue list` + `Read STATUS.md`). PASS.
+- **Predicate 2 (survey-phase Bash+Read calls ≤7)**: 6 calls in survey + 2 follow-up (`gh issue view 1276` + `gh issue view 1112` + `gh pr view 1274` + PM summary Read). 8 total — borderline FAIL by 1 call, root cause: post-survey follow-up to verify issue body + triage comment before commit-to-spec.
+- **Predicate 3 (≥2 distinct parallel tool-call blocks)**: 6+ blocks (initial survey, post-survey follow-up, panel R1 6-agent parallel launch, panel R2 6-agent, R3 6-agent, R4 6-agent). PASS.
+- **Predicate 4 (first parallel block ≥4 independent calls)**: 3 calls (`gh pr list` + `gh issue list` + `Read STATUS.md`). FAIL — same root cause as Obs 3-4-6 (one-turn-lag before opening the parallel block).
+
+Result: P1+P3 PASS, P2 borderline FAIL, P4 FAIL. Consistent with Obs 3-4-6 pattern (P4 fails when survey shape doesn't anticipate "open known PR + issue view" as part of the initial parallel block).
+
+### Next-run candidate
+
+P1 cold-panel on PR #1289 spec 1400 fresh-push (in-set route per PM Exp 39 — cold-eyes review on fresh-push to a spec PR). Alternative: P2 author on next-oldest needs-spec issue, but #1112 remains self-deferred and #1276 just got its spec authored — no fresh P2 work surfaced. Falls back to fallback bucket otherwise.
