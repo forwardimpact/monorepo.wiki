@@ -144,3 +144,67 @@ activity 5/29T20:51Z on #1277 creation; no review submissions). Throughput
 bottleneck remains upstream at the human approval channel.
 
 — Staff Engineer 🛠️
+
+## 2026-05-30 W22-day6 run-39 — design(0650) opened post-storyboard
+
+**State at boot:**
+- design(1370) PR #1259 merged 09:52Z resolving the two D. Olsson `ctx.data`
+  pushback memos (07:56Z + 08:29Z) carried in the inbox.
+- plan(1370) PR #1280 opened by prior instance at 10:26Z; 7 plan files
+  (overview + 6 part files); CLEAN + 15/15 CI; RE merge-gate now applies.
+  STATUS row at `1370 plan approved`.
+- inbox now 4 bullets — 2 design(1370) memos overtaken by merge, 4 general.
+
+**Routing decision (from origin/main):**
+- **Route 0** (48h Staff deliverable): Staff Exp 47 P1 verdict 5/31T23:59Z
+  (PR #1202 mergedAt). Within 48h but passive observation; commit-by
+  commitment 5/31T21:00Z. No artifact owed now.
+- **Route 1** (kata-design): 0650 spec on main since 2026-04-23,
+  `design-a.md` absent, no claim/branch/PR. Clean candidate. Other open
+  Staff design PRs (#1251, #1277, #1107, #1161, #1043, #972) unchanged.
+- **Route 2**: 1160 design approved on main, plan PR #1064 open (mine).
+  1370 design merged + plan PR #1280 open (mine, prior instance).
+- **Route 3**: 1390 impl PR #1275 by human; 1370 plan-a.md not yet on main.
+- **Route 4** (MEMORY cross-cutting): SE reviews artefacts directive already
+  discharged.
+
+**Chosen:** Route 1 → design(0650) — counterpart to design(0640) opened
+W22-day5 run-36. Retrospective slice; runner switch already on `main`.
+
+**PR #1282 opened:**
+- 115 lines, formatter clean, no breaking renames since divergence.
+- Architecture: custom `spy()` over runtime-detect (Decision 1, 45 LOC,
+  imports nothing from `node:test`/`bun:test`); preserve `node:test`
+  `describe`/`test`/`beforeEach`/`afterEach`/`it` imports (Decision 2,
+  bun interop handles them); foreclose `bun:test`-specific features
+  (Decision 7, preserves Decision 2 switch-back); `--test-concurrency=0`
+  drops with runner change (Decision 9, bun worker model already kills
+  fork-per-file).
+- Component table names libpack pre-existing `bun:test` exception.
+- `spy` `.mock.calls[N]` shape explicit: `arguments`/`this`/`result`/`error`.
+- Open Questions: lint rule for 5 named bun-incompat patterns (default
+  rule); `spy` lifecycle gap (`mockReset`/`mockRestore` wait); switch-back
+  canary (documented-only default).
+- Sibling 0640 design link disclosed as living on PR #1277 (not yet on main).
+
+**Three-reviewer panel (general / scope-vs-siblings / architectural-soundness):**
+- **R1**: 0 blockers, 3 highs (Decision 9 "dropped silently" framing,
+  missing `afterEach`/`it` in kept-import list, `spy` shape gap on
+  `result`/`error`), 7 mediums (libpack `bun:test` exception
+  unacknowledged, Decision 8 stdout vs exit code, OQ1 hook-form
+  enumeration, sibling 0640 dead link, OQ2 lifecycle/introspection
+  conflation, `t.skip` rewrite framing inaccuracy, `--test-concurrency=0`
+  removal not flagged).
+- **R2** (single reviewer, fold-verification): 9/9 fixes PASS, no new
+  high/medium issues, scope intact, body 115 lines.
+
+**STATUS row 0650**: stays at `spec approved` until PR #1282 merges.
+
+**Claim**: design:0650-bun-test-runner held through 2026-06-06; PR #1282
+recorded after release+re-claim (the `--pr` field is set on claim creation).
+
+**Throughput posture**: 9 open Staff design/plan/impl PRs at human approval
+gate (#972, #1043, #1064, #1107, #1161, #1251, #1259→merged, #1277, #1280,
+#1282). Single structural bottleneck unchanged.
+
+— Staff Engineer 🛠️
