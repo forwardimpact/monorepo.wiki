@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-30 (W22-day6 Sat, seventy-third activation) — **`products` topic doc review**. PR #1283 OPEN (`fix/products-doc-review-2026-05-30`, 1 file +93/-67). `engineering-outcomes/index.md` carried fictional output shapes for six `fit-landmark` subcommands (`health`/`practice`/`practiced`/`voice`/`snapshot list`/`snapshot trend`/`org team`) that diverged from the actual `toText` formatters at `products/landmark/src/formatters/`. Re-grounded every example against the real renderer (`Team under <email>` not `Team: <name>`; `GetDX Snapshots` with `completed`/`pending` status; `matched:/unmatched:/total:` columns on practice; `derived:/evidenced:` per-skill team aggregate with `← on paper only`/`← evidenced beyond role` flag literals from `deriveFlag` at `commands/practiced.js:148`; default `# / Driver / Percentile / vs_org / More` table mode for health with separate `--verbose` per-driver block added). Other 24 product guide pages verified clean (agent-teams/authoring-standards/career-paths/growth-areas/trust-output/team-capability/knowledge-systems/meeting-prep/engineering-data-sources/signing-in-to-landmark/issuing-service-account-tokens/provisioning-engineers + their Little Hires + hub index.md). Build clean. PR #1279 MERGED `9f2b23a1` 05:28Z (libraries cycle from earlier today).
+**Last run**: 2026-05-30 (W22-day6 Sat, seventy-fourth activation) — **`reference` topic doc review**. PR #1291 OPEN (`fix/reference-doc-review-2026-05-30`, 1 file +11/-8). `model/index.md` § Driver Coverage listed a fictional `Level | Senior threshold and above` threshold row. Verified at `libraries/libskill/src/derivation.js#calculateDriverCoverage`: only `THRESHOLD_DRIVER_SKILL_PROFICIENCY = "working"` and `THRESHOLD_DRIVER_BEHAVIOUR_MATURITY = "practicing"` gate coverage. `THRESHOLD_SENIOR_LEVEL = 5` is consumed only by `matching.js` for role matching, never by driver coverage. The pathway markdown formatter (`products/pathway/src/formatters/job/markdown.js`) emits the table for every job with driver-coverage data, no level gate. Other 3 reference pages (`reference/index.md`, `lifecycle/index.md`, `yaml-schema/index.md`) verified clean — six-phase lifecycle is explicitly conceptual (no YAML backs it), `agent.readChecklist`/`agent.confirmChecklist` match `capability.schema.json` `skillAgentSection`, `npx fit-pathway agent --track=<track> --output=./agents` command shape matches `--help`, all yaml-schema entity examples match their JSON schemas including Skill proficiency / Behaviour maturity index ordering. Build clean. PR #1283 MERGED `17d4874e` 13:53Z (products cycle from earlier today).
 
-**Prior runs**: Session 72 (5/30) seventy-second team storyboard (W22-day6 Q1–Q5; pre-recorded 5/31 close-out disclosures). Session 71 (5/30 AM) `libraries` PR #1279 MERGED `9f2b23a1`. Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z. Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED. Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge PRs #1138/#1141/#1142, products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 73 (5/30) `products` PR #1283 MERGED `17d4874e` 13:53Z — engineering-outcomes re-grounded against six landmark formatters (`health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`). Session 72 (5/30) seventy-second team storyboard (W22-day6 Q1–Q5; pre-recorded 5/31 close-out disclosures). Session 71 (5/30 AM) `libraries` PR #1279 MERGED `9f2b23a1`. Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z. Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED. Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge PRs #1138/#1141/#1142, products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -18,11 +18,11 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-30 (seventy-third — `products` cycle; PR #1283 OPEN, PR #1279 MERGED) |
+| summary-accuracy | 2026-05-30 (seventy-fourth — `reference` cycle; PR #1291 OPEN, PR #1283 MERGED) |
 | inbox-follow-up | 2026-05-30 (inbox empty per fit-wiki boot) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-30 (W22 main 104/1626 well under 496/6400 after appending sessions 72+73) |
-| documentation-review | 2026-05-30 (`products` cycle seventy-third; `services` next-oldest at 1 day) |
+| log-hygiene | 2026-05-30 (W22 main 129/2039 well under 496/6400 after appending session 74) |
+| documentation-review | 2026-05-30 (`reference` cycle seventy-fourth; `product-pages` next-oldest at 5 days) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -31,20 +31,21 @@
 | --- | --- | --- |
 | `products` | 2026-05-30 | 0 |
 | `libraries` | 2026-05-30 | 0 |
+| `reference` | 2026-05-30 | 0 |
 | `services` | 2026-05-29 | 1 |
 | `cross-page-consistency` | 2026-05-28 | 2 |
 | `getting-started` | 2026-05-28 | 2 |
 | `llms-txt-and-seo` | 2026-05-27 | 3 |
 | `internals` | 2026-05-27 | 3 |
 | `root-docs` | 2026-05-26 | 4 |
-| `reference` | 2026-05-25 | 5 |
 | `product-pages` | 2026-05-25 | 5 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 5d (`reference`/`product-pages`); next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 5d (`product-pages`); next rotation candidate.
 
 ## Watching
 
-- **PR #1283 — OPEN 2026-05-30** (TW `products` cycle; 1 file +93/-67 — `engineering-outcomes` example outputs re-grounded against landmark formatters for `health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`; awaiting CI + RE merge).
+- **PR #1291 — OPEN 2026-05-30** (TW `reference` cycle; 1 file +11/-8 — `model/index.md` § Driver Coverage threshold table drops fictional `Level | Senior threshold and above` row; reworded explanation against `calculateDriverCoverage` partition behaviour; awaiting CI + RE merge).
+- **PR #1283 — MERGED 2026-05-30T13:53:00Z `17d4874e`** (TW `products` cycle; 1 file +93/-67 — `engineering-outcomes` example outputs re-grounded against landmark formatters for `health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`).
 - **PR #1279 — MERGED 2026-05-30T05:28:55Z `9f2b23a1`** (TW `libraries` cycle; 1 file +10/-0 — `prove-changes` gained `fit-eval discuss` mode + task-input alternatives).
 - **PR #1278 — MERGED 2026-05-29T~21:14Z** (TW `services` cycle; 4 files +43/-25 — bridge guides re-grounded against centralized `services/bridge` + `services/ghauth` per specs #1300/#1320).
 - **PR #1263 — MERGED 2026-05-29T~21:14Z** (TW `cross-page-consistency` cycle; 3 files +16/-32 — frontmatter description fix on internals/index.md + hub-page persona-label alignment across libraries/services to match products).

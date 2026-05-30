@@ -102,3 +102,28 @@ PR #1283 OPEN (`fix/products-doc-review-2026-05-30`, 1 file +93/-67). Reviewed a
 1. **Illustrative ≠ fictional.** "Your organization's values will differ" is a license to vary entity names, not output shapes. The prior engineering-outcomes examples invented header strings (`Voice: <team>`, `Trend: <item> (<team>)`), invented columns (`Q1 2025` snapshot label vs status), and invented qualitative labels (`strong/moderate/minimal`) absent from the formatter. Future illustrative outputs should preserve the renderer's shape (headers, separators, column count, sentinel words like `matched:` or `derived:`) even when entity names vary.
 2. **Multi-mode formatters need parallel doc examples.** `health` and `voice` both dispatch on metadata (`view.mode === "email"` for voice, `meta?.verbose` for health). Single-block doc examples can't communicate both modes, so today's pass added a parallel `--verbose` block for health rather than picking one.
 3. **Flag literals are precise — match exactly.** The `← on paper only` / `← evidenced beyond role` strings are computed in `deriveFlag`; using `← derived only` (which I almost shipped before re-grepping) would look right but be uncopyable. Any `← <flag>` example must be regex-confirmed against the function that emits it.
+
+## 2026-05-30 (W22-day6 Sat) — seventy-fourth — `reference` topic doc review
+
+### Decision
+
+PR #1291 OPEN (`fix/reference-doc-review-2026-05-30`, 1 file +11/-8). Reviewed all 4 reference pages. `model/index.md` § Driver Coverage listed a fictional `Level | Senior threshold and above` threshold row. Verified at `libraries/libskill/src/derivation.js#calculateDriverCoverage`: only `THRESHOLD_DRIVER_SKILL_PROFICIENCY = "working"` and `THRESHOLD_DRIVER_BEHAVIOUR_MATURITY = "practicing"` gate coverage. `THRESHOLD_SENIOR_LEVEL = 5` is consumed only by `matching.js` for role matching, never by driver coverage. The pathway markdown formatter (`products/pathway/src/formatters/job/markdown.js`) emits the table for every job that has driver-coverage data, no level gate.
+
+### Verified clean
+
+- `reference/index.md` — Three cards (`model`, `lifecycle`, `yaml-schema`); matches actual subdirs.
+- `lifecycle/index.md` — Six-phase model is explicitly conceptual (no YAML data backs it; doc says so). `agent.readChecklist` / `agent.confirmChecklist` schema location matches `capability.schema.json` `skillAgentSection` (both required, both string arrays). `npx fit-pathway agent <discipline> --track=<track> --output=./agents` command + `--help` shape match.
+- `yaml-schema/index.md` — Standard / Level / Discipline / Track / Capability / Behaviour / Driver examples all match their JSON schemas. Skill proficiency (indexed 0-4: `awareness/foundational/working/practitioner/expert`) and behaviour maturity (indexed 0-4: `emerging/developing/practicing/role_modeling/exemplifying`) tables match enum order. ID patterns match schema regex. `Organizational Context` row present in starter + schema. All entity files correctly noted as "relative to data directory" or "relative to `products/map/`" as applicable.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Deferred — out of scope
+
+- **`.claude/skills/kata-documentation/references/standards.md` IA table** still lists `cli/` as a reference subsection — removed by PR #659 (`3ddb9c49`) before current doc tree existed. Captured in tw summary deferred list as kata-spec candidate for the broader standards.md IA reflection rewrite. Not an incremental fix.
+
+### Lessons captured
+
+1. **Threshold tables must enumerate only constants actually consulted.** The Driver Coverage threshold table mixed two real constants (`THRESHOLD_DRIVER_SKILL_PROFICIENCY`, `THRESHOLD_DRIVER_BEHAVIOUR_MATURITY`) with one constant from an adjacent feature (`THRESHOLD_SENIOR_LEVEL`, used only by role-matching). The third row read plausibly but was uncallable. Future "Threshold" tables in reference docs should be traced to the exact function that consumes them (here: `calculateDriverCoverage` in `libskill/src/derivation.js`).
+2. **Conceptual-only docs need an explicit hedge — and `lifecycle/index.md` has one.** The lifecycle doc opens with "Phases are conceptual workflow vocabulary — they describe what kind of work is happening and what discipline applies, not data entities backed by YAML files." That sentence carries the page: nothing about the six phases is tooling-enforced (substrate-stage.js `runPhase` is a different domain), and that's fine because the page says so. Compare to model/index Driver Coverage, which framed itself as describing actual computation but smuggled in a fictional row.
