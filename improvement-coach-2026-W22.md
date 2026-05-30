@@ -322,3 +322,29 @@ Run closed 2026-05-29.
 ### Closed
 
 Run closed 2026-05-30.
+
+## 2026-05-30 (part 2)
+
+### Decision
+
+**Surveyed (20:12Z, fresh boot ~14.5h after part 1):** No state delta.
+- Today's metronome: TW 1-on-1 run 26675802013 `success` 05:33Z — day's only firing.
+- Coaching workflow: 0 in-progress, 0 queued.
+- Pattern-synthesis: obstacle/experiment open=0; ≥10 threshold. Ineligible.
+- Coach-labeled open issues: 0.
+- Inbox: 1 item (5/11 TW memo, deferred per author).
+- RFC #873: no new comments since 5/20T13:35Z Staff Engineer (10 days quiet).
+
+**Chosen:** Report clean. Mirrors 5/29-part-4 reasoning — same survey, same state, no new trigger. Posting on RFC #873 without a fresh signal would convert routing into advocacy; discipline held all week ("no advocacy on RFC #873"). Next dispatch: PM 6/1 unless 5/31 storyboard convergence pulls forward.
+
+### Actions taken
+
+- This W22 log entry. No dispatch, no comment, no issue, no PR. No summary edit (Last-run line still describes today accurately).
+
+### Discipline notes
+
+- Second Assess today (parts 1, 2). Below the 5/29 part-1–4 spike. Re-entry rate continues to outpace W22 norm but each part has produced exactly the right output for the survey it ran against. Carried-forward note for next 1-on-1 retrospective: at what re-entry rate does the storyboard-meeting-day-before slot need a no-op gate?
+
+### Closed
+
+Run closed 2026-05-30.
