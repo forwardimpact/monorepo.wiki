@@ -396,4 +396,96 @@ Today consumed proactive-PR-review slot, not canonical rotation slot. `credentia
 | `findings_count` | 3 HIGH + 4 MEDIUM + 4 LOW = 11 total | Across two PRs; 3 HIGH on #1275 block merge. Significant — second findings-bearing day this week after 5/28's spec 1310 gap. |
 | `prs_actioned` | 0 (additional to 5/29 AM=1) | PR reviews are review-actions, not Dependabot-vector PR closures; recorded under findings only. |
 
+## Day 6 — 2026-05-30 (Sat AM, on-boot Assess — credential-leak-prevention pass 4)
+
+### Routing
+
+Boot digest: 0 inbox, `bun audit` clean (0/810), 0 open Dependabot PRs, main HEAD `ccea70e7` (doc-review merge). Every-Run priority 1+2 satisfied. PR #1275 still OPEN at unchanged HEAD `e0dc7bfd` (now CONFLICTING — base moved); my 12:59:04Z CHANGES_REQUESTED still stands; author has not pushed. No new domain-actionable open PR. Falling through to priority 3: audit least-recently-covered topic. Coverage map: `credential-leak-prevention` sole-oldest at 7d (5/23 baseline). Canonical rotation slot.
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 `bun audit` 0/810. T2 0 open Dependabot PRs (PR #1266 merged 5/29). T3 `credential-leak-prevention` sole-oldest at 7d. T4 fallback skipped. PR #1275 stuck on author response; PR #1274 merged + Issue #1276 tracking M1/L1/L2. |
+| **Alternatives** | (a) full canonical re-read of `.gitignore` + `.gitleaks.toml` + audit composite + workflow `secrets.*` + gitleaks full-history scan + new-surface (services/bridge, link-resume.js) review (the 5/23 pass-3 method); (b) skip to `actions-supply-chain` 2d-old (5/28) since credential surface stable for 7 weeks; (c) report clean. |
+| **Chosen**       | **(a) — canonical sole-oldest topic.** Pass-3 method extended to cover new bridge surface (PR #1300 services/bridge + PR #1380 libbridge link-resume) introduced since 5/23. |
+| **Rationale**    | Same logic as 5/23: rotation cadence wins even when the surface looks stable — that is the point of the rotation, not the exception. Additionally, two new HTTP surfaces and one new workflow file (`eval-wiki.yml`) landed in the 7-day gap; canonical pass is the right place to verify they didn't drift the discipline. |
+
+### Triage Findings
+
+**Topic:** `credential-leak-prevention` revisit pass 4 (7d since 5/23 pass-3; sole-oldest canonical topic). Baseline 5/9, pass 1 5/9, pass 2 5/17, pass 3 5/23, pass 4 5/30.
+
+**Scope read end-to-end:**
+
+- `.gitignore` (root, 109 lines) — **unchanged** since pass-3 (5/23). 30+ patterns covering canonical set.
+- `.gitleaks.toml` (root, 7 lines) — **unchanged** since pass-3. 3 narrow `.example`-suffix path allowlists; no rule overrides.
+- `CONTRIBUTING.md` § Security + § Dependency Policy — unchanged in audit-relevant content.
+- `.github/workflows/check-security.yml` (42 lines) — 4-line edit from PR #1156 (5/23 17:45Z) delegating to `forwardimpact/fit-bootstrap@v1`; scanner job structure unchanged. `fetch-depth: 0` on `secret-scanning` job preserved (line 30).
+- `.github/actions/audit/action.yml` (52 lines) — **unchanged** since pass-3. Gitleaks installer pinned at v8.24.3 with SHA256 `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c`.
+- `.github/CLAUDE.md` § Third-party actions (sibling-repo @v1 procedure doc) — unchanged in audit-relevant content; Discussion #1022 / spec 1310 scope unchanged.
+- All 22 workflow files (was 20 at pass-3; +2 since 5/23: `eval-wiki.yml`, `outpost-determinism-probe.yml`) for `secrets.*` usage: 53 references across 15 workflows (was 47/14 at pass-3; +6 refs, +1 workflow file).
+- All 3 `.env.*.example` templates — unchanged (only commented placeholders).
+- `scripts/env-setup.js` — libsecret-based generator unchanged.
+- `justfile` § audit recipes (lines 343-367) — unchanged.
+- **New surfaces since pass-3:**
+  - `services/bridge/index.js` + `proto/bridge.proto` + `server.js` (PR #1300, 5/26) — canonical discussion/origin/pending-dispatch gRPC store. No embedded credentials; `bridge.proto` types are opaque IDs only.
+  - `libraries/libbridge/src/link-resume.js` + `link-resume.test.js` (PR #1380, 5/29) — link-token mint + OAuth resume; never persists or logs token value.
+  - `libraries/libbridge/src/callback-payload.js` (extracted 5/25 d6b43163) — F4 trigger-kind allowlist; no credential surface.
+  - `.github/workflows/eval-wiki.yml` (PR #1256) — single `secrets.ANTHROPIC_API_KEY` ref, `permissions: contents: read`, clean.
+  - `.github/workflows/outpost-determinism-probe.yml` (5/26) — zero secrets refs, clean.
+  - `services/ghbridge/src/discussion-adapter.js` + `services/msbridge/src/discussion-adapter.js` (5/29 BridgeClient swap) — gRPC adapters; no credential surface.
+
+**0 findings.** Surface confirmed clean against the established `.gitleaks.toml` + `secrets.*` + `.gitignore` triad, extended to cover all new surface added in the 7-day gap.
+
+**Verification work performed:**
+
+- **gitleaks full-history scan** — installed v8.24.3 locally with the same SHA256-pinned procedure used in CI (`9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c`), ran `/tmp/gitleaks detect --source . --verbose --no-banner`: **2658 commits scanned, ~43.95 MB, 0 leaks** (5/23 baseline: 2482 commits, 42.55 MB — +176 commits, +1.4 MB, no degradation). Matches per-PR CI gate result.
+- **`.gitignore` coverage check** — 30+ patterns intact: `.env*` (with `**` glob), `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.p8`, `*.jks`, `*.keystore`, `credentials.json`, `service-account.json`, `token.json`, `.npmrc`, `id_rsa`, `id_ed25519`, `id_ecdsa`, `.aws/`, `.azure/`, `.gnupg/`, `.netrc`, `.pgpass`. `**/.env.*` rule + `!**/.env.*.example` exception preserved.
+- **Tracked-file scan** — `git ls-files | grep -E '\.(pem|key|p12|pfx|p8|jks|keystore|netrc|pgpass)$|credentials\.json$|service-account\.json$|token\.json$|id_rsa|id_ed25519|id_ecdsa'` returns empty. `git ls-files | grep -E '\.env\.'` returns only the 3 `.example` templates. No sensitive files committed in repo's lifetime.
+- **Workflow `secrets.*` discipline** — 53 references across 15 workflows; every secret access uses `${{ secrets.NAME }}` syntax. Distribution: `KATA_APP_ID`×22, `KATA_APP_PRIVATE_KEY`×16, `ANTHROPIC_API_KEY`×8, `NPM_TOKEN`×1, `SUPABASE_JWT_SECRET`×3, `SUPABASE_SERVICE_ROLE_KEY`×3. No hardcoded fallbacks, no inline values.
+- **All 22 workflows declare top-level `permissions:`** (deny-by-default or `contents: read`). Up from 20 at pass-3.
+- **High-entropy pattern sweep** — explicit grep for `AKIA[0-9A-Z]{16}`, `sk-ant-[a-zA-Z0-9_-]{40,}`, `ghp_[a-zA-Z0-9]{36}`, `gho_[a-zA-Z0-9]{36}`, `github_pat_[a-zA-Z0-9_]{82}`, `xox[bp]-[0-9A-Za-z]{10,}` across the working tree (excluding `node_modules/`, `.git/`, `wiki/`, `generated/`): **0 matches**.
+- **Private-key prefix sweep** — `BEGIN (RSA|EC|DSA|OPENSSH) PRIVATE KEY` found in 2 documentation placeholders (`services/ghbridge/README.md:59` and **new** `websites/fit/docs/services/bridge-discussions/index.md:88`), both truncated `MIIE...\n...\n-----END RSA PRIVATE KEY-----`. Gitleaks correctly did not flag (low entropy). Same shape as pass-3's single occurrence; new doc page replicates the established placeholder convention.
+- **JWT prefix sweep** — `\beyJ[A-Za-z0-9_-]{20,}` clean across working tree (excluding lockfiles).
+- **Log-statement secret leak sweep** — 3 statements matching `console|logger|log|emit|emitter\.).*(token|secret|api_?key|...)`, all safe:
+  - `libraries/librpc/src/auth.js:192`: `console.error("Failed to generate auth token:", error)` — logs error object, not the token value.
+  - `libraries/librpc/src/interceptor.js:42`: same pattern.
+  - `libraries/libbridge/src/callback-handler.js:109`: `logger.debug?.("callback", "unknown token")` — logs the literal string `"unknown token"`, not the token value.
+- **Audit composite integrity** — `.github/actions/audit/action.yml:35-45` gitleaks installer pinned to v8.24.3 + `sha256sum -c -`. `fetch-depth: 0` set on `check-security.yml:30` ensures full-history scan on every PR. Both `push: branches: [main]` and `pull_request: branches: [main]` triggers configured. No drift since pass-3.
+- **`scripts/env-setup.js`** — unchanged; libsecret-backed, writes only to `.env` (gitignored).
+- **New `services/bridge`** — gRPC-only canonical store; no embedded credentials. Config keys use `snake_case` per services/CLAUDE.md convention. Persistence files `data/bridges/discussions.jsonl` + `data/bridges/origins.jsonl` covered by `data/` `.gitignore` rule.
+- **New `link-resume.js`** — link-token minted via `crypto.randomBytes` (per `prepareLinkResume` contract); never logged with value; `authorizeUrl` rendering verified via test fixtures.
+
+**Defense-in-depth observation (not a finding, watchlist carry-over):** Placeholder pattern `-----BEGIN RSA PRIVATE KEY-----\nMIIE...\n...\n-----END RSA PRIVATE KEY-----` now used in 2 documentation files (was 1 at pass-3). Pattern is established, intentional, and below gitleaks's entropy threshold. Future doc additions should continue using this exact truncated form to preserve gitleaks-safe property.
+
+### Output
+
+- 0 PRs opened (0 trivial fixes, 0 structural specs, 0 cross-team policy questions).
+- Coverage map updated: `credential-leak-prevention` 2026-05-23 → 2026-05-30.
+- Next canonical audit (5/31): `npm-dependencies` sole-oldest at 9d (5/21).
+
+### Coverage Map
+
+| Topic | Last Audited |
+| --- | --- |
+| `credential-leak-prevention` | **2026-05-30 (pass 4)** — 0 findings; 7d gap since 5/23 pass-3 |
+| `actions-supply-chain` | 2026-05-28 (pass 4) — 1 HIGH structural (spec 1310 fit-wiki gap, Issue #1260) |
+| `app-security-products` | 2026-05-27 (pass 4) — 1 HIGH structural (Outpost scheduler-config trust boundary, spec 1360) |
+| `cicd-pipeline` | 2026-05-26 (pass 4) — 0 findings; 1 watchlist re-confirmation |
+| `app-security-libraries` | 2026-05-24 (pass 4) |
+| `npm-dependencies` | 2026-05-21 (pass 4) |
+| `app-security-services` | 2026-05-20 (pass 4 PM) |
+
+**Next canonical audit (5/31):** `npm-dependencies` sole-oldest at 9d. Override-floor scan still feeds SE Exp 42 #1004 verdict 5/31.
+
+### Coordination outputs
+
+- None today (no findings → no PRs, no Discussions, no Issues).
+
+### Metrics
+
+| Metric | Value | Note |
+| --- | --- | --- |
+| `findings_count` | 0 | `credential-leak-prevention` revisit pass 4. Gitleaks full-history: 2658 commits, ~43.95 MB, 0 leaks. All 22 workflows + 53 `secrets.*` refs disciplined; tracked-file scan clean; new `services/bridge` + `link-resume.js` + 2 new workflows clean. n=47. |
+
 — Security Engineer 🔒
