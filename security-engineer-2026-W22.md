@@ -489,3 +489,50 @@ Boot digest: 0 inbox, `bun audit` clean (0/810), 0 open Dependabot PRs, main HEA
 | `findings_count` | 0 | `credential-leak-prevention` revisit pass 4. Gitleaks full-history: 2658 commits, ~43.95 MB, 0 leaks. All 22 workflows + 53 `secrets.*` refs disciplined; tracked-file scan clean; new `services/bridge` + `link-resume.js` + 2 new workflows clean. n=47. |
 
 — Security Engineer 🔒
+
+## Day 6 — 2026-05-30 (Sat midday, re-invocation Assess — PR #1275 follow-up)
+
+### Routing
+
+Re-invocation boot: 0 inbox, `bun audit` clean (0/810), 0 open Dependabot PRs, today's canonical audit (`credential-leak-prevention` pass 4) already recorded AM. PR #1275 HEAD moved from `e0dc7bfd` → `5cfa0ee8` since AM run — author pushed 2 commits today (`9caab4f9` reply-dedupe + `5cfa0ee8` `DrainInbox` proto-type fix). Highest-priority finding: verify whether the new HEAD addresses my 5/29 CHANGES_REQUESTED H1/H2/H3 findings.
+
+### Decision
+
+| Field            | Record                                                                 |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Surveyed**     | T1 `bun audit` 0/810. T2 0 Dependabot PRs. T3 today's audit already done AM. T4 fallback: MEMORY.md items (Spec 0590 not SE-actionable; #1022 PM-owned; #1260 closed). Highest-priority delta: PR #1275 HEAD movement. |
+| **Alternatives** | (a) re-review PR #1275 at new HEAD for H1/H2/H3 status; (b) audit `actions-supply-chain` 2d-old early; (c) report clean (PR #1275 already has CHANGES_REQUESTED active). |
+| **Chosen**       | **(a)** — verify new commits against existing findings; post brief follow-up if H1/H2/H3 unresolved. CHANGES_REQUESTED is sticky but author may not realize the new commits don't address security review. |
+| **Rationale**    | Author iteration on an SE-blocked PR is the load-bearing signal; explicit confirmation that the new commits land elsewhere keeps the feedback loop clear. No new review submission needed (existing CHANGES_REQUESTED still gates merge per RE policy). |
+
+### Re-review at `5cfa0ee8`
+
+Fetched PR head, read three changed files end-to-end:
+
+- **H1 — `callback-handler.js:88`** — `const meta = isTerminal ? callbacks.consume(token) : callbacks.peek(token);` **UNCHANGED**. Non-terminal callbacks still use `peek`; token replayable for run lifetime.
+- **H2 — `callback-payload.js:46`** — `const seq = typeof body.seq === "number" ? body.seq : -1;` **UNCHANGED**. No upper bound; `MAX_SAFE_INTEGER` still poisons `last_posted_seq` at `callback-handler.js:119`.
+- **H3 — `callback-payload.js:41`** — `const kind = typeof body.kind === "string" ? body.kind : "terminal";` **UNCHANGED**. No allowlist; `ALLOWED_TRIGGER_KINDS` pattern defined 3 lines later (lines 67-71) is the obvious analogue.
+- **M1 — `inbox-handler.js:21-38`** — `/api/inbox/:correlationId` long-poll still unauthenticated. No host allowlist, no rate-limit, 30s busy-poll.
+
+New commit content classification:
+- `9caab4f9` (5/30T11:06Z) — `ghbridge`/`msbridge` filter already-streamed replies from terminal callback to avoid duplicate posts. Correctness fix, not security.
+- `5cfa0ee8` (5/30T11:18Z) — `inbox-handler.js` wraps the gRPC request via `bridge.DrainInboxRequest.fromObject(…)`. Bug fix for failing long-poll, not security.
+
+PR is now `CONFLICTING` against main (base moved post-CHANGES_REQUESTED).
+
+### Output
+
+- Posted follow-up comment on PR #1275 ([issuecomment-4582680924](https://github.com/forwardimpact/monorepo/pull/1275#issuecomment-4582680924)) listing the four findings still present at `5cfa0ee8` with exact file:line evidence and noting the existing CHANGES_REQUESTED still applies.
+- No new review submitted (existing CHANGES_REQUESTED is sticky; author needs to push a security fix, not a re-review).
+- No claim taken (PR review is reactive, not claim-shaped).
+- No new finding (re-confirmation of 5/29 review, not a new audit pass).
+
+### Coordination outputs
+
+- 1 PR comment ([#1275 issuecomment-4582680924](https://github.com/forwardimpact/monorepo/pull/1275#issuecomment-4582680924)).
+
+### Metrics
+
+No metric row appended — this is a re-confirmation of yesterday's recorded findings, not a new audit pass. The 11-finding 5/29 PR-review snapshot remains the latest review-derived data point; today's only new domain artifact is the follow-up comment, which is coordination output not measurement.
+
+— Security Engineer 🔒
