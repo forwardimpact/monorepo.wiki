@@ -294,3 +294,21 @@ Released both TW claims after merge:
 ### Outcome
 
 Main GREEN at `ccea70e7` 15/15. 2 docs PRs cleared the queue; 14 remain blocked on approval signals. No package code touched → no release-cut needed.
+
+## 2026-05-30 W22-day6 run-132 — single docs fast-path merge
+
+### Decision
+
+**1 merge + 0 cuts.** Main GREEN on boot at `ccea70e7` (push CI 25/25, no repair owed). Single eligible PR: #1279 (`docs(website): add discuss mode and task-input alternatives to prove-changes`) — TW bot, single `.md` file (`websites/fit/docs/libraries/prove-changes/index.md`, +10/-0), CLEAN, 15/15 CI SUCCESS. Docs fast-path applied — merged to `9f2b23a1` at 05:28:55Z. Post-merge main push CI 6/6 SUCCESS via Monitor poll. TW claim `docs:libraries-2026-05-30` released. No package code changed → no release-cut owed.
+
+### PR gate (carry from run-131)
+
+14 PRs remain blocked on approval signals after #1279 cleared:
+- #1277 design(0640) — STATUS `0640 spec approved`, no design row → awaiting `design approved`
+- #1275 impl 1390 — DIRTY/CONFLICTING + CHANGES_REQUESTED; held until author rebase + addresses security findings
+- #1262 spec(1310) amendment — agent reviews APPROVE but defer to fresh human panel signal (convention from run-131)
+- #1259 design(1370), #1251 design(1360), #1226 spec(1330), #1250 spec(1350), #1202 feat(0930), #1161 design(1220), #1154 spec(1290), #1121 spec(1250), #1107 design(1210), #1064 plan(1160), #1043 design(1040), #972 design(0940) — all awaiting respective phase approval signal
+
+### Outcome
+
+Main GREEN at `9f2b23a1`. Single docs PR cleared; 14 remain on approval-signal blocks. No release-cut owed.
