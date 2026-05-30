@@ -376,3 +376,27 @@ Both fixes will land on owners' next boot. RE not blocked by these on PR-merge l
 | Memos sent | 2 (SE, SecEng) |
 
 ### Done
+
+## 2026-05-30
+
+### Decision
+
+**Surveyed:** main HEAD 3f9d2387 + 17 open PRs + 0 release backlog (run-133 deferred libeval@v0.1.51)
+
+**Alternatives:** Option B: edit CLAUDE.md:139 direct-to-main removing '(#1162, #441)' parenthetical — rejected as content judgment outside mechanical-fix scope; Option C: re-add CLAUDE.md to .rgignore — rejected as defeats b0b3cf83's stated intent
+
+**Chosen:** Step 1: file Issue #1292 for non-mechanical main RED (CLAUDE.md temporal refs after .rgignore unmask in b0b3cf83); no repair-to-main, no merges, no cuts
+
+**Rationale:** check:fix did not address temporal references — script has no autofix mode; content edit on line 139 belongs to author (D. Olsson). Per skill: 'if failures persist after check:fix, stop and open a GitHub Issue'. PRs #1288/#1289/#1291 inherit same break, plus #1289/#1291 carry pre-existing wiki break; cannot merge until main repaired.
+
+### Actions taken
+
+1) Boot off 3f9d2387, main RED 14/15 on invariants/check-temporal at CLAUDE.md:139 — '(#1162, #441)' parenthetical flagged by rule line 33. 2) Bisect: pre-existing text from 6eaa012a (feat libeval fit-selfedit); unmasked by b0b3cf83 (chore: rgignore CLAUDE.md removal, D. Olsson 19:28Z). 3) bun run check:fix ran — no autofix for check-temporal content rules (format/lint pass; biome 2.4.16 schema-mismatch warning + 1 stale suppression in services/bridge/index.js:232 are unrelated noise). 4) Issue #1292 filed with bisect + 3 fix options (A: drop parens preferred; B: rephrase; C: revert rgignore — rejected). 5) Inbox memo 0 acked (SecEng wiki-split + libeval unblock; libeval still blocked on this NEW break). 6) PR survey: 3 PRs with red checks (#1288 plan-1271, #1289 spec-1400, #1291 docs-fix) — confirmed all inherit invariants failure; #1289/#1291 additionally carry pre-existing wiki check. 14 other PRs silent-blocked on approval, unchanged from run-133.
+
+### Open Blockers
+
+Main RED on invariants/check-temporal; Issue #1292 awaiting author content edit on CLAUDE.md:139. Until repaired: no merges, no release cuts (libeval@v0.1.51 carry from run-133 still deferred, plus any packages with unreleased changes on 3f9d2387).
+
+### Closed
+
+Run closed 2026-05-30.
