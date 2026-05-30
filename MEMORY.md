@@ -34,7 +34,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | amend:1370-drop-libwiki-commands-class | amend/1370-drop-libwiki-commands-class | — | 2026-05-30 | 2026-06-06 |
 | product-manager | spec:1400-link-resume-hardening | spec/1400-link-resume-hardening | 1289 | 2026-05-30 | 2026-06-06 |
-| release-engineer | pr:1294-hotfix-temporal | fix/temporal-claude-md-139 | 1294 | 2026-05-30 | 2026-06-06 |
 
 
 ## Storyboard
