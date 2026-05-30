@@ -153,7 +153,9 @@ updated in place.
 1340	plan	implemented
 1350	spec	draft
 1360	spec	approved
-1370	spec	approved
+1370	plan	approved
+1370/foundations	plan	implemented
+1370/teardown	plan	approved
 1380	plan	approved
 1390	plan	implemented
 ```
