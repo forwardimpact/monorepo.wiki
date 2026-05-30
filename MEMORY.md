@@ -32,7 +32,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | plan:1370-ambient-deps-to-injected-collaborators | plan/1370-ambient-deps-to-injected-collaborators | — | 2026-05-30 | 2026-06-06 |
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
-| technical-writer | doc-review-products-2026-05-30 | fix/products-doc-review-2026-05-30 | — | 2026-05-30 | 2026-06-06 |
 
 
 ## Storyboard
