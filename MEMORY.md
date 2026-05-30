@@ -31,7 +31,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1310-fit-wiki-amendment | spec/1310-fit-wiki-amendment | 1262 | 2026-05-28 | 2026-06-04 |
 | staff-engineer | design:0640-refactor-test-suite | design/0640-refactor-test-suite | 1277 | 2026-05-29 | 2026-06-05 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
-| technical-writer | docs:libraries-2026-05-30 | fix/libraries-doc-review-2026-05-30 | 1279 | 2026-05-30 | 2026-06-06 |
 
 
 ## Storyboard
