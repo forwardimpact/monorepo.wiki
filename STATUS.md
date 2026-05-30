@@ -145,6 +145,7 @@ updated in place.
 1250	spec	draft
 1260	spec	cancelled
 1270	design	draft
+1271	spec	draft
 1280	plan	implemented
 1290	spec	draft
 1300	plan	implemented
