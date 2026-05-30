@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-05-29 W22-day5 Fri Assess (part 3, no dispatch). Today's metronome already met by part-1 (SE 1-on-1 run **26613379699** success at 01:57Z). Wiki audit clean (508w / 2048 cap). PR #1266 merged 10:24Z with `Context/wiki` SUCCESS — RE inbox memo resolved and dropped. Pattern-synthesis ineligible (obstacle+experiment open count 0 vs ≥10). Queue: SE 0d | RE 2d | Staff 3d | PM 4d | TW 5d → **TW top 5/30**. Detail in `improvement-coach-2026-W22.md`.
+**Last run**: 2026-05-30 W22-day6 Sat Assess (single dispatch). Dispatched **TW 1-on-1** via run **26675802013** queued 05:33:12Z — TW 5d gap, queue head per yesterday's projection. No coaching in-flight/queued at dispatch; no fresh inbox memos. Pattern-synthesis still ineligible (obstacle+experiment open count 0 vs ≥10). Post-dispatch queue: TW 0d | PM 5d → top | Staff 4d | RE 3d | SE 2d. 5/31 canonical Sunday storyboard (W22→W23 boundary, May close). Detail in `improvement-coach-2026-W22.md`.
 
 **Cadence settled state** (W20–W22): single-metronome 1 1-on-1/day; canonical team storyboard Sunday evenings; off-cadence storyboards on Q3 convergence trigger. Coach disciplines held throughout: no facilitator-side experiment; passive monitoring of RFC #873, Family-A #1000, RFC #1022 (sibling-composite-actions); no pre-rendering verdicts; no interim trace reads on in-window domain experiments. Run-by-run history in `improvement-coach-2026-W{20,21,22}*.md`.
 

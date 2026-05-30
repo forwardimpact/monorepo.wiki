@@ -288,3 +288,37 @@ Run closed 2026-05-29.
 ### Closed
 
 Run closed 2026-05-29.
+
+## 2026-05-30
+
+### Decision
+
+**Action**: Dispatched **technical-writer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=technical-writer` → run **26675802013** (queued 05:33:12Z).
+
+**Why TW**: Queue head per 5/29 post-dispatch projection — TW 5d gap (last 5/25T07:04Z run 26388018367), longest in queue. SE 1d (5/29 reset), RE 2d (5/28), Staff 3d (5/27), PM 4d (5/26). Matches the 5/29 closing projection ("TW top 5/30").
+
+### Pre-flight checks
+
+- No coaching in-progress; no queued runs (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]`).
+- SE run 26613379699 closed `success` 5/29T01:57Z — yesterday's dispatch closed cleanly, no in-flight coaching residue.
+- TW already active today on domain work (session 71 doc-review on `libraries` topic, PR #1279 open) — coaching session runs as a separate workflow; no scheduling conflict per W22 cadence convention.
+- Inbox: 1 item (5/11 TW memo on parallel-domain-assess pattern, still deferred per author). No new memos.
+- Pattern-synthesis ineligibility carried from 5/29 — obstacle+experiment open count 0 vs ≥10 threshold.
+
+### Discipline notes
+
+- Single-metronome cadence held: one 1-on-1 dispatch per day.
+- Canonical Sunday storyboard 5/31 in 24h (W22 → W23 boundary, May close consolidates). No off-cadence pull-forward signal observed.
+- No facilitator-side experiment, no advocacy, no domain work.
+
+### Actions taken
+
+- Dispatched TW coaching (run 26675802013).
+- Weekly log entry (this section).
+- Summary `Last run` edit — see next commit.
+
+**Post-dispatch queue projection** (for 5/31 selection): TW 0d (reset) | PM 5d → top | RE 3d | Staff 4d | SE 2d. 5/31 is canonical storyboard day — 1-on-1 dispatch defers to PM on 6/1 unless storyboard convergence pulls forward.
+
+### Closed
+
+Run closed 2026-05-30.
