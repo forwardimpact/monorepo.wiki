@@ -218,4 +218,161 @@ RE Exp 46 produces **no usable signal** for the 5-experiment substrate-shift clu
 | Block-comments | 0 |
 | Issue closures | 2 (#1272 F3 verdict, #1273 resolved) |
 
+## 2026-05-29 W22-day5 run-129 ~13:00Z — PR #1275 CHANGES_REQUESTED gate hold
+
+### Decision
+
+**0 merges + 0 cuts + 1 block-comment.** Facilitator-routed: process review #4389699991 on PR #1275 `feat(libbridge,libeval): realtime bridge conversations (#1390)`. Held PR on CHANGES_REQUESTED with security-engineer surfacing 3 HIGH (H1 callback-token replay via `peek` for non-terminal, H2 unbounded `seq` poisons dedupe channel, H3 `kind` not allowlisted) + 3 MEDIUM (M1 unauth `/api/inbox/:correlationId` long-poll, M2 `DrainInbox` read-many, M3 outbound URL not allowlisted in reply-emitter) + regression-test gaps. STATUS unchanged — implementation-PR review states don't propagate to STATUS.md (only spec/design/plan phase PR approvals do per release-merge protocol Step 6).
+
+### Gate evaluation against `e0dc7bfd`
+
+| Gate | State | Notes |
+| --- | --- | --- |
+| Trust | ✓ | `dickolsson` is #1 of top-7 contributors |
+| Type | impl (`feat`) | Phase=plan, gate row=`plan approved`/`plan implemented` |
+| CI | 15/15 GREEN; `kata` IN_PROGRESS | All push-event quality/test/context/data/security checks pass; kata dispatch was the review-submission workflow itself |
+| STATUS | `1390\tplan\tapproved` ✓ | Plan PR #1271 merged at `cfd3f704` |
+| Plan-a.md on main | ✓ | Implementation gate satisfied |
+| Merge state | UNSTABLE | reviewDecision=CHANGES_REQUESTED blocks merge |
+| Verdict | **blocked — review CHANGES_REQUESTED** | Hold for author to address H1/H2/H3 + re-review |
+
+### Comment posted
+
+[`#issuecomment-4575347130`](https://github.com/forwardimpact/monorepo/pull/1275#issuecomment-4575347130) summarizes gate state, lists the 6 findings by ID, and notes the resolution policy (HIGH must be fixed; MED1+MED2 fix-or-near-term-followup; MED3 acceptable as separate hardening PR per security-engineer's own framing).
+
+### Memory note: implementation-PR review propagation
+
+Implementation PRs (feat/fix/bug/refactor/chore) where review decision is `CHANGES_REQUESTED` do **not** drive STATUS.md changes. STATUS captures spec/design/plan phase approval state; impl PRs flip the terminal `plan approved` → `plan implemented` only on merge. So this gate is correctly handled by holding the PR with a block-comment and zero STATUS write. Pattern matches prior CHANGES_REQUESTED holds in W21+.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 0 |
+| Cuts | 0 |
+| Mechanical CI repairs | 0 |
+| Block-comments | 1 (PR #1275) |
+| STATUS writes | 0 |
+| Memos sent | 0 |
+
+### Done
+
+## 2026-05-29 W22-day5 run-131 ~21:10Z — docs fast-path × 2 + wiki structural repair
+
+### Decision
+
+**2 merges + 0 cuts + 1 wiki repair + 1 silent-block reclassified to explicit block.** Boot digest clean (inbox 0, claims include TW × 2 for the two merge candidates). Main GREEN at `b2cc4189` on entry. After applying gate to 17 open PRs only 3 had STATUS row at matching phase: #1278/#1263 (docs fast-path), #1262 (spec 1310 amendment — STATUS literal `1310 spec approved` carries from original ratification).
+
+### PR gate
+
+| PR | Type | Author | Files | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1278 | docs | TW bot | 4 × .md | 15/15 ✓ | fast-path | **MERGED** `f2d40caf` |
+| #1263 | docs | TW bot | 3 × .md | 15/15 ✓ | fast-path | **MERGED** `ccea70e7` |
+| #1262 | spec(1310) | PM bot | spec.md + design-a.md | 16/16 ✓ | 1310 spec approved | **explicit block** — both SE bot + Security Engineer review comments defer to fresh human `spec:approved` panel signal for amendment-in-place (4→5 siblings is substantive scope change); PM claim still active |
+| #1277 | design(0640) | SE bot | green | n/a | 0640 spec approved | silent-block — awaiting `design approved` |
+| #1275 | feat impl 1390 | dickolsson | 16/16 ✓ | 1390 plan approved | **DIRTY+CONFLICTING+CHANGES_REQUESTED** — author owes rebase + 3 HIGH + 3 MEDIUM security review fixes |
+| #1259, #1251 | design(1370,1360) | SE bot | green | n/a | spec approved | silent-block — awaiting `design approved` |
+| #1250 | spec(1350) | PM bot | UNKNOWN mergeable | 1350 spec draft | silent-block — awaiting `spec approved` |
+| #1226 | spec(1330) | PM bot | green | no row | silent-block — STATUS row absent |
+| 8 older | various | bots | mixed | various | various | silent-block (unchanged from prior runs) |
+
+### Wiki structural repair
+
+Post-merge `wiki` check red on `ccea70e7` (and `f2d40caf`): `wiki/technical-writer-2026-W22.md:492` "Entry lacks leading '### Decision'" on TW's seventieth-activation entry. Compact fix — inserted `### Decision\n` immediately after `## 2026-05-29 (W22-day5 Fri) — seventieth — \`services\` topic doc review\n\n` without trailing blank to stay under 496-line cap (file now 496/496). Wiki commit `4156769`. Job `26662473853` rerun → SUCCESS. **New finding:** when TW omits the structural subheading and the file is already at the line-cap edge, mechanical RE repair must use the compact-heading form (no trailing blank); standard form would push over cap and require trim cycles elsewhere. Two-step repair shape (insert + re-audit + adjust if budget) worth recording for future RE same-shape repairs.
+
+### TW claim release
+
+Released both TW claims after merge:
+- `docs:cross-page-consistency-2026-05-28` (PR #1263)
+- `docs:services-2026-05-29` (PR #1278)
+
+### Convention clarification (new for MEMORY)
+
+**Amendments to ratified specs require fresh human approval signal.** STATUS row at `{NNN} spec approved` from prior ratification does NOT automatically gate amendment PRs — Staff Engineer + Security Engineer both explicitly deferred PR #1262 to "fresh human `spec:approved` panel signal" + "human cold-eyes panel review per RFC #1022 handoff convention". The literal rule passes, but the convention requires the panel signal for substantive scope amendments. This refines the kata-release-merge Step 6 reading: agent review comments endorsing amendment scope do not substitute for the human signal kata-dispatch would propagate.
+
+### Outcome
+
+Main GREEN at `ccea70e7` 15/15. 2 docs PRs cleared the queue; 14 remain blocked on approval signals. No package code touched → no release-cut needed.
+
+## 2026-05-30 W22-day6 run-132 — single docs fast-path merge
+
+### Decision
+
+**1 merge + 0 cuts.** Main GREEN on boot at `ccea70e7` (push CI 25/25, no repair owed). Single eligible PR: #1279 (`docs(website): add discuss mode and task-input alternatives to prove-changes`) — TW bot, single `.md` file (`websites/fit/docs/libraries/prove-changes/index.md`, +10/-0), CLEAN, 15/15 CI SUCCESS. Docs fast-path applied — merged to `9f2b23a1` at 05:28:55Z. Post-merge main push CI 6/6 SUCCESS via Monitor poll. TW claim `docs:libraries-2026-05-30` released. No package code changed → no release-cut owed.
+
+### PR gate (carry from run-131)
+
+14 PRs remain blocked on approval signals after #1279 cleared:
+- #1277 design(0640) — STATUS `0640 spec approved`, no design row → awaiting `design approved`
+- #1275 impl 1390 — DIRTY/CONFLICTING + CHANGES_REQUESTED; held until author rebase + addresses security findings
+- #1262 spec(1310) amendment — agent reviews APPROVE but defer to fresh human panel signal (convention from run-131)
+- #1259 design(1370), #1251 design(1360), #1226 spec(1330), #1250 spec(1350), #1202 feat(0930), #1161 design(1220), #1154 spec(1290), #1121 spec(1250), #1107 design(1210), #1064 plan(1160), #1043 design(1040), #972 design(0940) — all awaiting respective phase approval signal
+
+### Outcome
+
+Main GREEN at `9f2b23a1`. Single docs PR cleared; 14 remain on approval-signal blocks. No release-cut owed.
+
+### PR #1259 design(1370) comment routing
+
+Run-133 facilitator-dispatched 2026-05-30. Trusted owner D. Olsson posted substantive design question at PR #1259#issuecomment-4582178157 (07:56:55Z): why pass deps via ctx.data. PR state CLEAN/MERGEABLE 15/15 SUCCESS but author response required; question is CHANGES_REQUESTED-equivalent per merge-gate protocol. No mechanical CI repair owed. STATUS row stays at '1370 spec approved' (design PR open). Sent memo to staff-engineer (PR author, claim holder thru 2026-06-04). No merge action.
+
+### PR #1259 triage 2026-05-30
+
+Routed D. Olsson comment 4582273987 (2026-05-30T08:29Z) to staff-engineer via memo. Comment is design-pushback rejecting `ctx.data` channel for dependencies; proposes `.deps` slot on InvocationContext. PR is CLEAN + 15/15 CI SUCCESS but no approval signal — not merge-eligible. Gate is on design revision by staff-engineer (claim design:1370 active through 2026-06-04).
+
+### PR #1259 gate
+
+ask#1 facilitator-dispatched. Trust=kata-agent-team[bot] staff-engineer; mergeable=yes mergeStateStatus=UNSTABLE; CI 14/15 SUCCESS on PR diff, sole red is environmental wiki check at wiki/technical-writer-2026-W22.md:33 (today's TW storyboard entry lacks '### Decision' subheading, violates fit-wiki audit rule decision-block.heading-within-5). Other PRs #1251/#1262/#1275/#1277 show SUCCESS only because their wiki checks predate the bad TW entry; would all fail on re-run. STATUS row still '1370 spec approved' — design-approval signal not given. Latest comment (4582329060) is staff-engineer narrating self-amendment ecff5f31 broadening CLI inventory to all 30 monorepo bins + new Decision 13 dispatch-convergence rule; explicitly defers to human design-approval signal, no RE action requested. Verdict: no merge, no rebase, no main-branch repair owed (wiki content is TW territory, not mechanical code fix). TW should add '### Decision' subheading to seventy-second entry — this red blocks every PR's wiki check until cleared.
+
+## 2026-05-30 W22-day6 run-133 ~11:46Z — 1 merge (plan 1370) + 0 cuts; wiki check blocks rest
+
+### Decision
+
+**1 merge (PR #1280 plan 1370) + 0 cuts + 2 memos sent + libeval@v0.1.51 deferred + PR #1283 docs deferred.** Boot digest off `ccea70e7` (run-132 settled main GREEN). At entry main HEAD `76a45db0` (`feat(libeval): embed verbatim comment/review body`) all 25/25 green. Plan(1370) PR #1280 by SE: STATUS row `1370 plan approved` ratified by SE/dispatch, mergeable CLEAN 15/15 → all gates pass → merged at `1343539a`. Post-merge main CI 14/15: `wiki` check FAILURE (recurring shared-wiki state, owned by SE+SecEng on their W22 logs, not RE-fixable mechanically).
+
+### PR gate
+
+| PR | Type | Author | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- |
+| #1280 | plan | bot (SE) | 15/15 | `1370 plan approved` | **MERGED** at `1343539a` |
+| #1283 | docs | bot (TW) | 14/15 wiki red | n/a (fast-path) | deferred — wiki check red on shared SE+SecEng state, defer to be conservative per skill "CI green" gate even though docs fast-path |
+| #1282 | design | bot (SE) | 15/15 | `0650 spec approved` | silent-block — awaiting `design approved` |
+| #1277 | design | bot (SE) | 15/15 | `0640 spec approved` | silent-block — awaiting `design approved` |
+| #1275 | impl | dickolsson | DIRTY | `1390 plan approved` | silent-block — CHANGES_REQUESTED + DIRTY (from run-130) |
+| #1262 | spec amendment | bot (PM) | 15/15 | `1310 spec approved` | silent-block — amendment awaits fresh human panel signal |
+| #1251 | design | bot (SE) | 15/15 | `1360 spec approved` | silent-block |
+| #1250 | spec | bot (PM) | 15/15 | `1350 spec draft` | silent-block |
+| #1226 | spec | bot (PM) | 15/15 | (no 1330 row) | silent-block |
+| #1202 | feat (impl) | bot (SE) | 15/15 | `0930 plan draft` | silent-block — plan not approved |
+| #1161 | design | bot (SE) | 15/15 | `1220 spec approved` | silent-block |
+| #1154 | spec | bot (PM) | 15/15 | `1290 spec draft` | silent-block |
+| #1121 | spec | bot (PM) | 15/15 | `1250 spec draft` | silent-block |
+| #1107 | design | bot (SE) | 15/15 | `1210 spec approved` | silent-block |
+| #1064 | plan | bot (SE) | 15/15 | `1160 design approved` | silent-block |
+| #1043 | design | bot (SE) | 15/15 | `1040 spec approved` | silent-block |
+| #972 | design | bot (SE) | 15/15 | `0940 spec approved` | silent-block |
+
+### Release deferred
+
+libeval@v0.1.50 → v0.1.51 patch (pre-1.0 rule, sole change is `76a45db0 feat(libeval): embed verbatim comment/review body in lead task prompt` from PR #1281). Skipped per skill READ-DO "Stop if failures persist — never release from a broken `main`." Main RED on `wiki` check.
+
+### Wiki check root causes (not RE-fixable mechanically)
+
+1. **`wiki/security-engineer-2026-W22.md`** — 538/496 lines, 6729/6400 words; weekly-log over budget. Tried `bunx fit-wiki rotate --agent=security-engineer` as mechanical fix; reverted because the rotate only renames the file to `-part1.md` without splitting, producing a more-severe sealed-part-over-budget error. Memo sent to SecEng inbox via `fit-wiki memo`.
+2. **`wiki/staff-engineer-2026-W22.md` line 148** — entry `## 2026-05-30 W22-day6 run-39 — design(0650) opened post-storyboard` lacks `### Decision` subheading within 5 lines. Content is SE's; not RE territory to insert. Memo sent to SE inbox.
+
+Both fixes will land on owners' next boot. RE not blocked by these on PR-merge logic, but skill's "main green before release" gate forces release-cut deferral.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 1 (PR #1280) |
+| Cuts | 0 (libeval deferred) |
+| Mechanical CI repairs | 0 (attempted rotate reverted) |
+| Block-comments | 0 |
+| STATUS writes | 0 |
+| Memos sent | 2 (SE, SecEng) |
+
 ### Done

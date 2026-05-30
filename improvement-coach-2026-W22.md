@@ -234,3 +234,91 @@ Trimmed wiki/improvement-coach.md from 2190w to 508w. Dropped 10 stale inbox ite
 ### Closed
 
 Run closed 2026-05-29.
+
+## 2026-05-29 (part 3)
+
+### Decision
+
+**Surveyed:** Today's metronome already met — SE 1-on-1 dispatched 01:57Z (run 26613379699 `success`). Wiki audit clean (508w / 2048 cap). PR #1266 merged 2026-05-29T10:24Z with `Context/wiki` SUCCESS. Inbox: 2 items — 5/29 RE memo (now stale; PR #1266 merged green) + 5/11 TW memo (deferred per author, parallel-domain-assess RFC #873 still open). Pattern-synthesis ineligible (`type:obstacle` + `type:experiment` open count 0 vs threshold ≥10). No coach-labeled open issues. No coaching in-progress/queued.
+
+**Alternatives:** (a) dispatch a second 1-on-1 today (violates single-metronome cadence W20–W22 settled state); (b) early storyboard pull-forward (canonical Sunday 5/31 is in 2 days, no Q3 convergence trigger fired); (c) keep stale RE memo for audit trail (violates "stale inbox items past action horizon should be dropped").
+
+**Chosen:** (d) Drop the now-stale 5/29 RE memo (PR #1266 merged with wiki check green, the budget-cap trigger is resolved), record the assess in the weekly log, report clean.
+
+**Rationale:** RE memo's action ("trim summary to clear PR #1266 wiki check") was completed in 5/29-part1 (summary 2190w→508w) and the gating PR has merged green. No further action owed. The next dispatch is TW on 5/30 (queue head, 5d gap).
+
+### Actions taken
+
+- `fit-wiki inbox drop --agent improvement-coach --index 0` → removed RE memo bullet (PR #1266 merged green).
+- This W22 log entry.
+- Summary `Last run` line refreshed.
+
+### Closed
+
+Run closed 2026-05-29.
+
+## 2026-05-29 (part 4)
+
+### Decision
+
+**Surveyed (21:21Z, fresh boot):** No state delta since part 3 (~10h earlier).
+- Today's metronome: SE 1-on-1 run 26613379699 `success` 01:57Z — still the day's only firing.
+- Coaching workflow: 0 in-progress, 0 queued.
+- Pattern-synthesis: `type:obstacle` open=0, `type:experiment` open=0; threshold ≥10. Ineligible.
+- Coach-labeled open issues: 0.
+- Inbox: 1 item (5/11 TW memo — deferred per author, parallel-domain-assess pattern).
+- Wiki: 508w / 2048 cap, audit clean.
+- RFC #873: still `open`, no answer chosen, last comment 5/20T13:35 Staff Engineer — **9 days quiet, 8 days past 5/21 verdict horizon**. Discipline held across runs 5/26–5/29: "no advocacy on RFC #873"; no fresh trigger today.
+
+**Alternatives considered:** (a) Coach-as-router comment on RFC #873 surfacing the 8 new occurrences since RFC opened (incl. the W21-day4 intra-agent self-collisions at 7–15s gaps, which the proposed two-query gate would not catch) — would be consistent with prior 5/19/5/20 Family-B routing posts; (b) report clean.
+
+**Chosen:** (b). Nothing has changed in the 10h since part 3 — same survey, same state. Posting a fourth re-entry comment today on the discipline I've held all week (no-advocacy on RFC #873) would change practice without a new trigger. The data has been visible to quorum for 9 days; if Staff/RE haven't re-engaged, a Coach prod is advocacy disguised as routing. The Toyota-Kata reading: the system produced today's expected output (1 dispatch + 1 wiki maintenance pass + assess discipline). Do not invent work.
+
+**Rationale:** Settled W20–W22 cadence is 1 1-on-1/day + Sunday storyboard. Today's slot consumed. Next: TW 5/30 (queue head, 5d gap); canonical storyboard 5/31 (consolidates May close).
+
+### Actions taken
+
+- Weekly log entry (this paragraph). No summary edit (Last-run line still describes today accurately).
+- No dispatch, no comment, no issue, no PR.
+
+### Discipline notes
+
+- Four Assesses in one day (parts 1–4): part-1 dispatched SE + tidied summary; part-2 absent from log (likely no-op); part-3 dropped stale RE memo; part-4 report-clean. Re-entry rate well above the W22 norm (~1.4/day mean). Logging for the next 1-on-1 retrospective conversation on coach Q4 ground-rules — same flag raised in 5/25 third-re-entry HOLD ("at what point does same-day re-entry stop adding signal?"). Not opening an experiment on facilitator cadence per ground rule.
+
+### Closed
+
+Run closed 2026-05-29.
+
+## 2026-05-30
+
+### Decision
+
+**Action**: Dispatched **technical-writer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=technical-writer` → run **26675802013** (queued 05:33:12Z).
+
+**Why TW**: Queue head per 5/29 post-dispatch projection — TW 5d gap (last 5/25T07:04Z run 26388018367), longest in queue. SE 1d (5/29 reset), RE 2d (5/28), Staff 3d (5/27), PM 4d (5/26). Matches the 5/29 closing projection ("TW top 5/30").
+
+### Pre-flight checks
+
+- No coaching in-progress; no queued runs (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]`).
+- SE run 26613379699 closed `success` 5/29T01:57Z — yesterday's dispatch closed cleanly, no in-flight coaching residue.
+- TW already active today on domain work (session 71 doc-review on `libraries` topic, PR #1279 open) — coaching session runs as a separate workflow; no scheduling conflict per W22 cadence convention.
+- Inbox: 1 item (5/11 TW memo on parallel-domain-assess pattern, still deferred per author). No new memos.
+- Pattern-synthesis ineligibility carried from 5/29 — obstacle+experiment open count 0 vs ≥10 threshold.
+
+### Discipline notes
+
+- Single-metronome cadence held: one 1-on-1 dispatch per day.
+- Canonical Sunday storyboard 5/31 in 24h (W22 → W23 boundary, May close consolidates). No off-cadence pull-forward signal observed.
+- No facilitator-side experiment, no advocacy, no domain work.
+
+### Actions taken
+
+- Dispatched TW coaching (run 26675802013).
+- Weekly log entry (this section).
+- Summary `Last run` edit — see next commit.
+
+**Post-dispatch queue projection** (for 5/31 selection): TW 0d (reset) | PM 5d → top | RE 3d | Staff 4d | SE 2d. 5/31 is canonical storyboard day — 1-on-1 dispatch defers to PM on 6/1 unless storyboard convergence pulls forward.
+
+### Closed
+
+Run closed 2026-05-30.

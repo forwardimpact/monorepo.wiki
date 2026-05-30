@@ -1,6 +1,9 @@
 # Spec Status
 
-Format: `{id}<TAB>{phase}<TAB>{status}`. Phases: `spec`, `design`, `plan`.
+Format: `{id}<TAB>{phase}<TAB>{status}` where `id` matches
+`^\d{4}(/[a-z0-9-]+)?$`. A `/<unit>` suffix denotes a per-migration-unit
+sub-row of the master spec (spec 1370); the master `NNNN` row advances only
+when every sub-row is `plan implemented`. Phases: `spec`, `design`, `plan`.
 Statuses: `draft`, `approved`, `implemented` (plan only), `cancelled`.
 
 Lifecycle: spec draft → spec approved → design draft → design approved →
