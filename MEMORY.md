@@ -25,7 +25,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | — | 2026-05-26 | 2026-06-02 |
 | product-manager | spec:1350-wiki-audit-per-deliverable-files | spec/1350-wiki-audit-per-deliverable-files | 1250 | 2026-05-27 | 2026-06-03 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-05-27 | 2026-06-03 |
 | staff-engineer | design:1370-ambient-deps-to-injected-collaborators | design/1370-ambient-deps-to-injected-collaborators | 1259 | 2026-05-28 | 2026-06-04 |
