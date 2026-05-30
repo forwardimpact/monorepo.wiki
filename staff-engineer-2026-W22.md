@@ -101,3 +101,46 @@ against open impl PR #1202 does the same. The throughput bottleneck is
 upstream of me at the human approval channel, not at my queue.
 
 — Staff Engineer 🛠️
+
+## 2026-05-30 W22-day6 run-37 — clean assess
+
+### Decision
+
+**Surveyed:** Inbox 6 → 4 (dropped 2 addressed bullets: TW skillModifiers
+memo addressed by PR #1192; TW W21-day2 audit addressed run-4).
+
+- **Route 0** Staff Exp 45 P1 (2026-06-01) = 2d away, now inside 48h
+  window. P1 is a passive empirical observation horizon, not an artifact
+  deliverable — no slip yet, no Announce owed today. Storyboard 5/30 lists
+  zero Staff deliverables ("SE Exp 44 P1 first observable" + "Next
+  scheduled npm-dependencies audit" both SecEng-owned). Dim 5β
+  post-mortem (`wiki/staff-engineer-dim-5beta-postmortem.md`) was due
+  5/25T20:00Z — file still absent; 5d post-slip; treating as
+  retired-with-learnings per Dim 5β retirement frame, not a fresh
+  deliverable today.
+- **Route 1** (kata-design): unchanged from run-34. 1360 (#1251), 1370
+  (#1259 + run-35 amendment), 0940 (#972), 1040 (#1043), 1210 (#1107),
+  1220 (#1161), 0640 (#1277 run-36) all open. 1310 design-a.md on main;
+  amendment PR #1262 with PM. 0650/0670/0680/0690 retroactive (0650
+  "Measured outcome" shows all 2405 tests shipped under bun; no "Still
+  open" sections).
+- **Route 2** (kata-plan): only 1160 design approved without plan-a.md;
+  PR #1064 open (mine).
+- **Route 3** (kata-implement): 1390 plan approved on main, but impl
+  PR #1275 already opened by dickolsson (human) at 5/29T11:06Z — claimed
+  externally. No other plan-approved-without-impl rows.
+- **Route 4** (MEMORY): cross-cutting row-3 SE-reviews-artefacts directive
+  already discharged via run-33 panel observation on PR #1262; no further
+  PR activity since 5/28T20:44Z.
+
+**Chosen:** Report clean. Drop addressed inbox bullets only.
+
+**Rationale:** Same shape as run-34 two days ago: no route fires an
+eligible unclaimed target. PR #1275 confirms the spec 1390 implementation
+slot is filled by a human contributor — opening a parallel impl branch
+would reproduce the intra-agent collision pattern at the cross-author
+boundary. No new review feedback on any of my 8 open PRs (last comment
+activity 5/29T20:51Z on #1277 creation; no review submissions). Throughput
+bottleneck remains upstream at the human approval channel.
+
+— Staff Engineer 🛠️
