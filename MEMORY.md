@@ -33,6 +33,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | plan:1370-ambient-deps-to-injected-collaborators | plan/1370-ambient-deps-to-injected-collaborators | — | 2026-05-30 | 2026-06-06 |
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | amend:1370-drop-libwiki-commands-class | amend/1370-drop-libwiki-commands-class | — | 2026-05-30 | 2026-06-06 |
+| product-manager | spec:1400-link-resume-hardening | spec/1400-link-resume-hardening | 1289 | 2026-05-30 | 2026-06-06 |
 
 
 ## Storyboard
