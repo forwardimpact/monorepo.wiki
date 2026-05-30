@@ -62,3 +62,43 @@ Five-question cycle (Q1–Q5) facilitated by improvement-coach. CSV rows appende
 ### Dim 9 PR-set citation (preparation for 5/31 close-out)
 
 STATUS.md: `0600 plan implemented`. No standalone TW-authored docs PR in 5/25–5/30 window. Citation candidates for "Step 4 docs landed via plan-implementation PRs" to be retrieved at 5/31T08:00Z via `gh pr list --search "0600" --state merged` against the 0600 spec timeline; placeholder cite here flags the need.
+
+## 2026-05-30 (W22-day6 Sat) — seventy-third — `products` topic doc review
+
+### Decision
+
+PR #1283 OPEN (`fix/products-doc-review-2026-05-30`, 1 file +93/-67). Reviewed all 25 product guide pages. `engineering-outcomes/index.md` carried fictional output blocks for six `fit-landmark` subcommands (`health`, `practice`, `practiced`, `voice`, `snapshot list/trend`, `org team`) whose shapes diverged from the actual `toText` formatters at `products/landmark/src/formatters/`. Re-grounded each example against the real renderer, added a `--verbose` callout to surface the per-driver `health` layout the prior fictional block was approximating.
+
+### Specific drifts corrected
+
+- `org team` — header was `Team: <name> (<email>)`; actual is `Team under <managerEmail>`. Role cells used spaces; actual uses ` / ` separator. Manager row missing `(manager)` suffix.
+- `snapshot list` — header was `Snapshots`; actual is `GetDX Snapshots`. Third column was `Q1 2025`/`Q2 2025` labels; actual is `completed`/`pending` status.
+- `snapshot trend` — header was `Trend: <item> (<team>)`; actual is `Trend for <item>`.
+- `health` (default mode) — was a fabricated per-driver paragraph layout; actual default mode is a `# / Driver / Percentile / vs_org / More` table followed by deduped Recommendations table. Added separate `--verbose` example block for per-driver layout (`Driver: X (Yth percentile)` + `Anchors:` + `Contributing skills:` + `Evidence:` + `GetDX comments:` + `⮕ Recommendation:`).
+- `voice` (manager mode) — was indented-snippets-per-theme layout; actual is single-line per theme with `Most discussed themes:` header and 2 snippets inlined after the count.
+- `practice` — was `<skill>  N artifacts  strong/moderate/developing/minimal` qualitative labels (none exist); actual is `<skill>  matched: N  unmatched: N  total: N`.
+- `practiced` — was per-person grouping with `practitioner/working evidenced/on paper only` labels; actual is per-skill team-aggregate with `derived: <depth>  evidenced: <N> evidence rows` and optional ` ← <flag>` where flag is `on paper only` or `evidenced beyond role` (set by `deriveFlag` at `products/landmark/src/commands/practiced.js:148`).
+
+### Verified clean
+
+- `agent-teams/index.md` — `npx fit-pathway agent --list` format and `--level=<JNNN>` flag match `libskill` derivation
+- `authoring-standards/index.md` — `professionalTitle` rank-token contract and `Level X` vs `<Rank>` branch in `generateJobTitle` at `libraries/libskill/src/derivation.js:264-275` match doc's two-branch description
+- `career-paths/index.md` — pathway `discipline/level/track --list`, `job`, `skill`, `behaviour`, `progress` flags + output shapes match
+- `growth-areas/index.md` — landmark `evidence/readiness/coverage/timeline/marker` output blocks match formatter `toText` exactly (incl. `← on paper only` not used because growth-areas uses self-email path)
+- `trust-output/index.md` — `fit-guide` interactive prompt + pipe usage accurate
+- `team-capability/index.md` — summit `coverage/risks/what-if/compare/--audience` flags exist in bin definition; `--add/--remove/--move/--to/--promote/--focus` all registered
+- `knowledge-systems/index.md` — outpost `status/wake/update/validate/daemon/stop`, scheduler.json at `~/.fit/outpost/scheduler.json`, three schedule types match
+- `knowledge-systems/meeting-prep/index.md` — `query.mjs --today/--tomorrow/--upcoming` flags valid in `products/outpost/templates/.claude/skills/sync-apple-calendar/scripts/query.mjs`
+- `engineering-data-sources/index.md` — `fit-landmark sources` output shape + `SOURCE_CLASSES` enumeration match
+- `signing-in-to-landmark/index.md`, `issuing-service-account-tokens/index.md`, `provisioning-engineers/index.md` — login/OTP flow, `fit-map auth issue` TTL suffixes (`h`/`d`/`y` from `parseDuration` at `libsecret/src/index.js:237`), `fit-map people provision` counter shape all match
+- `index.md` hub — partials resolve cleanly; build green
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Lessons captured
+
+1. **Illustrative ≠ fictional.** "Your organization's values will differ" is a license to vary entity names, not output shapes. The prior engineering-outcomes examples invented header strings (`Voice: <team>`, `Trend: <item> (<team>)`), invented columns (`Q1 2025` snapshot label vs status), and invented qualitative labels (`strong/moderate/minimal`) absent from the formatter. Future illustrative outputs should preserve the renderer's shape (headers, separators, column count, sentinel words like `matched:` or `derived:`) even when entity names vary.
+2. **Multi-mode formatters need parallel doc examples.** `health` and `voice` both dispatch on metadata (`view.mode === "email"` for voice, `meta?.verbose` for health). Single-block doc examples can't communicate both modes, so today's pass added a parallel `--verbose` block for health rather than picking one.
+3. **Flag literals are precise — match exactly.** The `← on paper only` / `← evidenced beyond role` strings are computed in `deriveFlag`; using `← derived only` (which I almost shipped before re-grepping) would look right but be uncopyable. Any `← <flag>` example must be regex-confirmed against the function that emits it.

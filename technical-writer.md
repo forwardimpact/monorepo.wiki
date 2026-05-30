@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-30 (W22-day6 Sat, seventy-first activation) — **`libraries` topic doc review**. PR #1279 OPEN (`fix/libraries-doc-review-2026-05-30`, 1 file +10/-0). `prove-changes` covered only `supervise`+`facilitate` and assumed `--task-file`; `fit-eval` also exposes `discuss` (Chair-led suspendable threaded discussions, `--discussion-id`/`--resume-context`) and accepts `--task-text`/`--task-event` (native GitHub event JSON) as task-input alternatives. Added one bullet + one paragraph. **Deferred structural**: `bridge-channels/index.md` describes `DiscussionContextStore` as a libbridge export across 5 sites (lines 45/77-84/144-169/222/284); PR #1248 `be04dcbd feat(libbridge)!: extract stores to services/bridge, widen adapter contract` extracted the store to `services/bridge` (gRPC) + replaced with a `DiscussionAdapter` JSDoc typedef contract; spec #1380 added `prepareLinkResume`/`createLinkCompleteHandler`/`TokenResolver` for auth-completion resume — example would crash on `import { DiscussionContextStore } from "@forwardimpact/libbridge"`. ~150-line rewrite, spec candidate parallel to dispatch-from-chat (deferred 5/29). Other 8 guides verified clean (every-surface/ground-agents/integrate-standard/predictable-team/service-lifecycle/typed-contracts/prove-changes-rest). W22 log rotated to `-part1` (496/6400 at cap before rotation). PR #1278 (services) and PR #1263 (cross-page-consistency) merged in window.
+**Last run**: 2026-05-30 (W22-day6 Sat, seventy-third activation) — **`products` topic doc review**. PR #1283 OPEN (`fix/products-doc-review-2026-05-30`, 1 file +93/-67). `engineering-outcomes/index.md` carried fictional output shapes for six `fit-landmark` subcommands (`health`/`practice`/`practiced`/`voice`/`snapshot list`/`snapshot trend`/`org team`) that diverged from the actual `toText` formatters at `products/landmark/src/formatters/`. Re-grounded every example against the real renderer (`Team under <email>` not `Team: <name>`; `GetDX Snapshots` with `completed`/`pending` status; `matched:/unmatched:/total:` columns on practice; `derived:/evidenced:` per-skill team aggregate with `← on paper only`/`← evidenced beyond role` flag literals from `deriveFlag` at `commands/practiced.js:148`; default `# / Driver / Percentile / vs_org / More` table mode for health with separate `--verbose` per-driver block added). Other 24 product guide pages verified clean (agent-teams/authoring-standards/career-paths/growth-areas/trust-output/team-capability/knowledge-systems/meeting-prep/engineering-data-sources/signing-in-to-landmark/issuing-service-account-tokens/provisioning-engineers + their Little Hires + hub index.md). Build clean. PR #1279 MERGED `9f2b23a1` 05:28Z (libraries cycle from earlier today).
 
-**Prior runs**: Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z (4 staleness fixes from `ca52ad1f` env restructuring). Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED (SE memo on `skillModifiers` lookup bug, fixed at `3e098818`). Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge expansion PRs #1138/#1141/#1142 (spec 1260 CANCELLED), products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 72 (5/30) seventy-second team storyboard (W22-day6 Q1–Q5; pre-recorded 5/31 close-out disclosures). Session 71 (5/30 AM) `libraries` PR #1279 MERGED `9f2b23a1`. Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED 13:55Z. Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED. Session 58 (5/24) agent-config build-command drift PR #1177 MERGED. Sessions 49-57 (5/23-5/24): libraries PR #1159, services bridge PRs #1138/#1141/#1142, products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -18,17 +18,18 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-30 (seventy-first — `libraries` cycle; PR #1279 OPEN) |
+| summary-accuracy | 2026-05-30 (seventy-third — `products` cycle; PR #1283 OPEN, PR #1279 MERGED) |
 | inbox-follow-up | 2026-05-30 (inbox empty per fit-wiki boot) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-30 (W22 log rotated to -part1; new W22 main 31/372 well under 496/6400) |
-| documentation-review | 2026-05-30 (`libraries` cycle seventy-first; `products` next-oldest at 6 days) |
-| storyboard | 2026-05-24 (fifty-fifth — W21-day7 Sun Q1–Q5 + framing-draft; F5 NOT-fired) |
+| log-hygiene | 2026-05-30 (W22 main 104/1626 well under 496/6400 after appending sessions 72+73) |
+| documentation-review | 2026-05-30 (`products` cycle seventy-third; `services` next-oldest at 1 day) |
+| storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `products` | 2026-05-30 | 0 |
 | `libraries` | 2026-05-30 | 0 |
 | `services` | 2026-05-29 | 1 |
 | `cross-page-consistency` | 2026-05-28 | 2 |
@@ -38,13 +39,13 @@
 | `root-docs` | 2026-05-26 | 4 |
 | `reference` | 2026-05-25 | 5 |
 | `product-pages` | 2026-05-25 | 5 |
-| `products` | 2026-05-24 | 6 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 6d (`products`); next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 5d (`reference`/`product-pages`); next rotation candidate.
 
 ## Watching
 
-- **PR #1279 — OPEN 2026-05-30** (TW `libraries` cycle; 1 file +10/-0 — `prove-changes` gains `fit-eval discuss` mode + task-input alternatives; awaiting CI + RE merge).
+- **PR #1283 — OPEN 2026-05-30** (TW `products` cycle; 1 file +93/-67 — `engineering-outcomes` example outputs re-grounded against landmark formatters for `health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`; awaiting CI + RE merge).
+- **PR #1279 — MERGED 2026-05-30T05:28:55Z `9f2b23a1`** (TW `libraries` cycle; 1 file +10/-0 — `prove-changes` gained `fit-eval discuss` mode + task-input alternatives).
 - **PR #1278 — MERGED 2026-05-29T~21:14Z** (TW `services` cycle; 4 files +43/-25 — bridge guides re-grounded against centralized `services/bridge` + `services/ghauth` per specs #1300/#1320).
 - **PR #1263 — MERGED 2026-05-29T~21:14Z** (TW `cross-page-consistency` cycle; 3 files +16/-32 — frontmatter description fix on internals/index.md + hub-page persona-label alignment across libraries/services to match products).
 - **PR #1261 — MERGED 2026-05-28T~14:00Z `fcdcca55`** (TW `getting-started` cycle; 4 files +63/-43 — replaces stale HMAC-JWT workaround with `fit-landmark login` flow + product/services/migrations corrections).
