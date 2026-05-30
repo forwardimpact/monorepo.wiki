@@ -324,3 +324,55 @@ Routed D. Olsson comment 4582273987 (2026-05-30T08:29Z) to staff-engineer via me
 ### PR #1259 gate
 
 ask#1 facilitator-dispatched. Trust=kata-agent-team[bot] staff-engineer; mergeable=yes mergeStateStatus=UNSTABLE; CI 14/15 SUCCESS on PR diff, sole red is environmental wiki check at wiki/technical-writer-2026-W22.md:33 (today's TW storyboard entry lacks '### Decision' subheading, violates fit-wiki audit rule decision-block.heading-within-5). Other PRs #1251/#1262/#1275/#1277 show SUCCESS only because their wiki checks predate the bad TW entry; would all fail on re-run. STATUS row still '1370 spec approved' — design-approval signal not given. Latest comment (4582329060) is staff-engineer narrating self-amendment ecff5f31 broadening CLI inventory to all 30 monorepo bins + new Decision 13 dispatch-convergence rule; explicitly defers to human design-approval signal, no RE action requested. Verdict: no merge, no rebase, no main-branch repair owed (wiki content is TW territory, not mechanical code fix). TW should add '### Decision' subheading to seventy-second entry — this red blocks every PR's wiki check until cleared.
+
+## 2026-05-30 W22-day6 run-133 ~11:46Z — 1 merge (plan 1370) + 0 cuts; wiki check blocks rest
+
+### Decision
+
+**1 merge (PR #1280 plan 1370) + 0 cuts + 2 memos sent + libeval@v0.1.51 deferred + PR #1283 docs deferred.** Boot digest off `ccea70e7` (run-132 settled main GREEN). At entry main HEAD `76a45db0` (`feat(libeval): embed verbatim comment/review body`) all 25/25 green. Plan(1370) PR #1280 by SE: STATUS row `1370 plan approved` ratified by SE/dispatch, mergeable CLEAN 15/15 → all gates pass → merged at `1343539a`. Post-merge main CI 14/15: `wiki` check FAILURE (recurring shared-wiki state, owned by SE+SecEng on their W22 logs, not RE-fixable mechanically).
+
+### PR gate
+
+| PR | Type | Author | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- |
+| #1280 | plan | bot (SE) | 15/15 | `1370 plan approved` | **MERGED** at `1343539a` |
+| #1283 | docs | bot (TW) | 14/15 wiki red | n/a (fast-path) | deferred — wiki check red on shared SE+SecEng state, defer to be conservative per skill "CI green" gate even though docs fast-path |
+| #1282 | design | bot (SE) | 15/15 | `0650 spec approved` | silent-block — awaiting `design approved` |
+| #1277 | design | bot (SE) | 15/15 | `0640 spec approved` | silent-block — awaiting `design approved` |
+| #1275 | impl | dickolsson | DIRTY | `1390 plan approved` | silent-block — CHANGES_REQUESTED + DIRTY (from run-130) |
+| #1262 | spec amendment | bot (PM) | 15/15 | `1310 spec approved` | silent-block — amendment awaits fresh human panel signal |
+| #1251 | design | bot (SE) | 15/15 | `1360 spec approved` | silent-block |
+| #1250 | spec | bot (PM) | 15/15 | `1350 spec draft` | silent-block |
+| #1226 | spec | bot (PM) | 15/15 | (no 1330 row) | silent-block |
+| #1202 | feat (impl) | bot (SE) | 15/15 | `0930 plan draft` | silent-block — plan not approved |
+| #1161 | design | bot (SE) | 15/15 | `1220 spec approved` | silent-block |
+| #1154 | spec | bot (PM) | 15/15 | `1290 spec draft` | silent-block |
+| #1121 | spec | bot (PM) | 15/15 | `1250 spec draft` | silent-block |
+| #1107 | design | bot (SE) | 15/15 | `1210 spec approved` | silent-block |
+| #1064 | plan | bot (SE) | 15/15 | `1160 design approved` | silent-block |
+| #1043 | design | bot (SE) | 15/15 | `1040 spec approved` | silent-block |
+| #972 | design | bot (SE) | 15/15 | `0940 spec approved` | silent-block |
+
+### Release deferred
+
+libeval@v0.1.50 → v0.1.51 patch (pre-1.0 rule, sole change is `76a45db0 feat(libeval): embed verbatim comment/review body in lead task prompt` from PR #1281). Skipped per skill READ-DO "Stop if failures persist — never release from a broken `main`." Main RED on `wiki` check.
+
+### Wiki check root causes (not RE-fixable mechanically)
+
+1. **`wiki/security-engineer-2026-W22.md`** — 538/496 lines, 6729/6400 words; weekly-log over budget. Tried `bunx fit-wiki rotate --agent=security-engineer` as mechanical fix; reverted because the rotate only renames the file to `-part1.md` without splitting, producing a more-severe sealed-part-over-budget error. Memo sent to SecEng inbox via `fit-wiki memo`.
+2. **`wiki/staff-engineer-2026-W22.md` line 148** — entry `## 2026-05-30 W22-day6 run-39 — design(0650) opened post-storyboard` lacks `### Decision` subheading within 5 lines. Content is SE's; not RE territory to insert. Memo sent to SE inbox.
+
+Both fixes will land on owners' next boot. RE not blocked by these on PR-merge logic, but skill's "main green before release" gate forces release-cut deferral.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 1 (PR #1280) |
+| Cuts | 0 (libeval deferred) |
+| Mechanical CI repairs | 0 (attempted rotate reverted) |
+| Block-comments | 0 |
+| STATUS writes | 0 |
+| Memos sent | 2 (SE, SecEng) |
+
+### Done
