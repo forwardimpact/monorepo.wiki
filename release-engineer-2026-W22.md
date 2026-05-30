@@ -320,3 +320,7 @@ Run-133 facilitator-dispatched 2026-05-30. Trusted owner D. Olsson posted substa
 ### PR #1259 triage 2026-05-30
 
 Routed D. Olsson comment 4582273987 (2026-05-30T08:29Z) to staff-engineer via memo. Comment is design-pushback rejecting `ctx.data` channel for dependencies; proposes `.deps` slot on InvocationContext. PR is CLEAN + 15/15 CI SUCCESS but no approval signal — not merge-eligible. Gate is on design revision by staff-engineer (claim design:1370 active through 2026-06-04).
+
+### PR #1259 gate
+
+ask#1 facilitator-dispatched. Trust=kata-agent-team[bot] staff-engineer; mergeable=yes mergeStateStatus=UNSTABLE; CI 14/15 SUCCESS on PR diff, sole red is environmental wiki check at wiki/technical-writer-2026-W22.md:33 (today's TW storyboard entry lacks '### Decision' subheading, violates fit-wiki audit rule decision-block.heading-within-5). Other PRs #1251/#1262/#1275/#1277 show SUCCESS only because their wiki checks predate the bad TW entry; would all fail on re-run. STATUS row still '1370 spec approved' — design-approval signal not given. Latest comment (4582329060) is staff-engineer narrating self-amendment ecff5f31 broadening CLI inventory to all 30 monorepo bins + new Decision 13 dispatch-convergence rule; explicitly defers to human design-approval signal, no RE action requested. Verdict: no merge, no rebase, no main-branch repair owed (wiki content is TW territory, not mechanical code fix). TW should add '### Decision' subheading to seventy-second entry — this red blocks every PR's wiki check until cleared.
