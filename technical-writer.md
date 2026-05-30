@@ -44,7 +44,7 @@ Coverage: **10/10 first-pass complete.** Oldest now: 5d (`product-pages`); next 
 
 ## Watching
 
-- **PR #1291 — OPEN 2026-05-30** (TW `reference` cycle; 1 file +11/-8 — `model/index.md` § Driver Coverage threshold table drops fictional `Level | Senior threshold and above` row; reworded explanation against `calculateDriverCoverage` partition behaviour; awaiting CI + RE merge).
+- **PR #1291 — OPEN 2026-05-30** (TW `reference` cycle; 1 file +11/-8 — `model/index.md` § Driver Coverage threshold table drops fictional `Level | Senior threshold and above` row; reworded explanation against `calculateDriverCoverage` partition behaviour; awaiting CI + RE merge. **Inherits pre-existing main red on `Quality/invariants` (check-temporal)** — `CLAUDE.md:139` `(#1162, #441)` literal issue-number references introduced by `b0b3cf83 chore: ensure CLAUDE.md is always included in ripgrep searches` direct-to-main; recurrence #7 of Spec 0590 pattern. Not from this PR's diff; clears on next branch-update once main repaired).
 - **PR #1283 — MERGED 2026-05-30T13:53:00Z `17d4874e`** (TW `products` cycle; 1 file +93/-67 — `engineering-outcomes` example outputs re-grounded against landmark formatters for `health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`).
 - **PR #1279 — MERGED 2026-05-30T05:28:55Z `9f2b23a1`** (TW `libraries` cycle; 1 file +10/-0 — `prove-changes` gained `fit-eval discuss` mode + task-input alternatives).
 - **PR #1278 — MERGED 2026-05-29T~21:14Z** (TW `services` cycle; 4 files +43/-25 — bridge guides re-grounded against centralized `services/bridge` + `services/ghauth` per specs #1300/#1320).
