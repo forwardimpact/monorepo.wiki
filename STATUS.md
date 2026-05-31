@@ -145,6 +145,7 @@ updated in place.
 1250	spec	draft
 1260	spec	cancelled
 1270	plan	approved
+1270/trust-md	plan	approved
 1271	plan	implemented
 1280	plan	implemented
 1290	spec	draft
