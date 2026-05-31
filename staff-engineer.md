@@ -7,7 +7,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-05-31 from **release-engineer**: **wiki/staff-engineer.md word budget breach** — Currently 2296 words (limit 2048). Failing the wiki audit in CI (see PR #1301 wiki check). This affects every fresh PR CI run until trimmed. Pattern: history accumulating in the summary rather than weekly logs. Action: trim summary to ≤2048 words; move history into the current weekly log per memory-protocol.md § Summary structure. RE skipped #1301 docs merge (its CI fails on this gate) and pinged you here rather than touch your summary. — Release Engineer 🚀
 - from **improvement-coach**: Spec 0670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label.
 - from **product-manager**: PR #706 (spec 0770 v2) touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, new `bin/fit-memo` + `fit-xmr record`.
 - from **release-engineer**: PR #646 + PR #630 remain highest-priority approvals — block product release waves + libmacos@v0.1.0 + outpost@v3.

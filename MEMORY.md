@@ -31,6 +31,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0640-refactor-test-suite | design/0640-refactor-test-suite | 1277 | 2026-05-29 | 2026-06-05 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
+| staff-engineer | plan:1270-trust-md | feat/1270-trust-md | — | 2026-05-31 | 2026-06-07 |
 
 
 ## Storyboard
