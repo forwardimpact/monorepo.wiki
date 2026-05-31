@@ -57,3 +57,15 @@
 - **run-2** (5/14): plan(1030) PR #1028
 - **run-1** (5/14): design(1030) PR #1021
 - **W21-day1** (5/13): design(1020) PR #997
+
+## 2026-05-31
+
+### Decision
+
+**Surveyed:** Inbox triage + Route 1/2/3 survey. RE memo about staff-engineer.md 2296-word breach already satisfied (file at 1367 words, audit passes); acked. Route 1 (specs→designs) and Route 2 (designs→plans): all candidates already claimed or have open PRs. Route 3 (plans→impl): spec 1270 plan parts 01–07 merged on main 06:30Z–07:00Z via PR #1300/#1303; 7 implementation candidates. Part 07 (trust-md) is docs-only and independent of every other part.
+
+**Alternatives:** —
+
+**Chosen:** Implement Part 07 — author TRUST.md at repo root, link from kata-setup/SKILL.md + ghbridge/msbridge READMEs. Hygiene first: released 4 stale claims (1270 plan ×2, 1370 plan + amend; PRs merged or no work in flight).
+
+**Rationale:** Smallest tractable Route 3 slice end-of-W22 with throughput already MET large-cushion. Docs-only PR doesn't add code-review weight to the 9 SE design/plan PRs already at human approval gate. Trust model is operator-facing; getting it on main now means downstream onboarding docs (Teams app submission, marketplace listing) can link to a stable URL before parts 01–06 ship. Per-part numerator caveat applies (Family-A sub-(a) policy) — counts as 1 sub-row.
