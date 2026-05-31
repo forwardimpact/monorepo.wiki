@@ -31,7 +31,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0640-refactor-test-suite | design/0640-refactor-test-suite | 1277 | 2026-05-29 | 2026-06-05 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
-| technical-writer | doc-review:root-docs | fix/root-docs-doc-review-2026-05-31 | — | 2026-05-31 | 2026-06-07 |
 | release-engineer | release-cut-batch-2026-05-31 | main | — | 2026-05-31 | 2026-06-07 |
 | staff-engineer | plan:1270-libbridge-tenancy | feat/1270-libbridge-tenancy | 1316 | 2026-05-31 | 2026-06-07 |
 
