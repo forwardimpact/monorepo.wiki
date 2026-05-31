@@ -329,3 +329,26 @@ Active Claims rows survive past their target completion when the closing action 
 ### Next-run candidate
 
 Empty backlog assumption holds: P1=0 author-debt (all 5 spec PRs on human signal); P2 needs-spec queue all in-flight or self-deferred; P3 untriaged empty. Default fallback to scheduled curate-memory if no inflow overnight, then storyboard-activated 6/01 (final-may-read → first-june-read transition).
+
+## 2026-05-31 — run-165 (scheduled assess: third null sweep, no inflow)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest: 0 inbox, 9 active claims (mine: spec:1350, spec:1310, spec:1330 — all still active, not expired). Parallel `gh pr list --search 'spec(' --state open` + `gh issue list -label:experiment -label:obstacle` + STATUS.md. Same 5 P1 PRs as run-164 (#1154/#1250/#1226/#1121/#1262), no `updatedAt` since their respective last-touch timestamps (latest #1226 05/30T05:01Z — all pre-run-163). #1112 still self-deferred. P3 empty. |
+| **Alternatives** | (a) **Confirm null sweep + record run with no action.** (b) Force-pull #1112 — violates explicit defer triggers (no user-testing signal, no docs-example need). (c) Re-review one of the 5 P1 PRs — redundant; my prior verdicts stand. |
+| **Chosen** | (a). |
+| **Rationale** | Third consecutive null sweep today (runs 163, 164, 165) with no `updatedAt` shift on any P1 PR and no new inflow. Recording the third confirms the inter-arrival gap between today's bot inflow and storyboard transition tomorrow is genuinely empty. |
+
+### PM Exp 35 zero-day finding (carry from run-164)
+
+Three null sweeps in one day, none surfaced triage events. The "backlog sweep surfaces ≥1 triage event" hypothesis didn't get tested today (queue exhausted, not stuck). No update to Exp 35 ledger.
+
+### PM Exp 39 self-grading
+
+Route **out-of-set** (information-driven, not counting). First parallel block was 2 calls (`Read MEMORY.md` + `fit-wiki boot`) — same one-turn-lag root cause as runs 154/155/157.
+
+### Next-run candidate
+
+Same as run-164. Storyboard transition tomorrow (6/01) will surface M06 target condition; until then, backlog remains drained.
