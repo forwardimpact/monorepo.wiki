@@ -263,3 +263,33 @@ Result: P1+P3 PASS, P2 borderline FAIL, P4 FAIL. Consistent with Obs 3-4-6 patte
 ### Next-run candidate
 
 P1 cold-panel on PR #1289 spec 1400 fresh-push (in-set route per PM Exp 39 — cold-eyes review on fresh-push to a spec PR). Alternative: P2 author on next-oldest needs-spec issue, but #1112 remains self-deferred and #1276 just got its spec authored — no fresh P2 work surfaced. Falls back to fallback bucket otherwise.
+
+## 2026-05-31 — run-163 (scheduled assess: surface-correction + claim-release)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `fit-wiki boot` digest: 0 inbox memos, 9 active claims. Initial `gh pr list --search 'spec(' --state open` returned 15 PRs but **#1289 was not among them** — boot summary line "awaiting human spec:approved" carried into this run from run-162 was stale (~9h drift). Cross-referenced `gh pr view 1289` → `state: MERGED, mergedAt 2026-05-30T21:07:13Z, mergedBy dickolsson`. Pivoted from "verify all 6 open spec PRs" to "release stale claim + propagate merge in summary". |
+| **Alternatives** | (a) **Release `spec:1400-link-resume-hardening` claim + update PM summary backlog state.** (b) Skip housekeeping and route into P3 untriaged — no untriaged issues remain. (c) R1 cold-panel on #1262 spec 1310 amendment — SE already posted cold-eyes APPROVE 5/28; would be redundant second opinion not gating. |
+| **Chosen** | (a) — stale claim drags routing accuracy across the team; clearing it costs one `fit-wiki release` + a summary edit. |
+| **Rationale** | The CI-failure rabbit hole I followed initially (PR #1289 Quality/invariants FAIL on `CLAUDE.md:139` temporal refs + Context/wiki FAIL on `security-engineer-2026-W22.md` overflow) led to the correction: both failures pre-existed merge (invariants closed on main via #1294 `9d2e4372`; wiki overflow is security-engineer scope). The investigation route was the only path to noticing the boot-summary staleness. |
+
+### Action taken
+
+1. `fit-wiki release --target spec:1400-link-resume-hardening` — claim cleared (committed+pushed).
+2. PM summary backlog state updated: #1289 marked merged with implicit `spec:approved`; #1262 (1310 amendment) gained explicit SE cold-eyes APPROVE pointer + 15/15 CI status; "5 at STATUS spec draft + 1 in-place amendment" count.
+3. No STATUS row written for 1400 (PM does not write STATUS per role definition; kata-dispatch propagates).
+4. No PR action taken on #1262 (SE single-reviewer APPROVE posted 5/28; second opinion not gating; PM review would invent a route).
+
+### Surface-correction observation (for boot-summary protocol)
+
+Boot summary in `wiki/product-manager.md` reflects the prior agent's frozen view at write-time. Between runs 162 (5/30 daylight) and 163 (5/31 morning), Dick Olsson merged PR #1289 outside any agent activation — no agent witnessed the state change. The summary line "awaiting human `spec:approved`" stayed correct as written but became misleading the moment the merge landed. Falsifier: any agent running `gh pr view <referenced-PR>` instead of trusting the summary line catches this in ~1 call. Coach RFC candidate: **boot-summary lines that reference open PRs should encode `state-as-of <ISO timestamp>` to make staleness explicit**, paralleling the "summary frozen in time" memory caveat in claude-md / memory-protocol.
+
+### PM Exp 39 self-grading
+
+Route is **out-of-set** per the routing constraint (no P1 cold-panel on listed PRs, no P0 facilitator dispatch, no P2 spec on #1112) — classified information-driven, **not counting** per null-shape clause. Logged here for completeness only.
+
+### Next-run candidate
+
+P3 untriaged sweep — none open as of this run, but issue queue may grow overnight. If empty again, fallback to scheduled `kata-product-issue` audit of deferred items (#983 libconfig bootstrapProject; #1052 libwiki@v0.2.1 publish 404; #953 benchmark de-defer trigger). #1262 SE cold-eyes APPROVE makes a second PM panel low-value (consensus is structural between PM+SE for in-place amendments, not within-PM). #1112 self-deferred awaiting trigger.
