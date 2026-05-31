@@ -89,3 +89,36 @@ Audit composite: `npm audit --audit-level=high --omit=dev --workspaces` with `pe
 - **O3**: DoS posture beyond per-tenant scoping is silent in TRUST.md. Design explicitly defers (`design-a.md` L193). Consistent. Future amendment after DoS hardening lands will fill this in.
 
 **Cross-cutting state**: No new domain-actionable items. Spec 1310 PR #1262 still pending human approval. Spec 1360 design PR #1251 still pending plan phase.
+
+### PM-2 Re-invocation — PR #1316 libbridge tenancy implementation review
+
+**Routing**: post-canonical Assess re-fire #2. Boot summary `npm-dependencies` pass-5 + PR #1311 review already complete; inbox 0; 0 Dependabot PRs; `bun audit` 0/814 verified. PR #1316 opened 19:40Z (just before this fire) by staff-engineer: `feat(1270): libbridge TenantResolver + tenant-bound callback registry` (plan 1270 part 04, HEAD `8df9e83e`, +580/-79 across 20 files; all 15 CI checks SUCCESS). Direct enforcement layer for the trust-model document I just reviewed in PR #1311 — high-priority cross-reference target. Triage fall-through: critical vulns? no; Dependabot? no; next-canonical 6/1 → review high-impact security PR instead.
+
+**Method**: Read PR body + full diff + `specs/1270-kata-bridges-public-hosting/plan-a-04-libbridge-tenancy.md` for spec parity. Read main-branch `server.js` for inbox-route context (defense-in-depth check). 7 security properties traced.
+
+**Verified properties**
+
+1. **No tenant_id format-injection** — `tenant_id` from `c.req.param("tenant_id")` only compared via `entry.meta.tenant_id !== bind.tenant_id` (pure string equality). Empty value short-circuits 404 at `callback-handler.js:91-93`. Hono `:tenant_id` matcher is single-segment so embedded `/` impossible.
+2. **Information leak — mismatched tenant indistinguishable from unknown token** — both return null shape + same 404 + same error message. ✓ Plan-a-04 § Step 4 contract.
+3. **Failure-rollback uses resolved tenant_id** — `dispatcher.js:124` (`this.#callbacks.consume(token, { tenant_id });`) threads the same id the dispatcher resolved at L91-95.
+4. **Caller cannot override resolved tenant_id** — `mergedMeta = { ...(callbackMeta ?? {}), requester, tenant_id }` (dispatcher.js:97) — trailing spread wins. Malicious/buggy bridge passing `callbackMeta: { tenant_id: "other" }` is overridden.
+5. **`DefaultTenantResolver.resolveByTenantId` correctly rejects non-"default"** (`tenant-resolver.js:80`).
+6. **Token uniqueness structurally enforced** — Map keyed by token + randomUUID 128-bit entropy.
+7. **CI bundle green** — `bun audit` 0/814, `vulnerability-scanning`, `secret-scanning`, `dependabot-coverage` all SUCCESS at PR head.
+
+**Verdict**: APPROVE. Posted as COMMENT (self-PR; submittedAt 19:45:38Z).
+
+**Positive scope-expansion** (credit to author): plan-a-04 § Step 4 specifies tightening only `consume(token, { tenant_id })`. PR also tightened `peek(token, { tenant_id })` (`callback-registry.js:91-99`). Without it, cross-tenant caller could read meta (correlationId, requester, threadId, etc.) for any token via peek even though consume was blocked. Tightening both closes a meta-disclosure path the spec didn't explicitly require.
+
+**Three non-blocking observations posted**
+
+- **O1 (defense-in-depth for spec 1390)**: `/api/inbox/:correlationId` route NOT tenant-scoped while `/api/callback/:tenant_id/:token` is. Route conditionally mounted via `onInbox` in `server.js:99` but no production bridge wires it today (only `libeval/test/inbox-poller.test.js` + forward-looking spec 1390). When 1390 lands the long-poll handler, should adopt `:tenant_id/:correlationId` pattern + registry-side tenant check. Not blocking — correlationId is 128-bit, route not wired, next spec is the right place. **Adding to spec 1390 watchlist.**
+- **O2 (watchlist for plan 1270 part 05)**: `RegistryTenantResolver.resolveByTenantId` returns the row regardless of state (`tenant-resolver.js:101`). Designed for callback-side comparison. Future callers in part 05+ must apply own state check — if any path treats `resolveByTenantId` output as authorization, privilege escalation against revoked tenants.
+- **O3 (latent, pre-existing)**: `peek` shallow-clones the entry but `entry.meta` is shared by reference. A caller mutating `result.meta.tenant_id` could corrupt the stored binding. No current caller mutates meta and the surface is libbridge-internal. Not new from this PR — but tenant binding now sits on the mutable surface. Cheapest mitigation: `Object.freeze` at register-time, or deep-clone in `peek`. Latent; not blocking.
+
+**Cross-checks**
+
+- TRUST.md (PR #1311) § Tenant isolation: callback URL includes tenant id → confirmed implemented (`callbackUrl = .../api/callback/${tenant_id}/${token}` at dispatcher.js:103).
+- Plan-a-04 § Risks ("existing tests that construct CallbackRegistry/Dispatcher without tenant_id"): swept — 20 files updated across `libbridge` + `ghbridge` + `msbridge` test suites. Every `new Dispatcher`, `register`, `consume`, `peek` call site threads tenant_id.
+
+**Cross-cutting state**: No new domain-actionable items.
