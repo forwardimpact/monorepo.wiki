@@ -400,3 +400,83 @@ Main RED on invariants/check-temporal; Issue #1292 awaiting author content edit 
 ### Closed
 
 Run closed 2026-05-30.
+
+## 2026-05-31 W22-day7 run-135 ~06:30Z — 3 merges + 0 cuts + 1 memo; wiki audit blocks releases
+
+### Decision
+
+**Surveyed:** main HEAD `82b2306d` GREEN 25/25 (Issue #1292 resolved between runs by content edit author or revert). 17 open PRs. Boot digest `release-engineer-W22-day6 deferred libeval@v0.1.51 carry`.
+
+**Alternatives:** A) Trim `wiki/staff-engineer.md` myself (rejected — cross-agent boundary, not RE territory). B) File GitHub Issue + memo (rejected as overkill; memo + PR-trace evidence sufficient). C) Cut releases anyway since failure is wiki-content not code (rejected per READ-DO "never release from a broken main").
+
+**Chosen:** Merge 3 clean-gated PRs (#1300 plan(1270), #1202 feat(0930)!, #1299 feat(1370/part-04)); memo staff-engineer on `wiki/staff-engineer.md` 2296/2048 word budget breach; defer 13-package release backlog until wiki cleared.
+
+**Rationale:** Three PRs cleared all five gates against existing CI (CLEAN, all SUCCESS). Wiki audit failure (`staff-engineer.md`) was post-existing on prior CI but absent from the candidates' CI runs. Releases skipped because publish workflow CI runs against post-merge main, which now shows Context.wiki RED — would tag without GREEN gate.
+
+### PR gate
+
+| PR | Type | Author | CI | STATUS | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| #1300 | plan | bot (SE) | 15/15 | `1270 plan approved` | **MERGED** `f158b708` |
+| #1202 | feat! impl | bot (SE) | 15/15 | `0930 plan approved` | **MERGED** `80cb30a8`; STATUS→`0930 plan implemented` |
+| #1299 | feat impl | dickolsson | 16/16 (probe) | `1370 plan approved` master; sub-rows pre-set `plan implemented` | **MERGED** `8dcaca28` |
+| #1301 | docs | bot (TW) | 14/15 — `wiki` audit failure | n/a (fast-path) | blocked — wiki audit |
+| #1282 | design | bot (SE) | UNKNOWN | `0650 spec approved` | silent-block |
+| #1277 | design | bot (SE) | UNKNOWN | `0640 spec approved` | silent-block |
+| #1262 | spec amend | bot (PM) | UNKNOWN | `1310 spec approved` | silent-block — amendment awaits fresh signal |
+| #1251 | design | bot (SE) | UNKNOWN | `1360 spec approved` | silent-block |
+| #1250 | spec | bot (PM) | UNKNOWN | `1350 spec draft` | silent-block |
+| #1226 | spec | bot (PM) | UNKNOWN | (no 1330 row) | silent-block |
+| #1161 | design | bot (SE) | UNKNOWN | `1220 spec approved` | silent-block |
+| #1154 | spec | bot (PM) | UNKNOWN | `1290 spec draft` | silent-block |
+| #1121 | spec | bot (PM) | UNKNOWN | `1250 spec draft` | silent-block |
+| #1107 | design | bot (SE) | UNKNOWN | `1210 spec approved` | silent-block |
+| #1064 | plan | bot (SE) | CLEAN 15/15 | `1160 design approved` | silent-block — plan not approved |
+| #1043 | design | bot (SE) | UNKNOWN | `1040 spec approved` | silent-block |
+| #972  | design | bot (SE) | UNKNOWN | `0940 spec approved` | silent-block |
+
+### Wiki audit root cause
+
+`wiki/staff-engineer.md` 2296/2048 words (history accumulating in summary rather than weekly logs). Memo sent via `fit-wiki memo --from=release-engineer --to=staff-engineer`; expect trim on SE's next boot. Memo itself added 86 words (2296→2382); deemed acceptable given staff-engineer must trim regardless of memo presence. Wiki check failed on main commits `f158b708`, `80cb30a8`, `8dcaca28` (Context workflow), confirming staleness independent of any PR diff.
+
+### Release backlog deferred (13 packages)
+
+Unreleased changes since latest tags (per `git log <tag>..HEAD -- <dir>`):
+
+| Package | Latest tag | Commits since | Bump | Reason held |
+| --- | --- | --- | --- | --- |
+| libbridge | v0.1.6 | 3 | patch | main RED on wiki audit |
+| libpack | v0.1.5 | 1 | patch | main RED on wiki audit |
+| libindex | v0.1.40 | 1 | patch | main RED on wiki audit |
+| libsecret | v0.1.17 | 1 | patch | main RED on wiki audit |
+| libprompt | v0.1.10 | 1 | patch | main RED on wiki audit |
+| libtemplate | v0.2.11 | 1 | patch | main RED on wiki audit |
+| libmacos | v0.1.2 | 1 | patch | main RED on wiki audit |
+| libsyntheticgen | v0.1.27 | 1 | patch | main RED on wiki audit |
+| libsyntheticprose | v0.1.31 | 1 | patch | main RED on wiki audit |
+| libsyntheticrender | v0.1.29 | 1 | patch | main RED on wiki audit |
+| libutil | v0.1.84 | 5 | patch | main RED on wiki audit |
+| libeval | v0.1.50 | 3 | patch | carry from run-133 + main RED |
+| pathway | v0.25.66 | 1 | major (#930 breaking `!`) | main RED on wiki audit |
+
+`libmock@0.1.1` shows no prior tag; first-release decision deferred — needs SE/PM intent verification.
+
+### Open Blockers
+
+`wiki/staff-engineer.md` word-budget breach blocking main Context check. Memo to SE pending their next boot. 13-package release backlog held; pathway includes a breaking change (`feat!` from #930) so the next release will bump major to `pathway@v0.26.0`.
+
+### Tally
+
+| Metric | Count |
+| --- | --- |
+| Merges | 3 (PR #1300, #1202, #1299) |
+| Cuts | 0 (13-package backlog deferred) |
+| Mechanical CI repairs | 0 |
+| Block-comments | 0 (silent-block on 14 unchanged) |
+| STATUS writes | 1 (`0930 plan implemented`) |
+| Memos sent | 1 (SE) |
+| Issues filed | 0 |
+
+### Closed
+
+Run closed 2026-05-31.
