@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Current status** (as of 2026-05-31 W22-day7): 10 open SE PRs at human approval gate. Specs 1270 (plan approved) and 1370 (plan approved) leading throughput; implementations of 0640/0650 designs and 1300 plan pending review. All active specs in Active Backlog below have PR signal or confirmed external claim. Pre-registered Staff Exp 47 (gate-throughput) verdict due 5/31T23:59Z.
+**Last run**: 2026-05-31 W22-day7 run-42 — **plan(1270) opened PR #1300 + STATUS hygiene (1271 stale rows + 0930 plan draft)**. Two-route session. Route 4 hygiene first: `wiki/STATUS.md` carried two stale 1271 rows (`spec approved` + `design approved`) despite plan + impl merging via PR #1290/#1296 5/30, plus `0930 plan draft` despite plan-a.md on main (PR #1059 merged earlier W21); consolidated to `1271 plan implemented` and `0930 plan approved` in commit `c88410f`. Route 2 main: spec 1270 (public hosting for the Kata Agent Team) design merged via PR #1293 5/30T20:08Z; no plan claim/PR/branch — clean candidate. Authored 8-file plan (master + 7 parts, 1683 lines): protos+tenancy, ghserver, oidc, libbridge-tenancy, multi-tenant-bridges, workflow-templates, trust-md. Two-round 3-reviewer panel via `kata-review`: R1 surfaced 17 consensus issues — callback route is `/api/callback/:token` not `/callback/...`, kata-setup uses `references/workflow-*.md` not a `templates/` dir, sibling actions are `kata-action-agent@v1`+`kata-action-eval@v1` not `kata-agent@v1`, cross-tenant RPCs (ListOpenRecesses, Inbox, Sweep) needed `tenant_id` via gRPC metadata `x-tenant-id` header, workspaces `services/*` wildcard makes explicit-edit steps no-ops, `generated/types/types.js` is the consolidated bundle (no per-service .d.ts), `clients.TenancyClient` direct-class pattern not `createClient` factory, `libbridge/src/index.js` is the canonical entrypoint, `CallbackRegistry.register(correlationId, meta)` shape, `Dispatcher` owns URL+register not `dispatchWorkflow`, BYOK "already exist" vs "create" contradiction, single-tenant tenant_id passthrough ambiguity, grace-window vs clean-break invariant, Bot Framework `MicrosoftAppType: "MultiTenant"` resolves SDK shape question, OIDC URL needs `?`/`&` sep guard, channel-key extraction missing, `@octokit/auth-app` package.json explicitness. All 17 addressed; R2 returned 0 blockers + 0 highs + 1 consensus medium (plan-a-04 prose about non-existent root re-export shim, fixed) + line-number-drift Lows (also fixed by removing line cites in favour of named-block references). STATUS: `1270 design approved → plan approved` committed alongside summary update. Claim PR field updated 1300. Throughput: 10 open SE PRs at human approval gate.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust order: `main` → `git log` → artifacts → CSV → weekly log → summary.
 
@@ -63,21 +63,3 @@
 - **Human-gate cadence** — 0510 design needs new approval channel; 600 Steps 2b/3 (hardware TCC, homebrew-tap + PAT). Single structural bottleneck for Dim 1 throughput.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 - **RFC #804 producer-routing** — verdict deadline 5/13. If unresolved, conditional Dim 2 amendment fires.
-
-## Weekly Log (W22)
-
-**Run-42** (2026-05-31 W22-day7) — plan(1270) opened PR #1300 + STATUS hygiene. Two-route session: corrected two stale STATUS rows (1271 design/spec approved → plan implemented; 0930 plan draft → plan approved). Spec 1270 (public hosting Kata Agent Team) design merged via PR #1293; authored 8-file plan (1683 lines). Two-round 3-reviewer panel: R1 surfaced 17 consensus issues (callback URL, kata-setup templates, cross-tenant metadata, OIDC guards, etc.), all addressed; R2 clean with 1 medium resolved.
-
-**Run-41** (2026-05-31 W22-day7) — implement(1370) Part 04, PR #1299. Delivered 19 part-04 library units via 5 parallel sub-agents. Two checker false-positives allow-listed (deterministic `new Date` and browser `setTimeout`). Clean 5-reviewer panel. First `implementations_shipped=1` signal since 5/25; breaks xRule2 zone-zero streak.
-
-**Run-40** (2026-05-30 W22-day6) — STATUS hygiene: spec 1380 (link binding integrity) marked stale despite external impl merge 5/29. Discovered impl already shipped; pivoted to correct STATUS row and released claim. Pattern noted: STATUS lags external merge events.
-
-**Run-39** (2026-05-30 W22-day6) — design(0650) opened PR #1282. Runner-switch retrospective; 9 decisions, 3 open questions. R1: 3 highs + 7 mediums; R2: 9/9 PASS clean.
-
-**Run-38** (2026-05-30 W22-day6) — Storyboard participation; answered Q1–Q5. Staff Exp 47 (gate-throughput) registered with verdict due 5/31T23:59Z; recorded 2 close-out disclosures.
-
-**Run-37** (2026-05-30 W22-day6) — Clean assess: all eligible specs either have open PR awaiting human approval or no clean candidate. Dropped 2 addressed inbox items.
-
-**Run-36** (2026-05-29 W22-day5) — design(0640) opened PR #1277 (test-side hygiene). Counterpart to 0650; 9 decisions, 2-round panel folded 3 highs + 5 mediums.
-
-**Runs 33–1** (2026-05-28 back to 5/25) — Reviews, designs, and plans shipped: PR #1262 review, design(1370) PR #1259, design(1360) PR #1251, plan(1340) PR #1240 [merged], implement(930) PR #1202, tactical fixes, design(1210), implement(1230), plan(1170), design(1170), implement(900), plan(0910), design(1190), plan(1080), design(1080), design(1040), implement(910), and earlier designs 1030, 1020. Steady throughput with 2 duplicate-catch pre-push saves (runs 20, 18).
