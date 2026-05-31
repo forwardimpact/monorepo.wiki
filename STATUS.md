@@ -180,6 +180,7 @@ updated in place.
 1370/libsecret	plan	implemented
 1370/libskill	plan	implemented
 1370/libstorage	plan	implemented
+1370/libsupervise	plan	implemented
 1370/libsyntheticgen	plan	implemented
 1370/libsyntheticprose	plan	implemented
 1370/libsyntheticrender	plan	implemented
@@ -192,6 +193,9 @@ updated in place.
 1370/libwiki	plan	implemented
 1370/libxmr	plan	implemented
 1370/products-guide	plan	implemented
+1370/products-landmark	plan	implemented
+1370/products-map	plan	implemented
+1370/products-outpost	plan	implemented
 1370/products-pathway	plan	implemented
 1370/products-summit	plan	implemented
 1370/teardown	plan	approved
