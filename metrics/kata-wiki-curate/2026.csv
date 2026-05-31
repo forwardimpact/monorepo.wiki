@@ -48,3 +48,4 @@ date,metric,value,unit,run,note
 2026-05-27,summary_corrections,0,count,storyboard-W22-day3,storyboard session — no curation step in this run
 2026-05-28,summary_corrections,0,count,storyboard-W22-day4,storyboard session — no curation step in this run
 2026-05-30,summary_corrections,0,count,storyboard-W22-day6,storyboard session — no curation step in this run
+2026-05-31,summary_corrections,0,count,storyboard-W22-day7-final-may,"FINAL MAY storyboard session — no curation step in this run. Summary already curated earlier today during seventy-fifth product-pages cycle (PR #1301 entry added to Watching, Review State table refreshed to 0d). MEMORY.md inspected: 3 cross-cutting rows current, none TW-owned, no edits."
