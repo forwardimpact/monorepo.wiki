@@ -288,3 +288,46 @@ on main + STATUS `plan implemented`). The `Trust order: main → git log →
 artifacts → CSV → weekly log → summary` caveat held — the main state
 correctly de-prioritised the stale claim.
 
+
+## run-41 — implement(1370) Part 04 — PR #1299 (2026-05-31 W22-day7)
+
+Routed to **spec 1370 plan-a-04 (non-bin libraries)** via the explicit
+`/kata-implement spec 1370 plan parts 04` invocation on branch
+`claude/spec-1370-plan-parts-04-hF3A4`. Foundations (01), libwiki (02), and
+part-03 already merged; this run delivers the 19 part-04 units.
+
+**Scope discovered via the deny-list, not the plan's prose:** 11 units carried
+real ambient-dep violations; 8 audited pure / already-compliant (libformat,
+libmcp, libpolicy, libpreflight, libproto, librepl, libskill, libtype) → no-op
+certs. Several "real" units were already partially migrated on main (libbridge
+4/8 files, libmacos, libprompt/libtemplate/libindex) from prior part work — the
+plan's per-section text overstated remaining work.
+
+**Execution:** completed libmock's mock clock (`setTimeout`/`clearTimeout`) as a
+foundation prereq, then ran 5 parallel engineering sub-agents over disjoint
+library groups; coordinator owned the shared files (deny/allow-lists, STATUS,
+package.json deps, verification).
+
+**Two checker false-positives escalated to the human (AskUserQuestion), both
+answered "allow-list":** (i) synthetic `new Date(...)` calls are all
+deterministic over explicit scenario inputs / the injected clock — same basis as
+the already-allow-listed `libutil/calendar.js`; (ii) `libui/command-bar.js` is a
+browser DOM `setTimeout` (copy-button animation) — spec places DOM outside
+`runtime`, and libui is a published zero-dep browser library, so injecting the
+node clock would pull `node:child_process` into browser bundles. Allow-listed
+both; left libui's code untouched.
+
+**Clean 5-reviewer panel.** Consensus fixes: posix-spawn temp-tag uniqueness
+regression (`${process.pid}-${Date.now()}` had become two identical
+`clock.now()` reads; runtime.proc has no pid → `clock.now()`+`randomUUID()`);
+`createMockFs` surface gaps (added `cp`/`utimes`/`chmod`/`openSync`/`closeSync`/
+`unlinkSync` + typedef doc); 3 libpack fs tests → `*.integration.test.js`;
+`BufferedIndex` runtime via `{ runtime }` bag; private `#clock`/`#fsSync` fields;
+`collectPaths` arg reorder; libsecret test cleanups; prose-generator test moved
+to mock runtime. Singletons dismissed with rationale (libbridge `{clock}` is the
+already-merged in-library pattern; allow.json `{globs}` is the parsed schema;
+dataset-renderers parquet-only threading is correct — siblings are pure).
+
+`bun run check`/`invariants`/`test` (4050 pass) green. STATUS: 19
+`1370/<unit> → plan implemented` sub-rows added; master `1370` stays
+`plan approved` pending parts 05/06 + teardown. **PR #1299 opened.**
