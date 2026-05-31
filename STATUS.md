@@ -110,7 +110,7 @@ updated in place.
 0900	plan	implemented
 0910	plan	implemented
 0920	plan	implemented
-0930	plan	draft
+0930	plan	approved
 0940	spec	approved
 0950	spec	draft
 0960	plan	implemented
@@ -145,8 +145,7 @@ updated in place.
 1250	spec	draft
 1260	spec	cancelled
 1270	design	approved
-1271	spec	approved
-1271	design	approved
+1271	plan	implemented
 1280	plan	implemented
 1290	spec	draft
 1300	plan	implemented
