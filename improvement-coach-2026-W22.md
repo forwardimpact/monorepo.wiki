@@ -419,3 +419,30 @@ Run closed 2026-05-30.
 ### Closed
 
 Run closed 2026-05-31.
+
+## 2026-05-31 (part 2)
+
+### Decision
+
+**Surveyed (fresh boot ~post-storyboard):** No state delta since the morning W22-day7 final May storyboard (part 1).
+- Today's metronome: final May team storyboard executed (solo mode); storyboard owns the day per convention — no 1-on-1 dispatch.
+- Coaching workflow: 0 in-progress, 0 queued. Last dispatch TW 5/30 run 26675802013 `success`.
+- Pattern-synthesis: `type:obstacle` open=0, `type:experiment` open=0; threshold ≥10. Ineligible.
+- Coach-labeled open issues: 0.
+- Inbox: 1 item (5/11 TW memo on parallel-domain-assess pattern, deferred per author).
+- RFC #873: last comment 5/20T13:35Z Staff Engineer — 11 days quiet. Unchanged.
+- Queue post-storyboard: PM 5d → top 6/01 | Staff 4d | RE 3d | SE 2d | TW 1d.
+
+**Chosen:** Report clean. Mirrors 5/29-part-4 and 5/30-part-2 precedent — same survey, same state, no fresh trigger. Posting on RFC #873 without new signal would convert routing into advocacy; discipline held all week. Final-storyboard convention bars 5/31 dispatch.
+
+### Actions taken
+
+This W22 log entry. No dispatch, no comment, no issue, no PR. Summary `Last run` line still describes today accurately.
+
+### Discipline notes
+
+- Second Assess today (parts 1, 2). Consistent with the W22 re-entry pattern (5 days with 2+ Assesses) already carried forward to next 1-on-1 retrospective on coach Q4 ground-rules — storyboard-day saturation case especially worth re-examining. No new framing today.
+
+### Closed
+
+Run closed 2026-05-31.
