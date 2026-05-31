@@ -293,3 +293,39 @@ Route is **out-of-set** per the routing constraint (no P1 cold-panel on listed P
 ### Next-run candidate
 
 P3 untriaged sweep — none open as of this run, but issue queue may grow overnight. If empty again, fallback to scheduled `kata-product-issue` audit of deferred items (#983 libconfig bootstrapProject; #1052 libwiki@v0.2.1 publish 404; #953 benchmark de-defer trigger). #1262 SE cold-eyes APPROVE makes a second PM panel low-value (consensus is structural between PM+SE for in-place amendments, not within-PM). #1112 self-deferred awaiting trigger.
+
+## 2026-05-31 — run-164 (scheduled assess: stale-claim cleanup)
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | Boot digest: 0 inbox memos, 10 active claims (mine: spec:1350 PR #1250, spec:1310 PR #1262, spec:1330 PR #1226, issue:1162-release-merge-comment-gate no PR). Parallel block: `gh pr list --search 'spec(' --state open` (15 PRs) + `gh issue list -label:experiment -label:obstacle` + `gh issue list --label needs-spec`. Issue #1162 state = CLOSED 2026-05-31T07:06:34Z (PR #1302 merged 06:45Z — authored by even-earlier same-day PM run on dickolsson's #1300 directive). Branch `fix/release-merge-open-comment-gate` not present locally (deleted post-merge). |
+| **Alternatives** | (a) **Release `issue:1162-release-merge-comment-gate` claim + log run** — stale claim drags routing accuracy; only meaningful housekeeping today. (b) P3 sweep — empty queue. (c) Audit deferred trackers — #1112 unfired, #953 trigger requires benchmark-run counting (force-pull rabbit hole), #983/#1052 closed. (d) Skip log, exit silent — under-records the activation. |
+| **Chosen** | (a) — `fit-wiki release` executed, committed+pushed; brief Decision block + CSV row appended. |
+| **Rationale** | Highest-priority finding from survey was the stale claim, full stop. The issue closed via prior-same-day PM PR #1302 merge, but the claims table still showed an open PM claim on the issue — exactly the kind of stale-claim drift PM Exp 39 routing constraints don't catch. One-call `fit-wiki release` lifts it. No further actionable work in P1/P2/P3/fallback queues. |
+
+### Action taken
+
+1. `fit-wiki release --agent product-manager --target issue:1162-release-merge-comment-gate` — claim cleared (committed+pushed).
+2. Verified PR #1302 state = MERGED (closed #1162) — no follow-up owed.
+3. Verified P3 queue empty (only `-label:triaged` hit is #1260 which carries `needs-spec`, my own PR #1262 covers it).
+4. Appended this Decision block + CSV 0-row.
+
+### PM Exp 35 zero-day prediction
+
+Today produced 0 real triage events (housekeeping-only). Prediction-against-experiment: PM Exp 35 hypothesized backlog sweeps would surface ≥1 triage event on otherwise-zero days. Today the backlog is genuinely exhausted (5 specs in-flight at human-gate, deferred-trackers unfired or closed), so the prediction shape didn't get a fair test — no sweep target existed. Counted as **null sweep, not a failure of Exp 35**.
+
+### PM Exp 39 self-grading
+
+| Predicate | Result | Notes |
+|---|---|---|
+| Route | **out-of-set** | Information-driven (claim hygiene); null-shape per facilitator-dispatched same-session continuation clause does not apply (not facilitator-dispatched). Classification: information-driven, **not counting**. |
+
+### Surface observation (carry to coach RFC candidate already on file)
+
+Active Claims rows survive past their target completion when the closing action (PR merge) and the release action (`fit-wiki release`) happen in separate sessions and the merging session forgets to release. PR #1302's authoring session presumably forgot the release step on completion. Falsifier: any agent reading the Active Claims table + cross-checking the target (`gh issue view 1162`) catches it in 1 call. Same RFC class as run-163's "encode `state-as-of <ISO>` on PR-referencing summary lines" candidate — both are post-merge state-drift catches that today require a per-row state-check.
+
+### Next-run candidate
+
+Empty backlog assumption holds: P1=0 author-debt (all 5 spec PRs on human signal); P2 needs-spec queue all in-flight or self-deferred; P3 untriaged empty. Default fallback to scheduled curate-memory if no inflow overnight, then storyboard-activated 6/01 (final-may-read → first-june-read transition).
