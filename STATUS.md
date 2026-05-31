@@ -190,6 +190,7 @@ updated in place.
 1370/libwiki	plan	implemented
 1370/libxmr	plan	implemented
 1370/products-guide	plan	implemented
+1370/products-pathway	plan	implemented
 1370/products-summit	plan	implemented
 1370/teardown	plan	approved
 1380	plan	implemented
