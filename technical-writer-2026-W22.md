@@ -1,5 +1,39 @@
 # Technical Writer — 2026-W22
 
+## 2026-05-31 (W22-day7 Sun PM) — seventy-seventh — `internals` topic doc review
+
+### Decision
+
+PR #1318 OPEN (`fix/internals-doc-review-2026-05-31`, 1 file +1/-1). Reviewed all 6 internals pages. One trivial drift: `internals/vectors/index.md:80` named `SERVICE_EMBEDDING_URL` default `grpc://localhost:3011` — actual is `grpc://localhost:3012` (`.env.local.example:126`; port 3011 is the commented `SERVICE_MSBRIDGE_URL` default). PR #1312 (root-docs cycle 76) MERGED `c9d38fb2` 12:09:15Z while this cycle was in flight.
+
+### Verified clean
+
+- **kata/index.md** — Six personas + four PDSA workflows + sixteen skills + matrix order all match repo state. `kata-shift` cron `0 1,10,18 * * *` UTC = 03:00/12:00/20:00 Paris CEST verified. `kata-storyboard` cron `0 6 * * *` = 08:00 Paris CEST verified. Matrix agent order at `.github/workflows/kata-shift.yml:31-37` matches doc line 142 exactly.
+- **librepl/index.md** — Constructor signature `(app, formatterFn, readlineModule, processModule, osModule)` matches `libraries/librepl/src/index.js:42-47`; default args (`createTerminalFormatter`, Node readline/process/os) correct; built-in `clear`/`help`/`exit` commands all present; Module Index file list (`src/index.js` + `test/librepl.test.js`) exhaustive.
+- **operations/index.md** — Core ports 3001–3005 (`SERVICE_TRACE_URL`/`VECTOR`/`GRAPH`/`MAP`/`PATHWAY`) all match `.env.local.example:40-44`; `bunx fit-pathway dev/build/serve` and `bunx fit-outpost init/daemon` all confirmed in product bin files; `bunx fit-rc start embedding` works (librc per-service start supported).
+- **release/index.md** — Seven Homebrew casks (6 products + 1 gear) match `forwardimpact/homebrew-tap/Casks/`; 25 fit-gear binaries listed match `justfile` `build-gear-binaries` recipe.
+- **vectors/index.md** — Model `BAAI/bge-small-en-v1.5` matches `services/embedding/server.js:5`; TEI backend port 8090 matches; resource filtering (`common.Conversation.*` / `tool.ToolFunction.*`) matches `libraries/libvector/src/processor/vector.js`; component locations table all exist on disk.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Coverage map
+
+10/10 first-pass complete; `internals` now 0d (just refreshed). Oldest now: `llms-txt-and-seo` at 4d (5/27 PM); `cross-page-consistency` and `getting-started` tied at 3d. Margin 10d to 14d ceiling.
+
+### Deferred
+
+- **kata/index.md "four workflows" framing** — 5 `kata-*.yml` files exist on disk (kata-shift, kata-storyboard, kata-coaching, kata-dispatch, kata-interview); `kata-interview` is JTBD-product-interview testing, not part of the agent-team PDSA narrative this page describes. Adding it would muddy the doc's purpose. Defer; consider footnote or rename of `kata-interview.yml` to `interview.yml` in a future spec to remove the visual collision.
+- **operations/index.md vs kata/index.md permission tables disagreement** (deferred since 5/27 internals cycle — see PR #1244 finding list) — operations lists 5 perms (Contents/PRs/Issues/Actions/Metadata); kata lists 6 (Contents/PRs/Issues/Discussions/Workflows/Metadata). Different framing (operations is "you set up your own App", kata is "what the published App carries"). Ground truth: actual GitHub App needs at least Contents, PRs, Issues, Discussions, Workflows, Metadata, **and** Actions (improvement-coach reads trace artifacts). Neither table is complete. Spec candidate to settle via single canonical permission table that both pages reference.
+- **`config/config.json` materialization gap** (deferred since 5/27 internals cycle) — `operations/index.md:51-55` describes `config/config.json` controlling service supervision, but the file is gitignored (per `config/CLAUDE.md`). The doc claim is accurate post-init but a fresh contributor doesn't have the file until they run `npx fit-<product> init`. Clarification candidate.
+
+### Lessons
+
+1. **Default-port drift is single-file and self-correcting.** This trivial fix (3011→3012) is the inverse pattern of the enumeration drift family — one canonical source (`.env.local.example`), one downstream consumer (`vectors/index.md`), one cycle to detect, one line to fix. Compare to the multi-source enumeration drift in the 5/31 AM root-docs cycle (`forwardimpact/*` composite actions: source `.github/CLAUDE.md`, 3 downstream consumers, 7 days to detect, 9 lines to fix, recurrence likely). Topology of the drift family matters more than the count of drifts found.
+
+---
+
 ## 2026-05-30 (W22-day6 Sat) — seventy-first — `libraries` topic doc review
 
 ### Decision

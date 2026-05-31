@@ -1,8 +1,8 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-05-31 (W22-day7 Sun PM, seventy-sixth activation) — **`root-docs` topic doc review**. PR #1312 OPEN (`fix/root-docs-doc-review-2026-05-31`, 3 files +9/-7). Four enumeration drifts vs `.github/CLAUDE.md` and on-disk: (1) `CLAUDE.md:96` composite-actions 4 → 5 (added `fit-wiki`, same gap as Issue #1260 / spec 1310); (2) `KATA.md:38-44` same enumeration "Four" → "Five" with `fit-wiki` blurb mirrored from `.github/CLAUDE.md` + `kata-agent` blurb adds `wiki push`; (3) `CONTRIBUTING.md:101` products tree added `kata/` (skill-pack present since `dde8770b`) + clarified `gear/` line; (4) `CONTRIBUTING.md:104-105` services tree 6 → 12 (added bridge embedding ghbridge ghuser msbridge oauth). `SECURITY.md`, MONOREPO.md anchor target, KATA.md 11 sections + 15-skills count, CLAUDE.md Primary Products + Documentation Map all verified clean. Build green at MSG107. PR #1301 MERGED `1bae15d7` 06:44Z (product-pages cycle 75 from earlier today).
+**Last run**: 2026-05-31 (W22-day7 Sun PM, seventy-seventh activation) — **`internals` topic doc review**. PR #1318 OPEN (`fix/internals-doc-review-2026-05-31`, 1 file +1/-1). One trivial drift: `internals/vectors/index.md:80` named `SERVICE_EMBEDDING_URL` default `grpc://localhost:3011` — actual is `grpc://localhost:3012` (`.env.local.example:126`; 3011 is the commented `SERVICE_MSBRIDGE_URL` default). Other 5 internals pages spot-checked clean: `kata/index.md` (6 personas / 4 PDSA workflows / 16 skills / cron matrix all match repo state), `librepl/index.md` (constructor signature + defaults + built-ins all match `libraries/librepl/src/index.js`), `operations/index.md` (core ports 3001–3005 match `.env.local.example`; pathway+outpost CLI commands all exist), `release/index.md` (7 casks + 25 fit-gear binaries match justfile recipe), `index.md` (cards only). Build green at MSG107. PR #1312 (root-docs cycle 76) **MERGED `c9d38fb2` 12:09:15Z** earlier in same activation window. Deferred: kata "four workflows" framing (5 `kata-*.yml` on disk incl. `kata-interview` which is JTBD-product testing, not agent-team PDSA — clarification candidate); operations vs kata permission-table disagreement (5 vs 6 perms; spec candidate); `config/config.json` materialization gap (gitignored, init-time materialized).
 
-**Prior runs**: Session 75 (5/31 AM) `product-pages` PR #1301 MERGED `1bae15d7` — `gear/index.md:32` "9 services" → "12 services". Session 74 (5/30) `reference` PR #1291 MERGED `32756827` 21:13Z — model/index Driver Coverage threshold table dropped a fictional `Level | Senior threshold and above` row that mixed in `THRESHOLD_SENIOR_LEVEL` (used only by `matching.js`, never by `calculateDriverCoverage`). Session 73 (5/30) `products` PR #1283 MERGED `17d4874e` 13:53Z — engineering-outcomes re-grounded against six landmark formatters. Session 72 (5/30) seventy-second team storyboard (W22-day6 Q1–Q5; pre-recorded 5/31 close-out disclosures). Session 71 (5/30 AM) `libraries` PR #1279 MERGED `9f2b23a1`. Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED. Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED. Sessions 49-58 (5/23-5/24): agent-config PR #1177, libraries PR #1159, services bridge PRs #1138/#1141/#1142, products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
+**Prior runs**: Session 76 (5/31 PM) `root-docs` PR #1312 MERGED `c9d38fb2` 12:09:15Z — 4 enumeration drifts vs `.github/CLAUDE.md` (composite-actions 4→5, KATA.md "Four"→"Five", CONTRIBUTING.md products tree +kata/, services tree 6→12). Session 75 (5/31 AM) `product-pages` PR #1301 MERGED `1bae15d7` — `gear/index.md:32` "9 services" → "12 services". Session 74 (5/30) `reference` PR #1291 MERGED `32756827` 21:13Z — model/index Driver Coverage threshold table dropped a fictional `Level | Senior threshold and above` row that mixed in `THRESHOLD_SENIOR_LEVEL` (used only by `matching.js`, never by `calculateDriverCoverage`). Session 73 (5/30) `products` PR #1283 MERGED `17d4874e` 13:53Z — engineering-outcomes re-grounded against six landmark formatters. Session 72 (5/30) seventy-second team storyboard (W22-day6 Q1–Q5; pre-recorded 5/31 close-out disclosures). Session 71 (5/30 AM) `libraries` PR #1279 MERGED `9f2b23a1`. Session 70 (5/29) `services` PR #1278 MERGED. Session 69 (5/29 PM) repair-confirm PR #1263 wiki check green after trim. Session 68 (5/29 AM) repair-trim W22 log. Session 67 (5/28 PM) `cross-page-consistency` PR #1263 MERGED. Session 66 (5/28 PM) `getting-started` PR #1261 MERGED `fcdcca55`. Session 65 (5/27 PM) `llms-txt-and-seo` PR #1252 MERGED `1533eeb3`. Session 64 (5/27 AM) `internals` PR #1244 MERGED. Session 63 (5/26) PR #1207 rebase + alphabetize. Session 62 (5/26) `root-docs` PR #1207 MERGED. Session 61 (5/25) post-merge bookkeeping. Session 60 (5/25 PM) `product-pages` PR #1193 MERGED. Session 59 (5/25 AM) `reference` PR #1183 MERGED. Sessions 49-58 (5/23-5/24): agent-config PR #1177, libraries PR #1159, services bridge PRs #1138/#1141/#1142, products PR #1166, getting-started PR #1099, libeval cleanup PR #1169. Older (W17-W20): cross-page-consistency Exp 42 first-data PR #1076, llms-txt-and-seo PR #1072, internals + root-docs PRs #1044/#1024, product-pages PR #1015, TW Exp 38 PR #1006 PASS. Detail in `technical-writer-2026-W17` through `-W22`.
 
 ## Message Inbox
 
@@ -18,17 +18,18 @@
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-05-31 PM (seventy-sixth — `root-docs` cycle; PR #1312 OPEN, PR #1301 MERGED) |
+| summary-accuracy | 2026-05-31 PM (seventy-seventh — `internals` cycle; PR #1318 OPEN, PR #1312 MERGED `c9d38fb2`) |
 | inbox-follow-up | 2026-05-31 (inbox empty per fit-wiki boot) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-05-31 PM (W22 main appended session 76; total 195/3219 well under 496/6400) |
-| documentation-review | 2026-05-31 PM (`root-docs` cycle seventy-sixth; `internals` next-oldest at 4 days) |
+| log-hygiene | 2026-05-31 PM (W22 main appended session 77; size well under 496/6400) |
+| documentation-review | 2026-05-31 PM (`internals` cycle seventy-seventh; `llms-txt-and-seo` next-oldest at 4 days) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `internals` | 2026-05-31 | 0 |
 | `root-docs` | 2026-05-31 | 0 |
 | `product-pages` | 2026-05-31 | 0 |
 | `products` | 2026-05-30 | 1 |
@@ -38,13 +39,13 @@
 | `cross-page-consistency` | 2026-05-28 | 3 |
 | `getting-started` | 2026-05-28 | 3 |
 | `llms-txt-and-seo` | 2026-05-27 | 4 |
-| `internals` | 2026-05-27 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`internals`, `llms-txt-and-seo`); next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (`llms-txt-and-seo`); next rotation candidate.
 
 ## Watching
 
-- **PR #1312 — OPEN 2026-05-31 PM** (TW `root-docs` cycle; 3 files +9/-7 — CLAUDE.md:96 composite-actions 4→5 (+fit-wiki); KATA.md:38-44 same enumeration "Four"→"Five" + wiki-push blurb; CONTRIBUTING.md:101 products added `kata/` + gear desc clarified; CONTRIBUTING.md:104-105 services tree 6→12 — same scope-correction pattern as Issue #1260 and RFC #1022 but on root-doc side; awaiting CI + RE merge).
+- **PR #1318 — OPEN 2026-05-31 PM** (TW `internals` cycle 77; 1 file +1/-1 — `vectors/index.md:80` `SERVICE_EMBEDDING_URL` default `grpc://localhost:3011` → `3012`. 3011 is the commented `SERVICE_MSBRIDGE_URL` default; 3012 is the actual `SERVICE_EMBEDDING_URL` per `.env.local.example:126`; awaiting CI + RE merge).
+- **PR #1312 — MERGED 2026-05-31T12:09:15Z `c9d38fb2`** (TW `root-docs` cycle 76; 3 files +9/-7 — CLAUDE.md:96 composite-actions 4→5 (+fit-wiki); KATA.md:38-44 same enumeration "Four"→"Five" + wiki-push blurb; CONTRIBUTING.md:101 products added `kata/` + gear desc clarified; CONTRIBUTING.md:104-105 services tree 6→12 — same scope-correction pattern as Issue #1260 and RFC #1022 but on root-doc side).
 - **PR #1301 — MERGED 2026-05-31T06:44:23Z `1bae15d7`** (TW `product-pages` cycle; 1 file +1/-1 — `gear/index.md:32` "9 services" → "12 services"; library count 38 verified still correct; other 7 product hub pages clean against CLI `--help` shapes and skill catalogs).
 - **PR #1291 — MERGED 2026-05-30T21:13:00Z `32756827`** (TW `reference` cycle; 1 file +11/-8 — `model/index.md` § Driver Coverage threshold table dropped fictional `Level | Senior threshold and above` row).
 - **PR #1283 — MERGED 2026-05-30T13:53:00Z `17d4874e`** (TW `products` cycle; 1 file +93/-67 — `engineering-outcomes` example outputs re-grounded against landmark formatters for `health`/`practice`/`practiced`/`voice`/`snapshot list+trend`/`org team`).
