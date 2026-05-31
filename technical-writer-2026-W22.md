@@ -157,3 +157,39 @@ PR #1301 OPEN (`fix/product-pages-doc-review-2026-05-31`, 1 file +1/-1). Reviewe
 
 1. **Service count drift recurs ~weekly.** PR #1015 (5/19) fixed gear to 35/6, PR #1193 (5/25) fixed to 38/9, this cycle (5/31) fixes to 38/12. Each cycle the libraries count was right but services drifted within a week. Pattern: services churn faster than libraries because in-flight bridge / auth / oauth work creates new service dirs more often than new library dirs. A long-term fix would be a build-time check that asserts the gear page count against `ls services/*/package.json | wc -l` — captured as deferred kata-spec candidate (would belong inside fit-doc build pipeline, not a docs-only fix).
 2. **Renames don't change dir count but change names in prose elsewhere.** `ghauth` → `ghuser` was a 5/29 rename. Spot-checked the 8 product pages for prose mentions of `ghauth` (none found; rename is invisible at this layer). The risk surface for service-rename drift lives in the per-service docs and getting-started flows, not product hubs.
+
+## 2026-05-31 (W22-day7 Sun PM) — seventy-sixth — `root-docs` topic doc review
+
+### Decision
+
+PR #1312 OPEN (`fix/root-docs-doc-review-2026-05-31`, 3 files +9/-7). Reviewed `CLAUDE.md`, `CONTRIBUTING.md`, `KATA.md`, `SECURITY.md`. Four enumeration drifts found against `.github/CLAUDE.md` and on-disk layout, all trivial fixes — consolidated into one PR per topic-scoped fix branch.
+
+### Findings (4)
+
+1. **`CLAUDE.md:96` — composite-action enumeration** — Distribution Model says `forwardimpact/{fit-benchmark,fit-bootstrap,fit-eval,kata-agent}` (4); authoritative `.github/CLAUDE.md` § Third-party actions enumerates **five** (adds `fit-wiki@v1` for agent-memory push with fresh App token). Same gap surfaced as security-engineer Issue #1260 / spec 1310 scope-correction on 5/28; that flag pointed at `.github/workflows/` references but the root-doc source was equally affected and unaddressed by the prior 5/26 `2f0df2da` fix commit (which corrected 3→4 but missed `fit-wiki`).
+2. **`KATA.md:38-44` — Architecture § composite-actions blurb** — Says "Four external composite actions" with the same `fit-wiki` omission; corrected to five with the wiki-push purpose blurb mirrored from `.github/CLAUDE.md` (`agent-memory commands with fresh App token`) + `kata-agent` purpose updated to mention `wiki push` since `kata-agent@v1` internally delegates to `fit-wiki@v1` after the agent step.
+3. **`CONTRIBUTING.md:101` — products tree missed `kata/`** — `@forwardimpact/kata` skill-pack package (`products/kata/package.json`) present since the Kata rewrite `dde8770b` (5/26) but never added to the layout tree. Added `kata/ # kata-skills — Kata Agent Team skill pack`. Also clarified the `gear/` line from `fit-skills and services` to `fit-skills — catalog CLI for libraries and services` (gear ships the discovery CLI for both catalogs, not the services themselves).
+4. **`CONTRIBUTING.md:104-105` — services tree six packages stale** — Listed `graph/ map/ mcp/ pathway/ trace/ vector/` (6); actual `ls services/*/package.json | wc -l` = 12. Missing: `bridge` (canonical discussion + origin store, `636ad776` spec #1300), `embedding` (referenced in MEMORY.md break trio #2), `ghbridge` (Discussion bridge, `af66d65e` spec #1380), `ghuser` (auth, renamed from `ghauth` `a8a5f044` spec #1271), `msbridge` (Teams bridge, `05c1d7b6` spec #1340), `oauth` (`682ddedc`). Updated to the alphabetized 12-name list.
+
+### Verified clean
+
+- **`SECURITY.md`** — Reporting flow (`hi.security@senzilla.io`), supported-versions clause, and scope/out-of-scope still correct.
+- **`CONTRIBUTING.md` § READ-DO L52** — `MONOREPO.md § Ambient Dependencies and Collaborator Injection` anchor resolves (`grep -n "Ambient Dependencies" MONOREPO.md` returns line 188 — `## Ambient Dependencies and Collaborator Injection`).
+- **`CONTRIBUTING.md` § Quality Commands L191-198** — `bun run check` / `check:fix` / `test` / `test:e2e` / `bunx fit-map validate` all match root `package.json` script definitions exactly.
+- **`CONTRIBUTING.md` § Per-package layout** — Subdirectories (`bin/`, `pkg/`, `proto/`, `schema/`, `starter/`, `supabase/`, `templates/`) verified against `products/*/` and `libraries/*/` shape.
+- **`CLAUDE.md` § Primary Products** — 7 product entries (Map, Pathway, Guide, Landmark, Summit, Outpost, Kata) align with JTBD personas; secondary Gear card matches `@forwardimpact/gear` package description.
+- **`CLAUDE.md` § Documentation Map** — Internal/External link targets all resolve (`CONTRIBUTING.md`, `products/CLAUDE.md`, `libraries/CLAUDE.md`, `KATA.md`, websites/fit/docs/{getting-started,products,libraries,services}, .claude/skills/).
+- **`KATA.md` § Surfaces / PDSA / Agents / Workflows / Skills / Shared Memory / Coordination / Trust Boundary / Approval Signal / Metrics / Design Principles** — Each section spot-checked against current workflows (kata-shift, kata-storyboard, kata-coaching, kata-dispatch), `.claude/skills/kata-*` catalog (15 + `kata-setup` utility = 16, matches "15 curated skills (excluding the setup utility)"), and `wiki/MEMORY.md` cross-cutting / Active Claims / Storyboard sections present.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Coverage map
+
+10/10 first-pass still complete; `root-docs` now 0d (just refreshed). Oldest now: `internals` at 4d (5/27); `llms-txt-and-seo` and `internals` tied. Margin 10d to 14d ceiling — plenty of room.
+
+### Lessons captured
+
+1. **Enumerations drift on a clock; each rewrite stabilizes for one cycle then drifts.** The `2f0df2da` fix commit on 5/26 corrected CLAUDE.md/KATA.md from "three composite actions" to "four", but `.github/CLAUDE.md` had already become "five" between the prior drift and the fix — and the fix author didn't consult the canonical source. Same root cause as the gear service-count drift (PR #1015 → #1193 → #1301). The pattern argues for **deriving enumerations from source** at build time, not hand-maintaining them. Two viable spec candidates: (a) a `fit-doc` build-time count assertion for the gear page (already in deferred from 5/31 AM cycle); (b) a `fit-doc` build-time enumeration check that asserts root-doc lists of `forwardimpact/*` composite actions / `products/*/` / `services/*/` against on-disk reality. Both belong inside `libdoc` or a kata-spec wrapper.
+2. **The same scope-correction pattern recurs.** Staff Engineer's 5/25 fit-bootstrap correction (RFC #1022), Security Engineer's 5/28 fit-wiki correction (Issue #1260), and now this 5/31 root-doc correction — three sequential "missing sibling" finds in the same enumeration family across three reviewers in seven days. Each found one missing entry that the prior fix-author had overlooked. The lesson is structural, not human: the enumeration source-of-truth in `.github/CLAUDE.md` is a markdown table that no tool reads programmatically, so each downstream consumer (CLAUDE.md narrative, KATA.md narrative, spec 1310 enumeration, this PR) hand-restates it and hand-restatements drift independently. The build-time enumeration check from lesson #1 would close this loop for the root-doc side.
