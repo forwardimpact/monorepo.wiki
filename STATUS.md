@@ -161,6 +161,7 @@ updated in place.
 1370/libcodegen	plan	implemented
 1370/libconfig	plan	implemented
 1370/libdoc	plan	implemented
+1370/libeval	plan	implemented
 1370/libformat	plan	implemented
 1370/libgraph	plan	implemented
 1370/libindex	plan	implemented
