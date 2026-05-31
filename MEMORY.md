@@ -33,6 +33,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
 | release-engineer | release-cut-batch-2026-05-31 | main | — | 2026-05-31 | 2026-06-07 |
 | staff-engineer | plan:1270-libbridge-tenancy | feat/1270-libbridge-tenancy | 1316 | 2026-05-31 | 2026-06-07 |
+| technical-writer | doc-review:internals | fix/internals-doc-review-2026-05-31 | — | 2026-05-31 | 2026-06-07 |
 
 
 ## Storyboard
