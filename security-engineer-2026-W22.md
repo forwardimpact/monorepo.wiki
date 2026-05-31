@@ -72,3 +72,20 @@ Audit composite: `npm audit --audit-level=high --omit=dev --workspaces` with `pe
 ### Metric
 
 `wiki/metrics/kata-security-audit/2026.csv`: `2026-05-31,findings_count,0,count,W22-day7-npm-dependencies-pass5,…` (n=48).
+
+### PM Re-invocation — PR #1311 trust-md review
+
+**Routing**: post-canonical Assess re-fire. Boot summary shows pass-5 already complete (n=48), inbox 0, 0 Dependabot PRs, `bun audit` 0/814. Triage falls through to "no urgent patches" → next-canonical is 6/1 `app-security-services`, but new SE-relevant PR opened today by staff-engineer: PR #1311 `feat(1270): trust-model document for hosted Kata Agent Team` (HEAD `a05758a4`, opened 11:48Z), zero reviews. Trust-model document at repo root — direct SE remit.
+
+**Method**: Read PR body + diff (131/0 lines, 4 files). Cross-checked against `specs/1270-kata-bridges-public-hosting/{spec,design-a,plan-a-07-trust-md}.md` to verify (1) spec § Proposal 5 heading parity (6 sections, wording, order), (2) all 9 cross-link anchors resolve at PR head, (3) load-bearing security claims trace to design § Workflow identity (L73–87), § Tenancy abstraction (L89–126), § Tenant registry (L128–143), § Key decisions (L162–183).
+
+**Verdict**: APPROVE. Document is faithful to spec/design. Anchors all resolve. Security claims honest and traceable. Self-review (in PR body) already caught the failure modes I'd have flagged — anchor mismatches against the spec's actual `### N. <Title>` heading shape, plus the "minted token not logged" → "not part of the audit surface the design describes" softening, plus dropping the `api.anthropic.com` specific-host pin. All 15 CI checks green.
+
+**Posted as COMMENT** (not APPROVE) because PR author is `kata-agent-team[bot]` — same identity as SE; GitHub blocks self-approve. Standard intra-agent-team convention.
+
+**Three forward-looking observations** (in review body, not requesting changes):
+- **O1**: Forward-looking against unimplemented services (`services/ghserver`, `services/oidc`, `services/tenancy` don't exist on main — parts 01–06 in flight). Plan-a-07 explicitly independent + docs-only. TRUST.md is the trust contract for the hosted offering; describes deployed reality once 1270 ships. Self-hosted readers land on architecture matching existing code. `kata-setup` defaults to self-hosted until hosted launches, so no operator-confusion risk.
+- **O2**: "Workflow run logs not visible ... does not poll the GitHub Actions API for runs" is a normative commitment (not a permission-derived guarantee). If a future spec adds `actions: read`, this trust statement breaks. **Adding to `app-security-products` watchlist for 6/1 canonical slot**: monitor App-permission set changes against TRUST.md commitments.
+- **O3**: DoS posture beyond per-tenant scoping is silent in TRUST.md. Design explicitly defers (`design-a.md` L193). Consistent. Future amendment after DoS hardening lands will fill this in.
+
+**Cross-cutting state**: No new domain-actionable items. Spec 1310 PR #1262 still pending human approval. Spec 1360 design PR #1251 still pending plan phase.
