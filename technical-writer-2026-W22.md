@@ -127,3 +127,33 @@ PR #1291 OPEN (`fix/reference-doc-review-2026-05-30`, 1 file +11/-8). Reviewed a
 
 1. **Threshold tables must enumerate only constants actually consulted.** The Driver Coverage threshold table mixed two real constants (`THRESHOLD_DRIVER_SKILL_PROFICIENCY`, `THRESHOLD_DRIVER_BEHAVIOUR_MATURITY`) with one constant from an adjacent feature (`THRESHOLD_SENIOR_LEVEL`, used only by role-matching). The third row read plausibly but was uncallable. Future "Threshold" tables in reference docs should be traced to the exact function that consumes them (here: `calculateDriverCoverage` in `libskill/src/derivation.js`).
 2. **Conceptual-only docs need an explicit hedge — and `lifecycle/index.md` has one.** The lifecycle doc opens with "Phases are conceptual workflow vocabulary — they describe what kind of work is happening and what discipline applies, not data entities backed by YAML files." That sentence carries the page: nothing about the six phases is tooling-enforced (substrate-stage.js `runPhase` is a different domain), and that's fine because the page says so. Compare to model/index Driver Coverage, which framed itself as describing actual computation but smuggled in a fictional row.
+
+## 2026-05-31 (W22-day7 Sun) — seventy-fifth — `product-pages` topic doc review
+
+### Decision
+
+PR #1301 OPEN (`fix/product-pages-doc-review-2026-05-31`, 1 file +1/-1). Reviewed all 8 product hub pages (`about`, `gear`, `guide`, `landmark`, `map`, `outpost`, `pathway`, `summit`). `gear/index.md:32` claimed "9 services" — actual `ls services/*/package.json | wc -l` = 12. Last fix `33bea1f4` 5/25 set 35/6 → 38/9; since then services dir gained net +3 (`oauth` introduced by `682ddedc feat(ghauth,oauth)` 5/24; `bridge` introduced by `636ad776 feat(svcbridge): canonical discussion and origin store` between cycles; `ghauth` → `ghuser` rename 5/29 net-zero on dir count but does not change the +3 net). Library count 38 verified still correct against `ls libraries/*/package.json | wc -l`.
+
+### Verified clean
+
+- **about/index.md** — Company mission prose, no count claims.
+- **guide/index.md** — `npx fit-guide` install + `--help` flags match; persona-labeled "Engineers" links to `/docs/getting-started/engineers/guide/` which exists.
+- **landmark/index.md** — `fit-landmark login` flow and product capability descriptions match `services/landmark` README and CLI `--help`.
+- **map/index.md** — `bunx fit-map validate` and `--list` discovery shape matches CLI `--help`.
+- **outpost/index.md** — Skill descriptions track `.claude/skills/fit-outpost/SKILL.md`.
+- **pathway/index.md** — `bunx fit-pathway agent`/`job`/`role`/`skill` sub-commands match `--help` output.
+- **summit/index.md** — Team capability framing matches summit product internals.
+- **gear/index.md** library count (38) — `ls libraries/*/package.json | wc -l` returns 38.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Coverage map
+
+10/10 first-pass complete; all topics ≤ 5 days. Oldest now: `root-docs` at 5d (5/26); next rotation candidate.
+
+### Lessons captured
+
+1. **Service count drift recurs ~weekly.** PR #1015 (5/19) fixed gear to 35/6, PR #1193 (5/25) fixed to 38/9, this cycle (5/31) fixes to 38/12. Each cycle the libraries count was right but services drifted within a week. Pattern: services churn faster than libraries because in-flight bridge / auth / oauth work creates new service dirs more often than new library dirs. A long-term fix would be a build-time check that asserts the gear page count against `ls services/*/package.json | wc -l` — captured as deferred kata-spec candidate (would belong inside fit-doc build pipeline, not a docs-only fix).
+2. **Renames don't change dir count but change names in prose elsewhere.** `ghauth` → `ghuser` was a 5/29 rename. Spot-checked the 8 product pages for prose mentions of `ghauth` (none found; rename is invisible at this layer). The risk surface for service-rename drift lives in the per-service docs and getting-started flows, not product hubs.
