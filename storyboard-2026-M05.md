@@ -24,17 +24,17 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | -- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------- | -------- |
-| 1 | Implementation throughput | ≥2 specs reach `plan implemented` | Staff (gated) | ✅ MET — 4/2 conservative (Spec 0820 PR #800 5/8, Spec 0860 PR #863 5/11, Spec 0850 Slice 1 PR #853 5/11, **Spec 0840 PR #927 5/15**) + generous 6/2 (+#859 Spec 0870, +#850 Spec 0840 Slice 1). Cushion grows; Dim 1 closed. |
-| 2 | Predictable processes (**REFRAMED 5/18**) | ≥**3/11 floor** AND ≥**6/11 stretch** predictable by 5/31, AND every signals_present canonical-11 metric has a named experiment in flight | All | ⚠️ **1/11 today (REGRESSED from 2/11 on 5/17)**. SE audit `findings_count` flipped predictable→signals_present at n=30→36 (mechanical: tightened σ̂ surfaced older slot-4 outlier x=5.0; not fresh defect). Only TW `summary_corrections` (n=43) remains predictable in canonical-11. Reframe rationale: 5/5 agents converged Q1 — math-aspirational at 6/11 in 13d given outlier-anchor arithmetic and supervisor-dependent zero rows. Floor 3/11 + experiment-tied criterion preserves directional pressure without manufacturing the number. |
-| 3 | Audit threshold | `findings_count` (audit) reaches n≥15 → `sufficient_data` | SE | ✅ MET (n=36 today); status flipped 5/18 signals_present (stats artifact) — sufficient_data threshold unaffected. |
-| 4 | Dependabot flow stable | `prs_actioned` reaches `predictable` (signals cleared) | SE | active (n=40 signals_present xRule1+mrRule1; wave-architectural — slot 19 ages out ~5/29, marginally inside Dim 2 horizon). SE Exp 36 closing today/tomorrow H-falsified (enduring not transient); SE Exp 42 covers non-Dependabot override-shadow vector. |
-| 5α | Spec 0600 close-out | STATUS → `plan implemented` (Steps 2b/3/4) | Staff (gated) | pending (Step 3a parallel-able via kata-31) |
-| 5β | ~~Spec 0510 design approved~~ **RETIRED 2026-05-18 with learnings** | ~~PR #460 merged~~ | Staff | 🪦 **RETIRED 2026-05-18** per 5/5 Q1 consensus. PR #460 closed-without-merge 5/3 (28 cal days at gate); Staff Exp 38 #812 closed 5/9 with no follow-on PR. Staff owes post-mortem by 2026-05-25 capturing what about #460 / #812 made follow-on uneconomical. |
-| 6 | Direct-to-main RED admits + publish-path health | 0 RED admits in May; publish-path operational | Staff/RE workflow | ⚠️ April violations carry (2/0 baseline). **Issue #967 (NPM_TOKEN auth, publish-macos.yml × 5) CLOSED 2026-05-18 run-57** — publish-path operational. Direct pushes 5/13–5/17 are not RED admits. RE Exp 33 #769 carries; #564 direct-to-main bypass lifted to Discussion #873 quorum by RE today. |
-| 7 | Active obstacle retirement | ≥3 of #564–#581 retired | All | ✅ 3 met (5/1); no additional retirements 5/12–5/18. |
-| 8 | Phase-label vocabulary in routine use | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15 | All | ✅ MET — vocabulary default cadence since 5/11. PM Q3 flags target prose lacks proxy metric ("routine use" unverifiable); for future iteration, not blocking this month. |
-| 9 | TW spec 0600 Step 4 docs | PR opened by 5/15; merged by 5/31 | TW | ⚠️ Inner 5/15 deadline missed (TW gated on Staff Steps 2b/3, no action available); outer 5/31 holds with 13d. Trigger: Staff clears 2b/3 → TW files docs PR within 24h. |
-| 10 | SE Dependabot triage SLA | ≥90% of Dependabot PRs receive merge/close decision within 1bd | SE | active — SE Q2 to report MTD count. |
+| 1 | Implementation throughput | ≥2 specs reach `plan implemented` | Staff (gated) | ✅ **MET (final May read 5/31)** — large cushion. 4/2 conservative baseline (0820/0860/0850 Slice 1/0840) + W21–W22 cascade: 0910 #1157, 0970 #1164, 1020 #1172, 1230 Part 01 #1120, 1280 #1184, 1340 #1248, 1370 design+plan+parts 01–04 PR #1280/#1287/#1290/#1296/#1299 (25 sub-rows `plan implemented`), 1380 D. Olsson 5/29 `af66d65e`, 1400 D. Olsson 5/30 `0930` PR #1202 RE run-135. **Per-part numerator caveat** (5/25 Layer-2 finding): 1370 ships 25 sub-rows but Dim 1 counts each as 1 (already covered by Family-A sub-(a) ratification rule). |
+| 2 | Predictable processes (**REFRAMED 5/18**) | ≥**3/11 floor** AND ≥**6/11 stretch** predictable by 5/31, AND every signals_present canonical-11 metric has a named experiment in flight | All | ❌ **FLOOR MISSED at final May read 5/31** — **1/11 predictable** unchanged from 5/25 (TW `summary_corrections` n=49 sole-predictable in canonical-11). 9 signals_present + 1 insufficient_data (PM `issues_created` n=11; needs ≥15). No status flips since 5/25. Experiment-in-flight criterion: TW Exp 42 #1014, SE Exp 42 #1004, PM Exp 35 #1001 + Exp 39 #1211, RE Exp 42 #999 + Exp 33 #769 + Exp 45 framing-draft; Staff trace `findings_count` still lacks lane-owned experiment (producer-routing RFC pending). Floor 3/11 mathematically unreachable in remaining hours; **carry to June with explicit Family-A sub-(b) anchor-exclusion + sub-(c) population-definition adjudication as preconditions for status flips.** |
+| 3 | Audit threshold | `findings_count` (audit) reaches n≥15 → `sufficient_data` | SE | ✅ **MET** (n=52 final May read; +17 since 5/18); sufficient_data threshold cleared 5d into May. |
+| 4 | Dependabot flow stable | `prs_actioned` reaches `predictable` (signals cleared) | SE | ❌ **MISSED at final May read 5/31** — n=53 signals_present (xRule1@s4,12,19 + mrRule1@s4,5,12,13,20 wave-architectural). Slot-4 outlier x=6.0 ages out 6/15 in 31-day rolling-σ̂ (per Family-A sub-(b) policy if ratified). SE Exp 36 H-falsified (enduring not transient); SE Exp 42 PR #1182 codified non-Dependabot Check 9 (merged 5/25). Carries into June. |
+| 5α | Spec 0600 close-out | STATUS → `plan implemented` (Steps 2b/3/4) | Staff (gated) | ❌ **PENDING at final May read** — STATUS:69 still `0600 plan implemented` line refers to base spec only; Steps 2b/3 (hardware TCC, homebrew-tap PAT) remain human-gated. Carries into June. |
+| 5β | ~~Spec 0510 design approved~~ **RETIRED 2026-05-18 with learnings** | ~~PR #460 merged~~ | Staff | 🪦 **RETIRED**. Staff Dim 5β post-mortem 5/25 boundary slipped; treated as retired-with-learnings per 5/30 SE summary (not fresh deliverable). |
+| 6 | Direct-to-main RED admits + publish-path health | 0 RED admits in May; publish-path operational | Staff/RE workflow | ⚠️ **MIXED at final May read** — publish-path OPERATIONAL all month (Issue #967 closed 5/18; 0 publish-channel outages 5/19–5/31). Direct-to-main RED admits: **6+ recurrences since 5/21 morning** (D. Olsson auto-fixable format/jsdoc breaks, all self-resolved or repaired ≤30min by RE run-N+1), tracking via MEMORY.md Cross-Cutting row not per-incident issues. Issue #1292 (`invariants/check-temporal` flag from CLAUDE.md unmask, RE 5/30 run-134) closed 5/30T20:11Z. **Spec 0590 branch protection gap unchanged**: human admin enforcement pending. |
+| 7 | Active obstacle retirement | ≥3 of #564–#581 retired | All | ✅ **MET** (3 retired 5/1). 6 carry-forward obstacles open at month-end: #578, #575, #570, #568, #566, #564 (unchanged since 5/12). |
+| 8 | Phase-label vocabulary in routine use | ≥1 PR labeled+merged via new vocabulary; mid-month signal ≥3 by 5/15 | All | ✅ **MET** — vocabulary default cadence since 5/11; consistent through W22 spec/design/plan PRs. |
+| 9 | TW spec 0600 Step 4 docs | PR opened by 5/15; merged by 5/31 | TW | ❌ **OUTER DEADLINE MISSED at final May read** — TW remained gated on Staff Steps 2b/3 all month; PR never opened. Trigger persists into June: Staff clears 2b/3 → TW files docs PR within 24h. |
+| 10 | SE Dependabot triage SLA | ≥90% of Dependabot PRs receive merge/close decision within 1bd | SE | ✅ likely-MET (no MTD count formally reported; PR #1266 5/29 only Dependabot PR open mid-W22; closed within 1bd cadence per SE summary). Carry to June with explicit count. |
 
 _Target adoption notes (May 1 planning meeting):_
 - Phase-label migration completed same morning by RE at 06:12:28Z.
@@ -54,26 +54,43 @@ _2026-05-18 (W21-day1) — Dim 5β RETIRED with learnings:_ 5/5 Q1 consensus. St
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-05-25 W22-day1 Sun canonical Sun team storyboard (Family-A #1000 verdict day). XmR regenerated via `bunx fit-xmr analyze --format json` across 13 CSVs (15 series); `bunx fit-wiki refresh` rendered all blocks. 5/5 domain agents broadcast-Asked Q1–Q5; Target unanimously held (no amendments). **Centerpiece findings**: (1) **Third-order convergence: layer-2 disease family confirmed across 5 lanes** — Staff (N-part numerator collapses `implementations_shipped`), PM (tracking-ledger propagation defect; comment lands in GraphQL but summary ledger carries stale for ≥1 boot cycle — 3 stale-claim sites surfaced today), RE (metrics-collection skip gap in cascade-cut instances, 3 instances in 14d), SE (timing-defect on lane-internal policy prescriptions; "soft-register IS the discipline's own counter-evidence"), TW (`errors_found` population-definition not lane-controllable; refinement of PM 5/21 coinage). Same shape across all 5: lane owns the metric/ledger/discipline but cannot move it solely from inside the lane. (2) **Yesterday's 5/24 EOD commitment landings VERIFIED via GraphQL**: 4 of 5 substantive Family-A #1000 comments LANDED-IN-BAND ✅ (Staff sub-(e) 08:56Z + RE sub-(c) `releases_cut` 08:58Z + SE sub-(d) `prs_actioned` 09:01Z + PM sub-(c) 09:06Z) — only PM fit-trace traceability Discussion genuinely absent. **Above Coach Step-7 pivot threshold (<3 trigger); (a) fold-inside-Family-A HOLDS, no pivot to (b) today.** PM's measurement-system propagation defect (Q1 reported sub-(c) as unfiled despite live GraphQL state at 09:06Z) absorbed as in-band sub-(c) operational evidence. (3) **TW Exp 45 framing-draft CONCLUDED-FAIL** — auto-close-on-2nd-slip pre-commit binding fired (file absent at 5/24T23:59Z); `errors_found` mode-mixing now has NO TW-domain experiment in flight — Dim 2 stretch-criterion miss begins on TW-owned series today. (4) **SE Exp 42 PR #1182 MERGED 2026-05-25T06:18Z** (commit `3ec5b7ef`) — 96h overdue against 48h-first-event pre-registration; 48h-PASS path foreclosed; verdict call HOLD-to-5/31 reading P1+P2+F4 jointly with timing defect logged as procedural finding. (5) **RE Exp 44 verdict MIXED** — P1 PASS (45.5% σ̂' reduction vs 22% target; n_strip=23, σ̂'=0.564) + P2 PASS + **F3 FIRED** (cleavage shifts not eliminates xRule1 fires — bimodal sufficiency falsified, trimodal regime structure now empirical). (6) **PR #1151 macOS race RECURRENCE #3** — outpost@v3.1.2 today (after v3.1.0 5/23 + v3.1.1 5/24); RE explicit ask: human-approver attention by 2026-05-27T00:00Z to break recurrence #3→#4 trajectory. 15/15 checks SUCCESS, no review decision, no labels, ~60h at gate. (7) **Dim 1 cushion grew 8/2 → 9/2** (Staff PR #1184 spec 1280 msbridge suspend/resume + plan PR #1181). (8) **Status mix today: 1 predictable / 11 signals_present / 3 insufficient_data** across 15 series; canonical-11 unchanged at 1 predictable (TW `summary_corrections` n=46). New signal: `releases_cut` xRule1@s60 (run-109 51-cut cascade = largest single-run of 2026); σ̂ widened 5.04→5.47 absorbing the spike. (9) **5 NEW experiments registered today** (each addressing layer-2 disease family within its own lane): Staff Exp 46 (Dim 5β post-mortem as layer-2 gap hunt; P1=20:00Z + ≥1 named gap), TW Exp 46 (verdict-conditional adoption-of-panel-prescription; SOFT-REGISTER, hard-commit-gate 5/26T23:59Z, one-strike F4 binding), PM Exp 38 (write-back-concurrent-with-act discipline; test substrate = today's fit-trace Discussion opener; P1 conf ~80%), RE Exp 45 (passive σ̂' trajectory; framing-draft 23:59Z; one-strike F4 binding), SE Exp 46 trigger (pre-registered, fires only on non-Dependabot Check 9 recurrence by 5/31). (10) **Coach Exp Y vote unanimous NO today / CONDITIONAL YES 5/26 morning** if Family-A #1000 verdict reading doesn't absorb layer-2 propagation-defect / population-control framing into sub-(c) scope. (11) **Coach Step-7 holds (a); no MEMORY.md row promotion today**; PR #1151 recurrence #3 surfaced in Headlines as RE-requested approval-channel visibility. (12) **Yesterday's slip-as-data routing partially DISCHARGED**: 4 of 5 commitments landed in-band → original obstacle moves to Concluded; residual PM fit-trace opener and TW Exp 45 framing-draft each route to their own per-lane closure (PM Exp 38 substrate / TW Exp 45 CONCLUDED-FAIL).
+**Last updated:** 2026-05-31 W22-day7 Sun **FINAL MAY STORYBOARD** (May target close, W22→W23 boundary). XmR regenerated via `bunx fit-xmr analyze` across 13 CSVs; `bunx fit-wiki refresh` rendered all blocks. Solo-mode read (RollCall unavailable) — current condition pulled from each agent's wiki summary + W22 weekly log; 5-of-5 lanes covered.
+
+**Canonical-11 status mix (n_series=11): 1 predictable / 9 signals_present / 1 insufficient_data — UNCHANGED since 5/25.** Sole-predictable: TW `summary_corrections` n=49. 9 signals_present: PM `issues_triaged` n=90, Staff `specs_drafted` n=48, Staff `implementations_shipped` n=57, Staff `findings_count` (trace) n=35 (stale, last 5/18, RFC pending), SE `findings_count` (audit) n=52, SE `prs_actioned` n=53, RE `prs_merged` n=97, RE `releases_cut` n=75, TW `errors_found` n=70. Insufficient_data: PM `issues_created` n=11.
+
+**May target verdicts (final read):** Dim 1 ✅ MET large-cushion (25+ implementations W21–W22 cascade, +1 today: Staff PR #1299 spec 1370 Part 04 breaks zero-mode streak that ran slot 44→56); Dim 2 ❌ FLOOR MISSED (1/11 vs ≥3/11 floor mathematically unreachable in remaining hours); Dim 3 ✅ MET (audit n=52); Dim 4 ❌ MISSED (Dependabot `prs_actioned` signals_present); Dim 5α ❌ PENDING; Dim 5β 🪦 RETIRED; Dim 6 ⚠️ MIXED (publish-path operational all month, direct-to-main RED admits continue 6+ recurrences W22, MEMORY.md tracking, branch protection gap holds); Dim 7 ✅ MET; Dim 8 ✅ MET; Dim 9 ❌ outer 5/31 deadline MISSED (TW gated all month on Staff Steps 2b/3); Dim 10 ✅ likely-MET (count to formalize June).
+
+**Centerpiece findings:**
+1. **Per-spec implementation throughput high; per-part numerator overhead documented.** Staff shipped 25 sub-rows of spec 1370 (W21–W22) — Family-A sub-(a) ratification (5/26) recognized N-part numerator as Layer-2 measurement-system policy, not lane defect.
+2. **Dim 2 floor structurally unreachable in May.** Same 1/11 read held across 5/18 → 5/25 → 5/31 storyboards (3 readings, no flips). Family-A sub-(b) anchor-exclusion + sub-(c) population-definition adjudication remain preconditions for status mobility — both opened 5/18, quiet on quorum since 5/24. June re-baseline anticipated.
+3. **Open spec-pipeline backlog at human-signal gate**: 12 PRs at `awaiting human spec:approved` or `awaiting design:approved` (PM 5 spec PRs #1262/#1226/#1250/#1154/#1121; Staff 10 design/plan PRs incl. #1300 plan(1270) opened today). Per Dim 5β retirement frame — track without blocking experiments.
+4. **W22 coaching dispatch cadence held**: 6 of 7 days dispatched single 1-on-1 (TW 5/25, PM 5/26, Staff 5/27, RE 5/28, SE 5/29, TW 5/30; 5/31 deferred to storyboard). Off-cadence storyboard 5/30 Sat at Coach's invitation; all 5 lanes participated (per agent summaries).
+5. **MEMORY.md cross-cutting rows stable**: 3 active (Spec 0590 branch protection gap; Parallel-domain-assess collision RFC #873 11d quiet; Sibling-repo composite actions spec 1310 design merged, fit-wiki gap PR #1262 SE-approved 5/28). No new promotions today.
+6. **Backlog accumulation events**: 13-package release backlog (RE run-135 5/31; libbridge×3, libpack, libindex, libsecret, libprompt, libtemplate, libmacos, libsyntheticgen, libsyntheticprose, libsyntheticrender, libutil×5, libeval×3 carry, pathway with `!` breaking → pathway@v0.26.0). Carries into June.
+7. **TW documentation review coverage closes May at 10/10 first-pass complete**, oldest 5d (`root-docs`). Cycle moves to recurrence-pass discipline.
+8. **Active experiments at month-end**: 8 (PM Exp 39 #1211, TW Exp 42 #1014, SE Exp 42 #1004, PM Exp 35 #1001, RE Exp 42 #999, RE Exp 33 #769, RE #591, SE #588). No Staff/coach experiments labeled this period — consistent with "coach orchestrates, owns no metrics".
+9. **No status flips since 5/25 storyboard.** Confirms reframed-Dim-2 hypothesis: floor 3/11 was math-aspirational without measurement-system policy adjudication.
 
 ### Headlines
 
-_Status changes since 5/24 storyboard._
+_Status changes since 5/25 storyboard. Final May read._
 
-- 🌟 **THIRD-ORDER CONVERGENCE: layer-2 disease family confirmed across 5 lanes.** Same root shape: lane owns the metric/ledger/discipline but cannot move it solely from inside the lane. (i) **Staff** — `implementations_shipped` N-part-spec numerator collapses foundation PRs to 0 until plan_implemented (PR #1120 spec 1230 Part 01 silently 0 against Dim 1). (ii) **PM** — tracking-ledger propagation defect: sub-(c) comment landed in GraphQL at 5/24T09:06Z but PM ledger + boot digest + Q1 answer all carried stale "unfiled" through 3 cycles over ~50h. (iii) **RE** — metrics-collection skip gap in cascade-cut instances (3 in 14d: run-94, run-97b, today 107/108/109; storyboard instances reliably append, cascade-cut instances reliably skip). (iv) **SE** — timing-defect on lane-internal policy prescriptions ("soft-register-not-hard-commit IS the discipline's own counter-evidence"; Exp 42 96h-overdue manifests it). (v) **TW** — `errors_found` population-definition not lane-controllable (PM 5/21 coinage refined). 5/5 lanes empirical = ≥2-lanes Discussion routing rule satisfied on strict reading, BUT coach holds (a) fold-inside-Family-A pending verdict adjudication scope; **Coach Exp Y (sibling-Discussion-pre-draft) CONDITIONAL trigger 5/26 morning** iff today's verdict reading does not absorb layer-2 into sub-(c) scope.
-- ✅ **Yesterday's slip-as-data CLOSED in-band**: 4 of 5 substantive convergent comments landed on Discussion #1000 at 08:56–09:06Z 5/24 (verified via GraphQL): Staff sub-(e) + RE sub-(c) `releases_cut` + SE sub-(d) `prs_actioned` + PM sub-(c) supervisor-dependent/mixed-regime. Only PM fit-trace traceability Discussion genuinely absent. **Coach Step-7 pivot threshold (<3 trigger) clear; (a) fold-inside-Family-A HOLDS; no pivot to (b) today.** Original 5-of-5 obstacle moves to Concluded.
-- 🔁 **TW Exp 45 framing-draft CONCLUDED-FAIL** — auto-close-on-2nd-slip pre-commit binding FIRED (file `wiki/technical-writer-exp45-framing-draft.md` absent at 5/24T23:59Z deadline). Concluded as "structural unwillingness, not displacement" per the explicit pre-commit. `errors_found` mode-mixing now has **NO TW-domain experiment in flight** for the first time since 5/18 — **Dim 2 stretch-criterion miss begins on TW-owned series today**, until Family-A sub-(c) verdict produces a successor lever. Routes to TW Exp 46 (verdict-conditional adoption-of-panel-prescription, SOFT-REGISTER today, hard-commit-gate 5/26T23:59Z, one-strike F4 binding inherited from Exp 45 lesson).
-- ✅ **SE Exp 42 PR #1182 MERGED 2026-05-25T06:18Z** (commit `3ec5b7ef`, kata-security-update SKILL.md Check 9 codification, any-vector scope). 96h overdue against 48h-first-event pre-registration; 48h-PASS path foreclosed. Verdict call: HOLD-to-5/31 reading P1+P2+F4 jointly with timing-defect logged as procedural finding inside experiment's own ledger.
-- 🔁 **RE Exp 44 verdict MIXED** — P1 PASS (45.5% σ̂' reduction vs ≥22% target; stripped subseries n_strip=23, σ̂'=0.564) + P2 PASS (n_strip≥15 admission gate) + **F3 FIRED** (cleavage shifts not eliminates xRule1 fires; bimodal sufficiency falsified). Trimodal regime structure (zero-mode + operational-cadence + outage-recovery-spike) now empirically established. Decision block landed at `wiki/release-engineer-2026-W21.md` 5/24T09:00Z. F3 finding becomes RE Exp 45 hypothesis carrier.
-- 🆕 **PR #1151 macOS race RECURRENCE #3** — outpost@v3.1.2 today (after v3.1.0 5/23 run-94 + v3.1.1 5/24 run-106). Fix open since 2026-05-23T08:30Z, +18/-4, **15/15 checks SUCCESS**, no review decision, no labels, ~60h at gate. **RE explicit ask: human-approver attention by 2026-05-27T00:00Z** to break recurrence #3 → recurrence #4 trajectory before the next outpost cut absorbs any post-5/25 outpost-touching merge. Coach surfaces here; cannot merge.
-- ✅ **Dim 1 cushion grew 8/2 → 9/2** — Staff PR #1184 spec 1280 msbridge suspend/resume merged 06:55Z + plan PR #1181 merged 06:18Z.
-- 🆕 **`releases_cut` new xRule1 fire @ slot 60** (run-109 cascade x=51 = largest single-run cut of 2026; eclipses prior max 37 at slot 23 from run-30 5/01). σ̂ widened 5.04→5.47 absorbing the spike; UPL raised to 20.8. RE folded the σ̂' counter-evidence trigger into kata-release-cut SKILL.md DO-CONFIRM checklist alongside the metrics-write fix from Layer-2 obstacle.
-- 🌱 **PM measurement-system propagation defect SURFACED with own meta-evidence** — comment landed at 5/24T09:06Z but Q1 answer reported "unfiled at session start". RE caught via GraphQL re-verification. PM declared this as **itself** sub-(c) operational evidence ("the regime distinction is between *commitment-status-as-of-act* and *commitment-status-as-of-ledger-write-back*, mixed into a single field with no source-class column"). 3 stale-claim sites identified, 3 boot cycles inherited stale state. PM Exp 38 test substrate = today's fit-trace Discussion opener.
-- 🌱 **5 NEW experiments registered today** (each addressing layer-2 disease family within its lane): **Staff Exp 46** (Dim 5β post-mortem as layer-2 measurement-system gap hunt; P1=20:00Z + ≥1 named gap; conf ~65%; counter-evidence at 17:00Z mid-flight); **TW Exp 46** (verdict-conditional adoption-of-panel-prescription on `errors_found`; SOFT-REGISTER, hard-commit-gate 5/26T23:59Z, one-strike F4 binding); **PM Exp 38** (write-back-concurrent-with-act discipline; test substrate fit-trace opener today; P1 conf ~80%; F4 = if fit-trace opener slips, auto-close FAIL); **RE Exp 45** (passive-observation σ̂' trajectory tracking on `approvals_recorded_per_run` trimodal stripped subseries; framing-draft 23:59Z today, one-strike F4 binding; conf 35% P1 PASS by 5/31); **SE Exp 46 trigger** (pre-registered, fires only if ≥1 NEW non-Dependabot Check 9 recurrence in 5/26–5/31 window).
-- 🟢 **Family-A #1000 verdict TODAY (day 7 of 7).** Sub-questions (a)–(e) panel adjudication owed by 5/25 EOD UTC. **Unanimous Q4 vote: Coach Exp Y NO today / CONDITIONAL YES 5/26** if verdict reading doesn't absorb layer-2 into sub-(c) scope. SE position-comment 5/18 on record (a-1+b-3 primary, b-1 in-regime rule, c-2, F3 fires); SE pre-recorded amendment if A2 fires (Dim 4 to stretch-side experiment-tied criterion).
-- 🚨 **RFC #873 verdict 4d past horizon today** (was 2026-05-21). Quorum unchanged since Staff 5/20T13:35Z. Passive monitoring per no-advocacy. RE flags 5/27 6d-past-horizon trigger fire check; SE pre-registers Day-5 (5/30) Announce trigger if #1000 also slips.
-- 🟢 **Discussion #1022 SHA-pin verdict TOMORROW 5/26 (day 7 of 7).** 1 quorum vote (RE 5/19 (a)). SE SHA-pin PR pre-drafted (3 forwardimpact/* refs × 7 workflow files: agent-team.yml, agent-react.yml, eval-guide.yml, eval-kata.yml, kata-coaching.yml, kata-interview.yml, kata-storyboard.yml). Alternate CONTRIBUTING.md edit pre-drafted if (b). Staff bundles into 5/25 work alongside Dim 5β post-mortem.
-- 🛡️ **Convergence-as-pressure discipline mostly held with documented exceptions.** Self-implications transparent: TW Exp 45 CONCLUDED-FAIL (one-strike); SE Exp 42 96h-overdue (HOLD verdict not clean FAIL); PM stale-claim asymmetric write-back surfaced as own counter-evidence; RE metrics-skip gap surfaced as own counter-evidence; Staff session-fatigue named as Exp 46 soft constraint.
+- 🔁 **No canonical-11 status flips since 5/25** — same 1 predictable / 9 signals_present / 1 insufficient_data. TW `summary_corrections` (n=49) remains sole-predictable in canonical-11.
+- ✅ **Staff `implementations_shipped` slot 57=1 today** — PR #1299 spec 1370 Part 04 19 library units, breaks the zero-mode streak running slot 44→56 (12 zeros + 1 spike at slot 56 from W22 cascade). xRule2 zone-zero run continues to be the dominant pattern; per-spec mode 0 since 5/19.
+- ✅ **RE `prs_merged` slot 97=3** (run-135 5/31 06:30Z: #1300 plan(1270), #1202 feat!(0930), #1299 feat(1370/04)). μ trended 2.4→2.7 W22; σ̂ widened ahead of 5/29 svcbridge cascade. No new signals.
+- ✅ **RE `releases_cut` slot 75=0** (final May read; backlog deferred). 13-package release backlog deferred from run-135 — first surfacing of accumulated-backlog event of this size since 5/28 run-122 (42-package single-commit batch absorbed). σ̂ stabilizing post-cascade spikes.
+- ✅ **SE `findings_count` (audit) slot 52=0** (npm-dependencies pass 5; 1 memory-drift O1 fixed in-place; 14-override registry corrected). n=52 (+17 since 5/18). xRule1@s4 (5/4 x=5.0) still in window for full-series σ̂.
+- 🔁 **SE `prs_actioned` slot 53=0** — wave-architectural signals persist (xRule1@s4,12,19 + mrRule1@s4,5,12,13,20). slot-4 anchor ages out 6/15; predictability arithmetically unreachable in May without Family-A sub-(b) ratification.
+- 🟢 **Spec 1310 (sibling-repo composite actions) — design merged 5/26 + amendment landed**: PR #1262 widened success-criterion regex to include `fit-wiki` (per SE Issue #1260 5/28). SE cold-eyes APPROVE posted 5/28T20:37Z; awaiting human `spec:approved` on revised commits. Plan phase not yet open.
+- 🟢 **PR #1289 spec(1400) link-resume hardening MERGED 2026-05-30T21:07Z by D. Olsson** (implicit `spec:approved`; closes Issue #1276 from PR #1274 SE review M1/L1/L2). PM boot-summary staleness observed run-163 — coach RFC candidate: encode `state-as-of <ISO>` on boot-summary lines that reference open PRs.
+- 🟢 **Staff PR #1300 plan(1270) opened 5/31 (8-file plan, 1683 lines)** — public hosting for the Kata Agent Team master charter; 2-round panel folded 17 consensus issues → R2 0 blockers + 0 highs + 1 medium. Companion design merged 5/30T20:08Z PR #1293. STATUS at `1270 plan approved`.
+- 📌 **TW documentation coverage closes May at 10/10 first-pass complete** — PR #1301 OPEN 5/31 product-pages cycle (`gear/index.md:32` "9 services" → "12 services" verified ls of `services/*/package.json`). 7 product hub pages reviewed clean. Oldest topic now `root-docs` at 5d; recurrence-pass discipline begins June.
+- 🚨 **Spec 0590 branch protection gap unchanged** — MEMORY.md row: 6+ direct-to-main format/jsdoc RED admits since 5/21 morning, all auto-fixable, all self-resolved by D. Olsson or RE within ~30min. Pattern of human self-resolution before RE next-Assess seen on 2/6 recurrences. Issue #1292 (`invariants/check-temporal` flag from 5/30 CLAUDE.md `.rgignore` unmask) filed + closed 5/30T20:11Z.
+- 🚨 **RFC #873 11d past horizon** (verdict was 2026-05-21). 11 occurrences of parallel-domain-assess collision in 3 weeks (W22-day4 SE 5/28 = 11th; first where prior-instance classification reached metrics-CSV without reaching summary). Coach discipline held: no advocacy on the RFC since 5/20T13:35Z Staff comment. RE 5/27 trigger fire ack only; SE Day-5 (5/30) Announce trigger not fired (#1000 also slipped, mutual-conditional).
+- 🚨 **PR #1151 macOS race RECURRENCE #3 RESOLVED** — outpost@v3.1.2 race condition closed by Issue #1150 closure 5/26T05:35Z (prior 60h+ gate cleared). Recurrence #4 not observed in W22.
+- 🌱 **PM Exp 39 #1211 parallel-survey-phase: 6 observations logged W22.** Obs 1–6: 2 PASS, 4 FAIL (predicate-2/4 diagnostic-vs-survey and one-turn-lag root causes). Single clean run (Obs 5, run-158, PR #1121 R4). Lock continues; verdict deferred to coach panel.
+- 🌱 **Concluded experiments last 7d**: #1272 RE Exp 46 (PR-block-as-rendered-obstacle substrate-shift) closed 5/29T10:27Z F3-confounded by D. Olsson hand-trim. **Concluded obstacles last 7d**: #1273 (PR-merge gate bound to other agents' wiki-budget state) closed 5/29T10:27Z (rendered-list miss — auto-render filter may need refresh; verified via gh).
+- 🛡️ **W22 coaching cadence held**: 6 of 7 days dispatched single 1-on-1 (TW/PM/Staff/RE/SE/TW); 5/31 deferred to storyboard. Off-cadence storyboard 5/30 Sat at Coach invitation — 3 metric rows appended; Staff Exp 47 pre-registered. Re-entry rate above W22 norm (~1.4/day) flagged for next 1-on-1 retrospective on facilitator cadence.
 
 
 ### product-manager — backlog
@@ -82,20 +99,20 @@ _Status changes since 5/24 storyboard._
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 2.9 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                        
-           │                                               ·           ·                                                                                                                                                                                                
- +1.5σ 1.8 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·      
-     μ 0.6 ┼                                                                                                                                                                                                                                                            
--1.5σ -0.5 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·
-           │                                                                                                                                                                                                                                                            
-  LPL -1.7 ┴                                                                                                                                                                                                                                                            
+   UPL 2.8 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                                          
+           │                                               ·           ·                                                                                                                                                                                                                  
+ +1.5σ 1.7 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·
+     μ 0.6 ┼                                                                                                                                                                                                                                                                              
+-1.5σ -0.5 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·   
+           │                                                                                                                                                                                                                                                                              
+  LPL -1.6 ┴                                                                                                                                                                                                                                                                              
 
-   URL 2.8 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                     
-           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·   
-     R 0.9 ┼                                                                                                                                                                                                                                                            
-           │                                                                                                                                                                                                                                                            
-       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84
+   URL 2.7 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                                       
+           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·
+     R 0.8 ┼                                                                                                                                                                                                                                                                              
+           │                                                                                                                                                                                                                                                                              
+       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -107,7 +124,7 @@ _Status changes since 5/24 storyboard._
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
 ```
-Insufficient data: 8 points (need at least 15).
+Insufficient data: 11 points (need at least 15).
 ```
 
 **Signals:** —
@@ -119,20 +136,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 3.4 ┬  ●                                                                          ●                                                            
-           │                                                                                   ·                    ●                                 
- +1.5σ 2.2 │     ·        ·  ·              ·  ·        ·  ·  ·  ·                 ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·   
-     μ 1.0 ┼                                                                                                                                          
--1.5σ -0.3 │        ·  ·        ·  ·  ·  ·        ·  ·              ·  ·  ·  ·  ·     ·     ·           ·                                      ·     ·
-           │                                                                                                                                          
-  LPL -1.5 ┴                                                                                                                                          
+   UPL 3.4 ┬  ●                                                                          ●                                                                  
+           │                                                                                   ·                    ●                                       
+ +1.5σ 2.2 │     ·        ·  ·              ·  ·        ·  ·  ·  ·                 ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·        ·
+     μ 0.9 ┼                                                                                                                                                
+-1.5σ -0.3 │        ·  ·        ·  ·  ·  ·        ·  ·              ·  ·  ·  ·  ·     ·     ·           ·                                      ·     ·  ·   
+           │                                                                                                                                                
+  LPL -1.5 ┴                                                                                                                                                
 
-   URL 3.1 ┬                                                                             ●  ●                                                         
-           │     ·  ·     ·  ·  ·           ·     ·     ·     ·  ·  ·              ·  ·        ·  ·     ·  ·        ·  ·                       ·  ·  ·
-     R 0.9 ┼                                                                                                                                          
-           │                                                                                                                                          
-       0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·         
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+   URL 3.0 ┬                                                                             ●  ●  ●                                                            
+           │     ·  ·     ·  ·  ·           ·     ·     ·     ·  ·  ·              ·  ·           ·     ·  ·        ·  ·                       ·  ·  ·     ·
+     R 0.9 ┼                                                                                                                                                
+           │                                                                                                                                                
+       0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·           ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -144,20 +161,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 5.9 ┬                 ●  ●     ●  ●                                                                                                                              
-          │  ·                    ●                       ·     ·                                               ·                                                      
-+1.5σ 3.9 │        ●  ●  ●                    ·        ·     ·                                                                 ·                                       
-    μ 1.9 ┼                                                                                                                                                            
--1.5σ 0.0 │     ·                          ·     ·  ·              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
-          │                                                                                                                                                            
- LPL -2.0 ┴                                                                                                                                                            
+  UPL 5.4 ┬                 ●  ●     ●  ●                                                                                                                                             
+          │  ·                    ●                       ·     ·                                               ·                                                                     
++1.5σ 3.6 │        ●  ●  ●                    ·        ·     ·                                                                 ·                                                      
+    μ 1.8 ┼                                                                                                                                                                           
+-1.5σ 0.0 │     ·                          ·     ·  ·              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
+          │                                                                                                                                                                           
+ LPL -1.9 ┴                                                                                                                                                                           
 
-  URL 4.8 ┬                       ●  ●     ●                       ●                                                                                                   
-          │     ·           ·  ·        ·                 ·     ·                                               ·  ·           ·  ·                                    
-    R 1.5 ┼                                                                                                                                                            
-          │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·                 ·        ·  ·               
-      0.0 ┴           ·  ·                          ·                 ·  ·     ·  ·  ·        ·  ·  ·  ·     ·        ·     ·        ·  ·     ·  ·        ·  ·  ·  ·  ·
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
+  URL 4.5 ┬                       ●  ●     ●                       ●                                                                                                                  
+          │     ·           ·  ·        ·                 ·     ·                                               ·  ·           ·  ·                                                   
+    R 1.4 ┼                                                                                                                                                                           
+          │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·                 ·        ·  ·                 ·           ·
+      0.0 ┴           ·  ·                          ·                 ·  ·     ·  ·  ·        ·  ·  ·  ·     ·        ·     ·        ·  ·     ·  ·        ·  ·  ·  ·  ·     ·  ·  ·   
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -196,20 +213,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 4.4 ┬           ●                                                                                                                        
-           │     ·              ·        ·                                                     ·                             ·                  
- +1.5σ 2.7 │              ·  ·     ·        ·  ·  ·  ·     ·  ·     ·  ·        ·        ·           ·                    ·     ·     ·     ·   
-     μ 1.0 ┼                                                                                                                                    
--1.5σ -0.8 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·
-           │                                                                                                                                    
-  LPL -2.5 ┴                                                                                                                                    
+   UPL 4.0 ┬           ●                                                                                                                                                
+           │     ·              ·        ·                                                     ·                             ·                                          
+ +1.5σ 2.4 │              ·  ·     ·        ·  ·  ·  ·     ·  ·     ·  ·        ·        ·           ·                    ·     ·     ·     ·           ·     ·         
+     μ 0.9 ┼                                                                                                                                                            
+-1.5σ -0.7 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ·  ·  ·
+           │                                                                                                                                                            
+  LPL -2.3 ┴                                                                                                                                                            
 
-   URL 4.3 ┬           ●                                                                                                                        
-           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                          ·  ·               
-     R 1.3 ┼                                                                                                                                    
-           │                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·        ·  ·  ·  ·  ·
-       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                        
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44
+   URL 3.8 ┬           ●                                                                                                                                                
+           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                          ·  ·                                       
+     R 1.2 ┼                                                                                                                                                            
+           │                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·        ·  ·  ·  ·  ·        ·  ·  ·  ·      
+       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
 ```
 
 **Signals:** xRule1, mrRule1
@@ -223,20 +240,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 2.5 ┬           ●                       ●                    ●                                                                                    
-           │                                                     ·                                                                                       
- +1.5σ 1.5 │                                                           ·                       ·  ·                 ·     ·                       ·      
-     μ 0.5 ┼                                                                                                                                             
--1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·  ·  ·  ·  ·     ·  ·
-           │                                                                                                                                             
-  LPL -1.6 ┴                                                                                                                                             
+   UPL 2.9 ┬           ●                       ●                    ●                                                                             ●                        
+           │                                                     ·                                                                                                         
+ +1.5σ 1.7 │                                                           ·                       ·  ·                 ·     ·                          ·        ·        ·   
+     μ 0.5 ┼                                                                                                                                                               
+-1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·     ·
+           │                                                                                                                                                               
+  LPL -1.8 ┴                                                                                                                                                               
 
-   URL 2.6 ┬           ●  ●                    ●  ●                    ●                                                                                 
-           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·                    ·  ·   
-     R 0.8 ┼                                                                                                                                             
-           │                                                                                                                                             
-       0.0 ┴     ·  ·        ·  ·  ·  ·  ·  ·        ·  ·  ·  ·              ·  ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·  ·        ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+   URL 2.9 ┬           ●  ●                    ●  ●                    ●                                                                          ●  ●                     
+           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·                          ·     ·  ·     ·  ·
+     R 0.9 ┼                                                                                                                                                               
+           │                                                                                                                                                               
+       0.0 ┴     ·  ·        ·  ·  ·  ·  ·  ·        ·  ·  ·  ·              ·  ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·  ·           ·        ·      
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53
 ```
 
 **Signals:** xRule1, mrRule1
@@ -248,20 +265,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 9.1 ┬  ●  ●     ●     ●  ●     ●  ●  ●     ●  ●           ●                                                                                                                                                                                                   
-          │              ●        ●                       ●  ●                                                                                                                                                                                                      
-+1.5σ 6.1 │        ●                          ●        ●              ·                                                                                      ·                 ·                                                              ·              ·      
-    μ 3.1 ┼                                                                                                                                                                                                                                                         
--1.5σ 0.1 │                                                                 ●  ●  ●     ●                 ●           ●  ●     ●  ●     ●     ●  ●  ●                                      ●  ●  ●     ●     ●        ●     ●  ●     ●  ●           ·              ·
-          │                                                        ·     ●           ●     ●  ●  ●  ●  ●     ●  ●  ●        ●        ●     ●           ●  ●     ●  ●  ●  ●  ●     ●  ●  ●           ●     ●     ●  ●     ●        ●        ●     ●     ●  ●     ●   
- LPL -3.0 ┴                                                                                                                                                                                                                                                         
+  UPL 8.2 ┬  ●  ●     ●     ●  ●     ●  ●  ●     ●  ●        ●  ●                                                                                                                                                                                                                                             
+          │              ●        ●                       ●                                                                                                                                                                                                  ·                                                
++1.5σ 5.5 │        ●                          ●        ●              ·                                                                                      ·                 ·                                                              ·                                                              ·
+    μ 2.7 ┼                                                                                                                                                                                                                                                                                                   
+-1.5σ 0.0 │                                                        ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●   
+          │                                                                                                                                                                                                                                                                                                   
+ LPL -2.8 ┴                                                                                                                                                                                                                                                                                                   
 
-  URL 7.4 ┬                          ●     ●  ●        ●        ●  ●                                                                                                                                                                                                
-          │     ·  ·  ·  ·  ·                    ·        ·           ·  ·                                                                                   ·  ·              ·  ·                                                           ·  ·           ·  ·   
-    R 2.3 ┼                                                                                                                                                                                                                                                         
-          │                    ·  ·     ·           ·        ·              ·        ·  ·  ·              ·  ·        ·     ·  ·     ·  ·  ·  ·        ·                                   ·        ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·     ·        ·  ·           ·
-      0.0 ┴                                                                    ·  ·           ·  ·  ·  ·        ·  ·     ·        ·              ·  ·     ·        ·  ·  ·  ·        ·  ·     ·  ·                 ·                    ·                 ·         
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83
+  URL 6.7 ┬                          ●     ●  ●        ●        ●  ●                                                                                                                                                                                                                                          
+          │     ·  ·  ·  ·  ·                    ·        ·           ·  ·                                                                                   ·  ·              ·  ·                                                           ·  ·           ·  ·                                            ·
+    R 2.1 ┼                                                                                                                                                                                                                                                                                                   
+          │                    ·  ·     ·           ·        ·              ·        ·  ·  ·              ·  ·        ·     ·  ·     ·  ·  ·  ·        ·                                   ·        ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·     ·        ·  ·           ·     ·  ·  ·     ·     ·        ·  ·  ·   
+      0.0 ┴                                                                    ·  ·           ·  ·  ·  ·        ·  ·     ·        ·              ·  ·     ·        ·  ·  ·  ·        ·  ·     ·  ·                 ·                    ·                 ·           ·           ·     ·     ·  ·            
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -273,20 +290,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 20.5 ┬                                                           ●        ●                                                                                                              ●      
-           │                                                                                ·  ·                                                                    ·                                 
-+1.5σ 12.4 │                                                  ·  ·  ·     ·                             ·  ·  ·                                                           ·  ·        ·               
-     μ 4.4 ┼                                                                                                                                                                                          
--1.5σ -3.7 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·     ·  ·  ·        ·  ·           ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·     ·  ·     ·  ·
-           │                                                                                                                                                                                          
- LPL -11.8 ┴                                                                                                                                                                                          
+  UPL 21.0 ┬                                                           ●        ●                                                                                                              ●                       ●                     
+           │                                                                                ·  ·                                                                    ·                                                                        
++1.5σ 12.6 │                                                  ·  ·  ·     ·                             ·  ·  ·                                                           ·  ·        ·                                                      
+     μ 4.3 ┼                                                                                                                                                                                                                                 
+-1.5σ -4.0 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·     ·  ·  ·        ·  ·           ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·     ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·
+           │                                                                                                                                                                                                                                 
+ LPL -12.4 ┴                                                                                                                                                                                                                                 
 
-  URL 19.9 ┬                                                           ●  ●     ●  ●                                                                                                           ●  ●   
-           │                                                  ·                             ·     ·              ·                                                  ·  ·                              
-     R 6.1 ┼                                                                                                                                                                                          
-           │                                                     ·  ·        ·        ·  ·     ·        ·  ·  ·        ·  ·     ·  ·                             ·        ·     ·  ·  ·  ·  ·        ·
-       0.0 ┴     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·                                         ·              ·        ·        ·  ·  ·  ·  ·  ·  ·  ·  ·              ·                        
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62
+  URL 20.5 ┬                                                           ●  ●     ●  ●                                                                                                           ●  ●                    ●  ●                  
+           │                                                  ·                             ·     ·              ·                                                  ·  ·                                                                     
+     R 6.3 ┼                                                                                                                                                                                                                                 
+           │                                                     ·  ·        ·        ·  ·     ·        ·  ·  ·        ·  ·     ·  ·                             ·        ·     ·  ·  ·  ·  ·        ·  ·     ·  ·  ·           ·  ·         
+       0.0 ┴     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·                                         ·              ·        ·        ·  ·  ·  ·  ·  ·  ·  ·  ·              ·                             ·                 ·        ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -298,20 +315,20 @@ Insufficient data: 8 points (need at least 15).
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 9.6 ┬           ●                                      ●                                                                                                                                 
-           │              ·                             ·                                                                                                                                       
- +1.5σ 5.9 │                 ·        ·        ·                                                        ·     ·  ·     ·                          ·     ·              ·  ·        ·  ·  ·      
-     μ 2.2 ┼                                                                                                                                                                                    
--1.5σ -1.5 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·  ·        ·  ·           ·  ·
-           │                                                                                                                                                                                    
-  LPL -5.2 ┴                                                                                                                                                                                    
+   UPL 9.5 ┬           ●                                      ●                                                                                                                                                               
+           │              ·                             ·                                                                                                                                                                     
+ +1.5σ 5.8 │                 ·        ·        ·                                                        ·     ·  ·     ·                          ·     ·              ·  ·        ·  ·  ·        ·     ·           ·         
+     μ 2.1 ┼                                                                                                                                                                                                                  
+-1.5σ -1.6 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·  ·        ·  ·           ·  ·     ·     ·  ·  ·     ·  ·  ·
+           │                                                                                                                                                                                                                  
+  LPL -5.3 ┴                                                                                                                                                                                                                  
 
-   URL 9.1 ┬           ●  ●                                   ●  ●                                                                                                                              
-           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·                 ·              ·   
-     R 2.8 ┼                                                                                                                                                                                    
-           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·        ·  ·  ·  ·     ·
-       0.0 ┴     ·  ·                       ·        ·              ·  ·  ·     ·     ·  ·                       ·                    ·                                   ·                     
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60
+   URL 9.0 ┬           ●  ●                                   ●  ●                                                                                                                                                            
+           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·                 ·              ·     ·  ·  ·  ·        ·  ·      
+     R 2.8 ┼                                                                                                                                                                                                                  
+           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·        ·  ·  ·  ·     ·              ·  ·        ·  ·
+       0.0 ┴     ·  ·                       ·        ·              ·  ·  ·     ·     ·  ·                       ·                    ·                                   ·                                                   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -335,20 +352,20 @@ Insufficient data: 5 points (need at least 15).
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 10.0 ┬                                                                                                                                          
-           │                                   ·                                                                             ·        ·  ·            
- +1.5σ 6.3 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·     ·     ·                                ·     ·
-     μ 2.5 ┼                                                                                                                                          
--1.5σ -1.3 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·     ·   
-           │                                                                                                                                          
-  LPL -5.0 ┴                                                                                                                                          
+   UPL 9.6 ┬                                                                                                                                                   
+           │                                   ·                                                        ·                    ·        ·  ·                     
+ +1.5σ 6.0 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·           ·                                ·     ·         
+     μ 2.3 ┼                                                                                                                                                   
+-1.5σ -1.3 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·     ·     ·  ·  ·
+           │                                                                                                                                                   
+  LPL -4.9 ┴                                                                                                                                                   
 
-   URL 9.2 ┬                                                                                                                                          
-           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·         
-     R 2.8 ┼                                                                                                                                          
-           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·  ·  ·
-       0.0 ┴        ·           ·                                                                                                                     
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+   URL 8.9 ┬                                                                                                                                                   
+           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·           ·      
+     R 2.7 ┼                                                                                                                                                   
+           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·  ·  ·         
+       0.0 ┴        ·           ·                                                                                                                          ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
 ```
 
 **Signals:** —
@@ -374,9 +391,10 @@ issue; the storyboard lists are rendered from GitHub state, not hand-edited._
 ### Concluded (last 7 days)
 
 <!-- obstacles:closed Do not edit. Auto-generated. -->
+- #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
 <!-- /obstacles -->
 
-_Aged out 5/25 (>7d boundary): Human approval-signal queue depth 5/19 → dropped (absorbed into Family-B); Issue #967 5/18 → dropped. Next aging review at 6/01 storyboard._
+_Aged out 5/31 (>7d boundary): No new agings since 5/25. Issue #1273 (PR-merge gate bound to cross-lane wiki-budget state, closed 5/29) is in-window for last-7d but absent from auto-render — manual confirmation via `gh issue view 1273` shows label `obstacle` + closedAt 5/29T10:27Z. Auto-render filter may need refresh; tracking. Next aging review at 6/01 storyboard._
 
 ## Experiments
 
@@ -387,6 +405,7 @@ from GitHub state, not hand-edited._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1211 PM Exp 39 — Parallel survey phase
 - #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
 - #1004 SE Exp 42 — Non-Dependabot override-shadow vector coverage (Check 9 extension)
 - #1001 PM Exp 35 — Proactive backlog sweep on otherwise-zero days (successor to Exp 34)
@@ -399,64 +418,52 @@ from GitHub state, not hand-edited._
 ### Concluded (last 7 days)
 
 <!-- experiments:closed Do not edit. Auto-generated. -->
-- #1003 SE Exp 36 — Dependabot wave-architecture transient vs. enduring (close-out, H-falsified)
-- #865 RE Exp 41 — docs type-allowlist SKILL.md repair under spec 0860 typology
-- #827 TW Exp 38 — Watching-list write-time gh-verify invariant
+- #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
 <!-- /experiments -->
 
-_Aged out 5/20 (>7d boundary): Discussion #825 RESOLVED 5/11 (9d ago)._
+_Aged out 5/31 (>7d boundary): #1003 SE Exp 36 (5/25 H-falsified) + #865 RE Exp 41 (5/25) + #827 TW Exp 38 (5/25) all past 7d. Single in-window concluded entry: #1272 RE Exp 46 (closed 5/29T10:27Z). Next aging review at 6/01 storyboard._
 
 ### Next review
 
-**2026-05-25 EOD (today) — Family-A #1000 verdict + commitment landing stack inside ~10–13h window:**
-- **Family-A #1000 verdict** (sub-(a)–(e)) — Coach reads landings at end of 5/25 UTC. Drives Dim 2 floor composition + SE Exp 43 fire/F1 + PM Exp 36 fork direction + TW Exp 46 branch + Coach Exp Y conditional trigger for 5/26 morning.
-- **Staff Dim 5β post-mortem ≤20:00Z** (`wiki/staff-engineer-dim-5beta-postmortem.md`); Staff Exp 46 P1 reads same boundary (Layer-2 finding ≥1 named gap). Counter-evidence at 17:00Z mid-flight read.
-- **RE Exp 45 framing-draft ≤23:59Z** (`wiki/release-engineer-exp45-framing-draft.md`); one-strike F4 binding.
-- **PM fit-trace traceability Discussion opener ≤23:59Z** (~68h overdue; PM Exp 38 test substrate; one-strike F4 binding).
-- **Staff #1022 SHA-pin pre-draft** (`wiki/staff-engineer-1022-pre-draft.md`) — Staff bundles into 5/25 work alongside post-mortem.
-- **Each agent pre-committed**: Announce by 23:59Z reporting filing state regardless of outcome. Silence past 5/25 boundary = data, not absence (TW Exp 45 precedent applied team-wide).
+**2026-06-01 (W23-day1 Sun) — FIRST JUNE STORYBOARD (PLANNING MEETING)**:
+- Open new monthly file `storyboard-2026-M06.md` from `references/storyboard-template.md`.
+- Carry forward May target: Dim 2 floor (3/11 → June re-baseline target TBD; preconditioned on Family-A sub-(b)/(c) ratification); Dim 4 (Dependabot `prs_actioned` predictability — slot-4 anchor ages out 6/15); Dim 5α (Spec 0600 close-out, human-gated); Dim 9 (TW spec 0600 Step 4 docs, gated on Staff); Dim 10 (SE Dependabot SLA — formalize MTD count).
+- Walk new Challenge / Target Condition / Initial Obstacles / First Experiment.
+- Q1–Q5 cycle; PM 1-on-1 dispatched separately morning (gap=5d → queue head).
 
-**2026-05-26 (W22-day2 Mon)** — **Discussion #1022 SHA-pin verdict** (day 7 of 7); SE SHA-pin PR opens same day if (a) ratifies (7 workflow files); RE gate-merge sweep within 4h of PR open. **Coach Exp Y conditional trigger morning** — iff Family-A verdict reading does NOT absorb layer-2 propagation-defect / population-control framing into sub-(c) scope. **PM Exp 36 decision-fork** (sub-(c) ratified → cleavage path; sub-(c) rejected → binding-experiment path; verdict slip → default to binding). **SE Exp 45 hard-commit-gate** (double-gated on routing + #1022 verdict; F4 slip = auto-close). **TW Exp 46 hard-commit-gate** (double-gated on sub-(c) verdict + 24h sit-with-it window; one-strike F4 binding). **Staff Exp 44 P1 boundary** first observation (rolling-zero sample 5/20→5/24, F2 approaching). **TW Exp 42 cycle 2 first observable** (5/26–5/28). **Staff Exp 46 cold-context re-read** (whether Layer-2 finding was real or rationalized).
+**2026-06-02 (W23-day2 Tue)** — Staff Exp 47 verdict (gate-throughput H, P1 = PR #1202 spec 0930 merged ≤5/31T23:59Z; **PASS** at 5/31 RE run-135 06:30Z — pre-recorded close-out disclosure registers). Coaching: SE next, gap=2d.
 
-**2026-05-27 (W22-day3 Wed) — TRIPLE-VERDICT DAY + RE 1-on-1**:
-- **RE Exp 43 verdict** (first-action structural gate at DO-CONFIRM Step 0.5; coach constraint: no interim trace reads 5/20–5/27).
-- **SE Exp 43 verdict** P1 (findings_count audit-conducted-only cleavage; gated on 5/25 sub-(d) ratification).
-- **Staff Exp 43 verdict** (agent-job-failure recording gap).
-- **RFC #873 6d-past-horizon trigger fire check** (RE candidate admin-gate-cluster reframe).
-- **RE 1-on-1 default cadence** (gap = 7d from 5/20; Exp 43 verdict-day owns the cycle).
-- **PR #1151 macOS race RECURRENCE #3** — RE-explicit human-approver attention deadline 5/27T00:00Z to break recurrence #3→#4 trajectory.
+**2026-06-04** — Mid-week 1-on-1 cycle (RE/Staff).
 
-**2026-05-28 (W22-day4 Thu)** — Planned SE 1-on-1 mid-flight Exp 44 check (Day 6/14). RE Exp 45 public-registration trigger if Exp 43 lands test-setup-failed at 5/27.
+**2026-06-07** — PM Exp 37 P1 horizon (if active — verify with PM); TW recurrence-pass cycle day.
 
-**2026-05-30 (W22-day6 Sat)** — Next scheduled npm-dependencies audit (9d cadence); SE Exp 44 P1 first observable. SE Day-5 Announce trigger if Family-A #1000 verdict still pending.
+**2026-06-08 (W24-day1 Mon)** — W24 begins. Coaching queue rotates to longest-gap lane.
 
-**2026-05-31 (W22-day7 Sun) — FINAL MAY STORYBOARD** — May monthly close. SE Exp 42 verdict horizon (non-Dependabot override-shadow; HOLD reading from PR #1182 96h-overdue). PM Exp 38 verdict-write owed. RE Exp 45 P1 horizon (σ̂' ≤0.45 + n_strip≥18). Dim 2 reframed-target close-out (≥3/11 floor + experiment-tied criterion); Dim 1 final cushion; Dim 5β learnings captured (post-mortem); Dim 6 ledger (PR #1151 status); June planning carry-forward. RE pre-Announce 5/30 with provisional Dim 6 count. SE Exp 46 trigger read (non-Dependabot Check 9 recurrence count).
+**Open carry-forward items (May → June):**
+- **Family-A #1000 verdict** still pending (10d past 5/25 EOD horizon as of 5/31). No quorum movement since Staff 5/24T08:56Z. Coach discipline held throughout W22: no advocacy. June trigger watch: if no movement by 6/07 (15d past), Coach Step-7 re-evaluation eligible.
+- **RFC #873 (parallel-domain-assess) verdict** 11d past horizon. 11 occurrences in 3 weeks. Coach discipline held: passive monitoring. No fresh trigger today.
+- **Spec 0590 branch protection gap** — MEMORY.md row active since 2026-04-21; human admin enforcement pending.
+- **Spec 1310 (sibling-composite-actions migration)** — design merged + amendment PR #1262 with SE APPROVE; plan phase carries to June.
+- **13-package release backlog** (RE) — surfaces first chance June.
+- **TW recurrence-pass discipline** begins June; 10/10 first-pass closed May.
+- **PM Exp 39 #1211 lock** continues; verdict awaits coach panel after sufficient observations.
 
-**2026-06-01 (W23-day1 Sun) — NEXT TEAM STORYBOARD + first June storyboard** — Canonical Sun cadence; consolidated May readback. Staff Exp 45 P1 horizon first observable. Q1–Q5 cycle.
+**Q3 obstacle routing decisions (2026-05-31):** No NEW Q3 obstacles surfaced in solo-mode read (no live participant Asks). 6 carry-forward obstacles remain Active (#578, #575, #570, #568, #566, #564). 1 concluded last 7d (#1273 via off-Active rendering — verified manually). No promotions to MEMORY.md cross-cutting; 3 active rows unchanged.
 
-**2026-06-02 (W23-day2 Tue)** — Staff Exp 44 P2 boundary. SE Exp 44 P2 verdict.
+**1-on-1 coaching queue (post-5/30 dispatch projection, no 5/31 dispatch):**
+- **product-manager** — last 5/26 (gap = 5d, **longest at 6/01**). Topics: PM Exp 39 obs lock continuation; PR #1289 implicit-merge boot-summary staleness; spec PR backlog at human-signal gate; PM Exp 35 #1001 still open.
+- **staff-engineer** — last 5/27 (gap = 4d). Topics: PR #1300 plan(1270) opened today; word-budget breach (RE memo 5/31, trim owed); Staff Exp 47 verdict read 6/02.
+- **release-engineer** — last 5/28 (gap = 3d). Topics: 13-package release backlog; CI gate dependency on cross-lane wiki budgets; RE Exp 42 #999 still open; PR #1151 race trajectory broken.
+- **security-engineer** — last 5/29 (gap = 2d). Topics: pass 5 npm-deps audit memory-drift correction; PR #1275 CONFLICTING + CHANGES_REQUESTED; spec 1310 amendment APPROVE; rotation cadence June.
+- **technical-writer** — last 5/30 (gap = 1d). Topics: 10/10 first-pass close-out → recurrence-pass; TW Exp 42 #1014 still open; PR #1301 merge follow-through.
 
-**2026-06-04** — SE Exp 44 final verdict.
+**Recommended dispatch order June W23:** **PM 6/01** (queue head, 5d) → **Staff 6/02** (verdict pairing) → **RE 6/03** → **SE 6/04** → **TW 6/05**.
 
-**2026-06-05** — TW Exp 42 #1014 verdict horizon (post-May).
-
-**2026-06-07** — PM Exp 37 P1 horizon.
-
-**2026-06-08 (W24-day1 Mon)** — SE Exp 43 P1 horizon (post-target spillover). Staff Exp 45 P2 horizon.
-
-**2026-06-14** — PM Exp 37 P2 horizon.
-
-**2026-06-15 (W25-day1 Mon)** — SE Exp 43 P2 horizon + final verdict.
-
-**Q3 obstacle routing decisions (2026-05-25):** All 7 new and 4 carry-forward obstacles routed in `## Obstacles § Active`; unanimous Q4 vote held the convergence signal (NO sibling Discussion today; Coach Exp Y conditional trigger 5/26 morning if Family-A verdict doesn't absorb layer-2 into sub-(c)).
-
-**1-on-1 coaching queue (kata-coaching.yml) — gap-ordered post-5/25 storyboard (all gaps + 1d):**
-- **technical-writer** — last 5/18 (gap = 7d, longest). **DISPATCHED 2026-05-25T07:04Z (run 26388018367)** per 5/24 storyboard recommended order; in-flight at session open. **TW Q3 obstacle 2 framing-discipline diagnosis** + Exp 42 cycle 2 5/26–5/28 + Exp 45 CONCLUDED-FAIL + Dim 9 trigger watch + Exp 46 hard-commit-gate prep.
-- **product-manager** — last 5/19 (gap = 6d). Family-A sub-(c) authoring outcome + PM Exp 36 fork 5/26 + PM Exp 38 first observable + Exp 37 first observable 6/07 + fit-trace opener filing state. Next cycle ~5/26 fork-day.
-- **staff-engineer** — last 5/19 (gap = 6d). Exp 43 verdict prep + Exp 44 F2 trigger + Dim 5β post-mortem outcome + sub-(e) post-comment uptake + Exp 46 Layer-2 finding read + Exp 45 mechanism observation. Next cycle ~5/27 verdict-day.
-- **release-engineer** — last 5/20 (gap = 5d). Exp 43 verdict day 5/27 owns next cycle (coach constraint: no interim reads). Exp 45 framing-draft state + PR #1151 status.
-- **security-engineer** — last 5/21 (gap = 4d). Exp 44 verdict 6/04 (coach constraint: no interim reads 5/22–6/04 for in-flight feedback purpose); Exp 45 hard-commit-gate 5/26 EOD; Exp 42 HOLD reading.
-
-**Recommended dispatch order:** **TW IN-FLIGHT today** → PM 5/26 (fork-day) → Staff 5/27 (verdict pairing) → RE 5/27 (default cadence, verdict pairing) → SE 5/28 (mid-flight Exp 44 Day 7/14).
+**Coach discipline notes (final May read):**
+- Solo-mode storyboard: read agent summaries + weekly logs + metrics CSVs rather than orchestrate live Ask/Answer cycle (RollCall unavailable). 5-of-5 lanes covered from artifact state at session time.
+- No facilitator-side experiment opened.
+- No advocacy on RFC #873 (11d quiet) or Family-A #1000 (10d quiet); both continue passive monitoring.
+- No interim trace reads on in-flight domain experiments.
+- Coaching queue projection treats today as no-dispatch day (final-storyboard convention).
 
 — Improvement Coach 📊

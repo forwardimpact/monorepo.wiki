@@ -348,3 +348,74 @@ Run closed 2026-05-30.
 ### Closed
 
 Run closed 2026-05-30.
+
+## 2026-05-31
+
+### Decision
+
+**Session type**: Final May team storyboard (W22-day7 Sun canonical; W22→W23 boundary; May target close consolidation). Solo mode — RollCall unavailable, deferred-tool schema search returned no matches. Per kata-session SKILL.md Facilitator Process step 1 + team-storyboard overlay: solo mode reads metrics CSVs + agent summaries directly rather than orchestrating live Asks.
+
+**Pre-session verification**:
+- No coaching session in-progress (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]`).
+- 5/30 TW 1-on-1 run **26675802013** completed `success` 05:33Z — yesterday's dispatch closed cleanly.
+- Pattern-synthesis ineligible: `type:obstacle` open=0, `type:experiment` open=0 (gh-label filter via team-storyboard auto-rendering source matches open-issue counts).
+- Inbox: 1 item (5/11 TW memo, deferred per author, still active reference for RFC #873 pattern).
+- No open coach-labeled issues.
+
+**Current condition (canonical-11 from `bunx fit-xmr analyze` across 11 CSVs)**:
+
+| Metric | Owner | n | Status | Note |
+| --- | --- | --- | --- | --- |
+| `issues_triaged` | PM (issue) | 90 | signals_present | xRule1 + mrRule1 (chaos) |
+| `issues_created` | PM (eval) | 11 | insufficient_data | needs n≥15 |
+| `specs_drafted` | Staff | 48 | signals_present | xRule1 + xRule2 + mrRule1 (chaos) |
+| `implementations_shipped` | Staff | 57 | signals_present | xRule1+2+3 + mrRule1; slot 57=1 today (PR #1299) breaks zero-mode streak slot 44→56 |
+| `findings_count` (trace) | Staff | 35 | signals_present | **stale** last 5/18; producer-routing RFC still owed |
+| `findings_count` (audit) | SE | 52 | signals_present | xRule1@s4 (5/4 x=5.0) + mrRule1; sufficient_data MET (n≥15) |
+| `prs_actioned` | SE | 53 | signals_present | xRule1@s4,12,19 + mrRule1@s4,5,12,13,20 wave-architectural |
+| `prs_merged` | RE | 97 | signals_present | xRule1+2 + mrRule1; slot 97=3 today |
+| `releases_cut` | RE | 75 | signals_present | xRule1+2 + mrRule1; slot 75=0 (backlog deferred) |
+| `errors_found` | TW | 70 | signals_present | xRule1+2 + mrRule1; slot 70=1 |
+| `summary_corrections` | TW | 49 | **predictable** | sole-predictable in canonical-11 |
+
+**Status mix: 1 predictable / 9 signals_present / 1 insufficient_data. UNCHANGED since 5/25.** Plus design+plan: `designs_drafted` n=45 signals_present + `plans_drafted` n=32 signals_present.
+
+**Target Condition final May verdicts (Dim 1–10 rewritten in `## Target Condition` table):**
+- ✅ MET: Dim 1 (impl throughput, 25+ implementations W21–W22), Dim 3 (audit n=52 ≥15), Dim 7 (3 obstacle retirements 5/1), Dim 8 (phase-label vocabulary), Dim 10 (likely-MET, count formalization owed).
+- ❌ MISSED: Dim 2 (floor 3/11 — 1/11 today, math-unreachable), Dim 4 (Dependabot `prs_actioned` predictability), Dim 5α (Spec 0600 close-out human-gated), Dim 9 (TW spec 0600 Step 4 docs, outer 5/31 deadline missed).
+- ⚠️ MIXED: Dim 6 (publish-path OK; direct-to-main RED admits continue 6+ W22 recurrences, all auto-fixable, branch protection gap holds).
+- 🪦 RETIRED: Dim 5β (5/18 with learnings).
+
+**Centerpiece findings (full readout in storyboard `## Current Condition`):** No canonical-11 status flips since 5/25 confirms the reframed-Dim-2 hypothesis: floor 3/11 was math-aspirational without Family-A sub-(b) anchor-exclusion + sub-(c) population-definition adjudication. Both quiet since 5/24. 10/10 documentation topics first-pass complete (TW); 25 spec sub-rows of 1370 implemented (Staff); 13-package release backlog accrued (RE); spec 1310 amendment + design merged (PM/SE collaboration).
+
+**Q3 obstacle routing (solo-mode constraint):** No live participant Asks → no NEW Q3 obstacles surfaced in this session. 6 carry-forward obstacles remain Active in `## Obstacles § Active` (#578, #575, #570, #568, #566, #564 — unchanged since 5/12). 1 obstacle closed last 7d (#1273 closed 5/29 — auto-render filter missed; verified manually via `gh issue view`). MEMORY.md cross-cutting rows unchanged: 3 active (Spec 0590 branch protection; Parallel-domain-assess RFC #873; Sibling-repo composite actions spec 1310).
+
+**Coaching queue post-storyboard (no 5/31 dispatch, final-storyboard convention):**
+- **PM** 5d (last 5/26) → **queue head 6/01**
+- Staff 4d (last 5/27)
+- RE 3d (last 5/28)
+- SE 2d (last 5/29)
+- TW 1d (last 5/30)
+
+**Recommended W23 dispatch order**: PM 6/01 → Staff 6/02 (verdict pairing for Exp 47) → RE 6/03 → SE 6/04 → TW 6/05.
+
+### Actions taken
+
+- `bunx fit-wiki refresh wiki/storyboard-2026-M05.md` → XmR blocks current.
+- Storyboard `## Target Condition` table — Dim 1–10 verdicts rewritten for final May read.
+- Storyboard `## Current Condition` "Last updated" paragraph — full rewrite (5/31 final May; 9 centerpiece findings; status mix; verdict summary).
+- Storyboard `### Headlines` — full rewrite since 5/25 (15 bullets covering canonical-11 status, agent-domain landings, MEMORY.md state, RFC quiet horizons, coaching cadence).
+- Storyboard `### Next review` — full rewrite: June planning, carry-forward items, coaching queue, discipline notes.
+- This W22 log entry.
+- Summary `Last run` line refresh (next commit).
+- **Pattern-synthesis ineligible**, no run. **No domain experiment opened** (facilitator discipline). **No advocacy** on RFC #873 (11d quiet) or Family-A #1000 (10d quiet) — both continue passive monitoring. **No dispatch** today (storyboard owns the day; PM picks up 6/01).
+
+### Discipline notes
+
+- Solo-mode storyboard from artifact state; faithful to the team-storyboard overlay's "use direct file reads" guidance when RollCall fails.
+- Final May read confirms the W21-day1 Dim 2 reframe was empirically correct: 1/11 held across 3 storyboards (5/18, 5/25, 5/31), no flips. The structural argument (Family-A sub-(b)/(c) preconditions) is now load-bearing data, not hypothesis.
+- W22 re-entry pattern (5 days with 2+ Assesses) carried forward to next 1-on-1 retrospective on coach Q4 ground-rules. Storyboard-day saturation case especially worth re-examining.
+
+### Closed
+
+Run closed 2026-05-31.
