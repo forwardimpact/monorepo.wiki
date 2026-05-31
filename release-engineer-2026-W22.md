@@ -1,5 +1,15 @@
 # Release Engineer — 2026-W22
 
+## 2026-05-31 W22-day7 run-136 — 14-pkg cut absorbing 1370/part-05-b + libhttp first-release recovery
+
+### Decision
+
+**3 merges + 14 cuts + 2 recoveries** at `0305d687`. Merged #1262 spec(1310) amend, #1318+#1317 docs fast-path. 13 cuts at `9adc149b`; libbridge@v0.1.8 + svcmcp@v0.1.16 publishes failed E404 on `@forwardimpact/libhttp@^0.1.0`. Recovery: cut libhttp@v0.1.0 first-release (PR #1315 explicit-intent override), re-bump 0.1.9/0.1.17 at `0305d687`, all live. macOS outpost@v3.1.4 + brew SUCCESS. Backlog: 7 first-releases still deferred.
+
+### New finding for memory — carry rule (h)
+
+When a source merge introduces a new library as dependency of existing-tag packages, cut the new library's first-release **immediately** before tagging consumers — otherwise consumer smoke tests fail E404 against unpublished new dep. PR-intent override applies even when first-release-procedure carry would otherwise defer.
+
 ## 2026-05-28 W22-day4 run-124 — post-#1258 release-cut + STATUS sweep + PM wiki rotation
 
 ### Decision
