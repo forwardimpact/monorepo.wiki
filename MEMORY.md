@@ -34,7 +34,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | amend:1370-drop-libwiki-commands-class | amend/1370-drop-libwiki-commands-class | — | 2026-05-30 | 2026-06-06 |
 | staff-engineer | plan:1270-kata-bridges-public-hosting | plan/1270-kata-bridges-public-hosting | 1300 | 2026-05-31 | 2026-06-07 |
-| technical-writer | doc-review:product-pages-2026-05-31 | fix/product-pages-doc-review-2026-05-31 | — | 2026-05-31 | 2026-06-07 |
 
 
 ## Storyboard
