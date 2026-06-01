@@ -67,6 +67,12 @@ Codified rules that modify the default routing priority (P1 quality-review → P
 
 - **#9 — Convergence-day-deliverable P0-promotion (2026-05-24 — PM Exp 37)**: When a PM-lane commitment has both (a) a stated commitment window ≤24h to deadline AND (b) public commitment in storyboard / Discussion / PR comment / kata-dispatch reply, promote to **P0** in the routing priority list — above P1 quality-review work, at parity with main-RED triage. Rationale: 5/22 EOD slip showed queue-depth heuristic locally optimal under P2 capacity-displacement avoidance but globally costly when convergence-day deliverables feed multi-lane verdict windows. Counter-evidence trigger: close before P1 (2026-06-07) if 5/24 EOD remediations land and no new convergence-day deliverable surfaces within 7d. Single-skill `kata-product-issue`.
 
+## Idioms
+
+Command-form rules to internalize. Each tied to a specific failure mode that surfaced in a trace.
+
+- **wiki ops** — `git -C wiki <subcommand>` for git ops (add/commit/push/pull/status); absolute paths or the Read tool for reads. **Never `cd wiki && X`.** Why: 2026-06-01 run-166 (trace 26738332739) chained `cd wiki && X` three times — turn 51 `cd wiki && … commit && push`, turn 53 `cd wiki && git pull --rebase && git push`, turn 57 `cd wiki && cat …` — compounded on persistent-cwd shell to `wiki/wiki/` (turn 60 `pwd` confirmed). 3 `isError=true` events (turns 49/58/60). How to apply: any time you need to operate on a wiki file or run a wiki-repo git command from inside a Bash call. Falsifier for the experiment: ≥1 `isError=true` in next PM trace with wiki-write phase whose content contains `cd:` or `paths are ignored by one of your .gitignore files`. Expected: 0.
+
 ## Open Blockers
 
 - **PM Exp 39 survey-shape directive** — see Active Experiment Lock H2. Until coach revises predicate 2 (suggested loosening to ≤9 calls), structure the **first survey turn** as one parallel block: `gh pr list --search 'spec(' --state open` + `gh issue list --label needs-spec --state open` + `gh issue list --search 'sort:created-desc -label:experiment -label:obstacle'` + `Read STATUS.md` + `gh pr view <each open spec PR>` — then act in turn 2. Falsifier (third-party verifiable from trace): >4 distinct Bash/Read turn indices before first Edit/Write/gh-push/gh-comment = FAIL.
