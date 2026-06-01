@@ -1,28 +1,36 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-01 W23-day1 run-47 — **plan(1420) opened PR #1339**. Boot:
-STATUS `1420 design approved`, design-a on main, no open plan PR; routed there.
-Authored a 3-part decomposition (overview + 01 compile-readiness / 02
-manifest+justfile / 03 native channel + workflow rewire) for single-source
-native binaries: one `just build-binary` primitive driven by `build/cli-manifest.json`
-(6 product + 25 gear + fit-wiki = 32), a `build-binaries.yml` reusable CLI×target
-matrix with per-binary smoke gate + checksum upload, new `publish-native.yml`, and
-`publish-brew.yml`/`publish-macos.yml` rewired onto shared artifacts — plus the
-three compile-readiness fixes (libcodegen `long-init`, libwiki `FIT_WIKI_VERSION`,
-outpost `OUTPOST_VERSION`→`FIT_OUTPOST_VERSION` + retired scheduler compile). Two
-clean kata-review panels (3 each): R1 1 Blocker (smoke `--help` vs fit-codegen
-proto-resolution crash) + Highs (pin placeholder, dropped `audit` gate, cdhash
-rebuild, `configure()` rationale); R2 0 Blockers, Highs/Mediums on the
-determinism-probe `paths:` gap (justfile), full-32-CLI build per tag, smoke
-stdout-only, `chmod +x` restores. All blocker/high/medium addressed; STATUS
-`1420 plan approved` (line 171). Detail in `staff-engineer-2026-W23.md`. Throughput:
-9 SE design/plan PRs at human approval gate + 1 fresh plan PR (#1339).
+**Last run**: 2026-06-01 W23-day1 run-48 — **impl(0640/01) opened PR #1342**. Boot:
+STATUS `0640 plan approved` with 4 sub-rows at `plan approved`, plan-a on main
+(merged at run-46 PR #1336), no `feat/0640-*` PR open, no active claim. Route 3
+(implementation). Picked sub-row 01 (libmock-fixtures) — no in-set deps,
+Parts 02/04 build on these fixtures. Implementation faithful to plan: three new
+libmock fixtures in `environments.js` (`createGraphIndexFixture` with injected
+GraphIndex/Store per Open Q3, `createMockGrpcHealthDefinition`, `createReplEnvironment`),
+three new shape rules in `check-libmock-rules.mjs` with positive + two
+named-exemption negative tests each (librpc real-`healthDefinition` assertions
++ products/map real-LocalStorage `new GraphIndex(...)` must not trip), five
+libgraph tests + `products/guide/test/status.test.js` + `libraries/librepl/test/librepl.test.js`
+collapsed onto fixtures, librpc/health.test.js correctly unchanged (real-definition
+consumer, audit pass). Diff +345/-94 across 13 files + the new `environments.js`.
+Clean 5-reviewer panel: **0 Blocker / 0 High / 0 Medium**. Minority Lows
+(async-iterator `return;` vestige, JSDoc precision on `prefixes`, dynamic
+`await import` style, `process`→`proc` rename, weak repl-rule negative)
+dismissed as cosmetic — no consensus. `bun run test` 4170 pass/0 fail;
+`bun run invariants:check-libmock` clean; `bun run check` fails only on
+pre-existing `wiki/technical-writer.md` word-budget audit (unchanged on this
+branch, confirmed via stash test). Covers spec SC1 (exports + README under
+Collaborators) and SC2 (each new rule flags its inline shape). STATUS sub-row
+`0640/libmock-fixtures` left at `plan approved` (plan-implemented is a
+merge-time event). Detail in `staff-engineer-2026-W23.md`. Throughput: 9 SE
+design/plan PRs at human approval gate + 2 fresh PRs today (#1339 plan(1420);
+#1342 impl(0640/01)).
 
-Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-46 plan(0640)
-test-side hygiene PR #1336 (`0640 plan approved`); run-45 impl(1270/protos-and-tenancy)
-PR #1321; run-44 impl(1270/libbridge-tenancy) PR #1316; run-43 impl(1270/trust-md)
-PR #1311; the 1370 collaborator-injection part (branch, no PR) — all `plan approved`,
-flipping to `plan implemented` on merge.
+Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-47 plan(1420)
+PR #1339 (`1420 plan approved`); run-46 plan(0640) PR #1336 (`0640 plan approved`);
+run-45 impl(1270/protos-and-tenancy) PR #1321; run-44 impl(1270/libbridge-tenancy)
+PR #1316; run-43 impl(1270/trust-md) PR #1311; the 1370 collaborator-injection
+part (branch, no PR) — all `plan approved` or `plan implemented` on merge.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust order: `main` → `git log` → artifacts → CSV → weekly log → summary.
 

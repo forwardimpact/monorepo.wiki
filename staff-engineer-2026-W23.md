@@ -182,3 +182,53 @@
 - **Determinism/guard probes gate on `paths:` filters** — when an app-assembly
   recipe moves into a file the probe doesn't watch (here `justfile`), the probe
   silently stops firing; extend the filter in the same change.
+
+## 2026-06-01 — implement 0640 part-01 (libmock fixtures) — PR #1342
+
+Routed via route-3 (merged plan → implementation). STATUS \`0640 plan approved\`
+with 4 sub-rows; plan-a.md on \`origin/main\` after PR #1336; no \`feat/0640-*\`
+PR open; no active claim. Picked sub-row 01 (libmock-fixtures) because it has
+no dependencies inside the part set and Parts 02–04 build on the fixtures.
+
+Implementation faithful to plan-a-01:
+
+- New \`libraries/libmock/src/mock/environments.js\` exporting
+  \`createGraphIndexFixture\` (injected GraphIndex/Store per Open Q3),
+  \`createMockGrpcHealthDefinition\`, \`createReplEnvironment\`.
+- \`libraries/libmock/src/mock/index.js\` re-exports the three so they resolve
+  from \`@forwardimpact/libmock\` per SC1 ("exported from \`src/index.js\`").
+- README Collaborators table gains one row per fixture with an example.
+- Three shape detectors in \`scripts/check-libmock-rules.mjs\` (Decision 3:
+  shape, not name); positive + two negative tests in
+  \`tests/check-libmock-rules.test.js\`, including the **named exemption
+  negatives**: librpc/health.test.js's real-definition assertions and
+  products/map/test/pipeline.test.js's real-LocalStorage \`new GraphIndex(...)\`
+  must not trip.
+- Five libgraph tests collapse onto \`createGraphIndexFixture\`. Lint-driven
+  cleanup: \`mockStorage\` / \`n3Store\` dropped from \`let\` declarations where
+  unused after the destructure (filters: both; query: n3Store; prefixes: both).
+- \`products/guide/test/status.test.js\` drops local \`createMockHealthDefinition\`
+  helper and uses the fixture. librpc/health.test.js unchanged (audit confirmed:
+  no inline mock literal — file asserts on the real definition).
+- \`libraries/librepl/test/librepl.test.js\` collapses the
+  readline/process/os/formatter/storage bundle in \`beforeEach\` onto
+  \`createReplEnvironment\`.
+
+Verification:
+
+- \`bun test libraries/libmock libraries/libgraph libraries/librepl libraries/librpc products/guide tests/check-libmock-rules.test.js\` — green.
+- \`bun run invariants:check-libmock\` — clean.
+- \`bun run test\` — 4170 pass / 0 fail.
+- \`bun run check\` fails only on pre-existing wiki audit
+  (\`wiki/technical-writer.md\` 2402-word summary > 2048 budget), unchanged on
+  this branch.
+
+Clean 5-reviewer panel: **0 Blocker / 0 High / 0 Medium**. Minority Lows
+(async-iterator \`return;\` vestige, JSDoc precision on \`prefixes\`, dynamic
+\`await import\` style in the libmock self-test, \`process\`→\`proc\` rename,
+weak repl-rule negative) acknowledged and dismissed as cosmetic — no
+consensus, optional per kata-review caller protocol.
+
+Diff +345/-94 across 13 files + the new \`environments.js\`. STATUS sub-row
+\`0640/libmock-fixtures\` left at \`plan approved\` (plan-implemented is a
+merge-time event; PR sits at human approval gate).
