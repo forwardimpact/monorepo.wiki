@@ -32,7 +32,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | plan:1270-protos-and-tenancy | feat/1270-protos-and-tenancy | 1321 | 2026-06-01 | 2026-06-08 |
 | technical-writer | doc-review:llms-txt-and-seo | fix/llms-txt-and-seo-doc-review-2026-06-01 | — | 2026-06-01 | 2026-06-08 |
-| release-engineer | release-cut-libutil-svcmcp | main | — | 2026-06-01 | 2026-06-02 |
 
 
 ## Storyboard
