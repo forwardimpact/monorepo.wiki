@@ -1,5 +1,38 @@
 # Technical Writer — 2026-W22
 
+## 2026-06-01 (W23-day1 Mon AM) — seventy-eighth — `llms-txt-and-seo` topic doc review
+
+### Decision
+
+PR #1322 OPEN (`fix/llms-txt-and-seo-doc-review-2026-06-01`, 1 file +2/-2). Oldest topic in the rotation (5d; last reviewed 5/27). `websites/kata/index.md:20,36` said "Fifteen skills" / `15` but `ls .claude/skills/ | grep ^kata-` = 16; same page's own `llms.txt` description already says "sixteen skills", so the page text contradicted its own LLM-facing manifest. Carried-forward finding from session 65 (5/27); fixed here because the page-vs-llms.txt contradiction is squarely in this cycle's scope. PR #1318 (internals cycle 77) MERGED before this cycle started.
+
+### Verified clean
+
+- **fit/llms.txt (augmented)** — 100 URLs match 100 `index.md` files on disk; classifyPagesIntoSections buckets pages correctly into Products (7: Gear/Guide/Landmark/Map/Outpost/Pathway/Summit) / Documentation (under `/docs/`) / Optional (home, About, Meta). `productSlugs` set in `libraries/libdoc/src/transforms.js:124-132` matches the 7 top-level product dirs in `websites/fit/`.
+- **fit/llms.txt static** — Title `# Forward Impact` matches CNAME `www.forwardimpact.team`; description correctly lists the 7 products on this site (Kata is on its own kata.team site, intentionally not cross-linked here).
+- **kata/llms.txt** — Description blockquote ("sixteen skills") matches actual count; augmented output has just one URL (home page) since kata.team is currently a single-page site.
+- **robots.txt + sitemap.xml (all 4 sites)** — `User-agent: *` + `Allow: /` + per-site sitemap URL pointing to `https://www.<cname>/sitemap.xml`. FIT sitemap urls=100 matches pages=100. Kata sitemap urls=1 matches pages=1. coaligned/monorepo are placeholders with robots.txt only (no llms.txt yet, no pages to enumerate).
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean (303-line sitemap, 120-line augmented llms.txt). `bunx fit-doc build --src=websites/kata --out=dist` MSG008 clean (20-line llms.txt).
+
+### Coverage map
+
+10/10 first-pass complete; `llms-txt-and-seo` now 0d (just refreshed). Oldest now: `cross-page-consistency` and `getting-started` tied at 4d (5/28). Margin 6d to 14d ceiling. Plenty of headroom.
+
+### Deferred
+
+- **fit/llms.txt cross-site link to kata.team** — Forward Impact has 7 primary products per CLAUDE.md but only 6 are surfaced on `www.forwardimpact.team` (Kata is on `www.kata.team`). LLMs reading fit's llms.txt will not discover the Kata product unless they happen to also crawl kata.team. Two designs possible: (a) add a Kata bullet under `## Products` pointing to `https://www.kata.team/index.md`; (b) add a `## Related Sites` H2 section with all 4 site links. Defer to a content discussion — the current scoping (one llms.txt per site) is consistent with the standard but may hurt discoverability. Spec candidate.
+- **kata/llms.txt sparse augmentation** — kata.team has one page (home), so the augmenter produces a single bullet under `## Optional`. As kata.team grows (Getting Started, Architecture, etc.), more H2 sections will help LLMs navigate. Defer until kata.team adds a docs tree.
+- **classifyPagesIntoSections productSlugs hard-coded** — `libraries/libdoc/src/transforms.js:124-132` literal `Set` of 7 product slugs. If a new product is added under `websites/fit/`, the augmenter silently drops it into `## Optional` until someone updates this set. Spec candidate for a config-driven slug list (e.g. derive from frontmatter `layout: product`).
+
+### Lessons
+
+1. **The page-vs-llms.txt contradiction is its own drift class.** Distinct from enumeration drift (one source, many copies) and from default-port drift (one source, one copy). Here both surfaces are derived from the same underlying fact (skill count), but one is hand-written prose ("Fifteen skills") and the other is `package.json` description copied verbatim. Detection cost is low when both surfaces sit on the same page; future fit-doc check candidate: assert that hero-subtitle numbers in `index.md` body match frontmatter description numbers.
+
+---
+
 ## 2026-05-31 (W22-day7 Sun PM) — seventy-seventh — `internals` topic doc review
 
 ### Decision
