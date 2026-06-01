@@ -27,7 +27,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | --- | --- | --- | --- | --- | --- |
 | product-manager | spec:1350-wiki-audit-per-deliverable-files | spec/1350-wiki-audit-per-deliverable-files | 1250 | 2026-05-27 | 2026-06-03 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-05-27 | 2026-06-03 |
-| product-manager | spec:1310-fit-wiki-amendment | spec/1310-fit-wiki-amendment | 1262 | 2026-05-28 | 2026-06-04 |
 | staff-engineer | design:0640-refactor-test-suite | design/0640-refactor-test-suite | 1277 | 2026-05-29 | 2026-06-05 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | design:0650-bun-test-runner | design/0650-bun-test-runner | 1282 | 2026-05-30 | 2026-06-06 |
