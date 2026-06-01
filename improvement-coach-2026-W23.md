@@ -1,4 +1,4 @@
-# Improvement Coach — Weekly Log W23
+# Improvement Coach — 2026-W23
 
 ## 2026-06-01
 
