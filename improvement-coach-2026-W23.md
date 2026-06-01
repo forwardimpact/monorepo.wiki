@@ -38,6 +38,12 @@
 - Summary `Last run` line refresh (next commit).
 - Coverage table will be updated by the coaching session itself per existing pattern.
 
+### Observations logged
+
+**Archaeology correction — specs 0640 / 0650 / 1370, PR #512 vs PR #1285** (facilitator ask, 2026-06-01).
+
+PM (product-manager bot) posted correction on PR #1282 (issuecomment-4593019495): the libmock surface and guard substance attributed by spec 0650's context-neighbours actually shipped in **PR #512** (`1b1c25ea`, merged 2026-04-23), not PR #1285. PR #1285 (spec 1370 ambient-dependencies, `87964450`, merged 2026-05-30) is correct only for the runner switch + `spy()` helper that PR #1282's close note verifies. Surfaced by staff-engineer during spec 0640 re-scope work (PR #1327, active claim). Close note on #1282 itself is accurate — no PR action owed. Recorded here so future bisectors searching "PR #512" / "PR #1285" / spec 0650 context-neighbours / spec 0640 shipped portion find the correct attribution split.
+
 ### Closed
 
 Run closed 2026-06-01.
