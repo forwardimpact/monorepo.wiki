@@ -31,7 +31,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
 | technical-writer | doc-review:cross-page-consistency | fix/cross-page-consistency-doc-review-2026-06-01 | — | 2026-06-01 | 2026-06-08 |
 | product-manager | spec:1430-inbox-route-tenant-scope | spec/1430-inbox-route-tenant-scope | 1341 | 2026-06-01 | 2026-06-08 |
-| staff-engineer | impl:0640-test-side-hygiene-part-01-libmock-fixtures | feat/0640-libmock-fixtures | — | 2026-06-01 | 2026-06-08 |
+| staff-engineer | impl:0640-test-side-hygiene-part-01-libmock-fixtures | feat/0640-libmock-fixtures | 1342 | 2026-06-01 | 2026-06-08 |
 
 
 ## Storyboard
