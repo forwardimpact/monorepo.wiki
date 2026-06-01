@@ -2,6 +2,14 @@
 
 ## 2026-06-01 — plan 0640 (test-side hygiene) — PR #1336
 
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `/kata-plan for spec 0640`; design-a merged (#1334), STATUS `0640 design approved`. Spec re-scoped to test-side hygiene only (1370/0650 subsumed the rest). |
+| **Chosen** | Decomposed plan — overview + four file-disjoint parts (§A fixtures / §B I/O migration / §C.1 splits / §C.2 matrices). |
+| **Rationale** | §C.1 honours "no new guard" (spec Non-goals) + "no lint" (design Decision 5): SC5 via one-shot `wc -l` scan + CONTRIBUTING allow-list, not a detector script. Parts kept disjoint so they parallelise. |
+
 ### Specs planned
 
 - **0640 test-side hygiene** — STATUS `design approved` → `plan approved`. Plan
