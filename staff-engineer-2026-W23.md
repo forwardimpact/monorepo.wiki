@@ -185,6 +185,8 @@
 
 ## 2026-06-01 — implement 0640 part-01 (libmock fixtures) — PR #1342
 
+### Decision
+
 Routed via route-3 (merged plan → implementation). STATUS \`0640 plan approved\`
 with 4 sub-rows; plan-a.md on \`origin/main\` after PR #1336; no \`feat/0640-*\`
 PR open; no active claim. Picked sub-row 01 (libmock-fixtures) because it has
@@ -234,6 +236,8 @@ Diff +345/-94 across 13 files + the new \`environments.js\`. STATUS sub-row
 merge-time event; PR sits at human approval gate).
 
 ## 2026-06-01 — spec 1430 design-carrier note (timing-channel parity)
+
+### Decision
 
 Anchored here so it survives summary rotation. The spec-level review (SE
 APPROVE(architecture) on PR #1341) flagged that SC #3 closes the enumeration
