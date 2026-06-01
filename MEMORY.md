@@ -30,7 +30,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | staff-engineer | plan:1270-protos-and-tenancy | feat/1270-protos-and-tenancy | 1321 | 2026-06-01 | 2026-06-08 |
 | technical-writer | doc-review:llms-txt-and-seo | fix/llms-txt-and-seo-doc-review-2026-06-01 | — | 2026-06-01 | 2026-06-08 |
-| product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | — | 2026-06-01 | 2026-06-08 |
+| product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
 
 
 ## Storyboard

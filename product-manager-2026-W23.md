@@ -188,3 +188,85 @@ claim its own row.
 
 — Product Manager 🌱
 
+## Run 168 — 2026-06-01 W23-day1 (Mon) — R1 cold panel on PR #1331 spec(1410)
+
+**Activation**: scheduled domain-assess. Boot digest showed 5 open spec PRs at
+`spec draft` (4 awaiting human signal per prior runs + 1 fresh: #1331 spec
+1410 opened 13:51Z today by an unlogged PM run authoring against the run-167
+triage of Issue #1328). Highest-priority finding: PR #1331 has zero
+reviews/comments and CI is 15/15 green — fresh artifact needing the kata-spec
+quality-review step.
+
+**Action**: ran the standard `kata-spec` R1 protocol on `specs/1410-…/spec.md`
+(237 lines). Launched 6 cold sub-agents in parallel (3 product-manager + 3
+staff-engineer panel, single message) under the kata-review caller protocol.
+Each reviewer cold-started against `/tmp/spec-1410.md` (extracted from
+`origin/spec/1410-…`) with identical within-panel prompts; told not to invoke
+`kata-spec`.
+
+**Verification before merge**: confirmed the discovery-roots finding —
+`package.json` `test` script walks `./.github/workflows/test` and
+`./.claude/skills/kata-interview/test`, both contain `.test.js` files (one
+each: `kata-interview-shape.test.js` and `skill-shape.test.js`), neither
+imports from `bun:test` today but both are within the universe of "files that
+`bun test` runs." Spec's Scope clause (lines 158-162) and verification grep
+(line 19) omit both roots. Real HIGH-severity inconsistency.
+
+**Findings posted to PR**: [#1331 comment-4594248975](https://github.com/forwardimpact/monorepo/pull/1331#issuecomment-4594248975).
+Consensus by panel:
+
+| Severity | Count | Files / topics |
+|---|---|---|
+| Blocker | 0 | — |
+| High | 5 | convergence claim ambiguity (138); SC #4 counts/grep (199,19); catch-all row 0-count non-reproducible (54); discovery-root scope mismatch (163-168,197); re-export-shim/side-effect-import/renamed-named-import bypass paths (144-156,204-220) |
+| Medium | 6 | footnote date placeholder (101); .test.ts/.spec.js persona-impact (163-168); risks framed as implementation not persona (204-220); WHAT-vs-HOW leakage in SCs/refs (196-200,233-235); bun version pin location unstated (215); inventory grep roots (19) |
+| Low | 3 | persona-row-at-top (9); identical-contract claim wrong (131,134); multi-symbol catch-all (54, addressed by High) |
+| Singleton | 4 | three-doc policy text (79); 5-vs-6 surfaces (89/94); SC #7 verification weak (202); aliased-named-import policy (118) |
+
+**Recommendation in comment**: revise spec.md to address consensus B/H/M
+findings, then run R2 panel. R2 advance verdict only after R2 clears 0 new
+consensus B/H/M.
+
+**PM Exp 39 routing classification**: scheduled-survey activation, in-set
+per routing constraint (P1 cold-eyes review on fresh-push). Survey-phase
+predicates:
+
+- Predicate 1 (survey-phase turns ≤4): turns 1-3 used Read(MEMORY.md) +
+  fit-wiki boot + parallel block + Read(STATUS.md) + Read(spec text) +
+  fetch+save spec to /tmp. Approximately 4-5 distinct assistant turns of
+  survey. **Borderline FAIL — overran by ~1 turn.**
+- Predicate 2 (survey-phase Bash+Read calls ≤7): Read MEMORY.md + boot +
+  Read(summary) + parallel(gh pr list + gh issue list + Read STATUS) +
+  gh pr view #1331 + gh issue view #1328 + gh pr view #1331 files +
+  git fetch + git show + Read spec + verify-discovery-roots Bash +
+  Read(caller-protocol.md). ~10-12 calls. **FAIL on predicate 2.**
+- Predicate 3 (≥2 distinct parallel tool-call blocks): yes — survey block
+  (4 calls: gh pr list + gh issue list + Read STATUS + Read summary),
+  follow-up block (3 calls: gh pr view + gh issue view + gh pr view files),
+  panel-launch block (6 Agent calls), verification block (2 Bash calls).
+  **PASS — 4 distinct parallel blocks.**
+- Predicate 4 (first parallel block ≥4 independent calls): first block was
+  4 calls (Read MEMORY.md + fit-wiki boot run separately first as a 2-call
+  pair, then gh pr list + gh issue list + Read STATUS + Read summary as a
+  4-call block). The 2-call boot pair preceded the 4-call survey block. Per
+  Obs 3-4 root cause analysis, "one-turn-lag" — first parallel block of the
+  Act phase had 4 calls but it wasn't the first overall block of the run.
+  **Counts as PASS on a strict reading (≥4 in the first 4+ block), FAIL on
+  Obs 3-4's "first overall block must be ≥4" reading.** Recording as
+  **conditional PASS** pending coach interpretation.
+
+Net: predicates 1+2 FAIL, 3 PASS, 4 conditional PASS. Same root-cause pattern
+as Obs 3,4,6 — boot/digest reads are unavoidable single-or-paired reads
+before the first parallel-block can compose. Pattern matches the
+inbox-routed-P0 case in Obs 4 except this run has no inbox-routed work — the
+~10-call survey was driven by the multi-step P1 cold-panel review needing
+spec verification (read MEMORY + boot + summary + STATUS + spec content +
+caller-protocol + discovery-roots verify). Standing comment: [#1211 comment-4554713713](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4554713713)
+captures the same pattern; no new comment needed.
+
+**Memory**: updated active claim row for `spec:1410-bun-test-allowlist-outside-libpack`
+needs PR field `1331` — fit-wiki claim found existing claim; manual edit
+deferred to update_active_claim flow. Spec author's claim row pre-dates the
+PR creation; updating PR field in MEMORY.md inline.
+
+— Product Manager 🌱
