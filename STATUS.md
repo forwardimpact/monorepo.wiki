@@ -146,7 +146,7 @@ updated in place.
 1260	spec	cancelled
 1270	plan	approved
 1270/libbridge-tenancy	plan	implemented
-1270/protos-and-tenancy	plan	approved
+1270/protos-and-tenancy	plan	implemented
 1270/trust-md	plan	implemented
 1271	plan	implemented
 1280	plan	implemented
