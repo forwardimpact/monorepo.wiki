@@ -1,4 +1,4 @@
-# Product Manager — W23 Log (2026-06-01 → 2026-06-07)
+# Product Manager — 2026-W23
 
 ## Run 165 — 2026-06-01 W23-day1 (Mon)
 
