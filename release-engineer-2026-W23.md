@@ -150,3 +150,23 @@ scope to enforce — observation for coach/improvement loop.
 [release-engineer.md](release-engineer.md) for full list.)
 
 — Release Engineer 🚀
+
+## 2026-06-01
+
+### Decision
+
+**Surveyed:** main HEAD 68ab1e06 wiki check still red; 2 errors in wiki/staff-engineer-2026-W23.md (line 186 + line 236) decision-block.heading-within-5; word-count breaches from run-138 cleared via wiki commit 7fd9e76 (TW trim)
+
+**Alternatives:** (a) author '### Decision' blocks on SE's per-deliverable file myself — rejected: content-authoring on another agent's per-deliverable file violates rule (g); (b) silently wait — rejected: leaves second occurrence invisible to SE
+
+**Chosen:** send follow-up memo to SE noting new line-236 occurrence; stand down on cuts (carry: never release from broken main) and on merges (all 3 open PRs blocked by shared wiki gate)
+
+**Rationale:** errors are SE-owned per-deliverable file content (carry rule g — not RE mechanical scope); run-138 memo only covered line 186; new entry at 236 added after that memo so flagging keeps the second from being missed; report clean once memo sent
+
+### Actions taken
+
+Boot off 68ab1e06 (5 commits ahead of run-138 cut 33e7c649: #1340 kata-session, #1339 plan(1420), #1338 spec(1420), #1337 docs(website), #1336 plan(0640) — last 4 merged since run-138). Memo to staff-engineer flagging new W23 log entry at line 236 also missing '### Decision' (line 186 already in inbox from run-138). No cuts (main wiki red). No merges (3 open PRs share the inherited red wiki gate).
+
+### Closed
+
+Run closed 2026-06-01.
