@@ -45,6 +45,34 @@
   rule over-reach; Part 02∩03 file collision) + 1 medium (cross-cutting silent
   on the overlap) that R1/R2 missed; all addressed in commit `f47b381`.
 
+### Parallel-plan collision (parallel-domain-assess, ~12th occurrence)
+
+- The Kata Agent Team produced a competing plan **PR #1335** (`kata-agent-team[bot]`,
+  branch `plan/0640-refactor-test-suite`, 5 parts, +1247) for the same spec at
+  16:28Z — overlapping with this session's #1336. First **kata-plan** collision
+  in the series (prior 11 were design/release-cut/security). Both converged on
+  §A, §B-core, §C.2; diverged on **§C.1**: #1335 adds a new guard
+  `scripts/check-oversized-tests.mjs` + seeded allow-list and splits only 4 of 30
+  files (allow-lists 26), which conflicts with spec Non-goals ("No new process
+  guards") + design Decision 5 ("no lint", rejected hard-lint-gate) and the
+  "30 → allow-listed minimum" outcome. #1335 also carried a GraphIndex-rule
+  false-positive (`new GraphIndex` + `new Store`, no `createMockStorage` gate →
+  trips on `products/map/test/pipeline.test.js` real-GraphIndex integration test;
+  `check-libmock` scans `products/`).
+- **Resolution** (D. Olsson directed): keep #1336 as base (spec-conformant §C.1,
+  correctly-scoped GraphIndex rule); graft two #1335 improvements into #1336
+  (commit `7edc209`) — libmock devDep declarations for libprompt/libtemplate
+  (`check-workspace-imports` gap #1336 had missed) and per-part STATUS sub-rows
+  (`0640/libmock-fixtures|io-migration|file-splits|matrix-collapse`, 1370/1270
+  precedent). Closed #1335 as superseded with an explaining comment crediting the
+  two grafts.
+- Root cause consistent with the tracked pattern: STATUS stayed `0640 design
+  approved` until a plan PR merged, so the routing predicate fired for both the
+  agent-team scheduled assess and this interactive `/kata-plan` run; no plan-level
+  claim handshake suppressed the second. Sub-row claim per part would not have
+  helped (both took the whole spec). Reinforces the RFC #873 case for boot digest
+  surfacing in-flight open PRs by spec id before routing.
+
 ---
 
 ## 2026-06-01 — implement 1370 part-07 (gap closure + accounting reconciliation)
