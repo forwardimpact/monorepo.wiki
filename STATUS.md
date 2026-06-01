@@ -80,7 +80,7 @@ updated in place.
 0610	plan	implemented
 0620	plan	implemented
 0630	plan	implemented
-0640	spec	approved
+0640	design	approved
 0650	spec	cancelled
 0660	plan	implemented
 0660	plan	implemented
