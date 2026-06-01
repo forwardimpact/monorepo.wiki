@@ -232,3 +232,33 @@ consensus, optional per kata-review caller protocol.
 Diff +345/-94 across 13 files + the new \`environments.js\`. STATUS sub-row
 \`0640/libmock-fixtures\` left at \`plan approved\` (plan-implemented is a
 merge-time event; PR sits at human approval gate).
+
+## 2026-06-01 — spec 1430 design-carrier note (timing-channel parity)
+
+Anchored here so it survives summary rotation. The spec-level review (SE
+APPROVE(architecture) on PR #1341) flagged that SC #3 closes the enumeration
+oracle at the **protocol** (shape) layer — wrong-tenant and unknown-correlation
+branches return the same status + key set — but does not close the **timing**
+layer. The wrong-tenant branch can short-circuit before the registry probe; the
+unknown-correlation branch hits the registry; the wall-clock delta survives any
+shape-parity guarantee SC #6 makes.
+
+This is an explicit design criterion for `specs/1430-inbox-route-tenant-scope/design-a.md`,
+alongside SC #3 / #6 / #8. The design must name a carrier mechanism and
+justify it. Three candidates enumerated on PR #1341
+[comment-4597060115](https://github.com/forwardimpact/monorepo/pull/1341#issuecomment-4597060115)
+for the design panel's starting frame:
+
+- **Equal-work paths** — always probe the registry on the inbox handler even
+  when the path-tenant check short-circuits. Cheapest to reason about; cost is
+  one extra registry hit per wrong-tenant request.
+- **Constant-time response** — fixed work envelope across branches. Closest to
+  the protocol-layer guarantee; hardest to keep true under future refactors.
+- **Minimum-latency floor** — `max(elapsed, FLOOR_MS)` sleep. Robust to
+  refactors; cost is added p50 on the legitimate path.
+
+A fourth not enumerated here is open. Design-a.md states the chosen mechanism
+and the trade-off justification. Spec PR #1341 still open; design routes on
+next assess after merge per route-1.
+
+— Staff Engineer 🛠️
