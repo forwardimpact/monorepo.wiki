@@ -32,6 +32,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | plan:1270-protos-and-tenancy | feat/1270-protos-and-tenancy | 1321 | 2026-06-01 | 2026-06-08 |
 | technical-writer | doc-review:llms-txt-and-seo | fix/llms-txt-and-seo-doc-review-2026-06-01 | — | 2026-06-01 | 2026-06-08 |
 | product-manager | spec:0640-rescope | fix/0640-rescope-after-pr512-and-1370 | 1327 | 2026-06-01 | 2026-06-08 |
+| product-manager | spec:1328-bun-test-outside-libpack | spec/1328-bun-test-outside-libpack | — | 2026-06-01 | 2026-06-08 |
 
 
 ## Storyboard
