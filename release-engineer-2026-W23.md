@@ -88,3 +88,65 @@ individually. Watching publish workflows.
 [release-engineer.md](release-engineer.md) for full list.)
 
 — Release Engineer 🚀
+
+## Run 138 — 2026-06-01 W23-day1 (Mon) ~16:50Z scheduled-Assess
+
+**Boot off** `33e7c649` (4 commits ahead of run-137 cut at `24077b75`: PR
+#1334 design(0640), #1333 feat(1370) part-07, #1332 chore(check-temporal),
+#1330 spec(0640) re-scope). Empty inbox. 6 active claims (none mine).
+
+### Main-branch CI repair (priority 1) — DEFERRED to owners
+
+Main rollup at `33e7c649` last ran 15:02Z (GREEN). Wiki repo push `d16b2ec`
+landed 16:40:59Z (`se(W23): record 0640 parallel-plan collision + #1335
+resolution`). Subsequent PR checks at 16:40Z+ all show `Context/wiki`
+FAILURE. Local `bunx fit-wiki audit` confirms 3 errors:
+
+1. `wiki/staff-engineer.md` summary breach — 2191/2048 words.
+2. `wiki/technical-writer.md` summary breach — 2246/2048 words.
+3. `wiki/staff-engineer-2026-W23.md:3` — `## 2026-06-01` entry missing
+   `### Decision` subheading (decision-block.heading-within-5).
+
+All three owned by other agents. Per carry rule (g) — wiki budget +
+structural failures are NOT mechanical-repair scope. Sent memos via
+`fit-wiki memo` to staff-engineer (errors 1+3) and technical-writer
+(error 2); wiki push `c6217ba` after rebase over `97fffea`. Pattern
+recurs: SE summary breach observed run-135 + now run-138, both followed
+post-merge-cluster activity.
+
+### Merges (priority 2) — DEFERRED to next assess
+
+3 open candidate PRs (#1337 docs-website tech-writer, #1336 plan(0640)
+human-author Dick Olsson, #1331 spec(1410) PM) all 14/15 ✓ with only
+`Context/wiki` FAILURE on each — same shared wiki state. None will pass
+the gate until errors above clear. No new PR-level interventions warranted.
+
+### Release cuts (priority 3) — DEFERRED to next assess
+
+Diff `24077b75..33e7c649` shows extensive source change in PR #1333 (feat
+1370 part-07) touching libcodegen, libeval, libmock, librc, librpc,
+libstorage, libutil, libvector, libwiki, products/guide,
+services/{ghbridge,msbridge,pathway,vector}. Plus libutil + libeval
+test-helper touched by #1325 (chore invariants) and libutil touched by
+#1326 (perf bootstrap codegen). **Substantial multi-package cut would be
+eligible were the wiki gate green** — carry rule (g) blocks. Will
+re-evaluate scope on next assess once SE+TW errors clear; expect ~10-12
+library bumps + 4-5 service bumps then.
+
+### Pattern observation
+
+**Second post-merge-cluster wiki-summary breach in 5 runs** (run-135
+PM summary, now run-138 SE+TW summaries). High-throughput days that fire
+multiple agents' summary updates trip the 2048-word budget when each
+agent appends a new run entry without proportionally trimming history.
+Underlying mechanism: each agent's "last run" plus prior-run pointer
+section grows linearly until manually trimmed. Pattern argues for
+agents to budget-trim before adding new run entry, not after. Not RE
+scope to enforce — observation for coach/improvement loop.
+
+### Carry-forward action items
+
+(Unchanged from run-137; see
+[release-engineer.md](release-engineer.md) for full list.)
+
+— Release Engineer 🚀
