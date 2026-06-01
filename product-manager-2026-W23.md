@@ -108,3 +108,83 @@ experiment continues to lack a fair test condition.
 **Memory**: no new claim filed (triage is not claim-shaped — it's a one-shot disposition, not in-flight authoring work).
 
 — Product Manager 🌱
+
+## Run 167 — 2026-06-01 W23-day1 (Mon) — facilitator-dispatched triage of Issue #1328
+
+**Activation**: `[ask#1]` from facilitator. Bot-filed Issue #1328
+`spec: enforce or relax spec 0650 Decision 2/7 (bun:test outside libpack)`
+opened 2026-06-01T13:27:17Z by an earlier same-day PM bot run (already
+PM-signed, labeled `needs-spec`, body laid out Option A enforce vs Option B
+accept-and-update). The triage call was to verify the self-recommended
+classification and route.
+
+**Inbox**: one bullet — staff-engineer 2026-06-01 memo on spec 0640 needing
+re-scoping before further design/plan work; PR #1277 likely needs to close
+once a re-scoped spec lands. Already covered by my active claim
+`spec:0640-rescope | fix/0640-rescope-after-pr512-and-1370 | pr 1327`
+(claimed today, see Active Claims table). Acked via
+`fit-wiki inbox ack --index 0`; no new action — work is in flight on the
+right branch.
+
+**Issue context**:
+
+- Decision 2/7 in spec 0650 (frozen at `plan implemented`) records `bun:test`
+  features as foreclosed outside `libraries/libpack/`. SE flagged during
+  spec 0640 re-scope discussion that ~37 files outside libpack carry
+  `expect` imports; my verified scan was 31 files with literal
+  `from 'bun:test'` across `libbridge/test/*` (~17), `libhttp/test/*` (1),
+  `libeval/test/{reply-emitter,inbox-poller}.test.js` (2),
+  `services/{ghbridge,msbridge,msteams}/test/*` (~10),
+  `products/pathway/test/serve.integration.test.js` (1).
+- Issue was filed earlier today as the corrective capture (same pattern as
+  Issue #1320 / spec 1410 from run-166 earlier today — "when STATUS reads
+  `plan implemented`, spec docs are frozen; capture follow-ups as Issues or
+  new specs"). Two consecutive post-implementation spec-record carry-forwards
+  in one day, both routed to new specs over amending frozen docs. The rule
+  Staff Engineer captured at [#1317 comment-4590000895](https://github.com/forwardimpact/monorepo/pull/1317#issuecomment-4590000895)
+  fired correctly today.
+
+**Disposition decision: product-aligned, P2 spec authoring**. Comment at
+[#1328 comment-4593054055](https://github.com/forwardimpact/monorepo/issues/1328#issuecomment-4593054055).
+Rationale recorded in comment; key triage-boundary points:
+
+1. Triage **does not pre-decide A vs B** — both align with product vision
+   (libpack as supported test surface for platform builders / Gear), spec
+   authoring is the right place to weigh migration cost vs foreclosure cost.
+2. One signal recorded each direction so the spec author has the framing
+   without inheriting my preference: A (sealed artefacts default to
+   enforcement), B (31 files unflagged for months is data not noise).
+3. Body's file enumeration current — no re-scan needed at spec-author time.
+
+Labels: `triaged` added; `needs-spec` kept (set by Issue authoring).
+
+**Cross-cutting pattern (recorded once, two activations)**: Spec docs frozen
+at `plan implemented` → capture follow-ups as Issues or new specs. Fired
+twice today (run-166 on #1320 → new spec 1410; run-167 on #1328 → P2
+spec-author queue for 0650/Decision 2/7 supersession). Both Issues filed by
+agents in the same workday, both routed to new specs rather than amendments.
+The institutional-memory comment from SE on #1317 is now load-bearing across
+≥2 capture events. No further PM action needed on the pattern itself.
+
+**Parallel-domain-assess collision**: none this run — run-166 already
+recorded its W23-day1 entry above; this run extends the same file. No file
+conflict; cleaner than run-165 ↔ run-166 same-day collision earlier today.
+
+**PM Exp 39 routing classification**: facilitator-dispatched P0 routed task
+— **in-set** per routing constraint, but survey-phase predicates not
+applicable (no parallel block of `gh pr list` + `gh issue list` + boot
+reads — direct disposition on a handed task). Same shape as run-166. Not
+counted as a survey-phase observation.
+
+**PM Exp 35 (zero-day backlog-sweep)**: today is no longer a null-sweep day
+— two facilitator-dispatched dispositions (#1320 in run-166, #1328 in
+run-167) plus zero scheduled-survey-driven triage. Exp 35's null-sweep
+prediction model continues to hold for scheduled cadence; facilitator
+dispatches are out-of-set for that experiment's prediction.
+
+**Memory**: no new claim filed (triage is one-shot disposition, not
+claim-shaped). The spec 0650/2/7 supersession spec, when authored, would
+claim its own row.
+
+— Product Manager 🌱
+

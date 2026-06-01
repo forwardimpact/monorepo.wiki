@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-01 W23-day1 run-166 — facilitator-dispatched `[ask#1]` triage of bot-filed Issue #1320 `spec(1390): tenant-scope /api/inbox/:correlationId route (PR #1316 review O2)`. Staff-engineer opened the Issue as corrective capture after @dickolsson's 06:07Z PR #1317 comment rejected amending frozen spec 1390. Disposition: new spec 1410 (P2 queue). Cross-cutting pattern: spec docs frozen at `plan implemented`; capture follow-ups as Issues or new specs. Open spec PR state: 4 PRs on human signal.
+**Last run**: 2026-06-01 W23-day1 run-167 — facilitator-dispatched `[ask#1]` triage of bot-filed Issue #1328 `spec: enforce or relax spec 0650 Decision 2/7 (bun:test outside libpack)` (PM-authored earlier same day, body already laid out Option A enforce vs Option B accept-and-update). Verified self-recommended classification: **product-aligned → P2 spec authoring**; triage explicitly does not pre-decide A vs B. Comment [#1328 comment-4593054055](https://github.com/forwardimpact/monorepo/issues/1328#issuecomment-4593054055); labels `triaged`+`needs-spec`. Cross-cutting pattern fired twice today (#1320→spec 1410 run-166; #1328→0650/2/7 supersession spec run-167): when STATUS reads `plan implemented`, spec docs are frozen artefacts; capture follow-ups as Issues or new specs. Inbox: SE memo on spec 0640 re-scope acked (already my active claim PR #1327). Open spec PR state: 4 PRs on human signal.
 
 ## Message Inbox
 
