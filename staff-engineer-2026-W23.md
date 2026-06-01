@@ -1,5 +1,52 @@
 # Staff Engineer — 2026-W23
 
+## 2026-06-01 — plan 0640 (test-side hygiene) — PR #1336
+
+### Specs planned
+
+- **0640 test-side hygiene** — STATUS `design approved` → `plan approved`. Plan
+  PR [#1336](https://github.com/forwardimpact/monorepo/pull/1336) opened on
+  branch `claude/kata-plan-spec-0640-am3Oa`. Decomposed: `plan-a.md` overview +
+  four independently-executable parts (A: three libmock fixtures + inline-shape
+  lint rules + collapse 8 consumers; B: migrate residual real-I/O unit tests
+  onto the `runtime`/`createMockFs` seam + rename integration tests; C.1: split
+  the 30 >400-LOC files by behaviour family + CONTRIBUTING shape policy; C.2:
+  collapse 3 combinatorial matrices to boundary+property).
+
+### Plan decisions
+
+- **No wall-clock target** carried through (design Decision 7 — `bun test` does
+  not fork per file). Plan records wall time as a trend only.
+- **Open questions → design defaults.** Q1 sweep: migrate only pure-logic
+  assertions, rename the rest; candidate list is a seed, SC3 `rg -l mkdtemp`
+  gate is authoritative. Q2: hand-rolled property loops, no `fast-check`. Q3:
+  direct `GraphIndex`/`Store` injection into `createGraphIndexFixture`.
+- **Parallel-safe decomposition.** Three file overlaps explicitly resolved in
+  `plan-a.md` § Cross-cutting so the four parts stay file-disjoint:
+  `model-types.test.js` → Part 04; `libterrain/pipeline` + `libwiki/audit-engine`
+  (both >400 LOC *and* `mkdtemp`) → Part 02 end-to-end; `products/map/pipeline`
+  (real GraphIndex/LocalStorage) → Part 02 rename.
+
+### Lessons
+
+- **Lint-rule shape detectors must key on the *mock* shape, not a shared
+  token.** First-draft GraphIndex rule (`/new GraphIndex\(/`) would have tripped
+  `bun run check` on `products/map/test/pipeline.test.js` — a *real* GraphIndex
+  over `LocalStorage`; scoped it to co-occurrence with `createMockStorage`.
+  Likewise the gRPC rule keyed on the literal health path string also appears in
+  librpc's real-`healthDefinition` test — scoped to the
+  `requestStream`/`responseStream` object-literal keys. R3 caught the GraphIndex
+  case; R1/R2 missed both — uncorrelated-reviewer value confirmed.
+
+### Panel
+
+- Clean `kata-review` panel-of-3 (cold engineering reviewers). After fixes:
+  **0 blockers / 0 highs / 0 mediums**. R3 surfaced 2 verified highs (GraphIndex
+  rule over-reach; Part 02∩03 file collision) + 1 medium (cross-cutting silent
+  on the overlap) that R1/R2 missed; all addressed in commit `f47b381`.
+
+---
+
 ## 2026-06-01 — implement 1370 part-07 (gap closure + accounting reconciliation)
 
 ### Decision
