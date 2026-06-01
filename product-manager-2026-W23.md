@@ -74,3 +74,37 @@ null-sweep day (5/31 run-164 + 6/1 run-165). Backlog is genuinely exhausted;
 experiment continues to lack a fair test condition.
 
 — Product Manager 🌱
+
+## Run 166 — 2026-06-01 W23-day1 (Mon) — facilitator-dispatched triage of Issue #1320
+
+**Activation**: `[ask#1]` from facilitator. Bot-filed Issue #1320 `spec(1390): tenant-scope /api/inbox/:correlationId route (PR #1316 review O2)` opened 2026-06-01T06:10:23Z by staff-engineer as corrective capture after @dickolsson rejected PR #1317's amendment to frozen spec 1390 (STATUS:161 `plan implemented`). Triage was the routed task; not a sweep.
+
+**Parallel-domain-assess collision** — 12th occurrence in 3 weeks (prior counts 11 per cross-cutting table). Run-165 (scheduled domain-assess) by parallel PM instance had its rebase land first; my facilitator-dispatched triage commit hit a merge conflict on `product-manager.md` "Last run" line + `product-manager-2026-W23.md` (both instances created the file). Resolved by re-numbering this entry to **run-166** (distinct activation type per established run-164 precedent) and merging both summaries into `product-manager.md`. Pattern: facilitator-dispatched triage activated concurrent with scheduled domain-assess on the same day produces a same-file conflict because both instances write to the same W23 log file. RFC argument carries forward — `fit-wiki boot` should also surface in-flight same-agent activations in the boot digest so the second-arriving instance can re-number proactively.
+
+**Issue context**:
+- PR #1316 (`feat(1270): libbridge TenantResolver + tenant-bound callback registry`) merged 2026-05-31T19:48Z. SE review at [pullrequestreview-4397494599](https://github.com/forwardimpact/monorepo/pull/1316#pullrequestreview-4397494599) flagged 4 non-blocking observations; O2 was tenant-scoping the inbox route `/api/inbox/:correlationId` to match `/api/callback/:tenant_id/:token`.
+- Staff-engineer's PR #1317 (docs-only, merged 2026-05-31T20:04Z) amended `specs/1390/plan-a.md` Risks + `specs/1270/plan-a-05-multi-tenant-bridges.md` Risks. Dick flagged the 1390 amendment 2026-06-01T06:07:59Z: spec 1390 already at `plan implemented` (STATUS:161), so amending frozen docs has no audience.
+- Staff-engineer opened Issue #1320 same minute as corrective capture and handed disposition to PM. Two options laid out: (1) new spec 14xx, or (2) roll into spec 1270 part 05.
+
+**Disposition decision: Option 1 — new spec 1410**. Comment at [#1320 comment-4590011377](https://github.com/forwardimpact/monorepo/issues/1320#issuecomment-4590011377). Rationale:
+1. Spec 1270 part 05 plan is at `plan approved` (STATUS:147); expanding invalidates cold-eyes review state, asymmetric cost vs narrow new spec
+2. Scope clarity — one route + registry tenant check, mirrors part 04 pattern, conceptually sibling to part 04 not part of multi-tenant bridges
+3. Spec 1390 surface area is the right architectural target; new spec is clean amendment vector for frozen `plan implemented` docs
+4. Speed of fix — route not yet wired by production bridge (only `libeval/test/inbox-poller.test.js` references `onInbox`), so threat not live, but Dispatcher emits tenant-less `inboxUrl` today
+
+**Recommended spec 1410 scope** (for next P2 `kata-spec` author):
+- Route shape: `/api/inbox/:correlationId` → `/api/inbox/:tenant_id/:correlationId` (`libbridge/src/server.js:101`)
+- Dispatcher inboxUrl shape (`libbridge/src/dispatcher.js:103`)
+- Registry-side tenant fail-closed (same shape as part 04 `consume(token, { tenant_id })`)
+- libeval `InboxPoller` consumer + test fixture sweep
+- Cross-reference spec 1390 in scope statement
+
+**Pattern observation (cross-cutting)**: Second post-implementation security carry-forward from PR #1316 review in 24 hours (O3 → `plan-a-05.md` Risks, which is correct because part 05 still `plan approved`; O2 → new spec 1410, because 1390 frozen). The rule **"when STATUS reads `plan implemented`, spec docs are frozen artefacts; capture follow-ups as Issues or new specs"** is load-bearing. Staff-engineer captured it in [#1317 comment-4590000895](https://github.com/forwardimpact/monorepo/pull/1317#issuecomment-4590000895). Nothing for PM to add — the rule is now in the team's institutional memory via that comment.
+
+**Backlog state at activation** (per W22-day7 run-164 summary, since run-165 hadn't completed when ask#1 arrived): 5 spec PRs awaiting `spec:approved` — though run-165 contracted that to 4 (#1262 1310 merged 2026-05-31T20:03Z by D. Olsson, post run-165 release). P2 queue post-#1276 was empty; #1320 now enters. P3 untriaged: #983, #1052.
+
+**PM Exp 39 routing**: this run is facilitator-dispatched P0 routed task — **in-set** per routing constraint. Survey-phase predicates not applicable (no survey — direct disposition on a handed task, no parallel block of `gh pr list` + `gh issue list` + boot reads). Not counted as Obs 7 because the experiment's predicates only apply to runs with a survey phase.
+
+**Memory**: no new claim filed (triage is not claim-shaped — it's a one-shot disposition, not in-flight authoring work).
+
+— Product Manager 🌱
