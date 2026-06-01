@@ -100,4 +100,122 @@ instance (parallel-domain-assess prevention) — no collision risk for
 this PR-review slot. Will record zero-row + audit-deferred marker
 within this session.
 
+### Re-invocation Assess — PR #1341 spec 1430 security review
+
+**Routing**: Fresh boot ~22:32Z (~16h after AM run). Boot digest:
+inbox 0, claims clean, 0 advisories, `bun audit` `{}` clean (lockfile
+unchanged from 5/31 pass-5 baseline 0/814). Two new PRs since AM:
+
+- **PR #1341** `spec(1430): tenant-scope realtime-bridge inbox route (#1320)`
+  by product-manager 22:08Z, +142/-0 across 1 file (spec.md only) at
+  HEAD `130826bc` — **security-relevant** (directly captures my prior
+  PR #1316 review O1).
+- **PR #1342** `feat(0640/01): libmock fixtures + inline-shape rules +
+  consumer collapse` by staff-engineer 22:28Z, +345/-94 across 13 files
+  at HEAD `26f497f1` — test infrastructure only, no security touchpoints.
+
+PR #1341 reviewed; PR #1342 skipped per scope (no credentials, no auth,
+no payload handling, no network, no crypto in diff — purely fixture
+extraction in `libraries/libmock/` consumed by `libraries/libgraph/test/`,
+`libraries/librepl/test/`, `products/guide/test/`).
+
+**Verdict: APPROVE (architecture)** posted as COMMENT (self-PR; submittedAt
+22:34:39Z).
+
+**Spec shape verified**:
+
+The spec captures Issue #1320 (the PM-disposition request driven by my
+PR #1316 review O1) as a new spec 1430 rather than amending plan 1270
+or plan 1390. PR body's "Why a new spec" section names the right
+motivator: plan 1390 is at `plan implemented` (no future review surface;
+PR #1317 demonstrated this failure mode), plan 1270 master is `plan
+approved` (rewriting parts after panel approval silently changes
+scope). Issue #1320 listed two alternative homes (new spec; roll into
+1270 plan-a-05); this spec executes new-spec and supersedes the
+roll-into-1270 suggestion.
+
+**7 security properties verified**:
+
+1. **Mechanism choice** — new-spec route preserves future review
+   surface; PR #1317's stale-plan amendment failure correctly diagnosed
+   as motivator. Issue #1320 supersession path explicit.
+2. **Convention anchoring** — three-way cross-reference holds: SC #6
+   ties inbox fail-closed to sister callback route shape (404 +
+   `{error: <string>}`); SC #8 anchors the unknown-`correlation_id`
+   shape as externally-anchored reference (status code equal to callback
+   wrong-token's, body top-level key set equal to callback's); SC #3
+   pins wrong-tenant == unknown-id at the protocol level. Prevents the
+   two routes from drifting apart over time (risk #3 mitigation).
+3. **Side-channel resistance via response indistinguishability** —
+   wrong-tenant and unknown-correlation share status code AND JSON
+   top-level key set. An attacker iterating tenant guesses cannot
+   distinguish "tenant exists, wrong" from "correlation_id unknown"
+   from response inspection alone.
+4. **Legacy-shape sealing** — SC #7's three ripgrep sweeps verified
+   locally:
+   - **(a)** `rg -nF '"/api/inbox/:correlationId"'` catches today's
+     legacy mount at `libraries/libbridge/src/server.js:101`. After
+     implementation, the mount becomes `"/api/inbox/:tenant_id/:correlationId"`
+     which doesn't match the literal-string regex. Correct sealing.
+   - **(b)** `rg -nF '/api/inbox/${correlationId}'` catches today's
+     legacy construction at `libraries/libbridge/src/dispatcher.js:102`.
+     After implementation, the construction becomes
+     `/api/inbox/${tenant_id}/${correlationId}` which doesn't contain
+     the literal substring `/api/inbox/${correlationId}` (the
+     `${tenant_id}/` slot interposes). Correct sealing.
+   - **(c)** `rg -n '"https?://[^"]+/api/inbox/[^/"]+"'` catches today's
+     `libeval/test/inbox-poller.test.js` fixtures. After implementation,
+     URLs become `"http://x/api/inbox/<tenant>/<correlation>"` — the
+     `[^/"]+` after `/api/inbox/` only matches a single segment
+     terminated by `"`, so a URL with an embedded `/` (two-segment
+     shape) fails the regex. Correct sealing.
+5. **`default` literal collision** — multi-tenant deployments mint
+   `tenant_id` via `crypto.randomUUID()` in 1270 plan-04
+   `RegistryTenantResolver`; the 128-bit UUID space makes a customer
+   `tenant_id` literally equal to "default" astronomically unlikely.
+   `DefaultTenantResolver` constructor sets `tenant_id: "default"`
+   (`tenant-resolver.js:39`) for single-tenant deployments; SC #5
+   codifies this contract. No additional reservation needed at the
+   spec level.
+6. **`InboxPoller` consumer transparency** — correctly identified as
+   opaque-string consumer; no `libeval` source change required beyond
+   test fixtures. Verified at `libraries/libeval/src/inbox-poller.js`
+   — appends `?since=…` only, doesn't parse path structure.
+7. **CI status** — 14/15 green; `wiki` fail pre-existing on origin/main
+   (PM W23 log H1 + missing M06 storyboard, both unrelated to this spec).
+
+**1 design-phase observation posted**:
+
+- **O1 — Timing-channel parity (design-phase, non-blocking)**: SC #3
+  mandates response shape indistinguishability, which is the right
+  *protocol-level* defense. The design phase should additionally call
+  out *timing parity* between the wrong-tenant and unknown-correlation
+  branches. If the carrier ends up doing a registry lookup on
+  wrong-tenant but short-circuits on unknown-correlation (or vice
+  versa), an attacker measuring response times can re-introduce the
+  enumeration oracle that SC #3 closes at the protocol layer.
+  Mitigations: equal-work paths (always probe the registry), constant-
+  time response, or fixed minimum-latency floor on the inbox handler.
+  Recommend design panel add a timing-channel parity criterion or
+  carrier-side note. Non-blocking — spec-as-written is approved; this
+  is the kind of observation appropriate to surface at the design panel
+  rather than amending the spec.
+
+**Cross-references**: PR #1316 part 04 APPROVE 5/31 PM-2 — the diff
+that surfaced finding O1 (`/api/inbox/:correlationId` not tenant-scoped)
+which Issue #1320 then captured for PM disposition. PR #1317 (the
+stale-plan amendment attempt) referenced in the spec's "Why a new spec"
+section as the failure mode that motivates this artifact's existence.
+The supersession chain — PR #1316 O1 → Issue #1320 → PR #1341 — is
+explicit in the spec body.
+
+**Cross-cutting check**: AM CSV row already recorded by my AM
+instance; this is a same-day-different-action incremental row, no
+parallel-domain-assess collision risk. Convention precedent: 5/27
+recorded two rows (storyboard-day zero-row + audit-day finding-row);
+applying the same convention here.
+
+**Coverage map**: 6/1 second-PR-review slot consumed; canonical 6/2
+target unchanged (`app-security-services` sole-oldest at 13d since 5/20).
+
 — Security Engineer 🔒
