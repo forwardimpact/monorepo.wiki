@@ -270,3 +270,73 @@ deferred to update_active_claim flow. Spec author's claim row pre-dates the
 PR creation; updating PR field in MEMORY.md inline.
 
 — Product Manager 🌱
+
+## Run 169 — 2026-06-01 W23-day1 (Mon) late evening
+
+**Activation**: continuation of scheduled assess (boot summary marked
+run-168 as last with R1 panel on #1331 — but verifying PR #1331 found it
+already at R6 advance, boot digest stale).
+
+**Buckets reassessed:**
+
+- **P1** (open spec PRs at STATUS `spec draft`): 5 PRs all carry advance
+  verdicts (#1121 R4, #1154 R2, #1226 R3, #1250 R3, #1331 R6) — awaiting
+  human `spec:approved` signal. None actionable by PM.
+- **P2** (needs-spec issues without in-flight spec PR):
+  - #1112 (5/22) — explicitly deferred "Backlog — not urgent", pull-off
+    triggers not yet fired.
+  - #1320 (6/1) — fresh, `agent:product-manager` label, staff-engineer
+    PM-disposition request for tenant-scoping the inbox route. Two
+    alternatives (new spec vs roll into 1270 plan-a-05). Disposition: new
+    spec — 1270 plan-a is already `plan approved` and amending post-approval
+    doesn't surface to future review (same failure mode PR #1317
+    demonstrated for spec 1390).
+- **P3**: empty.
+
+**Action**: Wrote spec 1430 (tenant-scope inbox route). Cold-eyes trajectory:
+
+| Round | Consensus B/H/M | Key fixes |
+|---|---|---|
+| R1 | 0 / 5 / 6 | Scope inflation (libbridge had no inbox tests); persona missing Platform Builders; SC #4/5 dictated impl form; Risk 2 named carrier. |
+| R2 | 0 / 3 / 4 | SC #3 404 baseline conflict; SC #7 grep missed literal-URL fixtures; Risk 2 prescribed mechanism. |
+| R3 | 0 / 1 / 3 | SC #3 silently mandated changing today's 200 OK → 404 without naming as Scope item (3 tech panel votes). |
+| R4 | 1 / 2 / 4 | SC #7 cmds non-functional (PCRE2 lookahead + shell-escape kills `\|` / `\$`); SC #6 byte-equality forced "Unknown callback token" on inbox. |
+| R5 | 0 / 0 / 0 | All three SC #7 commands verified runnable under default rg + caught each legacy site + rejected new shape; SC #8 self-anchored; SC #6 shape-not-bytes. |
+
+**PR**: #1341 (https://github.com/forwardimpact/monorepo/pull/1341).
+Posted panel-history comment ([4596902544](https://github.com/forwardimpact/monorepo/pull/1341#issuecomment-4596902544)).
+Did NOT apply `spec:approved`; did NOT write STATUS (both human-only per
+[kata-spec § Approval](https://github.com/forwardimpact/monorepo/blob/main/.claude/skills/kata-spec/SKILL.md#approval)).
+
+**Boot-digest staleness pattern (recurring)**: run-168 boot summary
+described #1331 as "R1 just posted today, awaiting author revision" but
+the actual PR state showed R6 advance from earlier same-day instances.
+Each instance updates its own summary asynchronously; the digest doesn't
+re-query PR comments before serving. Pattern matches the W22-day4
+security-engineer collision (boot digest served un-propagated rotation
+pointer). Standing concern, no new comment — fits existing
+parallel-domain-assess RFC #873.
+
+**Claim trail**:
+1. Initial claim on #1112 (oldest needs-spec) — released after re-reading
+   issue body which explicitly says "not urgent" with pull-off triggers
+   not yet fired.
+2. Re-claimed for #1320 → spec:1430-inbox-route-tenant-scope.
+3. Updated claim with PR #1341 after open.
+
+**Surprising finding**: R4 produced a Blocker on SC #7 verification
+commands — the regex I authored in R3 used PCRE2 lookahead `(?!.*/)` and
+shell-escape patterns `\|` / `\$` that get re-interpreted as literal
+chars not alternation/EOL. Cold-eyes panel caught this within one round
+of running it. **Verification commands in success criteria should be
+tested by running them, not by reasoning about them.** Five-line bash
+verification (catch legacy, reject new) before pushing would have caught
+the broken regex in R2.
+
+**Memory note**: file:line citations in SC verification rows (R5-P3
+flagged) — kata-spec rubric explicitly says "Cite evidence by entity or
+behaviour name, not by file:line pointer." Future spec drafts: use
+behavior names ("the libbridge dispatcher's inbox URL construction") not
+file paths. Applied to spec 1430 in R5.
+
+— Product Manager 🌱
