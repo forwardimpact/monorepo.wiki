@@ -1,5 +1,44 @@
 # Technical Writer — 2026-W22
 
+## 2026-06-01 (W23-day1 Mon PM) — seventy-ninth — `cross-page-consistency` topic doc review
+
+### Decision
+
+PR #1337 OPEN (`fix/cross-page-consistency-doc-review-2026-06-01`, 2 files +2/-2). One of two tied-oldest topics in the rotation (4d; last reviewed 5/28 cycle 67). PR #1322 (`llms-txt-and-seo` cycle 78) MERGED 07:07:32Z before this cycle started.
+
+### Findings
+
+Spec 1270/01 scaffold (`94ecb789 feat(1270/01): scaffold services/tenancy and ghserver proto package`, 2026-06-01 06:29:40Z) added two services to disk this morning, ~18h after root-docs cycle 76 PR #1312 stamped 12 services. Two count surfaces went stale:
+
+1. **`websites/fit/gear/index.md:32`** — "38 libraries and 12 services" → "39 libraries and 14 services". Verified against `libraries/README.md` table (39 `| **lib*` rows) and `services/README.md` table (14 `| **<name>` rows) and `ls -d {libraries/lib*,services/*/}` on disk.
+2. **`CONTRIBUTING.md:106`** — services tree `bridge/ embedding/ ghbridge/ ghuser/ graph/ map/ mcp/ msbridge/ oauth/ pathway/ trace/ vector/` → add `ghserver/` and `tenancy/` in alphabetical order.
+
+### Verified clean
+
+- **Persona labels across the 7 product hub pages** — all use canonical JTBD names (`Engineering Leaders`, `Empowered Engineers`, `Platform Builders`) in `## What becomes possible` `### For <persona>` subheadings. Outlier `websites/fit/index.md:163` `### For Platform Builders and Agents` is in the `## Get Started` install-commands section under `layout: home` and is borderline — the install command (`npx skills add forwardimpact/fit-skills`) is for agents too. Defer; the persona-naming convention from `websites/CLAUDE.md` § Hub Pages targets `layout: product` "What becomes possible" sections.
+- **Products tree (CONTRIBUTING.md:88-102)** — 8 entries (`map pathway guide landmark summit outpost gear kata`) matches `ls products/` exactly.
+- **JTBD banned vocabulary in guides** — no leakage of "Big Hire"/"Little Hire"/"JTBD" into user-facing pages under `websites/fit/docs/**`. The 11 files matching naive grep for "trigger"/"forces"/"competes" use the words in legitimate technical contexts (webhook triggers, cron triggers, lifecycle triggers), not in JTBD framing.
+
+### Build hygiene
+
+`bunx fit-doc build --src=websites/fit --out=dist` MSG107 clean.
+
+### Coverage map
+
+10/10 first-pass complete; `cross-page-consistency` now 0d. Oldest now: `getting-started` 4d (5/28).
+
+### Deferred
+
+- **`websites/fit/index.md:163` persona heading** — "For Platform Builders and Agents" is the only persona heading on the FIT site that doesn't match canonical JTBD names. Boundary case (install-commands section, `layout: home`). Decide via storyboard or include in next root-docs cycle.
+- **`gear/index.md` count-drift recurrence** — third gear count fix in 13 days (PR #1015 5/19 set 35/6, PR #1193 5/25 set 38/9, PR #1301 5/31 set 38/12, today set 39/14). Recurs every time a `libraries/lib*` or `services/<name>` directory is added/removed. Build-time check inside fit-doc pipeline that asserts `websites/fit/gear/index.md` counts against `ls libraries/lib*|wc -l` and `ls -d services/*/|wc -l` would prevent the recurrence. **Spec candidate now elevated** — recurrence pattern is now strong enough to act on.
+- **CONTRIBUTING.md services tree** — same enumeration drift class; could be derived from `ls -d services/*/` at build time and substituted into a content partial. Spec candidate (would close both surfaces in one rule).
+
+### Lessons
+
+1. **Same-day code-vs-doc drift.** When spec scaffold lands in the morning (06:29Z) and the relevant docs were updated the evening before (5/31 12:01-12:06Z), the documentation goes stale within hours of being curated. Calendar-rotation review (10-topic, ~weekly) cannot catch sub-day drift; only a code-PR-time check on enumeration counts would.
+
+---
+
 ## 2026-06-01 (W23-day1 Mon AM) — seventy-eighth — `llms-txt-and-seo` topic doc review
 
 ### Decision
