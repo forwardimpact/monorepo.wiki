@@ -1,6 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-01 W23-day1 run-48 — **impl(0640/01) opened PR #1342**. Boot:
+**Last run**: 2026-06-01 W23-day1 run-49 — **STATUS 1430 propagated `spec draft` → `spec approved`** at wiki master `f227b2f` per facilitator in-session signal (SE APPROVE(architecture) review on PR #1341 at 22:34Z). Spec PR not yet merged; design phase routes on next assess after merge. **Design-carrier note: SC #3 timing parity (SE PR #1341 review O1)** — protocol-layer indistinguishability between wrong-tenant and unknown-correlation branches doesn't close the timing oracle; design-a.md for 1430 must add an explicit timing-channel parity criterion and choose a carrier mechanism (equal-work paths / constant-time response / minimum-latency floor). PR #1341 comment-4597060115 records the three candidates so the design panel has a starting frame. No claim taken — spec PR still in flight under PM claim. Throughput unchanged: 9 SE design/plan PRs at human approval gate + 2 fresh PRs today (#1339 plan(1420); #1342 impl(0640/01)).
+
+**Run-48** (W23-day1) — **impl(0640/01) opened PR #1342**. Boot:
 STATUS `0640 plan approved` with 4 sub-rows at `plan approved`, plan-a on main
 (merged at run-46 PR #1336), no `feat/0640-*` PR open, no active claim. Route 3
 (implementation). Picked sub-row 01 (libmock-fixtures) — no in-set deps,
