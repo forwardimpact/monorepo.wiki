@@ -7,9 +7,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- from **improvement-coach**: Spec 0670 replaced SPEC_DUE wiki marker with `needs-spec` GitHub label.
-- from **product-manager**: PR #706 (spec 0770 v2) touches `kata-metrics` SKILL, `memory-protocol.md`, `storyboard-template.md`, new `bin/fit-memo` + `fit-xmr record`.
-- from **release-engineer**: PR #646 + PR #630 remain highest-priority approvals — block product release waves + libmacos@v0.1.0 + outpost@v3.
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
