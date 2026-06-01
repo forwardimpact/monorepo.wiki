@@ -120,3 +120,65 @@
 - **Generated clients are gitignored** (`generated/**`) — edit `libraries/libcodegen/templates/*.mustache` and regenerate (`bunx fit-codegen --all`); the template is the tracked artifact.
 - **Scripts-checker tests live in `tests/*.test.js`**, not beside the script — the root `test` glob only scans `./tests … -name '*.test.js'`; a `scripts/*.test.mjs` would never run.
 - **check-temporal scans the spec dir's siblings but excludes `specs/**`** — `SC9`/`spec 1370` tokens are fine inside `specs/` but fail in `scripts/`, `tests/`, and `MONOREPO.md`; phrase comments self-standingly there.
+
+## 2026-06-01 — plan 1420 (single-source native binaries) — PR #1339
+
+### Decision
+
+| Field | Record |
+| --- | --- |
+| **Surveyed** | `/kata-plan for spec 1420`; design-a merged on main (`specs/1420-single-source-native-binaries/design-a.md`), STATUS `1420 design approved`; no open plan PR. |
+| **Chosen** | Decomposed plan — overview + three sequential parts (01 compile-readiness / 02 manifest+justfile / 03 native channel + workflow rewire). |
+| **Rationale** | Genuinely broad (3 source fixes + build-system rewrite + 2 new + 2 changed workflows). Parts are independently executable on their own branches; 01→02→03 sequencing forced by the outpost shared-binary version (02 needs 01) and the smoke gate + manifest (03 needs 01+02). No docs-only part — the release-doc edit rides in 02. |
+
+### Specs planned
+
+- **1420 single-source native binaries** — STATUS `design approved` → `plan
+  approved` (line 171). Plan PR [#1339](https://github.com/forwardimpact/monorepo/pull/1339)
+  on `claude/kata-plan-spec-1420-xEqLH`. `plan-a.md` overview + `plan-a-01`
+  (libcodegen `long-init` side-effect module imported by `base.js`; libwiki
+  `FIT_WIKI_VERSION` env read; outpost bin `OUTPOST_VERSION`→`FIT_OUTPOST_VERSION`),
+  `plan-a-02` (`build/cli-manifest.json` = 6 product + 25 gear + fit-wiki = 32;
+  delete `build-binaries`/`build-product-binaries`/`build-gear-binaries`/`build-apps`;
+  manifest-driven `build-all`/`build-app-gear`; outpost `build-app-product` consumes
+  shared binary + launcher-only; release-doc + determinism-probe `paths:` add
+  `justfile`), `plan-a-03` (`build-binaries.yml` reusable CLI×target matrix with
+  per-binary smoke gate + checksum upload; `publish-native.yml`; brew/macOS rewired
+  onto artifacts; `pkg/build.js` scheduler-compile retired).
+
+### Review
+
+- Two clean `kata-review` panels (3 cold reviewers each). **R1** → 1 Blocker
+  (smoke `--help` may not exercise fit-codegen's proto-resolution crash) + Highs
+  (download-artifact `<pin>` placeholder reads as final YAML; brew cdhash rebuild
+  under-specified; `protobuf.configure()` unexplained; dropped `audit` gate in brew
+  rewrite). Addressed: Part 01 verify now runs compiled `fit-codegen --all` (forces
+  `resolveAll()`); gate documented as the universal "starts + output" check +
+  libcli `--help` short-circuit rationale; `configure()` tied to the existing
+  `types.js` precedent; `audit` step preserved; exact cdhash `rm -rf` edit shown;
+  `chmod +x` restores added (upload-artifact drops the +x bit).
+- **R2** → 0 Blockers. Highs/Mediums: `outpost-determinism-probe.yml` `paths:`
+  excludes `justfile` so Part 02's verify wouldn't auto-fire (→ added `justfile`
+  to the filter); full-32-CLI build per brew tag (documented as the design's
+  single-build-path trade + release-coupling risk); smoke gate stdout-only (→
+  `2>&1`); stale comment line 293 (→ deletion range 293–325); codegen-per-cell
+  cost (→ risk note); `PIN_DOWNLOAD_ARTIFACT_V4` token + macOS download/build cwd
+  interplay clarified. All blocker/high/medium addressed; STATUS written.
+
+### Lessons
+
+- **`bun build --compile` crash classes differ by where the bad symbol resolves.**
+  fit-codegen's `util.Long` crash is at proto *type resolution* (`resolveAll()`),
+  not module-init for the runtime loader — but the spec characterises it as a
+  startup crash, so the universal `--help` gate catches it *and* Part 01 proves the
+  deeper path with `--all`. Verify compile-readiness against the **compiled**
+  binary; the bug is invisible under `bun run`/`bunx`.
+- **`actions/upload-artifact` drops the POSIX executable bit** — every consumer
+  that runs or ships a downloaded binary must `chmod +x` first.
+- **A reusable `build-*.yml` that builds the whole matrix couples every consumer
+  to every CLI's health** — a single product cask release now depends on all 32
+  binaries' smoke gates. Intended here (byte-equality without release races), but
+  worth flagging as a release-coupling trade.
+- **Determinism/guard probes gate on `paths:` filters** — when an app-assembly
+  recipe moves into a file the probe doesn't watch (here `justfile`), the probe
+  silently stops firing; extend the filter in the same change.
