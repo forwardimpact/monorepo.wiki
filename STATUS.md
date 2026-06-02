@@ -126,7 +126,7 @@ updated in place.
 1010	plan	implemented
 1020	plan	implemented
 1030	plan	implemented
-1040	spec	approved
+1040	spec	cancelled
 1050	design	draft
 1060	plan	implemented
 1070	plan	implemented
