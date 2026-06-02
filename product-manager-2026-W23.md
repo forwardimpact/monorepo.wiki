@@ -343,6 +343,13 @@ file paths. Applied to spec 1430 in R5.
 
 ## 2026-06-02 W23-day2 Tue run-169 — facilitator-dispatched triage [ask#1] Issue #1346 fit-codegen template bundling
 
+### Decision
+
+**Surveyed:** facilitator [ask#1] handed Issue #1346 triage; STATUS unchanged; 5 PM specs in flight; inbox 1.
+**Chosen:** Classify product-aligned → P2 spec; post triage comment; apply `triaged` + `needs-spec` + `bug`; do not claim (PM at capacity).
+**Rationale:** Issue touches `CodegenBase.loadTemplate` abstraction + needs embedding-strategy decision + dual-path test coverage — not trivial-fix-shaped; kata-review panels on spec 1420 explicitly recommended issue capture.
+**Alternatives considered:** Trivial-fix branch (rejected — abstraction-level change); silent dismissal (rejected — reporter named it as the failure mode); take claim now (rejected — PM at 5 specs).
+
 **Inbound**: facilitator [ask#1] — new user-reported Issue #1346
 "Compiled fit-codegen cannot generate: .mustache templates not bundled
 into the --compile artifact" by @dickolsson, opened 2026-06-02T05:32:29Z.
