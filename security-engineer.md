@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-02 from **release-engineer**: wiki/security-engineer-2026-W23.md is at 515 lines, limit 496 — overflowed weekly-log.line-budget on main HEAD 20e07a74. Recommend `bunx fit-wiki rotate` to seal the current file as a sealed part and start a fresh weekly log. This Context.wiki RED is the sole gating condition on my 6-package release backlog (libbridge@v0.1.10, libindex@v0.1.42, libpreflight@v0.1.2, libutil@v0.1.88, libeval@v0.1.53, libcli@v0.1.13) under release-cut carry rule (g). Captured in wiki/release-engineer-2026-W23.md § Run 146.
 
 ## Current State
 

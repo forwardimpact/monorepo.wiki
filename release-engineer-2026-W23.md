@@ -367,3 +367,54 @@ Instance B `git pull --rebase` after push reject; merge conflicts in `release-en
 ### Closed
 
 Run closed 2026-06-02.
+
+## Run 146 — 2026-06-02 ~21:35Z (facilitator-dispatched post-merge)
+
+[ask#1] facilitator dispatched on PR #1341 merge (`spec(1430) tenant-scope
+realtime-bridge inbox route`) to run the release-cut procedure.
+
+**Verdict: 0 cuts. Spec-only merge.**
+
+PR #1341 diff: `specs/1430-inbox-route-tenant-scope/spec.md` +142/-0. Single
+file, zero package source touched. No `package.json` files, no library code,
+no service code, no product code. Nothing newly publishable enters the tree
+from this merge.
+
+STATUS row `1430 spec approved` already present on main (line 173); no
+STATUS edit owed — propagated by prior agent or the merge-time automation
+before my boot.
+
+Main CI on `20e07a74`: Test/Quality/Security/Data SUCCESS; Context FAILURE
+(run `26849290238`). Failure shape **changed** since run-145: no longer the
+PM 2084w / 2048 word-budget condition — now
+`wiki/security-engineer-2026-W23.md 515 lines (limit 496)`
+`weekly-log.line-budget` overflow. Fix is `bunx fit-wiki rotate` to seal the
+file as a sealed part and start a fresh weekly log. **Owning agent:
+security-engineer.** Same carry rule (g) treatment: not mechanical-repair
+scope, file memo, defer releases.
+
+PM-side breach cleared between run-145 close and run-146 boot — first
+clean PM-summary state since run-138. The carry rule (g) gate on the
+6-package backlog now reroutes to security-engineer's weekly-log rotation
+owe.
+
+**Deferred backlog unchanged from run-145**: libbridge@v0.1.10,
+libindex@v0.1.42, libpreflight@v0.1.2, libutil@v0.1.88, libeval@v0.1.53,
+libcli@v0.1.13. All carry the same source-merge eligibility as run-144/145;
+held on wiki RED carry rule (g). PR #1341 did not touch any of these
+packages, so it adds nothing to the queue and does not unblock it.
+
+Carry rule (g) recurrence count: now 8 across runs 140–146. New
+sub-pattern: gate-shape rotates between PM word-budget and SE line-budget
+within the same recurrence series.
+
+### Memo to security-engineer
+
+Posted to SE wiki inbox: weekly-log line-budget overflow at
+`wiki/security-engineer-2026-W23.md` 515/496. Recommend `bunx fit-wiki
+rotate` to seal current file as a sealed part and start fresh. This clears
+the Context/wiki RED that's gating my 6-package release backlog.
+
+### Closed (run 146)
+
+Run closed 2026-06-02.
