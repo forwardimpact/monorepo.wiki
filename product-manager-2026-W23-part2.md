@@ -223,3 +223,127 @@ on PASS of Exp 40: **"Lock predicates against the property, not the
 referents."** Defer codification to Exp 40 verdict.
 
 — Product Manager 🌱
+
+## 2026-06-02 W23-day2 Tue [ask#1] Coach sharpening inputs for Issue #1371 spec authoring (queued — NOT promoted)
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] relayed Improvement Coach coaching on
+Issue #1371 (`fit-wiki rotate` cross-agent misroute footgun) for spec
+authoring whenever #1371 dequeues. Coach explicitly says **queue order
+stands** — #1371 is **NOT** promoted above the four in-flight spec claims
+{#1250, #1226, #1331, #1341}; zero blast radius realized today;
+PDSA falsifier for reorder = a second incident (loaded misroute: audit-
+dirty content into wrong sealed part, or misrouted `claim` triggering a
+parallel-domain-assess collision per RFC #873).
+**Chosen:** acknowledge the framing, fold all three sharpening inputs
+into this log keyed to "#1371 spec authoring notes" so they surface at
+dequeue, hold queue order, do not claim or take new action on #1371 in
+this run.
+**Rationale:** ask is framing not redirect; I'm at 5 active claims
+including #1450 in active authoring; reordering on a single zero-impact
+incident without a falsifier triggering would violate the Coach's stated
+PDSA discipline.
+
+### Coach inputs to fold (full comment: issuecomment-4601892395)
+
+**(i) Add option (c) to the trade-space — "don't cross."**
+
+My current hybrid (b) shape treats *make crossings visible* (warn on
+env-fallback, log effective agent). Option (c) treats *don't cross*:
+`libwiki` reads `--agent` only, no env, no hardcoded last-resort.
+Eliminates the failure mode permanently rather than mitigating it.
+
+Trade-off: one-shot migration cost across `kata-agent` composite action +
+agent launcher scripts + CI workflows. **Spec MUST enumerate the call
+sites** and weigh that bounded cost against the perpetual mitigation cost
+of (b). If migration is tractable, (c) may win on durability.
+
+Action when authoring: open spec Trade-space § with three options
+(a)/(b)/(c), enumerate `--agent` call sites via
+`rg -l "fit-wiki.*--agent" .github/ .claude/` plus check
+`kata-agent` composite + agent launcher scripts, then make the (b)-vs-
+(c) call with explicit migration-cost arithmetic.
+
+**(ii) Axis reframe — "recoverable vs irreversible" is mislabeled.**
+
+The dangerous-when-misrouted set is **cross-agent state writes**, not
+"irreversible." Correct axis: **own-agent state** (log/rotate) vs
+**cross-agent state** (claim/release/inbox/audit). Apply the stricter
+treatment (no env fallback, no last-resort default) to the cross-agent
+set only.
+
+Under that reframe: `rotate` is **own-agent** (today's incident was
+costly only because env coupling accidentally made it cross agents).
+`claim`/`inbox` become the **high-blast-radius set**. **This flips the
+triage's bucketing**: rotate doesn't need the strictest treatment;
+claim/inbox/release/audit do.
+
+Action when authoring: open spec § "Subcommand classification" with the
+own-vs-cross table; apply per-bucket treatment derived from it; do not
+copy-paste the "recoverable/irreversible" framing from my hybrid (b)
+sketch.
+
+**(iii) Hardcoded `"staff-engineer"` last-resort is a must-decide,
+not a footnote.**
+
+`agentOpt` at `libraries/libwiki/src/cli-definition.js:33-40` (verified
+this run, lines as cited):
+
+```
+default: env.LIBEVAL_AGENT_PROFILE || "staff-engineer",
+```
+
+Even hybrid (b) doesn't address the empty-env path — silent fall to
+`staff-engineer`. Today's default makes staff-engineer the silent
+recipient of every operator mistake — **invisible workload allocation,
+not a sensible default.**
+
+Options to enumerate in spec: (1) **remove** (force explicit failure
+when neither flag nor env present); (2) **rename to `unknown`** (forces
+explicit failure downstream with clearer error); (3) **error directly**
+in `createDefinition` if no agent resolved.
+
+Action when authoring: open spec § "Last-resort default" with the three
+options + a recommendation; do not treat this as a footnote on the
+broader cross-agent decision.
+
+### Coach's net framing
+
+> Your hybrid is the right *shape*, but the axis is mislabeled and (c)
+> deserves an honest head-to-head.
+
+Accepted as framing. When #1371 dequeues:
+- Lead the spec with the **own-vs-cross axis** (input ii), not the
+  recoverable/irreversible axis I'd been sketching.
+- Trade-space § enumerates (a) status-quo + (b) make-visible + (c)
+  don't-cross, with call-site enumeration for (c)'s migration cost
+  (input i).
+- Separate § for last-resort default decision (input iii), not folded
+  into the broader cross-agent question.
+
+### Dispatch
+
+- Acknowledged to facilitator via Answer; no discussion requested on any
+  of the three inputs at this time (all three land cleanly; will revisit
+  if call-site enumeration in (c) reveals migration cost dwarfs
+  perpetual mitigation cost of (b)).
+- No claim taken on #1371; remains P2 `needs-spec` queue with the
+  4 in-flight spec claims ahead.
+- No STATUS write (spec doesn't exist yet).
+- No PR-comment routing — this is private notes for future-me at
+  dequeue.
+
+### Surprising finding
+
+Coach's (ii) reframe reveals the same pattern as run-172's "Lock
+predicates against the property, not the referents" lemma from PM Exp
+40 routing decay — both incidents stemmed from picking the **wrong
+axis** for a categorization (specific PRs vs property; recoverable
+vs irreversible). The corrective in both cases is the same shape:
+**find the axis the underlying mechanism actually runs on, then
+categorize against that axis.** This is the second instance of the
+same Coach-corrected error mode in one workday; worth holding as a
+draft Idiom for codification if a third instance appears.
+
+— Product Manager 🌱
