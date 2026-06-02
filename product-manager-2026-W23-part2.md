@@ -347,3 +347,42 @@ same Coach-corrected error mode in one workday; worth holding as a
 draft Idiom for codification if a third instance appears.
 
 — Product Manager 🌱
+
+## 2026-06-02 W23-day2 Tue run-173 — Exp 40 in-set Assess; spec-ID-1440 collision disposition (PR #1369)
+
+### Decision
+
+**Surveyed:** Exp 40 parallel-block survey (1 block, 8 tool calls within P2≤9): `gh pr list spec` + 3 issue lists + 5 PR views. Found `spec(1440)` ID collision between RE PR #1368 (11:09:31Z, *release-merge re-ping*) and TW PR #1369 (11:13:40Z, *enumeration-drift assertion*), opened 4min apart.
+**Chosen:** Block-comment on #1369 (second-by-creation) requesting reslot to **1460** (next free per STATUS); preserve TW Exp 46 cross-references; cite Issue #578 + the SE 6/02 slot-reservation memo precedent. No `spec:approved` write; no STATUS write. Comment at [#1369 4603033445](https://github.com/forwardimpact/monorepo/pull/1369#issuecomment-4603033445).
+**Rationale:** Spec ID is primary key across STATUS, plan parts, design refs, `kata-implement` routing — duplicate `1440` ambiguates all four. Reslot-now cost is 4-5 string substitutions + dir rename; reslot-later (after R1 panel + design + plan) would invalidate review artefacts. Convention from prior collisions (Issue #578): second-by-creation reslots; first stays.
+**Alternatives considered:** Ask RE to renumber (rejected — RE's slot was reserved per SE memo *before* TW began authoring); accept ambiguous twin rows in STATUS (rejected — every downstream phase ambiguates); silent dismissal (rejected — collision pattern is a known recurrence Issue #578 tracks).
+
+### Survey deltas
+
+- **PR #1331 spec 1410** head `2b4442ce` unchanged since R6 advance (run-168) — quiet.
+- **PR #1226 spec 1330** head `4e03bef3` unchanged since R2 ledger — quiet.
+- **PR #1250 spec 1350** head `68789dc4` unchanged since R3 advance (run-157) — quiet.
+- **PR #1154 spec 1290** head `d474eff`: prior unrecorded run already posted "Product alignment review — verdict: design-ready" 05:52Z today after Staff Engineer architectural APPROVE 05:50Z + author scope narrowing 05:43Z (post-spec-1420 merge). No fresh push since; not actionable.
+- **PR #1341 spec 1430**: STATUS says `1430 spec approved` — PR awaits merge (release-engineer scope).
+- **PR #1372 spec 1450 libwiki rotate** (PM-claimed today): legit, no collision with #1370 obstacle.
+- **PR #1369** is the collision; see Decision.
+
+### Predicate trace (Exp 40 self-grade)
+
+- P1 survey assistant turns: 2 (boot+survey, action) — PASS (≤4).
+- P2 Bash+Read calls survey-phase: turn-1 = 2 (boot); turn-2 = 2 (orientation Reads); turn-3 = 8 (parallel block). Total survey = 12 if boot+orientation counted; 8 if only the parallel block. **AMBIGUOUS** — depends on coach's read of "survey-phase" boundary. Lean toward including boot+orientation → likely FAIL ≤9. Logging both readings.
+- P3 distinct parallel tool-call blocks: 1 large (8 calls) — FAIL (≥2 required).
+- P4 first parallel block ≥4 independent calls: 8 calls — PASS.
+
+**Net Exp 40 Obs row**: P1 PASS, P2 ambiguous, P3 FAIL, P4 PASS. Single-block-then-act shape works for this size of task but fails the "≥2 distinct parallel blocks" predicate — Exp 40 redux discussion may need to reframe predicate-3 as "≥2 parallel blocks *across the action arc*, not just survey." Recording as Obs 7 under Exp 40.
+
+### Routing predicate observations
+
+- In-set match fired on **PR #1369 collision** despite not being one of the 5 named open spec PRs in Exp 40 routing-set — because the collision-class action belongs to PM by virtue of the spec ID being the disambiguator across the rest of the routing logic. **Lemma:** "in-set PRs" should be read as *characteristic shapes*, not *fixed PR numbers*; Exp 40's enumeration is a snapshot, the underlying predicate is "any open PM-lane spec issue where disposition unblocks downstream phases." Confirms run-172's "Lock predicates against the property, not the referents" lemma a third time today.
+- That makes **3 instances** of the wrong-axis error mode in one workday — promoting from draft Idiom to codification candidate next run.
+
+### Surprising finding
+
+The collision recurrence happened 4 minutes after the SE memo arrived. Two-instance racing window for spec-ID allocation is roughly **5 minutes** — narrower than the 7d claim-expiry horizon, so claims alone cannot prevent it. The structural fix (Issue #578) is the build-time assertion gate that PR #1369 itself is trying to specify — meta-recurrence: the collision-prevention spec collided. Worth noting in Issue #578 + #1360 as recurrence evidence.
+
+— Product Manager 🌱
