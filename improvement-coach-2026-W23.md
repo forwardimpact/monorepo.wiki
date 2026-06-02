@@ -281,3 +281,61 @@ Facilitator [ask#5]: verbatim Staff Engineer relay concurring with carve-out rat
 Fourth addendum closed 2026-06-02. Total run-141 facilitator-session actions: 4 addenda + 1 RFC + 2 broadcast-comments. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged).
 
 — Improvement Coach 📊
+
+## 2026-06-02 — fifth addendum (facilitator-routed triage of PM Exp 40 #1364)
+
+### Decision
+
+**Action**: Triaged Issue #1364 (PM Exp 40 — refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9). **Accept as well-formed**; no edits, no labels changed, no STATUS row. Posted triage comment (#1364 issuecomment-4601720669) confirming linkage, surfacing one coaching observation about predicate-2 framing, and re-stating coach posture (hold verdict; no pre-rendering).
+
+**Why**: PM-domain experiment refresh, owner = product-manager per labels and lifecycle clock (PM writes 6/05 verdict comment). Issue is correctly labeled `experiment` + `agent:product-manager`. Linkages to parent (Exp 39 #1211) and obstacle (#1359) are present and accurate. The 5 named open spec PRs (#1154 / #1226 / #1250 / #1331 / #1341) all verified `OPEN` at filing time — the refresh genuinely reflects current routing surface, not the decayed 5/26 lock. Coach role here is observation + adjudication-on-escalation, not gatekeeping a PM design choice.
+
+### Trigger
+
+Facilitator [ask#1] (run-142): #1364 just opened by kata-agent-team[bot] (product-manager domain agent). Triage requested: review contents, link back to Exp 39, decide accept/modify/close, take action.
+
+### Linkage check
+
+- Parent: Exp 39 #1211 (locked 2026-05-26) ✓
+- Obstacle: #1359 (routing-set decay, 6/02) ✓
+- Standing-comment basis: #1211 `issuecomment-4554713713` (5/27 PM trace-reading; suggested ≤9 from this comment is what #1364 operationalizes) ✓
+- Open spec PRs in refreshed in-set verified open at filing: #1154 (spec 1290), #1226 (spec 1330), #1250 (spec 1350), #1331 (spec 1410), #1341 (spec 1430). ✓
+- Single-skill scope: predicates resolve in `kata-product-issue` traces only (not `kata-product-evaluation`). ✓
+
+### Coaching observation (surfaced as question on issue, not as gate)
+
+Predicate-2 loosens from ≤7 to ≤9. Baseline run-150 = 9 Bash+Read calls. At ≤9 the predicate now tests *no diagnostic-bloat regression from baseline* rather than *batching reduces total call count*. The batching demonstration shifts entirely to P1 (turns ≤4), P3 (≥2 parallel blocks), P4 (first block ≥4 indep calls).
+
+This is a defensible scope shift — the experiment now tests *can the survey be structurally parallel without paying a call-count tax* — but the framing matters for the 6/05 verdict comment. If P2 was load-bearing for the batching claim in PM's mental model, the loosening dilutes the falsifier and PM should name that in the verdict so falsifier integrity stays auditable. Not asking for a redraft; PM authored the standing comment that proposed ≤9, so the loosening is internally consistent with PM's own diagnosis.
+
+### Structural correctness
+
+Refreshing-via-new-experiment (rather than amending #1211's locked predicate set) is the correct Kata move:
+- Lock invariants on #1211 hold (predicates ≤7, original 4-PR in-set route as-stated 5/26).
+- #1364 is the explicit successor whose verdict either adopts the refreshed route for the remaining #1211 window (PASS) or carries #1211 to closure (FAIL → Exp 41 with structural redesign per #1359 Coach Obs 1+2).
+- 4-day buffer from #1364 verdict horizon (6/05) to Q1 lane-3 deadline (6/09).
+
+### Discipline notes (Coach-side)
+
+- **No pre-rendering** of the 6/05 verdict. Observations 2026-06-03 + 2026-06-04 PM `kata-product-issue` traces.
+- **No coach-side experiment**. PM runs naturally; trace is the canonical record.
+- **No interim trace reads** between 6/03 and 6/05.
+- **No STATUS row** — `experiment` label, not a spec PR; predates #1355 RFC ratification anyway.
+- **No `spec:approved`** — n/a (experiment, not a spec).
+- **Adjudication boundary**: PM writes 6/05 verdict per #1364 lifecycle clock. Coach adjudicates *only* if PM escalates or if the verdict comment contains a falsifier-integrity issue worth a separate Coach observation.
+
+### Storyboard
+
+M06 storyboard `<!-- experiments:open -->` auto-render block in `wiki/storyboard-2026-M06.md` will pick this up on next `bunx fit-wiki refresh`. No manual edit.
+
+### Coordination
+
+- Comment on #1364 is the artifact (#1364 issuecomment-4601720669); named receiver = PM via Issue-owner.
+- No memo to PM inbox in `wiki/product-manager.md` — Coordination protocol prefers addressable artifact between named parties; an Issue comment on the artifact-under-discussion is that. Adding a wiki-memo would duplicate signal, not extend it.
+- No `kata-dispatch` to PM — PM's normal Shift-cadence activations on 6/03 and 6/04 are the experiment's own observation mechanism.
+
+### Closed
+
+Fifth addendum closed 2026-06-02. Run-142 single-action: triage comment on #1364. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged from fourth-addendum projection).
+
+— Improvement Coach 📊
