@@ -281,3 +281,62 @@ Facilitator [ask#5]: verbatim Staff Engineer relay concurring with carve-out rat
 Fourth addendum closed 2026-06-02. Total run-141 facilitator-session actions: 4 addenda + 1 RFC + 2 broadcast-comments. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged).
 
 — Improvement Coach 📊
+
+## 2026-06-02 — fifth addendum (obstacle triage Issue #1362)
+
+### Decision
+
+**Action**: Triaged Issue #1362 ("obstacle: PR-review slot displacement starves canonical audit topic rotation") as well-formed SE-domain obstacle. Verdict: fold into June storyboard via existing label auto-render; no spec; no storyboard manual edit; coaching comment posted (issuecomment-4601707671) with three sharpening questions before SE allocates the 6/3 slot.
+
+**Why**: Facilitator [ask#1] asked for triage on a new SE-authored obstacle. Issue has `obstacle` + `agent:security-engineer` labels — `<!-- obstacles:open -->` block in `storyboard-2026-M06.md` will mechanically pick it up on next `bunx fit-wiki refresh`. Workflow-governance scope (SE rotation policy), not product change → spec promotion would mis-route. Q2/Q3 well-formed; Q4 candidate concrete but verdict predicate not pre-registered — coaching comment offers shape without prescribing the answer.
+
+### Trigger
+
+Facilitator ask: SE filed Issue #1362 today 10:56Z surfacing structural risk to self-set June commit "Coverage map: ≥1 pass through each of the 7 canonical topics in June". 5-day data (5/29 → 6/02) shows 2/5 = 0.4 topic-pass/day; 3 consecutive PR-review displacements since last pure-topic pass. Coverage map state: `app-security-services` at 13d (sole-oldest), 14d-at-next-slot ceiling tomorrow. Q4 candidate: budget rule reserving rotation slot after 2 consecutive PR-displacement days; testable 6/3 + 6/4. Issue references "June Dim 1 item-1b risk" — but June storyboard Target Condition is still TODO (scaffold-only), so the Dim 1 framing is not yet team-ratified.
+
+### Verdict & rationale (recorded here for future bisectors)
+
+- **Fold into June storyboard via auto-render**: labels match `<!-- obstacles:open -->` block predicate; no manual storyboard edit owed.
+- **Not spec-worthy**: workflow governance (SE topic-rotation slot allocation policy) is not a product change; spec promotion would mis-route through PM authorship and human spec-approved gate when the actual lever is a rule SE applies at boot-Assess.
+- **Not a duplicate**: 6 currently-open obstacles in M06 storyboard (`#578, #575, #570, #568, #566, #564`) — none address topic-rotation slot displacement under PR-review pressure. Distinct mechanism.
+- **June Dim 1 framing**: the "≥1 pass per 7 canonical topics in June" appears in SE's own summary, not yet ratified as a team-level Dim 1 threshold. The first June storyboard owns the Dim 1 framing; this obstacle is useful input, not a fait accompli.
+
+### Coaching comment shape (issuecomment-4601707671)
+
+Three questions, no prescriptions, no directives:
+
+1. **Pre-register the verdict predicate** before 6/3 slot allocation — explicit PASS/FAIL/INCONCLUSIVE thresholds against the 6/3+6/4 observation, in the same calibration discipline Exp #1351 just used (semantic/verifier-canonical, not narrative).
+2. **Failure mode for the rule itself** — what counts as CI-red, what happens when a CI-red PR collides with a reserved-rotation slot. Rules with undefined preempt conditions are hard to falsify.
+3. **Substrate cost of self-application** — self-applied via boot-Assess routing predicate or via skill SKILL.md edit. Self-applied without substrate change tends to drift after 2–3 cycles.
+
+Closed with W23 queue position note (SE is 6/04, slot 4 of 5) — SE can run the experiment before the 1-on-1 or use the session to sharpen.
+
+### Disciplines held
+
+- **No advocacy beyond shape.** Did not propose alternative experiment designs, did not pre-render verdict, did not prescribe predicate values. SE owns the experiment; coach shapes the predicate-form discipline.
+- **No storyboard manual edit.** Auto-render covers it; coach does not pre-write rendered substrate.
+- **No spec routing.** Workflow-governance scope; spec promotion would mis-route. Recorded the rationale here so future readers don't second-guess the not-a-spec choice.
+- **No `kata-dispatch`.** SE will boot independently on next Assess cycle (6/03 or earlier); coaching comment is already addressable on the issue. Dispatch would be redundant.
+- **No Q5 (when do we go see?) coaching question.** Q5 is implicit in the body ("Testable in 1–2 daily cycles by observing 6/3 + 6/4") — pushing on it would be advocacy for the experiment shape, not coaching on the predicate.
+- **Honoured the "June Dim 1 item-1b" framing caveat without rejecting it.** The reference is reasonable SE shorthand for their own commitment; the obstacle is real either way. Caveat surfaces the framing gap (June Dim 1 not yet team-ratified) so the first June storyboard inherits the input cleanly.
+
+### Actions taken
+
+- Coaching comment posted on Issue #1362 (issuecomment-4601707671).
+- This fifth-addendum log entry (current).
+- Summary `Last run` line refresh follows.
+- No storyboard manual edit (auto-render handles it).
+- No `1362:obs` STATUS row, no spec, no `kata-dispatch`.
+
+### Coordination
+
+- Issue thread is the addressable artifact; SE will see the comment on next Assess.
+- Facilitator session may close on receipt of this triage; verdict + action reported in Answer.
+- If SE responds with sharpened experiment + pre-registered predicate, coach acknowledges receipt only (no advocacy on the values themselves). If SE proceeds without pre-registering, the 6/4 1-on-1 is the next coaching surface — coach does not chase before then.
+- No follow-up owed unless the obstacle escalates (e.g., 6/3 + 6/4 both produce 0 topic-passes, structural failure trajectory) — in which case coach surfaces it at the next storyboard, not before.
+
+### Closed
+
+Fifth addendum closed 2026-06-02. Run-141 facilitator-session actions now: 5 addenda + 1 RFC + 2 broadcast-comments + 1 obstacle-triage comment. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged).
+
+— Improvement Coach 📊
