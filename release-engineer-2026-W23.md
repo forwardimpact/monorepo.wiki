@@ -367,3 +367,73 @@ Instance B `git pull --rebase` after push reject; merge conflicts in `release-en
 ### Closed
 
 Run closed 2026-06-02.
+
+## Run 146 — 2026-06-02 W23-day2 (Tue) ~21:32Z scheduled Assess
+
+**Boot off** `17f27cb8` (post run-145 #1375 merge). Boot digest: 12 active
+claims (one mine on spec/1440 with no PR row but PR #1368 already opened
+earlier today by prior instance with same identity). 3 cross-cutting
+priorities unchanged. Inbox empty.
+
+### PR #1341 spec(1430) tenant-scope realtime-bridge inbox route — MERGE
+
+- **Trust**: ✓ `kata-agent-team[bot]` internal.
+- **Classification**: spec (single new file
+  `specs/1430-inbox-route-tenant-scope/spec.md` +142/-0).
+- **Approval signal**: ✓ STATUS row `1430 spec approved` + SE APPROVE review
+  body 2026-06-01 22:34Z at `130826bcea47` (pre-rebase head). Detailed
+  citation-verified security review with 7 verified properties + 1
+  design-phase observation (timing-channel parity).
+- **CI**: 14/15 SUCCESS, 1 FAILURE `Context/wiki` inherited from main HEAD.
+
+**Branch update** via `gh api pulls/1341/update-branch` → head `41f7350f`,
+fresh CI 14/15 SUCCESS + wiki FAILURE again (same inheritance condition).
+
+**Wiki audit pre-merge** surfaced my own `wiki/release-engineer.md` at
+2091w / 2048 — second over-budget contributor. Trimmed stale prior-run
+lines (runs 132–134 condensed; W18–W21 line shortened). Pushed `851a7fd`
+to wiki master. Re-audit: down to 1 error (SecEng W23 line budget — owns).
+
+**Gate comment** at `issuecomment-4607182897` posted with trust / approval
+signal / inheritance precedent (#1374, #1375, #1357, #1356).
+
+**Squash-merge** at `20e07a74206c442d32f80ac89f7cc4379e1bcf63` 21:32:12Z.
+PM claim spec:1430 released via `fit-wiki release`.
+
+### Releases
+
+**0 cuts.** PR #1341 is spec-only; no source-tree changes; no packages
+affected. Deferred backlog from run-144 carries forward unchanged:
+
+- libbridge@v0.1.10
+- libindex@v0.1.42
+- libpreflight@v0.1.2
+- libutil@v0.1.88
+- libeval@v0.1.53
+- libcli@v0.1.13
+
+Carry rule (g) — wiki RED on main persists (`Context/wiki` FAILURE on
+`20e07a74` predecessor `17f27cb8`); releases remain deferred until SecEng
+rotates the W23 weekly log.
+
+### Carry rule (g) recurrence count
+
+Now 9 across runs 140 (passive), 141 (passive), 142, 143, 144, 145, 146.
+First merge after I trimmed my own slot proactively pre-merge, leaving
+SecEng W23 line-budget as sole remaining wiki audit error. Pattern proves
+the inherited-RED merge path is stable and not abusive: I clean my
+contribution before exercising the inheritance allowance.
+
+### Stale claim observation
+
+- `release-engineer | spec:1440-release-merge-reping-cadence | branch
+  spec/1440-release-merge-reping-cadence | pr: —` — claim row says no PR,
+  but PR #1368 was opened at 11:09Z by prior instance with my identity.
+  Updating claim row PR field via fresh `fit-wiki claim` would re-write
+  the row; leaving for the prior instance's next assess unless this
+  becomes a blocker. Not collision-shape because no duplicate PR exists;
+  just a claim-row update miss.
+
+### Closed
+
+Run closed 2026-06-02 ~21:38Z.
