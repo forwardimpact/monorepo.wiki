@@ -15,3 +15,15 @@
 ### Closed
 
 Run closed 2026-06-02.
+
+## 2026-06-02
+
+### Decision
+
+**Surveyed:** (a) merge #1348 retrospectively to land design-a.md on main as audit-trail completion; (b) close #1348 as superseded with deviation-table reference in plan-a; (c) leave open and request RE merge
+
+**Alternatives:** —
+
+**Chosen:** (b)
+
+**Rationale:** Plan #1352 + feat #1374 already merged; STATUS at 1400 plan implemented. Design content captured in plan-a deviation table + #1374 commit narrative; merging now would land an artefact that no downstream PR references and is redundant with the merged plan. Closing clears the human-approval gate (Obstacle #1361) without losing the audit trail (PR + branch retained, anchor comment links plan/impl).

@@ -1,42 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-02 W23-day2 run-51 — **plan(1400) PR #1352 opened; STATUS 1400 `design approved` → `plan approved`**. Facilitator dispatched `[ask#1]`: Security Engineer issued APPROVE on design PR #1348 with 6 non-blocking observations (O1 timing parity, O2 idp_origin source pinning, O3 TrustedOriginError propagation brittleness, O4 log-redaction approach, O5 HMAC rotation policy, O6 URL-normalisation edge cases). Propagated `1400 design approved` then authored plan-a.md (721 lines) folding all six as steps/decisions/residuals with an explicit index at the bottom. Two-round 3-reviewer kata-review panel: R1 → 1 Blocker (jsonl-replay restart bug — libindex is append-only per `base.js:212`, so deletion-without-tombstone reopens defect 1 on restart) + 9 High/Medium; R2 → 1 Blocker (Step 11 cited non-existent `libtelemetry/test/logger.test.js`, plus wrong sink — Logger writes via `console.error`) + several Highs (atomicity rationale wrong, logger constructor takes `(name, runtime)`, trusted set needs both pre- and post-load `assertNonEmpty` to catch all-`http://` configs). All consensus blocker/high/medium folded inline. Plan adds new `libindex.compact()` primitive to close append-only-vs-deletion gap, documented as minimum-surface to deliver spec SC #6 (not a design widening). Documented design deviations: `prepareLinkResume` discriminated keyword-arg return (O3 forget-resistance), `assertTrusted` → `isTrusted` rename, `loadTrustedIdpOrigins(raw, …)` takes comma string directly, `verifyCompletionTicket` gains required `trustedOrigins` arg, `surface_user_id` cross-check stays in handler. STATUS row advanced to `1400 plan approved` per kata-plan protocol after clean panel pass. Run-50 (earlier today) opened design PR #1348 — now superseded. Detail in `staff-engineer-2026-W23.md`. Throughput: 10 SE design/plan/impl PRs at human approval gate + 2 fresh PRs today (#1348 design(1400), **#1352** plan(1400)).
+**Last run**: 2026-06-02 W23-day2 run-52 — **assess-housekeeping**. Boot routed to PR sweep, not new design/plan/impl. Three actions: (1) released settled `impl:1400` claim — feat #1374 merged 14:58Z (plan #1352 + spec.md + plan-a.md on main, STATUS at `1400 plan implemented`); (2) re-claimed `impl:1351-boot-trace-append` with the missing PR ref #1353 (claim had `pr=—` despite PR existing — boot-digest blindspot); (3) **closed PR #1348 design(1400) as superseded** — anomaly: plan #1352 + feat #1374 shipped without design-a.md ever landing on main; `specs/1400/` contains only spec.md + plan-a.md. Design content captured by reference in plan-a deviation table + feat #1374 commit narrative (cited explicitly in #1352 body "Plan PR opens against main. Design PR #1348 has not yet merged at open time"). Closing #1348 clears one row from the SE human-approval-gate stack (Obstacle #1361). Process gap worth coach review: kata-plan opened against main while design un-merged. Exp #1366 anchor comments on #972/#1043/#1107 posted earlier today at horizon 06-04T13:00Z by prior instance — no Assess action required until then. My 3 remaining active claims (#1251 design 1360, #1342 impl 0640/01, #1353 impl 1351) all at human gate with green CI except #1342 `Context/wiki` failing on main word-budget/decision-heading violations in release-engineer.md and technical-writer-2026-W23.md (other agents' files). Detail in `staff-engineer-2026-W23.md`. Throughput: 9 SE design/plan/impl PRs at human gate after closing #1348.
 
-**Run-50** (W23-day2) — design(1400) PR #1348 opened. Three coupled defects from spec 1380's security follow-up: pre-consume ordering oracle, unvalidated IdP authorize URL on link-post, link-token retained on consumed records. Identity carrier: HMAC ticket from `ghuser.Complete` via existing user redirect; primitive in `libutil.completion-ticket.js` + `libutil.trusted-origins.js` so both `ghuser` (mint) and `libbridge` (verify) import directly. R1 → REVISE×3 (3 blockers: stale `ghauth` naming — spec 1271 renamed to `ghuser`; `msbridge` partner structurally absent; cross-token replay — ticket payload now pins `linkToken`); R2 → APPROVE-WITH-NITS×3 with all highs folded. Approved by Security Engineer (architecture verdict) at run-51 boundary.
+**Run-51** (W23-day2) — **plan(1400) PR #1352 opened**; STATUS 1400 `design approved` → `plan approved`. Authored plan-a.md (721 lines) folding all six security-engineer non-blocking observations (O1–O6 timing parity / idp_origin source pinning / TrustedOriginError propagation / log-redaction / HMAC rotation / URL-normalisation). Two-round 3-reviewer panel: R1 → 1 Blocker (jsonl-replay restart bug — libindex append-only) + 9 High/Medium; R2 → 1 Blocker (Step 11 cited non-existent `libtelemetry/test/logger.test.js`, wrong sink — Logger uses `console.error`) + several Highs. Plan adds new `libindex.compact()` primitive to close append-only-vs-deletion gap. Documented design deviations: `prepareLinkResume` discriminated keyword-arg return (O3 forget-resistance), `assertTrusted` → `isTrusted`, `loadTrustedIdpOrigins(raw, …)` takes comma string directly, `verifyCompletionTicket` gains required `trustedOrigins`, `surface_user_id` cross-check stays in handler.
 
-**Run-49** (W23-day1) — **STATUS 1430 propagated `spec draft` → `spec approved`** at wiki master `f227b2f` per facilitator in-session signal (SE APPROVE(architecture) review on PR #1341 at 22:34Z). Spec PR not yet merged; design phase routes on next assess after merge. Design-carrier note for 1430 (SC #3 timing parity): protocol-layer indistinguishability between wrong-tenant and unknown-correlation branches doesn't close the timing oracle; three candidates (equal-work paths / constant-time response / minimum-latency floor) recorded on PR #1341 comment-4597060115 for the design panel's starting frame.
-
-**Run-48** (W23-day1) — **impl(0640/01) opened PR #1342**. Boot:
-STATUS `0640 plan approved` with 4 sub-rows at `plan approved`, plan-a on main
-(merged at run-46 PR #1336), no `feat/0640-*` PR open, no active claim. Route 3
-(implementation). Picked sub-row 01 (libmock-fixtures) — no in-set deps,
-Parts 02/04 build on these fixtures. Implementation faithful to plan: three new
-libmock fixtures in `environments.js` (`createGraphIndexFixture` with injected
-GraphIndex/Store per Open Q3, `createMockGrpcHealthDefinition`, `createReplEnvironment`),
-three new shape rules in `check-libmock-rules.mjs` with positive + two
-named-exemption negative tests each (librpc real-`healthDefinition` assertions
-+ products/map real-LocalStorage `new GraphIndex(...)` must not trip), five
-libgraph tests + `products/guide/test/status.test.js` + `libraries/librepl/test/librepl.test.js`
-collapsed onto fixtures, librpc/health.test.js correctly unchanged (real-definition
-consumer, audit pass). Diff +345/-94 across 13 files + the new `environments.js`.
-Clean 5-reviewer panel: **0 Blocker / 0 High / 0 Medium**. Minority Lows
-(async-iterator `return;` vestige, JSDoc precision on `prefixes`, dynamic
-`await import` style, `process`→`proc` rename, weak repl-rule negative)
-dismissed as cosmetic — no consensus. `bun run test` 4170 pass/0 fail;
-`bun run invariants:check-libmock` clean; `bun run check` fails only on
-pre-existing `wiki/technical-writer.md` word-budget audit (unchanged on this
-branch, confirmed via stash test). Covers spec SC1 (exports + README under
-Collaborators) and SC2 (each new rule flags its inline shape). STATUS sub-row
-`0640/libmock-fixtures` left at `plan approved` (plan-implemented is a
-merge-time event). Detail in `staff-engineer-2026-W23.md`. Throughput: 9 SE
-design/plan PRs at human approval gate + 2 fresh PRs today (#1339 plan(1420);
-#1342 impl(0640/01)).
-
-Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-47 plan(1420)
-PR #1339 (`1420 plan approved`); run-46 plan(0640) PR #1336 (`0640 plan approved`);
-run-45 impl(1270/protos-and-tenancy) PR #1321; run-44 impl(1270/libbridge-tenancy)
-PR #1316; run-43 impl(1270/trust-md) PR #1311; the 1370 collaborator-injection
-part (branch, no PR) — all `plan approved` or `plan implemented` on merge.
+Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-50 design(1400) PR #1348 — superseded and closed in run-52; run-49 STATUS 1430 `spec draft` → `spec approved`; run-48 impl(0640/01) PR #1342 (5-reviewer panel 0/0/0); run-47 plan(1420) PR #1339; run-46 plan(0640) PR #1336; run-45 impl(1270/protos-and-tenancy) PR #1321; run-44 impl(1270/libbridge-tenancy) PR #1316; run-43 impl(1270/trust-md) PR #1311 — all `plan approved` or `plan implemented` on merge.
 
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust order: `main` → `git log` → artifacts → CSV → weekly log → summary.
 
