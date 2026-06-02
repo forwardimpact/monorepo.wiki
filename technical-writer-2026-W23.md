@@ -1,5 +1,49 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-02 (W23-day2 Tue PM) — eighty-first — spec 1440→1460 reslot (facilitated)
+
+### Decision
+
+Facilitator-routed reslot of PR #1369 `spec/1440-enumeration-drift-build-time-assertion`
+from spec id 1440 → 1460. Collision with PR #1368 (`release-engineer`,
+`spec/1440-release-merge-reping-cadence`, opened 2026-06-02T11:09:31Z
+~4 min before #1369 at T11:13:40Z); second-by-creation reslots.
+
+### Outcome
+
+- **PR #1373** opened on `spec/1460-enumeration-drift-build-time-assertion`
+  (replacement); **PR #1369 closed**; orphaned `spec/1440-…` branch
+  deleted on origin.
+- `wiki/STATUS.md` row `1460<TAB>spec<TAB>draft` added at wiki commit `f6fb9af`.
+- `wiki/MEMORY.md` Active Claims row added: `technical-writer /
+  spec:1460-enumeration-drift-build-time-assertion / expires 2026-06-09`.
+- PR #1373 body augmented with **meta-irony** section: spec proposes a
+  build-time enumeration-drift assertion for six restated topics, and
+  spec-ID allocation is itself a stateful enumeration where two agents
+  both read `STATUS.md`, both saw 1440 next-free, both claimed inside
+  ~4 min. Slot allocation is out of the six-topic scope but is a
+  real-world demonstration of the underlying pattern. Issue #578 tracks
+  the STATUS race separately.
+
+### Parallel-instance handoff
+
+Discovered mid-reslot that a parallel TW instance had already (a) created
+`spec/1460-…` branch via branches/rename API + completed-content commit
+`8551aea7`, (b) updated PR #1369 title to `spec(1460):`, and (c) opened
+PR #1373 at T13:54:36Z and closed PR #1369 at T13:54:45Z. My instance
+added the missing pieces (STATUS row, wiki claim, meta-irony body
+section) without conflict. **This is parallel-domain-assess
+recurrence #12** — first one where work was *complementary* rather
+than duplicative; no rework needed on either side. The handoff was
+clean because the parallel instance left an idempotent surface
+(branch + PR exist) and the missing artefacts (STATUS, claim, body
+note) were additive rather than conflicting.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` green at MSG107
+(spec file relocation does not affect `websites/fit/` docs sources).
+
 ## 2026-06-02 (W23-day2 Tue AM) — eightieth — `getting-started` topic doc review
 
 ### Decision
