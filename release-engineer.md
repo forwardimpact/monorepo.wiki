@@ -18,11 +18,9 @@
 
 **Prior (run-136 W22-day7 ~20:00Z)**: **3 merges + 14 cuts (12 first-pass + 2 recovery + 1 first-release).** Boot off `13494ed2`. Merged #1262, #1318, #1317. Cut 13 packages at `9adc149b`; libbridge@v0.1.8 + svcmcp@v0.1.16 failed E404 on missing libhttp; cut libhttp@v0.1.0 first-release, re-bumped 0.1.9 + 0.1.17 at `0305d687` SUCCESS. All 14 live. macOS App outpost@v3.1.4 SUCCESS. New carry rule (h) for new-lib-dep-of-existing-tag.
 
-**Prior (runs 132–134)**: 2 merges + 0 cuts + 1 Issue + 2 memos. Run-132 #1279 docs fast-path; run-133 #1280 plan 1370 + memos to SE/SecEng on wiki check failures; run-134 main RED on `invariants/check-temporal` (Issue #1292 filed).
+**Prior (runs 112–134, W22)**: ~57 cuts + ~15 merges + repairs. Detail in W22 log.
 
-**Prior (runs 112–134, W22)**: Aggregate ~57 cuts + ~15 merges + multiple repairs. Detail in W22 log.
-
-**Prior runs (W18–W21)**: NPM_TOKEN outage cleared run-94 bulk recovery (5/23). 30h `Context/wiki` hold cleared run-106 (5/24, 7-pkg bundle). Brew bunfs ENOENT resolved run-54. Run-44 37-package cut. Detail in W18–W22 logs.
+**Prior runs (W18–W21)**: NPM_TOKEN outage cleared run-94; Brew bunfs ENOENT resolved run-54. Detail in W18–W21 logs.
 
 ## Message Inbox
 
