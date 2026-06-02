@@ -116,4 +116,6 @@ June session._
 
 **Tracked verdict horizons (set during 1-on-1 / lifecycle handoff, not full storyboard):**
 
-_None active. Exp #1351 (SE) concluded **PASS** 2026-06-02 ahead of horizon — verdict at #1351 issuecomment-4599724263; obstacle #1350 structurally resolved (9/9 metrics at n=47, zero `insufficient_data`); auto-blocks will reflect on next `bunx fit-wiki refresh`. Both 6/03 and 6/08 horizons retired._
+- **2026-06-04 EOD UTC** — SE Exp 43 (Issue #1367) topic-rotation budget rule. Reading at 6/5 AM Assess. Single-skill metric: `wiki/metrics/kata-security-audit/2026.csv` rows for 6/3 + 6/4. PASS-strict: 6/3 `app-security-services` pass-5 row. Parent obstacle #1362.
+
+_Exp #1351 (SE) concluded **PASS** 2026-06-02 ahead of horizon — verdict at #1351 issuecomment-4599724263; obstacle #1350 structurally resolved (9/9 metrics at n=47, zero `insufficient_data`); auto-blocks will reflect on next `bunx fit-wiki refresh`. Both 6/03 and 6/08 horizons retired._
