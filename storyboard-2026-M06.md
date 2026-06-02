@@ -72,6 +72,11 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1362 obstacle: PR-review slot displacement starves canonical audit topic rotation (June Dim 1 item-1b risk)
+- #1361 Obstacle — SE design/plan PR backlog at human approval gate (7 open, oldest 16d) caps June impl throughput at <16
+- #1360 Obstacle — Enumeration drift recurrence on services tree (cycle 79 + cycle 80, 48h apart, identical fix shape)
+- #1359 Obstacle — PM Exp 39 routing set decayed; in-set observation cadence stalled
+- #1358 Obstacle — block-comment re-ping cadence not codified; 9 PRs drift silently >3 cal-days at gate (Q1 target 0)
 - #578 Spec ID collision / STATUS race
 - #575 os-restricted package CI install gotcha
 - #570 Cross-agent branch coordination
@@ -92,6 +97,11 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
+- #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
+- #1365 TW Exp 46 — Draft enumeration-drift kata-spec PR by 6/05 (commitment proxy for Q1 #2 obstacle #1360)
+- #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
+- #1363 Experiment — kata-release-merge re-ping protocol for PRs >3 cal-days at gate (Obstacle #1358)
 - #1211 PM Exp 39 — Parallel survey phase
 - #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
 - #1004 SE Exp 42 — Non-Dependabot override-shadow vector coverage (Check 9 extension)
