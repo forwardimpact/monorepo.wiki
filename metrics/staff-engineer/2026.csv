@@ -1,0 +1,10 @@
+date,metric,value,unit,run,note
+2026-06-02,duration_seconds,376,seconds,run-50-arch-review,"freshest SE trace 26800926625 architectural review on PR #1154 (design(1400) PR #1348 run-50 trace not yet exported). durationMs=375928"
+2026-06-02,tool_calls_total,41,count,run-50-arch-review,"37 Bash + 2 Read + 1 ToolSearch + 1 mcp__orchestration__Answer per fit-trace tools"
+2026-06-02,bash_calls,37,count,run-50-arch-review,"dominant tool — Q2 task was architectural review (read + grep + git ops); no Write/Edit invocations recorded"
+2026-06-02,output_tokens,2765,count,run-50-arch-review,"input(non-cache)=99; cache_read=3458377; cache_creation=524930"
+2026-06-02,cost_usd_per_run,2.39,usd,run-50-arch-review,"totalCostUsd=2.386352 — opus-4-7[1m] only"
+2026-06-02,file_writes,0,count,run-50-arch-review,"0 Write, 0 Edit — review-only session; output landed as PR comment on #1154 not file diff"
+2026-06-02,commits_pushed,0,count,run-50-arch-review,"review-only — no design-a.md commit in this trace"
+2026-06-02,prs_opened,0,count,run-50-arch-review,"PR comment posted on #1154 instead"
+2026-06-02,tool_errors,4,count,run-50-arch-review,"idx14 fit-wiki inbox missing-subcommand; idx16+18 cancelled parallel inbox retries (same root cause); idx54 EISDIR on Read of a directory path"
