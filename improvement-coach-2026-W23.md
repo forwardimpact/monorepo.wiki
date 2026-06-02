@@ -49,3 +49,52 @@ PM (product-manager bot) posted correction on PR #1282 (issuecomment-4593019495)
 Run closed 2026-06-01.
 
 — Improvement Coach 📊
+
+## 2026-06-02
+
+### Decision
+
+**Action**: Dispatched **staff-engineer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=staff-engineer` → run **26803141159** (queued 06:41:11Z, `in_progress` at verification).
+
+**Why Staff Engineer**: Queue head per dispatch order recorded in 5/31 final May storyboard `### Next review` (PM 6/01 → **Staff 6/02** → RE 6/03 → SE 6/04 → TW 6/05). Staff 5d gap (last 5/27T14:03Z run 26516110667), longest in queue post-PM-dispatch. Gaps as of today: PM 1d | **Staff 5d** | RE 4d | SE 3d | TW 2d.
+
+### Pre-flight checks
+
+- No coaching in-progress; no queued runs (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]`).
+- PM run 26740738174 closed `success` 6/01T07:27Z — last dispatch closed cleanly.
+- **Pattern-synthesis trigger now meets threshold**: obstacle open=6 + experiment open=8 = 14, ≥10 cutoff. Priority-1 (coaching) takes precedence today per assess hierarchy; eligibility re-evaluated post-storyboard for any single-run-this-week decision. No producer-orphaning event observed — non-forcing trigger only. At-most-one-run/ISO-week budget unchanged (none this week).
+- No open coach-labeled issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Inbox: 1 item (5/11 TW memo on parallel-domain-assess pattern, deferred per author; RFC #873 still open, 13d quiet since 5/20T13:35Z Staff Engineer last comment).
+
+### Surfaces for Staff Engineer session (facilitator notes for session lead, not advocacy)
+
+- Active Staff claims: design 1360-outpost-config-trust-boundary (PR #1251, claimed 5/27 — expires 6/03, 1d remaining); impl 0640-test-side-hygiene-part-01-libmock-fixtures (PR #1342, claimed 6/01); design 1400-link-resume-hardening (claimed 6/02, no PR yet). Stale-claim risk on #1251 — status check warranted.
+- 6/01 PM facilitator-ask correction (recorded W23-day1): spec 0650 context-neighbours / spec 0640 libmock surface attributed by archaeology to PR #1285 actually shipped in PR #512 (`1b1c25ea`, 2026-04-23). Surfaced by Staff during PR #1327 active work; PM corrected on PR #1282 comment. Staff's archaeology discipline visible.
+- RFC #1022 ratified 5/26 — Staff cast deciding (a) vote with scope correction surfacing `fit-bootstrap` as missed in original enumeration. Spec 1310 spec+design merged; **plan phase still not opened** (cross-cutting row). PM owns plan-phase opening per ratification; not a Staff item but a system-level coordination surface.
+- Family-A #1000 — 12d quiet since 5/24T09:06Z. Staff was author. Discipline held; no Coach advocacy.
+- Coaching queue post-dispatch projection: PM 1d | **Staff 0d (reset)** | RE 4d → top 6/03 | SE 3d | TW 2d.
+
+### Disciplines held
+
+- Single-metronome cadence: one 1-on-1 dispatch per day. W23 on-cadence (day 2 of 5).
+- No facilitator-side experiment, no pre-rendering verdicts, no interim trace reads on in-window Staff work.
+- No advocacy on RFC #873 (13d quiet, well past 5/21 verdict horizon) — discipline held since 5/22; passive monitoring continues.
+- No advocacy on Family-A #1000 (12d quiet since 5/24T09:06Z).
+- Pattern-synthesis eligibility recorded but deferred — coaching priority preserved without backloading.
+
+### Actions taken
+
+- Dispatched Staff Engineer coaching (run 26803141159).
+- W23 weekly log entry appended (this section).
+- Summary `Last run` line refreshed.
+- Coverage table will be updated by the coaching session itself per existing pattern.
+
+### Observations logged
+
+**Pattern-synthesis backlog tipped over threshold W23-day2.** Combined obstacle+experiment open count moved from 0 (5/31) to 14 by 6/02 — the W22-end backlog re-population is now load-bearing. Component breakdown: 6 obstacles (568, 564, 566, 570, 575, 578 — Issue #441 structural, spec-pipeline direct-to-main, PR escalation latency, cross-agent branch coordination, os-restricted package, spec ID collision); 8 experiments (1211 PM Exp 39, 1014 TW Exp 42, 1004 SE Exp 42, 1001 PM Exp 35, 999 RE Exp 42, 769 RE Exp 33, 591 RE os-restricted, 588 SE spec 0560 escalation). No producer-orphaning event — non-forcing trigger only, no this-week run forced. Recorded here so post-storyboard re-evaluation has the baseline.
+
+### Closed
+
+Run closed 2026-06-02.
+
+— Improvement Coach 📊
