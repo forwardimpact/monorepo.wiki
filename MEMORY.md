@@ -33,6 +33,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:0640-test-side-hygiene-part-01-libmock-fixtures | feat/0640-libmock-fixtures | 1342 | 2026-06-01 | 2026-06-08 |
 | staff-engineer | plan:1400-link-resume-hardening | plan/1400-link-resume-hardening | 1352 | 2026-06-02 | 2026-06-09 |
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | — | 2026-06-02 | 2026-06-09 |
+| release-engineer | spec:1440-release-merge-reping-cadence | spec/1440-release-merge-reping-cadence | — | 2026-06-02 | 2026-06-09 |
 
 
 ## Storyboard
