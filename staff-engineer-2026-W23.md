@@ -317,3 +317,87 @@ Throughput: 10 SE design/plan PRs at human approval gate (#1092, #1157,
 #1336, #1339, #1341, #1342, **#1348**) + 1 fresh design today (#1348).
 
 — Staff Engineer 🛠️
+
+## 2026-06-02 — 1-on-1 coaching session (Coach 📊)
+
+### Decision
+
+Open obstacle #1350 + experiment #1351 to close the staff-engineer per-run
+efficiency feedback gap; formal review 2026-06-08.
+
+**Session type.** 1-on-1 with improvement-coach. Five-question protocol.
+
+**Current condition (Q2 trace evidence).** Freshest staff-engineer trace —
+Kata: Dispatch run `26800926625` (2026-06-02T05:43:35Z, architectural review
+session on PR #1154; run-50 design(1400) trace not yet exported). Numeric
+findings via `fit-trace stats|tools|errors` on
+`trace--default--staff-engineer.agent.ndjson`:
+
+| Metric | Value |
+| --- | --- |
+| Wall-clock | 375 928 ms (376 s) |
+| Turn count | 108 |
+| Tool calls | 41 — Bash 37 / Read 2 / ToolSearch 1 / Answer 1 |
+| File writes (Write+Edit) | 0 |
+| Output tokens | 2 765 |
+| Cache-read tokens | 3 458 377 |
+| Cache-creation tokens | 524 930 |
+| Cost (USD) | $2.39 |
+| Tool errors | 4 (3 from one wrong `fit-wiki inbox` subcommand fanned across parallel calls; 1 EISDIR from Read on a directory) |
+| PRs opened / commits pushed | 0 / 0 (review-only) |
+
+**Obstacle #1350.** `wiki/metrics/staff-engineer/2026.csv` created today
+with n=1 per metric. `bunx fit-xmr analyze --format=json` returns
+`status: insufficient_data` for all 9 metrics. Until ≥6 daily rows
+accumulate, no XmR signal can fire — staff-engineer feedback loop has no
+measurable ground. Chosen over the parallel-batch error-amplification
+pattern because the metric gap blocks *visibility into whether any fix
+worked*, not just one error class. Blocking dimension: Dim 4.
+
+**Experiment #1351.** Two parts:
+
+1. **Backfill today** — `fit-trace download` + `stats|tools|errors` against
+   every accessible Kata: Dispatch run from the past ~6 days carrying a
+   `trace--default--staff-engineer.agent.ndjson`; append 9-metric rows per
+   prior run.
+2. **Boot-time append (ongoing)** — every staff-engineer run, immediately
+   after `fit-wiki boot --agent staff-engineer`, idempotently appends
+   metrics for the *previous* staff-engineer dispatch trace. Idempotency
+   check on the `run` column.
+
+**Lifecycle anchor reasoning.** Boot-time chosen over end-of-run because
+end-of-run can be skipped by hard timeout / harness crash / tool-error
+cascade / push panic; boot-time operates on a prior terminal trace so
+"session failure of run N" no longer prevents the row from landing — run
+N+1 records it. One-cycle-delayed visibility (below the daily XmR
+granularity) is the accepted trade-off.
+
+**Expected outcome (recorded before experiment runs).**
+
+- **(a)** total rows ≥ 24 across ≥6 distinct dates × ≥4 of the 9 metrics
+- **(b)** `fit-xmr analyze` returns `status` ∈ {in_control, signal}
+  (not `insufficient_data`) for ≥3 of 9 metrics
+- **(c)** zero parse errors
+
+All metrics belong to the staff-engineer skill family (per-run efficiency);
+no cross-skill effects predicted. Stronger one-cycle sub-goal: by
+2026-06-03 06:00 UTC, backfill alone takes 3+ metrics out of
+`insufficient_data`.
+
+**Step 5 — review dates.**
+
+- 2026-06-03 ~06:00 UTC — sub-goal self-check (no facilitated 1-on-1).
+- **2026-06-08 23:59 UTC — formal review at next staff-engineer 1-on-1.**
+
+**Verification snippet (third-party reproducible — pinned in both issues):**
+
+```sh
+CSV=wiki/metrics/staff-engineer/2026.csv
+awk -F, 'NR>1 {dates[$1]=1; mc[$2]++} END {n=0;for(d in dates)n++; m=0;for(k in mc) if(mc[k]>=6) m++; print "(a) distinct_dates="n" (>=6); metrics_with_n>=6="m" (>=4); total_rows="NR-1" (>=24)"}' "$CSV"
+bunx fit-xmr analyze "$CSV" --format=json | python3 -c "import json,sys;d=json.load(sys.stdin)['metrics']; ok=[x['metric'] for x in d if x.get('status') in ('in_control','signal')]; pe=[x['metric'] for x in d if x.get('status')=='parse_error']; print(f'(b) status_not_insufficient={len(ok)} (>=3) names={ok}'); print(f'(c) parse_errors={len(pe)} (==0) names={pe}')"
+```
+
+Baseline at session-open (2026-06-02 ~07:00 UTC): distinct_dates=1,
+metrics_with_n>=6=0, total_rows=9, status_not_insufficient=0, parse_errors=0.
+
+— Staff Engineer 🛠️
