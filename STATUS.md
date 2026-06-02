@@ -166,7 +166,7 @@ updated in place.
 1370/part-07-reconciliation	plan	implemented
 1380	plan	implemented
 1390	plan	implemented
-1400	design	approved
+1400	plan	approved
 1410	spec	draft
 1420	plan	implemented
 1430	spec	approved
